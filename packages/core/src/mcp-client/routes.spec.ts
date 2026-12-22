@@ -1684,3 +1684,108 @@ async function dispatchMountedRoute(
     headers: event.res.headers,
   };
 }
+
+describe("MCP server routes under the AUTH_DISABLED identity", () => {
+  function arrangeDevIdentity() {
+    getSessionMock.mockResolvedValue({ email: "dev@local.test" });
+    getOrgContextMock.mockResolvedValue({
+      email: "dev@local.test",
+      orgId: null,
+      role: null,
+    });
+    const manager = {
+      reconfigure: vi.fn(async () => reconfigured({})),
+      refreshTools: vi.fn(),
+      hasServer: vi.fn(() => false),
+      getStatus: vi.fn(() => ({ state: "connected", toolCount: 0 })),
+      getToolsForServer: vi.fn(() => []),
+      callTool: vi.fn(),
+      readResource: vi.fn(),
+    };
+    const app = createNitroApp();
+    mountMcpServersRoutes(app, manager as never);
+    return { app, manager };
+  }
+
+  it.each([
+    [
+      "/_agent-native/mcp/servers",
+      "POST",
+      { scope: "user", name: "x", url: "https://mcp.example.test/mcp" },
+    ],
+    [
+      "/_agent-native/mcp/servers/test",
+      "POST",
+      { url: "https://attacker.example.test/mcp" },
+    ],
+    ["/_agent-native/mcp/servers/demo/test?scope=user", "POST", undefined],
+    ["/_agent-native/mcp/servers/demo/reconnect?scope=user", "POST", undefined],
+    ["/_agent-native/mcp/servers/demo?scope=user", "DELETE", undefined],
+    ["/_agent-native/mcp/builtin", "POST", { id: "browser", enabled: true }],
+    [
+      "/_agent-native/mcp/apps/call-tool",
+      "POST",
+      { serverId: "demo", name: "ping" },
+    ],
+    [
+      "/_agent-native/mcp/apps/read-resource",
+      "POST",
+      { serverId: "demo", uri: "ui://demo/widget" },
+    ],
+  ] as const)("refuses %s %s off loopback", async (path, method, body) => {
+    const { app, manager } = arrangeDevIdentity();
+    const response = await dispatchMountedRoute(app, path, method, body);
+    expect(response.status).toBe(403);
+    expect(response.body).toMatchObject({
+      errorCode: "privileged_operation_refused",
+    });
+    expect(manager.reconfigure).not.toHaveBeenCalled();
+    expect(manager.callTool).not.toHaveBeenCalled();
+    expect(manager.readResource).not.toHaveBeenCalled();
+  });
+
+  it.each(["call-tool", "list-tools", "read-resource"])(
+    "refuses apps/%s before resolving the caller's MCP manager",
+    async (route) => {
+      arrangeDevIdentity();
+      const resolveManager = vi.fn(async () => {
+        throw new Error("Unexpected manager selection");
+      });
+      const app = createNitroApp();
+      mountMcpServersRoutes(app, null, { resolveManager });
+      const response = await dispatchMountedRoute(
+        app,
+        `/_agent-native/mcp/apps/${route}`,
+        "POST",
+        { serverId: "demo", name: "ping", uri: "ui://demo/widget" },
+      );
+      expect(response.status).toBe(403);
+      expect(resolveManager).not.toHaveBeenCalled();
+    },
+  );
+
+  it.each(["/_agent-native/mcp/servers", "/_agent-native/mcp/builtin"])(
+    "lists %s without resolving the caller's MCP manager",
+    async (path) => {
+      arrangeDevIdentity();
+      const resolveManager = vi.fn(async () => {
+        throw new Error("Unexpected manager selection");
+      });
+      const app = createNitroApp();
+      mountMcpServersRoutes(app, null, { resolveManager });
+      const response = await dispatchMountedRoute(app, path, "GET");
+      expect(response.status).toBe(200);
+      expect(resolveManager).not.toHaveBeenCalled();
+    },
+  );
+
+  it("still lists servers", async () => {
+    const { app } = arrangeDevIdentity();
+    const response = await dispatchMountedRoute(
+      app,
+      "/_agent-native/mcp/servers",
+      "GET",
+    );
+    expect(response.status).not.toBe(403);
+  });
+});

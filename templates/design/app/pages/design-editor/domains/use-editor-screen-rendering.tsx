@@ -1,8 +1,6 @@
-import { useActionMutation } from "@agent-native/core/client/hooks";
 import { openCommandMenu } from "@agent-native/toolkit/app/shared";
 import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import { isBoardFile } from "@shared/board-file";
-import { BUILD_FRAME_CHANGES_KEY } from "@shared/build-status";
 import { JUST_THIS_ONE_ATTRIBUTE } from "@shared/code-layer";
 import type { MotionPrototypeTransitionDecodeResult } from "@shared/motion-prototype-transition";
 import { isRunningAppSourceType } from "@shared/source-mode";
@@ -301,6 +299,8 @@ export function useEditorScreenRendering({
     previewColorScheme,
     screenReloadNonces,
     handleModeChange,
+    appScreenId,
+    editLiveFrame,
   } = editorModes;
   const { exportPreviewScreenId } = editorExportAndHandoff;
   const {
@@ -325,20 +325,6 @@ export function useEditorScreenRendering({
     editorSourceAndSync;
 
   const [applyToSourcePending, setApplyToSourcePending] = useState(false);
-  const buildFrames = useActionMutation("build-frame-changes", {
-    mutationKey: BUILD_FRAME_CHANGES_KEY,
-  });
-  const retryBuildFrame = useCallback(
-    () =>
-      buildFrames.mutate(
-        { designId: editorCore.id ?? "" },
-        {
-          onError: (error) =>
-            toast.add({ type: "error", title: error.message }),
-        },
-      ),
-    [buildFrames.mutate, editorCore.id],
-  );
 
   const handleScreenElementClear = useCallback(
     (screenId: string, breakpointWidthPx?: number) => {
@@ -396,6 +382,10 @@ export function useEditorScreenRendering({
         breakpointWidthPx?: number;
       } = {},
     ) => {
+      if (intent && screenId === appScreenId) {
+        editLiveFrame();
+        return;
+      }
       const currentSelection = selectedElementRef.current;
       const supersededEcho = intent
         ? false
@@ -415,7 +405,7 @@ export function useEditorScreenRendering({
       }
       handleScreenElementSelect(screenId, info, intent, options);
     },
-    [handleScreenElementSelect],
+    [handleScreenElementSelect, appScreenId, editLiveFrame],
   );
 
   const handleIframeHotkey = useCallback((payload: IframeHotkeyPayload) => {
@@ -1087,6 +1077,10 @@ export function useEditorScreenRendering({
             });
           }}
           onElementMarqueeSelect={(infos, intent) => {
+            if (intent && screen.id === appScreenId) {
+              editLiveFrame();
+              return;
+            }
             activateResponsiveScope();
             handleScreenElementMarqueeSelect(screen.id, infos, intent);
           }}
@@ -1281,6 +1275,8 @@ export function useEditorScreenRendering({
       hiddenLayerIds,
       handleIframeElementSelect,
       handleScreenElementMarqueeSelect,
+      appScreenId,
+      editLiveFrame,
       handleScreenElementHover,
       handleEditorDragStateChange,
       handleScreenElementClear,
@@ -1409,8 +1405,6 @@ export function useEditorScreenRendering({
 
   return {
     applyToSourcePending,
-    retryBuildFrame,
-    buildRetryPending: buildFrames.isPending,
     handleIframeHotkey,
     handleKScaleStyleBatchChange,
     handleApplyToSource,

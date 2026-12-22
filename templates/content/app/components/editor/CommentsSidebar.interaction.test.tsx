@@ -1789,6 +1789,52 @@ describe("comment review interactions", () => {
     );
   });
 
+  it("opens a clicked card, unless the click ends a selection of its words", () => {
+    const onActivateThread = vi.fn();
+    render(null, [thread("one"), thread("two")], "inline", {
+      onActivateThread,
+    });
+    const card = (id: string) => {
+      const element = container.querySelector<HTMLElement>(
+        `[data-thread-card="${id}"]`,
+      );
+      if (!element) throw new Error(`No card for ${id}`);
+      return element;
+    };
+
+    getSelection()?.selectAllChildren(card("one"));
+    act(() => card("one").click());
+    getSelection()?.setBaseAndExtent(container, 0, card("one"), 1);
+    act(() => card("one").click());
+    expect(onActivateThread).not.toHaveBeenCalled();
+
+    getSelection()?.selectAllChildren(card("two"));
+    act(() => card("one").click());
+    expect(onActivateThread).toHaveBeenLastCalledWith("one");
+
+    getSelection()?.removeAllRanges();
+    act(() => card("two").click());
+    expect(onActivateThread).toHaveBeenLastCalledWith("two");
+  });
+
+  it("opens a comment on the first click on already selected words", () => {
+    const onActivateThread = vi.fn();
+    render(null, [thread("one")], "inline", { onActivateThread });
+    const card = container.querySelector<HTMLElement>(
+      '[data-thread-card="one"]',
+    );
+    if (!card) throw new Error("Missing comment card");
+
+    getSelection()?.selectAllChildren(card);
+    expect(getSelection()?.toString()).toBeTruthy();
+    act(() => {
+      card.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true }));
+      card.click();
+    });
+    expect(onActivateThread).toHaveBeenCalledWith("one");
+    getSelection()?.removeAllRanges();
+  });
+
   it("holds a suggested request's place until its suggestion loads", () => {
     const commentAi = suggestedCommentAi("suggestion-one");
 

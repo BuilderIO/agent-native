@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "appflowy-export-markdown",
+  "app": "appflowy",
+  "title": "Export Markdown",
+  "description": "Turn a folder of notes into readable Markdown files without opening each page.",
+  "summary": "Keep headings, checklists, tables and code.",
+  "base": "8fcee27d9bd93aad4ee0191d5d8d915d6a9a4e93",
+  "version": 1,
+  "defaultOn": false,
+  "icon": "assets/icon.svg",
+  "promoTile": "assets/preview-1.webp",
+  "screenshots": ["assets/preview-1.webp", "assets/preview-2.webp"],
+  "author": "Agent Native",
+  "kind": "compiled",
+  "metadata": { "license": "AGPL-3.0" }
+}

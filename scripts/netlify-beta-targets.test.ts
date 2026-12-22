@@ -5,6 +5,7 @@ import {
   betaSiteIds,
   betaSitesForChangedPaths,
   betaSitesToPublish,
+  requestedBetaSites,
   type SiteBases,
   type SourceRelation,
 } from "./netlify-beta-targets.ts";
@@ -71,6 +72,31 @@ describe("beta affected-site selection", () => {
         path,
       );
     }
+  });
+});
+
+describe("requested beta sites", () => {
+  it("publishes only the named sites, in configured order", () => {
+    assert.deepEqual(requestedBetaSites("design"), ["design"]);
+    assert.deepEqual(requestedBetaSites(" Design, analytics ,design"), [
+      "analytics",
+      "design",
+    ]);
+  });
+
+  it("fails with the valid ids instead of publishing every site or none", () => {
+    for (const requested of ["desgin", "design,nope", "", " , "]) {
+      assert.throws(
+        () => requestedBetaSites(requested),
+        (error: Error) =>
+          error.message.includes(`Valid ids: ${allSites.join(", ")}.`),
+        JSON.stringify(requested),
+      );
+    }
+    assert.throws(
+      () => requestedBetaSites("design,nope"),
+      /Unknown beta site\(s\): nope\./,
+    );
   });
 });
 

@@ -40,6 +40,7 @@ import type {
   ContentDocumentBodyHydration,
   DocumentProperty,
 } from "../shared/api.js";
+import { GITHUB_REVIEW_WRITE_MODE } from "../shared/github-source.js";
 import {
   privateMediaIdsInContent,
   privateMediaPath,
@@ -78,6 +79,7 @@ import {
   documentRevisionToken,
 } from "./_document-edit-mutation.js";
 import { serializeDocumentSource } from "./_document-source.js";
+import { readGitHubPageStatuses } from "./_github-sender.js";
 import { refreshGitHubPageBeforeRead } from "./_github-source-freshness.js";
 import {
   interactiveHtmlBlockLinks,
@@ -437,6 +439,7 @@ export default defineAction({
       favoriteIds,
       externalLink,
       previewDraft,
+      githubRowStatus,
     ] = await Promise.all([
       isSoftDeletedDatabaseDocument(args.id),
       db
@@ -515,6 +518,9 @@ export default defineAction({
             () => undefined,
           )
         : undefined,
+      source?.writeMode === GITHUB_REVIEW_WRITE_MODE
+        ? readGitHubPageStatuses([{ id: doc.id, source }], undefined, doc)
+        : null,
     ]);
     const bodyHydrationTarget =
       getBuilderBodyHydrationMembershipFromDatabaseItems(doc.id, databaseItems);
@@ -759,7 +765,10 @@ export default defineAction({
       agentLevel: agentLevelFromStored(doc.agentTextLocked),
       fullWidth: Boolean(doc.fullWidth),
       visibility: doc.visibility,
-      source,
+      source:
+        source && githubRowStatus
+          ? { ...source, ...githubRowStatus.get(doc.id) }
+          : source,
       accessRole: access.role,
       canComment: canCommentRole(access.role),
       canSuggest,

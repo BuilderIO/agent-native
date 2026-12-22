@@ -2,11 +2,12 @@ import {
   getAgentChatSubmitTarget,
   requestAgentChatThreadOpen,
 } from "@agent-native/core/client/agent-chat";
-import { useT } from "@agent-native/core/client/i18n";
+import { useFormatters, useT } from "@agent-native/core/client/i18n";
 import { PromptBar } from "@agent-native/toolkit/app/chat/composer/index";
 import { Badge } from "@agent-native/toolkit/ui/base-ui/badge";
-import { Button } from "@agent-native/toolkit/ui/base-ui/button";
+import { Button, IconButton } from "@agent-native/toolkit/ui/base-ui/button";
 import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
+import { Cross2Icon } from "@radix-ui/react-icons";
 import type { CodeLayerTreeNode } from "@shared/code-layer";
 import {
   useCallback,
@@ -52,6 +53,21 @@ export interface AskAgentToolbarControl {
   askAgentActive: boolean;
   onImage: (() => void) | undefined;
   imageActive: boolean;
+}
+
+export interface AskAgentBuildFrame {
+  id: string;
+  name: string;
+  route: string;
+  places: number;
+  capturedAt?: string;
+  stale: boolean;
+}
+
+export interface AskAgentBuildProps {
+  buildFrames?: readonly AskAgentBuildFrame[];
+  onBuild?: (message: string, frames: readonly AskAgentBuildFrame[]) => void;
+  onRefreshFrame?: (frameId: string) => void;
 }
 
 export type AskAgentBarMode = "ask" | "image";
@@ -156,7 +172,10 @@ export function AskAgentBar({
   onClose,
   barRef,
   initialText,
-}: {
+  buildFrames = [],
+  onBuild,
+  onRefreshFrame,
+}: AskAgentBuildProps & {
   mode?: AskAgentBarMode;
   initialText?: string | undefined;
   designId?: string;
@@ -190,6 +209,24 @@ export function AskAgentBar({
     key: string;
   } | null>(initialText ? { text: initialText, key: "initial" } : null);
 
+  const { formatDate } = useFormatters();
+  const [attachedIds, setAttachedIds] = useState<string[]>([]);
+  const [staleAcceptedIds, setStaleAcceptedIds] = useState<string[]>([]);
+  const attached = buildFrames.filter((frame) =>
+    attachedIds.includes(frame.id),
+  );
+  const staleFrame = attached.find(
+    (frame) => frame.stale && !staleAcceptedIds.includes(frame.id),
+  );
+  const overlapRoute = attached.find((frame, index) =>
+    attached.some((other, i) => i < index && other.route === frame.route),
+  )?.route;
+  const buildLabel = (frame: AskAgentBuildFrame) =>
+    t("designEditor.buildChip.label", {
+      name: frame.name,
+      detail: t("designEditor.buildChip.places", { count: frame.places }),
+    });
+
   const summarizeNames = (names: readonly string[]) => {
     const shown = names.slice(0, MAX_LAYER_CHIPS).join(", ");
     const more = names.length - MAX_LAYER_CHIPS;
@@ -199,6 +236,12 @@ export function AskAgentBar({
   };
 
   const handleSubmit = (text: string) => {
+    if (!imageMode && attached.length > 0 && onBuild) {
+      if (staleFrame) return;
+      onBuild(text.trim() || attached.map(buildLabel).join("\n"), attached);
+      onClose();
+      return;
+    }
     const submission = imageMode
       ? onSubmit(text, layers, imageSettings)
       : onSubmit(text, layers);
@@ -243,13 +286,110 @@ export function AskAgentBar({
   const extraChips = chipLayers.length - MAX_LAYER_CHIPS;
   const placeholder = imageMode
     ? t("designEditor.imageBar.placeholder")
-    : chipLayers.length > 0
-      ? t("designEditor.askAgentBar.placeholderSelection", {
-          count: chipLayers.length,
-        })
-      : t("designEditor.askAgentBar.placeholder");
+    : attached.length > 0
+      ? t("designEditor.buildChip.note")
+      : buildFrames.length > 0
+        ? t("designEditor.buildChip.placeholder")
+        : chipLayers.length > 0
+          ? t("designEditor.askAgentBar.placeholderSelection", {
+              count: chipLayers.length,
+            })
+          : t("designEditor.askAgentBar.placeholder");
 
-  const header =
+  const buildRow =
+    !imageMode && buildFrames.length > 0 ? (
+      <div data-ask-agent-build className="flex min-w-0 flex-col gap-1">
+        <div className="flex min-w-0 flex-wrap items-center gap-1">
+          {buildFrames.map((frame) =>
+            attachedIds.includes(frame.id) ? (
+              <Badge
+                key={frame.id}
+                color="accent"
+                data-ask-agent-build-chip="attached"
+                className="min-w-0 max-w-64"
+              >
+                <span className="min-w-0 truncate">{buildLabel(frame)}</span>
+                <IconButton
+                  type="button"
+                  size="sm"
+                  variant="ghost"
+                  color="gray"
+                  aria-label={t("designEditor.buildChip.remove")}
+                  onClick={() =>
+                    setAttachedIds((ids) => ids.filter((id) => id !== frame.id))
+                  }
+                >
+                  <Cross2Icon />
+                </IconButton>
+              </Badge>
+            ) : (
+              <Button
+                key={frame.id}
+                type="button"
+                size="sm"
+                variant="outline"
+                color="gray"
+                data-ask-agent-build-chip="suggested"
+                className="min-w-0 max-w-64 border-dashed"
+                onClick={() => setAttachedIds((ids) => [...ids, frame.id])}
+              >
+                <span className="min-w-0 truncate">{buildLabel(frame)}</span>
+              </Button>
+            ),
+          )}
+        </div>
+        {overlapRoute ? (
+          <span className="type-caption text-fg-muted">
+            {t("designEditor.buildChip.overlap", { route: overlapRoute })}
+          </span>
+        ) : null}
+        {staleFrame ? (
+          <div
+            data-ask-agent-build-stale
+            role="status"
+            className="flex min-w-0 flex-wrap items-center gap-2 type-caption text-fg-muted"
+          >
+            <span className="min-w-0">
+              {t("designEditor.buildChip.stale", {
+                route: staleFrame.route,
+                time: staleFrame.capturedAt
+                  ? formatDate(staleFrame.capturedAt, { timeStyle: "short" })
+                  : "",
+              })}
+            </span>
+            <Button
+              type="button"
+              size="sm"
+              variant="ghost"
+              color="gray"
+              onClick={() =>
+                setStaleAcceptedIds((ids) => [...ids, staleFrame.id])
+              }
+            >
+              {t("designEditor.buildChip.buildOnLatest")}
+            </Button>
+            {onRefreshFrame ? (
+              <Button
+                type="button"
+                size="sm"
+                variant="ghost"
+                color="gray"
+                onClick={() => {
+                  onRefreshFrame(staleFrame.id);
+                  setAttachedIds((ids) =>
+                    ids.filter((id) => id !== staleFrame.id),
+                  );
+                }}
+              >
+                {t("designEditor.buildChip.refreshFirst")}
+              </Button>
+            ) : null}
+          </div>
+        ) : null}
+      </div>
+    ) : null;
+
+  const selectionHeader =
     chipLayers.length > 0 ? (
       <div
         data-ask-agent-layer-chips
@@ -339,7 +479,16 @@ export function AskAgentBar({
         ariaLabel={placeholder}
         onEscape={onClose}
         onSubmit={handleSubmit}
-        headerSlot={header}
+        headerSlot={
+          buildRow && selectionHeader ? (
+            <div className="flex min-w-0 flex-col gap-1">
+              {buildRow}
+              {selectionHeader}
+            </div>
+          ) : (
+            (buildRow ?? selectionHeader)
+          )
+        }
         {...(restoredDraft
           ? {
               initialText: restoredDraft.text,
@@ -359,7 +508,8 @@ export function AskAgentDock({
   onSubmit,
   onArmImage,
   children,
-}: {
+  ...build
+}: AskAgentBuildProps & {
   available: boolean;
   onArmImage?: () => void;
   designId?: string;
@@ -465,6 +615,7 @@ export function AskAgentDock({
           layers={layers}
           onSubmit={onSubmit}
           onClose={close}
+          {...build}
         />
       ) : null}
       {children({

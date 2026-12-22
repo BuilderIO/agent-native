@@ -1,0 +1,18 @@
+erDiagram
+  User {
+    string user_name PK
+    string password
+  }
+  Schedules {
+    int id PK
+    string description
+    string status
+    date target_date
+  }
+  Schedule_history {
+    string description
+    string update
+    datetime time
+  }
+  User ||--o{ Schedules : Creates
+  Schedules ||--o{ Schedule_history : Has

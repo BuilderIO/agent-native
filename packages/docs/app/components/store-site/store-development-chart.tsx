@@ -1,0 +1,174 @@
+import {
+  activityPeriod,
+  changesText,
+  development,
+  developmentLimits,
+  developmentRule,
+  developmentTitle,
+  newSince,
+  releaseSummary,
+  type ProductDevelopment,
+} from "./store-development";
+import { EditorLabel } from "./store-editor-label";
+import { Grade } from "./store-grade";
+import { Highlights } from "./store-highlights";
+
+// i18n-ignore: English comparison guides.
+const text = {
+  scale: "Changes to each project’s public code per month, ",
+  shared: ", all on the same scale.",
+  one: "Changes to its public code per month, ",
+  method: "How we grade development",
+  charts:
+    "The charts count changes on each project’s main branch, automated ones included. They don’t affect the grade.",
+  source: "Data and method",
+};
+const muted = "text-[var(--b-text-secondary)]";
+const link =
+  "underline! underline-offset-4 decoration-current/40 hover:decoration-current";
+
+type Charted = ProductDevelopment & {
+  changes: NonNullable<ProductDevelopment["changes"]>;
+};
+export const hasChanges = (item: ProductDevelopment): item is Charted =>
+  Boolean(item.changes);
+
+export function chartPeak(items: readonly Charted[]) {
+  return Math.max(1, ...items.flatMap(({ changes }) => changes.commits));
+}
+
+export function ChangesLine({ item, peak }: { item: Charted; peak: number }) {
+  const { commits } = item.changes;
+  const points = commits.map((count, i) =>
+    [
+      (2 + (i * 196) / (commits.length - 1)).toFixed(1),
+      (46 - (44 * count) / peak).toFixed(1),
+    ].join(","),
+  );
+  return (
+    <div
+      role="img"
+      aria-label={`Changes to ${item.name}’s public code per month, ${activityPeriod}: ${changesText(item)}`}
+      className="h-12 border-b border-[var(--b-border-subtle)] text-[var(--b-text-link)]"
+    >
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 200 48"
+        preserveAspectRatio="none"
+        className="block size-full"
+      >
+        <polyline
+          points={points.join(" ")}
+          vectorEffect="non-scaling-stroke"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinejoin="round"
+          strokeLinecap="round"
+        />
+      </svg>
+    </div>
+  );
+}
+
+export function Development({
+  names,
+  note,
+}: {
+  names: readonly string[];
+  note?: string | undefined;
+}) {
+  const items = names.map(development).filter((item) => item !== undefined);
+  if (!items.length) return null;
+  const charts = items.filter(hasChanges);
+  const peak = chartPeak(charts);
+  return (
+    <section
+      id="development"
+      className="min-w-0 scroll-mt-32 border-t border-[var(--b-border-subtle)] pt-8"
+    >
+      <h2 className="m-0 text-2xl font-medium tracking-tight">
+        {developmentTitle}
+      </h2>
+      {note && (
+        <p className={"mt-3 mb-0 max-w-[72ch] leading-relaxed " + muted}>
+          <Highlights text={note} />
+        </p>
+      )}
+      {charts.length > 0 && (
+        <>
+          <ul className="mt-5 mb-0 grid list-none grid-cols-2 gap-x-5 gap-y-6 p-0 sm:gap-x-9 lg:grid-cols-4">
+            {charts.map((item) => (
+              <li
+                key={item.name}
+                className="row-span-3 grid min-w-0 grid-rows-subgrid gap-y-0"
+              >
+                <div className="mb-2 flex items-end justify-between gap-x-3">
+                  <a
+                    href={item.changes.url}
+                    className="min-w-0 font-medium underline-offset-4 hover:underline"
+                  >
+                    <EditorLabel name={item.name} />
+                  </a>
+                  <Grade value={item.score} />
+                </div>
+                <ChangesLine item={item} peak={peak} />
+                <div
+                  className={"mt-2 grid gap-1 text-sm leading-normal " + muted}
+                >
+                  {[newSince(item), item.changes.scope].map(
+                    (line) =>
+                      line && (
+                        <p key={line} className="m-0">
+                          {line}
+                        </p>
+                      ),
+                  )}
+                </div>
+              </li>
+            ))}
+          </ul>
+          <p className={"mt-4 mb-0 text-sm " + muted}>
+            {charts.length > 1
+              ? text.scale + activityPeriod + text.shared
+              : text.one + activityPeriod + "."}
+          </p>
+        </>
+      )}
+      <details
+        className={"mt-4 max-w-[80ch] text-sm leading-relaxed " + muted}
+        open={!charts.length}
+      >
+        <summary className="w-fit cursor-pointer">{text.method}</summary>
+        <p className="mt-3 mb-0">
+          {developmentRule} {developmentLimits}
+        </p>
+        <ul className="mt-3 mb-0 grid list-none gap-1 p-0">
+          {items.map((item) => (
+            <li key={item.name}>
+              {item.releases?.source ? (
+                <a className={link} href={item.releases.source}>
+                  {item.name}
+                </a>
+              ) : (
+                item.name
+              )}
+              {": " + releaseSummary(item)}
+            </li>
+          ))}
+        </ul>
+        {charts.length > 0 && (
+          <p className="mt-3 mb-0">
+            {text.charts}{" "}
+            <a
+              className={link}
+              href="https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/activity/README.md"
+            >
+              {text.source}
+            </a>
+          </p>
+        )}
+      </details>
+    </section>
+  );
+}

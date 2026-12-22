@@ -40,6 +40,12 @@ import { parseAgentProfileMetadataFields } from "../shared/agent-profile.js";
  *     caller identity/org scope so sibling app lists never cross tenants.
  *     Successful responses are cached for 60s; transient unavailable results
  *     are cached for 30s to avoid repeating failing directory requests.
+ *     After that, a caller's last successful list is answered at once for up
+ *     to 24h while one background request refreshes it. That list is also
+ *     kept in the shared cache, so a new instance or deploy starts with it.
+ *     When the directory refuses a caller, the shared copy is dropped and
+ *     each instance drops its own at its next refresh. Service-org lookups
+ *     (endpoint trust) keep their last list for 5 minutes, in memory only.
  *   - No secrets are ever logged.
  *
  * Bundled alongside `mountMCP` (no Node-only top-level imports). The A2A
@@ -59,8 +65,15 @@ export interface OrgApp {
 
 const SUCCESS_TTL_MS = 60_000;
 const UNAVAILABLE_TTL_MS = 30_000;
-const STALE_SUCCESS_TTL_MS = 5 * 60_000;
+const SHARED_STALE_TTL_MS = 24 * 60 * 60_000;
+// Service-org lookups decide which endpoints are trusted, so a removed app
+// must stop being trusted within minutes, not after a day-old shared list.
+const SERVICE_STALE_TTL_MS = 5 * 60_000;
 type CacheResult = OrgDirectoryFetchResult;
+interface LastAvailable {
+  apps: OrgApp[];
+  staleUntil: number;
+}
 interface CacheEntry {
   result: CacheResult;
   expiresAt: number;
@@ -86,9 +99,80 @@ export type OrgDirectoryFetchResult =
   | { status: "unavailable"; reason: OrgDirectoryUnavailableReason };
 
 const cache = new Map<string, CacheEntry>();
-const lastAvailable = new Map<string, { apps: OrgApp[]; staleUntil: number }>();
+const lastAvailable = new Map<string, LastAvailable>();
 const refreshing = new Map<string, Promise<unknown>>();
 const inFlight = new Map<string, Promise<OrgDirectoryFetchResult>>();
+const sharedWrites = new Set<Promise<unknown>>();
+
+let sharedLastAvailable:
+  | Promise<import("../cache/define-cache.js").Cache<LastAvailable>>
+  | undefined;
+function sharedLastAvailableCache() {
+  sharedLastAvailable ??= import("../cache/define-cache.js").then(
+    ({ defineCache }) =>
+      defineCache<LastAvailable>({
+        name: "org-directory-last-available",
+        ttlMs: SHARED_STALE_TTL_MS,
+        maxEntries: 1000,
+        shared: true,
+      }),
+  );
+  return sharedLastAvailable;
+}
+
+async function readLastAvailable(
+  key: string,
+  share: boolean,
+): Promise<LastAvailable | undefined> {
+  const local = lastAvailable.get(key);
+  if (local && local.staleUntil > Date.now()) return local;
+  if (!share) return undefined;
+  const shared = await (await sharedLastAvailableCache()).get(key);
+  if (!shared || shared.staleUntil <= Date.now()) return undefined;
+  lastAvailable.set(key, shared);
+  return shared;
+}
+
+function rememberLastAvailable(
+  key: string,
+  apps: OrgApp[],
+  share: boolean,
+): void {
+  const ttlMs = share ? SHARED_STALE_TTL_MS : SERVICE_STALE_TTL_MS;
+  const entry = { apps, staleUntil: Date.now() + ttlMs };
+  lastAvailable.set(key, entry);
+  if (!share) return;
+  trackSharedWrite(
+    sharedLastAvailableCache()
+      .then((shared) => shared.set(key, entry))
+      .catch((error) =>
+        console.error(
+          "[org-directory] could not share the directory list:",
+          error,
+        ),
+      ),
+  );
+}
+
+function forgetLastAvailable(key: string, share: boolean): void {
+  lastAvailable.delete(key);
+  if (!share) return;
+  trackSharedWrite(
+    sharedLastAvailableCache()
+      .then((shared) => shared.delete(key))
+      .catch((error) =>
+        console.error(
+          "[org-directory] could not drop a refused caller's list:",
+          error,
+        ),
+      ),
+  );
+}
+
+function trackSharedWrite(write: Promise<unknown>): void {
+  sharedWrites.add(write);
+  void write.finally(() => sharedWrites.delete(write));
+}
 
 export function resolveOrgDirectoryOrigin(
   env: NodeJS.ProcessEnv = process.env,
@@ -381,22 +465,24 @@ async function fetchOrgAppsAtBaseUrl(
       return true;
     });
 
-  const cachedResult = (key: string): OrgDirectoryFetchResult | undefined => {
+  const cachedResult = async (
+    key: string,
+  ): Promise<OrgDirectoryFetchResult | undefined> => {
     const cached = cache.get(key);
     const fresh =
       cached && cached.expiresAt > Date.now() ? cached.result : undefined;
     if (fresh?.status === "available") {
       return { status: "available", apps: stripSelf(fresh.apps) };
     }
-    return staleResult(key, fresh === undefined) ?? fresh;
+    return (await staleResult(key, fresh === undefined)) ?? fresh;
   };
-  const staleResult = (
+  const staleResult = async (
     key: string,
     refresh: boolean,
-  ): OrgDirectoryFetchResult | undefined => {
+  ): Promise<OrgDirectoryFetchResult | undefined> => {
     if (!serveStale) return undefined;
-    const stale = lastAvailable.get(key);
-    if (!stale || stale.staleUntil <= Date.now()) return undefined;
+    const stale = await readLastAvailable(key, shareStale);
+    if (!stale) return undefined;
     if (refresh && !refreshing.has(key)) {
       const refresh = fetchOrgAppsAtBaseUrl(opts, strictValidation, false)
         .catch(() => undefined)
@@ -408,6 +494,7 @@ async function fetchOrgAppsAtBaseUrl(
 
   let cacheKey: string | null = null;
   const serviceOrgId = opts?.serviceOrgId?.trim();
+  const shareStale = !serviceOrgId;
   if (serviceOrgId) {
     const serviceCacheKey = serviceScopedCacheKey(
       origin,
@@ -415,7 +502,7 @@ async function fetchOrgAppsAtBaseUrl(
       opts?.includeDirectoryApp,
       strictValidation,
     );
-    const cached = cachedResult(serviceCacheKey);
+    const cached = await cachedResult(serviceCacheKey);
     if (cached) return cached;
     cacheKey = serviceCacheKey;
   }
@@ -436,7 +523,7 @@ async function fetchOrgAppsAtBaseUrl(
         opts?.includeDirectoryApp,
         strictValidation,
       );
-      const cached = cachedResult(cacheKey);
+      const cached = await cachedResult(cacheKey);
       if (cached) return cached;
     }
 
@@ -449,6 +536,7 @@ async function fetchOrgAppsAtBaseUrl(
         key,
         opts?.includeDirectoryApp,
         strictValidation,
+        shareStale,
       ).finally(() => inFlight.delete(key));
       inFlight.set(key, request);
     }
@@ -500,6 +588,7 @@ async function requestOrgApps(
   cacheKey: string,
   includeDirectoryApp: boolean | undefined,
   strictValidation: boolean,
+  shareStale: boolean,
 ): Promise<OrgDirectoryFetchResult> {
   try {
     const [{ resolveVercelDeploymentProtectionHeaders }, { ssrfSafeFetch }] =
@@ -545,10 +634,7 @@ async function requestOrgApps(
           result: { status: "available", apps },
           expiresAt: Date.now() + SUCCESS_TTL_MS,
         });
-        lastAvailable.set(cacheKey, {
-          apps,
-          staleUntil: Date.now() + STALE_SUCCESS_TTL_MS,
-        });
+        rememberLastAvailable(cacheKey, apps, shareStale);
         return { status: "available", apps };
       }
       if (res.status === 401 && i < attempts.length - 1) continue;
@@ -569,7 +655,7 @@ async function requestOrgApps(
         unavailable.reason === "unauthorized" ||
         unavailable.reason === "authorization"
       ) {
-        lastAvailable.delete(cacheKey);
+        forgetLastAvailable(cacheKey, shareStale);
       }
       if (unavailable.reason === "server-error") {
         cache.set(cacheKey, {
@@ -621,6 +707,7 @@ export async function fetchOrgApps(
 
 export async function _settleOrgDirectoryRefreshes(): Promise<void> {
   await Promise.all(refreshing.values());
+  await Promise.all(sharedWrites);
 }
 
 export function _resetOrgDirectoryCache(): void {

@@ -125,6 +125,18 @@ describe("ReviewReactionBar chips", () => {
     }
   });
 
+  it("can display a single reaction count on a read-only chip", () => {
+    render(
+      <ReviewReactionBar
+        showSingleCount
+        reactions={[{ reaction: "👍", count: 1, reactedByMe: false }]}
+        onReact={vi.fn()}
+      />,
+    );
+    expect(chips()[0].disabled).toBe(true);
+    expect(chips()[0].textContent).toContain("1");
+  });
+
   it("reports the toggled state when a chip is pressed", () => {
     const onReact = vi.fn();
     render(

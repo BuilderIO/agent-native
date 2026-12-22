@@ -3,6 +3,7 @@ import { createHash } from "node:crypto";
 import { AgentConnectionRequiredError, fail } from "../action.js";
 import {
   getWorkspaceConnectionProvider,
+  isOwnerBoundOAuthProvider,
   type WorkspaceConnectionTemplateUse,
 } from "../connections/catalog.js";
 import {
@@ -41,6 +42,7 @@ import {
 } from "../oauth-tokens/index.js";
 import { resolveSecret } from "../server/credential-provider.js";
 import { resolveGoogleProviderCredentialCandidates } from "../server/google-oauth-credentials.js";
+import { verificationAccessToken } from "../server/google-verification.js";
 import { getCredentialContext } from "../server/request-context.js";
 import { mergeDefinitionsById } from "../shared/merge-by-id.js";
 import { parseRetryAfterMs } from "../shared/retry-after.js";
@@ -5639,15 +5641,30 @@ async function resolveOAuthBearerToken(options: {
     Boolean(options.auth.workspaceProvider);
   let token: string;
   try {
-    token = await getValidOAuthAccessToken({
-      oauthProvider: options.auth.oauthProvider,
-      accountId: account.accountId,
-      ownerEmail,
-      tokens,
-      requiredScopes: options.requiredScopes,
-      preserveTokensOnPermanentFailure: preserveSharedGoogleGrant,
-      salesforceLoginUrl: options.salesforceLoginUrl,
-    });
+    const verification = preserveSharedGoogleGrant
+      ? verificationAccessToken(
+          options.auth.workspaceProvider,
+          options.ctx.userEmail,
+          ownerEmail,
+          account.accountId,
+          options.requiredScopes,
+        )
+      : undefined;
+    token =
+      verification ??
+      (await getValidOAuthAccessToken({
+        oauthProvider: options.auth.oauthProvider,
+        accountId: account.accountId,
+        ownerEmail,
+        tokens,
+        ...(options.requiredScopes
+          ? { requiredScopes: options.requiredScopes }
+          : {}),
+        preserveTokensOnPermanentFailure: preserveSharedGoogleGrant,
+        ...(options.salesforceLoginUrl !== undefined
+          ? { salesforceLoginUrl: options.salesforceLoginUrl }
+          : {}),
+      }));
   } catch (error) {
     if (error instanceof PersonalOAuthReauthorizationError) {
       return throwWorkspaceConnectionRequired({
@@ -5766,7 +5783,7 @@ async function resolveOptionalConnectionBoundOAuthBearerToken(options: {
       provider: options.workspaceProvider,
       connectionId: requestedConnectionId,
       accountId: requestedAccountId,
-      ...(options.workspaceProvider === "bigquery"
+      ...(isOwnerBoundOAuthProvider(options.workspaceProvider)
         ? { connectionOwnerEmail: options.ctx.userEmail }
         : {}),
       requireConnected: true,

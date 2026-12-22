@@ -1515,6 +1515,8 @@ const messages: ToolkitAgentChatTranslation = {
     "Me detuve antes de repetir una acción de escritura porque un intento anterior podría haber guardado cambios y no pude confirmar el resultado. Comprueba qué se guardó antes de volver a intentarlo.",
   "errorMessages.runUnverified":
     "Este chat perdió el rastro del agente, que puede seguir ejecutándose. Recarga para ver su progreso.",
+  "errorMessages.credentialStoreLookupFailed":
+    "No se pudieron leer tus conexiones guardadas. Vuelve a conectar la conexión si el problema continúa.",
   "errorMessages.runSignedOut":
     "Cerraste sesión, así que este chat no puede seguir al agente. Vuelve a iniciar sesión y recarga.",
   "errorMessages.malformedRequestAttachment":
@@ -1540,6 +1542,10 @@ const messages: ToolkitAgentChatTranslation = {
   "errorMessages.providerTransientRejection":
     "El proveedor de IA rechazó temporalmente esta solicitud. Esto suele resolverse en menos de un minuto: vuelve a intentarlo.",
   "errorMessages.startNewChat": "Iniciar un chat nuevo",
+  "errorMessages.outOfCreditsUntil":
+    "Te has quedado sin créditos hasta {{time}}. Los mensajes al agente necesitan créditos.",
+  "errorMessages.workspaceOutOfCreditsUntil":
+    "Tu espacio de trabajo se ha quedado sin créditos hasta {{time}}. El agente necesita créditos para responder.",
   "errorMessages.addCreditsInBuilder": "Añadir créditos en Builder",
   "feedback.inaccurate": "Impreciso",
   "feedback.keyboardHint": "{{shortcut}} Enter para enviar",
@@ -3276,6 +3282,8 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsResources.skills.import.oneZip":
     "Añade un solo archivo ZIP o .skill cada vez.",
   "settingsResources.skills.import.readFailed": "No se pudo leer {{name}}.",
+  "settingsResources.skills.import.timedOut":
+    "La lectura tardó demasiado. Vuelve a intentarlo o enlaza la carpeta de una sola habilidad.",
   "settingsResources.skills.import.tooManyFiles":
     "Son {{files}} archivos, más del límite de 300.",
   "settingsResources.skills.import.tooLarge":
@@ -4248,6 +4256,7 @@ const messages: ToolkitAgentChatTranslation = {
   "sqlDashboard.chartPointLimitNewest":
     "Se muestran los {{shown}} puntos más recientes de {{total}}",
   "sqlDashboard.waterfallTotal": "Total",
+  "sqlDashboard.subtotalLabel": "Total",
   "sqlDashboard.waterfallSubtotal": "Subtotal",
   "sqlDashboard.waterfallIncrease": "Aumento",
   "sqlDashboard.waterfallDecrease": "Disminución",
@@ -4264,6 +4273,11 @@ const messages: ToolkitAgentChatTranslation = {
   "sqlDashboard.rowsNotDrawnMissingEndpoint":
     "Filas sin dibujar (sin columnas de origen y destino): {{formattedCount}}",
   "sqlDashboard.collapseDescription": "Contraer descripción",
+  "sqlDashboard.columnConditionalFormat": "Colorear según el valor",
+  "sqlDashboard.columnConditionalFormatOff": "Desactivado",
+  "sqlDashboard.columnConditionalFormatHigherBetter": "Más alto es mejor",
+  "sqlDashboard.columnConditionalFormatLowerBetter": "Más bajo es mejor",
+  "sqlDashboard.columnConditionalFormatRules": "Reglas personalizadas",
   "sqlDashboard.columnFormat": "Formato",
   "sqlDashboard.columnFormatCurrency": "Moneda",
   "sqlDashboard.columnFormatDate": "Fecha",
@@ -4278,6 +4292,7 @@ const messages: ToolkitAgentChatTranslation = {
   "sqlDashboard.columnShow": 'Mostrar "{{name}}"',
   "sqlDashboard.columnShowHidden": "Mostrar columnas ocultas",
   "sqlDashboard.drilldownChartPoints": "Puntos del gráfico",
+  "sqlDashboard.metricShowRows": "Mostrar los datos de este número",
   "sqlDashboard.drilldownNextPage": "Página siguiente de puntos del gráfico",
   "sqlDashboard.drilldownPageRange": "Mostrando {{start}}–{{end}} de {{total}}",
   "sqlDashboard.drilldownPreviousPage": "Página anterior de puntos del gráfico",

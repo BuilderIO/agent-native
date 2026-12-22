@@ -722,6 +722,8 @@ const messages: ToolkitAgentChatTranslation = {
     "由於先前的嘗試可能已經儲存了變更，而我無法確認結果，因此我在再次執行寫入操作前停止了。請先檢查已儲存的內容，再重試。",
   "errorMessages.runUnverified":
     "此對話已無法追蹤代理，它可能仍在執行。請重新載入以查看進度。",
+  "errorMessages.credentialStoreLookupFailed":
+    "無法讀取您儲存的連線。如果問題仍然存在，請重新連線。",
   "errorMessages.runSignedOut":
     "您已登出，因此此對話無法追蹤代理。請重新登入，然後重新載入。",
   "errorMessages.malformedRequestAttachment":
@@ -745,6 +747,10 @@ const messages: ToolkitAgentChatTranslation = {
   "errorMessages.providerTransientRejection":
     "AI 供應商暫時拒絕了這個請求。這種情況通常會在一分鐘內恢復,請重試。",
   "errorMessages.startNewChat": "開始新聊天",
+  "errorMessages.outOfCreditsUntil":
+    "你的點數已用完，將於 {{time}} 恢復。傳送訊息給代理程式需要點數。",
+  "errorMessages.workspaceOutOfCreditsUntil":
+    "你的工作區點數已用完，將於 {{time}} 恢復。代理程式需要點數才能回覆。",
   "errorMessages.addCreditsInBuilder": "在 Builder 中新增點數",
   "feedback.inaccurate": "不準確",
   "feedback.keyboardHint": "{{shortcut}} Enter 送出",
@@ -2830,6 +2836,8 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsResources.skills.import.oneZip":
     "一次只能新增一個 ZIP 或 .skill 檔案。",
   "settingsResources.skills.import.readFailed": "無法讀取 {{name}}。",
+  "settingsResources.skills.import.timedOut":
+    "讀取時間太長。請重試，或貼上單一技能資料夾的連結。",
   "settingsResources.skills.import.tooManyFiles":
     "共有 {{files}} 個檔案，超過 300 個的上限。",
   "settingsResources.skills.import.tooLarge":
@@ -3676,6 +3684,7 @@ const messages: ToolkitAgentChatTranslation = {
   "sqlDashboard.chartPointLimitNewest":
     "顯示 {{total}} 個資料點中最新的 {{shown}} 個",
   "sqlDashboard.waterfallTotal": "總計",
+  "sqlDashboard.subtotalLabel": "總計",
   "sqlDashboard.waterfallSubtotal": "小計",
   "sqlDashboard.waterfallIncrease": "增加",
   "sqlDashboard.waterfallDecrease": "減少",
@@ -3692,6 +3701,11 @@ const messages: ToolkitAgentChatTranslation = {
   "sqlDashboard.rowsNotDrawnMissingEndpoint":
     "未繪製的列（沒有來源欄和目標欄）：{{formattedCount}}",
   "sqlDashboard.collapseDescription": "折疊說明",
+  "sqlDashboard.columnConditionalFormat": "依值著色",
+  "sqlDashboard.columnConditionalFormatOff": "關閉",
+  "sqlDashboard.columnConditionalFormatHigherBetter": "越高越好",
+  "sqlDashboard.columnConditionalFormatLowerBetter": "越低越好",
+  "sqlDashboard.columnConditionalFormatRules": "自訂規則",
   "sqlDashboard.columnFormat": "格式",
   "sqlDashboard.columnFormatCurrency": "貨幣",
   "sqlDashboard.columnFormatDate": "日期",
@@ -3706,6 +3720,7 @@ const messages: ToolkitAgentChatTranslation = {
   "sqlDashboard.columnShow": '顯示"{{name}}"',
   "sqlDashboard.columnShowHidden": "顯示隱藏的欄位",
   "sqlDashboard.drilldownChartPoints": "圖表資料點",
+  "sqlDashboard.metricShowRows": "顯示此數字的資料",
   "sqlDashboard.drilldownNextPage": "下一頁圖表資料點",
   "sqlDashboard.drilldownPageRange":
     "顯示第 {{start}}–{{end}} 項，共 {{total}} 項",

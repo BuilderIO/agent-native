@@ -4,7 +4,6 @@ import { creativeContextMessagesByLocale } from "@agent-native/creative-context/
 import { commentAttributionMessagesByLocale } from "../shared/comment-attribution-messages";
 import { agentContextMessagesByLocale } from "./agent-context-messages";
 import { analyticsChartMessagesByLocale } from "./analytics-chart-messages";
-import { analyticsSourceMessagesByLocale } from "./analytics-source-messages";
 import { backlinkMessagesByLocale } from "./backlink-messages";
 import { builderAutosaveMessagesByLocale } from "./builder-autosave-messages";
 import { clipEmbedMessagesByLocale } from "./clip-embed-messages";
@@ -59,13 +58,27 @@ const databaseMessages = {
   githubLinkTitle: "Link a GitHub folder",
   githubNewCollectionTitle: "New collection from a GitHub folder",
   githubLinkDescription:
-    "Its documents show up here as read-only pages and update on their own when the files change on GitHub.",
+    "Its documents show up here as pages and update on their own when the files change on GitHub.",
   githubNewCollectionDescription:
-    "Content makes a collection named after the folder. Its documents show up there as read-only pages and update on their own when the files change on GitHub.",
+    "Content makes a collection named after the folder. Its documents show up there as pages and update on their own when the files change on GitHub.",
   githubLinkUrlLabel: "GitHub folder link",
   githubLinkUrlHelp:
     "On GitHub, open the folder and copy the address from your browser.",
   githubLinkCheck: "Check folder",
+  githubModeHeading: "Editing",
+  githubModeViewOnly: "View only",
+  githubModeViewOnlyHelp: "To change a page, edit its file on GitHub.",
+  githubModeReview: "Review before write-back",
+  githubModeReviewHelp:
+    "People edit pages here. Content's GitHub bot proposes their edits in a pull request, and each push merges with them.",
+  githubModeBotNotInstalled:
+    "Editing here needs Content's GitHub bot on this repository.",
+  githubModeInstallBot: "Install the bot on GitHub",
+  githubModeCheckAgain: "Check again",
+  githubModeBotSuspended:
+    "Content's GitHub bot is suspended on this repository. Someone who manages the repository can turn it back on in GitHub's settings.",
+  githubModeBotUnreachable:
+    "Couldn't check Content's GitHub bot on this repository.",
   githubLinkReading: "Reading the folder on GitHub…",
   githubConnectChecking: "Checking your GitHub connection…",
   githubConnectPrompt:
@@ -214,6 +227,8 @@ const databaseMessages = {
   sourceNoDetailsChosen: "No details chosen yet.",
   sourceLoadingPageContent: "Loading page content, {{done}} of {{total}}",
   sourceEditingGitHub: "You can’t edit these pages here. Edit them on GitHub.",
+  sourceEditingGitHubReview:
+    "Edit these pages here. If Content's GitHub bot is installed on this repository, it proposes those edits in a pull request. Each push to GitHub merges with them.",
   sourceEditingNotion:
     "You can’t edit Notion’s details here. Edit them in Notion.",
   sourceEditingBuilderDetails:
@@ -238,6 +253,8 @@ const databaseMessages = {
   sourceMatchedOn: "Pages are matched on {{field}}.",
   sourceMatchedOnIgnoringCase:
     "Pages are matched on {{field}}, ignoring capitals.",
+  sourceAmbiguousMatch:
+    "Some cells are blank because more than one source row matches. Check the match field for duplicates.",
   sourceMatchedOnCustom: "Pages are matched on {{field}} with a custom rule.",
   sourceUnlinkKeepsPages: "The pages stay here and become yours to edit.",
   sourceUnlinkKeepsDetailPages: "The pages stay here and stay yours to edit.",
@@ -1155,6 +1172,8 @@ const editorMediaMessages = {
   imageAdded: "Image added",
   imagesAdded: "Images added",
   imageBroken: "Image could not be loaded",
+  audioBroken: "Audio could not be loaded",
+  videoBroken: "Video could not be loaded",
   imageCopied: "Image copied.",
   imageDownloadStarted: "Image download started.",
   imageLinkHint: "Works with any image from the web",
@@ -1801,6 +1820,8 @@ const enUS = {
       "Its words were edited after you accepted it, so it's still accepted. Edit the text back yourself.",
     suggestionUndoAcceptDecidedAgain:
       "It was reopened or accepted again since, so it's left as it is.",
+    suggestionRedoAcceptChanged:
+      "It changed after you undid accepting it, so it's left as it is.",
     suggestionDecisionReverted:
       "It's back to pending. Anything you typed since is kept.",
     proposalDecisionReverted:
@@ -1933,6 +1954,31 @@ const enUS = {
     githubSourceReadOnly:
       "View only. This page follows a file in GitHub and updates after each push.",
     githubSourceOpenFile: "Open in GitHub",
+    githubSourceReview:
+      "This page follows a file in GitHub. If Content's GitHub bot is installed on the repository, it proposes edits made here in a pull request. Each push merges with those edits.",
+    githubSourceConflict:
+      "A push to GitHub changed something that was also edited here, so this page kept its edits and skipped that version of the file.",
+    githubSourceUseFile: "Use GitHub's version",
+    githubSourceUseFileConfirmTitle: "Use GitHub's version of this page?",
+    githubSourceUseFileConfirmBody:
+      "The page's text, title and columns become the file's. Earlier text and the title stay in History; earlier column values don't.",
+    githubSourceTakingFile: "Taking GitHub's version…",
+    githubSourceUseFileFailed: "Couldn't take GitHub's version. Try again.",
+    githubSourceUseFileQueued:
+      "Content will take GitHub's version at the next sync, unless someone edits the page first.",
+    githubSourceTryAgain: "Try again",
+    githubSourceUseFileHeldAgain:
+      "The page was edited after you asked, so Content kept those edits and didn't take GitHub's version.",
+    githubSourceReviewSends:
+      "This page follows a file in GitHub. Edits here go to a pull request, and each push merges with them.",
+    githubWriteBackInPullRequest: "In PR #{{number}}",
+    githubWriteBackWaiting: "New edits waiting",
+    githubWriteBackWaitingReason:
+      "New edits to this page are waiting to be sent to GitHub.",
+    githubWriteBackRefused: "New edits not sent",
+    githubWriteBackRefusedReason:
+      "New edits to this page can't be sent to GitHub.",
+    githubWriteBackLine: "See line {{line}} of the file.",
     syncedPageBuilder: "This page comes from the {{name}} model in Builder.",
     syncedPageBuilderReadOnly: "Edits here aren’t sent to Builder.",
     syncedPageBuilderStageOnly:
@@ -2507,10 +2553,12 @@ const enUS = {
   publicDocument: {
     chat: "Chat",
     freeAndOpenSource: "Free and open source on GitHub",
+    openToRead: "Open this page in Content to read it.",
     pagePath: "Page path",
     privateDescription:
       "Ask the owner to share it with your account or workspace before opening this link.",
     privateTitle: "This document is private",
+    restInContent: "This is the start of the page. The rest is in Content.",
     signIn: "Sign in",
     signUp: "Sign up",
     signUpFree: "Sign up free",
@@ -2716,7 +2764,6 @@ const enUS = {
   contentImport: importMessagesByLocale["en-US"],
   clipEmbed: clipEmbedMessagesByLocale["en-US"],
   analyticsChart: analyticsChartMessagesByLocale["en-US"],
-  analyticsSource: analyticsSourceMessagesByLocale["en-US"],
   linkCard: linkCardMessagesByLocale["en-US"],
   formCanvas: formCanvasMessagesByLocale["en-US"],
   formShare: formShareMessagesByLocale["en-US"],
@@ -2794,7 +2841,6 @@ function mergeMessages(overrides: PartialMessages): Messages {
     contentImport: enUS.contentImport,
     clipEmbed: enUS.clipEmbed,
     analyticsChart: enUS.analyticsChart,
-    analyticsSource: enUS.analyticsSource,
     linkCard: enUS.linkCard,
     formCanvas: enUS.formCanvas,
     formShare: enUS.formShare,
@@ -3330,7 +3376,6 @@ function mergeMessagesForLocale(
     contentImport: importMessagesByLocale[locale],
     clipEmbed: clipEmbedMessagesByLocale[locale],
     analyticsChart: analyticsChartMessagesByLocale[locale],
-    analyticsSource: analyticsSourceMessagesByLocale[locale],
     linkCard: linkCardMessagesByLocale[locale],
     formCanvas: formCanvasMessagesByLocale[locale],
     formShare: formShareMessagesByLocale[locale],

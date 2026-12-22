@@ -24,9 +24,11 @@ function walk(dir) {
   }
   return files;
 }
+const COPIED_EXTENSIONS = new Set([".css", ".wgsl", ".mjs"]);
+
 for (const sourceFile of walk("src")) {
   const extension = extname(sourceFile);
-  if (extension !== ".css" && extension !== ".wgsl") continue;
+  if (!COPIED_EXTENSIONS.has(extension)) continue;
   const output = join("dist", relative("src", sourceFile));
   mkdirSync(dirname(output), { recursive: true });
   copyFileSync(sourceFile, output);
@@ -61,8 +63,7 @@ for (const sourceFile of walk("src")) {
   if (
     extension !== ".ts" &&
     extension !== ".tsx" &&
-    extension !== ".css" &&
-    extension !== ".wgsl"
+    !COPIED_EXTENSIONS.has(extension)
   ) {
     continue;
   }
@@ -84,8 +85,8 @@ for (const sourceFile of walk("src")) {
     continue;
   }
 
-  if (extension === ".css") {
-    const output = join("dist", `${withoutExtension}.css`);
+  if (extension === ".css" || extension === ".mjs") {
+    const output = join("dist", relativeSource);
     if (!existsSync(output)) missing.push(output);
     continue;
   }

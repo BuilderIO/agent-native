@@ -72,6 +72,18 @@ describe("AgentKit root entrypoint", () => {
     ]);
   });
 
+  it("gives every subpath a default condition so CommonJS require() resolves", () => {
+    for (const [subpath, conditions] of Object.entries(
+      manifest().exports ?? {},
+    )) {
+      const { import: esm } = conditions as { import?: string };
+      expect({ subpath, ...(conditions as object) }).toHaveProperty(
+        "default",
+        esm,
+      );
+    }
+  });
+
   it("keeps React and Toolkit out of the headless package", () => {
     const pkg = manifest();
 
@@ -108,6 +120,7 @@ describe("AgentKit root entrypoint", () => {
     expect(manifest().exports?.["./client"]).toEqual({
       types: "./dist/client/index.d.ts",
       import: "./dist/client/index.js",
+      default: "./dist/client/index.js",
     });
   });
 });

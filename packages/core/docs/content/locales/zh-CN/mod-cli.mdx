@@ -1,0 +1,39 @@
+---
+title: "Mod CLI"
+description: "使用命令行下载开源应用、应用模组并运行你自己的副本。"
+---
+
+# Mod CLI
+
+这些[技能](/docs/skills/)会替你运行此 CLI。编写脚本或想自己执行每一步时，可以直接使用它。
+
+## 设置 CLI {#setup}
+
+Node.js ≥ 22.18 · Git · T3 Code (Node.js 26.14.0, pnpm 12.26.0) · OpenCode (Bun 1.4.4)
+
+```bash
+npx an-mod@latest t3-code simple-sidebar
+```
+
+使用 `--plan` 预览更改，用 `--dir <parent>` 指定父目录，用 `--foreground` 等待应用退出。
+
+## 试用 Paste table {#paste-table}
+
+Excalidraw · Node.js 22.18+ (22.x) · Yarn Classic 1.22.22
+
+运行脚本前请先查看 [Excalidraw 源码](https://github.com/excalidraw/excalidraw)。
+
+```bash
+npx an-mod install excalidraw
+npx an-mod find "paste table"
+npx an-mod add excalidraw-paste-table --plan
+```
+
+在计划中检查目标、文件和基线。符合预期后，应用补丁并启动结果。
+
+```bash
+npx an-mod add excalidraw-paste-table
+npx an-mod open excalidraw
+```
+
+复制两行单元格，把它们粘贴到画布上并选择**表格**。编辑一个单元格以确认表格可用。要撤销上一次更改，请运行 `npx an-mod rollback --repo excalidraw`。

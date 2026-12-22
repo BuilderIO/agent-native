@@ -11,8 +11,6 @@ import { eq } from "drizzle-orm";
 import { H3 } from "h3";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 
-import { firstRow } from "./first-row.js";
-
 const owners = vi.hoisted(() => new Map<string, string>());
 const session = vi.hoisted(() => ({ email: "" }));
 const notify = vi.hoisted(() => ({
@@ -160,12 +158,11 @@ function stored(images: string | null) {
 }
 
 async function storedImages(commentId: string) {
-  const rows = await db
-    .select({ attachmentsJson: schema.documentComments.attachmentsJson })
-    .from(schema.documentComments)
-    .where(eq(schema.documentComments.id, commentId));
-  expect(rows).toHaveLength(1);
-  return firstRow(rows)?.attachmentsJson ?? null;
+  const { storedComment } =
+    await import("./document-comment-mirror.test-fixture.js");
+  const comment = await storedComment(commentId);
+  expect(comment).toBeDefined();
+  return comment?.attachmentsJson ?? null;
 }
 
 async function status(id: string, email = "", query = "") {
@@ -338,7 +335,7 @@ describe("comment images", () => {
       attachmentsJson: JSON.stringify([image(id)]),
     });
     const { copyDocumentComments } =
-      await import("./document-comment-mirror.js");
+      await import("./document-comment-mirror.test-fixture.js");
     await copyDocumentComments(doc);
     expect(await status(id, VIEWER)).toBe(404);
     const listed = await as(VIEWER, () =>
