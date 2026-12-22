@@ -232,7 +232,7 @@ export const excelAlternatives: AlternativesGuide = {
           },
           {
             q: "Will GridCraft keep the macros in my file?",
-            a: "Not if you save from the web version, which is the one in our Store. It saves .xlsx files, and those can’t hold macros. GridCraft’s command-line tool, which works without opening the app, kept them when we tried it. We haven’t tested saving from the desktop app, so keep the original.",
+            a: "Not if you save from the web version, which is the one in our Store. It saves .xlsx files, and those can’t hold macros. GridCraft’s command-line tool, which works without opening the app, kept them when we tried it. We haven’t tested whether the desktop app does, so keep the original.",
             sources: [
               [
                 "GridCraft’s file format notes",
