@@ -7,6 +7,8 @@ export const rustyfiles: AppGuide = {
   path: "/apps/reviews/rustyfiles/",
   title: "RustyFiles review 2027: Should your Mac have a second Finder?",
   description:
+    "RustyFiles suits people who move files between two folders or pull single files out of ZIPs. Its Mac version is a beta, so keep using Finder too.",
+  intro:
     "You’ve got a folder of photographs, a folder of captions and a ZIP from someone else. In Finder that’s three windows. In RustyFiles it’s one. That’s tempting if you sort big projects, with one thing to know first: on the Mac, this is still a beta.",
   edition: "Tested December 2026 · RustyFiles 1.3.3 · macOS 26 or later",
   choice: "A free, open-source file manager with two panes",
