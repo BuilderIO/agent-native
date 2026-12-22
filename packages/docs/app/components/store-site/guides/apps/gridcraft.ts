@@ -420,7 +420,7 @@ export const gridcraft: AppGuide = {
     "Reports about GridCraft from Reddit, Hacker News, Bluesky, app reviews and blogs count as user feedback. Bug reports and its makers’ own Reddit community don’t, because each leans one way.",
   method: [
     [
-      "GridCraft is one of the apps in our Store. We looked for the problems people report as well as what works. We changed one cell in each of 19 public workbooks, saved them from GridCraft’s web version and opened the results in Excel for Mac. We built the same PivotTable and XLOOKUP in Excel and in GridCraft’s Mac app. Everyday formulas, ordinary charts, opening and saving Excel files, and what happens to macros were checked in use too. Lost PivotTable fields, sorting and filtering, live editing, Power Query and desktop app problems come from GridCraft’s documentation and public reports, linked beside each section.",
+      "GridCraft is one of the apps in our Store. We looked for the problems people report as well as what works. We changed one cell in each of 20 public workbooks, saved them from GridCraft’s web version and opened the results in Excel for Mac. We built the same PivotTable and XLOOKUP in Excel and in GridCraft’s Mac app. Everyday formulas, ordinary charts, opening and saving Excel files, and what happens to macros were checked in use too. Lost PivotTable fields, sorting and filtering, live editing, Power Query and desktop app problems come from GridCraft’s documentation and public reports, linked beside each section.",
     ],
   ],
   activity:
