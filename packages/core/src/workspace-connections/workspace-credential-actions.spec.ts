@@ -34,13 +34,18 @@ const input = {
 const frontend = { caller: "frontend" as const };
 beforeEach(() => {
   vi.clearAllMocks();
+  // Credential writes need a signed-in caller.
+  vi.stubEnv("AGENT_USER_EMAIL", "owner@example.com");
   state.create.mockResolvedValue({ connectionId: "created-source" });
   state.findCreatedConnection.mockResolvedValue({
     connectionId: "created-source",
   });
   state.archiveCreatedConnection.mockResolvedValue({ archived: true });
 });
-afterEach(() => vi.restoreAllMocks());
+afterEach(() => {
+  vi.restoreAllMocks();
+  vi.unstubAllEnvs();
+});
 it("private frontend creation returns only the native connection identity", async () => {
   const actions = createWorkspaceCredentialActions(options);
   await expect(actions.create.run(input, frontend)).resolves.toEqual({

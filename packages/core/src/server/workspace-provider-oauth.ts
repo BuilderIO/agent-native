@@ -78,6 +78,10 @@ import {
   workspaceOAuthFlowCookieName,
   type OAuthStatePayload,
 } from "./google-oauth.js";
+import {
+  PRIVILEGED_OPERATION_REFUSED_MESSAGE,
+  refusesPrivilegedOAuthCallback,
+} from "./privileged-operation.js";
 import { queryEchoSafeRedirect } from "./query-echo-safe-redirect.js";
 import { runWithRequestContext } from "./request-context.js";
 
@@ -652,6 +656,9 @@ export async function handleWorkspaceProviderOAuthCallback(
   if (getMethod(event) !== "GET") return methodNotAllowed(event);
   const session = await getSession(event);
   if (!session?.email) return unauthorized(event);
+  if (refusesPrivilegedOAuthCallback(session.email, event)) {
+    return oauthFlowFailure(event, 403, PRIVILEGED_OPERATION_REFUSED_MESSAGE);
+  }
   const query = getQuery(event);
   const code = text(query.code);
   const stateParam = text(query.state);

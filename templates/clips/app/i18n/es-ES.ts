@@ -1321,6 +1321,10 @@ const messages = {
     clear: "Borrar filtros",
   },
   libraryGrid: {
+    addToSpace: "Añadir a un espacio",
+    addedToSpace: "Grabaciones añadidas al espacio ({{count}})",
+    addToSpaceFailed:
+      "Grabaciones que no se pudieron añadir al espacio ({{count}})",
     spaceRoot: "Raíz del espacio",
     libraryRoot: "Raíz de la biblioteca",
     engagement: "Interacción",
@@ -1546,6 +1550,7 @@ const messages = {
     transcript: "Transcripción",
     comment: "Comentario",
     titleOrDescription: "Título o descripción",
+    meaning: "Relacionado por significado",
     matchAt: "Coincidencia en {{time}} del video",
   },
   organizationSwitcher: {
@@ -1819,6 +1824,10 @@ const messages = {
     editLabel: "Edit clip title",
   },
   chapterList: {
+    intro: "Introducción",
+    copyChapters: "Copiar capítulos",
+    loopSelection: "Repetir selección",
+    stopLoop: "Detener repetición",
     add: "Añadir capítulos",
     editLabel: "Editar capítulos",
     placeholder: "0:00 Introducción\n1:30 Siguiente sección",
@@ -2294,6 +2303,7 @@ const messages = {
     flowSavingHistory: "Guardando en el historial…",
     flowPasted: "Pegado",
     flowCopied: "Copiado al portapapeles",
+    flowAlsoOnClipboard: "También copiado al portapapeles",
     flowPastedHistoryFailed: "Pegado, pero no se guardó en el historial",
     flowCopiedHistoryFailed: "Copiado, pero no se guardó en el historial",
     flowHistoryNotSaved: "El dictado no se guardó en el historial",

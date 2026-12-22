@@ -10,6 +10,14 @@ import {
   normalizeAgentDynamicSuggestionsConfig,
   useAgentDynamicSuggestionsResult,
 } from "./dynamic-suggestions.js";
+import {
+  reportStreamConnected,
+  resetStreamConnectedForTests,
+} from "./sync-stream-state.js";
+import {
+  _resetChangeVersionStoreForTests,
+  bumpChangeVersion,
+} from "./use-change-version.js";
 import type { ChatThreadScope } from "./use-chat-threads.js";
 
 describe("buildDynamicAgentSuggestions", () => {
@@ -186,6 +194,7 @@ describe("useAgentDynamicSuggestionsResult", () => {
   let fetchGate: Promise<void>;
 
   beforeEach(() => {
+    _resetChangeVersionStoreForTests();
     vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
     fetchGate = new Promise((resolve) => {
       releaseFetches = resolve;
@@ -230,6 +239,63 @@ describe("useAgentDynamicSuggestionsResult", () => {
 
     expect(probe().dataset.loading).toBe("false");
     expect(probe().dataset.suggestions).toBe("Static prompt");
+  });
+
+  it("reloads for this tab's context keys, not for other app-state writes", async () => {
+    let loading = true;
+    function TabProbe() {
+      loading = useAgentDynamicSuggestionsResult({
+        browserTabId: "tab-1",
+      }).isLoading;
+      return null;
+    }
+    // A keyed write bumps both the source and its key, as the sync stream does.
+    const write = (key: string, version: number) =>
+      act(() => {
+        bumpChangeVersion("app-state", version);
+        bumpChangeVersion(`app-state:${key}`, version);
+      });
+    act(() => {
+      root.render(React.createElement(TabProbe));
+    });
+    releaseFetches();
+    await vi.waitFor(() => expect(loading).toBe(false));
+
+    write("native-render-context:tab-1", 1);
+    expect(loading).toBe(false);
+
+    write("navigation:tab-1", 2);
+    expect(loading).toBe(true);
+    await vi.waitFor(() => expect(loading).toBe(false));
+  });
+
+  it("reloads on a timer only while no sync stream is connected", async () => {
+    vi.useFakeTimers();
+    const stream = {};
+    try {
+      reportStreamConnected(stream, true);
+      act(() => {
+        root.render(React.createElement(SuggestionsProbe));
+      });
+      releaseFetches();
+      await act(() => vi.advanceTimersByTimeAsync(0));
+      const reads = () => vi.mocked(fetch).mock.calls.length;
+      const afterMount = reads();
+      expect(afterMount).toBeGreaterThan(0);
+
+      await act(() => vi.advanceTimersByTimeAsync(90_000));
+      expect(reads()).toBe(afterMount);
+
+      act(() => reportStreamConnected(stream, false));
+      await act(() => vi.advanceTimersByTimeAsync(31_000));
+      expect(reads()).toBeGreaterThan(afterMount);
+    } finally {
+      resetStreamConnectedForTests();
+      act(() => root.unmount());
+      root = createRoot(container);
+      await vi.runAllTimersAsync();
+      vi.useRealTimers();
+    }
   });
 
   it("refreshes suggestions when scoped context changes", async () => {

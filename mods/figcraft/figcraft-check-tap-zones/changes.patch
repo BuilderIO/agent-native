@@ -1,0 +1,709 @@
+diff --git a/crates/ui-egui/src/panels/dev_mode.rs b/crates/ui-egui/src/panels/dev_mode.rs
+index 37d9169..c8d8496 100644
+--- a/crates/ui-egui/src/panels/dev_mode.rs
++++ b/crates/ui-egui/src/panels/dev_mode.rs
+@@ -6,6 +6,9 @@
+ //! (links for developers), measurements kept on the canvas and the plugins that only read the
+ //! document.
+ 
++mod tap_zones;
++pub use tap_zones::{FlaggedItem, HotspotInfo, TapCollision, TapZoneAudit, TapZonesState};
++
+ use egui::{Align2, Color32, CornerRadius, Id, Rect, Sense, Stroke, StrokeKind, Ui, pos2, vec2};
+ use figcraft_doc::{Annotation, AnnotationCategory, CodeLink, DevStatus, Document, NodeId};
+ use figcraft_engine::annotations::{self, PINNABLE, Pinnable};
+@@ -110,6 +113,7 @@ pub struct DevUi {
+     focus_key: Option<(u64, u64)>,
+     code: Option<((u64, u64, NodeId, CodeLang), String)>,
+     playground: Playground,
++    pub tap_zones: TapZonesState,
+ }
+ 
+ /// The component playground of the Inspect tab: the layer it is for, the property values tried
+@@ -139,6 +143,7 @@ fn active(app: &FigApp) -> bool {
+ /// The annotations on the current page as callouts beside their layers (Inspect tab only).
+ pub fn draw(app: &mut FigApp, painter: &egui::Painter) {
+     if !active(app) {
++        tap_zones::refresh(app);
+         return;
+     }
+     let Ok(ds) = app.session.ds() else { return };
+@@ -197,6 +202,11 @@ pub fn draw(app: &mut FigApp, painter: &egui::Painter) {
+             y = rect.max.y + 6.0;
+         }
+     }
++    tap_zones::draw(app, painter);
++}
++
++pub fn escape_tap_zones(app: &mut FigApp) -> bool {
++    tap_zones::escape(app)
+ }
+ 
+ /// Bring the current page's measurements up to date (when the document, its revision or the page
+@@ -894,7 +904,8 @@ pub fn measurements_section(app: &mut FigApp, ui: &mut Ui, doc: &Document, sel:
+     let t = Tokens::get(ui.ctx());
+     let first = sel.first().copied().filter(|id| doc.node(*id).is_some_and(|n| !n.is_page()));
+     let rows: Vec<&Placed> = app.ui.dev.measured.iter().filter(|m| first.is_none_or(|id| m.touches(id))).collect();
+-    if first.is_none() && rows.is_empty() {
++    let show_tap_zones = app.ui.dev.tap_zones.active || tap_zones::page_has_hotspots(doc, app.session.ds().map(|d| d.page).unwrap_or(NodeId(0)));
++    if first.is_none() && rows.is_empty() && !show_tap_zones {
+         return;
+     }
+     let mut action: Option<(&str, serde_json::Value)> = None;
+@@ -931,6 +942,7 @@ pub fn measurements_section(app: &mut FigApp, ui: &mut Ui, doc: &Document, sel:
+     if let Some((cmd, params)) = action {
+         app.run(cmd, params);
+     }
++    tap_zones::section_ui(app, ui);
+     ui.add_space(4.0);
+ }
+ 
+diff --git a/crates/ui-egui/src/panels/dev_mode/tap_zones.rs b/crates/ui-egui/src/panels/dev_mode/tap_zones.rs
+new file mode 100644
+index 0000000..6a26baf
+--- /dev/null
++++ b/crates/ui-egui/src/panels/dev_mode/tap_zones.rs
+@@ -0,0 +1,629 @@
++//! Dev Mode tap zone audit: checks prototype hotspot rectangles against a minimum target size
++//! (44x44 or 48x48), highlights only undersized hotspots and collisions where enlarged hit areas
++//! would overlap, and jumps to each flagged hotspot or pair via existing canvas selection.
++
++use std::collections::HashSet;
++
++use egui::{Align2, Color32, CornerRadius, Pos2, Rect, Sense, Shape, Stroke, StrokeKind, Ui, pos2, vec2};
++use figcraft_doc::{Document, NodeId};
++use figcraft_geom::Rect as DocRect;
++use serde_json::json;
++
++use crate::i18n::tr;
++use crate::icons::{self, Icon};
++use crate::right::row;
++use crate::theme::{Tokens, regular, semibold};
++use crate::widgets::{self, PAD};
++use crate::FigApp;
++
++/// Supported minimum touch target sizes (44 px HIG/WCAG, 48 px Material).
++pub const PRESETS: [f64; 2] = [44.0, 48.0];
++const EPS: f64 = 1e-3;
++const AMBER: Color32 = Color32::from_rgb(245, 158, 11);
++const CRIMSON: Color32 = Color32::from_rgb(239, 68, 68);
++
++/// Audited prototype hotspot with its clipped page bounds and expanded target hit area.
++#[derive(Clone, Debug, PartialEq)]
++pub struct HotspotInfo {
++    pub id: NodeId,
++    pub name: String,
++    pub frame: NodeId,
++    pub rect: DocRect,
++    pub enlarged: DocRect,
++    pub undersized: bool,
++}
++
++/// Pair of hotspots whose minimum target hit areas overlap.
++#[derive(Clone, Debug, PartialEq)]
++pub struct TapCollision {
++    pub a: usize,
++    pub b: usize,
++    pub overlap: DocRect,
++}
++
++/// One navigable issue in the audit list: an overlapping pair or a standalone undersized hotspot.
++#[derive(Clone, Copy, Debug, PartialEq, Eq)]
++pub enum FlaggedItem {
++    Collision(usize),
++    Undersized(usize),
++}
++
++/// Pure audit results for the current scope and minimum target size.
++#[derive(Clone, Debug, Default, PartialEq)]
++pub struct TapZoneAudit {
++    pub hotspots: Vec<HotspotInfo>,
++    pub collisions: Vec<TapCollision>,
++    pub items: Vec<FlaggedItem>,
++    pub undersized_count: usize,
++}
++
++impl TapZoneAudit {
++    pub fn is_clean(&self) -> bool {
++        self.items.is_empty()
++    }
++
++    pub fn ids_for(&self, item: FlaggedItem) -> Vec<NodeId> {
++        match item {
++            FlaggedItem::Collision(ci) => {
++                let c = &self.collisions[ci];
++                vec![self.hotspots[c.a].id, self.hotspots[c.b].id]
++            }
++            FlaggedItem::Undersized(hi) => vec![self.hotspots[hi].id],
++        }
++    }
++
++    pub fn bounds_for(&self, item: FlaggedItem) -> DocRect {
++        match item {
++            FlaggedItem::Collision(ci) => {
++                let c = &self.collisions[ci];
++                self.hotspots[c.a].enlarged.union(self.hotspots[c.b].enlarged)
++            }
++            FlaggedItem::Undersized(hi) => self.hotspots[hi].enlarged,
++        }
++    }
++}
++
++/// Transient Dev Mode state for `Check tap zones`. Never modifies the document or undo stack.
++pub struct TapZonesState {
++    pub active: bool,
++    pub min_size: f64,
++    pub scope: Option<NodeId>,
++    pub cursor: Option<usize>,
++    key: Option<(u64, u64, NodeId, Option<NodeId>, u64)>,
++    pub audit: TapZoneAudit,
++}
++
++impl Default for TapZonesState {
++    fn default() -> Self {
++        Self {
++            active: false,
++            min_size: PRESETS[0],
++            scope: None,
++            cursor: None,
++            key: None,
++            audit: TapZoneAudit::default(),
++        }
++    }
++}
++
++impl TapZonesState {
++    pub fn clear(&mut self) {
++        self.active = false;
++        self.scope = None;
++        self.cursor = None;
++        self.key = None;
++        self.audit = TapZoneAudit::default();
++    }
++}
++
++/// Center-expands `r` to at least `min_size x min_size`.
++pub fn enlarged_rect(r: DocRect, min_size: f64) -> DocRect {
++    let w = r.width().max(min_size);
++    let h = r.height().max(min_size);
++    let cx = (r.x0 + r.x1) * 0.5;
++    let cy = (r.y0 + r.y1) * 0.5;
++    DocRect::new(cx - w * 0.5, cy - h * 0.5, cx + w * 0.5, cy + h * 0.5)
++}
++
++/// Audits visible prototype hotspots on `page` (or inside `scope` when set) against `min_size`.
++pub fn audit_document(doc: &Document, page: NodeId, scope: Option<NodeId>, min_size: f64) -> TapZoneAudit {
++    let min_size = min_size.max(1.0);
++    let mut resolved = doc.clone();
++    figcraft_engine::proto_run::play_interactions(&mut resolved);
++
++    let roots: Vec<NodeId> = match scope.filter(|&id| resolved.node(id).is_some() && resolved.page_of(id) == Some(page)) {
++        Some(root) => vec![root],
++        None => resolved.node(page).map(|p| p.children.clone()).unwrap_or_default(),
++    };
++
++    let mut seen = HashSet::new();
++    let mut hotspots = Vec::new();
++    for root in roots {
++        if !resolved.node(root).is_some_and(|n| n.visible) {
++            continue;
++        }
++        for (id, rect) in figcraft_engine::proto_run::hotspots(&resolved, root) {
++            if !seen.insert(id) {
++                continue;
++            }
++            let Some(node) = resolved.node(id) else { continue };
++            let undersized = rect.width() + EPS < min_size || rect.height() + EPS < min_size;
++            let enlarged = enlarged_rect(rect, min_size);
++            let frame = resolved.top_level_frame(id).unwrap_or(root);
++            hotspots.push(HotspotInfo {
++                id,
++                name: node.name.replace(['\r', '\n'], " "),
++                frame,
++                rect,
++                enlarged,
++                undersized,
++            });
++        }
++    }
++
++    let mut collisions = Vec::new();
++    let mut in_collision = vec![false; hotspots.len()];
++    for i in 0..hotspots.len() {
++        for j in (i + 1)..hotspots.len() {
++            if hotspots[i].frame != hotspots[j].frame {
++                continue;
++            }
++            let (id_a, id_b) = (hotspots[i].id, hotspots[j].id);
++            if resolved.is_ancestor(id_a, id_b) || resolved.is_ancestor(id_b, id_a) {
++                continue;
++            }
++            let overlap = hotspots[i].enlarged.intersect(hotspots[j].enlarged);
++            if overlap.width() > EPS && overlap.height() > EPS {
++                in_collision[i] = true;
++                in_collision[j] = true;
++                collisions.push(TapCollision { a: i, b: j, overlap });
++            }
++        }
++    }
++
++    let undersized_count = hotspots.iter().filter(|h| h.undersized).count();
++    let mut items = Vec::with_capacity(collisions.len() + undersized_count);
++    for ci in 0..collisions.len() {
++        items.push(FlaggedItem::Collision(ci));
++    }
++    for (hi, h) in hotspots.iter().enumerate() {
++        if h.undersized && !in_collision[hi] {
++            items.push(FlaggedItem::Undersized(hi));
++        }
++    }
++    // If an undersized hotspot is only in collisions, the collision pair already jumps to both.
++    TapZoneAudit { hotspots, collisions, items, undersized_count }
++}
++
++/// Whether the current page has any visible prototype hotspots (used to keep Measurements discoverable
++/// when nothing is selected in Inspect without adding idle chrome elsewhere).
++pub fn page_has_hotspots(doc: &Document, page: NodeId) -> bool {
++    let Some(p) = doc.node(page) else { return false };
++    p.children.iter().any(|&root| {
++        doc.node(root).is_some_and(|n| n.visible)
++            && doc.subtree(root).into_iter().any(|id| {
++                doc.node(id).is_some_and(|n| {
++                    n.visible
++                        && (!n.interactions.is_empty()
++                            || matches!(n.kind, figcraft_doc::NodeKind::Instance { component, .. }
++                                if doc.node(component).is_some_and(|c| !c.interactions.is_empty())))
++                })
++            })
++    })
++}
++
++/// Refreshes the cached tap zone audit when active, or clears it immediately when outside Dev Mode
++/// Inspect, presenting, or inside text/vector edit mode.
++pub fn refresh(app: &mut FigApp) {
++    if !app.ui.dev.tap_zones.active {
++        return;
++    }
++    if !super::active(app) {
++        app.ui.dev.tap_zones.clear();
++        return;
++    }
++    let Ok(ds) = app.session.ds() else {
++        app.ui.dev.tap_zones.clear();
++        return;
++    };
++    if ds.text_edit.is_some() || ds.vector_edit.is_some() {
++        app.ui.dev.tap_zones.clear();
++        return;
++    }
++    let effective_scope = ds.focused().or(app.ui.dev.tap_zones.scope);
++    let key = (ds.uid, ds.revision, ds.page, effective_scope, app.ui.dev.tap_zones.min_size.to_bits());
++    if app.ui.dev.tap_zones.key != Some(key) {
++        if app.ui.dev.tap_zones.key.is_some_and(|(uid, _, page, _, _)| uid != ds.uid || page != ds.page) {
++            app.ui.dev.tap_zones.clear();
++            return;
++        }
++        let audit = audit_document(&ds.doc, ds.page, effective_scope, app.ui.dev.tap_zones.min_size);
++        let len = audit.items.len();
++        app.ui.dev.tap_zones.audit = audit;
++        app.ui.dev.tap_zones.key = Some(key);
++        if len == 0 {
++            app.ui.dev.tap_zones.cursor = None;
++        } else if let Some(c) = app.ui.dev.tap_zones.cursor {
++            app.ui.dev.tap_zones.cursor = Some(c.min(len - 1));
++        }
++    }
++}
++
++/// Starts or stops `Check tap zones` from Dev Mode -> Inspect -> Measurements.
++pub fn toggle(app: &mut FigApp) {
++    if app.ui.dev.tap_zones.active {
++        app.ui.dev.tap_zones.clear();
++        return;
++    }
++    let scope = app.session.ds().ok().and_then(|ds| {
++        ds.focused().or_else(|| {
++            ds.selection.first().copied().and_then(|id| ds.doc.top_level_frame(id))
++        })
++    });
++    app.ui.dev.tap_zones.active = true;
++    app.ui.dev.tap_zones.scope = scope;
++    app.ui.dev.tap_zones.cursor = None;
++    app.ui.dev.tap_zones.key = None;
++    refresh(app);
++}
++
++/// Escape handler: hides temporary tap zone outlines immediately without altering selection.
++pub fn escape(app: &mut FigApp) -> bool {
++    if app.ui.dev.tap_zones.active {
++        app.ui.dev.tap_zones.clear();
++        true
++    } else {
++        false
++    }
++}
++
++/// Jumps canvas selection to flagged item `index` and pans the viewport if offscreen.
++pub fn jump_to(app: &mut FigApp, index: usize) {
++    refresh(app);
++    let Some(&item) = app.ui.dev.tap_zones.audit.items.get(index) else { return };
++    let ids = app.ui.dev.tap_zones.audit.ids_for(item);
++    let bounds = app.ui.dev.tap_zones.audit.bounds_for(item);
++    app.ui.dev.tap_zones.cursor = Some(index);
++    app.run("select.set", json!({"ids": ids}));
++    ensure_bounds_visible(app, bounds);
++}
++
++fn ensure_bounds_visible(app: &mut FigApp, bounds: DocRect) {
++    let canvas = app.canvas.rect;
++    if canvas.width() <= 0.0 || canvas.height() <= 0.0 {
++        return;
++    }
++    let screen = Rect::from_two_pos(app.to_screen(bounds.x0, bounds.y0), app.to_screen(bounds.x1, bounds.y1));
++    if canvas.shrink(32.0).contains_rect(screen) {
++        return;
++    }
++    let cx = (bounds.x0 + bounds.x1) * 0.5;
++    let cy = (bounds.y0 + bounds.y1) * 0.5;
++    if let Ok(ds) = app.session.ds_mut() {
++        ds.view.cx = cx;
++        ds.view.cy = cy;
++    }
++}
++
++/// Draws temporary tap zone outlines on the canvas ONLY while `Check tap zones` is active in
++/// Dev Mode Inspect. Passing hotspots receive no visual chrome.
++pub fn draw(app: &mut FigApp, painter: &egui::Painter) {
++    refresh(app);
++    if !app.ui.dev.tap_zones.active {
++        return;
++    }
++    let Ok(ds) = app.session.ds() else { return };
++    let t = Tokens::get(painter.ctx());
++    let clip = painter.clip_rect();
++    let audit = &app.ui.dev.tap_zones.audit;
++    let selected: HashSet<NodeId> = ds.selection.iter().copied().collect();
++
++    let mut colliding_indices = HashSet::new();
++    for c in &audit.collisions {
++        colliding_indices.insert(c.a);
++        colliding_indices.insert(c.b);
++    }
++
++    let mut pills: Vec<(Pos2, String, Color32)> = Vec::new();
++
++    // 1. Undersized hotspots (highlight expanded target footprint and actual size).
++    for (idx, h) in audit.hotspots.iter().enumerate() {
++        if !h.undersized && !colliding_indices.contains(&idx) {
++            continue;
++        }
++        let is_colliding = colliding_indices.contains(&idx);
++        let is_selected = selected.contains(&h.id);
++        let color = if is_colliding { CRIMSON } else { AMBER };
++        let actual = Rect::from_two_pos(app.to_screen(h.rect.x0, h.rect.y0), app.to_screen(h.rect.x1, h.rect.y1));
++        let target = Rect::from_two_pos(app.to_screen(h.enlarged.x0, h.enlarged.y0), app.to_screen(h.enlarged.x1, h.enlarged.y1));
++        if !clip.expand(64.0).intersects(target.union(actual)) {
++            continue;
++        }
++
++        // Dashed outline of the required minimum hit area.
++        painter.rect_filled(target, CornerRadius::same(4), color.gamma_multiply(if is_selected { 0.14 } else { 0.08 }));
++        let corners = [target.left_top(), target.right_top(), target.right_bottom(), target.left_bottom(), target.left_top()];
++        let dash_stroke = Stroke::new(if is_selected { 1.75 } else { 1.25 }, color);
++        for seg in corners.windows(2) {
++            painter.extend(Shape::dashed_line(seg, dash_stroke, 4.0, 3.0));
++        }
++
++        // Solid crisp outline around the actual undersized hotspot.
++        if h.undersized {
++            painter.rect_stroke(actual, CornerRadius::same(2), Stroke::new(if is_selected { 2.0 } else { 1.25 }, color), StrokeKind::Outside);
++            let label = format!("{}×{}", h.rect.width().round() as i64, h.rect.height().round() as i64);
++            pills.push((pos2(target.center().x, target.min.y - 10.0), label, color));
++        }
++    }
++
++    // 2. Colliding hit-area intersections (bold crimson overlap region).
++    for c in &audit.collisions {
++        let ha = &audit.hotspots[c.a];
++        let hb = &audit.hotspots[c.b];
++        let ov = Rect::from_two_pos(app.to_screen(c.overlap.x0, c.overlap.y0), app.to_screen(c.overlap.x1, c.overlap.y1));
++        if !clip.expand(64.0).intersects(ov) {
++            continue;
++        }
++        let active_pair = selected.contains(&ha.id) && selected.contains(&hb.id);
++        painter.rect_filled(ov, CornerRadius::ZERO, CRIMSON.gamma_multiply(if active_pair { 0.42 } else { 0.30 }));
++        painter.rect_stroke(ov, CornerRadius::ZERO, Stroke::new(if active_pair { 2.0 } else { 1.5 }, CRIMSON), StrokeKind::Middle);
++        pills.push((pos2(ov.center().x, ov.max.y + 10.0), tr("Overlap").into(), CRIMSON));
++    }
++
++    // 3. Draw compact non-overlapping pills.
++    let mut placed: Vec<Rect> = Vec::new();
++    for (anchor, text, bg) in pills {
++        let galley = painter.layout_no_wrap(text, semibold(10.0), Color32::WHITE);
++        let size = galley.size() + vec2(8.0, 4.0);
++        let mut r = Rect::from_center_size(anchor, size);
++        let mut tries = 0;
++        while placed.iter().any(|p| p.expand(2.0).intersects(r)) && tries < 8 {
++            r = r.translate(vec2(0.0, -(size.y + 3.0)));
++            tries += 1;
++        }
++        if !clip.intersects(r) {
++            continue;
++        }
++        painter.rect_filled(r, CornerRadius::same(3), bg);
++        painter.rect_stroke(r, CornerRadius::same(3), Stroke::new(0.5, t.border), StrokeKind::Inside);
++        painter.galley(r.min + vec2(4.0, 2.0), galley, Color32::WHITE);
++        placed.push(r);
++    }
++}
++
++/// Renders the `Check tap zones` entry and active audit results inside Dev Mode -> Inspect ->
++/// Measurements. Zero idle chrome when inactive.
++pub fn section_ui(app: &mut FigApp, ui: &mut Ui) {
++    refresh(app);
++    let t = Tokens::get(ui.ctx());
++    let active = app.ui.dev.tap_zones.active;
++
++    if !active {
++        let w = ui.available_width() - PAD * 2.0;
++        let mut clicked = false;
++        row(ui, 30.0, |ui| {
++            let (r, resp) = ui.allocate_exact_size(vec2(w, 24.0), Sense::click());
++            let fill = if resp.hovered() { t.hover } else { t.field };
++            ui.painter().rect_filled(r, CornerRadius::same(5), fill);
++            ui.painter().rect_stroke(r, CornerRadius::same(5), Stroke::new(1.0, t.border), StrokeKind::Inside);
++            icons::paint(ui.painter(), Rect::from_center_size(pos2(r.min.x + 12.0, r.center().y), vec2(12.0, 12.0)), Icon::Measure, t.icon_secondary);
++            ui.painter().text(pos2(r.min.x + 24.0, r.center().y), Align2::LEFT_CENTER, tr("Check tap zones"), regular(11.0), t.text);
++            crate::a11y::button(&resp, tr("Check tap zones"));
++            if resp.clicked() {
++                clicked = true;
++            }
++        });
++        if clicked {
++            toggle(app);
++        }
++        return;
++    }
++
++    // Active state: target size selector (44 px / 48 px), Prev/Next jump controls, and Done button.
++    let current_preset = PRESETS.iter().position(|&v| (v - app.ui.dev.tap_zones.min_size).abs() < 0.5).unwrap_or(0);
++    let total = app.ui.dev.tap_zones.audit.items.len();
++    let cursor = app.ui.dev.tap_zones.cursor;
++    let mut new_preset = None;
++    let mut nav: Option<usize> = None;
++    let mut close = false;
++
++    row(ui, 30.0, |ui| {
++        if let Some(pick) = widgets::segmented_text(ui, &["44 px", "48 px"], current_preset) {
++            new_preset = Some(pick);
++        }
++        ui.add_space(4.0);
++        if total > 0 {
++            if widgets::icon_button(ui, Icon::ChevronLeft, tr("Previous tap zone issue")) {
++                let next = match cursor {
++                    Some(i) => (i + total - 1) % total,
++                    None => total - 1,
++                };
++                nav = Some(next);
++            }
++            if widgets::icon_button(ui, Icon::ChevronRight, tr("Next tap zone issue")) {
++                let next = match cursor {
++                    Some(i) => (i + 1) % total,
++                    None => 0,
++                };
++                nav = Some(next);
++            }
++        }
++        if widgets::icon_button(ui, Icon::Close, tr("Close tap zone check (Esc)")) {
++            close = true;
++        }
++    });
++
++    if let Some(pick) = new_preset {
++        app.ui.dev.tap_zones.min_size = PRESETS[pick];
++        app.ui.dev.tap_zones.key = None;
++        refresh(app);
++    }
++    if close {
++        app.ui.dev.tap_zones.clear();
++        return;
++    }
++
++    let audit = app.ui.dev.tap_zones.audit.clone();
++    let min_px = app.ui.dev.tap_zones.min_size.round() as i64;
++    let summary = if audit.hotspots.is_empty() {
++        tr("No prototype hotspots found").to_string()
++    } else if audit.is_clean() {
++        format!("All {} hotspots meet {min_px}×{min_px} px", audit.hotspots.len())
++    } else {
++        format!("{} undersized · {} overlaps", audit.undersized_count, audit.collisions.len())
++    };
++    widgets::note(ui, &summary, if audit.is_clean() { t.text_secondary } else { t.text });
++
++    let mut jump_click = nav;
++    for (idx, &item) in audit.items.iter().enumerate() {
++        let is_current = app.ui.dev.tap_zones.cursor == Some(idx);
++        let (title, detail, dot_color) = match item {
++            FlaggedItem::Collision(ci) => {
++                let c = &audit.collisions[ci];
++                let a = &audit.hotspots[c.a];
++                let b = &audit.hotspots[c.b];
++                let title = format!("{} + {}", a.name, b.name);
++                let detail = format!(
++                    "Overlap {}×{} px",
++                    c.overlap.width().round().max(1.0) as i64,
++                    c.overlap.height().round().max(1.0) as i64
++                );
++                (title, detail, CRIMSON)
++            }
++            FlaggedItem::Undersized(hi) => {
++                let h = &audit.hotspots[hi];
++                let title = h.name.clone();
++                let detail = format!(
++                    "{}×{} px (min {min_px})",
++                    h.rect.width().round() as i64,
++                    h.rect.height().round() as i64
++                );
++                (title, detail, AMBER)
++            }
++        };
++
++        let (r, resp) = ui.allocate_exact_size(vec2(ui.available_width(), 34.0), Sense::click());
++        if resp.hovered() || is_current {
++            ui.painter().rect_filled(r.shrink2(vec2(PAD / 2.0, 1.0)), CornerRadius::same(4), t.hover);
++        }
++        ui.painter().circle_filled(pos2(r.min.x + PAD + 4.0, r.center().y), 3.5, dot_color);
++        let x = r.min.x + PAD + 16.0;
++        let text_w = (r.max.x - PAD - x).max(20.0);
++        ui.painter().text(pos2(x, r.center().y - 7.0), Align2::LEFT_CENTER, widgets::elide(ui, &title, text_w), regular(11.0), t.text);
++        ui.painter().text(pos2(x, r.center().y + 7.0), Align2::LEFT_CENTER, widgets::elide(ui, &detail, text_w), regular(10.0), t.text_secondary);
++        crate::a11y::button(&resp, &format!("{title}: {detail}"));
++        if resp.clicked() {
++            jump_click = Some(idx);
++        }
++    }
++
++    if let Some(idx) = jump_click {
++        jump_to(app, idx);
++    }
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++    use figcraft_engine::Session;
++
++    fn add_rect(s: &mut Session, parent: NodeId, name: &str, x: f64, y: f64, w: f64, h: f64) -> NodeId {
++        let id = NodeId(
++            s.execute("shape.rectangle", &json!({"x": x, "y": y, "width": w, "height": h, "parent": parent}))
++                .unwrap()["id"]
++                .as_u64()
++                .unwrap(),
++        );
++        s.execute("object.rename", &json!({"id": id, "name": name})).unwrap();
++        id
++    }
++
++    fn add_click(s: &mut Session, id: NodeId, dest: NodeId) {
++        s.execute(
++            "proto.interaction.add",
++            &json!({"id": id, "action": {"type": "navigate", "dest": dest}, "transition": {"type": "instant"}}),
++        )
++        .unwrap();
++    }
++
++    #[test]
++    fn audits_undersized_hotspots_and_enlarged_collisions_cleanly() {
++        let mut s = Session::new();
++        let screen = NodeId(s.execute("frame.create", &json!({"x": 0, "y": 0, "width": 390, "height": 844})).unwrap()["id"].as_u64().unwrap());
++        let dest = NodeId(s.execute("frame.create", &json!({"x": 450, "y": 0, "width": 390, "height": 844})).unwrap()["id"].as_u64().unwrap());
++
++        // Passing 48x48 button far from others: must NOT be flagged at 44 px or 48 px.
++        let cta = add_rect(&mut s, screen, "Primary CTA", 20.0, 200.0, 120.0, 48.0);
++        add_click(&mut s, cta, dest);
++
++        // Two tight 28x28 icons spaced 8 px apart: centers at x=34 and x=70 (distance 36 < 44 -> 8 px overlap).
++        let back = add_rect(&mut s, screen, "Back", 20.0, 20.0, 28.0, 28.0);
++        let close = add_rect(&mut s, screen, "Close", 56.0, 20.0, 28.0, 28.0);
++        add_click(&mut s, back, dest);
++        add_click(&mut s, close, dest);
++
++        // One standalone undersized 32x32 icon far from others.
++        let share = add_rect(&mut s, screen, "Share", 300.0, 20.0, 32.0, 32.0);
++        add_click(&mut s, share, dest);
++
++        let ds = s.ds().unwrap();
++        let audit44 = audit_document(&ds.doc, ds.page, Some(screen), 44.0);
++        assert_eq!(audit44.hotspots.len(), 4);
++        assert_eq!(audit44.undersized_count, 3);
++        assert_eq!(audit44.collisions.len(), 1);
++        assert_eq!(audit44.ids_for(audit44.items[0]), vec![back, close]);
++        assert_eq!(audit44.ids_for(audit44.items[1]), vec![share]);
++        assert!((audit44.collisions[0].overlap.width() - 8.0).abs() < 1e-6);
++
++        // At 48 px, overlap widens from 8 px to 12 px while Primary CTA (120x48) still passes.
++        let audit48 = audit_document(&ds.doc, ds.page, Some(screen), 48.0);
++        assert_eq!(audit48.undersized_count, 3);
++        assert_eq!(audit48.collisions.len(), 1);
++        assert!((audit48.collisions[0].overlap.width() - 12.0).abs() < 1e-6);
++    }
++
++    #[test]
++    fn jump_selects_pair_and_escape_hides_outlines_without_undo_entries() {
++        let mut app = FigApp::new(Session::new(), Box::new(crate::NoServices));
++        let screen = NodeId(app.session.execute("frame.create", &json!({"x": 0, "y": 0, "width": 390, "height": 844})).unwrap()["id"].as_u64().unwrap());
++        let dest = NodeId(app.session.execute("frame.create", &json!({"x": 450, "y": 0, "width": 390, "height": 844})).unwrap()["id"].as_u64().unwrap());
++        let a = add_rect(&mut app.session, screen, "Filter", 20.0, 20.0, 24.0, 24.0);
++        let b = add_rect(&mut app.session, screen, "Sort", 52.0, 20.0, 24.0, 24.0);
++        add_click(&mut app.session, a, dest);
++        add_click(&mut app.session, b, dest);
++
++        app.ui.right_tab = crate::RightTab::Inspect;
++        app.session.set_selection(vec![screen]);
++        let undo_before = app.session.undo_depth();
++
++        toggle(&mut app);
++        assert!(app.ui.dev.tap_zones.active);
++        assert_eq!(app.ui.dev.tap_zones.audit.collisions.len(), 1);
++
++        jump_to(&mut app, 0);
++        assert_eq!(app.session.selection(), &[a, b]);
++        assert!(app.ui.dev.tap_zones.active, "jumping keeps the audit open");
++
++        assert!(escape(&mut app));
++        assert!(!app.ui.dev.tap_zones.active);
++        assert_eq!(app.session.selection(), &[a, b], "Escape clears temporary outlines without dropping selection");
++        assert_eq!(app.session.undo_depth(), undo_before, "audit makes zero document edits");
++    }
++
++    #[test]
++    fn leaving_dev_mode_clears_outlines_immediately() {
++        let mut app = FigApp::new(Session::new(), Box::new(crate::NoServices));
++        let screen = NodeId(app.session.execute("frame.create", &json!({"x": 0, "y": 0, "width": 390, "height": 844})).unwrap()["id"].as_u64().unwrap());
++        let dest = NodeId(app.session.execute("frame.create", &json!({"x": 450, "y": 0, "width": 390, "height": 844})).unwrap()["id"].as_u64().unwrap());
++        let a = add_rect(&mut app.session, screen, "Tiny", 10.0, 10.0, 20.0, 20.0);
++        add_click(&mut app.session, a, dest);
++
++        app.ui.right_tab = crate::RightTab::Inspect;
++        toggle(&mut app);
++        assert!(app.ui.dev.tap_zones.active);
++
++        app.ui.right_tab = crate::RightTab::Design;
++        refresh(&mut app);
++        assert!(!app.ui.dev.tap_zones.active);
++    }
++}
+diff --git a/crates/ui-egui/src/shortcuts.rs b/crates/ui-egui/src/shortcuts.rs
+index e79020e..a848ab7 100644
+--- a/crates/ui-egui/src/shortcuts.rs
++++ b/crates/ui-egui/src/shortcuts.rs
+@@ -480,6 +480,9 @@ fn key_event(app: &mut FigApp, key: Key, physical: Option<Key>, m: Modifiers, re
+     if key == Key::Escape && m.is_none() && !egui::Popup::is_any_open(ctx) && crate::property_rows::escape(app) {
+         return true;
+     }
++    if key == Key::Escape && m.is_none() && !egui::Popup::is_any_open(ctx) && crate::dev_mode::escape_tap_zones(app) {
++        return true;
++    }
+     if key_pick(app, key, m) || key_box(app, key, m) {
+         return true;
+     }

@@ -3,7 +3,7 @@ import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
 
-import type { Plugin } from "vite";
+import { loadEnv, type Plugin } from "vite";
 
 import {
   buildSitemapXml as buildAgentWebSitemapXml,
@@ -43,8 +43,31 @@ import {
   type DocsLocale,
 } from "./components/docs-locale";
 import { isRedirectedDocsPath } from "./components/docs-slug-redirects";
+import { methodologyMarkdown } from "./components/store-site/benchmark-methodology";
+import {
+  benchmarkHref,
+  benchmarkIndex,
+  benchmarkMethodology,
+  codingStudy,
+} from "./components/store-site/benchmark-pages";
+import {
+  alternatives,
+  alternativesPath,
+} from "./components/store-site/store-alternatives-data";
+import {
+  appsMarkdown,
+  buildStorePages,
+  buildModPages,
+} from "./components/store-site/store-pages";
 import enUS from "./i18n/en-US";
 import { LEGAL_POLICY_METADATA } from "./legal-policy-list";
+import {
+  buildAlternativesPages,
+  guideScore,
+} from "./lib/alternatives-pages.server";
+import { storeMessages } from "./lib/store-messages.server";
+import { benchmarkRows } from "./lib/store-report.server";
+import { buildReviewPages } from "./lib/store-review.server";
 
 export const SITE_URL = "https://www.agent-native.com";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -73,6 +96,12 @@ function createLastmodLookup(rootDir: string): (filePath: string) => Date {
 }
 
 function siteGeneratorOptions(rootDir: string): AgentWebVitePluginOptions {
+  let pages: AgentWebPage[] | undefined;
+  const { VITE_STORE_SITE } = loadEnv(
+    process.env.NODE_ENV ?? "production",
+    rootDir,
+    "VITE_STORE_SITE",
+  );
   const pkg = JSON.parse(
     fs.readFileSync(path.resolve(rootDir, "package.json"), "utf8"),
   );
@@ -81,9 +110,34 @@ function siteGeneratorOptions(rootDir: string): AgentWebVitePluginOptions {
     siteUrl: SITE_URL,
     description:
       "Open source framework for building apps where AI agents and UI share one state model.",
-    pages: () => buildAgentWebPages(rootDir),
+    pages: () => (pages ??= buildAgentWebPages(rootDir)),
     sitemapGroup: sitemapGroupForPage,
+    llmsTxtPages(pages) {
+      const directories = [
+        "/apps/",
+        "/apps/alternatives/",
+        benchmarkIndex.path,
+        "/apps/mods/",
+      ];
+      return pages
+        .filter((page) => !docsLocaleFromSegment(page.path.split("/")[1]))
+        .map(({ path, title, description }) => ({
+          path,
+          title,
+          ...(description ? { description } : {}),
+        }))
+        .sort(
+          (a, b) =>
+            Number(directories.includes(b.path)) -
+            Number(directories.includes(a.path)),
+        );
+    },
     whenToUse: [
+      ...(VITE_STORE_SITE === "false"
+        ? []
+        : [
+            "Compare open-source apps for Mac at https://www.agent-native.com/apps/alternatives/. Mods customize the listed Agent-Native app. Check the app page for supported workflows and account requirements.",
+          ]),
       "Use Agent-Native when an AI agent and a user-facing UI need to share the same actions, SQL data, and application state.",
       "Start with the documentation when you are building an agentic app, adding an action, or exposing a safe capability to external agents.",
       "Connect the MCP server when an external host such as Claude, ChatGPT, Codex, or Cursor should drive the app through its actions.",
@@ -167,9 +221,18 @@ function siteGeneratorOptions(rootDir: string): AgentWebVitePluginOptions {
 }
 
 export function sitemapPlugin(): Plugin {
-  return createAgentWebVitePlugin(
-    siteGeneratorOptions(path.resolve(__dirname, "..")),
-  ) as unknown as Plugin;
+  const options = siteGeneratorOptions(path.resolve(__dirname, ".."));
+  return {
+    ...(createAgentWebVitePlugin(options) as unknown as Plugin),
+    config() {
+      const pages =
+        typeof options.pages === "function" ? options.pages() : options.pages;
+      const paths = pages
+        .filter((page) => sitemapGroupForPage(page) === "en-us")
+        .map((page) => page.path);
+      return { define: { __SITE_PUBLIC_PATHS__: JSON.stringify(paths) } };
+    },
+  };
 }
 
 export function sitemapGroupForPage(page: AgentWebPage): string {
@@ -192,17 +255,28 @@ export function buildPrerenderPaths(): string[] {
         !draftSlugs.has(page.docSlug) &&
         page.docSlug !== "getting-started" &&
         !isRedirectedDocsPath(page.path) &&
-        !isDynamicCommunityPath(page.path),
+        !isRequestRenderedAppPath(page.path) &&
+        // Translated pages are ~90% of the prerender; deploys still build them.
+        !(
+          process.env.AGENT_NATIVE_DOCS_PRERENDER_DEFAULT_LOCALE_ONLY ===
+            "true" &&
+          normalizeLocaleCode(page.path.split("/").filter(Boolean)[0])
+        ),
     )
     .map((page) => page.path);
 }
 
-export function isDynamicCommunityPath(pagePath: string): boolean {
+export function isRequestRenderedAppPath(pagePath: string): boolean {
   const segments = pagePath.split("/").filter(Boolean);
   const pathWithoutLocale = normalizeLocaleCode(segments[0])
     ? `/${segments.slice(1).join("/")}`
-    : pagePath;
-  return pathWithoutLocale.startsWith("/apps/community/");
+    : `/${segments.join("/")}`;
+  // Store links encode the selected tab, category, or mod in the query.
+  return (
+    pathWithoutLocale === "/apps" ||
+    pathWithoutLocale === "/apps/mods" ||
+    pathWithoutLocale.startsWith("/apps/community/")
+  );
 }
 
 export function buildAgentWebPages(rootDir: string): AgentWebPage[] {
@@ -311,6 +385,11 @@ export function buildSiteContentPages(content: SiteContent): AgentWebPage[] {
 type DocsSitePage = AgentWebPage & { docSlug?: string; draft?: boolean };
 
 function buildDocsSitePages(rootDir: string): DocsSitePage[] {
+  const { VITE_STORE_SITE } = loadEnv(
+    process.env.NODE_ENV ?? "production",
+    rootDir,
+    "VITE_STORE_SITE",
+  );
   const gitLastmod = createLastmodLookup(rootDir);
   const docsDir = path.resolve(rootDir, "../core/docs/content");
   const legalPolicyPath = (filename: string) =>
@@ -496,11 +575,12 @@ function buildDocsSitePages(rootDir: string): DocsSitePage[] {
     {
       path: "/",
       title: "Agent-Native",
-      description:
-        "Framework for building agentic apps where AI agents and UI share the same database and state.",
+      description: enUS.store.tagline,
       markdown: `# Agent-Native
 
-Agent-Native is an open source framework for building apps where AI agents and UI share the same database, actions, and application state.
+${enUS.store.title} ${enUS.store.tagline}
+
+[Browse apps](/apps/) · ${VITE_STORE_SITE === "false" ? "" : "[Browse mods](/apps/mods/) · "}[Framework](/framework/)
 `,
       lastmod: gitLastmod(path.resolve(rootDir, "app/routes/_index.tsx")),
     },
@@ -589,10 +669,14 @@ Agent-Native is an open source framework for building apps where AI agents and U
     {
       path: sitePathForLocale("/apps"),
       title: "Agent-Native Apps",
-      description: "Cloneable SaaS apps built with Agent-Native.",
+      description: enUS.store.tagline,
       markdown:
-        "# Agent-Native Apps\n\nCloneable SaaS apps built with Agent-Native.\n",
-      lastmod: gitLastmod(path.resolve(rootDir, "app/routes/templates.tsx")),
+        VITE_STORE_SITE === "false"
+          ? `# Agent-Native Apps\n\n${enUS.store.tagline}\n`
+          : appsMarkdown(),
+      lastmod: gitLastmod(
+        path.resolve(rootDir, "app/components/store-site/store-content.ts"),
+      ),
     },
     {
       path: sitePathForLocale("/pricing"),
@@ -612,9 +696,17 @@ Agent-Native is an open source framework for building apps where AI agents and U
         "# Agent Skills\n\nInstall app-backed skills your coding agent runs as slash commands. `/visual-plan` opens structured visual plans before you build; `/visual-recap` turns a PR diff into a high-altitude review. Install with `npx @agent-native/core@latest skills add visual-plan`.\n",
       lastmod: gitLastmod(path.resolve(rootDir, "app/routes/skills.tsx")),
     },
+    ...buildAlternativesPages(VITE_STORE_SITE),
+    ...(VITE_STORE_SITE === "false" ? [] : benchmarkPages()),
     ...buildSiteContentPages(loadSiteContentFromDisk(rootDir)),
     ...docsPages,
     ...localizedDocsPages,
+    ...buildStorePages(VITE_STORE_SITE),
+    ...(VITE_STORE_SITE === "false"
+      ? []
+      : DOCS_LOCALES.filter((locale) => locale !== DEFAULT_LOCALE).flatMap(
+          (locale) => buildModPages(locale, storeMessages[locale]),
+        )),
     ...templatePages,
     ...communityPages,
   ]);
@@ -709,4 +801,34 @@ function titleFromSlug(slug: string): string {
     .filter(Boolean)
     .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
     .join(" ");
+}
+
+function benchmarkPages() {
+  return [
+    ...buildReviewPages(guideScore, SITE_URL),
+    {
+      ...benchmarkIndex,
+      markdown: [
+        "# " + benchmarkIndex.title,
+        "",
+        benchmarkIndex.description,
+        "",
+        ...benchmarkRows().map(
+          (row) => `- [${row.app} vs. ${row.original}](${benchmarkHref(row)})`,
+        ),
+        "",
+        `- [${benchmarkMethodology.title}](${benchmarkMethodology.path})`,
+        `- [${codingStudy.title}](${codingStudy.path}${codingStudy.hash})`,
+        "",
+        `## [All comparison guides](${alternativesPath})`,
+        "",
+        ...alternatives.map(({ name, path }) => `- [${name}](${path})`),
+        "",
+      ].join("\n"),
+    },
+    {
+      ...benchmarkMethodology,
+      markdown: methodologyMarkdown(),
+    },
+  ];
 }

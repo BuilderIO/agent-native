@@ -101,7 +101,11 @@ import {
 } from "../credentials/index.js";
 import { getDbExec, isTransientDatabaseError } from "../db/client.js";
 import { retainRequestDbPoolScope } from "../db/request-pool-context.js";
-import { readDatabaseRequestTelemetry } from "../db/request-telemetry.js";
+import {
+  readDatabaseRequestTelemetry,
+  takeDatabaseCallSites,
+  trackDatabaseCallSites,
+} from "../db/request-telemetry.js";
 import { extensionIdFromPathname } from "../extensions/path.js";
 import {
   describeAttachmentBytesVerdict,
@@ -263,6 +267,7 @@ import {
   stripInlineBytes,
   stripInlineDataUrls,
 } from "../shared/inline-bytes.js";
+import { shouldOmitChatEventFromHistory } from "../shared/private-snapshot.js";
 import {
   isGPTReasoningModel,
   isReasoningEffort,
@@ -487,7 +492,7 @@ import {
   abortTurnDurably,
   getSlotHoldingRunId,
   tryClaimRunSlot,
-  isHostedRuntime,
+  isShortRequestWallRuntime,
   resolveRunSoftTimeoutMs,
   resolveRunToolTimeoutCeilingMs,
   carriesAssistantText,
@@ -1577,7 +1582,7 @@ function createHistoryPrivacySender(
         actions[actionName]?.persistInChatHistory === false);
     if (privateAction) privacyState.private = true;
     return send(
-      privacyState.private || privateAction
+      shouldOmitChatEventFromHistory(event, privacyState.private)
         ? { ...event, omitFromPersistedHistory: true }
         : event,
     );
@@ -1587,6 +1592,21 @@ function createHistoryPrivacySender(
     privacyState.private = true;
   };
   return sendWithPrivacy;
+}
+
+function assistantTextEvent(
+  text: string,
+  omitFromPersistedHistory: boolean,
+): AgentChatEvent {
+  return {
+    type: "text",
+    text,
+    ...(omitFromPersistedHistory ? { omitFromPersistedHistory: true } : {}),
+  };
+}
+
+function sendTurnNotice(send: HistoryPrivacySender, text: string) {
+  return send(assistantTextEvent(text, send.isPrivateTurn()));
 }
 
 function isPrivateContinuation(messages: EngineMessage[]): boolean {
@@ -2355,6 +2375,14 @@ export interface ProductionAgentOptions {
     requestedTurnId?: string;
     internalContinuation: boolean;
   }) => Record<string, ActionEntry> | Promise<Record<string, ActionEntry>>;
+  /**
+   * Start the slow part of `resolveAdditionalActions` (connecting MCP
+   * servers) before `prepareRequest`, so the two overlap.
+   */
+  prewarmAdditionalActions?: (details: {
+    ownerEmail: string;
+    orgId: string | null;
+  }) => void;
   systemPrompt: string | ((event: any) => string | Promise<string>);
   apiKey?: string | undefined;
   engine?:
@@ -2574,8 +2602,8 @@ const VISIBLE_RETRY_THRESHOLD_MS = 10_000;
 /**
  * FIX 2 (durable-background incident): tighter no-progress deadline for ONLY
  * the FIRST engine-stream event of a model call, and ONLY on the clamped
- * HOSTED foreground runtime — `isHostedRuntime()` (run-manager.ts, the same
- * predicate that selects the 40s soft budget) AND NOT proven to be running
+ * HOSTED foreground runtime — `isShortRequestWallRuntime()` (run-manager.ts,
+ * the same predicate that selects the 40s soft budget) AND NOT proven to be running
  * inside a Netlify background function (`isInBackgroundFunctionRuntime`). A
  * hung first model event previously rode the full
  * `MODEL_STREAM_NO_PROGRESS_TIMEOUT_MS` (90s) before the in-loop watchdog
@@ -2591,11 +2619,11 @@ const VISIBLE_RETRY_THRESHOLD_MS = 10_000;
  *
  * ORDERING INVARIANT (each bound must stay strictly smaller than the next —
  * do not change one without re-checking the others). This cap exists ONLY
- * where the 40s ceiling exists: off hosted runtimes (local dev, self-hosted
- * long-lived Node) `resolveRunSoftTimeoutMs` resolves to 0 (no soft-timeout
- * regime, no platform wall), a genuinely slow first token — large local
- * contexts, slow local providers — is legitimate, and the full 90s window
- * applies unchanged:
+ * where the 40s ceiling exists. Off hosted runtimes (local dev, self-hosted
+ * long-lived Node) and on streaming hosts (Cloud Run, Fly, Render) there is
+ * no ~40s platform wall, a genuinely slow first token — large contexts, slow
+ * providers, long extended thinking — is legitimate, and no first-event cap
+ * applies. Where it does apply:
  *   FOREGROUND_FIRST_MODEL_EVENT_TIMEOUT_MS (25s, here)
  * < HOSTED_SOFT_TIMEOUT_CEILING_MS           (40s, run-manager.ts)
  * < MODEL_STREAM_NO_PROGRESS_TIMEOUT_MS      (90s, above)
@@ -8844,7 +8872,7 @@ async function runAgentLoopInternal(opts: {
       stop.errorCode === "needs-approval" ||
       stop.errorCode === "awaiting-user-input"
     ) {
-      send({ type: "text", text: stop.transcriptMessage ?? stop.message });
+      void sendTurnNotice(send, stop.transcriptMessage ?? stop.message);
       return;
     }
     send({
@@ -8868,10 +8896,7 @@ async function runAgentLoopInternal(opts: {
         ? { type: "clear", allText: true }
         : { type: "clear" },
     );
-    await send({
-      type: "text",
-      text: `${keptDraft.prefix}\n\n${keptDraft.draft}`,
-    });
+    await sendTurnNotice(send, `${keptDraft.prefix}\n\n${keptDraft.draft}`);
     reportOutcome({
       state: "failed",
       code: failure.errorCode ?? "engine_error",
@@ -9158,7 +9183,7 @@ async function runAgentLoopInternal(opts: {
         let lastModelStreamProgressAt = Date.now();
         let hasReceivedFirstEngineEvent = false;
         const isClampedForegroundRuntimeForThisCall =
-          isHostedRuntime() && !isInBackgroundFunctionRuntime();
+          isShortRequestWallRuntime() && !isInBackgroundFunctionRuntime();
         const sendToolInputActivity = (
           toolName: string | undefined,
           toolInputId?: string,
@@ -9580,7 +9605,7 @@ async function runAgentLoopInternal(opts: {
     if (terminalStopReason === "refusal") {
       if (completingFollowUpSuggestions) break;
       if (streamedAssistantText) await send({ type: "clear" });
-      await send({ type: "text", text: MODEL_REFUSAL_MESSAGE });
+      await sendTurnNotice(send, MODEL_REFUSAL_MESSAGE);
       messages.push({
         role: "assistant",
         content: [{ type: "text", text: MODEL_REFUSAL_MESSAGE }],
@@ -9779,11 +9804,24 @@ async function runAgentLoopInternal(opts: {
       };
     });
 
-    if (loopBreakerCloseout && toolCallParts.length > 0) {
-      const finalText = collectTextParts(assistantContentForHistory);
-      if (!streamedAssistantText && finalText) {
-        send({ type: "text", text: finalText });
+    const flushUnstreamedAssistantText = () => {
+      if (streamedAssistantText) return;
+      const text = collectTextParts(assistantContent);
+      if (text) {
+        void send(
+          assistantTextEvent(
+            text,
+            assistantContent.some(
+              (part) =>
+                part.type === "text" && part.omitFromPersistedHistory === true,
+            ),
+          ),
+        );
       }
+    };
+
+    if (loopBreakerCloseout && toolCallParts.length > 0) {
+      flushUnstreamedAssistantText();
       loopBreakerStopped = true;
       break;
     }
@@ -9819,12 +9857,6 @@ async function runAgentLoopInternal(opts: {
         failFollowUpCompletion("invalid_or_missing");
       break;
     }
-
-    const flushUnstreamedAssistantText = () => {
-      if (streamedAssistantText) return;
-      const text = collectTextParts(assistantContentForHistory);
-      if (text) send({ type: "text", text });
-    };
 
     if (toolCallParts.length === 0) {
       await deferSteeredMessagesPastFinalResponse();
@@ -10070,15 +10102,14 @@ async function runAgentLoopInternal(opts: {
           ? finalGuardKeptDraft.current
           : undefined;
         finalGuardKeptDraft.current = undefined;
-        send({
-          type: "text",
-          text:
-            exhaustedDraftPrefix && finalResponseDraftText.trim()
-              ? `${exhaustedDraftPrefix}\n\n${finalResponseDraftText}`
-              : keptDraft
-                ? `${keptDraft.prefix}\n\n${keptDraft.draft}`
-                : (fallbackMessage ?? retryMessage),
-        });
+        void sendTurnNotice(
+          send,
+          exhaustedDraftPrefix && finalResponseDraftText.trim()
+            ? `${exhaustedDraftPrefix}\n\n${finalResponseDraftText}`
+            : keptDraft
+              ? `${keptDraft.prefix}\n\n${keptDraft.draft}`
+              : (fallbackMessage ?? retryMessage),
+        );
       } else {
         finalGuardKeptDraft.current = undefined;
         flushUnstreamedAssistantText();
@@ -10926,13 +10957,12 @@ async function runAgentLoopInternal(opts: {
           const waitingMessage = `Waiting for your approval to run ${toolCall.name}.`;
           if (!sentApprovalTranscriptTexts.has(waitingMessage)) {
             sentApprovalTranscriptTexts.add(waitingMessage);
-            await send({
-              type: "text",
-              text:
-                opts.hasVisibleTurnText?.() || attemptHasText()
-                  ? `\n\n${waitingMessage}`
-                  : waitingMessage,
-            });
+            await sendTurnNotice(
+              send,
+              opts.hasVisibleTurnText?.() || attemptHasText()
+                ? `\n\n${waitingMessage}`
+                : waitingMessage,
+            );
           }
           await send({
             type: "tool_start",
@@ -12806,7 +12836,7 @@ async function runAgentLoopInternal(opts: {
       const stop = requestedActionStop as TerminalActionStop;
       if (isLoopBreakerStop(stop)) {
         if (!hasActionStopTranscript())
-          await send({ type: "text", text: `${stop.message}\n\n` });
+          await sendTurnNotice(send, `${stop.message}\n\n`);
         loopBreakerCloseout = stop;
         messages.push({
           role: "user",
@@ -13337,10 +13367,10 @@ export async function runAgentLoopWithMainChatInternalContinuations(
               : { type: "clear" },
           );
           await send(keptGuardDraftRecordEvent(failure));
-          await send({
-            type: "text",
-            text: `${keptDraft.prefix}\n\n${keptDraft.draft}`,
-          });
+          await sendTurnNotice(
+            send,
+            `${keptDraft.prefix}\n\n${keptDraft.draft}`,
+          );
           if (!isSilentAfterKeptDraft(err)) throw err;
           await send({ type: "done" });
           try {
@@ -13434,14 +13464,14 @@ export async function runAgentLoopWithMainChatInternalContinuations(
       if (event.type !== "tool_done") continue;
       (event.isError === true ? failedTools : completedTools).push(event.tool);
     }
-    await send({
-      type: "text",
-      text: stoppedRunSummary({
+    await sendTurnNotice(
+      send,
+      stoppedRunSummary({
         completedTools,
         failedTools,
         reason: failure.message,
       }),
-    });
+    );
     throw new IncompleteAgentRunError(failure, usage);
   }
   return usage;
@@ -15163,6 +15193,7 @@ export function createProductionAgentHandler(
       ? snapshotAgentRunTrackingSource()
       : undefined;
     const setupT0 = Date.now();
+    trackDatabaseCallSites();
     const setupMarks: Record<string, number> = {};
     const setupDb: string[] = [];
     const setupMark = (k: string) => {
@@ -16618,6 +16649,16 @@ export function createProductionAgentHandler(
     }
     if (options.workspaceAppDiscovery) {
       startPromptAppDiscovery(options.appId, ownerEmail ?? undefined);
+    }
+    if (
+      options.prewarmAdditionalActions &&
+      ownerEmail &&
+      getRequestContext()?.agentRunAnonymous !== true
+    ) {
+      options.prewarmAdditionalActions({
+        ownerEmail,
+        orgId: getRequestOrgId() ?? null,
+      });
     }
     const preparedRequest = await options.prepareRequest?.({
       event,
@@ -18991,8 +19032,14 @@ export function createProductionAgentHandler(
       firstRequestPayloadDetail;
     // Only slow setups are logged: the reported delay is seconds, and the
     // marks show which step owns it.
+    const setupCallSites = takeDatabaseCallSites(30);
     if (Date.now() - setupT0 >= 1_000) {
-      console.warn(`[agent-chat] slow run setup runId=${runId} ${setupDetail}`);
+      console.warn(
+        `[agent-chat] slow run setup runId=${runId} ${setupDetail}` +
+          (setupCallSites?.length
+            ? ` db_callers[${setupCallSites.join(" ")}]`
+            : ""),
+      );
     }
 
     const isSynchronousSelfChainContinuation =

@@ -228,6 +228,33 @@ describe("sentenceUnits", () => {
     });
     expect(sentenceUnits(operations, editOfPiece)).toEqual([0, 0, 1]);
   });
+
+  it("keeps one edit's changes inside a code block in one unit, across lines", () => {
+    const code = [
+      "Load the row:",
+      "",
+      "```ts",
+      "const [expense] = await db.select().from(expenses);",
+      "console.log(expense.total);",
+      "return expense;",
+      "```",
+    ].join("\n");
+    expect(
+      sentenceUnits(piecesAt(code, ["expense", "expense", "expense"])),
+    ).toEqual([0, 0, 0]);
+    expect(
+      sentenceUnits(piecesAt(code, ["expense", "return"]), [0, 1]),
+    ).toEqual([0, 1]);
+    const prose = "Load the expense.\n\nLog the expense.";
+    expect(sentenceUnits(piecesAt(prose, ["expense", "expense"]))).toEqual([
+      0, 1,
+    ]);
+    const twoBlocks =
+      "```\nlet expense = 1;\n```\n\nThen:\n\n```\nlog(expense);\n```";
+    expect(sentenceUnits(piecesAt(twoBlocks, ["expense", "expense"]))).toEqual([
+      0, 1,
+    ]);
+  });
 });
 
 const piecesOfRewrite = (before: string, after: string) =>
@@ -263,6 +290,14 @@ describe("unitGaps", () => {
     expect(
       unitGaps(piecesAt("First note\n\nSecond note", ["First", "Second"])),
     ).toEqual([{ apart: true, settled: true }]);
+  });
+
+  it("settles pieces inside one code block as joined, even across lines", () => {
+    expect(
+      unitGaps(
+        piecesAt("```\nconst [a] = load();\nreturn a;\n```", ["[a]", "a;"]),
+      ),
+    ).toEqual([{ apart: false, settled: true }]);
   });
 
   it("settles an agent's separate edits, which never join", () => {

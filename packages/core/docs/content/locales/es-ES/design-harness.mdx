@@ -1,0 +1,53 @@
+---
+title: "Design Harness"
+description: "Presets de estilo, esquemas de planificación, guías y comprobaciones de renderizado en la página de `@agent-native/core/design-harness`."
+---
+
+# Design Harness
+
+`@agent-native/core/design-harness` reúne las piezas de planificación y verificación que la app Design usa para generar pantallas: 63 presets de estilo, un selector de estilo a partir del brief, guías por tema, la dirección Diverge y un verificador de renderizado en la página. Cualquier agente que escriba pantallas HTML puede importarlo. El punto de entrada contiene datos y funciones puras con `zod` como única dependencia, por lo que se ejecuta en cualquier servicio Node o bundle de navegador sin base de datos, servidor ni entorno de ejecución de acciones.
+
+## Estilos
+
+`listStyles()` devuelve `{ id, name, composition }` para cada preset. `getStyle(id)` devuelve los valores predeterminados del preset y las opciones de cada rol. `getStyle(id, params)` resuelve un estilo en propiedades personalizadas de CSS. Pasa `{}` para aceptar los valores predeterminados del preset.
+
+```ts
+import { getStyle, listStyles } from "@agent-native/core/design-harness";
+
+listStyles().length; // 63
+const style = getStyle("signal-board", { palette: "cobalt" });
+style.tokens["--color-primary"]; // palette, font, radius and shadow tokens
+style.imagery; // image direction for the selected imagery role
+```
+
+`params` puede sobrescribir `palette`, `typography`, `corners`, `depth` e `imagery`. Los ID de estilo desconocidos, las claves desconocidas y los valores fuera de las opciones de cada rol lanzan un error, de modo que la entrada de un llamador externo no pueda inyectar CSS arbitrario.
+
+## Elegir un estilo a partir del brief
+
+`chooseDesignStyle(visualIntent, guides)` asigna un `visualIntent` (`layout`, `tone` y `colors` opcional) a un estilo resuelto. Cuando falta `visualIntent`, las guías eligen un diseño. Pide el `visualIntent` al modelo y deja que esta función elija el preset.
+
+## Esquemas
+
+Los esquemas de planificación y de estilo se exportan para usarse como esquemas de entrada o salida de herramientas: `visualIntentSchema`, `guideIdSchema`, `styleIdSchema`, `styleParamsSchema`, `styleSummarySchema`, `styleOptionsSchema`, `resolvedStyleSchema`, `captureTarget`, `captureWidth` y `captureHeight`.
+
+## Guías y Diverge
+
+`designGuides` asigna a cada valor de `guideIdSchema` una breve guía sobre ese tema, como `charts`, `mobile` o `interaction`. El texto no nombra herramientas del producto. Un host con herramientas propias para una entrada, como la guía `edit` y `multi-screen` de Design, puede extender `designGuides` con spread y reemplazar esas entradas.
+
+`experimentDirection(planningStep?)` devuelve las instrucciones de Diverge para una solicitud de creación. `planningStep` es texto opcional que nombra la llamada de planificación del host y se inserta antes de la frase que rellena su `direction` y `outline`. `plannedExperimentDirection()` devuelve el mismo texto para el resultado de la propia llamada de planificación, sin la frase que rellena `direction` y `outline`.
+
+## Comprobaciones de renderizado
+
+`collectPageDiagnostics(targetNodeIds)` se ejecuta en la página renderizada e informa de texto recortado, desbordamiento horizontal y de contenedor, texto con poco contraste, imágenes rotas, texto de tamaño cero o fuera de pantalla y los límites de cada objetivo. Los objetivos se resuelven por `data-agent-native-node-id` o `id`. Pasa la propia función a `page.evaluate` de Playwright o Puppeteer, que la serializa en la página:
+
+```ts
+import { collectPageDiagnostics } from "@agent-native/core/design-harness";
+
+const diagnostics = await page.evaluate(collectPageDiagnostics, ["hero"]);
+```
+
+El contraste se mide sobre los colores que la página pinta realmente: los colores translúcidos, la `opacity` de CSS y cualquier espacio de color CSS se componen a lo largo de la cadena de ancestros. El texto cuyo contraste no se puede medir, porque se ve una imagen o un degradado de fondo a través de él o porque un color no se puede resolver, aparece en `unmeasuredContrastText` con una `reason` de `background-image` o `unresolved-color`, en lugar de darse por aprobado.
+
+Los bundlers que conservan los nombres de función con `keepNames` de esbuild (`tsx`, por ejemplo) insertan llamadas a `__name()` en el código fuente serializado. Define `globalThis.__name ??= (fn) => fn` en la página antes de evaluar, por ejemplo con `page.addInitScript`.
+
+`verificationTarget(fileId, width, height, breakpoints, fixed)` sugiere anchos y altos de captura dentro de los límites de las capturas de pantalla. Devuelve una nota `manualReview` cuando el lienzo queda fuera de esos límites.

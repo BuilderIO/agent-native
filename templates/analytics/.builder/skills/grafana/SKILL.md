@@ -67,22 +67,6 @@ directly from the agent.
 - Series labels from `schema.fields[i].labels` (e.g. `{ model: "claude-3.5" }`)
 - Transform to Recharts: `{ time: number, [seriesName]: number }[]`
 
-## Template Variables
-
-- `$CodegenMode` → default `quality-v4`
-- `$AIModel` → regex pattern, default `.*` (all)
-- `$environment` → `cloud` or `cloud-v2`, default `cloud`
-- Variables interpolated via string replace before querying
-
-## Key Prometheus Metrics
-
-- **Codegen**: `vcpcodegen_completion_total`, `vcpcodegen_completion_latency_bucket`, `vcpcodegen_feedback_total`, `vcpcodegen_error_total`
-- **LLM**: `llm_completion_cost_total`, `llm_input_tokens_total`, `llm_output_tokens_total`, `llm_latency_bucket`, `llm_failures_total`, `llm_completions_total`
-- **Projects**: `projects_proposed_config_total`, `projects_status_total`, `projects_remote_machine_*`, `projects_start_duration_bucket`
-- **API/Runtime**: `api_request_total`, `with_span_duration_bucket`, `memory_heap_usage_percent_bucket`
-- **Fly.io**: `fly_endpoint_total`, `fly_machine_*`
-- **GitHub**: `builderbot_pr_created_total`, `builderbot_pr_closed_total`
-
 ## Key Patterns & Gotchas
 
 - `queryDatasource` constructs body with datasource UID in each query target; timestamps as string ms
@@ -93,12 +77,5 @@ directly from the agent.
 
 ## Incident Investigation Pattern
 
-For production issues, query Grafana/Prometheus FIRST:
-
-1. LLM latency by model (`llm_latency_bucket`)
-2. Request rates (`api_request_total`)
-3. Error rates (`llm_failures_total`)
-4. Instance counts (via Cloud Monitoring)
-
-Then check Agent-Native Analytics Monitoring -> Errors for captured application
+For production issues, query Grafana/Prometheus first. Then check Agent-Native Analytics Monitoring -> Errors for captured application
 issues, external Sentry when connected, and Cloud Logging for raw logs.

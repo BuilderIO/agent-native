@@ -118,6 +118,7 @@ export default {
     planPro: "प्रो",
     planEnterprise: "एंटरप्राइज़",
     workspacePlan: "वर्कस्पेस प्लान: {{plan}}। प्लान प्रबंधित करें",
+    organizations: "संगठन",
     inviteCardTitle: "अपनी टीम में सदस्य जोड़ें",
     inviteCardDescription:
       "टीम के साथियों को साथ मिलकर डिज़ाइन करने के लिए आमंत्रित करें।",
@@ -134,11 +135,10 @@ export default {
     loadError: "चेकलिस्ट लोड नहीं हो सकी",
     retry: "फिर कोशिश करें",
     steps: {
-      createDesign: "अपना पहला डिज़ाइन बनाएँ",
-      useRealData: "अपना असली डेटा इस्तेमाल करें",
+      buildApp: "अपना पहला ऐप बनाएं",
+      makeEdits: "अपने पहले संपादन करें",
       shareFeedback: "फ़ीडबैक के लिए शेयर करें",
       inviteTeammate: "टीम के किसी सदस्य को आमंत्रित करें",
-      saveTemplate: "डिज़ाइन को टेम्पलेट के रूप में सेव करें",
     },
   },
   settings: {
@@ -222,6 +222,7 @@ export default {
     },
   },
   common: {
+    cancel: "रद्द करें",
     loading: "लोड हो रहा है...",
     genericError: "कुछ गलत हो गया",
     notifications: "सूचनाएँ",
@@ -1077,10 +1078,23 @@ export default {
     },
   },
   anStudioLimit: {
-    daily: "आपने आज के क्रेडिट इस्तेमाल कर लिए हैं। वे {{time}} पर रीसेट होंगे।",
-    monthly:
-      "आपके वर्कस्पेस ने इस महीने के क्रेडिट इस्तेमाल कर लिए हैं। वे {{time}} पर रीसेट होंगे।",
-    apps: "आप {{count}} ऐप्स की सीमा तक पहुँच गए हैं। नया बनाने के लिए एक हटाएँ।",
+    daily: "{{time}} तक आपके क्रेडिट खत्म हो गए हैं",
+    monthly: "{{time}} तक आपके वर्कस्पेस के क्रेडिट खत्म हो गए हैं",
+    apps: "आप {{count}} ऐप की सीमा तक पहुँच गए हैं",
+    creditsBody:
+      "ऐप बनाने या अपडेट करने के लिए एजेंट को क्रेडिट चाहिए। आप अपने डिज़ाइन हाथ से संपादित करते रह सकते हैं। आपका प्रॉम्प्ट अभी भी बॉक्स में है।",
+    creditsBodyJoined:
+      "ऐप बनाने या अपडेट करने के लिए एजेंट को क्रेडिट चाहिए। आप अपने डिज़ाइन हाथ से संपादित करते रह सकते हैं। आपका प्रॉम्प्ट अभी भी बॉक्स में है। हमने वेटलिस्ट के लिए आपका पिछला अनुरोध नोट कर लिया है।",
+    appsBody:
+      "जगह बनाने के लिए कोई ऐसा ऐप हटाएँ जिसकी अब ज़रूरत नहीं है, या ज़्यादा ऐप की वेटलिस्ट में शामिल हों। आपका प्रॉम्प्ट अभी भी बॉक्स में है।",
+    appsBodyJoined:
+      "जगह बनाने के लिए कोई ऐसा ऐप हटाएँ जिसकी अब ज़रूरत नहीं है। आपका प्रॉम्प्ट अभी भी बॉक्स में है। हमने वेटलिस्ट के लिए आपका पिछला अनुरोध नोट कर लिया है।",
+    joinWaitlist: "वेटलिस्ट में शामिल हों",
+    ok: "ठीक है",
+    done: "हो गया",
+    close: "बंद करें",
+    joinedTitle: "आप वेटलिस्ट में हैं",
+    joinFailed: "वेटलिस्ट में शामिल नहीं हो सके। फिर से कोशिश करें।",
     deleteApp: "पुराना ऐप हटाएं",
   },
   appRuns: {
@@ -1275,6 +1289,7 @@ export default {
       hideFilePanel: "फ़ाइल पैनल छिपाएँ",
       showFilePanel: "फ़ाइल पैनल दिखाएँ",
       switchPage: "पेज बदलें",
+      newPage: "नया पेज",
     },
     responsiveInteract: {
       deviceCustom: "कस्टम · {{width}}×{{height}}",
@@ -1366,18 +1381,15 @@ export default {
       tooLarge:
         "यह पेज कैप्चर करने के लिए बहुत बड़ा है। What's on screen या Pick a part आज़माएँ।",
       nothingPicked: "पहले पेज का कोई हिस्सा चुनें।",
+      liveMenu: {
+        selectForAgent: "एजेंट के लिए चुनें",
+        comment: "टिप्पणी",
+        copyToDesign: "डिज़ाइन में कॉपी करें",
+      },
       unreadable: "कैप्चर करने के लिए पेज पढ़ा नहीं जा सका।",
       failed: "कैनवास पर कैप्चर नहीं हो सका।",
-      refreshed: "{{name}} को ऐप से रीफ़्रेश किया गया",
-      refreshedBuild: "{{name}} रीफ़्रेश हुआ: {{landed}} लागू हुए, {{missed}} छूटे",
-      pending: "{{count}} लंबित",
-      pendingHint: "इस फ़्रेम के बदलाव जो अभी कोड में नहीं हैं। उन्हें Build मेनू से बनाएँ।",
-      codeChanged: "कोड बदला",
-      codeChangedHint:
-        "एक एजेंट ने इस फ़्रेम का कोड बदला है। ऐप को इस पेज पर खोलें, फिर कैप्चर में रीफ़्रेश चुनें।",
-      statusUnknown: "स्थिति अज्ञात",
-      statusUnknownHint: "यह जाँचा नहीं जा सका कि इस फ़्रेम का कोड बदला या नहीं।",
-      origin: "यहाँ से कैप्चर किया गया",
+      notInPreview: "पूर्वावलोकन में नहीं",
+      notInPreviewAtWidth: "इस चौड़ाई पर पूर्वावलोकन में नहीं",
       originWidth: "{{width}} px चौड़ा",
       askAgent: "एजेंट से पूछें",
       openInInteract: "Interact में खोलें",
@@ -1709,37 +1721,41 @@ export default {
       binary: "बाइनरी फ़ाइल",
       select: "एक फ़ाइल चुनें",
     },
+    liveFrame: {
+      badge: "लाइव: चल रहा ऐप",
+      building: "बन रहा है",
+      locked: "यह लाइव ऐप है। इसे संपादित नहीं किया जा सकता।",
+      makeCopy: "कॉपी बनाएं",
+      inspectorTitle: "लाइव · {{route}}",
+      inspectorBody:
+        "चल रहा ऐप। ऐप बदलने पर यह अपडेट होता है। इसे इंटरैक्ट में चलाकर देखें; इसे संपादित नहीं किया जा सकता।",
+      built: "{{name}} को {{route}} में बनाया गया",
+      copyOf: "{{route}} की कॉपी",
+      made: "बनाई गई",
+      differs: "लाइव से अंतर",
+      leftOut: "छोड़ा गया: स्रोत स्थान नहीं",
+      frames_one: "{{count}} फ़्रेम",
+      frames_other: "{{count}} फ़्रेम",
+    },
+    buildChip: {
+      placeholder: "पूछें या चयन बदलें…",
+      note: "नोट जोड़ें (वैकल्पिक)",
+      label: "{{name}} बनाएं · {{detail}}",
+      places_one: "{{count}} जगह",
+      places_other: "{{count}} जगहें",
+      overlap: "दोनों {{route}} बदलते हैं। एजेंट इन्हें मिला देगा।",
+      stale: "यह कॉपी {{time}} के {{route}} पर आधारित है। तब से ऐप बदल चुका है।",
+      buildOnLatest: "नवीनतम पर बनाएं",
+      refreshFirst: "पहले कॉपी रिफ़्रेश करें",
+      send: "भेजें",
+      remove: "हटाएं",
+    },
     build: {
-      trigger: "बिल्ड",
-      dismiss: "बदलाव हटाएं",
-      text: "टेक्स्ट",
-      loadError: "आपके बदलाव लोड नहीं हो सके",
-      truncated: "बदलावों के लिए केवल पहले 50 फ़्रेम जाँचे जाते हैं",
-      cannotDismiss: "इस बदलाव को यहाँ हटाया नहीं जा सकता",
-      added: "जोड़ा गया",
-      removed: "हटाया गया",
       copies: "बिल्ड सभी {{count}} कॉपी बदलेगा",
       justThisOne: "सिर्फ़ यह वाला",
       justThisOneFailed: "यह सेटिंग बदली नहीं जा सकी",
-      run: "बदलाव बिल्ड करें",
-      finished: "बिल्ड पूरा हुआ",
-      result:
-        "{{landed}} लागू हुए, {{missed}} छूटे, {{waiting}} रीफ़्रेश की प्रतीक्षा में",
-      files: "बदली गई फ़ाइलें: {{files}}",
-      filesUnknown: "कौन-सी फ़ाइलें बदलीं, यह पता नहीं है",
-      statusLanded: "लागू हुआ",
-      statusMissed: "छूटा",
-      statusSent: "रीफ़्रेश की प्रतीक्षा में",
-      statusFailed: "लागू नहीं हुआ",
-      switchTitle: "बिना बिल्ड किए बदलावों के साथ छोड़ें?",
-      switchDescription: "ऐप के कोड में अभी न आए बदलाव: {{count}}।",
-      stay: "रुकें",
-      discard: "छोड़ें",
-      textFromData: "यह टेक्स्ट डेटा से आता है। इसे बदलने के लिए एजेंट से कहें।",
-      askAgent: "एजेंट से पूछें",
-      turnTitle: "एजेंट से पूछने से पहले अपने बदलाव बिल्ड करें?",
-      turnDescription: "ऐप के कोड में अभी न आए बदलाव: {{count}}।",
-      cancel: "रद्द करें",
+      textFromData:
+        "यह टेक्स्ट डेटा से आता है। Build इसे वहीं बदलेगा जहाँ यह डेटा परिभाषित है।",
     },
     signUpToSave: "साइन अप करें",
     signUpToSaveDescription:
@@ -1781,6 +1797,10 @@ export default {
       askAgent: "एजेंट से पूछें",
       more: "अन्य टूल",
       options: "{{tool}} विकल्प",
+    },
+    orgAutoSwitch: {
+      switched: "{{org}} पर स्विच किया गया",
+      failed: "संगठन नहीं बदला जा सका",
     },
     toolHint: {
       done: "हो गया",
@@ -2427,6 +2447,8 @@ export default {
     copyAgentPrompt: "एजेंट प्रॉम्प्ट कॉपी करें",
   },
   layersPanel: {
+    stressText: "टेक्स्ट बढ़ाएँ",
+    checkTapZones: "टैप क्षेत्र जाँचें",
     title: "परतें",
     screens: "फ़्रेम",
     pages: "पेज",
@@ -2577,6 +2599,8 @@ export default {
     decideDescription: "निर्णय लेकर आगे बढ़ें।",
   },
   promptDialog: {
+    experiment: "नए विकल्प",
+    experimentHint: "अपने निर्देशों के मुताबिक कुछ अलग लेआउट और इंटरैक्शन आज़माएँ।",
     assetsTitle: "Assets",
     assetsImagePicker: "Assets छवि पिकर",
     loadingAssetsPicker: "Assets पिकर लोड हो रहा है",
@@ -2934,6 +2958,8 @@ export default {
     openingDesign: "डिज़ाइन खोला जा रहा है...",
     skipToEditor: "एडिटर पर जाएँ",
     failedToCreateDesign: "डिज़ाइन नहीं बनाया जा सका",
+    anStudioFlagUnavailable:
+      "डिज़ाइन सेटिंग्स लोड नहीं हो सकीं। थोड़ी देर बाद फिर से कोशिश करें।",
     describeBuild: "बताएँ कि आप क्या बनाना चाहते हैं...",
     selected: "{{count}} चयनित",
     clearVisibleSelection: "स्पष्ट दृश्यमान चयन",
@@ -3362,10 +3388,14 @@ export default {
   fusionApp: {
     banner: {
       starting: "आपका ऐप शुरू हो रहा है…",
-      building: "आपका ऐप बनाया जा रहा है…",
       buildFailed: "आपका ऐप नहीं बन सका",
-      firstPromptChat: "ऐप चालू है। Builder से इसे बनवाएं।",
       retry: "फिर से कोशिश करें",
+    },
+    setup: {
+      title: "आपका ऐप कॉन्फ़िगर हो रहा है",
+      project: "प्रोजेक्ट सेट अप हो रहा है",
+      install: "ज़रूरी चीज़ें इंस्टॉल हो रही हैं",
+      start: "आपका ऐप शुरू हो रहा है",
     },
     menu: {
       previewOrPublish: "ऐप का प्रीव्यू देखें या पब्लिश करें",

@@ -1324,6 +1324,9 @@ const messages = {
     clear: "Effacer les filtres",
   },
   libraryGrid: {
+    addToSpace: "Ajouter à un espace",
+    addedToSpace: "Ajout à l’espace réussi ({{count}})",
+    addToSpaceFailed: "Échec de l’ajout à l’espace ({{count}})",
     spaceRoot: "Racine de l’espace",
     libraryRoot: "Racine de la bibliothèque",
     engagement: "Engagement",
@@ -1550,6 +1553,7 @@ const messages = {
     transcript: "Transcription",
     comment: "Commentaire",
     titleOrDescription: "Titre ou description",
+    meaning: "Lié par le sens",
     matchAt: "Correspondance à {{time}} dans la vidéo",
   },
   organizationSwitcher: {
@@ -1822,6 +1826,10 @@ const messages = {
     editLabel: "Edit clip title (Localisé)",
   },
   chapterList: {
+    intro: "Introduction",
+    copyChapters: "Copier les chapitres",
+    loopSelection: "Lire en boucle",
+    stopLoop: "Arrêter la boucle",
     add: "Ajouter des chapitres",
     editLabel: "Modifier les chapitres",
     placeholder: "0:00 Introduction\n1:30 Section suivante",
@@ -2307,6 +2315,7 @@ const messages = {
     flowSavingHistory: "Enregistrement dans l’historique…",
     flowPasted: "Collé",
     flowCopied: "Copié dans le presse-papiers",
+    flowAlsoOnClipboard: "Aussi copié dans le presse-papiers",
     flowPastedHistoryFailed: "Collé, mais non enregistré dans l’historique",
     flowCopiedHistoryFailed: "Copié, mais non enregistré dans l’historique",
     flowHistoryNotSaved: "La dictée n’a pas été enregistrée dans l’historique",

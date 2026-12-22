@@ -1,0 +1,126 @@
+// @vitest-environment jsdom
+import { afterEach, expect, it, vi } from "vitest";
+
+const consent = vi.hoisted(() => ({
+  performance: false,
+  targeting: false,
+  grant: () => {},
+  revoke: () => {},
+}));
+vi.mock("@agent-native/core/client/consent", () => ({
+  consentDecision: (category: "performance" | "targeting") => consent[category],
+  whenConsentAllows: (
+    _: string,
+    run: () => void,
+    options: { revoke: () => void },
+  ) => {
+    consent.grant = run;
+    consent.revoke = options.revoke;
+  },
+}));
+vi.mock("@agent-native/core/client/analytics", () => ({
+  getAnalyticsAnonymousId: () => "10000000-0000-4000-8000-000000000000",
+  getAnalyticsSessionId: () => "20000000-0000-4000-8000-000000000000",
+}));
+
+afterEach(() => {
+  consent.revoke();
+  vi.restoreAllMocks();
+  vi.unstubAllGlobals();
+  vi.resetModules();
+});
+
+it("sends a single consented view per public route and only bounded action and performance data", async () => {
+  const request = vi.fn().mockResolvedValue({});
+  vi.stubGlobal("fetch", request);
+  vi.stubGlobal("__SITE_PUBLIC_PATHS__", [
+    "/",
+    "/apps/alternatives/photoshop/",
+    "/apps/store/photocraft/",
+    "/download/",
+  ]);
+  vi.spyOn(document, "referrer", "get").mockReturnValue(
+    "https://gemini.google.com/app/private",
+  );
+  const listener = vi.spyOn(document, "addEventListener");
+  const { trackSitePage, reportVitals } = await import("./site-analytics");
+  history.replaceState(
+    null,
+    "",
+    "/apps/alternatives/photoshop/?utm_campaign=private#private",
+  );
+  trackSitePage();
+  expect(request).not.toHaveBeenCalled();
+  consent.performance = true;
+  consent.grant();
+  trackSitePage();
+  expect(request).toHaveBeenCalledTimes(1);
+  const props = (i: number) =>
+    JSON.parse(request.mock.calls[i]?.[1].body).properties;
+  expect(props(0)).toMatchObject({
+    page: "/apps/alternatives/photoshop/",
+    channel: "Withheld",
+  });
+  const click = listener.mock.calls.find(
+    ([name]) => name === "click",
+  )?.[1] as EventListener;
+  const link = document.createElement("a");
+  link.href = "/download/#store=app/photocraft";
+  function follow() {
+    click({
+      target: link,
+      isTrusted: true,
+      button: 0,
+    } as unknown as MouseEvent);
+  }
+  follow();
+  expect(props(1)).toMatchObject({
+    action: "get_desktop",
+    target_app: "photocraft",
+  });
+  consent.targeting = true;
+  history.pushState(
+    null,
+    "",
+    "/es-es/download?utm_campaign=private#store=app/photocraft",
+  );
+  trackSitePage();
+  expect(props(2)).toMatchObject({
+    locale: "es-ES",
+    page: "/download/",
+    channel: "AI referral",
+    assistant: "Gemini",
+    campaign: "Other campaign",
+  });
+  link.href =
+    "https://github.com/BuilderIO/agent-native-desktop-releases/releases/download/v1/Agent-Native-arm64.dmg";
+  follow();
+  expect(props(3)).toMatchObject({
+    action: "download",
+    os: "macOS",
+    target_app: "photocraft",
+  });
+  link.href = "agentnative-app://store/app/photocraft";
+  follow();
+  expect(props(4)).toMatchObject({
+    action: "open_in_app",
+    target_app: "photocraft",
+  });
+  reportVitals({ route: "private", lcp_ms: 700 });
+  expect(props(5)).toMatchObject({ page: "/download/", lcp_ms: 700 });
+  history.pushState(null, "", "/apps/store/private/");
+  trackSitePage();
+  follow();
+  history.pushState(null, "", "/");
+  consent.performance = false;
+  consent.revoke();
+  trackSitePage();
+  follow();
+  reportVitals({ cls: 0 });
+  expect(request).toHaveBeenCalledTimes(6);
+  expect(JSON.stringify(request.mock.calls)).not.toContain("private");
+  expect(request.mock.calls[0]?.[1]).toMatchObject({
+    referrerPolicy: "no-referrer",
+    credentials: "omit",
+  });
+});

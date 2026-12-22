@@ -305,6 +305,7 @@ import {
   DEFAULT_ERRORED_RUN_RETENTION_MS,
   DEFAULT_HOSTED_RUN_SOFT_TIMEOUT_MS,
   HOSTED_SOFT_TIMEOUT_CEILING_MS,
+  LONG_RUNNING_HOST_RUN_SOFT_TIMEOUT_MS,
   resolveRunNoProgressTimeoutMs,
   resolveRunToolTimeoutCeilingMs,
   getActiveRunForThreadAsync,
@@ -2275,7 +2276,37 @@ describe("run manager soft timeout", () => {
     );
   });
 
-  it("raises the hosted foreground ceiling when configured", () => {
+  it.each<[string, () => void]>([
+    ["Cloud Run", () => (process.env.K_SERVICE = "cloud-run-app")],
+    ["Fly", () => (process.env.FLY_APP_NAME = "fly-app")],
+    ["Render", () => (process.env.RENDER = "true")],
+  ])(
+    "does not slice foreground runs at 40s on a streaming host (%s)",
+    (_host, markHost) => {
+      markHost();
+      expect(
+        resolveRunSoftTimeoutMs(undefined, { useHostedDefault: true }),
+      ).toBe(LONG_RUNNING_HOST_RUN_SOFT_TIMEOUT_MS);
+      expect(resolveRunSoftTimeoutMs(13 * 60_000)).toBe(13 * 60_000);
+      expect(resolveRunSoftTimeoutMs(60 * 60_000)).toBe(
+        LONG_RUNNING_HOST_RUN_SOFT_TIMEOUT_MS,
+      );
+    },
+  );
+
+  it("keeps the 40s ceiling when a streaming-host marker is set inside Lambda", () => {
+    process.env.K_SERVICE = "cloud-run-app";
+    process.env.AWS_LAMBDA_FUNCTION_NAME = "analytics-agent-chat";
+    try {
+      expect(
+        resolveRunSoftTimeoutMs(undefined, { useHostedDefault: true }),
+      ).toBe(DEFAULT_HOSTED_RUN_SOFT_TIMEOUT_MS);
+    } finally {
+      delete process.env.K_SERVICE;
+    }
+  });
+
+  it("uses the configured hosted foreground ceiling as the streaming-host limit", () => {
     process.env.K_SERVICE = "cloud-run-app";
     process.env.AGENT_HOSTED_RUN_SOFT_TIMEOUT_CEILING_MS = "240000";
     try {
@@ -2283,14 +2314,22 @@ describe("run manager soft timeout", () => {
       expect(resolveRunSoftTimeoutMs(300_000)).toBe(240_000);
       expect(
         resolveRunSoftTimeoutMs(undefined, { useHostedDefault: true }),
-      ).toBe(DEFAULT_HOSTED_RUN_SOFT_TIMEOUT_MS);
-      process.env.AGENT_HOSTED_RUN_SOFT_TIMEOUT_CEILING_MS = "20000";
+      ).toBe(240_000);
+    } finally {
+      delete process.env.AGENT_HOSTED_RUN_SOFT_TIMEOUT_CEILING_MS;
+      delete process.env.K_SERVICE;
+    }
+  });
+
+  it("lowers the serverless foreground default when the ceiling is configured below it", () => {
+    process.env.NETLIFY = "true";
+    process.env.AGENT_HOSTED_RUN_SOFT_TIMEOUT_CEILING_MS = "20000";
+    try {
       expect(
         resolveRunSoftTimeoutMs(undefined, { useHostedDefault: true }),
       ).toBe(20_000);
     } finally {
       delete process.env.AGENT_HOSTED_RUN_SOFT_TIMEOUT_CEILING_MS;
-      delete process.env.K_SERVICE;
     }
   });
 
@@ -9696,6 +9735,7 @@ describe("run manager soft timeout", () => {
     for (const kind of ["text", "ui"] as const) {
       const runId = `run-private-completion-${kind}`;
       let completionBoundary: boolean | undefined;
+      let completionEvents: RunEvent[] = [];
       const run = startRun(
         runId,
         `thread-${runId}`,
@@ -9721,6 +9761,7 @@ describe("run manager soft timeout", () => {
         (completionRun) => {
           completionBoundary =
             endsAfterToolResultWithoutAssistantFinal(completionRun);
+          completionEvents = completionRun.events;
         },
         { softTimeoutMs: 0 },
       );
@@ -9737,14 +9778,30 @@ describe("run manager soft timeout", () => {
         expect.any(String),
         expect.objectContaining({ terminalReason: "done" }),
       );
-      expect(JSON.stringify(run.events)).not.toContain("private final answer");
+      expect(
+        run.events
+          .map(({ event }) => event)
+          .filter((event) => event.type === "text"),
+      ).toEqual(
+        kind === "text" ? [{ type: "text", text: "private final answer" }] : [],
+      );
+      expect(JSON.stringify(run.events)).not.toContain("private result");
+      expect(
+        completionEvents
+          .map(({ event }) => event)
+          .filter((event) => event.type === "text"),
+      ).toEqual(
+        kind === "text"
+          ? [{ type: "text", text: "", omitFromPersistedHistory: true }]
+          : [],
+      );
       expect(
         run.events.some(({ event }) => event.type === "auto_continue"),
       ).toBe(false);
     }
   });
 
-  it("does not auto-continue a private turn whose reply text was blanked in retained events", async () => {
+  it("does not auto-continue a turn whose explicitly private reply was blanked in retained events", async () => {
     const runId = "run-private-written-final";
     const run = startRun(
       runId,
@@ -9770,6 +9827,7 @@ describe("run manager soft timeout", () => {
     );
     await run.finalized;
     expect(run.status).toBe("completed");
+    expect(JSON.stringify(run.events)).not.toContain("Your draft is saved.");
     expect(endsAfterToolResultWithoutAssistantFinal(run)).toBe(false);
     expect(
       updateRunStatusIfRunning.mock.calls.some(
@@ -10008,7 +10066,11 @@ describe("run manager soft timeout", () => {
           tool: "read-private-message",
           omitFromPersistedHistory: true,
         });
-        await send({ type: "text", text: `Summary: ${body}` });
+        await send({
+          type: "text",
+          text: `Summary: ${body}`,
+          omitFromPersistedHistory: true,
+        });
       },
       undefined,
       { softTimeoutMs: 0 },

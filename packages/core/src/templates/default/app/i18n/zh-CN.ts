@@ -486,6 +486,7 @@ const messages = {
     inviteMembers: "邀请成员",
     appRolesOptional: "应用角色",
     noAppRolesFound: "未找到角色",
+    appAccessFromOrgRole: "完全访问",
     notAssigned: "未分配",
     appPermissions: "应用权限",
     applications: "应用",

@@ -1,0 +1,341 @@
+diff --git a/packages/core/src/canvas/overlays/__tests__/compare-gaps.test.ts b/packages/core/src/canvas/overlays/__tests__/compare-gaps.test.ts
+new file mode 100644
+index 0000000..d74fbcd
+--- /dev/null
++++ b/packages/core/src/canvas/overlays/__tests__/compare-gaps.test.ts
+@@ -0,0 +1,32 @@
++import { expect, test } from 'bun:test'
++
++import { adjacentGaps } from '../measurement'
++
++const row = (xs: number[]) => xs.map((x) => ({ x, y: 0, width: 100, height: 100 }))
++
++test('compares adjacent layers in spatial order and flags only deviations from a majority', () => {
++  const cards = row([352, 116, 0, 236])
++  for (const rects of [cards, cards.map((rect) => ({ ...rect, y: rect.x, x: 0 }))]) {
++    expect(adjacentGaps(rects).map((gap) => [gap.value, gap.highlight])).toEqual([
++      [16, false],
++      [20, true],
++      [16, false]
++    ])
++  }
++})
++
++test('equal distances, single gaps and ties have no outlier', () => {
++  for (const xs of [
++    [0, 116, 232, 348],
++    [0, 116],
++    [0, 116, 236],
++    [0, 116, 236, 352, 472]
++  ]) {
++    expect(adjacentGaps(row(xs)).some((gap) => gap.highlight)).toBe(false)
++  }
++})
++
++test('rejects overlapping or diagonal runs', () => {
++  expect(adjacentGaps(row([0, 90, 230]))).toEqual([])
++  expect(adjacentGaps([...row([0, 116]), { x: 236, y: 130, width: 100, height: 100 }])).toEqual([])
++})
+diff --git a/packages/core/src/canvas/overlays/measurement.ts b/packages/core/src/canvas/overlays/measurement.ts
+index 9705f37..de93f52 100644
+--- a/packages/core/src/canvas/overlays/measurement.ts
++++ b/packages/core/src/canvas/overlays/measurement.ts
+@@ -1,4 +1,4 @@
+-import type { Canvas } from '@open-pencil/canvaskit'
++import type { Canvas, Color } from '@open-pencil/canvaskit'
+ import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
+ import { getAxisAlignedWorldBounds } from '@open-pencil/scene-graph/coordinate'
+ import { computeBounds } from '@open-pencil/scene-graph/geometry'
+@@ -148,7 +148,14 @@ function selectedBounds(graph: SceneGraph, selectedIds: Set<string>): Rect | nul
+   return computeBounds(nodes.map((node) => getAxisAlignedWorldBounds(node, graph)))
+ }
+ 
+-function drawPill(r: SkiaRenderer, canvas: Canvas, text: string, x: number, y: number) {
++function drawPill(
++  r: SkiaRenderer,
++  canvas: Canvas,
++  text: string,
++  x: number,
++  y: number,
++  fill?: Color
++) {
+   const font = r.chromeFonts.size
+   if (!font) return
+   drawTextPill(r, canvas, {
+@@ -160,7 +167,7 @@ function drawPill(r: SkiaRenderer, canvas: Canvas, text: string, x: number, y: n
+     paddingX: MEASUREMENT_PILL_PADDING_X,
+     radius: MEASUREMENT_PILL_RADIUS,
+     baseline: MEASUREMENT_PILL_HEIGHT / 2 + MEASUREMENT_TEXT_BASELINE,
+-    fill: r.ck.Color4f(MEASUREMENT_COLOR.r, MEASUREMENT_COLOR.g, MEASUREMENT_COLOR.b, 1),
++    fill: fill ?? r.ck.Color4f(MEASUREMENT_COLOR.r, MEASUREMENT_COLOR.g, MEASUREMENT_COLOR.b, 1),
+     textColor: r.ck.WHITE
+   })
+ }
+@@ -221,3 +228,80 @@ export function drawMeasurements(
+ 
+   for (const segment of segments) drawMeasurementSegment(r, canvas, segment)
+ }
++
++export function adjacentGaps(rects: readonly Rect[]) {
++  if (rects.length < 2) return []
++  for (const axis of ['x', 'y'] as const) {
++    const cross = axis === 'x' ? 'y' : 'x'
++    const size = axis === 'x' ? 'height' : 'width'
++    const start = rects.reduce((max, rect) => Math.max(max, rect[cross]), -Infinity)
++    const end = rects.reduce((min, rect) => Math.min(min, rect[cross] + rect[size]), Infinity)
++    if (end <= start) continue
++    const sorted = rects.toSorted((a, b) => a[axis] - b[axis])
++    const gaps: MeasurementSegment[] = []
++    const counts = new Map<number, number>()
++    for (let i = 1; i < sorted.length; i++) {
++      const a = sorted[i - 1]
++      const b = sorted[i]
++      const from = a[axis] + (axis === 'x' ? a.width : a.height)
++      if (from > b[axis]) return []
++      const value = Math.round((b[axis] - from) * 100) / 100
++      counts.set(value, (counts.get(value) ?? 0) + 1)
++      gaps.push({ axis, from, to: b[axis], cross: (start + end) / 2, value })
++    }
++    const majority = [...counts].find(([, count]) => count > gaps.length / 2)?.[0]
++    return gaps.map((gap) => ({
++      ...gap,
++      highlight: majority !== undefined && gap.value !== majority
++    }))
++  }
++  return []
++}
++
++export function drawGapComparison(
++  r: SkiaRenderer,
++  canvas: Canvas,
++  graph: SceneGraph,
++  selectedIds: Set<string>
++) {
++  if (!selectedIds.size) return
++  const [firstId] = selectedIds
++  const first = graph.getNode(firstId)
++  if (!first) return
++  const container = selectedIds.size === 1
++  const parent = container ? first : first.parentId && graph.getNode(first.parentId)
++  if (!parent || parent.layoutMode !== 'NONE') return
++  const rects: Rect[] = []
++  for (const id of container ? parent.childIds : selectedIds) {
++    const node = graph.getNode(id)
++    if (!node || node.parentId !== parent.id) return
++    if (node.visible) rects.push(getAxisAlignedWorldBounds(node, graph))
++  }
++  if (container && rects.length < 3) return
++  const accent = r.ck.Color4f(MEASUREMENT_COLOR.r, MEASUREMENT_COLOR.g, MEASUREMENT_COLOR.b, 1)
++  const muted = r.ck.Color4f(0.38, 0.42, 0.5, 1)
++  r.auxStroke.setStrokeWidth(1)
++  r.auxStroke.setPathEffect(null)
++  for (const gap of adjacentGaps(rects)) {
++    const color = gap.highlight ? accent : muted
++    r.auxStroke.setColor(color)
++    const horizontal = gap.axis === 'x'
++    const mid = (gap.from + gap.to) / 2
++    const x = Math.round(worldXToScreen(r, horizontal ? mid : gap.cross))
++    const y = Math.round(worldYToScreen(r, horizontal ? gap.cross : mid))
++    if (horizontal) {
++      const left = worldXToScreen(r, gap.from)
++      const right = worldXToScreen(r, gap.to)
++      canvas.drawLine(left, y, right, y, r.auxStroke)
++      canvas.drawLine(left, y - 3, left, y + 3, r.auxStroke)
++      canvas.drawLine(right, y - 3, right, y + 3, r.auxStroke)
++    } else {
++      const top = worldYToScreen(r, gap.from)
++      const bottom = worldYToScreen(r, gap.to)
++      canvas.drawLine(x, top, x, bottom, r.auxStroke)
++      canvas.drawLine(x - 3, top, x + 3, top, r.auxStroke)
++      canvas.drawLine(x - 3, bottom, x + 3, bottom, r.auxStroke)
++    }
++    drawPill(r, canvas, String(gap.value), horizontal ? x : x + 24, horizontal ? y - 16 : y, color)
++  }
++}
+diff --git a/packages/core/src/canvas/renderer/overlay-pass.ts b/packages/core/src/canvas/renderer/overlay-pass.ts
+index f1f445d..bb47366 100644
+--- a/packages/core/src/canvas/renderer/overlay-pass.ts
++++ b/packages/core/src/canvas/renderer/overlay-pass.ts
+@@ -28,7 +28,7 @@ import { drawMeshHandles } from '#core/canvas/overlays/handles/mesh'
+ import { drawShaderHandles } from '#core/canvas/overlays/handles/shader'
+ import { drawShapeHandles } from '#core/canvas/overlays/handles/shape'
+ import { drawLayoutOutlines } from '#core/canvas/overlays/layout-outlines'
+-import { drawMeasurementSegment } from '#core/canvas/overlays/measurement'
++import { drawGapComparison, drawMeasurementSegment } from '#core/canvas/overlays/measurement'
+ import { drawNodeEditOverlay } from '#core/canvas/overlays/node-edit'
+ import { drawPenOverlay, drawPencilOverlay } from '#core/canvas/overlays/pen'
+ import { drawPixelGrid } from '#core/canvas/overlays/pixel-grid'
+@@ -183,6 +183,7 @@ export function drawOverlayPass(
+   drawEditingText(r, canvas, graph, overlays)
+   r.profiler.beginPhase('render:selection')
+   drawSelectionOrEditHandles(r, canvas, graph, selectedIds, overlays)
++  if (overlays.compareGaps && !measuring) drawGapComparison(r, canvas, graph, selectedIds)
+   if (measuring) drawMeasurements(r, canvas, graph, selectedIds, overlays.hoveredNodeId)
+   r.profiler.endPhase('render:selection')
+ 
+diff --git a/packages/core/src/canvas/renderer/pipeline.ts b/packages/core/src/canvas/renderer/pipeline.ts
+index b3024af..abb3a9d 100644
+--- a/packages/core/src/canvas/renderer/pipeline.ts
++++ b/packages/core/src/canvas/renderer/pipeline.ts
+@@ -174,6 +174,7 @@ export function renderFromEditorState(
+       moments,
+       hoveredNodeId: editChrome ? state.hoveredNodeId : null,
+       showPixelGrid: showsPixelGrid(profile, state),
++      compareGaps: editChrome && state.compareGaps,
+       showSizeLabels: state.showSizeLabels,
+       gradientEdit: state.gradientEdit,
+       blurRampEdit: state.blurRampEdit,
+diff --git a/packages/core/src/canvas/renderer/types.ts b/packages/core/src/canvas/renderer/types.ts
+index 56b4853..73878a7 100644
+--- a/packages/core/src/canvas/renderer/types.ts
++++ b/packages/core/src/canvas/renderer/types.ts
+@@ -78,6 +78,7 @@ export interface RenderOverlays {
+   hoveredNodeId?: string | null
+   /** Draw the pixel grid when zoomed in far enough. */
+   showPixelGrid?: boolean
++  compareGaps?: boolean
+   /** Show authored guides in the editor overlay unless explicitly hidden. */
+   showGuides?: boolean
+   /** Draw the selection's size under it; drawn unless false. */
+diff --git a/packages/core/src/editor/signals.ts b/packages/core/src/editor/signals.ts
+index 5220077..42f98eb 100644
+--- a/packages/core/src/editor/signals.ts
++++ b/packages/core/src/editor/signals.ts
+@@ -120,7 +120,10 @@ export function createEditorSignals(state: EditorState) {
+ 
+   function setSelectedIds(ids: Set<string>) {
+     const previous = [...state.selectedIds]
+-    if (ids.size === 0) state.measurementMode = 'off'
++    if (ids.size === 0) {
++      state.measurementMode = 'off'
++      state.compareGaps = false
++    }
+     const selected = [...ids]
+     // The same layers in the same order keep the set, so a marquee dragged across empty canvas
+     // does not rebuild everything that reads the selection on every pointer move.
+diff --git a/packages/core/src/editor/types.ts b/packages/core/src/editor/types.ts
+index 528556e..e7e8033 100644
+--- a/packages/core/src/editor/types.ts
++++ b/packages/core/src/editor/types.ts
+@@ -163,6 +163,7 @@ export interface EditorSharedState {
+   snappingPreferences: SnappingPreferences
+   /** Draw the pixel grid once zoomed in far enough, as Figma's View › Pixel grid; shown unless false. */
+   showPixelGrid?: boolean
++  compareGaps?: boolean
+   /** Show ruler guides and each frame's locally visible layout guides in the editor. */
+   showGuides?: boolean
+   /** Draw the selection's width × height under it, as Figma does; shown unless false. */
+diff --git a/src/app/shell/keyboard/registry.ts b/src/app/shell/keyboard/registry.ts
+index 2b11396..ffe4a88 100644
+--- a/src/app/shell/keyboard/registry.ts
++++ b/src/app/shell/keyboard/registry.ts
+@@ -13,6 +13,7 @@ import { stopFollowingOnEscape } from '@/app/presence/registry'
+ import { openSettingsDialog } from '@/app/settings/dialog'
+ import { setSnappingPreference } from '@/app/settings/preferences/apply'
+ import type { KeyboardShortcutOptions } from '@/app/shell/keyboard/types'
++import { toggleGapComparison } from '@/app/shell/menu/actions/editor'
+ import { createSaveMenuActions } from '@/app/shell/menu/save-actions'
+ import { appMenuShortcut } from '@/app/shell/menu/shortcut'
+ 
+@@ -65,6 +66,20 @@ export function appShortcuts(options: KeyboardShortcutOptions): EditorShortcut[]
+       run: () => actions.togglePlay(),
+       view: true
+     },
++    {
++      id: 'compare-gaps',
++      keys: menuKeys('compare-gaps'),
++      run: () => toggleGapComparison(store)
++    },
++    {
++      id: 'hide-gap-comparison',
++      keys: 'Escape',
++      run: () => {
++        if (!store.state.compareGaps) return false
++        toggleGapComparison(store)
++        return true
++      }
++    },
+     {
+       id: 'toggle-rulers',
+       keys: menuKeys('view-rulers'),
+diff --git a/src/app/shell/menu/actions/editor.ts b/src/app/shell/menu/actions/editor.ts
+index 6968db1..1a3fb22 100644
+--- a/src/app/shell/menu/actions/editor.ts
++++ b/src/app/shell/menu/actions/editor.ts
+@@ -29,6 +29,12 @@ type TextFormatUpdates = {
+ 
+ const store = useEditorStore()
+ 
++export function toggleGapComparison(editor: ReturnType<typeof useEditorStore>) {
++  if (!editor.state.compareGaps && !editor.state.selectedIds.size) return
++  editor.state.compareGaps = !editor.state.compareGaps
++  editor.requestRepaint()
++}
++
+ export function alignSelected(
+   axis: 'horizontal' | 'vertical',
+   align: 'min' | 'center' | 'max'
+@@ -80,6 +86,7 @@ export function createSharedEditorMenuActions(
+     'zoom-out': () => store.applyZoom(100, window.innerWidth / 2, window.innerHeight / 2),
+     'view-split-right': () => store.splitPane(store.activePaneId.value, 'horizontal'),
+     'view-split-down': () => store.splitPane(store.activePaneId.value, 'vertical'),
++    'compare-gaps': () => toggleGapComparison(store),
+     'view-rulers': () => {
+       store.state.showRulers = !store.state.showRulers
+       store.requestRepaint()
+diff --git a/src/app/shell/menu/app-menu.ts b/src/app/shell/menu/app-menu.ts
+index a5f121c..2775be3 100644
+--- a/src/app/shell/menu/app-menu.ts
++++ b/src/app/shell/menu/app-menu.ts
+@@ -221,6 +221,8 @@ export function useAppMenu() {
+         return store.state.autosaveEnabled
+       case 'profiler':
+         return store.renderer?.profiler.hudVisible ?? false
++      case 'compare-gaps':
++        return !!store.state.compareGaps
+       case 'view-rulers':
+         return store.state.showRulers
+       case 'view-pixel-grid':
+@@ -258,6 +260,10 @@ export function useAppMenu() {
+         }
+       case 'profiler':
+         return () => store.toggleProfiler()
++      case 'compare-gaps':
++        return (value: boolean) => {
++          if (!!store.state.compareGaps !== value) itemAction(item)?.()
++        }
+       case 'view-rulers':
+         return (value: boolean) => {
+           if (store.state.showRulers !== value) itemAction(item)?.()
+diff --git a/src/app/shell/menu/schema/view.ts b/src/app/shell/menu/schema/view.ts
+index 6e7780e..6f5bef2 100644
+--- a/src/app/shell/menu/schema/view.ts
++++ b/src/app/shell/menu/schema/view.ts
+@@ -74,6 +74,13 @@ export const VIEW_MENU: AppMenuGroupSchema = {
+       }
+     },
+     { type: 'separator' },
++    {
++      id: 'compare-gaps',
++      feature: 'document',
++      label: 'Compare gaps',
++      checkbox: true,
++      shortcut: 'Alt+Shift+R'
++    },
+     {
+       id: 'view-rulers',
+       feature: 'rulers',
+diff --git a/src/components/shell/AppMenuItems.vue b/src/components/shell/AppMenuItems.vue
+index 09df8d9..96a4691 100644
+--- a/src/components/shell/AppMenuItems.vue
++++ b/src/components/shell/AppMenuItems.vue
+@@ -63,6 +63,9 @@ const subMenuCls = useMenuUI({ content: 'min-w-44' })
+       @update:model-value="updateMenuChecked(item, $event as boolean)"
+     >
+       <span class="flex-1">{{ menuLabel(item) }}</span>
++      <AppShortcutText v-if="!item.separator && item.menuId === 'compare-gaps'">
++        {{ menuShortcut(item) }}
++      </AppShortcutText>
+       <MenubarItemIndicator class="text-surface">
+         <icon-lucide-check class="size-3.5" />
+       </MenubarItemIndicator>

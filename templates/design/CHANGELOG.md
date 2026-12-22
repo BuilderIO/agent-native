@@ -3,7 +3,111 @@
 All notable user-facing changes to Design are documented here. Open it any time
 from the command menu (Cmd+K → "What's new") or from Settings.
 
+## 2026-12-21
+
+### Fixed
+
+- Large PNG and PDF exports fit the image size limit even when dimensions round up.
+
+## 2026-12-18
+
+### Fixed
+
+- The review agent can now edit captured frames in app designs; live app frames still stay read-only.
+
+## 2026-12-17
+
+### Added
+
+- Design's agent can edit a Builder app's code directly in its container when the environment turns it on
+
+### Improved
+
+- Inside Agent-Native Desktop, the full-page Design chat sends you back to the design, and an empty design still offers its starter templates.
+- Long agent suggestions now wrap within the Design sidebar, with less empty space below the composer
+
+### Fixed
+
+- The inspector aligns position and size values and keeps minimum and maximum dimensions readable in narrow panels.
+
+## 2026-12-16
+
+### Improved
+
+- When you hit a credit or app limit, Design now says so before starting the app, shows when credits come back in your local time, and offers a waitlist.
+- An idle open design sends far fewer background requests to the server.
+- Each route now has one live frame you copy to edit, and Build is a chip in the selection composer.
+
+### Fixed
+
+- Style changes the agent makes to a frame now show in the open canvas without a reload.
+- The open editor no longer re-renders several times a second after it loads, which cut idle CPU and session-replay traffic.
+
+## 2026-12-15
+
+### Improved
+
+- New getting-started checklist for AN Studio: build your first app, make your first edits, share for feedback, invite a teammate.
+
+### Fixed
+
+- Studio's daily credit cap now follows your Builder plan allowance, and the chat shows the daily limit and its reset time right away.
+
+## 2026-12-14
+
+### Improved
+
+- Build now lets you pick which captured frames to build, and sends the coding agent each frame's current HTML so it can apply the intended result.
+- Canvas frames with unbuilt edits no longer block switching to Interact, and the Build button now sits beside Share.
+- Refreshing a captured frame now offers keep my edits, replace with the new capture, or capture as a new frame, and edits that can't be carried over are reported to the agent.
+- Replacing a captured frame now asks before removing your edits.
+
+## 2026-12-13
+
+### Fixed
+
+- Opening a design shared with everyone in another organization you belong to now switches you to that organization so you can edit it.
+
+## 2026-12-12
+
+### Fixed
+
+- Fixed screen titles for routes with accented letters, such as "über-uns" showing as "üBer Uns"
+
+## 2026-12-11
+
+### Added
+
+- Design picks a visual style from your prompt, and you can turn on Diverge for bolder layouts and interactions.
+
+### Improved
+
+- Interact no longer has the style toolbar; use Copy to design to tweak styles.
+- Layout guide and shadow type pickers in popover headers are a single dropdown.
+- The Design home now uses a static backdrop to stay responsive
+- Width and height show the measured size while a layer hugs or fills its contents.
+- Minimal layout shows a page menu under the file name and docks the inspector while something is selected
+
+### Fixed
+
+- Chat errors now explain how to recover when an attachment URL can't be read.
+- Creating an organization preserves the current organization so you can switch when you are ready.
+- Restoring a version no longer leaves screens blank or mixed with older content when the agent or another tab writes to the design at the same time
+- Selection outlines, handles and the size badge stay crisp and the right size at every canvas zoom.
+- Switch organizations or create a new one from your profile menu at the top of the sidebar.
+
+## 2026-12-10
+
+### Fixed
+
+- Pinching the trackpad over the editor's panels no longer zooms the whole browser page and cuts off the side panels.
+- The reference copy and snapshot toolbar on web page frames now appears only while the frame is selected, instead of staying on screen after you click away.
+
 ## 2026-12-09
+
+### Improved
+
+- The editor chat greets you with a pick-up prompt when your design already has screens
 
 ### Fixed
 
@@ -95,6 +199,8 @@ from the command menu (Cmd+K → "What's new") or from Settings.
 
 ### Fixed
 
+- Canvas hover and marquee selection stay responsive on dense boards, and interrupted transforms restore the previous geometry.
+- Presentation mode opens large boards one screen at a time.
 - Dragging a resize handle on a centered control keeps the opposite edge or corner in place.
 - Design home greets returning users with a new prompt
 
@@ -2085,114 +2191,5 @@ from the command menu (Cmd+K → "What's new") or from Settings.
 - A closed pen path now takes the same fill and no stroke a drawn rectangle takes, instead of a black outline you had to hide.
 - Edit with AI now opens a focused editing prompt for selected elements in multi-screen view and reliably returns generated options without misclassifying an active request as superseded.
 - A greeting or question as the first message in a new design no longer ends with a false "couldn't confirm that a Design artifact was saved" reply.
-
-## 2026-09-01
-
-### Fixed
-
-- Frame labels now move smoothly into place after canvas zoom changes.
-- The Share button stays inside the editor's right panel. At the panel's default width the action row was wider than the panel, so Share was clipped at the window edge; Add to Context now collapses to an icon with a tooltip when the panel is narrow, and the whole row fits.
-
-## 2026-08-28
-
-### Added
-
-- Screens can carry a configurable 8px layout grid: set its size in the inspector and elements drawn, dragged, or resized inside the screen snap to it. Ctrl+G (Ctrl+Shift+4 on Windows) shows or hides the grid; holding Cmd while dragging bypasses it, and the agent reads the grid when creating layouts.
-
-### Fixed
-
-- X and Y are always whole numbers now. Drawing or dropping something while zoomed out used to commit a position like 192.1px, and the inspector showed the fraction back to you; every placement, drag, resize, and constraint change now lands on a whole pixel. The big nudge (Shift plus an arrow key) moved from 10px to 8px so it steps along the same grid, and board frames finally respect the nudge amounts you configure.
-
-## 2026-08-27
-
-### Added
-
-- Outermost frames now show their name above them on the canvas, and clicking the name selects the frame.
-
-### Improved
-
-- Pasting a frame from Figma now preserves union-shape outlines and clips masked artwork to the selected shape.
-- Imported layouts retain their source positions, and large images remain available when the design is exported.
-- Grid auto layout places a frame's children in cells and draws the grid on canvas, with a track picker and separate column and row gap fields.
-- Pasting a frame from Figma uses the same conversion path as file import; union shapes keep their outlines, and masked artwork is clipped to the intended shape.
-- Figma import preserves source layout, and large images remain available when the design is exported back.
-
-### Fixed
-
-- Answered design questions now continue in the existing design instead of creating a duplicate.
-
-## 2026-08-26
-
-### Fixed
-
-- A toast now appears when a screen save conflicts with an edit made elsewhere.
-- Creating a new design no longer treats the empty board file as finished generation.
-- Dropping a layer onto an empty screen now places it at the pointer instead of the top-left corner.
-- Opening the same design in two tabs no longer undoes to the other tab's unsynced layout.
-- Paste over a copied layer now lands next to the original instead of creating an invisible extra layer.
-- Dragging a layer out of its screen now shows a proxy the size of that layer following your cursor, instead of a small dot that made the layer look like it had vanished. A release the canvas cannot place no longer drops the layer in the top-left corner, and a drag interrupted by switching windows restores the layer where it started.
-- Design no longer asks users to confirm guided questions they have already answered.
-
-## 2026-08-25
-
-### Fixed
-
-- Rubber-band selection now works when you start the drag on empty space inside a screen, instead of picking the whole screen up and moving it. The band also catches layers it used to skip: elements with no id of their own, hairline rules, and zero-height rows. Clicking a horizontal line selects the line itself with a grabbable outline rather than a two-pixel sliver, and clicking into a screen that is already selected now selects the element under your cursor on the first click.
-
-## 2026-08-24
-
-### Fixed
-
-- Adding auto layout to a stack of full-width rows now picks vertical flow instead of laying them out side by side.
-- Dragging an element inside a frame no longer fades it to a duller color or highlights the frame as a drop target, and it no longer moves the element to the front of its frame's stacking order. The element keeps its exact appearance and layering while it moves.
-- Dropping an element into a frame that already has content now leaves that frame's layout alone instead of turning it into a horizontal row.
-
-## 2026-08-22
-
-### Fixed
-
-- Generating or updating several screens in one request no longer loses an already-saved screen's layout and styling when another screen in the same request hits a save conflict — the saved screen keeps its placement, and the conflicting screen is reported so you can retry just that one.
-- The rename design and search text fields on the Designs home page now have accessible names, so screen readers announce them instead of leaving them unlabeled.
-
-## 2026-08-21
-
-### Added
-
-- Press I anywhere on the canvas to sample a color with the eyedropper and apply it to the selection.
-- Scale now applies to a multi-selection: drag a corner of the group box and every selected object scales together.
-
-### Improved
-
-- Dragging a screen or an element now lights up every edge and centre it lines up with, snaps spacing to gaps that already exist, and shows its pixel size and constraint lines.
-- Scale resizes the text inside an object along with its box and stroke.
-
-### Fixed
-
-- Completed Builder design-system imports now update the local Design system with indexed tokens, become the default when no default exists, and stay out of generation until ready.
-- Completed Builder design-system imports now update the local Design system with indexed tokens instead of leaving placeholder values.
-- Draw mode now needs Shift+Y, so a single stray keystroke can no longer switch the editor into annotate mode.
-- Moving or scaling several objects at once keeps them all selected, so you can keep adjusting instead of falling back to one object.
-- Inspector number fields keep focus after Enter, so the next keystroke edits the field instead of triggering a canvas shortcut.
-- Pen: holding Alt on a new anchor now keeps the incoming handle where it was and stays broken after you release Alt.
-- Finishing a pen path on the canvas board creates one vector instead of two, and leaves the Pen tool armed for the next path.
-- Selecting another object keeps the Scale tool armed instead of dropping you back to Move.
-- The shape tool now stays on the shape you picked — drawing an ellipse no longer resets the toolbar button to Rectangle.
-- Pen paths, lines, arrows, polygons and stars drawn inside a frame now land where you drew them instead of jumping by the frame's position.
-
-## 2026-08-20
-
-### Improved
-
-- Deleting or editing an element patches the canvas in place instead of rebuilding the frame, so scroll position, focus and running component state survive the edit.
-
-## 2026-08-18
-
-### Improved
-
-- Design chat keeps context out of the composer and uses shorter completion summaries.
-
-### Changed
-
-- Advanced Design editor panels are hidden by default while they are refined.
 
 For the full list of updates, see the [changelog folder](./changelog/).

@@ -46,6 +46,10 @@ vi.mock("@agent-native/core/client/hooks", async (importOriginal) => ({
   signOut: vi.fn(),
 }));
 
+vi.mock("@/components/design/editor/DesignOrgAutoSwitch", () => ({
+  DesignOrgAutoSwitch: () => null,
+}));
+
 vi.mock("@agent-native/core/client/sharing", async (importOriginal) => ({
   ...(await importOriginal<
     typeof import("@agent-native/core/client/sharing")

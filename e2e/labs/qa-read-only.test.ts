@@ -6,10 +6,9 @@ import {
   matchesQaUrlExpectation,
   waitForQaUrl,
 } from "./qa-history-navigation.ts";
-import {
-  assertReadOnlyQaTarget,
-  allowsReadOnlyQaRequest,
-} from "./qa-read-only.ts";
+import * as qaReadOnly from "./qa-read-only.ts";
+
+const { assertReadOnlyQaTarget, allowsReadOnlyQaRequest } = qaReadOnly;
 const settingsExpectation = String.raw`^/settings/mail-settings-reminders(\?|$)`;
 const importantExpectation = String.raw`^/home\?sample=1&split=important&selected=sample-important-001$`;
 
@@ -72,6 +71,27 @@ await test("preserves unanchored route expectations", () => {
     ),
     true,
   );
+});
+
+await test("matches mounted QA routes only at the expected app and path boundary", () => {
+  const matches = (path: string, expected: string | RegExp) =>
+    matchesQaUrlExpectation(
+      new URL(path, "https://example.test"),
+      "content-2",
+      expected,
+    );
+  const settings = "/content-2/settings";
+  assert.ok(matches(settings, settings));
+  assert.ok(matches(settings + "?tab=one", /^\/content-2\/settings\?tab=one$/));
+  assert.ok(matches("/content-2/", "/content-2/"));
+  assert.ok(matches("/content-2", "^/content-2$"));
+  assert.ok(!matches(settings, "/content-2/"));
+  assert.ok(!matches(settings, "^/content-2$"));
+  assert.ok(!matches(settings + "-old", settings));
+  assert.ok(!matches("/content-20/settings", settings));
+  assert.ok(!matches("/mail-2" + settings, settings));
+  assert.ok(!matches("/content-2/home?next=" + settings, settings));
+  assert.ok(!matches("/mail-2/settings", "/settings"));
 });
 
 await test("matches exact query-string constraints", () => {
@@ -247,7 +267,7 @@ async function runExpectQaText(
   app: string,
   url: string,
   text: string,
-  searchResult: unknown | Error = { results: [] },
+  searchResult: unknown | Error = { documents: [] },
 ) {
   const calls = { visible: 0, search: [] as unknown[] };
   const outcome = await expectQaText(
@@ -271,12 +291,12 @@ async function runExpectQaText(
 
 await test("Content-2 fixture titles on home are verified by exact-title search, not Recents text", async () => {
   const found = await runExpectQaText("content-2", contentHome, fixtureTitle, {
-    results: [{ title: "other" }, { title: fixtureTitle }],
+    documents: [{ title: "other" }, { title: fixtureTitle }],
   });
   assert.equal(found.outcome, "passed");
   assert.equal(found.calls.visible, 0);
   assert.deepEqual(found.calls.search, [
-    { query: fixtureTitle, titleOnly: true },
+    { exactTitle: fixtureTitle },
   ]);
 
   for (const suffix of [
@@ -286,16 +306,17 @@ await test("Content-2 fixture titles on home are verified by exact-title search,
   ]) {
     const title = `QA board demo content-2 ${"a1".repeat(16)} ${suffix}`;
     const variant = await runExpectQaText("content-2", contentHome, title, {
-      results: [{ title }],
+      documents: [{ title }],
     });
     assert.equal(variant.outcome, "passed", suffix);
     assert.equal(variant.calls.visible, 0, suffix);
-    assert.deepEqual(variant.calls.search, [{ query: title, titleOnly: true }]);
+    assert.deepEqual(variant.calls.search, [{ exactTitle: title }]);
   }
 
   for (const bad of [
-    { results: [] },
-    { results: [{ title: `${fixtureTitle} copy` }] },
+    { documents: [] },
+    { documents: [{ title: `${fixtureTitle} copy` }] },
+    { results: [{ title: fixtureTitle }] },
     {},
     null,
     new Error("HTTP 500"),
@@ -333,4 +354,42 @@ await test("other expectText steps keep visible-text semantics and never search"
     assert.equal(run.calls.visible, 1, text);
     assert.deepEqual(run.calls.search, [], text);
   }
+});
+
+await test("read-only Mail QA opens the root in explicit sample mode and leaves other targets alone", () => {
+  const resolveReadOnlyQaPath = Reflect.get(
+    qaReadOnly,
+    "resolveReadOnlyQaPath",
+  );
+  assert.equal(
+    typeof resolveReadOnlyQaPath,
+    "function",
+    "qa-read-only.ts must export resolveReadOnlyQaPath",
+  );
+  if (typeof resolveReadOnlyQaPath !== "function") return;
+  const mail = { app: "mail-2", write: "none" };
+  const sample = "/home?sample=1";
+  assert.equal(resolveReadOnlyQaPath(mail, undefined), sample);
+  assert.equal(resolveReadOnlyQaPath(mail, "/"), sample);
+  assert.equal(resolveReadOnlyQaPath(mail, ""), sample);
+
+  assert.equal(
+    resolveReadOnlyQaPath(mail, "/settings/mail-settings-reminders"),
+    "/settings/mail-settings-reminders",
+  );
+  assert.equal(resolveReadOnlyQaPath(mail, "/home"), "/home");
+  assert.equal(resolveReadOnlyQaPath(mail, "/?x=1"), "/?x=1");
+  assert.equal(
+    resolveReadOnlyQaPath({ app: "calendar-2", write: "none" }, "/"),
+    "/",
+  );
+  assert.equal(
+    resolveReadOnlyQaPath({ app: "calendar-2", write: "none" }, ""),
+    "",
+  );
+  assert.equal(resolveReadOnlyQaPath({ app: "mail-2" }, "/"), "/");
+  assert.equal(
+    resolveReadOnlyQaPath({ app: "mail-2", write: "create" }, undefined),
+    "/",
+  );
 });

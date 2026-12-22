@@ -31,6 +31,8 @@ const messages: ToolkitAgentChatTranslation = {
   "composer.contextLoadFailed": "संदर्भ लोड नहीं हो सका।",
   "composer.contextLinkRequired": "लिंक दर्ज करें।",
   "composer.submitFailed": "भेजा नहीं जा सका। फिर से प्रयास करें।",
+  "composer.buildingDesignChanges": "डिज़ाइन बदलाव बनाए जा रहे हैं",
+  "composer.cancelSend": "रद्द करें",
   "composer.attachmentsRemainAfterSubmit":
     "संदेश भेज दिया गया, लेकिन कुछ अटैचमेंट अभी भी मौजूद हैं। दोबारा भेजने से पहले उन्हें हटाएँ।",
   "composer.addContext": "संदर्भ जोड़ें",
@@ -759,7 +761,7 @@ const messages: ToolkitAgentChatTranslation = {
   "errorMessages.malformedRequestAttachment":
     "मॉडल ने एक संलग्न फ़ाइल अस्वीकार कर दी, इसलिए यह संदेश कभी भेजा ही नहीं गया। अटैचमेंट हटाकर दोबारा प्रयास करें — PDF, सादा टेक्स्ट फ़ाइल, या JPEG, PNG, GIF या WebP छवि सीधे पढ़ी जाती है; अन्य फ़ॉर्मैट अपलोड करके लिंक करने होंगे।",
   "errorMessages.invalidAttachment":
-    "मॉडल प्रदाता ने इस अटैचमेंट के फ़ॉर्मैट या आकार के कारण इसे अस्वीकार कर दिया। छवियों के लिए छोटी PNG, JPEG, GIF या WebP फ़ाइल निर्यात करें; दस्तावेज़ों के लिए समर्थित फ़ाइल फ़ॉर्मैट इस्तेमाल करें या संबंधित टेक्स्ट चिपकाएँ, फिर उसे दोबारा अटैच करें।",
+    "मॉडल प्रदाता इस अटैचमेंट को पढ़ नहीं सका। छवियों के लिए छोटी PNG, JPEG, GIF या WebP फ़ाइल इस्तेमाल करें; दस्तावेज़ों के लिए समर्थित फ़ॉर्मैट इस्तेमाल करें या संबंधित टेक्स्ट चिपकाएँ। अगर यह URL है, तो जाँचें कि यह सार्वजनिक रूप से उपलब्ध है और इसकी समय-सीमा समाप्त नहीं हुई है, फिर इसे दोबारा अटैच करें।",
   "errorMessages.noProviderConnected":
     "कोई LLM प्रदाता कनेक्ट नहीं है। सेटिंग > एजेंट > AI प्रदाता खोलें, फिर Builder.io कनेक्ट करें या प्रदाता कुंजी जोड़ें।",
   "errorMessages.openBuilderSpaceSettings": "Builder स्पेस सेटिंग्स खोलें",
@@ -777,6 +779,10 @@ const messages: ToolkitAgentChatTranslation = {
   "errorMessages.providerTransientRejection":
     "AI प्रदाता ने इस अनुरोध को अस्थायी रूप से अस्वीकार कर दिया। यह आमतौर पर एक मिनट के भीतर ठीक हो जाता है — फिर से प्रयास करें।",
   "errorMessages.startNewChat": "नई चैट शुरू करें",
+  "errorMessages.outOfCreditsUntil":
+    "{{time}} तक आपके क्रेडिट खत्म हो गए हैं। एजेंट को संदेश भेजने के लिए क्रेडिट चाहिए।",
+  "errorMessages.workspaceOutOfCreditsUntil":
+    "{{time}} तक आपके वर्कस्पेस के क्रेडिट खत्म हो गए हैं। जवाब देने के लिए एजेंट को क्रेडिट चाहिए।",
   "errorMessages.addCreditsInBuilder": "Builder में क्रेडिट जोड़ें",
   "feedback.inaccurate": "गलत जानकारी",
   "feedback.keyboardHint": "भेजने के लिए {{shortcut}} Enter",
@@ -1291,7 +1297,7 @@ const messages: ToolkitAgentChatTranslation = {
   "recovery.continueUnavailable":
     "यह रन अब जारी नहीं रखा जा सकता। आगे बढ़ने के लिए एक संदेश भेजें।",
   "errorMessages.invalidAttachmentNamed":
-    "मॉडल प्रदाता ने {{name}} को अस्वीकार कर दिया क्योंकि इसका फ़ॉर्मैट या आकार समर्थित नहीं है। छवियों को छोटे PNG, JPEG, GIF या WebP के रूप में निर्यात करें। दस्तावेज़ों के लिए समर्थित फ़ॉर्मैट इस्तेमाल करें या संबंधित पाठ चिपकाकर फिर कोशिश करें।",
+    "मॉडल प्रदाता {{name}} को पढ़ नहीं सका। छवियों के लिए छोटी PNG, JPEG, GIF या WebP फ़ाइल इस्तेमाल करें; दस्तावेज़ों के लिए समर्थित फ़ॉर्मैट इस्तेमाल करें या संबंधित पाठ चिपकाएँ। अगर यह URL है, तो जाँचें कि यह सार्वजनिक रूप से उपलब्ध है और इसकी समय-सीमा समाप्त नहीं हुई है, फिर इसे दोबारा अटैच करें।",
   "recovery.resendVerificationEmail": "ऐप खाते का सत्यापन ईमेल फिर से भेजें",
   "recovery.sendingVerificationEmail": "भेजा जा रहा है...",
   "recovery.verificationEmailRequested":
@@ -2922,10 +2928,6 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsResources.skills.emptyTitle": "अभी तक कोई स्किल नहीं",
   "settingsResources.skills.orgEmpty": "अभी कोई साझा स्किल नहीं है",
   "settingsResources.skills.add": "स्किल जोड़ें",
-  "settingsResources.skills.describe": "एजेंट को बताएं",
-  "settingsResources.skills.upload": "स्किल फ़ाइल अपलोड करें",
-  "settingsResources.skills.describePlaceholder":
-    "एक स्किल जो पुल रिक्वेस्ट में सुरक्षा समस्याओं की समीक्षा करती है",
   "settingsResources.skills.personalHint": "ये सिर्फ़ आपके पास हैं।",
   "settingsResources.skills.orgHint":
     "{{org}} में सभी के साथ साझा। आपके स्विच सिर्फ़ आपके लिए हैं।",
@@ -2971,6 +2973,72 @@ const messages: ToolkitAgentChatTranslation = {
     "{{name}} लोगों के लिए कैसे शुरू हो, यह नहीं बदला जा सका।",
   "settingsResources.skills.addForMe": "मेरे लिए जोड़ें",
   "settingsResources.skills.addForEveryone": "सभी के लिए जोड़ें",
+  "settingsResources.skills.import.title": "स्किल जोड़ें",
+  "settingsResources.skills.import.intro":
+    "GitHub लिंक या स्किल का टेक्स्ट चिपकाएं, बताएं कि आपको क्या चाहिए, या उसकी फ़ाइलें यहां छोड़ें।",
+  "settingsResources.skills.import.boxLabel":
+    "GitHub लिंक, स्किल का टेक्स्ट या विवरण",
+  "settingsResources.skills.import.boxPlaceholder":
+    "https://github.com/owner/repo, कोई SKILL.md, या स्किल को क्या करना है",
+  "settingsResources.skills.import.hintGithub":
+    "इस लिंक की स्किल की सूची दिखाता है ताकि आप चुन सकें।",
+  "settingsResources.skills.import.hintSkill": "जोड़ने से पहले स्किल दिखाता है।",
+  "settingsResources.skills.import.hintDescription":
+    "एजेंट इस विवरण से एक स्किल लिखेगा।",
+  "settingsResources.skills.import.dropHint":
+    "फ़ोल्डर, ZIP, Claude .skill फ़ाइल या SKILL.md यहां छोड़ें",
+  "settingsResources.skills.import.chooseFiles": "फ़ाइलें चुनें",
+  "settingsResources.skills.import.chooseFolder": "फ़ोल्डर चुनें",
+  "settingsResources.skills.import.cancel": "रद्द करें",
+  "settingsResources.skills.import.findSkills": "स्किल खोजें",
+  "settingsResources.skills.import.preview": "पूर्वावलोकन",
+  "settingsResources.skills.import.askAgent": "एजेंट से लिखवाएं",
+  "settingsResources.skills.import.yourFiles": "आपकी फ़ाइलों",
+  "settingsResources.skills.import.pastedText": "चिपकाए गए टेक्स्ट",
+  "settingsResources.skills.import.found_one":
+    "{{source}} में {{count}} स्किल मिली।",
+  "settingsResources.skills.import.found_other":
+    "{{source}} में {{count}} स्किल मिलीं।",
+  "settingsResources.skills.import.noneFound":
+    "{{source}} में कोई स्किल नहीं मिली। स्किल एक फ़ोल्डर होता है जिसमें SKILL.md फ़ाइल होती है।",
+  "settingsResources.skills.import.listLabel": "मिली स्किल",
+  "settingsResources.skills.import.files_one": "{{count}} फ़ाइल",
+  "settingsResources.skills.import.files_other": "{{count}} फ़ाइलें",
+  "settingsResources.skills.import.flagsIntro":
+    "जोड़ने से पहले चिह्नित पंक्तियां पढ़ें। वे हानिरहित हो सकती हैं, लेकिन किसी स्किल में ऐसे निर्देश हो सकते हैं जो आपने नहीं लिखे।",
+  "settingsResources.skills.import.flagHidden":
+    "{{path}} की पंक्ति {{line}} में छिपे हुए अक्षर हैं",
+  "settingsResources.skills.import.flagOverride":
+    "{{path}} की पंक्ति {{line}} में एजेंट से उसके निर्देश अनदेखा करने को कहने वाला टेक्स्ट है",
+  "settingsResources.skills.import.flagNetwork":
+    "इंटरनेट तक पहुंचने वाली स्क्रिप्ट: {{path}}, पंक्ति {{line}}",
+  "settingsResources.skills.import.skippedBinary_one":
+    "{{count}} फ़ाइल छोड़ी गई जो टेक्स्ट नहीं है।",
+  "settingsResources.skills.import.skippedBinary_other":
+    "{{count}} फ़ाइलें छोड़ी गईं जो टेक्स्ट नहीं हैं।",
+  "settingsResources.skills.import.skippedOutside_one":
+    "किसी स्किल से बाहर की {{count}} फ़ाइल छोड़ी गई।",
+  "settingsResources.skills.import.skippedOutside_other":
+    "किसी स्किल से बाहर की {{count}} फ़ाइलें छोड़ी गईं।",
+  "settingsResources.skills.import.back": "वापस",
+  "settingsResources.skills.import.added": "{{name}} जोड़ी गई",
+  "settingsResources.skills.import.addedMany_one": "{{count}} स्किल जोड़ी गई",
+  "settingsResources.skills.import.addedMany_other": "{{count}} स्किल जोड़ी गईं",
+  "settingsResources.skills.import.empty": "वहां कोई फ़ाइल नहीं मिली।",
+  "settingsResources.skills.import.oneZip":
+    "एक बार में एक ही ZIP या .skill फ़ाइल जोड़ें।",
+  "settingsResources.skills.import.readFailed": "{{name}} पढ़ी नहीं जा सकी।",
+  "settingsResources.skills.import.timedOut":
+    "पढ़ने में बहुत देर लगी। फिर से कोशिश करें, या किसी एक स्किल के फ़ोल्डर का लिंक दें।",
+  "settingsResources.skills.import.tooManyFiles":
+    "ये {{files}} फ़ाइलें हैं, जो 300 फ़ाइलों की सीमा से ज़्यादा हैं।",
+  "settingsResources.skills.import.tooLarge":
+    "इन फ़ाइलों का कुल आकार {{size}} है, जो 10 MB की सीमा से ज़्यादा है।",
+  "settingsResources.skills.import.connectGithub": "GitHub कनेक्ट करें",
+  "settingsResources.skills.flagged_one": "{{count}} चेतावनी",
+  "settingsResources.skills.flagged_other": "{{count}} चेतावनियां",
+  "settingsResources.skills.flaggedHint":
+    "जोड़ते समय चिह्नित की गई। इस पर भरोसा करने से पहले ये पंक्तियां जांच लें।",
   "settingsResources.skills.offFor_one": "{{count}} व्यक्ति में से {{off}} के लिए बंद",
   "settingsResources.skills.offFor_other":
     "{{count}} लोगों में से {{off}} के लिए बंद",
@@ -3861,7 +3929,29 @@ const messages: ToolkitAgentChatTranslation = {
     "{{total}} में से अंतिम {{shown}} बिंदु दिखाए जा रहे हैं",
   "sqlDashboard.chartPointLimitNewest":
     "{{total}} में से नवीनतम {{shown}} बिंदु दिखाए जा रहे हैं",
+  "sqlDashboard.waterfallTotal": "कुल",
+  "sqlDashboard.subtotalLabel": "कुल",
+  "sqlDashboard.waterfallSubtotal": "उप-योग",
+  "sqlDashboard.waterfallIncrease": "वृद्धि",
+  "sqlDashboard.waterfallDecrease": "कमी",
+  "sqlDashboard.rowsNotDrawnNonNumericPoint":
+    "पंक्तियाँ नहीं बनाई गईं (x या y संख्यात्मक नहीं): {{formattedCount}}",
+  "sqlDashboard.rowsNotDrawnNonPositiveValue":
+    "पंक्तियाँ नहीं बनाई गईं (मान अनुपस्थित, शून्य या ऋणात्मक): {{formattedCount}}",
+  "sqlDashboard.rowsNotDrawnSelfLink":
+    "पंक्तियाँ नहीं बनाई गईं (उसी नोड से लिंक): {{formattedCount}}",
+  "sqlDashboard.rowsNotDrawnCycleLink":
+    "पंक्तियाँ नहीं बनाई गईं (लूप बन जाता): {{formattedCount}}",
+  "sqlDashboard.rowsNotDrawnNonNumericValue":
+    "पंक्तियाँ नहीं बनाई गईं (मान संख्यात्मक नहीं): {{formattedCount}}",
+  "sqlDashboard.rowsNotDrawnMissingEndpoint":
+    "पंक्तियाँ नहीं बनाई गईं (स्रोत और लक्ष्य कॉलम नहीं): {{formattedCount}}",
   "sqlDashboard.collapseDescription": "विवरण संक्षिप्त करें",
+  "sqlDashboard.columnConditionalFormat": "मान के अनुसार रंग",
+  "sqlDashboard.columnConditionalFormatOff": "बंद",
+  "sqlDashboard.columnConditionalFormatHigherBetter": "अधिक बेहतर है",
+  "sqlDashboard.columnConditionalFormatLowerBetter": "कम बेहतर है",
+  "sqlDashboard.columnConditionalFormatRules": "कस्टम नियम",
   "sqlDashboard.columnFormat": "प्रारूप",
   "sqlDashboard.columnFormatCurrency": "मुद्रा",
   "sqlDashboard.columnFormatDate": "तारीख",
@@ -3876,6 +3966,7 @@ const messages: ToolkitAgentChatTranslation = {
   "sqlDashboard.columnShow": '"{{name}}" दिखाएँ',
   "sqlDashboard.columnShowHidden": "छिपे हुए कॉलम दिखाएँ",
   "sqlDashboard.drilldownChartPoints": "चार्ट के बिंदु",
+  "sqlDashboard.metricShowRows": "इस संख्या का डेटा दिखाएँ",
   "sqlDashboard.drilldownNextPage": "चार्ट बिंदुओं का अगला पृष्ठ",
   "sqlDashboard.drilldownPageRange":
     "कुल {{total}} में से {{start}}–{{end}} दिखाए जा रहे हैं",

@@ -51,6 +51,22 @@ function interpolate(
 }
 
 describe("formatChatErrorText", () => {
+  it.each([
+    "Daily credit limit reached. It resets at 2026-12-16T00:00:00.000Z.",
+    "This workspace's monthly credit limit is reached. It resets at 2027-01-01T00:00:00.000Z.",
+  ])(
+    "shows the Studio limit text, not the provider rate-limit text",
+    (message) => {
+      for (const code of [
+        "rate_limited",
+        "http_429",
+        "an_studio_limit_reached",
+      ]) {
+        expect(normalizeChatError(message, code).message).toBe(message);
+      }
+    },
+  );
+
   it.each(["call_app_action", "save-deck", "update-record"])(
     "keeps uncertain-write warnings readable for %s without losing diagnostics",
     (tool) => {
@@ -579,14 +595,14 @@ describe("malformed provider request", () => {
     },
   );
 
-  it("gives a typed attachment rejection smaller and supported-format guidance", () => {
+  it("gives a typed attachment rejection format, size, and URL guidance", () => {
     const normalized = normalizeChatError(
       "Invalid 'input[0].content[1].image_url': image size exceeds limit.",
       "invalid_attachment",
     );
 
     expect(normalized.message).toBe(
-      "The model provider rejected this attachment's format or size. For images, export a smaller PNG, JPEG, GIF, or WebP; for documents, use a supported file format or paste the relevant text, then attach it again.",
+      "The model provider couldn't read this attachment. For images, use a smaller PNG, JPEG, GIF, or WebP; for documents, use a supported format or paste the relevant text. If it's a URL, make sure it's publicly accessible and hasn't expired, then attach it again.",
     );
     expect(normalized.details).toContain("image_url");
     expect(normalized.message).not.toMatch(/retry/i);
@@ -717,15 +733,21 @@ describe("localizeKnownChatErrorText", () => {
       "provider detail",
       "invalid_attachment",
     );
+    const translate = (key: string, options?: Record<string, unknown>) =>
+      key === "agentChat.errorMessages.invalidAttachment"
+        ? "Bitte verwenden Sie ein kleineres Bild in einem unterstützten Format."
+        : interpolate(key, options);
 
+    expect(localizeKnownChatErrorText(normalized.message, translate)).toBe(
+      "Bitte verwenden Sie ein kleineres Bild in einem unterstützten Format.",
+    );
     expect(
-      localizeKnownChatErrorText(normalized.message, (key, options) =>
-        key === "agentChat.errorMessages.invalidAttachment"
-          ? "Bitte exportieren Sie ein kleineres Bild in einem unterstützten Format."
-          : interpolate(key, options),
+      localizeKnownChatErrorText(
+        "Error: The model provider rejected this attachment's format or size. For images, export a smaller PNG, JPEG, GIF, or WebP; for documents, use a supported file format or paste the relevant text, then attach it again.",
+        translate,
       ),
     ).toBe(
-      "Bitte exportieren Sie ein kleineres Bild in einem unterstützten Format.",
+      "Fehler: Bitte verwenden Sie ein kleineres Bild in einem unterstützten Format.",
     );
   });
 
@@ -874,5 +896,15 @@ describe("run outcomes the browser reads from the server's record", () => {
         message,
       ).toMatch(/^localized:agentChat\.errorMessages\./);
     }
+  });
+});
+
+describe("AN Studio daily cap", () => {
+  it("shows the reset time instead of the provider rate-limit text", () => {
+    const raw =
+      "Daily credit limit reached. It resets at 2026-12-16T00:00:00.000Z.";
+    expect(normalizeChatError(raw, "an_studio_limit_reached").message).toBe(
+      raw,
+    );
   });
 });

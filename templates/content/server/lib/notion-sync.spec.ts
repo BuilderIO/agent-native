@@ -3,6 +3,7 @@ import crypto from "node:crypto";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { canonicalizeNotionNfm } from "../../shared/nfm.js";
+import type { StoredComment } from "./document-comment-store.test-fixture.js";
 import { createAndLinkNotionPage } from "./notion-sync.js";
 
 /** A baseline as main hashed it: no prefix, over its own canonical form. */
@@ -29,7 +30,7 @@ const testState = vi.hoisted(() => ({
     updatedAt: "2026-06-01T10:00:00.000Z",
   },
   link: null as any,
-  comments: [] as Array<Record<string, unknown>>,
+  comments: [] as StoredComment[],
   versions: [] as Array<Record<string, unknown>>,
 }));
 
@@ -134,13 +135,6 @@ vi.mock("../db/index.js", async () => {
       content: "documentVersions.content",
       createdAt: "documentVersions.createdAt",
     },
-    documentComments: {
-      id: "documentComments.id",
-      documentId: "documentComments.documentId",
-      ownerEmail: "documentComments.ownerEmail",
-      authorEmail: "documentComments.authorEmail",
-      notionCommentId: "documentComments.notionCommentId",
-    },
   };
 
   function fieldName(column: string): string {
@@ -189,7 +183,6 @@ vi.mock("../db/index.js", async () => {
             if (table === schema.documentSyncLinks) {
               return testState.link ? [testState.link] : [];
             }
-            if (table === schema.documentComments) return testState.comments;
             return [];
           };
           return {
@@ -228,12 +221,6 @@ vi.mock("../db/index.js", async () => {
               testState.document = { ...testState.document, ...updates };
               return [{ id: testState.document.id }];
             }
-            if (table === schema.documentComments) {
-              testState.comments = testState.comments.map((row) =>
-                matches(row, where) ? { ...row, ...updates } : row,
-              );
-              return [];
-            }
             if (table === schema.documentSyncLinks) {
               if (!testState.link || !matches(testState.link, where)) {
                 return [];
@@ -254,15 +241,6 @@ vi.mock("../db/index.js", async () => {
     delete: (table: unknown) => ({
       where: (where: unknown) => {
         const apply = async () => {
-          if (table === schema.documentComments) {
-            const deleted = testState.comments.filter((row) =>
-              matches(row, where),
-            );
-            testState.comments = testState.comments.filter(
-              (row) => !deleted.includes(row),
-            );
-            return deleted;
-          }
           if (
             table === schema.documentSyncLinks &&
             testState.link &&
@@ -291,11 +269,18 @@ vi.mock("./documents.js", () => ({
 
 vi.mock("./notion.js", () => notionMocks);
 
-vi.mock("./document-comment-mirror.js", () => ({
-  prepareDocumentCommentMirror: vi.fn(),
-  mirrorDocumentComments: vi.fn(),
-  deleteMirroredDocumentComments: vi.fn(),
-}));
+vi.mock("./document-comment-store.js", async () => {
+  const { commentStoreInMemory } =
+    await import("./document-comment-store.test-fixture.js");
+  return commentStoreInMemory({
+    rows: () => testState.comments,
+    remove: (ids) => {
+      testState.comments = testState.comments.filter(
+        ({ id }) => !ids.includes(String(id)),
+      );
+    },
+  });
+});
 
 vi.mock("./live-body-writer.js", async (importOriginal) => ({
   ...(await importOriginal<typeof import("./live-body-writer.js")>()),
