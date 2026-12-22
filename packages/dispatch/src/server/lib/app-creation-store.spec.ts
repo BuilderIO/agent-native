@@ -1275,9 +1275,14 @@ describe("listWorkspaceApps", () => {
     expect(fetchMock).toHaveBeenCalledTimes(1);
   });
 
-  it.each([206, 500, 502, 503])(
-    "surfaces hosted registry HTTP %i failures instead of using manifest apps",
-    async (status) => {
+  it.each([
+    { status: 206, attempts: 1 },
+    { status: 500, attempts: 1 },
+    { status: 502, attempts: 2 },
+    { status: 503, attempts: 2 },
+  ])(
+    "surfaces hosted registry HTTP $status failures instead of using manifest apps",
+    async ({ status, attempts }) => {
       const fetchMock = vi.fn(
         async () => new Response("gateway unavailable", { status }),
       );
@@ -1294,7 +1299,8 @@ describe("listWorkspaceApps", () => {
         statusCode: 503,
         errorCode: `workspace_gateway_http_${status}`,
       });
-      expect(fetchMock).toHaveBeenCalledTimes(1);
+      // A gateway error may be a cold start and is asked once more.
+      expect(fetchMock).toHaveBeenCalledTimes(attempts);
     },
   );
 
@@ -1315,7 +1321,7 @@ describe("listWorkspaceApps", () => {
       statusCode: 503,
       errorCode: "workspace_gateway_unavailable",
     });
-    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(fetchMock).toHaveBeenCalledTimes(2);
   });
 
   describe("gateway failure trail", () => {
@@ -1408,6 +1414,7 @@ describe("listWorkspaceApps", () => {
           listWorkspaceApps({ includeAgentCards: false }),
         ),
       ).rejects.toMatchObject({ errorCode: "workspace_gateway_http_503" });
+      expect(fetch).toHaveBeenCalledTimes(2);
 
       expect(gatewayFailureLog()).toMatchObject({
         errorCode: "workspace_gateway_http_503",
@@ -1415,6 +1422,32 @@ describe("listWorkspaceApps", () => {
         upstreamRequestId: "req-workspace-9",
       });
       expect(gatewayFailureLog()).not.toHaveProperty("cause");
+    });
+
+    it("lists the gateway's apps when a cold gateway answers on the second try", async () => {
+      const fetchMock = vi
+        .fn()
+        .mockResolvedValueOnce(new Response("cold start", { status: 503 }))
+        .mockResolvedValueOnce(
+          new Response(
+            JSON.stringify({
+              apps: [
+                { id: "dispatch", name: "Dispatch", path: "/dispatch" },
+                { id: "triage", name: "Triage", path: "/triage" },
+              ],
+            }),
+            { headers: { "content-type": "application/json" } },
+          ),
+        );
+      vi.stubGlobal("fetch", fetchMock);
+
+      const apps = await runWithRequestContext(
+        { userEmail: "dev@example.test" },
+        () => listWorkspaceApps({ includeAgentCards: false }),
+      );
+
+      expect(apps.map((app) => app.id)).toContain("triage");
+      expect(fetchMock).toHaveBeenCalledTimes(2);
     });
   });
 
