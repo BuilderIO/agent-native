@@ -147,7 +147,7 @@ export const photocraft: AppGuide = {
             {
               label: "Photoshop",
               src: "/store-preview/guides/photocraft/photoshop-brush.webp",
-              alt: "Three smooth, looping brush strokes above a soft wave in Photoshop",
+              alt: "A smooth stroke with three loops above a soft wave in Photoshop",
               width: 2000,
               height: 1250,
             },
@@ -180,7 +180,7 @@ export const photocraft: AppGuide = {
       blocks: [
         {
           text: [
-            "This is the feature we’d miss most. Photoshop’s one click separates the owl from the trees and keeps the wispy feathers. **PhotoCraft leaves much of the background attached.** Drawing a box around the owl helps, but you’d still have to erase what’s behind the head and between the ears. For hair, fur or a stack of product photos, expect to paint the mask by hand.",
+            "This is the feature we’d miss most. Photoshop’s one click separates the owl from the trees and keeps the wispy feathers. **PhotoCraft leaves much of the background attached.** Drawing a box around the owl helps, but you’d still have to erase what’s behind the head and between the ears. For hair, fur or feathers, expect to paint the mask by hand.",
           ],
         },
         {
@@ -326,7 +326,7 @@ export const photocraft: AppGuide = {
   studies: {
     "color-adjustments": {
       heading: "Color adjustments",
-      body: "Hiding a single Hue/Saturation layer turns the gold clouds in this Hubble photograph turquoise. The two results are hard to tell apart by eye. Check Hue/Saturation layers when you open an existing PSD, because they can look different in PhotoCraft.",
+      body: "Hiding a single Hue/Saturation layer turns the gold clouds in this Hubble photograph turquoise. The two results are hard to tell apart by eye. In another test file, though, a Hue/Saturation layer came out noticeably different, so check those layers when you open an existing PSD.",
       images: [
         {
           label: "Original",
