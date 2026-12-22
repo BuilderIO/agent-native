@@ -23,6 +23,7 @@ import {
 } from "./docs-content";
 import { docsMarkdownPathForPath } from "./docs-seo";
 import { getDocsNavItems, getDocsNavSections } from "./docsNavItems";
+import * as storeFlag from "./store-site/store-site-flag";
 
 function loaderArgs(
   params: Record<string, string>,
@@ -32,6 +33,7 @@ function loaderArgs(
     context: {},
     params,
     request: new Request(url),
+    url: new URL(url),
   } as never;
 }
 
@@ -68,13 +70,13 @@ describe("localized docs fallback", () => {
     expect(resolveLayoutLocale("/docs")).toBe("en-US");
   });
 
-  it("loads localized getting started content on prefixed docs indexes", async () => {
+  it("loads the localized start page on prefixed docs indexes", async () => {
     const doc = await docsIndexLoader(
       loaderArgs({ locale: "zh-CN" }, "https://docs.test/zh-CN/docs"),
     );
 
-    expect(doc.slug).toBe("getting-started");
-    expect(doc.title).toBe("开始使用");
+    // oracle-change: /docs/ is now the docs start page.
+    expect(doc).toMatchObject({ slug: "index", title: "Agent-Native 文档" });
   });
 
   it("loads localized markdown for every translated docs page", async () => {
@@ -228,7 +230,7 @@ describe("localized docs fallback", () => {
     const items = getDocsNavItems("fr-FR");
 
     expect(items.find((item) => item.id === "getting-started")?.to).toBe(
-      "/fr-fr/docs/",
+      "/fr-fr/docs/getting-started/",
     );
     expect(items.find((item) => item.id === "creating-templates")?.to).toBe(
       "/fr-fr/docs/creating-templates/",
@@ -236,20 +238,21 @@ describe("localized docs fallback", () => {
     expect(items.find((item) => item.id === "internationalization")?.to).toBe(
       "/fr-fr/docs/internationalization/",
     );
-    const toolkitSection = getDocsNavSections("fr-FR").find(
-      (section) => section.id === "toolkits",
+    const framework = getDocsNavSections("fr-FR").find(
+      (section) => section.id === "framework",
     );
-    const foundations = toolkitSection?.items.find(
+    const toolkit = framework?.items.find((item) => item.id === "toolkits");
+    const foundations = toolkit?.children?.find(
       (item) => item.id === "toolkit-foundations",
     );
     expect(
       foundations?.children?.find((item) => item.id === "toolkit-ui")?.to,
     ).toBe("/fr-fr/docs/toolkit-ui/");
-    const resourcesSection = getDocsNavSections("fr-FR").find(
-      (section) => section.id === "agent-resources",
+    const resources = framework?.items.find(
+      (item) => item.id === "agent-resources",
     );
-    expect(resourcesSection?.title).toBe("Agent Resources");
-    expect(resourcesSection?.items[0]?.to).toBe("/fr-fr/docs/agent-resources/");
+    expect(resources?.label).toBe("Agent Resources");
+    expect(resources?.children?.[0]?.to).toBe("/fr-fr/docs/agent-resources/");
   });
 
   it("indexes translated docs at localized canonical paths", async () => {
@@ -258,7 +261,7 @@ describe("localized docs fallback", () => {
     expect(
       index.some(
         (entry) =>
-          entry.path === "/fr-fr/docs/" &&
+          entry.path === "/fr-fr/docs/getting-started/" &&
           entry.page.toLowerCase().includes("démarrage"),
       ),
     ).toBe(true);
@@ -287,13 +290,16 @@ describe("localized docs fallback", () => {
 
     expect(data.locale).toBe("zh-CN");
     expect(data.preference.locale).toBe("zh-CN");
-    expect(data.starCount).toBe(4647);
+    expect(data.starCount).toBeNull();
+    expect(getGithubStarCount).not.toHaveBeenCalled();
     expect(data.messages).toMatchObject({
       header: expect.objectContaining({ docs: expect.any(String) }),
     });
   });
 
-  it("loads the GitHub star count as part of SSR root data", async () => {
+  it("loads the GitHub star count for the legacy header during SSR", async () => {
+    using rollback = vi.spyOn(storeFlag, "STORE_SITE_ENABLED", "get");
+    rollback.mockReturnValue(false);
     const data = await rootLoader(loaderArgs({}, "https://docs.test/apps"));
 
     expect(data.starCount).toBe(4647);

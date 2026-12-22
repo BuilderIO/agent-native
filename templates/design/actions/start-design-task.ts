@@ -1,24 +1,31 @@
 import { defineAction } from "@agent-native/core/action";
-import { z } from "zod";
-
 import {
   chooseDesignStyle,
-  visualIntentSchema,
-} from "../shared/design-harness/choose-style.js";
-import {
-  designGuides,
-  guideIdSchema,
-  renderReview,
-} from "../shared/design-harness/guides.js";
-import {
+  plannedExperimentDirection,
   getStyle,
+  guideIdSchema,
   resolvedStyleSchema,
   styleIdSchema,
-} from "../shared/design-harness/styles.js";
+  visualIntentSchema,
+} from "@agent-native/core/design-harness";
+import { z } from "zod";
+
+import { designGuides, renderReview } from "../shared/design-harness/guides.js";
 
 const task = z.enum(["new", "variation", "reference", "edit"]);
-const direction = z.string().trim().min(1).max(600);
-const outline = z.array(z.string().trim().min(1).max(240)).min(1).max(64);
+const direction = z
+  .string()
+  .trim()
+  .min(1)
+  .max(1200)
+  .describe(
+    "The brief in a few sentences: the audience, the job this design does for them, a one-line visual idea, which brand or tokens to follow (or 'use the returned style') and any references.",
+  );
+const outline = z
+  .array(z.string().trim().min(1).max(240))
+  .min(1)
+  .max(64)
+  .describe("Name each screen, section or state, a few words each.");
 
 const routes = {
   new: "Use the current project or create-design if none exists. Save the complete screen with generate-design. For multiple requested screens reserve targets with generate-screens first.",
@@ -82,9 +89,10 @@ export default defineAction({
       next:
         styleStep +
         (canExplore
-          ? "Use --color-on-accent for labels on accent fills and --color-accent-text for accent ink on neutral surfaces. "
+          ? "Use --color-on-accent for labels on accent fills and --color-accent-text for accent ink on neutral surfaces. Unless the brief or the returned style says otherwise, space on an 8px grid (4px for tight detail) and avoid indigo/violet palettes, default Inter/Roboto/system fonts, a centered hero over three icon cards, and lorem ipsum or buzzword copy. "
           : "") +
-        routes[task],
+        routes[task] +
+        (experiment ? `\n\n${plannedExperimentDirection()}` : ""),
       review: renderReview,
     };
   },

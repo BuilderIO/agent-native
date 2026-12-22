@@ -28,6 +28,7 @@ export type DatabaseItemCommentTarget =
 export type OpenDatabaseItemComments = (
   item: ContentDatabaseItem,
   target: DatabaseItemCommentTarget | null,
+  groupId?: string,
 ) => void;
 
 export const DatabaseItemCommentsContext =

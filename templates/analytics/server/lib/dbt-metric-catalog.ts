@@ -11,6 +11,7 @@ import { executeProviderApiRequest } from "./provider-api.js";
 import { ANALYTICS_APP_ID } from "./provider-credentials.js";
 
 const CATALOG_TTL_MS = 10 * 60_000;
+const CATALOG_STALE_MS = 60 * 60_000;
 const CATALOG_FETCH_TIMEOUT_MS = 15_000;
 const CATALOG_PAGE_TIMEOUT_MS = 5_000;
 const MAX_CATALOG_PAGES = 10;
@@ -233,15 +234,26 @@ function connectionCatalog(
 ): Promise<FetchedCatalog> {
   const key = `${connectionId}:${environmentId}`;
   const cached = catalogCache.get(key);
-  if (cached && cached.expiresAt > Date.now()) {
+  const now = Date.now();
+  if (cached && cached.expiresAt > now) {
     return Promise.resolve(cached.catalog);
   }
+  // A recently expired catalog answers this chat while one refresh runs:
+  // otherwise the first chat after a quiet spell waits on the fetch and,
+  // past the prefetch budget, goes without metrics at all.
+  const stale =
+    cached && cached.expiresAt + CATALOG_STALE_MS > now
+      ? Promise.resolve(cached.catalog)
+      : null;
   const pending = pendingCatalogs.get(key);
-  if (pending) return pending;
+  if (pending) return stale ?? pending;
   const started = fetchMetricCatalog(connectionId, environmentId)
     .then((catalog) => {
       if (pendingCatalogs.get(key) !== started) return catalog;
-      if (catalog.status !== "failed") {
+      // A failed refresh retires the expired catalog, so the next chat
+      // reports the failure instead of an old catalog as current.
+      if (catalog.status === "failed") catalogCache.delete(key);
+      else {
         catalogCache.delete(key);
         if (catalogCache.size >= MAX_CACHED_CATALOGS) {
           const oldest = catalogCache.keys().next().value;
@@ -258,7 +270,7 @@ function connectionCatalog(
       if (pendingCatalogs.get(key) === started) pendingCatalogs.delete(key);
     });
   pendingCatalogs.set(key, started);
-  return started;
+  return stale ?? started;
 }
 
 async function lookupDbtMetricCatalog(

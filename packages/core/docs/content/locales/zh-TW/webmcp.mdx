@@ -17,6 +17,8 @@ WebMCP 指南](/docs/webmcp)。
 
 已驗證頁面也會為瀏覽器代理提供 `window.__agentNativeWebMcp`，包含 `ready()`、`tools()`、`describe()`、`call()` 和 `result(id)`。`call()` 會處理目前主機的輸入合約、即時工具描述元、重試，以及執行時間超過短評估器的呼叫；詳情請參閱英文指南。
 
+直接呼叫 `executeTool()` 時，Chrome 149–154 和 MCP-B 需要 JSON 文字，Chrome 155 以上版本和 Codex 介面卡需要物件。動作可能已經執行，請勿為了測試其他格式而重複呼叫。
+
 ## HTTP 探索與 fetch 備援
 
 對於不執行瀏覽器的代理，Agent-Native 也會在 `GET /.well-known/mcp.json`

@@ -25,6 +25,7 @@ import {
 import type { Node as ProseMirrorNode } from "@tiptap/pm/model";
 import { eq } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/pg-proxy";
+import type * as Y from "yjs";
 
 import {
   lockPrimaryBlocksFields,
@@ -64,6 +65,7 @@ import { rebaselineSuggestions } from "../../shared/suggestion-rebaseline.js";
 import { getDb, schema } from "../db/index.js";
 import type { ApplySuggestionRefusalReason } from "../live-copy/apply-suggestion-edit.js";
 import {
+  liveCopyComparer,
   liveCopyMarkdown,
   replaceLiveCopy,
   writeAcceptedSuggestion,
@@ -438,6 +440,8 @@ const UNPLACEABLE_REOPEN_MESSAGE =
   "This accepted suggestion can't be undone without changing other parts of the Page, so it's still accepted. Edit the text back yourself.";
 const EDITED_REOPEN_MESSAGE =
   "The words this suggestion changed were just edited, so it wasn't undone. It's still accepted: edit the text back yourself.";
+const UNSAVED_LIVE_COPY_MESSAGE =
+  "This page may have edits that haven't saved yet, so this suggestion wasn't accepted, to keep them. It's still pending: open the page and accept it there, or reject it and make the edit yourself.";
 
 /** Core turns this into a 409 `suggestion_stale` and keeps it pending. */
 export function suggestionStaleError(message: string) {
@@ -554,6 +558,59 @@ async function proposalOnStoredBody(
 async function openInEditor(tx: DbExec, documentId: string): Promise<boolean> {
   const present = await loadAwarenessRowsWith(tx, documentId);
   return present.some((entry) => entry.clientId !== AGENT_CLIENT_ID);
+}
+
+const SAVED_VERSIONS_READ = 50;
+
+async function liveCopyMatchesSave(
+  tx: DbExec,
+  documentId: string,
+  ownerEmail: string,
+  doc: Y.Doc,
+  stored: { content: string; document: ProseMirrorNode; updatedAt: string },
+): Promise<boolean> {
+  const matches = liveCopyComparer(doc, suggestionEditorSchema());
+  if (!matches) return false;
+  const readsAs = (content: string, page?: ProseMirrorNode) => {
+    try {
+      return matches(page ?? parseSuggestionMarkdown(content));
+    } catch {
+      // coercion-ok: a version this schema can't read can't be the live copy.
+      return false;
+    }
+  };
+  if (readsAs(stored.content, stored.document)) return true;
+  // guard:allow-unscoped — core's decide action asserted edit access to this Page before coordinating.
+  const changed = await tx.execute({
+    sql: "SELECT EXTRACT(EPOCH FROM updated_at::timestamptz) * 1000 AS changed_at FROM _collab_docs WHERE doc_id = ?",
+    args: [documentId],
+  });
+  const liveChangedAt = Number(changed.rows[0]?.changed_at ?? Number.NaN);
+  if (liveChangedAt > Date.parse(stored.updatedAt)) return false;
+  // guard:allow-unscoped — core's decide action asserted edit access to this Page before coordinating.
+  const { rows } = await tx.execute({
+    sql: `WITH live AS (
+        SELECT updated_at::timestamptz AS changed_at FROM _collab_docs WHERE doc_id = ?
+      ), saved AS (
+        SELECT id, content, created_at::timestamptz AS saved_at FROM document_versions
+        WHERE owner_email = ? AND document_id = ?
+          AND (checkpoint_kind IS NULL OR checkpoint_kind <> 'recovery')
+      )
+      SELECT content FROM saved
+      WHERE saved_at >= COALESCE(
+        (SELECT MAX(saved_at) FROM saved WHERE saved_at <= (SELECT changed_at FROM live LIMIT 1)),
+        (SELECT changed_at FROM live LIMIT 1))
+      ORDER BY saved_at DESC, id DESC LIMIT ?`,
+    args: [documentId, ownerEmail, documentId, SAVED_VERSIONS_READ],
+  });
+  const seen = new Set<string>();
+  for (const row of rows) {
+    const content = String(row.content ?? "");
+    if (seen.has(content)) continue;
+    seen.add(content);
+    if (readsAs(content)) return true;
+  }
+  return false;
 }
 
 /**
@@ -1362,7 +1419,26 @@ export const contentDocumentSuggestionAdapter: SuggestionAdapter = {
           { statusCode: 409, errorCode: "suggestion_conflict" },
         );
       }
-      // Nobody can be typing, so the live copy is only behind a save.
+      if (
+        !(await liveCopyMatchesSave(
+          tx,
+          context.resourceId,
+          String(current.owner_email),
+          coordination.ydoc.doc,
+          {
+            content: currentContent,
+            document: currentDocument,
+            updatedAt: String(current.updated_at),
+          },
+        ))
+      ) {
+        if (context.reopening)
+          throw suggestionStaleError(EDITED_REOPEN_MESSAGE);
+        fail(UNSAVED_LIVE_COPY_MESSAGE, {
+          statusCode: 409,
+          errorCode: "suggestion_conflict",
+        });
+      }
       replaceLiveCopy(
         coordination.ydoc.doc,
         suggestionEditorSchema(),

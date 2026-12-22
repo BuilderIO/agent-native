@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "posthog-rotate-dashboards",
+  "app": "posthog",
+  "title": "Rotate dashboards",
+  "description": "Open Fullscreen and choose Rotate dashboards. Pick dashboards from this project and show each for 30 seconds, 60 seconds or 2 minutes. Each keeps its own filters. Press Escape to stop.",
+  "summary": "Cycle through product, revenue and reliability dashboards on one fullscreen team display.",
+  "base": "91bf421c3992a75773e7b2a5194978f76b57fa22",
+  "version": 1,
+  "defaultOn": false,
+  "icon": "assets/icon.svg",
+  "promoTile": "assets/preview-1.webp",
+  "screenshots": ["assets/preview-1.webp", "assets/preview-2.webp"],
+  "author": "Steve Sewell",
+  "kind": "source",
+  "metadata": {
+    "intent": "Add Rotate dashboards to PostHog's Fullscreen menu. Choose dashboards in the current project and show each for 30 seconds, 60 seconds or 2 minutes. Keep each dashboard's filters separate and stop on Escape or fullscreen exit."
+  }
+}

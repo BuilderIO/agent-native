@@ -4,7 +4,10 @@ import { eq } from "drizzle-orm";
 import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
-import { missingDesignSystemDataFields } from "../shared/design-system-validation.js";
+import {
+  parseDesignSystemJson,
+  validatedDesignSystemData,
+} from "./_design-system-data.js";
 
 export default defineAction({
   description:
@@ -31,27 +34,10 @@ export default defineAction({
   }),
   mcpTool: "search",
   run: async ({ id, title, description, data, assets, customInstructions }) => {
-    if (data !== undefined) {
-      let parsedData: unknown;
-      try {
-        parsedData = JSON.parse(data);
-      } catch {
-        throw new Error("data must be a valid JSON string");
-      }
-      const missingFields = missingDesignSystemDataFields(parsedData);
-      if (missingFields.length > 0) {
-        throw new Error(
-          "data is missing required design system field(s): " +
-            missingFields.join(", "),
-        );
-      }
-    }
+    const validatedData =
+      data === undefined ? undefined : validatedDesignSystemData(data);
     if (assets !== undefined) {
-      try {
-        JSON.parse(assets);
-      } catch {
-        throw new Error("assets must be a valid JSON string");
-      }
+      parseDesignSystemJson("assets", assets);
     }
 
     await assertAccess("design-system", id, "editor");
@@ -62,7 +48,7 @@ export default defineAction({
     const updates: Record<string, unknown> = { updatedAt: now };
     if (title !== undefined) updates.title = title;
     if (description !== undefined) updates.description = description;
-    if (data !== undefined) updates.data = data;
+    if (validatedData !== undefined) updates.data = validatedData;
     if (assets !== undefined) updates.assets = assets;
     if (customInstructions !== undefined)
       updates.customInstructions = customInstructions;

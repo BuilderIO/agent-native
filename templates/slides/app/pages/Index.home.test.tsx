@@ -68,32 +68,6 @@ const promptUploads = vi.hoisted(() => ({
   formatPromptUploadFailure: vi.fn(
     (_error: unknown, description: string) => description,
   ),
-  isPromptUploadNetworkError: vi.fn(
-    (error: unknown) =>
-      error instanceof TypeError ||
-      (error instanceof Error &&
-        "code" in error &&
-        error.code === "reference_upload_network_failed"),
-  ),
-  isPromptUploadAuthRequiredError: vi.fn(
-    (error: unknown) =>
-      error instanceof Error &&
-      "code" in error &&
-      error.code === "reference_storage_auth_required",
-  ),
-  isPromptUploadLimitError: vi.fn(
-    (error: unknown) =>
-      error instanceof Error &&
-      "code" in error &&
-      error.code === "reference_storage_limit_exceeded",
-  ),
-  isPromptUploadStorageStatusError: vi.fn(
-    (error: unknown) =>
-      error instanceof Error &&
-      "code" in error &&
-      (error.code === "reference_storage_http_failed" ||
-        error.code === "reference_storage_contract_failed"),
-  ),
 }));
 vi.mock("@/hooks/use-design-system-workflows", () => ({
   useDesignSystemWorkflows: () => systemFlag.enabled,
@@ -102,7 +76,10 @@ vi.mock("@/hooks/use-design-system-workflows", () => ({
     enabled: systemFlag.enabled,
   }),
 }));
-vi.mock("@/lib/prompt-file-uploads", () => promptUploads);
+vi.mock("@/lib/prompt-file-uploads", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/lib/prompt-file-uploads")>()),
+  ...promptUploads,
+}));
 vi.mock("sonner", () => ({ toast: { error: toastError } }));
 
 const {

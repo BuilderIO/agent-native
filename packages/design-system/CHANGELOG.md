@@ -1,5 +1,70 @@
 # @agent-native/design-system
 
+## 0.246.0
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.245.5
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.245.4
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.245.3
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.245.2
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.245.1
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- de183d8: Align the Design inspector's position and size controls to the Studio grid and reserve space for four-digit minimum and maximum values in compact panels.
+
+## 0.245.0
+
+### Patch Changes
+
+- 0d06a35: Export `direction.css` and `text-styles.css` so apps can import a subset of part styles.
+- Release all public npm packages with a patch version bump.
+
+## 0.244.0
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.243.0
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.242.0
+
+### Patch Changes
+
+- e419d7f: Canvas selection outlines, dashed outlines and corner handles paint with box-shadows and masks sized by --\_chrome-line, and corner handles are square, so selection chrome stays crisp and exact at any canvas zoom.
+- Release all public npm packages with a patch version bump.
+- e419d7f: File panel page rows reserve the layer tree's disclosure column, so page icons and labels line up with layer rows.
+- e419d7f: A select trigger placed in the popover header title now hugs its contents instead of filling the row.
+
 ## 0.241.1
 
 ### Patch Changes

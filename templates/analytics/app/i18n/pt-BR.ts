@@ -749,7 +749,7 @@ export default {
     uploadFile: "Carregar arquivo",
     googleSheetsExport: "Exportação para o Google Sheets",
     googleSheetsExportDescription:
-      "Exporte relatórios do painel para o Google Sheets por meio de uma conexão Google compartilhada.",
+      "Exporte relatórios do painel para o Google Sheets no seu próprio Google Drive.",
     connected: "Conectado",
     googleSheets: "Google Sheets",
     open: "Abrir",
@@ -1403,6 +1403,10 @@ export default {
     collapseDescription: "Recolher descrição",
     expandDescription: "Expandir descrição",
     drilldownChartPoints: "Pontos do gráfico",
+    drilldownMetricAggregateOnly:
+      "Este bloco não tem consulta de registros, então aqui aparece o resultado da consulta do próprio bloco.",
+    chartCsvIncomplete:
+      "Exportação incompleta: a consulta retornou apenas parte das linhas.",
     drilldownPreviousPage: "Página anterior dos pontos do gráfico",
     drilldownNextPage: "Página seguinte dos pontos do gráfico",
     drilldownPageRange: "Exibindo {{start}}–{{end}} de {{total}}",
@@ -1461,6 +1465,10 @@ export default {
     promoteCustomBlockMessage:
       'Promova o bloco personalizado "{{title}}" para código nativo e reutilizável do Analytics.',
     fullScreen: "Tela cheia",
+    viewData: "Ver dados",
+    panelViewLabel: "Visualização do painel",
+    chartView: "Gráfico",
+    dataView: "Dados",
     refresh: "Atualizar",
     refreshing: "Atualizando...",
     updating: "Atualizando",
@@ -1494,6 +1502,10 @@ export default {
     exportingToGoogleSheets: "Exportando para o Google Sheets...",
     googleSheetsExported: "Exportado para o Google Sheets",
     openGoogleSheet: "Abrir planilha",
+    googleSheetsConnectRequired:
+      "Conecte o Google Sheets para exportar este painel.",
+    googleSheetsReconnectRequired:
+      "Reconecte o Google Sheets para exportar este painel.",
     googleSheetsExportFailed:
       "Não foi possível exportar para o Google Sheets: {{message}}",
     viewSql: "Ver SQL",
@@ -2270,6 +2282,13 @@ export default {
     addDefinition: "Adicionar definição",
     adminOnlyNote:
       "Somente administradores da organização podem alterar as definições.",
+    dbtEmpty: "Ainda não há métricas do dbt.",
+    dbtLoadFailed:
+      "Não foi possível carregar as métricas do dbt. Tente novamente.",
+    dbtNotConnected:
+      "Conecte o dbt Cloud em Configurações › Integrações para listar as métricas aqui.",
+    dbtPartial: "Não foi possível ler algumas métricas do dbt.",
+    dbtSection: "dbt Semantic Layer",
     definitionsSection: "Definições",
     edit: "Editar",
     editNamed: "Editar {{name}}",

@@ -714,7 +714,7 @@ export default {
     uploadFile: "फ़ाइल अपलोड करें",
     googleSheetsExport: "Google Sheets निर्यात",
     googleSheetsExportDescription:
-      "साझा Google कनेक्शन के माध्यम से डैशबोर्ड रिपोर्ट को Google Sheets में निर्यात करें।",
+      "डैशबोर्ड रिपोर्ट को अपने Google Drive में Google Sheets के रूप में निर्यात करें।",
     connected: "कनेक्टेड",
     googleSheets: "Google Sheets",
     open: "खुला",
@@ -1346,6 +1346,10 @@ export default {
     collapseDescription: "विवरण संक्षिप्त करें",
     expandDescription: "विवरण का विस्तार करें",
     drilldownChartPoints: "चार्ट के बिंदु",
+    drilldownMetricAggregateOnly:
+      "इस टाइल में कोई रिकॉर्ड क्वेरी नहीं है, इसलिए यहाँ टाइल की अपनी क्वेरी का नतीजा दिखाया गया है।",
+    chartCsvIncomplete:
+      "अधूरा निर्यात: क्वेरी ने अपनी पंक्तियों का केवल एक हिस्सा लौटाया।",
     drilldownPreviousPage: "चार्ट बिंदुओं का पिछला पृष्ठ",
     drilldownNextPage: "चार्ट बिंदुओं का अगला पृष्ठ",
     drilldownPageRange: "कुल {{total}} में से {{start}}–{{end}} दिखाए जा रहे हैं",
@@ -1403,6 +1407,10 @@ export default {
     promoteCustomBlockMessage:
       'कस्टम ब्लॉक "{{title}}" को पुन: उपयोग योग्य नेटिव Analytics ऐप कोड में प्रमोट करें।',
     fullScreen: "पूर्ण स्क्रीन",
+    viewData: "डेटा देखें",
+    panelViewLabel: "पैनल दृश्य",
+    chartView: "चार्ट",
+    dataView: "डेटा",
     refresh: "रीफ़्रेश करें",
     refreshing: "रीफ़्रेश हो रहा है...",
     updating: "अपडेट हो रहा है",
@@ -1434,6 +1442,10 @@ export default {
     exportingToGoogleSheets: "Google Sheets में निर्यात किया जा रहा है...",
     googleSheetsExported: "Google Sheets में निर्यात किया गया",
     openGoogleSheet: "शीट खोलें",
+    googleSheetsConnectRequired:
+      "इस पैनल को निर्यात करने के लिए Google Sheets कनेक्ट करें।",
+    googleSheetsReconnectRequired:
+      "इस पैनल को निर्यात करने के लिए Google Sheets को फिर से कनेक्ट करें।",
     googleSheetsExportFailed:
       "Google Sheets में निर्यात नहीं किया जा सका: {{message}}",
     viewSql: "SQL देखें",
@@ -2177,6 +2189,12 @@ export default {
   semanticLayer: {
     addDefinition: "परिभाषा जोड़ें",
     adminOnlyNote: "केवल संगठन के एडमिन परिभाषाएँ बदल सकते हैं।",
+    dbtEmpty: "अभी कोई dbt मेट्रिक नहीं है।",
+    dbtLoadFailed: "dbt मेट्रिक्स लोड नहीं हो सके। फिर से कोशिश करें।",
+    dbtNotConnected:
+      "यहाँ इसके मेट्रिक्स देखने के लिए सेटिंग्स › इंटीग्रेशन में dbt Cloud कनेक्ट करें।",
+    dbtPartial: "कुछ dbt मेट्रिक्स पढ़े नहीं जा सके।",
+    dbtSection: "dbt Semantic Layer",
     definitionsSection: "परिभाषाएँ",
     edit: "संपादित करें",
     editNamed: "{{name}} संपादित करें",

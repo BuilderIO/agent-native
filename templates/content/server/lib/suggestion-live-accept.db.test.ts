@@ -1033,10 +1033,9 @@ describe("accepting a suggestion on a Page written through its live copy", () =>
       await decide(suggestion, "accepted");
 
       const after = commentAnchorText((await stored(documentId)).content);
-      const [comment] = await getDb()
-        .select()
-        .from(schema.documentComments)
-        .where(eq(schema.documentComments.id, `comment-${documentId}`));
+      const { storedComment } =
+        await import("./document-comment-mirror.test-fixture.js");
+      const comment = await storedComment(`comment-${documentId}`);
       expect(comment).toMatchObject({
         quotedText: quote,
         anchorStartOffset: after.indexOf(quote),
@@ -1073,7 +1072,7 @@ describe("accepting a suggestion on a Page written through its live copy", () =>
         updatedAt: now,
       };
       const { commentThreadDigest } = await import("./comment-ai.js");
-      const { commentCopyDifferences, seedDocumentComments } =
+      const { seedDocumentComments } =
         await import("./document-comment-mirror.test-fixture.js");
       await seedDocumentComments(comment);
       const requestId = `ai-request-${documentId}`;
@@ -1103,13 +1102,12 @@ describe("accepting a suggestion on a Page written through its live copy", () =>
       await decide(suggestion, "accepted");
 
       const after = commentAnchorText((await stored(documentId)).content);
-      const [anchored] = await getDb()
-        .select()
-        .from(schema.documentComments)
-        .where(eq(schema.documentComments.id, comment.id));
-      expect(anchored!.quotedText).toBe("opens");
-      expect(anchored!.anchorStartOffset).toBe(after.indexOf("opens"));
-      expect(await commentCopyDifferences(documentId)).toEqual([]);
+      const { storedComment } =
+        await import("./document-comment-mirror.test-fixture.js");
+      const anchored = await storedComment(comment.id);
+      // oracle-change: Content no longer keeps a copy in its old table to compare with the kit.
+      expect(anchored?.quotedText).toBe("opens");
+      expect(anchored?.anchorStartOffset).toBe(after.indexOf("opens"));
     },
   );
 });

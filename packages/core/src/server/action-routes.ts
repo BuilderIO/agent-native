@@ -175,13 +175,10 @@ function currentBuildId(): string {
   return configured?.trim() || "unknown";
 }
 
-import {
-  getBrowserCookieSession,
-  isLoopbackRequest,
-  registerAuthPublicPaths,
-} from "./auth.js";
+import { getBrowserCookieSession, registerAuthPublicPaths } from "./auth.js";
 import { getH3App } from "./framework-request-handler.js";
 import { ensureActionEntryLoaded } from "./lazy-actions.js";
+import { isLocalDevLoopbackRequest } from "./local-dev-identity.js";
 import { isDirectLoopbackRequest } from "./loopback.js";
 import {
   getVerifiedMcpCredentialFromEvent,
@@ -1503,7 +1500,7 @@ function mountActionRoutesInternal(
             requestOrigin: getForwardedRequestOrigin(event),
             federationMembershipValidated:
               isFederationMembershipValidatedForEvent(event, userEmail, orgId),
-            isLoopbackRequest: isLoopbackRequest(event),
+            isLoopbackRequest: isLocalDevLoopbackRequest(event),
             isDirectLoopbackRequest: isDirectLoopbackRequest(event),
           },
           async () => {
@@ -1723,6 +1720,9 @@ function mountActionRoutesInternal(
                     }
                   : {}),
                 ...(event.req?.signal ? { signal: event.req.signal } : {}),
+                ...((event.req as { signal?: AbortSignal } | undefined)?.signal
+                  ? { signalSource: "http-request" as const }
+                  : {}),
                 actionName: name,
                 ...(caller === "mcp"
                   ? mcpCallAttribution({

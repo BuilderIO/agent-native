@@ -8,6 +8,7 @@ import type { SourceAnchor } from "@shared/app-frames";
 import { restoreCanvasImageUrls } from "@shared/canvas-image-url";
 import { useEffect, useMemo, useRef } from "react";
 
+import { canvasImageProxyOrigin } from "@/components/design/design-canvas/canvas-image-sources";
 import { nodeRepromptSubtreeExcerpt } from "@/lib/node-reprompt";
 
 const NODE_ID_ATTRIBUTE = "data-agent-native-node-id";
@@ -148,7 +149,7 @@ export function designElementSelectable(
     getContext: () => {
       const outerHtmlExcerpt = stripInlineBytes(
         nodeRepromptSubtreeExcerpt(
-          restoreCanvasImageUrls(element.outerHTML, window.location.origin),
+          restoreCanvasImageUrls(element.outerHTML, canvasImageProxyOrigin()),
         ),
         "placeholder",
       );

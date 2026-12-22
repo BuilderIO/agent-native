@@ -62,7 +62,7 @@ const linkGitHubFolderSchema = z
       .enum(["view_only", GITHUB_REVIEW_WRITE_MODE])
       .optional()
       .describe(
-        "view_only (default): rows mirror the files and can't be edited. review: people and agents can edit rows' text and columns, and pushes merge with those edits. review needs Content's GitHub bot installed on the repository; dryRun reports whether it is",
+        "In view_only mode (default), rows mirror the files and can't be edited. In review mode, Content's GitHub bot proposes edits to text and columns in a pull request. Pushes merge with those edits. Use dryRun to check whether the bot is installed, as review mode requires.",
       ),
     dryRun: z
       .boolean()
@@ -112,13 +112,13 @@ const BLOCKED_MESSAGES: Record<GitHubLinkBlockedReason, string> = {
   "system-collection": "This collection can't be linked to a GitHub folder.",
 };
 
-function writeModes(bot: GitHubBotStatus): GitHubSourceMode[] {
+export function writeModes(bot: GitHubBotStatus): GitHubSourceMode[] {
   return bot.status === "ready"
     ? ["view_only", GITHUB_REVIEW_WRITE_MODE]
     : ["view_only"];
 }
 
-function botBlockedError(bot: GitHubBotStatus) {
+export function botBlockedError(bot: GitHubBotStatus) {
   if (bot.status === "not-set-up") {
     return new ActionContractError(
       "Editable GitHub collections need Content's GitHub bot, which isn't set up here. Link it view only.",

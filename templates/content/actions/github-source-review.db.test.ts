@@ -142,6 +142,8 @@ let updateDocument: typeof import("./update-document.js").default;
 let deleteDocument: typeof import("./delete-document.js").default;
 let setProperty: typeof import("./set-document-property.js").default;
 let resolveConflict: typeof import("./resolve-github-sync-conflict.js").default;
+let createCollection: typeof import("./create-github-collection.js").default;
+let getDocument: typeof import("./get-document.js").default;
 let liveCopyPage: typeof import("../server/test-support/live-copy-page.js");
 let liveBodyWriterGate: typeof import("../server/lib/live-body-writer.js").liveBodyWriterGate;
 let spaceId: string;
@@ -173,6 +175,8 @@ beforeAll(async () => {
   deleteDocument = (await import("./delete-document.js")).default;
   setProperty = (await import("./set-document-property.js")).default;
   resolveConflict = (await import("./resolve-github-sync-conflict.js")).default;
+  createCollection = (await import("./create-github-collection.js")).default;
+  getDocument = (await import("./get-document.js")).default;
   liveCopyPage = await import("../server/test-support/live-copy-page.js");
   ({ liveBodyWriterGate } = await import("../server/lib/live-body-writer.js"));
   await as(() =>
@@ -323,7 +327,17 @@ async function columnNames(databaseId: string) {
   return rows.map((row) => row.name);
 }
 
-async function markTakeFile(documentId: string) {
+async function pageUpdatedAt(documentId: string) {
+  const rows = await getDb()
+    .select({ updatedAt: schema.documents.updatedAt })
+    .from(schema.documents)
+    .where(eq(schema.documents.id, documentId));
+  const row = rows.at(0);
+  assert(row);
+  return row.updatedAt;
+}
+
+async function markTakeFile(documentId: string, at?: string) {
   const rows = await getDb()
     .select({
       id: schema.contentDatabaseSourceRows.id,
@@ -336,6 +350,7 @@ async function markTakeFile(documentId: string) {
   const values = JSON.parse(row.values);
   delete values.$github.conflict;
   values.$github.takeFile = true;
+  if (at) values.$github.takeFileAt = at;
   await getDb()
     .update(schema.contentDatabaseSourceRows)
     .set({ sourceValuesJson: JSON.stringify(values) })
@@ -410,6 +425,35 @@ describe("a GitHub folder linked for review", () => {
     });
     await link({ mode: "review" });
     expect(await writeModes(database.id)).toEqual(["review", "review"]);
+  });
+
+  it("makes a new collection for review only where the bot is on the repository", async () => {
+    github.commit(FILES);
+    const create = (args: { mode?: "review"; dryRun?: true }) =>
+      as(() => createCollection.run({ url: FOLDER_URL, spaceId, ...args }));
+    const collectionsBefore = (
+      await getDb().select().from(schema.contentDatabases)
+    ).length;
+
+    bot.status = { status: "not-installed", installUrl: INSTALL_URL };
+    expect(await create({ dryRun: true })).toMatchObject({
+      modes: ["view_only"],
+      bot: { status: "not-installed", installUrl: INSTALL_URL },
+    });
+    expect(await failure(create({ mode: "review" }))).toMatchObject({
+      errorCode: "GITHUB_BOT_NOT_INSTALLED",
+    });
+    expect((await getDb().select().from(schema.contentDatabases)).length).toBe(
+      collectionsBefore,
+    );
+
+    bot.status = { status: "ready" };
+    expect(await create({ dryRun: true })).toMatchObject({
+      modes: ["view_only", "review"],
+    });
+    const made = await create({ mode: "review" });
+    if (made.dryRun) throw new Error("Expected a new collection");
+    expect(await writeModes(made.database.id)).toEqual(["review", "review"]);
   });
 
   it("lets people edit a page's text, title and columns, but not trash it", async () => {
@@ -495,6 +539,13 @@ describe("a GitHub folder linked for review", () => {
       ),
     });
     expect(held.blobSha).toBe(github.blobSha(GUIDE));
+    expect(
+      (await as(() => getDocument.run({ id: guide.documentId }))).source,
+    ).toMatchObject({
+      mode: "github",
+      writeMode: "review",
+      syncState: "conflicted",
+    });
 
     github.commit({
       ...guideWith((text) =>
@@ -512,11 +563,18 @@ describe("a GitHub folder linked for review", () => {
     const resolved = await as(() =>
       resolveConflict.run({ documentId: guide.documentId }),
     );
-    expect(resolved).toMatchObject({ syncState: "synced", applied: true });
+    expect(resolved).toMatchObject({
+      syncState: "synced",
+      applied: true,
+      pageStatus: "synced",
+    });
     const taken = await guidePage(database.id);
     expect(taken.content).toContain("Second, as GitHub has it.");
     expect(taken.content).not.toContain("Second, as we like it.");
     expect(await rowState(guide.documentId)).not.toHaveProperty("conflict");
+    expect(
+      (await as(() => getDocument.run({ id: guide.documentId }))).source,
+    ).not.toHaveProperty("syncState");
     expect(
       (await history(guide.documentId)).some((entry) =>
         entry.content.includes("Second, as we like it."),
@@ -751,6 +809,107 @@ describe("a GitHub folder linked for review", () => {
     expect(await rowState(guide.documentId)).not.toHaveProperty("takeFile");
   });
 
+  it("takes GitHub's version for a request nobody edited the page after", async () => {
+    const { database, guide } = await linkForReview();
+    await edit(guide.documentId, "Second paragraph.", "Second, as we like it.");
+    github.commit(
+      guideWith((text) =>
+        text.replace("Second paragraph.", "Second, as GitHub has it."),
+      ),
+    );
+    expect(await sync(database.id)).toMatchObject({ conflicted: 1 });
+
+    await markTakeFile(guide.documentId, await pageUpdatedAt(guide.documentId));
+    expect(await sync(database.id)).toMatchObject({ updated: 1 });
+    expect((await guidePage(database.id)).content).toContain(
+      "Second, as GitHub has it.",
+    );
+    expect(await rowState(guide.documentId)).not.toHaveProperty("takeFileAt");
+  });
+
+  it("keeps edits made after someone asked for GitHub's version, and holds the page again", async () => {
+    const { database, guide } = await linkForReview();
+    await edit(guide.documentId, "Second paragraph.", "Second, as we like it.");
+    github.commit(
+      guideWith((text) =>
+        text.replace("Second paragraph.", "Second, as GitHub has it."),
+      ),
+    );
+    expect(await sync(database.id)).toMatchObject({ conflicted: 1 });
+
+    await markTakeFile(guide.documentId, await pageUpdatedAt(guide.documentId));
+    await edit(guide.documentId, "First paragraph.", "First, written later.");
+    const heldAgain = await sync(database.id);
+    expect(heldAgain).toMatchObject({ updated: 0, conflicted: 1 });
+    const { githubSyncChangedRows } =
+      await import("./_github-source-freshness.js");
+    expect(githubSyncChangedRows(heldAgain)).toBe(true);
+    const kept = (await guidePage(database.id)).content;
+    expect(kept).toContain("First, written later.");
+    expect(kept).toContain("Second, as we like it.");
+    const state = await rowState(guide.documentId);
+    expect(state).toHaveProperty("conflict");
+    expect(state).not.toHaveProperty("takeFile");
+    expect(state).not.toHaveProperty("takeFileAt");
+    expect(
+      (await as(() => getDocument.run({ id: guide.documentId }))).source,
+    ).toMatchObject({ syncState: "conflicted" });
+
+    expect(
+      await as(() => resolveConflict.run({ documentId: guide.documentId })),
+    ).toMatchObject({ applied: true, pageStatus: "synced" });
+    expect((await guidePage(database.id)).content).toContain(
+      "Second, as GitHub has it.",
+    );
+  });
+
+  it("keeps the first request's time when someone asks again", async () => {
+    const { database, guide } = await linkForReview();
+    await edit(guide.documentId, "Second paragraph.", "Second, as we like it.");
+    github.commit(
+      guideWith((text) =>
+        text.replace("Second paragraph.", "Second, as GitHub has it."),
+      ),
+    );
+    expect(await sync(database.id)).toMatchObject({ conflicted: 1 });
+
+    await markTakeFile(guide.documentId, await pageUpdatedAt(guide.documentId));
+    await edit(guide.documentId, "First paragraph.", "First, written later.");
+    expect(
+      await as(() => resolveConflict.run({ documentId: guide.documentId })),
+    ).toMatchObject({ applied: false, pageStatus: "conflicted" });
+    const kept = (await guidePage(database.id)).content;
+    expect(kept).toContain("First, written later.");
+    expect(kept).toContain("Second, as we like it.");
+    expect(await rowState(guide.documentId)).not.toHaveProperty("takeFile");
+  });
+
+  it("dates a merged page after an edit saved since the sync began", async () => {
+    const { database, guide } = await linkForReview();
+    await edit(guide.documentId, "First paragraph.", "First, edited.");
+    const later = new Date(Date.now() + 60_000).toISOString();
+    await getDb()
+      .update(schema.documents)
+      .set({ updatedAt: later })
+      .where(eq(schema.documents.id, guide.documentId));
+    github.commit(
+      guideWith((text) =>
+        text.replace("Third paragraph.", "Third, from GitHub."),
+      ),
+    );
+
+    expect(await sync(database.id)).toMatchObject({
+      updated: 1,
+      conflicted: 0,
+    });
+    const merged = await guidePage(database.id);
+    expect(merged.content).toContain("First, edited.");
+    expect(merged.content).toContain("Third, from GitHub.");
+    expect(Date.parse(await pageUpdatedAt(guide.documentId))).toBeGreaterThan(
+      Date.parse(later),
+    );
+  });
+
   it("lets someone ask again for GitHub's version while a request waits", async () => {
     const { database, guide } = await linkForReview();
     await edit(guide.documentId, "Second paragraph.", "Second, as we like it.");
@@ -844,6 +1003,39 @@ describe("a GitHub folder linked for review", () => {
       expect((await guidePage(database.id)).content).toContain(
         "Second, as we like it.",
       );
+      expect(await liveBodyWriterGate(guide.documentId)).toEqual({
+        writePath: "live_copy",
+      });
+    });
+
+    it("keeps live edits made after someone asked for GitHub's version", async () => {
+      const { database, guide } = await linkForReview();
+      await liveCopyPage.putPageOnLiveCopy(guide.documentId, { seeded: true });
+      await edit(
+        guide.documentId,
+        "Second paragraph.",
+        "Second, as we like it.",
+      );
+      github.commit(
+        guideWith((text) =>
+          text.replace("Second paragraph.", "Second, as GitHub has it."),
+        ),
+      );
+      expect(await sync(database.id)).toMatchObject({ conflicted: 1 });
+
+      await markTakeFile(
+        guide.documentId,
+        await pageUpdatedAt(guide.documentId),
+      );
+      await edit(guide.documentId, "First paragraph.", "First, written later.");
+      expect(await sync(database.id)).toMatchObject({
+        updated: 0,
+        conflicted: 1,
+      });
+      const kept = (await guidePage(database.id)).content;
+      expect(kept).toContain("First, written later.");
+      expect(kept).toContain("Second, as we like it.");
+      expect(await rowState(guide.documentId)).not.toHaveProperty("takeFile");
       expect(await liveBodyWriterGate(guide.documentId)).toEqual({
         writePath: "live_copy",
       });

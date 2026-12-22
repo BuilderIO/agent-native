@@ -2,250 +2,549 @@ import { useLocale, useT } from "@agent-native/core/client/i18n";
 import {
   IconArrowLeft,
   IconArrowUpRight,
-  IconSearch,
+  IconChevronRight,
 } from "@tabler/icons-react";
-import { useState } from "react";
+import { Fragment, useLayoutEffect } from "react";
+import { Link, useSearchParams } from "react-router";
 
-import { sitePathForLocale } from "../docs-locale";
-import { Button } from "../website-redesign/ds/button";
+import { buttonClassName } from "../website-redesign/ds/button";
 import { GridInner, PageSection } from "../website-redesign/page-grid";
-import { type App, apps } from "./store-content";
+import { GuideLinks } from "./store-alternatives";
+import { alternativesForApp } from "./store-alternatives-data";
+import { appDescriptions, appHighlights } from "./store-app-descriptions";
+import {
+  showShelf,
+  shelfLink,
+  StoreFilters,
+  storeMuted,
+  storePanel,
+  useSeeAll,
+} from "./store-browse";
+import {
+  type App,
+  appGroups,
+  mixApps,
+  groupForApp,
+  relatedApps,
+  appScreenshots,
+  storeApps,
+  appsInGroup,
+} from "./store-content";
+import { listingCopy, listingText, useListingCopy } from "./store-listing-copy";
+import { DiscoverMods, ModRows, StoreMods } from "./store-mods";
+import { mods, modsForApp } from "./store-mods-data";
+import { StoreActions } from "./store-open";
+import { listingGuides } from "./store-pages";
+import { tint } from "./store-palettes";
+import { StoreDisclaimer } from "./store-parts";
+import { Rail } from "./store-rail";
+import { reviewCopy } from "./store-review-data";
+import { matchesSearch, useModSearch } from "./store-search";
+import { StoreSearchBox } from "./store-search-box";
+import { StoreSectionNav } from "./store-section-nav";
+import { useAppShelves } from "./store-shelf";
+import { useStorePath } from "./store-site-flag";
+import snapshot from "./store-stars.json";
+import {
+  AppIcon,
+  AppRows,
+  FeaturedApps,
+  promoGrid,
+  PromoTile,
+  Shelf,
+  StoreScreenshot,
+  storeTitle,
+} from "./store-tiles";
 
-const base = "/apps";
-const asset = "/store-preview";
-const featured = [
-  "figcraft",
-  "filmcraft",
-  "photocraft",
-  "designcraft",
-  "lightcraft",
-  "effectcraft",
-];
-const captures = [...featured, "wordcraft"];
-const title =
-  "m-0 text-[length:var(--b-t-heading-4)] font-medium leading-tight tracking-[-0.025em]";
-const muted = "m-0 text-[15px] leading-[1.45] text-[var(--b-text-secondary)]";
-const panel =
-  "flex flex-col gap-6 px-[var(--b-hero-px)] py-[var(--spacing-12)]";
-const tile =
-  "group flex min-w-0 gap-4 text-[var(--b-text-primary)] no-underline";
-function appUrl(app: App) {
-  return "/apps/store/" + app.id;
-}
-
-function Icon({ app }: { app: App }) {
+const stars: Record<string, number> = snapshot.stars;
+function count(app: App) {
   return (
-    <img
-      loading="lazy"
-      decoding="async"
-      src={asset + "/icons/" + app.icon}
-      width={42}
-      height={42}
-      alt=""
-      className="size-[42px] shrink-0 rounded-[10px] object-contain"
-    />
+    stars[
+      app.id === "t3"
+        ? "t3"
+        : app.source
+            .replace("https://github.com/", "")
+            .replace(/\/tree\/.*$/, "")
+    ] ?? 0
   );
 }
-
-function AppCard({ app, large = false }: { app: App; large?: boolean }) {
-  const t = useT();
-  return (
-    <a href={appUrl(app)} className={tile + " flex-col"}>
-      {large && (
-        <div className="overflow-hidden rounded-xl border border-solid border-[var(--b-border-subtle)] bg-[var(--b-bg-raised)]">
-          <img
-            loading="lazy"
-            decoding="async"
-            src={asset + "/apps/" + app.id + ".webp"}
-            width={1280}
-            height={800}
-            alt={app.name}
-            className="block aspect-[8/5] w-full object-cover motion-safe:transition-transform motion-safe:duration-300 group-hover:scale-[1.025]"
-          />
-        </div>
-      )}
-      <div className="flex items-start gap-3">
-        <Icon app={app} />
-        <div className="min-w-0">
-          <h3 className="m-0 mb-1 text-[18px] font-medium leading-tight tracking-[-0.02em] underline-offset-4 group-hover:underline">
-            {app.name}
-          </h3>
-          <p className={muted}>{t(`store.summaries.${app.id}`)}</p>
-        </div>
-      </div>
-    </a>
-  );
-}
-
-export function AppGrid() {
-  return (
-    <div className="grid gap-x-6 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">
-      {featured
-        .map((id) => apps.find((app) => app.id === id))
-        .map((app) => app && <AppCard key={app.id} app={app} large />)}
-    </div>
-  );
-}
-
 export function StoreApps() {
-  const { locale } = useLocale();
+  const storePath = useStorePath();
   const t = useT();
-  const [query, setQuery] = useState("");
+  const [params, setParams] = useSearchParams();
+  const seeAll = useSeeAll();
+  const category = appGroups.find(
+    (group) => group.id === params.get("category"),
+  );
+  // Older links open the full list with ?tab=apps.
+  const all = !category && params.get("tab") === "apps";
+  const overview = useAppShelves(!all && !category);
+  function appsPath(group?: string) {
+    return storePath(
+      "/apps",
+      "?tab=apps" + (group ? "&category=" + group : ""),
+    );
+  }
+  const order = params.get("sort");
+  const sort = order === "stars" || order === "name" ? order : "category";
+  function setParam(name: string, value: string) {
+    const next = new URLSearchParams(params);
+    if (value) next.set(name, value);
+    else next.delete(name);
+    setParams(next, { replace: true, preventScrollReset: true });
+  }
+  const query = params.get("q") ?? "";
   const term = query.trim().toLowerCase();
-  const results = apps
-    .filter((app) =>
-      term
-        ? [app.name, t(`store.summaries.${app.id}`), app.category]
-            .join(" ")
-            .toLowerCase()
-            .includes(term)
-        : !featured.includes(app.id),
+  const matchesMod = useModSearch(term);
+  const catalog = category ? appsInGroup(category.id) : storeApps;
+  const named = term
+    ? catalog.filter((app) => {
+        const name = app.name.toLowerCase();
+        return name === term || name.startsWith(term + " ");
+      })
+    : [];
+  const candidates = named.length ? named : catalog;
+  const matchingMods = term
+    ? mods.filter(
+        (mod) =>
+          candidates.some((app) => app.id === mod.app) && matchesMod(mod),
+      )
+    : [];
+  const results = candidates
+    .filter(
+      (app) =>
+        !term ||
+        matchesSearch(term, [
+          app.name,
+          app.id,
+          ...(app.aliases ?? []),
+          listingText(app.id, t).description,
+          app.category,
+          t(`store.${groupForApp(app)}`),
+          ...alternativesForApp(app.id).map(({ name }) => name),
+        ]) ||
+        matchingMods.some((mod) => mod.app === app.id),
     )
-    .sort((a, b) => a.name.localeCompare(b.name));
+    .sort(
+      (a, b) =>
+        Number(b.name.toLowerCase() === term) -
+          Number(a.name.toLowerCase() === term) || a.name.localeCompare(b.name),
+    );
+  const shelves = category
+    ? overview.shelves.filter(({ id }) => id === category.id)
+    : overview.shelves;
+  const shelf = term ? undefined : category?.id;
+  useLayoutEffect(() => {
+    if (shelf) showShelf(shelf);
+  }, [shelf]);
+  const large = shelves.filter(({ tiles }) => tiles.length > 0);
+  const small = shelves.filter(({ tiles }) => !tiles.length);
   return (
     <div className="builder-brand-tokens font-[family-name:var(--b-font-sans)] text-[var(--b-text-primary)]">
       <PageSection gridLines="edges">
-        <GridInner className={panel}>
-          <div className="flex flex-wrap items-end justify-between gap-6">
+        <GridInner className={storePanel}>
+          <div className="grid items-end gap-6 md:grid-cols-[minmax(0,1fr)_20rem]">
             <div>
               <h1 className="m-0 mb-3 text-[length:var(--b-hero-title-size)] tracking-[-0.04em] leading-tight font-medium">
                 {t("store.apps")}
               </h1>
-              <p className={muted}>
-                {t("store.intro", { total: apps.length })}
-              </p>
+              <p className={storeMuted}>{t("store.intro")}</p>
             </div>
-            <label className="flex w-full items-center gap-3 rounded-lg border border-solid border-[var(--b-border-default)] bg-[var(--b-bg-raised)] px-4 py-3 focus-within:ring-2 sm:w-[320px]">
-              <IconSearch size={20} aria-hidden />
-              <input
-                aria-label={t("store.search")}
-                type="search"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder={t("store.search")}
-                className="w-full border-0 bg-transparent text-base outline-none"
-              />
-            </label>
+            <StoreSearchBox
+              label={t("store.search")}
+              value={query}
+              onChange={(value) => setParam("q", value)}
+            />
           </div>
-          {!term && <AppGrid />}
+          <StoreFilters
+            label={t("store.category")}
+            items={[
+              {
+                id: "featured",
+                label: t("store.discover"),
+                to: storePath("/apps"),
+                current: !all && !category,
+              },
+              ...appGroups.map(({ id }) => ({
+                id,
+                label: t(`store.${id}`),
+                to: appsPath(id),
+                current: id === category?.id,
+              })),
+            ]}
+          />
+          <div className="mt-4 flex flex-col gap-10">
+            {term ? (
+              <section className="flex flex-col gap-4">
+                <h2 aria-live="polite" className={storeTitle}>
+                  {t("store.results") + " · " + results.length}
+                </h2>
+                {results.length ? (
+                  <>
+                    <AppRows list={results} />
+                    {matchingMods.length > 0 && (
+                      <Shelf title={t("guides.mods")}>
+                        <ModRows list={matchingMods} showApp />
+                      </Shelf>
+                    )}
+                  </>
+                ) : (
+                  <button
+                    className="cursor-pointer self-start bg-transparent underline"
+                    onClick={() => setParam("q", "")}
+                  >
+                    {t("store.clear")}
+                  </button>
+                )}
+              </section>
+            ) : (
+              <>
+                {all && (
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <h2 className={storeTitle}>{t("store.all")}</h2>
+                    <select
+                      aria-label={t("store.sort")}
+                      value={sort}
+                      onChange={(e) =>
+                        setParam(
+                          "sort",
+                          e.target.value === "category" ? "" : e.target.value,
+                        )
+                      }
+                      className="rounded-full border border-solid border-[var(--b-border-default)] bg-[var(--b-bg-raised)] px-3 py-2 text-sm text-[var(--b-text-primary)]"
+                    >
+                      <option value="category">{t("store.category")}</option>
+                      <option value="stars">{t("store.stars")}</option>
+                      <option value="name">{t("store.name")}</option>
+                    </select>
+                  </div>
+                )}
+                {!all && !category && (
+                  <FeaturedApps
+                    action={
+                      <Link className={shelfLink} to={appsPath()}>
+                        {t("store.all")}
+                        <IconChevronRight
+                          size={16}
+                          className="rtl:rotate-180"
+                          aria-hidden
+                        />
+                      </Link>
+                    }
+                  />
+                )}
+                {all && sort !== "category" ? (
+                  <AppRows
+                    list={results.sort((a, b) =>
+                      sort === "stars"
+                        ? count(b) - count(a)
+                        : a.name.localeCompare(b.name),
+                    )}
+                  />
+                ) : (
+                  large.map(({ id, tiles, rows }, index) => (
+                    <Fragment key={id}>
+                      <Shelf
+                        title={t(`store.${id}`)}
+                        headingId={"category-" + id}
+                        action={!all && !category && seeAll(appsPath(id), id)}
+                      >
+                        {tiles.length > 0 && (
+                          <div className={promoGrid}>
+                            {tiles.map(({ item: app, theme }) => (
+                              <PromoTile
+                                key={app.id}
+                                app={app}
+                                theme={theme}
+                                eager={(all || !!category) && index === 0}
+                              />
+                            ))}
+                          </div>
+                        )}
+                        {all || category ? (
+                          <AppRows list={mixApps(rows)} />
+                        ) : (
+                          <AppRows list={rows} scroll />
+                        )}
+                      </Shelf>
+                      {!all && !category && index === 1 && (
+                        <Shelf
+                          title={t("store.popularMods")}
+                          action={seeAll(storePath("/apps/mods"))}
+                        >
+                          <DiscoverMods previous={overview.previous} />
+                        </Shelf>
+                      )}
+                    </Fragment>
+                  ))
+                )}
+                {(!all || sort === "category") && small.length > 0 && (
+                  <div
+                    className={`grid gap-10 md:gap-x-4 ${small.length > 1 ? "md:grid-cols-2" : ""}`}
+                  >
+                    {small.map(({ id, rows }) => (
+                      <Shelf
+                        key={id}
+                        title={t(`store.${id}`)}
+                        headingId={"category-" + id}
+                      >
+                        <AppRows list={rows} stack={small.length > 1} />
+                      </Shelf>
+                    ))}
+                  </div>
+                )}
+                {!all && (
+                  <Link
+                    to={appsPath()}
+                    className={buttonClassName({
+                      variant: "secondary",
+                      className: "self-start",
+                    })}
+                  >
+                    {t("store.browseAll")}
+                    <IconChevronRight
+                      size={16}
+                      className="rtl:rotate-180"
+                      aria-hidden
+                    />
+                  </Link>
+                )}
+              </>
+            )}
+          </div>
         </GridInner>
       </PageSection>
       <PageSection gridLines="edges">
-        <GridInner className={panel}>
-          <h2 aria-live="polite" className={title}>
-            {term
-              ? t("store.results") + " · " + results.length
-              : t("store.more")}
-          </h2>
-          {results.length ? (
-            <div className="grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
-              {results.map((a) => (
-                <AppCard key={a.id} app={a} />
-              ))}
-            </div>
-          ) : (
-            <button
-              className="cursor-pointer self-start bg-transparent underline"
-              onClick={() => setQuery("")}
-            >
-              {t("store.clear")}
-            </button>
-          )}
-        </GridInner>
-      </PageSection>
-      <PageSection gridLines="edges">
-        <GridInner className={panel}>
-          <h2 className={title}>{t("store.make")}</h2>
-          <p className={muted}>
-            {t("store.templates")} · <a href="/apps/mail">Mail</a>,{" "}
-            <a href="/apps/calendar">Calendar</a>,{" "}
-            <a href="/apps/content">Content</a>,{" "}
-            <a href="/apps/design">Design</a>.
-          </p>
-          <a
-            href={sitePathForLocale("/framework", locale)}
+        <GridInner className={storePanel}>
+          <h2 className={storeTitle}>{t("store.make")}</h2>
+          <p className={storeMuted}>{t("store.templates")}</p>
+          <Link
+            data-an-prefetch="viewport"
+            to={storePath("/framework")}
             className="self-start underline"
           >
             {t("store.begin")}
-          </a>
+          </Link>
         </GridInner>
       </PageSection>
+      <StoreDisclaimer />
     </div>
   );
 }
 
+function customizationIntro(id: string, t: ReturnType<typeof useT>) {
+  switch (id) {
+    case "excalidraw":
+      return t("store.excalidrawIntro", {
+        defaultValue:
+          "Sketch a flowchart on a shared whiteboard. Add Tidy diagram to line up connected shapes, or paste cells from a spreadsheet as an editable table.",
+      });
+    case "openpencil":
+      return t("store.openpencilIntro", {
+        defaultValue:
+          "Open a .fig file and edit its layers locally. Customize OpenPencil in Agent-Native with mods that remap fonts or show the spacing between layers.",
+      });
+    case "figcraft":
+      return t("store.figcraftIntro", {
+        defaultValue:
+          "Build a clickable prototype from your screens. Customize FigCraft in Agent-Native with mods that flag small tap targets or test how longer labels fit.",
+      });
+    case "photocraft":
+      return t("store.photocraftIntro", {
+        defaultValue:
+          "Edit photos with layers and masks. Customize PhotoCraft in Agent-Native with a draggable divider that compares your edits with an earlier version.",
+      });
+  }
+}
+
 export function AppDetail({ app }: { app: App }) {
+  const storePath = useStorePath();
   const t = useT();
+  const shots = appScreenshots(app);
+  const screenshots = shots.map((shot, index) => (
+    <div
+      key={shot.src}
+      className={`flex h-full items-center justify-center rounded-2xl bg-linear-to-br p-4 sm:p-8 ${tint(storeApps.findIndex((entry) => entry.id === app.id) + index)}`}
+    >
+      <StoreScreenshot
+        hero={index === 0}
+        src={shot.src}
+        width={shot.width}
+        height={shot.height}
+        style={{ aspectRatio: `${shot.width} / ${shot.height}` }}
+        alt={
+          shots.length > 1
+            ? `${app.name} ${index + 1}/${shots.length}`
+            : app.name
+        }
+        className="block h-auto max-h-[560px] w-auto max-w-full rounded-lg object-contain shadow-xl"
+      />
+    </div>
+  ));
+  const listing = useListingCopy(app.id);
+  const { tagline, comparison, summary } = listingText(app.id, t);
+  const canOpenInDesktop = storeApps.some((entry) => entry.id === app.id);
+  const template = app.url.startsWith("/") ? storePath(app.url) : undefined;
+  const legacyUrl = !canOpenInDesktop && !template && app.url;
+  const appMods = modsForApp(app.id);
+  const { locale } = useLocale();
+  const { review, comparisonGuide, readingPath, relatedGuides } = listingGuides(
+    app.id,
+    locale,
+  );
+  // A guide can also cover tools suited to only one part of the workflow.
+  const peers = comparisonGuide?.apps.filter(
+    (peer) =>
+      peer.id !== app.id &&
+      listingCopy(peer.id)?.alternative === comparisonGuide.name,
+  );
+  const customIntro = customizationIntro(app.id, t);
+  const editorial = locale === "en-US" ? appDescriptions[app.id] : undefined;
+  const highlights =
+    (editorial && appHighlights[app.id]) ?? listing?.features.slice(0, 3);
+  const alternative = (editorial || customIntro) && listing?.alternative;
+  const intro = alternative || comparison ? summary : undefined;
+  const description =
+    editorial ?? (listing ? [customIntro ?? listing.overview] : []);
 
   return (
     <div className="builder-brand-tokens font-[family-name:var(--b-font-sans)] text-[var(--b-text-primary)]">
-      <PageSection gridLines="edges">
-        <GridInner className={panel}>
-          <a
-            className="inline-flex items-center gap-2 self-start text-sm"
-            href={base}
-          >
-            <IconArrowLeft size={16} />
-            {t("store.all")}
-          </a>
-          <div className="flex items-center gap-4">
-            <Icon app={app} />
-            <h1 className="m-0 text-[length:var(--b-hero-title-size)] font-medium leading-tight tracking-[-0.035em]">
-              {app.name}
-            </h1>
+      <PageSection gridLines="edges" className="overflow-clip!">
+        <GridInner className={storePanel}>
+          <div id="overview" className="flex scroll-mt-36 flex-col gap-6">
+            <Link
+              data-an-prefetch="viewport"
+              className="inline-flex w-fit items-center gap-2 text-sm"
+              to={storePath("/apps")}
+            >
+              <IconArrowLeft size={16} />
+              {t("store.all")}
+            </Link>
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
+              <div className="@container flex min-w-0 flex-[1_1_26rem] items-center gap-4">
+                <AppIcon app={app} size={64} />
+                <div className="min-w-0">
+                  <h1 className="m-0 break-normal hyphens-none text-[length:min(3rem,calc((100cqw-80px)/7.5))] font-medium leading-tight tracking-[-0.035em]">
+                    {app.name}
+                  </h1>
+                  <p className="m-0 mt-1 text-lg leading-snug text-[var(--b-text-secondary)]">
+                    {alternative
+                      ? t("store.freeAlternative", {
+                          defaultValue:
+                            "Free, open-source alternative to {{product}}",
+                          product: alternative,
+                        })
+                      : tagline}
+                  </p>
+                </div>
+              </div>
+              {canOpenInDesktop && (
+                <div className="max-w-full sm:ms-auto">
+                  <StoreActions type="app" id={app.id} align="end" />
+                </div>
+              )}
+            </div>
+            {intro && (
+              <p className="m-0 max-w-[72ch] text-lg leading-relaxed">
+                {intro}
+              </p>
+            )}
+            {(legacyUrl || template) && (
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-3 text-sm font-medium">
+                {legacyUrl && (
+                  <a className="hover:underline" href={legacyUrl}>
+                    {t("store.open", { app: app.name })}
+                  </a>
+                )}
+                {template && (
+                  <Link className="hover:underline" to={template}>
+                    {t("store.view")}
+                  </Link>
+                )}
+              </div>
+            )}
           </div>
-          <p className="m-0 text-xl">{t(`store.summaries.${app.id}`)}</p>
-          <p className={muted}>
-            {app.category} ·{" "}
-            {app.version
-              ? t("store.desktop") + " · " + app.version
-              : app.url
-                ? t("store.web")
-                : app.id === "t3"
-                  ? t("store.desktop")
-                  : t("store.project")}
-          </p>
-          <div className="flex flex-wrap items-center gap-6">
-            {app.url ? (
-              <Button href={app.url} variant="cta">
-                {t("store.open", { app: app.name })}
-              </Button>
-            ) : app.version || app.id === "t3" ? (
-              <Button href="/download" variant="cta" icon={null}>
-                {t("store.get")}
-              </Button>
-            ) : null}
-            <a className="inline-flex gap-2 items-center" href={app.source}>
-              {t("store.source")} <IconArrowUpRight size={16} />
-            </a>
-          </div>
-          {captures.includes(app.id) && (
-            <img
-              loading="lazy"
-              decoding="async"
-              src={asset + "/apps/" + app.id + ".webp"}
-              width={1280}
-              height={800}
-              alt={app.name}
-              className="w-full h-auto rounded-xl border border-solid border-[var(--b-border-subtle)]"
+          {appMods.length > 0 && (
+            <StoreSectionNav
+              label={t("store.storeName")}
+              sections={[
+                { id: "overview", label: t("store.overview") },
+                { id: "mods", label: t("guides.mods") },
+              ]}
             />
           )}
-          <h2 className={title}>{t("store.explore")}</h2>
-          <div className="grid gap-6 md:grid-cols-3">
-            {apps
-              .filter((a) => a.id !== app.id)
-              .sort(
-                (a, b) =>
-                  Number(b.category === app.category) -
-                  Number(a.category === app.category),
-              )
-              .slice(0, 3)
-              .map((a) => (
-                <AppCard key={a.id} app={a} />
-              ))}
-          </div>
+          {shots.length === 1 ? (
+            <div className="max-w-[960px]">{screenshots}</div>
+          ) : shots.length > 1 ? (
+            <Rail key={app.id}>{screenshots}</Rail>
+          ) : null}
+          {description.length > 0 && (
+            <Shelf title={t("store.modDetail.about", { app: app.name })}>
+              <div className="flex max-w-[72ch] flex-col gap-4 text-base leading-relaxed">
+                {description.map((paragraph) => (
+                  <p key={paragraph} className="m-0">
+                    {paragraph}
+                  </p>
+                ))}
+                {!!highlights?.length && (
+                  <ul className="m-0 list-disc space-y-1.5 ps-5 marker:text-[var(--b-text-secondary)]">
+                    {highlights.map((feature) => (
+                      <li key={feature}>{feature}</li>
+                    ))}
+                  </ul>
+                )}
+                {readingPath && (
+                  <Link
+                    to={storePath(readingPath)}
+                    className={buttonClassName({
+                      variant: "secondary",
+                      className:
+                        "self-start max-w-full whitespace-normal! text-start",
+                    })}
+                  >
+                    {review ? reviewCopy.link : t("store.fullComparison")}
+                    <IconChevronRight
+                      size={16}
+                      className="shrink-0 rtl:rotate-180"
+                      aria-hidden
+                    />
+                  </Link>
+                )}
+              </div>
+            </Shelf>
+          )}
+          <StoreMods appId={app.id} />
+          {relatedGuides.length > 0 && (
+            <Shelf title={t("alternatives.hub")}>
+              <GuideLinks list={relatedGuides} />
+            </Shelf>
+          )}
+          {comparisonGuide && peers?.length ? (
+            <Shelf
+              title={t("store.otherAlternatives", {
+                product: comparisonGuide.name,
+                defaultValue: "Other alternatives to {{product}}",
+              })}
+            >
+              <AppRows list={peers} />
+            </Shelf>
+          ) : !comparisonGuide ? (
+            <Shelf title={t("store.explore")}>
+              <AppRows list={relatedApps(app)} />
+            </Shelf>
+          ) : null}
+          {app.source && (
+            <a
+              className="inline-flex items-center gap-1 text-sm font-normal text-[var(--b-text-secondary)] hover:text-[var(--b-text-primary)] hover:underline"
+              href={app.source}
+            >
+              {t("store.source")}
+              <IconArrowUpRight size={14} aria-hidden="true" />
+            </a>
+          )}
         </GridInner>
       </PageSection>
+      <StoreDisclaimer />
     </div>
   );
 }

@@ -1,13 +1,5 @@
 import { H3 } from "h3";
-import {
-  afterAll,
-  afterEach,
-  beforeEach,
-  describe,
-  expect,
-  it,
-  vi,
-} from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({
   dryRun: vi.fn(),
@@ -64,11 +56,6 @@ beforeEach(() => {
 
 afterEach(() => {
   vi.unstubAllEnvs();
-});
-
-afterAll(async () => {
-  const { closeDbExec } = await import("@agent-native/core/db");
-  await closeDbExec();
 });
 
 describe("configure-first-party-events-model", () => {

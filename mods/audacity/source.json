@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "audacity",
+  "name": "Audacity",
+  "license": {
+    "spdx": "GPL-3.0-only",
+    "url": "https://github.com/audacity/audacity/blob/7472497768314bcd4c641ef6dc91e366d92b2fcc/LICENSE.txt"
+  },
+  "upstream": {
+    "repository": "https://github.com/audacity/audacity",
+    "tag": "Audacity-4.0.2",
+    "commit": "7472497768314bcd4c641ef6dc91e366d92b2fcc",
+    "macosDmg": {
+      "url": "https://github.com/audacity/audacity/releases/download/Audacity-4.0.2/audacity-macOS-4.0.2-arm64.dmg",
+      "sha256": "fd462da6204cbf9758b44c7ce1c29d5fe5cab4f31ba308d33c125f1b170401c3",
+      "bytes": 50030766,
+      "bundleName": "Audacity 4.app",
+      "bundleId": "org.audacityteam.audacity4",
+      "shortVersion": "4.0.2",
+      "executableName": "audacity",
+      "teamId": "6EPAF2X3PR",
+      "checksumSource": "https://api.github.com/repos/audacity/audacity/releases/tags/Audacity-4.0.2",
+      "teamSource": "https://github.com/Installomator/Installomator/blob/ccfadd2c5e4161318d99276252d6dc14917dfb03/fragments/labels/audacity4.sh"
+    }
+  }
+}

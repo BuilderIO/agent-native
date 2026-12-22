@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "pdfcraft-split-spreads",
+  "app": "pdfcraft",
+  "title": "Split spreads",
+  "description": "Turn a scan with two book pages per image into individually readable pages in order.",
+  "summary": "Turn a scan with two book pages per image into individually readable pages in order.",
+  "base": "1955e5635f37405e001a086eb00f06762d3296a7",
+  "version": 1,
+  "defaultOn": false,
+  "icon": "assets/icon.svg",
+  "promoTile": "assets/preview-1.webp",
+  "screenshots": ["assets/preview-1.webp", "assets/preview-2.webp"],
+  "author": "Agent Native",
+  "kind": "source",
+  "metadata": {
+    "intent": "Add a More menu beside Crop pages in Organize pages with Split spreads and zero idle chrome on the main PDF view. Show a live sample spread preview where the user drags a shared gutter line, picks Left-to-right or Right-to-left reading order, optionally keeps portrait cover pages single, and creates a new single-page PDF while leaving the source file untouched."
+  }
+}

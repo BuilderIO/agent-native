@@ -1,0 +1,44 @@
+import fs from 'node:fs'
+import {execFileSync as exec} from 'node:child_process'
+import {createHash} from 'node:crypto'
+import assert from 'node:assert/strict'
+const sha=b=>createHash('sha256').update(b).digest('hex')
+const inspect=b=>exec('magick',['identify','-format','%w %h %z %k','-'],{input:b}).toString().split(' ').map(Number)
+const rows=[]
+for(let id of ['cad','texture','solid','material','cli'])for(let n=1;n<=(id==='solid'?4:3);n++){
+let dir='run'+n+'/'+id+'/',read=f=>fs.readFileSync(dir+f),r={dir},files=fs.readdirSync(dir)
+if(id==='cli'){
+let j=JSON.parse(read('raw.json'));assert.deepEqual(j.map(a=>a.status),[0,0,0,0,0,1]);r.exportMs=j[3].ms;r.newMs=j[1].ms;r.renderMs=j[4].ms
+exec('xmllint',['--noout',dir+'Dial.sbs']);let b=read('maps/Dial_height.png');r.map=inspect(b);r.sha=sha(b);assert.deepEqual(r.map.slice(0,3),[1024,1024,16]);assert(r.map[3]>1);assert.deepEqual(inspect(read('dial.png')).slice(0,2),[512,512])
+}else{
+let e=read('events.jsonl').toString().trim().split('\n').map(x=>JSON.parse(x)),out=e.filter(x=>x.event==='download')
+r.downloads=out.map(x=>x.f)
+const videoSeconds=+exec('ffprobe',['-v','error','-show_entries','format=duration','-of','csv=p=0',dir+'task.webm']).toString();assert(videoSeconds>3)
+if(id==='cad'){
+let b=read('0-Drawing1.dxf');r.sha=sha(b);let entities=b.toString().split('ENTITIES')[1].split('ENDSEC')[0].trim().split(/\s+/);assert.equal(entities.filter(x=>x==='CIRCLE').length,1);assert.equal(entities.filter(x=>x==='LWPOLYLINE').length,1);assert(entities.join(' ').includes('90 4 70 1'));r.radius=+entities[entities.indexOf('40')+1];assert(r.radius>0)
+}
+if(id==='solid'){
+let j=JSON.parse(exec('unzip',['-p',dir+'0-Sample Plate.sc','document.json']));r.features=j.features.map(f=>f.name);assert.equal(r.features.length,9)
+if(n>1){let b=read('1-Sample Plate.stl');r.sha=sha(b);r.triangles=b.readUInt32LE(80);assert.equal(b.length,84+50*r.triangles);let min=[Infinity,Infinity,Infinity],max=min.map(x=>-x)
+for(let i=0;i<r.triangles;i++)for(let a=0;a<9;a++){let x=b.readFloatLE(96+i*50+4*a);assert(Number.isFinite(x));let k=a%3;min[k]=Math.min(min[k],x);max[k]=Math.max(max[k],x)}
+r.extents=max.map((x,i)=>x-min[i]);assert(r.extents.every(x=>x>0))}
+}
+if(id==='texture'){
+let zip=dir+'0-tile_textures.zip';r.sha=sha(fs.readFileSync(zip));exec('unzip',['-t',zip]);r.maps={}
+for(let channel of ['baseColor','metallic','roughness','height','normal']){
+let b=exec('unzip',['-p',zip,'mesh_Default_'+channel+'.png']);let v=inspect(b);assert.deepEqual(v.slice(0,2),[1024,1024]);r.maps[channel]=v}
+assert(r.maps.baseColor[3]>1)
+}
+}
+rows.push(r)
+}
+fs.writeFileSync('verified.json',JSON.stringify(rows,null,2))
+console.table(rows.map(({dir,exportMs,sha,extents})=>({dir,exportMs,sha:sha?.slice(0,10),extents:extents?.join('x')})))
+for(let id of ['cad','texture','solid','cli']){
+let hashes=rows.filter(r=>r.dir.endsWith('/'+id+'/')&&r.sha).map(r=>r.sha)
+assert.equal(hashes.length,3);assert.equal(new Set(hashes).size,1)
+}
+assert(!fs.readFileSync('runLimit/cad/0-Drawing1.dxf','utf8').includes('CIRCLE'))
+assert(fs.readFileSync('runLimit/cad/1-Drawing1.dxf').equals(fs.readFileSync('run1/cad/0-Drawing1.dxf')))
+for(let f of fs.globSync('run*/*/task.webm'))exec('ffmpeg',['-v','error','-xerror','-threads','1','-i',f,'-f','null','-'])
+console.log('Decoded recordings and checked repeat hashes, undo and redo')

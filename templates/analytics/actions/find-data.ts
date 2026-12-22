@@ -192,7 +192,7 @@ function dbtModelGuidance(search: DbtModelSearch): string {
 
 export default defineAction({
   description:
-    "Find definitions, dashboard SQL previews, source-index references, live dbt Semantic Layer metrics and dbt models (`dbtModels`). Returns `sources` (role and match count per source), ranked metadata, freshness and coverage, not live values. For full panel SQL, call `get-sql-dashboard` with `id` set to the result's dashboardId and `panelIds` containing its panelId. dbt-sourced metrics are owner-defined: query them with `query-dbt-semantic-metric` before warehouse SQL. For rosters, use row-grain sources over aggregates. Stale generated entries are hints; use `search-bigquery-schema` for columns or partitions, then query live before reporting.",
+    "Find definitions, dashboard SQL previews, source-index references, live dbt Semantic Layer metrics and models (`dbtModels`). Returns `sources` (role and match count per source), ranked metadata, freshness and coverage, not live values. For full panel SQL, call `get-sql-dashboard` with the result's dashboardId as `id` and its panelId in `panelIds`. dbt-sourced metrics are owner-defined: query them with `query-dbt-semantic-metric` before warehouse SQL. For rosters, use row-grain sources over aggregates. Stale generated entries are hints; use `search-bigquery-schema` for columns or partitions, then query live before reporting.",
   schema: z.object({
     question: z
       .string()

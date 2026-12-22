@@ -1,16 +1,34 @@
 import { getDbExec } from "@agent-native/core/db";
-import { compareMirroredReviewComments } from "@agent-native/core/review";
-import { eq } from "drizzle-orm";
+import { mirrorReviewComments } from "@agent-native/core/review";
+import { asc, eq } from "drizzle-orm";
 
 import { getDb, schema } from "../db/index.js";
 import {
-  copyDocumentComments,
+  documentCommentCopies,
   documentCommentCopy,
-  DOCUMENT_COMMENTS_REVIEW_RESOURCE,
+  documentReviewResource,
+  type DocumentCommentRow,
 } from "./document-comment-mirror.js";
-import { firstRow } from "./first-row.js";
+import { findDocumentComment } from "./document-comment-store.js";
+import {
+  liveDocumentComments,
+  reviewCommentReactions,
+  reviewComments,
+} from "./document-comments.js";
 
 type NewComment = typeof schema.documentComments.$inferInsert;
+
+export async function copyDocumentComments(documentId: string) {
+  const db = getDb();
+  const resource = await documentReviewResource(db, documentId);
+  if (!resource) return;
+  const rows = await db
+    .select()
+    .from(schema.documentComments)
+    .where(eq(schema.documentComments.documentId, documentId));
+  if (!rows.length) return;
+  await mirrorReviewComments(resource, await documentCommentCopies(db, rows));
+}
 
 export async function seedDocumentComments(...comments: NewComment[]) {
   await getDb().insert(schema.documentComments).values(comments);
@@ -20,45 +38,24 @@ export async function seedDocumentComments(...comments: NewComment[]) {
 
 export async function changeDocumentComment(
   id: string,
-  values: Partial<NewComment>,
+  values: Partial<DocumentCommentRow>,
 ) {
-  const changed = await getDb()
+  const db = getDb();
+  await db
     .update(schema.documentComments)
     .set(values)
-    .where(eq(schema.documentComments.id, id))
-    .returning({ documentId: schema.documentComments.documentId });
-  for (const { documentId } of changed) await copyDocumentComments(documentId);
-}
-
-export async function commentCopyDifferences(documentId: string) {
-  const db = getDb();
-  const document = firstRow(
-    await db
-      .select({
-        ownerEmail: schema.documents.ownerEmail,
-        orgId: schema.documents.orgId,
-        visibility: schema.documents.visibility,
-      })
-      .from(schema.documents)
-      .where(eq(schema.documents.id, documentId)),
-  );
-  const rows = await db
-    .select()
-    .from(schema.documentComments)
-    .where(eq(schema.documentComments.documentId, documentId));
+    .where(eq(schema.documentComments.id, id));
+  const comment = await storedComment(id);
+  if (!comment) return;
+  const resource = await documentReviewResource(db, comment.documentId);
+  if (!resource) return;
   const reactions = await db
     .select()
-    .from(schema.documentCommentReactions)
-    .where(eq(schema.documentCommentReactions.documentId, documentId));
-  const { differences } = await compareMirroredReviewComments(
-    {
-      resourceType: DOCUMENT_COMMENTS_REVIEW_RESOURCE,
-      resourceId: documentId,
-      ...document,
-    },
-    rows.map((row) => documentCommentCopy(row, reactions)),
-  );
-  return differences;
+    .from(reviewCommentReactions)
+    .where(eq(reviewCommentReactions.commentId, id));
+  await mirrorReviewComments(resource, [
+    documentCommentCopy({ ...comment, ...values }, reactions),
+  ]);
 }
 
 export async function kitComment(id: string) {
@@ -67,4 +64,40 @@ export async function kitComment(id: string) {
     args: [id],
   });
   return rows[0] as Record<string, unknown> | undefined;
+}
+
+export function storedComment(id: string) {
+  return findDocumentComment(getDb(), id);
+}
+
+export async function storedComments(
+  where: (comment: DocumentCommentRow) => boolean = () => true,
+) {
+  const live = await getDb()
+    .select({ id: reviewComments.id })
+    .from(reviewComments)
+    .where(liveDocumentComments())
+    .orderBy(asc(reviewComments.createdAt), asc(reviewComments.id));
+  const comments: DocumentCommentRow[] = [];
+  for (const { id } of live) {
+    const comment = await storedComment(id);
+    if (comment && where(comment)) comments.push(comment);
+  }
+  return comments;
+}
+
+export async function storedReactions(commentId: string) {
+  const { rows } = await getDbExec().execute({
+    sql: "SELECT actor_email, reaction FROM agent_review_comment_reactions WHERE comment_id = ? ORDER BY actor_email, reaction",
+    args: [commentId],
+  });
+  return rows;
+}
+
+export async function clearComments() {
+  const db = getDb();
+  await db.delete(schema.documentCommentReactions);
+  await db.delete(schema.documentComments);
+  await db.delete(reviewCommentReactions);
+  await db.delete(reviewComments);
 }

@@ -1,0 +1,73 @@
+import fs from 'node:fs'
+import http from 'node:http'
+import {chromium} from 'playwright-core'
+const [app,id='1']=process.argv.slice(2), prefix=app+'-'+id
+const server=http.createServer((req,res)=>{
+ const f=new URL(req.url,'http://localhost').pathname.slice(1)
+ if(!/^[a-zA-Z0-9_.\/-]+$/.test(f)||f.includes('..'))return res.writeHead(404).end()
+ res.setHeader('Content-Type',({html:'text/html',js:'text/javascript',wasm:'application/wasm',mp4:'video/mp4',wav:'audio/wav',png:'image/png'})[f.split('.').pop()]||'application/octet-stream')
+ fs.createReadStream((/^(Palette|Tide)/.test(f)?'':'../runtime/'+app+'/')+f).on('error',()=>res.writeHead(404).end()).pipe(res)
+})
+await new Promise(r=>server.listen(0,'127.0.0.1',r));server.unref()
+const browser=await chromium.launch({executablePath:process.env.CHROME,args:['--enable-unsafe-swiftshader']})
+const p=await browser.newPage({viewport:{width:1600,height:960},acceptDownloads:true})
+const raw={app,id,browser:browser.version(),date:new Date()}
+const snap=async(label)=>{await p.waitForTimeout(1100);await p.screenshot({path:prefix+label+'.png'})}
+try{
+await p.goto('http://127.0.0.1:'+server.address().port+'/index.html?webgl&nowebcodecs&nosw')
+await p.waitForFunction(()=>window.filmcraftLoad?.readyMs||window.effectcraftLoad?.readyMs||window.wasmBindings,null,{timeout:60000})
+if(app.startsWith('effect')){
+ const cmd=(c,args={})=>p.evaluate(([c,a])=>effectcraft.execute(c,a),[c,args])
+ raw.file=await p.evaluate(()=>effectcraft.addFile('/Palette.mp4'))
+ raw.import=await cmd('file.import',{paths:[raw.file]})
+ raw.comp=await cmd('comp.new',{name:'Spring / Color study',width:640,height:360,frameRate:24,duration:4})
+ raw.layer=await cmd('layer.addItem',{item:'Palette.mp4'})
+ raw.edit=await cmd('layer.newText',{text:'SPRING / 01',position:[320,318],size:24,fill:'#ffffff'})
+ raw.export=await cmd('comp.saveFrameAs',{path:'/Spring.png',time:1})
+ const b=await p.evaluate(async()=>Array.from(await effectcraft.readFile('/Spring.png')))
+ fs.writeFileSync(prefix+'-frame.png',Buffer.from(b))
+ if(id==='1')await snap('comp')
+}else if(app.startsWith('sound')){
+ await p.waitForTimeout(1500)
+ await p.mouse.click(94,12);await p.waitForTimeout(350);await p.mouse.click(104,39);await p.waitForTimeout(350);await p.mouse.click(720,462);await p.waitForTimeout(650);const dt=await p.evaluateHandle(async()=>{const d=new DataTransfer();d.items.add(new File([await (await fetch('/Tide.wav')).blob()],'Tide.wav',{type:'audio/wav'}));return d})
+ const canvas=p.locator('canvas').first()
+ for(const event of ['dragenter','dragover','drop'])await canvas.dispatchEvent(event,{dataTransfer:dt,clientX:410,clientY:885})
+ await snap('drop')
+ await p.mouse.move(447,256);await p.mouse.down();await p.mouse.move(541,256,{steps:18});await p.mouse.up()
+ await snap('move')
+ await p.mouse.click(94,12);await p.waitForTimeout(300);await p.mouse.click(134,328);await snap('bounce')
+ const download=p.waitForEvent('download',{timeout:20000})
+ await p.mouse.click(722,486)
+ await (await download).saveAs(prefix+'.wav')
+
+}else{
+ raw.import=await p.evaluate(()=>filmcraft.importUrl('/Palette.mp4'))
+ raw.project=await p.evaluate(()=>filmcraft.openProject('/Palette-edited.fcproj'))
+ if(raw.import.errors.length||raw.project.missingMedia!==0)throw Error('media')
+ const cmd=(c,args={})=>p.evaluate(([c,a])=>filmcraft.execute(c,a),[c,args])
+ raw.edit=await cmd('captions.setText',{caption:11,text:'Choose mint.'})
+ await cmd('playhead.set',{frame:28})
+ if(id==='1')await snap('edit')
+ for(const [format,ext] of [['h264','mp4'],['mjpeg','mov']]){
+ const path='/exports/Palette.'+ext
+ try{
+  const {job}=await cmd('file.exportMedia',{format,path,burnCaptions:true,audio:false})
+  for(let i=0;i<3000;i++){
+   const j=(await cmd('jobs.list')).find(x=>x.id===job)
+   if(j?.finished){
+    const {done,finished,id,label,offlineMedia,progress,result,status,total}=j
+    raw[ext]={done,finished,id,label,offlineMedia,progress,
+     result:result && {bytes:result.bytes,encoder:result.encoder,frames:result.frames,path:result.path},
+     status:status?.startsWith('Done in ')?'Done':status,total}
+    break
+   }
+   await p.waitForTimeout(30)
+  }
+  if(!raw[ext])throw Error('timeout')
+  if(raw[ext].result?.frames!==96)throw Error('frame count')
+  const b=await p.evaluate(async path=>{const b=await filmcraft.readFile(path);let s='';for(let i=0;i<b.length;i+=8192)s+=String.fromCharCode(...b.subarray(i,i+8192));return btoa(s)},path)
+  fs.writeFileSync(prefix+'.'+ext,Buffer.from(b,'base64'))
+ }catch(e){raw[ext+'Error']=e.message.split('\n')[0]}
+ }
+}
+}finally{fs.writeFileSync(prefix+'.json',JSON.stringify(raw,null,2));await browser.close()}

@@ -1,28 +1,46 @@
-import { useLocale, useT } from "@agent-native/core/client/i18n";
+import { useT } from "@agent-native/core/client/i18n";
+import { IconDownload, IconTerminal2 } from "@tabler/icons-react";
+import { Link } from "react-router";
 
-import { sitePathForLocale } from "../docs-locale";
-import { Button } from "../website-redesign/ds/button";
-export function StoreCtas() {
+import { GridInner, PageSection } from "../website-redesign/page-grid";
+import { useDesktopDownloadPath } from "./store-site-flag";
+
+export function MacDownload({
+  compact,
+  linux,
+  to,
+  onClick,
+}: {
+  compact?: boolean;
+  linux?: boolean;
+  to?: string;
+  onClick?: () => void;
+}) {
   const t = useT();
-  const { locale } = useLocale();
+  const downloadPath = useDesktopDownloadPath();
+  const Icon = linux ? IconTerminal2 : IconDownload;
   return (
-    <div className="flex flex-wrap items-center justify-center gap-[var(--spacing-6)]">
-      <Button
-        variant="cta"
-        icon={null}
-        href={sitePathForLocale("/download", locale)}
-        className="uppercase"
-      >
-        {t("store.download")}
-      </Button>
-      <Button
-        variant="secondary"
-        icon={null}
-        href={sitePathForLocale("/apps", locale)}
-        className="uppercase"
-      >
-        {t("store.browse")}
-      </Button>
-    </div>
+    <Link
+      data-an-prefetch="render"
+      className={`inline-flex items-center justify-center gap-2 rounded-full bg-[var(--fg)] font-semibold !text-[var(--bg)] !no-underline transition-opacity hover:opacity-85 ${compact ? "min-h-10 px-4 text-sm" : "min-h-11 px-5 text-[15px]"}`}
+      to={to ?? downloadPath}
+      onClick={onClick}
+    >
+      <Icon size={compact ? 16 : 19} aria-hidden="true" />
+      {linux ? t("downloadPage.platforms.linux.primary") : t("header.download")}
+    </Link>
+  );
+}
+
+export function StoreDisclaimer() {
+  const t = useT();
+  return (
+    <PageSection gridLines="edges" data-store-disclaimer="">
+      <GridInner className="flex justify-end px-[var(--b-hero-px)] pb-[var(--spacing-6)]">
+        <p className="m-0 max-w-[40ch] text-end text-xs leading-snug text-[var(--b-text-secondary)] opacity-80">
+          {t("store.trademarkNotice")}
+        </p>
+      </GridInner>
+    </PageSection>
   );
 }

@@ -764,6 +764,8 @@ const messages: ToolkitAgentChatTranslation = {
     "이전 시도에서 이미 변경 사항이 저장되었을 수 있고 결과를 확인할 수 없어 쓰기 작업을 반복하기 전에 중단했습니다. 다시 시도하기 전에 저장된 내용을 확인하세요.",
   "errorMessages.runUnverified":
     "이 채팅에서 에이전트를 더 이상 추적할 수 없습니다. 에이전트가 아직 실행 중일 수 있습니다. 새로고침하여 진행 상황을 확인하세요.",
+  "errorMessages.credentialStoreLookupFailed":
+    "저장된 연결을 읽을 수 없습니다. 문제가 계속되면 연결을 다시 설정하세요.",
   "errorMessages.runSignedOut":
     "로그아웃되어 이 채팅에서 에이전트를 추적할 수 없습니다. 다시 로그인한 후 새로고침하세요.",
   "errorMessages.malformedRequestAttachment":
@@ -787,6 +789,10 @@ const messages: ToolkitAgentChatTranslation = {
   "errorMessages.providerTransientRejection":
     "AI 제공업체가 이 요청을 일시적으로 거부했습니다. 보통 1분 이내에 해결되니 다시 시도하세요.",
   "errorMessages.startNewChat": "새 채팅 시작",
+  "errorMessages.outOfCreditsUntil":
+    "{{time}}까지 크레딧이 없습니다. 에이전트에게 메시지를 보내려면 크레딧이 필요합니다.",
+  "errorMessages.workspaceOutOfCreditsUntil":
+    "워크스페이스의 크레딧이 {{time}}까지 없습니다. 에이전트가 답하려면 크레딧이 필요합니다.",
   "errorMessages.addCreditsInBuilder": "Builder에서 크레딧 추가",
   "feedback.inaccurate": "부정확함",
   "feedback.keyboardHint": "보내려면 {{shortcut}} Enter",
@@ -3945,6 +3951,7 @@ const messages: ToolkitAgentChatTranslation = {
   "sqlDashboard.chartPointLimitNewest":
     "{{total}}개 중 최신 {{shown}}개 포인트 표시 중",
   "sqlDashboard.waterfallTotal": "합계",
+  "sqlDashboard.subtotalLabel": "합계",
   "sqlDashboard.waterfallSubtotal": "소계",
   "sqlDashboard.waterfallIncrease": "증가",
   "sqlDashboard.waterfallDecrease": "감소",
@@ -3961,6 +3968,11 @@ const messages: ToolkitAgentChatTranslation = {
   "sqlDashboard.rowsNotDrawnMissingEndpoint":
     "그려지지 않은 행(소스 및 대상 열 없음): {{formattedCount}}",
   "sqlDashboard.collapseDescription": "설명 접기",
+  "sqlDashboard.columnConditionalFormat": "값에 따라 색상 지정",
+  "sqlDashboard.columnConditionalFormatOff": "끄기",
+  "sqlDashboard.columnConditionalFormatHigherBetter": "높을수록 좋음",
+  "sqlDashboard.columnConditionalFormatLowerBetter": "낮을수록 좋음",
+  "sqlDashboard.columnConditionalFormatRules": "사용자 지정 규칙",
   "sqlDashboard.columnFormat": "형식",
   "sqlDashboard.columnFormatCurrency": "통화",
   "sqlDashboard.columnFormatDate": "날짜",
@@ -3975,6 +3987,7 @@ const messages: ToolkitAgentChatTranslation = {
   "sqlDashboard.columnShow": '"{{name}}" 표시',
   "sqlDashboard.columnShowHidden": "숨긴 열 표시",
   "sqlDashboard.drilldownChartPoints": "차트 데이터 포인트",
+  "sqlDashboard.metricShowRows": "이 숫자의 데이터 보기",
   "sqlDashboard.drilldownNextPage": "차트 데이터 포인트 다음 페이지",
   "sqlDashboard.drilldownPageRange":
     "총 {{total}}개 중 {{start}}–{{end}}개 표시",

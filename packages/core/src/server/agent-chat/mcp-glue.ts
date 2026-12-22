@@ -21,7 +21,7 @@ import {
 import { getH3App } from "../framework-request-handler.js";
 
 const MCP_MANAGER_CACHE_LIMIT = 32;
-const MCP_MANAGER_IDLE_TTL_MS = 15 * 60_000;
+const MCP_MANAGER_IDLE_TTL_MS = 60 * 60_000;
 const MCP_CONFIG_TTL_MS = 60_000;
 
 interface McpManagerEntry {
@@ -87,7 +87,9 @@ async function hydrateEntry(
 ): Promise<void> {
   const config = await buildMergedConfig(entry.principal);
   if (managers.get(key) !== entry) return;
-  await entry.manager.reconfigure(config);
+  // A chat turn waits on this refresh, so a server that keeps failing (a
+  // revoked token answers 401 every time) is retried without holding it.
+  await entry.manager.reconfigure(config, { failedServers: "background" });
   entry.configuredAt = Date.now();
 }
 
@@ -146,6 +148,17 @@ export async function getMcpManagerForPrincipal(
     );
   }
   return entry.manager;
+}
+
+/** Start hydrating a manager so a later `getMcpManagerForPrincipal` finds it ready. */
+export function prewarmMcpManagerForPrincipal(
+  rawPrincipal: McpPrincipal,
+): void {
+  const principal = normalizeMcpPrincipal(rawPrincipal);
+  if (!principal) return;
+  // The caller that needs the manager awaits the same hydration and reports
+  // its failure; this promise only starts it early.
+  void getMcpManagerForPrincipal(principal).catch(() => undefined);
 }
 
 export async function refreshMcpManagerForPrincipal(

@@ -46,6 +46,7 @@ import {
   getRealtimeClientConfigScript,
   getSentryClientConfigScript,
 } from "./sentry-config.js";
+import { withoutSharedCacheWhenCookiesStaged } from "./staged-cookie-cache-guard.js";
 
 export {
   DEFAULT_SSR_CACHE_HEADERS,
@@ -579,7 +580,7 @@ export function createH3SSRHandler(getBuild: () => unknown) {
         const response = await runWithRequestContext(ctx, () =>
           handler(getRequest),
         );
-        return await rewriteMountedResponse(
+        const mounted = await rewriteMountedResponse(
           new Response(null, {
             status: response.status,
             statusText: response.statusText,
@@ -591,8 +592,10 @@ export function createH3SSRHandler(getBuild: () => unknown) {
           isRecoveryAlias,
           isLegacyRecovery,
         );
+        withoutSharedCacheWhenCookiesStaged(event, mounted.headers);
+        return mounted;
       }
-      return await rewriteMountedResponse(
+      const mounted = await rewriteMountedResponse(
         await runWithRequestContext(ctx, () => handler(request)),
         basePath,
         p,
@@ -600,6 +603,8 @@ export function createH3SSRHandler(getBuild: () => unknown) {
         isRecoveryAlias,
         isLegacyRecovery,
       );
+      withoutSharedCacheWhenCookiesStaged(event, mounted.headers);
+      return mounted;
     } catch (err) {
       console.error("[ssr-handler] SSR error:", err);
       captureError(err, {

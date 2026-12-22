@@ -4687,12 +4687,13 @@ function OptionValueEditor({
 
   async function setSelected(next: string | string[]) {
     setSelectedIds(Array.isArray(next) ? next : next ? [next] : []);
-    await setValue.mutateAsync({
+    const saved = setValue.mutateAsync({
       documentId,
       propertyId: property.definition.id,
       value: next,
     });
     if (property.definition.type !== "multi_select") onDone();
+    await saved;
   }
 
   async function addOption(name = optionQuery) {

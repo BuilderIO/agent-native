@@ -1,0 +1,128 @@
+diff --git a/packages/excalidraw/change.ts b/packages/excalidraw/change.ts
+--- a/packages/excalidraw/change.ts
++++ b/packages/excalidraw/change.ts
+@@ -15,6 +15,7 @@
+ } from "./element/textElement";
+ import {
+   hasBoundTextElement,
++  isArrowElement,
+   isBindableElement,
+   isBoundToContainer,
+   isImageElement,
+@@ -1129,7 +1130,7 @@
+       );
+
+       // Need ordered nextElements to avoid z-index binding issues
+-      ElementsChange.redrawBoundArrows(nextElements, changedElements);
++      this.redrawBoundArrows(nextElements, changedElements);
+     } catch (e) {
+       console.error(
+         `Couldn't mutate elements after applying elements change`,
+@@ -1487,13 +1488,34 @@
+     }
+   }
+
+-  private static redrawBoundArrows(
++  private redrawBoundArrows(
+     elements: SceneElementsMap,
+     changed: Map<string, OrderedExcalidrawElement>,
+   ) {
+     for (const element of changed.values()) {
+       if (!element.isDeleted && isBindableElement(element)) {
++        // Only a move restores both positions. Rebindings still need fresh endpoints.
++        const shape = this.updated.get(element.id)?.inserted;
++        const simultaneouslyUpdated = element.boundElements?.flatMap(({ id }) => {
++          const arrow = changed.get(id);
++          const patch = this.updated.get(id)?.inserted;
++          // Even a color-only edit can contain a copy of the points array.
++          if (
++            shape &&
++            ("x" in shape || "y" in shape) &&
++            isArrowElement(arrow) &&
++            !arrow.elbowed &&
++            arrow.points.length === 2 &&
++            patch &&
++            "points" in patch &&
++            ("width" in patch || "height" in patch || "x" in patch || "y" in patch)
++          ) {
++            return [arrow];
++          }
++          return [];
++        });
+         updateBoundElements(element, elements, {
++          simultaneouslyUpdated,
+           changedElements: changed,
+         });
+       }
+diff --git a/packages/excalidraw/tests/arrowHistory.test.ts b/packages/excalidraw/tests/arrowHistory.test.ts
+new file mode 100644
+--- /dev/null
++++ b/packages/excalidraw/tests/arrowHistory.test.ts
+@@ -0,0 +1,67 @@
++import { pointFrom, type LocalPoint } from "@excalidraw/math";
++import { expect, it } from "vitest";
++import { getDefaultAppState } from "../appState";
++import { convertToExcalidrawElements } from "../data/transform";
++import { updateBoundElements } from "../element/binding";
++import { mutateElement } from "../element/mutateElement";
++import { History } from "../history";
++import Scene from "../scene/Scene";
++import { Store } from "../store";
++import type { AppState } from "../types";
++
++it.each(["move", "shape only", "shape and color"])(
++  "replays bound arrow geometry for %s",
++  (operation) => {
++    const scene = new Scene();
++    scene.replaceAllElements(
++      convertToExcalidrawElements([
++        { type: "rectangle", id: "a", x: 200, y: 130, width: 200, height: 70 },
++        { type: "rectangle", id: "b", x: 200, y: 260, width: 200, height: 70 },
++        {
++          type: "arrow",
++          x: 300,
++          y: 216,
++          points: [pointFrom<LocalPoint>(0, 0), pointFrom<LocalPoint>(0, 28)],
++          start: { id: "a" },
++          end: { id: "b" },
++        },
++      ]),
++    );
++    const store = new Store();
++    const history = new History();
++    let state = getDefaultAppState() as AppState;
++    const map = () => scene.getElementsMapIncludingDeleted();
++    store.onStoreIncrementEmitter.on(({ elementsChange, appStateChange }) =>
++      history.record(elementsChange, appStateChange),
++    );
++    store.updateSnapshot(map(), state);
++    const [, box, arrow] = scene.getNonDeletedElements();
++    const geometry = () => {
++      const line = map().get(arrow.id);
++      if (line?.type !== "arrow") throw new Error("Missing arrow");
++      expect(line.endBinding?.elementId).toBe(box.id);
++      return line.points.map(([x, y]) => [line.x + x, line.y + y]);
++    };
++    const initial = geometry();
++    mutateElement(box, { x: box.x + 80 });
++    if (operation === "move") updateBoundElements(box, map());
++    if (operation === "shape and color") {
++      mutateElement(arrow, { strokeColor: "#c83500" });
++    }
++    const moved = geometry();
++    store.captureIncrement(map(), state);
++    for (const action of ["undo", "redo"] as const) {
++      const [elements, next] = history[action](map(), state, store.snapshot)!;
++      state = next;
++      scene.replaceAllElements(elements);
++      store.updateSnapshot(map(), state);
++    }
++    expect(geometry()).not.toEqual(initial);
++    if (operation === "move") expect(geometry()).toEqual(moved);
++    else expect(geometry()[1][0]).toBeGreaterThan(initial[1][0] + 20);
++    if (operation === "shape and color") {
++      expect(map().get(arrow.id)?.strokeColor).toBe("#c83500");
++    }
++    scene.destroy();
++  },
++);

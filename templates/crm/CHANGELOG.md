@@ -1,5 +1,17 @@
 # CRM changelog
 
+## 2026-12-21
+
+### Fixed
+
+- CRM agents can list and search documentation in deployed workspaces
+
+## 2026-12-09
+
+### Fixed
+
+- The Google sign-in button now shows a loading spinner while sign-in is starting.
+
 ## 2026-11-24
 
 ### Added
