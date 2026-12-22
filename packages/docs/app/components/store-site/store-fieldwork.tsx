@@ -21,11 +21,6 @@ export type Trial = {
   unranked?: boolean;
   scope?: string;
   metric?: string;
-  local?: {
-    task: string;
-    scope: string;
-    runs: { app: string; ms: number[] }[];
-  };
   summary: string;
   method: string;
   source: string;

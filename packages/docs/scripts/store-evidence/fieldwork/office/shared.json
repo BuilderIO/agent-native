@@ -2,35 +2,35 @@
   "word": [
     {
       "task": "Open a 22,360-word DOCX",
-      "ms": [708.81, 787.56, 694.15, 692.2, 711.8, 696.29, 801.81],
-      "attempts": 13
+      "attempts": 13,
+      "verified": 7
     },
     {
       "task": "Edit the long document’s title",
-      "ms": [903.92, 267.98, 298.31, 886.33, 270.71, 277.73, 238.88],
-      "attempts": 13
+      "attempts": 13,
+      "verified": 7
     },
     {
       "task": "Save the long DOCX",
-      "ms": [69.36, 140.68, 69.63, 104.52, 82.93, 230.54, 102.49],
-      "attempts": 13
+      "attempts": 13,
+      "verified": 7
     }
   ],
   "grid": [
     {
       "task": "Open an XLSX with 5,000 formulas",
-      "ms": [312.72, 430.42, 306.51, 316.3, 320.56, 307.56, 375.57],
-      "attempts": 13
+      "attempts": 13,
+      "verified": 7
     },
     {
       "task": "Change C6 in the large workbook",
-      "ms": [586.73, 635.91, 551.03, 503.5, 551.3, 554.07, 675.86],
-      "attempts": 13
+      "attempts": 13,
+      "verified": 7
     },
     {
       "task": "Save the large XLSX",
-      "ms": [68.31, 64.38, 60.35, 112.51, 69.45, 66.82, 77.63],
-      "attempts": 13
+      "attempts": 13,
+      "verified": 7
     }
   ],
   "univer": [
@@ -68,28 +68,28 @@
   "deck": [
     {
       "task": "Replace a one-slide deck’s title",
-      "ms": [173.68, 160.57, 159.35, 156.22, 250.89, 235.5],
-      "attempts": 6
+      "attempts": 6,
+      "verified": 6
     },
     {
       "task": "Export the revised slide as PPTX",
-      "ms": [252.76, 242.62, 178.62, 174.43, 157.1, 161.92],
-      "attempts": 6
+      "attempts": 6,
+      "verified": 6
     },
     {
       "task": "Open a 90-slide PPTX",
-      "ms": [234.71, 240.53, 239.19, 308.57, 396.24, 401.1],
-      "attempts": 6
+      "attempts": 6,
+      "verified": 6
     },
     {
       "task": "Delete slide 2 of 90",
-      "ms": [253.36, 232.46, 245.94, 242.42, 344.33, 472.27],
-      "attempts": 6
+      "attempts": 6,
+      "verified": 6
     },
     {
       "task": "Export the remaining 89 slides",
-      "ms": [200.05, 240.48, 193.32, 194.43, 258.91, 232.51],
-      "attempts": 6
+      "attempts": 6,
+      "verified": 6
     }
   ],
   "open": [
@@ -107,11 +107,11 @@
   "pitchViewer": [
     {
       "task": "Advance to slide 2 in Team Bulletin",
-      "ms": [10.8, 33.9, 17.5, 9.5, 9.9, 11.2]
+      "verified": 6
     },
     {
       "task": "Return to slide 1 in Team Bulletin",
-      "ms": [31.9, 7.7, 10.8, 32.1, 12.7, 10.3]
+      "verified": 6
     }
   ],
   "openViewer": [

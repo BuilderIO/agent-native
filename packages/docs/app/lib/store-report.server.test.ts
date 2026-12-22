@@ -137,10 +137,11 @@ it("counts each product sample once, while keeping issue-only feedback out of th
     // oracle-change: 797 Outlook reports and six Memos reports add 54 positive, 28 mixed and 721 negative experiences.
     // oracle-change: Conductor, T3 Code and Sibelius add 19 positive, 25 mixed and 7 negative reports.
     // oracle-change: The music samples add six positive, seven mixed and two negative reports.
-    reports: 11145,
-    positive: 3022,
-    mixed: 2173,
-    negative: 5950,
+    // oracle-change: 66 Mac App Store reviews of OmniGraffle add 23 positive, 15 mixed and 28 negative reports.
+    reports: 11211,
+    positive: 3045,
+    mixed: 2188,
+    negative: 5978,
   });
   for (const row of [overall, ...categories])
     expect(row.positive + row.mixed + row.negative).toBe(row.reports);
