@@ -1,21 +1,34 @@
 import { arcAlternatives } from "./alternatives/arc";
+import { chatgptAlternatives } from "./alternatives/chatgpt";
+import { claudeCodeAlternatives } from "./alternatives/claude-code";
+import { conductorAlternatives } from "./alternatives/conductor";
 import { dropboxAlternatives } from "./alternatives/dropbox";
 import { finderAlternatives } from "./alternatives/finder";
 import { googleChromeAlternatives } from "./alternatives/google-chrome";
+import { manusAlternatives } from "./alternatives/manus";
 import { photoshopAlternatives } from "./alternatives/photoshop";
 import { pixelmatorAlternatives } from "./alternatives/pixelmator";
+import { vsCodeAlternatives } from "./alternatives/vs-code";
+import { warpAlternatives } from "./alternatives/warp";
 import { brave } from "./apps/brave";
 import { compositor } from "./apps/compositor";
+import { openclaw } from "./apps/openclaw";
 import { photocraft } from "./apps/photocraft";
 import { rustyfiles } from "./apps/rustyfiles";
 import { syncthing } from "./apps/syncthing";
 import { zen } from "./apps/zen";
 import { arc } from "./originals/arc";
+import { chatgpt } from "./originals/chatgpt";
+import { claudeCode } from "./originals/claude-code";
+import { conductor } from "./originals/conductor";
 import { dropbox } from "./originals/dropbox";
 import { finder } from "./originals/finder";
 import { googleChrome } from "./originals/google-chrome";
+import { manus } from "./originals/manus";
 import { photoshop } from "./originals/photoshop";
 import { pixelmator } from "./originals/pixelmator";
+import { vsCode } from "./originals/vs-code";
+import { warp } from "./originals/warp";
 import type {
   AlternativesGuide,
   AppGuide,
@@ -28,11 +41,17 @@ import type {
 // import.meta.glob does not exist.
 const originals: OriginalGuide[] = [
   arc,
+  chatgpt,
+  claudeCode,
+  conductor,
   dropbox,
   finder,
   googleChrome,
+  manus,
   photoshop,
   pixelmator,
+  vsCode,
+  warp,
 ];
 
 /** App reviews, in listing order. */
@@ -40,6 +59,7 @@ export const reviews: AppGuide[] = [
   photocraft,
   compositor,
   brave,
+  openclaw,
   rustyfiles,
   syncthing,
   zen,
@@ -47,11 +67,17 @@ export const reviews: AppGuide[] = [
 
 const alternatives: AlternativesGuide[] = [
   arcAlternatives,
+  chatgptAlternatives,
+  claudeCodeAlternatives,
+  conductorAlternatives,
   dropboxAlternatives,
   finderAlternatives,
   googleChromeAlternatives,
+  manusAlternatives,
   photoshopAlternatives,
   pixelmatorAlternatives,
+  vsCodeAlternatives,
+  warpAlternatives,
 ];
 
 export function alternativesGuide(slug: string | undefined) {
