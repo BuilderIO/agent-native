@@ -18,6 +18,7 @@ vi.mock("../server/db/index.js", () => ({
   },
 }));
 import action from "./create-design-system.js";
+import update from "./update-design-system.js";
 
 beforeEach(() => {
   vi.clearAllMocks();
@@ -67,16 +68,39 @@ describe("create-design-system", () => {
     });
     expect(mocks.db).not.toHaveBeenCalled();
   });
-  it.each([0, 1001])(
-    "rejects an out-of-range numeric weight of %s before storage",
-    async (headingWeight) => {
+  it.each([
+    ["{", undefined, "data must be a valid JSON string"],
+    [
+      "{}",
+      undefined,
+      "data is missing required design system field(s): colors, typography",
+    ],
+    [
+      systemData(0, "400"),
+      undefined,
+      "typography.headingWeight must be between 1 and 1000",
+    ],
+    [
+      systemData("600", 1001),
+      undefined,
+      "typography.bodyWeight must be between 1 and 1000",
+    ],
+    [systemData(600, 400), "{", "assets must be a valid JSON string"],
+  ] as const)(
+    "returns a caller-readable error for %s and assets %s",
+    async (data, assets, message) => {
       mocks.enabled.mockResolvedValue(true);
+      const error = {
+        message,
+        statusCode: 400,
+        errorCode: "invalid_design_system",
+      };
       await expect(
-        action.run({
-          title: "Invalid",
-          data: systemData(headingWeight, "400"),
-        }),
-      ).rejects.toThrow(/typography\.headingWeight must be between/);
+        action.run({ title: "Invalid", data, assets }),
+      ).rejects.toMatchObject(error);
+      await expect(
+        update.run({ id: "example", data, assets }),
+      ).rejects.toMatchObject(error);
       expect(mocks.db).not.toHaveBeenCalled();
     },
   );
