@@ -4,7 +4,6 @@ import type { reviewReport } from "../../lib/store-review.server";
 import { GridInner, PageSection } from "../website-redesign/page-grid";
 import { reviewOriginal, reviewSections } from "./guides";
 import { GuideStudies, InlineText } from "./guides/studies";
-import { guideScore } from "./store-benchmark-compatibility";
 import { FeedbackMethod, UserFeedback } from "./store-community";
 import { feedbackFor } from "./store-community-data";
 import { ComparisonQuestions } from "./store-comparison-questions";
@@ -16,6 +15,7 @@ import { EditorLabel } from "./store-editor-label";
 import { EditorPerformance } from "./store-editor-performance";
 import { EditorWindows } from "./store-editor-windows";
 import { PsdFidelity } from "./store-file-fidelity";
+import { guideScore } from "./store-file-results";
 import { appGrades, GradeTable, originalGrades } from "./store-grade-table";
 import {
   HowWeGrade,

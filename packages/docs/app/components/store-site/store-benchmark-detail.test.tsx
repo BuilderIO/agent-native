@@ -152,7 +152,9 @@ it("resolves every ranking to a unique score and the evidence in the shared guid
     // oracle-change: Only a guide with timings has a Performance column.
     expect(html?.includes(original + " · Performance")).toBe(html === photo);
     // oracle-change: Photoshop’s letter is on hold while its reports are checked.
-    if (html === code) expect(html).toContain(original + " · User feedback · ");
+    expect(html?.includes(original + " · User feedback · ")).toBe(
+      html === code,
+    );
     const panels = [...(html ?? "").matchAll(/href="#(reports-[^"]+)"/g)];
     // oracle-change: Only a product with a User feedback grade links to its reports from the table.
     const graded = html?.match(/ · User feedback · [A-D] · /g) ?? [];

@@ -208,10 +208,10 @@ const needs = [
 ];
 export function missingGrades(name: string, { overall, cells }: ProductGrades) {
   if (overall !== null) return;
-  const missing = needs.filter((_, i) => {
-    const cell = cells[i];
-    return cell?.value == null && cell?.applies !== false;
-  });
+  const missing = cells
+    .map((cell, i) => ({ ...cell, need: needs[i] }))
+    .filter(({ value, applies }) => value == null && applies !== false)
+    .map(({ need }) => need);
   const list = [missing.slice(0, -1).join(", "), missing.at(-1)]
     .filter(Boolean)
     .join(" and ");
