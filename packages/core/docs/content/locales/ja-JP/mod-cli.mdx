@@ -1,24 +1,11 @@
 ---
-title: "Mod CLI と Agent Skills"
-description: "Mod CLI はオープンソース アプリのローカル コピーを作成します。ターミナルやコーディング エージェントで Git ブランチ上に機能を追加します。"
+title: "Mod CLI"
+description: "コマンドラインでオープンソース アプリをダウンロードし、Mod を適用して、自分用のコピーを起動します。"
 ---
 
-# Mod CLI と Agent Skills
+# Mod CLI
 
-## Agent Skills をセットアップする {#skills}
-
-プロジェクトで次のコマンドを一度実行し、コーディングエージェントを選びます。
-
-```bash
-npx an-mod skills install
-```
-
-チャットで次のいずれかを入力します。エージェントは指定のバージョンをダウンロードし、別の Git ブランチで Mod を適用してアプリを起動します。信頼できるコードだけを実行してください。
-
-```text
-/an-mod t3-code simple-sidebar
-/an-mod opencode opencode-diff-bookmarks
-```
+[スキル](/docs/skills/)はこの CLI を代わりに実行します。スクリプトで使う場合や、手順を自分で実行したい場合は、直接使ってください。
 
 ## CLI をセットアップする {#setup}
 
@@ -50,12 +37,3 @@ npx an-mod open excalidraw
 ```
 
 セルを 2 行コピーしてキャンバスに貼り付け、**テーブル**を選択します。セルを編集してテーブルが動作することを確認してください。直前の変更を取り消すには、`npx an-mod rollback --repo excalidraw` を実行します。
-
-## その他のスキル
-
-| チャットで試す例                                                   | エージェントの動作                                                                     |
-| ------------------------------------------------------------------ | -------------------------------------------------------------------------------------- |
-| [`/an-install excalidraw`](/docs/mod-cli-install/)                 | 編集可能な Excalidraw のコピーを用意し、パスを表示します。                             |
-| [`/an-mod-search paste table`](/docs/mod-cli-stack/)               | Paste table を検索し、ソースコードのパッチがあるか確認します。                         |
-| [`/an-mod-add excalidraw-paste-table`](/docs/mod-cli-stack/#stack) | 別のブランチにパッチを適用し、差分を表示します。                                       |
-| [`/an-mod-publish my-mod`](/docs/mod-cli-publish/)                 | 変更を `my-mod` としてまとめ、公開先を表示します。プッシュには明示的な許可が必要です。 |

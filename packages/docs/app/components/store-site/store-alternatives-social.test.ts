@@ -46,7 +46,7 @@ it("shares the right large card without duplicating the root canonical or Open G
       location: { pathname, search, hash: "", state: null, key: "share" },
     });
     if (!head) throw new Error("Missing metadata for " + pathname);
-    // oracle-change: English search titles describe the task. Social cards keep the H1.
+    // oracle-change: Search titles match the H1. Only the ending may differ.
     const documentTitle = head.find((tag) => "title" in tag);
     if (!documentTitle || !("title" in documentTitle))
       throw new Error(pathname);
@@ -87,7 +87,7 @@ it("shares the right large card without duplicating the root canonical or Open G
     expect(Object.fromEntries(values)).toMatchObject({
       "og:type": slug ? "article" : "website",
       "og:title": page.title,
-      "og:description": page.description,
+      "og:description": page.searchDescription,
       "og:locale": locale ? "fr_FR" : "en_US",
       "og:image": image,
       "og:image:secure_url": image,
@@ -100,7 +100,7 @@ it("shares the right large card without duplicating the root canonical or Open G
       "twitter:image": image,
       "twitter:image:alt": values.get("og:image:alt"),
       "twitter:title": page.title,
-      "twitter:description": page.description,
+      "twitter:description": page.searchDescription,
     });
     expect(head).toContainEqual({
       tagName: "link",

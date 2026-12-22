@@ -1,5 +1,6 @@
 import type { benchmarkRows } from "../../lib/store-report.server";
 import { guideData } from "./guides/comparisons";
+import type { FeedbackGap } from "./store-community-data";
 import { development } from "./store-development";
 import { display, letterGrade } from "./store-grade";
 import type { Status } from "./store-photo-report-data";
@@ -8,7 +9,20 @@ export type RankingRows = ReturnType<typeof benchmarkRows>;
 export type RankedApp = RankingRows[number] & {
   compatibility?: { passed: number; total: number; label: string } | undefined;
 };
-export const defaults = [40, 20, 20, 10, 10];
+/**
+ * Turn this off to leave User feedback out of Overall. It keeps its own grade,
+ * and the other categories keep their weights relative to each other.
+ */
+export const feedbackCountsTowardOverall: boolean = true;
+
+/** One weight for each benchmark field that counts, adding up to 100. */
+export const overallWeights = (
+  countsFeedback = feedbackCountsTowardOverall,
+): number[] =>
+  countsFeedback
+    ? [40, 20, 20, 10, 10]
+    : [40, 20, 20, 10].map((weight) => weight / 0.9);
+export const defaults = overallWeights();
 export const benchmarkFields = [
   "Features",
   "Compatibility",
@@ -17,22 +31,49 @@ export const benchmarkFields = [
   "User feedback",
 ];
 export const notGraded = "Not yet graded";
-export function featureScore(
-  rows: readonly { values: readonly Status[] }[],
-  index: number,
-) {
-  const known = rows.flatMap(({ values }) => {
-    const status = values.at(index) ?? "unknown";
-    return status === "unknown" ? [] : [status];
-  });
-  if (!known.length || (rows.length - known.length) * 5 > rows.length)
-    return null;
-  const points = known.reduce(
+export const discontinued = "No longer available";
+type FeatureRow = {
+  values: readonly Status[];
+  sources: readonly string[];
+  tested?: readonly number[];
+};
+function share(statuses: readonly Status[]) {
+  const points = statuses.reduce(
     (sum, status) =>
-      sum + (status === "verified" ? 1 : status === "missing" ? 0 : 0.5),
+      sum +
+      (status === "verified"
+        ? 1
+        : status === "missing" || status === "unknown"
+          ? 0
+          : 0.5),
     0,
   );
-  return (points * 100) / known.length;
+  return (points * 100) / statuses.length;
+}
+function cautiousShare(statuses: readonly Status[]) {
+  const known = statuses.filter((status) => status !== "unknown");
+  if (!known.length || (statuses.length - known.length) * 5 > statuses.length)
+    return null;
+  const worst = share(statuses);
+  return letterGrade(share(known)) === letterGrade(worst) ? worst : null;
+}
+/**
+ * The Features grade. A row we couldn’t check can’t raise it, and neither can
+ * the extra features we checked for one app only.
+ */
+export function featureScore(
+  rows: readonly FeatureRow[],
+  index: number,
+  extra: readonly Status[] = [],
+) {
+  const shared = rows.map(({ values, sources, tested }): Status => {
+    const status = values.at(index) ?? "unknown";
+    const backed = sources.at(index) || tested?.includes(index);
+    return status === "verified" && !backed ? "unknown" : status;
+  });
+  const score = cautiousShare(shared);
+  const longer = cautiousShare([...shared, ...extra]);
+  return score === null || longer === null ? null : Math.min(score, longer);
 }
 export const doesNotApply = "Doesn’t apply";
 
@@ -55,20 +96,31 @@ export function comparesFiles(slug: string, hasResult = false) {
     : !noFiles.has(slug);
 }
 
-function weightOf(
+/** The one calculation behind every Overall, on guides, reviews and the ranking. */
+function overallGrade(
   values: readonly (number | null)[],
   weights: readonly number[],
   compares: boolean,
 ) {
-  const complete = values.every(
-    (value, i) => value !== null || (i === 1 && !compares),
+  // A field without a weight in the list doesn’t count. A weight of zero still
+  // does, so moving a slider can’t rank an app with a missing grade.
+  const complete = weights.every(
+    (_, i) => values[i] != null || (i === 1 && !compares),
   );
-  return complete
-    ? weights.reduce((n, w, i) => n + (values[i] === null ? 0 : w), 0)
+  const sum = complete
+    ? weights.reduce((n, w, i) => n + (values[i] == null ? 0 : w), 0)
     : 0;
+  const parts = values.map((v, i) =>
+    sum ? ((v ?? 0) * (weights[i] ?? 0)) / sum : 0,
+  );
+  return {
+    complete,
+    parts,
+    score: sum ? parts.reduce((a, b) => a + b, 0) : null,
+  };
 }
 
-export function fitScore(row: RankedApp, weights: number[]) {
+export function fitScore(row: RankedApp, weights: readonly number[]) {
   const project = development(row.app);
   const compares = comparesFiles(row.slug, Boolean(row.compatibility?.total));
   const compatibility = compares ? row.compatibility : undefined;
@@ -82,32 +134,47 @@ export function fitScore(row: RankedApp, weights: number[]) {
     project?.score ?? null,
     row.feedback,
   ];
-  const sum = weightOf(values, weights, compares);
-  const parts = values.map((v, i) =>
-    sum ? ((v ?? 0) * (weights[i] ?? 0)) / sum : 0,
-  );
   return {
     ...row,
     compatibility,
     values,
-    parts,
-    score: sum ? parts.reduce((a, b) => a + b, 0) : null,
+    ...overallGrade(values, weights, compares),
     project,
     total,
     compares,
   };
 }
 
+/** Only apps with an Overall are ranked. The rest follow by name. */
+export function rankApps(
+  rows: readonly RankedApp[],
+  weights: readonly number[] = defaults,
+) {
+  const scored = rows
+    .map((row) => fitScore(row, weights))
+    .sort((a, b) => a.app.localeCompare(b.app, "en"));
+  return {
+    ranked: scored
+      .filter((row) => row.score !== null)
+      .sort((a, b) => (b.score ?? 0) - (a.score ?? 0)),
+    unranked: scored.filter((row) => row.score === null),
+  };
+}
+
 export type OriginalScores = {
+  feedbackGap?: FeedbackGap | undefined;
   features: number | null;
   performance: number | null;
   feedback: number | null;
   development: number | null;
   compares: boolean;
+  discontinued?: boolean | undefined;
 };
 export type GradeValue = {
   value: number | null | undefined;
   applies?: boolean;
+  gap?: FeedbackGap | undefined;
+  gone?: boolean | undefined;
 };
 export type ProductGrades = { overall: number | null; cells: GradeValue[] };
 export const gradeColumns = [
@@ -121,28 +188,24 @@ export const gradeColumns = [
 
 export function originalValues(
   scores: OriginalScores | undefined,
+  weights: readonly number[] = defaults,
 ): ProductGrades {
+  const gone = scores?.discontinued;
   const values = [
-    scores?.features ?? null,
+    gone ? null : (scores?.features ?? null),
     null,
     scores?.performance ?? null,
-    scores?.development ?? null,
+    gone ? null : (scores?.development ?? null),
     scores?.feedback ?? null,
   ];
-  const sum = weightOf(values, defaults, scores?.compares ?? true);
   return {
-    overall: sum
-      ? values.reduce<number>(
-          (n, value, i) => n + ((value ?? 0) * (defaults[i] ?? 0)) / sum,
-          0,
-        )
-      : null,
+    overall: overallGrade(values, weights, scores?.compares ?? true).score,
     cells: [
-      { value: scores?.features },
+      { value: values[0], gone },
       { value: null, applies: scores?.compares ?? true },
-      { value: scores?.performance },
-      { value: scores?.feedback },
-      { value: scores?.development },
+      { value: scores?.performance, gone },
+      { value: scores?.feedback, gap: scores?.feedbackGap },
+      { value: values[3], gone },
     ],
   };
 }
@@ -157,10 +220,34 @@ export function appValues(
       { value: features },
       { value: files, applies: result?.compares ?? true },
       { value: speed },
-      { value: feedback },
+      { value: feedback, gap: result?.feedbackGap },
       { value: development },
     ],
   };
+}
+
+const everyCategory = (countsFeedback: boolean) =>
+  "every category that applies" +
+  (countsFeedback ? "" : ", apart from user feedback");
+
+/** How the grades add up, for "How we grade". */
+export const weightsText = (countsFeedback = feedbackCountsTowardOverall) =>
+  (countsFeedback
+    ? "Features count for 40%, file or extension compatibility for 20%, performance for 20%, development for 10% and user feedback for 10%."
+    : "Features count four times as much as development. File or extension compatibility and performance each count twice as much. User feedback has its own grade and doesn’t count toward the overall one.") +
+  ` An app gets an overall grade once it has a grade in ${everyCategory(countsFeedback)}. A score of 90 earns an A, 75 a B and 50 a C.`;
+
+/** Why some apps on the ranking page have no place in it. */
+export function rankingNote(
+  { ranked, unranked }: ReturnType<typeof rankApps>,
+  countsFeedback = feedbackCountsTowardOverall,
+) {
+  if (!unranked.length) return;
+  if (ranked.length)
+    return `We rank an app once it has a grade in ${everyCategory(countsFeedback)}. So far that’s ${ranked.length} of these ${ranked.length + unranked.length}.`;
+  return unranked.some((row) => row.complete)
+    ? "Compatibility doesn’t apply to the apps we can rank, so give another category some weight."
+    : `None of these apps has a grade in ${everyCategory(countsFeedback)} yet, so we can’t rank them.`;
 }
 
 const everyGrade = ({ overall, cells }: ProductGrades): GradeValue[] => [
@@ -168,7 +255,10 @@ const everyGrade = ({ overall, cells }: ProductGrades): GradeValue[] => [
   ...cells,
 ];
 
-export function gradeCoverage(products: ProductGrades[]) {
+export function gradeCoverage(
+  products: ProductGrades[],
+  countsFeedback = feedbackCountsTowardOverall,
+) {
   const columns = gradeColumns.map((label, i) => {
     const items = products.flatMap((product) => everyGrade(product)[i] ?? []);
     return {
@@ -194,7 +284,7 @@ export function gradeCoverage(products: ProductGrades[]) {
         list.slice(1) +
         (names.length > 1 ? " grades are coming." : " grade is coming.")
       : products.some((product) => product.overall === null)
-        ? "An app gets an overall grade once it has a grade in every category."
+        ? `An app gets an overall grade once it has a grade in ${everyCategory(countsFeedback)}.`
         : undefined,
   };
 }
@@ -206,23 +296,50 @@ const needs = [
   "more user reports",
   "a public release history",
 ];
-export function missingGrades(name: string, { overall, cells }: ProductGrades) {
-  if (overall !== null) return;
+export function missingGrades(
+  name: string,
+  { overall, cells }: ProductGrades,
+  countsFeedback = feedbackCountsTowardOverall,
+) {
+  if (overall !== null || cells.some(({ gone }) => gone)) return;
   const missing = cells
-    .map((cell, i) => ({ ...cell, need: needs[i] }))
-    .filter(({ value, applies }) => value == null && applies !== false)
+    .map((cell, i) => ({
+      ...cell,
+      need: needs[i],
+      counts: countsFeedback || gradeColumns[i + 1] !== "User feedback",
+    }))
+    .filter(
+      ({ value, applies, counts }) =>
+        value == null && applies !== false && counts,
+    );
+  const gap = missing
+    .map((cell) => cell.gap)
+    .find((entry) => entry && entry !== "few");
+  const list = missing
+    .filter((cell) => !gap || cell.gap !== gap)
     .map(({ need }) => need);
-  const list = [missing.slice(0, -1).join(", "), missing.at(-1)]
+  const needed = [list.slice(0, -1).join(", "), list.at(-1)]
     .filter(Boolean)
     .join(" and ");
-  return `No overall grade yet. ${name} needs ${list}.`;
+  return [
+    "No overall grade yet.",
+    ...(needed ? [`${name} needs ${needed}.`] : []),
+    ...(gap === "checking"
+      ? [`We’re ${needed ? "also " : ""}still checking ${name}’s user reports.`]
+      : []),
+    ...(gap === "split"
+      ? [`${name}’s user reports differ too much from one source to the next.`]
+      : []),
+  ].join(" ");
 }
 
-export function gradeText({ value, applies }: GradeValue) {
+export function gradeText({ value, applies, gone }: GradeValue) {
   return value == null
-    ? applies === false
-      ? doesNotApply
-      : notGraded
+    ? gone
+      ? discontinued
+      : applies === false
+        ? doesNotApply
+        : notGraded
     : letterGrade(value) + " · " + display(value) + "/100";
 }
 

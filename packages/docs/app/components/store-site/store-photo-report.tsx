@@ -47,7 +47,7 @@ const marks = {
   missing: [IconX, "bg-white/5 text-[var(--b-text-secondary)]"],
   unknown: [IconQuestionMark, "bg-white/5 text-[var(--b-text-secondary)]"],
 } as const;
-function Mark({ status }: { status: Status }) {
+export function Mark({ status }: { status: Status }) {
   const [Glyph, style] = marks[status];
   return (
     <span
@@ -257,7 +257,7 @@ export function FeatureReport({
                     >
                       {href ? (
                         <a
-                          className="inline-flex underline-offset-4 hover:underline"
+                          className="inline-flex align-middle underline-offset-4 hover:underline"
                           href={href}
                         >
                           {label}

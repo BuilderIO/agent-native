@@ -1,9 +1,21 @@
 import { benchmarkIndex, benchmarkMethodology } from "./benchmark-pages";
+import { lettersNeedRecheck } from "./store-community-data";
+import {
+  benchmarkFields,
+  defaults,
+  feedbackCountsTowardOverall,
+} from "./store-scoring";
 
 const docs =
   "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/";
 const evidence = docs + "scripts/store-evidence/";
 const components = docs + "app/components/store-site/";
+
+const topic = (i: number) =>
+  [
+    benchmarkFields[i],
+    ...(defaults[i] ? [Math.round(defaults[i]) + "%"] : []),
+  ].join(" · ");
 
 type MethodSection = {
   id: string;
@@ -25,16 +37,16 @@ export const methodSections: MethodSection[] = [
     heading: "Ranking criteria", // i18n-ignore: English research pages only.
     rows: [
       {
-        topic: "Features · 40%",
+        topic: topic(0),
         explanation:
-          "We give the most weight to tasks we can verify in the original app. Full support earns one point, partial support or a required mod earns half, and missing or unverified support earns zero. We divide by the number of tasks and express the result as a percentage.",
+          "We give the most weight to tasks we can verify in the original app. Full support earns one point, partial support or a required mod earns half, and missing support earns zero. The score is the points as a share of the list. Every “yes” needs a source or a test of our own. Without one, the row counts as unknown. When more than one row in five is unknown, we give no grade. Otherwise we work out the score without the unknown rows and again as if the app lacked those features. If both earn the same letter we show the lower number, and if not we give no grade. Some guides also have a longer list of features we checked for one app, which can lower that app’s grade but never raise it.",
         sources: [
           ["Feature checks", evidence + "README.md#feature-checks"],
           ["Comparison data", docs + "app/lib/store-report.server.ts"],
         ],
       },
       {
-        topic: "Compatibility · 20%",
+        topic: topic(1),
         explanation:
           "We score the share of comparable files or extension IDs that pass each check. For VS Code (OSS), we look up the recommended extensions of three projects in Open VSX by publisher and ID. This measures catalog availability only. For PSD and Figma files we check visual differences. A decoder check alone earns no compatibility score.",
         sources: [
@@ -44,7 +56,7 @@ export const methodSections: MethodSection[] = [
         ],
       },
       {
-        topic: "Performance · 20%",
+        topic: topic(2),
         explanation:
           "We time desktop-first products in their desktop apps, web-first products in a browser and command-line tools in a terminal. We exclude timings when we can’t confirm which edition ran. A score requires at least two matching tasks with three or more trials per app for each task. For each task we divide the app’s median time by the fastest median in its group. The score is 100 divided by the median of those ratios. Taking twice as long earns 50. For Photoshop and its alternatives we combine the ratios with a geometric mean instead, and grade only the editors that ran every task. Desktop editor scores use the first captured readable text and first visible edit on the M2 Pro. We gave Claude Code and OpenCode the same tasks and checked for the same results. Local scripts used each client’s own protocol. No AI model ran.",
         sources: [
@@ -55,7 +67,7 @@ export const methodSections: MethodSection[] = [
         ],
       },
       {
-        topic: "Development · 10%",
+        topic: topic(3),
         explanation:
           "We divide the months that had a public release by the full months since the product first came out, counting at most the last 12. Previews and nightly builds don’t count. We leave out months we couldn’t check, and give no grade when that’s more than one in five or when a product publishes neither numbered versions nor dated notes. The small charts show how often the public code changed. They don’t affect the grade.",
         sources: [
@@ -65,9 +77,8 @@ export const methodSections: MethodSection[] = [
         ],
       },
       {
-        topic: "User feedback · 10%",
-        explanation:
-          "We require 40 firsthand reports per source for each product and exclude bug trackers and support forums. Positive reports earn one point, mixed reports half and negative reports zero. We pool qualifying reports and round the average to a score out of 100. People with strong opinions may be overrepresented.",
+        topic: topic(4),
+        explanation: `We need 40 firsthand reports in total across the sources we count. Bug trackers and support forums don’t count. Positive reports earn one point, mixed reports half and negative reports zero, and the score is the average out of 100. We work out the letter again without each source in turn, and give no grade if any result is more than one letter away. With 40 reports, the score is good to about 15 points either way. We changed this rule on December 22, 2026, because a few posts could switch a whole source on or off. ${lettersNeedRecheck ? "An app has no grade until we’ve rechecked it under the new rule." : "We’re rechecking every app under the new rule. Until we get to one, it keeps its earlier grade, which needed 40 reports from a single source."} People with strong opinions may be overrepresented.`,
         sources: [
           ["How we found reports", evidence + "fieldwork/README.md"],
           [
@@ -77,9 +88,25 @@ export const methodSections: MethodSection[] = [
         ],
       },
       {
+        topic: "How we collect reports",
+        explanation:
+          "For the apps we’ve rechecked, we searched Hacker News and Bluesky for each app’s name, sometimes with a word such as “browser” or “app” added, and read posts from dates we set before scoring, or every post the search returned for less-discussed apps. Those searches missed some posts, partly because Bluesky cut long results short. The set dates are March 10 and September 10 from 2023 to 2026. For less-discussed apps, we went back to January 2023, or to the app’s launch if that’s later. We read app store reviews in date order and keep the short ones. We couldn’t read some Reddit and review site posts again, so we labeled those from our own earlier summaries. Older posts can still appear as quotes without counting toward the grade.",
+        sources: [
+          [
+            "Source counts",
+            evidence + "community/december/feedback-counts.json",
+          ],
+        ],
+      },
+      {
+        topic: "Overall grades",
+        explanation: `An app gets an overall grade and a place in the ranking once it has a grade in every category that applies to it${feedbackCountsTowardOverall ? "" : ", apart from user feedback"}. Our guides and reviews use the same rule and weights. Compatibility doesn’t apply when there are no files or extensions to compare, as with a browser, so we leave it out and share its weight among the rest. A browser with 100 for features, 96 for performance, 100 for development and 65 for user feedback scores ${feedbackCountsTowardOverall ? "(100 × 40 + 96 × 20 + 100 × 10 + 65 × 10) ÷ 80 = 94.6" : "(100 × 40 + 96 × 20 + 100 × 10) ÷ 70 = 98.9, because user feedback doesn’t count toward it"}. Overall grades start at 90 for A, 75 for B and 50 for C. Lower scores earn D.`,
+        sources: [["Grading code", components + "store-scoring.ts"]],
+      },
+      {
         topic: "Changing the weights",
         explanation:
-          "Multiply each score by its weight and divide the sum by the total weight of the available scores. An app without a measured performance score has no overall score. We drop the weight of any other missing score. With 90 for features, 80 for performance and 75 for development, the overall score is (90 × 40 + 80 × 20 + 75 × 10) ÷ 70 = 85. Overall grades start at 90 for A, 75 for B and 50 for C. Lower scores earn D. Our comparison guides and reviews are stricter and show an overall grade only when every category has one.",
+          "You can move the weights on the ranking page. It reorders the apps there and leaves our guides alone. Setting a weight to zero doesn’t rank an app that’s still missing that grade.",
         sources: [
           ["Ranking code", components + "store-benchmark-ranking.tsx"],
           ["Adjust the weights", benchmarkIndex.path],

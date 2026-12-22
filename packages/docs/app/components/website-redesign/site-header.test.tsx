@@ -185,7 +185,8 @@ describe("SiteHeader search", () => {
       ["Download", "/download/"],
       ["Benchmarks", "/oss-benchmarks/"],
       ["Framework", "/framework/"],
-      ["Docs", "/docs/desktop/"],
+      // oracle-change: Docs opens the docs start page.
+      ["Docs", "/docs/"],
     ] as const) {
       expect(
         screen
@@ -202,6 +203,6 @@ describe("SiteHeader search", () => {
     fireEvent.click(docsLinks[docsLinks.length - 1]);
 
     expect(toggle.getAttribute("aria-expanded")).toBe("false");
-    expect(screen.getByTestId("location").textContent).toBe("/docs/desktop/");
+    expect(screen.getByTestId("location").textContent).toBe("/docs/");
   });
 });

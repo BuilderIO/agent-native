@@ -30,25 +30,38 @@ const link =
 type Charted = ProductDevelopment & {
   changes: NonNullable<ProductDevelopment["changes"]>;
 };
-const hasChanges = (item: ProductDevelopment): item is Charted =>
+export const hasChanges = (item: ProductDevelopment): item is Charted =>
   Boolean(item.changes);
 
 export function chartPeak(items: readonly Charted[]) {
   return Math.max(1, ...items.flatMap(({ changes }) => changes.commits));
 }
 
-export function ChangesLine({ item, peak }: { item: Charted; peak: number }) {
-  const { commits } = item.changes;
+/** `alone` fills the width. Charts side by side keep one time axis instead. */
+export function ChangesLine({
+  item,
+  peak,
+  alone = false,
+}: {
+  item: Charted;
+  peak: number;
+  alone?: boolean;
+}) {
+  const { commits, start, period } = item.changes;
+  const skipped = alone ? 0 : start;
+  const steps = Math.max(1, skipped + commits.length - 1);
   const points = commits.map((count, i) =>
     [
-      (2 + (i * 196) / (commits.length - 1)).toFixed(1),
+      (2 + ((skipped + i) * 196) / steps).toFixed(1),
       (46 - (44 * count) / peak).toFixed(1),
     ].join(","),
   );
+  // One month alone is a dot.
+  if (points.length === 1) points.push(...points);
   return (
     <div
       role="img"
-      aria-label={`Changes to ${item.name}’s public code per month, ${activityPeriod}: ${changesText(item)}`}
+      aria-label={`Changes to ${item.name}’s public code per month, ${period}: ${changesText(item)}`}
       className="h-12 border-b border-[var(--b-border-subtle)] text-[var(--b-text-link)]"
     >
       <svg
