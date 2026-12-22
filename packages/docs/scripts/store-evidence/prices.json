@@ -526,7 +526,7 @@
   },
   "Warp": {
     "label": "Free tier",
-    "note": "The Free plan includes the terminal with limited AI usage.",
+    "note": "The Free plan includes the terminal without AI use. Bring your own key, or pay from $20 a month.",
     "url": "https://www.warp.dev/pricing"
   },
   "WordCraft": {
@@ -563,5 +563,15 @@
     "label": "Free",
     "note": "The tldraw.com whiteboard is free. The SDK has separate licensing terms.",
     "url": "https://tldraw.dev/faq"
+  },
+  "AFFiNE": {
+    "label": "Free tier",
+    "note": "The free cloud plan includes 10 GB, files up to 10 MB and three people. The community edition is free to run on your own server.",
+    "url": "https://affine.pro/pricing"
+  },
+  "Vikunja": {
+    "label": "Free",
+    "note": "Free on your own server. Hosting by the Vikunja team starts at €4 a month.",
+    "url": "https://vikunja.io/pricing/"
   }
 }

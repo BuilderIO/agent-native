@@ -1,8 +1,4 @@
-import {
-  benchmarkIndex,
-  benchmarkMethodology,
-  codingStudy,
-} from "./benchmark-pages";
+import { benchmarkIndex, benchmarkMethodology } from "./benchmark-pages";
 
 const docs =
   "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/";
@@ -40,13 +36,10 @@ export const methodSections: MethodSection[] = [
       {
         topic: "Compatibility · 20%",
         explanation:
-          "We score the share of comparable files or extension IDs that pass each check. For VS Code (OSS), we look up the recommended extensions of three projects in Open VSX by publisher and ID. This measures catalog availability only. For PSD and Figma files we check visual differences. For Office files we check content after export, editing and reopening. A decoder check alone earns no compatibility score.",
+          "We score the share of comparable files or extension IDs that pass each check. For VS Code (OSS), we look up the recommended extensions of three projects in Open VSX by publisher and ID. This measures catalog availability only. For PSD and Figma files we check visual differences. A decoder check alone earns no compatibility score.",
         sources: [
           ["File test criteria", benchmarkMethodology.path + "#evidence"],
-          [
-            "Recorded file comparisons",
-            components + "store-benchmark-compatibility.ts",
-          ],
+          ["Recorded file comparisons", components + "store-file-results.ts"],
           ["Extension catalog checks", evidence + "editors/catalog/README.md"],
         ],
       },
@@ -64,20 +57,23 @@ export const methodSections: MethodSection[] = [
       {
         topic: "Development · 10%",
         explanation:
-          "For Chrome we count weeks with stable Mac release announcements. For public repositories we count weeks with commits. One commit counts as much as a hundred in a week. Nine active weeks out of 12 earn 75 points. Archived projects score zero. We count the whole default branch, including automated work. Our Clips guide shows activity for the whole repository that holds it. Mail and Calendar have no public repository, so we don’t grade their activity.",
+          "We divide the months that had a public release by the full months since the product first came out, counting at most the last 12. Previews and nightly builds don’t count. We leave out months we couldn’t check, and give no grade when that’s more than one in five or when a product publishes neither numbered versions nor dated notes. The small charts show how often the public code changed. They don’t affect the grade.",
         sources: [
-          ["Project mapping", evidence + "activity/repos.json"],
-          ["GitHub queries", evidence + "activity/collect.mjs"],
+          ["Release months", evidence + "activity/releases.json"],
+          ["Method and project mapping", evidence + "activity/README.md"],
           ["Recorded activity", evidence + "activity/snapshot.json"],
         ],
       },
       {
         topic: "User feedback · 10%",
         explanation:
-          "We require 40 firsthand reports per source for each product and exclude GitHub issues and troubleshooting posts from Super User, Adobe Community, Creative COW and Stack Exchange. Positive reports earn one point, mixed reports half and negative reports zero. We pool qualifying reports and round the average to a score out of 100. People with strong opinions may be overrepresented.",
+          "We require 40 firsthand reports per source for each product and exclude bug trackers and support forums. Positive reports earn one point, mixed reports half and negative reports zero. We pool qualifying reports and round the average to a score out of 100. People with strong opinions may be overrepresented.",
         sources: [
           ["How we found reports", evidence + "fieldwork/README.md"],
-          ["Source counts", evidence + "community/december/counts.json"],
+          [
+            "Source counts",
+            evidence + "community/december/feedback-counts.json",
+          ],
         ],
       },
       {
@@ -125,24 +121,10 @@ export const methodSections: MethodSection[] = [
         ],
       },
       {
-        topic: "Check an edited file",
-        explanation:
-          "We changed a cell in each of 20 workbooks and checked 160 formulas and their stored answers independently. We also introduced six errors across the Office examples to make sure the checks caught them. A file can preserve text yet display missing characters, so we record visual problems separately.",
-        sources: [
-          ["Office cases", evidence + "fieldwork/office/fidelity/cases.csv"],
-          ["File checks", evidence + "fieldwork/office/fidelity/check.py.txt"],
-          [
-            "Deliberate errors",
-            evidence + "fieldwork/office/fidelity/controls.py.txt",
-          ],
-        ],
-      },
-      {
         topic: "Check recovery after a failed edit",
         explanation:
           "We gave OpenCode and T3 Code the same scripted tool calls, including a failed edit and its repair. We checked that each client fixed the CSV export and preserved an existing filename and an untracked note. The script supplied the solution, so this test tells us how the clients handle errors.",
         sources: [
-          [codingStudy.title, codingStudy.path + codingStudy.hash],
           ["Recovery checks", evidence + "coding-tools/controls/README.md"],
         ],
       },

@@ -23,6 +23,7 @@ from the command menu (Cmd+K → "What's new") or from Settings.
 
 ### Improved
 
+- Clicking a bound color token opens its picker.
 - Inside Agent-Native Desktop, the full-page Design chat sends you back to the design, and an empty design still offers its starter templates.
 - Long agent suggestions now wrap within the Design sidebar, with less empty space below the composer
 
@@ -61,6 +62,10 @@ from the command menu (Cmd+K → "What's new") or from Settings.
 - Canvas frames with unbuilt edits no longer block switching to Interact, and the Build button now sits beside Share.
 - Refreshing a captured frame now offers keep my edits, replace with the new capture, or capture as a new frame, and edits that can't be carried over are reported to the agent.
 - Replacing a captured frame now asks before removing your edits.
+
+### Fixed
+
+- Design shows teammate-owned organization designs by default
 
 ## 2026-12-13
 
@@ -121,6 +126,10 @@ from the command menu (Cmd+K → "What's new") or from Settings.
 - Stroke is now Border and Outline for boxes: set each border side's width, style and color, and give an outline an offset. Vectors keep Stroke, with Start and End point as dropdowns for open paths.
 - The inspector is cleaner: Layout merges into one section with min and max rows, layout guides open a settings dialog, token fields and the font picker filter as you type, and dialogs open flush against the inspector.
 
+### Fixed
+
+- Design canvases reflect completed agent edits sooner
+
 ### Changed
 
 - Asking for access to a design now works the way it does in Content and Clips. A design link you can't open says whether you don't have access or the design doesn't exist, in the editor and in Present. Signed in, you can request access with an optional note, and the page opens the design once the owner approves; signed out, you sign in first and come back to the link. The owner gets a notification and an email, and approves from either or from the Share dialog, choosing the role to grant.
@@ -136,6 +145,8 @@ from the command menu (Cmd+K → "What's new") or from Settings.
 
 ### Improved
 
+- Design generations use raster models when a brief calls for imagery
+- Design uses raster imagery for photographic subjects instead of editable SVG generation
 - Interact's Screen panel opens on Responsive, lists Responsive, Desktop, Tablet and Mobile in one row, rotates tablets and phones, and themes the preview Light or Dark from the app's own default; the preview always fits, so the zoom menu is gone.
 - The color picker now opens on your design tokens when the app has them.
 - Drag tokens within a group or use the new menu commands and shortcuts to save their order.

@@ -1,5 +1,6 @@
+import { guideData } from "./guides/comparisons";
 // English edition. Keep the verdict below the supporting evidence.
-export const recommendations: Record<string, string> = {
+const recommendations: Record<string, string> = {
   tableplus:
     "DBeaver lets you **diagram just the tables behind one query**. For a weekly CSV report, stick with your saved TablePlus connection. Both exports gave us the same 20 totals, but DBeaver quoted the column names.",
   amplitude:
@@ -108,3 +109,7 @@ export const recommendations: Record<string, string> = {
   todoist:
     "Try Super Productivity if you want to compare **estimated and actual time** on individual tasks. Keep shared projects in Todoist when you need to assign each task to a teammate.",
 };
+
+export function recommendationFor(slug: string) {
+  return guideData(slug)?.takeaway ?? recommendations[slug];
+}

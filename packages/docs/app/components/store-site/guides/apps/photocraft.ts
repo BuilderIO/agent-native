@@ -62,7 +62,7 @@ export const photocraft: AppGuide = {
           "Curves opens above the layers. The tall graph is easy to drag, but it pushes the layer list down.",
       },
       {
-        src: "/store-preview/guides/photocraft/curves-photoshop.webp",
+        src: "/store-preview/guides/photocraft/curves-photoshop-window.webp",
         width: 1600,
         height: 972,
         alt: "The same sunset in Photoshop with the Curves properties open",
@@ -90,9 +90,7 @@ export const photocraft: AppGuide = {
   tradeoff:
     "Curves, masks and blend modes cover most everyday color work. **Automation is where the switch gets harder.** Photoshop plug-ins won’t load, and an action can stop partway through if it calls a command PhotoCraft doesn’t support. If you mostly open a photo, adjust it and export it, you may never run into either. If your week depends on a retouching panel or a batch action, check that first.",
   takeaway:
-    "**Switch if you mostly edit photos.** Color work, layers, masks and type all feel familiar, files open quickly and there’s no subscription. It’s also a good second editor for opening and fixing PSDs. PhotoCraft is still in early alpha, so keep backups.\n\n**Stay with Photoshop if you depend on clean cutouts, Generative Fill or warped Smart Objects.** PhotoCraft leaves background around fur and feathers, has no Generative Fill, and can flatten a warped mockup when you swap the picture inside. A free editor gets expensive quickly if you have to redo that work by hand.",
-  feedback:
-    "The user feedback grade uses 77 Reddit reports, 66 of them from r/ArtCraftAI. We also read 28 Hacker News reports. That sample falls below our minimum of 40 per source.",
+    "**Switch if you mostly edit photos.** Color work, layers, masks and type all feel familiar, files open quickly and there’s no subscription. It’s also a good second editor for opening and fixing PSDs. PhotoCraft is still in early alpha, so keep backups.\n\n**Stay with Photoshop if you depend on clean cutouts, Generative Fill or warped Smart Objects.** PhotoCraft leaves background around fur and feathers, has no Generative Fill of its own, and can flatten a warped mockup when you swap the picture inside. A free editor gets expensive quickly if you have to redo that work by hand.",
   method: [
     [
       "Performance covers opening, saving and exporting one 340 MB PSD, plus a blur on a separate 4K PNG, all in the Mac apps on one M4 Max. We take the median of at least three runs per task. The apps ran one after another, not in alternating rounds.",
@@ -104,7 +102,7 @@ export const photocraft: AppGuide = {
       "The timings and the editing examples ran in the Mac app. The Smart Object, cutout and object removal examples used the command-line tool that ships inside it.",
     ],
     [
-      "Those three examples, along with Generative Fill, don’t count toward the features grade. If you rely on them, weigh them yourself.",
+      "Those three examples, along with brush strokes and Generative Fill, don’t count toward the features grade. If you rely on them, weigh them yourself.",
     ],
     [
       "Development is the share of full calendar months with a public release since the first one, counting at most the last 12. ",
@@ -131,88 +129,48 @@ export const photocraft: AppGuide = {
   stories: [
     {
       kind: "story",
-      id: "smart-objects",
-      heading: "Can you reuse one design with a new picture?",
+      id: "brush-strokes",
+      heading: "Are the brush strokes smooth?",
       blocks: [
         {
           text: [
-            "Yes, for most layouts. Put the picture in a Smart Object and you can replace it without rebuilding anything around it. This nebula appears twice, once in the circle and once as the soft glow behind it. **One swap updates both**, and the mask, blur and lettering stay as they were. The PSD stays editable in Photoshop too.",
+            "With a big soft brush, yes. **A small hard brush can leave corners on quick curves.** In our test, the same fast mouse drag gave smooth loops in Photoshop and short straight segments in PhotoCraft, all three times. We didn’t test a pen, but ",
+            {
+              text: "one person using a pen",
+              href: "https://www.reddit.com/r/ArtCraftAI/comments/1ymbwk8/issue_with_pen_strokes_in_photocraft/",
+            },
+            " reported jagged strokes too. If you draw or letter by hand, try that first.",
           ],
         },
         {
           images: [
             {
-              label: "Original",
-              src: "/store-preview/guides/photocraft/swap-before.webp",
-              alt: "Deep Sky poster with an orange nebula inside a circle",
-              width: 900,
-              height: 1125,
-            },
-            {
               label: "Photoshop",
-              src: "/store-preview/guides/photocraft/swap-photoshop.webp",
-              alt: "The poster after the swap in Photoshop, with a teal and gold nebula in the circle and glow",
-              width: 900,
-              height: 1125,
+              src: "/store-preview/guides/photocraft/photoshop-brush.webp",
+              alt: "A smooth stroke with three loops above a soft wave in Photoshop",
+              width: 2000,
+              height: 1250,
             },
             {
               label: "PhotoCraft",
-              src: "/store-preview/guides/photocraft/swap-photocraft.webp",
-              alt: "The poster after the swap in PhotoCraft, matching the Photoshop version",
-              width: 900,
-              height: 1125,
-            },
-          ],
-        },
-        {
-          text: [
-            "**Curved artwork is where it can break.** Bend a picture into a waving flag, swap it in PhotoCraft, and the new one comes back flat with no warning. A picture with different proportions can also land off-center. If you sell mockups with bent artwork, keep Photoshop for those files.",
-          ],
-        },
-        {
-          square: true,
-          images: [
-            {
-              label: "Original",
-              src: "/store-preview/guides/photocraft/warp-before.webp",
-              alt: "The nebula picture bent into a wave",
-              width: 900,
-              height: 1125,
-            },
-            {
-              label: "Photoshop",
-              src: "/store-preview/guides/photocraft/warp-photoshop.webp",
-              alt: "The new picture keeps the wave shape in Photoshop",
-              width: 900,
-              height: 1125,
+              src: "/store-preview/guides/photocraft/photocraft-brush.webp",
+              alt: "The same loops with visible corners above an equally soft wave in PhotoCraft",
+              width: 2000,
+              height: 1250,
             },
             {
               label: "PhotoCraft",
-              src: "/store-preview/guides/photocraft/warp-photocraft.webp",
-              alt: "The new picture is a flat rectangle in PhotoCraft",
-              width: 900,
-              height: 1125,
+              detail: "up close",
+              src: "/store-preview/guides/photocraft/photocraft-brush-close.webp",
+              alt: "A close view of the PhotoCraft loops, made of short straight segments",
+              width: 1280,
+              height: 800,
             },
           ],
         },
       ],
       credit: [
-        "Images: ",
-        {
-          text: "ESA/NASA & Albert Zijlstra",
-          href: "https://esahubble.org/images/heic0407a/",
-        },
-        " and ",
-        {
-          text: "European Space Agency, NASA, J. Hester (Arizona State University)",
-          href: "https://esahubble.org/images/heic0305a/",
-        },
-        ", ",
-        {
-          text: "CC BY 4.0",
-          href: "https://creativecommons.org/licenses/by/4.0/",
-        },
-        ". Cropped, color adjusted and set in a poster.",
+        "40-pixel hard brush and 300-pixel soft brush, with default smoothing and 60 mouse positions a second in both apps. A mouse or pen that sends more positions may draw smoother curves.",
       ],
     },
     {
@@ -222,46 +180,34 @@ export const photocraft: AppGuide = {
       blocks: [
         {
           text: [
-            "This is the feature we’d miss most. Photoshop’s one-click selection separates the owl from the trees and keeps the wispy feathers. **PhotoCraft leaves much of the background attached.**",
-          ],
-        },
-        {
-          text: [
-            "Drawing a box around the owl with the Object Selection tool helps. It clears everything in front of the owl, but the blurred background behind the head and between the ears stays, the edge is harder and the finest feathers are gone. You’d still have to erase the rest. For hair, fur or a stack of product photos, expect to paint the mask by hand.",
+            "This is the feature we’d miss most. Photoshop’s one click separates the owl from the background and keeps the wispy feathers. **PhotoCraft leaves much of it attached.** Drawing a box around the owl helps, but you’d still have to erase what’s behind the head and between the ears. For hair, fur or feathers, expect to paint the mask by hand.",
           ],
         },
         {
           images: [
             {
-              label: "Original",
-              src: "/store-preview/guides/photocraft/owl-photo.webp",
-              alt: "Portrait of an eagle owl in front of blurred trees",
-              width: 1400,
-              height: 933,
-            },
-            {
               label: "Photoshop",
               detail: "one click",
-              src: "/store-preview/guides/photocraft/owl-photoshop.webp",
-              alt: "The owl cut out cleanly in Photoshop with fine feathers intact",
-              width: 1400,
-              height: 933,
+              src: "/store-preview/guides/photocraft/photoshop-cutout.webp",
+              alt: "An owl cut out cleanly in Photoshop, with its layer mask showing in the Properties panel",
+              width: 2000,
+              height: 1250,
             },
             {
               label: "PhotoCraft",
               detail: "one click",
-              src: "/store-preview/guides/photocraft/owl-photocraft.webp",
-              alt: "PhotoCraft’s one-click cutout with most of the background still attached",
-              width: 1400,
-              height: 933,
+              src: "/store-preview/guides/photocraft/photocraft-cutout.webp",
+              alt: "The same owl in PhotoCraft after one click, with most of the background still attached",
+              width: 2000,
+              height: 1250,
             },
             {
               label: "PhotoCraft",
               detail: "with a box",
-              src: "/store-preview/guides/photocraft/owl-photocraft-box.webp",
-              alt: "The owl in PhotoCraft after drawing a box around it, with background still showing behind the head and between the ears",
-              width: 1400,
-              height: 933,
+              src: "/store-preview/guides/photocraft/photocraft-cutout-box.webp",
+              alt: "The owl in PhotoCraft after drawing a box around it, with background left behind the head and between the ears",
+              width: 2000,
+              height: 1250,
             },
           ],
         },
@@ -283,14 +229,45 @@ export const photocraft: AppGuide = {
     {
       kind: "story",
       id: "removing-objects",
-      heading: "Can it remove something from a photo?",
+      heading: "Can it remove an object from a photo?",
       blocks: [
         {
           text: [
-            "Small distractions, yes. A bright star on a soft background disappears cleanly in both editors.",
+            "Small ones, yes. **Large objects are another story.** We outlined this bus and ran Content-Aware Fill in both apps. Photoshop replaces it with mostly believable desert. PhotoCraft covers it with rough, repeated rock and leaves a visible outline, so you’d be rebuilding that area with the Clone Stamp.",
           ],
         },
         {
+          images: [
+            {
+              label: "Original",
+              src: "/store-preview/guides/photocraft/photocraft-remove-before.webp",
+              alt: "An abandoned bus in the desert, outlined with the Lasso in PhotoCraft",
+              width: 2000,
+              height: 1250,
+            },
+            {
+              label: "Photoshop",
+              src: "/store-preview/guides/photocraft/photoshop-remove-after.webp",
+              alt: "The bus replaced with desert ground in Photoshop",
+              width: 2000,
+              height: 1250,
+            },
+            {
+              label: "PhotoCraft",
+              src: "/store-preview/guides/photocraft/photocraft-remove-after.webp",
+              alt: "The bus covered with rough, repeated rock in PhotoCraft",
+              width: 2000,
+              height: 1250,
+            },
+          ],
+        },
+        {
+          text: [
+            "A bright star on a soft background disappears cleanly in both.",
+          ],
+        },
+        {
+          wide: true,
           images: [
             {
               label: "Original",
@@ -317,41 +294,17 @@ export const photocraft: AppGuide = {
         },
         {
           text: [
-            "**Large objects are another story.** Photoshop replaces this bus with mostly believable desert. PhotoCraft gives you two ways to try, and neither gets there. Edit > Fill, set to Content-Aware, leaves a sky-colored hole in the ground. Edit > Content-Aware Fill covers the bus, but with rough, repeated rock and a visible outline. Either way, you’d be rebuilding that area with the Clone Stamp.",
-          ],
-        },
-        {
-          images: [
+            "PhotoCraft has no Generative Fill of its own, so you can’t type a prompt to add an object or extend a scene. The ",
             {
-              label: "Original",
-              src: "/store-preview/guides/photocraft/bus-photo.webp",
-              alt: "An abandoned bus in the desert",
-              width: 1400,
-              height: 934,
+              text: "request for it",
+              href: "https://github.com/storytold/photocraft/issues/41",
             },
+            " was still open in December 2026. ",
             {
-              label: "Photoshop",
-              src: "/store-preview/guides/photocraft/bus-photoshop.webp",
-              alt: "The bus replaced with desert ground in Photoshop",
-              width: 1400,
-              height: 934,
+              text: "OpenFill",
+              href: "https://github.com/beckettharriman/openfill",
             },
-            {
-              label: "PhotoCraft",
-              detail: "Fill",
-              src: "/store-preview/guides/photocraft/bus-photocraft.webp",
-              alt: "A sky-colored hole in the ground where the bus was, after Edit then Fill in PhotoCraft",
-              width: 1400,
-              height: 934,
-            },
-            {
-              label: "PhotoCraft",
-              detail: "Content-Aware Fill",
-              src: "/store-preview/guides/photocraft/bus-photocraft-caf.webp",
-              alt: "The bus covered with rough, repeated rock and a visible outline, after Edit then Content-Aware Fill in PhotoCraft",
-              width: 1400,
-              height: 934,
-            },
+            ", a free add-on in beta, does both on a recent graphics card or an Apple silicon Mac. We haven’t tried it, and its notes only list PhotoCraft versions up to 0.23.",
           ],
         },
       ],
@@ -374,43 +327,32 @@ export const photocraft: AppGuide = {
         ", cropped and retouched.",
       ],
     },
-    {
-      kind: "story",
-      id: "generative-fill",
-      heading: "What about Generative Fill?",
-      blocks: [
-        {
-          text: [
-            "PhotoCraft doesn’t have it. You can’t type a prompt to add an object or extend a scene, and the ",
-            {
-              text: "request for generative tools",
-              href: "https://github.com/storytold/photocraft/issues/41",
-            },
-            " was still open in December 2026. If that’s part of your week, stay with Photoshop.",
-          ],
-        },
-      ],
-    },
   ],
   studies: {
     "color-adjustments": {
       heading: "Color adjustments",
-      body: "Hiding a single Hue/Saturation layer turns the gold clouds in this Hubble photograph turquoise. The two results are hard to tell apart by eye. Check Hue/Saturation layers when you open an existing PSD, because they can look different in PhotoCraft.",
+      body: "Hiding a single Hue/Saturation layer turns the gold clouds in this Hubble photograph turquoise. The two results are hard to tell apart by eye. In another test file, though, a Hue/Saturation layer came out noticeably different, so check those layers when you open an existing PSD.",
       images: [
         {
           label: "Original",
-          src: "/store-preview/samples/psd/ngc-original.webp",
-          alt: "Gold and olive clouds around the bright core of the Bug Nebula",
+          src: "/store-preview/guides/photocraft/photocraft-color-on.webp",
+          alt: "The Bug Nebula with gold clouds in PhotoCraft, before switching off the Hue/Saturation layer",
+          width: 2000,
+          height: 1250,
         },
         {
           label: "Photoshop",
-          src: "/store-preview/samples/psd/ngc-photoshop.webp",
-          alt: "The golden clouds shift to turquoise in Photoshop",
+          src: "/store-preview/guides/photocraft/photoshop-color-off.webp",
+          alt: "The Bug Nebula in turquoise in Photoshop, with one Hue/Saturation layer switched off",
+          width: 2000,
+          height: 1250,
         },
         {
           label: "PhotoCraft",
-          src: "/store-preview/samples/psd/ngc-photocraft.webp",
-          alt: "The same turquoise shift in PhotoCraft",
+          src: "/store-preview/guides/photocraft/photocraft-color-off.webp",
+          alt: "The same turquoise nebula in PhotoCraft, with the same layer switched off",
+          width: 2000,
+          height: 1250,
         },
       ],
       credit: [

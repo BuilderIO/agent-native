@@ -13,13 +13,14 @@ import { alternatives } from "../components/store-site/store-alternatives-data";
 import {
   feedbackFor,
   feedbackMarkdown,
+  feedbackMeaning,
 } from "../components/store-site/store-community-data";
-import { questions } from "../components/store-site/store-comparison-questions";
+import { questionsFor } from "../components/store-site/store-comparison-questions";
 import { editorPrice } from "../components/store-site/store-comparison-sources";
 import { dataDate } from "../components/store-site/store-data-date";
-import { newSince } from "../components/store-site/store-development";
+import { developmentMarkdown } from "../components/store-site/store-development";
 import { speedRatios } from "../components/store-site/store-fieldwork";
-import type { compatibilityResults } from "../components/store-site/store-file-results";
+import type { guideScore as scoreGuide } from "../components/store-site/store-file-results";
 import {
   labels,
   evidenceUrl,
@@ -28,9 +29,12 @@ import {
 import { reviewCopy } from "../components/store-site/store-review-data";
 import {
   appValues,
+  gradeCoverage,
   gradesMarkdown,
+  missingGrades,
   originalValues,
 } from "../components/store-site/store-scoring";
+import { ownReports } from "./store-fieldwork.server";
 import { guideScores } from "./store-report.server";
 
 function requiredCell<T>(cells: T[], index: number) {
@@ -53,6 +57,7 @@ export function reviewReport(review: AppGuide) {
     apps: names,
     rows: grid.rows.map((row) => ({
       ...row,
+      note: review.notes?.[row.id] ?? row.note,
       values: indices.map((i) => requiredCell(row.values, i)),
       sources: indices.map((i) => requiredCell(row.sources, i)),
       tested: indices.flatMap((i, index) =>
@@ -79,7 +84,7 @@ export function reviewReport(review: AppGuide) {
       ? [
           {
             ...shared,
-            scope: review.speed,
+            ...(review.speed && { scope: review.speed }),
             runs: shared.runs.filter((run) => pair.apps.includes(run.app)),
           },
         ]
@@ -123,14 +128,17 @@ export function reviewReport(review: AppGuide) {
     originalScores,
     grid: pair,
     trials,
-    feedback: fieldwork?.feedback,
+    feedback: [
+      ...(review.reports ?? []).map(ownReports),
+      ...(fieldwork?.feedback ?? []),
+    ],
     speeds,
     related,
   };
 }
 
 export function buildReviewPages(
-  guideScore: ReturnType<typeof compatibilityResults>["guideScore"],
+  guideScore: typeof scoreGuide,
   siteUrl: string,
 ) {
   return reviews.map((review) => {
@@ -140,12 +148,14 @@ export function buildReviewPages(
       score: row,
       grid,
       trials,
-      feedback = [],
+      feedback,
       related,
       originalScores,
     } = reviewReport(review);
     const result = guideScore(row);
     const { project } = result;
+    const grades = [appValues(result), originalValues(originalScores)] as const;
+    const coverage = gradeCoverage([...grades]);
     const samples = [review.name, original.name].flatMap((name) => {
       const item = feedbackFor({ feedback }, name);
       return item ? [item] : [];
@@ -156,23 +166,27 @@ export function buildReviewPages(
 
       "## Grades",
       "### " + review.name,
-      gradesMarkdown(appValues(result)).join("\n"),
+      gradesMarkdown(grades[0], coverage.shown).join("\n"),
       "### " + original.name,
-      gradesMarkdown(originalValues(originalScores)).join("\n"),
-      reviewCopy.scope,
+      gradesMarkdown(grades[1], coverage.shown).join("\n"),
+      missingGrades(review.name, grades[0]),
       "## " + review.headline,
       review.body,
 
       review.result,
       review.snag,
-      "[" +
-        reviewCopy.proof +
-        "](" +
-        evidenceUrl.replace(
-          "README.md",
-          "fieldwork/visual/README.md#" + review.proof,
-        ) +
-        ")",
+      ...(review.proof
+        ? [
+            "[" +
+              reviewCopy.proof +
+              "](" +
+              evidenceUrl.replace(
+                "README.md",
+                "fieldwork/visual/README.md#" + review.proof,
+              ) +
+              ")",
+          ]
+        : []),
       "## " + review.comparison,
       review.tradeoff,
       ...grid.rows.map(
@@ -181,25 +195,18 @@ export function buildReviewPages(
           item.name +
           "\n\n" +
           grid.apps
-            .map(
-              (app, i) =>
-                "[" +
-                app +
-                " · " +
-                labels[requiredCell(item.values, i)] +
-                "](" +
-                item.sources[i] +
-                ")",
-            )
+            .map((app, i) => {
+              const text = app + " · " + labels[requiredCell(item.values, i)];
+              const source = item.sources[i];
+              return source ? `[${text}](${source})` : text;
+            })
             .join(" · ") +
-          "\n\n" +
-          item.note,
+          (item.note ? "\n\n" + item.note : ""),
       ),
       ...reviewSections(review).map(studyMarkdown),
       "## " + review.compatibility.heading,
       `${review.compatibility.body} [${review.compatibility.evidence.label}](${review.compatibility.evidence.href})`,
-      "## Performance",
-      review.edition,
+      ...(trials.length ? ["## Performance", review.edition] : []),
       ...trials.flatMap((t) => [
         t.scope,
         t.summary,
@@ -212,19 +219,17 @@ export function buildReviewPages(
         t.method,
         "[Measurements](" + t.source + ")",
       ]),
-      dataDate("performance"),
+      ...(trials.length ? [dataDate("performance")] : []),
       "## " + reviewCopy.cost,
       ...grid.apps.map((name) => {
         const price = editorPrice(name);
         return `[${name} · ${price.label}](${price.url}) ${price.note}`;
       }),
       "## " + reviewCopy.voice,
+      feedbackMeaning,
       ...samples.flatMap((sample) => [
         "### " + sample.name,
         feedbackMarkdown(sample),
-        ...sample.sources.map((s) =>
-          s.href ? "[" + s.label + "](" + s.href + ")" : s.label,
-        ),
         ...(sample.href ? ["[Reports](" + sample.href + ")"] : []),
       ]),
       review.feedback,
@@ -232,19 +237,14 @@ export function buildReviewPages(
       ...(project
         ? [
             "## Development",
-            ...(project.kind === "repository" && project.releases
-              ? [
-                  newSince(project),
-                  `Public releases in ${project.releases.released} of ${project.releases.counted} full months.`,
-                ]
-              : [project.active + " of 12 weeks with commits."]),
             review.activity,
+            developmentMarkdown([review.name, original.name]).join("\n"),
           ]
         : []),
       "## Would we switch?",
       review.takeaway,
       "## Frequently asked questions",
-      ...(questions[review.id] ?? []).flatMap(
+      ...(questionsFor(review.id) ?? []).flatMap(
         ([question, answer, label, href]) => [
           "### " + question,
           answer,
