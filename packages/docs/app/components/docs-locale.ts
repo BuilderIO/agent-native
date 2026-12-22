@@ -20,6 +20,7 @@ export const DOCS_LOCALES = [
   "ar-SA",
 ] as const;
 export type DocsLocale = (typeof DOCS_LOCALES)[number];
+export const DOCS_HOME_SLUG = "index";
 export const DOCS_LOCALE_METADATA = LOCALE_METADATA;
 export { localeDirection };
 
@@ -91,14 +92,14 @@ export function docsSlugFromPathname(pathname: string): string | undefined {
   const prefixLocale = docsLocaleFromSegment(segments[0]);
   const docsIndex = prefixLocale ? 1 : 0;
   if (segments[docsIndex] !== "docs") return undefined;
-  if (segments.length === docsIndex + 1) return "getting-started";
+  if (segments.length === docsIndex + 1) return DOCS_HOME_SLUG;
 
   if (!prefixLocale) {
     const legacyLocale = docsLocaleFromSegment(segments[1]);
-    if (legacyLocale) return segments[2] ?? "getting-started";
+    if (legacyLocale) return segments[2] ?? DOCS_HOME_SLUG;
   }
 
-  return segments[docsIndex + 1] ?? "getting-started";
+  return segments[docsIndex + 1] ?? DOCS_HOME_SLUG;
 }
 
 export function isDocsPath(pathname: string) {
@@ -112,7 +113,7 @@ export function docsPathForSlug(
   const base = docsBasePath(
     docsLocaleFromSegment(locale) ?? DEFAULT_DOCS_LOCALE,
   );
-  return slug === "getting-started" ? `${base}/` : `${base}/${slug}/`;
+  return slug === DOCS_HOME_SLUG ? `${base}/` : `${base}/${slug}/`;
 }
 
 export function docsMarkdownPathForSlug(

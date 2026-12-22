@@ -12,7 +12,7 @@ import {
 } from "./docs-locale";
 
 export const CANONICAL_ALIASES: Record<string, string> = {
-  "/docs/getting-started": "/docs",
+  "/docs/index": "/docs",
 };
 
 export interface DocsAlternateLink {
