@@ -23,7 +23,11 @@ export async function expectQaText(
   const documents = (out as { documents?: unknown } | null)?.documents;
   if (!Array.isArray(documents))
     throw new Error("search-documents returned unreadable documents");
-  if (!documents.some((item) => (item as { title?: unknown })?.title === text))
+  if (
+    !documents.some(
+      (item) => (item as { title?: unknown } | null)?.title === text,
+    )
+  )
     throw new Error(
       `search-documents has no exact title ${JSON.stringify(text)}`,
     );
