@@ -3,16 +3,16 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const auditionAlternatives: AlternativesGuide = {
   slug: "audition",
-  lead: "Audition does two jobs in one window: it cleans up a voice, then mixes it into a finished show. Audacity is the free editor almost everyone has tried once, SoundCraft is a newcomer dressed like a recording studio, **and each of them takes one of those two jobs far more seriously than the other.**",
+  lead: "Audition lets you clean up a voice and mix it with music in the same app. Audacity has tools for steady background noise and SoundCraft has a full mixer, but **can either take an episode from a noisy recording to a finished show?**",
   overview:
     "Choose Audacity if you record and clean up voices. Choose SoundCraft if your recordings are already clean and you want to mix them properly with music. **Stay with Audition if you rescue difficult recordings for a living or trade projects with a team that uses Adobe’s apps.**",
   original: {
     intro:
       "Audition is Adobe’s audio editor for podcasts, dialogue and broadcast, on Mac and Windows. **Its strength is having the repair bench and the mixing desk side by side**, so you never leave to fix one bad word.",
     unique:
-      "Audition repairs and mixes in one app. You can **select a cough or a phone ring by its shape in the sound and take it out**, then carry on mixing without changing programs.",
-    good: "Audition puts noise cleanup, spectral repair and a full multitrack mixer in one app, and **your VST effects work in all of it**. If you edit video in Premiere Pro, it’s the audio tool made to sit beside it.",
-    bad: "**With Audition you’re renting, for one job, every month.** A few longtime users also feel it got worse once Adobe took it over.",
+      "Audition repairs and mixes in one app. In its spectral view, you can **select a beep by time and frequency** and work on it separately from the rest of the recording.",
+    good: "Audition puts noise cleanup, spectral repair and a full multitrack mixer in one app, and **it supports VST and VST3 effects**. If you edit video in Premiere Pro, it’s the audio tool made to sit beside it.",
+    bad: "**Audition requires a subscription**, even if you only need it for occasional repairs. Some longtime users say they preferred earlier versions.",
     slides: [
       {
         src: "/store-preview/guides/audition/audition-main.webp",
@@ -24,13 +24,13 @@ export const auditionAlternatives: AlternativesGuide = {
         src: "/store-preview/guides/audition/audition-spectral.webp",
         alt: "Audition’s spectral view of a voice recording, with one of two bright bars selected",
         caption:
-          "Audition’s spectral view shows pitch as height. We added two beeps to this narration, and they show up as bright bars you can select on their own, apart from the voice. Narration: Farthest North, LibriVox, public domain.",
+          "Audition’s spectral view shows frequency as height. We added two beeps to this narration, and they show up as bright bars you can select on their own, apart from the voice. Narration: Farthest North, LibriVox, public domain.",
       },
       {
         src: "/store-preview/guides/audition/audition-mixer.webp",
         alt: "Audition’s mixer while an episode plays, with the narrator’s meter high and the music lower",
         caption:
-          "The same episode playing in Audition’s mixer, with a fader, an EQ and effects for every track. The theme music sits well below the narrator.",
+          "The same episode playing in Audition’s mixer, with a fader, an EQ and effects for every track. The underscore is almost silent here. Narration: Farthest North, LibriVox, public domain. Music: Frost Waltz, Reawakening and Ascending the Vale by Kevin MacLeod (incompetech.com), CC BY 4.0.",
       },
     ],
     review: {
@@ -113,15 +113,15 @@ export const auditionAlternatives: AlternativesGuide = {
       intro:
         "Audacity is the free audio editor that has taught a generation to record and trim sound. **It’s the one to pick if your day is mostly voices**: record, clean, cut, export.",
       unique:
-        "**Of the three, only Audacity is both free and able to clean up a noisy voice.** Record a few seconds of silence, let Audacity learn the hiss from it, then apply that to the rest. Loud or changing noise won’t come out as cleanly.",
-      good: "Audacity records, repairs and mixes, and it can cut a sound out by pitch as well as time, much like Audition. **Audacity 4 lets you select several clips and move, trim or stretch them together**, which helps when you’re arranging a whole show.",
+        "**Audacity can learn the sound of steady hiss for free.** Its manual recommends selecting a stretch of noise without speech to build a noise profile, then applying noise reduction to the recording. Loud or changing noise won’t come out as cleanly.",
+      good: "In Audacity’s spectrogram we could select a beep separately from the voice, just as in Audition. We didn’t try removing it. **Audacity 4 lets you select several clips and move, trim or stretch them together**, which helps when you’re arranging a whole show.",
       bad: "**Audacity’s big redesign left some things behind.** Batch macros, the mixer panel and MIDI tracks aren’t in version 4.0, so if you process a folder of files every week, check before you upgrade. The version in our Store also leaves out outside plug-ins.",
       slides: [
         {
           src: "/store-preview/guides/audacity/main-audacity.webp",
           alt: "A narrated episode in Audacity 4, with a colored track each for the narrator, theme, underscore and closing music",
           caption:
-            "The same episode in Audacity 4. The green line on the theme is its volume, pulled down while the narrator speaks. Narration: Farthest North, LibriVox, public domain. Music: Frost Waltz, Reawakening and Ascending the Vale by Kevin MacLeod (incompetech.com), CC BY 4.0.",
+            "We joined the voice clips into one file before importing the episode into Audacity 4. The green line on the theme is its volume, pulled down while the narrator speaks. Narration: Farthest North, LibriVox, public domain. Music: Frost Waltz, Reawakening and Ascending the Vale by Kevin MacLeod (incompetech.com), CC BY 4.0.",
         },
       ],
       review: {
@@ -207,7 +207,7 @@ export const auditionAlternatives: AlternativesGuide = {
       unique:
         "**SoundCraft has a real mixing desk.** Send three voices to one shared reverb, group them on a single fader, and ride the level by hand while the app remembers every move.",
       good: "Each SoundCraft track takes a chain of effects, with a compressor, limiter, de-esser and reverb included. After each export it tells you how loud the show came out, and **software instruments can play along beside the narration**.",
-      bad: "**SoundCraft can’t rescue a bad recording.** Nothing in it learns a fan or a hum and removes it, and the Store version can’t record from a microphone. Its makers still call it pre-alpha, and it can cut the end off a very long recording if the session’s sample rate doesn’t match. Keep copies of anything that matters. Mixes come out as WAV, AIFF or FLAC, not MP3.",
+      bad: "**Match the session’s sample rate to long recordings.** SoundCraft cut the end off our 44.1 kHz recording in a 48 kHz session but kept it at 44.1 kHz. It lacks noise profiles, and the Store version can’t record from a microphone. Mixes come out as WAV, AIFF or FLAC, not MP3.",
       slides: [
         {
           src: "/store-preview/guides/audition/soundcraft-main.webp",
@@ -219,7 +219,7 @@ export const auditionAlternatives: AlternativesGuide = {
           src: "/store-preview/guides/audition/soundcraft-mixer.webp",
           alt: "The mixer in SoundCraft with a fader and an effects chain for each track",
           caption:
-            "The same episode in SoundCraft’s mixer. The voice has its own EQ, de-esser and compressor, and a maximizer sets the loudness of the whole show.",
+            "The same episode in SoundCraft’s mixer. The voice has its own EQ, de-esser and compressor, and a maximizer controls the level of the whole show. Narration: Farthest North, LibriVox, public domain. Music: Frost Waltz, Reawakening and Ascending the Vale by Kevin MacLeod (incompetech.com), CC BY 4.0.",
         },
       ],
       review: {
@@ -282,7 +282,7 @@ export const auditionAlternatives: AlternativesGuide = {
   },
   compatibility: {
     heading: "Can I keep working on my Audition sessions?",
-    body: "**Not as sessions. Bring the sound, not the project.** Export each track as its own WAV, all starting at the same moment, and drop them into Audacity or SoundCraft at the start of a new project. They’ll line up. Your cuts, fades and effects will be baked in, so keep the Audition session if you might need to change them.",
+    body: "**Keep the Audition session if you need editable cuts, fades or effects.** For Audacity or SoundCraft, export a WAV for each track from the same starting point and place them all at the start of the new project. Check the timing against a reference mix. We haven’t tried this transfer from Audition.",
     evidence: {
       label: "Exporting from Audition",
       href: "https://helpx.adobe.com/audition/desktop/saving-and-exporting/saving-exporting-files1.html",
