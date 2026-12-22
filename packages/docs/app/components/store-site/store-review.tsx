@@ -228,7 +228,9 @@ export function StoreReview({
           ) : (
             <section id="file-compatibility" className={section}>
               <h2 className={heading}>{compatibility.heading}</h2>
-              <p className={text}>{compatibility.body}</p>
+              <p className={text}>
+                <Highlights text={compatibility.body} />
+              </p>
               <a className={link} href={compatibility.evidence.href}>
                 {compatibility.evidence.label}
               </a>

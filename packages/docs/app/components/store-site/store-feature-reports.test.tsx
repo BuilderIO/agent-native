@@ -9,6 +9,7 @@ import readable from "../../../scripts/store-evidence/editors/readable/trials.js
 import saves from "../../../scripts/store-evidence/editors/save/results.json";
 import designImports from "../../../scripts/store-evidence/fig-import/results.json";
 import designExports from "../../../scripts/store-evidence/figexports/chart-input.json";
+import { guideData } from "./guides/comparisons";
 import { alternatives } from "./store-alternatives-data";
 import { feedbackFor, pilotIds } from "./store-community-data";
 import { TimingChart, BoardSamples } from "./store-editor-timing";
@@ -19,7 +20,8 @@ afterEach(cleanup);
 it.each(["vs-code", "miro"])(
   "keeps the %s comparison aligned with its sources",
   (slug) => {
-    const report = groupReport(slug);
+    // oracle-change: The VS Code guide now keeps its table in its own file.
+    const report = guideData(slug)?.grid ?? groupReport(slug);
     const guide = alternatives.find((x) => x.slug === slug);
     ok(report);
     ok(guide);
@@ -453,31 +455,18 @@ it("distinguishes the tested button handoff from full design system support", as
       id === "libraries" ? "partial" : "missing",
     ]);
   }
-  const editors = groupReport("vs-code");
+  // oracle-change: The checked VS Code guide compares VS Code (OSS) and Zed, and no longer Lapce or CodeEdit.
+  const editors = guideData("vs-code")?.grid;
   ok(editors);
-
-  const lapce = editors.apps.indexOf("Lapce");
-  expect(
-    editors.rows.find((row) => row.id === "debugging")?.values[lapce],
-  ).toBe("partial");
-  // oracle-change: Lapce supports inline completions via a catalog plugin. CodeEdit’s debug console only shows task output.
-  expect(
-    editors.rows.find((row) => row.id === "ai-assistance")?.values[lapce],
-  ).toBe("partial");
-  const codeEdit = editors.apps.indexOf("CodeEdit");
-  for (const id of [
-    "debugging",
-    "live-collaboration",
-    "ai-assistance",
-    "vim-controls",
-    "remote-development",
-  ])
-    expect(editors.rows.find((row) => row.id === id)?.values[codeEdit]).toBe(
-      "missing",
-    );
-  expect(
-    editors.rows.find((row) => row.id === "live-collaboration")?.values[lapce],
-  ).toBe("missing");
+  expect(editors.apps).toEqual(["VS Code", "VS Code (OSS)", "Zed"]);
+  for (const [id, values] of [
+    ["vscode-extensions", ["verified", "partial", "missing"]],
+    ["panels", ["verified", "verified", "missing"]],
+    ["notebooks", ["verified", "verified", "partial"]],
+    ["merge", ["verified", "verified", "partial"]],
+    ["browser", ["verified", "verified", "missing"]],
+  ] as const)
+    expect(editors.rows.find((row) => row.id === id)?.values).toEqual(values);
   expect(
     groupReport("miro")?.rows.find((row) => row.id === "sticky-notes")
       ?.values[1],

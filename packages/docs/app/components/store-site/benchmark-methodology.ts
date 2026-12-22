@@ -1,8 +1,4 @@
-import {
-  benchmarkIndex,
-  benchmarkMethodology,
-  codingStudy,
-} from "./benchmark-pages";
+import { benchmarkIndex, benchmarkMethodology } from "./benchmark-pages";
 import {
   benchmarkFields,
   defaults,
@@ -145,7 +141,6 @@ export const methodSections: MethodSection[] = [
         explanation:
           "We gave OpenCode and T3 Code the same scripted tool calls, including a failed edit and its repair. We checked that each client fixed the CSV export and preserved an existing filename and an untracked note. The script supplied the solution, so this test tells us how the clients handle errors.",
         sources: [
-          [codingStudy.title, codingStudy.path + codingStudy.hash],
           ["Recovery checks", evidence + "coding-tools/controls/README.md"],
         ],
       },
