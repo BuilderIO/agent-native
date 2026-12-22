@@ -241,11 +241,11 @@ export const tableplus: GuideData = {
       {
         id: "compare-structure",
         name: "Compare two database structures",
-        values: ["missing", "missing"],
-        note: "It’s an open request for TablePlus. DBeaver keeps this for Enterprise and Ultimate.",
+        values: ["missing", "partial"],
+        note: "It’s an open request for TablePlus. DBeaver lists the differences for free. The script that makes two databases match needs Enterprise or Ultimate.",
         sources: [
           "https://github.com/TablePlus/TablePlus/issues/3930",
-          "https://github.com/dbeaver/dbeaver/wiki/Schema-compare",
+          "https://github.com/dbeaver/dbeaver/wiki/Simple-Structure-Compare",
         ],
       },
       {
@@ -264,7 +264,7 @@ export const tableplus: GuideData = {
     {
       name: "TablePlus",
       love: "**People love how TablePlus looks and how quick it feels.** Several are glad they could pay once and keep it.",
-      miss: "**The free version’s limits annoy some people**, and others want to select and edit cells as they would in a spreadsheet.",
+      miss: "**The free version’s limits annoy some people.** Others asked to work with cells as they would in a spreadsheet, and TablePlus now lets you select, copy and paste a block of them.",
       quotes: [
         {
           text: "I've been using TablePlus for some years now and really like it. Well designed and fast.",
@@ -280,11 +280,6 @@ export const tableplus: GuideData = {
           text: "the free version has annoying limitations (how many tabs you can open at the same time) but it’s more than enough if you’re just getting started.",
           source: "Hacker News, 2023",
           href: "https://news.ycombinator.com/item?id=36919915",
-        },
-        {
-          text: "The one feature it's missing that I really want, and which I sometimes switch over to DbVisualizer for, is spreadsheet-style selection and editing.",
-          source: "Hacker News, 2022",
-          href: "https://news.ycombinator.com/item?id=30801089",
         },
       ],
     },
@@ -340,6 +335,12 @@ export const tableplus: GuideData = {
       "**Choose Beekeeper Studio for simplicity or HeidiSQL for a light native app.** DBeaver goes deepest. TablePro doesn’t have a finished Windows version yet.",
       "Download HeidiSQL",
       "https://www.heidisql.com/download.php",
+    ],
+    [
+      "Can I bring my TablePlus connections to DBeaver?",
+      "**No, you’ll need to enter each one again.** DBeaver imports connections from several other apps, but TablePlus isn’t on its list. Your data stays in your database either way. Copy across any saved queries you want to keep.",
+      "Apps DBeaver can import from",
+      "https://github.com/dbeaver/dbeaver/wiki/How-to-import-Connections-from-External-Tools",
     ],
     [
       "Who should stay with TablePlus?",

@@ -52,7 +52,7 @@ export const datagripAlternatives: AlternativesGuide = {
       unique:
         "**One free app reaches almost any SQL database.** If your work jumps between very different systems, you only have to learn DBeaver once.",
       good: "**Diagrams and query plans are free in DBeaver.** Your edits wait until you save them, and you can read the SQL first. It can finish a join as you type, and it asks before changing anything on a connection you mark as production.",
-      bad: "**DBeaver’s screen is crowded**, and it takes time to learn which buttons matter. Charts and MongoDB start with the Lite edition at $113 a year. Comparing databases needs Enterprise at $255.",
+      bad: "**DBeaver’s screen is crowded**, and it takes time to learn which buttons matter. Charts and MongoDB start with the Lite edition at $113 a year. DBeaver lists how two databases differ for free, but comparing their rows needs Enterprise at $255.",
       slides: [
         {
           src: "/store-preview/guides/datagrip/query-dbeaver.webp",

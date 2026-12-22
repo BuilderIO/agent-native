@@ -103,11 +103,11 @@ export const datagrip: GuideData = {
       {
         id: "compare-structure",
         name: "Compare two database structures",
-        values: ["verified", "missing"],
-        note: "DataGrip also writes the script that makes them match. DBeaver keeps this for Enterprise and Ultimate.",
+        values: ["verified", "partial"],
+        note: "Both list the differences. DataGrip also writes the script that makes them match, which DBeaver keeps for Enterprise and Ultimate.",
         sources: [
           "https://www.jetbrains.com/help/datagrip/differences-viewer-for-table-structures.html",
-          "https://github.com/dbeaver/dbeaver/wiki/Schema-compare",
+          "https://github.com/dbeaver/dbeaver/wiki/Simple-Structure-Compare",
         ],
       },
       {
@@ -348,9 +348,9 @@ export const datagrip: GuideData = {
     ],
     [
       "Will I lose my data if I leave DataGrip?",
-      "**No. Your data stays in your database, whichever app you open it with.** You’ll need to set up your connections again and copy over any SQL files you want to keep. You can run both apps side by side while you decide.",
-      "Connecting to a database in DBeaver",
-      "https://github.com/dbeaver/dbeaver/wiki/Create-Connection",
+      "**No. Your data stays in your database, whichever app you open it with.** DBeaver can import your DataGrip connections, but not their passwords, so keep those handy. Your SQL files open in either app, and you can run both side by side while you decide.",
+      "How DBeaver imports connections",
+      "https://github.com/dbeaver/dbeaver/wiki/How-to-import-Connections-from-External-Tools",
     ],
     [
       "Who should stay with DataGrip?",
