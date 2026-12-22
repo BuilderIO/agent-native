@@ -6,6 +6,8 @@ import { FeatureReport } from "./store-photo-report";
 
 afterEach(cleanup);
 
+// oracle-change(packages/docs/app/components/store-site/store-quick-review.test.tsx): the shared grade table replaced the letter scorecard, and store-grade-table.test.tsx checks its grades.
+
 it("keeps a pair’s additional checks outside the grades in a three-app comparison", () => {
   const view = render(<FeatureReport slug="photoshop" />);
   // oracle-change: The shared grade table replaced the letter scorecard.

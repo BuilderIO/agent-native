@@ -161,9 +161,12 @@ it.each(Object.entries(samples))(
   async (name, id) => {
     const { container: card } = await showFeedback(name);
     // oracle-change: One block holds the count bar, what users love and what they miss.
-    if (name !== "CodeEdit")
-      for (const label of ["Users love", "Users miss"])
-        expect(within(card).getByRole("heading", { name: label })).toBeTruthy();
+    const headings = within(card)
+      .queryAllByRole("heading", { level: 4 })
+      .map((heading) => heading.textContent);
+    expect(headings).toEqual(
+      name === "CodeEdit" ? [] : ["Users love", "Users miss"],
+    );
     {
       const sources = counts[id];
       const links = Array.from(card.querySelectorAll("a"), (link) =>

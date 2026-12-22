@@ -31,6 +31,7 @@ import {
   canPromote,
   groupForApp,
 } from "./store-content";
+import { Customization } from "./store-customization";
 import { compositorSlides } from "./store-design-comparisons";
 import { openPencilSlides } from "./store-design-comparisons";
 import { development } from "./store-development";
@@ -89,7 +90,6 @@ import { themedTiles } from "./store-palettes";
 import { StoreDisclaimer } from "./store-parts";
 import { FeatureReport } from "./store-photo-report";
 import { featureReport } from "./store-photo-report-data";
-import { Customization } from "./store-customization";
 import { recommendations } from "./store-recommendations";
 import { reviewCopy } from "./store-review-data";
 import { notGraded } from "./store-scoring";
@@ -860,7 +860,7 @@ const sectionCopy = {
   features: "Features",
   development: "Development",
   performance: "Performance",
-  review: ": the full review",
+  review: "See our {{app}} breakdown",
   further: "Further reading",
 };
 
@@ -1093,7 +1093,7 @@ function AppSections({
                       to={review.path}
                       className="inline-flex items-center gap-2 rounded-lg border border-[var(--b-border-default)] px-4 py-2 text-sm font-medium hover:border-[var(--b-text-secondary)]"
                     >
-                      {name + " vs " + guide.name + sectionCopy.review}
+                      {sectionCopy.review.replace("{{app}}", name)}
                       <IconArrowRight size={16} aria-hidden />
                     </Link>
                   )}
@@ -1677,7 +1677,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
             ...(english && guide.slug === "claude-code"
               ? [
                   {
-                    name: "T3 Code vs. OpenCode",
+                    name: ["T3 Code", "OpenCode"].join(" vs. "),
                     path: codingStudy.path + codingStudy.hash,
                     icon: <AppIcon app={primary} size={29} />,
                   },

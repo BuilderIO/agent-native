@@ -9,6 +9,7 @@ import { FeedbackMethod, UserFeedback } from "./store-community";
 import { feedbackFor } from "./store-community-data";
 import { ComparisonQuestions } from "./store-comparison-questions";
 import { storeApps } from "./store-content";
+import { Customization } from "./store-customization";
 import { development } from "./store-development";
 import { Development } from "./store-development-chart";
 import { EditorLabel } from "./store-editor-label";
@@ -30,7 +31,6 @@ import { StoreActions } from "./store-open";
 import { StoreDisclaimer } from "./store-parts";
 import { FeatureReport } from "./store-photo-report";
 import { evidenceUrl } from "./store-photo-report-data";
-import { Customization } from "./store-customization";
 import { reviewCopy as copy } from "./store-review-data";
 import { AppIcon } from "./store-tiles";
 
@@ -41,7 +41,7 @@ const section =
 const heading = "m-0 text-2xl font-medium tracking-tight";
 const link = "w-fit text-sm font-medium underline! underline-offset-4";
 const words = {
-  features: "Compare every alternative to ", // i18n-ignore: English review routes only.
+  features: "Compare every alternative to ",
   verdict: "Would we switch?", // i18n-ignore: English review routes only.
 };
 

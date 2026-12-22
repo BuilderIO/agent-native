@@ -25,12 +25,9 @@ export type Feedback = {
   name: string;
   period: string;
   sources: { label: string; counts: [number, number, number] }[];
-  /** What people love and what they miss, a sentence or two each. */
   love?: string;
   miss?: string;
-  /** One summary, for reports that don't split into love and miss. */
   takeaway?: string;
-  /** Exact words, each linked to its post. */
   quotes?: { text: string; source: string; href: string }[];
   href: string;
 };

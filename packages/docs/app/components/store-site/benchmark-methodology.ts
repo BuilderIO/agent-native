@@ -157,16 +157,8 @@ export const methodSections: MethodSection[] = [
         explanation:
           "The ranking covers selected comparisons. Each guide uses the default weights above. Changing the weights updates the rankings only. Each original has its own task list, so compare alternatives for the same job first.",
         sources: [
-          ["Guide grading code", components + "store-guide-scores.tsx"],
+          ["Guide grading code", components + "store-grade-table.tsx"],
           ["Comparison guides", "/apps/alternatives/"],
-        ],
-      },
-      {
-        topic: "Feature coverage grades",
-        explanation:
-          "The feature grade beside each app in Pricing and feature coverage skips unverified features. When we can compare additional features, they count for 25% of that grade. The overall score uses the core feature checks above.",
-        sources: [
-          ["Feature grading code", components + "store-quick-review.tsx"],
         ],
       },
     ],

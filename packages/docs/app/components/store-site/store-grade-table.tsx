@@ -9,10 +9,9 @@ import { validSeries } from "./store-performance-reading";
 import { notGraded, type RankingRows } from "./store-scoring";
 import { AppIcon } from "./store-tiles";
 
-// i18n-ignore: English comparison guides and reviews.
 const copy = {
   app: "App",
-  label: "Grades for each app",
+  table: "Grades for each app",
   note: "An app gets an overall grade once it has a grade in every category.",
   columns: [
     "Overall",
@@ -44,12 +43,10 @@ type Cell = {
 export type GradedProduct = {
   id?: string;
   name: string;
-  /** The name in the price and customization tables, when it differs. */
   listed: string;
   icon: ReactNode;
   href?: string | undefined;
   overall: number | null;
-  /** Features, compatibility, performance, user feedback, development. */
   cells: Cell[];
 };
 
@@ -67,7 +64,6 @@ function appIcon(src: string) {
   );
 }
 
-/** The original's row. Nobody has graded its features, files or development. */
 export function originalGrades(
   name: string,
   listed: string,
@@ -146,13 +142,12 @@ const cell =
   "flex h-14 items-center px-3 no-underline! hover:bg-[var(--b-bg-raised)]";
 const plain = "text-xs leading-snug text-[var(--b-text-secondary)]";
 
-/** One row per product with the same columns on every guide and review. */
 export function GradeTable({ products }: { products: GradedProduct[] }) {
   return (
     <div>
       <div
         role="region"
-        aria-label={copy.label}
+        aria-label={copy.table}
         tabIndex={0}
         className="overflow-x-auto rounded-xl border border-[var(--b-border-subtle)]"
       >
@@ -182,7 +177,7 @@ export function GradeTable({ products }: { products: GradedProduct[] }) {
         </table>
       </div>
       {products.some(({ overall }) => overall === null) && (
-        <p className="mt-3 mb-0 text-sm text-[var(--b-text-secondary)]">
+        <p className="mt-3 mb-6 text-sm text-[var(--b-text-secondary)]">
           {copy.note}
         </p>
       )}

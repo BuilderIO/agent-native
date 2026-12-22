@@ -27,7 +27,6 @@ export function fitScore(row: RankedApp, weights: number[]) {
     project ? (project.archived ? 0 : (project.active * 100) / 12) : null,
     row.feedback,
   ];
-  // No measured performance, no overall grade.
   const sum =
     row.performance === null
       ? 0

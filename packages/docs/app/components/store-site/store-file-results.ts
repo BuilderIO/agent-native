@@ -94,7 +94,6 @@ export function compatibilityResults(cases: string) {
       ? fileResult(row.app)
       : undefined;
     const result = fitScore({ ...row, compatibility }, defaults);
-    // A guide shows an overall grade only when every category has one.
     return result.values.includes(null) ? { ...result, score: null } : result;
   }
   return { fileResult, officeCases, guideScore };

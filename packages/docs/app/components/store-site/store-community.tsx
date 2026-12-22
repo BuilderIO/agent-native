@@ -71,7 +71,6 @@ export function sentimentIndex(id: Id) {
   return { id, ...communityScore(communitySample(id).sources) };
 }
 
-/** What people say about one product. Every guide and review draws it here. */
 export function UserFeedback({
   id,
   name,
@@ -87,7 +86,6 @@ export function UserFeedback({
   const Label = Heading === "h3" ? "h4" : "h5";
   const label = "mt-0 mb-1.5 text-base font-medium";
   const body = "m-0 leading-relaxed text-[var(--b-text-secondary)]";
-  // The chart counts the sources the grade counts, or every source if none qualify.
   const graded = benchmarkSources(sources);
   const linked = sources.filter((source) => source.href);
   const topics = [

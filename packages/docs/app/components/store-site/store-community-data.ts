@@ -142,7 +142,6 @@ export function communitySample(id: Id) {
   return { name, icon, love: praise, miss: criticism, sources, href };
 }
 
-// i18n-ignore: English editorial edition only.
 export const feedbackLabels = { love: "Users love", miss: "Users miss" };
 
 export function feedbackMarkdown({
@@ -165,11 +164,9 @@ export function feedbackMarkdown({
 
 export type Reports = Omit<Feedback, "period" | "sources" | "href"> & {
   sources: (Feedback["sources"][number] & { href?: string })[];
-  /** One link for every source, when they don't have their own. */
   href?: string;
 };
 
-/** A product's reports, from the guide's own fieldwork or the shared sample. */
 export function feedbackFor(
   fieldwork: Pick<Fieldwork, "feedback"> | undefined,
   ...names: string[]

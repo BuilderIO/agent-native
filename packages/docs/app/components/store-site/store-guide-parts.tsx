@@ -9,7 +9,6 @@ import { Highlights } from "./store-highlights";
 import { reviewCopy } from "./store-review-data";
 import { useStorePath } from "./store-site-flag";
 
-// i18n-ignore: English comparison guides and reviews.
 const copy = {
   nav: "On this page",
   method: "Sources and grading",
@@ -23,7 +22,6 @@ const section =
   "min-w-0 scroll-mt-32 border-t border-[var(--b-border-subtle)] pt-8";
 const heading = "m-0 text-2xl font-medium tracking-tight";
 
-// Guides and reviews list the same sections in the same order.
 const sectionLabels = {
   interface: "The apps",
   matrix: "Features",
@@ -167,7 +165,6 @@ export function Prices({
   );
 }
 
-/** The grading rules, folded. `children` adds a page's own sources. */
 export function HowWeGrade({ children }: { children: ReactNode }) {
   const path = useStorePath();
   const text = "m-0 max-w-[80ch] leading-relaxed";
