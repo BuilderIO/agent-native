@@ -30,9 +30,9 @@ export const deckcraft: AppGuide = {
   originalLead: "/store-preview/guides/powerpoint/galaxy-powerpoint.webp",
   verdict: {
     intro:
-      "DeckCraft is easy to trust with writing a talk and harder to trust with giving one. It opened every one of the 26 public PowerPoint decks we compared, and the decks we saved kept nearly all their words and notes. What catches people out is fonts, and what happens once the show starts.",
+      "DeckCraft is easy to trust with writing a talk and harder to trust with giving one. Its command-line tool opened every one of the 26 public PowerPoint decks we compared, and the decks we saved kept nearly all their words and notes. What catches people out is fonts, and what happens once the show starts.",
     good: [
-      "**Your words and notes come back intact.** We saved 30 public decks with DeckCraft. The words matched in 29 of them and the speaker notes in all 30. Four that we then opened in PowerPoint for Mac showed no repair message.",
+      "**Your words and notes come back intact.** We saved 30 public decks with DeckCraft’s command-line tool. The words matched in 29 of them and the speaker notes in all 30. Four that we then opened in PowerPoint for Mac showed no repair message.",
       "**Everyday edits take no searching.** Home, Insert, Transitions, Animations and Slide Show are where PowerPoint puts them. The slide sorter shows the whole deck, and Replace Fonts changes a font everywhere at once.",
       "**There’s nothing to sign up for.** You don’t need an account or a subscription, there’s no built-in AI assistant, and the desktop app works offline on Mac, Windows and Linux.",
     ],

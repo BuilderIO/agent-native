@@ -1,8 +1,6 @@
 import { acrobatAlternatives } from "../alternatives/acrobat";
 import { amplitudeAlternatives } from "../alternatives/amplitude";
 import { appleNotesAlternatives } from "../alternatives/apple-notes";
-import { gmailAlternatives } from "../alternatives/gmail";
-import { googleCalendarAlternatives } from "../alternatives/google-calendar";
 import { googleDocsAlternatives } from "../alternatives/google-docs";
 import { notionAlternatives } from "../alternatives/notion";
 import { onenoteAlternatives } from "../alternatives/onenote";
@@ -22,8 +20,6 @@ import { wordcraft } from "../apps/wordcraft";
 import { acrobat as acrobatData } from "../comparisons/acrobat";
 import { amplitude as amplitudeData } from "../comparisons/amplitude";
 import { appleNotes as appleNotesData } from "../comparisons/apple-notes";
-import { gmail as gmailData } from "../comparisons/gmail";
-import { googleCalendar as googleCalendarData } from "../comparisons/google-calendar";
 import { googleDocs as googleDocsData } from "../comparisons/google-docs";
 import { notion as notionData } from "../comparisons/notion";
 import { onenote as onenoteData } from "../comparisons/onenote";
@@ -34,8 +30,6 @@ import { word as wordData } from "../comparisons/word";
 import { acrobat } from "../originals/acrobat";
 import { amplitude } from "../originals/amplitude";
 import { appleNotes } from "../originals/apple-notes";
-import { gmail } from "../originals/gmail";
-import { googleCalendar } from "../originals/google-calendar";
 import { googleDocs } from "../originals/google-docs";
 import { notion } from "../originals/notion";
 import { onenote } from "../originals/onenote";
@@ -50,8 +44,6 @@ export const documentsNotes: GuideGroup = {
     acrobat,
     amplitude,
     appleNotes,
-    gmail,
-    googleCalendar,
     googleDocs,
     notion,
     onenote,
@@ -75,8 +67,6 @@ export const documentsNotes: GuideGroup = {
     acrobatAlternatives,
     amplitudeAlternatives,
     appleNotesAlternatives,
-    gmailAlternatives,
-    googleCalendarAlternatives,
     googleDocsAlternatives,
     notionAlternatives,
     onenoteAlternatives,
@@ -89,8 +79,6 @@ export const documentsNotes: GuideGroup = {
     acrobatData,
     amplitudeData,
     appleNotesData,
-    gmailData,
-    googleCalendarData,
     googleDocsData,
     notionData,
     onenoteData,

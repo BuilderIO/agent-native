@@ -36,23 +36,7 @@ export const word: OriginalGuide = {
   ],
   plans:
     "Microsoft 365 Personal costs $9.99 a month or $99.99 a year in the US, for one person. It includes desktop Word and the other Office apps. Microsoft was offering a lower first-year price when we checked in December 2026. Office Home 2024 is a one-time purchase of $179.99 for one PC or Mac, with Word, Excel, PowerPoint and OneNote. Word for the web is free with a Microsoft account and has fewer features.",
-  choices: [
-    [
-      "LibreOffice Writer",
-      "https://www.libreoffice.org/discover/writer/",
-      "for books, theses and other long documents of your own",
-    ],
-    [
-      "ONLYOFFICE Document Editor",
-      "https://www.onlyoffice.com/desktop.aspx",
-      "for everyday Word files, or live editing without Google or Microsoft",
-    ],
-    [
-      "GenOffice Docs",
-      "https://github.com/genspark-ai/genoffice",
-      "for an AI assistant that edits the page",
-    ],
-  ],
+  choices: [],
   guideLink: "Compare free Microsoft Word alternatives",
   studies: [
     {

@@ -5,7 +5,7 @@ export const googleDocsAlternatives: AlternativesGuide = {
   slug: "google-docs",
   lead: "Google Docs made writing together feel effortless. So why leave? Usually because you want your files on your own computer, or because a thesis or contract needs more exact formatting.",
   overview:
-    "WordCraft, LibreOffice Writer, ONLYOFFICE and GenOffice Docs are free and work without a Google Account. In return, most of them give up the thing Google Docs does best, which is letting several people type at once. We used the four desktop apps ourselves. For Google Docs we relied on Google’s own documentation and what people report.",
+    "WordCraft, LibreOffice Writer, ONLYOFFICE and GenOffice Docs are free and work without a Google Account. In return, most of them give up the thing Google Docs does best, which is letting several people type at once. We tested ONLYOFFICE in its own window, and WordCraft, LibreOffice Writer and GenOffice Docs with their command-line tools. For Google Docs we relied on Google’s own documentation and what people report.",
   original: {
     intro:
       "Google Docs is a free word processor in the browser, made for several people working on the same page.",

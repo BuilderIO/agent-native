@@ -52,7 +52,7 @@ export const notecraft: AppGuide = {
     "NoteCraft gives you OneNote’s layout in files you own. You give up shared editing, an iPhone or iPad app and dependable handwriting.",
   compatibility: {
     heading: "Can NoteCraft open my OneNote notebooks?",
-    body: "Yes. **NoteCraft converted all five real notebooks we gave it, and two of them held more than a thousand pictures each.** On both marked-up pages we checked, though, underlines and highlights sat about two lines above their words. A few pictures or files were missing from two of the notebooks. Password-protected sections and page dates don’t come across, and tags survive only in simple sections. To get a notebook out, use OneNote on the web for a personal account, or OneNote for Windows for a work or school one. On a Mac, copy a work notebook’s sections into a personal one first. Keep the original.",
+    body: "Yes. **NoteCraft’s import tool converted all five real notebooks we gave it, and two of them held more than a thousand pictures each.** On both marked-up pages we checked, though, underlines and highlights sat about two lines above their words. A few pictures or files were missing from two of the notebooks. Password-protected sections and page dates don’t come across, and tags survive only in simple sections. To get a notebook out, use OneNote on the web for a personal account, or OneNote for Windows for a work or school one. On a Mac, copy a work notebook’s sections into a personal one first. Keep the original.",
     evidence: {
       label: "What NoteCraft brings in from OneNote",
       href: "https://github.com/AlienTechSoftware/notecraft#readme",
@@ -152,7 +152,7 @@ export const notecraft: AppGuide = {
   ],
   notes: {
     "open-onenote":
-      "NoteCraft converted all five real notebooks we gave it, but pen marks sat about two lines too high on both pages we checked.",
+      "NoteCraft’s import tool converted all five real notebooks we gave it, but pen marks sat about two lines too high on both pages we checked.",
     "take-out":
       "OneNote saves notebooks in its own format. The web version does this for personal accounts only, and OneNote for Windows can do it for work and school ones. In NoteCraft, every page is already an ordinary file.",
     "edit-together": "NoteCraft can’t merge two people’s edits.",

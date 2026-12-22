@@ -27,7 +27,7 @@ export const onenote: GuideData = {
           "https://github.com/AlienTechSoftware/notecraft",
           "https://affine.pro/download",
         ],
-        note: "NoteCraft converted all five real notebooks we gave it, but pen marks sat about two lines too high on both pages we checked. AFFiNE’s importer is experimental and needs its desktop app. We haven’t tried it.",
+        note: "NoteCraft’s import tool converted all five real notebooks we gave it, but pen marks sat about two lines too high on both pages we checked. AFFiNE’s importer is experimental and needs its desktop app. We haven’t tried it.",
         tested: [1],
       },
       {

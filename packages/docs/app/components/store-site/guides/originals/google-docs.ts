@@ -50,23 +50,7 @@ export const googleDocs: OriginalGuide = {
   ],
   plans:
     "Google Docs is free with a Google Account. Some features, including Gemini, need a paid plan, which covers Google’s other work apps too. Checked in December 2026.",
-  choices: [
-    [
-      "LibreOffice Writer",
-      "https://www.libreoffice.org/discover/writer/",
-      "for books, theses and other long documents of your own",
-    ],
-    [
-      "ONLYOFFICE Document Editor",
-      "https://www.onlyoffice.com/desktop.aspx",
-      "for everyday Word files, or live editing without Google or Microsoft",
-    ],
-    [
-      "GenOffice Docs",
-      "https://github.com/genspark-ai/genoffice",
-      "for an AI assistant that edits the page",
-    ],
-  ],
+  choices: [],
   guideLink: "Compare free Google Docs alternatives",
   studies: [],
 };

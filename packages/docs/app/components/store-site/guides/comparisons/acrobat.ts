@@ -10,7 +10,7 @@ export const acrobat: GuideData = {
         id: "edit-text",
         name: "Change existing text",
         values: ["verified", "partial"],
-        note: "Swapping a word worked on five pages in four files, though bullets and indents shifted on one. PdfCraft wouldn’t change a signed file. Its makers list reliable text editing as thin or missing.",
+        note: "Swapping a word with PdfCraft’s command-line tool worked on five pages in four files, though bullets and indents shifted on one. PdfCraft wouldn’t change a signed file. Its makers list reliable text editing as thin or missing.",
         sources: [
           "https://helpx.adobe.com/acrobat/web/edit-pdfs/edit-text-images-and-objects/edit-text.html",
           "https://github.com/storytold/pdfcraft/blob/v0.23.2/README.md",
@@ -124,7 +124,7 @@ export const acrobat: GuideData = {
         id: "sign-documents",
         name: "Sign a document",
         values: ["verified", "verified"],
-        note: "PdfCraft can add a signature or sign with a certificate. Our test certificate signature was intact in another program, but other people’s PDF readers don’t trust a certificate you make yourself.",
+        note: "PdfCraft can add a signature or sign with a certificate. A test certificate signature we made with its command-line tool was intact in another program, but other people’s PDF readers don’t trust a certificate you make yourself.",
         sources: [
           "https://helpx.adobe.com/reader/desktop/sign-pdfs.html",
           "https://github.com/storytold/pdfcraft/blob/v0.23.2/README.md",

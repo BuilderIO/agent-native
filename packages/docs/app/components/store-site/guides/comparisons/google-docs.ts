@@ -499,4 +499,6 @@ export const googleDocs: GuideData = {
       "https://workspace.google.com/products/docs/",
     ],
   ],
+  takeaway:
+    "**It depends on whether you write alone.** Alone, choose LibreOffice Writer for long work or WordCraft for Word-style pages. Together, choose ONLYOFFICE, connected to a cloud service or your own server. **Stay with Google Docs if you write with other people most days.**",
 };

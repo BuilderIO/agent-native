@@ -58,7 +58,7 @@ export const pdfcraft: AppGuide = {
     "For everyday PDF work, mostly. **Acrobat is ahead where a mistake costs you**: rewriting text, Word files, redaction and proof of when you signed. PdfCraft also can’t scan straight from a scanner.",
   compatibility: {
     heading: "Will other people be able to open your PDFs?",
-    body: "They should. We turned and deleted pages in 35 public PDFs, and every saved copy opened in another PDF reader with its text intact. **We haven’t opened those copies in Acrobat itself**, so check important files there, or in the free Acrobat Reader, before you send them.",
+    body: "They should. We turned and deleted pages in 35 public PDFs with PdfCraft’s command-line tool, and every saved copy opened in another PDF reader with its text intact. **We haven’t opened those copies in Acrobat itself**, so check important files there, or in the free Acrobat Reader, before you send them.",
     evidence: {
       label: "PdfCraft on what’s ready and what isn’t",
       href: "https://github.com/storytold/pdfcraft/blob/v0.23.2/README.md",
@@ -74,7 +74,7 @@ export const pdfcraft: AppGuide = {
       kind: "images",
       id: "edit-text",
       heading: "Can PdfCraft edit the text in a PDF?",
-      body: "Yes, for small fixes. Turn on editing and each block of text gets a box you can click, much like Acrobat. **For more than a sentence or two, go back to the document the PDF was made from.** **Works well:** A date, a price, a typo. When we swapped a word throughout a page, it kept its font on all five pages we tried. **Falls short:** Bullets and indents shifted on one of those pages. PdfCraft only uses installed fonts that are openly licensed, so new text may not match a document set in a commercial font. Its makers list reliable text editing as unfinished.",
+      body: "Yes, for small fixes. Turn on editing and each block of text gets a box you can click, much like Acrobat. **For more than a sentence or two, go back to the document the PDF was made from.** **Works well:** A date, a price, a typo. When we swapped a word throughout a page with its command-line tool, it kept its font on all five pages we tried. **Falls short:** Bullets and indents shifted on one of those pages. PdfCraft only uses installed fonts that are openly licensed, so new text may not match a document set in a commercial font. Its makers list reliable text editing as unfinished.",
       images: [
         {
           label: "PdfCraft",
@@ -108,7 +108,7 @@ export const pdfcraft: AppGuide = {
       kind: "images",
       id: "forms",
       heading: "Can PdfCraft fill in and sign a form?",
-      body: "Yes. Click a box and type, then use Fill & Sign to add your signature and the date. We filled in three US government forms, and **the answers were still there in another PDF reader**. **Works well:** We also signed a PDF with a digital certificate we made ourselves, and added a box for someone else to fill in. Both held up outside PdfCraft. **Falls short:** It can’t add a trusted timestamp, which proves when you signed. Some older official forms need Adobe’s own software, so keep the free Acrobat Reader for those.",
+      body: "Yes. Click a box and type, then use Fill & Sign to add your signature and the date. Separately, we filled in three US government forms with PdfCraft’s command-line tool, and **the answers were still there in another PDF reader**. **Works well:** With the same tool, we also signed a PDF with a digital certificate we made ourselves, and added a box for someone else to fill in. Both held up outside PdfCraft. **Falls short:** It can’t add a trusted timestamp, which proves when you signed. Some older official forms need Adobe’s own software, so keep the free Acrobat Reader for those.",
       images: [
         {
           label: "PdfCraft",
@@ -137,7 +137,7 @@ export const pdfcraft: AppGuide = {
       kind: "images",
       id: "pages",
       heading: "Can PdfCraft combine, split and rearrange pages?",
-      body: "This is where PdfCraft shines. Organize pages lays the whole document out like prints on a table, and you drag, turn or delete pages. A reviewer at XDA says it’s “probably one of the tools I rely on most”. **Works well:** Combined files each get a bookmark, and keep the bookmarks they had. When we split a 200-page book into ten files, every page looked the same. **Falls short:** **Saving changes the file you opened**, so make a copy first if you want to keep the original. After our split, the text behind some pages, used for searching and copying, had changed slightly.",
+      body: "This is where PdfCraft shines. Organize pages lays the whole document out like prints on a table, and you drag, turn or delete pages. A reviewer at XDA says it’s “probably one of the tools I rely on most”. **Works well:** Combined files each get a bookmark, and keep the bookmarks they had. When we split a 200-page book into ten files with its command-line tool, every page looked the same. **Falls short:** **Saving changes the file you opened**, so make a copy first if you want to keep the original. After our split, the text behind some pages, used for searching and copying, had changed slightly.",
       images: [
         {
           label: "PdfCraft",
