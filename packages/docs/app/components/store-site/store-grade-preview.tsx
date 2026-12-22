@@ -27,9 +27,6 @@ import {
 const copy = {
   can: "What {{app}} can do",
   releases: "{{app}} had ",
-  everyMonth:
-    "{{app}} had a public release in every one of the {{n}} months we counted",
-  firstMonth: "{{app}} had a public release in its first full month",
   noReleases: "We haven’t found a public release history for {{app}}.",
   tooFewMonths:
     "We could check too few months of {{app}}’s releases to grade them.",
@@ -100,6 +97,7 @@ export function GradeLink({
   href,
   go,
   panel,
+  side = "top",
   className = "",
   children,
 }: {
@@ -108,6 +106,8 @@ export function GradeLink({
   href: string;
   go: string;
   panel: ReactNode;
+  /** Where the panel opens when there's room. A table's goes below its row. */
+  side?: "top" | "bottom";
   className?: string;
   children: ReactNode;
 }) {
@@ -126,7 +126,12 @@ export function GradeLink({
       if (!from) return;
       const above = from.top - popover.offsetHeight;
       const edge = document.documentElement.clientWidth - 16;
-      popover.style.top = (above > 72 ? above : from.bottom) + "px";
+      const fits = {
+        top: above > 72,
+        bottom: from.bottom + popover.offsetHeight < innerHeight,
+      };
+      const up = side === "top" ? fits.top : !fits.bottom && fits.top;
+      popover.style.top = (up ? above : from.bottom) + "px";
       popover.style.left =
         Math.max(16, Math.min(from.left - 16, edge - popover.offsetWidth)) +
         "px";
@@ -155,7 +160,7 @@ export function GradeLink({
       removeEventListener("scroll", place, true);
       removeEventListener("resize", place);
     };
-  }, [open]);
+  }, [open, side]);
   const later = (next: boolean) => {
     clearTimeout(timer.current);
     timer.current = setTimeout(() => setOpen(next), 120);
@@ -327,23 +332,11 @@ function DevelopmentPanel({
   );
 }
 function releaseLine(item: ProductDevelopment) {
-  const {
-    counted = 0,
-    unknown = 0,
-    released,
-    first,
-    unversioned,
-  } = item.releases ?? {};
-  const known = counted - unknown;
-  if (item.score === null) {
-    if (unversioned) return copy.noVersions;
-    if (!item.releases) return copy.noReleases;
-    return first && !counted ? copy.noMonth : copy.tooFewMonths;
-  }
-  if (released !== known) return copy.releases + releaseSummary(item);
-  return known === 1
-    ? copy.firstMonth
-    : copy.everyMonth.replace("{{n}}", String(known));
+  const { counted, first, unversioned } = item.releases ?? {};
+  if (item.score !== null) return copy.releases + releaseSummary(item);
+  if (unversioned) return copy.noVersions;
+  if (!item.releases) return copy.noReleases;
+  return first && !counted ? copy.noMonth : copy.tooFewMonths;
 }
 const shortMonth = (month: string) =>
   new Date(month + "-01T00:00:00Z").toLocaleDateString("en-US", {
