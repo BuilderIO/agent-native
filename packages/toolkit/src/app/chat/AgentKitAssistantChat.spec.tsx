@@ -7972,6 +7972,54 @@ describe("AgentKitAssistantChat host behavior", () => {
     });
   });
 
+  it("shows the setup card when deferred replay is refused for missing setup", async () => {
+    const threadId = chatMocks.threadId;
+    const encodedThreadId = Array.from(threadId, (character) =>
+      character.codePointAt(0)!.toString(16),
+    ).join("-");
+    const stateKey = `agentkit-deferred-provider-submissions:${encodedThreadId}`;
+    chatMocks.readiness = {
+      canChat: true,
+      missing: false,
+      setupHint: false,
+      answerRevision: 1,
+      state: "configured",
+    };
+    chatMocks.appState.set(stateKey, {
+      version: 1,
+      threadId,
+      submissions: [
+        {
+          id: "deferred-setup-refusal",
+          threadId,
+          text: "Send this after reconnecting",
+          fileParts: [],
+          references: [],
+          composerOptions: {},
+          options: {},
+        },
+      ],
+    });
+    chatMocks.control.sendMessage.mockRejectedValueOnce(
+      Object.assign(new Error("Setup required"), {
+        code: "AGENT_CHAT_AI_SETUP_REQUIRED",
+        state: "missing",
+        status: 403,
+      }),
+    );
+
+    await mount(baseProps());
+    await flush();
+
+    await vi.waitFor(() =>
+      expect(
+        container.querySelector('[data-testid="builder-setup-card"]'),
+      ).not.toBeNull(),
+    );
+    expect(chatMocks.setupCardProps).toMatchObject({ attached: true });
+    expect(chatMocks.providerGateProps).toBeNull();
+  });
+
   it("keeps a failed deferred send visible until the user retries or dismisses it", async () => {
     const threadId = chatMocks.threadId;
     const encodedThreadId = Array.from(threadId, (character) =>

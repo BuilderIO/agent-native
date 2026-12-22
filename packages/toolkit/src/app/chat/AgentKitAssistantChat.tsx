@@ -4708,6 +4708,10 @@ const AgentKitAssistantChatBody = forwardRef<
         setDeferredProviderSubmissionFailureId(null);
         setPendingProviderSubmissionVersion((version) => version + 1);
       } catch (error) {
+        if (active) {
+          rememberServerSetupRefusal(error);
+          dispatchSetupRequiredEvent(error, props.tabId, threadId);
+        }
         if (isSubmissionExpiredError(error)) {
           const submissions = await updateDeferredProviderSubmissions(
             threadId,
@@ -4819,8 +4823,10 @@ const AgentKitAssistantChatBody = forwardRef<
     dispatch,
     isRestoring,
     pendingProviderSubmissionVersion,
+    rememberServerSetupRefusal,
     scheduleProviderSubmissionRetry,
     setupMissing,
+    props.tabId,
     props.getThreadSnapshot,
     thread.messages,
     thread.queuedMessages,

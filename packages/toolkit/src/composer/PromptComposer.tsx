@@ -1242,7 +1242,21 @@ function PromptComposerInner({
       setEngineNoticeDismissed(false);
     }
   }, [composerModelListUnavailable, engineState]);
-  const modelListNotice = composerModelListUnavailable && !sendCheckFailed;
+  const modelListNotice =
+    composerModelListUnavailable &&
+    (!setupCardVisible ||
+      (hideProviderStatusNotice && engineState === "unavailable"));
+  const showEngineNotice =
+    modelListNotice ||
+    (!setupCardVisible &&
+      engineState === "unavailable" &&
+      !hideProviderStatusNotice) ||
+    (sendCheckFailed &&
+      !(
+        hideProviderStatusNotice &&
+        engineState === "unavailable" &&
+        !modelListNotice
+      ));
   const retryEngineStatus = useCallback(() => {
     setSendCheckFailed(false);
     if (typeof window !== "undefined") {
@@ -1370,11 +1384,7 @@ function PromptComposerInner({
             {t("agentChat.setup.connectToChat")}
           </ComposerNotice>
         ) : null}
-        {(sendCheckFailed ||
-          (!setupCardVisible &&
-            (composerModelListUnavailable ||
-              (engineState === "unavailable" && !hideProviderStatusNotice)))) &&
-        !engineNoticeDismissed ? (
+        {showEngineNotice && !engineNoticeDismissed ? (
           <ComposerNotice
             role={sendCheckFailed ? "alert" : undefined}
             noticeId={

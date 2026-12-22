@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 
-import { act } from "react";
+import { act, createRef, type Ref } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -9,6 +9,7 @@ import {
   ComposerRuntimeAdaptersProvider,
   type ComposerAgentEngineState,
 } from "./runtime-adapters.js";
+import type { TiptapComposerHandle } from "./TiptapComposer.js";
 
 let container: HTMLDivElement;
 let root: Root;
@@ -56,6 +57,9 @@ async function render({
   setupHint = false,
   showMissingApiKeySetup,
   hideProviderStatusNotice,
+  modelStatusChecksEnabled,
+  setupCardVisible,
+  composerRef,
   onModelConnectionRequiredChange,
 }: {
   readiness: ComposerAgentEngineState;
@@ -65,6 +69,9 @@ async function render({
   setupHint?: boolean;
   showMissingApiKeySetup?: boolean;
   hideProviderStatusNotice?: boolean;
+  modelStatusChecksEnabled?: boolean;
+  setupCardVisible?: boolean;
+  composerRef?: Ref<TiptapComposerHandle>;
   onModelConnectionRequiredChange?: (required: boolean) => void;
 }) {
   await act(async () => {
@@ -85,7 +92,7 @@ async function render({
           autoFocus={false}
           onSubmit={vi.fn()}
           requireAgentEngine
-          modelStatusChecksEnabled={false}
+          modelStatusChecksEnabled={modelStatusChecksEnabled ?? false}
           availableModels={
             catalogFailed
               ? []
@@ -115,6 +122,8 @@ async function render({
           modelListLoading={catalogFailed ? false : undefined}
           showMissingApiKeySetup={showMissingApiKeySetup}
           hideProviderStatusNotice={hideProviderStatusNotice}
+          setupCardVisible={setupCardVisible}
+          composerRef={composerRef}
           onModelConnectionRequiredChange={onModelConnectionRequiredChange}
           includeDefaultMentionSearch={false}
           includeDefaultSlashSkills={false}
@@ -185,6 +194,29 @@ describe("PromptComposer with no AI connected", () => {
     });
     expect(notice()).toBeNull();
     expect(editor()?.getAttribute("contenteditable")).toBe("true");
+  });
+
+  it("does not repeat an unavailable readiness notice after a blocked send", async () => {
+    const composerRef = createRef<TiptapComposerHandle>();
+    await render({
+      readiness: "unavailable",
+      configured: false,
+      showMissingApiKeySetup: false,
+      setupCardVisible: true,
+      hideProviderStatusNotice: true,
+      modelStatusChecksEnabled: true,
+      composerRef,
+    });
+
+    await act(async () => {
+      expect(await composerRef.current!.submitWithText("Retry later")).toBe(
+        false,
+      );
+    });
+
+    expect(
+      container.querySelector('[data-notice="provider-status-unavailable"]'),
+    ).toBeNull();
   });
 
   it("keeps the prompt editable before connecting when the host owns the card", async () => {
