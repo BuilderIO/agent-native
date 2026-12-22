@@ -134,6 +134,7 @@ export function ImageRow({
             <img
               src={shown.src}
               alt={shown.alt}
+              loading="lazy"
               decoding="async"
               className="max-h-[calc(100dvh-96px)] max-w-full self-center rounded-lg"
             />
