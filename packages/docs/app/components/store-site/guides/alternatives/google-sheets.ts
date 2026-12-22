@@ -122,13 +122,13 @@ export const googleSheetsAlternatives: AlternativesGuide = {
           "GridCraft feels like Excel, with tabs and a ribbon across the top, so expect to hunt for a few things at first. **Each spreadsheet is a file you keep**, not a page you visit. It first came out in October 2026, so back up anything that matters.",
         good: [
           "**Your files stay with you.** They’re ordinary Excel files on your own computer, so you can copy them, back them up or open them in Excel.",
-          "**Simple formulas carry on working.** In our test file, SUM and a FILTER with one condition updated as they should after the move.",
-          "**There’s plenty in it.** A PivotTable we made in its Mac app gave the right totals, and its documentation also lists charts and Flash Fill, which spots a pattern and fills in the rest. You can also add a mod, a small add-on that changes the app, or have an AI agent build what’s missing.",
+          "**Simple formulas carry on working.** In GridCraft’s command-line tool, SUM and a FILTER with one condition updated as they should. We haven’t repeated that in the full app.",
+          "**There’s plenty in it.** A simple PivotTable we made in its Mac app gave the right totals, though people report that some lose fields when saved. Its documentation also lists charts and Flash Fill, which spots a pattern and fills in the rest. You can also add a mod, a small add-on that changes the app, or have an AI agent build what’s missing.",
         ],
         bad: [
-          "**Some Google formulas freeze or give a wrong answer, with no warning.** We built a file the way Google Sheets exports one, then changed a number. QUERY, ARRAYFORMULA and SPLIT kept their old results. A FILTER with two conditions ignored the second and gave the wrong total.",
+          "**Some Google formulas freeze or give a wrong answer, with no warning.** We built test files the way Google Sheets exports them, then changed a number in each with GridCraft’s command-line tool. QUERY, ARRAYFORMULA and SPLIT kept their old results. A FILTER with two conditions ignored the second and gave the wrong total.",
           "**Nobody can work in it with you.** There’s no live editing, so you’re back to sending copies around.",
-          "**You have to save it yourself, and there’s no version history.** The AutoSave switch starts off, and it does nothing until you’ve saved the sheet as an Excel file. To go back to last week, you need a copy you kept.",
+          "**You have to save it yourself, and there’s no version history.** The AutoSave switch starts off, so turn it on. It does nothing until you’ve saved the sheet as an Excel file. To go back to last week, you need a copy you kept.",
         ],
         quotes: [
           {
@@ -153,7 +153,7 @@ export const googleSheetsAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "What happens to QUERY and IMPORTRANGE formulas in GridCraft?",
-            a: "They show the last result Google saved and never change again. The same goes for any formula that uses a function only Google has. Before you rely on the file, rewrite those formulas, or paste their results as plain values so nobody mistakes them for live ones. Check FILTER and SORT too. GridCraft has both, but a FILTER with two conditions gave a wrong total, and sorting from high to low showed an error. We tested this with GridCraft’s command-line tool, which works without opening the app.",
+            a: "They show the last result Google saved and never change again. The same goes for any formula that uses a function only Google has. Before you rely on the file, rewrite those formulas, or paste their results as plain values so nobody mistakes them for live ones. Check FILTER and SORT too. GridCraft has both, but a FILTER with two conditions gave a wrong total, and a SORT formula written to go from high to low showed an error. We tested QUERY, FILTER and SORT with GridCraft’s command-line tool, which works without opening the app. For IMPORTRANGE, we’re going by GridCraft’s documentation.",
             sources: [
               [
                 "GridCraft on files from Google Sheets",
@@ -243,12 +243,7 @@ export const googleSheetsAlternatives: AlternativesGuide = {
           {
             q: "Can you use Univer Sheets without writing code?",
             a: "Yes. The version in our Store opens as an ordinary app and saves each edit on your Mac. It suits sheets you start from scratch.",
-            sources: [
-              [
-                "Univer Sheets in our Store",
-                "https://www.agent-native.com/apps/store/univer/",
-              ],
-            ],
+            sources: [["Univer Sheets in our Store", "/apps/store/univer/"]],
           },
           {
             q: "Can you try Univer’s live editing before paying?",

@@ -62,7 +62,7 @@ export const googleSheets: GuideData = {
         sources: [
           "https://support.google.com/docs/answer/6000292?hl=en",
           `${GRIDCRAFT}target-app-parity.md`,
-          "https://www.agent-native.com/apps/store/univer/",
+          "https://docs.univer.ai/guides/sheets",
         ],
       },
       {
@@ -102,7 +102,7 @@ export const googleSheets: GuideData = {
         id: "cell-formulas",
         name: "Cell formulas",
         values: ["verified", "verified", "verified"],
-        note: "All three handle everyday formulas like SUM, IF and COUNTIF. Functions such as QUERY and GOOGLETRANSLATE belong to Google Sheets. GridCraft has FILTER and SORT, but some written for Google Sheets give a wrong answer or an error.",
+        note: "All three handle everyday formulas like SUM, IF and COUNTIF. Functions such as QUERY and GOOGLETRANSLATE belong to Google Sheets. GridCraft has FILTER and SORT, but in its command-line tool, some written for Google Sheets gave a wrong answer or an error.",
         sources: [
           "https://support.google.com/docs/table/25273?hl=en",
           `${GRIDCRAFT}function-parity.md`,
@@ -134,7 +134,7 @@ export const googleSheets: GuideData = {
     ],
   },
   gridIntro:
-    "The everyday tools are in all three. What sets Google Sheets apart is everything to do with other people.",
+    "The everyday tools are in all three. What sets Google Sheets apart is mostly working with other people.",
   feedback: [
     {
       name: "Google Sheets",
@@ -182,7 +182,7 @@ export const googleSheets: GuideData = {
     ],
     [
       "What gets left behind when I move a sheet?",
-      "**Sharing, version history and anything live.** The Excel file you download is a copy, so the people you shared the sheet with, its earlier versions and its Apps Script stay with the original. In GridCraft, formulas that only Google has keep their last result, and some FILTER and SORT formulas go wrong. Don’t delete the original until you’ve checked the copy.",
+      "**Sharing, version history and anything live.** The Excel file you download is a copy, so the people you shared the sheet with, its earlier versions and its Apps Script stay with the original. In GridCraft, formulas that only Google has keep their last result, and some FILTER and SORT formulas went wrong in its command-line tool. Don’t delete the original until you’ve checked the copy.",
       "How Google Sheets downloads a file",
       "https://support.google.com/docs/answer/9331167?hl=en",
     ],
