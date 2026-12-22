@@ -7,7 +7,7 @@ export const excelAlternatives: AlternativesGuide = {
   overview:
     "**GridCraft is the one you won’t have to relearn.** LibreOffice Calc and GenOffice Sheets each come with a full office suite. Univer Sheets is the odd one out: it’s for people building a spreadsheet into something else.",
   heroNote:
-    "Univer Sheets can’t open the file, so we rebuilt its planner by hand.",
+    "Univer Sheets can’t open the file, so we rebuilt its planner with code.",
   original: {
     intro:
       "The original, from Microsoft: **the spreadsheet every other one gets measured against**, and still the only one here with everything on our list.",
@@ -443,9 +443,9 @@ export const excelAlternatives: AlternativesGuide = {
       slides: [
         {
           src: "/store-preview/guides/excel/dash-univer.webp",
-          alt: "The Project Planner rebuilt by hand in Univer Sheets",
+          alt: "The Project Planner rebuilt in Univer Sheets",
           caption:
-            "The planner rebuilt in **Univer Sheets**. The open-source version can’t open the Excel file, so we entered the data and colored the cells ourselves.",
+            "The planner rebuilt in **Univer Sheets**. The open-source version can’t open the Excel file, so we put in the data and colors with code.",
         },
       ],
       review: {
