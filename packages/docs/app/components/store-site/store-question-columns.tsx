@@ -1,8 +1,13 @@
 import type { ReactNode } from "react";
 
+// The last question has no line under it, so columns of different lengths don't
+// end in a stray one. On a phone the columns run together, so the lines stay.
+const column = "min-w-0 lg:[&>details:last-child]:border-b-0";
+
 /**
  * Questions in two columns on a wide screen. Each column is its own stack, so
- * opening an answer never moves the questions beside it.
+ * opening an answer never moves the questions beside it. One question gets the
+ * full width.
  */
 export function QuestionColumns({
   items,
@@ -12,11 +17,12 @@ export function QuestionColumns({
   /** The two columns. */
   className: string;
 }) {
+  if (items.length < 2) return <div className={column}>{items}</div>;
   const half = Math.ceil(items.length / 2);
   return (
     <div className={"lg:grid lg:items-start lg:gap-x-11 " + className}>
-      <div className="min-w-0">{items.slice(0, half)}</div>
-      <div className="min-w-0">{items.slice(half)}</div>
+      <div className={column}>{items.slice(0, half)}</div>
+      <div className={column}>{items.slice(half)}</div>
     </div>
   );
 }
