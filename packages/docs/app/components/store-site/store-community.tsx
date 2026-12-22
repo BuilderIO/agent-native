@@ -5,6 +5,7 @@ import {
   communityScore,
   benchmarkFeedback,
   benchmarkSources,
+  communityNotes,
   directory,
 } from "./store-community-data";
 import { DataDate } from "./store-data-date";
@@ -95,6 +96,7 @@ export function ProductFeedback({ name }: { name: string }) {
         {scored.length > 0 && scored.length !== sources.length && (
           <p className="mt-2 mb-0 text-sm text-[var(--b-text-secondary)]">
             {article.inGrade} {scored.map((source) => source.label).join(", ")}
+            {communityNotes[id] && ". " + communityNotes[id]}
           </p>
         )}
       </div>

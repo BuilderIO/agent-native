@@ -242,9 +242,12 @@ export function GroupQuickReview({
     ).length;
     return count ? [name + " " + count] : [];
   });
-  const speed = speedRatios(group.apps, fieldwork?.trial, slug).map((ratio) =>
-    ratio === null ? null : 100 / ratio,
-  );
+  const speed = speedRatios(
+    group.apps,
+    fieldwork?.trial,
+    slug,
+    fieldwork?.additionalTrials,
+  ).map((ratio) => (ratio === null ? null : 100 / ratio));
   const graded = speed.some((score) => score !== null);
   return (
     <section

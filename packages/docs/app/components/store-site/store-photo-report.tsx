@@ -137,7 +137,8 @@ export function FeatureReport({
   if (!report) return null;
   const { apps } = report;
   const all = expanded.length === rows.length;
-  const limit = Math.min(7, report.rows.length);
+  // A combined checklist opens on every row that counts toward the grade.
+  const limit = combined ? report.rows.length : Math.min(7, report.rows.length);
   const legend: Status[] = ["verified", "mod", "partial", "missing", "unknown"];
   const sticky =
     "sticky start-0 z-10 bg-[var(--b-bg-page)] text-left font-normal";
@@ -411,8 +412,8 @@ export function FeatureReport({
           id="additional-features"
           className="mt-3 scroll-mt-36 text-sm text-[var(--b-text-secondary)]"
         >
-          {article.core} {report.rows.length} {article.extra}{" "}
-          {combined.rows.length}.
+          {article.counts[report.rows.length] ?? report.rows.length}{" "}
+          {article.core} {combined.rows.length} {article.extra}
         </p>
       )}
       <div className="mt-4 flex flex-wrap items-baseline justify-between gap-3 text-sm text-[var(--b-text-secondary)]">
@@ -446,8 +447,9 @@ export function FeatureReport({
 
 // Editorial content for the English comparison edition.
 const article = {
-  core: "Core features graded for the benchmark ·",
-  extra: "· Additional checks for switching ·",
+  counts: { 9: "Nine" } as Record<number, string>,
+  core: "core features count toward the grade. The other",
+  extra: "are extras worth knowing before you switch.",
   method: "How we verify features",
   scroll: "Swipe across the table to see all the apps.",
   diagramTests: "Diagram library tests",

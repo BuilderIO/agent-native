@@ -5,9 +5,12 @@ import {
   developmentRule,
   developmentTitle,
   months,
+  newSince,
   through,
 } from "./store-development";
 import { EditorLabel } from "./store-editor-label";
+import { Grade } from "./store-grade";
+import { Highlights } from "./store-highlights";
 
 const text = {
   active: "active weeks",
@@ -26,6 +29,9 @@ const text = {
   detail:
     "The percentage compares the last three full months with the previous three. Each chart starts at zero. Volume doesn’t affect the grade. We count commits on the default branch, including automated work. Reopened issues are excluded. A closed issue may be a duplicate. Merged changes may take time to reach a release.",
   source: "Data and method",
+  changesTo: "Changes made to", // i18n-ignore: English reviews only.
+  perMonth: "per month.",
+  project: "See the project on GitHub", // i18n-ignore: English reviews only.
   disabled: "This repository has issues turned off.",
   changes: "Merged",
   metrics: [
@@ -295,6 +301,65 @@ function Chart({
         </p>
       ))}
     </div>
+  );
+}
+
+/** One app's monthly changes as bars, with what they mean. */
+export function MonthlyChanges({ name, note }: { name: string; note: string }) {
+  const item = development(name);
+  if (item?.kind !== "repository") return null;
+  const values = monthlyCounts(item, 4);
+  const peak = Math.max(1, ...values.map(({ value }) => value));
+  const recent = newSince(item);
+  return (
+    <section
+      id="development"
+      className="min-w-0 scroll-mt-32 border-t border-[var(--b-border-subtle)] pt-8"
+    >
+      <div className="flex flex-wrap items-center justify-between gap-x-5 gap-y-2">
+        <h2 className="m-0 text-2xl font-medium tracking-tight">
+          {developmentTitle}
+        </h2>
+        <span className="flex items-center gap-3">
+          {recent && <span className={"text-sm " + muted}>{recent}</span>}
+          <Grade
+            grade={item.grade}
+            value={item.releases?.score ?? (100 * item.active) / 12}
+          />
+        </span>
+      </div>
+      <p className={"mt-4 mb-0 max-w-[72ch] leading-relaxed " + muted}>
+        <Highlights text={note} />
+      </p>
+      <p className={"mt-2.5 mb-0 text-sm " + muted}>
+        {text.changesTo} {name} {text.perMonth}{" "}
+        <a className={link} href={item.url}>
+          {text.project}
+        </a>
+      </p>
+      <ol
+        aria-label={name + " · " + text.metrics[4]}
+        className="mt-5 mb-0 grid list-none grid-cols-6 gap-1 p-0 text-center text-xs tabular-nums"
+      >
+        {values.map(({ month, value }) => (
+          <li key={month} className="min-w-0">
+            <span className="flex h-36 flex-col justify-end border-b border-[var(--b-border-default)] sm:h-52">
+              <span className={"mb-1 " + muted}>
+                {value.toLocaleString("en-US")}
+              </span>
+              <span
+                aria-hidden
+                className="block min-h-px rounded-t-xs bg-sky-300 light:bg-sky-700"
+                style={{ height: (88 * value) / peak + "%" }}
+              />
+            </span>
+            <time className={"mt-1.5 block " + muted} dateTime={month}>
+              {format(month + "-01", true)}
+            </time>
+          </li>
+        ))}
+      </ol>
+    </section>
   );
 }
 

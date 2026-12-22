@@ -113,7 +113,8 @@ it("keeps a pair’s additional checks outside the grades in a three-app compari
   expect(
     within(disclosure)
       .getByRole("link", {
-        name: "PhotoCraft · Embedded Smart Objects · Supported",
+        // oracle-change: Warped Smart Objects can go flat, so support is partial.
+        name: "PhotoCraft · Embedded Smart Objects · Partial",
       })
       .getAttribute("href"),
   ).toContain("github.com/storytold/photocraft/blob/");
