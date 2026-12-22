@@ -7,6 +7,8 @@ export const zen: AppGuide = {
   path: "/apps/reviews/zen/",
   title: "Zen review 2027: Is it the new Arc?",
   description:
+    "Zen suits Arc users who want their spaces and pinned tabs back. Choose another browser if you watch Netflix on a Mac or Windows PC, or need a phone app.",
+  intro:
     "Arc taught people that a browser could be tidy. Its Mac and Windows apps stopped working on December 22, 2026. Zen picks up the same ideas on a very different foundation, Firefox. If you watch Netflix in your browser, read on first.",
   edition: "Tested December 2026 · Zen 1.27 · Mac",
   choice: "A free, open-source browser that works like Arc",

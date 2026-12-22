@@ -234,6 +234,104 @@ export function MoreQuotes({
   );
 }
 
+/** The quotes beside the text, and the ones behind "more". */
+function splitQuotes(quotes: ReviewQuote[], both = false) {
+  const lead = quotes.at(0);
+  const second = both && quotes.find(({ kind }) => kind !== lead?.kind);
+  const shown = quotes.filter((quote) => quote === lead || quote === second);
+  return { shown, rest: quotes.filter((quote) => !shown.includes(quote)) };
+}
+
+type QuoteProps = {
+  quotes: ReviewQuote[];
+  /** The id of the panel with the other quotes. */
+  panel: string;
+  open: boolean;
+  /** Also leads with the first quote from the other side. */
+  both?: boolean;
+  level?: "h3" | "h4";
+};
+
+/** The first quote, with a button for the others. */
+export function LeadQuote({
+  quotes,
+  panel,
+  open,
+  onToggle,
+  both,
+  level: Heading = "h4",
+}: QuoteProps & { onToggle: () => void }) {
+  const { shown, rest } = splitQuotes(quotes, both);
+  if (!shown.length) return null;
+  return (
+    <div>
+      <Heading className={heading + " mb-1.5"}>{copy.quote}</Heading>
+      <div className="grid gap-4">
+        {shown.map((quote) => (
+          <Quote key={quote.url} quote={quote} />
+        ))}
+      </div>
+      {rest.length > 0 && (
+        <button
+          type="button"
+          aria-expanded={open}
+          aria-controls={panel}
+          onClick={onToggle}
+          className="mt-2 flex min-h-11 cursor-pointer items-center gap-2 text-sm lg:min-h-8"
+        >
+          {rest.length + copy.more + (rest.length > 1 ? "s" : "")}
+          <IconChevronRight
+            size={15}
+            aria-hidden
+            className={"transition-transform " + (open ? "rotate-90" : "")}
+          />
+        </button>
+      )}
+    </div>
+  );
+}
+
+/** The other quotes, in the page's HTML even while they're closed. */
+export function MoreQuotes({
+  quotes,
+  panel,
+  open,
+  both,
+  className = "",
+  level: Heading = "h4",
+}: QuoteProps & { className?: string }) {
+  const { rest } = splitQuotes(quotes, both);
+  if (!rest.length) return null;
+  return (
+    <div
+      id={panel}
+      hidden={!open}
+      className={"gap-x-11 gap-y-7 not-[[hidden]]:grid " + className}
+    >
+      {(
+        [
+          [copy.like, "good"],
+          [copy.dislike, "bad"],
+        ] as const
+      ).map(([label, side]) => {
+        const group = rest.filter(({ kind }) => kind === side);
+        return (
+          group.length > 0 && (
+            <div key={label} className="min-w-0">
+              <Heading className={heading + " mb-2.5"}>{label}</Heading>
+              <div className="grid gap-4">
+                {group.map((quote) => (
+                  <Quote key={quote.url} quote={quote} />
+                ))}
+              </div>
+            </div>
+          )
+        );
+      })}
+    </div>
+  );
+}
+
 /**
  * One app as a short review: a picture, its grades and quotes beside the words.
  * The questions go under both columns, so either one can run long. On a phone
