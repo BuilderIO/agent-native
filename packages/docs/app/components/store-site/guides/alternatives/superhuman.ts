@@ -103,26 +103,26 @@ export const superhumanAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "Agent-Native Mail is a free inbox for Gmail that splits your mail into tabs, one of the habits Superhuman is known for. It has an assistant too, which needs an AI account of your own and may cost money. We haven’t tried its shortcuts, snoozing or scheduled sending yet, so test the ones you rely on before you cancel anything.",
+          "Agent-Native Mail is a free inbox made for Gmail that splits your mail into tabs, one of the habits Superhuman is known for. It has an assistant too, which needs an AI account of your own and may cost money. We haven’t connected a Gmail account to it yet, or checked whether it has shortcuts, snoozing or scheduled sending. Test the ones you rely on before you cancel anything.",
         good: [
           "**Split tabs don’t cost anything here.** Give a big client or a project a tab of its own, and that mail stops getting lost among the rest. You’ll have to set your tabs up again, because the ones you made in Superhuman won’t come across.",
-          "**You can add features one at a time.** These add-ons are called mods. Priority Inbox puts important conversations first. Unanswered questions points out anything your reply missed.",
-          "**You don’t have to choose on day one.** Both apps read the same Gmail account, so mail you archive in one leaves the inbox in the other. Use them side by side and see which one you keep opening.",
+          "**You can add features one at a time.** These add-ons are called mods. Priority Inbox puts important conversations first. Unanswered questions points out questions your reply hasn’t answered.",
+          "**You don’t have to choose on day one.** Both apps are made to work with the Gmail account you already have, so you can try them side by side. Archive one message in Agent-Native Mail first, and check that it leaves your inbox in Superhuman too.",
         ],
         bad: [
-          "**It only works with Gmail.** If your work mail is on Microsoft 365, you can’t use it. With several Gmail accounts, you see and search one at a time.",
-          "**It has no phone app of its own.** You open it on the web or inside the Agent-Native app. Superhuman has its own iPhone and Android apps.",
-          "**You’d be early.** We found no public reviews. Run it for a week before you cancel Superhuman.",
+          "**It’s made for Gmail only.** If your work mail is on Microsoft 365, you can’t use it. As in Superhuman, you see one account at a time.",
+          "**It lacks some things Superhuman has.** It can’t tell you when someone opened your mail. It also won’t draft replies before you open a message, which Superhuman does on its Business plan. There’s no phone app of its own, so on a phone you’d open it in the browser. On a computer, it runs in the browser or inside the Agent-Native desktop app.",
+          "**You’d be early.** We found no public reviews, and we haven’t tried it with a live mailbox. Run it for a week before you cancel Superhuman.",
         ],
         questions: [
           {
             q: "Will my Superhuman reminders and snippets come across?",
-            a: "No. Agent-Native Mail can’t import them. Copy the snippets you use most, and deal with your reminders before you cancel.",
+            a: "We found no way to bring them across, and we haven’t checked whether Agent-Native Mail has reminders or snippets of its own. Save the snippets you use most in a document, and let your reminders finish in Superhuman before you cancel.",
             sources: [["Superhuman’s website", "https://superhuman.com/mail"]],
           },
           {
             q: "Can I cut off its access to my Gmail later?",
-            a: "Yes. Open your Google Account, find it in the list of linked apps and choose Remove access. That stops it reading your mail. The senders, subjects and preview lines it saved may stay on its servers, so ask for those to be deleted too.",
+            a: "Yes. Open your Google Account, find it in the list of linked apps and choose Remove access. That stops it reading your mail. The senders, subjects and preview lines it saved may stay on its servers, so ask for those to be deleted too. Clear the site’s data in your browser as well.",
             sources: [
               [
                 "Google’s help page",
