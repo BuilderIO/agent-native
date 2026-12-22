@@ -41,7 +41,7 @@ vi.mock("../db/client.js", () => ({
 }));
 
 beforeEach(async () => {
-  pglite = await createTestPglite();
+  pglite = await createTestPglite({ reuseEmptyBootstrap: true });
   connectionErrorNext = false;
   genericErrorNext = false;
   exec = makeExec();

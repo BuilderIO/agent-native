@@ -5,5 +5,20 @@ ImagePanel is the drop zone of an image fill: a dashed frame with an Upload imag
 ```tsx
 import { ImagePanel } from "@agent-native/toolkit/ui/base-ui/image-panel";
 
-<ImagePanel onFiles={([file]) => upload(file)} onMake={openImageAgent} />;
+export function ImagePanelExample({
+  upload,
+  openImageAgent,
+}: {
+  upload: (file: File) => void;
+  openImageAgent: () => void;
+}) {
+  return (
+    <ImagePanel
+      onFiles={([file]) => {
+        if (file) upload(file);
+      }}
+      onMake={openImageAgent}
+    />
+  );
+}
 ```

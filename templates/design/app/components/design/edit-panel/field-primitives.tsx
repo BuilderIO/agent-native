@@ -7,7 +7,7 @@ import {
   TooltipPopup,
   TooltipTrigger,
 } from "@agent-native/toolkit/ui/base-ui/tooltip";
-import { IconLink, IconUnlink } from "@tabler/icons-react";
+import { Link2Icon, LinkBreak2Icon } from "@radix-ui/react-icons";
 import { useState, type ReactNode } from "react";
 
 import { cn } from "@/lib/utils";
@@ -69,7 +69,7 @@ export function DesignSpacingControl({
     : t("editPanel.labels.linkSides");
 
   return (
-    <div className="space-y-1.5">
+    <div className="flex flex-col gap-1.5">
       <div className="flex items-center justify-between gap-1.5">
         <Text as="label" color="gray">
           {label}
@@ -86,7 +86,11 @@ export function DesignSpacingControl({
               />
             }
           >
-            {linked ? <IconLink aria-hidden /> : <IconUnlink aria-hidden />}
+            {linked ? (
+              <Link2Icon aria-hidden />
+            ) : (
+              <LinkBreak2Icon aria-hidden />
+            )}
           </TooltipTrigger>
           <TooltipPopup>{linkedLabel}</TooltipPopup>
         </Tooltip>

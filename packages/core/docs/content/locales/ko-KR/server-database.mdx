@@ -95,7 +95,7 @@ PGlite 클라이언트가 이미 있는 상태에서 등록하면 오류가 발�
 
 ### 프로덕션 데이터베이스 {#production}
 
-`.env` 파일이나 배포 제공자 환경에서 `DATABASE_URL`을 설정해 호스팅된 PostgreSQL 데이터베이스를 연결하세요. 일반적인 관리형 옵션으로는 [Neon](/docs/neon), [Supabase](/docs/supabase), [Amazon RDS for PostgreSQL](/docs/aws-rds), [Cloud SQL for PostgreSQL](/docs/cloud-sql), [Azure Database for PostgreSQL](/docs/azure-postgresql) 등이 있습니다. 다른 관리형 서비스와 셀프 호스팅 PostgreSQL 서버는 [Plain Postgres](/docs/postgres) 가이드를 참조하세요:
+`.env` 파일이나 배포 제공자 환경에서 `DATABASE_URL`을 설정해 호스팅된 PostgreSQL 데이터베이스를 연결하세요. 일반적인 관리형 옵션으로는 [Neon](/docs/neon), [Supabase](/docs/supabase), [Prisma Postgres](/docs/prisma-postgres), [Amazon RDS for PostgreSQL](/docs/aws-rds), [Cloud SQL for PostgreSQL](/docs/cloud-sql), [Azure Database for PostgreSQL](/docs/azure-postgresql) 등이 있습니다. 다른 관리형 서비스와 셀프 호스팅 PostgreSQL 서버는 [Plain Postgres](/docs/postgres) 가이드를 참조하세요:
 
 ```bash
 # Neon Postgres
@@ -364,6 +364,14 @@ await db
   .set({ done: true })
   .where(eq(schema.tasks.id, taskId));
 ```
+
+## 데이터베이스 작업 취소 {#cancellation}
+
+action이 취소되면 `getDb()`와 `getDbExec()`는 드라이버가 받기 전에 새로운 일반 문장이 시작되지 않도록 합니다. 드라이버가 이미 받은 문장은 이 보호로 중단되지 않으며 계속 완료될 수 있습니다.
+
+트랜잭션 대기열에서 기다리는 Drizzle 문장은 대기열을 획득한 후 다시 검사하므로, 기다리는 동안 action이 취소되었다면 시작되지 않습니다. 트랜잭션은 다음 보호된 문장에서 또는 커밋 전에 실패합니다. callback이 실패한 트랜잭션은 드라이버가 롤백할 수 있지만, 취소가 이미 커밋된 작업을 되돌린다고 보장하지는 않습니다. 롤백과 타임아웃 복구 같은 필수 정리는 계속 실행됩니다.
+
+이 보장은 action 안에서 프레임워크 데이터베이스 helper를 호출할 때 적용됩니다. 직접 드라이버에 접근하거나 action 컨텍스트 밖에서 시작한 작업은 적용 대상이 아닙니다. 데이터베이스 외부의 사용자 지정 부수 효과에는 `@agent-native/core/action`의 `throwIfActionAborted(ctx)`를 사용하세요. [실행 컨텍스트](/docs/actions-run-context#cancellation)를 참고하세요.
 
 ## 사용자에게 데이터 범위 지정하기 {#scoping}
 

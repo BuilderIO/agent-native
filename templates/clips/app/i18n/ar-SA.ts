@@ -236,7 +236,7 @@ const messages = {
     newFolder: "مجلد جديد",
     noSpaces: "اجمع مقاطع فريقك في مكان واحد",
     noSpacesAdminCta: "اطلب من مشرف المؤسسة إنشاء المساحة الأولى.",
-    desktopCta: "الحصول على تطبيق سطح المكتب",
+    desktopCta: "تطبيق Agent-Native لسطح المكتب",
     desktopTitle: "احصل على تطبيق Clips لسطح المكتب.",
     desktopBody: "سجّل من شريط القوائم والاختصار العام مع تحديثات تلقائية.",
     expandSidebar: "توسيع الشريط الجانبي",
@@ -506,43 +506,13 @@ const messages = {
     linkExpired: "انتهت صلاحية الرابط",
     linkExpiredMessage:
       "قام المنشئ بتعيين انتهاء الصلاحية على رابط المشاركة هذا.",
-    privateClip: "مقطع خاص",
-    privateClipMessage: "هذا المقطع خاص. اطلب الوصول وسيتم إخطار المالك.",
-    privateClipSignedOutMessage:
-      "هذا المقطع خاص. سجّل الدخول أو أدخل بريدك الإلكتروني لطلب الوصول.",
-    requestAccess: "طلب الوصول",
-    requestAccessDialogTitle: "طلب الوصول",
-    requestAccessDialogDescription:
-      "اختر الطريقة التي سيتعرّف بها المالك عليك عند مشاركة هذا المقطع.",
-    requestAccessSignIn: "تسجيل الدخول أو إنشاء حساب",
-    requestAccessOr: "أو",
-    requestAccessEmailLabel: "عنوان البريد الإلكتروني",
-    requestAccessEmailPlaceholder: "you@example.com",
-    requestAccessEmailHint:
-      "بعد منح الوصول، سجّل الدخول بهذا البريد الإلكتروني لمشاهدة المقطع.",
-    requestAccessWithEmail: "طلب الوصول بالبريد الإلكتروني",
-    requestAccessEmailRequired: "أدخل عنوان بريد إلكتروني صالحًا.",
-    requestingAccess: "جارٍ طلب الوصول...",
-    accessRequested: "تم طلب الوصول",
-    accessRequestSent: "تم إخطار مالك المقطع.",
-    accessRequestSentWithEmail: "طُلب من مالك المقطع مشاركته مع {{email}}.",
-    accessRequestFailed: "تعذّر طلب الوصول. حاول مرة أخرى.",
-    accessApprovalTitle: "تم منح الوصول",
-    accessApprovalAlreadyTitle: "تم منح الوصول بالفعل",
-    accessApprovalMessage: "يمكن لـ {{email}} مشاهدة هذا المقطع الآن.",
-    accessApprovalAlreadyMessage:
-      "لدى {{email}} صلاحية الوصول إلى هذا المقطع بالفعل.",
-    accessApprovalErrorTitle: "تعذّر منح الوصول",
-    accessApprovalInvalid: "طلب الوصول هذا غير صالح أو منتهي الصلاحية.",
-    accessApprovalSignInTitle: "سجّل الدخول للسماح بالوصول",
-    accessApprovalSignInMessage:
-      "سجّل الدخول بصفتك مالك المقطع أو مسؤولاً للموافقة على هذا الطلب.",
-    accessApprovalOpenClip: "فتح المقطع",
-    accessApprovalSignIn: "تسجيل الدخول",
-    accessApprovalLoading: "جارٍ منح الوصول...",
     clipUnavailable: "المقطع غير متاح",
-    clipUnavailableMessage:
-      "هذا التسجيل ليس عامًا، أو أن الرابط غير صالح. إذا كان هذا هو المقطع الخاص بك، فقم بتسجيل الدخول للتحقق من الوصول.",
+    clipUnavailableMessage: "لا يمكن عرض هذا المقطع الآن.",
+    clipNoAccess: "ليس لديك إذن بالوصول إلى هذا المقطع",
+    clipMissing: "هذا المقطع غير موجود",
+    clipInTrash: "هذا المقطع في المهملات",
+    clipInTrashAskOwner: "اطلب من المالك استعادته.",
+    goToLibrary: "الانتقال إلى مكتبتي",
     signIn: "تسجيل الدخول",
     somethingWentWrong: "حدث خطأ ما",
     pleaseTryAgain: "يرجى المحاولة مرة أخرى.",
@@ -965,35 +935,10 @@ const messages = {
     saved: "تم الحفظ",
   },
   downloadRoute: {
-    pageTitle: "تحميل Clips Desktop",
-    description:
-      "سجل شاشتك من شريط النظام. تطبيق سطح مكتب بتحديث تلقائي لأنظمة macOS وWindows وLinux.",
-    macSublabel: "عالمي (Apple Silicon + Intel)",
-    windowsSublabel: "المثبت 64 بت MSI",
-    downloadFor: "تحميل {{platform}}",
-    downloadStarted: "بدأ التنزيل",
-    downloadAgain: "لم ينجح؟ حاول التنزيل مرة أخرى",
-    alsoFor: "متاح أيضًا لـ {{platform}}",
+    pageTitle: "تنزيل تطبيق Agent-Native لسطح المكتب",
+    downloadFor: "تنزيل التطبيق لـ {{platform}}",
     backToLibrary: "العودة إلى المكتبة",
-    clipsDesktop: "تحميل Clips",
-    stable: "مستقر",
-    nightly: "Nightly",
-    allPlatforms: "جميع المنصات",
-    releaseChannel: "قناة الإصدار",
-    switchToNightly: "التبديل إلى إصدارات Nightly",
-    switchToStable: "التبديل إلى الإصدارات المستقرة",
-    retry: "إعادة المحاولة",
-    mountError:
-      "تعذّر على Clips العثور على مساره في مساحة العمل. اطلب من مسؤول مساحة العمل التحقق من إعداد مسار التطبيق.",
-    heroDescription:
-      "مسجل شريط القوائم للشاشة والكاميرا والشاشة + الكاميرا. البدء بنقرة واحدة، فقاعة الكاميرا القابلة للسحب، رابط المشاركة الفورية عند التوقف.",
-    versionReleased: "الإصدار {{version}} — صدر {{date}}",
-    version: "النسخة {{version}}",
-    manifestError: "تعذر تحميل بيان الإصدار - حاول مرة أخرى.",
-    loadingRelease: "جارٍ تحميل الإصدار الأخير…",
     chromeTitle: "ملحق Chrome لسجلات المتصفح",
-    chromeDescription:
-      "استخدم الامتداد عندما تريد تسجيلًا بالإضافة إلى وحدة تحكم منقحة وجلب تشخيصات/XHR من علامة التبويب التي تقوم بالتشغيل منها. لا يزال تطبيق سطح المكتب هو المسجل اليومي الأكثر سلاسة.",
     installChrome: "تثبيت ملحق Chrome",
     chromePending: "Chrome Web Store URL معلق",
   },
@@ -1339,6 +1284,9 @@ const messages = {
     clear: "مسح عوامل التصفية",
   },
   libraryGrid: {
+    addToSpace: "إضافة إلى مساحة",
+    addedToSpace: "تمت الإضافة إلى المساحة ({{count}})",
+    addToSpaceFailed: "تعذرت الإضافة إلى المساحة ({{count}})",
     spaceRoot: "جذر المساحة",
     libraryRoot: "جذر المكتبة",
     engagement: "التفاعل",
@@ -1399,6 +1347,8 @@ const messages = {
     titleLabel: "العنوان",
     combining:
       "جارٍ الدمج باستخدام ffmpeg.wasm — {{progress}}%. قد تستغرق عمليات الدمج الكبيرة دقيقة.",
+    combiningWithoutProgress:
+      "جارٍ الدمج باستخدام ffmpeg.wasm. قد تستغرق عمليات الدمج الكبيرة دقيقة.",
     combine: "دمج",
   },
   inviteDialog: {
@@ -1559,6 +1509,7 @@ const messages = {
     transcript: "النص",
     comment: "تعليق",
     titleOrDescription: "العنوان أو الوصف",
+    meaning: "مرتبط بالمعنى",
     matchAt: "مطابقة عند {{time}} في الفيديو",
   },
   organizationSwitcher: {
@@ -1675,6 +1626,7 @@ const messages = {
   spaceDialog: {
     deleteSpace: "حذف المساحة",
     renameSpace: "إعادة تسمية المساحة",
+    nameTaken: "توجد مساحة بهذا الاسم في هذه المؤسسة بالفعل.",
     deleteTitle: 'حذف "{{name}}"؟',
     deleteDescription:
       "سيؤدي ذلك إلى حذف المساحة وإزالتها من جميع التسجيلات. لا يمكن التراجع عن هذا الإجراء.",
@@ -1805,8 +1757,7 @@ const messages = {
     chromeDescription: "التقط علامات تبويب المتصفح باستخدام إضافة Chrome.",
     chromePendingDescription:
       "Browser logs option is ready, pending the Chrome Web Store URL. (مترجم)",
-    desktopTitle: "Desktop app (مترجم)",
-    desktopDescription: "سجّل باستخدام الاختصارات العامة وصوت النظام.",
+    desktopTitle: "تطبيق Agent-Native لسطح المكتب",
     openDesktopApp: "Open desktop app (مترجم)",
   },
   editableTitle: {
@@ -1818,6 +1769,10 @@ const messages = {
     editLabel: "Edit clip title (مترجم)",
   },
   chapterList: {
+    intro: "مقدمة",
+    copyChapters: "نسخ الفصول",
+    loopSelection: "تكرار التحديد",
+    stopLoop: "إيقاف التكرار",
     add: "إضافة فصول",
     editLabel: "تعديل الفصول",
     placeholder: "0:00 مقدمة\n1:30 القسم التالي",
@@ -2286,6 +2241,7 @@ const messages = {
     flowSavingHistory: "جارٍ الحفظ في السجل…",
     flowPasted: "تم اللصق",
     flowCopied: "تم النسخ إلى الحافظة",
+    flowAlsoOnClipboard: "ونُسخ أيضًا إلى الحافظة",
     flowPastedHistoryFailed: "تم اللصق، لكن لم يُحفظ في السجل",
     flowCopiedHistoryFailed: "تم النسخ، لكن لم يُحفظ في السجل",
     flowHistoryNotSaved: "لم يُحفظ الإملاء في السجل",

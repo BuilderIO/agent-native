@@ -83,6 +83,8 @@
 @import "./parts/image-card.css";
 @import "./parts/file-card.css";
 @import "./parts/thread-row.css";
+@import "./parts/conversation.css";
+@import "./parts/composer.css";
 @import "./parts/comment-pin.css";
 @import "./parts/comment-peek.css";
 @import "./parts/inspector.css";
@@ -104,3 +106,4 @@
 @import "./parts/dock-workspace.css";
 @import "./parts/design-property-inspector.css";
 @import "./parts/design-file-panel.css";
+@import "./parts/icon-grid.css";

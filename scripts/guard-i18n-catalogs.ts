@@ -39,6 +39,7 @@ const toolkitCatalogDir = path.join(
 );
 const toolkitPropLocalizedSources = new Set([
   "packages/toolkit/src/app/auth/AuthPage.tsx",
+  "packages/toolkit/src/app/house/mod-store-ui.tsx",
 ]);
 const pluralSuffixes = new Set(["zero", "one", "two", "few", "many", "other"]);
 const supportedLocaleSet = new Set<string>(SUPPORTED_LOCALES);
@@ -1048,6 +1049,8 @@ const rawLiteralFileIgnore = [
   ".stories.",
   "/ui/",
   "/__tests__/",
+  // Homepage films: mock app UI drawn as illustration (was baked into MP4s).
+  "/store-site/films/",
 ];
 
 const rawLiteralAttributeNames = [

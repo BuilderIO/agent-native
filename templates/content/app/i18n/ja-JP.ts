@@ -39,13 +39,28 @@ const database = {
   githubLinkTitle: "GitHub フォルダーをリンク",
   githubNewCollectionTitle: "GitHub フォルダーから新しいコレクションを作成",
   githubLinkDescription:
-    "フォルダー内のドキュメントは閲覧専用のページとしてここに表示され、GitHub でファイルが変わると自動で更新されます。",
+    "フォルダー内のドキュメントはページとしてここに表示され、GitHub でファイルが変わると自動で更新されます。",
   githubNewCollectionDescription:
-    "Content がフォルダーと同じ名前のコレクションを作成します。フォルダー内のドキュメントは閲覧専用のページとしてそこに表示され、GitHub でファイルが変わると自動で更新されます。",
+    "Content がフォルダーと同じ名前のコレクションを作成します。フォルダー内のドキュメントはページとしてそこに表示され、GitHub でファイルが変わると自動で更新されます。",
   githubLinkUrlLabel: "GitHub フォルダーのリンク",
   githubLinkUrlHelp:
     "GitHub でフォルダーを開き、ブラウザーのアドレスをコピーしてください。",
   githubLinkCheck: "フォルダーを確認",
+  githubModeHeading: "編集",
+  githubModeViewOnly: "閲覧のみ",
+  githubModeViewOnlyHelp:
+    "ページを変更するには、GitHub でそのファイルを編集します。",
+  githubModeReview: "書き戻し前にレビュー",
+  githubModeReviewHelp:
+    "ページはここで編集されます。Content の GitHub ボットがその編集をプルリクエストで提案し、push のたびにその編集と統合されます。",
+  githubModeBotNotInstalled:
+    "ここで編集するには、このリポジトリに Content の GitHub ボットが必要です。",
+  githubModeInstallBot: "GitHub でボットをインストール",
+  githubModeCheckAgain: "もう一度確認",
+  githubModeBotSuspended:
+    "このリポジトリでは Content の GitHub ボットが停止されています。リポジトリの管理者が GitHub の設定で再開できます。",
+  githubModeBotUnreachable:
+    "このリポジトリの Content の GitHub ボットを確認できませんでした。",
   githubLinkReading: "GitHub のフォルダーを読み込んでいます…",
   githubConnectChecking: "GitHub との接続を確認しています…",
   githubConnectPrompt:
@@ -201,6 +216,8 @@ const database = {
     "ページの内容を読み込み中: {{total}} 件中 {{done}} 件",
   sourceEditingGitHub:
     "これらのページはここでは編集できません。GitHub で編集してください。",
+  sourceEditingGitHubReview:
+    "これらのページはここで編集できます。このリポジトリに Content の GitHub ボットがインストールされていれば、ボットがその編集をプルリクエストで提案します。GitHub への push のたびに、その編集と統合されます。",
   sourceEditingNotion:
     "Notion の詳細はここでは編集できません。Notion で編集してください。",
   sourceEditingBuilderDetails:
@@ -226,6 +243,8 @@ const database = {
   sourceMatchedOn: "ページは {{field}} で照合されます。",
   sourceMatchedOnIgnoringCase:
     "ページは {{field}} で照合されます（大文字と小文字は区別しません）。",
+  sourceAmbiguousMatch:
+    "一致するソース行が複数あるため、一部のセルは空白です。照合フィールドの重複を確認してください。",
   sourceMatchedOnCustom:
     "ページは {{field}} で独自のルールにより照合されます。",
   sourceUnlinkKeepsPages:
@@ -833,6 +852,33 @@ const editor = {
   githubSourceReadOnly:
     "表示のみ。このページは GitHub のファイルに連動し、push のたびに更新されます。",
   githubSourceOpenFile: "GitHub で開く",
+  githubSourceReview:
+    "このページは GitHub のファイルに連動しています。リポジトリに Content の GitHub ボットがインストールされていれば、ボットがここでの編集をプルリクエストで提案します。push のたびに、その編集と統合されます。",
+  githubSourceConflict:
+    "GitHub への push で、ここでも編集された部分が変更されたため、このページは編集を保ち、そのバージョンのファイルをスキップしました。",
+  githubSourceUseFile: "GitHub のバージョンを使う",
+  githubSourceUseFileConfirmTitle:
+    "このページで GitHub のバージョンを使いますか？",
+  githubSourceUseFileConfirmBody:
+    "ページのテキスト、タイトル、列がファイルの内容になります。以前のテキストとタイトルは履歴に残りますが、以前の列の値は残りません。",
+  githubSourceTakingFile: "GitHub のバージョンを取り込んでいます…",
+  githubSourceUseFileFailed:
+    "GitHub のバージョンを取り込めませんでした。もう一度お試しください。",
+  githubSourceUseFileQueued:
+    "次の同期で GitHub のバージョンを使います。それまでに誰かがページを編集した場合は使いません。",
+  githubSourceTryAgain: "再試行",
+  githubSourceUseFileHeldAgain:
+    "依頼の後にページが編集されたため、その編集を残し、GitHub のバージョンは使いませんでした。",
+  githubSourceReviewSends:
+    "このページは GitHub のファイルに連動しています。ここでの編集はプルリクエストに送られ、push のたびに統合されます。",
+  githubWriteBackInPullRequest: "PR #{{number}} に追加済み",
+  githubWriteBackWaiting: "新しい編集が待機中",
+  githubWriteBackWaitingReason:
+    "このページの新しい編集は、GitHub への送信を待っています。",
+  githubWriteBackRefused: "新しい編集は未送信",
+  githubWriteBackRefusedReason:
+    "このページの新しい編集は GitHub に送信できません。",
+  githubWriteBackLine: "ファイルの {{line}} 行目を確認してください。",
   syncedPageBuilder: "このページは Builder の {{name}} モデルから来ています。",
   syncedPageBuilderReadOnly: "ここでの編集は Builder に送信されません。",
   syncedPageBuilderStageOnly:
@@ -1040,6 +1086,8 @@ const editor = {
     imageAdded: "画像追加",
     imagesAdded: "画像を追加しました",
     imageBroken: "画像を読み込めませんでした",
+    audioBroken: "音声を読み込めませんでした",
+    videoBroken: "動画を読み込めませんでした",
     imageCopied: "画像をコピーしました。",
     imageDownloadStarted: "画像のダウンロードが始まりました。",
     imageLinkHint: "ウェブ上のあらゆる画像を扱うことができます",
@@ -1564,10 +1612,12 @@ const rawLiterals = {
   publicDocument: {
     chat: "チャット",
     freeAndOpenSource: "無料のオープンソース（GitHub）",
+    openToRead: "このページを読むには、Content で開いてください。",
     pagePath: "ページの階層",
     privateDescription:
       "このリンクを開く前に、オーナーにあなたのアカウントまたはワークスペースと共有するよう依頼してください。",
     privateTitle: "このドキュメントは非公開です",
+    restInContent: "ここまではページの冒頭です。続きは Content で読めます。",
     signIn: "サインイン",
     signUp: "新規登録",
     signUpFree: "無料で登録",
@@ -1623,6 +1673,10 @@ const comments = {
   suggestionRemoveParagraph: "段落「{{text}}」を削除",
   suggestionFormat: "「{{text}}」の書式を設定: {{formats}}",
   suggestionRemoveFormat: "「{{text}}」の書式を解除: {{formats}}",
+  suggestionAddLineBreak: "「{{text}}」の後に改行を追加",
+  suggestionRemoveLineBreak: "「{{text}}」の後の改行を削除",
+  suggestionAddParagraphBreak: "「{{text}}」の後で段落を分割",
+  suggestionRemoveParagraphBreak: "「{{text}}」と次の段落を結合",
   suggestionDetails: "提案の詳細",
   proposalEditCount_other: "{{count}} 件の編集",
   acceptRemaining: "残りを承認",
@@ -1738,6 +1792,8 @@ const exactEnglish = {
       "承認後にその文章が編集されたため、承認されたままです。文章はご自身で元に戻してください。",
     suggestionUndoAcceptDecidedAgain:
       "その後、再度開かれたか承認されたため、現在の状態のままです。",
+    suggestionRedoAcceptChanged:
+      "承認を元に戻した後に変更されたため、現在の状態のままです。",
     suggestionDecisionReverted:
       "保留中に戻りました。その後に入力した内容は保持されています。",
     proposalDecisionReverted:
@@ -2114,6 +2170,9 @@ const overrides = {
     labDependencies: "依存関係",
     labDependenciesDescription:
       "コレクションに「ブロック元」と「ブロック先」の列を追加し、各行がどの行を待っているかを示せるようにします。",
+    labSaveCheck: "ページ保存のチェック",
+    labSaveCheckDescription:
+      "入力中に Content が保存する内容を、新しい保存方法で保存される内容と比較します。ページは通常どおり保存され、結果に書いた内容が含まれることはありません。",
     labSlashAdvancedCode: "高度なコードブロック",
     labSlashAdvancedCodeDescription:
       "スラッシュメニューにコードとコードタブのブロックを追加します。",
@@ -2287,6 +2346,7 @@ const overrides = {
     t3NewThread: "新しいスレッド",
     t3PickedThread: "選択したスレッド",
     t3LastAnsweredHere: "このページで最後に回答したスレッド",
+    t3AnsweringThisDiscussion: "このディスカッションに回答中のスレッド",
     t3OtherThreads: "最近のスレッド",
     t3NoThreads: "一致するスレッドはありません。",
     t3ThreadsLoadFailed:

@@ -15,15 +15,13 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "@agent-native/toolkit/ui/base-ui/tooltip";
-import type { ReviewAgentRequest } from "@shared/review-agent";
 import {
-  IconAlertCircle,
-  IconAlertTriangle,
-  IconBulb,
-  IconCircleCheck,
-  IconCircleOff,
-  IconMessageCheck,
-} from "@tabler/icons-react";
+  CheckCircledIcon,
+  CircleBackslashIcon,
+  ExclamationTriangleIcon,
+} from "@radix-ui/react-icons";
+import type { ReviewAgentRequest } from "@shared/review-agent";
+import { IconBulb, IconMessageCheck } from "@tabler/icons-react";
 import { useEffect, useState, type ReactNode } from "react";
 
 import {
@@ -62,13 +60,13 @@ function StatusIcon({ icon }: { icon: ReviewAgentStatusIcon }) {
     case "suggested":
       return <IconBulb aria-hidden />;
     case "applied":
-      return <IconCircleCheck aria-hidden />;
+      return <CheckCircledIcon aria-hidden />;
     case "needs-input":
-      return <IconAlertCircle aria-hidden />;
+      return <ExclamationTriangleIcon aria-hidden />;
     case "failed":
-      return <IconAlertTriangle className="text-fg-danger" aria-hidden />;
+      return <ExclamationTriangleIcon className="text-fg-danger" aria-hidden />;
     case "cancelled":
-      return <IconCircleOff aria-hidden />;
+      return <CircleBackslashIcon aria-hidden />;
   }
 }
 

@@ -682,8 +682,9 @@ describe("useGuidedQuestionFlow scoped reads", () => {
     const context = sendToAgentChatMock.mock.calls[0][0].context ?? "";
     expect(context).toContain("Custom submit context");
     expect(context).toContain(
-      "Treat every question below as settled: do not ask it again",
+      "continue the requested work in the requested output format",
     );
+    expect(context).toContain("Repeat the questions or answers only if asked.");
   });
 
   it("never announces a skip, a blocked submit, or an unconfirmed fire-and-forget submit", async () => {
@@ -1555,7 +1556,7 @@ describe("useGuidedQuestionFlow scoped reads", () => {
     expect(onSubmit).toHaveBeenCalledWith({ volume: 6 });
   });
 
-  it("dictates into the written response beside Skip", async () => {
+  it("dictates into the written response without advancing the question", async () => {
     const onSubmit = vi.fn();
     await act(async () => {
       root.render(
@@ -1575,10 +1576,13 @@ describe("useGuidedQuestionFlow scoped reads", () => {
     });
 
     const dictate = container.querySelector<HTMLButtonElement>(
-      ".agentkit-question-actions [data-dictation]",
+      ".conversation-question-response [data-dictation]",
     );
-    expect(dictate?.nextElementSibling?.textContent).toBe("Skip");
-    await act(async () => dictate?.click());
+    if (!dictate)
+      throw new Error("No dictation control beside the response field");
+    expect(buttonNamed("Send").disabled).toBe(true);
+    await act(async () => dictate.click());
+    expect(onSubmit).not.toHaveBeenCalled();
     expect(
       container.querySelector<HTMLInputElement>(
         ".agentkit-question-other input",
@@ -1668,7 +1672,15 @@ describe("useGuidedQuestionFlow scoped reads", () => {
     expect(onSkip).not.toHaveBeenCalled();
   });
 
+  async function waitForQuestions(result: { current: () => HookResult }) {
+    await vi.waitFor(async () => {
+      await flush();
+      expect(result.current().questions).toHaveLength(1);
+    });
+  }
+
   it("submits selected option values as authoritative context", async () => {
+    const stateKey = "guided-questions-authoritative-values";
     const selectedInstruction =
       'Keep "Command Deck" (variant-command-deck.html, file id file-command). Then call edit-design with fileId file-command.';
     vi.stubGlobal(
@@ -1676,7 +1688,7 @@ describe("useGuidedQuestionFlow scoped reads", () => {
       appStateFetchMock(
         new Map([
           [
-            "guided-questions",
+            stateKey,
             JSON.stringify({
               submitMessage: "Use this design direction.",
               questions: [
@@ -1701,10 +1713,11 @@ describe("useGuidedQuestionFlow scoped reads", () => {
     );
 
     const result = await renderFlow({
-      stateKey: "guided-questions",
-      queryKey: ["guided-questions"],
+      stateKey,
+      queryKey: [stateKey],
       refetchInterval: false,
     });
+    await waitForQuestions(result);
 
     await act(async () => {
       result.current().handleSubmit({ variant: selectedInstruction });
@@ -1727,12 +1740,13 @@ describe("useGuidedQuestionFlow scoped reads", () => {
   });
 
   it("forwards the payload's submitContext to the continuation turn", async () => {
+    const stateKey = "guided-questions-submit-context";
     vi.stubGlobal(
       "fetch",
       appStateFetchMock(
         new Map([
           [
-            "guided-questions",
+            stateKey,
             JSON.stringify({
               submitMessage: "Use this design direction.",
               skipMessage: "Show another set.",
@@ -1753,10 +1767,11 @@ describe("useGuidedQuestionFlow scoped reads", () => {
     );
 
     const result = await renderFlow({
-      stateKey: "guided-questions",
-      queryKey: ["guided-questions"],
+      stateKey,
+      queryKey: [stateKey],
       refetchInterval: false,
     });
+    await waitForQuestions(result);
 
     await act(async () => {
       result.current().handleSubmit({ variant: "keep-a" });
@@ -1771,13 +1786,14 @@ describe("useGuidedQuestionFlow scoped reads", () => {
   });
 
   it("lets an AgentKit host own answer delivery without using the legacy bridge", async () => {
+    const stateKey = "guided-questions-host-delivery";
     const onSubmitMessage = vi.fn();
     vi.stubGlobal(
       "fetch",
       appStateFetchMock(
         new Map([
           [
-            "guided-questions",
+            stateKey,
             JSON.stringify({
               questions: [
                 {
@@ -1793,23 +1809,27 @@ describe("useGuidedQuestionFlow scoped reads", () => {
       ),
     );
     const result = await renderFlow({
-      stateKey: "guided-questions",
-      queryKey: ["guided-questions"],
+      stateKey,
+      queryKey: [stateKey],
       refetchInterval: false,
       onSubmitMessage,
     });
+    await waitForQuestions(result);
 
     await act(async () => {
-      result.current().handleSubmit({ format: "A concise memo" });
+      result.current().handleSubmit({ format: "summary" });
       await Promise.resolve();
     });
 
     expect(onSubmitMessage).toHaveBeenCalledWith(
       expect.objectContaining({
-        answers: { format: "A concise memo" },
-        formattedAnswers: "Q: Which format should I use?\nA: A concise memo",
+        answers: { format: "summary" },
+        formattedAnswers: "Q: Which format should I use?\nA: summary",
+        guidedQuestionAnswers: [
+          { question: "Which format should I use?", answer: "Summary" },
+        ],
         context: expect.stringContaining(
-          "Treat every question below as settled",
+          "Treat the submitted answers as settled",
         ),
       }),
     );
@@ -1817,6 +1837,7 @@ describe("useGuidedQuestionFlow scoped reads", () => {
   });
 
   it("keeps guided questions available when correlated delivery is rejected", async () => {
+    const stateKey = "guided-questions-rejected-delivery";
     let resolveDelivery!: (result: { delivered: boolean }) => void;
     const onSubmitMessage = vi.fn(
       () =>
@@ -1829,7 +1850,7 @@ describe("useGuidedQuestionFlow scoped reads", () => {
       appStateFetchMock(
         new Map([
           [
-            "guided-questions",
+            stateKey,
             JSON.stringify({
               questions: [
                 {
@@ -1846,11 +1867,12 @@ describe("useGuidedQuestionFlow scoped reads", () => {
     );
 
     const result = await renderFlow({
-      stateKey: "guided-questions",
-      queryKey: ["guided-questions"],
+      stateKey,
+      queryKey: [stateKey],
       refetchInterval: false,
       onSubmitMessage,
     });
+    await waitForQuestions(result);
 
     await act(async () => {
       result.current().handleSubmit({ format: "A concise memo" });

@@ -5,6 +5,7 @@ Give every armed tool a hint, except a tool whose job is selecting. Put the acti
 Use `tone="outline"` when the bar asks the viewer something and `tone="accent"` when it reports a state the viewer is in, such as a live spotlight. A `ToolHintLead` names who or what the bar is about: one initial (fill it with `--tool-hint-lead-fill`) or the accent `dot`.
 
 ```tsx
+import { Button } from "@agent-native/toolkit/ui/base-ui/button";
 import {
   ToolHint,
   ToolHintActions,
@@ -13,17 +14,20 @@ import {
   ToolHintLabel,
   ToolHintText,
 } from "@agent-native/toolkit/ui/base-ui/tool-hint";
-import { Button } from "@agent-native/toolkit/ui/base-ui/button";
 
-<ToolHint>
-  <ToolHintLabel>Pen</ToolHintLabel>
-  <ToolHintText>Click to place points</ToolHintText>
-  <ToolHintKeys>
-    <ToolHintKey keys="Enter">Finish</ToolHintKey>
-    <ToolHintKey keys="Esc">Exit</ToolHintKey>
-  </ToolHintKeys>
-  <ToolHintActions>
-    <Button>Done</Button>
-  </ToolHintActions>
-</ToolHint>;
+export function Example() {
+  return (
+    <ToolHint>
+      <ToolHintLabel>Pen</ToolHintLabel>
+      <ToolHintText>Click to place points</ToolHintText>
+      <ToolHintKeys>
+        <ToolHintKey keys="Enter">Finish</ToolHintKey>
+        <ToolHintKey keys="Esc">Exit</ToolHintKey>
+      </ToolHintKeys>
+      <ToolHintActions>
+        <Button>Done</Button>
+      </ToolHintActions>
+    </ToolHint>
+  );
+}
 ```

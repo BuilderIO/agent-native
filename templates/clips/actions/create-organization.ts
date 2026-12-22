@@ -21,6 +21,7 @@ export default defineAction({
       args.name,
       ownerEmail,
       "admin",
+      { activate: true },
     );
 
     const nowIso = new Date().toISOString();

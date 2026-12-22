@@ -11,10 +11,21 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 const callActionMock = vi.hoisted(() => vi.fn());
 const useActionQueryMock = vi.hoisted(() => vi.fn());
 
+vi.mock("@/hooks/use-view-settings", () => ({
+  useViewSettings: () => ({
+    settings: { showResolvedComments: false },
+    update: vi.fn(),
+    toggle: vi.fn(),
+  }),
+}));
+
 vi.mock("@agent-native/core/client/hooks", () => ({
   callAction: callActionMock,
   usePinchZoom: () => {},
-  useActionQuery: useActionQueryMock,
+  useActionQuery: (name: string, ...rest: unknown[]) => {
+    const result = useActionQueryMock(name, ...rest);
+    return name === "list-app-runs" ? { data: { runs: [] } } : result;
+  },
   useSession: () => ({ session: null }),
 }));
 

@@ -1,4 +1,8 @@
-import { callAction, useSession } from "@agent-native/core/client/hooks";
+import {
+  callAction,
+  useActionQuery,
+  useSession,
+} from "@agent-native/core/client/hooks";
 import { useFormatters, useT } from "@agent-native/core/client/i18n";
 import {
   useCreateReviewComment,
@@ -53,12 +57,16 @@ import {
   CommentPeek,
   CommentPeekAuthor,
   CommentPeekAvatar,
+  CommentPeekAvatars,
   CommentPeekBody,
   CommentPeekHeader,
+  CommentPeekMeta,
   CommentPeekTime,
 } from "@agent-native/toolkit/ui/base-ui/comment-peek";
 import { Text } from "@agent-native/toolkit/ui/base-ui/text";
 import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
+import type { CapturedElement } from "@shared/app-frames";
+import { APP_RUN_ACTIONS, APP_RUNS_SHOWN } from "@shared/app-run-actions";
 import { restoreCanvasImageUrls } from "@shared/canvas-image-url";
 import { canvasToScreenPoint, screenToCanvasPoint } from "@shared/canvas-math";
 import type { NodeRewriteTarget } from "@shared/node-rewrite";
@@ -86,11 +94,18 @@ import {
 } from "react";
 import { createPortal } from "react-dom";
 
+import { canvasImageProxyOrigin } from "@/components/design/design-canvas/canvas-image-sources";
 import { useDesignBooting } from "@/components/design/DesignBootingContext";
+import { useViewSettings } from "@/hooks/use-view-settings";
 import {
   isDesignHostChatEmbed,
   sendToDesignAgentChatAndConfirm,
 } from "@/lib/agent-chat";
+import {
+  useAllFrameElements,
+  useFrameCaptureRunId,
+  useFrameElements,
+} from "@/lib/frame-pin-sources";
 import {
   formatNodeRepromptSubmission,
   NODE_REPROMPT_PREVIEW_FAILED_EVENT,
@@ -106,9 +121,15 @@ import {
   isDefaultAgentMention,
 } from "@/lib/review-agent/review-agent-models";
 import type { ReviewAgentController } from "@/lib/review-agent/use-review-agent-requests";
+import { useReportReviewComment } from "@/lib/review-comment-events";
 import type { ReviewThreadAgentAction } from "@/lib/review-thread-agent-actions";
 import { cn } from "@/lib/utils";
 
+import {
+  anchorOnFrame,
+  indexFrameElements,
+  recordPinCode,
+} from "../../../shared/frame-pins";
 import { resolveLayerNameAttribute } from "../../../shared/layer-name";
 import {
   parseReviewAnchor,
@@ -122,6 +143,7 @@ import {
   type ReviewAnchorSelectorResolution,
   type ReviewCanvasPoint,
 } from "../../../shared/review-anchor";
+import { parseSourceAnchor } from "../../../shared/source-files";
 import { forwardReviewOverlayWheel } from "../design/canvas-interactions/review-overlay-interaction";
 import { SURFACE_PADDING } from "../design/multi-screen/overview-layout";
 import { ReviewCommentMenu, ReviewThreadMenu } from "../design/ReviewMenus";
@@ -129,10 +151,12 @@ import type { ReviewActiveThreadReporter } from "./review-active-thread-reporter
 import {
   getReviewPinPosition,
   getReviewPopoverBox,
+  getReviewPopoverOverflow,
+  reviewPinCardFitsAfter,
   getReviewPopoverPlacement,
   isReviewPointVisible,
-  REVIEW_THREAD_PLACEMENT_HEIGHT_PX,
   placeReviewDraftPin,
+  reviewPlaneClipPath,
   reviewRegionClipPath,
   type ReviewDraftPin,
   type ReviewPinPosition,
@@ -147,6 +171,7 @@ import { usePeekIntent } from "./review-peek-intent";
 import { ReviewAgentRequestStatus } from "./ReviewAgentRequestStatus";
 import {
   type ReviewPinAuthor,
+  MAX_REVIEW_PIN_AUTHORS,
   ReviewPinBadge,
   uniqueReviewPinAuthors,
 } from "./ReviewPinBadge";
@@ -187,10 +212,12 @@ interface ReviewCanvasPinsProps {
   screenId?: string;
   boardGeometry?: ReviewBoardGeometry | null;
   onFocusBoardPoint?: (point: ReviewAnchorWorldPoint) => boolean | void;
+  onPanToReveal?: (overflow: { x: number; y: number }) => void;
   currentUserEmail?: string | null;
   pinRequest?: ReviewCanvasPinRequest | null;
   canPost: boolean;
   canResolve: boolean;
+  recordSourceAnchors?: boolean;
   focusRequest?: ReviewFocusRequest | null;
   onDispatchCommentToAgent?: (comment: ReviewComment) => void;
   /** Backs the card menu's agent items; only editors get them. */
@@ -227,10 +254,22 @@ interface PendingReviewReaction {
 
 interface ReviewPeekOrigin {
   placement: ReviewPopoverPlacement;
-  heightRef: { current: number };
   clickedRef: { current: boolean };
+  panToReveal?: ((overflow: ReviewCanvasPoint) => void) | undefined;
 }
 const ReviewPeekOriginContext = createContext<ReviewPeekOrigin | null>(null);
+
+const PEEK_SHRINK_MS = 120;
+
+const REVIEW_PIN_CARD_PLACEMENT: ReviewPopoverPlacement = {
+  horizontal: "start",
+  vertical: "below",
+};
+
+const REVIEW_PIN_CARD_MIRRORED_PLACEMENT: ReviewPopoverPlacement = {
+  horizontal: "end",
+  vertical: "below",
+};
 
 const NODE_PIN_ANCHOR: ReviewAnchorPoint = { xPct: 100, yPct: 0 };
 
@@ -724,6 +763,20 @@ function elementAnchorAtPoint(
   }
 }
 
+function elementRelativePoint(
+  canvas: HTMLElement,
+  element: Element,
+  clientX: number,
+  clientY: number,
+): ReviewAnchorPoint | null {
+  const rect = elementScreenRect(canvas, element);
+  if (!rect || rect.width <= 0 || rect.height <= 0) return null;
+  return {
+    xPct: clampPercent(((clientX - rect.left) / rect.width) * 100),
+    yPct: clampPercent(((clientY - rect.top) / rect.height) * 100),
+  };
+}
+
 function anchorAtPoint(
   canvas: HTMLElement,
   clientX: number,
@@ -738,9 +791,13 @@ function anchorAtPoint(
   if (xPct < 0 || xPct > 100 || yPct < 0 || yPct > 100) return null; // i18n-ignore canvas coordinate guard
   const element = elementAnchorAtPoint(canvas, clientX, clientY);
   const attached = Boolean(element.nodeId || element.targetSelector);
-  const pinPoint =
+  const relativePoint =
     attached && element.element
-      ? relativeElementCanvasPoint(canvas, element.element, NODE_PIN_ANCHOR)
+      ? elementRelativePoint(canvas, element.element, clientX, clientY)
+      : null;
+  const pinPoint =
+    attached && element.element && relativePoint
+      ? relativeElementCanvasPoint(canvas, element.element, relativePoint)
       : null;
   const point = pinPoint ?? { xPct, yPct };
   const worldPoint =
@@ -757,6 +814,7 @@ function anchorAtPoint(
           : { screenId, screenPoint: { xPct, yPct } }
         : {}),
       point,
+      ...(pinPoint && relativePoint ? { relativePoint } : {}),
       ...(worldPoint ? { worldPoint } : {}),
     },
     metadata: {
@@ -972,6 +1030,24 @@ const WORKING_AREA_CHROME_SELECTOR =
   '[data-design-chrome-region="left-shell"], [data-design-chrome-region="right-panel"], [data-design-chrome-region="top-bar"]';
 const BOTTOM_TOOLBAR_SELECTOR = "[data-design-bottom-toolbar]";
 const BOTTOM_CHROME_SELECTOR = `${BOTTOM_TOOLBAR_SELECTOR}, [data-design-ask-agent-bar]`;
+const TOOL_HINT_SELECTOR = "[data-design-tool-hint]";
+function placementPlaneClipPath(
+  plane: Pick<DOMRect, "left" | "top" | "width" | "height">,
+): string | undefined {
+  const rects = (selector: string, toBottom: boolean) =>
+    Array.from(document.querySelectorAll(selector), (element) => {
+      const { left, top, right, bottom, width, height } =
+        element.getBoundingClientRect();
+      return width > 0 && height > 0
+        ? [{ left, top, right, bottom, toBottom }]
+        : [];
+    }).flat();
+  return reviewPlaneClipPath(plane, [
+    ...rects(BOTTOM_CHROME_SELECTOR, true),
+    ...rects(TOOL_HINT_SELECTOR, false),
+  ]);
+}
+
 const CAMERA_SETTLE_RESCAN_MS = 150;
 const PLACEMENT_CENTER = { x: 50, y: 50 };
 // The Pin comment tool, which the label cannot find: it is translated.
@@ -1096,10 +1172,12 @@ export function ReviewCanvasPins({
   screenId,
   boardGeometry,
   onFocusBoardPoint,
+  onPanToReveal,
   currentUserEmail,
   pinRequest,
   canPost,
   canResolve,
+  recordSourceAnchors = false,
   focusRequest,
   onDispatchCommentToAgent,
   onSendThreadToAgent,
@@ -1115,11 +1193,22 @@ export function ReviewCanvasPins({
   const screenAnchorId =
     targetId !== null && !boardGeometry ? (screenId ?? targetId) : null;
   const t = useT();
+  const frameElements = useFrameElements(targetId);
+  const allFrameElements = useAllFrameElements();
+  const frameRunId = useFrameCaptureRunId(targetId);
+  const { data: appRuns } = useActionQuery<{
+    runs: Array<{ id: string; finishedAt: string | null }>;
+  }>(
+    APP_RUN_ACTIONS.list,
+    { designId: resourceId, limit: APP_RUNS_SHOWN },
+    { enabled: recordSourceAnchors },
+  );
+  const liveRunId = appRuns?.runs[0]?.id ?? null;
   const comments = useReviewComments(
     {
       resourceType,
       resourceId,
-      targetId,
+      targetId: frameElements || recordSourceAnchors ? null : targetId,
       includeResolved: true,
       newestFirst: true,
       limit: 500,
@@ -1143,6 +1232,7 @@ export function ReviewCanvasPins({
     [peopleMentionOptions, reviewAgent?.mentionOptions],
   );
   const createComment = useCreateReviewComment();
+  const reportReviewComment = useReportReviewComment();
   const deleteComment = useDeleteReviewComment();
   const reactToComment = useReactToReviewComment();
   const replyComment = useReplyReviewComment();
@@ -1159,6 +1249,9 @@ export function ReviewCanvasPins({
   >([]);
   const [draftComposerOpen, setDraftComposerOpen] = useState(false);
   const [activeThreadId, setActiveThreadId] = useState<string | null>(null);
+  const {
+    settings: { showResolvedComments },
+  } = useViewSettings({ enabled: Boolean(currentUserEmail) });
   const onActiveThreadChangeRef = useRef(onActiveThreadChange);
   onActiveThreadChangeRef.current = onActiveThreadChange;
   const emittedThreadIdRef = useRef<string | null>(null);
@@ -1386,17 +1479,98 @@ export function ReviewCanvasPins({
   // A null `targetId` is dropped from the GET query, so the board's list arrives
   // with every screen's threads. A screen with its own overlay draws its own
   // threads; the board draws only the rest, or each pin would show twice.
-  const threads = useMemo(
+  const [liveElements, setLiveElements] = useState<Record<
+    string,
+    CapturedElement
+  > | null>(null);
+  const hasPinsFromFrames = useMemo(
     () =>
-      buildReviewThreads(
-        (comments.data?.comments ?? []).filter((comment) =>
-          targetId === null
-            ? comment.targetId === null || !coveredTargets.has(comment.targetId)
-            : comment.targetId === targetId,
-        ),
+      recordSourceAnchors &&
+      targetId !== null &&
+      (comments.data?.comments ?? []).some(
+        (comment) =>
+          comment.targetId !== targetId &&
+          !comment.parentCommentId &&
+          parseReviewAnchor(comment.anchor)?.sourceAnchor,
       ),
-    [comments.data?.comments, coveredTargets, targetId],
+    [comments.data?.comments, recordSourceAnchors, targetId],
   );
+  const liveIndex = useMemo(
+    () => (liveElements ? indexFrameElements(liveElements) : null),
+    [liveElements],
+  );
+  const frameIndex = useMemo(
+    () => (frameElements ? indexFrameElements({ ...frameElements }) : null),
+    [frameElements],
+  );
+  const boardFrameIndexes = useMemo(
+    () =>
+      targetId === null
+        ? Object.values(allFrameElements).map((elements) =>
+            indexFrameElements({ ...elements }),
+          )
+        : [],
+    [allFrameElements, targetId],
+  );
+  const { threads, hiddenPinCount } = useMemo(() => {
+    const all = comments.data?.comments ?? [];
+    const onFrame = new Map<string, Record<string, unknown>>();
+    const drawnOnAFrame = new Set<string>();
+    let hidden = 0;
+    if (targetId === null && boardFrameIndexes.length > 0) {
+      for (const comment of all) {
+        if (comment.parentCommentId) continue;
+        if (
+          boardFrameIndexes.some(
+            (index) =>
+              anchorOnFrame(comment.anchor, index).status === "on-frame",
+          )
+        ) {
+          drawnOnAFrame.add(comment.threadId);
+        }
+      }
+    }
+    const placeIndex = frameIndex ?? liveIndex;
+    if (targetId !== null && placeIndex) {
+      for (const comment of all) {
+        if (comment.targetId === targetId || comment.parentCommentId) continue;
+        const result = anchorOnFrame(comment.anchor, placeIndex);
+        if (result.status === "on-frame") {
+          onFrame.set(comment.threadId, result.anchor);
+        } else if (
+          result.status === "missing" ||
+          (!frameIndex && parseReviewAnchor(comment.anchor)?.sourceAnchor)
+        ) {
+          hidden += 1;
+        }
+      }
+    }
+    return {
+      hiddenPinCount: hidden,
+      threads: buildReviewThreads(
+        all.flatMap((comment) => {
+          const anchor = onFrame.get(comment.threadId);
+          if (anchor) {
+            return [comment.parentCommentId ? comment : { ...comment, anchor }];
+          }
+          if (drawnOnAFrame.has(comment.threadId)) return [];
+          const own =
+            targetId === null
+              ? comment.targetId === null ||
+                !coveredTargets.has(comment.targetId)
+              : comment.targetId === targetId;
+          return own ? [comment] : [];
+        }),
+      ),
+    };
+  }, [
+    boardFrameIndexes,
+    comments.data?.comments,
+    coveredTargets,
+    frameIndex,
+    liveIndex,
+    targetId,
+  ]);
   const discussion = comments.data?.discussion;
   const normalizedCurrentUserEmail =
     currentUserEmail?.trim().toLowerCase() || null;
@@ -1434,7 +1608,7 @@ export function ReviewCanvasPins({
         const point = relativeElementCanvasPoint(
           canvas,
           element,
-          NODE_PIN_ANCHOR,
+          parsed.relativePoint ?? NODE_PIN_ANCHOR,
           frameGeometry,
         );
         if (point) {
@@ -1934,6 +2108,34 @@ export function ReviewCanvasPins({
     });
     return () => correlationIds.forEach((id) => callbacks.delete(id));
   }, [canvas, frameNodeGeometry, selectorOnlyAnchors]);
+
+  useEffect(() => {
+    const iframe = canvas?.querySelector<HTMLIFrameElement>(
+      "iframe[data-design-preview-iframe]",
+    );
+    if (!iframe?.contentWindow || !hasPinsFromFrames) {
+      setLiveElements(null);
+      return;
+    }
+    const callbacks = frameCallbacksRef.current;
+    const correlationId = crypto.randomUUID();
+    const timer = window.setTimeout(() => {
+      callbacks.set(correlationId, (payload) => {
+        const { elements } = payload;
+        if (elements && typeof elements === "object") {
+          setLiveElements(elements as Record<string, CapturedElement>);
+        }
+      });
+      iframe.contentWindow?.postMessage(
+        { type: "agent-native:review-source-elements", correlationId },
+        "*",
+      );
+    }, 400);
+    return () => {
+      window.clearTimeout(timer);
+      callbacks.delete(correlationId);
+    };
+  }, [canvas, hasPinsFromFrames, layoutTick]);
 
   useEffect(() => {
     if (
@@ -2467,6 +2669,10 @@ export function ReviewCanvasPins({
             return current;
           }
           const anchor = { ...current.anchor, point: current.anchor.point };
+          const sourceAnchor = recordSourceAnchors
+            ? parseSourceAnchor(payload.sourceAnchor)
+            : null;
+          if (sourceAnchor) anchor.sourceAnchor = sourceAnchor;
           const cannotResolveNodeIdentity = Boolean(
             nodeId && !nodeFoundById && !anchorSelector,
           );
@@ -2487,6 +2693,14 @@ export function ReviewCanvasPins({
             delete anchor.worldPoint;
             delete anchor.canvasPoint;
           }
+          const refinedElement =
+            nodeElement ??
+            (anchor.selector ? selectorElement(canvas, anchor.selector) : null);
+          const refinedRelative = refinedElement
+            ? elementRelativePoint(canvas, refinedElement, clientX, clientY)
+            : null;
+          if (refinedRelative) anchor.relativePoint = refinedRelative;
+          else delete anchor.relativePoint;
           const metadata = { ...current.metadata };
           if (nodeFoundById) delete metadata.targetSelector;
           else if (anchorSelector) metadata.targetSelector = anchorSelector;
@@ -2512,11 +2726,20 @@ export function ReviewCanvasPins({
           correlationId,
           x: frameX,
           y: frameY,
+          ...(recordSourceAnchors ? { withSourceAnchor: true } : {}),
         },
         "*",
       );
     },
-    [boardGeometry, canPost, canvas, dropCanvasPin, screenAnchorId, targetId],
+    [
+      boardGeometry,
+      canPost,
+      canvas,
+      dropCanvasPin,
+      recordSourceAnchors,
+      screenAnchorId,
+      targetId,
+    ],
   );
 
   const updateRegionPreview = useCallback(
@@ -2779,7 +3002,11 @@ export function ReviewCanvasPins({
           resourceId,
           targetId,
           kind: "annotation",
-          anchor: pin.anchor,
+          anchor: recordPinCode(
+            pin.anchor,
+            frameElements,
+            frameElements ? frameRunId : liveRunId,
+          ),
           body,
           resolutionTarget: pin.resolutionTarget,
           ...(mentions.length ? { mentions: [...mentions] } : {}),
@@ -2792,6 +3019,7 @@ export function ReviewCanvasPins({
         },
         {
           onSuccess: (comment) => {
+            reportReviewComment?.(recordSourceAnchors ? "interact" : "design");
             cancelDraft();
             // A failed reprompt posted as a comment never was the screen's
             // kept comment, so that stays.
@@ -2812,7 +3040,12 @@ export function ReviewCanvasPins({
     [
       cancelDraft,
       createComment,
+      frameElements,
+      frameRunId,
+      liveRunId,
       onDispatchCommentToAgent,
+      recordSourceAnchors,
+      reportReviewComment,
       resourceId,
       resourceType,
       startAgentFromComment,
@@ -2867,7 +3100,10 @@ export function ReviewCanvasPins({
         const submission = formatNodeRepromptSubmission({
           ...pending,
           subtreeHtml: isRenderedElement(element)
-            ? restoreCanvasImageUrls(element.outerHTML, window.location.origin)
+            ? restoreCanvasImageUrls(
+                element.outerHTML,
+                canvasImageProxyOrigin(),
+              )
             : undefined,
         });
         const delivery = await sendToDesignAgentChatAndConfirm(
@@ -2974,6 +3210,16 @@ export function ReviewCanvasPins({
         delete nextAnchor.relativePoint;
         if (hit.nodeId) nextAnchor.nodeId = hit.nodeId;
         if (hit.targetSelector) nextAnchor.selector = hit.targetSelector;
+        const hitRelative =
+          hit.element && (hit.nodeId || hit.targetSelector)
+            ? elementRelativePoint(
+                canvas,
+                hit.element,
+                canvasRect.left + (point.xPct / 100) * canvasRect.width,
+                canvasRect.top + (point.yPct / 100) * canvasRect.height,
+              )
+            : null;
+        if (hitRelative) nextAnchor.relativePoint = hitRelative;
         if (hit.nodeId || hit.targetSelector) {
           delete nextAnchor.screenPoint;
           delete nextAnchor.worldPoint;
@@ -3073,6 +3319,7 @@ export function ReviewCanvasPins({
     (!active &&
       !draftPin &&
       !deleteCandidate &&
+      hiddenPinCount === 0 &&
       !threads.some((thread) => thread.root.anchor));
   useEffect(() => {
     if (!rendersNothing) setLayoutTick((current) => current + 1);
@@ -3087,7 +3334,7 @@ export function ReviewCanvasPins({
         watchedRegions.clear();
         document
           .querySelectorAll(
-            `${WORKING_AREA_CHROME_SELECTOR}, ${BOTTOM_CHROME_SELECTOR}`,
+            `${WORKING_AREA_CHROME_SELECTOR}, ${BOTTOM_CHROME_SELECTOR}, ${TOOL_HINT_SELECTOR}`,
           )
           .forEach((region) => {
             watchedRegions.add(region);
@@ -3173,6 +3420,7 @@ export function ReviewCanvasPins({
     !active &&
     !draftPin &&
     !deleteCandidate &&
+    hiddenPinCount === 0 &&
     !threads.some((thread) => thread.root.anchor)
   ) {
     return null;
@@ -3210,7 +3458,13 @@ export function ReviewCanvasPins({
   const nodesJudgeable =
     Object.keys(frameNodeGeometry).length > 0 ||
     Boolean(previewBody?.firstElementChild);
-  const visibleThreads = threads.filter((thread) => thread.root.anchor);
+  const visibleThreads = threads.filter(
+    (thread) =>
+      thread.root.anchor &&
+      (showResolvedComments ||
+        thread.root.status !== "resolved" ||
+        thread.root.threadId === activeThreadId),
+  );
   const positionedThreads = visibleThreads
     .flatMap((thread) => {
       const position = pinPositionFor(thread.root.threadId, thread.root.anchor);
@@ -3328,7 +3582,7 @@ export function ReviewCanvasPins({
           data-review-click-plane-target={
             screenAnchorId ?? (boardGeometry ? "board" : undefined)
           }
-          className="group fixed z-40 cursor-crosshair touch-pinch-zoom"
+          className="group fixed z-40 touch-pinch-zoom"
           onKeyDown={(event) => {
             if (
               event.key === "Escape" &&
@@ -3364,6 +3618,7 @@ export function ReviewCanvasPins({
             top: placementRect.top,
             width: placementRect.width,
             height: placementRect.height,
+            clipPath: placementPlaneClipPath(placementRect),
           }}
           onPointerDown={handlePlacementPointerDown}
           onPointerMove={(event) => {
@@ -3447,6 +3702,18 @@ export function ReviewCanvasPins({
             }}
           />
         ) : null}
+        {hiddenPinCount > 0 ? (
+          <div
+            data-review-hidden-pins
+            className="pointer-events-none fixed z-[45] rounded-full border border-border bg-popover px-3 py-1.5 text-xs shadow-lg"
+            style={{
+              left: region.left + 8,
+              top: region.top + region.height - 36,
+            }}
+          >
+            {t("designEditor.pinsNotShown", { count: hiddenPinCount })}
+          </div>
+        ) : null}
         {pinGroups.map((group) => {
           if (group.entries.length > 1 && expandedClusterKey !== group.key) {
             return (
@@ -3471,6 +3738,7 @@ export function ReviewCanvasPins({
               <ReviewPin
                 detached={detached}
                 peek={thread.root}
+                onPanToReveal={onPanToReveal}
                 popoverAnchor={popoverAnchorFor(position.point, clientPoint)}
                 key={thread.root.threadId}
                 canvasRect={rect}
@@ -3927,6 +4195,7 @@ function ReviewPin({
   canMove = false,
   onMove,
   onClick,
+  onPanToReveal,
   pinRef,
   children,
 }: {
@@ -3949,6 +4218,7 @@ function ReviewPin({
   canMove?: boolean;
   onMove?: (point: ReviewAnchorPoint) => void;
   onClick: () => void;
+  onPanToReveal?: ((overflow: ReviewCanvasPoint) => void) | undefined;
   pinRef?: Ref<HTMLButtonElement> | undefined;
   children?: ReactNode;
 }) {
@@ -3957,32 +4227,45 @@ function ReviewPin({
   const { formatList } = formatters;
   const peekId = useId();
   const intent = usePeekIntent();
-  const [peekPlacement, setPeekPlacement] =
-    useState<ReviewPopoverPlacement | null>(null);
-  const peekHeightRef = useRef(0);
+  const pinElementRef = useRef<HTMLButtonElement | null>(null);
+  const setPinElement = useCallback(
+    (element: HTMLButtonElement | null) => {
+      pinElementRef.current = element;
+      if (typeof pinRef === "function") pinRef(element);
+      else if (pinRef) pinRef.current = element;
+    },
+    [pinRef],
+  );
+  const [peekPinSize, setPeekPinSize] = useState<{
+    width: number;
+    height: number;
+  } | null>(null);
   const peekClickedRef = useRef(false);
   const peekEnabled =
     Boolean(peek) && Boolean(popoverAnchor) && !draft && !pending;
+  const peekWanted = peekEnabled && intent.wanted && !active;
   useLayoutEffect(() => {
-    if (!peekEnabled || !popoverAnchor) return;
-    if (intent.wanted && !peekPlacement) {
-      const { horizontal, vertical } = getReviewPopoverBox(
-        popoverAnchor.clientPoint,
-        popoverAnchor.region,
-        popoverAnchor.preferred,
-        REVIEW_THREAD_PLACEMENT_HEIGHT_PX,
+    if (peekWanted) {
+      const pin = pinElementRef.current;
+      if (!pin) return;
+      setPeekPinSize(
+        (current) =>
+          current ?? { width: pin.offsetWidth, height: pin.offsetHeight },
       );
-      setPeekPlacement({ horizontal, vertical });
-    } else if (!intent.wanted && !active && peekPlacement) {
-      setPeekPlacement(null);
+      return;
     }
-  }, [active, intent.wanted, peekEnabled, peekPlacement, popoverAnchor]);
-  const peekOpen =
-    peekEnabled && intent.wanted && !active && peekPlacement !== null;
-  const peekPointX =
-    clientPoint?.x ?? canvasRect.left + (point.xPct / 100) * canvasRect.width;
-  const peekPointY =
-    clientPoint?.y ?? canvasRect.top + (point.yPct / 100) * canvasRect.height;
+    if (!peekEnabled || active) {
+      setPeekPinSize(null);
+      return;
+    }
+    const timer = window.setTimeout(() => setPeekPinSize(null), PEEK_SHRINK_MS);
+    return () => window.clearTimeout(timer);
+  }, [active, peekEnabled, peekWanted]);
+  const peekOpen = peekWanted && peekPinSize !== null;
+  const mirrored =
+    !onPanToReveal &&
+    popoverAnchor !== undefined &&
+    !reviewPinCardFitsAfter(popoverAnchor.clientPoint, popoverAnchor.region);
   const movedRef = useRef(false);
   const pointerStartRef = useRef<{ x: number; y: number } | null>(null);
   const dragPointRef = useRef<ReviewAnchorPoint | null>(null);
@@ -4073,17 +4356,90 @@ function ReviewPin({
           }}
         />
       ) : null}
+      {peek && peekPinSize && !active ? (
+        <div
+          data-review-peek
+          className="pointer-events-none absolute"
+          style={{
+            left: ((mirrored ? 1 : -1) * peekPinSize.width) / 2,
+            top: peekPinSize.height / 2,
+          }}
+        >
+          <div
+            className={cn("absolute bottom-0", mirrored ? "right-0" : "left-0")}
+          >
+            <CommentPeek
+              id={peekId}
+              open={peekOpen}
+              alignEnd={mirrored}
+              unread={unread}
+              pinSize={peekPinSize}
+              onPointerEnter={intent.enter}
+              onPointerLeave={intent.leave}
+              onClick={() => {
+                peekClickedRef.current = true;
+                intent.dismiss();
+                onClick();
+              }}
+            >
+              <CommentPeekAvatars>
+                {uniqueReviewPinAuthors(authors)
+                  .slice(0, MAX_REVIEW_PIN_AUTHORS)
+                  .map((author, index) => (
+                    <CommentPeekAvatar key={index}>
+                      <ReviewAuthorAvatar
+                        name={author.name?.trim() || author.email?.trim() || ""}
+                        email={author.email}
+                        agent={author.agent}
+                        size={24}
+                        decorative
+                      />
+                    </CommentPeekAvatar>
+                  ))}
+              </CommentPeekAvatars>
+              <CommentPeekHeader>
+                <CommentPeekAuthor>
+                  {peek.authorName?.trim() ||
+                    peek.authorEmail?.trim() ||
+                    t("review.reviewer")}
+                </CommentPeekAuthor>
+                <CommentPeekTime>
+                  <time dateTime={peek.createdAt}>
+                    {formatReviewCommentRelativeTime(
+                      peek.createdAt,
+                      formatters,
+                    )}
+                  </time>
+                </CommentPeekTime>
+              </CommentPeekHeader>
+              <CommentPeekBody>
+                <CommentBody
+                  compact
+                  body={peek.body}
+                  mentions={peek.mentions}
+                />
+              </CommentPeekBody>
+              {commentCount !== undefined && commentCount > 1 ? (
+                <CommentPeekMeta>
+                  {t("review.repliesCount", { count: commentCount - 1 })}
+                </CommentPeekMeta>
+              ) : null}
+            </CommentPeek>
+          </div>
+        </div>
+      ) : null}
       <ReviewPinBadge
         data-review-pin
         data-review-unread={unread ? "true" : undefined}
         data-review-node-detached={detached ? "true" : undefined}
         authors={authors}
         {...(commentCount !== undefined ? { count: commentCount } : {})}
-        ref={pinRef}
+        ref={setPinElement}
         selected={active}
         resolved={resolved}
         unread={unread}
         pending={pending}
+        peeking={peekPinSize !== null && !active}
         className={cn(
           "-translate-x-1/2 -translate-y-1/2",
           canMove && "cursor-grab active:cursor-grabbing",
@@ -4148,94 +4504,17 @@ function ReviewPin({
           canMove ? "ArrowUp ArrowDown ArrowLeft ArrowRight" : undefined
         }
       />
-      {peek && peekOpen && popoverAnchor
-        ? createPortal(
-            <div
-              data-review-peek
-              className="pointer-events-none fixed"
-              style={{
-                left: peekPointX,
-                top: peekPointY,
-                zIndex: "var(--layer-popup)",
-              }}
-            >
-              <ReviewPopoverFrame
-                bare
-                anchor={popoverAnchor}
-                lockedPlacement={peekPlacement}
-              >
-                <CommentPeek
-                  id={peekId}
-                  open
-                  alignEnd={peekPlacement.horizontal === "end"}
-                  below={peekPlacement.vertical === "below"}
-                  ref={(element: HTMLDivElement | null) => {
-                    if (element) {
-                      peekHeightRef.current =
-                        element.getBoundingClientRect().height;
-                    }
-                  }}
-                  onPointerEnter={intent.enter}
-                  onPointerLeave={intent.leave}
-                  onClick={() => {
-                    peekClickedRef.current = true;
-                    intent.dismiss();
-                    onClick();
-                  }}
-                >
-                  <CommentPeekHeader>
-                    <CommentPeekAvatar>
-                      <ReviewAuthorAvatar
-                        name={
-                          peek.authorName?.trim() ||
-                          peek.authorEmail?.trim() ||
-                          ""
-                        }
-                        email={peek.authorEmail}
-                        agent={resolveReviewAgent({
-                          createdBy: peek.createdBy,
-                          authorName: peek.authorName,
-                        })}
-                        size={24}
-                        decorative
-                      />
-                    </CommentPeekAvatar>
-                    <CommentPeekAuthor>
-                      {peek.authorName?.trim() ||
-                        peek.authorEmail?.trim() ||
-                        t("review.reviewer")}
-                    </CommentPeekAuthor>
-                    <CommentPeekTime>
-                      <time dateTime={peek.createdAt}>
-                        {formatReviewCommentRelativeTime(
-                          peek.createdAt,
-                          formatters,
-                        )}
-                      </time>
-                    </CommentPeekTime>
-                  </CommentPeekHeader>
-                  <CommentPeekBody>
-                    <CommentBody
-                      compact
-                      body={peek.body}
-                      mentions={peek.mentions}
-                    />
-                  </CommentPeekBody>
-                </CommentPeek>
-              </ReviewPopoverFrame>
-            </div>,
-            document.body,
-          )
-        : null}
       <ReviewPeekOriginContext.Provider
         value={
-          peekPlacement
-            ? {
-                placement: peekPlacement,
-                heightRef: peekHeightRef,
+          draft
+            ? null
+            : {
+                placement: mirrored
+                  ? REVIEW_PIN_CARD_MIRRORED_PLACEMENT
+                  : REVIEW_PIN_CARD_PLACEMENT,
                 clickedRef: peekClickedRef,
+                panToReveal: onPanToReveal,
               }
-            : null
         }
       >
         {children}
@@ -4280,18 +4559,12 @@ function ReviewPinCluster({
 function ReviewPopoverFrame({
   anchor,
   children,
-  bare = false,
-  lockedPlacement,
 }: {
   anchor: ReviewPopoverAnchor;
   children: ReactNode;
-  bare?: boolean;
-  lockedPlacement?: ReviewPopoverPlacement;
 }) {
   const origin = useContext(ReviewPeekOriginContext);
-  const placement = lockedPlacement ?? origin?.placement ?? null;
-  const fromHeight = useRef(origin?.heightRef.current ?? 0);
-  const grown = useRef(false);
+  const placement = origin?.placement ?? null;
   const ref = useRef<HTMLDivElement>(null);
   const [height, setHeight] = useState(0);
   const measure = useCallback(() => {
@@ -4317,49 +4590,31 @@ function ReviewPopoverFrame({
     height,
     placement !== null,
   );
-  const shownHeight = Math.min(height, box.maxHeight);
-  useLayoutEffect(() => {
-    const element = ref.current;
-    if (bare || grown.current || !element || shownHeight <= 0) return;
-    grown.current = true;
-    const from = fromHeight.current;
-    if (
-      from <= 0 ||
-      from >= shownHeight ||
-      typeof element.animate !== "function" ||
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    ) {
-      return;
-    }
-    const style = window.getComputedStyle(element);
-    const duration = Number.parseFloat(style.getPropertyValue("--duration-1"));
-    const easing = style.getPropertyValue("--ease-enter").trim();
-    const shift = box.vertical === "above" ? shownHeight - from : 0;
-    element.animate(
-      [
-        { maxHeight: `${from}px`, transform: `translateY(${shift}px)` },
-        { maxHeight: `${shownHeight}px`, transform: "translateY(0)" },
-      ],
-      { duration: duration || 100, ...(easing ? { easing } : {}) },
+  const revealed = useRef(false);
+  useEffect(() => {
+    const panToReveal = origin?.panToReveal;
+    if (revealed.current || !panToReveal || !placement || height <= 0) return;
+    revealed.current = true;
+    const overflow = getReviewPopoverOverflow(
+      anchor.clientPoint,
+      anchor.region,
+      placement,
+      height,
     );
-  }, [bare, box.vertical, shownHeight]);
+    if (overflow.x !== 0 || overflow.y !== 0) panToReveal(overflow);
+  }, [anchor, height, origin, placement]);
   return (
     <div
       ref={ref}
       data-review-popover
-      className={cn(
-        "absolute z-[260]",
-        bare
-          ? "pointer-events-none"
-          : "overflow-y-auto overflow-x-hidden rounded-popup shadow-elevation-4",
-      )}
+      className="absolute z-[260] overflow-y-auto overflow-x-hidden rounded-popup shadow-elevation-4"
       style={{
         left: box.left,
         top: box.top,
         width: box.width,
         maxHeight: box.maxHeight,
       }}
-      onClick={bare ? undefined : (event) => event.stopPropagation()}
+      onClick={(event) => event.stopPropagation()}
     >
       {children}
     </div>
@@ -4692,7 +4947,7 @@ function ReviewThreadPopover({
               t("review.reviewer"),
           })}
           editLabel={t("review.editComment")}
-          deleteLabel={t("review.deleteComment")}
+          deleteLabel={`${t("review.deleteComment")}…`}
           onEdit={canEditComment(comment) ? () => onEdit(comment) : undefined}
           // The first comment is the thread; its delete is the thread menu's.
           onDelete={
@@ -4749,7 +5004,7 @@ function ReviewThreadPopover({
             suggestChangesLabel={t("review.suggestChanges")}
             applyAndResolveLabel={t("review.applyChangesAndResolve")}
             copyLinkLabel={t("review.copyLink")}
-            deleteLabel={t("review.deleteThread")}
+            deleteLabel={`${t("review.deleteThread")}…`}
             onSendToAgent={onAgentAction && (() => onAgentAction("send"))}
             onSuggestChanges={
               onAgentAction && agentItems.suggest

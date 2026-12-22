@@ -7,6 +7,7 @@ import type {
 } from "@shared/canvas-math";
 import type { CodeLayerProjection, CodeLayerSource } from "@shared/code-layer";
 import type { LayoutGridById } from "@shared/layout-grid";
+import type { AppFramePreview } from "@shared/live-patch";
 import type { PenCuspLatch, PenPath } from "@shared/pen-path";
 import type { SourceNodeProvenance } from "@shared/preview-source-provenance";
 import type { VectorEndpointStyle } from "@shared/vector-endpoints";
@@ -172,6 +173,7 @@ export interface ScreenContentRenderOptions {
   onBootStart?: () => void;
   onBootReady?: () => void;
   onRuntimeReload?: () => void;
+  onReviewPanToReveal?: (overflow: { x: number; y: number }) => void;
   cacheKey?: string | number | null;
 }
 
@@ -194,6 +196,10 @@ export interface MultiScreenCanvasProps {
   lockedScreenIds?: ReadonlySet<string> | readonly string[];
   pendingReviewScreenIds?: ReadonlySet<string> | readonly string[];
   onReviewPendingScreen?: (screenId: string) => void;
+  appFrameLabels?: Record<string, AppFrameLabel>;
+  liveBuilding?: boolean;
+  liveFrameId?: string | null;
+  onEditLiveFrame?: () => void;
   interactMode?: boolean;
   interactScreenId?: string | null;
   focusedInteractViewport?: { width: number; height: number } | null;
@@ -1100,6 +1106,12 @@ export type {
   RuntimeStructureInsertRequest,
   RuntimeStructureRollbackRequest,
 };
+
+export interface AppFrameLabel {
+  page: string;
+  stale?: boolean;
+  preview?: AppFramePreview;
+}
 
 export interface ResolvedScreenMetadata {
   source: ScreenSourceType;

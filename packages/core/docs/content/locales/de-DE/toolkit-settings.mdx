@@ -170,6 +170,12 @@ Die eigenen Zeilen einer App folgen derselben Regel: Jedes Steuerelement in `gen
 
 Inhaber und Admins nutzen zuerst die Anbieterschlüssel und die Builder.io-Verbindung der Organisation; ihre eigenen dienen als Rückfall. Mitglieder nutzen zuerst ihre eigenen. Beim Speichern eines Schlüssels speichern Inhaber und Admins ihn standardmäßig für die Organisation und können **Persönlich** wählen; Mitglieder speichern persönlich.
 
+### Builder.io von einem eigenen Bildschirm aus verbinden {#builder-connect-flow}
+
+`useBuilderStatus` und `useBuilderConnectFlow` aus `@agent-native/toolkit/app/settings` ermöglichen es einer App, auf einem eigenen Bildschirm eine Builder.io-Verbindungsschaltfläche anzuzeigen. `useBuilderStatus` prüft, ob eine Verbindung eingerichtet ist; `useBuilderConnectFlow` liefert `start()`, das das Verbindungsfenster öffnet.
+
+Rufe `start()` ohne `scope` auf, außer du brauchst genau eine bestimmte Verbindung. Der Server wählt dann nach Rolle, gemäß der Tabelle oben: Inhaber und Admins verbinden für die Organisation, Mitglieder persönlich. Die Übergabe von `scope: "personal"` durch einen Inhaber oder Admin wird abgelehnt. In einer App, in der jeder Nutzer eine Ein-Personen-Organisation besitzt, ist jeder Nutzer Inhaber. Lass `scope` deshalb weg, dann wird die Verbindung jedes Nutzers zur Verbindung seiner Organisation.
+
 ## UX-Standard {#ux-standard}
 
 - Dauerhafte Einstellungen gehören in die Einstellungen. Die Agent-Seitenleiste verlinkt auf eine Seite, statt Einstellungen direkt darin darzustellen.

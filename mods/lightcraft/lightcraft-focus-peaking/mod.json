@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "lightcraft-focus-peaking",
+  "app": "lightcraft",
+  "title": "Focus peaking",
+  "description": "Highlight sharp edges to check focus.",
+  "summary": "Highlight sharp edges to check focus.",
+  "base": "84fad67b66816941bd8b35adf86f60ec5155413c",
+  "version": 1,
+  "defaultOn": false,
+  "icon": "assets/icon.svg",
+  "promoTile": "assets/preview-1.webp",
+  "screenshots": ["assets/preview-1.webp", "assets/preview-2.webp"],
+  "author": "Agent Native",
+  "kind": "source",
+  "metadata": {
+    "intent": "Add a Focus Peaking toggle to the LightCraft View > Loupe Overlay menu. While it is on, measure local edge contrast on the photo shown in the Loupe, keep only the sharpest edges with an adaptive threshold, and paint them as a translucent overlay aligned with the photo's pan and zoom. Keep it a read-only preview: never change the photo, its edits or the catalog, recompute only when the render changes, draw nothing when it is off, and let Escape turn it off."
+  }
+}

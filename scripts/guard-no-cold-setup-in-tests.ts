@@ -31,6 +31,7 @@ const TEST_MODIFIERS = new Set([
   "sequential",
   "todo",
   "each",
+  "extend",
   "for",
   "runIf",
   "skipIf",
@@ -63,6 +64,7 @@ export type FindingKind =
   | "browser launched inside a test"
   | "jiti loader created inside a test"
   | "Vite server started inside a test"
+  | "heavy Core module imported inside a test without a beforeAll warm-up"
   | "lease expiry that leaves updated_at unset";
 
 export interface ColdSetupFinding {
@@ -74,6 +76,12 @@ export interface ColdSetupFinding {
 }
 
 function isTestCall(call: ts.CallExpression): boolean {
+  if (
+    ts.isPropertyAccessExpression(call.expression) &&
+    call.expression.name.text === "extend"
+  ) {
+    return false;
+  }
   let callee: ts.Expression = call.expression;
   for (;;) {
     if (ts.isIdentifier(callee)) return TEST_CALLEES.has(callee.text);
@@ -110,6 +118,63 @@ function viteCreateServerNames(sourceFile: ts.SourceFile): Set<string> {
     }
   }
   return names;
+}
+
+const HEAVY_CORE_MODULES = new Set([
+  "packages/core/src/agent/production-agent.js",
+  "packages/core/src/server/auth.js",
+]);
+
+function heavyCoreModule(file: string, specifier: string): string | null {
+  const resolved = path.posix.normalize(
+    path.posix.join(path.posix.dirname(file), specifier),
+  );
+  return HEAVY_CORE_MODULES.has(resolved) ? resolved : null;
+}
+
+function heavyCoreImport(file: string, call: ts.CallExpression): string | null {
+  const target = call.arguments.at(0);
+  return call.expression.kind === ts.SyntaxKind.ImportKeyword &&
+    target !== undefined &&
+    ts.isStringLiteralLike(target)
+    ? heavyCoreModule(file, target.text)
+    : null;
+}
+
+function warmedHeavyModules(
+  file: string,
+  sourceFile: ts.SourceFile,
+): Set<string> {
+  const warmed = new Set<string>();
+  const collect = (node: ts.Node): void => {
+    if (ts.isCallExpression(node)) {
+      const heavy = heavyCoreImport(file, node);
+      if (heavy) warmed.add(heavy);
+    }
+    ts.forEachChild(node, collect);
+  };
+  for (const statement of sourceFile.statements) {
+    if (
+      ts.isImportDeclaration(statement) &&
+      ts.isStringLiteralLike(statement.moduleSpecifier)
+    ) {
+      const heavy = heavyCoreModule(file, statement.moduleSpecifier.text);
+      if (heavy) warmed.add(heavy);
+    }
+  }
+  const visit = (node: ts.Node): void => {
+    if (
+      ts.isCallExpression(node) &&
+      ts.isIdentifier(node.expression) &&
+      node.expression.text === "beforeAll"
+    ) {
+      node.arguments.forEach(collect);
+      return;
+    }
+    ts.forEachChild(node, visit);
+  };
+  visit(sourceFile);
+  return warmed;
 }
 
 function coldSetupKind(
@@ -177,7 +242,7 @@ export function findColdSetupInTests(
   addedLines: Set<number> | null,
 ): ColdSetupFinding[] {
   if (
-    !/\b(?:launch|launchPersistentContext|launchServer|createJiti|createServer)\b|lease_expires_at/.test(
+    !/\b(?:launch|launchPersistentContext|launchServer|createJiti|createServer)\b|lease_expires_at|production-agent\.js|auth\.js/.test(
       source,
     )
   ) {
@@ -214,11 +279,20 @@ export function findColdSetupInTests(
     });
   };
 
+  const warmed = warmedHeavyModules(file, sourceFile);
+
   const visit = (node: ts.Node, inTest: boolean): void => {
     if (ts.isCallExpression(node)) {
       if (inTest) {
         const kind = coldSetupKind(node, viteServers);
         if (kind) report(node, kind);
+        const heavy = heavyCoreImport(file, node);
+        if (heavy && !warmed.has(heavy)) {
+          report(
+            node,
+            "heavy Core module imported inside a test without a beforeAll warm-up",
+          );
+        }
       }
       if (isTestCall(node)) {
         const body = testBody(node);

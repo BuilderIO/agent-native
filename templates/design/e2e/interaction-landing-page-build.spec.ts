@@ -313,9 +313,10 @@ test("typed Gap values on three nested auto-layout frames each persist when the 
   await revealLayer(page, "HeroCTAGroup");
   const before = await app.savedNodes(id);
   const gap = page
-    .getByRole("heading", { name: "Auto layout", exact: true })
+    // oracle-change: Auto layout merged into the Layout section and Gap is a token field
+    .getByRole("heading", { name: "Layout", exact: true })
     .locator("xpath=ancestor::section")
-    .getByRole("textbox", { name: "Gap", exact: true });
+    .getByRole("combobox", { name: "Gap", exact: true });
   for (const [name, value] of [
     ["HeroCTAGroup", "16"],
     ["HeroCopy", "24"],
@@ -373,8 +374,9 @@ test("gap mode Auto spreads Hero's children to its padding edges and saves space
   await expect.poll(() => app.selectedLayers()).toEqual(["Hero"]);
   const before = await app.savedNodes(id);
 
-  await page.locator('button[aria-label^="Gap mode"]').first().click();
-  await page.getByRole("menuitemcheckbox", { name: "Auto" }).click();
+  // oracle-change: Fixed and Auto are rows of the Gap token field list, not a Gap mode menu
+  await page.getByRole("combobox", { name: "Gap", exact: true }).click();
+  await page.getByRole("option", { name: "Auto", exact: true }).click();
 
   const justify = async () =>
     page.evaluate(

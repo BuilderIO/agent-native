@@ -37,12 +37,26 @@ const database = {
   githubLinkTitle: "GitHub फ़ोल्डर लिंक करें",
   githubNewCollectionTitle: "GitHub फ़ोल्डर से नया संग्रह",
   githubLinkDescription:
-    "इसके दस्तावेज़ यहाँ केवल पढ़ने योग्य पेज के रूप में दिखेंगे, और GitHub पर फ़ाइलें बदलने पर अपने आप अपडेट होंगे।",
+    "इसके दस्तावेज़ यहाँ पेज के रूप में दिखेंगे, और GitHub पर फ़ाइलें बदलने पर अपने आप अपडेट होंगे।",
   githubNewCollectionDescription:
-    "Content फ़ोल्डर के नाम से एक संग्रह बनाता है। इसके दस्तावेज़ वहाँ केवल पढ़ने योग्य पेज के रूप में दिखेंगे, और GitHub पर फ़ाइलें बदलने पर अपने आप अपडेट होंगे।",
+    "Content फ़ोल्डर के नाम से एक संग्रह बनाता है। इसके दस्तावेज़ वहाँ पेज के रूप में दिखेंगे, और GitHub पर फ़ाइलें बदलने पर अपने आप अपडेट होंगे।",
   githubLinkUrlLabel: "GitHub फ़ोल्डर का लिंक",
   githubLinkUrlHelp: "GitHub पर फ़ोल्डर खोलें और अपने ब्राउज़र से उसका पता कॉपी करें।",
   githubLinkCheck: "फ़ोल्डर जाँचें",
+  githubModeHeading: "संपादन",
+  githubModeViewOnly: "केवल देखने के लिए",
+  githubModeViewOnlyHelp: "पेज बदलने के लिए GitHub पर उसकी फ़ाइल संपादित करें।",
+  githubModeReview: "वापस लिखने से पहले समीक्षा",
+  githubModeReviewHelp:
+    "पेज यहाँ संपादित होते हैं। Content का GitHub बॉट इन बदलावों को एक पुल रिक्वेस्ट में प्रस्तावित करता है, और हर push उनके साथ मर्ज होता है।",
+  githubModeBotNotInstalled:
+    "यहाँ संपादन के लिए इस रिपॉज़िटरी पर Content का GitHub बॉट होना चाहिए।",
+  githubModeInstallBot: "GitHub पर बॉट इंस्टॉल करें",
+  githubModeCheckAgain: "फिर से जाँचें",
+  githubModeBotSuspended:
+    "इस रिपॉज़िटरी पर Content का GitHub बॉट निलंबित है। रिपॉज़िटरी को प्रबंधित करने वाला व्यक्ति GitHub की सेटिंग में उसे फिर से चालू कर सकता है।",
+  githubModeBotUnreachable:
+    "इस रिपॉज़िटरी पर Content का GitHub बॉट जाँचा नहीं जा सका।",
   githubLinkReading: "GitHub पर फ़ोल्डर पढ़ा जा रहा है…",
   githubConnectChecking: "आपका GitHub कनेक्शन जाँचा जा रहा है…",
   githubConnectPrompt: "अपना GitHub खाता कनेक्ट करें ताकि Content आपके फ़ोल्डर पढ़ सके।",
@@ -188,6 +202,8 @@ const database = {
   sourceLoadingPageContent: "पेज की सामग्री लोड हो रही है: {{total}} में से {{done}}",
   sourceEditingGitHub:
     "आप इन पेजों को यहाँ संपादित नहीं कर सकते। इन्हें GitHub पर संपादित करें।",
+  sourceEditingGitHubReview:
+    "आप इन पेजों को यहाँ संपादित कर सकते हैं। अगर इस रिपॉज़िटरी पर Content का GitHub बॉट इंस्टॉल है, तो वह इन बदलावों को एक पुल रिक्वेस्ट में प्रस्तावित करता है। GitHub पर हर push इन बदलावों के साथ मर्ज होता है।",
   sourceEditingNotion:
     "आप Notion के विवरण यहाँ संपादित नहीं कर सकते। इन्हें Notion में संपादित करें।",
   sourceEditingBuilderDetails:
@@ -213,6 +229,8 @@ const database = {
   sourceMatchedOn: "पेज {{field}} के आधार पर मिलाए जाते हैं।",
   sourceMatchedOnIgnoringCase:
     "पेज {{field}} के आधार पर मिलाए जाते हैं, बड़े-छोटे अक्षरों को अनदेखा करके।",
+  sourceAmbiguousMatch:
+    "एक से ज़्यादा स्रोत पंक्तियाँ मेल खाने के कारण कुछ सेल खाली हैं। मिलान फ़ील्ड में डुप्लिकेट मान देखें।",
   sourceMatchedOnCustom: "पेज {{field}} के आधार पर एक कस्टम नियम से मिलाए जाते हैं।",
   sourceUnlinkKeepsPages: "पेज यहीं रहेंगे और आप उन्हें संपादित कर सकेंगे।",
   sourceUnlinkKeepsDetailPages:
@@ -800,6 +818,30 @@ const editor = {
   githubSourceReadOnly:
     "केवल देखने के लिए। यह पेज GitHub की एक फ़ाइल का अनुसरण करता है और हर push के बाद अपडेट होता है।",
   githubSourceOpenFile: "GitHub में खोलें",
+  githubSourceReview:
+    "यह पेज GitHub की एक फ़ाइल का अनुसरण करता है। अगर रिपॉज़िटरी पर Content का GitHub बॉट इंस्टॉल है, तो वह यहाँ किए गए बदलावों को एक पुल रिक्वेस्ट में प्रस्तावित करता है। हर push इन बदलावों के साथ मर्ज होता है।",
+  githubSourceConflict:
+    "GitHub पर एक push ने कुछ ऐसा बदला जो यहाँ भी संपादित हुआ था, इसलिए इस पेज ने अपने बदलाव रखे और फ़ाइल का वह संस्करण छोड़ दिया।",
+  githubSourceUseFile: "GitHub का संस्करण इस्तेमाल करें",
+  githubSourceUseFileConfirmTitle: "इस पेज का GitHub संस्करण इस्तेमाल करें?",
+  githubSourceUseFileConfirmBody:
+    "पेज का टेक्स्ट, शीर्षक और कॉलम फ़ाइल वाले हो जाएँगे। पहले का टेक्स्ट और शीर्षक इतिहास में रहेंगे; कॉलम के पुराने मान नहीं।",
+  githubSourceTakingFile: "GitHub का संस्करण लिया जा रहा है…",
+  githubSourceUseFileFailed: "GitHub का संस्करण नहीं लिया जा सका। फिर से कोशिश करें।",
+  githubSourceUseFileQueued:
+    "Content अगले सिंक पर GitHub का संस्करण इस्तेमाल करेगा, जब तक कि उससे पहले कोई पेज संपादित न कर दे।",
+  githubSourceTryAgain: "फिर से कोशिश करें",
+  githubSourceUseFileHeldAgain:
+    "आपके अनुरोध के बाद पेज संपादित हुआ, इसलिए Content ने वे बदलाव रखे और GitHub का संस्करण इस्तेमाल नहीं किया।",
+  githubSourceReviewSends:
+    "यह पेज GitHub की एक फ़ाइल का अनुसरण करता है। यहाँ किए गए बदलाव एक पुल रिक्वेस्ट में जाते हैं, और हर push उनके साथ मर्ज होता है।",
+  githubWriteBackInPullRequest: "PR #{{number}} में",
+  githubWriteBackWaiting: "नए बदलाव प्रतीक्षा में",
+  githubWriteBackWaitingReason:
+    "इस पेज के नए बदलाव GitHub को भेजे जाने की प्रतीक्षा में हैं।",
+  githubWriteBackRefused: "नए बदलाव नहीं भेजे गए",
+  githubWriteBackRefusedReason: "इस पेज के नए बदलाव GitHub को नहीं भेजे जा सकते।",
+  githubWriteBackLine: "फ़ाइल की लाइन {{line}} देखें।",
   syncedPageBuilder: "यह पेज Builder में {{name}} मॉडल से आता है।",
   syncedPageBuilderReadOnly: "यहाँ किए गए बदलाव Builder को नहीं भेजे जाते।",
   syncedPageBuilderStageOnly:
@@ -999,6 +1041,8 @@ const editor = {
     imageAdded: "छवि जोड़ी गई",
     imagesAdded: "छवियाँ जोड़ी गईं",
     imageBroken: "छवि लोड नहीं हो सकी",
+    audioBroken: "ऑडियो लोड नहीं हो सका",
+    videoBroken: "वीडियो लोड नहीं हो सका",
     imageCopied: "छवि कॉपी की गई.",
     imageDownloadStarted: "छवि डाउनलोड प्रारंभ हुआ.",
     imageLinkHint: "वेब से किसी भी छवि के साथ काम करता है",
@@ -1511,10 +1555,12 @@ const rawLiterals = {
   publicDocument: {
     chat: "चैट",
     freeAndOpenSource: "GitHub पर मुफ़्त और ओपन सोर्स",
+    openToRead: "इस पेज को पढ़ने के लिए इसे Content में खोलें।",
     pagePath: "पेज पथ",
     privateDescription:
       "इस लिंक को खोलने से पहले मालिक से इसे आपके खाते या वर्कस्पेस के साथ साझा करने के लिए कहें।",
     privateTitle: "यह दस्तावेज़ निजी है",
+    restInContent: "यह पेज की शुरुआत है। बाकी हिस्सा Content में है।",
     signIn: "साइन इन",
     signUp: "साइन अप",
     signUpFree: "मुफ़्त में साइन अप करें",
@@ -1574,6 +1620,10 @@ const comments = {
   suggestionRemoveParagraph: "अनुच्छेद “{{text}}” हटाएँ",
   suggestionFormat: "“{{text}}” को फ़ॉर्मैट करें: {{formats}}",
   suggestionRemoveFormat: "“{{text}}” से फ़ॉर्मैटिंग हटाएँ: {{formats}}",
+  suggestionAddLineBreak: "“{{text}}” के बाद लाइन ब्रेक जोड़ें",
+  suggestionRemoveLineBreak: "“{{text}}” के बाद का लाइन ब्रेक हटाएँ",
+  suggestionAddParagraphBreak: "“{{text}}” के बाद पैराग्राफ़ ब्रेक जोड़ें",
+  suggestionRemoveParagraphBreak: "“{{text}}” के बाद का पैराग्राफ़ ब्रेक हटाएँ",
   suggestionDetails: "सुझाव का विवरण",
   proposalEditCount_one: "{{count}} संपादन",
   proposalEditCount_other: "{{count}} संपादन",
@@ -1690,6 +1740,8 @@ const exactEnglish = {
       "स्वीकार करने के बाद इसके शब्द बदले गए, इसलिए यह स्वीकार ही रहेगा। टेक्स्ट को खुद वापस बदलें।",
     suggestionUndoAcceptDecidedAgain:
       "तब से इसे फिर से खोला या स्वीकार किया गया है, इसलिए यह जैसा है वैसा ही रहेगा।",
+    suggestionRedoAcceptChanged:
+      "स्वीकृति पूर्ववत करने के बाद इसमें बदलाव हुआ, इसलिए यह जैसा है वैसा ही रहेगा।",
     suggestionDecisionReverted:
       "यह फिर से लंबित है। उसके बाद आपने जो भी टाइप किया, वह सुरक्षित है।",
     proposalDecisionReverted:
@@ -2053,6 +2105,9 @@ const overrides = {
     labDependencies: "निर्भरताएँ",
     labDependenciesDescription:
       "किसी संग्रह में “द्वारा अवरुद्ध” और “अवरुद्ध करता है” कॉलम जोड़ता है, ताकि हर पंक्ति बता सके कि वह किन पंक्तियों का इंतज़ार कर रही है।",
+    labSaveCheck: "पेज सहेजने की जाँच",
+    labSaveCheckDescription:
+      "आपके लिखते समय Content जो सहेजता है, उसकी तुलना उससे करता है जो सहेजने का नया तरीका सहेजता। आपके पेज पहले की तरह ही सहेजे जाते हैं और नतीजों में आपका लिखा कभी शामिल नहीं होता।",
     labSlashAdvancedCode: "उन्नत कोड ब्लॉक",
     labSlashAdvancedCodeDescription: "स्लैश मेनू में कोड और कोड टैब ब्लॉक जोड़ें।",
     labSlashLayouts: "लेआउट ब्लॉक",
@@ -2218,6 +2273,7 @@ const overrides = {
     t3NewThread: "नया थ्रेड",
     t3PickedThread: "चुना गया थ्रेड",
     t3LastAnsweredHere: "इस पेज पर पिछली बार इसी ने जवाब दिया",
+    t3AnsweringThisDiscussion: "इस चर्चा में जवाब दे रहा है",
     t3OtherThreads: "हाल के थ्रेड",
     t3NoThreads: "कोई थ्रेड मेल नहीं खाता।",
     t3ThreadsLoadFailed: "थ्रेड दिखाने के लिए T3 Code तक नहीं पहुँच सके।",

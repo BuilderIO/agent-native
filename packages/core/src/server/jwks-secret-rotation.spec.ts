@@ -70,7 +70,7 @@ async function activeKeyCount(): Promise<number> {
 }
 
 beforeEach(async () => {
-  db = await createTestPglite();
+  db = await createTestPglite({ reuseEmptyBootstrap: true });
   await db.exec(
     `CREATE TABLE jwks (
        id TEXT PRIMARY KEY,

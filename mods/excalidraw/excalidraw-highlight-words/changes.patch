@@ -1,0 +1,722 @@
+diff --git a/packages/excalidraw/actions/actionMenu.tsx b/packages/excalidraw/actions/actionMenu.tsx
+index 9e71fe2..f4cdf12 100644
+--- a/packages/excalidraw/actions/actionMenu.tsx
++++ b/packages/excalidraw/actions/actionMenu.tsx
+@@ -47,6 +47,7 @@ export const actionToggleEditMenu = register({
+       )}
+       type="button"
+       icon={palette}
++      className="shape-actions-trigger"
+       aria-label={t("buttons.edit")}
+       onClick={updateData}
+       selected={appState.openMenu === "shape"}
+diff --git a/packages/excalidraw/change.ts b/packages/excalidraw/change.ts
+index f89e518..984fa83 100644
+--- a/packages/excalidraw/change.ts
++++ b/packages/excalidraw/change.ts
+@@ -1567,6 +1567,10 @@ export class ElementsChange implements Change<SceneElementsMap> {
+     inserted: ElementPartial,
+   ): [ElementPartial, ElementPartial] {
+     try {
++      // newElementWith ignores undefined updates when undoing the first mark.
++      if (inserted.customData?.wordHighlights && !deleted.customData) {
++        deleted = { ...deleted, customData: {} };
++      }
+       Delta.diffArrays(deleted, inserted, "boundElements", (x) => x.id);
+     } catch (e) {
+       // if postprocessing fails, it does not make sense to bubble up, but let's make sure we know about it
+diff --git a/packages/excalidraw/components/Actions.tsx b/packages/excalidraw/components/Actions.tsx
+index cd9120f..0c216f0 100644
+--- a/packages/excalidraw/components/Actions.tsx
++++ b/packages/excalidraw/components/Actions.tsx
+@@ -1,3 +1,4 @@
++import { WordHighlight } from "./WordHighlight";
+ import { useState } from "react";
+ import type { ActionManager } from "../actions/manager";
+ import type {
+@@ -145,6 +146,9 @@ export const SelectedShapeActions = ({
+         {canChangeStrokeColor(appState, targetElements) &&
+           renderAction("changeStrokeColor")}
+       </div>
++      {appState.editingTextElement && (
++        <WordHighlight id={appState.editingTextElement.id} />
++      )}
+       {canChangeBackgroundColor(appState, targetElements) && (
+         <div>{renderAction("changeBackgroundColor")}</div>
+       )}
+diff --git a/packages/excalidraw/components/ColorPicker/TopPicks.tsx b/packages/excalidraw/components/ColorPicker/TopPicks.tsx
+index 5c69d1e..049715f 100644
+--- a/packages/excalidraw/components/ColorPicker/TopPicks.tsx
++++ b/packages/excalidraw/components/ColorPicker/TopPicks.tsx
+@@ -10,6 +10,7 @@ interface TopPicksProps {
+   onChange: (color: string) => void;
+   type: ColorPickerType;
+   activeColor: string;
++  labels?: readonly string[];
+   topPicks?: readonly string[];
+ }
+ 
+@@ -17,6 +18,7 @@ export const TopPicks = ({
+   onChange,
+   type,
+   activeColor,
++  labels,
+   topPicks,
+ }: TopPicksProps) => {
+   let colors;
+@@ -44,7 +46,7 @@ export const TopPicks = ({
+ 
+   return (
+     <div className="color-picker__top-picks">
+-      {colors.map((color: string) => (
++      {colors.map((color: string, index) => (
+         <button
+           className={clsx("color-picker__button", {
+             active: color === activeColor,
+@@ -53,7 +55,9 @@ export const TopPicks = ({
+           style={{ "--swatch-color": color }}
+           key={color}
+           type="button"
+-          title={color}
++          title={labels?.[index] ?? color}
++          aria-label={labels?.[index]}
++          aria-pressed={labels ? color === activeColor : undefined}
+           onClick={() => onChange(color)}
+           data-testid={`color-top-pick-${color}`}
+         >
+diff --git a/packages/excalidraw/components/WordHighlight.tsx b/packages/excalidraw/components/WordHighlight.tsx
+new file mode 100644
+index 0000000..6e1b94e
+--- /dev/null
++++ b/packages/excalidraw/components/WordHighlight.tsx
+@@ -0,0 +1,95 @@
++import { useEffect, useState } from "react";
++import { newElementWith } from "../element/mutateElement";
++import { isTextElement } from "../element/typeChecks";
++import {
++  highlightColors,
++  markWords,
++  readHighlights,
++} from "../element/wordHighlights";
++import { t } from "../i18n";
++import { CaptureUpdateAction } from "../store";
++import { useApp, useExcalidrawContainer } from "./App";
++import { TopPicks } from "./ColorPicker/TopPicks";
++
++export const WordHighlight = ({ id }: { id: string }) => {
++  const app = useApp();
++  const { container } = useExcalidrawContainer();
++  const [selection, setSelection] = useState<{
++    input: HTMLTextAreaElement;
++    start: number;
++    end: number;
++  } | null>(null);
++
++  useEffect(() => {
++    const input = container?.querySelector<HTMLTextAreaElement>(
++      "textarea.excalidraw-wysiwyg",
++    );
++    if (!input) {
++      return;
++    }
++    const sync = () =>
++      setSelection({
++        input,
++        start: input.selectionStart,
++        end: input.selectionEnd,
++      });
++    sync();
++    input.addEventListener("selectionchange", sync);
++    return () => input.removeEventListener("selectionchange", sync);
++  }, [container, id]);
++
++  const element = app.scene.getNonDeletedElement(id);
++  if (!selection || !element || !isTextElement(element)) {
++    return null;
++  }
++  const { input, start, end } = selection;
++  const active = readHighlights(element).find(
++    (span) =>
++      span.start <= start &&
++      span.end >= end &&
++      (start !== end || start > span.start),
++  );
++  if (start === end && !active) {
++    return null;
++  }
++  const apply = (color: string) => {
++    const current = app.scene.getNonDeletedElement(id);
++    if (!current || !isTextElement(current)) {
++      return;
++    }
++    const range = start === end && active ? active : { start, end };
++    const updated = newElementWith(
++      current,
++      markWords(current, { ...range, color }),
++    );
++    app.syncActionResult({
++      appState: { ...app.state, editingTextElement: updated },
++      elements: app.scene
++        .getElementsIncludingDeleted()
++        .map((item) => (item.id === id ? updated : item)),
++      captureUpdate: CaptureUpdateAction.EVENTUALLY,
++    });
++    input.setSelectionRange(end, end);
++    input.focus();
++  };
++  return (
++    <fieldset>
++      <legend>{t("wordHighlight.label")}</legend>
++      <div className="color-picker-container">
++        <TopPicks
++          type="elementBackground"
++          topPicks={[...highlightColors, "transparent"]}
++          labels={[
++            t("wordHighlight.yellow"),
++            t("wordHighlight.mint"),
++            t("wordHighlight.peach"),
++            t("wordHighlight.blue"),
++            t("wordHighlight.clear"),
++          ]}
++          activeColor={active?.color ?? ""}
++          onChange={apply}
++        />
++      </div>
++    </fieldset>
++  );
++};
+diff --git a/packages/excalidraw/element/newElement.ts b/packages/excalidraw/element/newElement.ts
+index 7d1f149..f7ca70a 100644
+--- a/packages/excalidraw/element/newElement.ts
++++ b/packages/excalidraw/element/newElement.ts
+@@ -35,4 +35,5 @@ import { getElementAbsoluteCoords } from ".";
+ import { getResizedElementAbsoluteCoords } from "./bounds";
+ import { getBoundTextMaxWidth } from "./textElement";
++import { adjustHighlights } from "./wordHighlights";
+ import { wrapText } from "./textWrapping";
+ import {
+@@ -421,9 +422,10 @@ export const refreshTextDimensions = (
+   container: ExcalidrawTextContainer | null,
+   elementsMap: ElementsMap,
+-  text = textElement.text,
++  nextOriginalText?: string,
+ ) => {
+   if (textElement.isDeleted) {
+     return;
+   }
++  let text = nextOriginalText ?? textElement.text;
+   if (container || !textElement.autoResize) {
+     text = wrapText(
+@@ -436,5 +438,11 @@ export const refreshTextDimensions = (
+   }
+   const dimensions = getAdjustedDimensions(textElement, elementsMap, text);
+-  return { text, ...dimensions };
++  return {
++    text,
++    ...dimensions,
++    ...(nextOriginalText === undefined
++      ? {}
++      : adjustHighlights(textElement, nextOriginalText)),
++  };
+ };
+ 
+diff --git a/packages/excalidraw/element/textWysiwyg.tsx b/packages/excalidraw/element/textWysiwyg.tsx
+index a757086..2d06c45 100644
+--- a/packages/excalidraw/element/textWysiwyg.tsx
++++ b/packages/excalidraw/element/textWysiwyg.tsx
+@@ -1,2 +1,3 @@
++import { highlightRects } from "./wordHighlights";
+ import { CODES, KEYS } from "../keys";
+ import {
+@@ -257,4 +258,11 @@ export const textWysiwyg = ({
+         left: `${viewportX}px`,
+         top: `${viewportY}px`,
++        background:
++          highlightRects(updatedTextElement)
++            .map(
++              ({ x, y, width, height, color }) =>
++                `linear-gradient(${color}, ${color}) ${x}px ${y}px / ${width}px ${height}px no-repeat`,
++            )
++            .join(",") || "transparent",
+         transform: getTransform(
+           width,
+@@ -655,5 +663,5 @@ export const textWysiwyg = ({
+         event.target instanceof SVGElement) &&
+         event.target.closest(
+-          `.${CLASSES.SHAPE_ACTIONS_MENU}, .${CLASSES.ZOOM_ACTIONS}`,
++          `.${CLASSES.SHAPE_ACTIONS_MENU}, .${CLASSES.ZOOM_ACTIONS}, .shape-actions-trigger, .App-mobile-menu`,
+         ) &&
+         !isWritableElement(event.target)) ||
+diff --git a/packages/excalidraw/element/wordHighlights.ts b/packages/excalidraw/element/wordHighlights.ts
+new file mode 100644
+index 0000000..3a18d2e
+--- /dev/null
++++ b/packages/excalidraw/element/wordHighlights.ts
+@@ -0,0 +1,155 @@
++import { COLOR_PALETTE } from "../colors";
++import { getFontString, isRTL } from "../utils";
++import { getLineHeightInPx, getLineWidth } from "./textMeasurements";
++import type { ExcalidrawTextElement } from "./types";
++
++export const highlightColors = [
++  COLOR_PALETTE.yellow[1],
++  COLOR_PALETTE.teal[1],
++  COLOR_PALETTE.orange[1],
++  COLOR_PALETTE.blue[1],
++];
++
++type Span = { start: number; end: number; color: string };
++
++export const readHighlights = (element: ExcalidrawTextElement): Span[] => {
++  const spans = element.customData?.wordHighlights;
++  return Array.isArray(spans)
++    ? spans.filter(
++        (span) =>
++          Number.isInteger(span?.start) &&
++          Number.isInteger(span.end) &&
++          span.start >= 0 &&
++          span.start < span.end &&
++          span.end <= element.originalText.length &&
++          highlightColors.includes(span.color),
++      )
++    : [];
++};
++
++const storeHighlights = (element: ExcalidrawTextElement, spans: Span[]) => {
++  const customData = { ...element.customData };
++  const merged: Span[] = [];
++  for (const span of spans.sort((a, b) => a.start - b.start)) {
++    const last = merged[merged.length - 1];
++    if (last && last.end === span.start && last.color === span.color) {
++      last.end = span.end;
++    } else {
++      merged.push({ ...span });
++    }
++  }
++  if (merged.length) {
++    customData.wordHighlights = merged;
++  } else {
++    delete customData.wordHighlights;
++  }
++  return { customData };
++};
++
++export const markWords = (
++  element: ExcalidrawTextElement,
++  { start, end, color }: Span,
++) => {
++  const spans: Span[] = [];
++  for (const span of readHighlights(element)) {
++    if (span.start < start) {
++      spans.push({ ...span, end: Math.min(span.end, start) });
++    }
++    if (span.end > end) {
++      spans.push({ ...span, start: Math.max(span.start, end) });
++    }
++  }
++  if (highlightColors.includes(color)) {
++    spans.push({ start, end, color });
++  }
++  return storeHighlights(element, spans);
++};
++
++export const adjustHighlights = (
++  element: ExcalidrawTextElement,
++  next: string,
++) => {
++  const text = element.originalText;
++  if (!element.customData?.wordHighlights || next === text) {
++    return {};
++  }
++  // Textarea selections and string slices both use UTF-16 offsets.
++  let start = 0;
++  while (start < text.length && text[start] === next[start]) {
++    start++;
++  }
++  const delta = next.length - text.length;
++  let end = text.length;
++  while (
++    end > start &&
++    end + delta > start &&
++    text[end - 1] === next[end + delta - 1]
++  ) {
++    end--;
++  }
++  const spans: Span[] = [];
++  for (const span of readHighlights(element)) {
++    if (span.end <= start) {
++      spans.push(span);
++    } else if (span.start >= end) {
++      spans.push({ ...span, start: span.start + delta, end: span.end + delta });
++    } else if (span.start < start || span.end > end) {
++      spans.push({
++        ...span,
++        start: Math.min(span.start, start),
++        end: Math.max(span.end, end) + delta,
++      });
++    }
++  }
++  return storeHighlights(element, spans);
++};
++
++export const highlightRects = (element: ExcalidrawTextElement) => {
++  const rects: {
++    x: number;
++    y: number;
++    width: number;
++    height: number;
++    color: string;
++  }[] = [];
++  const spans = readHighlights(element);
++  if (!spans.length) {
++    return rects;
++  }
++  const font = getFontString(element);
++  const height = getLineHeightInPx(element.fontSize, element.lineHeight);
++  const rtl = isRTL(element.text);
++  const align =
++    element.textAlign === "center"
++      ? 0.5
++      : element.textAlign === "right"
++      ? 1
++      : 0;
++  let cursor = 0;
++  element.text.split("\n").forEach((line, index) => {
++    // Soft wraps can discard whitespace between the two displayed lines.
++    const offset = element.originalText.indexOf(line, cursor);
++    if (offset < 0) {
++      return;
++    }
++    cursor = offset + line.length;
++    const width = getLineWidth(line, font);
++    for (const span of spans) {
++      const start = Math.max(0, span.start - offset);
++      const end = Math.min(line.length, span.end - offset);
++      if (start >= end) {
++        continue;
++      }
++      const left = getLineWidth(line.slice(0, start), font);
++      const right = getLineWidth(line.slice(0, end), font);
++      rects.push({
++        x: (element.width - width) * align + (rtl ? width - right : left),
++        y: index * height + height * 0.05,
++        width: right - left,
++        height: height * 0.9,
++        color: span.color,
++      });
++    }
++  });
++  return rects;
++};
+diff --git a/packages/excalidraw/locales/de-DE.json b/packages/excalidraw/locales/de-DE.json
+index 5ce9764..eed6bb3 100644
+--- a/packages/excalidraw/locales/de-DE.json
++++ b/packages/excalidraw/locales/de-DE.json
+@@ -234,4 +234,12 @@
+     "copyToSystemClipboardFailed": "Kopieren in die Zwischenablage fehlgeschlagen."
+   },
++  "wordHighlight": {
++    "label": "Markieren",
++    "yellow": "Gelb",
++    "mint": "Mintgrün",
++    "peach": "Pfirsich",
++    "blue": "Blau",
++    "clear": "Markierung entfernen"
++  },
+   "toolBar": {
+     "selection": "Auswahl",
+diff --git a/packages/excalidraw/locales/en.json b/packages/excalidraw/locales/en.json
+index f14b797..5f190cc 100644
+--- a/packages/excalidraw/locales/en.json
++++ b/packages/excalidraw/locales/en.json
+@@ -275,4 +275,12 @@
+     "copyToSystemClipboardFailed": "Couldn't copy to clipboard."
+   },
++  "wordHighlight": {
++    "label": "Highlight",
++    "yellow": "Yellow",
++    "mint": "Mint",
++    "peach": "Peach",
++    "blue": "Blue",
++    "clear": "Remove highlight"
++  },
+   "toolBar": {
+     "selection": "Selection",
+diff --git a/packages/excalidraw/locales/es-ES.json b/packages/excalidraw/locales/es-ES.json
+index ab71528..9721108 100644
+--- a/packages/excalidraw/locales/es-ES.json
++++ b/packages/excalidraw/locales/es-ES.json
+@@ -234,4 +234,12 @@
+     "copyToSystemClipboardFailed": "No se pudo copiar al portapapeles."
+   },
++  "wordHighlight": {
++    "label": "Resaltar",
++    "yellow": "Amarillo",
++    "mint": "Menta",
++    "peach": "Melocotón",
++    "blue": "Azul",
++    "clear": "Quitar resaltado"
++  },
+   "toolBar": {
+     "selection": "Selección",
+diff --git a/packages/excalidraw/locales/fr-FR.json b/packages/excalidraw/locales/fr-FR.json
+index 674204d..6a63044 100644
+--- a/packages/excalidraw/locales/fr-FR.json
++++ b/packages/excalidraw/locales/fr-FR.json
+@@ -234,4 +234,12 @@
+     "copyToSystemClipboardFailed": "Échec de la copie dans le presse-papiers."
+   },
++  "wordHighlight": {
++    "label": "Surligner",
++    "yellow": "Jaune",
++    "mint": "Menthe",
++    "peach": "Pêche",
++    "blue": "Bleu",
++    "clear": "Effacer le surlignage"
++  },
+   "toolBar": {
+     "selection": "Sélection",
+diff --git a/packages/excalidraw/locales/ja-JP.json b/packages/excalidraw/locales/ja-JP.json
+index 611a8c6..ece4117 100644
+--- a/packages/excalidraw/locales/ja-JP.json
++++ b/packages/excalidraw/locales/ja-JP.json
+@@ -234,4 +234,12 @@
+     "copyToSystemClipboardFailed": ""
+   },
++  "wordHighlight": {
++    "label": "ハイライト",
++    "yellow": "黄",
++    "mint": "ミント",
++    "peach": "ピーチ",
++    "blue": "青",
++    "clear": "ハイライトを解除"
++  },
+   "toolBar": {
+     "selection": "選択",
+diff --git a/packages/excalidraw/locales/ko-KR.json b/packages/excalidraw/locales/ko-KR.json
+index bb518ea..02b187c 100644
+--- a/packages/excalidraw/locales/ko-KR.json
++++ b/packages/excalidraw/locales/ko-KR.json
+@@ -234,4 +234,12 @@
+     "copyToSystemClipboardFailed": "클립보드로 복사하는데 실패했습니다."
+   },
++  "wordHighlight": {
++    "label": "강조 표시",
++    "yellow": "노란색",
++    "mint": "민트색",
++    "peach": "복숭아색",
++    "blue": "파란색",
++    "clear": "강조 표시 지우기"
++  },
+   "toolBar": {
+     "selection": "선택",
+diff --git a/packages/excalidraw/locales/pt-BR.json b/packages/excalidraw/locales/pt-BR.json
+index b9701b0..b08971d 100644
+--- a/packages/excalidraw/locales/pt-BR.json
++++ b/packages/excalidraw/locales/pt-BR.json
+@@ -234,4 +234,12 @@
+     "copyToSystemClipboardFailed": ""
+   },
++  "wordHighlight": {
++    "label": "Destacar",
++    "yellow": "Amarelo",
++    "mint": "Menta",
++    "peach": "Pêssego",
++    "blue": "Azul",
++    "clear": "Remover destaque"
++  },
+   "toolBar": {
+     "selection": "Seleção",
+diff --git a/packages/excalidraw/locales/ru-RU.json b/packages/excalidraw/locales/ru-RU.json
+index 41df7d7..d6f2af4 100644
+--- a/packages/excalidraw/locales/ru-RU.json
++++ b/packages/excalidraw/locales/ru-RU.json
+@@ -234,4 +234,12 @@
+     "copyToSystemClipboardFailed": "Не удалось скопировать в буфер обмена."
+   },
++  "wordHighlight": {
++    "label": "Выделение",
++    "yellow": "Жёлтый",
++    "mint": "Мятный",
++    "peach": "Персиковый",
++    "blue": "Синий",
++    "clear": "Убрать выделение"
++  },
+   "toolBar": {
+     "selection": "Выделение области",
+diff --git a/packages/excalidraw/locales/sv-SE.json b/packages/excalidraw/locales/sv-SE.json
+index d5a788f..413dce5 100644
+--- a/packages/excalidraw/locales/sv-SE.json
++++ b/packages/excalidraw/locales/sv-SE.json
+@@ -234,4 +234,12 @@
+     "copyToSystemClipboardFailed": "Kunde inte kopiera till urklipp."
+   },
++  "wordHighlight": {
++    "label": "Markera",
++    "yellow": "Gul",
++    "mint": "Mintgrön",
++    "peach": "Persika",
++    "blue": "Blå",
++    "clear": "Ta bort markering"
++  },
+   "toolBar": {
+     "selection": "Markering",
+diff --git a/packages/excalidraw/locales/zh-CN.json b/packages/excalidraw/locales/zh-CN.json
+index 19d7157..167535b 100644
+--- a/packages/excalidraw/locales/zh-CN.json
++++ b/packages/excalidraw/locales/zh-CN.json
+@@ -234,4 +234,12 @@
+     "copyToSystemClipboardFailed": "无法复制到剪贴板。"
+   },
++  "wordHighlight": {
++    "label": "高亮",
++    "yellow": "黄色",
++    "mint": "薄荷绿",
++    "peach": "蜜桃色",
++    "blue": "蓝色",
++    "clear": "清除高亮"
++  },
+   "toolBar": {
+     "selection": "选择",
+diff --git a/packages/excalidraw/renderer/renderElement.ts b/packages/excalidraw/renderer/renderElement.ts
+index d93469c..76f08d8 100644
+--- a/packages/excalidraw/renderer/renderElement.ts
++++ b/packages/excalidraw/renderer/renderElement.ts
+@@ -1,3 +1,4 @@
++import { highlightRects } from "../element/wordHighlights";
+ import type {
+   ExcalidrawElement,
+   ExcalidrawTextElement,
+@@ -480,6 +481,10 @@ const drawElementOnCanvas = (
+         context.canvas.setAttribute("dir", rtl ? "rtl" : "ltr");
+         context.save();
+         context.font = getFontString(element);
++        for (const rect of highlightRects(element)) {
++          context.fillStyle = rect.color;
++          context.fillRect(rect.x, rect.y, rect.width, rect.height);
++        }
+         context.fillStyle = element.strokeColor;
+         context.textAlign = element.textAlign as CanvasTextAlign;
+ 
+diff --git a/packages/excalidraw/renderer/staticSvgScene.ts b/packages/excalidraw/renderer/staticSvgScene.ts
+index b14faf7..61bfeb1 100644
+--- a/packages/excalidraw/renderer/staticSvgScene.ts
++++ b/packages/excalidraw/renderer/staticSvgScene.ts
+@@ -1,3 +1,4 @@
++import { highlightRects } from "../element/wordHighlights";
+ import type { Drawable } from "roughjs/bin/core";
+ import type { RoughSVG } from "roughjs/bin/svg";
+ import {
+@@ -608,6 +609,15 @@ const renderElementToSvg = (
+             offsetY || 0
+           }) rotate(${degree} ${cx} ${cy})`,
+         );
++        for (const { x, y, width, height, color } of highlightRects(element)) {
++          const rect = svgRoot.ownerDocument!.createElementNS(SVG_NS, "rect");
++          rect.setAttribute("x", String(x));
++          rect.setAttribute("y", String(y));
++          rect.setAttribute("width", String(width));
++          rect.setAttribute("height", String(height));
++          rect.setAttribute("fill", color);
++          node.appendChild(rect);
++        }
+         const lines = element.text.replace(/\r\n?/g, "\n").split("\n");
+         const lineHeightPx = getLineHeightInPx(
+           element.fontSize,
+diff --git a/packages/excalidraw/tests/wordHighlights.test.ts b/packages/excalidraw/tests/wordHighlights.test.ts
+new file mode 100644
+index 0000000..7976cd3
+--- /dev/null
++++ b/packages/excalidraw/tests/wordHighlights.test.ts
+@@ -0,0 +1,91 @@
++import { ElementsChange } from "../change";
++import { syncInvalidIndices } from "../fractionalIndex";
++import { newElementWith } from "../element/mutateElement";
++import type { SceneElementsMap } from "../element/types";
++import { arrayToMap, toBrandedType } from "../utils";
++import { API } from "./helpers/api";
++import {
++  adjustHighlights,
++  highlightColors,
++  highlightRects,
++  markWords,
++  readHighlights,
++} from "../element/wordHighlights";
++import { exportToSvg } from "../scene/export";
++import { getDefaultAppState } from "../appState";
++
++const text = {
++  ...API.createElement({ type: "text", text: "Due Friday at noon" }),
++  originalText: "Due Friday at noon",
++  customData: { other: 1 },
++};
++const [yellow, mint] = highlightColors;
++const marked = {
++  ...text,
++  ...markWords(text, { start: 4, end: 18, color: yellow }),
++};
++
++it("splits, merges and clears just the selected range", () => {
++  const range = { start: 11, end: 13 };
++  const recolored = {
++    ...marked,
++    ...markWords(marked, { ...range, color: mint }),
++  };
++  expect(readHighlights(recolored).map((s) => s.color)).toEqual([
++    yellow,
++    mint,
++    yellow,
++  ]);
++  expect(markWords(recolored, { ...range, color: yellow })).toEqual({
++    customData: marked.customData,
++  });
++  expect(
++    markWords(recolored, { start: 0, end: 18, color: "transparent" }),
++  ).toEqual({ customData: { other: 1 } });
++  expect(readHighlights(marked)).toHaveLength(1);
++});
++
++it("shifts spans on input and removes a deleted deadline", () => {
++  const next = "📅 Due Friday at noon";
++  expect(adjustHighlights(marked, next)).toEqual({
++    customData: {
++      other: 1,
++      wordHighlights: [{ start: 7, end: 21, color: yellow }],
++    },
++  });
++  expect(adjustHighlights(marked, "Due ")).toEqual({
++    customData: { other: 1 },
++  });
++});
++
++it("paints each wrapped line inside the transformed SVG text group before its glyphs", async () => {
++  const wrapped = {
++    ...marked,
++    text: "Due Friday\nat noon",
++    width: 130,
++    height: 50,
++    textAlign: "right" as const,
++  };
++  expect(highlightRects(wrapped)).toMatchObject([
++    { x: 70, width: 60 },
++    { x: 60, width: 70 },
++  ]);
++  const svg = await exportToSvg([wrapped], getDefaultAppState(), {});
++  const group = svg.querySelector("text")!.parentElement!;
++  expect(group.querySelectorAll(`rect[fill="${yellow}"]`)).toHaveLength(2);
++  expect(group.firstElementChild!.tagName).toBe("rect");
++});
++
++it("undoes the first highlight on text without custom data", () => {
++  const before = syncInvalidIndices([
++    API.createElement({ type: "text", id: text.id, text: text.originalText }),
++  ]);
++  const after = before.map((element) =>
++    newElementWith(element, { customData: marked.customData }),
++  );
++  const current = toBrandedType<SceneElementsMap>(arrayToMap(after));
++  const [restored] = ElementsChange.calculate(arrayToMap(before), current)
++    .inverse()
++    .applyTo(current, current);
++  expect(restored.get(text.id)?.customData?.wordHighlights).toBeUndefined();
++});

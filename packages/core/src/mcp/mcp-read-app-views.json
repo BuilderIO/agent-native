@@ -5,7 +5,6 @@
     "list-sql-dashboards",
     "open-traffic-dashboard"
   ],
-  "assets": ["open-asset-picker"],
   "design": ["export-coding-handoff", "get-design-snapshot"],
   "slides": ["get-deck"]
 }

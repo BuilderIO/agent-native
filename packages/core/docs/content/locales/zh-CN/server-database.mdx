@@ -95,7 +95,7 @@ configurePgliteExtensions({ pg_textsearch });
 
 ### 生产数据库 {#production}
 
-在 `.env` 文件或部署提供商的环境变量中设置 `DATABASE_URL`，以连接一个托管 PostgreSQL 数据库。常见的托管选项包括 [Neon](/docs/neon)、[Supabase](/docs/supabase)、[Amazon RDS for PostgreSQL](/docs/aws-rds)、[Cloud SQL for PostgreSQL](/docs/cloud-sql) 和 [Azure Database for PostgreSQL](/docs/azure-postgresql)。其他托管服务和自托管 PostgreSQL 服务器请参阅 [Plain Postgres](/docs/postgres) 指南：
+在 `.env` 文件或部署提供商的环境变量中设置 `DATABASE_URL`，以连接一个托管 PostgreSQL 数据库。常见的托管选项包括 [Neon](/docs/neon)、[Supabase](/docs/supabase)、[Prisma Postgres](/docs/prisma-postgres)、[Amazon RDS for PostgreSQL](/docs/aws-rds)、[Cloud SQL for PostgreSQL](/docs/cloud-sql) 和 [Azure Database for PostgreSQL](/docs/azure-postgresql)。其他托管服务和自托管 PostgreSQL 服务器请参阅 [Plain Postgres](/docs/postgres) 指南：
 
 ```bash
 # Neon Postgres
@@ -350,6 +350,14 @@ await db
   .set({ done: true })
   .where(eq(schema.tasks.id, taskId));
 ```
+
+## 数据库操作取消 {#cancellation}
+
+action 被取消时,`getDb()` 和 `getDbExec()` 会在驱动程序接受之前阻止新的普通语句启动。驱动程序已经接受的语句不会被此保护中断,仍可能完成。
+
+在事务队列中等待的 Drizzle 语句会在获取队列后再次检查,因此如果 action 在等待期间被取消,语句不会启动。事务会在下一条受保护语句处或提交前失败。回调失败时,驱动程序可能回滚事务,但取消不保证撤销已经提交的工作。回滚和超时重置等必要清理仍会执行。
+
+这些保证适用于在 framework action 内调用的数据库 helper。直接访问驱动程序以及在 action 上下文外启动的工作不在保证范围内。对于自定义的非数据库副作用,请使用 `@agent-native/core/action` 中的 `throwIfActionAborted(ctx)`;参见[运行上下文](/docs/actions-run-context#cancellation)。
 
 ## 将数据限定到用户范围 {#scoping}
 

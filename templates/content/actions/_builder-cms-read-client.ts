@@ -58,6 +58,7 @@ export interface BuilderCmsEntryLiveState {
   id: string | null;
   /** The entry's source values, normalized as a refresh stores them. */
   values?: Record<string, DocumentPropertyValue> | null;
+  data?: Record<string, unknown> | null;
   hasAutosaves?: boolean | null;
 }
 
@@ -219,7 +220,7 @@ export const RETRYABLE_BUILDER_SOURCE_BINDING_ERRORS = new Set([
 ]);
 
 const BUILDER_CMS_DEFAULT_READ_LIMIT = 500;
-const BUILDER_CMS_MAX_READ_LIMIT = 10_000;
+export const BUILDER_CMS_MAX_READ_LIMIT = 10_000;
 const BUILDER_CMS_PAGE_SIZE = 100;
 const BUILDER_CMS_READ_RETRIES = 2;
 const BUILDER_CMS_METADATA_ENTRY_FIELD_PATHS = [
@@ -1615,7 +1616,14 @@ export async function readBuilderCmsEntryLiveState(args: {
       statusCode: 424,
     });
   }
-  return liveStateFromBuilderEntry(entry.rawEntry, args.model);
+  const raw = results[0] as Record<string, unknown>;
+  return {
+    ...liveStateFromBuilderEntry(entry.rawEntry, args.model),
+    data:
+      raw.data && typeof raw.data === "object" && !Array.isArray(raw.data)
+        ? (raw.data as Record<string, unknown>)
+        : null,
+  };
 }
 
 export async function readBuilderCmsContentEntry(args: {

@@ -7,9 +7,13 @@ During `loading`, the button keeps its name and intrinsic width, displays a spin
 ```tsx
 import { Button } from "@agent-native/toolkit/ui/base-ui/button";
 
-<Button type="submit" loading={saving}>
-  Save changes
-</Button>;
+export function ButtonExample({ saving = false }: { saving?: boolean }) {
+  return (
+    <Button type="submit" loading={saving}>
+      Save changes
+    </Button>
+  );
+}
 ```
 
 `Button` and `IconButton` pass `loading` and `disabled` to `className`, `style` and `render` callbacks. Loading also sets `disabled`. Use `<DialogTrigger render={<Button />}>Save</DialogTrigger>` to keep one focusable button. In the button’s click handler, call `event.preventBaseUIHandler()` to stop the trigger from opening the dialog.

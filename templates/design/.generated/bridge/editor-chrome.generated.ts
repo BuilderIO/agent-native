@@ -617,297 +617,11 @@ export const editorChromeBridgeScript: string = `"use strict";
     };
   }
 
-  // ../../node_modules/.pnpm/@jridgewell+sourcemap-codec@1.5.5/node_modules/@jridgewell/sourcemap-codec/dist/sourcemap-codec.mjs
-  var comma = ",".charCodeAt(0);
-  var semicolon = ";".charCodeAt(0);
-  var chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
-  var intToChar = new Uint8Array(64);
-  var charToInt = new Uint8Array(128);
-  for (let i = 0; i < chars.length; i++) {
-    const c = chars.charCodeAt(i);
-    intToChar[i] = c;
-    charToInt[c] = i;
-  }
-  function decodeInteger(reader, relative) {
-    let value = 0;
-    let shift = 0;
-    let integer = 0;
-    do {
-      const c = reader.next();
-      integer = charToInt[c];
-      value |= (integer & 31) << shift;
-      shift += 5;
-    } while (integer & 32);
-    const shouldNegate = value & 1;
-    value >>>= 1;
-    if (shouldNegate) {
-      value = -2147483648 | -value;
-    }
-    return relative + value;
-  }
-  function hasMoreVlq(reader, max) {
-    if (reader.pos >= max) return false;
-    return reader.peek() !== comma;
-  }
-  var bufLength = 1024 * 16;
-  var StringReader = class {
-    constructor(buffer) {
-      this.pos = 0;
-      this.buffer = buffer;
-    }
-    next() {
-      return this.buffer.charCodeAt(this.pos++);
-    }
-    peek() {
-      return this.buffer.charCodeAt(this.pos);
-    }
-    indexOf(char) {
-      const { buffer, pos } = this;
-      const idx = buffer.indexOf(char, pos);
-      return idx === -1 ? buffer.length : idx;
-    }
-  };
-  function decode(mappings) {
-    const { length } = mappings;
-    const reader = new StringReader(mappings);
-    const decoded = [];
-    let genColumn = 0;
-    let sourcesIndex = 0;
-    let sourceLine = 0;
-    let sourceColumn = 0;
-    let namesIndex = 0;
-    do {
-      const semi = reader.indexOf(";");
-      const line = [];
-      let sorted = true;
-      let lastCol = 0;
-      genColumn = 0;
-      while (reader.pos < semi) {
-        let seg;
-        genColumn = decodeInteger(reader, genColumn);
-        if (genColumn < lastCol) sorted = false;
-        lastCol = genColumn;
-        if (hasMoreVlq(reader, semi)) {
-          sourcesIndex = decodeInteger(reader, sourcesIndex);
-          sourceLine = decodeInteger(reader, sourceLine);
-          sourceColumn = decodeInteger(reader, sourceColumn);
-          if (hasMoreVlq(reader, semi)) {
-            namesIndex = decodeInteger(reader, namesIndex);
-            seg = [genColumn, sourcesIndex, sourceLine, sourceColumn, namesIndex];
-          } else {
-            seg = [genColumn, sourcesIndex, sourceLine, sourceColumn];
-          }
-        } else {
-          seg = [genColumn];
-        }
-        line.push(seg);
-        reader.pos++;
-      }
-      if (!sorted) sort(line);
-      decoded.push(line);
-      reader.pos = semi + 1;
-    } while (reader.pos <= length);
-    return decoded;
-  }
-  function sort(line) {
-    line.sort(sortComparator);
-  }
-  function sortComparator(a, b) {
-    return a[0] - b[0];
-  }
-
-  // ../../node_modules/.pnpm/@jridgewell+trace-mapping@0.3.31/node_modules/@jridgewell/trace-mapping/dist/trace-mapping.mjs
-  var import_resolve_uri = __toESM(require_resolve_uri_umd(), 1);
-  function stripFilename(path) {
-    if (!path) return "";
-    const index = path.lastIndexOf("/");
-    return path.slice(0, index + 1);
-  }
-  function resolver(mapUrl, sourceRoot) {
-    const from = stripFilename(mapUrl);
-    const prefix = sourceRoot ? sourceRoot + "/" : "";
-    return (source) => (0, import_resolve_uri.default)(prefix + (source || ""), from);
-  }
-  var COLUMN = 0;
-  var SOURCES_INDEX = 1;
-  var SOURCE_LINE = 2;
-  var SOURCE_COLUMN = 3;
-  var NAMES_INDEX = 4;
-  function maybeSort(mappings, owned) {
-    const unsortedIndex = nextUnsortedSegmentLine(mappings, 0);
-    if (unsortedIndex === mappings.length) return mappings;
-    if (!owned) mappings = mappings.slice();
-    for (let i = unsortedIndex; i < mappings.length; i = nextUnsortedSegmentLine(mappings, i + 1)) {
-      mappings[i] = sortSegments(mappings[i], owned);
-    }
-    return mappings;
-  }
-  function nextUnsortedSegmentLine(mappings, start) {
-    for (let i = start; i < mappings.length; i++) {
-      if (!isSorted(mappings[i])) return i;
-    }
-    return mappings.length;
-  }
-  function isSorted(line) {
-    for (let j = 1; j < line.length; j++) {
-      if (line[j][COLUMN] < line[j - 1][COLUMN]) {
-        return false;
-      }
-    }
-    return true;
-  }
-  function sortSegments(line, owned) {
-    if (!owned) line = line.slice();
-    return line.sort(sortComparator2);
-  }
-  function sortComparator2(a, b) {
-    return a[COLUMN] - b[COLUMN];
-  }
-  var found = false;
-  function binarySearch(haystack, needle, low, high) {
-    while (low <= high) {
-      const mid = low + (high - low >> 1);
-      const cmp = haystack[mid][COLUMN] - needle;
-      if (cmp === 0) {
-        found = true;
-        return mid;
-      }
-      if (cmp < 0) {
-        low = mid + 1;
-      } else {
-        high = mid - 1;
-      }
-    }
-    found = false;
-    return low - 1;
-  }
-  function upperBound(haystack, needle, index) {
-    for (let i = index + 1; i < haystack.length; index = i++) {
-      if (haystack[i][COLUMN] !== needle) break;
-    }
-    return index;
-  }
-  function lowerBound(haystack, needle, index) {
-    for (let i = index - 1; i >= 0; index = i--) {
-      if (haystack[i][COLUMN] !== needle) break;
-    }
-    return index;
-  }
-  function memoizedState() {
-    return {
-      lastKey: -1,
-      lastNeedle: -1,
-      lastIndex: -1
-    };
-  }
-  function memoizedBinarySearch(haystack, needle, state, key) {
-    const { lastKey, lastNeedle, lastIndex } = state;
-    let low = 0;
-    let high = haystack.length - 1;
-    if (key === lastKey) {
-      if (needle === lastNeedle) {
-        found = lastIndex !== -1 && haystack[lastIndex][COLUMN] === needle;
-        return lastIndex;
-      }
-      if (needle >= lastNeedle) {
-        low = lastIndex === -1 ? 0 : lastIndex;
-      } else {
-        high = lastIndex;
-      }
-    }
-    state.lastKey = key;
-    state.lastNeedle = needle;
-    return state.lastIndex = binarySearch(haystack, needle, low, high);
-  }
-  function parse(map) {
-    return typeof map === "string" ? JSON.parse(map) : map;
-  }
-  var LINE_GTR_ZERO = "\`line\` must be greater than 0 (lines start at line 1)";
-  var COL_GTR_EQ_ZERO = "\`column\` must be greater than or equal to 0 (columns start at column 0)";
-  var LEAST_UPPER_BOUND = -1;
-  var GREATEST_LOWER_BOUND = 1;
-  var TraceMap = class {
-    constructor(map, mapUrl) {
-      const isString = typeof map === "string";
-      if (!isString && map._decodedMemo) return map;
-      const parsed = parse(map);
-      const { version, file, names, sourceRoot, sources, sourcesContent } = parsed;
-      this.version = version;
-      this.file = file;
-      this.names = names || [];
-      this.sourceRoot = sourceRoot;
-      this.sources = sources;
-      this.sourcesContent = sourcesContent;
-      this.ignoreList = parsed.ignoreList || parsed.x_google_ignoreList || void 0;
-      const resolve = resolver(mapUrl, sourceRoot);
-      this.resolvedSources = sources.map(resolve);
-      const { mappings } = parsed;
-      if (typeof mappings === "string") {
-        this._encoded = mappings;
-        this._decoded = void 0;
-      } else if (Array.isArray(mappings)) {
-        this._encoded = void 0;
-        this._decoded = maybeSort(mappings, isString);
-      } else if (parsed.sections) {
-        throw new Error(\`TraceMap passed sectioned source map, please use FlattenMap export instead\`);
-      } else {
-        throw new Error(\`invalid source map: \${JSON.stringify(parsed)}\`);
-      }
-      this._decodedMemo = memoizedState();
-      this._bySources = void 0;
-      this._bySourceMemos = void 0;
-    }
-  };
-  function cast(map) {
-    return map;
-  }
-  function decodedMappings(map) {
-    var _a;
-    return (_a = cast(map))._decoded || (_a._decoded = decode(cast(map)._encoded));
-  }
-  function originalPositionFor(map, needle) {
-    let { line, column, bias } = needle;
-    line--;
-    if (line < 0) throw new Error(LINE_GTR_ZERO);
-    if (column < 0) throw new Error(COL_GTR_EQ_ZERO);
-    const decoded = decodedMappings(map);
-    if (line >= decoded.length) return OMapping(null, null, null, null);
-    const segments = decoded[line];
-    const index = traceSegmentInternal(
-      segments,
-      cast(map)._decodedMemo,
-      line,
-      column,
-      bias || GREATEST_LOWER_BOUND
-    );
-    if (index === -1) return OMapping(null, null, null, null);
-    const segment = segments[index];
-    if (segment.length === 1) return OMapping(null, null, null, null);
-    const { names, resolvedSources } = map;
-    return OMapping(
-      resolvedSources[segment[SOURCES_INDEX]],
-      segment[SOURCE_LINE] + 1,
-      segment[SOURCE_COLUMN],
-      segment.length === 5 ? names[segment[NAMES_INDEX]] : null
-    );
-  }
-  function OMapping(source, line, column, name) {
-    return { source, line, column, name };
-  }
-  function traceSegmentInternal(segments, memo, line, column, bias) {
-    let index = memoizedBinarySearch(segments, column, memo, line);
-    if (found) {
-      index = (bias === LEAST_UPPER_BOUND ? upperBound : lowerBound)(segments, column, index);
-    } else if (bias === LEAST_UPPER_BOUND) index++;
-    if (index === -1 || index === segments.length) return -1;
-    return index;
-  }
-
   // .generated/bridge/editor-chrome-styles.generated.ts
   var editorChromePartStyles = \`@scope ([data-agent-native-editor-chrome-host]) {
   :scope {
     --canvas-selection-object-ink: var(--fill-brand, var(--canvas-accent, currentColor));
-    --canvas-selection-object-contrast: var(--fg-on-brand, var(--canvas-accent-contrast));
+    --canvas-selection-object-contrast: var(--fg-on-brand, var(--canvas-accent-contrast, white));
     --canvas-selection-hover-ink: var(--fill-brand-hover, var(--canvas-accent-hover, var(--canvas-accent, currentColor)));
     --canvas-selection-component-ink: var(--canvas-component-line, var(--canvas-component, currentColor));
     --canvas-selection-instance-ink: var(--canvas-instance-line, var(--canvas-component, currentColor));
@@ -935,7 +649,7 @@ export const editorChromeBridgeScript: string = `"use strict";
     );
     --_selection-label-ink: var(
       --_selection-tone-label,
-      var(--fg-brand, var(--_selection-ink))
+      var(--canvas-selection-label-ink, var(--fg-brand, var(--_selection-ink)))
     );
   }
 
@@ -948,7 +662,6 @@ export const editorChromeBridgeScript: string = `"use strict";
     --_selection-tone: initial;
     --_selection-tone-fill: initial;
     --_selection-tone-contrast: initial;
-    --_selection-tone-stroke: solid;
     --_selection-tone-label: initial;
   }
 
@@ -964,7 +677,6 @@ export const editorChromeBridgeScript: string = `"use strict";
     );
     --_selection-tone-fill: var(--canvas-component-badge);
     --_selection-tone-contrast: var(--gray-contrast);
-    --_selection-tone-stroke: solid;
     --_selection-tone-label: var(
       --canvas-component-label,
       var(--_selection-tone)
@@ -983,7 +695,6 @@ export const editorChromeBridgeScript: string = `"use strict";
     );
     --_selection-tone-fill: var(--canvas-instance-badge);
     --_selection-tone-contrast: var(--gray-contrast);
-    --_selection-tone-stroke: dashed;
     --_selection-tone-label: var(
       --canvas-component-label,
       var(--_selection-tone)
@@ -1002,7 +713,6 @@ export const editorChromeBridgeScript: string = `"use strict";
     );
     --_selection-tone-fill: var(--canvas-variant-badge);
     --_selection-tone-contrast: var(--gray-contrast);
-    --_selection-tone-stroke: solid;
     --_selection-tone-label: var(
       --canvas-variant-label,
       var(--_selection-tone)
@@ -1041,19 +751,12 @@ export const editorChromeBridgeScript: string = `"use strict";
   }
 
   .canvas-selection-outline {
+    --_outline-ink: var(--_selection-ink);
+
     box-sizing: border-box;
     pointer-events: none;
-    border-width: 1px;
-    border-style: var(--_selection-tone-stroke, solid);
-    border-color: var(--_selection-ink);
-  }
-
-  .canvas-selection-outline[data-inset] {
-    border: none;
-    outline-width: 1px;
-    outline-style: var(--_selection-tone-stroke, solid);
-    outline-color: var(--_selection-ink);
-    outline-offset: -1px;
+    border: 0;
+    box-shadow: inset 0 0 0 var(--_chrome-line, 1px) var(--_outline-ink);
   }
 
   .canvas-selection-outline[data-hovered]:not(
@@ -1061,37 +764,91 @@ export const editorChromeBridgeScript: string = `"use strict";
       [data-dragging],
       [data-focused]
     ) {
-    border-color: var(--_selection-hover);
-    outline-color: var(--_selection-hover);
+    --_outline-ink: var(--_selection-hover);
   }
 
   .canvas-selection-outline[data-soft] {
-    border-color: color-mix(in oklab, var(--_selection-ink) 64%, transparent);
-    outline-color: color-mix(in oklab, var(--_selection-ink) 64%, transparent);
-    background: color-mix(in oklab, var(--_selection-ink) 5%, transparent);
+    --_outline-ink: color-mix(in oklab, var(--_selection-ink) 64%, transparent);
   }
 
-  .canvas-selection-outline:not([data-inset]):where(
+  .canvas-selection-outline:where(
+    [data-locked],
+    [data-dashed],
+    [data-tone="instance"]
+  ) {
+    box-shadow: none;
+  }
+
+  .canvas-selection-outline:where(
       [data-locked],
-      [data-dashed]
-    ) {
-    border-style: dashed;
+      [data-dashed],
+      [data-tone="instance"]
+    )::before,
+  .canvas-selection-outline:where(
+      [data-locked],
+      [data-dashed],
+      [data-tone="instance"]
+    )::after {
+    --_dash: calc(var(--_chrome-line, 1px) * 3);
+
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    box-shadow: inset 0 0 0 var(--_chrome-line, 1px) var(--_outline-ink);
+    mask-composite: intersect;
   }
 
-  .canvas-selection-outline[data-inset]:where([data-locked], [data-dashed]) {
-    outline-style: dashed;
+  .canvas-selection-outline:where(
+      [data-locked],
+      [data-dashed],
+      [data-tone="instance"]
+    )::before {
+    mask-image:
+      repeating-linear-gradient(
+        180deg,
+        currentColor 0 var(--_dash),
+        transparent 0 calc(var(--_dash) * 2)
+      ),
+      linear-gradient(
+        90deg,
+        currentColor 0 var(--_chrome-line, 1px),
+        transparent 0 calc(100% - var(--_chrome-line, 1px)),
+        currentColor 0
+      );
+  }
+
+  .canvas-selection-outline:where(
+      [data-locked],
+      [data-dashed],
+      [data-tone="instance"]
+    )::after {
+    mask-image:
+      repeating-linear-gradient(
+        90deg,
+        currentColor 0 var(--_dash),
+        transparent 0 calc(var(--_dash) * 2)
+      ),
+      linear-gradient(
+        90deg,
+        transparent 0 var(--_chrome-line, 1px),
+        currentColor 0 calc(100% - var(--_chrome-line, 1px)),
+        transparent 0
+      );
   }
 
   .canvas-selection-handle {
+    --_handle-fill: var(--_selection-on-ink);
+
     box-sizing: border-box;
     inline-size: var(--space-2);
     block-size: var(--space-2);
-    border-width: 1px;
-    border-style: solid;
-    border-radius: var(--radius-1, 2px);
-    border-color: var(--_selection-ink);
-    background: var(--_selection-on-ink);
-    box-shadow: var(--shadow-1);
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow:
+      inset 0 0 0 var(--_chrome-line, 1px) var(--_selection-ink),
+      inset 0 0 0 calc(var(--_chrome-line, 1px) * 8) var(--_handle-fill);
   }
 
   .canvas-selection-handle:where([data-kind="rotate"], [data-kind="radius"]) {
@@ -1099,7 +856,7 @@ export const editorChromeBridgeScript: string = `"use strict";
   }
 
   .canvas-selection-handle:where([data-hovered], [data-dragging]) {
-    background: var(--_selection-ink);
+    --_handle-fill: var(--_selection-ink);
   }
 
   .canvas-selection-handle[data-locked] {
@@ -1134,6 +891,7 @@ export const editorChromeBridgeScript: string = `"use strict";
   }
 
   .canvas-selection-label[data-variant="ghost"]:where(
+      :hover,
       [data-show-tone],
       [data-hovered],
       [data-selected],
@@ -1707,10 +1465,10 @@ export const editorChromeBridgeScript: string = `"use strict";
   }
 
   // shared/relative-position-containing-block.ts
-  function relativePositionContainingBlockDirection(element, getComputedStyle) {
+  function relativePositionContainingBlockDirection(element, getComputedStyle2) {
     let ancestor = element.parentElement;
     while (ancestor) {
-      const styles = getComputedStyle(ancestor);
+      const styles = getComputedStyle2(ancestor);
       const display = styles.display;
       if (display === "inline" || display === "contents") {
         ancestor = ancestor.parentElement;
@@ -1726,8 +1484,8 @@ export const editorChromeBridgeScript: string = `"use strict";
 
   // shared/source-equivalent-selector.ts
   var SOURCE_EQUIVALENT_SELECTOR_PREFIX = "source-equivalent:v1:";
-  function sourceEquivalentSelectorPath(selector) {
-    return selector.startsWith(SOURCE_EQUIVALENT_SELECTOR_PREFIX) ? selector.slice(SOURCE_EQUIVALENT_SELECTOR_PREFIX.length) : selector;
+  function sourceEquivalentSelectorPath(selector2) {
+    return selector2.startsWith(SOURCE_EQUIVALENT_SELECTOR_PREFIX) ? selector2.slice(SOURCE_EQUIVALENT_SELECTOR_PREFIX.length) : selector2;
   }
   function alpineGeneratedChildrenOf(parent) {
     const generated = [];
@@ -1761,17 +1519,17 @@ export const editorChromeBridgeScript: string = `"use strict";
   function isEditorInjectedElement(el) {
     return !!(el.getAttribute && (el.getAttribute("data-agent-native-edit-overlay") !== null || el.getAttribute("data-agent-native-hit-test-preview") !== null));
   }
-  function resolveSourceEquivalentSelector(doc, selector) {
-    if (!selector.startsWith(SOURCE_EQUIVALENT_SELECTOR_PREFIX)) {
-      return doc.querySelector(selector);
+  function resolveSourceEquivalentSelector(doc, selector2) {
+    if (!selector2.startsWith(SOURCE_EQUIVALENT_SELECTOR_PREFIX)) {
+      return doc.querySelector(selector2);
     }
-    const resolution = resolveSourceEquivalentSelectorResult(doc, selector);
+    const resolution = resolveSourceEquivalentSelectorResult(doc, selector2);
     return resolution.status === "matched" ? resolution.element : null;
   }
-  function resolveSourceEquivalentSelectorResult(doc, selector) {
-    if (!selector.startsWith(SOURCE_EQUIVALENT_SELECTOR_PREFIX)) {
+  function resolveSourceEquivalentSelectorResult(doc, selector2) {
+    if (!selector2.startsWith(SOURCE_EQUIVALENT_SELECTOR_PREFIX)) {
       try {
-        const element = doc.querySelector(selector);
+        const element = doc.querySelector(selector2);
         return element ? { status: "matched", element } : { status: "not-found" };
       } catch (error) {
         if (typeof error === "object" && error !== null && "name" in error && error.name === "SyntaxError") {
@@ -1780,7 +1538,7 @@ export const editorChromeBridgeScript: string = `"use strict";
         throw error;
       }
     }
-    const sourcePath = sourceEquivalentSelectorPath(selector);
+    const sourcePath = sourceEquivalentSelectorPath(selector2);
     const parts = sourcePath.split(" > ");
     if (parts.length < 2 || parts[0] !== "body") {
       return { status: "invalid-selector", format: "source-path" };
@@ -2348,14 +2106,869 @@ export const editorChromeBridgeScript: string = `"use strict";
     };
   }
 
-  // app/components/design/bridge/native-region-export.ts
-  var NATIVE_REGION_EXPORT_ATTRIBUTE = "data-an-native-region-export";
-  var NATIVE_EDITOR_VIEWPORT_CLIP_RULE = \`html:not([data-agent-native-interact]):not([\${NATIVE_REGION_EXPORT_ATTRIBUTE}]){overflow:clip}\`;
+  // app/components/design/bridge/data-bound-text.ts
+  var TEXT_FROM_DATA_ATTRIBUTE = "data-agent-native-text-from-data";
+
+  // ../../node_modules/.pnpm/@jridgewell+sourcemap-codec@1.5.5/node_modules/@jridgewell/sourcemap-codec/dist/sourcemap-codec.mjs
+  var comma = ",".charCodeAt(0);
+  var semicolon = ";".charCodeAt(0);
+  var chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+  var intToChar = new Uint8Array(64);
+  var charToInt = new Uint8Array(128);
+  for (let i = 0; i < chars.length; i++) {
+    const c = chars.charCodeAt(i);
+    intToChar[i] = c;
+    charToInt[c] = i;
+  }
+  function decodeInteger(reader, relative) {
+    let value = 0;
+    let shift = 0;
+    let integer = 0;
+    do {
+      const c = reader.next();
+      integer = charToInt[c];
+      value |= (integer & 31) << shift;
+      shift += 5;
+    } while (integer & 32);
+    const shouldNegate = value & 1;
+    value >>>= 1;
+    if (shouldNegate) {
+      value = -2147483648 | -value;
+    }
+    return relative + value;
+  }
+  function hasMoreVlq(reader, max) {
+    if (reader.pos >= max) return false;
+    return reader.peek() !== comma;
+  }
+  var bufLength = 1024 * 16;
+  var StringReader = class {
+    constructor(buffer) {
+      this.pos = 0;
+      this.buffer = buffer;
+    }
+    next() {
+      return this.buffer.charCodeAt(this.pos++);
+    }
+    peek() {
+      return this.buffer.charCodeAt(this.pos);
+    }
+    indexOf(char) {
+      const { buffer, pos } = this;
+      const idx = buffer.indexOf(char, pos);
+      return idx === -1 ? buffer.length : idx;
+    }
+  };
+  function decode(mappings) {
+    const { length } = mappings;
+    const reader = new StringReader(mappings);
+    const decoded = [];
+    let genColumn = 0;
+    let sourcesIndex = 0;
+    let sourceLine = 0;
+    let sourceColumn = 0;
+    let namesIndex = 0;
+    do {
+      const semi = reader.indexOf(";");
+      const line = [];
+      let sorted = true;
+      let lastCol = 0;
+      genColumn = 0;
+      while (reader.pos < semi) {
+        let seg;
+        genColumn = decodeInteger(reader, genColumn);
+        if (genColumn < lastCol) sorted = false;
+        lastCol = genColumn;
+        if (hasMoreVlq(reader, semi)) {
+          sourcesIndex = decodeInteger(reader, sourcesIndex);
+          sourceLine = decodeInteger(reader, sourceLine);
+          sourceColumn = decodeInteger(reader, sourceColumn);
+          if (hasMoreVlq(reader, semi)) {
+            namesIndex = decodeInteger(reader, namesIndex);
+            seg = [genColumn, sourcesIndex, sourceLine, sourceColumn, namesIndex];
+          } else {
+            seg = [genColumn, sourcesIndex, sourceLine, sourceColumn];
+          }
+        } else {
+          seg = [genColumn];
+        }
+        line.push(seg);
+        reader.pos++;
+      }
+      if (!sorted) sort(line);
+      decoded.push(line);
+      reader.pos = semi + 1;
+    } while (reader.pos <= length);
+    return decoded;
+  }
+  function sort(line) {
+    line.sort(sortComparator);
+  }
+  function sortComparator(a, b) {
+    return a[0] - b[0];
+  }
+
+  // ../../node_modules/.pnpm/@jridgewell+trace-mapping@0.3.31/node_modules/@jridgewell/trace-mapping/dist/trace-mapping.mjs
+  var import_resolve_uri = __toESM(require_resolve_uri_umd(), 1);
+  function stripFilename(path) {
+    if (!path) return "";
+    const index = path.lastIndexOf("/");
+    return path.slice(0, index + 1);
+  }
+  function resolver(mapUrl, sourceRoot) {
+    const from = stripFilename(mapUrl);
+    const prefix = sourceRoot ? sourceRoot + "/" : "";
+    return (source) => (0, import_resolve_uri.default)(prefix + (source || ""), from);
+  }
+  var COLUMN = 0;
+  var SOURCES_INDEX = 1;
+  var SOURCE_LINE = 2;
+  var SOURCE_COLUMN = 3;
+  var NAMES_INDEX = 4;
+  function maybeSort(mappings, owned) {
+    const unsortedIndex = nextUnsortedSegmentLine(mappings, 0);
+    if (unsortedIndex === mappings.length) return mappings;
+    if (!owned) mappings = mappings.slice();
+    for (let i = unsortedIndex; i < mappings.length; i = nextUnsortedSegmentLine(mappings, i + 1)) {
+      mappings[i] = sortSegments(mappings[i], owned);
+    }
+    return mappings;
+  }
+  function nextUnsortedSegmentLine(mappings, start) {
+    for (let i = start; i < mappings.length; i++) {
+      if (!isSorted(mappings[i])) return i;
+    }
+    return mappings.length;
+  }
+  function isSorted(line) {
+    for (let j = 1; j < line.length; j++) {
+      if (line[j][COLUMN] < line[j - 1][COLUMN]) {
+        return false;
+      }
+    }
+    return true;
+  }
+  function sortSegments(line, owned) {
+    if (!owned) line = line.slice();
+    return line.sort(sortComparator2);
+  }
+  function sortComparator2(a, b) {
+    return a[COLUMN] - b[COLUMN];
+  }
+  var found = false;
+  function binarySearch(haystack, needle, low, high) {
+    while (low <= high) {
+      const mid = low + (high - low >> 1);
+      const cmp = haystack[mid][COLUMN] - needle;
+      if (cmp === 0) {
+        found = true;
+        return mid;
+      }
+      if (cmp < 0) {
+        low = mid + 1;
+      } else {
+        high = mid - 1;
+      }
+    }
+    found = false;
+    return low - 1;
+  }
+  function upperBound(haystack, needle, index) {
+    for (let i = index + 1; i < haystack.length; index = i++) {
+      if (haystack[i][COLUMN] !== needle) break;
+    }
+    return index;
+  }
+  function lowerBound(haystack, needle, index) {
+    for (let i = index - 1; i >= 0; index = i--) {
+      if (haystack[i][COLUMN] !== needle) break;
+    }
+    return index;
+  }
+  function memoizedState() {
+    return {
+      lastKey: -1,
+      lastNeedle: -1,
+      lastIndex: -1
+    };
+  }
+  function memoizedBinarySearch(haystack, needle, state, key) {
+    const { lastKey, lastNeedle, lastIndex } = state;
+    let low = 0;
+    let high = haystack.length - 1;
+    if (key === lastKey) {
+      if (needle === lastNeedle) {
+        found = lastIndex !== -1 && haystack[lastIndex][COLUMN] === needle;
+        return lastIndex;
+      }
+      if (needle >= lastNeedle) {
+        low = lastIndex === -1 ? 0 : lastIndex;
+      } else {
+        high = lastIndex;
+      }
+    }
+    state.lastKey = key;
+    state.lastNeedle = needle;
+    return state.lastIndex = binarySearch(haystack, needle, low, high);
+  }
+  function parse(map) {
+    return typeof map === "string" ? JSON.parse(map) : map;
+  }
+  var LINE_GTR_ZERO = "\`line\` must be greater than 0 (lines start at line 1)";
+  var COL_GTR_EQ_ZERO = "\`column\` must be greater than or equal to 0 (columns start at column 0)";
+  var LEAST_UPPER_BOUND = -1;
+  var GREATEST_LOWER_BOUND = 1;
+  var TraceMap = class {
+    constructor(map, mapUrl) {
+      const isString = typeof map === "string";
+      if (!isString && map._decodedMemo) return map;
+      const parsed = parse(map);
+      const { version, file, names, sourceRoot, sources, sourcesContent } = parsed;
+      this.version = version;
+      this.file = file;
+      this.names = names || [];
+      this.sourceRoot = sourceRoot;
+      this.sources = sources;
+      this.sourcesContent = sourcesContent;
+      this.ignoreList = parsed.ignoreList || parsed.x_google_ignoreList || void 0;
+      const resolve = resolver(mapUrl, sourceRoot);
+      this.resolvedSources = sources.map(resolve);
+      const { mappings } = parsed;
+      if (typeof mappings === "string") {
+        this._encoded = mappings;
+        this._decoded = void 0;
+      } else if (Array.isArray(mappings)) {
+        this._encoded = void 0;
+        this._decoded = maybeSort(mappings, isString);
+      } else if (parsed.sections) {
+        throw new Error(\`TraceMap passed sectioned source map, please use FlattenMap export instead\`);
+      } else {
+        throw new Error(\`invalid source map: \${JSON.stringify(parsed)}\`);
+      }
+      this._decodedMemo = memoizedState();
+      this._bySources = void 0;
+      this._bySourceMemos = void 0;
+    }
+  };
+  function cast(map) {
+    return map;
+  }
+  function decodedMappings(map) {
+    var _a;
+    return (_a = cast(map))._decoded || (_a._decoded = decode(cast(map)._encoded));
+  }
+  function originalPositionFor(map, needle) {
+    let { line, column, bias } = needle;
+    line--;
+    if (line < 0) throw new Error(LINE_GTR_ZERO);
+    if (column < 0) throw new Error(COL_GTR_EQ_ZERO);
+    const decoded = decodedMappings(map);
+    if (line >= decoded.length) return OMapping(null, null, null, null);
+    const segments = decoded[line];
+    const index = traceSegmentInternal(
+      segments,
+      cast(map)._decodedMemo,
+      line,
+      column,
+      bias || GREATEST_LOWER_BOUND
+    );
+    if (index === -1) return OMapping(null, null, null, null);
+    const segment = segments[index];
+    if (segment.length === 1) return OMapping(null, null, null, null);
+    const { names, resolvedSources } = map;
+    return OMapping(
+      resolvedSources[segment[SOURCES_INDEX]],
+      segment[SOURCE_LINE] + 1,
+      segment[SOURCE_COLUMN],
+      segment.length === 5 ? names[segment[NAMES_INDEX]] : null
+    );
+  }
+  function OMapping(source, line, column, name) {
+    return { source, line, column, name };
+  }
+  function traceSegmentInternal(segments, memo, line, column, bias) {
+    let index = memoizedBinarySearch(segments, column, memo, line);
+    if (found) {
+      index = (bias === LEAST_UPPER_BOUND ? upperBound : lowerBound)(segments, column, index);
+    } else if (bias === LEAST_UPPER_BOUND) index++;
+    if (index === -1 || index === segments.length) return -1;
+    return index;
+  }
 
   // shared/item-at.ts
   function itemAt(list, index) {
     const resolved = index < 0 ? list.length + index : index;
     return resolved >= 0 && resolved < list.length ? list[resolved] : void 0;
+  }
+
+  // app/components/design/bridge/debug-provenance.ts
+  var PROVENANCE_NOISE_SEGMENTS = {
+    node_modules: true,
+    dist: true,
+    build: true,
+    ".next": true,
+    public: true,
+    ".vite": true
+  };
+  var PROVENANCE_REACT_RUNTIME_MODULE_RE = /^(?:react|(?:react[-_])?jsx(?:-dev)?-runtime)(?:\\.development|\\.production(?:\\.min)?)?\\.(?:m?js|cjs)$/;
+  var PROVENANCE_VITE_DEPS_SEGMENT_RE = /^deps(?:_|$)/;
+  function isProvenanceNoisePath(path, localServedOutput) {
+    var segments = path.split("/");
+    for (var [i, current] of segments.entries()) {
+      var following = itemAt(segments, i + 1);
+      if (following === void 0) break;
+      if (PROVENANCE_VITE_DEPS_SEGMENT_RE.test(current) && PROVENANCE_REACT_RUNTIME_MODULE_RE.test(following)) {
+        return true;
+      }
+    }
+    for (var [j, segment] of segments.entries()) {
+      if (localServedOutput && (segment === "dist" || segment === "build")) {
+        continue;
+      }
+      if (PROVENANCE_NOISE_SEGMENTS[segment]) return true;
+      if (segment === "_next" && itemAt(segments, j + 1) === "static")
+        return true;
+    }
+    return false;
+  }
+  function resolveProvenanceFrameUrl(rawUrl) {
+    if (rawUrl.indexOf("webpack-internal:///") === 0) {
+      var webpackPath = rawUrl.slice("webpack-internal:///".length).replace(/^\\.\\//, "");
+      return webpackPath ? { sourceFile: webpackPath, localServedOutput: false } : null;
+    }
+    try {
+      var baseUrl = typeof document !== "undefined" ? document.baseURI : void 0;
+      var url = baseUrl ? new URL(rawUrl, baseUrl) : new URL(rawUrl);
+      var path = decodeURIComponent(url.pathname);
+      var localServedOutput = path.indexOf("/@fs/") === 0;
+      if (path.indexOf("/@fs/") === 0) {
+        path = path.slice("/@fs".length);
+      } else if (url.protocol !== "file:") {
+        path = path.replace(/^\\/+/, "");
+      }
+      return path ? {
+        sourceFile: path,
+        servedUrl: url.href,
+        localServedOutput
+      } : null;
+    } catch (_error) {
+      return unavailableProvenanceValue();
+    }
+  }
+  var PROVENANCE_STACK_FRAME_RE = /^\\s*at\\s+(?:([^\\s(]+)\\s+\\()?([^()\\s][^()]*?):(\\d+):(\\d+)\\)?\\s*$/;
+  function parseProvenanceStackFrame(lineText) {
+    var match = PROVENANCE_STACK_FRAME_RE.exec(lineText);
+    var rawUrl = match?.[2];
+    var lineDigits = match?.[3];
+    var columnDigits = match?.[4];
+    if (!match || rawUrl === void 0 || lineDigits === void 0 || columnDigits === void 0) {
+      return null;
+    }
+    var resolved = resolveProvenanceFrameUrl(rawUrl);
+    if (!resolved) return null;
+    if (isProvenanceNoisePath(resolved.sourceFile, resolved.localServedOutput)) {
+      return null;
+    }
+    var line = parseInt(lineDigits, 10);
+    var column = parseInt(columnDigits, 10);
+    if (!isFinite(line) || !isFinite(column)) return null;
+    return {
+      sourceFile: resolved.sourceFile,
+      line,
+      column,
+      functionName: match[1] || void 0,
+      servedUrl: resolved.servedUrl,
+      localServedOutput: resolved.localServedOutput
+    };
+  }
+  function fiberDebugLocation(fiber) {
+    var source = fiber._debugSource || fiber._debugInfo?.source || fiber.stateNode?._debugSource || fiber.elementType?._debugSource;
+    if (source?.fileName) {
+      return {
+        sourceFile: source.fileName,
+        line: source.lineNumber,
+        column: source.columnNumber,
+        structured: true
+      };
+    }
+    var stack = fiber._debugStack?.stack || fiber._debugInfo?.stack || fiber.stateNode?._debugStack?.stack;
+    if (!stack) return null;
+    var lines = String(stack).split("\\n");
+    for (var lineText of lines) {
+      var parsed = parseProvenanceStackFrame(lineText);
+      if (parsed) {
+        return {
+          sourceFile: parsed.sourceFile,
+          line: parsed.line,
+          column: parsed.column,
+          functionName: parsed.functionName,
+          structured: false,
+          servedUrl: parsed.servedUrl
+        };
+      }
+    }
+    return null;
+  }
+  function parentElementOrShadowHost(node) {
+    if (node.parentElement) return node.parentElement;
+    if (typeof node.getRootNode !== "function") return null;
+    var rootNode = node.getRootNode();
+    return rootNode && typeof rootNode.mode === "string" && rootNode.host ? rootNode.host : null;
+  }
+  var reactDebugProvenanceCache = typeof WeakMap !== "undefined" ? /* @__PURE__ */ new WeakMap() : null;
+  var REACT_FIBER_KEY_PREFIXES = [
+    "__reactFiber$",
+    "__reactInternalInstance$",
+    "__reactInternalFiberCurrent$",
+    "__reactInternalFiber$"
+  ];
+  function reactFiberOf(el) {
+    var fallback = null;
+    for (var key of Object.getOwnPropertyNames(el)) {
+      for (var prefix of REACT_FIBER_KEY_PREFIXES) {
+        if (key.indexOf(prefix) === 0) {
+          var fiber = el[key];
+          if (!fallback) fallback = fiber ?? null;
+          if (fiber?._debugSource) return fiber;
+        }
+      }
+    }
+    return fallback;
+  }
+  function componentTypeName(type) {
+    if (!type || typeof type !== "function" && typeof type !== "object") {
+      return void 0;
+    }
+    var named = type;
+    return named.displayName || named.name || void 0;
+  }
+  function enclosingComponentFiber(leaf) {
+    var fiber = leaf.return || leaf.parent || leaf._debugOwner;
+    for (var depth = 0; fiber && depth < 12; depth += 1) {
+      if (typeof fiber.type === "function") return fiber;
+      fiber = fiber.return || fiber.parent || fiber._debugOwner;
+    }
+    return null;
+  }
+  function reactDebugProvenance(el) {
+    var cached = reactDebugProvenanceCache?.get(el);
+    if (cached !== void 0 && (cached.method === "debug-source" || cached.method === "debug-stack-remapped")) {
+      return cached;
+    }
+    var leafFiber = reactFiberOf(el);
+    if (!leafFiber) return { unavailableReason: "not-framework" };
+    var elementLocation = fiberDebugLocation(leafFiber);
+    var componentFiber = enclosingComponentFiber(leafFiber);
+    if (!elementLocation) {
+      return { framework: "react", unavailableReason: "no-debug-info" };
+    }
+    var componentName = componentFiber && componentTypeName(componentFiber.type) || elementLocation.functionName || elementLocation.sourceFile.split("/").pop()?.split(".")[0] || void 0;
+    var provenance = {
+      framework: "react",
+      sourceFile: elementLocation.sourceFile,
+      line: elementLocation.line,
+      column: elementLocation.column,
+      component: componentName,
+      method: elementLocation.structured ? "debug-source" : "debug-stack"
+    };
+    if (componentFiber) {
+      var ownerLocation = fiberDebugLocation(componentFiber);
+      if (ownerLocation) {
+        provenance.ownerSourceFile = ownerLocation.sourceFile;
+        provenance.ownerLine = ownerLocation.line;
+        provenance.ownerColumn = ownerLocation.column;
+        provenance.ownerComponentName = componentName;
+        provenance.ownerMethod = ownerLocation.structured ? "debug-source" : "debug-stack";
+      }
+      if (typeof componentFiber.key === "string" && componentFiber.key) {
+        provenance.ownerKey = componentFiber.key;
+      }
+    }
+    reactDebugProvenanceCache?.set(el, provenance);
+    return provenance;
+  }
+  var sourceMapPromiseCache = typeof Map !== "undefined" ? /* @__PURE__ */ new Map() : null;
+  function unavailableProvenanceValue() {
+    return null;
+  }
+  function isSourceMap(value) {
+    return typeof value === "object" && value !== null && typeof value.mappings === "string";
+  }
+  function sourceMapUrlForFrame(servedUrl) {
+    if (!servedUrl) return null;
+    try {
+      var baseUrl = typeof document !== "undefined" ? document.baseURI : void 0;
+      var url = baseUrl ? new URL(servedUrl, baseUrl) : new URL(servedUrl);
+      if (url.protocol !== "http:" && url.protocol !== "https:") return null;
+      url.pathname = url.pathname + ".map";
+      return url.href;
+    } catch (_error) {
+      return unavailableProvenanceValue();
+    }
+  }
+  var SOURCE_MAP_FETCH_TIMEOUT_MS = 1e4;
+  function loadProvenanceSourceMap(servedUrl) {
+    const mapUrl = sourceMapUrlForFrame(servedUrl);
+    if (!mapUrl) return Promise.resolve(null);
+    var cached = sourceMapPromiseCache?.get(mapUrl);
+    if (cached) return cached;
+    var request = fetch(mapUrl, {
+      credentials: "same-origin",
+      signal: AbortSignal.timeout(SOURCE_MAP_FETCH_TIMEOUT_MS)
+    }).then(function(response) {
+      if (response.status === 404) return null;
+      if (!response.ok) throw new Error("source map request failed");
+      return response.json();
+    }).then(function(map) {
+      if (map === null || isSourceMap(map)) return map;
+      throw new Error("source map is not usable");
+    });
+    request.catch(function() {
+      if (sourceMapPromiseCache?.get(mapUrl) === request) {
+        sourceMapPromiseCache.delete(mapUrl);
+      }
+    });
+    sourceMapPromiseCache?.set(mapUrl, request);
+    return request;
+  }
+  function sourceFileFromSourceMap(source, mapUrl, sourceRoot) {
+    if (typeof source !== "string" || !source) return null;
+    try {
+      if (!(typeof sourceRoot === "string" && sourceRoot)) {
+        var mapPath = decodeURIComponent(new URL(mapUrl).pathname);
+        var servedModulePath = mapPath.endsWith(".map") ? mapPath.slice(0, -4).replace(/^\\/+/, "") : "";
+        var mappedSourcePath = decodeURIComponent(source).replace(/^\\/+/, "");
+        if (servedModulePath && mappedSourcePath === servedModulePath) {
+          return mappedSourcePath;
+        }
+      }
+      var base = typeof sourceRoot === "string" && sourceRoot ? new URL(sourceRoot, mapUrl) : new URL(".", mapUrl);
+      var sourceUrl = new URL(source, base);
+      return resolveProvenanceFrameUrl(sourceUrl.href)?.sourceFile || null;
+    } catch (_error) {
+      return unavailableProvenanceValue();
+    }
+  }
+  var traceMapCache = /* @__PURE__ */ new WeakMap();
+  function traceMapFor(map) {
+    var cached = traceMapCache.get(map);
+    if (cached) return cached;
+    var traced = new TraceMap(map);
+    traceMapCache.set(map, traced);
+    return traced;
+  }
+  function traceMappedProvenanceLocation(location, map, mapUrl) {
+    if (!location || !map || typeof map !== "object") return null;
+    try {
+      var original = originalPositionFor(
+        traceMapFor(map),
+        {
+          line: location.line,
+          column: Math.max(0, Number(location.column || 1) - 1)
+        }
+      );
+      if (typeof original.source !== "string" || !Number.isFinite(original.line) || !Number.isFinite(original.column)) {
+        return null;
+      }
+      var sourceFile = sourceFileFromSourceMap(
+        original.source,
+        mapUrl,
+        map.sourceRoot
+      );
+      if (!sourceFile) return null;
+      return {
+        sourceFile,
+        line: Number(original.line),
+        column: Number(original.column) + 1,
+        functionName: original.name || location.functionName,
+        structured: false
+      };
+    } catch (_error) {
+      return unavailableProvenanceValue();
+    }
+  }
+  function remapProvenanceLocation(location) {
+    if (!location || location.structured || !location.servedUrl) {
+      return Promise.resolve(null);
+    }
+    const mapUrl = sourceMapUrlForFrame(location.servedUrl);
+    if (!mapUrl) return Promise.resolve(null);
+    return loadProvenanceSourceMap(location.servedUrl).then(function(map) {
+      return traceMappedProvenanceLocation(location, map, mapUrl);
+    });
+  }
+  function remapReactElementProvenance(el, provenance) {
+    if (provenance.framework !== "react" || !provenance.sourceFile && !provenance.ownerSourceFile) {
+      return Promise.resolve(null);
+    }
+    var leafFiber = reactFiberOf(el);
+    if (!leafFiber) return Promise.resolve(null);
+    var leafLocation = fiberDebugLocation(leafFiber);
+    var componentFiber = enclosingComponentFiber(leafFiber);
+    var ownerLocation = componentFiber ? fiberDebugLocation(componentFiber) : null;
+    return Promise.allSettled([
+      provenance.method === "debug-stack" ? remapProvenanceLocation(leafLocation) : Promise.resolve(null),
+      provenance.ownerMethod === "debug-stack" ? remapProvenanceLocation(ownerLocation) : Promise.resolve(null)
+    ]).then(function([leaf, owner]) {
+      if (leaf.status === "rejected") throw leaf.reason;
+      if (owner.status === "rejected") {
+        console.warn(
+          "[design:bridge] React owner source remap failed",
+          owner.reason
+        );
+      }
+      const mappedLeaf = leaf.value;
+      const mappedOwner = owner.status === "fulfilled" ? owner.value : null;
+      if (!mappedLeaf && !mappedOwner) return null;
+      var next = { ...provenance };
+      if (mappedLeaf) {
+        next.sourceFile = mappedLeaf.sourceFile;
+        next.line = mappedLeaf.line;
+        next.column = mappedLeaf.column;
+        next.method = "debug-stack-remapped";
+      }
+      if (mappedOwner) {
+        next.ownerSourceFile = mappedOwner.sourceFile;
+        next.ownerLine = mappedOwner.line;
+        next.ownerColumn = mappedOwner.column;
+        next.ownerMethod = "debug-stack-remapped";
+      }
+      reactDebugProvenanceCache?.set(el, next);
+      return next;
+    });
+  }
+  function parseFrameworkDataLoc(value) {
+    var lastColon = value.lastIndexOf(":");
+    if (lastColon < 0) return null;
+    var lastPart = value.slice(lastColon + 1);
+    if (!/^\\d+$/.test(lastPart)) return null;
+    var beforeLast = value.slice(0, lastColon);
+    var previousColon = beforeLast.lastIndexOf(":");
+    var previousPart = previousColon >= 0 ? beforeLast.slice(previousColon + 1) : "";
+    var hasColumn = /^\\d+$/.test(previousPart);
+    var sourceFile = (hasColumn ? beforeLast.slice(0, previousColon) : beforeLast).trim();
+    var line = parseInt(hasColumn ? previousPart : lastPart, 10);
+    var column = hasColumn ? parseInt(lastPart, 10) : void 0;
+    if (!sourceFile || !isFinite(line)) return null;
+    if (column !== void 0 && !isFinite(column)) return null;
+    return { sourceFile, line, column };
+  }
+  function vueDebugProvenance(el) {
+    var node = el;
+    var sawVue = false;
+    for (var depth = 0; node && depth < 8; depth += 1) {
+      var host = node;
+      var vnode = host.__vnode;
+      var component = host.__vueParentComponent;
+      if (vnode || component) sawVue = true;
+      var inspectorValue = vnode?.props?.__v_inspector;
+      var inspector = typeof inspectorValue === "string" ? inspectorValue : null;
+      if (inspector) {
+        var parsed = parseFrameworkDataLoc(inspector);
+        if (parsed) {
+          var componentType = component?.type || vnode?.type;
+          return {
+            framework: "vue",
+            sourceFile: parsed.sourceFile,
+            line: parsed.line,
+            column: parsed.column,
+            component: componentType?.name || componentType?.__name || componentType?.displayName,
+            method: "vue-inspector"
+          };
+        }
+      }
+      node = parentElementOrShadowHost(node);
+    }
+    return sawVue ? { framework: "vue", unavailableReason: "no-debug-info" } : null;
+  }
+  function svelteDebugProvenance(el) {
+    var node = el;
+    var sawSvelte = false;
+    for (var depth = 0; node && depth < 8; depth += 1) {
+      var meta = node.__svelte_meta;
+      if (meta) sawSvelte = true;
+      var loc = meta?.loc;
+      var sourceFile = loc && (loc.file || loc.filename);
+      var line = loc ? Number(loc.line) : NaN;
+      var column = loc ? Number(loc.column) : NaN;
+      if (sourceFile && isFinite(line)) {
+        return {
+          framework: "svelte",
+          sourceFile: String(sourceFile),
+          line,
+          column: isFinite(column) ? column : void 0,
+          component: typeof meta?.component === "string" ? meta.component : typeof meta?.name === "string" ? meta.name : void 0,
+          method: "svelte-meta"
+        };
+      }
+      node = parentElementOrShadowHost(node);
+    }
+    return sawSvelte ? { framework: "svelte", unavailableReason: "no-debug-info" } : null;
+  }
+  function knownUnlocatedFramework(el) {
+    var node = el;
+    for (var depth = 0; node && depth < 8; depth += 1) {
+      if (node.hasAttribute && node.attributes) {
+        var attributes = Array.from(node.attributes);
+        if (node.hasAttribute("ng-version") || attributes.some(function(attribute) {
+          return /^_ng(?:content|host)-/i.test(attribute.name);
+        })) {
+          return { framework: "angular", unavailableReason: "no-debug-info" };
+        }
+        if ((node.tagName ?? "").toLowerCase().indexOf("lightning-") === 0 || attributes.some(function(attribute) {
+          return /^lwc-[a-z0-9]+(?:-host)?$/i.test(attribute.name);
+        })) {
+          return { framework: "lwc", unavailableReason: "no-debug-info" };
+        }
+      }
+      node = parentElementOrShadowHost(node);
+    }
+    return null;
+  }
+  function frameworkDebugProvenance(el) {
+    var react = reactDebugProvenance(el);
+    if (react.sourceFile || react.unavailableReason === "no-debug-info") {
+      return react;
+    }
+    var vue = vueDebugProvenance(el);
+    if (vue) return vue;
+    var svelte = svelteDebugProvenance(el);
+    if (svelte) return svelte;
+    var knownUnlocated = knownUnlocatedFramework(el);
+    if (knownUnlocated) return knownUnlocated;
+    return { unavailableReason: "not-framework" };
+  }
+  function explicitDebugProvenance(el) {
+    var node = el;
+    var sourceNode = null;
+    for (var depth = 0; node && depth < 8; depth += 1) {
+      if (node.getAttribute && (node.getAttribute("data-source-file") || node.getAttribute("data-loc"))) {
+        sourceNode = node;
+        break;
+      }
+      node = parentElementOrShadowHost(node);
+    }
+    if (!sourceNode) return null;
+    var sourceFile = sourceNode.getAttribute("data-source-file");
+    var lineText = sourceNode.getAttribute("data-source-line");
+    var columnText = sourceNode.getAttribute("data-source-column");
+    var dataLoc = sourceNode.getAttribute("data-loc");
+    if (!sourceFile && dataLoc) {
+      var parsed = parseFrameworkDataLoc(dataLoc);
+      if (parsed) {
+        sourceFile = parsed.sourceFile;
+        lineText = String(parsed.line);
+        columnText = parsed.column !== void 0 ? String(parsed.column) : null;
+      }
+    }
+    if (!sourceFile) return null;
+    var line = lineText ? parseInt(lineText, 10) : void 0;
+    var column = columnText ? parseInt(columnText, 10) : void 0;
+    var declaredFramework = sourceNode.getAttribute("data-source-framework");
+    var declaredMethod = sourceNode.getAttribute("data-source-method");
+    return {
+      framework: declaredFramework === "react" || declaredFramework === "vue" || declaredFramework === "svelte" || declaredFramework === "angular" || declaredFramework === "lwc" || declaredFramework === "html" ? declaredFramework : "html",
+      sourceFile,
+      line: line !== void 0 && isFinite(line) ? line : void 0,
+      column: column !== void 0 && isFinite(column) ? column : void 0,
+      component: sourceNode.getAttribute("data-component-name") || void 0,
+      method: declaredMethod === "debug-source" || declaredMethod === "debug-stack" || declaredMethod === "debug-stack-remapped" || declaredMethod === "vue-inspector" || declaredMethod === "svelte-meta" ? declaredMethod : "data-attribute"
+    };
+  }
+  function elementDebugProvenance(el) {
+    var framework = frameworkDebugProvenance(el);
+    var explicit = explicitDebugProvenance(el);
+    if (!explicit) return framework;
+    explicit.framework = explicit.framework === "html" && framework.framework ? framework.framework : explicit.framework;
+    explicit.ownerSourceFile = framework.ownerSourceFile;
+    explicit.ownerLine = framework.ownerLine;
+    explicit.ownerColumn = framework.ownerColumn;
+    explicit.ownerComponentName = framework.ownerComponentName;
+    explicit.ownerMethod = framework.ownerMethod;
+    explicit.ownerKey = framework.ownerKey;
+    return explicit;
+  }
+
+  // app/components/design/bridge/native-region-export.ts
+  var NATIVE_REGION_EXPORT_ATTRIBUTE = "data-an-native-region-export";
+  var NATIVE_EDITOR_VIEWPORT_CLIP_RULE = \`html:not([data-agent-native-interact]):not([\${NATIVE_REGION_EXPORT_ATTRIBUTE}]){overflow:clip}\`;
+
+  // app/components/design/bridge/preview-checks.ts
+  function selector(element) {
+    const path = [];
+    for (let node = element; node && node !== document.body; node = node.parentElement) {
+      let index = 1;
+      for (let prev = node.previousElementSibling; prev; prev = prev.previousElementSibling)
+        index++;
+      path.unshift(":nth-child(" + index + ")");
+    }
+    return "body > " + path.join(" > ");
+  }
+  function previewChecks(stress, targets) {
+    const sheet = new CSSStyleSheet();
+    if (stress) {
+      for (const element of document.body.querySelectorAll(
+        "button,a,label,span,p,h1,h2,h3,h4,h5,h6,li,div,[role=button]"
+      )) {
+        if (element.closest(
+          "[contenteditable=true],[aria-hidden=true],[data-editor-chrome]"
+        ) || !element.offsetWidth || element.children.length)
+          continue;
+        const text = element.innerText.trim();
+        if (text.length < 2 || !/\\p{L}/u.test(text) || /\\d+\\s*[×x]\\s*\\d+/.test(text) || !["none", "normal"].includes(
+          getComputedStyle(element, "::after").content
+        ))
+          continue;
+        const range = document.createRange();
+        range.selectNodeContents(element);
+        const width = Array.from(range.getClientRects()).reduce(
+          (total, rect) => total + rect.width,
+          0
+        );
+        if (!width) continue;
+        sheet.insertRule(
+          selector(element) + '::after { content: "" !important; display:inline-block !important; flex:none !important; vertical-align:baseline; width:' + width * 0.35 + // guard:allow-raw-color Isolated user documents have no editor palette.
+          "px !important; height:.72em !important; background:repeating-linear-gradient(120deg,#a78bfa99 0 2px,#c4b5fd44 2px 4px) !important }"
+        );
+      }
+    }
+    document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet];
+    if (targets) {
+      const boxes = Array.from(
+        document.body.querySelectorAll(
+          "a[href],button,input,select,textarea,summary,[role=button],[role=link],[role=checkbox],[role=switch],[tabindex]"
+        )
+      ).filter(
+        (el) => el.tabIndex >= 0 && !el.matches(":disabled") && !el.closest("[inert],[aria-hidden=true],[data-editor-chrome]") && getComputedStyle(el).visibility === "visible"
+      ).map((el) => ({ el, box: el.getBoundingClientRect() })).filter(({ box }) => box.width && box.height);
+      for (const { el, box } of boxes) {
+        const overlap = boxes.some(
+          ({ el: other, box: b }) => !el.contains(other) && !other.contains(el) && box.left < b.right && box.right > b.left && box.top < b.bottom && box.bottom > b.top
+        );
+        if (!overlap && box.width >= 44 && box.height >= 44) continue;
+        const color = overlap ? "#e11d48" : "#d97706";
+        sheet.insertRule(
+          selector(el) + "{outline: 2px solid " + color + " !important; outline-offset:1px !important; box-shadow: inset 0 0 0 100vmax " + color + "22 !important}"
+        );
+      }
+    }
+    const restore = () => {
+      document.adoptedStyleSheets = document.adoptedStyleSheets.filter(
+        (item) => item !== sheet
+      );
+      window.removeEventListener("keydown", escape, true);
+    };
+    function escape(e) {
+      if (e.key === "Escape") {
+        restore();
+        window.parent.postMessage(
+          { type: "agent-native:preview-checks-ended" },
+          "*"
+        );
+      }
+    }
+    window.addEventListener("keydown", escape, true);
+    return restore;
   }
 
   // app/components/design/bridge/runtime-layer-snapshot.ts
@@ -2426,6 +3039,7 @@ export const editorChromeBridgeScript: string = `"use strict";
       var runtimeNodeId = hooks.nodeIdFor(sourceNode);
       cloneNode.setAttribute("data-agent-native-node-id", runtimeNodeId);
       cloneNode.removeAttribute("data-agent-native-runtime-locked");
+      cloneNode.removeAttribute("data-an-patch");
       if (sourceNode instanceof HTMLInputElement && cloneNode instanceof HTMLInputElement) {
         if (sourceNode.type === "file") {
           if (sourceNode.files?.length) {
@@ -3822,7 +4436,7 @@ export const editorChromeBridgeScript: string = `"use strict";
       // restyles the whole document, deferred into the next time it scrolls in.
       '@property --agent-native-editor-chrome-scale-x{syntax:"<number>";inherits:false;initial-value:1}@property --agent-native-editor-chrome-scale-y{syntax:"<number>";inherits:false;initial-value:1}@property --agent-native-editor-chrome-line-scale{syntax:"<number>";inherits:false;initial-value:1}' + // A clipped root is a hidden viewport: the wheel reaches a live page in
       // Interact and moves nothing. Interact owns scrolling, so it is released.
-      NATIVE_EDITOR_VIEWPORT_CLIP_RULE + '[data-agent-native-edit-overlay="selection"]{transition:outline-width 150ms ease-out,outline-offset 150ms ease-out}[data-agent-native-empty-text-editing="true"] [data-agent-native-edit-overlay="selection"]{display:none!important}[data-agent-native-text-editing]{outline:none!important;outline-offset:0!important}[data-agent-native-drawn-caret]{caret-color:transparent!important}[data-agent-native-inspector-styling-range] ::selection{background:transparent!important}[data-yield-outer-handles] :is([data-agent-native-edit-handle],[data-agent-native-edge-handle],[data-agent-native-rotate-handle]){pointer-events:none!important}[data-agent-native-edit-handle],[data-agent-native-rotate-handle]{transition:width 150ms ease-out,height 150ms ease-out,border-width 150ms ease-out,top 150ms ease-out,bottom 150ms ease-out,left 150ms ease-out,right 150ms ease-out}[data-agent-native-suppress-handle-transition] [data-agent-native-edge-handle],[data-agent-native-suppress-handle-transition] [data-agent-native-edit-handle],[data-agent-native-suppress-handle-transition] [data-agent-native-rotate-handle]{transition:none!important}[data-agent-native-line-endpoint-handle],[data-agent-native-line-endpoint-segment]{display:none}[data-agent-native-line-endpoints]{outline-color:transparent!important}[data-agent-native-line-endpoints]>[data-agent-native-edge-handle],[data-agent-native-line-endpoints]>[data-agent-native-edit-handle],[data-agent-native-line-endpoints]>[data-agent-native-rotate-handle],[data-agent-native-line-endpoints]>[data-agent-native-radius-handle]{display:none!important}[data-agent-native-line-endpoints]>[data-agent-native-line-endpoint-handle],[data-agent-native-line-endpoints]>[data-agent-native-line-endpoint-segment]{display:block}[data-agent-native-runtime-locked="true"]{outline:1px dashed rgba(148,163,184,0.9)!important;outline-offset:0!important;cursor:not-allowed!important}[data-agent-native-spacing-line]{position:absolute;display:none;pointer-events:none;border-radius:999px}[data-agent-native-spacing-region]{position:absolute;display:none;box-sizing:border-box;pointer-events:auto;background-size:6px 6px}[data-agent-native-spacing-region][data-orientation="vertical"]{cursor:ew-resize}[data-agent-native-spacing-region][data-orientation="horizontal"]{cursor:ns-resize}';
+      NATIVE_EDITOR_VIEWPORT_CLIP_RULE + '[data-agent-native-edit-overlay="selection"]{transition:outline-width 150ms ease-out,outline-offset 150ms ease-out}[data-agent-native-empty-text-editing="true"] [data-agent-native-edit-overlay="selection"]{display:none!important}[data-agent-native-text-editing]{outline:none!important;outline-offset:0!important}[data-agent-native-drawn-caret]{caret-color:transparent!important}[data-agent-native-inspector-styling-range] ::selection{background:transparent!important}[data-yield-outer-handles] :is([data-agent-native-edit-handle],[data-agent-native-edge-handle],[data-agent-native-rotate-handle]){pointer-events:none!important}[data-agent-native-edit-handle],[data-agent-native-rotate-handle]{transition:width 150ms ease-out,height 150ms ease-out,border-width 150ms ease-out,top 150ms ease-out,bottom 150ms ease-out,left 150ms ease-out,right 150ms ease-out}[data-agent-native-suppress-handle-transition] [data-agent-native-edge-handle],[data-agent-native-suppress-handle-transition] [data-agent-native-edit-handle],[data-agent-native-suppress-handle-transition] [data-agent-native-rotate-handle]{transition:none!important}[data-agent-native-line-endpoint-handle],[data-agent-native-line-endpoint-segment]{display:none}[data-agent-native-line-endpoints]{outline-color:transparent!important;box-shadow:none!important}[data-agent-native-line-endpoints]>[data-agent-native-edge-handle],[data-agent-native-line-endpoints]>[data-agent-native-edit-handle],[data-agent-native-line-endpoints]>[data-agent-native-corner-mark],[data-agent-native-line-endpoints]>[data-agent-native-rotate-handle],[data-agent-native-line-endpoints]>[data-agent-native-radius-handle]{display:none!important}[data-agent-native-line-endpoints]>[data-agent-native-line-endpoint-handle],[data-agent-native-line-endpoints]>[data-agent-native-line-endpoint-segment]{display:block}[data-agent-native-runtime-locked="true"]{outline:1px dashed rgba(148,163,184,0.9)!important;outline-offset:0!important;cursor:not-allowed!important}[data-agent-native-spacing-line]{position:absolute;display:none;pointer-events:none;border-radius:999px}[data-agent-native-spacing-region]{position:absolute;display:none;box-sizing:border-box;pointer-events:auto;background-size:6px 6px}[data-agent-native-spacing-region][data-orientation="vertical"]{cursor:ew-resize}[data-agent-native-spacing-region][data-orientation="horizontal"]{cursor:ns-resize}';
       (document.head || document.documentElement).appendChild(
         chromeTransitionStyle
       );
@@ -3857,9 +4471,9 @@ export const editorChromeBridgeScript: string = `"use strict";
       var sheet = style.sheet;
       if (!sheet) return;
       runtimeInteractionStatePreviews.forEach(function(entry) {
-        var selector = '[data-an-state-preview-key="' + entry.key + '"][data-an-state-preview="' + entry.state + '"]';
+        var selector2 = '[data-an-state-preview-key="' + entry.key + '"][data-an-state-preview="' + entry.state + '"]';
         try {
-          var index = sheet.insertRule(selector + "{}", sheet.cssRules.length);
+          var index = sheet.insertRule(selector2 + "{}", sheet.cssRules.length);
           var rule = sheet.cssRules[index];
           Object.keys(entry.styles).forEach(function(rawProperty) {
             var property = normalizeInteractionStateProperty(rawProperty);
@@ -3981,27 +4595,48 @@ export const editorChromeBridgeScript: string = `"use strict";
         document.head.children,
         function(node) {
           var key = node.outerHTML;
-          present[key] = (present[key] || 0) + 1;
+          (present[key] || (present[key] = [])).push(node);
         }
       );
-      var anchor = document.head.firstChild;
-      Array.prototype.slice.call(next.children).forEach(function(node) {
+      var cursor = null;
+      var remaining = {};
+      Object.keys(present).forEach(function(key) {
+        remaining[key] = (present[key] || []).length;
+      });
+      var lastMatched = -1;
+      Array.prototype.forEach.call(
+        next.children,
+        function(node, index) {
+          var key = node.outerHTML;
+          if (remaining[key]) {
+            remaining[key] -= 1;
+            lastMatched = index;
+          }
+        }
+      );
+      Array.prototype.slice.call(next.children).forEach(function(node, index) {
         var key = node.outerHTML;
-        if (present[key]) {
-          present[key] -= 1;
+        var match = present[key] && present[key].shift();
+        if (match) {
+          cursor = match;
           return;
         }
         var signature = previousSourceHtml === null ? headNodeSignature(node) : "";
         if (signature) {
           var existing = findHeadNodeBySignature(signature);
           if (existing) {
-            var nextAnchor = existing.nextSibling;
-            document.head.replaceChild(document.importNode(node, true), existing);
-            if (anchor === existing) anchor = nextAnchor;
+            var replacement = document.importNode(node, true);
+            document.head.replaceChild(replacement, existing);
+            cursor = replacement;
             return;
           }
         }
-        document.head.insertBefore(document.importNode(node, true), anchor);
+        var inserted = document.importNode(node, true);
+        document.head.insertBefore(
+          inserted,
+          index > lastMatched ? null : cursor ? cursor.nextSibling : document.head.firstChild
+        );
+        cursor = inserted;
       });
       scheduleScreenRootStyleSnapshot();
     }
@@ -4013,6 +4648,20 @@ export const editorChromeBridgeScript: string = `"use strict";
     }
     function chromeLineScale() {
       return 1 / Math.max(0.05, Math.max(editorChromeScaleX, editorChromeScaleY));
+    }
+    function appendCornerMark(parent, pos) {
+      var mark = document.createElement("span");
+      mark.className = "canvas-selection-handle";
+      mark.setAttribute("data-agent-native-corner-mark", pos);
+      mark.style.cssText = "position:absolute;z-index:5;pointer-events:none;width:0;height:0;";
+      mark.style[pos.indexOf("n") !== -1 ? "top" : "bottom"] = "0";
+      mark.style[pos.indexOf("w") !== -1 ? "left" : "right"] = "0";
+      parent.appendChild(mark);
+    }
+    function paintCornerMark(mark, line) {
+      var pos = mark.getAttribute("data-agent-native-corner-mark") || "";
+      var offset = (pos.indexOf("w") !== -1 ? 0.5 : -0.5) * line + "px " + (pos.indexOf("n") !== -1 ? 0.5 : -0.5) * line + "px 0 ";
+      mark.style.boxShadow = offset + 3 * line + "px var(--_handle-fill), " + offset + 4 * line + "px var(--_selection-ink)";
     }
     function syncEditorChromeScaleVar(name, value) {
       var style = document.documentElement.style;
@@ -4069,11 +4718,11 @@ export const editorChromeBridgeScript: string = `"use strict";
       var value = el && el.getAttribute && el.getAttribute(name);
       return value ? "[" + name + '="' + escapeAttribute(value) + '"]' : "";
     }
-    function isStableIdentitySelector(selector) {
-      if (!selector || /[\\s>+~,]/.test(selector)) return false;
-      if (/^#[^#.:[\\]()]+$/.test(selector)) return true;
+    function isStableIdentitySelector(selector2) {
+      if (!selector2 || /[\\s>+~,]/.test(selector2)) return false;
+      if (/^#[^#.:[\\]()]+$/.test(selector2)) return true;
       return /^\\[(data-agent-native-node-id|data-code-layer-id|data-layer-id|data-builder-id|data-loc)="/.test(
-        selector
+        selector2
       );
     }
     function classSelectorSuffix(el, maxCount) {
@@ -4200,305 +4849,6 @@ export const editorChromeBridgeScript: string = `"use strict";
     if (window.__agentNativeSourceProvenance) {
       window.__agentNativeSourceProvenance = sourceDocumentProvenanceSnapshot;
     }
-    var PROVENANCE_NOISE_SEGMENTS = {
-      node_modules: true,
-      dist: true,
-      build: true,
-      ".next": true,
-      public: true,
-      ".vite": true
-    };
-    var PROVENANCE_REACT_RUNTIME_MODULE_RE = /^(?:react|(?:react[-_])?jsx(?:-dev)?-runtime)(?:\\.development|\\.production(?:\\.min)?)?\\.(?:m?js|cjs)$/;
-    var PROVENANCE_VITE_DEPS_SEGMENT_RE = /^deps(?:_|$)/;
-    function isProvenanceNoisePath(path, localServedOutput) {
-      var segments = path.split("/");
-      for (var i = 0; i < segments.length - 1; i += 1) {
-        if (PROVENANCE_VITE_DEPS_SEGMENT_RE.test(segments[i]) && PROVENANCE_REACT_RUNTIME_MODULE_RE.test(segments[i + 1])) {
-          return true;
-        }
-      }
-      for (var i = 0; i < segments.length; i += 1) {
-        var segment = segments[i];
-        if (localServedOutput && (segment === "dist" || segment === "build")) {
-          continue;
-        }
-        if (PROVENANCE_NOISE_SEGMENTS[segment]) return true;
-        if (segment === "_next" && segments[i + 1] === "static") return true;
-      }
-      return false;
-    }
-    function resolveProvenanceFrameUrl(rawUrl) {
-      if (rawUrl.indexOf("webpack-internal:///") === 0) {
-        var webpackPath = rawUrl.slice("webpack-internal:///".length).replace(/^\\.\\//, "");
-        return webpackPath ? { sourceFile: webpackPath, localServedOutput: false } : null;
-      }
-      try {
-        var baseUrl = typeof document !== "undefined" ? document.baseURI : void 0;
-        var url = baseUrl ? new URL(rawUrl, baseUrl) : new URL(rawUrl);
-        var path = decodeURIComponent(url.pathname);
-        var localServedOutput = path.indexOf("/@fs/") === 0;
-        if (path.indexOf("/@fs/") === 0) {
-          path = path.slice("/@fs".length);
-        } else if (url.protocol !== "file:") {
-          path = path.replace(/^\\/+/, "");
-        }
-        return path ? {
-          sourceFile: path,
-          servedUrl: url.href,
-          localServedOutput
-        } : null;
-      } catch (_error) {
-        return null;
-      }
-    }
-    var PROVENANCE_STACK_FRAME_RE = /^\\s*at\\s+(?:([^\\s(]+)\\s+\\()?([^()\\s][^()]*?):(\\d+):(\\d+)\\)?\\s*$/;
-    function parseProvenanceStackFrame(lineText) {
-      var match = PROVENANCE_STACK_FRAME_RE.exec(lineText);
-      if (!match) return null;
-      var resolved = resolveProvenanceFrameUrl(match[2]);
-      if (!resolved) return null;
-      if (isProvenanceNoisePath(resolved.sourceFile, resolved.localServedOutput)) {
-        return null;
-      }
-      var line = parseInt(match[3], 10);
-      var column = parseInt(match[4], 10);
-      if (!isFinite(line) || !isFinite(column)) return null;
-      return {
-        sourceFile: resolved.sourceFile,
-        line,
-        column,
-        functionName: match[1] || void 0,
-        servedUrl: resolved.servedUrl,
-        localServedOutput: resolved.localServedOutput
-      };
-    }
-    function fiberDebugLocation(fiber) {
-      var source = fiber._debugSource || fiber._debugInfo && fiber._debugInfo.source || fiber.stateNode && fiber.stateNode._debugSource || fiber.elementType && fiber.elementType._debugSource;
-      if (source && source.fileName) {
-        return {
-          sourceFile: source.fileName,
-          line: source.lineNumber,
-          column: source.columnNumber,
-          structured: true
-        };
-      }
-      var stack = fiber._debugStack && fiber._debugStack.stack || fiber._debugInfo && fiber._debugInfo.stack || fiber.stateNode && fiber.stateNode._debugStack && fiber.stateNode._debugStack.stack;
-      if (!stack) return null;
-      var lines = String(stack).split("\\n");
-      for (var index = 0; index < lines.length; index += 1) {
-        var parsed = parseProvenanceStackFrame(lines[index]);
-        if (parsed) {
-          return {
-            sourceFile: parsed.sourceFile,
-            line: parsed.line,
-            column: parsed.column,
-            functionName: parsed.functionName,
-            structured: false,
-            servedUrl: parsed.servedUrl
-          };
-        }
-      }
-      return null;
-    }
-    function parentElementOrShadowHost(node) {
-      if (!node) return null;
-      if (node.parentElement) return node.parentElement;
-      if (typeof node.getRootNode !== "function") return null;
-      var rootNode = node.getRootNode();
-      var isShadowRoot = rootNode && typeof rootNode.host !== "undefined" && typeof rootNode.mode === "string";
-      return isShadowRoot && rootNode.host ? rootNode.host : null;
-    }
-    var reactDebugProvenanceCache = typeof WeakMap !== "undefined" ? /* @__PURE__ */ new WeakMap() : null;
-    var REACT_FIBER_KEY_PREFIXES = [
-      "__reactFiber$",
-      "__reactInternalInstance$",
-      "__reactInternalFiberCurrent$",
-      "__reactInternalFiber$"
-    ];
-    function reactFiberOf(el) {
-      var keys = Object.getOwnPropertyNames(el);
-      var fallback = null;
-      for (var i = 0; i < keys.length; i += 1) {
-        for (var j = 0; j < REACT_FIBER_KEY_PREFIXES.length; j += 1) {
-          if (keys[i].indexOf(REACT_FIBER_KEY_PREFIXES[j]) === 0) {
-            var fiber = el[keys[i]];
-            if (!fallback) fallback = fiber;
-            if (fiber && fiber._debugSource) return fiber;
-          }
-        }
-      }
-      return fallback;
-    }
-    function reactDebugProvenance(el) {
-      var cached = reactDebugProvenanceCache?.get(el);
-      if (cached !== void 0 && (cached.method === "debug-source" || cached.method === "debug-stack-remapped")) {
-        return cached;
-      }
-      var leafFiber = reactFiberOf(el);
-      if (!leafFiber) return { unavailableReason: "not-framework" };
-      var elementLocation = fiberDebugLocation(leafFiber);
-      var componentFiber = null;
-      var fiber = leafFiber.return || leafFiber.parent || leafFiber._debugOwner;
-      for (var depth = 0; fiber && depth < 12; depth += 1) {
-        if (!componentFiber && typeof fiber.type === "function") {
-          componentFiber = fiber;
-        }
-        if (componentFiber) break;
-        fiber = fiber.return || fiber.parent || fiber._debugOwner;
-      }
-      if (!elementLocation) {
-        return { framework: "react", unavailableReason: "no-debug-info" };
-      }
-      var componentName = componentFiber && componentFiber.type && (componentFiber.type.displayName || componentFiber.type.name) || elementLocation.functionName || elementLocation.sourceFile.split("/").pop()?.split(".")[0] || void 0;
-      var provenance = {
-        framework: "react",
-        sourceFile: elementLocation.sourceFile,
-        line: elementLocation.line,
-        column: elementLocation.column,
-        component: componentName,
-        method: elementLocation.structured ? "debug-source" : "debug-stack"
-      };
-      if (componentFiber) {
-        var ownerLocation = fiberDebugLocation(componentFiber);
-        if (ownerLocation) {
-          provenance.ownerSourceFile = ownerLocation.sourceFile;
-          provenance.ownerLine = ownerLocation.line;
-          provenance.ownerColumn = ownerLocation.column;
-          provenance.ownerComponentName = componentName;
-          provenance.ownerMethod = ownerLocation.structured ? "debug-source" : "debug-stack";
-        }
-        if (typeof componentFiber.key === "string" && componentFiber.key) {
-          provenance.ownerKey = componentFiber.key;
-        }
-      }
-      reactDebugProvenanceCache?.set(el, provenance);
-      return provenance;
-    }
-    var sourceMapPromiseCache = typeof Map !== "undefined" ? /* @__PURE__ */ new Map() : null;
-    function unavailableProvenanceValue() {
-      return null;
-    }
-    function sourceMapRequestFailure(_error) {
-      return unavailableProvenanceValue();
-    }
-    function sourceMapUrlForFrame(servedUrl) {
-      if (!servedUrl) return null;
-      try {
-        var baseUrl = typeof document !== "undefined" ? document.baseURI : void 0;
-        var url = baseUrl ? new URL(servedUrl, baseUrl) : new URL(servedUrl);
-        if (url.protocol !== "http:" && url.protocol !== "https:") return null;
-        url.pathname = url.pathname + ".map";
-        return url.href;
-      } catch (_error) {
-        return unavailableProvenanceValue();
-      }
-    }
-    function loadProvenanceSourceMap(servedUrl) {
-      var mapUrl = sourceMapUrlForFrame(servedUrl);
-      if (!mapUrl) return Promise.resolve(null);
-      var cached = sourceMapPromiseCache?.get(mapUrl);
-      if (cached) return cached;
-      var request = fetch(mapUrl, { credentials: "same-origin" }).then(function(response) {
-        return response.ok ? response.json() : null;
-      }).catch(sourceMapRequestFailure);
-      sourceMapPromiseCache?.set(mapUrl, request);
-      return request;
-    }
-    function sourceFileFromSourceMap(source, mapUrl, sourceRoot) {
-      if (typeof source !== "string" || !source) return null;
-      try {
-        if (!(typeof sourceRoot === "string" && sourceRoot)) {
-          var mapPath = decodeURIComponent(new URL(mapUrl).pathname);
-          var servedModulePath = mapPath.endsWith(".map") ? mapPath.slice(0, -4).replace(/^\\/+/, "") : "";
-          var mappedSourcePath = decodeURIComponent(source).replace(/^\\/+/, "");
-          if (servedModulePath && mappedSourcePath === servedModulePath) {
-            return mappedSourcePath;
-          }
-        }
-        var base = typeof sourceRoot === "string" && sourceRoot ? new URL(sourceRoot, mapUrl) : new URL(".", mapUrl);
-        var sourceUrl = new URL(source, base);
-        return resolveProvenanceFrameUrl(sourceUrl.href)?.sourceFile || null;
-      } catch (_error) {
-        return unavailableProvenanceValue();
-      }
-    }
-    function traceMappedProvenanceLocation(location, map, mapUrl) {
-      if (!location || !map || typeof map !== "object") return null;
-      try {
-        var original = originalPositionFor(new TraceMap(map), {
-          line: location.line,
-          column: Math.max(0, Number(location.column || 1) - 1)
-        });
-        if (!original || typeof original.source !== "string" || !Number.isFinite(original.line) || !Number.isFinite(original.column)) {
-          return null;
-        }
-        var sourceFile = sourceFileFromSourceMap(
-          original.source,
-          mapUrl,
-          map.sourceRoot
-        );
-        if (!sourceFile) return null;
-        return {
-          sourceFile,
-          line: original.line,
-          column: original.column + 1,
-          functionName: original.name || location.functionName,
-          structured: false,
-          servedUrl: void 0
-        };
-      } catch (_error) {
-        return unavailableProvenanceValue();
-      }
-    }
-    function remapProvenanceLocation(location) {
-      if (!location || location.structured || !location.servedUrl) {
-        return Promise.resolve(null);
-      }
-      var mapUrl = sourceMapUrlForFrame(location.servedUrl);
-      if (!mapUrl) return Promise.resolve(null);
-      return loadProvenanceSourceMap(location.servedUrl).then(function(map) {
-        return traceMappedProvenanceLocation(location, map, mapUrl);
-      });
-    }
-    function remapReactElementProvenance(el, provenance) {
-      if (provenance.framework !== "react" || !provenance.sourceFile && !provenance.ownerSourceFile) {
-        return Promise.resolve(null);
-      }
-      var leafFiber = reactFiberOf(el);
-      if (!leafFiber) return Promise.resolve(null);
-      var leafLocation = fiberDebugLocation(leafFiber);
-      var componentFiber = null;
-      var fiber = leafFiber.return || leafFiber.parent || leafFiber._debugOwner;
-      for (var depth = 0; fiber && depth < 12; depth += 1) {
-        if (typeof fiber.type === "function") {
-          componentFiber = fiber;
-          break;
-        }
-        fiber = fiber.return || fiber.parent || fiber._debugOwner;
-      }
-      var ownerLocation = componentFiber ? fiberDebugLocation(componentFiber) : null;
-      return Promise.all([
-        provenance.method === "debug-stack" ? remapProvenanceLocation(leafLocation) : Promise.resolve(null),
-        provenance.ownerMethod === "debug-stack" ? remapProvenanceLocation(ownerLocation) : Promise.resolve(null)
-      ]).then(function([mappedLeaf, mappedOwner]) {
-        if (!mappedLeaf && !mappedOwner) return null;
-        var next = { ...provenance };
-        if (mappedLeaf) {
-          next.sourceFile = mappedLeaf.sourceFile;
-          next.line = mappedLeaf.line;
-          next.column = mappedLeaf.column;
-          next.method = "debug-stack-remapped";
-        }
-        if (mappedOwner) {
-          next.ownerSourceFile = mappedOwner.sourceFile;
-          next.ownerLine = mappedOwner.line;
-          next.ownerColumn = mappedOwner.column;
-          next.ownerMethod = "debug-stack-remapped";
-        }
-        reactDebugProvenanceCache?.set(el, next);
-        return next;
-      });
-    }
     function remapReactDocumentProvenance() {
       if (!runtimeLayerSnapshotEnabled || !document.body) return;
       var elements = Array.prototype.slice.call(
@@ -4508,162 +4858,20 @@ export const editorChromeBridgeScript: string = `"use strict";
       elements.forEach(function(element) {
         var provenance = frameworkDebugProvenance(element);
         if (provenance.framework === "react" && (provenance.method === "debug-stack" || provenance.ownerMethod === "debug-stack")) {
-          pending.push(remapReactElementProvenance(element, provenance));
+          pending.push(
+            remapReactElementProvenance(element, provenance).catch(
+              function(error) {
+                console.warn("[design:bridge] React source remap failed", error);
+                return null;
+              }
+            )
+          );
         }
       });
       if (pending.length === 0) return;
       void Promise.all(pending).then(function(results) {
         if (results.some(Boolean)) scheduleRuntimeLayerSnapshot();
       });
-    }
-    function parseFrameworkDataLoc(value) {
-      var lastColon = value.lastIndexOf(":");
-      if (lastColon < 0) return null;
-      var lastPart = value.slice(lastColon + 1);
-      if (!/^\\d+$/.test(lastPart)) return null;
-      var beforeLast = value.slice(0, lastColon);
-      var previousColon = beforeLast.lastIndexOf(":");
-      var previousPart = previousColon >= 0 ? beforeLast.slice(previousColon + 1) : "";
-      var hasColumn = /^\\d+$/.test(previousPart);
-      var sourceFile = (hasColumn ? beforeLast.slice(0, previousColon) : beforeLast).trim();
-      var line = parseInt(hasColumn ? previousPart : lastPart, 10);
-      var column = hasColumn ? parseInt(lastPart, 10) : void 0;
-      if (!sourceFile || !isFinite(line)) return null;
-      if (column !== void 0 && !isFinite(column)) return null;
-      return { sourceFile, line, column };
-    }
-    function vueDebugProvenance(el) {
-      var node = el;
-      var sawVue = false;
-      for (var depth = 0; node && depth < 8; depth += 1) {
-        var vnode = node.__vnode;
-        var component = node.__vueParentComponent;
-        if (vnode || component) sawVue = true;
-        var inspector = vnode && vnode.props && typeof vnode.props.__v_inspector === "string" ? vnode.props.__v_inspector : null;
-        if (inspector) {
-          var parsed = parseFrameworkDataLoc(inspector);
-          if (parsed) {
-            var componentType = component && component.type || vnode && vnode.type;
-            return {
-              framework: "vue",
-              sourceFile: parsed.sourceFile,
-              line: parsed.line,
-              column: parsed.column,
-              component: componentType && (componentType.name || componentType.__name || componentType.displayName),
-              method: "vue-inspector"
-            };
-          }
-        }
-        node = parentElementOrShadowHost(node);
-      }
-      return sawVue ? { framework: "vue", unavailableReason: "no-debug-info" } : null;
-    }
-    function svelteDebugProvenance(el) {
-      var node = el;
-      var sawSvelte = false;
-      for (var depth = 0; node && depth < 8; depth += 1) {
-        var meta = node.__svelte_meta;
-        if (meta) sawSvelte = true;
-        var loc = meta && meta.loc;
-        var sourceFile = loc && (loc.file || loc.filename);
-        var line = loc && Number(loc.line);
-        var column = loc && Number(loc.column);
-        if (sourceFile && isFinite(line)) {
-          return {
-            framework: "svelte",
-            sourceFile: String(sourceFile),
-            line,
-            column: isFinite(column) ? column : void 0,
-            component: typeof meta.component === "string" ? meta.component : typeof meta.name === "string" ? meta.name : void 0,
-            method: "svelte-meta"
-          };
-        }
-        node = parentElementOrShadowHost(node);
-      }
-      return sawSvelte ? { framework: "svelte", unavailableReason: "no-debug-info" } : null;
-    }
-    function knownUnlocatedFramework(el) {
-      var node = el;
-      for (var depth = 0; node && depth < 8; depth += 1) {
-        if (node.getAttribute && node.attributes) {
-          var tagName = typeof node.tagName === "string" ? node.tagName.toLowerCase() : "";
-          if (node.hasAttribute("ng-version") || Array.prototype.some.call(node.attributes, function(attribute) {
-            return /^_ng(?:content|host)-/i.test(attribute.name);
-          })) {
-            return { framework: "angular", unavailableReason: "no-debug-info" };
-          }
-          if (tagName.indexOf("lightning-") === 0 || Array.prototype.some.call(node.attributes, function(attribute) {
-            return /^lwc-[a-z0-9]+(?:-host)?$/i.test(attribute.name);
-          })) {
-            return { framework: "lwc", unavailableReason: "no-debug-info" };
-          }
-        }
-        node = parentElementOrShadowHost(node);
-      }
-      return null;
-    }
-    function frameworkDebugProvenance(el) {
-      var react = reactDebugProvenance(el);
-      if (react.sourceFile || react.unavailableReason === "no-debug-info") {
-        return react;
-      }
-      var vue = vueDebugProvenance(el);
-      if (vue) return vue;
-      var svelte = svelteDebugProvenance(el);
-      if (svelte) return svelte;
-      var knownUnlocated = knownUnlocatedFramework(el);
-      if (knownUnlocated) return knownUnlocated;
-      return { unavailableReason: "not-framework" };
-    }
-    function explicitDebugProvenance(el) {
-      var node = el;
-      var sourceNode = null;
-      for (var depth = 0; node && depth < 8; depth += 1) {
-        if (node.getAttribute && (node.getAttribute("data-source-file") || node.getAttribute("data-loc"))) {
-          sourceNode = node;
-          break;
-        }
-        node = parentElementOrShadowHost(node);
-      }
-      if (!sourceNode) return null;
-      var sourceFile = sourceNode.getAttribute("data-source-file");
-      var lineText = sourceNode.getAttribute("data-source-line");
-      var columnText = sourceNode.getAttribute("data-source-column");
-      var dataLoc = sourceNode.getAttribute("data-loc");
-      if (!sourceFile && dataLoc) {
-        var parsed = parseFrameworkDataLoc(dataLoc);
-        if (parsed) {
-          sourceFile = parsed.sourceFile;
-          lineText = String(parsed.line);
-          columnText = parsed.column !== void 0 ? String(parsed.column) : null;
-        }
-      }
-      if (!sourceFile) return null;
-      var line = lineText ? parseInt(lineText, 10) : void 0;
-      var column = columnText ? parseInt(columnText, 10) : void 0;
-      var declaredFramework = sourceNode.getAttribute("data-source-framework");
-      var declaredMethod = sourceNode.getAttribute("data-source-method");
-      return {
-        framework: declaredFramework === "react" || declaredFramework === "vue" || declaredFramework === "svelte" || declaredFramework === "angular" || declaredFramework === "lwc" || declaredFramework === "html" ? declaredFramework : "html",
-        sourceFile,
-        line: line !== void 0 && isFinite(line) ? line : void 0,
-        column: column !== void 0 && isFinite(column) ? column : void 0,
-        component: sourceNode.getAttribute("data-component-name") || void 0,
-        method: declaredMethod === "debug-source" || declaredMethod === "debug-stack" || declaredMethod === "debug-stack-remapped" || declaredMethod === "vue-inspector" || declaredMethod === "svelte-meta" ? declaredMethod : "data-attribute"
-      };
-    }
-    function elementDebugProvenance(el) {
-      var framework = frameworkDebugProvenance(el);
-      var explicit = explicitDebugProvenance(el);
-      if (!explicit) return framework;
-      explicit.framework = explicit.framework === "html" && framework.framework ? framework.framework : explicit.framework;
-      explicit.ownerSourceFile = framework.ownerSourceFile;
-      explicit.ownerLine = framework.ownerLine;
-      explicit.ownerColumn = framework.ownerColumn;
-      explicit.ownerComponentName = framework.ownerComponentName;
-      explicit.ownerMethod = framework.ownerMethod;
-      explicit.ownerKey = framework.ownerKey;
-      return explicit;
     }
     var runtimeLayerSnapshotTimer = null;
     var runtimeLayerSnapshotMaxTimer = null;
@@ -4732,7 +4940,8 @@ export const editorChromeBridgeScript: string = `"use strict";
       if (el instanceof HTMLIFrameElement && !isSourceOwned(el) && el.getAttribute("aria-hidden") === "true" && el.offsetWidth === 0 && el.offsetHeight === 0) {
         return false;
       }
-      return !(isOverlayElement(el) || el.closest("[data-agent-native-edit-overlay]"));
+      return !(isOverlayElement(el) || el.closest("[data-agent-native-edit-overlay]") || // Sonner's toast region is app chrome, not a screen layer.
+      el.matches('section[aria-label^="Notifications"][aria-live]'));
     }
     function serializeRuntimeLayerSnapshot2(excludedRoot, preparedImageSources, unavailableImageSources) {
       var snapshot = serializeRuntimeLayerSnapshot(
@@ -5396,7 +5605,7 @@ export const editorChromeBridgeScript: string = `"use strict";
       if (!designCanvasBoardSurface) return false;
       if (container.parentElement !== document.body) return false;
       var primitive = container.getAttribute("data-an-primitive");
-      return hasSelectableLayerChildren(container) && (primitive === "frame" || primitive === "section" || container.tagName.toLowerCase() === "section");
+      return (primitive === "frame" || primitive === "section" || container.tagName.toLowerCase() === "section") && hasSelectableLayerChildren(container);
     }
     function selectionOpenedContainers() {
       var opened = /* @__PURE__ */ new Set();
@@ -5417,13 +5626,6 @@ export const editorChromeBridgeScript: string = `"use strict";
       if (scope && document.documentElement.contains(scope) && canOpenSelectionContainer(scope)) {
         opened.add(scope);
       }
-      if (document.body) {
-        var topLevel = document.body.children;
-        for (var i = 0; i < topLevel.length; i += 1) {
-          var child = topLevel[i];
-          if (opensByItself(child)) opened.add(child);
-        }
-      }
       return opened;
     }
     function directChildOfOpenedContainer(target, openedContainers) {
@@ -5431,7 +5633,7 @@ export const editorChromeBridgeScript: string = `"use strict";
       while (node && !isDocumentRootElement(node)) {
         var parent = node.parentElement;
         if (!parent) return null;
-        if (openedContainers.has(parent)) return node;
+        if (openedContainers.has(parent) || opensByItself(parent)) return node;
         node = parent;
       }
       return null;
@@ -6210,6 +6412,7 @@ export const editorChromeBridgeScript: string = `"use strict";
       "outlineStyle",
       "outlineWidth",
       "overflow",
+      "overflowWrap",
       "overflowX",
       "overflowY",
       "padding",
@@ -6228,6 +6431,7 @@ export const editorChromeBridgeScript: string = `"use strict";
       "textDecorationStyle",
       "textShadow",
       "textTransform",
+      "textWrap",
       "transform",
       "transformOrigin",
       "verticalAlign",
@@ -6857,8 +7061,10 @@ export const editorChromeBridgeScript: string = `"use strict";
       textDecorationStyle: true,
       textShadow: true,
       textTransform: true,
+      textWrap: true,
       whiteSpace: true,
-      wordBreak: true
+      wordBreak: true,
+      overflowWrap: true
     };
     function portableBorderSidePaints(cs, side) {
       var style = cs.getPropertyValue("border-" + side + "-style");
@@ -7201,6 +7407,8 @@ export const editorChromeBridgeScript: string = `"use strict";
       "lineHeight",
       "letterSpacing",
       "fontSize",
+      "fontFamily",
+      "fontWeight",
       "opacity",
       "gridTemplateColumns",
       "gridTemplateRows",
@@ -7233,6 +7441,7 @@ export const editorChromeBridgeScript: string = `"use strict";
       "--an-vector-stroke-gradient",
       "--an-css-border-gradient",
       "--an-css-border-solid-color",
+      "--an-layout-guides",
       "border",
       "borderWidth",
       "borderStyle",
@@ -7468,6 +7677,9 @@ export const editorChromeBridgeScript: string = `"use strict";
         textAlign: cs.textAlign,
         textTransform: cs.textTransform,
         textDecorationLine: cs.textDecorationLine,
+        textWrap: cs.getPropertyValue("text-wrap"),
+        wordBreak: cs.wordBreak,
+        overflowWrap: cs.overflowWrap,
         display: cs.display,
         overflow: cs.overflow,
         flexDirection: cs.flexDirection,
@@ -7899,6 +8111,7 @@ export const editorChromeBridgeScript: string = `"use strict";
         runtimeSourceId: runtimeSourceId || void 0,
         repeat: repeatInstanceInfo(el) || void 0,
         hasOwnText: hasOwnTextContent(el),
+        textFromData: el.getAttribute(TEXT_FROM_DATA_ATTRIBUTE) || void 0,
         wholeTextStyleRoot: isWholeTextStyleRoot(el),
         pendingNodeId: pendingNodeId || void 0,
         selector: getSelector(el),
@@ -8083,7 +8296,10 @@ export const editorChromeBridgeScript: string = `"use strict";
       window.parent.postMessage(message, "*");
       var framework = frameworkDebugProvenance(el);
       if (framework.framework === "react" && (framework.method === "debug-stack" || framework.ownerMethod === "debug-stack")) {
-        void remapReactElementProvenance(el, framework).then(function(mapped) {
+        void remapReactElementProvenance(el, framework).catch(function(error) {
+          console.warn("[design:bridge] React source remap failed", error);
+          return null;
+        }).then(function(mapped) {
           if (!mapped || el.isConnected === false || selectedEl !== el || selectionGeneration !== selectionGenerationAtPost) {
             return;
           }
@@ -8210,7 +8426,7 @@ export const editorChromeBridgeScript: string = `"use strict";
     appendEditorChromeNode(shieldOverlay);
     var highlightOverlay = document.createElement("div");
     highlightOverlay.setAttribute("data-agent-native-edit-overlay", "highlight");
-    highlightOverlay.style.cssText = "position:fixed;pointer-events:none;z-index:99997;border-width:1.5px;display:none;";
+    highlightOverlay.style.cssText = "position:fixed;pointer-events:none;z-index:99997;display:none;";
     highlightOverlay.className = "canvas-selection-outline";
     highlightOverlay.setAttribute("data-hovered", "");
     appendEditorChromeNode(highlightOverlay);
@@ -8219,7 +8435,7 @@ export const editorChromeBridgeScript: string = `"use strict";
       "data-agent-native-edit-overlay",
       "marquee-selection"
     );
-    marqueeSelectionOverlay.style.cssText = "position:fixed;pointer-events:none;z-index:99995;border:1px solid var(--canvas-accent);background:color-mix(in srgb,var(--canvas-accent) 14%,transparent);display:none;box-sizing:border-box;";
+    marqueeSelectionOverlay.style.cssText = "position:fixed;pointer-events:none;z-index:99995;box-shadow:inset 0 0 0 var(--_chrome-line,1px) var(--canvas-accent);background:color-mix(in srgb,var(--canvas-accent) 14%,transparent);display:none;box-sizing:border-box;";
     appendEditorChromeNode(marqueeSelectionOverlay);
     var parentAutoLayoutOverlay = document.createElement("div");
     parentAutoLayoutOverlay.setAttribute(
@@ -8270,11 +8486,8 @@ export const editorChromeBridgeScript: string = `"use strict";
       handle.setAttribute("data-agent-native-edit-handle", pos);
       handle.style.cssText = "position:absolute;z-index:4;pointer-events:auto;";
       handle.style.cursor = pos === "nw" || pos === "se" ? "nwse-resize" : "nesw-resize";
-      var mark = document.createElement("span");
-      mark.className = "canvas-selection-handle";
-      mark.style.cssText = "position:absolute;pointer-events:none;";
-      handle.appendChild(mark);
       selectionOverlay.appendChild(handle);
+      appendCornerMark(selectionOverlay, pos);
     });
     (function() {
       var baseAngles = { nw: 270, ne: 0, se: 90, sw: 180 };
@@ -8310,8 +8523,64 @@ export const editorChromeBridgeScript: string = `"use strict";
     ["start", "end"].forEach(function(end) {
       var handle = document.createElement("span");
       handle.setAttribute("data-agent-native-line-endpoint-handle", end);
-      handle.style.cssText = "position:absolute;z-index:4;width:7px;height:7px;border:1px solid var(--canvas-accent);background:var(--canvas-accent-contrast);box-sizing:border-box;border-radius:2px;box-shadow:0 1px 2px color-mix(in srgb,var(--canvas-accent) 25%,transparent);pointer-events:auto;cursor:crosshair;";
+      handle.style.cssText = "position:absolute;z-index:4;width:8px;height:8px;pointer-events:auto;cursor:crosshair;";
       selectionOverlay.appendChild(handle);
+    });
+    var knobLayer = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    knobLayer.setAttribute("data-agent-native-knob-layer", "");
+    knobLayer.setAttribute("aria-hidden", "true");
+    knobLayer.style.cssText = "position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible;pointer-events:none;z-index:5;";
+    selectionOverlay.appendChild(knobLayer);
+    function paintKnobs() {
+      var line = chromeLineScale();
+      var knobs = selectionOverlay.querySelectorAll(
+        "[data-agent-native-radius-handle],[data-agent-native-line-endpoint-handle]"
+      );
+      while (knobLayer.children.length > knobs.length) {
+        knobLayer.lastElementChild?.remove();
+      }
+      knobs.forEach(function(knob, index) {
+        var shape = knobLayer.children[index];
+        if (!shape) {
+          shape = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+          shape.style.fill = "var(--_selection-on-ink)";
+          shape.style.stroke = "var(--_selection-ink)";
+          knobLayer.appendChild(shape);
+        }
+        var style = window.getComputedStyle(knob);
+        if (style.display === "none" || style.visibility === "hidden") {
+          shape.setAttribute("display", "none");
+          return;
+        }
+        var round = knob.hasAttribute("data-agent-native-radius-handle");
+        var ring = (round ? 1.5 : 1) * line;
+        var size = parseFloat(knob.style.width) || 0;
+        shape.removeAttribute("display");
+        shape.setAttribute(
+          "x",
+          String((parseFloat(knob.style.left) || 0) + ring / 2)
+        );
+        shape.setAttribute(
+          "y",
+          String((parseFloat(knob.style.top) || 0) + ring / 2)
+        );
+        shape.setAttribute("width", String(Math.max(0, size - ring)));
+        shape.setAttribute("height", String(Math.max(0, size - ring)));
+        shape.setAttribute("rx", String(round ? size / 2 : 0));
+        shape.style.strokeWidth = ring + "px";
+      });
+    }
+    new MutationObserver(function(records) {
+      if (records.some(function(record) {
+        return record.target !== selectionOverlay || record.attributeName === "data-agent-native-line-endpoints";
+      })) {
+        paintKnobs();
+      }
+    }).observe(selectionOverlay, {
+      attributes: true,
+      subtree: true,
+      childList: true,
+      attributeFilter: ["style", "data-agent-native-line-endpoints"]
     });
     var spacingOverlay = document.createElement("div");
     spacingOverlay.setAttribute("data-agent-native-spacing-overlay", "");
@@ -8345,12 +8614,11 @@ export const editorChromeBridgeScript: string = `"use strict";
             return false;
         }
         return !!(hit && !Array.from(
-          selectionOverlay.querySelectorAll(
-            "[data-agent-native-edit-handle] > span"
-          )
+          selectionOverlay.querySelectorAll("[data-agent-native-corner-mark]")
         ).some(function(mark) {
           var rect = mark.getBoundingClientRect();
-          return point.x >= rect.left && point.x < rect.right && point.y >= rect.top && point.y < rect.bottom;
+          var reach = 4 * chromeLineScale();
+          return Math.abs(point.x - rect.left) < reach && Math.abs(point.y - rect.top) < reach;
         }) && !isDocumentRootElement(hit) && !isLayerInteractionBlocked(hit));
       }
     );
@@ -8425,11 +8693,33 @@ export const editorChromeBridgeScript: string = `"use strict";
     );
     constraintGuideLayer.style.cssText = "position:fixed;inset:0;z-index:99999;display:none;pointer-events:none;";
     appendEditorChromeNode(constraintGuideLayer);
-    var sizeBadge = document.createElement("div");
+    var sizeBadgeLayer = document.createElementNS(
+      "http://www.w3.org/2000/svg",
+      "svg"
+    );
+    sizeBadgeLayer.setAttribute("aria-hidden", "true");
+    sizeBadgeLayer.style.cssText = "position:fixed;left:0;top:0;width:100%;height:100%;overflow:visible;z-index:100000;pointer-events:none;";
+    var sizeBadge = document.createElementNS(
+      "http://www.w3.org/2000/svg",
+      "g"
+    );
     sizeBadge.setAttribute("data-agent-native-edit-overlay", "size-badge");
-    sizeBadge.style.cssText = "position:fixed;z-index:100000;display:none;pointer-events:none;";
-    sizeBadge.className = "canvas-selection-label";
-    appendEditorChromeNode(sizeBadge);
+    sizeBadge.setAttribute("class", "canvas-selection-label");
+    sizeBadge.style.display = "none";
+    var sizeBadgeBox = document.createElementNS(
+      "http://www.w3.org/2000/svg",
+      "rect"
+    );
+    sizeBadgeBox.style.fill = "var(--_selection-fill)";
+    var sizeBadgeText = document.createElementNS(
+      "http://www.w3.org/2000/svg",
+      "text"
+    );
+    sizeBadgeText.setAttribute("text-anchor", "middle");
+    sizeBadgeText.style.fill = "var(--_selection-on-ink)";
+    sizeBadge.append(sizeBadgeBox, sizeBadgeText);
+    sizeBadgeLayer.appendChild(sizeBadge);
+    appendEditorChromeNode(sizeBadgeLayer);
     var textBaselineLayer = document.createElement("div");
     textBaselineLayer.setAttribute(
       "data-agent-native-edit-overlay",
@@ -8529,10 +8819,12 @@ export const editorChromeBridgeScript: string = `"use strict";
       var tagTop = rect.top - tagHeight - 6 * line;
       if (tagTop < 4 * line) tagTop = rect.bottom + 40 * line;
       componentTagOverlay.style.display = "block";
-      componentTagOverlay.style.fontSize = 11 * line + "px";
-      componentTagOverlay.style.padding = 2 * line + "px " + 6 * line + "px";
-      componentTagOverlay.style.borderRadius = 4 * line + "px";
-      componentTagOverlay.style.borderWidth = 1 * line + "px";
+      componentTagOverlay.style.fontSize = "11px";
+      componentTagOverlay.style.lineHeight = "16px";
+      componentTagOverlay.style.padding = "2px 6px";
+      componentTagOverlay.style.borderRadius = "4px";
+      componentTagOverlay.style.transformOrigin = "0 0";
+      componentTagOverlay.style.transform = "scale(" + line + ")";
       componentTagOverlay.style.left = rect.left + "px";
       componentTagOverlay.style.top = tagTop + "px";
     }
@@ -8540,7 +8832,88 @@ export const editorChromeBridgeScript: string = `"use strict";
       componentTagOverlay.style.display = "none";
       componentTagOverlay.removeAttribute("data-component-node-id");
       componentTagOverlay.removeAttribute("data-component-name");
+      sourceChipOverlay.style.display = "none";
     }
+    var sourceChipText = null;
+    var sourceChipAltHeld = false;
+    var sourceChipOverlay = document.createElement("div");
+    sourceChipOverlay.setAttribute("role", "button");
+    sourceChipOverlay.setAttribute(
+      "data-agent-native-edit-overlay",
+      "source-chip"
+    );
+    sourceChipOverlay.className = "canvas-selection-label";
+    sourceChipOverlay.style.cssText = "position:fixed;z-index:100002;display:none;pointer-events:auto;cursor:pointer;margin:0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;white-space:nowrap;";
+    appendEditorChromeNode(sourceChipOverlay);
+    sourceChipOverlay.addEventListener("mousedown", function(e) {
+      e.stopPropagation();
+      e.preventDefault();
+    });
+    sourceChipOverlay.addEventListener("click", function(e) {
+      e.stopPropagation();
+      e.preventDefault();
+      window.parent.postMessage(
+        { type: "agent-native:selection-source-chip-click" },
+        "*"
+      );
+    });
+    function updateSourceChip(el, knownRect) {
+      if (!el || !sourceChipText || !sourceChipAltHeld) {
+        sourceChipOverlay.style.display = "none";
+        return;
+      }
+      var rect = knownRect || el.getBoundingClientRect();
+      var line = chromeLineScale();
+      var chipHeight = 20 * line;
+      var top = rect.top - chipHeight - 6 * line;
+      if (top < 4 * line) top = rect.bottom + 6 * line;
+      var left = rect.left;
+      if (componentTagOverlay.style.display !== "none") {
+        left = componentTagOverlay.getBoundingClientRect().right + 4 * line;
+      }
+      sourceChipOverlay.textContent = sourceChipText;
+      applySelectionTone(sourceChipOverlay, el);
+      sourceChipOverlay.style.display = "block";
+      sourceChipOverlay.style.fontSize = 11 * line + "px";
+      sourceChipOverlay.style.lineHeight = chipHeight + "px";
+      sourceChipOverlay.style.height = chipHeight + "px";
+      sourceChipOverlay.style.padding = "0 " + 6 * line + "px";
+      sourceChipOverlay.style.borderRadius = 4 * line + "px";
+      sourceChipOverlay.style.left = left + "px";
+      sourceChipOverlay.style.top = top + "px";
+    }
+    function setSourceChipAlt(held) {
+      if (held === sourceChipAltHeld) return;
+      sourceChipAltHeld = held;
+      updateSourceChip(selectedEl);
+    }
+    window.addEventListener(
+      "keydown",
+      function(e) {
+        if (e.key === "Alt") setSourceChipAlt(true);
+      },
+      true
+    );
+    window.addEventListener(
+      "keyup",
+      function(e) {
+        if (e.key === "Alt") setSourceChipAlt(false);
+      },
+      true
+    );
+    window.addEventListener("blur", function() {
+      setSourceChipAlt(false);
+    });
+    window.addEventListener("message", function(e) {
+      if (e.source !== window.parent) return;
+      var data = e.data ?? {};
+      if (data.type === "agent-native:selection-source-chip") {
+        sourceChipText = typeof data.text === "string" && data.text ? data.text : null;
+        updateSourceChip(selectedEl);
+      } else if (data.type === "agent-native:selection-source-alt") {
+        setSourceChipAlt(data.held === true);
+      }
+    });
     function applyElementOverlayChrome(overlay, el) {
       applySelectionTone(overlay, el);
       overlay.toggleAttribute(
@@ -8913,10 +9286,7 @@ export const editorChromeBridgeScript: string = `"use strict";
     function cancelActiveBridgeDrag() {
       var cancel = activeDragCancel;
       if (!cancel) return false;
-      activeDragCancel = null;
-      detachDragInterruptionListeners();
-      postEditorDragState(false);
-      activeEditorDragId = "";
+      clearActiveDragCancel(cancel);
       return cancel();
     }
     var MOVE_CANCEL_RACE_GRACE_MS = 200;
@@ -8986,13 +9356,13 @@ export const editorChromeBridgeScript: string = `"use strict";
           "multi-selection-handle"
         );
         handle.setAttribute("data-corner", pos);
-        handle.className = "canvas-selection-handle";
         handle.style.cssText = "position:absolute;z-index:1;width:7px;height:7px;pointer-events:auto;cursor:" + (pos === "nw" || pos === "se" ? "nwse-resize" : "nesw-resize") + ";";
         if (pos.indexOf("n") !== -1) handle.style.top = "-4px";
         if (pos.indexOf("s") !== -1) handle.style.bottom = "-4px";
         if (pos.indexOf("w") !== -1) handle.style.left = "-4px";
         if (pos.indexOf("e") !== -1) handle.style.right = "-4px";
         overlay.appendChild(handle);
+        appendCornerMark(overlay, pos);
       });
       scalePassiveSelectionOverlay(overlay);
     }
@@ -9029,7 +9399,7 @@ export const editorChromeBridgeScript: string = `"use strict";
       var line = chromeLineScale();
       siblings.forEach(function(instance, index) {
         var overlay = repeatInstanceOverlays[index];
-        overlay.style.borderWidth = line + "px";
+        overlay.style.setProperty("--_chrome-line", line + "px");
         positionOverlay(overlay, instance);
       });
     }
@@ -9050,20 +9420,21 @@ export const editorChromeBridgeScript: string = `"use strict";
       var sx = chromeScaleX();
       var sy = chromeScaleY();
       var line = chromeLineScale();
-      var softChrome = overlay.getAttribute("data-agent-native-soft-chrome") === "true";
-      overlay.style.borderWidth = (softChrome ? 1 : 1.5) * line + "px";
+      overlay.style.setProperty("--_chrome-line", line + "px");
       overlay.querySelectorAll(
         "[data-agent-native-edit-overlay='multi-selection-handle']"
       ).forEach(function(handle) {
         var pos = handle.getAttribute("data-corner") || "";
         handle.style.pointerEvents = readOnly ? "none" : "auto";
-        handle.style.width = 7 * sx + "px";
-        handle.style.height = 7 * sy + "px";
-        handle.style.borderWidth = 1 * line + "px";
+        handle.style.width = 8 * sx + "px";
+        handle.style.height = 8 * sy + "px";
         if (pos.indexOf("n") !== -1) handle.style.top = -4 * sy + "px";
         if (pos.indexOf("s") !== -1) handle.style.bottom = -4 * sy + "px";
         if (pos.indexOf("w") !== -1) handle.style.left = -4 * sx + "px";
         if (pos.indexOf("e") !== -1) handle.style.right = -4 * sx + "px";
+      });
+      overlay.querySelectorAll("[data-agent-native-corner-mark]").forEach(function(mark) {
+        paintCornerMark(mark, line);
       });
     }
     var passiveSelectionOverlayPoolStyle = "default";
@@ -9210,9 +9581,9 @@ export const editorChromeBridgeScript: string = `"use strict";
         el.removeAttribute("data-agent-native-runtime-hidden");
         el.removeAttribute("data-agent-native-previous-display");
       });
-      hiddenSelectors.forEach(function(selector) {
+      hiddenSelectors.forEach(function(selector2) {
         try {
-          document.querySelectorAll(selector).forEach(function(el) {
+          document.querySelectorAll(selector2).forEach(function(el) {
             if (!el.hasAttribute("data-agent-native-runtime-hidden")) {
               el.setAttribute(
                 "data-agent-native-previous-display",
@@ -9228,9 +9599,9 @@ export const editorChromeBridgeScript: string = `"use strict";
       document.querySelectorAll("[data-agent-native-runtime-locked]").forEach(function(el) {
         el.removeAttribute("data-agent-native-runtime-locked");
       });
-      lockedSelectors.forEach(function(selector) {
+      lockedSelectors.forEach(function(selector2) {
         try {
-          document.querySelectorAll(selector).forEach(function(el) {
+          document.querySelectorAll(selector2).forEach(function(el) {
             el.setAttribute("data-agent-native-runtime-locked", "true");
           });
         } catch (_err) {
@@ -9323,14 +9694,14 @@ export const editorChromeBridgeScript: string = `"use strict";
       if (element.nodeName !== "TEMPLATE") return null;
       return element.content ?? null;
     }
-    function findSourceNodeForSelector(root, selector) {
-      var direct = root.querySelector(selector);
+    function findSourceNodeForSelector(root, selector2) {
+      var direct = root.querySelector(selector2);
       if (direct) return { node: direct, inTemplate: false };
       var templates = root.querySelectorAll("template");
       for (var i = 0; i < templates.length; i += 1) {
         var content = templateContentOf(templates[i]);
         if (!content) continue;
-        var nested = findSourceNodeForSelector(content, selector);
+        var nested = findSourceNodeForSelector(content, selector2);
         if (nested.node) return { node: nested.node, inTemplate: true };
       }
       return { node: null, inTemplate: false };
@@ -9909,9 +10280,9 @@ export const editorChromeBridgeScript: string = `"use strict";
       var activeSelector = preferredSelector || (selectedEl ? getSelector(selectedEl) : "");
       var activeCandidates = [];
       if (Array.isArray(selectorCandidates)) {
-        selectorCandidates.forEach(function(selector) {
-          if (typeof selector === "string" && selector && activeCandidates.indexOf(selector) === -1) {
-            activeCandidates.push(selector);
+        selectorCandidates.forEach(function(selector2) {
+          if (typeof selector2 === "string" && selector2 && activeCandidates.indexOf(selector2) === -1) {
+            activeCandidates.push(selector2);
           }
         });
       }
@@ -11358,7 +11729,7 @@ export const editorChromeBridgeScript: string = `"use strict";
       keys.forEach(function(key) {
         var handle = document.createElement("span");
         handle.setAttribute("data-agent-native-radius-handle", key);
-        handle.style.cssText = "position:absolute;z-index:2;width:9px;height:9px;border:1.5px solid var(--canvas-accent);background:var(--canvas-accent-contrast);box-sizing:border-box;border-radius:999px;box-shadow:0 1px 2px color-mix(in srgb,var(--canvas-accent) 25%,transparent);pointer-events:auto;cursor:pointer;display:none;";
+        handle.style.cssText = "position:absolute;z-index:2;width:9px;height:9px;pointer-events:auto;cursor:pointer;display:none;";
         selectionOverlay.appendChild(handle);
       });
     }
@@ -11564,11 +11935,9 @@ export const editorChromeBridgeScript: string = `"use strict";
         handle.style.height = hit.height + "px";
         handle.style[horizontal] = -hit.outwardX + "px";
         handle.style[vertical] = -hit.outwardY + "px";
-        var mark = handle.firstElementChild;
-        mark.style.width = mark.style.height = 7 * line + "px";
-        mark.style.borderWidth = line + "px";
-        mark.style[horizontal] = hit.outwardX - 4 * line + "px";
-        mark.style[vertical] = hit.outwardY - 4 * line + "px";
+      });
+      selectionOverlay.querySelectorAll("[data-agent-native-corner-mark]").forEach(function(mark) {
+        paintCornerMark(mark, line);
       });
       var radiusHandleKeys = cornerRadiusHandleKeys(el);
       ensureCornerRadiusHandles(radiusHandleKeys);
@@ -11592,7 +11961,6 @@ export const editorChromeBridgeScript: string = `"use strict";
         handle.style.zIndex = isRadiusHandleVisible ? "5" : "2";
         handle.style.width = size + "px";
         handle.style.height = size + "px";
-        handle.style.borderWidth = 1.5 * line + "px";
         handle.style.removeProperty("left");
         handle.style.removeProperty("right");
         handle.style.removeProperty("top");
@@ -11787,11 +12155,16 @@ export const editorChromeBridgeScript: string = `"use strict";
       var sx = chromeScaleX();
       var sy = chromeScaleY();
       var line = chromeLineScale();
-      highlightOverlay.style.borderWidth = (highlightOverlayStyle === "soft" ? 1 : 1.5) * line + "px";
+      highlightOverlay.style.setProperty(
+        "--_chrome-line",
+        (highlightOverlayStyle === "soft" ? 1 : 1.5) * line + "px"
+      );
       parentAutoLayoutOverlay.style.borderWidth = 1 * line + "px";
-      selectionOverlay.style.outlineWidth = 1.5 * line + "px";
-      selectionOverlay.style.outlineOffset = -1.5 * line + "px";
-      marqueeSelectionOverlay.style.borderWidth = 1 * line + "px";
+      selectionOverlay.style.setProperty("--_chrome-line", 1 * line + "px");
+      marqueeSelectionOverlay.style.setProperty(
+        "--_chrome-line",
+        1 * line + "px"
+      );
       passiveSelectionOverlays.forEach(scalePassiveSelectionOverlay);
       if (selectedEl) updateSpacingOverlay(selectedEl);
       applySelectionHandleHitGeometry(selectedEl);
@@ -11876,16 +12249,15 @@ export const editorChromeBridgeScript: string = `"use strict";
       overlay.setAttribute("data-selected", "");
       overlay.style.cssText = "position:fixed;pointer-events:none;z-index:99996;border-width:1.5px;display:none;";
       appendPassiveSelectionHandles(overlay);
-      overlay.addEventListener(
-        "mousedown",
-        function(e) {
-          if (readOnly) return;
-          var corner = e.target && e.target.getAttribute && e.target.getAttribute("data-corner");
-          if (!corner) return;
-          startGroupResize(corner, e);
-        },
-        true
-      );
+      function onHandleDown(e) {
+        if (readOnly || !isPrimaryDragPress(e) || !(e.target instanceof Element) || activeDragCancel) {
+          return;
+        }
+        var corner = e.target.getAttribute("data-corner");
+        if (corner) startGroupResize(corner, e);
+      }
+      overlay.addEventListener("pointerdown", onHandleDown, true);
+      overlay.addEventListener("mousedown", onHandleDown, true);
       appendEditorChromeNode(overlay);
       multiSelectionBoundsOverlay = overlay;
       return overlay;
@@ -12028,6 +12400,7 @@ export const editorChromeBridgeScript: string = `"use strict";
         }
         if (!moving) {
           updateComponentTag(el, rect);
+          updateSourceChip(el, rect);
           updateParentAutoLayoutOverlay(el);
           showSizeBadge(el);
           syncTextBaselines(el);
@@ -12601,6 +12974,7 @@ export const editorChromeBridgeScript: string = `"use strict";
     var FRAME_PRIMITIVE_SELECTOR = '[data-an-primitive="frame"]';
     var frameLabelRenderKey = "";
     var editingFrameLabel = false;
+    var finishFrameLabelEdit = null;
     var frameLabelButtons = /* @__PURE__ */ new Map();
     function frameLabelRectAbove(frame) {
       var label = frame ? frameLabelButtons.get(frame) : void 0;
@@ -12648,7 +13022,7 @@ export const editorChromeBridgeScript: string = `"use strict";
       if (editingFrameLabel) return;
       var frames = outermostFrameElements();
       var line = chromeLineScale();
-      var fontSize = 11 * line;
+      var fontSize = 13 * line;
       var labelHeight = 16 * line;
       var placements = [];
       frames.forEach(function(frame) {
@@ -12691,7 +13065,7 @@ export const editorChromeBridgeScript: string = `"use strict";
         label.toggleAttribute("data-selected", placement.selected);
         label.textContent = placement.text;
         label.title = placement.text;
-        label.style.cssText = "position:absolute;margin:0;max-width:" + placement.maxWidth + "px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;pointer-events:auto;cursor:default;text-align:left;font-size:" + fontSize + "px;line-height:" + labelHeight + "px;left:" + placement.left + "px;top:" + placement.top + "px;height:" + labelHeight + "px;";
+        label.style.cssText = "position:absolute;margin:0;max-width:" + placement.maxWidth + "px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;pointer-events:auto;cursor:default;text-align:left;font-weight:450;font-size:" + fontSize + "px;line-height:" + labelHeight + "px;left:" + placement.left + "px;top:" + placement.top + "px;height:" + labelHeight + "px;";
         label.addEventListener("mousedown", function(event) {
           event.stopPropagation();
           if (!interactionMode && !isLayerInteractionBlocked(placement.frame)) {
@@ -12713,11 +13087,20 @@ export const editorChromeBridgeScript: string = `"use strict";
           input.setAttribute("data-agent-native-frame-label-input", "");
           input.setAttribute("aria-label", placement.text);
           input.value = placement.text;
-          input.style.cssText = label.style.cssText + ";font-family:var(--font-family-sans);border:1px solid var(--canvas-accent);background:var(--canvas-field-background);color:var(--canvas-field-foreground);outline:none;";
+          var labelWidth = label.getBoundingClientRect().width;
+          var fieldInset = 6;
+          if (!document.querySelector("style[data-agent-native-frame-label-style]")) {
+            var labelStyle = document.createElement("style");
+            labelStyle.setAttribute("data-agent-native-frame-label-style", "");
+            labelStyle.textContent = "[data-agent-native-frame-label-input]::selection{background:color-mix(in srgb,var(--canvas-accent) 16%,transparent);color:inherit;}";
+            document.head.appendChild(labelStyle);
+          }
+          input.style.cssText = label.style.cssText + ";font-family:var(--font-family-sans);font-weight:450;box-sizing:border-box;left:" + (placement.left - fieldInset - 2) + "px;width:" + (labelWidth + fieldInset * 2 + 4) + "px;field-sizing:content;min-width:" + (labelWidth + fieldInset * 2 + 4) + "px;padding:0 " + fieldInset + "px;border-radius:6px;border:2px solid var(--canvas-field-border);background:var(--canvas-field-background);color:var(--canvas-field-foreground);outline:none;";
           var finished = false;
           function finish(commit) {
             if (finished) return;
             finished = true;
+            finishFrameLabelEdit = null;
             var name = input.value.trim();
             editingFrameLabel = false;
             frameLabelRenderKey = "";
@@ -12756,6 +13139,7 @@ export const editorChromeBridgeScript: string = `"use strict";
           input.addEventListener("blur", function() {
             finish(true);
           });
+          finishFrameLabelEdit = finish;
           label.replaceWith(input);
           input.focus();
           input.select();
@@ -13239,6 +13623,56 @@ export const editorChromeBridgeScript: string = `"use strict";
       var pointerGesture = e && e.type && e.type.indexOf("pointer") === 0;
       return pointerGesture ? { move: "pointermove", up: "pointerup" } : { move: "mousemove", up: "mouseup" };
     }
+    function isPrimaryDragPress(event) {
+      return event.button === 0 && (!(event instanceof PointerEvent) || !event.isTrusted || event.isPrimary);
+    }
+    function listenForTransformDrag(start, onMove, onUp, cancel) {
+      var events = dragEventNames(start);
+      var pointerId = start instanceof PointerEvent ? start.pointerId : null;
+      var captureTarget = start.currentTarget;
+      function ownsEvent(event) {
+        return pointerId === null || event.pointerId === pointerId;
+      }
+      function move(event) {
+        if (ownsEvent(event)) onMove(event);
+      }
+      function up(event) {
+        if (ownsEvent(event)) onUp(event);
+      }
+      function interrupt() {
+        resetBridgeDragModifierStateOnCancel();
+        cancel();
+      }
+      function onBlur() {
+        if (editorWindowLostFocus()) interrupt();
+      }
+      function onVisibilityChange() {
+        if (document.visibilityState === "hidden") interrupt();
+      }
+      var stopPointerCancellation = listenForPointerDragCancellation(
+        pointerId,
+        interrupt
+      );
+      document.addEventListener(events.move, move, true);
+      document.addEventListener(events.up, up, true);
+      window.addEventListener("blur", onBlur);
+      document.addEventListener("visibilitychange", onVisibilityChange);
+      if (pointerId !== null && start.isTrusted) {
+        captureTarget?.setPointerCapture(pointerId);
+      }
+      setActiveDragCancel(cancel, eventEpochMilliseconds(start));
+      return function cleanup() {
+        stopPointerCancellation();
+        document.removeEventListener(events.move, move, true);
+        document.removeEventListener(events.up, up, true);
+        window.removeEventListener("blur", onBlur);
+        document.removeEventListener("visibilitychange", onVisibilityChange);
+        if (pointerId !== null && captureTarget?.hasPointerCapture(pointerId)) {
+          captureTarget.releasePointerCapture(pointerId);
+        }
+        clearActiveDragCancel(cancel);
+      };
+    }
     function bridgeGestureViewport() {
       var width = Math.max(
         1,
@@ -13553,7 +13987,7 @@ export const editorChromeBridgeScript: string = `"use strict";
     }
     function setSelectionOverlayResizeChromeVisible(visible) {
       selectionOverlay.querySelectorAll(
-        "[data-agent-native-edge-handle],[data-agent-native-edit-handle],[data-agent-native-rotate-handle],[data-agent-native-radius-handle]"
+        "[data-agent-native-edge-handle],[data-agent-native-edit-handle],[data-agent-native-corner-mark],[data-agent-native-rotate-handle],[data-agent-native-radius-handle]"
       ).forEach(function(node) {
         if (!(node instanceof HTMLElement)) return;
         node.style.display = visible ? "" : "none";
@@ -14271,7 +14705,7 @@ export const editorChromeBridgeScript: string = `"use strict";
         "*"
       );
     }
-    function findRuntimeTarget(selector, selectorCandidates) {
+    function findRuntimeTarget(selector2, selectorCandidates) {
       var candidates = [];
       if (Array.isArray(selectorCandidates)) {
         selectorCandidates.forEach(function(candidate) {
@@ -14280,8 +14714,8 @@ export const editorChromeBridgeScript: string = `"use strict";
           }
         });
       }
-      if (selector && candidates.indexOf(selector) === -1)
-        candidates.push(selector);
+      if (selector2 && candidates.indexOf(selector2) === -1)
+        candidates.push(selector2);
       if (selectedEl && document.documentElement.contains(selectedEl) && (candidates.length === 0 || matchesExactSelectorList(selectedEl, candidates))) {
         return selectedEl;
       }
@@ -14325,13 +14759,13 @@ export const editorChromeBridgeScript: string = `"use strict";
     }
     function resolveNodeHtmlPreviewTarget(target) {
       if (!target || typeof target !== "object") return null;
-      var selector = target.selector;
-      var isSourceEquivalentSelector = typeof selector === "string" && selector.indexOf(SOURCE_EQUIVALENT_SELECTOR_PREFIX) === 0;
+      var selector2 = target.selector;
+      var isSourceEquivalentSelector = typeof selector2 === "string" && selector2.indexOf(SOURCE_EQUIVALENT_SELECTOR_PREFIX) === 0;
       var selectorMatch = null;
       if (isSourceEquivalentSelector) {
         selectorMatch = resolveSourceEquivalentSelector(
           document,
-          selector
+          selector2
         );
       }
       var nodeId = target.nodeId;
@@ -14351,9 +14785,9 @@ export const editorChromeBridgeScript: string = `"use strict";
           return uniqueNodeMatch && !isLayerInteractionBlocked(uniqueNodeMatch) ? uniqueNodeMatch : null;
         }
         if (nodeMatches.length > 1) {
-          if (!selectorMatch && typeof selector === "string" && selector && !isSourceEquivalentSelector) {
+          if (!selectorMatch && typeof selector2 === "string" && selector2 && !isSourceEquivalentSelector) {
             try {
-              selectorMatch = document.querySelector(selector);
+              selectorMatch = document.querySelector(selector2);
             } catch (error) {
               if (typeof error === "object" && error !== null && "name" in error && error.name !== "SyntaxError") {
                 throw error;
@@ -14366,9 +14800,9 @@ export const editorChromeBridgeScript: string = `"use strict";
           return null;
         }
       }
-      if (!selectorMatch && typeof selector === "string" && selector && !isSourceEquivalentSelector) {
+      if (!selectorMatch && typeof selector2 === "string" && selector2 && !isSourceEquivalentSelector) {
         try {
-          selectorMatch = document.querySelector(selector);
+          selectorMatch = document.querySelector(selector2);
         } catch (error) {
           if (typeof error === "object" && error !== null && "name" in error && error.name !== "SyntaxError") {
             throw error;
@@ -14498,7 +14932,7 @@ export const editorChromeBridgeScript: string = `"use strict";
       refreshOverlays();
       postNodeHtmlPreviewApplied(proposalId);
     }
-    function findUniqueRuntimeStructureTarget(selector, sourceId, pendingId, allowDocumentBody = false) {
+    function findUniqueRuntimeStructureTarget(selector2, sourceId, pendingId, allowDocumentBody = false) {
       var matches = /* @__PURE__ */ new Set();
       if (typeof pendingId === "string" && pendingId) {
         try {
@@ -14534,22 +14968,22 @@ export const editorChromeBridgeScript: string = `"use strict";
           } catch (_err) {
           }
         }
-        var hasSourceEquivalentSelector = typeof selector === "string" && selector.startsWith(SOURCE_EQUIVALENT_SELECTOR_PREFIX);
+        var hasSourceEquivalentSelector = typeof selector2 === "string" && selector2.startsWith(SOURCE_EQUIVALENT_SELECTOR_PREFIX);
         if (matches.size > 1 && !hasSourceEquivalentSelector) return null;
         if (matches.size === 1) {
           var sourceMatch = Array.from(matches)[0];
           return sourceMatch && sourceMatch !== document.documentElement && (allowDocumentBody || sourceMatch !== document.body) && !isOverlayElement(sourceMatch) && !isLayerInteractionBlocked(sourceMatch) ? sourceMatch : null;
         }
       }
-      if (typeof selector !== "string" || !selector) {
+      if (typeof selector2 !== "string" || !selector2) {
         return allowDocumentBody && !(typeof sourceId === "string" && sourceId) && !(typeof pendingId === "string" && pendingId) ? document.body : null;
       }
-      if (selector.startsWith(SOURCE_EQUIVALENT_SELECTOR_PREFIX)) {
-        var sourceMatch = resolveSourceEquivalentSelector(document, selector);
+      if (selector2.startsWith(SOURCE_EQUIVALENT_SELECTOR_PREFIX)) {
+        var sourceMatch = resolveSourceEquivalentSelector(document, selector2);
         return sourceMatch && (matches.size === 0 || matches.has(sourceMatch)) && sourceMatch !== document.documentElement && (allowDocumentBody || sourceMatch !== document.body) && !isOverlayElement(sourceMatch) && !isLayerInteractionBlocked(sourceMatch) ? sourceMatch : null;
       }
       try {
-        var selectorMatches = document.querySelectorAll(selector);
+        var selectorMatches = document.querySelectorAll(selector2);
         if (selectorMatches.length !== 1) return null;
         var selectorMatch = selectorMatches[0];
         return selectorMatch !== document.documentElement && (allowDocumentBody || selectorMatch !== document.body) && !isOverlayElement(selectorMatch) && !isLayerInteractionBlocked(selectorMatch) ? selectorMatch : null;
@@ -14557,8 +14991,8 @@ export const editorChromeBridgeScript: string = `"use strict";
         return null;
       }
     }
-    function removeRuntimeTarget(selector, selectorCandidates, requestId, transactionId) {
-      var target = findRuntimeTarget(selector, selectorCandidates);
+    function removeRuntimeTarget(selector2, selectorCandidates, requestId, transactionId) {
+      var target = findRuntimeTarget(selector2, selectorCandidates);
       if (!target || target === document.body || target === document.documentElement) {
         if (typeof requestId === "string" && requestId) {
           window.parent.postMessage(
@@ -14659,9 +15093,9 @@ export const editorChromeBridgeScript: string = `"use strict";
         }
       });
     }
-    function concealPendingRuntimeDelete(selector, selectorCandidates, requestId) {
+    function concealPendingRuntimeDelete(selector2, selectorCandidates, requestId) {
       if (typeof requestId !== "string" || !requestId) return;
-      var target = findRuntimeTarget(selector, selectorCandidates);
+      var target = findRuntimeTarget(selector2, selectorCandidates);
       if (!(target instanceof HTMLElement || target instanceof SVGElement))
         return;
       var attribute = "data-agent-native-pending-delete-style";
@@ -15226,14 +15660,13 @@ export const editorChromeBridgeScript: string = `"use strict";
       var insetX = readPx(overlayStyle.borderLeftWidth);
       var insetY = readPx(overlayStyle.borderTopWidth);
       var line = chromeLineScale();
-      var size = 7 * line;
+      var size = 8 * line;
       var ends = { start, end };
       selectionOverlay.querySelectorAll("[data-agent-native-line-endpoint-handle]").forEach(function(handle) {
         var point = ends[handle.getAttribute("data-agent-native-line-endpoint-handle")];
         if (!point || !(handle instanceof HTMLElement)) return;
         handle.style.width = size + "px";
         handle.style.height = size + "px";
-        handle.style.borderWidth = 1 * line + "px";
         handle.style.left = point.x - insetX - size / 2 + "px";
         handle.style.top = point.y - insetY - size / 2 + "px";
       });
@@ -15262,7 +15695,6 @@ export const editorChromeBridgeScript: string = `"use strict";
       if (!radiusTransformInverse(boxToScreen)) return;
       e.preventDefault();
       e.stopPropagation();
-      var events = dragEventNames(e);
       var movesStart = end === "start";
       var original = {
         position: lineEl.style.position,
@@ -15375,10 +15807,8 @@ export const editorChromeBridgeScript: string = `"use strict";
         refreshOverlays();
       }
       function cleanupLineEndpointDrag() {
-        document.removeEventListener(events.move, onMove, true);
-        document.removeEventListener(events.up, onUp, true);
+        stopListening();
         document.removeEventListener("keydown", onLineEndpointKeyDown, true);
-        clearActiveDragCancel(cancelLineEndpointDrag);
       }
       function cancelLineEndpointDrag() {
         cleanupLineEndpointDrag();
@@ -15434,10 +15864,13 @@ export const editorChromeBridgeScript: string = `"use strict";
         recordSourceOwnership(lineEl);
         releaseLiveVisualEditOriginalStyles(lineEl);
       }
-      document.addEventListener(events.move, onMove, true);
-      document.addEventListener(events.up, onUp, true);
       document.addEventListener("keydown", onLineEndpointKeyDown, true);
-      setActiveDragCancel(cancelLineEndpointDrag);
+      var stopListening = listenForTransformDrag(
+        e,
+        onMove,
+        onUp,
+        cancelLineEndpointDrag
+      );
     }
     function cornerRadiusMap(cs, width, height) {
       return {
@@ -15999,7 +16432,6 @@ export const editorChromeBridgeScript: string = `"use strict";
       e.preventDefault();
       e.stopPropagation();
       if (e.stopImmediatePropagation) e.stopImmediatePropagation();
-      var events = dragEventNames(e);
       var dragEl = selectedEl;
       var originValue = handle.value;
       var spacingProperties = propertiesForSpacingHandle(handle);
@@ -16050,11 +16482,9 @@ export const editorChromeBridgeScript: string = `"use strict";
         showSpacingBadgeForHandle(handle, spacingDrag.currentValue);
       }
       function cleanupSpacingDrag() {
-        document.removeEventListener(events.move, onMove, true);
-        document.removeEventListener(events.up, onUp, true);
+        stopListening();
         document.removeEventListener("keydown", onKey, true);
         document.removeEventListener("keyup", onKey, true);
-        clearActiveDragCancel(cancelSpacingDrag);
       }
       function restoreSpacingDragValue() {
         if (dragEl && document.documentElement.contains(dragEl)) {
@@ -16148,11 +16578,14 @@ export const editorChromeBridgeScript: string = `"use strict";
         postVisualStyleChange(styles);
         positionOverlay(selectionOverlay, dragEl);
       }
-      document.addEventListener(events.move, onMove, true);
-      document.addEventListener(events.up, onUp, true);
       document.addEventListener("keydown", onKey, true);
       document.addEventListener("keyup", onKey, true);
-      setActiveDragCancel(cancelSpacingDrag);
+      var stopListening = listenForTransformDrag(
+        e,
+        onMove,
+        onUp,
+        cancelSpacingDrag
+      );
     }
     function postTextContentChange(el, value, html, originalValue, originalHtml, relativeOperations) {
       claimContentAsSource(el);
@@ -16174,7 +16607,7 @@ export const editorChromeBridgeScript: string = `"use strict";
     function postTextEditingState(el, active, selectorOverride, hasRangeOverride) {
       var range = active ? activeTextEditRange : suspendedTextEditRange?.target === el ? suspendedTextEditRange.range : null;
       var hasRange = hasRangeOverride ?? Boolean(range && !range.collapsed && rangeBelongsToElement(range, el));
-      var selector = selectorOverride || (active ? activeTextEditStyleSelector : suspendedTextEditRange?.target === el ? suspendedTextEditRange.selector : activeTextEditStyleSelector) || (el ? getSelector(el) : "");
+      var selector2 = selectorOverride || (active ? activeTextEditStyleSelector : suspendedTextEditRange?.target === el ? suspendedTextEditRange.selector : activeTextEditStyleSelector) || (el ? getSelector(el) : "");
       var computedStyles;
       var inlineStyles;
       if (el && range && hasRange && rangeBelongsToElement(range, el)) {
@@ -16197,7 +16630,7 @@ export const editorChromeBridgeScript: string = `"use strict";
           type: "text-editing-state",
           active: !!active,
           dirty: !!active && activeTextEditDirty,
-          selector,
+          selector: selector2,
           sourceId: el ? getSourceId(el) || void 0 : void 0,
           hasRange,
           computedStyles,
@@ -17451,10 +17884,12 @@ export const editorChromeBridgeScript: string = `"use strict";
       var line = chromeLineScale();
       transformBadge.textContent = text;
       transformBadge.style.display = "block";
-      transformBadge.style.fontSize = 11 * line + "px";
-      transformBadge.style.padding = 3 * line + "px " + 5 * line + "px";
-      transformBadge.style.borderRadius = 4 * line + "px";
-      transformBadge.style.borderWidth = 1 * line + "px";
+      transformBadge.style.fontSize = "11px";
+      transformBadge.style.padding = "3px 5px";
+      transformBadge.style.borderRadius = "4px";
+      transformBadge.style.borderWidth = "1px";
+      transformBadge.style.transformOrigin = "0 0";
+      transformBadge.style.transform = "scale(" + line + ")";
       transformBadge.style.left = clientX + 12 * line + "px";
       transformBadge.style.top = clientY + 12 * line + "px";
     }
@@ -20745,15 +21180,22 @@ export const editorChromeBridgeScript: string = `"use strict";
       var key = rect.left + "|" + rect.bottom + "|" + rect.width + "|" + rect.height + "|" + scale + "|" + text;
       if (key === sizeBadgeKey && sizeBadge.style.display === "block") return;
       sizeBadgeKey = key;
-      if (!sizeBadge.isConnected) appendEditorChromeNode(sizeBadge);
-      sizeBadge.textContent = text;
+      if (!sizeBadgeLayer.isConnected) appendEditorChromeNode(sizeBadgeLayer);
+      var dpr = window.devicePixelRatio || 1;
+      var centerX = (Math.round(rect.left * dpr) + Math.round(rect.right * dpr)) / dpr / 2;
+      var top = Math.round(rect.bottom * dpr) / dpr + 6 * scale;
+      var height = 16 * scale;
+      sizeBadgeText.textContent = text;
+      sizeBadgeText.style.fontSize = 10 * scale + "px";
       sizeBadge.style.display = "block";
-      sizeBadge.style.borderRadius = 3 * scale + "px";
-      sizeBadge.style.padding = 2 * scale + "px " + 4 * scale + "px";
-      sizeBadge.style.fontSize = 10 * scale + "px";
-      sizeBadge.style.left = rect.left + rect.width / 2 + "px";
-      sizeBadge.style.top = rect.bottom + 6 * scale + "px";
-      sizeBadge.style.transform = "translateX(-50%)";
+      var width = sizeBadgeText.getComputedTextLength() + 8 * scale;
+      sizeBadgeText.setAttribute("x", String(centerX));
+      sizeBadgeText.setAttribute("y", String(top + height / 2 + 3.64 * scale));
+      sizeBadgeBox.setAttribute("x", String(centerX - width / 2));
+      sizeBadgeBox.setAttribute("y", String(top));
+      sizeBadgeBox.setAttribute("width", String(width));
+      sizeBadgeBox.setAttribute("height", String(height));
+      sizeBadgeBox.setAttribute("rx", String(2 * scale));
     }
     var textBaselineCanvas = null;
     function hideTextBaselines() {
@@ -20797,8 +21239,9 @@ export const editorChromeBridgeScript: string = `"use strict";
         }
         node.style.left = lines[i].left + "px";
         node.style.width = Math.max(0, lines[i].right - lines[i].left) + "px";
-        node.style.top = lines[i].y - scale / 2 + "px";
-        node.style.height = scale + "px";
+        node.style.top = lines[i].y - 0.5 + "px";
+        node.style.height = "1px";
+        node.style.transform = "scaleY(" + scale + ")";
       }
     }
     function hideSizeBadge() {
@@ -23189,7 +23632,6 @@ export const editorChromeBridgeScript: string = `"use strict";
       if (isLayerInteractionBlocked(selectedEl)) return;
       e.preventDefault();
       e.stopPropagation();
-      var events = dragEventNames(e);
       var resizeEl = selectedEl;
       var originalInlinePosition = resizeEl.style.position;
       var originalInlineLeft = resizeEl.style.left;
@@ -23415,10 +23857,8 @@ export const editorChromeBridgeScript: string = `"use strict";
         refreshOverlays();
       }
       function cleanupResizeDrag() {
-        document.removeEventListener(events.move, onMove, true);
-        document.removeEventListener(events.up, onUp, true);
+        stopListening();
         document.removeEventListener("keydown", onResizeKeyDown, true);
-        clearActiveDragCancel(cancelResizeDrag);
       }
       function cancelResizeDrag() {
         bridgeResizeController.cancel();
@@ -23554,10 +23994,13 @@ export const editorChromeBridgeScript: string = `"use strict";
         }
         releaseLiveVisualEditOriginalStyles(resizeEl);
       }
-      document.addEventListener(events.move, onMove, true);
-      document.addEventListener(events.up, onUp, true);
       document.addEventListener("keydown", onResizeKeyDown, true);
-      setActiveDragCancel(cancelResizeDrag);
+      var stopListening = listenForTransformDrag(
+        e,
+        onMove,
+        onUp,
+        cancelResizeDrag
+      );
     }
     function startGroupResize(handle, e) {
       if (readOnly) return;
@@ -23565,7 +24008,6 @@ export const editorChromeBridgeScript: string = `"use strict";
       if (members.length < 2) return;
       e.preventDefault();
       e.stopPropagation();
-      var events = dragEventNames(e);
       var groupLeft = Infinity;
       var groupTop = Infinity;
       var groupRight = -Infinity;
@@ -23756,10 +24198,8 @@ export const editorChromeBridgeScript: string = `"use strict";
         bridgeGroupResizeController.pointerMove(bridgeGesturePointer(ev));
       }
       function cleanupGroupResizeDrag() {
-        document.removeEventListener(events.move, onMove, true);
-        document.removeEventListener(events.up, onUp, true);
+        stopListening();
         document.removeEventListener("keydown", onGroupResizeKeyDown, true);
-        clearActiveDragCancel(cancelGroupResizeDrag);
       }
       function cancelGroupResizeDrag() {
         bridgeGroupResizeController.cancel();
@@ -23812,11 +24252,11 @@ export const editorChromeBridgeScript: string = `"use strict";
           lastKScaleFactor
         );
         memberStates.forEach(function(state) {
-          var selector = getSelector(state.el);
+          var selector2 = getSelector(state.el);
           var styles = rootStylesForMember(state);
           var originalStyles = originalInlineStylesForPatch(state.el, styles);
           var rootChange = changes.find(function(change) {
-            return change.selector === selector;
+            return change.selector === selector2;
           });
           if (rootChange) {
             rootChange.styles = Object.assign({}, rootChange.styles, styles);
@@ -23827,7 +24267,7 @@ export const editorChromeBridgeScript: string = `"use strict";
             );
           } else {
             changes.unshift({
-              selector,
+              selector: selector2,
               sourceId: getSourceId(state.el) || void 0,
               styles,
               originalStyles,
@@ -23849,10 +24289,13 @@ export const editorChromeBridgeScript: string = `"use strict";
           releaseLiveVisualEditOriginalStyles(state.el);
         });
       }
-      document.addEventListener(events.move, onMove, true);
-      document.addEventListener(events.up, onUp, true);
       document.addEventListener("keydown", onGroupResizeKeyDown, true);
-      setActiveDragCancel(cancelGroupResizeDrag);
+      var stopListening = listenForTransformDrag(
+        e,
+        onMove,
+        onUp,
+        cancelGroupResizeDrag
+      );
     }
     function startRotate(e) {
       if (readOnly) return;
@@ -23860,7 +24303,6 @@ export const editorChromeBridgeScript: string = `"use strict";
       if (isLayerInteractionBlocked(selectedEl)) return;
       e.preventDefault();
       e.stopPropagation();
-      var events = dragEventNames(e);
       var rect = selectedEl.getBoundingClientRect();
       var center = {
         x: rect.left + rect.width / 2,
@@ -23894,10 +24336,8 @@ export const editorChromeBridgeScript: string = `"use strict";
         refreshOverlays();
       }
       function cleanupRotateDrag() {
-        document.removeEventListener(events.move, onMove, true);
-        document.removeEventListener(events.up, onUp, true);
+        stopListening();
         document.removeEventListener("keydown", onRotateKeyDown, true);
-        clearActiveDragCancel(cancelRotateDrag);
       }
       function cancelRotateDrag() {
         cleanupRotateDrag();
@@ -23933,10 +24373,13 @@ export const editorChromeBridgeScript: string = `"use strict";
         );
         recordSourceOwnership(rotateEl);
       }
-      document.addEventListener(events.move, onMove, true);
-      document.addEventListener(events.up, onUp, true);
       document.addEventListener("keydown", onRotateKeyDown, true);
-      setActiveDragCancel(cancelRotateDrag);
+      var stopListening = listenForTransformDrag(
+        e,
+        onMove,
+        onUp,
+        cancelRotateDrag
+      );
     }
     function listenForPointerDragCancellation(pointerId, cancel) {
       if (pointerId === null) return function() {
@@ -23978,7 +24421,6 @@ export const editorChromeBridgeScript: string = `"use strict";
       }
       e.preventDefault();
       e.stopPropagation();
-      var events = dragEventNames(e);
       var radiusPointerId = activeRadiusPointerId;
       var cs = window.getComputedStyle(radiusEl);
       var cornerProperty = CORNER_RADIUS_PROPERTY_BY_HANDLE[corner] || "borderTopLeftRadius";
@@ -24105,14 +24547,12 @@ export const editorChromeBridgeScript: string = `"use strict";
         refreshOverlays();
       }
       function cleanupRadiusDrag() {
-        document.removeEventListener(events.move, onMove, true);
-        document.removeEventListener(events.up, onUp, true);
+        stopListening();
         document.removeEventListener("keydown", onRadiusKeyDown, true);
         removePointerCancelListeners();
         if (activeRadiusPointerId === radiusPointerId) {
           activeRadiusPointerId = null;
         }
-        clearActiveDragCancel(cancelRadiusDrag);
         hoveredRadiusHandleKey = activeRadiusHandleKey;
         activeRadiusHandleKey = "";
       }
@@ -24181,14 +24621,17 @@ export const editorChromeBridgeScript: string = `"use strict";
         recordSourceOwnership(radiusEl);
         releaseLiveVisualEditOriginalStyles(radiusEl);
       }
-      document.addEventListener(events.move, onMove, true);
-      document.addEventListener(events.up, onUp, true);
       document.addEventListener("keydown", onRadiusKeyDown, true);
+      var stopListening = listenForTransformDrag(
+        e,
+        onMove,
+        onUp,
+        cancelRadiusDrag
+      );
       removePointerCancelListeners = listenForPointerDragCancellation(
         radiusPointerId,
         cancelRadiusDrag
       );
-      setActiveDragCancel(cancelRadiusDrag);
     }
     function startVectorRadiusDrag(handle, e) {
       var radiusEl = selectedEl;
@@ -24205,8 +24648,6 @@ export const editorChromeBridgeScript: string = `"use strict";
       if (!vertex) return;
       e.preventDefault();
       e.stopPropagation();
-      var events = dragEventNames(e);
-      var radiusPointerId = activeRadiusPointerId;
       var originalD = originalPath.getAttribute("d") || "";
       var originalRadiusAttribute = radiusEl.getAttribute(
         "data-an-corner-radius"
@@ -24219,8 +24660,6 @@ export const editorChromeBridgeScript: string = `"use strict";
       var startX = e.clientX;
       var startY = e.clientY;
       var radiusMoved = false;
-      var removePointerCancelListeners = function() {
-      };
       activeRadiusHandleKey = String(handle);
       applySelectionHandleHitGeometry(radiusEl);
       refreshLiveVisualEditOriginalStyles(radiusEl);
@@ -24231,14 +24670,8 @@ export const editorChromeBridgeScript: string = `"use strict";
         originalPath.setAttribute("d", rounded.d);
       }
       function cleanupVectorRadiusDrag() {
-        document.removeEventListener(events.move, onMove, true);
-        document.removeEventListener(events.up, onUp, true);
+        stopListening();
         document.removeEventListener("keydown", onRadiusKeyDown, true);
-        removePointerCancelListeners();
-        if (activeRadiusPointerId === radiusPointerId) {
-          activeRadiusPointerId = null;
-        }
-        clearActiveDragCancel(cancelVectorRadiusDrag);
         hoveredRadiusHandleKey = activeRadiusHandleKey;
         activeRadiusHandleKey = "";
       }
@@ -24307,14 +24740,13 @@ export const editorChromeBridgeScript: string = `"use strict";
         recordSourceOwnership(radiusEl);
         releaseLiveVisualEditOriginalStyles(radiusEl);
       }
-      document.addEventListener(events.move, onMove, true);
-      document.addEventListener(events.up, onUp, true);
       document.addEventListener("keydown", onRadiusKeyDown, true);
-      removePointerCancelListeners = listenForPointerDragCancellation(
-        radiusPointerId,
+      var stopListening = listenForTransformDrag(
+        e,
+        onMove,
+        onUp,
         cancelVectorRadiusDrag
       );
-      setActiveDragCancel(cancelVectorRadiusDrag);
     }
     function clearPendingShieldDrag() {
       if (!pendingShieldDrag) return;
@@ -24676,19 +25108,54 @@ export const editorChromeBridgeScript: string = `"use strict";
       }
       return true;
     }
+    function startSelectionHandleDrag(e) {
+      if (!(e.target instanceof Element)) return false;
+      var target = e.target;
+      var spacingKey = target.getAttribute("data-spacing-key");
+      if (spacingKey) {
+        startSpacingDrag(spacingKey, e);
+        return true;
+      }
+      var lineEndpoint = target.getAttribute(
+        "data-agent-native-line-endpoint-handle"
+      );
+      if (lineEndpoint) {
+        startLineEndpointDrag(lineEndpoint, e);
+        return true;
+      }
+      var resizeHandle = target.getAttribute("data-agent-native-edit-handle") || target.getAttribute("data-agent-native-edge-handle");
+      if (resizeHandle) {
+        startResize(resizeHandle, e);
+        return true;
+      }
+      var rotateHandle = target.getAttribute("data-agent-native-rotate-handle");
+      if (rotateHandle) {
+        startRotate(e);
+        return true;
+      }
+      var radiusHandle = target.getAttribute("data-agent-native-radius-handle");
+      if (radiusHandle) {
+        startRadiusDrag(radiusHandle, e);
+        return true;
+      }
+      return false;
+    }
     selectionOverlay.addEventListener(
       "pointerdown",
       function(e) {
-        if (readOnly || e.button !== 0) return;
+        if (readOnly || !isPrimaryDragPress(e)) return;
         if ((e.metaKey || e.ctrlKey) && spacingKeyFromTarget(e.target)) {
           beginPotentialShieldDrag(e);
           return;
         }
         if (rerouteStaleSelectionHandleHitToMove(e)) return;
-        if (e.pointerId !== void 0 && e.target && e.target.getAttribute && e.target.getAttribute("data-agent-native-radius-handle")) {
+        if (e.target instanceof Element && (e.target.getAttribute("data-agent-native-radius-handle") || "").indexOf("vertex-") !== 0 && e.target.getAttribute("data-agent-native-radius-handle")) {
           activeRadiusPointerId = e.pointerId;
+          if (e.isTrusted) selectionOverlay.setPointerCapture(e.pointerId);
+          return;
         }
-        if (e.pointerId !== void 0 && selectionOverlay.setPointerCapture) {
+        if (startSelectionHandleDrag(e)) return;
+        if (e.isTrusted) {
           selectionOverlay.setPointerCapture(e.pointerId);
         }
       },
@@ -24697,40 +25164,13 @@ export const editorChromeBridgeScript: string = `"use strict";
     selectionOverlay.addEventListener(
       "mousedown",
       function(e) {
-        if (readOnly) return;
+        if (readOnly || e.button !== 0) return;
         if (selectionHandleMoveRerouted) {
           selectionHandleMoveRerouted = false;
           return;
         }
-        var spacingKey = e.target && e.target.getAttribute && e.target.getAttribute("data-spacing-key");
-        if (spacingKey) {
-          startSpacingDrag(spacingKey, e);
-          return;
-        }
-        var lineEndpoint = e.target && e.target.getAttribute && e.target.getAttribute("data-agent-native-line-endpoint-handle");
-        if (lineEndpoint) {
-          startLineEndpointDrag(lineEndpoint, e);
-          return;
-        }
-        var resizeHandle = e.target && e.target.getAttribute && e.target.getAttribute("data-agent-native-edit-handle");
-        if (!resizeHandle && e.target && e.target.getAttribute) {
-          resizeHandle = e.target.getAttribute("data-agent-native-edge-handle");
-        }
-        if (resizeHandle) {
-          startResize(resizeHandle, e);
-          return;
-        }
-        var rotateHandle = e.target && e.target.getAttribute && e.target.getAttribute("data-agent-native-rotate-handle");
-        if (rotateHandle) {
-          startRotate(e);
-          return;
-        }
-        var radiusHandle = e.target && e.target.getAttribute && e.target.getAttribute("data-agent-native-radius-handle");
-        if (radiusHandle) {
-          startRadiusDrag(radiusHandle, e);
-          return;
-        }
-        startMove(e);
+        if (activeDragCancel) return;
+        if (!startSelectionHandleDrag(e)) startMove(e);
       },
       true
     );
@@ -25325,6 +25765,12 @@ export const editorChromeBridgeScript: string = `"use strict";
       var programmaticFlag = !!e && e.agentNativeProgrammaticTextEdit === true;
       var rawTargetFallback = programmaticFlag && !isRejectedRawTextEditTarget(eventTarget) ? eventTarget : null;
       var target = programmaticFlag ? rawTargetFallback || findTextEditTarget(eventTarget) : findTextEditTarget(elementFromEditorPoint(e.clientX, e.clientY)) || findTextEditTarget(eventTarget) || rawTargetFallback;
+      if (!target && !programmaticFlag && eventTarget) {
+        var dataTextHost = eventTarget.closest(
+          "[" + TEXT_FROM_DATA_ATTRIBUTE + "]"
+        );
+        if (dataTextHost && hasTextContent(dataTextHost)) target = dataTextHost;
+      }
       if (!target || target.nodeType !== 1) {
         if (!programmaticFlag) {
           var descendHit = elementFromEditorPoint(e.clientX, e.clientY);
@@ -26079,9 +26525,15 @@ export const editorChromeBridgeScript: string = `"use strict";
       },
       { capture: true, passive: true }
     );
+    let restorePreviewChecks;
     window.addEventListener("message", function(e) {
       if (e.source !== window.parent) return;
       if (!e.data) return;
+      if (e.data.type === "agent-native:preview-checks") {
+        restorePreviewChecks?.();
+        restorePreviewChecks = e.data.stress === true || e.data.targets === true ? previewChecks(e.data.stress === true, e.data.targets === true) : void 0;
+        return;
+      }
       if (e.data.type === "agent-native:cross-screen-modifier-snapshot-probe") {
         if (typeof e.data.requestId !== "string") return;
         var snapshotId = typeof e.data.snapshotId === "string" ? e.data.snapshotId : void 0;
@@ -26311,6 +26763,10 @@ export const editorChromeBridgeScript: string = `"use strict";
             );
           }
         }
+        return;
+      }
+      if (e.data.type === "agent-native:commit-frame-label-edit") {
+        if (finishFrameLabelEdit) finishFrameLabelEdit(true);
         return;
       }
       if (e.data.type === "agent-native:cancel-text-edit") {
@@ -26651,9 +27107,9 @@ export const editorChromeBridgeScript: string = `"use strict";
         selectorGroups.forEach(function(group) {
           var selectors = [];
           if (Array.isArray(group)) {
-            group.forEach(function(selector) {
-              if (typeof selector === "string" && selector && selectors.indexOf(selector) === -1) {
-                selectors.push(selector);
+            group.forEach(function(selector2) {
+              if (typeof selector2 === "string" && selector2 && selectors.indexOf(selector2) === -1) {
+                selectors.push(selector2);
               }
             });
           }
@@ -26705,9 +27161,9 @@ export const editorChromeBridgeScript: string = `"use strict";
       if (e.data.type === "select-element") {
         var candidates = [];
         if (Array.isArray(e.data.selectorCandidates)) {
-          e.data.selectorCandidates.forEach(function(selector) {
-            if (typeof selector === "string" && selector && candidates.indexOf(selector) === -1) {
-              candidates.push(selector);
+          e.data.selectorCandidates.forEach(function(selector2) {
+            if (typeof selector2 === "string" && selector2 && candidates.indexOf(selector2) === -1) {
+              candidates.push(selector2);
             }
           });
         }
@@ -26764,9 +27220,9 @@ export const editorChromeBridgeScript: string = `"use strict";
         }
         var hoverCandidates = [];
         if (Array.isArray(e.data.selectorCandidates)) {
-          e.data.selectorCandidates.forEach(function(selector) {
-            if (typeof selector === "string" && selector && hoverCandidates.indexOf(selector) === -1) {
-              hoverCandidates.push(selector);
+          e.data.selectorCandidates.forEach(function(selector2) {
+            if (typeof selector2 === "string" && selector2 && hoverCandidates.indexOf(selector2) === -1) {
+              hoverCandidates.push(selector2);
             }
           });
         }
@@ -27693,8 +28149,8 @@ export const editorChromeBridgeScript: string = `"use strict";
         if (active && !textEditTarget.hasAttribute("data-agent-native-text-editing")) {
           return;
         }
-        var selector = active ? activeTextEditStyleSelector : suspendedTextEditRange?.selector || "";
-        postTextEditingState(textEditTarget, active, selector);
+        var selector2 = active ? activeTextEditStyleSelector : suspendedTextEditRange?.selector || "";
+        postTextEditingState(textEditTarget, active, selector2);
       });
     }
     if (document.fonts && typeof document.fonts.addEventListener === "function") {
@@ -27711,11 +28167,11 @@ export const editorChromeBridgeScript: string = `"use strict";
       collectExportResources: function(html) {
         return collectRuntimeSnapshotResources(html);
       },
-      collectPortableStyleSnapshot: function(screenId, selector, instanceIndex) {
+      collectPortableStyleSnapshot: function(screenId, selector2, instanceIndex) {
         if (screenId !== designCanvasScreenId) return null;
         var target;
         try {
-          target = document.querySelectorAll(selector)[instanceIndex - 1] || null;
+          target = document.querySelectorAll(selector2)[instanceIndex - 1] || null;
         } catch (_error) {
           return { status: "failed" };
         }
@@ -27724,11 +28180,11 @@ export const editorChromeBridgeScript: string = `"use strict";
         if (snapshot === void 0) return { status: "missing" };
         return { status: "captured", snapshot };
       },
-      collectSubtreeColorStyles: function(screenId, selector, instanceIndex) {
+      collectSubtreeColorStyles: function(screenId, selector2, instanceIndex) {
         if (screenId !== designCanvasScreenId) return null;
         var target;
         try {
-          target = document.querySelectorAll(selector)[instanceIndex - 1] || null;
+          target = document.querySelectorAll(selector2)[instanceIndex - 1] || null;
         } catch (_error) {
           return { status: "failed" };
         }

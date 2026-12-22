@@ -3,14 +3,18 @@ Split Pane lets people resize two neighboring regions, such as an outline and a 
 ```tsx
 import { SplitPane } from "@agent-native/toolkit/ui/base-ui/split-pane";
 
-<SplitPane
-  label="Outline width"
-  defaultSize={240}
-  minSize={120}
-  pane={<nav aria-label="Outline">Pages</nav>}
->
-  Document
-</SplitPane>;
+export function Example() {
+  return (
+    <SplitPane
+      label="Outline width"
+      defaultSize={240}
+      minSize={120}
+      pane={<nav aria-label="Outline">Pages</nav>}
+    >
+      Document
+    </SplitPane>
+  );
+}
 ```
 
 Set `defaultSize` for an initial width, or pass `size` and update it on commit to control the pane. Use `minContentSize` to reserve space for the neighboring region. Changing the size limits or supplying a new controlled size during a drag cancels the gesture at the rendered size. A host can echo the current preview without interrupting the drag.

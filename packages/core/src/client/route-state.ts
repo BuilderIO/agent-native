@@ -1,5 +1,6 @@
 import { useQuery, useQueryClient, type QueryKey } from "@tanstack/react-query";
 import {
+  createContext,
   useCallback,
   useContext,
   useEffect,
@@ -7,7 +8,9 @@ import {
   useRef,
   useState,
   useSyncExternalStore,
+  type Context,
 } from "react";
+import * as ReactRouter from "react-router";
 import {
   UNSAFE_DataRouterStateContext,
   resolvePath,
@@ -39,6 +42,8 @@ import {
   currentSessionScope,
   subscribeSessionScope,
 } from "./session-identity.js";
+import { useSyncStreamConnected } from "./sync-stream-state.js";
+import { useChangeVersions } from "./use-change-version.js";
 import { postAgentNativeWorkspaceAppRoute } from "./workspace-app-navigation.js";
 
 const SAFE_BROWSER_TAB_ID_RE = /^[A-Za-z0-9_-]{1,96}$/;
@@ -389,12 +394,16 @@ export function useSemanticNavigationState<
     sessionScope,
   ]);
 
+  const streamConnected = useSyncStreamConnected();
+  const commandVersion = useChangeVersions(
+    useMemo(() => commandKeys.map((key) => `app-state:${key}`), [commandKeys]),
+  );
   const commandQuery =
     useQuery<SemanticNavigationCommandEnvelope<NavigateCommand> | null>({
       queryKey: commandQueryKey,
       enabled,
       retry: false,
-      refetchInterval: commandRefetchInterval,
+      refetchInterval: streamConnected ? false : commandRefetchInterval,
       queryFn: async ({ signal }) => {
         for (const key of commandKeys) {
           await beforeCommandReadRef.current?.(signal);
@@ -408,6 +417,15 @@ export function useSemanticNavigationState<
         return null;
       },
     });
+
+  useEffect(() => {
+    if (!enabled || commandVersion === 0) return;
+    // Invalidating joins a first read still in flight, which may predate the
+    // write; cancel it so the refetch reads after the event.
+    void queryClient
+      .cancelQueries({ queryKey: commandQueryKey })
+      .then(() => queryClient.invalidateQueries({ queryKey: commandQueryKey }));
+  }, [enabled, queryClient, commandQueryKey, commandVersion]);
 
   useEffect(() => {
     if (!enabled) return;
@@ -486,6 +504,32 @@ export function useSemanticNavigationState<
   };
 }
 
+interface RouterNavigationValue {
+  navigation?: { state: string };
+  revalidation?: string;
+}
+
+function readDataRouterNavigationContext(): Context<
+  RouterNavigationValue | null | undefined
+> {
+  const fallback = () =>
+    createContext<RouterNavigationValue | null | undefined>(undefined);
+  try {
+    const exported = (
+      ReactRouter as {
+        UNSAFE_DataRouterNavigationContext?: Context<
+          RouterNavigationValue | null | undefined
+        >;
+      }
+    ).UNSAFE_DataRouterNavigationContext;
+    return exported ?? fallback();
+  } catch {
+    return fallback();
+  }
+}
+
+const DataRouterNavigationContext = readDataRouterNavigationContext();
+
 export function useAgentRouteState<
   NavigationState,
   NavigateCommand = NavigationState,
@@ -496,6 +540,7 @@ export function useAgentRouteState<
 
   const location = useLocation();
   const routerState = useContext(UNSAFE_DataRouterStateContext);
+  const routerNavigation = useContext(DataRouterNavigationContext);
   const navigate = useNavigate();
   const defaultTabId = defaultBrowserTabId();
   const explicitTabId = normalizeBrowserTabId(options.browserTabId);
@@ -527,15 +572,24 @@ export function useAgentRouteState<
     )
       return;
     if (currentRouterPath(location) !== pendingAck.url) return;
+    const navigation = routerNavigation?.navigation ?? routerState?.navigation;
+    const revalidation =
+      routerNavigation?.revalidation ?? routerState?.revalidation;
     if (
-      routerState &&
-      (routerState.navigation.state !== "idle" ||
-        routerState.revalidation !== "idle")
+      (navigation && navigation.state !== "idle") ||
+      (revalidation && revalidation !== "idle")
     )
       return;
     ackedWriteId.current = pendingAck.writeId;
     postScreenSettled(pendingAck);
-  }, [browserTabId, location, options.enabled, pendingAck, routerState]);
+  }, [
+    browserTabId,
+    location,
+    options.enabled,
+    pendingAck,
+    routerNavigation,
+    routerState,
+  ]);
   const writeGlobalNavigation = options.writeGlobalNavigation ?? false;
   const readGlobalCommandFallback = options.readGlobalCommandFallback ?? false;
 

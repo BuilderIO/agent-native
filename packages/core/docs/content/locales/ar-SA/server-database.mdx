@@ -95,7 +95,7 @@ configurePgliteExtensions({ pg_textsearch });
 
 ### قاعدة بيانات الإنتاج {#production}
 
-اضبط `DATABASE_URL` في ملف `.env` الخاص بك أو في بيئة موفر النشر للاتصال بقاعدة PostgreSQL مستضافة. تشمل الخيارات المُدارة الشائعة [Neon](/docs/neon) و[Supabase](/docs/supabase) و[Amazon RDS for PostgreSQL](/docs/aws-rds) و[Cloud SQL for PostgreSQL](/docs/cloud-sql) و[Azure Database for PostgreSQL](/docs/azure-postgresql). استخدم دليل [Plain Postgres](/docs/postgres) للخدمات المُدارة الأخرى وخوادم PostgreSQL ذاتية الاستضافة:
+اضبط `DATABASE_URL` في ملف `.env` الخاص بك أو في بيئة موفر النشر للاتصال بقاعدة PostgreSQL مستضافة. تشمل الخيارات المُدارة الشائعة [Neon](/docs/neon) و[Supabase](/docs/supabase) و[Prisma Postgres](/docs/prisma-postgres) و[Amazon RDS for PostgreSQL](/docs/aws-rds) و[Cloud SQL for PostgreSQL](/docs/cloud-sql) و[Azure Database for PostgreSQL](/docs/azure-postgresql). استخدم دليل [Plain Postgres](/docs/postgres) للخدمات المُدارة الأخرى وخوادم PostgreSQL ذاتية الاستضافة:
 
 ```bash
 # Neon Postgres
@@ -362,6 +362,14 @@ await db
   .set({ done: true })
   .where(eq(schema.tasks.id, taskId));
 ```
+
+## إلغاء عمليات قاعدة البيانات {#cancellation}
+
+عند إلغاء action، يمنع `getDb()` و`getDbExec()` بدء العبارات العادية الجديدة قبل قبولها من برنامج تشغيل قاعدة البيانات. ولا يوقف هذا الحارس عبارة سبق أن قبلها برنامج التشغيل، لذا قد تكتمل.
+
+تُفحص عبارات Drizzle المنتظرة في قائمة انتظار المعاملة مرة أخرى بعد الحصول على دورها؛ لذلك لن تبدأ إذا أُلغيت action أثناء الانتظار. تفشل المعاملات عند العبارة المحمية التالية أو قبل الالتزام. قد يعيد برنامج التشغيل المعاملة التي يفشل callback فيها، لكن الإلغاء لا يضمن التراجع عن عمل تم اعتماده بالفعل. يستمر التنظيف الضروري، بما فيه التراجع وإعادة ضبط المهلة.
+
+تنطبق هذه الضمانات على مساعدات قاعدة البيانات في الإطار عند استدعائها داخل action. ولا تشمل الوصول المباشر إلى برنامج التشغيل أو العمل الذي بدأ خارج سياق action. للآثار الجانبية المخصصة خارج قاعدة البيانات، استخدم `throwIfActionAborted(ctx)` من `@agent-native/core/action`؛ راجع [سياق التشغيل](/docs/actions-run-context#cancellation).
 
 ## تحديد نطاق البيانات للمستخدمين {#scoping}
 

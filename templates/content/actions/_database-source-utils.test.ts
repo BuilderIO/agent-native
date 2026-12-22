@@ -109,6 +109,27 @@ describe("Builder body hydration failure evidence", () => {
 
     expect(evidence.retryable).toBe(false);
   });
+
+  it("retries a read Content's own database timed out on", () => {
+    const timeout = Object.assign(
+      new Error("DB connect timed out after 15000ms (connection terminated)"),
+      { name: "DbTimeoutError", code: "CONNECT_TIMEOUT" },
+    );
+
+    expect(builderBodyHydrationFailureEvidence(timeout)).toMatchObject({
+      reason: "transient_read_failure",
+      providerStatus: "database",
+      retryable: true,
+    });
+  });
+
+  it("keeps a body Content can't convert terminal", () => {
+    expect(
+      builderBodyHydrationFailureEvidence(
+        new Error("The body has a block Content can't read."),
+      ),
+    ).toMatchObject({ reason: "conversion_failed", retryable: false });
+  });
 });
 
 describe("Builder execution snapshot payload hydration", () => {

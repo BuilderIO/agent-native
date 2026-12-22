@@ -1132,6 +1132,25 @@ describe("buildBuilderWaitlistFormPayload", () => {
     });
   });
 
+  it.each(["design_more_credits_waitlist", "design_more_apps_waitlist"])(
+    "maps the Design usage-limit waitlist %s to a supported Design category",
+    (useCase) => {
+      const event = createMockEvent(
+        "https://forms.agent-native.com/_agent-native/builder/branch-waitlist",
+      );
+
+      expect(
+        buildBuilderWaitlistFormPayload(event, "reader@example.com", {
+          source: "design_limit_dialog",
+          useCase,
+        }),
+      ).toMatchObject({
+        data: { useCase: "design_publish_app" },
+        _meta: { useCase: "design_publish_app" },
+      });
+    },
+  );
+
   it("falls back to the default use case for unknown waitlist values", () => {
     const event = createMockEvent(
       "https://forms.agent-native.com/_agent-native/builder/branch-waitlist",

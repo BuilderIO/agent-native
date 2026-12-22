@@ -45,7 +45,7 @@ import {
   BUILDER_SIGNUP_HOSTED_HOSTS,
 } from "../shared/builder-signup.js";
 import { BuilderWorkspaceNotice } from "./builder-workspace-notice";
-import { dispatchExtensions } from "./dispatch-extensions";
+import { dispatchExtensions, dispatchOverlay } from "./dispatch-extensions";
 import { i18nCatalog } from "./i18n";
 import { isStandalonePublicPath } from "./public-paths";
 
@@ -207,16 +207,19 @@ function PrivateAppShell() {
   const extensions = useMemo(
     () => ({
       ...dispatchExtensions,
-      utilityLinks: isDesktopApp
-        ? []
-        : [
-            {
-              id: "desktop-app",
-              label: t("desktopDownload.menuLabel"),
-              href: appPath("/download"),
-              icon: <IconDownload />,
-            },
-          ],
+      utilityLinks: [
+        ...(dispatchExtensions.utilityLinks ?? []),
+        ...(isDesktopApp
+          ? []
+          : [
+              {
+                id: "desktop-app",
+                label: t("desktopDownload.menuLabel"),
+                href: appPath("/download"),
+                icon: <IconDownload />,
+              },
+            ]),
+      ],
     }),
     [isDesktopApp, t],
   );
@@ -281,6 +284,7 @@ function PrivateAppShell() {
       >
         <Outlet />
       </AppLayout>
+      {dispatchOverlay}
     </>
   );
 }

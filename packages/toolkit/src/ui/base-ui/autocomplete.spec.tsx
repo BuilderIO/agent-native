@@ -475,8 +475,9 @@ describe("Autocomplete", () => {
     const listbox = await screen.findByRole("listbox");
     expect(listbox.classList.contains("autocomplete-list")).toBe(true);
     const popup = listbox.closest<HTMLElement>(".autocomplete-popup");
-    expect(popup?.dataset.variant).toBe("soft");
-    expect(popup?.dataset.color).toBe("gray");
+    // oracle-change: popups default to the solid accent highlight, the menu's selection style
+    expect(popup?.dataset.variant).toBe("solid");
+    expect(popup?.dataset.color).toBe("accent");
     expect(popup?.dataset.size).toBe("sm");
     expect(popup?.parentElement?.className).toContain(
       "autocomplete-positioner",
@@ -597,8 +598,9 @@ describe("Autocomplete", () => {
       </Autocomplete>,
     );
     const list = screen.getByRole("listbox");
-    expect(list.dataset.variant).toBe("soft");
-    expect(list.dataset.color).toBe("gray");
+    // oracle-change: popups default to the solid accent highlight
+    expect(list.dataset.variant).toBe("solid");
+    expect(list.dataset.color).toBe("accent");
     expect(list.dataset.size).toBe("md");
     expect(screen.getAllByRole("option")).toHaveLength(4);
   });

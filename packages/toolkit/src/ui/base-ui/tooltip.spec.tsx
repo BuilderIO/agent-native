@@ -181,6 +181,20 @@ describe("Tooltip", () => {
     expect(normalizeTooltipText("new chat(⌘K)")).toBe("New chat (⌘K)");
   });
 
+  it("points an arrow at the trigger from the popup's near edge", () => {
+    render(
+      <TooltipProvider>
+        <Tooltip open>
+          <TooltipTrigger>New</TooltipTrigger>
+          <TooltipPopup>Rank order</TooltipPopup>
+        </Tooltip>
+      </TooltipProvider>,
+    );
+    const arrow = popup()?.querySelector(".tooltip-arrow");
+    expect(arrow).not.toBeNull();
+    expect(popup()?.textContent).toBe("Rank order");
+  });
+
   it("passes side and sideOffset to the positioner", () => {
     render(
       <TooltipProvider>

@@ -24,6 +24,9 @@ import {
 } from "./action-call-classification.js";
 import {
   ACTION_EXECUTION_KEY,
+  actionEntryNotLoaded,
+  actionExecutionKey,
+  pendingActionEntryLoad,
   actionExecutionStorage,
   currentActionApproval,
   currentActionApprovalAskedAt,
@@ -32,9 +35,12 @@ import {
   endInvocationEvidence,
   holdInvocationEvidence,
   noteObservedWrite,
+  resolvedActionSchema,
+  rethrowLazyActionNotLoaded,
   currentInvocationEvidence,
   runOutsideActionInvocation,
   takeVouchedEvidence,
+  throwIfCurrentActionAborted,
   withoutWriteObservation,
   type ActionExecutionFrame,
   type ActionExecutionRun,
@@ -102,6 +108,19 @@ import type { AgentNativeActionKind } from "./shared/analytics-events.js";
 import { wrapRunWithActionTracking } from "./tracking/action-lifecycle.js";
 
 export { isOutsideAgentCall } from "./action-caller.js";
+
+export function throwIfActionAborted(
+  context?: Pick<ActionRunContext, "signal">,
+): void {
+  context?.signal?.throwIfAborted();
+  throwIfCurrentActionAborted();
+}
+
+export function runActionCleanup<T>(cleanup: () => T): Promise<Awaited<T>> {
+  return runOutsideActionInvocation(async (): Promise<Awaited<T>> => {
+    return await cleanup();
+  });
+}
 export {
   ACTION_RECEIPT_SCHEMA_VERSION,
   DOMAIN_EVENT_CONTENT_TYPE,
@@ -175,11 +194,16 @@ export async function recordInvalidActionCall(
   ctx: ActionRunContext,
   error: unknown,
 ): Promise<boolean> {
-  const key = (entry as Record<symbol, unknown>)[ACTION_EXECUTION_KEY];
-  const record =
-    key !== null && typeof key === "object"
-      ? (key as Record<symbol, unknown>)[ACTION_INVALID_CALL_RECORDER]
-      : undefined;
+  if (actionEntryNotLoaded(entry)) {
+    console.error(
+      `[action] ${ctx.actionName ?? "An action"} refused invalid arguments before its run, but its action has not loaded: its audit and tracking have no record of the call.`,
+    );
+    return false;
+  }
+  const key = actionExecutionKey(entry);
+  const record = key
+    ? (key as Record<symbol, unknown>)[ACTION_INVALID_CALL_RECORDER]
+    : undefined;
   if (typeof record !== "function") {
     console.error(
       `[action] ${ctx.actionName ?? "An action"} refused invalid arguments before its run, but its entry carries no action identity: its audit and tracking have no record of the call.`,
@@ -266,6 +290,12 @@ export interface ActionRunContext {
   blockedA2ATargets?: Map<string, string>;
   attachments?: AgentChatAttachment[];
   signal?: AbortSignal;
+  /**
+   * Where `signal` comes from. `http-request` marks a client disconnect, which
+   * does not cancel the action's own database work; only an agent run's
+   * cancellation does.
+   */
+  signalSource?: "http-request";
   actionName?: string;
   /** Present only on frontend GETs authorized by a scoped directory-widget read capability. */
   mcpDirectoryWidgetReadOnly?: true;
@@ -1055,9 +1085,51 @@ export type ActionMcpAppHtmlBuilder = (ctx: {
   actionName: string;
   appId?: string;
   requestOrigin?: string;
+  basePath?: string;
+  /** What the MCP server tells a result view. */
+  resultView?: {
+    /** The app's public open route, which a desktop link stands for. */
+    openPath: string;
+    /** Whether the caller is served the view's declared read tool. */
+    canRead: boolean;
+  };
   catalogMode?: "app" | "directory";
   startToolName?: string;
 }) => string;
+
+/** Where a result view's read tool finds one argument. */
+export type ActionMcpAppResultViewArgSource =
+  | `input.${string}`
+  | `result.${string}`
+  | `link.${string}`;
+
+export interface ActionMcpAppResultViewRead {
+  /** The name of a `readOnly: true` action served to the same caller. */
+  tool: string;
+  /**
+   * Each argument's sources, tried in order: a field of the tool's input, a
+   * field of its result, or a query parameter of its open link. The view calls
+   * the tool only when every argument has a value.
+   */
+  args: Record<string, readonly ActionMcpAppResultViewArgSource[]>;
+}
+
+export interface ActionMcpAppResultView {
+  /**
+   * Builds what the view draws from a successful call. It reaches the view in
+   * the result's `_meta` and never the model. `null` or `undefined` sends
+   * nothing.
+   */
+  data: (ctx: { args: Record<string, unknown>; result: unknown }) => unknown;
+  /**
+   * The read tool the view calls through the host when the host kept the
+   * result's `_meta` from it. Its structured result must be something the
+   * view's component can parse.
+   */
+  read?: ActionMcpAppResultViewRead;
+  /** The app view a directory listing serves in place of this one. */
+  directoryResource: ActionMcpAppResourceConfig;
+}
 
 export interface ActionMcpAppResourceConfig {
   uri?: string;
@@ -1066,6 +1138,8 @@ export interface ActionMcpAppResourceConfig {
   description?: string;
   html: string | ActionMcpAppHtmlBuilder;
   requiresEmbedSession?: boolean;
+  /** Set by `embedApp({ source: "result" })`. */
+  resultView?: ActionMcpAppResultView;
   mimeType?: typeof MCP_APP_MIME_TYPE;
   _meta?: Record<string, unknown>;
   csp?: ActionMcpAppCsp | ActionMcpAppCspBuilder;
@@ -1385,6 +1459,20 @@ interface DefineActionWithSchema<
    *  in an MCP host: minting credentials, changing passwords, members or
    *  provider keys needs the owner's own signed-in browser. */
   requiresSignedInBrowser?: boolean;
+  /**
+   * Marks a call that writes credentials or deployment configuration, or
+   * sends requests out with stored credentials. It runs only for an identity
+   * that is one person's, on every surface (the app UI, HTTP, MCP, A2A, agent
+   * tool calls): never for an anonymous public session, or for the
+   * AUTH_DISABLED dev identity outside the developer's own machine, which
+   * every visitor of a public no-login app shares. Pass a predicate when only
+   * some calls are privileged, such as a `set` beside a `get`; it sees the
+   * validated arguments, and a predicate that throws counts as privileged.
+   * `requiresSignedInBrowser: true` implies `privileged: true`.
+   */
+  privileged?:
+    | boolean
+    | ((input: StandardSchemaV1.InferOutput<TSchema>) => boolean);
   /** Returns an embed start URL that another app on its own origin minted
    *  for the caller, which the MCP server keeps instead of re-minting. */
   opensAnotherAppEmbed?: boolean;
@@ -1465,6 +1553,8 @@ interface DefineActionWithSchema<
    *  list: there, `[]` beside a padded `null` might be a real clear or
    *  padding, so the call is refused rather than guessed at. */
   emptyListsEraseNothing?: boolean;
+  /** Top-level fields whose empty values are unambiguous alongside optional null padding. */
+  nullPaddingSafeEmptyFields?: readonly string[];
   readOnly?: boolean;
   /** Lets a verified user turn from an outside MCP client use the app page's
    *  short-lived turn grant for this action: `"read"` for reads, `"approval"`
@@ -1495,7 +1585,8 @@ interface DefineActionWithSchema<
   persistInBrowser?: boolean;
   /** `false` keeps this action's arguments and result out of persisted chat
    *  history, execution journals, and traces. The live turn still receives the
-   *  full result. Following assistant content in that turn is omitted too. */
+   *  full result. Visible assistant prose remains in chat history and may
+   *  quote data from the action. */
   persistInChatHistory?: boolean;
   /** Names the shareable resource a mutating call changes so the `action`
    *  change event also reaches every collaborator who can read it, not only the
@@ -1674,6 +1765,8 @@ interface DefineActionWithParams<
    *  in an MCP host: minting credentials, changing passwords, members or
    *  provider keys needs the owner's own signed-in browser. */
   requiresSignedInBrowser?: boolean;
+  /** See `privileged` on the schema form above. */
+  privileged?: boolean | ((input: InferParams<TParams>) => boolean);
   /** Returns an embed start URL that another app on its own origin minted
    *  for the caller, which the MCP server keeps instead of re-minting. */
   opensAnotherAppEmbed?: boolean;
@@ -1692,6 +1785,8 @@ interface DefineActionWithParams<
   searchHints?: readonly string[];
   eagerInputStreaming?: boolean;
   emptyListsEraseNothing?: boolean;
+  /** Top-level fields whose empty values are unambiguous alongside optional null padding. */
+  nullPaddingSafeEmptyFields?: readonly string[];
   readOnly?: boolean;
   /** Lets a verified user turn from an outside MCP client use the app page's
    *  short-lived turn grant for this action: `"read"` for reads, `"approval"`
@@ -1782,6 +1877,8 @@ export interface ActionDefinition<TInput, TReturn> {
   readonly maxBodyBytes?: number;
   readonly uiOnly?: boolean;
   readonly requiresSignedInBrowser?: boolean;
+  /** See `privileged` on the action options. */
+  readonly privileged?: boolean | ((input: TInput) => boolean);
   readonly opensAnotherAppEmbed?: boolean;
   readonly agentTool?: boolean;
   readonly mcpTool?: ActionMcpTool;
@@ -1793,6 +1890,7 @@ export interface ActionDefinition<TInput, TReturn> {
   readonly searchHints?: readonly string[];
   readonly eagerInputStreaming?: boolean;
   readonly emptyListsEraseNothing?: boolean;
+  readonly nullPaddingSafeEmptyFields?: readonly string[];
   readonly readOnly?: boolean;
   /** See `userTurn` on the action options. */
   readonly userTurn?: ActionUserTurn;
@@ -2094,10 +2192,26 @@ export function defineAction(options: any) {
       () => options.run(args, ctx),
     );
   };
+  // An action that needs the owner's own signed-in browser needs the owner,
+  // which an identity every visitor shares is not.
+  const privileged =
+    options.privileged === true || typeof options.privileged === "function"
+      ? (options.privileged as boolean | ((input: unknown) => boolean))
+      : options.privileged === undefined &&
+          options.requiresSignedInBrowser === true
+        ? true
+        : undefined;
+  const privilegeCheckedRun = privileged
+    ? wrapRunWithPrivilegedCaller(handlerRun, privileged)
+    : handlerRun;
   const accessCheckedRun =
     typeof options.authorize === "function" || options.access
-      ? wrapRunWithAccess(handlerRun, options.access, options.authorize)
-      : handlerRun;
+      ? wrapRunWithAccess(
+          privilegeCheckedRun,
+          options.access,
+          options.authorize,
+        )
+      : privilegeCheckedRun;
   // Access checks query the database too, so they convert the same way.
   const guardedRun = async (
     args: any,
@@ -2560,6 +2674,7 @@ export function defineAction(options: any) {
     ...(options.requiresSignedInBrowser === true
       ? { requiresSignedInBrowser: true }
       : {}),
+    ...(privileged ? { privileged } : {}),
     ...(options.opensAnotherAppEmbed === true
       ? { opensAnotherAppEmbed: true }
       : {}),
@@ -2588,6 +2703,9 @@ export function defineAction(options: any) {
       : {}),
     ...(typeof options.emptyListsEraseNothing === "boolean"
       ? { emptyListsEraseNothing: options.emptyListsEraseNothing }
+      : {}),
+    ...(options.nullPaddingSafeEmptyFields
+      ? { nullPaddingSafeEmptyFields: [...options.nullPaddingSafeEmptyFields] }
       : {}),
     ...(typeof readOnly === "boolean" ? { readOnly } : {}),
     ...(options.userTurn === "read" ||
@@ -2752,6 +2870,44 @@ function wrapRunWithAccess(
   };
 }
 
+function callIsPrivileged(
+  privileged: boolean | ((input: unknown) => boolean),
+  input: unknown,
+): boolean {
+  if (typeof privileged !== "function") return privileged;
+  try {
+    return privileged(input) !== false;
+  } catch {
+    return true;
+  }
+}
+
+function wrapRunWithPrivilegedCaller<TArgs, TResult>(
+  run: (
+    args: TArgs,
+    ctx?: ActionRunContext,
+    gateArgs?: () => unknown,
+  ) => Promise<TResult>,
+  privileged: boolean | ((input: unknown) => boolean),
+): (
+  args: TArgs,
+  ctx?: ActionRunContext,
+  gateArgs?: () => unknown,
+) => Promise<TResult> {
+  return async function privilegeCheckedRun(
+    args: TArgs,
+    ctx?: ActionRunContext,
+    gateArgs: () => unknown = () => args,
+  ) {
+    if (callIsPrivileged(privileged, gateArgs())) {
+      const { assertPrivilegedActionCaller } =
+        await import("./server/privileged-operation.js");
+      assertPrivilegedActionCaller(ctx);
+    }
+    return run(args, ctx, gateArgs);
+  };
+}
+
 /**
  * Runs outside action tracking, so a refused call is audited once as a denial
  * and never as a failed run of the action. Every route to running an action as
@@ -2829,7 +2985,7 @@ function wrapRunWithAudit(
             ...(!omitFromPersistedHistory ? { result } : {}),
           };
       if (ctx?.deferAudit) ctx.deferAudit(audit);
-      else await recordActionAudit(audit);
+      else await runOutsideActionInvocation(() => recordActionAudit(audit));
     } catch {
       // Recorder failed to load/run — never affect the action.
     }
@@ -3118,7 +3274,8 @@ export function semanticInputSchema(schema: unknown): unknown {
       return plainJsonSnapshot(zodDefToJsonSchema(zod.def));
     }
     return undefined;
-  } catch {
+  } catch (error) {
+    rethrowLazyActionNotLoaded(error);
     // coercion-ok: a schema that cannot be emitted leaves the declaration to
     // the parameters every caller already sees.
     return undefined;
@@ -3577,19 +3734,24 @@ export async function runActionWithExecutionOutcome(
   delete outcome.evidence;
   delete outcome.keyed;
   const vouched = takeVouchedEvidence(outcome);
+  const loading = entry ? pendingActionEntryLoad(entry) : undefined;
+  if (loading) {
+    try {
+      await loading;
+    } catch (error) {
+      outcome.refused = true;
+      throw error;
+    }
+  }
   // A mutable async stack cannot safely attribute overlapping invocations,
   // so without one no row records the evidence vouched for this one.
   if (!actionExecutionStorage) return run(args, ctx);
   const fetchStatus = observeOutboundWrites();
   const parent = actionExecutionStorage.getStore();
-  const entryKey = entry
-    ? (entry as Record<symbol, unknown>)[ACTION_EXECUTION_KEY]
-    : undefined;
-  const keyed = entryKey !== null && typeof entryKey === "object";
+  const entryKey = entry ? actionExecutionKey(entry) : undefined;
+  const keyed = entryKey !== undefined;
   const frame: ActionExecutionFrame = {
-    // The entry's own key lets its boundary adopt this frame when an app has
-    // wrapped `run`; an unkeyed entry gets a placeholder nothing can match.
-    key: keyed ? entryKey : {},
+    key: entryKey ?? {},
     run,
     parent: parent?.frame,
     handlerEntered: true,
@@ -3879,12 +4041,13 @@ export async function actionCallIntent(
   },
   input: unknown,
 ): Promise<ActionCallIntent> {
+  const loading = pendingActionEntryLoad(entry);
+  if (loading) await loading;
   let args = input;
+  const entrySchema = resolvedActionSchema(entry.schema);
   const schema =
-    entry.schema &&
-    typeof entry.schema === "object" &&
-    "~standard" in entry.schema
-      ? (entry.schema as StandardSchemaV1)
+    entrySchema && typeof entrySchema === "object" && "~standard" in entrySchema
+      ? (entrySchema as StandardSchemaV1)
       : undefined;
   const rawNavigationIntent = extractNavigationIntent(input);
   let snapshot: ReturnType<typeof snapshotActionArguments>;
@@ -3919,10 +4082,10 @@ export async function actionCallIntent(
     argumentsHash: snapshot.hash,
     ...classifyActionCall(entry, copyActionArguments(snapshot.value)),
   } as PreparedActionCall;
-  const key = (entry as Record<symbol, unknown>)[ACTION_EXECUTION_KEY];
+  const key = actionExecutionKey(entry);
   preparedIntents.set(intent, {
     schema,
-    ...(key !== null && typeof key === "object" ? { key } : {}),
+    ...(key ? { key } : {}),
     snapshot: snapshot.value,
     ...(rawNavigationIntent !== undefined
       ? { navigationIntent: rawNavigationIntent }
@@ -3941,8 +4104,8 @@ export function preparedCallIsFor(
 ): boolean {
   const prepared = preparedIntents.get(call);
   if (!prepared) return false;
-  const key = (entry as Record<symbol, unknown>)[ACTION_EXECUTION_KEY];
-  return key !== null && typeof key === "object" ? prepared.key === key : true;
+  const key = actionExecutionKey(entry);
+  return key ? prepared.key === key : true;
 }
 
 /**
@@ -4064,7 +4227,8 @@ export function preparedCallApprovalLabel(
     );
     // coercion-ok: anything but text, a promise included, keeps the generic question.
     return typeof label === "string" ? label.trim() || undefined : undefined;
-  } catch {
+  } catch (error) {
+    rethrowLazyActionNotLoaded(error);
     // coercion-ok: the approval still runs, with the generic question.
     return undefined;
   }

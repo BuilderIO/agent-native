@@ -1,0 +1,11 @@
+INSERT INTO user(id,username,role,nickname,password_hash) VALUES(1,lower(hex(randomblob(8))),'HOST','Field Notes','!');
+INSERT INTO memo(uid,creator_id,content,visibility) VALUES('harborfieldnotes2026',1,'# Harbor survey
+
+The east pier opens at 08:30. Bring the blue field kit.
+
+- Check tide markers
+- Photograph the north jetty
+- Return the radio by noon
+
+#survey','PUBLIC');
+UPDATE system_setting SET value=replace(value,'MODE_PRIVATE','MODE_PUBLIC') WHERE name='ACCESS';

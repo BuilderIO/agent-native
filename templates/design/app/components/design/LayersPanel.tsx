@@ -12,7 +12,6 @@ import {
 import { Badge } from "@agent-native/toolkit/ui/base-ui/badge";
 import { IconButton } from "@agent-native/toolkit/ui/base-ui/button";
 import { SelectionLabel } from "@agent-native/toolkit/ui/base-ui/canvas-selection";
-import { ContextMenuItem } from "@agent-native/toolkit/ui/base-ui/context-menu";
 import {
   DesignFileSection,
   DesignFilePageList,
@@ -44,29 +43,30 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "@agent-native/toolkit/ui/base-ui/tooltip";
-import { Pencil2Icon, TextIcon } from "@radix-ui/react-icons";
-import type { ComponentSelectionTone } from "@shared/component-model";
 import {
-  IconAdjustmentsHorizontal,
-  IconArrowUpRight,
-  IconArtboard,
-  IconCircle,
-  IconCode,
-  IconComponents,
-  IconFile,
-  IconFrame,
-  IconLayoutColumns,
-  IconLayoutGrid,
-  IconLayoutRows,
-  IconLine,
-  IconPhoto,
-  IconPlus,
-  IconSearch,
-  IconSquare,
-  IconSquareDashed,
-  IconStar,
-  IconTriangle,
-} from "@tabler/icons-react";
+  ArrowTopRightIcon,
+  CircleIcon,
+  CodeIcon,
+  ColumnsIcon,
+  Component1Icon,
+  FileIcon,
+  FrameIcon,
+  GridIcon,
+  GroupIcon,
+  ImageIcon,
+  MagnifyingGlassIcon,
+  MixerHorizontalIcon,
+  Pencil2Icon,
+  PlusIcon,
+  RowsIcon,
+  SectionIcon,
+  SlashIcon,
+  SquareIcon,
+  StarIcon,
+  TextIcon,
+} from "@radix-ui/react-icons";
+import type { ComponentSelectionTone } from "@shared/component-model";
+import { IconArtboard, IconTriangle } from "@tabler/icons-react";
 import {
   forwardRef,
   memo,
@@ -89,6 +89,13 @@ import { flushSync } from "react-dom";
 import { LeftPanelSearchField } from "@/components/design/editor/LeftPanelSearchField";
 import { cn } from "@/lib/utils";
 import { isFlowDisplay } from "@/pages/design-editor/live-layer-move-layout";
+
+import {
+  ContextCommands,
+  type ContextCommand,
+  moveCommands,
+  runMenuShortcut,
+} from "./context-commands";
 
 export type LayersPanelNodeType =
   | "file"
@@ -228,6 +235,7 @@ export interface LayersPanelProps {
   onAddPage?: () => void;
   onRenamePage?: (id: string, name: string) => void;
   onDeletePage?: (id: string) => void;
+  onReorderPages?: (ids: string[]) => void;
   onExpandedIdsChange: (ids: string[]) => void;
   onSelectionChange: (
     ids: string[],
@@ -238,6 +246,8 @@ export interface LayersPanelProps {
   onToggleHidden?: (id: string, hidden: boolean) => void;
   onHoverLayer?: (id: string) => void;
   onLeaveLayer?: (id: string) => void;
+  canMoveLayersToPage?: (ids: string[]) => boolean;
+  onMoveLayersToPage?: (ids: string[], pageId: string) => void;
   onMoveLayer?: (intent: LayersPanelMoveIntent) => void;
   canMoveLayer?: (intent: LayersPanelMoveIntent) => boolean;
   boardElements?: LayersPanelNode[];
@@ -886,6 +896,7 @@ function LayersPanelImpl(
     onAddPage,
     onRenamePage,
     onDeletePage,
+    onReorderPages,
     onExpandedIdsChange,
     onSelectionChange,
     onRename,
@@ -893,6 +904,8 @@ function LayersPanelImpl(
     onToggleHidden,
     onHoverLayer,
     onLeaveLayer,
+    canMoveLayersToPage,
+    onMoveLayersToPage,
     onMoveLayer,
     canMoveLayer,
     boardElements,
@@ -1273,13 +1286,60 @@ function LayersPanelImpl(
   const [renamingPageId, setRenamingPageId] = useState<string | null>(null);
   const [deletingPageId, setDeletingPageId] = useState<string | null>(null);
   const deletingPage = pageRows.find((page) => page.id === deletingPageId);
+  const needsDeleteConfirmation = (id: string) =>
+    Boolean(pageRows.find((page) => page.id === id)?.frameCount);
   const requestDeletePage = (id: string) => {
-    if (pageRows.find((page) => page.id === id)?.frameCount) {
+    if (needsDeleteConfirmation(id)) {
       setDeletingPageId(id);
     } else {
       onDeletePage?.(id);
     }
   };
+  function movePage(id: string, destination: number) {
+    const next = pageRows.map((page) => page.id);
+    const index = next.indexOf(id);
+    if (index < 0 || index === destination) return;
+    next.splice(index, 1);
+    next.splice(destination, 0, id);
+    onReorderPages?.(next);
+  }
+  function pageCommands(id: string): ContextCommand[][] {
+    const index = pageRows.findIndex((page) => page.id === id);
+    if (index < 0) return [];
+    const groups: ContextCommand[][] = [];
+    if (onRenamePage)
+      groups.push([
+        {
+          label: t("layersPanel.menuRename"),
+          binding: "$mod+r",
+          run: () => setRenamingPageId(id),
+        },
+      ]);
+    if (onReorderPages && pageRows.length > 1) {
+      groups.push(
+        moveCommands(
+          t,
+          (destination) => movePage(id, destination),
+          index,
+          index,
+          pageRows.length,
+        ),
+      );
+    }
+    if (onDeletePage)
+      groups.push([
+        {
+          label:
+            t("layersPanel.delete") + (needsDeleteConfirmation(id) ? "…" : ""),
+          binding: "delete",
+          disabled: pageRows.length < 2,
+          destructive: true,
+          run: () => requestDeletePage(id),
+        },
+      ]);
+    return groups;
+  }
+
   const shouldShowSearch = searchOpen || Boolean(searchQuery.trim());
   const collapsedIds = useMemo(
     () => expandedIds.filter((id) => selectedAncestorIds.includes(id)),
@@ -1327,7 +1387,7 @@ function LayersPanelImpl(
         ?.scrollIntoView({ block: "nearest" });
     });
     return () => window.cancelAnimationFrame(frame);
-  }, [activePageId, pageRows]);
+  }, [activePageId, pageRows.length]);
 
   // The first press keeps the selection's ancestors open; once only they are
   // open, the next press collapses those too.
@@ -1631,6 +1691,7 @@ function LayersPanelImpl(
           <div
             ref={screenSectionRef}
             data-screen-section
+            data-hotkeys-scope="text"
             className="flex min-h-0 shrink-0 flex-col overflow-hidden border-b border-line-subtle"
             style={
               screensExpanded
@@ -1654,7 +1715,7 @@ function LayersPanelImpl(
                   disabled={!onAddPage}
                   onClick={onAddPage}
                 >
-                  <IconPlus aria-hidden="true" />
+                  <PlusIcon aria-hidden="true" />
                 </IconTooltipButton>
               }
             >
@@ -1676,26 +1737,27 @@ function LayersPanelImpl(
                   onRenamePage?.(id, name);
                 }}
                 onRenameCancel={() => setRenamingPageId(null)}
+                onPageMove={onReorderPages ? movePage : undefined}
+                canDropOnPage={() => {
+                  const ids = dragPayloadRef.current;
+                  return Boolean(
+                    ids?.length &&
+                    onMoveLayersToPage &&
+                    canMoveLayersToPage?.(ids),
+                  );
+                }}
+                onDropOnPage={(pageId) => {
+                  const ids = dragPayloadRef.current;
+                  endTreeDrag();
+                  if (ids) onMoveLayersToPage?.([...ids].reverse(), pageId);
+                }}
+                onPageKeyDown={(id, event) =>
+                  runMenuShortcut(event, pageCommands(id))
+                }
                 renderMenu={
-                  onRenamePage || onDeletePage
+                  onRenamePage || onReorderPages || onDeletePage
                     ? (page) => (
-                        <>
-                          {onRenamePage ? (
-                            <ContextMenuItem
-                              onClick={() => setRenamingPageId(page.id)}
-                            >
-                              {t("layersPanel.menuRename")}
-                            </ContextMenuItem>
-                          ) : null}
-                          {onDeletePage ? (
-                            <ContextMenuItem
-                              disabled={pageRows.length < 2}
-                              onClick={() => requestDeletePage(page.id)}
-                            >
-                              {t("layersPanel.delete")}
-                            </ContextMenuItem>
-                          ) : null}
-                        </>
+                        <ContextCommands groups={pageCommands(page.id)} />
                       )
                     : undefined
                 }
@@ -1738,7 +1800,7 @@ function LayersPanelImpl(
                   toggleSearch();
                 }}
               >
-                <IconSearch aria-hidden="true" />
+                <MagnifyingGlassIcon aria-hidden="true" />
               </IconTooltipButton>
               <Menu>
                 <Tooltip>
@@ -1758,7 +1820,7 @@ function LayersPanelImpl(
                       />
                     }
                   >
-                    <IconAdjustmentsHorizontal aria-hidden="true" />
+                    <MixerHorizontalIcon aria-hidden="true" />
                   </TooltipTrigger>
                   <TooltipPopup>{labels.filterLayers}</TooltipPopup>
                 </Tooltip>
@@ -1997,58 +2059,61 @@ function renderLayerGlyph(
 ) {
   const common = "size-[var(--design-icon-size)]";
   if (layerNodeUsesImageGlyph(node)) {
-    return <IconPhoto className={common} />;
+    return <ImageIcon className={common} />;
   }
   switch (node.type) {
     case "file":
     case "screen":
-      return <IconFile className={common} />;
+      return <FileIcon className={common} />;
     case "frame":
       return (
-        <LayoutLayerGlyph node={node} className={common} fallback={IconFrame} />
+        <LayoutLayerGlyph node={node} className={common} fallback={FrameIcon} />
       );
     case "group":
+      return (
+        <LayoutLayerGlyph node={node} className={common} fallback={GroupIcon} />
+      );
     case "section":
       return (
         <LayoutLayerGlyph
           node={node}
           className={common}
-          fallback={IconSquareDashed}
+          fallback={SectionIcon}
         />
       );
     case "component":
     case "instance":
-      return <IconComponents className={common} />;
+      return <Component1Icon className={common} />;
     case "ellipse":
-      return <IconCircle className={common} />;
+      return <CircleIcon className={common} />;
     case "board-element":
     case "shape":
     case "rectangle":
       return shapeLayerUsesLayoutGlyph(node) ? (
-        <LayoutLayerGlyph node={node} className={common} fallback={IconFrame} />
+        <LayoutLayerGlyph node={node} className={common} fallback={FrameIcon} />
       ) : (
-        <IconSquare className={common} />
+        <SquareIcon className={common} />
       );
     case "vector":
       return <Pencil2Icon className={common} />;
     case "line":
-      return <IconLine className={common} />;
+      return <SlashIcon className={common} />;
     case "arrow":
-      return <IconArrowUpRight className={common} />;
+      return <ArrowTopRightIcon className={common} />;
     case "polygon":
       return <IconTriangle className={common} />;
     case "star":
-      return <IconStar className={common} />;
+      return <StarIcon className={common} />;
     case "text":
       return <TextIcon className={common} />;
     case "image":
-      return <IconPhoto className={common} />;
+      return <ImageIcon className={common} />;
     case "code":
     case "element":
       return node.layout?.isFlexContainer || node.layout?.isGridContainer ? (
-        <LayoutLayerGlyph node={node} className={common} fallback={IconFrame} />
+        <LayoutLayerGlyph node={node} className={common} fallback={FrameIcon} />
       ) : (
-        <IconCode className={common} />
+        <CodeIcon className={common} />
       );
     default:
       return <IconArtboard className={common} />;
@@ -2105,17 +2170,17 @@ function LayoutLayerGlyph({
 }: {
   node: Pick<LayersPanelNode, "layout">;
   className?: string;
-  fallback: typeof IconFrame;
+  fallback: import("react").ComponentType<{ className?: string }>;
 }) {
   if (node.layout?.isGridContainer) {
-    return <IconLayoutGrid className={className} />;
+    return <GridIcon className={className} />;
   }
   if (node.layout?.isFlexContainer) {
     // flex-direction defaults to row when the source doesn't set it.
     return node.layout.flexDirection?.startsWith("column") ? (
-      <IconLayoutRows className={className} />
+      <RowsIcon className={className} />
     ) : (
-      <IconLayoutColumns className={className} />
+      <ColumnsIcon className={className} />
     );
   }
   return <Fallback className={className} />;

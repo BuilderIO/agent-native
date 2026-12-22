@@ -1,0 +1,34 @@
+---
+title: "Compétences pour votre agent de codage"
+description: "Installez les compétences pour que Claude Code, Codex ou un autre agent de codage télécharge une application open source, ajoute un mod et lance votre propre copie."
+---
+
+# Compétences pour votre agent de codage
+
+Les compétences apprennent à votre agent de codage à télécharger une application open source, à la modifier avec un mod et à lancer votre propre copie. Vous faites la demande dans le chat et l'agent suit les étapes.
+
+## Configurer les compétences d'agent {#skills}
+
+Lancez cette commande une fois dans le projet et choisissez votre agent de programmation.
+
+```bash
+npx an-mod skills install
+```
+
+Saisissez une de ces commandes dans le chat. L’agent télécharge la version prévue, applique le mod sur une branche Git distincte et lance l’application. Exécutez uniquement du code de confiance.
+
+```text
+/an-mod t3-code simple-sidebar
+/an-mod opencode opencode-diff-bookmarks
+```
+
+## Autres compétences {#other-skills}
+
+| À essayer dans le chat                                             | Action de l’agent                                                                                                         |
+| ------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------- |
+| [`/an-install excalidraw`](/docs/mod-cli-install/)                 | Prépare une copie modifiable d’Excalidraw et indique son chemin.                                                          |
+| [`/an-mod-search paste table`](/docs/mod-cli-stack/)               | Recherche Paste table et vérifie si le mod contient un correctif du code source.                                          |
+| [`/an-mod-add excalidraw-paste-table`](/docs/mod-cli-stack/#stack) | Applique le correctif sur une branche distincte et affiche les différences.                                               |
+| [`/an-mod-publish my-mod`](/docs/mod-cli-publish/)                 | Regroupe vos modifications sous le nom `my-mod` et affiche la destination. Tout envoi exige votre autorisation explicite. |
+
+Chaque compétence utilise la [Mod CLI](/docs/mod-cli/). Vous pouvez aussi exécuter ces commandes vous-même.

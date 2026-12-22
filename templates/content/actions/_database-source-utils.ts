@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 
 import { fail, isActionContractError } from "@agent-native/core/action";
+import { isTransientDatabaseError } from "@agent-native/core/db";
 import {
   and,
   asc,
@@ -171,6 +172,12 @@ import {
   provisionContentSpaces,
 } from "./_content-spaces.js";
 import {
+  enqueueRowCreatedWebhooks,
+  enqueueSourceSyncedWebhooks,
+  sendQueuedContentWebhooks,
+  type ContentSourceSyncTrigger,
+} from "./_content-webhooks.js";
+import {
   lockDatabaseMemberships,
   lockExistingDatabaseMemberships,
 } from "./_database-membership-lock.js";
@@ -282,6 +289,7 @@ type SourceMetadataRecord = {
   lastReadSuspiciousEmpty?: boolean;
   activeReadSourceRowIds?: string[];
   activeReadStartedAt?: string;
+  initialImportPending?: true;
   sourceFetchState?: "idle" | "fetching" | "error";
   builderContinuationClaimId?: string;
   builderContinuationClaimOffset?: number;
@@ -334,7 +342,12 @@ type ContentDatabaseSourceMetadataMutationPatch = Pick<
     >
   >;
 
+type SourceTransaction = Parameters<
+  Parameters<ReturnType<typeof getDb>["transaction"]>[0]
+>[0];
+
 export async function mutateContentDatabaseSourceMetadata(args: {
+  tx?: SourceTransaction | undefined;
   sourceId: string;
   now: string;
   buildPatch: (
@@ -344,7 +357,7 @@ export async function mutateContentDatabaseSourceMetadata(args: {
     | Promise<ContentDatabaseSourceMetadataMutationPatch>;
   failureMessage?: string;
 }) {
-  const db = getDb();
+  const db = args.tx ?? getDb();
   for (let attempt = 0; attempt < 5; attempt += 1) {
     const [current] = await db
       .select({
@@ -528,6 +541,7 @@ export async function renewBuilderCmsSourceRefreshClaim(args: {
 export const READ_ONLY_SOURCE_REFRESH_CLAIM_LEASE_MS = 2 * 60 * 1000;
 
 export async function claimReadOnlySourceRefresh(args: {
+  requireDetails?: boolean;
   sourceId: string;
   now: string;
 }): Promise<{ claimId: string; metadata: Record<string, unknown> } | null> {
@@ -544,6 +558,8 @@ export async function claimReadOnlySourceRefresh(args: {
         statusCode: 404,
       });
     }
+    if (args.requireDetails && sourceFederation(current)?.role !== "secondary")
+      return null;
     const metadata =
       parseObject<SourceMetadataRecord>(current.metadataJson) ?? {};
     const claimedAt = metadata.readOnlyRefreshClaimedAt
@@ -1506,6 +1522,14 @@ export function builderBodyHydrationFailureEvidence(error: unknown) {
         error.statusCode === 424 ||
         error.statusCode >= 500,
       message: error.message,
+    };
+  }
+  if (isTransientDatabaseError(error)) {
+    return {
+      reason: "transient_read_failure" as const,
+      providerStatus: "database",
+      retryable: true,
+      message: error instanceof Error ? error.message : String(error),
     };
   }
   return {
@@ -5283,15 +5307,7 @@ export async function getContentDatabaseSourceSnapshot(
   if ("deletedAt" in database && database.deletedAt) {
     throw new Error(`Database "${database.id}" not found`);
   }
-  const db = getDb();
-  const [source] = await db
-    .select()
-    .from(schema.contentDatabaseSources)
-    .where(eq(schema.contentDatabaseSources.databaseId, database.id))
-    .orderBy(
-      asc(schema.contentDatabaseSources.createdAt),
-      asc(schema.contentDatabaseSources.id),
-    );
+  const source = await getExistingSource(database.id);
   if (!source) return null;
   return loadSourceSnapshot(source, database, {
     includeHeavyBuilderBodyValues: false,
@@ -5335,34 +5351,7 @@ export async function getContentDatabaseSourceSnapshotForWrite(
   documentIds?: string[],
   comparison: BuilderReviewBodyComparisonOptions = {},
 ): Promise<ContentDatabaseSource | null> {
-  const db = getDb();
-  if (sourceId) {
-    const [source] = await db
-      .select()
-      .from(schema.contentDatabaseSources)
-      .where(
-        and(
-          eq(schema.contentDatabaseSources.id, sourceId),
-          eq(schema.contentDatabaseSources.databaseId, database.id),
-        ),
-      );
-    return source
-      ? loadSourceSnapshot(source, database, {
-          includeHeavyBuilderBodyValues: true,
-          documentIds,
-          hydrateExecutionPayloads: documentIds !== undefined,
-          ...comparison,
-        })
-      : null;
-  }
-  const [source] = await db
-    .select()
-    .from(schema.contentDatabaseSources)
-    .where(eq(schema.contentDatabaseSources.databaseId, database.id))
-    .orderBy(
-      asc(schema.contentDatabaseSources.createdAt),
-      asc(schema.contentDatabaseSources.id),
-    );
+  const source = await getExistingSourceForWrite(database.id, sourceId);
   return source
     ? loadSourceSnapshot(source, database, {
         includeHeavyBuilderBodyValues: true,
@@ -5470,25 +5459,10 @@ async function builderReviewSource(
   database: ContentDatabaseRow | ContentDatabase,
   sourceId?: string | null,
 ): Promise<ContentDatabaseSourceRowDb | undefined> {
-  const db = getDb();
-  const [source] = sourceId
-    ? await db
-        .select()
-        .from(schema.contentDatabaseSources)
-        .where(
-          and(
-            eq(schema.contentDatabaseSources.id, sourceId),
-            eq(schema.contentDatabaseSources.databaseId, database.id),
-          ),
-        )
-    : await db
-        .select()
-        .from(schema.contentDatabaseSources)
-        .where(eq(schema.contentDatabaseSources.databaseId, database.id))
-        .orderBy(
-          asc(schema.contentDatabaseSources.createdAt),
-          asc(schema.contentDatabaseSources.id),
-        );
+  const source = await getExistingSourceForWrite(
+    database.id,
+    sourceId ?? undefined,
+  );
   return source;
 }
 
@@ -5646,15 +5620,7 @@ export async function getAllContentDatabaseSourceSnapshots(
   if ("deletedAt" in database && database.deletedAt) {
     throw new Error(`Database "${database.id}" not found`);
   }
-  const db = getDb();
-  const sources = await db
-    .select()
-    .from(schema.contentDatabaseSources)
-    .where(eq(schema.contentDatabaseSources.databaseId, database.id))
-    .orderBy(
-      asc(schema.contentDatabaseSources.createdAt),
-      asc(schema.contentDatabaseSources.id),
-    );
+  const sources = await orderedDatabaseSources(database.id);
   return Promise.all(
     sources.map((source) => {
       return loadSourceSnapshot(source, database, {
@@ -6216,22 +6182,10 @@ async function loadSourceSnapshot(
   let isPrimarySource = true;
   let taggedSourceByDocumentId = new Map<string, string>();
   if (isBuilderSource) {
-    const dbSources = await db
-      .select({
-        id: schema.contentDatabaseSources.id,
-        sourceName: schema.contentDatabaseSources.sourceName,
-      })
-      .from(schema.contentDatabaseSources)
-      .where(eq(schema.contentDatabaseSources.databaseId, database.id))
-      // Same (createdAt, id) ordering as getExistingSource /
-      // getContentDatabaseSourceSnapshot, so "primary" here is definitionally
-      // the same source the write path treats as primary — never a different
-      // pick on a createdAt tie.
-      .orderBy(
-        asc(schema.contentDatabaseSources.createdAt),
-        asc(schema.contentDatabaseSources.id),
-      );
-    isPrimarySource = dbSources[0]?.id === source.id;
+    const dbSources = await orderedDatabaseSources(database.id);
+    isPrimarySource =
+      dbSources[0]?.id === source.id &&
+      sourceFederation(source)?.role !== "secondary";
     const otherSourceIds = dbSources
       .map((row) => row.id)
       .filter((id) => id !== source.id);
@@ -6742,6 +6696,7 @@ export function serializeBuilderCmsSourceReadMetadataRecord(args: {
   builderModelFields?: BuilderCmsModelFieldSummary[];
   existingMetadataJson?: string | null;
   completedBuilderContinuationClaimId?: string;
+  initialImport?: boolean;
 }) {
   const existingMetadata = parseObject<SourceMetadataRecord>(
     args.existingMetadataJson,
@@ -6783,6 +6738,19 @@ export function serializeBuilderCmsSourceReadMetadataRecord(args: {
           ? "error"
           : "idle"),
   };
+  const readCompleted =
+    metadata.sourceFetchState === "idle" &&
+    args.readState === "live" &&
+    args.suspiciousEmpty !== true;
+  if (
+    !readCompleted &&
+    (args.initialImport === true ||
+      existingMetadata?.initialImportPending === true)
+  ) {
+    metadata.initialImportPending = true;
+  } else {
+    delete metadata.initialImportPending;
+  }
   if (
     args.completedBuilderContinuationClaimId &&
     existingMetadata?.builderContinuationClaimId ===
@@ -8440,6 +8408,11 @@ export async function resyncMockSourceSnapshot(args: {
   source: ContentDatabaseSourceRowDb;
   now: string;
 }) {
+  if (
+    args.source.sourceTable === args.database.id &&
+    sourceFederation(args.source)?.role === "primary"
+  )
+    return;
   const { properties, response } = await sourceSetupPayload(args.database.id);
   const db = getDb();
 
@@ -8683,6 +8656,7 @@ export async function importBuilderCmsEntriesAsDatabaseItems(args: {
   existingSourceRows?: ContentDatabaseSourceRecordRowDb[];
   skipTitleDedup?: boolean;
   unmatchedDocumentIds?: ReadonlySet<string>;
+  rowCreatedWebhooks?: boolean;
 }): Promise<{
   imported: number;
   importedEntriesByDocumentId: Map<string, BuilderCmsSourceEntry>;
@@ -8993,6 +8967,7 @@ export async function importBuilderCmsEntriesAsDatabaseItems(args: {
             builderEntriesByDocumentId: importedEntriesByDocumentId,
           });
           const insertedItemIds = new Set<string>();
+          let webhookEvents = 0;
           await db.transaction(async (tx) => {
             for (const chunk of chunks(
               documentRows,
@@ -9027,7 +9002,25 @@ export async function importBuilderCmsEntriesAsDatabaseItems(args: {
               args.now,
               args.database.ownerEmail,
             );
+            if (args.rowCreatedWebhooks) {
+              webhookEvents = await enqueueRowCreatedWebhooks(
+                tx as unknown as ReturnType<typeof getDb>,
+                itemRows.flatMap((item) =>
+                  item.id && insertedItemIds.has(item.id)
+                    ? [
+                        {
+                          database: args.database,
+                          itemId: item.id,
+                          documentId: item.documentId,
+                        },
+                      ]
+                    : [],
+                ),
+                "sync",
+              );
+            }
           });
+          sendQueuedContentWebhooks(webhookEvents);
 
           const importedItems: ContentDatabaseItem[] = itemRows
             .filter((item) => insertedItemIds.has(item.id!))
@@ -9125,6 +9118,7 @@ export async function resyncBuilderCmsSourceSnapshot(args: {
   runFullRefresh?: boolean;
   finishPagination?: boolean;
   refreshClaimId?: string;
+  trigger?: ContentSourceSyncTrigger;
 }) {
   const setupPromise = sourceSetupPayload(args.database.id);
   const db = getDb();
@@ -9144,6 +9138,7 @@ export async function resyncBuilderCmsSourceSnapshot(args: {
     sourceMetadata.lastReadNextOffset > 0
       ? sourceMetadata.lastReadNextOffset
       : 0;
+  const continuesInitialImport = sourceMetadata.initialImportPending === true;
   const existingFields = await db
     .select()
     .from(schema.contentDatabaseSourceFields)
@@ -9328,6 +9323,32 @@ export async function resyncBuilderCmsSourceSnapshot(args: {
       importedEntriesByDocumentId,
     });
   let importedEntriesByDocumentId = new Map<string, BuilderCmsSourceEntry>();
+  let importedRows = 0;
+  const reportSync = async (state: "synced" | "partial") => {
+    const queued = await enqueueSourceSyncedWebhooks(getDb(), {
+      database: args.database,
+      source: {
+        id: args.source.id,
+        type: args.source.sourceType,
+        name: args.source.sourceName,
+      },
+      trigger: args.trigger ?? "manual",
+      state,
+      firstImport: continuesInitialImport,
+      created: importedRows,
+      updated: null,
+      renamed: 0,
+      trashed: 0,
+      remaining: state === "partial" ? null : 0,
+    }).catch((error: unknown) => {
+      console.warn(
+        "[builder-cms-source] couldn't queue the refresh's source.synced webhooks:",
+        error instanceof Error ? error.message : String(error),
+      );
+      return 0;
+    });
+    sendQueuedContentWebhooks(queued);
+  };
   if (builderRead.state === "live") {
     const matchedBeforeImport = matchSettledEntries();
     const importResult = await importBuilderCmsEntriesAsDatabaseItems({
@@ -9342,8 +9363,10 @@ export async function resyncBuilderCmsSourceSnapshot(args: {
           .map((item) => item.document.id)
           .filter((documentId) => !matchedBeforeImport.has(documentId)),
       ),
+      rowCreatedWebhooks: !continuesInitialImport,
     });
     importedEntriesByDocumentId = importResult.importedEntriesByDocumentId;
+    importedRows = importResult.imported;
     if (importResult.imported > 0) {
       const existingItemIds = new Set(response.items.map((item) => item.id));
       const importedItems = importResult.importedItems.filter(
@@ -9495,6 +9518,7 @@ export async function resyncBuilderCmsSourceSnapshot(args: {
       activeReadStartedAt: readStartedAt,
       refreshClaimId: args.refreshClaimId,
     });
+    await reportSync(hasMore ? "partial" : "synced");
     return;
   }
 
@@ -9589,6 +9613,7 @@ export async function resyncBuilderCmsSourceSnapshot(args: {
     syncState: "idle",
     refreshClaimId: args.refreshClaimId,
   });
+  await reportSync("synced");
 }
 
 function valueText(value: DocumentPropertyValue) {
@@ -9806,6 +9831,7 @@ export async function insertSecondarySource(args: {
 }
 
 export async function storeSecondarySourceRows(args: {
+  tx?: SourceTransaction | undefined;
   sourceId: string;
   ownerEmail: string;
   sourceType: ContentDatabaseSourceType;
@@ -9824,7 +9850,7 @@ export async function storeSecondarySourceRows(args: {
     sourceRowIds.length > 0
       ? inArray(schema.contentDatabaseSourceRows.sourceRowId, sourceRowIds)
       : undefined;
-  await db.transaction(async (tx) => {
+  const write = async (tx: SourceTransaction) => {
     if (args.refreshClaimId) {
       const [claimed = null] = await tx
         .select({ metadataJson: schema.contentDatabaseSources.metadataJson })
@@ -9902,10 +9928,13 @@ export async function storeSecondarySourceRows(args: {
         updatedAt: args.now,
       })),
     );
-  });
+  };
+  if (args.tx) await write(args.tx);
+  else await db.transaction(write);
 }
 
 export async function seedSecondarySourceFields(args: {
+  tx?: SourceTransaction | undefined;
   sourceId: string;
   ownerEmail: string;
   sourceType?: ContentDatabaseSourceType;
@@ -9913,7 +9942,7 @@ export async function seedSecondarySourceFields(args: {
   sampleEntry?: BuilderCmsSourceEntry | undefined;
   now: string;
 }) {
-  const db = getDb();
+  const db = args.tx ?? getDb();
   const existingFields = await db
     .select()
     .from(schema.contentDatabaseSourceFields)
@@ -10023,6 +10052,7 @@ export async function updateBuilderCmsSourceReadMetadata(args: {
   builderModelFields?: BuilderCmsModelFieldSummary[] | undefined;
   suspiciousEmpty?: boolean;
   refreshClaimId?: string | undefined;
+  initialImport?: boolean;
 }) {
   const db = getDb();
   for (let attempt = 0; attempt < 5; attempt += 1) {
@@ -10075,6 +10105,7 @@ export async function updateBuilderCmsSourceReadMetadata(args: {
         builderModelFields: args.builderModelFields,
         existingMetadataJson: currentSource.metadataJson,
         completedBuilderContinuationClaimId: args.refreshClaimId,
+        initialImport: args.initialImport === true,
       }),
     });
     const updated = await db
@@ -10118,6 +10149,7 @@ export async function updateBuilderCmsSourceReadMetadata(args: {
 }
 
 export async function updateReadOnlySourceMetadata(args: {
+  tx?: SourceTransaction | undefined;
   sourceId: string;
   sourceType: ContentDatabaseSourceType;
   sourceTable: string;
@@ -10129,6 +10161,7 @@ export async function updateReadOnlySourceMetadata(args: {
   refreshClaimId?: string;
 }) {
   await mutateContentDatabaseSourceMetadata({
+    tx: args.tx,
     sourceId: args.sourceId,
     now: args.now,
     buildPatch: (current) => {
@@ -10159,21 +10192,64 @@ export async function updateReadOnlySourceMetadata(args: {
   });
 }
 
-export async function getExistingSource(databaseId: string) {
-  const db = getDb();
-  const [source] = await db
+export function sourceFederation(source: { metadataJson: string | null }) {
+  return normalizeSourceFederation(
+    parseObject<SourceMetadataRecord>(source.metadataJson)?.federation,
+  );
+}
+
+export function assertCompatibleLocalJoin(
+  source: {
+    sourceType: string;
+    sourceTable: string;
+    databaseId: string;
+    metadataJson: string | null;
+  },
+  side: { keyField: string; normalizationFormula: string },
+) {
+  if (
+    source.sourceType !== "mock-local" ||
+    source.sourceTable !== source.databaseId
+  )
+    return;
+  const current = sourceFederation(source);
+  if (
+    current?.role === "primary" &&
+    (current.keyField !== side.keyField ||
+      current.join.normalizationFormula !== side.normalizationFormula)
+  ) {
+    fail(
+      "Use the same match field and formula as the other sources in this collection.",
+      {
+        errorCode: "source_join_mismatch",
+        statusCode: 409,
+      },
+    );
+  }
+}
+
+async function orderedDatabaseSources(databaseId: string) {
+  const sources = await getDb()
     .select()
     .from(schema.contentDatabaseSources)
     .where(eq(schema.contentDatabaseSources.databaseId, databaseId))
-    // Oldest-first so "the source" is deterministically the primary, matching
-    // getContentDatabaseSourceSnapshot. Without this, a multi-source database
-    // could resolve a non-primary source when a caller omits sourceId. The `id`
-    // tie-break keeps the choice stable when two sources share a createdAt
-    // timestamp (no uniqueness guarantee on created_at).
     .orderBy(
       asc(schema.contentDatabaseSources.createdAt),
       asc(schema.contentDatabaseSources.id),
     );
+  const local = sources.findIndex(
+    (source) =>
+      source.createdAt === sources[0]?.createdAt &&
+      source.sourceType === "mock-local" &&
+      source.sourceTable === databaseId &&
+      sourceFederation(source)?.role === "primary",
+  );
+  if (local > 0) sources.unshift(...sources.splice(local, 1));
+  return sources;
+}
+
+export async function getExistingSource(databaseId: string) {
+  const [source] = await orderedDatabaseSources(databaseId);
   return source ?? null;
 }
 

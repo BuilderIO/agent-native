@@ -68,7 +68,7 @@ vi.mock("@agent-native/core/client/hooks", () => {
       data:
         name === "get-design"
           ? mocks.metadata.current
-          : name === "get-design-access-status"
+          : name === "get-resource-access-status"
             ? mocks.access.current.data
             : undefined,
       error: null,
@@ -76,7 +76,7 @@ vi.mock("@agent-native/core/client/hooks", () => {
       isLoading: false,
       isFetching: false,
       dataUpdatedAt:
-        name === "get-design-access-status"
+        name === "get-resource-access-status"
           ? mocks.access.current.updatedAt
           : 1,
       status: "success",
@@ -950,7 +950,7 @@ describe("an open design whose read is lost", () => {
       expect(mocks.reads).toHaveLength(sourceReads);
 
       await readReturns(lostRead, {
-        data: { exists: true, hasAccess: true, signedIn: true },
+        data: { state: "allowed", role: "editor" },
         updatedAt: 2,
       });
       expect(access().design).toBe(open);
@@ -965,7 +965,7 @@ describe("an open design whose read is lost", () => {
     expect(access().design).not.toBeNull();
 
     await readReturns(undefined, {
-      data: { exists: true, hasAccess: false, signedIn: true },
+      data: { state: "denied", canRequest: true },
       updatedAt: 2,
     });
 

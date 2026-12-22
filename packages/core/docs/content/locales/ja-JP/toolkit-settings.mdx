@@ -170,6 +170,12 @@ buildSettingsRoute("model", null, { anchor: "limits" }); // /settings/model#limi
 
 オーナーと管理者は、組織のプロバイダーキーと Builder.io 接続を優先して使い、自分のものは予備として使います。メンバーは自分のものを優先します。キーを保存するとき、オーナーと管理者は既定で組織用に保存し、**個人** を選ぶこともできます。メンバーは個人用に保存します。
 
+### 自分の画面から Builder.io に接続する {#builder-connect-flow}
+
+`@agent-native/toolkit/app/settings` の `useBuilderStatus` と `useBuilderConnectFlow` を使うと、アプリ独自の画面に Builder.io 接続ボタンを配置できます。`useBuilderStatus` は接続が設定されているかを返し、`useBuilderConnectFlow` は接続ポップアップを開く `start()` を返します。
+
+特定の接続を指定する必要がない限り、`scope` を付けずに `start()` を呼び出してください。その場合、サーバーは上の表に従ってロールで接続先を選びます。オーナーと管理者は組織として接続し、メンバーは個人として接続します。オーナーや管理者が `scope: "personal"` を渡すと拒否されます。すべてのユーザーが一人だけの組織を所有するアプリでは、全ユーザーがオーナーになるため、`scope` を省略すると、各ユーザーの接続はその組織の接続になります。
+
 ## UX の基準 {#ux-standard}
 
 - 長期的に使う設定は設定ページに置きます。エージェントのサイドバーには設定を直接表示せず、該当ページへのリンクを置きます。

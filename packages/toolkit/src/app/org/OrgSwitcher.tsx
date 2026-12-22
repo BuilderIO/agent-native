@@ -83,6 +83,7 @@ import {
 } from "react";
 import { Link, useNavigate } from "react-router";
 
+import { personInitials } from "../shared/person-initials.js";
 import { toast } from "../shared/toast.js";
 
 export interface OrgSwitcherUtilityLink {
@@ -218,6 +219,7 @@ function BuilderCreditMeter({
       enabled: Boolean(org?.email),
       staleTime: 30_000,
       refetchInterval: 60_000,
+      priority: "low",
       // The 60s poll is the retry; retrying a Builder outage multiplies it.
       retry: false,
     },
@@ -387,17 +389,6 @@ function nameFromEmail(email: string | null | undefined): string {
     .filter(Boolean)
     .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
     .join(" ");
-}
-
-function initials(name: string): string {
-  return (
-    name
-      .split(/[ @._-]+/)
-      .filter(Boolean)
-      .slice(0, 2)
-      .map((part) => part[0]?.toUpperCase())
-      .join("") || "?"
-  );
 }
 
 function isApplePlatform(): boolean {
@@ -694,7 +685,7 @@ export function OrgSwitcher({
     <Avatar
       name={displayName}
       src={avatarUrl}
-      fallback={initials(displayName)}
+      fallback={personInitials(displayName)}
       className={cn(AVATAR_CLASS, compact ? "size-6" : "size-7")}
     />
   );

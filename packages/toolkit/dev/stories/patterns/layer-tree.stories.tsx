@@ -35,6 +35,7 @@ import {
   MenuPopup,
   MenuItem,
 } from "../../../src/ui/base-ui/menu.js";
+import { interactionHint } from "./interaction-hint.js";
 import { LargeDocumentPanel } from "./layer-tree-document.js";
 import guide from "./layer-tree.docs.md?raw";
 
@@ -208,6 +209,11 @@ const meta = {
 export default meta;
 export const DesignPanel: StoryObj = {};
 export const KeyboardEditing: StoryObj = {
+  decorators: [
+    interactionHint(
+      "Select a layer, then use the arrow keys to navigate its hierarchy.",
+    ),
+  ],
   play: async ({ canvas, userEvent }) => {
     const tree = canvas.getByRole("tree");
     const row = (name: string) => within(tree).getByRole("treeitem", { name });
@@ -350,6 +356,11 @@ export const RightToLeft: StoryObj = {
 };
 
 export const Typeahead: StoryObj = {
+  decorators: [
+    interactionHint(
+      "Focus the tree and type Logo to jump to the matching layer.",
+    ),
+  ],
   play: async ({ canvas, userEvent }) => {
     const row = (name: string) => canvas.getByRole("treeitem", { name });
     row("Home").focus();
@@ -372,6 +383,9 @@ export const Typeahead: StoryObj = {
   },
 };
 export const RowActions: StoryObj = {
+  decorators: [
+    interactionHint("Hover a layer to reveal visibility and lock actions."),
+  ],
   play: async ({ canvas, userEvent }) => {
     const row = canvas.getByRole("treeitem", { name: "Eyebrow" });
     await userEvent.click(row);
@@ -398,6 +412,9 @@ export const RowActions: StoryObj = {
 
 /** A caller-supplied, single-pointer alternative to dragging uses the same move operations. */
 export const ArrangeMenu: StoryObj = {
+  decorators: [
+    interactionHint("Select Logo, then open its Arrange menu to move it down."),
+  ],
   render: () => <Panel arrange />,
   play: async ({ canvas, userEvent }) => {
     const logo = canvas.getByRole("treeitem", { name: "Logo" });
@@ -414,6 +431,11 @@ export const ArrangeMenu: StoryObj = {
 
 export const LargeDocument: StoryObj = { render: () => <LargeDocumentPanel /> };
 export const ReorderExpandedSection: StoryObj = {
+  decorators: [
+    interactionHint(
+      "Select Section 1 and press Alt + ↓ to move the whole expanded section.",
+    ),
+  ],
   ...LargeDocument,
   play: async ({ canvas, userEvent }) => {
     const tree = canvas.getByRole("tree", { name: "Document layers" });
@@ -450,6 +472,11 @@ export const DeepHierarchy: StoryObj = {
   },
 };
 export const NavigateLargeDocument: StoryObj = {
+  decorators: [
+    interactionHint(
+      "Focus Section 1, then press Shift + Page Down to extend the selection.",
+    ),
+  ],
   render: () => <LargeDocumentPanel />,
   play: async ({ canvas, userEvent }) => {
     const tree = canvas.getByRole("tree", { name: "Document layers" });
@@ -528,6 +555,11 @@ export const NavigateLargeDocument: StoryObj = {
 
 /** A range starts at the focused group when its previous anchor is collapsed. */
 export const RangeAfterCollapse: StoryObj = {
+  decorators: [
+    interactionHint(
+      "Collapse Section 1 before extending the selection with Shift + ↓.",
+    ),
+  ],
   render: () => <LargeDocumentPanel />,
   play: async ({ canvas, userEvent }) => {
     const tree = within(canvas.getByRole("tree", { name: "Document layers" }));
@@ -672,7 +704,10 @@ function HostManagedPanel() {
         }}
         getActionLabel={(action, item) => names[action] + " " + item.name}
       />
-      <ul aria-label="Host events" className="type-body-small text-fg-muted">
+      <ul
+        aria-label="Host events"
+        className="type-body-small space-y-1 border-t border-line px-3 py-2 text-fg-muted"
+      >
         {events.map((text, i) => (
           <li key={i}>{text}</li>
         ))}
@@ -720,6 +755,7 @@ export const EditableValues: StoryObj = {
     return (
       <LayerTree
         aria-label="Tokens"
+        className="max-w-80 rounded-card border border-line py-1"
         items={items}
         defaultExpanded={["group"]}
         getActionLabel={(action) => action}

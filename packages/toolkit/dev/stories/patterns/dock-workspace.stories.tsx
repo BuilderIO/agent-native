@@ -2,8 +2,10 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import * as React from "react";
 import { expect, within, waitFor } from "storybook/test";
 
+import { Button } from "../../../src/ui/base-ui/button.js";
 import {
   DockWorkspace,
+  moveDockTab,
   type DockLayout,
 } from "../../../src/ui/base-ui/dock-workspace.js";
 import { Input } from "../../../src/ui/base-ui/input.js";
@@ -27,10 +29,46 @@ const initial: DockLayout = {
     active: "inspector",
   },
 };
-function Example({ nested = false }: { nested?: boolean }) {
+function Example({
+  nested = false,
+  showPlacement = false,
+}: {
+  nested?: boolean;
+  showPlacement?: boolean;
+}) {
   const [layout, setLayout] = React.useState(initial);
   return (
-    <div style={{ blockSize: 320, inlineSize: "min(100%, 640px)" }}>
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        blockSize: showPlacement ? 244 : 320,
+        inlineSize: nested ? "min(100%, 860px)" : "min(100%, 640px)",
+      }}
+    >
+      {showPlacement && (
+        <div className="mb-3 flex items-center justify-between gap-3">
+          <span className="type-label">
+            {layout.type === "group" ? "One tab group" : "Split panels"}
+          </span>
+          <Button
+            variant="surface"
+            color="gray"
+            size="sm"
+            onClick={() =>
+              setLayout(
+                layout.type === "group"
+                  ? initial
+                  : moveDockTab(layout, "inspector", "layers", "center"),
+              )
+            }
+          >
+            {layout.type === "group"
+              ? "Restore split"
+              : "Dock Inspector with Layers"}
+          </Button>
+        </div>
+      )}
       <DockWorkspace
         label={nested ? "Outer workspace" : "Workspace panels"}
         layout={layout}
@@ -43,20 +81,30 @@ function Example({ nested = false }: { nested?: boolean }) {
             content: nested ? (
               <Example />
             ) : (
-              <Input aria-label="Filter layers" placeholder="Filter layers" />
+              <div className="grid gap-3 p-3">
+                <Input aria-label="Filter layers" placeholder="Filter layers" />
+                <span className="type-label">Frame</span>
+              </div>
             ),
           },
           {
             id: "assets",
             label: "Assets",
             content: (
-              <Input aria-label="Filter assets" placeholder="Filter assets" />
+              <div className="p-3">
+                <Input aria-label="Filter assets" placeholder="Filter assets" />
+              </div>
             ),
           },
           {
             id: "inspector",
             label: "Inspector",
-            content: <Input aria-label="Layer name" defaultValue="Frame" />,
+            content: (
+              <label className="grid gap-1 p-3 text-xs">
+                Layer name
+                <Input aria-label="Layer name" defaultValue="Frame" />
+              </label>
+            ),
           },
         ]}
       />
@@ -77,7 +125,8 @@ export default {
   },
 } satisfies Meta;
 export const Playground: StoryObj = {
-  play: async ({ canvas, canvasElement }) => {
+  render: () => <Example showPlacement />,
+  play: async ({ canvas, canvasElement, userEvent }) => {
     const assets = canvas.getByRole("tab", { name: "Assets" });
     assets.scrollIntoView({ block: "nearest", inline: "nearest" });
     const { left, width, top, bottom } = assets.getBoundingClientRect();
@@ -88,6 +137,17 @@ export const Playground: StoryObj = {
       );
       await expect(hit?.closest('[role="tab"]')).toBe(assets);
     }
+    await userEvent.click(
+      canvas.getByRole("button", { name: "Dock Inspector with Layers" }),
+    );
+    await expect(canvas.getAllByRole("tablist")).toHaveLength(1);
+    await expect(
+      canvas.getByRole("tab", { name: "Inspector", selected: true }),
+    ).toBeVisible();
+    await userEvent.click(
+      canvas.getByRole("button", { name: "Restore split" }),
+    );
+    await expect(canvas.getAllByRole("tablist")).toHaveLength(2);
   },
 };
 export const KeyboardPlacement: StoryObj = {
@@ -181,7 +241,7 @@ export const OverflowingTabs: StoryObj = {
       active: "Layers",
     }));
     return (
-      <div style={{ inlineSize: "min(100%, 280px)", blockSize: 160 }}>
+      <div style={{ inlineSize: "min(100%, 312px)", blockSize: 160 }}>
         <DockWorkspace
           layout={layout}
           onLayoutChange={setLayout}
@@ -190,10 +250,12 @@ export const OverflowingTabs: StoryObj = {
             id: label,
             label,
             content: (
-              <Input
-                aria-label={`Filter ${label}`}
-                placeholder={`Filter ${label}`}
-              />
+              <div className="p-3">
+                <Input
+                  aria-label={`Filter ${label}`}
+                  placeholder={`Filter ${label}`}
+                />
+              </div>
             ),
           }))}
         />

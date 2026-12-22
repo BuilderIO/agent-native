@@ -166,6 +166,7 @@ export interface ElementInfo {
   runtimeComponent?: RuntimeComponentIdentity;
   id?: string;
   sourceId?: string;
+  textFromData?: string;
   provenance?: ElementProvenance;
   pendingNodeId?: string;
   repeat?: {
@@ -187,6 +188,7 @@ export interface ElementInfo {
   classes: string[];
   computedStyles: Record<string, string>;
   inlineStyles?: Record<string, string>;
+  mixedTokenStyles?: string[];
   authoredSizeStyles?: Partial<Record<"width" | "height", string>>;
   primitiveKind?: string;
   isGroup?: boolean;

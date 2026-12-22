@@ -1,0 +1,245 @@
+{
+  "totals": {
+    "opened": 26,
+    "marker": 26,
+    "dimensions": 26,
+    "layerTypes": 26,
+    "depth": 26
+  },
+  "results": [
+    {
+      "id": "1layer",
+      "opened": true,
+      "marker": true,
+      "dimensions": true,
+      "layerTypes": true,
+      "depth": true,
+      "sha256": "9ab707dbba3570744d358eb421e207fdc4d33bb7d4088b999479e7e86431f021"
+    },
+    {
+      "id": "2layers",
+      "opened": true,
+      "marker": true,
+      "dimensions": true,
+      "layerTypes": true,
+      "depth": true,
+      "sha256": "4a35be083888d7286594857a8c45d5df8b35f6b0db89020fd20c657246fd484e"
+    },
+    {
+      "id": "300dpi",
+      "opened": true,
+      "marker": true,
+      "dimensions": true,
+      "layerTypes": true,
+      "depth": true,
+      "sha256": "5ba586e72bf1dbed6991cf44b0c99805524509548d2a54407cf580fcb621a88c"
+    },
+    {
+      "id": "adjustment-mask",
+      "opened": true,
+      "marker": true,
+      "dimensions": true,
+      "layerTypes": true,
+      "depth": true,
+      "sha256": "c890f34876a201d3c8d553b4346ea6e83cfd988231c8a723b96d693c00361833"
+    },
+    {
+      "id": "adjustment_clipping",
+      "opened": true,
+      "marker": true,
+      "dimensions": true,
+      "layerTypes": true,
+      "depth": true,
+      "sha256": "bba4bfb9e90f8345fdec1c52502c1c5c7ee9250192ad7493927e2a4ff92a0eb5"
+    },
+    {
+      "id": "artboard",
+      "opened": true,
+      "marker": true,
+      "dimensions": true,
+      "layerTypes": true,
+      "depth": true,
+      "sha256": "a1e800a3c871804eac9ae715fb2f1f28dae4dd9db2e7049983893849b2eb4e0b"
+    },
+    {
+      "id": "blend-and-clipping",
+      "opened": true,
+      "marker": true,
+      "dimensions": true,
+      "layerTypes": true,
+      "depth": true,
+      "sha256": "3199025280ac7d99af347a046a700b0968545cae8ad7e8bddb96a7ea7d4e6122"
+    },
+    {
+      "id": "brightnesscontrast_rgb",
+      "opened": true,
+      "marker": true,
+      "dimensions": true,
+      "layerTypes": true,
+      "depth": true,
+      "sha256": "1bae70a3b816d2adeada3e8dcfb6ca061481c73e14503ac09b67c3850eb20e41"
+    },
+    {
+      "id": "clipping-mask",
+      "opened": true,
+      "marker": true,
+      "dimensions": true,
+      "layerTypes": true,
+      "depth": true,
+      "sha256": "33df3d086418601c148a2aa4d91e73fe389f67cb5b57f2c98a970cb4b2e3490d"
+    },
+    {
+      "id": "curves_rgb",
+      "opened": true,
+      "marker": true,
+      "dimensions": true,
+      "layerTypes": true,
+      "depth": true,
+      "sha256": "bef85067628cbb704c49a615438ba8db1f6311e6faf8e15b5d4f7a4e69f28a04"
+    },
+    {
+      "id": "exposure_rgb",
+      "opened": true,
+      "marker": true,
+      "dimensions": true,
+      "layerTypes": true,
+      "depth": true,
+      "sha256": "e23305698359f1353dcb2fa4b9fda675da890e64bc9db73f60585385fc0d15c5"
+    },
+    {
+      "id": "huesaturation_rgb",
+      "opened": true,
+      "marker": true,
+      "dimensions": true,
+      "layerTypes": true,
+      "depth": true,
+      "sha256": "ab9bb1a91d6e77979f22f68074d7d66ff6861f65f9412c5de04f9bf870caf416"
+    },
+    {
+      "id": "invert_rgb",
+      "opened": true,
+      "marker": true,
+      "dimensions": true,
+      "layerTypes": true,
+      "depth": true,
+      "sha256": "5ddb4557c058be19a56350442b0d05a853ec272a017df7389c4fa20cc3a15e5f"
+    },
+    {
+      "id": "levels_rgb",
+      "opened": true,
+      "marker": true,
+      "dimensions": true,
+      "layerTypes": true,
+      "depth": true,
+      "sha256": "0dbbaf1456dd1a20c33089a4cec627fb7f24121b148aac7a9aac998c99af12de"
+    },
+    {
+      "id": "masks",
+      "opened": true,
+      "marker": true,
+      "dimensions": true,
+      "layerTypes": true,
+      "depth": true,
+      "sha256": "19d8551d2401989581ed541d8afb2a4f7b9ff9808c83747df0c76633f16ed841"
+    },
+    {
+      "id": "opacity-fill",
+      "opened": true,
+      "marker": true,
+      "dimensions": true,
+      "layerTypes": true,
+      "depth": true,
+      "sha256": "3dba83fdd81b1092ef264691e739600dd6a6022080dd0be3bedeb10d6cae4335"
+    },
+    {
+      "id": "patterns",
+      "opened": true,
+      "marker": true,
+      "dimensions": true,
+      "layerTypes": true,
+      "depth": true,
+      "sha256": "0d428be47245c30431b301a795a57ad1031e6a4407a3df7d29e628ac232180e2"
+    },
+    {
+      "id": "pen-text",
+      "opened": true,
+      "marker": true,
+      "dimensions": true,
+      "layerTypes": true,
+      "depth": true,
+      "sha256": "723db3ef6c0e13dec945e3edb81f80ec0afd6f4b82f5768d592a5e025a56a233"
+    },
+    {
+      "id": "placedLayer",
+      "opened": true,
+      "marker": true,
+      "dimensions": true,
+      "layerTypes": true,
+      "depth": true,
+      "sha256": "1d351c9e51546fd3e7824e18e8d98a3c3364bef30026eca0537663d4215714c6"
+    },
+    {
+      "id": "semi-transparent-layers",
+      "opened": true,
+      "marker": true,
+      "dimensions": true,
+      "layerTypes": true,
+      "depth": true,
+      "sha256": "5dd8162aa3cc75c80ba5aff55aad67f78f5a07d9bd33a0c93b06ff11b7b8db13"
+    },
+    {
+      "id": "smart-object-v8",
+      "opened": true,
+      "marker": true,
+      "dimensions": true,
+      "layerTypes": true,
+      "depth": true,
+      "sha256": "a643c92736c4aba4fbacc7eb37de19aa0017b80cb805f219047e95441f19a27f"
+    },
+    {
+      "id": "stroke-center",
+      "opened": true,
+      "marker": true,
+      "dimensions": true,
+      "layerTypes": true,
+      "depth": true,
+      "sha256": "bc42c21b1bdd836929146a6ac8644f88fdcec5368311b05f09408935e985c64e"
+    },
+    {
+      "id": "text",
+      "opened": true,
+      "marker": true,
+      "dimensions": true,
+      "layerTypes": true,
+      "depth": true,
+      "sha256": "8906332ef7804c4066c496ae16038ae3b23735bde278a283249db7eafa9d92d9"
+    },
+    {
+      "id": "threshold_rgb",
+      "opened": true,
+      "marker": true,
+      "dimensions": true,
+      "layerTypes": true,
+      "depth": true,
+      "sha256": "36b1c3f14cd2b2674a5bed1804b3f375bd6d68e601d4f44d067f56e6420a8682"
+    },
+    {
+      "id": "transparentbg-gimp",
+      "opened": true,
+      "marker": true,
+      "dimensions": true,
+      "layerTypes": true,
+      "depth": true,
+      "sha256": "3c6eb76b7c5561aad3f184384fbb88ea32f63c4eb943d5bac81fda21a031305f"
+    },
+    {
+      "id": "vector-mask",
+      "opened": true,
+      "marker": true,
+      "dimensions": true,
+      "layerTypes": true,
+      "depth": true,
+      "sha256": "4a2bdf4228ff842365294b3f87908e1ae23e566cdc38b7a99ea526aee74740c2"
+    }
+  ]
+}

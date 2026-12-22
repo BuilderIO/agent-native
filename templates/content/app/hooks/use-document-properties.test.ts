@@ -1061,6 +1061,93 @@ describe("useConfigureDocumentProperty", () => {
     );
   });
 
+  describe("after a property is added", () => {
+    const key = [
+      "action",
+      "get-content-database",
+      { documentId: "database-page-1" },
+    ];
+
+    function useCollectionConfigureSetup() {
+      const queryClient = new QueryClient();
+      queryClient.setQueryData(key, {
+        database: { id: "database-1" },
+        mutationContract: {
+          target: {
+            spaceId: "space-1",
+            databaseId: "database-1",
+            databaseDocumentId: "database-page-1",
+          },
+          schemaRevision: "S0",
+        },
+        configurationRevision: "C0",
+        properties: [],
+        items: [],
+      });
+      useQueryClient.mockReturnValue(queryClient);
+      useActionMutation.mockReturnValue({ mutateAsync: vi.fn() });
+      useConfigureDocumentProperty("database-page-1", "database-1");
+      const options = useActionMutation.mock.lastCall?.[1] as
+        | { onSuccess: (data: unknown) => void }
+        | undefined;
+      if (!options) throw new Error("The hook made no mutation.");
+      return { queryClient, onSuccess: options.onSuccess };
+    }
+
+    function definition(id: string, type: string) {
+      return {
+        id,
+        databaseId: "database-1",
+        name: id,
+        description: "",
+        type,
+        visibility: "always_show",
+        systemRole: null,
+        position: 0,
+        options: {},
+      };
+    }
+
+    it("reads the collection again after a Blocks property, whose save returns no schema revision", () => {
+      const { queryClient, onSuccess } = useCollectionConfigureSetup();
+
+      onSuccess({
+        documentId: "database-page-1",
+        databaseId: "database-1",
+        propertyId: "notes",
+        properties: [
+          {
+            definition: definition("notes", "blocks"),
+            value: null,
+            editable: true,
+          },
+        ],
+      });
+
+      expect(queryClient.getQueryState(key)?.isInvalidated).toBe(true);
+      expect(queryClient.getQueryData(key)).toMatchObject({
+        properties: [{ definition: { id: "notes" } }],
+      });
+    });
+
+    it("takes a Text property's new schema revision from its receipt without reading again", () => {
+      const { queryClient, onSuccess } = useCollectionConfigureSetup();
+
+      onSuccess({
+        value: definition("status", "text"),
+        receipt: {
+          revisions: { schemaAfter: "S1", configurationAfter: "C1" },
+        },
+      });
+
+      expect(queryClient.getQueryState(key)?.isInvalidated).toBe(false);
+      expect(queryClient.getQueryData(key)).toMatchObject({
+        mutationContract: { schemaRevision: "S1" },
+        properties: [{ definition: { id: "status" } }],
+      });
+    });
+  });
+
   it("sends an ordinary option removal as a guarded remove edit", async () => {
     const transportMutateAsync = vi.fn(async () => undefined);
     useQueryClient.mockReturnValue({

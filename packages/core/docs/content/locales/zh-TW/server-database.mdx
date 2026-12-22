@@ -95,7 +95,7 @@ configurePgliteExtensions({ pg_textsearch });
 
 ### 正式環境資料庫 {#production}
 
-在 `.env` 檔案或部署提供者的環境變數中設定 `DATABASE_URL`，以連線託管 PostgreSQL 資料庫。常見的代管選項包括 [Neon](/docs/neon)、[Supabase](/docs/supabase)、[Amazon RDS for PostgreSQL](/docs/aws-rds)、[Cloud SQL for PostgreSQL](/docs/cloud-sql) 和 [Azure Database for PostgreSQL](/docs/azure-postgresql)。其他代管服務與自行託管的 PostgreSQL 伺服器請參閱 [Plain Postgres](/docs/postgres) 指南：
+在 `.env` 檔案或部署提供者的環境變數中設定 `DATABASE_URL`，以連線託管 PostgreSQL 資料庫。常見的代管選項包括 [Neon](/docs/neon)、[Supabase](/docs/supabase)、[Prisma Postgres](/docs/prisma-postgres)、[Amazon RDS for PostgreSQL](/docs/aws-rds)、[Cloud SQL for PostgreSQL](/docs/cloud-sql) 和 [Azure Database for PostgreSQL](/docs/azure-postgresql)。其他代管服務與自行託管的 PostgreSQL 伺服器請參閱 [Plain Postgres](/docs/postgres) 指南：
 
 ```bash
 # Neon Postgres 資料庫
@@ -349,6 +349,14 @@ await db
   .set({ done: true })
   .where(eq(schema.tasks.id, taskId));
 ```
+
+## 取消資料庫操作 {#cancellation}
+
+action 取消時，`getDb()` 與 `getDbExec()` 會在驅動程式接受前阻止新的一般陳述式啟動。驅動程式已接受的陳述式不會被此保護中斷，仍可能完成。
+
+在交易佇列中等待的 Drizzle 陳述式會在取得佇列後再次檢查，因此若 action 在等待期間取消，陳述式就不會啟動。交易會在下一個受保護陳述式或提交前失敗。callback 失敗時，驅動程式可能會復原交易，但取消不保證撤銷已提交的工作。復原與逾時設定還原等必要清理仍會執行。
+
+這些保證適用於在 action 中呼叫的框架資料庫 helper。直接存取驅動程式，以及在 action 情境之外啟動的工作，不在保證範圍內。對於自訂的非資料庫副作用，請使用 `@agent-native/core/action` 的 `throwIfActionAborted(ctx)`；請參閱[執行情境](/docs/actions-run-context#cancellation)。
 
 ## 將資料範圍限定給使用者 {#scoping}
 

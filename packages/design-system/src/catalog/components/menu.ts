@@ -17,7 +17,7 @@ export const menuSizeProp = enumProp(
 /** The popup: its rows' size and how the highlighted row is filled. */
 export const menuPopupProps = {
   size: menuSizeProp,
-  variant: variantProp(["solid", "soft"], "soft"),
+  variant: variantProp(["solid", "soft"], "solid"),
   color: popupColorProp,
   highContrast: highContrastProp,
 } as const;
