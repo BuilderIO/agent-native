@@ -116,7 +116,7 @@ export const photoshop: OriginalGuide = {
       result:
         "A travel poster ought to be easy to reuse. Change the city, keep the design. When we changed Nice to Lyon on this poster, Photoshop and PhotoCraft exported the full name. Compositor’s PNG stopped at LYO.",
       advice:
-        "A missing font can change a layout in Photoshop, too. Here, Arial Bold was installed on the same Mac for all three apps. PhotoCraft’s PSD kept the name editable in Photoshop. Compositor turned it into an image, missing letter and all.",
+        "A missing font can change a layout in Photoshop, too. Here, Arial Bold was installed on the same Mac for all three apps. PhotoCraft’s PSD kept the name editable in Photoshop. Compositor 1.9.5 turned it into an image, missing letter and all.",
       original: {
         src: "/store-preview/samples/psd/riviera-nice.webp",
         alt: "Riviera travel poster with NICE above the date, below the hills and setting sun",

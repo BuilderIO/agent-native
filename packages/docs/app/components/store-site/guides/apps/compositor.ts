@@ -82,7 +82,7 @@ export const compositor: AppGuide = {
     "Compositor has no overall grade yet. We timed opening a PSD and writing a PNG, but not saving or blur, so we can’t grade its performance. It also needs more user reports.",
   method: [
     [
-      "We used Compositor 2.1.1 for the sample PSDs, cutouts, object removal, the space photo, the city name and the Smart Object template. Our copy ran offline, with update checks and access to ChatGPT’s and Claude’s settings turned off. The timings, the poster we sent back to Photoshop, the project we saved and reopened, and the other pictures of the window come from version 1.9.5, without those limits. So do the pictures of the space photo and the city name, because 2.1.1 had the same problems.",
+      "We used Compositor 2.1.1 for the sample PSDs, cutouts, object removal, the space photo, the city name and the Smart Object template. Our copy ran offline, with update checks and access to ChatGPT’s and Claude’s settings turned off. The timings, moving the sun on the poster, the copy we sent back to Photoshop, the project we saved and reopened, and the other pictures of the window come from version 1.9.5, without those limits. So do the pictures of the space photo and the city name, because 2.1.1 had the same problems.",
     ],
     [
       "Compatibility counts 22 of our 26 small sample files. To pass, a file has to look right in Compositor, then open in Photoshop from a saved copy with our edit in place and still look right. We allow a difference of up to eight levels per color channel, on a scale of 0 to 255. The other four don’t count. Compositor turned down three 32-bit files, and one has an artboard.",

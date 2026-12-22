@@ -138,7 +138,7 @@ describe("docs agent web generation", () => {
     expect(study).toContain("17 looked right in PhotoCraft’s Mac app");
     expect(study).toContain("Compositor 2.1.1 managed nine");
     expect(byPath.get(methods)?.markdown).toContain(
-      "scripts/store-evidence/psd-import/README.md",
+      "scripts/store-evidence/psd-import/mac-apps/README.md",
     );
     expect(byPath.get(methods)?.markdown).toContain(
       "/apps/alternatives/photoshop/",
