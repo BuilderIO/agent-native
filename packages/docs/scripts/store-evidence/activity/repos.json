@@ -108,6 +108,10 @@
     "scope": "Shared repository for the server, web app and mobile apps."
   },
   {
+    "name": "Kdenlive",
+    "repo": "KDE/kdenlive"
+  },
+  {
     "name": "Lapce",
     "repo": "lapce/lapce"
   },
@@ -200,6 +204,10 @@
   {
     "name": "RustyFiles",
     "repo": "gelenmedya/rustyfiles"
+  },
+  {
+    "name": "Shotcut",
+    "repo": "mltframework/shotcut"
   },
   {
     "name": "SolidCraft",
