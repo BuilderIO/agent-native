@@ -783,6 +783,35 @@ describe("Index skip to editor", () => {
     expect(shouldClose).toBe(false);
   });
 
+  it("sends a pasted spec with the chosen template and names the copy after it", async () => {
+    await act(async () => {
+      mocks.promptProps?.onTemplateChange("saved-template");
+    });
+    await act(async () => {
+      await mocks.promptProps?.onSubmit(
+        "Use the attached context.",
+        [
+          {
+            path: "/uploads/pasted-text-1.txt",
+            originalName: "pasted-text-1.txt",
+            filename: "pasted-text-1.txt",
+            type: "text/plain",
+            size: 5_000,
+            textContent: `Pricing page. ${"Three tiers. ".repeat(400)}`,
+          },
+        ],
+        {},
+      );
+    });
+
+    const [request] = mocks.createFromTemplate.mock.lastCall ?? [];
+    expect(request.title).toContain("Pricing page");
+    expect(request.prompt).toContain("Three tiers.");
+    expect(request.prompt).not.toContain("Use the attached context.");
+    expect(request.prompt).toHaveLength(4_000);
+    expect(request.prompt.endsWith("(truncated)")).toBe(true);
+  });
+
   it("keeps the template-copy retry identity stable across a lost response", async () => {
     mocks.nanoid
       .mockReturnValueOnce("first-copy")

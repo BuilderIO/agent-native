@@ -14,6 +14,11 @@ import PromptPopover, {
   type UploadedFile,
 } from "@/components/editor/PromptDialog";
 import { getDesignHostChannel } from "@/host/design-host-channel";
+import {
+  ATTACHMENT_ONLY_DIRECTIVE,
+  isAttachmentOnlyGeneration,
+  promptWithAttachedText,
+} from "@/lib/attachment-only-generation";
 import { figmaReferenceDirectives } from "@/lib/figma-attachment";
 import { patchPendingGeneration } from "@/lib/pending-generation";
 
@@ -111,7 +116,10 @@ export function renderPromptPopovers({
         ) => {
           const images = imageAttachmentsFromUploadedFiles(files);
           if (isBuilderDesignEmbed) {
-            const data = builderDesignEmbedSubmitData(prompt, images);
+            const data = builderDesignEmbedSubmitData(
+              promptWithAttachedText(prompt, files),
+              images,
+            );
             getDesignHostChannel().send({
               type: "agentNative.submitChat",
               data,
@@ -125,6 +133,7 @@ export function renderPromptPopovers({
             throw new Error(t("promptDialog.failedToSubmitPrompt"));
           }
           const fileContext = formatUploadedFileContext(files);
+          const attachmentOnly = isAttachmentOnlyGeneration(prompt, files);
           const hasReferenceImages = images.length > 0;
           const shouldExploreVariants =
             !hasReferenceImages && promptRequestsVariantExploration(prompt);
@@ -134,20 +143,22 @@ export function renderPromptPopovers({
             design.skipIntakeQuestions !== false;
           let generationDirectives: string[];
           try {
-            generationDirectives = shouldExploreVariants
-              ? designVariantGenerationDirectives(
-                  id,
-                  prompt,
-                  options.designOptions,
-                )
-              : shouldSkipQuestions
-                ? designGenerationDirectives(
+            generationDirectives = attachmentOnly
+              ? [ATTACHMENT_ONLY_DIRECTIVE]
+              : shouldExploreVariants
+                ? designVariantGenerationDirectives(
                     id,
-                    images.length,
                     prompt,
                     options.designOptions,
                   )
-                : designIntakeQuestionDirectives(id, images.length, prompt);
+                : shouldSkipQuestions
+                  ? designGenerationDirectives(
+                      id,
+                      images.length,
+                      prompt,
+                      options.designOptions,
+                    )
+                  : designIntakeQuestionDirectives(id, images.length, prompt);
           } catch (error) {
             if (!(error instanceof InvalidCanvasDimensionsError)) throw error;
             const issue = t("designEditor.invalidCanvasDimensions");
@@ -155,8 +166,12 @@ export function renderPromptPopovers({
             throw new Error(issue);
           }
           const context = [
-            `The user has design "${id}" (title: "${design.title}") open and wants to fill it with design files.`,
-            `User request: "${prompt}"`,
+            ...(attachmentOnly
+              ? [`The user has design "${id}" (title: "${design.title}") open.`]
+              : [
+                  `The user has design "${id}" (title: "${design.title}") open and wants to fill it with design files.`,
+                  `User request: "${prompt}"`,
+                ]),
             fileContext,
             "",
             ...generationDirectives,

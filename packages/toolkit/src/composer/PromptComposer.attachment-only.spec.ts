@@ -1,0 +1,39 @@
+import { describe, expect, it, vi } from "vitest";
+
+import { buildPromptComposerSubmission } from "./PromptComposer.js";
+
+const ATTACHMENT_ONLY_MESSAGE = "Use the attached context.";
+
+function submit(file: File, text: string) {
+  return buildPromptComposerSubmission({
+    text,
+    inlineTextAttachments: false,
+    attachments: [{ file, name: file.name, id: "file", type: "document" }],
+  });
+}
+
+describe("a file with no typed request, for a host that extracts uploads", () => {
+  it.each(["pasted-text-example.txt", "prompt.txt"])(
+    "sends the shared attachment-only message with %s",
+    async (name) => {
+      const file = new File(["Build a pricing page"], name, {
+        type: "text/plain",
+      });
+      const read = vi.spyOn(file, "text");
+      const result = await submit(file, "");
+      expect(result).toEqual({ text: ATTACHMENT_ONLY_MESSAGE, files: [file] });
+      expect(result.files[0]).toBe(file);
+      expect(read).not.toHaveBeenCalled();
+    },
+  );
+
+  it("leaves typed text as the whole request", async () => {
+    const file = new File(["Pasted notes"], "pasted-text-example.txt", {
+      type: "text/plain",
+    });
+    await expect(submit(file, "Review")).resolves.toEqual({
+      text: "Review",
+      files: [file],
+    });
+  });
+});

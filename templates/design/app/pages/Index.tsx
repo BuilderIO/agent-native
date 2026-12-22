@@ -119,6 +119,10 @@ import {
   DELETE_OLD_APP_CONTEXT,
   isAnStudioAppLimit,
 } from "@/lib/an-studio-limit";
+import {
+  promptTitleSource,
+  promptWithAttachedText,
+} from "@/lib/attachment-only-generation";
 import { pickForToday } from "@/lib/daily-pick";
 import { openDesignPath } from "@/lib/design-editor-route";
 import {
@@ -181,6 +185,7 @@ const DELETE_DESIGN_MUTATION_KEY = ["design-home", "delete-design"];
 const RENAME_DESIGN_MUTATION_KEY = ["design-home", "rename-design"];
 const DESIGN_SEARCH_MAX_LENGTH = 200;
 const HOME_TEMPLATE_LIMIT = 8;
+const MAX_TEMPLATE_PROMPT_CHARS = 4_000;
 const RETURNING_DESIGN_PROMPT_TITLES = [
   "home.designNextPromptTitle",
   "home.designSomethingNewPromptTitle",
@@ -1011,6 +1016,7 @@ export default function Index() {
         ? "home_suggestion"
         : "composer";
       const trimmedPrompt = prompt.trim();
+      const titleSource = promptTitleSource(trimmedPrompt, files);
       const reportPromptSubmitted = (outputId: string) => {
         if (pendingOptions?.fromSkip) return;
         try {
@@ -1033,13 +1039,18 @@ export default function Index() {
       if (selectedTemplate && newDesignMode === "design") {
         setNewDesignHandoffPending(true);
         const title = trimmedPrompt
-          ? derivePromptTitle(trimmedPrompt)
+          ? derivePromptTitle(titleSource)
           : selectedTemplate.title;
+        const templatePrompt = promptWithAttachedText(
+          prompt,
+          files,
+          MAX_TEMPLATE_PROMPT_CHARS,
+        );
         const templateBriefs = homeBriefsFor(options.contextItems);
         const retryKey = designTemplateRetryKey({
           templateId: selectedTemplate.id,
           title,
-          prompt,
+          prompt: templatePrompt,
           briefs: templateBriefs,
         });
         const previousRetry = templateCopyIdsRef.current.get(
@@ -1057,7 +1068,7 @@ export default function Index() {
             title,
             newId,
             retryKey,
-            ...(trimmedPrompt ? { prompt } : {}),
+            ...(trimmedPrompt ? { prompt: templatePrompt } : {}),
             ...(templateBriefs.length ? { briefs: templateBriefs } : {}),
           });
           if (!result.id) {
@@ -1072,7 +1083,7 @@ export default function Index() {
           if (trimmedPrompt) {
             handleGenerateDesignTitle(
               result.id,
-              trimmedPrompt,
+              titleSource,
               result.title ?? title,
             );
           }
@@ -1097,7 +1108,7 @@ export default function Index() {
         }
       }
 
-      const derivedTitle = derivePromptTitle(prompt);
+      const derivedTitle = derivePromptTitle(titleSource);
 
       const { id, title, ready } = createDesign(
         derivedTitle,
@@ -1106,7 +1117,7 @@ export default function Index() {
       );
       // The title action needs the saved design, and create-design is still in flight.
       void ready.then(
-        () => handleGenerateDesignTitle(id, prompt, title),
+        () => handleGenerateDesignTitle(id, titleSource, title),
         // coercion-ok: a failed create reports itself, and there is no design to title.
         () => {},
       );
@@ -1123,15 +1134,16 @@ export default function Index() {
           reportWriteFailure(error, { label: t("home.failedToCreateDesign") });
           throw error;
         }
+        const appPrompt = promptWithAttachedText(prompt, files);
         void createFusionAppMutation
           .mutateAsync({
             designId: id,
-            prompt,
+            prompt: appPrompt,
           } as any)
           .then((result: any) => {
             if (result?.status !== "not-configured") return;
             sendToDesignAgentChat({
-              message: prompt,
+              message: appPrompt,
               context:
                 `The user's request is to build this design as a full app. ` +
                 `create-builder-app returned status "not-configured" for design ` +
@@ -1149,7 +1161,7 @@ export default function Index() {
             const limitNotice = anStudioLimitNotice(error, t, formatResetTime);
             if (limitNotice) {
               sendToDesignAgentChat({
-                message: prompt,
+                message: appPrompt,
                 context:
                   `Design ${id} could not start its app. ` +
                   (isAnStudioAppLimit(error)
@@ -1164,7 +1176,7 @@ export default function Index() {
               "app_limit_reached"
             ) {
               sendToDesignAgentChat({
-                message: prompt,
+                message: appPrompt,
                 context:
                   `Design ${id} could not start its app: ${message} ` +
                   `Offer to delete one of the user's older apps (list-designs, ` +
@@ -1175,7 +1187,7 @@ export default function Index() {
               return;
             }
             sendToDesignAgentChat({
-              message: prompt,
+              message: appPrompt,
               context:
                 `The user's request is to build this design as a full app. ` +
                 `Starting the full-app build for design ${id} failed: ` +

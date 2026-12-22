@@ -11,6 +11,7 @@ import { DESIGN_MUTATION_REQUIRED_DIRECTIVE } from "@shared/mutation-turn";
 import { hasSpecifiedDesignPrompt } from "@shared/specified-design-prompt";
 
 import type { UploadedFile } from "@/components/editor/PromptDialog";
+import { MAX_ATTACHED_TEXT_CHARS } from "@/lib/attachment-only-generation";
 import { agentChatContentFromImages } from "@/lib/chat-image-attachments";
 
 import {
@@ -34,20 +35,26 @@ export function formatUploadedFileContext(files: UploadedFile[]): string {
     `The user uploaded ${files.length} file(s) for context:`,
   ];
 
+  let remainingChars = MAX_ATTACHED_TEXT_CHARS;
   files.forEach((file, index) => {
     lines.push(
       `${index + 1}. ${file.originalName} (${file.type}, ${(file.size / 1024).toFixed(1)}KB) at path: ${file.path}`,
     );
-    const text = file.textContent?.trim();
+    const extracted = file.textContent?.trim() ?? "";
+    const text = extracted.slice(0, remainingChars);
+    remainingChars -= text.length;
+    const truncated = file.textTruncated || text.length < extracted.length;
     if (text) {
-      lines.push(
-        `Extracted text${file.textTruncated ? " (truncated)" : ""}:\n${text}`,
-      );
-      if (file.textTruncated) {
+      lines.push(`Extracted text${truncated ? " (truncated)" : ""}:\n${text}`);
+      if (truncated) {
         lines.push(
           `Only the first ${text.length} characters were extracted and the rest of this file was not read; say so rather than guessing at it.`,
         );
       }
+    } else if (extracted) {
+      lines.push(
+        "Extracted text: omitted (the other files used up the space for attached text); say so rather than guessing at its contents.",
+      );
     } else if (file.textUnreadable) {
       lines.push(
         "Extracted text: unavailable (the file's text could not be read); say so rather than guessing at its contents.",
