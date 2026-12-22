@@ -13,6 +13,7 @@ import type { ActiveRun } from "./run-manager.js";
 let pglite: Awaited<ReturnType<typeof createTestPglite>>;
 let failAbortConfirmation = false;
 let failRelease = false;
+let mutateAbortEventAfterConfirmationRead: string | null = null;
 
 function getExecutor(): DbExec {
   return {
@@ -28,6 +29,28 @@ function getExecutor(): DbExec {
         throw new Error("abort confirmation unavailable");
       }
       const result = await pglite.query(input.sql, input.args ?? []);
+      if (
+        mutateAbortEventAfterConfirmationRead &&
+        input.sql.includes("JOIN agent_execution_leases AS lease")
+      ) {
+        const runId = mutateAbortEventAfterConfirmationRead;
+        mutateAbortEventAfterConfirmationRead = null;
+        const latest = await pglite.query(
+          "SELECT seq, event_data FROM agent_run_events WHERE run_id = ? ORDER BY seq DESC LIMIT 1",
+          [runId],
+        );
+        const event = JSON.parse(
+          (latest.rows[0] as { event_data: string }).event_data,
+        );
+        await pglite.query(
+          "UPDATE agent_run_events SET event_data = ? WHERE run_id = ? AND seq = ?",
+          [
+            JSON.stringify({ ...event, shownThroughSeq: 99 }),
+            runId,
+            latest.rows[0].seq,
+          ],
+        );
+      }
       return {
         rows: result.rows,
         rowsAffected: result.affectedRows ?? result.rowCount ?? 0,
@@ -115,6 +138,7 @@ const {
   ensureRunTables,
   getRunEventsSince,
   insertRun,
+  isExecutionLeaseRevokedByAbort,
   isTurnAborted,
   markRunAborted,
   updateRunStatusIfRunning,
@@ -520,6 +544,19 @@ describe("a stopped leased run's completion", () => {
     } finally {
       unregister();
     }
+  });
+
+  it("confirms an abort from the terminal event in the same database snapshot", async () => {
+    const runId = "run-abort-confirmation-snapshot";
+    const threadId = "thread-abort-confirmation-snapshot";
+    await insertRun(runId, threadId, runId);
+    const fence = await claimTurnExecutionLease(threadId, runId, runId);
+    await markRunAborted(runId, "user", { shownThroughSeq: 0 });
+    mutateAbortEventAfterConfirmationRead = runId;
+
+    await expect(isExecutionLeaseRevokedByAbort(fence)).resolves.toBe(true);
+
+    expect(mutateAbortEventAfterConfirmationRead).toBeNull();
   });
 
   it("does not accept an abort whose terminal event is missing", async () => {

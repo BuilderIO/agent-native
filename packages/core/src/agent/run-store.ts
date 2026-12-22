@@ -4353,6 +4353,12 @@ async function readUserStopCutoff(
     args: [runId],
   });
   const data = (rows[0] as { event_data?: string } | undefined)?.event_data;
+  return userStopCutoffFromEventData(data);
+}
+
+function userStopCutoffFromEventData(
+  data: string | undefined,
+): number | undefined {
   let last: { type?: unknown; reason?: unknown; shownThroughSeq?: unknown };
   try {
     last = data ? JSON.parse(data) : {};
@@ -4723,7 +4729,7 @@ export async function isExecutionLeaseRevokedByAbort(
     | { abort_reason?: string; event_data?: string }
     | undefined;
   if (!row?.abort_reason) return false;
-  const shownThroughSeq = await readUserStopCutoff(client, fence.runId);
+  const shownThroughSeq = userStopCutoffFromEventData(row.event_data);
   return (
     row.event_data ===
     JSON.stringify(
