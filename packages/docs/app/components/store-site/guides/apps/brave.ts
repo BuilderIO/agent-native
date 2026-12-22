@@ -7,6 +7,8 @@ export const brave: AppGuide = {
   path: "/apps/reviews/brave/",
   title: "Brave review 2027: Chrome without the ads?",
   description:
+    "Brave suits people who want Chrome without the ads and with most of their extensions. Keep Chrome if you rely on your Google Account to sync everything.",
+  intro:
     "Leaving Chrome sounds like a chore until you see how little changes in Brave. The pages look the same, only calmer, and your extensions come along. So what’s the catch? Mostly a first evening of switching things off, and life without your Google Account.",
   edition: "Tested December 2026 · Brave 1.101 · Mac",
   choice:

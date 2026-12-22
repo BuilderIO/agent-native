@@ -179,9 +179,9 @@ it("updates the ranking without inventing scores for apps with no weighted evide
     expect.arrayContaining(["DBeaver", "Brave", "OpenCode"]),
   );
   // oracle-change: The checked Figma guide has no timings, so OpenPencil has neither a reading nor a speed grade.
-  const readings: Record<string, { task: string; time: string }> = {
-    wordcraft: { task: "Save the edited DOCX", time: "238.64 ms" },
-  };
+  // oracle-change: The Word guide now compares five apps. The old save timing covered two of them
+  // and one checked task, below our three-task minimum, so WordCraft waits for a full test.
+  const readings: Record<string, { task: string; time: string }> = {};
   // oracle-change: PhotoCraft is graded on four tasks. Compositor ran two of them, so it has no grade.
   expect(rows.find((r) => r.id === "photocraft")?.performance).toBeCloseTo(
     83.035,
@@ -196,6 +196,7 @@ it("updates the ranking without inventing scores for apps with no weighted evide
     "gridcraft",
     "deckcraft",
     "openpencil",
+    "wordcraft",
     ...Object.keys(readings),
   ];
   for (const id of held) {
