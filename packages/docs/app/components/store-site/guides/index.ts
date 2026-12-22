@@ -8,6 +8,7 @@ import { conductorAlternatives } from "./alternatives/conductor";
 import { dropboxAlternatives } from "./alternatives/dropbox";
 import { finderAlternatives } from "./alternatives/finder";
 import { googleChromeAlternatives } from "./alternatives/google-chrome";
+import { lightroomAlternatives } from "./alternatives/lightroom";
 import { manusAlternatives } from "./alternatives/manus";
 import { notionAlternatives } from "./alternatives/notion";
 import { onenoteAlternatives } from "./alternatives/onenote";
@@ -40,6 +41,7 @@ import { conductor } from "./originals/conductor";
 import { dropbox } from "./originals/dropbox";
 import { finder } from "./originals/finder";
 import { googleChrome } from "./originals/google-chrome";
+import { lightroom } from "./originals/lightroom";
 import { manus } from "./originals/manus";
 import { notion } from "./originals/notion";
 import { onenote } from "./originals/onenote";
@@ -72,6 +74,7 @@ const originals: OriginalGuide[] = [
   dropbox,
   finder,
   googleChrome,
+  lightroom,
   manus,
   notion,
   onenote,
@@ -112,6 +115,7 @@ const alternatives: AlternativesGuide[] = [
   dropboxAlternatives,
   finderAlternatives,
   googleChromeAlternatives,
+  lightroomAlternatives,
   manusAlternatives,
   notionAlternatives,
   onenoteAlternatives,

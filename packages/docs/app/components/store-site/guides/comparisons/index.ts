@@ -8,6 +8,7 @@ import { conductor } from "./conductor";
 import { dropbox } from "./dropbox";
 import { finder } from "./finder";
 import { googleChrome } from "./google-chrome";
+import { lightroom } from "./lightroom";
 import { manus } from "./manus";
 import { notion } from "./notion";
 import { onenote } from "./onenote";
@@ -30,6 +31,7 @@ const pages: GuideData[] = [
   dropbox,
   finder,
   googleChrome,
+  lightroom,
   manus,
   notion,
   onenote,

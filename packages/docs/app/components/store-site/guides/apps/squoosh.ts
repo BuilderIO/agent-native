@@ -8,6 +8,20 @@ export const squoosh: AppGuide = {
   title: "Squoosh review: Can it replace TinyPNG in 2027?",
   description:
     "Squoosh shrinks a picture on your own computer and lets you check the damage before you save. See when that's worth the care, and when TinyPNG is the better tool.",
+  verdict: {
+    intro:
+      "Squoosh is for the moment when one picture matters: the photo at the top of your page, or a portfolio shot that has to stay sharp. You decide how small it gets while you watch what that does to it. It's free and needs no account. What it won't do is clear a folder for you.",
+    good: [
+      "**You see the damage before you save.** Change the quality, the format or the size and the picture changes with it. You can stop just before it starts to look bad, instead of finding out on your website.",
+      "**Your pictures stay on your computer.** Squoosh does the work in your browser, which suits client work and family photos. TinyPNG keeps uploads for up to 48 hours. Squoosh does report file sizes to Google Analytics.",
+      "**Large photos are free.** Squoosh took an 8.45 MB photo down to 2.19 MB. TinyPNG's free website stops at 5 MB.",
+    ],
+    bad: [
+      "**You do one picture at a time.** TinyPNG's free website takes 20 a session, and Squoosh opens one. Our free mod opens several at once, but only in the copy you run in Agent-Native, and it saves only JPEGs.",
+      "**You have to pick the format.** Leave Squoosh on JPEG and a logo loses its see-through background, so switch to OxiPNG or WebP first. TinyPNG keeps a PNG as a PNG.",
+      "**Don't expect many fixes.** Squoosh's main code hasn't changed in over two years, and its makers dropped the version for developers in 2023. It works today, but don't count on new features or bug fixes.",
+    ],
+  },
   edition: "Tested December 2026 · Squoosh web app",
   choice: "A free, open-source picture shrinker that works in your browser",
   reason:

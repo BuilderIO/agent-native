@@ -8,6 +8,20 @@ export const compositor: AppGuide = {
   title: "Compositor review: A free Mac photo editor compared with Photoshop",
   description:
     "Compositor puts a familiar set of photo editing tools in a much simpler Mac workspace. How much can you strip away from Photoshop before you miss it? We tried both with photos, graphics and complex Photoshop files.",
+  verdict: {
+    intro:
+      "Compositor is a free photo editor for people who like how Photoshop works but not how crowded it gets. It suits posters, podcast covers and other graphics you make yourself on a recent Mac. **Keep the whole project in Compositor and it’s a pleasant place to work.** Trading layered files with Photoshop is where it lets you down.",
+    good: [
+      "**A design is easy to rework.** We brought in a layered travel poster and slid the sun behind the hills, and the lettering and coastline stayed put. You could keep one project for a series of shows and export a new picture for each.",
+      "**The controls you need are close by.** Pick a headline and its size and alignment appear in the bar above the canvas. There are far fewer panels than in Photoshop, so the photo gets most of the window.",
+      "**A big file won’t keep you waiting long.** A 340 MB PSD with eight layers showed up in about 1.2 seconds on an M4 Max. Photoshop needed about a third of that. The PNG that Compositor saved from it matched Photoshop’s exactly.",
+    ],
+    bad: [
+      "**Colors and letters can go wrong on the way in.** All 12 layers of a space photo arrived, but its green shadows turned mustard yellow. On a poster we changed the city to LYON, and both the screen and the exported picture showed LYO.",
+      "**Sending a PSD back loses the parts people edit.** Photoshop opened our returned poster, but the city name was now a picture, so fixing it meant setting the type again. Smart Objects don’t survive the trip in either. Swapping a logo across a set of mockups becomes a job you do by hand.",
+      "**Your Mac may be too old for it.** Compositor needs Apple silicon and macOS 26 or later, and there’s no official version for Windows or Linux. If that rules you out, PhotoCraft is free and has a web version.",
+    ],
+  },
   edition:
     "Tested December 2026 · Compositor 1.9.5 · Apple silicon, macOS 26 or later",
   launch:
