@@ -10,100 +10,11 @@ import {
   matchedTasks,
   speedRatios,
   trialNames,
-  type Trial,
   WorkflowTrial,
 } from "./store-fieldwork";
+
 afterEach(cleanup);
 
-const syncTrial: Trial = {
-  metric: "Syncing two folders on one Mac with Syncthing",
-  summary: "All **24 file changes** reached the second folder.",
-  method: "We didn’t time Dropbox.",
-  source: "https://github.com/BuilderIO/agent-native",
-  images: [],
-  runs: [
-    {
-      app: "Syncthing",
-      tasks: [
-        {
-          task: "Create a file",
-          ms: [2282.726, 2280.852, 2290.367, 2335.794, 2293.032, 2312.043],
-        },
-        {
-          task: "Edit the contents",
-          ms: [2277.46, 2292.348, 2295.794, 2295.078, 2302.591, 2289.156],
-        },
-        {
-          task: "Rename the file",
-          ms: [2266.433, 2306.212, 2289.483, 2312.016, 2278.158, 2307.839],
-        },
-        {
-          task: "Delete the file",
-          ms: [2299.182, 6501.039, 2287.881, 2267.271, 2275.453, 2285.078],
-        },
-      ],
-    },
-  ],
-};
-const group = "Group two photos in a new folder";
-const compress = "Compress two photos into a ZIP";
-const commandTrial: Trial = {
-  summary: "Both ZIPs preserved the original image bytes.",
-  method: "Four pairs per task.",
-  source: "https://github.com/BuilderIO/agent-native",
-  images: [],
-  runs: [
-    {
-      app: "Finder",
-      tasks: [
-        { task: group, ms: [381.976, 388.468, 379.913, 387.687] },
-        { task: compress, ms: [382.019, 359.812, 383.767, 365.635] },
-      ],
-    },
-    {
-      app: "RustyFiles",
-      tasks: [
-        { task: group, ms: [354.914, 355.112, 353.817, 356.756] },
-        { task: compress, ms: [351.315, 357.403, 357.637, 354.602] },
-      ],
-    },
-  ],
-};
-const terminalTrial: Trial = {
-  unranked: true,
-  summary: "All eight copies contained exactly the three lines we wanted.",
-  method: "Four pairs per task.",
-  source: "dev/terminal.md",
-  images: [],
-  runs: [
-    {
-      app: "Warp",
-      tasks: [
-        {
-          task: "Find an offscreen line",
-          ms: [326.873, 325.358, 314.895, 346.012],
-        },
-        {
-          task: "Copy earlier output",
-          ms: [122.637, 122.357, 128.824, 123.52],
-        },
-      ],
-    },
-    {
-      app: "Ghostty",
-      tasks: [
-        {
-          task: "Find an offscreen line",
-          ms: [322.221, 321.277, 322.286, 318.256],
-        },
-        {
-          task: "Copy earlier output",
-          ms: [180.524, 166.05, 168.607, 169.62],
-        },
-      ],
-    },
-  ],
-};
 it("gives an app with only bug reports no bar and no grade", () => {
   // oracle-change: RustyFiles now has user reports, so this uses an app with bug reports alone.
   const item = { name: "Example", sources: [], bugReports: { GitHub: 5 } };
@@ -196,21 +107,7 @@ it("keeps sources and feature cells aligned with the products in each English gu
   }
 });
 
-it("shows the measured app and its result before standalone timings", () => {
-  // oracle-change: The Dropbox guide no longer shows timings, so the same recorded runs live here.
-  const data = storeFieldwork("en-US", "dropbox");
-  assert.isDefined(data?.grid);
-  expect(data.trial).toBeUndefined();
-  const trial = syncTrial;
-  const view = render(<WorkflowTrial trial={trial} names={data.grid.apps} />);
-  expect(view.getByRole("heading").textContent).toContain("Syncthing");
-  expect(view.queryByRole("figure")).toBeNull();
-  expect(view.getByText("24 file changes").closest("details")).toBeNull();
-  expect(view.getByText(/No comparable timing for Dropbox/)).toBeDefined();
-  expect(view.getAllByRole("definition")).toHaveLength(4);
-  expect(speedRatios(data.grid.apps, trial)).toEqual([null, null]);
-});
-
+// oracle-change: The sync, file command and terminal tests moved whole to store-fieldwork-browsers-files and store-fieldwork-code-ai-data.
 it.each([
   {
     slug: "figma",
@@ -615,29 +512,6 @@ it("keeps additional tasks outside a matched comparison and withholds invalid me
   expect(separate.textContent).not.toContain("Excalidraw");
 });
 
-it("grades the two Mac file commands separately from the earlier copy check", () => {
-  // oracle-change: The Finder guide no longer shows timings, so the same recorded runs live here.
-  const data = storeFieldwork("en-US", "finder");
-  assert.isDefined(data?.grid);
-  expect(data.trial).toBeUndefined();
-  const trial = commandTrial;
-  const apps = data.grid.apps;
-  expect(matchedTasks(apps, trial).map((row) => row.values)).toEqual([
-    [expect.closeTo(384.83, 2), expect.closeTo(355.01, 2)],
-    [expect.closeTo(373.83, 2), expect.closeTo(356, 2)],
-  ]);
-  expect(
-    trial.runs.map((run) => run.tasks.map((task) => task.ms.length)),
-  ).toEqual([
-    [4, 4],
-    [4, 4],
-  ]);
-  expect(speedRatios(apps, trial, "finder")).toEqual([
-    expect.closeTo(1.067, 3),
-    1,
-  ]);
-});
-
 it("links untimed checks to their evidence without implying a speed result", () => {
   // oracle-change: Finder now has paired trials. The standalone ComfyUI check remains untimed.
   // oracle-change: The Midjourney guide dropped this check, so its shape lives here.
@@ -780,23 +654,6 @@ it.each(["vs-code", "warp", "conductor", "claude-code", "manus", "chatgpt"])(
     );
   },
 );
-
-it("matches the four terminal pairs without a speed grade", () => {
-  // oracle-change: The Warp guide no longer shows timings, so the same recorded runs live here.
-  const data = storeFieldwork("en-US", "warp");
-  assert.isDefined(data?.grid);
-  const trial = terminalTrial;
-  expect(trial.runs.map((r) => r.tasks.map((t) => t.ms.length))).toEqual([
-    [4, 4],
-    [4, 4],
-  ]);
-  const results = matchedTasks(data.grid.apps, trial);
-  expect(results.map((row) => row.values.map((ms) => ms.toFixed(2)))).toEqual([
-    ["326.12", "321.75"],
-    ["123.08", "169.11"],
-  ]);
-  expect(speedRatios(data.grid.apps, trial)).toEqual([null, null]);
-});
 
 it.each([
   [

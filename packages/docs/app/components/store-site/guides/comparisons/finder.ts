@@ -54,7 +54,7 @@ export const finder: GuideData = {
         values: ["partial", "verified"],
         note: "Finder: It can show folder sizes.",
         sources: [
-          "",
+          "https://support.apple.com/guide/mac-help/get-file-folder-and-disk-information-on-mac-mchlp1774/mac",
           "https://github.com/gelenmedya/rustyfiles/blob/v1.3.3/macos/Sources/RustyFiles/DiskUsage.swift",
         ],
         tested: [1],
@@ -75,7 +75,10 @@ export const finder: GuideData = {
         name: "Run the desktop and its icons",
         values: ["verified", "missing"],
         note: "RustyFiles: Finder keeps doing that.",
-        sources: ["", "https://github.com/gelenmedya/rustyfiles#readme"],
+        sources: [
+          "https://support.apple.com/guide/mac-help/ways-to-organize-files-on-your-mac-desktop-mh35951/mac",
+          "https://github.com/gelenmedya/rustyfiles#readme",
+        ],
       },
       {
         id: "folder-tabs",
@@ -132,13 +135,19 @@ export const finder: GuideData = {
         name: "Color tags",
         values: ["verified", "verified"],
         note: "RustyFiles: It uses the same ones.",
-        sources: ["", "https://github.com/gelenmedya/rustyfiles#readme"],
+        sources: [
+          "https://support.apple.com/guide/mac-help/tag-files-and-folders-mchlp15236/mac",
+          "https://github.com/gelenmedya/rustyfiles#readme",
+        ],
       },
       {
         id: "connect-to-a-server",
         name: "Connect to a server",
         values: ["verified", "verified"],
-        sources: ["", "https://github.com/gelenmedya/rustyfiles#readme"],
+        sources: [
+          "https://support.apple.com/guide/mac-help/connect-mac-shared-computers-servers-mchlp1140/mac",
+          "https://github.com/gelenmedya/rustyfiles#readme",
+        ],
         note: "",
       },
     ],

@@ -90,7 +90,7 @@ export const googleChrome: GuideData = {
         name: "Import your bookmarks",
         values: ["verified", "verified", "verified"],
         sources: [
-          "",
+          "https://support.google.com/chrome/answer/96816",
           "https://brave.com/compare/chrome-vs-brave/",
           "https://zen-browser.app/release-notes/",
         ],

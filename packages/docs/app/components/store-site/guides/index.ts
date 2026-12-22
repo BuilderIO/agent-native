@@ -1,57 +1,4 @@
-import { acrobatAlternatives } from "./alternatives/acrobat";
-import { amplitudeAlternatives } from "./alternatives/amplitude";
-import { appleNotesAlternatives } from "./alternatives/apple-notes";
-import { arcAlternatives } from "./alternatives/arc";
-import { chatgptAlternatives } from "./alternatives/chatgpt";
-import { claudeCodeAlternatives } from "./alternatives/claude-code";
-import { conductorAlternatives } from "./alternatives/conductor";
-import { dropboxAlternatives } from "./alternatives/dropbox";
-import { finderAlternatives } from "./alternatives/finder";
-import { googleChromeAlternatives } from "./alternatives/google-chrome";
-import { manusAlternatives } from "./alternatives/manus";
-import { midjourneyAlternatives } from "./alternatives/midjourney";
-import { notionAlternatives } from "./alternatives/notion";
-import { onenoteAlternatives } from "./alternatives/onenote";
-import { photoshopAlternatives } from "./alternatives/photoshop";
-import { pitchAlternatives } from "./alternatives/pitch";
-import { pixelmatorAlternatives } from "./alternatives/pixelmator";
-import { powerpointAlternatives } from "./alternatives/powerpoint";
-import { todoistAlternatives } from "./alternatives/todoist";
-import { vsCodeAlternatives } from "./alternatives/vs-code";
-import { warpAlternatives } from "./alternatives/warp";
-import { appflowy } from "./apps/appflowy";
-import { brave } from "./apps/brave";
-import { comfyui } from "./apps/comfyui";
-import { compositor } from "./apps/compositor";
-import { memos } from "./apps/memos";
-import { notecraft } from "./apps/notecraft";
-import { openclaw } from "./apps/openclaw";
-import { photocraft } from "./apps/photocraft";
-import { rustyfiles } from "./apps/rustyfiles";
-import { superProductivity } from "./apps/super-productivity";
-import { syncthing } from "./apps/syncthing";
-import { zen } from "./apps/zen";
-import { acrobat } from "./originals/acrobat";
-import { amplitude } from "./originals/amplitude";
-import { appleNotes } from "./originals/apple-notes";
-import { arc } from "./originals/arc";
-import { chatgpt } from "./originals/chatgpt";
-import { claudeCode } from "./originals/claude-code";
-import { conductor } from "./originals/conductor";
-import { dropbox } from "./originals/dropbox";
-import { finder } from "./originals/finder";
-import { googleChrome } from "./originals/google-chrome";
-import { manus } from "./originals/manus";
-import { midjourney } from "./originals/midjourney";
-import { notion } from "./originals/notion";
-import { onenote } from "./originals/onenote";
-import { photoshop } from "./originals/photoshop";
-import { pitch } from "./originals/pitch";
-import { pixelmator } from "./originals/pixelmator";
-import { powerpoint } from "./originals/powerpoint";
-import { todoist } from "./originals/todoist";
-import { vsCode } from "./originals/vs-code";
-import { warp } from "./originals/warp";
+import { groups } from "./groups";
 import type {
   AlternativesGuide,
   AppGuide,
@@ -60,71 +7,12 @@ import type {
   Study,
 } from "./types";
 
-// Listed by hand: the sitemap plugin loads this in plain Node, where
-// import.meta.glob does not exist.
-const originals: OriginalGuide[] = [
-  acrobat,
-  amplitude,
-  appleNotes,
-  arc,
-  chatgpt,
-  claudeCode,
-  conductor,
-  dropbox,
-  finder,
-  googleChrome,
-  manus,
-  midjourney,
-  notion,
-  onenote,
-  photoshop,
-  pitch,
-  pixelmator,
-  powerpoint,
-  todoist,
-  vsCode,
-  warp,
-];
+const originals = groups.flatMap((group) => group.originals);
 
 /** App reviews, in listing order. */
-export const reviews: AppGuide[] = [
-  photocraft,
-  compositor,
-  appflowy,
-  brave,
-  comfyui,
-  memos,
-  notecraft,
-  openclaw,
-  rustyfiles,
-  superProductivity,
-  syncthing,
-  zen,
-];
+export const reviews = groups.flatMap((group) => group.reviews);
 
-const alternatives: AlternativesGuide[] = [
-  acrobatAlternatives,
-  amplitudeAlternatives,
-  appleNotesAlternatives,
-  arcAlternatives,
-  chatgptAlternatives,
-  claudeCodeAlternatives,
-  conductorAlternatives,
-  dropboxAlternatives,
-  finderAlternatives,
-  googleChromeAlternatives,
-  manusAlternatives,
-  midjourneyAlternatives,
-  notionAlternatives,
-  onenoteAlternatives,
-  photoshopAlternatives,
-  pitchAlternatives,
-  pixelmatorAlternatives,
-  powerpointAlternatives,
-  todoistAlternatives,
-  vsCodeAlternatives,
-  warpAlternatives,
-];
+const alternatives = groups.flatMap((group) => group.alternatives);
 
 export function alternativesGuide(slug: string | undefined) {
   return alternatives.find((page) => page.slug === slug);

@@ -53,7 +53,7 @@ const copy = {
   noOverall: "{{app}} gets an overall grade once it also has {{list}}.",
   method: "How we grade",
 };
-const go: Record<string, string> = {
+const go: Partial<Record<string, string>> = {
   Overall: copy.method,
   Features: "See the features table",
   Compatibility: "See the file tests",
@@ -559,15 +559,19 @@ export function gradePanels({
   /** Short names for long timed tasks. */
   taskLabels?: Record<string, string> | undefined;
 }) {
-  const [features, files, speed, feedback, activity] = product.cells;
-  const grades = [features, files, speed, activity, feedback].flatMap(
-    (cell, i) => {
-      const label = gradeColumns[[1, 2, 3, 5, 4][i] ?? 0] ?? "";
-      return cell.applies !== false
-        ? [{ label, value: cell.value ?? null, href: cell.href }]
-        : [];
-    },
-  );
+  // Development comes before user feedback here, unlike in the table.
+  const grades = [0, 1, 2, 4, 3].flatMap((i) => {
+    const cell = product.cells.at(i);
+    return cell && cell.applies !== false
+      ? [
+          {
+            label: gradeColumns.at(i + 1) ?? "",
+            value: cell.value ?? null,
+            href: cell.href,
+          },
+        ]
+      : [];
+  });
   const row = results?.find(({ id }) => id === product.id);
   const compatibility = row && guideScore(row).compatibility;
   const panels: Record<string, ReactNode> = {
@@ -598,10 +602,10 @@ export function gradePanels({
   };
   return [
     {
-      label: gradeColumns[0],
+      label: gradeColumns.at(0) ?? "",
       value: product.overall,
       href: "#scoring",
-      go: go.Overall,
+      go: go.Overall ?? "",
       panel: (
         <OverallPanel
           product={product}
@@ -620,7 +624,7 @@ export function gradePanels({
         label,
         value,
         href: "#" + target,
-        go: target === "scoring" ? copy.method : go[label],
+        go: (target === "scoring" ? copy.method : go[label]) ?? "",
         panel:
           label === "User feedback" ? (
             <FeedbackPanel
