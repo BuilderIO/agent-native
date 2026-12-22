@@ -7,8 +7,10 @@ import { docsI18nCatalog } from "../../i18n";
 import { guideScore } from "../../lib/alternatives-pages.server";
 import { guideScores } from "../../lib/store-report.server";
 import { buildReviewPages, reviewReport } from "../../lib/store-review.server";
+import { loader } from "../../routes/apps.alternatives.$slug";
 import { outsideApp, reviewFor, reviews } from "./guides";
 import type { AppGuide } from "./guides/types";
+import { StoreAlternatives } from "./store-alternatives";
 import { alternatives } from "./store-alternatives-data";
 import { StoreReview } from "./store-review";
 
@@ -90,6 +92,30 @@ it("lists an outside app among related guides once it has a review", () => {
   expect(reviewReport(review).related.map(({ name }) => name)).not.toContain(
     "MarkText review",
   );
+});
+
+it("links an outside app on a guide to its review", async () => {
+  const section = async () => {
+    const page = await loader({
+      params: { slug: "typora", locale: undefined },
+      request: new Request(siteUrl + "/apps/alternatives/typora/"),
+    });
+    if (!("title" in page)) throw new Error("Expected a comparison");
+    const html = renderToStaticMarkup(
+      <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
+        <MemoryRouter>
+          <StoreAlternatives page={page} />
+        </MemoryRouter>
+      </AgentNativeI18nProvider>,
+    );
+    return html.split('id="option-marktext"')[1]?.split("</section>")[0] ?? "";
+  };
+  expect(await section()).not.toContain("/apps/reviews/marktext/");
+  outsideReview("marktext", "MarkText");
+  const linked = await section();
+  expect(linked.split("</h3>")[0]).toContain('href="/apps/reviews/marktext/"');
+  expect(linked).toContain("See our full MarkText breakdown");
+  expect(linked).toContain("Visit MarkText");
 });
 
 it("lets a review bring its own table before its guide is out", () => {
