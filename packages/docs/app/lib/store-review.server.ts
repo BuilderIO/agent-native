@@ -195,19 +195,13 @@ export function buildReviewPages(
           item.name +
           "\n\n" +
           grid.apps
-            .map(
-              (app, i) =>
-                "[" +
-                app +
-                " · " +
-                labels[requiredCell(item.values, i)] +
-                "](" +
-                item.sources[i] +
-                ")",
-            )
+            .map((app, i) => {
+              const text = app + " · " + labels[requiredCell(item.values, i)];
+              const source = item.sources[i];
+              return source ? `[${text}](${source})` : text;
+            })
             .join(" · ") +
-          "\n\n" +
-          item.note,
+          (item.note ? "\n\n" + item.note : ""),
       ),
       ...reviewSections(review).map(studyMarkdown),
       "## " + review.compatibility.heading,

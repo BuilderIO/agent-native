@@ -190,8 +190,11 @@ export const appflowy: AppGuide = {
       "In AppFlowy’s cloud, publishing needs Pro. Its free server includes it.",
     whiteboard: "Notion can show a board from another app, such as Miro.",
     "import-files": "AppFlowy’s cloud can also take a whole Notion export.",
+    "export-pdf": "",
     "invite-free":
       "Notion’s free plan takes ten guests and limits how much you can add. AppFlowy’s free cloud plan is for one person, and its free server takes one person and up to three guests.",
+    comments: "",
+    calendar: "",
     history: "Both keep seven days in their free cloud plans.",
   },
   method: [

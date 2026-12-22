@@ -185,6 +185,7 @@ export const memos: AppGuide = {
     ],
   ],
   notes: {
+    "own-server": "",
     "shared-list":
       "In Memos, people can read a shared note and comment on it. Only its writer or an admin of the server can change it.",
     scan: "Apple Notes scans with an iPhone or iPad. In Memos, you can add a photo.",
@@ -196,6 +197,7 @@ export const memos: AppGuide = {
       "Apple Notes can import a whole folder of Markdown files. Memos only accepts notes that came out of Memos.",
     "save-all":
       "Apple’s guide describes exporting one note at a time. Memos puts every note and picture in one zip.",
+    "open-source": "",
     "record-audio":
       "Apple Notes also writes out what was said. Memos can too, if its admin connects an AI service.",
   },

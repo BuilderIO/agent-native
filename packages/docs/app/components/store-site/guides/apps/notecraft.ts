@@ -140,6 +140,9 @@ export const notecraft: AppGuide = {
     "take-out":
       "OneNote saves notebooks in its own format. The web version does this for personal accounts only, and OneNote for Windows can do it for work and school ones. In NoteCraft, every page is already an ordinary file.",
     "edit-together": "NoteCraft can’t merge two people’s edits.",
+    "open-source": "",
+    "write-anywhere": "",
+    "record-audio": "",
     handwriting: "On a Mac, NoteCraft doesn’t sense how hard you press.",
     history: "OneNote shows older versions of a page in a browser.",
   },

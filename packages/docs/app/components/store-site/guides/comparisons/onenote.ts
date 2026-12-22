@@ -125,7 +125,7 @@ export const onenote: GuideData = {
         name: "Open source",
         values: ["missing", "verified", "partial"],
         sources: [
-          "",
+          "https://onenote.cloud.microsoft/en-us/",
           "https://github.com/AlienTechSoftware/notecraft",
           "https://affine.pro/pricing",
         ],

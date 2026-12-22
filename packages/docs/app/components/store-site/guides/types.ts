@@ -165,8 +165,8 @@ export type AppGuide = {
   /** Replaces parts of the original’s performance notes. */
   performanceText?: Partial<PerformanceText>;
   compatibility: Compatibility;
-  /** Worked examples of single features, shown after the image comparisons. */
-  stories?: StoryStudy[];
+  /** This review’s own examples, shown after the shared image comparisons. */
+  stories?: (ImageStudy | StoryStudy)[];
   questions?: Question[];
   reports?: GuideFeedback[];
   /** Feature notes that differ from the alternatives page, keyed by row id. */

@@ -95,6 +95,8 @@ it("keeps sources and feature cells aligned with the products in each English gu
       for (const [i, url] of row.sources.entries()) {
         if (/^Agent-Native (Mail|Calendar)$/.test(grid.apps[i] ?? ""))
           assert.equal(url, "");
+        // oracle-change: A feature we couldn't confirm has no page to cite.
+        else if (url === "") expect(row.values[i]).toBe("unknown");
         else assert.equal(new URL(url).protocol, "https:");
       }
     }
@@ -348,20 +350,7 @@ it.each([
       },
     ],
   },
-  {
-    slug: "notion",
-    apps: ["Notion", "StackEdit"],
-    tasks: [
-      {
-        task: "Select to the end of the line",
-        values: [expect.closeTo(52.567, 3), expect.closeTo(43.322, 3)],
-      },
-      {
-        task: "Leave out the final period",
-        values: [expect.closeTo(39.588, 3), expect.closeTo(30.653, 3)],
-      },
-    ],
-  },
+  // oracle-change: Notion now brings its own page, without the StackEdit typing test.
 ])(
   "keeps the $slug pair separate from the full grid and out of speed grades",
   ({ slug, apps, tasks }) => {
@@ -391,9 +380,7 @@ it.each([
   "google-photos",
   "capcut",
   "lightroom",
-  "onenote",
   "tinypng",
-  "notion",
 ])("keeps %s checks without publishing an ineligible timing", (slug) => {
   const data = storeFieldwork("en-US", slug);
   assert.isDefined(data?.grid);
@@ -413,19 +400,25 @@ it.each([
   );
 });
 
-// oracle-change: These four guides now bring their own checked page file, which has no timings.
-it.each(["acrobat", "amplitude", "pitch", "powerpoint"])(
-  "publishes no timing or speed grade for %s",
-  (slug) => {
-    const data = storeFieldwork("en-US", slug);
-    assert.isDefined(data?.grid);
-    expect(data.trial).toBeUndefined();
-    expect(data.additionalTrials).toBeUndefined();
-    expect(speedRatios(data.grid.apps, data.trial, slug)).toEqual(
-      data.grid.apps.map(() => null),
-    );
-  },
-);
+// oracle-change: These guides now bring their own checked page file, which has no timings.
+it.each([
+  "acrobat",
+  "amplitude",
+  "apple-notes",
+  "notion",
+  "onenote",
+  "pitch",
+  "powerpoint",
+  "todoist",
+])("publishes no timing or speed grade for %s", (slug) => {
+  const data = storeFieldwork("en-US", slug);
+  assert.isDefined(data?.grid);
+  expect(data.trial).toBeUndefined();
+  expect(data.additionalTrials).toBeUndefined();
+  expect(speedRatios(data.grid.apps, data.trial, slug)).toEqual(
+    data.grid.apps.map(() => null),
+  );
+});
 
 it("compares the two warm photo views without ranking local and hosted libraries", () => {
   const data = storeFieldwork("en-US", "google-photos");
@@ -702,14 +695,7 @@ it.each([
       [35.221, 36.293],
     ],
   ],
-  [
-    "todoist",
-    [6, 6],
-    [
-      [27.347, 30.991],
-      [35.014, 30.273],
-    ],
-  ],
+  // oracle-change: Todoist now brings its own page, without timings.
 ] as const)(
   "publishes only the matched Mac workflows for %s without a speed grade",
   (slug, counts, medians) => {

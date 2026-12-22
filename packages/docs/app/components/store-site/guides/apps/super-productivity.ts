@@ -179,7 +179,10 @@ export const superProductivity: AppGuide = {
       "On Todoist’s free plan, every task with a time gets a reminder, and one setting decides how far ahead they all come. A separate reminder for one task needs Pro.",
     "share-project":
       "Todoist’s free plan takes five people in a personal project and up to 250 in each of five team projects. Super Productivity’s team feature is a test version that needs a separate service.",
+    phone: "",
     widget: "Super Productivity’s iPhone widget arrived in December 2026.",
+    offline: "",
+    repeating: "",
     import:
       "Todoist opens CSV files and Microsoft To Do lists. Super Productivity has importers for Todoist, TickTick and Microsoft To Do.",
   },

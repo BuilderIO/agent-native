@@ -10,7 +10,7 @@ export const acrobat: GuideData = {
         id: "edit-text",
         name: "Change existing text",
         values: ["verified", "partial"],
-        note: "Swapping a word worked in five files we tried, though bullets and indents shifted in one. PdfCraft’s makers list reliable text editing as thin or missing.",
+        note: "Swapping a word worked on five pages in four files, though bullets and indents shifted on one. PdfCraft wouldn’t change a signed file. Its makers list reliable text editing as thin or missing.",
         sources: [
           "https://helpx.adobe.com/acrobat/web/edit-pdfs/edit-text-images-and-objects/edit-text.html",
           "https://github.com/storytold/pdfcraft/blob/v0.23.2/README.md",
@@ -30,7 +30,7 @@ export const acrobat: GuideData = {
         id: "permanent-redaction",
         name: "Permanent redaction",
         values: ["verified", "partial"],
-        note: "PdfCraft removed the word in our test, but it can delete a photo behind it, and people report leftovers in unusual files. Avoid it for scans, photos and anything truly sensitive. Acrobat kept the photo.",
+        note: "PdfCraft took the word off the pages in our test, but it can delete a photo behind it and leave the word in hidden picture descriptions. Avoid it for scans, photos and anything truly sensitive. Acrobat kept the photo. With its hidden-information cleanup switched off for our test, it left the hidden word too.",
         sources: [
           "https://helpx.adobe.com/acrobat/desktop/protect-documents/redact-pdfs/redacting-sanitizing.html",
           "https://github.com/storytold/pdfcraft/issues/283",
@@ -223,7 +223,7 @@ export const acrobat: GuideData = {
     ],
     [
       "Is redaction in PdfCraft permanent?",
-      "**In our test it removed the words instead of covering them, but it can remove a photo behind them too, and people have reported leftovers in unusual files.** Bookmark titles can also still contain the word. PdfCraft warns you about those. Remove hidden information clears them, but it deletes every other bookmark as well.",
+      "**On the page, yes, but the word can survive elsewhere in the file.** In our test it was still in bookmark titles and in hidden picture descriptions. Remove hidden information deletes the bookmarks, all of them, but not the descriptions. PdfCraft can also remove a photo behind the word, so don’t rely on it for anything sensitive.",
       "The open issue about photos",
       "https://github.com/storytold/pdfcraft/issues/283",
     ],
@@ -243,5 +243,5 @@ export const acrobat: GuideData = {
   takeaway:
     "**Stay with Acrobat** if you sign documents that need trusted timestamps, fill in official forms that demand it, rewrite text inside PDFs or turn them into Word files. It’s also the safer choice when an odd file simply has to open. **Don’t use PdfCraft to redact scans, pages with photos or anything truly sensitive.**\n\n**Choose PdfCraft** if your PDF work is reading, commenting, combining, rearranging and filling in ordinary forms. **That’s most people’s PDF work.** PdfCraft is still alpha, so install it, print something, use it for your next few documents, and cancel Acrobat only once nothing has sent you back.",
   method:
-    "We opened 40 public PDFs in PdfCraft 0.23.2, 1,802 pages in all, and compared sample pages with a second PDF reader. They include a NASA picture book, US tax and immigration forms, a map, a research paper, an Arabic character chart and 30 presentations saved as PDF. We rotated and deleted pages in 35 of them, filled in three forms, combined two files and redacted one word throughout the NASA book, then reopened the results in other software. We also replaced a word throughout one page in five files, and had PdfCraft read ten English pages we’d turned into scan-like pictures. In Acrobat Pro we opened the same NASA book and repeated the redaction. We haven’t run the other jobs there, so the rest of its features come from Adobe’s help pages. The Acrobat picture shows a sample document.\n\nUser comments come from Hacker News, Bluesky and GitHub. Counts leave out bug trackers, where people go when something is wrong. Performance is ungraded because the demanding jobs haven’t been timed.",
+    "We opened 40 public PDFs in PdfCraft 0.23.2, 1,802 pages in all, and compared sample pages with a second PDF reader. They include a NASA picture book, US tax and immigration forms, a map, a research paper, an Arabic character chart and 30 presentations saved as PDF. We rotated and deleted pages in 35 of them, filled in three forms, combined two files and redacted one word throughout the NASA book, then reopened the results in other software. We also replaced a word on five pages in four files, and tried a signed file that PdfCraft wouldn’t change. PdfCraft also read ten English pages we’d turned into clean, scan-like pictures, and got about 95 of every 100 words right. In Acrobat Pro we opened the same NASA book and repeated the redaction with its hidden-information cleanup switched off. We haven’t run the other jobs there, so the rest of its features come from Adobe’s help pages.\n\nUser comments come from Hacker News, Bluesky and GitHub. Counts leave out bug trackers, where people go when something is wrong. Performance is ungraded because the demanding jobs haven’t been timed.",
 };

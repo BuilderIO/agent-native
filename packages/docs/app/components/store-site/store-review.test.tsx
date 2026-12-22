@@ -112,7 +112,8 @@ it.each(reviews)(
     const csv = decodeURIComponent(
       html.split("data:text/csv;charset=utf-8,")[1]?.split('"')[0] ?? "",
     );
-    expect(csv).toContain(review.name);
+    // oracle-change: Only a review with timings has measurements to download.
+    expect(csv.includes(review.name)).toBe(timed);
     const customization = html
       .split('id="customization"')[1]
       ?.split("</section>")[0];

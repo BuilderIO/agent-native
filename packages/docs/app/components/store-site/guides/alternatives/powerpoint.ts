@@ -28,7 +28,7 @@ export const powerpointAlternatives: AlternativesGuide = {
         src: "/store-preview/guides/powerpoint/edit-powerpoint.webp",
         alt: "The title of the galaxy slide selected in PowerPoint for Mac, with its font shown in the ribbon.",
         caption:
-          "PowerPoint shows the font and size of whatever you click in the ribbon above it. Used with permission from Microsoft.",
+          "Click any text and PowerPoint shows its font and size in the ribbon above. Used with permission from Microsoft.",
       },
       {
         src: "/store-preview/guides/powerpoint/sorter-powerpoint.webp",

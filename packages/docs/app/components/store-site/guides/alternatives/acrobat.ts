@@ -14,9 +14,27 @@ export const acrobatAlternatives: AlternativesGuide = {
     slides: [
       {
         src: "/store-preview/guides/acrobat/document-acrobat.webp",
-        alt: "A sample survey report open in Acrobat Pro for Mac.",
+        alt: "Two pages about Naples at night from NASA’s Earth at Night in Acrobat Pro for Mac, with bookmarks on the right.",
         caption:
-          "Acrobat Pro puts the page in the middle, with a short tool strip and an AI Assistant button.",
+          "Acrobat Pro puts the page in the middle, with a short tool strip on the left and bookmarks on the right.",
+      },
+      {
+        src: "/store-preview/guides/acrobat/cover-acrobat.webp",
+        alt: "The cover of Earth at Night in Acrobat Pro for Mac.",
+        caption:
+          "Acrobat Pro opens NASA’s 200-page book with its bookmarks ready to use.",
+      },
+      {
+        src: "/store-preview/guides/acrobat/edit-acrobat.webp",
+        alt: "Acrobat Pro in editing mode with boxes around the text and labels on a page about Mount Etna.",
+        caption:
+          "Acrobat Pro draws a box around text you can change, including labels on top of a photo.",
+      },
+      {
+        src: "/store-preview/guides/acrobat/organize-acrobat.webp",
+        alt: "Page thumbnails of Earth at Night in Acrobat Pro’s Organize pages view.",
+        caption:
+          "Acrobat Pro’s Organize pages lets you insert, replace, split, turn or delete pages.",
       },
     ],
   },
