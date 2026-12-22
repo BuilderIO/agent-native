@@ -1,0 +1,564 @@
+{
+  "m17": {
+    "baseline": {
+      "pixels": 2560000,
+      "red": {
+        "different": 990030,
+        "over8": 0,
+        "over32": 0,
+        "sumAbs": 991111,
+        "peak": 4
+      },
+      "green": {
+        "different": 596024,
+        "over8": 0,
+        "over32": 0,
+        "sumAbs": 657032,
+        "peak": 2
+      },
+      "blue": {
+        "different": 1816012,
+        "over8": 0,
+        "over32": 0,
+        "sumAbs": 3768666,
+        "peak": 7
+      },
+      "any": {
+        "different": 1831730,
+        "over8": 0,
+        "over32": 0,
+        "sumAbs": 3794686,
+        "peak": 7
+      }
+    },
+    "off": {
+      "pixels": 2560000,
+      "red": {
+        "different": 725797,
+        "over8": 0,
+        "over32": 0,
+        "sumAbs": 726162,
+        "peak": 4
+      },
+      "green": {
+        "different": 331269,
+        "over8": 0,
+        "over32": 0,
+        "sumAbs": 331616,
+        "peak": 2
+      },
+      "blue": {
+        "different": 1061940,
+        "over8": 0,
+        "over32": 0,
+        "sumAbs": 1115968,
+        "peak": 6
+      },
+      "any": {
+        "different": 1393891,
+        "over8": 0,
+        "over32": 0,
+        "sumAbs": 1448519,
+        "peak": 6
+      }
+    },
+    "photoshopReference": {
+      "pixels": 2560000,
+      "red": {
+        "different": 0,
+        "over8": 0,
+        "over32": 0,
+        "sumAbs": 0,
+        "peak": 0
+      },
+      "green": {
+        "different": 0,
+        "over8": 0,
+        "over32": 0,
+        "sumAbs": 0,
+        "peak": 0
+      },
+      "blue": {
+        "different": 0,
+        "over8": 0,
+        "over32": 0,
+        "sumAbs": 0,
+        "peak": 0
+      },
+      "any": {
+        "different": 0,
+        "over8": 0,
+        "over32": 0,
+        "sumAbs": 0,
+        "peak": 0
+      }
+    },
+    "photoCraftReference": {
+      "pixels": 2560000,
+      "red": {
+        "different": 990030,
+        "over8": 0,
+        "over32": 0,
+        "sumAbs": 991111,
+        "peak": 4
+      },
+      "green": {
+        "different": 596024,
+        "over8": 0,
+        "over32": 0,
+        "sumAbs": 657032,
+        "peak": 2
+      },
+      "blue": {
+        "different": 1816012,
+        "over8": 0,
+        "over32": 0,
+        "sumAbs": 3768666,
+        "peak": 7
+      },
+      "any": {
+        "different": 1831730,
+        "over8": 0,
+        "over32": 0,
+        "sumAbs": 3794686,
+        "peak": 7
+      }
+    },
+    "photoshopEdit": {
+      "pixels": 2560000,
+      "red": {
+        "different": 873651,
+        "over8": 0,
+        "over32": 0,
+        "sumAbs": 1017187,
+        "peak": 2
+      },
+      "green": {
+        "different": 1834715,
+        "over8": 1746625,
+        "over32": 678645,
+        "sumAbs": 52552032,
+        "peak": 240
+      },
+      "blue": {
+        "different": 1834743,
+        "over8": 1834659,
+        "over32": 1664227,
+        "sumAbs": 102307226,
+        "peak": 225
+      },
+      "any": {
+        "different": 1834749,
+        "over8": 1834661,
+        "over32": 1664240,
+        "sumAbs": 102324661,
+        "peak": 240
+      }
+    },
+    "photoCraftEdit": {
+      "pixels": 2560000,
+      "red": {
+        "different": 0,
+        "over8": 0,
+        "over32": 0,
+        "sumAbs": 0,
+        "peak": 0
+      },
+      "green": {
+        "different": 1834721,
+        "over8": 1749786,
+        "over32": 682147,
+        "sumAbs": 52959342,
+        "peak": 240
+      },
+      "blue": {
+        "different": 1834744,
+        "over8": 1834657,
+        "over32": 1622113,
+        "sumAbs": 99653838,
+        "peak": 225
+      },
+      "any": {
+        "different": 1834748,
+        "over8": 1834659,
+        "over32": 1622127,
+        "sumAbs": 99671504,
+        "peak": 240
+      }
+    },
+    "editResponse": {
+      "pixels": 2560000,
+      "red": {
+        "different": 873651,
+        "over8": 0,
+        "over32": 0,
+        "sumAbs": 1017187,
+        "peak": 2
+      },
+      "green": {
+        "different": 520383,
+        "over8": 0,
+        "over32": 0,
+        "sumAbs": 540000,
+        "peak": 2
+      },
+      "blue": {
+        "different": 1692617,
+        "over8": 0,
+        "over32": 0,
+        "sumAbs": 2658714,
+        "peak": 7
+      },
+      "any": {
+        "different": 1784210,
+        "over8": 0,
+        "over32": 0,
+        "sumAbs": 2858507,
+        "peak": 7
+      }
+    },
+    "photoshopOffReference": {
+      "pixels": 2560000,
+      "red": {
+        "different": 873651,
+        "over8": 0,
+        "over32": 0,
+        "sumAbs": 1017187,
+        "peak": 2
+      },
+      "green": {
+        "different": 1834715,
+        "over8": 1746625,
+        "over32": 678645,
+        "sumAbs": 52552032,
+        "peak": 240
+      },
+      "blue": {
+        "different": 1834743,
+        "over8": 1834659,
+        "over32": 1664227,
+        "sumAbs": 102307226,
+        "peak": 225
+      },
+      "any": {
+        "different": 1834749,
+        "over8": 1834661,
+        "over32": 1664240,
+        "sumAbs": 102324661,
+        "peak": 240
+      }
+    },
+    "photoCraftOffReference": {
+      "pixels": 2560000,
+      "red": {
+        "different": 990030,
+        "over8": 0,
+        "over32": 0,
+        "sumAbs": 991111,
+        "peak": 4
+      },
+      "green": {
+        "different": 1834794,
+        "over8": 1744266,
+        "over32": 676211,
+        "sumAbs": 52302488,
+        "peak": 240
+      },
+      "blue": {
+        "different": 1834956,
+        "over8": 1834661,
+        "over32": 1675532,
+        "sumAbs": 103422042,
+        "peak": 225
+      },
+      "any": {
+        "different": 1834986,
+        "over8": 1834663,
+        "over32": 1675546,
+        "sumAbs": 103439631,
+        "peak": 240
+      }
+    }
+  },
+  "ngc6302": {
+    "baseline": {
+      "pixels": 2560000,
+      "red": {
+        "different": 909210,
+        "over8": 0,
+        "over32": 0,
+        "sumAbs": 909399,
+        "peak": 2
+      },
+      "green": {
+        "different": 1396714,
+        "over8": 0,
+        "over32": 0,
+        "sumAbs": 1396861,
+        "peak": 2
+      },
+      "blue": {
+        "different": 894408,
+        "over8": 0,
+        "over32": 0,
+        "sumAbs": 894480,
+        "peak": 2
+      },
+      "any": {
+        "different": 2157477,
+        "over8": 0,
+        "over32": 0,
+        "sumAbs": 2157873,
+        "peak": 2
+      }
+    },
+    "off": {
+      "pixels": 2560000,
+      "red": {
+        "different": 0,
+        "over8": 0,
+        "over32": 0,
+        "sumAbs": 0,
+        "peak": 0
+      },
+      "green": {
+        "different": 1289364,
+        "over8": 0,
+        "over32": 0,
+        "sumAbs": 1289364,
+        "peak": 1
+      },
+      "blue": {
+        "different": 656937,
+        "over8": 0,
+        "over32": 0,
+        "sumAbs": 656937,
+        "peak": 1
+      },
+      "any": {
+        "different": 1664626,
+        "over8": 0,
+        "over32": 0,
+        "sumAbs": 1664626,
+        "peak": 1
+      }
+    },
+    "photoshopReference": {
+      "pixels": 2560000,
+      "red": {
+        "different": 0,
+        "over8": 0,
+        "over32": 0,
+        "sumAbs": 0,
+        "peak": 0
+      },
+      "green": {
+        "different": 0,
+        "over8": 0,
+        "over32": 0,
+        "sumAbs": 0,
+        "peak": 0
+      },
+      "blue": {
+        "different": 0,
+        "over8": 0,
+        "over32": 0,
+        "sumAbs": 0,
+        "peak": 0
+      },
+      "any": {
+        "different": 0,
+        "over8": 0,
+        "over32": 0,
+        "sumAbs": 0,
+        "peak": 0
+      }
+    },
+    "photoCraftReference": {
+      "pixels": 2560000,
+      "red": {
+        "different": 909210,
+        "over8": 0,
+        "over32": 0,
+        "sumAbs": 909399,
+        "peak": 2
+      },
+      "green": {
+        "different": 1396714,
+        "over8": 0,
+        "over32": 0,
+        "sumAbs": 1396861,
+        "peak": 2
+      },
+      "blue": {
+        "different": 894408,
+        "over8": 0,
+        "over32": 0,
+        "sumAbs": 894480,
+        "peak": 2
+      },
+      "any": {
+        "different": 2157477,
+        "over8": 0,
+        "over32": 0,
+        "sumAbs": 2157873,
+        "peak": 2
+      }
+    },
+    "photoshopEdit": {
+      "pixels": 2560000,
+      "red": {
+        "different": 909210,
+        "over8": 0,
+        "over32": 0,
+        "sumAbs": 909399,
+        "peak": 2
+      },
+      "green": {
+        "different": 2551186,
+        "over8": 2550071,
+        "over32": 2537529,
+        "sumAbs": 93858188,
+        "peak": 86
+      },
+      "blue": {
+        "different": 2551376,
+        "over8": 2550887,
+        "over32": 2547916,
+        "sumAbs": 107430680,
+        "peak": 191
+      },
+      "any": {
+        "different": 2551511,
+        "over8": 2550887,
+        "over32": 2547916,
+        "sumAbs": 107430834,
+        "peak": 191
+      }
+    },
+    "photoCraftEdit": {
+      "pixels": 2560000,
+      "red": {
+        "different": 0,
+        "over8": 0,
+        "over32": 0,
+        "sumAbs": 0,
+        "peak": 0
+      },
+      "green": {
+        "different": 2551442,
+        "over8": 2550110,
+        "over32": 2537959,
+        "sumAbs": 93965685,
+        "peak": 86
+      },
+      "blue": {
+        "different": 2551496,
+        "over8": 2550893,
+        "over32": 2547962,
+        "sumAbs": 107668223,
+        "peak": 192
+      },
+      "any": {
+        "different": 2551496,
+        "over8": 2550893,
+        "over32": 2547962,
+        "sumAbs": 107668223,
+        "peak": 192
+      }
+    },
+    "editResponse": {
+      "pixels": 2560000,
+      "red": {
+        "different": 909210,
+        "over8": 0,
+        "over32": 0,
+        "sumAbs": 909399,
+        "peak": 2
+      },
+      "green": {
+        "different": 107350,
+        "over8": 0,
+        "over32": 0,
+        "sumAbs": 107497,
+        "peak": 2
+      },
+      "blue": {
+        "different": 237471,
+        "over8": 0,
+        "over32": 0,
+        "sumAbs": 237543,
+        "peak": 2
+      },
+      "any": {
+        "different": 1104977,
+        "over8": 0,
+        "over32": 0,
+        "sumAbs": 1105373,
+        "peak": 2
+      }
+    },
+    "photoshopOffReference": {
+      "pixels": 2560000,
+      "red": {
+        "different": 909210,
+        "over8": 0,
+        "over32": 0,
+        "sumAbs": 909399,
+        "peak": 2
+      },
+      "green": {
+        "different": 2551186,
+        "over8": 2550071,
+        "over32": 2537529,
+        "sumAbs": 93858188,
+        "peak": 86
+      },
+      "blue": {
+        "different": 2551376,
+        "over8": 2550887,
+        "over32": 2547916,
+        "sumAbs": 107430680,
+        "peak": 191
+      },
+      "any": {
+        "different": 2551511,
+        "over8": 2550887,
+        "over32": 2547916,
+        "sumAbs": 107430834,
+        "peak": 191
+      }
+    },
+    "photoCraftOffReference": {
+      "pixels": 2560000,
+      "red": {
+        "different": 909210,
+        "over8": 0,
+        "over32": 0,
+        "sumAbs": 909399,
+        "peak": 2
+      },
+      "green": {
+        "different": 2551186,
+        "over8": 2550065,
+        "over32": 2536976,
+        "sumAbs": 92568826,
+        "peak": 85
+      },
+      "blue": {
+        "different": 2551375,
+        "over8": 2550885,
+        "over32": 2547866,
+        "sumAbs": 106773743,
+        "peak": 191
+      },
+      "any": {
+        "different": 2551511,
+        "over8": 2550885,
+        "over32": 2547866,
+        "sumAbs": 106773900,
+        "peak": 191
+      }
+    }
+  }
+}

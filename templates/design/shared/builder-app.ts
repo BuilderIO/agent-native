@@ -50,7 +50,7 @@ const AN_STUDIO_FUSION_SCOPE = "builder:projects:write";
 export async function resolveBuilderStatus(): Promise<BuilderConnectionStatus> {
   const [connected, builderEnabled, branchProjectId] = await Promise.all([
     canAuthorizeBuilderApiRequest(
-      getRequestContext()?.anStudioUserId
+      getRequestContext()?.anStudio
         ? AN_STUDIO_FUSION_SCOPE
         : BUILDER_RUN_SCOPE,
     ),

@@ -26,6 +26,7 @@ import {
   getFusionDeploys,
   isFusionDevServerServing,
   mergeFusionBranch,
+  mintFusionToolSession,
   pushFusionBranch,
   sendFusionBranchMessage,
 } from "./fusion-app.js";
@@ -69,43 +70,42 @@ describe("Fusion Builder authorization", () => {
     });
   });
 
-  it("sends the AN user id, and refuses a non-OAuth credential, for service-account calls", async () => {
+  // oracle-change: Studio calls use the owner's own key, not the removed service account
+  it("sends the AN user id with the owner's Studio key", async () => {
     resolveBuilderRequestAuthorizationMock.mockResolvedValue({
-      token: "<OAUTH_TOKEN_EXAMPLE>",
-      authorization: "Bearer <OAUTH_TOKEN_EXAMPLE>",
-      source: "oauth",
-      oauthScope: "user",
+      token: "studio-key",
+      authorization: "Bearer studio-key",
+      source: "legacy",
+      legacyPublicKey: "space-1",
     });
     const fetchMock = vi.mocked(fetch);
     fetchMock.mockResolvedValue(
       new Response(JSON.stringify({}), { status: 200 }),
     );
 
-    await runWithRequestContext({ anStudioUserId: "an_user_1" }, () =>
-      pushFusionBranch({ projectId: "project-1", branchName: "main" }),
+    await runWithRequestContext(
+      {
+        anStudio: {
+          owner: { email: "owner@example.com", orgId: "org1" },
+          anUserId: "an_user_1",
+          key: {
+            privateKey: "studio-key",
+            spaceId: "space-1",
+            builderUserId: "builder-user-1",
+          },
+        },
+      },
+      () => pushFusionBranch({ projectId: "project-1", branchName: "main" }),
     );
     expect(fetchMock).toHaveBeenCalledWith(
       expect.anything(),
       expect.objectContaining({
         headers: expect.objectContaining({
-          Authorization: "Bearer <OAUTH_TOKEN_EXAMPLE>",
+          Authorization: "Bearer studio-key",
           "x-agent-native-user-id": "an_user_1",
         }),
       }),
     );
-
-    resolveBuilderRequestAuthorizationMock.mockResolvedValue({
-      token: "k",
-      authorization: "Bearer k",
-      source: "legacy",
-      legacyPublicKey: "pk",
-    });
-    await expect(
-      runWithRequestContext({ anStudioUserId: "an_user_1" }, () =>
-        pushFusionBranch({ projectId: "project-1", branchName: "main" }),
-      ),
-    ).rejects.toThrow("service account");
-    expect(fetchMock).toHaveBeenCalledTimes(1);
   });
 
   it("uses the project read scope for deploy listing", async () => {
@@ -234,7 +234,7 @@ describe("Fusion Builder authorization", () => {
   it.each([
     [500, 503],
     [429, 503],
-    [404, 502],
+    [404, 409],
   ])(
     "reports a Builder credit service %i as a typed upstream outage (%i)",
     async (upstreamStatus, statusCode) => {
@@ -366,6 +366,62 @@ describe("Fusion Builder authorization", () => {
       errorCode: "builder_credit_usage_unavailable",
       statusCode: 502,
       details: { upstreamStatus: 200 },
+    });
+  });
+});
+
+describe("mintFusionToolSession", () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    vi.stubGlobal("fetch", vi.fn());
+  });
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  it("refuses a private-key connection before calling Builder", async () => {
+    resolveBuilderRequestAuthorizationMock.mockResolvedValue({
+      token: "bpk-example",
+      authorization: "Bearer bpk-example",
+      source: "legacy",
+      legacyPublicKey: "public-key",
+      userId: "user-1",
+    });
+
+    await expect(
+      mintFusionToolSession({ projectId: "project-1", branchName: "b" }),
+    ).rejects.toThrow("Sign in to Builder.io");
+    expect(fetch).not.toHaveBeenCalled();
+  });
+
+  it("returns the ready session minted over OAuth", async () => {
+    resolveBuilderRequestAuthorizationMock.mockResolvedValue({
+      token: "<OAUTH_TOKEN_EXAMPLE>",
+      authorization: "Bearer <OAUTH_TOKEN_EXAMPLE>",
+      source: "oauth",
+      oauthScope: "user",
+    });
+    const session = {
+      status: "ready",
+      socketUrl: "wss://container.example.test/tools",
+      token: "<TOOL_TOKEN_EXAMPLE>",
+      expiresAt: "2026-12-17T15:15:00.000Z",
+    };
+    vi.mocked(fetch).mockResolvedValue(
+      new Response(JSON.stringify(session), { status: 200 }),
+    );
+
+    await expect(
+      mintFusionToolSession({ projectId: "project-1", branchName: "b" }),
+    ).resolves.toEqual(session);
+    const [input, init] = vi.mocked(fetch).mock.calls[0] ?? [];
+    expect(new URL(String(input)).pathname).toBe(
+      "/projects/branch/tool-session",
+    );
+    expect(JSON.parse(String(init?.body))).toEqual({
+      projectId: "project-1",
+      branchName: "b",
     });
   });
 });

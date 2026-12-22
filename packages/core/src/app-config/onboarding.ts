@@ -23,10 +23,6 @@ export const onboardingConfig = z.object({
     env: "BUILDER_SIGNUP_EXPERIMENT",
     doc: "Enable the pre-signup automatic Builder account experiment for this app.",
   }),
-  anStudioBuilderAccount: z.string().email().optional().meta({
-    env: "AN_STUDIO_BUILDER_ACCOUNT",
-    doc: "Email of the AN account whose Builder OAuth grant is the AN Studio service account. AN Studio Fusion calls are off without it.",
-  }),
   firstRunCreditsExperiment: z.enum(["v1", "v2"]).default("v1"),
   firstRunCreditsExperimentOverride: z.literal("v1").optional().meta({
     env: "FIRST_RUN_CREDITS_EXPERIMENT",

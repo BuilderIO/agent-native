@@ -69,9 +69,6 @@
   .layer-tree-row[aria-selected="true"]:hover::before {
     background: var(--brand-a5);
   }
-  .layer-tree-row[aria-selected="true"] .layer-tree-icon {
-    color: var(--fg-brand);
-  }
   .layer-tree-row:focus-visible {
     outline: var(--focus-ring-width) solid var(--line-focus);
   }
@@ -158,12 +155,21 @@
     text-overflow: ellipsis;
     white-space: nowrap;
   }
+  .layer-tree-row[data-section] .layer-tree-label {
+    font-weight: var(--font-weight-semibold);
+  }
+  .layer-tree-row[data-section] .layer-tree-icon:empty {
+    display: none;
+  }
   .layer-tree-row[data-hidden] .layer-tree-label {
     color: var(--fg-muted);
     text-decoration: line-through;
   }
   .layer-tree-row[aria-selected="true"] .layer-tree-label {
     font-weight: var(--font-weight-strong);
+    color: var(--fg-default);
+  }
+  .layer-tree-row[aria-selected="true"] .layer-tree-icon {
     color: var(--fg-default);
   }
   .layer-tree-value {
@@ -197,8 +203,10 @@
     }
   }
   .layer-tree-row > .input {
+    --_padding: var(--space-1);
     flex: 1;
-    margin-inline-start: var(--space-2);
+    margin-inline-start: calc(var(--space-2) - var(--_padding));
+    font-weight: var(--font-weight-strong);
     min-inline-size: 0;
     /* Anchor the editor to the label column as the draft changes direction. */
     text-align: var(--_inline-start-align, left);

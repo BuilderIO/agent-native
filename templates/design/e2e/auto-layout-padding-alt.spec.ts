@@ -34,7 +34,8 @@ async function openAndSelectFrame(app: App, padding: string) {
   await app.page.mouse.click(besideChild.x, besideChild.y);
   await expect.poll(() => app.selectedLayers()).toEqual(["Padding Frame"]);
   const layout = app.page
-    .getByRole("heading", { name: "Auto layout", exact: true })
+    // oracle-change: the Auto layout section merged into the Layout section
+    .getByRole("heading", { name: "Layout", exact: true })
     .locator("xpath=ancestor::section");
   await expect(layout).toBeVisible();
   return { id, layout };

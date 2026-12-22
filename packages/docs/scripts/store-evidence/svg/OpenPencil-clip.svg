@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="96" height="96" viewBox="0 0 96 96">
+  <defs>
+    <clipPath id="clip0">
+      <rect width="96" height="96"/>
+    </clipPath>
+    <mask id="mask1" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="52" height="52">
+      <path d="M0 0L52 0L52 52L0 52L0 0Z" fill="#000000"/>
+    </mask>
+  </defs>
+  <g clip-path="url(#clip0)">
+    <path d="M0 0L96 0L96 96L0 96L0 0Z" fill="#FFFFFF"/>
+    <g transform="translate(22, 22)">
+      <g mask="url(#mask1)">
+        <g transform="translate(-22, -22)">
+          <path d="M0 0L96 0L96 96L0 96L0 0Z" fill="#D82462"/>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

@@ -2981,13 +2981,38 @@ describe("defineAction — outputSchema (return-value validation)", () => {
       });
     });
 
-    it("refuses an empty list beside a null unless the action says it erases nothing", async () => {
-      const input = { id: "a", title: null, tags: [] };
-      expect((await actionCallIntent(update, input)).valid).toBe(false);
-      const listsEraseNothing = { ...update, emptyListsEraseNothing: true };
-      expect((await actionCallIntent(listsEraseNothing, input)).valid).toBe(
-        true,
-      );
+    it("refuses an empty list beside a rejected null by default", async () => {
+      const intent = await actionCallIntent(update, {
+        id: "a",
+        title: null,
+        note: null,
+        tags: [],
+      });
+      expect(intent).toMatchObject({
+        valid: false,
+        error: { errorCode: "ambiguous_tool_placeholders" },
+      });
+    });
+
+    it("honors an action's opt-in for a safe empty field", async () => {
+      const safeFields = { nullPaddingSafeEmptyFields: ["tags"] };
+      const safeUpdate = defineAction({
+        description: "update tags",
+        schema: z.object({
+          id: z.string(),
+          title: z.string().optional(),
+          tags: z.array(z.string()).optional(),
+        }),
+        ...safeFields,
+        run: async () => ({ ok: true }),
+      });
+      const intent = await actionCallIntent(safeUpdate, {
+        id: "a",
+        title: null,
+        tags: [],
+      });
+      if (!intent.valid) throw intent.error;
+      expect(preparedCallArguments(intent)).toEqual({ id: "a", tags: [] });
     });
 
     it("runs a padded call whose empty value equals the schema default", async () => {
@@ -3009,16 +3034,17 @@ describe("defineAction — outputSchema (return-value validation)", () => {
       expect(preparedCallArguments(intent)).not.toHaveProperty("note");
     });
 
-    it.each([{ id: "a", title: null, label: "" }])(
-      "refuses a padded call that could clear data: %j",
-      async (input) => {
-        const intent = await actionCallIntent(update, input);
-        expect(intent).toMatchObject({
-          valid: false,
-          error: { errorCode: "ambiguous_tool_placeholders" },
-        });
-      },
-    );
+    it("refuses an empty string beside a rejected null", async () => {
+      const intent = await actionCallIntent(update, {
+        id: "a",
+        title: null,
+        label: "",
+      });
+      expect(intent).toMatchObject({
+        valid: false,
+        error: { errorCode: "ambiguous_tool_placeholders" },
+      });
+    });
 
     it("refuses a padded call whose dynamic plan-mode effect defaults to a write", async () => {
       const publish = defineAction({
@@ -3043,7 +3069,7 @@ describe("defineAction — outputSchema (return-value validation)", () => {
       });
     });
 
-    it("sees an empty value that a stringified argument carries", async () => {
+    it("refuses an empty value that a stringified argument carries", async () => {
       const intent = await actionCallIntent(update, {
         id: "a",
         title: null,
@@ -3349,6 +3375,41 @@ describe("defineAction — outputSchema (return-value validation)", () => {
       log.mockRestore();
     }
   });
+
+  it.each([
+    { actionName: "rename-draft", label: "rename-draft" },
+    { actionName: undefined, label: "An action" },
+  ])(
+    "logs a refused invalid call before $label has loaded",
+    async ({ actionName, label }) => {
+      const action = defineAction({
+        description: "Rename the draft.",
+        run: async () => ({ ok: true }),
+      });
+      const load = vi.fn(async () => ({ default: action }));
+      const entry = deployedAction("rename-draft", { default: action }, load);
+      const log = vi.spyOn(console, "error").mockImplementation(() => {});
+      try {
+        await expect(
+          recordInvalidActionCall(
+            entry,
+            {},
+            { caller: "tool", actionName },
+            new Error("invalid"),
+          ),
+        ).resolves.toBe(false);
+        expect(log).toHaveBeenCalledExactlyOnceWith(
+          expect.stringContaining(
+            `[action] ${label} refused invalid arguments before its run, but its action has not loaded`,
+          ),
+        );
+        expect(load).not.toHaveBeenCalled();
+      } finally {
+        log.mockRestore();
+        await ensureActionEntryLoaded(entry);
+      }
+    },
+  );
 
   it('returns the configured fallback on mismatch under the "fallback" strategy', async () => {
     const fallback = { id: "fallback", count: 0 };
@@ -4882,6 +4943,14 @@ describe("preparedCallIsFor", () => {
       run: async () => "ok",
     });
 
+  it("accepts a prepared call for an entry without an execution key", async () => {
+    const save = define("Save");
+    const prepared = await actionCallIntent(save, { id: "a" });
+    if (!prepared.valid) throw prepared.error;
+
+    expect(preparedCallIsFor(prepared, { run: save.run })).toBe(true);
+  });
+
   it("matches a lazy entry by the action it loaded", async () => {
     const save = define("Save");
     const remove = define("Remove");
@@ -4906,6 +4975,32 @@ describe("schema and label readers on an action a deploy build has not loaded", 
       run: async () => ({ ok: true }),
     }),
   };
+
+  it("validates a prepared call with the schema from the loaded action", async () => {
+    const load = vi.fn(async () => module);
+    const entry = deployedAction("save-note", module, load);
+
+    const intent = await actionCallIntent(entry, { title: 42 });
+
+    expect(load).toHaveBeenCalledTimes(1);
+    expect(intent.valid).toBe(false);
+    if (intent.valid) throw new Error("expected an invalid call");
+    expect(intent.error).toBeInstanceOf(ActionInputValidationError);
+    expect(intent.error).toHaveProperty("paths", ["title"]);
+  });
+
+  it.each([null, "metadata", {}])(
+    "snapshots the input as-is when the entry schema is %j",
+    async (schema) => {
+      const input = { title: "Plan" };
+      const result = actionCallIntent({ schema }, input);
+      input.title = "Updated plan";
+      const prepared = await result;
+      if (!prepared.valid) throw prepared.error;
+
+      expect(preparedCallArguments(prepared)).toEqual({ title: "Plan" });
+    },
+  );
 
   it("throw instead of falling back", async () => {
     const loaded = deployedAction("save-note", module);

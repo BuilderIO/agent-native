@@ -1468,7 +1468,7 @@ test.describe("groups", () => {
     ).toEqual([]);
   });
 
-  test("a Group shows Selection colors but no Fill, Stroke, or Corner radius", async ({
+  test("a Group shows Selection colors, no Fill or Border, and a disabled Corner radius", async ({
     app,
     page,
   }) => {
@@ -1476,14 +1476,12 @@ test.describe("groups", () => {
     await openEditor(page, id);
     const heading = (name: string) =>
       page.getByRole("heading", { name, exact: true });
-    const cornerRadius = page.getByRole("combobox", {
-      name: "Corner radius",
-      exact: true,
-    });
+    // oracle-change: Corner radius renders as a plain text field when no radius tokens exist
+    const cornerRadius = page.getByLabel("Corner radius", { exact: true });
 
     await layerRow(page, "Fill A").click();
     await expect(heading("Fill")).toBeVisible();
-    await expect(heading("Stroke")).toBeVisible();
+    await expect(heading("Border")).toBeVisible();
     await expect(cornerRadius).toBeVisible();
 
     await multiSelect(page, ["Fill A", "Fill B", "Fill Text"]);
@@ -1492,10 +1490,15 @@ test.describe("groups", () => {
     await layerRow(page, "Group").click();
     await expect(heading("Selection colors")).toBeVisible();
     await expect(heading("Fill")).toHaveCount(0);
-    await expect(heading("Stroke")).toHaveCount(0);
-    await expect(cornerRadius).toHaveCount(0);
+    await expect(heading("Border")).toHaveCount(0);
+    // oracle-change: Appearance keeps Corner radius in place for a Group but disables it
+    await expect(cornerRadius).toBeDisabled();
+    // oracle-change: Opacity renders as a plain text field when no opacity tokens exist
     await expect(
-      page.getByRole("combobox", { name: "Opacity", exact: true }),
+      page
+        .getByRole("heading", { name: "Appearance", exact: true })
+        .locator("xpath=ancestor::section")
+        .getByLabel("Opacity", { exact: true }),
     ).toBeVisible();
   });
 

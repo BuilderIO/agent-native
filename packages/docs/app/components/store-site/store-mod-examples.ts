@@ -1,0 +1,274 @@
+import type { Mod } from "./store-mods-data";
+
+export type ModExample = {
+  intro: string;
+  heading: string;
+  example: string;
+  sample?: string;
+  language?: "typescript" | "json";
+};
+
+const examples: Partial<Record<Mod["id"], ModExample>> = {
+  "appflowy-export-markdown": {
+    intro:
+      "Export a page, space or workspace as editable Markdown files that preserve the nesting of your notes.",
+    heading: "Give a teammate a release plan they can edit", // i18n-ignore: English exercise, gated by modExample.
+    example:
+      "Export a release plan with a page for each milestone. Your teammate can edit the checklists in any text editor, and your original pages stay in AppFlowy.",
+  },
+  "code-server-vertical-tabs": {
+    intro: "A searchable sidebar lists open files by editor group.",
+    heading: "Find the tests you already have open", // i18n-ignore: English exercise, gated by modExample.
+    example:
+      "Type .test in the sidebar to find files like cart.test.ts and tax.test.ts across split editors. Each file stays under its editor group, so you can tell which side it’s open on.",
+  },
+  "dbeaver-copy-mermaid": {
+    intro:
+      "Copy Mermaid turns table definitions and foreign keys into an editable relationship diagram.",
+    heading: "Decide how much of the schema to show", // i18n-ignore: English exercise, gated by modExample.
+    example:
+      "Try an orders table whose customer_id references customers.id. With only orders selected, customers appears by name so readers can still see the relationship. Include both tables when a teammate also needs to see which columns hold the customer’s name and email.",
+  },
+  "excalidraw-export-grid": {
+    intro:
+      "Include the background grid when you export a drawing or copy it as an image.",
+    heading: "Give a floor plan a scale", // i18n-ignore: English exercise, gated by modExample.
+    example:
+      "Draw a desk four squares wide and add a key that says “One square = 30 cm.” With the grid in the exported image, anyone reading the plan can see that the desk needs 120 cm of wall space.",
+  },
+  "excalidraw-highlight-words": {
+    intro: "Add a background color to a few words inside an editable text box.",
+    heading: "Make the deadline easy to spot", // i18n-ignore: English exercise, gated by modExample.
+    example:
+      "In “Send the final drawings by Friday at noon,” highlight “Friday at noon” in yellow. The highlight stays with the deadline as you edit the sentence or resize the text box.",
+  },
+  "excalidraw-paste-table": {
+    intro:
+      "The grid is made of editable shapes and labels. You can move it as a group, ungroup it to rearrange cells, or keep editing it after removing the mod.",
+    heading: "Try it with a release plan", // i18n-ignore: English exercise, gated by modExample.
+    example:
+      "Paste the table beside your roadmap. If Mobile search slips to May 12, edit the date directly on the canvas. If you don’t see Table when you paste, use a rectangular range with at most 1,000 cells.",
+    sample:
+      "Workstream\tOwner\tMilestone\tStatus\nOnboarding\tMina\tMay 06\tIn review\nMobile search\tLeon\tMay 09\tIn progress\nReporting\tAri\tMay 14\tReady\nHelp center\tNoor\tMay 21\tPlanned",
+  },
+  "excalidraw-tidy-diagram": {
+    intro:
+      "Arrange connected shapes in rows while keeping their arrows attached.",
+    heading: "Why did one shape stay put?", // i18n-ignore: English exercise, gated by modExample.
+    example:
+      "If a shape stays behind, its arrow may only touch the edge of the box. Undo the layout, drag the end of the arrow until it snaps to the shape, then choose Tidy diagram again.",
+  },
+  "figcraft-classic-tools": {
+    intro:
+      "Classic UI moves the floating tools into a fixed bar above the canvas.",
+    heading: "Keep tools in reach when the canvas is crowded", // i18n-ignore: English exercise, gated by modExample.
+    example:
+      "Select a layer near the bottom of a phone layout, then switch to Classic UI. The fixed toolbar leaves the bottom edge clear while you adjust the layer. On a narrow display, close a sidebar or widen the window if the compact toolbar remains.",
+  },
+  "figcraft-compare-gaps": {
+    intro:
+      "Compare gaps shows the space between neighboring layers and marks exceptions in red when most gaps match.",
+    heading: "Why are none of the numbers red?", // i18n-ignore: English exercise, gated by modExample.
+    example:
+      "If a list has three 8-pixel gaps and one 16-pixel gap, the wider gap appears in red. With two gaps of each size, neither size is more common, so all four measurements stay neutral.",
+  },
+  "figcraft-merge-shades": {
+    intro:
+      "Merge shades lets you choose which color to keep in each group of similar swatches.",
+    heading: "Keep an intentional color difference", // i18n-ignore: English exercise, gated by modExample.
+    example:
+      "Suppose your dashboard has two almost identical grays for dividers and two subtly different greens for map regions. Uncheck the green group and merge the grays. The dividers now share a color, and the map keeps both greens. One Undo restores the old divider colors.",
+  },
+  "figcraft-simulate-colorblindness": {
+    intro:
+      "Four color vision modes show how the same design can look when certain colors are hard to tell apart.",
+    heading: "Can you tell which payments failed?", // i18n-ignore: English exercise, gated by modExample.
+    example:
+      "Switch to Achromatopsia to see your payment list in shades of gray. If the red and green dots look alike, add an exclamation mark to failed payments so readers can tell them apart.",
+  },
+  "figcraft-stress-test-text": {
+    intro:
+      "Stress test text makes a temporary version of a frame with longer labels so you can spot layout problems early.",
+    heading: "Leave room for a second button", // i18n-ignore: English exercise, gated by modExample.
+    example:
+      "Longer translations of “Continue to payment” can crowd the Back button. Press Escape to dismiss the temporary copy, then try stacking the buttons in the original layout.",
+  },
+  "ghostty-toggle-tabs": {
+    intro:
+      "A keyboard shortcut switches between the two tabs you used most recently in a window.",
+    heading: "Switch between tests and server logs", // i18n-ignore: English exercise, gated by modExample.
+    example:
+      "With your server logs open, switch to the terminal where you run tests. Use the shortcut to look back at the logs after a failed test, then press it again to return to the test runner.",
+  },
+  "hyperframes-linked-narration": {
+    intro:
+      "Replace a spoken line and its caption together, with one Undo for both.",
+    heading: "Fit a correction between two cues", // i18n-ignore: English exercise, gated by modExample.
+    example:
+      "Suppose a line starts at 00:12 and the next one starts at 00:15. A four-second take would overlap the next cue by a second. Trim the lead-in or record a shorter line, then listen across the transition to catch a clipped final word.",
+  },
+  "opendaw-strip-silence": {
+    intro:
+      "Cut quiet gaps out of a recording while keeping each remaining clip at its original position on the timeline.",
+    heading: "Keep the start of a vocal phrase", // i18n-ignore: English exercise, gated by modExample.
+    example:
+      "Listen to the vocal and drum tracks together. If the first consonant sounds clipped, lower the threshold to keep more of the quiet sound at the start of each phrase.",
+  },
+  "openpencil-merge-shades": {
+    intro:
+      "Merge shades cleans up small color differences across solid fills and outlines in one edit.",
+    heading: "Keep a disabled icon faint", // i18n-ignore: English exercise, gated by modExample.
+    example:
+      "Most of your toolbar icons use #404040, but a few use #414141. Merge the two shades to make the toolbar consistent. A disabled icon at 50% opacity keeps its lighter appearance.",
+  },
+  "openpencil-remap-fonts": {
+    intro:
+      "Remap fonts lets you choose a replacement for each weight when you switch typefaces.",
+    heading: "Try a typeface on one receipt", // i18n-ignore: English exercise, gated by modExample.
+    example:
+      "Duplicate a receipt and change the typeface on just the copy. Keep the original beside it. Compare the total, the longest item name and the alignment of the prices. Even when the new family has all the same weights, its wider letters can push a price onto another line.",
+  },
+  "openpencil-simulate-colorblindness": {
+    intro:
+      "Switch between four color vision simulations while keeping your original artwork and exports unchanged.",
+    heading: "Check a calendar without relying on color", // i18n-ignore: English exercise, gated by modExample.
+    example:
+      "In a booking calendar, make available dates blue and selected dates yellow. Try Tritanopia. Can you find the selected date at a glance? Add a ring around that date and try again in Achromatopsia to see whether the ring alone makes the selection clear.",
+  },
+  "openpencil-spacing-guides": {
+    intro:
+      "Compare gaps measures the empty space between layers in a row or column, even when you placed them by hand.",
+    heading: "Fix two gaps with one move", // i18n-ignore: English exercise, gated by modExample.
+    example:
+      "If the gaps on either side of a card measure 12 and 28 pixels, move the card 8 pixels toward the wider gap. Both gaps now measure 20 pixels, and the outer cards stay put.",
+  },
+  "openpencil-stress-test-text": {
+    intro:
+      "Stress test text expands words in a temporary copy while preserving prices and line breaks.",
+    heading: "Check a price next to a longer label", // i18n-ignore: English exercise, gated by modExample.
+    example:
+      "Put “Annual membership” beside “$120” in a narrow checkout row. In the copy, the words grow while the price stays $120. If the label runs into the price, reserve a column for the amount and let the label wrap. Check the row below for overlap.",
+  },
+  "openslide-print-handouts": {
+    intro:
+      "Turn a slide deck into A4 handouts with lined space for notes beside each slide.",
+    heading: "Plan the print run for a workshop", // i18n-ignore: English exercise, gated by modExample.
+    example:
+      "A ten-slide deck produces four handout pages. The first nine slides fill three pages, and slide ten gets the same eight lines for notes on the last page. For twelve attendees, plan on 48 single-sided sheets or 24 if you print on both sides.",
+  },
+  "pdfcraft-compare-ocr": {
+    intro:
+      "Compare a PDF’s searchable text with a fresh local scan and correct individual mismatches while keeping the page image intact.",
+    heading: "Find a part number in a scanned PDF", // i18n-ignore: English exercise, gated by modExample.
+    example:
+      "A packing slip shows B104, but searching for it finds nothing. Compare the scanned number with the searchable text. If the scan read the digit 1 as a capital I, correct the text so you can find the part by number.",
+  },
+  "pdfcraft-find-blanks": {
+    intro:
+      "Review blank backs from a double-sided scan before discarding any pages.",
+    heading: "Keep the signed back of a form", // i18n-ignore: English exercise, gated by modExample.
+    example:
+      "If a page marked as blank has faint initials on the back, Command-click its thumbnail on Mac or Ctrl-click it on Windows to keep it. Delete the remaining blank pages together.",
+  },
+  "photocraft-darkroom": {
+    intro:
+      "A dark workspace gives the photo more room by floating the Layers and Color Adjustments panels over the canvas.",
+    heading: "Compare workspaces without changing the photo", // i18n-ignore: English exercise, gated by modExample.
+    example:
+      "Use Darkroom when you need to see more of a wide landscape. Move the floating panels away from the horizon as you edit, then switch back to Essentials to dock them again. Your adjustments stay in place.",
+  },
+  "photocraft-separate-texture": {
+    intro:
+      "Frequency separation puts fine detail and broad areas of color on two editable layers above the original photo.",
+    heading: "Even out a patch of color without smoothing the peel", // i18n-ignore: English exercise, gated by modExample.
+    example:
+      "To brighten a shadow on an orange, edit the Tone layer and leave Texture alone. The dimples in the peel stay visible. If the outline of the fruit appears in the Texture preview, try a smaller radius.",
+  },
+  "squoosh-limit-size": {
+    intro:
+      "Fit adjusts image quality to meet a file size limit with MozJPEG, lossy WebP or lossy AVIF.",
+    heading: "Compare two formats under the same upload limit", // i18n-ignore: English exercise, gated by modExample.
+    example:
+      "Set MozJPEG on one side and lossy WebP on the other. Enter 200 KB on both sides because each has its own target. Compare the edges of small lettering at the same zoom. For a form with a strict byte limit, 200 KB here means 200,000 bytes.",
+  },
+  "svgedit-merge-shades": {
+    intro:
+      "Group nearly identical solid fills in an SVG and choose which groups should share a color.",
+    heading: "Preserve a button’s hover color", // i18n-ignore: English exercise, gated by modExample.
+    example:
+      "If the darker blue on a button marks its hover state, skip that group of blues. You can still merge the nearly identical grays used for borders across the rest of the drawing.",
+  },
+  "univer-compare-sheets": {
+    intro:
+      "A comparison sheet shows which values changed even when the rows moved.",
+    heading: "Check a revised stock count", // i18n-ignore: English exercise, gated by modExample.
+    example:
+      "Paste the table into two sheets. In the second, put P12 first and change its count from 8 to 0. Compare by SKU to see that P12 sold out, even though it moved to another row.",
+    sample: "SKU\tCount\nP10\t15\nP11\t6\nP12\t8",
+  },
+  "univer-formula-auditor": {
+    intro:
+      "A sidebar breaks a formula into smaller calculations and shows how the cells connect.",
+    heading: "Find the missing delivery fee", // i18n-ignore: English exercise, gated by modExample.
+    example:
+      "Paste the order into A1. Three lamps at $20 each plus $8 for delivery cost $68, but D2 shows $60. Trace D2 to see that the formula skips the delivery fee in C2. Change it to =A2*B2+C2 to include delivery.",
+    sample: "Quantity\tUnit price\tDelivery\tTotal\n3\t20\t8\t=A2*B2",
+  },
+  "univer-match-names": {
+    intro:
+      "Name matching pairs likely spelling variants and flags close calls for review.",
+    heading: "Which branch sent the invoice?", // i18n-ignore: English exercise, gated by modExample.
+    example:
+      "Compare Billing with Directory. Acme, Inc. matches ACME Incorporated, but Apex Logistics could refer to either branch. Use the shipping address on the invoice to decide between East and West.",
+    sample:
+      "Billing\tDirectory\nAcme, Inc.\tACME Incorporated\nNorthstar Health, LLC\tNorthstar Healthcare\nApex Logistics\tApex Logistics East\nZephyr Quantum Labs\tApex Logistics West\n\tBlue Ridge Timber",
+  },
+  "univer-split-rows": {
+    intro:
+      "Each item in a list gets its own row with the surrounding details copied over.",
+    heading: "Make a packing list for two classrooms", // i18n-ignore: English exercise, gated by modExample.
+    example:
+      "Split Supplies at each comma. Oak gets three rows and Elm gets two, each labeled with the room name. The extra comma after pencils leaves no empty row on your packing list.",
+    sample: "Room\tSupplies\nOak\tpencils, , paper, glue\nElm\tmarkers, tape",
+  },
+  "univer-unpivot-columns": {
+    intro:
+      "Unpivot turns column headings into labels beside the values they describe.",
+    heading: "Count attendees by workshop", // i18n-ignore: English exercise, gated by modExample.
+    example:
+      "Keep Studio as the identifier and name the new columns Workshop and Attendance. Filter the five rows by Drawing to see the 12 attendees from North and 7 from South. South’s blank Pottery entry drops out.",
+    sample:
+      "Studio\tDrawing\tPottery\tPrinting\nNorth\t12\t8\t6\nSouth\t7\t\t9",
+  },
+  "zed-compare-syntax": {
+    intro:
+      "Syntax comparison highlights code changes inside a file that’s been reformatted.",
+    heading: "Spot a change to free shipping", // i18n-ignore: English exercise, gated by modExample.
+    example:
+      "Save and commit the sample, then change >= to > and reformat the file. Syntax comparison highlights the operator change. An order of exactly $50 no longer qualifies for free shipping.",
+    language: "typescript",
+    sample:
+      "export function shipsFree(subtotal: number) {\n  return subtotal >= 50\n}",
+  },
+  "zed-open-workspace": {
+    intro:
+      "Open the local folders from a VS Code workspace together in Zed. Remote folders, settings and tasks stay behind.",
+    heading: "Open a book alongside its illustrations", // i18n-ignore: English exercise, gated by modExample.
+    example:
+      "Save the sample as book.code-workspace beside your chapters and artwork folders. Open it in Zed to work on the text and illustrations together. If you move the workspace file, update the paths to point to the folders from its new location.",
+    language: "json",
+    sample:
+      '{\n  "folders": [\n    { "path": "chapters" },\n    { "path": "artwork" }\n  ]\n}',
+  },
+  "zen-snooze-tabs": {
+    intro:
+      "Set a time for a tab to reopen, then take it out of your current window.",
+    heading: "What if Zen is closed at wake-up time?", // i18n-ignore: English exercise, gated by modExample.
+    example:
+      "An overdue tab is scheduled to reopen when Zen next starts. Zen first tries to restore the closed tab with its workspace. If the session is gone, it opens the saved URL in a regular window. Save unfinished form entries before snoozing.",
+  },
+};
+
+export function modExample(id: Mod["id"], locale: string) {
+  return locale === "en-US" ? examples[id] : undefined;
+}

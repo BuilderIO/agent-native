@@ -461,6 +461,9 @@ const NativeVideoPlayer = forwardRef<VideoPlayerHandle, VideoPlayerProps>(
                 {
                   id: comment.id,
                   content: comment.content,
+                  ...(comment.attachments
+                    ? { attachments: comment.attachments }
+                    : {}),
                   authorEmail: comment.authorEmail,
                   authorName: comment.authorName,
                   videoTimestampMs: editedMs,

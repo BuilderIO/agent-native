@@ -98,7 +98,7 @@ let tempDir: string;
 let cwdSpy: ReturnType<typeof vi.spyOn>;
 
 beforeAll(async () => {
-  pglite = await createTestPglite();
+  pglite = await createTestPglite({ reuseEmptyBootstrap: true });
   bindClientTo(pglite);
   tempDir = fs.mkdtempSync(path.join(os.tmpdir(), "learnings-seed-"));
   cwdSpy = vi.spyOn(process, "cwd").mockReturnValue(tempDir);
@@ -142,7 +142,7 @@ describe("shared LEARNINGS.md boot seeding", () => {
 
   it("falls back to the built-in default when no project-root learnings.md exists", async () => {
     fs.rmSync(path.join(tempDir, "learnings.md"), { force: true });
-    const freshDb = await createTestPglite();
+    const freshDb = await createTestPglite({ reuseEmptyBootstrap: true });
     bindClientTo(freshDb);
     try {
       vi.resetModules();
@@ -168,7 +168,7 @@ describe("shared LEARNINGS.md boot seeding", () => {
   });
 
   it("migrates the untouched shared learn-shared default on an already-seeded database", async () => {
-    const freshDb = await createTestPglite();
+    const freshDb = await createTestPglite({ reuseEmptyBootstrap: true });
     bindClientTo(freshDb);
     try {
       vi.resetModules();
@@ -226,7 +226,7 @@ describe("shared LEARNINGS.md boot seeding", () => {
   });
 
   it("preserves edits when the shared learn-shared default migration runs", async () => {
-    const freshDb = await createTestPglite();
+    const freshDb = await createTestPglite({ reuseEmptyBootstrap: true });
     bindClientTo(freshDb);
     try {
       vi.resetModules();
@@ -284,7 +284,7 @@ describe("shared LEARNINGS.md boot seeding", () => {
   });
 
   it("keeps resource initialization available and retries a failed default migration", async () => {
-    const freshDb = await createTestPglite();
+    const freshDb = await createTestPglite({ reuseEmptyBootstrap: true });
     bindClientTo(freshDb);
     const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
     try {
@@ -367,7 +367,7 @@ describe("shared LEARNINGS.md boot seeding", () => {
       path.join(tempDir, "learnings.defaults.md"),
       "# Learnings\n\n- Checked-in defaults entry\n",
     );
-    const freshDb = await createTestPglite();
+    const freshDb = await createTestPglite({ reuseEmptyBootstrap: true });
     bindClientTo(freshDb);
     try {
       vi.resetModules();
@@ -385,7 +385,7 @@ describe("shared LEARNINGS.md boot seeding", () => {
 
   it("ignores an empty project-root learnings.md and seeds the default", async () => {
     fs.writeFileSync(path.join(tempDir, "learnings.md"), "   \n\n  ");
-    const freshDb = await createTestPglite();
+    const freshDb = await createTestPglite({ reuseEmptyBootstrap: true });
     bindClientTo(freshDb);
     try {
       vi.resetModules();

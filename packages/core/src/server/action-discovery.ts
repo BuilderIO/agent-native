@@ -30,7 +30,12 @@ async function getFs(): Promise<typeof import("fs")> {
 import { fileURLToPath } from "node:url";
 
 import { scanActionDir } from "./action-files.js";
-import { createLazyActionEntry, isLazyActionModule } from "./lazy-actions.js";
+import {
+  createLazyActionEntry,
+  isLazyActionModule,
+  preloadedLazyActionModule,
+  serializeLazyActionManifest,
+} from "./lazy-actions.js";
 import { importRuntimeSourceModule } from "./runtime-source-module.js";
 
 const SKIP_FILES = new Set([
@@ -288,6 +293,29 @@ async function loadActionsIntoRegistry(
   }
 }
 
+/**
+ * What the generated registry serves for each action in dev and tests: the
+ * entry a deploy build would serve. An action whose metadata cannot be
+ * serialized stays the plain module, as it does in a deploy build.
+ */
+export function deployShapedActionModule(
+  name: string,
+  module: unknown,
+): unknown {
+  const entry = Object.values(
+    loadActionsFromStaticRegistry({ [name]: module }),
+  ).at(0);
+  if (!entry) return module;
+  let manifest: unknown;
+  try {
+    manifest = JSON.parse(JSON.stringify(serializeLazyActionManifest(entry)));
+  } catch {
+    // coercion-ok: a deploy build keeps this action eager too, and its build log names it.
+    return module;
+  }
+  return preloadedLazyActionModule(name, module, manifest);
+}
+
 export function loadActionsFromStaticRegistry(
   modules: Record<string, unknown>,
 ): Record<string, ActionEntry> {
@@ -453,6 +481,8 @@ export const ALWAYS_ON_CORE_ACTIONS: ReadonlySet<string> = new Set([
   "decisions-status",
   // The client's same-tick GET batching depends on it, so it cannot be gated.
   "get-actions-batch",
+  "get-mod-data",
+  "set-mod-data",
   // Any app can mount ReportProblemButton, which needs these.
   "save-problem-report",
   "read-problem-report",
@@ -465,6 +495,18 @@ export const ALWAYS_ON_CORE_ACTIONS: ReadonlySet<string> = new Set([
  */
 export function coreActionLoaderEntries(): Array<[string, () => Promise<any>]> {
   return [
+    [
+      "get-mod-data",
+      async () => ({
+        default: (await import("../extensions/mod-data.js")).getModData,
+      }),
+    ],
+    [
+      "set-mod-data",
+      async () => ({
+        default: (await import("../extensions/mod-data.js")).setModData,
+      }),
+    ],
     ["mint-turn-grant", () => import("../mcp/actions/mint-turn-grant.js")],
     ["decide", () => import("../decisions/actions/decide.js")],
     [

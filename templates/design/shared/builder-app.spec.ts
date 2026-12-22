@@ -77,9 +77,9 @@ describe("resolveBuilderStatus", () => {
     );
   });
 
-  it("asks for the projects scope when running as the AN Studio service account", async () => {
+  it("asks for the projects scope when running with an AN Studio key", async () => {
     stored.oauthGrant = true;
-    mocks.getRequestContext.mockReturnValue({ anStudioUserId: "an_user_1" });
+    mocks.getRequestContext.mockReturnValue({ anStudio: {} });
 
     await resolveBuilderStatus();
 

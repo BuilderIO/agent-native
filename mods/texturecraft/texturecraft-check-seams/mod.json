@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "texturecraft-check-seams",
+  "app": "texturecraft",
+  "title": "Check seams",
+  "description": "Compare opposite edges of a composed channel against nearby gradients and mark the worst wrap seams.",
+  "summary": "Compare opposite edges of a composed channel against nearby gradients and mark the worst wrap seams.",
+  "base": "ba453860ff28cca2a571b95cebbe19753a8713e5",
+  "version": 1,
+  "defaultOn": false,
+  "icon": "assets/icon.svg",
+  "promoTile": "assets/preview-1.webp",
+  "screenshots": ["assets/preview-1.webp", "assets/preview-2.webp"],
+  "author": "Agent Native",
+  "kind": "source",
+  "metadata": {
+    "intent": "Add a read-only Check Seams command to the TextureCraft Viewport menu. Compare opposite borders of the active texture set's composed channel against adjacent interior pixel gradients, rank the worst wrap discontinuities with UV and pixel locations, mark them on the 2D UV canvas while the tool window is open, and clear all markers cleanly on Escape."
+  }
+}

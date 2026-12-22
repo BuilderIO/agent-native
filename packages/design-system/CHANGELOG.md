@@ -1,5 +1,132 @@
 # @agent-native/design-system
 
+## 0.246.0
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.245.5
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.245.4
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.245.3
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.245.2
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.245.1
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- de183d8: Align the Design inspector's position and size controls to the Studio grid and reserve space for four-digit minimum and maximum values in compact panels.
+
+## 0.245.0
+
+### Patch Changes
+
+- 0d06a35: Export `direction.css` and `text-styles.css` so apps can import a subset of part styles.
+- Release all public npm packages with a patch version bump.
+
+## 0.244.0
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.243.0
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.242.0
+
+### Patch Changes
+
+- e419d7f: Canvas selection outlines, dashed outlines and corner handles paint with box-shadows and masks sized by --\_chrome-line, and corner handles are square, so selection chrome stays crisp and exact at any canvas zoom.
+- Release all public npm packages with a patch version bump.
+- e419d7f: File panel page rows reserve the layer tree's disclosure column, so page icons and labels line up with layer rows.
+- e419d7f: A select trigger placed in the popover header title now hugs its contents instead of filling the row.
+
+## 0.241.1
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.241.0
+
+### Patch Changes
+
+- cb86b70: Halve the grid backdrop opacity on hosted login and sign-up pages in both themes, through a new `--grid-backdrop-opacity` input on the grid backdrop part.
+- 9357270: Keep the avatar fallback's optical nudge for text initials only, so images and icons center exactly on the disc.
+- 9357270: Add `--avatar-group-overlap` so a group can overlap its avatars more or less than the default.
+- 9357270: Let a theme set the outline width and color of outline buttons and the fill of the surface progress indicator, so Design can hold them at 3:1.
+- 4ca645e: Chat tab strip now uses the shared pill tabs and shows only whole tabs (the rest move into an "Open chats" menu). Adds `TabsTabClose` and its pill styles for a close button inside the active tab. The chat switcher menu rows are plain menu items without an inline close button.
+- 9357270: Raise Design's muted and default text and icon colors in light and dark so both clear 6:1, and pair icons and text on the same tokens.
+- 9357270: Let a theme set the outline width and color of input, select and text-area surface fields, and the fill of select and text-area, so Design can draw its fields at 3:1 without touching other apps.
+- 9357270: Turn a canvas frame name blue on hover, like it is when selected.
+- 9357270: Add a `label-large-strong` text style, 13px at the strong weight, for the name of the selected object in the inspector header.
+- 9357270: Draw one separator, not two, between the inspector's selection header and its first section.
+- 9357270: Draw tooltips dark in either theme, with an arrow pointing at their trigger. They fade in without overshoot and fade out quickly.
+- 9357270: Keep a layer's or page's name in the same place, at the same weight, while it is renamed in the file panel.
+- 9357270: Lift the Design dark theme's panels, raised surfaces and borders a step so the editor reads as a balanced dark gray instead of near black.
+- Release all public npm packages with a patch version bump.
+- d77cee5: Draw Radix icons at their native 15px size inside icon slots so their 1px strokes stay crisp, and stop ghost icon buttons in an input slot from drawing a tile on hover, press or while their popup is open.
+- 9357270: Align the sidebar search icon and text with the navigation rows' icon and label columns.
+
+## 0.240.2
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.240.1
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.240.0
+
+### Minor Changes
+
+- cdd4309: Menu, select, combobox and autocomplete popups default to the solid accent highlight, and row highlights no longer fade. Token fields and the font picker are comboboxes: the whole field opens one list, typing in the field filters it, and the chevron is decoration. Token lists no longer have a search field of their own, and `searchLabel` and `search` labels are removed. `FontWeightPicker` is a select that lists weights, then tokens under a heading with Detach first; its `weights` and `close` labels are removed. `FontPicker` lists tokens under a heading instead of a tab and drops the unused `fonts`, `close`, `search`, `sources`, `allFonts`, `googleFonts` and `inThisDesign` labels and the `close`, `sources`, `addFont` and `search` icons. The tabbed `font-picker-shell` module is removed.
+
+### Patch Changes
+
+- cdd4309: Narrow inspector size fields keep the same label gap as the other fields.
+- Release all public npm packages with a patch version bump.
+
+## 0.239.0
+
+### Patch Changes
+
+- 4c80c18: Find editor controls by task or symbol with the optional discovery module. The installed manifest includes usage guidance and links to related modules, and the package ships a portable coding agent skill. Browse versioned Markdown guides and executable editor recipes. Use the optional an-design CLI and MCP server for setup, design references, validation and visual input checks.
+
+  Copy independently typechecked examples from every component guide. Updated editor demos show interaction states, and right-to-left controls keep their indicators aligned.
+
+- 9cddece: Adds `FontWeightPicker`, a Weights and Tokens picker that shares `FontPicker`'s header, and `FontPicker` lists Detach first on its Tokens tab when given `onDetach`.
+- Release all public npm packages with a patch version bump.
+- 9cddece: `PropertyTokenCombobox` opens with nothing highlighted, adds a search field, lists rows from the typed value (equal tokens, Use, and a create form), leading rows, a mixed-selection Detach row and tooltips on cut-off names, and `PropertyNumber`'s api gains `commitText`.
+
 ## 0.238.0
 
 ### Minor Changes

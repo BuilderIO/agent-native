@@ -98,10 +98,8 @@ for (const interruptWithUndo of [false, true]) {
       const appearance = page
         .getByRole("heading", { name: "Appearance", exact: true })
         .locator("xpath=ancestor::section");
-      const opacity = appearance.getByRole("combobox", {
-        name: "Opacity",
-        exact: true,
-      });
+      // oracle-change: Opacity renders as a plain text field when no opacity tokens exist
+      const opacity = appearance.getByLabel("Opacity", { exact: true });
       await expect(opacity).toHaveValue("100%");
       if (interruptWithUndo) {
         await opacity.fill("80");

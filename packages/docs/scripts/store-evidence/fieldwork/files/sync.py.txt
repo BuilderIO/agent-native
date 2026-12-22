@@ -1,0 +1,70 @@
+import os,subprocess as sp,tempfile,time,socket,json,copy,shutil,urllib.request,xml.etree.ElementTree as ET
+from pathlib import Path
+base=Path(__file__).resolve().parent
+os.chdir(base)
+root=Path(tempfile.mkdtemp(dir=base,prefix='pair-'));print(root,flush=True)
+exe=next(base.glob('syncthing-*/syncthing'))
+env=dict(HOME=str(root),TMPDIR=str(root)+'/',PATH='/usr/bin:/bin:/usr/sbin:/sbin',STNODEFAULTFOLDER='yes')
+ports=[]
+for i in range(4):
+ s=socket.socket();s.bind(('127.0.0.1',0));ports.append(s)
+addr=['127.0.0.1:'+str(s.getsockname()[1]) for s in ports]
+ps=[];configs=[];ids=[];folders=[];homes=[]
+def wait(fn,limit=45):
+ end=time.monotonic()+limit
+ while time.monotonic()<end:
+  try:
+   if fn():return True
+  except OSError:pass
+  time.sleep(.025)
+ return False
+def api(i,path):
+ req=urllib.request.Request('http://'+addr[i]+'/rest/'+path,headers={'X-API-Key':configs[i].findtext('gui/apikey')})
+ return json.load(urllib.request.urlopen(req,timeout=2))
+try:
+ for i in range(2):
+  home=root/('node'+str(i));homes.append(home)
+  folder=root/('survey'+str(i));folder.mkdir();folders.append(folder)
+  sp.run([exe,'generate','--home',home,'--no-port-probing'],env=env,check=True,stdout=sp.DEVNULL)
+  c=ET.parse(home/'config.xml').getroot();configs.append(c);ids.append(c.find('device').get('id'));c.find('device').set('name','Station '+str(i))
+  assert not c.findall('folder')
+  c.find('gui/address').text=addr[i]
+  for k in 'globalAnnounceEnabled localAnnounceEnabled relaysEnabled natEnabled startBrowser crashReportingEnabled'.split():c.find('options/'+k).text='false'
+  for k,v in dict(urAccepted='-1',autoUpgradeIntervalH='0',listenAddress='tcp://'+addr[i+2]).items():c.find('options/'+k).text=v
+ for i,c in enumerate(configs):
+  peer=copy.deepcopy(configs[1-i].find('device'));peer.find('address').text='tcp://'+addr[3-i];c.append(peer)
+  f=copy.deepcopy(c.find('defaults/folder'));f.attrib.update(id='survey',label='Survey records',path=str(folders[i]),fsWatcherDelayS='1',rescanIntervalS='30')
+  ET.SubElement(f,'device',id=ids[1-i]);c.append(f);ET.ElementTree(c).write(homes[i]/'config.xml')
+ for s in ports:s.close()
+ for i,home in enumerate(homes):
+  ps.append(sp.Popen(['sandbox-exec','-f','guard.sb',exe,'serve','--home',home,'--no-browser','--no-upgrade','--no-restart'],env=env,stdout=sp.DEVNULL,stderr=sp.STDOUT))
+ print('pids',*[p.pid for p in ps],flush=True)
+ assert wait(lambda:all(api(i,'system/connections')['connections'].get(ids[1-i],{}).get('connected') for i in range(2)))
+ for i in range(2):
+  conn=api(i,'system/connections')['connections'][ids[1-i]];print(conn['address'],conn['type'],flush=True);assert conn['address'].startswith('127.0.0.1:')
+ a,b=folders;(a/'control.txt').write_bytes(b'keep');assert wait(lambda:(b/'control.txt').read_bytes()==b'keep')
+ for i in range(3):
+  if i:a,b=b,a
+  x=a/'report.txt';y=b/x.name;u=a/'final.txt';v=b/u.name
+  for op in ['create','edit','rename','delete']:
+   data=(op+str(i)).encode()*1024 if op in ['create','edit'] else data
+   t=time.monotonic()
+   if op=='delete':u.unlink()
+   elif op=='rename':x.rename(u)
+   else:x.write_bytes(data)
+   def valid():
+    if op=='delete':return not v.exists() and not y.exists()
+    if op=='rename':return not y.exists() and v.read_bytes()==data
+    return y.read_bytes()==data
+   ok=wait(valid);ms=(time.monotonic()-t)*1000
+   control=all((d/'control.txt').read_bytes()==b'keep' for d in folders)
+   print(json.dumps(dict(i=i,source=a.name,op=op,ms=ms,ok=ok,control=control)),flush=True)
+   assert ok and control
+   if i==0 and op=='rename':
+    time.sleep(2);sp.run(['bash','run.sh'],env=dict(os.environ,SYNC='http://'+addr[0]),timeout=55)
+finally:
+ for p in ps:
+  if p.poll() is None:p.terminate()
+ for p in ps:p.wait(timeout=12)
+ for h in homes:
+  if h.exists():shutil.rmtree(h)

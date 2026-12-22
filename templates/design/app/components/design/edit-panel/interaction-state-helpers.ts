@@ -50,6 +50,7 @@ export const AUTHORED_INLINE_STYLE_PROPERTIES = [
   "--an-vector-stroke-gradient",
   "--an-css-border-gradient",
   "--an-css-border-solid-color",
+  "--an-layout-guides",
   "border",
   "borderWidth",
   "borderStyle",

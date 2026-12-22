@@ -23,6 +23,7 @@ import {
   readHomeSuggestionRole,
   useHomeSuggestionSeedForHome,
 } from "@agent-native/toolkit/app-shell";
+import { ConnectToYourAgentScopeProvider } from "@agent-native/toolkit/app/chat";
 import { PromptComposer } from "@agent-native/toolkit/app/chat/composer/index";
 import { useStartupInteractionBlocked } from "@agent-native/toolkit/app/onboarding";
 import { AppProviders } from "@agent-native/toolkit/app/providers";
@@ -37,7 +38,7 @@ import { ButtonLink } from "@agent-native/toolkit/ui/base-ui/button";
 import { PopupSizeProvider } from "@agent-native/toolkit/ui/base-ui/popup-size";
 import { Skeleton } from "@agent-native/toolkit/ui/base-ui/skeleton";
 import { Toaster } from "@agent-native/toolkit/ui/base-ui/toast";
-import { IconArrowRight, IconHome, IconTemplate } from "@tabler/icons-react";
+import { ArrowRightIcon, HomeIcon, LayoutIcon } from "@radix-ui/react-icons";
 import { QueryClientProvider, useQueryClient } from "@tanstack/react-query";
 import {
   useCallback,
@@ -213,7 +214,7 @@ function DesignFirstPaintLibrary({
           render={<Link to="/templates" />}
         >
           {messages.home.browseAllTemplates}
-          <IconArrowRight />
+          <ArrowRightIcon />
         </ButtonLink>
       }
       templates={
@@ -255,12 +256,12 @@ function designFirstPaintCopy(messages: typeof designEnglish) {
       {
         label: messages.navigation.home,
         to: "/home",
-        icon: IconHome,
+        icon: HomeIcon,
       },
       {
         label: messages.navigation.templates,
         to: "/templates",
-        icon: IconTemplate,
+        icon: LayoutIcon,
       },
     ],
     templatesLabel: messages.navigation.templates,
@@ -567,9 +568,11 @@ export default function Root() {
           i18n={{ catalog: i18nCatalog }}
           toaster={<DesignToaster />}
         >
-          <PopupSizeProvider size="sm">
-            <PrivateRootContent />
-          </PopupSizeProvider>
+          <ConnectToYourAgentScopeProvider value="hero-only">
+            <PopupSizeProvider size="sm">
+              <PrivateRootContent />
+            </PopupSizeProvider>
+          </ConnectToYourAgentScopeProvider>
         </AppProviders>
       </ToolkitProvider>
     </HomeSuggestionSeedProvider>

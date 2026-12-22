@@ -95,11 +95,10 @@
   );
   --agent-kit-composer-toolbar-control-font-weight: 500;
   --agent-kit-composer-control-size: 2rem;
-  --agent-kit-shadow-color: var(--fg-default);
+  --agent-kit-shadow-color: black;
   --agent-kit-control-elevation: 0 0.0625rem 0.125rem
     color-mix(in srgb, var(--agent-kit-shadow-color) 6%, transparent);
-  --agent-kit-composer-elevation: 0 0.5rem 1.875rem
-    color-mix(in srgb, var(--agent-kit-shadow-color) 6%, transparent);
+  --agent-kit-composer-elevation: 0 0.5rem 1.875rem var(--shadow-tint-a1);
   --agent-kit-overlay-elevation: 0 0.625rem 1.875rem
     color-mix(in srgb, var(--agent-kit-shadow-color) 14%, transparent);
   --agent-kit-drawer-elevation: -0.75rem 0 1.875rem
@@ -122,11 +121,9 @@
     var(--line-focus) var(--agent-kit-composer-focus-ring-mix),
     var(--line-default)
   );
-  --agent-kit-shadow-color: var(--surface-canvas);
   --agent-kit-control-elevation: 0 0.0625rem 0.125rem
     color-mix(in srgb, var(--agent-kit-shadow-color) 18%, transparent);
-  --agent-kit-composer-elevation: 0 0.5rem 1.875rem
-    color-mix(in srgb, var(--agent-kit-shadow-color) 22%, transparent);
+  --agent-kit-composer-elevation: 0 0.5rem 1.875rem var(--shadow-tint-a2);
   --agent-kit-overlay-elevation: 0 0.625rem 1.875rem
     color-mix(in srgb, var(--agent-kit-shadow-color) 24%, transparent);
   --agent-kit-drawer-elevation: -0.75rem 0 1.875rem

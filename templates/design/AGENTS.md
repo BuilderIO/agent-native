@@ -1,6 +1,6 @@
 # Design — Agent Guide
 
-Build prototypes, variants, and handoffs through actions and shared SQL.
+Build prototypes through actions and shared SQL.
 
 ## Skills
 
@@ -17,7 +17,7 @@ Read `.agents/skills/<name>/SKILL.md` as needed:
 - `native-effects` — WebGPU effects and PNG.
 - `journey-storyboards` — onboarding storyboards.
 
-Shared guides: `actions`, `adding-a-feature`, `storing-data`, `security`, `secrets`, `sharing`, `frontend-design`, `shadcn-ui`, `real-time-sync`, `context-awareness`, `delegate-to-agent`, `agent-native-toolkit`, `customizing-agent-native`, `client-side-routing`, `performance`, `portability`.
+Shared guides live in `.agents/skills/`. Read the matching guide for framework work.
 
 ## Framework Docs
 
@@ -27,9 +27,10 @@ Use `pnpm action docs-search --query "<topic>"` or `pnpm action docs-search --sl
 
 | Action | Purpose |
 | --- | --- |
+| `start-design-task` / `get-design-style` | Plan new inline screens, load guides and resolve presets before writing |
 | `list-design-templates` / `list-designs` | Search designs/templates |
 | `list-design-pages` / `create-design-page` / `rename-design-page` / `reorder-design-pages` / `delete-design-page` / `move-file-to-page` / `move-layers-to-page` | Pages |
-| `read-composer-source` / `apply-starter-tokens` / `rename-design-token` / `delete-design-token` / `reorder-design-tokens` | Read Design/Slides/Figma. Avoid renaming or deleting tokens in use. |
+| `read-composer-source` / `apply-starter-tokens` / `rename-design-token` / `delete-design-token` / `reorder-design-tokens` | Read Design/Slides/Figma. Rename updates uses; avoid deleting used tokens. |
 | `place-figma-frames` / `delete-file` | Figma refs; delete a screen |
 | `archive-design` / `restore-design-from-archive` | Archive/restore |
 | `create-design-from-template` / `get-design-snapshot` / `get-design-template` | Copy; inspect |
@@ -55,6 +56,7 @@ Use `pnpm action docs-search --query "<topic>"` or `pnpm action docs-search --sl
 - For external integrations, inspect the workspace/provider connection catalog first; reuse its scoped resolver.
 - `[Reprompt selection]` is preview-only: only `propose-node-rewrite` may mutate. `[Selection question]` is read-only; answer without content-writing actions.
 - Web files use standalone Alpine/Tailwind HTML; HubSpot email work, including alignment and token edits, follows `hubspot-email` instead. Preserve `data-agent-native-locked="true"` subtrees.
+- Before changing a live frame, copy it (`navigate` `copyLiveFrame: true`); edit the copy.
 - Source modes are `inline`, `localhost`, and `fusion` (`full-app-build`). `/design/:id` is read-only; `/visual-edit/:id` allows DOM-only localhost edits. Source writes and snapshot publishing require editor access.
 - `capability:visual-edit` scopes handoffs: external agents use `get-visual-edit-pending`, browser agents the page-local tool.
 
@@ -63,7 +65,7 @@ Use `pnpm action docs-search --query "<topic>"` or `pnpm action docs-search --sl
 - `navigation`: current view, design/file id, and related UI state.
 - `visual-edit`: last project/connection; same-connection opens resume unless `newDesign`.
 - `agent-selection`: screens and layers picked with Select; edit only the `Selected objects` targets.
-- `navigate`: transient request to move the requesting tab; deleted once used.
+- `navigate`: one-shot request to move the requesting tab.
 - `design-selection`: active screen/element, `activeFrameType`/`frameType` (`hubspot-email` or null), overview, inspector, zoom, `layoutGrid`, `reviewThreadId` (open thread or null).
 - Comment threads attach to a canvas node (`targetNodeId`, `nodeName`, `nodeType`, `screenId`, `nodeStatus`: `present`/`missing`/`unknown`); `list-design-comment-threads`, `view-screen`, `get-review-agent-context` return them. Pass `targetNodeId` to edit actions.
 - `design-generation-session:<designId>`, `show-questions`, `guided-questions`: generation planning, variant choice (`design-generation`).

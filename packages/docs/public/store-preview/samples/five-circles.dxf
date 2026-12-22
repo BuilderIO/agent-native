@@ -1,0 +1,240 @@
+  0
+SECTION
+  2
+HEADER
+  9
+$ACADVER
+  1
+AC1009
+  9
+$EXTMIN
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+  9
+$EXTMAX
+ 10
+120.0
+ 20
+60.0
+ 30
+0.0
+  0
+ENDSEC
+  0
+SECTION
+  2
+TABLES
+  0
+TABLE
+  2
+LTYPE
+ 70
+1
+  0
+LTYPE
+  2
+CONTINUOUS
+ 70
+0
+  3
+Solid line
+ 72
+65
+ 73
+0
+ 40
+0.0
+  0
+ENDTAB
+  0
+TABLE
+  2
+LAYER
+ 70
+4
+  0
+LAYER
+  2
+0
+ 70
+0
+ 62
+7
+  6
+CONTINUOUS
+  0
+LAYER
+  2
+OUTLINE
+ 70
+0
+ 62
+7
+  6
+CONTINUOUS
+  0
+LAYER
+  2
+DRILL
+ 70
+0
+ 62
+4
+  6
+CONTINUOUS
+  0
+LAYER
+  2
+MARK
+ 70
+0
+ 62
+2
+  6
+CONTINUOUS
+  0
+ENDTAB
+  0
+ENDSEC
+  0
+SECTION
+  2
+BLOCKS
+  0
+ENDSEC
+  0
+SECTION
+  2
+ENTITIES
+  0
+LINE
+  8
+OUTLINE
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+ 11
+120.0
+ 21
+0.0
+ 31
+0.0
+  0
+LINE
+  8
+OUTLINE
+ 10
+120.0
+ 20
+0.0
+ 30
+0.0
+ 11
+120.0
+ 21
+60.0
+ 31
+0.0
+  0
+LINE
+  8
+OUTLINE
+ 10
+120.0
+ 20
+60.0
+ 30
+0.0
+ 11
+0.0
+ 21
+60.0
+ 31
+0.0
+  0
+LINE
+  8
+OUTLINE
+ 10
+0.0
+ 20
+60.0
+ 30
+0.0
+ 11
+0.0
+ 21
+0.0
+ 31
+0.0
+  0
+CIRCLE
+  8
+DRILL
+ 10
+15.0
+ 20
+15.0
+ 30
+0.0
+ 40
+4.0
+  0
+CIRCLE
+  8
+DRILL
+ 10
+105.0
+ 20
+15.0
+ 30
+0.0
+ 40
+4.0
+  0
+CIRCLE
+  8
+DRILL
+ 10
+105.0
+ 20
+45.0
+ 30
+0.0
+ 40
+4.0
+  0
+CIRCLE
+  8
+DRILL
+ 10
+15.0
+ 20
+45.0
+ 30
+0.0
+ 40
+4.0
+  0
+CIRCLE
+  8
+MARK
+ 10
+60.0
+ 20
+30.0
+ 30
+0.0
+ 40
+4.0
+  0
+ENDSEC
+  0
+EOF

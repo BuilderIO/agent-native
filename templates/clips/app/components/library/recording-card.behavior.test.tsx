@@ -606,6 +606,70 @@ describe("RecordingCard behavior", () => {
     expect(thumbnail?.getAttribute("src")).toBe(thumbnailUrl);
   });
 
+  it.each(["dropdown", "context"])(
+    "adds a clip to a space once without moving its folder from the %s menu",
+    async (menu) => {
+      const add = vi.fn();
+      const move = vi.fn();
+      const clip = { ...recording, spaceIds: ["current"] };
+      const spaces = [
+        { id: "current", name: "Existing" },
+        { id: "space-2", name: "Marketing" },
+      ];
+      act(() => {
+        root.render(
+          <RecordingCard
+            recording={clip}
+            moveTargets={[{ id: "folder-2", name: "Marketing" }]}
+            onMove={move}
+            spaceActions={{ spaces, add, isPending: false }}
+          />,
+        );
+      });
+      const item = (name: string) =>
+        Array.from(
+          document.querySelectorAll<HTMLElement>('[role="menuitem"]'),
+        ).find((node) => node.textContent === name);
+      act(() => {
+        if (menu === "dropdown") {
+          container
+            .querySelector('button[aria-label="clipsFinalRaw.recordingMenu"]')
+            ?.dispatchEvent(
+              new MouseEvent("pointerdown", { bubbles: true, button: 0 }),
+            );
+        } else {
+          container.querySelector('[role="article"]')?.dispatchEvent(
+            new MouseEvent("contextmenu", {
+              bubbles: true,
+              clientX: 10,
+              clientY: 10,
+            }),
+          );
+        }
+      });
+      await vi.waitFor(() =>
+        expect(item("libraryGrid.addToSpace")).toBeDefined(),
+      );
+      expect(item("clipsFinalRaw.moveToFolder")).toBeDefined();
+      act(() => {
+        const trigger = item("libraryGrid.addToSpace");
+        trigger?.focus();
+        trigger?.dispatchEvent(
+          new KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true }),
+        );
+      });
+      await vi.waitFor(() => expect(item("Marketing")).toBeDefined());
+      expect(item("Existing")?.getAttribute("aria-disabled")).toBe("true");
+      act(() => item("Existing")?.click());
+      expect(add).not.toHaveBeenCalled();
+      act(() => item("Marketing")?.click());
+      expect(add).toHaveBeenCalledTimes(1);
+      expect(add).toHaveBeenCalledWith([clip], "space-2");
+      expect(move).not.toHaveBeenCalled();
+      expect(clip.spaceIds).toEqual(["current"]);
+    },
+  );
+
   it("defers trash until the dropdown menu has closed", async () => {
     const onTrash = vi.fn();
 
@@ -642,5 +706,61 @@ describe("RecordingCard behavior", () => {
 
     expect(onTrash).toHaveBeenCalledTimes(1);
     expect(onTrash).toHaveBeenCalledWith(recording);
+  });
+
+  it("names a trashed clip's menu actions Restore and Delete forever", async () => {
+    const trashed = { ...recording, trashedAt: "2026-08-19T12:00:00.000Z" };
+    const menuLabels = () =>
+      Array.from(document.querySelectorAll('[role="menuitem"]')).map(
+        (item) => item.textContent,
+      );
+    const expectTrashLabels = () => {
+      expect(menuLabels()).toEqual(
+        expect.arrayContaining([
+          "trashRoute.restore",
+          "trashRoute.deleteForever",
+        ]),
+      );
+      expect(menuLabels()).not.toContain("libraryGrid.archiveAction");
+      expect(menuLabels()).not.toContain("libraryGrid.moveToTrashAction");
+    };
+
+    act(() => {
+      root.render(
+        <RecordingCard
+          recording={trashed}
+          selectionMode
+          onArchive={vi.fn()}
+          onTrash={vi.fn()}
+        />,
+      );
+    });
+
+    act(() => {
+      container
+        .querySelector('button[aria-label="clipsFinalRaw.recordingMenu"]')
+        ?.dispatchEvent(
+          new MouseEvent("pointerdown", { bubbles: true, button: 0 }),
+        );
+    });
+    await vi.waitFor(expectTrashLabels);
+
+    act(() => {
+      document.dispatchEvent(
+        new KeyboardEvent("keydown", { key: "Escape", bubbles: true }),
+      );
+    });
+    await vi.waitFor(() => expect(menuLabels()).toEqual([]));
+
+    act(() => {
+      container.querySelector('[role="article"]')?.dispatchEvent(
+        new MouseEvent("contextmenu", {
+          bubbles: true,
+          clientX: 10,
+          clientY: 10,
+        }),
+      );
+    });
+    await vi.waitFor(expectTrashLabels);
   });
 });

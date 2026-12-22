@@ -1,20 +1,34 @@
-Use `LayerTree` to browse, select and reorder layers in a document.
+Use `LayerTree` to browse, select and reorder layers in a document. Supply a flat array of `LayerRecord` values. Each root has `parentId: null`, and each child points to its parent by ID. Siblings follow array order. Mark a folder with `container: true` so it can accept drops while empty.
 
 ```tsx
-import { LayerTree } from "@agent-native/toolkit/ui/base-ui/layer-tree";
+import {
+  LayerTree,
+  type LayerRecord,
+} from "@agent-native/toolkit/ui/base-ui/layer-tree";
+import { useState } from "react";
 
-<LayerTree
-  aria-label="Layers"
-  items={layers}
-  onItemsChange={setLayers}
-  selection={selectedIds}
-  onSelectionChange={setSelectedIds}
-  getActionLabel={layerActionLabel}
-  viewportHeight={measuredHeight}
-/>;
+export function LayerTreeExample() {
+  const [layers, setLayers] = useState<LayerRecord[]>([
+    { id: "art", name: "Poster", parentId: null, container: true },
+    { id: "title", name: "Title", parentId: "art" },
+    { id: "copy", name: "Caption", parentId: "art" },
+  ]);
+  const [selectedIds, setSelectedIds] = useState<readonly string[]>([]);
+  return (
+    <LayerTree
+      aria-label="Layers"
+      items={layers}
+      onItemsChange={setLayers}
+      selection={selectedIds}
+      onSelectionChange={setSelectedIds}
+      getActionLabel={(action, item) => action + " " + item.name}
+      viewportHeight={240}
+    />
+  );
+}
 ```
 
-## Usage
+## Selection and expansion
 
 Supply a flat list of layers with stable IDs and parent IDs. Apply edits in `onItemsChange`. Use `getActionLabel` to name each row action, for example “Hide Logo”. When layers share a name, use `getItemLabel` to include their group in the accessible name. Typeahead and renaming use the visible layer name. [Repeated names](?path=/story/patterns-layer-tree--repeated-names)
 

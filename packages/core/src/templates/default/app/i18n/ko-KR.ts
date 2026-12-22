@@ -502,6 +502,7 @@ const messages = {
     inviteMembers: "구성원 초대",
     appRolesOptional: "앱 역할",
     noAppRolesFound: "역할을 찾을 수 없습니다",
+    appAccessFromOrgRole: "전체 액세스",
     notAssigned: "할당되지 않음",
     appPermissions: "앱 권한",
     applications: "애플리케이션",

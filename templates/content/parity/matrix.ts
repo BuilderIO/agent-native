@@ -327,7 +327,7 @@ export const parityMatrix: ParityRow[] = [
       "update-document",
     ],
     exception:
-      "Save-attempt receipt lookup, live collaboration seeding and snapshot adoption, editor mount and merge counts, the flag-gated live-body parity count, and the per-page switch for the flag-gated live-copy writer and its backfill on an editor's open, the block menu's Move to, which adds a block to the end of another page before the editor removes it, and Copy link's reads of the IDs a page's blocks hold and of where a linked block is now are browser-only editor support actions hidden from agent tools with agentTool: false.",
+      "Save-attempt receipt lookup, live collaboration seeding and snapshot adoption, editor mount and merge counts, the Lab-gated live-body parity count, and the per-page switch for the flag-gated live-copy writer and its backfill on an editor's open, the block menu's Move to, which adds a block to the end of another page before the editor removes it, and Copy link's reads of the IDs a page's blocks hold and of where a linked block is now are browser-only editor support actions hidden from agent tools with agentTool: false.",
     reliabilityRisk: "none",
     spinePriority: "P0",
     testCoverage: "covered",
@@ -531,7 +531,7 @@ export const parityMatrix: ParityRow[] = [
     id: "editor.analytics-charts",
     surface: "editor",
     label:
-      "Turn a pasted Analytics panel link into a chart that keeps the panel's numbers, refresh it, and see when its panel changed",
+      "Turn a pasted Analytics panel link into a chart that keeps the panel's numbers, refresh it (on its own, when an editor opens the page), and see when its panel changed",
     uiEntrypoints: [
       "app/components/editor/analytics-chart/analytics-chart-paste.ts",
       "app/components/editor/analytics-chart/AnalyticsChartBlock.tsx",
@@ -857,6 +857,28 @@ export const parityMatrix: ParityRow[] = [
     testCoverage: "covered",
     followUpPR: null,
     coverageRefs: ["actions/read-link-summary.db.test.ts"],
+  },
+  {
+    id: "sharing.page-in-a-chat",
+    surface: "sharing",
+    label: "Show a page an agent made in the chat that asked for it",
+    uiEntrypoints: ["app/routes/view.page.tsx"],
+    durableEffect:
+      "None. The chat's view draws the page create-document returned and stores nothing.",
+    uiImplementation:
+      "create-document's result view draws the new page read-only at /view/page inside the chat. When the host kept the page from the view, the view reads it again through the host with get-page-view, which returns the same fields cut to the same size, records no view and refreshes no linked source.",
+    status: "action-backed",
+    actions: ["get-page-view"],
+    exception:
+      "get-page-view serves only that view (agentTool: false), under the caller's own access. It is listed for the app alone (visibility [\"app\"]), so a host that checks its tool list lets the view call it. Content's own UI never calls it, and agents read pages with get-document.",
+    reliabilityRisk: "none",
+    spinePriority: "P2",
+    testCoverage: "covered",
+    followUpPR: null,
+    coverageRefs: [
+      "actions/create-document-view.db.test.ts",
+      "app/__tests__/page-view.test.tsx",
+    ],
   },
   {
     id: "sharing.mail-notes",
@@ -1494,12 +1516,15 @@ export const parityMatrix: ParityRow[] = [
     id: "database.change-webhooks",
     surface: "database",
     label:
-      "Register, list, and remove webhooks that send a signed event when a property changes or a comment is created or resolved",
-    uiEntrypoints: [],
+      "Register, list, and remove webhooks that send a signed event when a row is added, a connected source syncs changed rows, a property changes, or a comment is created or resolved",
+    uiEntrypoints: [
+      "app/components/editor/database/DatabaseView.tsx",
+      "app/components/editor/database/DatabaseWebhooksPanel.tsx",
+    ],
     durableEffect:
-      "content_webhooks stores the URL, scope, event filter, and a reference to the signing secret in app secrets; each change writes content_webhook_deliveries rows in the same transaction, which are sent right after commit and retried by the recurring sweep with the same event ID. Only edits to a value send property.changed: deleting a property, a type change that clears values, deleting rows or pages, imports, source syncs, and row migrations send no events.",
+      "content_webhooks stores the URL, scope, event filter, and a reference to the signing secret in app secrets; a property, comment or row event writes content_webhook_deliveries rows in the same transaction as its change, and they are sent right after commit and retried by the recurring sweep with the same event ID. Adding a row in the app, by an agent, through a form, as a duplicate or by a source sync queues row.created in the transaction that writes it. A GitHub sync that changes rows, or a Builder refresh that adds rows, queues one source.synced after it commits, best effort, not in that transaction; a source's first import, including a Builder model's first read over several steps, sends only source.synced, and switching a Builder source to add rows sends neither. Only edits to a value send property.changed: deleting a property, a type change that clears values, deleting rows or pages, imports, a source sync's edits to existing rows, and row migrations send no property.changed.",
     uiImplementation:
-      "No UI yet: agents and MCP clients manage webhooks through the actions; a settings panel would call the same actions.",
+      "Collection settings' Webhooks page lists a collection's webhooks with their recent deliveries, adds one and shows its signing secret once, and removes one, through the same actions agents and MCP clients call. Only collection admins see it.",
     status: "action-backed",
     actions: [
       "create-content-webhook",
@@ -1513,6 +1538,10 @@ export const parityMatrix: ParityRow[] = [
     followUpPR: null,
     coverageRefs: [
       "actions/content-webhooks.db.test.ts",
+      "actions/content-row-webhooks.db.test.ts",
+      "actions/content-row-created-webhook-paths.test.ts",
+      "actions/github-source.db.test.ts",
+      "app/components/editor/database/DatabaseWebhooksPanel.ui.test.tsx",
       "server/lib/content-webhook-signature.test.ts",
     ],
   },
@@ -1553,6 +1582,7 @@ export const parityMatrix: ParityRow[] = [
       "list-notion-database-sources",
       "preview-content-database-source-attach",
       "refresh-content-database-source",
+      "resolve-github-sync-conflict",
       "suggest-source-join-key",
       "sync-github-folder",
     ],
@@ -1565,6 +1595,7 @@ export const parityMatrix: ParityRow[] = [
       "actions/bind-content-database-source-field.db.test.ts",
       "actions/content-database-source-actions.test.ts",
       "actions/github-pull-requests-source.db.test.ts",
+      "actions/github-source-review.db.test.ts",
       "actions/github-source.db.test.ts",
       "actions/resync-content-database-source.db.test.ts",
       "app/components/editor/database/DatabaseView.github-sources.ui.test.tsx",
@@ -1976,7 +2007,7 @@ export const parityMatrix: ParityRow[] = [
       "app/components/editor/CommentReactions.tsx",
     ],
     durableEffect:
-      "One row per person, emoji, and comment in document_comment_reactions; list-comments returns per-comment counts with the viewer's own reactions, and deleting a comment removes its reactions.",
+      "One row per person, emoji, and comment in agent_review_comment_reactions; list-comments returns per-comment counts with the viewer's own reactions, and deleting a comment removes its reactions.",
     uiImplementation:
       "The reaction chips and add-reaction picker call react-to-comment with an optimistic update, and agents use the same action.",
     status: "action-backed",

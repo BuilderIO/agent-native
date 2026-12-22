@@ -46,6 +46,7 @@ export interface NavigationState {
   interactTheme?: InteractThemeMode;
   path?: string;
   search?: string;
+  copyLiveFrame?: boolean;
 }
 
 export interface DesignEditorCommand {
@@ -67,6 +68,7 @@ export interface DesignEditorCommand {
   interactOrientation?: "portrait" | "landscape";
   interactTheme?: InteractThemeMode;
   path?: string;
+  copyLiveFrame?: boolean;
   issuedAt: number;
 }
 
@@ -212,6 +214,7 @@ export function editorCommandFromNavigate(
     command.interactOrientation = cmd.interactOrientation;
   }
   if (cmd.interactTheme) command.interactTheme = cmd.interactTheme;
+  if (cmd.copyLiveFrame) command.copyLiveFrame = true;
   return command;
 }
 

@@ -8,10 +8,11 @@ import { Button } from "@agent-native/toolkit/ui/base-ui/button";
 import { Card } from "@agent-native/toolkit/ui/base-ui/card";
 import { Text } from "@agent-native/toolkit/ui/base-ui/text";
 import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
-import { IconBrandFigma } from "@tabler/icons-react";
+import { FigmaLogoIcon } from "@radix-ui/react-icons";
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router";
 
+import { openDesignPath } from "@/lib/design-editor-route";
 import {
   importResultNotification,
   type ImportResult,
@@ -82,7 +83,7 @@ export function HomeFigmaLinkBubble({ link }: { link: FigmaLink }) {
         title: notification.title,
         description: notification.description,
       });
-      void navigate(`/design/${result.designId}`);
+      openDesignPath(navigate, `/design/${result.designId}`);
     } catch (cause) {
       setError(
         actionErrorMessage(cause) ??
@@ -97,7 +98,7 @@ export function HomeFigmaLinkBubble({ link }: { link: FigmaLink }) {
   return (
     <Card data-design-home-figma-link className="grid gap-2">
       <div className="flex min-w-0 items-center gap-2">
-        <IconBrandFigma className="shrink-0" />
+        <FigmaLogoIcon className="shrink-0" />
         <Text
           as="p"
           textStyle="label"

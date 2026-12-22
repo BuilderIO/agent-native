@@ -107,8 +107,10 @@ describe("apply-design-token-edit", () => {
     expect(mockSet).toHaveBeenCalledTimes(1);
     const persisted = JSON.parse(designStore.row.data) as {
       tweakSelections: Record<string, string>;
+      tokens: { items: Record<string, { value: string }> };
     };
-    expect(persisted.tweakSelections["--shadow-glow"]).toBe(glow);
+    expect(persisted.tokens.items["--shadow-glow"].value).toBe(glow);
+    expect(persisted.tweakSelections).not.toHaveProperty("--shadow-glow");
     expect(mockUpdateWhere).toHaveBeenCalledTimes(1);
   });
 
@@ -128,16 +130,13 @@ describe("apply-design-token-edit", () => {
 
     const persisted = JSON.parse(designStore.row.data) as {
       tweakSelections: Record<string, string>;
-      tokenTypes: Record<string, string>;
+      tokens: { items: Record<string, { value: string; type?: string }> };
     };
-    expect(persisted.tweakSelections).toMatchObject({
-      "--opacity-1": "0.5",
-      "--font-size-1": "16px",
+    expect(persisted.tokens.items).toEqual({
+      "--opacity-1": { value: "0.5", type: "opacity" },
+      "--font-size-1": { value: "16px", type: "font-size" },
     });
-    expect(persisted.tokenTypes).toEqual({
-      "--opacity-1": "opacity",
-      "--font-size-1": "font-size",
-    });
+    expect(persisted.tweakSelections).toEqual({});
   });
 
   it("files a new token under the library it names and keeps other sources", async () => {
@@ -160,11 +159,19 @@ describe("apply-design-token-edit", () => {
     });
 
     const persisted = JSON.parse(designStore.row.data) as {
-      tokenImportSources: Record<string, string>;
+      tokens: { items: Record<string, { source?: string }> };
     };
-    expect(persisted.tokenImportSources).toEqual({
+    expect(
+      Object.fromEntries(
+        Object.entries(persisted.tokens.items).map(([name, item]) => [
+          name,
+          item.source,
+        ]),
+      ),
+    ).toEqual({
       "--text-sm": "starter-tokens.dtcg.json",
       "--font-size-45": "starter-tokens.dtcg.json",
+      "--space-9": undefined,
     });
   });
 

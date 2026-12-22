@@ -32,7 +32,7 @@
   .shader-catalog-section {
     display: flex;
     flex-direction: column;
-    gap: var(--space-1);
+    gap: var(--space-2);
     margin: 0;
   }
 
@@ -47,7 +47,7 @@
   .shader-catalog-grid {
     display: grid;
     grid-template-columns: repeat(var(--_columns, 2), minmax(0, 1fr));
-    gap: var(--space-2);
+    gap: var(--space-3);
   }
 
   .shader-catalog[data-columns="1"] {
@@ -58,7 +58,9 @@
     --_columns: 3;
   }
 
-  .shader-catalog-item {
+  .card.shader-catalog-item {
+    --_card-padding: var(--focus-ring-width);
+    --_card-radius: calc(var(--shape-control) + var(--_card-padding));
     gap: var(--space-1);
   }
 

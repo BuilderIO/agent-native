@@ -1,10 +1,144 @@
 import { strict as assert } from "node:assert";
 import test from "node:test";
 
+import { expectQaText } from "./qa-fixture-title.ts";
 import {
-  assertReadOnlyQaTarget,
-  allowsReadOnlyQaRequest,
-} from "./qa-read-only.ts";
+  matchesQaUrlExpectation,
+  waitForQaUrl,
+} from "./qa-history-navigation.ts";
+import * as qaReadOnly from "./qa-read-only.ts";
+
+const { assertReadOnlyQaTarget, allowsReadOnlyQaRequest } = qaReadOnly;
+const settingsExpectation = String.raw`^/settings/mail-settings-reminders(\?|$)`;
+const importantExpectation = String.raw`^/home\?sample=1&split=important&selected=sample-important-001$`;
+
+await test("passes the app-relative matcher to Playwright's URL wait", async () => {
+  let predicate: ((url: URL) => boolean) | undefined;
+  let timeout: number | undefined;
+  const page = {
+    waitForURL: (
+      matcher: string | RegExp | ((url: URL) => boolean),
+      options?: { timeout?: number },
+    ) => {
+      assert.equal(typeof matcher, "function");
+      predicate = matcher as (url: URL) => boolean;
+      timeout = options?.timeout;
+      return Promise.resolve();
+    },
+  } as unknown as Parameters<typeof waitForQaUrl>[0];
+
+  await waitForQaUrl(page, "mail-2", importantExpectation);
+
+  assert.equal(timeout, 20_000);
+  assert.equal(
+    predicate?.(
+      new URL(
+        "https://labs.agent-native.com/mail-2/home?sample=1&split=important&selected=sample-important-001",
+      ),
+    ),
+    true,
+  );
+});
+
+await test("matches anchored app-relative route patterns", () => {
+  for (const href of [
+    "https://labs.agent-native.com/mail-2/settings/mail-settings-reminders",
+    "https://labs.agent-native.com/mail-2/settings/mail-settings-reminders?tab=general",
+  ]) {
+    assert.equal(
+      matchesQaUrlExpectation(new URL(href), "mail-2", settingsExpectation),
+      true,
+    );
+  }
+
+  for (const href of [
+    "https://labs.agent-native.com/mail-2/settings/mail-settings-reminders-archive",
+    "https://labs.agent-native.com/content-2/settings/mail-settings-reminders",
+  ]) {
+    assert.equal(
+      matchesQaUrlExpectation(new URL(href), "mail-2", settingsExpectation),
+      false,
+    );
+  }
+});
+
+await test("matches the Settings page path with optional slash or query", () => {
+  const expectation = String.raw`^/settings(/|\?|$)`;
+  for (const href of [
+    "https://labs.agent-native.com/mail-2/settings",
+    "https://labs.agent-native.com/mail-2/settings/",
+    "https://labs.agent-native.com/mail-2/settings?tab=general",
+  ]) {
+    assert.equal(
+      matchesQaUrlExpectation(new URL(href), "mail-2", expectation),
+      true,
+    );
+  }
+  assert.equal(
+    matchesQaUrlExpectation(
+      new URL("https://labs.agent-native.com/mail-2/settingsish"),
+      "mail-2",
+      expectation,
+    ),
+    false,
+  );
+});
+
+await test("preserves unanchored route expectations", () => {
+  assert.equal(
+    matchesQaUrlExpectation(
+      new URL("https://labs.agent-native.com/mail-2/forms/form-123/edit"),
+      "mail-2",
+      "/forms/form-123",
+    ),
+    true,
+  );
+});
+
+await test("matches mounted QA routes only at the expected app and path boundary", () => {
+  const matches = (path: string, expected: string | RegExp) =>
+    matchesQaUrlExpectation(
+      new URL(path, "https://example.test"),
+      "content-2",
+      expected,
+    );
+  const settings = "/content-2/settings";
+  assert.ok(matches(settings, settings));
+  assert.ok(matches(settings + "?tab=one", /^\/content-2\/settings\?tab=one$/));
+  assert.ok(matches("/content-2/", "/content-2/"));
+  assert.ok(matches("/content-2", "^/content-2$"));
+  assert.ok(!matches(settings, "/content-2/"));
+  assert.ok(!matches(settings, "^/content-2$"));
+  assert.ok(!matches(settings + "-old", settings));
+  assert.ok(!matches("/content-20/settings", settings));
+  assert.ok(!matches("/mail-2" + settings, settings));
+  assert.ok(!matches("/content-2/home?next=" + settings, settings));
+  assert.ok(!matches("/mail-2/settings", "/settings"));
+});
+
+await test("matches exact query-string constraints", () => {
+  assert.equal(
+    matchesQaUrlExpectation(
+      new URL(
+        "https://labs.agent-native.com/mail-2/home?sample=1&split=important&selected=sample-important-001",
+      ),
+      "mail-2",
+      importantExpectation,
+    ),
+    true,
+  );
+
+  for (const href of [
+    "https://labs.agent-native.com/mail-2/home?sample=1&split=important&selected=sample-important-002",
+    "https://labs.agent-native.com/mail-2/home?sample=1&split=important&selected=sample-important-001&sort=newest",
+    "https://labs.agent-native.com/mail-2/home?split=important&sample=1&selected=sample-important-001",
+  ]) {
+    assert.equal(
+      matchesQaUrlExpectation(new URL(href), "mail-2", importantExpectation),
+      false,
+    );
+  }
+});
 
 await test("read-only QA allows authenticated workspace navigation and explicit GET actions", () => {
   assert.doesNotThrow(() =>
@@ -86,4 +220,196 @@ await test("read-only QA permits only same-origin email-link POSTs during sign-i
       false,
     );
   }
+});
+
+const mailOrigin = "https://labs.agent-native.com";
+const mailActionPath = "/mail-2/_agent-native/actions/";
+
+function allowsMailPost(path: string, app = "mail-2", signingIn = false) {
+  return allowsReadOnlyQaRequest(
+    "POST",
+    new URL(path, mailOrigin).href,
+    false,
+    mailOrigin,
+    app,
+    signingIn,
+  );
+}
+
+await test("read-only Mail QA allows inbox and thread POSTs after sign-in", () => {
+  for (const action of [
+    "prefetch-mail-thread",
+    "list-inbox-previews",
+    "get-gmail-thread",
+    "get-mail-account-signatures",
+  ]) {
+    assert.equal(allowsMailPost(`${mailActionPath}${action}`), true, action);
+  }
+});
+
+await test("read-only Mail QA blocks other POSTs and scopes read actions to the target app and origin", () => {
+  for (const action of [
+    "send-gmail-message",
+    "manage-gmail-thread",
+    "delete-gmail-label",
+    "get-unlisted",
+    "get-gmail-thread/extra",
+  ]) {
+    assert.equal(allowsMailPost(`${mailActionPath}${action}`), false, action);
+  }
+
+  const readPath = `${mailActionPath}get-gmail-thread`;
+  assert.equal(allowsMailPost(readPath, "calendar-2"), false);
+  assert.equal(
+    allowsMailPost("/calendar-2/_agent-native/actions/get-gmail-thread"),
+    false,
+  );
+  assert.equal(
+    allowsMailPost("/_agent-native/actions/get-gmail-thread"),
+    false,
+  );
+  assert.equal(allowsMailPost(`https://outside.invalid${readPath}`), false);
+  assert.equal(allowsMailPost(readPath, "mail-2", true), false);
+});
+
+await test("read-only Mail QA blocks the actions that write mailbox mirrors, reminders or the user's navigation", () => {
+  for (const action of [
+    "sync-mail-cache",
+    "list-inbox-threads",
+    "list-mail-for-chat",
+  ]) {
+    assert.equal(allowsMailPost(`${mailActionPath}${action}`), false, action);
+  }
+});
+
+const fixtureTitle = `QA board demo content-2 ${"a1".repeat(16)} web content`;
+const contentHome = "https://labs.agent-native.com/content-2/home";
+
+async function runExpectQaText(
+  app: string,
+  url: string,
+  text: string,
+  searchResult: unknown | Error = { documents: [] },
+) {
+  const calls = { visible: 0, search: [] as unknown[] };
+  const outcome = await expectQaText(
+    app,
+    url,
+    text,
+    async () => {
+      calls.visible++;
+    },
+    async (input) => {
+      calls.search.push(input);
+      if (searchResult instanceof Error) throw searchResult;
+      return searchResult;
+    },
+  ).then(
+    () => "passed",
+    (error: Error) => error.message,
+  );
+  return { calls, outcome };
+}
+
+await test("Content-2 fixture titles on home are verified by exact-title search, not Recents text", async () => {
+  const found = await runExpectQaText("content-2", contentHome, fixtureTitle, {
+    documents: [{ title: "other" }, { title: fixtureTitle }],
+  });
+  assert.equal(found.outcome, "passed");
+  assert.equal(found.calls.visible, 0);
+  assert.deepEqual(found.calls.search, [{ exactTitle: fixtureTitle }]);
+
+  for (const suffix of [
+    "mcp content",
+    "web content revised",
+    "mcp content revised",
+  ]) {
+    const title = `QA board demo content-2 ${"a1".repeat(16)} ${suffix}`;
+    const variant = await runExpectQaText("content-2", contentHome, title, {
+      documents: [{ title }],
+    });
+    assert.equal(variant.outcome, "passed", suffix);
+    assert.equal(variant.calls.visible, 0, suffix);
+    assert.deepEqual(variant.calls.search, [{ exactTitle: title }]);
+  }
+
+  for (const bad of [
+    { documents: [] },
+    { documents: [{ title: `${fixtureTitle} copy` }] },
+    { results: [{ title: fixtureTitle }] },
+    {},
+    null,
+    new Error("HTTP 500"),
+  ]) {
+    const failed = await runExpectQaText(
+      "content-2",
+      `${contentHome}?x=1`,
+      fixtureTitle,
+      bad,
+    );
+    assert.notEqual(failed.outcome, "passed");
+    assert.equal(failed.calls.visible, 0);
+  }
+});
+
+await test("other expectText steps keep visible-text semantics and never search", async () => {
+  for (const [app, url, text] of [
+    ["content-2", contentHome, "Recents"],
+    ["content-2", contentHome, `${fixtureTitle} extra`],
+    [
+      "content-2",
+      contentHome,
+      `QA board demo content-2 ${"a1".repeat(16)} api content`,
+    ],
+    [
+      "content-2",
+      contentHome,
+      `QA board demo content-2 ${"a1".repeat(16)} mcp content revised twice`,
+    ],
+    ["content-2", "https://labs.agent-native.com/content-2/p/1", fixtureTitle],
+    ["forms-2", contentHome, fixtureTitle],
+  ]) {
+    const run = await runExpectQaText(app, url, text);
+    assert.equal(run.outcome, "passed", text);
+    assert.equal(run.calls.visible, 1, text);
+    assert.deepEqual(run.calls.search, [], text);
+  }
+});
+
+await test("read-only Mail QA opens the root in explicit sample mode and leaves other targets alone", () => {
+  const resolveReadOnlyQaPath = Reflect.get(
+    qaReadOnly,
+    "resolveReadOnlyQaPath",
+  );
+  assert.equal(
+    typeof resolveReadOnlyQaPath,
+    "function",
+    "qa-read-only.ts must export resolveReadOnlyQaPath",
+  );
+  if (typeof resolveReadOnlyQaPath !== "function") return;
+  const mail = { app: "mail-2", write: "none" };
+  const sample = "/home?sample=1";
+  assert.equal(resolveReadOnlyQaPath(mail, undefined), sample);
+  assert.equal(resolveReadOnlyQaPath(mail, "/"), sample);
+  assert.equal(resolveReadOnlyQaPath(mail, ""), sample);
+
+  assert.equal(
+    resolveReadOnlyQaPath(mail, "/settings/mail-settings-reminders"),
+    "/settings/mail-settings-reminders",
+  );
+  assert.equal(resolveReadOnlyQaPath(mail, "/home"), "/home");
+  assert.equal(resolveReadOnlyQaPath(mail, "/?x=1"), "/?x=1");
+  assert.equal(
+    resolveReadOnlyQaPath({ app: "calendar-2", write: "none" }, "/"),
+    "/",
+  );
+  assert.equal(
+    resolveReadOnlyQaPath({ app: "calendar-2", write: "none" }, ""),
+    "",
+  );
+  assert.equal(resolveReadOnlyQaPath({ app: "mail-2" }, "/"), "/");
+  assert.equal(
+    resolveReadOnlyQaPath({ app: "mail-2", write: "create" }, undefined),
+    "/",
+  );
 });

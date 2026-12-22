@@ -59,7 +59,7 @@ const {
 const access = { ownerEmail: "owner@example.com", orgId: "org-example" };
 
 beforeEach(async () => {
-  pglite = await createTestPglite();
+  pglite = await createTestPglite({ reuseEmptyBootstrap: true });
   db.execute.mockClear();
   _resetIntegrationScopeStoreForTests();
   _resetIntegrationUsageBudgetStoreForTests();

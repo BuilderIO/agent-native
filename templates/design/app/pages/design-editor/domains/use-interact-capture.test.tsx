@@ -143,6 +143,13 @@ function fromFrame(
   );
 }
 
+type RefreshFrame = {
+  id: string;
+  name: string;
+  mode: "page" | "visible";
+  route: string;
+};
+
 function capturePosted(post: { mock: { calls: unknown[][] } }) {
   return post.mock.calls.find(
     ([message]) => (message as { type?: string }).type === INTERACT_CAPTURE,
@@ -158,6 +165,7 @@ async function mount(
     getFileModel?: (fileId: string) => typeof model | null;
     canComment?: boolean;
     commentsHidden?: boolean;
+    refreshFrame?: RefreshFrame | null;
   } = {},
 ) {
   const selectLayer = vi.fn();
@@ -190,6 +198,7 @@ async function mount(
       setActiveFileId: vi.fn(),
       onRuntimeLayerSnapshot,
       showOnCanvas,
+      refreshFrame: options.refreshFrame ?? null,
     });
     return null;
   }
@@ -687,6 +696,7 @@ describe("useInteractCapture", () => {
     expect(showOnCanvas).toHaveBeenCalledExactlyOnceWith("capture-1");
   });
 
+  // oracle-change: a finished build no longer refreshes the copy; copies never auto-update
   it("captures the top of a page taller than the size cap and says so", async () => {
     const frame = interactFrame();
     const post = vi.spyOn(

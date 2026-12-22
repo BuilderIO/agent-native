@@ -24,6 +24,7 @@ import {
   createEmailVerificationToken,
 } from "better-auth/api";
 import { bearer } from "better-auth/plugins/bearer";
+import { genericOAuth } from "better-auth/plugins/generic-oauth";
 import { jwt } from "better-auth/plugins/jwt";
 import { magicLink } from "better-auth/plugins/magic-link";
 import { twoFactor } from "better-auth/plugins/two-factor";
@@ -115,6 +116,7 @@ import {
   signupAttributionContextFromCookieHeader,
   signupAttributionContextFromHeaders,
 } from "./attribution.js";
+import { verificationEmailFailureLogFields } from "./auth-email-logging.js";
 import {
   requestConsentCategoryStateFromHeaders,
   type ConsentCategoryState,
@@ -157,7 +159,11 @@ import {
   hasContinuationLocalRequestContext,
 } from "./request-context.js";
 import { keepRunnerSessionExpiry } from "./runner-session-label.js";
-import { recordActiveSocialSignInProviders } from "./social-sign-in-providers.js";
+import {
+  buildChatGptOAuthProviderConfig,
+  recordActiveSocialSignInProviders,
+  resolveChatGptSignInCredentials,
+} from "./social-sign-in-providers.js";
 import { persistUserFirstTouchAttribution } from "./user-first-touch-attribution.js";
 
 function identityRekeyDbFromExec(
@@ -2244,11 +2250,20 @@ async function createBetterAuthInstance(
       clientSecret: process.env.GITHUB_CLIENT_SECRET,
     };
   }
-  recordActiveSocialSignInProviders(
-    Object.entries(socialProviders)
+  const chatgptCredentials = resolveChatGptSignInCredentials();
+  const chatgptPlugins: BetterAuthPlugin[] = chatgptCredentials
+    ? [
+        genericOAuth({
+          config: [buildChatGptOAuthProviderConfig(chatgptCredentials)],
+        }),
+      ]
+    : [];
+  const configuredSocialProviderIds = [
+    ...Object.entries(socialProviders)
       .filter(([, provider]) => Boolean(provider))
       .map(([id]) => id),
-  );
+    ...(chatgptCredentials ? ["chatgpt"] : []),
+  ];
 
   const database = await buildDatabaseConfig();
 
@@ -2267,6 +2282,12 @@ async function createBetterAuthInstance(
   const emailReadiness = getDeploymentEmailReadiness();
   const { requireEmailVerification, disableSignUp } =
     resolveEmailPasswordAuthPolicy(emailReadiness);
+  console.info("[auth] email/password sign-up policy", {
+    emailProvider: emailReadiness.provider,
+    emailReadiness: emailReadiness.status,
+    requireEmailVerification,
+    disableSignUp,
+  });
 
   const shouldMirrorGoogleAccountTokens =
     (config?.googleScopes?.length ?? 0) > 0;
@@ -2435,16 +2456,24 @@ async function createBetterAuthInstance(
         : CORE_VERIFY_SIGNUP_EMAIL_ID,
       { email: user.email, verifyUrl: deliveredVerifyUrl },
     );
-    await sendEmail({
-      to: user.email,
-      ...renderedEmail,
-      disableClickTracking: true,
-      templateId: emailChange
-        ? CORE_CHANGE_EMAIL_VERIFICATION_EMAIL_ID
-        : CORE_VERIFY_SIGNUP_EMAIL_ID,
-      authCritical: true,
-      timeoutMs: VERIFICATION_EMAIL_TIMEOUT_MS,
-    });
+    try {
+      await sendEmail({
+        to: user.email,
+        ...renderedEmail,
+        disableClickTracking: true,
+        templateId: emailChange
+          ? CORE_CHANGE_EMAIL_VERIFICATION_EMAIL_ID
+          : CORE_VERIFY_SIGNUP_EMAIL_ID,
+        authCritical: true,
+        timeoutMs: VERIFICATION_EMAIL_TIMEOUT_MS,
+      });
+    } catch (error) {
+      console.error(
+        "[auth] verification email send failed",
+        verificationEmailFailureLogFields(error, emailReadiness, user.email),
+      );
+      throw error;
+    }
   };
 
   const auth = betterAuth({
@@ -2896,6 +2925,7 @@ async function createBetterAuthInstance(
               accountLockout: { enabled: true },
             }),
           ]),
+      ...chatgptPlugins,
       ...enterprisePlugins,
       ...configuredPlugins,
       {
@@ -2918,6 +2948,7 @@ async function createBetterAuthInstance(
     ],
   });
 
+  recordActiveSocialSignInProviders(configuredSocialProviderIds);
   return auth as unknown as BetterAuthInstance;
 }
 

@@ -42,6 +42,18 @@ import {
   TooltipTrigger,
 } from "@agent-native/toolkit/ui/base-ui/tooltip";
 import {
+  CaretSortIcon,
+  ColorWheelIcon,
+  ColumnSpacingIcon,
+  CornerTopLeftIcon,
+  DownloadIcon,
+  GridIcon,
+  LetterCaseCapitalizeIcon,
+  MagnifyingGlassIcon,
+  PlusIcon,
+  ShadowIcon,
+} from "@radix-ui/react-icons";
+import {
   groupDesignTokens,
   orderDesignTokens,
   tokenGroupForType,
@@ -50,19 +62,7 @@ import {
   type DesignTokenGroupName,
   type DesignTokenType,
 } from "@shared/design-token-types";
-import {
-  IconBorderRadius,
-  IconBrush,
-  IconFileImport,
-  IconLetterCase,
-  IconGridDots,
-  IconArrowsSort,
-  IconPalette,
-  IconPlus,
-  IconSearch,
-  IconShadow,
-  IconSpacingHorizontal,
-} from "@tabler/icons-react";
+import { IconBrush } from "@tabler/icons-react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useMemo, useRef, useState } from "react";
 
@@ -217,15 +217,15 @@ function groupLabel(group: DesignTokenGroupName): {
 } {
   switch (group) {
     case "color":
-      return { label: "Colors", Icon: IconPalette };
+      return { label: "Colors", Icon: ColorWheelIcon };
     case "typography":
-      return { label: "Typography", Icon: IconLetterCase };
+      return { label: "Typography", Icon: LetterCaseCapitalizeIcon };
     case "spacing":
-      return { label: "Spacing & Layout", Icon: IconSpacingHorizontal };
+      return { label: "Spacing & Layout", Icon: ColumnSpacingIcon };
     case "radius":
-      return { label: "Radius", Icon: IconBorderRadius };
+      return { label: "Radius", Icon: CornerTopLeftIcon };
     case "shadow":
-      return { label: "Shadows & Effects", Icon: IconShadow };
+      return { label: "Shadows & Effects", Icon: ShadowIcon };
     default:
       return { label: "Other", Icon: IconBrush };
   }
@@ -314,7 +314,7 @@ function AddTokenMenu({
     <Menu>
       <HeaderMenuTrigger
         label={label}
-        icon={<IconPlus />}
+        icon={<PlusIcon />}
         disabled={disabled}
       />
       <MenuPopup
@@ -370,7 +370,7 @@ function SortTokensMenu({
     <Menu>
       <HeaderMenuTrigger
         label={t("designEditor.tokens.sort.label")}
-        icon={<IconArrowsSort />}
+        icon={<CaretSortIcon />}
       />
       <MenuPopup size="sm" align="end">
         <MenuRadioGroup
@@ -493,7 +493,7 @@ function ImportTokensMenu({ onImport, isPending }: ImportTokensMenuProps) {
       <Menu>
         <HeaderMenuTrigger
           label={t("designEditor.tokens.import")}
-          icon={<IconFileImport />}
+          icon={<DownloadIcon />}
         />
         <MenuPopup size="sm" align="end">
           <MenuItem disabled={isPending} onClick={() => pickFiles(DTCG_ACCEPT)}>
@@ -789,7 +789,7 @@ export function TokensPanel({ designId, onTokensApplied }: TokensPanelProps) {
       ...copies.map((copy) => ({
         ...copy,
         name: friendlyTokenName(copy.cssVar),
-        source: "Tweaks",
+        source: "Current design",
       })),
     ]);
     applyTokenEdits(copies, (error) => {
@@ -839,7 +839,7 @@ export function TokensPanel({ designId, onTokensApplied }: TokensPanelProps) {
         cssVar,
         value,
         type,
-        source: "Tweaks",
+        source: "Current design",
       },
     ]);
     setRenamingId(cssVar);
@@ -978,7 +978,7 @@ export function TokensPanel({ designId, onTokensApplied }: TokensPanelProps) {
                   />
                 }
               >
-                <IconSearch />
+                <MagnifyingGlassIcon />
               </TooltipTrigger>
               <TooltipPopup>{t("designEditor.tokens.search")}</TooltipPopup>
             </Tooltip>
@@ -1021,7 +1021,7 @@ export function TokensPanel({ designId, onTokensApplied }: TokensPanelProps) {
         {!isLoading && !hasTokens && (
           <Empty>
             <EmptyIcon>
-              <IconGridDots />
+              <GridIcon />
             </EmptyIcon>
             <EmptyTitle>{t("designEditor.tokens.empty")}</EmptyTitle>
             <EmptyDescription>

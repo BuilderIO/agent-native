@@ -11,6 +11,7 @@ import {
 import { readCalendarSettingsFocus } from "./qa-calendar-focus.ts";
 import {
   formatQaEmailLinkFailure,
+  formatQaSetupFailure,
   LABS_QA_ORIGIN,
   labsQaEmailLink,
   QaSignInError,
@@ -20,10 +21,15 @@ import {
   type QaEmailLinkFailureStage,
   type SignInStage,
 } from "./qa-email-link.ts";
-import { runQaHistoryNavigation } from "./qa-history-navigation.ts";
+import { expectQaText } from "./qa-fixture-title.ts";
+import {
+  runQaHistoryNavigation,
+  waitForQaUrl,
+} from "./qa-history-navigation.ts";
 import {
   assertReadOnlyQaTarget,
   allowsReadOnlyQaRequest,
+  resolveReadOnlyQaPath,
 } from "./qa-read-only.ts";
 import { runSharedObject } from "./qa-shared-object.ts";
 import { validateSharedObjectTarget } from "./qa-shared-target.ts";
@@ -513,8 +519,9 @@ async function runStep(page: Page, step: Step): Promise<void> {
   }
   const s = interpolate(step);
   if ("goto" in s) {
+    const gotoPath = s.goto.startsWith("/") ? s.goto : `/${s.goto}`;
     await page.goto(
-      `${appBase}${s.goto.startsWith("/") ? s.goto : `/${s.goto}`}`,
+      `${appBase}${readOnlyMode ? resolveReadOnlyQaPath(target, gotoPath) : gotoPath}`,
       {
         waitUntil: "domcontentloaded",
         timeout: 60_000,
@@ -531,16 +538,21 @@ async function runStep(page: Page, step: Step): Promise<void> {
   } else if ("reload" in s)
     await page.reload({ waitUntil: "domcontentloaded", timeout: 60_000 });
   else if ("expectUrl" in s)
-    await page.waitForURL((url) => url.href.includes(s.expectUrl), {
-      timeout: 20_000,
-    });
+    await waitForQaUrl(page, target.app, s.expectUrl, origin);
   else if ("fill" in s)
     await page.locator(s.fill).first().fill(s.value, { timeout: 20_000 });
   else if ("expectText" in s)
-    await page
-      .getByText(s.expectText)
-      .first()
-      .waitFor({ state: "visible", timeout: 20_000 });
+    await expectQaText(
+      target.app,
+      page.url(),
+      s.expectText,
+      () =>
+        page
+          .getByText(s.expectText)
+          .first()
+          .waitFor({ state: "visible", timeout: 20_000 }),
+      (input) => callAction(page, "search-documents", input, "GET"),
+    );
   else if ("expectVisible" in s)
     await page
       .locator(s.expectVisible)
@@ -714,7 +726,7 @@ async function main() {
   let activePage: Page | undefined;
   let sessionId: string | undefined;
   let failure: string | undefined;
-  let setupStage: QaEmailLinkFailureStage = "prepare the QA browser";
+  let setupStage: QaEmailLinkFailureStage = "prepare the QA user";
   let identityVerified = false;
   const cleanups: (() => Promise<void>)[] = [];
   try {
@@ -785,10 +797,13 @@ async function main() {
     identityVerified = true;
     signingIn = false;
     await timed("open app", async () => {
-      await page.goto(`${appBase}${target.path ?? "/"}`, {
-        waitUntil: "domcontentloaded",
-        timeout: 60_000,
-      });
+      await page.goto(
+        `${appBase}${readOnlyMode ? resolveReadOnlyQaPath(target, target.path) : (target.path ?? "/")}`,
+        {
+          waitUntil: "domcontentloaded",
+          timeout: 60_000,
+        },
+      );
       await page
         .waitForLoadState("networkidle", { timeout: 20_000 })
         .catch(() => undefined);
@@ -863,7 +878,9 @@ async function main() {
     failure =
       emailLinkMode && !identityVerified && !signInFailed
         ? formatQaEmailLinkFailure(setupStage)
-        : detail;
+        : steps.length === 0
+          ? formatQaSetupFailure(setupStage, err)
+          : detail;
     const page = activePage;
     if (page && (!emailLinkMode || identityVerified))
       await shot(page, "failure").catch((shotErr: unknown) => {

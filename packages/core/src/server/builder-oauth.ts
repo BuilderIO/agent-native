@@ -49,13 +49,6 @@ export const BUILDER_OAUTH_SCOPES = [
 ] as const;
 export type BuilderOAuthPermissionScope = (typeof BUILDER_OAUTH_SCOPES)[number];
 
-/** All the AN Studio service account asks for: a leaked token can't reach Builder content. */
-export const AN_STUDIO_SERVICE_ACCOUNT_SCOPES = [
-  "builder:projects:read",
-  "builder:projects:write",
-  BUILDER_OAUTH_SCOPE,
-] as const;
-
 function shouldMarkBuilderReconnectRequiredOnRefreshFailure(
   error: unknown,
 ): boolean {

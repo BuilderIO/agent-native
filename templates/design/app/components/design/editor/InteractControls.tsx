@@ -29,22 +29,23 @@ import {
   TooltipPopup,
   TooltipTrigger,
 } from "@agent-native/toolkit/ui/base-ui/tooltip";
-import { RotateCounterClockwiseIcon, SizeIcon } from "@radix-ui/react-icons";
+import {
+  ArrowLeftIcon,
+  ArrowRightIcon,
+  AspectRatioIcon,
+  ChevronDownIcon,
+  LaptopIcon,
+  MobileIcon,
+  ReloadIcon,
+  RotateCounterClockwiseIcon,
+  SizeIcon,
+} from "@radix-ui/react-icons";
 import {
   isInteractThemeMode,
   type InteractThemeMode,
   type PreviewColorScheme,
 } from "@shared/preview-color-scheme";
-import {
-  IconAspectRatio,
-  IconArrowLeft,
-  IconArrowRight,
-  IconChevronDown,
-  IconDeviceLaptop,
-  IconDeviceMobile,
-  IconDeviceTablet,
-  IconRefresh,
-} from "@tabler/icons-react";
+import { IconDeviceTablet } from "@tabler/icons-react";
 import { useId, useState, type ReactNode } from "react";
 
 import { ShortcutTooltipContent } from "@/components/design/editor/shortcut-tooltip";
@@ -75,13 +76,13 @@ function DeviceCategoryIcon({
 }) {
   switch (category) {
     case "phone":
-      return <IconDeviceMobile />;
+      return <MobileIcon />;
     case "tablet":
       return <IconDeviceTablet />;
     case "desktop":
-      return <IconDeviceLaptop />;
+      return <LaptopIcon />;
     case "custom":
-      return <IconAspectRatio />;
+      return <AspectRatioIcon />;
   }
 }
 
@@ -341,7 +342,7 @@ export function InteractDevicePanel({
               {sizeLabel}
             </span>
           )}
-          <IconChevronDown />
+          <ChevronDownIcon />
         </TooltipTrigger>
         <ShortcutTooltipContent
           side="top"
@@ -547,18 +548,18 @@ export function InteractScreenControls({
           label={t("designEditor.responsiveInteract.back")}
           disabled={!canGoBack}
           onClick={onBack}
-          icon={<IconArrowLeft className="rtl:-scale-x-100" />}
+          icon={<ArrowLeftIcon className="rtl:-scale-x-100" />}
         />
         <DesignToolbarButton
           label={t("designEditor.responsiveInteract.forward")}
           disabled={!canGoForward}
           onClick={onForward}
-          icon={<IconArrowRight className="rtl:-scale-x-100" />}
+          icon={<ArrowRightIcon className="rtl:-scale-x-100" />}
         />
         <DesignToolbarButton
           label={t("designEditor.responsiveInteract.reload")}
           onClick={onReload}
-          icon={<IconRefresh />}
+          icon={<ReloadIcon />}
         />
       </div>
       <Select

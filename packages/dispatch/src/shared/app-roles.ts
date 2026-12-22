@@ -6,4 +6,5 @@ export const dispatchAccessDescriptor = {
   permissions: { administer: ["admin"] as const },
   roleLabels: { admin: "Dispatch admin" },
   label: "Dispatch access",
+  orgAdminsHaveAccess: true,
 } satisfies AppRolesDescriptor<"admin">;

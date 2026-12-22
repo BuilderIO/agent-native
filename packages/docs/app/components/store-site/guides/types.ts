@@ -1,0 +1,204 @@
+import type { Question } from "../store-comparison-questions";
+import type { GuideFeedback } from "./comparisons/types";
+
+// The shape of every comparison guide. Owners fill these in, the two templates
+// draw them. Data only: no JSX, no functions, no class names.
+
+/** Text with optional links. A plain string is text. */
+export type Inline = string | { text: string; href: string };
+
+export type GuideImage = {
+  label: string;
+  src: string;
+  alt: string;
+  width?: number;
+  height?: number;
+};
+
+/** One image per product from the same job. Use it for color, export or AI output. */
+export type ImageStudy = {
+  kind: "images";
+  id: string;
+  heading: string;
+  /** Set for AI output: the exact prompt every product received. */
+  prompt?: string;
+  body: string;
+  /** Say which model each product used when they differ. */
+  models?: string;
+  images: GuideImage[];
+  credit: Inline[];
+};
+
+/** An original file, each product's edit of it and what happened. */
+export type EditStudy = {
+  kind: "edit";
+  id: string;
+  heading: string;
+  result: string;
+  advice: string;
+  original: { src: string; alt: string; download: string; action: string };
+  images: GuideImage[];
+  evidence: { label: string; href: string };
+  more?: { heading: string; body: string; label: string; href: string };
+};
+
+export type Study = ImageStudy | EditStudy;
+
+/** `label` is a product name or "Original"; `detail` follows a product name. */
+export type StoryImage = GuideImage & {
+  detail?: string;
+  width: number;
+  height: number;
+};
+
+/** A worked example told in turns: some text, then the pictures it describes. */
+export type StoryStudy = {
+  kind: "story";
+  id: string;
+  heading: string;
+  blocks: ({ text: Inline[] } | { images: StoryImage[]; wide?: boolean })[];
+  credit?: Inline[];
+};
+
+export type PerformanceText = {
+  scope: string;
+  method: string;
+  limits: string;
+  evidence: string;
+  extraEvidence?: string;
+  /** Short chart labels for long task names. */
+  shortLabels?: Record<string, string>;
+};
+
+/** Results that compare products live here once. Every guide reads them. */
+export type OriginalGuide = {
+  slug: string;
+  name: string;
+  icon: string;
+  window?: GuideWindow;
+  slides: GuideSlide[];
+  /** What the original costs and what its plan includes. */
+  plans: string;
+  /** Good options outside this Store: name, link, who it suits. */
+  choices: [name: string, href: string, fit: string][];
+  /** Label for links to the alternatives page. */
+  guideLink: string;
+  performance?: PerformanceText & { summary: string };
+  /** In page order. */
+  studies: Study[];
+};
+
+/** What an app’s own review says about a shared study. The rest is inherited. */
+export type StudyText = Partial<
+  Omit<ImageStudy, "kind" | "id"> & Omit<EditStudy, "kind" | "id">
+>;
+
+export type GuideWindow = {
+  src: string;
+  width: number;
+  height: number;
+  alt: string;
+};
+
+/** A close-up. `source` credits an image we didn’t capture. */
+export type GuideSlide = {
+  src: string;
+  alt: string;
+  caption: string;
+  source?: string;
+  /** Pixel size, for close-ups that aren’t 8:5. */
+  width?: number;
+  height?: number;
+};
+
+export type Compatibility = {
+  /** The reader’s question. */
+  heading: string;
+  body: string;
+  evidence: { label: string; href: string };
+  /** Adds the interactive results for the PSD sample set. */
+  samples?: "psd";
+};
+
+export type AppGuide = {
+  id: string;
+  name: string;
+  path: string;
+  title: string;
+  description: string;
+  edition: string;
+  /** Opening paragraph, when it differs from the search description. */
+  intro?: string;
+  /** Leave out to drop the launch test from this review. */
+  launch?: string;
+  speed?: string;
+  choice: string;
+  reason: string;
+  /** The full app window. */
+  window: GuideWindow;
+  slides: GuideSlide[];
+  /** `src` of the original’s close-up to show first. */
+  originalLead?: string;
+  /** Matched pictures made for this review: the app’s, then the original’s. */
+  pairs?: {
+    windows: [app: GuideWindow, original: GuideWindow];
+    slides: [app: GuideSlide, original: GuideSlide];
+  };
+  headline: string;
+  body: string;
+  result: string;
+  snag: string;
+  proof?: string;
+  comparison: string;
+  tradeoff: string;
+  /** A blank line starts a new paragraph. */
+  takeaway: string;
+  feedback?: string;
+  /** More paragraphs for How we grade. */
+  method?: Inline[][];
+  /** What the monthly changes mean. Shows them as bars. */
+  activity?: string;
+  /** The original this review leads with. */
+  original: string;
+  /** Performance in one or two sentences. */
+  performance?: string;
+  /** Replaces parts of the original’s performance notes. */
+  performanceText?: Partial<PerformanceText>;
+  compatibility: Compatibility;
+  /** Worked examples of single features, shown after the image comparisons. */
+  stories?: StoryStudy[];
+  questions?: Question[];
+  reports?: GuideFeedback[];
+  /** Keyed by the original’s study id. */
+  studies: Record<string, StudyText>;
+};
+
+/** One product's part of an alternatives page. Leave out what isn't known. */
+export type ProductSection = {
+  /** One sentence: what it is and what makes it different. */
+  intro: string;
+  unique?: string;
+  good?: string;
+  bad?: string;
+  /** Replaces the gallery from the app’s review or listing. */
+  slides?: GuideSlide[];
+};
+
+/** The words on one alternatives page. */
+export type AlternativesGuide = {
+  slug: string;
+  lead?: string;
+  overview?: string;
+  heroNote?: string;
+  original: ProductSection;
+  apps: Record<string, ProductSection>;
+  outside?: OutsideApp[];
+};
+
+export type OutsideApp = {
+  id: string;
+  name: string;
+  icon: string;
+  href: string;
+  action: string;
+};

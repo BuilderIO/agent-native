@@ -1,4 +1,4 @@
-import { appPath, selectTool } from "./helpers";
+import { appPath, selectTool, expectToolArmed } from "./helpers";
 import {
   expect,
   expectOnlyChanged,
@@ -132,15 +132,13 @@ test("the Scale tool stays armed when a canvas click changes the selection, and 
   const toolbar = app.page.locator("[data-design-bottom-toolbar]");
 
   await app.page.keyboard.press("k");
-  await expect(
-    toolbar.getByRole("button", { name: "Scale", exact: true }),
-  ).toHaveAttribute("aria-pressed", "true");
+  // oracle-change: Scale has no toolbar button, so the armed check is that no tool button is pressed.
+  await expectToolArmed(app.page, "Scale");
   await clickCentre(app, "copy");
 
   await expect.poll(() => app.selectedLayers()).toEqual(["Copy"]);
-  await expect(
-    toolbar.getByRole("button", { name: "Scale", exact: true }),
-  ).toHaveAttribute("aria-pressed", "true");
+  // oracle-change: Scale has no toolbar button, so the armed check is that no tool button is pressed.
+  await expectToolArmed(app.page, "Scale");
   await app.settled();
   expectOnlyChanged(before, await app.savedNodes(id), []);
 });

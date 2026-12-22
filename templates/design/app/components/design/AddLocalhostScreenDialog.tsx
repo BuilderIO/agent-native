@@ -1,4 +1,5 @@
 import {
+  actionErrorMessage,
   useActionMutation,
   useActionQuery,
 } from "@agent-native/core/client/hooks";
@@ -30,11 +31,7 @@ import {
 } from "@agent-native/toolkit/ui/base-ui/select";
 import { Skeleton } from "@agent-native/toolkit/ui/base-ui/skeleton";
 import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
-import {
-  IconDeviceDesktop,
-  IconDeviceMobile,
-  IconPlus,
-} from "@tabler/icons-react";
+import { DesktopIcon, MobileIcon, PlusIcon } from "@radix-ui/react-icons";
 import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useMemo, useState } from "react";
 
@@ -229,10 +226,10 @@ export function AddLocalhostScreenDialog({
         onError: (error) => {
           toast.add({
             type: "error",
-            title:
-              error instanceof Error
-                ? error.message
-                : t("designEditor.addLocalhostScreen.addFailed"),
+            title: actionErrorMessage(
+              error,
+              t("designEditor.addLocalhostScreen.addFailed"),
+            ),
           });
         },
       },
@@ -265,11 +262,11 @@ export function AddLocalhostScreenDialog({
           }
         >
           <SegmentedControlItem value="desktop">
-            <IconDeviceDesktop />
+            <DesktopIcon />
             {t("designEditor.addLocalhostScreen.viewportDesktop")}
           </SegmentedControlItem>
           <SegmentedControlItem value="mobile">
-            <IconDeviceMobile />
+            <MobileIcon />
             {t("designEditor.addLocalhostScreen.viewportMobile")}
           </SegmentedControlItem>
         </SegmentedControl>
@@ -335,7 +332,7 @@ export function AddLocalhostScreenDialog({
               >
                 {choice.custom ? (
                   <>
-                    <IconPlus />
+                    <PlusIcon />
                     {t("designEditor.addLocalhostScreen.useCustomPath", {
                       path: choice.path,
                     })}

@@ -9,21 +9,25 @@ import {
   AutocompleteItem,
 } from "@agent-native/toolkit/ui/base-ui/autocomplete";
 
-<Autocomplete
-  aria-label="Search tags"
-  items={["accessibility", "animation", "analytics"]}
->
-  <AutocompleteInput />
-  <AutocompletePopup>
-    <AutocompleteList>
-      {(tag) => (
-        <AutocompleteItem key={tag} value={tag}>
-          {tag}
-        </AutocompleteItem>
-      )}
-    </AutocompleteList>
-  </AutocompletePopup>
-</Autocomplete>;
+export function Example() {
+  return (
+    <Autocomplete
+      aria-label="Search tags"
+      items={["accessibility", "animation", "analytics"]}
+    >
+      <AutocompleteInput />
+      <AutocompletePopup>
+        <AutocompleteList>
+          {(tag) => (
+            <AutocompleteItem key={tag} value={tag}>
+              {tag}
+            </AutocompleteItem>
+          )}
+        </AutocompleteList>
+      </AutocompletePopup>
+    </Autocomplete>
+  );
+}
 ```
 
 ## Suggestions

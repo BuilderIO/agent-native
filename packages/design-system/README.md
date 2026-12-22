@@ -50,6 +50,13 @@ discard the preview without saving. For a mixed numeric selection pass
 `value={null}`, a localized placeholder and `onRelativeEdit`. Use
 `NumberField` for a conventional form field with Base UI events.
 
+To find other React controls, call `searchDesignSystem("layer tree")` from
+`@agent-native/design-system-react/discovery` or browse
+`@agent-native/design-system-react/manifest.json` for exact imports and usage
+guidance. Coding agents can load
+`@agent-native/design-system-react/skills/agent-native-design-system/SKILL.md`
+from the same installed release.
+
 ## Embed safely
 
 `editor.css` includes the baseline palette, semantic roles, focus and shape

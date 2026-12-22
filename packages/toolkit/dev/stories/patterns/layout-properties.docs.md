@@ -1,16 +1,50 @@
 Use `PropertyNumber` for a single editable measure and `LayoutDimensions` for a width and height that can share an aspect-ratio lock. Supply `null` for a mixed dimension and `"mixed"` for differing lock states. A mixed value stays distinguishable from zero.
 
 ```tsx
-import { LayoutDimensions } from "@agent-native/toolkit/ui/base-ui/layout-properties";
+import {
+  LayoutDimensions,
+  resizeLayout,
+  type LayoutDimensionsValue,
+} from "@agent-native/toolkit/ui/base-ui/layout-properties";
+import { useState } from "react";
 
-<LayoutDimensions
-  width={width}
-  height={height}
-  locked={locked}
-  onLockChange={setLocked}
-  onEdit={editSelection}
-/>;
+/** Resize a frame with a locked aspect ratio */
+export default function ResizeFrame() {
+  const [frame, setFrame] = useState<LayoutDimensionsValue>({
+    width: 160,
+    height: 100,
+    aspectRatio: 1.6,
+  });
+  const [draft, setDraft] = useState<LayoutDimensionsValue | null>(null);
+  const size = draft ?? frame;
+  const limits = { min: 16, max: 240 };
+  return (
+    <LayoutDimensions
+      width={size.width}
+      height={size.height}
+      limits={limits}
+      locked={frame.aspectRatio !== null}
+      onLockChange={(locked) =>
+        setFrame({
+          ...frame,
+          aspectRatio: locked ? frame.width / frame.height : null,
+        })
+      }
+      onEdit={(edit) => {
+        setDraft(
+          edit.phase === "preview"
+            ? resizeLayout(frame, edit.value, limits)
+            : null,
+        );
+        if (edit.phase === "commit")
+          setFrame(resizeLayout(frame, edit.value, limits));
+      }}
+    />
+  );
+}
 ```
+
+Read `edit.phase` before using `edit.value`. Both `preview` and `commit` carry a value. A `cancel` event carries only its phase, so clear the draft and keep the committed frame.
 
 Both axes must fit the size limits at the chosen ratio. A zero-width or zero-height frame can keep an existing ratio but cannot define a new one. For mixed dimensions, pass `lockDisabled` when any unlocked target fails `canLockAspectRatio(width, height, limits)`.
 

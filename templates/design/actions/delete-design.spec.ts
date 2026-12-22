@@ -135,6 +135,9 @@ const mocks = vi.hoisted(() => {
     snapshotRows,
     screenshotRows,
     assertAccess: vi.fn(),
+    deleteAccessRequestsForResource: vi.fn(async () => {
+      events.push("requests-cleanup");
+    }),
     deleteFusionProject: vi.fn(),
     anStudio: vi.fn(),
     getRequestUserEmail: vi.fn(() => "owner@example.test"),
@@ -164,6 +167,7 @@ vi.mock("@agent-native/core/server", () => ({
 }));
 vi.mock("@agent-native/core/sharing", () => ({
   assertAccess: mocks.assertAccess,
+  deleteAccessRequestsForResource: mocks.deleteAccessRequestsForResource,
 }));
 vi.mock("@agent-native/core/server/request-context", () => ({
   getRequestUserEmail: mocks.getRequestUserEmail,
@@ -213,6 +217,7 @@ function setExpectedCreatedShell() {
 describe("delete-design snapshot cleanup", () => {
   beforeEach(() => {
     mocks.events.length = 0;
+    mocks.deleteAccessRequestsForResource.mockClear();
     mocks.assertAccess.mockReset();
     mocks.assertAccess.mockResolvedValue({ resource: { data: "{}" } });
     mocks.deleteFusionProject.mockReset();
@@ -283,7 +288,16 @@ describe("delete-design snapshot cleanup", () => {
     expect(mocks.tx.delete).toHaveBeenCalledWith({
       designId: "designContents.designId",
     });
-    expect(mocks.events).toEqual(["queue-cleanup", "commit", "cleanup"]);
+    expect(mocks.deleteAccessRequestsForResource).toHaveBeenCalledWith(
+      "design",
+      "design-one",
+    );
+    expect(mocks.events).toEqual([
+      "queue-cleanup",
+      "commit",
+      "requests-cleanup",
+      "cleanup",
+    ]);
   });
 
   it("deletes the app's Fusion project first, and keeps the design if that fails", async () => {
@@ -351,6 +365,7 @@ describe("delete-design snapshot cleanup", () => {
       /transaction failed/,
     );
     expect(mocks.deleteVisualEditSnapshotBlobs).not.toHaveBeenCalled();
+    expect(mocks.deleteAccessRequestsForResource).not.toHaveBeenCalled();
   });
 
   it("deletes an unchanged empty private shell under the source transaction lock", async () => {

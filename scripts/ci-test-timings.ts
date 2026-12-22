@@ -9,6 +9,10 @@ import {
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
+export const WALL_RATIO_PREFIX = "wall-ratio:";
+const WALL_PREFIX = "wall:";
+const SUM_PREFIX = "sum:";
+
 export type TestTimings = ReadonlyMap<string, number>;
 
 interface VitestJsonReport {
@@ -43,6 +47,18 @@ export function timingsFromReport(
   return out;
 }
 
+export function wallSeconds(report: unknown): number | null {
+  const results = (report as VitestJsonReport).testResults ?? [];
+  const starts = results
+    .map((r) => r.startTime)
+    .filter(Number.isFinite) as number[];
+  const ends = results
+    .map((r) => r.endTime)
+    .filter(Number.isFinite) as number[];
+  if (starts.length === 0 || ends.length === 0) return null;
+  return (Math.max(...ends) - Math.min(...starts)) / 1000;
+}
+
 function findReports(dir: string, found: string[] = []): string[] {
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
     if (entry.name === "node_modules" || entry.name === ".git") continue;
@@ -55,12 +71,24 @@ function findReports(dir: string, found: string[] = []): string[] {
 
 export function collectTimings(root: string): Record<string, number> {
   const merged = new Map<string, number>();
+  const totals = new Map<string, { wall: number; sum: number }>();
   for (const report of findReports(root)) {
-    const parsed = timingsFromReport(
-      JSON.parse(readFileSync(report, "utf8")),
-      root,
-    );
+    const json = JSON.parse(readFileSync(report, "utf8"));
+    const parsed = timingsFromReport(json, root);
     for (const [file, seconds] of parsed) merged.set(file, seconds);
+    const wall = wallSeconds(json);
+    const sum = [...parsed.values()].reduce((a, b) => a + b, 0);
+    if (wall === null || sum <= 0) continue;
+    const dir = path
+      .relative(root, path.dirname(report))
+      .split(path.sep)
+      .join("/");
+    const total = totals.get(dir) ?? { wall: 0, sum: 0 };
+    totals.set(dir, { wall: total.wall + wall, sum: total.sum + sum });
+  }
+  for (const [dir, { wall, sum }] of totals) {
+    merged.set(`${WALL_PREFIX}${dir}`, wall);
+    merged.set(`${SUM_PREFIX}${dir}`, sum);
   }
   return Object.fromEntries(merged);
 }
@@ -79,8 +107,17 @@ export function mergeTimingFiles(files: readonly string[]): TestTimings {
         );
         continue;
       }
-      merged.set(name, seconds);
+      if (name.startsWith(WALL_RATIO_PREFIX)) continue;
+      const additive =
+        name.startsWith(WALL_PREFIX) || name.startsWith(SUM_PREFIX);
+      merged.set(name, additive ? (merged.get(name) ?? 0) + seconds : seconds);
     }
+  }
+  for (const [name, wall] of [...merged]) {
+    if (!name.startsWith(WALL_PREFIX)) continue;
+    const dir = name.slice(WALL_PREFIX.length);
+    const sum = merged.get(`${SUM_PREFIX}${dir}`);
+    if (sum) merged.set(`${WALL_RATIO_PREFIX}${dir}`, wall / sum);
   }
   return merged;
 }
