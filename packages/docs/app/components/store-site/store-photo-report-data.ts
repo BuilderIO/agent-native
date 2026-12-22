@@ -244,7 +244,7 @@ const reports: Partial<Record<string, Report>> = {
         "Edit and save .fig files",
         "partial",
         "verified",
-        "Figma opened a button set saved by FigCraft. Moving the label in the main component moved it in both instances, and the red Cancel button kept its override. We haven’t tried a whole design system.",
+        "Figma opened a button set saved by FigCraft in its web version. Moving the label in the main component moved it in both instances, and the red Cancel button kept its override. We haven’t tried a whole design system.",
         formats,
         figma + "360040028114-Export-static-designs-from-Figma",
       ],

@@ -49,7 +49,7 @@ Mit `list --apps` finden Sie vorhandene CLI- und Desktop-Installationen. Wählen
 | `shortcut add <app>`    | Erstellt einen macOS-Launcher in `~/Applications`.                                                                                                                                                                                             |
 | `shortcut remove <app>` | Entfernt den Launcher und behält das Quell-Checkout.                                                                                                                                                                                           |
 | `search`, `find`        | Durchsucht IDs, Titel, Zusammenfassungen und Apps. Setzen Sie eine mehrwortige Abfrage in Anführungszeichen.                                                                                                                                   |
-| `skills install`        | Installiert die fünf [Agenten-Skills](/docs/mod-cli/#skills). `--agent <name>`, `--global`, `--yes`, `--json --yes`                                                                                                                            |
+| `skills install`        | Installiert die fünf [Agenten-Skills](/docs/skills/#skills). `--agent <name>`, `--global`, `--yes`, `--json --yes`                                                                                                                             |
 | `info <ref>`            | Prüft einen Store-Eintrag anhand seiner ID oder Quell-ID.                                                                                                                                                                                      |
 
 Die Discovery versucht den Live-Index, dann einen validierten Cache und danach den mitgelieferten Katalog. Das Abrufen nicht zwischengespeicherter Quelldateien erfordert weiterhin eine Verbindung.
@@ -94,7 +94,7 @@ npx an-mod updates disable
 
 Der Prüf-Branch verfolgt `.agent-native/mods.lock.json`. Er verzeichnet den Upstream-Commit, das Repository, die Quellbäume, die geordneten Basis-Patches und einen Beleg für jeden Mod. Belege enthalten die ID, die Quelle, den Digest, die Absicht, die Prüfungen und die Angabe, ob eine Reparatur nötig war. Prüfen Sie die Datei zusammen mit dem Patch.
 
-Die CLI startet vom unveränderten Upstream, es sei denn, Sie fordern `--desktop-base` zum Installationszeitpunkt an. Diese Option wendet die geordneten Basis-Patches des Katalogs an. Sie lässt Agent-Native-Desktop-Profile unberührt. Verwenden Sie [Desktop](/docs/mods/) für hostbezogene Auflistungen. Teilen Sie für Quelländerungen die [gebundene Git-Referenz](/docs/mod-cli-publish/#share) oder prüfen Sie den Branch in Git.
+Die CLI startet vom unveränderten Upstream, es sei denn, Sie fordern `--desktop-base` zum Installationszeitpunkt an. Diese Option wendet die geordneten Basis-Patches des Katalogs an. Sie lässt Agent-Native-Desktop-Profile unberührt. Verwenden Sie [Desktop](/apps/mods/) für hostbezogene Auflistungen. Teilen Sie für Quelländerungen die [gebundene Git-Referenz](/docs/mod-cli-publish/#share) oder prüfen Sie den Branch in Git.
 
 ## Exit-Codes {#exit-codes}
 

@@ -10,7 +10,7 @@ export const pixelmator: GuideData = {
         id: "remove-a-background",
         name: "Remove a background",
         values: ["verified", "unknown", "partial"],
-        note: "Pixelmator Pro works best on plain backgrounds. In our test, one click in PhotoCraft left much of the background attached, and drawing a box around the subject still lost fine feathers. Compositor has a Remove Background tool too, but we haven't tried it on the same photos.",
+        note: "Pixelmator Pro works best on plain backgrounds. In our command-line test, one click in PhotoCraft left much of the background attached, and drawing a box around the subject still lost fine feathers. Compositor has a Remove Background tool too, but we haven't tried it on the same photos.",
         sources: [
           "https://support.apple.com/guide/pixelmator-pro/remove-or-hide-an-image-background-pix9c48d501c/mac",
           "https://github.com/robbietilton/Compositor#readme",
@@ -22,7 +22,7 @@ export const pixelmator: GuideData = {
         id: "remove-an-object",
         name: "Remove an object from a photo",
         values: ["verified", "unknown", "partial"],
-        note: "In our tests, PhotoCraft handled small distractions, but big objects left repeated texture or an outline. Compositor has a tool for this too, but we haven't tried it on the same photos.",
+        note: "In our command-line tests, PhotoCraft handled small distractions, but big objects left repeated texture or an outline. Compositor has a tool for this too, but we haven't tried it on the same photos.",
         sources: [
           "https://support.apple.com/guide/pixelmator-pro/repair-remove-and-clone-objects-in-images-pixc5f9d789e/mac",
           "https://github.com/robbietilton/Compositor#readme",

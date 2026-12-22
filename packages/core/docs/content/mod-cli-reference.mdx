@@ -49,7 +49,7 @@ Use `list --apps` to find existing CLI and Desktop installs. For duplicate IDs, 
 | `shortcut add <app>`    | Create a macOS launcher in `~/Applications`.                                                                                                                                                |
 | `shortcut remove <app>` | Remove the launcher and keep the source checkout.                                                                                                                                           |
 | `search`, `find`        | Search IDs, titles, summaries and apps. Quote a multiword query.                                                                                                                            |
-| `skills install`        | Install the [agent skills](/docs/mod-cli/#skills). `--agent <name>`, `--global`, `--yes`, `--json --yes`                                                                                    |
+| `skills install`        | Install the [agent skills](/docs/skills/#skills). `--agent <name>`, `--global`, `--yes`, `--json --yes`                                                                                     |
 | `info <ref>`            | Inspect a Store listing using its ID or source ID.                                                                                                                                          |
 
 Discovery tries the live index, then a validated cache, then the bundled catalog. Fetching uncached source files still requires a connection.
@@ -94,7 +94,7 @@ npx an-mod updates disable
 
 The review branch tracks `.agent-native/mods.lock.json`. It records the upstream commit, repository, source trees, ordered base patches and a receipt for each mod. Receipts include the ID, source, digest, intent, checks and whether a repair was needed. Review the file alongside the patch.
 
-The CLI starts from plain upstream unless you request `--desktop-base` at install time. That option applies the catalog’s ordered base patches. It leaves Agent-Native Desktop profiles untouched. Use [Desktop](/docs/mods/) for host-only listings. For source changes, share the [pinned Git reference](/docs/mod-cli-publish/#share) or review the branch in Git.
+The CLI starts from plain upstream unless you request `--desktop-base` at install time. That option applies the catalog’s ordered base patches. It leaves Agent-Native Desktop profiles untouched. Install host-only [mods](/apps/mods/) from Desktop. For source changes, share the [pinned Git reference](/docs/mod-cli-publish/#share) or review the branch in Git.
 
 ## Exit codes {#exit-codes}
 

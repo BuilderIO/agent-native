@@ -722,7 +722,6 @@ const esES = {
     },
     storeName: "Tienda",
     discover: "Descubrir",
-    appsAndMods: "Apps y mods",
     openInApp: "Abrir en la aplicación",
     openInAgentNative: "Abrir en Agent-Native",
     seeAllMods: "Ver todos los mods",
@@ -994,6 +993,7 @@ const esES = {
   },
   docs: {
     navigateAria: "Navegar por docs",
+    pages: "Páginas",
     onThisPage: "En esta página",
     copyMarkdown: "Copiar doc como Markdown",
     copiedMarkdown: "Markdown copiado",
@@ -3560,7 +3560,10 @@ const esES = {
     },
   },
   nav: {
-    modCli: "CLI de mods y habilidades",
+    mods: "Mods",
+    cli: "CLI",
+    legacyApps: "Apps anteriores",
+    headlessApps: "Apps sin interfaz",
     modStart: "Inicio rápido",
     modInstall: "Clonar y abrir apps",
     modStack: "Buscar y combinar mods",

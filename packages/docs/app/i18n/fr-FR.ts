@@ -729,7 +729,6 @@ const frFR = {
     },
     storeName: "Boutique",
     discover: "Découvrir",
-    appsAndMods: "Applications et mods",
     openInApp: "Ouvrir dans l’application",
     openInAgentNative: "Ouvrir dans Agent-Native",
     seeAllMods: "Voir tous les mods",
@@ -1007,6 +1006,7 @@ const frFR = {
   },
   docs: {
     navigateAria: "Parcourir les docs",
+    pages: "Sommaire",
     onThisPage: "Sur cette page",
     copyMarkdown: "Copier le doc en Markdown",
     copiedMarkdown: "Markdown copié",
@@ -3585,7 +3585,10 @@ const frFR = {
     },
   },
   nav: {
-    modCli: "CLI de mods et compétences",
+    mods: "Mods",
+    cli: "CLI",
+    legacyApps: "Anciennes apps",
+    headlessApps: "Applications sans interface",
     modStart: "Démarrage rapide",
     modInstall: "Cloner et lancer une app",
     modStack: "Trouver et combiner des mods",

@@ -49,7 +49,10 @@ function footerColumns(
       title: t("homepage.footer.framework"),
       links: [
         { label: t("homepage.footer.overview"), href: path("/framework") },
-        { label: t("homepage.footer.docs"), href: path("/docs") },
+        {
+          label: t("homepage.footer.docs"),
+          href: path("/docs/getting-started"),
+        },
         {
           label: t("nav.whatIsAgentNative"),
           href: path("/docs/what-is-agent-native"),

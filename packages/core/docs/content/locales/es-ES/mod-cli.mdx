@@ -1,24 +1,11 @@
 ---
-title: "Mod CLI y habilidades del agente"
-description: "Mod CLI te ofrece una copia local de una aplicación de código abierto. Añade una funcionalidad en una rama de Git desde tu terminal o con un agente de código."
+title: "Mod CLI"
+description: "Usa la línea de comandos para descargar una aplicación de código abierto, aplicar un mod y ejecutar tu propia copia."
 ---
 
-# Mod CLI y habilidades del agente
+# Mod CLI
 
-## Configura las habilidades del agente {#skills}
-
-Ejecuta este comando una vez en el proyecto y elige tu agente de programación.
-
-```bash
-npx an-mod skills install
-```
-
-Escribe uno de estos comandos en el chat. El agente descarga la versión indicada, aplica el mod en una rama de Git independiente e inicia la aplicación. Ejecuta solo código de confianza.
-
-```text
-/an-mod t3-code simple-sidebar
-/an-mod opencode opencode-diff-bookmarks
-```
+Las [habilidades](/docs/skills/) usan esta CLI por ti. Úsala directamente en scripts o cuando quieras ejecutar cada paso.
 
 ## Configura la CLI {#setup}
 
@@ -50,12 +37,3 @@ npx an-mod open excalidraw
 ```
 
 Copia dos filas de celdas, pégalas en el lienzo y elige **Table**. Edita una celda para comprobar que la tabla funciona. Para deshacer el último cambio, ejecuta `npx an-mod rollback --repo excalidraw`.
-
-## Otras habilidades
-
-| Prueba en el chat                                                  | Qué hace el agente                                                                                       |
-| ------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------- |
-| [`/an-install excalidraw`](/docs/mod-cli-install/)                 | Prepara una copia editable de Excalidraw e indica su ruta.                                               |
-| [`/an-mod-search paste table`](/docs/mod-cli-stack/)               | Busca Paste table y comprueba si incluye un parche de código fuente.                                     |
-| [`/an-mod-add excalidraw-paste-table`](/docs/mod-cli-stack/#stack) | Aplica el parche en una rama aparte y te muestra las diferencias.                                        |
-| [`/an-mod-publish my-mod`](/docs/mod-cli-publish/)                 | Empaqueta los cambios como `my-mod` y muestra el destino. Necesita tu permiso explícito para hacer push. |

@@ -883,7 +883,7 @@ const article = {
   evidence: "Test files, code and results",
   // i18n-ignore: English research edition.
   figSave:
-    "On one design system, FigCraft 0.20 reopened 57 of 2,334 layers after exporting to .fig. Calendar dates and upload controls disappeared. Its native save kept all 2,334 layers. OpenPencil 0.18’s .fig export preserved the text and layer counts in both editors. We didn’t reopen these copies in Figma.",
+    "On one design system, FigCraft 0.20’s web version reopened 57 of 2,334 layers after exporting to .fig. Calendar dates and upload controls disappeared. Its native save kept all 2,334 layers. OpenPencil 0.18’s web version exported a .fig file that preserved the text and layer counts in both editors. We didn’t reopen these copies in Figma.",
   figSaveLink: "Save and reopen results", // i18n-ignore: English research edition.
   figHeading: "Compatibility",
   figMedian:
