@@ -5,7 +5,7 @@ export const excelAlternatives: AlternativesGuide = {
   slug: "excel",
   lead: "Excel is the spreadsheet everyone knows, and for most people the desktop app means another subscription. We compared it with **GridCraft**, **LibreOffice Calc**, **GenOffice Sheets** and **Univer Sheets** to find out which free one could take over the workbook you open every week.",
   overview:
-    "**GridCraft is the one you won’t have to relearn.** LibreOffice Calc and GenOffice Sheets each come with a full office suite. Univer Sheets is the odd one out: it’s for people building a spreadsheet into something else.",
+    "**LibreOffice Calc is the best free alternative.** It covers the most of what Excel does, and no free app here kept more of our test workbooks intact. GridCraft looks and works the most like Excel, but skip it if you send workbooks back and forth with people on Excel. GenOffice Sheets puts an AI agent beside your spreadsheet. Univer Sheets is for people building a spreadsheet into something else.",
   heroNote:
     "Univer Sheets can’t open the file, so we rebuilt its planner with code.",
   original: {
@@ -163,7 +163,7 @@ export const excelAlternatives: AlternativesGuide = {
           "Open GridCraft and **your hands already know where to go**, because the tabs, ribbon and formula bar sit where Excel puts them. It’s only months old, though, so keep a backup of anything that matters.",
         good: [
           "**It goes well past the basics.** Flash Fill and Forecast Sheet are here, and so are PivotTables, with some limits.",
-          "**Its files open in Excel.** Excel opened all 20 workbooks we saved from GridCraft’s web version without a repair message. Nine of them looked different there, though, so check anything you designed.",
+          "**Its files open in Excel.** Excel opened all 20 workbooks we saved from GridCraft’s web version without a repair message. Nine of them looked different there, though, so check even a plain table.",
           "**You can add what’s missing.** Pick a ready-made mod, or describe a change and have an agent build it.",
         ],
         bad: [
@@ -336,7 +336,7 @@ export const excelAlternatives: AlternativesGuide = {
           },
           {
             q: "Do Excel macros really run in LibreOffice Calc?",
-            a: "Some do. LibreOffice supports part of Excel’s macro language, but it blocks most macros until you set Macro Security to Medium in its Security settings. After that it asks before running one, so say yes only for files you trust. LibreOffice’s command-line tool kept the macros in the workbook we saved, but rewrote them on the way. We haven’t checked that they still run in Excel, so keep the original.",
+            a: "Some do. LibreOffice supports part of Excel’s macro language, but it blocks most macros until you set Macro Security to Medium in its Security settings. After that it asks before running one, so say yes only for files you trust. When we changed and saved a workbook in LibreOffice with a script, the macros were still there, but LibreOffice had rewritten that part of the file. We haven’t checked that they still run in Excel, so keep the original.",
             sources: [
               [
                 "LibreOffice on Microsoft Office files",
@@ -379,7 +379,7 @@ export const excelAlternatives: AlternativesGuide = {
           src: "/store-preview/guides/excel/dash-genoffice.webp",
           alt: "The same Project Planner file open in GenOffice Sheets, without its colored bars",
           caption:
-            "The same Excel file opened in **GenOffice Sheets**. Every number is there, but the colored bars are missing.",
+            "The same Excel file opened in **GenOffice Sheets**. The plan’s numbers are there, but the colored bars are missing and the highlighted period is blacked out.",
         },
         {
           src: "/store-preview/guides/excel/genoffice-dashboard.webp",
@@ -485,9 +485,9 @@ export const excelAlternatives: AlternativesGuide = {
   },
   compatibility: {
     heading: "Do Excel files survive the round trip?",
-    body: "**Plain tables mostly survive. Designed templates don’t.** We opened the same 20 workbooks in each app, changed one cell, saved, and opened the copy in Excel. A workbook passes only if it looks right in the app and again in Excel, and Excel doesn’t ask to repair it. The grade is the share that pass.\n\n**GenOffice Sheets: 9 of 20.** Its saved copies held up best, and 19 of them looked right in Excel. Excel asked to repair the other one. On screen it’s a different story: all eight designed templates had black areas, often with the text hidden. We made these copies with its command-line tool, not from its window.\n\n**LibreOffice Calc: 9 of 20, one short of a C.** Excel asked to repair six of its copies, all designed templates. Two of its other fails are about how things look, so judge them for yourself. In a sales table, 1,321 units sold became $1,321.00. In a company valuation workbook, a box of black text turned blue.\n\n**GridCraft: 6 of 20.** Excel opened every copy without complaint, but nine didn’t look right. Some templates lost their table colors, one chart turned into a different kind, and the state names in a census table disappeared. The valuation workbook failed here too, because a blue arrow came back black.\n\n**Univer Sheets: 0 of 20.** The open-source version has no way to open an Excel file. Its maker lists Office file conversion as part of the paid version.",
+    body: "**Plain tables did better. Designed templates failed in every app.** We opened the same 20 workbooks in each app, changed one cell, saved, and opened the copy in Excel. A workbook passes only if it looks right in the app and again in Excel, and Excel doesn’t ask to repair it. The grade is the share that pass.\n\n**GenOffice Sheets: 9 of 20.** Its saved copies held up best, and 19 of them looked right in Excel. Excel asked to repair the other one. On screen it’s a different story: all eight designed templates had black areas, often with the text hidden. We made these copies with its command-line tool, not from its window.\n\n**LibreOffice Calc: 9 of 20, one short of a C.** We saved these copies with a script. Excel asked to repair six of them, all designed templates. Two of its other fails were close calls about looks, and it would get a C if you excused either one. In a sales table, 1,321 units sold became $1,321.00. In a company valuation workbook, a box of black text turned blue on screen.\n\n**GridCraft: 6 of 20.** We saved these copies from its web version. Excel opened them all without complaint, but nine didn’t look right there. Some templates lost their table colors, one chart turned into a different kind, and the state names in a census table disappeared. Five more workbooks looked right in Excel but wrong in GridCraft itself.\n\n**Univer Sheets: 0 of 20.** We never got as far as testing the files, because the free version can’t open an Excel file. Its maker sells that as part of the paid version.",
     evidence: {
-      label: "See the paid features on Univer’s site",
+      label: "What Univer’s paid version adds",
       href: "https://univer.ai/pricing/",
     },
   },
