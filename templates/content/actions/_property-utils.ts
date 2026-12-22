@@ -287,7 +287,7 @@ export async function resolvePropertyDatabaseForDocument(
     if (database.documentId === document.id) return database;
 
     const db = getDb();
-    const [membership] = await db
+    const memberships = await db
       .select({ id: schema.contentDatabaseItems.id })
       .from(schema.contentDatabaseItems)
       .where(
@@ -295,8 +295,9 @@ export async function resolvePropertyDatabaseForDocument(
           eq(schema.contentDatabaseItems.databaseId, databaseId),
           eq(schema.contentDatabaseItems.documentId, document.id),
         ),
-      );
-    if (!membership) return failDatabaseContextNotFound();
+      )
+      .limit(1);
+    if (memberships.length === 0) return failDatabaseContextNotFound();
     return database;
   }
 
