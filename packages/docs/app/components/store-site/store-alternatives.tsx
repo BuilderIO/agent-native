@@ -63,6 +63,7 @@ import {
 } from "./store-fieldwork";
 import { DesignFidelity, PsdFidelity } from "./store-file-fidelity";
 import { Grade } from "./store-grade";
+import { PreviewGrades } from "./store-grade-preview";
 import {
   appGrades,
   GradeTable,
@@ -967,6 +968,9 @@ function originalSection(
     : [];
 }
 
+const outlined =
+  "inline-flex items-center gap-2 rounded-lg border border-[var(--b-border-default)] px-4 py-2 text-sm font-medium hover:border-[var(--b-text-secondary)]";
+
 /** One section per product, the original first. */
 function AppSections({
   guide,
@@ -1069,19 +1073,17 @@ function AppSections({
             {name}
           </>
         );
+        const own = id === "original" ? grades[0] : graded;
         const actions = (
           <>
             {app && apps.length > 1 && <StoreActions type="app" id={app.id} />}
             {review && (
-              <Link
-                to={review.path}
-                className="inline-flex items-center gap-2 rounded-lg border border-[var(--b-border-default)] px-4 py-2 text-sm font-medium hover:border-[var(--b-text-secondary)]"
-              >
+              <Link to={review.path} className={outlined}>
                 {sectionCopy.review.replace("{{app}}", name)}
                 <IconArrowRight size={16} aria-hidden />
               </Link>
             )}
-            {item && !review && (
+            {item && !review && !text?.review && (
               <Link className={link} to={path(item.path)}>
                 {t("store.modDetail.about", { app: name })}
                 <IconArrowRight size={15} aria-hidden />
@@ -1094,8 +1096,14 @@ function AppSections({
               </Link>
             )}
             {outside && (
-              <a href={outside.href} className={link}>
+              <a href={outside.href} className={text?.review ? outlined : link}>
                 {outside.action}
+                <IconArrowUpRight size={16} aria-hidden />
+              </a>
+            )}
+            {text?.review?.link && (
+              <a href={text.review.link[1]} className={outlined}>
+                {text.review.link[0]}
                 <IconArrowUpRight size={16} aria-hidden />
               </a>
             )}
@@ -1159,7 +1167,15 @@ function AppSections({
               <AppReview
                 text={text.review}
                 slides={slides}
-                grades={gradeRow}
+                grades={
+                  own && (
+                    <PreviewGrades
+                      product={own}
+                      products={grades}
+                      grid={page.fieldwork?.grid}
+                    />
+                  )
+                }
                 reports={reports}
                 feedbackId={"reports-" + id}
                 actions={actions}

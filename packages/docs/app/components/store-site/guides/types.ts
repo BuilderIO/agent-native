@@ -177,14 +177,22 @@ export type AppGuide = {
   studies: Record<string, StudyText>;
 };
 
+export type ReviewQuote = { text: string; source: string; url: string };
+
 /** One app's written review on an alternatives page. `**bold**` marks the scannable part. */
 export type AppReviewText = {
   /** What the app is like to use. */
   intro: string;
   good: string[];
   bad: string[];
-  /** The first one shows. The rest are spares. */
-  quotes: { text: string; source: string; url: string }[];
+  /** Leave out when nobody has said anything useful about the app yet. */
+  quote?: ReviewQuote;
+  /** Opens under "more from user reports". */
+  more?: { like: ReviewQuote[]; dislike: ReviewQuote[] };
+  /** One short fact under the grades, such as when a new app first came out. */
+  note?: string;
+  /** The original’s button. Other apps already have one. */
+  link?: [label: string, url: string];
   /** Questions about this app only. */
   questions: {
     q: string;
