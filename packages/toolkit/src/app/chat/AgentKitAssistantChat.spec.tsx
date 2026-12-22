@@ -12428,6 +12428,7 @@ describe("AgentKitAssistantChat host behavior", () => {
     };
     await unmount();
     chatMocks.setupCardProps = null;
+    chatMocks.hostChat = "desktop";
     await mount(baseProps({}));
 
     expect(chatMocks.setupCardProps).toBeNull();
@@ -12508,13 +12509,14 @@ describe("AgentKitAssistantChat host behavior", () => {
     dispatchEvent.mockRestore();
   });
 
-  it("still shows the provider unavailable gate when the hint has no card to carry it", async () => {
+  it("still shows the provider unavailable gate in a host chat when the hint has no card to carry it", async () => {
     chatMocks.readiness = {
       canChat: false,
       missing: false,
       setupHint: true,
       state: "unavailable",
     };
+    chatMocks.hostChat = "desktop";
     await mount(baseProps({ showMissingApiKeySetup: false }));
 
     expect(chatMocks.setupCardProps).toBeNull();
