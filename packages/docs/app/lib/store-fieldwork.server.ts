@@ -441,7 +441,7 @@ const reports: Partial<Record<string, Report>> = {
         images: [
           {
             app: "Adobe Acrobat",
-            src: "/store-preview/workflows/acrobat-desktop.webp",
+            src: "/store-preview/workflows/acrobat-window.webp",
             caption:
               "Acrobat Pro shows station 01 on the first page of the 32-page field guide.",
           },
@@ -661,7 +661,7 @@ const reports: Partial<Record<string, Report>> = {
         images: [
           {
             app: "Adobe After Effects",
-            src: "/store-preview/workflows/after-effects-desktop.webp",
+            src: "/store-preview/workflows/after-effects-window.webp",
             caption:
               "After Effects shows the opening frame and one video layer in the composition.",
           },
@@ -4228,7 +4228,7 @@ const reports: Partial<Record<string, Report>> = {
         images: [
           {
             app: "Adobe Illustrator",
-            src: "/store-preview/workflows/illustrator-selection.webp",
+            src: "/store-preview/workflows/illustrator-window.webp",
             caption:
               "Illustrator shows handles around the selected square. The Transform panel lists its width and height as 100 points each.",
           },
@@ -4418,7 +4418,7 @@ const reports: Partial<Record<string, Report>> = {
         images: [
           {
             app: "Adobe InDesign",
-            src: "/store-preview/workflows/indesign-desktop.webp",
+            src: "/store-preview/workflows/indesign-window.webp",
             caption:
               "InDesign shows selection handles around the center square in the nine-frame IDML layout.",
           },
@@ -6598,7 +6598,7 @@ const reports: Partial<Record<string, Report>> = {
         images: [
           {
             app: "Premiere Pro",
-            src: "/store-preview/workflows/premiere-pro-desktop.webp",
+            src: "/store-preview/workflows/premiere-pro-window.webp",
             caption:
               "Premiere Pro shows frame 000 of the six-second sequence above its timeline.",
           },

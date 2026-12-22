@@ -218,7 +218,7 @@ it.each(reviews)(
       );
     // oracle-change: The teaser leads into paired workspaces, then one expandable speed chart before the verdict.
     expect(html).toContain(
-      photo ? "curves-photoshop.webp" : "riviera-photoshop.webp",
+      photo ? "curves-photoshop-window.webp" : "riviera-photoshop.webp",
     );
     expect(csv).not.toContain(photo ? "Compositor" : "PhotoCraft");
     expect(html.includes("Duplicate a layer")).toBe(!photo);
