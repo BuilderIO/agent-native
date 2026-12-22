@@ -1415,6 +1415,8 @@ const zhCN = {
     customizeOnline: "在线",
     customizeOnlineBadge: "加入等候名单",
     customizeLocally: "本地",
+    newerAppNote:
+      "桌面应用会打开更新版本的 {{name}}，与此模板相互独立。",
     communityNew: "新应用",
     communityComingSoon: "即将推出",
     communityGithubStars: "{{count}} 个 GitHub 星标",
@@ -1788,7 +1790,7 @@ const zhCN = {
           "Agent-Native Calendar 是一款免费开源的 AI 日程助手，可连接到 Google Calendar。使用 AI 代理管理事件、查找会议时间，或分享预约链接让他人可以与你预约。",
         question2: "我可以连接哪些日历？",
         answer2:
-          "连接多个 Google 账户，即可一起查看它们的事件。新建和更新的事件会写入所选账户的主日历。你还可以显示只读的 ICS 或 webcal 订阅；这些不是与 Outlook 或 Apple 日历的双向集成。共享的 Google 日历仅供查看，不会阻挡预约的可用性。",
+          "连接多个 Google 账户，即可一起查看它们的事件。新建和更新的事件会写入所选账户的主日历。你还可以显示只读的 ICS 或 webcal 订阅；这些不是与 Outlook 或 Apple 日历的双向集成。共享的 Google 日历仅供查看。",
         question3: "AI 代理能对我的日历做什么？",
         answer3:
           "你的 AI 代理可以查看你的日程、查找可用的会议时间，并创建或改期事件。当你让它查找时间时，它会检查你的可用性规则和现有事件，在可访问的情况下还会检查指定参与者的忙闲信息。会议被预订前，由你来选择建议的时间。",

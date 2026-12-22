@@ -195,8 +195,12 @@ it("keeps sources and feature cells aligned with the products in each English gu
     for (const row of grid.rows) {
       assert.lengthOf(row.values, grid.apps.length);
       assert.lengthOf(row.sources, grid.apps.length);
-      for (const url of row.sources)
-        assert.equal(new URL(url).protocol, "https:");
+      // oracle-change: Mail and Calendar have no public source to cite.
+      for (const [i, url] of row.sources.entries()) {
+        if (/^Agent-Native (Mail|Calendar)$/.test(grid.apps[i] ?? ""))
+          assert.equal(url, "");
+        else assert.equal(new URL(url).protocol, "https:");
+      }
     }
   }
 });
@@ -499,16 +503,14 @@ it.each([
   "autocad",
   "solidworks",
   "substance-3d-painter",
+  // oracle-change: Gmail, Superhuman and Google Calendar tests covered older app versions and were removed.
   "loom",
-  "gmail",
   "outlook",
-  "superhuman",
   "manus",
   "google-photos",
   "capcut",
   "acrobat",
   "lightroom",
-  "google-calendar",
   "onenote",
   "tinypng",
   "notion",

@@ -464,6 +464,8 @@ function buildDocsSitePages(rootDir: string): DocsSitePage[] {
     : [];
 
   const templateSource = fs.readFileSync(templateCardPath, "utf8");
+  // These hosted apps moved to newer versions that are not the public template.
+  const newerHosted = new Set(["mail", "calendar"]);
   const templatePages = parseTemplatePages(templateSource).map((template) => {
     const copy = enUS.templates[template.slug];
     return {
@@ -477,7 +479,11 @@ function buildDocsSitePages(rootDir: string): DocsSitePage[] {
         "",
         `- Replaces or augments: ${copy.replaces}`,
         `- CLI: \`${template.cliCommand}\``,
-        template.demoUrl ? `- Demo: ${template.demoUrl}` : undefined,
+        template.demoUrl
+          ? (newerHosted.has(template.slug)
+              ? "- Newer hosted version, separate from this template: "
+              : "- Demo: ") + template.demoUrl
+          : undefined,
         `- Source: https://github.com/BuilderIO/agent-native/tree/main/templates/${template.slug}`,
         "",
       ]

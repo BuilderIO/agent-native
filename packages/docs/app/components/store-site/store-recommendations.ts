@@ -89,12 +89,12 @@ export const recommendations: Record<string, string> = {
   dropbox:
     "Choose Syncthing if you control both computers and they’re regularly **online together**. Keep Dropbox if clients need a download link that works while your laptop sleeps.",
   superhuman:
-    "Try the open-source Mail template to search **several Gmail inboxes at once** and sort replies by keyboard. Keep Superhuman if you rely on automatic drafts or handle Microsoft 365 mail alongside Gmail.",
+    "Try Agent-Native Mail for **split tabs and keyboard shortcuts** in Gmail. Keep Superhuman if you rely on automatic drafts or use Microsoft 365 mail.",
   outlook:
     "Stay in Outlook for **live mail and delegated calendars**. This edition of MailCraft lets you explore the reading pane with sample messages, but it can’t send or receive mail.",
   loom: "Clips lets you search walkthroughs alongside meetings. Our SRT download kept **all five captions and their timing**. Keep private videos in Loom until you’ve tested the new links from an outside account.",
   gmail:
-    "The open-source Mail template lets you **search several Gmail accounts together**. Your Gmail filters still run. For one inbox, stay in Gmail and use a filter to label future replies automatically.",
+    "Agent-Native Mail adds **custom tabs, reminders and an assistant** to your Gmail account. Your Gmail filters still run. If filters already keep your inbox calm, stay in Gmail.",
   notion:
     "Try AppFlowy for a personal task list you can sort by due date, or StackEdit for Markdown briefs. Keep projects in Notion when teammates need **access to linked records** as well as the brief.",
   "apple-notes":
@@ -104,7 +104,7 @@ export const recommendations: Record<string, string> = {
   typora:
     "Choose StackEdit if you like to check image paths beside the pictures they load. Stay with Typora if you want to **resize tables by dragging** and insert rows directly in the finished table.",
   "google-calendar":
-    "Try Agent-Native Calendar if you want to reserve writing time with the **Focus Blocks mod**. Keep booking pages in Google Calendar if you need to choose which calendars count toward availability.",
+    "Try Agent-Native Calendar for **free booking links** that check the calendars you choose. Keep Google Calendar if you charge for appointments.",
   todoist:
     "Try Super Productivity if you want to compare **estimated and actual time** on individual tasks. Keep shared projects in Todoist when you need to assign each task to a teammate.",
 };
