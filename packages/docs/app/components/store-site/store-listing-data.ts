@@ -728,9 +728,9 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
     ],
   },
   texturecraft: {
-    alternative: "Substance Painter",
+    alternative: "Substance 3D Painter",
     overview:
-      "TextureCraft is a free, open-source alternative to Substance Painter for painting directly on 3D models. Make game props, characters and sets look real, from a polished edge to a scuffed panel.",
+      "TextureCraft is a free, open-source alternative to Substance 3D Painter for painting directly on 3D models. Make game props, characters and sets look real, from a polished edge to a scuffed panel.",
     features: [
       "Paint directly on the surface of a 3D model",
       "Texture game props, characters and digital sets",
@@ -739,9 +739,9 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
     ],
   },
   materialcraft: {
-    alternative: "Substance Designer",
+    alternative: "Substance 3D Designer",
     overview:
-      "MaterialCraft is a free, open-source alternative to Substance Designer for making digital materials such as wood, stone, fabric and metal. Change the recipe to get new variations without repainting the texture.",
+      "MaterialCraft is a free, open-source alternative to Substance 3D Designer for making digital materials such as wood, stone, fabric and metal. Change the recipe to get new variations without repainting the texture.",
     features: [
       "Build wood, stone, fabric and metal materials",
       "Connect patterns and effects into a surface",

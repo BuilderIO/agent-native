@@ -284,6 +284,11 @@
     "note": "The open-source material editor runs locally without a subscription.",
     "url": "https://github.com/storytold/materialcraft"
   },
+  "Material Maker": {
+    "label": "Free",
+    "note": "Free on itch.io and GitHub. The $14.99 Steam version is a way to support the project.",
+    "url": "https://rodzilla.itch.io/material-maker"
+  },
   "Memos": {
     "label": "Free",
     "note": "The self-hosted edition is free. Renting a server costs extra.",
@@ -454,12 +459,12 @@
     "note": "The Apache 2.0 Markdown editor is free to self-host. Hosting may cost extra.",
     "url": "https://github.com/benweet/stackedit"
   },
-  "Substance Designer": {
+  "Substance 3D Designer": {
     "label": "$59.99/mo",
     "url": "https://www.adobe.com/products/substance3d/plans.html",
     "note": "The individual Substance 3D Collection includes both Painter and Designer."
   },
-  "Substance Painter": {
+  "Substance 3D Painter": {
     "label": "$59.99/mo",
     "url": "https://www.adobe.com/products/substance3d/plans.html",
     "note": "The individual Substance 3D Collection includes both Painter and Designer."

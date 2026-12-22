@@ -35,8 +35,6 @@ const additionalMatches: Partial<Record<ListedId, string[]>> = {
 const slugs: Record<string, string> = {
   "Visual Studio Code": "vs-code",
   "Pixelmator Pro": "pixelmator",
-  "Substance Painter": "substance-3d-painter",
-  "Substance Designer": "substance-3d-designer",
 };
 
 export type Comparison = {

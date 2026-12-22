@@ -112,7 +112,7 @@ export const artsTables: Record<string, NonNullable<Reading["comparison"]>> = {
     ],
   },
   "substance-3d-painter": {
-    columns: ["TextureCraft", "Substance Painter"],
+    columns: ["TextureCraft", "Substance 3D Painter"],
     rows: [
       [
         "Paint worn edges",
@@ -132,7 +132,7 @@ export const artsTables: Record<string, NonNullable<Reading["comparison"]>> = {
     ],
   },
   "substance-3d-designer": {
-    columns: ["MaterialCraft", "Substance Designer"],
+    columns: ["MaterialCraft", "Substance 3D Designer"],
     rows: [
       [
         "Build a tile pattern",
