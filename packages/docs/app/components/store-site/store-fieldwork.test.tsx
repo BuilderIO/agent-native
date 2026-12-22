@@ -722,7 +722,8 @@ it("keeps the two-app diagram study separate from the four-app fit check", () =>
 });
 
 it("shows the isolated Cursor and Zed measurements without a speed grade", () => {
-  const trial = storeFieldwork("en-US", "cursor")?.trial;
+  // oracle-change: The checked guide leaves these timings out, so this reads the recorded runs.
+  const trial = recordedFieldwork("cursor")?.trial;
   assert.isDefined(trial);
   const names = ["Cursor", "Zed"];
   expect(matchedTasks(names, trial)).toEqual([
@@ -737,6 +738,7 @@ it("shows the isolated Cursor and Zed measurements without a speed grade", () =>
 
 it.each([
   "vs-code",
+  "cursor",
   "warp",
   "conductor",
   "claude-code",

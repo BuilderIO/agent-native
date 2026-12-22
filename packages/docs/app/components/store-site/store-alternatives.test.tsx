@@ -497,8 +497,13 @@ it("lets readers compare Miro alternatives before offering either app", async ()
   expect(html).toContain(words);
   expect(intro).not.toContain("agentnative-app:");
   // oracle-change: Both editors now appear before any install action.
-  for (const item of page.items) {
-    expect(intro).toContain(item.image);
+  // oracle-change: The checked guide introduces each app with its own first picture.
+  for (const { slides } of Object.values(
+    alternativesGuide("miro")?.apps ?? {},
+  )) {
+    const first = slides?.at(0)?.src;
+    assert.isDefined(first);
+    expect(html).toContain(first);
   }
 });
 

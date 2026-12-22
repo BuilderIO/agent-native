@@ -1,6 +1,7 @@
 import { chatgptAlternatives } from "./alternatives/chatgpt";
 import { claudeCodeAlternatives } from "./alternatives/claude-code";
 import { conductorAlternatives } from "./alternatives/conductor";
+import { cursorAlternatives } from "./alternatives/cursor";
 import { datagripAlternatives } from "./alternatives/datagrip";
 import { dbdiagramIoAlternatives } from "./alternatives/dbdiagram-io";
 import { lucidchartAlternatives } from "./alternatives/lucidchart";
@@ -26,9 +27,11 @@ import { openclaw } from "./apps/openclaw";
 import { opencode } from "./apps/opencode";
 import { photocraft } from "./apps/photocraft";
 import { t3 } from "./apps/t3";
+import { zed } from "./apps/zed";
 import { chatgpt } from "./originals/chatgpt";
 import { claudeCode } from "./originals/claude-code";
 import { conductor } from "./originals/conductor";
+import { cursor } from "./originals/cursor";
 import { datagrip } from "./originals/datagrip";
 import { dbdiagramIo } from "./originals/dbdiagram-io";
 import { lucidchart } from "./originals/lucidchart";
@@ -55,6 +58,7 @@ const originals: OriginalGuide[] = [
   chatgpt,
   claudeCode,
   conductor,
+  cursor,
   datagrip,
   dbdiagramIo,
   lucidchart,
@@ -84,12 +88,14 @@ export const reviews: AppGuide[] = [
   codeServer,
   opencode,
   t3,
+  zed,
 ];
 
 const alternatives: AlternativesGuide[] = [
   chatgptAlternatives,
   claudeCodeAlternatives,
   conductorAlternatives,
+  cursorAlternatives,
   datagripAlternatives,
   dbdiagramIoAlternatives,
   lucidchartAlternatives,

@@ -76,10 +76,10 @@ export const vsCode: GuideData = {
         id: "web-requests",
         name: "Send web requests from a file",
         values: ["verified", "verified", "partial"],
-        note: "A free extension called REST Client does this in VS Code and VS Code (OSS). It’s handy when you’re building or testing an API. In Zed, an extension called Kulala HTTP can do it once you install a separate tool and set up the command yourself.",
+        note: "A free extension called httpYac does this in VS Code and VS Code (OSS). It’s handy when you’re building or testing an API. In Zed, an extension called Kulala HTTP can do it once you install a separate tool and set up the command yourself.",
         sources: [
-          "https://marketplace.visualstudio.com/items?itemName=humao.rest-client",
-          "https://open-vsx.org/extension/humao/rest-client",
+          "https://marketplace.visualstudio.com/items?itemName=anweber.vscode-httpyac",
+          "https://open-vsx.org/extension/anweber/vscode-httpyac",
           "https://github.com/HusuSama/zed-kulala-http",
         ],
       },
@@ -432,5 +432,5 @@ export const vsCode: GuideData = {
   takeaway:
     "If VS Code has started to feel slow or crowded, **look at Zed first**. Its users praise its speed and its Vim mode, and it still has the big features. If you like VS Code and want one you can open up and change, **go with VS Code (OSS)**.\n\nLeave VS Code installed for the first few weeks. Even people who are happy in Zed sometimes **go back for one extension they can’t replace**.\n\nStay put if you rely on Live Share, Pylance or Microsoft’s remote tools. If you work in notebooks, VS Code (OSS) can handle them too, but Zed isn’t the place for it.",
   method:
-    "Features come from each project’s documentation, source code and extension pages. All three are checked against the same 28 features, including ones people ask for in their comments. An editor gets a full point for each one it has and half a point for partial support. The open source row isn’t graded.\n\nWe ran all three editors for the pictures, which show editing, finding files, side-by-side files, debugging, Git changes, the terminal and merge conflicts. We read about the other features.\n\nCompatibility is about whether your files survive a move. It doesn’t apply here, because all three editors work on the same plain files.\n\nDevelopment is the share of the last 12 full months in which a project released a new version. The charts show changes to the code, which aren’t graded.\n\nUser feedback comes from people describing their own use in public posts and comments. Positive ones count in full and mixed ones as half. An editor needs at least 40 reports in total to get a grade.\n\nPerformance and overall grades will follow once all three are measured on current versions.",
+    "Features come from each project’s documentation, source code and extension pages. All three are checked against the same 28 features, including ones people ask for in their comments. An editor gets a full point for each one it has and half a point for partial support. The open source row isn’t graded.\n\nWe ran all three editors for the pictures, which show editing, finding files, side-by-side files, debugging, Git changes, the terminal and merge conflicts. We read about the other features.\n\nCompatibility is about whether your files survive a move. It doesn’t apply here, because all three editors work on the same plain files.\n\nDevelopment is the share of the last 12 full months in which a project released a new version. The charts show changes to the code, which aren’t graded.\n\nUser feedback comes from people describing their own use in public posts and comments. Positive ones count in full and mixed ones as half. An editor needs at least 40 reports in total to get a grade.\n\nSpeed isn’t graded, so there’s no overall grade.",
 };

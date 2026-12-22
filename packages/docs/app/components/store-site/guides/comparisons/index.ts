@@ -1,6 +1,7 @@
 import { chatgpt } from "./chatgpt";
 import { claudeCode } from "./claude-code";
 import { conductor } from "./conductor";
+import { cursor } from "./cursor";
 import { datagrip } from "./datagrip";
 import { dbdiagramIo } from "./dbdiagram-io";
 import { lucidchart } from "./lucidchart";
@@ -18,6 +19,7 @@ const pages: GuideData[] = [
   chatgpt,
   claudeCode,
   conductor,
+  cursor,
   datagrip,
   dbdiagramIo,
   lucidchart,

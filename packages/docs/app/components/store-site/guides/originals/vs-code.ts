@@ -67,7 +67,7 @@ export const vsCode: OriginalGuide = {
       kind: "images",
       id: "git",
       heading: "Git",
-      body: "VS Code: Old and new code, side by side. VS Code (OSS): The same view as VS Code. Zed: Changed files and the commit box sit beside your code.",
+      body: "VS Code: Old and new code, side by side. VS Code (OSS): The same view as VS Code. Zed: Old and new code, side by side.",
       images: [
         {
           label: "VS Code",
