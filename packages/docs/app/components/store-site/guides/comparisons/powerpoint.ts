@@ -165,7 +165,7 @@ export const powerpoint: GuideData = {
     },
     {
       name: "DeckCraft",
-      love: "The few early fans like **how DeckCraft handles PowerPoint files** on modest computers, and how quickly it improves.",
+      love: "Early fans like **how DeckCraft handles PowerPoint files** on modest computers, and how quickly it improves.",
       miss: "People report **trouble at showtime**, from choppy transitions to notes showing up in a shared screen. Most of these come from DeckCraft’s public issue list, where people go when something breaks.",
       quotes: [
         {
@@ -187,8 +187,8 @@ export const powerpoint: GuideData = {
     },
     {
       name: "Open Slide",
-      love: "Developers praise **Open Slide’s PDF export** and the idea behind it. Praise is thin so far, and it comes with bug reports attached.",
-      miss: "People report **animations lost on the way to PowerPoint**, and tables that are hard to edit there. Every report comes from Open Slide’s public issue list, where people go when something breaks.",
+      love: "Developers praise **Open Slide’s PDF export** and the idea behind it.",
+      miss: "People report **animations lost on the way to PowerPoint**, and tables that are hard to edit there. The reports we read come from Open Slide’s public issue list, where people go when something breaks.",
       quotes: [
         {
           text: "Hello, thanks for this great slide framework.",
