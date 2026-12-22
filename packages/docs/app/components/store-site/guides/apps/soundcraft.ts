@@ -167,7 +167,7 @@ export const soundcraft: AppGuide = {
     ],
     [
       "Can SoundCraft run my plug-ins?",
-      "**Not in the Store version.** The desktop version from its own site can load VST3, CLAP and Audio Units. Version 0.21.0 lifted a block on plug-ins from other makers on Macs, but some still play silently or very quietly, so try yours before you count on it.",
+      "**Not in the Store version.** The desktop version from its own site can load VST3, CLAP and Audio Units. Version 0.21.0 lifted a block on plug-ins from other makers on Macs, but some still play silently or very quietly, or export as silence. Try yours, short export included, before you count on it.",
       "What SoundCraft doesn’t do yet",
       "https://github.com/storytold/soundcraft/blob/main/docs/gaps.md",
     ],

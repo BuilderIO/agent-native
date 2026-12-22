@@ -105,7 +105,8 @@ export const opendaw: AppGuide = {
     "mix-export": "Both can also save a separate file for each track.",
     vst: "openDAW runs WebCLAP plug-ins instead, which are made for the browser.",
     linux: "openDAW runs there in a browser.",
-    phone: "openDAW’s website tells you it needs a computer’s screen.",
+    phone:
+      "openDAW’s makers say it needs a computer’s screen and doesn’t run on a phone.",
     arpeggios: "Both have a device that plays a held chord one note at a time.",
   },
   studies: {},

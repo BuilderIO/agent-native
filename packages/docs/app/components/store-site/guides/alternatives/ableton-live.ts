@@ -5,13 +5,13 @@ export const abletonLiveAlternatives: AlternativesGuide = {
   slug: "ableton-live",
   lead: "Ableton Live turned the studio into an instrument, and a lot of people have never made music any other way. openDAW opens in a browser tab and Helio is smaller than a handful of photos, **so can something that light really hold a song you care about?**",
   overview:
-    "Choose openDAW if you make beats and arrangements with built-in sounds, teach music, or want something you can open in a browser on any computer. Choose Helio if you write melodies first and worry about production later. **Stay with Ableton Live if you perform, record singers, or have years of sounds tied up in plug-ins.**",
+    "Choose openDAW if you make beats and arrangements with built-in sounds, teach music, or want something you can open in a browser on a borrowed laptop. Choose Helio if you write melodies first and worry about production later. **Stay with Ableton Live if you perform, record singers, or have years of sounds tied up in plug-ins.**",
   original: {
     intro:
       "Ableton Live is a music studio for Mac and Windows that doubles as a stage instrument. **Its famous trick is Session View**, a grid of loops you can fire off in any order without ever stopping the beat.",
     unique:
       "Ableton Live lets you write, perform and record in the same place. **Play with the grid until something clicks, then record the performance straight into a finished arrangement.**",
-    good: "In Ableton Live everything happens while the music plays, so you never lose the idea to a dialog box. Recording, instruments, effects and automation are all here, and **you buy it once instead of renting it**. Your own plug-ins work too.",
+    good: "Ableton Live lets you try new combinations of clips while the beat keeps going. Recording, instruments, effects and automation are all here, and **you buy it once instead of renting it**. You can use VST plug-ins too.",
     bad: "**The price of Ableton Live climbs quickly.** The Intro edition is $99, or $79 until Live 13 arrives, and stops at 16 tracks. The next step up is $349, or $279 for now. Crashes are also among the complaints people raise most, so save often and keep copies of a set before a show.",
     slides: [
       {
@@ -121,7 +121,7 @@ export const abletonLiveAlternatives: AlternativesGuide = {
       unique:
         "**In openDAW, a song is just a tab.** Open its website on a school laptop or a borrowed computer and start working, with nothing to install. Two people can even open the same song there and edit it together.",
       good: "openDAW gives you a proper timeline, a mixer, a generous set of instruments and effects, loop launching and automation that reaches even the tempo. Your finished mix can go out as **one file or a separate file for every track**.",
-      bad: "**openDAW can’t use the plug-ins you already own.** It only runs WebCLAP plug-ins, a newer kind made for the browser, so a favorite synth stays behind. The version in our Store also can’t hear a microphone or a MIDI keyboard. Exported loops can end with a sliver of silence, so trim them before you repeat them.",
+      bad: "**openDAW can’t load VST plug-ins.** It takes WebCLAP plug-ins made for the browser, so export any part that depends on a VST synth as audio before you move it. The version in our Store also can’t hear a microphone or a MIDI keyboard. Our WAV export from the browser ended with a sliver of silence. Check the end before you loop it.",
       slides: [
         {
           src: "/store-preview/guides/ableton-live/opendaw-main.webp",
@@ -208,6 +208,12 @@ export const abletonLiveAlternatives: AlternativesGuide = {
           alt: "Four parts in different colors in Helio’s note editor, with A Dorian and A Ionian named along the top",
           caption:
             "Helio with the short tune it comes with. The scale is named along the top, and the rows behind the notes change when A Dorian becomes A Ionian.",
+        },
+        {
+          src: "/store-preview/guides/ableton-live/helio-versions.webp",
+          alt: "Helio’s Versions page, with a list of changed tracks on the left and the project’s start on the right",
+          caption:
+            "Helio lists changes on the left. Here every track appears as new because we haven’t saved a first version yet.",
         },
       ],
       review: {

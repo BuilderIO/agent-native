@@ -197,7 +197,7 @@ export const audition: GuideData = {
     {
       name: "SoundCraft",
       love: "**One person says its link to AI agents works smoothly.**",
-      miss: "**People miss polish and stability.** It’s still early software.",
+      miss: "**People miss polish and stability.** SoundCraft is still early, and its makers call it pre-alpha.",
       quotes: [
         {
           text: "the MCP integration works remarkably smooth in real-world workflows",

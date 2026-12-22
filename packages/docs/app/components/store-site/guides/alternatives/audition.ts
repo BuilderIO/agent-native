@@ -16,9 +16,21 @@ export const auditionAlternatives: AlternativesGuide = {
     slides: [
       {
         src: "/store-preview/guides/audition/audition-main.webp",
-        alt: "A stereo recording open in Audition, with its waveform in green, the file list on the left and level meters below",
+        alt: "A narrated episode in Audition’s Multitrack view, with voice clips on one track and music on three others",
         caption:
-          "A short test recording in Audition’s Waveform view. The Multitrack button at the top left switches to the mixer.",
+          "A narrated episode in Audition’s Multitrack view. The pale lines across the music are its volume, dipping under the voice. Narration: Farthest North, LibriVox, public domain. Music: Frost Waltz, Reawakening and Ascending the Vale by Kevin MacLeod (incompetech.com), CC BY 4.0.",
+      },
+      {
+        src: "/store-preview/guides/audition/audition-spectral.webp",
+        alt: "Audition’s spectral view of a voice recording, with one of two bright bars selected",
+        caption:
+          "Audition’s spectral view shows pitch as height. We added two beeps to this narration, and they show up as bright bars you can select on their own, apart from the voice. Narration: Farthest North, LibriVox, public domain.",
+      },
+      {
+        src: "/store-preview/guides/audition/audition-mixer.webp",
+        alt: "Audition’s mixer while an episode plays, with the narrator’s meter high and the music lower",
+        caption:
+          "The same episode playing in Audition’s mixer, with a fader, an EQ and effects for every track. The theme music sits well below the narrator.",
       },
     ],
     review: {
@@ -107,10 +119,9 @@ export const auditionAlternatives: AlternativesGuide = {
       slides: [
         {
           src: "/store-preview/guides/audacity/main-audacity.webp",
-          alt: "A stereo recording open in Audacity 4, with play and record buttons along the top and one track on the timeline",
+          alt: "A narrated episode in Audacity 4, with a colored track each for the narrator, theme, underscore and closing music",
           caption:
-            "A test recording in Audacity 4. Play and record are at the top, and each track has its own volume.",
-          source: "https://www.audacityteam.org/",
+            "The same episode in Audacity 4. The green line on the theme is its volume, pulled down while the narrator speaks. Narration: Farthest North, LibriVox, public domain. Music: Frost Waltz, Reawakening and Ascending the Vale by Kevin MacLeod (incompetech.com), CC BY 4.0.",
         },
       ],
       review: {

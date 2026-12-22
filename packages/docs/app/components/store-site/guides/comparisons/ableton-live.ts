@@ -143,6 +143,7 @@ export const abletonLive: GuideData = {
         id: "phone",
         name: "Runs on a phone",
         values: ["missing", "missing", "verified"],
+        note: "openDAW’s source code shows a message on phones saying the app can’t run there.",
         sources: [
           "https://www.ableton.com/en/shop/live/",
           "https://github.com/andremichelle/openDAW/blob/main/packages/app/studio/src/main.ts",

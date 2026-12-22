@@ -14,17 +14,17 @@ export const audacity: AppGuide = {
     "Audacity gets a voice recording from microphone to finished MP3 without a subscription. Version 4 is a big, recent rewrite, so keep copies of anything that matters.",
   window: {
     src: "/store-preview/guides/audacity/main-audacity.webp",
-    width: 1600,
-    height: 1000,
-    alt: "A stereo recording open in Audacity 4, with play and record buttons along the top and one track on the timeline",
+    width: 2200,
+    height: 1380,
+    alt: "A narrated episode in Audacity 4, with a colored track each for the narrator, theme, underscore and closing music",
   },
   slides: [
     {
-      src: "/store-preview/guides/audition/audacity-main.webp",
-      alt: "A song with five colored tracks open in Audacity 4 on a laptop",
+      src: "/store-preview/guides/audacity/main-audacity.webp",
+      alt: "A narrated episode in Audacity 4, with a colored track each for the narrator, theme, underscore and closing music",
       caption:
-        "Audacity 4 with a song on five tracks. This is Audacity’s own picture.",
-      source: "https://www.audacityteam.org/",
+        "A podcast episode in Audacity 4. The green line on the theme is its volume, pulled down while the narrator speaks. Narration: Farthest North, LibriVox, public domain. Music: Frost Waltz, Reawakening and Ascending the Vale by Kevin MacLeod (incompetech.com), CC BY 4.0.",
+      source: "https://incompetech.com/music/royalty-free/faq.html",
     },
   ],
   verdict: {
