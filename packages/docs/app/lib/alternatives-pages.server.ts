@@ -4,7 +4,6 @@ import {
   benchmarkHref,
   benchmarkIndex,
   benchmarkMethodology,
-  codingStudy,
 } from "../components/store-site/benchmark-pages";
 import {
   alternativesGuide,
@@ -168,7 +167,7 @@ function performance(slug: string, names: readonly string[], trial?: Trial) {
       ),
       "",
     ];
-  } else if (slug === "vs-code") {
+  } else if (slug === "vs-code" && !guideData(slug)) {
     lines.push(
       "Desktop editors · We graded two separate M2 Pro tests. We timed the first readable text after launch and the first visible edit in an already open file of the same size.",
       "",
@@ -735,21 +734,6 @@ export function buildAlternativesPages(
                     t,
                   ),
                 ),
-                ...(path === codingStudy.path
-                  ? [
-                      "## " + codingStudy.title,
-                      "",
-                      "Both clients preserved the existing files after a failed CSV edit and applied the same fix on retry. A script supplied the tool calls and the solution, so the test measures recovery and file preservation.",
-                      "",
-                      link(
-                        "Recovery trials",
-                        evidence("coding-tools/controls"),
-                      ),
-                      link("OpenCode", url("/apps/store/opencode/")),
-                      link("T3 Code", url("/apps/store/t3/")),
-                      "",
-                    ]
-                  : []),
               ]
             : []),
           ...(slug

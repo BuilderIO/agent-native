@@ -114,6 +114,7 @@ vi.mock("./run-store.js", () => ({
   ),
   renewTurnExecutionLease: vi.fn(() => Promise.resolve()),
   releaseTurnExecutionLease: vi.fn(() => Promise.resolve(true)),
+  isExecutionLeaseRevokedByAbort: vi.fn(() => Promise.resolve(false)),
   insertRunEvent: mockInsertRunEvent,
   // Row-by-row so per-event order, failure, and retry assertions still apply.
   insertRunEvents: vi.fn(
@@ -331,6 +332,7 @@ import {
 } from "./run-manager.js";
 import {
   claimTurnExecutionLease,
+  isExecutionLeaseRevokedByAbort,
   releaseTurnExecutionLease,
   renewTurnExecutionLease,
   TurnExecutionLeaseBusyError,
@@ -3838,6 +3840,63 @@ describe("run manager soft timeout", () => {
       })),
     );
     expect(replayed[2].suggestions[0].runId).toBe(runId);
+  });
+
+  it("reports the lost fence as the status error when the abort cannot be confirmed", async () => {
+    const runId = "run-status-abort-unconfirmed";
+    const fence = {
+      runId,
+      threadId: "thread-status-abort-unconfirmed",
+      turnId: "turn-status-abort-unconfirmed",
+      generation: "1",
+    };
+    const lostFence = new StaleExecutionFenceError(fence);
+    const unreadable = new Error("abort confirmation unavailable");
+    vi.mocked(markRunAborted).mockImplementation(async () => {
+      if (currentExecutionFence()) throw lostFence;
+      return true;
+    });
+    vi.mocked(isExecutionLeaseRevokedByAbort).mockRejectedValueOnce(unreadable);
+    const provider = vi.fn(
+      (_error: unknown, _context: CaptureErrorContext) =>
+        "evt_status_abort_unconfirmed",
+    );
+    const unregister = registerErrorCaptureProvider(
+      "run-status-abort-unconfirmed",
+      provider,
+    );
+    const consoleError = vi
+      .spyOn(console, "error")
+      .mockImplementation(() => {});
+    try {
+      const run = startRun(
+        runId,
+        fence.threadId,
+        async () => {
+          abortRun(runId, "user");
+        },
+        undefined,
+        { softTimeoutMs: 0, executionLease: true, turnId: fence.turnId },
+      );
+      await run.finalized.catch(() => {});
+      const reported = (phase: string) =>
+        provider.mock.calls.filter(
+          ([, context]) => context.tags?.phase === phase,
+        );
+      expect(
+        reported("execution-lease-abort-confirmation").map(([error]) => error),
+      ).toEqual([unreadable]);
+      const [[statusError, statusContext]] = reported(
+        "terminal-status-persistence",
+      );
+      expect(statusError).toBe(lostFence);
+      expect(statusContext.tags?.terminalErrorKind).toBe(
+        "stale_execution_fence",
+      );
+    } finally {
+      consoleError.mockRestore();
+      unregister();
+    }
   });
 
   it("surfaces durable cleanup failure after stopping the in-memory run", async () => {

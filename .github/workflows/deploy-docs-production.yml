@@ -480,7 +480,9 @@ jobs:
   restore-netlify-builds:
     name: Restore docs site's Git-connected Netlify builds
     needs: [pause-netlify-builds, migrate, deploy]
-    if: ${{ always() && !cancelled() }}
+    # A queued source rejected before the pause has nothing to restore or hand off.
+    # A failed pause may have changed Netlify, so it still needs cleanup.
+    if: ${{ always() && !cancelled() && needs.pause-netlify-builds.result != 'skipped' }}
     runs-on: ubuntu-latest
     concurrency:
       group: agent-native-production-site-fw
@@ -596,7 +598,9 @@ jobs:
       ]
     # A manual run reports to whoever started it. A push posts only when docs
     # production starts failing or publishes again, not once per merge.
-    if: ${{ !cancelled() && github.event_name == 'push' }}
+    if: >-
+      ${{ !cancelled() && github.event_name == 'push' &&
+      (needs.docs-source-freshness.result == 'failure' || needs.pause-netlify-builds.result != 'skipped') }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:

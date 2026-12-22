@@ -6,14 +6,14 @@ export const photoshop: OriginalGuide = {
   name: "Photoshop",
   icon: "/store-preview/brands/photoshop.png",
   window: {
-    src: "/store-preview/samples/lake-photoshop.webp",
+    src: "/store-preview/samples/lake-photoshop-window.webp",
     width: 3110,
     height: 1952,
     alt: "Photoshop with the same alpine lake photograph open",
   },
   slides: [
     {
-      src: "/store-preview/samples/curves-photoshop.webp",
+      src: "/store-preview/samples/curves-photoshop-window.webp",
       alt: "The same sunset in Photoshop with the Curves properties open",
       caption:
         "Photoshop puts Curves in the same spot with a shorter graph, so more of the layer list stays in view.",
