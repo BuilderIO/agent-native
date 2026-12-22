@@ -228,12 +228,11 @@ function Row({
         className={"px-4 text-start font-medium " + first + above}
       >
         {href ? (
-          <a
-            href={href}
-            className={label + " group/app underline-offset-4 hover:underline"}
-          >
+          <a href={href} className={label + " group/app no-underline!"}>
             {icon}
-            {name}
+            <span className="underline-offset-4 group-hover/app:underline">
+              {name}
+            </span>
             <IconArrowDown
               size={15}
               aria-hidden
