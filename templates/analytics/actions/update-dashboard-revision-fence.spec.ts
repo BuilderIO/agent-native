@@ -289,61 +289,70 @@ describe("update-dashboard saves that outlive their read", () => {
       },
     ];
 
-    it("rejects an agent's unfenced pointer ops and points it at mutate-dashboard", async () => {
-      save(dashboard(panel("a")));
-      const before = structuredClone(row);
+    it.each(["tool", "cli"] as const)(
+      "rejects unfenced %s pointer ops and points it at mutate-dashboard",
+      async (caller) => {
+        save(dashboard(panel("a")));
+        const before = structuredClone(row);
 
-      await expect(
-        updateDashboard.run(
-          { dashboardId: "growth", ops: retitleFirst },
-          agent,
-        ),
-      ).rejects.toMatchObject({
-        errorCode: "expected_updated_at_required",
-        statusCode: 400,
-        message: expect.stringContaining("mutate-dashboard"),
-      });
+        await expect(
+          updateDashboard.run(
+            { dashboardId: "growth", ops: retitleFirst },
+            { caller },
+          ),
+        ).rejects.toMatchObject({
+          errorCode: "expected_updated_at_required",
+          statusCode: 400,
+          message: expect.stringContaining("mutate-dashboard"),
+        });
 
-      expect(row).toEqual(before);
-    });
+        expect(row).toEqual(before);
+      },
+    );
 
-    it("does not reapply an agent's fenced pointer ops over a dashboard that changed", async () => {
-      save(dashboard(panel("a")));
-      const stale = stored().updatedAt;
-      save(dashboard(panel("inserted-elsewhere"), panel("a")));
-      const concurrentVersion = structuredClone(stored().config);
+    it.each(["tool", "cli"] as const)(
+      "does not reapply fenced %s pointer ops over a dashboard that changed",
+      async (caller) => {
+        save(dashboard(panel("a")));
+        const stale = stored().updatedAt;
+        save(dashboard(panel("inserted-elsewhere"), panel("a")));
+        const concurrentVersion = structuredClone(stored().config);
 
-      await expect(
-        updateDashboard.run(
+        await expect(
+          updateDashboard.run(
+            {
+              dashboardId: "growth",
+              ops: retitleFirst,
+              expectedUpdatedAt: stale,
+            },
+            { caller },
+          ),
+        ).rejects.toBeInstanceOf(mocks.DashboardConflictError);
+
+        expect(stored().config).toEqual(concurrentVersion);
+      },
+    );
+
+    it.each(["tool", "cli"] as const)(
+      "applies fenced %s pointer ops to the version they were read from",
+      async (caller) => {
+        save(dashboard(panel("a")));
+
+        const saved = await updateDashboard.run(
           {
             dashboardId: "growth",
             ops: retitleFirst,
-            expectedUpdatedAt: stale,
+            expectedUpdatedAt: stored().updatedAt,
           },
-          agent,
-        ),
-      ).rejects.toBeInstanceOf(mocks.DashboardConflictError);
+          { caller },
+        );
 
-      expect(stored().config).toEqual(concurrentVersion);
-    });
-
-    it("applies an agent's fenced pointer ops to the version they were read from", async () => {
-      save(dashboard(panel("a")));
-
-      const saved = await updateDashboard.run(
-        {
-          dashboardId: "growth",
-          ops: retitleFirst,
-          expectedUpdatedAt: stored().updatedAt,
-        },
-        agent,
-      );
-
-      expect(saved).toMatchObject({ verified: true });
-      expect((stored().config.panels as Array<{ sql: string }>)[0].sql).toBe(
-        "SELECT week, app, n FROM t2",
-      );
-    });
+        expect(saved).toMatchObject({ verified: true });
+        expect((stored().config.panels as Array<{ sql: string }>)[0].sql).toBe(
+          "SELECT week, app, n FROM t2",
+        );
+      },
+    );
 
     it("re-reads and reapplies an in-app edit when another writer lands during verification", async () => {
       save(dashboard(panel("a")));

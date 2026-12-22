@@ -1103,7 +1103,7 @@ export default defineAction({
       .min(1)
       .optional()
       .describe(
-        `${expectedUpdatedAtDescription("dashboard")} Applies to every mode; with \`ops\` or \`panelOrder\` it turns off the re-read-and-reapply merge, and agent \`ops\` calls must send it. Omit only for a brand-new dashboard or a one-shot in-app write that isn't derived from a prior read; an agent save without it is still rejected if the dashboard changed while the save was being verified.`,
+        `${expectedUpdatedAtDescription("dashboard")} Applies to every mode; with \`ops\` or \`panelOrder\` it turns off the re-read-and-reapply merge, and agent or CLI \`ops\` calls must send it. Omit only for a brand-new dashboard or a one-shot in-app write that isn't derived from a prior read; an agent save without it is still rejected if the dashboard changed while the save was being verified.`,
       ),
     idempotencyKey: idempotencyKeyArg,
     allowEmptyResult: z
@@ -1156,7 +1156,9 @@ export default defineAction({
 
     const scope = resolveScope();
     const ctx = { email: scope.email, orgId: scope.orgId };
-    const agentCaller = isAgentCaller(actionContext?.caller);
+    const agentCaller =
+      isAgentCaller(actionContext?.caller) ||
+      (args.ops !== undefined && actionContext?.caller === "cli");
     const verificationMemo = new Map<string, PanelVerification>();
     // Only in-app callers create here; external clients use compose-dashboard.
     const external = actionContext?.caller === "mcp";
@@ -1177,7 +1179,7 @@ export default defineAction({
     guard.requireKey();
     if (args.ops !== undefined && agentCaller && !guard.expectedUpdatedAt) {
       fail(
-        "`ops` edit panels by array index, which shifts when the dashboard changes, so an agent call without expectedUpdatedAt is refused and nothing was saved. " +
+        "`ops` edit panels by array index, which shifts when the dashboard changes, so an agent or CLI call without expectedUpdatedAt is refused and nothing was saved. " +
           "Use `mutate-dashboard` for existing dashboard edits: its typed operations and `code` address panels by stable id. " +
           "Only when the user explicitly asked for raw JSON-pointer ops, read the dashboard with `get-sql-dashboard` and resend with expectedUpdatedAt set to its updatedAt.",
         { errorCode: "expected_updated_at_required", statusCode: 400 },
