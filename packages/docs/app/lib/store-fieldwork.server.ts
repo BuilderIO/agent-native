@@ -1553,7 +1553,7 @@ const reports: Partial<Record<string, Report>> = {
           name: "H.264 MP4 export",
           id: "h264-mp4-export",
           values: ["verified", "verified"],
-          note: "CapCut exports H.264 MP4. The Store build includes a fix for H.264 export. We verified three MP4 exports in a locally patched FilmCraft build. Try a short clip in your installed version.",
+          note: "CapCut exports H.264 MP4. FilmCraft 0.21.1 for Mac exported three playable MP4s. Its original web release failed this check. The Store build includes a fix that we tested locally.",
           sources: [
             "https://www.capcut.com/resource/how-to-compress-a-video-on-pc",
             evidenceUrl.replace(
@@ -1626,17 +1626,17 @@ const reports: Partial<Record<string, Report>> = {
     },
     trial: {
       summary:
-        "FilmCraft’s MOV **kept the corrected caption and zooms**. Both builds produced the same MOV file.",
+        "FilmCraft for Mac **burned the corrected caption into the video**. The words stayed on screen for three seconds in both MP4 and MOV.",
       method:
-        "December 19, 2026 · We edited a caption in a four-second FilmCraft 0.21.1 project. All three MOV files played through all 96 frames. Our local build with the fix exported three MP4s. The original web release failed all three attempts. We didn’t test the packaged Store download or transfer the project to CapCut.",
-      source: "media/README.md#filmcraft-0211",
+        "December 22, 2026 · We reopened a four-second project in FilmCraft 0.21.1 for Mac. We checked all 96 frames of each export. With captions set to None, the words appeared in the preview but disappeared from the movie. We didn’t move the project into CapCut.",
+      source: "media/README.md#captions-in-filmcraft-for-mac",
       runs: [],
       images: [
         {
           app: "FilmCraft",
-          src: "/store-preview/workflows/media-filmcraft.webp",
+          src: "/store-preview/workflows/filmcraft-mac-caption.webp",
           caption:
-            "FilmCraft shows the edited caption beneath the highlighted Mint button.",
+            "FilmCraft for Mac reopened the corrected caption on track C1. Its text and timing are still editable.",
         },
       ],
     },
@@ -3110,17 +3110,17 @@ const reports: Partial<Record<string, Report>> = {
     },
     trial: {
       summary:
-        "FilmCraft’s **MOV preserved the zooms after a caption edit**. We haven’t checked whether the timeline reopens correctly in Final Cut Pro.",
+        "FilmCraft for Mac **kept our caption editable after we reopened the project**. Switching from H.264 to QuickTime reset captions to None and turned audio back on.",
       method:
-        "December 19, 2026 · We changed a caption in a four-second FilmCraft 0.21.1 project. All three MOV exports matched byte for byte and played at 24 frames per second. The Store build includes a fix for H.264 export. Our local build with the fix exported three MP4s. The original web release failed all three attempts. We didn’t test the packaged Store download.",
-      source: "media/README.md#filmcraft-0211",
+        "December 22, 2026 · We exported a silent four-second clip from FilmCraft 0.21.1 for Mac with each caption setting in MP4 and MOV. All six movies played through. We didn’t run Final Cut Pro or test an FCPXML round trip.",
+      source: "media/README.md#captions-in-filmcraft-for-mac",
       runs: [],
       images: [
         {
           app: "FilmCraft",
-          src: "/store-preview/workflows/media-filmcraft.webp",
+          src: "/store-preview/workflows/filmcraft-mac-options.webp",
           caption:
-            "FilmCraft shows the edited caption beneath the highlighted Mint button.",
+            "In FilmCraft for Mac, expand Captions to choose whether to leave out the text, burn it into the movie or save it separately.",
         },
       ],
     },
@@ -4567,17 +4567,17 @@ const reports: Partial<Record<string, Report>> = {
     },
     trial: {
       summary:
-        "LightCraft **kept the five-star rating** in resized JPEGs. We couldn’t recover the Pick flag, so use stars to pass selections to another editor.",
+        "LightCraft for Mac **kept the five-star rating and Pick flag** after a restart. Only the stars traveled with our resized JPEG.",
       method:
-        "December 19, 2026 · We marked a 3,900 × 3,900 photo as a Pick and gave it five stars in LightCraft 0.22.0. All five 2,048 × 2,048 JPEG exports matched byte for byte. The exported XMP metadata contained the rating but no Pick field. We didn’t test how Lightroom imports those ratings.",
-      source: "visual/README.md#what-worked",
+        "December 22, 2026 · We exported a 3,900 × 3,900 photo from LightCraft 0.22.0 for Mac with Metadata set to All. The 2,048 × 2,048 JPEG contained a rating of 5 in both EXIF and XMP. We found no Pick field or sidecar. We didn’t test how Lightroom imports the rating.",
+      source: "visual/README.md#keeping-a-rating-in-a-resized-jpeg",
       runs: [],
       images: [
         {
           app: "LightCraft",
           src: "/store-preview/workflows/visual-light-dialog.webp",
           caption:
-            "The export dialog shows the resize setting and the option to remove metadata. Photo by NASA / Buzz Aldrin, Apollo 11.",
+            "LightCraft’s browser export dialog shows the resize and metadata options. Photo by NASA / Buzz Aldrin, Apollo 11.",
         },
       ],
     },
@@ -6148,7 +6148,7 @@ const reports: Partial<Record<string, Report>> = {
       summary:
         "We could still **edit the headline in Compositor** and **paint on the mask in PhotoCraft** after reopening both projects. When we disabled the mask, the canvas still showed transparent stripes. The PNG matched the original, and reopening the saved project refreshed the canvas.",
       method:
-        "December 19–22, 2026 · We reopened native projects in Compositor 1.9.5 and PhotoCraft 0.24.6 for Mac. We compared the PNGs after changing one word and painting a second stroke. In a separate browser check, LightCraft 0.22.0 kept the star rating in a smaller JPEG. We didn’t run Pixelmator Pro.",
+        "December 19–22, 2026 · We reopened native projects in Compositor 1.9.5 and PhotoCraft 0.24.6 for Mac. We compared the PNGs after changing one word and painting a second stroke. LightCraft 0.22.0 for Mac kept the star rating in a smaller JPEG. We found no Pick flag in the file. We didn’t run Pixelmator Pro.",
       source: "visual/README.md",
       runs: [],
       images: [
@@ -6156,7 +6156,7 @@ const reports: Partial<Record<string, Report>> = {
           app: "LightCraft",
           src: "/store-preview/workflows/visual-light-source.webp",
           caption:
-            "The five-star original in LightCraft before export. Photo by NASA / Buzz Aldrin, Apollo 11.",
+            "The original photo in LightCraft’s browser editor with five stars. Photo by NASA / Buzz Aldrin, Apollo 11.",
         },
       ],
     },
@@ -6448,17 +6448,17 @@ const reports: Partial<Record<string, Report>> = {
     },
     trial: {
       summary:
-        "FilmCraft produced a **playable MOV for review** after a caption edit. We haven’t tested transferring an editable Premiere sequence.",
+        "FilmCraft for Mac **saved the corrected words in a separate SRT**. The MP4 and MOV each matched the movie we exported with captions off. Send the SRT with the video.",
       method:
-        "December 19, 2026 · We replaced a caption in FilmCraft 0.21.1 and checked all three MOV files. Each contained 96 frames, with the caption visible for 60. The Store build includes a fix for H.264 export. Our local build with the fix exported three MP4s. The original web release failed all three attempts. We didn’t test the packaged Store download.",
-      source: "media/README.md#filmcraft-0211",
+        "December 22, 2026 · We edited one caption in FilmCraft 0.21.1 for Mac, quit and reopened the project. Both subtitle files kept the original start and end times of 0.5 and 3.5 seconds. We didn’t transfer a Premiere project.",
+      source: "media/README.md#captions-in-filmcraft-for-mac",
       runs: [],
       images: [
         {
           app: "FilmCraft",
-          src: "/store-preview/workflows/media-filmcraft.webp",
+          src: "/store-preview/workflows/filmcraft-mac-caption.webp",
           caption:
-            "FilmCraft shows the edited caption beneath the highlighted Mint button.",
+            "The selected caption in FilmCraft for Mac spans three seconds. The Properties panel shows the edited words and the start and end frames.",
         },
       ],
     },

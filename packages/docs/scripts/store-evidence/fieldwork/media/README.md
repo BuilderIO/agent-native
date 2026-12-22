@@ -8,11 +8,30 @@ The following steps describe how to check the same behavior with your own short 
 
 ## FilmCraft 0.21.1
 
-The three video guides refer to the same FilmCraft test. We used a four-second project at 640 × 360 and 24 frames per second. We changed a caption to “Choose mint” and checked that the movement remained visible.
+### Browser exports on December 19
+
+We ran this earlier test in a browser on the M2 Pro. We used a four-second project at 640 × 360 and 24 frames per second. We changed a caption to “Choose mint” and checked that the movement remained visible.
 
 The stock web release exported MOV on all three attempts. All three H.264 MP4 attempts failed before the export job started. With WebAssembly video encoder threads disabled in a local build, all three attempts succeeded in each format. All six MOV outputs were identical. This result does not establish whether another installed version has the same fix.
 
 To repeat, put a moving element and a caption in a short clip. Replace the caption, export each format separately and play the result from start to finish. Check that the new text appears over the moving image. Distinguish failure to start an export from a file that fails to play. This exercise does not test importing a project from another editor.
+
+### Captions in FilmCraft for Mac
+
+On December 22, 2026, we saved a caption edit in the [standalone Mac release of FilmCraft 0.21.1](https://github.com/storytold/filmcraft/releases/tag/v0.21.1) on an M4 Max. We quit, reopened the project and selected the caption. The text still read “Choose mint.” and we could edit it. The export preview showed the words even with captions set to None.
+
+1. Import the [four-second silent clip](../../../../public/store-preview/samples/mint-square.mp4). Right-click the thumbnail and choose **New Sequence From Clip**. Import [this single caption](mint-caption.srt). It starts at 0.5 seconds and ends at 3.5 seconds.
+2. At two seconds, select the purple caption on C1. In **Properties → Text**, replace “Choose coral.” with “Choose mint.” Click outside the field, save a new project, quit and reopen it.
+3. Choose **Export → Media File** and **Entire Source**. Select H.264, match the source size and frame rate, and clear **Export Audio**. Expand **Captions**. Export each option to its own folder so a previous subtitle file can’t appear beside a later movie.
+4. Repeat with QuickTime, Motion JPEG at quality 90. **Check both settings again.** Switching formats reset Captions to None and turned Export Audio back on.
+
+| Export Options           | What we found in both MP4 and MOV                                                                                                     |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------- |
+| None                     | No visible words, embedded subtitles or separate subtitle file.                                                                       |
+| Burn Captions Into Video | The corrected words appeared in the picture for 72 frames, frames 12 through 83 counting from zero.                                   |
+| Create Sidecar File      | Each movie matched its caption-free counterpart byte for byte. Both SRT files contained the same corrected words and original timing. |
+
+We decoded all six silent movies. Each contained 96 distinct frames at 640 × 360 and 24 frames per second. We checked the text at two seconds and the caption area on every frame. This was one export per setting and format. We didn’t test audio, the packaged Store download or project exchange with another editor.
 
 ## Titles over video
 
