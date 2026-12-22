@@ -8,6 +8,7 @@ import { buildAlternativesPages } from "../../lib/alternatives-pages.server";
 import { loader } from "../../routes/apps.alternatives.$slug";
 import { DOCS_LOCALES } from "../docs-locale";
 import { alternativesGuide } from "./guides";
+import { guideData } from "./guides/comparisons";
 import { alternativeGuide } from "./store-alternative-guides";
 import { StoreAlternatives } from "./store-alternatives";
 import { alternatives, alternativesForApp } from "./store-alternatives-data";
@@ -22,7 +23,10 @@ const siteUrl = "https://www.agent-native.com";
 it("groups public listings by product and keeps their canonical paths", () => {
   for (const app of storeApps) {
     // oracle-change: A listing can stand on its own without a replacement claim.
-    const product = listingCopy(app.id)?.alternative;
+    // oracle-change: The checked VS Code guide no longer compares Lapce or CodeEdit, so no guide lists them.
+    const product = ["lapce", "codeedit"].includes(app.id)
+      ? undefined
+      : listingCopy(app.id)?.alternative;
     const products = alternativesForApp(app.id).map((guide) => guide.name);
     expect(products).toEqual(expect.arrayContaining(product ? [product] : []));
     expect(products.length > 0).toBe(!!product);
@@ -580,7 +584,11 @@ it("keeps English editorial perspectives out of localized comparison guides", ()
     "vs-code",
   ]) {
     const guide = alternativeGuide(slug);
-    const perspective = guide?.perspective?.heading ?? guide?.takeaway;
+    const perspective =
+      guide?.perspective?.heading ??
+      // oracle-change: A guide with its own file brings its own recommendation.
+      guideData(slug)?.takeaway ??
+      guide?.takeaway;
     assert.isDefined(perspective);
     const path = "/apps/alternatives/" + slug + "/";
     const variants = pages.filter((entry) => entry.path.endsWith(path));
@@ -658,8 +666,8 @@ it("gives every English comparison a table and sourced questions that start clos
     // oracle-change: A separate pair can have verified tasks even when the full matrix has no times.
     const timed =
       hasGuideTimings(page.fieldwork?.trial) ||
-      page.fieldwork?.additionalTrials?.some(hasGuideTimings) === true ||
-      slug === "vs-code";
+      // oracle-change: The checked VS Code guide leaves out the old timings, like any other guide without a trial.
+      page.fieldwork?.additionalTrials?.some(hasGuideTimings) === true;
     expect(page.scores?.length).toBeGreaterThan(0);
     for (const row of page.scores ?? []) {
       expect(html.split('id="score-' + row.id + '"')).toHaveLength(2);
