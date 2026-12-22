@@ -154,7 +154,8 @@ export function AppReview({
   const [open, setOpen] = useState(false);
   const panel = feedbackId + "-more";
   const quotes = text.quotes ?? [];
-  const [lead, ...rest] = quotes;
+  const lead = quotes.at(0);
+  const rest = quotes.slice(1);
   const groups = (
     [
       [copy.like, "good"],
@@ -185,7 +186,7 @@ export function AppReview({
         className={"min-w-0 scroll-mt-32 pt-5 lg:col-start-1 " + rule}
       >
         {grades}
-        {quotes.length > 0 && (
+        {lead && (
           <div className="mt-5">
             <h4 className={heading + " mb-1.5"}>{copy.quote}</h4>
             <Quote quote={lead} />
