@@ -27,8 +27,8 @@ vi.mock("@agent-native/toolkit/app/chat/composer/index", () => ({
         void onSubmit(
           ATTACHMENT_ONLY_MESSAGE,
           [
-            new File(["Create a usage dashboard"], "prompt.txt", {
-              type: "text/plain",
+            new File(["%PDF-1.7"], "brief.pdf", {
+              type: "application/pdf",
             }),
           ],
           [],
@@ -80,7 +80,7 @@ afterEach(() => {
   container.remove();
 });
 
-it("sends an attachment-only text prompt as a file", async () => {
+it("sends an attachment-only document prompt as a file", async () => {
   await act(async () => {
     root.render(<NewDashboardDialog />);
   });
@@ -99,9 +99,9 @@ it("sends an attachment-only text prompt as a file", async () => {
       attachments: [
         {
           type: "file",
-          name: "prompt.txt",
-          contentType: "text/plain",
-          data: "data:text/plain;base64,Q3JlYXRlIGEgdXNhZ2UgZGFzaGJvYXJk",
+          name: "brief.pdf",
+          contentType: "application/pdf",
+          data: "data:application/pdf;base64,JVBERi0xLjc=",
         },
       ],
       submit: true,

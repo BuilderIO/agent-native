@@ -13,7 +13,7 @@ import { useOrgRole } from "@agent-native/core/client/org";
 import { mcpIntegrationLogo } from "@agent-native/core/client/resources/mcp-integration-logos";
 import { actionErrorMessage } from "@agent-native/core/client/use-action";
 import { surfaceMutationError } from "@agent-native/core/client/write-failure";
-import { docsUrl } from "@agent-native/core/shared";
+import { ATTACHMENT_ONLY_MESSAGE, docsUrl } from "@agent-native/core/shared";
 import { preparePromptComposerAgentHandoff } from "@agent-native/toolkit/app/chat";
 import { useSendToAgentChat } from "@agent-native/toolkit/app/chat";
 import {
@@ -1603,7 +1603,9 @@ function AddDataSourceCTA() {
     options: PromptComposerSubmitOptions,
   ) {
     const trimmed = text.trim();
-    if (!trimmed || isGenerating) return;
+    const message =
+      trimmed || (files.length > 0 ? ATTACHMENT_ONLY_MESSAGE : "");
+    if (!message || isGenerating) return;
     const handoff = await preparePromptComposerAgentHandoff(
       files,
       options,
@@ -1615,7 +1617,7 @@ function AddDataSourceCTA() {
       model: options.model,
       engine: options.engine,
       effort: options.effort,
-      message: trimmed,
+      message,
       context:
         "The user wants to add a new data source integration to the analytics app. " +
         "Help them add the integration by: creating a new entry in app/lib/data-sources.ts with the source metadata, " +

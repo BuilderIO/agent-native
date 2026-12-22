@@ -1,5 +1,6 @@
 import { useActionQuery } from "@agent-native/core/client/hooks";
 import { useT } from "@agent-native/core/client/i18n";
+import { ATTACHMENT_ONLY_MESSAGE } from "@agent-native/core/shared";
 import { preparePromptComposerAgentHandoff } from "@agent-native/toolkit/app/chat";
 import { useSendToAgentChat } from "@agent-native/toolkit/app/chat";
 import {
@@ -397,7 +398,9 @@ function PanelEditorContent({
     options: PromptComposerSubmitOptions,
   ) => {
     const trimmed = text.trim();
-    if (!trimmed || isGenerating) return;
+    const message =
+      trimmed || (files.length > 0 ? ATTACHMENT_ONLY_MESSAGE : "");
+    if (!message || isGenerating) return;
     const titlesLine = existingPanelTitles.length
       ? `Existing panels on this dashboard: ${existingPanelTitles.join(", ")}.`
       : "This dashboard has no panels yet.";
@@ -414,7 +417,7 @@ function PanelEditorContent({
       model: options.model,
       engine: options.engine,
       effort: options.effort,
-      message: trimmed,
+      message,
       context:
         `The user wants to add a new panel to SQL dashboard "${dashboardId}". ${titlesLine} ` +
         `REAL_DATA_REQUIRED: before saving or answering with a data panel, run at least one real data-source query action for this panel; \`data-source-status\`, \`list-data-dictionary\`, \`update-dashboard\`, \`mutate-dashboard\`, and dry-run validation do not count as data queries. Embedding an existing extension without presenting new data does not require a data-source query. ` +
