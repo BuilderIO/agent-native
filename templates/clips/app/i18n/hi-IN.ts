@@ -1318,6 +1318,8 @@ const messages = {
     titleLabel: "शीर्षक",
     combining:
       "ffmpeg.wasm के साथ जोड़ रहा है — {{progress}}%। बड़े जोड़ में एक मिनट लग सकता है।",
+    combiningWithoutProgress:
+      "ffmpeg.wasm के साथ जोड़ रहा है। बड़े जोड़ में एक मिनट लग सकता है।",
     combine: "जोड़ें",
   },
   inviteDialog: {
