@@ -16,7 +16,7 @@ export const photoshopAlternatives: AlternativesGuide = {
       intro:
         "PhotoCraft will feel familiar if you spend your day in Photoshop. Its tools, shortcuts and layer controls cover much of the same ground.",
       unique:
-        "PhotoCraft puts **Curves right above the layers**, and the familiar shortcuts for the brush and move tools carry over.",
+        "PhotoCraft **keeps panels and shortcuts where Photoshop users expect them**. Even Curves opens above the layers, as it does in Photoshop.",
       good: "**Masks stay editable** in a saved PhotoCraft project. If you cut away too much hair today, you can bring it back tomorrow without starting over.",
       bad: "**Automation is where the switch gets harder.** Photoshop plug-ins won't load, and an action can stop partway through if it calls a command PhotoCraft doesn't support.",
     },

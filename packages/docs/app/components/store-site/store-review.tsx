@@ -3,13 +3,13 @@ import { Link } from "react-router";
 import type { reviewReport } from "../../lib/store-review.server";
 import { GridInner, PageSection } from "../website-redesign/page-grid";
 import { benchmarkIndex, benchmarkMethodology } from "./benchmark-pages";
-import { reviewOriginal, reviewStudies } from "./guides";
-import { GuideStudies } from "./guides/studies";
+import { reviewOriginal, reviewSections } from "./guides";
+import { GuideStudies, InlineText } from "./guides/studies";
 import { guideScore } from "./store-benchmark-compatibility";
 import { CommunityReports } from "./store-community";
 import { ComparisonQuestions } from "./store-comparison-questions";
 import { storeApps } from "./store-content";
-import { Development } from "./store-development-chart";
+import { Development, MonthlyChanges } from "./store-development-chart";
 import { EditorLabel } from "./store-editor-label";
 import { EditorPerformance } from "./store-editor-performance";
 import { EditorWindows } from "./store-editor-windows";
@@ -17,7 +17,7 @@ import { PsdFidelity } from "./store-file-fidelity";
 import { GuideScores } from "./store-guide-scores";
 import { Highlights, Recommendation } from "./store-highlights";
 import { InterfaceGallery } from "./store-interface-gallery";
-import { StoreMods } from "./store-mods";
+import { ReviewMods } from "./store-mods";
 import { modsForApp } from "./store-mods-data";
 import { StoreActions } from "./store-open";
 import { StoreDisclaimer } from "./store-parts";
@@ -34,18 +34,38 @@ const section =
 const heading = "m-0 text-2xl font-medium tracking-tight";
 const link = "w-fit text-sm font-medium underline! underline-offset-4";
 const words = {
-  features: "See all three editors side by side", // i18n-ignore: English review routes only.
+  contents: "On this page", // i18n-ignore: English review routes only.
+  compare: "Compare more ", // i18n-ignore: English review routes only.
+  alternatives: " alternatives side by side", // i18n-ignore: English review routes only.
   verdict: "Would we switch?", // i18n-ignore: English review routes only.
   context: "Compared with ", // i18n-ignore: English review routes only.
   more: "See the benchmark methodology", // i18n-ignore: English review routes only.
   scores: "All benchmarks", // i18n-ignore: English review routes only.
 };
 
+// i18n-ignore: English review routes only.
+const contents = [
+  ["interface", "Interface"],
+  ["matrix", "Features"],
+  ["performance", "Performance"],
+  ["color-adjustments", "Editing"],
+  ["file-compatibility", "PSD files"],
+  ["prices", "Price"],
+  ["reports", "User reports"],
+  ["development", "Development"],
+  ["customization", "Customization"],
+  ["mods", "Mods"],
+  ["recommendation", "Would we switch?"],
+  ["questions", "FAQs"],
+  ["scoring", "How we grade"],
+] as const;
+
 export function StoreReview({
   review,
   score,
   grid,
   trials,
+  speeds,
   related,
 }: ReturnType<typeof reviewReport>) {
   const app = storeApps.find((entry) => entry.id === review.id);
@@ -54,25 +74,28 @@ export function StoreReview({
   const trial = trials.at(0);
   const extras = trials.slice(1);
   const fieldwork = trial && { trial, additionalTrials: extras };
-  const { compatibility } = review;
+  const { compatibility, pairs } = review;
+  const windows = pairs?.windows ?? [review.window, original.window];
   const editors = [
     {
       name: app.name,
       icon: "/store-preview/icons/" + app.icon,
-      shot: review.window,
-      alt: review.window.alt,
-      slides: review.slides,
+      shot: windows[0],
+      alt: windows[0].alt,
+      slides: pairs ? [pairs.slides[0]] : review.slides,
     },
     {
       name: original.name,
       icon: original.icon,
-      shot: original.window,
-      alt: original.window.alt,
-      slides: [...original.slides].sort(
-        (a, b) =>
-          Number(b.src === review.originalLead) -
-          Number(a.src === review.originalLead),
-      ),
+      shot: windows[1],
+      alt: windows[1].alt,
+      slides: pairs
+        ? [pairs.slides[1]]
+        : [...original.slides].sort(
+            (a, b) =>
+              Number(b.src === review.originalLead) -
+              Number(a.src === review.originalLead),
+          ),
     },
   ];
   return (
@@ -89,7 +112,7 @@ export function StoreReview({
                 </span>
               </h1>
               <p className="m-0 text-pretty text-lg leading-relaxed text-[var(--b-text-secondary)]">
-                {review.description}
+                {review.intro ?? review.description}
               </p>
 
               <div className="flex flex-wrap items-center gap-5">
@@ -107,8 +130,22 @@ export function StoreReview({
             <p className="mt-0 mb-3 text-sm text-[var(--b-text-secondary)]">
               {words.context + original.name}
             </p>
-            <GuideScores measuredOnly rows={[score]} fieldwork={fieldwork} />
+            <GuideScores rows={[score]} fieldwork={fieldwork} />
           </div>
+          <nav
+            aria-label={words.contents}
+            className="flex min-w-0 gap-x-[22px] gap-y-1.5 overflow-x-auto text-sm whitespace-nowrap text-[var(--b-text-secondary)] [scrollbar-width:none] sm:flex-wrap"
+          >
+            {contents.map(([id, label]) => (
+              <a
+                key={id}
+                href={"#" + id}
+                className="no-underline! last:text-[var(--b-text-link)] hover:text-[var(--b-text-primary)] sm:last:ms-auto"
+              >
+                {label}
+              </a>
+            ))}
+          </nav>
           <section id="interface" className={section}>
             <h2 className={heading}>{review.headline}</h2>
             <p className={text}>
@@ -138,7 +175,7 @@ export function StoreReview({
                   to={`/apps/alternatives/${review.original}/#matrix`}
                   className={link}
                 >
-                  {words.features}
+                  {words.compare + original.name + words.alternatives}
                 </Link>
               </div>
             }
@@ -150,15 +187,14 @@ export function StoreReview({
               trial={trial}
               extras={extras}
               slug={review.id}
-              text={original.performance}
+              text={{ ...original.performance, ...review.performanceText }}
               summary={review.performance}
+              speeds={speeds}
             />
           )}
-          <GuideStudies
-            studies={[...reviewStudies(review), ...(review.stories ?? [])]}
-          />
+          <GuideStudies studies={reviewSections(review)} />
           {compatibility.samples ? (
-            <PsdFidelity solo />
+            <PsdFidelity solo={compatibility} />
           ) : (
             <section id="file-compatibility" className={section}>
               <h2 className={heading}>{compatibility.heading}</h2>
@@ -174,7 +210,11 @@ export function StoreReview({
             <h2 className={heading}>{copy.voice}</h2>
             <CommunityReports names={[review.name, original.name]} />
           </section>
-          <Development names={[review.name]} />
+          {review.activity ? (
+            <MonthlyChanges name={review.name} note={review.activity} />
+          ) : (
+            <Development names={[review.name]} />
+          )}
           <Customization
             names={grid.apps}
             showGrade={false}
@@ -186,7 +226,7 @@ export function StoreReview({
               )
             }
           />
-          <StoreMods appId={app.id} simple />
+          <ReviewMods appId={app.id} />
           <Recommendation heading={words.verdict} text={review.takeaway} />
           <ComparisonQuestions slug={review.id} />
 
@@ -195,6 +235,14 @@ export function StoreReview({
             <p className={text}>{review.edition}</p>
             <p className={text}>{copy.scope}</p>
             <p className={text}>{review.feedback}</p>
+            {review.method?.map((parts, i) => (
+              <p
+                key={i}
+                className={text + " [&_a]:underline! [&_a]:underline-offset-4"}
+              >
+                <InlineText parts={parts} />
+              </p>
+            ))}
             <a
               className={link}
               href={evidenceUrl.replace(

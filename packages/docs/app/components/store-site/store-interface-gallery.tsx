@@ -14,6 +14,8 @@ export function InterfaceGallery({
     alt: string;
     caption: string;
     source?: string | undefined;
+    width?: number | undefined;
+    height?: number | undefined;
   }[];
 }) {
   const [selected, setSelected] = useState(0);
@@ -32,7 +34,12 @@ export function InterfaceGallery({
           hero={Boolean(name)}
           referrerPolicy="no-referrer"
           alt={slide.alt}
-          className="aspect-[8/5] w-full rounded-xl object-contain"
+          width={slide.width}
+          height={slide.height}
+          className={
+            "w-full rounded-xl object-contain " +
+            (slide.width ? "h-auto" : "aspect-[8/5]")
+          }
         />
       </a>
       {slides.length > 1 && (

@@ -1,7 +1,9 @@
 import chrome from "../../../scripts/store-evidence/activity/chrome-releases.json";
 import fixes from "../../../scripts/store-evidence/activity/fixes.json";
+import releases from "../../../scripts/store-evidence/activity/releases.json";
 import projects from "../../../scripts/store-evidence/activity/repos.json";
 import snapshot from "../../../scripts/store-evidence/activity/snapshot.json";
+import { letterGrade } from "./store-grade";
 
 export const { through, months } = snapshot;
 const repositories = new Map(Object.entries(snapshot.repositories));
@@ -18,6 +20,42 @@ export function activityGrade(
   if (active >= 10 && weeks.slice(-2).some(Boolean)) return "A";
   if (active >= 6 && weeks.slice(-4).some(Boolean)) return "B";
   return "C";
+}
+
+const releaseMonths = new Map(
+  Object.entries(releases).map(([name, { months }]) => [
+    name,
+    new Map(Object.entries(months)),
+  ]),
+);
+
+/**
+ * Full calendar months with a public release, out of the full months since the
+ * first one, at most the last 12. The month of the first release is partial.
+ */
+export function monthlyReleases(
+  counts: ReadonlyMap<string, number>,
+  before: string,
+) {
+  const first = [...counts.keys()].sort().at(0);
+  if (!first) return;
+  const full: string[] = [];
+  const month = new Date(first + "-01T00:00:00Z");
+  for (;;) {
+    month.setUTCMonth(month.getUTCMonth() + 1);
+    const key = month.toISOString().slice(0, 7);
+    if (key >= before) break;
+    full.push(key);
+  }
+  const counted = full.slice(-12);
+  if (!counted.length) return;
+  const released = counted.filter((key) => counts.get(key)).length;
+  return {
+    first,
+    released,
+    counted: counted.length,
+    score: (100 * released) / counted.length,
+  };
 }
 
 function chromeActivity(name: string) {
@@ -63,13 +101,18 @@ export function development(name: string) {
   const stats = repositories.get(project.repo);
   if (!stats) throw new Error("Missing activity snapshot for " + project.repo);
   if (stats.mirror) return;
+  const counts = releaseMonths.get(name);
+  const published = counts && monthlyReleases(counts, through.slice(0, 7));
   return {
     kind: "repository" as const,
     ...stats,
     name,
     scope: project.scope,
     active: stats.weeks.filter(Boolean).length,
-    grade: activityGrade(stats.weeks, stats.archived),
+    grade: published
+      ? letterGrade(published.score)
+      : activityGrade(stats.weeks, stats.archived),
+    releases: published,
     url: "https://github.com/" + stats.repo,
     fixes: fixes
       .filter(
@@ -79,6 +122,19 @@ export function development(name: string) {
       )
       .sort((a, b) => b.date.localeCompare(a.date)),
   };
+}
+
+/** Shown beside the grade of an app with less than a year of releases. */
+export function newSince(project: ReturnType<typeof development>) {
+  if (project?.kind !== "repository" || !project.releases) return;
+  const { first, counted } = project.releases;
+  if (counted >= 12) return;
+  const month = new Date(first + "-01T00:00:00Z").toLocaleDateString("en-US", {
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+  return "New: first released " + month;
 }
 
 export function activitySummary(name: string) {

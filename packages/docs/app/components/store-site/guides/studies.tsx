@@ -1,25 +1,107 @@
 import { Fragment } from "react";
 
+import { EditorLabel } from "../store-editor-label";
+import { Highlights } from "../store-highlights";
 import { StoreScreenshot } from "../store-tiles";
-import type { EditStudy, ImageStudy, Inline, Study } from "./types";
+import type {
+  EditStudy,
+  ImageStudy,
+  Inline,
+  StoryImage,
+  StoryStudy,
+  Study,
+} from "./types";
 
 const heading = "m-0 text-2xl font-medium tracking-tight";
 
-function InlineText({ parts }: { parts: Inline[] }) {
+export function InlineText({ parts }: { parts: Inline[] }) {
   return parts.map((part, i) => (
     <Fragment key={i}>
-      {typeof part === "string" ? part : <a href={part.href}>{part.text}</a>}
+      {typeof part === "string" ? (
+        <Highlights text={part} />
+      ) : (
+        <a href={part.href}>{part.text}</a>
+      )}
     </Fragment>
   ));
 }
 
-export function GuideStudies({ studies }: { studies: Study[] }) {
+export function GuideStudies({ studies }: { studies: (Study | StoryStudy)[] }) {
   return studies.map((study) =>
     study.kind === "edit" ? (
       <EditSection key={study.id} study={study} />
+    ) : study.kind === "story" ? (
+      <StorySection key={study.id} study={study} />
     ) : (
       <ImageSection key={study.id} study={study} />
     ),
+  );
+}
+
+function StoryImages({
+  images,
+  square,
+}: {
+  images: StoryImage[];
+  square?: boolean | undefined;
+}) {
+  return (
+    <div
+      className={
+        "grid grid-cols-2 gap-2 sm:gap-5 " +
+        // On a phone the original fills a row, with both edits below it.
+        (images.length === 3 ? "sm:grid-cols-3 max-sm:*:first:col-span-2" : "")
+      }
+    >
+      {images.map(({ label, detail, src, alt, width, height }) => (
+        <figure key={src} className="m-0 grid min-w-0 content-end gap-2">
+          <figcaption className="flex min-h-5 items-center gap-1.5 text-xs font-medium sm:text-sm">
+            <EditorLabel name={label} /> {detail}
+          </figcaption>
+          <a href={src} target="_blank" rel="noreferrer">
+            <StoreScreenshot
+              hero={false}
+              src={src}
+              alt={alt}
+              width={width}
+              height={height}
+              className={
+                "block w-full rounded-lg object-cover " +
+                (square ? "aspect-square" : "")
+              }
+            />
+          </a>
+        </figure>
+      ))}
+    </div>
+  );
+}
+
+function StorySection({ study }: { study: StoryStudy }) {
+  return (
+    <section
+      id={study.id}
+      className="grid min-w-0 scroll-mt-32 gap-4 border-t border-[var(--b-border-subtle)] pt-8"
+    >
+      <h2 className={heading}>{study.heading}</h2>
+      {study.blocks.map((block, i) =>
+        "text" in block ? (
+          <p
+            key={i}
+            className="m-0 max-w-[72ch] leading-relaxed text-[var(--b-text-secondary)] [&_a]:underline! [&_a]:underline-offset-4"
+          >
+            <InlineText parts={block.text} />
+          </p>
+        ) : (
+          <StoryImages key={i} images={block.images} square={block.square} />
+        ),
+      )}
+      {study.credit && (
+        <p className="m-0 text-xs leading-relaxed text-[var(--b-text-secondary)] [&_a]:underline! [&_a]:underline-offset-4">
+          <InlineText parts={study.credit} />
+        </p>
+      )}
+    </section>
   );
 }
 
@@ -57,7 +139,7 @@ function EditSection({ study }: { study: EditStudy }) {
             {study.images.map(({ src, label, alt }) => (
               <figure key={label} className="m-0 grid min-w-0 gap-2">
                 <figcaption className="self-end text-xs font-medium text-[var(--b-text-primary)] sm:text-sm">
-                  {label}
+                  <EditorLabel name={label} />
                 </figcaption>
                 <a href={src} className="overflow-hidden rounded-lg">
                   <StoreScreenshot
@@ -121,7 +203,9 @@ function ImageSection({ study }: { study: ImageStudy }) {
       >
         {study.images.map(({ label, src, alt }) => (
           <figure className="m-0 grid min-w-0 gap-2" key={src}>
-            <figcaption className="text-sm font-medium">{label}</figcaption>
+            <figcaption className="text-sm font-medium">
+              <EditorLabel name={label} />
+            </figcaption>
             <a href={src}>
               <StoreScreenshot
                 hero={false}
