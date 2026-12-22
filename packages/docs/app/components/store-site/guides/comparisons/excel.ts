@@ -159,7 +159,7 @@ export const excel: GuideData = {
     },
     {
       name: "GenOffice Sheets",
-      love: "We found one blogger who uses it often and likes that it has charts and PivotTables.",
+      love: "One blogger uses it often and likes that it has charts and PivotTables.",
       miss: "Most reports come from a bug tracker and cover the whole GenOffice suite, so they say little about its spreadsheets.",
       quotes: [],
     },
