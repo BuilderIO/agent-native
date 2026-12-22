@@ -130,7 +130,7 @@ export const methodSections: MethodSection[] = [
       {
         topic: "Check an edited file",
         explanation:
-          "We changed a cell in each of 20 workbooks and checked 160 formulas and their stored answers independently. We also introduced six errors across the Office examples to make sure the checks caught them. A file can preserve text yet display missing characters, so we record visual problems separately.",
+          "We added a word to the title of 20 documents and deleted a slide from each of 20 presentations, then read the saved files with a separate tool. We also introduced deliberate errors to make sure the checks caught them. A file can preserve text yet display missing characters, so we record visual problems separately.",
         sources: [
           ["Office cases", evidence + "fieldwork/office/fidelity/cases.csv"],
           ["File checks", evidence + "fieldwork/office/fidelity/check.py.txt"],

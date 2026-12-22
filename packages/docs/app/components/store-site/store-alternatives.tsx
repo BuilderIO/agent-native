@@ -1244,7 +1244,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
   const single = apps.length === 1;
   const original = originalGuide(guide.slug);
   const scores = page.scores ?? [];
-  const office = ["word", "excel", "powerpoint"].includes(guide.slug);
+  const office = ["word", "powerpoint"].includes(guide.slug);
   const additional = page.fieldwork?.additionalTrials ?? [];
   const extra = additional.at(0);
   const hasPrimary = hasGuideTimings(page.fieldwork?.trial);

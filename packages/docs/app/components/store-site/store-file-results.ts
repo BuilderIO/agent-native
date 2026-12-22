@@ -2,7 +2,7 @@ import catalog from "../../../scripts/store-evidence/editors/catalog/results.jso
 import { designGrades, psdGrade } from "./store-file-fidelity";
 import { defaults, fitScore, type RankingRows } from "./store-scoring";
 
-const formats = { GridCraft: "xlsx", WordCraft: "docx", DeckCraft: "pptx" };
+const formats = { WordCraft: "docx", DeckCraft: "pptx" };
 export const extensionMatches = catalog.results.map((row) => ({
   ...row,
   listed:
@@ -85,7 +85,6 @@ export function compatibilityResults(cases: string) {
   function guideScore(row: RankingRows[number]) {
     const compatibility = [
       "word",
-      "excel",
       "powerpoint",
       "photoshop",
       "figma",

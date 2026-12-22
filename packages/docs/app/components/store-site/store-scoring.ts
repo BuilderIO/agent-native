@@ -18,12 +18,12 @@ export const benchmarkFields = [
 ];
 export const notGraded = "Not yet graded";
 export function featureScore(
-  rows: readonly { values: readonly Status[]; sources: readonly string[] }[],
+  rows: readonly { values: readonly Status[] }[],
   index: number,
 ) {
-  const known = rows.flatMap(({ values, sources }) => {
+  const known = rows.flatMap(({ values }) => {
     const status = values.at(index) ?? "unknown";
-    return status === "unknown" || !sources.at(index) ? [] : [status];
+    return status === "unknown" ? [] : [status];
   });
   if (!known.length || (rows.length - known.length) * 5 > rows.length)
     return null;

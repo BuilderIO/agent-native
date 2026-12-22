@@ -566,7 +566,8 @@ it("links the tested Office files and distinguishes saved content from visible t
     .split(/\r?\n/)
     .slice(1);
   expect(rows).toHaveLength(60);
-  for (const ext of ["xlsx", "docx", "pptx"]) {
+  // oracle-change: The Excel page no longer shows the workbook checks, which used made-up files.
+  for (const ext of ["docx", "pptx"]) {
     const cases = rows.filter((r) => r.includes("." + ext + ","));
     expect(cases).toHaveLength(20);
     expect(cases.every((r) => r.includes(",pass,pass,pass,"))).toBe(true);
@@ -596,12 +597,10 @@ it("links the tested Office files and distinguishes saved content from visible t
     ).toBe("PK");
   }
   expect(view.getAllByAltText(/boxes instead of 東京/)).toHaveLength(2);
-  expect(view.getByText("586")).toBeTruthy();
   view.rerender(<OfficeFiles slug="excel" />);
-  expect(view.getByRole("img").getAttribute("alt")).toContain("X13");
+  expect(view.container.innerHTML).toBe("");
   view.rerender(<OfficeFiles slug="word" />);
   expect(view.getByRole("img").getAttribute("alt")).toContain("W10");
-  expect(view.queryByText("586")).toBeNull();
 });
 
 it("keeps the readable-text claim within every paired observation interval", () => {

@@ -7,15 +7,6 @@ import { evidenceUrl } from "./store-photo-report-data";
 
 const tests = [
   {
-    slug: "excel",
-    app: "GridCraft",
-    format: "XLSX",
-    version: "0.20.0",
-    finding:
-      "We set C6 to 158 in each workbook. All 160 formulas survived, and the saved results matched our independent calculations. We then changed C6 to 200 outside GridCraft. The formulas stayed intact. We checked recalculation only in GridCraft.",
-    tip: "Before switching, change a number that feeds several totals in your own workbook. Reopen it and check that those totals update.",
-  },
-  {
     slug: "word",
     app: "WordCraft",
     format: "DOCX",
@@ -47,7 +38,7 @@ function contentScore(app: string) {
 const copy = {
   heading: "Office file compatibility", // i18n-ignore: English research article.
   summary: // i18n-ignore: English research article.
-    "We could still edit all 60 exports with separate tools. Two files showed boxes instead of the Japanese characters for Tokyo on our Mac, even though the text was still there.",
+    "We could still edit all 40 exports with separate tools. Two files showed boxes instead of the Japanese characters for Tokyo on our Mac, even though the text was still there.",
   scope:
     "We tested synthetic files in the browser. We checked each export before editing, after saving an edit and after reopening in a fresh session. We used a separate library to edit each final export. Visual spot checks can miss layout changes. We didn’t open these files in Microsoft Office.",
   note: "The file kept 東京, but the characters appeared as boxes both times we opened it. We couldn’t isolate whether the app or the available fonts caused this.",
@@ -64,12 +55,6 @@ const copy = {
   method:
     "These files share templates. Each file must pass all three content checks to count toward the score. We record display issues separately.",
   expected: "Expected text",
-  workbookAlt:
-    "GridCraft after reopening X13 with 158 in C6 and a final total of 586 in F9",
-  workbook:
-    "X13 · Changing C6 from 102 to 158 updated all four running totals.",
-  before: "Before",
-  after: "After reopening",
 };
 const base = "/store-preview/samples/office/";
 function OfficeChecks({ format }: { format: string }) {
@@ -243,48 +228,6 @@ export function OfficeFiles({ slug }: { slug?: string }) {
               </div>
             </div>
             <div>
-              {format === "XLSX" && (
-                <table className="my-4 w-full text-start text-sm tabular-nums">
-                  <caption className="mb-2 text-start">{copy.workbook}</caption>
-                  <thead>
-                    <tr className="text-[var(--b-text-secondary)]">
-                      <th scope="col">Cell</th>
-                      <th scope="col">{copy.before}</th>
-                      <th scope="col">{copy.after}</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {[
-                      [340, 396],
-                      [459, 515],
-                      [486, 542],
-                      [530, 586],
-                    ].map(([before, after], index) => (
-                      <tr
-                        key={before}
-                        className="border-t border-[var(--b-border-subtle)] text-center"
-                      >
-                        <th scope="row" className="font-normal">
-                          F{6 + index}
-                        </th>
-                        <td>{before}</td>
-                        <td>{after}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              )}
-              {slug && format === "XLSX" && (
-                <img
-                  loading="lazy"
-                  decoding="async"
-                  className="w-full rounded-lg"
-                  width={734}
-                  height={324}
-                  src={base + "xlsx.webp"}
-                  alt={copy.workbookAlt}
-                />
-              )}
               {sample && (
                 <figure className="mx-0 my-4">
                   <figcaption className="mb-2 text-sm">

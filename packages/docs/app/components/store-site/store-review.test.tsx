@@ -147,11 +147,10 @@ it.each(reviews)(
         ["Users love", "love"],
         ["Users miss", "miss"],
       ] as const)
-        expect(output?.split(label)).toHaveLength(
-          1 +
-            [review.name, original.name].filter(
-              (name) => feedbackFor(report, name)?.[field],
-            ).length,
+        expect(output?.match(new RegExp(label + "\\b", "g"))).toHaveLength(
+          [review.name, original.name].filter(
+            (name) => feedbackFor(report, name)?.[field],
+          ).length,
         );
     }
     const faq = questionsFor(review.id);
