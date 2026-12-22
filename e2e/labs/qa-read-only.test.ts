@@ -295,9 +295,7 @@ await test("Content-2 fixture titles on home are verified by exact-title search,
   });
   assert.equal(found.outcome, "passed");
   assert.equal(found.calls.visible, 0);
-  assert.deepEqual(found.calls.search, [
-    { exactTitle: fixtureTitle },
-  ]);
+  assert.deepEqual(found.calls.search, [{ exactTitle: fixtureTitle }]);
 
   for (const suffix of [
     "mcp content",
