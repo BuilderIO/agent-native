@@ -2040,8 +2040,6 @@ describe("isWorkspaceAppAccessAllowed", () => {
       vi.stubEnv("AGENT_NATIVE_ORG_DIRECTORY_URL", origin);
     }
 
-    // Fake time must advance only while a timer exists: stepping it before
-    // the first fetch starts burns the registry's abort budget.
     async function settleWithRetries<T>(run: () => Promise<T>): Promise<T> {
       const realSetTimeout = globalThis.setTimeout;
       vi.useFakeTimers();
