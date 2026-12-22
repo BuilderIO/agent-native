@@ -58,6 +58,7 @@ const mocks = vi.hoisted(() => ({
   requireAgentEngineConfiguredForDispatch: vi.fn(async () => {}),
   starterPrompt: "Un panel de análisis con cuatro indicadores clave.",
   trackDesignRelay: vi.fn(),
+  sendToDesignAgentChat: vi.fn(),
 }));
 
 vi.mock("../lib/an-studio", () => ({
@@ -364,7 +365,8 @@ vi.mock(
 );
 
 vi.mock("@/lib/agent-chat", () => ({
-  sendToDesignAgentChat: vi.fn(),
+  sendToDesignAgentChat: (...args: unknown[]) =>
+    mocks.sendToDesignAgentChat(...args),
 }));
 
 vi.mock("@/lib/pending-generation", () => ({
@@ -756,6 +758,36 @@ describe("Index skip to editor", () => {
     expect(mocks.createDesign).toHaveBeenCalledTimes(2);
     expect(mocks.navigate).toHaveBeenCalledTimes(1);
     expect(mocks.navigate).toHaveBeenCalledWith("/design/design-2");
+  });
+
+  it("routes attachment-only full-app requests to the agent for classification", async () => {
+    mocks.anStudio = true;
+    mocks.fullAppBuilding = true;
+    await act(async () => root.render(<Index />));
+    const file = {
+      path: "brief.pdf",
+      originalName: "brief.pdf",
+      filename: "brief.pdf",
+      type: "application/pdf",
+      size: 100,
+      textContent: "Build a page from this brief.",
+    };
+
+    await act(async () => {
+      await mocks.promptProps?.onSubmit(
+        "Use the attached context.",
+        [file],
+        {},
+      );
+    });
+
+    expect(mocks.sendToDesignAgentChat).toHaveBeenCalledWith(
+      expect.objectContaining({
+        message: "Use the attached context.",
+        context: expect.stringContaining("Build a page from this brief."),
+      }),
+    );
+    expect(mocks.createDesign).not.toHaveBeenCalled();
   });
 
   it("copies the chosen template with no system link", async () => {

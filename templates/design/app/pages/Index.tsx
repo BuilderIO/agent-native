@@ -1040,6 +1040,23 @@ export default function Index() {
         }
       };
 
+      if (attachmentOnly && newDesignMode === "app") {
+        setNewDesignHandoffPending(true);
+        sendToDesignAgentChat({
+          message,
+          context: [
+            "The user chose to build a full app from the attached document.",
+            fileContext,
+            ATTACHMENT_ONLY_DIRECTIVE,
+            "If the attachment is a task asking for a full app, create a design and call create-builder-app with its instructions. If it is reference material or unclear, summarize it and ask what the user wants before creating anything.",
+          ].join("\n\n"),
+          submit: true,
+        });
+        homeSuggestionPromptSourceRef.current = false;
+        homeSuggestionPromptTextRef.current = null;
+        return;
+      }
+
       if (selectedTemplate && newDesignMode === "design") {
         setNewDesignHandoffPending(true);
         const title =
@@ -1142,11 +1159,7 @@ export default function Index() {
         newDesignMode === "app" &&
         !attachmentOnly
       ) {
-        const appPrompt = [
-          message,
-          ...(attachmentOnly ? [ATTACHMENT_ONLY_DIRECTIVE] : []),
-          fileContext,
-        ]
+        const appPrompt = [message, fileContext]
           .filter(Boolean)
           .join("\n\n");
         try {
@@ -1245,8 +1258,7 @@ export default function Index() {
       }
 
       if (
-        (!(fullAppBuildingEnabled && newDesignMode === "app") ||
-          attachmentOnly) &&
+        !(fullAppBuildingEnabled && newDesignMode === "app") &&
         options.contextItems
       )
         acceptHomeContext.current(options.contextItems);
