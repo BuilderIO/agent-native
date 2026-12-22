@@ -166,7 +166,7 @@ describe("human review artifact links", () => {
         hostname: "beta.design.agent-native.com",
       }),
     ).toBe(
-      "https://beta.design.agent-native.com/design/design-1?editorView=overview&reviewPreview=1&thread=thread-1&agentSidebar=open",
+      "https://beta.design.agent-native.com/design/design-1?editorView=overview&reviewPreview=1&agentThread=thread-1&agentSidebar=open",
     );
 
     expect(
@@ -899,7 +899,9 @@ describe("ObservabilityDashboard human review", () => {
       runPicker.dispatchEvent(new Event("change", { bubbles: true }));
     });
     expect(
-      reviewDetail("run-1")?.querySelector('a[href*="thread=thread-older"]'),
+      reviewDetail("run-1")?.querySelector(
+        'a[href*="agentThread=thread-older"]',
+      ),
     ).toBeTruthy();
     const summaryButtons = Array.from(
       container.querySelectorAll<HTMLButtonElement>(
@@ -1728,7 +1730,7 @@ describe("ObservabilityDashboard human review", () => {
         ?.textContent,
     ).toBe("bob@example.test");
     expect(
-      reviewDetail("run-2")?.querySelector('a[href*="thread=thread-2"]'),
+      reviewDetail("run-2")?.querySelector('a[href*="agentThread=thread-2"]'),
     ).toBeNull();
   });
 
@@ -2406,11 +2408,11 @@ describe("ObservabilityDashboard human review", () => {
     expect(email?.textContent).toBe("alice@example.test");
     expect(email?.parentElement?.lastElementChild).toBe(email);
     const threadLink = detail.querySelector<HTMLAnchorElement>(
-      'a[href*="thread=thread-1"]',
+      'a[href*="agentThread=thread-1"]',
     );
     expect(threadLink?.getAttribute("aria-label")).toBeTruthy();
     const threadUrl = new URL(threadLink!.href);
-    expect(threadUrl.searchParams.get("thread")).toBe("thread-1");
+    expect(threadUrl.searchParams.get("agentThread")).toBe("thread-1");
     expect(threadUrl.searchParams.get("agentSidebar")).toBe("open");
     const summarizeButton = detail.querySelector<HTMLButtonElement>(
       '[aria-label="Summarize with agent"]',
@@ -2594,7 +2596,7 @@ describe("ObservabilityDashboard human review", () => {
     expect(designLink).toBeTruthy();
     const designUrl = new URL(designLink!.href);
     expect(designUrl.searchParams.get("reviewPreview")).toBe("1");
-    expect(designUrl.searchParams.get("thread")).toBe("thread-summary");
+    expect(designUrl.searchParams.get("agentThread")).toBe("thread-summary");
     expect(designUrl.searchParams.get("agentSidebar")).toBe("open");
     expect(
       detail.querySelector("[data-review-author-email]")?.textContent,

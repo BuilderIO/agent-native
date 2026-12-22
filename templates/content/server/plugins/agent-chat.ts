@@ -4,6 +4,7 @@ import {
   loadActionsFromStaticRegistry,
 } from "@agent-native/core/server";
 import { assertAccess } from "@agent-native/core/sharing";
+import { setAutomationEventGate } from "@agent-native/core/triggers";
 import { and, eq } from "drizzle-orm";
 
 import actionsRegistry from "../../.generated/actions-registry.js";
@@ -12,6 +13,7 @@ import { QUIET_AGENT_RUN_SCOPE_TYPES } from "../../shared/quiet-agent-runs.js";
 import { getDb, schema } from "../db/index.js";
 import { CHATGPT_DIRECTORY_PROFILE } from "../lib/chatgpt-directory-tools.js";
 import { resolveCommentAiActionSurface } from "../lib/comment-ai.js";
+import { contentRecordAutomationGate } from "../lib/content-record-automation-gate.js";
 import { requireCreatedPageLinks } from "../lib/created-page-links.js";
 import {
   documentChatStartVersionId,
@@ -21,6 +23,8 @@ import {
   publicDocumentExtraContext,
   resolvePublicViewerOwner,
 } from "../lib/public-documents.js";
+
+setAutomationEventGate(contentRecordAutomationGate);
 
 const INJECTED_INITIAL_TOOL_NAMES = [
   "provider-api-catalog",
@@ -215,6 +219,8 @@ export default createAgentChatPlugin({
 The current screen is already included as bounded context on every message. Do not call view-screen at the start of a turn or repeatedly; call it only when that context is stale. Its document body is a preview, so call get-document when the full page content is required.
 
 The screen's contextPath names the pages above the open page by title and description only. Before you draft or rewrite on a page, also call get-document on the pages above it whose text could say how to write there, such as a folder page with writing rules, and follow them. Skip this for small fixes such as a typo. Where the person's message asks for something different, the message wins.
+
+When the screen or get-document says pagesAboveLeftOut, the person left the pages above out of this chat: don't read them unless they ask. When it says parentNotShared, the page it's in isn't shared with the person, so you can't read it or any page above it, including writing rules there. If such rules would matter for the request, say so without guessing what they say or naming the page.
 
 Some less-common tool schemas are loaded on demand. Use tool-search with a specific query when you need a capability that is not already available as a direct tool.
 

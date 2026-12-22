@@ -81,6 +81,16 @@ export function isLiveCopyDecision(
   );
 }
 
+export function suggestionWriteIntentId(
+  suggestion: Pick<ResourceSuggestion, "id" | "createdAt" | "updatedAt">,
+  reopening: boolean | undefined,
+) {
+  if (reopening) return `${suggestion.id}:reopened:${suggestion.updatedAt}`;
+  return suggestion.updatedAt === suggestion.createdAt
+    ? suggestion.id
+    : `${suggestion.id}:accepted:${suggestion.updatedAt}`;
+}
+
 /**
  * Ranges of accepted suggestions saved from the same before-text, with the
  * text each wrote there. Proposals list their members as siblings, so
@@ -240,7 +250,9 @@ export async function acceptOnLiveCopy<T>(
   const syncEvent = {
     source: "action",
     type: "change",
-    key: "decide-resource-suggestion",
+    key: context.reopening
+      ? "reopen-resource-suggestion"
+      : "decide-resource-suggestion",
     owner: context.suggestion.ownerEmail ?? undefined,
     orgId: context.suggestion.orgId ?? undefined,
     resourceType: context.resourceType,
@@ -252,13 +264,18 @@ export async function acceptOnLiveCopy<T>(
     await editContentLiveCopy(context.resourceId, {
       cause: {
         ctx: context.ctx as ActionRunContext | undefined,
-        operation: "accept-suggestion",
+        operation: context.reopening
+          ? "reopen-suggestion"
+          : "accept-suggestion",
         origin: "suggestion",
         // A stale save across the accept merges only past a recorded intent.
         intent: {
           intent: {
             writerId: `suggestion:${page.ownerEmail}`,
-            operationId: context.suggestion.id,
+            operationId: suggestionWriteIntentId(
+              context.suggestion,
+              context.reopening,
+            ),
           },
         },
       },

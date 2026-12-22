@@ -11,7 +11,7 @@ import {
 const app: DesignFusionApp = {
   projectId: "proj_1",
   branchName: "sunny-meadow",
-  editorUrl: "https://builder.io/app/projects/proj_1/sunny-meadow",
+  draftBranchId: "branch_1",
   previewUrl: "https://proj-1-sunny-meadow.builderio.xyz",
   status: "ready",
   createdAt: "2026-07-03T00:00:00.000Z",

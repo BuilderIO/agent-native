@@ -416,6 +416,7 @@ function CanvasForm({
           <div className="flex shrink-0 items-center gap-2">
             <ShareFormButton
               form={shareTarget}
+              formName={form.viewName}
               open={shareOpen}
               onOpenChange={setShareOpen}
             />

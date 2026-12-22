@@ -9,11 +9,26 @@ import {
   AppShell,
   AppShellCanvas,
 } from "@agent-native/toolkit/ui/base-ui/app-shell";
+import { useState, type ReactNode } from "react";
 
-<AppShell sidebarCollapsed={collapsed} onSidebarCollapsedChange={setCollapsed}>
-  {sidebar}
-  <AppShellCanvas>{page}</AppShellCanvas>
-</AppShell>;
+export function AppShellExample({
+  sidebar,
+  page,
+}: {
+  sidebar: ReactNode;
+  page: ReactNode;
+}) {
+  const [collapsed, setCollapsed] = useState(false);
+  return (
+    <AppShell
+      sidebarCollapsed={collapsed}
+      onSidebarCollapsedChange={setCollapsed}
+    >
+      {sidebar}
+      <AppShellCanvas>{page}</AppShellCanvas>
+    </AppShell>
+  );
+}
 ```
 
 See [Sidebar](?path=/docs/patterns-sidebar--docs) for arranging the brand, navigation and footer inside the rail.

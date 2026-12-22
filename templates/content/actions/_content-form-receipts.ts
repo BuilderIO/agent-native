@@ -2,10 +2,11 @@ import { createHash } from "node:crypto";
 
 import { fail } from "@agent-native/core/action";
 import { buildDeepLink } from "@agent-native/core/server";
-import { and, count, desc, eq, gte } from "drizzle-orm";
+import { and, count, desc, eq, gt, gte, lte } from "drizzle-orm";
 import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
+import { CONTENT_FORM_ANSWERS_PER_HOUR } from "../server/lib/content-record-events.js";
 import { firstRow } from "../server/lib/first-row.js";
 import {
   contentFormReceiptAnswerSchema,
@@ -136,6 +137,28 @@ export async function countRecentContentFormSubmissions(
       ),
     );
   return rows.reduce((total, row) => total + row.total, 0);
+}
+
+export async function contentFormOverHourlyLimit(
+  db: ContentDb,
+  form: ContentFormIdentity,
+  audience: string | null,
+  answeredAt: string,
+): Promise<boolean> {
+  if (audience === null || audience === "organization") return false;
+  const since = new Date(Date.parse(answeredAt) - 60 * 60_000).toISOString();
+  const answers = await db
+    .select({ id: schema.contentFormSubmissions.id })
+    .from(schema.contentFormSubmissions)
+    .where(
+      and(
+        formSubmissionsWhere(form),
+        gt(schema.contentFormSubmissions.createdAt, since),
+        lte(schema.contentFormSubmissions.createdAt, answeredAt),
+      ),
+    )
+    .limit(CONTENT_FORM_ANSWERS_PER_HOUR + 1);
+  return answers.length > CONTENT_FORM_ANSWERS_PER_HOUR;
 }
 
 export function readStoredContentFormReceipt(

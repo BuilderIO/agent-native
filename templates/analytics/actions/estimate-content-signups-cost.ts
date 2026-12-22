@@ -6,6 +6,7 @@ import {
 import { z } from "zod";
 
 import { dryRunQuerySchema } from "../server/lib/bigquery.js";
+import { bigQueryTableSchema } from "../server/lib/content-metrics/config.js";
 import { ContentStepStop } from "../server/lib/content-metrics/step.js";
 import {
   agentNativeSignupsSource,
@@ -40,9 +41,15 @@ export default defineAction({
       .enum(["signups", "agent_native_signups"])
       .default("signups")
       .describe("Which signups step to estimate."),
+    blogPageviewsTable: bigQueryTableSchema
+      .optional()
+      .describe(
+        "Signups only: price the join as if this every-pageview table (project.dataset.table) were saved as blogPageviewsTable, which adds signups influenced. Nothing is saved; set it and the new maxBytesBilled together with configure-content-collection.",
+      ),
   }),
   readOnly: true,
-  run: async ({ step }, ctx) => {
+  mcpTool: "search",
+  run: async ({ step, blogPageviewsTable }, ctx) => {
     const admin = await requireAnalyticsAdminContext({
       userEmail: getRequestUserEmail() || ctx?.userEmail,
       orgId: getRequestOrgId() || ctx?.orgId || null,
@@ -83,7 +90,10 @@ export default defineAction({
       } catch (error) {
         notSetUpFailure(error);
       }
-      query = buildSignupsQuery(tables, now);
+      query = buildSignupsQuery(
+        blogPageviewsTable ? { ...tables, blogPageviewsTable } : tables,
+        now,
+      );
       maxBytesBilled = collection.config.signups.maxBytesBilled;
     }
     const estimate = await dryRunQuerySchema(query.sql);

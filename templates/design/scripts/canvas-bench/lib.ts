@@ -13,6 +13,18 @@ import { tmpdir } from "node:os";
 import type { Page } from "@playwright/test";
 
 export const VIEWPORT = { width: 1280, height: 720 };
+
+export function parseViewport(raw: string): { width: number; height: number } {
+  const match = /^(\d+)x(\d+)$/.exec(raw);
+  const width = match ? Number(match[1]) : 0;
+  const height = match ? Number(match[2]) : 0;
+  if (width < 320 || height < 240) {
+    throw new Error(
+      `--viewport must be <width>x<height> in CSS px, at least 320x240, got ${raw}`,
+    );
+  }
+  return { width, height };
+}
 export const DEVICE_SCALE_FACTOR = 2;
 export const MAX_WHEEL_TICKS_PER_LEG = 1500;
 export const WHEEL_DELTA_Y = 120;
@@ -24,6 +36,7 @@ export const LONG_FRAME_MS = 50;
 export const MIN_CAMERA_TRAVEL_PX = 100;
 export const IDLE_SAMPLE_MS = 1000;
 export const CHECKPOINT_LOAD_WAIT_MS = 3000;
+export const GESTURE_END_TAIL_MS = 300;
 
 export const CONSTANTS = {
   MAX_WHEEL_TICKS_PER_LEG,
@@ -44,6 +57,13 @@ export class SanityFailure extends Error {
   }
 }
 
+export class RendererCrash extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = "RendererCrash";
+  }
+}
+
 export type ClearArea = {
   left: number;
   top: number;
@@ -54,6 +74,7 @@ export type BenchHook = {
   longFrames: number[];
   frames: number[];
   sampling: boolean;
+  firstFrameAt: number | null;
   focus: { lostFocus: boolean; hidden: boolean; blurs: number };
   clearArea: () => ClearArea | null;
 };
@@ -83,6 +104,7 @@ declare global {
     __idleBusy?: IdleBusy;
     __idleBusyObserver?: PerformanceObserver;
     __livePeak?: LivePeak;
+    __replayInput?: { wheel: number; pointerdown: number; pointermove: number };
   }
 }
 
@@ -132,6 +154,9 @@ export type ActionContext = {
     headless: boolean;
     screenshots: ScreenshotMode;
     video: boolean;
+    trace: string | null;
+    traceWindow: string | undefined;
+    traceWheelDelta: number;
   };
   constants: typeof CONSTANTS;
   readBoardExtent(): Promise<BoardExtent | null>;
@@ -147,6 +172,7 @@ export type CanvasBenchAction = {
   name: string;
   ownsNavigation?: boolean;
   mutatesDesign?: boolean;
+  leavesDesignDirty?: boolean;
   run(ctx: ActionContext): Promise<ActionResult>;
 };
 
@@ -543,4 +569,163 @@ export function acquireBenchLock(command: string): () => void {
   };
   process.on("exit", release);
   return release;
+}
+
+export async function measureSettleMs(
+  page: Page,
+  since: number,
+  budgetMs: number,
+): Promise<number | null> {
+  while (performance.now() - since < budgetMs) {
+    const state = await readVisibleScreens(page);
+    if (state.visible > 0 && state.loaded === state.visible) {
+      return performance.now() - since;
+    }
+    await page.waitForTimeout(50);
+  }
+  return null;
+}
+
+const ZOOM_TOLERANCE = 0.08;
+const ZOOM_NOTCH_DELTA = 120;
+const ZOOM_TICK_INTERVAL_MS = 40;
+const MAX_ZOOM_ATTEMPTS = 6;
+
+export async function zoomTo(ctx: ActionContext, target: number) {
+  const { page, run } = ctx;
+  const clear = await ctx.clearArea();
+  if (!clear) ctx.fail(`run ${run}: no canvas area to zoom in`);
+  await page.mouse.move(clear.left + 40, clear.top + 40);
+  let logPerTick = 0.05;
+  for (let attempt = 0; attempt < MAX_ZOOM_ATTEMPTS; attempt += 1) {
+    const before = await waitForCameraRest(page);
+    if (Math.abs(before.scale / target - 1) <= ZOOM_TOLERANCE) {
+      return before.scale;
+    }
+    const ticks = Math.min(
+      150,
+      Math.max(
+        1,
+        Math.round(Math.abs(Math.log(target / before.scale)) / logPerTick),
+      ),
+    );
+    const sign = before.scale > target ? 1 : -1;
+    await page.keyboard.down("Control");
+    try {
+      for (let tick = 0; tick < ticks; tick += 1) {
+        await page.mouse.wheel(0, sign * ZOOM_NOTCH_DELTA);
+        await page.waitForTimeout(ZOOM_TICK_INTERVAL_MS);
+      }
+    } finally {
+      await page.keyboard.up("Control");
+    }
+    const after = await waitForCameraRest(page);
+    const moved = Math.abs(Math.log(after.scale / before.scale));
+    if (moved > 1e-3) logPerTick = moved / ticks;
+  }
+  const end = await waitForCameraRest(page);
+  if (Math.abs(end.scale / target - 1) > ZOOM_TOLERANCE) {
+    ctx.fail(
+      `run ${run}: zoom settled at ${round(end.scale * 100)}%, not within ${ZOOM_TOLERANCE * 100}% of ${target * 100}% (the canvas minimum may clamp it)`,
+    );
+  }
+  return end.scale;
+}
+
+const SCREEN_IFRAME_SELECTOR =
+  "iframe[data-design-preview-iframe], iframe[data-screen-static-preview]";
+const LOAD_BURST_WINDOW_MS = 100;
+
+declare global {
+  interface Window {
+    __screenLoads?: { added: number[]; disconnect: () => void };
+  }
+}
+
+export type ScreenLoadWindow = { from: number; to: number };
+
+async function installScreenLoadObserver(page: Page, selector: string) {
+  await page.evaluate((sel) => {
+    const state = { added: [] as number[] };
+    const observer = new MutationObserver((records) => {
+      const now = performance.now();
+      for (const record of records) {
+        record.addedNodes.forEach((node) => {
+          if (!(node instanceof Element)) return;
+          const hits =
+            (node.matches(sel) ? 1 : 0) + node.querySelectorAll(sel).length;
+          for (let i = 0; i < hits; i += 1) state.added.push(now);
+        });
+      }
+    });
+    observer.observe(document, { childList: true, subtree: true });
+    window.__screenLoads = {
+      added: state.added,
+      disconnect: () => observer.disconnect(),
+    };
+  }, selector);
+}
+
+export const pageNow = (page: Page): Promise<number> =>
+  page.evaluate(() => performance.now());
+
+export const countInWindows = (times: number[], windows: ScreenLoadWindow[]) =>
+  times.filter((t) => windows.some((w) => t >= w.from && t <= w.to)).length;
+
+export const maxLoadsInWindow = (times: number[], windowMs: number) => {
+  const sorted = [...times].sort((a, b) => a - b);
+  let max = 0;
+  for (const [i, start] of sorted.entries()) {
+    let inWindow = 0;
+    for (const time of sorted.slice(i)) {
+      if (time - start > windowMs) break;
+      inWindow += 1;
+    }
+    max = Math.max(max, inWindow);
+  }
+  return max;
+};
+
+export type ScreenLoadTracker = {
+  finish(): Promise<{
+    extra: Record<string, number>;
+    added: number[];
+  }>;
+};
+
+export async function trackScreenLoads(
+  ctx: ActionContext,
+): Promise<ScreenLoadTracker> {
+  const { page, sampler } = ctx;
+  await installScreenLoadObserver(page, SCREEN_IFRAME_SELECTOR);
+  const windows: ScreenLoadWindow[] = [];
+  const start = sampler.start.bind(sampler);
+  const stop = sampler.stop.bind(sampler);
+  sampler.start = async () => {
+    await start();
+    windows.push({ from: await pageNow(page), to: Infinity });
+  };
+  sampler.stop = async () => {
+    for (const open of windows.slice(-1)) open.to = await pageNow(page);
+    return stop();
+  };
+  return {
+    async finish() {
+      sampler.start = start;
+      sampler.stop = stop;
+      const observed = await page.evaluate(() => {
+        window.__screenLoads?.disconnect();
+        return window.__screenLoads?.added;
+      });
+      if (!observed) ctx.fail("screen load observer vanished from the page");
+      const added = observed.filter((t) => countInWindows([t], windows));
+      return {
+        added,
+        extra: {
+          screenLoadsDuringAction: added.length,
+          maxScreenLoadsIn100ms: maxLoadsInWindow(added, LOAD_BURST_WINDOW_MS),
+        },
+      };
+    },
+  };
 }

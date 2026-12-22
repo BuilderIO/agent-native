@@ -8,12 +8,13 @@ import {
 } from "@agent-native/design-system";
 import { Select as BaseSelect } from "@base-ui/react/select";
 import { useRender } from "@base-ui/react/use-render";
-import { IconCheck, IconChevronDown } from "@tabler/icons-react";
+import { CheckIcon, ChevronDownIcon } from "@radix-ui/react-icons";
 import * as React from "react";
 
 import { inheritedName, type AccessibleName } from "./accessible-name.js";
 import { scopePortal } from "./overlay-scope.js";
 import { partClassName } from "./part-class.js";
+import { usePopupSize } from "./popup-size.js";
 import { splitPositionerProps } from "./positioning.js";
 import { splitProps } from "./props.js";
 import { activeElementInRoot } from "./surface-target.js";
@@ -124,7 +125,10 @@ const SelectValue = React.forwardRef<HTMLSpanElement, BaseSelect.Value.Props>(
 SelectValue.displayName = "SelectValue";
 
 export interface SelectTriggerProps
-  extends Omit<BaseSelect.Trigger.Props, "color">, SelectTriggerOwnProps {}
+  extends Omit<BaseSelect.Trigger.Props, "color">, SelectTriggerOwnProps {
+  /** An icon before the value, sized and tinted by the trigger. */
+  icon?: React.ReactNode;
+}
 
 /**
  * The button that shows the selected value and opens the list, with a chevron
@@ -133,7 +137,7 @@ export interface SelectTriggerProps
  * @import import { SelectTrigger } from "@agent-native/toolkit/ui/base-ui/select";
  */
 const SelectTrigger = React.forwardRef<HTMLButtonElement, SelectTriggerProps>(
-  (props, ref) => {
+  ({ icon, ...props }, ref) => {
     const [attributes, { className, children, ...rest }] = splitProps(
       selectTriggerProps,
       props,
@@ -151,9 +155,14 @@ const SelectTrigger = React.forwardRef<HTMLButtonElement, SelectTriggerProps>(
           data-size={size}
           className={partClassName("select-trigger", className)}
         >
+          {icon ? (
+            <span className="select-leading" aria-hidden>
+              {icon}
+            </span>
+          ) : null}
           {children}
           <BaseSelect.Icon className="select-icon">
-            <IconChevronDown />
+            <ChevronDownIcon />
           </BaseSelect.Icon>
         </BaseSelect.Trigger>
       ),
@@ -206,7 +215,8 @@ const SelectPopup = React.forwardRef<HTMLDivElement, SelectPopupProps>(
       },
     ] = splitProps(selectPopupProps, props);
     const [positioner, popup] = splitPositionerProps(rest);
-    const { size, name, listRef } = React.useContext(SelectContext);
+    const { size: rootSize, name, listRef } = React.useContext(SelectContext);
+    const size = usePopupSize() ?? rootSize;
     return (
       <SelectPortal container={container}>
         <BaseSelect.Positioner
@@ -275,7 +285,7 @@ const SelectItem = React.forwardRef<HTMLDivElement, BaseSelect.Item.Props>(
       {...props}
     >
       <BaseSelect.ItemIndicator className="select-item-indicator">
-        <IconCheck />
+        <CheckIcon />
       </BaseSelect.ItemIndicator>
       <BaseSelect.ItemText className="select-item-text">
         {children}

@@ -215,6 +215,10 @@ function isGeneratedShaderRuntime(source: string, native: boolean): boolean {
 // the click path. Sized to the board's live-editor pool.
 const runtimeScriptsByContent = memoizeByContent(32, parseRuntimeScripts);
 
+export function clearShaderRuntimeScriptCache(): void {
+  runtimeScriptsByContent.clear();
+}
+
 function inspectRuntimeScripts(html: string): readonly RuntimeScript[] {
   if (
     !html.includes(NATIVE_RUNTIME_ATTR) &&
@@ -293,7 +297,9 @@ function insertShaderRuntime(html: string, tag: string): string {
 
 export function ensureNativeShaderRuntime(html: string): string {
   const tag = `<script ${NATIVE_RUNTIME_ATTR} data-runtime-version="2">\n${NATIVE_SHADER_RUNTIME_SOURCE}\n</script>`;
-  const scripts = inspectRuntimeScripts(html).filter((script) => script.native);
+  const scripts = html.includes(NATIVE_RUNTIME_ATTR)
+    ? inspectRuntimeScripts(html).filter((script) => script.native)
+    : [];
   if (scripts.length > 1 || scripts.some((script) => !script.verified))
     throw new Error("Native shader runtime marker has unrecognized content");
   const existing = scripts[0];

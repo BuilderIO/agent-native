@@ -16,6 +16,7 @@ import {
   resolveDatabaseForSourceMutation,
 } from "./_database-source-utils.js";
 import { getContentDatabaseResponse } from "./_database-utils.js";
+import { isLocalCollectionSource, localRowValues } from "./_federation-join.js";
 import { suggestJoinKey } from "./_join-suggestion.js";
 import { readLocalTableEntries } from "./_local-table-source.js";
 
@@ -38,6 +39,7 @@ export default defineAction({
   }),
   http: { method: "GET" },
   readOnly: true,
+  mcpTool: "search",
   run: async (args): Promise<SuggestSourceJoinKeyResponse> => {
     const database = await resolveDatabaseForSourceMutation(args);
     if (!database) throw new Error("Database not found.");
@@ -45,26 +47,21 @@ export default defineAction({
     if (!access) throw new Error(`Database "${database.id}" not found`);
 
     const primary = await getContentDatabaseSourceSnapshot(database);
-    const primaryValues = primary
-      ? primary.rows
-          .map((row) => row.sourceValues)
-          .filter((values): values is Record<string, DocumentPropertyValue> =>
-            Boolean(values),
-          )
-          .slice(0, args.sampleLimit)
-      : (
-          await getContentDatabaseResponse(database.id, {
-            limit: args.sampleLimit,
-            offset: 0,
-          })
-        ).items.map((item) => ({
-          title: item.document.title ?? "",
-          ...Object.fromEntries(
-            item.properties
-              .filter((property) => !!property.definition.id)
-              .map((property) => [property.definition.id, property.value]),
-          ),
-        }));
+    const primaryValues =
+      primary && !isLocalCollectionSource(primary)
+        ? primary.rows
+            .map((row) => row.sourceValues)
+            .filter((values): values is Record<string, DocumentPropertyValue> =>
+              Boolean(values),
+            )
+            .slice(0, args.sampleLimit)
+        : (
+            await getContentDatabaseResponse(database.id, {
+              limit: args.sampleLimit,
+              offset: 0,
+              includeSources: false,
+            })
+          ).items.map(localRowValues);
 
     let secondaryValues: Record<string, DocumentPropertyValue>[];
     if (args.candidateSourceType === "notion-database") {
@@ -100,7 +97,23 @@ export default defineAction({
       secondaryValues = [];
     }
 
-    const suggestion = suggestJoinKey({ primaryValues, secondaryValues });
+    const saved =
+      primary && isLocalCollectionSource(primary)
+        ? primary.metadata.federation
+        : null;
+    const suggestion = suggestJoinKey({
+      ...(saved?.role === "primary"
+        ? {
+            fixedPrimary: {
+              keyField: saved.keyField,
+              normalizationFormula: saved.join.normalizationFormula,
+            },
+          }
+        : {}),
+      primaryValues,
+      secondaryValues,
+      requireUnique: !primary || isLocalCollectionSource(primary),
+    });
     if (!suggestion) {
       return {
         state: "no-overlap",

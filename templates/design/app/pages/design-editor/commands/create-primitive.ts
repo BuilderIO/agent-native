@@ -1,7 +1,8 @@
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import { buildCodeLayerProjection } from "@shared/code-layer";
 import type { Dispatch, RefObject, SetStateAction } from "react";
-import { toast } from "sonner";
 
+import { armPendingTextCapture } from "@/components/design/design-canvas/pending-text-capture";
 import type {
   CanvasPrimitiveInsert,
   ScreenProjectionNodeIdentity,
@@ -281,7 +282,10 @@ export function runCreatePrimitive(
       },
     );
     if (!temporaryDocument) {
-      toast.error(t("designEditor.toasts.primitiveInsertFailed"));
+      toast.add({
+        type: "error",
+        title: t("designEditor.toasts.primitiveInsertFailed"),
+      });
       return false;
     }
     const enrichedDocument =
@@ -301,11 +305,22 @@ export function runCreatePrimitive(
         : temporaryDocument;
     const insertedHtml = extractCanvasPrimitiveHtml(enrichedDocument, nodeId);
     if (!insertedHtml) {
-      toast.error(t("designEditor.toasts.primitiveInsertFailed"));
+      toast.add({
+        type: "error",
+        title: t("designEditor.toasts.primitiveInsertFailed"),
+      });
       return false;
     }
     pendingTextEditNodeIdRef.current =
       primitive.kind === "text" ? nodeId : null;
+    if (primitive.kind === "text") {
+      // Arm the keystroke capture now, at request time: creation completes
+      // through an async insert effect, and characters typed in that window
+      // have nowhere to land until primitive-created adopts this capture.
+      armPendingTextCapture({ owner: targetFile.id, atRequest: true }).bind(
+        nodeId,
+      );
+    }
     runtimeStructureInsertRevisionRef.current += 1;
     setRuntimeStructureInsertRequest({
       requestId: runtimeStructureInsertRevisionRef.current,
@@ -326,7 +341,10 @@ export function runCreatePrimitive(
     primitive: insertionPrimitive,
   });
   if (hostLayout.status === "stale") {
-    toast.error(t("designEditor.toasts.primitiveInsertFailed"));
+    toast.add({
+      type: "error",
+      title: t("designEditor.toasts.primitiveInsertFailed"),
+    });
     return false;
   }
   const insertedContent = appendCanvasPrimitiveToHtml(
@@ -359,7 +377,10 @@ export function runCreatePrimitive(
     },
   );
   if (!insertedContent) {
-    toast.error(t("designEditor.toasts.primitiveInsertFailed"));
+    toast.add({
+      type: "error",
+      title: t("designEditor.toasts.primitiveInsertFailed"),
+    });
     return false;
   }
   const rawNextContent =
@@ -386,7 +407,10 @@ export function runCreatePrimitive(
       fileType: targetFile.fileType,
     });
   } catch {
-    toast.error(t("designEditor.toasts.primitiveInsertFailed"));
+    toast.add({
+      type: "error",
+      title: t("designEditor.toasts.primitiveInsertFailed"),
+    });
     return false;
   }
   const nextContent = canonicalPreparation.content;
@@ -493,6 +517,15 @@ export function runCreatePrimitive(
     pendingTextEditNodeIdRef.current = acceptedNode
       ? (acceptedNode.dataAttributes["data-agent-native-node-id"] ?? null)
       : null;
+    if (acceptedNode) {
+      const acceptedTextNodeId =
+        acceptedNode.dataAttributes["data-agent-native-node-id"];
+      if (acceptedTextNodeId) {
+        armPendingTextCapture({ owner: targetFile.id, atRequest: true }).bind(
+          acceptedTextNodeId,
+        );
+      }
+    }
   } else {
     pendingTextEditNodeIdRef.current = null;
   }

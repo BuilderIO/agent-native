@@ -21,6 +21,7 @@ export interface FilterInTheWay {
   fields: readonly FilterField<never>[];
   state: FilterState;
   nameLabel: string;
+  viewerEmail: string;
   onOpenLine: (id: string) => void;
 }
 
@@ -37,6 +38,7 @@ export function filtersHidingRow(
   state: FilterState,
   properties: DocumentProperty[],
   nameLabel: string,
+  viewerEmail = "",
 ): FilterItem[] {
   return state.items.filter((item) => {
     const filters = kitStateToContentFilters(
@@ -45,8 +47,15 @@ export function filtersHidingRow(
       { nameLabel },
     );
     return (
-      applyDatabaseView([row], properties, "", filters, [], state.mode)
-        .length === 0
+      applyDatabaseView(
+        [row],
+        properties,
+        "",
+        filters,
+        [],
+        state.mode,
+        viewerEmail,
+      ).length === 0
     );
   });
 }
@@ -68,23 +77,27 @@ export function DatabaseFilterInTheWay({ way }: { way: FilterInTheWay }) {
           {dbText("filterRowHiddenBy", {
             row: row.document.title || dbText("untitled"),
           })}{" "}
-          {filtersHidingRow(row, way.state, way.properties, way.nameLabel).map(
-            (item, index) => (
-              <Fragment key={item.id}>
-                {index > 0 ? ` ${dbText("filterAnd")} ` : null}
-                <button
-                  type="button"
-                  className="rounded-sm text-foreground underline decoration-dotted underline-offset-2 hover:decoration-solid focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
-                  onClick={() => {
-                    const id = filterItemRules(item)[0]?.id;
-                    if (id) way.onOpenLine(id);
-                  }}
-                >
-                  {name(item)}
-                </button>
-              </Fragment>
-            ),
-          )}
+          {filtersHidingRow(
+            row,
+            way.state,
+            way.properties,
+            way.nameLabel,
+            way.viewerEmail,
+          ).map((item, index) => (
+            <Fragment key={item.id}>
+              {index > 0 ? ` ${dbText("filterAnd")} ` : null}
+              <button
+                type="button"
+                className="rounded-sm text-foreground underline decoration-dotted underline-offset-2 hover:decoration-solid focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+                onClick={() => {
+                  const id = filterItemRules(item)[0]?.id;
+                  if (id) way.onOpenLine(id);
+                }}
+              >
+                {name(item)}
+              </button>
+            </Fragment>
+          ))}
         </span>
       ))}
       {way.more > 0 ? (

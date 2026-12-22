@@ -8,13 +8,6 @@ vi.mock("@agent-native/core/client/i18n", () => ({
   useT: () => (key: string) => key,
 }));
 
-vi.mock("@/components/ui/tooltip", () => ({
-  Tooltip: ({ children }: { children?: unknown }) => children as never,
-  TooltipTrigger: ({ children }: { children?: unknown }) => children as never,
-  TooltipContent: () => null,
-  TooltipProvider: ({ children }: { children?: unknown }) => children as never,
-}));
-
 const TOKEN_QUERY = vi.hoisted(() => ({
   isError: true,
   data: undefined as unknown,
@@ -66,14 +59,13 @@ describe("SizingField token menu", () => {
         </DesignColorTokensProvider>,
       ),
     );
-    const trigger = container.querySelector<HTMLButtonElement>(
-      'button[aria-label^="W sizing mode"]',
+    // oracle-change: the W field is the combobox (its chevron is decoration), so a click on the field opens the list
+    const field = container.querySelector<HTMLInputElement>(
+      'input[aria-label="W size in pixels"]',
     );
-    if (!trigger) throw new Error("missing sizing trigger");
+    if (!field) throw new Error("missing W field");
     await act(async () => {
-      trigger.dispatchEvent(
-        new PointerEvent("pointerdown", { bubbles: true, button: 0 }),
-      );
+      field.click();
     });
 
     expect(document.body.textContent).toContain(

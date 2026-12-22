@@ -17,32 +17,62 @@ export default {
     },
   },
 } satisfies Meta;
+const colors = [
+  ["Brand", "var(--brand-9)"],
+  ["Canvas", "var(--surface-canvas)"],
+  ["Raised", "var(--surface-raised)"],
+];
+
+function Swatches() {
+  return colors.map(([name, paint]) => (
+    <Inline key={name} gap={2} className="text-sm">
+      <ColorSwatch value={paint} />
+      {name}
+    </Inline>
+  ));
+}
+
 export const Responsive: StoryObj = {
   render: () => (
-    <Grid
-      render={<section aria-label="Color tokens" />}
-      columns="repeat(auto-fit, minmax(min(100%, 12rem), 1fr))"
-      gap={3}
-    >
-      {[
-        ["Brand", "var(--brand-9)"],
-        ["Canvas", "var(--surface-canvas)"],
-        ["Raised", "var(--surface-raised)"],
-      ].map(([name, paint]) => (
-        <Stack
-          key={name}
-          render={<article />}
-          gap={3}
-          className="rounded-card border border-line p-4"
-        >
-          <Inline gap={2} wrap>
-            <ColorSwatch value={paint} />
-            <h3 className="type-label">{name}</h3>
-          </Inline>
-          <code className="text-xs text-fg-muted">{paint}</code>
+    <Stack gap={5}>
+      <Grid columns="repeat(auto-fit, minmax(min(100%, 17rem), 1fr))" gap={5}>
+        <Stack gap={3}>
+          <h3 className="type-label">Stack</h3>
+          <Stack gap={2}>
+            <Swatches />
+          </Stack>
         </Stack>
-      ))}
-    </Grid>
+        <Stack gap={3}>
+          <h3 className="type-label">Inline</h3>
+          <Inline gap={4} wrap>
+            <Swatches />
+          </Inline>
+        </Stack>
+      </Grid>
+      <Stack gap={3}>
+        <h3 className="type-label">Grid</h3>
+        <Grid
+          render={<section aria-label="Color tokens" />}
+          columns="repeat(auto-fit, minmax(min(100%, 12rem), 1fr))"
+          gap={3}
+        >
+          {colors.map(([name, paint]) => (
+            <Stack
+              key={name}
+              render={<article />}
+              gap={3}
+              className="rounded-card border border-line p-4"
+            >
+              <Inline gap={2} wrap>
+                <ColorSwatch value={paint} />
+                <h3 className="type-label">{name}</h3>
+              </Inline>
+              <code className="text-xs text-fg-muted">{paint}</code>
+            </Stack>
+          ))}
+        </Grid>
+      </Stack>
+    </Stack>
   ),
   play: async ({ canvas }) => {
     const grid = canvas.getByRole("region", { name: "Color tokens" });

@@ -1,41 +1,14 @@
 import fs from "fs";
 import path from "path";
 
-import { isKeepWarmDeployEnabled, resolveKeepWarmSchedule } from "./build.js";
+import {
+  isKeepWarmDeployEnabled,
+  resolveKeepWarmConcurrency,
+  resolveKeepWarmSchedule,
+} from "./build.js";
 
 export const NETLIFY_WORKSPACE_KEEP_WARM_FUNCTION_NAME =
   "agent-native-workspace-keep-warm";
-
-const DEFAULT_KEEP_WARM_CONCURRENCY = 1;
-const MAX_KEEP_WARM_CONCURRENCY = 50;
-
-/**
- * How many server instances keep-warm holds warm per app.
- *
- * A Netlify function instance serves one request at a time, and opening an app
- * sends a burst of parallel framework reads (session, application state, org,
- * agent status, and so on). Every request in that burst that finds no idle
- * instance starts a cold one, so one warm instance barely helps. Warming several
- * instances at once keeps a pool that the first burst can land on.
- */
-export function resolveKeepWarmConcurrency(
-  env: NodeJS.ProcessEnv = process.env,
-): number {
-  const raw = env.AGENT_NATIVE_KEEP_WARM_CONCURRENCY?.trim();
-  if (!raw) return DEFAULT_KEEP_WARM_CONCURRENCY;
-  const parsed = Number(raw);
-  if (
-    !Number.isInteger(parsed) ||
-    parsed < 1 ||
-    parsed > MAX_KEEP_WARM_CONCURRENCY
-  ) {
-    throw new Error(
-      `AGENT_NATIVE_KEEP_WARM_CONCURRENCY must be a whole number from 1 to ` +
-        `${MAX_KEEP_WARM_CONCURRENCY}; got "${raw}".`,
-    );
-  }
-  return parsed;
-}
 
 export function workspaceKeepWarmHealthPaths(
   apps: string[],

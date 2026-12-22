@@ -10,5 +10,6 @@ export default defineAction({
   toolCallable: false,
   http: { method: "GET" },
   schema: z.object({ documentId: z.string().min(1) }),
+  mcpTool: "search",
   run: ({ documentId }) => listCommentAiRequests(documentId),
 });

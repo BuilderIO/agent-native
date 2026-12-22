@@ -2,13 +2,13 @@ import type { AgentApprovalRequest } from "@agent-native/agentkit/protocol";
 import { IconChevronDown, IconShieldCheck } from "@tabler/icons-react";
 import type { ReactNode } from "react";
 
-import { ActionButton, IconButton } from "../../../agentkit.js";
-import { COMPOSER_POPOVER_SURFACE_CLASS } from "../../../composer/popover-surface.js";
-import { Menu } from "../../../design-system/index.js";
+import { ActionButton, IconButton, Menu } from "../../../agentkit.js";
+import { Badge } from "../../../ui/base-ui/badge.js";
+import { ItemMedia } from "../../../ui/base-ui/item.js";
 import { cn } from "../../../utils.js";
-import { ActionCard } from "../../chat/chat/widgets/ActionCard.js";
 
 const SESSION_REPLAY_MASK_PROPS = { "data-an-mask": "" } as const;
+const STRUCTURED_APPROVAL_COPY = /(?:^|\n)\s*(?:```|\{|\[)/;
 
 export type ApprovalDecision = "approve" | "deny";
 
@@ -49,6 +49,71 @@ export function approvalRequestKind(
   return request.input ? "input" : "approval";
 }
 
+type ApprovalTranslate = (
+  key: string,
+  options?: Record<string, unknown>,
+) => string;
+
+function approvalToolLabel(toolName: unknown): string | undefined {
+  if (
+    typeof toolName !== "string" ||
+    !/^[A-Za-z0-9_][A-Za-z0-9._:-]*$/.test(toolName)
+  ) {
+    return undefined;
+  }
+
+  const name = toolName.startsWith("mcp__")
+    ? (toolName.split("__").filter(Boolean).at(-1) ?? toolName)
+    : toolName;
+  return name
+    .replace(/([a-z0-9])([A-Z])/g, "$1 $2")
+    .replace(/[._:-]+/g, " ")
+    .trim()
+    .toLowerCase();
+}
+
+export function toolApprovalQuestion(toolName: unknown, t?: ApprovalTranslate) {
+  const tool =
+    approvalToolLabel(toolName) ||
+    (t ? t("agentChat.approval.action") : "the requested action");
+  return t
+    ? t("agentChat.approval.question", { tool })
+    : `Approve to run ${tool}?`;
+}
+
+export function approvalQuestion(
+  request: AgentApprovalRequest,
+  t?: ApprovalTranslate,
+) {
+  const title = request.title.trim();
+  if (
+    title &&
+    !STRUCTURED_APPROVAL_COPY.test(title) &&
+    title !== "Approve this tool call?" &&
+    (request.metadata?.actionQuestion === true ||
+      request.metadata?.input === undefined)
+  ) {
+    return title;
+  }
+  return toolApprovalQuestion(request.metadata?.toolName, t);
+}
+
+export function approvalDescription(request: AgentApprovalRequest) {
+  const description = request.description?.trim();
+  const { toolName, toolCallId } = request.metadata ?? {};
+  if (
+    !description ||
+    STRUCTURED_APPROVAL_COPY.test(description) ||
+    description === toolName ||
+    (typeof toolName === "string" &&
+      typeof toolCallId === "string" &&
+      description === `${toolName} · ${toolCallId}`)
+  ) {
+    return undefined;
+  }
+  return description;
+}
+
 export interface ApprovalCardAction {
   id: string;
   label: string;
@@ -78,7 +143,7 @@ export interface ApprovalCardProps {
   };
   busy?: boolean;
   error?: ReactNode;
-  /** Fields or a choice list; actions then move to a footer below them. */
+  /** Fields or a choice list above the actions. */
   children?: ReactNode;
   className?: string;
 }
@@ -101,7 +166,7 @@ export function ApprovalCard({
         const button = (
           <ActionButton
             key={action.id}
-            size="compact"
+            size="default"
             intent={action.intent ?? "neutral"}
             emphasis={
               action.intent === "primary" || action.intent === "danger"
@@ -125,7 +190,6 @@ export function ApprovalCard({
             {button}
             <Menu
               align="end"
-              className={COMPOSER_POPOVER_SURFACE_CLASS}
               onAction={(id) => menu.onAction(String(id))}
               items={menu.items.map((item) => ({
                 id: item.id,
@@ -133,9 +197,7 @@ export function ApprovalCard({
                 label: item.hint ? (
                   <span className="flex min-w-0 flex-col">
                     <span>{item.label}</span>
-                    <span className="text-xs text-muted-foreground">
-                      {item.hint}
-                    </span>
+                    <span className="text-xs text-fg-muted">{item.hint}</span>
                   </span>
                 ) : (
                   item.label
@@ -144,12 +206,12 @@ export function ApprovalCard({
               }))}
               trigger={
                 <IconButton
-                  size="compact"
+                  size="default"
                   intent="primary"
                   emphasis="solid"
                   label={menu.label}
                   disabled={busy}
-                  className="rounded-s-none border-s border-primary-foreground/25"
+                  className="rounded-s-none border-s border-fg-on-brand/25"
                   icon={
                     <IconChevronDown aria-hidden="true" className="size-4" />
                   }
@@ -164,32 +226,38 @@ export function ApprovalCard({
   return (
     <section
       className={cn(
-        "agentkit-approval overflow-hidden rounded-[var(--agent-kit-radius-sm,0.5rem)] border border-border bg-card text-card-foreground",
+        "agentkit-approval overflow-hidden rounded-panel border border-line bg-surface-raised text-fg",
         className,
       )}
       aria-label={title}
       aria-busy={busy || undefined}
     >
-      <ActionCard
-        icon={icon ?? <IconShieldCheck aria-hidden="true" className="size-4" />}
-        title={title}
-        {...(detail === undefined ? {} : { detail })}
-        status={status}
-        {...(children ? {} : { action: actionRow })}
-        // Approval copy is the question being asked; it wraps rather than
-        // truncating behind a hover title.
-        className="rounded-none border-0 bg-transparent shadow-none [&_p]:whitespace-normal"
-      />
+      <div className="grid gap-2 px-3 py-3">
+        <div className="flex min-w-0 items-center justify-between gap-2">
+          <ItemMedia framed>
+            {icon ?? <IconShieldCheck aria-hidden="true" className="size-4" />}
+          </ItemMedia>
+          <Badge color="gray" className="max-w-full">
+            <span className="truncate whitespace-nowrap" title={status}>
+              {status}
+            </span>
+          </Badge>
+        </div>
+        <p className="m-0 whitespace-pre-line text-sm font-medium wrap-anywhere">
+          {title}
+        </p>
+        {detail ? (
+          <p className="m-0 text-xs text-fg-muted wrap-anywhere">{detail}</p>
+        ) : null}
+      </div>
       {children ? (
-        <>
-          <div className="agentkit-approval-body grid gap-3 px-3 pb-3">
-            {children}
-          </div>
-          <div className="agentkit-approval-footer border-t border-border px-3 py-2">
-            {actionRow}
-          </div>
-        </>
+        <div className="agentkit-approval-body grid gap-3 px-3 pb-3">
+          {children}
+        </div>
       ) : null}
+      <div className="agentkit-approval-footer border-t border-line px-3 py-2">
+        {actionRow}
+      </div>
       {error ? (
         <p
           {...SESSION_REPLAY_MASK_PROPS}

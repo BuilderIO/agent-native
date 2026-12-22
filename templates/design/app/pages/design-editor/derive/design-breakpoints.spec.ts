@@ -1,10 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import {
-  applyOptimisticBreakpointAdd,
-  applyOptimisticBreakpointRemove,
-  deriveDesignBreakpoints,
-} from "./design-breakpoints";
+import { deriveDesignBreakpoints } from "./design-breakpoints";
 
 describe("deriveDesignBreakpoints", () => {
   it("sorts by width and buckets unlabelled widths", () => {
@@ -73,68 +69,5 @@ describe("deriveDesignBreakpoints", () => {
       { id: "t", widthPx: 810, label: "Tablet" },
     ]);
   });
-});
-
-describe("optimistic breakpoint set patches", () => {
-  it("adds a sorted breakpoint and is a no-op for duplicate widths", () => {
-    const base = {
-      breakpointSet: {
-        id: "set",
-        breakpoints: [
-          { id: "m", label: "Mobile", widthPx: 390, prefix: "base" },
-        ],
-      },
-    };
-    const added = applyOptimisticBreakpointAdd(base, {
-      id: "t",
-      label: "Tablet",
-      widthPx: 768,
-    });
-    expect(
-      (added.breakpointSet as { breakpoints: Array<{ widthPx: number }> })
-        .breakpoints,
-    ).toEqual([
-      expect.objectContaining({ id: "m", widthPx: 390 }),
-      expect.objectContaining({ id: "t", widthPx: 768, label: "Tablet" }),
-    ]);
-    expect(
-      applyOptimisticBreakpointAdd(added, {
-        id: "dup",
-        label: "Tablet",
-        widthPx: 768,
-      }),
-    ).toBe(added);
-    expect(
-      applyOptimisticBreakpointAdd(added, {
-        id: "t",
-        label: "Same id",
-        widthPx: 900,
-      }),
-    ).toBe(added);
-    expect(
-      applyOptimisticBreakpointAdd(added, {
-        id: "invalid-width",
-        label: "Bad",
-        widthPx: 0,
-      }),
-    ).toBe(added);
-  });
-
-  it("removes by id and is a no-op for unknown ids", () => {
-    const base = {
-      breakpointSet: {
-        id: "set",
-        breakpoints: [
-          { id: "m", label: "Mobile", widthPx: 390 },
-          { id: "t", label: "Tablet", widthPx: 768 },
-        ],
-      },
-    };
-    const removed = applyOptimisticBreakpointRemove(base, "t");
-    expect(
-      (removed.breakpointSet as { breakpoints: Array<{ id: string }> })
-        .breakpoints,
-    ).toEqual([expect.objectContaining({ id: "m" })]);
-    expect(applyOptimisticBreakpointRemove(removed, "missing")).toBe(removed);
-  });
+  // oracle-change: optimistic breakpoint add/remove patches were removed with their actions
 });

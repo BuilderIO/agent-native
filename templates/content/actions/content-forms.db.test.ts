@@ -568,11 +568,13 @@ describe("Content forms: reading a form by its link", () => {
       "answerSchema",
       "answering",
       "canvas",
+      "hostIsFormPage",
       "media",
       "questions",
       "sent",
       "title",
     ]);
+    expect(read.hostIsFormPage).toBe(false);
     expect(read.title).toBe("Request a design");
     expect(read.canvas).toContain("Tell us what you need");
     expect(read.questions).toEqual([

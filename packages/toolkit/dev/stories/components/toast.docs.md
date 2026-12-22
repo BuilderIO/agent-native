@@ -7,8 +7,8 @@ To anchor notifications inside a themed canvas, pass its element or ref to `Toas
 For an asynchronous export, `toast.promise` updates the same notification as the promise settles and returns the underlying result. The Promise story exercises success and failure. The With Action story demonstrates Undo and an optional secondary action.
 
 ```tsx
-import { Toaster, toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import { Button } from "@agent-native/toolkit/ui/base-ui/button";
+import { Toaster, toast } from "@agent-native/toolkit/ui/base-ui/toast";
 
 export function ExportPanel({
   exportFrame,
@@ -34,7 +34,7 @@ export function ExportPanel({
 }
 ```
 
-Swipe down or toward the side where the stack sits to dismiss a toast. With reduced motion, it fades in place. For a standalone notification region, import `@agent-native/design-system/components/toast.css` alongside tokens and your app theme.
+Swipe down or toward the side where the stack sits to dismiss a toast. With reduced motion, it fades in place. For a standalone notification region, import `@agent-native/design-system/editor/components/toast.css` alongside `@agent-native/design-system/editor/base.css` inside a themed application.
 
 [Respond with Undo](?path=/story/components-toast--with-action) · [Right-to-left stack](?path=/story/components-toast--stacked&globals=direction:rtl)
 

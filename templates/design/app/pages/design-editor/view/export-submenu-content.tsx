@@ -1,8 +1,8 @@
 import {
-  DropdownMenuItem,
-  DropdownMenuSeparator,
-  DropdownMenuSubContent,
-} from "@/components/ui/dropdown-menu";
+  MenuItem,
+  MenuSeparator,
+  MenuSubmenuPopup,
+} from "@agent-native/toolkit/ui/base-ui/menu";
 
 import type { EditorActiveScreenAndGeometry } from "../domains/use-editor-active-screen-and-geometry";
 import type { EditorCore } from "../domains/use-editor-core";
@@ -11,21 +11,23 @@ import type { EditorFilesAndSaving } from "../domains/use-editor-files-and-savin
 import type { EditorGenerationAndAccess } from "../domains/use-editor-generation-and-access";
 import { shouldDisableExportsUntilCanvasFramesExist } from "../selection-state";
 
-export function ExportMenuItems({
-  editorCore,
-  editorGenerationAndAccess,
-  editorFilesAndSaving,
-  editorActiveScreenAndGeometry,
-  editorExportAndHandoff,
-  alwaysShowPdf = false,
-}: {
+type ExportProps = {
   editorCore: EditorCore;
   editorGenerationAndAccess: EditorGenerationAndAccess;
   editorFilesAndSaving: EditorFilesAndSaving;
   editorActiveScreenAndGeometry: EditorActiveScreenAndGeometry;
   editorExportAndHandoff: EditorExportAndHandoff;
   alwaysShowPdf?: boolean;
-}) {
+};
+
+export function getExportCommands({
+  editorCore,
+  editorGenerationAndAccess,
+  editorFilesAndSaving,
+  editorActiveScreenAndGeometry,
+  editorExportAndHandoff,
+  alwaysShowPdf = false,
+}: ExportProps) {
   const { t, viewMode } = editorCore;
   const {
     exportHtmlMutation,
@@ -61,110 +63,79 @@ export function ExportMenuItems({
     pendingGenerationActive,
   });
 
+  const unavailable = !hasExportableScreen || !activeFile || exportsUnavailable;
+  return [
+    {
+      label: t("designEditor.downloadHtml"),
+      run: handleDownloadHtml,
+      disabled: unavailable || exportHtmlMutation.isPending,
+    },
+    {
+      label: t("designEditor.exportHubspotHtml"),
+      run: handleDownloadHubspotHtml,
+      disabled:
+        !canExportHubspotHtml || exportsUnavailable || hubspotHtmlExporting,
+    },
+    {
+      label: t("designEditor.downloadPng"),
+      run: () => handleDownloadPng(),
+      disabled: unavailable || pngExporting,
+    },
+    {
+      label: t("designEditor.downloadSvg"),
+      run: () => handleDownloadSvg(),
+      disabled: unavailable || svgExporting,
+    },
+    {
+      label: t("designEditor.downloadFigmaSvg"),
+      run: () => handleDownloadFigmaSvg(),
+      disabled: unavailable || figmaSvgExporting,
+    },
+    {
+      label: t("designEditor.downloadZip"),
+      run: handleDownloadZip,
+      disabled: unavailable || exportZipMutation.isPending,
+    },
+    ...(alwaysShowPdf || canExportAllScreens
+      ? [
+          {
+            label: t("designEditor.downloadPdfAllScreens"),
+            run: handleDownloadAllScreensPdf,
+            disabled:
+              !canExportAllScreens || exportsUnavailable || pngExporting,
+          },
+        ]
+      : []),
+    {
+      label: t("designEditor.copyCodingHandoff"),
+      run: handleCopyCodingHandoff,
+      disabled: unavailable || codingHandoffLoading,
+      separator: true,
+    },
+  ];
+}
+
+export function ExportMenuItems(props: ExportProps) {
   return (
     <>
-      <DropdownMenuItem
-        onClick={() => void handleDownloadHtml()}
-        disabled={
-          !hasExportableScreen ||
-          !activeFile ||
-          exportsUnavailable ||
-          exportHtmlMutation.isPending
-        }
-      >
-        {t("designEditor.downloadHtml")}
-      </DropdownMenuItem>
-      <DropdownMenuItem
-        onClick={() => void handleDownloadHubspotHtml()}
-        disabled={
-          !canExportHubspotHtml || exportsUnavailable || hubspotHtmlExporting
-        }
-      >
-        {t("designEditor.exportHubspotHtml")}
-      </DropdownMenuItem>
-      <DropdownMenuItem
-        onClick={() => void handleDownloadPng()}
-        disabled={
-          !hasExportableScreen ||
-          !activeFile ||
-          exportsUnavailable ||
-          pngExporting
-        }
-      >
-        {t("designEditor.downloadPng")}
-      </DropdownMenuItem>
-      <DropdownMenuItem
-        onClick={() => void handleDownloadSvg()}
-        disabled={
-          !hasExportableScreen ||
-          !activeFile ||
-          exportsUnavailable ||
-          svgExporting
-        }
-      >
-        {t("designEditor.downloadSvg")}
-      </DropdownMenuItem>
-      <DropdownMenuItem
-        onClick={() => void handleDownloadFigmaSvg()}
-        disabled={
-          !hasExportableScreen ||
-          !activeFile ||
-          exportsUnavailable ||
-          figmaSvgExporting
-        }
-      >
-        {t("designEditor.downloadFigmaSvg")}
-      </DropdownMenuItem>
-      <DropdownMenuItem
-        onClick={() => void handleDownloadZip()}
-        disabled={
-          !hasExportableScreen ||
-          !activeFile ||
-          exportsUnavailable ||
-          exportZipMutation.isPending
-        }
-      >
-        {t("designEditor.downloadZip")}
-      </DropdownMenuItem>
-      {alwaysShowPdf || canExportAllScreens ? (
-        <DropdownMenuItem
-          onClick={() => void handleDownloadAllScreensPdf()}
-          disabled={
-            !hasExportableScreen ||
-            !canExportAllScreens ||
-            exportsUnavailable ||
-            pngExporting
-          }
+      {getExportCommands(props).flatMap((command) => [
+        command.separator && <MenuSeparator key="separator" />,
+        <MenuItem
+          key={command.label}
+          onClick={() => void command.run()}
+          disabled={command.disabled}
         >
-          {t("designEditor.downloadPdfAllScreens")}
-        </DropdownMenuItem>
-      ) : null}
-      <DropdownMenuSeparator />
-      <DropdownMenuItem
-        onClick={handleCopyCodingHandoff}
-        disabled={
-          !hasExportableScreen ||
-          !activeFile ||
-          exportsUnavailable ||
-          codingHandoffLoading
-        }
-      >
-        {t("designEditor.copyCodingHandoff")}
-      </DropdownMenuItem>
+          {command.label}
+        </MenuItem>,
+      ])}
     </>
   );
 }
 
-export function ExportSubmenuContent(props: {
-  editorCore: EditorCore;
-  editorGenerationAndAccess: EditorGenerationAndAccess;
-  editorFilesAndSaving: EditorFilesAndSaving;
-  editorActiveScreenAndGeometry: EditorActiveScreenAndGeometry;
-  editorExportAndHandoff: EditorExportAndHandoff;
-}) {
+export function ExportSubmenuContent(props: ExportProps) {
   return (
-    <DropdownMenuSubContent className="design-editor-app-menu-content w-56">
+    <MenuSubmenuPopup>
       <ExportMenuItems {...props} />
-    </DropdownMenuSubContent>
+    </MenuSubmenuPopup>
   );
 }

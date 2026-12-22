@@ -30,6 +30,7 @@ export {
   isProductionServerlessFunctionRuntime,
   closeDbExec,
   isUniqueViolation,
+  isTransientDatabaseError,
   type DbExec,
   type DbExecConfig,
   type DbExecInput,

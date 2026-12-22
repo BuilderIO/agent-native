@@ -1,0 +1,20 @@
+Field	Value
+appVersion	28.1.0
+riviera layerCount	5
+riviera layer[0]	Spring / Title | typename=ArtLayer kind=LayerKind.NORMAL visible=true
+riviera layer[1]	Spring / Coast | typename=ArtLayer kind=LayerKind.NORMAL visible=true
+text layerCount	6
+text layer[0]	HELLO | typename=ArtLayer kind=LayerKind.TEXT visible=true
+text layer[1]	Spring / Title | typename=ArtLayer kind=LayerKind.NORMAL visible=true
+text textBefore	HELLO
+text textAfterEdit	HELLO-EDITED-EMBER25
+text textEditable	YES
+mask layerCount	6
+mask layer[0]	Exposure 1 | typename=ArtLayer kind=LayerKind.EXPOSURE visible=true
+mask layer[1]	Spring / Title | typename=ArtLayer kind=LayerKind.NORMAL visible=true
+curves layerCount	6
+curves layer[0]	Curves 1 | typename=ArtLayer kind=LayerKind.CURVES visible=true
+curves layer[1]	Spring / Title | typename=ArtLayer kind=LayerKind.NORMAL visible=true
+smart layerCount	6
+smart layer[0]	HELLO | typename=ArtLayer kind=LayerKind.SMARTOBJECT visible=true
+smart layer[1]	Spring / Title | typename=ArtLayer kind=LayerKind.NORMAL visible=true

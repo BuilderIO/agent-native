@@ -218,7 +218,7 @@ function AssistantUiRecoverableRenderFallback() {
   return (
     <div
       aria-label="Updating chat"
-      className="flex min-h-8 items-center justify-center text-muted-foreground"
+      className="flex min-h-8 items-center justify-center text-fg-muted"
       role="status"
     >
       <IconLoader2 className="size-3.5 animate-spin" aria-hidden="true" />

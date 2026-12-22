@@ -23,13 +23,14 @@ export function warnIfRetiredInlineEnvSet(): void {
 
 /**
  * Whether this caller gets MCP Apps cards by default. A card can open its app
- * in a full-app embed session, so cards go only to a person signed in with a
- * credential this app issued (the OAuth sign-in chat apps use, or a connect
- * token), carrying the issue time an embed session needs, whose grant allows
- * writes. A read-only grant, a shared static token, a standalone stdio server,
- * another app's signed token and a service principal get plain results with
- * links. The checks match `hasVerifiedMcpUserIdentity` and `hasMcpOAuthScope`,
- * repeated here so this module stays free of runtime imports.
+ * in a full-app embed session, so cards go only to a signed-in person with a
+ * trusted credential issue time and write access. This includes credentials
+ * issued here and audience-checked first-party delegations. Read-only grants,
+ * org-member delegations, shared static
+ * tokens, standalone stdio servers, arbitrary A2A user subjects and service
+ * principals get plain results with links. The checks match
+ * `hasVerifiedMcpUserIdentity` and `hasMcpOAuthScope`, repeated here so this
+ * module stays free of runtime imports.
  */
 export function isMcpAppsInlineEnabled(
   identity: MCPCallerIdentity | undefined,

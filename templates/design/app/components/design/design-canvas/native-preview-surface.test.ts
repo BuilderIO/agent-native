@@ -46,6 +46,30 @@ describe("native preview surface clock", () => {
       "data-agent-native-native-shader-runtime",
     );
   });
+  it("keeps revision placement stable in documents and headless fragments", () => {
+    for (const source of [
+      html,
+      "<p>Board</p>",
+      "<body><p>Board</p></body>",
+      '<script>const html="</head>"</script>',
+    ]) {
+      const prepared = prepareNativePreviewSurface({
+        html: source,
+        sandbox: "allow-scripts",
+        profile: "interactive",
+        alwaysRuntime: true,
+      });
+      const revision = prepared.html.indexOf(
+        "<meta data-agent-native-preview-revision=",
+      );
+      const runtime = prepared.html.indexOf(
+        "<script data-agent-native-native-shader-runtime",
+      );
+      expect(revision).toBeGreaterThanOrEqual(0);
+      expect(runtime).toBeGreaterThanOrEqual(0);
+      expect(revision < runtime).toBe(source === html);
+    }
+  });
 });
 
 describe("native preview surface connection", () => {

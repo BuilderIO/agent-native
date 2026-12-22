@@ -33,6 +33,7 @@ const DOCUMENT_MUTATIONS = new Set([
   "create-and-link-notion-page",
   "decide-resource-suggestion",
   "decide-resource-suggestion-proposal",
+  "reopen-resource-suggestion",
   "delete-document",
   "delete-document-property",
   "delete-content-database",
@@ -62,12 +63,14 @@ const DOCUMENT_MUTATIONS = new Set([
   "refresh-content-database-source",
   "run-builder-article-autosave",
   "reorder-document-property",
+  "resolve-github-sync-conflict",
   "resolve-local-folder-conflict",
   "resolve-notion-sync-conflict",
   "restore-document",
   "restore-content-database",
   "restore-document-version",
   "set-document-discoverability",
+  "set-document-full-width",
   "set-document-property",
   "set-image-alt-text",
   "sync-github-folder",
@@ -109,6 +112,7 @@ export const DATABASE_RESULT_MUTATIONS = new Set([
   "refresh-content-database-source",
   "remove-database-items",
   "reorder-document-property",
+  "resolve-github-sync-conflict",
   "restore-content-database",
   "restore-document",
   "run-builder-article-autosave",
@@ -262,6 +266,7 @@ export const SUGGESTION_MUTATIONS = new Set([
   "update-resource-suggestion",
   "decide-resource-suggestion",
   "decide-resource-suggestion-proposal",
+  "reopen-resource-suggestion",
 ]);
 
 const REVIEW_MUTATIONS = new Set([
@@ -270,6 +275,7 @@ const REVIEW_MUTATIONS = new Set([
   "suggest-document-edit",
   "decide-resource-suggestion",
   "decide-resource-suggestion-proposal",
+  "reopen-resource-suggestion",
   "create-review-comment",
   "reply-review-comment",
   "resolve-review-thread",
@@ -384,7 +390,8 @@ function eventRefreshesDocumentQuery(eventKey: string, queryName: unknown) {
   // was made on.
   if (
     eventKey === "decide-resource-suggestion" ||
-    eventKey === "decide-resource-suggestion-proposal"
+    eventKey === "decide-resource-suggestion-proposal" ||
+    eventKey === "reopen-resource-suggestion"
   )
     return (
       queryName === "get-document" || queryName === "list-document-properties"

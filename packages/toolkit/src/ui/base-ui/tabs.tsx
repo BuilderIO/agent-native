@@ -4,17 +4,22 @@ import {
   type TabsListOwnProps,
   tabsListProps,
 } from "@agent-native/design-system";
+import { useDirection } from "@base-ui/react/direction-provider";
 import { Tabs as BaseTabs } from "@base-ui/react/tabs";
 import * as React from "react";
 
+import { IconButton, type IconButtonProps } from "./button.js";
 import { partClassName } from "./part-class.js";
 import { splitProps } from "./props.js";
 
 const ShowIndicator = React.createContext(true);
 
 export interface TabsProps extends BaseTabs.Root.Props {
-  /** Join a horizontal tab strip to its content surface. */
-  variant?: "underline" | "framed";
+  /**
+   * `framed` joins a horizontal strip to its content surface; `pill` is the
+   * compact strip in a dialog or panel header, the active tab on a fill.
+   */
+  variant?: "underline" | "framed" | "pill";
 }
 
 /**
@@ -27,7 +32,10 @@ export interface TabsProps extends BaseTabs.Root.Props {
 const Tabs = React.forwardRef<HTMLDivElement, TabsProps>(
   ({ className, variant = "underline", ...props }, ref) => (
     <ShowIndicator.Provider
-      value={variant !== "framed" || props.orientation === "vertical"}
+      value={
+        variant === "underline" ||
+        (variant === "framed" && props.orientation === "vertical")
+      }
     >
       <BaseTabs.Root
         ref={ref}
@@ -51,6 +59,7 @@ export interface TabsListProps
 const TabsList = React.forwardRef<HTMLDivElement, TabsListProps>(
   (props, ref) => {
     const showIndicator = React.useContext(ShowIndicator);
+    const direction = useDirection();
     const [attributes, { className, children, ...rest }] = splitProps(
       tabsListProps,
       props,
@@ -63,7 +72,9 @@ const TabsList = React.forwardRef<HTMLDivElement, TabsListProps>(
         className={partClassName("tabs-list", className)}
       >
         {children}
-        {showIndicator && <BaseTabs.Indicator className="tabs-indicator" />}
+        {showIndicator && (
+          <BaseTabs.Indicator key={direction} className="tabs-indicator" />
+        )}
       </BaseTabs.List>
     );
   },
@@ -88,6 +99,30 @@ const TabsTab = React.forwardRef<HTMLButtonElement, TabsTabProps>(
 );
 TabsTab.displayName = "TabsTab";
 
+export type TabsTabCloseProps = IconButtonProps;
+
+/**
+ * A close button for the tab before it in a pill list. It is not a tab, so
+ * keep it out of the tab order and the accessibility tree (`tabIndex={-1}`,
+ * `aria-hidden`) and offer a keyboard path such as Delete on the tab.
+ *
+ * @import import { TabsTabClose } from "@agent-native/toolkit/ui/base-ui/tabs";
+ */
+const TabsTabClose = React.forwardRef<HTMLButtonElement, TabsTabCloseProps>(
+  ({ className, ...props }, ref) => (
+    <IconButton
+      ref={ref}
+      type="button"
+      size="sm"
+      variant="ghost"
+      color="gray"
+      className={partClassName("tabs-tab-close", className)}
+      {...props}
+    />
+  ),
+);
+TabsTabClose.displayName = "TabsTabClose";
+
 export type TabsPanelProps = BaseTabs.Panel.Props;
 
 /**
@@ -106,7 +141,7 @@ const TabsPanel = React.forwardRef<HTMLDivElement, TabsPanelProps>(
 );
 TabsPanel.displayName = "TabsPanel";
 
-export { Tabs, TabsList, TabsTab, TabsPanel };
+export { Tabs, TabsList, TabsTab, TabsTabClose, TabsPanel };
 
 export interface SegmentedTabsListProps
   extends Omit<BaseTabs.List.Props, "color">, SegmentedControlOwnProps {}

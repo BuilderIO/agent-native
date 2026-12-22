@@ -38,13 +38,6 @@ vi.mock("@agent-native/core/client/hooks", async (importOriginal) => ({
   },
 }));
 
-vi.mock("@/components/ui/tooltip", () => ({
-  Tooltip: ({ children }: { children?: unknown }) => children as never,
-  TooltipTrigger: ({ children }: { children?: unknown }) => children as never,
-  TooltipContent: () => null,
-  TooltipProvider: ({ children }: { children?: unknown }) => children as never,
-}));
-
 import { EditPanel } from "./EditPanel";
 import type { ElementInfo } from "./types";
 

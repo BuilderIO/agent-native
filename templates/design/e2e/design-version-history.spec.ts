@@ -67,9 +67,7 @@ async function overviewScreenIds(page: Page): Promise<string[]> {
     .locator('[role="treeitem"][aria-level="1"]')
     .evaluateAll((rows) =>
       rows.flatMap((row) => {
-        const id = row
-          .querySelector<HTMLElement>("[data-layer-row-button]")
-          ?.getAttribute("data-layer-node-id");
+        const id = row.getAttribute("data-layer-node-id");
         return id ? [id] : [];
       }),
     );
@@ -81,9 +79,7 @@ async function selectedOverviewScreenIds(page: Page): Promise<string[]> {
     .locator('[role="treeitem"][aria-level="1"][aria-selected="true"]')
     .evaluateAll((rows) =>
       rows.flatMap((row) => {
-        const id = row
-          .querySelector<HTMLElement>("[data-layer-row-button]")
-          ?.getAttribute("data-layer-node-id");
+        const id = row.getAttribute("data-layer-node-id");
         return id ? [id] : [];
       }),
     );
@@ -91,11 +87,13 @@ async function selectedOverviewScreenIds(page: Page): Promise<string[]> {
 
 async function openHistory(page: Page): Promise<void> {
   await openAppMenuSubmenu(page, "File");
-  await page.getByRole("menuitem", { name: "Version history" }).click();
+  await page
+    .getByRole("menuitem", { name: "Version history…", exact: true })
+    .click();
   await expect(page.getByRole("heading", { name: "History" })).toBeVisible();
 }
 
-test("an editor checkpoint survives reopening the editor, and restoring it brings Home back with its id and content and leaves the URL screen intact", async ({
+test("an editor checkpoint survives reopening the editor, and restores Home after its filename is reused while preserving the URL screen", async ({
   app,
   page,
 }) => {
@@ -167,14 +165,22 @@ test("an editor checkpoint survives reopening the editor, and restoring it bring
   await app.settled();
 
   await page.goto("about:blank");
+  await postAction(page, "create-file", {
+    designId,
+    filename: "index.html",
+    fileType: "html",
+    content: HOME_HTML.replace(/Home/g, "Replacement"),
+  });
+  const replacementId = await fileIdByFilename(page, designId, "index.html");
+  expect(replacementId).not.toBe(homeId);
   await resetPersistedCanvasState(page);
   await openEditor(page, designId);
   await expect(layerRow(page, "Second")).toHaveCount(1);
-  await expect(layerRow(page, "Home")).toHaveCount(0);
+  await expect.poll(() => overviewScreenIds(page)).toContain(replacementId);
   await openHistory(page);
   await page
     .getByRole("button")
-    .filter({ hasText: /2 screens/ })
+    .filter({ hasText: /2 pages/ })
     .first()
     .click();
   const restoreButton = page.getByRole("button", {
@@ -292,16 +298,13 @@ test("multi-screen delete uses one durable checkpoint, Undo, and redo", async ({
   await expect(screens).toHaveCount(3);
   const screenIdsBeforeDelete = await overviewScreenIds(page);
   expect(screenIdsBeforeDelete).toHaveLength(3);
-  await screens.nth(0).locator("[data-layer-row-button]").click();
+  await screens.nth(0).click();
   await page.keyboard.press(
     `${process.platform === "darwin" ? "Meta" : "Control"}+A`,
   );
-  await screens
-    .nth(2)
-    .locator("[data-layer-row-button]")
-    .click({
-      modifiers: [process.platform === "darwin" ? "Meta" : "Control"],
-    });
+  await screens.nth(2).click({
+    modifiers: [process.platform === "darwin" ? "Meta" : "Control"],
+  });
   await expect(screens.nth(0)).toHaveAttribute("aria-selected", "true");
   await expect(screens.nth(1)).toHaveAttribute("aria-selected", "true");
   await expect(screens.nth(2)).toHaveAttribute("aria-selected", "false");

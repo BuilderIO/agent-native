@@ -2,17 +2,64 @@ import { commentAttributionMessagesByLocale } from "../../shared/comment-attribu
 import { buildMessagesForLocale } from "../i18n-data";
 
 const database = {
+  subItems: "Sous-éléments",
+  subItemsParentColumnName: "Parent",
+  addSubItem: "Ajouter un sous-élément",
+  newSubItemTitle: "Titre du nouveau sous-élément",
+  openSubItemsOf: "Afficher les sous-éléments de {{title}}",
+  closeSubItemsOf: "Masquer les sous-éléments de {{title}}",
+  subItemsContextRow: "Affiché car un sous-élément correspond",
+  failedToAddSubItem: "Impossible d’ajouter le sous-élément",
+  subItemAddedAtTopLevel: "La ligne a été ajoutée, mais pas comme sous-élément",
+  subItemLoop:
+    "Une ligne ne peut pas être imbriquée sous elle-même ni sous l’un de ses propres sous-éléments.",
+  subItemOneParent: "Une ligne ne peut avoir qu’un seul parent.",
+  failedToTurnOnSubItems: "Impossible d’activer les sous-éléments",
+  searchForAParent: "Rechercher un parent",
+  removeParent: "Retirer le parent",
+  dependencies: "Dépendances",
+  dependenciesBlockedByColumnName: "Bloqué par",
+  dependenciesBlockingColumnName: "Bloque",
+  dependencyLoop:
+    "Une ligne ne peut pas être bloquée par elle-même, ni par une ligne qu’elle bloque déjà directement ou par l’intermédiaire d’autres lignes.",
+  dependencyRowNotEditable:
+    "Vous ne pouvez pas modifier l’une de ces lignes, donc son « Bloqué par » ne peut pas changer.",
+  dependencyChanged:
+    "Ces lignes ont changé pendant l’enregistrement. Réessayez.",
+  failedToTurnOnDependencies: "Impossible d’activer les dépendances",
+  turnOffDependenciesQuestion: "Désactiver les dépendances ?",
+  turnOffDependenciesDescription:
+    "Les colonnes « Bloqué par » et « Bloque » seront supprimées, avec tous leurs liens. Cette action est irréversible.",
+  turnOff: "Désactiver",
+  failedToTurnOffDependencies: "Impossible de désactiver les dépendances",
+  searchForABlocker: "Rechercher une ligne qui les bloque",
+  clearBlockedBy: "Vider « Bloqué par »",
   fitToWidth: "Ajuster à la largeur",
   githubLinkTitle: "Lier un dossier GitHub",
   githubNewCollectionTitle: "Nouvelle collection à partir d’un dossier GitHub",
   githubLinkDescription:
-    "Les documents du dossier apparaissent ici sous forme de pages en lecture seule et se mettent à jour d’eux-mêmes quand les fichiers changent sur GitHub.",
+    "Les documents du dossier apparaissent ici sous forme de pages et se mettent à jour d’eux-mêmes quand les fichiers changent sur GitHub.",
   githubNewCollectionDescription:
-    "Content crée une collection qui porte le nom du dossier. Ses documents y apparaissent sous forme de pages en lecture seule et se mettent à jour d’eux-mêmes quand les fichiers changent sur GitHub.",
+    "Content crée une collection qui porte le nom du dossier. Ses documents y apparaissent sous forme de pages et se mettent à jour d’eux-mêmes quand les fichiers changent sur GitHub.",
   githubLinkUrlLabel: "Lien du dossier GitHub",
   githubLinkUrlHelp:
     "Sur GitHub, ouvrez le dossier et copiez l’adresse depuis votre navigateur.",
   githubLinkCheck: "Vérifier le dossier",
+  githubModeHeading: "Modification",
+  githubModeViewOnly: "Lecture seule",
+  githubModeViewOnlyHelp:
+    "Pour changer une page, modifiez son fichier sur GitHub.",
+  githubModeReview: "Relire avant de renvoyer les modifications",
+  githubModeReviewHelp:
+    "Les pages se modifient ici. Le bot GitHub de Content propose ces modifications dans une pull request, et chaque push est fusionné avec elles.",
+  githubModeBotNotInstalled:
+    "Pour modifier ici, ce dépôt a besoin du bot GitHub de Content.",
+  githubModeInstallBot: "Installer le bot sur GitHub",
+  githubModeCheckAgain: "Vérifier à nouveau",
+  githubModeBotSuspended:
+    "Le bot GitHub de Content est suspendu sur ce dépôt. Une personne qui gère le dépôt peut le réactiver dans les paramètres de GitHub.",
+  githubModeBotUnreachable:
+    "Impossible de vérifier le bot GitHub de Content sur ce dépôt.",
   githubLinkReading: "Lecture du dossier sur GitHub…",
   githubConnectChecking: "Vérification de votre connexion GitHub…",
   githubConnectPrompt:
@@ -170,6 +217,8 @@ const database = {
     "Chargement du contenu des pages : {{done}} sur {{total}}",
   sourceEditingGitHub:
     "Vous ne pouvez pas modifier ces pages ici. Modifiez-les sur GitHub.",
+  sourceEditingGitHubReview:
+    "Vous pouvez modifier ces pages ici. Si le bot GitHub de Content est installé sur ce dépôt, il propose ces modifications dans une pull request. Chaque push vers GitHub est fusionné avec elles.",
   sourceEditingNotion:
     "Vous ne pouvez pas modifier ici les détails venant de Notion. Modifiez-les dans Notion.",
   sourceEditingBuilderDetails:
@@ -197,6 +246,8 @@ const database = {
   sourceMatchedOn: "Les pages sont associées par {{field}}.",
   sourceMatchedOnIgnoringCase:
     "Les pages sont associées par {{field}}, sans tenir compte des majuscules.",
+  sourceAmbiguousMatch:
+    "Certaines cellules sont vides car plusieurs lignes de la source correspondent. Vérifiez les doublons dans le champ de correspondance.",
   sourceMatchedOnCustom:
     "Les pages sont associées par {{field}} selon une règle personnalisée.",
   sourceUnlinkKeepsPages:
@@ -426,6 +477,8 @@ const database = {
   checksOnly: "Vérifications uniquement",
   pushed: "Envoyé",
   ready: "Prêt",
+  openFullScreen: "Ouvrir en plein écran",
+  closeFullScreen: "Quitter le plein écran",
   openAsFullPage: "Ouvrir en pleine page",
   pick: "et choisir",
   addAStatusSelectMultiSelectOrCheckboxPropertyToGroup:
@@ -758,6 +811,14 @@ const databaseExactEnglish = {
 };
 
 const localFiles = {
+  localWorkingCopies: "Copies de travail locales",
+  workingCopyAdded: "Ajoutée {{time}}",
+  workingCopyUnavailable: "Copie de travail plus disponible",
+  workingCopyMediaUnavailable:
+    "Impossible d’ajouter des images ou des médias à une page de copie de travail.",
+  workingCopyLocalMediaHidden:
+    "Les médias locaux ne s’affichent pas dans une copie de travail.",
+  workingCopyBlockHidden: "Ce bloc ne s’affiche pas dans une copie de travail.",
   interruptedPicker:
     "Le sélecteur de dossiers ne s’est pas terminé la dernière fois. Il a donc été désactivé dans ce profil de navigateur. Utilisez Agent-Native Desktop, Chrome, Edge ou un autre navigateur Chromium.",
   unsupportedElectron:
@@ -812,6 +873,32 @@ const editor = {
   githubSourceReadOnly:
     "Lecture seule. Cette page suit un fichier dans GitHub et se met à jour après chaque push.",
   githubSourceOpenFile: "Ouvrir dans GitHub",
+  githubSourceReview:
+    "Cette page suit un fichier dans GitHub. Si le bot GitHub de Content est installé sur le dépôt, il propose les modifications faites ici dans une pull request. Chaque push est fusionné avec ces modifications.",
+  githubSourceConflict:
+    "Un push vers GitHub a changé quelque chose qui avait aussi été modifié ici. Cette page a donc gardé ses modifications et ignoré cette version du fichier.",
+  githubSourceUseFile: "Utiliser la version GitHub",
+  githubSourceUseFileConfirmTitle: "Utiliser la version GitHub de cette page ?",
+  githubSourceUseFileConfirmBody:
+    "Le texte, le titre et les colonnes de la page deviennent ceux du fichier. Le texte et le titre précédents restent dans l’historique, pas les anciennes valeurs des colonnes.",
+  githubSourceTakingFile: "Récupération de la version GitHub…",
+  githubSourceUseFileFailed:
+    "Impossible de récupérer la version GitHub. Réessayez.",
+  githubSourceUseFileQueued:
+    "Content utilisera la version GitHub à la prochaine synchronisation, sauf si quelqu’un modifie la page d’ici là.",
+  githubSourceTryAgain: "Réessayer",
+  githubSourceUseFileHeldAgain:
+    "La page a été modifiée après votre demande : Content a gardé ces modifications et n’a pas utilisé la version GitHub.",
+  githubSourceReviewSends:
+    "Cette page suit un fichier dans GitHub. Les modifications faites ici vont dans une pull request, et chaque push est fusionné avec elles.",
+  githubWriteBackInPullRequest: "Dans la PR #{{number}}",
+  githubWriteBackWaiting: "Nouvelles modifications en attente",
+  githubWriteBackWaitingReason:
+    "Les nouvelles modifications de cette page attendent d’être envoyées à GitHub.",
+  githubWriteBackRefused: "Nouvelles modifications non envoyées",
+  githubWriteBackRefusedReason:
+    "Les nouvelles modifications de cette page ne peuvent pas être envoyées à GitHub.",
+  githubWriteBackLine: "Voir la ligne {{line}} du fichier.",
   syncedPageBuilder: "Cette page provient du modèle {{name}} dans Builder.",
   syncedPageBuilderReadOnly:
     "Les modifications faites ici ne sont pas envoyées à Builder.",
@@ -1026,6 +1113,8 @@ const editor = {
     imageAdded: "Image ajoutée",
     imagesAdded: "Images ajoutées",
     imageBroken: "L'image n'a pas pu être chargée",
+    audioBroken: "L'audio n'a pas pu être chargé",
+    videoBroken: "La vidéo n'a pas pu être chargée",
     imageCopied: "Image copiée.",
     imageDownloadStarted: "Le téléchargement de l'image a commencé.",
     imageLinkHint: "Fonctionne avec n'importe quelle image du Web",
@@ -1287,6 +1376,13 @@ const editor = {
     collapsibleBlockDescription: "Bloc pliable",
     database: "Collection",
     databaseDescription: "Collection intégrée dans cette page",
+    linkedView: "Vue liée d’une collection",
+    linkedViewDescription:
+      "Afficher ici une collection existante avec ses propres onglets",
+    linkedViewSearch: "Rechercher des collections…",
+    linkedViewLoading: "Chargement des collections…",
+    linkedViewLoadFailed: "Impossible de charger les collections",
+    linkedViewEmpty: "Aucune collection trouvée",
     collectionInline: "Collection — intégrée",
     collectionInlineDescription: "Ajouter une collection dans cette page",
     collectionFullPage: "Collection — pleine page",
@@ -1403,6 +1499,8 @@ const editor = {
       "Tous les membres de votre organisation disposant du lien peuvent consulter",
     pin: "Épingler",
     unpin: "Désépingler",
+    fullWidth: "Pleine largeur",
+    fullWidthUpdateFailed: "Impossible de modifier la largeur de la page.",
     printDialogOpened: "Boîte de dialogue Imprimer ouverte",
     printDialogOpenedDescription:
       "Choisissez Enregistrer au format PDF pour terminer l'exportation.",
@@ -1549,10 +1647,12 @@ const rawLiterals = {
   publicDocument: {
     chat: "Chat",
     freeAndOpenSource: "Gratuit et open source sur GitHub",
+    openToRead: "Ouvrez cette page dans Content pour la lire.",
     pagePath: "Chemin de la page",
     privateDescription:
       "Demandez au propriétaire de le partager avec votre compte ou votre espace de travail avant d’ouvrir ce lien.",
     privateTitle: "Ce document est privé",
+    restInContent: "Voici le début de la page. La suite est dans Content.",
     signIn: "Connexion",
     signUp: "S’inscrire",
     signUpFree: "Inscription gratuite",
@@ -1615,6 +1715,17 @@ const comments = {
   suggestionRemoveText: "Supprimer «\u00a0{{text}}\u00a0»",
   suggestionAddParagraph: "Ajouter le paragraphe «\u00a0{{text}}\u00a0»",
   suggestionRemoveParagraph: "Supprimer le paragraphe «\u00a0{{text}}\u00a0»",
+  suggestionFormat: "Mettre en forme «\u00a0{{text}}\u00a0»\u00a0: {{formats}}",
+  suggestionRemoveFormat:
+    "Supprimer la mise en forme de «\u00a0{{text}}\u00a0»\u00a0: {{formats}}",
+  suggestionAddLineBreak:
+    "Ajouter un saut de ligne après «\u00a0{{text}}\u00a0»",
+  suggestionRemoveLineBreak:
+    "Supprimer le saut de ligne après «\u00a0{{text}}\u00a0»",
+  suggestionAddParagraphBreak:
+    "Ajouter un saut de paragraphe après «\u00a0{{text}}\u00a0»",
+  suggestionRemoveParagraphBreak:
+    "Supprimer le saut de paragraphe après «\u00a0{{text}}\u00a0»",
   suggestionDetails: "Détails de la suggestion",
   proposalEditCount_one: "{{count}} modification",
   proposalEditCount_many: "{{count}} modifications",
@@ -1674,6 +1785,7 @@ const reference = {
 const sidebarPinned = {
   recent: "Récents",
   customizeSidebar: "Personnaliser la barre latérale",
+  sections: "Sections de la barre latérale",
   noRecentVisits: "Aucune visite récente",
   noPinnedItems: "Aucun élément épinglé",
   showMore: "Afficher plus",
@@ -1726,6 +1838,14 @@ const exactEnglish = {
     suggestionRejectFailed: "Impossible de refuser la suggestion",
     proposalAcceptFailed: "Impossible d’accepter les suggestions",
     proposalRejectFailed: "Impossible de refuser les suggestions",
+    suggestionUndoAcceptFailed:
+      "Impossible d'annuler l'acceptation de cette suggestion",
+    suggestionUndoAcceptEdited:
+      "Son texte a été modifié après son acceptation, elle reste donc acceptée. Rétablissez le texte vous-même.",
+    suggestionUndoAcceptDecidedAgain:
+      "Elle a été rouverte ou acceptée de nouveau depuis, elle reste donc telle quelle.",
+    suggestionRedoAcceptChanged:
+      "Elle a changé depuis l'annulation de son acceptation, elle reste donc telle quelle.",
     suggestionDecisionReverted:
       "Elle est de nouveau en attente. Tout ce que vous avez saisi depuis est conservé.",
     proposalDecisionReverted:
@@ -1863,6 +1983,27 @@ const history = {
   historyGroupGitHub: "Synchronisé depuis GitHub",
   historyGroupOperation: "Opération",
   historyGroupRestore: "Restauration",
+  historyGroupNamed: "Version nommée",
+  historyAllChanges: "Toutes les modifications",
+  historyCompareIdentical: "Cette version correspond à la page actuelle.",
+  historyCompareLabel: "Modifications entre cette version et la page actuelle",
+  historyCompareLoadError: "Impossible de comparer avec la page actuelle.",
+  historyCompareTitle: "Titre",
+  historyCompareWithCurrent: "Comparer avec l’actuelle",
+  historyNameCurrentVersion: "Nommer la version actuelle",
+  historyNameVersion: "Nommer cette version",
+  historyNamedVersions: "Versions nommées",
+  historyPreview: "Aperçu",
+  historyRemoveVersionName: "Retirer le nom",
+  historyRenameVersion: "Renommer",
+  historySaveVersionName: "Enregistrer le nom",
+  historyVersionNameFailed: "Impossible de nommer cette version.",
+  historyVersionNameLabel: "Nom de la version",
+  historyVersionNameRemoved: "Nom retiré.",
+  historyVersionNameTaken:
+    "Une autre version de cette page s’appelle déjà « {{name}} ».",
+  historyVersionNamed: "Enregistrée sous « {{name}} ».",
+  historyViewMode: "Afficher",
   historyGroupUndo: "Annulation",
   historyGroupAgentUndo: "Annulation par l’agent",
   historyViewChanges: "Voir les modifications",
@@ -2081,6 +2222,18 @@ const overrides = {
     labCreativeContext: "Contexte créatif",
     labCreativeContextDescription:
       "Connectez et réutilisez un contexte de référence gouverné dans Content.",
+    labRules: "Règles",
+    labRulesDescription:
+      "Remplit automatiquement une colonne de la collection quand une ligne est ajoutée ou qu'une autre colonne change.",
+    labSubItems: "Sous-éléments",
+    labSubItemsDescription:
+      "Imbrique les lignes d’une collection sous une ligne parente dans les vues Tableau et Liste, et affiche les sous-éléments de chaque ligne sur sa page.",
+    labDependencies: "Dépendances",
+    labDependenciesDescription:
+      "Ajoute à une collection les colonnes « Bloqué par » et « Bloque », pour qu’une ligne puisse indiquer les lignes qu’elle attend.",
+    labSaveCheck: "Vérification de l’enregistrement",
+    labSaveCheckDescription:
+      "Compare ce que Content enregistre pendant que vous écrivez avec ce que sa nouvelle méthode enregistrerait. Vos pages s’enregistrent comme d’habitude, et les résultats ne contiennent jamais vos textes.",
     labSlashAdvancedCode: "Blocs de code avancés",
     labSlashAdvancedCodeDescription:
       "Ajoutez des blocs de code et d’onglets de code au menu slash.",
@@ -2255,6 +2408,7 @@ const overrides = {
     t3NewThread: "Nouveau fil",
     t3PickedThread: "Fil choisi",
     t3LastAnsweredHere: "A répondu en dernier sur cette page",
+    t3AnsweringThisDiscussion: "Répond dans cette discussion",
     t3OtherThreads: "Fils récents",
     t3NoThreads: "Aucun fil ne correspond.",
     t3ThreadsLoadFailed: "Impossible de joindre T3 Code pour lister les fils.",

@@ -18,7 +18,7 @@
  *     and re-grant write consent.
  */
 
-import { defineAction } from "@agent-native/core/action";
+import { defineAction, fail } from "@agent-native/core/action";
 import { assertAccess } from "@agent-native/core/sharing";
 import { z } from "zod";
 
@@ -311,8 +311,9 @@ export default defineAction({
       });
       if (!res.ok) {
         if (res.status === 409) {
-          throw new Error(
+          fail(
             `version conflict: "${relPath}" changed on disk since it was last read.`,
+            { errorCode: "local_file_version_conflict", statusCode: 409 },
           );
         }
         const errText = await res.text().catch(() => res.statusText);
@@ -343,8 +344,9 @@ export default defineAction({
       });
       if (!applyRes.ok) {
         if (applyRes.status === 409) {
-          throw new Error(
+          fail(
             `version conflict: "${relPath}" changed on disk since it was last read.`,
+            { errorCode: "local_file_version_conflict", statusCode: 409 },
           );
         }
         const errText = await applyRes.text().catch(() => applyRes.statusText);

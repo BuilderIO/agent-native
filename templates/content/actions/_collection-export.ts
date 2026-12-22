@@ -40,6 +40,7 @@ import {
 } from "./_database-utils.js";
 import {
   computedPropertyValue,
+  contentFormResponsesByDocumentId,
   listPropertiesForDatabase,
   parseDatabaseViewConfig,
 } from "./_property-utils.js";
@@ -574,6 +575,11 @@ export async function buildCollectionExportProjection(
     const rowNumberByDocumentId = new Map(
       candidates.map(({ document, item }) => [document.id, item.rowNumber]),
     );
+    const formResponses = requiredProperties.some(
+      (property) => property.definition.type === "form_response",
+    )
+      ? await contentFormResponsesByDocumentId(database.id, documentIds)
+      : new Map<string, string[]>();
 
     const rollupValues = new Map<string, DocumentPropertyValue>();
     const requiredRollups = requiredProperties.filter(
@@ -748,6 +754,7 @@ export async function buildCollectionExportProjection(
             document as never,
             {
               databaseRowNumber: rowNumberByDocumentId.get(document.id),
+              formResponse: formResponses.get(document.id),
             },
           );
         } else {
@@ -845,7 +852,7 @@ export async function buildCollectionExportProjection(
         pageItems,
         requiredProperties,
         { ...query, sorts: [] },
-        { today, timeZone },
+        { today, timeZone, viewerEmail: getRequestUserEmail() },
       );
     }
     const remainingIds = new Set(pageItems.map((item) => item.document.id));

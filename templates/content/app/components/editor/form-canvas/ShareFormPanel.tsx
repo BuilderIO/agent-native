@@ -1,3 +1,4 @@
+import { callAction } from "@agent-native/core/client/hooks";
 import { useT } from "@agent-native/core/client/i18n";
 import { SESSION_REPLAY_BLOCK_PROPS } from "@agent-native/core/client/session-replay-privacy";
 import { writeClipboardText } from "@agent-native/toolkit/clipboard";
@@ -7,16 +8,20 @@ import type {
   ContentFormSettings,
 } from "@shared/content-forms";
 import { CONTENT_FORM_THANK_YOU_MAX_LENGTH } from "@shared/content-forms";
+import { contentRecentHref } from "@shared/content-personal-navigation";
 import {
   IconCheck,
   IconChevronDown,
   IconCopy,
   IconExternalLink,
   IconLogin2,
+  IconTable,
   IconUsersGroup,
   IconWorld,
 } from "@tabler/icons-react";
+import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useId, useRef, useState } from "react";
+import { useNavigate } from "react-router";
 import { toast } from "sonner";
 
 import {
@@ -89,11 +94,13 @@ function useSmallScreen() {
 
 export function ShareFormButton({
   form,
+  formName,
   open,
   onOpenChange,
   hideTrigger = false,
 }: {
   form: ContentFormTarget;
+  formName?: string | undefined;
   open: boolean;
   onOpenChange: (open: boolean) => void;
   hideTrigger?: boolean;
@@ -116,7 +123,13 @@ export function ShareFormButton({
             aria-hidden="true"
             className="mx-auto mb-4 h-1 w-9 rounded-full bg-muted-foreground/40"
           />
-          {open ? <ShareFormPanel form={form} /> : null}
+          {open ? (
+            <ShareFormPanel
+              form={form}
+              formName={formName}
+              onLeave={() => onOpenChange(false)}
+            />
+          ) : null}
         </SheetContent>
       </Sheet>
     );
@@ -136,7 +149,13 @@ export function ShareFormButton({
         aria-label={label}
         className="max-h-[var(--radix-popover-content-available-height)] w-96 max-w-[calc(100vw-1rem)] overflow-y-auto rounded-lg shadow-lg"
       >
-        {open ? <ShareFormPanel form={form} /> : null}
+        {open ? (
+          <ShareFormPanel
+            form={form}
+            formName={formName}
+            onLeave={() => onOpenChange(false)}
+          />
+        ) : null}
       </PopoverContent>
     </Popover>
   );
@@ -162,11 +181,21 @@ function PanelSkeleton() {
   );
 }
 
-export function ShareFormPanel({ form }: { form: ContentFormTarget }) {
+export function ShareFormPanel({
+  form,
+  formName,
+  onLeave,
+}: {
+  form: ContentFormTarget;
+  formName?: string | undefined;
+  onLeave?: (() => void) | undefined;
+}) {
   const t = useT();
+  const queryClient = useQueryClient();
   const read = useContentFormSettings(form);
   const configure = useConfigureContentForm(form);
   const creating = useRef(false);
+  const rotated = useRef(false);
   const settings = read.data;
   useEffect(() => {
     if (!settings || settings.configured || creating.current) return;
@@ -176,6 +205,15 @@ export function ShareFormPanel({ form }: { form: ContentFormTarget }) {
       toast.error(t("formShare.saveFailed"));
     });
   }, [configure, settings, t]);
+  useEffect(
+    () => () => {
+      if (!rotated.current) return;
+      void queryClient.invalidateQueries({
+        queryKey: ["action", "get-content-form"],
+      });
+    },
+    [queryClient],
+  );
 
   if (read.isError) {
     return (
@@ -203,10 +241,13 @@ export function ShareFormPanel({ form }: { form: ContentFormTarget }) {
   return (
     <ShareFormSettings
       settings={settings}
+      formName={formName}
+      onLeave={onLeave}
       linkPath={settings.link.path}
       save={async (change) => {
         try {
           await configure(change);
+          if (change.rotateLink) rotated.current = true;
           return true;
         } catch (error) {
           toast.error(t("formShare.saveFailed"), {
@@ -245,14 +286,49 @@ function SettingRow({
 
 function ShareFormSettings({
   settings,
+  formName,
+  onLeave,
   linkPath,
   save,
 }: {
   settings: ContentFormSettings;
+  formName: string | undefined;
+  onLeave: (() => void) | undefined;
   linkPath: string;
   save: (change: ContentFormSettingsChange) => Promise<boolean>;
 }) {
   const t = useT();
+  const navigate = useNavigate();
+  const [openingAnswers, setOpeningAnswers] = useState(false);
+  const seeAnswers = async () => {
+    if (openingAnswers) return;
+    setOpeningAnswers(true);
+    try {
+      const shown = await callAction("show-content-form-answers", {
+        databaseId: settings.databaseId,
+        viewId: settings.viewId,
+        ...(formName?.trim()
+          ? {
+              name: t("formInline.answersViewName", {
+                form: formName.trim(),
+              }),
+            }
+          : {}),
+      });
+      onLeave?.();
+      void navigate(
+        contentRecentHref({
+          documentId: shown.databaseDocumentId,
+          databaseId: shown.databaseId,
+          viewId: shown.answersViewId,
+        }),
+      );
+    } catch {
+      toast.error(t("formInline.seeAnswersFailed"));
+    } finally {
+      setOpeningAnswers(false);
+    }
+  };
   const id = useId();
   const [thanks, setThanks] = useState(settings.thankYouMessage);
   const savedThanks = useRef(settings.thankYouMessage);
@@ -433,6 +509,20 @@ function ShareFormSettings({
           </Button>
         </div>
       </section>
+
+      <div>
+        <Button
+          type="button"
+          variant="ghost"
+          size="sm"
+          className="-ms-2"
+          disabled={openingAnswers}
+          onClick={() => void seeAnswers()}
+        >
+          <IconTable aria-hidden />
+          {t("formInline.seeAnswers")}
+        </Button>
+      </div>
 
       <AlertDialog open={confirmNewLink} onOpenChange={setConfirmNewLink}>
         <AlertDialogContent>

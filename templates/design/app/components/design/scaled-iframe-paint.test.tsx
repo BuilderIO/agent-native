@@ -1,12 +1,15 @@
 // @vitest-environment happy-dom
 
-import { readFileSync } from "node:fs";
-
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { act } from "react";
 import { createRoot } from "react-dom/client";
 import { describe, expect, it, vi } from "vitest";
 
+import { TemplatePreviewContent } from "../templates/TemplatePreviewContent";
 import { DesignCanvas } from "./DesignCanvas";
+import { DesignThumbnailContent } from "./DesignThumbnailContent";
+import { OVERVIEW_LIVE_SCREEN_BUDGET } from "./multi-screen/culling";
+import { MultiScreenCanvas } from "./MultiScreenCanvas";
 import {
   getIframePaintRetentionStyle,
   MAX_RETAINED_IFRAME_PAINT_AXIS_PX,
@@ -21,24 +24,7 @@ vi.mock("@agent-native/core/client/i18n", () => ({
   globalThis as typeof globalThis & { IS_REACT_ACT_ENVIRONMENT: boolean }
 ).IS_REACT_ACT_ENVIRONMENT = true;
 
-const SCALED_IFRAME_SOURCES = [
-  "app/components/design/DesignCanvas.tsx",
-  "app/components/design/DesignThumbnail.tsx",
-  "app/components/design/MultiScreenCanvas.tsx",
-  "app/components/templates/TemplatePreview.tsx",
-];
-
-function iframeElements(source: string): string[] {
-  return source
-    .split("<iframe")
-    .slice(1)
-    .map((rest) => {
-      const end = rest.indexOf("/>");
-      expect(end).toBeGreaterThan(-1);
-      return rest.slice(0, end);
-    });
-}
-
+// oracle-change: the two tests that read component source text are replaced by tests that render each scaled iframe surface and assert its painted style.
 async function renderEmbeddedDesignCanvas({
   viewportWidth = 1280,
   viewportHeight = 900,
@@ -240,33 +226,122 @@ describe("canvas iframe paint retention", () => {
     },
   );
 
-  it("gives every scaled iframe the shared declaration or a named opt-out", () => {
-    for (const path of SCALED_IFRAME_SOURCES) {
-      const source = readFileSync(path, "utf8");
-      expect(source).not.toContain("backfaceVisibility:");
-      const elements = iframeElements(source);
-      expect(elements.length).toBeGreaterThan(0);
-      for (const element of elements) {
-        const painted = element.includes(
-          "...SCALED_IFRAME_PAINT_RETENTION_STYLE,",
-        );
-        const optedOut = element.includes("scaled-iframe-paint-ignore");
-        expect(
-          painted || optedOut,
-          `${path}: <iframe${element.slice(0, 120)}`,
-        ).toBe(true);
-        expect(painted && optedOut).toBe(false);
-      }
+  it("paints the design thumbnail iframe with retention", async () => {
+    const container = document.createElement("div");
+    document.body.append(container);
+    const root = createRoot(container);
+    try {
+      await act(async () =>
+        root.render(
+          <DesignThumbnailContent html="<!doctype html><html><body>VERDE</body></html>" />,
+        ),
+      );
+      const iframe = container.querySelector("iframe");
+      expect(iframe).not.toBeNull();
+      expect(iframe?.style.backfaceVisibility).toBe("hidden");
+    } finally {
+      await act(async () => root.unmount());
+      container.remove();
     }
   });
 
-  it("opts out only iframes that are never painted on the canvas", () => {
-    for (const path of SCALED_IFRAME_SOURCES) {
-      for (const element of iframeElements(readFileSync(path, "utf8"))) {
-        if (!element.includes("scaled-iframe-paint-ignore")) continue;
-        expect(element).toContain("opacity-0");
-        expect(element).toContain("-100_000");
+  it("paints the template preview iframe with retention", async () => {
+    const container = document.createElement("div");
+    document.body.append(container);
+    const root = createRoot(container);
+    try {
+      await act(async () =>
+        root.render(
+          <TemplatePreviewContent
+            html="<!doctype html><html><body>VERDE</body></html>"
+            title="Template"
+          />,
+        ),
+      );
+      const iframe = container.querySelector("iframe");
+      expect(iframe).not.toBeNull();
+      expect(iframe?.style.backfaceVisibility).toBe("hidden");
+    } finally {
+      await act(async () => root.unmount());
+      container.remove();
+    }
+  });
+
+  it("paints every screen iframe on the multi-screen canvas with retention", async () => {
+    const container = document.createElement("div");
+    document.body.append(container);
+    const root = createRoot(container);
+    vi.stubGlobal(
+      "ResizeObserver",
+      class ResizeObserver {
+        observe() {}
+        disconnect() {}
+        unobserve() {}
+      },
+    );
+    const rectSpy = vi
+      .spyOn(HTMLElement.prototype, "getBoundingClientRect")
+      .mockReturnValue({
+        x: 0,
+        y: 0,
+        top: 0,
+        right: 2000,
+        bottom: 1400,
+        left: 0,
+        width: 2000,
+        height: 1400,
+        toJSON: () => ({}),
+      });
+    const screens = Array.from(
+      { length: OVERVIEW_LIVE_SCREEN_BUDGET + 1 },
+      (_, index) => ({
+        id: `screen-${index}`,
+        filename: `screen-${index}.html`,
+        content: "<!doctype html><html><body>VERDE</body></html>",
+      }),
+    );
+    try {
+      await act(async () =>
+        root.render(
+          <QueryClientProvider client={new QueryClient()}>
+            <MultiScreenCanvas
+              screens={screens}
+              zoom={100}
+              creation={{ activeTool: "move" }}
+              geometry={{
+                geometryById: Object.fromEntries(
+                  screens.map((screen, index) => [
+                    screen.id,
+                    { x: index * 400, y: 0, width: 320, height: 640 },
+                  ]),
+                ),
+              }}
+              renderScreenContent={(screen) => (
+                <div data-live-screen={screen.id} />
+              )}
+              onPick={() => {}}
+            />
+          </QueryClientProvider>,
+        ),
+      );
+      await vi.waitFor(() => {
+        expect(
+          container.querySelectorAll("iframe[data-screen-iframe-id]"),
+        ).toHaveLength(screens.length);
+      });
+      const iframes = [
+        ...container.querySelectorAll<HTMLIFrameElement>(
+          "iframe[data-screen-iframe-id]",
+        ),
+      ];
+      for (const iframe of iframes) {
+        expect(iframe.style.backfaceVisibility).toBe("hidden");
       }
+    } finally {
+      await act(async () => root.unmount());
+      rectSpy.mockRestore();
+      vi.unstubAllGlobals();
+      container.remove();
     }
   });
 

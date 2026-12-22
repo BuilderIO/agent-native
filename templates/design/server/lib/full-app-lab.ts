@@ -1,6 +1,10 @@
 import { fail } from "@agent-native/core/action";
 import { getUserLabState } from "@agent-native/core/labs/server";
-import { getRequestUserEmail } from "@agent-native/core/server/request-context";
+import { isAnStudioFlagEnabled } from "@agent-native/core/server";
+import {
+  getRequestOrgId,
+  getRequestUserEmail,
+} from "@agent-native/core/server/request-context";
 
 import { FULL_APP_BUILDING_LAB } from "../../shared/labs.js";
 
@@ -15,6 +19,13 @@ export async function isFullAppBuildingEnabled(ctx?: {
       statusCode: 401,
     });
   }
+  if (
+    await isAnStudioFlagEnabled({
+      userEmail,
+      orgId: ctx?.orgId ?? getRequestOrgId(),
+    })
+  )
+    return true;
   const state = await getUserLabState(userEmail, FULL_APP_BUILDING_LAB, {
     userEmail,
     orgId: ctx?.orgId,

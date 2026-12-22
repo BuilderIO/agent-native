@@ -58,3 +58,24 @@ it("derives from a named earlier document even after other documents were used s
   expect(memo.derivedFrom("never-seen", "fresh")).toBe(5);
   expect(compute).toHaveBeenCalledTimes(1);
 });
+
+it("clears all source keys and resets the character budget", () => {
+  const memo = memoizeByContent(
+    4,
+    (content: string) => content.length,
+    undefined,
+    8,
+  );
+  const old = "aaaaa";
+  const first = "bbb";
+  const second = "ccc";
+
+  memo(old);
+  memo.clear();
+  expect(memo.has(old)).toBe(false);
+
+  memo(first);
+  memo(second);
+  expect(memo.has(first)).toBe(true);
+  expect(memo.has(second)).toBe(true);
+});

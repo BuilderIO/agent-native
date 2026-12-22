@@ -3,7 +3,7 @@ name: Manage Netlify PR previews
 on:
   issue_comment:
     types: [created]
-  pull_request_target:
+  pull_request:
     branches: [main]
     types: [closed]
 
@@ -375,7 +375,7 @@ jobs:
   cleanup-preflight:
     name: Check whether closed PR ever created a preview
     if: >-
-      github.event_name == 'pull_request_target' &&
+      github.event_name == 'pull_request' &&
       github.event.action == 'closed' &&
       github.event.pull_request.head.repo.full_name == github.repository
     timeout-minutes: 5
@@ -463,7 +463,7 @@ jobs:
     needs: [cleanup-preflight]
     if: >-
       !cancelled() &&
-      github.event_name == 'pull_request_target' &&
+      github.event_name == 'pull_request' &&
       github.event.action == 'closed' &&
       github.event.pull_request.head.repo.full_name == github.repository &&
       needs.cleanup-preflight.result != 'cancelled' &&

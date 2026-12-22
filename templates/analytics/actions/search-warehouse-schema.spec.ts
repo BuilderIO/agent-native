@@ -26,17 +26,25 @@ vi.mock("../server/lib/gcloud", async (importOriginal) => ({
 }));
 
 const { default: action } = await import("./search-warehouse-schema.js");
-const { BIGQUERY_AGENT_DATASET_ALLOWLIST } =
-  await import("../server/lib/bigquery-agent-sql-policy.js");
 
 const PROJECT = "builder-3b0a2";
-const ALLOWED = BIGQUERY_AGENT_DATASET_ALLOWLIST[PROJECT] ?? [];
+const DATASETS = [
+  "amplitude",
+  "billing_export",
+  "dbt_analytics",
+  "dbt_mart",
+  "dbt_staging_bigquery",
+  "finance",
+  "hubspot",
+  "metrics",
+];
 
 type TableList = {
   tables: Array<{ tableId: string; type?: string }>;
   nextPageToken?: string;
 };
 
+let datasetIds: string[] | null;
 let lists: Partial<Record<string, TableList>>;
 let metadata: Partial<Record<string, Record<string, unknown>>>;
 const requested: string[] = [];
@@ -98,8 +106,9 @@ beforeEach(() => {
   suffix++;
   connection.projectId = PROJECT;
   requested.length = 0;
+  datasetIds = [...DATASETS];
   lists = Object.fromEntries(
-    ALLOWED.map((dataset) => [dataset, { tables: [] }]),
+    DATASETS.map((dataset) => [dataset, { tables: [] }]),
   );
   metadata = {};
   vi.stubGlobal(
@@ -107,6 +116,15 @@ beforeEach(() => {
     vi.fn(async (input: RequestInfo | URL) => {
       const url = new URL(String(input));
       requested.push(url.pathname);
+      if (/\/projects\/[^/]+\/datasets$/.test(url.pathname)) {
+        return datasetIds
+          ? json({
+              datasets: datasetIds.map((datasetId) => ({
+                datasetReference: { projectId: PROJECT, datasetId },
+              })),
+            })
+          : json({ error: { code: 403, message: "denied" } }, 403);
+      }
       const match = url.pathname.match(
         /\/projects\/([^/]+)\/datasets\/([^/]+)\/tables(?:\/([^/]+))?$/,
       );
@@ -143,7 +161,7 @@ beforeEach(() => {
 afterEach(() => vi.unstubAllGlobals());
 
 describe("search-warehouse-schema", () => {
-  it("searches only the approved datasets, never cloud billing data", async () => {
+  it("searches every dataset the connection lists, as its IAM grants decide", async () => {
     const pageviews = `blog_pageviews_${suffix}`;
     lists.dbt_mart = { tables: [{ tableId: pageviews }] };
     table("dbt_mart", pageviews, [{ name: "url" }, { name: "pageviews" }]);
@@ -159,10 +177,7 @@ describe("search-warehouse-schema", () => {
     const listed = requested
       .filter((path) => path.endsWith("/tables"))
       .map((path) => path.split("/")[6]);
-    expect(new Set(listed)).toEqual(new Set(ALLOWED));
-    expect(requested.some((path) => path.includes("billing_export"))).toBe(
-      false,
-    );
+    expect(new Set(listed)).toEqual(new Set(DATASETS));
     expect(result.complete).toBe(true);
   });
 
@@ -181,7 +196,7 @@ describe("search-warehouse-schema", () => {
     ]);
   });
 
-  it("describes one approved table's columns and says whether query-warehouse can read it", async () => {
+  it("describes one table's columns and says whether query-warehouse can read it", async () => {
     const users = `users_${suffix}`;
     table("dbt_mart", users, [
       { name: "id", type: "INT64" },
@@ -204,39 +219,59 @@ describe("search-warehouse-schema", () => {
     });
   });
 
-  it("marks a view query-warehouse would refuse as not queryable", async () => {
+  it("marks a view as queryable", async () => {
     const view = `v_users_${suffix}`;
     table("dbt_mart", view, [{ name: "id" }], { type: "VIEW" });
     const result = await search({ table: `${PROJECT}.dbt_mart.${view}` });
+    expect(result.table).toMatchObject({ type: "VIEW", queryable: true });
+  });
+
+  it("describes a table in any dataset or project the connection can read", async () => {
+    const costs = `costs_${suffix}`;
+    table("billing_export", costs, [{ name: "cost", type: "NUMERIC" }]);
+    const result = await search({
+      table: `other-project-1.billing_export.${costs}`,
+    });
     expect(result.table).toMatchObject({
-      type: "VIEW",
-      queryable: false,
-      notQueryableReason: expect.stringMatching(/view/),
+      projectId: "other-project-1",
+      datasetId: "billing_export",
+      tableId: costs,
+      queryable: true,
     });
+    expect(requested).toEqual([
+      `/bigquery/v2/projects/other-project-1/datasets/billing_export/tables/${costs}`,
+    ]);
   });
 
-  it.each([
-    ["a dataset off the list", "raw_pii.people"],
-    ["cloud billing data", "billing_export.gcp_billing_export_v1_0123"],
-    ["another project", "other-project.dbt_mart.users"],
-  ])("refuses to describe %s without asking BigQuery", async (_name, ref) => {
-    const error = await thrown(() => search({ table: ref }));
-    expect(error).toMatchObject({
-      errorCode: "query_table_not_allowed",
-      statusCode: 403,
-    });
-    expect(requested).toEqual([]);
+  it("refuses a malformed dataset filter at the schema", () => {
+    expect(() => action.schema.parse({ dataset: "raw pii; --" })).toThrow();
   });
 
-  it("refuses a dataset filter off the list at the schema", () => {
-    expect(() => action.schema.parse({ dataset: "billing_export" })).toThrow();
-  });
-
-  it("refuses everything on a connection whose project has no approved datasets", async () => {
-    connection.projectId = "someone-elses-project";
+  it("fails loudly when the connection's datasets cannot be listed", async () => {
+    datasetIds = null;
     const error = await thrown(() => search({ search: "users" }));
-    expect(error).toMatchObject({ errorCode: "query_table_not_allowed" });
-    expect(requested).toEqual([]);
+    expect(error).toMatchObject({
+      errorCode: "schema_unavailable",
+      statusCode: 502,
+    });
+  });
+
+  it("lists tables in at most 20 datasets, those matching the search first, and says so", async () => {
+    datasetIds = Array.from({ length: 25 }, (_, index) => `ds_${index}`);
+    datasetIds.push("zz_signups");
+    lists = Object.fromEntries(
+      datasetIds.map((dataset) => [dataset, { tables: [] }]),
+    );
+    const result = await search({ search: "signups" });
+    const listed = requested
+      .filter((path) => path.endsWith("/tables"))
+      .map((path) => path.split("/")[6]);
+    expect(listed).toHaveLength(20);
+    expect(listed).toContain("zz_signups");
+    expect(result.complete).toBe(false);
+    expect(result.incompleteReasons).toContainEqual(
+      expect.stringMatching(/^Tables were listed in 20 of 26 datasets/),
+    );
   });
 
   it("says it is incomplete when a dataset has more tables than one page", async () => {

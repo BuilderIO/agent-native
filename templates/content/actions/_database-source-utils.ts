@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 
 import { fail, isActionContractError } from "@agent-native/core/action";
+import { isTransientDatabaseError } from "@agent-native/core/db";
 import {
   and,
   asc,
@@ -16,6 +17,7 @@ import {
 } from "drizzle-orm";
 
 import { getDb, schema } from "../server/db/index.js";
+import { announceContentRecordsCreated } from "../server/lib/content-record-events.js";
 import {
   assertUnswitchedCollectionRows,
   isUnsupportedBodyWriter,
@@ -112,6 +114,7 @@ import {
   readBuilderCmsContentEntries,
   readBuilderCmsModelFields,
   type BuilderCmsReadProgress,
+  type BuilderCmsReadResult,
   type BuilderCmsReadState,
 } from "./_builder-cms-read-client.js";
 import {
@@ -150,6 +153,7 @@ import {
   withBuilderCmsEditConflicts,
 } from "./_builder-cms-unpublished-changes.js";
 import {
+  builderCmsWriteModeConfirmed,
   builderCmsWriteSettingsFromJson,
   mergeBuilderCmsWriteSettingsIntoJson,
 } from "./_builder-cms-write-settings.js";
@@ -167,6 +171,12 @@ import {
   organizationContentSpaceId,
   provisionContentSpaces,
 } from "./_content-spaces.js";
+import {
+  enqueueRowCreatedWebhooks,
+  enqueueSourceSyncedWebhooks,
+  sendQueuedContentWebhooks,
+  type ContentSourceSyncTrigger,
+} from "./_content-webhooks.js";
 import {
   lockDatabaseMemberships,
   lockExistingDatabaseMemberships,
@@ -255,6 +265,7 @@ type SourceMetadataRecord = {
   pushModeLabel?: string | null;
   pushModeDescription?: string | null;
   writeMode?: ContentDatabaseSource["metadata"]["writeMode"];
+  writeModeModel?: string | null;
   allowPublicationTransitions?: boolean;
   notes?: string | null;
   readMode?: string | null;
@@ -278,6 +289,7 @@ type SourceMetadataRecord = {
   lastReadSuspiciousEmpty?: boolean;
   activeReadSourceRowIds?: string[];
   activeReadStartedAt?: string;
+  initialImportPending?: true;
   sourceFetchState?: "idle" | "fetching" | "error";
   builderContinuationClaimId?: string;
   builderContinuationClaimOffset?: number;
@@ -330,7 +342,12 @@ type ContentDatabaseSourceMetadataMutationPatch = Pick<
     >
   >;
 
+type SourceTransaction = Parameters<
+  Parameters<ReturnType<typeof getDb>["transaction"]>[0]
+>[0];
+
 export async function mutateContentDatabaseSourceMetadata(args: {
+  tx?: SourceTransaction | undefined;
   sourceId: string;
   now: string;
   buildPatch: (
@@ -340,7 +357,7 @@ export async function mutateContentDatabaseSourceMetadata(args: {
     | Promise<ContentDatabaseSourceMetadataMutationPatch>;
   failureMessage?: string;
 }) {
-  const db = getDb();
+  const db = args.tx ?? getDb();
   for (let attempt = 0; attempt < 5; attempt += 1) {
     const [current] = await db
       .select({
@@ -362,6 +379,7 @@ export async function mutateContentDatabaseSourceMetadata(args: {
       .where(
         and(
           eq(schema.contentDatabaseSources.id, args.sourceId),
+          eq(schema.contentDatabaseSources.sourceTable, current.sourceTable),
           eq(
             schema.contentDatabaseSources.capabilitiesJson,
             current.capabilitiesJson,
@@ -523,6 +541,7 @@ export async function renewBuilderCmsSourceRefreshClaim(args: {
 export const READ_ONLY_SOURCE_REFRESH_CLAIM_LEASE_MS = 2 * 60 * 1000;
 
 export async function claimReadOnlySourceRefresh(args: {
+  requireDetails?: boolean;
   sourceId: string;
   now: string;
 }): Promise<{ claimId: string; metadata: Record<string, unknown> } | null> {
@@ -539,6 +558,8 @@ export async function claimReadOnlySourceRefresh(args: {
         statusCode: 404,
       });
     }
+    if (args.requireDetails && sourceFederation(current)?.role !== "secondary")
+      return null;
     const metadata =
       parseObject<SourceMetadataRecord>(current.metadataJson) ?? {};
     const claimedAt = metadata.readOnlyRefreshClaimedAt
@@ -972,6 +993,75 @@ export function canRefreshLocallyBlockedBuilderReview(
   );
 }
 
+function builderChangeSetFamilyId(changeSetId: string) {
+  const revisionAt = changeSetId.indexOf("-revision-");
+  return revisionAt === -1 ? changeSetId : changeSetId.slice(0, revisionAt);
+}
+
+function builderChangeSetCarries(
+  later: Pick<ContentDatabaseSourceChangeSet, "fieldChanges" | "bodyChange">,
+  earlier: Pick<ContentDatabaseSourceChangeSet, "fieldChanges" | "bodyChange">,
+) {
+  return (
+    (!earlier.bodyChange || !!later.bodyChange) &&
+    earlier.fieldChanges.every((field) =>
+      later.fieldChanges.some(
+        (carried) =>
+          carried.localFieldKey === field.localFieldKey &&
+          stableValueString(carried.proposedValue) ===
+            stableValueString(field.proposedValue),
+      ),
+    )
+  );
+}
+
+export function withoutReplacedBuilderChangeSets<
+  T extends Pick<
+    ContentDatabaseSourceChangeSet,
+    | "id"
+    | "documentId"
+    | "direction"
+    | "state"
+    | "pushMode"
+    | "createdAt"
+    | "fieldChanges"
+    | "bodyChange"
+  >,
+>(
+  changeSets: T[],
+  executionRowsByChangeSetId: ReadonlyMap<
+    string,
+    Array<{ state: string; payloadJson: string; attemptToken?: string | null }>
+  >,
+): T[] {
+  const applied = changeSets.filter(
+    (changeSet) =>
+      changeSet.state === "applied" ||
+      (executionRowsByChangeSetId.get(changeSet.id) ?? []).some(
+        (execution) => execution.state === "succeeded",
+      ),
+  );
+  if (applied.length === 0) return changeSets;
+  return changeSets.filter((changeSet) => {
+    if (changeSet.direction !== "outbound" || changeSet.state !== "approved") {
+      return true;
+    }
+    const executions = executionRowsByChangeSetId.get(changeSet.id) ?? [];
+    if (!canRefreshLocallyBlockedBuilderReview(executions)) return true;
+    const familyId = builderChangeSetFamilyId(changeSet.id);
+    const createdAt = Date.parse(changeSet.createdAt);
+    return !applied.some(
+      (later) =>
+        later.id !== changeSet.id &&
+        later.documentId === changeSet.documentId &&
+        later.pushMode === changeSet.pushMode &&
+        builderChangeSetFamilyId(later.id) === familyId &&
+        Date.parse(later.createdAt) >= createdAt &&
+        builderChangeSetCarries(later, changeSet),
+    );
+  });
+}
+
 export const CANCELLED_BUILDER_EXECUTION_SUMMARY =
   "Cancelled before Builder dispatch.";
 export const CANCELLED_BUILDER_REVIEW_NOTE_PREFIX =
@@ -998,7 +1088,7 @@ function maxRisk(
 function stagedPublicationTransitionForRow(args: {
   source: Pick<
     ContentDatabaseSourceRowDb,
-    "sourceType" | "capabilitiesJson" | "metadataJson"
+    "sourceType" | "sourceTable" | "capabilitiesJson" | "metadataJson"
   >;
   row:
     | Pick<ContentDatabaseSourceRecordRowDb, "sourceValuesJson">
@@ -1376,8 +1466,12 @@ const BUILDER_BODY_HYDRATION_RUN_BUDGET_MS = 20 * 1000;
 const BUILDER_BODY_HYDRATION_POSTGRES_BULK_LIMIT = 200;
 const BUILDER_BODY_HYDRATION_MAX_BOUND_PARAMS_PER_ROW = 8;
 const BUILDER_BODY_HYDRATION_CODEC_VERSION =
-  "readable-native-images-authoritative-raw-baseline-v9";
-const BUILDER_CMS_REFRESH_INITIAL_PAGES = 1;
+  "readable-native-images-authoritative-raw-baseline-v10";
+const BUILDER_CMS_REFRESH_PAGES_PER_REQUEST = 1;
+const BUILDER_CMS_CONTINUATION_RESTART_ERRORS = new Set([
+  "builder_source_changed",
+  "builder_source_continuation_mismatch",
+]);
 const BUILDER_BODY_NOT_AVAILABLE_ERROR = "body not yet available from Builder";
 
 class BuilderBodyHydrationError extends Error {
@@ -1428,6 +1522,14 @@ export function builderBodyHydrationFailureEvidence(error: unknown) {
         error.statusCode === 424 ||
         error.statusCode >= 500,
       message: error.message,
+    };
+  }
+  if (isTransientDatabaseError(error)) {
+    return {
+      reason: "transient_read_failure" as const,
+      providerStatus: "database",
+      retryable: true,
+      message: error instanceof Error ? error.message : String(error),
     };
   }
   return {
@@ -2437,6 +2539,7 @@ export function builderBodyReadSourceValues(
     existing: rowValues,
     incomingFilledFromRow: true,
     builderValues,
+    builderRawEntry: entry.rawEntry,
   });
 }
 
@@ -2555,6 +2658,7 @@ async function processBuilderBodyHydrationJob(
     builderCmsBodyStillSavedOver(
       unpublishedChanges.changes,
       entryWithBody.sourceValues,
+      entryWithBody.rawEntry,
     );
   if (
     !isCodecMigration &&
@@ -4580,13 +4684,49 @@ function htmlMediaAttribute(tag: string, name: string) {
   return match?.[1] ?? match?.[2] ?? null;
 }
 
+function normalizeUnsourcedBuilderCreateProseImages(prose: string) {
+  return prose.replace(
+    /(`+)(?:(?!\n[ \t]*\n)[\s\S])*?\1|<img\b[^>]*\/?\s*>/gi,
+    (tag) => {
+      if (tag.startsWith("`")) return tag;
+      const src = htmlMediaAttribute(tag, "src");
+      if (!src) return tag;
+      const alt = htmlMediaAttribute(tag, "alt") ?? "";
+      return `![${alt.replace(/]/g, "\\]")}](${src.replace(/\)/g, "%29")})`;
+    },
+  );
+}
+
 function normalizeUnsourcedBuilderCreateMdx(content: string) {
-  return content.replace(/<img\b[^>]*\/?\s*>/gi, (tag) => {
-    const src = htmlMediaAttribute(tag, "src");
-    if (!src) return tag;
-    const alt = htmlMediaAttribute(tag, "alt") ?? "";
-    return `![${alt.replace(/]/g, "\\]")}](${src.replace(/\)/g, "%29")})`;
-  });
+  const output: string[] = [];
+  let prose: string[] = [];
+  let fence: { mark: string; length: number } | null = null;
+  const flushProse = () => {
+    if (!prose.length) return;
+    output.push(normalizeUnsourcedBuilderCreateProseImages(prose.join("\n")));
+    prose = [];
+  };
+  for (const line of content.split("\n")) {
+    const marker = /^\s*(`{3,}|~{3,})/.exec(line)?.[1];
+    if (fence) {
+      output.push(line);
+      if (
+        marker?.charAt(0) === fence.mark &&
+        marker.length >= fence.length &&
+        line.trim() === marker
+      ) {
+        fence = null;
+      }
+    } else if (marker) {
+      flushProse();
+      output.push(line);
+      fence = { mark: marker.charAt(0), length: marker.length };
+    } else {
+      prose.push(line);
+    }
+  }
+  flushProse();
+  return output.join("\n");
 }
 
 export async function builderBodyChangeForUnsourcedLocalCreate(args: {
@@ -5167,15 +5307,7 @@ export async function getContentDatabaseSourceSnapshot(
   if ("deletedAt" in database && database.deletedAt) {
     throw new Error(`Database "${database.id}" not found`);
   }
-  const db = getDb();
-  const [source] = await db
-    .select()
-    .from(schema.contentDatabaseSources)
-    .where(eq(schema.contentDatabaseSources.databaseId, database.id))
-    .orderBy(
-      asc(schema.contentDatabaseSources.createdAt),
-      asc(schema.contentDatabaseSources.id),
-    );
+  const source = await getExistingSource(database.id);
   if (!source) return null;
   return loadSourceSnapshot(source, database, {
     includeHeavyBuilderBodyValues: false,
@@ -5219,34 +5351,7 @@ export async function getContentDatabaseSourceSnapshotForWrite(
   documentIds?: string[],
   comparison: BuilderReviewBodyComparisonOptions = {},
 ): Promise<ContentDatabaseSource | null> {
-  const db = getDb();
-  if (sourceId) {
-    const [source] = await db
-      .select()
-      .from(schema.contentDatabaseSources)
-      .where(
-        and(
-          eq(schema.contentDatabaseSources.id, sourceId),
-          eq(schema.contentDatabaseSources.databaseId, database.id),
-        ),
-      );
-    return source
-      ? loadSourceSnapshot(source, database, {
-          includeHeavyBuilderBodyValues: true,
-          documentIds,
-          hydrateExecutionPayloads: documentIds !== undefined,
-          ...comparison,
-        })
-      : null;
-  }
-  const [source] = await db
-    .select()
-    .from(schema.contentDatabaseSources)
-    .where(eq(schema.contentDatabaseSources.databaseId, database.id))
-    .orderBy(
-      asc(schema.contentDatabaseSources.createdAt),
-      asc(schema.contentDatabaseSources.id),
-    );
+  const source = await getExistingSourceForWrite(database.id, sourceId);
   return source
     ? loadSourceSnapshot(source, database, {
         includeHeavyBuilderBodyValues: true,
@@ -5354,25 +5459,10 @@ async function builderReviewSource(
   database: ContentDatabaseRow | ContentDatabase,
   sourceId?: string | null,
 ): Promise<ContentDatabaseSourceRowDb | undefined> {
-  const db = getDb();
-  const [source] = sourceId
-    ? await db
-        .select()
-        .from(schema.contentDatabaseSources)
-        .where(
-          and(
-            eq(schema.contentDatabaseSources.id, sourceId),
-            eq(schema.contentDatabaseSources.databaseId, database.id),
-          ),
-        )
-    : await db
-        .select()
-        .from(schema.contentDatabaseSources)
-        .where(eq(schema.contentDatabaseSources.databaseId, database.id))
-        .orderBy(
-          asc(schema.contentDatabaseSources.createdAt),
-          asc(schema.contentDatabaseSources.id),
-        );
+  const source = await getExistingSourceForWrite(
+    database.id,
+    sourceId ?? undefined,
+  );
   return source;
 }
 
@@ -5530,15 +5620,7 @@ export async function getAllContentDatabaseSourceSnapshots(
   if ("deletedAt" in database && database.deletedAt) {
     throw new Error(`Database "${database.id}" not found`);
   }
-  const db = getDb();
-  const sources = await db
-    .select()
-    .from(schema.contentDatabaseSources)
-    .where(eq(schema.contentDatabaseSources.databaseId, database.id))
-    .orderBy(
-      asc(schema.contentDatabaseSources.createdAt),
-      asc(schema.contentDatabaseSources.id),
-    );
+  const sources = await orderedDatabaseSources(database.id);
   return Promise.all(
     sources.map((source) => {
       return loadSourceSnapshot(source, database, {
@@ -6025,6 +6107,21 @@ async function loadSourceSnapshot(
   }
   const isBuilderSource =
     normalizeSourceType(source.sourceType) === "builder-cms";
+  const executionRowsByChangeSetId = new Map<
+    string,
+    ContentDatabaseSourceExecutionRowDb[]
+  >();
+  for (const execution of executionRows) {
+    const rows = executionRowsByChangeSetId.get(execution.changeSetId) ?? [];
+    rows.push(execution);
+    executionRowsByChangeSetId.set(execution.changeSetId, rows);
+  }
+  if (isBuilderSource) {
+    storedChangeSets = withoutReplacedBuilderChangeSets(
+      storedChangeSets,
+      executionRowsByChangeSetId,
+    );
+  }
   const {
     rowRows,
     databaseItemRows,
@@ -6085,22 +6182,10 @@ async function loadSourceSnapshot(
   let isPrimarySource = true;
   let taggedSourceByDocumentId = new Map<string, string>();
   if (isBuilderSource) {
-    const dbSources = await db
-      .select({
-        id: schema.contentDatabaseSources.id,
-        sourceName: schema.contentDatabaseSources.sourceName,
-      })
-      .from(schema.contentDatabaseSources)
-      .where(eq(schema.contentDatabaseSources.databaseId, database.id))
-      // Same (createdAt, id) ordering as getExistingSource /
-      // getContentDatabaseSourceSnapshot, so "primary" here is definitionally
-      // the same source the write path treats as primary — never a different
-      // pick on a createdAt tie.
-      .orderBy(
-        asc(schema.contentDatabaseSources.createdAt),
-        asc(schema.contentDatabaseSources.id),
-      );
-    isPrimarySource = dbSources[0]?.id === source.id;
+    const dbSources = await orderedDatabaseSources(database.id);
+    isPrimarySource =
+      dbSources[0]?.id === source.id &&
+      sourceFederation(source)?.role !== "secondary";
     const otherSourceIds = dbSources
       .map((row) => row.id)
       .filter((id) => id !== source.id);
@@ -6206,15 +6291,6 @@ async function loadSourceSnapshot(
   }
 
   if (isBuilderSource && bodyChangeByDocumentId.size > 0) {
-    const executionRowsByChangeSetId = new Map<
-      string,
-      ContentDatabaseSourceExecutionRowDb[]
-    >();
-    for (const execution of executionRows) {
-      const rows = executionRowsByChangeSetId.get(execution.changeSetId) ?? [];
-      rows.push(execution);
-      executionRowsByChangeSetId.set(execution.changeSetId, rows);
-    }
     storedChangeSets = storedChangeSets.map((changeSet) => {
       if (changeSet.state !== "approved") return changeSet;
       const currentBody = changeSet.documentId
@@ -6237,15 +6313,6 @@ async function loadSourceSnapshot(
       )
       .map((review) => review.changeSetId),
   );
-  const executionRowsByChangeSetId = new Map<
-    string,
-    ContentDatabaseSourceExecutionRowDb[]
-  >();
-  for (const execution of executionRows) {
-    const rows = executionRowsByChangeSetId.get(execution.changeSetId) ?? [];
-    rows.push(execution);
-    executionRowsByChangeSetId.set(execution.changeSetId, rows);
-  }
   const cancelledRejectedChangeSetIds = new Set(
     storedChangeSets
       .filter((changeSet) => {
@@ -6312,14 +6379,18 @@ async function loadSourceSnapshot(
     ),
   ];
   const metadata = parseObject<SourceMetadataRecord>(source.metadataJson) ?? {};
-  const normalizedWriteMode =
-    metadata.writeMode === "read_only" ||
-    metadata.writeMode === "stage_only" ||
-    metadata.writeMode === "publish_updates"
+  const sourceType = normalizeSourceType(source.sourceType);
+  const writeModeUnconfirmed =
+    sourceType === "builder-cms" &&
+    !builderCmsWriteModeConfirmed(source.sourceTable, metadata);
+  const normalizedWriteMode = writeModeUnconfirmed
+    ? "read_only"
+    : metadata.writeMode === "read_only" ||
+        metadata.writeMode === "stage_only" ||
+        metadata.writeMode === "publish_updates"
       ? metadata.writeMode
       : undefined;
   const capabilities = normalizeCapabilities(source.capabilitiesJson);
-  const sourceType = normalizeSourceType(source.sourceType);
   if (sourceType === LOCAL_FOLDER_SOURCE_TYPE) {
     capabilities.liveWritesEnabled =
       metadata.liveBridgeEnabled === true &&
@@ -6360,12 +6431,16 @@ async function loadSourceSnapshot(
       primaryKey: metadata.primaryKey ?? "id",
       titleField: metadata.titleField ?? "title",
       naturalKeyField: metadata.naturalKeyField ?? null,
-      pushMode: metadata.pushMode ?? "none",
-      pushModeLabel: metadata.pushModeLabel ?? null,
-      pushModeDescription: metadata.pushModeDescription ?? null,
+      pushMode: writeModeUnconfirmed ? "none" : (metadata.pushMode ?? "none"),
+      pushModeLabel: writeModeUnconfirmed
+        ? null
+        : (metadata.pushModeLabel ?? null),
+      pushModeDescription: writeModeUnconfirmed
+        ? null
+        : (metadata.pushModeDescription ?? null),
       writeMode: normalizedWriteMode,
       allowPublicationTransitions:
-        metadata.allowPublicationTransitions === true,
+        !writeModeUnconfirmed && metadata.allowPublicationTransitions === true,
       notes: metadata.notes ?? null,
       readMode: metadata.readMode ?? null,
       connectionId: metadata.connectionId ?? null,
@@ -6420,6 +6495,10 @@ async function loadSourceSnapshot(
       lastReadNextOffset:
         typeof metadata.lastReadNextOffset === "number"
           ? metadata.lastReadNextOffset
+          : undefined,
+      activeReadStartedAt:
+        typeof metadata.activeReadStartedAt === "string"
+          ? metadata.activeReadStartedAt
           : undefined,
       lastReadSuspiciousEmpty:
         typeof metadata.lastReadSuspiciousEmpty === "boolean"
@@ -6617,6 +6696,7 @@ export function serializeBuilderCmsSourceReadMetadataRecord(args: {
   builderModelFields?: BuilderCmsModelFieldSummary[];
   existingMetadataJson?: string | null;
   completedBuilderContinuationClaimId?: string;
+  initialImport?: boolean;
 }) {
   const existingMetadata = parseObject<SourceMetadataRecord>(
     args.existingMetadataJson,
@@ -6658,6 +6738,19 @@ export function serializeBuilderCmsSourceReadMetadataRecord(args: {
           ? "error"
           : "idle"),
   };
+  const readCompleted =
+    metadata.sourceFetchState === "idle" &&
+    args.readState === "live" &&
+    args.suspiciousEmpty !== true;
+  if (
+    !readCompleted &&
+    (args.initialImport === true ||
+      existingMetadata?.initialImportPending === true)
+  ) {
+    metadata.initialImportPending = true;
+  } else {
+    delete metadata.initialImportPending;
+  }
   if (
     args.completedBuilderContinuationClaimId &&
     existingMetadata?.builderContinuationClaimId ===
@@ -6670,29 +6763,45 @@ export function serializeBuilderCmsSourceReadMetadataRecord(args: {
   return JSON.stringify(metadata);
 }
 
-export function assertBuilderCmsContinuationIdentity(args: {
+export function builderCmsContinuationIdentityProblem(args: {
   continueOffset: number;
   activeReadSourceRowIds: string[];
   entries?: Array<{ id: string }>;
 }) {
-  if (args.continueOffset <= 0) return;
+  if (args.continueOffset <= 0) return null;
+  const activeIds = new Set(args.activeReadSourceRowIds);
   if (
-    new Set(args.activeReadSourceRowIds).size !==
-      args.activeReadSourceRowIds.length ||
+    activeIds.size !== args.activeReadSourceRowIds.length ||
     args.activeReadSourceRowIds.length > args.continueOffset
   ) {
-    fail(
-      "Builder source continuation identity exceeds its saved provider offset. Start a full refresh before mutating the snapshot.",
-      { errorCode: "builder_source_continuation_mismatch", statusCode: 409 },
-    );
+    return "Builder source continuation identity exceeds its saved provider offset.";
   }
-  const activeIds = new Set(args.activeReadSourceRowIds);
   if (args.entries?.some((entry) => activeIds.has(entry.id))) {
-    fail(
-      "Builder source continuation repeated an entry from an earlier page. Start a full refresh before mutating the snapshot.",
-      { errorCode: "builder_source_continuation_mismatch", statusCode: 409 },
+    return "Builder source continuation repeated an entry from an earlier page.";
+  }
+  return null;
+}
+
+export function builderCmsContinuationNeedsRestart(args: {
+  continueOffset: number;
+  activeReadSourceRowIds: string[];
+  savedCollectionCount: number | undefined;
+  read: BuilderCmsReadResult;
+}) {
+  if (args.continueOffset <= 0) return false;
+  if (args.read.state === "error") {
+    return (
+      typeof args.savedCollectionCount === "number" &&
+      BUILDER_CMS_CONTINUATION_RESTART_ERRORS.has(args.read.errorCode ?? "")
     );
   }
+  return (
+    builderCmsContinuationIdentityProblem({
+      continueOffset: args.continueOffset,
+      activeReadSourceRowIds: args.activeReadSourceRowIds,
+      entries: args.read.entries,
+    }) !== null
+  );
 }
 
 export function serializeSourceCapabilitiesRecord(
@@ -7655,6 +7764,7 @@ export function sourceValuesForSeededSourceRow(args: {
       incoming: values,
       existing: existingSourceValues,
       builderValues: args.builderEntry.sourceValues,
+      builderRawEntry: args.builderEntry.rawEntry,
     });
   }
   if (existingSourceValues) return existingSourceValues;
@@ -8298,6 +8408,11 @@ export async function resyncMockSourceSnapshot(args: {
   source: ContentDatabaseSourceRowDb;
   now: string;
 }) {
+  if (
+    args.source.sourceTable === args.database.id &&
+    sourceFederation(args.source)?.role === "primary"
+  )
+    return;
   const { properties, response } = await sourceSetupPayload(args.database.id);
   const db = getDb();
 
@@ -8541,6 +8656,7 @@ export async function importBuilderCmsEntriesAsDatabaseItems(args: {
   existingSourceRows?: ContentDatabaseSourceRecordRowDb[];
   skipTitleDedup?: boolean;
   unmatchedDocumentIds?: ReadonlySet<string>;
+  rowCreatedWebhooks?: boolean;
 }): Promise<{
   imported: number;
   importedEntriesByDocumentId: Map<string, BuilderCmsSourceEntry>;
@@ -8851,6 +8967,7 @@ export async function importBuilderCmsEntriesAsDatabaseItems(args: {
             builderEntriesByDocumentId: importedEntriesByDocumentId,
           });
           const insertedItemIds = new Set<string>();
+          let webhookEvents = 0;
           await db.transaction(async (tx) => {
             for (const chunk of chunks(
               documentRows,
@@ -8885,7 +9002,25 @@ export async function importBuilderCmsEntriesAsDatabaseItems(args: {
               args.now,
               args.database.ownerEmail,
             );
+            if (args.rowCreatedWebhooks) {
+              webhookEvents = await enqueueRowCreatedWebhooks(
+                tx as unknown as ReturnType<typeof getDb>,
+                itemRows.flatMap((item) =>
+                  item.id && insertedItemIds.has(item.id)
+                    ? [
+                        {
+                          database: args.database,
+                          itemId: item.id,
+                          documentId: item.documentId,
+                        },
+                      ]
+                    : [],
+                ),
+                "sync",
+              );
+            }
           });
+          sendQueuedContentWebhooks(webhookEvents);
 
           const importedItems: ContentDatabaseItem[] = itemRows
             .filter((item) => insertedItemIds.has(item.id!))
@@ -8924,6 +9059,14 @@ export async function importBuilderCmsEntriesAsDatabaseItems(args: {
                 },
               };
             });
+          await announceContentRecordsCreated(
+            importedItems.map((item) => ({
+              database: args.database,
+              itemId: item.id,
+              documentId: item.document.id,
+            })),
+            "sync",
+          );
           return {
             imported: insertedItemIds.size,
             importedEntriesByDocumentId,
@@ -8975,6 +9118,7 @@ export async function resyncBuilderCmsSourceSnapshot(args: {
   runFullRefresh?: boolean;
   finishPagination?: boolean;
   refreshClaimId?: string;
+  trigger?: ContentSourceSyncTrigger;
 }) {
   const setupPromise = sourceSetupPayload(args.database.id);
   const db = getDb();
@@ -8985,7 +9129,7 @@ export async function resyncBuilderCmsSourceSnapshot(args: {
     sourceMetadata.activeReadSourceRowIds.every((id) => typeof id === "string")
       ? sourceMetadata.activeReadSourceRowIds
       : [];
-  const continueOffset =
+  const savedContinueOffset =
     (!args.runFullRefresh || args.finishPagination) &&
     sourceMetadata.sourceFetchState === "fetching" &&
     sourceMetadata.lastReadHasMore === true &&
@@ -8994,61 +9138,103 @@ export async function resyncBuilderCmsSourceSnapshot(args: {
     sourceMetadata.lastReadNextOffset > 0
       ? sourceMetadata.lastReadNextOffset
       : 0;
+  const continuesInitialImport = sourceMetadata.initialImportPending === true;
   const existingFields = await db
     .select()
     .from(schema.contentDatabaseSourceFields)
     .where(eq(schema.contentDatabaseSourceFields.sourceId, args.source.id));
-  let builderModelFields: BuilderCmsModelFieldSummary[] | undefined;
-  let builderModelFieldsReadFailed = false;
-  if (continueOffset > 0 && sourceMetadata.builderModelFields?.length) {
-    builderModelFields = sourceMetadata.builderModelFields;
-  } else {
+  const builderSourceBinding = {
+    ...(sourceMetadata.builderSpacePublicKey === undefined
+      ? {}
+      : { expectedSourceSpace: sourceMetadata.builderSpacePublicKey }),
+    ...(sourceMetadata.connectionId === undefined
+      ? {}
+      : { expectedSourceConnectionId: sourceMetadata.connectionId }),
+  };
+  const readFreshBuilderModelFields = async (): Promise<{
+    fields: BuilderCmsModelFieldSummary[] | undefined;
+    failed: boolean;
+  }> => {
     try {
-      builderModelFields = await readBuilderCmsModelFields({
+      const refreshed = await readBuilderCmsModelFields({
         model: args.source.sourceTable,
-        expectedSourceSpace: sourceMetadata.builderSpacePublicKey,
-        expectedSourceConnectionId: sourceMetadata.connectionId,
+        ...builderSourceBinding,
       });
-      builderModelFields = mergeBuilderCmsModelFieldsPreservingReferenceModels({
-        existing: sourceMetadata.builderModelFields,
-        refreshed: builderModelFields,
-      });
+      return {
+        fields: mergeBuilderCmsModelFieldsPreservingReferenceModels({
+          ...(sourceMetadata.builderModelFields
+            ? { existing: sourceMetadata.builderModelFields }
+            : {}),
+          refreshed,
+        }),
+        failed: false,
+      };
     } catch (error) {
-      builderModelFieldsReadFailed = true;
       const message = error instanceof Error ? error.message : String(error);
       console.warn(
         `[content] Builder model field read failed for ${args.source.sourceTable}; continuing source row sync without model field metadata. ${message}`,
       );
+      return { fields: undefined, failed: true };
     }
-  }
-  const projectionModelFields =
-    builderModelFields && builderModelFields.length > 0
-      ? builderModelFields
-      : (sourceMetadata.builderModelFields ?? []);
-  const builderRead = await readBuilderCmsContentEntries({
-    model: args.source.sourceTable,
-    expectedSourceSpace: sourceMetadata.builderSpacePublicKey,
-    expectedSourceConnectionId: sourceMetadata.connectionId,
-    fieldPaths: [
-      ...existingFields.map((field) => field.sourceFieldKey),
-      ...projectionModelFields.map((field) => `data.${field.name}`),
-    ],
-    maxPages: args.runFullRefresh
-      ? undefined
-      : BUILDER_CMS_REFRESH_INITIAL_PAGES,
-    limit: args.runFullRefresh ? 10_000 : undefined,
-    offset: continueOffset,
-    afterId:
-      continueOffset > 0 &&
-      typeof sourceMetadata.lastReadNextCursor === "string"
+  };
+  const reusesSavedModelFields =
+    savedContinueOffset > 0 && !!sourceMetadata.builderModelFields?.length;
+  let modelFieldRead = reusesSavedModelFields
+    ? { fields: sourceMetadata.builderModelFields, failed: false }
+    : await readFreshBuilderModelFields();
+  const readBuilderEntriesFrom = (offset: number) => {
+    const continuing = offset > 0;
+    const afterId =
+      continuing && typeof sourceMetadata.lastReadNextCursor === "string"
         ? sourceMetadata.lastReadNextCursor
-        : undefined,
-    requireBoundOAuth: true,
-    startingFetchedEntryCount:
-      continueOffset > 0 ? activeReadSourceRowIds.length : 0,
-    expectedCollectionCount:
-      continueOffset > 0 ? sourceMetadata.lastReadCollectionCount : undefined,
-  });
+        : undefined;
+    const expectedCollectionCount = continuing
+      ? sourceMetadata.lastReadCollectionCount
+      : undefined;
+    return readBuilderCmsContentEntries({
+      model: args.source.sourceTable,
+      ...builderSourceBinding,
+      fieldPaths: [
+        ...existingFields.map((field) => field.sourceFieldKey),
+        ...(modelFieldRead.fields?.length
+          ? modelFieldRead.fields
+          : (sourceMetadata.builderModelFields ?? [])
+        ).map((field) => `data.${field.name}`),
+      ],
+      ...(args.runFullRefresh && !args.finishPagination
+        ? {}
+        : { maxPages: BUILDER_CMS_REFRESH_PAGES_PER_REQUEST }),
+      ...(args.runFullRefresh ? { limit: 10_000 } : {}),
+      offset,
+      ...(afterId === undefined ? {} : { afterId }),
+      requireBoundOAuth: true,
+      startingFetchedEntryCount: continuing ? activeReadSourceRowIds.length : 0,
+      ...(expectedCollectionCount === undefined
+        ? {}
+        : { expectedCollectionCount }),
+    });
+  };
+  let continueOffset = savedContinueOffset;
+  let builderRead = await readBuilderEntriesFrom(continueOffset);
+  if (
+    builderCmsContinuationNeedsRestart({
+      continueOffset,
+      activeReadSourceRowIds,
+      savedCollectionCount: sourceMetadata.lastReadCollectionCount,
+      read: builderRead,
+    })
+  ) {
+    console.warn(
+      `[content] Builder source ${args.source.id} no longer matches the read saved at entry ${continueOffset}; reading ${args.source.sourceTable} again from its first entry. ${builderRead.message ?? ""}`.trim(),
+    );
+    continueOffset = 0;
+    if (reusesSavedModelFields) {
+      modelFieldRead = await readFreshBuilderModelFields();
+    }
+    builderRead = await readBuilderEntriesFrom(0);
+  }
+  const builderModelFields = modelFieldRead.fields;
+  const builderModelFieldsReadFailed = modelFieldRead.failed;
   if (builderRead.state === "error") {
     throw new Error(
       builderRead.message ??
@@ -9061,11 +9247,6 @@ export async function resyncBuilderCmsSourceSnapshot(args: {
       (builderRead.progress?.startOffset ?? 0) > 0);
   const builderEntries =
     builderRead.state === "live" ? builderRead.entries : [];
-  assertBuilderCmsContinuationIdentity({
-    continueOffset,
-    activeReadSourceRowIds,
-    entries: builderEntries,
-  });
   if (
     args.refreshClaimId &&
     !(await renewBuilderCmsSourceRefreshClaim({
@@ -9142,6 +9323,32 @@ export async function resyncBuilderCmsSourceSnapshot(args: {
       importedEntriesByDocumentId,
     });
   let importedEntriesByDocumentId = new Map<string, BuilderCmsSourceEntry>();
+  let importedRows = 0;
+  const reportSync = async (state: "synced" | "partial") => {
+    const queued = await enqueueSourceSyncedWebhooks(getDb(), {
+      database: args.database,
+      source: {
+        id: args.source.id,
+        type: args.source.sourceType,
+        name: args.source.sourceName,
+      },
+      trigger: args.trigger ?? "manual",
+      state,
+      firstImport: continuesInitialImport,
+      created: importedRows,
+      updated: null,
+      renamed: 0,
+      trashed: 0,
+      remaining: state === "partial" ? null : 0,
+    }).catch((error: unknown) => {
+      console.warn(
+        "[builder-cms-source] couldn't queue the refresh's source.synced webhooks:",
+        error instanceof Error ? error.message : String(error),
+      );
+      return 0;
+    });
+    sendQueuedContentWebhooks(queued);
+  };
   if (builderRead.state === "live") {
     const matchedBeforeImport = matchSettledEntries();
     const importResult = await importBuilderCmsEntriesAsDatabaseItems({
@@ -9156,8 +9363,10 @@ export async function resyncBuilderCmsSourceSnapshot(args: {
           .map((item) => item.document.id)
           .filter((documentId) => !matchedBeforeImport.has(documentId)),
       ),
+      rowCreatedWebhooks: !continuesInitialImport,
     });
     importedEntriesByDocumentId = importResult.importedEntriesByDocumentId;
+    importedRows = importResult.imported;
     if (importResult.imported > 0) {
       const existingItemIds = new Set(response.items.map((item) => item.id));
       const importedItems = importResult.importedItems.filter(
@@ -9309,6 +9518,7 @@ export async function resyncBuilderCmsSourceSnapshot(args: {
       activeReadStartedAt: readStartedAt,
       refreshClaimId: args.refreshClaimId,
     });
+    await reportSync(hasMore ? "partial" : "synced");
     return;
   }
 
@@ -9403,6 +9613,7 @@ export async function resyncBuilderCmsSourceSnapshot(args: {
     syncState: "idle",
     refreshClaimId: args.refreshClaimId,
   });
+  await reportSync("synced");
 }
 
 function valueText(value: DocumentPropertyValue) {
@@ -9620,6 +9831,7 @@ export async function insertSecondarySource(args: {
 }
 
 export async function storeSecondarySourceRows(args: {
+  tx?: SourceTransaction | undefined;
   sourceId: string;
   ownerEmail: string;
   sourceType: ContentDatabaseSourceType;
@@ -9638,7 +9850,7 @@ export async function storeSecondarySourceRows(args: {
     sourceRowIds.length > 0
       ? inArray(schema.contentDatabaseSourceRows.sourceRowId, sourceRowIds)
       : undefined;
-  await db.transaction(async (tx) => {
+  const write = async (tx: SourceTransaction) => {
     if (args.refreshClaimId) {
       const [claimed = null] = await tx
         .select({ metadataJson: schema.contentDatabaseSources.metadataJson })
@@ -9716,10 +9928,13 @@ export async function storeSecondarySourceRows(args: {
         updatedAt: args.now,
       })),
     );
-  });
+  };
+  if (args.tx) await write(args.tx);
+  else await db.transaction(write);
 }
 
 export async function seedSecondarySourceFields(args: {
+  tx?: SourceTransaction | undefined;
   sourceId: string;
   ownerEmail: string;
   sourceType?: ContentDatabaseSourceType;
@@ -9727,7 +9942,7 @@ export async function seedSecondarySourceFields(args: {
   sampleEntry?: BuilderCmsSourceEntry | undefined;
   now: string;
 }) {
-  const db = getDb();
+  const db = args.tx ?? getDb();
   const existingFields = await db
     .select()
     .from(schema.contentDatabaseSourceFields)
@@ -9837,6 +10052,7 @@ export async function updateBuilderCmsSourceReadMetadata(args: {
   builderModelFields?: BuilderCmsModelFieldSummary[] | undefined;
   suspiciousEmpty?: boolean;
   refreshClaimId?: string | undefined;
+  initialImport?: boolean;
 }) {
   const db = getDb();
   for (let attempt = 0; attempt < 5; attempt += 1) {
@@ -9845,11 +10061,18 @@ export async function updateBuilderCmsSourceReadMetadata(args: {
         capabilitiesJson: schema.contentDatabaseSources.capabilitiesJson,
         metadataJson: schema.contentDatabaseSources.metadataJson,
         lastSourceUpdatedAt: schema.contentDatabaseSources.lastSourceUpdatedAt,
+        sourceTable: schema.contentDatabaseSources.sourceTable,
       })
       .from(schema.contentDatabaseSources)
       .where(eq(schema.contentDatabaseSources.id, args.sourceId))
       .limit(1);
     if (!currentSource) throw new Error("Builder source not found.");
+    if (currentSource.sourceTable !== args.sourceTable) {
+      fail(
+        "Builder source now reads a different model; this read is out of date.",
+        { errorCode: "builder_source_model_changed", statusCode: 409 },
+      );
+    }
     const currentMetadata = parseObject<SourceMetadataRecord>(
       currentSource.metadataJson,
     );
@@ -9882,6 +10105,7 @@ export async function updateBuilderCmsSourceReadMetadata(args: {
         builderModelFields: args.builderModelFields,
         existingMetadataJson: currentSource.metadataJson,
         completedBuilderContinuationClaimId: args.refreshClaimId,
+        initialImport: args.initialImport === true,
       }),
     });
     const updated = await db
@@ -9909,6 +10133,7 @@ export async function updateBuilderCmsSourceReadMetadata(args: {
       .where(
         and(
           eq(schema.contentDatabaseSources.id, args.sourceId),
+          eq(schema.contentDatabaseSources.sourceTable, args.sourceTable),
           currentSource.metadataJson === null
             ? isNull(schema.contentDatabaseSources.metadataJson)
             : eq(
@@ -9924,6 +10149,7 @@ export async function updateBuilderCmsSourceReadMetadata(args: {
 }
 
 export async function updateReadOnlySourceMetadata(args: {
+  tx?: SourceTransaction | undefined;
   sourceId: string;
   sourceType: ContentDatabaseSourceType;
   sourceTable: string;
@@ -9935,6 +10161,7 @@ export async function updateReadOnlySourceMetadata(args: {
   refreshClaimId?: string;
 }) {
   await mutateContentDatabaseSourceMetadata({
+    tx: args.tx,
     sourceId: args.sourceId,
     now: args.now,
     buildPatch: (current) => {
@@ -9965,21 +10192,64 @@ export async function updateReadOnlySourceMetadata(args: {
   });
 }
 
-export async function getExistingSource(databaseId: string) {
-  const db = getDb();
-  const [source] = await db
+export function sourceFederation(source: { metadataJson: string | null }) {
+  return normalizeSourceFederation(
+    parseObject<SourceMetadataRecord>(source.metadataJson)?.federation,
+  );
+}
+
+export function assertCompatibleLocalJoin(
+  source: {
+    sourceType: string;
+    sourceTable: string;
+    databaseId: string;
+    metadataJson: string | null;
+  },
+  side: { keyField: string; normalizationFormula: string },
+) {
+  if (
+    source.sourceType !== "mock-local" ||
+    source.sourceTable !== source.databaseId
+  )
+    return;
+  const current = sourceFederation(source);
+  if (
+    current?.role === "primary" &&
+    (current.keyField !== side.keyField ||
+      current.join.normalizationFormula !== side.normalizationFormula)
+  ) {
+    fail(
+      "Use the same match field and formula as the other sources in this collection.",
+      {
+        errorCode: "source_join_mismatch",
+        statusCode: 409,
+      },
+    );
+  }
+}
+
+async function orderedDatabaseSources(databaseId: string) {
+  const sources = await getDb()
     .select()
     .from(schema.contentDatabaseSources)
     .where(eq(schema.contentDatabaseSources.databaseId, databaseId))
-    // Oldest-first so "the source" is deterministically the primary, matching
-    // getContentDatabaseSourceSnapshot. Without this, a multi-source database
-    // could resolve a non-primary source when a caller omits sourceId. The `id`
-    // tie-break keeps the choice stable when two sources share a createdAt
-    // timestamp (no uniqueness guarantee on created_at).
     .orderBy(
       asc(schema.contentDatabaseSources.createdAt),
       asc(schema.contentDatabaseSources.id),
     );
+  const local = sources.findIndex(
+    (source) =>
+      source.createdAt === sources[0]?.createdAt &&
+      source.sourceType === "mock-local" &&
+      source.sourceTable === databaseId &&
+      sourceFederation(source)?.role === "primary",
+  );
+  if (local > 0) sources.unshift(...sources.splice(local, 1));
+  return sources;
+}
+
+export async function getExistingSource(databaseId: string) {
+  const [source] = await orderedDatabaseSources(databaseId);
   return source ?? null;
 }
 

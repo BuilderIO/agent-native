@@ -70,7 +70,8 @@ async function openWithAlphaSelected(app: App, html: string) {
 }
 
 function stateTrigger(page: Page) {
-  return page.getByRole("button", { name: "Interaction state" });
+  // oracle-change: the state picker is a Base UI Select, so it exposes a combobox role instead of a button
+  return page.getByRole("combobox", { name: "Interaction state" });
 }
 
 function opacityInput(page: Page) {
@@ -263,7 +264,7 @@ test("in Interact mode saved state rules follow real hover, click focus, keyboar
     .click();
   await expect(
     app.page.locator(
-      "[data-design-interact-floating-bar] [data-design-interact-route]",
+      "[data-design-bottom-toolbar] [data-design-interact-route]",
     ),
   ).toBeVisible();
   const alpha = app.node("alpha");

@@ -59,6 +59,7 @@ export const BUILDER_CREDIT_USAGE_REPORTING_FLAG = defineFeatureFlag({
   description: "Show connected Builder workspace referral details in Usage.",
 });
 
+/** @deprecated The connection prompt is now available without a feature flag. */
 export const CONNECT_TO_YOUR_AGENT_FLAG = defineFeatureFlag({
   key: "connect-to-your-agent",
   displayName: "Connect to your agent",
@@ -83,6 +84,7 @@ export const SETTINGS_REDESIGN_FLAG = defineFeatureFlag({
  */
 export const RETIRED_ENABLED_FLAG_KEYS: ReadonlySet<string> = new Set([
   SETTINGS_REDESIGN_FLAG.key,
+  CONNECT_TO_YOUR_AGENT_FLAG.key,
 ]);
 
 export function defineFeatureFlags(

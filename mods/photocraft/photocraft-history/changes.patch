@@ -1,0 +1,774 @@
+diff --git a/crates/ui-egui/src/canvas.rs b/crates/ui-egui/src/canvas.rs
+index 933fdcacde9c034b47eb302ce97f9f2639fc6a4b..f8fb933cf55098b26e42b219a4fccae3e7b2ae39 100644
+--- a/crates/ui-egui/src/canvas.rs
++++ b/crates/ui-egui/src/canvas.rs
+@@ -40,6 +40,7 @@ mod gpu_picture;
+ pub mod guide_select;
+ #[cfg(test)]
+ mod guide_snap_distance_tests;
++pub(crate) mod history_wipe;
+ pub mod layer_pick_ui;
+ pub mod move_ui;
+ mod navigator;
+diff --git a/crates/ui-egui/src/canvas/document_display.rs b/crates/ui-egui/src/canvas/document_display.rs
+index cdc80d3cf8e29b1e0597dcc595dcf10b2c8951ea..6ce5d6704eefdc3db3dc26d2cabd888d94c5a5d1 100644
+--- a/crates/ui-egui/src/canvas/document_display.rs
++++ b/crates/ui-egui/src/canvas/document_display.rs
+@@ -410,6 +410,7 @@ pub(crate) fn show(app: &mut PhotocraftApp, ui: &mut egui::Ui, view: &mut View,
+         // What the controls report for the host's pass.
+         let mut body_shown = tools::BodyShown::default();
+         let live = canvas_controls(app, ui, body.rect, host, &space, &mut turned, &mut body_shown);
++        let wipe_claimed = super::history_wipe::overlay(app, ui, body.rect, &space, idx);
+         // The Free Transform preview joins the picture slot after the document, which is prepared after the tools.
+         let transform_picture = std::mem::take(&mut body_shown.transform_picture);
+         // The body can run more than once in a frame; a report from any of its runs counts.
+@@ -422,7 +423,7 @@ pub(crate) fn show(app: &mut PhotocraftApp, ui: &mut egui::Ui, view: &mut View,
+         }
+         // The tools run after the controls, which take a press first, and before the picture, which shows the stroke
+         // or edit they made from this pass's input.
+-        if let Some(input) = tool_pass(&body.env) {
++        if !wipe_claimed && let Some(input) = tool_pass(&body.env) {
+             // An ⌥-click the window manager took never arrives; say so (alt_grab.rs). Tools run on the document's own canvas only.
+             if primary {
+                 let (tool, active) = (app.ui.tool, !app.dialog_open());
+@@ -480,6 +481,7 @@ pub(crate) fn show(app: &mut PhotocraftApp, ui: &mut egui::Ui, view: &mut View,
+             let one = photocraft_compose::Buffer::filled(DRect::from_xywh(0, 0, 1, 1), [c[0], c[1], c[2], 1.0]);
+             super::display::display_image(display.as_deref(), &one).pixels.first().copied()
+         });
++        let wipe_picture = super::history_wipe::picture_shapes(app, ctx, &space.view, idx, output);
+         let app: &PhotocraftApp = app;
+         let (gpu, composite) = match prepared {
+             Some(Prepared::Gpu(picture)) => (Some(picture), None),
+@@ -508,6 +510,7 @@ pub(crate) fn show(app: &mut PhotocraftApp, ui: &mut egui::Ui, view: &mut View,
+         // The moving pixels over the document, which hides the layer they come from, and under the controls.
+         space.paint_picture(ctx, transform_picture);
+         space.paint_picture(ctx, clipping);
++        space.paint_picture(ctx, wipe_picture);
+         // Layer Edges is above the picture and below the guides and selection controls.
+         if let Some(edges) = super::transform_controls::layer_edges(app, idx) {
+             space.paint_picture(ctx, layer_edge_shapes(&space.view, ppp, &edges));
+diff --git a/crates/ui-egui/src/canvas/history_wipe.rs b/crates/ui-egui/src/canvas/history_wipe.rs
+new file mode 100644
+index 0000000000000000000000000000000000000000..4335f5a23769ac9846100f31e499868a02d6041d
+--- /dev/null
++++ b/crates/ui-egui/src/canvas/history_wipe.rs
+@@ -0,0 +1,577 @@
++//! History Wipe: pins any History entry or snapshot on the left side of a draggable vertical
++//! divider over the live edited canvas, staying pixel-aligned through zoom and pan, and exits
++//! cleanly on Escape without modifying history, layers, selection, or pixels.
++
++use std::sync::Arc;
++
++use craft::behavior::CanvasView;
++use craft::behavior::kurbo::Point;
++use craft::ui::canvas::CanvasSpace;
++use egui::{Color32, CornerRadius, CursorIcon, FontId, Id, Mesh, Pos2, Rect, Sense, Shape, Stroke, StrokeKind, TextureHandle, TextureOptions, pos2, vec2};
++use photocraft_doc::{DocId, Document};
++use photocraft_engine::DocState;
++use photocraft_engine::history_source_cmds::{HistorySource, source as history_brush_source, source_of};
++
++use super::display::{canvas_display, display_image};
++use crate::PhotocraftApp;
++
++/// Normalized divider bounds within the visible canvas viewport.
++pub(crate) const MIN_SPLIT: f32 = 0.04;
++pub(crate) const MAX_SPLIT: f32 = 0.96;
++
++/// Half-width in logical points of the draggable divider hit target.
++const HANDLE_HIT_HALF_WIDTH: f32 = 14.0;
++
++/// What History row is pinned to the left side of the wipe divider.
++#[derive(Clone, Copy, Debug, PartialEq, Eq)]
++pub enum WipeTarget {
++    Snapshot(u64),
++    State(u64),
++}
++
++/// One selectable entry shown in the History panel's History Wipe selector.
++#[derive(Clone, Debug, PartialEq, Eq)]
++pub(crate) struct WipeChoice {
++    pub target: WipeTarget,
++    pub label: String,
++    pub is_snapshot: bool,
++}
++
++/// Session-only view state for an active History Wipe comparison.
++/// Never serialized into the document and never touches engine history or pixels.
++#[derive(Clone)]
++pub struct HistoryWipeState {
++    pub doc_id: DocId,
++    pub target: WipeTarget,
++    pub label: String,
++    pub ref_doc: Arc<Document>,
++    pub split: f32,
++    pub dragging: bool,
++    cached_tex: Option<(u64, TextureHandle)>,
++}
++
++impl std::fmt::Debug for HistoryWipeState {
++    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
++        f.debug_struct("HistoryWipeState")
++            .field("doc_id", &self.doc_id)
++            .field("target", &self.target)
++            .field("label", &self.label)
++            .field("split", &self.split)
++            .field("dragging", &self.dragging)
++            .finish()
++    }
++}
++
++impl PartialEq for HistoryWipeState {
++    fn eq(&self, other: &Self) -> bool {
++        self.doc_id == other.doc_id
++            && self.target == other.target
++            && self.label == other.label
++            && Arc::ptr_eq(&self.ref_doc, &other.ref_doc)
++            && self.split == other.split
++            && self.dragging == other.dragging
++    }
++}
++
++impl HistoryWipeState {
++    pub fn split(&self) -> f32 {
++        self.split
++    }
++}
++
++/// Lists every snapshot and history state available on `st` as wipe comparison targets.
++pub(crate) fn choices(st: &DocState) -> Vec<WipeChoice> {
++    let mut out = Vec::new();
++    for snap in st.snapshots() {
++        out.push(WipeChoice { target: WipeTarget::Snapshot(snap.id), label: snap.name.clone(), is_snapshot: true });
++    }
++    let labels = st.history.entries().into_iter().chain(st.history.redo_labels().map(str::to_string));
++    for (row, label) in labels.enumerate() {
++        let Some(row_id) = st.history.row_id(row) else { continue };
++        out.push(WipeChoice {
++            target: WipeTarget::State(row_id),
++            label: crate::panels::history::step_text(&label),
++            is_snapshot: false,
++        });
++    }
++    out
++}
++
++/// Default comparison target for `st`: the History Brush source (opening snapshot by default),
++/// falling back to the previous history state or oldest available state.
++pub(crate) fn default_target(st: &DocState) -> Option<WipeTarget> {
++    if let Some(src) = history_brush_source(st) {
++        match src {
++            HistorySource::Snapshot(id) => return Some(WipeTarget::Snapshot(id)),
++            HistorySource::State(row) => {
++                if let Some(row_id) = st.history.row_id(row) {
++                    return Some(WipeTarget::State(row_id));
++                }
++            }
++        }
++    }
++    if let Some(snap) = st.snapshots().first() {
++        return Some(WipeTarget::Snapshot(snap.id));
++    }
++    let past = st.history.past_len();
++    let fallback_row = past.saturating_sub(1);
++    st.history.row_id(fallback_row).or_else(|| st.history.row_id(0)).map(WipeTarget::State)
++}
++
++/// Resolves `target` to its immutable `(Document, label)` without mutating the document.
++fn resolve_target(st: &DocState, target: WipeTarget) -> Option<(Arc<Document>, String)> {
++    match target {
++        WipeTarget::Snapshot(id) => {
++            let snap = st.snapshots().iter().find(|s| s.id == id)?;
++            Some((snap.doc.clone(), snap.name.clone()))
++        }
++        WipeTarget::State(row_id) => {
++            let row = st.history.row_of(row_id)?;
++            let doc = source_of(st, HistorySource::State(row))?;
++            let label = st
++                .history
++                .entries()
++                .into_iter()
++                .chain(st.history.redo_labels().map(str::to_string))
++                .nth(row)
++                .map(|s| crate::panels::history::step_text(&s))
++                .unwrap_or_else(|| format!("State {}", row + 1));
++            Some((doc, label))
++        }
++    }
++}
++
++/// Pins a History snapshot or state row on the left side of the wipe divider for the active
++/// document. Preserves any existing divider position when switching targets on the same document.
++pub fn pin_target(app: &mut PhotocraftApp, target: WipeTarget) -> bool {
++    let Some(st) = app.session.active() else { return false };
++    let Some((ref_doc, label)) = resolve_target(st, target) else { return false };
++    let doc_id = st.doc.id;
++    let split = app
++        .ui
++        .history_wipe
++        .as_ref()
++        .filter(|w| w.doc_id == doc_id)
++        .map_or(0.5, |w| w.split);
++    app.ui.history_wipe = Some(HistoryWipeState {
++        doc_id,
++        target,
++        label,
++        ref_doc,
++        split: split.clamp(MIN_SPLIT, MAX_SPLIT),
++        dragging: false,
++        cached_tex: None,
++    });
++    app.ctx().request_repaint();
++    true
++}
++
++/// Pins a History state by its panel row index (0 = oldest).
++#[cfg(test)]
++pub(crate) fn pin_state_row(app: &mut PhotocraftApp, row: usize) -> bool {
++    let Some(row_id) = app.session.active().and_then(|st| st.history.row_id(row)) else { return false };
++    pin_target(app, WipeTarget::State(row_id))
++}
++
++/// Closes the active History Wipe without altering history, layers, selection, or pixels.
++pub fn clear(app: &mut PhotocraftApp) {
++    if app.ui.history_wipe.take().is_some() {
++        app.ctx().request_repaint();
++    }
++}
++
++/// Whether History Wipe is active for the currently active document.
++pub fn active_for_current(app: &PhotocraftApp) -> bool {
++    let Some(doc_id) = app.session.active().map(|st| st.doc.id) else { return false };
++    app.ui.history_wipe.as_ref().is_some_and(|w| w.doc_id == doc_id)
++}
++
++/// Whether History Wipe is active for document at index `idx`.
++pub(crate) fn active_for_index(app: &PhotocraftApp, idx: usize) -> bool {
++    let Some(doc_id) = app.session.documents().get(idx).map(|st| st.doc.id) else { return false };
++    app.ui.history_wipe.as_ref().is_some_and(|w| w.doc_id == doc_id)
++}
++
++/// Screen-space X coordinate of the divider within `view.rect`.
++pub(crate) fn divider_x(view: &CanvasView, split: f32) -> f32 {
++    view.rect.min.x + split.clamp(MIN_SPLIT, MAX_SPLIT) * view.rect.width()
++}
++
++/// Clips a convex polygon of `(screen_pos, uv)` vertices against the half-plane `pos.x <= max_x`
++/// using exact linear interpolation (Sutherland-Hodgman), keeping subpixel UV alignment at any
++/// zoom, pan, flip, or rotation.
++pub(crate) fn clip_quad_left(quad: [(Pos2, Pos2); 4], max_x: f32) -> Vec<(Pos2, Pos2)> {
++    let mut out = Vec::with_capacity(6);
++    for i in 0..4 {
++        let (a_pos, a_uv) = quad[i];
++        let (b_pos, b_uv) = quad[(i + 1) % 4];
++        let a_in = a_pos.x <= max_x;
++        let b_in = b_pos.x <= max_x;
++        if a_in {
++            out.push((a_pos, a_uv));
++        }
++        if a_in != b_in {
++            let denom = b_pos.x - a_pos.x;
++            if denom.abs() > 1e-6 {
++                let t = ((max_x - a_pos.x) / denom).clamp(0.0, 1.0);
++                let pos = pos2(max_x, a_pos.y + (b_pos.y - a_pos.y) * t);
++                let uv = pos2(a_uv.x + (b_uv.x - a_uv.x) * t, a_uv.y + (b_uv.y - a_uv.y) * t);
++                out.push((pos, uv));
++            }
++        }
++    }
++    out
++}
++
++/// Composites `image` over the user's transparency checkerboard (or a neutral matte when off) so
++/// transparent pixels in the pinned reference state cleanly occlude newly added live layers below.
++fn flatten_over_checker(app: &PhotocraftApp, mut image: egui::ColorImage) -> egui::ColorImage {
++    let prefs = &app.session.prefs().transparency_and_gamut;
++    let square = prefs.square().map(|s| (s.round() as usize).max(4));
++    let [light, dark] = prefs.colors();
++    let [w, h] = image.size;
++    for y in 0..h {
++        for x in 0..w {
++            let px = &mut image.pixels[y * w + x];
++            let a = px.a();
++            if a == 255 {
++                continue;
++            }
++            let bg = match square {
++                Some(sq) => {
++                    if ((x / sq) + (y / sq)) % 2 == 0 {
++                        light
++                    } else {
++                        dark
++                    }
++                }
++                None => [255, 255, 255],
++            };
++            let alpha = f32::from(a) / 255.0;
++            let inv = 1.0 - alpha;
++            let blend = |fg: u8, b: u8| -> u8 { (f32::from(fg) * alpha + f32::from(b) * inv + 0.5).clamp(0.0, 255.0) as u8 };
++            *px = Color32::from_rgb(blend(px.r(), bg[0]), blend(px.g(), bg[1]), blend(px.b(), bg[2]));
++        }
++    }
++    image
++}
++
++/// Ensures the cached monitor-matched reference texture is built and returns its texture ID and
++/// reference document size in document pixels.
++fn ensure_texture(app: &mut PhotocraftApp, ctx: &egui::Context, idx: usize, output: Option<u32>) -> Option<(egui::TextureId, f64, f64)> {
++    let doc_id = app.session.documents().get(idx)?.doc.id;
++    let ref_doc = app.ui.history_wipe.as_ref().filter(|w| w.doc_id == doc_id)?.ref_doc.clone();
++    let (display, display_key) = canvas_display(app, &ref_doc, output);
++    let checker_key = {
++        let t = &app.session.prefs().transparency_and_gamut;
++        let sq = t.square().map_or(0u64, |v| u64::from(v.to_bits()));
++        let [l, d] = t.colors();
++        sq.wrapping_mul(31) ^ u64::from(u32::from_le_bytes([l[0], l[1], l[2], d[0]])) ^ (u64::from(d[1]) << 40) ^ (u64::from(d[2]) << 48)
++    };
++    let key = display_key ^ checker_key ^ (Arc::as_ptr(&ref_doc) as usize as u64);
++
++    let needs_build = app
++        .ui
++        .history_wipe
++        .as_ref()
++        .is_some_and(|w| w.doc_id == doc_id && w.cached_tex.as_ref().is_none_or(|(k, _)| *k != key));
++
++    if needs_build {
++        let max_side = super::MAX_TEXTURE as u32;
++        let max_dim = ref_doc.size.width.max(ref_doc.size.height);
++        let render_doc = if max_dim > max_side && max_side > 0 {
++            let k = max_dim.div_ceil(max_side).max(1);
++            Arc::new(photocraft_compose::proxy::proxy_document(&ref_doc, k))
++        } else {
++            ref_doc.clone()
++        };
++        let buf = photocraft_compose::render(&render_doc, render_doc.bounds());
++        let image = flatten_over_checker(app, display_image(display.as_deref(), &buf));
++        let options = TextureOptions {
++            magnification: egui::TextureFilter::Nearest,
++            minification: egui::TextureFilter::Linear,
++            ..Default::default()
++        };
++        let tex = ctx.load_texture(format!("history-wipe-{}", doc_id.0), image, options);
++        if let Some(wipe) = app.ui.history_wipe.as_mut().filter(|w| w.doc_id == doc_id) {
++            wipe.cached_tex = Some((key, tex));
++        }
++    }
++
++    let tex_id = app.ui.history_wipe.as_ref().filter(|w| w.doc_id == doc_id)?.cached_tex.as_ref()?.1.id();
++    Some((tex_id, f64::from(ref_doc.size.width), f64::from(ref_doc.size.height)))
++}
++
++/// Builds the picture-layer shapes for the pinned reference composite clipped strictly to the
++/// left side of the divider, using the exact same `CanvasView` transform as the live canvas.
++pub(crate) fn picture_shapes(
++    app: &mut PhotocraftApp,
++    ctx: &egui::Context,
++    view: &CanvasView,
++    idx: usize,
++    output: Option<u32>,
++) -> Vec<Shape> {
++    if !active_for_index(app, idx) {
++        return Vec::new();
++    }
++    let Some((tex_id, ref_w, ref_h)) = ensure_texture(app, ctx, idx, output) else { return Vec::new() };
++    let Some(split) = app.ui.history_wipe.as_ref().map(|w| w.split) else { return Vec::new() };
++    let split_x = divider_x(view, split);
++
++    let quad = [
++        (view.to_screen(Point::new(0.0, 0.0)), pos2(0.0, 0.0)),
++        (view.to_screen(Point::new(ref_w, 0.0)), pos2(1.0, 0.0)),
++        (view.to_screen(Point::new(ref_w, ref_h)), pos2(1.0, 1.0)),
++        (view.to_screen(Point::new(0.0, ref_h)), pos2(0.0, 1.0)),
++    ];
++    let clipped = clip_quad_left(quad, split_x);
++    if clipped.len() < 3 {
++        return Vec::new();
++    }
++    let mut mesh = Mesh::with_texture(tex_id);
++    for (pos, uv) in &clipped {
++        mesh.vertices.push(egui::epaint::Vertex { pos: *pos, uv: *uv, color: Color32::WHITE });
++    }
++    for i in 1..(clipped.len() - 1) {
++        mesh.add_triangle(0, i as u32, (i + 1) as u32);
++    }
++    vec![Shape::mesh(mesh)]
++}
++
++/// Renders the draggable vertical divider, handle, and before/after badges on top of the canvas.
++/// Returns `true` when the divider or its close chip claimed the pointer so canvas tools do not
++/// start a stroke or selection underneath.
++pub(crate) fn overlay(app: &mut PhotocraftApp, ui: &mut egui::Ui, rect: Rect, space: &CanvasSpace, idx: usize) -> bool {
++    if !active_for_index(app, idx) {
++        return false;
++    }
++    let Some((label, mut split, mut dragging)) = app.ui.history_wipe.as_ref().map(|w| (w.label.clone(), w.split, w.dragging)) else {
++        return false;
++    };
++
++    let view = &space.view;
++    let clip = view.rect.intersect(rect);
++    if clip.width() < 2.0 || clip.height() < 2.0 {
++        return false;
++    }
++
++    let accent = ui.visuals().selection.bg_fill;
++    let surface_bg = Color32::from_rgba_unmultiplied(24, 24, 28, 220);
++    let surface_border = Color32::from_rgba_unmultiplied(255, 255, 255, 48);
++    let text_primary = Color32::from_rgb(244, 244, 246);
++    let text_muted = Color32::from_rgb(176, 178, 186);
++
++    // Space held = momentary Hand pan; let the canvas pan smoothly even if cursor crosses the line.
++    let space_pan = ui.input(|i| i.key_down(egui::Key::Space));
++    let mut split_x = divider_x(view, split);
++
++    // Close chip geometry near the top right of the divider.
++    let close_rect = Rect::from_min_size(pos2((split_x + 8.0).min(clip.max.x - 92.0), clip.min.y + 10.0), vec2(82.0, 22.0));
++    let close_resp = ui.interact(close_rect, Id::unique(("pc-history-wipe-close", idx)), Sense::click());
++    let mut claimed = close_resp.hovered() || close_resp.clicked() || close_resp.is_pointer_button_down_on();
++    if close_resp.clicked() {
++        clear(app);
++        return true;
++    }
++
++    let hit_rect = Rect::from_min_max(
++        pos2((split_x - HANDLE_HIT_HALF_WIDTH).max(clip.min.x), clip.min.y),
++        pos2((split_x + HANDLE_HIT_HALF_WIDTH).min(clip.max.x), clip.max.y),
++    );
++    let drag_resp = if space_pan {
++        dragging = false;
++        None
++    } else {
++        let resp = ui.interact(hit_rect, Id::unique(("pc-history-wipe-divider", idx)), Sense::click_and_drag());
++        if resp.drag_started() || resp.is_pointer_button_down_on() {
++            dragging = true;
++        }
++        if dragging {
++            if let Some(pos) = ui.input(|i| i.pointer.interact_pos()) {
++                split = ((pos.x - view.rect.min.x) / view.rect.width()).clamp(MIN_SPLIT, MAX_SPLIT);
++                split_x = divider_x(view, split);
++            }
++            if !ui.input(|i| i.pointer.primary_down()) {
++                dragging = false;
++            }
++        }
++        if resp.hovered() || dragging {
++            ui.ctx().set_cursor_icon(CursorIcon::ResizeHorizontal);
++            claimed = true;
++        }
++        Some(resp)
++    };
++    let _ = drag_resp;
++
++    if let Some(wipe) = app.ui.history_wipe.as_mut() {
++        wipe.split = split;
++        wipe.dragging = dragging;
++    }
++
++    let painter = ui.painter().with_clip_rect(clip);
++    // Subtle dark halo behind the crisp white divider hairline for contrast over both light and dark imagery.
++    painter.line_segment(
++        [pos2(split_x, clip.min.y), pos2(split_x, clip.max.y)],
++        Stroke::new(3.0, Color32::from_rgba_unmultiplied(0, 0, 0, 140)),
++    );
++    painter.line_segment(
++        [pos2(split_x, clip.min.y), pos2(split_x, clip.max.y)],
++        Stroke::new(1.25, if dragging { accent } else { Color32::from_rgba_unmultiplied(255, 255, 255, 235) }),
++    );
++
++    // Center draggable grab pill on the divider.
++    let handle_center = pos2(split_x, clip.center().y);
++    let handle_radius = 13.0;
++    painter.circle(
++        handle_center,
++        handle_radius,
++        if dragging { accent } else { surface_bg },
++        Stroke::new(1.25, if dragging { Color32::WHITE } else { surface_border }),
++    );
++    // Left and right chevron arrows inside the handle.
++    let chevron = Stroke::new(1.5, text_primary);
++    let cy = handle_center.y;
++    let lx = handle_center.x - 4.0;
++    painter.line_segment([pos2(lx, cy - 3.5), pos2(lx - 3.5, cy)], chevron);
++    painter.line_segment([pos2(lx - 3.5, cy), pos2(lx, cy + 3.5)], chevron);
++    let rx = handle_center.x + 4.0;
++    painter.line_segment([pos2(rx, cy - 3.5), pos2(rx + 3.5, cy)], chevron);
++    painter.line_segment([pos2(rx + 3.5, cy), pos2(rx, cy + 3.5)], chevron);
++
++    // Compact "Before: <label>" pill on the left side of the divider.
++    let font = FontId::proportional(11.0);
++    let before_text = format!("Before: {label}");
++    let before_galley = painter.layout_no_wrap(before_text, font.clone(), text_primary);
++    let before_size = before_galley.size() + vec2(14.0, 8.0);
++    let before_x = (split_x - before_size.x - 8.0).max(clip.min.x + 8.0);
++    if before_x + before_size.x <= split_x - 2.0 {
++        let before_rect = Rect::from_min_size(pos2(before_x, clip.min.y + 10.0), before_size);
++        painter.rect(before_rect, CornerRadius::same(4), surface_bg, Stroke::new(1.0, surface_border), StrokeKind::Inside);
++        painter.galley(before_rect.min + vec2(7.0, 4.0), before_galley, text_primary);
++    }
++
++    // Compact "Live · × Esc" pill on the right side of the divider (acts as clickable exit chip).
++    let close_bg = if close_resp.hovered() { Color32::from_rgba_unmultiplied(52, 54, 62, 240) } else { surface_bg };
++    painter.rect(close_rect, CornerRadius::same(4), close_bg, Stroke::new(1.0, surface_border), StrokeKind::Inside);
++    let live_galley = painter.layout_no_wrap("Live".to_string(), font.clone(), text_primary);
++    let esc_galley = painter.layout_no_wrap("× Esc".to_string(), font, text_muted);
++    painter.galley(pos2(close_rect.min.x + 8.0, close_rect.center().y - live_galley.size().y * 0.5), live_galley, text_primary);
++    painter.galley(
++        pos2(close_rect.max.x - esc_galley.size().x - 8.0, close_rect.center().y - esc_galley.size().y * 0.5),
++        esc_galley,
++        text_muted,
++    );
++
++    claimed
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++    use crate::canvas::testing;
++    use serde_json::json;
++
++    fn layered_app() -> Box<PhotocraftApp> {
++        let mut app = PhotocraftApp::new(photocraft_engine::Session::new(), Default::default());
++        app.run("file.new", json!({"width": 120, "height": 80})).unwrap();
++        // Base layer: solid blue background.
++        app.run("edit.fill", json!({"color": "#1a4e8a"})).unwrap();
++        // Add a second layer with a sharp high-contrast red stripe on the left half.
++        app.run("layer.new.layer", json!({})).unwrap();
++        app.run("select.rect", json!({"x": 20, "y": 10, "width": 80, "height": 60})).unwrap();
++        app.run("edit.fill", json!({"color": "#e03131"})).unwrap();
++        app.run("select.deselect", json!({})).unwrap();
++        // Take a named snapshot before the visible edit.
++        app.run("history.newSnapshot", json!({"name": "Before Grade"})).unwrap();
++        // Visible edit on a third layer: bright green overlay over the whole canvas.
++        app.run("layer.new.layer", json!({})).unwrap();
++        app.run("edit.fill", json!({"color": "#2f9e44"})).unwrap();
++        app
++    }
++
++    #[test]
++    fn pinning_snapshot_and_escaping_leaves_history_layers_and_pixels_unchanged_and_undo_works() {
++        let mut app = layered_app();
++        let before_entries = app.session.active().unwrap().history.entries();
++        let before_past = app.session.active().unwrap().history.past_len();
++        let before_layers = app.session.active().unwrap().doc.layers.len();
++        let before_rev = app.session.active().unwrap().revision;
++        let before_px = photocraft_compose::render(&app.session.active().unwrap().doc, photocraft_geom::Rect::from_xywh(40, 30, 1, 1)).px[0];
++
++        // Pin the "Before Grade" snapshot.
++        let snap_id = app.session.active().unwrap().snapshots().last().unwrap().id;
++        assert!(pin_target(&mut app, WipeTarget::Snapshot(snap_id)));
++        assert!(active_for_current(&app));
++        let wipe = app.ui.history_wipe.as_ref().unwrap();
++        assert_eq!(wipe.label, "Before Grade");
++        // Verify the pinned reference composite actually holds the pre-edit red pixel while live holds green.
++        let ref_px = photocraft_compose::render(&wipe.ref_doc, photocraft_geom::Rect::from_xywh(40, 30, 1, 1)).px[0];
++        assert!(ref_px[0] > 0.7 && ref_px[1] < 0.3, "pinned snapshot should still be red: {ref_px:?}");
++        assert!(before_px[1] > 0.5 && before_px[0] < 0.3, "live canvas should be green: {before_px:?}");
++
++        // History, layers, revision, and pixels are untouched by pinning.
++        assert_eq!(app.session.active().unwrap().history.entries(), before_entries);
++        assert_eq!(app.session.active().unwrap().history.past_len(), before_past);
++        assert_eq!(app.session.active().unwrap().doc.layers.len(), before_layers);
++        assert_eq!(app.session.active().unwrap().revision, before_rev);
++
++        // Press Escape to close the wipe.
++        testing::key(&mut app, egui::Key::Escape, egui::Modifiers::NONE);
++        assert!(!active_for_current(&app), "Escape must dismiss History Wipe");
++        assert_eq!(app.session.active().unwrap().history.entries(), before_entries);
++        assert_eq!(app.session.active().unwrap().history.past_len(), before_past);
++        assert_eq!(app.session.active().unwrap().doc.layers.len(), before_layers);
++        assert_eq!(app.session.active().unwrap().revision, before_rev);
++        let after_esc_px = photocraft_compose::render(&app.session.active().unwrap().doc, photocraft_geom::Rect::from_xywh(40, 30, 1, 1)).px[0];
++        assert_eq!(after_esc_px, before_px);
++
++        // Undo the visible green edit normally; pixels return to the red pre-edit state.
++        app.run("edit.undo", json!({})).unwrap();
++        let after_undo_px = photocraft_compose::render(&app.session.active().unwrap().doc, photocraft_geom::Rect::from_xywh(40, 30, 1, 1)).px[0];
++        assert!(after_undo_px[0] > 0.7 && after_undo_px[1] < 0.3, "undo should restore red layer: {after_undo_px:?}");
++    }
++
++    #[test]
++    fn pinning_a_history_state_entry_works_without_moving_current_state() {
++        let mut app = layered_app();
++        let past_before = app.session.active().unwrap().history.past_len();
++        // Pin state row 1 (after the blue background fill, before red and green layers).
++        assert!(pin_state_row(&mut app, 1));
++        assert!(active_for_current(&app));
++        assert_eq!(app.session.active().unwrap().history.past_len(), past_before);
++        let ref_px = photocraft_compose::render(&app.ui.history_wipe.as_ref().unwrap().ref_doc, photocraft_geom::Rect::from_xywh(40, 30, 1, 1)).px[0];
++        assert!(ref_px[2] > 0.45 && ref_px[0] < 0.25, "pinned history state row 1 should be blue: {ref_px:?}");
++        clear(&mut app);
++        assert!(!active_for_current(&app));
++    }
++
++    #[test]
++    fn clipped_wipe_quad_stays_aligned_at_100_and_200_percent_zoom_and_pan() {
++        let rect = Rect::from_min_size(pos2(100.0, 50.0), vec2(800.0, 600.0));
++        for &(zoom, center, split) in &[
++            (1.0_f64, Point::new(60.0, 40.0), 0.5_f32),
++            (2.0_f64, Point::new(60.0, 40.0), 0.5_f32),
++            (2.0_f64, Point::new(85.0, 25.0), 0.37_f32),
++            (2.0_f64, Point::new(35.0, 55.0), 0.68_f32),
++        ] {
++            let view = CanvasView::new(rect, center, zoom);
++            let split_x = divider_x(&view, split);
++            let (w, h) = (120.0_f64, 80.0_f64);
++            let quad = [
++                (view.to_screen(Point::new(0.0, 0.0)), pos2(0.0, 0.0)),
++                (view.to_screen(Point::new(w, 0.0)), pos2(1.0, 0.0)),
++                (view.to_screen(Point::new(w, h)), pos2(1.0, 1.0)),
++                (view.to_screen(Point::new(0.0, h)), pos2(0.0, 1.0)),
++            ];
++            let clipped = clip_quad_left(quad, split_x);
++            assert!(clipped.len() >= 4, "clipped quad should cover the visible left half");
++            // Every clipped vertex must map its UV (u*w, v*h) back to the exact screen position.
++            for (pos, uv) in &clipped {
++                let expected = view.to_screen(Point::new(f64::from(uv.x) * w, f64::from(uv.y) * h));
++                assert!((pos.x - expected.x).abs() < 1e-3, "x mismatch at zoom={zoom}: {pos:?} vs {expected:?}");
++                assert!((pos.y - expected.y).abs() < 1e-3, "y mismatch at zoom={zoom}: {pos:?} vs {expected:?}");
++                assert!(pos.x <= split_x + 1e-3);
++            }
++        }
++    }
++}
+diff --git a/crates/ui-egui/src/input/shortcuts.rs b/crates/ui-egui/src/input/shortcuts.rs
+index e9bffa6bab803b46f4e4dc3aac885a1fcd50326a..833678a632add94fdc2144cc30ac1b02ad7d082f 100644
+--- a/crates/ui-egui/src/input/shortcuts.rs
++++ b/crates/ui-egui/src/input/shortcuts.rs
+@@ -338,6 +338,15 @@ pub fn escape_keys(app: &mut PhotocraftApp, ctx: &egui::Context) {
+ /// Selection Esc stages, and the `+` / `−` path operations.
+ /// Runs last, so every state that owns Esc has already had its chance.
+ fn handle_escape_and_view_keys(app: &mut PhotocraftApp, ctx: &egui::Context) {
++    // History Wipe: Esc dismisses the pinned comparison without altering history, layers, selection, or pixels.
++    if !app.dialog_open()
++        && !ctx.any_popup_open()
++        && crate::canvas::history_wipe::active_for_current(app)
++        && crate::window_keys::take_escape(ctx)
++    {
++        crate::canvas::history_wipe::clear(app);
++        return;
++    }
+     // A Properties Levels/Curves eyedropper: Esc disarms it.
+     if !app.dialog_open() && crate::layer_picker::armed(app).is_some() && crate::window_keys::take_escape(ctx) {
+         crate::layer_picker::cancel(app);
+diff --git a/crates/ui-egui/src/panels/history.rs b/crates/ui-egui/src/panels/history.rs
+index 5489eecdd1abd1dbce69e5e3a9b8de8545d2ffb4..6082d465124ca10f90ffae42e4eb08e6254d13fc 100644
+--- a/crates/ui-egui/src/panels/history.rs
++++ b/crates/ui-egui/src/panels/history.rs
+@@ -11,6 +11,7 @@ use crate::app::thumbs::SnapshotThumbs;
+ pub(super) fn history(app: &mut PhotocraftApp, ui: &mut egui::Ui) {
+     let ctx = ui.ctx().clone();
+     forget_stale_selection(app);
++    history_wipe_strip(app, ui);
+     let reveal = take(app);
+     let thumbnails = Thumbnails::<u64>::in_context(&ctx, "photocraft.history", ThumbnailOptions::new());
+     let events = {
+@@ -34,6 +35,87 @@ pub(super) fn history(app: &mut PhotocraftApp, ui: &mut egui::Ui) {
+     }
+ }
+
++/// Native History Wipe action strip at the top of the History panel: pins any History entry or
++/// snapshot onto the left side of the canvas divider without modifying the active document.
++fn history_wipe_strip(app: &mut PhotocraftApp, ui: &mut egui::Ui) {
++    use crate::canvas::history_wipe::{self, WipeTarget};
++
++    let Some((doc_id, list, default_target)) = app.session.active().map(|st| (st.doc.id, history_wipe::choices(st), history_wipe::default_target(st))) else {
++        return;
++    };
++    if list.is_empty() {
++        return;
++    }
++
++    let sel_id = egui::Id::unique(("pc-history-wipe-choice", doc_id));
++    let active_wipe = app.ui.history_wipe.as_ref().filter(|w| w.doc_id == doc_id).map(|w| w.target);
++    let mut selected = active_wipe
++        .or_else(|| ui.ctx().data(|d| d.get_temp::<WipeTarget>(sel_id)))
++        .filter(|t| list.iter().any(|c| c.target == *t))
++        .or(default_target)
++        .unwrap_or(list[0].target);
++
++    let accent = ui.visuals().selection.bg_fill;
++    let selected_label = list
++        .iter()
++        .find(|c| c.target == selected)
++        .map_or_else(|| String::from("Snapshot"), |c| if c.is_snapshot { format!("Snapshot: {}", c.label) } else { c.label.clone() });
++
++    let mut pin_requested: Option<WipeTarget> = None;
++    let mut clear_requested = false;
++
++    egui::Frame::NONE
++        .inner_margin(egui::Margin::symmetric(6, 4))
++        .show(ui, |ui| {
++            ui.horizontal(|ui| {
++                ui.spacing_mut().item_spacing.x = 4.0;
++                let combo_width = (ui.available_width() - 74.0).clamp(72.0, 220.0);
++                egui::ComboBox::from_id_salt(("pc-history-wipe-combo", doc_id))
++                    .width(combo_width)
++                    .selected_text(egui::RichText::new(&selected_label).size(11.0))
++                    .show_ui(ui, |ui| {
++                        for choice in &list {
++                            let text = if choice.is_snapshot {
++                                format!("Snapshot: {}", choice.label)
++                            } else {
++                                choice.label.clone()
++                            };
++                            if ui.selectable_value(&mut selected, choice.target, text).clicked() {
++                                ui.ctx().data_mut(|d| d.insert_temp(sel_id, selected));
++                                if active_wipe.is_some() {
++                                    pin_requested = Some(selected);
++                                }
++                            }
++                        }
++                    });
++                ui.ctx().data_mut(|d| d.insert_temp(sel_id, selected));
++
++                if active_wipe.is_some() {
++                    let btn = egui::Button::new(egui::RichText::new("Exit Wipe").size(11.0).color(egui::Color32::WHITE)).fill(accent);
++                    if ui.add(btn).on_hover_text("Exit History Wipe comparison (Esc)").clicked() {
++                        clear_requested = true;
++                    }
++                } else {
++                    let btn = egui::Button::new(egui::RichText::new("Pin Wipe").size(11.0));
++                    if ui
++                        .add(btn)
++                        .on_hover_text("Pin this History entry or snapshot on the left side of a draggable canvas divider")
++                        .clicked()
++                    {
++                        pin_requested = Some(selected);
++                    }
++                }
++            });
++        });
++    ui.separator();
++
++    if clear_requested {
++        history_wipe::clear(app);
++    } else if let Some(target) = pin_requested {
++        history_wipe::pin_target(app, target);
++    }
++}
++
+ /// The panel's rows: the snapshots first (the first is the document as opened), then the states
+ /// oldest to newest ending with the current one, then the redo states, next redo first. A state's key is
+ /// its row id, which stays when the states before it go.
+diff --git a/crates/ui-egui/src/state.rs b/crates/ui-egui/src/state.rs
+index 0660c714e98e130ae417a16baca25327a0d58493..5a7ad9ab65bb6b74e3ad826e15e2f175a97284b4 100644
+--- a/crates/ui-egui/src/state.rs
++++ b/crates/ui-egui/src/state.rs
+@@ -507,6 +507,9 @@ pub struct UiState {
+     /// The History row to scroll into view on the next pass (`history::reveal`).
+     #[serde(skip)]
+     pub history_reveal: Option<craft::ui::patterns::panels::HistoryKey>,
++    /// Active History Wipe split comparison over the canvas (`canvas::history_wipe`).
++    #[serde(skip)]
++    pub history_wipe: Option<crate::canvas::history_wipe::HistoryWipeState>,
+     /// The Properties panel's Transform link: W and H change together. On at start; not saved.
+     #[serde(skip, default = "yes")]
+     pub properties_linked: bool,
+@@ -675,6 +678,7 @@ impl Default for UiState {
+             histogram: ScopePanelState::default(),
+             history_snapshot: None,
+             history_reveal: None,
++            history_wipe: None,
+             properties_linked: true,
+             brush_section: 0,
+             brush_curves_open: BTreeSet::new(),

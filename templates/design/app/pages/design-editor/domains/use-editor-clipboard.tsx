@@ -1,4 +1,5 @@
 import { callAction } from "@agent-native/core/client/hooks";
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import {
   getElementWorldBoundsForZoomFit,
   getFrameGroupBounds,
@@ -14,7 +15,6 @@ import {
   SOURCE_EQUIVALENT_SELECTOR_PREFIX,
 } from "@shared/source-equivalent-selector";
 import { useState, useEffect, useCallback, useRef } from "react";
-import { toast } from "sonner";
 
 import { type CanvasContextMenuPoint } from "@/components/design/CanvasContextMenu";
 import type {
@@ -228,11 +228,9 @@ export function useEditorClipboard({
   const {
     setCameraCommand,
     cameraCommandNonceRef,
-    responsiveEditScopeRef,
     exportCanvasFrameGeometryById,
     queueFrameGeometrySave,
     activeFile,
-    activeBreakpointUpperBoundPx,
     setZoom,
     activeCanvasSourceType,
   } = editorActiveScreenAndGeometry;
@@ -903,8 +901,9 @@ export function useEditorClipboard({
   const showPastedImagesNotice = useCallback(
     ({ count, fileIds }: { count: number; fileIds: string[] }) => {
       if (figmaPasteImageNoticeDismissed()) return;
-      toast.custom(
-        (toastId) => (
+      const noticeId = toast.add({
+        timeout: 0,
+        content: (
           <FigmaPasteImagesNotice
             count={count}
             designId={id ?? ""}
@@ -919,11 +918,10 @@ export function useEditorClipboard({
             onHydrated={() => {
               void queryClient.invalidateQueries({ queryKey: ["action"] });
             }}
-            onClose={() => toast.dismiss(toastId)}
+            onClose={() => toast.close(noticeId)}
           />
         ),
-        { duration: Infinity },
-      );
+      });
     },
     [id, queryClient],
   );
@@ -1060,7 +1058,8 @@ export function useEditorClipboard({
       text,
     }: IframeFigmaClipboardPastePayload) => {
       if (svgFileError) {
-        if (canEditDesign) toast.error(t("common.genericError"));
+        if (canEditDesign)
+          toast.add({ type: "error", title: t("common.genericError") });
         return;
       }
       const designTool = findDesignToolPasteHtml(content || html);
@@ -1100,7 +1099,9 @@ export function useEditorClipboard({
               : "",
       };
       if (!isAttemptedFigmaPaste(relayed)) return;
-      toast.error(t("designEditor.import.errors.figmaPasteFailed"), {
+      toast.add({
+        type: "error",
+        title: t("designEditor.import.errors.figmaPasteFailed"),
         description: t("designEditor.import.figmaPasteUnreadable"),
       });
     },
@@ -1133,7 +1134,10 @@ export function useEditorClipboard({
       }
       const dataUrl = await readFileAsDataUrl(file);
       if (!dataUrl) {
-        toast.error(t("designEditor.import.errors.uploadFailed"));
+        toast.add({
+          type: "error",
+          title: t("designEditor.import.errors.uploadFailed"),
+        });
         return "";
       }
       const result = (await callAction("upload-image", {
@@ -1141,7 +1145,9 @@ export function useEditorClipboard({
         filename: file.name,
       })) as { url?: string; error?: string };
       if (result.url) return result.url;
-      toast.error(t("common.genericError"), {
+      toast.add({
+        type: "error",
+        title: t("common.genericError"),
         description:
           result.error ||
           "File storage is not configured. Connect an upload provider before inserting local images.",
@@ -1297,7 +1303,7 @@ export function useEditorClipboard({
           file.type.toLowerCase() === "image/svg+xml";
         if (isSvg) {
           if (file.size > 1_000_000) {
-            toast.error(t("common.genericError"));
+            toast.add({ type: "error", title: t("common.genericError") });
             continue;
           }
 
@@ -1305,12 +1311,12 @@ export function useEditorClipboard({
           try {
             source = await file.text();
           } catch {
-            toast.error(t("common.genericError"));
+            toast.add({ type: "error", title: t("common.genericError") });
             continue;
           }
 
           if (handlePastedSvg(source)) continue;
-          toast.error(t("common.genericError"));
+          toast.add({ type: "error", title: t("common.genericError") });
           continue;
         }
         imageAndVideoFiles.push(file);
@@ -1320,30 +1326,14 @@ export function useEditorClipboard({
     [handlePastedImageFiles, handlePastedSvg],
   );
 
-  const handleOverviewDropFiles = useCallback(
-    (files: File[], target: { canvasPoint: Point; frameId?: string }) => {
-      if (!boardFileId) return;
-      if (target.frameId) {
-        const frame = getAllScreenFrameEntries({
-          overviewScreens,
-          canvasFrameGeometryById,
-        }).find((entry) => entry.id === target.frameId);
-        if (frame) {
-          insertDroppedImageFiles(files, target.frameId, {
-            x: target.canvasPoint.x - frame.geometry.x,
-            y: target.canvasPoint.y - frame.geometry.y,
-          });
-          return;
-        }
-      }
-      insertDroppedImageFiles(files, boardFileId, target.canvasPoint);
+  const handleOverviewDropFiles = useCallback<
+    NonNullable<MultiScreenCanvasProps["onDropFiles"]>
+  >(
+    (files, { point, screenId }) => {
+      const fileId = screenId ?? boardFileId;
+      if (fileId) insertDroppedImageFiles(files, fileId, point);
     },
-    [
-      boardFileId,
-      canvasFrameGeometryById,
-      insertDroppedImageFiles,
-      overviewScreens,
-    ],
+    [boardFileId, insertDroppedImageFiles],
   );
 
   const handleSingleScreenDropFiles = useCallback(
@@ -1450,11 +1440,23 @@ export function useEditorClipboard({
 
   const handlePasteToReplace = useCallback(
     async (menuClipboardFiles?: File[]) => {
+      if (!canEditDesign || !activeFile) return;
+      const targetFileId = activeFile.id;
+      const selectionRevisionAtStart = selectionRevisionRef.current;
       const replace = (externalLayerHtml?: string) =>
         runPasteToReplace(
           {
             activeFile,
-            applyLocalContentUpdate,
+            applyLocalContentUpdate: (content, options) => {
+              const publication = applyFileContentUpdateRef.current(
+                targetFileId,
+                content,
+                options,
+              );
+              return publication.status === "deferred"
+                ? { status: "refused" }
+                : publication;
+            },
             cancelPendingPastedMediaAbsentFromContent: (screenId, content) =>
               cancelPendingPastedMediaAbsentFromContentInMap(
                 pendingPastedMediaRef.current,
@@ -1463,11 +1465,19 @@ export function useEditorClipboard({
               ),
             canEditDesign,
             getCanvasClipboardEntries,
-            getFreshActiveContent,
+            getFreshActiveContent: () =>
+              getScreenContentRef.current(targetFileId),
             getRenderedElementInfoForSelector,
             getPreparedCloneVisualOffset,
             runtimeStructureInsertRevisionRef,
-            selectInsertedLayers,
+            selectInsertedLayers: (screenId, content, rootNodeIds) => {
+              if (
+                activeFileIdRef.current === screenId &&
+                selectionRevisionRef.current === selectionRevisionAtStart
+              ) {
+                selectInsertedLayers(screenId, content, rootNodeIds);
+              }
+            },
             selectedCanvasSelector,
             selectedElement,
             setRuntimeStructureInsertRequest,
@@ -1493,11 +1503,10 @@ export function useEditorClipboard({
     },
     [
       activeFile,
-      applyLocalContentUpdate,
+      activeFileIdRef,
       canEditDesign,
       uploadImageFileForHtml,
       getCanvasClipboardEntries,
-      getFreshActiveContent,
       getRenderedElementInfoForSelector,
       getPreparedCloneVisualOffset,
       selectedCanvasSelector,
@@ -1507,6 +1516,7 @@ export function useEditorClipboard({
       selectedElement?.runtimeSourceId,
       selectedElement?.selector,
       selectedElement?.sourceId,
+      selectionRevisionRef,
       t,
     ],
   );
@@ -1561,7 +1571,11 @@ export function useEditorClipboard({
               release();
             }
           },
-          () => toast.error(t("designEditor.sourceLoadFailed")),
+          () =>
+            toast.add({
+              type: "error",
+              title: t("designEditor.sourceLoadFailed"),
+            }),
         );
       }),
     [leaseSources, t],
@@ -1580,8 +1594,6 @@ export function useEditorClipboard({
       runDeleteSelection({
         applyLinkedComponentEdit,
         t,
-        activeBreakpointUpperBoundPx,
-        activeBreakpointWidthStateRef,
         activeCanvasSourceType,
         activeFile,
         boardFileId,
@@ -1599,21 +1611,18 @@ export function useEditorClipboard({
         liveScreenSnapshotsById,
         recordPendingLiveStructureEdit,
         onPendingPastedMediaDelete: cancelPendingPastedMedia,
-        responsiveEditScopeRef,
         selectedElement,
         selectedLayerIdsState,
         selectionHasLockedLayer,
         setOverviewSelectedScreenIds,
         setSelectedElement,
         setSelectedLayerIdsState,
-        syncLiveScreenSnapshotPreview,
         undoManagerRef,
         updateLiveScreenSnapshotContent,
         viewModeRef,
       }),
     [
       applyLinkedComponentEdit,
-      activeBreakpointUpperBoundPx,
       activeCanvasSourceType,
       activeFile,
       boardFileId,

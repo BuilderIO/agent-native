@@ -5,12 +5,12 @@ Compose `TooltipTrigger` with the actual control through `render`, then put plai
 Wrap related controls in `TooltipProvider` when they should share opening delay. A themed `OverlayScope` keeps portaled tooltip colors and type in the same region as the trigger.
 
 ```tsx
+import { IconButton } from "@agent-native/toolkit/ui/base-ui/button";
 import {
   Tooltip,
   TooltipTrigger,
   TooltipPopup,
 } from "@agent-native/toolkit/ui/base-ui/tooltip";
-import { IconButton } from "@agent-native/toolkit/ui/base-ui/button";
 import { IconEye } from "@tabler/icons-react";
 
 export function LayerVisibility({ toggle }: { toggle: () => void }) {

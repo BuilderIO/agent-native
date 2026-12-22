@@ -78,8 +78,11 @@ const diagnostics = {
   horizontalOverflowPx: 0,
   overflowingElements: [],
   lowContrastText: [],
+  unmeasuredContrastText: [],
   brokenImages: [],
   zeroSizeOrOffscreen: [],
+  targets: [],
+  clippedText: [],
 };
 
 function mockBrowser(screenshot: ReturnType<typeof vi.fn>, frameData: string) {

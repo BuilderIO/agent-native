@@ -16,6 +16,7 @@ import {
   PRODUCTION_SITE_GROUP,
   validateGoogleCallbackVerificationWorkflow,
   validateNetlifyApiRateLimitHandling,
+  validateNetlifyPrPreviewSweep,
   validateNetlifyPrPreviewWorkflow,
   validatePublishedCachePurgeCondition,
   validateReusableCallerPermissions,
@@ -842,7 +843,7 @@ describe("Netlify PR preview workflow guard", () => {
       "netlify-pr-preview-43-authorized-content",
     );
     for (const change of [
-      { event_name: "pull_request_target" },
+      { event_name: "pull_request" },
       {
         event: {
           action: "edited",
@@ -905,8 +906,8 @@ describe("Netlify PR preview workflow guard", () => {
     assert.equal(previewJobs.fork, undefined);
     assert.equal(previewJobs.comment, undefined);
     assert.deepEqual(
-      (preview.on as Workflow).pull_request_target &&
-        ((preview.on as Workflow).pull_request_target as Workflow).types,
+      (preview.on as Workflow).pull_request &&
+        ((preview.on as Workflow).pull_request as Workflow).types,
       ["closed"],
     );
     assert.deepEqual(
@@ -1107,6 +1108,14 @@ describe("Netlify PR preview workflow guard", () => {
       ],
       ["created: `>=${recentSince}`,", ""],
       ["types: [closed]", "types: [opened]"],
+      [
+        "  pull_request:\n    branches: [main]",
+        "  pull_request_target:\n    branches: [main]",
+      ],
+      [
+        "  pull_request:\n    branches: [main]\n    types: [closed]",
+        "  pull_request:\n    branches: [main]\n    types: [closed]\n  pull_request_target:\n    types: [closed]",
+      ],
       [
         "      pull-requests: read\n    steps:\n      - name: Confirm the authorized PR head is still current",
         "      pull-requests: write\n    steps:\n      - name: Confirm the authorized PR head is still current",
@@ -1406,6 +1415,149 @@ describe("production Netlify site concurrency guard", () => {
     );
   });
 
+  it("lets a manual beta run publish only the named sites", async () => {
+    const beta = readWorkflow(
+      ".github/workflows/deploy-beta-sites-prebuilt.yml",
+    );
+    assert.deepEqual(
+      (((beta.on as Workflow).workflow_dispatch as Workflow).inputs as Workflow)
+        .sites,
+      {
+        description:
+          "Optional comma-separated beta site ids such as design,analytics; blank publishes every site",
+        required: false,
+        type: "string",
+        default: "",
+      },
+    );
+    const jobs = beta.jobs as Workflow;
+
+    const matrixStep = (
+      (jobs["discover-sites"] as Workflow).steps as Array<Workflow>
+    ).find((step) => step.id === "matrix");
+    assert(matrixStep);
+    assert.equal(
+      (matrixStep.env as Workflow).REQUESTED_SITES,
+      "${{ inputs.sites }}",
+    );
+    const runMatrix = (requestedSites: string) => {
+      const dir = mkdtempSync(join(tmpdir(), "beta-matrix-"));
+      const output = join(dir, "github-output");
+      writeFileSync(output, "");
+      try {
+        execFileSync("bash", ["-c", String(matrixStep.run)], {
+          env: {
+            PATH: process.env.PATH,
+            GITHUB_OUTPUT: output,
+            BASES_FILE: "",
+            SOURCE_SHA: "a".repeat(40),
+            REQUESTED_SITES: requestedSites,
+          },
+          encoding: "utf8",
+          stdio: "pipe",
+        });
+        const lines = readFileSync(output, "utf8").trim().split("\n");
+        const value = (name: string) =>
+          lines
+            .find((line) => line.startsWith(`${name}=`))
+            ?.slice(name.length + 1);
+        return {
+          sites: (
+            JSON.parse(value("matrix") ?? "null") as {
+              include: Array<{ site: string }>;
+            }
+          ).include.map(({ site }) => site),
+          hasSites: value("has_sites"),
+        };
+      } finally {
+        rmSync(dir, { recursive: true, force: true });
+      }
+    };
+    const everySite = (
+      JSON.parse(
+        readFileSync("scripts/netlify-beta-sites.json", "utf8"),
+      ) as Array<{ id: string }>
+    ).map(({ id }) => id);
+
+    assert.deepEqual(runMatrix("design"), {
+      sites: ["design"],
+      hasSites: "true",
+    });
+    assert.deepEqual(runMatrix("analytics, design"), {
+      sites: ["analytics", "design"],
+      hasSites: "true",
+    });
+    assert.deepEqual(runMatrix(""), { sites: everySite, hasSites: "true" });
+    assert.deepEqual(runMatrix("  "), { sites: everySite, hasSites: "true" });
+    for (const bad of ["desgin", "design,nope", ","]) {
+      assert.throws(
+        () => runMatrix(bad),
+        (error: Error & { stderr?: string }) =>
+          String(error.stderr).includes(`Valid ids: ${everySite.join(", ")}.`),
+        bad,
+      );
+    }
+
+    const sourceScript = String(
+      (
+        ((jobs["resolve-source"] as Workflow).steps as Array<Workflow>).find(
+          (step) => step.id === "source",
+        )?.with as Workflow
+      ).script,
+    );
+    const resolveSource = async (handoff: string, sites: string) => {
+      const failures: string[] = [];
+      const outputs: Record<string, string> = {};
+      await runInNewContext(`(async () => {\n${sourceScript}\n})()`, {
+        context: {
+          repo: { owner: "BuilderIO", repo: "agent-native" },
+          eventName: "workflow_dispatch",
+        },
+        github: {
+          rest: {
+            git: {
+              getRef: async () => ({
+                data: { object: { sha: "a".repeat(40) } },
+              }),
+            },
+          },
+        },
+        core: {
+          setFailed: (message: string) => failures.push(message),
+          setOutput: (name: string, value: string) => {
+            outputs[name] = value;
+          },
+          info: () => undefined,
+        },
+        process: {
+          env: {
+            source_ref: "",
+            REQUESTED_HANDOFF: handoff,
+            REQUESTED_SITES: sites,
+          },
+        },
+      });
+      return { failures, outputs };
+    };
+    for (const sites of ["design", "  "]) {
+      const rejected = await resolveSource("true", sites);
+      assert.match(
+        rejected.failures[0] ?? "",
+        /sites cannot be combined with handoff/,
+        JSON.stringify(sites),
+      );
+      assert.equal(rejected.outputs.source_sha, undefined);
+    }
+    for (const [handoff, sites] of [
+      ["true", ""],
+      ["false", "design"],
+    ] as const) {
+      const accepted = await resolveSource(handoff, sites);
+      assert.deepEqual(accepted.failures, []);
+      assert.equal(accepted.outputs.source_sha, "a".repeat(40));
+    }
+  });
+
   it("publishes beta runs through the migration-aware lane", () => {
     const beta = readWorkflow(
       ".github/workflows/deploy-beta-sites-prebuilt.yml",
@@ -1420,7 +1572,10 @@ describe("production Netlify site concurrency guard", () => {
       String(betaConcurrency.group),
       /format\('deploy-agent-native-beta-manual-\{0\}', github\.run_id\)/,
     );
-    assert.match(String(betaConcurrency.group), /!inputs\.handoff/);
+    assert.match(
+      String(betaConcurrency.group),
+      /\(!inputs\.handoff \|\| inputs\.sites != ''\)/,
+    );
     assert.match(
       String(betaConcurrency.group),
       /'deploy-agent-native-beta-sites-prebuilt'/,
@@ -4685,6 +4840,39 @@ describe("production Netlify site concurrency guard", () => {
           "promote-netlify-deploy.yml promote job concurrency.queue must be max",
         ),
       ),
+    );
+  });
+});
+
+describe("Netlify PR preview sweep guard", () => {
+  it("requires a scheduled sweep of closed PRs' previews", () => {
+    const sweep = {
+      on: { schedule: [{ cron: "17 6 * * *" }], workflow_dispatch: null },
+      jobs: {
+        sweep: {
+          steps: [
+            {
+              run: "node --experimental-strip-types scripts/cleanup-netlify-pr-previews.ts --sweep-closed",
+            },
+          ],
+        },
+      },
+    };
+    assert.deepEqual(validateNetlifyPrPreviewSweep(sweep), []);
+    assert.equal(validateNetlifyPrPreviewSweep(undefined).length, 1);
+    assert.equal(
+      validateNetlifyPrPreviewSweep({
+        ...sweep,
+        on: { workflow_dispatch: null },
+      }).length,
+      1,
+    );
+    assert.equal(
+      validateNetlifyPrPreviewSweep({
+        ...sweep,
+        jobs: { sweep: { steps: [] } },
+      }).length,
+      1,
     );
   });
 });

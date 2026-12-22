@@ -1,20 +1,14 @@
 // @vitest-environment happy-dom
 
+import { Menu, MenuPopup } from "@agent-native/toolkit/ui/base-ui/menu";
+import { TooltipProvider } from "@agent-native/toolkit/ui/base-ui/tooltip";
 import type { DesignBrief } from "@shared/design-briefs";
 import { act, createElement } from "react";
 import { createRoot } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-} from "@/components/ui/dropdown-menu";
-import { TooltipProvider } from "@/components/ui/tooltip";
-
-import {
-  BuiltFromItems,
-  renderProjectTitleControl,
-} from "./project-title-control";
+import { BuiltFromItems } from "./built-from-items";
+import { renderProjectTitleControl } from "./project-title-control";
 
 const query = vi.hoisted(() => ({
   data: undefined as unknown,
@@ -85,10 +79,10 @@ async function openMenu(briefs: DesignBrief[] = [brief]) {
   await act(async () => {
     root.render(
       createElement(
-        DropdownMenu,
+        Menu,
         { open: true },
         createElement(
-          DropdownMenuContent,
+          MenuPopup,
           null,
           createElement(BuiltFromItems, { briefs }),
         ),
@@ -200,33 +194,60 @@ async function renderTitleForViewer(briefs: DesignBrief[]) {
 }
 
 describe("Design title for someone who can only view the design", () => {
-  it("opens a menu with only the pages the design was built from", async () => {
-    query.data = { summaries: [launchBrief] };
-    const host = await renderTitleForViewer([brief]);
-    const trigger = host.querySelector("button");
-    if (!trigger) throw new Error("Missing title menu");
-    expect(trigger.textContent).toBe("Signup screen");
-
-    await act(async () => {
-      trigger.dispatchEvent(
-        new KeyboardEvent("keydown", { key: "Enter", bubbles: true }),
-      );
-    });
-
-    const items = Array.from(
-      document.body.querySelectorAll('[role="menuitem"]'),
-      (item) => [item.textContent, item.getAttribute("href")],
-    );
-    expect(items).toEqual([
-      ["designEditor.fileMenu.builtFrom: Spring launch brief", PAGE_URL],
-    ]);
-  });
-
   it("shows the plain title, and asks Content nothing, when the design wasn't built from a page", async () => {
     const host = await renderTitleForViewer([]);
 
     expect(host.querySelector("button")).toBeNull();
     expect(host.textContent).toBe("Signup screen");
     expect(query.useActionQuery).not.toHaveBeenCalled();
+  });
+});
+
+describe("Design title for someone who can edit the design", () => {
+  it("renames from the name button and has no menu chevron", async () => {
+    const setTitleEditing = vi.fn();
+    const setTitleDraft = vi.fn();
+    const host = document.createElement("div");
+    document.body.appendChild(host);
+    const root = createRoot(host);
+    const props = {
+      editorCore: { t: (key: string) => key, id: "design-one" },
+      editorGenerationAndAccess: {
+        canEditDesign: true,
+        canShareDesign: true,
+        duplicateDesignMutation: { isPending: false },
+      },
+      editorFilesAndSaving: {
+        titleEditing: false,
+        files: [],
+        setTitleDraft,
+        setTitleEditing,
+      },
+      editorHistory: {},
+      editorLiveEditsAndPresence: {},
+      editorLayoutAndStructure: {},
+      editorSourceAndSync: {},
+      design: { title: "Signup screen", data: {} },
+      widgetEmbed: false,
+    } as unknown as Parameters<typeof renderProjectTitleControl>[0];
+    await act(async () => {
+      root.render(
+        createElement(TooltipProvider, null, renderProjectTitleControl(props)),
+      );
+    });
+    cleanup = () => act(async () => root.unmount()).then(() => host.remove());
+
+    const buttons = Array.from(host.querySelectorAll("button"));
+    expect(buttons).toHaveLength(1);
+    const [name] = buttons as [HTMLButtonElement];
+    expect(name.textContent).toBe("Signup screen");
+    expect(name.getAttribute("aria-haspopup")).toBeNull();
+    expect(host.querySelector("svg")).toBeNull();
+
+    await act(async () => {
+      name.click();
+    });
+    expect(setTitleDraft).toHaveBeenCalledWith("Signup screen");
+    expect(setTitleEditing).toHaveBeenCalledWith(true);
   });
 });

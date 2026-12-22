@@ -54,8 +54,10 @@ async function renderDialog(
 describe("NudgeAmountDialog", () => {
   it("focuses the small nudge field on open", async () => {
     await renderDialog();
-    expect(document.activeElement).toBe(
-      document.querySelector('[data-nudge-amount="small"]'),
+    await vi.waitFor(() =>
+      expect(document.activeElement).toBe(
+        document.querySelector('[data-nudge-amount="small"]'),
+      ),
     );
   });
 
@@ -86,6 +88,40 @@ describe("NudgeAmountDialog", () => {
     );
     if (!done) throw new Error("Done button not rendered");
     await act(async () => done.click());
+    expect(onClose).toHaveBeenCalled();
+  });
+
+  it("clamps typed amounts to the preference range", async () => {
+    const { onNudgeAmountsChange } = await renderDialog();
+    const field = document.querySelector<HTMLInputElement>(
+      '[data-nudge-amount="small"]',
+    );
+    if (!field) throw new Error("small nudge field not rendered");
+    const setter = Object.getOwnPropertyDescriptor(
+      HTMLInputElement.prototype,
+      "value",
+    )?.set;
+    if (!setter) throw new Error("input value setter unavailable");
+    await act(async () => {
+      setter.call(field, "5000");
+      field.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+    expect(onNudgeAmountsChange).toHaveBeenLastCalledWith({
+      small: 1000,
+      big: 10,
+    });
+  });
+
+  it("closes on Escape", async () => {
+    const { onClose } = await renderDialog();
+    const field = document.querySelector<HTMLElement>(
+      '[data-nudge-amount="small"]',
+    );
+    await act(async () => {
+      field?.dispatchEvent(
+        new KeyboardEvent("keydown", { key: "Escape", bubbles: true }),
+      );
+    });
     expect(onClose).toHaveBeenCalled();
   });
 });

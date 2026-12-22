@@ -256,7 +256,8 @@ describe("AgentKit message editing", () => {
       const cancel = Array.from(row!.querySelectorAll("button")).find(
         (button) => button.textContent === "Cancel",
       );
-      expect(cancel?.className).toContain("h-6");
+      expect(cancel?.classList.contains("button")).toBe(true);
+      expect(cancel?.dataset.size).toBe("sm");
       expect(
         container
           .querySelector('[data-message-id="user-edit"]')

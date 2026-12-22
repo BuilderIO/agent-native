@@ -1,0 +1,37 @@
+diff --git a/config/tasks.json b/config/tasks.json
+new file mode 100644
+--- /dev/null
++++ b/config/tasks.json
+@@ -0,0 +1,15 @@
++[
++  {
++    "label": "Compare syntax",
++    "command": "/bin/sh",
++    "args": ["../bin/an-zed-compare-syntax.sh"],
++    "cwd": "$ZED_WORKTREE_ROOT",
++    "use_new_terminal": false,
++    "allow_concurrent_runs": true,
++    "reveal": "always",
++    "reveal_target": "dock",
++    "hide": "never",
++    "show_summary": false,
++    "show_command": false
++  }
++]
+diff --git a/config/keymap.json b/config/keymap.json
+new file mode 100644
+--- /dev/null
++++ b/config/keymap.json
+@@ -0,0 +1,12 @@
++[
++  {
++    "bindings": {
++      "alt-shift-cmd-d": [
++        "task::Spawn",
++        {
++          "task_name": "Compare syntax"
++        }
++      ]
++    }
++  }
++]

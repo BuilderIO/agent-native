@@ -131,6 +131,20 @@ describe("design navigation state", () => {
     });
   });
 
+  it("carries a live-frame copy request into the editor command", () => {
+    const command = {
+      view: "editor",
+      designId: "design_123",
+      copyLiveFrame: true,
+    };
+    expect(
+      editorCommandFromNavigate(command, "/design/design_123"),
+    ).toMatchObject({
+      designId: "design_123",
+      copyLiveFrame: true,
+    });
+  });
+
   it("round-trips selected layer state through editor navigation", () => {
     const command = {
       view: "editor",

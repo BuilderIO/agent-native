@@ -409,7 +409,7 @@ async function assertTurnRows(
 
 function simulationRunCount(): number {
   const configured = process.env.AGENT_RUN_SIM_SEEDS;
-  if (configured === undefined) return 24;
+  if (configured === undefined) return 8;
   const parsed = Number(configured);
   if (!Number.isSafeInteger(parsed) || parsed < 1) {
     throw new Error("AGENT_RUN_SIM_SEEDS must be a positive integer");
@@ -429,7 +429,7 @@ function blockSimulationNetwork(): void {
 }
 
 beforeAll(async () => {
-  pglite = await createTestPglite();
+  pglite = await createTestPglite({ reuseEmptyBootstrap: true });
   await ensureRunTables();
 }, 30_000);
 

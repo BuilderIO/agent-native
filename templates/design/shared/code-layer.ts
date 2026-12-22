@@ -17,9 +17,14 @@ import { parseCssColorExtended } from "./color-utils";
 import {
   linkedComponentRootForNode,
   COMPONENT_ID_ATTR,
+  COMPONENT_NAME_ATTR,
+  COMPONENT_REF_ATTR,
+  COMPONENT_PROP_PREFIX,
+  componentSelectionTone,
   isComponentInstance,
   instanceFromNode,
   type ComponentInstance,
+  type ComponentSelectionTone,
 } from "./component-model";
 import type { TailwindBreakpointPrefix } from "./design-state.js";
 import {
@@ -172,7 +177,6 @@ export type VisualStyleProperty =
   | "background-size"
   | "background-repeat"
   | "background-position"
-  | "background-clip"
   | "-webkit-background-clip"
   | "-webkit-box-orient"
   | "-webkit-line-clamp"
@@ -421,6 +425,7 @@ export interface CodeLayerTreeNode {
   type: CodeLayerTreeNodeType;
   isNativeTextPrimitive?: boolean;
   isComponent?: boolean;
+  selectionTone?: ComponentSelectionTone;
   tag: string;
   selector: string;
   detail: string;
@@ -519,6 +524,7 @@ export interface TextEditIntent {
 
 export interface AttributeEditIntent {
   kind: "attribute";
+  operation?: "remove";
   target: EditIntentTarget;
   name: string;
   value: string;
@@ -1503,9 +1509,8 @@ function dataAttributeRecord(element: ParsedElement): Record<string, string> {
 }
 
 function classList(element: ParsedElement): string[] {
-  return collapseWhitespace(attributeValue(element, "class") ?? "")
-    .split(" ")
-    .filter(Boolean);
+  const classes = collapseWhitespace(attributeValue(element, "class") ?? "");
+  return classes ? classes.split(" ") : [];
 }
 
 function parseStyle(value: string | null): Record<string, string> {
@@ -2264,7 +2269,10 @@ function stableSourceIdForElement(element: ParsedElement): string | null {
 // be mutated once built.
 const SHARED_NODE_PART_MAX = 50_000;
 const sharedStyleTokens = new Map<string, StyleToken>();
-const sharedInlineStyleTokenLists = new Map<string, StyleToken[]>();
+const sharedInlineStyleTokenLists = new WeakMap<
+  StyleDeclarationsRead,
+  StyleToken[]
+>();
 const sharedCapabilityLists = new Map<string, EditCapability[]>();
 
 function sharedNodePart<T>(
@@ -2282,37 +2290,62 @@ function sharedNodePart<T>(
 }
 
 function inlineStyleTokensFor(style: string): StyleToken[] {
-  return sharedNodePart(sharedInlineStyleTokenLists, style, () => {
-    const tokens: StyleToken[] = [];
-    const parsedInlineStyle = readStyleDeclarations(style);
-    for (const declaration of "invalid" in parsedInlineStyle
-      ? []
-      : effectiveStyleDeclarations(parsedInlineStyle)) {
-      const property = normalizeStyleProperty(declaration.prop);
-      if (!property) continue;
-      const value = styleDeclarationValue(declaration);
-      const token = `${declaration.prop}: ${value}`;
-      tokens.push(
-        sharedNodePart(sharedStyleTokens, `inline\n${token}`, () => ({
-          property,
-          value,
-          token,
-          source: "inline-style",
-          confidence: 0.95,
-        })),
-      );
-    }
-    return tokens;
-  });
+  const parsedInlineStyle = readStyleDeclarations(style);
+  const cached = sharedInlineStyleTokenLists.get(parsedInlineStyle);
+  if (cached) return cached;
+  const tokens: StyleToken[] = [];
+  for (const declaration of "invalid" in parsedInlineStyle
+    ? []
+    : effectiveStyleDeclarations(parsedInlineStyle)) {
+    const property = normalizeStyleProperty(declaration.prop);
+    if (!property) continue;
+    const value = styleDeclarationValue(declaration);
+    const token = `${declaration.prop}: ${value}`;
+    tokens.push(
+      sharedNodePart(sharedStyleTokens, `inline\n${token}`, () => ({
+        property,
+        value,
+        token,
+        source: "inline-style",
+        confidence: 0.95,
+      })),
+    );
+  }
+  sharedInlineStyleTokenLists.set(parsedInlineStyle, tokens);
+  return tokens;
 }
 
-function styleTokensFor(element: ParsedElement): StyleToken[] {
-  const inlineTokens = inlineStyleTokensFor(
-    attributeValue(element, "style") ?? "",
-  );
-  const tokens: StyleToken[] = [];
+interface ProjectedClassData {
+  classes: string[];
+  tokens: StyleToken[];
+}
 
-  const classValue = attributeValue(element, "class") ?? "";
+function projectedClassData(
+  element: ParsedElement,
+  byClass?: Map<string, ProjectedClassData>,
+): ProjectedClassData {
+  const value = attributeValue(element, "class") ?? "";
+  const cached = byClass?.get(value);
+  if (cached) return cached;
+  const data = {
+    classes: value ? classList(element) : EMPTY_LAYER_VALUES,
+    tokens: value ? classStyleTokensFor(value) : EMPTY_LAYER_VALUES,
+  };
+  byClass?.set(value, data);
+  return data;
+}
+
+function styleTokensFor(
+  element: ParsedElement,
+  classTokens: StyleToken[],
+): StyleToken[] {
+  const inline = inlineStyleTokensFor(attributeValue(element, "style") ?? "");
+  if (!classTokens.length) return inline;
+  return inline.length ? [...inline, ...classTokens] : classTokens;
+}
+
+function classStyleTokensFor(classValue: string): StyleToken[] {
+  const tokens: StyleToken[] = [];
   const groups = parseClassGroups(classValue);
 
   const propertyMap = new Map<
@@ -2391,7 +2424,7 @@ function styleTokensFor(element: ParsedElement): StyleToken[] {
     );
   }
 
-  return tokens.length === 0 ? inlineTokens : [...inlineTokens, ...tokens];
+  return tokens;
 }
 
 function utilityToStyleProperty(
@@ -3021,6 +3054,8 @@ function buildNodeForElement(
   elements: ParsedElement[],
   nodeId: string,
   nodeIdByElementIndex: ReadonlyMap<number, string>,
+  projectedSelectors?: readonly string[],
+  classesByValue?: Map<string, ProjectedClassData>,
 ): CodeLayerNode {
   const parentIndex = projectedParentIndexFor(
     element,
@@ -3034,9 +3069,7 @@ function buildNodeForElement(
       : nodeIdByElementIndex.get(parentIndex);
   const selector = primarySelector(element, elements);
   const path = pathSelector(element, elements);
-  const classes = attributeValue(element, "class")
-    ? classList(element)
-    : EMPTY_LAYER_VALUES;
+  const { classes, tokens } = projectedClassData(element, classesByValue);
   const style = withVectorPaintStyle(
     element,
     elements,
@@ -3072,13 +3105,14 @@ function buildNodeForElement(
     wholeTextStyleRoot: wholeTextStyleRootFor(html, element, elements),
     repeatXFor: repeatXForFor(element, elements),
     style,
-    styleTokens: styleTokensFor(element),
+    styleTokens: styleTokensFor(element, tokens),
     parentId,
     children: EMPTY_LAYER_VALUES,
     layout: {
       parentId,
       parentSelector: parent
-        ? primarySelector(parent, elements).selector
+        ? (projectedSelectors?.[parent.index] ??
+          primarySelector(parent, elements).selector)
         : undefined,
       ...layoutFor(element, parent),
     },
@@ -3173,19 +3207,23 @@ function buildProjection(
   }
 
   const elementByNodeId = new Map<string, ParsedElement>();
+  const projectedSelectors: string[] = [];
+  const classesByValue = new Map<string, ProjectedClassData>();
 
   for (const element of elements) {
     const nodeId = nodeIdByElementIndex.get(element.index);
     if (!nodeId) continue;
-    nodes.push(
-      buildNodeForElement(
-        html,
-        element,
-        elements,
-        nodeId,
-        nodeIdByElementIndex,
-      ),
+    const node = buildNodeForElement(
+      html,
+      element,
+      elements,
+      nodeId,
+      nodeIdByElementIndex,
+      projectedSelectors,
+      classesByValue,
     );
+    nodes.push(node);
+    projectedSelectors[element.index] = node.selector;
     elementByNodeId.set(nodeId, element);
   }
 
@@ -3373,7 +3411,10 @@ function incrementalProjectionBuild(
     offset === undefined ? undefined : shift(offset);
   const nextElements: ParsedElement[] = new Array(elements.length);
   for (const element of elements) {
-    if (element.end <= prefix && !containers.has(element.index)) {
+    if (
+      !containers.has(element.index) &&
+      (element.end <= prefix || (delta === 0 && element.start >= removedEnd))
+    ) {
       nextElements[element.index] = element;
       continue;
     }
@@ -3625,23 +3666,43 @@ function cachedProjectionBuild(
   return build;
 }
 
-const pinnedDocumentsByOwner = new Map<string, ReadonlySet<string>>();
+const pinnedDocumentsByOwner = new Map<string, ReadonlyMap<string, string>>();
 
 // An open editor re-projects its screens from dozens of call sites and already
 // holds their projections, so evicting their builds frees little and costs a
 // full parse on the next read. The owner replaces its set as screens change.
 export function pinCodeLayerDocuments(
   owner: string,
-  documents: Iterable<string>,
+  documents: Iterable<{ html: string; source?: CodeLayerSource }>,
 ): void {
-  const pinned = new Set(documents);
+  const pinned = new Map<string, string>();
+  for (const { html, source } of documents) {
+    pinned.set(projectionSourceKey(source ?? { kind: "inline-html" }), html);
+  }
   if (pinned.size > 0) pinnedDocumentsByOwner.set(owner, pinned);
   else pinnedDocumentsByOwner.delete(owner);
 }
 
-function isPinnedDocument(html: string): boolean {
+export function releaseCodeLayerEditor(owner: string): void {
+  if (!pinnedDocumentsByOwner.delete(owner) || pinnedDocumentsByOwner.size)
+    return;
+  queueMicrotask(() => {
+    if (!pinnedDocumentsByOwner.size) clearCodeLayerProjectionCache();
+  });
+}
+
+function isPinnedDocument(html: string, sourceKey: string): boolean {
   for (const pinned of pinnedDocumentsByOwner.values()) {
-    if (pinned.has(html)) return true;
+    if (pinned.get(sourceKey) === html) return true;
+  }
+  return false;
+}
+
+function isPinnedForAnySource(html: string): boolean {
+  for (const pinned of pinnedDocumentsByOwner.values()) {
+    for (const pinnedHtml of pinned.values()) {
+      if (pinnedHtml === html) return true;
+    }
   }
   return false;
 }
@@ -3662,7 +3723,6 @@ function storeProjectionBuild(
   );
   projectionCacheChars += projectionCacheEntryChars(html, sourceKey);
   evict: for (const [oldestHtml, oldestBySource] of projectionCache) {
-    if (isPinnedDocument(oldestHtml)) continue;
     for (const oldestSourceKey of oldestBySource.keys()) {
       if (
         projectionCacheChars <= PROJECTION_CACHE_MAX_CHARS ||
@@ -3670,14 +3730,17 @@ function storeProjectionBuild(
       ) {
         break evict;
       }
+      if (isPinnedDocument(oldestHtml, oldestSourceKey)) continue;
       oldestBySource.delete(oldestSourceKey);
       projectionCacheChars -= projectionCacheEntryChars(
         oldestHtml,
         oldestSourceKey,
       );
     }
-    projectionCache.delete(oldestHtml);
-    forgetRecentHtml(oldestHtml);
+    if (oldestBySource.size === 0) {
+      projectionCache.delete(oldestHtml);
+      forgetRecentHtml(oldestHtml);
+    }
   }
 }
 
@@ -3863,6 +3926,19 @@ function projectionBuildForSameNodeIds(
     };
   }
   return null;
+}
+
+export function releaseRetiredCodeLayerDocument(html: string): void {
+  if (!html || isPinnedForAnySource(html)) return;
+  const builds = projectionCache.get(html);
+  if (builds) {
+    for (const key of builds.keys()) {
+      projectionCacheChars -= projectionCacheEntryChars(html, key);
+    }
+    projectionCache.delete(html);
+    forgetRecentHtml(html);
+  }
+  if (parsedElementsCache.delete(html)) parsedElementsCacheChars -= html.length;
 }
 
 export function clearCodeLayerProjectionCache(): void {
@@ -4550,6 +4626,12 @@ function treeFieldsFor(
   const explicitLayerName =
     node.layerNameSource === "attribute" ? node.layerName : undefined;
   const type = treeTypeForNode(node, nodesById);
+  const selectionTone = componentSelectionTone({
+    componentId: node.dataAttributes[COMPONENT_ID_ATTR],
+    componentName: node.dataAttributes[COMPONENT_NAME_ATTR],
+    componentRef: node.dataAttributes[COMPONENT_REF_ATTR],
+    variant: node.dataAttributes[`${COMPONENT_PROP_PREFIX}variant`],
+  });
   const fields: CodeLayerTreeFields = {
     id: node.id,
     name:
@@ -4560,6 +4642,9 @@ function treeFieldsFor(
     type,
     isNativeTextPrimitive: node.dataAttributes["data-an-primitive"] === "text",
     isComponent: treeNodeIsComponent(node),
+    ...(selectionTone !== "object" || type === "component"
+      ? { selectionTone }
+      : {}),
     tag: node.tag,
     selector: node.selector,
     detail: `<${node.tag}>`,
@@ -5342,6 +5427,95 @@ export function migrateMaxWidthClassBoundsInHtml(
     );
   }
   return nextHtml;
+}
+
+const OLD_DRAG_TEXT_NORMAL_LINE_HEIGHT = 1.2;
+const HEIGHT_ROUNDING_SLACK_PX = 1;
+const OLD_DRAG_TEXT_DEFAULT_FONT_SIZE = 16;
+
+function declaredPx(value: string | undefined): number | null {
+  const match = /^(\d+(?:\.\d+)?)px$/i.exec((value ?? "").trim());
+  return match?.[1] ? Number(match[1]) : null;
+}
+
+function oneLineHeightPx(parsed: ParsedStyleDeclarations): number {
+  const fontSize =
+    declaredPx(lastDeclarationValue(parsed, "font-size")) ??
+    OLD_DRAG_TEXT_DEFAULT_FONT_SIZE;
+  const lineHeight = (lastDeclarationValue(parsed, "line-height") ?? "")
+    .trim()
+    .toLowerCase();
+  if (/^\d+(\.\d+)?$/.test(lineHeight)) return fontSize * Number(lineHeight);
+  if (/^\d+(\.\d+)?%$/.test(lineHeight)) {
+    return (fontSize * Number.parseFloat(lineHeight)) / 100;
+  }
+  return declaredPx(lineHeight) ?? fontSize * OLD_DRAG_TEXT_NORMAL_LINE_HEIGHT;
+}
+
+export function migrateOverflowingFixedTextHeightsInHtml(html: string): string {
+  if (!html.includes("data-an-primitive")) return html;
+  const elements = parseHtmlElements(html);
+  const updates: Array<{ element: ParsedElement; style: string }> = [];
+  for (const element of elements) {
+    if (
+      element.selfClosing ||
+      attributeValue(element, "data-an-primitive") !== "text"
+    ) {
+      continue;
+    }
+    let locked = false;
+    for (
+      let node: ParsedElement | undefined = element;
+      node;
+      node =
+        node.parentIndex === undefined ? undefined : elements[node.parentIndex]
+    ) {
+      const lock = attributeValue(node, "data-agent-native-locked");
+      if (lock !== null && lock !== "false") locked = true;
+    }
+    if (locked) continue;
+    const content = html.slice(element.contentStart, element.contentEnd);
+    if (content.replace(/<[^>]*>/g, "").trim() === "") continue;
+    const styleAttribute = attributeValue(element, "style");
+    if (styleAttribute === null) continue;
+    let parsed: ParsedStyleDeclarations;
+    try {
+      parsed = parseStyleDeclarations(styleAttribute);
+    } catch (error) {
+      if (error instanceof InvalidInlineStyleError) continue;
+      throw error;
+    }
+    const height = declaredPx(lastDeclarationValue(parsed, "height"));
+    if (height === null) continue;
+    const clips = ["overflow", "overflow-y", "text-overflow", "line-clamp"]
+      .concat("-webkit-line-clamp")
+      .some((property) => {
+        const value = (lastDeclarationValue(parsed, property) ?? "")
+          .trim()
+          .toLowerCase();
+        return value !== "" && value !== "visible" && value !== "none";
+      });
+    if (clips) continue;
+    const lines = 1 + (content.match(/<br\b/gi)?.length ?? 0);
+    if (height + HEIGHT_ROUNDING_SLACK_PX >= lines * oneLineHeightPx(parsed)) {
+      continue;
+    }
+    setStyleDeclaration(parsed, "height", "auto");
+    if (lastDeclarationValue(parsed, "min-height") === undefined) {
+      setStyleDeclaration(parsed, "min-height", "1lh");
+    }
+    updates.push({ element, style: serializeStyleDeclarations(parsed) });
+  }
+  let next = html;
+  for (const update of [...updates].reverse()) {
+    next = replaceOrInsertAttribute(
+      next,
+      update.element,
+      "style",
+      update.style,
+    );
+  }
+  return next;
 }
 
 function removeAttributeFromHtml(
@@ -8377,9 +8551,14 @@ function applyAttributeEdit(
   if (!intent.name || !SAFE_ATTRIBUTE_NAME.test(intent.name)) {
     return "unsupported";
   }
-  if (!isSafeAttributeValue(intent.name, intent.value)) return "unsupported";
+  if (
+    intent.operation !== "remove" &&
+    !isSafeAttributeValue(intent.name, intent.value)
+  ) {
+    return "unsupported";
+  }
   const attributes: Record<string, string | null> = {
-    [intent.name]: intent.value,
+    [intent.name]: intent.operation === "remove" ? null : intent.value,
   };
   if (intent.name.toLowerCase() === "fill-opacity") {
     const marker = updateOpenPenPathFillOpacityAttribute(element, intent.value);
@@ -9639,7 +9818,7 @@ function promoteSelectionBackgroundRectangle(
   const children = childFragments.join("");
   if (promotedRoot.selfClosing) {
     const opening = promoted.slice(promotedRoot.start, promotedRoot.openEnd);
-    promoted = `${opening.replace(/\/\>\s*$/, ">")}${children}</${promotedRoot.tag}>`;
+    promoted = `${opening.replace(/\/>\s*$/, ">")}${children}</${promotedRoot.tag}>`;
   } else {
     promoted = `${promoted.slice(0, promotedRoot.contentStart)}${children}${promoted.slice(promotedRoot.contentEnd)}`;
   }
@@ -12824,8 +13003,11 @@ export function applyOrdinaryVisualStyleBatch(
   };
 }
 
+export const JUST_THIS_ONE_ATTRIBUTE = "data-agent-native-just-this-one";
+
 const EDITOR_ONLY_ATTRIBUTES: readonly string[] = [
   "data-agent-native-node-id",
+  JUST_THIS_ONE_ATTRIBUTE,
   GENERATED_FLEX_ALIGNMENT_ATTRIBUTE,
 ];
 

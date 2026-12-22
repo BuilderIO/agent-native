@@ -16,6 +16,7 @@ import {
   forwardRef,
   useEffect,
   useLayoutEffect,
+  useMemo,
   useRef,
   useState,
   useSyncExternalStore,
@@ -232,14 +233,14 @@ export function ContentTableSurface<Row>({
     return () => observer.disconnect();
   }, [onViewportWidthChange, viewportWidth]);
 
+  const layoutWidth = viewportWidth ?? measuredWidth;
+  const layout = useMemo(
+    () => ({ frozenThroughColumnId, viewportWidth: layoutWidth, gutterWidth }),
+    [frozenThroughColumnId, layoutWidth, gutterWidth],
+  );
+
   return (
-    <DatabaseTableLayout.Provider
-      value={{
-        frozenThroughColumnId,
-        viewportWidth: viewportWidth ?? measuredWidth,
-        gutterWidth,
-      }}
-    >
+    <DatabaseTableLayout.Provider value={layout}>
       <DatabaseTableColumnOrder.Provider value={columnOrder}>
         <div
           ref={frameRef}

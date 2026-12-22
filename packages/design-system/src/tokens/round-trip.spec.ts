@@ -57,6 +57,22 @@ function problems(run: () => unknown): readonly string[] {
 }
 
 describe("token round trip", () => {
+  it("rejects empty imports and case-folded mode collisions before accepting any writes", () => {
+    expect(() => importFromFigma(new Map(), TOKEN_FILES)).toThrow(
+      TokenImportError,
+    );
+    const files = exportForFigma(TOKEN_FILES);
+    files.set("theme MAIL/light.tokens.json", files.get(MAIL_LIGHT));
+    expect(() => importFromFigma(files, TOKEN_FILES)).toThrow(/duplicate mode/);
+  });
+
+  it("rejects ambiguous dotted keys that would overwrite a nested value", () => {
+    const files = exportForFigma(TOKEN_FILES);
+    const light = files.get(MAIL_LIGHT) as { color: { primary: unknown } };
+    files.set(MAIL_LIGHT, { ...light, "color.primary": light.color.primary });
+    expect(() => importFromFigma(files, TOKEN_FILES)).toThrow(/color.primary/);
+  });
+
   it("exports one file per mode of each collection", () => {
     const files = exportForFigma(TOKEN_FILES);
     expect(files.get("Foundations/Value.tokens.json")).toBe(
@@ -214,6 +230,16 @@ describe("token round trip", () => {
         ...Object.fromEntries(result.files),
       }).themes.mail,
     ).toEqual(readTokenFiles(TOKEN_FILES).themes.mail);
+  });
+
+  it("refuses a wide-gamut token instead of silently using its hex fallback", () => {
+    const files = structuredClone(exportForFigma(TOKEN_FILES));
+    setToken(files.get(MAIL_LIGHT), "color.primary", (token) => {
+      Object.assign(token.$value, { colorSpace: "display-p3" });
+    });
+    expect(() => importFromFigma(files, TOKEN_FILES)).toThrow(
+      /color.primary.*sRGB/,
+    );
   });
 
   it("writes a changed color as its new value and reads it back", () => {

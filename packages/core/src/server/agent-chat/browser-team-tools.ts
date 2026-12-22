@@ -274,17 +274,27 @@ export function createBuilderBrowserTool(deps: {
         },
       },
       run: async (args) => {
-        const [{ resolveBuilderCredentials }, { BUILDER_OAUTH_SCOPE }] =
-          await Promise.all([
-            import("../credential-provider.js"),
-            import("../builder-oauth.js"),
-          ]);
+        const [
+          { resolveBuilderCredentials },
+          { BUILDER_OAUTH_SCOPE },
+          { anStudioLinkPendingKey },
+          { getSetting },
+        ] = await Promise.all([
+          import("../credential-provider.js"),
+          import("../builder-oauth.js"),
+          import("../an-studio-account.js"),
+          import("../../settings/store.js"),
+        ]);
         const creds = await resolveBuilderCredentials();
+        const ownerEmail = deps.getOwner?.() ?? getRequestUserEmail();
         // The same scope the Builder status route checks. A grant that needs
         // re-authorizing renders unconfigured, so the card offers to connect.
         const configured =
           (await builderConnectionForRequest(creds, BUILDER_OAUTH_SCOPE))
-            .status === "connected";
+            .status === "connected" &&
+          !(
+            ownerEmail && (await getSetting(anStudioLinkPendingKey(ownerEmail)))
+          );
         const branchProjectId = await resolveBuilderHandoffProjectId();
         let prompt = typeof args?.prompt === "string" ? args.prompt : "";
         const extensionId =
@@ -327,7 +337,6 @@ export function createBuilderBrowserTool(deps: {
           }
         }
         const origin = deps.getOrigin();
-        const ownerEmail = deps.getOwner?.() ?? getRequestUserEmail();
         return JSON.stringify({
           kind: "connect-builder-card",
           configured,

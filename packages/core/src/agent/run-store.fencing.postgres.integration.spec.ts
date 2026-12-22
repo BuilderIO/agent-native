@@ -389,7 +389,7 @@ async function forceLeaseExpiry(
 ): Promise<void> {
   await sql`
     UPDATE agent_execution_leases
-    SET lease_expires_at = clock_timestamp() - INTERVAL '1 millisecond'
+    SET lease_expires_at = clock_timestamp() - INTERVAL '1 millisecond', updated_at = clock_timestamp()
     WHERE thread_id = ${threadId} AND turn_id = ${turnId}
   `;
 }

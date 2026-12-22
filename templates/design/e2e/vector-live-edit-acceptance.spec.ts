@@ -160,9 +160,9 @@ async function selectLayer(page: App["page"], name: string) {
     .locator("[data-layer-row-button][data-layer-node-id]")
     .filter({ has: page.locator(`span[title="${name}"]`) })
     .first()
-    .locator('xpath=ancestor::*[@role="treeitem"][1]');
+    .locator('xpath=ancestor-or-self::*[@role="treeitem"][1]');
   await expect(row).toBeVisible();
-  await row.locator("[data-layer-row-button]").click();
+  await row.click();
   await expect(row).toHaveAttribute("aria-selected", "true");
 }
 
@@ -208,12 +208,12 @@ test("grouped clipboard SVG keeps path identities and edits only the selected si
   );
   const layers = page.getByRole("tree", { name: "Layers" });
   const pathRows = layers.getByRole("treeitem", { level: 4 }).filter({
-    has: page.getByRole("button", { name: "PATH", exact: true }),
+    has: page.locator('span[title="PATH"]'),
   });
   await expect(pathRows).toHaveCount(2);
   const row = pathRows.nth(1);
   await expect(row).toBeVisible();
-  await row.locator("[data-layer-row-button]").click();
+  await row.click();
   await expect(row).toHaveAttribute("aria-selected", "true");
   const fill = page
     .getByRole("heading", { name: "Fill", exact: true })
@@ -436,14 +436,14 @@ test("a grouped pasted SVG edits only the selected path through undo and reload"
 
   const layers = page.getByRole("tree", { name: "Layers" });
   const pathRows = layers.getByRole("treeitem", { level: 4 }).filter({
-    has: page.getByRole("button", { name: "PATH", exact: true }),
+    has: page.locator('span[title="PATH"]'),
   });
   await expect(pathRows).toHaveCount(2);
   const targetRow = pathRows.nth(0);
-  const layerButton = targetRow.locator("[data-layer-row-button]");
+  const layerButton = targetRow;
   await expect(layerButton).toBeVisible();
   await layerButton.click();
-  const row = layerButton.locator("xpath=ancestor::*[@role='treeitem'][1]");
+  const row = layerButton;
   await expect(row).toHaveAttribute("aria-selected", "true");
   await page.keyboard.press("Enter");
   await expect(page.locator("[data-vector-edit-overlay]")).toBeVisible();
@@ -502,12 +502,10 @@ test("a grouped pasted SVG edits only the selected path through undo and reload"
     .getByRole("tree", { name: "Layers" })
     .getByRole("treeitem", { level: 4 })
     .filter({
-      has: page.getByRole("button", { name: "PATH", exact: true }),
+      has: page.locator('span[title="PATH"]'),
     });
   await expect(reloadedPathRows).toHaveCount(2);
-  const reloadedLayer = reloadedPathRows
-    .nth(0)
-    .locator("[data-layer-row-button]");
+  const reloadedLayer = reloadedPathRows.nth(0);
   await expect(reloadedLayer).toBeVisible();
   await reloadedLayer.click();
   await page.keyboard.press("Enter");

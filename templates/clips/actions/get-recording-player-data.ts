@@ -1,6 +1,7 @@
-import { defineAction, embedApp } from "@agent-native/core";
+import { defineAction } from "@agent-native/core";
 import { readAppState } from "@agent-native/core/application-state";
 import { buildDeepLink, signShortLivedToken } from "@agent-native/core/server";
+import { getRequestUserEmail } from "@agent-native/core/server/request-context";
 import { resolveAccess, ForbiddenError } from "@agent-native/core/sharing";
 import { getAgentClipReadiness } from "@shared/agent-context";
 import { transcriptContextAt } from "@shared/comment-transcript-context";
@@ -147,17 +148,9 @@ export default defineAction({
     recordingId: z.string().describe("Recording ID"),
     transcriptOffset: z.coerce.number().int().min(0).optional(),
   }),
-  mcpApp: {
-    compactCatalog: true,
-    resource: embedApp({
-      title: "Clip player",
-      description: "Open this recording in the real Clips player.",
-      iframeTitle: "Agent-Native Clips",
-      openLabel: "Open clip",
-      height: 680,
-    }),
-  },
+  mcpApp: { compactCatalog: true },
   http: { method: "GET" },
+  mcpScript: "read",
   run: async (args, ctx) => {
     const access = await resolveAccess("recording", args.recordingId);
     if (!access) {
@@ -261,7 +254,11 @@ export default defineAction({
 
     const comments =
       rec.enableComments || access.role === "owner"
-        ? await listRecordingComments(args.recordingId)
+        ? await listRecordingComments(args.recordingId, {
+            role: access.role,
+            visibility: rec.visibility,
+            userEmail: ctx?.userEmail ?? getRequestUserEmail() ?? null,
+          })
         : [];
     const hydratedComments = await hydrateCommentAuthorNames(comments);
 
@@ -589,6 +586,7 @@ export default defineAction({
         authorEmail: c.authorEmail,
         authorName: c.authorName,
         content: c.content,
+        attachments: c.attachments,
         mentions: displayCommentMentions(c.mentions),
         videoTimestampMs: c.videoTimestampMs,
         ...(isAgentCall

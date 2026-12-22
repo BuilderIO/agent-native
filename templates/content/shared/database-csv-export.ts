@@ -1,5 +1,9 @@
 import type { DocumentProperty } from "./api.js";
-import { formulaValueText, type DocumentPropertyValue } from "./properties.js";
+import {
+  formulaValueText,
+  readContentFormResponse,
+  type DocumentPropertyValue,
+} from "./properties.js";
 
 export interface DatabaseCsvColumn {
   id: string;
@@ -14,6 +18,10 @@ export function databasePropertyValueText(
   value: DocumentPropertyValue | undefined,
 ): string {
   if (value == null) return "";
+  if (property.definition.type === "form_response") {
+    const response = readContentFormResponse(value);
+    return response ? `${response.form} · ${response.sender}` : "";
+  }
   const optionName = (entry: string) =>
     property.definition.options.options?.find((option) => option.id === entry)
       ?.name ?? entry;

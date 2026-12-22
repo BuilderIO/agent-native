@@ -6,8 +6,11 @@ import type {
   AgentEngine,
   EngineContentPart,
   EngineEvent,
+  EngineMessage,
+  EngineTool,
 } from "./engine/types.js";
 import { FOLLOW_UP_SUGGESTIONS_TOOL_NAME } from "./follow-up-suggestions.js";
+import { ANTHROPIC_MODEL_CONFIG } from "./model-config.js";
 import {
   actionsToEngineTools,
   runAgentLoop,
@@ -365,6 +368,320 @@ describe("tool-search expansion", () => {
     );
     expect(done).toBeDefined();
     expect((done as { result: string }).result).not.toContain("alreadyLoaded");
+  });
+});
+
+describe("tool-search expansion on the Anthropic engine", () => {
+  const SUPPORTED_MODEL = "claude-opus-4-8";
+  type Request = { tools: EngineTool[]; messages: EngineMessage[] };
+  const toolResultsOf = (messages: EngineMessage[]) =>
+    messages.flatMap((message) =>
+      message.content.flatMap((part) =>
+        part.type === "tool-result" ? [part] : [],
+      ),
+    );
+
+  async function runAnthropic(
+    turns: EngineContentPart[][],
+    extraOpts: Partial<Parameters<typeof runAgentLoop>[0]> = {},
+    registry: Record<string, ActionEntry> = {
+      starter: tool("Starter tool"),
+      "alpha-tool": tool("Alpha reporting capability"),
+      "beta-tool": tool("Beta forecasting capability"),
+    },
+  ) {
+    const actions = attachToolSearch(registry);
+    const allTools = actionsToEngineTools(actions);
+    const requests: Request[] = [];
+    const snapshots: EngineMessage[][] = [];
+    const engine: AgentEngine = {
+      name: "anthropic",
+      label: "Anthropic",
+      defaultModel: SUPPORTED_MODEL,
+      supportedModels: ANTHROPIC_MODEL_CONFIG.supportedModels,
+      preserveCustomModels: true,
+      capabilities: {
+        thinking: false,
+        promptCaching: true,
+        vision: false,
+        computerUse: false,
+        parallelToolCalls: false,
+      },
+      async *stream(opts): AsyncIterable<EngineEvent> {
+        requests.push({ tools: opts.tools, messages: opts.messages });
+        snapshots.push(JSON.parse(JSON.stringify(opts.messages)));
+        const parts = turns[requests.length - 1] ?? [
+          { type: "text", text: "done" },
+        ];
+        yield { type: "assistant-content", parts };
+        yield {
+          type: "stop",
+          reason: parts.some((part) => part.type === "tool-call")
+            ? "tool_use"
+            : "end_turn",
+        };
+      },
+    };
+    const events: AgentChatEvent[] = [];
+    await runAgentLoop({
+      engine,
+      model: SUPPORTED_MODEL,
+      systemPrompt: "system",
+      tools: allTools.filter((t) =>
+        ["starter", "tool-search"].includes(t.name),
+      ),
+      availableTools: allTools,
+      messages: [{ role: "user", content: [{ type: "text", text: "go" }] }],
+      actions,
+      send: (event) => events.push(event),
+      signal: new AbortController().signal,
+      ...extraOpts,
+    });
+    return { requests, snapshots, events };
+  }
+
+  it("keeps the provider tool catalog fixed and returns a tool reference for loaded tools", async () => {
+    const { requests } = await runAnthropic([
+      [searchCall("s1", { query: "alpha reporting" })],
+    ]);
+    expect(requests).toHaveLength(2);
+    expect(requests[1].tools).toEqual(requests[0].tools);
+    const deferred = (name: string) =>
+      requests[1].tools.find((t) => t.name === name)?.deferLoading === true;
+    expect(requests[1].tools.map((t) => t.name)).toEqual([
+      "starter",
+      "tool-search",
+      "alpha-tool",
+      "beta-tool",
+    ]);
+    expect(deferred("starter")).toBe(false);
+    expect(deferred("tool-search")).toBe(false);
+    expect(deferred("alpha-tool")).toBe(true);
+    const results = toolResultsOf(requests[1].messages);
+    expect(results).toHaveLength(1);
+    expect(results[0].toolReferences).toEqual(["alpha-tool"]);
+    expect(results[0].content).toContain("Loaded matching tool schemas");
+  });
+
+  it("keeps the append-on-search path for a model outside the engine's supported list", async () => {
+    const { requests } = await runAnthropic(
+      [[searchCall("s1", { query: "alpha reporting" })]],
+      { model: "claude-custom-experimental" },
+    );
+    expect(requests).toHaveLength(2);
+    expect(requests[0].tools.map((t) => t.name)).toEqual([
+      "starter",
+      "tool-search",
+    ]);
+    expect(requests[1].tools.map((t) => t.name)).toEqual([
+      "starter",
+      "tool-search",
+      "alpha-tool",
+    ]);
+    expect(requests.flatMap((r) => r.tools).some((t) => t.deferLoading)).toBe(
+      false,
+    );
+    expect(toolResultsOf(requests[1].messages)[0].toolReferences).toBe(
+      undefined,
+    );
+  });
+
+  it("keeps the tool references when a repeated identical search is answered from the read-only cache", async () => {
+    const { requests } = await runAnthropic([
+      [searchCall("s1", { query: "alpha reporting" })],
+      [searchCall("s2", { query: "alpha reporting" })],
+    ]);
+    expect(requests).toHaveLength(3);
+    const results = toolResultsOf(requests[2].messages);
+    expect(results).toHaveLength(2);
+    expect(results[1].content).toContain("Skipped duplicate read-only call");
+    expect(results[1].toolReferences).toEqual(["alpha-tool"]);
+  });
+
+  it("references a deferred match again when a later search finds it already loaded", async () => {
+    const { requests } = await runAnthropic([
+      [searchCall("s1", { query: "alpha reporting" })],
+      [searchCall("s2", { query: "alpha" })],
+    ]);
+    expect(requests).toHaveLength(3);
+    expect(requests[2].tools).toEqual(requests[0].tools);
+    const results = toolResultsOf(requests[2].messages);
+    expect(results).toHaveLength(2);
+    expect(results[1].content).toContain("alreadyLoaded");
+    expect(results.map((result) => result.toolReferences)).toEqual([
+      ["alpha-tool"],
+      ["alpha-tool"],
+    ]);
+  });
+
+  it("sends tools opened by a guard retry as ordinary tools so the model can call them", async () => {
+    let guardCalls = 0;
+    const { requests } = await runAnthropic([], {
+      finalResponseGuard: () =>
+        guardCalls++ === 0
+          ? {
+              retryMessage: "Look wider.",
+              fallbackMessage: "Nothing found.",
+              maxRetries: 1,
+              expandToolSurface: true,
+            }
+          : null,
+    });
+    expect(requests).toHaveLength(2);
+    const names = (request: Request) => request.tools.map((t) => t.name);
+    expect(names(requests[1])).toEqual(
+      expect.arrayContaining(["starter", "tool-search", "alpha-tool"]),
+    );
+    expect(
+      requests[0].tools.find((t) => t.name === "alpha-tool"),
+    ).toMatchObject({ deferLoading: true });
+    expect(
+      requests[1].tools.filter((t) => t.deferLoading === true),
+    ).toHaveLength(0);
+  });
+
+  it("drops the reference to a tool a guard retry made non-deferred", async () => {
+    let guardCalls = 0;
+    const { requests, snapshots } = await runAnthropic(
+      [[searchCall("s1", { query: "alpha reporting" })]],
+      {
+        finalResponseGuard: () =>
+          guardCalls++ === 0
+            ? {
+                retryMessage: "Look wider.",
+                fallbackMessage: "Nothing found.",
+                maxRetries: 1,
+                expandToolSurface: true,
+              }
+            : null,
+      },
+    );
+    expect(requests).toHaveLength(3);
+    const referencesIn = (messages: EngineMessage[]) =>
+      toolResultsOf(messages).flatMap((result) => result.toolReferences ?? []);
+    expect(referencesIn(snapshots[1])).toEqual(["alpha-tool"]);
+    expect(referencesIn(snapshots[2])).toEqual([]);
+    expect(
+      requests[2].tools.find((t) => t.name === "alpha-tool")?.deferLoading,
+    ).toBeFalsy();
+    expect(toolResultsOf(requests[2].messages)).toHaveLength(1);
+  });
+
+  describe("catalogs past the active tool cap", () => {
+    const bulk = (count: number) =>
+      Object.fromEntries(
+        Array.from({ length: count }, (_, index) => [
+          `bulk-${String(index).padStart(5, "0")}`,
+          tool(`Bulk ${index}`),
+        ]),
+      );
+
+    it("defers every tool beyond the cap and references a late one without changing the list", async () => {
+      const { requests } = await runAnthropic(
+        [[searchCall("s1", { names: ["bulk-00190"] })]],
+        {},
+        { starter: tool("Starter tool"), ...bulk(200) },
+      );
+      expect(requests).toHaveLength(2);
+      expect(requests[0].tools).toHaveLength(202);
+      expect(requests[1].tools).toEqual(requests[0].tools);
+      expect(requests[1].tools.filter((t) => !t.deferLoading)).toHaveLength(2);
+      expect(
+        requests[1].tools.find((t) => t.name === "bulk-00190")?.deferLoading,
+      ).toBe(true);
+      expect(toolResultsOf(requests[1].messages)[0].toolReferences).toEqual([
+        "bulk-00190",
+      ]);
+    });
+
+    it("loads more distinct tools in one step than the eager cap without overflow or a changed list", async () => {
+      const names = Object.keys(bulk(200));
+      const groups = Array.from({ length: 7 }, (_, index) =>
+        names.slice(index * 20, index * 20 + 20),
+      );
+      const { requests } = await runAnthropic(
+        [
+          groups.map((group, index) =>
+            searchCall(`s${index}`, { names: group }),
+          ),
+        ],
+        {},
+        { starter: tool("Starter tool"), ...bulk(200) },
+      );
+      expect(requests).toHaveLength(2);
+      expect(requests[1].tools).toEqual(requests[0].tools);
+      expect(requests[0].tools.filter((t) => !t.deferLoading)).toHaveLength(2);
+      expect(groups.flat().length).toBeGreaterThan(MAX_PROVIDER_TOOLS);
+      const results = toolResultsOf(requests[1].messages);
+      expect(results.map((result) => result.toolReferences)).toEqual(groups);
+      for (const result of results) {
+        expect(result.content).not.toContain("Could not load");
+      }
+    });
+
+    it("promotes a loaded tool to the eager list when a guard retry rebuilds the catalog", async () => {
+      let guardCalls = 0;
+      const { requests } = await runAnthropic(
+        [[searchCall("s1", { names: ["bulk-00199"] })]],
+        {
+          finalResponseGuard: () =>
+            guardCalls++ === 0
+              ? {
+                  retryMessage: "Look wider.",
+                  fallbackMessage: "Nothing found.",
+                  maxRetries: 1,
+                  expandToolSurface: true,
+                }
+              : null,
+        },
+        { starter: tool("Starter tool"), ...bulk(200) },
+      );
+      expect(requests).toHaveLength(3);
+      const retry = requests[2].tools;
+      expect(retry).toHaveLength(requests[0].tools.length);
+      expect(retry.filter((t) => !t.deferLoading)).toHaveLength(
+        MAX_PROVIDER_TOOLS,
+      );
+      expect(
+        retry.find((t) => t.name === "bulk-00199")?.deferLoading,
+      ).toBeFalsy();
+    });
+
+    it("reports a name past the deferred-tool ceiling as not loaded", async () => {
+      const { requests, events } = await runAnthropic(
+        [[searchCall("s1", { names: ["bulk-10050"] })]],
+        {},
+        { starter: tool("Starter tool"), ...bulk(10_100) },
+      );
+      expect(requests[0].tools).toHaveLength(10_002);
+      const [result] = toolResultsOf(requests[1].messages);
+      expect(result.toolReferences).toBeUndefined();
+      expect(result.content).toContain("Could not load 1 matched tool");
+      expect(result.content).toContain("per-request tool limit (10000)");
+      expect(result.content).not.toContain("10002");
+      expect(events).toContainEqual(
+        expect.objectContaining({ type: "tool_done", tool: "tool-search" }),
+      );
+    });
+  });
+
+  it("keeps tool references out of a loop-breaker closeout that sends no tools", async () => {
+    const { requests, snapshots, events } = await runAnthropic([
+      [searchCall("s0", { query: "alpha reporting" })],
+      ...["alpha", "alpha one", "alpha two", "alpha three"].map((query, i) => [
+        searchCall(`s${i + 1}`, { query }),
+      ]),
+    ]);
+    expect(events).toContainEqual(
+      expect.objectContaining({ type: "done", reason: "loop_breaker" }),
+    );
+    const closeout = requests.length - 1;
+    expect(requests[closeout].tools).toEqual([]);
+    const referencesIn = (messages: EngineMessage[]) =>
+      toolResultsOf(messages).filter((result) => result.toolReferences);
+    expect(referencesIn(snapshots[closeout - 1]).length).toBeGreaterThan(0);
+    expect(toolResultsOf(snapshots[closeout]).length).toBeGreaterThan(0);
+    expect(referencesIn(snapshots[closeout])).toEqual([]);
   });
 });
 

@@ -1,0 +1,613 @@
+diff --git a/packages/core/src/app/mods/agent-comments.ts b/packages/core/src/app/mods/agent-comments.ts
+new file mode 100644
+index 0000000..4900149
+--- /dev/null
++++ b/packages/core/src/app/mods/agent-comments.ts
+@@ -0,0 +1,7 @@
++import { registerCommentMod } from '@/lib/inspector/comment-mod-hooks';
++import { installAgentBridge } from './agent-comments/bridge';
++import { createAgentCommentMod } from './agent-comments/controller';
++
++// Register the host MessagePort listener synchronously before window load so it never misses the handshake.
++installAgentBridge();
++registerCommentMod(createAgentCommentMod());
+diff --git a/packages/core/src/app/mods/agent-comments/__tests__/bridge.test.ts b/packages/core/src/app/mods/agent-comments/__tests__/bridge.test.ts
+new file mode 100644
+index 0000000..485e083
+--- /dev/null
++++ b/packages/core/src/app/mods/agent-comments/__tests__/bridge.test.ts
+@@ -0,0 +1,48 @@
++import { describe, expect, it } from 'vitest';
++import { acceptsHandshake, normalizeAssistants } from '../bridge';
++
++const parent = {};
++const port = {} as MessagePort;
++
++const handshake = (overrides: Partial<Parameters<typeof acceptsHandshake>[0]> = {}) => ({
++  source: parent as never,
++  origin: 't3code://app',
++  data: { channel: 'agent-native:editor' },
++  ports: [port],
++  ...overrides,
++});
++
++describe('acceptsHandshake', () => {
++  it('accepts the embedding host page', () => {
++    expect(acceptsHandshake(handshake(), parent, 't3code://app')).toBe(true);
++    expect(acceptsHandshake(handshake(), parent, undefined)).toBe(true);
++  });
++
++  it('rejects another sender, channel, missing port, or mismatched origin', () => {
++    expect(acceptsHandshake(handshake({ source: {} as never }), parent, undefined)).toBe(false);
++    expect(acceptsHandshake(handshake({ data: { channel: 'other' } }), parent, undefined)).toBe(
++      false,
++    );
++    expect(acceptsHandshake(handshake({ ports: [] }), parent, undefined)).toBe(false);
++    expect(
++      acceptsHandshake(handshake({ origin: 't3code://other' }), parent, 't3code://app'),
++    ).toBe(false);
++  });
++});
++
++describe('normalizeAssistants', () => {
++  it('keeps valid assistants with unique non-empty names', () => {
++    expect(
++      normalizeAssistants([
++        { handle: 'claude', name: 'Claude' },
++        { handle: 'codex', name: 'Codex' },
++        { handle: '', name: 'Blank' },
++        { handle: 'dup1', name: 'Dup' },
++        { handle: 'dup2', name: 'dup' },
++      ]),
++    ).toEqual([
++      { handle: 'claude', name: 'Claude' },
++      { handle: 'codex', name: 'Codex' },
++    ]);
++  });
++});
+diff --git a/packages/core/src/app/mods/agent-comments/__tests__/controller.test.ts b/packages/core/src/app/mods/agent-comments/__tests__/controller.test.ts
+new file mode 100644
+index 0000000..5a00a4b
+--- /dev/null
++++ b/packages/core/src/app/mods/agent-comments/__tests__/controller.test.ts
+@@ -0,0 +1,110 @@
++import { describe, expect, it } from 'vitest';
++import type { CommentPostEvent, CommentReply } from '@/lib/inspector/comment-mod-hooks';
++import { createAgentCommentMod } from '../controller';
++
++describe('createAgentCommentMod', () => {
++  it('sends nothing for normal comments without an explicit @mention', () => {
++    const sent: string[] = [];
++    const mod = createAgentCommentMod({
++      getAgents: () => [{ handle: 'claude', name: 'Claude' }],
++      subscribeToAgents: () => () => undefined,
++      sendMention: (_h, _s, prompt) => {
++        sent.push(prompt);
++        return { deliveryId: 'd1', result: Promise.resolve(true), stop: () => undefined };
++      },
++    });
++    mod.onPost?.({
++      slideId: 'product-launch-starter',
++      slideTitle: 'Product Launch Brief',
++      pageIndex: 0,
++      totalPages: 4,
++      comment: { id: 'c1', line: 10, ts: '', note: 'Just a local note' },
++      postedText: 'Just a local note',
++      isReply: false,
++      addReply: () => {},
++      isLive: () => true,
++    });
++    expect(sent).toEqual([]);
++  });
++
++  it('dispatches on explicit @Claude post, tracks Sending/Thinking, and appends reply to matching thread', async () => {
++    let deliver: ((text: string) => void) | undefined;
++    let sentSource = '';
++    const replies: CommentReply[] = [];
++    const mod = createAgentCommentMod({
++      getAgents: () => [{ handle: 'claude', name: 'Claude' }],
++      subscribeToAgents: () => () => undefined,
++      now: () => '2026-12-17T09:00:00.000Z',
++      sendMention: (_handle, source, _prompt, onReply) => {
++        sentSource = source;
++        deliver = onReply;
++        return { deliveryId: 'del-1', result: Promise.resolve(true), stop: () => undefined };
++      },
++    });
++
++    const event: CommentPostEvent = {
++      slideId: 'product-launch-starter',
++      slideTitle: 'Product Launch Brief',
++      pageIndex: 0,
++      totalPages: 4,
++      comment: { id: 'c-42', line: 42, ts: '', note: '@Claude make this headline punchier' },
++      postedText: '@Claude make this headline punchier',
++      isReply: false,
++      targetText: 'Build decks that ship as fast as your product.',
++      addReply: (reply) => replies.push(reply),
++      isLive: () => true,
++    };
++
++    mod.onPost?.(event);
++    expect(sentSource).toBe('openslide:product-launch-starter:c-42');
++    expect(mod.pendingReplies?.('product-launch-starter', 'c-42').map((r) => r.text)).toEqual([
++      'Sending…',
++    ]);
++
++    await Promise.resolve();
++    expect(mod.pendingReplies?.('product-launch-starter', 'c-42').map((r) => r.text)).toEqual([
++      'Thinking…',
++    ]);
++
++    deliver?.('Try: "Ship decks at product speed."');
++    expect(mod.pendingReplies?.('product-launch-starter', 'c-42')).toEqual([]);
++    expect(replies).toEqual([
++      {
++        id: 'reply:del-1',
++        author: 'Claude',
++        text: 'Try: "Ship decks at product speed."',
++        ts: '2026-12-17T09:00:00.000Z',
++        isAgent: true,
++      },
++    ]);
++  });
++
++  it('drops replies when the comment thread was deleted before the reply arrived', () => {
++    let alive = true;
++    let deliver: ((text: string) => void) | undefined;
++    const replies: CommentReply[] = [];
++    const mod = createAgentCommentMod({
++      getAgents: () => [{ handle: 'claude', name: 'Claude' }],
++      subscribeToAgents: () => () => undefined,
++      sendMention: (_h, _s, _p, onReply) => {
++        deliver = onReply;
++        return { deliveryId: 'del-2', result: Promise.resolve(true), stop: () => undefined };
++      },
++    });
++
++    mod.onPost?.({
++      slideId: 'product-launch-starter',
++      slideTitle: 'Product Launch Brief',
++      pageIndex: 0,
++      totalPages: 4,
++      comment: { id: 'c-deleted', line: 10, ts: '', note: '@Claude review' },
++      postedText: '@Claude review',
++      isReply: false,
++      addReply: (reply) => replies.push(reply),
++      isLive: () => alive,
++    });
++    alive = false;
++    deliver?.('Late reply');
++    expect(replies).toEqual([]);
++  });
++});
+diff --git a/packages/core/src/app/mods/agent-comments/__tests__/mentions.test.ts b/packages/core/src/app/mods/agent-comments/__tests__/mentions.test.ts
+new file mode 100644
+index 0000000..9df4ace
+--- /dev/null
++++ b/packages/core/src/app/mods/agent-comments/__tests__/mentions.test.ts
+@@ -0,0 +1,50 @@
++import { describe, expect, it } from 'vitest';
++import {
++  buildCommentPrompt,
++  commentSourceId,
++  extractMentionedAgents,
++  MAX_PROMPT_CHARS,
++} from '../mentions';
++
++const claude = { handle: 'provider:claude/default', name: 'Claude' };
++const claudeCode = { handle: 'provider:claude-code', name: 'Claude Code' };
++const codex = { handle: 'codex', name: 'Codex' };
++
++describe('extractMentionedAgents', () => {
++  it('matches explicit @mentions case-insensitively and ignores emails', () => {
++    expect(extractMentionedAgents('@Claude tighten this headline', [claude, codex])).toEqual([
++      claude,
++    ]);
++    expect(extractMentionedAgents('Hey @codex and @claude, check slide 2.', [claude, codex])).toEqual(
++      [claude, codex],
++    );
++    expect(extractMentionedAgents('email claude@example.com for details', [claude])).toEqual([]);
++  });
++
++  it('supports multi-word assistant names cleanly', () => {
++    expect(extractMentionedAgents('@Claude Code review spacing', [claude, claudeCode])).toEqual([
++      claudeCode,
++    ]);
++  });
++});
++
++describe('buildCommentPrompt and commentSourceId', () => {
++  it('includes bounded slide context and caps length at MAX_PROMPT_CHARS', () => {
++    const prompt = buildCommentPrompt({
++      slideId: 'product-launch-starter',
++      slideTitle: 'Product Launch Brief',
++      pageIndex: 1,
++      totalPages: 4,
++      comment: { id: 'c1', line: 12, ts: '', note: '@Claude check' },
++      postedText: 'x'.repeat(MAX_PROMPT_CHARS + 500),
++      isReply: false,
++      targetText: '2.4x Faster iteration',
++      addReply: () => {},
++      isLive: () => true,
++    });
++    expect(prompt.length).toBeLessThanOrEqual(MAX_PROMPT_CHARS);
++    expect(commentSourceId('product-launch-starter', 'c-123')).toBe(
++      'openslide:product-launch-starter:c-123',
++    );
++  });
++});
+diff --git a/packages/core/src/app/mods/agent-comments/bridge.ts b/packages/core/src/app/mods/agent-comments/bridge.ts
+new file mode 100644
+index 0000000..9b0a946
+--- /dev/null
++++ b/packages/core/src/app/mods/agent-comments/bridge.ts
+@@ -0,0 +1,149 @@
++// Talks to the Agent-Native Desktop shell over the MessagePort it hands the page.
++// The shell owns the agents. This mod only sends a comment the person explicitly posted
++// with an @mention of an available assistant, and routes the reply back to that comment.
++
++export interface AgentAddress {
++  readonly handle: string;
++  readonly name: string;
++}
++
++export interface MentionDelivery {
++  readonly deliveryId: string;
++  // Resolves true when the shell accepted the mention. Never rejects.
++  readonly result: Promise<boolean>;
++  // Cancels waiting for result or reply.
++  readonly stop: () => void;
++}
++
++export const RESULT_TIMEOUT_MS = 15_000;
++export const REPLY_TIMEOUT_MS = 10 * 60_000;
++
++let installed = false;
++let port: MessagePort | null = null;
++let assistants: AgentAddress[] = [];
++const listeners = new Set<() => void>();
++const results = new Map<number, (ok: boolean) => void>();
++const replies = new Map<string, (text: string) => void>();
++let nextId = 1;
++
++function notify(): void {
++  for (const listener of listeners) listener();
++}
++
++export function trustedParentOrigin(): string | undefined {
++  if (typeof window === 'undefined') return undefined;
++  const origins = (window.location as Location & { ancestorOrigins?: DOMStringList })
++    .ancestorOrigins;
++  const origin = origins?.[0];
++  return origin && origin !== 'null' ? origin : undefined;
++}
++
++export function acceptsHandshake(
++  event: Pick<MessageEvent, 'source' | 'origin' | 'data' | 'ports'>,
++  parent: unknown,
++  parentOrigin: string | undefined,
++): boolean {
++  if (event.source !== parent || event.data?.channel !== 'agent-native:editor' || !event.ports[0]) {
++    return false;
++  }
++  return parentOrigin === undefined || event.origin === parentOrigin;
++}
++
++export function normalizeAssistants(raw: unknown): AgentAddress[] {
++  if (!Array.isArray(raw)) return [];
++  const valid = raw.filter(
++    (item): item is AgentAddress =>
++      typeof item === 'object' &&
++      item !== null &&
++      typeof (item as AgentAddress).handle === 'string' &&
++      Boolean((item as AgentAddress).handle.trim()) &&
++      typeof (item as AgentAddress).name === 'string' &&
++      Boolean((item as AgentAddress).name.trim()),
++  );
++  const counts = new Map<string, number>();
++  for (const item of valid) {
++    const key = item.name.trim().toLowerCase();
++    counts.set(key, (counts.get(key) ?? 0) + 1);
++  }
++  return valid
++    .filter((item) => counts.get(item.name.trim().toLowerCase()) === 1)
++    .map((item) => ({ handle: item.handle.trim(), name: item.name.trim() }));
++}
++
++export function installAgentBridge(): void {
++  if (installed || typeof window === 'undefined' || window.parent === window) return;
++  installed = true;
++  window.addEventListener('message', (event: MessageEvent) => {
++    if (!acceptsHandshake(event, window.parent, trustedParentOrigin())) return;
++    port?.close();
++    const active = event.ports[0];
++    port = active;
++    active.onmessage = ({ data }) => {
++      if (port !== active || !data || typeof data !== 'object') return;
++      if (data.type === 'assistants') {
++        assistants = normalizeAssistants(data.assistants);
++        notify();
++      } else if (data.type === 'result' && typeof data.id === 'number') {
++        results.get(data.id)?.(data.ok === true);
++      } else if (data.type === 'reply' && typeof data.deliveryId === 'string') {
++        const handler = replies.get(data.deliveryId);
++        if (handler) handler(String(data.text ?? ''));
++      }
++    };
++    notify();
++  });
++}
++
++export function subscribeAgents(listener: () => void): () => void {
++  listeners.add(listener);
++  return () => {
++    listeners.delete(listener);
++  };
++}
++
++export function agentsSnapshot(): readonly AgentAddress[] {
++  return assistants;
++}
++
++export function mentionAgent(
++  handle: string,
++  source: string,
++  prompt: string,
++  onReply: (text: string) => void,
++): MentionDelivery {
++  const deliveryId = crypto.randomUUID();
++  const activePort = port;
++  if (!activePort || !assistants.some((a) => a.handle === handle)) {
++    return { deliveryId, result: Promise.resolve(false), stop: () => undefined };
++  }
++  const id = nextId++;
++  let resultTimer: ReturnType<typeof setTimeout> | undefined;
++  let replyTimer: ReturnType<typeof setTimeout> | undefined;
++  const stop = () => {
++    clearTimeout(resultTimer);
++    clearTimeout(replyTimer);
++    results.delete(id);
++    replies.delete(deliveryId);
++  };
++  const result = new Promise<boolean>((resolve) => {
++    const finish = (ok: boolean) => {
++      clearTimeout(resultTimer);
++      results.delete(id);
++      if (!ok) stop();
++      resolve(ok);
++    };
++    results.set(id, finish);
++    resultTimer = setTimeout(() => finish(false), RESULT_TIMEOUT_MS);
++    replies.set(deliveryId, (text) => {
++      stop();
++      onReply(text);
++    });
++    replyTimer = setTimeout(stop, REPLY_TIMEOUT_MS);
++    activePort.postMessage({
++      type: 'mention',
++      id,
++      mention: { handle, source, deliveryId, prompt },
++    });
++  });
++  return { deliveryId, result, stop };
++}
+diff --git a/packages/core/src/app/mods/agent-comments/controller.ts b/packages/core/src/app/mods/agent-comments/controller.ts
+new file mode 100644
+index 0000000..e26eace
+--- /dev/null
++++ b/packages/core/src/app/mods/agent-comments/controller.ts
+@@ -0,0 +1,143 @@
++import type {
++  CommentMentionPerson,
++  CommentMod,
++  CommentPostEvent,
++  CommentReply,
++} from '@/lib/inspector/comment-mod-hooks';
++import {
++  type AgentAddress,
++  agentsSnapshot,
++  type MentionDelivery,
++  mentionAgent,
++  subscribeAgents,
++} from './bridge';
++import { buildCommentPrompt, commentSourceId, extractMentionedAgents } from './mentions';
++
++export interface ControllerDeps {
++  readonly getAgents: () => readonly AgentAddress[];
++  readonly subscribeToAgents: (listener: () => void) => () => void;
++  readonly sendMention: (
++    handle: string,
++    source: string,
++    prompt: string,
++    onReply: (text: string) => void,
++  ) => MentionDelivery;
++  readonly now: () => string;
++}
++
++type PendingEntry = {
++  readonly id: string;
++  readonly slideId: string;
++  readonly commentId: string;
++  readonly author: string;
++  text: string;
++  readonly ts: string;
++};
++
++const defaultDeps: ControllerDeps = {
++  getAgents: agentsSnapshot,
++  subscribeToAgents: subscribeAgents,
++  sendMention: mentionAgent,
++  now: () => new Date().toISOString(),
++};
++
++export function createAgentCommentMod(overrides: Partial<ControllerDeps> = {}): CommentMod {
++  const deps: ControllerDeps = { ...defaultDeps, ...overrides };
++  const pending = new Map<string, PendingEntry>();
++  const listeners = new Set<() => void>();
++
++  const emit = () => {
++    for (const listener of listeners) listener();
++  };
++
++  return {
++    mentionable(): readonly CommentMentionPerson[] {
++      return deps.getAgents().map((agent) => ({
++        id: `agent:${agent.handle}`,
++        handle: agent.handle,
++        name: agent.name,
++      }));
++    },
++
++    subscribe(listener: () => void): () => void {
++      listeners.add(listener);
++      const stopAgents = deps.subscribeToAgents(listener);
++      return () => {
++        listeners.delete(listener);
++        stopAgents();
++      };
++    },
++
++    pendingReplies(slideId: string, commentId: string): readonly CommentReply[] {
++      const items: CommentReply[] = [];
++      for (const entry of pending.values()) {
++        if (entry.slideId === slideId && entry.commentId === commentId) {
++          items.push({
++            id: entry.id,
++            author: entry.author,
++            text: entry.text,
++            ts: entry.ts,
++            isAgent: true,
++            pending: true,
++          });
++        }
++      }
++      return items;
++    },
++
++    onPost(event: CommentPostEvent): void {
++      const agents = deps.getAgents();
++      const targets = extractMentionedAgents(event.postedText, agents);
++      if (targets.length === 0) return;
++
++      const source = commentSourceId(event.slideId, event.comment.id);
++      const prompt = buildCommentPrompt(event);
++
++      for (const agent of targets) {
++        const key = `${event.slideId}:${event.comment.id}:${agent.handle}:${Math.random().toString(36).slice(2, 8)}`;
++        const entry: PendingEntry = {
++          id: `pending:${key}`,
++          slideId: event.slideId,
++          commentId: event.comment.id,
++          author: agent.name,
++          text: 'Sending…',
++          ts: deps.now(),
++        };
++        pending.set(key, entry);
++        emit();
++
++        const delivery = deps.sendMention(agent.handle, source, prompt, (replyText) => {
++          pending.delete(key);
++          const trimmed = replyText.trim();
++          if (trimmed && event.isLive()) {
++            event.addReply({
++              id: `reply:${delivery.deliveryId}`,
++              author: agent.name,
++              text: trimmed,
++              ts: deps.now(),
++              isAgent: true,
++            });
++          }
++          emit();
++        });
++
++        void delivery.result.then((ok) => {
++          const live = pending.get(key);
++          if (!live) return;
++          if (!event.isLive()) {
++            delivery.stop();
++            pending.delete(key);
++            emit();
++            return;
++          }
++          if (ok) {
++            live.text = 'Thinking…';
++          } else {
++            live.text = `Couldn't reach ${agent.name}. Check that the assistant is available.`;
++          }
++          emit();
++        });
++      }
++    },
++  };
++}
+diff --git a/packages/core/src/app/mods/agent-comments/mentions.ts b/packages/core/src/app/mods/agent-comments/mentions.ts
+new file mode 100644
+index 0000000..7810f5a
+--- /dev/null
++++ b/packages/core/src/app/mods/agent-comments/mentions.ts
+@@ -0,0 +1,64 @@
++import type { CommentPostEvent } from '@/lib/inspector/comment-mod-hooks';
++import type { AgentAddress } from './bridge';
++
++export const MAX_PROMPT_CHARS = 6000;
++
++function escapeRegex(value: string): string {
++  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
++}
++
++export function extractMentionedAgents(
++  text: string,
++  agents: readonly AgentAddress[],
++): AgentAddress[] {
++  if (!text.includes('@') || agents.length === 0) return [];
++  const sorted = [...agents]
++    .filter((a) => a.name.trim().length > 0 && a.handle.trim().length > 0)
++    .sort((a, b) => b.name.length - a.name.length);
++  if (sorted.length === 0) return [];
++
++  let remaining = text;
++  const found: AgentAddress[] = [];
++  const seen = new Set<string>();
++  for (const agent of sorted) {
++    if (seen.has(agent.handle)) continue;
++    const pattern = new RegExp(
++      `(^|[\\s([{"'])(@${escapeRegex(agent.name.trim())})(?=$|[\\s.,!?;:)\\]}"'])`,
++      'gi',
++    );
++    let matched = false;
++    remaining = remaining.replace(pattern, (full, prefix: string) => {
++      matched = true;
++      return `${prefix}${' '.repeat(full.length - prefix.length)}`;
++    });
++    if (matched) {
++      seen.add(agent.handle);
++      found.push(agent);
++    }
++  }
++  return found;
++}
++
++export function buildCommentPrompt(event: CommentPostEvent): string {
++  const lines: string[] = [
++    event.postedText.trim(),
++    '',
++    `Slide deck: ${event.slideTitle} (Slide ${event.pageIndex + 1} of ${Math.max(1, event.totalPages)})`,
++  ];
++  if (event.targetText?.trim()) {
++    lines.push(`Anchored slide element: ${JSON.stringify(event.targetText.trim().slice(0, 240))}`);
++  }
++  if (event.isReply && event.comment.note.trim()) {
++    lines.push(`Original comment: ${JSON.stringify(event.comment.note.trim().slice(0, 400))}`);
++  }
++  const combined = lines.join('\n');
++  return combined.length <= MAX_PROMPT_CHARS
++    ? combined
++    : `${combined.slice(0, MAX_PROMPT_CHARS - 1)}…`;
++}
++
++export function commentSourceId(slideId: string, commentId: string): string {
++  const safeSlide = slideId.replace(/[^\w.-]/g, '-').slice(0, 48) || 'deck';
++  const safeComment = commentId.replace(/[^\w.-]/g, '-').slice(0, 48) || 'comment';
++  return `openslide:${safeSlide}:${safeComment}`;
++}

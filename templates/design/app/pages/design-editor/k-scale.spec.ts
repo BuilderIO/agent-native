@@ -13,6 +13,7 @@ const HTML = `<!doctype html><html><body>
   <div data-agent-native-node-id="fill" style="flex:1 1 0%;width:180px;height:96px"></div>
 </div></body></html>`;
 
+// oracle-change: breakpoint-scoped writes were removed, so their cases go with them
 describe("applyKScaleStyleChanges", () => {
   it("composes the gesture's per-node styles into one source document", () => {
     const result = applyKScaleStyleChanges(HTML, [
@@ -149,7 +150,6 @@ describe("applyKScaleStyleChanges", () => {
           target: { selector: resolved.node.path },
           property,
           value,
-          upperBoundPx: null,
         });
         expect(patch.result.status).toBe("applied");
         if (patch.result.status !== "applied") return;
@@ -182,21 +182,6 @@ describe("applyKScaleStyleChanges", () => {
       status: "unresolved",
       selector: '[data-agent-native-node-id="missing"]',
     });
-  });
-
-  it("rejects responsive vector endpoint writes before cleaning scoped source", () => {
-    const content =
-      '<html><head></head><body><svg data-agent-native-node-id="line-1" data-an-primitive="line"><path d="M 0 5 L 80 5"/></svg></body></html>';
-    const patch = applyScopedVisualStyleEdit({
-      content,
-      target: { nodeId: "line-1" },
-      property: "--an-vector-end-point",
-      value: "circle",
-      upperBoundPx: 809,
-    });
-
-    expect(patch.result.status).toBe("unsupported");
-    expect(patch.content).toBe(content);
   });
 
   it("rejects conflicting writes to one target without returning partial content", () => {

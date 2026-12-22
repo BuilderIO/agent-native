@@ -56,6 +56,8 @@ vi.mock("./builder-frame.js", () => ({
 }));
 vi.mock("./mcp-app-host.js", () => ({
   isOpenAiMcpAppHost: () => false,
+  isMcpAppWidgetEmbed: () => false,
+  useIsMcpAppWidgetEmbed: () => false,
   sendMcpAppHostMessage: () => false,
 }));
 vi.mock("./analytics.js", async (importOriginal) => ({

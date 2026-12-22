@@ -306,7 +306,7 @@ Agent 可以动态创建内联控件，并在工作流需要持久化时保存�
 
 每个 Agent-Native 应用最终都需要一个让用户配置其 Agent 的地方：设置常驻指令、查看已完成的工作、连接 MCP 服务器、管理自动化，以及控制访问权限。从头构建该 UI 工作量很大。Agent-Native 内置了一个预构建的全页组件 `AgentTabsPage`，涵盖了所有这些功能，分布在十二个标签页中。
 
-官方模板不会挂载它：Settings 覆盖了相同的内容（Agent › Model、Instructions、Memory、Skills、Files 和 Sub-agents，以及应用的 Automations 和 MCP server 页面），`/agent` 会重定向到 Settings，`AgentSidebar` 上的 `agentPageHref="/settings/agent"` 会打开 Settings › Agent › Model。当应用希望在一个页面上展示完整的代理界面时，请将 `AgentTabsPage` 挂载到它自己的路由。
+官方模板不会挂载它：Settings 覆盖了相同的内容（Agent › Model、Approvals、Instructions、Memory、Skills、Files 和 Sub-agents，以及应用的 Automations 和 MCP server 页面），`/agent` 会重定向到 Settings，`AgentSidebar` 上的 `agentPageHref="/settings/agent"` 会打开 Settings › Agent › Model。当应用希望在一个页面上展示完整的代理界面时，请将 `AgentTabsPage` 挂载到它自己的路由。
 
 ```tsx filename="app/routes/agent.tsx"
 import { AgentTabsPage } from "@agent-native/toolkit/app/agent-page";

@@ -56,6 +56,10 @@
     height: var(--_row-icon, var(--control-icon-size-3));
   }
 
+  .input-control[role="combobox"]:not(:focus) {
+    text-overflow: ellipsis;
+  }
+
   /* ---- chips ---- */
 
   .input:has(> .combobox-chips) {
@@ -66,6 +70,7 @@
 
   .input:has(> .combobox-chips) > .input-slot {
     min-height: var(--_height);
+    margin-inline-start: var(--space-1);
   }
 
   .combobox-chips {

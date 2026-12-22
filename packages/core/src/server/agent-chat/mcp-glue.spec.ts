@@ -56,6 +56,7 @@ import {
   _resetMcpManagerRegistryForTests,
   getMcpManagerForCurrentRequest,
   getMcpManagerForPrincipal,
+  prewarmMcpManagerForPrincipal,
   refreshMcpManagerForPrincipal,
   resolveBackgroundMcpToolSelection,
   setMcpToolAuthorizationResolver,
@@ -102,6 +103,18 @@ describe("principal-scoped MCP managers", () => {
     ]);
   });
 
+  it("hydrates without holding the caller on servers that already failed", async () => {
+    await getMcpManagerForPrincipal({
+      userEmail: "alice@example.com",
+      orgId: "acme",
+    });
+
+    expect(mockedMcp.managers[0]?.reconfigure).toHaveBeenCalledWith(
+      { source: "alice@example.com", servers: {} },
+      { failedServers: "background" },
+    );
+  });
+
   it("installs the app authorization resolver on cached and new managers", async () => {
     const alice = await getMcpManagerForPrincipal({
       userEmail: "alice@example.com",
@@ -143,6 +156,23 @@ describe("principal-scoped MCP managers", () => {
         orgId: "acme",
       }),
     ).not.toBe(bob);
+  });
+
+  it("lets a request reuse the hydration a prewarm started", async () => {
+    let resolveConfig!: (config: unknown) => void;
+    mockedMcp.buildMergedConfig.mockImplementationOnce(
+      () => new Promise((resolve) => (resolveConfig = resolve)),
+    );
+    const principal = { userEmail: "alice@example.com", orgId: "acme" };
+
+    prewarmMcpManagerForPrincipal(principal);
+    expect(mockedMcp.buildMergedConfig).toHaveBeenCalledOnce();
+    const manager = getMcpManagerForPrincipal(principal);
+    resolveConfig({ source: "alice@example.com", servers: {} });
+
+    expect(await manager).toBe(mockedMcp.managers[0]);
+    expect(mockedMcp.managers).toHaveLength(1);
+    expect(mockedMcp.buildMergedConfig).toHaveBeenCalledOnce();
   });
 
   it("stops an invalidated manager after its pending hydration settles", async () => {

@@ -234,6 +234,11 @@ export const contentFormReadSchema = z.object({
     refusal: contentFormRefusalSchema.nullable(),
   }),
   sent: z.array(contentFormReceiptSchema),
+  hostIsFormPage: z
+    .boolean()
+    .describe(
+      "True when hostDocumentId was given and is the form's own page, where the form isn't shown; false otherwise",
+    ),
 });
 export type ContentFormRead = z.infer<typeof contentFormReadSchema>;
 

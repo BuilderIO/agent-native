@@ -50,6 +50,29 @@ export const BLEND_MODE_OPTIONS = [
   { value: "luminosity", label: "Luminosity" },
 ] as const;
 
+export type BlendModeValue = (typeof BLEND_MODE_OPTIONS)[number]["value"];
+
+export const BLEND_MODE_GROUPS: ReadonlyArray<ReadonlyArray<BlendModeValue>> = [
+  ["normal"],
+  ["darken", "multiply", "color-burn"],
+  ["lighten", "screen", "color-dodge"],
+  ["overlay", "soft-light", "hard-light"],
+  ["difference", "exclusion"],
+  ["hue", "saturation", "color", "luminosity"],
+];
+
+export const BLEND_MENU_OPTIONS = [
+  { value: "pass-through", labelKey: "editPanel.labels.blendPassThrough" },
+  ...BLEND_MODE_OPTIONS,
+] as const;
+
+export type BlendMenuValue = (typeof BLEND_MENU_OPTIONS)[number]["value"];
+
+export const BLEND_MENU_GROUPS: ReadonlyArray<ReadonlyArray<BlendMenuValue>> = [
+  ["pass-through", "normal"],
+  ...BLEND_MODE_GROUPS.slice(1),
+];
+
 export function resolveLineHeight(
   lineHeight: string | undefined,
   fontSize: string | undefined,

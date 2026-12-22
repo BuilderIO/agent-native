@@ -186,6 +186,7 @@ beforeEach(async () => {
   emitted = [];
   vi.resetModules();
   vi.doMock("../db/client.js", () => ({
+    dbOpTimeoutMs: () => 8_000,
     getEnclosingTransactionDbExec: () => undefined,
     getDbExec: () => dbScope.getStore() ?? database.scoped ?? database.exec,
     getScopedDbExec: () => dbScope.getStore() ?? database.scoped,

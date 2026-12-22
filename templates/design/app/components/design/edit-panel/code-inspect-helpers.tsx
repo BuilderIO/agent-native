@@ -319,15 +319,15 @@ function tokenizeHtml(source: string): HtmlToken[] {
 function htmlTokenClassName(kind: HtmlTokenKind): string {
   switch (kind) {
     case "punctuation":
-      return "text-muted-foreground/70";
+      return "text-fg-subtle";
     case "tag":
-      return "text-[var(--design-editor-accent-color)]";
+      return "text-fg-brand";
     case "attribute":
-      return "text-foreground/90";
+      return "text-fg-muted";
     case "value":
-      return "text-[var(--design-editor-measure-color)]";
+      return "text-[var(--canvas-measure)]";
     default:
-      return "text-muted-foreground";
+      return "text-fg-muted";
   }
 }
 

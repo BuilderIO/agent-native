@@ -4,6 +4,7 @@ import {
 } from "@agent-native/design-system";
 import { mergeProps } from "@base-ui/react/merge-props";
 import { useRender } from "@base-ui/react/use-render";
+import type { CSSProperties } from "react";
 
 import { splitProps } from "./props.js";
 
@@ -11,6 +12,14 @@ export interface ColorSwatchProps
   extends useRender.ComponentProps<"span">, ColorSwatchOwnProps {
   /** Any CSS color, including translucent colors and theme tokens. */
   value: string;
+  /** Draws a gradient or an image over `value`, as the background properties of the paint. */
+  paint?: Pick<
+    CSSProperties,
+    | "backgroundImage"
+    | "backgroundSize"
+    | "backgroundRepeat"
+    | "backgroundPosition"
+  >;
 }
 
 /**
@@ -19,7 +28,7 @@ export interface ColorSwatchProps
  * @import import { ColorSwatch } from "@agent-native/toolkit/ui/base-ui/color-swatch";
  */
 export function ColorSwatch(input: ColorSwatchProps) {
-  const [attributes, { value, render, children, ...props }] = splitProps(
+  const [attributes, { value, paint, render, children, ...props }] = splitProps(
     colorSwatchProps,
     input,
   );
@@ -34,7 +43,7 @@ export function ColorSwatch(input: ColorSwatchProps) {
           <>
             <span
               className="color-swatch-paint"
-              style={{ backgroundColor: value }}
+              style={{ backgroundColor: value, ...paint }}
             />
             {children}
           </>

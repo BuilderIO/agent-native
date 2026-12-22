@@ -37,6 +37,15 @@ describe("writeCollabText", () => {
     expect(writeCollabText(doc, ytext, html, "local")).toBe(false);
   });
 
+  it("stores original image URLs instead of signed proxy URLs", () => {
+    const doc = new Y.Doc();
+    const ytext = doc.getText("content");
+    const photo = "https://images.example.com/photo.jpg";
+    const proxied = `/api/canvas-image?src=${encodeURIComponent(photo)}&amp;w=2048&amp;u=a&amp;exp=1&amp;t=b`;
+    writeCollabText(doc, ytext, `<img src="${proxied}">`, "local");
+    expect(ytext.toString()).toBe(`<img src="${photo}">`);
+  });
+
   it("merges concurrent deletions instead of duplicating the document", () => {
     const seed = new Y.Doc();
     seed.getText("content").insert(0, "<a>1</a><b>2</b><c>3</c>");

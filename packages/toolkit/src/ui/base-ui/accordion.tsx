@@ -1,5 +1,5 @@
 import { Accordion as BaseAccordion } from "@base-ui/react/accordion";
-import { IconChevronDown } from "@tabler/icons-react";
+import { ChevronDownIcon } from "@radix-ui/react-icons";
 import * as React from "react";
 
 import { partClassName } from "./part-class.js";
@@ -60,7 +60,7 @@ const AccordionTrigger = React.forwardRef<
       {...props}
     >
       {children}
-      <IconChevronDown className="accordion-chevron" aria-hidden />
+      <ChevronDownIcon className="accordion-chevron" aria-hidden />
     </BaseAccordion.Trigger>
   </BaseAccordion.Header>
 ));

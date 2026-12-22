@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
 
 import { redactBrowserDiagnosticString } from "../../../../templates/clips/shared/browser-diagnostics.js";
-import { redactLogString } from "../../../desktop-app/src/main/log-redaction.js";
 import { sanitizeToolErrorText } from "../agent/tool-error-redaction.js";
 import { redactTextToSummary } from "../audit/redact.js";
 import { redactSecrets } from "../client/error-capture.js";
@@ -41,7 +40,6 @@ const sinks: Array<[name: string, placeholder: string, run: Redactor]> = [
   ],
   ["trace sanitizeToolErrorMessage", "[REDACTED]", sanitizeToolErrorMessage],
   ["tool sanitizeToolErrorText", "[REDACTED]", sanitizeToolErrorText],
-  ["desktop redactLogString", "[REDACTED]", redactLogString],
   [
     "audit redactTextToSummary",
     "[redacted]",

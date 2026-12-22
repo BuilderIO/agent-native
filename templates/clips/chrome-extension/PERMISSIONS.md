@@ -15,6 +15,7 @@ its all-site content scripts, and the debugger scope. Sources:
 | `scripting`                                                                 | Resource-timing and app-activity lookback reads; content-script and page-track injection | Recording                    |
 | `offscreen`                                                                 | Screen, window, camera, and microphone capture                                           | Recording                    |
 | `clipboardWrite`                                                            | Copy the Clips link when a recording finishes                                            | Recording completion         |
+| `contextMenus`                                                              | Arm and disarm agent capture from the toolbar icon's right-click menu                    | Agent capture                |
 | `downloads`                                                                 | Local copy of a recording if finishing its upload fails                                  | Failure path only            |
 | `storage`                                                                   | Settings and in-progress recording state                                                 | Always                       |
 | `https://clips.agent-native.com/*`, `https://beta.clips.agent-native.com/*` | Sign-in, uploads, and diagnostics for the Clips app                                      | Recording                    |
@@ -163,6 +164,10 @@ in this section runs.
 
 - `clipboardWrite`: when a recording completes, the offscreen document writes the
   Clips link with `navigator.clipboard.writeText`.
+- `contextMenus`: three items on the toolbar icon's right-click menu (`contexts:
+["action"]`): "Arm agent capture", "Arm agent capture for Motion (60 fps)" and,
+  while a surface is armed, "Disarm agent capture". Choosing an arm item grants
+  `activeTab` for that tab, the same as opening the popup.
 - `downloads`: `chrome.downloads.download` with `saveAs: false`, called only on
   the path where finishing the upload fails. Cancelled recordings, recordings too
   large to buffer, and very small recordings are not saved.

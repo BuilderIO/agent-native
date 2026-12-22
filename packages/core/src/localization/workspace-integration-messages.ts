@@ -1,11 +1,5 @@
-import { getUserSetting } from "../settings/user-settings.js";
-import {
-  DEFAULT_LOCALE,
-  SUPPORTED_LOCALES,
-  LOCALIZATION_SETTING_KEY,
-  normalizeLocalizationPreference,
-  type BuiltinLocaleCode,
-} from "./shared.js";
+import { type BuiltinLocaleCode } from "./shared.js";
+import { resolveUserLocale } from "./user-locale.js";
 
 const messages: Record<
   BuiltinLocaleCode,
@@ -188,13 +182,5 @@ const messages: Record<
 };
 
 export async function workspaceIntegrationMessagesForUser(userEmail: string) {
-  const preference = normalizeLocalizationPreference(
-    userEmail
-      ? await getUserSetting(userEmail, LOCALIZATION_SETTING_KEY)
-      : undefined,
-  );
-  const locale = SUPPORTED_LOCALES.find(
-    (candidate) => candidate === preference.locale,
-  );
-  return messages[locale ?? DEFAULT_LOCALE];
+  return messages[await resolveUserLocale(userEmail)];
 }

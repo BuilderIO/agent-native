@@ -214,10 +214,59 @@ describe("a form question block", () => {
       required: true,
       placeholder: "you@example.com",
     });
-    const input =
-      container.querySelector<HTMLInputElement>("#form-answer-email");
+    const input = container.querySelector<HTMLInputElement>(
+      '[id$="form-answer-email"]',
+    );
     expect(input?.placeholder).toBe("you@example.com");
     expect(container.textContent).toContain("database.formRequiredError");
+  });
+
+  it("gives each form on a page its own field ids, so two forms asking the same question don't share labels, help or errors", () => {
+    const fill = (help: string): FormCanvasFillValue => ({
+      mode: "fill",
+      columns,
+      questions: new Map([
+        ["form-question-1", { key: "email", required: true }],
+      ]),
+      answers: {},
+      errors: { email: help },
+      setAnswer: vi.fn(),
+    });
+    act(() => {
+      root.render(
+        <>
+          {["Sleep study intake", "Diet study intake"].map((form) => (
+            <section key={form} aria-label={form}>
+              <FormCanvasContext.Provider value={fill(`${form} error`)}>
+                <FormQuestionRead
+                  data={{ propertyId: "email", required: true, help: form }}
+                  blockId="form-question-1"
+                  ctx={ctx}
+                />
+              </FormCanvasContext.Provider>
+            </section>
+          ))}
+        </>,
+      );
+    });
+    const inputs = [
+      ...container.querySelectorAll<HTMLInputElement>(
+        '[id$="form-answer-email"]',
+      ),
+    ];
+
+    expect(inputs).toHaveLength(2);
+    expect(new Set(inputs.map((input) => input.id)).size).toBe(2);
+    for (const input of inputs) {
+      const form = input.closest("section")?.getAttribute("aria-label");
+      const label = container.querySelector(`label[for="${input.id}"]`);
+      const described = (input.getAttribute("aria-describedby") ?? "")
+        .split(" ")
+        .filter(Boolean)
+        .map((id) => document.getElementById(id)?.textContent);
+      expect(label?.closest("section")?.getAttribute("aria-label")).toBe(form);
+      expect(described).toEqual([form, `${form} error`]);
+    }
   });
 
   it("asks nothing at a second copy of a question the form already asks", () => {
@@ -251,7 +300,7 @@ describe("a form question block", () => {
       },
       { propertyId: "scan", required: true },
     );
-    expect(container.querySelector("#form-answer-scan")).not.toBeNull();
+    expect(container.querySelector('[id$="form-answer-scan"]')).not.toBeNull();
     expect(container.textContent).toContain("Consent scan");
   });
 

@@ -619,6 +619,23 @@ describe("design connect CLI", () => {
     expect(resolveAppUrl()).toBe("https://design.example.com");
   });
 
+  it("titles routes with accented letters word by word", () => {
+    const root = tmpDir();
+    const routes = path.join(root, "app", "routes");
+    fs.mkdirSync(routes, { recursive: true });
+    fs.writeFileSync(path.join(routes, "über-uns.tsx"), "export default null;");
+    fs.writeFileSync(
+      path.join(routes, "e\u0301lan.tsx"),
+      "export default null;",
+    );
+
+    expect(
+      discoverDesignRoutes(root)
+        .map((route) => route.title)
+        .sort(),
+    ).toEqual(["E\u0301lan", "Über Uns"]);
+  });
+
   it("discovers React Router route files without AST parsing", () => {
     const root = tmpDir();
     const routes = path.join(root, "app", "routes");
@@ -2258,6 +2275,100 @@ describe("design connect bridge endpoints", () => {
       expect(frameB.status).toBe(200);
       expect(frameB.body).toContain('window.__screenBridge="B"');
       expect(frameB.body).not.toContain('window.__screenBridge="A"');
+    } finally {
+      await new Promise<void>((resolve) =>
+        bridge.server.close(() => resolve()),
+      );
+      await new Promise<void>((resolve) => devServer.close(() => resolve()));
+    }
+  });
+
+  it("accepts the Interact capture bridge as a keyed-only script that never replaces the default editor bridge", async () => {
+    const root = tmpDir();
+    const devPort = await freePort();
+    const devServer = http.createServer((_req, res) => {
+      res.writeHead(200, { "content-type": "text/html; charset=utf-8" });
+      res.end("<!doctype html><html><body><main>Screen</main></body></html>");
+    });
+    await new Promise<void>((resolve, reject) => {
+      devServer.once("error", reject);
+      devServer.listen(devPort, "127.0.0.1", () => {
+        devServer.off("error", reject);
+        resolve();
+      });
+    });
+    const port = await freePort();
+    const manifest = await prepareDesignConnectManifest({
+      root,
+      url: `http://127.0.0.1:${devPort}`,
+      port,
+    });
+    const bridge = await startDesignConnectBridge(manifest);
+    try {
+      const base = `http://127.0.0.1:${port}`;
+      const auth = liveEditAuth(bridge, "test-design");
+      const editorScript =
+        '<script>window.__screenBridge="editor";window.parent.postMessage({type:"agent-native:editor-chrome-ready"},"*");</script>';
+      const captureScript =
+        '<script>window.__screenBridge="capture";window.parent.postMessage({type:"agent-native:interact-capture-ready"},"*");</script>';
+
+      const editorRegistration = await postJson(
+        `${base}/live-edit-bridge`,
+        {
+          script: editorScript,
+          bridgeKey: "edit-screen",
+          designId: "test-design",
+        },
+        auth,
+      );
+      expect(editorRegistration.status).toBe(200);
+      const defaultAfterEditor = await getText(
+        `${base}/live-edit?path=/&previewToken=${bridge.previewToken}`,
+      );
+      expect(defaultAfterEditor.body).toContain(
+        'window.__screenBridge="editor"',
+      );
+
+      const captureRegistration = await postJson(
+        `${base}/live-edit-bridge`,
+        {
+          script: captureScript,
+          bridgeKey: "interact-screen",
+          designId: "test-design",
+        },
+        auth,
+      );
+      expect(captureRegistration.status).toBe(200);
+      expect(captureRegistration.body["ok"]).toBe(true);
+
+      const keyedCapture = await getText(
+        `${base}/live-edit?path=/&bridgeKey=interact-screen&previewToken=${bridge.previewToken}`,
+      );
+      expect(keyedCapture.status).toBe(200);
+      expect(keyedCapture.body).toContain('window.__screenBridge="capture"');
+      expect(keyedCapture.body).not.toContain('window.__screenBridge="editor"');
+
+      const defaultAfterCapture = await getText(
+        `${base}/live-edit?path=/&previewToken=${bridge.previewToken}`,
+      );
+      expect(defaultAfterCapture.body).toContain(
+        'window.__screenBridge="editor"',
+      );
+      expect(defaultAfterCapture.body).not.toContain(
+        'window.__screenBridge="capture"',
+      );
+
+      const rejectedArbitraryScript = await postJson(
+        `${base}/live-edit-bridge`,
+        {
+          script: "<script>window.__arbitrary = true</script>",
+          bridgeKey: "arbitrary-screen",
+          designId: "test-design",
+        },
+        auth,
+      );
+      expect(rejectedArbitraryScript.status).toBe(400);
+      expect(rejectedArbitraryScript.body["ok"]).toBe(false);
     } finally {
       await new Promise<void>((resolve) =>
         bridge.server.close(() => resolve()),
@@ -4470,6 +4581,10 @@ describe("design connect bridge endpoints", () => {
 
       // Vite watches the root through symlinks (macOS /var → /private/var).
       const watchedStylesheetPath = fs.realpathSync(stylesheetPath);
+      const nextStylesheet = ":root { --bridge-hmr-probe: after ; }";
+      expect(nextStylesheet.length).toBe(
+        (await fsPromises.readFile(stylesheetPath, "utf8")).length,
+      );
       const stylesheetChange = new Promise<void>((resolve, reject) => {
         const timeout = setTimeout(
           () => reject(new Error("Vite did not observe the stylesheet edit")),
@@ -4483,10 +4598,12 @@ describe("design connect bridge endpoints", () => {
         };
         vite.watcher.on("change", onChange);
       });
-      await fsPromises.writeFile(
-        stylesheetPath,
-        ":root { --bridge-hmr-probe: after; }",
-      );
+      const file = await fsPromises.open(stylesheetPath, "r+");
+      try {
+        await file.write(nextStylesheet, 0);
+      } finally {
+        await file.close();
+      }
       await stylesheetChange;
       try {
         await page.waitForFunction(
@@ -4511,6 +4628,7 @@ describe("design connect bridge endpoints", () => {
         }));
         throw new Error(
           `${String(error)}\n${JSON.stringify(state)}\n${diagnostics.join("\n")}`,
+          { cause: error },
         );
       }
 
