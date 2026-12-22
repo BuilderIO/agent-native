@@ -57,7 +57,6 @@ it.each(reviews)(
         </MemoryRouter>
       </AgentNativeI18nProvider>,
     );
-    // Guide text can hold characters that the page escapes.
     const shown = decodeHtml(html);
     const anchors = [...html.matchAll(/ id="(score-[^"]+)"/g)].map((m) => m[1]);
     expect(anchors).toEqual(["score-" + review.id]);
