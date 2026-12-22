@@ -102,7 +102,6 @@ import { reviewCopy } from "./store-review-data";
 import {
   gradeColumns,
   gradeCoverage,
-  gradeText,
   type OriginalScores,
 } from "./store-scoring";
 import { useStorePath } from "./store-site-flag";
@@ -915,22 +914,18 @@ function Grades({
   shown: boolean[];
 }) {
   const grades = [0, 4, 2].flatMap((i) =>
-    shown[i + 1] ? [[gradeColumns[i + 1], product.cells[i]] as const] : [],
+    shown[i + 1] && product.cells[i]?.value != null
+      ? [[gradeColumns[i + 1], product.cells[i].value] as const]
+      : [],
   );
   if (!grades.length) return null;
   return (
     <dl className="m-0 flex flex-wrap gap-x-6 gap-y-3 text-sm">
-      {grades.map(([label, item = { value: null }]) => (
+      {grades.map(([label, value]) => (
         <div key={label} className="flex items-center gap-2">
           <dt className="text-[var(--b-text-secondary)]">{label}</dt>
           <dd className="m-0">
-            {item.value == null ? (
-              <span className="text-xs text-[var(--b-text-secondary)]">
-                {gradeText(item)}
-              </span>
-            ) : (
-              <Grade value={item.value} />
-            )}
+            <Grade value={value} />
           </dd>
         </div>
       ))}

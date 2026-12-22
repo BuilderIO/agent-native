@@ -157,11 +157,11 @@ export function SectionNav({
   useEffect(() => {
     function update() {
       setActive(placeReached(ids.split(",")));
-      const reached = appLinks.split(",").findLast((href) => {
+      const passed = appLinks.split(",").filter((href) => {
         const target = document.getElementById(href.slice(1));
         return target && target.getBoundingClientRect().top <= 150;
       });
-      setApp(reached ?? "");
+      setApp(passed.at(-1) ?? "");
     }
     update();
     window.addEventListener("scroll", update, { passive: true, capture: true });
@@ -401,11 +401,13 @@ export function RelatedGuides({
             <Link
               key={item.path}
               to={path(page) + (hash ? "#" + hash : "")}
-              className="flex min-w-0 items-center gap-3 rounded-xl border border-[var(--b-border-subtle)] p-4 text-[var(--b-text-primary)] no-underline! hover:border-[var(--b-border-default)] hover:bg-[var(--b-bg-raised)]"
+              className="flex min-w-0 items-start gap-3 rounded-xl border border-[var(--b-border-subtle)] p-4 text-[var(--b-text-primary)] no-underline! hover:border-[var(--b-border-default)] hover:bg-[var(--b-bg-raised)]"
             >
               {item.icon}
               <span className="min-w-0 flex-1">
-                <span className="block font-medium">{item.name}</span>
+                <span className="block text-[15px] font-medium text-balance">
+                  {item.name}
+                </span>
                 {item.detail && (
                   <span className="block text-sm text-[var(--b-text-secondary)]">
                     {item.detail}
@@ -414,7 +416,7 @@ export function RelatedGuides({
               </span>
               <IconArrowRight
                 size={17}
-                className="shrink-0 text-[var(--b-text-secondary)] rtl:rotate-180"
+                className="shrink-0 self-center text-[var(--b-text-secondary)] rtl:rotate-180"
                 aria-hidden
               />
             </Link>

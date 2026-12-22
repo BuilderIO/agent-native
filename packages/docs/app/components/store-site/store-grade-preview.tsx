@@ -14,12 +14,7 @@ import { Grade } from "./store-grade";
 import type { GradedProduct } from "./store-grade-table";
 import { Mark } from "./store-photo-report";
 import type { FeatureGrid } from "./store-photo-report-data";
-import {
-  defaults,
-  gradeColumns,
-  notGraded,
-  type RankingRows,
-} from "./store-scoring";
+import { defaults, gradeColumns, type RankingRows } from "./store-scoring";
 
 // i18n-ignore: English comparison guides.
 const copy = {
@@ -638,10 +633,13 @@ export function PreviewGrades(props: Parameters<typeof gradePanels>[0]) {
   const item =
     development(props.product.name) ?? development(props.product.listed);
   const since = item && newSince(item);
+  // The table at the top of the page says what isn't graded yet.
+  const graded = gradePanels(props).filter(({ value }) => value !== null);
+  if (!graded.length && !since) return null;
   return (
     <div>
-      <div className="grid grid-cols-3 gap-x-3 gap-y-4 sm:flex sm:justify-between">
-        {gradePanels(props).map(({ label, value, ...rest }) => (
+      <div className="flex flex-wrap gap-x-9 gap-y-4">
+        {graded.map(({ label, value, ...rest }) => (
           <GradeLink
             key={label}
             name={props.product.name}
@@ -652,17 +650,9 @@ export function PreviewGrades(props: Parameters<typeof gradePanels>[0]) {
             <span aria-hidden className={"block text-xs leading-5 " + muted}>
               {label}
             </span>
-            {value === null ? (
-              <span
-                className={"mt-1 block max-w-16 text-xs leading-snug " + muted}
-              >
-                {notGraded}
-              </span>
-            ) : (
-              <span className="mt-0.5 flex min-h-7 items-center">
-                <Grade value={value} />
-              </span>
-            )}
+            <span className="mt-0.5 flex min-h-7 items-center">
+              <Grade value={value} />
+            </span>
           </GradeLink>
         ))}
       </div>
