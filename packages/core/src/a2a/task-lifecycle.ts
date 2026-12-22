@@ -47,6 +47,8 @@ export const a2aTaskMachine = defineMachine({
     },
     // pauseProcessingA2ATask
     requireInput: { from: ["processing"], to: "input-required" },
+    // resumeA2ATaskWithInput
+    answerInput: { from: ["input-required"], to: "working" },
     // resetStuckA2ATaskForRetry
     retryStuck: { from: ["processing"], to: "working" },
     // settleA2AApproval, with the settled approval status

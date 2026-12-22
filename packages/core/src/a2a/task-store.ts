@@ -831,6 +831,39 @@ export async function getTask(
   return taskFromRow(rows[0]);
 }
 
+/**
+ * Claim only the exact pause that was checked. Recovery measures both lifetime
+ * caps from created_at, so start a fresh lifetime only when accepting an answer.
+ */
+export async function resumeA2ATaskWithInput(
+  task: Task,
+  scope: A2ATaskAccessScope,
+  message: Message,
+  metadata: Record<string, unknown> | undefined,
+): Promise<Task | null> {
+  const history = [...(task.history ?? []), message];
+  assertA2APersistablePayload(history, "A2A task history");
+  assertA2APersistablePayload(metadata, "A2A task metadata");
+  const now = Date.now();
+  return withFencedExecutionWrite(
+    async (tx) => {
+      const { rows } = await tx.execute(sql`UPDATE a2a_tasks
+      SET status_state = ${taskTarget("answerInput")}, status_message = NULL,
+          status_timestamp = ${sql.value(new Date(now).toISOString())},
+          history = ${sql.value(JSON.stringify(history))},
+          metadata = ${sql.value(metadata ? JSON.stringify(metadata) : null)},
+          created_at = ${sql.value(now)}, updated_at = ${sql.value(now)}
+      WHERE id = ${sql.value(task.id)}${taskAccessPredicate(scope)}
+        AND context_id = ${sql.value(task.contextId ?? null)}
+        AND status_state IN ${taskIn("answerInput")}
+        AND history = ${sql.value(JSON.stringify(task.history ?? []))}
+      RETURNING *`);
+      return rows[0] ? taskFromRow(rows[0]) : null;
+    },
+    { threadId: a2aTaskLeaseThreadId(task.id), turnId: task.id },
+  );
+}
+
 export async function updateTask(
   id: string,
   update: {

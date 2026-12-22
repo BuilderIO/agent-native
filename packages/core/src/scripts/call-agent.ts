@@ -12,6 +12,7 @@ import {
   getGlobalA2ASecret,
   MAX_A2A_CALLER_RESPONSE_CHARS,
   callAgent,
+  canAnswerTask,
 } from "../a2a/client.js";
 import { MAX_A2A_DELEGATION_HOPS } from "../a2a/correlation.js";
 import { invokeAgentAction } from "../a2a/invoke.js";
@@ -137,6 +138,7 @@ function normalizeAppHandle(value: unknown): string {
 }
 
 function terminalTaskError(value: unknown): {
+  canReply: boolean;
   state: string;
   taskId?: string;
   responseText?: string;
@@ -150,6 +152,7 @@ function terminalTaskError(value: unknown): {
   const connectionProvider = connectionRequestProvider(candidate.task);
   const approval = peerApprovalRequest(candidate.task);
   return {
+    canReply: canAnswerTask(candidate.task),
     ...(approval ? { approval } : {}),
     state: stringifyValue(candidate.state ?? "failed"),
     ...(typeof candidate.taskId === "string"
@@ -283,6 +286,7 @@ function inputRequiredOutcome(
   agentName: string,
   agentIdOrName: string,
   terminal: {
+    canReply: boolean;
     taskId?: string;
     responseText?: string;
     errorCode?: string;
@@ -901,7 +905,7 @@ export const tool: ActionTool = {
       message: {
         type: "string",
         description:
-          "The message/question to send when starting a new task. Omit when taskId is provided.",
+          "New task request, or the user's answer with taskId when a peer explicitly requests text input. Omit for status checks and approvals.",
       },
       attachments: {
         type: "array",
@@ -920,7 +924,7 @@ export const tool: ActionTool = {
       taskId: {
         type: "string",
         description:
-          "Existing A2A task ID returned by a timed-out call, or the opaque signed continuation token returned by an Anthropic Managed Agents approval. Pass it back exactly without sending a fresh check-in message.",
+          "Existing A2A task ID. Use alone to poll, or with message only to answer requested text input. For Anthropic Managed Agents approvals pass the opaque signed continuation token back exactly.",
       },
       action: {
         type: "string",
@@ -995,7 +999,8 @@ export async function run(
   const inheritedDepth = Number.isInteger(context?.delegationDepth)
     ? Math.max(0, Number(context?.delegationDepth))
     : 0;
-  if (!taskId && inheritedDepth >= MAX_A2A_DELEGATION_HOPS) {
+  const polling = !!taskId && !message.trim();
+  if (!polling && inheritedDepth >= MAX_A2A_DELEGATION_HOPS) {
     return (
       `Error: Cross-app delegation stopped at the ${MAX_A2A_DELEGATION_HOPS}-hop limit. ` +
       "Finish with the results already collected instead of starting another agent."
@@ -1005,7 +1010,7 @@ export async function run(
   const resolutionStartedAt = Date.now();
   const resolutionMode: A2AInvocationMode = action
     ? "direct_action"
-    : taskId
+    : polling
       ? "task_poll"
       : "message";
   let agent: DiscoveredAgent | undefined;
@@ -1044,7 +1049,7 @@ export async function run(
       await discoverAgents(selfAppId, { includePersonalAgents: true }),
       selfAppId,
       buildDelegationCorrelation(context, selfAppId),
-      action ? "direct_action" : taskId ? "task_poll" : "message",
+      resolutionMode,
     );
   }
   const targetHandle =
@@ -1059,7 +1064,7 @@ export async function run(
     );
   }
 
-  if (!taskId) {
+  if (!polling) {
     const visited = new Set(
       (context?.visitedApps ?? []).map(normalizeAppHandle).filter(Boolean),
     );
@@ -1088,12 +1093,16 @@ export async function run(
     context,
     selfAppId,
     undefined,
-    taskId ? undefined : targetApp,
+    polling ? undefined : targetApp,
   );
-  const idempotencyKey =
-    message && !taskId
-      ? buildMessageIdempotencyKey(context?.turnId, agent.url, message, files)
-      : undefined;
+  const idempotencyKey = message
+    ? buildMessageIdempotencyKey(
+        context?.turnId,
+        agent.url,
+        taskId ? JSON.stringify([taskId, message]) : message,
+        files,
+      )
+    : undefined;
 
   if (agent.kind?.provider === "anthropic-managed-agents" && action) {
     return (
@@ -1184,7 +1193,7 @@ export async function run(
 
   const sourceContext = integrationSourceContext();
   const messageWithHint = taskId
-    ? ""
+    ? message
     : `${message}${integrationSourceContextHint(sourceContext)}\n\n` +
       `<a2a-caller-hint>\n` +
       `This request comes from another app via A2A. The caller cannot see your local UI, deck list, or navigation — only the literal text you put in your reply. ` +
@@ -1663,7 +1672,7 @@ export async function run(
       invocationId,
       callerApp: selfAppId,
       targetApp,
-      mode: taskId ? "task_poll" : "message",
+      mode: resolutionMode,
       status: invocationStatus,
       startedAt: invocationStartedAt,
       taskId: invocationTaskId,
@@ -1763,6 +1772,7 @@ function formatExistingTaskWaitInstruction(
 function formatInputRequiredWaitInstruction(
   agentName: string,
   terminal: {
+    canReply: boolean;
     taskId?: string;
     responseText?: string;
   },
@@ -1773,6 +1783,12 @@ function formatInputRequiredWaitInstruction(
     return (
       (detail ? `${detail}\n\n` : "") +
       `Pending: The ${agentName} agent needs input before it can continue.`
+    );
+  }
+  if (terminal.canReply) {
+    return (
+      (detail ? `${detail}\n\n` : "") +
+      `Ask the user for the requested input. After they answer, call call-agent with agent="${agentIdOrName}", taskId="${terminal.taskId}" and message containing only their answer. Do not start a new task.`
     );
   }
   return (

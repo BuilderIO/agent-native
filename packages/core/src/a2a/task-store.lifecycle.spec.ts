@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { createTestPglite } from "../a2a/test-pglite.js";
 import type { DbExec } from "../db/client.js";
-import type { Message } from "./types.js";
+import type { A2AConfig, Message } from "./types.js";
 
 let pglite: Awaited<ReturnType<typeof createTestPglite>>;
 
@@ -69,6 +69,142 @@ describe("task-store lifecycle (real pglite)", () => {
 
   afterEach(async () => {
     await pglite.close();
+  });
+
+  it.each([false, true])(
+    "resumes only the caller's paused task through message/send (async reply: %s)",
+    async (asyncReply) => {
+      const { handleJsonRpcH3, processA2ATaskFromQueue } =
+        await import("./handlers.js");
+      const dispatch = vi
+        .spyOn(
+          await import("../server/self-dispatch.js"),
+          "fireInternalDispatch",
+        )
+        .mockResolvedValue(undefined);
+      const { getTask, listTasks } = await loadStore();
+      const owner = "alice@example.org";
+      const calls: string[] = [];
+      const config: A2AConfig = {
+        name: "test",
+        description: "test",
+        skills: [],
+        handler: async (message, ctx) => {
+          calls.push(ctx.taskId);
+          if (calls.length === 1)
+            return {
+              taskState: "input-required",
+              message: makeMessage("Which color?", "agent"),
+            };
+          return { message: { role: "agent", parts: message.parts } };
+        },
+      };
+      const send = (message: Message & { contextId?: string }, email = owner) =>
+        handleJsonRpcH3(
+          {
+            jsonrpc: "2.0",
+            id: 1,
+            method: "message/send",
+            params: {
+              message,
+              contextId: message.contextId ?? "ctx",
+              async: asyncReply && "taskId" in message,
+            },
+          },
+          { context: { __a2aVerifiedEmail: email } },
+          config,
+        );
+      const first = await send(makeMessage("Choose a color"));
+      const taskId = calls[0];
+      expect(first.result).toMatchObject({
+        id: taskId,
+        status: { state: "input-required" },
+      });
+      if (!taskId) throw new Error("Expected the initial handler to run");
+      const reply = {
+        ...makeMessage("blue"),
+        taskId,
+        contextId: "ctx",
+        messageId: randomUUID(),
+      };
+      expect((await send(reply, "bob@example.org")).error?.code).toBe(-32001);
+      expect((await send({ ...reply, parts: [] })).error?.code).toBe(-32602);
+      expect((await send({ ...reply, contextId: "another" })).error?.code).toBe(
+        -32602,
+      );
+      const result = await send(reply);
+      expect(result.result).toMatchObject({
+        id: taskId,
+        contextId: "ctx",
+        status: { state: asyncReply ? "working" : "completed" },
+      });
+      expect(dispatch).toHaveBeenCalledTimes(asyncReply ? 1 : 0);
+      if (asyncReply) await processA2ATaskFromQueue(taskId, config);
+      expect(await getTask(taskId)).toMatchObject({
+        status: { state: "completed", message: makeMessage("blue", "agent") },
+      });
+      expect((await send(reply)).error).toBeDefined();
+      expect(calls).toEqual([taskId, taskId]);
+      expect(await listTasks("ctx")).toHaveLength(1);
+      expect((await getTask(taskId))?.history).toEqual([
+        makeMessage("Choose a color"),
+        makeMessage("Which color?", "agent"),
+        reply,
+        makeMessage("blue", "agent"),
+      ]);
+    },
+  );
+
+  it("excludes a long input pause from queued and processing lifetimes", async () => {
+    const store = await loadStore();
+    const scope = {
+      ownerEmail: "alice@example.org",
+      ownerScope: store.A2A_PERSONAL_OWNER_SCOPE,
+    };
+    const { id } = await store.createTask(
+      makeMessage("Choose a color"),
+      "ctx",
+      undefined,
+      scope.ownerEmail,
+      scope.ownerScope,
+    );
+    const paused = await store.updateTask(id, {
+      state: "input-required",
+      message: makeMessage("Which color?", "agent"),
+    });
+    if (!paused) throw new Error("Expected a paused task");
+    const minute = 60_000;
+    const now = Date.now();
+    const beforePause = now - 31 * minute;
+    await dbExec.execute({
+      sql: "UPDATE a2a_tasks SET created_at = ?, updated_at = ? WHERE id = ?",
+      args: [beforePause, beforePause, id],
+    });
+    const resumed = await store.resumeA2ATaskWithInput(
+      paused,
+      scope,
+      makeMessage("blue"),
+      { __a2a_processor: {} },
+    );
+    expect(resumed).toMatchObject({ id, status: { state: "working" } });
+    expect(
+      await store.failStuckQueuedA2ATask(id, now - 3 * minute, "queue expired"),
+    ).toBe(false);
+    expect(await store.claimA2ATaskForProcessing(id)).toMatchObject({
+      id,
+      status: { state: "processing" },
+    });
+    expect(
+      await store.failStuckA2ATask(
+        id,
+        now - minute,
+        "run expired",
+        now - 30 * minute,
+      ),
+    ).toBe(false);
+    expect(
+      await store.failStuckA2ATask(id, now - minute, "run expired", Date.now()),
+    ).toBe(true);
   });
 
   describe("createTask owner scoping", () => {

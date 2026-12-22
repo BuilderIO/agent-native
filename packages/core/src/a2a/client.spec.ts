@@ -966,6 +966,119 @@ describe("A2AClient", () => {
     });
   });
 
+  it.each(["1.0", "0.3"])(
+    "answers a paused %s task in the peer's context",
+    async (version) => {
+      const v1 = version === "1.0";
+      const methods: string[] = [];
+      const requests: unknown[] = [];
+      const task = { id: "paused", contextId: "peer-context" };
+      vi.stubGlobal("fetch", async (_url: string, init?: RequestInit) => {
+        if (init?.method !== "POST") return new Response(null, { status: 404 });
+        const { id, method, params } = JSON.parse(String(init.body));
+        methods.push(method);
+        requests.push(params);
+        if (methods.length === 1) {
+          return Response.json({
+            jsonrpc: "2.0",
+            id,
+            result: {
+              ...task,
+              status: {
+                state: v1 ? "TASK_STATE_INPUT_REQUIRED" : "input-required",
+              },
+            },
+          });
+        }
+        if (methods.length === 2) {
+          if (v1) throw new DOMException("Request timed out", "AbortError");
+          return Response.json({
+            jsonrpc: "2.0",
+            id,
+            result: { ...task, status: { state: "working" } },
+          });
+        }
+        return Response.json({
+          jsonrpc: "2.0",
+          id,
+          result: {
+            ...task,
+            status: {
+              state: "completed",
+              message: {
+                role: "agent",
+                parts: [{ type: "text", text: "saved" }],
+              },
+            },
+          },
+        });
+      });
+      await expect(
+        callAgent("https://agent.test/a2a", "blue", {
+          contextId: "caller-thread",
+          taskId: task.id,
+          protocolVersion: version,
+          pollIntervalMs: 1,
+          timeoutMs: 1000,
+        }),
+      ).resolves.toBe("saved");
+      expect(requests).toMatchObject([
+        { id: task.id },
+        {
+          message: {
+            messageId: expect.any(String),
+            taskId: task.id,
+            contextId: task.contextId,
+            role: v1 ? "ROLE_USER" : "user",
+            parts: [v1 ? { text: "blue" } : { kind: "text", text: "blue" }],
+          },
+        },
+        { id: task.id },
+      ]);
+      expect(methods).toEqual(
+        v1
+          ? ["GetTask", "SendMessage", "GetTask"]
+          : ["tasks/get", "message/send", "tasks/get"],
+      );
+    },
+  );
+
+  it.each([
+    { state: "working" },
+    { state: "completed" },
+    { state: "TASK_STATE_AUTH_REQUIRED" },
+    {
+      state: "input-required",
+      message: { metadata: { agentNativeApproval: {} } },
+    },
+    {
+      state: "input-required",
+      message: { metadata: { agentNativeConnectionRequest: {} } },
+    },
+  ])(
+    "does not send text to a task in $state without a text prompt",
+    async (status) => {
+      const methods: string[] = [];
+      vi.stubGlobal("fetch", async (_url: string, init?: RequestInit) => {
+        if (init?.method !== "POST") return new Response(null, { status: 404 });
+        const { id, method } = JSON.parse(String(init.body));
+        methods.push(method);
+        return Response.json({
+          jsonrpc: "2.0",
+          id,
+          result: { id: "existing", contextId: "ctx", status },
+        });
+      });
+      await expect(
+        callAgent("https://agent.test/a2a", "answer", {
+          taskId: "existing",
+          timeoutMs: 1000,
+        }),
+      ).rejects.toThrow("not waiting for text input");
+      expect(methods).toEqual(["tasks/get"]);
+    },
+  );
+
   it("continues an existing task without submitting duplicate work", async () => {
     const methods: string[] = [];
     let taskReads = 0;
