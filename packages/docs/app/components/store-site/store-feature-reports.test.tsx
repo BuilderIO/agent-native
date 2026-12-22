@@ -558,10 +558,12 @@ it("keeps launch uncertainty visible and excludes the four warm-ups", async () =
 // oracle-change: The Word, Excel and PowerPoint file checks used made-up files, so those pages no longer show them or a grade from them.
 it("gives the Office apps no Compatibility grade without tests on real files", async () => {
   const { fileResult } = await import("./store-file-results");
-  for (const app of ["WordCraft", "GridCraft", "DeckCraft"])
-    expect(fileResult(app), app).toBeUndefined();
-  for (const app of ["PhotoCraft", "FigCraft", "VS Code (OSS)"])
-    expect(fileResult(app), app).toBeDefined();
+  expect(["WordCraft", "GridCraft", "DeckCraft"].filter(fileResult)).toEqual(
+    [],
+  );
+  expect(
+    ["PhotoCraft", "FigCraft", "VS Code (OSS)"].filter(fileResult),
+  ).toHaveLength(3);
 });
 
 it("keeps the readable-text claim within every paired observation interval", () => {

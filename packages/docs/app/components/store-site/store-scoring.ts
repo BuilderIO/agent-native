@@ -268,12 +268,17 @@ export function missingGrades(
   countsFeedback = feedbackCountsTowardOverall,
 ) {
   if (overall !== null) return;
-  const missing = needs.filter((_, i) => {
-    if (gradeColumns[i + 1] === "User feedback" && !countsFeedback)
-      return false;
-    const cell = cells[i];
-    return cell?.value == null && cell?.applies !== false;
-  });
+  const missing = cells
+    .map((cell, i) => ({
+      ...cell,
+      need: needs[i],
+      counts: countsFeedback || gradeColumns[i + 1] !== "User feedback",
+    }))
+    .filter(
+      ({ value, applies, counts }) =>
+        value == null && applies !== false && counts,
+    )
+    .map(({ need }) => need);
   const list = [missing.slice(0, -1).join(", "), missing.at(-1)]
     .filter(Boolean)
     .join(" and ");
