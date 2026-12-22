@@ -578,7 +578,11 @@ describe("AgentSidebar panel", () => {
   });
 
   it("forwards history limits to the panel", async () => {
-    const historyLimits = { maxToolCalls: 8, maxBytes: 4096 };
+    const historyLimits = {
+      maxToolCalls: 8,
+      maxBytes: 4096,
+      maxValueBytes: 512,
+    };
     extraSidebarProps = { historyLimits };
     try {
       mockPanel.resolveImport();
@@ -587,6 +591,13 @@ describe("AgentSidebar panel", () => {
         await mockPanel.importGate;
       });
       expect(mockPanel.historyLimits).toBe(historyLimits);
+      const updated = { ...historyLimits, maxValueBytes: 256 };
+      extraSidebarProps = { historyLimits: updated };
+      renderSidebar(true);
+      expect(mockPanel.historyLimits).toBe(updated);
+      extraSidebarProps = {};
+      renderSidebar(true);
+      expect(mockPanel.historyLimits).toBeUndefined();
     } finally {
       extraSidebarProps = {};
       mockPanel.historyLimits = undefined;
