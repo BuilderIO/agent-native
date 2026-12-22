@@ -11,7 +11,11 @@ import { alternativesGuide } from "./guides";
 import { guideData } from "./guides/comparisons";
 import { alternativeGuide } from "./store-alternative-guides";
 import { StoreAlternatives } from "./store-alternatives";
-import { alternatives, alternativesForApp } from "./store-alternatives-data";
+import {
+  alternativeNames,
+  alternatives,
+  alternativesForApp,
+} from "./store-alternatives-data";
 import { feedbackMarkdown } from "./store-community-data";
 import { appScreenshots, storeApps } from "./store-content";
 import { hasGuideTimings } from "./store-fieldwork";
@@ -27,7 +31,8 @@ it("groups public listings by product and keeps their canonical paths", () => {
     const product = ["lapce", "codeedit"].includes(app.id)
       ? undefined
       : listingCopy(app.id)?.alternative;
-    const products = alternativesForApp(app.id).map((guide) => guide.name);
+    // oracle-change: The English Typora guide leaves out StackEdit, so this reads the names search uses.
+    const products = alternativeNames(app.id);
     expect(products).toEqual(expect.arrayContaining(product ? [product] : []));
     expect(products.length > 0).toBe(!!product);
   }
@@ -37,7 +42,7 @@ it("groups public listings by product and keeps their canonical paths", () => {
     alternatives.find((g) => g.slug === "google-docs")?.apps.map((a) => a.id),
   ).toEqual(["wordcraft"]);
   // oracle-change: Match the hub card to the editor featured by the guide.
-  expect(alternatives.find((g) => g.slug === "figma")?.apps[0].id).toBe(
+  expect(alternatives.find((g) => g.slug === "figma")?.apps[0]?.id).toBe(
     "figcraft",
   );
   expect(
@@ -45,16 +50,16 @@ it("groups public listings by product and keeps their canonical paths", () => {
       .find(({ slug }) => slug === "figma")
       ?.apps.map((app) => app.id),
   ).toEqual(expect.arrayContaining(["figcraft", "openpencil", "design"]));
-  expect(alternativesForApp("code-server")).toContainEqual(
+  expect(alternativesForApp("code-server", "en-US")).toContainEqual(
     expect.objectContaining({ path: "/apps/alternatives/vs-code/" }),
   );
   // oracle-change: FilmCraft remains available for CapCut workflows after OpenCut left Desktop browsing.
-  expect(alternativesForApp("opencut")).toEqual([]);
-  expect(alternativesForApp("filmcraft")).toContainEqual(
+  expect(alternativesForApp("opencut", "en-US")).toEqual([]);
+  expect(alternativesForApp("filmcraft", "en-US")).toContainEqual(
     expect.objectContaining({ path: "/apps/alternatives/capcut/" }),
   );
   for (const guide of alternatives) {
-    expect(appScreenshots(guide.apps[0]).length).toBeGreaterThan(0);
+    expect(appScreenshots(guide.cover).length).toBeGreaterThan(0);
   }
 });
 

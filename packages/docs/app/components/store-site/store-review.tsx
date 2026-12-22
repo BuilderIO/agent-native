@@ -1,8 +1,9 @@
 import { Link } from "react-router";
 
 import type { reviewReport } from "../../lib/store-review.server";
+import { Button } from "../website-redesign/ds/button";
 import { GridInner, PageSection } from "../website-redesign/page-grid";
-import { reviewOriginal, reviewSections } from "./guides";
+import { outsideApp, reviewOriginal, reviewSections } from "./guides";
 import { GuideStudies, InlineText } from "./guides/studies";
 import { GoodAndBad } from "./store-app-review";
 import { FeedbackMethod, UserFeedback } from "./store-community";
@@ -61,7 +62,10 @@ export function StoreReview({
   highlights,
   related,
 }: ReturnType<typeof reviewReport>) {
-  const app = storeApps.find((entry) => entry.id === review.id);
+  const listed = storeApps.find((entry) => entry.id === review.id);
+  // An app that isn't in the Store links to its own website instead.
+  const outside = listed ? undefined : outsideApp(review.name);
+  const app = listed ?? outside;
   if (!app) throw new Error("Unknown app: " + review.id);
   const original = reviewOriginal(review);
   const trial = trials.at(0);
@@ -127,6 +131,7 @@ export function StoreReview({
           ),
     },
   ];
+  const galleries = editors.filter(({ slides }) => slides.length > 0);
   const { verdict } = review;
   const products = [
     appGrades(app, review.name, score, fieldwork, "reports-" + app.id),
@@ -160,9 +165,14 @@ export function StoreReview({
               </p>
 
               <div className="flex flex-wrap items-center gap-5">
-                <StoreActions type="app" id={app.id} />
-                {app.source && (
-                  <a className={link} href={app.source}>
+                {listed && <StoreActions type="app" id={listed.id} />}
+                {outside && (
+                  <Button variant="cta" href={outside.href}>
+                    {outside.action}
+                  </Button>
+                )}
+                {listed?.source && (
+                  <a className={link} href={listed.source}>
                     {copy.source}
                   </a>
                 )}
@@ -216,16 +226,18 @@ export function StoreReview({
             <p className={text}>
               <Highlights text={review.body} />
             </p>
-            <div className="grid min-w-0 gap-6 md:grid-cols-2">
-              {editors.map(({ name, slides }) => (
-                <div className="min-w-0" key={name}>
-                  <h3 className="mt-0 mb-3 font-medium">
-                    <EditorLabel name={name} />
-                  </h3>
-                  <InterfaceGallery slides={slides} />
-                </div>
-              ))}
-            </div>
+            {galleries.length > 0 && (
+              <div className="grid min-w-0 gap-6 md:grid-cols-2">
+                {galleries.map(({ name, slides }) => (
+                  <div className="min-w-0" key={name}>
+                    <h3 className="mt-0 mb-3 font-medium">
+                      <EditorLabel name={name} />
+                    </h3>
+                    <InterfaceGallery slides={slides} />
+                  </div>
+                ))}
+              </div>
+            )}
             <p className={text}>
               <Highlights text={review.result} />
             </p>

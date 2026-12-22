@@ -1,4 +1,5 @@
 import type { Question } from "../store-comparison-questions";
+import type { FeatureGrid } from "../store-photo-report-data";
 import type { GuideData, GuideFeedback } from "./comparisons/types";
 
 // The shape of every comparison guide. Owners fill these in, the two templates
@@ -126,6 +127,14 @@ export type Compatibility = {
 /** A file, song or photo whose license asks for credit. */
 export type Credit = { text: string; href?: string; license?: string };
 
+/** One answer in a guide's feature table, with its own note. */
+export type ReviewFeature = {
+  value: FeatureGrid["rows"][number]["values"][number];
+  source: string;
+  note?: string;
+  tested?: boolean;
+};
+
 export type AppGuide = {
   id: string;
   name: string;
@@ -168,6 +177,12 @@ export type AppGuide = {
   activity?: string;
   /** The original this review leads with. */
   original: string;
+  /** This app's answers to the guide's feature rows, keyed by row id, when the guide leaves the app out. */
+  features?: Record<string, ReviewFeature>;
+  /** The whole feature table, when the review is out before its guide. The review then uses only its own `reports`, and no timings. */
+  table?: FeatureGrid;
+  /** Set for an app that isn't in the Store, unless its guide already lists it under `outside`. */
+  outside?: OutsideApp;
   /** Performance in one or two sentences. */
   performance?: string;
   /** Replaces parts of the original’s performance notes. */

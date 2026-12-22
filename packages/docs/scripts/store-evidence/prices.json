@@ -589,6 +589,16 @@
     "note": "The free cloud plan includes 10 GB, files up to 10 MB and three people. The community edition is free to run on your own server.",
     "url": "https://affine.pro/pricing"
   },
+  "MarkText": {
+    "label": "Free",
+    "note": "Free and open source under the MIT license.",
+    "url": "https://github.com/marktext/marktext"
+  },
+  "Zettlr": {
+    "label": "Free",
+    "note": "Free and open source under the GPL 3.0 license.",
+    "url": "https://github.com/Zettlr/Zettlr"
+  },
   "Vikunja": {
     "label": "Free",
     "note": "Free on your own server. Hosting by the Vikunja team starts at €4 a month.",

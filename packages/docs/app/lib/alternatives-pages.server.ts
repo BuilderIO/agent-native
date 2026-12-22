@@ -17,7 +17,11 @@ import {
   guideData,
   sharedEntry,
 } from "../components/store-site/guides/comparisons";
-import { studyMarkdown } from "../components/store-site/guides/markdown";
+import {
+  pointsMarkdown,
+  studyMarkdown,
+} from "../components/store-site/guides/markdown";
+import type { AppReviewText } from "../components/store-site/guides/types";
 import { additionalFeatures } from "../components/store-site/store-additional-features-data";
 import { alternatives } from "../components/store-site/store-alternatives-data";
 import {
@@ -234,6 +238,23 @@ function performance(slug: string, names: readonly string[], trial?: Trial) {
   ];
 }
 
+/** An app's written review, in the order the page shows it. */
+function reviewMarkdown(review: AppReviewText) {
+  return [
+    review.intro,
+    ...pointsMarkdown(review, "####"),
+    ...(review.quotes ?? []).map(
+      ({ text, source, url }) => "> “" + text + "” " + link(source, url),
+    ),
+    ...review.questions.flatMap(({ q, a, sources }) => [
+      "#### " + q,
+      a,
+      sources.map(([label, url]) => link(label, url)).join(" · "),
+    ]),
+    ...(review.link ? [link(...review.link)] : []),
+  ].flatMap((part) => [part, ""]);
+}
+
 function pilotFeedback(names: readonly string[]): Feedback[] {
   return names.flatMap((name) => {
     const id = pilotIds[name];
@@ -316,10 +337,14 @@ export function buildAlternativesPages(
           "",
           ...(slug === "photoshop"
             ? [
-                ...reviews.map(
-                  (review) =>
-                    link(review.name, url(review.path)) + " · " + review.reason,
-                ),
+                ...reviews
+                  .filter(({ original }) => original === slug)
+                  .map(
+                    (review) =>
+                      link(review.name, url(review.path)) +
+                      " · " +
+                      review.reason,
+                  ),
                 "",
               ]
             : []),
@@ -417,6 +442,7 @@ export function buildAlternativesPages(
                   ...[text?.intro, text?.unique, text?.good, text?.bad].flatMap(
                     (line) => (line ? [line, ""] : []),
                   ),
+                  ...(text?.review ? reviewMarkdown(text.review) : []),
                 ];
               })
             : []),
@@ -459,7 +485,7 @@ export function buildAlternativesPages(
               "",
             ];
           }),
-          ...(slug
+          ...(slug && (items.length > 0 || fieldwork?.trial)
             ? [
                 "## Interface comparison",
                 "",
