@@ -133,7 +133,7 @@ export const pixelmatorAlternatives: AlternativesGuide = {
       unique:
         "Compositor is **the closest of the two to a simple Mac app**. The options above the canvas change with the tool, so there are few panels to hunt through.",
       good: "You get layers, masks, live text and color adjustments. Its documentation also lists background removal, a tool for bending a layer and light and color controls for RAW photos. **It says Compositor's own projects keep your text and images editable.**",
-      bad: "**You need an Apple silicon Mac with macOS 26 or later.** There are no templates and no pen tool for drawing logos. When you save a PSD for someone else, text turns into pixels and adjustment layers are left out. Check PSDs you open, too. In our tests of an earlier version, edited text lost its last letter and one photo's colors changed.",
+      bad: "**You need an Apple silicon Mac with macOS 26 or later.** There are no templates and no pen tool for drawing logos. When you save a PSD for someone else, text turns into pixels and adjustment layers are left out. Check PSDs you open, too. In our tests, a word lost its last letter until we widened its text box, and a photo of a nebula turned yellow.",
       slides: [
         {
           src: "/store-preview/samples/lake-compositor.webp",
@@ -167,7 +167,7 @@ export const pixelmatorAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**It needs a recent Mac.** Compositor runs only on Apple silicon with macOS 26 or later.",
-          "**Photoshop files need checking.** In our tests of an earlier version, edited text lost its last letter and one photo's colors changed.",
+          "**Photoshop files need checking.** In our tests, a word lost its last letter until we widened its text box, and a photo of a nebula turned yellow.",
           "**Logo work is limited.** You get rectangles, ellipses and lines, but no pen tool for drawing your own shapes.",
         ],
         quotes: [
@@ -197,7 +197,7 @@ export const pixelmatorAlternatives: AlternativesGuide = {
           },
           {
             q: "Can Compositor remove a background?",
-            a: "**Yes.** Choose Remove Background from the Filter menu. Its Advanced setting is meant for hair and fur, but we haven't compared it with Pixelmator Pro.",
+            a: "**Yes.** Choose Remove Background from the Filter menu. In our test on a photo of an owl, it took away nearly all of the background, but left a small patch between the feathers of one ear and trimmed the wispiest ones. We haven't compared it with Pixelmator Pro.",
             sources: [
               [
                 "Compositor’s documentation",
@@ -232,7 +232,7 @@ export const pixelmatorAlternatives: AlternativesGuide = {
       unique:
         "PhotoCraft **opens and saves layered Photoshop files** with their text and most adjustments still editable. That makes it the better choice when files go back and forth with other people.",
       good: "Its documentation covers some professional jobs that Pixelmator Pro handles less directly, such as editing in CMYK for print and running recorded steps over a folder of images. **It also lists a pen tool for logos and a version for older Intel Macs.**",
-      bad: "**Its makers call it early alpha, so save often and keep copies.** The one-click cutout can leave much of the background attached, and there's no AI enlarging. If you never learned Photoshop, all those panels can feel like more than you asked for.",
+      bad: "**Its makers call it early alpha, so save often and keep copies.** In our test, its one-click cutout left most of the background attached. There's also no AI enlarging. If you never learned Photoshop, all those panels can feel like more than you asked for.",
       slides: [
         {
           src: "/store-preview/samples/lake-photocraft.webp",
@@ -269,7 +269,7 @@ export const pixelmatorAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**It's early software.** Its makers call it early alpha, so save often and keep a copy of anything important.",
-          "**Cutouts need cleanup.** In our test, one click left much of the background attached, and drawing a box around the subject still lost fine feathers.",
+          "**Cutouts need cleanup.** In our test on a photo of an owl, one click left most of the background attached. Drawing a box around the owl still left some behind its head and between its ear tufts.",
           "**It can feel crowded.** If you never learned Photoshop, all those panels are a lot to take in.",
         ],
         quotes: [
