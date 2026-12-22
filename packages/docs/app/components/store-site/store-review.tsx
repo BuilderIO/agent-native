@@ -18,6 +18,7 @@ import { PsdFidelity } from "./store-file-fidelity";
 import { guideScore } from "./store-file-results";
 import { appGrades, GradeTable, originalGrades } from "./store-grade-table";
 import {
+  FileCompatibility,
   HowWeGrade,
   Prices,
   RelatedGuides,
@@ -204,13 +205,7 @@ export function StoreReview({
           {compatibility.samples ? (
             <PsdFidelity solo={compatibility} />
           ) : (
-            <section id="file-compatibility" className={section}>
-              <h2 className={heading}>{compatibility.heading}</h2>
-              <p className={text}>{compatibility.body}</p>
-              <a className={link} href={compatibility.evidence.href}>
-                {compatibility.evidence.label}
-              </a>
-            </section>
+            <FileCompatibility {...compatibility} />
           )}
           {timings && (
             <EditorPerformance

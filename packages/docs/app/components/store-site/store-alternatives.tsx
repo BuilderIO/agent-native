@@ -1255,11 +1255,14 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
   const group = page.locale === "en-US" && groupReport(guide.slug);
   const desktopEditors = Boolean(group && guide.slug === "vs-code");
   const english = page.locale === "en-US";
-  const files = decision
-    ? "file-compatibility"
-    : desktopEditors
-      ? "extension-catalog"
-      : undefined;
+  const words = english ? alternativesGuide(guide.slug) : undefined;
+  const sharing = decision || desktopEditors ? undefined : words?.compatibility;
+  const files =
+    decision || sharing
+      ? "file-compatibility"
+      : desktopEditors
+        ? "extension-catalog"
+        : undefined;
   const products = [
     originalGrades(
       guide.name,
@@ -1428,6 +1431,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
       {guide.slug === "tldraw" && <DiagramTrial reverse={page.reverse} />}
       {decision && guide.slug === "photoshop" && <PsdFidelity />}
       {decision && guide.slug === "figma" && <DesignFidelity />}
+      {sharing && <FileCompatibility {...sharing} />}
       {desktopEditors && <EditorTiming />}
       {original?.performance &&
       page.locale === "en-US" &&
@@ -1712,7 +1716,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
           </Shelf>
         ) : null;
       })}
-      {original && page.locale === "en-US" && (
+      {english && original && original.choices.length > 0 && (
         <Shelf title={t("store.otherAlternatives", { product: guide.name })}>
           <p className={body}>{reviewCopy.outside}</p>
           <ul className="m-0 list-none space-y-2 p-0">
@@ -1802,6 +1806,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
               ))}
         </HowWeGrade>
       )}
+      {words?.credits && <Credits items={words.credits} />}
       <Link
         className={link + " self-start underline!"}
         to={path(alternativesPath)}

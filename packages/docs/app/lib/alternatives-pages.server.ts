@@ -645,6 +645,19 @@ export function buildAlternativesPages(
             studyMarkdown(study),
             "",
           ]),
+          ...(!finding && words?.compatibility
+            ? [
+                "## " + words.compatibility.heading,
+                "",
+                words.compatibility.body,
+                "",
+                link(
+                  words.compatibility.evidence.label,
+                  new URL(words.compatibility.evidence.href, url("/")).href,
+                ),
+                "",
+              ]
+            : []),
           ...(finding
             ? [
                 "## File compatibility",
@@ -833,7 +846,7 @@ export function buildAlternativesPages(
               ? [modGuide.example, "", "> " + choice.prompt, ""]
               : []),
           ]),
-          ...(original && guide
+          ...(original?.choices.length && guide
             ? [
                 "## " +
                   store.otherAlternatives.replace("{{product}}", guide.name),
@@ -871,6 +884,19 @@ export function buildAlternativesPages(
                   "",
                 ]),
                 ...choice.sources.map((s) => "- " + link(s.label, s.url)),
+              ]
+            : []),
+          ...(words?.credits
+            ? [
+                "## Credits",
+                "",
+                ...words.credits.map(
+                  ({ text, href, license }) =>
+                    "- " +
+                    (href ? link(text, href) : text) +
+                    (license ? " · " + link("License", license) : ""),
+                ),
+                "",
               ]
             : []),
           "",

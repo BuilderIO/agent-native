@@ -120,6 +120,9 @@ export type Compatibility = {
   samples?: "psd";
 };
 
+/** A file, song or photo whose license asks for credit. */
+export type Credit = { text: string; href?: string; license?: string };
+
 export type AppGuide = {
   id: string;
   name: string;
@@ -193,6 +196,10 @@ export type AlternativesGuide = {
   original: ProductSection;
   apps: Record<string, ProductSection>;
   outside?: OutsideApp[];
+  /** What happens to people's existing files. A blank line starts a new paragraph. */
+  compatibility?: Omit<Compatibility, "samples">;
+  /** Footage, music and photos shown on the page. */
+  credits?: Credit[];
 };
 
 export type OutsideApp = {
