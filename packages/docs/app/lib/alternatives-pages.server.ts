@@ -82,6 +82,7 @@ import { recommendationFor } from "../components/store-site/store-recommendation
 import { reviewCopy } from "../components/store-site/store-review-data";
 import {
   appValues,
+  featuresText,
   gradeCoverage,
   gradesMarkdown,
   originalValues,
@@ -327,6 +328,8 @@ export function buildAlternativesPages(
           ...(slug
             ? [
                 "## Grades",
+                "",
+                featuresText(),
                 "",
                 ...(guide && report?.rows.length
                   ? [

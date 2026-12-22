@@ -171,7 +171,8 @@ export function GradeTable({
                   className={
                     "py-3 text-start font-medium " +
                     (i ? "px-3" : "px-4 " + first) +
-                    (i > 1 ? line : "")
+                    (i > 1 ? line : "") +
+                    (phoneWidths[i] ?? "")
                   }
                 >
                   {label}
@@ -200,6 +201,8 @@ export function GradeTable({
   );
 }
 
+// On a phone the app and its overall grade fit side by side, and the rest scrolls.
+const phoneWidths = [" max-sm:w-[200px]", " max-sm:w-[102px]"];
 const first =
   "sticky start-0 z-10 bg-[var(--b-bg-page)] max-sm:border-e max-sm:border-e-[var(--b-border-subtle)] ";
 const line = " border-s border-s-[var(--b-border-subtle)]";
@@ -217,7 +220,7 @@ function Row({
   const { id, name, listed, icon, href, overall, cells } = product;
   const price = prices[listed];
   const custom = options[listed]?.level;
-  const label = "flex w-fit items-center gap-3 whitespace-nowrap";
+  const label = "flex w-fit items-center gap-3 sm:whitespace-nowrap";
   const extras = [
     [price?.label, "#prices"],
     [custom && copy.levels[custom], "#customization"],
