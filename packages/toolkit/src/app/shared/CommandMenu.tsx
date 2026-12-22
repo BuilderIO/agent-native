@@ -200,6 +200,10 @@ type CommandItemProps = {
   keywords?: string[];
   disabled?: boolean;
   className?: string;
+  /**
+   * Set to false to run the command synchronously, before the menu closes. The
+   * open dialog still traps focus then, so a command that moves focus must defer.
+   */
   deferSelect?: boolean;
   /**
    * Stable identity for keyboard selection. Without it, the selection is keyed
@@ -339,6 +343,10 @@ interface AppCommandBase<TAppContext> {
     | ((context: AppCommandContext<TAppContext>) => ReactNode);
   visibleWhen?: (context: AppCommandContext<TAppContext>) => boolean;
   enabledWhen?: (context: AppCommandContext<TAppContext>) => boolean;
+  /**
+   * Set to false to run the command synchronously, before the menu closes. The
+   * open dialog still traps focus then, so a command that moves focus must defer.
+   */
   deferSelect?: boolean;
   /** Set to false to run the command and keep the menu open with focus in the search field. */
   closeOnSelect?: boolean;
