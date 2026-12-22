@@ -10,10 +10,11 @@ export type RankedApp = RankingRows[number] & {
   compatibility?: { passed: number; total: number; label: string } | undefined;
 };
 /**
- * Turn this off to leave User feedback out of Overall. It keeps its own grade,
- * and the other categories keep their weights relative to each other.
+ * While this is off, User feedback has its own grade beside Overall and doesn’t
+ * count toward it. The other categories keep their weights relative to each
+ * other.
  */
-export const feedbackCountsTowardOverall: boolean = true;
+export const feedbackCountsTowardOverall: boolean = false;
 
 /** One weight for each benchmark field that counts, adding up to 100. */
 export const overallWeights = (

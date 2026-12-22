@@ -56,9 +56,11 @@ const cells = (view: ReturnType<typeof render>, name: string) => {
     .map((cell) => cell.textContent);
 };
 
-it("gives an overall grade only to a product graded in every category", () => {
+it("gives an overall grade only to a product graded in every category that counts", () => {
   expect(guideScore(full).score).not.toBeNull();
-  expect(guideScore({ ...full, feedback: null }).score).toBeNull();
+  // oracle-change: User feedback no longer counts toward Overall, so an app can have an overall grade without it.
+  expect(guideScore({ ...full, feedback: null }).score).not.toBeNull();
+  expect(guideScore({ ...full, performance: null }).score).toBeNull();
   const view = render(
     <GradeTable
       products={[
@@ -104,14 +106,19 @@ it("says why user feedback has no grade", () => {
   const line = (feedbackGap: "few" | "checking" | "split", performance = 83) =>
     missingGrades(
       "PhotoCraft",
+      // This line only mentions feedback while it counts toward Overall.
       appValues(
-        guideScore({
-          ...full,
-          feedback: null,
-          feedbackGap,
-          performance: performance || null,
-        }),
+        fitScore(
+          guideScore({
+            ...full,
+            feedback: null,
+            feedbackGap,
+            performance: performance || null,
+          }),
+          overallWeights(true),
+        ),
       ),
+      true,
     );
   expect(line("few")).toBe(
     "No overall grade yet. PhotoCraft needs more user reports.",
@@ -197,7 +204,7 @@ it("gives the original an A for its own file format, without a number", () => {
     "PSD is Photoshop’s own format, so it’s the standard we compare the others with. We didn’t measure it.",
   );
   // It counts as 100, and the other grades are still needed.
-  const own = originalValues({ ...scores, standard });
+  const own = originalValues({ ...scores, standard }, overallWeights(true));
   expect(own.overall).toBeCloseTo(32 + 20 + 18 + 10 + 6);
   expect(
     originalValues({ ...scores, standard, performance: null }).overall,
@@ -246,7 +253,8 @@ it("records which files every guide compares", () => {
 it("can leave user feedback out of the overall grade with one setting", () => {
   const on = overallWeights(true);
   const off = overallWeights(false);
-  expect(defaults).toEqual(on);
+  // oracle-change: User feedback no longer counts toward Overall, so the other weights grow in proportion.
+  expect(defaults).toEqual(off);
   const measured = guideScore(full);
   const silent = { ...measured, feedback: null };
   expect(fitScore(silent, on).score).toBeNull();
