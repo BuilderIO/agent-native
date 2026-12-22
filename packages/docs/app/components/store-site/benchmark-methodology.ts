@@ -1,5 +1,4 @@
 import { benchmarkIndex, benchmarkMethodology } from "./benchmark-pages";
-import { lettersNeedRecheck } from "./store-community-data";
 import {
   benchmarkFields,
   defaults,
@@ -78,7 +77,7 @@ export const methodSections: MethodSection[] = [
       },
       {
         topic: topic(4),
-        explanation: `We need 40 firsthand reports in total across the sources we count. Bug trackers and support forums don’t count. Positive reports earn one point, mixed reports half and negative reports zero, and the score is the average out of 100. We work out the letter again without each source in turn, and give no grade if any result is more than one letter away. With 40 reports, the score is good to about 15 points either way. We changed this rule on December 22, 2026, because a few posts could switch a whole source on or off. ${lettersNeedRecheck ? "An app has no grade until we’ve rechecked it under the new rule." : "We’re rechecking every app under the new rule. Until we get to one, it keeps its earlier grade, which needed 40 reports from a single source."} People with strong opinions may be overrepresented.`,
+        explanation: `We need 40 firsthand reports in total across the sources we count. Bug trackers and support forums don’t count. Positive reports earn one point, mixed reports half and negative reports zero, and the score is the average out of 100. We work out the letter again without each source in turn, and give no grade if any result is more than one letter away. With 40 reports, the score is good to about 15 points either way. We changed this rule on December 22, 2026, because a few posts could switch a whole source on or off. Every app with a grade has been rechecked under the new rule. People with strong opinions may be overrepresented.`,
         sources: [
           ["How we found reports", evidence + "fieldwork/README.md"],
           [
@@ -90,7 +89,7 @@ export const methodSections: MethodSection[] = [
       {
         topic: "How we collect reports",
         explanation:
-          "For the apps we’ve rechecked, we search Hacker News and Bluesky for the app’s name alone on eight fixed dates, March 10 and September 10 from 2023 to 2026, and label everything we find. If that gives fewer than 40 opinions, we take every mention since January 2023 or since the app’s launch if that’s later. We read app store reviews in date order and keep the short ones. We couldn’t read some Reddit and review site posts again, so we labeled those from our own earlier summaries. Older posts can still appear as quotes without counting toward the grade.",
+          "For every app with a grade, we search Hacker News and Bluesky for the app’s name alone on eight fixed dates, March 10 and September 10 from 2023 to 2026, and label everything we find. If that gives fewer than 40 opinions, we take every mention since January 2023 or since the app’s launch if that’s later. We read app store reviews in date order and keep the short ones. We couldn’t read some Reddit and review site posts again, so we labeled those from our own earlier summaries. Older posts can still appear as quotes without counting toward the grade.",
         sources: [
           [
             "Source counts",

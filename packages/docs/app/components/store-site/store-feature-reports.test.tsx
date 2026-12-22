@@ -162,8 +162,12 @@ it.each(products.filter((name) => totalFor(name) < 20))(
 );
 
 it("counts bug reports and support posts apart from user feedback", async () => {
-  const { currentReports, feedbackSummary, benchmarkFeedback } =
-    await import("./store-community-data");
+  const {
+    currentReports,
+    feedbackSummary,
+    feedbackMarkdown,
+    benchmarkFeedback,
+  } = await import("./store-community-data");
   const reports = currentReports({
     name: "Example",
     sources: [
@@ -179,15 +183,21 @@ it("counts bug reports and support posts apart from user feedback", async () => 
     text: "43 reports",
     plus: "plus 66 reports from app makers’ own communities on Reddit, 40 bug reports on GitHub and 1 support post on Adobe Community, which we don’t score",
   });
-  expect(benchmarkFeedback(reports.sources)).toEqual({ total: 40, score: 63 });
-  expect(
-    benchmarkFeedback([
-      { label: "Hacker News", counts: [40, 0, 0], graded: false },
-    ]).score,
-  ).toBeNull();
+  // oracle-change: The score covers every report we count, not only sources with 40 of their own.
+  const rechecked = reports.sources.map((source) => ({
+    ...source,
+    rechecked: true,
+  }));
+  expect(benchmarkFeedback(rechecked)).toEqual({
+    total: 43,
+    score: (100 * 25) / 43,
+  });
+  expect(feedbackMarkdown({ ...reports, sources: rechecked })).toContain(
+    "C (58.1)",
+  );
 });
 
-it("grades a rechecked app on 40 reports in total, unless one source sways it", async () => {
+it("grades an app on 40 rechecked reports in total, unless one source sways it", async () => {
   const { benchmarkFeedback } = await import("./store-community-data");
   type Counts = [number, number, number];
   const grade = (rechecked: boolean, ...counts: Counts[]) =>
@@ -211,18 +221,20 @@ it("grades a rechecked app on 40 reports in total, unless one source sways it", 
   // One letter apart is close enough, and a single source has nothing to leave out.
   expect(grade(true, [80, 0, 20], [6, 0, 4]).score).toBeCloseTo(78.2, 1);
   expect(grade(true, [30, 5, 5]).score).toBeCloseTo(81.25);
-  // An app that hasn’t been rechecked can’t gain a letter under the new rule.
+  // Reports collected under the old rule earn no letter, however many there are.
   expect(grade(false, [15, 4, 1], [16, 2, 2])).toMatchObject({
     score: null,
     gap: "checking",
   });
+  // oracle-change: Every app with a letter has been rechecked, so the old rule of 40 reports from one source is gone.
   expect(grade(false, [30, 5, 5], [0, 0, 39])).toEqual({
-    total: 40,
-    score: 81,
+    total: 79,
+    score: null,
+    gap: "checking",
   });
 });
 
-it("names phone app reviews for what they are and holds unchecked letters", async () => {
+it("names phone app reviews for what they are and leaves out bug reports", async () => {
   const { currentReports, feedbackSummary, benchmarkFeedback } =
     await import("./store-community-data");
   const reports = (name: string) => currentReports({ name, sources: [] });
@@ -234,13 +246,11 @@ it("names phone app reviews for what they are and holds unchecked letters", asyn
     49.2,
     1,
   );
-  // oracle-change: Photoshop has been rechecked. Todoist hasn’t.
-  const held = reports("Todoist");
-  expect(benchmarkFeedback(held.sources)).toMatchObject({
-    score: null,
-    gap: "checking",
-  });
-  expect(feedbackSummary(held).counts).toBeDefined();
+  // oracle-change: Todoist has been rechecked, so it has a letter again.
+  expect(benchmarkFeedback(reports("Todoist").sources).score).toBeCloseTo(
+    67.6,
+    1,
+  );
   // Every report about GenOffice Docs is a bug report, so nothing is left to count.
   const none = reports("GenOffice Docs");
   expect(benchmarkFeedback(none.sources)).toEqual({
@@ -720,4 +730,17 @@ it("keeps performance observations in the page when readers collapse longer char
   expect(last?.hidden).toBe(false);
   fireEvent.click(toggle);
   expect(last?.hidden).toBe(true);
+});
+
+it("has rechecked every app with enough reports for a letter", async () => {
+  const { alternatives } = await import("./store-alternatives-data");
+  const { guideScores } = await import("../../lib/store-report.server");
+  const waiting = alternatives.flatMap((guide) => {
+    const { rows, originalScores } = guideScores(guide);
+    return [
+      ...rows.map(({ app, feedbackGap }) => ({ app, feedbackGap })),
+      { app: guide.name, feedbackGap: originalScores.feedbackGap },
+    ].filter(({ feedbackGap }) => feedbackGap === "checking");
+  });
+  expect(waiting).toEqual([]);
 });

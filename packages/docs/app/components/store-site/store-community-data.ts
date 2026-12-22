@@ -1,7 +1,7 @@
 import counts from "../../../scripts/store-evidence/community/december/counts.json";
 import recounts from "../../../scripts/store-evidence/community/december/feedback-counts.json";
 import type { Feedback, Fieldwork } from "./store-fieldwork";
-import { letterGrade } from "./store-grade";
+import { display, letterGrade } from "./store-grade";
 import { evidenceUrl } from "./store-photo-report-data";
 import { notGraded } from "./store-scoring";
 
@@ -140,12 +140,6 @@ function triple(counts: number[], name: string) {
   return counts;
 }
 
-const lettersAwaitingLabelCheck = new Set<string>([
-  "Pixelmator Pro",
-  "Todoist",
-  "Super Productivity",
-]);
-
 export const feedbackMeaning =
   "This shows how positive people’s posts about the app are. People post more often when something annoys them, so scores tend to run low.";
 
@@ -166,9 +160,6 @@ export function currentReports<T extends Reports>(
         (source): Source => ({
           ...source,
           counts: triple(source.counts, name),
-          ...(lettersAwaitingLabelCheck.has(name) && {
-            graded: false as const,
-          }),
           ...("rechecked" in rest && { rechecked: true }),
         }),
       ),
@@ -258,7 +249,9 @@ export function feedbackMarkdown({
   const names = reports.sources.map(({ label }) => label).join(", ");
   return [
     [
-      score === null ? notGraded : letterGrade(score) + " (" + score + ")",
+      score === null
+        ? notGraded
+        : letterGrade(score) + " (" + display(score) + ")",
       text + (plus ? ", " + plus : ""),
       ...(names ? ["Sources: " + names] : []),
     ].join(" · "),
@@ -291,13 +284,11 @@ export function isSupportSource(label: string) {
   );
 }
 
-type Counted = Pick<Source, "label" | "counts" | "graded" | "rechecked">;
+type Counted = Pick<Source, "label" | "counts" | "rechecked">;
 /** Why there’s no letter: too few reports, a recheck underway, or sources that disagree. */
 export type FeedbackGap = "few" | "checking" | "split";
 
 const reportsNeeded = 40;
-// Turn this on to take the letter away from every app that hasn’t been rechecked.
-export const lettersNeedRecheck: boolean = false;
 
 function pool(sources: readonly Counted[]) {
   const [positive, mixed, negative] = [0, 1, 2].map((i) =>
@@ -319,34 +310,23 @@ function swayedByOneSource(sources: readonly Counted[], score: number) {
 }
 
 /**
- * The User feedback grade. A rechecked app needs 40 reports across its sources,
- * and no single source may move its letter by more than one. Until an app is
- * rechecked it keeps the letter it had, which needed 40 from one source.
+ * The User feedback grade. It needs 40 reports across the sources, collected
+ * under the current rule, and no single source may move the letter by more
+ * than one.
  */
 export function benchmarkFeedback(sources: readonly Counted[]): {
   total: number;
   score: number | null;
   gap?: FeedbackGap;
 } {
-  const all = pool(sources);
-  if (sources.some(({ rechecked }) => rechecked)) {
-    if (all.total < reportsNeeded)
-      return { total: all.total, score: null, gap: "few" };
-    return swayedByOneSource(sources, all.score)
-      ? { total: all.total, score: null, gap: "split" }
-      : all;
-  }
-  const counted = lettersNeedRecheck
-    ? []
-    : sources.filter(
-        (source) =>
-          source.graded !== false && pool([source]).total >= reportsNeeded,
-      );
-  const { total, score } = pool(counted);
-  if (total) return { total, score: Math.round(score) };
-  return {
-    total,
-    score: null,
-    gap: all.total >= reportsNeeded ? "checking" : "few",
-  };
+  const { total, score } = pool(sources);
+  const gap =
+    total < reportsNeeded
+      ? "few"
+      : !sources.some(({ rechecked }) => rechecked)
+        ? "checking"
+        : swayedByOneSource(sources, score)
+          ? "split"
+          : undefined;
+  return gap ? { total, score: null, gap } : { total, score };
 }
