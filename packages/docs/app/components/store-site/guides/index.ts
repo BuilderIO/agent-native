@@ -26,6 +26,7 @@ import { notecraft } from "./apps/notecraft";
 import { openclaw } from "./apps/openclaw";
 import { photocraft } from "./apps/photocraft";
 import { rustyfiles } from "./apps/rustyfiles";
+import { squoosh } from "./apps/squoosh";
 import { superProductivity } from "./apps/super-productivity";
 import { syncthing } from "./apps/syncthing";
 import { zen } from "./apps/zen";
@@ -46,6 +47,7 @@ import { photoshop } from "./originals/photoshop";
 import { pitch } from "./originals/pitch";
 import { pixelmator } from "./originals/pixelmator";
 import { powerpoint } from "./originals/powerpoint";
+import { tinypng } from "./originals/tinypng";
 import { todoist } from "./originals/todoist";
 import { vsCode } from "./originals/vs-code";
 import { warp } from "./originals/warp";
@@ -77,6 +79,7 @@ const originals: OriginalGuide[] = [
   pitch,
   pixelmator,
   powerpoint,
+  tinypng,
   todoist,
   vsCode,
   warp,
@@ -90,6 +93,7 @@ export const reviews: AppGuide[] = [
   appflowy,
   memos,
   notecraft,
+  squoosh,
   superProductivity,
   brave,
   rustyfiles,
