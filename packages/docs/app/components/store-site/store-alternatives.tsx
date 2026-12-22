@@ -102,7 +102,6 @@ import { reviewCopy } from "./store-review-data";
 import {
   gradeColumns,
   gradeCoverage,
-  gradeText,
   type OriginalScores,
 } from "./store-scoring";
 import { useStorePath } from "./store-site-flag";
@@ -903,7 +902,6 @@ const sectionCopy = {
   unique: "What’s unique about ",
   good: "The good",
   bad: "The bad",
-  review: "See our {{app}} breakdown",
   full: "See our full {{app}} breakdown",
   further: "Further reading",
 };
@@ -916,22 +914,18 @@ function Grades({
   shown: boolean[];
 }) {
   const grades = [0, 4, 2].flatMap((i) =>
-    shown[i + 1] ? [[gradeColumns[i + 1], product.cells[i]] as const] : [],
+    shown[i + 1] && product.cells[i]?.value != null
+      ? [[gradeColumns[i + 1], product.cells[i].value] as const]
+      : [],
   );
   if (!grades.length) return null;
   return (
     <dl className="m-0 flex flex-wrap gap-x-6 gap-y-3 text-sm">
-      {grades.map(([label, item = { value: null }]) => (
+      {grades.map(([label, value]) => (
         <div key={label} className="flex items-center gap-2">
           <dt className="text-[var(--b-text-secondary)]">{label}</dt>
           <dd className="m-0">
-            {item.value == null ? (
-              <span className="text-xs text-[var(--b-text-secondary)]">
-                {gradeText(item)}
-              </span>
-            ) : (
-              <Grade value={item.value} />
-            )}
+            <Grade value={value} />
           </dd>
         </div>
       ))}
@@ -1079,20 +1073,13 @@ function AppSections({
         const actions = (
           <>
             {app && apps.length > 1 && <StoreActions type="app" id={app.id} />}
-            {text?.review && found ? (
-              <Link to={found.path} className={link}>
+            {found && (
+              <Link to={found.path} className={outlined}>
                 {sectionCopy.full.replace("{{app}}", name)}
                 <IconArrowRight size={16} aria-hidden />
               </Link>
-            ) : (
-              review && (
-                <Link to={review.path} className={outlined}>
-                  {sectionCopy.review.replace("{{app}}", name)}
-                  <IconArrowRight size={16} aria-hidden />
-                </Link>
-              )
             )}
-            {item && !review && !text?.review && (
+            {item && !found && !text?.review && (
               <Link className={link} to={path(item.path)}>
                 {t("store.modDetail.about", { app: name })}
                 <IconArrowRight size={15} aria-hidden />
@@ -1412,6 +1399,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
       )}
       {page.locale === "en-US" && (
         <SectionNav
+          apps={products}
           sections={{
             interface: true,
             matrix: true,
