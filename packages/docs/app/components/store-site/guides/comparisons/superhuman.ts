@@ -210,8 +210,8 @@ export const superhuman: GuideData = {
     [
       "Should I keep Superhuman for read receipts?",
       "**Yes, if you depend on them.** We haven’t confirmed that Agent-Native Mail can track opens. Treat any read receipt as a hint, because the person you wrote to can block the tracking behind it.",
-      "What Superhuman’s plans include",
-      "https://superhuman.com/plans/mail",
+      "How Superhuman’s read statuses work",
+      "https://help.superhuman.com/hc/en-us/articles/46005603745293-Read-Statuses-and-Recent-Opens-Feed",
     ],
   ],
   takeaway:
