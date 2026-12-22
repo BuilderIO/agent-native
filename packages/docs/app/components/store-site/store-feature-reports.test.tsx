@@ -690,11 +690,10 @@ it("keeps extra Word checks in the same expandable matrix without a differences 
   fireEvent.click(toggle);
   expect(visible()).toHaveLength(24);
   expect(toggle.getAttribute("aria-expanded")).toBe("true");
-  expect(
-    visible().some((cell) =>
-      cell.parentElement?.id.startsWith("matrix-extra-"),
-    ),
-  ).toBe(true);
+  // oracle-change: The checked Word guide lists every feature itself, so no rows come from the extra checks.
+  expect(visible().map((cell) => cell.parentElement?.id)).toEqual(
+    grid.rows.map(({ id }) => "matrix-" + id),
+  );
   fireEvent.click(toggle);
   expect(visible()).toHaveLength(7);
   // oracle-change: All comparisons keep the full feature set and retire the differences filter.
