@@ -211,7 +211,7 @@ export const googleChrome: GuideData = {
   questions: [
     [
       "Can I bring everything with me?",
-      "Bookmarks and history move easily. Both browsers import them straight from Chrome. Extensions follow you to Brave. For Zen, look for a Firefox version of each one before you decide. **Start with your password manager and any work sign-in tool**, since those are the ones that can stop you. Passwords saved in your Google Account take one extra step. In Chrome, open Google Password Manager, then Settings, and choose Download file beside Export Passwords. Import that file into the new browser, then delete it. It’s readable by anyone who opens it. Your phone is the part people forget. **If you want bookmarks and tabs to match everywhere, use the same browser on both.** Brave can do that. Zen can’t, although it can sync with Firefox on your phone.",
+      "Bookmarks and history move easily. Both browsers import them straight from Chrome.\n\nExtensions follow you to Brave. For Zen, look for a Firefox version of each one before you decide. **Start with your password manager and any work sign-in tool**, since those are the ones that can stop you.\n\nPasswords saved in your Google Account take one extra step. In Chrome, open Google Password Manager, then Settings, and choose Download file beside Export Passwords. Import that file into the new browser, then delete it. It’s readable by anyone who opens it.\n\nYour phone is the part people forget. **If you want bookmarks and tabs to match everywhere, use the same browser on both.** Brave can do that. Zen can’t, although it can sync with Firefox on your phone.",
       "Google’s steps for exporting passwords",
       "https://support.google.com/chrome/answer/95606",
     ],

@@ -33,4 +33,5 @@ export const arc: OriginalGuide = {
   ],
   guideLink: "Best Arc alternatives",
   studies: [],
+  discontinued: true,
 };

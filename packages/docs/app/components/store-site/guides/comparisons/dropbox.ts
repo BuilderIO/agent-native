@@ -172,13 +172,13 @@ export const dropbox: GuideData = {
   questions: [
     [
       "Is it safe to rely on?",
-      "Dropbox protects you from most accidents without being asked. **Deleted files wait 30 days on Basic and Plus**, 180 days on Professional and Standard, and a year on the larger team plans. Syncthing starts with no safety net. **Delete a photo on one computer and it disappears from the others too.** Turn on file versioning for every folder that matters, on every device, before you add anything. Then remember where to look: the computer where you deleted a file keeps no copy, but the others do if versioning is on there. Neither one replaces a real backup. If you leave Dropbox, set one up on the same day.",
+      "Dropbox protects you from most accidents without being asked. **Deleted files wait 30 days on Basic and Plus**, 180 days on Professional and Standard, and a year on the larger team plans.\n\nSyncthing starts with no safety net. **Delete a photo on one computer and it disappears from the others too.** Turn on file versioning for every folder that matters, on every device, before you add anything. Then remember where to look: the computer where you deleted a file keeps no copy, but the others do if versioning is on there.\n\nNeither one replaces a real backup. If you leave Dropbox, set one up on the same day.",
       "Syncthing’s guide to file versioning",
       "https://docs.syncthing.net/users/versioning.html",
     ],
     [
       "What do they cost?",
-      "Dropbox Basic is free, with 2 GB for three devices. Plus has 2 TB for one person at $9.99 a month paid yearly, or $11.99 paid monthly. Standard starts at 3 TB for a team, at $15 a person each month, paid yearly. Syncthing is free for any use. **The real cost is a computer that stays on**, if you want your devices to catch up at any hour. An old laptop or a small home server will do.",
+      "Dropbox Basic is free, with 2 GB for three devices. Plus has 2 TB for one person at $9.99 a month paid yearly, or $11.99 paid monthly. Standard starts at 3 TB for a team, at $15 a person each month, paid yearly.\n\nSyncthing is free for any use. **The real cost is a computer that stays on**, if you want your devices to catch up at any hour. An old laptop or a small home server will do.",
       "Dropbox plans",
       "https://www.dropbox.com/plans",
     ],

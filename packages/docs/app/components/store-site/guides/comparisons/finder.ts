@@ -193,7 +193,7 @@ export const finder: GuideData = {
   questions: [
     [
       "Can I trust it with my files?",
-      "Finder has decades behind it, and it’s the safe choice for anything you can’t replace. RustyFiles deserves more care. **Use it to look, sort and rename, and check the result after a big copy or a ZIP.** Keep a backup, as you should with any file manager. When you move something important, count the files at the other end before you delete the first copy. Download it only from the Store, from rustyfiles.com or from its GitHub page. Its maker warns that a lookalike site, rustyfiles.org, hands out a copy with a hidden cryptocurrency miner.",
+      "Finder has decades behind it, and it’s the safe choice for anything you can’t replace.\n\nRustyFiles deserves more care. **Use it to look, sort and rename, and check the result after a big copy or a ZIP.** Keep a backup, as you should with any file manager. When you move something important, count the files at the other end before you delete the first copy.\n\nDownload it only from the Store, from rustyfiles.com or from its GitHub page. Its maker warns that a lookalike site, rustyfiles.org, hands out a copy with a hidden cryptocurrency miner.",
       "RustyFiles’ source and releases",
       "https://github.com/gelenmedya/rustyfiles",
     ],

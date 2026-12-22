@@ -1,4 +1,7 @@
-import { alternativesGuide } from "../components/store-site/guides";
+import {
+  alternativesGuide,
+  originalGuide,
+} from "../components/store-site/guides";
 import {
   alternatives,
   type Comparison,
@@ -252,6 +255,7 @@ export function guideScores(guide: Comparison) {
     performance: ratio ? 100 / ratio : null,
     feedback: benchmarkFeedback(products.at(original)?.sources ?? []).score,
     compares: comparesFiles(guide.slug),
+    discontinued: originalGuide(guide.slug)?.discontinued,
   };
   return { rows, fieldwork, grid, original, originalScores };
 }

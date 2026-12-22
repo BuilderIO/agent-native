@@ -15,6 +15,7 @@ export const benchmarkFields = [
   "User feedback",
 ];
 export const notGraded = "Not yet graded";
+export const discontinued = "No longer available";
 export const doesNotApply = "Doesn’t apply";
 
 const noFiles = new Set([
@@ -76,11 +77,13 @@ export type OriginalScores = {
   performance: number | null;
   feedback: number | null;
   compares: boolean;
+  discontinued?: boolean | undefined;
 };
 export type GradeValue = {
   value: number | null | undefined;
   grade?: string | undefined;
   applies?: boolean;
+  gone?: boolean | undefined;
 };
 export type ProductGrades = { overall: number | null; cells: GradeValue[] };
 export const gradeColumns = [
@@ -95,14 +98,15 @@ export const gradeColumns = [
 export function originalValues(
   scores: OriginalScores | undefined,
 ): ProductGrades {
+  const gone = scores?.discontinued;
   return {
     overall: null,
     cells: [
-      { value: null },
+      { value: null, gone },
       { value: null, applies: scores?.compares ?? true },
-      { value: scores?.performance },
+      { value: scores?.performance, gone },
       { value: scores?.feedback },
-      { value: null },
+      { value: null, gone },
     ],
   };
 }
@@ -159,11 +163,13 @@ export function gradeCoverage(products: ProductGrades[]) {
   };
 }
 
-export function gradeText({ value, grade, applies }: GradeValue) {
+export function gradeText({ value, grade, applies, gone }: GradeValue) {
   return value == null
-    ? applies === false
-      ? doesNotApply
-      : notGraded
+    ? gone
+      ? discontinued
+      : applies === false
+        ? doesNotApply
+        : notGraded
     : (grade ?? letterGrade(value)) + " · " + display(value) + "/100";
 }
 
