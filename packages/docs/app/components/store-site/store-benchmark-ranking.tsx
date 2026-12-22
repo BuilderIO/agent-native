@@ -1,9 +1,8 @@
 import { useState } from "react";
 
-import { alternativesPath } from "./store-alternatives-data";
+import { benchmarkHref } from "./benchmark-pages";
 import { storeApps } from "./store-content";
 import { Grade, display } from "./store-grade";
-import { reviewFor } from "./store-review-data";
 import {
   benchmarkFields,
   defaults,
@@ -77,9 +76,7 @@ export function Ranking({
     return {
       ...r,
       icon,
-      href:
-        (r.slug === "photoshop" ? reviewFor(r.id)?.path : undefined) ??
-        path(alternativesPath + r.slug + "/") + "#score-" + r.id,
+      href: benchmarkHref(r, path),
     };
   });
   return (

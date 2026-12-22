@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import type { AgentWebPage } from "../../../core/src/agent-web/index";
 import { sitePathForLocale, type DocsLocale } from "../components/docs-locale";
 import {
+  benchmarkHref,
   benchmarkIndex,
   benchmarkMethodology,
   codingStudy,
@@ -72,7 +73,6 @@ import {
 import { recommendations } from "../components/store-site/store-recommendations";
 import {
   reviewCopy,
-  reviewFor,
   reviews,
 } from "../components/store-site/store-review-data";
 import { benchmarkFields } from "../components/store-site/store-scoring";
@@ -340,9 +340,9 @@ export function buildAlternativesPages(
                       link(
                         row.app,
                         url(
-                          (slug === "photoshop"
-                            ? reviewFor(row.id)?.path
-                            : undefined) ?? "/apps/store/" + row.id + "/",
+                          slug === "photoshop"
+                            ? benchmarkHref(row)
+                            : "/apps/store/" + row.id + "/",
                         ),
                       ),
                     "",

@@ -35,6 +35,14 @@ async function showGuide(slug: string) {
   return show(<StoreAlternatives page={page} />);
 }
 
+it("rejects a Photoshop benchmark without a dedicated review", () => {
+  const row = benchmarkRows().find(({ id }) => id === "figcraft");
+  if (!row) throw new Error("Missing FigCraft fixture");
+  expect(() =>
+    show(<StoreBenchmarks rows={[{ ...row, slug: "photoshop" }]} />),
+  ).toThrow("Missing Photoshop review for figcraft");
+});
+
 // oracle-change: Both chart and ranking link to the measured app within a single comparison guide.
 it.each([390, 1440])(
   "links each bar and row directly to its study at %ipx",

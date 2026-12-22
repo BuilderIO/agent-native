@@ -45,6 +45,7 @@ import {
 import { isRedirectedDocsPath } from "./components/docs-slug-redirects";
 import { methodologyMarkdown } from "./components/store-site/benchmark-methodology";
 import {
+  benchmarkHref,
   benchmarkIndex,
   benchmarkMethodology,
   codingStudy,
@@ -58,7 +59,6 @@ import {
   buildStorePages,
   buildModPages,
 } from "./components/store-site/store-pages";
-import { reviewFor } from "./components/store-site/store-review-data";
 import enUS from "./i18n/en-US";
 import { LEGAL_POLICY_METADATA } from "./legal-policy-list";
 import {
@@ -814,8 +814,7 @@ function benchmarkPages() {
         benchmarkIndex.description,
         "",
         ...benchmarkRows().map(
-          ({ app, original, slug, id }) =>
-            `- [${app} vs. ${original}](${(slug === "photoshop" ? reviewFor(id)?.path : undefined) ?? alternativesPath + slug + "/#score-" + id})`,
+          (row) => `- [${row.app} vs. ${row.original}](${benchmarkHref(row)})`,
         ),
         "",
         `- [${benchmarkMethodology.title}](${benchmarkMethodology.path})`,
