@@ -214,10 +214,10 @@ it("updates the ranking without inventing scores for apps with no weighted evide
       .getByRole("link", { name: (name) => name.startsWith(app + ", ") })
       .querySelector(":scope > span:nth-child(3)")?.textContent;
   expect(weights()).toEqual([40, 20, 20, 10, 10]);
-  // oracle-change: Brave is no longer timed, so Zed, which has every grade, covers the weights.
-  const zedScore = score("Zed");
+  // oracle-change: Brave is no longer timed, so DBeaver, which has every grade, covers the weights.
+  const dbeaverScore = score("DBeaver");
   // oracle-change: An app without a measured performance score has no overall score.
-  expect(zedScore).toMatch(/^[A-D]\d/);
+  expect(dbeaverScore).toMatch(/^[A-D]\d/);
   // oracle-change: An app without enough user reports has no overall score either.
   expect(score("PhotoCraft")).toBe("Not yet graded");
   expect(score("GridCraft")).toBe("Not yet graded");
@@ -225,9 +225,9 @@ it("updates the ranking without inventing scores for apps with no weighted evide
     target: { value: "100" },
   });
   expect(weights()).toEqual([0, 0, 0, 0, 100]);
-  const zed = rows.find((r) => r.app === "Zed");
-  if (!zed) throw Error("Zed missing");
-  expect(score("Zed")).toBe("C" + zed.feedback);
+  const dbeaver = rows.find((r) => r.app === "DBeaver");
+  if (!dbeaver) throw Error("DBeaver missing");
+  expect(score("DBeaver")).toBe("C" + dbeaver.feedback);
   expect(score("GridCraft")).toBe("Not yet graded");
   fireEvent.change(view.getByRole("slider", { name: "Compatibility" }), {
     target: { value: "100" },
@@ -243,10 +243,10 @@ it("updates the ranking without inventing scores for apps with no weighted evide
   }
   // oracle-change: Compositor skipped two graded tasks, so it stays ungraded.
   expect(score("Compositor")).toBe("Not yet graded");
-  expect(score("Zed")).toBe("A99.2");
+  expect(score("DBeaver")).toBe("A100");
   fireEvent.click(view.getByRole("button", { name: "Reset" }));
   expect(weights()).toEqual([40, 20, 20, 10, 10]);
-  expect(score("Zed")).toBe(zedScore);
+  expect(score("DBeaver")).toBe(dbeaverScore);
 });
 
 it("switches OpenPencil screenshots, captions and full-size links together", async () => {
