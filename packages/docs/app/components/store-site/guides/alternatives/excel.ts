@@ -7,7 +7,7 @@ export const excelAlternatives: AlternativesGuide = {
   overview:
     "**GridCraft is the one you won’t have to relearn.** LibreOffice Calc and GenOffice Sheets each come with a full office suite. Univer Sheets is the odd one out: it’s for people building a spreadsheet into something else.",
   heroNote:
-    "Univer Sheets can’t open the file, so we rebuilt its planner by hand.",
+    "Univer Sheets can’t open the file, so we rebuilt its planner with code.",
   original: {
     intro:
       "The original, from Microsoft: **the spreadsheet every other one gets measured against**, and still the only one here with everything on our list.",
@@ -16,7 +16,7 @@ export const excelAlternatives: AlternativesGuide = {
         src: "/store-preview/guides/excel/dash-excel.webp",
         alt: "Microsoft’s Project Planner template open in Microsoft Excel",
         caption:
-          "Microsoft’s own Project Planner template in **Excel**. The colored bars are drawn by rules that follow the dates.",
+          "Microsoft’s own Project Planner template in **Excel**. The colored bars are drawn by rules that follow the plan’s numbers.",
       },
       {
         src: "/store-preview/guides/excel/excel-dashboard.webp",
@@ -163,11 +163,12 @@ export const excelAlternatives: AlternativesGuide = {
           "Open GridCraft and **your hands already know where to go**, because the tabs, ribbon and formula bar sit where Excel puts them. It’s only months old, though, so keep a backup of anything that matters.",
         good: [
           "**It goes well past the basics.** Flash Fill and Forecast Sheet are here, and so are PivotTables, with some limits.",
-          "**Most files should still open in Excel.** Excel opened the workbooks we saved without a repair message, and their formulas kept working. People do report trouble with pictures placed inside cells: Excel had to repair those workbooks or couldn’t open them, and one person lost every picture. GridCraft’s own list of known problems says some PivotTables also break when it saves. People describe lost fields, or plain numbers that no longer update.",
+          "**Most files should still open in Excel.** Excel opened the workbooks we saved from GridCraft’s web version without a repair message, and their formulas kept working.",
           "**You can add what’s missing.** Pick a ready-made mod, or describe a change and have an agent build it.",
         ],
         bad: [
-          "**It can change a workbook someone designed.** Some charts come out differently, custom table colors can disappear for good, and some cells can turn black in Excel. Text can vanish too, if part of a cell had its own color. It happened to the state names in a census table we tried.",
+          "**It can change a workbook someone designed.** Some charts come out differently, custom table colors can disappear for good, and some cells can turn black in Excel. Text can vanish too, if part of a cell had its own color. It happened to the state names in a census table we saved from GridCraft’s web version.",
+          "**Pictures inside cells and some PivotTables can break when it saves.**",
           "**Some reported bugs can cost you work.** Deleting rows while a filter is on also deletes the hidden ones, so clear the filter first. One person lost work when GridCraft closed without asking to save.",
           "**Saving can be awkward.** People say it keeps asking them to save CSV files. In GridCraft’s own Mac app, Save As can also leave out XLSX or close the app. The version in our Store does save XLSX.",
           "**There are no Excel macros, Power Query or live co-editing.** If your team works in one file together, this isn’t the app for it.",
@@ -274,7 +275,7 @@ export const excelAlternatives: AlternativesGuide = {
           src: "/store-preview/guides/excel/dash-libreoffice.webp",
           alt: "The same Project Planner file open in LibreOffice Calc",
           caption:
-            "The same Excel file opened in **LibreOffice Calc**. The bars and dates carry over, under a different set of toolbars.",
+            "The same Excel file opened in **LibreOffice Calc**. The bars and numbers carry over, under a different set of toolbars. Striped bars are filled in solid here too.",
         },
       ],
       review: {
@@ -286,7 +287,7 @@ export const excelAlternatives: AlternativesGuide = {
           "**It’s less eager to make dates.** Type a part number like 1-2 and it stays 1-2. Every other app here turned it into a date.",
         ],
         bad: [
-          "**Sending files back to Excel is the risk.** Excel asked to repair some of the workbooks we saved, so open the copy there before you send it.",
+          "**Sending files back to Excel is the risk.** Excel asked to repair some of the workbooks we saved with LibreOffice’s command-line tool, so open your copy there before you send it.",
           "**People call the interface clunky and dated.** Those used to Excel also say the change slows them down.",
           "**Some newer charts don’t work.** A Pareto chart stayed blank in our test, and a funnel chart came out slanted.",
         ],
@@ -335,7 +336,7 @@ export const excelAlternatives: AlternativesGuide = {
           },
           {
             q: "Do Excel macros really run in LibreOffice Calc?",
-            a: "Some do. LibreOffice supports part of Excel’s macro language, but it blocks most macros until you set Macro Security to Medium in its Security settings. After that it asks before running one, so say yes only for files you trust. It kept the macros in the workbook we saved, but rewrote them on the way. We haven’t checked that they still run in Excel, so keep the original.",
+            a: "Some do. LibreOffice supports part of Excel’s macro language, but it blocks most macros until you set Macro Security to Medium in its Security settings. After that it asks before running one, so say yes only for files you trust. LibreOffice’s command-line tool kept the macros in the workbook we saved, but rewrote them on the way. We haven’t checked that they still run in Excel, so keep the original.",
             sources: [
               [
                 "LibreOffice on Microsoft Office files",
@@ -443,9 +444,9 @@ export const excelAlternatives: AlternativesGuide = {
       slides: [
         {
           src: "/store-preview/guides/excel/dash-univer.webp",
-          alt: "The Project Planner rebuilt by hand in Univer Sheets",
+          alt: "The Project Planner rebuilt in Univer Sheets",
           caption:
-            "The planner rebuilt in **Univer Sheets**. The open-source version can’t open the Excel file, so we entered the data and colored the cells ourselves.",
+            "The planner rebuilt in **Univer Sheets**. The open-source version can’t open the Excel file, so we put in the data and colors with code.",
         },
       ],
       review: {

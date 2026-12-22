@@ -56,7 +56,7 @@ export const searchDescriptions: Partial<Record<string, string>> = {
   "google-photos":
     "Immich suits a private photo library on your own Linux computer. Keep Google Photos if you want your phone backed up without running a server.",
   "google-sheets":
-    "Univer Sheets suits a private budget on your own computer. Keep Google Sheets for editing together, seeing who changed what and working with Excel files.",
+    "GridCraft suits spreadsheets only you use. Univer Sheets suits developers building an app. Stay with Google Sheets if your team edits together.",
   illustrator:
     "VectorCraft suits logos and print PDFs. SVG-Edit suits simple SVG files in a browser. Keep Illustrator if someone else needs to edit your AI files.",
   indesign:

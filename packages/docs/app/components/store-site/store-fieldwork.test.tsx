@@ -185,79 +185,7 @@ it("separates the CSV save from database query speed", () => {
   expect(speedRatios(data.grid.apps, csv)).toEqual([null, null]);
 });
 
-// oracle-change: The December 21 study matched the local Store build and Google Sheets on both selections.
-it("grades only the two matched selections, excluding separate formula runs", () => {
-  const data = storeFieldwork("en-US", "google-sheets");
-  assert.isDefined(data?.grid);
-  assert.isDefined(data.trial);
-  expect(speedRatios(data.grid.apps, data.trial)).toEqual([
-    expect.closeTo((1 + 24.75 / 22.35) / 2, 4),
-    expect.closeTo((23.8 / 13.65 + 1) / 2, 4),
-  ]);
-});
-
-it.each([
-  [
-    "google-sheets",
-    [
-      "2,663 / 4 of 4",
-      "780 / 4 of 4",
-      "65.05 / 6 of 6",
-      "64.55 / 6 of 6",
-      "120.35 / 6 of 6",
-      "69.55 / 6 of 6",
-      "53.9 / 6 of 6",
-      "92.9 / 6 of 6",
-      "17.26 / 6 of 6",
-      "78.93 / 6 of 6",
-      "139.5 / 6 of 6",
-      "17.07 / 6 of 6",
-    ],
-  ],
-] as const)(
-  "shows each %s task separately with verified attempts",
-  (slug, expected) => {
-    const data = storeFieldwork("en-US", slug);
-    assert.isDefined(data?.trial);
-    assert.isDefined(data.grid);
-    const view = render(
-      <WorkflowTrial trial={data.trial} names={data.grid.apps} />,
-    );
-    // oracle-change: The chart now covers the verified local build.
-    expect(view.getByRole("heading").textContent).toBe(
-      "Selecting cells in Google Sheets and Univer Sheets",
-    );
-    const matched = matchedTasks(data.grid.apps, data.trial);
-    expect(view.queryAllByRole("figure")).toHaveLength(1);
-    expect(view.container.querySelectorAll("[style*=width]")).toHaveLength(4);
-    for (const value of view.getAllByRole("definition")) {
-      expect(value.closest("details")).toBeNull();
-    }
-    expect(data.trial).not.toHaveProperty("local");
-    expect(view.container.textContent).toMatch(
-      /These additional tasks lack matching runs across all apps/,
-    );
-    expect(
-      view.getAllByRole("term", { hidden: true }).map((el) => el.textContent),
-    ).toEqual(
-      data.trial.runs.flatMap(({ app, tasks }) =>
-        tasks
-          .filter(({ task }) => !matched.some((row) => row.task === task))
-          .map(() => expect.stringContaining(app)),
-      ),
-    );
-    expect(
-      view
-        .getAllByRole("definition", { hidden: true })
-        .map((el) => el.textContent),
-    ).toEqual(
-      expected.map(
-        (pair) => pair.replace(" / ", " ms median") + " attempts verified",
-      ),
-    );
-  },
-);
-
+// oracle-change: The checked Google Sheets guide leaves out the old cell-selection timings.
 // oracle-change: The checked Word and Google Docs guides dropped the old WordCraft timings.
 it("publishes no WordCraft timings on the Word and Google Docs guides", () => {
   for (const slug of ["word", "google-docs"]) {
@@ -515,34 +443,6 @@ it("grades only the two shared database diagram tasks", () => {
   );
   expect(within(view.getByRole("figure")).getByText("555.14 ms")).toBeTruthy();
 });
-
-it.each([
-  [
-    "google-sheets",
-    [
-      [13.65, 23.8],
-      [24.75, 22.35],
-    ],
-  ],
-] as const)(
-  "compares only the two repeated interface tasks for %s",
-  (slug, expected) => {
-    const data = storeFieldwork("en-US", slug);
-    assert.isDefined(data?.grid);
-    assert.isDefined(data.trial);
-    const rows = matchedTasks(data.grid.apps, data.trial);
-    expect(rows.map((row) => row.values)).toEqual(
-      expected.map((values) => values.map((value) => expect.closeTo(value, 4))),
-    );
-    for (const app of data.grid.apps) {
-      const tasks = data.trial.runs.find((run) => run.app === app)?.tasks;
-      for (const row of rows)
-        expect(tasks?.find((item) => item.task === row.task)?.ms).toHaveLength(
-          6,
-        );
-    }
-  },
-);
 
 it("keeps five verified fits per app without grading Lucidchart navigation", () => {
   // oracle-change: The checked guide leaves these timings out, so this reads the recorded runs.
