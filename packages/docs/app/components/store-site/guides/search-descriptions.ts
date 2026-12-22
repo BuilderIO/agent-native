@@ -11,16 +11,16 @@ export const searchDescriptions: Partial<Record<string, string>> = {
   acrobat:
     "PdfCraft suits reading, commenting, combining and filling in PDFs. Keep Acrobat to redact anything sensitive, rewrite text or turn a PDF into a Word file.",
   "after-effects":
-    "EffectCraft suits titles you animate by hand. HyperFrames suits charts and titles you build in code. Keep After Effects if clients revise your AEP files.",
+    "EffectCraft suits titles you animate by hand. HyperFrames suits charts made with code and a command line. Keep After Effects if clients revise your AEP files.",
   amplitude:
     "PostHog suits engineers who want the source code and error tracking too. Amplitude suits product and marketing teams, and its free plan covers more events.",
   "apple-notes":
     "Memos suits a private stream of notes on your own server. AFFiNE suits people with Windows or Android too. Most people with an iPhone and a Mac can stay.",
-  arc: "Arc has stopped working. Zen comes closest and can import your spaces and pinned tabs. Brave suits people who want to keep their Chrome extensions.",
+  arc: "Arc has stopped working, but keep it installed so Zen can import your spaces and pinned tabs. Brave suits people who want to keep their Chrome extensions.",
   audition:
     "Audacity suits recording and cleaning up speech. SoundCraft suits mixing narration with music. Keep Audition if you rely on your usual plug-ins.",
   autocad:
-    "CADCraft suits 2D plans you share as DXF files. Keep AutoCAD if you work with DWG files, which CADCraft’s Store version can’t open or save.",
+    "CADCraft suits 2D plans you share as DXF files. Keep AutoCAD if you work with DWG files, which the CADCraft version in our store can’t open or save.",
   capcut:
     "FilmCraft suits interviews and screen recordings you cut on a computer. Keep CapCut for automatic captions and making videos on your phone.",
   chatgpt:
@@ -48,13 +48,13 @@ export const searchDescriptions: Partial<Record<string, string>> = {
   gmail:
     "Agent-Native Mail adds custom tabs, reminders and an assistant to your Gmail account. Keep to Gmail if its filters already keep your inbox calm.",
   "google-calendar":
-    "Agent-Native Calendar suits people who want free booking links on top of Google Calendar. Google Calendar alone is enough if you charge for appointments.",
+    "Agent-Native Calendar suits people who want free booking links on top of Google Calendar. Keep using Google’s own booking pages if you charge for appointments.",
   "google-chrome":
     "Brave suits people who want ads blocked and most of their extensions kept. Zen suits people with a lot of tabs. Keep Chrome if you rely on Google sync.",
   "google-docs":
     "WordCraft suits writing offline and reviewing separate Word files. Keep Google Docs if people write together or you need to see who changed what.",
   "google-photos":
-    "Immich suits a private photo library on your own computer. Keep Google Photos if you want your phone backed up without running a server.",
+    "Immich suits a private photo library on your own Linux computer. Keep Google Photos if you want your phone backed up without running a server.",
   "google-sheets":
     "Univer Sheets suits a private budget on your own computer. Keep Google Sheets for editing together, seeing who changed what and working with Excel files.",
   illustrator:
@@ -76,9 +76,9 @@ export const searchDescriptions: Partial<Record<string, string>> = {
   omnigraffle:
     "Graphviz Online suits networks you want arranged for you. Keep OmniGraffle if you place shapes by hand or draw across several pages.",
   onenote:
-    "NoteCraft suits notes kept as files on your computer, and it opens OneNote notebooks. AFFiNE suits a fresh start. Keep OneNote for handwriting or your phone.",
+    "NoteCraft keeps notes as files on your computer and opens OneNote notebooks. AFFiNE suits a fresh start. Keep OneNote for handwriting or notes on your phone.",
   outlook:
-    "MailCraft’s Store version is a demo with sample mail, so you can look around before you decide. Keep Outlook to send and receive real mail.",
+    "The MailCraft version in our store is a demo with sample mail, so you can look around before you decide. Keep Outlook to send and receive real mail.",
   photoshop:
     "PhotoCraft suits most people leaving Photoshop. Compositor is a simpler editor for newer Macs. Keep Photoshop for plug-ins, actions and Smart Object mockups.",
   pitch:
@@ -94,23 +94,23 @@ export const searchDescriptions: Partial<Record<string, string>> = {
   solidworks:
     "SolidCraft suits designing your own parts and sharing them as STEP or STL. Keep SolidWorks for existing assemblies, which SolidCraft can’t open.",
   "substance-3d-designer":
-    "MaterialCraft suits making a finished material on a Mac. Keep Substance Designer if other artists need SBSAR files with controls they can adjust.",
+    "MaterialCraft suits a surface with a fixed look, made on a Mac. Keep Substance Designer if other artists need SBSAR files with controls they can adjust.",
   "substance-3d-painter":
     "TextureCraft suits painting a new 3D model. Keep Substance Painter for existing SPP projects, which TextureCraft can’t open.",
   superhuman:
     "Agent-Native Mail suits Gmail users who want split inboxes and shortcuts for free. Keep Superhuman for Microsoft 365 mail or automatic draft replies.",
   tableplus:
-    "DBeaver suits people who want a free database app and diagrams of just the tables they pick. Keep TablePlus if its saved connections already do the job.",
+    "DBeaver suits people who want a free database app and diagrams of just the tables they pick. Keep TablePlus if you’d rather not set up your connections again.",
   tinypng:
     "Squoosh suits photos that have to stay on your device. TinyPNG is easier when you have a whole batch of images to shrink.",
   tldraw:
     "Excalidraw suits quick diagrams with labeled arrows and private live sketching. Keep tldraw for boards with several pages or guests who should only look.",
   todoist:
-    "Super Productivity suits people who track their time or plan their day. Vikunja suits shared projects on your own server. Keep Todoist for your phone.",
+    "Super Productivity suits people who track their time. Vikunja suits shared projects on your own server. Keep Todoist if you add most tasks from your phone.",
   typora:
     "StackEdit suits people who like their Markdown beside the finished page. Typora suits people who’d rather edit the finished page directly.",
   "vs-code":
-    "Zed suits people who find VS Code slow or crowded. VS Code (OSS) suits people who like VS Code and want one they can change. Neither has every extension.",
+    "Zed suits people who find VS Code slow or crowded, but it can’t run VS Code’s extensions. VS Code (OSS) suits people who want a VS Code they can change.",
   warp: "Ghostty suits people who want a quiet terminal with no account. Keep Warp if you work on Windows, use its command blocks or want AI close by.",
   word: "WordCraft suits writing reports and reviewing separate copies. Keep Word if several people edit at once or your templates run macros.",
 };
