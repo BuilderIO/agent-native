@@ -4235,6 +4235,7 @@ const AgentKitAssistantChatBody = forwardRef<
         );
       } catch (error) {
         withdrawAgentChatComposerSubmit(announced);
+        rememberServerSetupRefusal(error);
         dispatchSetupRequiredEvent(error, props.tabId, threadId);
         throw error;
       } finally {
@@ -4249,6 +4250,7 @@ const AgentKitAssistantChatBody = forwardRef<
       beginSubmittedMessage,
       dispatch,
       isThreadRunning,
+      rememberServerSetupRefusal,
       props.composerDisabled,
       props.composerSubmissionDisabled,
       props.tabId,

@@ -9302,6 +9302,45 @@ describe("AgentKitAssistantChat host behavior", () => {
     expect(container.querySelector('[data-notice="queue-failed"]')).toBeNull();
   });
 
+  it("remembers a server-confirmed refusal from a composer submission", async () => {
+    chatMocks.readiness = {
+      canChat: false,
+      missing: false,
+      setupHint: false,
+      answerRevision: 1,
+      state: "unavailable",
+    };
+    const startRun = vi.fn<AgentTransport["startRun"]>().mockRejectedValue(
+      Object.assign(new Error("Setup required"), {
+        code: "AGENT_CHAT_AI_SETUP_REQUIRED",
+        state: "missing",
+        status: 403,
+      }),
+    );
+    chatMocks.useRealChat = true;
+    chatMocks.useRealRoot = true;
+    await useRealComposer(startRun);
+    await mount(baseProps());
+
+    await act(async () => {
+      await expect(
+        chatMocks.composerProps.onSubmit("Send a message", [], [], {
+          intent: "immediate",
+        }),
+      ).rejects.toMatchObject({
+        code: "AGENT_CHAT_AI_SETUP_REQUIRED",
+        state: "missing",
+      });
+      await flush();
+    });
+
+    expect(
+      container.querySelector('[data-testid="builder-setup-card"]'),
+    ).not.toBeNull();
+    expect(chatMocks.setupCardProps).toMatchObject({ attached: true });
+    expect(chatMocks.providerGateProps).toBeNull();
+  });
+
   it("uses a server-confirmed missing refusal to update an unavailable setup card", async () => {
     chatMocks.thread.messages = [
       {
