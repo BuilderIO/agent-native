@@ -1,6 +1,6 @@
 import { getAppConfig } from "../app-config/index.js";
-import { BUILDER_RETIRED_MODEL_ALIASES } from "./model-version.js";
 import { BUILDER_MODEL_CONFIG } from "./model-config.js";
+import { BUILDER_RETIRED_MODEL_ALIASES } from "./model-version.js";
 
 const DEFAULT_BUILDER_GATEWAY_BASE_URL =
   "https://api.builder.io/agent-native/gateway/v1";
