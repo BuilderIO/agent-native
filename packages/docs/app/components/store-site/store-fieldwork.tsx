@@ -1,3 +1,4 @@
+import { guideData } from "./guides/comparisons";
 import { TimingChart, TimingSection } from "./store-editor-timing";
 import { Highlights } from "./store-highlights";
 import {
@@ -111,7 +112,8 @@ export function speedRatios(
   slug?: string,
   extras: readonly Trial[] = [],
 ) {
-  if (!trial && slug === "vs-code") return names.map(studyRatio);
+  if (!trial && slug === "vs-code" && !guideData(slug))
+    return names.map(studyRatio);
   if (trial?.unranked) return names.map(() => null);
   const rows = trial ? gradedTasks(names, trial, extras) : [];
   return names.map((name) => {

@@ -52,7 +52,7 @@ export function StoreReview({
   originalScores,
   grid,
   trials,
-  feedback = [],
+  feedback,
   speeds,
   related,
 }: ReturnType<typeof reviewReport>) {
@@ -71,19 +71,25 @@ export function StoreReview({
     return item ? [{ ...product, item }] : [];
   });
   const windows = pairs?.windows ?? [review.window, original.window];
+  const timings =
+    trial && original.performance && review.performance
+      ? {
+          trial,
+          text: { ...original.performance, ...review.performanceText },
+          summary: review.performance,
+        }
+      : undefined;
   const editors = [
     {
       name: app.name,
       icon: "/store-preview/icons/" + app.icon,
       shot: windows[0],
-      alt: windows[0].alt,
       slides: pairs ? [pairs.slides[0]] : review.slides,
     },
     {
       name: original.name,
       icon: original.icon,
       shot: windows[1],
-      alt: windows[1].alt,
       slides: pairs
         ? [pairs.slides[1]]
         : [...original.slides].sort(
@@ -119,7 +125,11 @@ export function StoreReview({
                 )}
               </div>
             </div>
-            <EditorWindows windows={editors} />
+            <EditorWindows
+              windows={editors.flatMap(({ name, icon, shot }) =>
+                shot ? [{ name, icon, shot, alt: shot.alt }] : [],
+              )}
+            />
           </header>
           <GradeTable
             products={[
@@ -144,7 +154,7 @@ export function StoreReview({
               interface: true,
               matrix: true,
               "file-compatibility": true,
-              performance: Boolean(trial),
+              performance: Boolean(timings),
               prices: true,
               reports: reports.length > 0,
               development: Boolean(development(review.name)),
@@ -200,13 +210,11 @@ export function StoreReview({
               </a>
             </section>
           )}
-          {trial && (
+          {timings && (
             <EditorPerformance
-              trial={trial}
+              {...timings}
               extras={extras}
               slug={review.id}
-              text={{ ...original.performance, ...review.performanceText }}
-              summary={review.performance}
               speeds={speeds}
             />
           )}
@@ -258,7 +266,7 @@ export function StoreReview({
           />
           <HowWeGrade>
             <p className={text}>{review.edition}</p>
-            <p className={text}>{review.feedback}</p>
+            {review.feedback && <p className={text}>{review.feedback}</p>}
             {review.method?.map((parts, i) => (
               <p
                 key={i}
@@ -267,15 +275,17 @@ export function StoreReview({
                 <InlineText parts={parts} />
               </p>
             ))}
-            <a
-              className={link}
-              href={evidenceUrl.replace(
-                "README.md",
-                "fieldwork/visual/README.md#" + review.proof,
-              )}
-            >
-              {copy.proof}
-            </a>
+            {review.proof && (
+              <a
+                className={link}
+                href={evidenceUrl.replace(
+                  "README.md",
+                  "fieldwork/visual/README.md#" + review.proof,
+                )}
+              >
+                {copy.proof}
+              </a>
+            )}
           </HowWeGrade>
         </GridInner>
       </PageSection>

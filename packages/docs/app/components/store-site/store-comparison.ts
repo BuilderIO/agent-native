@@ -1,6 +1,7 @@
 import type en from "../../i18n/en-US";
 import type { DocsLocale } from "../docs-locale";
 import { alternativesGuide } from "./guides";
+import { guideData } from "./guides/comparisons";
 import { alternativeGuide } from "./store-alternative-guides";
 import {
   alternatives,
@@ -47,10 +48,10 @@ export function comparisonPage(
 ) {
   const { alternatives: copy, store } = messages;
   const path = guide?.path ?? alternativesPath;
-  const decision =
-    locale === "en-US" && guide ? designComparison(guide.slug) : undefined;
-  const choice =
-    locale === "en-US" && guide ? editorChoice(guide.slug) : undefined;
+  const shared =
+    locale === "en-US" && !guideData(guide?.slug) ? guide?.slug : undefined;
+  const decision = shared ? designComparison(shared) : undefined;
+  const choice = shared ? editorChoice(shared) : undefined;
   const titleFor = (entry: Comparison, label: string) =>
     guideTitle(
       entry,
@@ -79,20 +80,16 @@ export function comparisonPage(
       "Missing switching advice for " + guide.slug + " in " + locale,
     );
   }
-  const reading =
-    locale === "en-US" && guide ? alternativeGuide(guide.slug) : undefined;
+  const reading = shared ? alternativeGuide(shared) : undefined;
+  const lead =
+    locale === "en-US" ? alternativesGuide(guide?.slug)?.lead : undefined;
   const trial = guide
     ? copy.trials[guide.slug as keyof typeof copy.trials]
     : copy.intro;
   const introduction =
-    guide?.slug === "excel" && !reading
+    guide?.slug === "excel" && !reading && !lead
       ? trial + " " + store.univerLimit
-      : ((locale === "en-US"
-          ? alternativesGuide(guide?.slug)?.lead
-          : undefined) ??
-        choice?.lead ??
-        reading?.lead ??
-        trial);
+      : (lead ?? choice?.lead ?? reading?.lead ?? trial);
   const guideCopy: Partial<Record<string, { task: string }>> = store.modGuides;
   const summaries: Partial<Record<string, string>> = store.modSummaries;
   const apps = guide
