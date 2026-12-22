@@ -198,7 +198,7 @@ export const superhuman: GuideData = {
     ],
     [
       "Where does Agent-Native Mail keep my mail?",
-      "**Your messages stay in Gmail.** Agent-Native Mail also keeps senders, subjects and preview lines on its own servers so your inbox opens sorted. Full messages are kept in your browser. If you share a conversation, a copy is saved on those servers too.",
+      "**Your messages stay in Gmail.** Agent-Native Mail also keeps senders, subjects and preview lines on its own servers so your inbox opens sorted. Full messages are normally kept in your browser.",
       "How Google shares access with other apps",
       "https://support.google.com/accounts/answer/3466521?hl=en",
     ],
