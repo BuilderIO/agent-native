@@ -653,7 +653,7 @@ const reports: Partial<Record<string, Report>> = {
           { label: "Graphic Design Stack Exchange", counts: [0, 2, 4] },
           { label: "Hacker News", counts: [7, 12, 10] },
           { label: "Video Production Stack Exchange", counts: [0, 9, 6] },
-          { label: "Capterra", counts: [1, 3, 1] },
+          { label: "Capterra", counts: [0, 5, 0] },
         ],
         takeaway:
           "Artists used the **effects library** for rotation, particle animation and product shots. Editors seeking help reported **preview glitches**, render failures and plugin errors after upgrades. Troubleshooting accounts make up 166 of the 200 reports, so we couldn’t grade overall satisfaction.",
@@ -1355,7 +1355,7 @@ const reports: Partial<Record<string, Report>> = {
           { label: "The Gear Page", counts: [1, 1, 0] },
           { label: "Straight Dope", counts: [2, 1, 0] },
           { label: "HomeRecording.com", counts: [0, 1, 0] },
-          { label: "Capterra", counts: [2, 5, 0] },
+          { label: "Capterra", counts: [1, 6, 0] },
         ],
         takeaway:
           "Editors used **multitrack controls** to clean up speech and keep music on the beat. One musician built a vocal line by moving individual syllables, a painstaking job in an older version of Audition. Others had trouble separating voices or playing exported audio.",
@@ -5954,7 +5954,7 @@ const reports: Partial<Record<string, Report>> = {
             counts: [2, 1, 7],
           },
           { label: "AI-Bridge Lab", counts: [0, 1, 0] },
-          { label: "Capterra", counts: [2, 3, 0] },
+          { label: "Capterra", counts: [1, 4, 0] },
         ],
         takeaway:
           "Teams save time with **shared templates**, live editing and quick duplication of partner decks. Some want finer layout control, while several reviewers describe **cancellation difficulties** or charges they thought they had stopped.",
