@@ -38,47 +38,44 @@ export const excelAlternatives: AlternativesGuide = {
         "**Most plans keep charging you.** Microsoft 365 Personal is $9.99 a month. The free web version leaves out the desktop app.",
         "**The Mac and phone versions let some people down.** They describe missing features and slower work than on Windows.",
       ],
-      quote: {
-        text: "Thank you Excel, very cool. I love when you crash for absolutely no reason (logs didn't display any errors) and lose me 2 hours of progress.",
-        source: "Bluesky, 2026",
-        url: "https://bsky.app/profile/lilithrose.bsky.social/post/3mzq7bvbnqk2e",
-      },
-      more: {
-        like: [
-          {
-            text: "When I type a formula in Excel, I can trust that it will execute it correctly and reproducibly, unless I made an error with the input.",
-            source: "Bluesky, 2026",
-            url: "https://bsky.app/profile/oddish.net/post/3mtkxue6jss2s",
-          },
-          {
-            text: "Unless someone comes up with an answer for Power Query,Dynamic Arrays & the likes, Microsoft has everyone beat.",
-            source: "Bluesky, 2026",
-            url: "https://bsky.app/profile/canuck666.bsky.social/post/3mi5qycwun22u",
-          },
-          {
-            text: "One daily use for me: I use CoPilot to write Excel formulas that can scrub through 5000 rows of a spreadsheet in seconds. It used to take me hours to get through the same data set, with identical outcomes.",
-            source: "Bluesky, 2025",
-            url: "https://bsky.app/profile/jimmylittle.bsky.social/post/3lwmc5f3y7c2c",
-          },
-        ],
-        dislike: [
-          {
-            text: "Every day I have a dataset corrupted by having CAS numbers switched to dates. I know I can format as text, but sometimes it doesn't matter, Excel thinks it knows my data better than me.",
-            source: "Bluesky, 2025",
-            url: "https://bsky.app/profile/kzrt.bsky.social/post/3lp2usn5z6s2s",
-          },
-          {
-            text: "Microsoft have just upped my annual subscription by 40%. This infuriates me as I only use Word & Excel & don't want anything else.",
-            source: "Bluesky, 2025",
-            url: "https://bsky.app/profile/amandagillender.bsky.social/post/3lw3eqrtwck24",
-          },
-          {
-            text: "I have 3 Excel sheets open, none bigger than 30kB. How is it that Excel uses 1,6GB of memory?",
-            source: "Bluesky, 2026",
-            url: "https://bsky.app/profile/markusdeserno.bsky.social/post/3mecmrd4xk225",
-          },
-        ],
-      },
+      quotes: [
+        {
+          kind: "bad",
+          text: "Thank you Excel, very cool. I love when you crash for absolutely no reason (logs didn't display any errors) and lose me 2 hours of progress.",
+          source: "Bluesky, 2026",
+          url: "https://bsky.app/profile/lilithrose.bsky.social/post/3mzq7bvbnqk2e",
+        },
+        {
+          kind: "good",
+          text: "When I type a formula in Excel, I can trust that it will execute it correctly and reproducibly, unless I made an error with the input.",
+          source: "Bluesky, 2026",
+          url: "https://bsky.app/profile/oddish.net/post/3mtkxue6jss2s",
+        },
+        {
+          kind: "good",
+          text: "Unless someone comes up with an answer for Power Query,Dynamic Arrays & the likes, Microsoft has everyone beat.",
+          source: "Bluesky, 2026",
+          url: "https://bsky.app/profile/canuck666.bsky.social/post/3mi5qycwun22u",
+        },
+        {
+          kind: "good",
+          text: "One daily use for me: I use CoPilot to write Excel formulas that can scrub through 5000 rows of a spreadsheet in seconds. It used to take me hours to get through the same data set, with identical outcomes.",
+          source: "Bluesky, 2025",
+          url: "https://bsky.app/profile/jimmylittle.bsky.social/post/3lwmc5f3y7c2c",
+        },
+        {
+          kind: "bad",
+          text: "Every day I have a dataset corrupted by having CAS numbers switched to dates. I know I can format as text, but sometimes it doesn't matter, Excel thinks it knows my data better than me.",
+          source: "Bluesky, 2025",
+          url: "https://bsky.app/profile/kzrt.bsky.social/post/3lp2usn5z6s2s",
+        },
+        {
+          kind: "bad",
+          text: "Microsoft have just upped my annual subscription by 40%. This infuriates me as I only use Word & Excel & don't want anything else.",
+          source: "Bluesky, 2025",
+          url: "https://bsky.app/profile/amandagillender.bsky.social/post/3lw3eqrtwck24",
+        },
+      ],
       link: [
         "Visit Microsoft Excel",
         "https://www.microsoft.com/en-us/microsoft-365/excel",
@@ -167,54 +164,57 @@ export const excelAlternatives: AlternativesGuide = {
         note: "New: first released October 2026",
         good: [
           "**It goes well past the basics.** PivotTables, Flash Fill and Forecast Sheet are all here.",
-          "**Your files still open in Excel.** Excel opened the workbooks we saved without a repair message, and their formulas kept working. Pictures placed inside cells are the exception. Several people say Excel had to repair those workbooks or couldn’t open them, and one lost every picture.",
+          "**Your files still open in Excel.** Excel opened the workbooks we saved without a repair message, and their formulas kept working. The exceptions people report are pictures placed inside cells and some PivotTables. Excel had to repair those workbooks or couldn’t open them, and one person lost every picture.",
           "**You can add what’s missing.** Pick a ready-made mod, or describe a change and have an agent build it.",
         ],
         bad: [
           "**It can change a workbook someone designed.** Some charts come out differently, custom table colors can disappear for good, and some cells can turn black in Excel.",
-          "**Some people have had trouble saving.** The clearest reports are about CSV files, where GridCraft can keep asking you to save. One person also lost work when it closed without asking. Use XLSX files where you can, and keep a backup. In GridCraft’s own Mac app, people say Save As can leave out XLSX or close the app. The version in our Store does save XLSX.",
+          "**Some reported bugs can cost you work.** Deleting rows while a filter is on also deletes the hidden ones, so clear the filter first. One person lost work when GridCraft closed without asking to save.",
+          "**Saving can be awkward.** People say it keeps asking them to save CSV files. In GridCraft’s own Mac app, Save As can also leave out XLSX or close the app. The version in our Store does save XLSX.",
           "**There are no Excel macros, Power Query or live co-editing.** If your team works in one file together, this isn’t the app for it.",
         ],
-        quote: {
-          text: "… If you are not a poweruser, but want to keep some lists and to calculation with the standard formulas, that does work. PowerQuery and more advanced features are still missing …",
-          source: "Lemmy, 2026",
-          url: "https://feddit.org/comment/16159822",
-        },
-        more: {
-          like: [
-            {
-              text: "I used gridcraft and it worked incredibly well for my needs.",
-              source: "Hacker News, 2026",
-              url: "https://news.ycombinator.com/item?id=50662657",
-            },
-            {
-              text: "PrintCraft, DeckCraft, GridCraft, and WordCraft are viable and useful for most of what I need and they get better daily.",
-              source: "Bluesky, 2026",
-              url: "https://bsky.app/profile/mergy.self.social.ap.brid.gy/post/3n3u5cvvxfcv2",
-            },
-          ],
-          dislike: [
-            {
-              text: "Also Gridcraft at least equals Google Sheets for me in functionality. Too bad copy paste from Excel or Google Sheets doesn't work correctly. It does work, which is already impressive.",
-              source: "Hacker News, 2026",
-              url: "https://news.ycombinator.com/item?id=50052553",
-            },
-            {
-              text: "Most of the formulas worked as expected, and I could edit the spreadsheet just as I normally would. I did notice a slight lag when navigating around larger spreadsheets, particularly when selecting cells.",
-              source: "MakeUseOf, 2026",
-              url: "https://www.makeuseof.com/replaced-word-excel-powerpoint-with-free-vibe-coded-apps",
-            },
-            {
-              text: "… I have almost 2000 fonts on my system but GridCraft can't list them. I see only a few default fonts in font picker.",
-              source: "GitHub, 2026",
-              url: "https://github.com/storytold/gridcraft/issues/5077",
-            },
-          ],
-        },
+        quotes: [
+          {
+            kind: "good",
+            text: "I used gridcraft and it worked incredibly well for my needs.",
+            source: "Hacker News, 2026",
+            url: "https://news.ycombinator.com/item?id=50662657",
+          },
+          {
+            kind: "good",
+            text: "PrintCraft, DeckCraft, GridCraft, and WordCraft are viable and useful for most of what I need and they get better daily.",
+            source: "Bluesky, 2026",
+            url: "https://bsky.app/profile/mergy.self.social.ap.brid.gy/post/3n3u5cvvxfcv2",
+          },
+          {
+            kind: "good",
+            text: "I sometimes read or output files that need to be opened by spreadsheets and Gridcraft and PDFcraft is now what I use.",
+            source: "Bluesky, 2026",
+            url: "https://bsky.app/profile/apertum.ie/post/3n26ouydro22j",
+          },
+          {
+            kind: "bad",
+            text: "i can't save the file, i've tried save as then save it to my Desktop and still doesn't work at all",
+            source: "GitHub, 2026",
+            url: "https://github.com/storytold/gridcraft/issues/5331",
+          },
+          {
+            kind: "bad",
+            text: "… I have almost 2000 fonts on my system but GridCraft can't list them. I see only a few default fonts in font picker.",
+            source: "GitHub, 2026",
+            url: "https://github.com/storytold/gridcraft/issues/5077",
+          },
+          {
+            kind: "bad",
+            text: "I always use spreadsheets in Italian and unfortunately I don't like it here as my knowledge of formulas in English is 0 …",
+            source: "GitHub, 2026",
+            url: "https://github.com/storytold/gridcraft/issues/4927",
+          },
+        ],
         questions: [
           {
             q: "Will my own fonts show up in GridCraft?",
-            a: "Maybe not yet. People on Windows and Linux say the font list shows only a short set of common fonts, however many they’ve installed. If your workbook uses a company font, try a copy first.",
+            a: "Maybe not yet. People on Windows, Mac and Linux say the font list shows only a short set of common fonts, however many they’ve installed. If your workbook uses a company font, try a copy first.",
             sources: [
               [
                 "The Windows report",
@@ -223,6 +223,10 @@ export const excelAlternatives: AlternativesGuide = {
               [
                 "The Linux report",
                 "https://github.com/storytold/gridcraft/issues/5077",
+              ],
+              [
+                "GridCraft’s known problems",
+                "https://github.com/storytold/gridcraft/issues/4903",
               ],
             ],
           },
@@ -287,47 +291,38 @@ export const excelAlternatives: AlternativesGuide = {
           "**People call the interface clunky and dated.** Those used to Excel also say the change slows them down.",
           "**Some newer charts don’t work.** A Pareto chart stayed blank in our test, and a funnel chart came out slanted.",
         ],
-        quote: {
-          text: "… cancelling my Office 365 subscription after finally migrating my accounting related Excel sheets successfully into LibreOffice (and getting no complaints from my accountant about the output).",
-          source: "Bluesky, 2025",
-          url: "https://bsky.app/profile/foosel.chaos.social.ap.brid.gy/post/3m4ebj35tcst2",
-        },
-        more: {
-          like: [
-            {
-              text: "For my use case, mainly science stuff, works like a charm. I find Calc better because I could never get used to the ribbon, and it's also way faster.",
-              source: "Hacker News, 2026",
-              url: "https://news.ycombinator.com/item?id=50490446",
-            },
-            {
-              text: "LibreOffice Calc is really useful. It handles weird character encodings and CSV dialects much better than Excel.",
-              source: "Bluesky, 2025",
-              url: "https://bsky.app/profile/davstott.bsky.social/post/3lwdzqd6qfc2q",
-            },
-            {
-              text: "Switched to @libreoffice.bsky.social and have done all my work without problems;never missed Excel and I could even work with older excel files on LibreOffice.",
-              source: "Bluesky, 2026",
-              url: "https://bsky.app/profile/ardsur.bsky.social/post/3mlafpildkk2x",
-            },
-          ],
-          dislike: [
-            {
-              text: "Switched to Libreoffice Calc for an experiment and I feel so unproductive. The tool can do what I need to do, but the years of conditioning on Excel makes slower by a big factor.",
-              source: "Bluesky, 2025",
-              url: "https://bsky.app/profile/sokz.app/post/3lllm4nwwyc2u",
-            },
-            {
-              text: "There are some spreadsheets I can't feasibly convert to LibreOffice Calc without equivalents to Excel's lambdas and tables. But LibreOffice does the job in most cases.",
-              source: "Hacker News, 2025",
-              url: "https://news.ycombinator.com/item?id=43043582",
-            },
-            {
-              text: "Calc is a poor man's version of Excel: I've found it slow with many rows of data and crash-prone (Office is surprisingly solid).",
-              source: "Hacker News, 2025",
-              url: "https://news.ycombinator.com/item?id=44257684",
-            },
-          ],
-        },
+        quotes: [
+          {
+            kind: "good",
+            text: "… cancelling my Office 365 subscription after finally migrating my accounting related Excel sheets successfully into LibreOffice (and getting no complaints from my accountant about the output).",
+            source: "Bluesky, 2025",
+            url: "https://bsky.app/profile/foosel.chaos.social.ap.brid.gy/post/3m4ebj35tcst2",
+          },
+          {
+            kind: "good",
+            text: "For my use case, mainly science stuff, works like a charm. I find Calc better because I could never get used to the ribbon, and it's also way faster.",
+            source: "Hacker News, 2026",
+            url: "https://news.ycombinator.com/item?id=50490446",
+          },
+          {
+            kind: "good",
+            text: "LibreOffice Calc is really useful. It handles weird character encodings and CSV dialects much better than Excel.",
+            source: "Bluesky, 2025",
+            url: "https://bsky.app/profile/davstott.bsky.social/post/3lwdzqd6qfc2q",
+          },
+          {
+            kind: "bad",
+            text: "Switched to Libreoffice Calc for an experiment and I feel so unproductive. The tool can do what I need to do, but the years of conditioning on Excel makes slower by a big factor.",
+            source: "Bluesky, 2025",
+            url: "https://bsky.app/profile/sokz.app/post/3lllm4nwwyc2u",
+          },
+          {
+            kind: "bad",
+            text: "Calc is a poor man's version of Excel: I've found it slow with many rows of data and crash-prone (Office is surprisingly solid).",
+            source: "Hacker News, 2025",
+            url: "https://news.ycombinator.com/item?id=44257684",
+          },
+        ],
         questions: [
           {
             q: "Can you give LibreOffice Calc a ribbon like Excel’s?",
@@ -466,11 +461,14 @@ export const excelAlternatives: AlternativesGuide = {
           "**It’s not for opening the workbook someone emailed you.** The open-source version can’t open or save Excel files, and it has no charts. Both need the paid version.",
           "**Setting it up takes patience.** Developers have reported errors along the way and wished for better documentation.",
         ],
-        quote: {
-          text: "My experience with it has been that it's very powerful, but quite difficult to use due to the boilerplate involved, the lacking documentation, and the fact that it seems to be developed mainly for the Chinese market.",
-          source: "Hacker News, 2024",
-          url: "https://news.ycombinator.com/item?id=42099219",
-        },
+        quotes: [
+          {
+            kind: "bad",
+            text: "My experience with it has been that it's very powerful, but quite difficult to use due to the boilerplate involved, the lacking documentation, and the fact that it seems to be developed mainly for the Chinese market.",
+            source: "Hacker News, 2024",
+            url: "https://news.ycombinator.com/item?id=42099219",
+          },
+        ],
         questions: [
           {
             q: "Can you use Univer Sheets without writing code?",
