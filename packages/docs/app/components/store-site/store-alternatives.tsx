@@ -43,7 +43,6 @@ import { development } from "./store-development";
 import { Development } from "./store-development-chart";
 import { DiagramTiming } from "./store-diagram-timing";
 import { DiagramTrial } from "./store-diagram-trial";
-import { EditorLabel } from "./store-editor-label";
 import { EditorPerformance } from "./store-editor-performance";
 import {
   BoardSamples,
