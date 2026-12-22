@@ -4,22 +4,17 @@ import { join } from "node:path";
 import { AgentNativeI18nProvider } from "@agent-native/core/client/i18n";
 import { renderToStaticMarkup } from "react-dom/server";
 import { MemoryRouter } from "react-router";
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 
 import { docsI18nCatalog } from "../i18n";
 import { docsSlugFromPathname } from "./docs-locale";
 import {
+  flattenDocsNavItems,
   getDocsNavItems,
   getDocsNavSections,
-  getStoreDocsNavSections,
-  type NavItem,
 } from "./docsNavItems";
-import {
-  getActiveDocsNavGroupPath,
-  getActiveDocsNavSectionId,
-} from "./docsNavState";
+import { getActiveDocsNavGroupPath } from "./docsNavState";
 import DocsSidebar from "./DocsSidebar";
-import * as storeFlag from "./store-site/store-site-flag";
 
 function renderSidebar(path: string) {
   return renderToStaticMarkup(
@@ -62,6 +57,20 @@ function docsContentDir() {
   return dir;
 }
 
+function framework() {
+  const section = getDocsNavSections("en-US").find(
+    (candidate) => candidate.id === "framework",
+  );
+  if (!section) throw new Error("Missing Framework section");
+  return section;
+}
+
+function frameworkGroup(id: string) {
+  const group = framework().items.find((item) => item.id === id);
+  if (!group?.children) throw new Error(`Missing Framework group: ${id}`);
+  return { ...group, children: group.children };
+}
+
 function hasDocSource(slug: string) {
   const contentDir = docsContentDir();
   return [".mdx", ".md"].some((extension) =>
@@ -85,49 +94,94 @@ describe("DocsSidebar", () => {
     expect(missing).toEqual([]);
   });
 
-  it("opens Apps and mods for the desktop guide and Framework for existing docs links", () => {
-    const guide = renderSidebar("/docs/desktop/");
-    expect(guide).toContain("Apps and mods");
-    expect(guide).toContain(
-      'aria-expanded="true" aria-controls="docs-sidebar-section-0"',
-    );
-    expect(getLinkMarkup(guide, "/docs/desktop/")).toContain("is-active");
+  // oracle-change: The docs have three sections. Mods is a page in Apps and the CLI is a group in Skills.
+  it("has exactly Apps, Skills and Framework at the top level", () => {
+    const sections = getDocsNavSections("en-US");
+    expect(sections.map(({ title, to }) => [title, to])).toEqual([
+      ["Apps", "/docs/desktop/"],
+      ["Skills", "/docs/skills/"],
+      ["Framework", "/docs/getting-started/"],
+    ]);
+    expect(sections[0]?.items.map(({ label, to }) => [label, to])).toEqual([
+      ["Getting Started", "/docs/desktop/"],
+      ["Mods", "/docs/mods/"],
+    ]);
+    const [start, cli, ...rest] = sections[1]?.items ?? [];
+    expect(rest).toEqual([]);
+    expect(start?.to).toBe("/docs/skills/");
+    expect(cli?.label).toBe("CLI");
+    expect(cli?.children?.map((item) => item.to)).toEqual([
+      "/docs/mod-cli/",
+      "/docs/mod-cli-install/",
+      "/docs/mod-cli-stack/",
+      "/docs/mod-cli-publish/",
+      "/docs/mod-cli-reference/",
+    ]);
+  });
+
+  it("starts each section on its own first page", () => {
+    for (const section of getDocsNavSections("fr-FR"))
+      expect(section.to).toBe(flattenDocsNavItems(section.items)[0]?.to);
+  });
+
+  it("shows only the current section's pages", () => {
+    const apps = renderSidebar("/docs/mods/");
+    expect(getLinkMarkup(apps, "/docs/mods/")).toContain("is-active");
+    expect(getLinkMarkup(apps, "/docs/mods/")).toContain('aria-current="page"');
+    for (const other of ["/docs/skills/", "/docs/getting-started/"])
+      expect(getLinkMarkup(apps, other)).not.toContain("aria-current");
+    expect(apps).not.toContain('href="/docs/mod-cli/"');
+    expect(apps).not.toContain('href="/docs/key-concepts/"');
+
     const cli = renderSidebar("/docs/mod-cli-stack/");
     expect(getLinkMarkup(cli, "/docs/mod-cli-stack/")).toContain("is-active");
-    // oracle-change: Mod CLI now sits between Apps and mods and Framework.
-    const framework = renderSidebar("/docs/");
-    expect(framework).toContain(
-      'aria-expanded="true" aria-controls="docs-sidebar-section-2"',
-    );
-    expect(getLinkMarkup(framework, "/docs/")).toContain("is-active");
+    expect(cli).toContain('aria-expanded="true"');
+    expect(cli).not.toContain('href="/docs/mods/"');
   });
 
-  it("keeps the overview section expanded without a toggle during rollback", () => {
-    using rollback = vi.spyOn(storeFlag, "useStoreSite");
-    rollback.mockReturnValue(false);
-    const html = renderSidebar("/docs");
-
-    expect(html).toContain("Overview");
-    expect(html).toContain('href="/docs/"');
-    expect(html).not.toContain('aria-controls="docs-sidebar-section-0"');
+  it("offers just the three sections on the docs start page", () => {
+    const home = renderSidebar("/docs/");
+    expect(home.match(/<a\b/g)).toHaveLength(3);
+    expect(home).not.toContain("aria-current");
   });
 
-  it("keeps Deployment in its own top-level section with grouped links", () => {
-    const sections = getDocsNavSections("en-US");
-    const overview = sections.find((section) => section.id === "overview");
-    const deployment = sections.find((section) => section.id === "deployment");
-    const coreArchitecture = sections.find(
-      (section) => section.id === "core-architecture",
-    );
-    const sectionIds = sections.map((section) => section.id);
+  it("lists every page in exactly one section", () => {
+    const owners = new Map<string, Set<string>>();
+    for (const section of getDocsNavSections("en-US"))
+      for (const { to } of flattenDocsNavItems(section.items)) {
+        const path = to.split("#")[0] ?? to;
+        owners.set(path, (owners.get(path) ?? new Set()).add(section.id));
+      }
+    expect([...owners].filter(([, sections]) => sections.size > 1)).toEqual([]);
+  });
 
-    expect(overview?.items.map((item) => item.id)).toEqual([
+  it("keeps Framework's first pages and groups in order", () => {
+    const { items } = framework();
+    expect(items.map((item) => item.id)).toEqual([
       "getting-started",
       "create-with-an-agent",
       "what-is-agent-native",
       "key-concepts",
+      "deployment",
+      "toolkits",
+      "core-architecture",
+      "templates",
+      "data-auth-governance",
+      "using-your-agent",
+      "agent-resources",
+      "integrations",
+      "advanced-runtime",
+      "actions-package",
+      "legacy-apps",
     ]);
-    expect(deployment?.items.map((item) => item.id)).toEqual([
+    const ids = (id: string) =>
+      frameworkGroup(id).children.map((item) => item.id);
+    const nested = (group: string, id: string) =>
+      frameworkGroup(group)
+        .children.find((item) => item.id === id)
+        ?.children?.map((item) => item.id);
+
+    expect(ids("deployment")).toEqual([
       "deployment",
       "deploy-an-app",
       "workspace-deployment",
@@ -135,10 +189,7 @@ describe("DocsSidebar", () => {
       "database-providers",
       "deployment-production",
     ]);
-    const providerGroup = deployment?.items.find(
-      (item) => item.id === "deployment-providers",
-    );
-    expect(providerGroup?.children?.map((item) => item.id)).toEqual([
+    expect(nested("deployment", "deployment-providers")).toEqual([
       "node-js",
       "docker",
       "vercel",
@@ -151,10 +202,7 @@ describe("DocsSidebar", () => {
       "aws-lambda",
       "aws-amplify",
     ]);
-    const databaseGroup = deployment?.items.find(
-      (item) => item.id === "database-providers",
-    );
-    expect(databaseGroup?.children?.map((item) => item.id)).toEqual([
+    expect(nested("deployment", "database-providers")).toEqual([
       "database-neon",
       "database-supabase",
       "database-prisma-postgres",
@@ -163,80 +211,66 @@ describe("DocsSidebar", () => {
       "database-azure-postgres",
       "database-postgres",
     ]);
-    const productionGroup = deployment?.items.find(
-      (item) => item.id === "deployment-production",
-    );
-    expect(productionGroup?.children?.map((item) => item.id)).toEqual([
+    expect(nested("deployment", "deployment-production")).toEqual([
       "ssr-caching",
       "deployment-environment-variables",
       "updating-ui-in-production",
     ]);
-    expect(sectionIds.indexOf("overview")).toBeLessThan(
-      sectionIds.indexOf("deployment"),
+    const core = ids("core-architecture");
+    expect(core.indexOf("actions-section")).toBeLessThan(
+      core.indexOf("agent-surfaces"),
     );
-    const coreItemIds = coreArchitecture?.items.map((item) => item.id) ?? [];
-    expect(coreItemIds).toContain("agent-surfaces");
-    expect(coreItemIds.indexOf("actions-section")).toBeLessThan(
-      coreItemIds.indexOf("agent-surfaces"),
-    );
-    expect(coreItemIds.slice(-2)).toEqual([
+    expect(core.slice(-2)).toEqual([
       "environment-variables",
       "agent-native-config",
     ]);
-    // oracle-change: Preserve existing sections in order after the new CLI quickstart.
-    expect(sectionIds.slice(0, 6)).toEqual([
-      "overview",
-      "mod-cli",
-      "deployment",
-      "toolkits",
-      "core-architecture",
-      "apps",
-    ]);
-
-    const apps = sections.find((section) => section.id === "apps");
-    expect(apps?.items.slice(0, 4).map((item) => item.id)).toEqual([
+    expect(ids("templates")).toEqual([
       "cloneable-saas",
       "creating-templates",
       "syncing-template-changes",
       "pure-agent-apps",
     ]);
-    expect(sectionIds).not.toContain("build-apps");
-
-    const usingYourAgent = sections.find(
-      (section) => section.id === "using-your-agent",
-    );
-    expect(usingYourAgent?.items.map((item) => item.id)).toContain(
-      "embedding-sdk",
-    );
-
-    const agentResources = sections.find(
-      (section) => section.id === "agent-resources",
-    );
-    expect(agentResources?.items.map((item) => item.id)).toContain(
-      "writing-agent-instructions",
+    expect(ids("using-your-agent")).toContain("embedding-sdk");
+    expect(ids("agent-resources")).toContain("writing-agent-instructions");
+    expect(ids("toolkits")).toEqual([
+      "agent-native-toolkit",
+      "toolkit-feature-kits",
+      "toolkit-app-chrome",
+      "toolkit-capability-packages",
+      "toolkit-foundations",
+    ]);
+    expect(nested("toolkits", "toolkit-foundations")).toEqual([
+      "toolkit-ui",
+      "toolkit-editors-canvases",
+      "toolkit-context-knowledge",
+    ]);
+    expect(
+      flattenDocsNavItems(frameworkGroup("legacy-apps").children).map(
+        (item) => item.to,
+      ),
+    ).toEqual(
+      expect.arrayContaining([
+        "/docs/template-chat/",
+        "/docs/template-plan/",
+        "/docs/template-slides/",
+        "/docs/template-analytics/",
+      ]),
     );
     expect(getDocsNavItems().map((item) => item.id)).not.toContain("frames");
   });
 
-  it("uses the Agent Resources section and canonical overview link", () => {
-    const html = renderSidebar("/docs/agent-resources");
+  it("opens the groups that hold the current page and keeps the rest inert", () => {
+    expect(
+      getActiveDocsNavGroupPath(
+        framework().items,
+        "/docs/template-chat-features/",
+      ),
+    ).toEqual(["legacy-apps", "chat-group"]);
 
-    expect(html).toContain("Agent Resources");
-    expect(html).toContain("Agent Resources Overview");
-    expect(html).toContain('href="/docs/agent-resources/"');
-    expect(html).not.toContain('href="/docs/workspace/"');
-  });
-
-  it("expands the section that contains the active docs page", () => {
     const html = renderSidebar("/docs/tracking");
-
-    expect(html).toContain("Tracking &amp; Analytics");
-    expect(html).toContain('href="/docs/tracking/"');
-    expect(html).toContain('aria-expanded="true"');
-
     const activeLink = getLinkMarkup(html, "/docs/tracking/");
     const closedLink = getLinkMarkup(html, "/docs/creating-templates/");
-
+    expect(activeLink).toContain("is-active");
     expect(activeLink).toContain('data-an-prefetch="viewport"');
     expect(activeLink).not.toContain("tabindex");
     expect(closedLink).not.toContain("data-an-prefetch");
@@ -244,78 +278,8 @@ describe("DocsSidebar", () => {
     expect(html).toContain('data-state="closed" aria-hidden="true" inert=""');
   });
 
-  it("renders the Plans group as a chevron-only toggle with nested sub-items", () => {
-    const html = renderSidebar("/docs/template-plan");
-
-    expect(html).toContain("sidebar-group-trigger");
-    expect(html).not.toContain('href="/docs/visual-plans/"');
-
-    expect(html).toContain("docs-sidebar-subitems");
-    const mainDocLink = getLinkMarkup(html, "/docs/template-plan/");
-    expect(mainDocLink).toContain("sidebar-sublink");
-    expect(html).toContain('href="/docs/pr-visual-recap/"');
-    expect(html).toContain('href="/docs/plan-plugin/"');
-  });
-
-  it("groups Toolkit foundations after product-facing docs without same-page child links", () => {
-    const html = renderSidebar("/docs/toolkit-collaboration");
-    const toolkitSection = getDocsNavSections("en-US").find(
-      (section) => section.id === "toolkits",
-    );
-    const toolkitLinks = getDocsNavItems().filter(
-      (item) =>
-        item.to === "/docs/agent-native-toolkit/" ||
-        item.to.startsWith("/docs/toolkit-"),
-    );
-
-    expect(html).toContain("Toolkit");
-    expect(toolkitLinks.length).toBeGreaterThan(0);
-    for (const item of toolkitLinks) {
-      expect(html).toContain(`href="${item.to}"`);
-    }
-    expect(html).not.toContain('href="/docs/custom-design-system/"');
-
-    const activeLink = getLinkMarkup(html, "/docs/toolkit-collaboration/");
-    expect(activeLink).toContain("is-active");
-
-    expect(toolkitSection?.items.map((item) => item.id)).toEqual([
-      "agent-native-toolkit",
-      "toolkit-feature-kits",
-      "toolkit-app-chrome",
-      "toolkit-capability-packages",
-      "toolkit-foundations",
-    ]);
-    const foundations = toolkitSection?.items.find(
-      (item) => item.id === "toolkit-foundations",
-    );
-    expect(foundations?.children?.map((item) => item.id)).toEqual([
-      "toolkit-ui",
-      "toolkit-editors-canvases",
-      "toolkit-context-knowledge",
-    ]);
-
-    const uiPrimitivesHtml = renderSidebar("/docs/toolkit-ui");
-    const editorsHtml = renderSidebar("/docs/toolkit-editors-canvases");
-    expect(uiPrimitivesHtml).toContain('href="/docs/toolkit-ui/"');
-    expect(uiPrimitivesHtml).not.toContain("Data Grid");
-    expect(editorsHtml).toContain('href="/docs/toolkit-editors-canvases/"');
-    expect(editorsHtml).not.toContain("Canvas Interactions");
-  });
-
-  it("expands the Apps section and the Plans group on a plan sub-doc", () => {
-    const html = renderSidebar("/docs/template-plan");
-
-    expect(html).toContain("Apps");
-    expect(html).toContain('aria-expanded="true"');
-
-    const activeLink = getLinkMarkup(html, "/docs/template-plan/");
-    expect(activeLink).toContain("is-active");
-    expect(activeLink).toContain('data-an-prefetch="viewport"');
-  });
-
-  it("marks the current page's parent section and group", () => {
-    const html = renderSidebar("/docs/docker/");
-    const buttonForLabel = (label: string) => {
+  it("marks each group that contains the current page", () => {
+    const buttonForLabel = (html: string, label: string) => {
       const labelPosition = html.indexOf(`<span>${label}</span>`);
       if (labelPosition < 0) throw new Error(`Missing sidebar label: ${label}`);
       const buttonPosition = html.lastIndexOf("<button", labelPosition);
@@ -325,126 +289,16 @@ describe("DocsSidebar", () => {
       }
       return html.slice(buttonPosition, buttonEnd + 1);
     };
+    const marked = 'data-active-descendant="true"';
 
-    expect(buttonForLabel("Deployment")).toContain(
-      'data-active-descendant="true"',
-    );
-    expect(buttonForLabel("Hosting Providers")).toContain(
-      'data-active-descendant="true"',
-    );
-    expect(buttonForLabel("Database providers")).not.toContain(
-      "data-active-descendant",
-    );
-  });
+    const docker = renderSidebar("/docs/docker/");
+    expect(buttonForLabel(docker, "Deployment")).toContain(marked);
+    expect(buttonForLabel(docker, "Hosting Providers")).toContain(marked);
+    expect(buttonForLabel(docker, "Database providers")).not.toContain(marked);
 
-  it("marks every section and group containing a shared page", () => {
-    const html = renderSidebar("/docs/notifications/");
-    const navSections = getDocsNavSections("en-US");
-    const sections = navSections.filter((section) =>
-      ["integrations", "toolkits"].includes(section.id),
-    );
-    expect(sections).toHaveLength(2);
-    const toolkit = sections.find((section) => section.id === "toolkits");
-    const toolkitGroup = toolkit?.items.find((item) =>
-      item.children?.some((child) => child.to === "/docs/notifications/"),
-    );
-    if (!toolkitGroup) throw new Error("Missing Toolkit notifications group");
-    for (const title of [
-      ...sections.map((section) => section.title),
-      toolkitGroup.label,
-    ]) {
-      const label = `<span>${title}</span>`;
-      const start = html.indexOf(label);
-      expect(start).toBeGreaterThan(-1);
-      const buttonStart = html.lastIndexOf("<button", start);
-      const buttonEnd = html.indexOf(">", buttonStart);
-      expect(html.slice(buttonStart, buttonEnd + 1)).toContain(
-        'data-active-descendant="true"',
-      );
-    }
-    expect(html).toContain('href="/docs/notifications/"');
-  });
-
-  it("gives the Mod CLI guides their own collapsible section", () => {
-    const sections = getStoreDocsNavSections("en-US");
-    expect(sections.map((section) => section.title)).toEqual([
-      "Apps and mods",
-      "Mod CLI and skills",
-      "Framework",
-    ]);
-    expect(sections.some((section) => section.open)).toBe(false);
-    expect(sections.at(0)?.items.map((item) => item.to)).toEqual([
-      "/docs/desktop/",
-      "/docs/mods/",
-    ]);
-
-    expect(sections.at(1)?.items.map((item) => item.to)).toEqual([
-      "/docs/mod-cli/",
-      "/docs/mod-cli-install/",
-      "/docs/mod-cli-stack/",
-      "/docs/mod-cli-publish/",
-      "/docs/mod-cli-reference/",
-    ]);
-
-    // Forms, Analytics and Dispatch are not separate Apps entries.
-    const appLabels = sections.at(0)?.items.map((item) => item.label);
-    expect(appLabels).toEqual(["Desktop guide", "Install mods"]);
-  });
-
-  it("keeps every old docs destination reachable under Framework", () => {
-    const collect = (items: NavItem[]): string[] =>
-      items.flatMap((item) => [
-        ...(item.to ? [item.to] : []),
-        ...collect(item.children ?? []),
-      ]);
-    const framework = getStoreDocsNavSections("en-US").find(
-      (section) => section.id === "store-framework",
-    );
-    if (!framework) throw new Error("Missing Framework section");
-    const previewPaths = new Set(collect(framework.items));
-    // oracle-change: The CLI guides are siblings of Framework.
-    const oldPaths = getDocsNavItems("en-US")
-      .filter((item) => !item.id.startsWith("mod-cli"))
-      .map((item) => item.to)
-      .filter((to) => !to.startsWith("/docs/desktop"));
-    expect(oldPaths.filter((to) => !previewPaths.has(to))).toEqual([]);
-
-    const legacy = framework.items.find((item) => item.id === "legacy-apps");
-    expect(legacy?.label).toBe("Legacy apps");
-    expect(collect(legacy?.children ?? [])).toEqual(
-      expect.arrayContaining([
-        "/docs/template-chat/",
-        "/docs/template-plan/",
-        "/docs/template-slides/",
-        "/docs/template-analytics/",
-      ]),
-    );
-  });
-
-  it("resolves the open chain through nested store preview groups", () => {
-    const sections = getStoreDocsNavSections("en-US");
-    expect(
-      getActiveDocsNavGroupPath(sections, "/docs/template-chat-features/"),
-    ).toEqual(["legacy-apps", "chat-group"]);
-    expect(getActiveDocsNavGroupPath(sections, "/docs/desktop/")).toEqual([]);
-    expect(getActiveDocsNavSectionId(sections, "/docs/desktop/")).toBe(
-      "store-apps",
-    );
-    expect(getActiveDocsNavSectionId(sections, "/docs/mods/")).toBe(
-      "store-apps",
-    );
-    expect(
-      getActiveDocsNavSectionId(sections, "/docs/template-chat-features/"),
-    ).toBe("store-framework");
-  });
-
-  it("leaves the regular docs sections unchanged outside the preview", () => {
-    const sections = getDocsNavSections("en-US");
-    expect(sections.filter((section) => section.open)).toHaveLength(1);
-    expect(sections.at(0)?.open).toBe(true);
-    expect(sections.at(0)?.title).toBe("Overview");
-    expect(getDocsNavItems("en-US").map((i) => i.to)).not.toContain(
-      "/docs/desktop/",
-    );
+    // Notifications is listed under Toolkit and under Integrations.
+    const shared = renderSidebar("/docs/notifications/");
+    for (const label of ["Toolkit", "Integrations"])
+      expect(buttonForLabel(shared, label)).toContain(marked);
   });
 });

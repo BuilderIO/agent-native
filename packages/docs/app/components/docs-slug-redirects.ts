@@ -1,4 +1,5 @@
 export const DOCS_SLUG_REDIRECTS: Record<string, string> = {
+  index: "index",
   "core-philosophy": "key-concepts",
   frames: "agent-surfaces",
   "database-adapters": "deployment",
@@ -45,6 +46,10 @@ export const DOCS_FRAGMENT_REDIRECTS: Record<string, Record<string, string>> = {
     "first-code": "#routes",
     tables: "#data-model",
     "admin-surfaces": "#routes",
+  },
+  "mod-cli": {
+    skills: "/docs/skills#skills",
+    "other-skills": "/docs/skills#other-skills",
   },
   // /docs/other-platforms redirects here and the browser keeps its fragment.
   // Never map an id the deployment page itself renders.
@@ -121,6 +126,8 @@ export function resolveFragmentRedirect(
 ): string | undefined {
   const bare = hash.startsWith("#") ? hash.slice(1) : hash;
   if (!bare) return undefined;
+  // Getting Started was the page at /docs/, so its section links still arrive there.
+  if (slug === "index") return `/docs/getting-started#${bare}`;
   return DOCS_FRAGMENT_REDIRECTS[slug]?.[bare];
 }
 

@@ -11,7 +11,10 @@ import {
   canonicalPathForPath,
   docsAlternateLinksForPath,
 } from "../app/components/docs-seo";
-import { NAV_SECTIONS, type NavItem } from "../app/components/docsNavItems";
+import {
+  getDocsNavSections,
+  type NavItem,
+} from "../app/components/docsNavItems";
 import { getTemplateDocsPath } from "../app/components/template-docs";
 import { featuredTemplates, templates } from "../app/components/TemplateCard";
 import {
@@ -156,9 +159,13 @@ describe("template routes", () => {
   });
 
   it("emits docs canonical paths and hreflang alternates for localized docs", () => {
-    expect(canonicalPathForPath("/docs/getting-started")).toBe("/docs/");
+    // oracle-change: /docs/ is the start page; Getting Started has its own address.
+    expect(canonicalPathForPath("/docs/index")).toBe("/docs/");
+    expect(canonicalPathForPath("/docs/getting-started")).toBe(
+      "/docs/getting-started/",
+    );
     expect(canonicalPathForPath("/zh-CN/docs/getting-started")).toBe(
-      "/zh-cn/docs/",
+      "/zh-cn/docs/getting-started/",
     );
 
     const localized = docsAlternateLinksForPath(
@@ -196,17 +203,18 @@ describe("template routes", () => {
   });
 
   it("keeps docs sidebar app links aligned with the featured catalog", () => {
-    const navTemplateSection = NAV_SECTIONS.find(
-      (section) => section.title === "Apps",
-    );
-    expect(navTemplateSection).toBeDefined();
+    // oracle-change: the framework's own apps are a group inside Framework.
+    const appsGroup = getDocsNavSections("en-US")
+      .find((section) => section.id === "framework")
+      ?.items.find((item) => item.id === "legacy-apps");
+    expect(appsGroup?.children).toBeDefined();
 
     const collectPaths = (items: NavItem[]): string[] =>
       items.flatMap((item) => [
         ...(item.to ? [item.to] : []),
         ...(item.children ? collectPaths(item.children) : []),
       ]);
-    const sidebarDocPaths = collectPaths(navTemplateSection!.items);
+    const sidebarDocPaths = collectPaths(appsGroup!.children!);
     const catalogTemplatePaths = featuredTemplates.map(getTemplateDocsPath);
 
     for (const catalogPath of catalogTemplatePaths) {
@@ -246,7 +254,7 @@ describe("template routes", () => {
     const paths = buildSitemapPaths(docsRoot);
     const docsDir = path.resolve(docsRoot, "../core/docs/content");
     const docPaths = listDocSlugs(docsDir).map((slug) =>
-      slug === "getting-started" ? "/docs/" : `/docs/${slug}/`,
+      slug === "index" ? "/docs/" : `/docs/${slug}/`,
     );
 
     expect(paths).toContain("/");

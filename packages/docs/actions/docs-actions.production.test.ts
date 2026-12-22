@@ -66,7 +66,9 @@ describe("production docs actions", () => {
 
     const output = await listDocs.run({});
 
-    expect(output).toContain("[Getting Started](/docs)");
+    // oracle-change: /docs/ is the start page; Getting Started has its own address.
+    expect(output).toContain("[Agent-Native docs](/docs)");
+    expect(output).toContain("[Getting Started](/docs/getting-started)");
     expect(output).toContain("[Onboarding & API Keys](/docs/onboarding)");
   });
 

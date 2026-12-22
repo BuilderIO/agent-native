@@ -58,7 +58,8 @@ it("copies executable lines without shell prompts and separately copies the skil
   expect(
     screen.getByRole("heading", { name: "Mod an app with your agent" }),
   ).toBeDefined();
-  expect(screen.getByRole("link").getAttribute("href")).toBe("/docs/mod-cli/");
+  // oracle-change: the skills have their own docs page.
+  expect(screen.getByRole("link").getAttribute("href")).toBe("/docs/skills/");
   expect(screen.getByRole("region").textContent).toContain(
     "npx an-mod skills install",
   );

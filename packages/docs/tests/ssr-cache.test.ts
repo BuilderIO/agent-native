@@ -67,8 +67,7 @@ describe("Docs SSR cache key wrapper", () => {
   it.each([
     "/framework/",
     "/fr-fr/framework",
-    "/docs/desktop/",
-    "/es-es/docs/mods.data",
+    // oracle-change: the Apps and Mods docs are ordinary public docs pages now.
     "/apps/store/figcraft/_.data",
     "/fr-fr/apps/mods/figcraft-classic-tools.data",
     "/apps/mods/pdfcraft-compare-ocr/",
