@@ -313,7 +313,7 @@ describe("generate command affordances", () => {
   // oracle-change: the SlashCommandMenu.tsx grep became the rendered Generate prompt below, which reaches the command by its title; the removed Space shortcut guarded nothing a writer can use
   it("sends an attachment-only prompt from the Generate popover", async () => {
     agentChat.send.mockClear();
-    agentChat.composerPrompt = ATTACHMENT_ONLY_MESSAGE;
+    agentChat.composerPrompt = "";
     agentChat.composerFiles = [
       new File(["%PDF-1.7"], "brief.pdf", { type: "application/pdf" }),
     ];

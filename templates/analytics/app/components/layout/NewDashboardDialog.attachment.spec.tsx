@@ -25,7 +25,7 @@ vi.mock("@agent-native/toolkit/app/chat/composer/index", () => ({
       data-inline-text-attachments={String(inlineTextAttachments)}
       onClick={() =>
         void onSubmit(
-          ATTACHMENT_ONLY_MESSAGE,
+          "",
           [
             new File(["%PDF-1.7"], "brief.pdf", {
               type: "application/pdf",
