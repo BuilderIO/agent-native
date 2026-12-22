@@ -76,7 +76,7 @@ export const posthog: AppGuide = {
   takeaway:
     "**Switch to PostHog if engineers own your analytics** and you want recordings, errors and feature flags beside your charts. It can also save money if you mostly track anonymous visitors, as long as you set a billing limit for each product on the first day. **Stay with Amplitude if product managers and marketers do most of the exploring**, or if nearly all your events belong to signed-in people, because PostHog charges far more for those. Stay too if you’re under 2 million events a month and price is the only reason to go. Amplitude is still free there.",
   feedback:
-    "PostHog’s user feedback comes from people describing their own use on public forums. Its bug tracker is left out, because people go there when something is broken. Amplitude has too few reports for a grade. We haven’t loaded the same events into both, so neither app has a grade for speed, compatibility or overall.",
+    "PostHog’s user feedback comes from people describing their own use on public forums. Its bug tracker is left out, because people go there when something is broken. We haven’t loaded the same events into both, so neither app has a grade for speed, compatibility or overall.",
   original: "amplitude",
   studies: {},
   stories: [

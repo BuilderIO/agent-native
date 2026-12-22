@@ -61,7 +61,7 @@ export const notecraft: AppGuide = {
   takeaway:
     "**Switch to NoteCraft if you type more than you draw, want your notes as files on your own computer, and will keep a backup.** Stay with OneNote if you write by hand, share notebooks or need your notes on an iPhone or iPad.",
   feedback:
-    "NoteCraft has no overall grade yet, because its speed hasn’t been measured. People’s opinions aren’t graded either, because all we have is its public list of bug reports, where people go when something breaks.",
+    "NoteCraft has no overall grade yet, because its speed hasn’t been measured. Its public list of bug reports is never scored, because people go there when something breaks.",
   original: "onenote",
   studies: {},
   stories: [

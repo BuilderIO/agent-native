@@ -68,7 +68,7 @@ export const appflowy: AppGuide = {
   takeaway:
     "**Switch to AppFlowy if you love how Notion works, mostly use it alone at a desk, and want your notes on your own computer.** Stay with Notion if a team shares your workspace. If you work from an iPad, neither app gets good reports there.",
   feedback:
-    "AppFlowy has no overall grade yet, because its speed hasn’t been measured. There isn’t enough feedback in any one place to grade that either.",
+    "AppFlowy has no overall grade yet, because its speed hasn’t been measured.",
   original: "notion",
   studies: {},
   stories: [
