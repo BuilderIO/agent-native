@@ -3132,7 +3132,8 @@ jobs:
             for page in apps/ apps/mods/; do
               curl --fail --silent --show-error --max-time 30 --output /dev/null \
                 --write-out "%{http_code} %{time_starttransfer}s ${locale}${page}\n" \
-                "https://${HOST}/${locale}${page}" || true
+                "https://${HOST}/${locale}${page}" ||
+                echo "::warning::Could not cache /${locale}${page} after the deploy."
             done
           done
 
