@@ -284,6 +284,11 @@
     "note": "Extend the material editor’s node graph with a new procedural texture generator.",
     "url": "https://github.com/storytold/materialcraft"
   },
+  "Material Maker": {
+    "level": "source",
+    "note": "Material Maker is open source under the MIT license, so you can change the code.",
+    "url": "https://github.com/RodZill4/material-maker"
+  },
   "Memos": {
     "level": "source",
     "note": "Edit the self-hosted app’s source to change how the memo feed displays tags.",
@@ -449,12 +454,12 @@
     "note": "Change the editor source to customize how Markdown appears in the live preview.",
     "url": "https://github.com/benweet/stackedit"
   },
-  "Substance Designer": {
+  "Substance 3D Designer": {
     "level": "extensions",
     "note": "Write and test Python scripts in Designer’s built-in editor and inspect the results in its console.",
     "url": "https://experienceleague.adobe.com/en/docs/substance-3d-designer/using/scripting/python-editor"
   },
-  "Substance Painter": {
+  "Substance 3D Painter": {
     "level": "extensions",
     "note": "Write a Python plugin that exports texture channels using your preferred preset.",
     "url": "https://adobedocs.github.io/painter-python-api/guides/creating-python-plugin/"

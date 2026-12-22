@@ -131,6 +131,10 @@
     "scope": "Upstream project includes more than the offline Store demo."
   },
   {
+    "name": "Material Maker",
+    "repo": "RodZill4/material-maker"
+  },
+  {
     "name": "MaterialCraft",
     "repo": "storytold/materialcraft"
   },

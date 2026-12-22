@@ -2101,7 +2101,7 @@
       "GitHub": 50
     }
   },
-  "Substance Designer": {
+  "Substance 3D Designer": {
     "sources": [
       {
         "label": "Bluesky",
@@ -2121,7 +2121,7 @@
       }
     ]
   },
-  "Substance Painter": {
+  "Substance 3D Painter": {
     "rechecked": true,
     "labeledFromSummary": 36,
     "sources": [
