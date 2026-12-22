@@ -563,7 +563,7 @@ export function gradePanels({
   const grades = [features, files, speed, activity, feedback].flatMap(
     (cell, i) => {
       const label = gradeColumns[[1, 2, 3, 5, 4][i] ?? 0] ?? "";
-      return cell && cell.applies !== false
+      return cell.applies !== false
         ? [{ label, value: cell.value ?? null, href: cell.href }]
         : [];
     },
@@ -598,10 +598,10 @@ export function gradePanels({
   };
   return [
     {
-      label: gradeColumns[0] ?? "",
+      label: gradeColumns[0],
       value: product.overall,
       href: "#scoring",
-      go: go.Overall ?? "",
+      go: go.Overall,
       panel: (
         <OverallPanel
           product={product}
@@ -620,7 +620,7 @@ export function gradePanels({
         label,
         value,
         href: "#" + target,
-        go: (target === "scoring" ? copy.method : go[label]) ?? "",
+        go: target === "scoring" ? copy.method : go[label],
         panel:
           label === "User feedback" ? (
             <FeedbackPanel
