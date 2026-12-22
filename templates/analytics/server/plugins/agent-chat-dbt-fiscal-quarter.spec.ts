@@ -105,6 +105,30 @@ function quarterContext(input: {
   } as unknown as AgentLoopFinalResponseGuardContext;
 }
 
+type QuarterRange = { startDate: string; endDate: string };
+
+function comparisonContext(input: {
+  question: string;
+  ranges: [QuarterRange, QuarterRange];
+  runStartedAt: string;
+  description?: string;
+}): AgentLoopFinalResponseGuardContext {
+  const queries = input.ranges.map((range, index) => ({
+    toolCallId: `call-${index + 1}`,
+    context: quarterContext({ ...input, range }),
+  }));
+  return {
+    ...quarterContext({ ...input, range: input.ranges[0] }),
+    text: `s1s_created was 26 from ${input.ranges[0].startDate} and 20 from ${input.ranges[1].startDate}.`,
+    toolCalls: queries.flatMap(({ toolCallId, context }) =>
+      context.toolCalls.map((call) => ({ ...call, toolCallId })),
+    ),
+    toolResults: queries.flatMap(({ toolCallId, context }) =>
+      context.toolResults.map((result) => ({ ...result, toolCallId })),
+    ),
+  };
+}
+
 const dateScopeRejection = {
   fallbackMessage: expect.stringContaining(
     "does not match the requested date range",
@@ -170,6 +194,37 @@ describe("dbt fiscal quarter date scope", () => {
         quarterContext({
           question: "How many S1s were created this quarter?",
           range: { startDate: "2026-11-01", endDate: "2026-12-17" },
+          runStartedAt: "2026-12-17T20:00:00Z",
+        }),
+      ),
+    ).toMatchObject(dateScopeRejection);
+  });
+
+  it("accepts fiscal quarters in a quarter-over-quarter comparison", () => {
+    expect(
+      realDataFinalGuard(
+        comparisonContext({
+          question: "Compare S1s this quarter vs last quarter.",
+          ranges: [
+            { startDate: "2026-11-01", endDate: "2026-12-17" },
+            { startDate: "2026-08-01", endDate: "2026-10-31" },
+          ],
+          runStartedAt: "2026-12-17T20:00:00Z",
+          description: FISCAL_DESCRIPTION,
+        }),
+      ),
+    ).toBeNull();
+  });
+
+  it("rejects fiscal comparison ranges when the metric defines no fiscal calendar", () => {
+    expect(
+      realDataFinalGuard(
+        comparisonContext({
+          question: "Compare S1s this quarter vs last quarter.",
+          ranges: [
+            { startDate: "2026-11-01", endDate: "2026-12-17" },
+            { startDate: "2026-08-01", endDate: "2026-10-31" },
+          ],
           runStartedAt: "2026-12-17T20:00:00Z",
         }),
       ),

@@ -41,6 +41,7 @@ import {
   type DbtMetricLookup,
 } from "../lib/dbt-metric-catalog";
 import { dbtProviderReadiness } from "../lib/dbt-readiness";
+import { prefetchedCatalogCandidates } from "../lib/prefetched-catalog-candidates";
 import { isProductionServerlessRuntime } from "../lib/production-serverless-runtime.js";
 import { ANALYTICS_APP_ID } from "../lib/provider-credentials";
 import {
@@ -2888,6 +2889,15 @@ export async function dbtFinalResponseGuard(
 // Shown to the person asking, so it avoids "dbt" and "semantic layer".
 export const UNAPPROVED_METRIC_LABEL =
   "**Heads up: unofficial number.** I couldn't find an approved way from the data team to calculate this metric, so I used my best judgment. Double-check it before you rely on it.";
+// A check that did not run says so; it must never read as a verdict on the metric.
+export const UNCHECKED_METRIC_LABEL =
+  "**Heads up: unchecked number.** I couldn't check this answer against the data team's approved metric definitions. Double-check it before you rely on it.";
+// The agent tools that run SQL the agent writes itself.
+const AGENT_SQL_TOOLS = [
+  "bigquery",
+  "query-postgres",
+  "query-agent-native-analytics",
+];
 const UNAPPROVED_METRIC_CATALOG_LIMIT = 400;
 const UNAPPROVED_METRIC_SUMMARY_CHARS = 200;
 // Metric descriptions come from the dbt project's owners; the draft and question come
@@ -2940,24 +2950,31 @@ function succeededDbtMetricNames(
   });
 }
 
+// The prefetch puts approved entries in the prompt, so the agent can follow one
+// without calling find-data.
 function approvedDictionaryDefinitions(
   context: AgentLoopFinalResponseGuardContext,
 ): Array<{ metric: string; definition: string }> {
-  return context.toolResults.flatMap((result) => {
+  const candidates = context.toolResults.flatMap((result) => {
     if (!isNamedTool(result.name, "find-data") || result.isError === true) {
       return [];
     }
     const payload = actionSummaryRecord(result.content);
-    if (payload.kind !== "record" || !Array.isArray(payload.record.results)) {
-      return [];
-    }
-    return payload.record.results.flatMap((candidate) => {
-      const entry = approvedDictionaryEntry(candidate);
-      return entry
-        ? [{ metric: entry.metric, definition: entry.definition }]
-        : [];
-    });
+    return payload.kind === "record" && Array.isArray(payload.record.results)
+      ? payload.record.results
+      : [];
   });
+  const definitions = new Map<string, { metric: string; definition: string }>();
+  for (const candidate of [...prefetchedCatalogCandidates(), ...candidates]) {
+    const entry = approvedDictionaryEntry(candidate);
+    if (entry) {
+      definitions.set(`${entry.metric}\n${entry.definition}`, {
+        metric: entry.metric,
+        definition: entry.definition,
+      });
+    }
+  }
+  return [...definitions.values()];
 }
 
 function liveDbtMetrics(lookup: DbtMetricLookup): DbtLiveMetric[] {
@@ -2973,14 +2990,14 @@ function liveDbtMetrics(lookup: DbtMetricLookup): DbtLiveMetric[] {
 }
 
 function recordUnapprovedMetricAnswer(details: {
-  outcome: "labeled" | "sent_to_dbt";
+  outcome: "labeled" | "unchecked" | "sent_to_dbt";
   reason: string;
   catalogStatus: DbtMetricLookup["status"];
-  dbtMetric?: string;
 }): void {
-  // The question stays in the org's thread; telemetry gets the thread id only.
+  // The question and the org's metric names stay in its workspace; telemetry gets
+  // reason codes and the thread id only.
   const threadId = getRequestRunContext()?.threadId ?? null;
-  console.info("[analytics] answer had no approved metric definition", {
+  console.info("[analytics] approved-metric check outcome", {
     ...details,
     threadId,
   });
@@ -2990,7 +3007,6 @@ function recordUnapprovedMetricAnswer(details: {
         outcome: details.outcome,
         reason: details.reason,
         catalog_status: details.catalogStatus,
-        dbt_metric: details.dbtMetric ?? null,
         thread_id: threadId,
       }),
     )
@@ -3018,39 +3034,46 @@ export async function unapprovedMetricGuard(
   fallbackMessage?: string;
 } | null> {
   const ranWarehouseQuery = context.toolResults.some(
-    (result) => isNamedTool(result.name, "bigquery") && result.isError !== true,
+    (result) =>
+      result.isError !== true &&
+      AGENT_SQL_TOOLS.some((tool) => isNamedTool(result.name, tool)),
   );
+  // A calculated metric is written with digits; a draft without any skips the
+  // judge so record lists and status replies do not wait on it.
   if (
     context.text.trim() === "" ||
     context.executionMode === "plan" ||
     !ranWarehouseQuery ||
+    !/\d/.test(context.text) ||
     askedForWarehouseNumbers(context)
   ) {
     return null;
   }
+  // The run's prefetch already started this lookup and caches it, so the wait only
+  // matters for a cold catalog; past it the judge is told dbt is unavailable.
   const loadCatalog =
     options.loadCatalog ??
     ((orgId: string | null) =>
-      loadDbtMetricCatalog({ orgId, maxWaitMs: 5_000 }));
+      loadDbtMetricCatalog({ orgId, maxWaitMs: 2_000 }));
   const lookup = await loadCatalog(getRequestOrgId() || null);
   if (lookup.status === "no-connection" || lookup.status === "not-configured") {
     return null;
   }
   const metrics = liveDbtMetrics(lookup);
-  const label = (reason: string) => {
+  const prefix = (outcome: "labeled" | "unchecked", reason: string) => {
     recordUnapprovedMetricAnswer({
-      outcome: "labeled",
+      outcome,
       reason,
       catalogStatus: lookup.status,
     });
-    return {
-      retryMessage: UNAPPROVED_METRIC_LABEL,
-      exhaustedDraftPrefix: UNAPPROVED_METRIC_LABEL,
-      maxRetries: 0,
-    };
+    const text =
+      outcome === "labeled" ? UNAPPROVED_METRIC_LABEL : UNCHECKED_METRIC_LABEL;
+    return { retryMessage: text, exhaustedDraftPrefix: text, maxRetries: 0 };
   };
+  const label = (reason: string) => prefix("labeled", reason);
+  const unchecked = (reason: string) => prefix("unchecked", reason);
   if (context.text.length > DBT_FIGURE_DRAFT_LIMIT)
-    return label("draft_too_long");
+    return unchecked("draft_too_long");
   const complete = options.complete ?? completeText;
   let verdict: UnapprovedMetricVerdict | null;
   try {
@@ -3078,27 +3101,26 @@ export async function unapprovedMetricGuard(
       ].join("\n"),
       maxOutputTokens: 40,
       temperature: 0,
-      timeoutMs: 15_000,
+      timeoutMs: 8_000,
     });
     verdict = parseUnapprovedMetricVerdict(result.text);
   } catch (error) {
     console.error("[analytics] approved-metric check failed", error);
-    return label("check_failed");
+    return unchecked("check_failed");
   }
-  if (verdict === null) return label("check_unreadable");
+  if (verdict === null) return unchecked("check_unreadable");
   if (verdict.kind === "none" || verdict.kind === "approved") return null;
   if (verdict.kind === "unapproved") return label("no_approved_definition");
   const verdictMetric = dbtMetricIdentity(verdict.metricName);
   const dbtMetric = metrics.find(
     (metric) => dbtMetricIdentity(metric.name) === verdictMetric,
   );
-  if (!dbtMetric) return label("check_named_unknown_metric");
+  if (!dbtMetric) return unchecked("check_named_unknown_metric");
   if (context.retryCount > 0) return label("dbt_metric_not_queried");
   recordUnapprovedMetricAnswer({
     outcome: "sent_to_dbt",
     reason: "dbt_metric_matches",
     catalogStatus: lookup.status,
-    dbtMetric: dbtMetric.name,
   });
   return {
     retryNotice: "Checking the data team's definition.",
@@ -4373,6 +4395,7 @@ function requestedNamedPeriodRanges(
 function requestedComparisonCalendarRanges(
   userText: string,
   now: Date,
+  quarterStartMonth = 0,
 ): DbtMetricTimeRange[] | null {
   if (!/\b(?:compare|compared|versus|vs\.?|against)\b/i.test(userText)) {
     return null;
@@ -4403,7 +4426,7 @@ function requestedComparisonCalendarRanges(
       ),
   );
   const ranges = additionalCalendarPhrases.flatMap(({ phrase }) => {
-    const range = requestedCalendarRange(phrase, now);
+    const range = requestedCalendarRange(phrase, now, quarterStartMonth);
     return range ? [range] : [];
   });
   const uniqueRanges = [
@@ -4590,7 +4613,7 @@ function dbtMetricTimeScopeMismatch(
   const now = new Date(context.runStartedAt ?? Date.now());
   if (hasUnparsedNaturalDateRange(userText, now)) return true;
   const expectedRange = requestedCalendarRange(userText, now);
-  const expectedComparisonRanges = requestedComparisonCalendarRanges(
+  let expectedComparisonRanges = requestedComparisonCalendarRanges(
     userText,
     now,
   );
@@ -4939,6 +4962,42 @@ function dbtMetricTimeScopeMismatch(
       metricDefinition,
     };
   };
+
+  // A comparison takes the fiscal calendar's periods only when every queried
+  // metric shares one fiscal calendar and the turn queried exactly those periods.
+  if (expectedComparisonRanges) {
+    const evidence = successfulResultIndexes.map(resolveDbtResultEvidence);
+    const fiscalStartMonths = new Set(
+      evidence.map((entry) =>
+        fiscalYearStartMonth(entry?.metricDefinition?.description),
+      ),
+    );
+    const [fiscalStartMonth] = fiscalStartMonths;
+    if (fiscalStartMonths.size === 1 && typeof fiscalStartMonth === "number") {
+      const queriedRanges = new Set(
+        evidence.flatMap((entry) => {
+          const range = metricTimeRange(entry?.querySpec.timeRange);
+          return range ? [`${range.startDate}/${range.endDate}`] : [];
+        }),
+      );
+      const queried = (ranges: DbtMetricTimeRange[]) =>
+        ranges.every((range) =>
+          queriedRanges.has(`${range.startDate}/${range.endDate}`),
+        );
+      const fiscalRanges = requestedComparisonCalendarRanges(
+        userText,
+        now,
+        fiscalStartMonth,
+      );
+      if (
+        !queried(expectedComparisonRanges) &&
+        fiscalRanges?.length &&
+        queried(fiscalRanges)
+      ) {
+        expectedComparisonRanges = fiscalRanges;
+      }
+    }
+  }
 
   // A metric whose owner defines a fiscal calendar also answers relative
   // quarters on that calendar.

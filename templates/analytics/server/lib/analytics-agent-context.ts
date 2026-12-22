@@ -11,6 +11,7 @@ import {
   loadDbtMetricCatalog,
   type DbtSemanticLayerFacts,
 } from "./dbt-metric-catalog";
+import { rememberPrefetchedCatalogCandidates } from "./prefetched-catalog-candidates";
 
 const CATALOG_CANDIDATE_LIMIT = 24;
 const PROMPT_CANDIDATE_LIMIT = 8;
@@ -525,6 +526,7 @@ export async function retrieveAnalyticsPromptReferences(input: {
     searchResults,
     (candidate) => candidate,
   ).slice(0, PROMPT_CANDIDATE_LIMIT);
+  rememberPrefetchedCatalogCandidates(shortlisted);
   const jevPromptCandidates = shortlisted.map((candidate, index) => {
     const id = `analytics-reference-${index + 1}`;
     return {
