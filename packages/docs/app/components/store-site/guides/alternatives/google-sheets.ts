@@ -210,7 +210,7 @@ export const googleSheetsAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "Univer Sheets is **mostly for developers building their own product**. The version in our Store runs as an app of its own: a clean spreadsheet with a short menu and one row of tools, which will feel familiar if you’re used to Google Sheets.",
+          "Univer Sheets is **mostly for developers building their own product**. The version in our Store runs as an app of its own: a clean spreadsheet with a short menu and one row of tools.",
         good: [
           "**You can shape it around your own product.** Write a plugin, add a mod or change the source.",
           "**Everyday tools are built in.** Formulas, sorting, filtering and comments work from the start, and a free mod adds a simple PivotTable-style summary.",
