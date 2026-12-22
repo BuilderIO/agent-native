@@ -3,7 +3,7 @@ import { ok } from "node:assert/strict";
 import { readFileSync } from "node:fs";
 
 import { fireEvent, render, cleanup, within } from "@testing-library/react";
-import { it, expect, afterEach } from "vitest";
+import { it, expect, afterEach, vi } from "vitest";
 
 import readable from "../../../scripts/store-evidence/editors/readable/trials.json";
 import saves from "../../../scripts/store-evidence/editors/save/results.json";
@@ -156,7 +156,8 @@ it.each(products.filter((name) => totalFor(name) < 20))(
     const { container: card } = await showFeedback(name);
     expect(within(card).queryByRole("img")).toBeNull();
     expect(
-      within(card).getByText(/^(\d+ reports?|Not enough reviews yet)$/),
+      // oracle-change: Our search missed real posts, so we no longer say an app has too few reports.
+      within(card).getByText(/^(\d+ reports?|Still collecting reports)$/),
     ).toBeTruthy();
   },
 );
@@ -360,6 +361,74 @@ it("shows the three-trial M2 edit medians separately from M4 saves", async () =>
   ).toContain("/editors/m2/README.md");
 });
 
+it("lists the apps in the section menu and marks the one being read", async () => {
+  const { SectionNav } = await import("./store-guide-parts");
+  const hide = vi.fn();
+  Object.assign(HTMLElement.prototype, { hidePopover: hide });
+  const app = (name: string, overall: number | null, href?: string) => ({
+    name,
+    overall,
+    href,
+    icon: null,
+  });
+  const view = render(
+    <>
+      <SectionNav
+        sections={{ interface: true, matrix: true, reports: true }}
+        apps={[
+          app("Excel", null, "#option-original"),
+          app("GridCraft", 91, "#option-gridcraft"),
+          app("Unlisted", null),
+        ]}
+      />
+      <section id="interface">
+        <section id="option-original">
+          <span id="reports" />
+        </section>
+        <section id="option-gridcraft" />
+      </section>
+      <section id="matrix" />
+    </>,
+  );
+  const tops = { "option-gridcraft": 500, matrix: 900 };
+  for (const id of ["option-gridcraft", "matrix"] as const) {
+    const target = view.container.querySelector("#" + id);
+    ok(target);
+    target.getBoundingClientRect = () => new DOMRect(0, tops[id], 0, 0);
+  }
+  const menu = view.container.querySelector("[popover]");
+  ok(menu);
+  const links = [...menu.querySelectorAll("a")];
+  const current = () =>
+    links.find((link) => link.hasAttribute("aria-current"))?.textContent;
+  const button = view.getByRole("button", { name: "Apps" });
+  const picker = view.getByRole("combobox") as HTMLSelectElement;
+  expect(links.map((link) => link.textContent)).toEqual([
+    "Excel",
+    "GridCraftA91",
+  ]);
+  // User feedback starts inside the original's section, which is still the apps.
+  fireEvent.scroll(window);
+  expect(button.getAttribute("aria-current")).toBe("location");
+  expect(current()).toBe("Excel");
+  expect(picker.value).toBe("option-original");
+  tops["option-gridcraft"] = 128;
+  fireEvent.scroll(window);
+  expect(current()).toBe("GridCraftA91");
+  expect(picker.value).toBe("option-gridcraft");
+  tops.matrix = 128;
+  fireEvent.scroll(window);
+  expect(button.hasAttribute("aria-current")).toBe(false);
+  expect(picker.value).toBe("matrix");
+  const href = window.location.href;
+  try {
+    links.at(1)?.click();
+    expect(hide).toHaveBeenCalledOnce();
+  } finally {
+    window.history.replaceState(null, "", href);
+  }
+});
+
 it("tracks the current section while reading a comparison", async () => {
   const { SectionNav } = await import("./store-guide-parts");
   const view = render(
@@ -534,37 +603,27 @@ it.each(["photoshop", "figma", "miro", "vs-code"])(
     }
   },
 );
-it("keeps both importers and their pixel differences visible for each design", async () => {
-  const { DesignFidelity } = await import("./store-file-fidelity");
-  const view = render(<DesignFidelity />);
-  // oracle-change: both imports are visible at once beside the embedded reference.
-  expect(view.getByText("12.84% diff")).toBeTruthy();
-  expect(view.getByText("3.88% diff")).toBeTruthy();
-  const shield = view.getByRole("button", { name: "Shield" });
-  expect(shield.querySelector("img")?.getAttribute("src")).toContain(
-    "openfig-cli-medium-complex.png",
-  );
-  fireEvent.click(shield);
-  expect(window.location.hash).toBe("#fig-openfig-cli-medium-complex");
-  const diff = view.getByRole("button", { name: "FigCraft · 7.44% diff" });
-  fireEvent.click(diff);
-  const tooltip = await view.findByRole("tooltip");
-  expect(tooltip.textContent).toContain("16 out of 255");
-  expect(tooltip.textContent).toContain("Failed (over 5%)");
-  fireEvent.keyDown(document, { key: "Escape" });
-  expect(view.getByText("15.78% diff")).toBeTruthy();
-  expect(
-    view
-      .getByRole("link", { name: /FigCraft · View pixel differences/ })
-      .getAttribute("href"),
-  ).toContain("openfig-cli-medium-complex-FigCraft-diffs.png");
-  expect(
-    view.getByAltText("Shield · OpenPencil").getAttribute("src"),
-  ).toContain("openfig-cli-medium-complex");
-  expect(
-    view.getByRole("button", { name: "Shield" }).getAttribute("aria-pressed"),
-  ).toBe("true");
-});
+// oracle-change: The picture-only .fig test is gone, because it says nothing about what stays editable. Nobody but Figma has a grade for .fig files.
+it.each(["FigCraft", "OpenPencil"])(
+  "leaves %s’s Compatibility ungraded until its .fig files are tested",
+  async (name) => {
+    const { benchmarkRows, guideScores } =
+      await import("../../lib/store-report.server");
+    const { alternatives } = await import("./store-alternatives-data");
+    const { guideScore } = await import("./store-file-results");
+    const { appValues, gradeText } = await import("./store-scoring");
+    const rows = [
+      ...benchmarkRows(),
+      ...alternatives.flatMap((guide) => guideScores(guide).rows),
+    ].filter((row) => row.app === name);
+    expect(rows.length).toBeGreaterThan(1);
+    for (const row of rows) {
+      const cell = appValues(guideScore(row)).cells[1];
+      ok(cell);
+      expect(gradeText(cell)).toBe("Not yet graded");
+    }
+  },
+);
 it.each(["lightroom", "illustrator", "tldraw"])(
   "starts %s switching questions closed",
   async (slug) => {
@@ -601,9 +660,10 @@ it("gives the Office apps no Compatibility grade without tests on real files", a
   expect(["WordCraft", "GridCraft", "DeckCraft"].filter(fileResult)).toEqual(
     [],
   );
+  // oracle-change: FigCraft has no file result now that the picture-only test is gone.
   expect(
     ["PhotoCraft", "FigCraft", "VS Code (OSS)"].filter(fileResult),
-  ).toHaveLength(3);
+  ).toEqual(["PhotoCraft", "VS Code (OSS)"]);
 });
 
 it("keeps the readable-text claim within every paired observation interval", () => {

@@ -221,21 +221,23 @@ it("updates the ranking without inventing scores for apps with no weighted evide
   expect(place("PhotoCraft")).toBeLessThan(place("Compositor"));
   expect(place("Compositor")).toBeLessThan(place("GridCraft"));
   expect(place("GridCraft")).toBeLessThan(place("OpenCode"));
-  expect(weights()).toEqual([40, 20, 20, 10, 10]);
+  // oracle-change: User feedback no longer counts toward Overall, so the other weights grow in proportion.
+  expect(weights()).toEqual([44, 22, 22, 11]);
   // oracle-change: Brave is no longer timed, so DBeaver, which has every grade, covers the weights.
   const dbeaverScore = score("DBeaver");
   // oracle-change: An app without a measured performance score has no overall score.
   expect(dbeaverScore).toMatch(/^[A-D]\d/);
   // oracle-change: PhotoCraft’s rechecked reports complete its grades.
-  expect(score("PhotoCraft")).toBe("B77.7");
+  // oracle-change: User feedback no longer counts toward Overall, so the other weights grow in proportion.
+  expect(score("PhotoCraft")).toBe("B78.8");
   expect(score("GridCraft")).toBe("Not yet graded");
-  fireEvent.change(view.getByRole("slider", { name: "User feedback" }), {
+  fireEvent.change(view.getByRole("slider", { name: "Development" }), {
     target: { value: "100" },
   });
-  expect(weights()).toEqual([0, 0, 0, 0, 100]);
-  const dbeaver = rows.find((r) => r.app === "DBeaver");
-  if (!dbeaver) throw Error("DBeaver missing");
-  expect(score("DBeaver")).toBe("C" + dbeaver.feedback);
+  // oracle-change: User feedback has no weight to adjust, so Development shows that one category can decide the score.
+  expect(view.queryByRole("slider", { name: "User feedback" })).toBeNull();
+  expect(weights()).toEqual([0, 0, 0, 100]);
+  expect(score("DBeaver")).toBe("A100");
   expect(score("GridCraft")).toBe("Not yet graded");
   fireEvent.change(view.getByRole("slider", { name: "Compatibility" }), {
     target: { value: "100" },
@@ -253,7 +255,8 @@ it("updates the ranking without inventing scores for apps with no weighted evide
   expect(score("Compositor")).toBe("Not yet graded");
   expect(score("DBeaver")).toBe("A100");
   fireEvent.click(view.getByRole("button", { name: "Reset" }));
-  expect(weights()).toEqual([40, 20, 20, 10, 10]);
+  // oracle-change: User feedback no longer counts toward Overall, so the other weights grow in proportion.
+  expect(weights()).toEqual([44, 22, 22, 11]);
   expect(score("DBeaver")).toBe(dbeaverScore);
 });
 

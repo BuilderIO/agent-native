@@ -2,7 +2,7 @@ import type { benchmarkRows } from "../../lib/store-report.server";
 import { guideData } from "./guides/comparisons";
 import type { FeedbackGap } from "./store-community-data";
 import { development } from "./store-development";
-import { display, letterGrade } from "./store-grade";
+import { display, letterGrade, setsTheStandard } from "./store-grade";
 import type { Status } from "./store-photo-report-data";
 
 export type RankingRows = ReturnType<typeof benchmarkRows>;
@@ -10,10 +10,11 @@ export type RankedApp = RankingRows[number] & {
   compatibility?: { passed: number; total: number; label: string } | undefined;
 };
 /**
- * Turn this off to leave User feedback out of Overall. It keeps its own grade,
- * and the other categories keep their weights relative to each other.
+ * While this is off, User feedback has its own grade beside Overall and doesn’t
+ * count toward it. The other categories keep their weights relative to each
+ * other.
  */
-export const feedbackCountsTowardOverall: boolean = true;
+export const feedbackCountsTowardOverall: boolean = false;
 
 /** One weight for each benchmark field that counts, adding up to 100. */
 export const overallWeights = (
@@ -86,6 +87,7 @@ const noFiles = new Set([
   "datagrip",
   "google-chrome",
   "manus",
+  "midjourney",
   "tableplus",
   "warp",
 ]);
@@ -168,6 +170,8 @@ export type OriginalScores = {
   feedback: number | null;
   development: number | null;
   compares: boolean;
+  /** Why the original gets an A for files in its own format. */
+  standard?: string | undefined;
   discontinued?: boolean | undefined;
 };
 export type GradeValue = {
@@ -175,6 +179,8 @@ export type GradeValue = {
   applies?: boolean;
   gap?: FeedbackGap | undefined;
   gone?: boolean | undefined;
+  /** Why this is an A by definition. Unset when we measured the grade. */
+  standard?: string | undefined;
 };
 export type ProductGrades = { overall: number | null; cells: GradeValue[] };
 export const gradeColumns = [
@@ -191,9 +197,11 @@ export function originalValues(
   weights: readonly number[] = defaults,
 ): ProductGrades {
   const gone = scores?.discontinued;
+  const standard = scores?.standard;
+  const files = standard ? 100 : null;
   const values = [
     gone ? null : (scores?.features ?? null),
-    null,
+    files,
     scores?.performance ?? null,
     gone ? null : (scores?.development ?? null),
     scores?.feedback ?? null,
@@ -202,7 +210,7 @@ export function originalValues(
     overall: overallGrade(values, weights, scores?.compares ?? true).score,
     cells: [
       { value: values[0], gone },
-      { value: null, applies: scores?.compares ?? true },
+      { value: files, applies: scores?.compares ?? true, standard },
       { value: scores?.performance, gone },
       { value: scores?.feedback, gap: scores?.feedbackGap },
       { value: values[3], gone },
@@ -333,18 +341,28 @@ export function missingGrades(
   ].join(" ");
 }
 
-export function gradeText({ value, applies, gone }: GradeValue) {
+export function gradeText({ value, applies, gone, standard }: GradeValue) {
   return value == null
     ? gone
       ? discontinued
       : applies === false
         ? doesNotApply
         : notGraded
-    : letterGrade(value) + " · " + display(value) + "/100";
+    : letterGrade(value) +
+        " · " +
+        (standard ? setsTheStandard : display(value) + "/100");
 }
 
 export function gradesMarkdown(product: ProductGrades, shown: boolean[]) {
   return everyGrade(product).flatMap((item, i) =>
-    shown[i] ? ["- " + gradeColumns[i] + " · " + gradeText(item)] : [],
+    shown[i]
+      ? [
+          "- " +
+            gradeColumns[i] +
+            " · " +
+            gradeText(item) +
+            (item.standard ? ". " + item.standard : ""),
+        ]
+      : [],
   );
 }

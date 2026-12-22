@@ -1,3 +1,4 @@
+import { IconArrowDown } from "@tabler/icons-react";
 import type { ReactNode } from "react";
 
 import { options, prices } from "./store-comparison-sources";
@@ -23,6 +24,7 @@ import { AppIcon } from "./store-tiles";
 const copy = {
   app: "App",
   table: "Grades for each app",
+  method: "How we grade",
   columns: [...gradeColumns, "Price", "Customization"],
   levels: {
     source: "Full source",
@@ -122,9 +124,7 @@ function isTimed(row: RankingRows[number], fieldwork: Fieldwork | undefined) {
 
 function filesAnchor({ slug }: RankingRows[number]) {
   if (slug === "vs-code") return "extension-catalog";
-  return ["figma", "photoshop"].includes(slug)
-    ? "file-compatibility"
-    : "scoring";
+  return slug === "photoshop" ? "file-compatibility" : "scoring";
 }
 
 const cell =
@@ -227,9 +227,16 @@ function Row({
         className={"px-4 text-start font-medium " + first + above}
       >
         {href ? (
-          <a href={href} className={label}>
+          <a href={href} className={label + " group/app no-underline!"}>
             {icon}
-            {name}
+            <span className="underline-offset-4 group-hover/app:underline">
+              {name}
+            </span>
+            <IconArrowDown
+              size={15}
+              aria-hidden
+              className="-ms-1.5 text-[var(--b-text-secondary)] group-hover/app:text-[var(--b-text-primary)]"
+            />
           </a>
         ) : (
           <span className={label}>
@@ -242,12 +249,25 @@ function Row({
         if (!shown[i]) return [];
         const { value, href } = item;
         const text = gradeText(item);
-        const panel = panels?.find(({ label }) => label === copy.columns[i]);
+        const column = copy.columns[i] ?? "";
+        const panel =
+          panels?.find((entry) => entry.label === column) ??
+          // This A has no number, so it always comes with its reason.
+          (item.standard && {
+            label: column,
+            href: "#" + href,
+            go: copy.method,
+            panel: (
+              <p className="m-0 text-sm text-[var(--b-text-secondary)]">
+                {item.standard}
+              </p>
+            ),
+          });
         const grade =
           value == null ? (
             <span className={plain}>{text}</span>
           ) : (
-            <Grade value={value} />
+            <Grade value={value} standard={Boolean(item.standard)} />
           );
         return (
           <td

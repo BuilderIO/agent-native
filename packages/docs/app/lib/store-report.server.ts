@@ -3,6 +3,7 @@ import {
   originalGuide,
 } from "../components/store-site/guides";
 import { sharedEntry } from "../components/store-site/guides/comparisons";
+import { standardFor } from "../components/store-site/guides/formats";
 import { additionalFeatures } from "../components/store-site/store-additional-features-data";
 import {
   alternatives,
@@ -149,6 +150,7 @@ export function guideScores(guide: Comparison) {
     feedbackGap: feedback.gap,
     development: development(guide.name)?.score ?? null,
     compares: comparesFiles(guide.slug),
+    standard: standardFor(guide.slug, guide.name),
     discontinued: originalGuide(guide.slug)?.discontinued,
   };
   return { rows, fieldwork, grid, original, originalScores };
