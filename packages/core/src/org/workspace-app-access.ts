@@ -47,6 +47,11 @@ const WORKSPACE_APPS_ACTION_PATH = "/_agent-native/actions/list-workspace-apps";
 const WORKSPACE_APP_CLAIM_ACTION_PATH =
   "/_agent-native/actions/claim-workspace-app-organization";
 const WORKSPACE_APP_ACCESS_TIMEOUT_MS = 10_000;
+// A cold Dispatch answers its first requests with a gateway error or drops the
+// connection while it boots. Re-ask inside the same timeout budget instead of
+// failing every app request until Dispatch is warm.
+const REGISTRY_RETRY_DELAYS_MS = [500, 1_500] as const;
+const TRANSIENT_REGISTRY_STATUSES = new Set([502, 503, 504]);
 
 type WorkspaceAppRegistryEntry = {
   id: string;
@@ -564,12 +569,68 @@ async function fetchHostedWorkspaceAppRegistry(
     WORKSPACE_APP_ACCESS_TIMEOUT_MS,
   );
   try {
+    let result = await fetchHostedWorkspaceAppRegistryOnce(
+      auth,
+      controller.signal,
+    );
+    for (const delay of REGISTRY_RETRY_DELAYS_MS) {
+      if (!isTransientRegistryFailure(result)) return result;
+      if (!(await waitBeforeRegistryRetry(delay, controller.signal))) {
+        return result;
+      }
+      result = await fetchHostedWorkspaceAppRegistryOnce(
+        auth,
+        controller.signal,
+      );
+    }
+    return result;
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+
+function isTransientRegistryFailure(
+  result: WorkspaceAppRegistryResult,
+): boolean {
+  if (result.status !== WORKSPACE_APP_ACCESS_UNAVAILABLE) return false;
+  if (result.reason === "registry-fetch-failed") return true;
+  return (
+    result.reason === "registry-http-error" &&
+    result.upstreamStatus !== undefined &&
+    TRANSIENT_REGISTRY_STATUSES.has(result.upstreamStatus)
+  );
+}
+
+/** False when the budget ran out first; the last failure is then the answer. */
+function waitBeforeRegistryRetry(
+  delayMs: number,
+  signal: AbortSignal,
+): Promise<boolean> {
+  if (signal.aborted) return Promise.resolve(false);
+  return new Promise((resolve) => {
+    const onAbort = () => {
+      clearTimeout(timer);
+      resolve(false);
+    };
+    const timer = setTimeout(() => {
+      signal.removeEventListener("abort", onAbort);
+      resolve(true);
+    }, delayMs);
+    signal.addEventListener("abort", onAbort, { once: true });
+  });
+}
+
+async function fetchHostedWorkspaceAppRegistryOnce(
+  auth: HostedWorkspaceAppAuth,
+  signal: AbortSignal,
+): Promise<WorkspaceAppRegistryResult> {
+  try {
     const response = await fetch(auth.url, {
       headers: auth.headers,
       ...(auth.protectionHeaders["x-vercel-protection-bypass"]
         ? { redirect: "manual" as const }
         : {}),
-      signal: controller.signal,
+      signal,
     });
     if (!response.ok) {
       return workspaceAppAccessUnavailable("registry-http-error", {
@@ -594,8 +655,6 @@ async function fetchHostedWorkspaceAppRegistry(
   } catch (error) {
     console.error("[workspace-app-access] registry access check failed", error);
     return registryFetchFailure(error, auth);
-  } finally {
-    clearTimeout(timeout);
   }
 }
 

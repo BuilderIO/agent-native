@@ -214,18 +214,13 @@ export function isBareProviderRejectionMessage(message: string): boolean {
   );
 }
 
-const BUILDER_GATEWAY_ERROR_ID_PATTERN = /\berror id:\s*([0-9a-f]+)\b/i;
-const BUILDER_GATEWAY_ERROR_ID_MIN_CHARS = 8;
-const BUILDER_GATEWAY_ERROR_PREFIX_PATTERN =
-  /^sorry,\s+(?:we ran into an issue processing your request|this was caused by an internal error)\b/i;
+// Anchored at both ends: appended text can name a rejected request, which must
+// not be read as a retryable internal error.
+const BUILDER_GATEWAY_INTERNAL_ERROR_PATTERN =
+  /^sorry,\s+(?:we ran into an issue processing your request|this was caused by an internal error)\.\s*error id:\s*[0-9a-f]{8,}$/i;
 
 export function isBuilderGatewayInternalErrorMessage(message: string): boolean {
-  const match = BUILDER_GATEWAY_ERROR_ID_PATTERN.exec(message);
-  return (
-    BUILDER_GATEWAY_ERROR_PREFIX_PATTERN.test(message) &&
-    match !== null &&
-    match[1].length >= BUILDER_GATEWAY_ERROR_ID_MIN_CHARS
-  );
+  return BUILDER_GATEWAY_INTERNAL_ERROR_PATTERN.test(message.trim());
 }
 
 export function isGenericInternalServerErrorMessage(message: string): boolean {
@@ -239,16 +234,14 @@ export function canonicalizeBuilderGatewayErrorCode(
   message: string,
 ): string | undefined {
   const normalizedCode = code?.trim().toLowerCase();
-  const genericInternalError = isGenericInternalServerErrorMessage(message);
-  const builderInternalError =
-    (code === undefined || code === "provider_internal_error") &&
+  const internalError =
+    isGenericInternalServerErrorMessage(message) ||
     isBuilderGatewayInternalErrorMessage(message);
-  return builderInternalError ||
-    (genericInternalError &&
-      (normalizedCode === undefined ||
-        normalizedCode === "provider_internal_error" ||
-        normalizedCode === "invalid_request" ||
-        normalizedCode === "invalid_request_error"))
+  return internalError &&
+    (normalizedCode === undefined ||
+      normalizedCode === "provider_internal_error" ||
+      normalizedCode === "invalid_request" ||
+      normalizedCode === "invalid_request_error")
     ? BUILDER_GATEWAY_INTERNAL_ERROR_CODE
     : code;
 }
