@@ -72,22 +72,13 @@ export function StoreReview({
     {
       id: "reports-" + review.id,
       name: review.name,
-      icon: <AppIcon app={app} size={20} />,
+      icon: <EvenIcon src={appIcon(app)} size={20} />,
       highlights,
     },
     {
       id: "reports-original",
       name: original.name,
-      icon: (
-        <img
-          src={original.icon}
-          width={20}
-          height={20}
-          alt=""
-          loading="lazy"
-          decoding="async"
-        />
-      ),
+      icon: <EvenIcon src={original.icon} size={20} />,
       highlights: [],
     },
   ].flatMap((product) => {
