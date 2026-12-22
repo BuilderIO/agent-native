@@ -8,7 +8,21 @@ import { describe, expect, it, vi } from "vitest";
 
 import { renderPromptPopovers } from "./prompt-popovers";
 
+const hostChannel = vi.hoisted(() => ({ send: vi.fn() }));
+
+vi.mock("@/host/design-host-channel", () => ({
+  getDesignHostChannel: () => hostChannel,
+}));
+
 const noop = vi.fn();
+const pastedSpec = {
+  path: "/uploads/pasted-text-1.txt",
+  originalName: "pasted-text-1.txt",
+  filename: "pasted-text-1.txt",
+  type: "text/plain",
+  size: 12,
+  textContent: "Pricing page with three tiers",
+};
 
 function renderPromptProps(
   outputBaselineFiles:
@@ -17,6 +31,7 @@ function renderPromptProps(
         contentHash: string;
       }>
     | undefined,
+  isBuilderDesignEmbed = false,
 ) {
   const agentSubmit = vi.fn(() => "run-tab");
   const tree = renderPromptPopovers({
@@ -26,7 +41,7 @@ function renderPromptProps(
       queryClient: { invalidateQueries: vi.fn() },
     },
     editorHistory: {
-      isBuilderDesignEmbed: false,
+      isBuilderDesignEmbed,
       parentOriginRef: { current: null },
     },
     editorGenerationAndAccess: {
@@ -149,5 +164,52 @@ describe("Design editor prompt readiness", () => {
     expect(JSON.stringify(agentSubmit.mock.calls)).toContain(
       "place-figma-frames",
     );
+  });
+
+  it("asks what to do with a file sent without a typed request", async () => {
+    const { promptProps, agentSubmit } = renderPromptProps([]);
+    const generatePrompt = promptProps.find(
+      (props) => props.title === "designEditor.generateDesign",
+    );
+
+    await (
+      generatePrompt?.onSubmit as (
+        prompt: string,
+        files: unknown[],
+        options: Record<string, unknown>,
+      ) => Promise<void>
+    )("Use the attached context.", [pastedSpec], {});
+
+    expect(agentSubmit).toHaveBeenCalledWith(
+      "Use the attached context.",
+      expect.stringContaining("The user attached a file with no typed request"),
+      expect.anything(),
+    );
+    const sent = JSON.stringify(agentSubmit.mock.calls);
+    expect(sent).toContain("Pricing page with three tiers");
+    expect(sent).not.toContain("User request:");
+    expect(sent).not.toContain("wants to fill it with design files");
+  });
+
+  it("sends attached text inline to a host chat that takes no files", async () => {
+    const { promptProps } = renderPromptProps([], true);
+    const generatePrompt = promptProps.find(
+      (props) => props.title === "designEditor.generateDesign",
+    );
+
+    await (
+      generatePrompt?.onSubmit as (
+        prompt: string,
+        files: unknown[],
+        options: Record<string, unknown>,
+      ) => Promise<void>
+    )("Build this", [pastedSpec], {});
+
+    expect(hostChannel.send).toHaveBeenCalledWith({
+      type: "agentNative.submitChat",
+      data: expect.objectContaining({
+        message: expect.stringContaining("Pricing page with three tiers"),
+      }),
+    });
   });
 });

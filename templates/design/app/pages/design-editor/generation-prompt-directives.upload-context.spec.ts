@@ -37,6 +37,22 @@ describe("formatUploadedFileContext", () => {
     );
   });
 
+  it("shares one limit across all files and says what was left out", () => {
+    const context = formatUploadedFileContext(
+      ["a", "b", "c", "d"].map((letter) =>
+        file({
+          originalName: `${letter}.txt`,
+          textContent: letter.repeat(50_000),
+        }),
+      ),
+    );
+
+    expect(context.length).toBeLessThan(125_000);
+    expect(context).toContain("b".repeat(50_000));
+    expect(context).toContain("Only the first 20000 characters were extracted");
+    expect(context).toContain("Extracted text: omitted");
+  });
+
   it("reports an unsupported format without calling it empty", () => {
     const context = formatUploadedFileContext([
       file({ textUnsupported: true }),
