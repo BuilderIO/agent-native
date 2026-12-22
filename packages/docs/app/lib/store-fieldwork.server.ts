@@ -4651,7 +4651,7 @@ const reports: Partial<Record<string, Report>> = {
           name: "Trim recordings",
           id: "trim-recordings",
           values: ["verified", "verified"],
-          note: "You can trim a recording in both. Loom also documents stitching multiple clips into one walkthrough.",
+          note: "Both let you trim a recording. Loom also documents stitching multiple clips into one walkthrough.",
           sources: [
             "https://www.loom.com/products/desktop-screen-recorder",
             "https://github.com/BuilderIO/agent-native/tree/main/templates/clips#features",
