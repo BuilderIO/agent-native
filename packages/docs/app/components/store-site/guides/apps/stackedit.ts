@@ -57,7 +57,7 @@ export const stackedit: AppGuide = {
     ]
   ],
   "takeaway": "**Use StackEdit for short pieces you’ll copy or save somewhere else, such as a README, a blog post or a page of math.** Stay with Typora, or choose an app that’s still being updated, for anything long or anything you’d hate to lose.",
-  "feedback": "StackEdit has no overall grade yet, because its speed hasn’t been measured. There isn’t enough feedback to grade that either. Much of what we read comes from its public list of bug reports, where people go when something breaks.",
+  "feedback": "StackEdit has no overall grade yet, because its speed hasn’t been measured. Much of what we read comes from its public list of bug reports, where people go when something breaks.",
   "original": "typora",
   "studies": {},
   "stories": [
@@ -256,7 +256,7 @@ export const stackedit: AppGuide = {
       "note": "Both count the words in a document. We couldn’t find a daily total in either."
     },
     "mac-check": {
-      "value": "unknown",
+      "value": "missing",
       "source": "https://stackedit.io/",
       "note": "StackEdit runs in a browser, so it has no Mac app for Apple to check."
     },
