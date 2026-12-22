@@ -271,16 +271,6 @@ export const squoosh: AppGuide = {
           href: "https://news.ycombinator.com/item?id=36964597",
         },
         {
-          text: "I rarely find I optimise more than 500 images per month so I'm happy with the free plan.",
-          source: "DEV Community, 2023, on TinyPNG's developer tools",
-          href: "https://dev.to/johnnyreilly/image-optimisation-with-the-tinypng-api-4ob1",
-        },
-        {
-          text: "Choose an example png(1) but had to redo with png(2) because tinypng.com won't chew a file larger than 5MB.",
-          source: "Hacker News, 2021",
-          href: "https://news.ycombinator.com/item?id=27062426",
-        },
-        {
           text: "I'm doing my own Web image optimization since TinyPNG has become laden w/ cookies.",
           source: "Bluesky, 2026",
           href: "https://bsky.app/profile/sogerald.bsky.social/post/3mbgnuiftlc27",
@@ -293,19 +283,9 @@ export const squoosh: AppGuide = {
       miss: "They miss **doing a whole folder at once**, and one feels the app has been abandoned.",
       quotes: [
         {
-          text: "In Squoosh, the controls are an overlay atop the actual thing you are working on. The primacy of the subject is what I want, not the tools.",
-          source: "Hacker News, 2025",
-          href: "https://news.ycombinator.com/item?id=45698008",
-        },
-        {
           text: "I love squoosh! It’s been one of the few PWAs I have installed and actually use regularly.",
           source: "Hacker News, 2025",
           href: "https://news.ycombinator.com/item?id=46279333",
-        },
-        {
-          text: "I love Squoosh but I often have a multiple photos to compress to WEBP.",
-          source: "Hacker News, 2022",
-          href: "https://news.ycombinator.com/item?id=30049509",
         },
         {
           text: "Since their departure from Google, the CLI project was abandoned and it feels like the web app is as well.",
