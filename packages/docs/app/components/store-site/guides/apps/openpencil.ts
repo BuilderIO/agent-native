@@ -214,7 +214,7 @@ export const openpencil: AppGuide = {
           label: "OpenPencil",
           src: img + "closeup-code-openpencil.webp",
           width: 254,
-          height: 620,
+          height: 300,
           alt: "OpenPencil’s code panel for the same heading",
         },
       ],

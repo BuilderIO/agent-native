@@ -242,7 +242,7 @@ export const figcraft: AppGuide = {
           label: "FigCraft",
           src: img + "closeup-code-figcraft.webp",
           width: 476,
-          height: 1360,
+          height: 506,
           alt: "FigCraft’s developer panel for the same heading, with its size, font and color",
         },
       ],
