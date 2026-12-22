@@ -557,7 +557,9 @@ describe("/api/public-recording route", () => {
       mockGetDb.mockReturnValue(
         createDbWithSelectResults([[recording], [transcript], [], []]),
       );
-      const result = await handler({ setCookies: [] } as any);
+      const result = await handler({ setCookies: [] } as unknown as Parameters<
+        typeof handler
+      >[0]);
       expect(result).toMatchObject({
         recording: { enableDownloads: false },
         transcript: { fullText: "before", segments: [kept] },
