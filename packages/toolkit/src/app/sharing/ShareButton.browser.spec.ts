@@ -1,3 +1,4 @@
+import { chromium } from "playwright";
 import { describe, expect, it } from "vitest";
 
 import {
@@ -5,7 +6,7 @@ import {
   useShareBrowserFixture,
 } from "../__tests__/ShareButton.browser.harness.e2e-host";
 
-const fixture = useShareBrowserFixture();
+const fixture = useShareBrowserFixture(chromium);
 
 describe("share invite suggestions", () => {
   it.each([

@@ -3,7 +3,7 @@ import { createRequire } from "node:module";
 import os from "node:os";
 import path from "node:path";
 
-import { chromium, type Browser, type Page } from "playwright";
+import type { Browser, BrowserType, Page } from "playwright";
 import { createServer, type ViteDevServer } from "vite";
 import { afterAll, beforeAll, expect } from "vitest";
 
@@ -57,7 +57,7 @@ async function mockShareApi(page: Page) {
   );
 }
 
-export function useShareBrowserFixture() {
+export function useShareBrowserFixture(chromium: BrowserType) {
   let server: ViteDevServer | undefined;
   let browser: Browser | undefined;
   let cacheDir: string | undefined;
