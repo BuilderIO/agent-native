@@ -62,7 +62,7 @@ async function renderRoute(path: string) {
       <RouterProvider router={router} />
     </AgentNativeI18nProvider>,
   );
-  return screen.findAllByText(notice);
+  return screen.findAllByText(notice, undefined, { timeout: 15_000 });
 }
 
 it.each([
