@@ -163,6 +163,56 @@ describe("app action tools", () => {
     }
   });
 
+  it("hands an app's image results to the client as images, not as text", async () => {
+    const jpeg = Buffer.from("fixture-jpeg-bytes").toString("base64");
+    mocks.callAction.mockResolvedValue({
+      structuredContent: { frames: [{ atMs: 1000, label: "Frame at 0:01" }] },
+      content: [
+        { type: "text", text: '{"frames":[{"atMs":1000}]}' },
+        { type: "image", data: jpeg, mimeType: "image/jpeg" },
+      ],
+    });
+    const server = await createMCPServerForRequest(
+      {
+        name: "dispatch-image-test",
+        version: "1.0.0",
+        catalogMode: "app",
+        builtinCrossAppTools: false,
+        actions: { call_app_action: callAppAction },
+      },
+      undefined,
+    );
+    const client = new Client({ name: "image-test", version: "1.0.0" });
+    const [clientTransport, serverTransport] =
+      InMemoryTransport.createLinkedPair();
+    await Promise.all([
+      client.connect(clientTransport),
+      server.connect(serverTransport),
+    ]);
+    try {
+      const result = await client.callTool({
+        name: "call_app_action",
+        arguments: {
+          app: "clips",
+          action: "get-recording-frames",
+          args: { recordingId: "rec1" },
+        },
+      });
+      expect(result.isError).not.toBe(true);
+      const blocks = result.content as Array<Record<string, unknown>>;
+      expect(blocks).toContainEqual({
+        type: "image",
+        data: jpeg,
+        mimeType: "image/jpeg",
+      });
+      expect(blocks.filter((block) => block.type === "image")).toHaveLength(1);
+      expect(JSON.stringify(result.structuredContent)).not.toContain(jpeg);
+    } finally {
+      await client.close();
+      await server.close();
+    }
+  });
+
   it("does not forward a write action for a read-only OAuth grant", async () => {
     const server = await createMCPServerForRequest(
       {

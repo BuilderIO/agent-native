@@ -1,0 +1,16 @@
+import fs from "node:fs";
+import { execFile } from "node:child_process";
+import { promisify } from "node:util";
+import { createHash } from "node:crypto";
+const run = promisify(execFile);
+fs.mkdirSync("builds", { recursive: true });
+await Promise.all(
+  Object.entries(JSON.parse(fs.readFileSync("pins.json", "utf8"))).map(async ([id, p]) => {
+    let zip = "builds/" + id + ".zip";
+    await run("curl", ["-fsSL", "--retry", "2", p.url, "-o", zip]);
+    if (createHash("sha256").update(fs.readFileSync(zip)).digest("hex") !== p.sha256)
+      throw Error(id);
+    await run("unzip", ["-oq", zip, "-d", "builds/" + id]);
+    console.log(id, "verified");
+  }),
+);

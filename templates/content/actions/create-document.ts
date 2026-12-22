@@ -52,12 +52,17 @@ import {
 } from "../server/lib/documents.js";
 import { assertInteractiveHtmlBlocks } from "../server/lib/interactive-html-blocks.js";
 import {
+  fitPageView,
+  pageViewWithMediaLinks,
+} from "../server/lib/page-view.js";
+import {
   syncPrivateBodyReferences,
   syncPrivateIconReference,
   verifyPrivateIconAssignment,
 } from "../server/lib/private-icon-references.js";
 import { givenPageNames } from "../server/lib/wiki-link-targets.js";
 import { isLocalSourceDirectoryId } from "../shared/local-source-directory.js";
+import { requirePageView } from "../shared/page-view.js";
 import { ensureDocumentFilesMembership } from "./_content-files.js";
 import { observeRecoveryDocumentCreate } from "./_content-save-outcomes.js";
 import { resolveContentSpaceAccess } from "./_content-space-access.js";
@@ -510,13 +515,24 @@ export default defineAction({
   }),
   mcpApp: {
     compactCatalog: true,
+    structuredContent: true,
     resource: embedApp({
+      source: "result",
       title: "Open document",
       description:
-        "Open the generated draft in the real Content editor so the user can revise, format, organize, and publish it.",
+        "Shows the new page and opens it in Content, where the user can revise, format, organize, and publish it.",
       iframeTitle: "Agent-Native Content",
       openLabel: "Open in Content",
       height: 900,
+      route: "/view/page",
+      // Cut here as get-page-view cuts it, so the view draws the same page
+      // either way. It fits core's limit, so core sends it as it is.
+      data: async ({ result }) =>
+        fitPageView(await pageViewWithMediaLinks(requirePageView(result))),
+      read: {
+        tool: "get-page-view",
+        args: { id: ["input.id", "result.id", "link.documentId"] },
+      },
     }),
   },
   mcpAnnotations: {

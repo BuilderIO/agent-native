@@ -6,17 +6,6 @@ import type {
 
 type Translate = (key: string, options?: Record<string, unknown>) => string;
 
-export function profileInitials(name: string): string {
-  return (
-    name
-      .split(/[ @._-]+/)
-      .filter(Boolean)
-      .slice(0, 2)
-      .map((part) => part[0]?.toUpperCase())
-      .join("") || "?"
-  );
-}
-
 const TWO_FACTOR_FALLBACK_KEYS: Record<TwoFactorErrorFallback, string> = {
   load: "settings.twoFactorLoadError",
   setup: "settings.twoFactorSetupError",

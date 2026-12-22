@@ -16,6 +16,8 @@ import { TokenChip } from "./token-chip.js";
 export interface FontWeightPickerOption {
   value: string;
   label: string;
+  /** Starts a new section: a separator is drawn above this option. */
+  separatorBefore?: boolean;
 }
 
 /** A font-weight token, chosen as `var(<cssVar>)`. */
@@ -39,7 +41,6 @@ export interface FontWeightPickerLabels {
   detach: string;
   tokensLoading: string;
   tokensError: string;
-  noTokens: string;
 }
 
 const DEFAULT_LABELS: FontWeightPickerLabels = {
@@ -49,7 +50,6 @@ const DEFAULT_LABELS: FontWeightPickerLabels = {
   detach: "Detach token",
   tokensLoading: "Loading tokens",
   tokensError: "Couldn't load tokens.",
-  noTokens: "No weight tokens",
 };
 
 const DETACH = "\u0000detach";
@@ -80,7 +80,7 @@ export interface FontWeightPickerProps {
 
 /**
  * Picks a font weight: a select listing the weights, then after a separator
- * the design's weight tokens, with Detach first while a token is bound. The
+ * the design's weight tokens when it has any, with Detach first while a token is bound. The
  * trigger names the weight or the bound token.
  *
  * @import import { FontWeightPicker } from "@agent-native/toolkit/ui/base-ui/font-weight-picker";
@@ -124,9 +124,12 @@ export function FontWeightPicker({
       ? labels.tokensLoading
       : tokens?.status === "error"
         ? labels.tokensError
-        : tokens?.tokens.length === 0
-          ? labels.noTokens
-          : null;
+        : null;
+  const hasTokenSection =
+    tokens !== undefined &&
+    (status !== null ||
+      (onDetach !== undefined && boundVar !== undefined) ||
+      (tokens.status === "ready" && tokens.tokens.length > 0));
 
   return (
     <Select<string | null>
@@ -154,11 +157,12 @@ export function FontWeightPicker({
       </SelectTrigger>
       <SelectPopup {...popupProps} aria-label={labels.popup}>
         {options.map((option) => (
-          <SelectItem key={option.value} value={option.value}>
-            {option.label}
-          </SelectItem>
+          <React.Fragment key={option.value}>
+            {option.separatorBefore ? <SelectSeparator /> : null}
+            <SelectItem value={option.value}>{option.label}</SelectItem>
+          </React.Fragment>
         ))}
-        {tokens ? (
+        {tokens && hasTokenSection ? (
           <>
             <SelectSeparator />
             <SelectGroup aria-label={labels.tokens}>

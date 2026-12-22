@@ -23,6 +23,7 @@ import {
 } from "./docs-content";
 import { docsMarkdownPathForPath } from "./docs-seo";
 import { getDocsNavItems, getDocsNavSections } from "./docsNavItems";
+import * as storeFlag from "./store-site/store-site-flag";
 
 function loaderArgs(
   params: Record<string, string>,
@@ -32,6 +33,7 @@ function loaderArgs(
     context: {},
     params,
     request: new Request(url),
+    url: new URL(url),
   } as never;
 }
 
@@ -287,13 +289,16 @@ describe("localized docs fallback", () => {
 
     expect(data.locale).toBe("zh-CN");
     expect(data.preference.locale).toBe("zh-CN");
-    expect(data.starCount).toBe(4647);
+    expect(data.starCount).toBeNull();
+    expect(getGithubStarCount).not.toHaveBeenCalled();
     expect(data.messages).toMatchObject({
       header: expect.objectContaining({ docs: expect.any(String) }),
     });
   });
 
-  it("loads the GitHub star count as part of SSR root data", async () => {
+  it("loads the GitHub star count for the legacy header during SSR", async () => {
+    using rollback = vi.spyOn(storeFlag, "STORE_SITE_ENABLED", "get");
+    rollback.mockReturnValue(false);
     const data = await rootLoader(loaderArgs({}, "https://docs.test/apps"));
 
     expect(data.starCount).toBe(4647);

@@ -21,6 +21,10 @@ export {
   bumpChangeVersion,
 } from "../use-change-version.js";
 export {
+  isSyncStreamConnected,
+  useSyncStreamConnected,
+} from "../sync-stream-state.js";
+export {
   useDemoModeStatus,
   type DemoModeStatus,
 } from "../use-demo-mode-status.js";
@@ -118,3 +122,4 @@ export {
   createLocalModelStorage,
   type LocalModelStorageBinding,
 } from "../local-model-storage.js";
+export { useStarterMod } from "./use-starter-mod.js";

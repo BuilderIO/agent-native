@@ -1483,7 +1483,7 @@ describe("comment review interactions", () => {
       expect(document.activeElement).toBe(next);
     });
 
-    describe("Arrivals in an open card", () => {
+    describe("Scrolling a capped card", () => {
       const entry = (id: string) => {
         const root = thread("one").comments.find(
           (comment) => comment.id === "one-root",
@@ -1498,6 +1498,7 @@ describe("comment review interactions", () => {
         },
       ];
       const entryTops: Record<string, number> = { "one-root": 0 };
+      const entryHeights: Record<string, number> = {};
       const GROUP = { top: 500, bottom: 800 };
       const BODY_HEIGHT = 384;
       const DECISION_HEIGHT = 48;
@@ -1520,7 +1521,10 @@ describe("comment review interactions", () => {
             if (this.hasAttribute("data-comment-thread-body"))
               return at(0, BODY_HEIGHT);
             const entryId = this.getAttribute("data-comment-entry");
-            if (entryId) return at((entryTops[entryId] ?? 0) - scrolled);
+            if (entryId) {
+              const top = (entryTops[entryId] ?? 0) - scrolled;
+              return at(top, top + (entryHeights[entryId] ?? 0));
+            }
             if (this.hasAttribute("data-suggestion-proposal"))
               return at(GROUP.top - scrolled, GROUP.bottom - scrolled);
             if (this.hasAttribute("data-suggestion-group-decision")) {
@@ -1571,6 +1575,83 @@ describe("comment review interactions", () => {
         expect(scroller.scrollTop).toBe(
           GROUP.bottom - (BODY_HEIGHT - DECISION_HEIGHT),
         );
+      });
+
+      it("shows the newest entry whole above the reply box when the thread opens", () => {
+        entryTops.answer = 40;
+        entryTops.mention = 330;
+        entryHeights.mention = 90;
+        render(null, withEntries("answer", "mention"));
+        const newest = body().querySelector('[data-comment-entry="mention"]');
+        if (!newest) throw new Error("Thread one has no newest entry");
+        expect(newest.getBoundingClientRect().bottom).toBeGreaterThan(
+          BODY_HEIGHT,
+        );
+
+        render("one", withEntries("answer", "mention"));
+
+        expect(
+          container.querySelector('[data-thread-card="one"] .ProseMirror'),
+        ).not.toBeNull();
+        const shown = newest.getBoundingClientRect();
+        expect(shown.top).toBeGreaterThanOrEqual(0);
+        expect(shown.bottom).toBeLessThanOrEqual(BODY_HEIGHT);
+      });
+
+      it("keeps the newest entry whole as an opened card reflows, until the reader scrolls", () => {
+        const observed: Array<{
+          callback: ResizeObserverCallback;
+          targets: Element[];
+        }> = [];
+        const RealResizeObserver = globalThis.ResizeObserver;
+        globalThis.ResizeObserver = class {
+          private readonly record: (typeof observed)[number];
+          constructor(callback: ResizeObserverCallback) {
+            this.record = { callback, targets: [] };
+            observed.push(this.record);
+          }
+          observe(target: Element) {
+            this.record.targets.push(target);
+          }
+          unobserve() {}
+          disconnect() {
+            this.record.targets = [];
+          }
+        } as unknown as typeof ResizeObserver;
+        try {
+          entryTops.answer = 40;
+          entryTops.mention = 200;
+          entryHeights.mention = 90;
+          render(null, withEntries("answer", "mention"));
+          const scroller = body();
+          render("one", withEntries("answer", "mention"));
+          expect(scroller.scrollTop).toBe(0);
+          const newest = scroller.querySelector(
+            '[data-comment-entry="mention"]',
+          );
+          if (!newest) throw new Error("Thread one has no newest entry");
+          const reflow = (mentionTop: number) => {
+            entryTops.mention = mentionTop;
+            act(() => {
+              for (const { callback, targets } of observed) {
+                if (targets.includes(scroller))
+                  callback([], {} as ResizeObserver);
+              }
+            });
+          };
+
+          reflow(500);
+          const shown = newest.getBoundingClientRect();
+          expect(shown.top).toBeGreaterThanOrEqual(0);
+          expect(shown.bottom).toBeLessThanOrEqual(BODY_HEIGHT);
+
+          scroller.dispatchEvent(new WheelEvent("wheel", { bubbles: true }));
+          scroller.scrollTop = 50;
+          reflow(700);
+          expect(scroller.scrollTop).toBe(50);
+        } finally {
+          globalThis.ResizeObserver = RealResizeObserver;
+        }
       });
 
       it("leaves a reader who scrolled alone until something new arrives", () => {
@@ -1706,6 +1787,52 @@ describe("comment review interactions", () => {
         expect(focusedThreadId()).toBe(kept);
       },
     );
+  });
+
+  it("opens a clicked card, unless the click ends a selection of its words", () => {
+    const onActivateThread = vi.fn();
+    render(null, [thread("one"), thread("two")], "inline", {
+      onActivateThread,
+    });
+    const card = (id: string) => {
+      const element = container.querySelector<HTMLElement>(
+        `[data-thread-card="${id}"]`,
+      );
+      if (!element) throw new Error(`No card for ${id}`);
+      return element;
+    };
+
+    getSelection()?.selectAllChildren(card("one"));
+    act(() => card("one").click());
+    getSelection()?.setBaseAndExtent(container, 0, card("one"), 1);
+    act(() => card("one").click());
+    expect(onActivateThread).not.toHaveBeenCalled();
+
+    getSelection()?.selectAllChildren(card("two"));
+    act(() => card("one").click());
+    expect(onActivateThread).toHaveBeenLastCalledWith("one");
+
+    getSelection()?.removeAllRanges();
+    act(() => card("two").click());
+    expect(onActivateThread).toHaveBeenLastCalledWith("two");
+  });
+
+  it("opens a comment on the first click on already selected words", () => {
+    const onActivateThread = vi.fn();
+    render(null, [thread("one")], "inline", { onActivateThread });
+    const card = container.querySelector<HTMLElement>(
+      '[data-thread-card="one"]',
+    );
+    if (!card) throw new Error("Missing comment card");
+
+    getSelection()?.selectAllChildren(card);
+    expect(getSelection()?.toString()).toBeTruthy();
+    act(() => {
+      card.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true }));
+      card.click();
+    });
+    expect(onActivateThread).toHaveBeenCalledWith("one");
+    getSelection()?.removeAllRanges();
   });
 
   it("holds a suggested request's place until its suggestion loads", () => {

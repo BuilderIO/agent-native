@@ -1,0 +1,1125 @@
+diff --git a/packages/gui-plugins/src/review/bookmarks-bar.tsx b/packages/gui-plugins/src/review/bookmarks-bar.tsx
+new file mode 100644
+index 00000000..32e5da45
+--- /dev/null
++++ b/packages/gui-plugins/src/review/bookmarks-bar.tsx
+@@ -0,0 +1,188 @@
++import { createSignal, For, Show } from "solid-js"
++import { Button } from "@opencode/ui/button"
++import { Icon } from "@opencode/ui/icon"
++import { Tooltip } from "@opencode/ui/tooltip"
++import { usePlugin } from "@opencode/plugin/gui"
++import type Review from "./index"
++import { bookmarkId, type DiffHunk, type ReviewBookmark } from "./bookmarks"
++
++export function ReviewBookmarksToolbarControls(props: {
++  file: string
++  pinned: boolean
++  reviewed: boolean
++  reviewedCount: number
++  totalCount: number
++  hunks: readonly DiffHunk[]
++  bookmarks: readonly ReviewBookmark[]
++  onTogglePin: () => void
++  onToggleHunkBookmark: (hunk: DiffHunk) => void
++  onJumpHunk: (hunk: DiffHunk) => void
++  onToggleReviewed: () => void
++}) {
++  const ctx = usePlugin<typeof Review>()
++  const [hunkMenuOpen, setHunkMenuOpen] = createSignal(false)
++
++  const isHunkPinned = (hunk: DiffHunk) => {
++    const id = bookmarkId(props.file, hunk.index)
++    return props.bookmarks.some((entry) => entry.id === id)
++  }
++
++  return (
++    <div class="review-bookmarks-toolbar" role="group" aria-label={ctx.t("bookmarks.group")}>
++      <Tooltip value={props.pinned ? ctx.t("bookmarks.unpinFile") : ctx.t("bookmarks.pinFile")}>
++        <Button
++          size="small"
++          variant="ghost"
++          class="review-bookmarks-pin-button"
++          data-pinned={props.pinned ? "" : undefined}
++          aria-pressed={props.pinned}
++          onClick={() => props.onTogglePin()}
++        >
++          <Icon name="star-filled" size="small" />
++          <span data-slot="review-bookmarks-pin-label">
++            {props.pinned ? ctx.t("bookmarks.pinned") : ctx.t("bookmarks.pin")}
++          </span>
++        </Button>
++      </Tooltip>
++      <Show when={props.hunks.length > 0}>
++        <div class="review-bookmarks-hunk-menu-anchor">
++          <Tooltip value={ctx.t("bookmarks.hunks")}>
++            <Button
++              size="small"
++              variant="ghost"
++              class="review-bookmarks-hunk-trigger"
++              aria-expanded={hunkMenuOpen()}
++              aria-haspopup="menu"
++              onClick={() => setHunkMenuOpen((open) => !open)}
++            >
++              <Icon name="code-lines" size="small" />
++              <span class="review-bookmarks-hunk-count">{props.hunks.length}</span>
++            </Button>
++          </Tooltip>
++          <Show when={hunkMenuOpen()}>
++            <div class="review-bookmarks-hunk-popover" role="menu" aria-label={ctx.t("bookmarks.hunks")}>
++              <For each={props.hunks}>
++                {(hunk) => {
++                  const pinned = () => isHunkPinned(hunk)
++                  return (
++                    <div class="review-bookmarks-hunk-item" data-pinned={pinned() ? "" : undefined}>
++                      <button
++                        type="button"
++                        role="menuitem"
++                        class="review-bookmarks-hunk-item-jump"
++                        onClick={() => {
++                          props.onJumpHunk(hunk)
++                          setHunkMenuOpen(false)
++                        }}
++                      >
++                        {hunk.label}
++                      </button>
++                      <button
++                        type="button"
++                        class="review-bookmarks-hunk-item-pin"
++                        aria-pressed={pinned()}
++                        aria-label={
++                          pinned()
++                            ? ctx.t("bookmarks.unpinHunk", { line: hunk.newStart })
++                            : ctx.t("bookmarks.pinHunk", { line: hunk.newStart })
++                        }
++                        onClick={() => props.onToggleHunkBookmark(hunk)}
++                      >
++                        <Icon name="star-filled" size="small" />
++                      </button>
++                    </div>
++                  )
++                }}
++              </For>
++            </div>
++          </Show>
++        </div>
++      </Show>
++      <Tooltip value={ctx.t("bookmarks.progressTooltip", { reviewed: props.reviewedCount, total: props.totalCount })}>
++        <Button
++          size="small"
++          variant="ghost"
++          class="review-bookmarks-progress-button"
++          data-reviewed={props.reviewed ? "" : undefined}
++          aria-pressed={props.reviewed}
++          onClick={() => props.onToggleReviewed()}
++        >
++          <Icon name="check" size="small" />
++          <span class="review-bookmarks-progress-count">
++            {props.reviewedCount}/{props.totalCount} {ctx.t("bookmarks.reviewedShort")}
++          </span>
++        </Button>
++      </Tooltip>
++    </div>
++  )
++}
++
++export function ReviewBookmarksJumpBar(props: {
++  activeFile: string | undefined
++  activeHunkIndex: number | undefined
++  bookmarks: readonly ReviewBookmark[]
++  reviewedFiles: ReadonlySet<string>
++  onJumpBookmark: (bookmark: ReviewBookmark) => void
++  onRemoveBookmark: (id: string) => void
++  onNextUnreviewed: () => void
++  hasUnreviewed: boolean
++}) {
++  const ctx = usePlugin<typeof Review>()
++
++  return (
++    <Show when={props.bookmarks.length > 0}>
++      <div class="review-bookmarks-rail" role="navigation" aria-label={ctx.t("bookmarks.jumpBar")}>
++        <div class="review-bookmarks-list" role="list" aria-label={ctx.t("bookmarks.pinnedList")}>
++          <For each={props.bookmarks}>
++            {(bookmark) => {
++              const isActive = () =>
++                bookmark.file === props.activeFile &&
++                (bookmark.hunkIndex === undefined || bookmark.hunkIndex === props.activeHunkIndex)
++              const isReviewed = () => props.reviewedFiles.has(bookmark.file)
++              return (
++                <div
++                  role="listitem"
++                  class="review-bookmark-tab"
++                  data-active={isActive() ? "" : undefined}
++                  data-reviewed={isReviewed() ? "" : undefined}
++                >
++                  <button
++                    type="button"
++                    class="review-bookmark-tab-jump"
++                    title={bookmark.file}
++                    onClick={() => props.onJumpBookmark(bookmark)}
++                  >
++                    <Show when={isReviewed()}>
++                      <span class="review-bookmark-check" aria-hidden="true">
++                        <Icon name="check-small" size="small" />
++                      </span>
++                    </Show>
++                    <span>{bookmark.label}</span>
++                  </button>
++                  <button
++                    type="button"
++                    class="review-bookmark-tab-remove"
++                    aria-label={ctx.t("bookmarks.removeBookmark", { label: bookmark.label })}
++                    onClick={() => props.onRemoveBookmark(bookmark.id)}
++                  >
++                    <Icon name="close-small" size="small" />
++                  </button>
++                </div>
++              )
++            }}
++          </For>
++        </div>
++        <Show when={props.hasUnreviewed}>
++          <button
++            type="button"
++            class="review-bookmarks-next"
++            onClick={() => props.onNextUnreviewed()}
++          >
++            <span>{ctx.t("bookmarks.nextUnreviewed")}</span>
++            <Icon name="arrow-right" size="small" />
++          </button>
++        </Show>
++      </div>
++    </Show>
++  )
++}
+diff --git a/packages/gui-plugins/src/review/bookmarks.css b/packages/gui-plugins/src/review/bookmarks.css
+new file mode 100644
+index 00000000..4bdd2da2
+--- /dev/null
++++ b/packages/gui-plugins/src/review/bookmarks.css
+@@ -0,0 +1,244 @@
++[data-component="session-review-v2"] [data-slot="session-review-v2-toolbar"] {
++  container: review-bookmarks-toolbar / inline-size;
++}
++
++.review-bookmarks-toolbar {
++  display: inline-flex;
++  align-items: center;
++  gap: 2px;
++  flex: none;
++}
++
++.review-bookmarks-pin-button,
++.review-bookmarks-hunk-trigger,
++.review-bookmarks-progress-button {
++  flex: none;
++  white-space: nowrap;
++  font-variant-numeric: tabular-nums lining-nums;
++}
++
++.review-bookmarks-pin-button[data-pinned] [data-slot="icon-svg"] {
++  color: var(--v2-state-fg-warning, #d97706);
++}
++
++.review-bookmarks-progress-button[data-reviewed] [data-slot="icon-svg"] {
++  color: var(--v2-state-fg-success, #16a34a);
++}
++
++.review-bookmarks-hunk-menu-anchor {
++  position: relative;
++  display: inline-flex;
++}
++
++.review-bookmarks-hunk-count {
++  font-size: 11px;
++  color: var(--v2-text-text-muted);
++}
++
++.review-bookmarks-hunk-popover {
++  position: absolute;
++  top: calc(100% + 4px);
++  right: 0;
++  z-index: 30;
++  min-width: 220px;
++  max-width: 300px;
++  padding: 4px;
++  border-radius: 8px;
++  border: 1px solid var(--v2-border-border-base);
++  background: var(--v2-background-bg-base);
++  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.24);
++  display: flex;
++  flex-direction: column;
++  gap: 2px;
++}
++
++.review-bookmarks-hunk-item {
++  display: flex;
++  align-items: center;
++  border-radius: 5px;
++  color: var(--v2-text-text-base);
++  font-size: 12px;
++  font-variant-numeric: tabular-nums lining-nums;
++}
++
++.review-bookmarks-hunk-item:hover {
++  background: var(--v2-overlay-simple-overlay-hover);
++}
++
++.review-bookmarks-hunk-item-jump {
++  flex: 1;
++  min-width: 0;
++  height: 26px;
++  padding: 0 8px;
++  border: 0;
++  background: transparent;
++  color: inherit;
++  font: inherit;
++  text-align: left;
++  overflow: hidden;
++  text-overflow: ellipsis;
++  white-space: nowrap;
++  cursor: pointer;
++}
++
++.review-bookmarks-hunk-item-pin {
++  display: inline-flex;
++  align-items: center;
++  justify-content: center;
++  width: 26px;
++  height: 26px;
++  padding: 0;
++  border: 0;
++  background: transparent;
++  color: var(--v2-text-text-muted);
++  cursor: pointer;
++}
++
++.review-bookmarks-hunk-item[data-pinned] .review-bookmarks-hunk-item-pin {
++  color: var(--v2-state-fg-warning, #d97706);
++}
++
++.review-bookmarks-preview-shell {
++  display: flex;
++  flex-direction: column;
++  flex: 1;
++  min-width: 0;
++  min-height: 0;
++  overflow: hidden;
++}
++
++.review-bookmarks-rail {
++  flex: 0 0 auto;
++  display: flex;
++  align-items: center;
++  gap: 8px;
++  height: 30px;
++  padding: 0 12px;
++  border-bottom: 1px solid var(--v2-border-border-base);
++  background: transparent;
++  font-variant-numeric: tabular-nums lining-nums;
++}
++
++.review-bookmarks-list {
++  display: flex;
++  align-items: stretch;
++  gap: 2px;
++  min-width: 0;
++  flex: 1;
++  overflow-x: auto;
++  scrollbar-width: none;
++}
++
++.review-bookmark-tab {
++  position: relative;
++  display: inline-flex;
++  align-items: center;
++  height: 30px;
++  color: var(--v2-text-text-muted);
++  font-size: 12px;
++  line-height: 1;
++  transition: color 120ms ease;
++}
++
++.review-bookmark-tab[data-active] {
++  color: var(--v2-text-text-base);
++  font-weight: 500;
++}
++
++.review-bookmark-tab[data-active]::after {
++  content: "";
++  position: absolute;
++  left: 6px;
++  right: 6px;
++  bottom: 0;
++  height: 1.5px;
++  background: var(--v2-state-fg-warning, #d97706);
++}
++
++.review-bookmark-tab-jump {
++  display: inline-flex;
++  align-items: center;
++  gap: 5px;
++  height: 100%;
++  padding: 0 6px;
++  border: 0;
++  background: transparent;
++  color: inherit;
++  font: inherit;
++  cursor: pointer;
++  white-space: nowrap;
++}
++
++.review-bookmark-tab-jump:hover {
++  color: var(--v2-text-text-base);
++}
++
++.review-bookmark-check {
++  display: inline-flex;
++  color: var(--v2-state-fg-success, #16a34a);
++}
++
++.review-bookmark-tab-remove {
++  display: inline-flex;
++  align-items: center;
++  justify-content: center;
++  width: 18px;
++  height: 18px;
++  margin-inline-end: 4px;
++  padding: 0;
++  border: 0;
++  border-radius: 4px;
++  background: transparent;
++  color: var(--v2-text-text-muted);
++  opacity: 0;
++  cursor: pointer;
++  transition: opacity 120ms ease, background-color 120ms ease;
++}
++
++.review-bookmark-tab:hover .review-bookmark-tab-remove,
++.review-bookmark-tab:focus-within .review-bookmark-tab-remove {
++  opacity: 1;
++}
++
++.review-bookmark-tab-remove:hover {
++  color: var(--v2-text-text-base);
++  background: var(--v2-overlay-simple-overlay-hover);
++}
++
++.review-bookmarks-next {
++  flex: none;
++  display: inline-flex;
++  align-items: center;
++  gap: 4px;
++  height: 22px;
++  padding: 0 4px;
++  border: 0;
++  background: transparent;
++  color: var(--v2-text-text-muted);
++  font-size: 11.5px;
++  font-weight: 500;
++  cursor: pointer;
++  white-space: nowrap;
++}
++
++.review-bookmarks-next:hover {
++  color: var(--v2-text-text-base);
++}
++
++@container review-bookmarks-toolbar (max-width: 520px) {
++  .review-bookmarks-pin-button [data-slot="review-bookmarks-pin-label"] {
++    position: absolute;
++    width: 1px;
++    height: 1px;
++    overflow: hidden;
++    clip-path: inset(50%);
++    white-space: nowrap;
++  }
++}
++
++@media (prefers-reduced-motion: reduce) {
++  .review-bookmark-tab,
++  .review-bookmark-tab-remove {
++    transition: none;
++  }
++}
+diff --git a/packages/gui-plugins/src/review/bookmarks.test.ts b/packages/gui-plugins/src/review/bookmarks.test.ts
+new file mode 100644
+index 00000000..7d9babc5
+--- /dev/null
++++ b/packages/gui-plugins/src/review/bookmarks.test.ts
+@@ -0,0 +1,120 @@
++import { describe, expect, test } from "bun:test"
++import {
++  activeBookmarksForDiffs,
++  bookmarkId,
++  EMPTY_BOOKMARKS_STATE,
++  nextUnreviewedFile,
++  parsePatchHunks,
++  readWorkspaceBookmarks,
++  removeReviewBookmark,
++  reviewedFileSet,
++  stepBookmark,
++  toggleReviewBookmark,
++  toggleReviewedFile,
++  writeWorkspaceBookmarks,
++  type BookmarkStorage,
++} from "./bookmarks"
++
++const makeDiff = (file: string, patch = "@@ -1,2 +1,3 @@ function init()\n+const ok = true\n", status: "added" | "deleted" | "modified" = "modified") => ({
++  file,
++  patch,
++  additions: 1,
++  deletions: 0,
++  status,
++})
++
++function memoryStorage(): BookmarkStorage {
++  const map = new Map<string, string>()
++  return {
++    getItem: (key) => map.get(key) ?? null,
++    setItem: (key, value) => void map.set(key, value),
++  }
++}
++
++describe("review diff bookmarks and hunk checklist", () => {
++  test("parses unified diff hunk headers with line numbers and context", () => {
++    const patch = [
++      "@@ -12,4 +12,7 @@ export function verifyToken(input: string)",
++      " const trimmed = input.trim()",
++      "+if (!trimmed) return false",
++      "@@ -54,2 +57,5 @@",
++      "+return true",
++    ].join("\n")
++
++    const hunks = parsePatchHunks(patch)
++    expect(hunks).toHaveLength(2)
++    expect(hunks[0]).toMatchObject({
++      index: 0,
++      oldStart: 12,
++      newStart: 12,
++      newLines: 7,
++      context: "export function verifyToken(input: string)",
++    })
++    expect(hunks[0]!.label).toContain("L12")
++    expect(hunks[1]).toMatchObject({
++      index: 1,
++      oldStart: 54,
++      newStart: 57,
++      label: "L57",
++    })
++  })
++
++  test("pins and unpins both whole files and specific diff hunks", () => {
++    const hunks = parsePatchHunks("@@ -40,3 +42,6 @@ validateSession\n+check()\n")
++    let state = toggleReviewBookmark(EMPTY_BOOKMARKS_STATE, { file: "src/auth.ts", now: 100 })
++    state = toggleReviewBookmark(state, { file: "src/auth.ts", hunk: hunks[0], now: 200 })
++
++    expect(state.bookmarks).toHaveLength(2)
++    expect(state.bookmarks[0]!.id).toBe(bookmarkId("src/auth.ts"))
++    expect(state.bookmarks[1]!.id).toBe(bookmarkId("src/auth.ts", 0))
++    expect(state.bookmarks[1]!.label).toBe("auth.ts · L42")
++
++    state = toggleReviewBookmark(state, { file: "src/auth.ts", hunk: hunks[0], now: 300 })
++    expect(state.bookmarks).toHaveLength(1)
++    state = removeReviewBookmark(state, bookmarkId("src/auth.ts"))
++    expect(state.bookmarks).toHaveLength(0)
++  })
++
++  test("tracks reviewed progress per file and clears marks when a diff changes", () => {
++    const diffs = [makeDiff("src/a.ts"), makeDiff("src/b.ts"), makeDiff("src/c.ts")]
++    const afterA = toggleReviewedFile(EMPTY_BOOKMARKS_STATE, diffs, "src/a.ts")
++    const afterB = toggleReviewedFile(afterA, diffs, "src/b.ts")
++
++    expect([...reviewedFileSet(afterB.reviewed, diffs)]).toEqual(["src/a.ts", "src/b.ts"])
++    expect(nextUnreviewedFile(["src/a.ts", "src/b.ts", "src/c.ts"], "src/b.ts", reviewedFileSet(afterB.reviewed, diffs))).toBe("src/c.ts")
++
++    const updatedDiffs = [makeDiff("src/a.ts"), makeDiff("src/b.ts", "@@ -1 +1,2 @@\n+changed\n"), makeDiff("src/c.ts")]
++    expect([...reviewedFileSet(afterB.reviewed, updatedDiffs)]).toEqual(["src/a.ts"])
++  })
++
++  test("persists bookmarks and reviewed state separately per workspace and handles corrupt storage", () => {
++    const storage = memoryStorage()
++    const diffs = [makeDiff("src/a.ts")]
++    const stateA = toggleReviewedFile(
++      toggleReviewBookmark(EMPTY_BOOKMARKS_STATE, { file: "src/a.ts", now: 1 }),
++      diffs,
++      "src/a.ts",
++    )
++    writeWorkspaceBookmarks(storage, "/repo/alpha", stateA)
++    writeWorkspaceBookmarks(storage, "/repo/beta", EMPTY_BOOKMARKS_STATE)
++
++    expect(readWorkspaceBookmarks(storage, "/repo/alpha").bookmarks).toHaveLength(1)
++    expect(Object.keys(readWorkspaceBookmarks(storage, "/repo/alpha").reviewed)).toEqual(["src/a.ts"])
++    expect(readWorkspaceBookmarks(storage, "/repo/beta").bookmarks).toHaveLength(0)
++
++    storage.setItem("opencode.review.diff-bookmarks.v1::/repo/corrupt", "{bad-json")
++    expect(readWorkspaceBookmarks(storage, "/repo/corrupt")).toEqual(EMPTY_BOOKMARKS_STATE)
++  })
++
++  test("filters stale bookmarks to active diffs and cycles forward/backward", () => {
++    const diffs = [makeDiff("src/a.ts"), makeDiff("src/b.ts")]
++    let state = toggleReviewBookmark(EMPTY_BOOKMARKS_STATE, { file: "src/a.ts", now: 1 })
++    state = toggleReviewBookmark(state, { file: "src/gone.ts", now: 2 })
++    state = toggleReviewBookmark(state, { file: "src/b.ts", now: 3 })
++
++    const active = activeBookmarksForDiffs(state.bookmarks, diffs)
++    expect(active.map((item) => item.file)).toEqual(["src/a.ts", "src/b.ts"])
++    expect(stepBookmark(active, active[0]!.id, 1)?.file).toBe("src/b.ts")
++    expect(stepBookmark(active, active[0]!.id, -1)?.file).toBe("src/b.ts")
++  })
++})
+diff --git a/packages/gui-plugins/src/review/bookmarks.ts b/packages/gui-plugins/src/review/bookmarks.ts
+new file mode 100644
+index 00000000..3631fc18
+--- /dev/null
++++ b/packages/gui-plugins/src/review/bookmarks.ts
+@@ -0,0 +1,240 @@
++import type { FileDiffInfo } from "@opencode/client/promise"
++import { checksum } from "@opencode/util/encode"
++
++export interface DiffHunk {
++  readonly index: number
++  readonly header: string
++  readonly oldStart: number
++  readonly oldLines: number
++  readonly newStart: number
++  readonly newLines: number
++  readonly context: string
++  readonly label: string
++}
++
++export interface ReviewBookmark {
++  readonly id: string
++  readonly file: string
++  readonly hunkIndex?: number
++  readonly line?: number
++  readonly label: string
++  readonly createdAt: number
++}
++
++export interface WorkspaceBookmarksState {
++  readonly bookmarks: readonly ReviewBookmark[]
++  readonly reviewed: Readonly<Record<string, string>>
++}
++
++export interface BookmarkStorage {
++  getItem(key: string): string | null
++  setItem(key: string, value: string): void
++}
++
++type ReviewableDiff = Pick<FileDiffInfo, "file" | "patch" | "additions" | "deletions" | "status">
++
++const STORAGE_PREFIX = "opencode.review.diff-bookmarks.v1::"
++const MAX_BOOKMARKS = 60
++
++export const EMPTY_BOOKMARKS_STATE: WorkspaceBookmarksState = {
++  bookmarks: [],
++  reviewed: {},
++}
++
++export function bookmarkStorageKey(workspace: string): string {
++  return STORAGE_PREFIX + (workspace.trim() || "default")
++}
++
++export function fileBasename(file: string): string {
++  const parts = file.split("/").filter(Boolean)
++  return parts[parts.length - 1] ?? file
++}
++
++export function bookmarkId(file: string, hunkIndex?: number): string {
++  return hunkIndex === undefined ? `file:${file}` : `hunk:${file}#${hunkIndex}`
++}
++
++/** Parses unified diff hunk headers into structured jump targets. */
++export function parsePatchHunks(patch: string | undefined): DiffHunk[] {
++  if (!patch) return []
++  const hunks: DiffHunk[] = []
++  const pattern = /^@@ -(\d+)(?:,(\d+))? \+(\d+)(?:,(\d+))? @@(?:[ \t]*([^\r\n]*))?$/gm
++  let match: RegExpExecArray | null
++  while ((match = pattern.exec(patch)) !== null) {
++    const oldStart = Number(match[1])
++    const oldLines = match[2] === undefined ? 1 : Number(match[2])
++    const newStart = Number(match[3])
++    const newLines = match[4] === undefined ? 1 : Number(match[4])
++    const context = (match[5] ?? "").trim()
++    const compactContext = context.length > 26 ? `${context.slice(0, 25)}…` : context
++    const index = hunks.length
++    hunks.push({
++      index,
++      header: match[0],
++      oldStart,
++      oldLines,
++      newStart,
++      newLines,
++      context,
++      label: compactContext ? `L${newStart} · ${compactContext}` : `L${newStart}`,
++    })
++  }
++  return hunks
++}
++
++export function reviewFileFingerprint(diff: ReviewableDiff): string {
++  return `${diff.status}:${diff.additions}:${diff.deletions}:${checksum(diff.patch) ?? ""}`
++}
++
++export function reviewedFileSet(
++  reviewed: Readonly<Record<string, string>>,
++  diffs: readonly ReviewableDiff[],
++): ReadonlySet<string> {
++  return new Set(
++    diffs.flatMap((diff) => (reviewed[diff.file] === reviewFileFingerprint(diff) ? [diff.file] : [])),
++  )
++}
++
++export function toggleReviewedFile(
++  state: WorkspaceBookmarksState,
++  diffs: readonly ReviewableDiff[],
++  file: string,
++): WorkspaceBookmarksState {
++  const target = diffs.find((diff) => diff.file === file)
++  if (!target) return state
++  const current = reviewedFileSet(state.reviewed, diffs)
++  const kept = diffs.flatMap((diff) =>
++    diff.file !== file && current.has(diff.file) ? [[diff.file, reviewFileFingerprint(diff)] as const] : [],
++  )
++  const nextReviewed = Object.fromEntries(
++    current.has(file) ? kept : [...kept, [file, reviewFileFingerprint(target)] as const],
++  )
++  return { ...state, reviewed: nextReviewed }
++}
++
++export function toggleReviewBookmark(
++  state: WorkspaceBookmarksState,
++  input: { readonly file: string; readonly hunk?: DiffHunk; readonly now?: number },
++): WorkspaceBookmarksState {
++  const id = bookmarkId(input.file, input.hunk?.index)
++  const exists = state.bookmarks.some((entry) => entry.id === id)
++  if (exists) {
++    return {
++      ...state,
++      bookmarks: state.bookmarks.filter((entry) => entry.id !== id),
++    }
++  }
++  const base = fileBasename(input.file)
++  const label = input.hunk ? `${base} · L${input.hunk.newStart}` : base
++  const created: ReviewBookmark = {
++    id,
++    file: input.file,
++    ...(input.hunk ? { hunkIndex: input.hunk.index, line: input.hunk.newStart } : {}),
++    label,
++    createdAt: input.now ?? Date.now(),
++  }
++  return {
++    ...state,
++    bookmarks: [...state.bookmarks, created].slice(-MAX_BOOKMARKS),
++  }
++}
++
++export function removeReviewBookmark(state: WorkspaceBookmarksState, id: string): WorkspaceBookmarksState {
++  if (!state.bookmarks.some((entry) => entry.id === id)) return state
++  return {
++    ...state,
++    bookmarks: state.bookmarks.filter((entry) => entry.id !== id),
++  }
++}
++
++export function activeBookmarksForDiffs(
++  bookmarks: readonly ReviewBookmark[],
++  diffs: readonly ReviewableDiff[],
++): ReviewBookmark[] {
++  const present = new Set(diffs.map((diff) => diff.file))
++  return bookmarks.filter((entry) => present.has(entry.file))
++}
++
++export function nextUnreviewedFile(
++  files: readonly string[],
++  from: string | undefined,
++  reviewed: ReadonlySet<string>,
++): string | undefined {
++  if (files.length === 0) return undefined
++  const start = from === undefined ? -1 : files.indexOf(from)
++  for (let step = 1; step <= files.length; step++) {
++    const candidate = files[(start + step) % files.length]
++    if (candidate !== undefined && !reviewed.has(candidate)) return candidate
++  }
++  return undefined
++}
++
++export function stepBookmark(
++  bookmarks: readonly ReviewBookmark[],
++  currentId: string | undefined,
++  direction: 1 | -1,
++): ReviewBookmark | undefined {
++  if (bookmarks.length === 0) return undefined
++  const index = currentId ? bookmarks.findIndex((entry) => entry.id === currentId) : -1
++  if (index === -1) return direction === 1 ? bookmarks[0] : bookmarks[bookmarks.length - 1]
++  return bookmarks[(index + direction + bookmarks.length) % bookmarks.length]
++}
++
++export function readWorkspaceBookmarks(
++  storage: BookmarkStorage | undefined,
++  workspace: string,
++): WorkspaceBookmarksState {
++  if (!storage) return EMPTY_BOOKMARKS_STATE
++  try {
++    const raw = storage.getItem(bookmarkStorageKey(workspace))
++    if (!raw) return EMPTY_BOOKMARKS_STATE
++    const parsed: unknown = JSON.parse(raw)
++    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return EMPTY_BOOKMARKS_STATE
++    const record = parsed as { bookmarks?: unknown; reviewed?: unknown }
++    const bookmarks: ReviewBookmark[] = []
++    if (Array.isArray(record.bookmarks)) {
++      for (const item of record.bookmarks) {
++        if (!item || typeof item !== "object" || Array.isArray(item)) continue
++        const row = item as Partial<ReviewBookmark>
++        if (typeof row.id === "string" && typeof row.file === "string" && typeof row.label === "string") {
++          bookmarks.push({
++            id: row.id,
++            file: row.file,
++            ...(typeof row.hunkIndex === "number" ? { hunkIndex: row.hunkIndex } : {}),
++            ...(typeof row.line === "number" ? { line: row.line } : {}),
++            label: row.label,
++            createdAt: typeof row.createdAt === "number" ? row.createdAt : 0,
++          })
++        }
++      }
++    }
++    const reviewed: Record<string, string> = {}
++    if (record.reviewed && typeof record.reviewed === "object" && !Array.isArray(record.reviewed)) {
++      for (const [file, fingerprint] of Object.entries(record.reviewed)) {
++        if (typeof fingerprint === "string") reviewed[file] = fingerprint
++      }
++    }
++    return { bookmarks: bookmarks.slice(-MAX_BOOKMARKS), reviewed }
++  } catch {
++    return EMPTY_BOOKMARKS_STATE
++  }
++}
++
++export function writeWorkspaceBookmarks(
++  storage: BookmarkStorage | undefined,
++  workspace: string,
++  state: WorkspaceBookmarksState,
++): void {
++  if (!storage) return
++  try {
++    storage.setItem(
++      bookmarkStorageKey(workspace),
++      JSON.stringify({
++        bookmarks: state.bookmarks.slice(-MAX_BOOKMARKS),
++        reviewed: state.reviewed,
++      }),
++    )
++  } catch {
++    // Ignore quota or storage restriction errors cleanly.
++  }
++}
+diff --git a/packages/gui-plugins/src/review/i18n/en.ts b/packages/gui-plugins/src/review/i18n/en.ts
+index e1c0ac89..f80e8cb4 100644
+--- a/packages/gui-plugins/src/review/i18n/en.ts
++++ b/packages/gui-plugins/src/review/i18n/en.ts
+@@ -25,4 +25,20 @@ export default {
+   "comment.send": "Send comment",
+   "comment.steer": "Steer comment",
+   "comment.queue": "Queue comment",
++  "bookmarks.group": "Review bookmarks and progress",
++  "bookmarks.jumpBar": "Bookmarked diffs and hunk checklist",
++  "bookmarks.pin": "Bookmark",
++  "bookmarks.pinned": "Bookmarked",
++  "bookmarks.pinFile": "Bookmark this file (B)",
++  "bookmarks.unpinFile": "Remove file bookmark (B)",
++  "bookmarks.pinnedList": "Pinned bookmarks",
++  "bookmarks.pinnedCount": "Pinned ({{count}})",
++  "bookmarks.hunks": "Diff hunks",
++  "bookmarks.hunkCount": "Hunks ({{count}})",
++  "bookmarks.pinHunk": "Bookmark hunk at line {{line}}",
++  "bookmarks.unpinHunk": "Remove bookmark for hunk at line {{line}}",
++  "bookmarks.removeBookmark": "Remove bookmark {{label}}",
++  "bookmarks.reviewedShort": "reviewed",
++  "bookmarks.progressTooltip": "{{reviewed}} of {{total}} files reviewed (M)",
++  "bookmarks.nextUnreviewed": "Next unreviewed",
+ }
+diff --git a/packages/gui-plugins/src/review/panel.tsx b/packages/gui-plugins/src/review/panel.tsx
+index 01bea0e0..d9ee7990 100644
+--- a/packages/gui-plugins/src/review/panel.tsx
++++ b/packages/gui-plugins/src/review/panel.tsx
+@@ -1,4 +1,4 @@
+-import { createMemo, createSignal, Match, onCleanup, Show, Switch, untrack, type JSX } from "solid-js"
++import { createEffect, createMemo, createSignal, Match, onCleanup, Show, Switch, untrack, type JSX } from "solid-js"
+ import { Loader } from "@opencode/ui/loader"
+ import { Dynamic } from "solid-js/web"
+ import type { FileDiffInfo } from "@opencode/client/promise"
+@@ -53,6 +53,23 @@ import {
+ import { REVIEW_DIFF_TIMEOUT_MS, type ReviewDiffView } from "./machine"
+ import type { ReviewModel } from "./model"
+ import { ReviewFailure, ReviewPanelEmpty, ReviewTitle } from "./parts"
++import { ReviewBookmarksJumpBar, ReviewBookmarksToolbarControls } from "./bookmarks-bar"
++import {
++  activeBookmarksForDiffs,
++  bookmarkId,
++  nextUnreviewedFile,
++  parsePatchHunks,
++  readWorkspaceBookmarks,
++  removeReviewBookmark,
++  reviewedFileSet,
++  stepBookmark,
++  toggleReviewBookmark,
++  toggleReviewedFile,
++  writeWorkspaceBookmarks,
++  type DiffHunk,
++  type ReviewBookmark,
++  type WorkspaceBookmarksState,
++} from "./bookmarks"
+ 
+ /** A full patch request: its backoff, then its deadline, and its abort controller once it runs. */
+ type DetailRequest = { controller?: AbortController; timer?: ReturnType<typeof setTimeout> }
+@@ -160,6 +177,28 @@ function ReviewPanel(props: ReviewPanelProps) {
+ 
+   const diffs = () => props.diffs
+ 
++  const workspaceKey = createMemo(() => props.session.project?.worktree || props.session.directory || props.session.key)
++  const localBookmarkStorage = () => (typeof window !== "undefined" ? window.localStorage : undefined)
++  const [bookmarkState, setBookmarkState] = createSignal<WorkspaceBookmarksState>(
++    readWorkspaceBookmarks(localBookmarkStorage(), workspaceKey()),
++  )
++  const [activeHunkIndex, setActiveHunkIndex] = createSignal<number | undefined>(undefined)
++  let previewShellRef: HTMLDivElement | undefined
++
++  createEffect(() => {
++    setBookmarkState(readWorkspaceBookmarks(localBookmarkStorage(), workspaceKey()))
++    setActiveHunkIndex(undefined)
++  })
++
++  const updateBookmarkState = (updater: (current: WorkspaceBookmarksState) => WorkspaceBookmarksState) => {
++    const next = updater(untrack(bookmarkState))
++    setBookmarkState(next)
++    writeWorkspaceBookmarks(localBookmarkStorage(), untrack(workspaceKey), next)
++  }
++
++  const reviewed = createMemo(() => reviewedFileSet(bookmarkState().reviewed, diffs()))
++  const activeBookmarks = createMemo(() => activeBookmarksForDiffs(bookmarkState().bookmarks, diffs()))
++
+   const searching = createMemo(() => props.state.filter().trim().length > 0)
+ 
+   // A folder row opens in the change tree; searches and the preview list files only.
+@@ -297,6 +336,102 @@ function ReviewPanel(props: ReviewPanelProps) {
+     return (current?.status === "ready" ? current.diff : undefined) ?? sourceActiveItem()
+   }
+ 
++  const activeHunks = createMemo(() => parsePatchHunks(activeItem()?.patch))
++
++  const scrollToHunk = (hunkIndex: number, line?: number) => {
++    setActiveHunkIndex(hunkIndex)
++    const root = previewShellRef
++    if (!root) return
++    requestAnimationFrame(() => {
++      const scroller = root.querySelector<HTMLElement>('[data-slot="session-review-v2-diff-scroll"]')
++      if (!scroller) return
++      const lineMatch =
++        line !== undefined
++          ? scroller.querySelector<HTMLElement>(`[data-line="${line}"], [data-line-number="${line}"]`)
++          : null
++      if (lineMatch) {
++        lineMatch.scrollIntoView({ block: "center", behavior: "auto" })
++        return
++      }
++      const hunkHeaders = scroller.querySelectorAll<HTMLElement>('[data-hunk-header], .diff-hunk-header')
++      const target = hunkHeaders[hunkIndex]
++      if (target) {
++        target.scrollIntoView({ block: "center", behavior: "auto" })
++      } else if (activeHunks().length > 1) {
++        const ratio = hunkIndex / Math.max(activeHunks().length - 1, 1)
++        scroller.scrollTop = Math.round(ratio * Math.max(0, scroller.scrollHeight - scroller.clientHeight))
++      }
++    })
++  }
++
++  const toggleActiveFileBookmark = (file: string) => {
++    updateBookmarkState((current) => toggleReviewBookmark(current, { file }))
++  }
++
++  const toggleHunkBookmark = (file: string, hunk: DiffHunk) => {
++    updateBookmarkState((current) => toggleReviewBookmark(current, { file, hunk }))
++  }
++
++  const toggleReviewed = (file: string) => {
++    const wasReviewed = reviewed().has(file)
++    updateBookmarkState((current) => toggleReviewedFile(current, diffs(), file))
++    if (wasReviewed) return
++    const marked = new Set(reviewed()).add(file)
++    const next = nextUnreviewedFile(navigationFiles(), file, marked)
++    if (next) {
++      setActiveHunkIndex(undefined)
++      props.onSelectFile(next)
++    }
++  }
++
++  const jumpToBookmark = (bookmark: ReviewBookmark) => {
++    if (bookmark.file !== activeDiff()) {
++      props.onSelectFile(bookmark.file)
++    }
++    if (bookmark.hunkIndex !== undefined) {
++      scrollToHunk(bookmark.hunkIndex, bookmark.line)
++    } else {
++      setActiveHunkIndex(undefined)
++    }
++  }
++
++  const jumpNextUnreviewed = () => {
++    const next = nextUnreviewedFile(navigationFiles(), activeDiff(), reviewed())
++    if (next) {
++      setActiveHunkIndex(undefined)
++      props.onSelectFile(next)
++    }
++  }
++
++  createEffect(() => {
++    const onKeyDown = (event: KeyboardEvent) => {
++      if (event.defaultPrevented || event.metaKey || event.ctrlKey) return
++      const target = event.target
++      if (target instanceof HTMLElement && (target.isContentEditable || target.closest("input, textarea, select"))) return
++      const file = activeDiff()
++      if (!file) return
++      if (!event.altKey && !event.shiftKey && event.key.toLowerCase() === "b") {
++        event.preventDefault()
++        toggleActiveFileBookmark(file)
++      } else if (!event.altKey && !event.shiftKey && event.key.toLowerCase() === "m") {
++        event.preventDefault()
++        toggleReviewed(file)
++      } else if (event.altKey && (event.key === "]" || event.key === "[")) {
++        const list = activeBookmarks()
++        const current = list.find(
++          (entry) => entry.file === file && (entry.hunkIndex === undefined || entry.hunkIndex === activeHunkIndex()),
++        )
++        const next = stepBookmark(list, current?.id, event.key === "]" ? 1 : -1)
++        if (next) {
++          event.preventDefault()
++          jumpToBookmark(next)
++        }
++      }
++    }
++    document.addEventListener("keydown", onKeyDown)
++    onCleanup(() => document.removeEventListener("keydown", onKeyDown))
++  })
++
+   // While the full patch loads or failed, the preview keeps the file's header and shows why its diff is missing.
+   const placeholder = () => {
+     const current = detailView()
+@@ -324,7 +459,28 @@ function ReviewPanel(props: ReviewPanelProps) {
+       sidebarToggle={
+         <SessionReviewV2SidebarToggle opened={props.state.sidebar.opened()} onToggle={props.state.sidebar.toggle} />
+       }
+-      toolbarAction={openInButton()}
++      toolbarAction={
++        <>
++          <Show when={activeDiff()} keyed>
++            {(file) => (
++              <ReviewBookmarksToolbarControls
++                file={file}
++                pinned={activeBookmarks().some((entry) => entry.id === bookmarkId(file))}
++                reviewed={reviewed().has(file)}
++                reviewedCount={reviewed().size}
++                totalCount={navigationFiles().length}
++                hunks={activeHunks()}
++                bookmarks={activeBookmarks()}
++                onTogglePin={() => toggleActiveFileBookmark(file)}
++                onToggleHunkBookmark={(hunk) => toggleHunkBookmark(file, hunk)}
++                onJumpHunk={(hunk) => scrollToHunk(hunk.index, hunk.newStart)}
++                onToggleReviewed={() => toggleReviewed(file)}
++              />
++            )}
++          </Show>
++          {openInButton()}
++        </>
++      }
+       sidebar={
+         // Always mounted: the sidebar header hosts the changes-mode dropdown,
+         // which must stay reachable when the current mode has zero diffs.
+@@ -358,26 +514,38 @@ function ReviewPanel(props: ReviewPanelProps) {
+         // updates the mounted preview instead of remounting the whole viewer.
+         <Show when={activeDiff()} keyed>
+           {(file) => (
+-            <Show when={activeItem()}>
+-              {(diff) => (
+-                <SessionReviewFilePreviewV2
+-                  file={file}
+-                  diff={diff()}
+-                  placeholder={placeholder()}
+-                  diffStyle={props.diffStyle}
+-                  expandMode={props.state.expandMode()}
+-                  readFile={props.readFile}
+-                  onLineComment={props.onLineComment}
+-                  onLineCommentUpdate={props.onLineCommentUpdate}
+-                  onLineCommentDelete={props.onLineCommentDelete}
+-                  lineCommentActions={props.lineCommentActions}
+-                  lineCommentSend={props.lineCommentSend}
+-                  comments={props.comments}
+-                  focusedComment={props.focusedComment}
+-                  onFocusedCommentChange={props.onFocusedCommentChange}
+-                />
+-              )}
+-            </Show>
++            <div class="review-bookmarks-preview-shell" ref={previewShellRef}>
++              <ReviewBookmarksJumpBar
++                activeFile={file}
++                activeHunkIndex={activeHunkIndex()}
++                bookmarks={activeBookmarks()}
++                reviewedFiles={reviewed()}
++                onJumpBookmark={jumpToBookmark}
++                onRemoveBookmark={(id) => updateBookmarkState((current) => removeReviewBookmark(current, id))}
++                onNextUnreviewed={jumpNextUnreviewed}
++                hasUnreviewed={reviewed().size < navigationFiles().length}
++              />
++              <Show when={activeItem()}>
++                {(diff) => (
++                  <SessionReviewFilePreviewV2
++                    file={file}
++                    diff={diff()}
++                    placeholder={placeholder()}
++                    diffStyle={props.diffStyle}
++                    expandMode={props.state.expandMode()}
++                    readFile={props.readFile}
++                    onLineComment={props.onLineComment}
++                    onLineCommentUpdate={props.onLineCommentUpdate}
++                    onLineCommentDelete={props.onLineCommentDelete}
++                    lineCommentActions={props.lineCommentActions}
++                    lineCommentSend={props.lineCommentSend}
++                    comments={props.comments}
++                    focusedComment={props.focusedComment}
++                    onFocusedCommentChange={props.onFocusedCommentChange}
++                  />
++                )}
++              </Show>
++            </div>
+           )}
+         </Show>
+       }
+diff --git a/packages/gui-plugins/src/review/renderer.tsx b/packages/gui-plugins/src/review/renderer.tsx
+index e343dd5a..1f749e5e 100644
+--- a/packages/gui-plugins/src/review/renderer.tsx
++++ b/packages/gui-plugins/src/review/renderer.tsx
+@@ -18,6 +18,7 @@ import {
+   LinkHandler,
+   MenuItem,
+   SettingsPage,
++  Style,
+   usePanel,
+   type SessionScreen,
+   type SessionRef,
+@@ -28,6 +29,7 @@ import {
+ import { BuiltinPanel, onIdle, type BuiltinPanelTab } from "@opencode/plugin/gui/builtin"
+ import { Changes, type ChangeKind } from "@opencode/plugin/gui/review"
+ import type Review from "./index"
++import bookmarksStyles from "./bookmarks.css?inline"
+ import { ReviewDetails, type ReviewDetailsView } from "./contract"
+ import { createReviewModel, type Demand, type ReviewModel } from "./model"
+ import {
+@@ -201,6 +203,8 @@ const setup: Plugin.Setup<typeof Review> = (ctx) => {
+ 
+   onCleanup(onIdle(() => void (layout.narrow() ? MobileReview : ReviewPanel).preload()))
+ 
++  ctx.add(Style, bookmarksStyles)
++
+   ctx.add(BuiltinPanel, {
+     id: "main",
+     region: "side",

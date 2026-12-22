@@ -1,6 +1,6 @@
 {
   "name": "@agent-native/design-system",
-  "version": "0.240.2",
+  "version": "0.245.5",
   "description": "Design tokens, color generation and scoped CSS for composable creative editors.",
   "license": "MIT",
   "repository": {
@@ -46,6 +46,8 @@
     "./editor/base.css": "./dist/editor/base.css",
     "./editor/components/*.css": "./dist/editor/components/*.css",
     "./tokens.css": "./css/tokens.css",
+    "./direction.css": "./css/direction.css",
+    "./text-styles.css": "./css/text-styles.css",
     "./main.css": "./css/main.css",
     "./styles.css": "./css/styles.css",
     "./parts/*.css": "./css/parts/*.css",

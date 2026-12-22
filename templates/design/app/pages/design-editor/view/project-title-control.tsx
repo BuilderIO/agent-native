@@ -37,15 +37,17 @@ function ProjectTitleControl({
 
   if (titleEditing && canEditDesign) {
     return (
-      <Input
-        autoFocus
-        value={titleDraft}
-        onChange={(e) => setTitleDraft(e.target.value)}
-        onBlur={commitTitleEdit}
-        onKeyDown={handleTitleInputKeyDown}
-        aria-label={t("designEditor.fileMenu.rename")}
-        className="-ms-1 min-w-0 flex-1"
-      />
+      <span className="flex min-w-0 flex-1 font-semibold">
+        <Input
+          autoFocus
+          value={titleDraft}
+          onChange={(e) => setTitleDraft(e.target.value)}
+          onBlur={commitTitleEdit}
+          onKeyDown={handleTitleInputKeyDown}
+          aria-label={t("designEditor.fileMenu.rename")}
+          className="min-w-0 flex-1"
+        />
+      </span>
     );
   }
 

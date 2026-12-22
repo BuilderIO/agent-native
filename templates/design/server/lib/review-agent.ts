@@ -48,10 +48,7 @@ import {
   type ReviewAgentStatus,
   type StartReviewAgentResult,
 } from "../../shared/review-agent.js";
-import {
-  designScreenSourceTypeFromData,
-  designSourceTypeFromData,
-} from "../../shared/source-mode.js";
+import { designScreenSourceTypeFromData } from "../../shared/source-mode.js";
 import { getDb, schema } from "../db/index.js";
 import {
   reviewAgentMachine,
@@ -680,7 +677,6 @@ export async function reviewAgentScreenFacts(
     : null;
   const inline =
     data !== null &&
-    designSourceTypeFromData(design.data) === "inline" &&
     (screenSource === null || screenSource === "inline") &&
     !isStandaloneHttpUrl(file.head);
   return {

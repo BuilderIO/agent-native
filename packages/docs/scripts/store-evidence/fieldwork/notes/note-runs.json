@@ -1,0 +1,33 @@
+{
+  "k": "note",
+  "url": "https://notecraft.cloud/demo/",
+  "browser": "159.0.8154.6",
+  "node": "v26.13.0",
+  "runs": [
+    {
+      "i": 1,
+      "start": "2026-12-20T01:14:30.781Z",
+      "verified": "Blank then 892 dark title pixels. Inspect full PNG for exact text."
+    },
+    {
+      "i": 2,
+      "start": "2026-12-20T01:14:39.050Z",
+      "verified": "Blank then 828 dark title pixels. Inspect full PNG for exact text."
+    },
+    {
+      "i": 3,
+      "start": "2026-12-20T01:14:50.375Z",
+      "verified": "Blank then 892 dark title pixels. Inspect full PNG for exact text."
+    },
+    {
+      "i": 4,
+      "start": "2026-12-20T01:15:02.248Z",
+      "verified": "Blank then 892 dark title pixels. Inspect full PNG for exact text."
+    },
+    {
+      "i": 5,
+      "start": "2026-12-20T01:15:10.890Z",
+      "verified": "Blank then 892 dark title pixels. Inspect full PNG for exact text."
+    }
+  ]
+}

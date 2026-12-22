@@ -24,6 +24,7 @@ import {
 } from "../../agent/types.js";
 import type { AgentMcpAppPayload } from "../../mcp-client/app-result.js";
 import { RUN_NOT_STARTED_METADATA_KEY } from "../../shared/agent-chat-run-not-started.js";
+import { shouldOmitChatEventFromHistory } from "../../shared/private-snapshot.js";
 import type { ReasoningEffort } from "../../shared/reasoning-effort.js";
 import {
   AGENT_CHAT_AI_SETUP_REQUIRED_CODE,
@@ -4528,6 +4529,10 @@ function mapAgentNativeEvent(
   if (ev.type === "text" || ev.type === "thinking" || ev.type === "reasoning") {
     const text = ev.text ?? "";
     const type = ev.type === "text" ? "text" : "reasoning";
+    const omitFromPersistedHistory = shouldOmitChatEventFromHistory(
+      ev,
+      input.message.omitFromPersistedHistory === true,
+    );
     const extended = ev as SSEEvent & {
       partId?: string;
       signature?: string;
@@ -4546,42 +4551,37 @@ function mapAgentNativeEvent(
         },
       });
     }
-    const last = input.message.content.at(-1);
-    let part = partId
-      ? input.message.content.find(
-          (candidate) => candidate.type === type && candidate.id === partId,
-        )
-      : last?.type === type && !last.id
-        ? last
-        : undefined;
-    if (!part) {
-      const nextPart: AgentNativeMessageContentState =
-        type === "reasoning"
-          ? {
-              type: "reasoning",
-              text: "",
-              ...(input.message.omitFromPersistedHistory
-                ? { omitFromPersistedHistory: true }
-                : {}),
-              ...(partId ? { id: partId } : {}),
-            }
-          : {
-              type: "text",
-              text: "",
-              ...(input.message.omitFromPersistedHistory
-                ? { omitFromPersistedHistory: true }
-                : {}),
-              ...(partId ? { id: partId } : {}),
-            };
-      input.message.content.push(nextPart);
-      part = nextPart;
-    }
-    if (part.type === "text" || part.type === "reasoning") {
-      part.text += text;
-      if (input.message.omitFromPersistedHistory) {
-        part.omitFromPersistedHistory = true;
+    const content = input.message.content;
+    const last = content.at(-1);
+    let part = last?.type === type && !last.id ? last : undefined;
+    if (partId) {
+      part = undefined;
+      for (let index = content.length - 1; index >= 0; index--) {
+        const candidate = content.at(index);
+        if (
+          candidate?.type === type &&
+          "id" in candidate &&
+          candidate.id === partId
+        ) {
+          part = candidate as NonNullable<typeof part>;
+          break;
+        }
       }
     }
+    if (
+      !part ||
+      (part.omitFromPersistedHistory === true) !== omitFromPersistedHistory
+    ) {
+      const nextPart: NonNullable<typeof part> = {
+        type,
+        text: "",
+        ...(omitFromPersistedHistory ? { omitFromPersistedHistory: true } : {}),
+        ...(partId ? { id: partId } : {}),
+      };
+      content.push(nextPart);
+      part = nextPart;
+    }
+    part.text += text;
     if (part.type === "reasoning" && extended.signature) {
       part.signature = extended.signature;
     }

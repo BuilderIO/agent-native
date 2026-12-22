@@ -14,14 +14,14 @@ import {
   TooltipTrigger,
 } from "@agent-native/toolkit/ui/base-ui/tooltip";
 import { Cross2Icon, ExternalLinkIcon, Link2Icon } from "@radix-ui/react-icons";
+import type { AppFramePreview } from "@shared/live-patch";
 import { maxPenCornerRadius } from "@shared/pen-path";
 import { IconLayoutSidebar, IconDeviceFloppy } from "@tabler/icons-react";
 
-import { BuildMenu } from "@/components/design/BuildMenu";
-import { CodeViewButton } from "@/components/design/CodeViewDialog";
 import { DesignEditorSkeleton } from "@/components/design/DesignEditorSkeleton";
 import { AskAgentDock } from "@/components/design/editor/AskAgentBar";
 import { DesignBottomToolbar } from "@/components/design/editor/DesignBottomToolbar";
+import { DesignOrgAutoSwitch } from "@/components/design/editor/DesignOrgAutoSwitch";
 import { DesignPresenceBar } from "@/components/design/editor/DesignPresenceBar";
 import { DesignSpotlightHint } from "@/components/design/editor/DesignSpotlightHint";
 import {
@@ -36,8 +36,8 @@ import { FusionAppRunsMenu } from "@/components/design/FusionAppRunsMenu";
 import { InviteCommenterButton } from "@/components/design/InviteCommenterButton";
 import { KeyboardShortcutsDialog } from "@/components/design/KeyboardShortcutsDialog";
 import type { LayersPanelNode } from "@/components/design/LayersPanel";
+import { LiveContextMenu } from "@/components/design/LiveContextMenu";
 import { NudgeAmountDialog } from "@/components/design/NudgeAmountDialog";
-import { PendingChangesSwitchDialog } from "@/components/design/PendingChangesSwitchDialog";
 import { QuestionFlow } from "@/components/design/QuestionFlow";
 import { ReviewCommentsPanel } from "@/components/design/ReviewCommentsPanel";
 import { ShareLivePreview } from "@/components/design/ShareLivePreview";
@@ -48,7 +48,7 @@ import { SaveStatusIndicator } from "@/components/visual-editor/SaveStatusIndica
 import { useDesignViewers } from "@/hooks/use-design-viewers";
 import { useSpotlight } from "@/hooks/use-spotlight";
 import { getDesignHostChannel } from "@/host/design-host-channel";
-import { isDesignHostChatEmbed } from "@/lib/agent-chat";
+import { isDesignHostChatEmbed, sendToDesignAgentChat } from "@/lib/agent-chat";
 import {
   DESIGN_IMPORT_FORMATS,
   importFormatsAccept,
@@ -92,7 +92,6 @@ import { shouldRenderDesignShareControl } from "./mcp-widget-write-capabilities"
 import {
   hasMinimalInspectorSelection,
   isRightInspectorVisible,
-  rightInspectorCanvasInset,
 } from "./minimal-inspector";
 import { mergePresenceUsers, viewingScreenNames } from "./presence-users";
 import { shouldDisableExportsUntilCanvasFramesExist } from "./selection-state";
@@ -165,10 +164,7 @@ export function useDesignEditorView(editor: {
   editorScreenRendering: EditorScreenRendering;
   canvasImagesReady: boolean;
   pendingChanges: PendingChangesState;
-  switchTarget: EditorMode | null;
-  setSwitchTarget: (next: EditorMode | null) => void;
-  turnResolver: ((go: boolean) => void) | null;
-  setTurnResolver: (next: ((go: boolean) => void) | null) => void;
+  appFramePreview: Readonly<Record<string, AppFramePreview>>;
   bootLoading: boolean;
 }) {
   const {
@@ -195,10 +191,7 @@ export function useDesignEditorView(editor: {
     editorScreenRendering,
     canvasImagesReady,
     pendingChanges,
-    switchTarget,
-    setSwitchTarget,
-    turnResolver,
-    setTurnResolver,
+    appFramePreview,
     bootLoading,
   } = editor;
   const {
@@ -214,6 +207,7 @@ export function useDesignEditorView(editor: {
     minimalUiLocked,
     hostOwnsChrome,
     hostEmbeddedEditor,
+    hostChat,
     liveRoutePathsByScreenId,
     mode,
     activeTool,
@@ -291,6 +285,7 @@ export function useDesignEditorView(editor: {
   } = editorFilesAndSaving;
   const { activeFile, activeScreenSnapshotOnly, activeOverviewScreen } =
     editorActiveScreenAndGeometry;
+  const activeFileId = getActiveFileId(activeFile);
   const {
     currentUser,
     runtimeLayerSnapshotReadiness,
@@ -341,7 +336,6 @@ export function useDesignEditorView(editor: {
     handleVectorEditExit,
     handleVectorCornerRadiusChange,
     handleMoveTool,
-    handleShapeTool,
     scaleToolControls,
   } = editorToolsAndVectors;
   const {
@@ -427,13 +421,11 @@ export function useDesignEditorView(editor: {
     interactPickSource,
   } = editorLayerActions;
   const {
-    frameToolDraws,
     setFrameToolDraws,
     handleFrameTool,
     handleTextTool,
     handlePenTool,
     handleHandTool,
-    handleScaleTool,
     pendingVisualStyleNavigationBlocker,
     activeLocalhostConnectionId,
     activeLocalhostConnectionResult,
@@ -702,7 +694,6 @@ export function useDesignEditorView(editor: {
           />
         ) : null}
         <FusionAppEditsMenu designId={id} />
-        <CodeViewButton designId={id} />
       </>
     ) : null;
   const presenceControl = hostEmbeddedEditor ? null : (
@@ -771,17 +762,6 @@ export function useDesignEditorView(editor: {
       }
     } else if (!canRenderAuthenticatedShare) {
       return sessionResolved ? signedOutPersistenceActions : null;
-    }
-
-    if (
-      anStudioEnabled &&
-      (pendingChanges.changes.length > 0 || pendingChanges.status === "error")
-    ) {
-      return (
-        <div className="flex shrink-0 items-center">
-          <BuildMenu designId={id} pending={pendingChanges} />
-        </div>
-      );
     }
 
     return (
@@ -926,28 +906,12 @@ export function useDesignEditorView(editor: {
   const chromeControlsVisible = !initialGenerationChromeLimited;
   // Leaving Interact for Design needs a fresh runtime layer snapshot, same
   // as the Interact bar's own Edit button.
+  // oracle-change(templates/design/app/pages/design-editor/use-background-build.test.tsx): the idle auto-build and before-turn gate were removed, so their tests go with them; Build now runs only from the Build menu.
   const handleToolbarModeChange = (next: EditorMode) => {
-    if (
-      anStudioEnabled &&
-      mode !== "interact" &&
-      next === "interact" &&
-      pendingChanges.changes.length > 0
-    ) {
-      setSwitchTarget(next);
-      return;
-    }
     if (mode === "interact" && next === "edit") {
       setRuntimeLayerSnapshotRequest(Date.now() + Math.random());
     }
     handleModeChange(next);
-  };
-  const answerTurn = (go: boolean) => {
-    turnResolver?.(go);
-    setTurnResolver(null);
-  };
-  const leaveForSwitchTarget = () => {
-    if (switchTarget) handleModeChange(switchTarget);
-    setSwitchTarget(null);
   };
   const toolbarZoomControl =
     !chromeControlsVisible || responsiveInteractActive
@@ -1001,9 +965,6 @@ export function useDesignEditorView(editor: {
     selectedLayerIds,
     selectedScreenGeometry,
   });
-  // Below md the docked inspector panel is display:none and the Sheet below
-  // carries it, so the panel must neither inset the canvas nor displace the
-  // toolbar. Minimal UI floats the panel at every width instead.
   const rightSidebarVisible = isRightInspectorVisible({
     hostOwnsChrome,
     isMobileViewport,
@@ -1013,11 +974,7 @@ export function useDesignEditorView(editor: {
     minimalUi,
     minimalInspectorHasSelection,
   });
-  const dockedInspectorInset = rightInspectorCanvasInset({
-    visible: rightSidebarVisible,
-    width: rightSidebarWidth,
-    minimalUi,
-  });
+  const dockedInspectorInset = rightSidebarVisible ? rightSidebarWidth : 0;
   const chromeInsetLeft = leftSidebarVisible ? leftContentWidth : 0;
   const toolHintTool = resolveDesignToolHintTool({
     activeTool,
@@ -1089,6 +1046,26 @@ export function useDesignEditorView(editor: {
     anStudioEnabled && fullAppBuildingEnabled && copiesFrameId && copiesNodeId
       ? pendingChanges.anchorOf(copiesFrameId, copiesNodeId)
       : null;
+  const selectedScreenIds = editorToolsAndVectors.selectedScreenIds;
+  const buildFrames = editorModes.capturedFrames
+    .filter(
+      (frame) =>
+        selectedScreenIds.includes(frame.id) &&
+        frame.id !== editorModes.appScreenId,
+    )
+    .map((frame) => ({
+      id: frame.id,
+      name: frame.name,
+      route: frame.route,
+      ...(frame.capturedAt ? { capturedAt: frame.capturedAt } : {}),
+      stale: Boolean(editorModes.appFrameLabels[frame.id]?.stale),
+      places: new Set(
+        pendingChanges.buildableChanges
+          .filter((change) => change.frameId === frame.id)
+          .map((change) => change.nodeId),
+      ).size,
+    }))
+    .filter((frame) => frame.places > 0);
   const editPanelProps = {
     designSystem,
     codeSource:
@@ -1100,8 +1077,14 @@ export function useDesignEditorView(editor: {
       selectedScreenId: selectedScreenGeometry?.id,
       capturedFrames: editorModes.capturedFrames,
       appScreenId: editorModes.appScreenId,
+      liveRoute: editorModes.appScreenId
+        ? liveRoutePathsByScreenId[editorModes.appScreenId]
+        : undefined,
+      changes: pendingChanges.changes,
+      elements: pendingChanges.elementsByFrame,
       canEditDesign,
       openInInteract: editorModes.openAppFrameInInteract,
+      makeCopy: editorModes.copyLiveFrame,
       deleteFrame: () => {
         const screenId = selectedScreenGeometry?.id;
         if (screenId)
@@ -1306,8 +1289,9 @@ export function useDesignEditorView(editor: {
       className="relative flex h-full flex-col overflow-hidden bg-surface-canvas"
     >
       <DesignCommandMenu
-        editorCommands={() =>
+        editorCommands={(quick) =>
           editorCommands(editor, {
+            quick,
             alignDisabledReason,
             changeMode: handleToolbarModeChange,
             share: firstOutputActionsAvailable ? openShare : undefined,
@@ -1399,9 +1383,19 @@ export function useDesignEditorView(editor: {
                   isSignedIn &&
                   !hostEmbeddedEditor &&
                   !widgetEmbed &&
+                  !hostChat &&
                   !isDesignHostChatEmbed()
                 }
                 selectedLayers={editorLayerModels.selectedLayerTargets}
+                buildFrames={buildFrames}
+                onRefreshFrame={editorModes.refreshAppFrame}
+                onBuild={(message, frames) =>
+                  sendToDesignAgentChat({
+                    message,
+                    context: `Build these copies into the app with build-frame-changes: designId ${id}, frameIds ${JSON.stringify(frames.map((frame) => frame.id))}`,
+                    submit: true,
+                  })
+                }
                 onSubmit={(prompt, layers, image) =>
                   runAskAgentSubmit(
                     {
@@ -1421,14 +1415,11 @@ export function useDesignEditorView(editor: {
                     pinMode={pinMode}
                     activeTool={activeTool}
                     hasActiveFile={Boolean(activeFile)}
-                    frameToolDraws={frameToolDraws}
                     onFrameToolDrawsChange={setFrameToolDraws}
                     onMove={announcingToolArmed(handleMoveTool)}
                     onHand={announcingToolArmed(handleHandTool)}
-                    onScale={announcingToolArmed(handleScaleTool)}
                     onFrame={announcingToolArmed(handleFrameTool)}
                     onText={announcingToolArmed(handleTextTool)}
-                    onShape={announcingToolArmed(handleShapeTool)}
                     onPen={announcingToolArmed(handlePenTool)}
                     onCommentPin={announcingToolArmed(handlePinToolToggle)}
                     canComment={canCommentDesign}
@@ -1437,9 +1428,6 @@ export function useDesignEditorView(editor: {
                         ? openCommandMenu
                         : undefined
                     }
-                    onAskAgent={askAgent.onAskAgent}
-                    askAgentActive={askAgent.askAgentActive}
-                    onImage={askAgent.onImage}
                     imageActive={askAgent.imageActive}
                     interactControls={interactBrowserControls}
                     onSelectToEdit={interactCapture.toggleSelect}
@@ -1456,7 +1444,6 @@ export function useDesignEditorView(editor: {
                     {...(canEditDesign
                       ? {
                           onCapture: interactCapture.capture,
-                          refreshFrameName: interactCapture.refreshFrameName,
                         }
                       : {})}
                     onModeChange={handleToolbarModeChange}
@@ -1483,10 +1470,15 @@ export function useDesignEditorView(editor: {
               onAnswer={spotlight.answer}
               onAnswerTakeover={spotlight.answerTakeover}
             />
+            {design.accessRole === "viewer" ||
+            design.accessRole === "commenter" ? (
+              <DesignOrgAutoSwitch designId={design.id} />
+            ) : null}
             {toolHintTool ? (
               <DesignToolHint tool={toolHintTool} onDone={toolHintDone} />
             ) : null}
-            {shouldShowVisualEditApplyHint({
+            {!(activeFileId && activeFileId in pendingChanges.captureByFrame) &&
+            shouldShowVisualEditApplyHint({
               editorCore,
               editorFilesAndSaving,
               editorExportAndHandoff,
@@ -1507,6 +1499,29 @@ export function useDesignEditorView(editor: {
 
         {mode === "interact" ? (
           <InteractPinBadges batch={interactBatch} />
+        ) : null}
+        {interactCapture.liveMenu ? (
+          <LiveContextMenu
+            menu={interactCapture.liveMenu}
+            labels={{
+              selectForAgent: t(
+                "designEditor.interactCapture.liveMenu.selectForAgent",
+              ),
+              comment: t("designEditor.interactCapture.liveMenu.comment"),
+              copyToDesign: t(
+                "designEditor.interactCapture.liveMenu.copyToDesign",
+              ),
+            }}
+            canComment={interactCapture.commentAvailable}
+            canCopyToDesign={canEditDesign}
+            onSelectForAgent={interactCapture.pickLiveMenu}
+            onComment={() => {
+              if (!interactCapture.commentActive)
+                interactCapture.toggleComment();
+            }}
+            onCopyToDesign={interactCapture.copyLiveMenuToDesign}
+            onClose={interactCapture.closeLiveMenu}
+          />
         ) : null}
         {mode === "interact" && interactCapture.pick ? (
           <>
@@ -1593,12 +1608,7 @@ export function useDesignEditorView(editor: {
             leftChromeOverlayInset,
             rightSidebarVisible,
             chromeInsetLeft,
-            pendingCounts:
-              pendingChanges.status === "error"
-                ? "unknown"
-                : pendingChanges.status === "ready"
-                  ? pendingChanges.countsByFrame
-                  : undefined,
+            appFramePreview,
           })
         )}
 
@@ -1612,8 +1622,7 @@ export function useDesignEditorView(editor: {
           minimalPageSwitcher: minimalUi
             ? renderMinimalPageSwitcher({
                 editorCore,
-                editorModes,
-                editorLayerModels,
+                editorGenerationAndAccess,
               })
             : null,
           rightSidebarActions,
@@ -1630,7 +1639,7 @@ export function useDesignEditorView(editor: {
       <DesignFirstOutputNextStep
         key={id}
         outputId={id}
-        actionsAvailable={firstOutputActionsAvailable}
+        actionsAvailable={firstOutputActionsAvailable && !hostChat}
         {...(session && (session.userId ?? session.email)
           ? { userScope: session.userId ?? session.email }
           : {})}
@@ -1697,46 +1706,6 @@ export function useDesignEditorView(editor: {
         id,
         pendingVisualStyleWarningOpen,
       })}
-
-      {anStudioEnabled ? (
-        <PendingChangesSwitchDialog
-          open={switchTarget !== null}
-          designId={id}
-          count={pendingChanges.changes.length}
-          onStay={() => setSwitchTarget(null)}
-          onDiscard={() => {
-            if (!pendingChanges.dismissAll()) {
-              toast.add({
-                type: "error",
-                title: t("designEditor.build.cannotDismiss"),
-              });
-              return;
-            }
-            leaveForSwitchTarget();
-          }}
-          onBuilt={leaveForSwitchTarget}
-        />
-      ) : null}
-      {anStudioEnabled ? (
-        <PendingChangesSwitchDialog
-          beforeTurn
-          open={turnResolver !== null}
-          designId={id}
-          count={pendingChanges.changes.length}
-          onStay={() => answerTurn(false)}
-          onDiscard={() => {
-            if (!pendingChanges.dismissAll()) {
-              toast.add({
-                type: "error",
-                title: t("designEditor.build.cannotDismiss"),
-              });
-              return;
-            }
-            answerTurn(true);
-          }}
-          onBuilt={() => answerTurn(true)}
-        />
-      ) : null}
 
       {renderPromptPopovers({
         editorCore,

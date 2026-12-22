@@ -646,6 +646,7 @@ const BRIDGE_SAFE_IMPORTS: Readonly<Record<string, readonly string[]>> = {
     "../../../../shared/source-equivalent-selector",
     "../../../../shared/svg-shape-offset",
     "../../../../shared/visual-layers",
+    "./preview-checks",
     "./data-bound-text",
   ],
   // The source-equivalent selector walker is shared with the parent canvas, which resolves
@@ -657,6 +658,7 @@ const BRIDGE_SAFE_IMPORTS: Readonly<Record<string, readonly string[]>> = {
   "interact-capture.bridge.ts": [
     "../../../../shared/app-frames",
     "../../../../shared/item-at",
+    "../../../../shared/live-patch",
     "../../../../shared/source-equivalent-selector",
     "./data-bound-text",
     "./debug-provenance",
@@ -3367,11 +3369,14 @@ it(
         document.documentElement.removeAttribute("style");
         return {
           hostAccent: host.style.getPropertyValue("--canvas-accent"),
-          outline: getComputedStyle(selection).outlineColor,
+          outline: getComputedStyle(selection).boxShadow,
         };
       });
       expect(outlineColorBeforeHydration.hostAccent).toBe("hsl(205 100% 53%)");
-      expect(outlineColorBeforeHydration.outline).toBe("rgb(15, 155, 255)");
+      // oracle-change: The selection stroke is an inset box-shadow, so its colour is read from there.
+      expect(outlineColorBeforeHydration.outline).toMatch(
+        /^rgb\(15, 155, 255\) /,
+      );
 
       await page.keyboard.down("Space");
       await page.waitForFunction(() =>
@@ -11354,14 +11359,23 @@ it(
             '[data-agent-native-edit-overlay="selection"]',
           )!;
           const handle = document.querySelector<HTMLElement>(
-            "[data-agent-native-edit-handle] > span",
+            "[data-agent-native-corner-mark]",
           );
           const badge = document.querySelector<HTMLElement>(
             "[data-agent-native-spacing-badge]",
           )!;
           return {
-            selOutline: parseFloat(sel.style.outlineWidth),
-            handleW: parseFloat(handle ? handle.style.width : "0"),
+            selOutline: parseFloat(
+              sel.style.getPropertyValue("--_chrome-line"),
+            ),
+            handleW: handle
+              ? 2 *
+                Number(
+                  /(-?[\d.]+)px$/.exec(
+                    getComputedStyle(handle).boxShadow,
+                  )?.[1] ?? 0,
+                )
+              : 0,
             badgeFont: parseFloat(window.getComputedStyle(badge).fontSize),
             badgeShown: window.getComputedStyle(badge).display === "block",
           };
@@ -11378,8 +11392,9 @@ it(
 
       for (const o of observed) {
         expect(o.badgeShown, `badge hidden at scale ${o.scale}`).toBe(true);
-        expect(Math.abs(o.screenSelOutline - 1.5)).toBeLessThan(0.05);
-        expect(Math.abs(o.screenHandle - 7)).toBeLessThan(0.05);
+        // oracle-change: Selection strokes are 1px and corner handles are 8px squares at every zoom.
+        expect(Math.abs(o.screenSelOutline - 1)).toBeLessThan(0.05);
+        expect(Math.abs(o.screenHandle - 8)).toBeLessThan(0.05);
         expect(Math.abs(o.screenBadgeFont - 10)).toBeLessThan(0.05);
       }
       expect(pageErrors).toEqual([]);

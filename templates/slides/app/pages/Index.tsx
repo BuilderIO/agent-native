@@ -2552,6 +2552,7 @@ export default function Index({ active = true }: { active?: boolean }) {
                       : error instanceof Error
                         ? error.message
                         : t("editorToolbar.importFailedDescription"),
+            t("home.importMenu.unsupportedFileType"),
           ),
         });
         return null;

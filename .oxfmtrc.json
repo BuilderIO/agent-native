@@ -4,5 +4,16 @@
   "printWidth": 80,
   "trailingComma": "all",
   "proseWrap": "preserve",
-  "sortImports": true
+  "sortImports": true,
+  "overrides": [
+    {
+      "files": [
+        "mods/dbeaver/dbeaver-assistant/mod.json",
+        "mods/mailspring/keyboard-triage/mod.json"
+      ],
+      "options": {
+        "printWidth": 100
+      }
+    }
+  ]
 }

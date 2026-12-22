@@ -1,0 +1,838 @@
+diff --git a/apps/web/src/components/FileViewer.tsx b/apps/web/src/components/FileViewer.tsx
+index 54995f4..e9e6233 100644
+--- a/apps/web/src/components/FileViewer.tsx
++++ b/apps/web/src/components/FileViewer.tsx
+@@ -290,6 +290,7 @@ import {
+ } from '../comments/comment-authority';
+ import { composerHasUnsentWork } from '../comments/composer-unsent-work';
+ import { RemixIcon } from './RemixIcon';
++import { TapTargetCheck } from '../mods/check-tap-targets/TapTargetCheck';
+ import { projectIsSharedWithWorkspace } from '../collab/project-shared-status';
+ import { HandoffButton } from './HandoffButton';
+ import { SocialShareGrid } from './SocialShareGrid';
+@@ -10738,6 +10739,7 @@ function HtmlViewer({
+     return query.join('&');
+   }, [needsFocusGuard, needsPowered, needsRedirectGuard, needsSandboxShim]);
+   const [urlSelectionBridgeReady, setUrlSelectionBridgeReady] = useState(false);
++  const [tapCheckOpen, setTapCheckOpen] = useState(false);
+   const urlLoadDecision: UrlLoadDecision = {
+     mode,
+     isDeck: effectiveDeck,
+@@ -10770,7 +10772,7 @@ function HtmlViewer({
+     mode: 'preview',
+     editMode: false,
+   });
+-  const useUrlLoadPreview = mode === 'preview' && urlLoadPreviewSupported;
++  const useUrlLoadPreview = mode === 'preview' && urlLoadPreviewSupported && !tapCheckOpen;
+   // The edit bridge still requires srcDoc, but the URL document is the
+   // canonical passive preview. Keep an otherwise eligible ordinary URL warm
+   // behind Edit so closing the tool can be a visibility swap. Powered
+@@ -11406,6 +11408,7 @@ function HtmlViewer({
+           initialSlideIndex: htmlPreviewSlideState.get(previewStateKey)?.active ?? 0,
+           hideDeckChrome: effectiveDeck,
+           selectionBridge: true,
++          tapTargetBridge: true,
+           // Always inject the manual-edit bridge into the PREVIEW srcDoc (not the
+           // export path), so the document is byte-identical across preview /
+           // comment / draw / edit. The bridge boots dormant (`enabled=false`) and
+@@ -12284,6 +12287,8 @@ function HtmlViewer({
+     ? 'about:blank'
+     : useUrlLoadPreview
+         || srcDocForcedOnlyByDraw
++        // Preserve the original document, form state and scroll position until Escape.
++        || (tapCheckOpen && urlLoadPreviewSupported && !needsPowered)
+         || keepUrlTransportWarmInSourceMode
+         || keepUrlTransportWarmForManualEdit
+       ? activePreviewSrcUrl
+@@ -17387,6 +17392,12 @@ function HtmlViewer({
+                 onViewport={setPreviewViewport}
+                 t={t}
+               />
++              <TapTargetCheck
++                getFrames={() => [srcDocPreviewIframeRef.current]}
++                isFrameSource={(source) => workspaceActive && !!source && source === srcDocPreviewIframeRef.current?.contentWindow}
++                disabled={!workspaceActive || mode !== 'preview' || boardMode || inspectMode || manualEditMode || effectiveDeck || needsPowered}
++                onActiveChange={setTapCheckOpen}
++              />
+             </span>
+           ) : null}
+           {showPreviewToolbarControls && showDeckNavigation && !showDeckFloatingNav ? (
+diff --git a/apps/web/src/mods/check-tap-targets/TapTargetCheck.module.css b/apps/web/src/mods/check-tap-targets/TapTargetCheck.module.css
+new file mode 100644
+index 0000000..2857dea
+--- /dev/null
++++ b/apps/web/src/mods/check-tap-targets/TapTargetCheck.module.css
+@@ -0,0 +1,122 @@
++.root {
++  display: inline-flex;
++  align-items: center;
++}
++
++/* Anchored to the toolbar's left edge (the toolbar is the positioned ancestor) so the list sits in
++   the gutter beside a tablet or mobile device frame instead of covering the first results. */
++.panel {
++  position: absolute;
++  top: calc(100% + 4px);
++  left: 14px;
++  z-index: 80;
++  width: 232px;
++  display: flex;
++  flex-direction: column;
++  gap: 4px;
++  padding: 6px;
++  border: 1px solid var(--border);
++  border-radius: var(--radius);
++  background: var(--bg-panel);
++  box-shadow: var(--shadow-lg);
++}
++
++.head {
++  display: flex;
++  align-items: center;
++  padding: 0 0 2px;
++}
++
++.summary {
++  display: flex;
++  flex-direction: column;
++  gap: 1px;
++  padding: 2px 6px;
++  color: var(--text);
++  font-size: 12px;
++  font-weight: 600;
++  line-height: 1.3;
++}
++
++.muted {
++  color: var(--text-muted);
++  font-weight: 500;
++  white-space: nowrap;
++}
++
++.list {
++  display: grid;
++  grid-auto-rows: 36px;
++  gap: 2px;
++  max-height: 188px;
++  margin: 0;
++  padding: 0;
++  list-style: none;
++  overflow-y: auto;
++}
++
++.row {
++  width: 100%;
++  height: 100%;
++  display: flex;
++  align-items: center;
++  justify-content: space-between;
++  gap: 12px;
++  padding: 0 8px;
++  border: 1px solid transparent;
++  border-radius: var(--radius-sm);
++  background: transparent;
++  color: var(--text-muted);
++  font-size: 13px;
++  font-weight: 600;
++  line-height: 1;
++  text-align: left;
++}
++
++.row:hover {
++  background: var(--bg-subtle);
++  color: var(--text);
++}
++
++.rowActive,
++.rowActive:hover {
++  border-color: transparent;
++  background: color-mix(in srgb, var(--accent-tint) 82%, var(--bg-panel));
++  color: var(--accent-strong);
++}
++
++.label {
++  min-width: 0;
++  overflow: hidden;
++  text-overflow: ellipsis;
++  white-space: nowrap;
++}
++
++.size {
++  flex: 0 0 auto;
++  color: var(--text-muted);
++  font-size: 12px;
++  font-weight: 500;
++  font-variant-numeric: tabular-nums;
++}
++
++.foot {
++  display: flex;
++  align-items: center;
++  gap: 2px;
++  padding-top: 4px;
++  border-top: 1px solid var(--border);
++}
++
++.count {
++  flex: 1 1 auto;
++  padding: 0 6px;
++  color: var(--text-muted);
++  font-size: 12px;
++  font-variant-numeric: tabular-nums;
++}
++
++.escape {
++  color: var(--text-muted);
++  font-size: 12px;
++}
+diff --git a/apps/web/src/mods/check-tap-targets/TapTargetCheck.tsx b/apps/web/src/mods/check-tap-targets/TapTargetCheck.tsx
+new file mode 100644
+index 0000000..7e2a0a1
+--- /dev/null
++++ b/apps/web/src/mods/check-tap-targets/TapTargetCheck.tsx
+@@ -0,0 +1,212 @@
++// Agent-Native "Check tap targets" mod: toolbar action and result list for the HTML preview.
++// Measures the rendered size of interactive elements at the active viewport and steps through the
++// ones smaller than 24 or 44 px. Read-only: it posts messages to the preview frame and never
++// writes to the project, the document or the undo history.
++import { useCallback, useEffect, useId, useRef, useState } from 'react';
++import { RemixIcon } from '../../components/RemixIcon';
++import { formatTapSize, readTapTargetResult, type TapMinimum, type TapTargetResult } from './protocol';
++import styles from './TapTargetCheck.module.css';
++
++export interface TapTargetCheckProps {
++  /** Every live preview frame (URL, srcdoc and active); the check clears all of them. */
++  getFrames: () => Array<HTMLIFrameElement | null>;
++  /** True for a message source that is one of the preview frames. */
++  isFrameSource: (source: MessageEventSource | null) => boolean;
++  /** Comment, Inspect and Edit own the frame's pointer; the check stays closed meanwhile. */
++  disabled?: boolean;
++  /** Lets the preview pick a transport that carries the bridge while the check is open. */
++  onActiveChange: (active: boolean) => void;
++}
++
++const MINIMUMS: TapMinimum[] = [44, 24];
++
++export function TapTargetCheck({ getFrames, isFrameSource, disabled = false, onActiveChange }: TapTargetCheckProps) {
++  const [open, setOpen] = useState(false);
++  const [minimum, setMinimum] = useState<TapMinimum>(44);
++  const [result, setResult] = useState<TapTargetResult | null>(null);
++  const [selected, setSelected] = useState(-1);
++  const triggerRef = useRef<HTMLButtonElement | null>(null);
++  const generation = useRef(0);
++  const minimumRef = useRef(minimum);
++  minimumRef.current = minimum;
++  const getFramesRef = useRef(getFrames);
++  getFramesRef.current = getFrames;
++  const panelId = useId();
++  const visible = open && !disabled;
++
++  const post = useCallback((message: Record<string, unknown>, only?: MessageEventSource | null) => {
++    if (only) {
++      (only as Window).postMessage(message, '*');
++      return;
++    }
++    for (const frame of getFramesRef.current()) frame?.contentWindow?.postMessage(message, '*');
++  }, []);
++
++  const close = useCallback(() => {
++    setOpen(false);
++    triggerRef.current?.focus({ preventScroll: true });
++  }, []);
++
++  useEffect(() => {
++    if (disabled) setOpen(false);
++  }, [disabled]);
++
++  useEffect(() => {
++    onActiveChange(visible);
++  }, [onActiveChange, visible]);
++
++  useEffect(() => {
++    if (!visible) return;
++    return () => post({ type: 'od:tap-clear' });
++  }, [post, visible]);
++
++  useEffect(() => {
++    if (!visible) return;
++    generation.current += 1;
++    setResult(null);
++    setSelected(-1);
++    post({ type: 'od:tap-check', gen: generation.current, minimum });
++  }, [minimum, post, visible]);
++
++  useEffect(() => {
++    if (!visible) return;
++    function onMessage(event: MessageEvent) {
++      if (!isFrameSource(event.source)) return;
++      const data = event.data as { type?: string } | null;
++      if (data?.type === 'od:tap-ready') {
++        // A new document (the preview switching transport or reloading) has no state yet.
++        post({ type: 'od:tap-check', gen: generation.current, minimum: minimumRef.current }, event.source);
++      } else if (data?.type === 'od:tap-escape') {
++        close();
++      } else if (data?.type === 'od:tap-result') {
++        const next = readTapTargetResult(data);
++        if (!next || next.gen !== generation.current) return;
++        setResult(next);
++        setSelected(next.focused);
++      }
++    }
++    function onKeyDown(event: KeyboardEvent) {
++      if (event.key === 'Escape') close();
++    }
++    window.addEventListener('message', onMessage);
++    document.addEventListener('keydown', onKeyDown);
++    return () => {
++      window.removeEventListener('message', onMessage);
++      document.removeEventListener('keydown', onKeyDown);
++    };
++  }, [close, isFrameSource, post, visible]);
++
++  const items = result?.items ?? [];
++  const select = (index: number) => {
++    if (!items.length) return;
++    const next = (index + items.length) % items.length;
++    setSelected(next);
++    post({ type: 'od:tap-focus', gen: generation.current, index: next });
++  };
++
++  const summary = !result
++    ? 'Measuring…'
++    : result.total === 0
++      ? `Nothing smaller than ${minimum} × ${minimum}`
++      : `${result.total} smaller than ${minimum} × ${minimum}`;
++
++  return (
++    <div className={styles.root}>
++      <button
++        ref={triggerRef}
++        type="button"
++        className={`viewer-action viewer-action-icon od-tooltip${visible ? ' active' : ''}`}
++        aria-label="Check tap targets"
++        aria-haspopup="true"
++        aria-expanded={visible}
++        aria-controls={visible ? panelId : undefined}
++        title="Check tap targets"
++        data-tooltip={visible ? undefined : 'Check tap targets'}
++        data-tooltip-placement="bottom"
++        data-testid="tap-target-check-trigger"
++        disabled={disabled}
++        onClick={() => setOpen((value) => !value)}
++      >
++        <TapTargetIcon />
++      </button>
++      {visible ? (
++        <div className={styles.panel} id={panelId} role="group" aria-label="Check tap targets" data-testid="tap-target-check-panel">
++          <div className={styles.head}>
++            <div className="viewer-tabs" role="tablist" aria-label="Minimum size">
++              {MINIMUMS.map((value) => (
++                <button
++                  key={value}
++                  type="button"
++                  role="tab"
++                  className={`viewer-tab ${minimum === value ? 'active' : ''}`}
++                  aria-selected={minimum === value}
++                  onClick={() => setMinimum(value)}
++                >
++                  <span className="viewer-tab-label">{value} px</span>
++                </button>
++              ))}
++            </div>
++          </div>
++          <div className={styles.summary} role="status" aria-live="polite">
++            <span>{summary}</span>
++            {result && result.viewportWidth > 0 ? <span className={styles.muted}>at {result.viewportWidth} px wide</span> : null}
++          </div>
++          {items.length > 0 ? (
++            <ul className={styles.list}>
++              {items.map((item) => (
++                <li key={item.index}>
++                  <button
++                    type="button"
++                    className={`${styles.row}${selected === item.index ? ` ${styles.rowActive}` : ''}`}
++                    aria-current={selected === item.index ? 'true' : undefined}
++                    onClick={() => select(item.index)}
++                  >
++                    <span className={styles.label}>{item.label}</span>
++                    <span className={styles.size}>
++                      {formatTapSize(item.width)} &times; {formatTapSize(item.height)}
++                    </span>
++                  </button>
++                </li>
++              ))}
++            </ul>
++          ) : null}
++          {items.length > 0 ? (
++            <div className={styles.foot}>
++              <button
++                type="button"
++                className="viewer-action viewer-action-icon"
++                aria-label="Previous"
++                onClick={() => select(selected < 0 ? items.length - 1 : selected - 1)}
++              >
++                <RemixIcon name="arrow-up-s-line" size={14} />
++              </button>
++              <button
++                type="button"
++                className="viewer-action viewer-action-icon"
++                aria-label="Next"
++                onClick={() => select(selected + 1)}
++              >
++                <RemixIcon name="arrow-down-s-line" size={14} />
++              </button>
++              <span className={styles.count}>
++                {selected >= 0 ? `${selected + 1} of ${result?.total ?? items.length}` : `${result?.total ?? items.length} found`}
++              </span>
++              <button type="button" className={`viewer-action ${styles.escape}`} onClick={close}>
++                Esc
++              </button>
++            </div>
++          ) : null}
++        </div>
++      ) : null}
++    </div>
++  );
++}
++
++function TapTargetIcon() {
++  return (
++    <svg viewBox="0 0 24 24" width={14} height={14} fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
++      <path d="M4 9V6a2 2 0 0 1 2-2h3M15 4h3a2 2 0 0 1 2 2v3M20 15v3a2 2 0 0 1-2 2h-3M9 20H6a2 2 0 0 1-2-2v-3" />
++      <circle cx="12" cy="12" r="2.4" fill="currentColor" stroke="none" />
++    </svg>
++  );
++}
+diff --git a/apps/web/src/mods/check-tap-targets/bridge.ts b/apps/web/src/mods/check-tap-targets/bridge.ts
+new file mode 100644
+index 0000000..4bac11d
+--- /dev/null
++++ b/apps/web/src/mods/check-tap-targets/bridge.ts
+@@ -0,0 +1,322 @@
++// Agent-Native "Check tap targets" mod: frame-side bridge.
++//
++// The preview iframe is a sandboxed opaque origin, so the host cannot read its DOM. This passive
++// script measures the rendered size of interactive elements inside the frame when the host asks,
++// reports the ones under the chosen minimum, and draws temporary outlines and size guides in one
++// overlay node on <html>. It never writes attributes, styles or text onto the artifact, and it
++// restores every scroll position it moved when the host clears the check.
++//
++// Protocol (host = the frame's parent window; messages from any other source are ignored, so the
++// artifact's own scripts cannot forge a request):
++//   in:  { type: 'od:tap-check', gen, minimum }  start or re-measure (minimum is 24 or 44)
++//   in:  { type: 'od:tap-focus', gen, index }    outline one result (-1 clears the selection)
++//   in:  { type: 'od:tap-clear' }                remove the overlay and restore scroll
++//   out: { type: 'od:tap-ready' }                the bridge is installed in this document
++//   out: { type: 'od:tap-result', gen, minimum, viewport, measured, total, focused, items }
++//   out: { type: 'od:tap-escape' }               Escape pressed inside the frame while checking
++
++export const TAP_TARGET_MAX_ITEMS = 200;
++
++export const TAP_TARGET_BRIDGE_SCRIPT = String.raw`(function(){
++  var MAX_ITEMS = ${TAP_TARGET_MAX_ITEMS};
++  var EPSILON = 0.01;
++  var ACCENT = '37,99,235';
++  var ROLES = { button:1, link:1, checkbox:1, radio:1, 'switch':1, tab:1, menuitem:1, menuitemcheckbox:1, menuitemradio:1, option:1, slider:1 };
++  var SELECTOR = 'a[href],button,input:not([type="hidden"]),select,textarea,summary,[role],[tabindex],[onclick]';
++  var active = false;
++  var minimum = 44;
++  var gen = 0;
++  var targets = [];
++  var focused = -1;
++  var focusedEl = null;
++  var overlay = null;
++  var savedRoot = null;
++  var savedScrollers = null;
++  var frame = 0;
++  var settleTimer = 0;
++  var observer = null;
++
++  function post(message){
++    try { window.parent.postMessage(message, '*'); } catch (e) {}
++  }
++  function hasSignal(el){
++    if (el.hasAttribute('onclick')) return true;
++    var role = el.getAttribute('role');
++    if (role && ROLES[role.toLowerCase()] === 1) return true;
++    var tabindex = el.getAttribute('tabindex');
++    return tabindex !== null && parseInt(tabindex, 10) >= 0;
++  }
++  function isControl(el){
++    var tag = el.tagName.toLowerCase();
++    if (tag === 'a') return el.hasAttribute('href') || hasSignal(el);
++    if (tag === 'input') return el.type !== 'hidden';
++    if (tag === 'button' || tag === 'select' || tag === 'textarea' || tag === 'summary') return true;
++    return hasSignal(el);
++  }
++  function rectOf(el){
++    var rect = el.getBoundingClientRect();
++    var tag = el.tagName.toLowerCase();
++    if (tag === 'input' && (el.type === 'checkbox' || el.type === 'radio') && el.labels && el.labels.length) {
++      for (var i = 0; i < el.labels.length; i++) {
++        var labelRect = el.labels[i].getBoundingClientRect();
++        if (labelRect.width * labelRect.height > rect.width * rect.height) rect = labelRect;
++      }
++    }
++    return rect;
++  }
++  function insideSentence(el){
++    if (getComputedStyle(el).display !== 'inline') return false;
++    var parent = el.parentNode;
++    if (!parent) return false;
++    for (var n = parent.firstChild; n; n = n.nextSibling) {
++      if (n !== el && n.nodeType === 3 && n.nodeValue.trim().length > 0) return true;
++    }
++    return false;
++  }
++  function labelOf(el){
++    var text = el.getAttribute('aria-label') || '';
++    var tag = el.tagName.toLowerCase();
++    if (!text && tag === 'input' && /^(button|submit|reset)$/.test(el.type)) text = el.value || '';
++    if (!text) text = el.innerText || el.textContent || '';
++    if (!text && tag === 'input') {
++      text = el.getAttribute('placeholder') || (el.labels && el.labels[0] ? el.labels[0].textContent : '') || '';
++    }
++    if (!text) {
++      var img = el.querySelector('img[alt]');
++      text = img ? img.getAttribute('alt') : '';
++    }
++    if (!text) text = el.getAttribute('title') || '';
++    text = String(text).replace(/\s+/g, ' ').trim();
++    if (!text) text = el.getAttribute('role') || (tag === 'input' ? el.type : tag);
++    return text.length > 48 ? text.slice(0, 47) + '…' : text;
++  }
++  function round(value){ return Math.round(value * 10) / 10; }
++
++  function measure(){
++    if (!active || !window.innerWidth || !window.innerHeight) return;
++    var docEl = document.documentElement;
++    var width = Math.max(docEl.scrollWidth, window.innerWidth);
++    var height = Math.max(docEl.scrollHeight, window.innerHeight);
++    var list = document.querySelectorAll(SELECTOR);
++    var found = [];
++    var measured = 0;
++    for (var i = 0; i < list.length; i++) {
++      var el = list[i];
++      if (!isControl(el)) continue;
++      if (el.disabled || el.getAttribute('aria-disabled') === 'true') continue;
++      if (el.checkVisibility && !el.checkVisibility({ visibilityProperty: true })) continue;
++      if (getComputedStyle(el).pointerEvents === 'none') continue;
++      var rect = rectOf(el);
++      if (rect.width <= 1 && rect.height <= 1) continue;
++      var left = rect.left + window.scrollX;
++      var top = rect.top + window.scrollY;
++      if (left + rect.width <= 0 || top + rect.height <= 0 || left >= width || top >= height) continue;
++      if (insideSentence(el)) continue;
++      measured++;
++      if (rect.width < minimum - EPSILON || rect.height < minimum - EPSILON) {
++        found.push({ el: el, width: rect.width, height: rect.height, top: top, left: left });
++      }
++    }
++    found.sort(function(a, b){ return a.top - b.top || a.left - b.left; });
++    targets = found;
++    var at = -1;
++    if (focusedEl) {
++      for (var j = 0; j < targets.length; j++) if (targets[j].el === focusedEl) at = j;
++    }
++    focused = at;
++    if (at < 0) focusedEl = null;
++    var items = [];
++    for (var k = 0; k < targets.length && k < MAX_ITEMS; k++) {
++      items.push({ index: k, label: labelOf(targets[k].el), width: round(targets[k].width), height: round(targets[k].height) });
++    }
++    post({
++      type: 'od:tap-result',
++      gen: gen,
++      minimum: minimum,
++      viewport: { width: window.innerWidth, height: window.innerHeight },
++      measured: measured,
++      total: targets.length,
++      focused: focused,
++      items: items
++    });
++    schedule();
++  }
++
++  function box(rect, strong){
++    var node = document.createElement('div');
++    var color = 'rgba(' + ACCENT + ',';
++    node.style.cssText = 'position:absolute;box-sizing:border-box;margin:0;padding:0;transition:none;animation:none;' +
++      'left:' + rect.left + 'px;top:' + rect.top + 'px;width:' + rect.width + 'px;height:' + rect.height + 'px;' +
++      (strong
++        ? 'border:2px solid ' + color + '1);box-shadow:0 0 0 2px rgba(255,255,255,.85);'
++        : 'border:1px solid ' + color + '.7);background:' + color + '.08);');
++    overlay.appendChild(node);
++  }
++  // Both tags sit outside the 44 box (above it for 44, below it for 24) so neither crosses a border.
++  function guide(cx, cy, size, dashed, text){
++    var node = document.createElement('div');
++    node.style.cssText = 'position:absolute;box-sizing:border-box;margin:0;padding:0;transition:none;animation:none;' +
++      'left:' + (cx - size / 2) + 'px;top:' + (cy - size / 2) + 'px;width:' + size + 'px;height:' + size + 'px;' +
++      'border:1px ' + (dashed ? 'dashed' : 'solid') + ' rgba(' + ACCENT + ',.9);background:rgba(255,255,255,.04);';
++    var tag = document.createElement('div');
++    tag.textContent = text;
++    var edge = dashed ? 'right:-1px;top:-18px;' : 'right:-11px;bottom:-28px;';
++    var look = dashed
++      ? 'color:#fff;background:rgb(' + ACCENT + ');'
++      : 'color:rgb(' + ACCENT + ');background:#fff;box-shadow:inset 0 0 0 1px rgb(' + ACCENT + ');';
++    tag.style.cssText = 'position:absolute;margin:0;padding:0 4px;transition:none;animation:none;' + edge +
++      'font:600 9px/14px ui-sans-serif,system-ui,sans-serif;letter-spacing:.02em;border-radius:3px;' + look;
++    node.appendChild(tag);
++    overlay.appendChild(node);
++  }
++  function draw(){
++    frame = 0;
++    if (!active) return;
++    if (!overlay) {
++      overlay = document.createElement('div');
++      overlay.setAttribute('data-od-tap-overlay', '');
++      overlay.style.cssText = 'position:fixed;left:0;top:0;width:100vw;height:100vh;margin:0;padding:0;' +
++        'overflow:hidden;pointer-events:none;z-index:2147483647;transition:none;animation:none;';
++      document.documentElement.appendChild(overlay);
++    }
++    while (overlay.firstChild) overlay.removeChild(overlay.firstChild);
++    var strongRect = null;
++    for (var i = 0; i < targets.length && i < MAX_ITEMS; i++) {
++      var el = targets[i].el;
++      if (!el.isConnected) continue;
++      var rect = rectOf(el);
++      if (rect.width <= 0 || rect.height <= 0) continue;
++      if (i === focused) { strongRect = rect; continue; }
++      box(rect, false);
++    }
++    if (strongRect) {
++      var cx = strongRect.left + strongRect.width / 2;
++      var cy = strongRect.top + strongRect.height / 2;
++      guide(cx, cy, 44, true, '44');
++      guide(cx, cy, 24, false, '24');
++      box(strongRect, true);
++    }
++  }
++  function schedule(){
++    if (!active || frame) return;
++    frame = window.requestAnimationFrame(draw);
++  }
++
++  function remember(el){
++    if (!savedRoot) savedRoot = { left: window.scrollX, top: window.scrollY };
++    if (!savedScrollers) savedScrollers = new Map();
++    for (var p = el.parentElement; p; p = p.parentElement) {
++      if (!savedScrollers.has(p) && (p.scrollHeight > p.clientHeight || p.scrollWidth > p.clientWidth)) {
++        savedScrollers.set(p, { left: p.scrollLeft, top: p.scrollTop });
++      }
++    }
++  }
++  function restore(){
++    if (savedScrollers) {
++      savedScrollers.forEach(function(pos, el){
++        try { el.scrollTo({ left: pos.left, top: pos.top, behavior: 'instant' }); } catch (e) {}
++      });
++    }
++    if (savedRoot) {
++      try { window.scrollTo({ left: savedRoot.left, top: savedRoot.top, behavior: 'instant' }); } catch (e) {}
++    }
++    savedRoot = null;
++    savedScrollers = null;
++  }
++  // Chromium's scrollIntoView also scrolls the host page's containers around this frame, which the
++  // host cannot restore. Reveal the element with scrollBy on this document's own scrollers only.
++  function center(el, container){
++    var rect = el.getBoundingClientRect();
++    var box = container ? container.getBoundingClientRect() : { left: 0, top: 0, right: window.innerWidth, bottom: window.innerHeight };
++    var dx = 0;
++    var dy = 0;
++    if (rect.left < box.left || rect.right > box.right) dx = (rect.left + rect.width / 2) - (box.left + box.right) / 2;
++    if (rect.top < box.top || rect.bottom > box.bottom) dy = (rect.top + rect.height / 2) - (box.top + box.bottom) / 2;
++    if (!dx && !dy) return;
++    if (container) container.scrollBy({ left: dx, top: dy, behavior: 'instant' });
++    else window.scrollBy({ left: dx, top: dy, behavior: 'instant' });
++  }
++  function reveal(el){
++    for (var p = el.parentElement; p && p !== document.body && p !== document.documentElement; p = p.parentElement) {
++      if (p.scrollHeight > p.clientHeight || p.scrollWidth > p.clientWidth) center(el, p);
++    }
++    center(el, null);
++  }
++  function focusTarget(index){
++    var target = targets[index];
++    if (!target || !target.el.isConnected) {
++      focused = -1;
++      focusedEl = null;
++    } else {
++      remember(target.el);
++      focused = index;
++      focusedEl = target.el;
++      try { reveal(target.el); } catch (e) {}
++    }
++    schedule();
++  }
++
++  function settle(){
++    if (settleTimer) window.clearTimeout(settleTimer);
++    settleTimer = window.setTimeout(function(){ settleTimer = 0; measure(); }, 150);
++  }
++  function onKey(ev){
++    if (active && ev.key === 'Escape') post({ type: 'od:tap-escape' });
++  }
++  function activate(){
++    if (active) return;
++    active = true;
++    window.addEventListener('scroll', schedule, true);
++    window.addEventListener('keydown', onKey, true);
++    if (window.ResizeObserver) {
++      observer = new ResizeObserver(settle);
++      observer.observe(document.documentElement);
++    }
++  }
++  function deactivate(){
++    if (!active) return;
++    active = false;
++    window.removeEventListener('scroll', schedule, true);
++    window.removeEventListener('keydown', onKey, true);
++    if (observer) { observer.disconnect(); observer = null; }
++    if (frame) { window.cancelAnimationFrame(frame); frame = 0; }
++    if (settleTimer) { window.clearTimeout(settleTimer); settleTimer = 0; }
++    if (overlay) { overlay.remove(); overlay = null; }
++    restore();
++    targets = [];
++    focused = -1;
++    focusedEl = null;
++  }
++  function whenLoaded(run){
++    if (document.readyState === 'complete') window.requestAnimationFrame(run);
++    else window.addEventListener('load', function(){ window.requestAnimationFrame(run); }, { once: true });
++  }
++
++  window.addEventListener('resize', function(){ if (active) settle(); });
++  window.addEventListener('message', function(ev){
++    if (ev.source !== window.parent) return;
++    var data = ev.data;
++    if (!data || typeof data.type !== 'string') return;
++    if (data.type === 'od:tap-check') {
++      gen = data.gen | 0;
++      minimum = data.minimum === 24 ? 24 : 44;
++      activate();
++      focused = -1;
++      focusedEl = null;
++      whenLoaded(measure);
++      if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ if (active) settle(); });
++      return;
++    }
++    if (data.type === 'od:tap-focus') {
++      if (!active || (data.gen | 0) !== gen) return;
++      var index = data.index | 0;
++      if (index < 0) { focused = -1; focusedEl = null; schedule(); }
++      else focusTarget(index);
++      return;
++    }
++    if (data.type === 'od:tap-clear') deactivate();
++  });
++  post({ type: 'od:tap-ready' });
++})();`;
++
++export const TAP_TARGET_BRIDGE_TAG = `<script data-od-tap-target-bridge>${TAP_TARGET_BRIDGE_SCRIPT}</script>`;
+diff --git a/apps/web/src/mods/check-tap-targets/protocol.ts b/apps/web/src/mods/check-tap-targets/protocol.ts
+new file mode 100644
+index 0000000..ba01e49
+--- /dev/null
++++ b/apps/web/src/mods/check-tap-targets/protocol.ts
+@@ -0,0 +1,66 @@
++// Host-side reading of the frame's tap-target messages. The artifact runs arbitrary scripts in the
++// same frame, so every field is clamped and typed here before it reaches React state.
++
++export type TapMinimum = 24 | 44;
++
++export interface TapTargetItem {
++  index: number;
++  label: string;
++  width: number;
++  height: number;
++}
++
++export interface TapTargetResult {
++  gen: number;
++  minimum: TapMinimum;
++  viewportWidth: number;
++  measured: number;
++  total: number;
++  focused: number;
++  items: TapTargetItem[];
++}
++
++const MAX_ITEMS = 200;
++const MAX_NUMBER = 100_000;
++
++function count(value: unknown): number {
++  const n = typeof value === 'number' && Number.isFinite(value) ? value : 0;
++  return Math.min(MAX_NUMBER, Math.max(0, Math.round(n)));
++}
++
++function size(value: unknown): number {
++  const n = typeof value === 'number' && Number.isFinite(value) ? value : 0;
++  return Math.min(MAX_NUMBER, Math.max(0, Math.round(n * 10) / 10));
++}
++
++export function readTapTargetResult(data: unknown): TapTargetResult | null {
++  if (!data || typeof data !== 'object') return null;
++  const message = data as Record<string, unknown>;
++  if (message.type !== 'od:tap-result' || !Array.isArray(message.items)) return null;
++  const viewport = message.viewport as Record<string, unknown> | null | undefined;
++  const items: TapTargetItem[] = [];
++  for (const raw of message.items.slice(0, MAX_ITEMS)) {
++    if (!raw || typeof raw !== 'object') continue;
++    const item = raw as Record<string, unknown>;
++    items.push({
++      index: items.length,
++      label: typeof item.label === 'string' ? item.label.slice(0, 60) : '',
++      width: size(item.width),
++      height: size(item.height),
++    });
++  }
++  const focused = typeof message.focused === 'number' ? Math.round(message.focused) : -1;
++  return {
++    gen: count(message.gen),
++    minimum: message.minimum === 24 ? 24 : 44,
++    viewportWidth: count(viewport?.width),
++    measured: count(message.measured),
++    total: Math.max(count(message.total), items.length),
++    focused: focused >= 0 && focused < items.length ? focused : -1,
++    items,
++  };
++}
++
++export function formatTapSize(value: number): string {
++  return Number.isInteger(value) ? String(value) : value.toFixed(1);
++}
+diff --git a/apps/web/src/runtime/srcdoc.ts b/apps/web/src/runtime/srcdoc.ts
+index 2715180..01b9aa3 100644
+--- a/apps/web/src/runtime/srcdoc.ts
++++ b/apps/web/src/runtime/srcdoc.ts
+@@ -72,6 +72,7 @@ import {
+ import { isApprovedFontStylesheetHref } from './deck-thumbnail-parser';
+ import { ANNOTATED_SELECTOR_HELPERS } from './annotated-selector';
+ import { COMMENT_IDENTITY_HELPERS } from '@open-design/contracts';
++import { TAP_TARGET_BRIDGE_TAG } from '../mods/check-tap-targets/bridge';
+ 
+ export type SrcdocOptions = {
+   /** Host-scoped local progress, seeded before authored scripts by the lazy shell. */
+@@ -87,6 +88,8 @@ export type SrcdocOptions = {
+   commentBridge?: boolean;
+   inspectBridge?: boolean;
+   selectionBridge?: boolean;
++  /** Agent-Native "Check tap targets" mod: passive measuring bridge (live preview only). */
++  tapTargetBridge?: boolean;
+   editBridge?: boolean;
+   paletteBridge?: boolean;
+   initialPalette?: string | null;
+@@ -433,9 +436,10 @@ export function buildSrcdoc(
+   // it to a per-call option would force iframe srcdoc regeneration (and a
+   // visible flash) every time the host toggle flips.
+   const withTweaks = injectTweaksBridge(withEdit);
++  const withTapTargets = options.tapTargetBridge ? injectBeforeHeadEnd(withTweaks, TAP_TARGET_BRIDGE_TAG) : withTweaks;
+   const withTransport = injectSrcdocTransportActivationBridge(
+     injectExportCaptureBridge(injectSnapshotBridge(injectPreviewContentSizeBridge(
+-      withTweaks,
++      withTapTargets,
+       options.previewMeasurementEpoch ?? '',
+     ))),
+     options.transportActivationGeneration ?? '',

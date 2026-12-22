@@ -41,8 +41,20 @@ async function createTables() {
   )`);
 }
 
+let emptyBootstrap: Promise<Blob> | undefined;
+
 beforeEach(async () => {
-  client = await PGlite.create("memory://");
+  emptyBootstrap ??= (async () => {
+    const seed = await PGlite.create("memory://");
+    try {
+      return await seed.dumpDataDir("none");
+    } finally {
+      await seed.close();
+    }
+  })();
+  client = await PGlite.create("memory://", {
+    loadDataDir: await emptyBootstrap,
+  });
   db = drizzle(client);
   await createTables();
 });

@@ -16,8 +16,15 @@ import { LazyChunkErrorBoundary } from "@agent-native/toolkit/app/shared";
 import { LazyChunkRetryFallback } from "@agent-native/toolkit/app/shared";
 import { useEagerFileUploads } from "@agent-native/toolkit/composer/use-eager-file-uploads";
 import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
+import { Toggle } from "@agent-native/toolkit/ui/base-ui/toggle";
+import {
+  Tooltip,
+  TooltipPopup,
+  TooltipTrigger,
+} from "@agent-native/toolkit/ui/base-ui/tooltip";
 import { ColorWheelIcon, ViewGridIcon } from "@radix-ui/react-icons";
-import { IconArtboard } from "@tabler/icons-react";
+import type { DesignHarnessOptions } from "@shared/design-harness/options";
+import { IconArrowsSplit, IconArtboard } from "@tabler/icons-react";
 import {
   lazy,
   Suspense,
@@ -143,12 +150,18 @@ export function preloadPromptComposer() {
 
 export type PromptCreationMode = "design" | "app";
 
+export type DesignSubmitOptions = PromptComposerSubmitOptions & {
+  designOptions?: DesignHarnessOptions;
+};
+
 interface PromptPopoverProps {
+  showDesignControls?: boolean;
   composerComponent?: ComponentType<PromptComposerProps>;
   inline?: boolean;
   submissionIdentity?: string;
   contextItems?: AgentChatContextItem[];
   contextMenuItems?: ComposerContextMenuItem[];
+  includeDefaultMentionSearch?: boolean;
   onRemoveContextItem?: (key: string) => void;
   onRetryContextItem?: (key: string) => void;
   onPasteContext?: (clipboard: DataTransfer) => boolean;
@@ -181,7 +194,7 @@ interface PromptPopoverProps {
   onSubmit: (
     prompt: string,
     files: UploadedFile[],
-    options: PromptComposerSubmitOptions,
+    options: DesignSubmitOptions,
   ) => void | Promise<void>;
   onBeforeSubmit?: (
     draft?: ComposerDraftSnapshot,
@@ -235,9 +248,11 @@ function hasOpenNestedPromptPopoverSurface() {
 export default function PromptPopover({
   composerComponent,
   inline = false,
+  showDesignControls = false,
   submissionIdentity,
   contextItems,
   contextMenuItems,
+  includeDefaultMentionSearch,
   onRemoveContextItem,
   onRetryContextItem,
   onPasteContext,
@@ -312,6 +327,9 @@ export default function PromptPopover({
       ? `${baseDraftScope}:pending`
       : `${baseDraftScope}:${org?.orgId ?? "none"}`
     : `${baseDraftScope}:anonymous`;
+  const [experimentScope, setExperimentScope] = useState<string | null>(null);
+  const experiment =
+    showDesignControls && experimentScope === orgScopedDraftScope;
   const recoveryScope = `${orgScopedDraftScope}:${submissionIdentity ?? ""}`;
   const draftScopeRef = useRef(recoveryScope);
   draftScopeRef.current = recoveryScope;
@@ -562,7 +580,13 @@ export default function PromptPopover({
       }
       try {
         retainFiles(files);
-        await onSubmit(text, uploaded, submissionOptions);
+        await onSubmit(
+          text,
+          uploaded,
+          experiment
+            ? { ...submissionOptions, designOptions: { experiment: true } }
+            : submissionOptions,
+        );
         commitFiles(files);
         setSubmitting(false);
         submittingRef.current = false;
@@ -587,6 +611,7 @@ export default function PromptPopover({
       }
     },
     [
+      experiment,
       commitFiles,
       discardFiles,
       onOpenChange,
@@ -697,8 +722,47 @@ export default function PromptPopover({
       }
       initialTextOverridesSavedDraft={initialTextOverridesSavedDraft}
       contextMenuItems={contextMenuItems ?? []}
+      {...(includeDefaultMentionSearch === undefined
+        ? {}
+        : { includeDefaultMentionSearch })}
       // Inside the composer so an attached setup card above meets the box directly.
-      toolbarSlot={inline ? creationModeToggle : undefined}
+      toolbarSlot={
+        showDesignControls ? (
+          <Tooltip>
+            <TooltipTrigger
+              render={
+                <Toggle
+                  type="button"
+                  size="md"
+                  radius="full"
+                  color={experiment ? "accent" : "gray"}
+                  aria-label={t("promptDialog.experiment")}
+                  aria-description={t("promptDialog.experimentHint")}
+                  pressed={experiment}
+                  onPressedChange={(enabled) =>
+                    setExperimentScope(enabled ? orgScopedDraftScope : null)
+                  }
+                  disabled={
+                    disabled ||
+                    loading ||
+                    submitting ||
+                    uploading ||
+                    (scopeDraftsToOrg && orgPending)
+                  }
+                />
+              }
+            >
+              <IconArrowsSplit aria-hidden="true" />
+              {t("promptDialog.experiment")}
+            </TooltipTrigger>
+            <TooltipPopup side="top">
+              {t("promptDialog.experimentHint")}
+            </TooltipPopup>
+          </Tooltip>
+        ) : inline ? (
+          creationModeToggle
+        ) : undefined
+      }
     />
   );
 
@@ -753,7 +817,7 @@ export default function PromptPopover({
               <button
                 type="button"
                 data-start-blank-canvas
-                disabled={loading || skipInFlight}
+                disabled={loading || skipInFlight || submissionDisabled}
                 onClick={() => {
                   if (loading || skipInFlightRef.current) return;
                   trackEvent("design_start_mode_selected", {
@@ -839,7 +903,7 @@ export default function PromptPopover({
               type="button"
               variant="ghost"
               size="sm"
-              disabled={loading || skipInFlight}
+              disabled={loading || skipInFlight || submissionDisabled}
               onClick={() => {
                 if (loading || skipInFlightRef.current) return;
                 skipInFlightRef.current = true;

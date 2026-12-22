@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 328" width="560" height="328" role="img" aria-labelledby="title">
+  <title id="title">Four corner holes on DRILL and one reference circle on MARK</title>
+  <defs>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#244153"/></pattern>
+  </defs>
+  <rect width="560" height="328" fill="#102434"/>
+  <rect width="560" height="328" fill="url(#grid)"/>
+  <g fill="none" stroke="#d8eef7" stroke-width="2">
+    <path d="M40 260 L520 260"/>
+    <path d="M520 260 L520 20"/>
+    <path d="M520 20 L40 20"/>
+    <path d="M40 20 L40 260"/>
+  </g>
+  <g transform="translate(100 200)" stroke="#5eead4" fill="none"><circle r="16" stroke-width="3"/><path d="M-22 0H22M0 -22V22"/></g>
+  <g transform="translate(460 200)" stroke="#5eead4" fill="none"><circle r="16" stroke-width="3"/><path d="M-22 0H22M0 -22V22"/></g>
+  <g transform="translate(460 80)" stroke="#5eead4" fill="none"><circle r="16" stroke-width="3"/><path d="M-22 0H22M0 -22V22"/></g>
+  <g transform="translate(100 80)" stroke="#5eead4" fill="none"><circle r="16" stroke-width="3"/><path d="M-22 0H22M0 -22V22"/></g>
+  <g transform="translate(280 140)" stroke="#ffca66" fill="none"><circle r="16" stroke-width="3"/><path d="M-22 0H22M0 -22V22"/></g>
+  <rect y="280" width="560" height="48" fill="#0b1d2b"/>
+  <g font-family="system-ui,sans-serif" font-size="21" font-weight="600">
+    <text x="40" y="311" fill="#5eead4">DRILL × 4</text>
+    <text x="218" y="311" fill="#ffca66">MARK × 1</text>
+    <text x="520" y="311" fill="#d8eef7" text-anchor="end">Ø 8</text>
+  </g>
+</svg>

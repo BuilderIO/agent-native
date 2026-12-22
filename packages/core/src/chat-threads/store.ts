@@ -1518,10 +1518,14 @@ export async function resolveThreadAccess(
   threadId: string | null | undefined,
   minRole: ShareRole | "owner" = "viewer",
   ctx: Omit<AccessContext, "userEmail"> = {},
+  alreadyReadThread?: ChatThread,
 ): Promise<ChatThread | null> {
   if (!userEmail || !threadId) return null;
   if (!(await hasThreadAccess(userEmail, threadId, minRole, ctx))) return null;
-  const thread = await getThread(threadId);
+  const thread =
+    alreadyReadThread?.id === threadId
+      ? alreadyReadThread
+      : await getThread(threadId);
   if (!thread) return null;
   if (
     normalizeAccessEmail(thread.ownerEmail) === normalizeAccessEmail(userEmail)
@@ -3273,7 +3277,6 @@ export async function hasPendingQueuedSubmissionReceipt(
   tx: DbExec,
   threadId: string,
 ): Promise<boolean> {
-  await ensureTable();
   const { rows } = await tx.execute({
     sql: `SELECT message_id, payload_json FROM agent_chat_submission_inbox
           WHERE thread_id = ? AND state = 'queued'
@@ -3389,6 +3392,7 @@ export async function markQueuedSubmissionSubmitted(
     actor: QueuedSubmissionActor;
     message?: QueuedMessage;
     hashInput?: AgentSubmissionPayload;
+    messageIsQueueProjection?: boolean;
   },
 ): Promise<void> {
   const { threadId, messageId, runId } = input;
@@ -3396,7 +3400,7 @@ export async function markQueuedSubmissionSubmitted(
   const existing = await readQueuedSubmissionReceipt(tx, threadId, messageId);
   const payloadHash = input.hashInput
     ? hashQueuedSubmissionPayload(threadId, input.hashInput)
-    : input.message
+    : input.message && !input.messageIsQueueProjection
       ? hashQueuedSubmissionPayload(threadId, input.message)
       : undefined;
   if (existing) {

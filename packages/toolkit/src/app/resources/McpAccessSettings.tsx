@@ -103,12 +103,20 @@ const HOST_LOGOS: Record<string, string> = {
   grok: "grok",
 };
 
+const MONOCHROME_HOST_LOGOS: ReadonlySet<string> = new Set([
+  "openai",
+  "cursor",
+  "grok",
+]);
+
 export function McpHostMark({
   id,
   className = "size-5",
+  onWhite = false,
 }: {
   id: string;
   className?: string;
+  onWhite?: boolean;
 }) {
   const logoId = HOST_LOGOS[id];
   return (
@@ -117,8 +125,10 @@ export function McpHostMark({
       {...(logoId ? { logoId } : {})}
       icon={<IconPlug aria-hidden="true" />}
       className={
-        logoId === "openai"
-          ? `${className} mix-blend-multiply dark:invert dark:mix-blend-screen`
+        logoId && MONOCHROME_HOST_LOGOS.has(logoId)
+          ? onWhite
+            ? `${className} mix-blend-multiply`
+            : `${className} mix-blend-multiply dark:invert dark:mix-blend-screen`
           : className
       }
     />

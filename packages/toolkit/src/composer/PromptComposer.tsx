@@ -63,6 +63,7 @@ import {
 import {
   type ComposerTranslate,
   type EngineModelGroup,
+  type ComposerAgentEngineSource,
   type ComposerAgentEngineState,
   type AgentChatContextItem,
   type ReasoningEffort,
@@ -143,9 +144,13 @@ export interface PromptComposerProps {
   ) => void | Promise<void>;
   /** Run the host's empty-composer action when Enter is pressed. */
   onEmptySubmit?: () => void | Promise<void>;
-  /** Return false to stop a submit before it reaches the host runtime. */
+  /**
+   * Return false to stop a submit before it reaches the host runtime. The
+   * signal aborts when the user presses Cancel while the gate is waiting.
+   */
   onBeforeSubmit?: (
-    draft?: ComposerDraftSnapshot,
+    draft: ComposerDraftSnapshot | undefined,
+    signal: AbortSignal,
   ) => boolean | Promise<boolean>;
   onSubmissionPendingChange?: (pending: boolean) => void;
   /**
@@ -184,6 +189,7 @@ export interface PromptComposerProps {
   submissionScopeKey?: string;
   /** Require the Agent-Native readiness check for this agent chat composer. */
   requireAgentEngine?: boolean;
+  agentEngineSource?: ComposerAgentEngineSource;
   /** Hide the local setup card when the host shows the same card beside the composer. */
   showMissingApiKeySetup?: boolean;
   /**
@@ -914,6 +920,7 @@ function PromptComposerInner({
   initialReferences,
   modeControl,
   requireAgentEngine = false,
+  agentEngineSource,
   planCommand,
   toolbarSlot,
   contextUsageSlot,
@@ -1066,6 +1073,7 @@ function PromptComposerInner({
     requireAgentEngine && !hostChat && !isLocalRuntimeEngine(readinessEngine);
   const agentEngineConfigured = modelsAdapter.useAgentEngineConfigured!(
     engineStatusChecksEnabled,
+    agentEngineSource ? { source: agentEngineSource } : undefined,
   );
   const engineState = engineStatusChecksEnabled
     ? agentEngineConfigured.state
@@ -1093,6 +1101,9 @@ function PromptComposerInner({
   const [setupBouncePulse, setSetupBouncePulse] = useState(0);
   const [providerCheckPending, setProviderCheckPending] = useState(false);
   const [providerSetupRequired, setProviderSetupRequired] = useState(false);
+  const [sendCheckFailed, setSendCheckFailed] = useState(false);
+  const [engineNoticeDismissed, setEngineNoticeDismissed] = useState(false);
+  const [gateAbort, setGateAbort] = useState<AbortController | null>(null);
   const ProviderSettingsLink = modelsAdapter.ProviderSettingsLink;
   const heldProviderDraftRef = useRef<ComposerDraftSnapshot | null>(null);
   const [heldProviderDraftRevision, setHeldProviderDraftRevision] = useState(0);
@@ -1132,11 +1143,13 @@ function PromptComposerInner({
       return await fetchConfiguredState(true, {
         fresh: false,
         timeoutMs: 10_000,
+        ...(agentEngineSource ? { source: agentEngineSource } : {}),
       });
     } catch {
       return "unavailable" as const;
     }
   }, [
+    agentEngineSource,
     engineStatusChecksEnabled,
     modelsAdapter.fetchAgentEngineConfiguredState,
   ]);
@@ -1152,6 +1165,7 @@ function PromptComposerInner({
       try {
         const state = await validateEngineBeforeSubmit();
         setProviderSetupRequired(state === "missing");
+        setSendCheckFailed(state !== "configured" && state !== "missing");
         if (state === "missing") {
           if (draft) {
             heldProviderDraftRef.current = draft;
@@ -1162,10 +1176,18 @@ function PromptComposerInner({
           return false;
         }
         if (state !== "configured") {
-          throw new Error(t("agentChat.setup.providerStatusUnavailable"));
+          setEngineNoticeDismissed(false);
+          return false;
         }
         heldProviderDraftRef.current = null;
-        return onBeforeSubmit ? await onBeforeSubmit(draft) : true;
+        if (!onBeforeSubmit) return true;
+        const controller = new AbortController();
+        setGateAbort(controller);
+        try {
+          return await onBeforeSubmit(draft, controller.signal);
+        } finally {
+          setGateAbort(null);
+        }
       } finally {
         setProviderCheckPending(false);
       }
@@ -1175,12 +1197,13 @@ function PromptComposerInner({
       onBeforeSubmit,
       onDisabledClick,
       submissionScopeKey,
-      t,
       validateEngineBeforeSubmit,
     ],
   );
   useEffect(() => {
-    if (engineState === "configured") setProviderSetupRequired(false);
+    if (engineState !== "configured") return;
+    setProviderSetupRequired(false);
+    setSendCheckFailed(false);
   }, [engineState]);
   useEffect(() => {
     if (!heldModel) return;
@@ -1214,13 +1237,14 @@ function PromptComposerInner({
   const [optimisticAttachmentIds, setOptimisticAttachmentIds] = useState<
     readonly string[]
   >(NO_HIDDEN_ATTACHMENTS);
-  const [engineNoticeDismissed, setEngineNoticeDismissed] = useState(false);
   useEffect(() => {
     if (engineState !== "unavailable" && !composerModelListUnavailable) {
       setEngineNoticeDismissed(false);
     }
   }, [composerModelListUnavailable, engineState]);
+  const modelListNotice = composerModelListUnavailable && !sendCheckFailed;
   const retryEngineStatus = useCallback(() => {
+    setSendCheckFailed(false);
     if (typeof window !== "undefined") {
       window.dispatchEvent(new Event("agent-engine:configured-changed"));
     }
@@ -1317,6 +1341,24 @@ function PromptComposerInner({
             : undefined
         }
       >
+        {gateAbort ? (
+          <ComposerNotice
+            role="status"
+            noticeId="waiting-to-send"
+            actions={
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={() => gateAbort.abort()}
+              >
+                {t("composer.cancelSend")}
+              </Button>
+            }
+          >
+            {t("composer.buildingDesignChanges")}
+          </ComposerNotice>
+        ) : null}
         {providerSetupRequired ? (
           <ComposerNotice
             role="alert"
@@ -1328,13 +1370,15 @@ function PromptComposerInner({
             {t("agentChat.setup.connectToChat")}
           </ComposerNotice>
         ) : null}
-        {(composerModelListUnavailable || engineState === "unavailable") &&
-        !setupCardVisible &&
-        !hideProviderStatusNotice &&
+        {(sendCheckFailed ||
+          ((composerModelListUnavailable || engineState === "unavailable") &&
+            !setupCardVisible &&
+            !hideProviderStatusNotice)) &&
         !engineNoticeDismissed ? (
           <ComposerNotice
+            role={sendCheckFailed ? "alert" : undefined}
             noticeId={
-              composerModelListUnavailable
+              modelListNotice
                 ? "model-list-unavailable"
                 : "provider-status-unavailable"
             }
@@ -1352,7 +1396,7 @@ function PromptComposerInner({
             dismissLabel={t("agentChat.common.dismiss")}
           >
             {t(
-              composerModelListUnavailable
+              modelListNotice
                 ? "agentChat.setup.modelListUnavailable"
                 : "agentChat.setup.providerStatusUnavailable",
             )}
