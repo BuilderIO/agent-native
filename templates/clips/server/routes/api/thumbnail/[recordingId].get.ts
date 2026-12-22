@@ -36,6 +36,7 @@ import {
 } from "../../../lib/content-playback-grant.js";
 import { contextClipIdForFootage } from "../../../lib/context-footage.js";
 import {
+  canViewWhileRedacting,
   isHeldForRedaction,
   REDACTION_HOLD_MESSAGE,
 } from "../../../lib/pending-redactions.js";
@@ -53,6 +54,7 @@ import {
   getRecordingAccessTokenResourceId,
   verifySharePassword,
 } from "../../../lib/share-password.js";
+import { viewerCopyFor, viewerCuts } from "../../../lib/viewer-cuts.js";
 
 const FETCH_TIMEOUT_MS = 30_000;
 const PROTECTED_MEDIA_ACCESS_TTL_SECONDS = 6 * 60 * 60;
@@ -426,6 +428,7 @@ async function loadRecording(
   if (!clipId) return { recording: gate, role, gateId } as const;
   const footageRows = await getDb()
     .select({
+      editsJson: schema.recordings.editsJson,
       thumbnailUrl: schema.recordings.thumbnailUrl,
       animatedThumbnailUrl: schema.recordings.animatedThumbnailUrl,
       storageMode: schema.recordings.storageMode,
@@ -439,7 +442,11 @@ async function loadRecording(
   if (!footage) {
     return { error: "Not found", status: 404 } as const;
   }
-  if (footage.trashedAt || footage.failureCode === "taken_down") {
+  if (
+    viewerCuts(footage.editsJson) !== "original" ||
+    footage.trashedAt ||
+    footage.failureCode === "taken_down"
+  ) {
     return { error: "Not found", status: 404 } as const;
   }
 
@@ -577,11 +584,21 @@ export default defineEventHandler(async (event: H3Event) => {
         );
       }
 
-      const sourceUrl = wantsBase
-        ? recording.baseImageUrl
-        : query.animated === "1"
-          ? recording.animatedThumbnailUrl || recording.thumbnailUrl
-          : recording.thumbnailUrl || recording.animatedThumbnailUrl;
+      const copy = canViewWhileRedacting(loaded.role)
+        ? null
+        : await viewerCopyFor(loaded.gateId, recording.editsJson);
+      if (copy && (copy.state !== "ready" || loaded.gateId !== recordingId))
+        return defaultSocialImageResponse();
+      const sourceUrl =
+        copy?.state === "ready"
+          ? query.animated === "1"
+            ? copy.animation
+            : copy.poster
+          : wantsBase
+            ? recording.baseImageUrl
+            : query.animated === "1"
+              ? recording.animatedThumbnailUrl || recording.thumbnailUrl
+              : recording.thumbnailUrl || recording.animatedThumbnailUrl;
       if (!sourceUrl) return defaultSocialImageResponse();
 
       if (sourceUrl.startsWith("data:")) {

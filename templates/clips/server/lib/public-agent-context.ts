@@ -310,8 +310,8 @@ async function readResponseBytesWithLimit(
 async function writeResponseBodyToFileWithLimit(
   response: Response,
   path: string,
+  maxBytes = maxAgentFrameMediaFileBytes(),
 ): Promise<void> {
-  const maxBytes = maxAgentFrameMediaFileBytes();
   const contentLength = Number(response.headers.get("content-length"));
   if (Number.isFinite(contentLength) && contentLength > maxBytes) {
     throw new Error(frameMediaTooLargeMessage(contentLength, maxBytes));
@@ -1023,12 +1023,14 @@ export function buildPublicAgentContext({
       // route, which takes this caller's own access and checks the
       // redaction hold, never the storage URL.
       thumbnailUrl:
-        frameMode === "still"
+        frameMode === "still" || timeline.hasCuts
           ? api.frameUrl(0)
           : isImageRecording(recording)
             ? null
             : recording.thumbnailUrl,
-      animatedThumbnailUrl: recording.animatedThumbnailUrl,
+      animatedThumbnailUrl: timeline.hasCuts
+        ? null
+        : recording.animatedThumbnailUrl,
       durationMs: timeline.durationMs,
       duration: timeline.durationMs
         ? `${Math.round(timeline.durationMs / 1000)}s`
@@ -1381,6 +1383,7 @@ function isRangeVideoFormat(format: string | null): format is "mp4" | "webm" {
 
 export async function loadRecordingMediaFile(
   recording: PublicAgentRecording,
+  options: { render?: boolean } = {},
 ): Promise<{
   path: string;
   mimeType: string;
@@ -1399,6 +1402,7 @@ export async function loadRecordingMediaFile(
   // Unknown or understated sizes retain the capped download path; they cannot
   // authorize a signed read of an otherwise unverified source.
   if (
+    !options.render &&
     typeof recording.videoSizeBytes === "number" &&
     recording.videoSizeBytes > maxAgentFrameMediaFileBytes() &&
     (recording.storageMode === "own" || recording.storageMode === "hosted") &&
@@ -1481,7 +1485,7 @@ export async function loadRecordingMediaFile(
       if (!handedOff && !timedOut) release();
     }
   }
-  assertFrameMediaFileSize(recording.videoSizeBytes);
+  if (!options.render) assertFrameMediaFileSize(recording.videoSizeBytes);
   const dir = await mkdtemp(join(tmpdir(), "clips-agent-frame-"));
   const path = join(
     dir,
@@ -1502,7 +1506,11 @@ export async function loadRecordingMediaFile(
       ownerEmail: recording.ownerEmail,
       orgId: recording.orgId,
     });
-    await writeResponseBodyToFileWithLimit(response, path);
+    await writeResponseBodyToFileWithLimit(
+      response,
+      path,
+      options.render ? 2 * 1024 ** 3 : undefined,
+    );
     return {
       path,
       mimeType: pickSourceMimeType(

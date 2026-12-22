@@ -4,13 +4,13 @@ import { assertAccess } from "@agent-native/core/sharing";
 import { and, eq, isNull } from "drizzle-orm";
 import { z } from "zod";
 
-import {
-  parseEdits,
-  popLastExcluded,
-  serializeEdits,
-} from "../app/lib/timestamp-mapping.js";
+import { parseEdits, popLastExcluded } from "../app/lib/timestamp-mapping.js";
 import { getDb, schema } from "../server/db/index.js";
 import { assertRecordingNotExpired } from "../server/lib/recording-read-access.js";
+import {
+  discardPreviousCopy,
+  saveViewerCuts,
+} from "../server/lib/viewer-cuts.js";
 import { assertNativeRecordingMedia } from "./lib/native-media.js";
 
 const MAX_CAS_ATTEMPTS = 5;
@@ -48,10 +48,11 @@ export default defineAction({
         return { id: args.recordingId, undone: false, editsJson: after };
       }
 
+      const nextEditsJson = saveViewerCuts(previousEditsJson, after);
       const result = await db
         .update(schema.recordings)
         .set({
-          editsJson: serializeEdits(after),
+          editsJson: nextEditsJson,
           updatedAt: new Date().toISOString(),
         })
         .where(
@@ -65,6 +66,11 @@ export default defineAction({
         .returning({ id: schema.recordings.id });
 
       if (result.length > 0) {
+        await discardPreviousCopy(
+          args.recordingId,
+          previousEditsJson,
+          nextEditsJson,
+        );
         await writeAppState("refresh-signal", { ts: Date.now() });
         console.log(
           `Undid last trim on ${args.recordingId} (now ${after.trims.filter((t) => t.excluded).length} excluded ranges)`,

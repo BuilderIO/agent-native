@@ -1,3 +1,18 @@
+const viewerCopy = vi.hoisted(() => vi.fn());
+vi.mock("../server/lib/viewer-copy.js", () => ({
+  resolveViewerCopy: viewerCopy,
+}));
+const cutEdits = JSON.stringify({
+  viewerCopyId: "new",
+  trims: [{ startMs: 1000, endMs: 2000, excluded: true }],
+});
+const prepared = {
+  state: "ready",
+  revision: "current",
+  video: "https://cdn.example.com/kept.mp4",
+  poster: "https://cdn.example.com/kept.jpg",
+  animation: "https://cdn.example.com/kept.gif",
+};
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { ZodType } from "zod";
 
@@ -318,6 +333,17 @@ describe("input", () => {
 });
 
 describe("access", () => {
+  it("takes MCP frames from the prepared copy on the edited clock", async () => {
+    viewerCopy.mockResolvedValue(prepared);
+    mockRecordings.rows = [makeRecording({ editsJson: cutEdits })];
+    await run({ recordingId: "rec-1", atMs: [1500] });
+    expect(mockLoadAgentFrame).toHaveBeenCalledWith(
+      expect.objectContaining({ videoUrl: prepared.video, editsJson: "{}" }),
+      1500,
+      expect.anything(),
+    );
+  });
+
   it("serves the owner a private clip", async () => {
     mockRecordings.rows = [makeRecording({ visibility: "private" })];
     mockUserEmail.value = OWNER;

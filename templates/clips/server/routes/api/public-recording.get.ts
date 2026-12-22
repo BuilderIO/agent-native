@@ -65,6 +65,7 @@ import {
   verifySharePassword,
 } from "../../lib/share-password.js";
 import { hydrateCommentAuthorNames } from "../../lib/user-identities.js";
+import { playerCopy, viewerMessage } from "../../lib/viewer-cuts.js";
 
 function appPath(path: string): string {
   if (!path.startsWith("/")) return path;
@@ -401,15 +402,33 @@ export default defineEventHandler(async (event) => {
     .where(eq(schema.recordingCtas.recordingId, recordingId))
     .orderBy(asc(schema.recordingCtas.createdAt));
 
+  const copy = await playerCopy(
+    recordingId,
+    rec.editsJson,
+    canViewWhileRedacting(viewerAccess?.role),
+  );
+  if (copy.blocked) {
+    setResponseStatus(event, 409);
+    return {
+      viewerCopy: copy.state,
+      error: viewerMessage(copy.state === "preparing" ? "preparing" : "failed"),
+    };
+  }
   const playback = playbackTranscript(
     transcript,
     rec.durationMs,
     canViewWhileRedacting(viewerAccess?.role) ? null : rec.editsJson,
   );
-  const chapters = parseStoredChapters(rec.chaptersJson).filter((chapter) =>
-    playback.visibleAt(chapter.startMs),
-  );
-  const transcriptSegments = playback.segments;
+  const chapters = parseStoredChapters(rec.chaptersJson)
+    .filter((chapter) => playback.visibleAt(chapter.startMs))
+    .map((c) => ({ ...c, startMs: copy.time(c.startMs) }));
+  const transcriptSegments = copy.ready
+    ? playback.segments.map((s) => ({
+        ...s,
+        startMs: copy.time(s.startMs),
+        endMs: copy.time(s.endMs),
+      }))
+    : playback.segments;
 
   // Normalize the player videoUrl:
   //   1. Rewrite the legacy `/api/uploads/:id/blob` shape to the current
@@ -429,7 +448,8 @@ export default defineEventHandler(async (event) => {
   //      proxy on public pages so CORS, Range support, and fragile signed URLs
   //      fail in one server-controlled place instead of as opaque <video>
   //      errors in the browser.
-  const resolvedVideoUrl = resolvePlayerVideoUrl(rec, {
+  const media = copy.media(rec);
+  const resolvedVideoUrl = resolvePlayerVideoUrl(media, {
     addPasswordToken: false,
     appPath,
     proxyRemoteMedia: true,
@@ -438,12 +458,12 @@ export default defineEventHandler(async (event) => {
     resolvedVideoUrl,
     protectedMediaToken,
   );
-  const playbackThumbnailUrl = resolvePlayerThumbnailUrl(rec, {
+  const playbackThumbnailUrl = resolvePlayerThumbnailUrl(media, {
     accessToken: protectedMediaToken,
     appPath,
   });
-  const playbackAnimatedThumbnailUrl = rec.animatedThumbnailUrl
-    ? resolvePlayerThumbnailUrl(rec, {
+  const playbackAnimatedThumbnailUrl = media.animatedThumbnailUrl
+    ? resolvePlayerThumbnailUrl(media, {
         accessToken: protectedMediaToken,
         animated: true,
         appPath,
@@ -528,17 +548,20 @@ export default defineEventHandler(async (event) => {
       imageUrl: isImageRecording(rec) ? playbackThumbnailUrl : null,
       thumbnailUrl: playbackThumbnailUrl,
       animatedThumbnailUrl: playbackAnimatedThumbnailUrl,
-      sourceAppName: rec.sourceAppName,
-      durationMs: rec.durationMs,
-      editsJson: isImageRecording(rec)
-        ? viewerScreenshotEditsJson(rec.editsJson)
-        : rec.editsJson,
+      sourceAppName: media.sourceAppName,
+      durationMs: copy.time(rec.durationMs),
+      viewerCopy: copy.state,
+      editsJson: copy.ready
+        ? "{}"
+        : isImageRecording(rec)
+          ? viewerScreenshotEditsJson(rec.editsJson)
+          : rec.editsJson,
       videoUrl: playbackVideoUrl,
       mediaAccessToken: protectedMediaToken,
       commentAccessToken,
-      videoFormat: rec.videoFormat,
-      videoSizeBytes: rec.videoSizeBytes ?? null,
-      mediaUpdatedAt: rec.mediaUpdatedAt,
+      videoFormat: copy.ready ? "mp4" : rec.videoFormat,
+      videoSizeBytes: copy.ready ? null : (rec.videoSizeBytes ?? null),
+      mediaUpdatedAt: copy.ready?.revision ?? rec.mediaUpdatedAt,
       width: rec.width,
       height: rec.height,
       hasAudio: Boolean(rec.hasAudio),
@@ -585,7 +608,7 @@ export default defineEventHandler(async (event) => {
       content: c.content,
       attachments: c.attachments,
       mentions: displayCommentMentions(c.mentions),
-      videoTimestampMs: c.videoTimestampMs,
+      videoTimestampMs: copy.time(c.videoTimestampMs),
       emojiReactionsJson: c.emojiReactionsJson,
       resolved: c.resolved,
       createdAt: c.createdAt,
@@ -594,7 +617,7 @@ export default defineEventHandler(async (event) => {
     reactions: reactions.map((r) => ({
       id: r.id,
       emoji: r.emoji,
-      videoTimestampMs: r.videoTimestampMs,
+      videoTimestampMs: copy.time(r.videoTimestampMs),
       viewerEmail: r.viewerEmail,
       viewerName: r.viewerName,
       createdAt: r.createdAt,

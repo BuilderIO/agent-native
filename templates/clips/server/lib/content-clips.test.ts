@@ -137,6 +137,9 @@ registerReviewableResource(recordingReviewResource);
 const { contentPlaybackGrantKey } = await import("./content-peer-secret.js");
 const { default: addCommentAction } =
   await import("../../actions/add-comment.js");
+vi.mock("./viewer-copy.js", () => ({
+  resolveViewerCopy: async () => ({ state: "preparing" }),
+}));
 const { default: playbackRoute } =
   await import("../routes/api/content-clips/[recordingId]/playback.get.js");
 const { default: listCommentsRoute } =
@@ -590,6 +593,23 @@ describe("Content doc readers play a Clip uploaded to the doc", () => {
       result.body.playback.posterUrl,
     );
     expect(poster.status).toBe(200);
+  });
+
+  it("holds an existing document grant and new playback requests while a cut is being prepared", async () => {
+    const before = await playback("rec-upload", await token());
+    expect(before.status).toBe(200);
+    await updateRecording("rec-upload", {
+      edits_json: JSON.stringify({
+        viewerCopyId: "first",
+        trims: [{ startMs: 100, endMs: 350, excluded: true }],
+      }),
+    });
+    const pending = await playback("rec-upload", await token());
+    expect(pending.status).toBe(409);
+    expect(pending.body).not.toHaveProperty("playback");
+    const old = await fetchMedia(videoRoute, before.body.playback.videoUrl);
+    expect(old.status).toBe(409);
+    expect(old.bytes).toBeNull();
   });
 
   it("refuses a reader of a doc the Clip is not bound to", async () => {

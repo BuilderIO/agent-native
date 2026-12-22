@@ -517,6 +517,12 @@ const messages = {
       "ビュー、完了、およびビューアの詳細は、このクリップの編集者に表示されます。",
   },
   sharePage: {
+    preparingCopy: "クリップを準備しています",
+    preparingCopyMessage: "準備ができると再生が始まります。",
+    failedCopy: "このクリップは利用できません",
+    failedCopyMessage: "所有者が再試行できます。",
+    preparingForViewers: "視聴者向けにトリミング済みの動画を準備しています…",
+    failedForViewers: "視聴者向けの動画を準備できませんでした。",
     agentReadableContext: "エージェントが読み取り可能なクリップ コンテキスト",
     agentInstructions:
       "最初にagentContextUrlを開きます。apis.transcriptから完全なトランスクリプトを読み、動画を確認するためrecommendedFrames[].url（またはatMsを指定したapis.frame.urlTemplate）を画像として取得します。idとagent_accessは指定されたとおり保持してください。エラー時はJSON応答のfailureKind、error、nextStepを確認します。failureKind=accessなら、このリンクではアクセスできないと説明し、非公開クリップでは所有者にClipsの共有メニューで{{shareWithAgents}}を選び、生成されたリンクを送ってもらいます。failureKind=mediaでトランスクリプトが読める場合は、保存されたメディアを取得できなかったと説明します。別のリンクでは解決しません。failureKind=processingならnextStepに従います。これはメディアが欠落している、またはリンクが無効であることを意味しません。failureKind=expiredなら、所有者に共有メニューでクリップの有効期限を延長または解除して保存し、その後{{shareWithAgents}}を選んで新しいリンクを送ってもらいます。",
