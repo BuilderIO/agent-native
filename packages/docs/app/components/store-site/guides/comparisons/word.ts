@@ -69,7 +69,7 @@ export const word: GuideData = {
         id: "ai-writing-help",
         name: "AI writing help",
         values: ["verified", "partial", "verified", "partial", "verified"],
-        note: "Copilot in Word needs an eligible plan. ONLYOFFICE needs an AI service or a model on your own computer that you connect yourself. GenOffice Docs lets you sign in with Genspark or connect another AI. Some services charge for use. For LibreOffice Writer, the free LibreThinker extension adds an assistant. WordCraft has none of its own, but you can connect an outside one, such as Claude, with some technical setup.",
+        note: "Copilot in Word needs an eligible plan. ONLYOFFICE needs an AI service or a model on your own computer that you connect yourself. GenOffice Docs lets you sign in with Genspark or connect another AI. Some services charge for use. LibreOffice Writer’s free LibreThinker extension includes an AI assistant you can use without connecting your own model. WordCraft has none of its own, but you can connect an outside one, such as Claude, with some technical setup.",
         sources: [
           "https://support.microsoft.com/en-us/word/welcome-to-copilot-in-word",
           "https://github.com/storytold/wordcraft/blob/main/docs/mcp.md",
@@ -81,8 +81,8 @@ export const word: GuideData = {
       {
         id: "spelling-and-grammar",
         name: "Spelling and grammar",
-        values: ["verified", "partial", "verified", "verified", "partial"],
-        note: "All five check spelling. Word checks grammar too. WordCraft has simpler grammar rules for a few languages. For grammar, LibreOffice Writer can switch on LanguageTool, ONLYOFFICE has a free LanguageTool plugin and GenOffice Docs uses your AI account.",
+        values: ["verified", "partial", "verified", "verified", "verified"],
+        note: "All five check spelling. Word checks grammar too. WordCraft has simpler grammar rules for a few languages. For grammar, LibreOffice Writer can switch on LanguageTool, ONLYOFFICE has a free LanguageTool plugin and GenOffice Docs uses its AI assistant.",
         sources: [
           "https://learn.microsoft.com/en-us/office365/servicedescriptions/office-online-service-description/word-online#editor",
           "https://github.com/storytold/wordcraft/blob/main/docs/target-app-parity.md",
@@ -95,7 +95,7 @@ export const word: GuideData = {
         id: "dictation",
         name: "Dictation",
         values: ["verified", "missing", "partial", "partial", "missing"],
-        note: "Word has dictation built in. ONLYOFFICE has a plugin for it that works in the web version in Chrome, not in the desktop app. WordCraft shows a Dictate button, but it doesn’t work yet. Your computer’s own dictation may. GenOffice Docs lists experimental voice commands for its assistant, but no typing by voice. On a Mac, LibreOffice Writer has a menu item for the Mac’s own dictation.",
+        note: "Word has dictation built in. ONLYOFFICE has a plugin for it that works in the web version in Chrome, not in the desktop app. WordCraft doesn’t support dictation yet, though your computer’s own dictation may work in it. GenOffice Docs lists experimental voice commands for its assistant, but no typing by voice. On a Mac, LibreOffice Writer has a menu item for the Mac’s own dictation.",
         sources: [
           "https://learn.microsoft.com/en-us/office365/servicedescriptions/office-online-service-description/word-online#dictation-voice-typing",
           "https://github.com/storytold/wordcraft/blob/main/docs/gaps.md",
@@ -108,12 +108,12 @@ export const word: GuideData = {
         id: "document-translation",
         name: "Document translation",
         values: ["verified", "missing", "partial", "partial", "verified"],
-        note: "Word can translate a document. ONLYOFFICE’s free plugin translates text you select. Its help says it can also translate a whole document once you connect an AI. GenOffice Docs can translate a selection or the whole document through its assistant. In LibreOffice Writer, the free LibreThinker extension can translate a selection or the whole text, but the result loses its formatting. WordCraft can’t.",
+        note: "Word can translate a document. ONLYOFFICE’s free plugin translates text you select. Its help says it can also translate a whole document once you connect an AI. GenOffice Docs can translate a selection or the whole document through its assistant. In LibreOffice Writer, the free LibreThinker extension can translate a selection or the whole text, but translating it all loses the formatting. WordCraft can’t.",
         sources: [
           "https://learn.microsoft.com/en-us/office365/servicedescriptions/office-online-service-description/word-online#document-translation",
           "https://github.com/storytold/wordcraft/blob/main/docs/parity-checklist.md",
-          "https://extensions.libreoffice.org/en/extensions/show/99471",
-          "https://github.com/ONLYOFFICE/onlyoffice.github.io/tree/master/sdkjs-plugins/content/translator",
+          "https://github.com/mihailthebuilder/librethinker-extension/blob/main/CLAUDE.md",
+          "https://helpcenter.onlyoffice.com/desktop/desktop-using-ai/desktop-ai-tools",
           "https://github.com/genspark-ai/genoffice/blob/main/apps/docs/src/renderer/i18n/ribbon/en.ts",
         ],
       },
