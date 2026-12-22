@@ -21,11 +21,11 @@ function required(name: string) {
   return item;
 }
 
+// oracle-change: Development grades now count months with a public release instead of weeks with commits.
 it("scores the known months that had a release", () => {
   expect(releaseScore({ counted: 12, released: 9 })).toBe(75);
   expect(releaseScore({ counted: 1, released: 1 })).toBe(100);
   expect(releaseScore({ counted: 0, released: 0 })).toBeNull();
-  // An unknown month isn't a missed one, until more than one in five are.
   expect(releaseScore({ counted: 12, released: 10, unknown: 2 })).toBe(100);
   expect(releaseScore({ counted: 12, released: 9, unknown: 3 })).toBeNull();
 });
@@ -70,10 +70,9 @@ it("draws public projects on one scale and leaves out private code", () => {
         .split(" ")
         .map((point) => Number(point.split(",")[1])),
     );
-  const [gridcraft, univer] = charts;
-  if (!gridcraft || !univer) throw new Error("Missing charts");
-  expect(top(gridcraft)).toBe(2);
-  expect(top(univer)).toBeGreaterThan(40);
+  const [gridcraft, univer] = charts.map(top);
+  expect(gridcraft).toBe(2);
+  expect(univer).toBeGreaterThan(40);
   expect(view.getByText(/all on the same scale/)).toBeTruthy();
   expect(
     view.getByRole("link", { name: "Microsoft Excel" }).closest("li")

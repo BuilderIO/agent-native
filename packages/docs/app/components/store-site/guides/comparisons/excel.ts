@@ -1,5 +1,6 @@
 import type { GuideData } from "./types";
 
+// i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const excel: GuideData = {
   slug: "excel",
   grid: {

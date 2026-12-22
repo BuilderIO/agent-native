@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 
-import { guideScore } from "./store-benchmark-compatibility";
+import { guideScore } from "./store-file-results";
 import { feedbackSummary, type Reports } from "./store-community-data";
 import {
   activityPeriod,

@@ -13,12 +13,15 @@ const siteNames: Record<string, string> = {
   "Zen Browser": "Zen",
 };
 
-function records(text: string) {
+function records(csv: string): Partial<Record<string, string>>[] {
   const rows: string[][] = [[]];
-  for (const [, quoted, plain = "", end] of text.matchAll(
+  for (const match of csv.matchAll(
     /(?:"((?:[^"]|"")*)"|([^",\r\n]*))(,|\r?\n|$)/g,
   )) {
-    rows.at(-1)?.push(quoted?.replaceAll('""', '"') ?? plain);
+    const [text, quoted = "", plain = "", end] = match;
+    rows
+      .at(-1)
+      ?.push(text.startsWith('"') ? quoted.replaceAll('""', '"') : plain);
     if (end !== ",") rows.push([]);
   }
   const [header = [], ...lines] = rows.filter((row) => row.length > 1);

@@ -18,12 +18,12 @@ export const benchmarkFields = [
 ];
 export const notGraded = "Not yet graded";
 export function featureScore(
-  rows: readonly { values: readonly Status[]; sources: readonly string[] }[],
+  rows: readonly { values: readonly Status[] }[],
   index: number,
 ) {
-  const known = rows.flatMap(({ values, sources }) => {
+  const known = rows.flatMap(({ values }) => {
     const status = values.at(index) ?? "unknown";
-    return status === "unknown" || !sources.at(index) ? [] : [status];
+    return status === "unknown" ? [] : [status];
   });
   if (!known.length || (rows.length - known.length) * 5 > rows.length)
     return null;
@@ -54,6 +54,19 @@ export function comparesFiles(slug: string, hasResult = false) {
     : !noFiles.has(slug);
 }
 
+function weightOf(
+  values: readonly (number | null)[],
+  weights: readonly number[],
+  compares: boolean,
+) {
+  const complete = values.every(
+    (value, i) => value !== null || (i === 1 && !compares),
+  );
+  return complete
+    ? weights.reduce((n, w, i) => n + (values[i] === null ? 0 : w), 0)
+    : 0;
+}
+
 export function fitScore(row: RankedApp, weights: number[]) {
   const project = development(row.app);
   const compares = comparesFiles(row.slug, Boolean(row.compatibility?.total));
@@ -68,12 +81,7 @@ export function fitScore(row: RankedApp, weights: number[]) {
     project?.score ?? null,
     row.feedback,
   ];
-  const complete = values.every(
-    (value, i) => value !== null || (i === 1 && !compares),
-  );
-  const sum = !complete
-    ? 0
-    : weights.reduce((n, w, i) => n + (values[i] === null ? 0 : w), 0);
+  const sum = weightOf(values, weights, compares);
   const parts = values.map((v, i) =>
     sum ? ((v ?? 0) * (weights[i] ?? 0)) / sum : 0,
   );
@@ -113,8 +121,21 @@ export const gradeColumns = [
 export function originalValues(
   scores: OriginalScores | undefined,
 ): ProductGrades {
+  const values = [
+    scores?.features ?? null,
+    null,
+    scores?.performance ?? null,
+    scores?.development ?? null,
+    scores?.feedback ?? null,
+  ];
+  const sum = weightOf(values, defaults, scores?.compares ?? true);
   return {
-    overall: null,
+    overall: sum
+      ? values.reduce<number>(
+          (n, value, i) => n + ((value ?? 0) * (defaults[i] ?? 0)) / sum,
+          0,
+        )
+      : null,
     cells: [
       { value: scores?.features },
       { value: null, applies: scores?.compares ?? true },
@@ -186,10 +207,10 @@ const needs = [
 ];
 export function missingGrades(name: string, { overall, cells }: ProductGrades) {
   if (overall !== null) return;
-  const missing = needs.filter((_, i) => {
-    const cell = cells[i];
-    return cell?.value == null && cell?.applies !== false;
-  });
+  const missing = cells
+    .map((cell, i) => ({ ...cell, need: needs[i] }))
+    .filter(({ value, applies }) => value == null && applies !== false)
+    .map(({ need }) => need);
   const list = [missing.slice(0, -1).join(", "), missing.at(-1)]
     .filter(Boolean)
     .join(" and ");

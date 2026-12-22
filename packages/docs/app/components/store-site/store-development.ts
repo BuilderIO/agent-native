@@ -27,7 +27,6 @@ const siteNames: Partial<Record<string, string>> = {
   "Zen Browser": "Zen",
 };
 
-/** Null when there is too little evidence to grade. */
 export function releaseScore({ counted, released, unknown = 0 }: Releases) {
   return !counted || unknown / counted > 0.2
     ? null
@@ -58,10 +57,6 @@ function activity(name: string) {
   };
 }
 
-/**
- * The release grade of any product, and monthly changes for the ones with
- * public code.
- */
 export function development(product: string) {
   const name = siteNames[product] ?? product;
   const record = releasesByProduct.get(name);
@@ -76,7 +71,6 @@ export function development(product: string) {
 }
 export type ProductDevelopment = NonNullable<ReturnType<typeof development>>;
 
-/** Shown beside the grade of a product with less than a year of releases. */
 export function newSince({ releases }: ProductDevelopment) {
   if (!releases?.first || releases.counted >= 12) return;
   const month = releases.first.slice(0, 7);
@@ -94,7 +88,6 @@ export function releaseSummary({ score, releases }: ProductDevelopment) {
   return `public releases in ${releases.released} of ${known} ${known === 1 ? "month" : "months"}`;
 }
 
-/** The charts as text, for screen readers and the Markdown version. */
 export function changesText({ changes }: ProductDevelopment) {
   return changes?.commits
     .map(
