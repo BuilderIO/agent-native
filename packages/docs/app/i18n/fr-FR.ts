@@ -760,8 +760,6 @@ const frFR = {
     demo: "Installez deux mods dans FigCraft et demandez à Claude un outil pour ne modifier que le texte.",
     browseAll: "Voir toutes les applications",
     mods: "Mods gratuits",
-    framework:
-      "Avec le framework Agent-Native, utilisateurs et agents partagent outils et données pour personnaliser l’application ensemble.",
     download: "Télécharger pour macOS",
     apps: "Applications",
     intro: "Découvrez des applications libres et gratuites.",
@@ -1400,80 +1398,12 @@ const frFR = {
     viewAllApps: "Voir toutes les applications",
   },
   homepage: {
-    hero: {
-      title: "Le framework des applications agentic",
-      bodyLine1: "Créez des agents autonomes avec des interfaces intuitives.",
-      bodyLine2: "Apportez votre propre LLM. Déployez où vous voulez.",
-      tryAnApp: "Essayer une app",
-    },
     install: {
       copyCommand: "Copier la commande d'installation",
     },
-    actions: {
-      title: "Une action alimente chaque surface",
-      bodyLine1: "Définissez une capacité une seule fois avec defineAction().",
-      bodyLine2:
-        "Votre agent, votre UI React, vos clients HTTP et vos intégrations utilisent tous le même code.",
-      diagramAlt:
-        "Une action alimente l'UI, MCP, le chat de l'agent, A2A, HTTP API et CLI",
-    },
-    builtIn: {
-      title: "Tout ce dont votre agent a besoin",
-      body: "UI, contexte, données, autorisations et infrastructure, déjà connectés entre eux.",
-      pillars: {
-        reactUi: {
-          title: "UI React",
-          body: "Offrez aux utilisateurs des écrans familiers pour parcourir, éditer et revoir le travail.",
-        },
-        agentChat: {
-          title: "Chat agent intégré",
-          body: "Laissez les utilisateurs déléguer du travail, poser des questions et revoir les résultats dans la même UI.",
-        },
-        sharedState: {
-          title: "État d'application partagé",
-          body: "L'agent sait ce que les utilisateurs consultent, sélectionnent et éditent.",
-        },
-        sharedSql: {
-          title: "Données PostgreSQL partagées",
-          body: "Les utilisateurs et les agents lisent et mettent à jour la même source de vérité.",
-        },
-        skillsMemory: {
-          title: "Compétences et mémoire",
-          body: "Donnez aux agents une expertise réutilisable et un contexte persistant.",
-        },
-        automations: {
-          title: "Automatisations",
-          body: "Exécutez le travail de l'agent automatiquement selon des horaires ou des événements.",
-        },
-        agentTeams: {
-          title: "Équipes d'agents",
-          body: "Déléguez le travail à des agents spécialisés dans le même espace de travail ou entre agents connectés.",
-        },
-        auth: {
-          title: "Authentification et organisations",
-          body: "La connexion, les comptes utilisateurs et l'appartenance à une organisation sont intégrés.",
-        },
-        sharing: {
-          title: "Partage et permissions",
-          body: "Contrôlez qui peut voir, commenter, éditer ou gérer chaque ressource.",
-        },
-      },
-    },
-    stack: {
-      title: "Apportez votre propre stack",
-      body: "Agent-Native est en TypeScript open source. Choisissez votre modèle, votre base de données et votre hébergement, puis gardez le code de l’application dans votre dépôt.",
-      exploreApps: "Explorer les apps créées avec Agent-Native",
-    },
     showcase: {
-      title: "De vraies apps créées avec Agent-Native",
-      body: "Des apps Agent-Native open source que vous pouvez utiliser gratuitement ou personnaliser à l’infini.",
-      browseApps: "Parcourir les apps",
       scrollLeft: "Défiler les apps vers la gauche",
       scrollRight: "Défiler les apps vers la droite",
-    },
-    bottomCta: {
-      title: "Créez votre premier agent avec une UI",
-      body: "L’agent et l’UI partagent les mêmes capacités. Apportez votre propre LLM et déployez où vous voulez.",
     },
     footer: {
       tagline: "Vos applis devraient s’adapter à vous.",

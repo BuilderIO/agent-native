@@ -755,8 +755,6 @@ const deDE = {
     demo: "Installiere zwei FigCraft-Mods und bitte Claude um ein Werkzeug nur für Text.",
     browseAll: "Alle Apps ansehen",
     mods: "Kostenlose Mods",
-    framework:
-      "Mit dem Agent-Native Framework können Menschen und Agenten dieselben Werkzeuge und Daten nutzen und die App gemeinsam anpassen.",
     download: "Für macOS herunterladen",
     apps: "Anwendungen",
     intro: "Entdecke kostenlose Open-Source-Apps.",
@@ -1386,81 +1384,12 @@ const deDE = {
     viewAllApps: "Alle Apps anzeigen",
   },
   homepage: {
-    hero: {
-      title: "Das Framework für agentische Anwendungen",
-      bodyLine1:
-        "Entwickle autonome Agenten mit intuitiven Benutzeroberflächen.",
-      bodyLine2: "Bring dein eigenes LLM mit. Deploye überall.",
-      tryAnApp: "App ausprobieren",
-    },
     install: {
       copyCommand: "Installationsbefehl kopieren",
     },
-    actions: {
-      title: "Eine Action treibt jede Oberfläche an",
-      bodyLine1: "Definiere eine Fähigkeit einmal mit defineAction().",
-      bodyLine2:
-        "Dein Agent, deine React-UI, HTTP-Clients und Integrationen verwenden denselben Code.",
-      diagramAlt:
-        "Eine Action treibt UI, MCP, Agent-Chat, A2A, HTTP API und CLI an",
-    },
-    builtIn: {
-      title: "Alles, was dein Agent braucht",
-      body: "UI, Kontext, Daten, Berechtigungen und Infrastruktur, bereits miteinander verbunden.",
-      pillars: {
-        reactUi: {
-          title: "React UI",
-          body: "Gib Nutzern vertraute Bildschirme zum Durchsuchen, Bearbeiten und Prüfen von Arbeit.",
-        },
-        agentChat: {
-          title: "Eingebetteter Agent-Chat",
-          body: "Lass Nutzer Arbeit delegieren, Fragen stellen und Ergebnisse in derselben UI prüfen.",
-        },
-        sharedState: {
-          title: "Geteilter Anwendungsstatus",
-          body: "Der Agent weiß, was Nutzer ansehen, auswählen und bearbeiten.",
-        },
-        sharedSql: {
-          title: "Geteilte PostgreSQL-Daten",
-          body: "Nutzer und Agenten lesen und aktualisieren dieselbe Quelle der Wahrheit.",
-        },
-        skillsMemory: {
-          title: "Skills und Gedächtnis",
-          body: "Gib Agenten wiederverwendbares Fachwissen und dauerhaften Kontext.",
-        },
-        automations: {
-          title: "Automatisierungen",
-          body: "Führe Agentenarbeit automatisch nach Zeitplänen oder Ereignissen aus.",
-        },
-        agentTeams: {
-          title: "Agententeams",
-          body: "Delegiere Arbeit an spezialisierte Agenten im selben Workspace oder über verbundene Agenten hinweg.",
-        },
-        auth: {
-          title: "Authentifizierung und Organisationen",
-          body: "Anmeldung, Benutzerkonten und Organisationsmitgliedschaft sind eingebaut.",
-        },
-        sharing: {
-          title: "Teilen und Berechtigungen",
-          body: "Kontrolliere, wer jede Ressource ansehen, kommentieren, bearbeiten oder verwalten darf.",
-        },
-      },
-    },
-    stack: {
-      title: "Bring deinen eigenen Stack mit",
-      body: "Agent-Native ist Open-Source-TypeScript. Wähle dein Modell, deine Datenbank und dein Hosting und behalte den Anwendungscode in deinem Repository.",
-      exploreApps: "Mit Agent-Native gebaute Apps entdecken",
-    },
     showcase: {
-      title: "Echte Apps mit Agent-Native",
-      body: "Open-Source-Agent-Native-Apps, die du kostenlos nutzen oder grenzenlos anpassen kannst.",
-      browseApps: "Apps durchsuchen",
       scrollLeft: "Apps nach links scrollen",
       scrollRight: "Apps nach rechts scrollen",
-    },
-    bottomCta: {
-      title: "Baue deinen ersten Agenten mit einer UI",
-      body: "Agent und UI nutzen dieselben Funktionen. Bring dein eigenes LLM mit und deploye überall.",
     },
     footer: {
       tagline: "Deine Apps sollten sich dir anpassen.",

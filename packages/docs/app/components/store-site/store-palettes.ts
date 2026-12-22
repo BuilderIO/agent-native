@@ -39,7 +39,7 @@ function colors(
 type Swatch = ReturnType<typeof colors>;
 export type TileTheme = Swatch & { finish: Finish };
 
-const palette = {
+export const palette = {
   blue: colors(
     "blue",
     "blue",

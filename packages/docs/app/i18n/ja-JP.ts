@@ -737,8 +737,6 @@ const jaJP = {
     demo: "FigCraft に Mod を2つ入れ、Claude に文字だけを編集するツールを頼みます。",
     browseAll: "すべてのアプリを見る",
     mods: "無料のモッド",
-    framework:
-      "Agent-Native フレームワークなら、人とエージェントが同じツールとデータを使って一緒にアプリをカスタマイズできます。",
     download: "macOS版をダウンロード",
     apps: "アプリ",
     intro: "無料のオープンソースアプリを探しましょう。",
@@ -1358,80 +1356,12 @@ const jaJP = {
     viewAllApps: "すべてのアプリを見る",
   },
   homepage: {
-    hero: {
-      title: "agentic アプリケーションのための framework",
-      bodyLine1: "直感的な UI を備えた自律型エージェントを構築できます。",
-      bodyLine2: "好きな LLM を持ち込んで、どこにでもデプロイできます。",
-      tryAnApp: "アプリを試す",
-    },
     install: {
       copyCommand: "インストールコマンドをコピー",
     },
-    actions: {
-      title: "1 つの Action があらゆる面を動かす",
-      bodyLine1: "defineAction() で機能を一度だけ定義します。",
-      bodyLine2:
-        "エージェント、React UI、HTTP クライアント、連携先がすべて同じコードを呼び出します。",
-      diagramAlt:
-        "1 つの Action が UI、MCP、Agent チャット、A2A、HTTP API、CLI を動かす",
-    },
-    builtIn: {
-      title: "エージェントに必要なものすべて",
-      body: "UI、コンテキスト、データ、権限、インフラが、あらかじめ連携されています。",
-      pillars: {
-        reactUi: {
-          title: "React UI",
-          body: "ユーザーに、閲覧・編集・レビューのための使い慣れた画面を提供します。",
-        },
-        agentChat: {
-          title: "組み込みの agent チャット",
-          body: "同じ UI で、作業を任せたり質問したり結果を確認したりできます。",
-        },
-        sharedState: {
-          title: "共有アプリケーション状態",
-          body: "agent はユーザーが表示、選択、編集している内容を把握します。",
-        },
-        sharedSql: {
-          title: "共有 PostgreSQL データ",
-          body: "ユーザーと agent は同じ信頼できるデータソースを読み書きします。",
-        },
-        skillsMemory: {
-          title: "Skills と memory",
-          body: "agent に再利用可能な専門知識と永続的なコンテキストを与えます。",
-        },
-        automations: {
-          title: "自動化",
-          body: "スケジュールやイベントに応じて agent の作業を自動実行します。",
-        },
-        agentTeams: {
-          title: "Agent チーム",
-          body: "同じワークスペース内、または接続された agent 間で専門の agent に作業を任せられます。",
-        },
-        auth: {
-          title: "認証と組織",
-          body: "サインイン、ユーザーアカウント、組織メンバーシップが組み込まれています。",
-        },
-        sharing: {
-          title: "共有と権限",
-          body: "誰が各リソースを閲覧、コメント、編集、管理できるかを制御します。",
-        },
-      },
-    },
-    stack: {
-      title: "独自のスタックを持ち込む",
-      body: "Agent-Native はオープンソース TypeScript です。モデル、データベース、ホスティングを選び、アプリケーションコードを自分のリポジトリに保持できます。",
-      exploreApps: "Agent-Native で作られたアプリを見る",
-    },
     showcase: {
-      title: "Agent-Native で作られた実際のアプリ",
-      body: "無料で使うことも、無限にカスタマイズすることもできる Agent-Native のオープンソースアプリ。",
-      browseApps: "アプリを見る",
       scrollLeft: "アプリを左へスクロール",
       scrollRight: "アプリを右へスクロール",
-    },
-    bottomCta: {
-      title: "最初の UI 付きエージェントを作る",
-      body: "エージェントと UI は同じ機能を共有します。好きな LLM を持ち込み、どこにでもデプロイできます。",
     },
     footer: {
       tagline: "アプリは、あなたに合わせるべきだ。",

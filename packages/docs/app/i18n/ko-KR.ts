@@ -739,8 +739,6 @@ const koKR = {
     demo: "FigCraft에 모드 두 개를 설치하고 Claude에게 텍스트만 편집하는 도구를 요청합니다.",
     browseAll: "모든 앱 보기",
     mods: "무료 모드",
-    framework:
-      "Agent-Native 프레임워크로 사람과 에이전트가 같은 도구와 데이터를 사용해 함께 앱을 맞춤 설정합니다.",
     download: "macOS용 다운로드",
     apps: "앱",
     intro: "무료 오픈 소스 앱을 둘러보세요.",
@@ -1349,80 +1347,12 @@ const koKR = {
     viewAllApps: "모든 앱 보기",
   },
   homepage: {
-    hero: {
-      title: "에이전틱 애플리케이션 프레임워크",
-      bodyLine1: "직관적인 UI를 갖춘 자율형 에이전트를 구축하세요.",
-      bodyLine2: "원하는 LLM을 사용하고 어디에나 배포하세요.",
-      tryAnApp: "앱 사용해 보기",
-    },
     install: {
       copyCommand: "설치 명령 복사",
     },
-    actions: {
-      title: "하나의 Action이 모든 표면을 구동합니다",
-      bodyLine1: "defineAction()으로 기능을 한 번만 정의하세요.",
-      bodyLine2:
-        "에이전트, React UI, HTTP 클라이언트와 통합 기능이 모두 같은 코드를 호출합니다.",
-      diagramAlt:
-        "하나의 Action이 UI, MCP, 에이전트 채팅, A2A, HTTP API, CLI를 구동합니다",
-    },
-    builtIn: {
-      title: "에이전트에 필요한 모든 것",
-      body: "UI, 컨텍스트, 데이터, 권한, 인프라가 이미 연결되어 있습니다.",
-      pillars: {
-        reactUi: {
-          title: "React UI",
-          body: "사용자에게 탐색, 편집, 검토에 익숙한 화면을 제공합니다.",
-        },
-        agentChat: {
-          title: "내장된 에이전트 채팅",
-          body: "같은 UI에서 작업을 위임하고, 질문하고, 결과를 검토할 수 있습니다.",
-        },
-        sharedState: {
-          title: "공유 애플리케이션 상태",
-          body: "에이전트가 사용자가 무엇을 보고, 선택하고, 편집하는지 알고 있습니다.",
-        },
-        sharedSql: {
-          title: "공유 PostgreSQL 데이터",
-          body: "사용자와 에이전트가 동일한 신뢰 출처를 읽고 업데이트합니다.",
-        },
-        skillsMemory: {
-          title: "스킬과 메모리",
-          body: "에이전트에게 재사용 가능한 전문성과 지속적인 컨텍스트를 제공합니다.",
-        },
-        automations: {
-          title: "자동화",
-          body: "일정이나 이벤트에 따라 에이전트 작업을 자동으로 실행합니다.",
-        },
-        agentTeams: {
-          title: "에이전트 팀",
-          body: "같은 워크스페이스 또는 연결된 에이전트 간에 전문 에이전트에게 작업을 위임합니다.",
-        },
-        auth: {
-          title: "인증과 조직",
-          body: "로그인, 사용자 계정, 조직 멤버십이 기본으로 포함되어 있습니다.",
-        },
-        sharing: {
-          title: "공유와 권한",
-          body: "모든 리소스를 누가 보고, 댓글을 달고, 편집하고, 관리할 수 있는지 제어합니다.",
-        },
-      },
-    },
-    stack: {
-      title: "나만의 스택을 가져오세요",
-      body: "Agent-Native는 오픈 소스 TypeScript입니다. 모델, 데이터베이스, 호스팅을 선택하고 애플리케이션 코드를 자신의 저장소에 보관하세요.",
-      exploreApps: "Agent-Native로 만든 앱 살펴보기",
-    },
     showcase: {
-      title: "Agent-Native로 만든 실제 앱",
-      body: "무료로 사용하거나 무한히 커스터마이즈할 수 있는 Agent-Native 오픈 소스 앱입니다.",
-      browseApps: "앱 살펴보기",
       scrollLeft: "앱 왼쪽으로 스크롤",
       scrollRight: "앱 오른쪽으로 스크롤",
-    },
-    bottomCta: {
-      title: "UI가 있는 첫 에이전트를 만들어 보세요",
-      body: "에이전트와 UI가 동일한 기능을 공유합니다. 원하는 LLM을 사용해 어디에나 배포하세요.",
     },
     footer: {
       tagline: "앱이 나에게 맞춰져야 합니다.",

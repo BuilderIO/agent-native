@@ -749,8 +749,6 @@ const enUS = {
     demo: "Install two FigCraft mods, then ask Claude for a tool that edits text without moving the artwork.",
     browseAll: "Browse all apps",
     mods: "Free mods",
-    framework:
-      "Build with the Agent-Native framework so people and agents can use the same tools, work on the same data, and customize the app together.",
     download: "Download for macOS",
     apps: "Apps",
     intro: "Explore free, open-source apps you can customize any part of.",
@@ -1039,6 +1037,79 @@ const enUS = {
     feedbackPlaceholder:
       "Describe what happened before this Docs error appeared.",
     openGitHubIssue: "Open GitHub issue",
+  },
+  frameworkPage: {
+    metaTitle: "Agent-Native framework: build your own app",
+    title: "Build your own app",
+    intro:
+      "The Agent-Native framework is free, open-source code for building web apps that people and AI agents can use and change together.",
+    start: "Start building",
+    ordersCaption: "Cake Orders, a bakery’s app made with the framework",
+    ordersAlt:
+      "Saturday’s cake orders in three columns: To bake, Decorating and Ready for pickup.",
+    ordersPhoneAlt: "The same cake orders on a phone.",
+    waysTitle: "Three ways to get the app you want",
+    appsTitle: "Get an app",
+    appsBody: "Ready to use. Most are existing open-source projects.",
+    modsTitle: "Mod an app",
+    modsBody: "Change how your copy of an app looks or works.",
+    buildTitle: "Build an app",
+    buildBody:
+      "Start your own with this framework, for you, your team or your customers.",
+    changeTitle: "Change it once, for everyone",
+    changeBody:
+      "Tell your AI agent what to change. It updates the screens and the data behind them. Once you put the new version online, everyone who uses your app has it, on their phones too.",
+    changeAsk: "Add allergies to every order and warn the kitchen.",
+    before: "Before",
+    after: "After",
+    beforeAlt:
+      "An order card with the cake, customer, pickup time and servings.",
+    afterAlt: "The same order card, now with a red allergy warning.",
+    afterDesktopAlt:
+      "The cake orders board with an allergy line on every order.",
+    afterPhoneAlt: "The allergy warnings on a phone.",
+    agentsTitle: "Your AI agent can use it too",
+    agentsBody:
+      "Let Claude, ChatGPT, Codex or Cursor do what you do in your app. You choose what they’re allowed to do, and you both work with the same data.",
+    youPress: "Press the arrow",
+    youPressAlt:
+      "The lemon birthday cake order with an arrow that moves it to the next column.",
+    youAsk: "Or ask Claude",
+    moveAsk:
+      "Priya just called. Her lemon cake is done, so mark it ready for pickup.",
+    moveReply:
+      "I moved Priya’s lemon birthday cake from Decorating to Ready. It serves 16 and pickup is at 11:00. The order lists a nut allergy, so that’s worth mentioning when she collects it.",
+    sameResult: "The order moves",
+    sameResultAlt:
+      "The cake orders board with the lemon birthday cake now under Ready for pickup.",
+    builtTitle: "Apps built with Agent-Native",
+    builtBody:
+      "We made these four with the framework. Open one and look around.",
+    live: "Live",
+    early: "Early build",
+    startTitle: "Start your app",
+    startBody:
+      "You get a working app on your computer in a few minutes. The code is yours.",
+    withAgent: "Ask your AI agent",
+    prompt:
+      "Follow https://www.agent-native.com/docs/create-with-an-agent/ to create and start an Agent-Native app. Then ask me what it should do, and build it with me.",
+    copyPrompt: "Copy prompt",
+    withAgentNote:
+      "Paste this into Claude Code, Codex, Cursor or another agent that can run commands.",
+    withTerminal: "Or use the terminal",
+    withTerminalNote: "You need Node.js 22.22 or later, and pnpm.",
+    linkStart: "Getting started",
+    linkDeploy: "Put it online",
+    copy: "Copy",
+    includedTitle: "Already included",
+    included: {
+      signIn: "Sign-in",
+      teams: "Teams",
+      sharing: "Sharing and permissions",
+      database: "Your own database",
+      chat: "A chat with the app’s agent",
+      schedules: "Scheduled agent work",
+    },
   },
   home: {
     hero: {
@@ -1364,80 +1435,12 @@ const enUS = {
     },
   },
   homepage: {
-    hero: {
-      title: "The agentic application framework",
-      bodyLine1: "Build autonomous agents with intuitive UIs.",
-      bodyLine2: "Bring your own LLM. Deploy anywhere.",
-      tryAnApp: "Try an app",
-    },
     install: {
       copyCommand: "Copy install command",
     },
-    actions: {
-      title: "One Action powers every surface",
-      bodyLine1: "Define a capability once with defineAction().",
-      bodyLine2:
-        "Your agent, React UI, HTTP clients, and integrations all call the same code.",
-      diagramAlt:
-        "One Action powers UI, MCP, Agent Chat, A2A, HTTP API, and CLI",
-    },
-    builtIn: {
-      title: "Everything your agent needs",
-      body: "UI, context, data, permissions, and infrastructure, already wired together.",
-      pillars: {
-        reactUi: {
-          title: "React UI",
-          body: "Give users familiar screens for browsing, editing, and reviewing work.",
-        },
-        agentChat: {
-          title: "Embedded agent chat",
-          body: "Let users delegate work, ask questions, and review results in the same UI.",
-        },
-        sharedState: {
-          title: "Shared application state",
-          body: "The agent knows what users are viewing, selecting, and editing.",
-        },
-        sharedSql: {
-          title: "Shared PostgreSQL data",
-          body: "Users and agents read and update the same source of truth.",
-        },
-        skillsMemory: {
-          title: "Skills and memory",
-          body: "Give agents reusable expertise and persistent context.",
-        },
-        automations: {
-          title: "Automations",
-          body: "Run agent work automatically on schedules or events.",
-        },
-        agentTeams: {
-          title: "Agent teams",
-          body: "Delegate work to specialist agents in the same workspace or across connected agents.",
-        },
-        auth: {
-          title: "Authentication and organizations",
-          body: "Sign-in, user accounts, and organization membership are built in.",
-        },
-        sharing: {
-          title: "Sharing and permissions",
-          body: "Control who can view, comment, edit, or manage every resource.",
-        },
-      },
-    },
-    stack: {
-      title: "Bring your own stack",
-      body: "Agent-Native is open-source TypeScript. Choose your model, database, and host, then keep the application code in your repository.",
-      exploreApps: "Explore apps built with Agent-Native",
-    },
     showcase: {
-      title: "Real apps built with Agent-Native",
-      body: "Open-source Agent-Native apps you can use for free or infinitely customize",
-      browseApps: "Browse apps",
       scrollLeft: "Scroll apps left",
       scrollRight: "Scroll apps right",
-    },
-    bottomCta: {
-      title: "Build your first agent with a UI",
-      body: "The agent and UI share the same capabilities. Bring your own LLM and deploy anywhere.",
     },
     footer: {
       tagline: "Your apps should adapt to you.",

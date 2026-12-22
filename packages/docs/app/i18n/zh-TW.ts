@@ -674,8 +674,6 @@ const messages = {
     demo: "安裝兩個 FigCraft 模組，再請 Claude 加入只編輯文字的工具。",
     browseAll: "瀏覽所有應用程式",
     mods: "免費模組",
-    framework:
-      "透過 Agent-Native 框架，讓人與代理共用工具和資料，一起自訂應用程式。",
     download: "下載 macOS 版",
     apps: "應用程式",
     intro: "探索免費開源應用程式。",
@@ -1275,79 +1273,12 @@ const messages = {
     viewAllApps: "查看所有應用",
   },
   homepage: {
-    hero: {
-      title: "面向 agentic 應用的框架",
-      bodyLine1: "建置配備直覺式 UI 的自主型 agent。",
-      bodyLine2: "使用你自己的 LLM，隨處部署。",
-      tryAnApp: "試用應用程式",
-    },
     install: {
       copyCommand: "複製安裝指令",
     },
-    actions: {
-      title: "一個 Action 驅動所有能力面",
-      bodyLine1: "使用 defineAction() 一次定義一項能力。",
-      bodyLine2:
-        "你的 agent、React UI、HTTP 用戶端和整合功能都會呼叫同一份程式碼。",
-      diagramAlt: "一個 Action 驅動 UI、MCP、Agent 對話、A2A、HTTP API 和 CLI",
-    },
-    builtIn: {
-      title: "你的 agent 所需的一切",
-      body: "UI、脈絡、資料、權限和基礎設施都已連接在一起。",
-      pillars: {
-        reactUi: {
-          title: "React UI",
-          body: "為使用者提供熟悉的畫面，用於瀏覽、編輯和審閱工作。",
-        },
-        agentChat: {
-          title: "內嵌 agent 對話",
-          body: "讓使用者在同一個 UI 中委派工作、提問和查看結果。",
-        },
-        sharedState: {
-          title: "共用的應用狀態",
-          body: "agent 知道使用者正在查看、選取和編輯的內容。",
-        },
-        sharedSql: {
-          title: "共用的 PostgreSQL 資料",
-          body: "使用者和 agent 讀取並更新同一份可信資料來源。",
-        },
-        skillsMemory: {
-          title: "Skills 與 memory",
-          body: "為 agent 提供可重複使用的專業知識和持久脈絡。",
-        },
-        automations: {
-          title: "自動化",
-          body: "按排程或事件自動執行 agent 工作。",
-        },
-        agentTeams: {
-          title: "Agent 團隊",
-          body: "在同一個工作區或相互連接的 agent 之間，把工作委派給專業 agent。",
-        },
-        auth: {
-          title: "身分驗證與組織",
-          body: "登入、使用者帳號和組織成員關係均已內建。",
-        },
-        sharing: {
-          title: "分享與權限",
-          body: "控制誰可以查看、留言、編輯或管理每一項資源。",
-        },
-      },
-    },
-    stack: {
-      title: "使用你自己的技術堆疊",
-      body: "Agent-Native 是開放原始碼 TypeScript。選擇你的模型、資料庫和代管方式，並將應用程式碼保留在你的程式碼儲存庫中。",
-      exploreApps: "探索用 Agent-Native 打造的應用",
-    },
     showcase: {
-      title: "使用 Agent-Native 打造的實際應用程式",
-      body: "可免費使用或無限自訂的開放原始碼 Agent-Native 應用程式。",
-      browseApps: "瀏覽應用",
       scrollLeft: "向左捲動應用",
       scrollRight: "向右捲動應用",
-    },
-    bottomCta: {
-      title: "打造你的第一個配備 UI 的 agent",
-      body: "Agent 和 UI 共享相同的能力。使用你自己的 LLM，並隨處部署。",
     },
     footer: {
       tagline: "你的應用程式應該適應你。",

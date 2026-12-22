@@ -670,8 +670,6 @@ const zhCN = {
     demo: "安装两个 FigCraft 模组，然后让 Claude 添加只编辑文字的工具。",
     browseAll: "浏览所有应用",
     mods: "免费模组",
-    framework:
-      "使用 Agent-Native 框架，让人和智能体共享工具和数据，一起定制应用。",
     download: "下载 macOS 版",
     apps: "应用",
     intro: "探索免费开源应用。",
@@ -1271,78 +1269,12 @@ const zhCN = {
     viewAllApps: "查看所有应用",
   },
   homepage: {
-    hero: {
-      title: "面向 agentic 应用的框架",
-      bodyLine1: "构建配备直观 UI 的自主型 agent。",
-      bodyLine2: "使用你自己的 LLM，随处部署。",
-      tryAnApp: "试用应用",
-    },
     install: {
       copyCommand: "复制安装命令",
     },
-    actions: {
-      title: "一个 Action 驱动所有能力面",
-      bodyLine1: "使用 defineAction() 一次定义一项能力。",
-      bodyLine2: "你的 agent、React UI、HTTP 客户端和集成都调用同一份代码。",
-      diagramAlt: "一个 Action 驱动 UI、MCP、Agent 对话、A2A、HTTP API 和 CLI",
-    },
-    builtIn: {
-      title: "你的 agent 所需的一切",
-      body: "UI、上下文、数据、权限和基础设施都已连接在一起。",
-      pillars: {
-        reactUi: {
-          title: "React UI",
-          body: "为用户提供熟悉的界面，用于浏览、编辑和审核工作。",
-        },
-        agentChat: {
-          title: "内嵌 agent 对话",
-          body: "让用户在同一个 UI 中委派工作、提问和查看结果。",
-        },
-        sharedState: {
-          title: "共享的应用状态",
-          body: "agent 知道用户正在查看、选择和编辑的内容。",
-        },
-        sharedSql: {
-          title: "共享的 PostgreSQL 数据",
-          body: "用户和 agent 读取并更新同一份可信数据源。",
-        },
-        skillsMemory: {
-          title: "Skills 与 memory",
-          body: "为 agent 提供可复用的专业知识和持久上下文。",
-        },
-        automations: {
-          title: "自动化",
-          body: "按计划或事件自动运行 agent 工作。",
-        },
-        agentTeams: {
-          title: "Agent 团队",
-          body: "在同一个工作区或相互连接的 agent 之间，把工作委派给专业 agent。",
-        },
-        auth: {
-          title: "身份认证与组织",
-          body: "登录、用户账户和组织成员关系均已内置。",
-        },
-        sharing: {
-          title: "分享与权限",
-          body: "控制谁可以查看、评论、编辑或管理每一项资源。",
-        },
-      },
-    },
-    stack: {
-      title: "使用你自己的技术栈",
-      body: "Agent-Native 是开源 TypeScript。选择你的模型、数据库和托管方式，并将应用代码保留在你的代码仓库中。",
-      exploreApps: "探索用 Agent-Native 构建的应用",
-    },
     showcase: {
-      title: "用 Agent-Native 构建的真实应用",
-      body: "可免费使用或无限定制的开源 Agent-Native 应用。",
-      browseApps: "浏览应用",
       scrollLeft: "向左滚动应用",
       scrollRight: "向右滚动应用",
-    },
-    bottomCta: {
-      title: "构建你的第一个带 UI 的 agent",
-      body: "Agent 和 UI 共享相同的能力。使用你自己的 LLM，并随处部署。",
     },
     footer: {
       tagline: "你的应用应当适应你。",
