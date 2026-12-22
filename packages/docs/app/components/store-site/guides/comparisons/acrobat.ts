@@ -10,7 +10,7 @@ export const acrobat: GuideData = {
         id: "edit-text",
         name: "Change existing text",
         values: ["verified", "partial"],
-        note: "Swapping a word with PdfCraft’s command-line tool worked on five pages in four files, though bullets and indents shifted on one. PdfCraft wouldn’t change a signed file. Its makers list reliable text editing as thin or missing.",
+        note: "With PdfCraft’s command-line tool, swapping a word worked on five pages in four files, though bullets and indents shifted on one. The tool wouldn’t change a signed file. PdfCraft’s makers list reliable text editing as thin or missing.",
         sources: [
           "https://helpx.adobe.com/acrobat/web/edit-pdfs/edit-text-images-and-objects/edit-text.html",
           "https://github.com/storytold/pdfcraft/blob/v0.23.2/README.md",
@@ -30,7 +30,7 @@ export const acrobat: GuideData = {
         id: "permanent-redaction",
         name: "Permanent redaction",
         values: ["verified", "partial"],
-        note: "PdfCraft took the word off the pages in our test, but it can delete a photo behind it and leave the word in hidden picture descriptions. Avoid it for scans, photos and anything truly sensitive. Acrobat kept the photo. With its normal cleanup on, it cleared the hidden word too, but turned 155 of 200 pages into pictures with no selectable text. With the cleanup off, the hidden word stayed.",
+        note: "In our test with its command-line tool, PdfCraft took the word off the pages, but it can delete a photo behind it and leave the word in hidden picture descriptions. Avoid it for scans, photos and anything truly sensitive. Acrobat kept the photo. With its normal cleanup on, it cleared the hidden word too, but turned 155 of 200 pages into pictures with no selectable text. With the cleanup off, the hidden word stayed.",
         sources: [
           "https://helpx.adobe.com/acrobat/desktop/protect-documents/redact-pdfs/redacting-sanitizing.html",
           "https://github.com/storytold/pdfcraft/issues/283",
@@ -135,7 +135,7 @@ export const acrobat: GuideData = {
         id: "review-comments",
         name: "Comments and markup",
         values: ["verified", "verified"],
-        note: "Both let reviewers mark up a draft. A note and a highlight added in PdfCraft showed up in another PDF reader.",
+        note: "Both let reviewers mark up a draft. A note and a highlight added with PdfCraft’s command-line tool showed up in another PDF reader.",
         sources: [
           "https://helpx.adobe.com/acrobat/desktop/share-and-review-documents/review-documents/add-comments.html",
           "https://github.com/storytold/pdfcraft#readme",
