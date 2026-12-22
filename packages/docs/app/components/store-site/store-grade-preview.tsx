@@ -14,12 +14,7 @@ import { Grade } from "./store-grade";
 import type { GradedProduct } from "./store-grade-table";
 import { Mark } from "./store-photo-report";
 import type { FeatureGrid } from "./store-photo-report-data";
-import {
-  defaults,
-  gradeColumns,
-  notGraded,
-  type RankingRows,
-} from "./store-scoring";
+import { defaults, gradeColumns, type RankingRows } from "./store-scoring";
 
 // i18n-ignore: English comparison guides.
 const copy = {
@@ -33,7 +28,12 @@ const copy = {
   noMonth: "{{app}} hasn’t been out for a full month yet, so there’s no grade.",
   changes:
     "Changes to its public code each month, {{period}}, automated ones included. ",
-  scale: "The line uses one scale for every app here.",
+  scale: "The line uses one scale for every app here. ",
+  line: "It doesn’t affect the grade.",
+  oneLine: "The line doesn’t affect the grade.",
+  half: "Partial support or a mod counts as half.",
+  share:
+    "The score is the share that are positive, with mixed reports counting as half.",
   noFeatures: "We haven’t checked enough of {{app}}’s features to grade them.",
   noFiles: "There’s no grade until the file tests for {{app}} are finished.",
   reference:
@@ -44,7 +44,6 @@ const copy = {
   fewReports: "There aren’t enough reports to grade yet.",
   held: "We’re still checking how we sorted these reports, so there’s no grade yet.",
   oneSource: "Every report comes from {{source}}.",
-  sources: "From ",
   reports: "What people say about {{app}}",
   overall: "How {{app}}’s overall grade adds up",
   weight: "{{n}}% of the grade",
@@ -274,6 +273,7 @@ function FeaturePanel({
           ))}
         </tbody>
       </table>
+      <p className={line + " mt-2"}>{copy.half}</p>
     </>
   );
 }
@@ -320,7 +320,7 @@ function DevelopmentPanel({
           <p className={line + " mt-2"}>
             {copy.changes.replace("{{period}}", charted.changes.period)}
             {charted.changes.scope ? charted.changes.scope + " " : ""}
-            {charts.length > 1 && copy.scale}
+            {charts.length > 1 ? copy.scale + copy.line : copy.oneLine}
           </p>
         </>
       )}
@@ -459,15 +459,15 @@ function FeedbackPanel({
           <p className={line}>
             {sources.length === 1
               ? copy.oneSource.replace("{{source}}", sources[0].label)
-              : copy.sources +
-                list(sources.map((s) => `${s.label} (${s.total})`)) +
-                "."}
+              : list(sources.map((s) => `${s.total} from ${s.label}`)) + "."}
           </p>
         )}
         {plus && (
           <p className={line}>{plus[0]?.toUpperCase() + plus.slice(1)}.</p>
         )}
-        {!graded && (
+        {graded ? (
+          <p className={line}>{copy.share}</p>
+        ) : (
           <p className={line}>{held ? copy.held : copy.fewReports}</p>
         )}
       </div>
@@ -638,10 +638,13 @@ export function PreviewGrades(props: Parameters<typeof gradePanels>[0]) {
   const item =
     development(props.product.name) ?? development(props.product.listed);
   const since = item && newSince(item);
+  // The table at the top of the page says what isn't graded yet.
+  const graded = gradePanels(props).filter(({ value }) => value !== null);
+  if (!graded.length && !since) return null;
   return (
     <div>
-      <div className="grid grid-cols-3 gap-x-3 gap-y-4 sm:flex sm:justify-between">
-        {gradePanels(props).map(({ label, value, ...rest }) => (
+      <div className="flex flex-wrap gap-x-9 gap-y-4">
+        {graded.map(({ label, value, ...rest }) => (
           <GradeLink
             key={label}
             name={props.product.name}
@@ -652,17 +655,9 @@ export function PreviewGrades(props: Parameters<typeof gradePanels>[0]) {
             <span aria-hidden className={"block text-xs leading-5 " + muted}>
               {label}
             </span>
-            {value === null ? (
-              <span
-                className={"mt-1 block max-w-16 text-xs leading-snug " + muted}
-              >
-                {notGraded}
-              </span>
-            ) : (
-              <span className="mt-0.5 flex min-h-7 items-center">
-                <Grade value={value} />
-              </span>
-            )}
+            <span className="mt-0.5 flex min-h-7 items-center">
+              <Grade value={value} />
+            </span>
           </GradeLink>
         ))}
       </div>

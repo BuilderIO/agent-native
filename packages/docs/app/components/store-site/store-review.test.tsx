@@ -125,7 +125,9 @@ it.each(reviews)(
     );
     const mods = html.split('id="mods"')[1]?.split("</section>")[0];
     // The app’s icon is on the picture, not beside the mod’s name.
-    expect(mods).not.toMatch(/<h3[^>]*><img/);
+    assert.isDefined(mods);
+    for (const title of mods.split("<h3").slice(1))
+      expect(title.split("</h3>")[0]).not.toContain("src=");
     expect(mods).toContain(`href="/apps/mods/?app=${review.id}"`);
     // oracle-change: The review explains mods in its own words.
     expect(html).toContain("Mods change how an app looks or works.");

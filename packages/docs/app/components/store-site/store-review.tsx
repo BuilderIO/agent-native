@@ -78,7 +78,16 @@ export function StoreReview({
     {
       id: "reports-original",
       name: original.name,
-      icon: <img src={original.icon} width={20} height={20} alt="" />,
+      icon: (
+        <img
+          src={original.icon}
+          width={20}
+          height={20}
+          alt=""
+          loading="lazy"
+          decoding="async"
+        />
+      ),
       highlights: [],
     },
   ].flatMap((product) => {
