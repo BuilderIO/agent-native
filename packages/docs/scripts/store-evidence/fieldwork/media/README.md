@@ -19,6 +19,18 @@ To repeat, put a moving element and a caption in a short clip. Replace the capti
 - **EffectCraft 0.26.0.** Import a video, add a text layer and export the frame at one second to PNG. The exported still showed the title over the video. We did not establish whether the entire sequence would export.
 - **HyperFrames CLI 0.10.42.** Render an HTML title with color patches to a four-second MP4 at 24 fps using one worker. Decode the file and count the frames. Four seconds at this rate gives 96 frames. The decoded frame count, patch colors and title pixels passed the checks.
 
+### HyperFrames Studio on Mac
+
+On December 21, 2026, we installed HyperFrames Studio 0.10.42 from the Store in a fresh profile of Agent-Native Desktop 0.2.1982 on an Apple M2 Pro. Studio displayed a three-layer animation with a title, a track and a moving disc.
+
+1. Open the composition and check that the layers appear in the preview and on the timeline.
+2. Choose **Export** in the toolbar. Select MP4, Auto (960 × 540 for this project), 30 fps and Standard quality. Leave GPU encoding off.
+3. Check the render history and look for the output file. Repeat with **Export** in the Renders panel.
+
+Both attempts failed. Studio reported that it couldn’t find Chrome and then couldn’t reach `storage.googleapis.com` to download Chrome Headless Shell 158.0.8127.107. Both render records showed a failed job. Neither attempt produced an MP4 to play or inspect.
+
+This result applies to a fresh Store installation on the tested Mac. The three successful command-line renders above used a separate installation. We didn’t compare rendering speeds.
+
 ## Placing audio on a timeline
 
 Use an eight-second mono WAV at 48 kHz with a distinctive waveform. Drag it into the project, export a stereo WAV, then align the original and exported waveforms by cross-correlation. Measure the offset from the start of the output and listen for trailing silence.

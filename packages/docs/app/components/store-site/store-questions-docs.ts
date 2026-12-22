@@ -456,7 +456,7 @@ export const docsQuestions: Record<string, Question[]> = {
     ],
     [
       "What should I send a client who wants to revise a HyperFrames animation?",
-      "**Send the HTML project and its assets** so the next editor can change the labels. Include a review movie if you have one. HyperFrames Studio needs FFmpeg to export, so check that you can render a short clip before promising an MP4.",
+      "**Send the HTML project and its assets** so the next editor can change the labels. Include a review movie if you have one. Studio needs FFmpeg and a browser to render. On our Mac, the Store editor couldn’t download Chrome Headless Shell, so neither export produced a movie.",
       "How HyperFrames Studio checks for FFmpeg",
       "https://github.com/heygen-com/hyperframes/blob/929059f380980ee733dcf44edc1784ac25eabab1/packages/studio/src/components/renders/RenderQueue.tsx#L395-L405",
     ],

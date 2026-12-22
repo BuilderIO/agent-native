@@ -32,7 +32,7 @@ export const recommendations: Record<string, string> = {
   audition:
     "For steady fan noise, use Audacity’s noise profile or keep Audition for your usual plug-ins. For music under narration, try SoundCraft and **check the exported level**. In our test, each channel was 3 dB below the original mono track.",
   "after-effects":
-    "The HyperFrames command-line tool rendered our **animated HTML title** as an MP4. If a client needs to revise keyframes in an AEP file, keep the project in After Effects.",
+    "For MP4 delivery, test a short export first. The **HyperFrames command-line tool** rendered our animated title, but both attempts in the Store editor failed on our Mac. If a client needs to revise keyframes in an AEP file, keep the project in After Effects.",
   "final-cut-pro":
     "FilmCraft kept our zooms after a caption edit, making it a good choice for **MOV exports**. Keep the original Final Cut Pro library if another editor needs to move the interview and its connected cutaways together.",
   "premiere-pro":
