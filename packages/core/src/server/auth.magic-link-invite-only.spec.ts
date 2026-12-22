@@ -1,6 +1,19 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import {
+  afterEach,
+  beforeAll,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  vi,
+} from "vitest";
 
 import { resetAppConfigForTests } from "../app-config/index.js";
+
+beforeAll(async () => {
+  await import("./auth.js");
+  vi.resetModules();
+}, 120_000);
 
 vi.mock("../db/ddl-guard.js", () => ({
   ensureColumnExists: vi.fn().mockResolvedValue(undefined),
