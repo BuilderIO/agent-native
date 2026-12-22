@@ -178,8 +178,8 @@ export const audition: GuideData = {
           href: "https://bsky.app/profile/chrislaumanson.bsky.social/post/3n54wcqp64k2p",
         },
         {
-          text: "I use Audacity a lot and it hasn't really changed much over the last 2 decades I've been using it. It's probably the oldest piece of software I still use at least weekly. It's simple and just works, plus I can use on my Mac, Linux and Windows machines",
-          source: "Hacker News, 2025",
+          text: "It's probably the oldest piece of software I still use at least weekly. It's simple and just works, plus I can use on my Mac, Linux and Windows machines",
+          source: "Hacker News, 2025, before Audacity 4",
           href: "https://news.ycombinator.com/item?id=44500040",
         },
         {

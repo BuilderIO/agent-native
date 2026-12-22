@@ -164,7 +164,7 @@ export const helio: AppGuide = {
     {
       name: "Ableton Live",
       love: "**People love how fast an idea turns into music in Ableton Live.** Several who came from other programs say it simply feels better to work in.",
-      miss: "**They miss being able to trust it in a big project.** Crashes come up again and again, along with note and audio editing that feels dated.",
+      miss: "**People disagree about how reliable Ableton Live is.** Some report frequent crashes, while others go years without one. Some also want a Linux version.",
       quotes: [
         {
           text: "I switched from FL to Ableton a few months ago. workflow feels so much better imo",
@@ -182,9 +182,9 @@ export const helio: AppGuide = {
           href: "https://news.ycombinator.com/item?id=35538063",
         },
         {
-          text: "Ableton Live most certainly is not perfect. It has a terrible piano roll",
-          source: "Hacker News, 2023",
-          href: "https://news.ycombinator.com/item?id=36028234",
+          text: "I do music production as a hobby and Ableton Live doesn't play nice with Linux",
+          source: "Hacker News, 2025",
+          href: "https://news.ycombinator.com/item?id=45505305",
         },
       ],
     },

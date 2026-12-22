@@ -205,7 +205,7 @@ export const abletonLive: GuideData = {
         {
           text: "I tried turning off my internet, and neither figma nor openDAW showed anything more than a blank page",
           source: "Hacker News, 2025",
-          href: "https://news.ycombinator.com/item?id=43016690",
+          href: "https://news.ycombinator.com/item?id=43015092",
         },
       ],
     },

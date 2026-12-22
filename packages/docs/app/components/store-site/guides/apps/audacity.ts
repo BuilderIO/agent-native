@@ -171,7 +171,7 @@ export const audacity: AppGuide = {
         },
         {
           text: "Edits on E70 a bit delayed by an Audacity crash where a big chunk of my audio for the episode was straight-up lost",
-          source: "Bluesky, 2025",
+          source: "Bluesky, 2025, before Audacity 4",
           href: "https://bsky.app/profile/tieadullknot.bsky.social/post/3lqj3vslc4k2z",
         },
       ],
