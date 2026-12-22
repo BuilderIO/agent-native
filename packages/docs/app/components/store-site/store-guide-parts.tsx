@@ -194,20 +194,28 @@ export function FileCompatibility({
   );
 }
 
+export function CreditLine({ text, href, license }: Credit) {
+  return (
+    <>
+      {href ? <a href={href}>{text}</a> : text}
+      {license && (
+        <>
+          {" · "}
+          <a href={license}>{copy.license}</a>
+        </>
+      )}
+    </>
+  );
+}
+
 export function Credits({ items }: { items: Credit[] }) {
   return (
     <section id="credits" className={"grid gap-4 " + section}>
       <h2 className={heading}>{copy.credits}</h2>
       <ul className="m-0 list-none space-y-2 p-0 text-sm text-[var(--b-text-secondary)] [&_a]:underline! [&_a]:underline-offset-4">
-        {items.map(({ text, href, license }) => (
-          <li key={text}>
-            {href ? <a href={href}>{text}</a> : text}
-            {license && (
-              <>
-                {" · "}
-                <a href={license}>{copy.license}</a>
-              </>
-            )}
+        {items.map((item) => (
+          <li key={item.text}>
+            <CreditLine {...item} />
           </li>
         ))}
       </ul>
