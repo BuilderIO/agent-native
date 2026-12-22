@@ -2049,6 +2049,7 @@ describe("isWorkspaceAppAccessAllowed", () => {
           progress.settled = true;
         });
         while (!progress.settled) {
+          // fixed-sleep-ok: real time must pass so the registry fetch can start under fake timers
           await new Promise<void>((resolve) => realSetTimeout(resolve, 1));
           if (vi.getTimerCount() > 0) await vi.advanceTimersByTimeAsync(250);
         }
