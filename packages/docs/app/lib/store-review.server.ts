@@ -57,6 +57,7 @@ export function reviewReport(review: AppGuide) {
     apps: names,
     rows: grid.rows.map((row) => ({
       ...row,
+      note: review.notes?.[row.id] ?? row.note,
       values: indices.map((i) => requiredCell(row.values, i)),
       sources: indices.map((i) => requiredCell(row.sources, i)),
       tested: indices.flatMap((i, index) =>

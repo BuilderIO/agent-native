@@ -173,6 +173,8 @@ export type AppGuide = {
   stories?: StoryStudy[];
   questions?: Question[];
   reports?: GuideFeedback[];
+  /** Feature notes that differ from the alternatives page, keyed by row id. */
+  notes?: Record<string, string>;
   /** Keyed by the original’s study id. */
   studies: Record<string, StudyText>;
 };

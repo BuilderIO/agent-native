@@ -1,15 +1,27 @@
 import { acrobatAlternatives } from "./alternatives/acrobat";
 import { amplitudeAlternatives } from "./alternatives/amplitude";
+import { appleNotesAlternatives } from "./alternatives/apple-notes";
+import { notionAlternatives } from "./alternatives/notion";
+import { onenoteAlternatives } from "./alternatives/onenote";
 import { photoshopAlternatives } from "./alternatives/photoshop";
 import { pitchAlternatives } from "./alternatives/pitch";
 import { powerpointAlternatives } from "./alternatives/powerpoint";
+import { todoistAlternatives } from "./alternatives/todoist";
+import { appflowy } from "./apps/appflowy";
 import { compositor } from "./apps/compositor";
+import { memos } from "./apps/memos";
+import { notecraft } from "./apps/notecraft";
 import { photocraft } from "./apps/photocraft";
+import { superProductivity } from "./apps/super-productivity";
 import { acrobat } from "./originals/acrobat";
 import { amplitude } from "./originals/amplitude";
+import { appleNotes } from "./originals/apple-notes";
+import { notion } from "./originals/notion";
+import { onenote } from "./originals/onenote";
 import { photoshop } from "./originals/photoshop";
 import { pitch } from "./originals/pitch";
 import { powerpoint } from "./originals/powerpoint";
+import { todoist } from "./originals/todoist";
 import type {
   AlternativesGuide,
   AppGuide,
@@ -23,20 +35,35 @@ import type {
 const originals: OriginalGuide[] = [
   acrobat,
   amplitude,
+  appleNotes,
+  notion,
+  onenote,
   photoshop,
   pitch,
   powerpoint,
+  todoist,
 ];
 
 /** App reviews, in listing order. */
-export const reviews: AppGuide[] = [photocraft, compositor];
+export const reviews: AppGuide[] = [
+  photocraft,
+  compositor,
+  appflowy,
+  memos,
+  notecraft,
+  superProductivity,
+];
 
 const alternatives: AlternativesGuide[] = [
   acrobatAlternatives,
   amplitudeAlternatives,
+  appleNotesAlternatives,
+  notionAlternatives,
+  onenoteAlternatives,
   photoshopAlternatives,
   pitchAlternatives,
   powerpointAlternatives,
+  todoistAlternatives,
 ];
 
 export function alternativesGuide(slug: string | undefined) {
