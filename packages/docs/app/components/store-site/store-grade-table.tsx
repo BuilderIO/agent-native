@@ -86,7 +86,7 @@ function linked({ overall, cells }: ProductGrades, anchors: string[]) {
 }
 
 export function appGrades(
-  app: App,
+  app: Pick<App, "id" | "name" | "icon">,
   listed: string,
   row: RankingRows[number] | undefined,
   fieldwork: Fieldwork | undefined,

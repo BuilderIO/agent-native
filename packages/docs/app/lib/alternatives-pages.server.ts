@@ -8,7 +8,14 @@ import {
   benchmarkMethodology,
   codingStudy,
 } from "../components/store-site/benchmark-pages";
-import { reviews, originalGuide } from "../components/store-site/guides";
+import {
+  alternativesGuide,
+  inPageOrder,
+  originalGuide,
+  outsideApp,
+  productText,
+  reviews,
+} from "../components/store-site/guides";
 import { studyMarkdown } from "../components/store-site/guides/markdown";
 import { additionalFeatures } from "../components/store-site/store-additional-features-data";
 import { alternatives } from "../components/store-site/store-alternatives-data";
@@ -292,6 +299,7 @@ export function buildAlternativesPages(
       ]);
       const slug = locale === "en-US" ? guide?.slug : undefined;
       const original = originalGuide(slug);
+      const words = slug ? alternativesGuide(slug) : undefined;
       const trial = slug ? comparisonTrial(slug) : undefined;
       const diagram = messages[locale].alternatives.diagram;
       const sample = (label: string, file: string) =>
@@ -352,11 +360,12 @@ export function buildAlternativesPages(
                     "### " +
                       link(
                         row.app,
-                        url(
-                          slug === "photoshop"
-                            ? benchmarkHref(row)
-                            : "/apps/store/" + row.id + "/",
-                        ),
+                        outsideApp(row.app)?.href ??
+                          url(
+                            slug === "photoshop"
+                              ? benchmarkHref(row)
+                              : "/apps/store/" + row.id + "/",
+                          ),
                       ),
                     "",
                     ...gradesMarkdown(appValues(result), coverage.shown),
@@ -403,7 +412,29 @@ export function buildAlternativesPages(
                 "",
               ]
             : []),
-          ...items.flatMap((item) => {
+          ...(slug && words
+            ? [
+                { id: "original", name: guide?.name ?? "", href: undefined },
+                ...inPageOrder(slug, [
+                  ...(guide?.apps ?? []).map(({ id, name }) => ({
+                    id,
+                    name,
+                    href: url("/apps/store/" + id + "/"),
+                  })),
+                  ...(words.outside ?? []),
+                ]),
+              ].flatMap(({ id, name, href }) => {
+                const text = productText(words, id);
+                return [
+                  "### " + (href ? link(name, href) : name),
+                  "",
+                  ...[text?.intro, text?.unique, text?.good, text?.bad].flatMap(
+                    (line) => (line ? [line, ""] : []),
+                  ),
+                ];
+              })
+            : []),
+          ...(words ? [] : items).flatMap((item) => {
             const app = guide?.apps.find((entry) => entry.name === item.name);
             const option = app && reading?.options[app.id];
             return [

@@ -32,7 +32,6 @@ export type Feedback = {
   sources: {
     label: string;
     counts: [number, number, number];
-    /** A source with enough reports that a grade must not use yet. */
     graded?: boolean;
   }[];
   bugReports?: Record<string, number>;

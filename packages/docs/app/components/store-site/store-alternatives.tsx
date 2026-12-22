@@ -9,7 +9,12 @@ import { Link } from "react-router";
 
 import { GridInner, PageSection } from "../website-redesign/page-grid";
 import { benchmarkIndex, codingStudy } from "./benchmark-pages";
-import { alternativesGuide, originalGuide, reviewFor } from "./guides";
+import {
+  alternativesGuide,
+  inPageOrder,
+  originalGuide,
+  reviewFor,
+} from "./guides";
 import { GuideStudies } from "./guides/studies";
 import {
   alternatives,
@@ -700,12 +705,45 @@ function ComparisonHero({
   apps,
   page,
   slug,
+  originalName,
 }: {
   apps: Comparison["apps"];
   page: Page;
   slug: string;
+  originalName: string;
 }) {
   const { decision } = page;
+  const words = page.locale === "en-US" ? alternativesGuide(slug) : undefined;
+  if (words?.outside) {
+    const tour = [
+      ...inPageOrder(slug, [...apps, ...words.outside]).map((app) => ({
+        name: app.name,
+        icon: "/store-preview/icons/" + app.icon,
+        slide: words.apps[app.id]?.slides?.[0],
+      })),
+      {
+        name: originalName,
+        icon: "/store-preview/brands/" + slug + ".png",
+        slide: words.original.slides?.[0],
+      },
+    ];
+    return (
+      <EditorWindows
+        note={words.heroNote}
+        windows={tour.flatMap(({ slide, ...item }) =>
+          slide
+            ? [
+                {
+                  ...item,
+                  shot: { width: 1600, height: 1000, ...slide },
+                  alt: slide.alt,
+                },
+              ]
+            : [],
+        )}
+      />
+    );
+  }
 
   const windows = apps
     .flatMap((app, i) => {
@@ -742,7 +780,7 @@ function ComparisonHero({
       alt: reference.caption,
     });
   }
-  return <EditorWindows windows={windows} />;
+  return <EditorWindows windows={windows} note={words?.heroNote} />;
 }
 
 export function guideScreens(
@@ -913,7 +951,16 @@ function originalSection(
   return text ||
     slides.length > 0 ||
     feedbackFor(page.fieldwork, guide.name, displayName(guide.name))
-    ? [{ name: guide.name, app: undefined, text, slides }]
+    ? [
+        {
+          id: "original",
+          name: guide.name,
+          app: undefined,
+          outside: undefined,
+          text,
+          slides,
+        },
+      ]
     : [];
 }
 
@@ -940,14 +987,23 @@ function AppSections({
     screens;
   const products = [
     ...originalSection(guide, page, screens),
-    ...apps.map((app) => ({
-      name: app.name,
+    ...inPageOrder(guide.slug, [
+      ...apps.map((app) => ({ id: app.id, app, outside: undefined })),
+      ...(words?.outside ?? []).map((outside) => ({
+        id: outside.id,
+        app: undefined,
+        outside,
+      })),
+    ]).map(({ id, app, outside }) => ({
+      id,
+      name: app?.name ?? outside?.name ?? "",
       app,
-      text: words?.apps[app.id],
+      outside,
+      text: words?.apps[id],
       slides: english
-        ? (words?.apps[app.id]?.slides ??
-          reviewFor(app.id)?.slides ??
-          captures.get(displayName(app.name)) ??
+        ? (words?.apps[id]?.slides ??
+          reviewFor(id)?.slides ??
+          (app && captures.get(displayName(app.name))) ??
           [])
         : [],
     })),
@@ -972,7 +1028,8 @@ function AppSections({
           )}
         </div>
       )}
-      {products.map(({ name, app, text, slides }) => {
+      {products.map(({ id, name, app, outside, text, slides }) => {
+        const listed = app ?? outside;
         const i = app ? apps.indexOf(app) : -1;
         const item = app && page.items.at(i);
         if (app && !item)
@@ -981,7 +1038,7 @@ function AppSections({
         const review = found?.original === guide.slug ? found : undefined;
         const reports = feedbackFor(page.fieldwork, name, displayName(name));
         const option = app && page.reading?.options[app.id];
-        const graded = app && grades.find((entry) => entry.id === app.id);
+        const graded = grades.find((entry) => entry.id === id);
         const shots = app && !english ? appScreenshots(app) : [];
         const shot = shots.at(1) ?? (apps.length > 1 ? shots.at(0) : undefined);
         const notes = text
@@ -993,8 +1050,8 @@ function AppSections({
           : [];
         const label = (
           <>
-            {app ? (
-              <AppIcon app={app} size={36} />
+            {listed ? (
+              <AppIcon app={listed} size={36} />
             ) : (
               <img
                 loading="lazy"
@@ -1011,8 +1068,8 @@ function AppSections({
         );
         return (
           <section
-            key={app?.id ?? "original"}
-            id={"option-" + (app?.id ?? "original")}
+            key={id}
+            id={"option-" + id}
             className="scroll-mt-32 border-t border-[var(--b-border-subtle)] pt-8"
           >
             <h3 className="m-0 text-2xl font-medium tracking-tight">
@@ -1023,6 +1080,13 @@ function AppSections({
                 >
                   {label}
                 </Link>
+              ) : outside ? (
+                <a
+                  href={outside.href}
+                  className="inline-flex items-center gap-3 underline-offset-4 hover:underline"
+                >
+                  {label}
+                </a>
               ) : (
                 <span className="inline-flex items-center gap-3">{label}</span>
               )}
@@ -1116,7 +1180,13 @@ function AppSections({
                       <IconArrowRight size={16} aria-hidden />
                     </Link>
                   )}
-                  {!app && decision && (
+                  {outside && (
+                    <a href={outside.href} className={link}>
+                      {outside.action}
+                      <IconArrowUpRight size={16} aria-hidden />
+                    </a>
+                  )}
+                  {!listed && decision && (
                     <a href={decision.reference.url} className={link}>
                       {decision.reference.label}
                       <IconArrowUpRight size={16} aria-hidden />
@@ -1128,7 +1198,7 @@ function AppSections({
                       <IconArrowUpRight size={15} aria-hidden />
                     </a>
                   )}
-                  {!app && reference && (
+                  {!listed && reference && (
                     <a href={reference} className={link}>
                       {article.view + guide.name + article.workspace}
                       <IconArrowUpRight size={15} aria-hidden />
@@ -1143,7 +1213,7 @@ function AppSections({
                   <span id="reports" className="block scroll-mt-32" />
                 )}
                 <UserFeedback
-                  id={"reports-" + (app?.id ?? "original")}
+                  id={"reports-" + id}
                   name={name}
                   reports={reports}
                   level="h4"
@@ -1203,7 +1273,10 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
         ? "#option-original"
         : undefined,
     ),
-    ...apps.map((app) =>
+    ...inPageOrder(guide.slug, [
+      ...apps,
+      ...((english && alternativesGuide(guide.slug)?.outside) || []),
+    ]).map((app) =>
       appGrades(
         app,
         screens.displayName(app.name),
@@ -1279,6 +1352,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
         <ComparisonHero
           key={guide.slug}
           slug={guide.slug}
+          originalName={screens.displayName(guide.name)}
           apps={apps}
           page={page}
         />

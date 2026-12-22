@@ -23,12 +23,6 @@ export const pilotIds: Partial<Record<string, Id>> = {
   Zed: "zed",
 };
 
-/** Where the Reddit reports lean on one community. */
-export const communityNotes: Partial<Record<Id, string>> = {
-  photocraft:
-    "Most of the Reddit reports come from r/ArtCraftAI. ArtCraft is the project behind PhotoCraft.",
-};
-
 const apps: Record<Id, [string, string, string, string]> = {
   compositor: [
     "Compositor",
@@ -133,7 +127,6 @@ type Source = Feedback["sources"][number] & { href?: string };
 export type Reports = Omit<Feedback, "period" | "sources" | "href"> & {
   sources: Source[];
   href?: string | undefined;
-  note?: string | undefined;
 };
 
 function isRecounted(name: string): name is keyof typeof recounts {
@@ -147,7 +140,6 @@ function triple(counts: number[], name: string) {
   return counts;
 }
 
-/** Bug trackers and support forums are counted separately and never scored. */
 export function currentReports<T extends Reports>(item: T, name = item.name) {
   if (isRecounted(name)) {
     const { sources, ...rest } = recounts[name];
@@ -161,9 +153,6 @@ export function currentReports<T extends Reports>(item: T, name = item.name) {
         }),
       ),
       href: undefined,
-      note: sources.some(({ label }) => label === "Reddit")
-        ? item.note
-        : undefined,
     };
   }
   const bugReports: Record<string, number> = { ...item.bugReports };
@@ -192,14 +181,11 @@ export function communitySample(id: Id) {
   const product = Object.keys(pilotIds).find((key) => pilotIds[key] === id);
   return {
     icon,
-    ...currentReports<Reports>(
-      { name, love, miss, sources, href, note: communityNotes[id] },
-      product,
-    ),
+    ...currentReports<Reports>({ name, love, miss, sources, href }, product),
   };
 }
 
-const enoughReports = 5;
+const enoughReports = 20;
 export function feedbackSummary({ sources, bugReports }: Reports) {
   const counts = [0, 1, 2].map((i) =>
     sources.reduce((sum, source) => sum + (source.counts[i] ?? 0), 0),
@@ -208,23 +194,26 @@ export function feedbackSummary({ sources, bugReports }: Reports) {
   const left = Object.entries(bugReports ?? {})
     .filter(([, n]) => n > 0)
     .map(([label, n]) => {
-      const kind = label.startsWith("GitHub")
-        ? n === 1
-          ? " bug report"
-          : " bug reports"
-        : n === 1
-          ? " support post"
-          : " support posts";
-      return n + kind + " on " + label.replace(/ Issues$/, "");
+      const s = n === 1 ? "" : "s";
+      if (label === "Reddit")
+        return `${n} report${s} from app makers’ own communities on Reddit`;
+      return label.startsWith("GitHub")
+        ? `${n} bug report${s} on GitHub`
+        : `${n} support post${s} on ${label}`;
     });
   const plus =
     left.length > 0
-      ? "plus " + left.join(" and ") + ", which we don’t score"
+      ? "plus " +
+        [left.slice(0, -1).join(", "), left.at(-1)]
+          .filter(Boolean)
+          .join(" and ") +
+        ", which we don’t score"
       : undefined;
   return {
     counts: total >= enoughReports ? counts : undefined,
-    text:
-      total >= enoughReports ? total + " reports" : "Not enough reviews yet",
+    text: total
+      ? total + (total === 1 ? " report" : " reports")
+      : "Not enough reviews yet",
     plus,
   };
 }
@@ -250,7 +239,6 @@ export function feedbackMarkdown({
       score === null ? notGraded : letterGrade(score) + " (" + score + ")",
       text + (plus ? ", " + plus : ""),
       ...(names ? ["Sources: " + names] : []),
-      ...(reports.note ? [reports.note] : []),
     ].join(" · "),
     ...(topics.length ? topics : takeaway ? [takeaway] : []),
     ...quotes.map(

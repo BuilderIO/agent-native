@@ -91,7 +91,6 @@ export function UserFeedback({
                 )}
               </Fragment>
             ))}
-            {reports.note && ". " + reports.note}
           </p>
         )}
         {href && (

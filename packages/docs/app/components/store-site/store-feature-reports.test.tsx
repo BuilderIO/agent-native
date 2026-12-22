@@ -130,33 +130,32 @@ async function showFeedback(...names: string[]) {
     </>,
   );
 }
+const totalFor = (name: string) =>
+  feedbackFor(undefined, name)
+    ?.sources.flatMap(({ counts }) => counts)
+    .reduce((a, b) => a + b, 0) ?? 0;
+const products = Object.keys(pilotIds);
 // oracle-change: One bar and one count replace the three counts and per-source links.
-it.each(Object.keys(pilotIds))(
+it.each(products.filter((name) => totalFor(name) >= 20))(
   "shows one bar and one count for %s",
   async (name) => {
     const { container: card } = await showFeedback(name);
-    const reports = feedbackFor(undefined, name);
-    ok(reports);
-    const total = reports.sources
-      .flatMap(({ counts }) => counts)
-      .reduce((a, b) => a + b, 0);
-    const bar = within(card).queryByRole("img");
-    if (total < 5) {
-      expect(bar).toBeNull();
-      expect(within(card).getByText("Not enough reviews yet")).toBeTruthy();
-    } else {
-      expect(bar?.getAttribute("aria-label")).toMatch(
-        /^\d+ positive, \d+ mixed, \d+ negative$/,
-      );
-      expect(within(card).getByText(total + " reports")).toBeTruthy();
-    }
-    for (const { label, href } of reports.sources) {
+    expect(within(card).getByRole("img").getAttribute("aria-label")).toMatch(
+      /^\d+ positive, \d+ mixed, \d+ negative$/,
+    );
+    expect(within(card).getByText(totalFor(name) + " reports")).toBeTruthy();
+    for (const { label } of feedbackFor(undefined, name)?.sources ?? [])
       expect(card.textContent).toContain(label);
-      if (href)
-        expect(
-          within(card).getByRole("link", { name: label }).getAttribute("href"),
-        ).toBe(href);
-    }
+  },
+);
+it.each(products.filter((name) => totalFor(name) < 20))(
+  "shows no bar for %s",
+  async (name) => {
+    const { container: card } = await showFeedback(name);
+    expect(within(card).queryByRole("img")).toBeNull();
+    expect(
+      within(card).getByText(/^(\d+ reports?|Not enough reviews yet)$/),
+    ).toBeTruthy();
   },
 );
 
@@ -171,11 +170,12 @@ it("counts bug reports and support posts apart from user feedback", async () => 
       { label: "Hacker News", counts: [20, 10, 10] },
       { label: "Bluesky", counts: [0, 0, 3] },
     ],
+    bugReports: { Reddit: 66 },
   });
   expect(feedbackSummary(reports)).toEqual({
     counts: [20, 10, 13],
     text: "43 reports",
-    plus: "plus 40 bug reports on GitHub and 1 support post on Adobe Community, which we don’t score",
+    plus: "plus 66 reports from app makers’ own communities on Reddit, 40 bug reports on GitHub and 1 support post on Adobe Community, which we don’t score",
   });
   expect(benchmarkFeedback(reports.sources)).toEqual({ total: 40, score: 63 });
   expect(
