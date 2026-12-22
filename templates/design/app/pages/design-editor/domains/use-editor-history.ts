@@ -140,6 +140,7 @@ export function useEditorHistory({ editorCore }: { editorCore: EditorCore }) {
     minimalUiByDefault,
     minimalUiLocked,
     mode,
+    hostChat,
   } = editorCore;
 
   const hostChatGeneratingRef = useRef(false);
@@ -189,9 +190,16 @@ export function useEditorHistory({ editorCore }: { editorCore: EditorCore }) {
   const [applyingViaHost, setApplyingViaHost] = useState(false);
   const [designLeftPanel, setDesignLeftPanel] =
     useState<DesignLeftPanel | null>(DEFAULT_DESIGN_LEFT_PANEL);
-  const activeLeftPanel = visibleLeftPanel(mode, designLeftPanel);
+  const activeLeftPanel = visibleLeftPanel(
+    mode,
+    designLeftPanel,
+    true,
+    hostChat,
+  );
   const editorModeRef = useRef(mode);
   editorModeRef.current = mode;
+  const hostChatRef = useRef(hostChat);
+  hostChatRef.current = hostChat;
   const setActiveLeftPanelState = useCallback(
     (next: SetStateAction<DesignLeftPanel | null>) => {
       setDesignLeftPanel((current) =>
@@ -199,6 +207,7 @@ export function useEditorHistory({ editorCore }: { editorCore: EditorCore }) {
           editorModeRef.current,
           current,
           typeof next === "function" ? next(current) : next,
+          hostChatRef.current,
         ),
       );
     },

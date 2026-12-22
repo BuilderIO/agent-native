@@ -536,6 +536,7 @@ export default function EditorToolbar({
                       : err instanceof Error
                         ? err.message
                         : t("editorToolbar.importFailedDescription"),
+          t("home.importMenu.unsupportedFileType"),
         ),
       });
     } finally {

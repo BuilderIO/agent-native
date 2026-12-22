@@ -1,0 +1,404 @@
+diff --git a/packages/excalidraw/components/Dialog.tsx b/packages/excalidraw/components/Dialog.tsx
+--- a/packages/excalidraw/components/Dialog.tsx
++++ b/packages/excalidraw/components/Dialog.tsx
+@@ -1,5 +1,5 @@
+ import clsx from "clsx";
+-import React, { useEffect, useState } from "react";
++import React, { useEffect, useRef, useState } from "react";
+ import { useCallbackRefState } from "../hooks/useCallbackRefState";
+ import {
+   useExcalidrawContainer,
+@@ -47,7 +47,7 @@ function getDialogSize(size: DialogSize): number {
+ export const Dialog = (props: DialogProps) => {
+   const [islandNode, setIslandNode] = useCallbackRefState<HTMLDivElement>();
+   const [lastActiveElement] = useState(document.activeElement);
+-  const { id } = useExcalidrawContainer();
++  const { id, container: excalidrawContainer } = useExcalidrawContainer();
+   const isFullscreen = useDevice().viewport.isMobile;
+ 
+   useEffect(() => {
+@@ -61,6 +61,10 @@ export const Dialog = (props: DialogProps) => {
+       if (focusableElements.length > 0 && props.autofocus !== false) {
+         // If there's an element other than close, focus it.
+         (focusableElements[1] || focusableElements[0]).focus();
++      } else if (props.autofocus !== false) {
++        // A text-only dialog still has to take focus. Otherwise Escape reaches
++        // whatever sits behind it, such as the Export dialog under an error.
++        islandNode.closest<HTMLElement>(".Modal__content")?.focus();
+       }
+     });
+ 
+@@ -97,9 +101,47 @@ export const Dialog = (props: DialogProps) => {
+     setAppState({ openMenu: null });
+     setIsLibraryMenuOpen(false);
+     (lastActiveElement as HTMLElement).focus();
++    // If that element is gone, focus would stay in this closing dialog or fall to the page, and
++    // keys like Escape and undo would stop working until a click.
++    const { activeElement } = document;
++    if (
++      !activeElement ||
++      activeElement === document.body ||
++      islandNode?.contains(activeElement)
++    ) {
++      excalidrawContainer?.focus();
++    }
+     props.onCloseRequest();
+   };
+ 
++  const onCloseRef = useRef(onClose);
++  onCloseRef.current = onClose;
++
++  // A busy control that gets disabled drops focus to the page, and the Modal only hears Escape
++  // from inside itself. Let the topmost dialog close on Escape while focus sits outside every
++  // modal.
++  useEffect(() => {
++    if (!islandNode) {
++      return;
++    }
++    const handleEscape = (event: KeyboardEvent) => {
++      if (event.key !== KEYS.ESCAPE) {
++        return;
++      }
++      const { activeElement } = document;
++      if (activeElement?.closest(".Modal")) {
++        return;
++      }
++      const modals = document.querySelectorAll(".Modal");
++      if (modals[modals.length - 1]?.contains(islandNode)) {
++        event.preventDefault();
++        onCloseRef.current();
++      }
++    };
++    document.addEventListener("keydown", handleEscape);
++    return () => document.removeEventListener("keydown", handleEscape);
++  }, [islandNode]);
++
+   return (
+     <Modal
+       className={clsx("Dialog", props.className, {
+diff --git a/packages/excalidraw/components/ErrorDialog.tsx b/packages/excalidraw/components/ErrorDialog.tsx
+--- a/packages/excalidraw/components/ErrorDialog.tsx
++++ b/packages/excalidraw/components/ErrorDialog.tsx
+@@ -1,4 +1,4 @@
+-import React, { useState } from "react";
++import React, { useRef, useState } from "react";
+ import { t } from "../i18n";
+ 
+ import { Dialog } from "./Dialog";
+@@ -13,6 +13,8 @@ export const ErrorDialog = ({
+ }) => {
+   const [modalIsShown, setModalIsShown] = useState(!!children);
+   const { container: excalidrawContainer } = useExcalidrawContainer();
++  const contentRef = useRef<HTMLDivElement>(null);
++  const [lastActiveElement] = useState(document.activeElement);
+ 
+   const handleClose = React.useCallback(() => {
+     setModalIsShown(false);
+@@ -20,9 +22,26 @@ export const ErrorDialog = ({
+     if (onClose) {
+       onClose();
+     }
++    // Another dialog can still be open beneath this one, such as Export. Focus goes back
++    // inside it, so Escape closes it next. Only with nothing left open does it go to the board.
++    const ours = contentRef.current?.closest(".Modal");
++    const remaining = Array.from(
++      document.querySelectorAll<HTMLElement>(".Modal"),
++    ).filter((modal) => modal !== ours);
++    const below = remaining[remaining.length - 1];
++    if (below) {
++      const target =
++        lastActiveElement instanceof HTMLElement &&
++        lastActiveElement.isConnected &&
++        below.contains(lastActiveElement)
++          ? lastActiveElement
++          : below.querySelector<HTMLElement>(".Modal__content");
++      target?.focus();
++      return;
++    }
+     // TODO: Fix the A11y issues so this is never needed since we should always focus on last active element
+     excalidrawContainer?.focus();
+-  }, [onClose, excalidrawContainer]);
++  }, [onClose, excalidrawContainer, lastActiveElement]);
+ 
+   return (
+     <>
+@@ -32,7 +51,9 @@ export const ErrorDialog = ({
+           onCloseRequest={handleClose}
+           title={t("errorDialog.title")}
+         >
+-          <div style={{ whiteSpace: "pre-wrap" }}>{children}</div>
++          <div ref={contentRef} style={{ whiteSpace: "pre-wrap" }}>
++            {children}
++          </div>
+         </Dialog>
+       )}
+     </>
+diff --git a/packages/excalidraw/components/App.tsx b/packages/excalidraw/components/App.tsx
+--- a/packages/excalidraw/components/App.tsx
++++ b/packages/excalidraw/components/App.tsx
+@@ -1838,11 +1838,18 @@ class App extends React.Component<AppProps, AppState> {
+     });
+   };
+ 
++  private exportInFlight = false;
++
+   public onExportImage = async (
+     type: keyof typeof EXPORT_IMAGE_TYPES,
+     elements: ExportedElements,
+     opts: { exportingFrame: ExcalidrawFrameLikeElement | null },
+   ) => {
++    // A second click while the first export is still saving would save again.
++    if (this.exportInFlight) {
++      return;
++    }
++    this.exportInFlight = true;
+     trackEvent("export", type, "ui");
+     const fileHandle = await exportCanvas(
+       type,
+@@ -1860,6 +1867,9 @@ class App extends React.Component<AppProps, AppState> {
+       .catch((error) => {
+         console.error(error);
+         this.setState({ errorMessage: error.message });
++      })
++      .finally(() => {
++        this.exportInFlight = false;
+       });
+ 
+     if (
+@@ -4384,7 +4394,12 @@ class App extends React.Component<AppProps, AppState> {
+         this.scene.triggerUpdate();
+ 
+         event.preventDefault();
+-      } else if (event.key === KEYS.ENTER) {
++      } else if (
++        event.key === KEYS.ENTER &&
++        // Enter on a dialog control must not edit the shape behind the dialog.
++        !this.state.openDialog &&
++        !(event.target instanceof Element && event.target.closest(".Modal"))
++      ) {
+         const selectedElements = this.scene.getSelectedElements(this.state);
+         if (selectedElements.length === 1) {
+           const selectedElement = selectedElements[0];
+@@ -4469,7 +4484,13 @@ class App extends React.Component<AppProps, AppState> {
+           event.stopPropagation();
+         }
+       }
+-      if (event.key === KEYS.SPACE && gesture.pointers.size === 0) {
++      if (
++        event.key === KEYS.SPACE &&
++        gesture.pointers.size === 0 &&
++        // Space on a dialog control activates it. It must not start panning behind the dialog.
++        !this.state.openDialog &&
++        !(event.target instanceof Element && event.target.closest(".Modal"))
++      ) {
+         isHoldingSpace = true;
+         setCursor(this.interactiveCanvas, CURSOR_TYPE.GRAB);
+         event.preventDefault();
+diff --git a/packages/excalidraw/components/Switch.tsx b/packages/excalidraw/components/Switch.tsx
+--- a/packages/excalidraw/components/Switch.tsx
++++ b/packages/excalidraw/components/Switch.tsx
+@@ -29,6 +29,9 @@ export const Switch = ({
+         onChange={() => onChange(!checked)}
+         onKeyDown={(event) => {
+           if (event.key === " ") {
++            // The key toggles here. Without this the browser also clicks on key up and the
++            // switch flips straight back.
++            event.preventDefault();
+             onChange(!checked);
+           }
+         }}
+diff --git a/packages/excalidraw/tests/errorDialogKeyboard.test.tsx b/packages/excalidraw/tests/errorDialogKeyboard.test.tsx
+new file mode 100644
+--- /dev/null
++++ b/packages/excalidraw/tests/errorDialogKeyboard.test.tsx
+@@ -0,0 +1,190 @@
++import React from "react";
++import { vi } from "vitest";
++import { Excalidraw } from "../index";
++import { exportCanvas } from "../data";
++import { KEYS } from "../keys";
++import { Keyboard, UI } from "./helpers/ui";
++import { act, fireEvent, render, waitFor } from "./test-utils";
++
++vi.mock("../data", async (importOriginal) => ({
++  ...(await importOriginal<typeof import("../data")>()),
++  exportCanvas: vi.fn(),
++}));
++
++const { h } = window;
++
++describe("error dialog keyboard", () => {
++  it("closes the error before the Export dialog behind it, then returns focus to the board for undo", async () => {
++    const { container } = await render(
++      <Excalidraw handleKeyboardGlobally={true} />,
++    );
++    const rect = UI.createElement("rectangle", { size: 100 });
++    expect(rect.isDeleted).toBe(false);
++
++    act(() => {
++      h.setState({ openDialog: { name: "imageExport" } });
++    });
++    const exportDialog = await waitFor(() => {
++      const dialog = document.querySelector<HTMLElement>(".ImageExportModal");
++      expect(dialog).not.toBeNull();
++      return dialog!.closest<HTMLElement>(".Modal")!;
++    });
++    // The failed save leaves focus where the click was, inside the Export dialog.
++    exportDialog.querySelector<HTMLElement>("button")!.focus();
++    act(() => {
++      h.setState({ errorMessage: "Could not save the file" });
++    });
++
++    const errorDialog = await waitFor(() => {
++      const dialog = Array.from(
++        document.querySelectorAll<HTMLElement>(".Modal"),
++      ).find((modal) => modal.textContent?.includes("Could not save the file"));
++      expect(dialog).toBeDefined();
++      return dialog!;
++    });
++    await waitFor(() =>
++      expect(errorDialog.contains(document.activeElement)).toBe(true),
++    );
++
++    fireEvent.keyDown(document.activeElement!, { key: KEYS.ESCAPE });
++    await waitFor(() => expect(h.state.errorMessage).toBeNull());
++    expect(errorDialog.isConnected).toBe(false);
++    expect(exportDialog.isConnected).toBe(true);
++    expect(h.state.openDialog).toEqual({ name: "imageExport" });
++    // Focus is back inside the Export dialog, so the next Escape reaches it.
++    expect(exportDialog.contains(document.activeElement)).toBe(true);
++
++    fireEvent.keyDown(document.activeElement!, { key: KEYS.ESCAPE });
++    await waitFor(() => expect(h.state.openDialog).toBeNull());
++    expect(exportDialog.isConnected).toBe(false);
++    // No click: focus is on the board, so undo works.
++    expect(container.contains(document.activeElement)).toBe(true);
++
++    Keyboard.undo();
++    expect(rect.isDeleted).toBe(true);
++  });
++
++  it("still closes Export on Escape when a slow save disables its button and focus drops to the page", async () => {
++    const { container } = await render(
++      <Excalidraw handleKeyboardGlobally={true} />,
++    );
++    const rect = UI.createElement("rectangle", { size: 100 });
++
++    act(() => {
++      h.setState({ openDialog: { name: "imageExport" } });
++    });
++    const exportDialog = await waitFor(() => {
++      const dialog = document.querySelector<HTMLElement>(".ImageExportModal");
++      expect(dialog).not.toBeNull();
++      return dialog!.closest<HTMLElement>(".Modal")!;
++    });
++    // The busy Export button is disabled during the save, and the browser drops its focus.
++    await waitFor(() =>
++      expect(exportDialog.contains(document.activeElement)).toBe(true),
++    );
++    const busy = document.activeElement as HTMLButtonElement;
++    busy.blur();
++    busy.disabled = true;
++    expect(document.activeElement).toBe(document.body);
++
++    fireEvent.keyDown(document.body, { key: KEYS.ESCAPE });
++    await waitFor(() => expect(h.state.openDialog).toBeNull());
++    expect(exportDialog.isConnected).toBe(false);
++    // No click: focus is back on the board, so undo works.
++    expect(container.contains(document.activeElement)).toBe(true);
++    Keyboard.undo();
++    expect(rect.isDeleted).toBe(true);
++  });
++
++  it("does not edit the selected shape when Enter hits a button in the Export dialog", async () => {
++    await render(<Excalidraw handleKeyboardGlobally={true} />);
++    const rect = UI.createElement("rectangle", { size: 100 });
++    act(() => {
++      h.setState({ openDialog: { name: "imageExport" } });
++    });
++    const exportDialog = await waitFor(() => {
++      const dialog = document.querySelector<HTMLElement>(".ImageExportModal");
++      expect(dialog).not.toBeNull();
++      return dialog!.closest<HTMLElement>(".Modal")!;
++    });
++    expect(h.state.selectedElementIds[rect.id]).toBe(true);
++    const button = exportDialog.querySelector<HTMLElement>("button")!;
++    button.focus();
++    fireEvent.keyDown(button, { key: KEYS.ENTER });
++    expect(h.state.editingTextElement).toBeNull();
++    expect(
++      h.elements.filter((element) => element.type === "text"),
++    ).toHaveLength(0);
++    // The same key on the board still starts editing the shape's text.
++    act(() => {
++      h.setState({ openDialog: null });
++    });
++    fireEvent.keyDown(document.body, { key: KEYS.ENTER });
++    expect(h.state.editingTextElement).not.toBeNull();
++  });
++
++  it("starts only one export while the first is still pending", async () => {
++    await render(<Excalidraw handleKeyboardGlobally={true} />);
++    UI.createElement("rectangle", { size: 100 });
++    let finish: (value: null) => void = () => {};
++    vi.mocked(exportCanvas).mockClear();
++    vi.mocked(exportCanvas).mockImplementation(
++      () => new Promise((resolve) => (finish = resolve)),
++    );
++    const run = () =>
++      h.app.onExportImage("png", h.elements as never, { exportingFrame: null });
++    const calls = [run(), run(), run()];
++    expect(exportCanvas).toHaveBeenCalledTimes(1);
++    finish(null);
++    await Promise.all(calls);
++    vi.mocked(exportCanvas).mockResolvedValue(null as never);
++    await run().catch(() => {});
++    expect(exportCanvas).toHaveBeenCalledTimes(2);
++  });
++
++  it("lets Space activate a focused button in the Export dialog, and still pans on the board", async () => {
++    await render(<Excalidraw handleKeyboardGlobally={true} />);
++    UI.createElement("rectangle", { size: 100 });
++    act(() => {
++      h.setState({ openDialog: { name: "imageExport" } });
++    });
++    const exportDialog = await waitFor(() => {
++      const dialog = document.querySelector<HTMLElement>(".ImageExportModal");
++      expect(dialog).not.toBeNull();
++      return dialog!.closest<HTMLElement>(".Modal")!;
++    });
++    const button = exportDialog.querySelector<HTMLElement>("button")!;
++    button.focus();
++    // fireEvent returns false when the key's default action was cancelled. A cancelled Space
++    // never clicks the button.
++    expect(fireEvent.keyDown(button, { key: KEYS.SPACE })).toBe(true);
++    fireEvent.keyUp(button, { key: KEYS.SPACE });
++    act(() => {
++      h.setState({ openDialog: null });
++    });
++    expect(fireEvent.keyDown(document.body, { key: KEYS.SPACE })).toBe(false);
++    fireEvent.keyUp(document.body, { key: KEYS.SPACE });
++  });
++
++  it("cancels Space on an Export dialog switch so it toggles once, and leaves Space on buttons alone", async () => {
++    await render(<Excalidraw handleKeyboardGlobally={true} />);
++    UI.createElement("rectangle", { size: 100 });
++    act(() => {
++      h.setState({ openDialog: { name: "imageExport" } });
++    });
++    const exportDialog = await waitFor(() => {
++      const dialog = document.querySelector<HTMLElement>(".ImageExportModal");
++      expect(dialog).not.toBeNull();
++      return dialog!.closest<HTMLElement>(".Modal")!;
++    });
++    const toggle = exportDialog.querySelector<HTMLInputElement>(
++      ".Switch input[type='checkbox']",
++    )!;
++    const before = toggle.checked;
++    // A cancelled key down keeps the browser from clicking again on key up.
++    expect(fireEvent.keyDown(toggle, { key: KEYS.SPACE })).toBe(false);
++    await waitFor(() => expect(toggle.checked).toBe(!before));
++    const button = exportDialog.querySelector<HTMLElement>("button")!;
++    expect(fireEvent.keyDown(button, { key: KEYS.SPACE })).toBe(true);
++  });
++});

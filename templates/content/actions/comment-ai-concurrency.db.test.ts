@@ -5,7 +5,7 @@ import { join } from "node:path";
 import { getDbExec } from "@agent-native/core/db";
 import { createThread, runWithRequestContext } from "@agent-native/core/server";
 import { backgroundAgentTurnIdForReceipt } from "@agent-native/core/shared";
-import { and, eq } from "drizzle-orm";
+import { eq } from "drizzle-orm";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 
 import { knownLossTest } from "../acceptance/known-loss";
@@ -78,7 +78,9 @@ function runOperation<T>(
 
 async function insertRoot(id: string, content: string) {
   const now = new Date().toISOString();
-  await getDb().insert(schema.documentComments).values({
+  const { seedDocumentComments } =
+    await import("../server/lib/document-comment-mirror.test-fixture.js");
+  await seedDocumentComments({
     id,
     ownerEmail: OWNER,
     documentId: DOCUMENT_ID,
@@ -90,6 +92,20 @@ async function insertRoot(id: string, content: string) {
     createdAt: now,
     updatedAt: now,
   });
+}
+
+async function answersTo(rootId: string) {
+  const { storedComments } =
+    await import("../server/lib/document-comment-mirror.test-fixture.js");
+  return storedComments(
+    (comment) => comment.threadId === rootId && comment.parentId === rootId,
+  );
+}
+
+async function storedComment(id: string) {
+  const fixture =
+    await import("../server/lib/document-comment-mirror.test-fixture.js");
+  return fixture.storedComment(id);
 }
 
 async function bindTurn(operationId: string) {
@@ -120,7 +136,9 @@ beforeAll(async () => {
 beforeEach(async () => {
   await getDb().delete(schema.commentAiAttempts);
   await getDb().delete(schema.commentAiRequests);
-  await getDb().delete(schema.documentComments);
+  const { clearComments } =
+    await import("../server/lib/document-comment-mirror.test-fixture.js");
+  await clearComments();
   await getDb().delete(schema.documentShares);
   await getDb().delete(schema.documentEditReceipts);
   await getDb().delete(schema.documentBodyIntents);
@@ -320,10 +338,11 @@ describe("comment AI operation isolation", () => {
     const started = await asUser(() =>
       commentAi.startCommentAiRequest(startArgs(OP_A, ROOT_A)),
     );
-    await getDb()
-      .update(schema.documentComments)
-      .set({ content: "Please change a different sentence" })
-      .where(eq(schema.documentComments.id, ROOT_A));
+    const { changeDocumentComment } =
+      await import("../server/lib/document-comment-mirror.test-fixture.js");
+    await changeDocumentComment(ROOT_A, {
+      content: "Please change a different sentence",
+    });
 
     await expect(
       runOperation(OP_A, started.agentThreadId, async () => {
@@ -347,7 +366,9 @@ describe("comment AI operation isolation", () => {
       commentAi.startCommentAiRequest(startArgs(OP_A, ROOT_A)),
     );
     const now = new Date().toISOString();
-    await getDb().insert(schema.documentComments).values({
+    const { seedDocumentComments } =
+      await import("../server/lib/document-comment-mirror.test-fixture.js");
+    await seedDocumentComments({
       id: "comment-ai-human-reply",
       ownerEmail: OWNER,
       documentId: DOCUMENT_ID,
@@ -699,15 +720,7 @@ describe("operation-scoped refresh and commits", () => {
       model: "openai/gpt-5.6-sol",
       result: { commentId: expect.any(String) },
     });
-    const replies = await getDb()
-      .select()
-      .from(schema.documentComments)
-      .where(
-        and(
-          eq(schema.documentComments.threadId, ROOT_A),
-          eq(schema.documentComments.parentId, ROOT_A),
-        ),
-      );
+    const replies = await answersTo(ROOT_A);
     expect(replies).toHaveLength(1);
     expect(replies[0]).toMatchObject({
       content: "Fresh answer",
@@ -724,17 +737,7 @@ describe("operation-scoped refresh and commits", () => {
       status: "replied",
       result: { commentId: replies[0].id },
     });
-    expect(
-      await getDb()
-        .select()
-        .from(schema.documentComments)
-        .where(
-          and(
-            eq(schema.documentComments.threadId, ROOT_A),
-            eq(schema.documentComments.parentId, ROOT_A),
-          ),
-        ),
-    ).toHaveLength(1);
+    expect(await answersTo(ROOT_A)).toHaveLength(1);
   });
 
   it("stops automatic refresh after two reasoning attempts", async () => {
@@ -993,11 +996,7 @@ describe("operation-scoped refresh and commits", () => {
           .from(schema.commentAiRequests)
           .where(eq(schema.commentAiRequests.id, OP_B))
           .then((rows) => rows[0]),
-        getDb()
-          .select()
-          .from(schema.documentComments)
-          .where(eq(schema.documentComments.id, ROOT_B))
-          .then((rows) => rows[0]),
+        storedComment(ROOT_B),
       ]);
       expect(request).toMatchObject({
         status: "needs-review",
@@ -1103,15 +1102,7 @@ describe("operation-scoped refresh and commits", () => {
       .where(eq(schema.documents.id, DOCUMENT_ID));
     expect(document.content).toBe("Alpha recovered. Beta two.");
     expect(document.bodyRevision).toBe(2);
-    const receipts = await getDb()
-      .select()
-      .from(schema.documentComments)
-      .where(
-        and(
-          eq(schema.documentComments.threadId, ROOT_A),
-          eq(schema.documentComments.parentId, ROOT_A),
-        ),
-      );
+    const receipts = await answersTo(ROOT_A);
     expect(receipts).toHaveLength(1);
     expect(receipts[0]).toMatchObject({
       id: completed.result?.commentId,

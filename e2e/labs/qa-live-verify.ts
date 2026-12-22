@@ -11,6 +11,7 @@ import {
 import { readCalendarSettingsFocus } from "./qa-calendar-focus.ts";
 import {
   formatQaEmailLinkFailure,
+  formatQaSetupFailure,
   LABS_QA_ORIGIN,
   labsQaEmailLink,
   QaSignInError,
@@ -20,7 +21,17 @@ import {
   type QaEmailLinkFailureStage,
   type SignInStage,
 } from "./qa-email-link.ts";
-import { runQaHistoryNavigation } from "./qa-history-navigation.ts";
+import { expectQaText } from "./qa-fixture-title.ts";
+import {
+  normalizeQaTargetRoute,
+  runQaHistoryNavigation,
+  waitForQaUrl,
+} from "./qa-history-navigation.ts";
+import {
+  MAIL_SNIPPETS_LAB_KEY,
+  needsMailSnippetsLab,
+  planSnippetsLab,
+} from "./qa-mail-snippets-lab.ts";
 import {
   assertReadOnlyQaTarget,
   allowsReadOnlyQaRequest,
@@ -513,7 +524,7 @@ async function runStep(page: Page, step: Step): Promise<void> {
   }
   const s = interpolate(step);
   if ("goto" in s) {
-    await page.goto(qaAppUrl(appBase, target.app, s.goto), {
+    await page.goto(qaAppUrl(appBase, target, s.goto), {
       waitUntil: "domcontentloaded",
       timeout: 60_000,
     });
@@ -528,16 +539,26 @@ async function runStep(page: Page, step: Step): Promise<void> {
   } else if ("reload" in s)
     await page.reload({ waitUntil: "domcontentloaded", timeout: 60_000 });
   else if ("expectUrl" in s)
-    await page.waitForURL((url) => url.href.includes(s.expectUrl), {
-      timeout: 20_000,
-    });
+    await waitForQaUrl(
+      page,
+      target.app,
+      normalizeQaTargetRoute(target.app, s.expectUrl),
+      origin,
+    );
   else if ("fill" in s)
     await page.locator(s.fill).first().fill(s.value, { timeout: 20_000 });
   else if ("expectText" in s)
-    await page
-      .getByText(s.expectText)
-      .first()
-      .waitFor({ state: "visible", timeout: 20_000 });
+    await expectQaText(
+      target.app,
+      page.url(),
+      s.expectText,
+      () =>
+        page
+          .getByText(s.expectText)
+          .first()
+          .waitFor({ state: "visible", timeout: 20_000 }),
+      (input) => callAction(page, "search-documents", input, "GET"),
+    );
   else if ("expectVisible" in s)
     await page
       .locator(s.expectVisible)
@@ -711,7 +732,7 @@ async function main() {
   let activePage: Page | undefined;
   let sessionId: string | undefined;
   let failure: string | undefined;
-  let setupStage: QaEmailLinkFailureStage = "prepare the QA browser";
+  let setupStage: QaEmailLinkFailureStage = "prepare the QA user";
   let identityVerified = false;
   const cleanups: (() => Promise<void>)[] = [];
   try {
@@ -781,8 +802,39 @@ async function main() {
     await timed(signInLabel, () => signIn(page));
     identityVerified = true;
     signingIn = false;
+    if (needsMailSnippetsLab(target)) {
+      await timed(`enable lab ${MAIL_SNIPPETS_LAB_KEY}`, async () => {
+        const labStates = readOnlyMode
+          ? {
+              [MAIL_SNIPPETS_LAB_KEY]: {
+                enabled: (
+                  await callAction<Record<string, boolean>>(
+                    page,
+                    "get-labs",
+                    {},
+                    "GET",
+                  )
+                )[MAIL_SNIPPETS_LAB_KEY],
+                source: "read-only",
+              },
+            }
+          : await callAction(page, "get-lab-states", {}, "GET");
+        const plan = planSnippetsLab(labStates, { readOnly: readOnlyMode });
+        if (!plan.enable) return;
+        cleanups.push(async () => {
+          await callAction(page, "set-lab", {
+            key: MAIL_SNIPPETS_LAB_KEY,
+            enabled: plan.restore,
+          });
+        });
+        await callAction(page, "set-lab", {
+          key: MAIL_SNIPPETS_LAB_KEY,
+          enabled: true,
+        });
+      });
+    }
     await timed("open app", async () => {
-      await page.goto(qaAppUrl(appBase, target.app, target.path ?? "/"), {
+      await page.goto(qaAppUrl(appBase, target, target.path), {
         waitUntil: "domcontentloaded",
         timeout: 60_000,
       });
@@ -860,7 +912,9 @@ async function main() {
     failure =
       emailLinkMode && !identityVerified && !signInFailed
         ? formatQaEmailLinkFailure(setupStage)
-        : detail;
+        : steps.length === 0
+          ? formatQaSetupFailure(setupStage, err)
+          : detail;
     const page = activePage;
     if (page && (!emailLinkMode || identityVerified))
       await shot(page, "failure").catch((shotErr: unknown) => {

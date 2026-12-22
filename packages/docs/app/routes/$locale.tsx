@@ -7,18 +7,23 @@ import {
   sitePathForLocale,
 } from "../components/docs-locale";
 
-export function loader({ params, url }: LoaderFunctionArgs) {
+function loadLocale({ params, url }: LoaderFunctionArgs) {
   const locale = docsLocaleFromSegment(params.locale);
   if (!locale) {
     throw new Response("Not Found", { status: 404 });
   }
   if (locale === DEFAULT_DOCS_LOCALE) {
+    const pathname = sitePathForLocale(url.pathname, DEFAULT_DOCS_LOCALE);
     throw withSsrHtmlContentType(
-      redirect(sitePathForLocale(url.pathname, DEFAULT_DOCS_LOCALE), 301),
+      redirect(`${pathname}${url.search}${url.hash}`, 301),
+      { varyByQuery: true },
     );
   }
   return null;
 }
+
+export const loader = loadLocale;
+export const clientLoader = loadLocale;
 
 export default function LocalizedSiteLayout() {
   return <Outlet />;

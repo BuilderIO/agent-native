@@ -1524,6 +1524,132 @@ function removeWorkspaceOnlyTemplateWiring(appDir: string): void {
     changed = true;
   }
   if (changed) fs.writeFileSync(pkgPath, JSON.stringify(pkg, null, 2) + "\n");
+  removeMonorepoOnlyTestFiles(appDir);
+}
+
+const SOURCE_FILE = /\.[cm]?tsx?$/;
+const RELATIVE_SPECIFIER =
+  /(?:\bfrom\s*|\bimport\s*\(?\s*|\brequire\s*\(\s*|\bvi\.(?:mock|doMock|importActual)\s*\(\s*)["'](\.{1,2}\/[^"']+)["']/g;
+// Any quoted relative path, such as Playwright's `globalSetup: "./setup.ts"`.
+const RELATIVE_PATH_LITERAL = /["'](\.{1,2}\/[^"'\s]+)["']/g;
+
+function isTestOnlyPath(relPath: string): boolean {
+  const parts = relPath.split(path.sep);
+  return (
+    /\.(?:spec|test|test-fixture)\.[cm]?tsx?$/.test(relPath) ||
+    parts.includes("e2e") ||
+    parts[0] === "scripts" ||
+    /^playwright\.config\.[cm]?ts$/.test(path.basename(relPath))
+  );
+}
+
+function listSourceFiles(dir: string, out: string[] = []): string[] {
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (entry.name === "node_modules" || entry.name === ".git") continue;
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) listSourceFiles(full, out);
+    else if (entry.isFile() && SOURCE_FILE.test(entry.name)) out.push(full);
+  }
+  return out;
+}
+
+function sourceFileCandidates(resolved: string): string[] {
+  const stem = resolved.replace(/\.[cm]?jsx?$/, "");
+  return [
+    resolved,
+    ...[".ts", ".tsx", ".mts", ".cts"].map((ext) => stem + ext),
+    path.join(resolved, "index.ts"),
+    path.join(resolved, "index.tsx"),
+  ];
+}
+
+// First-party template tests and scripts may import sibling templates or
+// monorepo packages by relative path. Those files cannot resolve outside the
+// monorepo, so a scaffold drops them, plus anything that imports them; a
+// runtime file doing the same is a template bug and fails the scaffold.
+function removeMonorepoOnlyTestFiles(appDir: string): void {
+  const root = path.resolve(appDir);
+  const files = listSourceFiles(root);
+  const imports = new Map<string, string[]>();
+  const sources = new Map<string, string>();
+  const removed = new Set<string>();
+  const appPath = (file: string) =>
+    path.relative(root, file).split(path.sep).join("/");
+  const resolveAll = (file: string, source: string, pattern: RegExp) =>
+    [...source.matchAll(pattern)].flatMap(([, specifier]) =>
+      specifier ? [path.resolve(path.dirname(file), specifier)] : [],
+    );
+  for (const file of files) {
+    const source = fs.readFileSync(file, "utf-8");
+    if (
+      resolveAll(file, source, RELATIVE_SPECIFIER).some((target) =>
+        path.relative(root, target).startsWith(".."),
+      )
+    ) {
+      removed.add(file);
+    }
+    imports.set(file, resolveAll(file, source, RELATIVE_PATH_LITERAL));
+    sources.set(file, source);
+  }
+  let grew = removed.size > 0;
+  while (grew) {
+    grew = false;
+    for (const [file, specifiers] of imports) {
+      if (removed.has(file)) continue;
+      // Tests and scripts spawn entrypoints named from the app root, e.g.
+      // "scripts/x.ts"; app code may list such paths as plain data.
+      const source = sources.get(file) ?? "";
+      if (
+        specifiers.some((target) =>
+          sourceFileCandidates(target).some((candidate) =>
+            removed.has(candidate),
+          ),
+        ) ||
+        (isTestOnlyPath(path.relative(root, file)) &&
+          [...removed].some((gone) => source.includes(appPath(gone))))
+      ) {
+        removed.add(file);
+        grew = true;
+      }
+    }
+  }
+  const runtime = [...removed]
+    .map((file) => path.relative(root, file))
+    .filter((relPath) => !isTestOnlyPath(relPath));
+  if (runtime.length > 0) {
+    throw new Error(
+      `Template source imports files outside the app, so it cannot run once scaffolded: ${runtime.join(", ")}`,
+    );
+  }
+  removeScriptsRunningRemovedFiles(root, [...removed].map(appPath));
+  for (const file of removed) fs.rmSync(file);
+}
+
+// Scripts the app needs to install, build, or run; dev tooling may be dropped.
+const APP_LIFECYCLE_SCRIPT =
+  /^(?:pre|post)?(?:install|prepare|build|dev|start)$/;
+
+function removeScriptsRunningRemovedFiles(
+  appDir: string,
+  removedPaths: string[],
+): void {
+  const pkgPath = path.join(appDir, "package.json");
+  const pkg = JSON.parse(fs.readFileSync(pkgPath, "utf-8"));
+  const scripts: Record<string, string> = pkg.scripts ?? {};
+  const dangling = Object.entries(scripts).filter(([, command]) =>
+    removedPaths.some((removedPath) => command.includes(removedPath)),
+  );
+  if (dangling.length === 0) return;
+  const lifecycle = dangling.filter(([name]) =>
+    APP_LIFECYCLE_SCRIPT.test(name),
+  );
+  if (lifecycle.length > 0) {
+    throw new Error(
+      `Template ${lifecycle.map(([name]) => `"${name}"`).join(", ")} script runs a file that imports outside the app, so it cannot run once scaffolded.`,
+    );
+  }
+  for (const [name] of dangling) delete scripts[name];
+  fs.writeFileSync(pkgPath, JSON.stringify(pkg, null, 2) + "\n");
 }
 
 /** Copies a bundled template's source tree, resolving template layers. */
@@ -1577,7 +1703,7 @@ function isLocalWorkspaceTemplate(
   if (!fs.existsSync(registry)) return false;
   const data = JSON.parse(fs.readFileSync(registry, "utf8"));
   if (
-    !Array.isArray(data.templates) ||
+    !Array.isArray(data?.templates) ||
     !data.templates.every((entry: unknown) => typeof entry === "string")
   ) {
     throw new Error(`Invalid local template registry: ${registry}`);
@@ -2391,6 +2517,10 @@ function postProcessStandalone(
       "ffmpeg-static": "true",
       "node-pty": "true",
       "tesseract.js": "true",
+      // Toolkit uses WebGPU in the browser. pnpm 11 needs an explicit
+      // decision even for the Node adapter's optional install scripts.
+      '"@vgpu/adapter-node"': "false",
+      webgpu: "false",
     },
   };
   if (templateName !== "headless") {

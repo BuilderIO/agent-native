@@ -1,0 +1,20 @@
+{
+  "utc": "2026-12-19T20:17:17.346Z",
+  "browser": "159.0.8154.6",
+  "cpu": "Apple M4 Max",
+  "files": [
+    {
+      "name": "nuxtui.fig",
+      "bytes": 85671218,
+      "sha256": "add13fd8037ea2d1c3df1e86a224425b0c11dfa093f102a60b9e122ac8ea4361",
+      "trials": [
+        {
+          "i": 0,
+          "FigCraft": {
+            "error": "Error: not a valid FigCraft file: .fig file: message: too many values"
+          }
+        }
+      ]
+    }
+  ]
+}

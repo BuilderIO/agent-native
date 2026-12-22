@@ -1234,6 +1234,62 @@ describe("useCollaborativeDoc connection registry", () => {
     expect(stateVectorFetches).toBe(4);
   });
 
+  it("catches up a doc edited in many sessions without a state vector too long for a URL", async () => {
+    const PROXY_URL_LIMIT = 4096;
+    const server = new Y.Doc();
+    for (let session = 0; session < 600; session += 1) {
+      const editor = new Y.Doc();
+      Y.applyUpdate(editor, Y.encodeStateAsUpdate(server));
+      editor.getText("content").insert(0, "x");
+      Y.applyUpdate(server, Y.encodeStateAsUpdate(editor));
+    }
+    const fullState = () =>
+      new Response(
+        JSON.stringify({
+          state: Buffer.from(Y.encodeStateAsUpdate(server)).toString("base64"),
+        }),
+      );
+    const stateRequests: string[] = [];
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (input: RequestInfo | URL) => {
+        const url = String(input);
+        if (/\/collab\/[^/]+\/state/.test(url)) {
+          stateRequests.push(url);
+          if (url.length > PROXY_URL_LIMIT) {
+            return new Response("", { status: 414 });
+          }
+          return fullState();
+        }
+        if (url.includes("/_agent-native/poll")) {
+          return new Response(JSON.stringify({ version: 1, events: [] }));
+        }
+        return new Response(JSON.stringify({ states: [] }));
+      }),
+    );
+
+    let result: UseCollaborativeDocResult | undefined;
+    mount(
+      <Probe docId="many-sessions-doc" onResult={(next) => (result = next)} />,
+    );
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(0);
+    });
+    server.getText("content").insert(0, "missed ");
+    stateRequests.length = 0;
+    const rendered: UseCollaborativeDocResult | undefined = result;
+    if (!rendered) throw new Error("The collab hook did not render");
+
+    await expect(rendered.requestSync()).resolves.toEqual({
+      status: "synced",
+    });
+    expect(stateRequests).toHaveLength(1);
+    expect(stateRequests[0]).not.toContain("stateVector=");
+    expect(rendered.ydoc?.getText("content").toString()).toBe(
+      server.getText("content").toString(),
+    );
+  });
+
   it.each([
     [
       "403",

@@ -87,6 +87,26 @@ describe("invokeAgent", () => {
     });
   });
 
+  it("returns the task id seen in updates and forwards the timeout recovery option", async () => {
+    const callAgent = vi.fn(async (_url, _prompt, opts) => {
+      opts?.onUpdate?.({ id: "task_fixture" } as never);
+      return "done";
+    });
+    const rt = runtime({ callAgent: callAgent as never });
+
+    const result = await invokeAgent({
+      target: "https://slides.agent-native.test",
+      prompt: "Make a deck",
+      returnRecoverableArtifactsOnTimeout: false,
+      runtime: rt,
+    });
+
+    expect(result.taskId).toBe("task_fixture");
+    expect(callAgent.mock.calls[0]?.[2]).toMatchObject({
+      returnRecoverableArtifactsOnTimeout: false,
+    });
+  });
+
   it("resolves an app id through the existing discovery client", async () => {
     const rt = runtime({
       findAgent: vi.fn(async () => ({
@@ -211,7 +231,7 @@ describe("invokeAgent", () => {
         parts: [{ type: "text" as const, text: "managed result" }],
       },
     }));
-    managedHandlerFactoryMock.mockReturnValueOnce(handler);
+    managedHandlerFactoryMock.mockReturnValue(handler);
     const rt = runtime({
       findAgent: vi.fn(async () => ({
         id: "anthropic-research",
@@ -236,8 +256,17 @@ describe("invokeAgent", () => {
       contextId: "context_fixture",
       runtime: rt,
     });
+    const nextResult = await invokeAgent({
+      target: "anthropic-research",
+      prompt: "Continue this research",
+      userEmail: "alice@example.test",
+      contextId: "context_fixture",
+      runtime: rt,
+    });
 
     expect(result.responseText).toBe("managed result");
+    expect(result.taskId).not.toBe("context_fixture");
+    expect(nextResult.taskId).not.toBe(result.taskId);
     expect(rt.callAgent).not.toHaveBeenCalled();
     expect(managedHandlerFactoryMock).toHaveBeenCalledWith(
       expect.objectContaining({
@@ -253,7 +282,14 @@ describe("invokeAgent", () => {
         parts: [{ type: "text", text: "Research this repository" }],
       },
       expect.objectContaining({
-        taskId: "context_fixture",
+        taskId: result.taskId,
+        contextId: "context_fixture",
+      }),
+    );
+    expect(handler).toHaveBeenCalledTimes(2);
+    expect(handler.mock.calls[1]?.[1]).toEqual(
+      expect.objectContaining({
+        taskId: nextResult.taskId,
         contextId: "context_fixture",
       }),
     );

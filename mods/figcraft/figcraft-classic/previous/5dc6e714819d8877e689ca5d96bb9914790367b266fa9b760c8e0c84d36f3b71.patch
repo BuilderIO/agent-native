@@ -1,0 +1,917 @@
+diff --git a/apps/figcraft-web/src/kept.rs b/apps/figcraft-web/src/kept.rs
+index 4cc8dd27..87978cb0 100644
+--- a/apps/figcraft-web/src/kept.rs
++++ b/apps/figcraft-web/src/kept.rs
+@@ -1,5 +1,6 @@
+ //! What the page keeps across reloads, in the browser's local storage: your name (Preferences ▸
+-//! Your name), so a reload or a later visit joins live sessions and comments as you.
++//! Your name), so a reload or a later visit joins live sessions and comments as you, and whether
++//! the toolbar is the labeled top bar (View ▸ Panels ▸ Classic tools).
+
+ use figcraft_engine::Session;
+ use serde_json::json;
+@@ -14,12 +15,22 @@ pub fn restore_name(session: &mut Session, kept: Option<String>) {
+     }
+ }
+
++/// Put back whether the labeled top toolbar was on. This edition starts with it on (the page
++/// keeps nothing on a first visit); only a page that was left with it off (`0`) starts without.
++pub fn restore_classic(session: &mut Session, kept: Option<String>) {
++    if kept.as_deref() != Some("0")
++        && let Err(e) = session.execute("view.classicTools", &json!({"on": true}))
++    {
++        log::warn!("the kept toolbar wasn't used: {e}");
++    }
++}
++
+ #[cfg(test)]
+ mod tests {
+     use figcraft_engine::Session;
+     use serde_json::json;
+
+-    use super::restore_name;
++    use super::{restore_classic, restore_name};
+
+     /// What one page kept, the next one restores; junk in the storage is cleaned like typing.
+     #[test]
+@@ -36,4 +47,18 @@ mod tests {
+         restore_name(&mut fresh, Some(format!("Bob\u{7}{}", "x".repeat(500))));
+         assert!(fresh.prefs.user_name.starts_with("Bobx") && fresh.prefs.user_name.chars().count() == 64);
+     }
++
++    /// The labeled toolbar starts on, and comes back off with the next page only when the last one had it off.
++    #[test]
++    fn the_classic_toolbar_survives_a_reload() {
++        let mut session = Session::new();
++        restore_classic(&mut session, None);
++        assert!(session.prefs.classic_tools);
++        let mut off = Session::new();
++        restore_classic(&mut off, Some("0".into()));
++        assert!(!off.prefs.classic_tools);
++        let mut on = Session::new();
++        restore_classic(&mut on, Some("1".into()));
++        assert!(on.prefs.classic_tools);
++    }
+ }
+diff --git a/apps/figcraft-web/src/web.rs b/apps/figcraft-web/src/web.rs
+index b741a54a..5cd07103 100644
+--- a/apps/figcraft-web/src/web.rs
++++ b/apps/figcraft-web/src/web.rs
+@@ -11,6 +11,7 @@ const LOADING_ID: &str = "figcraft_loading";
+ const STOPPED_ID: &str = "figcraft_stopped";
+ /// The local storage key your name is kept under ([`crate::kept`]).
+ const NAME_KEY: &str = "figcraft.userName";
++const CLASSIC_KEY: &str = "figcraft.classicTools";
+ /// The local storage key the recovery copies are kept under ([`crate::recovery`]): a JSON list of
+ /// base64 `.figcraft` files.
+ const RECOVERY_KEY: &str = "figcraft.recovery";
+@@ -92,6 +93,7 @@ pub fn start() {
+                         session.prefs.publish_server = server;
+                     }
+                     crate::kept::restore_name(&mut session, local_storage().and_then(|s| s.get_item(NAME_KEY).ok().flatten()));
++                    crate::kept::restore_classic(&mut session, local_storage().and_then(|s| s.get_item(CLASSIC_KEY).ok().flatten()));
+                     // A page that only presents leaves the files the last page kept for the editor, and so
+                     // does a host's page: the host keeps its files, and the copies are the origin's.
+                     let recovered = crate::recovery::reopen(&mut session, app_bridge.is_none() && present.is_none(), take_unsaved);
+@@ -419,11 +421,14 @@ impl Services for WebServices {
+     fn reduce_motion(&self) -> bool {
+         self.reduce_motion.as_ref().is_some_and(web_sys::MediaQueryList::matches)
+     }
+-    /// Only your name is kept ([`crate::kept`]): the rest starts afresh with each page.
++    /// Only your name and the toolbar's look are kept ([`crate::kept`]): the rest starts afresh with each page.
+     fn save_prefs(&mut self, prefs: &figcraft_engine::Prefs) {
+         if let Some(Err(e)) = local_storage().map(|s| s.set_item(NAME_KEY, &prefs.user_name)) {
+             log::warn!("couldn't keep your name: {e:?}");
+         }
++        if let Some(Err(e)) = local_storage().map(|s| s.set_item(CLASSIC_KEY, if prefs.classic_tools { "1" } else { "0" })) {
++            log::warn!("couldn't keep the toolbar: {e:?}");
++        }
+     }
+     /// The browser's language (`navigator.language`).
+     fn system_language(&self) -> Option<String> {
+diff --git a/crates/engine/src/catalog.rs b/crates/engine/src/catalog.rs
+index 84a21001..ebf2af3f 100644
+--- a/crates/engine/src/catalog.rs
++++ b/crates/engine/src/catalog.rs
+@@ -115,6 +115,8 @@ pub static MENU: &[MenuItem] = &[
+     m!("View/Panels", "Show/Hide UI", "view.toggleUi"),
+     // Not counted by `parity` (in `OWN`).
+     m!("View/Panels", "Auto-hide navigation bar", "view.autoHideNavBar"),
++    // Not counted by `parity` (in `OWN`).
++    m!("View/Panels", "Classic tools", "view.classicTools"),
+     // FigCraft's own: the window fills the screen (F11), for setups that hide the taskbar then.
+     m!("View", "Full screen", "view.fullscreen"),
+     m!("View/Panels", "Reset panel widths", "view.panelWidths"),
+@@ -316,7 +318,7 @@ pub fn items() -> impl Iterator<Item = &'static MenuItem> {
+
+ /// Items the parity count leaves out (as it does the `collab.` ones): FigCraft's own, and the
+ /// navigation bar's auto-hide, whose place in the reference menu isn't recorded here.
+-const OWN: [&str; 12] = [
++const OWN: [&str; 13] = [
+     "edit.duplicateAsInstances",
+     "file.exportPrototypeHtml",
+     "file.newFromTemplate",
+@@ -328,6 +330,7 @@ const OWN: [&str; 12] = [
+     "image.editInPhotoCraft",
+     "text.directionAuto",
+     "view.autoHideNavBar",
++    "view.classicTools",
+     "pref.liveDrag",
+ ];
+
+diff --git a/crates/engine/src/cmd/view.rs b/crates/engine/src/cmd/view.rs
+index 762494c1..fc3188da 100644
+--- a/crates/engine/src/cmd/view.rs
++++ b/crates/engine/src/cmd/view.rs
+@@ -70,6 +70,7 @@ pub(crate) fn apply_kept(prefs: &crate::Prefs, v: &mut ViewState) {
+ pub fn checked(s: &Session, id: &str) -> Option<bool> {
+     match id {
+         "view.autoHideNavBar" => return Some(s.prefs.nav_bar_auto_hide),
++        "view.classicTools" => return Some(s.prefs.classic_tools),
+         "pref.liveDrag" => return Some(s.prefs.live_drag),
+         _ => {}
+     }
+@@ -375,7 +376,7 @@ pub fn specs() -> Vec<CommandSpec> {
+         spec!(
+             "view.set",
+             "Set view",
+-            "{zoom?, cx?, cy? (page coordinate at the centre), vw?, vh? (viewport size), bottomInset? (height of the strip the bottom toolbar covers)}",
++            "{zoom?, cx?, cy? (page coordinate at the centre), vw?, vh? (viewport size), bottomInset? (height of the strip the bottom toolbar covers), topInset? (the strip the Classic top bar covers)}",
+             false,
+             |s, p| {
+                 let v = view(s)?;
+@@ -393,6 +394,9 @@ pub fn specs() -> Vec<CommandSpec> {
+                 if let Some(i) = num(p, "bottomInset") {
+                     v.bottom_inset = i.clamp(0.0, 20000.0);
+                 }
++                if let Some(i) = num(p, "topInset") {
++                    v.top_inset = i.clamp(0.0, 20000.0);
++                }
+                 Ok(serde_json::to_value(&*v).unwrap_or(Value::Null))
+             }
+         ),
+@@ -466,6 +470,16 @@ pub fn specs() -> Vec<CommandSpec> {
+                 pref(s, p, |x| &mut x.nav_bar_auto_hide)
+             }
+         ),
++        spec!(
++            "view.classicTools",
++            "Classic tools",
++            "{on?}  the toolbar becomes a labeled bar across the top of the canvas, its menus opening downward, and the art on the canvas stays where it is; kept in the preferences → {on}",
++            false,
++            |s, p| {
++                s.prefs_unsaved = true;
++                pref(s, p, |x| &mut x.classic_tools)
++            }
++        ),
+         spec!("view.fullscreen", "Full screen", "{on?}  the window fills the screen (the desktop app; a no-op headless)", false, |s, p| {
+             s.request_ui("window.fullscreen", json!({"on": boolean(p, "on")}));
+             ok()
+diff --git a/crates/engine/src/prefs.rs b/crates/engine/src/prefs.rs
+index ac80dcd1..a2176e64 100644
+--- a/crates/engine/src/prefs.rs
++++ b/crates/engine/src/prefs.rs
+@@ -70,6 +70,10 @@ pub struct Prefs {
+     /// The navigation bar at the window's edge (Main menu, File, Assets, Variables) hides: the
+     /// canvas takes its width, and it shows over the layers panel while the pointer is at that edge.
+     pub nav_bar_auto_hide: bool,
++    /// Classic tools: the toolbar is a labeled bar across the top of the canvas (its menus open
++    /// downward) instead of the pill at the bottom, with the layers and properties panels at the
++    /// sides as before. Off by default.
++    pub classic_tools: bool,
+     /// How large the whole interface is drawn, relative to the system's display scale: 1.0 is the
+     /// system's own size, 1.25 a quarter larger (kept between [`UI_SCALE_MIN`] and
+     /// [`UI_SCALE_MAX`]). The canvas zoom is separate.
+@@ -224,6 +228,7 @@ impl Default for Prefs {
+             was_default_name: false,
+             reduce_motion: false,
+             nav_bar_auto_hide: false,
++            classic_tools: false,
+             ui_scale: 1.0,
+             auto_save: false,
+             start_on_home: false,
+diff --git a/crates/engine/src/view_behaviour_tests.rs b/crates/engine/src/view_behaviour_tests.rs
+index c470afe1..b35024d1 100644
+--- a/crates/engine/src/view_behaviour_tests.rs
++++ b/crates/engine/src/view_behaviour_tests.rs
+@@ -886,6 +886,41 @@ fn fitting_a_selection_survives_points_lines_extremes_and_junk() {
+     }
+ }
+
++#[test]
++fn zoom_to_selection_stays_clear_of_a_top_toolbar() {
++    // The Classic bar covers the top 68 points of a 1000 by 800 view: the selection fits in the
++    // 732 points below it, with the 40 point margin, centred there (y = 68 + 366 = 434).
++    let mut v = ViewState { vw: 1000.0, vh: 800.0, top_inset: 68.0, ..ViewState::default() };
++    v.fit_selection(Rect::new(0.0, 0.0, 400.0, 400.0), 32.0);
++    assert!((v.zoom - (732.0 - 80.0) / 400.0).abs() < 1e-9, "{}", v.zoom);
++    let (_, top) = v.page_to_screen(0.0, 0.0);
++    let (_, bottom) = v.page_to_screen(400.0, 400.0);
++    assert!(top >= 68.0 + 40.0 - 1e-6 && bottom <= 800.0 - 40.0 + 1e-6, "{top}..{bottom}");
++    assert!(((top + bottom) / 2.0 - 434.0).abs() < 1e-6, "{top}..{bottom}");
++    // A point lands in the middle of the clear area; with no top inset nothing moved.
++    let mut p = ViewState { vw: 1000.0, vh: 800.0, top_inset: 68.0, bottom_inset: 100.0, zoom: 2.0, ..ViewState::default() };
++    p.fit_selection(Rect::new(10.0, 20.0, 10.0, 20.0), 32.0);
++    let (_, y) = p.page_to_screen(10.0, 20.0);
++    assert!((y - (68.0 + 316.0)).abs() < 1e-9, "{y}");
++    let mut s = strip_view();
++    s.fit_selection(Rect::new(0.0, 0.0, 400.0, 400.0), 32.0);
++    let mut s0 = strip_view();
++    s0.top_inset = 0.0;
++    s0.fit_selection(Rect::new(0.0, 0.0, 400.0, 400.0), 32.0);
++    assert_eq!((s.zoom, s.cx, s.cy), (s0.zoom, s0.cx, s0.cy));
++    // Through the command: clamped, never saved, and a fit larger than the view stays finite.
++    let mut sess = Session::new();
++    ex(&mut sess, "view.set", json!({"topInset": -5}));
++    assert_eq!(view(&sess).top_inset, 0.0);
++    ex(&mut sess, "view.set", json!({"vw": 400, "vh": 300, "topInset": 5000, "bottomInset": 5000}));
++    let r = rect(&mut sess, 0.0, 0.0, 10.0, 10.0, None);
++    ex(&mut sess, "select.set", json!({"ids": [r]}));
++    ex(&mut sess, "view.zoomSelection", json!({}));
++    let v = view(&sess);
++    assert!(v.zoom.is_finite() && v.cx.is_finite() && v.cy.is_finite(), "{v:?}");
++    assert!(!serde_json::to_string(&v).unwrap().to_lowercase().contains("inset"));
++}
++
+ #[test]
+ fn the_bottom_inset_is_clamped_and_never_saved() {
+     let mut s = Session::new();
+diff --git a/crates/engine/src/view_state.rs b/crates/engine/src/view_state.rs
+index bff3195e..737f5790 100644
+--- a/crates/engine/src/view_state.rs
++++ b/crates/engine/src/view_state.rs
+@@ -16,6 +16,10 @@ pub struct ViewState {
+     /// the canvas's bottom edge); set by the UI every frame, 0 when it's hidden. Never saved.
+     #[serde(skip)]
+     pub bottom_inset: f64,
++    /// The same for the Classic toolbar across the canvas's top: the strip from the canvas's top
++    /// edge to the bar's bottom edge. Set by the UI every frame, 0 when there is none. Never saved.
++    #[serde(skip)]
++    pub top_inset: f64,
+     pub pixel_grid: bool,
+     pub layout_grids: bool,
+     pub rulers: bool,
+@@ -56,6 +60,7 @@ impl Default for ViewState {
+             vw: 1200.0,
+             vh: 800.0,
+             bottom_inset: 0.0,
++            top_inset: 0.0,
+             pixel_grid: true,
+             layout_grids: true,
+             rulers: false,
+@@ -111,18 +116,22 @@ impl ViewState {
+         self.cy = r.center().y;
+     }
+     /// Fit a page rectangle for Zoom to selection: a 40 point margin on all four sides of the area
+-    /// above the bottom toolbar (`vw` by `vh - bottom_inset`), centred in that area.
++    /// clear of the toolbar (`vw` by `vh - top_inset - bottom_inset`), centred in that area.
+     pub fn fit_selection(&mut self, r: figcraft_geom::Rect, max_zoom: f64) {
+         // A rectangle that isn't all finite numbers leaves the view as it is.
+         if ![r.x0, r.y0, r.x1, r.y1].iter().all(|v| v.is_finite()) {
+             return;
+         }
+-        let inset = if self.bottom_inset.is_finite() { self.bottom_inset.clamp(0.0, (self.vh - 1.0).max(0.0)) } else { 0.0 };
+-        let area_h = (self.vh - inset).max(1.0);
+-        // A point (nothing to fit) is centred in the area above the toolbar at the zoom it has.
++        let room = (self.vh - 1.0).max(0.0);
++        let top = if self.top_inset.is_finite() { self.top_inset.clamp(0.0, room) } else { 0.0 };
++        let bottom = if self.bottom_inset.is_finite() { self.bottom_inset.clamp(0.0, room - top) } else { 0.0 };
++        let area_h = (self.vh - top - bottom).max(1.0);
++        // How far the area's centre sits below the viewport's centre, in screen points.
++        let shift = top + area_h / 2.0 - self.vh / 2.0;
++        // A point (nothing to fit) is centred in the area clear of the toolbar at the zoom it has.
+         if !(r.width() > 0.0 || r.height() > 0.0) {
+             self.cx = r.center().x;
+-            self.cy = r.center().y + (self.vh - area_h) / 2.0 / self.zoom.max(1e-6);
++            self.cy = r.center().y - shift / self.zoom.max(1e-6);
+             return;
+         }
+         // 40 points as measured; a canvas too small for that keeps a quarter of its size on each
+@@ -132,9 +141,9 @@ impl ViewState {
+         let zx = (self.vw - mx * 2.0).max(1.0) / r.width().max(1e-6);
+         let zy = (area_h - my * 2.0).max(1.0) / r.height().max(1e-6);
+         self.zoom = zx.min(zy).clamp(Self::MIN_ZOOM, max_zoom);
+-        // The rect's centre lands at screen y = area_h / 2, the page centre `(vh - area_h) / 2` below it.
++        // The rect's centre lands at the area's centre, `shift` below the viewport's.
+         self.cx = r.center().x;
+-        self.cy = r.center().y + (self.vh - area_h) / 2.0 / self.zoom;
++        self.cy = r.center().y - shift / self.zoom;
+     }
+     /// The zoom from which the pixel grid shows (400%).
+     pub const PIXEL_GRID_ZOOM: f64 = 4.0;
+diff --git a/crates/ui-egui/src/app.rs b/crates/ui-egui/src/app.rs
+index dbe624a0..3ec112d0 100644
+--- a/crates/ui-egui/src/app.rs
++++ b/crates/ui-egui/src/app.rs
+@@ -431,11 +431,12 @@ impl FigApp {
+             let worker = self.worker.take();
+             let mut worker = worker.unwrap_or_else(|| render_worker::Worker::new(ctx.clone()));
+             canvas::show(self, ui, &mut worker);
+-            // The strip the floating bottom toolbar covers, for Zoom to selection (0 when it's hidden).
+-            let inset =
+-                if !hidden && mobile.is_none() { f64::from(self.canvas.rect.max.y - toolbar::pill_rect(self.canvas.rect, 0.0).min.y) } else { 0.0 };
++            // The strips the floating toolbar covers (top for the Classic bar, else bottom), for Zoom
++            // to selection (none when it's hidden).
++            let (top, bottom) = if !hidden && mobile.is_none() { toolbar::insets(self) } else { (0.0, 0.0) };
+             if let Ok(ds) = self.session.ds_mut() {
+-                ds.view.bottom_inset = inset;
++                ds.view.top_inset = f64::from(top);
++                ds.view.bottom_inset = f64::from(bottom);
+             }
+             self.worker = Some(worker);
+             if !hidden && mobile.is_none() {
+diff --git a/crates/ui-egui/src/app/control.rs b/crates/ui-egui/src/app/control.rs
+index ec5aeee8..b2c83e3b 100644
+--- a/crates/ui-egui/src/app/control.rs
++++ b/crates/ui-egui/src/app/control.rs
+@@ -109,6 +109,7 @@ impl FigApp {
+         state["session"] = self.inspect_session();
+         state["panels"]["minimized"] = json!(self.session.ds().is_ok_and(|d| d.view.ui_minimized));
+         state["navBar"] = json!({"autoHide": self.session.prefs.nav_bar_auto_hide, "out": self.ui.nav_bar_out});
++        state["classicTools"] = json!({"on": self.session.prefs.classic_tools});
+         // Set apart from the literal above, which is at the macro recursion limit.
+         state["uiScale"] = json!({"choice": self.session.prefs.ui_scale, "zoom": self.ui.ui_scale.zoom, "drawn": self.ui.ui_scale.drawn, "limited": self.ui.ui_scale.limited});
+         state["pendingOpens"] = json!(self.ui.pending_opens.len());
+diff --git a/crates/ui-egui/src/menus/palette.rs b/crates/ui-egui/src/menus/palette.rs
+index 4ceec30c..4f44ac81 100644
+--- a/crates/ui-egui/src/menus/palette.rs
++++ b/crates/ui-egui/src/menus/palette.rs
+@@ -35,11 +35,11 @@ pub fn toggle_palette(ui: &mut crate::UiState) {
+ pub(super) fn palette(app: &mut FigApp, ctx: &egui::Context) {
+     let Some(mut q) = app.ui.palette.clone() else { return };
+     let t = Tokens::get(ctx);
+-    // Same centre and width as the toolbar pill (it centres on the canvas, not the window),
+-    // floating 8 px above it. Fixed size: switching tabs never resizes the panel.
+-    let bar_w = crate::toolbar::bar_width(app);
+-    let bar = crate::toolbar::pill_rect(app.canvas.rect, bar_w);
+-    let area = Rect::from_min_max(pos2(bar.min.x, bar.min.y - 8.0 - (PALETTE_H + 16.0)), pos2(bar.max.x, bar.min.y - 8.0));
++    // Same centre and width as the toolbar pill (it centres on the canvas, not the window): under
++    // the Classic bar, else floating 8 px above the bottom one. Fixed size: switching tabs never
++    // resizes the panel.
++    let area = crate::toolbar::palette_area(app, PALETTE_H + 16.0);
++    let bar_w = area.width();
+     let mut run: Option<String> = None;
+     let mut close = false;
+     // A press anywhere outside closes the panel. The opening press is spared once, and the
+diff --git a/crates/ui-egui/src/toolbar.rs b/crates/ui-egui/src/toolbar.rs
+index 2861109a..35cc7693 100644
+--- a/crates/ui-egui/src/toolbar.rs
++++ b/crates/ui-egui/src/toolbar.rs
+@@ -34,6 +34,20 @@ const DIVIDER: f32 = 1.0;
+ /// The mode switcher's marks: smaller than the tools' (13–14 pt).
+ const MODE_GLYPH: f32 = 14.0;
+
++// Classic tools: the same bar, labeled, floating across the top of the canvas. It overlays the
++// canvas like the bottom pill, so the view (and the art on it) is exactly where it was.
++/// The Classic bar's height, and the margin above it.
++const CL_H: f32 = 56.0;
++const CL_TOP: f32 = 12.0;
++/// A Classic button: the mark over a one-line name.
++pub(crate) const CL_CELL_W: f32 = 56.0;
++pub(crate) const CL_CELL_H: f32 = 48.0;
++const CL_LABEL: f32 = 10.0;
++/// Between a Classic bar and the flyout opened under it.
++const CL_FLY_GAP: f32 = 6.0;
++/// The room a Classic bar leaves beside it on the canvas, both sides together.
++const CL_SIDE: f32 = 32.0;
++
+ /// `GLYPH`'s box centred in `r`.
+ fn glyph_rect(r: Rect) -> Rect {
+     Rect::from_center_size(r.center(), vec2(GLYPH, GLYPH))
+@@ -158,7 +172,43 @@ pub fn show(app: &mut FigApp, ui: &mut Ui) {
+         return;
+     }
+     let board = app.session.doc().is_ok_and(figcraft_engine::board::is_board);
+-    main_toolbar(app, ui, canvas, &t, board);
++    main_toolbar(app, ui, canvas, &t, board, classic_bar(app));
++}
++
++/// Whether the main toolbar is drawn as the Classic bar: the preference is on, the main toolbar is
++/// the one showing (not the view-only, vector edit or shape builder bars) and the labeled bar fits
++/// the canvas with a clear margin each side. A canvas too narrow for it (two open docks on a small
++/// window) keeps the compact bottom bar, so the bar never runs under or clips against a dock.
++pub(crate) fn classic_bar(app: &FigApp) -> bool {
++    if !app.session.prefs.classic_tools
++        || app.session.active_read_only().is_some()
++        || app.session.tool.tool == ToolId::ShapeBuilder
++        || app.session.ds().ok().is_some_and(|d| d.vector_edit.is_some())
++    {
++        return false;
++    }
++    let board = app.session.doc().is_ok_and(figcraft_engine::board::is_board);
++    main_width_with(groups_for(app, board), board, CL_CELL_W) <= app.canvas.rect.width() - CL_SIDE
++}
++
++/// The strip the toolbar covers at the canvas's top (Classic) and bottom edges, for Zoom to
++/// selection.
++pub(crate) fn insets(app: &FigApp) -> (f32, f32) {
++    let canvas = app.canvas.rect;
++    if classic_bar(app) { (classic_rect(canvas, 0.0).max.y - canvas.min.y, 0.0) } else { (0.0, canvas.max.y - pill_rect(canvas, 0.0).min.y) }
++}
++
++/// The Actions palette's panel, `height` tall: under the Classic bar, or above the bottom one.
++pub(crate) fn palette_area(app: &FigApp, height: f32) -> Rect {
++    let canvas = app.canvas.rect;
++    if classic_bar(app) {
++        let board = app.session.doc().is_ok_and(figcraft_engine::board::is_board);
++        let bar = classic_rect(canvas, main_width_with(groups_for(app, board), board, CL_CELL_W));
++        Rect::from_min_size(pos2(bar.min.x, bar.max.y + CL_FLY_GAP), vec2(bar.width(), height))
++    } else {
++        let bar = pill_rect(canvas, bar_width(app));
++        Rect::from_min_max(pos2(bar.min.x, bar.min.y - 8.0 - height), pos2(bar.max.x, bar.min.y - 8.0))
++    }
+ }
+
+ /// Whether the toolbar is in Draw mode: chosen in the mode switcher, and only while designing.
+@@ -187,44 +237,72 @@ pub(crate) fn bar_width(app: &FigApp) -> f32 {
+ /// The main toolbar pill's width: the tool groups with their flyout carets, Actions, the divider
+ /// and the mode switcher (boards: the templates and the Design panel's buttons instead).
+ fn main_width(groups: &[Group], board: bool) -> f32 {
+-    let tools: f32 = groups.iter().map(|g| TOOL_CELL + if g.has_flyout() { FLYOUT_GAP + FLYOUT_W } else { 0.0 }).sum();
++    main_width_with(groups, board, TOOL_CELL)
++}
++
++/// `main_width` with buttons `cell` wide (Classic's labeled ones are wider).
++fn main_width_with(groups: &[Group], board: bool, cell: f32) -> f32 {
++    let tools: f32 = groups.iter().map(|g| cell + if g.has_flyout() { FLYOUT_GAP + FLYOUT_W } else { 0.0 }).sum();
+     // The end, and the gaps that aren't a group's own: after Actions and after the divider (and
+     // between a board's two buttons, which the end counts as one item).
+-    let (end, gaps) = if board { (2.0 * TOOL_CELL, 3.0) } else { (5.0 * TOOL_CELL, 2.0) };
+-    PAD * 2.0 + tools + (groups.len() as f32 + gaps) * GAP + TOOL_CELL + DIVIDER + end
++    let (end, gaps) = if board { (2.0 * cell, 3.0) } else { (5.0 * cell, 2.0) };
++    PAD * 2.0 + tools + (groups.len() as f32 + gaps) * GAP + cell + DIVIDER + end
+ }
+
+ /// The main toolbar pill: the tool groups with their flyouts, Actions, then the
+ /// Draw · Design · Prototype · Animation · Inspect mode switcher (on a board, its two buttons).
+-fn main_toolbar(app: &mut FigApp, ui: &mut Ui, canvas: Rect, t: &Tokens, board: bool) {
++fn main_toolbar(app: &mut FigApp, ui: &mut Ui, canvas: Rect, t: &Tokens, board: bool, classic: bool) {
+     let groups = groups_for(app, board);
+-    let width = main_width(groups, board);
+-    let rect = pill(ui, &mut app.ui.nav, canvas, width, t);
++    let width = main_width_with(groups, board, if classic { CL_CELL_W } else { TOOL_CELL });
++    // Classic: the bar across the top, its flyouts opening down from it; the help button and the
++    // ink bar keep the bottom pill's place, which nothing else uses then.
++    let rect = if classic { pill_in(ui, &mut app.ui.nav, classic_rect(canvas, width), t) } else { pill(ui, &mut app.ui.nav, canvas, width, t) };
++    let fly_y = if classic { rect.max.y + CL_FLY_GAP } else { rect.min.y - 8.0 };
+     let cy = rect.center().y;
+     let scroll = pill_scroll(ui, rect, width);
+     let outer_clip = ui.clip_rect();
+     ui.set_clip_rect(rect.intersect(outer_clip));
+     let mut x = rect.min.x + PAD - scroll;
+     for g in groups {
+-        x = group_cell(app, ui, g, pos2(x, cy), rect.min.y, t);
++        x = group_cell(app, ui, g, pos2(x, cy), fly_y, classic, t);
+     }
+-    x = actions_button(app, ui, x, cy, t);
++    x = actions_button(app, ui, x, cy, classic, t);
+     divider(ui, t, x, cy);
+     x += DIVIDER + GAP;
+     if board {
+         // Boards have no prototypes or Dev Mode; the Design panel is hidden until asked for.
+-        x = crate::board_picker::button(app, ui, pos2(x, cy), rect.min.y, t) + GAP;
+-        let r = Rect::from_center_size(pos2(x + TOOL_CELL / 2.0, cy), vec2(TOOL_CELL, TOOL_CELL));
++        x = crate::board_picker::button(app, ui, pos2(x, cy), fly_y, classic, t) + GAP;
++        let (w, h) = cell_size(classic);
++        let r = Rect::from_center_size(pos2(x + w / 2.0, cy), vec2(w, h));
+         let tip = crate::shortcuts::tip(tr("Design panel"), "view.design");
+-        if tool_cell(ui, t, r, "board_panel", Icon::Panels, app.ui.board_panel, tip).clicked() {
++        let clicked = if classic {
++            labeled_cell(ui, t, r, "board_panel", Icon::Panels, app.ui.board_panel, tip, tr("Design")).clicked()
++        } else {
++            tool_cell(ui, t, r, "board_panel", Icon::Panels, app.ui.board_panel, tip).clicked()
++        };
++        if clicked {
+             app.run("view.design", json!({}));
+         }
+     } else {
+-        mode_switcher(app, ui, x, cy, t);
++        mode_switcher(app, ui, x, cy, classic, t);
+     }
+     ui.set_clip_rect(outer_clip);
+-    crate::canvas::ink_bar::show(app, ui, rect);
+-    help_button(app, ui, canvas, rect, t);
++    // The ink bar and the help button sit by the bottom pill's place (nothing draws there in Classic).
++    let phantom = pill_rect(canvas, width);
++    crate::canvas::ink_bar::show(app, ui, phantom);
++    help_button(app, ui, canvas, phantom, t);
++}
++
++/// A toolbar button's size: the plain square, or Classic's labeled one.
++fn cell_size(classic: bool) -> (f32, f32) {
++    if classic { (CL_CELL_W, CL_CELL_H) } else { (TOOL_CELL, TOOL_CELL) }
++}
++
++/// Where the Classic bar `width` wide sits: centred, CL_TOP under the canvas's top edge (never
++/// wider than the canvas less a margin: on a phone it scrolls inside it).
++pub(crate) fn classic_rect(canvas: Rect, width: f32) -> Rect {
++    let width = width.min((canvas.width() - 16.0).max(0.0));
++    Rect::from_center_size(pos2(canvas.center().x, canvas.min.y + CL_TOP + CL_H / 2.0), vec2(width, CL_H))
+ }
+
+ /// How far the buttons of a pill `width` wide drawn at `rect` are scrolled: wider than the pill (a
+@@ -243,14 +321,21 @@ fn pill_scroll(ui: &Ui, rect: Rect, width: f32) -> f32 {
+ }
+
+ /// Tool group `g` at `at` (its left edge, the pill's middle): the shown tool's button, its flyout
+-/// caret and, while open, its flyout above the pill (whose top is `top`). Where the next starts.
+-fn group_cell(app: &mut FigApp, ui: &mut Ui, g: &Group, at: egui::Pos2, top: f32, t: &Tokens) -> f32 {
++/// caret and, while open, its flyout at `fly_y` (above the pill, or under the Classic bar). Where
++/// the next starts.
++fn group_cell(app: &mut FigApp, ui: &mut Ui, g: &Group, at: egui::Pos2, fly_y: f32, classic: bool, t: &Tokens) -> f32 {
+     let current = app.session.tool.tool;
+     let in_group = g.tools.iter().any(|(tid, _)| *tid == current);
+     let shown = if in_group { current } else { remembered(ui, g.key, g.tools.first().map(|x| x.0).unwrap_or(ToolId::Move)) };
+     let icon = g.tools.iter().find(|(tid, _)| *tid == shown).map(|(_, i)| *i).unwrap_or(Icon::Move);
+-    let r = Rect::from_center_size(pos2(at.x + TOOL_CELL / 2.0, at.y), vec2(TOOL_CELL, TOOL_CELL));
+-    let resp = tool_cell(ui, t, r, ("tool", g.key), icon, in_group, &format!("{}  {}", tr(shown.label()), pretty_shortcut(shown.shortcut())));
++    let (w, h) = cell_size(classic);
++    let r = Rect::from_center_size(pos2(at.x + w / 2.0, at.y), vec2(w, h));
++    let tip = format!("{}  {}", tr(shown.label()), pretty_shortcut(shown.shortcut()));
++    let resp = if classic {
++        labeled_cell(ui, t, r, ("tool", g.key), icon, in_group, &tip, tr(shown.label()))
++    } else {
++        tool_cell(ui, t, r, ("tool", g.key), icon, in_group, &tip)
++    };
+     if in_group {
+         a11y::prefer(&mut app.ui.nav, Region::Toolbar, resp.id);
+     }
+@@ -265,16 +350,16 @@ fn group_cell(app: &mut FigApp, ui: &mut Ui, g: &Group, at: egui::Pos2, top: f32
+             choose(app, shown);
+         }
+     }
+-    let mut x = at.x + TOOL_CELL;
++    let mut x = at.x + w;
+     if g.has_flyout() {
+         flyout_caret(app, ui, g, pos2(x, at.y), t);
+         x += FLYOUT_GAP + FLYOUT_W;
+     }
+     if app.ui.tool_flyout == Some(g.key) {
+         if g.options == Options::None {
+-            flyout(app, ui, g, pos2(r.min.x, top - 8.0));
++            flyout(app, ui, g, pos2(r.min.x, fly_y), classic);
+         } else {
+-            options_flyout(app, ui, g, pos2(r.min.x, top - 8.0));
++            options_flyout(app, ui, g, pos2(r.min.x, fly_y), classic);
+         }
+     }
+     x + GAP
+@@ -300,26 +385,33 @@ fn flyout_caret(app: &mut FigApp, ui: &mut Ui, g: &Group, at: egui::Pos2, t: &To
+ }
+
+ /// The Actions palette's button, from `x`. Where the next part starts.
+-fn actions_button(app: &mut FigApp, ui: &mut Ui, x: f32, cy: f32, t: &Tokens) -> f32 {
+-    let r = Rect::from_center_size(pos2(x + TOOL_CELL / 2.0, cy), vec2(TOOL_CELL, TOOL_CELL));
+-    let resp = ui.interact(r, ui.scope_id().with("actions"), Sense::click()).tip(crate::shortcuts::tip(tr("Actions"), "app.actions"));
++fn actions_button(app: &mut FigApp, ui: &mut Ui, x: f32, cy: f32, classic: bool, t: &Tokens) -> f32 {
++    let (w, h) = cell_size(classic);
++    let r = Rect::from_center_size(pos2(x + w / 2.0, cy), vec2(w, h));
++    let tip = crate::shortcuts::tip(tr("Actions"), "app.actions");
+     app.ui.actions_rect = Some(r);
+     // The Actions button reads on while its panel is open; clicking it again closes it.
+     let open = app.ui.palette.is_some();
+-    if open {
+-        ui.painter().rect_filled(r, CornerRadius::same(5), t.accent);
+-    } else if resp.hovered() {
+-        ui.painter().rect_filled(r, CornerRadius::same(5), t.hover);
+-    }
+-    icons::paint(ui.painter(), glyph_rect(r), Icon::Actions, if open { t.accent_on } else { t.icon });
+-    if resp.clicked() {
++    let clicked = if classic {
++        labeled_cell(ui, t, r, "actions", Icon::Actions, open, tip, tr("Actions")).clicked()
++    } else {
++        let resp = ui.interact(r, ui.scope_id().with("actions"), Sense::click()).tip(tip);
++        if open {
++            ui.painter().rect_filled(r, CornerRadius::same(5), t.accent);
++        } else if resp.hovered() {
++            ui.painter().rect_filled(r, CornerRadius::same(5), t.hover);
++        }
++        icons::paint(ui.painter(), glyph_rect(r), Icon::Actions, if open { t.accent_on } else { t.icon });
++        resp.clicked()
++    };
++    if clicked {
+         crate::menus::toggle_palette(&mut app.ui);
+     }
+-    x + TOOL_CELL + GAP
++    x + w + GAP
+ }
+
+ /// The mode switcher from `x`: Draw · Design · Prototype · Animation · Inspect (code).
+-fn mode_switcher(app: &mut FigApp, ui: &mut Ui, x: f32, cy: f32, t: &Tokens) {
++fn mode_switcher(app: &mut FigApp, ui: &mut Ui, x: f32, cy: f32, classic: bool, t: &Tokens) {
+     let modes = [
+         (Icon::Pencil, tr("Draw")),
+         (Icon::Frame, tr("Design")),
+@@ -338,10 +430,11 @@ fn mode_switcher(app: &mut FigApp, ui: &mut Ui, x: f32, cy: f32, t: &Tokens) {
+             crate::RightTab::Inspect => 4,
+         }
+     };
+-    let seg = Rect::from_min_size(pos2(x, cy - TOOL_CELL / 2.0), vec2(modes.len() as f32 * TOOL_CELL, TOOL_CELL));
++    let (w, h) = cell_size(classic);
++    let seg = Rect::from_min_size(pos2(x, cy - h / 2.0), vec2(modes.len() as f32 * w, h));
+     ui.painter().rect_filled(seg, CornerRadius::same(5), t.field);
+     for (i, (icon, tip)) in modes.iter().enumerate() {
+-        let r = Rect::from_min_size(pos2(seg.min.x + i as f32 * TOOL_CELL, seg.min.y), vec2(TOOL_CELL, TOOL_CELL));
++        let r = Rect::from_min_size(pos2(seg.min.x + i as f32 * w, seg.min.y), vec2(w, h));
+         let resp = ui.interact(r, ui.scope_id().with(("mode", i)), Sense::click()).on_hover_text(*tip);
+         a11y::toggle(&resp, tip, i == active);
+         if i == active {
+@@ -350,12 +443,15 @@ fn mode_switcher(app: &mut FigApp, ui: &mut Ui, x: f32, cy: f32, t: &Tokens) {
+         } else if resp.hovered() {
+             ui.painter().rect_filled(r, CornerRadius::same(5), t.hover);
+         }
+-        icons::paint(
+-            ui.painter(),
+-            Rect::from_center_size(r.center(), vec2(MODE_GLYPH, MODE_GLYPH)),
+-            *icon,
+-            if i == active { t.accent_text } else { t.icon_secondary },
+-        );
++        let ink = if i == active { t.accent_text } else { t.icon_secondary };
++        if classic {
++            let mark = Rect::from_center_size(pos2(r.center().x, r.min.y + 6.0 + GLYPH / 2.0), vec2(MODE_GLYPH, MODE_GLYPH));
++            icons::paint(ui.painter(), mark, *icon, ink);
++            let label = fit(ui.painter(), tip, r.width() - 4.0);
++            ui.painter().text(pos2(r.center().x, r.max.y - 6.0), Align2::CENTER_BOTTOM, label, regular(CL_LABEL), ink);
++        } else {
++            icons::paint(ui.painter(), Rect::from_center_size(r.center(), vec2(MODE_GLYPH, MODE_GLYPH)), *icon, ink);
++        }
+         if resp.clicked() {
+             pick_mode(app, i);
+         }
+@@ -565,7 +661,11 @@ pub(crate) fn pill_rect(canvas: Rect, width: f32) -> Rect {
+ /// The floating pill (shadow, panel, border) `width` wide at the bottom centre of the canvas: the
+ /// toolbar region keyboard navigation moves through.
+ fn pill(ui: &Ui, nav: &mut Nav, canvas: Rect, width: f32, t: &Tokens) -> Rect {
+-    let rect = pill_rect(canvas, width);
++    pill_in(ui, nav, pill_rect(canvas, width), t)
++}
++
++/// The floating pill drawn at `rect`.
++fn pill_in(ui: &Ui, nav: &mut Nav, rect: Rect, t: &Tokens) -> Rect {
+     // The pill takes the press and the drag over it: its buttons sense clicks only, and egui gives
+     // a drag the canvas under them would sense to the canvas, so the pen placed an anchor there.
+     // Not focusable: the keyboard walks the buttons, not the pill.
+@@ -599,6 +699,59 @@ pub(crate) fn tool_cell(ui: &mut Ui, t: &Tokens, r: Rect, id: impl egui::AsIdSal
+     resp
+ }
+
++/// A Classic tool button: the mark over a one-line name, with `tool_cell`'s states.
++#[allow(clippy::too_many_arguments)]
++pub(crate) fn labeled_cell(
++    ui: &mut Ui,
++    t: &Tokens,
++    r: Rect,
++    id: impl egui::AsIdSalt,
++    icon: Icon,
++    active: bool,
++    tip: &str,
++    label: &str,
++) -> egui::Response {
++    let resp = ui.interact(r, ui.scope_id().with(id), Sense::click()).on_hover_ui(|ui| {
++        ui.label(tip);
++    });
++    a11y::toggle(&resp, tip, active);
++    let bg = if active {
++        t.accent
++    } else if resp.hovered() {
++        t.hover
++    } else {
++        Color32::TRANSPARENT
++    };
++    ui.painter().rect_filled(r, CornerRadius::same(5), bg);
++    let mark = Rect::from_center_size(pos2(r.center().x, r.min.y + 6.0 + GLYPH / 2.0), vec2(GLYPH, GLYPH));
++    icons::paint(ui.painter(), mark, icon, if active { t.accent_on } else { t.icon });
++    let name = fit(ui.painter(), label, r.width() - 4.0);
++    ui.painter().text(
++        pos2(r.center().x, r.max.y - 6.0),
++        Align2::CENTER_BOTTOM,
++        name,
++        regular(CL_LABEL),
++        if active { t.accent_on } else { t.icon_secondary },
++    );
++    resp
++}
++
++/// `text` cut short with an ellipsis until it fits `max` wide (a long name in another language).
++fn fit(painter: &egui::Painter, text: &str, max: f32) -> String {
++    let wide = |s: &str| painter.layout_no_wrap(s.to_owned(), regular(CL_LABEL), Color32::WHITE).size().x;
++    if wide(text) <= max {
++        return text.to_owned();
++    }
++    let mut cut = text.to_owned();
++    while cut.pop().is_some() {
++        let name = format!("{}…", cut.trim_end());
++        if wide(&name) <= max {
++            return name;
++        }
++    }
++    String::new()
++}
++
+ /// A vertical separator just after `x`: DIVIDER wide, as tall as the pill's content.
+ fn divider(ui: &Ui, t: &Tokens, x: f32, cy: f32) {
+     let half = TOOL_CELL / 2.0;
+@@ -618,8 +771,8 @@ fn done_button(ui: &mut Ui, t: &Tokens, x: f32, cy: f32, tip: &str) -> bool {
+ }
+
+ /// A board tool's flyout: the colours, shapes or stamps it places, in rows of up to eight. A pick
+-/// chooses the tool with it.
+-fn options_flyout(app: &mut FigApp, ui: &mut Ui, g: &Group, bottom_left: egui::Pos2) {
++/// chooses the tool with it. `anchor` is its bottom left, or (`down`) its top left.
++fn options_flyout(app: &mut FigApp, ui: &mut Ui, g: &Group, anchor: egui::Pos2, down: bool) {
+     let t = Tokens::get(ui.ctx());
+     let Some(&(tool, _)) = g.tools.first() else { return };
+     let items = crate::board_bar::choices(g.options, &app.session.tool.board, app.session.tool.tool);
+@@ -628,24 +781,27 @@ fn options_flyout(app: &mut FigApp, ui: &mut Ui, g: &Group, bottom_left: egui::P
+     let rows = items.len().div_ceil(cols);
+     let size = vec2(cols as f32 * (cell + 4.0) - 4.0 + 2.0 * pad, rows as f32 * (cell + 4.0) - 4.0 + 2.0 * pad);
+     let mut chosen = None;
+-    egui::Area::new(flyout_id(g.key)).fixed_pos(pos2(bottom_left.x, bottom_left.y - size.y)).order(egui::Order::Foreground).show(ui.ctx(), |ui| {
+-        let (rect, _) = ui.allocate_exact_size(size, Sense::hover());
+-        ui.painter().rect_filled(rect, CornerRadius::same(13), t.menu);
+-        for (i, c) in items.iter().enumerate() {
+-            let at = vec2((i % cols) as f32, (i / cols) as f32) * (cell + 4.0);
+-            let r = Rect::from_min_size(rect.min + vec2(pad, pad) + at, vec2(cell, cell));
+-            let resp = ui.interact(r, ui.scope_id().with(("opt", g.key, i)), Sense::click()).on_hover_text(tr(c.label));
+-            a11y::menu_item(&resp, tr(c.label), "", Some(c.on));
+-            a11y::own_focus(&resp);
+-            if c.on || resp.hovered() || resp.has_focus() {
+-                ui.painter().rect_filled(r, CornerRadius::same(5), t.menu_hover);
+-            }
+-            crate::board_bar::paint_choice(ui.painter(), r.shrink(5.0), &c.mark, t.menu_text);
+-            if resp.clicked() {
+-                chosen = Some((c.tool.unwrap_or(tool), c.params.clone()));
++    egui::Area::new(flyout_id(g.key)).fixed_pos(pos2(anchor.x, if down { anchor.y } else { anchor.y - size.y })).order(egui::Order::Foreground).show(
++        ui.ctx(),
++        |ui| {
++            let (rect, _) = ui.allocate_exact_size(size, Sense::hover());
++            ui.painter().rect_filled(rect, CornerRadius::same(13), t.menu);
++            for (i, c) in items.iter().enumerate() {
++                let at = vec2((i % cols) as f32, (i / cols) as f32) * (cell + 4.0);
++                let r = Rect::from_min_size(rect.min + vec2(pad, pad) + at, vec2(cell, cell));
++                let resp = ui.interact(r, ui.scope_id().with(("opt", g.key, i)), Sense::click()).on_hover_text(tr(c.label));
++                a11y::menu_item(&resp, tr(c.label), "", Some(c.on));
++                a11y::own_focus(&resp);
++                if c.on || resp.hovered() || resp.has_focus() {
++                    ui.painter().rect_filled(r, CornerRadius::same(5), t.menu_hover);
++                }
++                crate::board_bar::paint_choice(ui.painter(), r.shrink(5.0), &c.mark, t.menu_text);
++                if resp.clicked() {
++                    chosen = Some((c.tool.unwrap_or(tool), c.params.clone()));
++                }
+             }
+-        }
+-    });
++        },
++    );
+     if ui.input(|i| i.key_pressed(egui::Key::Escape)) {
+         app.ui.tool_flyout = None;
+     }
+@@ -655,39 +811,53 @@ fn options_flyout(app: &mut FigApp, ui: &mut Ui, g: &Group, bottom_left: egui::P
+     }
+ }
+
+-/// Draw a tool group's flyout above its button, with keyboard/hover highlighting, remembered
+-/// selection when a tool is clicked, and Escape to close.
+-fn flyout(app: &mut FigApp, ui: &mut Ui, g: &Group, bottom_left: egui::Pos2) {
++/// Draw a tool group's flyout above its button (`down`: under it, for the Classic bar), with
++/// keyboard/hover highlighting, remembered selection when a tool is clicked, and Escape to close.
++fn flyout(app: &mut FigApp, ui: &mut Ui, g: &Group, anchor: egui::Pos2, down: bool) {
+     let t = Tokens::get(ui.ctx());
+     let item_h = 32.0;
+     let w = 220.0;
+     let h = item_h * g.tools.len() as f32 + 16.0;
+     let mut chosen = None;
+-    egui::Area::new(flyout_id(g.key)).fixed_pos(pos2(bottom_left.x, bottom_left.y - h)).order(egui::Order::Foreground).show(ui.ctx(), |ui| {
+-        let (rect, _) = ui.allocate_exact_size(vec2(w, h), Sense::hover());
+-        ui.painter().rect_filled(rect, CornerRadius::same(13), t.menu);
+-        let mut y = rect.min.y + 8.0;
+-        for (tid, icon) in g.tools {
+-            let r = Rect::from_min_size(pos2(rect.min.x + 8.0, y), vec2(w - 16.0, item_h));
+-            let resp = ui.interact(r, ui.scope_id().with(("fly", tid.id())), Sense::click());
+-            a11y::menu_item(&resp, tr(tid.label()), tid.shortcut(), Some(*tid == app.session.tool.tool));
+-            // The keyboard's item is highlighted like the hovered one.
+-            a11y::own_focus(&resp);
+-            if resp.hovered() || resp.has_focus() {
+-                ui.painter().rect_filled(r, CornerRadius::same(5), t.menu_hover);
++    egui::Area::new(flyout_id(g.key)).fixed_pos(pos2(anchor.x, if down { anchor.y } else { anchor.y - h })).order(egui::Order::Foreground).show(
++        ui.ctx(),
++        |ui| {
++            let (rect, _) = ui.allocate_exact_size(vec2(w, h), Sense::hover());
++            ui.painter().rect_filled(rect, CornerRadius::same(13), t.menu);
++            let mut y = rect.min.y + 8.0;
++            for (tid, icon) in g.tools {
++                let r = Rect::from_min_size(pos2(rect.min.x + 8.0, y), vec2(w - 16.0, item_h));
++                let resp = ui.interact(r, ui.scope_id().with(("fly", tid.id())), Sense::click());
++                a11y::menu_item(&resp, tr(tid.label()), tid.shortcut(), Some(*tid == app.session.tool.tool));
++                // The keyboard's item is highlighted like the hovered one.
++                a11y::own_focus(&resp);
++                if resp.hovered() || resp.has_focus() {
++                    ui.painter().rect_filled(r, CornerRadius::same(5), t.menu_hover);
++                }
++                if *tid == app.session.tool.tool {
++                    icons::paint(
++                        ui.painter(),
++                        Rect::from_center_size(pos2(r.min.x + 10.0, r.center().y), vec2(12.0, 12.0)),
++                        Icon::Check,
++                        t.menu_text,
++                    );
++                }
++                icons::paint(ui.painter(), Rect::from_center_size(pos2(r.min.x + 32.0, r.center().y), vec2(16.0, 16.0)), *icon, t.menu_text);
++                ui.painter().text(pos2(r.min.x + 48.0, r.center().y), Align2::LEFT_CENTER, tr(tid.label()), regular(12.0), t.menu_text);
++                ui.painter().text(
++                    pos2(r.max.x - 8.0, r.center().y),
++                    Align2::RIGHT_CENTER,
++                    pretty_shortcut(tid.shortcut()),
++                    regular(12.0),
++                    t.menu_dim,
++                );
++                if resp.clicked() {
++                    chosen = Some(*tid);
++                }
++                y += item_h;
+             }
+-            if *tid == app.session.tool.tool {
+-                icons::paint(ui.painter(), Rect::from_center_size(pos2(r.min.x + 10.0, r.center().y), vec2(12.0, 12.0)), Icon::Check, t.menu_text);
+-            }
+-            icons::paint(ui.painter(), Rect::from_center_size(pos2(r.min.x + 32.0, r.center().y), vec2(16.0, 16.0)), *icon, t.menu_text);
+-            ui.painter().text(pos2(r.min.x + 48.0, r.center().y), Align2::LEFT_CENTER, tr(tid.label()), regular(12.0), t.menu_text);
+-            ui.painter().text(pos2(r.max.x - 8.0, r.center().y), Align2::RIGHT_CENTER, pretty_shortcut(tid.shortcut()), regular(12.0), t.menu_dim);
+-            if resp.clicked() {
+-                chosen = Some(*tid);
+-            }
+-            y += item_h;
+-        }
+-    });
++        },
++    );
+     if ui.input(|i| i.key_pressed(egui::Key::Escape)) {
+         app.ui.tool_flyout = None;
+     }
+diff --git a/crates/ui-egui/src/widgets/board_picker.rs b/crates/ui-egui/src/widgets/board_picker.rs
+index 766bfece..7351a057 100644
+--- a/crates/ui-egui/src/widgets/board_picker.rs
++++ b/crates/ui-egui/src/widgets/board_picker.rs
+@@ -13,7 +13,7 @@ use crate::a11y;
+ use crate::i18n::tr;
+ use crate::icons::{self, Icon};
+ use crate::theme::{Tokens, regular};
+-use crate::toolbar::tool_cell;
++use crate::toolbar::{self, tool_cell};
+
+ /// The picker's key while it is open (`app.ui.tool_flyout`).
+ const KEY: &str = "board_templates";
+@@ -25,12 +25,17 @@ const GAP: f32 = 8.0;
+ const TITLE_H: f32 = 26.0;
+
+ /// The templates button at `at` (its left edge, the toolbar's middle) and, while open, its picker
+-/// above the toolbar (whose top is `top`). The button's right edge: the toolbar puts the next
+-/// button a GAP after it.
+-pub(crate) fn button(app: &mut FigApp, ui: &mut Ui, at: Pos2, top: f32, t: &Tokens) -> f32 {
+-    let r = Rect::from_min_size(pos2(at.x, at.y - 16.0), vec2(32.0, 32.0));
++/// at `fly_y`: above the toolbar (its bottom there), or under the Classic bar (its top there). The
++/// button's right edge: the toolbar puts the next button a GAP after it.
++pub(crate) fn button(app: &mut FigApp, ui: &mut Ui, at: Pos2, fly_y: f32, classic: bool, t: &Tokens) -> f32 {
++    let (w, h) = if classic { (toolbar::CL_CELL_W, toolbar::CL_CELL_H) } else { (32.0, 32.0) };
++    let r = Rect::from_min_size(pos2(at.x, at.y - h / 2.0), vec2(w, h));
+     let open = app.ui.tool_flyout == Some(KEY);
+-    let resp = tool_cell(ui, t, r, "board_templates", Icon::Templates, open, tr("Templates"));
++    let resp = if classic {
++        toolbar::labeled_cell(ui, t, r, "board_templates", Icon::Templates, open, tr("Templates"), tr("Templates"))
++    } else {
++        tool_cell(ui, t, r, "board_templates", Icon::Templates, open, tr("Templates"))
++    };
+     if open {
+         a11y::popup(&mut app.ui.nav, resp.id, area_id());
+     }
+@@ -38,7 +43,7 @@ pub(crate) fn button(app: &mut FigApp, ui: &mut Ui, at: Pos2, top: f32, t: &Toke
+         app.ui.tool_flyout = if open { None } else { Some(KEY) };
+     }
+     if app.ui.tool_flyout == Some(KEY) {
+-        picker(app, ui, r, top - 8.0, t);
++        picker(app, ui, r, fly_y, classic, t);
+     }
+     r.max.x
+ }
+@@ -65,9 +70,9 @@ fn picture(ctx: &egui::Context, id: &str) -> Option<egui::TextureHandle> {
+ #[derive(Clone, Default)]
+ struct Pictures(HashMap<&'static str, Option<egui::TextureHandle>>);
+
+-/// The picker: a card for each template and one for a table, its bottom at `bottom`, from the
+-/// button `anchor`'s right edge leftwards (inside the canvas).
+-fn picker(app: &mut FigApp, ui: &mut Ui, anchor: Rect, bottom: f32, t: &Tokens) {
++/// The picker: a card for each template and one for a table, its bottom at `fly_y` (`down`: its top),
++/// from the button `anchor`'s right edge leftwards (inside the canvas).
++fn picker(app: &mut FigApp, ui: &mut Ui, anchor: Rect, fly_y: f32, down: bool, t: &Tokens) {
+     let ctx = ui.ctx().clone();
+     let mut pictures: Pictures = ctx.data(|d| d.get_temp(area_id())).unwrap_or_default();
+     for tpl in TEMPLATES {
+@@ -79,7 +84,7 @@ fn picker(app: &mut FigApp, ui: &mut Ui, anchor: Rect, bottom: f32, t: &Tokens)
+     let canvas = app.canvas.rect;
+     let x = (anchor.max.x - size.x).min(canvas.max.x - size.x - 8.0).max(canvas.min.x + 8.0);
+     let mut chosen = None;
+-    egui::Area::new(area_id()).fixed_pos(pos2(x, bottom - size.y)).order(egui::Order::Foreground).show(&ctx, |ui| {
++    egui::Area::new(area_id()).fixed_pos(pos2(x, if down { fly_y } else { fly_y - size.y })).order(egui::Order::Foreground).show(&ctx, |ui| {
+         let (rect, _) = ui.allocate_exact_size(size, Sense::hover());
+         a11y::container_bounds(ui, rect);
+         let p = ui.painter();

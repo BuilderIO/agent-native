@@ -197,7 +197,11 @@ export async function fetchOrgMemberPage(options: {
   const query = params.toString();
   const response = await fetch(
     `${agentNativePath("/_agent-native/org/members")}${query ? `?${query}` : ""}`,
-    { credentials: "include", signal: options.signal },
+    {
+      credentials: "include",
+      priority: "low",
+      ...(options.signal ? { signal: options.signal } : {}),
+    },
   );
   if (!response.ok) throw new Error("Could not load people");
   const result = (await response.json()) as {

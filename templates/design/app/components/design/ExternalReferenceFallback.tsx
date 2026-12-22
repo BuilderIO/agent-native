@@ -7,6 +7,7 @@ import { useEffect, useState } from "react";
 import { loadDesignReferenceCopy } from "@/lib/design-reference-copy";
 
 import { FrameRecoveryControls } from "./FrameRecoveryControls";
+import { useScreenSelected } from "./ScreenSelectedContext";
 
 export function ExternalReferenceFallback({
   url,
@@ -32,6 +33,7 @@ export function ExternalReferenceFallback({
   onReferenceChange: (active: boolean) => void;
 }) {
   const t = useT();
+  const selected = useScreenSelected();
   const [html, setHtml] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
   const [error, setError] = useState(false);
@@ -44,6 +46,7 @@ export function ExternalReferenceFallback({
   // keeps the compact recovery toolbar even though it is not marked failed.
   if (!failed && !compact && html === null) return null;
   const compactControls = html !== null || compact;
+  const controlsActive = active && (selected || !compactControls);
   return (
     <div
       data-design-reference-fallback
@@ -65,7 +68,7 @@ export function ExternalReferenceFallback({
           className="h-full w-full border-0"
         />
       ) : null}
-      <FrameRecoveryControls active={active}>
+      <FrameRecoveryControls active={controlsActive}>
         <div
           className={
             compactControls

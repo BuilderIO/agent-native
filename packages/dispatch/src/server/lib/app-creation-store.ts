@@ -101,6 +101,16 @@ const WORKSPACE_APPS_ENV_KEY = "AGENT_NATIVE_WORKSPACE_APPS_JSON";
 const WORKSPACE_APPS_MANIFEST_FILE = "workspace-apps.json";
 const WORKSPACE_APPS_GATEWAY_PATH = "/_workspace/apps";
 const WORKSPACE_APPS_GATEWAY_TIMEOUT_MS = 2_500;
+// A cold gateway misses the first deadline or answers with a gateway error
+// while it boots; one more attempt usually reaches the warm instance.
+const WORKSPACE_APPS_GATEWAY_RETRY_DELAY_MS = 500;
+const TRANSIENT_WORKSPACE_GATEWAY_ERROR_CODES = new Set([
+  "workspace_gateway_timeout",
+  "workspace_gateway_unavailable",
+  "workspace_gateway_http_502",
+  "workspace_gateway_http_503",
+  "workspace_gateway_http_504",
+]);
 const MAX_PENDING_APPS = 50;
 const PENDING_WORKSPACE_APP_TTL_MS = 30 * 24 * 60 * 60 * 1_000;
 const AGENT_CARD_PATH = "/.well-known/agent-card.json";
@@ -318,6 +328,7 @@ export interface ListWorkspaceAppsOptions {
   includeAgentCards?: boolean;
   includeArchived?: boolean;
   audience?: WorkspaceAppAudience | "all";
+  appId?: string | null;
 }
 
 export interface AvailableWorkspaceTemplate {
@@ -2114,7 +2125,29 @@ function readWorkspaceAppsFromEnv(): WorkspaceAppSummary[] | null {
   return null;
 }
 
-async function readWorkspaceAppsFromGateway(): Promise<WorkspaceAppDiscovery | null> {
+async function readWorkspaceAppsFromGateway(
+  appId?: string | null,
+): Promise<WorkspaceAppDiscovery | null> {
+  try {
+    return await readWorkspaceAppsFromGatewayOnce(appId);
+  } catch (error) {
+    if (
+      !(error instanceof ActionContractError) ||
+      error instanceof WorkspaceAppsGatewayAuthorizationError ||
+      !TRANSIENT_WORKSPACE_GATEWAY_ERROR_CODES.has(error.errorCode)
+    ) {
+      throw error;
+    }
+    await new Promise((resolve) =>
+      setTimeout(resolve, WORKSPACE_APPS_GATEWAY_RETRY_DELAY_MS),
+    );
+    return readWorkspaceAppsFromGatewayOnce(appId);
+  }
+}
+
+async function readWorkspaceAppsFromGatewayOnce(
+  appId?: string | null,
+): Promise<WorkspaceAppDiscovery | null> {
   const configuredBase = getAppConfig().workspace.gatewayUrl?.trim();
   if (!configuredBase) return null;
   const baseUrl = workspaceGatewayBaseUrl();
@@ -2299,6 +2332,7 @@ async function readWorkspaceAppsFromGateway(): Promise<WorkspaceAppDiscovery | n
     const actionUrl = gatewayUrl(WORKSPACE_APPS_ACTION_PATH);
     actionUrl.searchParams.set("includeAgentCards", "false");
     actionUrl.searchParams.set("audience", "all");
+    if (appId) actionUrl.searchParams.set("appId", appId);
     const actionResponse = await fetch(actionUrl, {
       headers,
       ...protectedRedirect,
@@ -2659,9 +2693,15 @@ async function listWorkspaceAppsWithPrincipal(
     apps: WorkspaceAppSummary[],
     { persist = true }: FinalizeWorkspaceAppsOptions = {},
   ) => {
-    const annotated = await applyArchivedAndPending(apps);
+    const targetedApps = options.appId
+      ? apps.filter((app) => app.id === options.appId)
+      : apps;
+    const annotated = await applyArchivedAndPending(targetedApps);
+    const requestedApps = options.appId
+      ? annotated.filter((app) => app.id === options.appId)
+      : annotated;
     const recordOrgIds = new Map<string, string | null>();
-    const recorded = await ensureWorkspaceAppRecords(annotated, {
+    const recorded = await ensureWorkspaceAppRecords(requestedApps, {
       persist: persist && currentOrgId() !== null,
       recordOrgIds,
     });
@@ -2681,7 +2721,7 @@ async function listWorkspaceAppsWithPrincipal(
   let gatewayDenial: WorkspaceAppsGatewayAuthorizationError | null = null;
   let gatewayApps: WorkspaceAppDiscovery | null = null;
   try {
-    gatewayApps = await readWorkspaceAppsFromGateway();
+    gatewayApps = await readWorkspaceAppsFromGateway(options.appId);
   } catch (error) {
     if (!(error instanceof WorkspaceAppsGatewayAuthorizationError)) throw error;
     gatewayDenial = error;

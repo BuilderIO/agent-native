@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "mailcraft-check-audience",
+  "app": "mailcraft",
+  "title": "Check audience",
+  "description": "Highlight recipients added since the previous reply alongside external and lookalike checks on Reply All.",
+  "summary": "Highlight recipients added since the previous reply alongside external and lookalike checks on Reply All.",
+  "base": "6fb3439400eccf50ff2627dd4f4383fc1e433c46",
+  "version": 2,
+  "defaultOn": false,
+  "icon": "assets/icon.svg",
+  "promoTile": "assets/preview-1.webp",
+  "screenshots": ["assets/preview-1.webp", "assets/preview-2.webp"],
+  "author": "Agent Native",
+  "kind": "source",
+  "metadata": {
+    "intent": "Add a Check audience action to MailCraft's Reply All compose bar that compares current To, Cc, and Bcc recipients against thread history alongside MailCraft's external-address and lookalike-domain checks, highlights added, external, and lookalike recipients in an inline strip with one-click removal and undo, and closes cleanly with Close or Esc."
+  }
+}

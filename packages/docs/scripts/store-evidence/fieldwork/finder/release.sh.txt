@@ -1,0 +1,5 @@
+set -eu
+curl -qfsSL https://github.com/gelenmedya/rustyfiles/releases/download/v1.3.1/rustyfiles-osx-Portable.zip -o portable.zip
+echo '7bba9137959067a661cf5b5462321d0c62b50f10186f33e09e0c50996e8a9e6d  portable.zip' | shasum -a 256 -c -
+ditto -x -k portable.zip portable
+find portable -maxdepth 2 -name '*.app' -print

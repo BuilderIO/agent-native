@@ -4,6 +4,9 @@ import path from "node:path";
 
 import { describe, expect, it } from "vitest";
 
+import { readTemplateScope } from "../../vitest.template-scope.js";
+import { workspaceRoot as ROOT } from "../../vitest.workspace-root.js";
+
 // oracle-change: Design consumes @agent-native/toolkit base-ui directly and has no app/components/ui copies
 const ALLOW_LIST: Array<[string, string, string]> = [
   [
@@ -110,18 +113,7 @@ const LOCAL_IMPLEMENTATION_ALLOW_LIST: Array<
   ["slides", "tabs.tsx", "uses line-variant tabs in the Slides home library"],
 ];
 
-function workspaceRoot(): string {
-  let current = process.cwd();
-  while (current !== path.dirname(current)) {
-    if (fs.existsSync(path.join(current, "pnpm-workspace.yaml"))) {
-      return current;
-    }
-    current = path.dirname(current);
-  }
-  throw new Error("Could not locate workspace root.");
-}
-
-const ROOT = workspaceRoot();
+const scope = readTemplateScope();
 const DIRECT_TOOLKIT_TEMPLATES = new Set(["design"]);
 const EXPECTED_ACTIVE_TEMPLATES = [
   "analytics",
@@ -158,9 +150,8 @@ function getTemplates(): string[] {
 }
 
 function getActiveSourceTemplates(): string[] {
-  return fs
-    .readdirSync(path.join(ROOT, "templates"))
-    .filter((template) => {
+  return scope
+    .list((template) => {
       const templateRoot = path.join(ROOT, "templates", template);
       return (
         !template.startsWith(".") &&
@@ -202,7 +193,9 @@ function getPrimitives(template: string): string[] {
 
 describe("ui-primitives sync guard", () => {
   it("tracks every active source template explicitly", () => {
-    expect(getActiveSourceTemplates()).toEqual(EXPECTED_ACTIVE_TEMPLATES);
+    expect(getActiveSourceTemplates()).toEqual(
+      EXPECTED_ACTIVE_TEMPLATES.filter(scope.includes),
+    );
   });
 
   it("keeps the design-system seam wired in every active source template", () => {
@@ -370,6 +363,7 @@ describe("ui-primitives sync guard", () => {
       primitive,
       reason,
     ] of LOCAL_IMPLEMENTATION_ALLOW_LIST) {
+      if (!scope.includes(template)) continue;
       const file = path.join(
         ROOT,
         "templates",
@@ -401,9 +395,11 @@ describe("ui-primitives sync guard", () => {
     const templates = getTemplates();
 
     const hashes = new Map<string, Map<string, string[]>>();
+    const allowed = new Set(ALLOW_LIST.map(([p, t]) => `${p}:${t}`));
 
     for (const template of templates) {
       for (const primitive of getPrimitives(template)) {
+        if (scope.isScoped && allowed.has(`${primitive}:${template}`)) continue;
         const content = readUiFile(template, primitive);
         const h = md5(content);
 
@@ -413,8 +409,6 @@ describe("ui-primitives sync guard", () => {
         byHash.get(h)!.push(template);
       }
     }
-
-    const allowed = new Set(ALLOW_LIST.map(([p, t]) => `${p}:${t}`));
 
     const violations: string[] = [];
 
@@ -461,6 +455,7 @@ describe("ui-primitives sync guard", () => {
     const templateSet = new Set(templates);
 
     for (const [primitive, template, reason] of ALLOW_LIST) {
+      if (!scope.includes(template)) continue;
       expect(
         reason,
         `ALLOW_LIST entry ${primitive}:${template} has no reason`,
@@ -504,15 +499,20 @@ describe("ui-primitives sync guard", () => {
     }
 
     const stale: string[] = [];
+    const allowed = new Set(ALLOW_LIST.map(([p, t]) => `${p}:${t}`));
     for (const [primitive, template] of ALLOW_LIST) {
+      if (!scope.includes(template)) continue;
       const byHash = hashes.get(primitive);
       if (!byHash) continue;
 
       let canonicalHash = "";
       let canonicalCount = 0;
       for (const [h, ts] of byHash) {
-        if (ts.length > canonicalCount) {
-          canonicalCount = ts.length;
+        const count = scope.isScoped
+          ? ts.filter((name) => !allowed.has(`${primitive}:${name}`)).length
+          : ts.length;
+        if (count > canonicalCount) {
+          canonicalCount = count;
           canonicalHash = h;
         }
       }

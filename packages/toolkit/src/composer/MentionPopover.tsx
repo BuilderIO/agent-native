@@ -469,6 +469,11 @@ export const MentionPopover = forwardRef<
 
   if (!position) return null;
 
+  const listLabel =
+    type === "@"
+      ? t("agentChat.composer.addContext", { defaultValue: "Add context" })
+      : t("agentChat.mentions.commands", { defaultValue: "Commands" });
+
   return (
     <Popover
       open
@@ -505,6 +510,7 @@ export const MentionPopover = forwardRef<
         }}
         data-agent-native-composer-popover="true"
         data-agent-native-mention-popover="true"
+        aria-label={listLabel}
         // Focus stays in the editor, which owns the arrow keys and Enter.
         initialFocus={false}
         finalFocus={false}
@@ -564,19 +570,7 @@ export const MentionPopover = forwardRef<
             )}
           </div>
         ) : (
-          <div
-            role="listbox"
-            id={listboxId}
-            aria-label={
-              type === "@"
-                ? t("agentChat.composer.addContext", {
-                    defaultValue: "Add context",
-                  })
-                : t("agentChat.mentions.commands", {
-                    defaultValue: "Commands",
-                  })
-            }
-          >
+          <div role="listbox" id={listboxId} aria-label={listLabel}>
             {isLoading && <LoadingSkeletonRow />}
             {type === "@"
               ? (() => {

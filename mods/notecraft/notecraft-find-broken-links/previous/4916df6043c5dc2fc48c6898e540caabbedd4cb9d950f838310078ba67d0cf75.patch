@@ -1,0 +1,596 @@
+diff --git a/crates/store/src/broken_links.rs b/crates/store/src/broken_links.rs
+new file mode 100644
+index 0000000..5aa30aa
+--- /dev/null
++++ b/crates/store/src/broken_links.rs
+@@ -0,0 +1,295 @@
++//! Read-only scan for unresolved local links across open notebooks.
++//!
++//! Reuses forward link resolution (`crate::links::resolve_in`) to flag `Link::Missing` and
++//! `Link::Outside` targets while ignoring external web URLs (`Link::Web`). Never creates
++//! new pages or modifies any files on disk.
++
++use crate::links::{Link, resolve_in};
++use crate::page::load_page;
++use crate::paragraphs::linked_paragraphs;
++use crate::tree::{child_dirs, page_file, read_node};
++use notecraft_formats::{Block, Span, boxes, render};
++use notecraft_model::linked::Kind;
++use std::collections::HashSet;
++use std::path::{Path, PathBuf};
++
++/// Why a local link could not be resolved.
++#[derive(Clone, Copy, Debug, PartialEq, Eq)]
++pub enum BrokenReason {
++    Missing,
++    Outside,
++}
++
++impl BrokenReason {
++    pub fn label(self) -> &'static str {
++        match self {
++            BrokenReason::Missing => "Missing target",
++            BrokenReason::Outside => "Outside notebook",
++        }
++    }
++}
++
++/// One unresolved local link found on a page.
++#[derive(Clone, Debug, PartialEq, Eq)]
++pub struct BrokenLink {
++    pub source_page: PathBuf,
++    pub source_title: String,
++    pub block_index: usize,
++    pub snippet: String,
++    pub link_text: String,
++    pub href: String,
++    pub reason: BrokenReason,
++}
++
++fn collect_pages(dir: &Path, out: &mut Vec<PathBuf>) {
++    if page_file(dir).is_some() {
++        out.push(dir.to_path_buf());
++    }
++    for child in child_dirs(dir) {
++        collect_pages(&child, out);
++    }
++}
++
++fn canonical_key(path: &Path) -> PathBuf {
++    std::fs::canonicalize(path).unwrap_or_else(|_| path.to_path_buf())
++}
++
++fn spans_links(spans: &[Span], out: &mut Vec<(String, String)>) {
++    let mut current_href: Option<&str> = None;
++    let mut current_text = String::new();
++    for span in spans {
++        match span.link.as_deref() {
++            Some(href) if Some(href) == current_href => {
++                current_text.push_str(&span.text);
++            }
++            Some(href) => {
++                if let Some(prev) = current_href.replace(href) {
++                    out.push((prev.to_string(), current_text.trim().to_string()));
++                }
++                current_text.clear();
++                current_text.push_str(&span.text);
++            }
++            None => {
++                if let Some(prev) = current_href.take() {
++                    out.push((prev.to_string(), current_text.trim().to_string()));
++                    current_text.clear();
++                }
++            }
++        }
++    }
++    if let Some(prev) = current_href {
++        out.push((prev.to_string(), current_text.trim().to_string()));
++    }
++}
++
++fn block_links(block: &Block) -> Vec<(String, String)> {
++    let mut links = Vec::new();
++    match block {
++        Block::Heading { spans, .. }
++        | Block::Paragraph(spans, _)
++        | Block::Item { spans, .. }
++        | Block::Quote(spans, _) => spans_links(spans, &mut links),
++        Block::Table { head, rows, .. } => {
++            for cell in head {
++                spans_links(cell, &mut links);
++            }
++            for row in rows {
++                for cell in row {
++                    spans_links(cell, &mut links);
++                }
++            }
++        }
++        Block::Code { .. }
++        | Block::MathBlock(_, _)
++        | Block::Rule(_)
++        | Block::Image { .. }
++        | Block::Drawing { .. } => {}
++    }
++    links
++}
++
++fn block_snippet(block: &Block) -> String {
++    let plain = render::blocks_to_text(std::slice::from_ref(block))
++        .split_whitespace()
++        .collect::<Vec<_>>()
++        .join(" ");
++    if plain.chars().count() > 140 {
++        format!("{}\u{2026}", plain.chars().take(139).collect::<String>())
++    } else {
++        plain
++    }
++}
++
++/// Scans open notebooks (or a narrower `scope_dir`) for unresolved local link targets.
++///
++/// External URLs (`Link::Web`) and valid pages or attachments are ignored. No pages or
++/// folders are ever created.
++pub fn find_broken_links(root: &Path, elsewhere: &[PathBuf], scope_dir: Option<&Path>) -> Vec<BrokenLink> {
++    let mut roots = vec![root.to_path_buf()];
++    roots.extend(elsewhere.iter().cloned());
++
++    let mut pages = Vec::new();
++    if let Some(scope) = scope_dir {
++        collect_pages(scope, &mut pages);
++    } else {
++        for notebook in child_dirs(root).into_iter().chain(elsewhere.iter().cloned()) {
++            collect_pages(&notebook, &mut pages);
++        }
++    }
++
++    let mut seen_pages = HashSet::new();
++    pages.retain(|dir| seen_pages.insert(canonical_key(dir)));
++
++    let mut broken = Vec::new();
++    let mut seen_entries: HashSet<(PathBuf, usize, String)> = HashSet::new();
++
++    for page_dir in pages {
++        let page_key = canonical_key(&page_dir);
++        let Ok(page) = load_page(&page_dir) else {
++            continue;
++        };
++        let source_title = read_node(&page_dir)
++            .map(|info| info.title)
++            .filter(|title| !title.is_empty())
++            .unwrap_or_else(|| page.title.clone());
++        let (blocks, _) = boxes::read(page.format, &page.body);
++
++        for (block_index, block) in blocks.iter().enumerate() {
++            let links = block_links(block);
++            if links.is_empty() {
++                continue;
++            }
++            let snippet = block_snippet(block);
++            for (href, link_text) in links {
++                let reason = match resolve_in(&roots, &page_dir, &href) {
++                    Link::Missing(_) => Some(BrokenReason::Missing),
++                    Link::Outside => Some(BrokenReason::Outside),
++                    Link::Web(_) | Link::Node(_) | Link::File(_) => None,
++                };
++                if let Some(reason) = reason {
++                    let dedup_key = (page_key.clone(), block_index, href.clone());
++                    if seen_entries.insert(dedup_key) {
++                        broken.push(BrokenLink {
++                            source_page: page_dir.clone(),
++                            source_title: source_title.clone(),
++                            block_index,
++                            snippet: if snippet.is_empty() { link_text.clone() } else { snippet.clone() },
++                            link_text,
++                            href,
++                            reason,
++                        });
++                    }
++                }
++            }
++        }
++
++        if let Ok(linked) = linked_paragraphs(&page_dir) {
++            for item in linked {
++                if item.source.kind != Kind::Page {
++                    continue;
++                }
++                let reason = match resolve_in(&roots, &page_dir, &item.source.target) {
++                    Link::Missing(_) => Some(BrokenReason::Missing),
++                    Link::Outside => Some(BrokenReason::Outside),
++                    Link::Web(_) | Link::Node(_) | Link::File(_) => None,
++                };
++                if let Some(reason) = reason {
++                    let dedup_key = (page_key.clone(), item.block, item.source.target.clone());
++                    if seen_entries.insert(dedup_key) {
++                        let snippet = blocks
++                            .get(item.block)
++                            .map(block_snippet)
++                            .filter(|s| !s.is_empty())
++                            .unwrap_or_else(|| item.source.title.clone());
++                        broken.push(BrokenLink {
++                            source_page: page_dir.clone(),
++                            source_title: source_title.clone(),
++                            block_index: item.block,
++                            snippet,
++                            link_text: item.source.title,
++                            href: item.source.target,
++                            reason,
++                        });
++                    }
++                }
++            }
++        }
++    }
++
++    broken.sort_by(|a, b| {
++        a.source_title
++            .to_lowercase()
++            .cmp(&b.source_title.to_lowercase())
++            .then_with(|| a.source_page.cmp(&b.source_page))
++            .then_with(|| a.block_index.cmp(&b.block_index))
++            .then_with(|| a.href.cmp(&b.href))
++    });
++    broken
++}
++
++#[cfg(test)]
++#[allow(clippy::unwrap_used)]
++mod tests {
++    use super::*;
++    use crate::Settings;
++    use crate::ops::{create_node, create_notebook};
++    use crate::page::save_body;
++    use notecraft_model::{NodeKind, PageFormat};
++
++    #[test]
++    fn finds_missing_and_outside_local_links_without_creating_pages() {
++        let tmp = crate::testing::TempDir::new("broken-links-basic");
++        let root = tmp.path().join("notebooks");
++        std::fs::create_dir_all(&root).unwrap();
++        let settings = Settings::at(tmp.path().join("settings.toml"));
++        let nb = create_notebook(&root, "Project", None, &settings).unwrap();
++        let planning = create_node(&nb, "Planning", NodeKind::Section, None, &settings).unwrap();
++        let research = create_node(&nb, "Research", NodeKind::Section, None, &settings).unwrap();
++        let valid_target = create_node(&planning, "Release Plan", NodeKind::Page, Some(PageFormat::Cmgfm), &settings).unwrap();
++        let page_a = create_node(&planning, "Checklist", NodeKind::Page, Some(PageFormat::Cmgfm), &settings).unwrap();
++        let page_b = create_node(&research, "Notes", NodeKind::Page, Some(PageFormat::Html), &settings).unwrap();
++
++        save_body(&valid_target, "Valid destination page.").unwrap();
++        save_body(
++            &page_a,
++            "Valid [Release Plan](../release-plan/) and web [Docs](https://example.com/missing).\n\n\
++             Broken [Old Matrix](../q1-matrix/) and escaped [Root](../../../../etc/hosts).",
++        )
++        .unwrap();
++        save_body(
++            &page_b,
++            "<p>Dead URI <a href=\"notecraft:/project/planning/ghost-spec\">Ghost Spec</a>.</p>",
++        )
++        .unwrap();
++
++        let mut pages_before = Vec::new();
++        collect_pages(&nb, &mut pages_before);
++
++        let all = find_broken_links(&root, &[], None);
++        assert_eq!(all.len(), 3);
++        assert_eq!(all[0].source_title, "Checklist");
++        assert_eq!(all[0].href, "../../../../etc/hosts");
++        assert_eq!(all[0].reason, BrokenReason::Outside);
++        assert_eq!(all[1].source_title, "Checklist");
++        assert_eq!(all[1].href, "../q1-matrix/");
++        assert_eq!(all[1].reason, BrokenReason::Missing);
++        assert_eq!(all[2].source_title, "Notes");
++        assert_eq!(all[2].href, "notecraft:/project/planning/ghost-spec");
++        assert_eq!(all[2].reason, BrokenReason::Missing);
++
++        // Verify scoped scan only inspects the chosen section.
++        let scoped = find_broken_links(&root, &[], Some(&research));
++        assert_eq!(scoped.len(), 1);
++        assert_eq!(scoped[0].source_title, "Notes");
++
++        // Verify read-only invariant: no new pages were created on disk.
++        let mut pages_after = Vec::new();
++        collect_pages(&nb, &mut pages_after);
++        assert_eq!(pages_before, pages_after);
++        assert!(!planning.join("q1-matrix").exists());
++        assert!(!planning.join("ghost-spec").exists());
++    }
++}
++
++#[cfg(target_arch = "wasm32")]
++use notecraft_model::playground::std;
+diff --git a/crates/store/src/lib.rs b/crates/store/src/lib.rs
+index 087259c..ff323ee 100644
+--- a/crates/store/src/lib.rs
++++ b/crates/store/src/lib.rs
+@@ -42,3 +42,4 @@ pub use tree::{Node, NodeInfo};
+ pub use tree_hash::{TreeSnapshot, file_hash, snapshot_tree, tree_manifest};
+ 
+ pub mod coordination;
++pub mod broken_links;
+diff --git a/crates/ui-egui/src/app.rs b/crates/ui-egui/src/app.rs
+index cb65c92..3a5c124 100644
+--- a/crates/ui-egui/src/app.rs
++++ b/crates/ui-egui/src/app.rs
+@@ -5,6 +5,8 @@
+ 
+ #[path = "app/window_capture.rs"]
+ mod window_capture;
++#[path = "app/broken_links.rs"]
++mod broken_links;
+ 
+ use crate::backstage;
+ use crate::control::{ControlRequest, ControlServer, base64};
+@@ -2263,6 +2265,8 @@ pub struct NoteCraftApp {
+     search_sort: SearchSort,
+     /// Search results pinned beside the page (issue #527).
+     pinned_search: Option<PinnedSearch>,
++    /// Unresolved local links listed beside the page.
++    broken_links: broken_links::BrokenLinks,
+     /// The level the row of section tabs shows when it was chosen rather than followed: the
+     /// section open then (none for an empty group), and the group or notebook the row shows
+     /// (issue #511). Once another section is open, the row shows that section's own level again.
+@@ -2711,6 +2715,7 @@ impl NoteCraftApp {
+             search_scope: SearchScope::default(),
+             search_sort: SearchSort::default(),
+             pinned_search: None,
++            broken_links: broken_links::BrokenLinks::default(),
+             tabs_view: None,
+             quick_notes_waiting: false,
+             picked_pages: Vec::new(),
+@@ -14541,7 +14546,14 @@ impl NoteCraftApp {
+         }
+         let field_id = Id::new(("page-search", ctx.viewport_id()));
+         let empty = self.search.trim().is_empty();
+-        if empty && !ctx.memory(|memory| memory.has_focus(field_id)) {
++        let last_popup = ctx.data(|d| d.get_temp::<egui::Rect>(Id::new("search-results-rect")));
++        let over_popup = ctx.input(|i| {
++            (i.pointer.any_down() || i.pointer.any_released())
++                && i.pointer
++                    .interact_pos()
++                    .is_some_and(|p| last_popup.is_some_and(|r| r.contains(p)))
++        });
++        if empty && !ctx.memory(|memory| memory.has_focus(field_id)) && !over_popup {
+             return;
+         }
+         let mut chosen: Option<PathBuf> = None;
+@@ -14551,6 +14563,7 @@ impl NoteCraftApp {
+         let mut scope = self.search_scope;
+         let mut sort = self.search_sort;
+         let mut pin = false;
++        let mut broken_links_requested = false;
+         let tokens = self.tokens;
+         // Issue #370: the results hang from the search box itself, as wide as it or wider, and
+         // are kept inside the window, rather than sitting at a fixed place on the right.
+@@ -14604,6 +14617,12 @@ impl NoteCraftApp {
+                     {
+                         audio = !audio;
+                     }
++                    if crate::bidi::ui_button(ui, "Find broken links", Some(self.broken_links.open), true)
++                        .on_hover_text("List unresolved local links in this scope without creating pages")
++                        .clicked()
++                    {
++                        broken_links_requested = true;
++                    }
+                 });
+                 if !empty && !self.hits.is_empty() {
+                     ui.horizontal_wrapped(|ui| {
+@@ -14694,6 +14713,7 @@ impl NoteCraftApp {
+         });
+         // Keep the query editable while results are open. An outside press dismisses them
+         // without consuming the press, so the clicked ribbon or page control still works.
++        ctx.data_mut(|d| d.insert_temp(Id::new("search-results-rect"), popup.response.rect));
+         let search_rect = ctx.read_response(Id::new(("page-search", ctx.viewport_id()))).map(|response| response.rect);
+         let outside = ctx.input(|input| {
+             input.pointer.any_pressed()
+@@ -14706,6 +14726,12 @@ impl NoteCraftApp {
+             self.pin_search();
+             return;
+         }
++        if broken_links_requested {
++            ctx.data_mut(|d| d.insert_temp(Id::new("search-results-rect"), egui::Rect::NOTHING));
++            self.open_broken_links_for_scope();
++            self.dismiss_search();
++            return;
++        }
+         if let Some(clip) = chosen_clip {
+             self.open_spoken_result(ctx, &clip);
+             return;
+@@ -20754,6 +20780,7 @@ impl NoteCraftApp {
+         self.tags_panel(ui);
+         self.templates_panel(ui);
+         self.pinned_search_panel(ui);
++        self.broken_links_panel(ui);
+         self.accessibility_panel(ui);
+         self.linked_notes_panel(ui);
+         #[cfg(all(not(target_arch = "wasm32"), not(target_os = "android")))]
+diff --git a/crates/ui-egui/src/app/broken_links.rs b/crates/ui-egui/src/app/broken_links.rs
+new file mode 100644
+index 0000000..57480c0
+--- /dev/null
++++ b/crates/ui-egui/src/app/broken_links.rs
+@@ -0,0 +1,184 @@
++//! Right-side Broken links panel: lists unresolved local link targets across open notebooks
++//! (or the current search scope) without creating any new pages.
++
++use super::{NoteCraftApp, SearchScope, search_trail};
++use egui::{Key, Modifiers, Ui};
++use notecraft_store::broken_links::find_broken_links;
++use std::path::PathBuf;
++
++/// Broken links panel state. Closed by default so idle chrome stays untouched.
++#[derive(Default)]
++pub(super) struct BrokenLinks {
++    pub open: bool,
++    pub scope_label: String,
++    pub scope_dir: Option<PathBuf>,
++    pub pending_block: Option<(PathBuf, usize)>,
++}
++
++impl NoteCraftApp {
++    /// Opens the Broken links panel for the currently selected notebook search scope.
++    pub(super) fn open_broken_links_for_scope(&mut self) {
++        let (label, dir) = match self.search_scope {
++            SearchScope::All => ("All notebooks".to_string(), None),
++            SearchScope::Notebook => {
++                let nb = self.selected.as_deref().and_then(|p| {
++                    self.session
++                        .tree()
++                        .iter()
++                        .find(|n| p.starts_with(&n.path))
++                        .map(|n| (n.info.title.clone(), n.path.clone()))
++                });
++                match nb {
++                    Some((title, path)) => (title, Some(path)),
++                    None => ("All notebooks".to_string(), None),
++                }
++            }
++            SearchScope::Group => match self.current_group() {
++                Some((path, title)) => (title, Some(path)),
++                None => ("All notebooks".to_string(), None),
++            },
++            SearchScope::Section => match self.current_section(self.session.tree()) {
++                Some(sec) => (sec.info.title.clone(), Some(sec.path.clone())),
++                None => ("All notebooks".to_string(), None),
++            },
++            SearchScope::Page => match self.editor.as_ref() {
++                Some(ed) => (ed.title.clone(), Some(ed.dir.clone())),
++                None => ("All notebooks".to_string(), None),
++            },
++        };
++        self.broken_links.scope_label = label;
++        self.broken_links.scope_dir = dir;
++        self.broken_links.open = true;
++    }
++
++    /// Renders the Broken links side panel when open.
++    pub(super) fn broken_links_panel(&mut self, ui: &mut Ui) {
++        let ctx = ui.ctx().clone();
++
++        if let Some((page, block)) = self.broken_links.pending_block.clone()
++            && !self.opening.as_ref().is_some_and(|o| o.dir == page)
++        {
++            if self.editor.as_ref().is_some_and(|ed| ed.dir == page) {
++                self.go_to_block(&ctx, block);
++            }
++            self.broken_links.pending_block = None;
++        }
++
++        if !self.broken_links.open {
++            return;
++        }
++
++        if self.dialog.is_none() && ctx.input_mut(|i| i.consume_key(Modifiers::NONE, Key::Escape)) {
++            self.broken_links.open = false;
++            return;
++        }
++
++        let scope_dir = self.broken_links.scope_dir.clone();
++        let scope_label = if self.broken_links.scope_label.is_empty() {
++            "All notebooks".to_string()
++        } else {
++            self.broken_links.scope_label.clone()
++        };
++        let entries = find_broken_links(self.session.root(), self.session.opened_elsewhere(), scope_dir.as_deref());
++        let trails: Vec<String> = entries
++            .iter()
++            .map(|entry| search_trail(self.session.tree(), &entry.source_page))
++            .collect();
++        let tokens = self.tokens;
++
++        let mut close = false;
++        let mut jump: Option<(PathBuf, usize)> = None;
++
++        let panel = if self.compact {
++            egui::Panel::right("broken-links-compact").resizable(false).exact_size(ui.available_width())
++        } else {
++            egui::Panel::right("broken-links").resizable(true).default_size(300.0).size_range(220.0..=600.0)
++        };
++
++        panel.show(ui, |ui| {
++            ui.add_space(4.0);
++            ui.horizontal(|ui| {
++                ui.strong("Broken links");
++                ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
++                    if ui.button(crate::tl_id!("ui.close")).clicked() {
++                        close = true;
++                    }
++                });
++            });
++            let count_text = match entries.len() {
++                0 => format!("No unresolved local links in {scope_label}."),
++                1 => format!("1 unresolved local link in {scope_label}"),
++                n => format!("{n} unresolved local links in {scope_label}"),
++            };
++            ui.label(egui::RichText::new(count_text).small().color(tokens.muted));
++            ui.separator();
++
++            if entries.is_empty() {
++                ui.add_space(6.0);
++                ui.label(
++                    egui::RichText::new("Every local page and file link in this scope resolves cleanly. External URLs are ignored.")
++                        .small()
++                        .color(tokens.muted),
++                );
++            } else {
++                egui::ScrollArea::vertical().id_salt("broken-links-list").auto_shrink([false, false]).show(ui, |ui| {
++                    for (index, entry) in entries.iter().enumerate() {
++                        let trail = trails.get(index).map(String::as_str).unwrap_or_default();
++                        ui.push_id(index, |ui| {
++                            if ui
++                                .add(
++                                    egui::Button::new(egui::RichText::new(&entry.source_title).strong().color(tokens.text))
++                                        .frame(false)
++                                        .truncate(),
++                                )
++                                .clicked()
++                            {
++                                jump = Some((entry.source_page.clone(), entry.block_index));
++                            }
++                            if !trail.is_empty() {
++                                ui.label(egui::RichText::new(trail).small().color(tokens.muted));
++                            }
++                            let target_label = if entry.link_text.is_empty() {
++                                format!("{} ({})", entry.href, entry.reason.label())
++                            } else {
++                                format!("{} -> {} ({})", entry.link_text, entry.href, entry.reason.label())
++                            };
++                            ui.label(egui::RichText::new(target_label).small().color(tokens.warn));
++                            if !entry.snippet.is_empty()
++                                && ui
++                                    .add(
++                                        egui::Button::new(egui::RichText::new(&entry.snippet).small().color(tokens.text))
++                                            .frame(false)
++                                            .wrap(),
++                                    )
++                                    .clicked()
++                            {
++                                jump = Some((entry.source_page.clone(), entry.block_index));
++                            }
++                            ui.add_space(4.0);
++                            ui.separator();
++                        });
++                    }
++                });
++            }
++        });
++
++        if close {
++            self.broken_links.open = false;
++            return;
++        }
++        if let Some((page, block)) = jump {
++            let same_page = self.editor.as_ref().is_some_and(|ed| ed.dir == page);
++            if same_page {
++                self.go_to_block(&ctx, block);
++            } else {
++                self.open_page_soon(&page);
++                if self.editor.as_ref().is_some_and(|ed| ed.dir == page) && self.opening.is_none() {
++                    self.go_to_block(&ctx, block);
++                } else {
++                    self.broken_links.pending_block = Some((page, block));
++                }
++            }
++        }
++    }
++}

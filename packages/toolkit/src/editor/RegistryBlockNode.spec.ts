@@ -11,6 +11,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import {
   createRegistryBlockNode,
+  eventTargetsBlockControl,
+  keepBlockControlEventsFromEditor,
   LegacyJsonEditSurface,
   RegistryBlockLoadErrorView,
   selectRegistryBlockNode,
@@ -116,6 +118,84 @@ function runKeyDown(editor: Editor, key: string): KeyboardEvent {
 
 afterEach(() => {
   document.body.innerHTML = "";
+});
+
+describe("RegistryBlockNode control events", () => {
+  function blockDom() {
+    const dom = document.createElement("div");
+    dom.innerHTML = `
+      <div contenteditable="false">
+        <button type="button"><span class="label">Agent</span></button>
+        <div class="cell"><span class="text">Plain cell</span></div>
+        <button type="button" data-drag-handle><span class="grip">::</span></button>
+      </div>`;
+    document.body.append(dom);
+    return dom;
+  }
+
+  function find(dom: HTMLElement, selector: string) {
+    const element = dom.querySelector(selector);
+    if (!element) throw new Error(`No ${selector} in the block`);
+    return element;
+  }
+
+  function eventOn(target: Element, type: string) {
+    const event = new Event(type, { bubbles: true });
+    Object.defineProperty(event, "target", { value: target });
+    return event;
+  }
+
+  afterEach(() => {
+    document.body.innerHTML = "";
+  });
+
+  it("gives a press on the text inside a button to the button", () => {
+    const dom = blockDom();
+    const label = find(dom, ".label");
+
+    expect(eventTargetsBlockControl(eventOn(label, "mousedown"), dom)).toBe(
+      true,
+    );
+    expect(eventTargetsBlockControl(eventOn(label, "mouseup"), dom)).toBe(true);
+  });
+
+  it("leaves presses outside controls, drags and drag handles to the editor", () => {
+    const dom = blockDom();
+
+    expect(
+      eventTargetsBlockControl(eventOn(find(dom, ".text"), "mousedown"), dom),
+    ).toBe(false);
+    expect(
+      eventTargetsBlockControl(eventOn(find(dom, ".label"), "dragstart"), dom),
+    ).toBe(false);
+    expect(
+      eventTargetsBlockControl(eventOn(find(dom, ".grip"), "mousedown"), dom),
+    ).toBe(false);
+    const outside = document.createElement("button");
+    document.body.append(outside);
+    expect(eventTargetsBlockControl(eventOn(outside, "mousedown"), dom)).toBe(
+      false,
+    );
+  });
+
+  it("keeps the node view's own answer for every other event", () => {
+    const dom = blockDom();
+    const ownStopEvent = vi.fn(() => false);
+    const nodeView = keepBlockControlEventsFromEditor({
+      dom,
+      stopEvent: ownStopEvent,
+    });
+
+    expect(nodeView.stopEvent(eventOn(find(dom, ".label"), "mousedown"))).toBe(
+      true,
+    );
+    expect(ownStopEvent).not.toHaveBeenCalled();
+
+    expect(nodeView.stopEvent(eventOn(find(dom, ".text"), "mousedown"))).toBe(
+      false,
+    );
+    expect(ownStopEvent).toHaveBeenCalledTimes(1);
+  });
 });
 
 describe("RegistryBlockNode keyboard guard", () => {

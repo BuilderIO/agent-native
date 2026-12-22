@@ -4,17 +4,11 @@ import {
   IconChevronLeft,
   IconChevronRight,
 } from "@tabler/icons-react";
-import {
-  useEffect,
-  useRef,
-  useState,
-  type ButtonHTMLAttributes,
-  type ReactNode,
-} from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router";
 
 import { sendAhrefsEvent } from "../../lib/ahrefs-analytics";
-import { appsDomainUrl, useAppsDomainCutover } from "../apps-domain-cutover";
+import { useAppsDomainCutover } from "../apps-domain-cutover";
 import { BuildOnlinePopover } from "../BuilderWaitlistPopover";
 import { sitePathForLocale } from "../docs-locale";
 import {
@@ -25,6 +19,7 @@ import { TemplateScreenshot } from "../TemplateScreenshot";
 import { AppStatusBadge } from "./ds/app-status-badge";
 import { Button } from "./ds/button";
 import { CardArrow } from "./ds/card-arrow";
+import { CarouselIconButton } from "./ds/carousel-icon-button";
 import { GridInner, PageSection } from "./page-grid";
 
 const CARD_IMAGE_SIZES = "(max-width: 768px) 320px, 433px";
@@ -51,25 +46,6 @@ const APPS: ShowcaseApp[] = [
   { slug: "assets", name: "Assets", href: "/apps/assets" },
   { slug: "content", name: "Content", href: "/apps/content" },
 ];
-
-function CarouselIconButton({
-  children,
-  ...rest
-}: ButtonHTMLAttributes<HTMLButtonElement> & { children: ReactNode }) {
-  return (
-    <button
-      type="button"
-      className={[
-        "inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-[var(--b-radius)] border border-solid bg-transparent text-[var(--b-text-primary)] outline-none",
-        "transition-[background,border-color] duration-150 ease-[ease]",
-        "border-[var(--b-action-secondary-border)] hover:bg-[var(--b-action-secondary-hover)] disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-transparent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--b-text-primary)]",
-      ].join(" ")}
-      {...rest}
-    >
-      {children}
-    </button>
-  );
-}
 
 export function TemplateShowcase() {
   const t = useT();
@@ -150,11 +126,10 @@ export function TemplateShowcase() {
               return (
                 <Link
                   key={app.slug}
-                  to={
-                    appsCutover
-                      ? appsDomainUrl(app.slug)
-                      : sitePathForLocale(app.href, locale)
-                  }
+                  to={sitePathForLocale(
+                    appsCutover ? "/download" : app.href,
+                    locale,
+                  )}
                   className={CARD_CLASS}
                   onClick={() =>
                     sendAhrefsEvent("homepage_carousel_card_click", {
@@ -224,7 +199,7 @@ export function TemplateShowcase() {
                   variant="secondary"
                   icon={null}
                   compact
-                  href={sitePathForLocale("/docs", locale)}
+                  href={sitePathForLocale("/docs/getting-started", locale)}
                   className="uppercase"
                   onClick={() => sendAhrefsEvent("read_docs_click")}
                 >

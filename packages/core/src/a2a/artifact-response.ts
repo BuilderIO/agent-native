@@ -1813,6 +1813,51 @@ function findUnverifiedArtifactReferences(
   });
 }
 
+const MAX_FAILED_STEP_LINES = 3;
+const MAX_FAILED_STEP_REASON_CHARS = 300;
+
+function failedStepReason(
+  result: string,
+  baseUrl: string | undefined,
+): string | undefined {
+  const parsed = parseToolResultJson(result);
+  const record = parsed.status === "parsed" ? parsed.value : null;
+  const nested = asRecord(record?.error);
+  const message =
+    stringValue(record?.error) ??
+    stringValue(nested?.message) ??
+    stringValue(record?.message);
+  const text = (message ?? result)
+    .trim()
+    .replace(/^Error\b:?\s*/i, "")
+    .replace(/\bhttps?:\/\/\S+/gi, "(link removed)")
+    .replace(/\s+/g, " ")
+    .trim();
+  if (!text || collectReferencedArtifacts(text, baseUrl).length > 0) {
+    return undefined;
+  }
+  return text.length > MAX_FAILED_STEP_REASON_CHARS
+    ? `${text.slice(0, MAX_FAILED_STEP_REASON_CHARS - 1).trimEnd()}…`
+    : text;
+}
+
+function formatFailedStepLines(
+  toolResults: A2AToolResultSummary[],
+  baseUrl: string | undefined,
+): string[] {
+  const lines: string[] = [];
+  for (const toolResult of toolResults) {
+    if (toolResult.isError !== true) continue;
+    const reason = failedStepReason(toolResult.result, baseUrl);
+    if (!reason) continue;
+    const line = `- ${toolResult.tool}: ${reason}`;
+    const existing = lines.indexOf(line);
+    if (existing !== -1) lines.splice(existing, 1);
+    lines.push(line);
+  }
+  return lines.slice(-MAX_FAILED_STEP_LINES);
+}
+
 function formatUnverifiedArtifactMessage(
   refs: ReferencedArtifact[],
   documents: CreatedDocumentArtifact[],
@@ -1822,6 +1867,7 @@ function formatUnverifiedArtifactMessage(
   images: CreatedImageArtifact[],
   generatedDesigns: GeneratedDesignArtifact[],
   baseUrl: string | undefined,
+  failedStepLines: string[],
 ): string {
   const hasOnlyDesigns = refs.every((ref) => ref.kind === "design");
   const hasOnlyDocuments = refs.every((ref) => ref.kind === "document");
@@ -1853,10 +1899,14 @@ function formatUnverifiedArtifactMessage(
     generatedDesigns,
     baseUrl,
   );
-
-  return verifiedLines.length > 0
-    ? `${message}\n\nArtifacts:\n${verifiedLines.join("\n")}`
-    : message;
+  const sections = [message];
+  if (failedStepLines.length > 0) {
+    sections.push(`Steps that failed:\n${failedStepLines.join("\n")}`);
+  }
+  if (verifiedLines.length > 0) {
+    sections.push(`Artifacts:\n${verifiedLines.join("\n")}`);
+  }
+  return sections.join("\n\n");
 }
 
 function formatVerifiedArtifactLines(
@@ -2012,6 +2062,7 @@ export function guardA2AArtifactResponse(
               images,
               generatedDesigns,
               baseUrl,
+              formatFailedStepLines(toolResults, baseUrl),
             ),
       ),
       rejectedUnverifiedArtifactReferences: true,

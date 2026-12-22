@@ -1,0 +1,500 @@
+diff --git a/plugins/agent-native-check-page-turns.qml b/plugins/agent-native-check-page-turns.qml
+new file mode 100644
+--- /dev/null
++++ b/plugins/agent-native-check-page-turns.qml
+@@ -0,0 +1,479 @@
++import QtQuick
++import QtQuick.Layouts
++import Muse.Ui
++import Muse.UiComponents as MU
++import MuseScore 3.0
++
++MuseScore {
++    id: root
++    version: "4.7"
++    title: "Check page turns"
++    description: "Jump to part page breaks with too little rest to turn the page."
++    pluginType: "dialog"
++    requiresScore: true
++    width: 560
++    height: 420
++
++    property double minRestBeats: 4.0
++    property bool oddToEvenOnly: false
++    property int staffCount: 0
++    property int targetStaff: 0
++    property string targetStaffLabel: "Staff 1"
++    property var findings: []
++    property int currentIndex: -1
++    property string statusMessage: ""
++    property int pageBreaksChecked: 0
++
++    function ticksPerQuarter() {
++        return (typeof division === "number" && division > 0) ? division : 480;
++    }
++
++    function staffLabel(idx) {
++        if (!curScore) return "Staff " + (idx + 1);
++        var staff = curScore.staves[idx];
++        var partName = staff && staff.part ? (staff.part.longName || staff.part.partName || "") : "";
++        partName = partName.replace(/\s+/g, " ").trim();
++        if (partName.length > 0) return partName + " (Staff " + (idx + 1) + ")";
++        return "Staff " + (idx + 1);
++    }
++
++    function detectTargetStaff() {
++        if (!curScore) {
++            staffCount = 0;
++            targetStaff = 0;
++            targetStaffLabel = "Staff 1";
++            return;
++        }
++        staffCount = curScore.nstaves;
++        if (curScore.nstaves <= 1) {
++            targetStaff = 0;
++            targetStaffLabel = staffLabel(0);
++            return;
++        }
++        var sel = curScore.selection;
++        if (sel && sel.isRange && sel.startStaff >= 0 && sel.startStaff < curScore.nstaves) {
++            targetStaff = sel.startStaff;
++            targetStaffLabel = staffLabel(targetStaff);
++            return;
++        }
++        if (sel && sel.elements && sel.elements.length > 0) {
++            var el = sel.elements[0];
++            if (el && el.track !== undefined && el.track >= 0) {
++                var st = Math.floor(el.track / 4);
++                if (st >= 0 && st < curScore.nstaves) {
++                    targetStaff = st;
++                    targetStaffLabel = staffLabel(targetStaff);
++                    return;
++                }
++            }
++        }
++        targetStaff = 0;
++        targetStaffLabel = staffLabel(0);
++    }
++
++    function measureDisplayNo(measure, fallback) {
++        if (!measure) return fallback;
++        // MuseScore 4 Measure.no is 0-based in the engraving API.
++        if (measure.no !== undefined && measure.no >= 0) {
++            return measure.no + 1 + (measure.noOffset || 0);
++        }
++        return fallback;
++    }
++
++    function measureInfoForStaff(measure, staffIdx) {
++        var track = staffIdx * 4;
++        var seg = measure ? measure.firstSegment : null;
++        var items = [];
++        var measureStart = measure && measure.tick ? measure.tick.ticks : 0;
++        var measureLen = measure && measure.ticks ? measure.ticks.ticks : ticksPerQuarter() * 4;
++        var measureEnd = measureStart + measureLen;
++
++        while (seg) {
++            if (seg.segmentType === Segment.ChordRest) {
++                // Scan all four voices: a voice-1 rest with notes in voices 2-4 is not rest.
++                var el = null;
++                for (var v = 0; v < 4; ++v) {
++                    var cand = seg.elementAt(track + v);
++                    if (!cand || (cand.type !== Element.CHORD && cand.type !== Element.REST)) continue;
++                    if (!el || (el.type === Element.REST && cand.type === Element.CHORD)) el = cand;
++                }
++                if (el) {
++                    var tiedForward = false;
++                    if (el.type === Element.CHORD && el.notes) {
++                        for (var n = 0; n < el.notes.length; ++n) {
++                            if (el.notes[n] && el.notes[n].tieForward) {
++                                tiedForward = true;
++                                break;
++                            }
++                        }
++                    }
++                    items.push({
++                        tick: seg.tick,
++                        isRest: el.type === Element.REST,
++                        tiedForward: tiedForward,
++                        element: el
++                    });
++                }
++            }
++            seg = seg.nextInMeasure;
++        }
++
++        for (var i = 0; i < items.length; ++i) {
++            var nextTick = (i + 1 < items.length) ? items[i + 1].tick : measureEnd;
++            items[i].spanTicks = Math.max(0, nextTick - items[i].tick);
++        }
++        return {
++            startTick: measureStart,
++            endTick: measureEnd,
++            lengthTicks: measureLen,
++            items: items
++        };
++    }
++
++    function measureTrailingRest(lastMeasure, staffIdx) {
++        var ticks = 0;
++        var tiedAcross = false;
++        var targetElement = null;
++        var m = lastMeasure;
++        var steps = 0;
++        while (m && steps < 6) {
++            var info = measureInfoForStaff(m, staffIdx);
++            if (steps === 0 && info.items.length > 0) {
++                var lastItem = info.items[info.items.length - 1];
++                targetElement = (lastItem.element && lastItem.element.type === Element.CHORD && lastItem.element.notes && lastItem.element.notes.length > 0)
++                    ? lastItem.element.notes[0]
++                    : lastItem.element;
++            }
++            if (info.items.length === 0) {
++                ticks += info.lengthTicks;
++            } else {
++                var hitChord = false;
++                for (var i = info.items.length - 1; i >= 0; --i) {
++                    var item = info.items[i];
++                    if (item.isRest) {
++                        ticks += item.spanTicks;
++                    } else {
++                        if (steps === 0 && i === info.items.length - 1 && item.tiedForward) {
++                            tiedAcross = true;
++                        }
++                        hitChord = true;
++                        break;
++                    }
++                }
++                if (hitChord) break;
++            }
++            m = m.prevMeasure;
++            steps += 1;
++        }
++        return { ticks: tiedAcross ? 0 : ticks, tiedAcross: tiedAcross, targetElement: targetElement };
++    }
++
++    function measureLeadingRest(firstMeasure, staffIdx) {
++        var ticks = 0;
++        var m = firstMeasure;
++        var steps = 0;
++        while (m && steps < 6) {
++            var info = measureInfoForStaff(m, staffIdx);
++            if (info.items.length === 0) {
++                ticks += info.lengthTicks;
++            } else {
++                var hitChord = false;
++                for (var i = 0; i < info.items.length; ++i) {
++                    var item = info.items[i];
++                    if (item.isRest) {
++                        ticks += item.spanTicks;
++                    } else {
++                        hitChord = true;
++                        break;
++                    }
++                }
++                if (hitChord) break;
++            }
++            m = m.nextMeasure;
++            steps += 1;
++        }
++        return ticks;
++    }
++
++    function pageFirstMeasure(page) {
++        if (!page || !page.systems) return null;
++        for (var i = 0; i < page.systems.length; ++i) {
++            if (page.systems[i] && page.systems[i].firstMeasure) {
++                return page.systems[i].firstMeasure;
++            }
++        }
++        return null;
++    }
++
++    function pageLastMeasure(page) {
++        if (!page || !page.systems) return null;
++        for (var i = page.systems.length - 1; i >= 0; --i) {
++            if (page.systems[i] && page.systems[i].lastMeasure) {
++                return page.systems[i].lastMeasure;
++            }
++        }
++        return null;
++    }
++
++    function formatBeats(value) {
++        var rounded = Math.round(value * 10) / 10;
++        return rounded.toFixed(1) + (rounded === 1.0 ? " beat" : " beats");
++    }
++
++    function analyzePageTurns() {
++        findings = [];
++        currentIndex = -1;
++        pageBreaksChecked = 0;
++        if (!curScore) {
++            statusMessage = "Open a score or part to check page turns.";
++            return;
++        }
++        var pages = curScore.pages;
++        if (!pages || pages.length < 2) {
++            statusMessage = "This layout fits on 1 page. No page turns to check.";
++            return;
++        }
++
++        var tpq = ticksPerQuarter();
++        var offset = curScore.pageNumberOffset || 0;
++        var found = [];
++
++        for (var p = 0; p < pages.length - 1; ++p) {
++            var pageA = pages[p];
++            var pageB = pages[p + 1];
++            var pageNumA = (pageA.pageNumber !== undefined ? pageA.pageNumber : p) + 1 + offset;
++            var pageNumB = (pageB.pageNumber !== undefined ? pageB.pageNumber : (p + 1)) + 1 + offset;
++            if (oddToEvenOnly && (pageNumA % 2 !== 1)) {
++                continue;
++            }
++            var lastM = pageLastMeasure(pageA);
++            var firstM = pageFirstMeasure(pageB);
++            if (!lastM || !firstM) continue;
++            pageBreaksChecked += 1;
++
++            var trailing = measureTrailingRest(lastM, targetStaff);
++            var leadingTicks = trailing.tiedAcross ? 0 : measureLeadingRest(firstM, targetStaff);
++            var totalBeats = trailing.tiedAcross ? 0 : ((trailing.ticks + leadingTicks) / tpq);
++
++            if (trailing.tiedAcross || totalBeats + 0.0001 < minRestBeats) {
++                var mFrom = measureDisplayNo(lastM, p + 1);
++                var mTo = measureDisplayNo(firstM, mFrom + 1);
++                var reason = trailing.tiedAcross
++                    ? "Tied across break (0.0 beats)"
++                    : (formatBeats(totalBeats) + " rest");
++                found.push({
++                    pageLabel: "Page " + pageNumA + " -> " + pageNumB,
++                    measureLabel: "m. " + mFrom + " -> m. " + mTo,
++                    detail: reason,
++                    startTick: lastM.tick.ticks,
++                    endTick: lastM.tick.ticks + lastM.ticks.ticks,
++                    staffIdx: targetStaff,
++                    targetElement: trailing.targetElement
++                });
++            }
++        }
++
++        findings = found;
++        if (pageBreaksChecked === 0) {
++            statusMessage = "No matching page breaks to check on this layout.";
++        } else if (found.length === 0) {
++            statusMessage = "All " + pageBreaksChecked + " page turns have at least " + formatBeats(minRestBeats) + " of rest.";
++        } else {
++            statusMessage = found.length + " of " + pageBreaksChecked + " page turns have less than " + formatBeats(minRestBeats) + " of rest.";
++            selectTurn(0);
++        }
++    }
++
++    function selectTurn(idx) {
++        if (!curScore || idx < 0 || idx >= findings.length) return;
++        currentIndex = idx;
++        var item = findings[idx];
++        curScore.selection.clear();
++        if (item.targetElement) {
++            curScore.selection.select(item.targetElement, false);
++            cmd("prev-element");
++            cmd("next-element");
++            curScore.selection.clear();
++            curScore.selection.select(item.targetElement, false);
++        } else {
++            curScore.selection.selectRange(item.startTick, item.endTick, item.staffIdx, item.staffIdx + 1);
++        }
++    }
++
++    function stepTurn(delta) {
++        if (findings.length === 0) return;
++        var next = (currentIndex + delta + findings.length) % findings.length;
++        selectTurn(next);
++    }
++
++    onRun: {
++        detectTargetStaff();
++        analyzePageTurns();
++    }
++
++    ColumnLayout {
++        anchors.fill: parent
++        anchors.margins: 16
++        spacing: 10
++
++        MU.StyledTextLabel {
++            Layout.fillWidth: true
++            text: "Check page turns"
++            font: ui.theme.largeBodyBoldFont
++            horizontalAlignment: Text.AlignLeft
++        }
++
++        RowLayout {
++            Layout.fillWidth: true
++            spacing: 8
++
++            MU.StyledTextLabel {
++                text: "Minimum rest:"
++                horizontalAlignment: Text.AlignLeft
++            }
++            Repeater {
++                model: [2, 4, 6, 8]
++                MU.FlatButton {
++                    Layout.preferredWidth: 74
++                    text: modelData + " beats"
++                    accentButton: Math.abs(minRestBeats - modelData) < 0.01
++                    onClicked: {
++                        minRestBeats = modelData;
++                        analyzePageTurns();
++                    }
++                }
++            }
++            Item { Layout.fillWidth: true }
++        }
++
++        RowLayout {
++            Layout.fillWidth: true
++            spacing: 10
++
++            MU.CheckBox {
++                text: "Odd-to-even pages only"
++                checked: oddToEvenOnly
++                onClicked: {
++                    oddToEvenOnly = !oddToEvenOnly;
++                    analyzePageTurns();
++                }
++            }
++            Item { Layout.fillWidth: true }
++            MU.FlatButton {
++                visible: staffCount > 1
++                Layout.preferredWidth: 160
++                text: targetStaffLabel
++                onClicked: {
++                    if (staffCount <= 1) return;
++                    targetStaff = (targetStaff + 1) % staffCount;
++                    targetStaffLabel = staffLabel(targetStaff);
++                    analyzePageTurns();
++                }
++            }
++        }
++
++        MU.StyledTextLabel {
++            Layout.fillWidth: true
++            text: statusMessage
++            wrapMode: Text.WordWrap
++            horizontalAlignment: Text.AlignLeft
++        }
++
++        Rectangle {
++            Layout.fillWidth: true
++            Layout.fillHeight: true
++            radius: 4
++            color: ui.theme.backgroundSecondaryColor
++            border.width: 1
++            border.color: ui.theme.strokeColor
++
++            MU.StyledListView {
++                id: turnsList
++                anchors.fill: parent
++                anchors.margins: 6
++                spacing: 4
++                model: findings
++                clip: true
++
++                delegate: Rectangle {
++                    width: turnsList.width
++                    height: 36
++                    radius: 4
++                    color: index === currentIndex
++                        ? Qt.rgba(ui.theme.accentColor.r, ui.theme.accentColor.g, ui.theme.accentColor.b, 0.22)
++                        : "transparent"
++
++                    Rectangle {
++                        visible: index === currentIndex
++                        width: 3
++                        anchors.top: parent.top
++                        anchors.bottom: parent.bottom
++                        anchors.left: parent.left
++                        radius: 2
++                        color: ui.theme.accentColor
++                    }
++
++                    MouseArea {
++                        anchors.fill: parent
++                        onClicked: selectTurn(index)
++                    }
++
++                    RowLayout {
++                        anchors.fill: parent
++                        anchors.leftMargin: 10
++                        anchors.rightMargin: 10
++                        spacing: 10
++
++                        MU.StyledTextLabel {
++                            text: modelData.pageLabel
++                            font: ui.theme.bodyBoldFont
++                            horizontalAlignment: Text.AlignLeft
++                        }
++                        MU.StyledTextLabel {
++                            text: modelData.measureLabel
++                            horizontalAlignment: Text.AlignLeft
++                        }
++                        Item { Layout.fillWidth: true }
++                        MU.StyledTextLabel {
++                            text: modelData.detail
++                            horizontalAlignment: Text.AlignRight
++                        }
++                    }
++                }
++            }
++        }
++
++        RowLayout {
++            Layout.fillWidth: true
++            spacing: 8
++
++            MU.FlatButton {
++                Layout.preferredWidth: 88
++                text: "Previous"
++                enabled: findings.length > 0
++                onClicked: stepTurn(-1)
++            }
++            MU.FlatButton {
++                Layout.preferredWidth: 88
++                text: "Next"
++                accentButton: findings.length > 0
++                enabled: findings.length > 0
++                onClicked: stepTurn(1)
++            }
++            Item { Layout.fillWidth: true }
++            MU.FlatButton {
++                Layout.preferredWidth: 84
++                text: "Rescan"
++                onClicked: {
++                    detectTargetStaff();
++                    analyzePageTurns();
++                }
++            }
++            MU.FlatButton {
++                Layout.preferredWidth: 78
++                text: "Close"
++                onClicked: quit()
++            }
++        }
++    }
++}
+diff --git a/extensions/config.json b/extensions/config.json
+new file mode 100644
+--- /dev/null
++++ b/extensions/config.json
+@@ -0,0 +1,11 @@
++[
++  {
++    "uri": "musescore://extensions/v1/agent-native-check-page-turns.qml",
++    "actions": [
++      {
++        "code": "main",
++        "exec_point": "manually"
++      }
++    ]
++  }
++]

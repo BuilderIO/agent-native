@@ -10,6 +10,7 @@ import {
   type ViewportMode,
 } from "../shared/viewport-mode.js";
 import type { SignupAttributionContext } from "./attribution.js";
+import type { RequestMemo } from "./request-memo.js";
 
 export { normalizeViewportMode, type ViewportMode };
 
@@ -135,6 +136,8 @@ export interface RequestRunContext {
   contextStatus?: { prefetch?: ContextStatus; screen?: ContextStatus };
   /** Current user text used to rank reachable workspace apps for this turn. */
   appDiscoveryQuery?: string;
+  /** When optional pre-model context (references, app discovery) stops being awaited. */
+  contextPrefetchDeadlineAt?: number;
   /** Privacy-safe app discovery result diagnostics for the current run. */
   appDiscoverySelection?: {
     status: "selected" | "no-match" | "unavailable" | "failed" | "timed_out";
@@ -211,6 +214,16 @@ export interface RequestContext {
   providerKeyOrg?: { orgId: string; userEmail: string };
   /** Provenance set only after a stored org service token is verified. */
   verifiedServiceIdentity?: { userEmail: string; orgId: string };
+  /**
+   * Set only after the receiver confirmed that the person who tagged a chat
+   * bot in a channel is a member of `orgId`. The channel's shared account
+   * (`userEmail`) then gets member-level access in that org and no more.
+   */
+  verifiedChannelMember?: {
+    userEmail: string;
+    orgId: string;
+    requesterEmail: string;
+  };
   identityAuthenticatedAtMs?: number;
   identitySessionToken?: string;
   /** Signed MCP credential issue time, used to revoke derived widget grants. */
@@ -235,6 +248,8 @@ export interface RequestContext {
   /** Ticket identity for a signed embed capability; never a user identity. */
   capabilitySessionId?: string;
   timezone?: string;
+  /** The locale the requesting UI resolved; a supported locale code only. */
+  locale?: string;
   /** Date calculation default, not a detected or persistable user preference. */
   dateTimezoneFallback?: "UTC";
   /**
@@ -244,6 +259,8 @@ export interface RequestContext {
    */
   browserSessionId?: string;
   trackingScope?: TrackingEventScope;
+  /** Shared by every context nested in one request; see `requestMemoKey`. */
+  requestMemo?: RequestMemo;
   /**
    * Browser attribution captured before a Better Auth signup crosses into its
    * async user-create hook. Analytics-only; never used for authorization.
@@ -540,6 +557,12 @@ export function runWithRequestContext<T>(
     context = { ...context, trackingScope: inheritedContext.trackingScope };
   }
   if (
+    context.requestMemo === undefined &&
+    inheritedContext?.requestMemo !== undefined
+  ) {
+    context = { ...context, requestMemo: inheritedContext.requestMemo };
+  }
+  if (
     context.a2aIdentityAssurance === undefined &&
     inheritedContext?.a2aIdentityAssurance !== undefined
   ) {
@@ -547,6 +570,16 @@ export function runWithRequestContext<T>(
       ...context,
       a2aIdentityAssurance: inheritedContext.a2aIdentityAssurance,
     };
+  }
+  const inheritedChannelMember = inheritedContext?.verifiedChannelMember;
+  if (
+    context.verifiedChannelMember === undefined &&
+    inheritedChannelMember &&
+    context.userEmail?.trim().toLowerCase() ===
+      inheritedChannelMember.userEmail &&
+    context.orgId === inheritedChannelMember.orgId
+  ) {
+    context = { ...context, verifiedChannelMember: inheritedChannelMember };
   }
   const contextUserEmail = context.userEmail?.trim().toLowerCase();
   if (contextUserEmail) {
@@ -767,6 +800,10 @@ export function getRequestTimezone(): string | undefined {
   const store = als.getStore();
   if (store !== undefined) return store.timezone;
   return processEnv("AGENT_USER_TIMEZONE");
+}
+
+export function getRequestLocale(): string | undefined {
+  return als.getStore()?.locale;
 }
 
 export function getRequestDateTimezone(): string | undefined {

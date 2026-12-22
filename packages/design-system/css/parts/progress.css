@@ -88,7 +88,7 @@
   }
 
   .progress[data-variant="surface"] .progress-indicator {
-    background-color: var(--accent-track);
+    background-color: var(--progress-indicator-color, var(--accent-track));
   }
 
   .progress[data-variant="soft"] .progress-track {

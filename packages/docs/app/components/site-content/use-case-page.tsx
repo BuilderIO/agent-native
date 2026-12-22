@@ -1,11 +1,10 @@
 import { trackEvent } from "@agent-native/core/client/analytics";
-import { useLocale } from "@agent-native/core/client/i18n";
+import { useLocale, useT } from "@agent-native/core/client/i18n";
 import {
   mcpIntegrationLogo,
   mcpIntegrationLogoNeedsDarkModeFilter,
 } from "@agent-native/core/client/resources/mcp-integration-logos";
 import {
-  IconArrowUpRight,
   IconChartBar,
   IconChecklist,
   IconFileText,
@@ -23,7 +22,7 @@ import {
   type UseCase as Page,
 } from "../../../lib/site-content";
 import { BuilderImage } from "../builder-image";
-import { firstPartyAppUrl } from "../deployment-links";
+import { sitePathForLocale } from "../docs-locale";
 import { AppStatusBadge } from "../website-redesign/ds/app-status-badge";
 import { ContentCard } from "../website-redesign/ds/content-card";
 import { FaqAccordion } from "../website-redesign/ds/faq-accordion";
@@ -212,7 +211,8 @@ export function UseCasePage({ page }: { page: Page }) {
   const { locale } = useLocale();
   const appId = page.app === "plans" ? "plan" : page.app;
   const AppIcon = APP_ICONS[page.app];
-  const ctaHref = firstPartyAppUrl(page.hero.button.url);
+  const ctaHref = sitePathForLocale("/download", locale);
+  const t = useT();
 
   useEffect(() => {
     trackEvent("use_case_view", { slug: page.slug, app: page.app });
@@ -250,10 +250,8 @@ export function UseCasePage({ page }: { page: Page }) {
           <p className="m-0 max-w-[600px] font-[family-name:var(--b-font-sans)] text-[length:var(--b-t-paragraph-1)] leading-[1.4] text-[var(--b-text-secondary)]">
             <InlineText text={page.hero.body} />
           </p>
-          <a
-            href={ctaHref}
-            target="_blank"
-            rel="noopener noreferrer"
+          <Link
+            to={ctaHref}
             className="primary-button mt-[var(--spacing-2)]"
             style={{ gap: "4px", textTransform: "uppercase" }}
             onClick={() =>
@@ -264,9 +262,8 @@ export function UseCasePage({ page }: { page: Page }) {
               })
             }
           >
-            {page.hero.button.label}
-            <IconArrowUpRight size={16} />
-          </a>
+            {t("templatesPage.downloadDesktopApp")}
+          </Link>
         </GridInner>
         <GridInner className="border-t border-solid border-[var(--b-border-default)] px-[var(--spacing-10)] py-[var(--spacing-20)]">
           <ThemedImage

@@ -1,18 +1,16 @@
 import { openConsentSettings } from "@agent-native/core/client/consent";
 import { useLocale, useT } from "@agent-native/core/client/i18n";
 import { FeedbackButton } from "@agent-native/toolkit/app/feedback";
-import { IconBrandDiscord, IconBrandGithub } from "@tabler/icons-react";
-import type { ReactNode } from "react";
-import { Link, useMatch } from "react-router";
+import { Link } from "react-router";
 
 import { ARTICLES_BASE, USE_CASES_BASE } from "../../../lib/site-content";
-import {
-  appsDomainUrl,
-  LAUNCH_APP_SLUGS,
-  useAppsDomainCutover,
-} from "../apps-domain-cutover";
 import { firstPartyAppUrl } from "../deployment-links";
-import { sitePathForLocale } from "../docs-locale";
+import { benchmarkIndex } from "../store-site/benchmark-pages";
+import {
+  useStoreSite,
+  useStorePath,
+  useDesktopDownloadPath,
+} from "../store-site/store-site-flag";
 import { controlSurfaceClassName, ThemeIconButton } from "./ds/icon-button";
 import { LanguagePicker } from "./ds/language-picker";
 import { Logo } from "./ds/logo";
@@ -29,84 +27,63 @@ interface FooterColumn {
   links: FooterLink[];
 }
 
-// Mirrors the `templates` catalog in ../TemplateCard (a test keeps them in
-// sync). Importing the catalog would pull card components and screenshot
-// data into the root bundle that every page loads.
-export const FOOTER_APPS: ReadonlyArray<{ slug: string; name: string }> = [
-  { slug: "design", name: "Design" },
-  { slug: "slides", name: "Slides" },
-  { slug: "clips", name: "Clips" },
-  { slug: "plan", name: "Plans" },
-  { slug: "content", name: "Content" },
-  { slug: "analytics", name: "Analytics" },
-  { slug: "mail", name: "Mail" },
-  { slug: "forms", name: "Forms" },
-  { slug: "assets", name: "Assets" },
-  { slug: "calendar", name: "Calendar" },
-  { slug: "dispatch", name: "Dispatch" },
-  { slug: "chat", name: "Chat" },
-];
-
 function footerColumns(
-  t: (key: string) => string,
-  localizedPath: (path: string) => string,
-  showLaunchApps: boolean,
+  t: (key: string, params?: Record<string, string>) => string,
+  path: (path: string) => string,
+  download: string,
+  store: boolean,
+  english: boolean,
 ): FooterColumn[] {
   return [
     {
+      title: t("homepage.footer.apps"),
+      links: [
+        { label: t("store.browseAll"), href: path("/apps") },
+        { label: t("guides.mods"), href: path("/apps/mods") },
+        { label: t("alternatives.hub"), href: path("/apps/alternatives") },
+        { label: t("homepage.footer.download"), href: download },
+        { label: t("homepage.footer.docs"), href: path("/docs/desktop") },
+      ],
+    },
+    {
       title: t("homepage.footer.framework"),
       links: [
-        { label: t("homepage.footer.docs"), href: localizedPath("/docs") },
+        { label: t("homepage.footer.overview"), href: path("/framework") },
         {
-          label: t("siteContent.articles"),
-          href: localizedPath(ARTICLES_BASE),
+          label: t("homepage.footer.docs"),
+          href: path("/docs/getting-started"),
         },
         {
           label: t("nav.whatIsAgentNative"),
-          href: localizedPath("/docs/what-is-agent-native"),
+          href: path("/docs/what-is-agent-native"),
         },
-        {
-          label: t("nav.keyConcepts"),
-          href: localizedPath("/docs/key-concepts"),
-        },
-        {
-          label: t("homepage.footer.download"),
-          href: localizedPath("/download"),
-        },
+        { label: t("nav.keyConcepts"), href: path("/docs/key-concepts") },
       ],
     },
     {
-      title: t("homepage.footer.apps"),
+      title: t("homepage.footer.resources"),
       links: [
-        {
-          label: t("siteContent.useCases"),
-          href: localizedPath(USE_CASES_BASE),
-        },
-        ...(showLaunchApps
-          ? LAUNCH_APP_SLUGS.map((slug) => ({
-              label: t(`templatesPage.launchApps.${slug}.name`),
-              href: appsDomainUrl(slug),
+        { label: t("siteContent.articles"), href: path(ARTICLES_BASE) },
+        { label: t("siteContent.useCases"), href: path(USE_CASES_BASE) },
+        ...(store && english
+          ? [{ label: benchmarkIndex.title, href: path(benchmarkIndex.path) }]
+          : []),
+        ...(store
+          ? ["Figma", "Photoshop", "Excel"].map((product) => ({
+              label: t("alternatives.linkTitle", { product }),
+              href: path("/apps/alternatives/" + product.toLowerCase()),
             }))
-          : FOOTER_APPS.map(({ slug, name }) => ({
-              label: name,
-              href: localizedPath(`/apps/${slug}`),
-            }))),
-      ],
-    },
-    {
-      title: t("homepage.footer.ecosystem"),
-      links: [
-        { label: t("homepage.footer.apps"), href: localizedPath("/apps") },
-        {
-          label: "GitHub",
-          href: "https://github.com/BuilderIO/agent-native",
-          external: true,
-        },
+          : []),
       ],
     },
     {
       title: t("homepage.footer.community"),
       links: [
+        {
+          label: "GitHub",
+          href: "https://github.com/BuilderIO/agent-native",
+          external: true,
+        },
         {
           label: "Discord",
           href: "https://discord.gg/qm82StQ2NC",
@@ -115,45 +92,16 @@ function footerColumns(
       ],
     },
     {
-      title: t("homepage.footer.legal"),
+      title: t("homepage.footer.company"),
       links: [
-        {
-          label: t("legal.about.eyebrow"),
-          href: localizedPath("/about"),
-        },
-        {
-          label: t("homepage.footer.privacyPolicy"),
-          href: localizedPath("/privacy"),
-        },
-        {
-          label: t("homepage.footer.saasTerms"),
-          href: localizedPath("/terms"),
-        },
-        {
-          label: t("homepage.footer.legalResources"),
-          href: localizedPath("/legal"),
-        },
+        { label: t("legal.about.eyebrow"), href: path("/about") },
+        { label: t("homepage.footer.privacyPolicy"), href: path("/privacy") },
+        { label: t("homepage.footer.saasTerms"), href: path("/terms") },
+        { label: t("homepage.footer.legalResources"), href: path("/legal") },
       ],
     },
   ];
 }
-
-const SOCIAL_LINKS: Array<{
-  label: string;
-  href: string;
-  icon: ReactNode;
-}> = [
-  {
-    label: "Discord",
-    href: "https://discord.gg/qm82StQ2NC",
-    icon: <IconBrandDiscord size={20} stroke={1.5} />,
-  },
-  {
-    label: "GitHub",
-    href: "https://github.com/BuilderIO/agent-native",
-    icon: <IconBrandGithub size={20} stroke={1.5} />,
-  },
-];
 
 const DOCS_FEEDBACK_URL = firstPartyAppUrl(
   "https://forms.agent-native.com/f/agent-native-feedback/_16ewV",
@@ -179,13 +127,16 @@ function FooterNavLink({ label, href, external }: FooterLink) {
 
 export function Footer() {
   const t = useT();
+  const storePath = useStorePath();
   const { locale } = useLocale();
-  const localizedPath = (path: string) => sitePathForLocale(path, locale);
-  const appsCutover = useAppsDomainCutover();
-  const appsIndex = useMatch(localizedPath("/apps"));
-  const showLaunchApps = Boolean(appsIndex) && appsCutover;
-  const columns = footerColumns(t, localizedPath, showLaunchApps);
-  const legalTitle = t("homepage.footer.legal");
+  const columns = footerColumns(
+    t,
+    storePath,
+    useDesktopDownloadPath(),
+    useStoreSite(),
+    locale === "en-US",
+  );
+  const companyTitle = t("homepage.footer.company");
   const cookieSettingsLabel = t("consentBanner.cookieSettings"); // i18n-key-ignore: a core catalog key, translated with the banner
 
   return (
@@ -195,10 +146,10 @@ export function Footer() {
       className="builder-brand-tokens border-t border-solid border-[var(--b-border-default)]"
     >
       <div className="border-b border-solid border-[var(--b-border-default)]">
-        <GridInner className="flex flex-wrap items-start gap-[var(--spacing-12)] px-[var(--spacing-20)] py-[var(--spacing-16)]">
-          <div className="flex w-[320px] flex-[1_1_240px] flex-col items-start gap-[var(--spacing-4)]">
+        <GridInner className="grid grid-cols-6 gap-x-[var(--spacing-8)] gap-y-[var(--spacing-12)] px-[var(--spacing-10)] py-[var(--spacing-16)] max-lg:grid-cols-3 max-sm:grid-cols-2 max-sm:px-[var(--spacing-6)]">
+          <div className="flex flex-col items-start gap-[var(--spacing-4)] max-lg:col-span-3 max-sm:col-span-2">
             <Link
-              to={localizedPath("/")}
+              to={storePath("/")}
               aria-label="Agent-Native"
               className="flex text-[var(--b-text-primary)]"
             >
@@ -209,59 +160,40 @@ export function Footer() {
             </p>
           </div>
 
-          <div className="flex flex-[3_1_480px] flex-wrap items-start gap-[var(--spacing-8)]">
-            {columns.map((column) => (
-              <div
-                key={column.title}
-                className="flex flex-[1_1_120px] flex-col items-start gap-[var(--spacing-4)]"
-              >
-                <p className="m-0 font-[family-name:var(--b-font-mono)] text-[12px] font-semibold tracking-[0.02em] text-[var(--b-text-secondary)] uppercase">
-                  {column.title}
-                </p>
-                <div className="flex flex-col items-start gap-[var(--spacing-3)]">
-                  {column.links.map((link) => (
-                    <FooterNavLink key={link.href} {...link} />
-                  ))}
-                  {column.title === legalTitle ? (
-                    <button
-                      type="button"
-                      onClick={openConsentSettings}
-                      className={`${linkClassName} cursor-pointer border-0 bg-transparent p-0 text-left`}
-                    >
-                      {cookieSettingsLabel}
-                    </button>
-                  ) : null}
-                </div>
+          {columns.map((column) => (
+            <nav
+              key={column.title}
+              aria-label={column.title}
+              className="flex flex-col items-start gap-[var(--spacing-4)]"
+            >
+              <p className="m-0 font-[family-name:var(--b-font-sans)] text-[length:var(--b-t-paragraph-2)] font-medium text-[var(--b-text-primary)]">
+                {column.title}
+              </p>
+              <div className="flex flex-col items-start gap-[var(--spacing-3)]">
+                {column.links.map((link) => (
+                  <FooterNavLink key={link.href} {...link} />
+                ))}
+                {column.title === companyTitle ? (
+                  <button
+                    type="button"
+                    onClick={openConsentSettings}
+                    className={`${linkClassName} cursor-pointer border-0 bg-transparent p-0 text-left`}
+                  >
+                    {cookieSettingsLabel}
+                  </button>
+                ) : null}
               </div>
-            ))}
-          </div>
+            </nav>
+          ))}
         </GridInner>
       </div>
 
-      <GridInner className="flex flex-wrap items-center justify-between gap-[var(--spacing-6)] px-[var(--spacing-20)] py-[var(--spacing-6)]">
+      <GridInner className="flex flex-wrap items-center justify-between gap-[var(--spacing-6)] px-[var(--spacing-10)] py-[var(--spacing-6)] max-sm:px-[var(--spacing-6)]">
         <div className="flex items-center gap-[var(--spacing-6)]">
           <span className="font-[family-name:var(--b-font-mono)] text-[length:var(--b-t-label-2)] font-medium tracking-[0.04em] text-[var(--b-text-primary)]">
             {/* i18n-ignore: a year and the wordmark, nothing translatable */}©
-            2026 AGENT-NATIVE
+            {Math.max(2027, new Date().getUTCFullYear())} AGENT-NATIVE
           </span>
-          <div
-            aria-hidden
-            className="h-[13px] w-px bg-[var(--b-border-default)]"
-          />
-          <div className="flex items-center gap-4">
-            {SOCIAL_LINKS.map((social) => (
-              <a
-                key={social.label}
-                href={social.href}
-                target="_blank"
-                rel="noreferrer"
-                aria-label={social.label}
-                className="flex text-[var(--b-text-primary)] opacity-80 hover:opacity-100"
-              >
-                {social.icon}
-              </a>
-            ))}
-          </div>
         </div>
 
         <div className="flex items-center gap-[var(--spacing-2)]">

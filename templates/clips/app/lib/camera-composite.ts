@@ -1,4 +1,7 @@
-type CameraBubbleAnchor = "bottom-left" | "bottom-right";
+import {
+  positionAtCorner,
+  type Corner,
+} from "../components/recorder/camera-positioner";
 
 interface CameraCompositeOptions {
   displayStream: MediaStream;
@@ -8,7 +11,7 @@ interface CameraCompositeOptions {
   bubbleMinPx?: number;
   bubbleMaxPx?: number;
   bubbleMarginRatio?: number;
-  anchor?: CameraBubbleAnchor;
+  getCorner: () => Corner;
 }
 
 export interface CameraCompositeHandle {
@@ -209,7 +212,7 @@ function drawCameraBubble(
       | "bubbleMinPx"
       | "bubbleMaxPx"
       | "bubbleMarginRatio"
-      | "anchor"
+      | "getCorner"
     >
   >,
 ): void {
@@ -226,9 +229,12 @@ function drawCameraBubble(
   const margin = Math.round(
     clamp(minDimension * options.bubbleMarginRatio, 24, 80),
   );
-  const x =
-    options.anchor === "bottom-right" ? canvas.width - size - margin : margin;
-  const y = canvas.height - size - margin;
+  const { left: x, top: y } = positionAtCorner(
+    options.getCorner(),
+    size,
+    canvas,
+    margin,
+  );
   const radius = size / 2;
   const centerX = x + radius;
   const centerY = y + radius;
@@ -292,7 +298,7 @@ export function createCameraCompositeStream(
     bubbleMinPx: options.bubbleMinPx ?? DEFAULT_BUBBLE_MIN_PX,
     bubbleMaxPx: options.bubbleMaxPx ?? DEFAULT_BUBBLE_MAX_PX,
     bubbleMarginRatio: options.bubbleMarginRatio ?? DEFAULT_BUBBLE_MARGIN_RATIO,
-    anchor: options.anchor ?? "bottom-left",
+    getCorner: options.getCorner,
   };
 
   resizeCanvasToDisplay(canvas, display.video, options.displayStream);

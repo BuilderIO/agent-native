@@ -665,6 +665,27 @@ describe("db/client Postgres URL handling", () => {
     expect(neonPoolMax()).toBe(3);
   });
 
+  it("keeps idle Neon connections between requests on long-running servers", async () => {
+    vi.stubEnv("NETLIFY", "");
+    vi.stubEnv("NETLIFY_FUNCTION_NAME", "");
+    vi.stubEnv("VERCEL", "");
+    vi.stubEnv("AWS_LAMBDA_FUNCTION_NAME", "");
+    vi.stubEnv("LAMBDA_TASK_ROOT", "");
+    vi.stubEnv("CF_PAGES", "");
+    const { neonPoolOptions } = await import("./client.js");
+
+    expect(neonPoolOptions()).toMatchObject({
+      idleTimeoutMillis: 240_000,
+      maxLifetimeSeconds: 1800,
+    });
+    expect(neonPoolOptions()).not.toHaveProperty(
+      "idle_in_transaction_session_timeout",
+    );
+
+    vi.stubEnv("NETLIFY", "true");
+    expect(neonPoolOptions()).not.toHaveProperty("idleTimeoutMillis");
+  });
+
   it("uses the runtime defaults when the database pool override is absent", async () => {
     vi.stubEnv("NETLIFY", "");
     vi.stubEnv("NETLIFY_FUNCTION_NAME", "");
@@ -896,6 +917,25 @@ describe("db/client Postgres URL handling", () => {
     expect(() =>
       assertSchemaMutationAllowed("CREATE TABLE runtime_guard (id TEXT)"),
     ).toThrow(/release job/);
+  });
+
+  it("rejects schema mutations on a release-owned Node server outside the release step", async () => {
+    vi.stubEnv("NODE_ENV", "production");
+    vi.stubEnv("AGENT_NATIVE_BUILD_PRODUCTION_SERVER", "true");
+    vi.stubEnv("AGENT_NATIVE_RELEASE_MIGRATIONS", "1");
+    await resetAppConfig();
+    const { assertSchemaMutationAllowed } = await import("./client.js");
+    const { withMigrationRuntime } = await import("./migration-runtime.js");
+    const ddl = "CREATE TABLE IF NOT EXISTS node_guard (id TEXT)";
+
+    expect(() => assertSchemaMutationAllowed(ddl)).toThrow(/release step owns/);
+    await withMigrationRuntime(async () => {
+      expect(() => assertSchemaMutationAllowed(ddl)).not.toThrow();
+    });
+
+    vi.stubEnv("AGENT_NATIVE_RELEASE_MIGRATIONS", "");
+    await resetAppConfig();
+    expect(() => assertSchemaMutationAllowed(ddl)).not.toThrow();
   });
 
   it("allows DDL only while a hosted runtime migration is executing", async () => {
@@ -2641,6 +2681,7 @@ describe("db/client shared connection pools", () => {
 
 describe("db/client postgres-js request pool recovery", () => {
   afterEach(async () => {
+    vi.useRealTimers();
     const { closeDbExec } = await import("./client.js");
     await closeDbExec();
     vi.doUnmock("postgres");
@@ -2651,6 +2692,7 @@ describe("db/client postgres-js request pool recovery", () => {
   });
 
   it("bounds a budgeted transaction statement on the server, and only that statement", async () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
     vi.stubEnv("DATABASE_URL", "postgres://db.test/app");
     vi.stubEnv("DATABASE_URL_UNPOOLED", "");
     vi.stubEnv("NETLIFY_DATABASE_URL", "");

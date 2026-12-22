@@ -1,0 +1,115 @@
+import { createHash } from "node:crypto";
+import fs from "node:fs";
+import { deflateSync, crc32 } from "node:zlib";
+const dir = "./";
+const W = 4096,
+  H = 3072,
+  N = W * H,
+  L = 8;
+function u16(x: number) {
+  let b = Buffer.alloc(2);
+  b.writeUInt16BE(x);
+  return b;
+}
+function u32(x: number) {
+  let b = Buffer.alloc(4);
+  b.writeUInt32BE(x);
+  return b;
+}
+const cat = (...args: (Buffer | string)[]) =>
+  Buffer.concat(args.map((v) => (typeof v === "string" ? Buffer.from(v) : v)));
+const names = Array.from({ length: L }, (_, i) => "Tile0" + (i + 1));
+const records = names.map((name) =>
+  cat(
+    u32(0),
+    u32(0),
+    u32(H),
+    u32(W),
+    u16(3),
+    ...[0, 1, 2].flatMap((c) => [u16(c), u32(N + 2)]),
+    "8BIMnorm",
+    Buffer.from([255, 0, 0, 0]),
+    u32(16),
+    u32(0),
+    u32(0),
+    Buffer.from([6]),
+    name,
+    Buffer.from([0]),
+  ),
+);
+const infoSize =
+  2 + records.reduce((s, b) => s + b.length, 0) + L * 3 * (N + 2);
+const fd = fs.openSync(dir + "Tiles.psd", "wx");
+function write(b: Buffer) {
+  let i = 0;
+  while (i < b.length) i += fs.writeSync(fd, b, i);
+}
+write(
+  cat(
+    "8BPS",
+    u16(1),
+    Buffer.alloc(6),
+    u16(3),
+    u32(H),
+    u32(W),
+    u16(8),
+    u16(3),
+    u32(0),
+    u32(0),
+    u32(infoSize + 8),
+    u32(infoSize),
+    u16(L),
+    ...records,
+  ),
+);
+const ch = [Buffer.alloc(N), Buffer.alloc(N), Buffer.alloc(N)];
+for (let l = 0; l < L; l++)
+  for (let c = 0; c < 3; c++) {
+    const b = ch[c];
+    for (let y = 0; y < H; y++)
+      for (let x = 0; x < W; x++) {
+        let a = x >> 8,
+          j = y >> 8;
+        b[y * W + x] =
+          x % 256 < 10 || y % 256 < 10
+            ? 255
+            : ((c == 0 ? 17 * a : c == 1 ? 22 * j : 31 * a + 73 * j) +
+                l * 17 +
+                ((x ^ y) & 15)) %
+              250;
+      }
+    write(u16(0));
+    write(b);
+  }
+write(u32(0));
+write(u16(0));
+for (let c of ch) write(c);
+fs.closeSync(fd);
+const chunk = (name: string, b: Buffer) =>
+  cat(u32(b.length), name, b, u32(crc32(cat(name, b))));
+let raw = Buffer.alloc(H * (1 + 3 * W)),
+  k = 0;
+for (let i = 0; i < N; i++) {
+  if (i % W == 0) k++;
+  for (let c of ch) raw[k++] = c[i];
+}
+fs.writeFileSync(
+  dir + "Tiles.png",
+  cat(
+    Buffer.from("89504e470d0a1a0a", "hex"),
+    chunk("IHDR", cat(u32(W), u32(H), Buffer.from([8, 2, 0, 0, 0]))),
+    chunk("IDAT", deflateSync(raw)),
+    chunk("IEND", Buffer.alloc(0)),
+  ),
+  { flag: "wx" },
+);
+for (let f of ["Tiles.psd", "Tiles.png"])
+  console.log(
+    f,
+    W,
+    H,
+    fs.statSync(dir + f).size,
+    createHash("sha256")
+      .update(fs.readFileSync(dir + f))
+      .digest("hex"),
+  );

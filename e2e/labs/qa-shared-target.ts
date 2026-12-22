@@ -1,3 +1,6 @@
+import { normalizeQaTargetRoute } from "./qa-history-navigation.ts";
+import { resolveReadOnlyQaPath } from "./qa-read-only.ts";
+
 type SharedTarget = {
   app: string;
   sharedObject?: { peerSlot: string };
@@ -43,12 +46,19 @@ export function validateSharedObjectTarget(
     );
 }
 
-export function qaAppUrl(appBase: string, app: string, route: string): string {
+export function qaAppUrl(
+  appBase: string,
+  target: SharedTarget,
+  path = "/",
+): string {
+  const { app } = target;
+  const route = normalizeQaTargetRoute(app, path);
   const rooted = route.startsWith("/") ? route : `/${route}`;
   const prefix = `/${app}`;
   const rest = rooted.slice(prefix.length);
   const isAppPrefixed =
     rooted.startsWith(prefix) && (rest === "" || /^[/?#]/.test(rest));
-  if (!isAppPrefixed) return `${appBase}${rooted}`;
-  return `${appBase}${rest.startsWith("/") ? rest : `/${rest}`}`;
+  const relative = isAppPrefixed ? rest : rooted;
+  const routePath = relative.startsWith("/") ? relative : `/${relative}`;
+  return appBase + resolveReadOnlyQaPath(target, routePath);
 }

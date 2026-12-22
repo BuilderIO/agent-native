@@ -175,6 +175,7 @@ export type PageOwnedDocumentCachePatch = Pick<
   | "updatedAt"
   | "revision"
   | "bodyRevision"
+  | "collabContentRevision"
   | "contentHash"
 >;
 
@@ -1928,8 +1929,42 @@ export function useUpdateDocument(options?: { saveOrigin?: "recovery" }) {
           documentUpdateSuccessPatch(data, variables),
           documentUpdateSuccessPatch(data, variables, bodyMovedElsewhere),
         );
-        if (bodyMovedElsewhere)
+        const editedSource =
+          variables.title !== undefined ||
+          variables.content !== undefined ||
+          variables.description !== undefined ||
+          variables.icon !== undefined;
+        const refreshNote =
+          editedSource &&
+          queryClient
+            .getQueriesData<Document>(documentQueryFilter(variables.id))
+            .some(([, page]) => page?.source?.githubWriteBack?.note);
+        if (bodyMovedElsewhere || refreshNote)
           void queryClient.invalidateQueries(documentQueryFilter(variables.id));
+        if (editedSource) {
+          void queryClient.invalidateQueries({
+            predicate: ({ queryKey, state }) => {
+              if (
+                queryKey[0] !== "action" ||
+                (queryKey[1] !== "get-content-database" &&
+                  queryKey[1] !== "query-content-database-items")
+              )
+                return false;
+              const rows = state.data as
+                | Partial<ContentDatabaseResponse>
+                | ContentDatabaseNavigationPageResponse
+                | undefined;
+              return (
+                rows?.items?.some(
+                  (item) =>
+                    "document" in item &&
+                    item.document.id === variables.id &&
+                    !!item.document.source?.githubWriteBack?.note,
+                ) === true
+              );
+            },
+          });
+        }
         if (variables.title !== undefined) {
           invalidateContentQueries(queryClient, [
             contentDatabaseConstrainedQueryFilter(),
