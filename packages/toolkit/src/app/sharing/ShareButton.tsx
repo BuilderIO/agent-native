@@ -2122,10 +2122,10 @@ function MemberAutocomplete({
   };
 
   return (
-    <div className="min-w-0 flex-[1_1_20rem]">
+    <div className="contents">
       <div
         className={cn(
-          "flex min-w-0 flex-1 items-center overflow-hidden rounded-md border border-input bg-card focus-within:ring-1 focus-within:ring-ring",
+          "flex min-w-0 flex-[1_1_20rem] items-center overflow-hidden rounded-md border border-input bg-card focus-within:ring-1 focus-within:ring-ring",
           leading
             ? "min-h-9 flex-wrap gap-1 ps-1.5"
             : "h-9 max-[359px]:h-auto max-[359px]:min-h-9 max-[359px]:flex-wrap",
@@ -2178,7 +2178,7 @@ function MemberAutocomplete({
       {listOpen ? (
         <div
           className={cn(
-            "mt-1 rounded-md border p-1 shadow-lg",
+            "order-last min-w-0 basis-full rounded-md border p-1 shadow-lg",
             SHARE_POPOVER_SURFACE,
           )}
         >
