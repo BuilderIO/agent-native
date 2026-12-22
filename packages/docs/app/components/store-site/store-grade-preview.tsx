@@ -61,7 +61,7 @@ const go: Partial<Record<string, string>> = {
 // By guide. Any other result shows its own label.
 const fileTests: Partial<Record<string, string>> = {
   photoshop:
-    "{{passed}} of {{total}} sample PSDs looked the same or very close.",
+    "{{passed}} of {{total}} sample PSDs looked right in the app and again in Photoshop after saving.",
   figma: "{{passed}} of {{total}} sample .fig previews looked almost the same.",
   "vs-code": "{{passed}} of {{total}} extensions we looked for were available.",
 };
@@ -581,6 +581,7 @@ export function gradePanels({
               .replace("{{passed}}", String(compatibility.passed))
               .replace("{{total}}", String(compatibility.total))
           : about(product.id ? copy.noFiles : copy.reference, product)}
+        {compatibility?.note && " " + compatibility.note}
       </p>
     ),
     Performance: (

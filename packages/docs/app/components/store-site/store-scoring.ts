@@ -6,8 +6,15 @@ import { display, letterGrade } from "./store-grade";
 import type { Status } from "./store-photo-report-data";
 
 export type RankingRows = ReturnType<typeof benchmarkRows>;
+export type FileResult = {
+  passed: number;
+  total: number;
+  label: string;
+  /** What the count leaves out. Always shown with it. */
+  note?: string;
+};
 export type RankedApp = RankingRows[number] & {
-  compatibility?: { passed: number; total: number; label: string } | undefined;
+  compatibility?: FileResult | undefined;
 };
 /**
  * Turn this off to leave User feedback out of Overall. It keeps its own grade,

@@ -31,7 +31,7 @@ const choices: Partial<Record<string, EditorChoice>> = {
     rows: [
       [
         "PSD compatibility",
-        "**All 26 PSDs reopened in Photoshop** after we added a blank layer in PhotoCraft’s web version. Some patterns looked different while we worked in PhotoCraft.",
+        "**All 26 PSDs reopened in Photoshop** after we added an empty layer in PhotoCraft’s Mac app. Some patterns looked different while we worked in PhotoCraft.",
         "After replacing a missing font, we could **edit the text we added in PhotoCraft**. If a client needs to adjust layer effects, keep the master in Photoshop.",
       ],
       [

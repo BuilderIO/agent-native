@@ -49,7 +49,7 @@ export const photoshop: OriginalGuide = {
     method:
       "The grade covers opening, PNG export, saving a PSD and blur. Every editor needs all four, so Compositor isn’t graded until we time it on saving and blur. For each task we divide the editor’s median time by the fastest median. We combine those ratios with a geometric mean, and the score is 100 divided by that. Launch and layer shortcuts carry no weight. Each small chart compares speed within one task.",
     limits:
-      "We tested on one M4 Max with warm caches. The apps ran one after another, not in alternating rounds. That order, different zoom levels and low scratch space may have affected the results. PNG timing starts at the final Save confirmation, so it excludes earlier preparation. Photoshop showed a scratch space warning at every launch. The launch times include that delay and carry no weight in the grade.",
+      "We tested on one M4 Max with warm caches. Compositor’s times are from version 1.9.5. The apps ran one after another, not in alternating rounds. That order, different zoom levels and low scratch space may have affected the results. PNG timing starts at the final Save confirmation, so it excludes earlier preparation. Photoshop showed a scratch space warning at every launch. The launch times include that delay and carry no weight in the grade.",
     evidence: "Test files and measurements",
     extraEvidence: "Layer shortcut tests",
     shortLabels: {

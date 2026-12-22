@@ -48,7 +48,7 @@ export const methodSections: MethodSection[] = [
       {
         topic: topic(1),
         explanation:
-          "We score the share of comparable files or extension IDs that pass each check. For VS Code (OSS), we look up the recommended extensions of three projects in Open VSX by publisher and ID. This measures catalog availability only. For PSD and Figma files we check visual differences. A decoder check alone earns no compatibility score.",
+          "We score the share of comparable files or extension IDs that pass each check. For VS Code (OSS), we look up the recommended extensions of three projects in Open VSX by publisher and ID. This measures catalog availability only. For Figma files we check visual differences. A PSD has to look right in the app, then open in Photoshop from a saved copy with our edit in place and still look right. Being able to read a file earns nothing by itself.",
         sources: [
           ["File test criteria", benchmarkMethodology.path + "#evidence"],
           ["Recorded file comparisons", components + "store-file-results.ts"],
