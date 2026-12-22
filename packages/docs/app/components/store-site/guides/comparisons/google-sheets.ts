@@ -162,8 +162,8 @@ export const googleSheets: GuideData = {
     },
     {
       name: "Univer Sheets",
-      love: "The **power of the engine** underneath.",
-      miss: "**An easier setup and better documentation.**",
+      love: "One developer who builds with it calls it **very powerful**.",
+      miss: "The same developer found it hard to set up and wanted **better documentation**.",
       quotes: [
         {
           text: "My experience with it has been that it's very powerful, but quite difficult to use due to the boilerplate involved, the lacking documentation, and the fact that it seems to be developed mainly for the Chinese market.",
