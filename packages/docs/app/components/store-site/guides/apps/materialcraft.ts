@@ -232,7 +232,7 @@ export const materialcraft: AppGuide = {
     {
       name: "Substance 3D Designer",
       love: "**The materials it makes, and the way you build them.** People enjoy working from connected blocks and say it suits almost any surface.",
-      miss: "**A way out of Adobe.** The subscription comes up most. Others lose track of large projects or find there are too many blocks to learn.",
+      miss: "**A way out of Adobe.** The subscription comes up often. Others lose track of large projects or find there are too many blocks to learn.",
       quotes: [
         {
           text: "Substance Designer is so cool... it makes texturing and environment art so much more fun.",

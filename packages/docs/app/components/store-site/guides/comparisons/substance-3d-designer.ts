@@ -7,7 +7,7 @@ export const substance3dDesigner: GuideData = {
     {
       name: "Substance 3D Designer",
       love: "Building from connected blocks, and the materials that come out. One person had forgotten how much they love working this way.",
-      miss: "A way to own it without Adobe comes up most. One person loves how it works but hates that it’s Adobe. Others find large projects hard to follow, and one found complex ones very slow back in 2017.",
+      miss: "A way to own it without Adobe comes up often. One person loves how it works but hates that it’s Adobe. Others find large projects hard to follow, and one found complex ones very slow back in 2017.",
       quotes: [
         {
           text: "forgot how much I love procedural workflows",
