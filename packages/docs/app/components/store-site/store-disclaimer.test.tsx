@@ -3,7 +3,7 @@
 import { AgentNativeI18nProvider } from "@agent-native/core/client/i18n";
 import { cleanup, render, screen } from "@testing-library/react";
 import { createMemoryRouter, RouterProvider } from "react-router";
-import { afterEach, expect, it } from "vitest";
+import { afterEach, expect, it, onTestFinished } from "vitest";
 
 import { docsI18nCatalog } from "../../i18n";
 import arSA from "../../i18n/ar-SA";
@@ -57,12 +57,19 @@ async function renderRoute(path: string) {
     ],
     { initialEntries: [path] },
   );
+  await new Promise<void>((resolve) => {
+    const stop = router.subscribe(({ initialized }) => {
+      if (initialized) resolve();
+    });
+    if (router.state.initialized) resolve();
+    onTestFinished(stop);
+  });
   render(
     <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
       <RouterProvider router={router} />
     </AgentNativeI18nProvider>,
   );
-  return screen.findAllByText(notice, undefined, { timeout: 15_000 });
+  return screen.getAllByText(notice);
 }
 
 it.each([
