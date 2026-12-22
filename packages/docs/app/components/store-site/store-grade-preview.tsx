@@ -50,7 +50,7 @@ const copy = {
   fewReports: "We’re still collecting reports. We grade once we have 40.",
   split: "The sources disagree too much for a grade.",
   held: "We’re still checking how we sorted these reports, so there’s no grade yet.",
-  oneSource: "Every report comes from {{source}}.",
+  oneSource: "The reports we counted come from {{source}}.",
   reports: "What people say about {{app}}",
   overall: "How {{app}}’s overall grade adds up",
   weight: "{{n}}% of the grade",
