@@ -75,7 +75,8 @@ it.each([390, 1440])(
         "/apps/reviews/photocraft/",
       ],
       [
-        /^DBeaver · /,
+        // oracle-change: The checked DataGrip guide has no timings, so DBeaver has only a row.
+        undefined,
         /^DBeaver, /,
         "/apps/alternatives/datagrip/#score-dbeaver",
       ],

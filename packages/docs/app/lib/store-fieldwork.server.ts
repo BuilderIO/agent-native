@@ -8447,7 +8447,12 @@ export function storeFieldwork(locale: string, slug?: string) {
       ...(own.additionalTrials && { additionalTrials: own.additionalTrials }),
       feedback: own.feedback.map(ownReports),
     };
-  const data = locale === "en-US" && slug ? reports[slug] : undefined;
+  return locale === "en-US" ? recordedFieldwork(slug) : undefined;
+}
+
+/** The recorded runs, including those a guide with its own file no longer shows. */
+export function recordedFieldwork(slug?: string) {
+  const data = slug ? reports[slug] : undefined;
   if (!data) return undefined;
   const base = evidenceUrl.replace("README.md", "fieldwork/");
   return {

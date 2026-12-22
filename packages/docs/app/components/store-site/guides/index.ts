@@ -26,7 +26,6 @@ import { openclaw } from "./apps/openclaw";
 import { opencode } from "./apps/opencode";
 import { photocraft } from "./apps/photocraft";
 import { t3 } from "./apps/t3";
-import { zed } from "./apps/zed";
 import { chatgpt } from "./originals/chatgpt";
 import { claudeCode } from "./originals/claude-code";
 import { conductor } from "./originals/conductor";
@@ -85,7 +84,6 @@ export const reviews: AppGuide[] = [
   codeServer,
   opencode,
   t3,
-  zed,
 ];
 
 const alternatives: AlternativesGuide[] = [

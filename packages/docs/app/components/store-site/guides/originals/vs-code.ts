@@ -3,7 +3,7 @@ import type { OriginalGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const vsCode: OriginalGuide = {
   slug: "vs-code",
-  name: "Visual Studio Code",
+  name: "VS Code",
   icon: "/store-preview/brands/vs-code.png",
   slides: [
     {
