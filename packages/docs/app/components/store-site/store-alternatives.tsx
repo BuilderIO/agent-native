@@ -610,7 +610,7 @@ const heroDescriptions: Partial<Record<string, string>> = {
   univer: "An order spreadsheet with colored status labels",
   rustyfiles: "A project folder with file sizes, types and modification dates",
   mail: "An inbox with split tabs and important messages listed first",
-  calendar: "A week of appointments with a daily agenda on the right",
+  calendar: "A week of appointments with one event’s details open on the right",
   brave: "A video with a summary and key points in the sidebar",
   wordcraft: "A handbook with a heading outline and a formatting ribbon",
   immich: "A photo library with landscape thumbnails grouped by day",
