@@ -149,10 +149,11 @@ it("counts each product sample once, while keeping issue-only feedback out of th
     // oracle-change: 18 SolidWorks and 12 Painter reports add 12 positive, six mixed and 12 negative accounts.
     // oracle-change: 19 Amplitude, three StackEdit and one drawDB report add 14 positive, eight mixed and one negative experience.
     // oracle-change: The full Adobe and Pitch reviews bring the 21 additions to three positive and 18 mixed reports.
-    reports: 11297,
-    positive: 3077,
-    mixed: 2222,
-    negative: 5998,
+    // oracle-change: 15 AutoCAD, 28 SolidWorks and four OmniGraffle reports add nine positive, 31 mixed and seven negative experiences.
+    reports: 11344,
+    positive: 3086,
+    mixed: 2253,
+    negative: 6005,
   });
   for (const row of [overall, ...categories])
     expect(row.positive + row.mixed + row.negative).toBe(row.reports);
