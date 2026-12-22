@@ -11,8 +11,8 @@ export const arc: GuideData = {
       {
         id: "your-arc-spaces-imported",
         name: "Your Arc spaces, imported",
-        values: ["unknown", "verified", "missing"],
-        note: "Arc: this was about leaving Arc, so it doesn’t apply.",
+        values: ["unknown", "verified", "unknown"],
+        note: "We didn’t find a way to import from Arc in Brave. Arc: this was about leaving Arc, so it doesn’t apply.",
         sources: ["", "https://zen-browser.app/release-notes/", ""],
       },
       {
@@ -66,8 +66,8 @@ export const arc: GuideData = {
       {
         id: "peek-at-a-link-without-leaving-the-page",
         name: "Peek at a link without leaving the page",
-        values: ["verified", "verified", "missing"],
-        note: "Zen: It’s called Glance.",
+        values: ["verified", "verified", "unknown"],
+        note: "Zen: It’s called Glance. We didn’t find a link preview in Brave.",
         sources: [
           "https://resources.arc.net/hc/en-us/articles/22513842649623-Arc-for-Windows-2023-2026-Release-Notes",
           "https://docs.zen-browser.app/user-manual/glance",
@@ -221,7 +221,7 @@ export const arc: GuideData = {
     ],
     [
       "Will my spaces really come across?",
-      "To Zen, yes, as long as Arc is still installed. By its release notes and source, spaces, pinned tabs, folders and renamed tabs all come over. We couldn’t try it, because Arc had already closed. **Tabs you hadn’t pinned stay behind**, so pick those up from the list of links. Only very deep folders, more than five levels down, get flattened. Favorites become Essentials, Zen’s row of sites that stay at the top. If work and home had separate sign-ins, open one site in each before you rely on them. To Brave, not as spaces. Use the list of links from Arc’s signed-out screen, open what you still need and put each project in its own tab group. Set aside some time. It’s a fair moment to let old tabs go. Passwords don’t appear in that list of links. If yours were saved in Arc, see whether your new browser’s import offers them before you remove it. Dia’s import does.",
+      "To Zen, yes, as long as Arc is still installed. By its release notes and source, spaces, pinned tabs, folders and renamed tabs all come over. We couldn’t try it, because Arc had already closed. **Tabs you hadn’t pinned stay behind**, so pick those up from the list of links. Only very deep folders, more than five levels down, get flattened. Favorites become Essentials, Zen’s row of sites that stay at the top. If work and home had separate sign-ins, open one site in each before you rely on them. We didn’t find a way to import from Arc in Brave. Use the list of links from Arc’s signed-out screen, open what you still need and put each project in its own tab group. Set aside some time. It’s a fair moment to let old tabs go. Passwords don’t appear in that list of links. If yours were saved in Arc, see whether your new browser’s import offers them before you remove it. Dia’s import does.",
       "Zen’s release notes",
       "https://zen-browser.app/release-notes/",
     ],
