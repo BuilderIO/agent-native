@@ -113,6 +113,7 @@ const messages = {
     cliSetup: "查看技能與 CLI 指南",
     cliTerminal: "終端機",
     cliSkills: "代理技能",
+    modsIntro: "你可以透過模組新增功能，或改變應用程式的外觀和操作方式。",
     modsDescription:
       "依應用程式或工作尋找模組，瞭解變更內容並在 Agent-Native 中開啟。",
     univerLimit: "此版本的 Univer 無法匯入或匯出 Excel 檔案。",

@@ -114,6 +114,7 @@ const zhCN = {
     cliSetup: "阅读技能和 CLI 指南",
     cliTerminal: "终端",
     cliSkills: "智能体技能",
+    modsIntro: "你可以通过模组添加功能，或改变应用的外观和操作方式。",
     modsDescription:
       "按应用或任务查找模组，了解具体变化并在 Agent-Native 中打开。",
     univerLimit: "此版本的 Univer 无法导入或导出 Excel 文件。",

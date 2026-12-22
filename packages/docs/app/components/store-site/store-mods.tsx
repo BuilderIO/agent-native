@@ -561,6 +561,11 @@ export function StoreMods({
           <IconArrowRight size={18} aria-hidden className="rtl:rotate-180" />
         </Link>
       </h2>
+      {!current && (
+        <p className="m-0 -mt-2 text-base leading-relaxed text-[var(--b-text-secondary)]">
+          {t("store.modsIntro")}
+        </p>
+      )}
       {promos.length > 0 && <ModPromoGrid list={promos} />}
       {compact.length > 0 && <ModRows list={compact} anchors />}
       <MakeModAction appId={appId} />

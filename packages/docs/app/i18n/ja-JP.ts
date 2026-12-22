@@ -144,6 +144,8 @@ const jaJP = {
     cliSetup: "スキルと CLI のガイドを読む",
     cliTerminal: "ターミナル",
     cliSkills: "エージェントスキル",
+    modsIntro:
+      "Mod を使うと、機能を追加したり、アプリの見た目や動作を変えたりできます。",
     modsDescription:
       "アプリや作業から Mod を探し、変更内容を確認して Agent-Native で開けます。",
     univerLimit:

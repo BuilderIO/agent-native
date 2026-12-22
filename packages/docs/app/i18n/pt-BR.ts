@@ -152,6 +152,8 @@ const ptBR = {
     cliSetup: "Ver o guia da habilidade e da CLI",
     cliTerminal: "Terminal",
     cliSkills: "Habilidades do agente",
+    modsIntro:
+      "Com os mods, você pode adicionar recursos ou mudar a aparência e o funcionamento do app.",
     modsDescription:
       "Encontre mods por app ou tarefa, veja o que muda e abra os mods no Agent-Native.",
     univerLimit:
