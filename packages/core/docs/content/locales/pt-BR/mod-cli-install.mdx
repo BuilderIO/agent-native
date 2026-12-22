@@ -1,44 +1,66 @@
 ---
 title: "Clone e abra aplicativos"
-description: "A habilidade an-install configura um checkout do Git para a sua própria versão de um aplicativo. No macOS, você pode dar a ele um lançador separado no Dock."
+description: "A CLI pode baixar uma cópia editável de um aplicativo, manter várias cópias em pastas diferentes e criar um lançador para macOS."
 ---
 
-# Clone e abra aplicativos
+# Clone e abra aplicativos {#clone-and-launch-apps}
 
-A habilidade `an-install` oferece ao seu agente de código uma forma de configurar um aplicativo que você pode editar. Depois de [configurar a CLI](/docs/mod-cli/#setup), você também pode executar cada etapa por conta própria.
+A [habilidade `an-install`](/docs/skills/) e a [CLI](/docs/mod-cli/#setup) podem preparar uma cópia editável de um aplicativo. Você pode examinar o código antes de executá-lo.
 
 ## Escolha uma fonte {#source}
 
-Um ID do catálogo seleciona uma revisão fixada. Uma coordenada do GitHub aceita uma branch, tag ou commit opcionais. Esses exemplos são alternativas. Ambos usam o nome de pasta `excalidraw`.
+Um ID do catálogo seleciona um commit específico do Git. Use `--no-setup` para adiar a instalação das dependências. Se você seguiu o [guia de início rápido](/docs/mod-cli/#paste-table), pule o primeiro comando.
 
 ```bash
-npx an-mod install excalidraw --no-setup
+npx an-mod@latest install excalidraw --no-setup
+```
+
+Isso cria `~/.agent-native/apps/excalidraw`. Para colocar uma segunda cópia em `~/Projects/apps/excalidraw`, acrescente `--dir`. Você também pode informar `owner/repo@ref` do GitHub no lugar de um ID do catálogo. A parte opcional `@ref` seleciona uma branch, tag ou commit.
+
+```bash
+npx an-mod@latest install excalidraw/excalidraw@a2ec2889babf7d2295469c6d90ebe77fae57df84 --dir ~/Projects/apps
+npx an-mod@latest list --apps
+```
+
+`--dir` indica a pasta que **contém** o aplicativo. Repita a opção nos comandos seguintes ou defina `AGENT_NATIVE_APPS_DIR` como o caminho dessa pasta. Já tem um clone? [Use `--repo` no lugar dessa opção](/docs/mod-cli-stack/#target).
+
+## Confira o comando de inicialização {#launch}
+
+O resultado da instalação mostra a pasta (`root`), o commit (`base`), o comando para instalar dependências (`setup`) e o comando para iniciar o aplicativo (`launch`). Leia o README e os scripts do projeto antes de executar os comandos.
+
+Por padrão, `install` só instala dependências para o Excalidraw do catálogo. Nos dois exemplos acima, `open` instala as dependências que faltam. Para outros aplicativos com `prepared: false`, confira os requisitos do projeto e execute o comando `setup` em `root` se ele aparecer no resultado.
+
+O Excalidraw usa o Node.js 22.x e o Yarn Classic 1.22.22. No macOS e no Linux (arm64 ou x64), a CLI pode obter os dois pelo npm. Nos demais sistemas, inclua no PATH o Node.js da série 22.x a partir da versão 22.18 e o Yarn 1.22.22. Escolha uma das cópias para abrir.
+
+```bash
+npx an-mod@latest open excalidraw --dir ~/.agent-native/apps --foreground
 ```
 
 ```bash
-npx an-mod install excalidraw/excalidraw@a2ec2889babf7d2295469c6d90ebe77fae57df84 --dir ~/Projects/apps
+npx an-mod@latest open excalidraw --dir ~/Projects/apps --foreground
 ```
 
-O checkout padrão é `~/.agent-native/apps/excalidraw`. A CLI se recusa a sobrescrever uma pasta existente. Com uma pasta pai personalizada, repita `--dir ~/Projects/apps` em comandos posteriores ou defina `AGENT_NATIVE_APPS_DIR`. Para um checkout que você já tem, pule a instalação e [passe o caminho dele](/docs/mod-cli-stack/#target) para `--repo`.
+`--foreground` mostra a saída do aplicativo e permite pará-lo com **Ctrl+C**. Sem essa opção, o aplicativo roda em segundo plano e `open` retorna um ID de processo. A CLI não tem um comando `stop`, então use `--foreground` para poder parar o aplicativo com facilidade. Confira se ele carrega.
 
-## Confira o comando de abertura {#launch}
-
-O resultado inclui a raiz do checkout, o commit, o comando de configuração e o comando de abertura. Confira primeiro o README e os scripts do projeto. Somente o Excalidraw do catálogo recebe a configuração automática de dependências. Se você usou `--no-setup`, execute a configuração informada no checkout antes de abri-lo.
-
-```bash
-npx an-mod open excalidraw
-```
-
-A CLI procura um script de pacote chamado `start`, `dev` ou `serve`, nessa ordem. Projetos sem um deles precisam de instruções próprias de abertura. Um ID de processo confirma a inicialização. Abra um desenho e faça uma edição para verificar que o aplicativo funciona.
+Depois que você adiciona um mod, `open` executa o resultado em outra pasta, sem suas alterações ainda não incluídas em um commit. [Não faça commits em uma cópia com mods](/docs/mod-cli-stack/#commits).
 
 ## Mantenha um lançador no Dock {#dock}
 
-No macOS, `npx an-mod install excalidraw --dock` cria o checkout e o lançador juntos. Se o aplicativo já estiver registrado, adicione apenas o lançador.
+No macOS, adicione `--dock` a `install` ou crie um lançador para uma cópia existente.
 
 ```bash
-npx an-mod shortcut add excalidraw
+npx an-mod@latest shortcut add excalidraw --dir ~/.agent-native/apps
 ```
 
-Abra `~/Applications` no Finder e arraste **Excalidraw Custom.app** para o Dock. Cada lançador segue o padrão de nomes `<App> Custom.app`. A CLI não altera as preferências do Dock.
+No Finder, abra `~/Applications` e arraste **Excalidraw Custom.app** para o Dock. Para desfazer, arraste o ícone para fora do Dock e remova o lançador. O checkout fica onde está.
 
-O lançador abre o resultado local mais recente de um mod em um worktree destacado. Sem um resultado de mod, ele abre o checkout registrado. Para remover o lançador, arraste seu ícone para fora do Dock e execute `npx an-mod shortcut remove excalidraw`. Seu checkout permanece no lugar.
+```bash
+npx an-mod@latest shortcut remove excalidraw --dir ~/.agent-native/apps
+```
+
+## Se algo der errado {#if-something-goes-wrong}
+
+- `command not found: yarn` A sugestão em `next` após o uso de `--no-setup` pode pressupor que o Yarn já esteja instalado. Use o [comando `open` do Excalidraw](#launch) acima para que a CLI selecione o Yarn para você.
+- `Destination already exists` Escolha outro `--dir`. A CLI não sobrescreve a pasta.
+- `Excalidraw needs Node 22.x and Yarn Classic 1.22.22.` Verifique o acesso ao npm ou disponibilize as ferramentas conforme descrito acima. Se `list --apps` já mostrar a cópia, tente `open` novamente.
+- `No known launch command` Siga o README do projeto. Para a maioria dos aplicativos, a CLI procura no pacote um script chamado `start`, `dev` ou `serve`, nessa ordem.
