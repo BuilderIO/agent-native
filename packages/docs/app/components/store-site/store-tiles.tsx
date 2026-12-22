@@ -63,6 +63,15 @@ export function AppIcon({
   );
 }
 
+/** An app’s icon over the bottom corner of a picture. The parent is `relative`. */
+export function CornerBadge({ children }: { children: ReactNode }) {
+  return (
+    <div className="absolute -bottom-3 -start-2 @max-[500px]:-bottom-8 @max-[500px]:start-0 @max-[500px]:origin-bottom-left @max-[500px]:scale-[0.67]">
+      {children}
+    </div>
+  );
+}
+
 export function FeatureCard({
   to,
   theme,
@@ -165,11 +174,7 @@ export function FeatureCard({
               className={`mx-auto block max-w-full rounded-lg shadow-xl ${carousel ? "max-h-[30cqw]" : "max-h-[40cqw]"}`}
             />
           )}
-          {!closeUp && badge && (
-            <div className="absolute -bottom-3 -start-2 @max-[500px]:-bottom-8 @max-[500px]:start-0 @max-[500px]:origin-bottom-left @max-[500px]:scale-[0.67]">
-              {badge}
-            </div>
-          )}
+          {!closeUp && badge && <CornerBadge>{badge}</CornerBadge>}
         </div>
       </div>
     </Link>

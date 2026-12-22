@@ -58,6 +58,7 @@ export function StoreReview({
   trials,
   feedback,
   speeds,
+  highlights,
   related,
 }: ReturnType<typeof reviewReport>) {
   const app = storeApps.find((entry) => entry.id === review.id);
@@ -68,8 +69,18 @@ export function StoreReview({
   const fieldwork = trial && { trial, additionalTrials: extras };
   const { compatibility, pairs } = review;
   const reports = [
-    { id: "reports-" + review.id, name: review.name },
-    { id: "reports-original", name: original.name },
+    {
+      id: "reports-" + review.id,
+      name: review.name,
+      icon: <AppIcon app={app} size={20} />,
+      highlights,
+    },
+    {
+      id: "reports-original",
+      name: original.name,
+      icon: <img src={original.icon} width={20} height={20} alt="" />,
+      highlights: [],
+    },
   ].flatMap((product) => {
     const item = feedbackFor({ feedback }, product.name);
     return item ? [{ ...product, item }] : [];
@@ -241,8 +252,8 @@ export function StoreReview({
           {reports.length > 0 && (
             <section id="reports" className={section}>
               <h2 className={heading}>{copy.voice}</h2>
-              {reports.map(({ id, name, item }) => (
-                <UserFeedback key={id} id={id} name={name} reports={item} />
+              {reports.map(({ item, ...product }) => (
+                <UserFeedback key={product.id} {...product} reports={item} />
               ))}
               <FeedbackMethod />
             </section>
