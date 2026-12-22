@@ -4547,7 +4547,7 @@ describe("provider API runtime", () => {
     expect(throttled.guidance).not.toContain("••• → Connections");
   });
 
-  it("catalogs Notion's integration-label caveat", async () => {
+  it("catalogs Notion search and page reads alongside its connection guidance", async () => {
     const runtime = createProviderApiRuntime({
       appId: "analytics",
       providerIds: ["notion"],
@@ -4556,6 +4556,21 @@ describe("provider API runtime", () => {
 
     const [catalogEntry] = (await runtime.listCatalog("notion")) as any[];
 
+    expect(catalogEntry.templateUses).toEqual([
+      "analytics",
+      "brain",
+      "content",
+      "dispatch",
+      "slides",
+    ]);
+    expect(catalogEntry.examples).toEqual([
+      { label: "Search", method: "POST", path: "/search", body: {} },
+      {
+        label: "Read page markdown",
+        method: "GET",
+        path: "/pages/{page_id}/markdown",
+      },
+    ]);
     expect(catalogEntry.notes[0]).toContain("Notion-side integration label");
     expect(catalogEntry.accessErrorGuidance).toContain("••• → Connections");
   });

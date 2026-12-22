@@ -213,6 +213,9 @@ describe("workspace connection provider catalog", () => {
 
   it("filters providers by template use and capability", () => {
     expect(
+      getWorkspaceConnectionProvider("notion")?.recommendedTemplateUses,
+    ).toEqual(["brain", "content", "dispatch", "slides"]);
+    expect(
       listWorkspaceConnectionProvidersForTemplate("mail").map(
         (provider) => provider.id,
       ),
