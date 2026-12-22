@@ -611,7 +611,6 @@ it.each(["capcut", "google-photos"])(
     expect(html.indexOf('id="recommendation"')).toBeGreaterThan(
       html.indexOf('id="reports"'),
     );
-    const perspective = page.reading?.perspective;
     const markdown = buildAlternativesPages(undefined).find(
       (entry) => entry.path === path,
     )?.markdown;
