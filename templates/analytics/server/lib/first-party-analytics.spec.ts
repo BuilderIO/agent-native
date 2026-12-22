@@ -2499,6 +2499,16 @@ describe("queryFirstPartyAnalytics", () => {
     });
   });
 
+  it("normalizes parser failures before backend resolution", async () => {
+    await expect(
+      queryFirstPartyAnalyticsWithBackend("SELECT 1 FROM", {
+        userEmail: "alice@example.com",
+        orgId: "org_123",
+      }),
+    ).rejects.toMatchObject({ code: "invalid_query" });
+    expect(backendMocks.get).not.toHaveBeenCalled();
+  });
+
   it("reports which backend served each query", async () => {
     backendMocks.get.mockResolvedValueOnce({ sink: "bigquery", table: null });
 

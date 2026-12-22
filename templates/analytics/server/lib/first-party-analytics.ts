@@ -1132,7 +1132,17 @@ function validateFirstPartyAnalyticsSqlShape(sql: string): AgentSqlQuery {
     );
   }
   assertNoSessionRecordingFilterTables(sql);
-  const query = readAgentSqlQuery(sql, { dialect: "postgres" });
+  let query: AgentSqlQuery;
+  try {
+    query = readAgentSqlQuery(sql, { dialect: "postgres" });
+  } catch (error) {
+    throw new FirstPartyAnalyticsValidationError(
+      "invalid_query",
+      error instanceof Error
+        ? error.message
+        : "First-party Analytics query validation failed",
+    );
+  }
   for (const cte of query.ctes) {
     if (FIRST_PARTY_QUERY_TABLES.has(cte.name.toLowerCase())) {
       throw new FirstPartyAnalyticsValidationError(
