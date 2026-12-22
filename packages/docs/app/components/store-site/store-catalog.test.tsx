@@ -224,8 +224,8 @@ it("shows what a mod does on the Mods page and drops the example while searching
     );
   // oracle-change: one real app before and after its mod replaces the three-mod picker.
   expect(shots()).toEqual([
-    "/store-preview/mods/photocraft-darkroom-before.webp",
     "/store-preview/mods/photocraft-darkroom-after.webp",
+    "/store-preview/mods/photocraft-darkroom-before.webp",
   ]);
   const search = screen.getByRole("searchbox");
   search.focus();

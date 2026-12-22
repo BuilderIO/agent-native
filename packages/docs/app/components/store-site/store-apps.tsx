@@ -4,7 +4,7 @@ import {
   IconArrowUpRight,
   IconChevronRight,
 } from "@tabler/icons-react";
-import { Fragment } from "react";
+import { Fragment, useLayoutEffect } from "react";
 import { Link, useSearchParams } from "react-router";
 
 import { buttonClassName } from "../website-redesign/ds/button";
@@ -13,6 +13,7 @@ import { GuideLinks } from "./store-alternatives";
 import { alternativesForApp } from "./store-alternatives-data";
 import { appDescriptions, appHighlights } from "./store-app-descriptions";
 import {
+  focusShelf,
   shelfLink,
   StoreFilters,
   storeMuted,
@@ -132,6 +133,10 @@ export function StoreApps() {
   const shelves = category
     ? overview.shelves.filter(({ id }) => id === category.id)
     : overview.shelves;
+  const shelf = term ? undefined : category?.id;
+  useLayoutEffect(() => {
+    if (shelf) focusShelf(shelf);
+  }, [shelf]);
   const large = shelves.filter(({ tiles }) => tiles.length > 0);
   const small = shelves.filter(({ tiles }) => !tiles.length);
   return (

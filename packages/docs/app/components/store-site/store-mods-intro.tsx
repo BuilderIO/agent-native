@@ -66,6 +66,8 @@ function ModExample() {
           alt=""
           width={20}
           height={20}
+          loading="lazy"
+          decoding="async"
           className="rounded-md"
         />
         {t("store.modsWhat.with", { app: app.name, mod: copy.name(mod.id) })}

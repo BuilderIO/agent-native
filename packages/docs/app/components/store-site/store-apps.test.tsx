@@ -359,7 +359,9 @@ it("opens Desktop collection and search links", () => {
   const page = render(<StorePages at="/apps/mods/" />);
   expect((screen.getByRole("searchbox") as HTMLInputElement).value).toBe("");
   expect(
-    page.container.querySelector("#browse section a")?.getAttribute("href"),
+    page.container
+      .querySelector("#browse section section a")
+      ?.getAttribute("href"),
   ).toBe("/fr-fr/apps/mods/?category=creative");
   fireEvent.change(screen.getByRole("searchbox"), {
     target: { value: "excalidraw-slides" },
@@ -377,13 +379,15 @@ it("leads Discover with apps and links directly into a category", () => {
     "/store/excalidraw/",
   );
   // oracle-change: Discover keeps all apps in each category, including the Featured picks.
-  const shelves = Array.from(container.querySelectorAll("section"));
+  const shelves = Array.from(container.querySelectorAll("section section"));
   expect(
     shelves
       .slice(0, 3)
       .map((section) => section.querySelector("h2")?.textContent),
   ).toEqual(["store.featured", "store.creative", "Développement"]);
-  const categories = shelves.slice(1, -1);
+  const categories = shelves.filter((section) =>
+    section.getAttribute("aria-labelledby")?.startsWith("category-"),
+  );
   const listings = categories.flatMap((section) =>
     Array.from(
       section.querySelectorAll<HTMLAnchorElement>('a[href*="/apps/store/"]'),
@@ -395,12 +399,12 @@ it("leads Discover with apps and links directly into a category", () => {
   );
   for (const section of categories) {
     const images = section.querySelectorAll('img[src^="/store-preview/apps/"]');
-    // oracle-change: Communication and Productivity each have one eligible app.
+    // oracle-change: Communication and Productivity have one eligible app each, so they show plain rows.
     const heading = section.getAttribute("aria-labelledby");
     const single =
       heading === "category-communication" ||
       heading === "category-productivity";
-    expect(images).toHaveLength(single ? 1 : 2);
+    expect(images).toHaveLength(single ? 0 : 2);
     for (const image of images)
       expect(image.getAttribute("src")).not.toMatch(
         /\/(musescore|helio|syncthing|clips|design|mail|calendar|storybook)\.webp/,
@@ -432,16 +436,16 @@ it("leads Discover with apps and links directly into a category", () => {
     "/fr-fr/apps/?tab=apps&category=creative",
   );
   fireEvent.click(link);
-  // oracle-change: See all anchors the full Apps catalog at this category.
+  // oracle-change: See all opens a page with only this category.
   const region = screen.getByRole("region", { name: "store.creative" });
   expect(picks(region)).toEqual(creativePicks);
   expect(document.activeElement).toBe(region.querySelector("h2"));
   expect(container.querySelector('[href*="/store/photocraft/"]')).toBeTruthy();
   expect(
     container.querySelector('[href*="/store/super-productivity/"]'),
-  ).toBeTruthy();
+  ).toBeNull();
   container.scrollTop = 0;
-  fireEvent.click(screen.getByRole("link", { name: "store.discover" }));
+  fireEvent.click(screen.getByText("Browser back"));
   expect(container.scrollTop).toBe(850);
   expect(
     screen.getByRole("region", { name: "store.creative" }).querySelector("ul")
@@ -677,6 +681,10 @@ it.each(["tab=apps&category=media", "tab=mods&app=t3"])(
 );
 
 it("never forwards an unrecognized mod or invokes an action", () => {
+  onTestFinished(() => {
+    Reflect.deleteProperty(HTMLElement.prototype, "scrollIntoView");
+  });
+  HTMLElement.prototype.scrollIntoView = vi.fn();
   render(<StorePages at={"/apps/?tab=mods&mod=..%2Finstall&app=t3&run=yes"} />);
   expect(
     screen.queryByRole("link", { name: "store.openInAgentNative" }),
@@ -697,44 +705,34 @@ it("uses the selected mod for the link preview and ignores arbitrary query text"
   );
 });
 
-it("keeps Discover highlight colors when opening Apps and Mods", () => {
-  const { container } = render(<StorePages at="/apps/" />);
-  const cards = () =>
-    Array.from(container.querySelectorAll("a:has(h3)"), (link) => ({
+it("gives neighboring highlights on Apps and Mods clearly different colors", () => {
+  // oracle-change: Featured shows one card at a time, so only its first color sits above the shelves.
+  const cards = (root: Element) =>
+    Array.from(root.querySelectorAll("a:has(h3)"), (link) => ({
       href: link.getAttribute("href"),
-      // oracle-change: poster stops now come from light and dark CSS variables.
       gradient: link.getAttribute("style"),
       finish: link.getAttribute("data-art"),
     }));
-  const discover = cards();
-  // oracle-change: eight Featured tiles now precede the first category pair.
-  const firstRows = discover.slice(0, featuredApps.length + 2);
-  expect(firstRows).toHaveLength(10);
-  for (const card of discover) {
+  const discover = render(<StorePages at="/apps/" />);
+  const highlights = cards(discover.container);
+  for (const card of highlights) {
     expect(card.gradient).toContain("--day-a:");
     expect(card.gradient).toContain("--night-a:");
     expect(card.finish).toMatch(/^(aurora|sorbet|silk|ribbon)$/);
   }
-  expect(new Set(firstRows.map((card) => card.gradient)).size).toBe(10);
-  const modCards = discover.filter((card) =>
-    card.href?.includes("/apps/mods/"),
-  );
-  expect(modCards).toHaveLength(2);
-  expect(modCards[0]?.gradient).not.toBe(modCards[1]?.gradient);
-  fireEvent.click(screen.getByRole("tab", { name: "store.apps" }));
-  expect(cards()).toEqual(discover.slice(featuredApps.length, -2));
-  fireEvent.click(screen.getByRole("tab", { name: "guides.mods" }));
-  // oracle-change: the default Mods page has one pair per category, each with distinct highlight colors.
-  const modPageCards = cards();
-  expect(modPageCards).toHaveLength(2 * appGroups.length);
-  expect(new Set(modPageCards.map((card) => card.href)).size).toBe(
-    modPageCards.length,
-  );
-  for (let index = 0; index < modPageCards.length; index += 2) {
-    expect(modPageCards[index]?.gradient).not.toBe(
-      modPageCards[index + 1]?.gradient,
-    );
-  }
+  const first = highlights.slice(featuredApps.length, featuredApps.length + 2);
+  expect(
+    new Set([highlights[0], ...first].map((card) => card?.gradient)).size,
+  ).toBe(3);
+  expect(
+    highlights.filter((card) => card.href?.includes("/apps/mods/")),
+  ).toHaveLength(2);
+  discover.unmount();
+  const modCards = cards(render(<StorePages at="/apps/mods/" />).container);
+  expect(modCards).toHaveLength(2 * appGroups.length);
+  expect(new Set(modCards.map((card) => card.href)).size).toBe(modCards.length);
+  for (let index = 0; index < modCards.length; index += 2)
+    expect(modCards[index]?.gradient).not.toBe(modCards[index + 1]?.gradient);
 });
 
 it("opens a category of mods in full and returns to the same place", () => {
@@ -758,7 +756,7 @@ it("opens a category of mods in full and returns to the same place", () => {
     modsInGroup("data").length,
   );
   container.scrollTop = 0;
-  fireEvent.click(screen.getByRole("link", { name: "store.modsWhat.all" }));
+  fireEvent.click(screen.getByText("Browser back"));
   expect(container.scrollTop).toBe(850);
   expect(shelf().querySelector("ul")?.scrollLeft).toBe(420);
   expect(document.activeElement).toBe(

@@ -48,6 +48,12 @@ function pageScroller(element: HTMLElement) {
     : scroller;
 }
 
+// See all removes the link that had focus, so continue at the shelf's heading.
+export function focusShelf(id: string) {
+  if (document.activeElement !== document.body) return;
+  document.getElementById("category-" + id)?.focus({ preventScroll: true });
+}
+
 // Return to the same shelf, and the same place in its row, after See all.
 export function useSeeAll() {
   const t = useT();
