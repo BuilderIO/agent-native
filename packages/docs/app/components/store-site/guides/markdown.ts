@@ -1,4 +1,4 @@
-import type { Inline, StoryStudy, Study } from "./types";
+import type { FileResults, Inline, StoryStudy, Study } from "./types";
 
 const link = (text: string, href: string) => "[" + text + "](" + href + ")";
 export const inlineMarkdown = (parts: Inline[]) =>
@@ -7,6 +7,21 @@ export const inlineMarkdown = (parts: Inline[]) =>
       typeof part === "string" ? part : link(part.text, part.href),
     )
     .join("");
+
+export function fileTableMarkdown({ columns, rows, caption }: FileResults) {
+  const row = (cells: (string | number)[]) => "| " + cells.join(" | ") + " |";
+  const table = [
+    row(["App", ...columns]),
+    row(["App", ...columns].map(() => "---")),
+    ...rows.map(({ app, cells = [], note }) =>
+      row([
+        app,
+        ...columns.map((_, i) => (i ? cells[i] : (note ?? cells[i])) ?? ""),
+      ]),
+    ),
+  ].join("\n");
+  return caption ? table + "\n\n" + caption : table;
+}
 
 export function studyMarkdown(study: Study | StoryStudy) {
   if (study.kind === "story")
