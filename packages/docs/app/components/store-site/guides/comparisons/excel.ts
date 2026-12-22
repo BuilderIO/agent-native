@@ -138,9 +138,9 @@ export const excel: GuideData = {
       miss: "**Excel features that aren’t there yet** and fonts that don’t show up in the list. A few people lost work, or found cells turned black when the file went back to Excel.",
       quotes: [
         {
-          text: "… If you are not a poweruser, but want to keep some lists and to calculation with the standard formulas, that does work. PowerQuery and more advanced features are still missing …",
-          source: "Lemmy, 2026",
-          href: "https://feddit.org/comment/16159822",
+          text: "I used gridcraft and it worked incredibly well for my needs.",
+          source: "Hacker News, 2026",
+          href: "https://news.ycombinator.com/item?id=50662657",
         },
       ],
     },
