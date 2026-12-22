@@ -712,19 +712,10 @@ describe("createHttpAgentChatRuntime", () => {
           }),
       ) as typeof fetch,
     });
-    let error: unknown;
-
-    try {
-      await (
-        await runtime.createSession({ id: "thread-1" })
-      ).startTurn({
-        prompt: "Update the slide",
-      });
-    } catch (caught) {
-      error = caught;
-    }
-
-    expect(error).toMatchObject({
+    const session = await runtime.createSession({ id: "thread-1" });
+    await expect(
+      session.startTurn({ prompt: "Update the slide" }),
+    ).rejects.toMatchObject({
       message:
         "We couldn't send your message right now. Please try again shortly.",
       code: "http_500",
