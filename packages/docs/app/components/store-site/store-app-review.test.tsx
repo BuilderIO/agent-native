@@ -110,10 +110,12 @@ it("keeps closed highlights in the page and out of reach", () => {
   expect(panel.textContent).toContain("“b”");
   fireEvent.click(button);
   expect(panel.hidden).toBe(false);
-  const [liked, disliked] = within(panel).getAllByRole("heading");
-  expect(liked.parentElement?.textContent).toContain("“b”");
-  expect(liked.parentElement?.textContent).not.toContain("“c”");
-  expect(disliked.parentElement?.textContent).toContain("“c”");
+  const headings = within(panel).getAllByRole("heading");
+  const liked = headings.at(0)?.parentElement;
+  const disliked = headings.at(1)?.parentElement;
+  expect(liked?.textContent).toContain("“b”");
+  expect(liked?.textContent).not.toContain("“c”");
+  expect(disliked?.textContent).toContain("“c”");
 });
 
 it("opens a grade panel on the first tap and follows the link on the second", () => {
