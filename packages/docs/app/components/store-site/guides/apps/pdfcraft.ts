@@ -76,10 +76,12 @@ export const pdfcraft: AppGuide = {
           text: "PdfCraft on what’s ready and what isn’t",
           href: "https://github.com/storytold/pdfcraft/blob/v0.23.2/README.md",
         },
+        " · ",
         {
           text: "PdfCraft on editing text and fonts",
           href: "https://github.com/storytold/pdfcraft/blob/v0.23.2/docs/editing-existing-text.md",
         },
+        " · ",
         {
           text: "“Earth at Night”, NASA",
           href: "https://www.nasa.gov/ebooks/earth-at-night/",
@@ -108,6 +110,7 @@ export const pdfcraft: AppGuide = {
           text: "PdfCraft’s list of form and signature gaps",
           href: "https://github.com/storytold/pdfcraft/blob/v0.23.2/docs/gaps.md",
         },
+        " · ",
         {
           text: "Form W-9, Internal Revenue Service",
           href: "https://www.irs.gov/pub/irs-pdf/fw9.pdf",
@@ -136,10 +139,12 @@ export const pdfcraft: AppGuide = {
           text: "XDA’s review of PdfCraft",
           href: "https://www.xda-developers.com/tried-dozens-free-adobe-acrobat-alternatives-only-one-does-everything-i-paid-for",
         },
+        " · ",
         {
           text: "PdfCraft on organizing pages",
           href: "https://github.com/storytold/pdfcraft/blob/v0.23.2/README.md",
         },
+        " · ",
         {
           text: "“Earth at Night”, NASA",
           href: "https://www.nasa.gov/ebooks/earth-at-night/",
@@ -168,18 +173,22 @@ export const pdfcraft: AppGuide = {
           text: "The open problem with photos and scans",
           href: "https://github.com/storytold/pdfcraft/issues/283",
         },
+        " · ",
         {
           text: "A thumbnail left behind",
           href: "https://github.com/storytold/pdfcraft/issues/6749",
         },
+        " · ",
         {
           text: "Text left on a hidden layer",
           href: "https://github.com/storytold/pdfcraft/issues/3646",
         },
+        " · ",
         {
           text: "The fix for many scans",
           href: "https://github.com/storytold/pdfcraft/pull/2287",
         },
+        " · ",
         {
           text: "“Earth at Night”, NASA",
           href: "https://www.nasa.gov/ebooks/earth-at-night/",

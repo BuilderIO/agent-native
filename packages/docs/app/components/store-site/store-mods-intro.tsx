@@ -4,13 +4,16 @@ import { Link } from "react-router";
 
 import { apps } from "./store-content";
 import { useModCopy } from "./store-mods-copy";
-import { modIcon, mods } from "./store-mods-data";
+import { mods } from "./store-mods-data";
 import { modHref, modsIntroId } from "./store-pages";
 import { useStorePath } from "./store-site-flag";
-import { smallerCopies, StoreScreenshot } from "./store-tiles";
+import { AppIcon, smallerCopies, StoreScreenshot } from "./store-tiles";
 
 const mod = mods.find((entry) => entry.id === "photocraft-darkroom");
 const app = apps.find((entry) => entry.id === mod?.app);
+
+const captionLink =
+  "group inline-block rounded-sm text-[var(--b-text-primary)] no-underline outline-offset-2 hover:no-underline";
 
 function ModExample() {
   const t = useT();
@@ -41,46 +44,63 @@ function ModExample() {
       />
     );
   }
-  return (
-    <Link
-      to={modHref(path, mod)}
-      className="flex flex-col gap-3 text-[var(--b-text-primary)] no-underline hover:no-underline"
-    >
-      <span className="relative block pb-6 ps-[16%]">
-        {shot("after")}
-        <span className="absolute bottom-0 start-0 w-[44%]">
-          {/* From the app, up to the same app with the mod. */}
-          <svg
-            aria-hidden
-            viewBox="0 0 56 48"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth={1.5}
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            className="absolute bottom-full end-[66%] mb-2 h-auto w-[22%] max-w-16 text-[var(--b-text-secondary)] rtl:-scale-x-100"
-          >
-            <path
-              vectorEffect="non-scaling-stroke"
-              d="M8 46C10 24 26 10 53 10M44 3l9 7-9 7"
-            />
-          </svg>
-          {shot("before")}
+  const names = {
+    "[app]": (
+      <Link
+        key="app"
+        to={path("/apps/store/" + app.id)}
+        className={captionLink}
+      >
+        <span className="me-2 inline-block align-middle">
+          <AppIcon app={app} size={20} />
         </span>
-      </span>
-      <span className="flex items-center justify-end gap-2 text-sm">
-        <img
-          src={modIcon(mod)}
-          alt=""
-          width={20}
-          height={20}
-          loading="lazy"
-          decoding="async"
-          className="rounded-md"
-        />
-        {t("store.modsWhat.with", { app: app.name, mod: copy.name(mod.id) })}
-      </span>
-    </Link>
+        <span className="underline underline-offset-4 group-hover:decoration-2">
+          {app.name}
+        </span>
+      </Link>
+    ),
+    "[mod]": (
+      <Link key="mod" to={modHref(path, mod)} className={captionLink}>
+        <span className="underline underline-offset-4 group-hover:decoration-2">
+          {copy.name(mod.id)}
+        </span>
+      </Link>
+    ),
+  };
+  // Each language keeps its own word order around the two links.
+  const caption = t("store.modsWhat.with", { app: "[app]", mod: "[mod]" })
+    .split(/(\[app\]|\[mod\])/)
+    .map((part) => (part === "[app]" || part === "[mod]" ? names[part] : part));
+  return (
+    <div className="flex flex-col gap-3">
+      <Link to={modHref(path, mod)} className="block rounded-xl">
+        <span className="relative block pb-6 ps-[16%]">
+          {shot("after")}
+          <span className="absolute bottom-0 start-0 w-[44%]">
+            {/* From the app, up to the same app with the mod. */}
+            <svg
+              aria-hidden
+              viewBox="0 0 56 48"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth={1.5}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="absolute bottom-full end-[66%] mb-2 h-auto w-[22%] max-w-16 text-[var(--b-text-secondary)] rtl:-scale-x-100"
+            >
+              <path
+                vectorEffect="non-scaling-stroke"
+                d="M8 46C10 24 26 10 53 10M44 3l9 7-9 7"
+              />
+            </svg>
+            {shot("before")}
+          </span>
+        </span>
+      </Link>
+      <p className="m-0 text-end text-sm text-[var(--b-text-secondary)]">
+        {caption}
+      </p>
+    </div>
   );
 }
 

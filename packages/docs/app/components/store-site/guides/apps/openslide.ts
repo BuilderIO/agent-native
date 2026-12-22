@@ -77,10 +77,12 @@ export const openslide: AppGuide = {
           text: "How Open Slide’s agent works",
           href: "https://open-slide.dev/docs/core-feature/agent",
         },
+        " · ",
         {
           text: "How agents check their slides",
           href: "https://github.com/open-slide/open-slide/pull/546",
         },
+        " · ",
         {
           text: "Agent pictures by Open Slide, from a slightly earlier version",
           href: "https://github.com/open-slide/open-slide#readme",
@@ -109,18 +111,22 @@ export const openslide: AppGuide = {
           text: "Adding things by hand, built after 2.6.0",
           href: "https://github.com/open-slide/open-slide/pull/682",
         },
+        " · ",
         {
           text: "The open problem with shared parts",
           href: "https://github.com/open-slide/open-slide/issues/327",
         },
+        " · ",
         {
           text: "What Open Slide’s editor can do",
           href: "https://github.com/open-slide/open-slide#readme",
         },
+        " · ",
         {
           text: "“Expanding Our View”, NASA and STScI",
           href: "https://svs.gsfc.nasa.gov/14175",
         },
+        " · ",
         {
           text: "PowerPoint pictures used with permission from Microsoft",
           href: "https://www.microsoft.com/en-us/legal/copyright/permissions",
@@ -144,6 +150,7 @@ export const openslide: AppGuide = {
           text: "The open request about leaving full screen",
           href: "https://github.com/open-slide/open-slide/issues/661",
         },
+        " · ",
         {
           text: "“Expanding Our View”, NASA and STScI",
           href: "https://svs.gsfc.nasa.gov/14175",
@@ -172,26 +179,32 @@ export const openslide: AppGuide = {
           text: "Open Slide’s release notes on editable PowerPoint files",
           href: "https://github.com/open-slide/open-slide/releases/tag/%40open-slide/core%402.0.0",
         },
+        " · ",
         {
           text: "Animations lost in PowerPoint files",
           href: "https://github.com/open-slide/open-slide/issues/592",
         },
+        " · ",
         {
           text: "Tables in PowerPoint files",
           href: "https://github.com/open-slide/open-slide/issues/731",
         },
+        " · ",
         {
           text: "Videos in PowerPoint files",
           href: "https://github.com/open-slide/open-slide/issues/645",
         },
+        " · ",
         {
           text: "Overlapping text in Google Slides",
           href: "https://github.com/open-slide/open-slide/issues/541",
         },
+        " · ",
         {
           text: "“Expanding Our View”, NASA and STScI",
           href: "https://svs.gsfc.nasa.gov/14175",
         },
+        " · ",
         {
           text: "PowerPoint pictures used with permission from Microsoft",
           href: "https://www.microsoft.com/en-us/legal/copyright/permissions",
