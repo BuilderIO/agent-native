@@ -1041,7 +1041,6 @@ export default function Index() {
       };
 
       if (attachmentOnly && newDesignMode === "app") {
-        setNewDesignHandoffPending(true);
         sendToDesignAgentChat({
           message,
           context: [

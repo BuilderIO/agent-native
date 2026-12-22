@@ -788,6 +788,7 @@ describe("Index skip to editor", () => {
       }),
     );
     expect(mocks.createDesign).not.toHaveBeenCalled();
+    expect(mocks.promptProps?.loading).toBe(false);
   });
 
   it("copies the chosen template with no system link", async () => {
