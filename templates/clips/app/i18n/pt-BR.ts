@@ -1380,6 +1380,8 @@ const messages = {
     titleLabel: "Título",
     combining:
       "Combinando com ffmpeg.wasm — {{progress}}%. Uniões grandes podem levar um minuto.",
+    combiningWithoutProgress:
+      "Combinando com ffmpeg.wasm. Uniões grandes podem levar um minuto.",
     combine: "Combinar",
   },
   inviteDialog: {
@@ -1662,6 +1664,7 @@ const messages = {
   spaceDialog: {
     deleteSpace: "Excluir espaço",
     renameSpace: "Renomear espaço",
+    nameTaken: "Já existe um espaço com esse nome nesta organização.",
     deleteTitle: 'Excluir "{{name}}"?',
     deleteDescription:
       "Isso excluirá o espaço e o removerá de todas as gravações. Esta ação não pode ser desfeita.",

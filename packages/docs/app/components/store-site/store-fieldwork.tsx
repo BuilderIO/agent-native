@@ -1,13 +1,7 @@
-import { PooledBreakdown } from "./store-community";
-import {
-  benchmarkFeedback,
-  benchmarkSources,
-  isSupportSource,
-} from "./store-community-data";
 import { TimingChart, TimingSection } from "./store-editor-timing";
-import { Grade } from "./store-grade";
 import { Highlights } from "./store-highlights";
 import {
+  geometricMean,
   studyRatio,
   validSeries,
   medianMs,
@@ -17,6 +11,10 @@ import type { FeatureGrid } from "./store-photo-report-data";
 
 export type Trial = {
   unranked?: boolean;
+  /** Combine the task ratios with a geometric mean instead of the median. */
+  geometric?: boolean;
+  /** On an additional trial: its tasks count, and an app that skipped them isn’t graded. */
+  graded?: boolean;
   scope?: string;
   metric?: string;
   summary: string;
@@ -32,7 +30,10 @@ export type Feedback = {
   name: string;
   period: string;
   sources: { label: string; counts: [number, number, number] }[];
-  takeaway: string;
+  love?: string;
+  miss?: string;
+  takeaway?: string;
+  quotes?: { text: string; source: string; href: string }[];
   href: string;
 };
 export type Fieldwork = {
@@ -77,22 +78,47 @@ export function matchedTasks(names: readonly string[], trial: Trial) {
   });
 }
 
+/** Every task that counts toward a grade, with the apps that ran it. */
+export function gradedTasks(
+  names: readonly string[],
+  trial: Trial,
+  extras: readonly Trial[] = [],
+) {
+  return [
+    ...matchedTasks(names, trial).map((row) => ({ ...row, names })),
+    ...extras
+      .filter((extra) => extra.graded)
+      .flatMap((extra) => {
+        const apps = names.filter((name) =>
+          extra.runs.some((run) => run.app === name),
+        );
+        return matchedTasks(apps, extra).map((row) => ({
+          ...row,
+          names: apps,
+        }));
+      }),
+  ];
+}
+
 export function speedRatios(
   names: readonly string[],
   trial?: Trial,
   slug?: string,
+  extras: readonly Trial[] = [],
 ) {
   if (!trial && slug === "vs-code") return names.map(studyRatio);
   if (trial?.unranked) return names.map(() => null);
-  const rows = trial ? matchedTasks(names, trial) : [];
-  return names.map((_, i) => {
-    if (rows.length < 2) return null;
-    const ratios = rows.map(({ values }) => {
-      const time = values.at(i);
+  const rows = trial ? gradedTasks(names, trial, extras) : [];
+  return names.map((name) => {
+    const ratios = rows.flatMap(({ names: apps, values }) => {
+      if (!apps.includes(name)) return [];
+      const time = values.at(apps.indexOf(name));
       if (time === undefined) throw new Error("Missing matched time");
-      return time / Math.min(...values);
+      return [time / Math.min(...values)];
     });
-    return medianMs(ratios);
+    // Apps are compared on the same tasks, so one that skipped any stays ungraded.
+    if (ratios.length < Math.max(2, rows.length)) return null;
+    return trial?.geometric ? geometricMean(ratios) : medianMs(ratios);
   });
 }
 
@@ -296,8 +322,6 @@ export function WorkflowTrial({
 }
 
 const copy = {
-  context:
-    "The totals include support requests. We exclude them from scores because support forums attract more complaints.",
   timing: "Performance comparison",
   details: "Test details",
   download: "Download",
@@ -316,48 +340,4 @@ const copy = {
   median: "ms median",
   of: "of",
   validated: "attempts verified",
-  evidence: "Read the reports",
 };
-
-export function feedbackFor(
-  fieldwork: Fieldwork | undefined,
-  ...names: string[]
-) {
-  return fieldwork?.feedback?.find((item) => names.includes(item.name));
-}
-
-export function FieldFeedbackGrade({
-  sources,
-}: {
-  sources: Feedback["sources"];
-}) {
-  return <Grade value={benchmarkFeedback(sources).score} />;
-}
-
-/** One product's reports from a guide's own fieldwork. */
-export function FieldFeedback({ item }: { item: Feedback }) {
-  const { href, sources, takeaway } = item;
-  // The chart counts the sources the grade counts, or every source if none qualify.
-  const graded = benchmarkSources(sources);
-  return (
-    <>
-      <p className="m-0 leading-relaxed text-[var(--b-text-secondary)]">
-        <Highlights text={takeaway} />
-      </p>
-      <div>
-        <PooledBreakdown sources={graded.length ? graded : sources} />
-        <a
-          href={href}
-          className="mt-3 inline-block text-sm underline underline-offset-4"
-        >
-          {copy.evidence}
-        </a>
-        {sources.some(({ label }) => isSupportSource(label)) && (
-          <p className="mt-3 mb-0 text-sm text-[var(--b-text-secondary)]">
-            {copy.context}
-          </p>
-        )}
-      </div>
-    </>
-  );
-}

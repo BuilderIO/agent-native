@@ -7,6 +7,7 @@ import {
   activityGrade,
   activitySummary,
   development,
+  monthlyReleases,
   months,
   through,
 } from "./store-development";
@@ -34,6 +35,24 @@ it("counts recent weeks, with no extra credit for volume", () => {
   expect(activityGrade(week(0), false)).toBe("D");
   expect(activityGrade(week(12), true)).toBe("D");
   expect(development("Photoshop")).toBeUndefined();
+});
+
+it("scores public releases by full calendar month, at most the last 12", () => {
+  const score = (counts: Record<string, number>, before: string) =>
+    monthlyReleases(new Map(Object.entries(counts)), before);
+  // The month of the first release and the current month are both partial.
+  expect(score({ "2026-10": 20, "2026-11": 10 }, "2026-12")).toEqual({
+    first: "2026-10",
+    released: 1,
+    counted: 1,
+    score: 100,
+  });
+  expect(score({ "2026-10": 1 }, "2026-11")).toBeUndefined();
+  expect(score({ "2024-01": 1, "2026-02": 1 }, "2026-12")).toMatchObject({
+    released: 1,
+    counted: 12,
+  });
+  expect(requiredProject("PhotoCraft").grade).toBe("A");
 });
 
 it("grades only stable Mac announcements for Chrome and keeps repository filters separate", () => {

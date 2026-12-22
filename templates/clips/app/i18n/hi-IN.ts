@@ -1318,6 +1318,8 @@ const messages = {
     titleLabel: "शीर्षक",
     combining:
       "ffmpeg.wasm के साथ जोड़ रहा है — {{progress}}%। बड़े जोड़ में एक मिनट लग सकता है।",
+    combiningWithoutProgress:
+      "ffmpeg.wasm के साथ जोड़ रहा है। बड़े जोड़ में एक मिनट लग सकता है।",
     combine: "जोड़ें",
   },
   inviteDialog: {
@@ -1594,6 +1596,7 @@ const messages = {
   spaceDialog: {
     deleteSpace: "स्पेस हटाएं",
     renameSpace: "स्पेस का नाम बदलें",
+    nameTaken: "इस संगठन में इस नाम का स्पेस पहले से मौजूद है।",
     deleteTitle: '"{{name}}" हटाएं?',
     deleteDescription:
       "यह स्पेस को हटा देगा और सभी रिकॉर्डिंग से निकाल देगा। इस कार्रवाई को पूर्ववत नहीं किया जा सकता।",

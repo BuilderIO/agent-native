@@ -1272,6 +1272,8 @@ const messages = {
     titleLabel: "標題",
     combining:
       "正在用 ffmpeg.wasm 合併 — {{progress}}%。大型拼接可能需要一分鐘。",
+    combiningWithoutProgress:
+      "正在用 ffmpeg.wasm 合併。大型拼接可能需要一分鐘。",
     combine: "合併",
   },
   inviteDialog: {
@@ -1543,6 +1545,7 @@ const messages = {
   spaceDialog: {
     deleteSpace: "刪除空間",
     renameSpace: "重新命名空間",
+    nameTaken: "此組織中已存在同名空間。",
     deleteTitle: "要刪除「{{name}}」嗎？",
     deleteDescription: "這會刪除空間，並將其從所有錄影中移除。此操作無法復原。",
     renamed: "空間已重新命名",

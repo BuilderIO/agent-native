@@ -159,12 +159,15 @@ const deDE = {
     modsDescription:
       "Finde Mods nach App oder Aufgabe, sieh dir die Änderungen an und öffne die Mods in Agent-Native.",
     modsWhat: {
+      heading: "Passe eine App an deine Arbeitsweise an",
+      intro:
+        "Mods geben einer App neue Funktionen oder ändern ihr Aussehen. Hol dir unten einen Mod oder sag deinem KI-Agenten, was du möchtest.",
+      all: "Alle",
       title: "Mods ändern, wie eine App aussieht und funktioniert",
       body: "Füge einen Mod hinzu, den jemand anderes erstellt hat, oder beschreibe die gewünschte Änderung und lass sie von deinem Agenten umsetzen. Du kannst einen Mod jederzeit entfernen oder deinen eigenen mit anderen teilen. Mods funktionieren mit vielen der kostenlosen Open-Source-Apps im Store.",
       developers:
         "Für Entwickler ist es wie ein Paketmanager für Änderungen am Quellcode einer App.",
       guide: "So funktionieren Mods",
-      browse: "Mods ansehen",
       darkroomBefore:
         "Ein Foto von einem Bergsee mit Menüs darüber und angedockten Bedienfeldern auf der rechten Seite.",
       darkroomAfter:
@@ -1549,6 +1552,8 @@ const deDE = {
     customizeOnline: "Online",
     customizeOnlineBadge: "Warteliste beitreten",
     customizeLocally: "Lokal",
+    newerAppNote:
+      "Die Desktop-App öffnet eine neuere Version von {{name}}, die von dieser Vorlage getrennt ist.",
     communityNew: "Neu",
     communityComingSoon: "Demnächst",
     communityGithubStars: "{{count}} GitHub-Sterne",
@@ -1840,7 +1845,7 @@ const deDE = {
           "Agent-Native Calendar ist ein kostenloser Open-Source-KI-Planungsassistent, der sich mit Google Calendar verbindet. Nutze einen KI-Agenten, um Termine zu verwalten und Besprechungstermine zu finden, oder teile Buchungslinks, damit andere Termine bei dir vereinbaren können.",
         question2: "Welche Kalender kann ich verbinden?",
         answer2:
-          "Verbinde mehrere Google-Konten, um ihre Termine gemeinsam anzuzeigen. Neue und aktualisierte Termine werden in den Hauptkalender des ausgewählten Kontos geschrieben. Du kannst außerdem schreibgeschützte ICS- oder Webcal-Feeds anzeigen; das sind keine zweiseitigen Outlook- oder Apple-Calendar-Integrationen. Freigegebene Google-Kalender sind schreibgeschützt und blockieren keine Buchungsverfügbarkeit.",
+          "Verbinde mehrere Google-Konten, um ihre Termine gemeinsam anzuzeigen. Neue und aktualisierte Termine werden in den Hauptkalender des ausgewählten Kontos geschrieben. Du kannst außerdem schreibgeschützte ICS- oder Webcal-Feeds anzeigen; das sind keine zweiseitigen Outlook- oder Apple-Calendar-Integrationen. Freigegebene Google-Kalender sind schreibgeschützt.",
         question3: "Was kann der KI-Agent mit meinem Kalender tun?",
         answer3:
           "Dein KI-Agent kann deinen Kalender prüfen, verfügbare Besprechungstermine finden und Termine erstellen oder verschieben. Wenn du ihn bittest, einen Termin zu finden, prüft er deine Verfügbarkeitsregeln und bestehenden Termine sowie – sofern zugänglich – die Verfügbarkeitsinformationen namentlich genannter Teilnehmer. Du wählst einen vorgeschlagenen Termin aus, bevor er das Meeting bucht.",

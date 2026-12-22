@@ -2,28 +2,35 @@ import { Link } from "react-router";
 
 import type { reviewReport } from "../../lib/store-review.server";
 import { GridInner, PageSection } from "../website-redesign/page-grid";
-import { benchmarkIndex, benchmarkMethodology } from "./benchmark-pages";
-import { reviewOriginal, reviewStudies } from "./guides";
-import { GuideStudies } from "./guides/studies";
+import { reviewOriginal, reviewSections } from "./guides";
+import { GuideStudies, InlineText } from "./guides/studies";
 import { guideScore } from "./store-benchmark-compatibility";
-import { CommunityReports } from "./store-community";
+import { FeedbackMethod, UserFeedback } from "./store-community";
+import { feedbackFor } from "./store-community-data";
 import { ComparisonQuestions } from "./store-comparison-questions";
 import { storeApps } from "./store-content";
-import { Development } from "./store-development-chart";
+import { Customization } from "./store-customization";
+import { development } from "./store-development";
+import { Development, MonthlyChanges } from "./store-development-chart";
 import { EditorLabel } from "./store-editor-label";
 import { EditorPerformance } from "./store-editor-performance";
 import { EditorWindows } from "./store-editor-windows";
 import { PsdFidelity } from "./store-file-fidelity";
-import { GuideScores } from "./store-guide-scores";
+import { appGrades, GradeTable, originalGrades } from "./store-grade-table";
+import {
+  HowWeGrade,
+  Prices,
+  RelatedGuides,
+  SectionNav,
+} from "./store-guide-parts";
 import { Highlights, Recommendation } from "./store-highlights";
 import { InterfaceGallery } from "./store-interface-gallery";
-import { StoreMods } from "./store-mods";
+import { ReviewMods } from "./store-mods";
 import { modsForApp } from "./store-mods-data";
 import { StoreActions } from "./store-open";
 import { StoreDisclaimer } from "./store-parts";
 import { FeatureReport } from "./store-photo-report";
 import { evidenceUrl } from "./store-photo-report-data";
-import { Customization, EditorPrices } from "./store-quick-review";
 import { reviewCopy as copy } from "./store-review-data";
 import { AppIcon } from "./store-tiles";
 
@@ -34,45 +41,56 @@ const section =
 const heading = "m-0 text-2xl font-medium tracking-tight";
 const link = "w-fit text-sm font-medium underline! underline-offset-4";
 const words = {
-  features: "See all three editors side by side", // i18n-ignore: English review routes only.
+  compare: "Compare more ",
+  alternatives: " alternatives side by side",
   verdict: "Would we switch?", // i18n-ignore: English review routes only.
-  context: "Compared with ", // i18n-ignore: English review routes only.
-  more: "See the benchmark methodology", // i18n-ignore: English review routes only.
-  scores: "All benchmarks", // i18n-ignore: English review routes only.
 };
 
 export function StoreReview({
   review,
   score,
+  originalScores,
   grid,
   trials,
+  feedback = [],
+  speeds,
   related,
 }: ReturnType<typeof reviewReport>) {
   const app = storeApps.find((entry) => entry.id === review.id);
-  if (!app) throw new Error("Unknown editor");
+  if (!app) throw new Error("Unknown app: " + review.id);
   const original = reviewOriginal(review);
   const trial = trials.at(0);
   const extras = trials.slice(1);
   const fieldwork = trial && { trial, additionalTrials: extras };
-  const { compatibility } = review;
+  const { compatibility, pairs } = review;
+  const reports = [
+    { id: "reports-" + review.id, name: review.name },
+    { id: "reports-original", name: original.name },
+  ].flatMap((product) => {
+    const item = feedbackFor({ feedback }, product.name);
+    return item ? [{ ...product, item }] : [];
+  });
+  const windows = pairs?.windows ?? [review.window, original.window];
   const editors = [
     {
       name: app.name,
       icon: "/store-preview/icons/" + app.icon,
-      shot: review.window,
-      alt: review.window.alt,
-      slides: review.slides,
+      shot: windows[0],
+      alt: windows[0].alt,
+      slides: pairs ? [pairs.slides[0]] : review.slides,
     },
     {
       name: original.name,
       icon: original.icon,
-      shot: original.window,
-      alt: original.window.alt,
-      slides: [...original.slides].sort(
-        (a, b) =>
-          Number(b.src === review.originalLead) -
-          Number(a.src === review.originalLead),
-      ),
+      shot: windows[1],
+      alt: windows[1].alt,
+      slides: pairs
+        ? [pairs.slides[1]]
+        : [...original.slides].sort(
+            (a, b) =>
+              Number(b.src === review.originalLead) -
+              Number(a.src === review.originalLead),
+          ),
     },
   ];
   return (
@@ -89,7 +107,7 @@ export function StoreReview({
                 </span>
               </h1>
               <p className="m-0 text-pretty text-lg leading-relaxed text-[var(--b-text-secondary)]">
-                {review.description}
+                {review.intro ?? review.description}
               </p>
 
               <div className="flex flex-wrap items-center gap-5">
@@ -103,12 +121,37 @@ export function StoreReview({
             </div>
             <EditorWindows windows={editors} />
           </header>
-          <div>
-            <p className="mt-0 mb-3 text-sm text-[var(--b-text-secondary)]">
-              {words.context + original.name}
-            </p>
-            <GuideScores measuredOnly rows={[score]} fieldwork={fieldwork} />
-          </div>
+          <GradeTable
+            products={[
+              appGrades(
+                app,
+                review.name,
+                score,
+                fieldwork,
+                "reports-" + app.id,
+              ),
+              originalGrades(
+                original.name,
+                original.name,
+                original.icon,
+                originalScores,
+                "reports-original",
+              ),
+            ]}
+          />
+          <SectionNav
+            sections={{
+              interface: true,
+              matrix: true,
+              "file-compatibility": true,
+              performance: Boolean(trial),
+              prices: true,
+              reports: reports.length > 0,
+              development: Boolean(development(review.name)),
+              customization: true,
+              mods: modsForApp(app.id).length > 0,
+            }}
+          />
           <section id="interface" className={section}>
             <h2 className={heading}>{review.headline}</h2>
             <p className={text}>
@@ -138,27 +181,16 @@ export function StoreReview({
                   to={`/apps/alternatives/${review.original}/#matrix`}
                   className={link}
                 >
-                  {words.features}
+                  {words.compare + original.name + words.alternatives}
                 </Link>
               </div>
             }
             grid={grid}
             score={guideScore(score).values[0] ?? null}
           />
-          {trial && (
-            <EditorPerformance
-              trial={trial}
-              extras={extras}
-              slug={review.id}
-              text={original.performance}
-              summary={review.performance}
-            />
-          )}
-          <GuideStudies
-            studies={[...reviewStudies(review), ...(review.stories ?? [])]}
-          />
+          <GuideStudies studies={reviewSections(review)} />
           {compatibility.samples ? (
-            <PsdFidelity solo />
+            <PsdFidelity solo={compatibility} />
           ) : (
             <section id="file-compatibility" className={section}>
               <h2 className={heading}>{compatibility.heading}</h2>
@@ -168,16 +200,33 @@ export function StoreReview({
               </a>
             </section>
           )}
-
-          <EditorPrices names={grid.apps} plans={original.plans} />
-          <section id="reports" className={section}>
-            <h2 className={heading}>{copy.voice}</h2>
-            <CommunityReports names={[review.name, original.name]} />
-          </section>
-          <Development names={[review.name]} />
+          {trial && (
+            <EditorPerformance
+              trial={trial}
+              extras={extras}
+              slug={review.id}
+              text={{ ...original.performance, ...review.performanceText }}
+              summary={review.performance}
+              speeds={speeds}
+            />
+          )}
+          <Prices names={grid.apps} plans={original.plans} />
+          {reports.length > 0 && (
+            <section id="reports" className={section}>
+              <h2 className={heading}>{copy.voice}</h2>
+              {reports.map(({ id, name, item }) => (
+                <UserFeedback key={id} id={id} name={name} reports={item} />
+              ))}
+              <FeedbackMethod />
+            </section>
+          )}
+          {review.activity ? (
+            <MonthlyChanges name={review.name} note={review.activity} />
+          ) : (
+            <Development names={[review.name]} />
+          )}
           <Customization
             names={grid.apps}
-            showGrade={false}
             modLinks={
               new Map(
                 modsForApp(app.id).length
@@ -186,15 +235,38 @@ export function StoreReview({
               )
             }
           />
-          <StoreMods appId={app.id} simple />
+          <ReviewMods appId={app.id} />
           <Recommendation heading={words.verdict} text={review.takeaway} />
           <ComparisonQuestions slug={review.id} />
 
-          <section id="scoring" className={section}>
-            <h2 className={heading}>{copy.methodology}</h2>
+          <RelatedGuides
+            title={copy.related}
+            items={related.map(({ icon, ...item }) => ({
+              ...item,
+              icon: (
+                <img
+                  alt=""
+                  src={icon}
+                  width={32}
+                  height={32}
+                  loading="lazy"
+                  decoding="async"
+                  className="size-8 shrink-0 rounded-[22%] object-contain"
+                />
+              ),
+            }))}
+          />
+          <HowWeGrade>
             <p className={text}>{review.edition}</p>
-            <p className={text}>{copy.scope}</p>
             <p className={text}>{review.feedback}</p>
+            {review.method?.map((parts, i) => (
+              <p
+                key={i}
+                className={text + " [&_a]:underline! [&_a]:underline-offset-4"}
+              >
+                <InlineText parts={parts} />
+              </p>
+            ))}
             <a
               className={link}
               href={evidenceUrl.replace(
@@ -204,27 +276,7 @@ export function StoreReview({
             >
               {copy.proof}
             </a>
-            <div className="flex flex-wrap gap-5">
-              <Link className={link} to={benchmarkMethodology.path}>
-                {words.more}
-              </Link>
-              <Link className={link} to={benchmarkIndex.path}>
-                {words.scores}
-              </Link>
-            </div>
-          </section>
-          <nav aria-labelledby="related-guides" className={section}>
-            <h2 className={heading} id="related-guides">
-              {copy.related}
-            </h2>
-            <div className="flex flex-wrap gap-x-6 gap-y-3">
-              {related.map(({ name, path }) => (
-                <Link key={path} className={link} to={path}>
-                  {name}
-                </Link>
-              ))}
-            </div>
-          </nav>
+          </HowWeGrade>
         </GridInner>
       </PageSection>
       <StoreDisclaimer />

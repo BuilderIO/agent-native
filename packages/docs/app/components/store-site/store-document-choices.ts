@@ -72,7 +72,7 @@ export const documentChoices = {
       ],
       [
         "Removing private details",
-        "PdfCraft includes redaction and sanitizing tools. On a scan, **check both the image and searchable text** to make sure the detail is gone.",
+        "PdfCraft removes the words you mark but **can delete a photo behind them**. Its report doesn’t mention the missing photo, so compare each page with the original.",
         "Mark text or images for redaction, then **apply and save a separate copy**. Use sanitization to remove hidden information such as metadata.",
       ],
       [

@@ -2040,16 +2040,18 @@ describe("isWorkspaceAppAccessAllowed", () => {
       vi.stubEnv("AGENT_NATIVE_ORG_DIRECTORY_URL", origin);
     }
 
-    /** Runs the retry backoff on fake timers until the check answers. */
     async function settleWithRetries<T>(run: () => Promise<T>): Promise<T> {
+      const realSetTimeout = globalThis.setTimeout;
       vi.useFakeTimers();
       try {
         const progress = { settled: false };
         const result = run().finally(() => {
           progress.settled = true;
         });
-        for (let step = 0; step < 40 && !progress.settled; step += 1) {
-          await vi.advanceTimersByTimeAsync(250);
+        while (!progress.settled) {
+          // fixed-sleep-ok: real time must pass so the registry fetch can start under fake timers
+          await new Promise<void>((resolve) => realSetTimeout(resolve, 1));
+          if (vi.getTimerCount() > 0) await vi.advanceTimersByTimeAsync(250);
         }
         return await result;
       } finally {

@@ -8,13 +8,13 @@ import { guideScore } from "../../lib/alternatives-pages.server";
 import { buildReviewPages } from "../../lib/store-review.server";
 import { loader } from "../../routes/apps.reviews.$slug";
 import { DOCS_LOCALES } from "../docs-locale";
-import { reviews, reviewStudies } from "./guides";
+import { reviews, reviewSections, reviewStudies } from "./guides";
 import { questions } from "./store-comparison-questions";
 import { prices } from "./store-comparison-sources";
 import { dataDate } from "./store-data-date";
 import { matchedTasks } from "./store-fieldwork";
+import { Prices } from "./store-guide-parts";
 import { listingGuides } from "./store-pages";
-import { EditorPrices } from "./store-quick-review";
 import { StoreReview } from "./store-review";
 
 it.each(reviews)(
@@ -55,12 +55,17 @@ it.each(reviews)(
     ])
       expect(html).toContain('id="' + id + '"');
     expect(html).toContain('href="/download/#store=app/' + review.id + '"');
+    // oracle-change: A review can bring its own matched pair of windows.
+    const windows = review.pairs?.windows.map(({ src }) => src) ?? [
+      review.window.src,
+      "/store-preview/samples/lake-photoshop.webp",
+    ];
     const hero = html
       .split(">")
-      .find((tag) => tag.includes(`src="${review.window.src}"`));
+      .find((tag) => tag.includes(`src="${windows[0]}"`));
     expect(hero).toContain('loading="eager"');
-    expect(html.split("</header>")[0]).toContain("lake-photoshop.webp");
-    expect(html.split("</header>")[0]).toContain("lake-" + review.id + ".webp");
+    for (const src of windows)
+      expect(html.split("</header>")[0]).toContain(src);
     expect(hero).toContain('decoding="async"');
     expect(html).toContain(review.headline);
     const intro = html.split('id="interface"')[1]?.split("</p>")[0];
@@ -71,7 +76,7 @@ it.each(reviews)(
     // oracle-change: The teaser leads into paired workspaces, then one expandable speed chart before the verdict.
     expect(html).toContain(
       review.id === "photocraft"
-        ? "lake-photoshop.webp"
+        ? "curves-photoshop.webp"
         : "riviera-photoshop.webp",
     );
     expect(html.split("</header>")[0]).not.toContain(review.edition);
@@ -84,14 +89,21 @@ it.each(reviews)(
     expect(html.indexOf('id="recommendation"')).toBeGreaterThan(
       html.indexOf('id="reports"'),
     );
+    // oracle-change: Reviews and guides share one section order.
     const order = [
+      "interface",
       "matrix",
+      "file-compatibility",
       "performance",
+      "prices",
+      "reports",
       "development",
       "customization",
       "mods",
       "recommendation",
       "questions",
+      "related-guides",
+      "scoring",
     ];
     expect(
       [...html.matchAll(/ id="([^"]+)"/g)]
@@ -117,18 +129,19 @@ it.each(reviews)(
     );
     const mods = html.split('id="mods"')[1]?.split("</section>")[0];
     expect(mods).toContain(`href="/apps/mods/?app=${review.id}"`);
-    expect(html).toContain("Mods let you add features");
+    // oracle-change: The review explains mods in its own words.
+    expect(html).toContain("Mods change how an app looks or works.");
     const md = buildReviewPages(guideScore, siteUrl).find(
       (r) => r.path === review.path,
     )?.markdown;
     expect(md).toContain(review.result);
-    expect(md?.split("## Performance")[1]?.split("## Pricing")[0]).toContain(
-      dataDate("performance"),
-    );
-    const related = html.split('id="related-guides"')[1];
-    expect(html.indexOf('id="related-guides"')).toBeGreaterThan(
-      html.indexOf('id="scoring"'),
-    );
+    expect(md).toContain("### Photoshop\n\n- Overall · Not yet graded");
+    expect(
+      md?.split("## Performance")[1]?.split("## What does it cost?")[0],
+    ).toContain(dataDate("performance"));
+    const related = html
+      .split('id="related-guides"')[1]
+      ?.split('id="scoring"')[0];
     assert.isDefined(related);
     expect(related).toContain('href="/apps/alternatives/photoshop/"');
     for (const item of reviews) {
@@ -136,8 +149,9 @@ it.each(reviews)(
       expect(md?.includes(`](${siteUrl}${item.path})`)).toBe(item !== review);
     }
     for (const output of [html, md]) {
-      expect(output?.match(/What users love/g)).toHaveLength(2);
-      expect(output?.match(/What users miss/g)).toHaveLength(2);
+      // oracle-change: Both page types use the same two labels.
+      expect(output?.match(/Users love\b/g)).toHaveLength(2);
+      expect(output?.match(/Users miss\b/g)).toHaveLength(2);
     }
     const faq = questions[review.id];
     assert.isDefined(faq);
@@ -180,6 +194,28 @@ it.each(reviews)(
     const photo = review.id === "photocraft";
     expect(html.includes("Duplicate a layer")).toBe(!photo);
     expect(html.includes("Save a layered PSD")).toBe(photo);
+    // The review and the alternatives page read the same grade.
+    const { score: overall, values } = guideScore(report.score);
+    // oracle-change: Compositor ran two of the four graded tasks, so it has no
+    // performance grade and therefore no overall grade.
+    expect([overall, values[2]].map((v) => v?.toFixed(1))).toEqual(
+      photo ? ["76.1", "83.0"] : [undefined, undefined],
+    );
+    // The bars run in the trial’s order, not the review’s.
+    const bars = html
+      .split('id="performance"')[1]
+      ?.split("<details")[0]
+      ?.replace(/<[^>]+>/g, "");
+    expect(bars).toMatch(
+      photo
+        ? /PhotoshopA97\.9PhotoCraftB83/
+        : /PhotoshopA97\.9CompositorNot yet graded/,
+    );
+    expect(html.includes("New: first released October 2026")).toBe(photo);
+    for (const section of reviewSections(review)) {
+      expect(html).toContain('id="' + section.id + '"');
+      expect(md).toContain("## " + section.heading);
+    }
     expect(html).not.toContain("Median read");
     const trial = report.trials[0];
     assert(trial);
@@ -212,9 +248,7 @@ it("rejects an editor with no price in both the table and review Markdown", () =
   try {
     delete prices.Compositor;
     expect(() =>
-      renderToStaticMarkup(
-        <EditorPrices names={["Photoshop", "Compositor"]} />,
-      ),
+      renderToStaticMarkup(<Prices names={["Photoshop", "Compositor"]} />),
     ).toThrow("Missing price for Compositor");
     expect(() =>
       buildReviewPages(guideScore, "https://www.agent-native.com"),

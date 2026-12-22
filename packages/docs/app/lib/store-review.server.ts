@@ -2,19 +2,23 @@ import {
   reviewFor,
   reviewOriginal,
   reviews,
-  reviewStudies,
+  reviewSections,
 } from "../components/store-site/guides";
-import { studyMarkdown } from "../components/store-site/guides/markdown";
+import {
+  inlineMarkdown,
+  studyMarkdown,
+} from "../components/store-site/guides/markdown";
 import type { AppGuide } from "../components/store-site/guides/types";
 import { alternatives } from "../components/store-site/store-alternatives-data";
 import {
-  communitySample,
-  pilotIds,
+  feedbackFor,
   feedbackMarkdown,
 } from "../components/store-site/store-community-data";
 import { questions } from "../components/store-site/store-comparison-questions";
 import { editorPrice } from "../components/store-site/store-comparison-sources";
 import { dataDate } from "../components/store-site/store-data-date";
+import { newSince } from "../components/store-site/store-development";
+import { speedRatios } from "../components/store-site/store-fieldwork";
 import type { compatibilityResults } from "../components/store-site/store-file-results";
 import {
   labels,
@@ -22,7 +26,11 @@ import {
   featureReport,
 } from "../components/store-site/store-photo-report-data";
 import { reviewCopy } from "../components/store-site/store-review-data";
-import { benchmarkFields } from "../components/store-site/store-scoring";
+import {
+  appValues,
+  gradesMarkdown,
+  originalValues,
+} from "../components/store-site/store-scoring";
 import { guideScores } from "./store-report.server";
 
 function requiredCell<T>(cells: T[], index: number) {
@@ -33,7 +41,7 @@ function requiredCell<T>(cells: T[], index: number) {
 export function reviewReport(review: AppGuide) {
   const guide = alternatives.find((g) => g.slug === review.original);
   if (!guide) throw new Error("Missing comparison: " + review.original);
-  const { rows, fieldwork } = guideScores(guide);
+  const { rows, fieldwork, originalScores } = guideScores(guide);
   const grid = featureReport(guide.slug, review.id);
   if (!grid) throw new Error("Missing feature grid");
   const score = rows.find((row) => row.id === review.id);
@@ -53,6 +61,19 @@ export function reviewReport(review: AppGuide) {
     })),
   };
   const shared = fieldwork?.trial;
+  // Graded against every editor in the guide, so both pages show the same number.
+  const ratios = speedRatios(
+    grid.apps,
+    shared,
+    guide.slug,
+    fieldwork?.additionalTrials,
+  );
+  const speeds = Object.fromEntries(
+    names.map((name, i) => [
+      name,
+      requiredCell(ratios, requiredCell(indices, i)),
+    ]),
+  );
   const trials = [
     ...(shared
       ? [
@@ -64,29 +85,48 @@ export function reviewReport(review: AppGuide) {
         ]
       : []),
     ...(fieldwork?.additionalTrials ?? [])
-      .filter((trial) => trial.runs.some((run) => run.app === review.name))
+      // Every app ran the launch test, which a review can leave out.
+      .filter(
+        (trial) =>
+          trial.runs.some((run) => run.app === review.name) &&
+          (trial.runs.length <= 2 || review.launch),
+      )
       .map((trial) =>
         trial.runs.length > 2
           ? {
               ...trial,
-              scope: review.launch,
+              ...(review.launch && { scope: review.launch }),
               runs: trial.runs.filter((run) => pair.apps.includes(run.app)),
             }
           : trial,
       ),
   ];
   const related = [
-    { name: reviewOriginal(review).guideLink, path: guide.path },
+    {
+      name: reviewOriginal(review).guideLink,
+      path: guide.path,
+      icon: reviewOriginal(review).icon,
+    },
     ...guide.apps
       .filter((app) => app.id !== review.id)
       .map((app) => {
         const other = reviewFor(app.id);
+        const icon = "/store-preview/icons/" + app.icon;
         return other
-          ? { name: other.name + " review", path: other.path }
-          : { name: app.name, path: "/apps/store/" + app.id + "/" };
+          ? { name: other.name + " review", path: other.path, icon }
+          : { name: app.name, path: "/apps/store/" + app.id + "/", icon };
       }),
   ];
-  return { review, score, grid: pair, trials, related };
+  return {
+    review,
+    score,
+    originalScores,
+    grid: pair,
+    trials,
+    feedback: fieldwork?.feedback,
+    speeds,
+    related,
+  };
 }
 
 export function buildReviewPages(
@@ -96,28 +136,29 @@ export function buildReviewPages(
   return reviews.map((review) => {
     const canonical = new URL(review.path, siteUrl);
     const original = reviewOriginal(review);
-    const { score: row, grid, trials, related } = reviewReport(review);
-    const { score, values, project } = guideScore(row);
+    const {
+      score: row,
+      grid,
+      trials,
+      feedback = [],
+      related,
+      originalScores,
+    } = reviewReport(review);
+    const result = guideScore(row);
+    const { project } = result;
     const samples = [review.name, original.name].flatMap((name) => {
-      const id = pilotIds[name];
-      return id ? [communitySample(id)] : [];
+      const item = feedbackFor({ feedback }, name);
+      return item ? [item] : [];
     });
     const markdown = [
       "# " + review.title,
-      review.description,
+      review.intro ?? review.description,
 
-      "## Benchmark scores against " + original.name,
-      ["Overall", ...benchmarkFields]
-        .map((field, i) => {
-          const value = [score, ...values][i];
-          return (
-            "- " +
-            field +
-            " · " +
-            (value == null ? "Unscored" : Number(value.toFixed(1)) + "/100")
-          );
-        })
-        .join("\n"),
+      "## Grades",
+      "### " + review.name,
+      gradesMarkdown(appValues(result)).join("\n"),
+      "### " + original.name,
+      gradesMarkdown(originalValues(originalScores)).join("\n"),
       reviewCopy.scope,
       "## " + review.headline,
       review.body,
@@ -154,6 +195,9 @@ export function buildReviewPages(
           "\n\n" +
           item.note,
       ),
+      ...reviewSections(review).map(studyMarkdown),
+      "## " + review.compatibility.heading,
+      `${review.compatibility.body} [${review.compatibility.evidence.label}](${review.compatibility.evidence.href})`,
       "## Performance",
       review.edition,
       ...trials.flatMap((t) => [
@@ -169,11 +213,7 @@ export function buildReviewPages(
         "[Measurements](" + t.source + ")",
       ]),
       dataDate("performance"),
-      ...reviewStudies(review).map(studyMarkdown),
-      "## " + review.compatibility.heading,
-      `${review.compatibility.body} [${review.compatibility.evidence.label}](${review.compatibility.evidence.href})`,
-      ...(review.stories ?? []).map(studyMarkdown),
-      "## Pricing",
+      "## " + reviewCopy.cost,
       ...grid.apps.map((name) => {
         const price = editorPrice(name);
         return `[${name} · ${price.label}](${price.url}) ${price.note}`;
@@ -182,11 +222,24 @@ export function buildReviewPages(
       ...samples.flatMap((sample) => [
         "### " + sample.name,
         feedbackMarkdown(sample),
-        ...sample.sources.map((s) => "[" + s.label + "](" + s.href + ")"),
+        ...sample.sources.map((s) =>
+          s.href ? "[" + s.label + "](" + s.href + ")" : s.label,
+        ),
+        ...(sample.href ? ["[Reports](" + sample.href + ")"] : []),
       ]),
       review.feedback,
+      ...(review.method ?? []).map(inlineMarkdown),
       ...(project
-        ? ["## Development", project.active + " of 12 weeks with commits."]
+        ? [
+            "## Development",
+            ...(project.kind === "repository" && project.releases
+              ? [
+                  newSince(project),
+                  `Public releases in ${project.releases.released} of ${project.releases.counted} full months.`,
+                ]
+              : [project.active + " of 12 weeks with commits."]),
+            review.activity,
+          ]
         : []),
       "## Would we switch?",
       review.takeaway,
@@ -203,7 +256,9 @@ export function buildReviewPages(
       ...related.map(
         ({ name, path }) => `- [${name}](${new URL(path, canonical).href})`,
       ),
-    ].join("\n\n");
+    ]
+      .filter((part) => part !== undefined)
+      .join("\n\n");
     return {
       path: review.path,
       title: review.title,

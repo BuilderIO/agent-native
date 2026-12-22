@@ -1897,7 +1897,12 @@ function DispatchLayout({
           );
           if (resolution.status !== "ready") return false;
           setChatColumnHidden(false);
-          openChatFirstPane(resolution.target, "side", false, true);
+          openChatFirstPane(
+            resolution.target,
+            chatFirstHasActiveChat ? "side" : "main",
+            false,
+            true,
+          );
           return true;
         }
       : null;

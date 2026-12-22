@@ -206,7 +206,12 @@ export function guideScores(guide: Comparison) {
     )?.[0] ?? "other";
   const { comparison, products, fieldwork, grid, original } = readGuide(guide);
   const trial = fieldwork?.trial;
-  const ratios = speedRatios(grid.apps, trial, guide.slug);
+  const ratios = speedRatios(
+    grid.apps,
+    trial,
+    guide.slug,
+    fieldwork?.additionalTrials,
+  );
   const rows = comparison.byApp.flatMap((row) => {
     const index = products.findIndex((p) => p.product === row.app);
     const ratio = ratios[index];

@@ -1,18 +1,8 @@
 [
   {
-    "name": "Agent-Native Calendar",
-    "repo": "BuilderIO/agent-native",
-    "scope": "Whole Agent-Native repository, including work outside Calendar."
-  },
-  {
     "name": "Agent-Native Clips",
     "repo": "BuilderIO/agent-native",
     "scope": "Whole Agent-Native repository, including work outside Clips."
-  },
-  {
-    "name": "Agent-Native Mail",
-    "repo": "BuilderIO/agent-native",
-    "scope": "Whole Agent-Native repository, including work outside Mail."
   },
   {
     "name": "AppFlowy",

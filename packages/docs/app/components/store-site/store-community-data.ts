@@ -1,4 +1,5 @@
 import counts from "../../../scripts/store-evidence/community/december/counts.json";
+import type { Feedback, Fieldwork } from "./store-fieldwork";
 import { evidenceUrl } from "./store-photo-report-data";
 
 type Id = keyof typeof counts;
@@ -19,6 +20,12 @@ export const pilotIds: Partial<Record<string, Id>> = {
   Zed: "zed",
 };
 
+/** Where a sample leans on one community. */
+export const communityNotes: Partial<Record<Id, string>> = {
+  photocraft:
+    "66 of the 77 reports come from r/ArtCraftAI. ArtCraft is the project behind PhotoCraft.",
+};
+
 const apps: Record<Id, [string, string, string, string]> = {
   compositor: [
     "Compositor",
@@ -35,7 +42,7 @@ const apps: Record<Id, [string, string, string, string]> = {
   photocraft: [
     "PhotoCraft",
     "icons/photocraft.png",
-    "Photoshop users felt at home with **layers and masks**. Some kept PhotoCraft handy for quick file conversions.",
+    "Photoshop users felt at home with **layers and masks**. Several praised its speed.",
     "Artists wanted **smoother brush strokes**. They reported lag and jagged edges. Others struggled to get a clean cutout with Select Subject.",
   ],
   photoshop: [
@@ -138,17 +145,46 @@ export function communitySample(id: Id) {
     };
   });
   const [name, icon, praise, criticism] = apps[id];
-  const topics = [
-    { label: "What users love", body: praise }, // i18n-ignore: English editorial edition only.
-    { label: "What users miss", body: criticism }, // i18n-ignore: English editorial edition only.
-  ].filter(({ body }) => body);
-  return { name, icon, praise, criticism, sources, href, topics };
+  return { name, icon, love: praise, miss: criticism, sources, href };
 }
 
-export function feedbackMarkdown(sample: ReturnType<typeof communitySample>) {
-  return sample.topics
-    .map(({ label, body }) => `**${label}**\n\n${body}`)
-    .join("\n\n");
+export const feedbackLabels = { love: "Users love", miss: "Users miss" };
+
+export function feedbackMarkdown({
+  love,
+  miss,
+  takeaway,
+  quotes = [],
+}: Pick<Feedback, "love" | "miss" | "takeaway" | "quotes">) {
+  const topics = [
+    [feedbackLabels.love, love],
+    [feedbackLabels.miss, miss],
+  ].flatMap(([label, body]) => (body ? [`**${label}**\n\n${body}`] : []));
+  return [
+    ...(topics.length ? topics : takeaway ? [takeaway] : []),
+    ...quotes.map(
+      ({ text, source, href }) => `> “${text}” [${source}](${href})`,
+    ),
+  ].join("\n\n");
+}
+
+export type Reports = Omit<Feedback, "period" | "sources" | "href"> & {
+  sources: (Feedback["sources"][number] & { href?: string })[];
+  href?: string;
+  note?: string | undefined;
+};
+
+export function feedbackFor(
+  fieldwork: Pick<Fieldwork, "feedback"> | undefined,
+  ...names: string[]
+): Reports | undefined {
+  const own = fieldwork?.feedback?.find(({ name }) => names.includes(name));
+  if (own) return own;
+  const name = names.find((entry) => pilotIds[entry]);
+  const id = name && pilotIds[name];
+  if (!id) return;
+  const { sources, love, miss } = communitySample(id);
+  return { name, sources, love, miss, note: communityNotes[id] };
 }
 
 export function isSupportSource(label: string) {

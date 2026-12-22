@@ -2,7 +2,7 @@
 
 These checks show what happened with sample data. The Mail, Calendar and Clips checks used individual components. MailCraft used an offline web demo. A component, a public embed and a desktop app can behave differently, so we draw no speed comparisons from these results.
 
-For checks of the open-source templates, see [searching two inboxes](mail-search.md), [overlapping inbox tabs](inbox-tabs.md), [co-host availability](meeting-times.md) and [importing captions](caption-import.md). Those checks used synthetic inputs. The hosted apps may use different rules.
+The Mail and Calendar checks below covered older versions of those apps. The comparison guides no longer use them. For a check of the open-source Clips template with synthetic input, see [importing captions](caption-import.md).
 
 ## Repeat the checks
 
@@ -10,7 +10,7 @@ On December 19, 2026 Pacific time, we used an Apple M4 Max running macOS 27.2, C
 
 The [40 records](results.json) preserve the UTC timestamps, build digests and outcomes. We replaced the synthetic email addresses with the match result. The original component hosts were private, so the steps below describe how to check the same behavior in another build.
 
-1. **Mail header.** Open a plain-text invitation with distinct sender and recipient addresses. Expand the header and compare both addresses with the input. Both matched in every check. The Gmail and Superhuman guides use the same reader screenshots.
+1. **Mail header.** Open a plain-text invitation with distinct sender and recipient addresses. Expand the header and compare both addresses with the input. Both matched in every check.
 2. **Calendar search.** Add a November 4 design review at 9:30 a.m. and an unrelated planning call. Search for “design”. The URL contained `q=design` and only the review appeared. A separate attempt to open its details timed out in the isolated search view, which lacked a live event stream.
 3. **Clips export.** Supply the five timed segments in [atlas.srt](atlas.srt) to the transcript component. Download the SRT and compare the file with the input. All ten downloads matched byte for byte, including the cue numbers, words and timestamps.
 4. **[MailCraft 0.17.1](https://github.com/UCSLabs/mailcraft/releases/download/v0.17.1/mailcraft-web-0.17.1.zip).** Open the offline demo at 1280 × 800 with the clock set to December 20, 2026 at 01:15 UTC. Select the Q4 roadmap message. Compare a 560 × 315 reading-pane crop at (675, 135) with the selected reference, excluding the timestamp. Count pixels where the red channel differs by more than 24. The starting view differed by over 1,000 pixels. All ten selected views were within the 200-pixel limit.

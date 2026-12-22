@@ -159,12 +159,15 @@ const esES = {
     modsDescription:
       "Busca mods por aplicación o tarea, consulta los cambios y ábrelos en Agent-Native.",
     modsWhat: {
+      heading: "Haz que una app funcione a tu manera",
+      intro:
+        "Los mods añaden funciones a una app o cambian su aspecto. Consigue uno aquí abajo o dile a tu agente de IA lo que quieres.",
+      all: "Todos",
       title: "Los mods cambian el aspecto y el funcionamiento de una app",
       body: "Añade un mod creado por otra persona o describe el cambio que quieres y pide a tu agente que lo haga. Puedes quitar un mod cuando quieras o compartir el tuyo para que otros lo usen. Los mods funcionan con muchas de las apps gratuitas y de código abierto de la Tienda.",
       developers:
         "Para desarrolladores, es como un gestor de paquetes para cambios en el código fuente de una app.",
       guide: "Cómo funcionan los mods",
-      browse: "Explorar mods",
       darkroomBefore:
         "Una foto de un lago de montaña con menús en la parte superior y paneles acoplados a la derecha.",
       darkroomAfter:
@@ -1549,6 +1552,8 @@ const esES = {
     customizeOnline: "En línea",
     customizeOnlineBadge: "Unirse a la lista de espera",
     customizeLocally: "Local",
+    newerAppNote:
+      "La aplicación de escritorio abre una versión más reciente de {{name}}, independiente de esta plantilla.",
     communityNew: "Nueva",
     communityComingSoon: "Próximamente",
     communityGithubStars: "{{count}} estrellas en GitHub",
@@ -1841,7 +1846,7 @@ const esES = {
           "Agent-Native Calendar es un asistente de programación con IA gratuito y de código abierto que se conecta a Google Calendar. Usa un agente de IA para gestionar eventos y encontrar horarios, o comparte enlaces de reserva para que otros puedan programar contigo.",
         question2: "¿Qué calendarios puedo conectar?",
         answer2:
-          "Conecta varias cuentas de Google para ver sus eventos juntos. Los eventos nuevos y actualizados se escriben en el calendario principal de la cuenta seleccionada. También puedes mostrar feeds ICS o webcal de solo lectura; no son integraciones bidireccionales con Outlook ni Apple Calendar. Los calendarios de Google compartidos son de solo visualización y no bloquean la disponibilidad de reserva.",
+          "Conecta varias cuentas de Google para ver sus eventos juntos. Los eventos nuevos y actualizados se escriben en el calendario principal de la cuenta seleccionada. También puedes mostrar feeds ICS o webcal de solo lectura; no son integraciones bidireccionales con Outlook ni Apple Calendar. Los calendarios de Google compartidos son de solo visualización.",
         question3: "¿Qué puede hacer el agente de IA con mi calendario?",
         answer3:
           "Tu agente de IA puede consultar tu agenda, encontrar horarios disponibles y crear o reprogramar eventos. Cuando le pides que encuentre un horario, comprueba tus reglas de disponibilidad y los eventos existentes, además de la información de libre/ocupado de los asistentes indicados cuando es accesible. Tú eliges el horario sugerido antes de que se reserve la reunión.",

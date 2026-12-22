@@ -77,7 +77,8 @@ describe("docs agent web generation", () => {
     for (const { path } of alternatives) {
       expect(index).toContain("](" + path + ")");
       const markdown = byPath.get(path)?.markdown;
-      expect(markdown).toContain("## Benchmark scores");
+      // oracle-change: The section is named after the table it mirrors.
+      expect(markdown).toContain("## Grades");
       expect(markdown).toContain("](" + SITE_URL + "/oss-benchmarks/)");
       expect(markdown).toContain(
         "](" + SITE_URL + "/oss-benchmarks/methodology/)",
@@ -95,10 +96,12 @@ describe("docs agent web generation", () => {
         .get(path)
         ?.markdown?.split("### [" + app + "](")[1]
         ?.split("### ")[0];
-      // oracle-change: An alternatives page gives every product an overall grade or none.
-      expect(scores).not.toContain("- Overall · ");
+      // oracle-change: Every product has an Overall line. Only PhotoCraft has a grade in every category.
+      expect(scores?.includes("- Overall · Not yet graded")).toBe(
+        app !== "PhotoCraft",
+      );
       expect(scores).toContain("- Performance · ");
-      expect(scores?.includes("- Performance · Unscored")).toBe(
+      expect(scores?.includes("- Performance · Not yet graded")).toBe(
         performance === null,
       );
     }

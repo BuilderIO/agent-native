@@ -77,7 +77,8 @@ it("keeps app links and visible switching advice in the generated guides", async
   expect(html).toContain('href="/apps/reviews/compositor/"');
   // oracle-change: The 2027 edition compares free editors across photo and design work.
   expect(html).toContain("Best free Photoshop alternatives in 2027");
-  expect(html).toContain("opening a 340 MB PSD and writing a full-size PNG");
+  // oracle-change: The grade now covers four tasks, including saving and blur.
+  expect(html).toContain("opening, saving and exporting a 340 MB PSD");
   // oracle-change: Installed visitors can open the app inside the Get dialog.
   expect(html).not.toContain('href="agentnative-app:');
   expect(html).toContain("layered PSD");
@@ -86,7 +87,8 @@ it("keeps app links and visible switching advice in the generated guides", async
   expect(html).toContain('href="#matrix"');
   expect(html).toContain('id="matrix"');
   expect(html).toContain('id="matrix-psd-handoff"');
-  const sections = ["matrix", "performance", "file-compatibility"];
+  // oracle-change: Compatibility comes before performance on every guide and review.
+  const sections = ["matrix", "file-compatibility", "performance"];
   const nav = html
     .match(/<nav[^>]*>.*?<\/nav>/gs)
     ?.find((n) => n.includes('href="#matrix"'));
@@ -101,16 +103,18 @@ it("keeps app links and visible switching advice in the generated guides", async
       .filter((id) => sections.some((section) => section === id));
     expect(ids).toEqual(sections);
   }
+  // oracle-change: The step-by-step studies follow the feature table, before compatibility.
   for (const id of ["color-adjustments", "template-test"]) {
-    expect(html.indexOf('id="' + id + '"')).toBeGreaterThan(
-      html.indexOf('id="performance"'),
-    );
+    const position = html.indexOf('id="' + id + '"');
+    expect(position).toBeGreaterThan(html.indexOf('id="matrix"'));
+    expect(position).toBeLessThan(html.indexOf('id="file-compatibility"'));
   }
   expect(html).toContain("mod=photocraft-history-wipe");
   expect(html).toContain("Partial");
   expect(html).toContain("Toggle Last State");
   // oracle-change: The feature summary keeps the version and method in the linked evidence.
-  expect(html).toContain("PhotoCraft opened all 26 sample PSDs");
+  // oracle-change: The file count moved from the feature note to PSD compatibility.
+  expect(html).toContain("PhotoCraft opened all 26 files");
   expect(html).toContain("photocraft/editing/README.md");
   // oracle-change: One support mark accepts primary sources or direct results.
   expect(html).toContain(
@@ -145,8 +149,8 @@ it("keeps app links and visible switching advice in the generated guides", async
   )?.markdown;
   for (const output of [html, markdown]) {
     // oracle-change: Secondary suggestions name the original product in both formats.
-    expect(output?.match(/What users love/g)).toHaveLength(3);
-    expect(output?.match(/What users miss/g)).toHaveLength(3);
+    expect(output?.match(/Users love\b/g)).toHaveLength(3);
+    expect(output?.match(/Users miss\b/g)).toHaveLength(3);
     expect(output).toContain("All eight reports came from GitHub issues");
     expect(output).toContain("Other alternatives to Adobe Photoshop");
     expect(output).toContain("https://www.photopea.com/");
@@ -451,11 +455,11 @@ it("lets readers compare Miro alternatives before offering either app", async ()
     expect(content).toContain("https://help.miro.com/");
     for (const app of ["excalidraw", "mermaid"]) {
       const get = content.indexOf("/download/#store=app/" + app);
-      // oracle-change: Each app's Get button now sits in its own section, below its screenshots.
+      // oracle-change: Each app's Get button now sits in its own section. The Markdown edition lists the apps before the comparison too.
       expect(get).toBeGreaterThan(
         content === html
           ? html.indexOf('id="option-' + app + '"')
-          : content.indexOf("Customize the source"),
+          : content.indexOf("## Top alternatives"),
       );
       expect(get).toBeLessThan(verdict);
       expect(content).toContain("/apps/store/" + app + "/");
@@ -603,22 +607,22 @@ it("gives every English comparison a table and sourced questions that start clos
     expect(html).not.toMatch(
       /What we tried|What people reported|At a glance|What did .*? keep in 20 /,
     );
-    const cards =
-      html.split('aria-label="Feature grades"')[1]?.split("</section>")[0] ??
+    // oracle-change: Every guide opens with the same grade table, one row per product.
+    const table =
+      html.split('aria-label="Grades for each app"')[1]?.split("</table>")[0] ??
       "";
-    const grades = html.match(/aria-label="Feature coverage grade"/g) ?? [];
-    // oracle-change: The Photoshop guide shows the three prices instead of competing letter grades.
-    const comparison = slug === "photoshop";
+    expect(table.match(/scope="row"/g)).toHaveLength(1 + page.items.length);
+    for (const column of [
+      "Overall",
+      "Features",
+      "Compatibility",
+      "Performance",
+      "User feedback",
+      "Development",
+    ])
+      expect(table).toContain(">" + column + "</th>");
     expect(html).toContain('id="prices"');
-    expect(grades.length).toBeGreaterThanOrEqual(comparison ? 0 : 2);
-    expect(html.match(/href="#pricing"/g) ?? []).toHaveLength(grades.length);
-    expect(cards.match(/<details/g) ?? []).toHaveLength(comparison ? 0 : 1);
-    expect(cards.match(/href="#customization"/g) ?? []).toHaveLength(
-      grades.length,
-    );
-    expect(cards).not.toMatch(/href="#interface"|Median time|\d+ screenshots?/);
-    if (comparison) {
-      assert.lengthOf(grades, 0);
+    if (slug === "photoshop") {
       assert.include(html, "If you keep that plan for Lightroom");
       assert.include(
         html,
@@ -628,12 +632,14 @@ it("gives every English comparison a table and sourced questions that start clos
     for (const match of html.matchAll(/href="#([^"]+)"/g)) {
       expect(html).toContain('id="' + match[1] + '"');
     }
+    const noActivity = ["superhuman", "gmail", "google-calendar"];
     // oracle-change: User feedback now sits inside each app's section, before the matrix.
     const ids = [
       "interface",
       ...(html.includes('id="reports"') ? ["reports"] : []),
       "matrix",
-      "development",
+      // oracle-change: No product in these guides has public activity since Agent-Native Mail and Calendar no longer count the templates.
+      ...(noActivity.includes(slug) ? [] : ["development"]),
       "customization",
       ...(html.includes('id="editor-mods"') ? ["editor-mods"] : []),
       "recommendation",
@@ -656,10 +662,8 @@ it("gives every English comparison a table and sourced questions that start clos
     );
     expect(html).not.toMatch(/More tasks ·\s*·/);
     expect(html).not.toMatch(/5\.59 seconds|1\.42 seconds/);
-    expect(cards).not.toContain("#psd-reader");
-    expect(!timed && /View timings|href="#performance"/.test(cards)).toBe(
-      false,
-    );
+    expect(table).not.toContain("#psd-reader");
+    expect(!timed && table.includes('href="#performance"')).toBe(false);
     let previous = -1;
     for (const id of ids) {
       const pos = html.indexOf('id="' + id + '"');

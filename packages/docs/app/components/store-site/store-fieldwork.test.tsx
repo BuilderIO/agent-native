@@ -4,131 +4,30 @@ import { afterEach, assert, it, expect } from "vitest";
 
 import { storeFieldwork } from "../../lib/store-fieldwork.server";
 import { alternatives } from "./store-alternatives-data";
+import { UserFeedback } from "./store-community";
 import { communityScore } from "./store-community-data";
 import {
-  FieldFeedback,
   matchedTasks,
   speedRatios,
   trialNames,
   WorkflowTrial,
 } from "./store-fieldwork";
-import { GroupQuickReview } from "./store-quick-review";
 afterEach(cleanup);
 it("withholds scores for issue-only samples", () => {
-  const guide = alternatives.find((x) => x.slug === "finder");
-  assert.isDefined(guide);
-  const f = storeFieldwork("en-US", guide.slug);
-  assert.isDefined(f);
-  assert.isDefined(f.grid);
-  assert.isDefined(f.feedback);
+  const feedback = storeFieldwork("en-US", "finder")?.feedback;
+  assert.isDefined(feedback);
+  const item = feedback.find((entry) =>
+    entry.sources.every((source) => source.label.startsWith("GitHub")),
+  );
+  assert.isDefined(item);
   const v = render(
-    <>
-      <GroupQuickReview guide={guide} group={f.grid} fieldwork={f} />
-      {f.feedback.map((item) => (
-        <FieldFeedback key={item.name} item={item} />
-      ))}
-    </>,
+    <UserFeedback id="reports" name={item.name} reports={item} />,
   );
-  // oracle-change: Sample sizes stay in the feedback section, with no numeric score for issue-only samples.
-  const reports = v
-    .getAllByRole("link", { name: /Sentiment/ })
-    .find((el) => el.textContent.includes("—"));
-  assert.isDefined(reports);
+  // oracle-change: The count stays with the feedback. Issue-only samples have no grade beside the heading.
   expect(v.getByText(/28 reports/)).toBeTruthy();
-  // oracle-change: feedback now sits inside each app's section, which supplies the heading.
-  expect(reports.getAttribute("href")).toBe("#reports");
-  expect(reports.textContent).not.toContain("/100");
-});
-
-it("separates support, elapsed time and sample size on the scorecard", () => {
-  const view = render(
-    <GroupQuickReview
-      group={{
-        apps: ["Alpha", "Beta", "Gamma"],
-        rows: [
-          {
-            id: "open",
-            name: "Open",
-            values: ["verified", "verified", "verified"],
-            note: "",
-            sources: [],
-          },
-          {
-            id: "save",
-            name: "Save",
-            values: ["unknown", "missing", "verified"],
-            note: "",
-            sources: [],
-          },
-          {
-            id: "edit",
-            name: "Edit",
-            values: ["partial", "mod", "verified"],
-            note: "",
-            sources: [],
-          },
-        ],
-      }}
-      fieldwork={{
-        trial: {
-          summary: "",
-          method: "",
-          images: [],
-          source: "",
-          runs: ["Alpha", "Beta", "Gamma"].map((app, i) => ({
-            app,
-            tasks: [
-              {
-                task: "Open a drawing",
-                ms: [400, 200, 300].map((t) => t * (i + 1)),
-              },
-            ],
-          })),
-        },
-        feedback: [
-          {
-            name: "Alpha",
-            period: "",
-            takeaway: "",
-            href: "",
-            // oracle-change: This positive control now needs 40 reports from the same source.
-            sources: [{ label: "Forum", counts: [30, 8, 2] }],
-          },
-          {
-            name: "Beta",
-            period: "",
-            takeaway: "",
-            href: "",
-            sources: [
-              { label: "GitHub Issues", counts: [0, 1, 16] },
-              { label: "Forum", counts: [3, 0, 0] },
-            ],
-          },
-        ],
-      }}
-    />,
+  expect(v.getByRole("heading", { level: 3 }).textContent).toBe(
+    "What people say about " + item.name,
   );
-  const [a, b, c] = view.getAllByRole("article").map((card) => within(card));
-  assert.isDefined(a);
-  assert.isDefined(b);
-  assert.isDefined(c);
-  // oracle-change: A single task cannot justify a speed grade.
-  expect(
-    [a, b, c].map(
-      (card) => card.getByLabelText("Feature coverage grade").textContent,
-    ),
-  ).toEqual(["B", "C", "A"]);
-  // oracle-change: An individual task belongs in the timing section, never in the grade slot.
-  for (const card of [a, b, c]) {
-    const performance = card.getByRole("link", { name: /Performance/ });
-    expect(performance.textContent).toBe("PerformanceView timings");
-    expect(performance.getAttribute("href")).toBe("#performance");
-  }
-  expect(
-    [a, b, c].map(
-      (card) => card.getByRole("link", { name: /Sentiment/ }).textContent,
-    ),
-  ).toEqual(["Sentiment85/100", "Sentiment—", "Sentiment—"]);
 });
 
 it("requires the same repeated task for every product in a speed comparison", () => {
@@ -195,8 +94,12 @@ it("keeps sources and feature cells aligned with the products in each English gu
     for (const row of grid.rows) {
       assert.lengthOf(row.values, grid.apps.length);
       assert.lengthOf(row.sources, grid.apps.length);
-      for (const url of row.sources)
-        assert.equal(new URL(url).protocol, "https:");
+      // oracle-change: Mail and Calendar have no public source to cite.
+      for (const [i, url] of row.sources.entries()) {
+        if (/^Agent-Native (Mail|Calendar)$/.test(grid.apps[i] ?? ""))
+          assert.equal(url, "");
+        else assert.equal(new URL(url).protocol, "https:");
+      }
     }
   }
 });
@@ -386,6 +289,7 @@ it("keeps the two WordCraft studies separate and out of speed grades", () => {
     ],
   ] as const) {
     assert.isDefined(study.grid);
+    assert.isDefined(study.trial);
     const { apps } = study.grid;
     expect(speedRatios(apps, study.trial)).toEqual([null, null]);
     expect(study.trial).not.toHaveProperty("local");
@@ -499,16 +403,14 @@ it.each([
   "autocad",
   "solidworks",
   "substance-3d-painter",
+  // oracle-change: Gmail, Superhuman and Google Calendar tests covered older app versions and were removed.
   "loom",
-  "gmail",
   "outlook",
-  "superhuman",
   "manus",
   "google-photos",
   "capcut",
   "acrobat",
   "lightroom",
-  "google-calendar",
   "onenote",
   "tinypng",
   "notion",
@@ -811,6 +713,7 @@ it("shows the isolated Cursor and Zed measurements without a speed grade", () =>
 it("keeps the four terminal pairs separate from Ghostty’s launch diagnostic", () => {
   const data = storeFieldwork("en-US", "warp");
   assert.isDefined(data?.grid);
+  assert.isDefined(data.trial);
   expect(data.trial.runs.map((r) => r.tasks.map((t) => t.ms.length))).toEqual([
     [4, 4],
     [4, 4],
@@ -856,6 +759,7 @@ it.each([
   (slug, counts, medians) => {
     const data = storeFieldwork("en-US", slug);
     assert.isDefined(data?.grid);
+    assert.isDefined(data.trial);
     expect(data.trial.runs).toEqual([]);
     const study = data.additionalTrials?.[0];
     assert.isDefined(study);
@@ -886,11 +790,18 @@ it("uses the same PSD import and PNG write observations for all three native edi
       [215.449, 400.59, 407.583],
     ].map((r) => r.map((v) => expect.closeTo(v, 3))),
   );
-  // oracle-change: Grade the two shared desktop file operations, excluding launch and pair-only diagnostics.
-  expect(speedRatios(apps, trial)).toEqual([
-    1,
-    expect.closeTo((418.804 / 378.908 + 400.59 / 215.449) / 2, 4),
-    expect.closeTo((1209.352 / 378.908 + 407.583 / 215.449) / 2, 4),
+  const extras = storeFieldwork("en-US", "photoshop")?.additionalTrials;
+  // oracle-change: Saving and blur now count for the two editors that ran them,
+  // and a geometric mean combines the tasks. Compositor skipped two of them, so
+  // it has no grade. Launch and layer shortcuts stay out.
+  expect(speedRatios(apps, trial, "photoshop", extras)).toEqual([
+    expect.closeTo((820.844 / 755.542) ** (1 / 4), 4),
+    expect.closeTo(
+      ((418.804 / 378.908) * (400.59 / 215.449) * (132.261 / 129.212)) **
+        (1 / 4),
+      4,
+    ),
+    null,
   ]);
 });
 

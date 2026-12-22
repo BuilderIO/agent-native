@@ -95,19 +95,6 @@ const trials = [
     samples: [["Download the recipe card (PNG)", "citrus-card.png"]],
   },
   {
-    slug: "superhuman",
-    heading: "Why do four tabs show only three conversations?", // i18n-ignore: English editorial exercise
-    image: "/store-preview/samples/inbox-tabs.svg",
-    width: 560,
-    height: 300,
-    alt: "The invoice appears in Clients and Billing. The proof request appears in Important and the newsletter in Other.",
-    instructions:
-      "In the worksheet, Clients is a pinned label and Billing is a saved search for subject:invoice. Find the conversation that matches both. Count it once in All.",
-    check:
-      "If you archive the invoice conversation, Clients and Billing both empty. The proof request and newsletter stay in All.",
-    samples: [["Download the tab worksheet (CSV)", "inbox-tabs.csv"]],
-  },
-  {
     ...captions,
     slug: "loom",
     heading: "Do both captions still line up?", // i18n-ignore: English editorial exercise
@@ -117,19 +104,6 @@ const trials = [
       "Open the practice clip in Clips. In the Transcript panel, choose Add transcript file and select the SRT. Check that “Choose mint” disappears at 1.75 seconds and “Follow the square” starts at 2.5 seconds.",
     check:
       "In a copy of the SRT, change the first end time to 00:00:03,000. Try it on the practice clip. The first caption now ends at 2.5 seconds, just as the second begins.",
-  },
-  {
-    slug: "google-calendar",
-    heading: "Which meeting time still works?", // i18n-ignore: English editorial exercise
-    image: "/store-preview/samples/meeting-times.svg",
-    width: 560,
-    height: 326,
-    alt: "A meeting blocks 9:30 am in Los Angeles. Buffers rule out 9 and 10 am. Only 10:30 am, or 5:30 pm in London, remains.",
-    instructions:
-      "Find a half hour on March 15, 2027. One host works from 9 am to noon in Los Angeles and the other from 4 to 6 pm in London. Start on the hour or half hour.",
-    check:
-      "Block 4:30 to 5 pm in London and allow ten minutes on either side. Of the four original starts, only 10:30 am in Los Angeles (5:30 pm in London) still works.",
-    samples: [["Download the meeting times (CSV)", "meeting-times.csv"]],
   },
   {
     slug: "pitch",

@@ -1335,6 +1335,8 @@ const messages = {
     titleLabel: "제목",
     combining:
       "ffmpeg.wasm으로 결합 중 — {{progress}}%. 큰 이어붙이기는 1분 정도 걸릴 수 있습니다.",
+    combiningWithoutProgress:
+      "ffmpeg.wasm으로 결합 중입니다. 큰 이어붙이기는 1분 정도 걸릴 수 있습니다.",
     combine: "결합",
   },
   inviteDialog: {
@@ -1615,6 +1617,7 @@ const messages = {
   spaceDialog: {
     deleteSpace: "스페이스 삭제",
     renameSpace: "스페이스 이름 변경",
+    nameTaken: "이 조직에 같은 이름의 스페이스가 이미 있습니다.",
     deleteTitle: "“{{name}}”을(를) 삭제할까요?",
     deleteDescription:
       "스페이스가 삭제되고 모든 녹화에서 제거됩니다. 이 작업은 취소할 수 없습니다.",

@@ -29,7 +29,7 @@ export const methodSections: MethodSection[] = [
     heading: "Ranking criteria", // i18n-ignore: English research pages only.
     rows: [
       {
-        topic: "Core features · 40%",
+        topic: "Features · 40%",
         explanation:
           "We give the most weight to tasks we can verify in the original app. Full support earns one point, partial support or a required mod earns half, and missing or unverified support earns zero. We divide by the number of tasks and express the result as a percentage.",
         sources: [
@@ -53,7 +53,7 @@ export const methodSections: MethodSection[] = [
       {
         topic: "Performance · 20%",
         explanation:
-          "We time desktop-first products in their desktop apps, web-first products in a browser and command-line tools in a terminal. We exclude timings when we can’t confirm which edition ran. A score requires at least two matching tasks with three or more trials per app for each task. For each task we divide the app’s median time by the fastest median in its group. The score is 100 divided by the median of those ratios. Taking twice as long earns 50. Desktop editor scores use the first captured readable text and first visible edit on the M2 Pro. We gave Claude Code and OpenCode the same tasks and checked for the same results. Local scripts used each client’s own protocol. No AI model ran.",
+          "We time desktop-first products in their desktop apps, web-first products in a browser and command-line tools in a terminal. We exclude timings when we can’t confirm which edition ran. A score requires at least two matching tasks with three or more trials per app for each task. For each task we divide the app’s median time by the fastest median in its group. The score is 100 divided by the median of those ratios. Taking twice as long earns 50. For Photoshop and its alternatives we combine the ratios with a geometric mean instead, and grade only the editors that ran every task. Desktop editor scores use the first captured readable text and first visible edit on the M2 Pro. We gave Claude Code and OpenCode the same tasks and checked for the same results. Local scripts used each client’s own protocol. No AI model ran.",
         sources: [
           ["Timing rules", components + "store-fieldwork.tsx"],
           ["Client trials", evidence + "fieldwork/dev/README.md"],
@@ -62,9 +62,9 @@ export const methodSections: MethodSection[] = [
         ],
       },
       {
-        topic: "Active development · 10%",
+        topic: "Development · 10%",
         explanation:
-          "For Chrome we count weeks with stable Mac release announcements. For public repositories we count weeks with commits. One commit counts as much as a hundred in a week. Nine active weeks out of 12 earn 75 points. Archived projects score zero. We count the whole default branch, including automated work. Our Mail, Calendar and Clips guides show the same activity because those apps share a repository.",
+          "For Chrome we count weeks with stable Mac release announcements. For public repositories we count weeks with commits. One commit counts as much as a hundred in a week. Nine active weeks out of 12 earn 75 points. Archived projects score zero. We count the whole default branch, including automated work. Our Clips guide shows activity for the whole repository that holds it. Mail and Calendar have no public repository, so we don’t grade their activity.",
         sources: [
           ["Project mapping", evidence + "activity/repos.json"],
           ["GitHub queries", evidence + "activity/collect.mjs"],
@@ -72,7 +72,7 @@ export const methodSections: MethodSection[] = [
         ],
       },
       {
-        topic: "User sentiment · 10%",
+        topic: "User feedback · 10%",
         explanation:
           "We require 40 firsthand reports per source for each product and exclude GitHub issues and troubleshooting posts from Super User, Adobe Community, Creative COW and Stack Exchange. Positive reports earn one point, mixed reports half and negative reports zero. We pool qualifying reports and round the average to a score out of 100. People with strong opinions may be overrepresented.",
         sources: [
@@ -83,7 +83,7 @@ export const methodSections: MethodSection[] = [
       {
         topic: "Changing the weights",
         explanation:
-          "Multiply each score by its weight and divide the sum by the total weight of the available scores. If only core features and activity have scores, 90 for features and 75 for activity gives (90 × 40 + 75 × 10) ÷ 50 = 87. We drop the weight of any missing score. Overall grades start at 90 for A, 75 for B and 50 for C. Lower scores earn D. A dash appears if no available score has weight.",
+          "Multiply each score by its weight and divide the sum by the total weight of the available scores. An app without a measured performance score has no overall score. We drop the weight of any other missing score. With 90 for features, 80 for performance and 75 for development, the overall score is (90 × 40 + 80 × 20 + 75 × 10) ÷ 70 = 85. Overall grades start at 90 for A, 75 for B and 50 for C. Lower scores earn D. Our comparison guides and reviews are stricter and show an overall grade only when every category has one.",
         sources: [
           ["Ranking code", components + "store-benchmark-ranking.tsx"],
           ["Adjust the weights", benchmarkIndex.path],
@@ -157,16 +157,8 @@ export const methodSections: MethodSection[] = [
         explanation:
           "The ranking covers selected comparisons. Each guide uses the default weights above. Changing the weights updates the rankings only. Each original has its own task list, so compare alternatives for the same job first.",
         sources: [
-          ["Guide grading code", components + "store-guide-scores.tsx"],
+          ["Guide grading code", components + "store-grade-table.tsx"],
           ["Comparison guides", "/apps/alternatives/"],
-        ],
-      },
-      {
-        topic: "Feature coverage grades",
-        explanation:
-          "The feature grade beside each app in Pricing and feature coverage skips unverified features. When we can compare additional features, they count for 25% of that grade. The overall score uses the core feature checks above.",
-        sources: [
-          ["Feature grading code", components + "store-quick-review.tsx"],
         ],
       },
     ],

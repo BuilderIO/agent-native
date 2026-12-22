@@ -3218,6 +3218,34 @@ it("matches only outgoing browser-session requests canceled by the slide reload"
       failedClaim,
     ]),
   ).toBe(false);
+
+  for (const [failureBeforeWarningMs, expected] of [
+    [250, true],
+    [251, false],
+    [0, true],
+    [-250, true],
+    [-251, false],
+    [-600, false],
+  ] as const) {
+    for (const [warning, candidate] of [
+      [pollWarning, failedClaim],
+      [heartbeatWarning, failedRegistration],
+    ] as const) {
+      expect(
+        isExpectedSaveReloadBrowserSessionConsoleError(
+          warning,
+          "save/reload",
+          [
+            {
+              ...candidate,
+              outgoingAbortWarningAgeMs: failureBeforeWarningMs + 400,
+            },
+          ],
+          400,
+        ),
+      ).toBe(expected);
+    }
+  }
 });
 
 it("scopes cleanup competition to the page being navigated", () => {
@@ -3720,6 +3748,196 @@ it("correlates Firefox reload warnings whether request failure arrives first or 
       );
     await vi.advanceTimersByTimeAsync(250);
     expect(await unmatchedWarning).toBe(false);
+  } finally {
+    vi.useRealTimers();
+  }
+});
+
+it("waits for a held same-session outgoing abort until frame navigation decides it", async () => {
+  vi.useFakeTimers();
+  try {
+    type Facts = Parameters<
+      typeof isExpectedOutgoingBrowserSessionNavigationAbort
+    >[0];
+    const sessionId = "retired-session-id";
+    const document = "http://localhost/decks/current";
+    const warnings = {
+      poll: "[Agent-Native browser session] poll failed: TypeError: NetworkError when attempting to fetch resource.",
+      heartbeat:
+        "[Agent-Native browser session] heartbeat failed: TypeError: NetworkError when attempting to fetch resource.",
+    } as const;
+    const requestFacts = (
+      kind: "poll" | "heartbeat",
+      failedAt: number,
+    ): Facts => ({
+      activePhase: "save/reload",
+      method: "POST",
+      pathname:
+        kind === "poll"
+          ? `/_agent-native/browser-sessions/${sessionId}/requests/claim`
+          : "/_agent-native/browser-sessions",
+      errorText: "NS_BINDING_ABORTED",
+      sameOrigin: true,
+      resourceType: "fetch",
+      requestSourceIsMainFrame: true,
+      requestFrameUrl: document,
+      outgoingDocumentUrl: document,
+      requestStartedAt: failedAt - 3,
+      mainFrameNavigationStartedAt: failedAt - 7,
+      requestSequence: 1,
+      mainFrameNavigationRequestSequence: 2,
+      requestStartedBeforeMainFrameCommit: true,
+      requestStartedDuringNavigation: true,
+      requestStartedBeforeReloadCommit: true,
+      requestFailedAt: failedAt,
+      requestKind: kind,
+      requestSessionId: sessionId,
+      retiredSessionId: sessionId,
+      competingSameTypeRequest: false,
+    });
+
+    const start = async (
+      kind: "poll" | "heartbeat",
+      options: {
+        decideAfterMs?: number;
+        failedBeforeWarningMs?: number;
+        whileHeld?: Partial<Facts>;
+        atDecision?: Partial<Facts>;
+      } = {},
+    ) => {
+      await vi.advanceTimersByTimeAsync(20);
+      const warnedAt = Date.now();
+      const failedAt = warnedAt - (options.failedBeforeWarningMs ?? 13);
+      let facts: Facts = {
+        ...requestFacts(kind, failedAt),
+        ...options.whileHeld,
+      };
+      const held = {
+        failureAt: failedAt,
+        failureText: facts.errorText,
+        outgoingNavigationAbort: false,
+        pendingOutgoingAbort: true,
+      };
+      if (options.decideAfterMs !== undefined) {
+        setTimeout(() => {
+          facts = { ...facts, ...options.atDecision };
+          finalizeDeferredOutgoingBrowserSessionAbort(
+            held,
+            (requestFailedAt, errorText) =>
+              isExpectedOutgoingBrowserSessionNavigationAbort({
+                ...facts,
+                requestFailedAt,
+                errorText,
+              }),
+          );
+        }, options.decideAfterMs);
+      }
+      const state: { settled: boolean; value?: boolean } = { settled: false };
+      void isExpectedSaveReloadBrowserSessionConsoleErrorAfterGrace(
+        warnings[kind],
+        "save/reload",
+        () => {
+          const now = Date.now();
+          return [
+            {
+              url: `http://localhost${facts.pathname}`,
+              pathname: facts.pathname,
+              method: facts.method,
+              ageMs: now - facts.requestStartedAt,
+              sameOrigin: facts.sameOrigin,
+              requestSourceIsMainFrame: facts.requestSourceIsMainFrame,
+              requestFrameUrl: facts.requestFrameUrl,
+              outgoingDocumentUrl: facts.outgoingDocumentUrl,
+              requestFinishedSuccessfully: false,
+              outgoingRequestKind: kind,
+              requestSessionId: facts.requestSessionId,
+              retiredSessionId: facts.retiredSessionId,
+              competingSameTypeRequest: facts.competingSameTypeRequest,
+              competingRegistrationStartedAfterNavigation: false,
+              pendingOutgoingAbort: held.pendingOutgoingAbort,
+              outgoingNavigationAbort: held.outgoingNavigationAbort,
+              outgoingAbortWarningAgeMs: now - failedAt,
+            },
+          ];
+        },
+        warnedAt,
+      ).then((value) => {
+        state.settled = true;
+        state.value = value;
+      });
+      return state;
+    };
+
+    for (const kind of ["poll", "heartbeat"] as const) {
+      const late = await start(kind, { decideAfterMs: 580 });
+      await vi.advanceTimersByTimeAsync(250);
+      expect(late.settled).toBe(false);
+      await vi.advanceTimersByTimeAsync(350);
+      expect(late.value).toBe(true);
+    }
+
+    for (const kind of ["poll", "heartbeat"] as const) {
+      for (const whileHeld of [
+        { requestSessionId: "another-session" },
+        { sameOrigin: false },
+        { requestSourceIsMainFrame: false },
+        { requestFrameUrl: "http://localhost/decks/other" },
+        { competingSameTypeRequest: true },
+      ]) {
+        const unmatched = await start(kind, { decideAfterMs: 580, whileHeld });
+        await vi.advanceTimersByTimeAsync(250);
+        expect(unmatched.value).toBe(false);
+        await vi.advanceTimersByTimeAsync(1_000);
+      }
+    }
+
+    for (const kind of ["poll", "heartbeat"] as const) {
+      const competitor = await start(kind, {
+        decideAfterMs: 580,
+        atDecision: { competingSameTypeRequest: true },
+      });
+      await vi.advanceTimersByTimeAsync(600);
+      expect(competitor.value).toBe(false);
+    }
+
+    const notAbort = await start("poll", {
+      decideAfterMs: 580,
+      atDecision: { requestStartedBeforeReloadCommit: false },
+    });
+    await vi.advanceTimersByTimeAsync(600);
+    expect(notAbort.value).toBe(false);
+
+    const edge = await start("poll", {
+      decideAfterMs: 580,
+      failedBeforeWarningMs: 250,
+    });
+    await vi.advanceTimersByTimeAsync(600);
+    expect(edge.value).toBe(true);
+    const tooEarly = await start("poll", {
+      decideAfterMs: 580,
+      failedBeforeWarningMs: 251,
+    });
+    await vi.advanceTimersByTimeAsync(250);
+    expect(tooEarly.value).toBe(false);
+    await vi.advanceTimersByTimeAsync(1_000);
+
+    const atFinalizer = await start("poll", { decideAfterMs: 988 });
+    await vi.advanceTimersByTimeAsync(250);
+    expect(atFinalizer.settled).toBe(false);
+    await vi.advanceTimersByTimeAsync(745);
+    expect(atFinalizer.value).toBe(true);
+    const delayedFinalizer = await start("poll", { decideAfterMs: 1_187 });
+    await vi.advanceTimersByTimeAsync(1_200);
+    expect(delayedFinalizer.value).toBe(true);
+
+    for (const options of [{}, { decideAfterMs: 1_300 }]) {
+      const undecided = await start("poll", options);
+      await vi.advanceTimersByTimeAsync(1_200);
+      expect(undecided.settled).toBe(false);
+      await vi.advanceTimersByTimeAsync(50);
+      expect(undecided.value).toBe(false);
+      await vi.advanceTimersByTimeAsync(1_000);
+    }
   } finally {
     vi.useRealTimers();
   }

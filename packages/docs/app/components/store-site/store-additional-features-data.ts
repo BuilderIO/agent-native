@@ -31,8 +31,8 @@ export const additionalFeatures: Partial<Record<string, Tracker>> = {
     rows: [
       {
         feature: "Embedded Smart Objects",
-        status: "verified",
-        note: "Save an embedded object in a PSD and keep its source editable.",
+        status: "partial",
+        note: "Save an embedded object in a PSD and keep its source editable. Some warped objects go flat in PhotoCraft when you replace their contents.",
         url: photocraft + "/docs/scorecard.md?plain=1#L160",
         originalUrl:
           "https://helpx.adobe.com/photoshop/desktop/create-manage-layers/smart-objects/create-embedded-smart-objects.html",

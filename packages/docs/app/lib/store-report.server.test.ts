@@ -87,16 +87,20 @@ it("covers every guide once, including unverified cells and the four pilot matri
     // oracle-change: Store TextureCraft cannot edit exposed MaterialCraft controls.
     // oracle-change: The standalone HyperFrames CLI render does not verify Store Studio export.
     // oracle-change: Compositor imports Curves but drops adjustment layers on PSD export.
-    supported: 331,
+    // oracle-change: Agent-Native Mail shows and searches one account at a time. Its open tracking and Calendar’s co-hosts are unconfirmed.
+    supported: 327,
     // oracle-change: CADCraft rejects DWG. FilmCraft includes the H.264 fix but lacks speech recognition in three guides. Store SoundCraft lacks microphone input.
     // oracle-change: Store NoteCraft’s file picker cannot select a OneNote section for import.
     // oracle-change: Store drawDB lacks live coediting. Only Lucidchart includes it in the original checklist.
-    partial: 58,
+    // oracle-change: PdfCraft’s redaction can delete a photo behind the marked words.
+    partial: 59,
     // oracle-change: Importing existing audio and MIDI files does not enable either input.
     // oracle-change: Linked material controls require the desktop MaterialCraft CLI.
-    missing: 90,
+    // oracle-change: Agent-Native Mail has no combined inbox.
+    missing: 91,
     // oracle-change: MP4 delivery from the Store edition of HyperFrames remains unverified.
-    unknown: 1,
+    // oracle-change: Mail’s open tracking and Calendar’s co-hosts are unconfirmed.
+    unknown: 3,
   });
 });
 
@@ -247,11 +251,12 @@ it("uses the same feedback counts, links and takeaways when a product has a dedi
     for (const sample of storeFieldwork("en-US", slug)?.feedback ?? []) {
       const id = pilotIds[sample.name];
       if (!id) continue;
-      const { sources, href, praise, criticism } = communitySample(id);
+      const { sources, href, love, miss } = communitySample(id);
       expect(sample).toMatchObject({
         sources,
         href,
-        takeaway: praise + " " + criticism,
+        love,
+        miss,
       });
       names.add(sample.name);
     }
@@ -315,13 +320,15 @@ it("requires one alternative to cover the whole checklist and separates uncertai
   expect(
     live?.rows.find((row) => row.id === "midi-performance-capture")?.values,
   ).toEqual(["verified", "missing", "verified"]);
-  expect(outcomes).toEqual({ covered: 15, compromise: 41, unclear: 0 });
+  // oracle-change: Agent-Native Mail lacks a combined inbox, and co-hosts in Agent-Native Calendar are unconfirmed.
+  expect(outcomes).toEqual({ covered: 13, compromise: 42, unclear: 1 });
   expect(
     comparisons
       .filter((c) => c.outcome === "unclear")
       .map((c) => c.slug)
       .sort(),
-  ).toEqual([]);
+    // oracle-change: Co-hosts in Agent-Native Calendar are unconfirmed.
+  ).toEqual(["google-calendar"]);
   expect(comparisons.find((row) => row.slug === "todoist")?.outcome).toBe(
     "compromise",
   );

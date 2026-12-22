@@ -1,12 +1,14 @@
 import { withSsrHtmlContentType } from "@agent-native/core/shared";
 import {
   redirect,
+  useSearchParams,
   type ClientLoaderFunctionArgs,
   type LoaderFunctionArgs,
 } from "react-router";
 
 import { StoreApps } from "../components/store-site/store-apps";
 import { storeHubMeta } from "../components/store-site/store-meta";
+import { StoreModsPage } from "../components/store-site/store-mods-page";
 import { storeSharePath } from "../components/store-site/store-pages";
 import {
   STORE_SITE_ENABLED,
@@ -59,5 +61,9 @@ export const meta: import("react-router").MetaFunction<
       : templatesMeta();
 
 export default function AppsIndex() {
-  return useStoreSite() ? <StoreApps /> : <TemplatesPage />;
+  const store = useStoreSite();
+  const [params] = useSearchParams();
+  if (!store) return <TemplatesPage />;
+  // Direct links to a mod without its own page still use ?tab=mods&mod=.
+  return params.get("tab") === "mods" ? <StoreModsPage /> : <StoreApps />;
 }

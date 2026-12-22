@@ -56,9 +56,10 @@ function SampleTabs<T extends Pick<FileView, "name" | "anchor">>({
   return (
     <div className="min-w-0">
       <div
+        hidden={files.length === 1}
         className={
           compact
-            ? "my-5 flex flex-wrap gap-2"
+            ? "my-5 flex flex-wrap gap-2 [&[hidden]]:hidden"
             : "my-5 grid max-w-3xl grid-cols-3 gap-2 sm:grid-cols-6 sm:gap-3"
         }
         role="group"
@@ -237,7 +238,7 @@ const summit: FileView = {
   ),
   sourceLabel: "Recreate this PSD",
   result:
-    "The two landscapes look almost identical, even in the fine texture of the rock. We magnified the color differences 100 times to make them visible.",
+    "The two landscapes look almost identical, even in the fine texture of the rock. The third picture magnifies the color differences 100 times so you can see where they are.",
   images: [
     {
       editor: "Photoshop",
@@ -246,7 +247,7 @@ const summit: FileView = {
     },
     {
       editor: "PhotoCraft",
-      label: "PhotoCraft",
+      label: "PhotoCraft web", // i18n-ignore: English editorial edition only.
       src: "/store-preview/samples/psd/summit-photocraft.webp",
     },
     {
@@ -385,21 +386,24 @@ function GradingLinks({ folder }: { folder: "fig-files" | "psd-import" }) {
   );
 }
 
-export function PsdFidelity({ solo = false }: { solo?: boolean } = {}) {
+/** `solo` is a review's own heading and introduction. */
+export function PsdFidelity({
+  solo,
+}: { solo?: { heading: string; body: string } } = {}) {
   return (
     <section
       id="file-compatibility"
       className="min-w-0 scroll-mt-32 border-t border-[var(--b-border-subtle)] pt-8"
     >
       <h2 className="m-0 text-2xl font-medium tracking-tight">
-        {article.psdHeading}
+        {solo?.heading ?? article.psdHeading}
       </h2>
       <p className="mt-3 mb-0 leading-relaxed text-[var(--b-text-secondary)] lg:max-w-[75%]">
-        {article.comparison}
+        {solo?.body ?? article.comparison}
       </p>
       <p className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
         {solo && <Grade value={(psdGrade.passed * 100) / psdGrade.total} />}
-        <span>{article.gradeLabel}</span>
+        <span>{solo ? article.soloGrade : article.gradeLabel}</span>
       </p>
       <PixelBenchmark />
       {!solo && (
@@ -408,14 +412,14 @@ export function PsdFidelity({ solo = false }: { solo?: boolean } = {}) {
         </p>
       )}
       <p className="mb-3 mt-6 max-w-[74ch] text-sm text-[var(--b-text-secondary)]">
-        {article.exampleScope}
+        {solo ? article.soloExample : article.exampleScope}
       </p>
-      <FileGallery files={psdExamples} />
+      <FileGallery files={solo ? [summit] : psdExamples} />
       <p
         id="psd-handoff"
         className="mt-5 max-w-[72ch] scroll-mt-36 leading-relaxed text-[var(--b-text-secondary)]"
       >
-        {article.existing}
+        {solo ? article.soloHandoff : article.existing}
       </p>
       <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm underline underline-offset-4">
         <a
@@ -838,6 +842,12 @@ const article = {
     "These larger projects show what the differences look like in real artwork. We tested them separately from the graded files.",
   gradeLabel:
     "The grade covers 22 comparable exports. Twelve matched exactly and five more were close.",
+  // i18n-ignore: English review only.
+  soloGrade:
+    "Most of our sample files came out identical or very close. In one of them, a Hue/Saturation layer turned pink and green areas gray.",
+  soloExample: "Here’s a layered landscape you’d struggle to tell apart.",
+  soloHandoff:
+    "Going the other way works too. PSDs saved in PhotoCraft open in Photoshop. If a brand color has to match exactly, proof it against the original before you send it.",
   handoff: "Photoshop reopen results",
   existing:
     "All 26 sample files reopened in Photoshop. The biggest visible differences in the small samples were in patterns and Hue/Saturation, where roughly one pixel in ten exceeded our color tolerance. The other three involved masks, clipping and blending. If a brand color needs to match exactly, proof it against the Photoshop original.",
