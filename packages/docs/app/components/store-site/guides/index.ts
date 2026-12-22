@@ -1,16 +1,19 @@
 import { chatgptAlternatives } from "./alternatives/chatgpt";
 import { claudeCodeAlternatives } from "./alternatives/claude-code";
 import { conductorAlternatives } from "./alternatives/conductor";
+import { excelAlternatives } from "./alternatives/excel";
 import { manusAlternatives } from "./alternatives/manus";
 import { photoshopAlternatives } from "./alternatives/photoshop";
 import { vsCodeAlternatives } from "./alternatives/vs-code";
 import { warpAlternatives } from "./alternatives/warp";
 import { compositor } from "./apps/compositor";
+import { gridcraft } from "./apps/gridcraft";
 import { openclaw } from "./apps/openclaw";
 import { photocraft } from "./apps/photocraft";
 import { chatgpt } from "./originals/chatgpt";
 import { claudeCode } from "./originals/claude-code";
 import { conductor } from "./originals/conductor";
+import { excel } from "./originals/excel";
 import { manus } from "./originals/manus";
 import { photoshop } from "./originals/photoshop";
 import { vsCode } from "./originals/vs-code";
@@ -29,6 +32,7 @@ const originals: OriginalGuide[] = [
   chatgpt,
   claudeCode,
   conductor,
+  excel,
   manus,
   photoshop,
   vsCode,
@@ -36,12 +40,18 @@ const originals: OriginalGuide[] = [
 ];
 
 /** App reviews, in listing order. */
-export const reviews: AppGuide[] = [photocraft, compositor, openclaw];
+export const reviews: AppGuide[] = [
+  photocraft,
+  compositor,
+  openclaw,
+  gridcraft,
+];
 
 const alternatives: AlternativesGuide[] = [
   chatgptAlternatives,
   claudeCodeAlternatives,
   conductorAlternatives,
+  excelAlternatives,
   manusAlternatives,
   photoshopAlternatives,
   vsCodeAlternatives,

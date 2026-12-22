@@ -563,5 +563,15 @@
     "level": "source",
     "note": "Modify the whiteboard interface in the tldraw.com client and test it locally with the sync service.",
     "url": "https://github.com/tldraw/tldraw/tree/main/apps/dotcom"
+  },
+  "LibreOffice Calc": {
+    "level": "source",
+    "note": "LibreOffice is open source. You can also install extensions from its site or write your own macros.",
+    "url": "https://extensions.libreoffice.org/"
+  },
+  "GenOffice Sheets": {
+    "level": "source",
+    "note": "GenOffice is open source, so you can change the code.",
+    "url": "https://github.com/genspark-ai/genoffice"
   }
 }
