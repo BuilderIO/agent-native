@@ -13,6 +13,7 @@ import {
   type Review,
 } from "../components/store-site/store-review-data";
 import { benchmarkFields } from "../components/store-site/store-scoring";
+import { templateMarkdown } from "../components/store-site/store-template-study-data";
 import { guideScores } from "./store-report.server";
 
 function requiredCell<T>(cells: T[], index: number) {
@@ -104,6 +105,7 @@ export function buildReviewPages(
           "fieldwork/visual/README.md#" + review.proof,
         ) +
         ")",
+      templateMarkdown(review.id),
       "## " + review.comparison,
       review.tradeoff,
       ...grid.rows.map(

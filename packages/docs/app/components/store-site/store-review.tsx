@@ -18,6 +18,7 @@ import { FeatureReport } from "./store-photo-report";
 import { evidenceUrl } from "./store-photo-report-data";
 import { EditorPrices } from "./store-quick-review";
 import { reviewCopy as copy, reviews } from "./store-review-data";
+import { TemplateStudy } from "./store-template-study";
 import { AppIcon, StoreScreenshot } from "./store-tiles";
 
 const text =
@@ -133,6 +134,7 @@ export function StoreReview({
               </a>
             </div>
           </section>
+          <TemplateStudy editor={review.id} />
           {trials.map((trial, i) => (
             <WorkflowTrial
               key={trial.metric}

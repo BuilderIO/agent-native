@@ -95,6 +95,8 @@ it("keeps app links and visible switching advice in the generated guides", async
   );
   expect(html).toContain("Hands-on");
   expect(html).toContain("Other editors worth considering");
+  expect(html).toContain("jungle-button.png");
+  expect(html).toContain("template-edits.md");
   expect(html).not.toContain("Compositor · Mods");
   expect(html).not.toContain("Work in layers to change one part");
   // oracle-change: Lead with the deliverable and a specific reason to keep Photoshop.

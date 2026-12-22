@@ -76,6 +76,7 @@ import {
   reviewCopy,
 } from "../components/store-site/store-review-data";
 import { benchmarkFields } from "../components/store-site/store-scoring";
+import { templateMarkdown } from "../components/store-site/store-template-study-data";
 import {
   comparisonTrial,
   drawings,
@@ -310,6 +311,8 @@ export function buildAlternativesPages(
                     link(review.name, url(review.path)) + " · " + review.reason,
                 ),
                 reviewCopy.keep,
+                "",
+                templateMarkdown("photoshop"),
                 "",
               ]
             : []),

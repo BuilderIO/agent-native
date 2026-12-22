@@ -84,6 +84,7 @@ import {
 import { recommendations } from "./store-recommendations";
 import { reviews, reviewCopy, reviewFor } from "./store-review-data";
 import { useStorePath } from "./store-site-flag";
+import { TemplateStudy } from "./store-template-study";
 import {
   AppIcon,
   FeatureCard,
@@ -1270,6 +1271,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
       {page.locale === "en-US" && (
         <GuideInterfaces guide={guide} apps={apps} screens={screens} />
       )}
+      {report && <TemplateStudy editor="photoshop" />}
       {page.locale === "en-US" && (
         <FeatureReport
           slug={guide.slug}

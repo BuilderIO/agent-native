@@ -10,6 +10,7 @@ import { loader } from "../../routes/apps.reviews.$slug";
 import { matchedTasks } from "./store-fieldwork";
 import { StoreReview } from "./store-review";
 import { reviews } from "./store-review-data";
+import { templateStudies } from "./store-template-study-data";
 
 it.each(reviews)(
   "keeps $name scores, edition and evidence together",
@@ -70,6 +71,13 @@ it.each(reviews)(
       (r) => r.path === review.path,
     )?.markdown;
     expect(md).toContain(review.result);
+    const study = templateStudies[review.id];
+    expect(html).toContain(study.question);
+    expect(md).toContain(study.result);
+    for (const { file, alt } of study.images) {
+      expect(html).toContain(file);
+      expect(html).toContain(alt);
+    }
     expect(md).not.toContain("undefined");
     const photo = review.id === "photocraft";
     expect(html.includes("Duplicate a layer")).toBe(!photo);
