@@ -106,7 +106,8 @@ it("counts each product sample once, while keeping issue-only feedback out of th
   expect(categories.find((row) => row.name === "Communication")).toMatchObject({
     // oracle-change: Gmail adds 240 firsthand reports from four sources.
     // oracle-change: Loom adds 79 firsthand reports to Communication.
-    reports: 514,
+    // oracle-change: 543 Outlook for Mac reviews add firsthand mail and calendar experiences.
+    reports: 1057,
     alternativeFeedback: { products: 0, positive: 0, mixed: 0, negative: 0 },
   });
   expect(overall).toMatchObject({
@@ -127,10 +128,11 @@ it("counts each product sample once, while keeping issue-only feedback out of th
     // oracle-change: 37 Mac App Store and five Hacker News reports add eight positive, 22 mixed and 12 negative experiences with Pixelmator Pro.
     // oracle-change: 206 additional Lightroom desktop accounts include 36 positive, 59 mixed and 111 negative experiences.
     // oracle-change: The new Final Cut Pro reviews include 183 positive, 191 mixed and 680 negative experiences.
-    reports: 7883,
-    positive: 2606,
-    mixed: 1833,
-    negative: 3444,
+    // oracle-change: OneNote and Outlook for Mac add 304 positive, 263 mixed and 1425 negative reviews.
+    reports: 9875,
+    positive: 2910,
+    mixed: 2096,
+    negative: 4869,
   });
   for (const row of [overall, ...categories])
     expect(row.positive + row.mixed + row.negative).toBe(row.reports);
