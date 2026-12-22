@@ -3,10 +3,16 @@ import { rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
+import { BoundedTaskError } from "@agent-native/core/collab";
+import {
+  privateMedia,
+  privateMediaStore,
+} from "@agent-native/core/private-media";
 import { runWithRequestContext } from "@agent-native/core/server";
 import { and, eq, isNull } from "drizzle-orm";
 import {
   afterAll,
+  afterEach,
   beforeAll,
   beforeEach,
   describe,
@@ -432,6 +438,24 @@ vi.mock("@agent-native/core/private-media", async (importOriginal) => {
   };
 });
 
+const afterWritePathRead = vi.hoisted(() => ({
+  current: null as null | (() => Promise<void>),
+}));
+vi.mock("../server/lib/live-body-writer.js", async (importOriginal) => {
+  const actual =
+    await importOriginal<typeof import("../server/lib/live-body-writer.js")>();
+  return {
+    ...actual,
+    isLiveBodyWriterPage: async (documentId: string) => {
+      const onLiveCopy = await actual.isLiveBodyWriterPage(documentId);
+      const move = afterWritePathRead.current;
+      afterWritePathRead.current = null;
+      await move?.();
+      return onLiveCopy;
+    },
+  };
+});
+
 // The change events background syncs and stale reads send to open pages.
 const changes = vi.hoisted(() => [] as Array<Record<string, unknown>>);
 /** Makes the next change event fail, as a broken event bus would. */
@@ -486,6 +510,8 @@ let readDocumentFile: typeof import("./read-document-file.js").default;
 let runGitHubSourceSweep: typeof import("./_github-source-freshness.js").runGitHubSourceSweep;
 let refreshBeforeRead: typeof import("./_github-source-freshness.js").refreshGitHubSourceBeforeRead;
 let liveCopyPage: typeof import("../server/test-support/live-copy-page.js");
+let liveBodyWriterGate: typeof import("../server/lib/live-body-writer.js").liveBodyWriterGate;
+let contentLiveCopy: typeof import("../server/live-copy/binding.js").contentLiveCopy;
 let configureProperty: typeof import("./configure-document-property.js").default;
 let setFreezeRule: typeof import("./set-blocks-field-freeze-rule.js").default;
 let createWebhook: typeof import("./create-content-webhook.js").default;
@@ -532,6 +558,8 @@ beforeAll(async () => {
   getDocument = (await import("./get-document.js")).default;
   readDocumentFile = (await import("./read-document-file.js")).default;
   liveCopyPage = await import("../server/test-support/live-copy-page.js");
+  ({ liveBodyWriterGate } = await import("../server/lib/live-body-writer.js"));
+  ({ contentLiveCopy } = await import("../server/live-copy/binding.js"));
   configureProperty = (await import("./configure-document-property.js"))
     .default;
   setFreezeRule = (await import("./set-blocks-field-freeze-rule.js")).default;
@@ -641,6 +669,7 @@ async function history(documentId: string) {
   return getDb()
     .select({
       actorKind: schema.documentVersions.actorKind,
+      actorEmail: schema.documentVersions.actorEmail,
       origin: schema.documentVersions.origin,
       operation: schema.documentVersions.operation,
       content: schema.documentVersions.content,
@@ -1100,65 +1129,274 @@ describe("GitHub folder source", () => {
     ).toBe(true);
   });
 
-  it("refuses to write an edited file over a page that takes body writes through its live copy", async () => {
-    const { database } = await linkBaseFolder();
-    const faq = (await liveRows(database.id)).find(
-      (row) => row.sourcePath === "docs/faq.md",
-    )!;
-    // A page detached from its source can switch, and its record still names it.
-    await liveCopyPage.putPageOnLiveCopy(faq.documentId);
-    try {
-      github.commit({
-        ...BASE_FILES,
-        "docs/faq.md": "# Frequently asked\n\nAnswers moved to the forum.\n",
-      });
-      await expect(
-        as(() => syncFolder.run({ databaseId: database.id })),
-      ).rejects.toMatchObject({ errorCode: "LIVE_BODY_WRITER_UNSUPPORTED" });
-      const [after] = (await liveRows(database.id)).filter(
-        (row) => row.documentId === faq.documentId,
-      );
-      expect(after).toEqual(faq);
-    } finally {
-      await liveCopyPage.turnLiveCopyFlagsOff();
-    }
-  });
+  describe("a page on its live copy", () => {
+    const MOVED_ANSWERS = "# Frequently asked\n\nAnswers moved to the forum.\n";
 
-  it.each([
-    [
-      "a new image file",
-      "![Chart](images/chart.png)",
-      { "docs/images/chart.png": "PNGCHART" },
-    ],
-    ["an embedded image", "![Dot](data:image/png;base64,iVBORw0KGgo=)", {}],
-  ])(
-    "uploads none of an edited file's images over a page that takes body writes through its live copy (%s)",
-    async (_, image, files) => {
+    afterEach(async () => {
+      afterWritePathRead.current = null;
+      await liveCopyPage.turnLiveCopyFlagsOff();
+    });
+
+    async function linkFolderWithFaq() {
       const { database } = await linkBaseFolder();
       const faq = (await liveRows(database.id)).find(
         (row) => row.sourcePath === "docs/faq.md",
-      )!;
-      await liveCopyPage.putPageOnLiveCopy(faq.documentId);
-      try {
-        const uploads = github.state.uploads;
-        github.commit({
-          ...BASE_FILES,
-          ...files,
-          "docs/faq.md": `${FAQ}\n${image}\n`,
+      );
+      assert(faq);
+      return { database, faq };
+    }
+
+    async function linkFolderWithLiveFaq() {
+      const linked = await linkFolderWithFaq();
+      await liveCopyPage.putPageOnLiveCopy(linked.faq.documentId, {
+        seeded: true,
+      });
+      return linked;
+    }
+
+    async function stored(documentId: string) {
+      const [document] = await getDb()
+        .select()
+        .from(schema.documents)
+        .where(eq(schema.documents.id, documentId));
+      assert(document);
+      return document;
+    }
+
+    it("takes its file's change through the live copy, recorded as GitHub's", async () => {
+      const { database, faq } = await linkFolderWithLiveFaq();
+      const before = await stored(faq.documentId);
+      const version = await liveCopyPage.liveCopyVersionOf(faq.documentId);
+      assert(version !== undefined);
+      const uploads = github.state.uploads;
+      github.commit({
+        ...BASE_FILES,
+        "docs/images/chart.png": "PNGCHART",
+        "docs/faq.md":
+          "---\ntitle: Common questions\norder: 7\naudience: Everyone\n---\n\nAnswers moved to the forum.\n\n![Chart](images/chart.png)\n",
+      });
+
+      const synced = await as(() =>
+        syncFolder.run({ databaseId: database.id }),
+      );
+
+      expect(synced.sync).toMatchObject({ state: "synced", updated: 1 });
+      const after = await stored(faq.documentId);
+      expect(after).toMatchObject({
+        title: "Common questions",
+        bodyRevision: before.bodyRevision + 1,
+        updatedBy: before.updatedBy,
+      });
+      expect(after.content).toContain("Answers moved to the forum.");
+      expect(after.content).toContain(
+        `![Chart](${github.uploadedPath(uploads + 1)})`,
+      );
+      expect(await boundImages(faq.documentId)).toEqual([
+        github.mediaId(uploads + 1),
+      ]);
+      const definitions = await columns(database.id);
+      const order = definitions.find(({ name }) => name === "order");
+      const audience = definitions.find(({ name }) => name === "audience");
+      assert(order && audience);
+      expect(await value(faq.documentId, order.id)).toBe(7);
+      expect(await value(faq.documentId, audience.id)).toBe("everyone");
+
+      expect(await liveBodyWriterGate(faq.documentId)).toEqual({
+        writePath: "live_copy",
+      });
+      expect(
+        await liveCopyPage.liveCopyVersionOf(faq.documentId),
+      ).toBeGreaterThan(version);
+      const entries = await history(faq.documentId);
+      expect(
+        entries.filter((entry) => entry.content === after.content),
+      ).toEqual([
+        {
+          actorKind: "source",
+          actorEmail: null,
+          origin: "github",
+          operation: "sync-github-source",
+          content: after.content,
+        },
+      ]);
+    });
+
+    it("takes a new title that leaves its body alone", async () => {
+      const { database, faq } = await linkFolderWithLiveFaq();
+      const before = await stored(faq.documentId);
+      github.commit({
+        ...BASE_FILES,
+        "docs/faq.md": FAQ.replace("Frequently asked", "Common questions"),
+      });
+
+      const synced = await as(() =>
+        syncFolder.run({ databaseId: database.id }),
+      );
+
+      expect(synced.sync).toMatchObject({ state: "synced", updated: 1 });
+      const after = await stored(faq.documentId);
+      expect(after).toMatchObject({
+        title: "Common questions",
+        content: before.content,
+        bodyRevision: before.bodyRevision,
+      });
+      expect(after.updatedAt > before.updatedAt).toBe(true);
+      expect(await liveBodyWriterGate(faq.documentId)).toEqual({
+        writePath: "live_copy",
+      });
+      const titles = await getDb()
+        .select({ title: schema.documentVersions.title })
+        .from(schema.documentVersions)
+        .where(eq(schema.documentVersions.documentId, faq.documentId));
+      expect(titles).toContainEqual({ title: "Common questions" });
+    });
+
+    it("gives readers no private image its file links, even one of the linker's", async () => {
+      const { database, faq } = await linkFolderWithLiveFaq();
+      const mediaId = "22222222-2222-4222-8222-222222222222";
+      await privateMediaStore.ready();
+      await getDb().insert(privateMedia).values({
+        id: mediaId,
+        ownerEmail: owner,
+        mimeType: "image/png",
+        size: 3,
+        sha256: "0",
+        blobHandleJson: "{}",
+        createdAt: 0,
+      });
+      github.commit({
+        ...BASE_FILES,
+        "docs/faq.md": `${FAQ}\nNot ours: \`/api/private-media/${mediaId}\`\n`,
+      });
+
+      await as(() => syncFolder.run({ databaseId: database.id }));
+
+      expect((await stored(faq.documentId)).content).toContain(mediaId);
+      expect(await boundImages(faq.documentId)).toEqual([]);
+    });
+
+    it("keeps following its file from Trash", async () => {
+      const { database, faq } = await linkFolderWithLiveFaq();
+      await getDb()
+        .update(schema.documents)
+        .set({ trashedAt: new Date().toISOString() })
+        .where(eq(schema.documents.id, faq.documentId));
+      github.commit({ ...BASE_FILES, "docs/faq.md": MOVED_ANSWERS });
+
+      await as(() => syncFolder.run({ databaseId: database.id }));
+
+      const after = await stored(faq.documentId);
+      expect(after.content).toContain("Answers moved to the forum.");
+      expect(after.trashedAt).not.toBeNull();
+    });
+
+    it("stays on its live copy when that copy's worker was busy once", async () => {
+      const { database, faq } = await linkFolderWithLiveFaq();
+      github.commit({ ...BASE_FILES, "docs/faq.md": MOVED_ANSWERS });
+      const { runner } = contentLiveCopy;
+      const run = runner.run.bind(runner);
+      let refusals = 0;
+      const busy = vi
+        .spyOn(runner, "run")
+        .mockImplementation(async (task, ...rest) => {
+          if (task !== "liveCopy.edit" || refusals > 0)
+            return run(task, ...rest);
+          refusals += 1;
+          throw new BoundedTaskError("queue_full", task, "Too many tasks wait");
         });
-        await expect(
-          as(() => syncFolder.run({ databaseId: database.id })),
-        ).rejects.toMatchObject({ errorCode: "LIVE_BODY_WRITER_UNSUPPORTED" });
-        expect(github.state.uploads).toBe(uploads);
-        const [after] = (await liveRows(database.id)).filter(
-          (row) => row.documentId === faq.documentId,
+      try {
+        const synced = await as(() =>
+          syncFolder.run({ databaseId: database.id }),
         );
-        expect(after).toEqual(faq);
+
+        expect(synced.sync).toMatchObject({ state: "synced", updated: 1 });
       } finally {
-        await liveCopyPage.turnLiveCopyFlagsOff();
+        busy.mockRestore();
       }
-    },
-  );
+      expect(refusals).toBe(1);
+      expect((await stored(faq.documentId)).content).toContain(
+        "Answers moved to the forum.",
+      );
+      expect(await liveBodyWriterGate(faq.documentId)).toEqual({
+        writePath: "live_copy",
+      });
+    });
+
+    it("takes a body its live copy can't hold off the live copy", async () => {
+      const { database, faq } = await linkFolderWithLiveFaq();
+      github.commit({ ...BASE_FILES, "docs/faq.md": MOVED_ANSWERS });
+      const { runner } = contentLiveCopy;
+      const run = runner.run.bind(runner);
+      const refuse = vi
+        .spyOn(runner, "run")
+        .mockImplementation(async (task, ...rest) =>
+          task === "liveCopy.edit"
+            ? { kind: "refused", reason: "lossy" }
+            : run(task, ...rest),
+        );
+      const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+      try {
+        const synced = await as(() =>
+          syncFolder.run({ databaseId: database.id }),
+        );
+
+        expect(synced.sync).toMatchObject({ state: "synced", updated: 1 });
+        expect(warn).toHaveBeenCalledWith(
+          expect.stringContaining(faq.documentId),
+          expect.any(String),
+        );
+      } finally {
+        refuse.mockRestore();
+        warn.mockRestore();
+      }
+      expect((await stored(faq.documentId)).content).toContain(
+        "Answers moved to the forum.",
+      );
+      expect(await liveBodyWriterGate(faq.documentId)).toEqual({
+        writePath: "legacy",
+        reason: "not_switched",
+      });
+    });
+
+    it("takes its file's change when it moves onto its live copy as the sync writes it", async () => {
+      const { database, faq } = await linkFolderWithFaq();
+      github.commit({ ...BASE_FILES, "docs/faq.md": MOVED_ANSWERS });
+      afterWritePathRead.current = () =>
+        liveCopyPage.putPageOnLiveCopy(faq.documentId, { seeded: true });
+
+      const synced = await as(() =>
+        syncFolder.run({ databaseId: database.id }),
+      );
+
+      expect(synced.sync).toMatchObject({ state: "synced", updated: 1 });
+      expect((await stored(faq.documentId)).content).toContain(
+        "Answers moved to the forum.",
+      );
+      expect(await liveBodyWriterGate(faq.documentId)).toEqual({
+        writePath: "live_copy",
+      });
+    });
+
+    it("takes its file's change when it moves off its live copy as the sync writes it", async () => {
+      const { database, faq } = await linkFolderWithLiveFaq();
+      github.commit({ ...BASE_FILES, "docs/faq.md": MOVED_ANSWERS });
+      afterWritePathRead.current = async () => {
+        await getDb()
+          .update(schema.documents)
+          .set({ liveBodySwitchedAt: null })
+          .where(eq(schema.documents.id, faq.documentId));
+      };
+
+      const synced = await as(() =>
+        syncFolder.run({ databaseId: database.id }),
+      );
+
+      expect(synced.sync).toMatchObject({ state: "synced", updated: 1 });
+      expect((await stored(faq.documentId)).content).toContain(
+        "Answers moved to the forum.",
+      );
+    });
+  });
 
   it("keeps a renamed file's page, and moves a deleted file's page to Trash", async () => {
     const { database } = await linkBaseFolder();
@@ -1167,16 +1405,16 @@ describe("GitHub folder source", () => {
     const notes = pages.find(
       (row) => row.sourcePath === "docs/notes/untitled-notes.md",
     )!;
-    await getDb()
-      .insert(schema.documentComments)
-      .values({
-        id: `comment-${Date.now()}`,
-        ownerEmail: owner,
-        documentId: faq.documentId,
-        threadId: `thread-${Date.now()}`,
-        content: "Keep this answer short.",
-        authorEmail: owner,
-      });
+    const { seedDocumentComments } =
+      await import("../server/lib/document-comment-mirror.test-fixture.js");
+    await seedDocumentComments({
+      id: `comment-${Date.now()}`,
+      ownerEmail: owner,
+      documentId: faq.documentId,
+      threadId: `thread-${Date.now()}`,
+      content: "Keep this answer short.",
+      authorEmail: owner,
+    });
 
     const {
       "docs/faq.md": faqText,
@@ -1374,7 +1612,7 @@ describe("GitHub folder source", () => {
     // released page then switches to its live copy.
     github.state.duringBlobRead = async () => {
       await as(() => restoreDocument.run({ id: holderId }));
-      await liveCopyPage.putPageOnLiveCopy(faq.documentId);
+      await liveCopyPage.putPageOnLiveCopy(faq.documentId, { seeded: true });
     };
     try {
       const uploads = github.state.uploads;
@@ -1600,6 +1838,108 @@ describe("GitHub folder source", () => {
     ).toBe("Beta, edited");
   });
 
+  it("takes over the columns a disconnect left when the folder is linked again", async () => {
+    github.commit({
+      "docs/one.md":
+        "---\norder: 1\nowner: Docs team\nstatus: Draft\n---\n# One\n",
+      "docs/two.md":
+        "---\norder: 2\nowner: Support\nstatus: Approved\n---\n# Two\n",
+    });
+    const database = await newCollection();
+    const link = () =>
+      as(() => linkFolder.run({ databaseId: database.id, url: FOLDER_URL }));
+    await link();
+    const first = await columns(database.id);
+    await as(() => disconnectSource.run({ databaseId: database.id }));
+    for (const row of await liveRows(database.id)) {
+      await as(() => deleteDocument.run({ id: row.documentId }));
+    }
+
+    await link();
+    const again = await columns(database.id);
+    expect(again.map((column) => column.id).sort()).toEqual(
+      first.map((column) => column.id).sort(),
+    );
+    const order = again.find((column) => column.name === "order");
+    const team = again.find((column) => column.name === "owner");
+    assert(order && team);
+    const [one, two] = await liveRows(database.id);
+    assert(one);
+    assert(two);
+    expect(await value(one.documentId, order.id)).toBe(1);
+    expect(await value(two.documentId, team.id)).toBe("Support");
+  });
+
+  it("leaves a column a person added alone when a push brings its key", async () => {
+    github.commit({ "docs/one.md": "# One\n" });
+    const database = await newCollection();
+    await as(() =>
+      linkFolder.run({ databaseId: database.id, url: FOLDER_URL }),
+    );
+    const [one] = await liveRows(database.id);
+    assert(one);
+    const now = new Date().toISOString();
+    await getDb().insert(schema.documentPropertyDefinitions).values({
+      id: "owner-by-hand",
+      ownerEmail: owner,
+      databaseId: database.id,
+      name: "owner",
+      type: "text",
+      optionsJson: "{}",
+      position: 50,
+      createdAt: now,
+      updatedAt: now,
+    });
+    github.commit({ "docs/one.md": "---\nowner: Docs team\n---\n# One\n" });
+    await as(() => syncFolder.run({ databaseId: database.id }));
+    const owners = (await columns(database.id)).filter(
+      (column) => column.name === "owner",
+    );
+    expect(owners).toHaveLength(2);
+    expect(await value(one.documentId, "owner-by-hand")).toBeUndefined();
+    const mapped = await getDb()
+      .select({ id: schema.contentDatabaseSourceFields.id })
+      .from(schema.contentDatabaseSourceFields)
+      .where(
+        eq(schema.contentDatabaseSourceFields.propertyId, "owner-by-hand"),
+      );
+    expect(mapped).toEqual([]);
+  });
+
+  it("keeps a collection's key column out of a link", async () => {
+    github.commit({ "docs/one.md": "---\nref: A-1\n---\n# One\n" });
+    const database = await newCollection();
+    const now = new Date().toISOString();
+    await getDb().insert(schema.documentPropertyDefinitions).values({
+      id: "ref-key",
+      ownerEmail: owner,
+      databaseId: database.id,
+      name: "ref",
+      type: "text",
+      optionsJson: "{}",
+      position: 50,
+      createdAt: now,
+      updatedAt: now,
+    });
+    await getDb()
+      .update(schema.contentDatabases)
+      .set({ naturalKeyPropertyId: "ref-key" })
+      .where(eq(schema.contentDatabases.id, database.id));
+
+    await as(() =>
+      linkFolder.run({ databaseId: database.id, url: FOLDER_URL }),
+    );
+    const refs = (await columns(database.id)).filter(
+      (column) => column.name === "ref",
+    );
+    expect(refs).toHaveLength(2);
+    const mapped = await getDb()
+      .select({ id: schema.contentDatabaseSourceFields.id })
+      .from(schema.contentDatabaseSourceFields)
+      .where(eq(schema.contentDatabaseSourceFields.propertyId, "ref-key"));
+    expect(mapped).toEqual([]);
+  });
+
   it("widens a column to text when a value stops fitting, keeping earlier values", async () => {
     github.commit({
       "docs/one.md": "---\norder: 1\n---\n# One\n",
@@ -1609,6 +1949,13 @@ describe("GitHub folder source", () => {
     await as(() =>
       linkFolder.run({ databaseId: database.id, url: FOLDER_URL }),
     );
+    const [first] = await liveRows(database.id);
+    assert(first);
+    const editedLater = new Date(Date.now() + 60_000).toISOString();
+    await getDb()
+      .update(schema.documentPropertyValues)
+      .set({ updatedAt: editedLater })
+      .where(eq(schema.documentPropertyValues.documentId, first.documentId));
     github.commit({
       "docs/one.md": "---\norder: 1\n---\n# One\n",
       "docs/two.md": "---\norder: TBD\n---\n# Two\n",
@@ -1623,6 +1970,13 @@ describe("GitHub folder source", () => {
     const [one, two] = await liveRows(database.id);
     expect(await value(one!.documentId, order.id)).toBe("1");
     expect(await value(two!.documentId, order.id)).toBe("TBD");
+    const widened = await getDb()
+      .select({ updatedAt: schema.documentPropertyValues.updatedAt })
+      .from(schema.documentPropertyValues)
+      .where(eq(schema.documentPropertyValues.documentId, first.documentId));
+    expect(widened.map((row) => row.updatedAt)).toEqual(
+      widened.map(() => editedLater),
+    );
   });
 
   /**
@@ -4590,6 +4944,7 @@ describe("Filling a big folder", () => {
       expect(await history(row.documentId)).toEqual([
         {
           actorKind: "source",
+          actorEmail: null,
           origin: "github",
           operation: "sync-github-source",
           content: expect.any(String),

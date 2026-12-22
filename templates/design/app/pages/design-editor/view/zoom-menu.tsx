@@ -151,7 +151,7 @@ export function renderZoomMenu({
               render={
                 controlId === "toolbar" ? (
                   <ToolbarButton
-                    render={<Button variant="outline" color="gray" />}
+                    render={<Button variant="ghost" color="gray" />}
                   />
                 ) : (
                   <Button variant="ghost" size="sm" color="gray" />
@@ -163,7 +163,10 @@ export function renderZoomMenu({
           {zoomLabel}
           <ChevronDownIcon />
         </TooltipTrigger>
-        <ShortcutTooltipContent label={t("designEditor.zoom")} />
+        <ShortcutTooltipContent
+          label={t("designEditor.zoom")}
+          description={t("designEditor.toolHelp.zoom")}
+        />
       </Tooltip>
       <MenuPopup size="sm" align="end">
         <div>

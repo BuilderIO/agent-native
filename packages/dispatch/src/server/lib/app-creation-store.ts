@@ -101,6 +101,16 @@ const WORKSPACE_APPS_ENV_KEY = "AGENT_NATIVE_WORKSPACE_APPS_JSON";
 const WORKSPACE_APPS_MANIFEST_FILE = "workspace-apps.json";
 const WORKSPACE_APPS_GATEWAY_PATH = "/_workspace/apps";
 const WORKSPACE_APPS_GATEWAY_TIMEOUT_MS = 2_500;
+// A cold gateway misses the first deadline or answers with a gateway error
+// while it boots; one more attempt usually reaches the warm instance.
+const WORKSPACE_APPS_GATEWAY_RETRY_DELAY_MS = 500;
+const TRANSIENT_WORKSPACE_GATEWAY_ERROR_CODES = new Set([
+  "workspace_gateway_timeout",
+  "workspace_gateway_unavailable",
+  "workspace_gateway_http_502",
+  "workspace_gateway_http_503",
+  "workspace_gateway_http_504",
+]);
 const MAX_PENDING_APPS = 50;
 const PENDING_WORKSPACE_APP_TTL_MS = 30 * 24 * 60 * 60 * 1_000;
 const AGENT_CARD_PATH = "/.well-known/agent-card.json";
@@ -2116,6 +2126,26 @@ function readWorkspaceAppsFromEnv(): WorkspaceAppSummary[] | null {
 }
 
 async function readWorkspaceAppsFromGateway(
+  appId?: string | null,
+): Promise<WorkspaceAppDiscovery | null> {
+  try {
+    return await readWorkspaceAppsFromGatewayOnce(appId);
+  } catch (error) {
+    if (
+      !(error instanceof ActionContractError) ||
+      error instanceof WorkspaceAppsGatewayAuthorizationError ||
+      !TRANSIENT_WORKSPACE_GATEWAY_ERROR_CODES.has(error.errorCode)
+    ) {
+      throw error;
+    }
+    await new Promise((resolve) =>
+      setTimeout(resolve, WORKSPACE_APPS_GATEWAY_RETRY_DELAY_MS),
+    );
+    return readWorkspaceAppsFromGatewayOnce(appId);
+  }
+}
+
+async function readWorkspaceAppsFromGatewayOnce(
   appId?: string | null,
 ): Promise<WorkspaceAppDiscovery | null> {
   const configuredBase = getAppConfig().workspace.gatewayUrl?.trim();

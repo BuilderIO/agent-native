@@ -2046,6 +2046,23 @@ describe("isWorkspaceAppAccessAllowed", () => {
       vi.stubEnv("AGENT_NATIVE_ORG_DIRECTORY_URL", origin);
     }
 
+    /** Runs the retry backoff on fake timers until the check answers. */
+    async function settleWithRetries<T>(run: () => Promise<T>): Promise<T> {
+      vi.useFakeTimers();
+      try {
+        const progress = { settled: false };
+        const result = run().finally(() => {
+          progress.settled = true;
+        });
+        for (let step = 0; step < 40 && !progress.settled; step += 1) {
+          await vi.advanceTimersByTimeAsync(250);
+        }
+        return await result;
+      } finally {
+        vi.useRealTimers();
+      }
+    }
+
     it("reports a missing deploy secret without calling the registry", async () => {
       vi.stubEnv("A2A_SECRET", "");
       vi.stubEnv(
@@ -2187,24 +2204,80 @@ describe("isWorkspaceAppAccessAllowed", () => {
 
     it("keeps the status when the registry error body is not JSON", async () => {
       stubDirectory("https://html-error.example.test/dispatch");
-      vi.stubGlobal(
-        "fetch",
-        vi.fn().mockResolvedValue(
+      const fetchMock = vi.fn(
+        async () =>
           new Response("<html>Bad gateway</html>", {
             status: 502,
             headers: { "content-type": "text/html" },
           }),
-        ),
       );
+      vi.stubGlobal("fetch", fetchMock);
 
       await expect(
-        checkWorkspaceAppAccess("analytics", CALLER),
+        settleWithRetries(() => checkWorkspaceAppAccess("analytics", CALLER)),
       ).resolves.toEqual({
         status: WORKSPACE_APP_ACCESS_UNAVAILABLE,
         reason: "registry-http-error",
         upstreamStatus: 502,
         audience: "https://html-error.example.test/dispatch",
       });
+      // Every retry inside the budget answered the same gateway error.
+      expect(fetchMock).toHaveBeenCalledTimes(3);
+    });
+
+    it.each([
+      {
+        name: "a gateway error",
+        coldReply: () =>
+          Promise.resolve(new Response("cold start", { status: 503 })),
+      },
+      {
+        name: "a dropped connection",
+        coldReply: () => Promise.reject(new TypeError("fetch failed")),
+      },
+    ])(
+      "answers from a registry that recovers from $name while Dispatch boots",
+      async ({ coldReply }) => {
+        stubDirectory("https://cold.example.test/dispatch");
+        const fetchMock = vi
+          .fn()
+          .mockImplementationOnce(coldReply)
+          .mockImplementationOnce(coldReply)
+          .mockResolvedValueOnce(
+            new Response(
+              JSON.stringify({
+                apps: [{ id: "analytics", orgEnabled: true }],
+              }),
+              { headers: { "content-type": "application/json" } },
+            ),
+          );
+        vi.stubGlobal("fetch", fetchMock);
+
+        await expect(
+          settleWithRetries(() => checkWorkspaceAppAccess("analytics", CALLER)),
+        ).resolves.toBe(true);
+        expect(fetchMock).toHaveBeenCalledTimes(3);
+      },
+    );
+
+    it("does not re-ask a registry that refused the caller", async () => {
+      stubDirectory("https://forbidden.example.test/dispatch");
+      const fetchMock = vi.fn(
+        async () =>
+          new Response(JSON.stringify({ error: "Forbidden" }), {
+            status: 403,
+            headers: { "content-type": "application/json" },
+          }),
+      );
+      vi.stubGlobal("fetch", fetchMock);
+
+      await expect(
+        checkWorkspaceAppAccess("analytics", CALLER),
+      ).resolves.toMatchObject({
+        reason: "registry-http-error",
+        upstreamStatus: 403,
+      });
+      expect(fetchMock).toHaveBeenCalledOnce();
     });
 
     it("reports a registry reply that is not a list of apps", async () => {
@@ -2238,7 +2311,9 @@ describe("isWorkspaceAppAccessAllowed", () => {
         ),
       );
 
-      const outcome = await checkWorkspaceAppAccess("analytics", CALLER);
+      const outcome = await settleWithRetries(() =>
+        checkWorkspaceAppAccess("analytics", CALLER),
+      );
 
       expect(outcome).toEqual({
         status: WORKSPACE_APP_ACCESS_UNAVAILABLE,

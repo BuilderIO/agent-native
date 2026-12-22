@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "cadcraft-group-circles",
+  "app": "cadcraft",
+  "title": "Group circles",
+  "description": "Compare circle diameters and copy center coordinates by layer.",
+  "summary": "Compare circle diameters and copy center coordinates by layer.",
+  "base": "8c0f7658a3cadea9c9b303bd1cc80b5108328bc6",
+  "version": 1,
+  "defaultOn": false,
+  "icon": "assets/icon.svg",
+  "promoTile": "assets/preview-1.webp",
+  "screenshots": ["assets/preview-1.webp", "assets/preview-2.webp"],
+  "author": "Steve Sewell",
+  "kind": "source",
+  "metadata": {
+    "intent": "Choose Tools > Group circles. Expand a diameter to check its layers, handles and centers in drawing units. Copy the full schedule for a spreadsheet. Select objects first to limit the scope. Otherwise all layers of the active space are included, even hidden ones. Only standalone circles count. Check which are holes before machining. Keep the document and selection unchanged."
+  }
+}

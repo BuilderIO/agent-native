@@ -1,0 +1,37 @@
+Table authors {
+  id integer [pk]
+  name varchar(100) [not null]
+  country varchar(60)
+}
+
+Table publishers {
+  id integer [pk]
+  name varchar(120) [not null]
+}
+
+Table books {
+  id integer [pk]
+  title varchar(200) [not null]
+  author_id integer [not null]
+  publisher_id integer [not null]
+  isbn varchar(20) [unique]
+}
+
+Table book_authors {
+  book_id integer [pk]
+  author_id integer [pk]
+  role varchar(40) [not null]
+}
+
+Table editions {
+  id integer [pk]
+  book_id integer [not null]
+  format varchar(30) [not null]
+  pages integer
+}
+
+Ref: books.author_id > authors.id
+Ref: books.publisher_id > publishers.id
+Ref: book_authors.book_id > books.id
+Ref: book_authors.author_id > authors.id
+Ref: editions.book_id > books.id

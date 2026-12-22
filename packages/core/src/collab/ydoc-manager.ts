@@ -1,6 +1,12 @@
 import * as Y from "yjs";
 
-import { getDbExec, type DbExec } from "../db/client.js";
+import {
+  dbOpTimeoutMs,
+  getDbExec,
+  getEnclosingTransactionDbExec,
+  insideDbTransactionCallback,
+  type DbExec,
+} from "../db/client.js";
 import { emitCollabUpdate } from "./emitter.js";
 import {
   applyJsonDiff,
@@ -38,6 +44,7 @@ import {
   ensureTable,
   loadYDocRecord,
   loadYDocRecordWithClient,
+  lockYDocRowWithClient,
   loadYDocStamp,
   loadYDocVersion,
   saveYDocState as saveStoredYDocState,
@@ -55,6 +62,22 @@ export class CollabBaseVersionConflictError extends Error {
   constructor(message: string) {
     super(message);
     this.name = "CollabBaseVersionConflictError";
+  }
+}
+
+export class CollabWriteBusyError extends Error {
+  constructor(docId: string) {
+    super(`Document ${docId} is busy with another write; try again shortly.`);
+    this.name = "CollabWriteBusyError";
+  }
+}
+
+export class CollabWriteInTransactionError extends Error {
+  constructor(docId: string) {
+    super(
+      `Document ${docId} was written inside a database transaction; write it after the transaction commits.`,
+    );
+    this.name = "CollabWriteInTransactionError";
   }
 }
 
@@ -101,8 +124,6 @@ export function computeTextEditDescriptor(
   return { kind: "doc" };
 }
 
-const COMPACTION_RATIO = 4;
-
 interface CacheEntry {
   doc: Y.Doc;
   lastAccess: number;
@@ -148,6 +169,7 @@ async function withDocWriteLock<T>(
   docId: string,
   fn: () => Promise<T>,
   refusePath?: string,
+  options: { ownTransaction?: boolean } = {},
 ): Promise<T> {
   // A write takes its place in line before its first await, so writes keep
   // their call order and a slow `appliesTo` cannot let a burst past the bound.
@@ -166,8 +188,11 @@ async function withDocWriteLock<T>(
   });
 
   try {
-    if (liveCopiesDefined()) {
-      const binding = await liveCopyBindingFor(docId);
+    const binding = liveCopiesDefined()
+      ? await liveCopyBindingFor(docId)
+      : undefined;
+    if (!binding && options.ownTransaction) refuseCallerTransaction(docId);
+    if (binding) {
       // Refused outright, not as a full queue a retry could get past.
       if (binding && refusePath !== undefined) {
         throw liveCopyWriteRefused(docId, refusePath);
@@ -208,12 +233,9 @@ export async function withPreparedYDocMutation<T>(
   return withDocWriteLock(
     docId,
     async () => {
-      const current = await getDocForWrite(docId);
       const latest = await loadYDocRecord(docId);
-      if (latest?.state.length) Y.applyUpdate(current, latest.state);
-
       const candidate = new Y.Doc();
-      Y.applyUpdate(candidate, Y.encodeStateAsUpdate(current));
+      if (latest?.state.length) Y.applyUpdate(candidate, latest.state);
       const baseVector = Y.encodeStateVector(candidate);
       const baseVersion = latest?.version ?? null;
       let persisted = false;
@@ -247,14 +269,11 @@ export async function withPreparedYDocMutation<T>(
           return result;
         }
         const update = Y.encodeStateAsUpdate(candidate, baseVector);
-        const previous = _cache.get(docId);
-        previous?.doc.destroy();
-        _cache.set(docId, {
-          doc: candidate,
-          lastAccess: Date.now(),
-          syncedVersion: baseVersion === null ? 0 : baseVersion + 1,
-        });
-        evictIfNeeded();
+        cacheStoredDoc(
+          docId,
+          candidate,
+          baseVersion === null ? 0 : baseVersion + 1,
+        );
         if (update.length > 0) {
           emitCollabUpdate(docId, uint8ArrayToBase64(update), requestSource);
         }
@@ -268,55 +287,66 @@ export async function withPreparedYDocMutation<T>(
   );
 }
 
-function buildStateToStore(doc: Y.Doc, storedByteCount: number): Uint8Array {
-  const encoded = Y.encodeStateAsUpdate(doc);
-  if (
-    storedByteCount > 0 &&
-    storedByteCount > encoded.length * COMPACTION_RATIO
-  ) {
-    return encoded;
-  }
-  return encoded;
-}
+type StoredEdit<T> =
+  | { changed: false; result: T }
+  | { changed: true; snapshot: string; result: T };
 
-async function persistMergedState(
+async function editStoredDoc<T>(
   docId: string,
-  doc: Y.Doc,
-  getTextSnapshot: () => string,
-  validateTextSnapshot?: (snapshot: string) => void,
-  validatedBaseVersion?: number | null,
-): Promise<void> {
+  edit: (doc: Y.Doc) => StoredEdit<T>,
+): Promise<T> {
+  await ensureTable();
   for (let attempt = 0; attempt < 5; attempt++) {
-    const latest = await loadYDocRecord(docId);
-    if (validatedBaseVersion !== undefined) {
-      const currentVersion = latest?.version ?? null;
-      if (currentVersion !== validatedBaseVersion) {
-        throw new CollabBaseVersionConflictError(
-          `Document ${docId} moved from version ${String(validatedBaseVersion)} to ${String(currentVersion)} while the edit was being applied.`,
+    const outcome = await inWriteTransaction(docId, async (tx) => {
+      await tx.execute({
+        sql: "SELECT set_config('lock_timeout', ?, true)",
+        args: [
+          `${Math.max(1, Math.min(5_000, Math.floor(dbOpTimeoutMs() * 0.6)))}ms`,
+        ],
+      });
+      const lockStarted = performance.now();
+      await lockYDocRowWithClient(tx, docId);
+      const lockMs = performance.now() - lockStarted;
+      if (lockMs > 1000) {
+        console.warn(
+          `[collab] ${docId} waited ${Math.round(lockMs)} ms for its row lock`,
         );
       }
-    }
-    if (latest?.state && latest.state.length > 0) {
-      Y.applyUpdate(doc, latest.state);
-    }
-
-    const stateToStore = buildStateToStore(doc, latest?.state?.length ?? 0);
-    const textSnapshot = getTextSnapshot();
-    validateTextSnapshot?.(textSnapshot);
-    const expectedVersion = latest?.version ?? null;
-    const saved = await trySaveYDocState(
-      docId,
-      stateToStore,
-      textSnapshot,
-      expectedVersion,
-    );
-    if (saved) {
-      noteCachedVersion(
-        docId,
-        doc,
-        expectedVersion === null ? 0 : expectedVersion + 1,
-      );
-      return;
+      const stored = await loadYDocRecordWithClient(tx, docId);
+      const baseVersion = stored?.version ?? null;
+      const doc = new Y.Doc();
+      try {
+        if (stored?.state.length) Y.applyUpdate(doc, stored.state);
+        const edited = edit(doc);
+        if (!edited.changed) {
+          return { doc, version: baseVersion, result: edited.result };
+        }
+        const saved = await trySaveYDocStateWithClient(
+          tx,
+          docId,
+          Y.encodeStateAsUpdate(doc),
+          edited.snapshot,
+          baseVersion,
+        );
+        if (saved) {
+          return {
+            doc,
+            version: baseVersion === null ? 0 : baseVersion + 1,
+            result: edited.result,
+          };
+        }
+      } catch (error) {
+        doc.destroy();
+        throw error;
+      }
+      doc.destroy();
+      return null;
+    }).catch((error: unknown) => {
+      throw isLockTimeout(error) ? new CollabWriteBusyError(docId) : error;
+    });
+    if (outcome) {
+      cacheStoredDoc(docId, outcome.doc, outcome.version);
+      return outcome.result;
     }
   }
 
@@ -325,22 +355,41 @@ async function persistMergedState(
   );
 }
 
-function cachedVersionFor(
-  docId: string,
-  doc: Y.Doc,
-): number | null | undefined {
-  const entry = _cache.get(docId);
-  if (entry?.doc !== doc) return undefined;
-  return entry.syncedVersion ?? undefined;
+function isLockTimeout(error: unknown): boolean {
+  return (error as { code?: unknown } | null)?.code === "55P03";
 }
 
-function noteCachedVersion(
+function refuseCallerTransaction(docId: string): void {
+  if (
+    getEnclosingTransactionDbExec({ allowUnscoped: true }) ||
+    insideDbTransactionCallback()
+  ) {
+    throw new CollabWriteInTransactionError(docId);
+  }
+}
+
+function inWriteTransaction<T>(
+  docId: string,
+  write: (tx: DbExec) => Promise<T>,
+): Promise<T> {
+  const exec = getDbExec();
+  if (typeof exec.transaction !== "function") {
+    throw new Error(
+      `Document ${docId} needs a database that supports transactions.`,
+    );
+  }
+  return exec.transaction(write);
+}
+
+function cacheStoredDoc(
   docId: string,
   doc: Y.Doc,
   version: number | null,
 ): void {
-  const entry = _cache.get(docId);
-  if (entry?.doc === doc) entry.syncedVersion = version;
+  const previous = _cache.get(docId);
+  if (previous?.doc !== doc) previous?.doc.destroy();
+  _cache.set(docId, { doc, lastAccess: Date.now(), syncedVersion: version });
+  evictIfNeeded();
 }
 
 async function mergeNewerStoredState(
@@ -411,15 +460,6 @@ async function loadDoc(docId: string): Promise<Y.Doc> {
   }
 }
 
-async function getDocForWrite(docId: string): Promise<Y.Doc> {
-  const cached = _cache.get(docId);
-  if (cached) {
-    cached.lastAccess = Date.now();
-    return cached.doc;
-  }
-  return loadDoc(docId);
-}
-
 async function awaitPendingWrite(docId: string): Promise<void> {
   const pending = _writeLocks.get(docId);
   if (pending) await pending.catch(() => {});
@@ -477,23 +517,30 @@ export async function applyUpdate(
   update: Uint8Array,
   requestSource?: string,
 ): Promise<LiveCopyOutcome | undefined> {
-  return withDocWriteLock(docId, async () => {
-    const liveCopy = await liveCopyBindingFor(docId);
-    if (liveCopy) {
-      return commitLiveCopyUpdate(liveCopy, docId, update, requestSource);
-    }
-    const doc = await getDocForWrite(docId);
-    Y.applyUpdate(doc, update);
+  return withDocWriteLock(
+    docId,
+    async () => {
+      const liveCopy = await liveCopyBindingFor(docId);
+      if (liveCopy) {
+        return commitLiveCopyUpdate(liveCopy, docId, update, requestSource);
+      }
+      await editStoredDoc(docId, (doc) => {
+        Y.applyUpdate(doc, update);
+        return {
+          changed: true,
+          snapshot: doc.getText(DEFAULT_FIELD).toString(),
+          result: null,
+        };
+      });
 
-    await persistMergedState(docId, doc, () =>
-      doc.getText(DEFAULT_FIELD).toString(),
-    );
-
-    emitCollabUpdate(docId, uint8ArrayToBase64(update), requestSource);
-    return liveCopiesDefined()
-      ? { liveCopy: "not_derived", liveCopyReason: "not_live_copy" }
-      : undefined;
-  });
+      emitCollabUpdate(docId, uint8ArrayToBase64(update), requestSource);
+      return liveCopiesDefined()
+        ? { liveCopy: "not_derived", liveCopyReason: "not_live_copy" }
+        : undefined;
+    },
+    undefined,
+    { ownTransaction: true },
+  );
 }
 
 const LIVE_COPY_COMMIT_ATTEMPTS = 5;
@@ -1331,50 +1378,27 @@ export async function applyText(
   return withDocWriteLock(
     docId,
     async () => {
-      const doc = await getDocForWrite(docId);
-      const validatedBaseVersion = options.validateBase
-        ? cachedVersionFor(docId, doc)
-        : undefined;
-      const oldText = doc.getText(fieldName).toString();
-      if (options.validateBase && validatedBaseVersion === undefined) {
-        throw new CollabBaseVersionConflictError(
-          `Document ${docId} has no known base version to validate against; re-read the file and retry.`,
-        );
-      }
-      options.validateBase?.(oldText);
-      const update = applyTextToYDoc(doc, fieldName, newText, "server");
-
-      if (update.length === 0) {
+      const edited = await editStoredDoc(docId, (doc) => {
+        const oldText = doc.getText(fieldName).toString();
+        options.validateBase?.(oldText);
+        const update = applyTextToYDoc(doc, fieldName, newText, "server");
         const snapshot = doc.getText(fieldName).toString();
-        try {
-          options.validateSnapshot?.(snapshot);
-        } catch (error) {
-          releaseDoc(docId);
-          throw error;
-        }
-        return snapshot;
-      }
-
-      try {
-        await persistMergedState(
-          docId,
-          doc,
-          () => doc.getText(fieldName).toString(),
-          options.validateSnapshot,
-          validatedBaseVersion,
-        );
-      } catch (error) {
-        releaseDoc(docId);
-        throw error;
-      }
-
-      emitCollabUpdate(docId, uint8ArrayToBase64(update), requestSource);
-      touchAgentPresence(docId, requestSource, {
-        descriptor: computeTextEditDescriptor(oldText, newText),
+        options.validateSnapshot?.(snapshot);
+        const result = { snapshot, update, oldText };
+        return update.length === 0
+          ? { changed: false, result }
+          : { changed: true, snapshot, result };
       });
-      return doc.getText(fieldName).toString();
+      if (edited.update.length === 0) return edited.snapshot;
+
+      emitCollabUpdate(docId, uint8ArrayToBase64(edited.update), requestSource);
+      touchAgentPresence(docId, requestSource, {
+        descriptor: computeTextEditDescriptor(edited.oldText, newText),
+      });
+      return edited.snapshot;
     },
     "applyText",
+    { ownTransaction: true },
   );
 }
 
@@ -1387,27 +1411,30 @@ export async function searchAndReplace(
   return withDocWriteLock(
     docId,
     async () => {
-      const doc = await getDocForWrite(docId);
-      const fragment = doc.getXmlFragment("default");
+      const update = await editStoredDoc(docId, (doc) => {
+        const fragment = doc.getXmlFragment("default");
+        let captured: Uint8Array = new Uint8Array(0);
+        const handler = (u: Uint8Array) => {
+          captured = u;
+        };
+        doc.on("update", handler);
+        const found = doc.transact(
+          () => searchAndReplaceInYXml(fragment, find, replace),
+          "agent",
+        );
+        doc.off("update", handler);
 
-      let update: Uint8Array = new Uint8Array(0);
-      const handler = (u: Uint8Array) => {
-        update = u;
-      };
-      doc.on("update", handler);
+        if (!found || captured.length === 0) {
+          return { changed: false, result: null };
+        }
+        return {
+          changed: true,
+          snapshot: extractTextFromYXml(fragment),
+          result: captured,
+        };
+      });
+      if (update === null) return { found: false, update: new Uint8Array(0) };
 
-      let found = false;
-      doc.transact(() => {
-        found = searchAndReplaceInYXml(fragment, find, replace);
-      }, "agent");
-
-      doc.off("update", handler);
-
-      if (!found || update.length === 0) {
-        return { found: false, update: new Uint8Array(0) };
-      }
-
-      await persistMergedState(docId, doc, () => extractTextFromYXml(fragment));
       emitCollabUpdate(docId, uint8ArrayToBase64(update), requestSource);
       touchAgentPresence(docId, requestSource, {
         descriptor: {
@@ -1419,6 +1446,7 @@ export async function searchAndReplace(
       return { found: true, update };
     },
     "searchAndReplace",
+    { ownTransaction: true },
   );
 }
 
@@ -1540,19 +1568,22 @@ export async function applyJson(
   return withDocWriteLock(
     docId,
     async () => {
-      const doc = await getDocForWrite(docId);
-      const update = applyJsonDiff(doc, fieldName, newJson, "server");
-
-      if (update.length === 0) return;
-
-      await persistMergedState(docId, doc, () =>
-        JSON.stringify(yDocToJson(doc, fieldName)),
-      );
+      const update = await editStoredDoc(docId, (doc) => {
+        const edit = applyJsonDiff(doc, fieldName, newJson, "server");
+        if (edit.length === 0) return { changed: false, result: null };
+        return {
+          changed: true,
+          snapshot: JSON.stringify(yDocToJson(doc, fieldName)),
+          result: edit,
+        };
+      });
+      if (update === null) return;
 
       emitCollabUpdate(docId, uint8ArrayToBase64(update), requestSource);
       touchAgentPresence(docId, requestSource, { descriptor: { kind: "doc" } });
     },
     "applyJson",
+    { ownTransaction: true },
   );
 }
 
@@ -1565,14 +1596,16 @@ export async function applyPatchOps(
   return withDocWriteLock(
     docId,
     async () => {
-      const doc = await getDocForWrite(docId);
-      const update = applyJsonPatch(doc, fieldName, ops, "server");
-
-      if (update.length === 0) return;
-
-      await persistMergedState(docId, doc, () =>
-        JSON.stringify(yDocToJson(doc, fieldName)),
-      );
+      const update = await editStoredDoc(docId, (doc) => {
+        const edit = applyJsonPatch(doc, fieldName, ops, "server");
+        if (edit.length === 0) return { changed: false, result: null };
+        return {
+          changed: true,
+          snapshot: JSON.stringify(yDocToJson(doc, fieldName)),
+          result: edit,
+        };
+      });
+      if (update === null) return;
 
       emitCollabUpdate(docId, uint8ArrayToBase64(update), requestSource);
       touchAgentPresence(docId, requestSource, {
@@ -1583,6 +1616,7 @@ export async function applyPatchOps(
       });
     },
     "applyPatchOps",
+    { ownTransaction: true },
   );
 }
 

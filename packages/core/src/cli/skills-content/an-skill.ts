@@ -64,6 +64,10 @@ there before saying an app cannot do something: apps gain actions without a new
 version of this skill. Where those are turned off, use \`ask_app\`. A direct app
 connection lists its actions as tools instead.
 
+To see what is on screen in a Clips recording, call \`get-recording-frames\`
+with the recording id. It returns up to four frames as images, and the result
+lists more moments to ask for. A transcript alone does not show the screen.
+
 When the open page offers its own tools, call \`list-host-webmcp-tools\` and
 then \`run-host-webmcp-tool\` with the exact listed name and origin.
 

@@ -1271,6 +1271,9 @@ const messages = {
     clear: "필터 지우기",
   },
   libraryGrid: {
+    addToSpace: "스페이스에 추가",
+    addedToSpace: "스페이스에 {{count}}개 추가됨",
+    addToSpaceFailed: "스페이스에 {{count}}개를 추가하지 못했습니다",
     spaceRoot: "스페이스 루트",
     libraryRoot: "라이브러리 루트",
     engagement: "참여",
@@ -1494,6 +1497,7 @@ const messages = {
     transcript: "전사",
     comment: "댓글",
     titleOrDescription: "제목 또는 설명",
+    meaning: "의미가 비슷함",
     matchAt: "동영상 내 {{time}}에서 일치",
   },
   organizationSwitcher: {
@@ -1760,6 +1764,10 @@ const messages = {
     editLabel: "Edit clip title (현지화됨)",
   },
   chapterList: {
+    intro: "소개",
+    copyChapters: "챕터 복사",
+    loopSelection: "선택 구간 반복",
+    stopLoop: "반복 중지",
     add: "챕터 추가",
     editLabel: "챕터 편집",
     placeholder: "0:00 소개\n1:30 다음 섹션",
@@ -2228,6 +2236,7 @@ const messages = {
     flowSavingHistory: "기록에 저장하는 중…",
     flowPasted: "붙여넣음",
     flowCopied: "클립보드에 복사됨",
+    flowAlsoOnClipboard: "클립보드에도 복사했습니다",
     flowPastedHistoryFailed: "붙여넣었지만 기록에 저장되지 않았습니다",
     flowCopiedHistoryFailed: "복사했지만 기록에 저장되지 않았습니다",
     flowHistoryNotSaved: "받아쓰기가 기록에 저장되지 않았습니다",

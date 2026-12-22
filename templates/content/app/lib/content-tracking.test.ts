@@ -25,6 +25,12 @@ describe("Content's analytics on a form's link page", () => {
     expect(shouldCaptureContentPath("/working-copy-notes")).toBe(true);
   });
 
+  it("records no session replay or page content on a page shown in a chat", () => {
+    expect(shouldCaptureContentPath("/view/page")).toBe(false);
+    expect(shouldCaptureContentPath("/content/view/page/")).toBe(false);
+    expect(shouldCaptureContentPath("/views")).toBe(true);
+  });
+
   it("matches the working copy route whatever its case and trailing slash, as the sidebar does", () => {
     for (const path of [
       "/Working-Copy",

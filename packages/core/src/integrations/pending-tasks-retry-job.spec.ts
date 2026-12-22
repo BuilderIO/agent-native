@@ -7,6 +7,7 @@ const dispatchPendingTaskMock = vi.hoisted(() =>
 const durableEnabledMock = vi.hoisted(() => vi.fn(() => true));
 const configuredScopesMock = vi.hoisted(() => vi.fn(() => null));
 const ensurePendingTasksTableMock = vi.hoisted(() => vi.fn());
+const queueIntegrationFailureNoticeMock = vi.hoisted(() => vi.fn());
 const hasActiveIntegrationCampaignMock = vi.hoisted(() =>
   vi.fn(async () => false),
 );
@@ -22,6 +23,7 @@ vi.mock("../server/core-routes-plugin.js", () => ({
 
 vi.mock("./pending-tasks-store.js", () => ({
   ensurePendingTasksTable: ensurePendingTasksTableMock,
+  MAX_LOST_BACKGROUND_ATTEMPTS: 2,
   MAX_PENDING_TASK_ATTEMPTS: 3,
   MAX_RECOVERABLE_PENDING_TASK_AGE_MS: 24 * 60 * 60 * 1000,
 }));
@@ -34,6 +36,10 @@ vi.mock("./integration-durable-dispatch.js", () => ({
 
 vi.mock("./integration-campaigns-store.js", () => ({
   hasActiveIntegrationCampaign: hasActiveIntegrationCampaignMock,
+}));
+
+vi.mock("./integration-failure-notice.js", () => ({
+  queueIntegrationFailureNotice: queueIntegrationFailureNoticeMock,
 }));
 
 async function loadRetryJob() {
@@ -50,6 +56,7 @@ describe("pending task retry job", () => {
     configuredScopesMock.mockReturnValue(null);
     ensurePendingTasksTableMock.mockResolvedValue(undefined);
     hasActiveIntegrationCampaignMock.mockResolvedValue(false);
+    queueIntegrationFailureNoticeMock.mockResolvedValue("unavailable");
   });
 
   it("resets stuck processing tasks to pending and re-fires the processor", async () => {
@@ -177,6 +184,68 @@ describe("pending task retry job", () => {
     );
     expect(dispatchPendingTaskMock).not.toHaveBeenCalled();
   });
+
+  it.each([
+    {
+      name: "a background request that stalled twice",
+      attempts: 2,
+      lastDispatchOutcome: "background-acknowledged",
+      notice: "queued",
+      calls: 1,
+      dispatches: 1,
+    },
+    {
+      name: "a background request that stalled once",
+      attempts: 1,
+      lastDispatchOutcome: "background-acknowledged",
+      notice: "queued",
+      calls: 0,
+      dispatches: 1,
+    },
+    {
+      name: "another request that stalled twice",
+      attempts: 2,
+      lastDispatchOutcome: null,
+      notice: "queued",
+      calls: 0,
+      dispatches: 1,
+    },
+    {
+      name: "a request something else is working on",
+      attempts: 3,
+      lastDispatchOutcome: null,
+      notice: "busy",
+      calls: 1,
+      dispatches: 0,
+    },
+  ])(
+    "tells the requester about $name only when it is out of tries",
+    async ({ attempts, lastDispatchOutcome, notice, calls, dispatches }) => {
+      queueIntegrationFailureNoticeMock.mockResolvedValue(notice);
+      const { retryStuckPendingTasks } = await loadRetryJob();
+      executeMock
+        .mockResolvedValueOnce({
+          rows: [
+            {
+              id: "task-stalled",
+              platform: "slack",
+              external_thread_id: "slack:team:C123:1",
+              status: "processing",
+              attempts,
+              updated_at: 10,
+              last_dispatch_outcome: lastDispatchOutcome,
+            },
+          ],
+        })
+        .mockResolvedValue({ rows: [], rowCount: 1 });
+
+      const result = await retryStuckPendingTasks("https://app.test");
+
+      expect(queueIntegrationFailureNoticeMock).toHaveBeenCalledTimes(calls);
+      expect(dispatchPendingTaskMock).toHaveBeenCalledTimes(dispatches);
+      expect(result.markedFailed).toBe(0);
+    },
+  );
 
   it("uses a shorter processing-stuck cutoff on serverless hosts", async () => {
     vi.stubEnv("NETLIFY", "true");

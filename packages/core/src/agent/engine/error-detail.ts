@@ -81,6 +81,24 @@ export const PROVIDER_TRANSIENT_REJECTION_ERROR_CODE =
 
 export const PROVIDER_RATE_LIMITED_ERROR_CODE = "provider_rate_limited";
 
+const STUDIO_LIMIT_PATTERN =
+  /^(?:Error: )?(?:(Daily credit limit reached\.)|This workspace's monthly credit limit is reached\.)/;
+
+/**
+ * Design's Studio credit cap. Its 429 body can arrive coded as plain
+ * `rate_limited` (the status fallback), so it is recognised by its
+ * server-authored text.
+ */
+export function studioLimitKind(text: string): "daily" | "monthly" | null {
+  const match = STUDIO_LIMIT_PATTERN.exec(text);
+  if (!match) return null;
+  return match[1] ? "daily" : "monthly";
+}
+
+export function isStudioLimitMessage(text: string): boolean {
+  return studioLimitKind(text) !== null;
+}
+
 export function isCreditsLimitErrorCode(errorCode?: string): boolean {
   const code = errorCode?.trim().toLowerCase();
   return code === "http_402" || code?.startsWith("credits-limit") === true;
@@ -196,18 +214,13 @@ export function isBareProviderRejectionMessage(message: string): boolean {
   );
 }
 
-const BUILDER_GATEWAY_ERROR_ID_PATTERN = /\berror id:\s*([0-9a-f]+)\b/i;
-const BUILDER_GATEWAY_ERROR_ID_MIN_CHARS = 8;
-const BUILDER_GATEWAY_ERROR_PREFIX_PATTERN =
-  /^sorry,\s+(?:we ran into an issue processing your request|this was caused by an internal error)\b/i;
+// Anchored at both ends: appended text can name a rejected request, which must
+// not be read as a retryable internal error.
+const BUILDER_GATEWAY_INTERNAL_ERROR_PATTERN =
+  /^sorry,\s+(?:we ran into an issue processing your request|this was caused by an internal error)\.\s*error id:\s*[0-9a-f]{8,}$/i;
 
 export function isBuilderGatewayInternalErrorMessage(message: string): boolean {
-  const match = BUILDER_GATEWAY_ERROR_ID_PATTERN.exec(message);
-  return (
-    BUILDER_GATEWAY_ERROR_PREFIX_PATTERN.test(message) &&
-    match !== null &&
-    match[1].length >= BUILDER_GATEWAY_ERROR_ID_MIN_CHARS
-  );
+  return BUILDER_GATEWAY_INTERNAL_ERROR_PATTERN.test(message.trim());
 }
 
 export function isGenericInternalServerErrorMessage(message: string): boolean {
@@ -221,16 +234,14 @@ export function canonicalizeBuilderGatewayErrorCode(
   message: string,
 ): string | undefined {
   const normalizedCode = code?.trim().toLowerCase();
-  const genericInternalError = isGenericInternalServerErrorMessage(message);
-  const builderInternalError =
-    (code === undefined || code === "provider_internal_error") &&
+  const internalError =
+    isGenericInternalServerErrorMessage(message) ||
     isBuilderGatewayInternalErrorMessage(message);
-  return builderInternalError ||
-    (genericInternalError &&
-      (normalizedCode === undefined ||
-        normalizedCode === "provider_internal_error" ||
-        normalizedCode === "invalid_request" ||
-        normalizedCode === "invalid_request_error"))
+  return internalError &&
+    (normalizedCode === undefined ||
+      normalizedCode === "provider_internal_error" ||
+      normalizedCode === "invalid_request" ||
+      normalizedCode === "invalid_request_error")
     ? BUILDER_GATEWAY_INTERNAL_ERROR_CODE
     : code;
 }
@@ -261,6 +272,8 @@ const PROVIDER_ATTACHMENT_REJECTION_PATTERN =
 // image they refused. Specific enough to classify without a status code.
 const PROVIDER_IMAGE_REJECTION_PATTERN =
   /\bimage exceeds \d+(?:\.\d+)?\s*mb\b|\b(?:could not|unable to) process (?:the )?(?:input )?image\b|\binvalid image\b|\bunsupported image\b|\bimage (?:is )?too (?:large|big)\b|\bprovided image is not valid\b/i;
+const PROVIDER_ATTACHMENT_DOWNLOAD_FAILURE_PATTERN =
+  /\bfailed to download (?:the )?(?:file|image)\b/i;
 
 export function isInvalidAttachmentProviderMessage(message: string): boolean {
   if (PROVIDER_IMAGE_REJECTION_PATTERN.test(message)) return true;
@@ -273,6 +286,31 @@ export function isInvalidAttachmentProviderMessage(message: string): boolean {
     }
   }
   return false;
+}
+
+function isInvalidAttachmentProviderError(
+  error: { message?: unknown; data?: unknown } | null,
+): boolean {
+  if (
+    typeof error?.message === "string" &&
+    isInvalidAttachmentProviderMessage(error.message)
+  ) {
+    return true;
+  }
+  if (error?.data === null || typeof error?.data !== "object") return false;
+  const providerError = (error.data as { error?: unknown }).error;
+  if (providerError === null || typeof providerError !== "object") return false;
+  const details = providerError as {
+    code?: unknown;
+    message?: unknown;
+    param?: unknown;
+  };
+  return (
+    details.code === "invalid_value" &&
+    details.param === "url" &&
+    typeof details.message === "string" &&
+    PROVIDER_ATTACHMENT_DOWNLOAD_FAILURE_PATTERN.test(details.message)
+  );
 }
 
 export function extractRetryAfterMs(err: unknown): number | undefined {
@@ -330,6 +368,10 @@ function wrappedHttpStatus(err: unknown): number | undefined {
   return undefined;
 }
 
+// A 429 from our own daily cap must not be retagged `http_429`: the client
+// renders that as a provider rate limit and hides the reset time.
+export const AN_STUDIO_LIMIT_ERROR_CODE = "an_studio_limit_reached";
+
 export function classifyProviderError(
   err: unknown,
   timedOut = false,
@@ -341,6 +383,7 @@ export function classifyProviderError(
     statusCode?: unknown;
     isRetryable?: unknown;
     message?: unknown;
+    data?: unknown;
   } | null;
 
   const statusCode =
@@ -350,8 +393,7 @@ export function classifyProviderError(
 
   const invalidAttachment =
     (statusCode === 400 || statusCode === 422) &&
-    typeof providerError?.message === "string" &&
-    isInvalidAttachmentProviderMessage(providerError.message);
+    isInvalidAttachmentProviderError(providerError);
 
   const described = describeErrorWithCauses(err);
   const isConnectionError =
@@ -383,6 +425,14 @@ export function classifyProviderError(
         : undefined;
 
   const retryAfterMs = extractRetryAfterMs(err);
+
+  const explicitCode = (err as { errorCode?: unknown } | null)?.errorCode;
+  if (explicitCode === AN_STUDIO_LIMIT_ERROR_CODE) {
+    return {
+      errorCode: explicitCode,
+      ...(statusCode !== undefined ? { statusCode } : {}),
+    };
+  }
 
   return {
     // Tag every known status as `http_<status>` (not just 401) so a rate limit

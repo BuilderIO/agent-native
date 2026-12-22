@@ -41,7 +41,7 @@ import {
 
 const HOME_IMPORT_FORMATS = [FIGMA_IMPORT_FORMAT];
 
-export function HomeImportButton() {
+export function useHomeImport() {
   const t = useT();
   const navigate = useNavigate();
   const create = useActionMutation("create-design");
@@ -166,28 +166,43 @@ export function HomeImportButton() {
       setBusy(false);
     }
   };
+  const input = (
+    <input
+      ref={fileInput}
+      type="file"
+      accept={importFormatsAccept(HOME_IMPORT_FORMATS)}
+      hidden
+      aria-label={t("home.figmaFile")}
+      onChange={(event) => {
+        const file = event.currentTarget.files?.[0];
+        event.currentTarget.value = "";
+        void importFile(file);
+      }}
+    />
+  );
+  return { pickFile, busy, input };
+}
+
+export function HomeImportButton({
+  variant = "surface",
+  size = "md",
+}: {
+  variant?: "surface" | "outline";
+  size?: "sm" | "md";
+} = {}) {
+  const t = useT();
+  const { pickFile, busy, input } = useHomeImport();
   return (
     <>
-      <input
-        ref={fileInput}
-        type="file"
-        accept={importFormatsAccept(HOME_IMPORT_FORMATS)}
-        hidden
-        aria-label={t("home.figmaFile")}
-        onChange={(event) => {
-          const file = event.currentTarget.files?.[0];
-          event.currentTarget.value = "";
-          void importFile(file);
-        }}
-      />
+      {input}
       <Tooltip>
         <TooltipTrigger
           render={
             <Button
               type="button"
-              variant="surface"
+              variant={variant}
               color="gray"
-              size="md"
+              size={size}
               disabled={busy}
               aria-label={t("home.import")}
               onClick={pickFile}

@@ -1,0 +1,30 @@
+<svg width="640" height="360" viewBox="0 0 640 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_1_2)">
+<path d="M640 0H0V360H640V0Z" fill="#E4E9E4"/>
+<path d="M554 32H86C73.8497 32 64 41.8497 64 54V306C64 318.15 73.8497 328 86 328H554C566.15 328 576 318.15 576 306V54C576 41.8497 566.15 32 554 32Z" fill="white"/>
+<path d="M109 96C120.046 96 129 87.0457 129 76C129 64.9543 120.046 56 109 56C97.9543 56 89 64.9543 89 76C89 87.0457 97.9543 96 109 96Z" fill="#D6F357"/>
+<path d="M96 81L106 68L113 76L118 72L125 81H96Z" fill="#133C33"/>
+<text fill="#133C33" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="19" font-weight="bold" letter-spacing="0em"><tspan x="142" y="81.4091">FERN RAIL</tspan></text>
+<text fill="#133C33" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="14" letter-spacing="0em"><tspan x="460" y="80.5909">ONE WAY</tspan></text>
+<text fill="#133C33" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="38" font-weight="bold" letter-spacing="0em"><tspan x="94" y="146.818">Portland</tspan></text>
+<path d="M282 135H354M344 145L354 135L344 125" stroke-width="3" stroke="#133C33"/>
+<text fill="#133C33" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="38" font-weight="bold" letter-spacing="0em"><tspan x="406" y="146.818">Seattle</tspan></text>
+<text fill="#133C33" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="18" letter-spacing="0em"><tspan x="96" y="183.545">08:20 AM</tspan></text>
+<text fill="#133C33" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="18" letter-spacing="0em"><tspan x="410" y="183.545">11:50 AM</tspan></text>
+<path d="M64 218H576Z" fill="#133C33"/>
+<path d="M64 218H66.9767M576 218H573.023M72.9302 218H78.8837M84.8372 218H90.7907M96.7442 218H102.698M108.651 218H114.605M120.558 218H126.512M132.465 218H138.419M144.372 218H150.326M156.279 218H162.233M168.186 218H174.14M180.093 218H186.047M192 218H197.954M203.907 218H209.86M215.814 218H221.767M227.721 218H233.674M239.628 218H245.581M251.535 218H257.488M263.442 218H269.395M275.349 218H281.302M287.256 218H293.209M299.163 218H305.116M311.07 218H317.023M322.977 218H328.93M334.884 218H340.837M346.791 218H352.744M358.698 218H364.651M370.605 218H376.558M382.512 218H388.465M394.419 218H400.372M406.326 218H412.279M418.233 218H424.186M430.14 218H436.093M442.047 218H448M453.954 218H459.907M465.861 218H471.814M477.768 218H483.721M489.675 218H495.628M501.582 218H507.535M513.489 218H519.442M525.396 218H531.349M537.302 218H543.256M549.209 218H555.163M561.116 218H567.07" stroke-width="2" stroke="#9CAEA8"/>
+<path d="M64 230C70.6274 230 76 224.627 76 218C76 211.373 70.6274 206 64 206C57.3726 206 52 211.373 52 218C52 224.627 57.3726 230 64 230Z" fill="#E4E9E4"/>
+<path d="M576 230C582.627 230 588 224.627 588 218C588 211.373 582.627 206 576 206C569.373 206 564 211.373 564 218C564 224.627 569.373 230 576 230Z" fill="#E4E9E4"/>
+<text fill="#133C33" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="13" letter-spacing="0em"><tspan x="96" y="257.727">COACH</tspan></text>
+<text fill="#133C33" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="26" letter-spacing="0em"><tspan x="96" y="291.955">04</tspan></text>
+<text fill="#133C33" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="13" letter-spacing="0em"><tspan x="207" y="257.727">SEAT</tspan></text>
+<text fill="#133C33" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="26" letter-spacing="0em"><tspan x="207" y="291.955">12A</tspan></text>
+<path d="M519 249H392C378.193 249 367 260.193 367 274C367 287.807 378.193 299 392 299H519C532.807 299 544 287.807 544 274C544 260.193 532.807 249 519 249Z" fill="#133C33"/>
+<text fill="white" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="17" letter-spacing="0em"><tspan x="399" y="279.682">Show ticket</tspan></text>
+</g>
+<defs>
+<clipPath id="clip0_1_2">
+<rect width="640" height="360" fill="white"/>
+</clipPath>
+</defs>
+</svg>

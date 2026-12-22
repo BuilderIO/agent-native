@@ -4,6 +4,8 @@ import {
   type LocaleCode,
 } from "../localization/shared.js";
 
+export const AUTH_SIGNUP_VERIFIED_EMAIL_REQUIRED_CODE =
+  "SIGNUP_VERIFIED_EMAIL_REQUIRED";
 export const AUTH_SIGNUP_INVITE_ONLY_CODE = "INVITE_ONLY";
 
 /**
@@ -27,6 +29,7 @@ export function signupDomainNotAllowedMessage(
 
 export interface NativeAuthCopy {
   googleButton: string;
+  chatgptButton: string;
   ssoButton: string;
   ssoEmailPlaceholder: string;
   ssoFailed: string;
@@ -42,6 +45,8 @@ export interface NativeAuthCopy {
   emailPlaceholder: string;
   builderSignupDisclosure: string;
   builderSignupNewAccountDisclosure: string;
+  /** Joins the app's terms to Builder's in one sentence; English only. */
+  builderSignupCombinedPrefix?: string;
   legalPrefix: string;
   legalTerms: string;
   legalConnector: string;
@@ -55,6 +60,7 @@ export interface NativeAuthCopy {
   magicLinkSent: string;
   magicLinkSentCopy: string;
   magicLinkFailed: string;
+  signupVerifiedEmailRequired: string;
   signupInviteOnly: string;
   usePasswordInstead: string;
   backToMagicLink: string;
@@ -92,7 +98,8 @@ const TWO_FACTOR_COPY = {
 export const NATIVE_AUTH_COPY: Record<LocaleCode, NativeAuthCopy> = {
   "en-US": {
     ...TWO_FACTOR_COPY,
-    googleButton: "Sign in with Google",
+    googleButton: "Continue with Google",
+    chatgptButton: "Continue with ChatGPT",
     ssoButton: "Continue with SSO",
     ssoEmailPlaceholder: "Work email",
     ssoFailed: "No SSO provider was found for that email.",
@@ -111,6 +118,7 @@ export const NATIVE_AUTH_COPY: Record<LocaleCode, NativeAuthCopy> = {
       "You also create a Builder.io account and agree to Builder’s",
     builderSignupNewAccountDisclosure:
       "If you’re new, you also create a Builder.io account and agree to Builder’s",
+    builderSignupCombinedPrefix: "and Builder.io’s",
     legalPrefix: "By signing up, you accept our",
     legalTerms: "Terms",
     legalConnector: "and",
@@ -125,6 +133,8 @@ export const NATIVE_AUTH_COPY: Record<LocaleCode, NativeAuthCopy> = {
     magicLinkSentCopy: "We sent a secure sign-in link to",
     magicLinkFailed:
       "We couldn't send a sign-in link. Check your email and try again.",
+    signupVerifiedEmailRequired:
+      "This workspace requires a verified email address. Ask your administrator how to sign in.",
     signupInviteOnly:
       "This workspace is invite-only. Ask an administrator for an invitation.",
     usePasswordInstead: "Use a password instead",
@@ -143,7 +153,8 @@ export const NATIVE_AUTH_COPY: Record<LocaleCode, NativeAuthCopy> = {
   },
   "zh-CN": {
     ...TWO_FACTOR_COPY,
-    googleButton: "使用 Google 登录",
+    googleButton: "使用 Google 继续",
+    chatgptButton: "使用 ChatGPT 继续",
     ssoButton: "使用 SSO 继续",
     ssoEmailPlaceholder: "工作邮箱",
     ssoFailed: "未找到该邮箱对应的 SSO 提供商。",
@@ -174,6 +185,8 @@ export const NATIVE_AUTH_COPY: Record<LocaleCode, NativeAuthCopy> = {
     magicLinkSent: "检查你的邮箱",
     magicLinkSentCopy: "我们已向以下邮箱发送安全登录链接：",
     magicLinkFailed: "无法发送登录链接。",
+    signupVerifiedEmailRequired:
+      "此工作区要求使用已验证的电子邮箱地址。请向管理员咨询如何登录。",
     signupInviteOnly: "此工作区仅限受邀用户访问。请联系管理员获取邀请。",
     usePasswordInstead: "改用密码",
     backToMagicLink: "改用登录链接",
@@ -191,7 +204,8 @@ export const NATIVE_AUTH_COPY: Record<LocaleCode, NativeAuthCopy> = {
   },
   "zh-TW": {
     ...TWO_FACTOR_COPY,
-    googleButton: "使用 Google 登入",
+    googleButton: "使用 Google 繼續",
+    chatgptButton: "使用 ChatGPT 繼續",
     ssoButton: "使用 SSO 繼續",
     ssoEmailPlaceholder: "工作電子郵件",
     ssoFailed: "找不到該電子郵件對應的 SSO 提供者。",
@@ -222,6 +236,8 @@ export const NATIVE_AUTH_COPY: Record<LocaleCode, NativeAuthCopy> = {
     magicLinkSent: "檢查你的電子郵件",
     magicLinkSentCopy: "我們已向以下電子郵件寄送安全登入連結：",
     magicLinkFailed: "無法寄送登入連結。",
+    signupVerifiedEmailRequired:
+      "此工作區要求使用已驗證的電子郵件地址。請向管理員詢問如何登入。",
     signupInviteOnly: "此工作區僅限受邀使用者存取。請聯絡管理員取得邀請。",
     usePasswordInstead: "改用密碼",
     backToMagicLink: "改用登入連結",
@@ -239,7 +255,8 @@ export const NATIVE_AUTH_COPY: Record<LocaleCode, NativeAuthCopy> = {
   },
   "es-ES": {
     ...TWO_FACTOR_COPY,
-    googleButton: "Iniciar sesión con Google",
+    googleButton: "Continuar con Google",
+    chatgptButton: "Continuar con ChatGPT",
     ssoButton: "Continuar con SSO",
     ssoEmailPlaceholder: "Correo de trabajo",
     ssoFailed: "No se encontró un proveedor SSO para ese correo.",
@@ -272,6 +289,8 @@ export const NATIVE_AUTH_COPY: Record<LocaleCode, NativeAuthCopy> = {
     magicLinkSent: "Revisa tu email",
     magicLinkSentCopy: "Enviamos un enlace seguro a",
     magicLinkFailed: "No se pudo enviar el enlace de inicio de sesión.",
+    signupVerifiedEmailRequired:
+      "Este espacio de trabajo requiere una dirección de correo verificada. Pregunta al administrador cómo iniciar sesión.",
     signupInviteOnly:
       "Este espacio de trabajo es solo por invitación. Pide una invitación a un administrador.",
     usePasswordInstead: "Usar una contraseña",
@@ -290,7 +309,8 @@ export const NATIVE_AUTH_COPY: Record<LocaleCode, NativeAuthCopy> = {
   },
   "fr-FR": {
     ...TWO_FACTOR_COPY,
-    googleButton: "Se connecter avec Google",
+    googleButton: "Continuer avec Google",
+    chatgptButton: "Continuer avec ChatGPT",
     ssoButton: "Continuer avec SSO",
     ssoEmailPlaceholder: "E-mail professionnel",
     ssoFailed: "Aucun fournisseur SSO n'a été trouvé pour cet e-mail.",
@@ -322,6 +342,8 @@ export const NATIVE_AUTH_COPY: Record<LocaleCode, NativeAuthCopy> = {
     magicLinkSent: "Vérifiez votre e-mail",
     magicLinkSentCopy: "Nous avons envoyé un lien sécurisé à",
     magicLinkFailed: "Impossible d'envoyer le lien de connexion.",
+    signupVerifiedEmailRequired:
+      "Cet espace de travail nécessite une adresse e-mail vérifiée. Demandez à votre administrateur comment vous connecter.",
     signupInviteOnly:
       "Cet espace de travail est accessible uniquement sur invitation. Demandez une invitation à un administrateur.",
     usePasswordInstead: "Utiliser un mot de passe",
@@ -340,7 +362,8 @@ export const NATIVE_AUTH_COPY: Record<LocaleCode, NativeAuthCopy> = {
   },
   "de-DE": {
     ...TWO_FACTOR_COPY,
-    googleButton: "Mit Google anmelden",
+    googleButton: "Mit Google fortfahren",
+    chatgptButton: "Mit ChatGPT fortfahren",
     ssoButton: "Mit SSO fortfahren",
     ssoEmailPlaceholder: "Arbeits-E-Mail",
     ssoFailed: "Für diese E-Mail wurde kein SSO-Anbieter gefunden.",
@@ -373,6 +396,8 @@ export const NATIVE_AUTH_COPY: Record<LocaleCode, NativeAuthCopy> = {
     magicLinkSent: "Prüfe deine E-Mail",
     magicLinkSentCopy: "Wir haben einen sicheren Anmeldelink gesendet an",
     magicLinkFailed: "Anmeldelink konnte nicht gesendet werden.",
+    signupVerifiedEmailRequired:
+      "Für diesen Arbeitsbereich ist eine bestätigte E-Mail-Adresse erforderlich. Frage deinen Administrator, wie du dich anmelden kannst.",
     signupInviteOnly:
       "Dieser Arbeitsbereich ist nur auf Einladung zugänglich. Bitte einen Administrator um eine Einladung.",
     usePasswordInstead: "Stattdessen Passwort verwenden",
@@ -391,7 +416,8 @@ export const NATIVE_AUTH_COPY: Record<LocaleCode, NativeAuthCopy> = {
   },
   "ja-JP": {
     ...TWO_FACTOR_COPY,
-    googleButton: "Google でサインイン",
+    googleButton: "Google で続行",
+    chatgptButton: "ChatGPT で続行",
     ssoButton: "SSO で続行",
     ssoEmailPlaceholder: "仕事用メールアドレス",
     ssoFailed:
@@ -425,6 +451,8 @@ export const NATIVE_AUTH_COPY: Record<LocaleCode, NativeAuthCopy> = {
     magicLinkSent: "メールを確認してください",
     magicLinkSentCopy: "安全なサインインリンクを送信しました：",
     magicLinkFailed: "サインインリンクを送信できませんでした。",
+    signupVerifiedEmailRequired:
+      "このワークスペースには確認済みのメールアドレスが必要です。ログイン方法は管理者にお問い合わせください。",
     signupInviteOnly:
       "このワークスペースは招待制です。管理者に招待を依頼してください。",
     usePasswordInstead: "パスワードを使用する",
@@ -444,7 +472,8 @@ export const NATIVE_AUTH_COPY: Record<LocaleCode, NativeAuthCopy> = {
   },
   "ko-KR": {
     ...TWO_FACTOR_COPY,
-    googleButton: "Google로 로그인",
+    googleButton: "Google로 계속",
+    chatgptButton: "ChatGPT로 계속",
     ssoButton: "SSO로 계속",
     ssoEmailPlaceholder: "회사 이메일",
     ssoFailed: "해당 이메일에 대한 SSO 제공업체를 찾을 수 없습니다.",
@@ -476,6 +505,8 @@ export const NATIVE_AUTH_COPY: Record<LocaleCode, NativeAuthCopy> = {
     magicLinkSent: "이메일을 확인하세요",
     magicLinkSentCopy: "안전한 로그인 링크를 보냈습니다:",
     magicLinkFailed: "로그인 링크를 보낼 수 없습니다.",
+    signupVerifiedEmailRequired:
+      "이 워크스페이스에는 인증된 이메일 주소가 필요합니다. 로그인 방법은 관리자에게 문의하세요.",
     signupInviteOnly:
       "이 워크스페이스는 초대받은 사용자만 이용할 수 있습니다. 관리자에게 초대를 요청하세요.",
     usePasswordInstead: "비밀번호 사용",
@@ -494,7 +525,8 @@ export const NATIVE_AUTH_COPY: Record<LocaleCode, NativeAuthCopy> = {
   },
   "pt-BR": {
     ...TWO_FACTOR_COPY,
-    googleButton: "Entrar com Google",
+    googleButton: "Continuar com Google",
+    chatgptButton: "Continuar com ChatGPT",
     ssoButton: "Continuar com SSO",
     ssoEmailPlaceholder: "E-mail de trabalho",
     ssoFailed: "Nenhum provedor SSO foi encontrado para esse e-mail.",
@@ -526,6 +558,8 @@ export const NATIVE_AUTH_COPY: Record<LocaleCode, NativeAuthCopy> = {
     magicLinkSent: "Confira seu email",
     magicLinkSentCopy: "Enviamos um link seguro para",
     magicLinkFailed: "Não foi possível enviar o link de acesso.",
+    signupVerifiedEmailRequired:
+      "Este espaço de trabalho exige um endereço de e-mail verificado. Pergunte ao administrador como entrar.",
     signupInviteOnly:
       "Este espaço de trabalho é somente para convidados. Peça um convite a um administrador.",
     usePasswordInstead: "Usar uma senha",
@@ -544,7 +578,8 @@ export const NATIVE_AUTH_COPY: Record<LocaleCode, NativeAuthCopy> = {
   },
   "hi-IN": {
     ...TWO_FACTOR_COPY,
-    googleButton: "Google से साइन इन करें",
+    googleButton: "Google के साथ जारी रखें",
+    chatgptButton: "ChatGPT के साथ जारी रखें",
     ssoButton: "SSO के साथ जारी रखें",
     ssoEmailPlaceholder: "कार्य ईमेल",
     ssoFailed: "इस ईमेल के लिए कोई SSO प्रदाता नहीं मिला।",
@@ -576,6 +611,8 @@ export const NATIVE_AUTH_COPY: Record<LocaleCode, NativeAuthCopy> = {
     magicLinkSent: "अपना ईमेल देखें",
     magicLinkSentCopy: "हमने सुरक्षित साइन-इन लिंक यहां भेजा है:",
     magicLinkFailed: "साइन-इन लिंक नहीं भेजा जा सका।",
+    signupVerifiedEmailRequired:
+      "इस वर्कस्पेस के लिए पुष्टि किया हुआ ईमेल पता ज़रूरी है। साइन इन करने का तरीका अपने एडमिन से पूछें।",
     signupInviteOnly:
       "यह वर्कस्पेस केवल आमंत्रण से उपलब्ध है। आमंत्रण के लिए किसी व्यवस्थापक से संपर्क करें।",
     usePasswordInstead: "पासवर्ड का उपयोग करें",
@@ -594,7 +631,8 @@ export const NATIVE_AUTH_COPY: Record<LocaleCode, NativeAuthCopy> = {
   },
   "ar-SA": {
     ...TWO_FACTOR_COPY,
-    googleButton: "تسجيل الدخول باستخدام Google",
+    googleButton: "المتابعة باستخدام Google",
+    chatgptButton: "المتابعة باستخدام ChatGPT",
     ssoButton: "المتابعة باستخدام SSO",
     ssoEmailPlaceholder: "البريد الإلكتروني للعمل",
     ssoFailed: "لم يتم العثور على موفر SSO لهذا البريد الإلكتروني.",
@@ -625,6 +663,8 @@ export const NATIVE_AUTH_COPY: Record<LocaleCode, NativeAuthCopy> = {
     magicLinkSent: "تحقق من بريدك الإلكتروني",
     magicLinkSentCopy: "أرسلنا رابط تسجيل دخول آمنًا إلى",
     magicLinkFailed: "تعذر إرسال رابط تسجيل الدخول.",
+    signupVerifiedEmailRequired:
+      "تتطلب مساحة العمل هذه عنوان بريد إلكتروني تم التحقق منه. اسأل المسؤول عن كيفية تسجيل الدخول.",
     signupInviteOnly:
       "مساحة العمل هذه متاحة بالدعوة فقط. اطلب دعوة من أحد المسؤولين.",
     usePasswordInstead: "استخدام كلمة مرور بدلًا من ذلك",

@@ -1,0 +1,54 @@
+app	28.1.0
+check-1layer.psd	open	101	55	2
+check-1layer.psd	export
+check-2layers.psd	open	101	55	3
+check-2layers.psd	export
+check-300dpi.psd	open	100	150	4
+check-300dpi.psd	unsupported bit depth for PNG
+check-adjustment-mask.psd	open	512	512	3
+check-adjustment-mask.psd	export
+check-adjustment_clipping.psd	open	200	200	8
+check-adjustment_clipping.psd	export
+check-artboard.psd	open	1154	1061	1
+check-artboard.psd	export
+check-blend-and-clipping.psd	open	512	512	14
+check-blend-and-clipping.psd	export
+check-brightnesscontrast_rgb.psd	open	200	200	8
+check-brightnesscontrast_rgb.psd	export
+check-clipping-mask.psd	open	360	200	2
+check-clipping-mask.psd	export
+check-curves_rgb.psd	open	200	200	8
+check-curves_rgb.psd	export
+check-exposure_rgb.psd	open	200	200	8
+check-exposure_rgb.psd	export
+check-huesaturation_rgb.psd	open	200	200	7
+check-huesaturation_rgb.psd	export
+check-invert_rgb.psd	open	200	200	3
+check-invert_rgb.psd	export
+check-levels_rgb.psd	open	200	200	8
+check-levels_rgb.psd	export
+check-masks.psd	open	640	1394	10
+check-masks.psd	export
+check-opacity-fill.psd	open	32	32	2
+check-opacity-fill.psd	export
+check-patterns.psd	open	256	256	14
+check-patterns.psd	export
+check-pen-text.psd	open	300	300	6
+check-pen-text.psd	unsupported bit depth for PNG
+check-placedLayer.psd	open	256	256	5
+check-placedLayer.psd	export
+check-semi-transparent-layers.psd	open	100	100	2
+check-semi-transparent-layers.psd	export
+check-smart-object-v8.psd	open	16	16	3
+check-smart-object-v8.psd	export
+check-stroke-center.psd	open	100	100	3
+check-stroke-center.psd	export
+check-text.psd	open	400	400	3
+check-text.psd	export
+check-threshold_rgb.psd	open	200	200	7
+check-threshold_rgb.psd	export
+check-transparentbg-gimp.psd	open	40	40	2
+check-transparentbg-gimp.psd	export
+check-vector-mask.psd	open	100	150	5
+check-vector-mask.psd	unsupported bit depth for PNG
+DONE

@@ -1,0 +1,61 @@
+---
+title: "Mod CLI 与 Agent Skills"
+description: "Mod CLI 让你在本地拥有一份开源应用的副本。在终端或使用编码智能体时，可以在 Git 分支上添加功能。"
+---
+
+# Mod CLI 与 Agent Skills
+
+## 设置 Agent Skills {#skills}
+
+在项目中运行一次以下命令，并选择你的编程智能体。
+
+```bash
+npx an-mod skills install
+```
+
+在聊天中输入以下任一命令。智能体会下载指定版本，在单独的 Git 分支上应用模组并启动应用。请只运行你信任的代码。
+
+```text
+/an-mod t3-code simple-sidebar
+/an-mod opencode opencode-diff-bookmarks
+```
+
+## 设置 CLI {#setup}
+
+Node.js ≥ 22.18 · Git · T3 Code (Node.js 26.14.0, pnpm 12.26.0) · OpenCode (Bun 1.4.4)
+
+```bash
+npx an-mod@latest t3-code simple-sidebar
+```
+
+使用 `--plan` 预览更改，用 `--dir <parent>` 指定父目录，用 `--foreground` 等待应用退出。
+
+## 试用 Paste table {#paste-table}
+
+Excalidraw · Node.js 22.18+ (22.x) · Yarn Classic 1.22.22
+
+运行脚本前请先查看 [Excalidraw 源码](https://github.com/excalidraw/excalidraw)。
+
+```bash
+npx an-mod install excalidraw
+npx an-mod find "paste table"
+npx an-mod add excalidraw-paste-table --plan
+```
+
+在计划中检查目标、文件和基线。符合预期后，应用补丁并启动结果。
+
+```bash
+npx an-mod add excalidraw-paste-table
+npx an-mod open excalidraw
+```
+
+复制两行单元格，把它们粘贴到画布上并选择**表格**。编辑一个单元格以确认表格可用。要撤销上一次更改，请运行 `npx an-mod rollback --repo excalidraw`。
+
+## 其他技能
+
+| 在聊天中尝试                                                       | 智能体的操作                                                 |
+| ------------------------------------------------------------------ | ------------------------------------------------------------ |
+| [`/an-install excalidraw`](/docs/mod-cli-install/)                 | 准备可编辑的 Excalidraw 副本并显示其路径。                   |
+| [`/an-mod-search paste table`](/docs/mod-cli-stack/)               | 查找 Paste table 并检查是否提供源码补丁。                    |
+| [`/an-mod-add excalidraw-paste-table`](/docs/mod-cli-stack/#stack) | 在单独的分支上应用补丁并显示差异。                           |
+| [`/an-mod-publish my-mod`](/docs/mod-cli-publish/)                 | 将更改打包为 `my-mod` 并预览发布位置。推送前需要你明确授权。 |
