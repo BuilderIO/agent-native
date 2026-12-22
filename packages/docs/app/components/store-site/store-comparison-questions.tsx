@@ -384,8 +384,8 @@ const questions: Partial<Record<string, Question[]>> = {
     [
       "Can I open my Figma files in FigCraft or OpenPencil?",
       "**Both command-line importers read all 25 local .fig files we tried.** Check the details before moving a project. FigCraft straightened curved lettering and OpenPencil lost part of a shield. In a separate test, the FigCraft browser editor couldn’t open an 85.7 MB design kit.",
-      "Compare the imported designs",
-      "#file-compatibility",
+      "Check .fig support",
+      "#matrix-fig",
     ],
     [
       "Will my components still work if I go back to Figma?",
