@@ -25,7 +25,7 @@ export const opencode: AppGuide = {
       "**It’s only as good as the model you pick.** Some people say local models make mistakes or run too slowly. The free ones are offered for a limited time, and about half may use your data to improve the model.",
       "**It edits files before you’ve set any limits.** OpenCode doesn’t ask first unless you tell it to. Undo only works in a Git project and skips new files over 2 MB, so set your permissions early. Claude Code’s undo has gaps too, but it reviews risky actions first.",
       "**Version 2 lost some fans.** Some people who used OpenCode every day found the new version buggy or cluttered, and a few of them left.",
-      "**It has no cloud schedule of its own.** OpenCode’s own scheduler only works on a computer that’s switched on. Claude Code can also run scheduled jobs in the cloud while yours is off.",
+      "**We couldn’t confirm a way to run scheduled jobs with your computer off.** OpenCode’s own scheduler only works on a computer that’s switched on. Claude Code can also run scheduled jobs in the cloud while yours is off.",
     ],
   },
   window: {
@@ -43,7 +43,7 @@ export const opencode: AppGuide = {
   snag: "OpenCode’s rough patch is version 2. Some people who used it every day found the new one buggy or cluttered, and a few left. It also edits files without asking when you first open it, so set your permissions before you point it at work you care about. Claude Code doesn’t ask about every edit either, but it reviews risky actions first.",
   comparison: "Features: can OpenCode replace Claude Code?",
   tradeoff:
-    "Yes, for most work on your own computer. OpenCode has the things people build habits around in Claude Code: project instructions, skills, helper agents and undo. **What you gain is a free choice of models. What you give up is a built-in way to schedule work in the cloud.** OpenCode can run a job every morning, but only on a computer that’s switched on. The other route is a GitHub Actions job that you set up yourself.",
+    "Yes, for most work on your own computer. OpenCode has the things people build habits around in Claude Code: project instructions, skills, helper agents and undo. **What you gain is a free choice of models. What you give up is Claude Code’s cloud schedule.** OpenCode can run a job every morning, but only on a computer that’s switched on.",
   stories: [
     {
       kind: "story",
@@ -244,7 +244,7 @@ export const opencode: AppGuide = {
   takeaway:
     "**Switch to OpenCode if you want to choose your model**, keep code on your own computer, or stop paying for a plan you barely use. **Stay with Claude Code if you’re happy with Claude**, or count on jobs that run in the cloud while your computer is off. If you’re unsure, try one of OpenCode’s free models on a public project for a week. One thing to know: a Claude model wrote this review, and the company behind Claude also makes Claude Code.",
   feedback:
-    "OpenCode’s grades cover features, development and user feedback. Speed isn’t graded yet, so there’s no overall grade. Development is the share of the last 12 full months that brought a finished release. Compatibility doesn’t apply, because both work on the same ordinary files. How good the code is depends on the model, so it isn’t part of any grade. Features come from each maker’s documentation.",
+    "OpenCode’s grades cover development and user feedback. Features and speed aren’t graded yet, so there’s no overall grade. Development is the share of the last 12 full months that brought a finished release. Compatibility doesn’t apply, because both work on the same ordinary files. How good the code is depends on the model, so it isn’t part of any grade. Features come from each maker’s documentation.",
   original: "claude-code",
   studies: {},
   questions: [
