@@ -5580,7 +5580,7 @@ const reports: Partial<Record<string, Report>> = {
           { label: "Hacker News", counts: [23, 10, 12] },
           { label: "Blog", counts: [1, 2, 0] },
           { label: "Capterra", counts: [1, 2, 0] },
-          { label: "TrustRadius", counts: [1, 0, 0] },
+          { label: "TrustRadius", counts: [0, 1, 0] },
         ],
         takeaway:
           "People used **precise alignment and reusable stencils** to draw diagrams and wireframes. Some exchanged Visio files without losing the layout. Others saw text shift or shapes change during import. These Mac reports span 2006 to 2026, so older accounts may describe behavior that has since changed.",
