@@ -13,6 +13,7 @@ import type { ActiveRun } from "./run-manager.js";
 let pglite: Awaited<ReturnType<typeof createTestPglite>>;
 let failAbortConfirmation = false;
 let failRelease = false;
+let afterAbortConfirmation: null | (() => Promise<unknown>) = null;
 
 function getExecutor(): DbExec {
   return {
@@ -21,13 +22,14 @@ function getExecutor(): DbExec {
         await pglite.exec(input);
         return { rows: [], rowsAffected: 0 };
       }
-      if (
-        failAbortConfirmation &&
-        input.sql.includes("JOIN agent_execution_leases AS lease")
-      ) {
+      const confirmsAbort = input.sql.includes(
+        "JOIN agent_execution_leases AS lease",
+      );
+      if (failAbortConfirmation && confirmsAbort) {
         throw new Error("abort confirmation unavailable");
       }
       const result = await pglite.query(input.sql, input.args ?? []);
+      if (confirmsAbort) await afterAbortConfirmation?.();
       return {
         rows: result.rows,
         rowsAffected: result.affectedRows ?? result.rowCount ?? 0,
@@ -518,6 +520,41 @@ describe("a stopped leased run's completion", () => {
       );
       expect(releaseFailures).toEqual([]);
     } finally {
+      unregister();
+    }
+  });
+
+  it("confirms a durable stop from one read when a later write changes its event", async () => {
+    const runId = "run-stop-event-changes";
+    const releaseFailures: unknown[] = [];
+    const unregister = registerErrorCaptureProvider(
+      "stop-event-changes",
+      (error, context) => {
+        if (context.tags.phase === "execution-lease-release")
+          releaseFailures.push(error);
+      },
+    );
+    const changeEvent = vi.fn(() =>
+      pglite.query(
+        `UPDATE agent_run_events SET event_data = '{"type":"done","reason":"user"}'
+         WHERE run_id = $1 AND seq = (SELECT MAX(seq) FROM agent_run_events WHERE run_id = $1)`,
+        [runId],
+      ),
+    );
+    afterAbortConfirmation = changeEvent;
+    try {
+      await stopOnAnotherServer(
+        {
+          runId,
+          threadId: "thread-stop-event-changes",
+          text: "Shown then hidden",
+        },
+        (run) => seqOfText(run, "Shown "),
+      );
+      expect(changeEvent).toHaveBeenCalled();
+      expect(releaseFailures).toEqual([]);
+    } finally {
+      afterAbortConfirmation = null;
       unregister();
     }
   });

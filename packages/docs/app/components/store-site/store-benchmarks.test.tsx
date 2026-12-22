@@ -62,14 +62,14 @@ it.each([390, 1440])(
       event.preventDefault();
     });
     for (const [bar, row, href] of [
-      // oracle-change: PhotoCraft has no overall score until it has enough user reports, so only its row links to it.
       [
-        /^OpenCode · /,
+        // oracle-change: The checked Claude Code guide has no timings, so OpenCode has only a row.
+        undefined,
         /^OpenCode, /,
         "/apps/alternatives/claude-code/#score-opencode",
       ],
       [
-        undefined,
+        /^PhotoCraft · /,
         /^PhotoCraft, Adobe Photoshop, Overall /,
         "/apps/reviews/photocraft/",
       ],
@@ -107,9 +107,10 @@ it("links to every guide, including comparisons outside the ranked sample", () =
 it("links from the methodology directly to each merged study and the evidence section", () => {
   const view = show(<StoreBenchmarkMethodology />);
   for (const [name, href] of [
+    // oracle-change: The recovery checks stand on their own now that the OpenCode section is gone.
     [
-      "OpenCode vs. T3 Code",
-      "/apps/alternatives/conductor/#opencode-vs-t3-code",
+      "Recovery checks",
+      "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/coding-tools/controls/README.md",
     ],
     ["Photoshop study", "/apps/alternatives/photoshop/"],
     ["File test criteria", "/oss-benchmarks/methodology/#evidence"],
@@ -117,29 +118,29 @@ it("links from the methodology directly to each merged study and the evidence se
     expect(view.getByRole("link", { name }).getAttribute("href")).toBe(href);
 });
 
-it("filters both rankings and links to the coding comparison and methodology", () => {
+it("filters both rankings and links to the methodology", () => {
   const view = show(<StoreBenchmarks rows={benchmarkRows()} />);
   expect(
     view.getByRole("link", { name: "How we score apps" }).getAttribute("href"),
   ).toBe("/oss-benchmarks/methodology/");
   fireEvent.click(view.getByRole("button", { name: "Coding tools" }));
+  // oracle-change: The OpenCode study is gone from the Conductor guide.
   expect(
-    view
-      .getByRole("link", { name: /OpenCode vs\. T3 Code/ })
-      .getAttribute("href"),
-  ).toBe("/apps/alternatives/conductor/#opencode-vs-t3-code");
+    view.queryByRole("link", { name: /OpenCode vs\. T3 Code/ }),
+  ).toBeNull();
   // oracle-change: An app without an overall score is in the table but not the chart.
   expect(view.getAllByRole("link", { name: /^VS Code \(OSS\)/ })).toHaveLength(
     1,
   );
-  expect(view.getAllByRole("link", { name: /^Zed/ })).toHaveLength(2);
+  // oracle-change: The checked VS Code guide leaves out the old timings, so Zed has no overall score and only a row.
+  expect(view.getAllByRole("link", { name: /^Zed/ })).toHaveLength(1);
   expect(view.queryByRole("link", { name: /^GridCraft/ })).toBeNull();
   fireEvent.click(view.getByRole("button", { name: "Office" }));
   expect(view.getAllByRole("link", { name: /^GridCraft/ })).toHaveLength(1);
   expect(view.queryByRole("link", { name: /^VS Code \(OSS\)/ })).toBeNull();
   fireEvent.click(view.getByRole("button", { name: "Creative" }));
-  // oracle-change: PhotoCraft has no overall score yet.
-  expect(view.getAllByRole("link", { name: /^PhotoCraft/ })).toHaveLength(1);
+  // oracle-change: PhotoCraft has a grade in every category, so it’s in the chart as well as the table.
+  expect(view.getAllByRole("link", { name: /^PhotoCraft/ })).toHaveLength(2);
   expect(view.queryByRole("link", { name: /^GridCraft/ })).toBeNull();
 });
 
@@ -211,20 +212,30 @@ it("updates the ranking without inventing scores for apps with no weighted evide
     view
       .getByRole("link", { name: (name) => name.startsWith(app + ", ") })
       .querySelector(":scope > span:nth-child(3)")?.textContent;
+  const order = view
+    .getAllByRole("link")
+    .map((item) => item.getAttribute("aria-label")?.split(", ")[0] ?? "");
+  const place = (app: string) => order.indexOf(app);
+  // oracle-change: Ranked apps come first and the rest follow by name, so the order doesn’t suggest a place.
+  expect(place("PhotoCraft")).toBeGreaterThan(-1);
+  expect(place("PhotoCraft")).toBeLessThan(place("Compositor"));
+  expect(place("Compositor")).toBeLessThan(place("GridCraft"));
+  expect(place("GridCraft")).toBeLessThan(place("OpenCode"));
   expect(weights()).toEqual([40, 20, 20, 10, 10]);
-  const braveScore = score("Brave");
+  // oracle-change: Brave is no longer timed, so DBeaver, which has every grade, covers the weights.
+  const dbeaverScore = score("DBeaver");
   // oracle-change: An app without a measured performance score has no overall score.
-  expect(braveScore).toMatch(/^[A-D]\d/);
-  // oracle-change: An app without enough user reports has no overall score either.
-  expect(score("PhotoCraft")).toBe("Not yet graded");
+  expect(dbeaverScore).toMatch(/^[A-D]\d/);
+  // oracle-change: PhotoCraft’s rechecked reports complete its grades.
+  expect(score("PhotoCraft")).toBe("B77.7");
   expect(score("GridCraft")).toBe("Not yet graded");
   fireEvent.change(view.getByRole("slider", { name: "User feedback" }), {
     target: { value: "100" },
   });
   expect(weights()).toEqual([0, 0, 0, 0, 100]);
-  const brave = rows.find((r) => r.app === "Brave");
-  if (!brave) throw Error("Brave missing");
-  expect(score("Brave")).toBe("C" + brave.feedback);
+  const dbeaver = rows.find((r) => r.app === "DBeaver");
+  if (!dbeaver) throw Error("DBeaver missing");
+  expect(score("DBeaver")).toBe("C" + dbeaver.feedback);
   expect(score("GridCraft")).toBe("Not yet graded");
   fireEvent.change(view.getByRole("slider", { name: "Compatibility" }), {
     target: { value: "100" },
@@ -240,10 +251,39 @@ it("updates the ranking without inventing scores for apps with no weighted evide
   }
   // oracle-change: Compositor skipped two graded tasks, so it stays ungraded.
   expect(score("Compositor")).toBe("Not yet graded");
-  expect(score("Brave")).toBe("A96");
+  expect(score("DBeaver")).toBe("A100");
   fireEvent.click(view.getByRole("button", { name: "Reset" }));
   expect(weights()).toEqual([40, 20, 20, 10, 10]);
-  expect(score("Brave")).toBe(braveScore);
+  expect(score("DBeaver")).toBe(dbeaverScore);
+});
+
+it("ranks only apps with every grade and lists the rest with the grades they have", () => {
+  const view = show(<StoreBenchmarks rows={benchmarkRows()} />);
+  const names = (heading: string) =>
+    [
+      ...(view
+        .getByRole("heading", { name: heading })
+        .parentElement?.querySelectorAll("a") ?? []),
+    ].map((row) => row.getAttribute("aria-label") ?? "");
+  const total = names("Rankings").length + names("Not ranked yet").length;
+  expect(total).toBe(benchmarkRows().length);
+  for (const label of names("Rankings"))
+    expect(label).not.toContain("Not yet graded");
+  for (const label of names("Not ranked yet")) {
+    expect(label).toContain("Overall Not yet graded");
+    expect(label).toMatch(/ · [\d.]+\/100/);
+  }
+  // Moving all the weight away from a missing grade ranks nobody new.
+  const unranked = names("Not ranked yet");
+  fireEvent.change(view.getByRole("slider", { name: "Features" }), {
+    target: { value: "100" },
+  });
+  expect(names("Not ranked yet")).toEqual(unranked);
+  // Nothing to rank still explains itself.
+  fireEvent.click(view.getByRole("button", { name: "Office" }));
+  expect(view.queryByRole("heading", { name: "Rankings" })).toBeNull();
+  expect(view.getByText(/^None of these apps has a grade in/)).toBeTruthy();
+  expect(names("Not ranked yet")).toHaveLength(3);
 });
 
 it("switches OpenPencil screenshots, captions and full-size links together", async () => {

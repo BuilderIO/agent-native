@@ -110,15 +110,18 @@ describe("docs agent web generation", () => {
     for (const editor of ["photocraft", "compositor"]) {
       const review = byPath.get("/apps/reviews/" + editor + "/")?.markdown;
       expect(review).toContain("Open a 340 MB PSD");
-      // oracle-change: Neither review has an overall grade, so it says what is missing.
-      expect(review).toContain("No overall grade yet. ");
+      // oracle-change: PhotoCraft now has a grade in every category. Compositor doesn’t, so it says what is missing.
+      expect(review).toContain(
+        editor === "photocraft"
+          ? "- Overall · B · 77.7/100"
+          : "No overall grade yet. ",
+      );
     }
     const pilot = "/apps/alternatives/conductor/";
-    expect(index).toContain("](" + pilot + "#opencode-vs-t3-code)");
-    expect(byPath.get(pilot)?.markdown).toContain(
-      "coding-tools/controls/README.md",
-    );
-    expect(byPath.get(pilot)?.markdown).toContain("OpenCode");
+    // oracle-change: The checked Conductor guide has no OpenCode section.
+    expect(index).toContain("](" + pilot + ")");
+    expect(byPath.get(pilot)?.markdown).toContain("T3 Code");
+    expect(byPath.get(pilot)?.markdown).not.toContain("opencode-vs-t3-code");
   });
 
   it("connects the benchmark index to the Photoshop study and its data", () => {
@@ -141,9 +144,20 @@ describe("docs agent web generation", () => {
     expect(study).toContain("/store-preview/samples/psd/results.csv");
   });
   it(
-    "includes docs markdown mirrors with getting-started at /docs",
+    "includes docs markdown mirrors for the start page and every section",
     () => {
-      const gettingStarted = pages.find((page) => page.path === "/docs/");
+      // oracle-change: /docs/ is the start page; Getting Started has its own address.
+      const byPath = new Map(pages.map((page) => [page.path, page]));
+      expect(byPath.get("/docs/")).toMatchObject({
+        title: "Agent-Native docs",
+        markdownPath: "/docs/index.md",
+      });
+      for (const slug of ["desktop", "mods", "skills", "mod-cli"]) {
+        expect(byPath.get(`/docs/${slug}/`)?.markdownPath).toBe(
+          `/docs/${slug}.md`,
+        );
+      }
+      const gettingStarted = byPath.get("/docs/getting-started/");
 
       expect(gettingStarted).toMatchObject({
         title: "Getting Started",

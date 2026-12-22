@@ -9,6 +9,7 @@ import readable from "../../../scripts/store-evidence/editors/readable/trials.js
 import saves from "../../../scripts/store-evidence/editors/save/results.json";
 import designImports from "../../../scripts/store-evidence/fig-import/results.json";
 import designExports from "../../../scripts/store-evidence/figexports/chart-input.json";
+import { guideData } from "./guides/comparisons";
 import { alternatives } from "./store-alternatives-data";
 import { feedbackFor, pilotIds } from "./store-community-data";
 import { TimingChart, BoardSamples } from "./store-editor-timing";
@@ -19,7 +20,8 @@ afterEach(cleanup);
 it.each(["vs-code", "miro"])(
   "keeps the %s comparison aligned with its sources",
   (slug) => {
-    const report = groupReport(slug);
+    // oracle-change: The VS Code guide now keeps its table in its own file.
+    const report = guideData(slug)?.grid ?? groupReport(slug);
     const guide = alternatives.find((x) => x.slug === slug);
     ok(report);
     ok(guide);
@@ -45,7 +47,7 @@ it.each(["vs-code", "miro"])(
     expect(view.getByRole("region").className).toContain("overflow-x-auto");
     const first = report.rows.at(0);
     ok(first);
-    const row = view.getByText(first.note).closest("tr");
+    const row = view.getByText(first.note ?? first.name).closest("tr");
     ok(row);
     expect(row.hidden).toBe(true);
     fireEvent.click(view.getByText("See the full report"));
@@ -185,6 +187,41 @@ it("counts bug reports and support posts apart from user feedback", async () => 
   ).toBeNull();
 });
 
+it("grades a rechecked app on 40 reports in total, unless one source sways it", async () => {
+  const { benchmarkFeedback } = await import("./store-community-data");
+  type Counts = [number, number, number];
+  const grade = (rechecked: boolean, ...counts: Counts[]) =>
+    benchmarkFeedback(
+      counts.map((item, i) => ({
+        label: "Source " + i,
+        counts: item,
+        rechecked,
+      })),
+    );
+  expect(grade(true, [15, 4, 1], [16, 2, 2])).toEqual({ total: 40, score: 85 });
+  expect(grade(true, [15, 4, 1], [16, 2, 1])).toMatchObject({
+    score: null,
+    gap: "few",
+  });
+  // Without the first source an A falls to a C, which is two letters.
+  expect(grade(true, [90, 0, 0], [5, 0, 5])).toMatchObject({
+    score: null,
+    gap: "split",
+  });
+  // One letter apart is close enough, and a single source has nothing to leave out.
+  expect(grade(true, [80, 0, 20], [6, 0, 4]).score).toBeCloseTo(78.2, 1);
+  expect(grade(true, [30, 5, 5]).score).toBeCloseTo(81.25);
+  // An app that hasn’t been rechecked can’t gain a letter under the new rule.
+  expect(grade(false, [15, 4, 1], [16, 2, 2])).toMatchObject({
+    score: null,
+    gap: "checking",
+  });
+  expect(grade(false, [30, 5, 5], [0, 0, 39])).toEqual({
+    total: 40,
+    score: 81,
+  });
+});
+
 it("names phone app reviews for what they are and holds unchecked letters", async () => {
   const { currentReports, feedbackSummary, benchmarkFeedback } =
     await import("./store-community-data");
@@ -192,10 +229,26 @@ it("names phone app reviews for what they are and holds unchecked letters", asyn
   expect(feedbackSummary(reports("Google Sheets")).plus).toBe(
     "plus 57 App Store reviews of the iPhone and iPad app, which we don’t score",
   );
-  expect(benchmarkFeedback(reports("Google Sheets").sources).score).toBe(48);
-  const held = reports("Photoshop");
-  expect(benchmarkFeedback(held.sources).score).toBeNull();
+  // oracle-change: Google Sheets has been rechecked and has new counts.
+  expect(benchmarkFeedback(reports("Google Sheets").sources).score).toBeCloseTo(
+    49.2,
+    1,
+  );
+  // oracle-change: Photoshop has been rechecked. Todoist hasn’t.
+  const held = reports("Todoist");
+  expect(benchmarkFeedback(held.sources)).toMatchObject({
+    score: null,
+    gap: "checking",
+  });
   expect(feedbackSummary(held).counts).toBeDefined();
+  // Every report about GenOffice Docs is a bug report, so nothing is left to count.
+  const none = reports("GenOffice Docs");
+  expect(benchmarkFeedback(none.sources)).toEqual({
+    total: 0,
+    score: null,
+    gap: "few",
+  });
+  expect(feedbackSummary(none).plus).toContain("46 bug reports on GitHub");
 });
 
 it("links the feedback method once, below the last product", async () => {
@@ -418,31 +471,18 @@ it("distinguishes the tested button handoff from full design system support", as
       id === "libraries" ? "partial" : "missing",
     ]);
   }
-  const editors = groupReport("vs-code");
+  // oracle-change: The checked VS Code guide compares VS Code (OSS) and Zed, and no longer Lapce or CodeEdit.
+  const editors = guideData("vs-code")?.grid;
   ok(editors);
-
-  const lapce = editors.apps.indexOf("Lapce");
-  expect(
-    editors.rows.find((row) => row.id === "debugging")?.values[lapce],
-  ).toBe("partial");
-  // oracle-change: Lapce supports inline completions via a catalog plugin. CodeEdit’s debug console only shows task output.
-  expect(
-    editors.rows.find((row) => row.id === "ai-assistance")?.values[lapce],
-  ).toBe("partial");
-  const codeEdit = editors.apps.indexOf("CodeEdit");
-  for (const id of [
-    "debugging",
-    "live-collaboration",
-    "ai-assistance",
-    "vim-controls",
-    "remote-development",
-  ])
-    expect(editors.rows.find((row) => row.id === id)?.values[codeEdit]).toBe(
-      "missing",
-    );
-  expect(
-    editors.rows.find((row) => row.id === "live-collaboration")?.values[lapce],
-  ).toBe("missing");
+  expect(editors.apps).toEqual(["VS Code", "VS Code (OSS)", "Zed"]);
+  for (const [id, values] of [
+    ["vscode-extensions", ["verified", "partial", "missing"]],
+    ["panels", ["verified", "verified", "missing"]],
+    ["notebooks", ["verified", "verified", "partial"]],
+    ["merge", ["verified", "verified", "partial"]],
+    ["browser", ["verified", "verified", "missing"]],
+  ] as const)
+    expect(editors.rows.find((row) => row.id === id)?.values).toEqual(values);
   expect(
     groupReport("miro")?.rows.find((row) => row.id === "sticky-notes")
       ?.values[1],

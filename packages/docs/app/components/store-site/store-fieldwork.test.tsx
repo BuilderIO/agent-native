@@ -3,15 +3,107 @@ import { render, cleanup, within } from "@testing-library/react";
 import { afterEach, assert, it, expect } from "vitest";
 
 import { storeFieldwork } from "../../lib/store-fieldwork.server";
+import { guideData } from "./guides/comparisons";
 import { alternatives } from "./store-alternatives-data";
 import { UserFeedback } from "./store-community";
 import {
   matchedTasks,
   speedRatios,
   trialNames,
+  type Trial,
   WorkflowTrial,
 } from "./store-fieldwork";
 afterEach(cleanup);
+
+const syncTrial: Trial = {
+  metric: "Syncing two folders on one Mac with Syncthing",
+  summary: "All **24 file changes** reached the second folder.",
+  method: "We didn’t time Dropbox.",
+  source: "https://github.com/BuilderIO/agent-native",
+  images: [],
+  runs: [
+    {
+      app: "Syncthing",
+      tasks: [
+        {
+          task: "Create a file",
+          ms: [2282.726, 2280.852, 2290.367, 2335.794, 2293.032, 2312.043],
+        },
+        {
+          task: "Edit the contents",
+          ms: [2277.46, 2292.348, 2295.794, 2295.078, 2302.591, 2289.156],
+        },
+        {
+          task: "Rename the file",
+          ms: [2266.433, 2306.212, 2289.483, 2312.016, 2278.158, 2307.839],
+        },
+        {
+          task: "Delete the file",
+          ms: [2299.182, 6501.039, 2287.881, 2267.271, 2275.453, 2285.078],
+        },
+      ],
+    },
+  ],
+};
+const group = "Group two photos in a new folder";
+const compress = "Compress two photos into a ZIP";
+const commandTrial: Trial = {
+  summary: "Both ZIPs preserved the original image bytes.",
+  method: "Four pairs per task.",
+  source: "https://github.com/BuilderIO/agent-native",
+  images: [],
+  runs: [
+    {
+      app: "Finder",
+      tasks: [
+        { task: group, ms: [381.976, 388.468, 379.913, 387.687] },
+        { task: compress, ms: [382.019, 359.812, 383.767, 365.635] },
+      ],
+    },
+    {
+      app: "RustyFiles",
+      tasks: [
+        { task: group, ms: [354.914, 355.112, 353.817, 356.756] },
+        { task: compress, ms: [351.315, 357.403, 357.637, 354.602] },
+      ],
+    },
+  ],
+};
+const terminalTrial: Trial = {
+  unranked: true,
+  summary: "All eight copies contained exactly the three lines we wanted.",
+  method: "Four pairs per task.",
+  source: "dev/terminal.md",
+  images: [],
+  runs: [
+    {
+      app: "Warp",
+      tasks: [
+        {
+          task: "Find an offscreen line",
+          ms: [326.873, 325.358, 314.895, 346.012],
+        },
+        {
+          task: "Copy earlier output",
+          ms: [122.637, 122.357, 128.824, 123.52],
+        },
+      ],
+    },
+    {
+      app: "Ghostty",
+      tasks: [
+        {
+          task: "Find an offscreen line",
+          ms: [322.221, 321.277, 322.286, 318.256],
+        },
+        {
+          task: "Copy earlier output",
+          ms: [180.524, 166.05, 168.607, 169.62],
+        },
+      ],
+    },
+  ],
+};
 it("gives an app with only bug reports no bar and no grade", () => {
   // oracle-change: RustyFiles now has user reports, so this uses an app with bug reports alone.
   const item = { name: "Example", sources: [], bugReports: { GitHub: 5 } };
@@ -92,20 +184,24 @@ it("keeps sources and feature cells aligned with the products in each English gu
       assert.lengthOf(row.values, grid.apps.length);
       assert.lengthOf(row.sources, grid.apps.length);
       // oracle-change: Mail and Calendar have no public source to cite.
+      assert.isTrue(row.sources.some(Boolean) || Boolean(row.note));
       for (const [i, url] of row.sources.entries()) {
         if (/^Agent-Native (Mail|Calendar)$/.test(grid.apps[i] ?? ""))
           assert.equal(url, "");
-        else assert.equal(new URL(url).protocol, "https:");
+        // oracle-change: A guide with its own file leaves a source empty where it has none, but every row needs one.
+        else if (url || !guideData(guide.slug))
+          assert.equal(new URL(url).protocol, "https:");
       }
     }
   }
 });
 
 it("shows the measured app and its result before standalone timings", () => {
+  // oracle-change: The Dropbox guide no longer shows timings, so the same recorded runs live here.
   const data = storeFieldwork("en-US", "dropbox");
-  assert.isDefined(data?.trial);
-  assert.isDefined(data.grid);
-  const { trial } = data;
+  assert.isDefined(data?.grid);
+  expect(data.trial).toBeUndefined();
+  const trial = syncTrial;
   const view = render(<WorkflowTrial trial={trial} names={data.grid.apps} />);
   expect(view.getByRole("heading").textContent).toContain("Syncthing");
   expect(view.queryByRole("figure")).toBeNull();
@@ -348,34 +444,7 @@ it.each([
       },
     ],
   },
-  {
-    slug: "notion",
-    apps: ["Notion", "StackEdit"],
-    tasks: [
-      {
-        task: "Select to the end of the line",
-        values: [expect.closeTo(52.567, 3), expect.closeTo(43.322, 3)],
-      },
-      {
-        task: "Leave out the final period",
-        values: [expect.closeTo(39.588, 3), expect.closeTo(30.653, 3)],
-      },
-    ],
-  },
-  {
-    slug: "powerpoint",
-    apps: ["Microsoft PowerPoint", "Open Slide"],
-    tasks: [
-      {
-        task: "Click the first thumbnail from slide 3",
-        values: [expect.closeTo(81.471, 3), expect.closeTo(80.3, 3)],
-      },
-      {
-        task: "Press Down Arrow from slide 1 to slide 2",
-        values: [expect.closeTo(59.806, 3), expect.closeTo(50.087, 3)],
-      },
-    ],
-  },
+  // oracle-change: Notion now brings its own page, without the StackEdit typing test.
 ])(
   "keeps the $slug pair separate from the full grid and out of speed grades",
   ({ slug, apps, tasks }) => {
@@ -395,22 +464,17 @@ it.each([
 
 it.each([
   "excel",
-  "powerpoint",
-  "pitch",
   "autocad",
   "solidworks",
   "substance-3d-painter",
   // oracle-change: Gmail, Superhuman and Google Calendar tests covered older app versions and were removed.
   "loom",
   "outlook",
-  "manus",
+  // oracle-change: The checked Manus guide has no timing section at all, which is tested below.
   "google-photos",
   "capcut",
-  "acrobat",
   "lightroom",
-  "onenote",
   "tinypng",
-  "notion",
 ])("keeps %s checks without publishing an ineligible timing", (slug) => {
   const data = storeFieldwork("en-US", slug);
   assert.isDefined(data?.grid);
@@ -427,6 +491,26 @@ it.each([
   expect(view.queryByRole("figure")).toBeNull();
   expect(view.container.textContent).not.toMatch(
     /ms median|lower is faster|attempts verified/i,
+  );
+});
+
+// oracle-change: These guides now bring their own checked page file, which has no timings.
+it.each([
+  "acrobat",
+  "amplitude",
+  "apple-notes",
+  "notion",
+  "onenote",
+  "pitch",
+  "powerpoint",
+  "todoist",
+])("publishes no timing or speed grade for %s", (slug) => {
+  const data = storeFieldwork("en-US", slug);
+  assert.isDefined(data?.grid);
+  expect(data.trial).toBeUndefined();
+  expect(data.additionalTrials).toBeUndefined();
+  expect(speedRatios(data.grid.apps, data.trial, slug)).toEqual(
+    data.grid.apps.map(() => null),
   );
 });
 
@@ -532,21 +616,23 @@ it("keeps additional tasks outside a matched comparison and withholds invalid me
 });
 
 it("grades the two Mac file commands separately from the earlier copy check", () => {
+  // oracle-change: The Finder guide no longer shows timings, so the same recorded runs live here.
   const data = storeFieldwork("en-US", "finder");
   assert.isDefined(data?.grid);
-  assert.isDefined(data.trial);
+  expect(data.trial).toBeUndefined();
+  const trial = commandTrial;
   const apps = data.grid.apps;
-  expect(matchedTasks(apps, data.trial).map((row) => row.values)).toEqual([
+  expect(matchedTasks(apps, trial).map((row) => row.values)).toEqual([
     [expect.closeTo(384.83, 2), expect.closeTo(355.01, 2)],
     [expect.closeTo(373.83, 2), expect.closeTo(356, 2)],
   ]);
   expect(
-    data.trial.runs.map((run) => run.tasks.map((task) => task.ms.length)),
+    trial.runs.map((run) => run.tasks.map((task) => task.ms.length)),
   ).toEqual([
     [4, 4],
     [4, 4],
   ]);
-  expect(speedRatios(apps, data.trial, "finder")).toEqual([
+  expect(speedRatios(apps, trial, "finder")).toEqual([
     expect.closeTo(1.067, 3),
     1,
   ]);
@@ -591,13 +677,6 @@ it("grades only the two shared database diagram tasks", () => {
 });
 
 it.each([
-  [
-    "amplitude",
-    [
-      [106.9, 45.9],
-      [66, 49.45],
-    ],
-  ],
   [
     "google-sheets",
     [
@@ -684,34 +763,36 @@ it("shows the isolated Cursor and Zed measurements without a speed grade", () =>
   expect(view.getByText(/Six of 20 pairs/)).toBeTruthy();
 });
 
-it("keeps the four terminal pairs separate from Ghostty’s launch diagnostic", () => {
+it.each(["vs-code", "warp", "conductor", "claude-code", "manus", "chatgpt"])(
+  "leaves old timings out of the %s guide",
+  (slug) => {
+    const data = storeFieldwork("en-US", slug);
+    assert.isDefined(data?.grid);
+    expect(data.trial).toEqual(guideData(slug)?.trial);
+    expect(data.additionalTrials ?? []).toEqual(
+      guideData(slug)?.additionalTrials ?? [],
+    );
+  },
+);
+
+it("matches the four terminal pairs without a speed grade", () => {
+  // oracle-change: The Warp guide no longer shows timings, so the same recorded runs live here.
   const data = storeFieldwork("en-US", "warp");
   assert.isDefined(data?.grid);
-  assert.isDefined(data.trial);
-  expect(data.trial.runs.map((r) => r.tasks.map((t) => t.ms.length))).toEqual([
+  const trial = terminalTrial;
+  expect(trial.runs.map((r) => r.tasks.map((t) => t.ms.length))).toEqual([
     [4, 4],
     [4, 4],
   ]);
-  const results = matchedTasks(data.grid.apps, data.trial);
+  const results = matchedTasks(data.grid.apps, trial);
   expect(results.map((row) => row.values.map((ms) => ms.toFixed(2)))).toEqual([
     ["326.12", "321.75"],
     ["123.08", "169.11"],
   ]);
-  expect(speedRatios(data.grid.apps, data.trial)).toEqual([null, null]);
-  expect(data.additionalTrials?.at(0)?.runs.map((r) => r.app)).toEqual([
-    "Ghostty",
-  ]);
+  expect(speedRatios(data.grid.apps, trial)).toEqual([null, null]);
 });
 
 it.each([
-  [
-    "acrobat",
-    [6, 6],
-    [
-      [56.828, 76.573],
-      [58.474, 40.313],
-    ],
-  ],
   [
     "indesign",
     [6, 4],
@@ -720,14 +801,7 @@ it.each([
       [35.221, 36.293],
     ],
   ],
-  [
-    "todoist",
-    [6, 6],
-    [
-      [27.347, 30.991],
-      [35.014, 30.273],
-    ],
-  ],
+  // oracle-change: Todoist now brings its own page, without timings.
 ] as const)(
   "publishes only the matched Mac workflows for %s without a speed grade",
   (slug, counts, medians) => {

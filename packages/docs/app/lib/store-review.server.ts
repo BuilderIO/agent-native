@@ -57,6 +57,7 @@ export function reviewReport(review: AppGuide) {
     apps: names,
     rows: grid.rows.map((row) => ({
       ...row,
+      note: review.notes?.[row.id] ?? row.note,
       values: indices.map((i) => requiredCell(row.values, i)),
       sources: indices.map((i) => requiredCell(row.sources, i)),
       tested: indices.flatMap((i, index) =>
@@ -159,9 +160,12 @@ export function buildReviewPages(
       const item = feedbackFor({ feedback }, name);
       return item ? [item] : [];
     });
+    const { verdict } = review;
+    const list = (points: string[]) =>
+      points.map((point) => "- " + point).join("\n");
     const markdown = [
       "# " + review.title,
-      review.intro ?? review.description,
+      verdict?.intro ?? review.intro ?? review.description,
 
       "## Grades",
       "### " + review.name,
@@ -169,6 +173,14 @@ export function buildReviewPages(
       "### " + original.name,
       gradesMarkdown(grades[1], coverage.shown).join("\n"),
       missingGrades(review.name, grades[0]),
+      ...(verdict
+        ? [
+            "## " + reviewCopy.good,
+            list(verdict.good),
+            "## " + reviewCopy.bad,
+            list(verdict.bad),
+          ]
+        : []),
       "## " + review.headline,
       review.body,
 
@@ -194,19 +206,13 @@ export function buildReviewPages(
           item.name +
           "\n\n" +
           grid.apps
-            .map(
-              (app, i) =>
-                "[" +
-                app +
-                " · " +
-                labels[requiredCell(item.values, i)] +
-                "](" +
-                item.sources[i] +
-                ")",
-            )
+            .map((app, i) => {
+              const text = app + " · " + labels[requiredCell(item.values, i)];
+              const source = item.sources[i];
+              return source ? `[${text}](${source})` : text;
+            })
             .join(" · ") +
-          "\n\n" +
-          item.note,
+          (item.note ? "\n\n" + item.note : ""),
       ),
       ...reviewSections(review).map(studyMarkdown),
       "## " + review.compatibility.heading,

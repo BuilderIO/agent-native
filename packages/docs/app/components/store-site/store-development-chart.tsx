@@ -30,7 +30,7 @@ const link =
 type Charted = ProductDevelopment & {
   changes: NonNullable<ProductDevelopment["changes"]>;
 };
-const hasChanges = (item: ProductDevelopment): item is Charted =>
+export const hasChanges = (item: ProductDevelopment): item is Charted =>
   Boolean(item.changes);
 
 export function chartPeak(items: readonly Charted[]) {

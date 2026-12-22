@@ -23,7 +23,9 @@ function read(path: string) {
 }
 
 it("moves each old study and its Markdown mirror to its guide before content negotiation", () => {
-  const studies = benchmarkRows().map(({ id, slug }) => ({
+  // oracle-change: Zen joined the Chrome guide after the old studies had moved, so it never had one.
+  const rows = benchmarkRows().filter(({ id }) => id !== "zen");
+  const studies = rows.map(({ id, slug }) => ({
     segment:
       id === "photocraft"
         ? "photoshop"
@@ -40,8 +42,12 @@ it("moves each old study and its Markdown mirror to its guide before content neg
   studies.push({
     segment: "opencode-vs-t3-code",
     slug: "conductor",
-    hash: "#opencode-vs-t3-code",
+    // oracle-change: The checked Conductor guide has no OpenCode section, so the old study opens the guide.
+    hash: "",
   });
+  // oracle-change: The checked VS Code guide compares VS Code (OSS) and Zed. Older editor links open the guide.
+  for (const segment of ["lapce", "codeedit"])
+    studies.push({ segment, slug: "vs-code", hash: "" });
   for (const { segment, slug, hash } of studies) {
     for (const suffix of ["/", "", ".md"]) {
       const from = "/oss-benchmarks/" + segment + suffix;
@@ -117,7 +123,8 @@ it("resolves every ranking to a unique score and the evidence in the shared guid
   expect(photo).not.toContain('id="psd-reader"');
   expect(photo).toContain("Open a 340 MB PSD");
   expect(photo).toContain("Write PNG after Save");
-  expect(pages.get("claude-code")).toContain("Scripted CLI speed");
+  // oracle-change: The checked Claude Code guide leaves out timings of a trivial fix.
+  expect(pages.get("claude-code")).not.toContain("Scripted CLI speed");
   expect(pages.get("claude-code")).toContain("https://claude.com/");
   expect(pages.get("google-chrome")).toContain(
     "https://www.google.com/chrome/",
@@ -125,33 +132,37 @@ it("resolves every ranking to a unique score and the evidence in the shared guid
   const code = pages.get("vs-code");
   expect(code).toContain("Open VSX");
   expect(code).not.toMatch(/\d\/5 metrics/);
-  expect(code).toContain("6/10");
-  expect(code).toContain("ms-vscode.extension-test-runner");
+  // oracle-change: The checked VS Code guide compares extensions in its feature rows instead of the old catalog chart.
+  expect(code).toContain("Extensions with their own panels");
+  expect(code).not.toContain("ms-vscode.extension-test-runner");
   expect(code).toContain("VS Code (OSS) · Features");
   // oracle-change: Every product has an Overall cell. It reads "Not yet graded" until every category has a grade.
   // oracle-change: Compatibility doesn’t apply to Zed, so it now has a grade in every category that does.
-  expect(code).toContain(
-    'aria-label="VS Code (OSS) · Overall · Not yet graded"',
+  // oracle-change: The checked guide leaves out the old timings, so nothing there has a Performance or Overall grade and the table says so.
+  // oracle-change: The table shows every grade column that applies, so those cells read “Not yet graded” instead of leaving the column out.
+  expect(code).not.toMatch(
+    /aria-label="[^"]+ · (Overall|Performance) · [A-D] · /,
   );
-  expect(code).toMatch(/aria-label="Zed · Overall · A · /);
+  expect(code).toContain("Performance and overall grades are coming.");
+  // oracle-change: The OpenCode study is gone, so related guides link to the Conductor guide itself.
   expect(pages.get("claude-code")).toContain(
-    'href="/apps/alternatives/conductor/#opencode-vs-t3-code"',
+    'href="/apps/alternatives/conductor/"',
   );
-  expect(code).toContain("Zed · Performance");
+  expect(code).toContain("Zed · Features · B · ");
   for (const [html, original] of [
     [code, "Visual Studio Code"],
     [photo, "Adobe Photoshop"],
   ]) {
     expect(html).toContain('id="option-original"');
-    expect(html).toContain(original + " · Performance");
-    // oracle-change: Photoshop’s letter is on hold while its reports are checked.
-    expect(html?.includes(original + " · User feedback · ")).toBe(
-      html === code,
-    );
+    // oracle-change: Only a guide with timings has a Performance column.
+    expect(html?.includes(original + " · Performance")).toBe(html === photo);
+    // oracle-change: Photoshop’s reports have been rechecked, so it has a letter again.
+    expect(html).toContain(original + " · User feedback · ");
     const panels = [...(html ?? "").matchAll(/href="#(reports-[^"]+)"/g)];
     // oracle-change: Only a product with a User feedback grade links to its reports from the table.
     const graded = html?.match(/ · User feedback · [A-D] · /g) ?? [];
-    expect(graded.length > 0).toBe(html === code);
+    // oracle-change: PhotoCraft’s reports were rechecked, so the Photoshop page has a User feedback grade too.
+    expect(graded.length).toBeGreaterThan(0);
     expect(new Set(panels.map((panel) => panel[1])).size).toBe(graded.length);
     for (const panel of panels) expect(html).toContain('id="' + panel[1] + '"');
   }
@@ -166,11 +177,12 @@ it("resolves every ranking to a unique score and the evidence in the shared guid
   expect(fig).toContain("12.84% diff");
 });
 
-it("keeps the scripted recovery study with T3 Code", async () => {
-  const { html } = await renderGuide("conductor");
-  expect(html).toContain('id="opencode-vs-t3-code"');
-  expect(html).toContain("coding-tools/controls/README.md");
-  expect(html).toContain("coding-tools/comparison/README.md");
+// oracle-change: OpenCode isn’t compared in the checked Conductor guide, so its section and chart are gone.
+it("compares only Conductor and T3 Code in the Conductor guide", async () => {
+  const { html, page } = await renderGuide("conductor");
+  expect(html).not.toContain("opencode-vs-t3-code");
+  expect(html).not.toContain("OpenCode vs. T3 Code");
+  expect(page.fieldwork?.grid?.apps).toEqual(["Conductor", "T3 Code"]);
 });
 
 it("permanently redirects the former overall report to the rankings", () => {

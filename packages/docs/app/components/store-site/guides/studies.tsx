@@ -110,7 +110,9 @@ function ImageSection({ study }: { study: ImageStudy }) {
           {study.prompt}
         </blockquote>
       )}
-      <p className={paragraph}>{study.body}</p>
+      <p className={paragraph}>
+        <Highlights text={study.body} />
+      </p>
       {study.models && <p className={paragraph}>{study.models}</p>}
       <ImageRow images={study.images} />
       <p className="m-0 text-sm leading-relaxed text-[var(--b-text-secondary)] [&_a]:underline! [&_a]:underline-offset-4">
