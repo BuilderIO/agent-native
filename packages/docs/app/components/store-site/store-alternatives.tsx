@@ -1731,7 +1731,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
         </a>
       )}
       {report && (
-        <Shelf title={reviewCopy.other}>
+        <Shelf title={t("store.otherAlternatives", { product: guide.name })}>
           <p className={body}>{reviewCopy.outside}</p>
           <ul className="m-0 list-none space-y-2 p-0">
             {reviewCopy.choices.map(([name, url, fit]) => (

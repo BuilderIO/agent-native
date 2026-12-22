@@ -97,7 +97,6 @@ it("keeps app links and visible switching advice in the generated guides", async
     "support confirmed in testing or from project and extension sources",
   );
   expect(html).toContain("Hands-on");
-  expect(html).toContain("Other editors worth considering");
   // oracle-change: The shared example compares the same live type in three native exports.
   expect(html).toContain("riviera-nice.webp");
   for (const app of ["photoshop", "photocraft", "compositor"])
@@ -125,6 +124,9 @@ it("keeps app links and visible switching advice in the generated guides", async
     (p) => p.path === "/apps/alternatives/photoshop/",
   )?.markdown;
   for (const output of [html, markdown]) {
+    // oracle-change: Secondary suggestions name the original product in both formats.
+    expect(output).toContain("Other alternatives to Adobe Photoshop");
+    expect(output).toContain("https://www.photopea.com/");
     // oracle-change: Individual times and sources stay in the expanded chart.
     expect(output).toContain("Open a 340 MB PSD");
     expect(output).toContain("visual/layers.md");

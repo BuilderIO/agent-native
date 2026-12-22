@@ -73,6 +73,18 @@ it.each(reviews)(
     expect(html.indexOf('id="recommendation"')).toBeGreaterThan(
       html.indexOf('id="reports"'),
     );
+    const order = [
+      "development",
+      "customization",
+      "mods",
+      "recommendation",
+      "questions",
+    ];
+    expect(
+      [...html.matchAll(/ id="([^"]+)"/g)]
+        .map(([, id]) => id)
+        .filter((id) => order.includes(id)),
+    ).toEqual(order);
     for (const match of html.matchAll(/href="#([^"]+)"/g))
       expect(html).toContain('id="' + match[1] + '"');
     const csv = decodeURIComponent(

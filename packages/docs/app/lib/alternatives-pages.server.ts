@@ -69,7 +69,11 @@ import {
   labels,
 } from "../components/store-site/store-photo-report-data";
 import { recommendations } from "../components/store-site/store-recommendations";
-import { reviewFor, reviews } from "../components/store-site/store-review-data";
+import {
+  reviewCopy,
+  reviewFor,
+  reviews,
+} from "../components/store-site/store-review-data";
 import { benchmarkFields } from "../components/store-site/store-scoring";
 import {
   colorMarkdown,
@@ -806,6 +810,19 @@ export function buildAlternativesPages(
               ? [modGuide.example, "", "> " + choice.prompt, ""]
               : []),
           ]),
+          ...(slug === "photoshop" && guide
+            ? [
+                "## " +
+                  store.otherAlternatives.replace("{{product}}", guide.name),
+                "",
+                reviewCopy.outside,
+                "",
+                ...reviewCopy.choices.map(
+                  ([name, href, fit]) => "- " + link(name, href) + " " + fit,
+                ),
+                "",
+              ]
+            : []),
           ...(verdict ? ["## Our recommendation", "", verdict, ""] : []),
           ...(faq?.length
             ? [
