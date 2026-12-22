@@ -52,6 +52,7 @@ const clientState = vi.hoisted(() => ({
   connectedApps: [] as Array<Record<string, unknown>>,
   connectedAppsError: null as Error | null,
   connectedAppsLoading: false,
+  workspaceInfo: undefined as unknown,
   appState: {} as Record<string, unknown>,
   appStatePromises: {} as Record<string, Promise<unknown>>,
   basePath: "",
@@ -192,7 +193,9 @@ vi.mock("@agent-native/core/client/hooks", async (importOriginal) => ({
         ? clientState.workspaceApps
         : connectedAppsQuery
           ? clientState.connectedApps
-          : undefined,
+          : action === "get-workspace-info"
+            ? clientState.workspaceInfo
+            : undefined,
       error,
       isError: Boolean(error),
       isLoading: workspaceAppsQuery
@@ -303,8 +306,18 @@ vi.mock("@agent-native/toolkit/app/feedback", () => ({
 
 vi.mock("@agent-native/toolkit/app/org", () => ({
   InvitationBanner: () => null,
-  OrgSwitcher: ({ utilityLinks }: { utilityLinks?: { href: string }[] }) => (
-    <div data-downloads={utilityLinks?.map((link) => link.href).join(" ")}>
+  OrgSwitcher: ({
+    utilityLinks,
+    hideCreateOrganization,
+  }: {
+    utilityLinks?: { href: string }[];
+    hideCreateOrganization?: boolean;
+  }) => (
+    <div
+      data-downloads={utilityLinks?.map((link) => link.href).join(" ")}
+      data-org-switcher
+      data-hide-create-organization={String(Boolean(hideCreateOrganization))}
+    >
       Organization
     </div>
   ),
@@ -486,6 +499,7 @@ describe("Dispatch NavContent", () => {
     clientState.workspaceApps = [];
     clientState.workspaceAppsError = null;
     clientState.workspaceAppsLoading = false;
+    clientState.workspaceInfo = undefined;
     clientState.connectedApps = [];
     clientState.connectedAppsError = null;
     clientState.connectedAppsLoading = false;
@@ -2453,6 +2467,23 @@ describe("Dispatch NavContent", () => {
     );
   }
 
+  it("offers no organization creation in a Builder-managed workspace's account menu", async () => {
+    await renderChatFirst({ chatFirstApps: [{ id: "mail", name: "Mail" }] });
+    const switcher = () => container.querySelector("[data-org-switcher]");
+    expect(switcher()?.getAttribute("data-hide-create-organization")).toBe(
+      "false",
+    );
+
+    clientState.workspaceInfo = {
+      builderWorkspaceUrl: "https://builder.io/app/workspaces/space-1",
+    };
+    await renderChatFirst({ chatFirstApps: [{ id: "mail", name: "Mail" }] });
+
+    expect(switcher()?.getAttribute("data-hide-create-organization")).toBe(
+      "true",
+    );
+  });
+
   it("keeps Settings, Usage and Refresh in the chat-first footer and folds into the rail", async () => {
     const onCollapsedChange = vi.fn();
     await renderChatFirst({
@@ -2464,7 +2495,7 @@ describe("Dispatch NavContent", () => {
       '[data-dispatch-sidebar-footer="chat-first"]',
     );
     const settings = footer?.querySelector('a[href="/settings"]');
-    const usage = footer?.querySelector('a[href="/admin/metrics"]');
+    const usage = footer?.querySelector('a[href="/settings/usage"]');
     const refresh = footer?.querySelector(
       'button[aria-label="mvpShell.refresh"]',
     );
@@ -2478,7 +2509,7 @@ describe("Dispatch NavContent", () => {
       [...(footer?.querySelectorAll<HTMLAnchorElement>("a") ?? [])].map(
         (link) => link.getAttribute("href"),
       ),
-    ).toEqual(["/settings", "/admin/metrics"]);
+    ).toEqual(["/settings", "/settings/usage"]);
     expect(
       [
         ...must(
@@ -2600,7 +2631,7 @@ describe("Dispatch NavContent", () => {
       ),
     ).toEqual(["clips", "mail"]);
     expect(rail.querySelector('a[href="/settings"]')).not.toBeNull();
-    expect(rail.querySelector('a[href="/admin/metrics"]')).not.toBeNull();
+    expect(rail.querySelector('a[href="/settings/usage"]')).not.toBeNull();
     for (const href of [
       "/admin/integrations",
       "/admin/automations",
