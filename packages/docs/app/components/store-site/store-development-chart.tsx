@@ -49,7 +49,7 @@ export function ChangesLine({ item, peak }: { item: Charted; peak: number }) {
   return (
     <div
       role="img"
-      aria-label={`${item.name}, ${text.one}${activityPeriod}: ${changesText(item)}`}
+      aria-label={`Changes to ${item.name}’s public code per month, ${activityPeriod}: ${changesText(item)}`}
       className="h-12 border-b border-[var(--b-border-subtle)] text-[var(--b-text-link)]"
     >
       <svg
@@ -101,28 +101,32 @@ export function Development({
         <>
           <ul className="mt-5 mb-0 grid list-none grid-cols-2 gap-x-5 gap-y-6 p-0 sm:gap-x-9 lg:grid-cols-4">
             {charts.map((item) => (
-              <li key={item.name} className="min-w-0">
-                <div className="mb-2 flex flex-wrap items-center justify-between gap-x-3">
+              <li
+                key={item.name}
+                className="row-span-3 grid min-w-0 grid-rows-subgrid gap-y-0"
+              >
+                <div className="mb-2 flex items-end justify-between gap-x-3">
                   <a
                     href={item.changes.url}
-                    className="font-medium underline-offset-4 hover:underline"
+                    className="min-w-0 font-medium underline-offset-4 hover:underline"
                   >
                     <EditorLabel name={item.name} />
                   </a>
                   <Grade value={item.score} />
                 </div>
                 <ChangesLine item={item} peak={peak} />
-                {[newSince(item), item.changes.scope].map(
-                  (line) =>
-                    line && (
-                      <p
-                        key={line}
-                        className={"mt-2 mb-0 text-sm leading-normal " + muted}
-                      >
-                        {line}
-                      </p>
-                    ),
-                )}
+                <div
+                  className={"mt-2 grid gap-1 text-sm leading-normal " + muted}
+                >
+                  {[newSince(item), item.changes.scope].map(
+                    (line) =>
+                      line && (
+                        <p key={line} className="m-0">
+                          {line}
+                        </p>
+                      ),
+                  )}
+                </div>
               </li>
             ))}
           </ul>

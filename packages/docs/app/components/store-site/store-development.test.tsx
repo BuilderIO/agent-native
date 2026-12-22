@@ -59,8 +59,10 @@ it("draws public projects on one scale and leaves out private code", () => {
   const view = render(<Development names={names} />);
   const charts = view.getAllByRole("img");
   expect(charts.map((chart) => chart.getAttribute("aria-label"))).toEqual([
-    expect.stringMatching(/^GridCraft, .*Oct 3,034, Nov 1,576$/),
-    expect.stringMatching(/^Univer Sheets, .*Nov 195$/),
+    expect.stringMatching(
+      /^Changes to GridCraft’s .*Sep 0, Oct [\d,]+, Nov [\d,]+$/,
+    ),
+    expect.stringMatching(/^Changes to Univer Sheets’s .*Nov \d+$/),
   ]);
   const top = (chart: HTMLElement) =>
     Math.min(

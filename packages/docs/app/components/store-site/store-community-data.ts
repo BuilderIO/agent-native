@@ -142,6 +142,7 @@ function triple(counts: number[], name: string) {
 
 // Letters waiting for a check of the labels. Counts, bars and quotes still show.
 const heldGrades = new Set<string>([
+  "AppFlowy",
   "Photoshop",
   "Adobe Illustrator",
   "Gmail",
