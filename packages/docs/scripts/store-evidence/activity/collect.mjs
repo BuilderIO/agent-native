@@ -24,7 +24,7 @@ const query = (repo) => {
     (m, i) =>
       `c${i}:history(first:1,since:"${m}-01T00:00:00Z",until:"${date(month(i - 5) - day)}T23:59:59Z"){totalCount}`,
   );
-  return `query { repository(owner:"${owner}",name:"${name}"){nameWithOwner isArchived isMirror defaultBranchRef{name target{... on Commit{latest:history(first:1,until:"${through}T23:59:59Z"){nodes{committedDate oid}} ${totals.join(" ")}}}}} }`;
+  return `query { repository(owner:"${owner}",name:"${name}"){nameWithOwner createdAt isArchived isMirror defaultBranchRef{name target{... on Commit{latest:history(first:1,until:"${through}T23:59:59Z"){nodes{committedDate oid}} ${totals.join(" ")}}}}} }`;
 };
 const previous = read("./snapshot.json");
 const known = previous.through === through ? previous.repositories : {};
@@ -44,6 +44,7 @@ for (const name of new Set(projects.map((x) => x.repo))) {
     );
     if (errors || !data.repository) throw Error("Incomplete response");
     const {
+      createdAt,
       defaultBranchRef: branch,
       isArchived: archived,
       isMirror: mirror,
@@ -54,6 +55,7 @@ for (const name of new Set(projects.map((x) => x.repo))) {
       repo,
       branch: branch.name,
       oid,
+      created: createdAt.slice(0, 10),
       last: committedDate.slice(0, 10),
       archived,
       mirror,
