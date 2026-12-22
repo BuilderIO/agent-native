@@ -1249,6 +1249,7 @@ jobs:
           (steps.docs_pre_unlock_freshness.outcome == 'success' &&
           steps.docs_pre_unlock_freshness.outputs.current == 'true'))
         env:
+          DOCS_PRODUCTION: ${{ inputs.target == 'production' && inputs.site == 'fw' }}
           NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
           NETLIFY_SITE_ID: ${{ steps.target.outputs.site_id }}
           TARGET: ${{ inputs.target }}
@@ -1354,9 +1355,12 @@ jobs:
           async function drainPendingDeploys(publishedId, preexistingDeployIds) {
             const deadline = Date.now() + 5 * 60 * 1000;
             const states = [...ACTIVE_PRODUCTION_DEPLOY_STATES, "ready"];
+            const cancellationStates = process.env.DOCS_PRODUCTION === "true"
+              ? ACTIVE_PRODUCTION_DEPLOY_STATES
+              : states;
             while (Date.now() < deadline) {
               let pending = pendingProductionDeploys(
-                await listDeploys("Netlify pending production deploy lookup", states),
+                await listDeploys("Netlify pending production deploy lookup", cancellationStates),
                 publishedId,
                 preexistingDeployIds,
               );
@@ -3249,6 +3253,7 @@ jobs:
           inputs.deploy_mode == 'production' &&
           steps.deploy.outputs.deploy_id != '' && success()
         env:
+          DOCS_PRODUCTION: ${{ inputs.target == 'production' && inputs.site == 'fw' }}
           DEPLOY_ID: ${{ steps.deploy.outputs.deploy_id }}
           NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
           NETLIFY_SITE_ID: ${{ steps.target.outputs.site_id }}
@@ -3285,7 +3290,9 @@ jobs:
             );
           }
           const deployUrl = `${api}/deploys/${process.env.DEPLOY_ID}`;
-          const deploy = await readJson(await request(deployUrl), "Netlify deploy lock lookup");
+          const deploy = process.env.DOCS_PRODUCTION === "true" && site.published_deploy.locked === false
+            ? site.published_deploy
+            : await readJson(await request(deployUrl), "Netlify deploy lock lookup");
           if (deploy.locked !== true) {
             await readJson(
               await request(`${deployUrl}/lock`, { method: "POST" }),

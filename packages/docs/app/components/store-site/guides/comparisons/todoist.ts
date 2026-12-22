@@ -33,13 +33,13 @@ export const todoist: GuideData = {
       {
         id: "plan-day",
         name: "See if your day will fit",
-        values: ["partial", "verified", "unknown"],
+        values: ["partial", "verified", "missing"],
         sources: [
           "https://www.todoist.com/help/articles/time-blocking-in-todoist-d6Pf1uTpc",
           "https://super-productivity.com/docs/explanation/planner-view/",
-          "",
+          "https://github.com/go-vikunja/vikunja/issues/46",
         ],
-        note: "Super Productivity adds up the hours planned for each day. Todoist Pro lets you give tasks a length and place them on a calendar.",
+        note: "Super Productivity adds up the hours planned for each day. Todoist Pro lets you give tasks a length and place them on a calendar. Vikunja has no time estimates for tasks.",
         tested: [1],
       },
       {
@@ -260,7 +260,7 @@ export const todoist: GuideData = {
     {
       name: "Super Productivity",
       love: "**Super Productivity helps people keep to their day**, and they like that it’s free and private. One uses the timer for their work hours.",
-      miss: "**A home screen widget is the most common request.** Three people asked, and the iPhone app got one in December 2026. Six praise the syncing in Super Productivity, but for one it stopped working, and one person on iOS lost notes after updates.",
+      miss: "**A home screen widget is the most common request.** Three people asked, and the iPhone app got one in December 2026. Several people praise the syncing in Super Productivity, but for one it stopped working, and one person on iOS lost notes after updates.",
       quotes: [
         {
           text: "I’ve paid for Todoist for 10+ years and this app replaces it for me and adds so much more like detailed project notes and time tracking.",
@@ -320,5 +320,5 @@ export const todoist: GuideData = {
   takeaway:
     "**Switch to Super Productivity** if you bill by the hour, lose track of your day or want more than a list.\n\n**Switch to Vikunja** if you share projects and want them on your own server.\n\n**Who should stay with Todoist?** Stay if you add most tasks from your phone, or if family and coworkers already share lists with you. Those are the hard parts to replace. If the free plan does the job, there’s nothing to gain by leaving.",
   method:
-    "We used Super Productivity in a browser and ran Vikunja on our own computer. We haven’t signed in to Todoist, so what we say about it comes from its help pages, its price page and the people who use it. The Todoist picture is its maker’s own. We haven’t moved a real Todoist account either. What we say about the Todoist importers comes from the apps and their guides. The warnings about Vikunja and CSV files come from a small file we made ourselves in Todoist’s layout. Prices come from each maker’s own pages.\n\nEach report is one person describing their own use. They were picked from Hacker News, Bluesky and the App Store, so they show patterns, not what everyone thinks. The score counts praise as one and mixed feelings as half, so 100 would mean praise from everyone. A place only counts once it has 40 reports about that app, and lists of bug reports never count, because people go there when something breaks. Todoist’s App Store score comes from its iPhone and iPad app. Its 11 Mac reviews are too few to count. Super Productivity has one App Store page for iPhone, iPad and Mac, so its 26 reviews there cover all three. Vikunja has no reports because we haven’t collected any.\n\nThe exhibition in our pictures is a sample plan with made-up tasks and dates.",
+    "We used Super Productivity in a browser and ran Vikunja on our own computer. We haven’t signed in to Todoist, so what we say about it comes from its help pages, its price page and the people who use it. The Todoist picture is its maker’s own. We haven’t moved a real Todoist account either. What we say about the Todoist importers comes from the apps and their guides. The warnings about Vikunja and CSV files come from a small file we made ourselves in Todoist’s layout. Prices come from each maker’s own pages.\n\nEach report is one person describing their own use. They were picked from Hacker News, Bluesky and the App Store, so they show patterns, not what everyone thinks. The score counts praise as one and mixed feelings as half, so 100 would mean praise from everyone. An app only gets a grade once we have 40 reports about it, and lists of bug reports never count, because people go there when something breaks. Todoist’s App Store score comes from its iPhone and iPad app. Super Productivity has one App Store page for iPhone, iPad and Mac, so its reviews there cover all three.\n\nThe exhibition in our pictures is a sample plan with made-up tasks and dates.",
 };

@@ -421,7 +421,11 @@ it("lists the apps in the section menu and marks the one being read", async () =
   const links = [...menu.querySelectorAll("a")];
   const current = () =>
     links.find((link) => link.hasAttribute("aria-current"))?.textContent;
-  const button = view.getByRole("button", { name: "Apps" });
+  const button = view.getByRole("button", { name: /^Apps/ });
+  const icons = () =>
+    [...button.querySelectorAll<HTMLElement>("[aria-hidden] > span")].map(
+      (icon) => icon.style.opacity,
+    );
   const picker = view.getByRole("combobox") as HTMLSelectElement;
   expect(links.map((link) => link.textContent)).toEqual([
     "Excel",
@@ -431,14 +435,20 @@ it("lists the apps in the section menu and marks the one being read", async () =
   fireEvent.scroll(window);
   expect(button.getAttribute("aria-current")).toBe("location");
   expect(current()).toBe("Excel");
+  expect(button.textContent).toBe("Apps: Excel");
+  expect(icons()).toEqual(["1", "0"]);
   expect(picker.value).toBe("option-original");
   tops["option-gridcraft"] = 128;
   fireEvent.scroll(window);
   expect(current()).toBe("GridCraftA91");
+  expect(button.textContent).toBe("Apps: GridCraft");
+  expect(icons()).toEqual(["0", "1"]);
   expect(picker.value).toBe("option-gridcraft");
   tops.matrix = 128;
   fireEvent.scroll(window);
   expect(button.hasAttribute("aria-current")).toBe(false);
+  expect(button.textContent).toBe("Apps");
+  expect(icons()).toEqual(["1", "1"]);
   expect(picker.value).toBe("matrix");
   const href = window.location.href;
   try {
@@ -664,6 +674,11 @@ it.each(["lightroom", "illustrator", "tldraw"])(
     const view = render(<ComparisonQuestions slug={slug} />);
     // oracle-change: Each of these guides has five sourced questions.
     expect(view.container.querySelectorAll("details")).toHaveLength(5);
+    // Two columns, so an open answer only moves the questions under it.
+    const columns = [
+      ...view.container.querySelectorAll("#questions > div > div"),
+    ].map((column) => column.querySelectorAll("details").length);
+    expect(columns).toEqual([3, 2]);
     expect(view.container.querySelector("details[open]")).toBeNull();
   },
 );
@@ -775,16 +790,16 @@ it("keeps extra Word checks in the same expandable matrix without a differences 
     );
   expect(visible()).toHaveLength(7);
   const toggle = view.getByRole("button", {
-    name: "Show all 19 features · 12 more",
+    // oracle-change: The checked Word guide compares 24 features.
+    name: "Show all 24 features · 17 more",
   });
   fireEvent.click(toggle);
-  expect(visible()).toHaveLength(19);
+  expect(visible()).toHaveLength(24);
   expect(toggle.getAttribute("aria-expanded")).toBe("true");
-  expect(
-    visible().some((cell) =>
-      cell.parentElement?.id.startsWith("matrix-extra-"),
-    ),
-  ).toBe(true);
+  // oracle-change: The checked Word guide lists every feature itself, so no rows come from the extra checks.
+  expect(visible().map((cell) => cell.parentElement?.id)).toEqual(
+    grid.rows.map(({ id }) => "matrix-" + id),
+  );
   fireEvent.click(toggle);
   expect(visible()).toHaveLength(7);
   // oracle-change: All comparisons keep the full feature set and retire the differences filter.

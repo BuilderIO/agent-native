@@ -4,6 +4,7 @@ import {
   reviews,
   reviewSections,
 } from "../components/store-site/guides";
+import { highlightsFor } from "../components/store-site/guides/highlights";
 import {
   inlineMarkdown,
   studyMarkdown,
@@ -46,7 +47,7 @@ export function reviewReport(review: AppGuide) {
   const guide = alternatives.find((g) => g.slug === review.original);
   if (!guide) throw new Error("Missing comparison: " + review.original);
   const { rows, fieldwork, originalScores } = guideScores(guide);
-  const grid = featureReport(guide.slug, review.id);
+  const grid = featureReport(guide.slug, review.id) ?? fieldwork?.grid;
   if (!grid) throw new Error("Missing feature grid");
   const score = rows.find((row) => row.id === review.id);
   if (!score) throw new Error("Missing score for " + review.id);
@@ -79,33 +80,36 @@ export function reviewReport(review: AppGuide) {
       requiredCell(ratios, requiredCell(indices, i)),
     ]),
   );
-  const trials = [
-    ...(shared
-      ? [
-          {
-            ...shared,
-            ...(review.speed && { scope: review.speed }),
-            runs: shared.runs.filter((run) => pair.apps.includes(run.app)),
-          },
-        ]
-      : []),
-    ...(fieldwork?.additionalTrials ?? [])
-      // Every app ran the launch test, which a review can leave out.
-      .filter(
-        (trial) =>
-          trial.runs.some((run) => run.app === review.name) &&
-          (trial.runs.length <= 2 || review.launch),
-      )
-      .map((trial) =>
-        trial.runs.length > 2
-          ? {
-              ...trial,
-              ...(review.launch && { scope: review.launch }),
-              runs: trial.runs.filter((run) => pair.apps.includes(run.app)),
-            }
-          : trial,
-      ),
-  ];
+  // Without performance text the page has no timing section, so Markdown skips it too.
+  const trials = review.performance
+    ? [
+        ...(shared
+          ? [
+              {
+                ...shared,
+                ...(review.speed && { scope: review.speed }),
+                runs: shared.runs.filter((run) => pair.apps.includes(run.app)),
+              },
+            ]
+          : []),
+        ...(fieldwork?.additionalTrials ?? [])
+          // Every app ran the launch test, which a review can leave out.
+          .filter(
+            (trial) =>
+              trial.runs.some((run) => run.app === review.name) &&
+              (trial.runs.length <= 2 || review.launch),
+          )
+          .map((trial) =>
+            trial.runs.length > 2
+              ? {
+                  ...trial,
+                  ...(review.launch && { scope: review.launch }),
+                  runs: trial.runs.filter((run) => pair.apps.includes(run.app)),
+                }
+              : trial,
+          ),
+      ]
+    : [];
   const related = [
     {
       name: reviewOriginal(review).guideLink,
@@ -133,6 +137,7 @@ export function reviewReport(review: AppGuide) {
       ...(fieldwork?.feedback ?? []),
     ],
     speeds,
+    highlights: highlightsFor(review.id),
     related,
   };
 }
@@ -149,6 +154,7 @@ export function buildReviewPages(
       grid,
       trials,
       feedback,
+      highlights,
       related,
       originalScores,
     } = reviewReport(review);
@@ -156,9 +162,15 @@ export function buildReviewPages(
     const { project } = result;
     const grades = [appValues(result), originalValues(originalScores)] as const;
     const coverage = gradeCoverage([...grades]);
+    const quotes = highlights.map(({ url: href, ...quote }) => ({
+      ...quote,
+      href,
+    }));
     const samples = [review.name, original.name].flatMap((name) => {
       const item = feedbackFor({ feedback }, name);
-      return item ? [item] : [];
+      if (!item) return [];
+      if (!quotes.length) return [item];
+      return [{ ...item, quotes: name === review.name ? quotes : [] }];
     });
     const { verdict } = review;
     const list = (points: string[]) =>

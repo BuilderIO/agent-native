@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 
 import { options, prices } from "./store-comparison-sources";
 import type { App } from "./store-content";
+import { EvenIcon } from "./store-even-icon";
 import type { Fieldwork } from "./store-fieldwork";
 import { guideScore } from "./store-file-results";
 import { Grade } from "./store-grade";
@@ -19,7 +20,6 @@ import {
   type ProductGrades,
   type RankingRows,
 } from "./store-scoring";
-import { AppIcon } from "./store-tiles";
 
 const copy = {
   app: "App",
@@ -44,20 +44,6 @@ export type GradedProduct = {
   cells: Cell[];
 };
 
-function appIcon(src: string) {
-  return (
-    <img
-      alt=""
-      src={src}
-      className="size-7 rounded-[22%] object-contain"
-      loading="lazy"
-      decoding="async"
-      width={28}
-      height={28}
-    />
-  );
-}
-
 export function originalGrades(
   name: string,
   listed: string,
@@ -70,7 +56,7 @@ export function originalGrades(
     name,
     listed,
     href,
-    icon: appIcon(icon),
+    icon: <EvenIcon src={icon} size={28} rounded />,
     ...linked(originalValues(scores), [
       "matrix",
       "scoring",
@@ -101,7 +87,13 @@ export function appGrades(
     name: app.name,
     listed,
     href,
-    icon: <AppIcon app={app} size={28} />,
+    icon: (
+      <EvenIcon
+        src={"/store-preview/icons/" + app.icon}
+        size={28}
+        rounded={app.id === "immich"}
+      />
+    ),
     ...linked(appValues(row && guideScore(row)), [
       "matrix",
       row ? filesAnchor(row) : "scoring",
