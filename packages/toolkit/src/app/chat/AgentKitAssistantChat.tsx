@@ -6406,6 +6406,8 @@ function AgentKitComposerSurface({
     setupStatusHint,
     props,
   });
+  const recheckProviderStatus = () =>
+    window.dispatchEvent(new Event("agent-engine:configured-changed"));
   // Starters for a docked chat share the follow-up row above the composer,
   // so the chips never move when the first message lands. The setup card
   // tucks under the composer, so the row steps aside while the card shows.
@@ -6478,16 +6480,12 @@ function AgentKitComposerSurface({
               attached
               bouncePulse={setupBouncePulse}
               layout={props.missingApiKeySetupLayout ?? "default"}
-              onConnected={() =>
-                window.dispatchEvent(
-                  new Event("agent-engine:configured-changed"),
-                )
-              }
+              onConnected={recheckProviderStatus}
               {...(setupStatusUnavailable
                 ? {
                     statusUnavailable: true,
                     onRetry: () => {
-                      retryProviderStatus();
+                      recheckProviderStatus();
                       if (modelListUnavailable) props.onRetryModelList?.();
                     },
                   }
