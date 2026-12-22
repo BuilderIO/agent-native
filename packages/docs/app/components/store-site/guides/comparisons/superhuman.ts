@@ -10,7 +10,7 @@ export const superhuman: GuideData = {
         id: "m365",
         name: "Microsoft 365 accounts",
         values: ["verified", "missing"],
-        note: "Superhuman works with Gmail and Microsoft 365. Agent-Native Mail connects to Gmail and Google Workspace only.",
+        note: "Superhuman works with Gmail and Microsoft 365. Agent-Native Mail doesn’t connect to Microsoft 365.",
         sources: [
           "https://help.superhuman.com/hc/en-us/articles/46005777934733-Managing-Accounts",
           "",
@@ -186,25 +186,25 @@ export const superhuman: GuideData = {
   questions: [
     [
       "Does Agent-Native Mail work with Outlook?",
-      "**No.** Agent-Native Mail connects to Gmail and Google Workspace accounts only. Superhuman works with Gmail and Microsoft 365.",
+      "**No.** Agent-Native Mail doesn’t connect to Outlook or Microsoft 365. Superhuman works with Gmail and Microsoft 365.",
       "Accounts Superhuman supports",
       "https://help.superhuman.com/hc/en-us/articles/46005777934733-Managing-Accounts",
     ],
     [
       "Will my Superhuman splits come with me?",
-      "**No.** You rebuild them in Agent-Native Mail, one search at a time. Start with the two you use most. Let pending reminders and scheduled messages finish in Superhuman before you cancel.",
+      "**No.** You’d set them up again in Agent-Native Mail. Start with the two you use most. Let pending reminders and scheduled messages finish in Superhuman before you cancel.",
       "Try Agent-Native Mail",
       "https://mail.agent-native.com",
     ],
     [
       "Where does Agent-Native Mail keep my mail?",
-      "**Your messages stay in Gmail.** Agent-Native Mail also keeps senders, subjects and preview lines on its own servers so your inbox opens sorted. Full messages are kept in your browser.",
+      "**Your messages stay in Gmail.** Agent-Native Mail also keeps senders, subjects and preview lines on its own servers so your inbox opens sorted. Full messages are kept in your browser. If you share a conversation, a copy is saved on those servers too.",
       "How Google shares access with other apps",
       "https://support.google.com/accounts/answer/3466521?hl=en",
     ],
     [
       "Can I use both while I decide?",
-      "**Yes.** Superhuman and Agent-Native Mail read the same Gmail account, so mail you archive in one leaves the inbox in the other. Try both for a week before you cancel Superhuman.",
+      "**You should be able to.** Both are made to work with the Gmail account you already have. We haven’t connected one to Agent-Native Mail yet, so archive one message there first and check that it leaves your inbox in Superhuman too. Try both for a week before you cancel Superhuman.",
       "Superhuman’s plans",
       "https://superhuman.com/plans/mail",
     ],
@@ -215,4 +215,8 @@ export const superhuman: GuideData = {
       "https://superhuman.com/plans/mail",
     ],
   ],
+  takeaway:
+    "**Try Agent-Native Mail if you use Gmail and split tabs are what you pay Superhuman for.** Keep Superhuman if you use Microsoft 365 mail, rely on its phone apps or want the replies its Business plan drafts for you.",
+  method:
+    "We compared Superhuman’s plans and help pages with Agent-Native Mail’s public pages and pictures. We haven’t used either app with a live mailbox. Where we say what Agent-Native Mail lacks or where it keeps your mail, we checked the app’s code. Anything we couldn’t confirm is marked unknown, and too much is unknown to grade Agent-Native Mail’s features yet.",
 };

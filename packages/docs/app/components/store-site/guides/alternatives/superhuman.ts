@@ -86,7 +86,7 @@ export const superhumanAlternatives: AlternativesGuide = {
   apps: {
     mail: {
       intro:
-        "Agent-Native Mail is a free inbox for Gmail with split tabs and an assistant. The assistant needs an AI account of your own, which may cost money.",
+        "Agent-Native Mail is a free inbox made for Gmail, with split tabs.",
       slides: [
         {
           src: "/store-preview/guides/superhuman-alternatives/mail-priority-inbox.webp",
