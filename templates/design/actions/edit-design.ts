@@ -173,12 +173,14 @@ function preserveLiveNodeIds(live: string, replacement: string, index: number) {
   for (const path of new Set([...before.ids.keys(), ...after.ids.keys()])) {
     const id = before.ids.get(path);
     const target = after.paths.get(path);
-    const tag = target?.sourceCodeLocation?.startTag;
-    if (!id || !tag || !target) ambiguous();
+    if (!id || !target) ambiguous();
+    const location = target.sourceCodeLocation;
+    const tag = location?.startTag;
+    if (!tag) ambiguous();
     for (let key = path; key; key = key.slice(0, key.lastIndexOf("/"))) {
       if (!before.paths.get(key) || !after.paths.get(key)) ambiguous();
     }
-    const existing = tag.attrs?.[attribute];
+    const existing = location.attrs?.[attribute];
     const start =
       existing?.startOffset ?? tag.startOffset + 1 + target.tagName.length;
     patches.push({
