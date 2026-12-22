@@ -1072,7 +1072,7 @@ function AppSections({
         const own = id === "original" ? grades[0] : graded;
         const actions = (
           <>
-            {app && apps.length > 1 && <StoreActions type="app" id={app.id} />}
+            {app && <StoreActions type="app" id={app.id} />}
             {found && (
               <Link to={found.path} className={outlined}>
                 {sectionCopy.full.replace("{{app}}", name)}
