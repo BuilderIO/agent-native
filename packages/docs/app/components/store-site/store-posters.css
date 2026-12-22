@@ -66,3 +66,73 @@
     ),
     linear-gradient(116deg, var(--a) 19%, var(--c) 57%, var(--d) 93%);
 }
+
+/* The Featured card from the desktop Store: the app runs off the bottom edge. */
+.store-hero {
+  position: relative;
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  padding: 16px 16px 0;
+}
+.store-hero h3 {
+  margin: 0;
+  margin-inline-end: 7rem;
+  min-height: 33px;
+  font-size: clamp(18px, 5.6cqw, 34px);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.12;
+}
+.store-hero p {
+  margin: 0.55em 0 14px;
+  font-size: clamp(13px, 2.55cqw, 16px);
+  font-weight: 450;
+  line-height: 1.35;
+  text-wrap: pretty;
+}
+.store-hero-action {
+  position: absolute;
+  top: 14px;
+  inset-inline-end: 12px;
+  border-radius: 999px;
+  background: #ffffffeb;
+  padding: 6px 15px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.store-hero img {
+  margin-top: auto;
+  width: 100%;
+  aspect-ratio: 2 / 1;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 9px 9px 0 0;
+  box-shadow:
+    0 9px 24px #0003,
+    0 0 0 1px #0001;
+}
+@container (width >= 390px) {
+  .store-hero {
+    min-height: clamp(180px, 30cqw, 300px);
+    padding-block: clamp(16px, 5cqw, 30px) 72px;
+    padding-inline: 5% calc(60% + clamp(16px, 3cqw, 32px));
+  }
+  .store-hero h3 {
+    margin-inline-end: 0;
+    min-height: 0;
+  }
+  .store-hero-action {
+    top: auto;
+    bottom: 11%;
+    inset-inline: 5% auto;
+  }
+  .store-hero img {
+    position: absolute;
+    top: 11%;
+    inset-inline-end: 4%;
+    width: 56%;
+    height: 89%;
+    aspect-ratio: auto;
+  }
+}

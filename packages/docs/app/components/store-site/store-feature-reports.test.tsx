@@ -185,6 +185,19 @@ it("counts bug reports and support posts apart from user feedback", async () => 
   ).toBeNull();
 });
 
+it("names phone app reviews for what they are and holds unchecked letters", async () => {
+  const { currentReports, feedbackSummary, benchmarkFeedback } =
+    await import("./store-community-data");
+  const reports = (name: string) => currentReports({ name, sources: [] });
+  expect(feedbackSummary(reports("Google Sheets")).plus).toBe(
+    "plus 57 App Store reviews of the iPhone and iPad app, which we don’t score",
+  );
+  expect(benchmarkFeedback(reports("Google Sheets").sources).score).toBe(48);
+  const held = reports("Photoshop");
+  expect(benchmarkFeedback(held.sources).score).toBeNull();
+  expect(feedbackSummary(held).counts).toBeDefined();
+});
+
 it("links the feedback method once, below the last product", async () => {
   const { FeedbackMethod } = await import("./store-community");
   const method = render(<FeedbackMethod />);
@@ -542,53 +555,15 @@ it("keeps launch uncertainty visible and excludes the four warm-ups", async () =
   );
 });
 
-it("links the tested Office files and distinguishes saved content from visible text", async () => {
-  const { OfficeFiles } = await import("./store-office-files");
-  const view = render(<OfficeFiles />);
-  const rows = readFileSync(
-    "scripts/store-evidence/fieldwork/office/fidelity/cases.csv",
-    "utf8",
-  )
-    .trim()
-    .split(/\r?\n/)
-    .slice(1);
-  expect(rows).toHaveLength(60);
-  for (const ext of ["xlsx", "docx", "pptx"]) {
-    const cases = rows.filter((r) => r.includes("." + ext + ","));
-    expect(cases).toHaveLength(20);
-    expect(cases.every((r) => r.includes(",pass,pass,pass,"))).toBe(true);
-    const href = view
-      .getByRole("link", {
-        name: "Originals · 20 " + ext.toUpperCase() + " files",
-      })
-      .getAttribute("href");
-    expect(href).toBe("/store-preview/samples/office/" + ext + ".zip");
-    const exportsPath = "/store-preview/samples/office/" + ext + "-exports.zip";
-    expect(
-      view
-        .getByRole("link", {
-          name: "Edited exports · 20 " + ext.toUpperCase() + " files",
-        })
-        .getAttribute("href"),
-    ).toBe(exportsPath);
-    expect(
-      readFileSync("public" + exportsPath)
-        .subarray(0, 2)
-        .toString(),
-    ).toBe("PK");
-    expect(
-      readFileSync("public" + href)
-        .subarray(0, 2)
-        .toString(),
-    ).toBe("PK");
-  }
-  expect(view.getAllByAltText(/boxes instead of 東京/)).toHaveLength(2);
-  expect(view.getByText("586")).toBeTruthy();
-  view.rerender(<OfficeFiles slug="excel" />);
-  expect(view.getByRole("img").getAttribute("alt")).toContain("X13");
-  view.rerender(<OfficeFiles slug="word" />);
-  expect(view.getByRole("img").getAttribute("alt")).toContain("W10");
-  expect(view.queryByText("586")).toBeNull();
+// oracle-change: The Word, Excel and PowerPoint file checks used made-up files, so those pages no longer show them or a grade from them.
+it("gives the Office apps no Compatibility grade without tests on real files", async () => {
+  const { fileResult } = await import("./store-file-results");
+  expect(["WordCraft", "GridCraft", "DeckCraft"].filter(fileResult)).toEqual(
+    [],
+  );
+  expect(
+    ["PhotoCraft", "FigCraft", "VS Code (OSS)"].filter(fileResult),
+  ).toHaveLength(3);
 });
 
 it("keeps the readable-text claim within every paired observation interval", () => {

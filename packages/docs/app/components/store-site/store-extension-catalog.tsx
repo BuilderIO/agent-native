@@ -1,8 +1,5 @@
 import galleries from "../../../scripts/store-evidence/editors/catalog/gallery-counts.json";
-import {
-  extensionMatches,
-  extensionResult,
-} from "./store-benchmark-compatibility";
+import { extensionMatches, extensionResult } from "./store-file-results";
 import { evidenceUrl } from "./store-photo-report-data";
 
 const copy = {

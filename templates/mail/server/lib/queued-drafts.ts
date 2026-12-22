@@ -182,14 +182,14 @@ export async function resolveOrgMemberEmail(
   );
   if (localMatches.length === 1) return localMatches[0].email;
 
-  const available = members.map((m) => m.email).join(", ");
   if (localMatches.length > 1) {
+    const candidates = localMatches.map((m) => m.email).join(", ");
     throw new Error(
-      `More than one organization member matches "${member}". Use an exact email. Members: ${available}`,
+      `More than one organization member matches "${member}". Use an exact email. Matches: ${candidates}`,
     );
   }
   throw new Error(
-    `No organization member found for "${member}". Members: ${available || "none"}`,
+    `No organization member found for "${member}". Use list-org-members to find the exact email.`,
   );
 }
 

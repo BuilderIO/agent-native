@@ -70,10 +70,8 @@ const commandTrial: Trial = {
   ],
 };
 it("gives an app with only bug reports no bar and no grade", () => {
-  const item = storeFieldwork("en-US", "finder")?.feedback?.find(
-    ({ name }) => name === "RustyFiles",
-  );
-  assert.isDefined(item);
+  // oracle-change: RustyFiles now has user reports, so this uses an app with bug reports alone.
+  const item = { name: "Example", sources: [], bugReports: { GitHub: 5 } };
   const v = render(
     <UserFeedback id="reports" name={item.name} reports={item} />,
   );

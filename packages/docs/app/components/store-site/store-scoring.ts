@@ -1,6 +1,8 @@
 import type { benchmarkRows } from "../../lib/store-report.server";
+import { guideData } from "./guides/comparisons";
 import { development } from "./store-development";
 import { display, letterGrade } from "./store-grade";
+import type { Status } from "./store-photo-report-data";
 
 export type RankingRows = ReturnType<typeof benchmarkRows>;
 export type RankedApp = RankingRows[number] & {
@@ -16,6 +18,23 @@ export const benchmarkFields = [
 ];
 export const notGraded = "Not yet graded";
 export const discontinued = "No longer available";
+export function featureScore(
+  rows: readonly { values: readonly Status[] }[],
+  index: number,
+) {
+  const known = rows.flatMap(({ values }) => {
+    const status = values.at(index) ?? "unknown";
+    return status === "unknown" ? [] : [status];
+  });
+  if (!known.length || (rows.length - known.length) * 5 > rows.length)
+    return null;
+  const points = known.reduce(
+    (sum, status) =>
+      sum + (status === "verified" ? 1 : status === "missing" ? 0 : 0.5),
+    0,
+  );
+  return (points * 100) / known.length;
+}
 export const doesNotApply = "Doesn’t apply";
 
 const noFiles = new Set([
@@ -31,39 +50,45 @@ const noFiles = new Set([
 ]);
 const codeEditors = new Set(["vs-code", "cursor"]);
 export function comparesFiles(slug: string, hasResult = false) {
-  return codeEditors.has(slug) ? hasResult : !noFiles.has(slug);
+  return codeEditors.has(slug)
+    ? hasResult && !guideData(slug)
+    : !noFiles.has(slug);
+}
+
+function weightOf(
+  values: readonly (number | null)[],
+  weights: readonly number[],
+  compares: boolean,
+) {
+  const complete = values.every(
+    (value, i) => value !== null || (i === 1 && !compares),
+  );
+  return complete
+    ? weights.reduce((n, w, i) => n + (values[i] === null ? 0 : w), 0)
+    : 0;
 }
 
 export function fitScore(row: RankedApp, weights: number[]) {
   const project = development(row.app);
+  const compares = comparesFiles(row.slug, Boolean(row.compatibility?.total));
+  const compatibility = compares ? row.compatibility : undefined;
   const total = row.supported + row.partial + row.missing + row.unknown;
   const values = [
-    total ? ((row.supported + row.partial / 2) * 100) / total : null,
-    row.compatibility?.total
-      ? (row.compatibility.passed * 100) / row.compatibility.total
+    row.features,
+    compatibility?.total
+      ? (compatibility.passed * 100) / compatibility.total
       : null,
     row.performance,
-    project
-      ? project.kind === "repository" && project.releases
-        ? project.releases.score
-        : project.archived
-          ? 0
-          : (project.active * 100) / 12
-      : null,
+    project?.score ?? null,
     row.feedback,
   ];
-  const compares = comparesFiles(row.slug, Boolean(row.compatibility?.total));
-  const complete = values.every(
-    (value, i) => value !== null || (i === 1 && !compares),
-  );
-  const sum = !complete
-    ? 0
-    : weights.reduce((n, w, i) => n + (values[i] === null ? 0 : w), 0);
+  const sum = weightOf(values, weights, compares);
   const parts = values.map((v, i) =>
     sum ? ((v ?? 0) * (weights[i] ?? 0)) / sum : 0,
   );
   return {
     ...row,
+    compatibility,
     values,
     parts,
     score: sum ? parts.reduce((a, b) => a + b, 0) : null,
@@ -74,14 +99,15 @@ export function fitScore(row: RankedApp, weights: number[]) {
 }
 
 export type OriginalScores = {
+  features: number | null;
   performance: number | null;
   feedback: number | null;
+  development: number | null;
   compares: boolean;
   discontinued?: boolean | undefined;
 };
 export type GradeValue = {
   value: number | null | undefined;
-  grade?: string | undefined;
   applies?: boolean;
   gone?: boolean | undefined;
 };
@@ -99,14 +125,27 @@ export function originalValues(
   scores: OriginalScores | undefined,
 ): ProductGrades {
   const gone = scores?.discontinued;
+  const values = [
+    gone ? null : (scores?.features ?? null),
+    null,
+    scores?.performance ?? null,
+    gone ? null : (scores?.development ?? null),
+    scores?.feedback ?? null,
+  ];
+  const sum = weightOf(values, defaults, scores?.compares ?? true);
   return {
-    overall: null,
+    overall: sum
+      ? values.reduce<number>(
+          (n, value, i) => n + ((value ?? 0) * (defaults[i] ?? 0)) / sum,
+          0,
+        )
+      : null,
     cells: [
-      { value: null, gone },
+      { value: values[0], gone },
       { value: null, applies: scores?.compares ?? true },
       { value: scores?.performance, gone },
       { value: scores?.feedback },
-      { value: null, gone },
+      { value: values[3], gone },
     ],
   };
 }
@@ -122,7 +161,7 @@ export function appValues(
       { value: files, applies: result?.compares ?? true },
       { value: speed },
       { value: feedback },
-      { value: development, grade: result?.project?.grade },
+      { value: development },
     ],
   };
 }
@@ -163,14 +202,33 @@ export function gradeCoverage(products: ProductGrades[]) {
   };
 }
 
-export function gradeText({ value, grade, applies, gone }: GradeValue) {
+const needs = [
+  "a feature check",
+  "file tests",
+  "speed tests",
+  "more user reports",
+  "a public release history",
+];
+export function missingGrades(name: string, { overall, cells }: ProductGrades) {
+  if (overall !== null || cells.some(({ gone }) => gone)) return;
+  const missing = cells
+    .map((cell, i) => ({ ...cell, need: needs[i] }))
+    .filter(({ value, applies }) => value == null && applies !== false)
+    .map(({ need }) => need);
+  const list = [missing.slice(0, -1).join(", "), missing.at(-1)]
+    .filter(Boolean)
+    .join(" and ");
+  return `No overall grade yet. ${name} needs ${list}.`;
+}
+
+export function gradeText({ value, applies, gone }: GradeValue) {
   return value == null
     ? gone
       ? discontinued
       : applies === false
         ? doesNotApply
         : notGraded
-    : (grade ?? letterGrade(value)) + " · " + display(value) + "/100";
+    : letterGrade(value) + " · " + display(value) + "/100";
 }
 
 export function gradesMarkdown(product: ProductGrades, shown: boolean[]) {
