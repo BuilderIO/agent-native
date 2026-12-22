@@ -43,7 +43,7 @@ const copy = {
   faster: "Lower is faster.",
   fewReports: "There aren’t enough reports to grade yet.",
   held: "We’re still checking how we sorted these reports, so there’s no grade yet.",
-  oneSource: "Every report comes from {{source}}.",
+  oneSource: "The reports we counted come from {{source}}.",
   reports: "What people say about {{app}}",
   overall: "How {{app}}’s overall grade adds up",
   weight: "{{n}}% of the grade",

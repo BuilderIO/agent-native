@@ -22,7 +22,7 @@ const copy = {
   credits: "Credits",
   license: "License",
   feedback:
-    "The grade needs at least 40 firsthand reports. The bar shows every firsthand report we read. We never score bug trackers, support forums or reviews of a phone app we don’t compare.",
+    "The grade needs at least 40 firsthand reports. The bar shows the reports we counted. We never score bug trackers, support forums or reviews of a phone app we don’t compare.",
 };
 
 const section =

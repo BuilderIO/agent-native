@@ -90,7 +90,7 @@ export const methodSections: MethodSection[] = [
       {
         topic: "How we collect reports",
         explanation:
-          "For the apps we’ve rechecked, we search Hacker News and Bluesky for the app’s name alone on eight fixed dates, March 10 and September 10 from 2023 to 2026, and label everything we find. If that gives fewer than 40 opinions, we take every mention since January 2023 or since the app’s launch if that’s later. We read app store reviews in date order and keep the short ones. We couldn’t read some Reddit and review site posts again, so we labeled those from our own earlier summaries. Older posts can still appear as quotes without counting toward the grade.",
+          "For the apps we’ve rechecked, we searched Hacker News and Bluesky for each app’s name, sometimes with a word such as “browser” or “app” added, and read posts from dates we set before scoring, or every post the search returned for less-discussed apps. Those searches missed some posts, partly because Bluesky cut long results short. The set dates are March 10 and September 10 from 2023 to 2026. For less-discussed apps, we went back to January 2023, or to the app’s launch if that’s later. We read app store reviews in date order and keep the short ones. We couldn’t read some Reddit and review site posts again, so we labeled those from our own earlier summaries. Older posts can still appear as quotes without counting toward the grade.",
         sources: [
           [
             "Source counts",
