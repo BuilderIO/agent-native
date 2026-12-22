@@ -85,12 +85,10 @@ function Probe(props: ProbeProps) {
   return null;
 }
 
-function FlowHarness(props: ProbeProps) {
-  const flow = useQuestionFlow(props.designId, {
-    continuationTabId: props.continuationTabId,
-    onContinue: props.onContinue,
+function FlowHarness({ designId, ...options }: ProbeProps) {
+  const flow = useQuestionFlow(designId, {
+    ...options,
     getModelSelection: () => null,
-    getGenerationBrief: props.getGenerationBrief,
   });
   return (
     <AgentNativeI18nProvider catalog={{ messages: {} }}>
@@ -98,7 +96,7 @@ function FlowHarness(props: ProbeProps) {
         questions={flow.questions ?? []}
         onSubmit={flow.handleSubmit}
         onSkip={flow.handleSkip}
-        skipLabel={flow.skipLabel}
+        {...(flow.skipLabel !== undefined && { skipLabel: flow.skipLabel })}
         isSubmissionBlocked={flow.isSubmissionBlocked}
       />
     </AgentNativeI18nProvider>
@@ -288,17 +286,20 @@ describe("useQuestionFlow sendContinuation tab tracking", () => {
     const skipButton = Array.from(container.querySelectorAll("button")).find(
       (button) => button.textContent === "Show another set",
     );
-    expect(skipButton).toBeDefined();
+    if (!skipButton) throw new Error("Missing Show another set button");
     await act(async () => {
-      skipButton!.click();
+      skipButton.click();
     });
 
     expect(agentChatMocks.sendToDesignAgentChat).toHaveBeenCalledTimes(1);
-    const call = agentChatMocks.sendToDesignAgentChat.mock.calls[0]![0] as {
-      message: string;
-      context?: string;
-      submit?: boolean;
-    };
+    const call = agentChatMocks.sendToDesignAgentChat.mock.calls[0]?.[0] as
+      | {
+          message: string;
+          context?: string;
+          submit?: boolean;
+        }
+      | undefined;
+    if (!call) throw new Error("Missing request for another set");
     expect(call.message).toBe(VARIANT_SKIP_MESSAGE);
     expect(call.submit).toBe(true);
     expect(call.context).toContain("Build a habit tracker");

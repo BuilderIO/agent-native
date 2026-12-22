@@ -380,7 +380,7 @@ describe("present-design-variants", () => {
         options: Array<{ label: string; value: string }>;
       }>;
     }>();
-    expect(guidedQuestions.questions[0]!.options[0]!.value).toContain(
+    expect(guidedQuestions.questions[0]?.options[0]?.value).toContain(
       "Expand the kept direction into that, not into a generic version of it.",
     );
     expect(guidedQuestions.submitMessage).not.toContain(
