@@ -894,15 +894,15 @@ export function reduceAgentEvent(
     (candidate) =>
       candidate.runId === event.runId && isTerminalRunEvent(candidate),
   );
-  const confirmsSnapshot =
-    !hasTerminalEvent &&
-    event.type === "run.status" &&
-    event.status === currentRun?.status;
   if (
     currentRun &&
     isTerminalRunStatus(currentRun.status) &&
     !isExpectedTerminalFollowup(currentRun.status, event) &&
-    !confirmsSnapshot &&
+    !(
+      !hasTerminalEvent &&
+      event.type === "run.status" &&
+      event.status === currentRun.status
+    ) &&
     (currentRun.status !== "failed" || hasTerminalEvent)
   ) {
     return thread;
