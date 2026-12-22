@@ -368,7 +368,6 @@ it.each([
   "loom",
   "outlook",
   // oracle-change: The checked Manus guide has no timing section at all, which is tested below.
-  "google-photos",
   "capcut",
   "tinypng",
 ])("keeps %s checks without publishing an ineligible timing", (slug) => {
@@ -408,32 +407,6 @@ it.each([
   expect(speedRatios(data.grid.apps, data.trial, slug)).toEqual(
     data.grid.apps.map(() => null),
   );
-});
-
-it("compares the two warm photo views without ranking local and hosted libraries", () => {
-  const data = storeFieldwork("en-US", "google-photos");
-  assert.isDefined(data?.grid);
-  const trial = data.additionalTrials?.at(0);
-  assert.isDefined(trial);
-  const { apps } = data.grid;
-  expect(trial.runs.map((run) => run.app)).toEqual(["Google Photos", "Immich"]);
-  for (const run of trial.runs) {
-    expect(run.tasks.map(({ ms, attempts }) => [ms.length, attempts])).toEqual([
-      [3, 6],
-      [3, 6],
-    ]);
-  }
-  expect(matchedTasks(apps, trial)).toEqual([
-    {
-      task: "Show the next photo",
-      values: [expect.closeTo(367.029416, 6), expect.closeTo(65.317208, 6)],
-    },
-    {
-      task: "Return to the previous photo",
-      values: [expect.closeTo(361.586542, 6), expect.closeTo(62.931541, 6)],
-    },
-  ]);
-  expect(speedRatios(apps, trial)).toEqual([null, null]);
 });
 
 it("compares completed image downloads without grading the encoders", () => {

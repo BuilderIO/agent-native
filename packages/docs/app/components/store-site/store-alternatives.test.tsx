@@ -542,15 +542,24 @@ it.each(["capcut", "google-photos"])(
       html.indexOf('id="reports"'),
     );
     const perspective = page.reading?.perspective;
-    assert.isDefined(perspective);
     const markdown = buildAlternativesPages(undefined).find(
       (entry) => entry.path === path,
     )?.markdown;
     assert.isDefined(markdown);
-    expect(markdown).toContain(perspective.text);
-    assert.isDefined(perspective.source);
-    expect(html).toContain(perspective.source.url);
-    expect(markdown).toContain(perspective.source.url);
+    if (slug === "google-photos") {
+      // oracle-change: This guide brings its own recommendation and sources.
+      const guide = guideData(slug);
+      assert.isDefined(guide?.takeaway);
+      expect(markdown).toContain(guide.takeaway);
+      const url = "https://docs.immich.app/features/command-line-interface";
+      expect(html).toContain(url);
+      expect(markdown).toContain(url);
+    } else {
+      assert.isDefined(perspective?.source);
+      expect(markdown).toContain(perspective.text);
+      expect(html).toContain(perspective.source.url);
+      expect(markdown).toContain(perspective.source.url);
+    }
 
     expect(page.description).not.toContain("x64");
     expect(html).not.toContain("**");
@@ -585,9 +594,9 @@ it("keeps English editorial perspectives out of localized comparison guides", ()
   ]) {
     const guide = alternativeGuide(slug);
     const perspective =
-      guide?.perspective?.heading ??
       // oracle-change: A guide with its own file brings its own recommendation.
       guideData(slug)?.takeaway ??
+      guide?.perspective?.heading ??
       guide?.takeaway;
     assert.isDefined(perspective);
     const path = "/apps/alternatives/" + slug + "/";

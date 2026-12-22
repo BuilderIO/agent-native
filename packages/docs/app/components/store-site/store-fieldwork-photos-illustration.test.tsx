@@ -3,8 +3,8 @@ import { assert, expect, it } from "vitest";
 import { storeFieldwork } from "../../lib/store-fieldwork.server";
 import { speedRatios } from "./store-fieldwork";
 
-// oracle-change: The checked Lightroom and InDesign guides have no timing section, so their old checks are gone.
-it.each(["lightroom", "indesign"])(
+// oracle-change: The checked Lightroom, InDesign and Google Photos guides have no timing section, so their old checks are gone.
+it.each(["lightroom", "indesign", "google-photos"])(
   "publishes no timing or speed grade for %s",
   (slug) => {
     const data = storeFieldwork("en-US", slug);

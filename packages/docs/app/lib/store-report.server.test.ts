@@ -186,8 +186,9 @@ it("uses the same feedback counts, links and takeaways when a product has a dedi
 
 it("counts missing recording and backup features against each alternative", () => {
   // oracle-change: The covered and compromise totals described no page, so only the per-app counts remain.
+  // oracle-change: The checked Google Photos guide covers the full version of Immich, not the smaller Store edition.
   expect(countsFor("google-photos")).toMatchObject([
-    { app: "Immich", supported: 1, missing: 5 },
+    { app: "Immich", supported: 9, missing: 2 },
   ]);
   // oracle-change: Neither Store alternative covers Live’s microphone recording.
   const live = storeFieldwork("en-US", "ableton-live")?.grid;

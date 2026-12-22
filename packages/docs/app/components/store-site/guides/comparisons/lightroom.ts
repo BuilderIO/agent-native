@@ -53,7 +53,7 @@ export const lightroom: GuideData = {
         note: "LightCraft's Sky and Subject buttons make a rougher guess. Its desktop app can also select what you click or describe, but you have to get and set up a large AI model yourself first.",
         sources: [
           "https://helpx.adobe.com/lightroom/desktop/edit-photos/masking.html",
-          "https://github.com/storytold/lightcraft/blob/4ddea79fae78d10b3d2b86ac108a26fa9ed01581/docs/ai-masks.md",
+          "https://github.com/storytold/lightcraft/blob/4ddea79fae78d10b3d2b86ac108a26fa9ed01581/docs/parity-checklist.md?plain=1#L302-L303",
         ],
       },
       {
