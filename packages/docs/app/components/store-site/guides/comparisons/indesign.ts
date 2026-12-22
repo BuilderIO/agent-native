@@ -35,7 +35,6 @@ export const indesign: GuideData = {
         sources: [
           "https://helpx.adobe.com/indesign/desktop/get-started/system-and-product-info/supported-file-formats.html",
           "https://github.com/storytold/designcraft/blob/main/docs/gaps.md#3-idml-round-trip-isnt-proven-on-real-files-ff",
-          "https://github.com/storytold/designcraft/issues/3941",
         ],
       },
       {
@@ -95,7 +94,6 @@ export const indesign: GuideData = {
         note: "Ordinary photos pass in DesignCraft’s PDF/X-4. RGB (screen) colors you pick in the layout, or RGB inside a placed PDF, can fail its check. The older PDF/X-1a converts RGB for you, but an open report describes gray or brown bands in pictures with blue gradients. Ask your printer which one they take, and check a proof.",
         sources: [
           "https://helpx.adobe.com/indesign/desktop/print/print-production-and-file-creation/produce-print-ready-pdf-files.html",
-          "https://github.com/storytold/designcraft/blob/v0.23.0/crates/pdf/src/pdfx/tests.rs",
           "https://github.com/storytold/designcraft/issues/4194",
         ],
         tested: [1],
