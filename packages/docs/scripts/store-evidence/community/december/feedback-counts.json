@@ -177,6 +177,10 @@
   "AppFlowy": {
     "sources": [
       {
+        "label": "Linux app store reviews",
+        "counts": [11, 12, 18]
+      },
+      {
         "label": "Apple App Store (iPhone and iPad)",
         "counts": [11, 3, 3]
       },
@@ -441,6 +445,26 @@
       },
       {
         "label": "Bluesky",
+        "counts": [1, 0, 1]
+      },
+      {
+        "label": "XDA Developers",
+        "counts": [1, 0, 0]
+      },
+      {
+        "label": "MakeUseOf",
+        "counts": [0, 1, 0]
+      },
+      {
+        "label": "How-To Geek",
+        "counts": [0, 1, 0]
+      },
+      {
+        "label": "Lemmy",
+        "counts": [0, 0, 1]
+      },
+      {
+        "label": "Korben",
         "counts": [1, 0, 0]
       },
       {
@@ -511,6 +535,14 @@
       {
         "label": "Hashnode",
         "counts": [0, 0, 1]
+      },
+      {
+        "label": "Mastodon",
+        "counts": [0, 1, 0]
+      },
+      {
+        "label": "XDA Developers",
+        "counts": [0, 1, 0]
       }
     ],
     "bugReports": {
@@ -545,6 +577,14 @@
       },
       {
         "label": "XDA Developers",
+        "counts": [1, 0, 0]
+      },
+      {
+        "label": "Guillaume Ojardias",
+        "counts": [0, 1, 0]
+      },
+      {
+        "label": "John's Blog",
         "counts": [1, 0, 0]
       }
     ],
@@ -761,7 +801,39 @@
       },
       {
         "label": "Bluesky",
-        "counts": [3, 0, 0]
+        "counts": [4, 0, 0]
+      },
+      {
+        "label": "Linux app store reviews",
+        "counts": [2, 0, 1]
+      },
+      {
+        "label": "Mastodon",
+        "counts": [2, 0, 0]
+      },
+      {
+        "label": "Lemmy",
+        "counts": [0, 1, 0]
+      },
+      {
+        "label": "jamin labs",
+        "counts": [0, 0, 1]
+      },
+      {
+        "label": "How-To Geek",
+        "counts": [0, 1, 0]
+      },
+      {
+        "label": "tech.hatada.jp",
+        "counts": [0, 1, 0]
+      },
+      {
+        "label": "Korben",
+        "counts": [1, 0, 0]
+      },
+      {
+        "label": "MakeUseOf",
+        "counts": [0, 1, 0]
       }
     ],
     "bugReports": {
@@ -921,10 +993,14 @@
     "sources": [
       {
         "label": "Bluesky",
-        "counts": [1, 0, 0]
+        "counts": [2, 0, 0]
       },
       {
         "label": "Hacker News",
+        "counts": [1, 0, 0]
+      },
+      {
+        "label": "Mastodon",
         "counts": [1, 0, 0]
       }
     ],
@@ -1302,6 +1378,42 @@
       {
         "label": "Bluesky",
         "counts": [6, 0, 0]
+      },
+      {
+        "label": "Lemmy",
+        "counts": [3, 0, 0]
+      },
+      {
+        "label": "Linux app store reviews",
+        "counts": [1, 0, 1]
+      },
+      {
+        "label": "Mastodon",
+        "counts": [1, 0, 0]
+      },
+      {
+        "label": "XDA Developers",
+        "counts": [1, 0, 0]
+      },
+      {
+        "label": "How-To Geek",
+        "counts": [0, 1, 0]
+      },
+      {
+        "label": "Android Police",
+        "counts": [0, 1, 0]
+      },
+      {
+        "label": "MakeUseOf",
+        "counts": [0, 1, 0]
+      },
+      {
+        "label": "Slashdot",
+        "counts": [0, 1, 0]
+      },
+      {
+        "label": "Korben",
+        "counts": [1, 0, 0]
       }
     ],
     "bugReports": {
@@ -1533,6 +1645,14 @@
       {
         "label": "Bluesky",
         "counts": [0, 0, 1]
+      },
+      {
+        "label": "VDSS Studio",
+        "counts": [0, 1, 0]
+      },
+      {
+        "label": "Korben",
+        "counts": [0, 1, 0]
       }
     ],
     "bugReports": {

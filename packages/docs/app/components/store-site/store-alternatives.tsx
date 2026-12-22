@@ -928,7 +928,7 @@ function Grades({
                 {gradeText(item)}
               </span>
             ) : (
-              <Grade value={item.value} grade={item.grade} />
+              <Grade value={item.value} />
             )}
           </dd>
         </div>
@@ -1561,7 +1561,6 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
       )}
       {scoreGrid && (
         <Development
-          showGrade={false}
           names={
             guide.path === codingStudy.path
               ? [...new Set([...scoreGrid.apps, "OpenCode"])]

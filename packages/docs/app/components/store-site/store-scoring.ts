@@ -54,6 +54,19 @@ export function comparesFiles(slug: string, hasResult = false) {
     : !noFiles.has(slug);
 }
 
+function weightOf(
+  values: readonly (number | null)[],
+  weights: readonly number[],
+  compares: boolean,
+) {
+  const complete = values.every(
+    (value, i) => value !== null || (i === 1 && !compares),
+  );
+  return complete
+    ? weights.reduce((n, w, i) => n + (values[i] === null ? 0 : w), 0)
+    : 0;
+}
+
 export function fitScore(row: RankedApp, weights: number[]) {
   const project = development(row.app);
   const compares = comparesFiles(row.slug, Boolean(row.compatibility?.total));
@@ -65,21 +78,10 @@ export function fitScore(row: RankedApp, weights: number[]) {
       ? (compatibility.passed * 100) / compatibility.total
       : null,
     row.performance,
-    project
-      ? project.kind === "repository" && project.releases
-        ? project.releases.score
-        : project.archived
-          ? 0
-          : (project.active * 100) / 12
-      : null,
+    project?.score ?? null,
     row.feedback,
   ];
-  const complete = values.every(
-    (value, i) => value !== null || (i === 1 && !compares),
-  );
-  const sum = !complete
-    ? 0
-    : weights.reduce((n, w, i) => n + (values[i] === null ? 0 : w), 0);
+  const sum = weightOf(values, weights, compares);
   const parts = values.map((v, i) =>
     sum ? ((v ?? 0) * (weights[i] ?? 0)) / sum : 0,
   );
@@ -99,11 +101,11 @@ export type OriginalScores = {
   features: number | null;
   performance: number | null;
   feedback: number | null;
+  development: number | null;
   compares: boolean;
 };
 export type GradeValue = {
   value: number | null | undefined;
-  grade?: string | undefined;
   applies?: boolean;
 };
 export type ProductGrades = { overall: number | null; cells: GradeValue[] };
@@ -119,14 +121,27 @@ export const gradeColumns = [
 export function originalValues(
   scores: OriginalScores | undefined,
 ): ProductGrades {
+  const values = [
+    scores?.features ?? null,
+    null,
+    scores?.performance ?? null,
+    scores?.development ?? null,
+    scores?.feedback ?? null,
+  ];
+  const sum = weightOf(values, defaults, scores?.compares ?? true);
   return {
-    overall: null,
+    overall: sum
+      ? values.reduce<number>(
+          (n, value, i) => n + ((value ?? 0) * (defaults[i] ?? 0)) / sum,
+          0,
+        )
+      : null,
     cells: [
       { value: scores?.features },
       { value: null, applies: scores?.compares ?? true },
       { value: scores?.performance },
       { value: scores?.feedback },
-      { value: null },
+      { value: scores?.development },
     ],
   };
 }
@@ -142,7 +157,7 @@ export function appValues(
       { value: files, applies: result?.compares ?? true },
       { value: speed },
       { value: feedback },
-      { value: development, grade: result?.project?.grade },
+      { value: development },
     ],
   };
 }
@@ -202,12 +217,12 @@ export function missingGrades(name: string, { overall, cells }: ProductGrades) {
   return `No overall grade yet. ${name} needs ${list}.`;
 }
 
-export function gradeText({ value, grade, applies }: GradeValue) {
+export function gradeText({ value, applies }: GradeValue) {
   return value == null
     ? applies === false
       ? doesNotApply
       : notGraded
-    : (grade ?? letterGrade(value)) + " · " + display(value) + "/100";
+    : letterGrade(value) + " · " + display(value) + "/100";
 }
 
 export function gradesMarkdown(product: ProductGrades, shown: boolean[]) {
