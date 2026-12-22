@@ -196,8 +196,14 @@ export const audition: GuideData = {
     },
     {
       name: "SoundCraft",
+      love: "**One person says its link to AI agents works smoothly.**",
       miss: "**People miss polish and stability.** It’s still early software.",
       quotes: [
+        {
+          text: "the MCP integration works remarkably smooth in real-world workflows",
+          source: "GitHub, 2026",
+          href: "https://github.com/storytold/soundcraft/issues/1345",
+        },
         {
           text: "I spent some time with Soundcraft. It is no way a clone, or even a blurry reflection of any of the leading DAWs like Ableton, FL Studio, Logic, etc. It has some passing resemblance to Reaper, but Soundcraft isn't even close in usability and cohesiveness",
           source: "Hacker News, 2026",

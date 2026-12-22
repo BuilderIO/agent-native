@@ -106,10 +106,10 @@ export const auditionAlternatives: AlternativesGuide = {
       bad: "**Audacity’s big redesign left some things behind.** Batch macros, the mixer panel and MIDI tracks aren’t in version 4.0, so if you process a folder of files every week, check before you upgrade. The version in our Store also leaves out outside plug-ins.",
       slides: [
         {
-          src: "/store-preview/guides/audition/audacity-main.webp",
-          alt: "A song with five colored tracks open in Audacity 4 on a laptop",
+          src: "/store-preview/guides/audacity/main-audacity.webp",
+          alt: "A stereo recording open in Audacity 4, with play and record buttons along the top and one track on the timeline",
           caption:
-            "Audacity 4 with a song on five tracks. This is Audacity’s own picture.",
+            "A test recording in Audacity 4. Play and record are at the top, and each track has its own volume.",
           source: "https://www.audacityteam.org/",
         },
       ],

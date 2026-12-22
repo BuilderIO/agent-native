@@ -184,10 +184,10 @@ export const abletonLiveAlternatives: AlternativesGuide = {
           },
           {
             q: "Does openDAW work on a phone?",
-            a: "**No, plan on a computer.** Open its website on a phone and it tells you it needs a computer’s screen.",
+            a: "**No, you’ll need a computer.** If you open it on a phone, a message says openDAW needs a bigger screen and doesn’t run there.",
             sources: [
               [
-                "The page openDAW shows on a phone",
+                "The message in openDAW’s public code",
                 "https://github.com/andremichelle/openDAW/blob/main/packages/app/studio/src/main.ts",
               ],
             ],
