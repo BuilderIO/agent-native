@@ -46,9 +46,9 @@ export const searchDescriptions: Partial<Record<string, string>> = {
   finder:
     "RustyFiles suits moving files between two folders and pulling single files out of a ZIP. Its Mac version is a beta, so keep using Finder too.",
   gmail:
-    "Agent-Native Mail adds custom tabs, reminders and an assistant to your Gmail account. Keep to Gmail if its filters already keep your inbox calm.",
+    "Agent-Native Mail suits people who want their Gmail inbox split into tabs, with an assistant in the same app. Keep to Gmail if its filters already keep your inbox calm.",
   "google-calendar":
-    "Agent-Native Calendar suits people who want free booking links on top of Google Calendar. Keep using Google’s own booking pages if you charge for appointments.",
+    "Agent-Native Calendar suits people who want a free desktop app that works with Google Calendar. Keep using Google’s own booking pages if you charge for appointments.",
   "google-chrome":
     "Brave suits people who want ads blocked and most of their extensions kept. Zen suits people with a lot of tabs. Keep Chrome if you rely on Google sync.",
   "google-docs":
@@ -98,7 +98,7 @@ export const searchDescriptions: Partial<Record<string, string>> = {
   "substance-3d-painter":
     "TextureCraft suits painting a new 3D model. Keep Substance Painter for existing SPP projects, which TextureCraft can’t open.",
   superhuman:
-    "Agent-Native Mail suits Gmail users who want split inboxes and shortcuts for free. Keep Superhuman for Microsoft 365 mail or automatic draft replies.",
+    "Agent-Native Mail suits Gmail users who want split tabs for free. Keep Superhuman for Microsoft 365 mail or automatic draft replies.",
   tableplus:
     "DBeaver suits people who want a free database app and diagrams of just the tables they pick. Keep TablePlus if you’d rather not set up your connections again.",
   tinypng:
