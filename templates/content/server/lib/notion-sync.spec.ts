@@ -1,5 +1,6 @@
 import crypto from "node:crypto";
 
+import { runActionCleanup } from "@agent-native/core";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { canonicalizeNotionNfm } from "../../shared/nfm.js";
@@ -104,6 +105,11 @@ vi.mock("drizzle-orm", async (importOriginal) => {
       value,
     }),
   };
+});
+
+vi.mock("@agent-native/core", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@agent-native/core")>();
+  return { ...actual, runActionCleanup: vi.fn(actual.runActionCleanup) };
 });
 
 vi.mock("@agent-native/core/collab", () => ({
@@ -721,6 +727,30 @@ describe("refreshDocumentSyncStatus", () => {
 
     expect(notionMocks.readNotionPageAsDocument).toHaveBeenCalled();
     expect(testState.document.content).toBe("Remote edit from Notion");
+  });
+
+  it("releases the sync claim through runActionCleanup so a cancelled agent run cannot strand it", async () => {
+    const { refreshDocumentSyncStatus } = await import("./notion-sync.js");
+    notionMocks.fetchNotionPage.mockResolvedValue({
+      id: "notion-page",
+      last_edited_time: "2026-06-01T10:30:00.000Z",
+    });
+    notionMocks.readNotionPageAsDocument.mockResolvedValue({
+      pageId: "notion-page",
+      title: "Local title",
+      icon: null,
+      content: "Remote edit from Notion",
+      lastEditedTime: "2026-06-01T10:30:00.000Z",
+      warnings: [],
+    });
+    vi.mocked(runActionCleanup).mockClear();
+
+    await refreshDocumentSyncStatus("alice@example.com", "doc-1", {
+      autoSync: true,
+    });
+
+    expect(runActionCleanup).toHaveBeenCalledTimes(1);
+    expect(testState.link?.syncClaimedAt).toBeNull();
   });
 
   it("skips the pull instead of racing when another instance already holds the sync claim", async () => {
