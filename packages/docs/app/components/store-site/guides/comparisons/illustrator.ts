@@ -182,30 +182,30 @@ export const illustrator: GuideData = {
   feedback: [
     {
       name: "Adobe Illustrator",
-      love: "**Nothing else does as much.** People keep coming back to it for detailed vector work and lettering.",
-      miss: "**Paying every month and losing work to crashes** come up most. Beginners also find it hard to learn.",
+      love: "**Other apps struggle to match it.** Some people stay because they know it by heart.",
+      miss: "**Crashes and the cost** are common complaints. Beginners also find it hard to learn.",
       quotes: [
         {
-          text: "Illustrator is the best tool out there for vector-based figure editing for talks & publications",
+          text: "I tried other vector software but this one is hard to beat.",
           source: "Bluesky, 2025",
-          href: "https://bsky.app/profile/cenewman0.bsky.social/post/3lmp6g5jaos2d",
+          href: "https://bsky.app/profile/smallisbeautiful.bsky.social/post/3lyj2c3le5c2i",
         },
         {
-          text: "Frankly, Illustrator is still way better for lettering than Clip Studio.",
-          source: "Bluesky, 2026",
-          href: "https://bsky.app/profile/marvelouspatric.bsky.social/post/3mog73vqeb22c",
+          text: "the shortcuts, the workflows are all burned into my brain. I truly enjoy it.",
+          source: "Hacker News, 2026",
+          href: "https://news.ycombinator.com/item?id=50011300",
         },
         {
-          text: "Went to go save the file and Adobe Illustrator crashed.",
+          text: "Just lost 52 minutes of work in Adobe Illustrator.",
           source: "Bluesky, 2025",
-          href: "https://bsky.app/profile/joshuarapp.bsky.social/post/3liib4zo2fk2p",
+          href: "https://bsky.app/profile/razlo.bsky.social/post/3lyyrgf5az224",
         },
       ],
     },
     {
       name: "VectorCraft",
       love: "**It feels close to Illustrator**, so old habits carry over.",
-      miss: "**Pen pressure and stability.** On its public bug list, people report crashes and drawing tablets that don't respond.",
+      miss: "**Drawing tablets and stability.** On its public bug list, people report crashes and tablets that don't respond.",
       quotes: [
         {
           text: "I spent over a decade looking for an Illustrator alternative. Muscle memory and specific workflows won out. VectorCraft is extremely close.",
@@ -218,9 +218,9 @@ export const illustrator: GuideData = {
           href: "https://bsky.app/profile/warpcoregames.bsky.social/post/3n2uxhmuewk2a",
         },
         {
-          text: "if only pressure sensitivity would work. #VectorCraft is close, but not close enough to lure me over",
+          text: "Even tried that VectorCraft thing (not great).",
           source: "Bluesky, 2026",
-          href: "https://bsky.app/profile/oosterhagen.bsky.social/post/3mxj6ckbolc2m",
+          href: "https://bsky.app/profile/brainclouds.net/post/3n2cb3lguss2e",
         },
       ],
     },

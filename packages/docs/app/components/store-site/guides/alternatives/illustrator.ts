@@ -61,33 +61,39 @@ export const illustratorAlternatives: AlternativesGuide = {
       intro:
         "Illustrator is a drawing table with a drawer for everything. You place points, bend the lines between them and stack the shapes into a logo, a label or a map. **There’s a tool for almost any job, and most people learn only the ones they need.**",
       good: [
-        "**It’s the one people measure the others against.** Someone who makes comics still prefers it for lettering. A researcher calls it the best tool for figures in talks and papers.",
+        "**It’s the one people measure the others against.** One game maker tried other drawing apps and calls it hard to beat. Someone who has used it since the 1990s says they truly enjoy it.",
         "**Nobody will question your file.** Printers and agencies expect .ai, so you can hand over the original and let them get on with it.",
         "**It gets on with the rest of Adobe.** Draw a shape here and animate it in After Effects, or drop it into an InDesign page. If you use two or three of those apps, that’s hard to give up.",
       ],
       bad: [
-        "**It can take your work down with it.** One person lost five hours to a crash, and the recovery file held nothing. Save often, and keep more than one copy.",
+        "**Don’t count on it to save for you.** One person lost 52 minutes of work, though the app was supposed to save every five minutes. Save often, and keep more than one copy.",
         "**It’s easy to forget between projects.** If you open it twice a year, expect to look things up again. The screen may have changed since last time too.",
         "**There’s no version you simply own.** You keep paying for as long as you want to edit in it. One occasional user pays the same as someone who’s in it all day.",
       ],
       quotes: [
         {
           kind: "good",
-          text: "Frankly, Illustrator is still way better for lettering than Clip Studio.",
-          source: "Bluesky, 2026",
-          url: "https://bsky.app/profile/marvelouspatric.bsky.social/post/3mog73vqeb22c",
+          text: "I tried other vector software but this one is hard to beat.",
+          source: "Bluesky, 2025",
+          url: "https://bsky.app/profile/smallisbeautiful.bsky.social/post/3lyj2c3le5c2i",
         },
         {
           kind: "good",
-          text: "Illustrator is the best tool out there for vector-based figure editing for talks & publications",
-          source: "Bluesky, 2025",
-          url: "https://bsky.app/profile/cenewman0.bsky.social/post/3lmp6g5jaos2d",
+          text: "the shortcuts, the workflows are all burned into my brain. I truly enjoy it.",
+          source: "Hacker News, 2026",
+          url: "https://news.ycombinator.com/item?id=50011300",
         },
         {
           kind: "bad",
-          text: "Went to go save the file and Adobe Illustrator crashed.",
+          text: "Just lost 52 minutes of work in Adobe Illustrator.",
           source: "Bluesky, 2025",
-          url: "https://bsky.app/profile/joshuarapp.bsky.social/post/3liib4zo2fk2p",
+          url: "https://bsky.app/profile/razlo.bsky.social/post/3lyyrgf5az224",
+        },
+        {
+          kind: "bad",
+          text: "As a casual user, I used to be able to use their tools fairly proficiently, but now I find them virtually unusable.",
+          source: "Hacker News, 2025, about Photoshop and Illustrator",
+          url: "https://news.ycombinator.com/item?id=43928237",
         },
       ],
       link: [
@@ -215,8 +221,8 @@ export const illustratorAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**Going back to Illustrator is the weak spot.** VectorCraft can save .ai, but its makers don’t call that reliable yet. Files change a little on the way in too. On our map, one label ran into a road sign.",
-          "**It isn’t finished, and its makers say so.** They call it an alpha, about two-thirds ready for real work. People have reported crashes and missing fonts.",
-          "**Pen pressure isn’t a safe bet.** One illustrator said in October that it didn’t work for them. The makers have added support since, but say they haven’t tried it on a Mac with a tablet.",
+          "**It isn’t finished, and its makers say so.** They call it an alpha, about two-thirds ready for real work. People have reported crashes on its public bug list.",
+          "**Drawing tablets are hit and miss.** Its public bug list has reports of pens that don’t click or don’t change the width of a line. On October 26, one person said VectorCraft finally recognized pen pressure with their Wacom stylus.",
         ],
         quotes: [
           {
@@ -239,9 +245,9 @@ export const illustratorAlternatives: AlternativesGuide = {
           },
           {
             kind: "bad",
-            text: "if only pressure sensitivity would work. #VectorCraft is close, but not close enough to lure me over",
+            text: "Even tried that VectorCraft thing (not great).",
             source: "Bluesky, 2026",
-            url: "https://bsky.app/profile/oosterhagen.bsky.social/post/3mxj6ckbolc2m",
+            url: "https://bsky.app/profile/brainclouds.net/post/3n2cb3lguss2e",
           },
         ],
         questions: [
