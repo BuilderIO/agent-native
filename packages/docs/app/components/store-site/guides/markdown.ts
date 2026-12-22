@@ -1,11 +1,5 @@
 import { reviewCopy } from "../store-review-data";
-import type {
-  FileResults,
-  Inline,
-  StoryStudy,
-  Study,
-  Verdict,
-} from "./types";
+import type { FileResults, Inline, StoryStudy, Study, Verdict } from "./types";
 
 const link = (text: string, href: string) => "[" + text + "](" + href + ")";
 /** Puts a dot between two links in a row, so their names don't run together. */
