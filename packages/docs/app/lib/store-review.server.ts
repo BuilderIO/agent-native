@@ -4,6 +4,7 @@ import {
   reviews,
   reviewSections,
 } from "../components/store-site/guides";
+import { highlightsFor } from "../components/store-site/guides/highlights";
 import {
   inlineMarkdown,
   studyMarkdown,
@@ -133,6 +134,7 @@ export function reviewReport(review: AppGuide) {
       ...(fieldwork?.feedback ?? []),
     ],
     speeds,
+    highlights: highlightsFor(review.id),
     related,
   };
 }
@@ -149,6 +151,7 @@ export function buildReviewPages(
       grid,
       trials,
       feedback,
+      highlights,
       related,
       originalScores,
     } = reviewReport(review);
@@ -156,9 +159,15 @@ export function buildReviewPages(
     const { project } = result;
     const grades = [appValues(result), originalValues(originalScores)] as const;
     const coverage = gradeCoverage([...grades]);
+    const quotes = highlights.map(({ url: href, ...quote }) => ({
+      ...quote,
+      href,
+    }));
     const samples = [review.name, original.name].flatMap((name) => {
       const item = feedbackFor({ feedback }, name);
-      return item ? [item] : [];
+      if (!item) return [];
+      if (!quotes.length) return [item];
+      return [{ ...item, quotes: name === review.name ? quotes : [] }];
     });
     const { verdict } = review;
     const list = (points: string[]) =>
