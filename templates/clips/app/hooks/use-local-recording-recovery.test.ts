@@ -25,45 +25,16 @@ import {
   claimRecordingBackupLock,
   getRecordingBackupChunks,
   getRecordingBackupMeta,
-  putRecordingBackupChunk,
-  putRecordingBackupMeta,
-  type RecordingBackupMeta,
 } from "@/lib/recording-backup";
 import { FakeLockManager } from "@/lib/testing/fake-lock-manager";
 
+import { meta, saveCopy } from "./local-recording-recovery.fixture";
 import {
   findLocalRecordingsToFinish,
   offerLocalRecording,
   remindLaterAboutLocalRecording,
   watchLocalRecordings,
 } from "./use-local-recording-recovery";
-
-function meta(
-  recordingId: string,
-  overrides: Partial<RecordingBackupMeta> = {},
-): RecordingBackupMeta {
-  return {
-    recordingId,
-    mimeType: "video/webm",
-    durationMs: 4_000,
-    width: 1,
-    height: 1,
-    hasAudio: true,
-    hasCamera: false,
-    bytes: 4,
-    chunkCount: 2,
-    savedAt: "2026-10-01T10:00:00.000Z",
-    completedAt: "2026-10-01T10:00:04.000Z",
-    ownerEmail: "me@example.com",
-    ...overrides,
-  };
-}
-
-async function saveCopy(m: RecordingBackupMeta) {
-  await putRecordingBackupChunk(m.recordingId, 0, new Blob(["ab"]));
-  await putRecordingBackupChunk(m.recordingId, 1, new Blob(["cd"]));
-  await putRecordingBackupMeta(m);
-}
 
 function ready(sourceSizeBytes: number | null, durationMs = 4_000) {
   return {
@@ -275,49 +246,6 @@ describe("findLocalRecordingsToFinish", () => {
     expect(await getRecordingBackupMeta("old-unverified")).not.toBeNull();
     expect(await getRecordingBackupChunks("old-unverified")).toHaveLength(2);
   });
-
-  it.each(["failed", "missing", "unreachable"] as const)(
-    "keeps an old retained copy visible when its server row is %s",
-    async (serverStatus) => {
-      const oldDate = "2026-10-01T10:00:00.000Z";
-      await saveCopy(
-        meta("old-retained", {
-          savedAt: oldDate,
-          completedAt: oldDate,
-          uploadedAt: oldDate,
-          state: "uploaded",
-          keptAfterUpload: "unverified",
-          keptAfterUploadAt: oldDate,
-          serverRecordingId: "srv-old-retained",
-        }),
-      );
-      if (serverStatus === "failed") {
-        mocks.fetchServerUploadStatus.mockResolvedValue({
-          found: true,
-          status: "failed",
-          verificationPending: false,
-          sourceSizeBytes: null,
-          durationMs: null,
-        });
-      } else if (serverStatus === "missing") {
-        mocks.fetchServerUploadStatus.mockResolvedValue({ found: false });
-      } else {
-        mocks.fetchServerUploadStatus.mockRejectedValue(
-          new Error("status unavailable"),
-        );
-      }
-
-      const scan = await findLocalRecordingsToFinish(
-        "me@example.com",
-        Date.parse("2026-12-10T10:00:00.000Z"),
-      );
-
-      expect(scan.pending.map((copy) => copy.recordingId)).toEqual([
-        "old-retained",
-      ]);
-      expect(await getRecordingBackupMeta("old-retained")).not.toBeNull();
-    },
-  );
 
   it("keeps a retained copy with an invalid upload date visible", async () => {
     await saveCopy(
