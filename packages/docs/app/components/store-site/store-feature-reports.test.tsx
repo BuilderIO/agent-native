@@ -3,7 +3,7 @@ import { ok } from "node:assert/strict";
 import { readFileSync } from "node:fs";
 
 import { fireEvent, render, cleanup, within } from "@testing-library/react";
-import { it, expect, afterEach } from "vitest";
+import { it, expect, afterEach, vi } from "vitest";
 
 import readable from "../../../scripts/store-evidence/editors/readable/trials.json";
 import saves from "../../../scripts/store-evidence/editors/save/results.json";
@@ -379,6 +379,74 @@ it("shows the three-trial M2 edit medians separately from M4 saves", async () =>
   expect(
     view.getByText(/paired screenshots and edit timings/).getAttribute("href"),
   ).toContain("/editors/m2/README.md");
+});
+
+it("lists the apps in the section menu and marks the one being read", async () => {
+  const { SectionNav } = await import("./store-guide-parts");
+  const hide = vi.fn();
+  Object.assign(HTMLElement.prototype, { hidePopover: hide });
+  const app = (name: string, overall: number | null, href?: string) => ({
+    name,
+    overall,
+    href,
+    icon: null,
+  });
+  const view = render(
+    <>
+      <SectionNav
+        sections={{ interface: true, matrix: true, reports: true }}
+        apps={[
+          app("Excel", null, "#option-original"),
+          app("GridCraft", 91, "#option-gridcraft"),
+          app("Unlisted", null),
+        ]}
+      />
+      <section id="interface">
+        <section id="option-original">
+          <span id="reports" />
+        </section>
+        <section id="option-gridcraft" />
+      </section>
+      <section id="matrix" />
+    </>,
+  );
+  const tops = { "option-gridcraft": 500, matrix: 900 };
+  for (const id of ["option-gridcraft", "matrix"] as const) {
+    const target = view.container.querySelector("#" + id);
+    ok(target);
+    target.getBoundingClientRect = () => new DOMRect(0, tops[id], 0, 0);
+  }
+  const menu = view.container.querySelector("[popover]");
+  ok(menu);
+  const links = [...menu.querySelectorAll("a")];
+  const current = () =>
+    links.find((link) => link.hasAttribute("aria-current"))?.textContent;
+  const button = view.getByRole("button", { name: "Apps" });
+  const picker = view.getByRole("combobox") as HTMLSelectElement;
+  expect(links.map((link) => link.textContent)).toEqual([
+    "Excel",
+    "GridCraftA91",
+  ]);
+  // User feedback starts inside the original's section, which is still the apps.
+  fireEvent.scroll(window);
+  expect(button.getAttribute("aria-current")).toBe("location");
+  expect(current()).toBe("Excel");
+  expect(picker.value).toBe("option-original");
+  tops["option-gridcraft"] = 128;
+  fireEvent.scroll(window);
+  expect(current()).toBe("GridCraftA91");
+  expect(picker.value).toBe("option-gridcraft");
+  tops.matrix = 128;
+  fireEvent.scroll(window);
+  expect(button.hasAttribute("aria-current")).toBe(false);
+  expect(picker.value).toBe("matrix");
+  const href = window.location.href;
+  try {
+    links.at(1)?.click();
+    expect(hide).toHaveBeenCalledOnce();
+  } finally {
+    window.history.replaceState(null, "", href);
+  }
 });
 
 it("tracks the current section while reading a comparison", async () => {

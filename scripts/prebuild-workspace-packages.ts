@@ -333,6 +333,22 @@ if (skippedTargets.length > 0) {
 }
 if (selectedTargets.length === 0) process.exit(0);
 
+const docsWorkspaceSha = process.env.AGENT_NATIVE_DOCS_WORKSPACE_SHA;
+if (
+  mode === "postinstall" &&
+  process.env.GITHUB_ACTIONS === "true" &&
+  docsWorkspaceSha &&
+  /^[0-9a-f]{40}$/.test(docsWorkspaceSha) &&
+  docsWorkspaceSha === process.env.AGENT_NATIVE_BUILD_ID &&
+  skippedTargets.length === 0 &&
+  selectedTargets.every((target) => !firstMissingOutput(target))
+) {
+  console.log(
+    "[prebuild-workspace-packages] Reusing the packages built for the docs migration.",
+  );
+  process.exit(0);
+}
+
 for (const target of selectedTargets) {
   clearStaleBuildInfo(target, { force: mode === "agentkit-acceptance" });
 }
