@@ -202,8 +202,12 @@ export function StoreReview({
                 </div>
               ))}
             </div>
-            <p className={text}>{review.result}</p>
-            <p className={text}>{review.snag}</p>
+            <p className={text}>
+              <Highlights text={review.result} />
+            </p>
+            <p className={text}>
+              <Highlights text={review.snag} />
+            </p>
           </section>
           <FeatureReport
             slug={review.original}

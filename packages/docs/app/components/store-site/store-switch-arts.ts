@@ -132,7 +132,7 @@ export const artsGuides: Partial<Record<string, Reading>> = {
     ],
   },
   "substance-3d-painter": {
-    lead: "Keep Substance Painter if you need to **edit layers in an existing .spp project**. Try TextureCraft for painting a new model. We exported five maps in a ZIP but didn’t check how they looked in a game engine.",
+    lead: "Keep Substance Painter if you need to **edit layers in an existing .spp project**. Try TextureCraft for painting a new model. In TextureCraft’s web version, we exported five maps in a ZIP but didn’t check how they looked in a game engine.",
     options: {
       texturecraft: {
         fit: "Paint wear onto a model and see how it catches the light.",

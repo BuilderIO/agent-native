@@ -45,7 +45,7 @@ const recommendations: Record<string, string> = {
   solidworks:
     "SolidCraft saved **all nine features** of our plate and offers a separate STL export for printing. Keep supplier assemblies in SolidWorks so you can edit their mates. SolidCraft can’t open SLDASM files.",
   "substance-3d-painter":
-    "Keep Painter for **editable SPP layers**. For a new prop in TextureCraft, check the exported maps in your renderer. Our brushstroke showed up in base color while metallic and height stayed uniform.",
+    "Keep Painter for **editable SPP layers**. For a new prop in TextureCraft, check the exported maps in your renderer. In TextureCraft’s web version, our brushstroke showed up in base color while metallic and height stayed uniform.",
   "substance-3d-designer":
     "Use Designer for **SBSAR delivery**. For a fixed surface, try MaterialCraft for Mac. It saved a 16-bit height map in our test. Check every map you need before handing the files to another artist.",
   tldraw:
