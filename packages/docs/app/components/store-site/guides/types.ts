@@ -133,6 +133,8 @@ export type AppGuide = {
   edition: string;
   /** Opening paragraph, when it differs from the search description. */
   intro?: string;
+  /** The short review near the top. Grades and report totals come from the template. */
+  verdict?: Verdict;
   /** Leave out to drop the launch test from this review. */
   launch?: string;
   speed?: string;
@@ -177,18 +179,25 @@ export type AppGuide = {
   studies: Record<string, StudyText>;
 };
 
-export type ReviewQuote = { text: string; source: string; url: string };
+/** What using an app is like, then its good and bad points. `**bold**` marks the scannable part. */
+export type Verdict = { intro: string; good: string[]; bad: string[] };
 
-/** One app's written review on an alternatives page. `**bold**` marks the scannable part. */
-export type AppReviewText = {
-  /** What the app is like to use. */
-  intro: string;
-  good: string[];
-  bad: string[];
-  /** Leave out when nobody has said anything useful about the app yet. */
-  quote?: ReviewQuote;
-  /** Opens under "more from user reports". */
-  more?: { like: ReviewQuote[]; dislike: ReviewQuote[] };
+/** An exact quote. A mixed one fits neither kind, so leave it out. */
+export type ReviewQuote = {
+  kind: "good" | "bad";
+  text: string;
+  source: string;
+  url: string;
+};
+type UnsortedQuote = Omit<ReviewQuote, "kind">;
+
+/** One app's written review on an alternatives page. */
+export type AppReviewText = Verdict & {
+  /** The first one leads and the rest open below it. Leave out when nobody has said anything useful yet. */
+  quotes?: ReviewQuote[];
+  /** Replaced by `quotes`. Goes away once the Excel guide has moved. */
+  quote?: UnsortedQuote;
+  more?: { like: UnsortedQuote[]; dislike: UnsortedQuote[] };
   /** One short fact under the grades, such as when a new app first came out. */
   note?: string;
   /** The original’s button. Other apps already have one. */

@@ -1,7 +1,7 @@
 import { IconChevronRight } from "@tabler/icons-react";
 import { Fragment, useState, type ReactNode } from "react";
 
-import type { AppReviewText, ReviewQuote } from "./guides/types";
+import type { AppReviewText, ReviewQuote, Verdict } from "./guides/types";
 import {
   benchmarkFeedback,
   feedbackSummary,
@@ -64,7 +64,8 @@ function Feedback({ id, reports }: { id: string; reports: Reports }) {
   );
 }
 
-function Quote({ quote }: { quote: ReviewQuote }) {
+/** One person's exact words with a link to the post. */
+export function Quote({ quote }: { quote: Omit<ReviewQuote, "kind"> }) {
   return (
     <blockquote
       className={"m-0 border-0 p-0 leading-relaxed text-pretty " + muted}
@@ -74,6 +75,19 @@ function Quote({ quote }: { quote: ReviewQuote }) {
         {quote.source}
       </a>
     </blockquote>
+  );
+}
+
+/** The intro, then the good and the bad. Section pages and full reviews share it. */
+export function VerdictText({ verdict }: { verdict: Verdict }) {
+  return (
+    <div className="min-w-0">
+      <p className={body}>
+        <Highlights text={verdict.intro} />
+      </p>
+      <Points label={copy.good} points={verdict.good} />
+      <Points label={copy.bad} points={verdict.bad} />
+    </div>
   );
 }
 
@@ -166,13 +180,7 @@ export function AppReview({
         </div>
       )}
       <div className="contents lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:block">
-        <div className="min-w-0">
-          <p className={body}>
-            <Highlights text={text.intro} />
-          </p>
-          <Points label={copy.good} points={text.good} />
-          <Points label={copy.bad} points={text.bad} />
-        </div>
+        <VerdictText verdict={text} />
         <div className="order-last grid min-w-0 gap-6">
           {text.questions.length > 0 && <Questions items={text.questions} />}
           <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
