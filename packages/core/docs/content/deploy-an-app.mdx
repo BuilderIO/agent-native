@@ -1,114 +1,129 @@
 ---
 title: "Deploy an app"
-description: "The steps every standalone Agent-Native deployment follows, and where to find the guide for your host."
-search: "deploy app standalone production host Node.js Docker Vercel Netlify Cloudflare Workers migrate build DATABASE_URL BETTER_AUTH_SECRET"
+description: "This walkthrough takes a standalone Chat app from a local Node.js build to a public HTTPS address on Render with a PostgreSQL database."
+search: "deploy standalone app Render Node.js production PostgreSQL pnpm migrate build start DATABASE_URL BETTER_AUTH_SECRET BETTER_AUTH_URL"
 ---
 
 # Deploy an app
 
-Deploying a standalone Agent-Native app puts it on the internet with a real
-database, so other people can sign up and use it. Every hosting guide follows
-the same five steps. This page explains what each step does and helps you pick a
-host. Each host's guide then gives the exact commands.
+This guide puts one standalone app online with [Render Web Services](https://render.com/docs/web-services)
+and [Render Postgres](https://render.com/docs/postgresql-creating-connecting).
+Render runs the same Node.js server you can test locally and gives it an HTTPS address.
 
-<Callout tone="info">
+## Before you start {#choose-a-host}
 
-Node.js `22.22+` is required.
+You need a working [standalone app](/docs/getting-started), Node.js 22.22 or
+later, pnpm and a Git repository Render can read. This path uses a **paid web
+service** for the [pre-deploy command](https://render.com/docs/deploys#pre-deploy-command)
+and a **paid database** because [free Render databases expire](https://render.com/docs/free).
+For other hosts or a workspace with several apps, see [Deployment](/docs/deployment).
 
-</Callout>
+The default Chat app lets visitors create accounts. If this is an internal
+app, [restrict signup](/docs/administered-deployments#close-signup-and-organization-creation)
+before you make it public.
 
-## Choose a host
+## Deploy to Render {#the-steps-every-deployment-follows}
 
-| Host                                                      | Where the app runs                                   |
-| --------------------------------------------------------- | ---------------------------------------------------- |
-| [Node.js](/docs/node-js)                                  | A server you manage, such as a virtual machine       |
-| [Docker](/docs/docker)                                    | A container on a server or container host you manage |
-| [Vercel](/docs/vercel)                                    | Vercel's hosting, with no server to manage           |
-| [Netlify](/docs/netlify)                                  | Netlify's hosting, with no server to manage          |
-| [Cloudflare Workers](/docs/cloudflare#cloudflare-workers) | Cloudflare's network, with no server to manage       |
+### Prepare the app {#step-1-create-the-app}
 
-Choose Node.js or Docker when you want full control over the machine the app
-runs on. Choose Vercel, Netlify, or Cloudflare Workers when you want the host to
-run the app for you and give it a public address with HTTPS.
+Run `pnpm install` in the app folder. Commit your source and
+`pnpm-lock.yaml` and push them to your Git provider. Keep `.env`, `data/` and
+`.output/` out of Git. You can [test the production build locally](#test-the-production-server-locally)
+before creating paid resources.
 
-## The steps every deployment follows
+### Create the database and web service {#step-2-configure-environment-secrets}
 
-### Step 1: Create the app
+1. In the [Render Dashboard](https://dashboard.render.com/), choose **New** → **Postgres**. Give the database a name, choose a region and a paid plan, then select **Create database**.
+2. When the status is **Available**, open **Info** and copy the internal database URL. It includes a password.
+3. Choose **New** → **Web Service** → **Git Provider**. Connect the repository and select the branch you pushed. Use the same account and region as the database so the internal URL works.
+4. Choose **Node** for **Language** and a paid service plan. If the app is in a subfolder, set **Root Directory** to the folder containing its `package.json`.
 
-Create a standalone app and install its dependencies. The guides use the Chat
-template as an example, but you can start from any template or use an app you
-already have. [Getting Started](/docs/getting-started) explains how to create
-and run an app locally.
+In **Environment Variables**, add these [settings](https://render.com/docs/configure-environment-variables)
+to the web service before deploying.
 
-### Step 2: Configure environment secrets
+| Name                 | Value                                                                                                 |
+| -------------------- | ----------------------------------------------------------------------------------------------------- |
+| `DATABASE_URL`       | The internal URL from the database's **Info** page                                                    |
+| `BETTER_AUTH_SECRET` | A random value generated once with `openssl rand -hex 32`                                             |
+| `NODE_VERSION`       | The [Node.js version](https://render.com/docs/node-version) you tested locally, for example `22.24.0` |
+| `HOST`               | `0.0.0.0` so Render can reach the Node server                                                         |
 
-The app reads its production settings from environment variables:
+Keep `BETTER_AUTH_SECRET` stable across deploys. It signs sessions and can
+also protect stored credentials. Render supplies `PORT`. If you use a custom
+domain, set `BETTER_AUTH_URL` to the full public address, such as
+`https://chat.example.com`.
 
-| Variable             | Required | Purpose                                              |
-| -------------------- | -------- | ---------------------------------------------------- |
-| `DATABASE_URL`       | Yes      | Connects the app to its PostgreSQL database          |
-| `BETTER_AUTH_SECRET` | Yes      | Signs user sessions                                  |
-| `BETTER_AUTH_URL`    | No       | Sets the public address people use to reach your app |
+### Prepare the tables {#step-3-migrate}
 
-Save these variables in your host's environment settings, not only in the app's
-local `.env` file. Each guide shows how to do this for its host.
-
-`DATABASE_URL` must point to a persistent PostgreSQL database, such as Neon,
-Supabase, or Amazon RDS. The [database provider guides](/docs/neon) show where
-to find the connection string. `BETTER_AUTH_SECRET` must stay the same across
-deploys, because changing it signs every user out. Set `BETTER_AUTH_URL` when
-you use a custom domain or a reverse proxy.
-
-The [deployment environment reference](/docs/deployment-environment-variables)
-lists every other production setting.
-
-### Step 3: Migrate
-
-Migrations create and update the tables the app needs in your database. Run them
-against the production database before the first visit, and again after every
-upgrade:
+Set **Pre-Deploy Command** to the command below. If the field is hidden,
+expand **Advanced**.
 
 ```bash
 pnpm migrate:production
 ```
 
-Do not skip this step. In production, and especially on serverless hosts, the
-app does not always create missing tables by itself. A missing table then makes
-the first real query fail.
+A migration creates or updates database tables. Render runs this command
+after each successful build, before starting the new version. The command
+needs the same `DATABASE_URL` as the running app. It won't copy your local
+data into the new database.
 
-### Step 4: Build
+### Set the build command {#step-4-build}
 
-Build the app for your host. Each guide sets `NITRO_PRESET` so the build
-produces the format that host expects, such as `node`, `vercel`, `netlify`, or
-`cloudflare_module`.
+Enter this in **Build Command**. The frozen lockfile makes pnpm install the
+versions you tested. `NITRO_PRESET=node` tells Nitro, the server build tool,
+to produce `.output/server/index.mjs`.
 
-### Step 5: Deploy
+```bash
+pnpm install --frozen-lockfile && NITRO_PRESET=node pnpm build
+```
 
-Start or upload the build. On Node.js and Docker, you start the server or
-container yourself. On Vercel, Netlify, and Cloudflare Workers, a command-line
-tool uploads the build and prints the app's public address.
+### Start the server {#step-5-deploy}
 
-<Callout tone="warning">
+Set **Start Command** to run the built server.
 
-Do not use the local development database in production. It stores data on the
-machine running the app, so it is lost on most hosts. The **Continue as local
-dev** shortcut also works only during local development. A deployed app uses
-the sign-up and sign-in flow backed by your production database and auth
-secret.
+```bash
+pnpm start
+```
 
-</Callout>
+Select **Deploy web service**. Render builds the app, runs migrations and
+starts Node. By default, each push to the linked branch triggers another
+deploy.
 
 ## Check the deployment
 
-After the first deploy, open the app's public address and check that:
+Open the service's `onrender.com` address. In Chat, choose **Create account**,
+then open the account menu and choose **Log out**. Use **Sign in** to check
+that your account was saved. If you added the [welcome action](/docs/actions-overview#hello-action),
+open `/welcome?name=Lee` and look for **Welcome, Lee!**. To chat with the
+agent, [connect a model](/docs/onboarding) in the deployed app.
 
-- You can create an account and sign in.
-- Data you create is still there after you reload the page.
-- Any OAuth sign-in or webhook your app uses points to the public address.
+If the deploy fails, check which command failed in Render's logs.
 
-## What's next
+- **Build**. If the lockfile is missing or out of date, run `pnpm install` locally and commit the updated lockfile.
+- **Migration**. If the database is `unset`, check that `DATABASE_URL` is on the web service. If the hostname won't resolve, check the region and the internal URL.
+- **Start**. If Render can't find an open port, check `HOST` and remove any local port override. [Nitro reads the port from the environment](https://nitro.build/deploy/node).
 
-- [**Deployment Environment Variables**](/docs/deployment-environment-variables) - the full list of production settings
-- [**Database**](/docs/server-database#production) - production database connections
-- [**Security**](/docs/security) - the production security checklist
-- [**Deployment**](/docs/deployment) - compare hosting targets and prerequisites
+## Test the production server locally
+
+To check sign-in before publishing, use a separate, empty PostgreSQL database
+on your machine. Replace the example URL with its connection string. Run
+these commands in a fresh terminal in the app folder. Set the variables before
+building because the build also checks your production settings.
+
+```bash
+export DATABASE_URL='postgresql://localhost:5432/my_app_test'
+export BETTER_AUTH_SECRET="$(openssl rand -hex 32)"
+NITRO_PRESET=node pnpm build
+pnpm migrate:production
+NODE_ENV=production HOST=127.0.0.1 PORT=3000 pnpm start
+```
+
+Open `http://127.0.0.1:3000`. Use **Create account** with test data. Press
+**Ctrl+C** to stop the server. The secret above is for this test only. Leave
+`BETTER_AUTH_URL` unset for this local check.
+
+## What's next {#whats-next}
+
+- [Production security checklist](/docs/security#production-checklist)
+- [File storage](/docs/file-uploads) for uploads that must survive a redeploy
+- [Deployment settings](/docs/deployment-environment-variables)
