@@ -170,7 +170,6 @@
     ],
     "bugReports": {
       "GitHub": 12,
-      "Amplitude Community": 6,
       "Metabase Community": 2
     }
   },
@@ -288,6 +287,30 @@
       {
         "label": "Hacker News",
         "counts": [0, 1, 0]
+      },
+      {
+        "label": "Korben",
+        "counts": [0, 1, 0]
+      },
+      {
+        "label": "Lemmy",
+        "counts": [1, 0, 0]
+      },
+      {
+        "label": "Linux app store reviews",
+        "counts": [0, 1, 0]
+      },
+      {
+        "label": "SourceForge",
+        "counts": [0, 0, 1]
+      },
+      {
+        "label": "ComputerBase",
+        "counts": [0, 1, 0]
+      },
+      {
+        "label": "note.com",
+        "counts": [0, 1, 0]
       }
     ],
     "bugReports": {
@@ -331,11 +354,23 @@
     "sources": [
       {
         "label": "Michael Tsai Blog",
-        "counts": [0, 1, 1]
+        "counts": [0, 2, 1]
       },
       {
         "label": "Bluesky",
         "counts": [1, 0, 0]
+      },
+      {
+        "label": "OSXDaily",
+        "counts": [0, 0, 1]
+      },
+      {
+        "label": "Chris Chinchilla",
+        "counts": [0, 1, 0]
+      },
+      {
+        "label": "Rokoucha",
+        "counts": [0, 0, 1]
       }
     ],
     "bugReports": {
@@ -351,13 +386,35 @@
     ]
   },
   "Compositor": {
-    "sources": [],
+    "sources": [
+      {
+        "label": "OSXDaily",
+        "counts": [1, 1, 2]
+      },
+      {
+        "label": "ProVideo Coalition",
+        "counts": [1, 0, 0]
+      }
+    ],
     "bugReports": {
       "GitHub": 28
     }
   },
   "Concat": {
-    "sources": [],
+    "sources": [
+      {
+        "label": "Terry L's Blog",
+        "counts": [0, 1, 0]
+      },
+      {
+        "label": "KOCPC",
+        "counts": [1, 0, 0]
+      },
+      {
+        "label": "Bluesky",
+        "counts": [0, 1, 0]
+      }
+    ],
     "bugReports": {
       "GitHub": 60
     }
@@ -418,10 +475,6 @@
       },
       {
         "label": "DEV Community",
-        "counts": [1, 0, 0]
-      },
-      {
-        "label": "Blackfyre blog",
         "counts": [1, 0, 0]
       }
     ],
@@ -485,6 +538,26 @@
       {
         "label": "Bluesky",
         "counts": [1, 0, 0]
+      },
+      {
+        "label": "robmcminn.uk",
+        "counts": [0, 1, 0]
+      },
+      {
+        "label": "Mastodon",
+        "counts": [1, 0, 0]
+      },
+      {
+        "label": "Linux app store reviews",
+        "counts": [1, 0, 0]
+      },
+      {
+        "label": "Korben",
+        "counts": [1, 0, 0]
+      },
+      {
+        "label": "tech.hatada.jp",
+        "counts": [1, 0, 0]
       }
     ],
     "bugReports": {
@@ -495,10 +568,30 @@
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [0, 2, 6]
+        "counts": [0, 4, 5]
       },
       {
         "label": "Bluesky",
+        "counts": [1, 0, 0]
+      },
+      {
+        "label": "V2EX",
+        "counts": [0, 0, 1]
+      },
+      {
+        "label": "note.com",
+        "counts": [1, 0, 0]
+      },
+      {
+        "label": "Hatena Blog",
+        "counts": [1, 0, 0]
+      },
+      {
+        "label": "LaCulturaDelDato (Substack)",
+        "counts": [1, 0, 0]
+      },
+      {
+        "label": "avonture.be",
         "counts": [1, 0, 0]
       },
       {
@@ -625,6 +718,26 @@
       {
         "label": "Hacker News",
         "counts": [3, 0, 1]
+      },
+      {
+        "label": "Bluesky",
+        "counts": [2, 1, 0]
+      },
+      {
+        "label": "ProVideo Coalition",
+        "counts": [0, 1, 0]
+      },
+      {
+        "label": "Techloy",
+        "counts": [0, 1, 0]
+      },
+      {
+        "label": "TechRadar",
+        "counts": [0, 1, 0]
+      },
+      {
+        "label": "XDA Developers",
+        "counts": [0, 1, 0]
       }
     ],
     "bugReports": {
@@ -656,7 +769,12 @@
     ]
   },
   "GenOffice Sheets": {
-    "sources": [],
+    "sources": [
+      {
+        "label": "blog.zhheo.com",
+        "counts": [1, 0, 0]
+      }
+    ],
     "bugReports": {
       "GitHub": 48
     }
@@ -777,8 +895,20 @@
         "counts": [5, 0, 1]
       },
       {
+        "label": "Qiita",
+        "counts": [3, 0, 0]
+      },
+      {
         "label": "Bluesky",
         "counts": [1, 0, 0]
+      },
+      {
+        "label": "Interactive Fiction Community Forum",
+        "counts": [0, 1, 0]
+      },
+      {
+        "label": "Hatena Blog",
+        "counts": [0, 1, 0]
       },
       {
         "label": "Personal blog",
@@ -845,11 +975,23 @@
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [2, 1, 2]
+        "counts": [3, 4, 4]
       },
       {
-        "label": "Bedroom Producers Blog",
-        "counts": [1, 0, 0]
+        "label": "Linux app store reviews",
+        "counts": [1, 1, 1]
+      },
+      {
+        "label": "Apple App Store (iPhone and iPad)",
+        "counts": [0, 1, 1]
+      },
+      {
+        "label": "KVR Audio",
+        "counts": [0, 0, 1]
+      },
+      {
+        "label": "Linux Audio Users",
+        "counts": [0, 0, 1]
       }
     ],
     "bugReports": {
@@ -860,11 +1002,39 @@
     "sources": [
       {
         "label": "Bluesky",
-        "counts": [6, 1, 0]
+        "counts": [7, 1, 0]
       },
       {
         "label": "Hacker News",
-        "counts": [2, 1, 1]
+        "counts": [3, 1, 1]
+      },
+      {
+        "label": "khangdinh.wordpress.com",
+        "counts": [0, 1, 0]
+      },
+      {
+        "label": "The Homelab Bench",
+        "counts": [0, 1, 0]
+      },
+      {
+        "label": "Indie Core Dev",
+        "counts": [0, 1, 0]
+      },
+      {
+        "label": "RepoSquare",
+        "counts": [0, 1, 0]
+      },
+      {
+        "label": "Trilogy AI",
+        "counts": [1, 0, 0]
+      },
+      {
+        "label": "blog.terenceluk.com",
+        "counts": [0, 1, 0]
+      },
+      {
+        "label": "BitDoze",
+        "counts": [0, 1, 0]
       }
     ],
     "bugReports": {
@@ -1073,11 +1243,15 @@
     "sources": [
       {
         "label": "Bluesky",
-        "counts": [7, 0, 1]
+        "counts": [9, 0, 1]
       },
       {
         "label": "Hacker News",
-        "counts": [3, 1, 0]
+        "counts": [5, 1, 1]
+      },
+      {
+        "label": "Daniel Oaks blog",
+        "counts": [1, 0, 0]
       }
     ],
     "bugReports": {
@@ -1218,7 +1392,12 @@
     }
   },
   "NoteCraft": {
-    "sources": [],
+    "sources": [
+      {
+        "label": "XDA Developers",
+        "counts": [0, 1, 0]
+      }
+    ],
     "bugReports": {
       "GitHub": 28
     }
@@ -1295,7 +1474,12 @@
     }
   },
   "Open Slide": {
-    "sources": [],
+    "sources": [
+      {
+        "label": "Qiita",
+        "counts": [0, 1, 0]
+      }
+    ],
     "bugReports": {
       "GitHub": 54
     }
@@ -1335,15 +1519,23 @@
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [0, 0, 3]
+        "counts": [0, 1, 4]
       },
       {
         "label": "Bluesky",
         "counts": [1, 0, 0]
       },
       {
-        "label": "KVR Audio Forum",
+        "label": "Lemmy",
         "counts": [0, 1, 0]
+      },
+      {
+        "label": "KVR Audio",
+        "counts": [0, 0, 1]
+      },
+      {
+        "label": "Tever Labs",
+        "counts": [1, 0, 0]
       }
     ],
     "bugReports": {
@@ -1421,18 +1613,20 @@
     }
   },
   "PhotoCraft": {
+    "rechecked": true,
+    "labeledFromSummary": 11,
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [19, 0, 12]
+        "counts": [21, 3, 12]
       },
       {
         "label": "Bluesky",
-        "counts": [11, 8, 3]
+        "counts": [12, 2, 2]
       },
       {
         "label": "Reddit",
-        "counts": [6, 3, 2]
+        "counts": [6, 2, 3]
       }
     ],
     "bugReports": {
@@ -1537,8 +1731,32 @@
   "RustyFiles": {
     "sources": [
       {
+        "label": "Deskmodder.de",
+        "counts": [2, 2, 0]
+      },
+      {
         "label": "Bluesky",
-        "counts": [2, 0, 0]
+        "counts": [3, 0, 0]
+      },
+      {
+        "label": "ElevenForum",
+        "counts": [1, 0, 1]
+      },
+      {
+        "label": "How-To Geek",
+        "counts": [1, 0, 0]
+      },
+      {
+        "label": "Qiita",
+        "counts": [1, 0, 0]
+      },
+      {
+        "label": "flenov.info",
+        "counts": [1, 0, 0]
+      },
+      {
+        "label": "SourceForge",
+        "counts": [1, 0, 0]
       }
     ],
     "bugReports": {
@@ -1602,14 +1820,15 @@
     }
   },
   "SolidCraft": {
+    "rechecked": true,
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [23, 4, 1]
+        "counts": [31, 1, 3]
       },
       {
         "label": "Bluesky",
-        "counts": [14, 1, 2]
+        "counts": [17, 2, 0]
       }
     ],
     "bugReports": {
@@ -1819,7 +2038,19 @@
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [3, 0, 1]
+        "counts": [3, 0, 4]
+      },
+      {
+        "label": "LightBurn Software Forum",
+        "counts": [0, 1, 1]
+      },
+      {
+        "label": "SitePoint",
+        "counts": [0, 1, 0]
+      },
+      {
+        "label": "MediaWiki",
+        "counts": [0, 1, 0]
       }
     ],
     "bugReports": {
@@ -1962,7 +2193,11 @@
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [0, 1, 2]
+        "counts": [0, 2, 2]
+      },
+      {
+        "label": "DEV Community",
+        "counts": [1, 1, 0]
       }
     ],
     "bugReports": {
@@ -1973,11 +2208,43 @@
     "sources": [
       {
         "label": "Bluesky",
-        "counts": [7, 1, 1]
+        "counts": [8, 1, 1]
       },
       {
         "label": "Hacker News",
         "counts": [4, 0, 0]
+      },
+      {
+        "label": "Linux app store reviews",
+        "counts": [3, 1, 0]
+      },
+      {
+        "label": "Korben",
+        "counts": [1, 0, 0]
+      },
+      {
+        "label": "XDA Developers",
+        "counts": [1, 0, 0]
+      },
+      {
+        "label": "Signs101",
+        "counts": [0, 0, 1]
+      },
+      {
+        "label": "Jeremy Mura",
+        "counts": [0, 1, 0]
+      },
+      {
+        "label": "MacRumors Forums",
+        "counts": [0, 1, 0]
+      },
+      {
+        "label": "C2Bio",
+        "counts": [1, 0, 0]
+      },
+      {
+        "label": "VectorStyler Forum",
+        "counts": [1, 0, 0]
       }
     ],
     "bugReports": {
@@ -2005,18 +2272,16 @@
     }
   },
   "VS Code (OSS)": {
+    "rechecked": true,
+    "labeledFromSummary": 25,
     "sources": [
       {
-        "label": "Reddit",
-        "counts": [16, 15, 6]
-      },
-      {
         "label": "Hacker News",
-        "counts": [7, 8, 4]
+        "counts": [28, 2, 4]
       },
       {
-        "label": "Bluesky",
-        "counts": [1, 0, 0]
+        "label": "Reddit",
+        "counts": [10, 3, 12]
       }
     ],
     "bugReports": {

@@ -120,15 +120,18 @@ export function guideScores(guide: Comparison) {
               ) ?? trial,
             ),
         feedback: feedback.score,
+        feedbackGap: feedback.gap,
         reports: feedback.total,
       },
     ];
   });
   const ratio = ratios.at(original);
+  const feedback = benchmarkFeedback(products.at(original)?.sources ?? []);
   const originalScores = {
     features: featureScore(grid.rows, original),
     performance: ratio ? 100 / ratio : null,
-    feedback: benchmarkFeedback(products.at(original)?.sources ?? []).score,
+    feedback: feedback.score,
+    feedbackGap: feedback.gap,
     development: development(guide.name)?.score ?? null,
     compares: comparesFiles(guide.slug),
   };
