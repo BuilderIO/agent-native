@@ -113,8 +113,6 @@ const evidence = (folder: string) =>
 const link = (label: string, href: string) => `[${label}](${href})`;
 
 const compatibility: Partial<Record<string, string>> = {
-  excel:
-    "GridCraft kept all 160 formulas across 20 sample workbooks. Recalculation was checked only in GridCraft.",
   word: "All 20 sample documents kept the text and structure checked. In one document, WordCraft showed boxes for 東京 even though the saved text was intact.",
   powerpoint:
     "All 40 remaining slide titles across 20 sample decks stayed editable. One link lost its color and one deck displayed boxes for 東京 while preserving the text.",

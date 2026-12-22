@@ -54,7 +54,7 @@ export const excel: GuideData = {
         id: "pivottables",
         name: "PivotTables",
         values: ["verified", "verified", "verified", "verified", "mod"],
-        note: "A PivotTable sums up a long list by group. GridCraft’s covers the basics but has no calculated items, and a Distinct Count turns into a plain Count if you refresh it in Excel. Univer Sheets gets one through the Quick pivot mod.",
+        note: "A PivotTable sums up a long list by group. GridCraft’s covers the basics but has no calculated items, and a Distinct Count turns into a plain Count if you refresh it in Excel. Univer Sheets can make a one-time summary with the Quick pivot mod.",
         sources: [
           "https://support.microsoft.com/en-us/excel/get-started/create-a-pivottable-to-analyze-worksheet-data",
           "https://github.com/storytold/gridcraft/blob/v0.20.0/docs/target-app-parity.md",
@@ -138,7 +138,7 @@ export const excel: GuideData = {
       miss: "**Excel features that aren’t there yet** and fonts that don’t show up in the list. A few people lost work, or found cells turned black when the file went back to Excel.",
       quotes: [
         {
-          text: "… If you are not a poweruser, but want to keep some lists and to calculation with the standard formulas, that does work. PowerQuery and more advanced features are still missing, also localization.",
+          text: "… If you are not a poweruser, but want to keep some lists and to calculation with the standard formulas, that does work. PowerQuery and more advanced features are still missing …",
           source: "Lemmy, 2026",
           href: "https://feddit.org/comment/16159822",
         },
@@ -203,8 +203,8 @@ export const excel: GuideData = {
     [
       "Can I send a file back to someone on Excel?",
       "Yes from GenOffice Sheets, GridCraft and LibreOffice Calc. Files saved with GenOffice’s command-line tool changed the least. GridCraft can alter charts and table colors, and LibreOffice Calc can trigger a repair message, so check the saved copy in Excel first. The open-source version of Univer Sheets can’t save Excel files.",
-      "Compare Excel file results",
-      "#compatibility",
+      "How we tested the files",
+      "#scoring",
     ],
     [
       "Will a password-protected workbook open?",

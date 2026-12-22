@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
 import { Popover, PopoverAnchor, PopoverContent } from "../ui/popover";
+import { development, releaseSummary } from "./store-development";
+import { ChangesLine, chartPeak, hasChanges } from "./store-development-chart";
 import { Grade } from "./store-grade";
 import type { GradedProduct } from "./store-grade-table";
 import { Mark } from "./store-photo-report";
@@ -10,8 +12,15 @@ import { gradeColumns } from "./store-scoring";
 // i18n-ignore: English comparison guides.
 const copy = {
   can: "What {{app}} can do",
-  go: "See the features table",
-  first: "Features",
+  releases: "{{app}} had ",
+  changes:
+    "Changes to its public code each month, on the same scale for every app here.",
+  features: "Features",
+  development: "Development",
+  go: {
+    Features: "See the features table",
+    Development: "See active development",
+  } as Partial<Record<string, string>>,
 };
 // Features, Performance, Compatibility, Development. User feedback has its own bar.
 const order = [0, 2, 1, 4];
@@ -30,7 +39,7 @@ function GradeLink({
   label: string;
   href: string;
   name: string;
-  cell: { value: number; grade?: string | undefined };
+  cell: { value: number };
   preview?: ReactNode;
 }) {
   const [open, setOpen] = useState(false);
@@ -87,7 +96,7 @@ function GradeLink({
             {label}
           </span>
           <span className="mt-1 flex min-h-7 items-center">
-            <Grade value={cell.value} grade={cell.grade} />
+            <Grade value={cell.value} />
           </span>
         </a>
       </PopoverAnchor>
@@ -113,7 +122,7 @@ function GradeLink({
             onClick={() => setOpen(false)}
             className="mt-3 inline-block text-sm underline! underline-offset-4"
           >
-            {copy.go}
+            {copy.go[label]}
           </a>
         </PopoverContent>
       )}
@@ -171,6 +180,37 @@ function FeaturePreview({
   );
 }
 
+function DevelopmentPreview({
+  name,
+  names,
+}: {
+  name: string;
+  names: string[];
+}) {
+  const item = development(name);
+  if (!item) return null;
+  const peak = chartPeak(
+    names.flatMap((n) => development(n) ?? []).filter(hasChanges),
+  );
+  return (
+    <>
+      <p className="m-0 font-medium">
+        {copy.releases.replace("{{app}}", name) + releaseSummary(item)}
+      </p>
+      {hasChanges(item) && (
+        <>
+          <div className="mt-3">
+            <ChangesLine item={item} peak={peak} />
+          </div>
+          <p className="m-0 mt-2 text-sm text-[var(--b-text-secondary)]">
+            {[copy.changes, item.changes.scope].filter(Boolean).join(" ")}
+          </p>
+        </>
+      )}
+    </>
+  );
+}
+
 /** The grades we have for one app. A missing one is left out. */
 export function PreviewGrades({
   product,
@@ -199,10 +239,15 @@ export function PreviewGrades({
           name={product.name}
           cell={cell}
           preview={
-            cell.label === copy.first &&
-            grid?.apps.includes(product.name) && (
+            cell.label === copy.features &&
+            grid?.apps.includes(product.name) ? (
               <FeaturePreview grid={grid} name={product.name} icons={icons} />
-            )
+            ) : cell.label === copy.development ? (
+              <DevelopmentPreview
+                name={product.name}
+                names={products.map((p) => p.name)}
+              />
+            ) : undefined
           }
         />
       ))}

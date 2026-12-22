@@ -85,7 +85,6 @@ export function compatibilityResults(cases: string) {
   function guideScore(row: RankingRows[number]) {
     const compatibility = [
       "word",
-      "excel",
       "powerpoint",
       "photoshop",
       "figma",

@@ -167,16 +167,16 @@ export const excelAlternatives: AlternativesGuide = {
         note: "New: first released October 2026",
         good: [
           "**It goes well past the basics.** PivotTables, Flash Fill and Forecast Sheet are all here.",
-          "**Your files still open in Excel.** Excel opened the workbooks we saved without a repair message, and their formulas kept working. One person did get a repair message with photos in the workbook.",
+          "**Your files still open in Excel.** Excel opened the workbooks we saved without a repair message, and their formulas kept working. Pictures placed inside cells are the exception. Several people say Excel had to repair those workbooks or couldn’t open them, and one lost every picture.",
           "**You can add what’s missing.** Pick a ready-made mod, or describe a change and have an agent build it.",
         ],
         bad: [
           "**It can change a workbook someone designed.** Some charts come out differently, custom table colors can disappear for good, and some cells can turn black in Excel.",
-          "**Some people have had trouble saving.** The clearest reports are about CSV files, where GridCraft can keep asking you to save. One person also lost work when it closed without asking. Save as XLSX and keep a backup.",
+          "**Some people have had trouble saving.** The clearest reports are about CSV files, where GridCraft can keep asking you to save. One person also lost work when it closed without asking. Use XLSX files where you can, and keep a backup. In GridCraft’s own Mac app, people say Save As can leave out XLSX or close the app. The version in our Store does save XLSX.",
           "**There are no Excel macros, Power Query or live co-editing.** If your team works in one file together, this isn’t the app for it.",
         ],
         quote: {
-          text: "… If you are not a poweruser, but want to keep some lists and to calculation with the standard formulas, that does work. PowerQuery and more advanced features are still missing, also localization.",
+          text: "… If you are not a poweruser, but want to keep some lists and to calculation with the standard formulas, that does work. PowerQuery and more advanced features are still missing …",
           source: "Lemmy, 2026",
           url: "https://feddit.org/comment/16159822",
         },
@@ -460,7 +460,7 @@ export const excelAlternatives: AlternativesGuide = {
           "Univer Sheets is **mostly a building block for developers**, who can fit its code into their own product. The version in our Store runs as an app of its own: a clean spreadsheet with a short menu and one row of tools.",
         good: [
           "**You can shape it around your own product.** Write a plugin, add a mod or change the source.",
-          "**Everyday tools are built in.** Formulas, sorting and filtering work from the start, and a free mod adds a simple PivotTable.",
+          "**Everyday tools are built in.** Formulas, sorting and filtering work from the start, and a free mod adds a simple PivotTable-style summary.",
         ],
         bad: [
           "**It’s not for opening the workbook someone emailed you.** The open-source version can’t open or save Excel files, and it has no charts. Both need the paid version.",

@@ -1278,7 +1278,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
   const single = apps.length === 1;
   const original = originalGuide(guide.slug);
   const scores = page.scores ?? [];
-  const office = ["word", "excel", "powerpoint"].includes(guide.slug);
+  const office = ["word", "powerpoint"].includes(guide.slug);
   const additional = page.fieldwork?.additionalTrials ?? [];
   const extra = additional.at(0);
   const hasPrimary = hasGuideTimings(page.fieldwork?.trial);
@@ -1450,7 +1450,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
 
       {decision && guide.slug === "figma" && <DesignSamples />}
       {group && guide.slug === "miro" && <BoardSamples />}
-      {page.locale === "en-US" && <OfficeFiles slug={guide.slug} />}
+      {english && office && <OfficeFiles slug={guide.slug} />}
       {page.locale === "en-US" && !decision && comparisonTrial(guide.slug) && (
         <details className="group scroll-mt-32" id="sample-files">
           <summary className="flex cursor-pointer list-none items-center gap-2 [&::-webkit-details-marker]:hidden">
