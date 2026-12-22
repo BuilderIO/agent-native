@@ -94,11 +94,11 @@ it("keeps sources and feature cells aligned with the products in each English gu
     for (const row of grid.rows) {
       assert.lengthOf(row.values, grid.apps.length);
       assert.lengthOf(row.sources, grid.apps.length);
-      // oracle-change: Mail and Calendar have no public source to cite.
+      // oracle-change: Mail and Calendar have no public source, so they cite nothing or our own site.
       assert.isTrue(row.sources.some(Boolean) || Boolean(row.note));
       for (const [i, url] of row.sources.entries()) {
         if (/^Agent-Native (Mail|Calendar)$/.test(grid.apps[i] ?? ""))
-          assert.equal(url, "");
+          assert.match(url, /^$|^https:\/\/([a-z]+\.)?agent-native\.com(\/|$)/);
         // oracle-change: A guide with its own file leaves a source empty where it has none, but every row needs one.
         else if (url || !guideData(guide.slug))
           assert.equal(new URL(url).protocol, "https:");

@@ -567,6 +567,7 @@ jobs:
       - name: Build with the Netlify project configuration
         if: inputs.migration_only != true && inputs.artifact_download != true
         env:
+          AGENT_NATIVE_DOCS_WORKSPACE_SHA: ${{ inputs.target == 'production' && inputs.site == 'fw' && steps.release_migration.outcome == 'success' && steps.source.outputs.source_ref || '' }}
           BUILD_CONTEXT: ${{ inputs.build_context }}
           BUILD_BRANCH: ${{ inputs.target == 'beta' && inputs.build_context == 'branch-deploy' && 'main' || '' }}
           ARTIFACT_DOWNLOAD: ${{ inputs.artifact_download }}
