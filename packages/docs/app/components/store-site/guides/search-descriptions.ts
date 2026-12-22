@@ -30,7 +30,7 @@ export const searchDescriptions: Partial<Record<string, string>> = {
   conductor:
     "T3 Code suits people who run several coding agents and use Windows, Linux or Android. Conductor suits Mac users who want agents running in the cloud.",
   cursor:
-    "Zed suits people who already use Claude Code or Codex, or want a free editor. Keep Cursor for Tab, its autocomplete, or its cloud agents.",
+    "Zed suits people who already use Claude Code or Codex, or want a free editor. Keep Cursor for its Tab autocomplete or its cloud agents.",
   datagrip:
     "DBeaver’s free edition suits queries, edits and CSV exports. Keep DataGrip to copy differences between tables, which DBeaver only does in paid editions.",
   "dbdiagram-io":
