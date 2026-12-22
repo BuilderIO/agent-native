@@ -245,7 +245,7 @@ export const wordcraft: AppGuide = {
     "spelling-and-grammar":
       "All three check spelling. Word and Google Docs check grammar too. WordCraft has simpler grammar rules for a few languages.",
     dictation:
-      "Word and Google Docs have dictation built in. WordCraft shows a Dictate button, but it doesn’t work yet. Your computer’s own dictation may.",
+      "Word and Google Docs have dictation built in. WordCraft doesn’t support dictation yet, though your computer’s own dictation may work in it.",
     "document-translation":
       "Word and Google Docs can translate a document. WordCraft can’t.",
     "runs-on-linux":

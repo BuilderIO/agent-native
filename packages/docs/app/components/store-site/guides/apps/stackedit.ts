@@ -156,7 +156,7 @@ export const stackedit: AppGuide = {
         },
       ],
       credit: [
-        "Text from Moby-Dick by Herman Melville, public domain",
+        "Text from Moby-Dick by Herman Melville, public domain. ",
         {
           text: "The limit in StackEdit’s code",
           href: "https://github.com/benweet/stackedit/blob/master/src/data/constants.js",
