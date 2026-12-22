@@ -207,7 +207,7 @@ export const openpencil: AppGuide = {
           label: "Figma",
           src: img + "closeup-code-figma.webp",
           width: 640,
-          height: 880,
+          height: 736,
           alt: "Figma’s Dev Mode panel with a heading’s style and CSS",
         },
         {
