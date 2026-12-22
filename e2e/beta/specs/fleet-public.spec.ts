@@ -6,7 +6,12 @@ import {
   renderedText,
   settleAuthGate,
 } from "../lib/app";
-import { originFor, productionHostFor, selectedSites } from "../lib/fleet";
+import {
+  originFor,
+  productionHostFor,
+  selectedSites,
+  sendsPagesElsewhere,
+} from "../lib/fleet";
 import { mustRespond, parseJson, probe, warm } from "../lib/http";
 import { SETTINGS_DEFAULT_PAGE } from "../lib/settings";
 import { installBetaE2ETrafficMarker } from "../lib/test-traffic";
@@ -48,6 +53,10 @@ for (const site of sites) {
     });
 
     test("serves a working landing page", async ({ page }) => {
+      test.skip(
+        sendsPagesElsewhere(site),
+        `${site.host} sends its pages to ${site.redirectsTo}`,
+      );
       const { errors, thirdParty } = collectAppPageErrors(page, origin);
       const failedRequests: string[] = [];
       page.on("requestfailed", (request) => {
@@ -87,6 +96,10 @@ for (const site of sites) {
     });
 
     test("offers a sign-in that works", async ({ page }) => {
+      test.skip(
+        sendsPagesElsewhere(site),
+        `${site.host} sends its pages to ${site.redirectsTo}`,
+      );
       for (let attempt = 1; attempt <= 3; attempt += 1) {
         const outcome = await mustRespond(
           `${origin}/sign-in?cb=${Date.now()}-${attempt}`,
@@ -328,6 +341,10 @@ for (const site of sites) {
     test("sends an anonymous visitor to sign-in without looping", async ({
       page,
     }) => {
+      test.skip(
+        sendsPagesElsewhere(site),
+        `${site.host} sends its pages to ${site.redirectsTo}`,
+      );
       // The page ⌘, and the account menu open: the Settings shell must gate
       // an anonymous visitor.
       const settingsPath = `/settings/${SETTINGS_DEFAULT_PAGE}`;

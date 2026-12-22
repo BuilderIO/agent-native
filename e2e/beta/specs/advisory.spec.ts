@@ -1,6 +1,11 @@
 import { expect, test } from "@playwright/test";
 
-import { originFor, productionHostFor, selectedSites } from "../lib/fleet";
+import {
+  originFor,
+  productionHostFor,
+  selectedSites,
+  sendsPagesElsewhere,
+} from "../lib/fleet";
 import { mustRespond, parseJson } from "../lib/http";
 import { installBetaE2ETrafficMarker } from "../lib/test-traffic";
 
@@ -17,6 +22,10 @@ for (const site of sites) {
 
   test.describe(`${site.id} advisory`, () => {
     test("keeps beta out of search results", async () => {
+      test.skip(
+        sendsPagesElsewhere(site),
+        `${site.host} sends its pages to ${site.redirectsTo}`,
+      );
       const headers = await mustRespond(`${origin}/`, { redirect: "manual" });
       const robots = await mustRespond(`${origin}/robots.txt`, {
         redirect: "follow",
@@ -36,6 +45,10 @@ for (const site of sites) {
     test("does not run third-party pixels that reject this host", async ({
       page,
     }) => {
+      test.skip(
+        sendsPagesElsewhere(site),
+        `${site.host} sends its pages to ${site.redirectsTo}`,
+      );
       const rejected: string[] = [];
       page.on("pageerror", (error) => {
         if (/domain not allowed|not allowed/i.test(error.message)) {
