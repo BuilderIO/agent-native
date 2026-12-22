@@ -30,22 +30,15 @@ function routeLocale(params: LoaderFunctionArgs["params"]) {
   return docsLocaleFromSegment(params.locale) ?? DEFAULT_DOCS_LOCALE;
 }
 
-export async function loader({
-  params,
-  url,
-}: LoaderFunctionArgs): Promise<DocEntry> {
+export async function loader({ params, url }: LoaderFunctionArgs) {
   const locale = routeLocale(params);
   if (gettingStartedTabFromSearch(url.search) === "cloud") {
-    // oxlint-disable-next-line typescript/only-throw-error -- React Router redirects by throwing a Response.
-    throw withSsrHtmlContentType(
+    return withSsrHtmlContentType(
       redirect(`${docsPathForSlug("getting-started", locale)}?tab=cloud`, 301),
     );
   }
   const doc = await loadDocRespectingDraftVisibility(DOCS_HOME_SLUG, locale);
-  if (!doc) {
-    // oxlint-disable-next-line typescript/only-throw-error -- React Router renders a thrown Response as a 404.
-    throw new Response("Not Found", { status: 404 });
-  }
+  if (!doc) throw new Error("The docs start page is missing.");
   return doc;
 }
 

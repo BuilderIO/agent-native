@@ -76,8 +76,7 @@ describe("localized docs fallback", () => {
     );
 
     // oracle-change: /docs/ is now the docs start page.
-    expect(doc.slug).toBe("index");
-    expect(doc.title).toBe("Agent-Native 文档");
+    expect(doc).toMatchObject({ slug: "index", title: "Agent-Native 文档" });
   });
 
   it("loads localized markdown for every translated docs page", async () => {
