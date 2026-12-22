@@ -507,6 +507,8 @@ const reading: Partial<Record<string, string[]>> = {
   lucidchart: ["miro", "tldraw"],
   "google-photos": ["lightroom", "photoshop"],
   capcut: ["premiere-pro", "final-cut-pro"],
+  "substance-3d-designer": ["substance-3d-painter", "photoshop"],
+  "substance-3d-painter": ["substance-3d-designer", "photoshop"],
   word: ["google-docs", "acrobat"],
   acrobat: ["word"],
 };
