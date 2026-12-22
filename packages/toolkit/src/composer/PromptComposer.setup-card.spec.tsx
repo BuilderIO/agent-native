@@ -232,10 +232,9 @@ describe("PromptComposer with no AI connected", () => {
   it("keeps readiness copy when a blocked send coincides with a failed model list", async () => {
     const composerRef = createRef<TiptapComposerHandle>();
     const fetchReadiness = vi.fn(async () => "unavailable" as const);
-    await render({
+    await renderOwnCatalog({
       readiness: "unavailable",
-      configured: true,
-      catalogFailed: true,
+      catalogError: true,
       modelStatusChecksEnabled: true,
       composerRef,
       fetchAgentEngineConfiguredState: fetchReadiness,
@@ -340,10 +339,16 @@ async function renderOwnCatalog({
   readiness,
   catalogError,
   hideProviderStatusNotice,
+  modelStatusChecksEnabled,
+  composerRef,
+  fetchAgentEngineConfiguredState,
 }: {
   readiness: ComposerAgentEngineState;
   catalogError: boolean;
   hideProviderStatusNotice?: boolean;
+  modelStatusChecksEnabled?: boolean;
+  composerRef?: Ref<TiptapComposerHandle>;
+  fetchAgentEngineConfiguredState?: () => Promise<"unavailable">;
 }) {
   await act(async () => {
     root.render(
@@ -364,6 +369,9 @@ async function renderOwnCatalog({
               missing: readiness === "missing",
               state: readiness,
             }),
+            ...(fetchAgentEngineConfiguredState
+              ? { fetchAgentEngineConfiguredState }
+              : {}),
             BuilderSetupCard: SetupCard,
           },
         }}
@@ -373,6 +381,8 @@ async function renderOwnCatalog({
           autoFocus={false}
           onSubmit={vi.fn()}
           requireAgentEngine
+          modelStatusChecksEnabled={modelStatusChecksEnabled ?? false}
+          composerRef={composerRef}
           onConnectProvider={vi.fn()}
           includeDefaultMentionSearch={false}
           includeDefaultSlashSkills={false}
