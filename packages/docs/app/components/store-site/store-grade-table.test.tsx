@@ -4,7 +4,7 @@ import { afterEach, assert, expect, it } from "vitest";
 
 import { benchmarkRows } from "../../lib/store-report.server";
 import { alternatives } from "./store-alternatives-data";
-import { guideScore } from "./store-benchmark-compatibility";
+import { guideScore } from "./store-file-results";
 import { appGrades, GradeTable, originalGrades } from "./store-grade-table";
 import { defaults, fitScore } from "./store-scoring";
 
@@ -23,7 +23,13 @@ const photoshop = (feedback: number | null) =>
     "Adobe Photoshop",
     "Photoshop",
     "",
-    { performance: null, feedback, compares: true },
+    {
+      features: null,
+      performance: null,
+      feedback,
+      development: null,
+      compares: true,
+    },
     "reports",
   );
 const cells = (view: ReturnType<typeof render>, name: string) => {
@@ -57,7 +63,7 @@ it("counts a category that doesn’t apply as complete, not as missing", () => {
     compares: false,
     score: expect.any(Number),
   });
-  expect(guideScore({ ...chat, slug: "datagrip" }).score).toBeNull();
+  expect(guideScore({ ...chat, slug: "miro" }).score).toBeNull();
 });
 
 it("leaves out a grade column only while nobody on the page has that grade", () => {

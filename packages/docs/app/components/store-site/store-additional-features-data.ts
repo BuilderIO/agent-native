@@ -32,7 +32,7 @@ export const additionalFeatures: Partial<Record<string, Tracker>> = {
       {
         feature: "Develop camera RAW",
         status: "verified",
-        note: "PhotoCraft develops most camera RAW files, including DNG, CR2, CR3, NEF and ARW. Colors can need more work if it has no profile for your camera, so try one of your own files first.",
+        note: "PhotoCraft 0.24.6 developed all ten camera RAW files we tried in its command-line tool, including DNG, CR2, CR3, NEF and ARW. It had no color profile for one of the cameras, so try one of your own files first.",
         url: "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/visual/camera-raw.md",
         originalUrl:
           "https://helpx.adobe.com/camera-raw/desktop/dng-and-file-formats/camera-raw-plug-supported-cameras.html",

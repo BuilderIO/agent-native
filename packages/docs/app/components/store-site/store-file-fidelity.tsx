@@ -353,6 +353,9 @@ function PixelBenchmark() {
           </div>
         ))}
       </div>
+      <p className="mt-4 mb-0 text-sm leading-relaxed text-[var(--b-text-secondary)]">
+        {article.uncounted}
+      </p>
     </figure>
   );
 }
@@ -852,6 +855,9 @@ const article = {
   existing:
     "All 26 sample files reopened in Photoshop. The biggest visible differences in the small samples were in patterns and Hue/Saturation, where roughly one pixel in ten exceeded our color tolerance. The other three involved masks, clipping and blending. If a brand color needs to match exactly, proof it against the Photoshop original.",
   breakdown: "How closely did PhotoCraft match Photoshop?",
+  // i18n-ignore: English editorial edition only.
+  uncounted:
+    "The other four of our 26 files aren’t counted here. Three are 32-bit images, which need a different kind of color comparison. The fourth has an artboard, and PhotoCraft exported it at a larger size than Photoshop did.",
   identical: "Identical",
   accepted: "Small differences",
   outside: "Larger differences",

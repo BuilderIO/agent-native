@@ -14,6 +14,7 @@ import {
   reviewSections,
   reviewStudies,
 } from "./guides";
+import { feedbackFor } from "./store-community-data";
 import { questionsFor } from "./store-comparison-questions";
 import { prices } from "./store-comparison-sources";
 import { dataDate } from "./store-data-date";
@@ -111,7 +112,8 @@ it.each(reviews)(
     const csv = decodeURIComponent(
       html.split("data:text/csv;charset=utf-8,")[1]?.split('"')[0] ?? "",
     );
-    expect(csv).toContain(review.name);
+    // oracle-change: Only a review with timings has a table to download.
+    expect(csv.includes(review.name)).toBe(timed);
     const customization = html
       .split('id="customization"')[1]
       ?.split("</section>")[0];
@@ -141,8 +143,16 @@ it.each(reviews)(
     }
     for (const output of [html, md]) {
       // oracle-change: Both page types use the same two labels.
-      expect(output?.match(/Users love\b/g)).toHaveLength(2);
-      expect(output?.match(/Users miss\b/g)).toHaveLength(2);
+      // oracle-change: A product with only bug reports has no summary of what people love or miss.
+      for (const [label, field] of [
+        ["Users love", "love"],
+        ["Users miss", "miss"],
+      ] as const)
+        expect(output?.match(new RegExp(label + "\\b", "g"))).toHaveLength(
+          [review.name, original.name].filter(
+            (name) => feedbackFor(report, name)?.[field],
+          ).length,
+        );
     }
     const faq = questionsFor(review.id);
     assert.isDefined(faq);
@@ -199,6 +209,12 @@ it.each(reviews)(
     ).toContain(dataDate("performance"));
     expect(html).toContain("creativecommons.org/licenses/by/4.0/");
     const photo = review.id === "photocraft";
+    for (const output of [html, md])
+      expect(output).toContain(
+        photo
+          ? "No overall grade yet. PhotoCraft needs more user reports."
+          : "No overall grade yet. Compositor needs ",
+      );
     // oracle-change: The teaser leads into paired workspaces, then one expandable speed chart before the verdict.
     expect(html).toContain(
       photo ? "curves-photoshop.webp" : "riviera-photoshop.webp",
@@ -211,7 +227,8 @@ it.each(reviews)(
     // oracle-change: Compositor ran two of the four graded tasks, so it has no
     // performance grade and therefore no overall grade.
     expect([overall, values[2]].map((v) => v?.toFixed(1))).toEqual(
-      photo ? ["76.1", "83.0"] : [undefined, undefined],
+      // oracle-change: PhotoCraft needs more user reports before it gets an overall grade.
+      photo ? [undefined, "83.0"] : [undefined, undefined],
     );
     // The bars run in the trial’s order, not the review’s.
     const bars = html

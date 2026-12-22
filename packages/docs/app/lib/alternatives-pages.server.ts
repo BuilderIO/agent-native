@@ -1,5 +1,3 @@
-import { readFileSync } from "node:fs";
-
 import type { AgentWebPage } from "../../../core/src/agent-web/index";
 import { sitePathForLocale, type DocsLocale } from "../components/docs-locale";
 import {
@@ -25,6 +23,7 @@ import { alternatives } from "../components/store-site/store-alternatives-data";
 import {
   communitySample,
   feedbackMarkdown,
+  feedbackMeaning,
   pilotIds,
 } from "../components/store-site/store-community-data";
 import {
@@ -42,11 +41,8 @@ import { isLinuxOnly } from "../components/store-site/store-content";
 import { dataDate } from "../components/store-site/store-data-date";
 import { storeDownloadHash } from "../components/store-site/store-destination";
 import {
-  activitySummary,
-  development,
-  developmentRule,
+  developmentMarkdown,
   developmentTitle,
-  through,
 } from "../components/store-site/store-development";
 import { sampleFindings } from "../components/store-site/store-editor-timing";
 import {
@@ -56,7 +52,7 @@ import {
   type Feedback,
   type Trial,
 } from "../components/store-site/store-fieldwork";
-import { compatibilityResults } from "../components/store-site/store-file-results";
+import { guideScore } from "../components/store-site/store-file-results";
 import {
   publisherScreens,
   webScreens,
@@ -98,27 +94,13 @@ import {
 import { storeMessages as messages } from "./store-messages.server";
 import { guideScores } from "./store-report.server";
 
-// The sitemap runs while Vite is loading its config, before ?raw imports are available.
-export const { guideScore } = compatibilityResults(
-  readFileSync(
-    new URL(
-      "../../scripts/store-evidence/fieldwork/office/fidelity/cases.csv",
-      import.meta.url,
-    ),
-    "utf8",
-  ),
-);
+export { guideScore };
 
 const evidence = (folder: string) =>
   evidenceUrl.replace("/README.md", "/" + folder + "/README.md");
 const link = (label: string, href: string) => `[${label}](${href})`;
 
 const compatibility: Partial<Record<string, string>> = {
-  excel:
-    "GridCraft kept all 160 formulas across 20 sample workbooks. Recalculation was checked only in GridCraft.",
-  word: "All 20 sample documents kept the text and structure checked. In one document, WordCraft showed boxes for 東京 even though the saved text was intact.",
-  powerpoint:
-    "All 40 remaining slide titles across 20 sample decks stayed editable. One link lost its color and one deck displayed boxes for 東京 while preserving the text.",
   photoshop:
     "PhotoCraft and Photoshop produced 12 pixel-perfect matches among 22 comparable PNG pairs. Five more came close. All 26 files reopened in Photoshop. On two designs we also confirmed that a teammate could reverse changes to existing layers and recover the original image.",
   figma:
@@ -185,7 +167,7 @@ function performance(slug: string, names: readonly string[], trial?: Trial) {
       ),
       "",
     ];
-  } else if (slug === "vs-code") {
+  } else if (slug === "vs-code" && !guideData(slug)) {
     lines.push(
       "Desktop editors · We graded two separate M2 Pro tests. We timed the first readable text after launch and the first visible edit in an already open file of the same size.",
       "",
@@ -545,6 +527,8 @@ export function buildAlternativesPages(
             ? [
                 "## User feedback",
                 "",
+                feedbackMeaning,
+                "",
                 ...feedback.flatMap((item) => [
                   "### " +
                     (item.href ? link(item.name, item.href) : item.name) +
@@ -704,12 +688,7 @@ export function buildAlternativesPages(
                           evidence("psd-import/handoff"),
                         ),
                       ]
-                    : [
-                        link(
-                          "Office file compatibility results and methodology",
-                          evidence("fieldwork/office/fidelity"),
-                        ),
-                      ]),
+                    : []),
                 "",
               ]
             : []),
@@ -790,17 +769,9 @@ export function buildAlternativesPages(
                       "",
                     ]
                   : []),
-                "## " + developmentTitle + " · " + through,
+                "## " + developmentTitle,
                 "",
-                ...names.flatMap((name) => {
-                  const project = development(name),
-                    line = activitySummary(name);
-                  return project && line
-                    ? ["- " + link(line, project.url)]
-                    : [];
-                }),
-                "",
-                developmentRule,
+                ...developmentMarkdown(names),
                 "",
                 "## Customization",
                 "",

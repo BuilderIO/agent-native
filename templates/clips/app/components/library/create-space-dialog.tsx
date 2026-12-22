@@ -1,3 +1,4 @@
+import { actionErrorCode } from "@agent-native/core/client/hooks";
 import { useT } from "@agent-native/core/client/i18n";
 import { IconLoader2 } from "@tabler/icons-react";
 import { FormEvent, useState } from "react";
@@ -71,7 +72,11 @@ export function CreateSpaceDialog({
           onCreated?.(space);
         },
         onError: (err: any) => {
-          toast.error(err?.message ?? t("createSpaceDialog.createFailed"));
+          toast.error(
+            actionErrorCode(err) === "space_name_taken"
+              ? t("spaceDialog.nameTaken")
+              : (err?.message ?? t("createSpaceDialog.createFailed")),
+          );
         },
       },
     );

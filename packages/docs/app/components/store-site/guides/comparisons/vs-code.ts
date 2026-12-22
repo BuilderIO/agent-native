@@ -87,10 +87,10 @@ export const vsCode: GuideData = {
         id: "collab",
         name: "Live collaboration",
         values: ["verified", "partial", "verified"],
-        note: "Zed has it built in. VS Code uses Microsoft’s Live Share extension, which still works but no longer gets new features. VS Code (OSS) can’t get Live Share, so you’d rely on one called CodeTogether, which takes extra setup.",
+        note: "Zed has it built in. VS Code uses Microsoft’s Live Share extension, which still works but no longer gets new features. VS Code (OSS) can’t get Live Share. It can get a free extension called Open Collaboration Tools, but the public server for that is meant for open source work and trying it out, and its makers recommend that companies run their own.",
         sources: [
           "https://learn.microsoft.com/en-us/visualstudio/liveshare/faq",
-          "https://coder.com/docs/code-server/collaboration",
+          "https://open-vsx.org/extension/typefox/open-collaboration-tools",
           "https://zed.dev/docs/collaboration/overview",
         ],
       },
@@ -274,10 +274,10 @@ export const vsCode: GuideData = {
         id: "local-models",
         name: "AI models on your own computer",
         values: ["verified", "verified", "verified"],
-        note: "VS Code, VS Code (OSS) and Zed can use a model running on your own machine through a tool such as Ollama.",
+        note: "VS Code, VS Code (OSS) and Zed can use a model running on your own machine through a tool such as Ollama. For VS Code (OSS), that means the computer hosting it, and a free extension called Cline does the work.",
         sources: [
           "https://code.visualstudio.com/docs/agent-customization/language-models",
-          "https://open-vsx.org/extension/Continue/continue",
+          "https://docs.cline.bot/running-models-locally/overview",
           "https://zed.dev/docs/ai/use-a-local-model",
         ],
       },
@@ -424,7 +424,7 @@ export const vsCode: GuideData = {
     ],
     [
       "Can a teammate join my session?",
-      "In Zed, yes, and it’s built in. VS Code does it with the Live Share extension, which still works but no longer gets new features. VS Code (OSS) can’t get Live Share from its catalog, but CodeTogether is an option there.",
+      "In Zed, yes, and it’s built in. VS Code does it with the Live Share extension, which still works but no longer gets new features. VS Code (OSS) can’t get Live Share from its catalog. It can get a free one called Open Collaboration Tools, though its makers recommend that companies run their own server for it.",
       "Collaboration in Zed",
       "https://zed.dev/docs/collaboration/overview",
     ],
@@ -432,5 +432,5 @@ export const vsCode: GuideData = {
   takeaway:
     "If VS Code has started to feel slow or crowded, **look at Zed first**. Its users praise its speed and its Vim mode, and it still has the big features. If you like VS Code and want one you can open up and change, **go with VS Code (OSS)**.\n\nLeave VS Code installed for the first few weeks. Even people who are happy in Zed sometimes **go back for one extension they can’t replace**.\n\nStay put if you rely on Live Share, Pylance or Microsoft’s remote tools. If you work in notebooks, VS Code (OSS) can handle them too, but Zed isn’t the place for it.",
   method:
-    "Features come from each project’s documentation, source code and extension pages. All three are checked against the same 28 features, including ones people ask for in their comments. An editor gets a full point for each one it has and half a point for partial support. The open source row isn’t graded.\n\nCompatibility is about whether your files survive a move. It doesn’t apply here, because all three editors work on the same plain files.\n\nDevelopment is the share of the last 12 full months in which a project released a new version. The charts show changes to the code, which aren’t graded.\n\nUser feedback comes from people describing their own use in public posts and comments. Positive ones count in full and mixed ones as half. An editor needs at least 40 from a single source, such as Hacker News, to get a grade.\n\nPerformance and overall grades will follow once all three are measured on current versions.",
+    "Features come from each project’s documentation, source code and extension pages. All three are checked against the same 28 features, including ones people ask for in their comments. An editor gets a full point for each one it has and half a point for partial support. The open source row isn’t graded.\n\nWe ran all three editors for the pictures, which show editing, finding files, side-by-side files, debugging, Git changes, the terminal and merge conflicts. We read about the other features.\n\nCompatibility is about whether your files survive a move. It doesn’t apply here, because all three editors work on the same plain files.\n\nDevelopment is the share of the last 12 full months in which a project released a new version. The charts show changes to the code, which aren’t graded.\n\nUser feedback comes from people describing their own use in public posts and comments. Positive ones count in full and mixed ones as half. An editor needs at least 40 reports in total to get a grade.\n\nPerformance and overall grades will follow once all three are measured on current versions.",
 };

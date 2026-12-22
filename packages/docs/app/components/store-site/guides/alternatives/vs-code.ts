@@ -9,7 +9,7 @@ export const vsCodeAlternatives: AlternativesGuide = {
   original: {
     intro:
       "The original, from Microsoft: **the editor most people already know**, with more extensions than anything else.",
-    good: "**Almost anything you need is one extension away.** Remote development, notebooks and debugging all work well, and there’s a three-way merge editor for tangled conflicts.",
+    good: "**Almost anything you need is one extension away.** A debugger and a three-way merge editor are built in, and people praise it for working on other computers over SSH and for Jupyter notebooks.",
     bad: "**It can feel slow and heavy**, and its AI features get mixed reviews. Microsoft’s download also adds proprietary parts to the open-source core.",
     slides: [
       {
