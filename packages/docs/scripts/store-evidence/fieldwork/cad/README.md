@@ -1,18 +1,18 @@
-# CAD and materials · 19 December 2026 Pacific
+# CAD and materials · December 19, 2026 Pacific time
 
-Standalone releases ran on a shared Apple silicon Mac with macOS 27.2 arm64. Load was uncontrolled. Desktop 0.2.1768 failed its build preflight and was never launched. No commercial comparison app was tested. These tasks do not establish compatibility, parity or relative speed.
+We checked what the standalone web editions saved on a shared Apple silicon Mac running macOS 27.2. The only timed task shown in the guides is a separate MaterialCraft command-line export. We did not run the desktop editors or their commercial counterparts. These checks give no basis for a speed ranking.
 
 ## Read the measurements
 
-In [measurements.json](measurements.json), each web key gives the app, run and ordered actions. Coordinates specify clicks or drags, ~ waits in milliseconds and @ captures a screenshot. Subtract first from the final download timestamp in milliseconds and round to one decimal. This includes automation pauses and recording overhead, excluding page startup, disk flush and validation. Each run used a fresh 1280 × 800 context on loopback with service workers and external requests blocked. Texture and material runs 2 and 3 also observed blob clicks. Only browser download events counted.
+The [records](measurements.json) list the inputs and downloads for each browser run under `web`. Each key starts with the app and run, followed by actions in order. Coordinates specify clicks or drags. A tilde marks a scripted pause in milliseconds and an @ sign marks a screenshot. Each run used a fresh 1280 × 800 browser context on a local server with service workers and external requests blocked. We counted browser downloads only. The second and third TextureCraft and MaterialCraft runs also checked for file links created in memory.
 
-- CADCraft runs 1–3 saved a closed four-vertex polyline and circle. The separate runLimit sequence checked undo and redo.
-- SolidCraft run 1 saved only the SC file. Its time ends at that download. Use runs 2–4 for the full sequence through STL Save. Extents are coordinate spans. The mesh was not tested for manufacturing.
-- TextureCraft runs 1–3 used [tile.obj](inputs/tile.obj). The empty OBJ and blank SolidCraft document were separate controls.
-- MaterialCraft web runs 1–3 recorded no download. The first two tried SBS and the third tried MCRAFT. Subtract lastClick from finalCapture to check the observation window from the start of the Export action. Missing times remain null. Later downloads cannot be ruled out.
-- The independent CLI arrays list arguments, milliseconds and exit status in run order. Use the fourth invocation in each array for the 16-bit export including process startup. The final 7-bit control failed as expected.
+- **CADCraft 0.21.0.** All three DXF files contained a closed four-vertex polyline and a circle. In the separate `runLimit` check, Undo removed the circle and Redo restored the original DXF byte for byte.
+- **SolidCraft 0.62.0.** The first attempt saved only the SC project. Attempts two through four also saved an STL. All four projects contained nine features. The three meshes each contained 14,828 triangles and spanned 80 × 50 × 22 coordinate units. We did not test print readiness.
+- **TextureCraft 0.7.3.** We painted one stroke on [tile.obj](inputs/tile.obj). Each ZIP contained five 1,024 × 1,024 maps. The stroke appeared in base color. The metallic and height maps stayed uniform. The empty OBJ and blank SolidCraft document were separate controls.
+- **MaterialCraft 0.5.0.** The browser recorded no download before the final screenshot in two SBS attempts and one MCRAFT attempt. A later download was possible.
+- **MaterialCraft CLI 0.5.0.** The `cli` arrays list command arguments, elapsed milliseconds and exit status. The fourth command in each sequence exported a 16-bit height map. Its duration includes process startup and excludes graph creation and rendering. Background load varied. The final command requested an invalid depth of seven bits and failed as expected.
 
-The verified rows preserve the original output checks. Image tuples give width, height, bit depth and distinct color count. Each sha covers the DXF, STL, texture ZIP or CLI height PNG. Matching digests indicate identical repeated files. The original builds, videos and generated outputs are omitted.
+The `verified` rows describe the files. Each image entry gives width, height, bit depth and distinct color count. Each SHA-256 digest covers the DXF, STL, texture ZIP or CLI height PNG. The three files of each kind matched byte for byte. The original builds, videos and output files are omitted.
 
 ## Reproduce in a fresh copy of this directory
 
@@ -40,4 +40,4 @@ for (const args of [['run.ts',...Object.keys(read('measurements.json').web)],['m
 JS
 ```
 
-Compare the new verified.json with the verified rows, including downloads for all three web material attempts. Inspect the final screenshots for controls. Timings vary with load and the fixed coordinates depend on matching the viewport and builds.
+Compare the new verified.json with the verified rows, including downloads for all three web material attempts. Inspect the final screenshots for controls. The fixed coordinates depend on matching the viewport and builds. Command-line durations vary with load.

@@ -1,112 +1,52 @@
 {
   "web": {
     "cad:run1:@start:173,206:410,275:740,520:125,205:570,380:620,380:@drawing:87,16:~600": {
-      "first": 3117.5,
-      "downloads": [["Drawing1.dxf", 8907.6]],
-      "lastClick": 8499.4,
-      "finalCapture": 10356.6
+      "downloads": ["Drawing1.dxf"]
     },
     "material:run1:767,404:1130,739:~800:@graph:74,50:@format:822,466:~800:26,16:81,231:@export:771,575:~3500": {
-      "first": 2644.6,
-      "downloads": [],
-      "lastClick": 11660.7,
-      "finalCapture": 16966.9
+      "downloads": []
     },
     "solid:run1:381,650:~1000:@plate:151,16:193,425:~500:151,16:186,494:438,524:604,553:~700": {
-      "first": 5242.1,
-      "downloads": [["Sample Plate.sc", 9930]],
-      "lastClick": 13793.1,
-      "finalCapture": 15855.3
+      "downloads": ["Sample Plate.sc"]
     },
     "texture:run1:44,14:85,45:820,101:~700:@chosen:855,759:~1800:@blank:510,375,700,494:@stroke:44,14:100,364:@export:1121,738:~3500": {
-      "first": 2647,
-      "downloads": [["tile_textures.zip", 16840.1]],
-      "lastClick": 15998.8,
-      "finalCapture": 21183.7
+      "downloads": ["tile_textures.zip"]
     },
     "cad:run2:173,206:410,275:740,520:125,205:570,380:620,380:@drawing:87,16:~600": {
-      "first": 2644.2,
-      "downloads": [["Drawing1.dxf", 8522.6]],
-      "lastClick": 8100.9,
-      "finalCapture": 9971.5
+      "downloads": ["Drawing1.dxf"]
     },
     "material:run2:767,404:1130,739:~800:@graph:74,50:@format:822,466:~800:26,16:81,231:@export:771,575:~3500": {
-      "first": 2645.9,
-      "downloads": [],
-      "lastClick": 11815.6,
-      "finalCapture": 17161.1
+      "downloads": []
     },
     "solid:run2:381,650:~1000:@plate:151,16:193,425:~500:151,16:186,494:438,524:604,553:~700:@mesh:1220,536:~1200": {
-      "first": 5259.4,
-      "downloads": [
-        ["Sample Plate.sc", 9933.9],
-        ["Sample Plate.stl", 16886.6]
-      ],
-      "lastClick": 16195.3,
-      "finalCapture": 18660.2
+      "downloads": ["Sample Plate.sc", "Sample Plate.stl"]
     },
     "texture:run2:44,14:85,45:820,101:~700:@chosen:855,759:~1800:@blank:510,375,700,494:@stroke:44,14:100,364:@export:1121,738:~3500": {
-      "first": 2666,
-      "downloads": [["tile_textures.zip", 17748]],
-      "lastClick": 16923,
-      "finalCapture": 22096.8
+      "downloads": ["tile_textures.zip"]
     },
     "cad:run3:173,206:410,275:740,520:125,205:570,380:620,380:@drawing:87,16:~600": {
-      "first": 2661.7,
-      "downloads": [["Drawing1.dxf", 8447.2]],
-      "lastClick": 8046.3,
-      "finalCapture": 9895
+      "downloads": ["Drawing1.dxf"]
     },
     "material:run3:767,404:1130,739:~800:@graph:74,50:@format:420,431:822,466:~800:26,16:81,231:@export:771,575:~3500": {
-      "first": 2662.8,
-      "downloads": [],
-      "lastClick": 12595.9,
-      "finalCapture": 17991.4
+      "downloads": []
     },
     "solid:run3:381,650:~1000:@plate:151,16:193,425:~500:151,16:186,494:438,524:604,553:~700:@mesh:1220,536:~1200": {
-      "first": 5254.8,
-      "downloads": [
-        ["Sample Plate.sc", 9786.1],
-        ["Sample Plate.stl", 16809.3]
-      ],
-      "lastClick": 16122.7,
-      "finalCapture": 18579.1
+      "downloads": ["Sample Plate.sc", "Sample Plate.stl"]
     },
     "texture:run3:44,14:85,45:820,101:~700:@chosen:855,759:~1800:@blank:510,375,700,494:@stroke:44,14:100,364:@export:1121,738:~3500": {
-      "first": 2651.7,
-      "downloads": [["tile_textures.zip", 16504.4]],
-      "lastClick": 15725.7,
-      "finalCapture": 20850.9
+      "downloads": ["tile_textures.zip"]
     },
     "solid:run4:381,650:~1000:@plate:151,16:193,425:~500:151,16:186,494:438,524:604,553:~700:@mesh:1220,536:~1200": {
-      "first": 5251.4,
-      "downloads": [
-        ["Sample Plate.sc", 10031.1],
-        ["Sample Plate.stl", 16956.5]
-      ],
-      "lastClick": 16285.1,
-      "finalCapture": 18737.1
+      "downloads": ["Sample Plate.sc", "Sample Plate.stl"]
     },
     "cad:runLimit:173,206:410,275:740,520:125,205:570,380:620,380:171,16:@undo:87,16:202,16:@redo:87,16": {
-      "first": 2641.8,
-      "downloads": [
-        ["Drawing1.dxf", 9213.3],
-        ["Drawing1.dxf", 11305.5]
-      ],
-      "lastClick": 10909.7,
-      "finalCapture": 11729.3
+      "downloads": ["Drawing1.dxf", "Drawing1.dxf"]
     },
     "solid:runLimit:412,219:~800:151,16:186,494:438,524:604,553:~500": {
-      "first": 5244.8,
-      "downloads": [],
-      "lastClick": 9803.4,
-      "finalCapture": 11573.6
+      "downloads": []
     },
     "texture:runLimit:44,14:85,45:820,101:~700:@chosen:855,759:~1200": {
-      "first": 2658.5,
-      "downloads": [],
-      "lastClick": 6693.8,
-      "finalCapture": 9132.8
+      "downloads": []
     }
   },
   "cli": [
@@ -312,33 +252,25 @@
   "verified": [
     {
       "dir": "run1/cad/",
-      "taskMs": 5790.1,
       "downloads": ["Drawing1.dxf"],
-      "videoSeconds": 12.32,
       "sha": "05d0214b60b5fd7c4a83e7a9e004d9dd3b8f17221c67cc67dab9e94e3e8d60c5",
       "radius": 0.7225433526011562
     },
     {
       "dir": "run2/cad/",
-      "taskMs": 5878.4,
       "downloads": ["Drawing1.dxf"],
-      "videoSeconds": 11.92,
       "sha": "05d0214b60b5fd7c4a83e7a9e004d9dd3b8f17221c67cc67dab9e94e3e8d60c5",
       "radius": 0.7225433526011562
     },
     {
       "dir": "run3/cad/",
-      "taskMs": 5785.5,
       "downloads": ["Drawing1.dxf"],
-      "videoSeconds": 11.84,
       "sha": "05d0214b60b5fd7c4a83e7a9e004d9dd3b8f17221c67cc67dab9e94e3e8d60c5",
       "radius": 0.7225433526011562
     },
     {
       "dir": "run1/texture/",
-      "taskMs": 14193.1,
       "downloads": ["tile_textures.zip"],
-      "videoSeconds": 23.12,
       "sha": "eac0ada47cf52524f122fb29bc17256aa622ed7552ca5afb374092d9b43b007b",
       "maps": {
         "baseColor": [1024, 1024, 8, 44],
@@ -350,9 +282,7 @@
     },
     {
       "dir": "run2/texture/",
-      "taskMs": 15082,
       "downloads": ["tile_textures.zip"],
-      "videoSeconds": 24.04,
       "sha": "eac0ada47cf52524f122fb29bc17256aa622ed7552ca5afb374092d9b43b007b",
       "maps": {
         "baseColor": [1024, 1024, 8, 44],
@@ -364,9 +294,7 @@
     },
     {
       "dir": "run3/texture/",
-      "taskMs": 13852.7,
       "downloads": ["tile_textures.zip"],
-      "videoSeconds": 22.8,
       "sha": "eac0ada47cf52524f122fb29bc17256aa622ed7552ca5afb374092d9b43b007b",
       "maps": {
         "baseColor": [1024, 1024, 8, 44],
@@ -378,9 +306,7 @@
     },
     {
       "dir": "run1/solid/",
-      "taskMs": 4687.9,
       "downloads": ["Sample Plate.sc"],
-      "videoSeconds": 17.32,
       "features": [
         "Base",
         "Extrude1",
@@ -395,9 +321,7 @@
     },
     {
       "dir": "run2/solid/",
-      "taskMs": 11627.2,
       "downloads": ["Sample Plate.sc", "Sample Plate.stl"],
-      "videoSeconds": 20.12,
       "features": [
         "Base",
         "Extrude1",
@@ -415,9 +339,7 @@
     },
     {
       "dir": "run3/solid/",
-      "taskMs": 11554.5,
       "downloads": ["Sample Plate.sc", "Sample Plate.stl"],
-      "videoSeconds": 20,
       "features": [
         "Base",
         "Extrude1",
@@ -435,9 +357,7 @@
     },
     {
       "dir": "run4/solid/",
-      "taskMs": 11705.1,
       "downloads": ["Sample Plate.sc", "Sample Plate.stl"],
-      "videoSeconds": 20.16,
       "features": [
         "Base",
         "Extrude1",
@@ -455,21 +375,15 @@
     },
     {
       "dir": "run1/material/",
-      "taskMs": null,
-      "downloads": [],
-      "videoSeconds": 18.92
+      "downloads": []
     },
     {
       "dir": "run2/material/",
-      "taskMs": null,
-      "downloads": [],
-      "videoSeconds": 19.12
+      "downloads": []
     },
     {
       "dir": "run3/material/",
-      "taskMs": null,
-      "downloads": [],
-      "videoSeconds": 19.92
+      "downloads": []
     },
     {
       "dir": "run1/cli/",

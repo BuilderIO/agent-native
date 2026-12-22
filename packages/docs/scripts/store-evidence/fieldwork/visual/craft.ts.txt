@@ -62,12 +62,10 @@ try {
         }
         if (i === 1) await shot("dialog");
         const file = a + i + "." + ext,
-          dl = p.waitForEvent("download", { timeout: 15000 }),
-          t = performance.now();
+          dl = p.waitForEvent("download", { timeout: 15000 });
         await p.mouse.click(...pos);
         await (await dl).saveAs(file);
-        const ms = +(performance.now() - t).toFixed(1),
-          buf = fs.readFileSync(file);
+        const buf = fs.readFileSync(file);
         if (a === "design") {
           assert.match(run("pdfinfo", [file]).toString(), /Pages:\s+4\b/);
           assert.match(run("pdftotext", [file, "-"]).toString(), /The Quiet\s+Art of Layout/);
@@ -90,11 +88,10 @@ try {
         }
         rows.push({
           file,
-          ms,
           bytes: buf.length,
           sha256: createHash("sha256").update(buf).digest("hex"),
         });
-        console.log(file, ms);
+        console.log(file);
         fs.writeFileSync(a + ".json", JSON.stringify(rows, null, 2));
         await wait(650);
       }

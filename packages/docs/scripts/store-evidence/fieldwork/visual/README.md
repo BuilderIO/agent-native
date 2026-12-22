@@ -2,20 +2,20 @@
 
 19 December 2026 · Apple M4 Max, macOS 27.2 · Chrome for Testing 159.0.8154.6 · Playwright Core 1.66.1 · Node 26.13.0.
 
-Five consecutive attempts per task. The pages report the middle observation of five, including browser automation. The Mac was shared with other workloads. Background load varied and some runs overlapped. App startup, sample preparation and subsequent file validation are outside the timers. The operations differ, and we have no equivalent timings for the commercial apps. The web builds ran locally at 1440 × 960 with service workers blocked and page requests restricted to the test origin.
+We made five consecutive attempts per task. For the three Craft exports we report file checks only. For SVG-Edit, Squoosh and the Immich mod we report the median of five attempts, including browser automation. The Mac was shared with other workloads. Background load varied and some runs overlapped. App startup, sample preparation and subsequent file validation are outside the timers. The operations differ, and we have no equivalent timings for the commercial apps. The web builds ran locally at 1440 × 960 with service workers blocked and page requests restricted to the test origin.
 
 ## What worked
 
 | Task                                            |     Median | What we checked                                                                                                                                                                                                                                                                          |
 | ----------------------------------------------- | ---------: | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [VectorCraft 0.25.3](vector.json)               |    42.8 ms | [Exported SVG](vector1.svg) kept all 12 shapes and 11 colors from [the sample](fixture.svg). Rounded rectangles became paths. In Chromium, 160 out of 307,200 pixels differed in at least one RGBA channel.                                                                              |
-| [DesignCraft 0.22.0](design.json)               |   157.1 ms | The sample magazine produced four pages. The cover headline and text on each page could be extracted. [Page character counts and SVG pixel differences](checks.json). We did not check print readiness or IDML.                                                                          |
-| [LightCraft 0.22.0](light.json)                 |   666.7 ms | A 3900 × 3900 photo marked Pick and rated five stars produced a 2048 × 2048 JPEG at quality 90, sRGB. Its XMP included the five-star rating. There was no Pick field in the XMP. The five JPEGs matched a previously verified export byte for byte.                                      |
+| [VectorCraft 0.25.3](vector.json)               |            | [Exported SVG](vector1.svg) kept all 12 shapes and 11 colors from [the sample](fixture.svg). Rounded rectangles became paths. In Chromium, 160 out of 307,200 pixels differed in at least one RGBA channel.                                                                              |
+| [DesignCraft 0.22.0](design.json)               |            | The sample magazine produced four pages. The cover headline and text on each page could be extracted. [Page character counts and SVG pixel differences](checks.json). We did not check print readiness or IDML.                                                                          |
+| [LightCraft 0.22.0](light.json)                 |            | A 3900 × 3900 photo marked Pick and rated five stars produced a 2048 × 2048 JPEG at quality 90, sRGB. Its XMP included the five-star rating. There was no Pick field in the XMP. The five JPEGs matched a previously verified export byte for byte.                                      |
 | [SVG-Edit 7.5.0 with Merge shades](svg.json)    |    65.6 ms | [Merged SVG](merged1.svg) contained all 12 shapes, using six fills. Undo restored every original fill in order.                                                                                                                                                                          |
 | [Squoosh with Limit size](sq.json)              | 3,747.8 ms | For the bundled red panda image, MozJPEG dropped from quality 75 and 862,478 bytes to quality 17 and 198,558 bytes. Dimensions stayed 3872 × 2592. An exploratory download before Fit finished returned the prior file. We waited for the finished result in all five measured attempts. |
 | [Rank sharpness extension for Immich](imm.json) |    69.5 ms | We supplied a simulated row with a blurred image, unreadable image and sharp image. The mod sorted them sharpest first, unreadable last. It left the existing keep choice alone and restored the original order. This checks only the mod, with no Immich server or library.             |
 
-For the three Craft exports we timed the final confirmation click through saving the download, reusing one open document per app. SVG-Edit ran from the Merge click after preview to dialog dismissal and reading back the fills. Squoosh ran from Fit to the expected ready byte count, polling every 50 ms. Rank sharpness ran from the menu action to the first visible badge. Each mod run used a fresh browser context.
+For each Craft app we reused one open document and saved all five downloads. SVG-Edit ran from the Merge click after preview to dialog dismissal and reading back the fills. Squoosh ran from Fit to the expected ready byte count, polling every 50 ms. Rank sharpness ran from the menu action to the first visible badge. Each mod run used a fresh browser context.
 
 ## Repeat the Craft exports
 
@@ -75,18 +75,18 @@ Apollo 11 frame AS11-40-5878 by NASA / Edwin “Buzz” Aldrin. [NASA caption](h
 
 ## PhotoCraft PNG exports under concurrent load
 
-On December 20 we ran PhotoCraft 0.24.6 in two independent contexts in the same headless Chromium 159.0.8154.6 process on an M4 Max. We used Playwright Core 1.63.0 at 1440 × 980 with service workers and external requests blocked. The [36 timed exports](photocraft.csv) include the initial state, the flipped image and the result after undo. The guide shows the flipped state. Sixteen of the 36 measured intervals overlapped an export in the other context. These times include automation and disk writes.
+On December 20 we ran PhotoCraft 0.24.6 in two independent contexts in the same headless Chromium 159.0.8154.6 process on an M4 Max. We used Playwright Core 1.63.0 at 1440 × 980 with service workers and external requests blocked. The [36 PNG exports](photocraft.csv) include the initial state, the flipped image and the result after undo. The guide shows the flipped state. Sixteen of the 36 exports overlapped an export in the other context.
 
 1. Use the [pinned sources](../../psd-import/sources.json) for `blend-and-clipping.psd` (512 × 512) and `clipping-mask.psd` (360 × 200). Check SHA-256 before opening each file in its own context. Use the [local web setup](../../psd-import/README.md).
-2. With both documents open, repeat this sequence concurrently in each context. Export a PNG, apply Flip Canvas Horizontal, export again, undo and export a third time. Keep each file open for one warm-up sequence and six measured sequences. An earlier warm-up stopped on a disk space check and contributed no data.
-3. For each export, open the command palette with Ctrl+F and enter Quick Export as PNG. Start the timer immediately before pressing Enter and stop when Playwright finishes saving the download. Decode afterward.
+2. With both documents open, repeat this sequence concurrently in each context. Export a PNG, apply Flip Canvas Horizontal, export again, undo and export a third time. Keep each file open for one warm-up sequence and six recorded sequences. An earlier warm-up stopped on a disk space check and contributed no data.
+3. For each export, open the command palette with Ctrl+F and enter Quick Export as PNG. Press Enter and decode the file after Playwright saves the download.
 4. Check dimensions and compare each output with the original PhotoCraft render, its horizontal reflection or the restored original. Compare each RGB channel over both black and white backgrounds. All 36 images matched their expected states. Within each file, all six flipped exports shared one digest and every undo matched the pre-edit PNG byte for byte.
 
-The two inputs exercise different masks and blends. Neither result measures the time to perform the flip or the fidelity of an edited PSD in another editor.
+The two inputs exercise different masks and blends. We did not check the fidelity of an edited PSD in another editor.
 
 ## December 20 shared M5 Pro tests
 
-We used a 48 GiB M5 Pro running macOS 27.2 under variable background load. Times in milliseconds follow trial order. The two series used different browsers and file operations.
+We used a 48 GiB M5 Pro running macOS 27.2 under variable background load. Squoosh times in milliseconds follow trial order. The two series used different browsers and file operations.
 
 ### Stock Squoosh
 
@@ -103,10 +103,7 @@ The original gradient PNG occupied 124,762 bytes. The default PNG preserved ever
 
 ### PhotoCraft layered poster
 
-In the cached demo editor (build 1505) we opened the 1100 × 1260 Riviera PSD in Chromium 156.0.8078.4 at 1440 × 980. Opening ran from the file input change to the first sampled frame matching four canvas probes. Revision ran from Ctrl+I on the title through verifying inversion, Ctrl+S, local download and cleanup. The final round used a fresh browser after an interruption.
-
-- Open (ms) 913, 894.7, 889, 897.2, 1034.7, 943.6.
-- Revise and save (ms) 391.267, 503.314, 519.709, 497.334, 517.460, 499.238.
+In the cached demo editor (build 1505) we opened the 1100 × 1260 Riviera PSD in Chromium 156.0.8078.4 at 1440 × 980. After selecting the file, we checked the first sampled frame that matched all four canvas probes. We pressed Ctrl+I on the title, verified the inversion, pressed Ctrl+S and saved the download locally before cleanup. The final round used a fresh browser after an interruption.
 
 All six saved PSDs retained five layers with their names, order and bounds. The other four layers decoded identically, and 60,210 visible title pixels inverted exactly. In the flattened composite, 464 pixels outside the title changed by at most one channel level. We did not reopen the files in Photoshop.
 
@@ -121,12 +118,13 @@ On December 20, 2026 we opened a public Google Photos album of two synthetic wal
 
 On December 20, 2026, SVG-Edit 7.5.0 and VectorCraft 0.25.3 opened the [same 640 × 480 SVG](nudge.svg) in fresh offline contexts on a shared M4 Max. We alternated six pairs after a warmup in headless Chromium 159.0.8154.6. Adobe Illustrator was unmeasured.
 
-We timed file selection until drawing appeared, and a click on the blue rectangle through Shift-Right and the visible move. Both timings included two more animation frames. SVG-Edit exposed element bounds while VectorCraft used canvas pixels. Export ran from final confirmation through saving the download. Each file preserved all four IDs, fills and bounds, including the expected 10-pixel shift. VectorCraft converted the rounded rectangle to a path and 151 pixels differed from the reference. SVG-Edit matched the reference pixels.
+In both editors we opened the drawing, clicked the blue rectangle, pressed Shift-Right and saved the export. We checked element bounds in SVG-Edit and canvas pixels in VectorCraft. Each file preserved all four IDs, fills and bounds, including the expected 10-pixel shift. VectorCraft converted the rounded rectangle to a path and 151 pixels differed from the reference. SVG-Edit matched the reference pixels.
 
-| Editor      | Import (ms)                            | Move (ms)                                | Save (ms)                           |
-| ----------- | -------------------------------------- | ---------------------------------------- | ----------------------------------- |
-| SVG-Edit    | 59.5, 55, 58, 54.8, 58.4, 57.3         | 32.1, 33.3, 33.4, 33.3, 33.3, 33.3       | 41.6, 32.1, 29.3, 29.3, 33.9, 28.4  |
-| VectorCraft | 241.9, 274.4, 280.9, 283, 276.2, 388.9 | 422.2, 466.6, 459.9, 449.3, 415.1, 615.7 | 34.3, 69.6, 44.9, 67.8, 101.8, 40.4 |
+For SVG-Edit, import ran from file selection until the drawing appeared. The move ran from the click on the rectangle through Shift-Right and the visible change. Both timings included two more animation frames. Export ran from final confirmation through saving the download.
+
+| Editor   | Import (ms)                    | Move (ms)                          | Save (ms)                          |
+| -------- | ------------------------------ | ---------------------------------- | ---------------------------------- |
+| SVG-Edit | 59.5, 55, 58, 54.8, 58.4, 57.3 | 32.1, 33.3, 33.4, 33.3, 33.3, 33.3 | 41.6, 32.1, 29.3, 29.3, 33.9, 28.4 |
 
 ## Panning a photo
 
@@ -143,15 +141,10 @@ Two setup sessions stopped before measurement. After two warmups we kept rounds 
 
 ## Exposure adjustments
 
-On December 20, 2026, we opened **Make colors pop** in [Lightroom web](https://lightroom.adobe.com/home/edit) while signed out (bootstrap.e1b264e50c792d8f.js). We passed the same JPEG bytes in memory to the local file chooser in [LightCraft 0.22.0](https://github.com/storytold/lightcraft/releases/tag/v0.22.0). The 2,560 × 1,707 sample was 1,978,766 bytes with SHA-256 `cc8ab6185c5da767575f0fbb08155a05d6a6a3e809574f628cc646317ecffcbb`. LightCraft had no external network access. Neither editor made requests during the timed actions.
+On December 20, 2026, we opened **Make colors pop** in [Lightroom web](https://lightroom.adobe.com/home/edit) while signed out (bootstrap.e1b264e50c792d8f.js). We passed the same JPEG bytes in memory to the local file chooser in [LightCraft 0.22.0](https://github.com/storytold/lightcraft/releases/tag/v0.22.0). The 2,560 × 1,707 sample was 1,978,766 bytes with SHA-256 `cc8ab6185c5da767575f0fbb08155a05d6a6a3e809574f628cc646317ecffcbb`. LightCraft had no external network access. Neither editor made requests during the exposure changes.
 
 Both editors ran in headless Chrome for Testing 159.0.8154.6 with WebGL 2 over Metal on a shared M4 Max running macOS 27.2. At 1,440 × 960 and device scale 1, the fitted previews measured 1,044 × 696 in Lightroom and 1,072 × 716 in LightCraft with its filmstrip hidden. We clicked the Exposure slider track under Light to raise exposure about one stop, then double-clicked the thumb to reset. The nearest slider positions gave +1.00 EV in Lightroom and +0.99 EV in LightCraft.
 
-We started the timer immediately before dispatching each input and stopped it on receipt of the first 360 × 240 browser screencast frame matching that editor’s reference. At 20%, 50% and 80% across the photo’s horizontal midline, each region had to match within 2.5 RGB levels per channel and differ from the opposite state by at least 15 levels in one channel. After timing, we checked the exposure value in Lightroom’s input and read the LightCraft control with optical character recognition. All 24 retained previews matched their own full-size reference exactly. Frame cadence and capture overhead affect the measurements. These results cover preview updates for this JPEG. They tell us nothing about RAW processing or export speed.
+After each input we checked the first 360 × 240 browser screencast frame matching that editor’s reference. At 20%, 50% and 80% across the photo’s horizontal midline, each region had to match within 2.5 RGB levels per channel and differ from the opposite state by at least 15 levels in one channel. We then checked the exposure value in Lightroom’s input and read the LightCraft control with optical character recognition. All 24 retained previews matched their own full-size reference exactly. Frame cadence and capture overhead affect when a match appears in the recording. These checks cover only the JPEG preview. We did not test RAW processing or export in this exercise.
 
-One setup session stopped before timing. After one warmup per editor, we excluded rounds 1–4 for competing CPU activity, with uneven disk reads and page-ins in round 1. We kept rounds 5–10 in order, alternating the first editor each round starting with Lightroom. No measurements were removed for being slow. The separate LightCraft export above used a different file.
-
-| Editor        | Raise exposure (ms)                            | Reset exposure (ms)                            |
-| ------------- | ---------------------------------------------- | ---------------------------------------------- |
-| Lightroom web | 34.01, 41.50, 36.73, 28.58, 34.46, 27.93       | 33.35, 37.53, 35.05, 35.80, 35.76, 34.23       |
-| LightCraft    | 271.63, 292.38, 299.41, 288.69, 279.33, 271.63 | 249.73, 284.66, 268.62, 266.96, 277.70, 252.44 |
+One setup session stopped before the trials. After one warmup per editor, we excluded rounds 1–4 for competing CPU activity, with uneven disk reads and page-ins in round 1. We kept rounds 5–10 in order, alternating the first editor each round starting with Lightroom. We made no exclusions based on response time. The separate LightCraft export above used a different file.

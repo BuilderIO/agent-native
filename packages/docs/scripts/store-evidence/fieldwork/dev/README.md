@@ -127,16 +127,9 @@ Times below are milliseconds. Each row covers both commands in both editors.
 
 We compared the signed-out Manus composer (web manifest `7069ece56019`) and OpenClaw Control UI Compose 2026.12.13 (`f3484c09`) with its gateway disconnected. No prompt went to a model. Both pages ran in Chromium 156.0.8078.4 on one shared M5 Pro with macOS 27.2. We excluded warmup, earlier separate sessions and interrupted runs. Six alternating pairs remained, with each editor going first three times.
 
-Paste the text “Compare 281 bike orders with 240 last week. Batch A1.” Increment the first number and batch number together through 286 and A6. Select the entire prompt, then press Backspace. Start at the keydown for Command-V or Backspace. Require two consecutive frames with the correct text or restored placeholder in a visible, focused, unobscured editor. Verify again 250 ms later. Clipboard setup, selection and the final verification fall outside the timers.
+Paste the text “Compare 281 bike orders with 240 last week. Batch A1.” Increment the first number and batch number together through 286 and A6. Select the entire prompt, then press Backspace. We checked two consecutive frames for the pasted text or the restored placeholder and verified the result again after 250 ms.
 
-| Task in milliseconds |    1 |    2 |    3 |    4 |    5 |    6 |
-| -------------------- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Manus paste          | 29.5 | 27.3 | 29.8 | 30.1 | 29.4 | 30.1 |
-| OpenClaw paste       | 30.2 | 28.8 | 30.4 | 30.2 | 30.4 |   30 |
-| Manus clear          | 23.1 | 26.8 | 25.5 |   19 |   21 | 31.5 |
-| OpenClaw clear       | 17.7 | 25.2 | 23.8 | 22.5 | 30.9 | 27.4 |
-
-All 24 results passed. Differences this small can come from frame timing alone. This test says nothing about sending, task execution or response quality.
+All 24 checks passed. We tested only the draft text. For the Mac comparison, see [editing an unsent prompt](manus-editing.md).
 
 ## Individual local timings on December 19
 

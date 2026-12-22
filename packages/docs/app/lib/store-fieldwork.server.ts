@@ -1,5 +1,4 @@
 import excelUniver from "../../scripts/store-evidence/fieldwork/office/excel-univer.json";
-import localOffice from "../../scripts/store-evidence/fieldwork/office/local.json";
 import powerpointOpenSlide from "../../scripts/store-evidence/fieldwork/office/powerpoint-open-slide.json";
 import sharedOffice from "../../scripts/store-evidence/fieldwork/office/shared.json";
 import wordCraft from "../../scripts/store-evidence/fieldwork/office/wordcraft.json";
@@ -70,14 +69,17 @@ const filmCraftFeedback: Feedback = {
   href: "filmcraft.md",
 };
 
-// Each study names the editions and participants cleared for timing. Older
-// web and mixed Office series stay in the record, outside the public payload.
-type RecordedTrial = Trial & {
-  timing?: {
-    kind: "desktop" | "web-first" | "cli" | "diagnostic";
-    apps: string[];
-  };
-};
+// Only studies with a verified edition and named participants can publish times.
+type RecordedTrial = Trial &
+  (
+    | { timing?: never; runs: [] }
+    | {
+        timing: {
+          kind: "desktop" | "web-first" | "cli" | "diagnostic";
+          apps: string[];
+        };
+      }
+  );
 
 function publicTrial(record: RecordedTrial, base: string): Trial {
   const { timing, summary, method, source, images, scope, metric } = record;
@@ -203,30 +205,7 @@ const reports: Partial<Record<string, Report>> = {
       method:
         "December 19–20, 2026 · In three openDAW 0.5.2 exports, the clip began two seconds in. Each WAV had 11,744 silent frames after the clip at 48 kHz. A separate four-second test added 151 ms, so check your own end point. We couldn’t verify Helio’s MIDI workflow and didn’t run Ableton Live.",
       source: "media/README.md#what-changed-in-the-wav",
-      runs: [
-        {
-          app: "openDAW",
-          tasks: [
-            {
-              task: "Export a four-second 24-bit WAV from the start",
-              ms: [
-                297.381, 314.149, 304.699, 324.48, 341.254, 302.33, 295.253,
-                309.667,
-              ],
-              attempts: 8,
-            },
-            {
-              task: "Export a four-second 24-bit WAV with two seconds of leading silence",
-              ms: [346.436, 348.682, 355.339, 355.732, 340.802, 348.497],
-              attempts: 6,
-            },
-            {
-              task: "Mix until the Save button appears",
-              ms: [815.8053330000002, 821.6663749999998, 811.2011659999998],
-            },
-          ],
-        },
-      ],
+      runs: [],
       images: [
         {
           app: "openDAW",
@@ -349,63 +328,12 @@ const reports: Partial<Record<string, Report>> = {
       ],
     },
     trial: {
-      scope:
-        "Both readers showed the same 15-page PDF. We kept six of 47 forward pairs and five of 28 return pairs. These warm, offline measurements include frame capture.",
-      metric: "PDF page navigation speed",
       summary:
         "PdfCraft **rotated just the first page** and kept all six lines of text in order. Acrobat required sign-in to edit the file.",
       method:
         "December 19–20, 2026 · In four checks with a three-page PDF, PdfCraft 0.23.2 turned the first page 90° clockwise and left the other two upright. We then tested three-page and 60-page PDFs six times each in the web editor. All 12 downloads kept the page count and text.",
       source: "office/README.md#pdf-page-rotation",
-      runs: [
-        {
-          app: "Adobe Acrobat",
-          tasks: [
-            {
-              task: "Next page",
-              ms: [32.236, 32.645, 31.989, 33.564, 32.882, 31.516],
-              attempts: 47,
-            },
-            {
-              task: "Previous page",
-              ms: [32.708, 34.275, 35.442, 33.333, 32.64],
-              attempts: 28,
-            },
-          ],
-        },
-        {
-          app: "PdfCraft",
-          tasks: [
-            {
-              task: "Next page",
-              ms: [61.817, 58.792, 72.965, 73.964, 59.148, 58.869],
-              attempts: 47,
-            },
-            {
-              task: "Previous page",
-              ms: [69.787, 76.563, 64.195, 65.114, 63.687],
-              attempts: 28,
-            },
-            {
-              task: "Open a three-page PDF",
-              ms: [439, 359, 370, 340, 448, 357],
-            },
-            { task: "Open a 60-page PDF", ms: [353, 355, 359, 350, 352, 304] },
-            {
-              task: "Rotate page one and save three pages",
-              ms: [609, 455, 400, 474, 421, 404],
-            },
-            {
-              task: "Rotate page one and save 60 pages",
-              ms: [760, 716, 583, 706, 582, 589],
-            },
-            {
-              task: "Rotate one page and save a PDF",
-              ms: [515, 514, 526, 522],
-            },
-          ],
-        },
-      ],
+      runs: [],
       images: [
         {
           app: "PdfCraft",
@@ -616,15 +544,6 @@ const reports: Partial<Record<string, Report>> = {
             {
               task: "Render a four-second MP4 with the CLI",
               ms: [3937.3948329593986, 3805.996458977461, 3788.5635829879902],
-            },
-          ],
-        },
-        {
-          app: "EffectCraft",
-          tasks: [
-            {
-              task: "Export one titled frame as PNG",
-              ms: [82.10462499999994, 81.26933400000007, 92.7667919999999],
             },
           ],
         },
@@ -972,17 +891,7 @@ const reports: Partial<Record<string, Report>> = {
       method:
         "December 19–20, 2026 · The heading and last item appeared in all five visits to the public checklist. We also checked the Store’s download rules separately. We haven’t restored a notebook in the app.",
       source: "notes/memos-transfer.md",
-      runs: [
-        {
-          app: "Memos",
-          tasks: [
-            {
-              task: "Open the signed-out timeline and display a memo",
-              ms: [200.33, 174.58, 201.42, 165.32, 206],
-            },
-          ],
-        },
-      ],
+      runs: [],
       images: [
         {
           app: "Memos",
@@ -1340,30 +1249,7 @@ const reports: Partial<Record<string, Report>> = {
       method:
         "December 19–20, 2026 · We aligned all 384,000 samples in each of three SoundCraft 0.21.0 exports at 48 kHz. A separate four-second, 24-bit test showed the same level change at both start positions. Audacity stalled while checking plug-ins. We didn’t test WAV export in Audition.",
       source: "media/README.md#what-changed-in-the-wav",
-      runs: [
-        {
-          app: "SoundCraft",
-          tasks: [
-            {
-              task: "Export a four-second 24-bit WAV from the start",
-              ms: [
-                256.0, 246.544, 249.586, 260.557, 256.747, 252.251, 257.061,
-                246.349,
-              ],
-              attempts: 8,
-            },
-            {
-              task: "Export a four-second 24-bit WAV with two seconds of leading silence",
-              ms: [369.088, 368.902, 363.999, 363.393, 364.741, 368.664],
-              attempts: 6,
-            },
-            {
-              task: "Mix and download a stereo WAV",
-              ms: [626.8020830000005, 686.2432499999995, 680.417625],
-            },
-          ],
-        },
-      ],
+      runs: [],
       images: [
         {
           app: "SoundCraft",
@@ -1562,17 +1448,7 @@ const reports: Partial<Record<string, Report>> = {
       method:
         "December 19, 2026 · Three exports from CADCraft 0.21.0 in Chromium were identical. We checked Undo and Redo separately. We didn’t test the desktop edition or AutoCAD.",
       source: "cad/README.md",
-      runs: [
-        {
-          app: "CADCraft",
-          tasks: [
-            {
-              task: "Draw a rectangle and circle, then save DXF",
-              ms: [5790.1, 5878.4, 5785.5],
-            },
-          ],
-        },
-      ],
+      runs: [],
       images: [
         {
           app: "CADCraft",
@@ -1703,49 +1579,12 @@ const reports: Partial<Record<string, Report>> = {
       ],
     },
     trial: {
-      scope:
-        "We timed undo and redo on a three-second title. Six of seven offline rounds passed browser checks. Only one of those six passed the original whole-disk check. Timings include screenshot capture.",
       summary:
         "FilmCraft’s MOV **kept the corrected caption and zooms**. Both builds produced the same MOV file.",
       method:
         "December 19, 2026 · We edited a caption in a four-second FilmCraft 0.21.1 project. All three MOV files played through all 96 frames. Our local build with the fix exported three MP4s. The original web release failed all three attempts. We didn’t test the packaged Store download or transfer the project to CapCut.",
       source: "media/README.md#filmcraft-0211",
-      runs: [
-        {
-          app: "CapCut",
-          tasks: [
-            {
-              task: "Undo deleting a title",
-              ms: [101.581, 92.054, 90.036, 109.406, 108.072, 54.117],
-              attempts: 7,
-            },
-            {
-              task: "Redo deleting a title",
-              ms: [47.227, 39.325, 39.722, 47.558, 47.436, 38.771],
-              attempts: 7,
-            },
-          ],
-        },
-        {
-          app: "FilmCraft",
-          tasks: [
-            {
-              task: "Undo deleting a title",
-              ms: [48.418, 44.351, 44.482, 46.161, 47.604, 46.201],
-              attempts: 7,
-            },
-            {
-              task: "Redo deleting a title",
-              ms: [81.597, 59.314, 46.435, 43.182, 48.834, 46.064],
-              attempts: 7,
-            },
-            {
-              task: "Export a captioned MOV",
-              ms: [2725.491834, 2719.8655409999997, 4249.717916],
-            },
-          ],
-        },
-      ],
+      runs: [],
       images: [
         {
           app: "FilmCraft",
@@ -2994,119 +2833,12 @@ const reports: Partial<Record<string, Report>> = {
       },
     ],
     trial: {
-      local: localOffice.excel,
-      scope:
-        "The web test timed two keyboard selections in an open sheet. Four rounds per task passed. Capturing the selection took two screenshots in GridCraft and one in the other viewers.",
       summary:
         "Excel and GridCraft **kept all eight formulas** in the saved workbook. Changing one seasonal count by ten raised the annual total from 478 to 488.",
       method:
         "December 20, 2026 · We changed cell C6 from 148 to 158 in Excel for Mac 16.118 and GridCraft 0.20.0 in a browser. We checked five saved copies per editor. In a separate web test we could verify only four of seven Excel downloads. GridCraft missed digits when we typed too quickly and still showed unsaved changes after download. The Store edition of Univer Sheets can recalculate formulas but can’t save XLSX files.",
       source: "office/README.md#local-saves-and-exports",
-      runs: [
-        {
-          app: "Univer Sheets",
-          tasks: [
-            {
-              task: "Move from D10 to E10",
-              ms: [
-                41.45, 41.64337499999965, 30.653125000000728,
-                37.354458000001614,
-              ],
-              attempts: 19,
-            },
-            {
-              task: "Extend the selection to E11",
-              ms: [34.17, 26.78, 36.49674999999843, 33.38508400000137],
-              attempts: 10,
-            },
-          ],
-        },
-
-        {
-          app: "Microsoft Excel",
-          tasks: [
-            {
-              task: "Move from D10 to E10",
-              ms: [
-                17.96, 21.06379200000083, 5.7320829999989655, 5.622209000001021,
-              ],
-              attempts: 19,
-            },
-            {
-              task: "Extend the selection to E11",
-              ms: [16.95, 17.97, 11.650916999999026, 31.253834000002826],
-              attempts: 10,
-            },
-
-            {
-              task: "Change C6 and download a workbook copy",
-              attempts: 7,
-              ms: [1918, 1809, 2907, 1938],
-            },
-            {
-              task: "Paste, fill and verify all 54 cells",
-              attempts: 6,
-              ms: [4138, 4152, 4136, 4167],
-            },
-          ],
-        },
-        {
-          app: "GridCraft",
-          tasks: [
-            {
-              task: "Move from D10 to E10",
-              ms: [
-                198.05, 202.34304200000042, 198.96849999999904,
-                197.2196249999979,
-              ],
-              attempts: 19,
-            },
-            {
-              task: "Extend the selection to E11",
-              ms: [255.41, 262.08, 256.91958399999567, 256.78620900000533],
-              attempts: 10,
-            },
-
-            {
-              task: "Change one cell and save an XLSX",
-              attempts: 4,
-              ms: [795, 794, 795, 820],
-            },
-            ...sharedOffice.grid,
-          ],
-        },
-        {
-          app: "Univer Sheets Core",
-          tasks: [
-            {
-              task: "Paste the table and fill eight totals",
-              attempts: 4,
-              ms: [758, 755, 802, 827],
-            },
-            {
-              task: "Paste 24 rows",
-              ms: [66.1, 65.2, 69.4, 60.9, 62.9, 64.9],
-              attempts: 6,
-            },
-            {
-              task: "Edit and recalculate 24 rows",
-              ms: [71.5, 65.5, 74.9, 61.4, 63.0, 63.6],
-              attempts: 6,
-            },
-            {
-              task: "Paste 960 rows",
-              ms: [118.8, 118.5, 121.0, 121.9, 123.1, 119.7],
-              attempts: 6,
-            },
-            {
-              task: "Edit and recalculate 960 rows",
-              ms: [70.2, 70.9, 72.7, 65.5, 68.9, 67.8],
-              attempts: 6,
-            },
-            ...sharedOffice.univer,
-          ],
-        },
-      ],
+      runs: [],
       images: [
         {
           app: "Microsoft Excel",
@@ -3336,17 +3068,7 @@ const reports: Partial<Record<string, Report>> = {
       method:
         "December 19, 2026 · We changed a caption in a four-second FilmCraft 0.21.1 project. All three MOV exports matched byte for byte and played at 24 frames per second. The Store build includes a fix for H.264 export. Our local build with the fix exported three MP4s. The original web release failed all three attempts. We didn’t test the packaged Store download.",
       source: "media/README.md#filmcraft-0211",
-      runs: [
-        {
-          app: "FilmCraft",
-          tasks: [
-            {
-              task: "Export a captioned MOV",
-              ms: [2725.491834, 2719.8655409999997, 4249.717916],
-            },
-          ],
-        },
-      ],
+      runs: [],
       images: [
         {
           app: "FilmCraft",
@@ -4096,63 +3818,12 @@ const reports: Partial<Record<string, Report>> = {
       ],
     },
     trial: {
-      metric: "Photo panning speed",
-      scope:
-        "We moved an already loaded image 120 pixels left and back. The viewers used different pictures and zoom levels. These times cover panning only.",
       summary:
         "The Rank sharpness mod **put the sharper photo first** in a simulated row.",
       method:
         "December 19, 2026 · In all five checks the Immich mod put the sharp photo first, the blurred copy second and the unreadable file last. It kept our original selection and restored the original order when we turned it off. We used a simulated gallery without an Immich server.",
       source: "visual/README.md#what-worked",
-      runs: [
-        {
-          app: "Google Photos",
-          tasks: [
-            {
-              task: "Pan left 120 pixels",
-              ms: [51.2, 51.2, 51.4, 50, 50, 50.1],
-              attempts: 8,
-            },
-            {
-              task: "Pan back to center",
-              ms: [48.9, 50, 50, 48.9, 50, 50],
-              attempts: 8,
-            },
-            {
-              task: "Open a wallpaper in the shared album",
-              ms: [516.4, 515, 515.4, 516.4, 517.1, 514.6],
-            },
-            {
-              task: "Show the next wallpaper",
-              ms: [345.6, 347.5, 330.7, 340.6, 341.1, 342.2],
-            },
-          ],
-        },
-        {
-          app: "Immich",
-          tasks: [
-            {
-              task: "Pan left 120 pixels",
-              ms: [32.8, 27.1, 29.6, 21, 20.6, 30],
-              attempts: 8,
-            },
-            {
-              task: "Pan back to center",
-              ms: [26.4, 20.3, 38.7, 34.5, 23.3, 35.6],
-              attempts: 8,
-            },
-          ],
-        },
-        {
-          app: "Rank sharpness mod only",
-          tasks: [
-            {
-              task: "Rank three supplied entries",
-              ms: [82.5, 69.5, 50.1, 74.1, 64.4],
-            },
-          ],
-        },
-      ],
+      runs: [],
       images: [],
     },
     additionalTrials: [
@@ -4490,55 +4161,7 @@ const reports: Partial<Record<string, Report>> = {
       method:
         "December 19–20, 2026 · In Chromium, 160 of 307,200 pixels differed between the original and the VectorCraft 0.25.3 export. In SVG-Edit 7.5.0, the optional Merge shades mod reduced 11 colors to six and kept the corners editable. Undo restored all 11 colors. In a separate test, both editors preserved the bounds of all four shapes after a move.",
       source: "visual/README.md#what-worked",
-      runs: [
-        {
-          app: "VectorCraft",
-          tasks: [
-            {
-              task: "Import a four-shape SVG",
-              ms: [241.9, 274.4, 280.9, 283, 276.2, 388.9],
-            },
-            {
-              task: "Move one rectangle 10 pixels",
-              ms: [422.2, 466.6, 459.9, 449.3, 415.1, 615.7],
-            },
-            {
-              task: "Save the edited SVG",
-              ms: [34.3, 69.6, 44.9, 67.8, 101.8, 40.4],
-            },
-            {
-              task: "Save a 12-shape SVG",
-              ms: [42.8, 34.8, 60, 51.6, 31.1],
-            },
-          ],
-        },
-        {
-          app: "SVG-Edit",
-          tasks: [
-            {
-              task: "Import a four-shape SVG",
-              ms: [59.5, 55, 58, 54.8, 58.4, 57.3],
-            },
-            {
-              task: "Move one rectangle 10 pixels",
-              ms: [32.1, 33.3, 33.4, 33.3, 33.3, 33.3],
-            },
-            {
-              task: "Save the edited SVG",
-              ms: [41.6, 32.1, 29.3, 29.3, 33.9, 28.4],
-            },
-          ],
-        },
-        {
-          app: "SVG-Edit with Merge shades",
-          tasks: [
-            {
-              task: "Apply the previewed colors",
-              ms: [65.6, 64.4, 60.1, 68.5, 70.6],
-            },
-          ],
-        },
-      ],
+      runs: [],
       images: [
         {
           app: "VectorCraft",
@@ -4732,17 +4355,7 @@ const reports: Partial<Record<string, Report>> = {
       method:
         "December 19, 2026 · We exported the magazine from DesignCraft 0.22.0 in Chrome and checked the page count and extracted text page by page.",
       source: "visual/README.md",
-      runs: [
-        {
-          app: "DesignCraft",
-          tasks: [
-            {
-              task: "Export a four-page magazine",
-              ms: [205.9, 157.1, 158.8, 155.8, 148.8],
-            },
-          ],
-        },
-      ],
+      runs: [],
       images: [
         {
           app: "DesignCraft",
@@ -4907,50 +4520,12 @@ const reports: Partial<Record<string, Report>> = {
       ],
     },
     trial: {
-      scope:
-        "We adjusted the same open JPEG in Lightroom web and LightCraft. A single click raised exposure by 1.00 EV in Lightroom and 0.99 EV in LightCraft. A double-click reset both to zero.",
-      metric: "Exposure adjustment speed",
       summary:
         "LightCraft **kept the five-star rating** in resized JPEGs. We couldn’t recover the Pick flag, so use stars to pass selections to another editor.",
       method:
         "December 19, 2026 · We marked a 3,900 × 3,900 photo as a Pick and gave it five stars in LightCraft 0.22.0. All five 2,048 × 2,048 JPEG exports matched byte for byte. The exported XMP metadata contained the rating but no Pick field. We didn’t test how Lightroom imports those ratings.",
       source: "visual/README.md#what-worked",
-      runs: [
-        {
-          app: "Adobe Lightroom",
-          tasks: [
-            {
-              task: "Raise exposure one stop",
-              ms: [34.01, 41.5, 36.73, 28.58, 34.46, 27.93],
-              attempts: 10,
-            },
-            {
-              task: "Reset exposure",
-              ms: [33.35, 37.53, 35.05, 35.8, 35.76, 34.23],
-              attempts: 10,
-            },
-          ],
-        },
-        {
-          app: "LightCraft",
-          tasks: [
-            {
-              task: "Raise exposure one stop",
-              ms: [271.63, 292.38, 299.41, 288.69, 279.33, 271.63],
-              attempts: 10,
-            },
-            {
-              task: "Reset exposure",
-              ms: [249.73, 284.66, 268.62, 266.96, 277.7, 252.44],
-              attempts: 10,
-            },
-            {
-              task: "Export a 2,048 px JPEG",
-              ms: [716.1, 645.5, 666.7, 653.1, 738.1],
-            },
-          ],
-        },
-      ],
+      runs: [],
       images: [
         {
           app: "LightCraft",
@@ -5453,39 +5028,12 @@ const reports: Partial<Record<string, Report>> = {
       ],
     },
     trial: {
-      metric: "Prompt editing speed",
-      scope:
-        "Both editors responded in about 25–30 ms. **The medians differed by less than a millisecond** on both tasks. We didn’t send a prompt or time an AI response.",
       summary:
         "We tested the signed-out Manus prompt box and OpenClaw’s local editor with its gateway disconnected.",
       method:
         "December 20, 2026 · We pasted and deleted text in Manus web and OpenClaw Control UI 2026.12.13. Both editors displayed the expected text and restored the placeholder after deletion. We didn’t send either prompt.",
       source: "dev/README.md",
-      runs: [
-        {
-          app: "Manus",
-          tasks: [
-            {
-              task: "Paste a prompt",
-              ms: [29.5, 27.3, 29.8, 30.1, 29.4, 30.1],
-            },
-            {
-              task: "Clear the selected prompt",
-              ms: [23.1, 26.8, 25.5, 19, 21, 31.5],
-            },
-          ],
-        },
-        {
-          app: "OpenClaw",
-          tasks: [
-            { task: "Paste a prompt", ms: [30.2, 28.8, 30.4, 30.2, 30.4, 30] },
-            {
-              task: "Clear the selected prompt",
-              ms: [17.7, 25.2, 23.8, 22.5, 30.9, 27.4],
-            },
-          ],
-        },
-      ],
+      runs: [],
       images: [],
     },
     additionalTrials: [
@@ -5759,52 +5307,7 @@ const reports: Partial<Record<string, Report>> = {
       method:
         "December 19–20, 2026 · We read the same event plan in AppFlowy’s public viewer and a Markdown recreation in StackEdit Reader. We could not open that event plan in Notion. With StackEdit 5.15.4 we also checked Markdown rendering, a 100-paragraph paste and five undos. The Typora guide shares these checks.",
       source: "notes/README.md#reading-an-event-plan",
-      runs: [
-        {
-          app: "AppFlowy",
-          tasks: [
-            {
-              task: "Scroll to the final instruction",
-              ms: [158.87, 180.75, 167.93, 161.42, 183.54, 182.4],
-              attempts: 9,
-            },
-            {
-              task: "Scroll back to the title",
-              ms: [214.84, 201.67, 198.73, 198.95, 200.67, 198.59],
-              attempts: 9,
-            },
-          ],
-        },
-
-        {
-          app: "StackEdit",
-          tasks: [
-            {
-              task: "Scroll to the final instruction",
-              ms: [145.74, 148.59, 150.12, 134.07, 148.75, 137.64],
-              attempts: 9,
-            },
-            {
-              task: "Scroll back to the title",
-              ms: [129.09, 133.28, 133.42, 130.61, 134.37, 134.82],
-              attempts: 9,
-            },
-
-            {
-              task: "Paste and verify 100 paragraphs",
-              ms: [125.05, 128.59, 128.24, 128.3, 128.46, 127.94],
-            },
-            {
-              task: "Undo five insertions and verify text",
-              ms: [187.62, 183.46, 171.9, 176.33, 180.84, 179.84],
-            },
-            {
-              task: "Replace welcome text and render Markdown",
-              ms: [169.37, 119.8, 151.33, 140.33, 117.8],
-            },
-          ],
-        },
-      ],
+      runs: [],
       images: [
         {
           app: "StackEdit",
@@ -5996,17 +5499,7 @@ const reports: Partial<Record<string, Report>> = {
       method:
         "December 20, 2026 · We rendered five nodes and six arrows with Graphviz Online’s bundled Viz.js 3.17.0. We checked the optional Shortest route and Trace branch mods on the resulting SVG in a simulated page. This separate route check covered Graphviz Online only.",
       source: "db/publication.md",
-      runs: [
-        {
-          app: "Graphviz Online",
-          tasks: [
-            {
-              task: "Render a DOT flowchart",
-              ms: [1528, 1523, 1529],
-            },
-          ],
-        },
-      ],
+      runs: [],
       images: [
         {
           app: "Graphviz Online",
@@ -6068,13 +5561,14 @@ const reports: Partial<Record<string, Report>> = {
     feedback: [
       {
         name: "OmniGraffle",
-        period: "2006–2025",
+        period: "2006–2026",
         sources: [
+          { label: "Mac App Store", counts: [23, 15, 28] },
           { label: "Hacker News", counts: [23, 10, 12] },
           { label: "Blog", counts: [1, 2, 0] },
         ],
         takeaway:
-          "People liked **placing objects precisely** and reusing stencils to draw wireframes quickly. Some teams struggled to edit together across platforms or stay on the same version. These Mac reports span 2006 to 2025, so older accounts may describe behavior that has since changed.",
+          "People used **precise alignment and reusable stencils** to draw diagrams and wireframes. Some exchanged Visio files without losing the layout. Others saw text shift or shapes change during import. These Mac reports span 2006 to 2026, so older accounts may describe behavior that has since changed.",
         href: "omnigraffle.md",
       },
       graphvizOnlineFeedback,
@@ -6147,57 +5641,12 @@ const reports: Partial<Record<string, Report>> = {
       ],
     },
     trial: {
-      scope:
-        "We scrolled the same 22 lines in OneNote and NoteCraft. Six of 12 rounds passed browser checks. None passed the original whole-disk check. Timings include screenshot capture.",
       summary:
         "Refreshing the NoteCraft 0.0.39 demo **erased a newly titled page**. The Store ships 0.0.34. We haven’t run that reload check in the Store version.",
       method:
         "December 19, 2026 · We created a page titled “Harbor survey” in the NoteCraft 0.0.39 demo. The title appeared in all five checks. Reloading cleared the demo.",
       source: "notes/README.md#harbor-survey",
-      runs: [
-        {
-          app: "Microsoft OneNote",
-          tasks: [
-            {
-              task: "Scroll to the last bullet",
-              ms: [26.626, 23.188, 22.482, 24.598, 25.035, 26.38],
-              attempts: 12,
-            },
-            {
-              task: "Scroll back to the title",
-              ms: [51.643, 56.859, 53.135, 50.304, 49.319, 57.379],
-              attempts: 12,
-            },
-          ],
-        },
-        {
-          app: "NoteCraft",
-          tasks: [
-            {
-              task: "Scroll to the last bullet",
-              ms: [369.385, 354.311, 359.776, 356.762, 351.362, 364.689],
-              attempts: 12,
-            },
-            {
-              task: "Scroll back to the title",
-              ms: [100.849, 139.914, 103.982, 172.207, 98.401, 183.809],
-              attempts: 12,
-            },
-            {
-              task: "Paste and verify 100 paragraphs",
-              ms: [897.73, 530.85, 354.66, 596.39, 275.03, 383.99],
-            },
-            {
-              task: "Undo five insertions and verify text",
-              ms: [588.25, 642.66, 637.43, 423.58, 968.27, 917.64],
-            },
-            {
-              task: "Add a page and type its title",
-              ms: [1337.41, 4428.95, 4110.22, 2185.88, 3381.59],
-            },
-          ],
-        },
-      ],
+      runs: [],
       images: [
         {
           app: "NoteCraft",
@@ -6412,25 +5861,8 @@ const reports: Partial<Record<string, Report>> = {
         "We built a three-slide deck in Open Slide and changed the label, heading and paragraph on every slide. All nine edits survived a reload. The PPTX contained **nine separate text boxes**. We changed one title in the file’s XML and checked that the other eight strings and all nine box positions and sizes stayed the same.",
       method:
         "December 20, 2026 · We checked the text and layout coordinates in the file exported by Open Slide 2.6.0. We haven’t opened this deck in PowerPoint.",
-      scope:
-        "We timed navigation between the first two slides in six pairs. The local Open Slide recreation matched the public Pitch deck’s text, with different fonts and illustrations. Times include viewer transitions until the new content appeared.",
       source: "office/README.md#open-slide-text-export",
-      runs: [
-        {
-          app: "Pitch",
-          tasks: sharedOffice.pitchViewer,
-        },
-        {
-          app: "Open Slide",
-          tasks: [
-            ...sharedOffice.openViewer,
-            {
-              task: "Create, save and reload a deck",
-              ms: [773, 1408, 809, 813],
-            },
-          ],
-        },
-      ],
+      runs: [],
       images: [
         {
           app: "Open Slide",
@@ -6678,40 +6110,7 @@ const reports: Partial<Record<string, Report>> = {
       method:
         "December 19–20, 2026 · We resized a 3,900 × 3,900 photo at JPEG quality 90 in LightCraft 0.22.0 and checked two PSDs after flipping and undoing in PhotoCraft 0.24.6. A separate poster kept all five layers after we inverted the title and saved it in the demo editor.",
       source: "visual/README.md",
-      runs: [
-        {
-          app: "PhotoCraft",
-          tasks: [
-            {
-              task: "Open a five-layer poster",
-              ms: [913, 894.7, 889, 897.2, 1034.7, 943.6],
-              attempts: 6,
-            },
-            {
-              task: "Invert its title and save the PSD",
-              ms: [391.267, 503.314, 519.709, 497.334, 517.46, 499.238],
-              attempts: 6,
-            },
-            {
-              task: "Export a flipped 512 × 512 PSD as PNG",
-              ms: [162.76, 150, 134.6, 139.39, 168.97, 199.85],
-            },
-            {
-              task: "Export a flipped 360 × 200 PSD as PNG",
-              ms: [72.17, 122.29, 201.95, 178.44, 163.82, 142.29],
-            },
-          ],
-        },
-        {
-          app: "LightCraft",
-          tasks: [
-            {
-              task: "Export a 2,048 px JPEG",
-              ms: [716.1, 645.5, 666.7, 653.1, 738.1],
-            },
-          ],
-        },
-      ],
+      runs: [],
       images: [
         {
           app: "LightCraft",
@@ -6849,83 +6248,12 @@ const reports: Partial<Record<string, Report>> = {
       },
     ],
     trial: {
-      local: localOffice.powerpoint,
-      scope:
-        "Slide navigation used the web viewers on a shared M5 Pro. Open Slide used a recreation with the same titles and diagram. We timed six rounds through the first matching screenshot.",
       summary:
         "PowerPoint and DeckCraft **kept the text of all three slides in order** in the exported PDFs. DeckCraft warned about a substituted font.",
       method:
         "December 20, 2026 · We checked all six lines of text in five PDF exports each from PowerPoint for Mac and DeckCraft in Chrome. This check covers text order only.",
       source: "office/README.md#local-saves-and-exports",
-      runs: [
-        {
-          app: "Microsoft PowerPoint",
-          tasks: [
-            {
-              task: "Advance to the architecture diagram",
-              ms: [78.149, 43.597, 37.052, 36.453, 41.73, 40.998],
-              attempts: 13,
-            },
-            {
-              task: "Return to the introduction slide",
-              ms: [58.227, 82.413, 41.872, 62.115, 45.937, 41.961],
-              attempts: 13,
-            },
-            {
-              task: "Select slide two and download a PDF copy",
-              attempts: 5,
-              ms: [3482, 3534, 3494, 3464],
-            },
-            {
-              task: "Create a web presentation and verify the reloaded slide",
-              attempts: 9,
-              ms: [20013, 21174, 19847, 21064],
-            },
-          ],
-        },
-        {
-          app: "DeckCraft",
-          tasks: [
-            {
-              task: "Advance to the architecture diagram",
-              ms: [86.886, 54.993, 92.752, 66.787, 49.284, 94.847],
-              attempts: 13,
-            },
-            {
-              task: "Return to the introduction slide",
-              ms: [99.24, 49.181, 83.401, 100.231, 49.12, 92.713],
-              attempts: 13,
-            },
-            {
-              task: "Select a slide and export a PDF",
-              attempts: 4,
-              ms: [834, 916, 855, 839],
-            },
-            ...sharedOffice.deck,
-          ],
-        },
-        {
-          app: "Open Slide",
-          tasks: [
-            {
-              task: "Advance to the architecture diagram",
-              ms: [35.802, 38.42, 35.041, 43.298, 39.578, 38.875],
-              attempts: 13,
-            },
-            {
-              task: "Return to the introduction slide",
-              ms: [39.727, 43.597, 32.739, 42.022, 43.82, 38.525],
-              attempts: 13,
-            },
-            {
-              task: "Create, save and reload a deck",
-              attempts: 4,
-              ms: [773, 1408, 809, 813],
-            },
-            ...sharedOffice.open,
-          ],
-        },
-      ],
+      runs: [],
       images: [
         {
           app: "Microsoft PowerPoint",
@@ -7084,17 +6412,7 @@ const reports: Partial<Record<string, Report>> = {
       method:
         "December 19, 2026 · We replaced a caption in FilmCraft 0.21.1 and checked all three MOV files. Each contained 96 frames, with the caption visible for 60. The Store build includes a fix for H.264 export. Our local build with the fix exported three MP4s. The original web release failed all three attempts. We didn’t test the packaged Store download.",
       source: "media/README.md#filmcraft-0211",
-      runs: [
-        {
-          app: "FilmCraft",
-          tasks: [
-            {
-              task: "Export a captioned MOV",
-              ms: [2725.491834, 2719.8655409999997, 4249.717916],
-            },
-          ],
-        },
-      ],
+      runs: [],
       images: [
         {
           app: "FilmCraft",
@@ -7448,17 +6766,7 @@ const reports: Partial<Record<string, Report>> = {
       method:
         "December 19, 2026 · In SolidCraft 0.62.0 for the web, the first attempt saved only the Sample Plate project. The next three produced identical STL files spanning 80 × 50 × 22 coordinate units. We didn’t check print readiness, desktop SolidCraft or SolidWorks.",
       source: "cad/README.md",
-      runs: [
-        {
-          app: "SolidCraft",
-          tasks: [
-            {
-              task: "Open Sample Plate, save SC and export STL",
-              ms: [11627.2, 11554.5, 11705.1],
-            },
-          ],
-        },
-      ],
+      runs: [],
       images: [
         {
           app: "SolidCraft",
@@ -7688,17 +6996,7 @@ const reports: Partial<Record<string, Report>> = {
       method:
         "December 19, 2026 · We imported a UV tile into TextureCraft 0.7.3 for the web and painted one stroke. All three ZIP exports matched byte for byte. We didn’t test the desktop edition or Substance 3D Painter.",
       source: "cad/README.md",
-      runs: [
-        {
-          app: "TextureCraft",
-          tasks: [
-            {
-              task: "Import a UV tile, paint one stroke and export maps",
-              ms: [14193.1, 15082, 13852.7],
-            },
-          ],
-        },
-      ],
+      runs: [],
       images: [
         {
           app: "TextureCraft",
@@ -8120,42 +7418,7 @@ const reports: Partial<Record<string, Report>> = {
       method:
         "December 19–20, 2026 · Squoosh’s optional Limit size mod kept the red panda photo at 3,872 × 2,592 and reduced it from 862,478 to 198,558 bytes at JPEG quality 17. All five finished downloads met the 200,000-byte target. We used standard Squoosh for the two 1,280 × 800 images. TinyPNG rejected those two files. We used different originals for the paired downloads below.",
       source: "visual/README.md",
-      runs: [
-        {
-          app: "Squoosh",
-          tasks: [
-            {
-              task: "Download a lossless PNG",
-              ms: [1866.52, 1841.36, 2346.41, 1824.55, 1830.47, 2330.99],
-              attempts: 6,
-            },
-            {
-              task: "Reduce to 256 colors and download",
-              ms: [2347.68, 2359.87, 2346.03, 2337.68, 2342.14, 2359],
-              attempts: 6,
-            },
-            {
-              task: "Download a JPEG at quality 75",
-              ms: [815.38, 341.09, 330.91, 328.8, 344.26, 331.5],
-              attempts: 6,
-            },
-            {
-              task: "Change to quality 55 and download",
-              ms: [511.16, 502.79, 503.81, 507, 500.33, 505.03],
-              attempts: 6,
-            },
-          ],
-        },
-        {
-          app: "Squoosh with Limit size",
-          tasks: [
-            {
-              task: "Fit a JPEG under 200 KB",
-              ms: [3834.3, 3538.6, 3568.9, 3747.8, 3773.4],
-            },
-          ],
-        },
-      ],
+      runs: [],
       images: [
         {
           app: "Squoosh",
@@ -8510,17 +7773,7 @@ const reports: Partial<Record<string, Report>> = {
       method:
         "December 19, 2026 · In Super Productivity web 20.4.0 we added three tasks with Enter, pressed Escape and checked that the composer closed and all three labels appeared.",
       source: "notes/README.md",
-      runs: [
-        {
-          app: "Super Productivity",
-          tasks: [
-            {
-              task: "Add three tasks and close quick add",
-              ms: [135.49, 106.98, 147.25, 172.77, 223.86],
-            },
-          ],
-        },
-      ],
+      runs: [],
       images: [
         {
           app: "Super Productivity",
@@ -8730,25 +7983,7 @@ const reports: Partial<Record<string, Report>> = {
         method:
           "December 19–20, 2026 · In StackEdit 5.15.4 we checked the heading, bold text and final bullet after replacing the welcome text. We also verified a 100-paragraph paste and five undos. The Notion guide shares these checks.",
         source: "notes/README.md",
-        runs: [
-          {
-            app: "StackEdit",
-            tasks: [
-              {
-                task: "Paste and verify 100 paragraphs",
-                ms: [125.05, 128.59, 128.24, 128.3, 128.46, 127.94],
-              },
-              {
-                task: "Undo five insertions and verify text",
-                ms: [187.62, 183.46, 171.9, 176.33, 180.84, 179.84],
-              },
-              {
-                task: "Replace welcome text and render Markdown",
-                ms: [169.37, 119.8, 151.33, 140.33, 117.8],
-              },
-            ],
-          },
-        ],
+        runs: [],
         images: [
           {
             app: "StackEdit",

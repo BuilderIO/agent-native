@@ -3,14 +3,6 @@
   "id": "2",
   "browser": "156.0.8078.4",
   "date": "2026-12-20T01:12:54.133Z",
-  "ms": {
-    "ready": 316.50891599999994,
-    "import": 1781.5627089999998,
-    "open": 183.8021249999997,
-    "caption": 110.7372919999998,
-    "mp4": 96.32387500000004,
-    "mov": 2719.8655409999997
-  },
   "import": {
     "errors": [],
     "items": [900011],
@@ -26,7 +18,6 @@
   "mp4Error": "page.evaluate: Error: encode: invalid configuration: cannot build the 1-thread pool: operation not supported on this platform",
   "mov": {
     "done": 96,
-    "etaSeconds": null,
     "finished": true,
     "id": 1,
     "label": "Export Palette.mov",
@@ -36,11 +27,9 @@
       "bytes": 2038865,
       "encoder": "software",
       "frames": 96,
-      "path": "/exports/Palette.mov",
-      "render_fps": 37.17328170377541,
-      "seconds": 2.5825
+      "path": "/exports/Palette.mov"
     },
-    "status": "Done in 2.6s",
+    "status": "Done",
     "total": 96
   }
 }

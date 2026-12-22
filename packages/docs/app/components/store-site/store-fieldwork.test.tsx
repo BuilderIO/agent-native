@@ -324,9 +324,7 @@ it.each([
     for (const value of view.getAllByRole("definition")) {
       expect(value.closest("details")).toBeNull();
     }
-    expect(data.trial.local?.runs.map((run) => run.ms.length)).toEqual(
-      undefined,
-    );
+    expect(data.trial).not.toHaveProperty("local");
     expect(view.container.textContent).toMatch(
       /These additional tasks lack matching runs across all apps/,
     );
@@ -381,7 +379,7 @@ it("keeps the two WordCraft studies separate and out of speed grades", () => {
     assert.isDefined(study.grid);
     const { apps } = study.grid;
     expect(speedRatios(apps, study.trial)).toEqual([null, null]);
-    expect(study.trial.local).toBeUndefined();
+    expect(study.trial).not.toHaveProperty("local");
     expect(
       matchedTasks(apps, study.trial).map(({ values }) =>
         values.map((ms) => Number(ms.toFixed(2))),
@@ -489,6 +487,9 @@ it.each([
   "excel",
   "powerpoint",
   "pitch",
+  "autocad",
+  "solidworks",
+  "substance-3d-painter",
   "loom",
   "gmail",
   "outlook",
@@ -507,7 +508,7 @@ it.each([
   assert.isDefined(data?.grid);
   assert.isDefined(data.trial);
   expect(data.trial.runs).toEqual([]);
-  expect(data.trial.local).toBeUndefined();
+  expect(data.trial).not.toHaveProperty("local");
   expect(data.trial.unranked).toBe(true);
   expect(data.trial.summary.trim()).not.toBe("");
   expect(data.trial.method.trim()).not.toBe("");
