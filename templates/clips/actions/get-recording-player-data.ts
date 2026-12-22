@@ -15,6 +15,7 @@ import { z } from "zod";
 
 import { trimsRevisionOf } from "../app/lib/timestamp-mapping.js";
 import { getDb, schema } from "../server/db/index.js";
+import { playerCopy, viewerMessage } from "../server/lib/viewer-cuts.js";
 const IMAGE_TOKEN_STEP_SECONDS = 5 * 60;
 
 /** Seconds to the end of the next whole step: between one and two steps. */
@@ -347,15 +348,26 @@ export default defineAction({
       );
     }
 
+    const copy = await playerCopy(
+      args.recordingId,
+      rec.editsJson,
+      canEditRecording,
+    );
     const playback = playbackTranscript(
-      transcript,
+      copy.blocked ? null : transcript,
       rec.durationMs,
       canEditRecording ? null : rec.editsJson,
     );
-    const chapters = parseStoredChapters(rec.chaptersJson).filter((chapter) =>
-      playback.visibleAt(chapter.startMs),
-    );
-    const transcriptSegments = playback.segments;
+    const chapters = parseStoredChapters(rec.chaptersJson)
+      .filter((chapter) => playback.visibleAt(chapter.startMs))
+      .map((c) => ({ ...c, startMs: copy.time(c.startMs) }));
+    const transcriptSegments = copy.ready
+      ? playback.segments.map((s) => ({
+          ...s,
+          startMs: copy.time(s.startMs),
+          endMs: copy.time(s.endMs),
+        }))
+      : playback.segments;
     const segmentsUnreadable = storedSegmentsUnreadable(
       transcript?.segmentsJson,
     );
@@ -379,7 +391,8 @@ export default defineAction({
         })
       : null;
 
-    const resolvedVideoUrl = resolvePlayerVideoUrl(rec, {
+    const media = copy.media(rec);
+    const resolvedVideoUrl = resolvePlayerVideoUrl(media, {
       addPasswordToken: access.role !== "owner",
       proxyRemoteMedia: true,
     });
@@ -435,7 +448,7 @@ export default defineAction({
         // full stored image and already enforces the share password, expiry
         // and visibility — the same gate the video URL goes through.
         imageUrl: isImageRecording(rec)
-          ? resolvePlayerThumbnailUrl(rec, { accessToken: imageAccessToken })
+          ? resolvePlayerThumbnailUrl(media, { accessToken: imageAccessToken })
           : null,
         // Editing material, for people who can edit. A viewer is served the
         // flattened picture and nothing else — the base is the same image
@@ -444,22 +457,26 @@ export default defineAction({
         // private bucket the browser cannot reach directly.
         baseImageUrl:
           isImageRecording(rec) && canEditRecording
-            ? (resolvePlayerThumbnailUrl(rec, {
+            ? (resolvePlayerThumbnailUrl(media, {
                 base: true,
                 accessToken: imageAccessToken,
               }) ??
-              resolvePlayerThumbnailUrl(rec, { accessToken: imageAccessToken }))
+              resolvePlayerThumbnailUrl(media, {
+                accessToken: imageAccessToken,
+              }))
             : null,
         annotations:
           isImageRecording(rec) && canEditRecording
             ? screenshotAnnotationsOf(rec.editsJson)
             : [],
-        thumbnailUrl: resolvePlayerThumbnailUrl(rec),
-        animatedThumbnailUrl: rec.animatedThumbnailUrl
-          ? resolvePlayerThumbnailUrl(rec, { animated: true })
+        thumbnailUrl: resolvePlayerThumbnailUrl(media),
+        animatedThumbnailUrl: media.animatedThumbnailUrl
+          ? resolvePlayerThumbnailUrl(media, { animated: true })
           : null,
         filmstripUrl:
-          playback.trimmed || isHeldForRedaction(rec.editsJson, access.role)
+          copy.blocked ||
+          playback.trimmed ||
+          isHeldForRedaction(rec.editsJson, access.role)
             ? null
             : (rec.filmstripUrl ?? null),
         filmstripFrameCount: rec.filmstripFrameCount ?? 0,
@@ -467,27 +484,34 @@ export default defineAction({
         filmstripRows: rec.filmstripRows ?? 0,
         filmstripFrameWidth: rec.filmstripFrameWidth ?? 0,
         filmstripFrameHeight: rec.filmstripFrameHeight ?? 0,
-        sourceAppName: rec.sourceAppName,
-        sourceWindowTitle: rec.sourceWindowTitle,
-        durationMs: rec.durationMs,
+        sourceAppName: media.sourceAppName,
+        sourceWindowTitle: media.sourceWindowTitle,
+        durationMs: copy.time(rec.durationMs),
+        viewerCopy: copy.state,
         // Same reasoning as the public endpoint: a viewer of a screenshot has
         // no use for the mark list, and `redactions` would tell them where
         // content was hidden and how much of it there was.
-        editsJson: !isImageRecording(rec)
-          ? rec.editsJson
-          : canEditRecording
-            ? editorScreenshotEditsJson(rec.editsJson)
-            : viewerScreenshotEditsJson(rec.editsJson),
+        editsJson:
+          copy.ready || copy.blocked
+            ? "{}"
+            : !isImageRecording(rec)
+              ? rec.editsJson
+              : canEditRecording
+                ? editorScreenshotEditsJson(rec.editsJson)
+                : viewerScreenshotEditsJson(rec.editsJson),
         ...(canEditRecording
           ? { trimsRevision: trimsRevisionOf(rec.editsJson) }
           : {}),
-        videoUrl: resolvedVideoUrl,
-        videoFormat: rec.videoFormat,
-        videoSizeBytes: rec.videoSizeBytes ?? null,
+        videoUrl: copy.blocked ? null : resolvedVideoUrl,
+        viewerMessage: copy.blocked
+          ? viewerMessage(copy.state === "preparing" ? "preparing" : "failed")
+          : null,
+        videoFormat: copy.ready ? "mp4" : rec.videoFormat,
+        videoSizeBytes: copy.ready ? null : (rec.videoSizeBytes ?? null),
         // The version of the stored bytes. A redaction burn or a screenshot
         // edit replaces the file behind a URL that stays the same, so without
         // this the browser keeps showing the copy it already has.
-        mediaUpdatedAt: rec.mediaUpdatedAt ?? null,
+        mediaUpdatedAt: copy.ready?.revision ?? rec.mediaUpdatedAt ?? null,
         width: rec.width,
         height: rec.height,
         captureMetadata: safeJsonObject(rec.captureMetadataJson),
@@ -520,55 +544,56 @@ export default defineAction({
         updatedAt: rec.updatedAt,
         trashedAt: rec.trashedAt,
       },
-      transcript: transcript
-        ? {
-            status: transcriptReadyButEmpty
-              ? "failed"
-              : transcriptPresentation.status,
-            language: transcript.language,
-            source: transcript.source ?? null,
-            importId: transcript.importId ?? null,
-            fullText: agentTranscript?.fullText ?? playback.fullText,
-            ...(agentTranscript
-              ? {
-                  fullTextLength: agentTranscript.fullTextLength,
-                  fullTextOffset: agentTranscript.fullTextOffset,
-                  nextFullTextOffset: agentTranscript.nextFullTextOffset,
-                  segmentCount: agentTranscript.segmentCount,
-                  previewTruncated: agentTranscript.previewTruncated,
-                  note: agentTranscript.note,
-                }
-              : {}),
-            failureReason: transcriptReadyButEmpty
-              ? "No speech was detected by transcription. Check microphone and speech permissions, then retry transcription."
-              : transcriptPresentation.failureReason,
-            segments: agentTranscript?.segments ?? transcriptSegments,
-            ...(segmentsUnreadable
-              ? { segmentsUnreadable: true as const }
-              : {}),
-            ...(transcriptVersions ? { versions: transcriptVersions } : {}),
-            cleanup: cleanupState
-              ? {
-                  status:
-                    typeof cleanupState.status === "string"
-                      ? cleanupState.status
-                      : "unknown",
-                  provider:
-                    typeof cleanupState.provider === "string"
-                      ? cleanupState.provider
-                      : null,
-                  failureReason:
-                    typeof cleanupState.failureReason === "string"
-                      ? cleanupState.failureReason
-                      : null,
-                  updatedAt:
-                    typeof cleanupState.updatedAt === "string"
-                      ? cleanupState.updatedAt
-                      : null,
-                }
-              : null,
-          }
-        : null,
+      transcript:
+        transcript && !copy.blocked
+          ? {
+              status: transcriptReadyButEmpty
+                ? "failed"
+                : transcriptPresentation.status,
+              language: transcript.language,
+              source: transcript.source ?? null,
+              importId: transcript.importId ?? null,
+              fullText: agentTranscript?.fullText ?? playback.fullText,
+              ...(agentTranscript
+                ? {
+                    fullTextLength: agentTranscript.fullTextLength,
+                    fullTextOffset: agentTranscript.fullTextOffset,
+                    nextFullTextOffset: agentTranscript.nextFullTextOffset,
+                    segmentCount: agentTranscript.segmentCount,
+                    previewTruncated: agentTranscript.previewTruncated,
+                    note: agentTranscript.note,
+                  }
+                : {}),
+              failureReason: transcriptReadyButEmpty
+                ? "No speech was detected by transcription. Check microphone and speech permissions, then retry transcription."
+                : transcriptPresentation.failureReason,
+              segments: agentTranscript?.segments ?? transcriptSegments,
+              ...(segmentsUnreadable
+                ? { segmentsUnreadable: true as const }
+                : {}),
+              ...(transcriptVersions ? { versions: transcriptVersions } : {}),
+              cleanup: cleanupState
+                ? {
+                    status:
+                      typeof cleanupState.status === "string"
+                        ? cleanupState.status
+                        : "unknown",
+                    provider:
+                      typeof cleanupState.provider === "string"
+                        ? cleanupState.provider
+                        : null,
+                    failureReason:
+                      typeof cleanupState.failureReason === "string"
+                        ? cleanupState.failureReason
+                        : null,
+                    updatedAt:
+                      typeof cleanupState.updatedAt === "string"
+                        ? cleanupState.updatedAt
+                        : null,
+                  }
+                : null,
+            }
+          : null,
       builderCredits,
       captureMarkers: captureMarkerRows.map((marker) => ({
         id: marker.id,
@@ -588,12 +613,12 @@ export default defineAction({
         content: c.content,
         attachments: c.attachments,
         mentions: displayCommentMentions(c.mentions),
-        videoTimestampMs: c.videoTimestampMs,
+        videoTimestampMs: copy.time(c.videoTimestampMs),
         ...(isAgentCall
           ? {
               transcriptContext: transcriptContextAt(
                 transcriptSegments,
-                c.videoTimestampMs,
+                copy.time(c.videoTimestampMs),
               ),
             }
           : {}),
@@ -605,7 +630,7 @@ export default defineAction({
       reactions: reactions.map((r) => ({
         id: r.id,
         emoji: r.emoji,
-        videoTimestampMs: r.videoTimestampMs,
+        videoTimestampMs: copy.time(r.videoTimestampMs),
         viewerEmail: r.viewerEmail,
         viewerName: r.viewerName,
         createdAt: r.createdAt,

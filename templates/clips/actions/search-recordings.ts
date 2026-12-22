@@ -213,6 +213,7 @@ export default defineAction({
       title: schema.recordings.title,
       description: schema.recordings.description,
       thumbnailUrl: schema.recordings.thumbnailUrl,
+      editsJson: schema.recordings.editsJson,
       kind: schema.recordings.kind,
       mediaUpdatedAt: schema.recordings.mediaUpdatedAt,
       trashedAt: schema.recordings.trashedAt,
@@ -307,7 +308,6 @@ export default defineAction({
       (viewerEmail && row.ownerEmail?.trim().toLowerCase() === viewerEmail) ||
       !getExcludedRanges(parseEdits(row.editsJson)).length;
     const transcriptColumns = {
-      editsJson: schema.recordings.editsJson,
       recordingId: schema.recordingTranscripts.recordingId,
       fullText: schema.recordingTranscripts.fullText,
       segmentsJson: schema.recordingTranscripts.segmentsJson,
@@ -433,8 +433,9 @@ export default defineAction({
 
     const merged = new Map<string, any>();
     for (const r of recMatches) {
+      const { editsJson: _edits, ...fields } = r;
       merged.set(r.id, {
-        ...r,
+        ...fields,
         thumbnailUrl: listingThumbnailUrl(r),
         matchType: "title-description",
         snippet: indexed.ready
@@ -532,10 +533,7 @@ export default defineAction({
           : [],
         transcriptHits.length
           ? db
-              .select({
-                ...recordingColumns,
-                editsJson: schema.recordings.editsJson,
-              })
+              .select(recordingColumns)
               .from(schema.recordings)
               .where(
                 and(

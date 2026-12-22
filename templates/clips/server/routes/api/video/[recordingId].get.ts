@@ -80,6 +80,7 @@ import {
 import { contextClipIdForFootage } from "../../../lib/context-footage.js";
 import { allowsLegacyS3ObjectForPersistedMedia } from "../../../lib/media-storage-provenance.js";
 import {
+  canViewWhileRedacting,
   isHeldForRedaction,
   REDACTION_HOLD_MESSAGE,
 } from "../../../lib/pending-redactions.js";
@@ -105,6 +106,11 @@ import {
   getRecordingAccessTokenResourceId,
   verifySharePassword,
 } from "../../../lib/share-password.js";
+import {
+  viewerCopyFor,
+  viewerCuts,
+  viewerMessage,
+} from "../../../lib/viewer-cuts.js";
 
 interface RecordingRow {
   editsJson?: string | null;
@@ -375,7 +381,7 @@ export default defineEventHandler(async (event: H3Event) => {
           setResponseStatus(event, 404);
           return { error: "Not found" };
         }
-        if (footage.trashedAt) {
+        if (footage.trashedAt || viewerCuts(footage.editsJson) !== "original") {
           setResponseStatus(event, 404);
           return { error: "Not found" };
         }
@@ -467,6 +473,24 @@ export default defineEventHandler(async (event: H3Event) => {
         );
       }
 
+      const copy =
+        !download && canViewWhileRedacting(role)
+          ? null
+          : await viewerCopyFor(gateId, gate.editsJson);
+      if (copy && (copy.state !== "ready" || clipId)) {
+        setResponseStatus(event, 409);
+        setResponseHeader(event, "Cache-Control", "private, no-store");
+        return {
+          error: viewerMessage(copy.state === "ready" ? "failed" : copy.state),
+        };
+      }
+      if (copy?.state === "ready")
+        rec = {
+          ...rec,
+          videoUrl: copy.video,
+          sourceAppName: null,
+          sourceWindowTitle: null,
+        };
       const youtubeVideoId = youtubeVideoIdForRecording(rec);
       if (youtubeVideoId) {
         setResponseStatus(event, 422);
@@ -497,15 +521,17 @@ export default defineEventHandler(async (event: H3Event) => {
       const readBlob = () =>
         // coercion-ok: unchanged playback fallback; an unreadable blob is treated like a missing one and served from videoUrl below
         readAppState(`recording-blob-${recordingId}`).catch(() => null);
-      const blob = download
-        ? await runWithRequestContext<Awaited<ReturnType<typeof readBlob>>>(
-            {
-              userEmail: download.recording.ownerEmail,
-              orgId: download.recording.organizationId,
-            },
-            readBlob,
-          )
-        : await readBlob();
+      const blob = copy
+        ? null
+        : download
+          ? await runWithRequestContext<Awaited<ReturnType<typeof readBlob>>>(
+              {
+                userEmail: download.recording.ownerEmail,
+                orgId: download.recording.organizationId,
+              },
+              readBlob,
+            )
+          : await readBlob();
       const b64 = typeof blob?.data === "string" ? blob.data : null;
       const rangeHeader = getRequestHeader(event, "range");
 

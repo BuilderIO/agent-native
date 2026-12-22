@@ -4,13 +4,13 @@ import { assertAccess } from "@agent-native/core/sharing";
 import { and, eq, isNull } from "drizzle-orm";
 import { z } from "zod";
 
-import {
-  DEFAULT_EDITS,
-  parseEdits,
-  serializeEdits,
-} from "../app/lib/timestamp-mapping.js";
+import { DEFAULT_EDITS, parseEdits } from "../app/lib/timestamp-mapping.js";
 import { getDb, schema } from "../server/db/index.js";
 import { assertRecordingNotExpired } from "../server/lib/recording-read-access.js";
+import {
+  discardPreviousCopy,
+  saveViewerCuts,
+} from "../server/lib/viewer-cuts.js";
 import { assertNativeRecordingMedia } from "./lib/native-media.js";
 
 const MAX_CAS_ATTEMPTS = 5;
@@ -55,10 +55,11 @@ export default defineAction({
           ? { rewindPreRollId: existingEdits.rewindPreRollId }
           : {}),
       };
+      const nextEditsJson = saveViewerCuts(previousEditsJson, edits);
       const result = await db
         .update(schema.recordings)
         .set({
-          editsJson: serializeEdits(edits),
+          editsJson: nextEditsJson,
           updatedAt: new Date().toISOString(),
         })
         .where(
@@ -72,6 +73,11 @@ export default defineAction({
         .returning({ id: schema.recordings.id });
 
       if (result.length > 0) {
+        await discardPreviousCopy(
+          args.recordingId,
+          previousEditsJson,
+          nextEditsJson,
+        );
         await writeAppState("refresh-signal", { ts: Date.now() });
         console.log(`Cleared edits on ${args.recordingId}`);
         return { id: args.recordingId, editsJson: edits };

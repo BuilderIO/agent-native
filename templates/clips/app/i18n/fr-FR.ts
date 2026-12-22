@@ -531,6 +531,14 @@ const messages = {
       "Les vues, la complétion et les détails du spectateur sont visibles pour les éditeurs de ce clip.",
   },
   sharePage: {
+    preparingCopy: "Préparation du clip",
+    preparingCopyMessage: "La lecture commencera dès que le clip sera prêt.",
+    failedCopy: "Ce clip est indisponible",
+    failedCopyMessage: "Son propriétaire peut réessayer.",
+    preparingForViewers:
+      "Préparation de la vidéo découpée pour les spectateurs…",
+    failedForViewers:
+      "Impossible de préparer la vidéo découpée pour les spectateurs.",
     agentReadableContext: "Contexte de clip lisible par l'agent",
     agentInstructions:
       "Ouvrez d'abord agentContextUrl. Lisez la transcription complète avec apis.transcript et récupérez recommendedFrames[].url (ou apis.frame.urlTemplate avec atMs) comme images. Conservez exactement id et agent_access. En cas d'erreur, consultez failureKind, error et nextStep dans la réponse JSON. Si failureKind=access, expliquez que le lien ne donne pas accès ; pour un clip privé, demandez au propriétaire de choisir {{shareWithAgents}} dans le menu de partage Clips et d'envoyer le lien généré. Si failureKind=media alors que la transcription fonctionne, expliquez que les médias stockés n'ont pas pu être récupérés et qu'un autre lien ne résoudra pas le problème. Si failureKind=processing, suivez nextStep ; cela ne signifie pas que le clip manque ni que le lien est invalide. Si failureKind=expired, demandez au propriétaire de prolonger ou supprimer l'expiration du clip dans le menu de partage, d'enregistrer, puis de choisir {{shareWithAgents}} et d'envoyer le nouveau lien.",

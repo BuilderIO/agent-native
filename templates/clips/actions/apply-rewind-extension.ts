@@ -8,7 +8,7 @@ import { and, eq, isNull, sql } from "drizzle-orm";
 import { z } from "zod";
 
 import { isPrivateClip } from "../app/lib/rewind-visibility.js";
-import { parseEdits, serializeEdits } from "../app/lib/timestamp-mapping.js";
+import { parseEdits } from "../app/lib/timestamp-mapping.js";
 import { getDb, schema } from "../server/db/index.js";
 import { dispatchPostFinalizeJob } from "../server/lib/post-finalize-dispatch.js";
 import {
@@ -22,6 +22,10 @@ import {
 } from "../server/lib/recordings.js";
 import { isS3ObjectUrlBoundToRecording } from "../server/lib/s3-upload-provider.js";
 import { TRANSCRIPT_VERSION_LIMIT } from "../server/lib/transcript-versions.js";
+import {
+  discardPreviousCopy,
+  saveViewerCuts,
+} from "../server/lib/viewer-cuts.js";
 import { CHAPTERS_BUSY } from "../shared/stored-chapters.js";
 import { readSegmentEntries } from "../shared/transcript-segments.js";
 import { assertNoDirectRecordingShares } from "./make-recording-private-for-rewind.js";
@@ -367,6 +371,7 @@ export default defineAction({
         edits.rewindPreRollId = args.preRollRecordingId;
         edits.mediaStorageLayout = "external";
 
+        const savedEdits = saveViewerCuts(current.editsJson, edits);
         const outcome = await db
           .transaction(async (tx) => {
             await lockRecordingCommentThreads(args.recordingId);
@@ -389,7 +394,7 @@ export default defineAction({
                 durationMs: args.durationMs,
                 ...(args.width !== undefined ? { width: args.width } : {}),
                 ...(args.height !== undefined ? { height: args.height } : {}),
-                editsJson: serializeEdits(edits),
+                editsJson: savedEdits,
                 chaptersJson: shiftedJsonArray(
                   current.chaptersJson,
                   args.addedMs,
@@ -497,7 +502,14 @@ export default defineAction({
             if (err instanceof RowChanged) return "missed" as const;
             throw err;
           });
-        if (outcome === "applied") break;
+        if (outcome === "applied") {
+          await discardPreviousCopy(
+            args.recordingId,
+            current.editsJson,
+            savedEdits,
+          );
+          break;
+        }
         if (outcome === "taken") {
           const [latest] = await db
             .select({ editsJson: schema.recordings.editsJson })

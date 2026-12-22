@@ -665,6 +665,11 @@ export default function ShareRoute() {
     enabled: !!shareId,
     refetchInterval: (q) => {
       const payload = (q.state.data as { data?: any } | undefined)?.data;
+      if (
+        payload?.viewerCopy === "preparing" ||
+        payload?.recording?.viewerCopy === "preparing"
+      )
+        return 3000;
       const rec = payload?.recording;
       if (!rec) return false;
       // Poll while the recording is still being assembled / transcoded so the
@@ -1251,6 +1256,23 @@ export default function ShareRoute() {
           title={t("sharePage.passwordProtected")}
         />
       </>
+    );
+  }
+
+  if (dataQ.data?.status === 409 && dataQ.data.data?.viewerCopy) {
+    const preparing = dataQ.data.data.viewerCopy === "preparing";
+    return (
+      <EndState
+        title={t(
+          preparing ? "sharePage.preparingCopy" : "sharePage.failedCopy",
+        )}
+        message={t(
+          preparing
+            ? "sharePage.preparingCopyMessage"
+            : "sharePage.failedCopyMessage",
+        )}
+        homeHref={homeHref}
+      />
     );
   }
 

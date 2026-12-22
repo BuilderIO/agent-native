@@ -498,6 +498,12 @@ const messages = {
       "इस क्लिप के संपादकों को दृश्य, पूर्णता और दर्शक विवरण दिखाई देते हैं।",
   },
   sharePage: {
+    preparingCopy: "क्लिप तैयार हो रही है",
+    preparingCopyMessage: "क्लिप तैयार होते ही चलने लगेगी।",
+    failedCopy: "यह क्लिप उपलब्ध नहीं है",
+    failedCopyMessage: "इसके मालिक फिर से कोशिश कर सकते हैं।",
+    preparingForViewers: "दर्शकों के लिए ट्रिम किया हुआ वीडियो तैयार हो रहा है…",
+    failedForViewers: "दर्शकों के लिए ट्रिम किया हुआ वीडियो तैयार नहीं हो सका।",
     agentReadableContext: "एजेंट-पठनीय क्लिप संदर्भ",
     agentInstructions:
       "पहले agentContextUrl खोलें। apis.transcript से पूरा ट्रांसक्रिप्ट पढ़ें और recommendedFrames[].url (या atMs के साथ apis.frame.urlTemplate) को इमेज के रूप में प्राप्त करें। id और agent_access को जैसा दिया गया है वैसा ही रखें। हर त्रुटि पर JSON उत्तर में failureKind, error और nextStep देखें। यदि failureKind=access है, बताएं कि लिंक से पहुंच नहीं मिलती; निजी क्लिप के लिए मालिक से Clips Share मेनू में {{shareWithAgents}} चुनकर बनाया गया लिंक भेजने को कहें। यदि failureKind=media है और ट्रांसक्रिप्ट काम कर रहा है, बताएं कि सहेजा गया मीडिया प्राप्त नहीं हो सका; नया लिंक इसे ठीक नहीं करेगा। यदि failureKind=processing है, तो nextStep का पालन करें; इसका अर्थ यह नहीं कि क्लिप गायब है या लिंक अमान्य है। यदि failureKind=expired है, मालिक से Share मेनू में क्लिप की expiry बढ़ाने या हटाने, बदलाव सहेजने, फिर {{shareWithAgents}} चुनकर नया लिंक भेजने को कहें।",

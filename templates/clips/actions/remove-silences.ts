@@ -4,14 +4,14 @@ import { assertAccess } from "@agent-native/core/sharing";
 import { and, eq, isNull } from "drizzle-orm";
 import { z } from "zod";
 
-import {
-  mergeExcluded,
-  parseEdits,
-  serializeEdits,
-} from "../app/lib/timestamp-mapping.js";
+import { mergeExcluded, parseEdits } from "../app/lib/timestamp-mapping.js";
 import { getDb, schema } from "../server/db/index.js";
 import { readEditsRecord } from "../server/lib/pending-redactions.js";
 import { assertRecordingNotExpired } from "../server/lib/recording-read-access.js";
+import {
+  discardPreviousCopy,
+  saveViewerCuts,
+} from "../server/lib/viewer-cuts.js";
 import {
   isTranscriptReady,
   resolveTranscriptPresentation,
@@ -189,7 +189,7 @@ export default defineAction({
         (edits, range) => mergeExcluded(edits, range.startMs, range.endMs),
         currentEdits,
       );
-      const nextEditsJson = serializeEdits(next);
+      const nextEditsJson = saveViewerCuts(previousEditsJson, next);
       if (nextEditsJson === previousEditsJson) {
         return {
           id: args.recordingId,
@@ -213,6 +213,11 @@ export default defineAction({
         .returning({ id: schema.recordings.id });
 
       if (result.length > 0) {
+        await discardPreviousCopy(
+          args.recordingId,
+          previousEditsJson,
+          nextEditsJson,
+        );
         try {
           await writeAppState("refresh-signal", { ts: Date.now() });
         } catch (error) {
