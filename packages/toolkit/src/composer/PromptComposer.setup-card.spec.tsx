@@ -271,9 +271,11 @@ describe("PromptComposer with no AI connected", () => {
 async function renderOwnCatalog({
   readiness,
   catalogError,
+  hideProviderStatusNotice,
 }: {
   readiness: ComposerAgentEngineState;
   catalogError: boolean;
+  hideProviderStatusNotice?: boolean;
 }) {
   await act(async () => {
     root.render(
@@ -299,6 +301,7 @@ async function renderOwnCatalog({
         }}
       >
         <PromptComposer
+          hideProviderStatusNotice={hideProviderStatusNotice}
           autoFocus={false}
           onSubmit={vi.fn()}
           requireAgentEngine
@@ -341,6 +344,19 @@ describe("PromptComposer with its own model catalog", () => {
       window.removeEventListener("agent-engine:configured-changed", refresh);
     }
     expect(refresh).toHaveBeenCalledTimes(1);
+  });
+
+  it("still reports an unreadable catalog when the host labels the provider status", async () => {
+    await renderOwnCatalog({
+      readiness: "unavailable",
+      catalogError: true,
+      hideProviderStatusNotice: true,
+    });
+
+    expect(modelListNotice()?.textContent).toContain(
+      "agentChat.setup.modelListUnavailable",
+    );
+    expect(modelListNotice()?.querySelector("button")).not.toBeNull();
   });
 
   it("reads an empty catalog that loaded as nothing connected", async () => {

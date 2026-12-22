@@ -1371,9 +1371,9 @@ function PromptComposerInner({
           </ComposerNotice>
         ) : null}
         {(sendCheckFailed ||
-          ((composerModelListUnavailable || engineState === "unavailable") &&
-            !setupCardVisible &&
-            !hideProviderStatusNotice)) &&
+          (!setupCardVisible &&
+            (composerModelListUnavailable ||
+              (engineState === "unavailable" && !hideProviderStatusNotice)))) &&
         !engineNoticeDismissed ? (
           <ComposerNotice
             role={sendCheckFailed ? "alert" : undefined}
