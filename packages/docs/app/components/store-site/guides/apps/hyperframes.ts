@@ -61,13 +61,34 @@ export const hyperframes: AppGuide = {
   feedback:
     "Praise for HyperFrames often comes from people who let an AI agent do the editing. Complaints are mostly in its bug tracker, about exports that don’t match the preview and trouble getting set up.",
   original: "after-effects",
-  studies: {
-    "arctic-norway-film": {
+  studies: {},
+  stories: [
+    {
+      kind: "images",
+      id: "arctic-norway-film",
       heading: "The same film in HyperFrames and EffectCraft",
       body: "HyperFrames keeps this film to three rows on the timeline, because each title is one block with its details in code. **It’s easier to read at a glance.** EffectCraft gives every line and title a layer of its own.",
+      images: [
+        {
+          label: "HyperFrames",
+          src: "/store-preview/guides/after-effects/hyperframes-main.webp",
+          alt: "The Arctic Norway film open in HyperFrames’ browser editor",
+        },
+        {
+          label: "EffectCraft",
+          src: "/store-preview/guides/after-effects/effectcraft-main.webp",
+          alt: "The Arctic Norway film open in EffectCraft",
+        },
+      ],
+      credit: [
+        "Footage: ",
+        {
+          text: "Aerial imagery of fjords and rivers in Arctic Norway",
+          href: "https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm",
+        },
+        " by anotherview, CC BY 3.0. Daylight hours are rounded from a calculation for Tromsø’s latitude.",
+      ],
     },
-  },
-  stories: [
     {
       kind: "images",
       id: "one-template",

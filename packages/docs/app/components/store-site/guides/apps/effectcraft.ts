@@ -61,13 +61,34 @@ export const effectcraft: AppGuide = {
   feedback:
     "Missing or broken tools came up often in the EffectCraft reports we sampled. Users also reported interface glitches and crashes, so save often.",
   original: "after-effects",
-  studies: {
-    "arctic-norway-film": {
+  studies: {},
+  stories: [
+    {
+      kind: "images",
+      id: "arctic-norway-film",
       heading: "The same film in EffectCraft and HyperFrames",
       body: "EffectCraft shows this film as a tall stack of layers, one for every title, line and clip. **That’s more to scroll through, but anything you can see, you can grab.** HyperFrames looks tidier because the detail lives in code.",
+      images: [
+        {
+          label: "EffectCraft",
+          src: "/store-preview/guides/after-effects/effectcraft-main.webp",
+          alt: "The Arctic Norway film open in EffectCraft",
+        },
+        {
+          label: "HyperFrames",
+          src: "/store-preview/guides/after-effects/hyperframes-main.webp",
+          alt: "The Arctic Norway film open in HyperFrames’ browser editor",
+        },
+      ],
+      credit: [
+        "Footage: ",
+        {
+          text: "Aerial imagery of fjords and rivers in Arctic Norway",
+          href: "https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm",
+        },
+        " by anotherview, CC BY 3.0. Daylight hours are rounded from a calculation for Tromsø’s latitude.",
+      ],
     },
-  },
-  stories: [
     {
       kind: "images",
       id: "graph-editor",
