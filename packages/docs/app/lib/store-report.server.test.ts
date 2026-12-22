@@ -107,7 +107,8 @@ it("counts each product sample once, while keeping issue-only feedback out of th
     // oracle-change: Gmail adds 240 firsthand reports from four sources.
     // oracle-change: Loom adds 79 firsthand reports to Communication.
     // oracle-change: 543 Outlook for Mac reviews add firsthand mail and calendar experiences.
-    reports: 1057,
+    // oracle-change: 369 more Outlook for Mac accounts describe specific mail and calendar tasks.
+    reports: 1426,
     alternativeFeedback: { products: 0, positive: 0, mixed: 0, negative: 0 },
   });
   expect(overall).toMatchObject({
@@ -129,10 +130,11 @@ it("counts each product sample once, while keeping issue-only feedback out of th
     // oracle-change: 206 additional Lightroom desktop accounts include 36 positive, 59 mixed and 111 negative experiences.
     // oracle-change: The new Final Cut Pro reviews include 183 positive, 191 mixed and 680 negative experiences.
     // oracle-change: OneNote and Outlook for Mac add 304 positive, 263 mixed and 1425 negative reviews.
-    reports: 9875,
-    positive: 2910,
-    mixed: 2096,
-    negative: 4869,
+    // oracle-change: Outlook and Super Productivity add 33 positive, 17 mixed and 351 negative reports.
+    reports: 10276,
+    positive: 2943,
+    mixed: 2113,
+    negative: 5220,
   });
   for (const row of [overall, ...categories])
     expect(row.positive + row.mixed + row.negative).toBe(row.reports);
@@ -323,7 +325,8 @@ it("uses the same Graphviz Online sample for both diagram guides", () => {
 it("splits the eligible feedback by forum without counting recurring products twice", () => {
   // oracle-change: The Sibelius desktop sample now qualifies alongside MuseScore.
   // oracle-change: TinyPNG now has 27 independent reports and qualifies alongside Squoosh.
-  expect(storeReport().pairedGuides).toBe(32);
+  // oracle-change: Super Productivity now has 35 independent reports alongside Todoist.
+  expect(storeReport().pairedGuides).toBe(33);
   expect(overall.forums).toEqual([
     {
       label: "Hacker News",
@@ -344,7 +347,8 @@ it("splits the eligible feedback by forum without counting recurring products tw
       // oracle-change: 156 additional Ghostty Hacker News reports count on the alternative side, including 61 positive.
       // oracle-change: Seven new Squoosh comments include six positive.
       // oracle-change: 110 new Immich accounts on Hacker News include 65 positive.
-      alternative: { positive: 669, total: 1314 },
+      // oracle-change: Super Productivity brings three existing Hacker News reports into the split, including two positive.
+      alternative: { positive: 671, total: 1317 },
     },
     {
       label: "Reddit",
