@@ -1,5 +1,5 @@
 import { IconChevronLeft, IconChevronRight, IconX } from "@tabler/icons-react";
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 import { Dialog, DialogClose, DialogContent, DialogTitle } from "../ui/dialog";
 import { EditorLabel } from "./store-editor-label";
@@ -30,7 +30,6 @@ const columns: Record<number, string> = {
 const step =
   "flex size-11 cursor-pointer items-center justify-center rounded-full bg-black/60 text-white hover:bg-black/80";
 
-/** Pictures in one row on desktop. A click shows one full size, with its neighbors a step away. `wide` crops the thumbnails to a short strip. */
 export function ImageRow({
   images,
   wide = false,
@@ -39,6 +38,7 @@ export function ImageRow({
   wide?: boolean | undefined;
 }) {
   const [open, setOpen] = useState<number | null>(null);
+  const opener = useRef<HTMLAnchorElement | null>(null);
   const shown = open === null ? undefined : images.at(open);
   const move = (by: number) =>
     setOpen((i) => (i === null ? i : (i + by + images.length) % images.length));
@@ -65,6 +65,7 @@ export function ImageRow({
               onClick={(event) => {
                 if (event.metaKey || event.ctrlKey || event.shiftKey) return;
                 event.preventDefault();
+                opener.current = event.currentTarget;
                 setOpen(i);
               }}
             >
@@ -90,14 +91,18 @@ export function ImageRow({
         {shown && (
           <DialogContent
             aria-describedby={undefined}
-            className="flex max-h-[calc(100dvh-32px)] w-fit max-w-[min(calc(100vw-32px),1440px)] flex-col gap-3"
+            className="flex max-h-[calc(100dvh-32px)] w-max max-w-[min(calc(100vw-16px),1440px)] flex-col gap-3"
+            onCloseAutoFocus={(event) => {
+              event.preventDefault();
+              opener.current?.focus();
+            }}
             onKeyDown={(event) => {
               if (event.key === "ArrowLeft") move(-1);
               if (event.key === "ArrowRight") move(1);
             }}
           >
             <div className="flex items-center justify-between gap-4 text-white">
-              <DialogTitle className="m-0 flex items-center gap-1.5 text-base font-medium">
+              <DialogTitle className="m-0 flex items-center gap-1.5 whitespace-nowrap text-sm font-medium sm:text-base">
                 <EditorLabel name={shown.label} /> {shown.detail}
               </DialogTitle>
               <div className="flex gap-2">
@@ -130,7 +135,7 @@ export function ImageRow({
               src={shown.src}
               alt={shown.alt}
               decoding="async"
-              className="min-h-0 max-w-full rounded-lg object-contain"
+              className="max-h-[calc(100dvh-96px)] max-w-full self-center rounded-lg"
             />
           </DialogContent>
         )}

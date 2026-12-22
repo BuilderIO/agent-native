@@ -154,7 +154,7 @@ export type AppGuide = {
   tradeoff: string;
   /** A blank line starts a new paragraph. */
   takeaway: string;
-  feedback: string;
+  feedback?: string;
   /** More paragraphs for How we grade. */
   method?: Inline[][];
   /** What the monthly changes mean. Shows them as bars. */

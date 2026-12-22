@@ -91,8 +91,6 @@ export const photocraft: AppGuide = {
     "Curves, masks and blend modes cover most everyday color work. **Automation is where the switch gets harder.** Photoshop plug-ins won’t load, and an action can stop partway through if it calls a command PhotoCraft doesn’t support. If you mostly open a photo, adjust it and export it, you may never run into either. If your week depends on a retouching panel or a batch action, check that first.",
   takeaway:
     "**Switch if you mostly edit photos.** Color work, layers, masks and type all feel familiar, files open quickly and there’s no subscription. It’s also a good second editor for opening and fixing PSDs. PhotoCraft is still in early alpha, so keep backups.\n\n**Stay with Photoshop if you depend on clean cutouts, Generative Fill or warped Smart Objects.** PhotoCraft leaves background around fur and feathers, has no Generative Fill, and can flatten a warped mockup when you swap the picture inside. A free editor gets expensive quickly if you have to redo that work by hand.",
-  feedback:
-    "The user feedback grade uses 77 Reddit reports, 66 of them from r/ArtCraftAI. We also read 28 Hacker News reports. That sample falls below our minimum of 40 per source.",
   method: [
     [
       "Performance covers opening, saving and exporting one 340 MB PSD, plus a blur on a separate 4K PNG, all in the Mac apps on one M4 Max. We take the median of at least three runs per task. The apps ran one after another, not in alternating rounds.",

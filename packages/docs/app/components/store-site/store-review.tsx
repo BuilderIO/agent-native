@@ -258,7 +258,7 @@ export function StoreReview({
           />
           <HowWeGrade>
             <p className={text}>{review.edition}</p>
-            <p className={text}>{review.feedback}</p>
+            {review.feedback && <p className={text}>{review.feedback}</p>}
             {review.method?.map((parts, i) => (
               <p
                 key={i}
