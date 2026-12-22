@@ -1,5 +1,6 @@
 import { IconChevronDown } from "@tabler/icons-react";
 
+import { DataDate } from "./store-data-date";
 import { EditorLabel } from "./store-editor-label";
 import { TimingChart, timingColor } from "./store-editor-timing";
 import {
@@ -10,6 +11,7 @@ import {
 } from "./store-fieldwork";
 import { Grade } from "./store-grade";
 
+// i18n-ignore: Task names match the English benchmark dataset and its chart labels.
 const shortLabels: Record<string, string> = {
   "Open a 340 MB PSD": "Open PSD",
   "Write PNG after Save": "Write PNG",
@@ -19,6 +21,8 @@ const shortLabels: Record<string, string> = {
   "Duplicate a layer": "Duplicate",
   "Undo the duplication": "Undo",
 };
+
+// i18n-ignore: Only English reviews and the en-US Photoshop report render this chart.
 const copy = {
   title: "Performance",
   scope:
@@ -181,6 +185,9 @@ export function EditorPerformance({
           </div>
         </div>
       </details>
+      <div className="mt-2">
+        <DataDate section="performance" />
+      </div>
     </section>
   );
 }

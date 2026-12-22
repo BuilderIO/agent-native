@@ -10,6 +10,7 @@ import { loader } from "../../routes/apps.reviews.$slug";
 import { DOCS_LOCALES } from "../docs-locale";
 import { questions } from "./store-comparison-questions";
 import { prices } from "./store-comparison-sources";
+import { dataDate } from "./store-data-date";
 import { matchedTasks } from "./store-fieldwork";
 import { listingGuides } from "./store-pages";
 import { StoreReview } from "./store-review";
@@ -77,12 +78,15 @@ it.each(reviews)(
     const speed = html.split('id="performance"')[1]?.split("</section>")[0];
     assert.isDefined(speed);
     expect(speed.match(/<details/g)).toHaveLength(1);
+    expect(speed.split("</details>")[1]).toContain(dataDate("performance"));
     expect(speed).toContain("Show all timings");
     expect(speed).toContain("Open a 340 MB PSD");
     expect(html.indexOf('id="recommendation"')).toBeGreaterThan(
       html.indexOf('id="reports"'),
     );
     const order = [
+      "matrix",
+      "performance",
       "development",
       "customization",
       "mods",
@@ -118,6 +122,9 @@ it.each(reviews)(
       (r) => r.path === review.path,
     )?.markdown;
     expect(md).toContain(review.result);
+    expect(md?.split("## Performance")[1]?.split("## Pricing")[0]).toContain(
+      dataDate("performance"),
+    );
     const related = html.split('id="related-guides"')[1];
     expect(html.indexOf('id="related-guides"')).toBeGreaterThan(
       html.indexOf('id="scoring"'),

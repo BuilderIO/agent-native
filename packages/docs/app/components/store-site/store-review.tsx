@@ -37,11 +37,11 @@ const section =
 const heading = "m-0 text-2xl font-medium tracking-tight";
 const link = "w-fit text-sm font-medium underline! underline-offset-4";
 const words = {
-  features: "See all three editors side by side",
-  verdict: "Would we switch?",
-  context: "Compared with Photoshop",
-  more: "See the benchmark methodology",
-  scores: "All benchmarks",
+  features: "See all three editors side by side", // i18n-ignore: English review routes only.
+  verdict: "Would we switch?", // i18n-ignore: English review routes only.
+  context: "Compared with Photoshop", // i18n-ignore: English review routes only.
+  more: "See the benchmark methodology", // i18n-ignore: English review routes only.
+  scores: "All benchmarks", // i18n-ignore: English review routes only.
 };
 
 export function StoreReview({
@@ -139,11 +139,6 @@ export function StoreReview({
             <p className={text}>{review.result}</p>
             <p className={text}>{review.snag}</p>
           </section>
-          <EditorPerformance
-            trial={trial}
-            extras={trials.slice(1)}
-            slug={review.id}
-          />
           <FeatureReport
             slug="photoshop"
             intro={
@@ -161,6 +156,11 @@ export function StoreReview({
             }
             grid={grid}
             score={guideScore(score).values[0] ?? null}
+          />
+          <EditorPerformance
+            trial={trial}
+            extras={trials.slice(1)}
+            slug={review.id}
           />
           <ColorStudy editor={review.id} />
           <TemplateStudy editor={review.id} />

@@ -6,6 +6,7 @@ export const templateSource = evidenceUrl.replace(
 );
 
 const samplePath = "/store-preview/samples/psd/";
+// i18n-ignore: Poster captions describe the English edition’s type comparison.
 export const originalPoster = {
   download: samplePath + "riviera-type.psd",
   action: "Download the editable poster (PSD)",
@@ -30,6 +31,8 @@ const posterEdits = [
     alt: "Only LYO appears above the date in Compositor",
   },
 ] as const;
+
+// i18n-ignore: These studies appear only in the English reviews, en-US comparison and their Markdown editions.
 export const templateStudies = {
   photoshop: {
     question: "Can you keep editing a Photoshop template?",

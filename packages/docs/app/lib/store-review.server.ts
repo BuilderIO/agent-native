@@ -5,6 +5,7 @@ import {
 } from "../components/store-site/store-community-data";
 import { questions } from "../components/store-site/store-comparison-questions";
 import { prices } from "../components/store-site/store-comparison-sources";
+import { dataDate } from "../components/store-site/store-data-date";
 import type { compatibilityResults } from "../components/store-site/store-file-results";
 import {
   labels,
@@ -168,6 +169,7 @@ export function buildReviewPages(
         t.method,
         "[Measurements](" + t.source + ")",
       ]),
+      dataDate("performance"),
       "## Pricing",
       ...grid.apps.map((name) => {
         const price = prices[name];
