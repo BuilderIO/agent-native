@@ -63,7 +63,7 @@ export const rustyfiles: AppGuide = {
   takeaway:
     "Add it if you sort photos, deliver projects or keep opening ZIPs to find one file. **The more files you handle, the more two panes help.**\n\nWait if you’d hand it files you can’t replace. Let it leave beta first.\n\nStay with Finder if your day runs on iCloud, or your Mac runs anything older than macOS 26.",
   feedback:
-    "Only RustyFiles’ features are graded so far. We found just two user reports outside its own bug tracker, it’s too new for a development grade, and speed isn’t graded yet.",
+    "Only RustyFiles’ features are graded so far. It’s too new for a development grade, and speed isn’t graded yet.",
   original: "finder",
   studies: {},
   method: [
@@ -270,7 +270,7 @@ export const rustyfiles: AppGuide = {
       love: "",
       miss: "",
       takeaway:
-        "It’s too early for a score. The app only became public in November 2026. We found two people praising it on Bluesky, and one likes that it’s “incredibly fast, has a clean UI, dual panes, and instant file previews.” Everything else was on its own bug tracker, where people mostly go when something is wrong.",
+        "It’s too early for a score. The app only became public in November 2026. One person on Bluesky likes that it’s “incredibly fast, has a clean UI, dual panes, and instant file previews.”",
       quotes: [
         {
           text: "incredibly fast, has a clean UI, dual panes, and instant file previews",
