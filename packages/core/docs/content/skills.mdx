@@ -1,37 +1,82 @@
 ---
 title: "Skills for your coding agent"
-description: "Install the skills so Claude Code, Codex or another coding agent can download an open-source app, add a mod and run your own copy."
+description: "Skills let Claude Code, Codex and other coding agents try mods in your own copy of an app."
 ---
 
 # Skills for your coding agent
 
-The skills teach your coding agent to download an open-source app, change it with a mod and run your own copy. You ask in chat and the agent does the steps.
+A skill is a set of instructions that tells your coding agent how to do a task.
+
+The `an-mod` skill runs your own copy of an app with a [mod](/apps/mods/). Try Paste table in Excalidraw to turn pasted cells into an editable table.
 
 ## Install the skills {#skills}
 
-Run this once in your project and choose your coding agent.
+Ask your agent to check for [Node.js](https://nodejs.org/) 22.18 or later and [Git](https://git-scm.com/) with your name and email set.
+
+Run one command in your project folder's terminal, or ask your agent to run it. Confirm if npm asks to install `an-mod`.
+
+**Claude Code**
 
 ```bash
-npx an-mod skills install
+npx an-mod@latest skills install --agent claude-code --yes
 ```
 
-In your agent, ask for a personal copy of T3 Code with pinned chats that stay in place.
+**Codex**
+
+```bash
+npx an-mod@latest skills install --agent codex --yes
+```
+
+For another agent, run `npx an-mod@latest skills install`. Use **Space** to select agents and **Enter** to confirm. Choose **Project**, then **Yes**. You can skip **find-skills**.
+
+Look for five skills in `.claude/skills/` (Claude Code) or `.agents/skills/` (Codex). The app downloads later.
+
+## Try Paste table
+
+Start a new chat in the same folder. In Claude Code, type the following.
 
 ```text
-/an-mod t3-code simple-sidebar
+/an-mod excalidraw excalidraw-paste-table
 ```
 
-For OpenCode, try `/an-mod opencode opencode-diff-bookmarks` to pin files and hunks in the review panel. If your agent uses natural language, ask it to use the `an-mod` skill with the same two IDs.
+In Codex or another agent, try this request.
 
-Your agent checks the source and tools, downloads a pinned checkout, applies the mod on a separate Git branch and launches the result. It can help resolve conflicts and check the feature. The first run installs dependencies and runs upstream code. Choose apps you trust.
+```text
+Use the an-mod skill to run Excalidraw with excalidraw-paste-table.
+Tell me where my copy is and how to stop it.
+```
+
+Your agent checks the change. If it asks where to run Excalidraw, choose a new copy. The default folder is `~/.agent-native/apps/excalidraw`, where `~` means your home folder.
+
+The agent adds the mod and opens your copy. This runs code on your computer, so choose apps and mods you trust.
+
+Copy both lines below, paste them onto the canvas and choose **Table**. Double-click a cell, then press **Enter** to edit it.
+
+```text
+Name,Team
+Lee,Blue
+```
+
+## Undo the change
+
+Send this in the same chat.
+
+```text
+Stop the Excalidraw copy you started. Use an-mod-add to remove only
+excalidraw-paste-table from that copy. Reopen it and check it's gone.
+```
+
+This keeps the app. To uninstall the skills too, remove just `an-mod` and the four folders below from your project's skills folder.
 
 ## Other skills {#other-skills}
 
-| Try in chat                                                        | What the agent does                                                                                       |
-| ------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------- |
-| [`/an-install excalidraw`](/docs/mod-cli-install/)                 | Sets up an editable copy of Excalidraw and reports its path.                                              |
-| [`/an-mod-search paste table`](/docs/mod-cli-stack/)               | Finds Paste table and checks whether it includes a source patch.                                          |
-| [`/an-mod-add excalidraw-paste-table`](/docs/mod-cli-stack/#stack) | Applies the patch on a separate branch and shows you the diff.                                            |
-| [`/an-mod-publish my-mod`](/docs/mod-cli-publish/)                 | Packages your changes as `my-mod` and previews the destination. A push requires your explicit permission. |
+- [`an-install`](/docs/mod-cli-install/) sets up an editable copy of an app.
+- [`an-mod-search`](/docs/mod-cli-stack/#target) finds mods for your app.
+- [`an-mod-add`](/docs/mod-cli-stack/#stack) adds or removes mods in an existing copy.
+- [`an-mod-publish`](/docs/mod-cli-publish/) packages your edits and previews where they'd go on GitHub. A push needs your permission.
 
-Each skill runs the [Mod CLI](/docs/mod-cli/). You can also run those commands yourself.
+## If something goes wrong
+
+- `command not found: npx` Install Node.js with npm, then reopen your terminal.
+- `Multiple installs of excalidraw` Ask your agent to list the copies and show their folders. Tell it which one to use.
+- If your agent doesn't recognize the skill, check that you opened the folder where you installed it. You can also [run the commands yourself](/docs/mod-cli/).
