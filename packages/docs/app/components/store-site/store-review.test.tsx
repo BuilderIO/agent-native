@@ -135,6 +135,7 @@ it.each(reviews)(
       (r) => r.path === review.path,
     )?.markdown;
     expect(md).toContain(review.result);
+    expect(md).toContain("### Photoshop\n\n- Overall · Not yet graded");
     expect(
       md?.split("## Performance")[1]?.split("## What does it cost?")[0],
     ).toContain(dataDate("performance"));

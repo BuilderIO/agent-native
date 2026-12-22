@@ -6,23 +6,24 @@ import type { App } from "./store-content";
 import type { Fieldwork } from "./store-fieldwork";
 import { Grade, letterGrade } from "./store-grade";
 import { validSeries } from "./store-performance-reading";
-import { notGraded, type RankingRows } from "./store-scoring";
+import {
+  appValues,
+  gradeColumns,
+  gradeText,
+  notGraded,
+  originalValues,
+  type GradeValue,
+  type OriginalScores,
+  type ProductGrades,
+  type RankingRows,
+} from "./store-scoring";
 import { AppIcon } from "./store-tiles";
 
 const copy = {
   app: "App",
   table: "Grades for each app",
   note: "An app gets an overall grade once it has a grade in every category.",
-  columns: [
-    "Overall",
-    "Features",
-    "Compatibility",
-    "Performance",
-    "User feedback",
-    "Development",
-    "Price",
-    "Customization",
-  ],
+  columns: [...gradeColumns, "Price", "Customization"],
   levels: {
     source: "Full source",
     extensions: "Extensions",
@@ -30,16 +31,7 @@ const copy = {
   } as Record<string, string>,
 };
 
-export type OriginalScores = {
-  performance: number | null;
-  feedback: number | null;
-};
-
-type Cell = {
-  value: number | null | undefined;
-  href: string;
-  grade?: string | undefined;
-};
+type Cell = GradeValue & { href: string };
 export type GradedProduct = {
   id?: string;
   name: string;
@@ -77,14 +69,20 @@ export function originalGrades(
     listed,
     href,
     icon: appIcon(icon),
-    overall: null,
-    cells: [
-      { value: null, href: "matrix" },
-      { value: null, href: "scoring" },
-      { value: scores?.performance, href: "performance" },
-      { value: scores?.feedback, href: feedbackId },
-      { value: null, href: "development" },
-    ],
+    ...linked(originalValues(scores), [
+      "matrix",
+      "scoring",
+      "performance",
+      feedbackId,
+      "development",
+    ]),
+  };
+}
+
+function linked({ overall, cells }: ProductGrades, anchors: string[]) {
+  return {
+    overall,
+    cells: cells.map((item, i) => ({ ...item, href: anchors[i] ?? "scoring" })),
   };
 }
 
@@ -96,29 +94,19 @@ export function appGrades(
   feedbackId: string,
   href?: string,
 ): GradedProduct {
-  const result = row && guideScore(row);
-  const [features, files, speed, development, feedback] = result?.values ?? [];
   return {
     id: app.id,
     name: app.name,
     listed,
     href,
     icon: <AppIcon app={app} size={28} />,
-    overall: result?.score ?? null,
-    cells: [
-      { value: features, href: "matrix" },
-      { value: files, href: row ? filesAnchor(row) : "scoring" },
-      {
-        value: speed,
-        href: row && isTimed(row, fieldwork) ? "performance" : "scoring",
-      },
-      { value: feedback, href: feedbackId },
-      {
-        value: development,
-        href: "development",
-        grade: result?.project?.grade,
-      },
-    ],
+    ...linked(appValues(row && guideScore(row)), [
+      "matrix",
+      row ? filesAnchor(row) : "scoring",
+      row && isTimed(row, fieldwork) ? "performance" : "scoring",
+      feedbackId,
+      "development",
+    ]),
   };
 }
 
@@ -218,7 +206,15 @@ function Row({ product }: { product: GradedProduct }) {
         )}
       </th>
       <td className={"p-0" + above}>
-        <a href="#scoring" className={cell} aria-label={name + " · Overall"}>
+        <a
+          href="#scoring"
+          className={cell}
+          aria-label={[
+            name,
+            copy.columns[0],
+            gradeText({ value: overall }),
+          ].join(" · ")}
+        >
           {overall === null ? (
             <span className={plain}>{notGraded}</span>
           ) : (
@@ -236,7 +232,11 @@ function Row({ product }: { product: GradedProduct }) {
             <a
               href={"#" + href}
               className={cell}
-              aria-label={name + " · " + copy.columns[i + 1]}
+              aria-label={[
+                name,
+                copy.columns[i + 1],
+                gradeText({ value, grade }),
+              ].join(" · ")}
             >
               <Grade value={value} grade={grade ?? letterGrade(value)} />
             </a>

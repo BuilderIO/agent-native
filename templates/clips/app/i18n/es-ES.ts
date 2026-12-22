@@ -1388,6 +1388,8 @@ const messages = {
     titleLabel: "Título",
     combining:
       "Combinando con ffmpeg.wasm — {{progress}}%. Las uniones grandes pueden tardar un minuto.",
+    combiningWithoutProgress:
+      "Combinando con ffmpeg.wasm. Las uniones grandes pueden tardar un minuto.",
     combine: "Combinar",
   },
   inviteDialog: {
