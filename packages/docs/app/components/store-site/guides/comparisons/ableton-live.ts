@@ -251,6 +251,12 @@ export const abletonLive: GuideData = {
       "Ableton’s upgrade offer",
       "https://www.ableton.com/en/shop/live/",
     ],
+    [
+      "Can I record vocals in openDAW or Helio?",
+      "**On the openDAW website, yes. In Helio, no.** The openDAW website can use your microphone and keeps every take on its own track. The version of openDAW in the Store can’t record. Helio works with notes, not recordings.",
+      "Recording in openDAW",
+      "https://opendaw.studio/manuals/recording",
+    ],
   ],
   takeaway:
     "**Choose openDAW** if you make beats and arrangements with built-in sounds, teach music, or want something you can open in a browser on any computer.\n\n**Choose Helio** if you write melodies first and worry about production later.\n\n**Stay with Ableton Live** if you perform, record singers or instruments, or have years of sounds tied up in plug-ins. You pay for it once, and neither free app replaces those things today.",

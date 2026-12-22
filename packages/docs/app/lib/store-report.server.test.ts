@@ -147,13 +147,18 @@ it("keeps the local OpenClaw edition distinct from upstream automation and names
     ["capcut", "automatic-captions"],
     ["final-cut-pro", "automatic-captions"],
     ["premiere-pro", "speech-transcription"],
-    ["audition", "recording-retakes"],
   ] as const) {
     const row = storeFieldwork("en-US", slug)?.grid?.rows.find(
       (item) => item.id === id,
     );
     expect(row?.values.at(-1)).toBe("missing");
   }
+  // oracle-change: SoundCraft records in its own desktop version but not in the Store version, so the checked guide marks it partial.
+  expect(
+    storeFieldwork("en-US", "audition")?.grid?.rows.find(
+      (row) => row.id === "recording",
+    )?.values,
+  ).toEqual(["verified", "verified", "partial"]);
 });
 
 it("uses the same feedback counts, links and takeaways when a product has a dedicated study", () => {
@@ -189,15 +194,19 @@ it("counts missing recording and backup features against each alternative", () =
   expect(countsFor("google-photos")).toMatchObject([
     { app: "Immich", supported: 1, missing: 5 },
   ]);
-  // oracle-change: Neither Store alternative covers Live’s microphone recording.
+  // oracle-change: The checked guide counts what the openDAW website records and says the Store version can’t.
   const live = storeFieldwork("en-US", "ableton-live")?.grid;
   expect(live?.apps).toEqual(["Ableton Live", "openDAW", "Helio"]);
-  expect(
-    live?.rows.find((row) => row.id === "microphone-recording")?.values,
-  ).toEqual(["verified", "missing", "missing"]);
-  expect(
-    live?.rows.find((row) => row.id === "midi-performance-capture")?.values,
-  ).toEqual(["verified", "missing", "verified"]);
+  expect(live?.rows.find((row) => row.id === "microphone")?.values).toEqual([
+    "verified",
+    "partial",
+    "missing",
+  ]);
+  expect(live?.rows.find((row) => row.id === "midi-keyboard")?.values).toEqual([
+    "verified",
+    "partial",
+    "verified",
+  ]);
 });
 
 // oracle-change: Site-wide totals changed with every page. These checks catch a missing page, product, picture or Markdown edition instead.
@@ -213,9 +222,16 @@ it("keeps every guide complete, with its products, pictures and Markdown edition
     const absent = listed.filter(
       ({ id }) => !rows.some((row) => row.id === id),
     );
-    expect(absent.map(({ id }) => id)).toEqual(
-      guide.slug === "figma" ? ["design"] : [],
+    // oracle-change: A guide can cover an app it hasn’t compared tool by tool, if it says so above the table.
+    const unchecked = (page?.outside ?? []).filter(
+      ({ name }) => !grid.apps.includes(name),
     );
+    for (const { name } of unchecked)
+      expect(guideData(guide.slug)?.gridIntro).toContain(name);
+    expect(absent.map(({ id }) => id)).toEqual([
+      ...(guide.slug === "figma" ? ["design"] : []),
+      ...unchecked.map(({ id }) => id),
+    ]);
     expect(rows).toHaveLength(grid.apps.length - 1);
     for (const row of grid.rows) {
       expect(row.values).toHaveLength(grid.apps.length);

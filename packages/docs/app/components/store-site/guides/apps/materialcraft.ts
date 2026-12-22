@@ -122,6 +122,7 @@ export const materialcraft: AppGuide = {
           text: "Painted wood project and Designer pictures by Long Hao, from DCC-MCP",
           href: "https://github.com/dcc-mcp/dcc-mcp-substance3d-designer/tree/main/docs/showcase/painted-wood",
         },
+        ", ",
         {
           text: "MIT license",
           href: "https://github.com/dcc-mcp/dcc-mcp-substance3d-designer/blob/main/LICENSE",
@@ -164,6 +165,7 @@ export const materialcraft: AppGuide = {
           text: "Painted wood project in the background by Long Hao, from DCC-MCP",
           href: "https://github.com/dcc-mcp/dcc-mcp-substance3d-designer/tree/main/docs/showcase/painted-wood",
         },
+        ", ",
         {
           text: "MIT license",
           href: "https://github.com/dcc-mcp/dcc-mcp-substance3d-designer/blob/main/LICENSE",
@@ -174,7 +176,7 @@ export const materialcraft: AppGuide = {
   takeaway:
     "**Switch if you make your own materials and only need the finished images.** MaterialCraft suits game projects, 3D scenes and anyone learning how materials are built. If you already have Designer projects, open copies of the ones you care about most before you cancel anything.\n\n**Stay with Designer if other people adjust your materials.** The same goes if you sell them, or if a deadline depends on a detailed one. When MaterialCraft stops on a block, you’ll have to simplify it or make the material smaller, and even that doesn’t always help.",
   feedback:
-    "The features grade checks Designer and MaterialCraft against the same 18 tools. We tried 14 of them in MaterialCraft ourselves, in a browser or with its command-line tool on a Mac, but didn’t open its desktop app. The other four MaterialCraft rows come from its makers’ documentation and source code, and every Designer row comes from Adobe’s documentation. We didn’t run Designer. MaterialCraft’s user feedback isn’t graded, because every report we found is on its bug tracker, and those never count. Compatibility isn’t graded, because eight shared projects are too few and we haven’t opened a MaterialCraft file in Designer. Speed hasn’t been measured for either app, so neither has an overall grade. MaterialCraft is too new for a development grade.",
+    "The features grade checks Designer and MaterialCraft against the same 18 tools. We tried 14 of them in MaterialCraft ourselves, in a browser or with its command-line tool on a Mac, but didn’t open its desktop app. The other four MaterialCraft rows come from its makers’ documentation and source code, and every Designer row comes from Adobe’s documentation. We didn’t run Designer. MaterialCraft’s user feedback isn’t graded, because every report we found is on its bug tracker, and those never count. Designer’s has enough reports, but its score isn’t settled yet. Compatibility isn’t graded, because eight shared projects are too few and we haven’t opened a MaterialCraft file in Designer. Speed hasn’t been measured for either app, so neither has an overall grade. MaterialCraft is too new for a development grade.",
   original: "substance-3d-designer",
   studies: {},
   notes: {},

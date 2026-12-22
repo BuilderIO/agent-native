@@ -279,6 +279,11 @@
     "note": "The open-source material editor runs locally without a subscription.",
     "url": "https://github.com/storytold/materialcraft"
   },
+  "Material Maker": {
+    "label": "Free",
+    "note": "Free on itch.io and GitHub. The $14.99 Steam version is a way to support the project.",
+    "url": "https://rodzilla.itch.io/material-maker"
+  },
   "Memos": {
     "label": "Free",
     "note": "The self-hosted edition is free. Renting a server costs extra.",

@@ -284,6 +284,11 @@
     "note": "Extend the material editor’s node graph with a new procedural texture generator.",
     "url": "https://github.com/storytold/materialcraft"
   },
+  "Material Maker": {
+    "level": "source",
+    "note": "Material Maker is open source under the MIT license, so you can change the code.",
+    "url": "https://github.com/RodZill4/material-maker"
+  },
   "Memos": {
     "level": "source",
     "note": "Edit the self-hosted app’s source to change how the memo feed displays tags.",

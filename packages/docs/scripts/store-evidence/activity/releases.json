@@ -327,6 +327,11 @@
     "counted": 0,
     "released": 0
   },
+  "Material Maker": {
+    "source": "https://github.com/RodZill4/material-maker/tags",
+    "counted": 12,
+    "released": 5
+  },
   "Memos": {
     "source": "https://github.com/usememos/memos/releases",
     "counted": 12,
