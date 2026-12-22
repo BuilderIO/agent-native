@@ -82,8 +82,8 @@ export const gridcraft: AppGuide = {
   headline: "How much of your Excel habit carries over to GridCraft?",
   body: "Most of it. If you know where Conditional Formatting lives in Excel, **you know where it is in GridCraft**. Sheet tabs run along the bottom, and typing = in a cell starts a formula. You won’t find Copilot or OneDrive here. Files stay on your computer.",
   result:
-    "An existing workbook is easy to recognize. In the sales dashboard above, **the numbers, charts and growth arrows all come through**. Look closer and the data bars are drawn to a different scale, some bold and italic text turns plain, and the pie chart changes color.",
-  snag: "Fonts are the first thing you may notice. GridCraft often shows a substitute, so text gets wider and a narrow column can fill with # signs. **The numbers are still there**, and widening the column brings them back. The font list can also miss fonts you’ve installed.",
+    "An existing workbook is easy to recognize. In the sales dashboard above, the numbers, charts and growth arrows all come through. Look closer and the data bars are drawn to a different scale, some bold and italic text turns plain, and the pie chart changes color.",
+  snag: "Fonts are the first thing you may notice. GridCraft often shows a substitute, so text gets wider and a narrow column can fill with # signs. The numbers are still there, and widening the column brings them back. The font list can also miss fonts you’ve installed.",
   comparison: "Features",
   tradeoff:
     "One person can do a lot in GridCraft: **formulas, filters, charts and PivotTables are all on its list**. What it lacks is the part of Excel that companies build on. There’s no Power Query to pull in fresh data each week, no live editing with colleagues and no way to run Excel’s macros.",
