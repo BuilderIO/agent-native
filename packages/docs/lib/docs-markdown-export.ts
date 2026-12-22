@@ -121,7 +121,7 @@ function protectInlineJsx(value: string): string {
   return result;
 }
 
-function headingForBlock(segment: BlockSegment, fallback: string): string[] {
+function headingForBlock(segment: BlockSegment): string[] {
   const title =
     segment.source === "mdx" ? segment.title : segment.attrs.title || undefined;
   const summary =
@@ -129,7 +129,7 @@ function headingForBlock(segment: BlockSegment, fallback: string): string[] {
       ? segment.summary
       : segment.attrs.summary || undefined;
   return [
-    `### ${protectInlineJsx(title || fallback)}`,
+    title ? `### ${protectInlineJsx(title)}` : undefined,
     summary ? protectInlineJsx(summary) : undefined,
   ].filter(Boolean) as string[];
 }
@@ -512,6 +512,7 @@ const blockFormatters: Record<
   columns: formatColumns,
   wireframe: formatWireframe,
   diagram: formatDiagram,
+  "getting-started-paths": () => "",
 };
 
 function formatBlockData(
@@ -519,11 +520,7 @@ function formatBlockData(
   data: Record<string, unknown>,
   segment: BlockSegment | undefined,
 ): string {
-  const fallback = type
-    .split("-")
-    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
-    .join(" ");
-  const prefix = segment ? headingForBlock(segment, fallback) : [];
+  const prefix = segment ? headingForBlock(segment) : [];
   const formatter = blockFormatters[type];
   const body = formatter
     ? formatter(data, segment)

@@ -35,4 +35,4 @@
    composerSources: {
      reference: "الإشارة إلى محادثة…",
      group: "المحادثات",
-     authentication: "سجّل الدخول لإضافة مرجع.",
+     people: "الأشخاص",

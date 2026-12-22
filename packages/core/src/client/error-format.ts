@@ -14,6 +14,7 @@ import {
   isContextOverflowMessage,
   isProviderTokenRateLimitMessage,
   isRejectedRequestErrorCode,
+  isStudioLimitMessage,
   PROVIDER_TRANSIENT_REJECTION_ERROR_CODE,
 } from "../agent/engine/error-detail.js";
 import {
@@ -105,6 +106,8 @@ export const CHAT_CAPABILITY_UNAVAILABLE_MESSAGE =
   "We couldn't send your message right now. Please try again shortly.";
 export const CHAT_CAPABILITY_UNSUPPORTED_MESSAGE =
   "This app can't safely retry your saved prompt yet. Update the app, then try again.";
+export const CREDENTIAL_STORE_LOOKUP_FAILED_MESSAGE =
+  "Could not read your saved connections. Reconnect the connection if the issue continues.";
 const ATTACHMENT_REJECTION_PATTERN =
   /\b(?:file_url|image_url|file_data|input_file|media_type|mime\s?type|image\.source|document\s+block)\b/i;
 
@@ -159,7 +162,9 @@ export interface NormalizedChatError {
 }
 
 function isServerChosenVisitorMessage(text: string): boolean {
-  return text === GATEWAY_UNAVAILABLE_VISITOR_MESSAGE;
+  return (
+    text === GATEWAY_UNAVAILABLE_VISITOR_MESSAGE || isStudioLimitMessage(text)
+  );
 }
 
 type ErrorTranslate = (
@@ -193,6 +198,10 @@ const KNOWN_CHAT_ERROR_KEYS = new Map<string, string>([
   [
     CHAT_CAPABILITY_UNSUPPORTED_MESSAGE,
     "agentChat.errorMessages.capabilityUnsupported",
+  ],
+  [
+    CREDENTIAL_STORE_LOOKUP_FAILED_MESSAGE,
+    "agentChat.errorMessages.credentialStoreLookupFailed",
   ],
   [
     "No LLM provider is connected. Open this app's Manage agent > LLM, then use Builder.io or add a provider key.",
@@ -475,6 +484,14 @@ export function normalizeChatError(
         : {}),
     };
   }
+  if (code === "credential_store_lookup_failed") {
+    return {
+      message: CREDENTIAL_STORE_LOOKUP_FAILED_MESSAGE,
+      ...(text !== CREDENTIAL_STORE_LOOKUP_FAILED_MESSAGE
+        ? { details: text }
+        : {}),
+    };
+  }
   const rejectedRequest = isRejectedRequestErrorCode(code);
 
   if (credential?.kind === "exhausted") {
@@ -546,6 +563,10 @@ export function normalizeChatError(
       message: PROVIDER_TRANSIENT_REJECTION_MESSAGE,
       details: text,
     };
+  }
+
+  if (code === "an_studio_limit_reached") {
+    return { message: text };
   }
 
   if (

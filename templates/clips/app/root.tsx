@@ -462,6 +462,7 @@ export default function Root() {
           <Toaster
             richColors
             closeButton
+            expand
             position="top-center"
             offset={{ top: 16 }}
             mobileOffset={{ top: 12 }}

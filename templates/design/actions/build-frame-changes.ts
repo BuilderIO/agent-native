@@ -4,6 +4,10 @@ import {
   isOutsideAgentCall,
 } from "@agent-native/core/action";
 import { createFusionAgentFeed } from "@agent-native/core/server";
+import {
+  getRequestOrgId,
+  getRequestUserEmail,
+} from "@agent-native/core/server/request-context";
 import { assertAccess } from "@agent-native/core/sharing";
 import { and, eq, lt } from "drizzle-orm";
 import { nanoid } from "nanoid";
@@ -25,6 +29,7 @@ import {
 } from "../server/lib/build-frame-changes.js";
 import { readFusionApp } from "../shared/full-app.js";
 import { itemAt } from "../shared/item-at.js";
+import { isAnchored } from "../shared/pending-changes.js";
 
 const ONE_BUILD_INDEX = "design_app_runs_one_running_build";
 
@@ -44,13 +49,15 @@ export default defineAction({
     openWorldHint: true,
   },
   description:
-    "Build: send the pending changes on the design's captured frames (each frame compared with its capture) to the app's coding agent in one run, so it writes them into the draft. Returns how many changes were sent and which files changed (null when the run's files are unknown). The changes stay pending until each frame is refreshed, which marks them landed or missed.",
+    "Builds the pending canvas edits of the chosen captured frames (or all when frameIds is omitted) and asks the app's coding agent to apply them and report what it did. Returns how many changes were sent and which files changed (null when the run's files are unknown). Only copies carry edits; the live frame is the running app and has none.",
   schema: z.object({
     designId: z.string().describe("Design project ID backed by a Builder app."),
-    frameId: z
-      .string()
+    frameIds: z
+      .array(z.string())
       .optional()
-      .describe("Only build this frame's pending changes."),
+      .describe(
+        "Build only these captured frames' pending changes. Omit to build every frame.",
+      ),
   }),
   outputSchema: z.object({
     sentCount: z.number(),
@@ -60,7 +67,7 @@ export default defineAction({
   }),
   needsApproval: (_args, ctx) => isOutsideAgentCall(ctx),
   mcpTool: false,
-  run: async ({ designId, frameId }, ctx) => {
+  run: async ({ designId, frameIds }, ctx) => {
     await requireAnStudio();
     const access = await assertAccess("design", designId, "editor");
     const design = access.resource as typeof schema.designs.$inferSelect;
@@ -71,14 +78,20 @@ export default defineAction({
       });
     }
 
-    const pending = (await collectPendingChanges(designId)).filter(
-      (change) => !frameId || change.frameId === frameId,
+    const chosen = frameIds ? new Set(frameIds) : null;
+    const wanted = (await collectPendingChanges(designId)).filter(
+      (change) => !chosen || chosen.has(change.frameId),
     );
+    const pending = wanted.filter(isAnchored);
+    const leftOut = wanted.length - pending.length;
+    const leftOutNote = leftOut
+      ? ` ${leftOut} edit(s) were left out: they have no source location, so Build can't find where to apply them.`
+      : "";
     if (pending.length === 0) {
       return {
         sentCount: 0,
         changedFiles: [],
-        message: "There are no pending changes to build.",
+        message: `There are no pending changes to build.${leftOutNote}`,
       };
     }
     const changes = pending.slice(0, MAX_CHANGES_PER_BUILD);
@@ -111,6 +124,13 @@ export default defineAction({
 
     const batchId = nanoid();
     const forBatch = eq(schema.designFusionEdits.batchId, batchId);
+    const editorEmail = getRequestUserEmail();
+    if (!editorEmail) {
+      fail("Sign in to edit.", {
+        errorCode: "unauthenticated",
+        statusCode: 401,
+      });
+    }
     await db.insert(schema.designFusionEdits).values(
       changes.map((change) => ({
         id: nanoid(),
@@ -121,6 +141,8 @@ export default defineAction({
         change: JSON.stringify(change),
         status: "unconfirmed" as const,
         batchId,
+        ownerEmail: editorEmail,
+        orgId: getRequestOrgId(),
         sentAt: startedAt,
         updatedAt: startedAt,
       })),
@@ -138,7 +160,7 @@ export default defineAction({
         {
           projectId: fusionApp.projectId,
           branchName: fusionApp.branchName,
-          prompt: buildPrompt(changes),
+          prompt: await buildPrompt(designId, changes),
           fireAndForget: false,
           timeoutMs: APP_RUN_MAX_WAIT_MS,
           onEvent: feed.onEvent,
@@ -204,10 +226,12 @@ export default defineAction({
       changedFiles,
       message:
         (changedFiles === null
-          ? `Builder finished ${changes.length} change(s); which files it changed isn't known.`
+          ? `Sent ${changes.length} change(s) to the app's draft branch (not live); which files Builder changed isn't known.`
           : changedFiles.length > 0
-            ? `Builder changed ${changedFiles.length} file(s) for ${changes.length} change(s).`
-            : `Builder finished without changing files.`) + more,
+            ? `Sent ${changes.length} change(s) to the app's draft branch (not live); Builder changed ${changedFiles.length} file(s).`
+            : `Sent ${changes.length} change(s) to the app's draft branch (not live); Builder finished without changing files.`) +
+        more +
+        leftOutNote,
     };
   },
 });

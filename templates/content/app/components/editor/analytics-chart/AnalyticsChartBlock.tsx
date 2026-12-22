@@ -20,6 +20,7 @@ import { IconChartLine, IconRefresh } from "@tabler/icons-react";
 import { useMemo, useState } from "react";
 import { toast } from "sonner";
 
+import { useChatMedia } from "@/components/editor/chat-media";
 import { Button } from "@/components/ui/button";
 import { SourceEmbedFrame } from "@/components/ui/source-embed-frame";
 
@@ -78,6 +79,8 @@ function AnalyticsChartView({
 }) {
   const t = useT();
   const { locale } = useLocale();
+  // A page shown in a chat sends no events of its own.
+  const tracks = useChatMedia() === null;
   const copiedOn = useMemo(() => {
     const date = new Date(data.capturedAt);
     return Number.isNaN(date.getTime())
@@ -103,10 +106,13 @@ function AnalyticsChartView({
       meta={meta}
       href={data.panel.url}
       openLabel={t("analyticsChart.openInAnalytics")}
-      onOpen={() =>
-        trackEvent("analytics_chart_opened", {
-          panel_type: data.panel.type,
-        })
+      onOpen={
+        tracks
+          ? () =>
+              trackEvent("analytics_chart_opened", {
+                panel_type: data.panel.type,
+              })
+          : undefined
       }
       actions={actions}
       notice={

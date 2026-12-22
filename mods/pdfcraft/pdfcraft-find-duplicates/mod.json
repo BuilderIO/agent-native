@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "pdfcraft-find-duplicates",
+  "app": "pdfcraft",
+  "title": "Find duplicate pages",
+  "description": "Select repeated pages for review and keep the first copy of each.",
+  "summary": "Spot repeats in a merged PDF.",
+  "base": "1955e5635f37405e001a086eb00f06762d3296a7",
+  "version": 1,
+  "defaultOn": false,
+  "icon": "assets/icon.svg",
+  "promoTile": "assets/preview-1.webp",
+  "screenshots": ["assets/preview-1.webp", "assets/preview-2.webp"],
+  "author": "Agent Native",
+  "kind": "source",
+  "metadata": {
+    "intent": "Add Find duplicate pages to Edit > Pages and the thumbnail context menu. Compare same-size rendered pages locally, skip links, annotations and form widgets, and select only later visual matches for review in Pages. Show the original page numbers and allow cancellation. Leave deletion, confirmation and Undo to the existing commands."
+  }
+}

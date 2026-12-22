@@ -1,6 +1,7 @@
 // @vitest-environment happy-dom
 
 import { itemAt } from "@shared/item-at";
+import { changeKey } from "@shared/pending-changes";
 import { act } from "react";
 import { createRoot } from "react-dom/client";
 import { describe, expect, it, vi } from "vitest";
@@ -25,8 +26,17 @@ const baselines = {
   },
 };
 
+let builds: {
+  statusByKey: Record<string, "unconfirmed">;
+  running: boolean;
+} = { statusByKey: {}, running: false };
+
 vi.mock("@agent-native/core/client/hooks", () => ({
-  useActionQuery: () => ({ data: baselines, isPending: false, isError: false }),
+  useActionQuery: (name: string) => ({
+    data: name === "read-build-batch" ? builds : baselines,
+    isPending: false,
+    isError: false,
+  }),
 }));
 
 const files = [{ id: "f1", fileType: "html" }] as DesignFile[];
@@ -77,5 +87,23 @@ describe("usePendingChanges", () => {
       "f1",
       expect.stringContaining("red"),
     );
+  });
+
+  it("keeps a running build's edits listed but not buildable", async () => {
+    const view = await mount(() => editedHtml);
+    await view.render(editedHtml);
+    const change = itemAt(view.state()?.changes ?? [], 0);
+    if (!change) throw new Error("expected a pending change");
+    builds = {
+      statusByKey: { [changeKey(change)]: "unconfirmed" },
+      running: true,
+    };
+    await view.render(editedHtml + " ");
+    expect(view.state()?.changes).toHaveLength(1);
+    expect(view.state()?.buildableChanges).toEqual([]);
+
+    builds = { ...builds, running: false };
+    await view.render(editedHtml);
+    expect(view.state()?.buildableChanges).toHaveLength(1);
   });
 });

@@ -3,7 +3,7 @@ import { useLocale, useT } from "@agent-native/core/client/i18n";
 import { Link } from "react-router";
 
 import { sendAhrefsEvent } from "../lib/ahrefs-analytics";
-import { appsDomainUrl, type LaunchAppSlug } from "./apps-domain-cutover";
+import type { LaunchAppSlug } from "./apps-domain-cutover";
 import { sitePathForLocale } from "./docs-locale";
 import {
   getScreenshotTileScaleX,
@@ -143,9 +143,9 @@ export const featuredTemplates = [
   "mail",
   "assets",
   "content",
-  "dispatch",
   "forms",
   "plan",
+  "dispatch",
 ].map((slug) => templates.find((template) => template.slug === slug)!);
 
 export function TemplateCard(
@@ -161,7 +161,7 @@ export function TemplateCard(
       ? t(`templatesPage.launchApps.${props.launchApp}.name`)
       : props.template.name;
   const href = launchApp
-    ? appsDomainUrl(launchApp)
+    ? sitePathForLocale("/download", locale)
     : sitePathForLocale(`/apps/${slug}`, locale);
   const description = launchApp
     ? t(`templatesPage.launchApps.${launchApp}.description`)

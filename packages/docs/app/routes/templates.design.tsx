@@ -1,7 +1,7 @@
 import { useT } from "@agent-native/core/client/i18n";
-import { IconArrowUpRight } from "@tabler/icons-react";
+import { Link } from "react-router";
 
-import { firstPartyAppUrl } from "../components/deployment-links";
+import { useDesktopDownloadPath } from "../components/store-site/store-site-flag";
 import { TemplateHero } from "../components/template-landing";
 import { DesignDashboardMock } from "../components/template-landing/DesignDashboardMock";
 import { DesignFlowMock } from "../components/template-landing/DesignFlowMock";
@@ -117,6 +117,7 @@ const HERO_WRAPPER_CLASS =
 
 export default function DesignTemplate() {
   const t = useT();
+  const downloadPath = useDesktopDownloadPath();
 
   return (
     <div className="builder-brand-tokens">
@@ -136,22 +137,20 @@ export default function DesignTemplate() {
           }
           customizeTemplate={template}
           headingAction={
-            <a
-              href={firstPartyAppUrl("https://design.agent-native.com")}
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              to={downloadPath}
               className="primary-button"
               style={{ gap: "4px" }}
               onClick={() => {
-                trackEvent("try live demo", {
+                trackEvent("desktop_download_clicked", {
+                  destination: "desktop_download",
                   template: template.slug,
                   location: "landing_page_hero",
                 });
               }}
             >
-              {t("templateLanding.design.heroCta")}
-              <IconArrowUpRight size={16} />
-            </a>
+              {t("templatesPage.downloadDesktopApp")}
+            </Link>
           }
           description={<p>{t("templateLanding.design.heroDescription")}</p>}
           descriptionPlacement="below-title"
@@ -304,18 +303,17 @@ export default function DesignTemplate() {
           </p>
           <Button
             variant="cta"
-            href={firstPartyAppUrl("https://design.agent-native.com")}
-            target="_blank"
-            rel="noopener noreferrer"
+            href={downloadPath}
             style={{ gap: "3px", fontSize: "12px", textTransform: "uppercase" }}
             onClick={() => {
-              trackEvent("try live demo", {
+              trackEvent("desktop_download_clicked", {
+                destination: "desktop_download",
                 template: template.slug,
                 location: "landing_page_final_cta",
               });
             }}
           >
-            {t("templateLanding.design.finalCtaButton")}
+            {t("templatesPage.downloadDesktopApp")}
           </Button>
         </GridInner>
       </PageSection>

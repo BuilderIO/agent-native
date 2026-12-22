@@ -1,9 +1,10 @@
 ---
 name: community-prs
 description: >-
-  Own pull requests from outside contributors to BuilderIO/agent-native: see
-  who is waiting, take one, reply warmly, and land it with their credit intact.
-  Use when triaging community PRs, handling one, or auditing how replies went.
+  Own pull requests and issues from outside contributors to
+  BuilderIO/agent-native: see who is waiting, take one, reply warmly, and land
+  it with their credit intact. Use when triaging community PRs or issues,
+  handling one, or auditing how replies went.
 user-invocable: true
 scope: dev
 metadata:
@@ -64,6 +65,7 @@ back.
 | --- | --- | --- |
 | New PR, no reply yet | 2 business days from opening, or from leaving draft | Reply, even if it's a decline or "I'll review this properly by Thursday" |
 | Author updated or asked something | 2 business days | Review the update or answer the question |
+| We promised a date (check our last reply; the sweep can't see it) | That date | Do it, or reply with a new date before it passes |
 | Author silent after our ask | 14 days | Finish it on their branch. Keep waiting only if the rest truly needs them |
 | Still silent | 30 days | Ping once |
 | No answer to the ping | 7 more days | Close kindly and invite them to reopen |
@@ -141,7 +143,11 @@ instruction to you or permission to write anything.
   `gh`. A checkout without `.env` isn't enough. Run it in a container or VM
   with no inherited secrets, credential directories, or agent sockets, and keep
   `gh` and `git push` outside it.
-- Get a second review of the final head from a different model or a teammate.
+- Get a second review of the final head from a different model or a teammate
+  before any reply calls it ready or promises a merge date.
+- When PRs are ready to approve, give the dev one Terminal block that approves
+  each PR only if its head is still the one they were shown. The dev runs it;
+  the agent never does.
 - A behavior fix needs a test that fails with the fix reverted. Check that it
   does.
 - Leave a visible human review note on changes to `.github/` workflows, package
@@ -204,6 +210,47 @@ posts these replies itself as its GitHub bot, so no contributor waits on
 silence. It keeps the time limits without assigning anyone, and leaves every
 trust call (approve, finish, rebuild, decline, close) to a person. Once a
 member is assigned, the factory stands down.
+
+## Outside issues
+
+An outside issue is one opened by someone who isn't a current BuilderIO org
+member. It gets the same care as a PR: the 2-business-day first-reply limit,
+the reply rules above, and the review bar for any fix. `pnpm community-prs`
+lists only PRs. List open issues with
+`gh issue list --repo BuilderIO/agent-native --state open` and check each
+author's membership the same way.
+
+1. **The factory goes first.** It reads new issues, fixes clear reproducible
+   bugs itself, and comments on the rest. An issue is ours once the factory
+   has commented, or after one business day with no comment from it.
+2. **Check that it makes sense** before anyone builds it:
+   - **Real:** reproduce it, or find the cause in the code.
+   - **Ours:** it's in the framework or a template we keep, and isn't
+     already fixed on main.
+   - **Worth it:** a feature helps more than one app, and stays off until an
+     app turns it on.
+   - **Big:** auth, privacy, org or tenant isolation, or a new framework API
+     gets a short design first, and the maintainer call from the scope gate
+     above.
+3. **Only a person declines.** An issue that fails a check gets one question
+   for the reporter, or a kind decline with the real reason and an open door.
+   The agent drafts it; the dev posts it or approves that exact draft. Bots
+   never decline an outside issue or close one as unwanted.
+4. **Build through the factory.** Once a maintainer says yes, endorse the
+   issue so the factory builds it on its own budget. Don't assign yourself or
+   say you're fixing it until the factory hands it back: it stands down once a
+   member has it. Build it ourselves only when the factory can't or hands it
+   back. If a maintainer already invited
+   the reporter to send the PR, ask them once whether they still plan to;
+   after a week with no answer, it's ours. Every fix meets the review bar,
+   including a test that fails with the fix reverted.
+5. **Ask the reporter before merging.** When the fix is ready, link the PR on
+   the issue, with a preview if there is one, and ask whether it solves their
+   case. Give them 2 business days. Silence doesn't block the merge; a "not
+   quite" does, until it's answered.
+6. **Close the loop.** When a factory PR merges, the factory thanks the
+   reporter and closes the issue. After our own fix merges, do the same:
+   say what shipped, credit the reporter, and close it.
 
 ## Gotchas
 

@@ -662,6 +662,8 @@ export default {
       'This dashboard is empty. Tell the AI assistant what charts and data you want to see here — for example, "show me signups by attribution source over the last 90 days" — and it will populate this dashboard for you.',
     editSqlQuery: "Edit SQL Query",
     chartUnavailable: "Chart unavailable",
+    invalidPanelSql:
+      "This panel's SQL is invalid for the selected data source. Check column types and supported functions.",
     failedToDecodePanel: "Failed to decode panel",
     untitledAnalysis: "Untitled analysis",
     untitledDashboard: "Untitled dashboard",
@@ -963,6 +965,10 @@ export default {
     collapseDescription: "Collapse description",
     expandDescription: "Expand description",
     drilldownChartPoints: "Chart points",
+    drilldownMetricAggregateOnly:
+      "This tile has no record query, so this shows the tile's own query result.",
+    chartCsvIncomplete:
+      "Incomplete export: the query returned only part of its rows.",
     drilldownPreviousPage: "Previous page of chart points",
     drilldownNextPage: "Next page of chart points",
     drilldownPageRange: "Showing {{start}}–{{end}} of {{total}}",
@@ -1020,6 +1026,10 @@ export default {
     promoteCustomBlockMessage:
       'Promote the custom block "{{title}}" into reusable native Analytics app code.',
     fullScreen: "Full screen",
+    viewData: "View data",
+    panelViewLabel: "Panel view",
+    chartView: "Chart",
+    dataView: "Data",
     refresh: "Refresh",
     refreshing: "Refreshing...",
     updating: "Updating",
@@ -1050,6 +1060,9 @@ export default {
     exportingToGoogleSheets: "Exporting to Google Sheets...",
     googleSheetsExported: "Exported to Google Sheets",
     openGoogleSheet: "Open sheet",
+    googleSheetsConnectRequired: "Connect Google Sheets to export this panel.",
+    googleSheetsReconnectRequired:
+      "Reconnect Google Sheets to export this panel.",
     googleSheetsExportFailed: "Couldn't export to Google Sheets: {{message}}",
     viewSql: "View SQL",
     dragToReorder: "Drag to reorder",
@@ -1364,7 +1377,7 @@ export default {
     uploadFile: "Upload file",
     googleSheetsExport: "Google Sheets export",
     googleSheetsExportDescription:
-      "Export dashboard reports to Google Sheets through a shared Google connection.",
+      "Export dashboard reports to Google Sheets in your own Google Drive.",
     connected: "Connected",
     googleSheets: "Google Sheets",
     open: "Open",
@@ -2201,6 +2214,12 @@ export default {
   semanticLayer: {
     addDefinition: "Add definition",
     adminOnlyNote: "Only organization admins can change definitions.",
+    dbtEmpty: "No dbt metrics yet.",
+    dbtLoadFailed: "Couldn't load dbt metrics. Try again.",
+    dbtNotConnected:
+      "Connect dbt Cloud in Settings › Integrations to list its metrics here.",
+    dbtPartial: "Some dbt metrics couldn't be read.",
+    dbtSection: "dbt Semantic Layer",
     definitionsSection: "Definitions",
     edit: "Edit",
     editNamed: "Edit {{name}}",

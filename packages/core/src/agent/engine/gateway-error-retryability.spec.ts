@@ -269,6 +269,59 @@ describe("Builder gateway error retryability", () => {
         expectedErrorCode: "builder_gateway_internal_error",
       },
       {
+        label: "in-stream invalid_request reason with internal error envelope",
+        response: () =>
+          jsonlResponse([
+            {
+              type: "stop",
+              reason: "invalid_request",
+              code: "invalid_request",
+              error:
+                "Sorry, we ran into an issue processing your request. ERROR ID: bebaeb5da13441539790834b63ff955a",
+            },
+          ]),
+        retryable: true,
+        expectedErrorCode: "builder_gateway_internal_error",
+      },
+      {
+        label:
+          "in-stream invalid_request envelope with appended request detail",
+        response: () =>
+          jsonlResponse([
+            {
+              type: "stop",
+              reason: "invalid_request",
+              code: "invalid_request",
+              error:
+                "Sorry, we ran into an issue processing your request. ERROR ID: bebaeb5da13441539790834b63ff955a\nmessages.3: tool_use block must have a corresponding tool_result",
+            },
+          ]),
+        retryable: false,
+        expectedErrorCode: "invalid_request",
+      },
+      {
+        label: "http 400 invalid_request with internal error envelope",
+        response: () =>
+          jsonErrorResponse(400, {
+            code: "invalid_request",
+            message:
+              "Sorry, we ran into an issue processing your request. ERROR ID: bebaeb5da13441539790834b63ff955a",
+          }),
+        retryable: true,
+        expectedErrorCode: "builder_gateway_internal_error",
+      },
+      {
+        label: "http 400 invalid_request envelope with appended request detail",
+        response: () =>
+          jsonErrorResponse(400, {
+            code: "invalid_request",
+            message:
+              "Sorry, we ran into an issue processing your request. ERROR ID: bebaeb5da13441539790834b63ff955a\nmessages.3: tool_use block must have a corresponding tool_result",
+          }),
+        retryable: false,
+        expectedErrorCode: "invalid_request",
+      },
+      {
         label: "in-stream invalid_request with transient wording",
         response: () =>
           jsonlResponse([

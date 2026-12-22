@@ -60,6 +60,7 @@ import {
   ownDraftRows,
   useOwnershipChatHistory,
 } from "@agent-native/toolkit/app/chat/ownership-history";
+import { DESKTOP_DOWNLOAD_URL } from "@agent-native/toolkit/app/desktop-download";
 import { FeedbackButton } from "@agent-native/toolkit/app/feedback";
 import { NotificationsBell } from "@agent-native/toolkit/app/notifications";
 import {
@@ -98,6 +99,7 @@ import {
   useState,
   useContext,
   useCallback,
+  type ComponentProps,
   type ComponentType,
   type CSSProperties,
   type ReactNode,
@@ -128,6 +130,7 @@ import {
   useChatHistoryIncludesExternal,
   writeChatHistoryIncludesExternal,
 } from "../../lib/chat-history-source";
+import { isPublicDispatchHost } from "../../lib/dispatch-host";
 import { getDispatchRunThreadContext } from "../../lib/dispatch-run-thread.js";
 import {
   chatFirstExternalApps,
@@ -164,6 +167,7 @@ import {
   parsePersistedChatFirstPane,
 } from "../../shared/chat-first-pane";
 import { AppIcon } from "../app-icon";
+import { useBuilderWorkspaceUrl } from "../build-in-builder";
 import {
   AgentChatSurface,
   ChatFirstAgentsPane,
@@ -892,14 +896,38 @@ function DispatchChatFirstNav({
         />
       }
       account={
-        <OrgSwitcher
+        <DispatchOrgSwitcher
           compact
-          reserveSpace
-          currentAppId="dispatch"
           utilityLinks={utilityLinks}
           className="dispatch-side-account"
         />
       }
+    />
+  );
+}
+
+/**
+ * A Builder-managed workspace's organization is managed in Builder, so its
+ * account menu offers no second organization to create.
+ */
+function DispatchOrgSwitcher({
+  compact,
+  className,
+  utilityLinks,
+}: {
+  compact: boolean;
+  className: string;
+  utilityLinks: ComponentProps<typeof OrgSwitcher>["utilityLinks"] | undefined;
+}) {
+  const builderWorkspaceUrl = useBuilderWorkspaceUrl();
+  return (
+    <OrgSwitcher
+      compact={compact}
+      reserveSpace
+      currentAppId="dispatch"
+      className={className}
+      hideCreateOrganization={Boolean(builderWorkspaceUrl)}
+      {...(utilityLinks ? { utilityLinks } : {})}
     />
   );
 }
@@ -925,6 +953,28 @@ export function NavContent({
   onChatFirstAppOpen,
   onChatFirstAppsRetry,
 }: DispatchNavContentProps) {
+  const t = useT();
+  const links = extensions?.utilityLinks ?? [];
+  const showDownload =
+    typeof window !== "undefined" &&
+    window.self === window.top &&
+    !chatFirstEmbedded &&
+    !isElectronEmbeddedSearch(window.location.search) &&
+    new URLSearchParams(window.location.search).get("embedded") !== "1" &&
+    !isPublicDispatchHost() &&
+    !links.some((link) => link.href === DESKTOP_DOWNLOAD_URL);
+  const utilityLinks = showDownload
+    ? [
+        ...links,
+        {
+          id: "download-desktop",
+          label: t("agentPanel.downloadDesktop"),
+          href: DESKTOP_DOWNLOAD_URL,
+          external: true,
+          icon: <IconDeviceDesktop />,
+        },
+      ]
+    : links;
   if (chatFirstMode) {
     return (
       <DispatchChatFirstNav
@@ -944,14 +994,14 @@ export function NavContent({
         onNewChat={onChatFirstNewChat}
         onOpenApp={onChatFirstAppOpen}
         onRefreshApps={onChatFirstAppsRetry}
-        utilityLinks={extensions?.utilityLinks}
+        utilityLinks={utilityLinks}
       />
     );
   }
   return (
     <DispatchStandardNav
       onNavigate={onNavigate}
-      extensions={extensions}
+      extensions={{ ...extensions, utilityLinks }}
       brandName={brandName}
       brandIcon={brandIcon}
       collapsed={collapsed}
@@ -1165,10 +1215,8 @@ function DispatchStandardNav({
           collapsible={false}
           feedback={feedbackButton}
           orgSwitcher={
-            <OrgSwitcher
+            <DispatchOrgSwitcher
               compact={collapsed}
-              reserveSpace
-              currentAppId="dispatch"
               utilityLinks={extensions?.utilityLinks}
               className={cn(
                 "!bg-transparent !text-foreground hover:!bg-accent/60 hover:!text-foreground",
@@ -1849,7 +1897,12 @@ function DispatchLayout({
           );
           if (resolution.status !== "ready") return false;
           setChatColumnHidden(false);
-          openChatFirstPane(resolution.target, "side", false, true);
+          openChatFirstPane(
+            resolution.target,
+            chatFirstHasActiveChat ? "side" : "main",
+            false,
+            true,
+          );
           return true;
         }
       : null;

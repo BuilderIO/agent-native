@@ -448,6 +448,8 @@ export default {
       'لوحة المعلومات هذه فارغة. أخبر مساعد الذكاء الاصطناعي بالمخططات والبيانات التي تريد رؤيتها هنا، مثل: "اعرض التسجيلات حسب مصدر الإسناد خلال آخر 90 يومًا"، وسيملأ لوحة المعلومات لك.',
     editSqlQuery: "تحرير استعلام SQL",
     chartUnavailable: "المخطط غير متاح",
+    invalidPanelSql:
+      "استعلام SQL في هذه اللوحة غير صالح لمصدر البيانات المحدد. تحقق من أنواع الأعمدة والدوال المدعومة.",
     failedToDecodePanel: "تعذر فك ترميز اللوحة",
     untitledAnalysis: "تحليل بلا عنوان",
     untitledDashboard: "لوحة معلومات بلا عنوان",
@@ -723,7 +725,7 @@ export default {
     uploadFile: "تحميل الملف",
     googleSheetsExport: "تصدير Google Sheets",
     googleSheetsExportDescription:
-      "صدّر تقارير لوحة المعلومات إلى Google Sheets من خلال اتصال Google مشترك.",
+      "صدّر تقارير لوحة المعلومات إلى Google Sheets في Google Drive الخاص بك.",
     connected: "متصل",
     googleSheets: "Google Sheets",
     open: "يفتح",
@@ -1362,6 +1364,9 @@ export default {
     collapseDescription: "طي الوصف",
     expandDescription: "توسيع الوصف",
     drilldownChartPoints: "نقاط المخطط",
+    drilldownMetricAggregateOnly:
+      "لا يحتوي هذا المربع على استعلام سجلات، لذا يُعرض هنا ناتج استعلام المربع نفسه.",
+    chartCsvIncomplete: "تصدير غير مكتمل: أعاد الاستعلام جزءًا فقط من صفوفه.",
     drilldownPreviousPage: "الصفحة السابقة لنقاط المخطط",
     drilldownNextPage: "الصفحة التالية لنقاط المخطط",
     drilldownPageRange: "عرض {{start}}–{{end}} من إجمالي {{total}}",
@@ -1418,6 +1423,10 @@ export default {
     promoteCustomBlockMessage:
       'رقّ الكتلة المخصصة "{{title}}" إلى كود Analytics أصلي قابل لإعادة الاستخدام.',
     fullScreen: "شاشة كاملة",
+    viewData: "عرض البيانات",
+    panelViewLabel: "عرض اللوحة",
+    chartView: "مخطط",
+    dataView: "بيانات",
     refresh: "تحديث",
     refreshing: "جارٍ التحديث...",
     updating: "جارٍ التحديث",
@@ -1448,6 +1457,8 @@ export default {
     exportingToGoogleSheets: "جارٍ التصدير إلى Google Sheets...",
     googleSheetsExported: "تم التصدير إلى Google Sheets",
     openGoogleSheet: "فتح الورقة",
+    googleSheetsConnectRequired: "اربط Google Sheets لتصدير هذه اللوحة.",
+    googleSheetsReconnectRequired: "أعد ربط Google Sheets لتصدير هذه اللوحة.",
     googleSheetsExportFailed: "تعذر التصدير إلى Google Sheets: {{message}}",
     viewSql: "عرض SQL",
     dragToReorder: "اسحب لإعادة الترتيب",
@@ -2199,6 +2210,12 @@ export default {
   semanticLayer: {
     addDefinition: "إضافة تعريف",
     adminOnlyNote: "يمكن لمسؤولي المؤسسة فقط تغيير التعريفات.",
+    dbtEmpty: "لا توجد مقاييس dbt بعد.",
+    dbtLoadFailed: "تعذّر تحميل مقاييس dbt. حاول مرة أخرى.",
+    dbtNotConnected:
+      "اربط dbt Cloud من الإعدادات › عمليات التكامل لعرض مقاييسه هنا.",
+    dbtPartial: "تعذّرت قراءة بعض مقاييس dbt.",
+    dbtSection: "dbt Semantic Layer",
     definitionsSection: "التعريفات",
     edit: "تعديل",
     editNamed: "تعديل {{name}}",

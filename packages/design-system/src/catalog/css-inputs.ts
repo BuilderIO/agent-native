@@ -220,7 +220,10 @@ export const designPropertyInspectorCssInputs = {
     fallback: "var(--fg-brand)",
     description: "Color of the component indicator.",
   },
-  "--inspector-action-width": inspectorActionWidth,
+  "--inspector-action-width": {
+    ...inspectorActionWidth,
+    fallback: "var(--size-4)",
+  },
   "--inspector-gap": inspectorGap,
   "--inspector-inset-end": inspectorInsetEnd,
   "--inspector-inset-start": inspectorInsetStart,

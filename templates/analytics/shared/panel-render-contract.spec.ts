@@ -58,6 +58,25 @@ describe("planPanelRender", () => {
     expect(plan.missingKeys).toEqual(["app", "sharing_actions"]);
   });
 
+  it("checks a table's subtotalKey against the rows a rollup query returns", () => {
+    const table = {
+      chartType: "table" as const,
+      config: { subtotalKey: "level" },
+    };
+    const detail = { region: "EMEA", revenue: 10, level: 0 };
+
+    expect(
+      planPanelRender([detail, { region: null, revenue: 10, level: 1 }], table),
+    ).toMatchObject({ missingKeys: [], ignoredConfig: [] });
+    expect(
+      planPanelRender([{ region: "EMEA", revenue: 10 }], table).missingKeys,
+    ).toEqual(["level"]);
+    expect(planPanelRender([detail], table).ignoredConfig).toEqual([
+      expect.objectContaining({ key: "subtotalKey" }),
+    ]);
+    expect(planPanelRender([], table).ignoredConfig).toEqual([]);
+  });
+
   it("does not call a query that returned no rows missing anything", () => {
     const plan = planPanelRender([], {
       chartType: "line",
@@ -244,14 +263,16 @@ describe("unknownPanelConfigKeys", () => {
 
   it("accepts declared record SQL on supported charts and rejects malformed declarations", () => {
     const extra = { source: "bigquery", chartType: "bar" };
-    expect(
-      unknownPanelConfigKeys(
-        panel(
-          { drilldown: { sql: "SELECT record FROM events LIMIT 500" } },
-          extra,
+    for (const chartType of ["bar", "metric"]) {
+      expect(
+        unknownPanelConfigKeys(
+          panel(
+            { drilldown: { sql: "SELECT record FROM events LIMIT 500" } },
+            { ...extra, chartType },
+          ),
         ),
-      ),
-    ).toEqual([]);
+      ).toEqual([]);
+    }
     for (const drilldown of [
       {},
       { sql: " " },
@@ -744,7 +765,7 @@ describe("rolling-average hint by source", () => {
   const exampleIn = (message: string) =>
     /for example (.+?) AS value_4wk_avg/.exec(message)?.[1] ?? "";
   const query = (expression: string) =>
-    `SELECT date_trunc('week', timestamp) AS week, ${expression} AS value_4wk_avg FROM analytics_events GROUP BY 1`;
+    `SELECT date_trunc('week', timestamp::timestamptz) AS week, ${expression} AS value_4wk_avg FROM analytics_events GROUP BY 1`;
 
   it("recommends a window function the first-party SQL policy accepts", () => {
     const message = hintFor("first-party");

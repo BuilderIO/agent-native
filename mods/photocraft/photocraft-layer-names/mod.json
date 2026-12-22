@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "photocraft-layer-names",
+  "app": "photocraft",
+  "title": "Find and replace layer names",
+  "description": "Replace a phrase across selected layer names without changing the text on your canvas.",
+  "summary": "Rename selected layers while keeping the rest of each name.",
+  "base": "3d66f4ef4448acd3ff969884df052d4b8cacf2f7",
+  "version": 1,
+  "defaultOn": false,
+  "icon": "assets/icon.svg",
+  "promoTile": "assets/preview-1.webp",
+  "screenshots": ["assets/preview-1.webp", "assets/preview-2.webp"],
+  "author": "Agent Native",
+  "kind": "source",
+  "metadata": {
+    "intent": "Replace a case-sensitive phrase in the selected layer and group names. Show the match count and an example before applying. Reject empty names, stale selections and empty edits. Keep type content and pixels untouched. Check that one Undo restores every changed name."
+  }
+}

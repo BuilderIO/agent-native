@@ -48,6 +48,7 @@ const mocks = vi.hoisted(() => {
   const db = {
     select: vi.fn(() => fileSelectChain),
     update: vi.fn(() => updateChain),
+    insert: vi.fn(() => ({ values: vi.fn(async () => undefined) })),
     execute: vi.fn().mockResolvedValue({ rows: [] }),
     transaction: vi.fn(async (callback) => callback(db)),
   };

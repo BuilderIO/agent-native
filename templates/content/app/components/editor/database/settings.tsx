@@ -100,12 +100,7 @@ export type DatabaseSettingsPanel =
   | "group";
 
 type PendingSourceCandidate = {
-  sourceType:
-    | "mock-local"
-    | "builder-cms"
-    | "local-table"
-    | "notion-database"
-    | "analytics-panel";
+  sourceType: "mock-local" | "builder-cms" | "local-table" | "notion-database";
   sourceName: string;
   sourceTable: string;
   displayName: string;
@@ -1432,6 +1427,11 @@ function CanonicalKeyConfirmView({
           </span>
         </div>
         <div className="grid min-w-0 gap-1">
+          {suggestion.sampleMatches.some((sample) => sample.ambiguous) ? (
+            <p className="text-xs text-muted-foreground">
+              {dbText("sourceAmbiguousMatch")}
+            </p>
+          ) : null}
           {previewRows.map((row, index) => (
             <div
               key={index}

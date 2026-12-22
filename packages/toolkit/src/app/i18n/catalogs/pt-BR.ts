@@ -1501,6 +1501,8 @@ const messages: ToolkitAgentChatTranslation = {
     "Parei antes de repetir uma ação de gravação porque uma tentativa anterior pode já ter salvo alterações e não consegui confirmar o resultado. Verifique o que foi salvo antes de tentar novamente.",
   "errorMessages.runUnverified":
     "Este chat perdeu o acompanhamento do agente, que ainda pode estar em execução. Recarregue para ver o progresso.",
+  "errorMessages.credentialStoreLookupFailed":
+    "Não foi possível ler suas conexões salvas. Reconecte a conexão se o problema continuar.",
   "errorMessages.runSignedOut":
     "Você saiu da sua conta, então este chat não consegue acompanhar o agente. Entre novamente e recarregue.",
   "errorMessages.malformedRequestAttachment":
@@ -1525,6 +1527,10 @@ const messages: ToolkitAgentChatTranslation = {
   "errorMessages.providerTransientRejection":
     "O provedor de IA recusou temporariamente esta solicitação. Isso costuma se resolver em menos de um minuto — tente novamente.",
   "errorMessages.startNewChat": "Iniciar novo chat",
+  "errorMessages.outOfCreditsUntil":
+    "Você está sem créditos até {{time}}. Mensagens para o agente precisam de créditos.",
+  "errorMessages.workspaceOutOfCreditsUntil":
+    "Seu espaço de trabalho está sem créditos até {{time}}. O agente precisa de créditos para responder.",
   "errorMessages.addCreditsInBuilder": "Adicionar créditos no Builder",
   "feedback.inaccurate": "Impreciso",
   "feedback.keyboardHint": "{{shortcut}} Enter para enviar",
@@ -3263,6 +3269,8 @@ const messages: ToolkitAgentChatTranslation = {
     "Adicione um arquivo ZIP ou .skill por vez.",
   "settingsResources.skills.import.readFailed":
     "Não foi possível ler {{name}}.",
+  "settingsResources.skills.import.timedOut":
+    "A leitura demorou demais. Tente de novo ou use o link da pasta de uma única habilidade.",
   "settingsResources.skills.import.tooManyFiles":
     "São {{files}} arquivos, acima do limite de 300.",
   "settingsResources.skills.import.tooLarge":
@@ -4234,6 +4242,7 @@ const messages: ToolkitAgentChatTranslation = {
   "sqlDashboard.chartPointLimitNewest":
     "Mostrando os {{shown}} pontos mais recentes de {{total}}",
   "sqlDashboard.waterfallTotal": "Total",
+  "sqlDashboard.subtotalLabel": "Total",
   "sqlDashboard.waterfallSubtotal": "Subtotal",
   "sqlDashboard.waterfallIncrease": "Aumento",
   "sqlDashboard.waterfallDecrease": "Redução",
@@ -4250,6 +4259,11 @@ const messages: ToolkitAgentChatTranslation = {
   "sqlDashboard.rowsNotDrawnMissingEndpoint":
     "Linhas não desenhadas (sem colunas de origem e destino): {{formattedCount}}",
   "sqlDashboard.collapseDescription": "Recolher descrição",
+  "sqlDashboard.columnConditionalFormat": "Colorir pelo valor",
+  "sqlDashboard.columnConditionalFormatOff": "Desativado",
+  "sqlDashboard.columnConditionalFormatHigherBetter": "Maior é melhor",
+  "sqlDashboard.columnConditionalFormatLowerBetter": "Menor é melhor",
+  "sqlDashboard.columnConditionalFormatRules": "Regras personalizadas",
   "sqlDashboard.columnFormat": "Formato",
   "sqlDashboard.columnFormatCurrency": "Moeda",
   "sqlDashboard.columnFormatDate": "Data",
@@ -4264,6 +4278,7 @@ const messages: ToolkitAgentChatTranslation = {
   "sqlDashboard.columnShow": 'Mostrar "{{name}}"',
   "sqlDashboard.columnShowHidden": "Mostrar colunas ocultas",
   "sqlDashboard.drilldownChartPoints": "Pontos do gráfico",
+  "sqlDashboard.metricShowRows": "Mostrar os dados deste número",
   "sqlDashboard.drilldownNextPage": "Página seguinte dos pontos do gráfico",
   "sqlDashboard.drilldownPageRange": "Exibindo {{start}}–{{end}} de {{total}}",
   "sqlDashboard.drilldownPreviousPage": "Página anterior dos pontos do gráfico",

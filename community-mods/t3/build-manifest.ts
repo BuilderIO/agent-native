@@ -8,18 +8,34 @@ import { fileURLToPath } from "node:url";
 const directory = dirname(fileURLToPath(import.meta.url));
 const files: { path: string; size: number; sha: string }[] = [];
 
-for (const base of readdirSync(directory, { withFileTypes: true })) {
-  if (!base.isDirectory() || !/^[0-9a-f]{40}$/.test(base.name)) continue;
-  for (const name of readdirSync(join(directory, base.name)).sort()) {
-    if (!name.endsWith(".t3mod.json")) continue;
-    const bytes = readFileSync(join(directory, base.name, name));
+function collect(folder: string, allowCapability: boolean) {
+  for (const entry of readdirSync(join(directory, folder), {
+    withFileTypes: true,
+  })) {
+    const path = `${folder}/${entry.name}`;
+    // Old readers ignore nested paths even when they share the same app revision.
+    if (
+      allowCapability &&
+      entry.isDirectory() &&
+      entry.name === "guest-preview-picker-v1"
+    ) {
+      collect(path, false);
+      continue;
+    }
+    if (!entry.isFile() || !entry.name.endsWith(".t3mod.json")) continue;
+    const bytes = readFileSync(join(directory, path));
     // The app compares this with the git blob id of the file it downloads.
     const sha = createHash("sha1")
       .update(`blob ${bytes.length}\0`)
       .update(bytes)
       .digest("hex");
-    files.push({ path: `${base.name}/${name}`, size: bytes.length, sha });
+    files.push({ path, size: bytes.length, sha });
   }
+}
+
+for (const base of readdirSync(directory, { withFileTypes: true })) {
+  if (base.isDirectory() && /^[0-9a-f]{40}$/.test(base.name))
+    collect(base.name, true);
 }
 
 files.sort((a, b) => a.path.localeCompare(b.path));
