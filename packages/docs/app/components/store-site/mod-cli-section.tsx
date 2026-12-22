@@ -103,7 +103,7 @@ export function ModCliSection() {
             {t("store.cliBody")}
           </p>
           <Link
-            to={path("/docs/mod-cli")}
+            to={path("/docs/skills")}
             className="inline-flex items-center gap-2 text-[length:var(--b-t-paragraph-2)] font-medium text-[var(--b-text-primary)] underline-offset-4 hover:underline! focus-visible:underline!"
           >
             {t("store.cliSetup")}

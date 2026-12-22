@@ -720,7 +720,6 @@ const ptBR = {
     },
     storeName: "Loja",
     discover: "Descobrir",
-    appsAndMods: "Apps e mods",
     openInApp: "Abrir no aplicativo",
     openInAgentNative: "Abrir no Agent-Native",
     seeAllMods: "Ver todos os mods",
@@ -990,6 +989,7 @@ const ptBR = {
   },
   docs: {
     navigateAria: "Navegar pelos docs",
+    pages: "Páginas",
     onThisPage: "Nesta página",
     copyMarkdown: "Copiar doc como Markdown",
     copiedMarkdown: "Markdown copiado",
@@ -3546,7 +3546,10 @@ const ptBR = {
     },
   },
   nav: {
-    modCli: "CLI de mods e habilidades",
+    mods: "Mods",
+    cli: "CLI",
+    legacyApps: "Apps antigas",
+    headlessApps: "Apps sem interface",
     modStart: "Início rápido",
     modInstall: "Clonar e abrir apps",
     modStack: "Encontrar e combinar mods",
