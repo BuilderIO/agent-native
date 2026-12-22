@@ -47,53 +47,35 @@ describe("requestNetlifyApi", () => {
     }
   });
 
-  it("retries a rate-limited PUT with the same request body", async () => {
-    const originalFetch = globalThis.fetch;
-    const body = JSON.stringify({ key: "DATABASE_URL", values: [] });
-    let calls = 0;
-    globalThis.fetch = async (_url, options) => {
-      calls += 1;
-      assert.equal(options?.method, "PUT");
-      assert.equal(options?.body, body);
-      return calls === 1
-        ? new Response(null, {
-            status: 429,
-            headers: { "retry-after": "0" },
-          })
-        : new Response("ok", { status: 200 });
-    };
+  for (const method of ["PUT", "PATCH", "POST"]) {
+    it(`retries a rate-limited ${method} with the same request body`, async () => {
+      const originalFetch = globalThis.fetch;
+      const body = JSON.stringify({ key: "DATABASE_URL", values: [] });
+      let calls = 0;
+      globalThis.fetch = async (_url, options) => {
+        calls += 1;
+        assert.equal(options?.method, method);
+        assert.equal(options?.body, body);
+        return calls === 1
+          ? new Response(null, {
+              status: 429,
+              headers: { "retry-after": "0" },
+            })
+          : new Response("ok", { status: 200 });
+      };
 
-    try {
-      const response = await requestNetlifyApi("https://example.test", {
-        method: "PUT",
-        body,
-      });
-      assert.equal(response.status, 200);
-      assert.equal(calls, 2);
-    } finally {
-      globalThis.fetch = originalFetch;
-    }
-  });
-
-  it("does not retry rate-limited POST requests", async () => {
-    const originalFetch = globalThis.fetch;
-    let calls = 0;
-    globalThis.fetch = async () => {
-      calls += 1;
-      return new Response("rate limited", { status: 429 });
-    };
-
-    try {
-      const response = await requestNetlifyApi("https://example.test", {
-        method: "POST",
-      });
-      assert.equal(response.status, 429);
-      assert.equal(calls, 1);
-      assert.equal(await response.text(), "rate limited");
-    } finally {
-      globalThis.fetch = originalFetch;
-    }
-  });
+      try {
+        const response = await requestNetlifyApi("https://example.test", {
+          method,
+          body,
+        });
+        assert.equal(response.status, 200);
+        assert.equal(calls, 2);
+      } finally {
+        globalThis.fetch = originalFetch;
+      }
+    });
+  }
 
   it("retries transient server errors for idempotent deletes", async () => {
     const originalFetch = globalThis.fetch;

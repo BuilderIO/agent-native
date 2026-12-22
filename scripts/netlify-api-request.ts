@@ -31,13 +31,6 @@ export async function requestNetlifyApi(
   let rateLimitAttempts = 0;
   let deleteServerErrorAttempts = 0;
   const method = (options.method ?? "GET").toUpperCase();
-  const canRetryRateLimit = [
-    "GET",
-    "HEAD",
-    "OPTIONS",
-    "PUT",
-    "DELETE",
-  ].includes(method);
   while (true) {
     let response: Response;
     try {
@@ -63,12 +56,7 @@ export async function requestNetlifyApi(
       continue;
     }
     if (response.status === 429) {
-      if (
-        !canRetryRateLimit ||
-        rateLimitAttempts >= MAX_RATE_LIMIT_ATTEMPTS - 1
-      ) {
-        return response;
-      }
+      if (rateLimitAttempts >= MAX_RATE_LIMIT_ATTEMPTS - 1) return response;
 
       await response.arrayBuffer();
       const delay = retryDelayMilliseconds(response, rateLimitAttempts);
