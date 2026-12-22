@@ -6,7 +6,7 @@ export const relatedFeatures: Record<
   photoshop: {
     "open-psd": [
       "partial",
-      "Compositor’s PSD reader decoded 23 of the 26 files. It rejected all three 32-bit files.",
+      "We ran Compositor 2.1.1’s own PSD reader outside the app, and it handled 23 of the 26 files. It rejected all three 32-bit files.",
       "https://github.com/robbietilton/Compositor/blob/e2b9831308bbfbaa5cd955f1e86c9e56e61139ba/Compositor/IO/PSD/PSDReader.swift#L29-L49",
     ],
     masks: [

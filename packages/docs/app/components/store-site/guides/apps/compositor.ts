@@ -79,7 +79,7 @@ export const compositor: AppGuide = {
   takeaway:
     "**Compositor makes sense for Mac users who design their own graphics.** For a podcast cover or tour poster, you can keep one editable project and export a fresh image for each release. We’d steer clear of Compositor for client PSDs. Even when every layer was present, the color or lettering could change enough to spoil the design.",
   feedback:
-    "Compositor has no overall grade yet. We timed opening a PSD and writing a PNG, but not saving or blur, so we can’t grade its performance. Its PSD reader decoded 23 of 26 files, but we haven’t compared all those images with Photoshop’s output. That leaves compatibility ungraded too.",
+    "Compositor has no overall grade yet. We timed opening a PSD and writing a PNG, but not saving or blur, so we can’t grade its performance. We ran Compositor 2.1.1’s own PSD reader outside the app, and it handled 23 of 26 files. We haven’t compared all those images with Photoshop’s output. That leaves compatibility ungraded too.",
   original: "photoshop",
   performanceText: {
     scope:
@@ -87,6 +87,30 @@ export const compositor: AppGuide = {
   },
   performance:
     "Compositor took 1.2 seconds to import the layered file, about three times as long as Photoshop. Both wrote identical PNG pixels in under half a second.",
+  stories: [
+    {
+      kind: "story",
+      id: "connecting-chatgpt-or-claude",
+      heading: "Connecting ChatGPT or Claude",
+      blocks: [
+        {
+          text: [
+            "Compositor can connect to ChatGPT and Claude, so it has ",
+            {
+              text: "permission to change ChatGPT’s settings folder and read some of Claude’s settings",
+              href: "https://github.com/robbietilton/Compositor/blob/v2.1.1/Config/Compositor.entitlements",
+            },
+            ". That’s for the ",
+            {
+              text: "Connect buttons in Settings",
+              href: "https://github.com/robbietilton/Compositor/blob/v2.1.1/docs/mcp.md",
+            },
+            ".",
+          ],
+        },
+      ],
+    },
+  ],
   studies: {
     "color-adjustments": {
       heading: "Color adjustments",

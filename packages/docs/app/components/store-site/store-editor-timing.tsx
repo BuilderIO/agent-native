@@ -363,7 +363,7 @@ export const sampleFindings = {
   poster:
     "All three editors kept the Riviera poster’s five layers separate. You can move the sun independently of the hills. The original lettering is part of an image, so even in Photoshop you need to replace it to change the title.",
   decoder:
-    "Compositor’s standalone PSD reader decoded 23 of 26 files. It rejected all three 32-bit files. That check stopped before displaying the files. We tested the Mac app separately with a 340 MB PSD.",
+    "We ran Compositor 2.1.1’s own PSD reader outside the app, and it handled 23 of 26 files. It rejected all three 32-bit files. That check stopped before displaying the files. We tested the Mac app separately with a 340 MB PSD.",
   figcraft:
     "The FigCraft browser editor couldn’t open the 85.7 MB Nuxt UI design kit.",
   pencil:
