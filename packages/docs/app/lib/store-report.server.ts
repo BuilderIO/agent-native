@@ -1,3 +1,4 @@
+import { alternativesGuide } from "../components/store-site/guides";
 import {
   alternatives,
   type Comparison,
@@ -7,12 +8,12 @@ import {
   communitySample,
   communityScore,
   benchmarkFeedback,
-  isSupportSource,
 } from "../components/store-site/store-community-data";
 import { appGroups, groupForApp } from "../components/store-site/store-content";
 import { speedRatios } from "../components/store-site/store-fieldwork";
 import { performanceReading } from "../components/store-site/store-performance-reading";
 import { featureReport } from "../components/store-site/store-photo-report-data";
+import { comparesFiles } from "../components/store-site/store-scoring";
 import en from "../i18n/en-US";
 import { storeFieldwork } from "./store-fieldwork.server";
 
@@ -138,7 +139,6 @@ function summarize(name: string, guides: Guide[]) {
     addFeedback(totals, feedback);
     if (!includeInSplit) continue;
     for (const source of sources) {
-      if (isSupportSource(source.label)) continue;
       const forum = forums.find((f) => f.label === source.label);
       if (!forum) continue;
       const group = original ? forum.original : forum.alternative;
@@ -148,8 +148,7 @@ function summarize(name: string, guides: Guide[]) {
     const side = original ? originalFeedback : alternativeFeedback;
     side.soleProduct = side.products === 0 ? product : "";
     side.products++;
-    for (const { label, counts } of sources) {
-      if (isSupportSource(label)) continue;
+    for (const { counts } of sources) {
       side.positive += counts[0];
       side.mixed += counts[1];
       side.negative += counts[2];
@@ -218,14 +217,19 @@ export function guideScores(guide: Comparison) {
     const app = guide.apps.find(
       (a) => a.name === row.app || a.name === row.app + " Browser",
     );
-    if (!app) return [];
+    const outside = alternativesGuide(guide.slug)?.outside?.find(
+      ({ name }) => name === row.app,
+    );
+    const id = app?.id ?? outside?.id;
+    if (!id) return [];
     const sources = products[index]?.sources ?? [];
     const feedback = benchmarkFeedback(sources);
     return [
       {
         ...row,
         category,
-        id: app.id,
+        id,
+        outside: Boolean(outside),
         slug: guide.slug,
         original: guide.name,
         performance: ratio ? 100 / ratio : null,
@@ -247,6 +251,7 @@ export function guideScores(guide: Comparison) {
   const originalScores = {
     performance: ratio ? 100 / ratio : null,
     feedback: benchmarkFeedback(products.at(original)?.sources ?? []).score,
+    compares: comparesFiles(guide.slug),
   };
   return { rows, fieldwork, grid, original, originalScores };
 }
@@ -254,8 +259,11 @@ export function guideScores(guide: Comparison) {
 export function benchmarkRows() {
   return alternatives.flatMap((guide) =>
     guideScores(guide).rows.filter(
-      ({ category, id }) =>
-        category !== "other" && id !== "univer" && id !== "openslide",
+      ({ category, id, outside }) =>
+        !outside &&
+        category !== "other" &&
+        id !== "univer" &&
+        id !== "openslide",
     ),
   );
 }

@@ -1,3 +1,4 @@
+import { outsideApp } from "./guides";
 import { alternatives } from "./store-alternatives-data";
 import { pilotIds, productIcon } from "./store-community-data";
 import { storeApps } from "./store-content";
@@ -24,13 +25,16 @@ export function EditorLabel({
     (a) => a.name === product || a.name === product + " Browser",
   );
   const guide = alternatives.find((g) => g.name === product);
+  const outside = outsideApp(product);
   const icon = id
     ? productIcon(id)
     : app
       ? "icons/" + app.icon
       : guide
         ? "brands/" + guide.slug + ".png"
-        : undefined;
+        : outside
+          ? "icons/" + outside.icon
+          : undefined;
   if (!icon) return <span>{label}</span>;
   const size = compact ? 16 : 20;
   return (

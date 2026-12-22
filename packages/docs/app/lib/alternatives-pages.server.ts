@@ -8,7 +8,14 @@ import {
   benchmarkMethodology,
   codingStudy,
 } from "../components/store-site/benchmark-pages";
-import { reviews, originalGuide } from "../components/store-site/guides";
+import {
+  alternativesGuide,
+  inPageOrder,
+  originalGuide,
+  outsideApp,
+  productText,
+  reviews,
+} from "../components/store-site/guides";
 import { studyMarkdown } from "../components/store-site/guides/markdown";
 import { additionalFeatures } from "../components/store-site/store-additional-features-data";
 import { alternatives } from "../components/store-site/store-alternatives-data";
@@ -76,6 +83,7 @@ import { recommendations } from "../components/store-site/store-recommendations"
 import { reviewCopy } from "../components/store-site/store-review-data";
 import {
   appValues,
+  gradeCoverage,
   gradesMarkdown,
   originalValues,
 } from "../components/store-site/store-scoring";
@@ -249,11 +257,8 @@ function pilotFeedback(names: readonly string[]): Feedback[] {
     const sample = communitySample(id);
     return [
       {
+        ...sample,
         name,
-        sources: sample.sources,
-        href: sample.href,
-        love: sample.love,
-        miss: sample.miss,
         period: "",
       },
     ];
@@ -284,8 +289,17 @@ export function buildAlternativesPages(
       const report =
         locale === "en-US" && guide ? guideScores(guide) : undefined;
       const fieldwork = report?.fieldwork;
+      const results = (report?.rows ?? []).map((row) => ({
+        ...guideScore(row),
+        row,
+      }));
+      const coverage = gradeCoverage([
+        originalValues(report?.originalScores),
+        ...results.map(appValues),
+      ]);
       const slug = locale === "en-US" ? guide?.slug : undefined;
       const original = originalGuide(slug);
+      const words = slug ? alternativesGuide(slug) : undefined;
       const trial = slug ? comparisonTrial(slug) : undefined;
       const diagram = messages[locale].alternatives.diagram;
       const sample = (label: string, file: string) =>
@@ -333,25 +347,28 @@ export function buildAlternativesPages(
                   ? [
                       "### " + guide.name,
                       "",
-                      ...gradesMarkdown(originalValues(report.originalScores)),
+                      ...gradesMarkdown(
+                        originalValues(report.originalScores),
+                        coverage.shown,
+                      ),
                       "",
                     ]
                   : []),
-                ...(report?.rows.flatMap((row) => {
-                  const result = guideScore(row);
+                ...results.flatMap(({ row, ...result }) => {
                   const { compatibility } = result;
                   return [
                     "### " +
                       link(
                         row.app,
-                        url(
-                          slug === "photoshop"
-                            ? benchmarkHref(row)
-                            : "/apps/store/" + row.id + "/",
-                        ),
+                        outsideApp(row.app)?.href ??
+                          url(
+                            slug === "photoshop"
+                              ? benchmarkHref(row)
+                              : "/apps/store/" + row.id + "/",
+                          ),
                       ),
                     "",
-                    ...gradesMarkdown(appValues(result)),
+                    ...gradesMarkdown(appValues(result), coverage.shown),
                     "- Feature checks · " +
                       row.supported +
                       " supported, " +
@@ -376,7 +393,8 @@ export function buildAlternativesPages(
                       : []),
                     "",
                   ];
-                }) ?? []),
+                }),
+                ...(coverage.note ? [coverage.note, ""] : []),
                 link(
                   benchmarkMethodology.title,
                   url(benchmarkMethodology.path),
@@ -394,7 +412,29 @@ export function buildAlternativesPages(
                 "",
               ]
             : []),
-          ...items.flatMap((item) => {
+          ...(slug && words
+            ? [
+                { id: "original", name: guide?.name ?? "", href: undefined },
+                ...inPageOrder(slug, [
+                  ...(guide?.apps ?? []).map(({ id, name }) => ({
+                    id,
+                    name,
+                    href: url("/apps/store/" + id + "/"),
+                  })),
+                  ...(words.outside ?? []),
+                ]),
+              ].flatMap(({ id, name, href }) => {
+                const text = productText(words, id);
+                return [
+                  "### " + (href ? link(name, href) : name),
+                  "",
+                  ...[text?.intro, text?.unique, text?.good, text?.bad].flatMap(
+                    (line) => (line ? [line, ""] : []),
+                  ),
+                ];
+              })
+            : []),
+          ...(words ? [] : items).flatMap((item) => {
             const app = guide?.apps.find((entry) => entry.name === item.name);
             const option = app && reading?.options[app.id];
             return [
@@ -502,23 +542,14 @@ export function buildAlternativesPages(
             ? [
                 "## User feedback",
                 "",
-                "These public discussions are a sample. Issue trackers tend to overrepresent problems.",
-                "",
-                ...feedback.flatMap(
-                  ({ name, href, period, sources, ...text }) => [
-                    "### " + link(name, href) + (period ? " · " + period : ""),
-                    "",
-                    feedbackMarkdown(text),
-                    "",
-                    ...sources.map(
-                      ({ label, counts: [positive, mixed, negative] }) => {
-                        const total = positive + mixed + negative;
-                        return `- ${label} · ${total} ${total === 1 ? "report" : "reports"} · ${positive} positive, ${mixed} mixed, ${negative} negative`;
-                      },
-                    ),
-                    "",
-                  ],
-                ),
+                ...feedback.flatMap((item) => [
+                  "### " +
+                    (item.href ? link(item.name, item.href) : item.name) +
+                    (item.period ? " · " + item.period : ""),
+                  "",
+                  feedbackMarkdown(item),
+                  "",
+                ]),
                 dataDate("sentiment"),
                 "",
               ]
