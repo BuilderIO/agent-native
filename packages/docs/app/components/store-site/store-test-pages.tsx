@@ -14,6 +14,7 @@ function AppsRoute() {
   return params.get("tab") === "mods" ? <StoreModsPage /> : <StoreApps />;
 }
 
+// i18n-ignore: test-only button, never rendered on the site
 const browserBack = "Browser back";
 
 function BrowserBack() {

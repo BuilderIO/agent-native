@@ -48,10 +48,14 @@ function pageScroller(element: HTMLElement) {
     : scroller;
 }
 
-// See all removes the link that had focus, so continue at the shelf's heading.
-export function focusShelf(id: string) {
-  if (document.activeElement !== document.body) return;
-  document.getElementById("category-" + id)?.focus({ preventScroll: true });
+// A category page is shorter than the shelves it was opened from. Bring its
+// heading into view, and continue there when the link that had focus is gone.
+export function showShelf(id: string) {
+  const heading = document.getElementById("category-" + id);
+  if (!heading) return;
+  heading.scrollIntoView({ block: "nearest" });
+  if (document.activeElement === document.body)
+    heading.focus({ preventScroll: true });
 }
 
 // Return to the same shelf, and the same place in its row, after See all.

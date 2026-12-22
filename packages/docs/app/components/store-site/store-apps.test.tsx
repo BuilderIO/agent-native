@@ -9,7 +9,7 @@ import {
 } from "@testing-library/react";
 import { renderToString } from "react-dom/server";
 import { Link, MemoryRouter, Route, Routes, useNavigate } from "react-router";
-import { afterEach, expect, it, onTestFinished, vi } from "vitest";
+import { afterEach, beforeEach, expect, it, onTestFinished, vi } from "vitest";
 
 import frFR from "../../i18n/fr-FR";
 import { ShellSettledProvider } from "../../shell-ready";
@@ -44,6 +44,10 @@ vi.mock("@agent-native/core/client/i18n", async (original) => ({
 }));
 
 afterEach(cleanup);
+// jsdom has no layout or scrolling methods.
+beforeEach(() => {
+  HTMLElement.prototype.scrollIntoView = vi.fn();
+});
 
 function mockRailScrolling() {
   onTestFinished(() => {
@@ -437,6 +441,7 @@ it("leads Discover with apps and links directly into a category", () => {
   );
   fireEvent.click(link);
   // oracle-change: See all opens a page with only this category.
+  expect(HTMLElement.prototype.scrollIntoView).toHaveBeenCalled();
   const region = screen.getByRole("region", { name: "store.creative" });
   expect(picks(region)).toEqual(creativePicks);
   expect(document.activeElement).toBe(region.querySelector("h2"));

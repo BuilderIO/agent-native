@@ -13,7 +13,7 @@ import { GuideLinks } from "./store-alternatives";
 import { alternativesForApp } from "./store-alternatives-data";
 import { appDescriptions, appHighlights } from "./store-app-descriptions";
 import {
-  focusShelf,
+  showShelf,
   shelfLink,
   StoreFilters,
   storeMuted,
@@ -135,7 +135,7 @@ export function StoreApps() {
     : overview.shelves;
   const shelf = term ? undefined : category?.id;
   useLayoutEffect(() => {
-    if (shelf) focusShelf(shelf);
+    if (shelf) showShelf(shelf);
   }, [shelf]);
   const large = shelves.filter(({ tiles }) => tiles.length > 0);
   const small = shelves.filter(({ tiles }) => !tiles.length);

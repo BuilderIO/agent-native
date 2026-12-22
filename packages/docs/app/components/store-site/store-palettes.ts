@@ -23,6 +23,8 @@ function colors(
     tone,
     style: {
       color,
+      // Keeps the dark text readable until the gradient's stylesheet arrives.
+      backgroundColor: day[0],
       "--day-a": day[0],
       "--day-b": day[1],
       "--day-c": day[2],

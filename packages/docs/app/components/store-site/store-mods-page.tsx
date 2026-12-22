@@ -5,7 +5,7 @@ import { useSearchParams } from "react-router";
 import { useShellSettled } from "../../shell-ready";
 import { GridInner, PageSection } from "../website-redesign/page-grid";
 import {
-  focusShelf,
+  showShelf,
   StoreFilters,
   storeMuted,
   storePanel,
@@ -50,7 +50,7 @@ export function StoreModsPage() {
   useLayoutEffect(() => {
     if (!target) return;
     document.getElementById(browseId)?.scrollIntoView({ block: "start" });
-    focusShelf(target);
+    showShelf(target);
   }, [target, settled]);
   const search = (
     <StoreSearchBox
