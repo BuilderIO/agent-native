@@ -1054,7 +1054,7 @@ const esES = {
     ordersPhoneAlt: "Los mismos pedidos de tartas en un móvil.",
     waysTitle: "Tres formas de tener la app que quieres",
     waysBody:
-      "Las apps y los mods de la Tienda se abren en nuestra app de escritorio. Lo que creas con el framework es tu propia app web y se abre en cualquier navegador.",
+      "Las apps y los mods de la Tienda se abren en nuestra app de escritorio. Tu propia app se abre en cualquier navegador.",
     appsTitle: "Consigue una app",
     appsBody:
       "Lista para usar. La mayoría son proyectos de código abierto que ya existían, no hechos con este framework.",

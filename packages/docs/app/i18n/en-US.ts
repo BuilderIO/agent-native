@@ -1052,7 +1052,7 @@ const enUS = {
     ordersPhoneAlt: "The same cake orders on a phone.",
     waysTitle: "Three ways to get the app you want",
     waysBody:
-      "Store apps and mods open in our desktop app. What you build with the framework is your own web app, and it opens in any browser.",
+      "Store apps and mods open in our desktop app. Your own app opens in any browser.",
     appsTitle: "Get an app",
     appsBody:
       "Ready to use. Most are existing open-source projects, not made with this framework.",

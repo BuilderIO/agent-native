@@ -1050,7 +1050,7 @@ const ptBR = {
     ordersPhoneAlt: "Os mesmos pedidos de bolo em um celular.",
     waysTitle: "Três jeitos de ter o app que você quer",
     waysBody:
-      "Os apps e mods da Loja abrem no nosso app para computador. O que você cria com o framework é o seu próprio app web, que abre em qualquer navegador.",
+      "Os apps e mods da Loja abrem no nosso app para computador. O seu próprio app abre em qualquer navegador.",
     appsTitle: "Baixe um app",
     appsBody:
       "Pronto para usar. A maioria são projetos de código aberto que já existiam, não feitos com este framework.",

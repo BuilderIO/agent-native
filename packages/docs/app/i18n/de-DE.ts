@@ -1053,7 +1053,7 @@ const deDE = {
     ordersPhoneAlt: "Dieselben Tortenbestellungen auf einem Smartphone.",
     waysTitle: "Drei Wege zur App, die du willst",
     waysBody:
-      "Apps und Mods aus dem Store öffnest du in unserer Desktop-App. Was du mit dem Framework baust, ist deine eigene Web-App, und sie läuft in jedem Browser.",
+      "Apps und Mods aus dem Store öffnest du in unserer Desktop-App. Deine eigene App öffnet sich in jedem Browser.",
     appsTitle: "App holen",
     appsBody:
       "Sofort einsatzbereit. Die meisten sind bestehende Open-Source-Projekte, die nicht mit diesem Framework gebaut sind.",

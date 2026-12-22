@@ -38,7 +38,7 @@ const installCommand = "npx @agent-native/core@latest create my-app";
 const shotFrame =
   "border border-solid border-[var(--b-border-default)] shadow-xl";
 const sectionTitle =
-  "m-0 text-balance text-[clamp(28px,3.2vw,44px)] font-medium leading-[1.1] tracking-[-0.035em]";
+  "m-0 text-balance text-[clamp(26px,2.6vw,36px)] font-medium leading-[1.1] tracking-[-0.035em]";
 
 const paint = (
   swatch: Omit<TileTheme, "finish">,
@@ -87,7 +87,7 @@ function Hero() {
   const t = useT();
   const { locale } = useLocale();
   return (
-    <div className="grid items-center gap-x-12 gap-y-9 lg:grid-cols-2">
+    <div className="grid items-center gap-x-12 gap-y-9 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
       <div className="flex flex-col items-start gap-5">
         <h1 className="m-0 text-balance text-[clamp(42px,5.4vw,76px)] font-medium leading-[1.05] tracking-[-0.04em]">
           {t("frameworkPage.title")}
@@ -119,23 +119,23 @@ function Hero() {
         </div>
       </div>
       <figure className="m-0 flex flex-col gap-3">
-        <div className="relative pb-6 ps-[14%]">
+        <div dir="ltr" className="relative pb-8 ps-[22.5%]">
           <Picture
             hero
             name="orders"
             width={1920}
-            height={1125}
-            sizes="(min-width: 1024px) 540px, 80vw"
+            height={1046}
+            sizes="(min-width: 1024px) 510px, 72vw"
             alt={t("frameworkPage.ordersAlt")}
             className={`rounded-xl ${shotFrame}`}
           />
-          <div className="absolute bottom-0 start-0 w-[23%]">
+          <div className="absolute bottom-0 start-0 w-[24%]">
             <Picture
               hero
               name="orders-phone"
               width={780}
               height={1500}
-              sizes="(min-width: 1024px) 150px, 23vw"
+              sizes="(min-width: 1024px) 155px, 24vw"
               alt={t("frameworkPage.ordersPhoneAlt")}
               className={`rounded-[clamp(10px,1.4vw,18px)] ${shotFrame}`}
             />
@@ -266,8 +266,8 @@ function Ways() {
           >
             <StoreScreenshot
               hero
-              src={art + "orders-960.webp"}
-              srcSet={smallerCopies(art + "orders.webp", 1920)}
+              src={art + "orders-close-960.webp"}
+              srcSet={smallerCopies(art + "orders-close.webp", 1264)}
               sizes={sizes}
               alt=""
               className={crop}
@@ -352,7 +352,7 @@ function ChangeOnce() {
             ))}
           </div>
         </div>
-        <div className="relative pe-[7%] pb-[6%]">
+        <div dir="ltr" className="relative ps-[5%] pb-[6%]">
           <Picture
             name="orders-after"
             width={1920}
@@ -361,7 +361,7 @@ function ChangeOnce() {
             alt={t("frameworkPage.afterDesktopAlt")}
             className="rounded-xl shadow-xl"
           />
-          <div className="absolute bottom-0 end-0 w-[21%]">
+          <div className="absolute bottom-0 start-0 w-[21%]">
             <Picture
               name="orders-after-phone"
               width={780}
@@ -379,15 +379,16 @@ function ChangeOnce() {
 
 function Panel({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <div className="flex flex-col gap-4 rounded-2xl border border-solid border-[var(--b-border-default)] bg-[var(--b-bg-raised)] p-6">
+    <div className="flex h-full flex-col gap-4 rounded-2xl border border-solid border-[var(--b-border-default)] bg-[var(--b-bg-raised)] p-6">
       <h3 className="m-0 text-base font-semibold">{label}</h3>
       {children}
     </div>
   );
 }
 
+const actionDescription = "Move a cake order to To bake, Decorating or Ready."; // i18n-ignore: code sample
 const actionCode = `export default defineAction({
-  description: "Move a cake order to To bake, Decorating or Ready.",
+  description: "${actionDescription}",
   schema: z.object({ id: z.string(), stage: z.enum(stages) }),
   run: ({ id, stage }) => moveOrder(id, stage),
 });`;
@@ -399,52 +400,54 @@ function TwoWays() {
       title={t("frameworkPage.agentsTitle")}
       body={t("frameworkPage.agentsBody")}
     >
-      <div className="grid gap-4 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-        <div className="flex flex-col gap-4">
-          <Panel label={t("frameworkPage.youPress")}>
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <Panel label={t("frameworkPage.youPress")}>
+          <div dir="ltr" className="relative mx-auto w-full max-w-[380px]">
             <Picture
               name="order-after"
               {...cardSize.after}
-              sizes="(min-width: 1024px) 380px, 80vw"
+              sizes="380px"
               alt={t("frameworkPage.youPressAlt")}
-              className="mx-auto max-w-[380px]"
+            />
+            <span
+              aria-hidden
+              className="absolute start-[88.3%] top-[83%] size-9 -translate-1/2 rounded-full border-[3px] border-solid border-[#2563eb]"
+            />
+          </div>
+        </Panel>
+        <Panel label={t("frameworkPage.youAsk")}>
+          <div className="flex flex-col gap-3">
+            <Ask>{t("frameworkPage.moveAsk")}</Ask>
+            <p className="m-0 w-fit max-w-[92%] rounded-[20px] rounded-es-md bg-[color-mix(in_srgb,currentColor_9%,transparent)] px-4 py-2.5 text-pretty text-base leading-snug">
+              {t("frameworkPage.moveReply")}
+            </p>
+          </div>
+        </Panel>
+        <div className="max-lg:order-1 md:max-lg:col-span-2 lg:col-span-2">
+          <Panel label={t("frameworkPage.codeTitle")}>
+            <p className="m-0 text-pretty text-base leading-snug text-[var(--b-text-secondary)]">
+              {t("frameworkPage.codeBody")}
+            </p>
+            <pre
+              dir="ltr"
+              className="m-0 overflow-x-auto rounded-xl border border-solid border-[var(--b-border-default)] bg-[var(--b-bg-inset)] p-5 text-start font-[family-name:var(--b-font-mono)] text-sm leading-6"
+            >
+              <code>{actionCode}</code>
+            </pre>
+          </Panel>
+        </div>
+        <div className="md:max-lg:col-span-2 lg:col-start-3 lg:row-span-2 lg:row-start-1">
+          <Panel label={t("frameworkPage.sameResult")}>
+            <Picture
+              name="orders-ready"
+              width={646}
+              height={1090}
+              sizes="360px"
+              alt={t("frameworkPage.sameResultAlt")}
+              className="mx-auto max-w-[360px] rounded-xl"
             />
           </Panel>
-          <Panel label={t("frameworkPage.youAsk")}>
-            <div className="flex flex-col gap-3">
-              <Ask>{t("frameworkPage.moveAsk")}</Ask>
-              <p className="m-0 w-fit max-w-[92%] rounded-[20px] rounded-es-md bg-[color-mix(in_srgb,currentColor_9%,transparent)] px-4 py-2.5 text-pretty text-base leading-snug">
-                {t("frameworkPage.moveReply")}
-              </p>
-            </div>
-          </Panel>
         </div>
-        <Panel label={t("frameworkPage.sameResult")}>
-          <Picture
-            name="orders-ready"
-            width={1290}
-            height={1080}
-            sizes="(min-width: 1024px) 640px, 80vw"
-            alt={t("frameworkPage.sameResultAlt")}
-            className="rounded-xl"
-          />
-        </Panel>
-      </div>
-      <div className="grid items-center gap-x-10 gap-y-5 rounded-2xl border border-solid border-[var(--b-border-default)] bg-[var(--b-bg-raised)] p-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-        <div className="flex flex-col gap-2">
-          <h3 className="m-0 text-xl font-semibold tracking-[-0.02em]">
-            {t("frameworkPage.codeTitle")}
-          </h3>
-          <p className="m-0 text-pretty text-base leading-snug text-[var(--b-text-secondary)]">
-            {t("frameworkPage.codeBody")}
-          </p>
-        </div>
-        <pre
-          dir="ltr"
-          className="m-0 overflow-x-auto rounded-xl border border-solid border-[var(--b-border-default)] bg-[var(--b-bg-inset)] p-5 text-start font-[family-name:var(--b-font-mono)] text-sm leading-6"
-        >
-          <code>{actionCode}</code>
-        </pre>
       </div>
     </Section>
   );
@@ -483,9 +486,9 @@ const builtApps = [
   {
     id: "mail",
     name: "Mail", // i18n-ignore: product name
-    image: "/store-preview/apps/mail.webp",
-    width: 1440,
-    height: 900,
+    image: art + "mail.webp",
+    width: 840,
+    height: 525,
     theme: paint(palette.blue, "silk"),
     early: true,
   },
@@ -493,8 +496,8 @@ const builtApps = [
     id: "calendar",
     name: "Calendar", // i18n-ignore: product name
     image: art + "calendar.webp",
-    width: 1860,
-    height: 1045,
+    width: 1160,
+    height: 725,
     theme: paint(palette.coral, "sorbet"),
     early: true,
   },
@@ -546,10 +549,24 @@ function CopyRow({
   const [copied, setCopied] = useState(false);
   const Icon = copied ? IconCheck : IconCopy;
   return (
-    <div className="flex items-start gap-3 rounded-xl border max-sm:flex-col border-solid border-[var(--b-border-default)] bg-[var(--b-bg-inset)] p-4">
+    <div
+      className={`flex items-start gap-3 rounded-xl border border-solid ${multiline ? "flex-col" : "max-sm:flex-col"} border-[var(--b-border-default)] bg-[var(--b-bg-inset)] p-4`}
+    >
       {multiline ? (
-        <p className="m-0 min-w-0 flex-1 text-pretty text-base leading-snug">
-          {text}
+        <p className="m-0 min-w-0 text-pretty text-base leading-relaxed">
+          {text.split(/(https:[!-~]+)/).map((part, index) =>
+            index % 2 ? (
+              <span
+                key={part}
+                dir="ltr"
+                className="font-[family-name:var(--b-font-mono)] text-[13px] [overflow-wrap:anywhere] sm:inline-block"
+              >
+                {part}
+              </span>
+            ) : (
+              part
+            ),
+          )}
         </p>
       ) : (
         <code
@@ -656,7 +673,7 @@ export function FrameworkPage() {
   return (
     <div className="builder-brand-tokens font-[family-name:var(--b-font-sans)] text-[var(--b-text-primary)]">
       <PageSection gridLines="edges">
-        <GridInner className={storePanel + " gap-20!"}>
+        <GridInner className={storePanel + " gap-16!"}>
           <Hero />
           <Ways />
           <ChangeOnce />

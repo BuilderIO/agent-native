@@ -1068,7 +1068,7 @@ const frFR = {
     ordersPhoneAlt: "Les mêmes commandes de gâteaux sur un téléphone.",
     waysTitle: "Trois façons d’avoir l’application que tu veux",
     waysBody:
-      "Les applications et les mods de la Boutique s’ouvrent dans notre application de bureau. Ce que tu crées avec le framework est ta propre application web, et elle s’ouvre dans n’importe quel navigateur.",
+      "Les applications et les mods de la Boutique s’ouvrent dans notre application de bureau. Ta propre application s’ouvre dans n’importe quel navigateur.",
     appsTitle: "Obtenir une application",
     appsBody:
       "Prête à l’emploi. La plupart sont des projets open source existants, qui n’ont pas été créés avec ce framework.",
