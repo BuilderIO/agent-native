@@ -45,6 +45,7 @@ export {
   MCP_APP_REQUEST_ORIGIN_CSP_SOURCE,
   type EmbedAppDisplay,
   type EmbedAppOptions,
+  type EmbedResultViewOptions,
 } from "./embed-app.js";
 export {
   embedRoute,
@@ -58,6 +59,7 @@ export {
   MCP_SKILLS_EXTENSION_ID,
   buildSkill,
   getBuiltinMcpSkill,
+  withMcpSkillsPointer,
   type BuiltMcpSkill,
   type McpBuiltinSkillId,
   type McpSkillAuthContext,

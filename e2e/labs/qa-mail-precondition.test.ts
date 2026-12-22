@@ -1,21 +1,21 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-async function loadPrecondition() {
-  const precondition = await import("./qa-mail-precondition.ts").catch(
-    () => null,
-  );
-  assert.ok(precondition, "Mail precondition helper must be available");
-  return precondition;
-}
+import {
+  assertMailConnected,
+  MailPreconditionStateUnreadableError,
+  mailContentTarget,
+} from "./qa-mail-precondition.ts";
 
+type MailPage = Parameters<typeof assertMailConnected>[0];
+type MailLocator = ReturnType<MailPage["locator"]>;
 type MailState = "connected" | "disconnected" | "unreadable";
 
 function mailPage(state: MailState) {
   let waits = 0;
   const locator = (visible: boolean) => ({
-    or(other: ReturnType<typeof locator>) {
-      return locator(visible || other.visible);
+    or(other: MailLocator): MailLocator {
+      return locator(visible || ("visible" in other && other.visible === true));
     },
     first() {
       return this;
@@ -42,12 +42,11 @@ function mailPage(state: MailState) {
   };
 }
 
-test("reports a disconnected mailbox before a row assertion can time out", async () => {
-  const { assertMailConnected } = await loadPrecondition();
+await test("reports a disconnected mailbox before a row assertion can time out", async () => {
   const page = mailPage("disconnected");
   await assert.rejects(
     assertMailConnected(
-      page as never,
+      page,
       "mail-2",
       { expectVisible: "[data-mail-row-index], [data-inbox-thread-id]" },
       20_000,
@@ -57,12 +56,11 @@ test("reports a disconnected mailbox before a row assertion can time out", async
   assert.equal(page.waits(), 1);
 });
 
-test("allows a visible row for a connected mailbox", async () => {
-  const { assertMailConnected } = await loadPrecondition();
+await test("allows a visible row for a connected mailbox", async () => {
   const page = mailPage("connected");
   assert.equal(
     await assertMailConnected(
-      page as never,
+      page,
       "mail-2",
       { expectVisible: "[data-mail-row-index]" },
       20_000,
@@ -71,12 +69,11 @@ test("allows a visible row for a connected mailbox", async () => {
   );
 });
 
-test("detects row selectors with attribute values", async () => {
-  const { assertMailConnected } = await loadPrecondition();
+await test("detects row selectors with attribute values", async () => {
   const page = mailPage("disconnected");
   await assert.rejects(
     assertMailConnected(
-      page as never,
+      page,
       "mail-2",
       { expectVisible: '[data-mail-row-index="0"]' },
       20_000,
@@ -85,13 +82,11 @@ test("detects row selectors with attribute values", async () => {
   );
 });
 
-test("keeps unreadable mailbox state distinct from disconnected", async () => {
-  const { assertMailConnected, MailPreconditionStateUnreadableError } =
-    await loadPrecondition();
+await test("keeps unreadable mailbox state distinct from disconnected", async () => {
   const page = mailPage("unreadable");
   await assert.rejects(
     assertMailConnected(
-      page as never,
+      page,
       "mail-2",
       { expectVisible: "[data-mail-row-index]" },
       20_000,
@@ -100,12 +95,11 @@ test("keeps unreadable mailbox state distinct from disconnected", async () => {
   );
 });
 
-test("does not intercept an explicit disconnected-state assertion", async () => {
-  const { assertMailConnected } = await loadPrecondition();
+await test("does not intercept an explicit disconnected-state assertion", async () => {
   const page = mailPage("disconnected");
   assert.equal(
     await assertMailConnected(
-      page as never,
+      page,
       "mail-2",
       { expectVisible: "text=Gmail is not connected" },
       20_000,
@@ -115,12 +109,11 @@ test("does not intercept an explicit disconnected-state assertion", async () => 
   assert.equal(page.waits(), 0);
 });
 
-test("does not apply the Mail precondition to other apps", async () => {
-  const { assertMailConnected } = await loadPrecondition();
+await test("does not apply the Mail precondition to other apps", async () => {
   const page = mailPage("disconnected");
   assert.equal(
     await assertMailConnected(
-      page as never,
+      page,
       "forms-2",
       { expectVisible: "[data-mail-row-index]" },
       20_000,
@@ -130,17 +123,32 @@ test("does not apply the Mail precondition to other apps", async () => {
   assert.equal(page.waits(), 0);
 });
 
-test("does not treat ordinary Mail text clicks as row selectors", async () => {
-  const { assertMailConnected } = await loadPrecondition();
+await test("does not treat ordinary Mail text clicks as row selectors", async () => {
   const page = mailPage("disconnected");
   assert.equal(
-    await assertMailConnected(
-      page as never,
-      "mail-2",
-      { click: "Inbox" },
-      5_000,
-    ),
+    await assertMailConnected(page, "mail-2", { click: "Inbox" }, 5_000),
     undefined,
   );
   assert.equal(page.waits(), 0);
+});
+
+await test("checks mandatory conversations and row values but allows an explicit disconnected state", () => {
+  const row = '[data-thread-id="fixture"]';
+  assert.equal(
+    mailContentTarget({ expectText: "QA conversation 1" }, "mail-2"),
+    "QA conversation 1",
+  );
+  assert.equal(mailContentTarget({ expectValue: row }, "mail-2"), row);
+  assert.equal(mailContentTarget({ expectAttr: row }, "mail-2"), row);
+  assert.equal(
+    mailContentTarget(
+      { expectVisible: row + ", text=Gmail is not connected" },
+      "mail-2",
+    ),
+    null,
+  );
+  assert.equal(
+    mailContentTarget({ expectVisible: "[data-thread-id-other]" }, "mail-2"),
+    null,
+  );
 });

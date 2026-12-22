@@ -721,6 +721,8 @@ const messages: ToolkitAgentChatTranslation = {
     "由于之前的尝试可能已经保存了更改，而我无法确认结果，因此我在再次执行写入操作前停止了。请先检查已保存的内容，再重试。",
   "errorMessages.runUnverified":
     "此对话已无法跟踪智能体，它可能仍在运行。请刷新以查看进度。",
+  "errorMessages.credentialStoreLookupFailed":
+    "无法读取您保存的连接。如果问题仍然存在，请重新连接。",
   "errorMessages.runSignedOut":
     "您已退出登录，因此此对话无法跟踪智能体。请重新登录，然后刷新。",
   "errorMessages.malformedRequestAttachment":
@@ -743,6 +745,10 @@ const messages: ToolkitAgentChatTranslation = {
   "errorMessages.providerTransientRejection":
     "AI 提供商暂时拒绝了此请求。这种情况通常在一分钟内自行恢复,请重试。",
   "errorMessages.startNewChat": "开始新聊天",
+  "errorMessages.outOfCreditsUntil":
+    "你的积分已用完，将于 {{time}} 恢复。向智能体发送消息需要积分。",
+  "errorMessages.workspaceOutOfCreditsUntil":
+    "你的工作区积分已用完，将于 {{time}} 恢复。智能体需要积分才能回复。",
   "errorMessages.addCreditsInBuilder": "在 Builder 中添加积分",
   "feedback.inaccurate": "不准确",
   "feedback.keyboardHint": "{{shortcut}} Enter 发送",
@@ -2722,10 +2728,6 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsResources.skills.emptyTitle": "还没有技能",
   "settingsResources.skills.orgEmpty": "还没有共享技能",
   "settingsResources.skills.add": "添加技能",
-  "settingsResources.skills.describe": "向智能体描述",
-  "settingsResources.skills.upload": "上传技能文件",
-  "settingsResources.skills.describePlaceholder":
-    "一个检查拉取请求安全问题的技能",
   "settingsResources.skills.personalHint": "只有你拥有这些技能。",
   "settingsResources.skills.orgHint":
     "与 {{org}} 的所有人共享。你的开关只对你生效。",
@@ -2767,6 +2769,70 @@ const messages: ToolkitAgentChatTranslation = {
     "无法更改 {{name}} 对其他人的默认状态。",
   "settingsResources.skills.addForMe": "为我添加",
   "settingsResources.skills.addForEveryone": "为所有人添加",
+  "settingsResources.skills.import.title": "添加技能",
+  "settingsResources.skills.import.intro":
+    "粘贴 GitHub 链接或技能文本，说说你想要什么，或者拖入它的文件。",
+  "settingsResources.skills.import.boxLabel": "GitHub 链接、技能文本或描述",
+  "settingsResources.skills.import.boxPlaceholder":
+    "https://github.com/owner/repo、一个 SKILL.md，或技能要做的事",
+  "settingsResources.skills.import.hintGithub": "列出此链接中的技能供你选择。",
+  "settingsResources.skills.import.hintSkill": "添加前先显示技能内容。",
+  "settingsResources.skills.import.hintDescription":
+    "智能体会根据这段描述编写技能。",
+  "settingsResources.skills.import.dropHint":
+    "将文件夹、ZIP、Claude .skill 文件或 SKILL.md 拖到这里",
+  "settingsResources.skills.import.chooseFiles": "选择文件",
+  "settingsResources.skills.import.chooseFolder": "选择文件夹",
+  "settingsResources.skills.import.cancel": "取消",
+  "settingsResources.skills.import.findSkills": "查找技能",
+  "settingsResources.skills.import.preview": "预览",
+  "settingsResources.skills.import.askAgent": "让智能体编写",
+  "settingsResources.skills.import.yourFiles": "你的文件",
+  "settingsResources.skills.import.pastedText": "粘贴的文本",
+  "settingsResources.skills.import.found_one":
+    "在{{source}}中找到 {{count}} 个技能。",
+  "settingsResources.skills.import.found_other":
+    "在{{source}}中找到 {{count}} 个技能。",
+  "settingsResources.skills.import.noneFound":
+    "在{{source}}中没有找到技能。技能是一个包含 SKILL.md 文件的文件夹。",
+  "settingsResources.skills.import.listLabel": "找到的技能",
+  "settingsResources.skills.import.files_one": "{{count}} 个文件",
+  "settingsResources.skills.import.files_other": "{{count}} 个文件",
+  "settingsResources.skills.import.flagsIntro":
+    "添加前请阅读被标记的行。它们可能无害，但技能中可能包含不是你写的指令。",
+  "settingsResources.skills.import.flagHidden":
+    "{{path}} 第 {{line}} 行有隐藏字符",
+  "settingsResources.skills.import.flagOverride":
+    "{{path}} 第 {{line}} 行有让智能体忽略其指令的文字",
+  "settingsResources.skills.import.flagNetwork":
+    "会访问互联网的脚本：{{path}}，第 {{line}} 行",
+  "settingsResources.skills.import.skippedBinary_one":
+    "跳过了 {{count}} 个非文本文件。",
+  "settingsResources.skills.import.skippedBinary_other":
+    "跳过了 {{count}} 个非文本文件。",
+  "settingsResources.skills.import.skippedOutside_one":
+    "跳过了 {{count}} 个不属于任何技能的文件。",
+  "settingsResources.skills.import.skippedOutside_other":
+    "跳过了 {{count}} 个不属于任何技能的文件。",
+  "settingsResources.skills.import.back": "返回",
+  "settingsResources.skills.import.added": "已添加 {{name}}",
+  "settingsResources.skills.import.addedMany_one": "已添加 {{count}} 个技能",
+  "settingsResources.skills.import.addedMany_other": "已添加 {{count}} 个技能",
+  "settingsResources.skills.import.empty": "那里没有找到文件。",
+  "settingsResources.skills.import.oneZip":
+    "一次只能添加一个 ZIP 或 .skill 文件。",
+  "settingsResources.skills.import.readFailed": "无法读取 {{name}}。",
+  "settingsResources.skills.import.timedOut":
+    "读取时间太长。请重试，或者粘贴单个技能文件夹的链接。",
+  "settingsResources.skills.import.tooManyFiles":
+    "共有 {{files}} 个文件，超过了 300 个的上限。",
+  "settingsResources.skills.import.tooLarge":
+    "这些文件共 {{size}}，超过了 10 MB 的上限。",
+  "settingsResources.skills.import.connectGithub": "连接 GitHub",
+  "settingsResources.skills.flagged_one": "{{count}} 个标记",
+  "settingsResources.skills.flagged_other": "{{count}} 个标记",
+  "settingsResources.skills.flaggedHint":
+    "添加时被标记。依赖这个技能前，请检查这些行。",
   "settingsResources.skills.offFor_other": "{{count}} 人中有 {{off}} 人关闭",
   "settingsResources.skills.onFor_other": "{{count}} 人中有 {{on}} 人开启",
   "settingsResources.skills.ownVersions_other": "{{count}} 人有自己的版本",
@@ -3599,6 +3665,7 @@ const messages: ToolkitAgentChatTranslation = {
   "sqlDashboard.chartPointLimitNewest":
     "显示 {{total}} 个数据点中最新的 {{shown}} 个",
   "sqlDashboard.waterfallTotal": "总计",
+  "sqlDashboard.subtotalLabel": "总计",
   "sqlDashboard.waterfallSubtotal": "小计",
   "sqlDashboard.waterfallIncrease": "增加",
   "sqlDashboard.waterfallDecrease": "减少",
@@ -3615,6 +3682,11 @@ const messages: ToolkitAgentChatTranslation = {
   "sqlDashboard.rowsNotDrawnMissingEndpoint":
     "未绘制的行（没有来源列和目标列）：{{formattedCount}}",
   "sqlDashboard.collapseDescription": "折叠说明",
+  "sqlDashboard.columnConditionalFormat": "按值着色",
+  "sqlDashboard.columnConditionalFormatOff": "关闭",
+  "sqlDashboard.columnConditionalFormatHigherBetter": "越高越好",
+  "sqlDashboard.columnConditionalFormatLowerBetter": "越低越好",
+  "sqlDashboard.columnConditionalFormatRules": "自定义规则",
   "sqlDashboard.columnFormat": "格式",
   "sqlDashboard.columnFormatCurrency": "货币",
   "sqlDashboard.columnFormatDate": "日期",
@@ -3629,6 +3701,7 @@ const messages: ToolkitAgentChatTranslation = {
   "sqlDashboard.columnShow": '显示"{{name}}"',
   "sqlDashboard.columnShowHidden": "显示隐藏的列",
   "sqlDashboard.drilldownChartPoints": "图表数据点",
+  "sqlDashboard.metricShowRows": "显示此数字的数据",
   "sqlDashboard.drilldownNextPage": "下一页图表数据点",
   "sqlDashboard.drilldownPageRange":
     "显示第 {{start}}–{{end}} 项，共 {{total}} 项",

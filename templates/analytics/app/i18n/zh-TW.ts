@@ -689,7 +689,7 @@ export default {
     uploadFile: "上傳檔案",
     googleSheetsExport: "Google Sheets 匯出",
     googleSheetsExportDescription:
-      "透過共用的 Google 連線將儀表板報告匯出至 Google Sheets。",
+      "將儀表板報告匯出至您自己 Google 雲端硬碟中的 Google Sheets。",
     connected: "已連線",
     googleSheets: "Google Sheets",
     open: "開啟",
@@ -1401,6 +1401,9 @@ export default {
     collapseDescription: "折疊說明",
     expandDescription: "展開說明",
     drilldownChartPoints: "圖表資料點",
+    drilldownMetricAggregateOnly:
+      "此卡片沒有記錄查詢，因此這裡顯示的是卡片本身查詢的結果。",
+    chartCsvIncomplete: "匯出不完整：查詢僅傳回部分列。",
     drilldownPreviousPage: "上一頁圖表資料點",
     drilldownNextPage: "下一頁圖表資料點",
     drilldownPageRange: "顯示第 {{start}}–{{end}} 項，共 {{total}} 項",
@@ -1455,6 +1458,10 @@ export default {
     promoteCustomBlockMessage:
       "將自訂區塊「{{title}}」提升為可重複使用的原生 Analytics 應用程式碼。",
     fullScreen: "全螢幕",
+    viewData: "檢視資料",
+    panelViewLabel: "面板檢視",
+    chartView: "圖表",
+    dataView: "資料",
     refresh: "重新整理",
     refreshing: "正在重新整理...",
     updating: "更新中",
@@ -1485,6 +1492,8 @@ export default {
     exportingToGoogleSheets: "正在匯出到 Google Sheets...",
     googleSheetsExported: "已匯出到 Google Sheets",
     openGoogleSheet: "開啟試算表",
+    googleSheetsConnectRequired: "連結 Google Sheets 以匯出此面板。",
+    googleSheetsReconnectRequired: "重新連結 Google Sheets 以匯出此面板。",
     googleSheetsExportFailed: "無法匯出到 Google Sheets：{{message}}",
     viewSql: "檢視 SQL",
     dragToReorder: "拖動以重新排序",
@@ -2111,6 +2120,11 @@ export default {
   semanticLayer: {
     addDefinition: "新增定義",
     adminOnlyNote: "只有組織管理員可以修改定義。",
+    dbtEmpty: "尚無 dbt 指標。",
+    dbtLoadFailed: "無法載入 dbt 指標。請再試一次。",
+    dbtNotConnected: "在 設定 › 整合 中連接 dbt Cloud，即可在此列出其指標。",
+    dbtPartial: "部分 dbt 指標無法讀取。",
+    dbtSection: "dbt Semantic Layer",
     definitionsSection: "定義",
     edit: "編輯",
     editNamed: "編輯 {{name}}",
@@ -2189,12 +2203,20 @@ export default {
     dbtDisabled: "已停用",
     dbtAdminOnly: "只有組織管理員可以變更此連線。",
     dbtReadFailed: "無法載入 dbt 連線。",
+    dbtConnectionRestricted:
+      "Analytics 有一個僅限其他人使用的 dbt 連線，因此您無法在此檢視或變更它。管理員可以在工作區的連線設定中變更其存取權限。",
     dbtSeveralConnections:
       "Analytics 已獲授權多個 dbt 連線，因此此面板無法編輯其中任何一個。請在設定 → 整合中移除多餘的連線，只保留一個。",
     dbtSave: "儲存連線",
     dbtChecking: "檢查中",
     dbtSaveFailed: "無法儲存 dbt 連線。",
-    dbtRestoreFailed: "權杖未儲存，dbt 連線仍處於暫停狀態。請再次儲存以還原。",
+    dbtDisconnect: "中斷連線",
+    dbtDisconnectTitle: "要中斷 dbt Cloud 的連線嗎？",
+    dbtDisconnectDescription:
+      "Analytics 將停止使用此 dbt 帳戶，並會移除組織的 dbt 權杖，除非其他應用程式的 dbt 連線仍在使用。如需使用其他 dbt 帳戶，請之後重新設定。",
+    dbtDisconnectFailed: "無法中斷 dbt Cloud 的連線。",
+    dbtTokenCleanupFailed:
+      "dbt Cloud 已中斷連線，但無法移除其已儲存的權杖。請再次中斷連線以移除。",
   },
   dataNotes: {
     since: "自 {{date}} 起",

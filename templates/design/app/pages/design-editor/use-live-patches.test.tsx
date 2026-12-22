@@ -13,7 +13,7 @@ import { useLivePatches } from "./use-live-patches";
 
 vi.mock("./use-design-build-batch", () => {
   const stateOf = () => "queued" as const;
-  return { useDesignBuildBatch: () => ({ stateOf, frameBadge: {} }) };
+  return { useDesignBuildBatch: () => ({ stateOf }) };
 });
 
 vi.mock("./interact-capture-frames", () => ({

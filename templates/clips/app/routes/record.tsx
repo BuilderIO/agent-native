@@ -175,6 +175,7 @@ import { toast } from "sonner";
 import { CaptureInstallMenu } from "@/components/capture-install-options";
 import { CameraBubble } from "@/components/recorder/camera-bubble";
 import type { CameraBubbleSize } from "@/components/recorder/camera-bubble";
+import type { Corner } from "@/components/recorder/camera-positioner";
 import {
   ConfettiCanvas,
   type ConfettiHandle,
@@ -1603,6 +1604,9 @@ export default function RecordRoute() {
   }, [bugReportContext, saveBugReportContext]);
 
   const engineRef = useRef<RecorderEngine | null>(null);
+  const handleCameraCornerChange = useCallback((corner: Corner) => {
+    engineRef.current?.setCameraCorner(corner);
+  }, []);
   const pendingRef = useRef<PendingRecording | null>(null);
   const [pendingLocal, setPendingLocal] = useState<PendingLocalUpload | null>(
     null,
@@ -4534,6 +4538,7 @@ export default function RecordRoute() {
           stream={cameraStream}
           size={cameraSize}
           onSizeChange={handleCameraSizeChange}
+          onCornerChange={handleCameraCornerChange}
           hidden={
             (uiState !== "recording" && uiState !== "countdown") ||
             hideBubbleForFullScreenCapture

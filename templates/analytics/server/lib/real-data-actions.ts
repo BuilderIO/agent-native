@@ -92,7 +92,7 @@ export function deriveGroundingActionNames(
   actions: Record<string, { readonly grounding?: boolean }>,
 ): string[] {
   return Object.entries(actions)
-    .filter(([, entry]) => entry.grounding === true)
+    .filter(([, action]) => action.grounding === true)
     .map(([name]) => name);
 }
 
@@ -100,14 +100,9 @@ export function registerGroundingActions(names: Iterable<string>): void {
   groundingActionNames = new Set(
     [...names].map((name) => normalizeActionToolName(name)),
   );
-  // An empty set is never a real deployment: it means the installed core build
-  // predates `grounding` and dropped it from every definition. Registration
-  // runs at plugin module scope, so throwing here would take the whole server
-  // down for a response-guard heuristic; the failure is raised at first use
-  // instead, where it costs one turn.
   if (groundingActionNames.size === 0) {
     console.error(
-      "[analytics] no loaded action entry declares grounding: true, so the response guard is unusable",
+      "[analytics] no action grounding metadata was found; the response guard will fail closed on data turns",
     );
   }
 }
@@ -119,7 +114,9 @@ function isGroundingActionName(name: string): boolean {
     );
   }
   if (groundingActionNames.size === 0) {
-    throw new Error("no loaded action entry declares grounding: true");
+    throw new Error(
+      "no action grounding metadata was found; the Analytics response guard cannot verify a data query",
+    );
   }
   return groundingActionNames.has(normalizeActionToolName(name));
 }
@@ -1438,6 +1435,18 @@ function valueHasIncompleteDataFlag(value: unknown, parentKey = ""): boolean {
       ) {
         return true;
       }
+      // The prose scan reads only string values, so it cannot see a numeric
+      // 429. Only a response envelope's status counts: a 429 in a data row is
+      // a value, not a rate limit.
+      if (
+        ["status", "statuscode", "httpstatus", "code"].includes(
+          normalizedKey,
+        ) &&
+        candidate === 429 &&
+        ["", "response", "result", "error"].includes(parentKey)
+      ) {
+        return true;
+      }
       if (
         [
           "nextoffset",
@@ -1470,6 +1479,26 @@ function valueHasIncompleteDataFlag(value: unknown, parentKey = ""): boolean {
 const INCOMPLETE_DATA_TEXT =
   /\b(?:error running|run aborted|tool call timed out|timed out|inactivity timeout|stale_run|connection_error|fetch failed|network error|rate limit|rate-limited|too many requests|http\s*429|\b429\b|unhandled error|exitcode:\s*[1-9]\d*|interrupted before this tool returned|truncated|coverage gap|provider page cap|hit the .* page cap|has more content|call again with offset|full result was|default limit|duplicate skipped|only first)\b/i;
 
+// The text patterns are prose, so a JSON payload is read by its values: a key
+// such as `truncated: false` would otherwise mark every complete result
+// incomplete.
+function contentLooksIncomplete(content: string): boolean {
+  const parsed = tryParseJsonContent(content);
+  if (parsed === null || typeof parsed !== "object") {
+    return INCOMPLETE_DATA_TEXT.test(content);
+  }
+  return (
+    valueHasIncompleteDataFlag(parsed) ||
+    jsonStringValues(parsed).some((value) => INCOMPLETE_DATA_TEXT.test(value))
+  );
+}
+
+function jsonStringValues(value: unknown): string[] {
+  if (typeof value === "string") return [value];
+  if (!value || typeof value !== "object") return [];
+  return Object.values(value).flatMap(jsonStringValues);
+}
+
 export function hasIncompleteDataEvidence(
   toolResults:
     | Array<{ name?: string; isError?: boolean; content?: string }>
@@ -1493,10 +1522,7 @@ export function hasIncompleteDataEvidence(
       return false;
     }
     if (result.isError) return true;
-    const content = String(result.content ?? "");
-    if (INCOMPLETE_DATA_TEXT.test(content)) return true;
-    const parsed = tryParseJsonContent(content);
-    return valueHasIncompleteDataFlag(parsed);
+    return contentLooksIncomplete(String(result.content ?? ""));
   });
 }
 
@@ -2119,10 +2145,7 @@ export function hasFailedCorpusWorkflowEvidence(
       return false;
     }
     if (result.isError) return true;
-    const content = String(result.content ?? "");
-    if (INCOMPLETE_DATA_TEXT.test(content)) return true;
-    const parsed = tryParseJsonContent(content);
-    return valueHasIncompleteDataFlag(parsed);
+    return contentLooksIncomplete(String(result.content ?? ""));
   });
 }
 

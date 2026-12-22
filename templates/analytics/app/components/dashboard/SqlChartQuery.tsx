@@ -63,6 +63,7 @@ import { useSqlQuery, type SqlQueryResult } from "@/lib/sql-query";
 import { serializePanelSql } from "@/pages/adhoc/sql-dashboard/panel-sql";
 
 import { ANALYTICS_CHART_HOST } from "./analytics-chart-host";
+import { buildChartCsv, downloadCsvFile } from "./chart-csv";
 import { DashboardPanelSkeleton } from "./DashboardPanelSkeleton";
 import {
   extensionPanelHeightKey,
@@ -194,7 +195,7 @@ function SqlChartLoadingSkeleton({ panel }: { panel: SqlPanel }) {
 interface SqlChartProps {
   panel: SqlPanel;
   onDatumClick?: DatumClickHandler;
-  resolvedSql?: string;
+  resolvedSql?: string | undefined;
   className?: string;
   loadData?: boolean;
   resultOverride?: SqlQueryResult;
@@ -205,7 +206,7 @@ interface SqlChartProps {
    * instead of the skeleton.
    */
   retainWhileOffscreen?: boolean;
-  timeRange?: number;
+  timeRange?: number | undefined;
   reportScreenshot?: boolean;
   refreshToken?: number;
   onRefreshRequested?: () => void;
@@ -228,7 +229,7 @@ interface SqlChartProps {
   /** Passing this makes a table's rows clickable; it gets the row and the rows in shown order. */
   onTableRowClick?: TableRowClickHandler;
   isTableRowActive?: (row: Record<string, unknown>) => boolean;
-  dashboardId?: string;
+  dashboardId?: string | undefined;
   extensionContext?: Record<string, unknown> | null;
 }
 
@@ -448,6 +449,44 @@ function SqlChartContent({
     reportedCache,
     reportedFetchedAt,
     reportedStatus,
+  ]);
+
+  // A table exports its own rows, as shown; every other chart exports the
+  // query's rows. Rows kept from the previous filters belong to no current
+  // scope, so they export nothing.
+  const exportsChartRows =
+    !isSection &&
+    !isExtension &&
+    panel.chartType !== "table" &&
+    !showsSkeleton &&
+    !error &&
+    !isShowingPreviousFilters &&
+    rawRows.length > 0;
+  const exportIncomplete =
+    result?.truncated === true || result?.partial === true;
+  const incompleteNote = t("sqlDashboard.chartCsvIncomplete");
+  useEffect(() => {
+    if (!onExportCsvChange || panel.chartType === "table") return;
+    if (!exportsChartRows) {
+      onExportCsvChange(null);
+      return;
+    }
+    onExportCsvChange(() => {
+      const date = new Date().toISOString().slice(0, 10);
+      downloadCsvFile(
+        `${panel.id}-${date}.csv`,
+        buildChartCsv(rawRows, exportIncomplete ? incompleteNote : undefined),
+      );
+    });
+    return () => onExportCsvChange(null);
+  }, [
+    onExportCsvChange,
+    panel.chartType,
+    panel.id,
+    exportsChartRows,
+    rawRows,
+    exportIncomplete,
+    incompleteNote,
   ]);
 
   if (isSection) {
@@ -676,7 +715,9 @@ function SqlChartContent({
   }
 
   if (chartType === "metric") {
-    return withConfigWarning(<MetricRenderer rows={rows} panel={panel} />);
+    return withConfigWarning(
+      <MetricRenderer rows={rows} panel={panel} onDatumClick={onDatumClick} />,
+    );
   }
 
   if (chartType === "table") {

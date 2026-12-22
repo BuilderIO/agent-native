@@ -1,0 +1,34 @@
+---
+title: "Habilidades para seu agente de código"
+description: "Instale as habilidades para que o Claude Code, o Codex ou outro agente de código baixe um aplicativo de código aberto, adicione um mod e execute sua própria cópia."
+---
+
+# Habilidades para seu agente de código
+
+As habilidades ensinam seu agente de código a baixar um aplicativo de código aberto, alterá-lo com um mod e executar sua própria cópia. Você pede no chat e o agente segue as etapas.
+
+## Configure as habilidades do agente {#skills}
+
+Execute este comando uma vez no projeto e escolha seu agente de programação.
+
+```bash
+npx an-mod skills install
+```
+
+Digite um destes comandos no chat. O agente baixa a versão indicada, aplica o mod em uma branch separada do Git e inicia o app. Execute apenas código em que você confia.
+
+```text
+/an-mod t3-code simple-sidebar
+/an-mod opencode opencode-diff-bookmarks
+```
+
+## Outras habilidades {#other-skills}
+
+| Teste no chat                                                      | O que o agente faz                                                                                |
+| ------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------- |
+| [`/an-install excalidraw`](/docs/mod-cli-install/)                 | Prepara uma cópia editável do Excalidraw e informa o caminho.                                     |
+| [`/an-mod-search paste table`](/docs/mod-cli-stack/)               | Busca Paste table e verifica se inclui um patch de código-fonte.                                  |
+| [`/an-mod-add excalidraw-paste-table`](/docs/mod-cli-stack/#stack) | Aplica o patch em uma branch separada e mostra as alterações.                                     |
+| [`/an-mod-publish my-mod`](/docs/mod-cli-publish/)                 | Empacota as alterações como `my-mod` e mostra o destino. O envio exige sua autorização explícita. |
+
+Cada habilidade usa a [Mod CLI](/docs/mod-cli/). Você também pode executar esses comandos por conta própria.

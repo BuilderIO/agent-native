@@ -749,7 +749,7 @@ export default {
     uploadFile: "Carregar arquivo",
     googleSheetsExport: "Exportação para o Google Sheets",
     googleSheetsExportDescription:
-      "Exporte relatórios do painel para o Google Sheets por meio de uma conexão Google compartilhada.",
+      "Exporte relatórios do painel para o Google Sheets no seu próprio Google Drive.",
     connected: "Conectado",
     googleSheets: "Google Sheets",
     open: "Abrir",
@@ -1403,6 +1403,10 @@ export default {
     collapseDescription: "Recolher descrição",
     expandDescription: "Expandir descrição",
     drilldownChartPoints: "Pontos do gráfico",
+    drilldownMetricAggregateOnly:
+      "Este bloco não tem consulta de registros, então aqui aparece o resultado da consulta do próprio bloco.",
+    chartCsvIncomplete:
+      "Exportação incompleta: a consulta retornou apenas parte das linhas.",
     drilldownPreviousPage: "Página anterior dos pontos do gráfico",
     drilldownNextPage: "Página seguinte dos pontos do gráfico",
     drilldownPageRange: "Exibindo {{start}}–{{end}} de {{total}}",
@@ -1461,6 +1465,10 @@ export default {
     promoteCustomBlockMessage:
       'Promova o bloco personalizado "{{title}}" para código nativo e reutilizável do Analytics.',
     fullScreen: "Tela cheia",
+    viewData: "Ver dados",
+    panelViewLabel: "Visualização do painel",
+    chartView: "Gráfico",
+    dataView: "Dados",
     refresh: "Atualizar",
     refreshing: "Atualizando...",
     updating: "Atualizando",
@@ -1494,6 +1502,10 @@ export default {
     exportingToGoogleSheets: "Exportando para o Google Sheets...",
     googleSheetsExported: "Exportado para o Google Sheets",
     openGoogleSheet: "Abrir planilha",
+    googleSheetsConnectRequired:
+      "Conecte o Google Sheets para exportar este painel.",
+    googleSheetsReconnectRequired:
+      "Reconecte o Google Sheets para exportar este painel.",
     googleSheetsExportFailed:
       "Não foi possível exportar para o Google Sheets: {{message}}",
     viewSql: "Ver SQL",
@@ -2270,6 +2282,13 @@ export default {
     addDefinition: "Adicionar definição",
     adminOnlyNote:
       "Somente administradores da organização podem alterar as definições.",
+    dbtEmpty: "Ainda não há métricas do dbt.",
+    dbtLoadFailed:
+      "Não foi possível carregar as métricas do dbt. Tente novamente.",
+    dbtNotConnected:
+      "Conecte o dbt Cloud em Configurações › Integrações para listar as métricas aqui.",
+    dbtPartial: "Não foi possível ler algumas métricas do dbt.",
+    dbtSection: "dbt Semantic Layer",
     definitionsSection: "Definições",
     edit: "Editar",
     editNamed: "Editar {{name}}",
@@ -2350,13 +2369,20 @@ export default {
     dbtAdminOnly:
       "Somente administradores da organização podem alterar esta conexão.",
     dbtReadFailed: "Não foi possível carregar a conexão com o dbt.",
+    dbtConnectionRestricted:
+      "O Analytics tem uma conexão dbt limitada a outras pessoas, então você não pode vê-la nem alterá-la aqui. Um administrador pode alterar o acesso dela nas configurações de conexão do workspace.",
     dbtSeveralConnections:
       "Várias conexões dbt estão concedidas ao Analytics, então este painel não pode editar nenhuma delas. Remova as conexões extras em Configurações → Integrações para manter apenas uma.",
     dbtSave: "Salvar conexão",
     dbtChecking: "Verificando",
     dbtSaveFailed: "Não foi possível salvar a conexão com o dbt.",
-    dbtRestoreFailed:
-      "O token não foi salvo e a conexão do dbt continua pausada. Salve novamente para restaurá-la.",
+    dbtDisconnect: "Desconectar",
+    dbtDisconnectTitle: "Desconectar o dbt Cloud?",
+    dbtDisconnectDescription:
+      "O Analytics deixa de usar esta conta do dbt, e o token do dbt da organização é removido, a menos que a conexão do dbt de outro app ainda o use. Para usar outra conta do dbt, configure-a novamente depois.",
+    dbtDisconnectFailed: "Não foi possível desconectar o dbt Cloud.",
+    dbtTokenCleanupFailed:
+      "O dbt Cloud foi desconectado, mas o token salvo não pôde ser removido. Desconecte novamente para removê-lo.",
   },
   dataNotes: {
     since: "Desde {{date}}",

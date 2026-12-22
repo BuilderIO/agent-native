@@ -32,6 +32,55 @@ describe("recurring sweep hooks", () => {
     expect(good.mock.calls[0]?.[0].signal).toBeInstanceOf(AbortSignal);
   });
 
+  it("reports only explicit safe step labels in failureDetails, never error contents", async () => {
+    const leaky = Object.assign(
+      new AggregateError(
+        [new Error("token refresh failed for alice@example.com job-4821")],
+        "Mail failed for alice@example.com",
+      ),
+      {
+        recurringSweepFailureSteps: [
+          "processJobs",
+          "AI-filter undo cleanup",
+          "AdministratorTokenRotated",
+          "alice@example.com",
+          "job-4821",
+          42,
+        ],
+      },
+    );
+    disposers.push(
+      registerRecurringSweepHandler(
+        "mail",
+        async () => {
+          throw leaky;
+        },
+        {
+          failureStepLabels: ["processJobs", "AI-filter undo cleanup"],
+        },
+      ),
+    );
+    disposers.push(
+      registerRecurringSweepHandler("calendar", async () => {
+        throw new Error("failed for bob@example.com");
+      }),
+    );
+    vi.spyOn(console, "error").mockImplementation(() => {});
+
+    const result = await runRecurringSweepHandlers({
+      deadlineAt: Date.now() + 60_000,
+    });
+
+    expect(result).toEqual({
+      registered: 2,
+      failed: ["mail", "calendar"],
+      failureDetails: [
+        { handlerId: "mail", steps: ["processJobs", "AI-filter undo cleanup"] },
+      ],
+    });
+    expect(JSON.stringify(result)).not.toMatch(/example\.com|4821/);
+  });
+
   it("replaces a repeated registration and unregisters only its own callback", async () => {
     const first = vi.fn(async () => {});
     const next = vi.fn(async () => {});

@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "id": "simple-sidebar",
+  "app": "t3",
+  "title": "Simple Sidebar",
+  "description": "Keep pinned chats in place as new messages arrive. Scan the sidebar for replies and open the conversation you want to continue.",
+  "summary": "Keep chats in order as agents finish.",
+  "base": "38bf07b48706076ac2138b0cb508312acc2feb15",
+  "version": 8,
+  "defaultOn": false,
+  "icon": "assets/icon.svg",
+  "promoTile": "assets/promo.png",
+  "screenshots": ["assets/preview-1.webp", "assets/preview-2.webp"],
+  "author": "Agent Native",
+  "kind": "source",
+  "metadata": {
+    "intent": "Keep chats in last-send order across projects: Pinned first, then Recents. See a provider logo left of each title. A running chat shows a spinner and a finished chat shows a check on the right, in place of its time. Other chats keep one short time (8m, 8h). Hover or focus a row to show Pin or Unpin just left of Settle. Rows show only the logo, title and status: pull request, terminal, issue, draft and subagent badges are hidden. All chat titles stay at full contrast, regardless of status. Project folders are hidden.",
+    "checks": [
+      {
+        "file": "apps/web/src/components/Sidebar.tsx",
+        "includes": "import { simpleOrder } from \"./simpleSidebarOrder\";"
+      },
+      {
+        "file": "apps/web/src/components/settings/SidebarRowLayoutRow.tsx",
+        "includes": "onPin={noop}"
+      },
+      {
+        "file": "apps/web/src/components/sidebar/SidebarThreadRow.tsx",
+        "includes": "function SimpleStatusGlyph(props: { icon: keyof typeof TOP_STATUS_ICONS; label: string }) {"
+      },
+      {
+        "file": "apps/web/src/components/simpleSidebarOrder.test.ts",
+        "includes": "import { simpleOrder } from \"./simpleSidebarOrder\";"
+      },
+      {
+        "file": "apps/web/src/components/simpleSidebarOrder.ts",
+        "includes": "export const simpleOrder: ActiveOrder<EnvironmentThreadShell> = {"
+      },
+      {
+        "file": "apps/web/src/i18n/translations/de.json",
+        "includes": "\"eaf3beb8101eccd9\": \"Nichts ausgewählt\","
+      },
+      {
+        "file": "apps/web/src/i18n/translations/en.json",
+        "includes": "\"eaf3beb8101eccd9\": \"None selected\","
+      },
+      {
+        "file": "apps/web/src/i18n/translations/es.json",
+        "includes": "\"eaf3beb8101eccd9\": \"Ninguna opción seleccionada\","
+      },
+      {
+        "file": "apps/web/src/i18n/translations/fr.json",
+        "includes": "\"eaf3beb8101eccd9\": \"Aucune sélection\","
+      },
+      {
+        "file": "apps/web/src/i18n/translations/ja.json",
+        "includes": "\"eaf3beb8101eccd9\": \"選択なし\","
+      },
+      {
+        "file": "apps/web/src/i18n/translations/ko.json",
+        "includes": "\"eaf3beb8101eccd9\": \"선택한 항목 없음\","
+      },
+      {
+        "file": "apps/web/src/i18n/translations/pl.json",
+        "includes": "\"eaf3beb8101eccd9\": \"Nic nie wybrano\","
+      },
+      {
+        "file": "apps/web/src/i18n/translations/pt-BR.json",
+        "includes": "\"eaf3beb8101eccd9\": \"Nenhuma opção selecionada\","
+      },
+      {
+        "file": "apps/web/src/i18n/translations/ru.json",
+        "includes": "\"eaf3beb8101eccd9\": \"Ничего не выбрано\","
+      },
+      {
+        "file": "apps/web/src/i18n/translations/sv.json",
+        "includes": "\"eaf3beb8101eccd9\": \"Inget valt\","
+      },
+      {
+        "file": "apps/web/src/i18n/translations/zh.json",
+        "includes": "\"eaf3beb8101eccd9\": \"未选择任何选项\","
+      }
+    ]
+  }
+}

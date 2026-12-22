@@ -2,8 +2,8 @@ import type {
   BuilderCmsModelFieldSummary,
   ContentDatabaseSourceType,
 } from "../shared/api.js";
-import { readAnalyticsPanelSource } from "./_analytics-panel-source-adapter.js";
 import {
+  BUILDER_CMS_MAX_READ_LIMIT,
   readBuilderCmsContentEntries,
   readBuilderCmsModelFields,
   type BuilderCmsReadProgress,
@@ -31,7 +31,6 @@ export interface ContentDatabaseSourceAdapter {
     offset: number;
     fullRefresh?: boolean;
     continueFrom?: string | undefined;
-    documentId?: string | undefined;
   }): Promise<ContentDatabaseSourceReadResult>;
 }
 
@@ -43,7 +42,7 @@ const builderCmsAdapter: ContentDatabaseSourceAdapter = {
       model: sourceTable,
       fieldPaths: fields.map((field) => `data.${field.name}`),
       maxPages: fullRefresh ? undefined : 1,
-      limit: fullRefresh ? 10_000 : undefined,
+      limit: fullRefresh ? BUILDER_CMS_MAX_READ_LIMIT : undefined,
     });
     return { ...read, fields };
   },
@@ -51,10 +50,10 @@ const builderCmsAdapter: ContentDatabaseSourceAdapter = {
 
 const localTableAdapter: ContentDatabaseSourceAdapter = {
   sourceType: "local-table",
-  async read({ sourceTable, limit, offset }) {
+  async read({ sourceTable, limit, offset, fullRefresh }) {
     const { entries, modelFields: fields } = await readLocalTableEntries(
       sourceTable,
-      { limit, offset },
+      { limit, offset, all: fullRefresh === true },
     );
     return {
       state: "live",
@@ -69,11 +68,6 @@ const localTableAdapter: ContentDatabaseSourceAdapter = {
 const notionDatabaseAdapter: ContentDatabaseSourceAdapter = {
   sourceType: "notion-database",
   read: readNotionDatabaseSource,
-};
-
-const analyticsPanelAdapter: ContentDatabaseSourceAdapter = {
-  sourceType: "analytics-panel",
-  read: readAnalyticsPanelSource,
 };
 
 const localFolderAdapter: ContentDatabaseSourceAdapter = {
@@ -99,7 +93,6 @@ const adapters = new Map<
     builderCmsAdapter,
     localTableAdapter,
     notionDatabaseAdapter,
-    analyticsPanelAdapter,
     localFolderAdapter,
   ].map((adapter) => [adapter.sourceType, adapter]),
 );

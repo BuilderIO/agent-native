@@ -73,6 +73,7 @@ vi.mock("../collab/struct-routes.js", () => ({
   postCollabPatch: mocks.postCollabPatch,
 }));
 vi.mock("../collab/ydoc-manager.js", () => ({
+  CollabWriteBusyError: class CollabWriteBusyError extends Error {},
   seedFromText: mocks.seedFromText,
   seedFromJson: mocks.seedFromJson,
 }));
@@ -435,6 +436,30 @@ describe("collab lazy source seeding", () => {
       }),
     );
     expect(mocks.getCollabState).not.toHaveBeenCalled();
+  });
+
+  it("answers a write to a busy document with a retryable 503", async () => {
+    const { CollabWriteBusyError } = await import("../collab/ydoc-manager.js");
+    mocks.postCollabUpdate.mockRejectedValue(
+      new CollabWriteBusyError("design-file-1"),
+    );
+    const handler = await mountCollabHandler();
+    const event = {
+      ...makeEvent(),
+      method: "POST",
+      url: new URL("http://localhost/design-file-1/update"),
+    } as ReturnType<typeof makeEvent> & { status?: number };
+
+    const response = await handler(event);
+
+    expect(event.status).toBe(503);
+    expect(mocks.setResponseHeader).toHaveBeenCalledWith(
+      event,
+      "Retry-After",
+      "1",
+    );
+    expect(response).toMatchObject({ code: "document_busy" });
+    expect(mocks.captureError).not.toHaveBeenCalled();
   });
 
   it("rethrows a connection-like error with no database provenance", async () => {

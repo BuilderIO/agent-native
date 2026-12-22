@@ -1,5 +1,66 @@
 # @agent-native/actions
 
+## 0.1.21
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.1.20
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.1.19
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.1.18
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.1.17
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.1.16
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.1.15
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.1.14
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.1.13
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.1.12
+
+### Patch Changes
+
+- 2bac956: The actions skill now has agents say, in each approval-gated action's description, where a person approves it, so an agent that gets `approval_required` points the user to the right page instead of an approval flow that doesn't exist.
+- Release all public npm packages with a patch version bump.
+
 ## 0.1.11
 
 ### Patch Changes

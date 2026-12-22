@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "actual-budget-check-balances",
+  "app": "actual-budget",
+  "title": "Check balances",
+  "description": "Compare YNAB account balances with transaction totals before importing a file.",
+  "summary": "Compare YNAB account balances with transaction totals before importing a file.",
+  "base": "50f3cd0c43cf728ea6d3902bc0b71db97b7cd237",
+  "version": 1,
+  "defaultOn": false,
+  "icon": "assets/icon.svg",
+  "promoTile": "assets/preview-1.webp",
+  "screenshots": ["assets/preview-1.webp", "assets/preview-2.webp"],
+  "author": "Agent Native",
+  "kind": "source",
+  "metadata": {
+    "intent": "Compare each account balance with the total of its transactions in my YNAB JSON file locally, counting splits once. Show any differences without importing or changing anything."
+  }
+}

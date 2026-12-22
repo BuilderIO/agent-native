@@ -108,7 +108,8 @@ describe("sync-google-connections", () => {
 
   it("refuses a caller without a signed-in user", async () => {
     await expect(run(undefined)).rejects.toMatchObject({
-      errorCode: "user_required",
+      errorCode: "unauthorized",
+      statusCode: 401,
     });
   });
 });

@@ -1,14 +1,11 @@
 export const MAIL_DISCONNECTED_TEXT = "Gmail is not connected";
 
-const MAIL_ROW_ATTRIBUTES = [
-  "data-mail-row-index",
-  "data-inbox-thread-id",
-  "data-mail-thread-id",
-  "data-thread-id",
-];
+const MAIL_ROW =
+  /\[data-(?:mail-row-index|inbox-thread-id|mail-thread-id|thread-id)(?=[\]\s~|^$*=])/;
 
 export function mailContentTarget(
   step: {
+    expectText?: string;
     expectVisible?: string;
     expectAttr?: string;
     expectValue?: string;
@@ -18,11 +15,18 @@ export function mailContentTarget(
 ): string | null {
   if (app !== "mail-2") return null;
   const target =
-    step.expectVisible ?? step.expectAttr ?? step.expectValue ?? step.click;
-  if (target === undefined) return null;
-  return MAIL_ROW_ATTRIBUTES.some((attribute) =>
-    target.includes(`[${attribute}`),
+    step.expectVisible ??
+    step.expectAttr ??
+    step.expectValue ??
+    step.expectText ??
+    step.click;
+  if (
+    !target ||
+    target.includes(MAIL_DISCONNECTED_TEXT) ||
+    target.includes("Connect Gmail")
   )
+    return null;
+  return MAIL_ROW.test(target) || /\bQA conversation\b/.test(target)
     ? target
     : null;
 }
@@ -66,7 +70,10 @@ export async function assertMailConnected(
 ): Promise<boolean | undefined> {
   const mailTarget = mailContentTarget(step, app);
   if (mailTarget === null) return undefined;
-  const stepTarget = page.locator(mailTarget);
+  const stepTarget =
+    step.expectText === undefined
+      ? page.locator(mailTarget)
+      : page.getByText(mailTarget);
   const disconnected = page.getByText(MAIL_DISCONNECTED_TEXT, { exact: true });
   const appeared = await stepTarget
     .or(disconnected)

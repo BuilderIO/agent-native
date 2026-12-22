@@ -39,14 +39,17 @@ function renderCtas() {
 }
 
 describe("StartCtas", () => {
-  it("links Get started directly to the canonical docs index", () => {
+  it("links Get started directly to the framework Getting Started page", () => {
     renderCtas();
 
     const link = screen.getByRole("link", { name: "Get started" });
-    expect(link.getAttribute("href")).toBe("/docs/");
+    // oracle-change: /docs/ is the start page; Getting Started has its own address.
+    expect(link.getAttribute("href")).toBe("/docs/getting-started/");
 
     fireEvent.click(link);
-    expect(screen.getByTestId("pathname").textContent).toBe("/docs/");
+    expect(screen.getByTestId("pathname").textContent).toBe(
+      "/docs/getting-started/",
+    );
     expect(trackEvent).toHaveBeenCalledWith("click get started", {
       location: "hero",
     });

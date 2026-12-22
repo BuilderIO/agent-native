@@ -12,6 +12,8 @@ import * as schema from "../db/schema.js";
 const status = vi.hoisted(() => ({
   creditsBilled: null as number | null,
   unreadable: false,
+  planDailyLimit: null as number | null,
+  planMonthly: false,
 }));
 
 vi.mock("@agent-native/core/server", async (importOriginal) => ({
@@ -20,12 +22,25 @@ vi.mock("@agent-native/core/server", async (importOriginal) => ({
     if (status.unreadable) throw new Error("fusion down");
     return { creditsBilled: status.creditsBilled };
   }),
+  getBuilderCreditUsage: vi.fn(async () => {
+    if (status.planDailyLimit === null) throw new Error("usage down");
+    return {
+      quota: status.planMonthly
+        ? { period: "monthly", limit: 5000, remaining: 100 }
+        : { period: "daily", limit: status.planDailyLimit },
+    };
+  }),
+  getAnStudioKey: vi.fn(async () => ({
+    key: { privateKey: "k", spaceId: "s", builderUserId: "b" },
+    anUserId: "u",
+  })),
 }));
 
 const { resetAppConfigForTests } = await import("@agent-native/core/server");
 const {
   addChatCredits,
   assertWithinCreditLimits,
+  findAppStartLimit,
   recordBranchCredits,
   releaseAnStudioApp,
   reserveAnStudioApp,
@@ -63,8 +78,12 @@ const limitUsers: unknown[] = [];
 
 describe("AN Studio limits", () => {
   beforeEach(() => {
+    vi.stubEnv("DESIGN_AN_STUDIO_DAILY_CREDITS", "15");
+    resetAppConfigForTests();
     status.creditsBilled = null;
     status.unreadable = false;
+    status.planDailyLimit = null;
+    status.planMonthly = false;
     limitHits.length = 0;
     limitUsers.length = 0;
     registerTrackingProvider({
@@ -78,6 +97,8 @@ describe("AN Studio limits", () => {
   });
 
   afterEach(() => {
+    vi.unstubAllEnvs();
+    resetAppConfigForTests();
     unregisterTrackingProvider("an-studio-limit-hits");
   });
 
@@ -121,10 +142,52 @@ describe("AN Studio limits", () => {
       assertWithinCreditLimits(owner, { db, now }),
     ).rejects.toMatchObject({
       errorCode: "an_studio_limit_reached",
+      message:
+        "Daily credit limit reached. It resets at 2026-12-03T00:00:00.000Z.",
       details: { kind: "daily", resetsAt: "2026-12-03T00:00:00.000Z" },
     });
     expect(limitHits).toEqual(["daily"]);
     expect(limitUsers).toEqual([owner.email]);
+    await pglite.close();
+  });
+
+  it("reports the workspace's later monthly reset when the daily cap is also used up", async () => {
+    const { pglite, db } = await setup();
+    vi.stubEnv("DESIGN_AN_STUDIO_MONTHLY_CREDITS_PER_ORG", "15");
+    resetAppConfigForTests();
+    await pglite.exec(
+      "INSERT INTO design_credit_usage VALUES ('owner@example.com', 'org-1', '2026-12-02', 15)",
+    );
+    await expect(
+      assertWithinCreditLimits(owner, { db, now }),
+    ).rejects.toMatchObject({
+      details: { kind: "monthly", resetsAt: "2027-01-01T00:00:00.000Z" },
+    });
+    vi.unstubAllEnvs();
+    resetAppConfigForTests();
+    await pglite.close();
+  });
+
+  it("lets a larger Builder plan allowance raise the daily cap, and falls back to the env cap when the lookup fails", async () => {
+    const { pglite, db } = await setup();
+    await pglite.exec(
+      "INSERT INTO design_credit_usage VALUES ('owner@example.com', 'org-1', '2026-12-02', 20)",
+    );
+    status.planDailyLimit = 5000;
+    await expect(
+      assertWithinCreditLimits(owner, { db, now }),
+    ).resolves.toBeUndefined();
+
+    status.planMonthly = true;
+    await expect(
+      assertWithinCreditLimits(owner, { db, now }),
+    ).resolves.toBeUndefined();
+
+    status.planMonthly = false;
+    status.planDailyLimit = null;
+    await expect(
+      assertWithinCreditLimits(owner, { db, now }),
+    ).rejects.toMatchObject({ errorCode: "an_studio_limit_reached" });
     await pglite.close();
   });
 
@@ -165,6 +228,39 @@ describe("AN Studio limits", () => {
     await expect(
       reserveAnStudioApp("d6", owner, { db }),
     ).resolves.toBeUndefined();
+    await pglite.close();
+  });
+
+  it("reports what would stop a new app, credits before apps, without reserving a slot", async () => {
+    const { pglite, db } = await setup();
+    for (let i = 0; i < 5; i++) {
+      await pglite.query("INSERT INTO an_studio_apps VALUES ($1, $2)", [
+        `d${i}`,
+        owner.email,
+      ]);
+    }
+    await pglite.exec(
+      "INSERT INTO design_credit_usage VALUES ('owner@example.com', 'org-1', '2026-12-02', 15)",
+    );
+    await expect(findAppStartLimit(owner, { db, now })).resolves.toEqual({
+      kind: "daily",
+      resetsAt: "2026-12-03T00:00:00.000Z",
+    });
+
+    await pglite.exec("UPDATE design_credit_usage SET credits = 1");
+    await expect(findAppStartLimit(owner, { db, now })).resolves.toEqual({
+      kind: "apps",
+      count: 5,
+    });
+    expect(limitHits).toEqual(["daily", "apps"]);
+
+    await releaseAnStudioApp("d0", { db });
+    await expect(findAppStartLimit(owner, { db, now })).resolves.toBeNull();
+    const { rows } = await pglite.query(
+      "SELECT count(*)::int AS n FROM an_studio_apps",
+    );
+    expect(rows).toEqual([{ n: 4 }]);
+    expect(limitHits).toEqual(["daily", "apps"]);
     await pglite.close();
   });
 

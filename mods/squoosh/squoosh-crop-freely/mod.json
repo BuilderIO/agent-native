@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "squoosh-crop-freely",
+  "app": "squoosh",
+  "title": "Crop freely",
+  "description": "Drag a crop around the face you want to keep and compare both encoders on that exact image.",
+  "summary": "Drag a crop around the face you want to keep and compare both encoders on that exact image.",
+  "base": "e8d35e0fb66eb16eff6fe8fc773eabcbb7128de3",
+  "version": 1,
+  "defaultOn": false,
+  "icon": "assets/icon.svg",
+  "promoTile": "assets/preview-1.webp",
+  "screenshots": ["assets/preview-1.webp", "assets/preview-2.webp"],
+  "author": "Agent Native",
+  "kind": "source",
+  "metadata": {
+    "intent": "Add Crop to Edit. Use the existing zoomed canvas for selection, movement and edge or corner resizing. Apply one reversible crop to both sides before processing. Cancel without changing either export."
+  }
+}

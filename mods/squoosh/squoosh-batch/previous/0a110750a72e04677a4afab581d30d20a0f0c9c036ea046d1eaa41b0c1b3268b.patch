@@ -1,0 +1,779 @@
+diff --git a/src/client/initial-app/App/index.tsx b/src/client/initial-app/App/index.tsx
+index 36d92a8acbe1cca3f3fbef8f490531c44ed525e2..c5ea1654a0d13067d9d9e37fe586921a18f17b38 100644
+--- a/src/client/initial-app/App/index.tsx
++++ b/src/client/initial-app/App/index.tsx
+@@ -2,7 +2,7 @@ import type { FileDropEvent } from 'file-drop-element';
+ import type SnackBarElement from 'shared/custom-els/snack-bar';
+ import type { SnackOptions } from 'shared/custom-els/snack-bar';
+
+-import { h, Component } from 'preact';
++import { h, Fragment, Component } from 'preact';
+
+ import { linkRef } from 'shared/prerendered-app/util';
+ import * as style from './style.css';
+@@ -15,6 +15,7 @@ import 'shared/custom-els/loading-spinner';
+ const ROUTE_EDITOR = '/editor';
+
+ const compressPromise = import('client/lazy-app/Compress');
++const batchPromise = import('client/lazy-app/Batch');
+ const swBridgePromise = import('client/lazy-app/sw-bridge');
+
+ function back() {
+@@ -26,8 +27,12 @@ interface Props {}
+ interface State {
+   awaitingShareTarget: boolean;
+   file?: File;
++  batchFiles?: File[];
++  /** Changes with every new selection so an open sheet never shows old rows. */
++  batchKey: number;
+   isEditorOpen: Boolean;
+   Compress?: typeof import('client/lazy-app/Compress').default;
++  Batch?: typeof import('client/lazy-app/Batch').default;
+ }
+
+ export default class App extends Component<Props, State> {
+@@ -36,8 +41,10 @@ export default class App extends Component<Props, State> {
+       'share-target',
+     ),
+     isEditorOpen: false,
++    batchKey: 0,
+     file: undefined,
+     Compress: undefined,
++    Batch: undefined,
+   };
+
+   snackbar?: SnackBarElement;
+@@ -53,6 +60,10 @@ export default class App extends Component<Props, State> {
+         this.showSnack('Failed to load app');
+       });
+
++    batchPromise.then((module) => {
++      this.setState({ Batch: module.default });
++    });
++
+     swBridgePromise.then(async ({ offliner, getSharedImage }) => {
+       offliner(this.showSnack);
+       if (!this.state.awaitingShareTarget) return;
+@@ -76,14 +87,31 @@ export default class App extends Component<Props, State> {
+
+   private onFileDrop = ({ files }: FileDropEvent) => {
+     if (!files || files.length === 0) return;
+-    const file = files[0];
++    if (files.length > 1) {
++      this.onIntroPickFiles(Array.from(files));
++      return;
++    }
+     this.openEditor();
+-    this.setState({ file });
++    this.setState({ file: files[0], batchFiles: undefined });
++  };
++
++  private onIntroPickFiles = (batchFiles: File[]) => {
++    this.openEditor();
++    this.setState(({ batchKey }) => ({
++      batchFiles,
++      file: undefined,
++      batchKey: batchKey + 1,
++    }));
++  };
++
++  /** Return from a single image to the contact sheet, keeping its results. */
++  private closeComparison = () => {
++    this.setState({ file: undefined });
+   };
+
+   private onIntroPickFile = (file: File) => {
+     this.openEditor();
+-    this.setState({ file });
++    this.setState({ file, batchFiles: undefined });
+   };
+
+   private showSnack = (
+@@ -109,21 +137,47 @@ export default class App extends Component<Props, State> {
+
+   render(
+     {}: Props,
+-    { file, isEditorOpen, Compress, awaitingShareTarget }: State,
++    {
++      file,
++      batchFiles,
++      batchKey,
++      isEditorOpen,
++      Compress,
++      Batch,
++      awaitingShareTarget,
++    }: State,
+   ) {
+     const showSpinner = awaitingShareTarget || (isEditorOpen && !Compress);
+
+     return (
+       <div class={style.app}>
+-        <file-drop onfiledrop={this.onFileDrop} class={style.drop}>
++        <file-drop multiple onfiledrop={this.onFileDrop} class={style.drop}>
+           {showSpinner ? (
+             <loading-spinner class={style.appLoader} />
+           ) : isEditorOpen ? (
+-            Compress && (
+-              <Compress file={file!} showSnack={this.showSnack} onBack={back} />
+-            )
++            <Fragment>
++              {Batch && batchFiles && (
++                <Batch
++                  key={batchKey}
++                  files={batchFiles}
++                  hidden={!!file}
++                  onOpen={(f: File) => this.setState({ file: f })}
++                  onBack={back}
++                />
++              )}
++              {Compress && file && (
++                <Compress
++                  file={file}
++                  showSnack={this.showSnack}
++                  onBack={batchFiles ? this.closeComparison : back}
++                />
++              )}
++            </Fragment>
+           ) : (
+-            <Intro onFile={this.onIntroPickFile} showSnack={this.showSnack} />
++            <Intro
++              onFile={this.onIntroPickFile}
++              onFiles={this.onIntroPickFiles}
++              showSnack={this.showSnack} />
+           )}
+           <snack-bar ref={linkRef(this, 'snackbar')} />
+         </file-drop>
+diff --git a/src/client/lazy-app/Batch/index.tsx b/src/client/lazy-app/Batch/index.tsx
+new file mode 100644
+index 0000000000000000000000000000000000000000..6dfa36db97ffed9b825266cabf102fe3e90c4509
+--- /dev/null
++++ b/src/client/lazy-app/Batch/index.tsx
+@@ -0,0 +1,267 @@
++import { h, Component } from 'preact';
++
++import * as style from './style.css';
++import 'add-css:./style.css';
++import { encoderMap } from '../feature-meta';
++import prettyBytes from '../Compress/Results/pretty-bytes';
++import WorkerBridge from '../worker-bridge';
++import {
++  jpgNames,
++  removeRow,
++  restoreRow,
++  summaryText,
++  UrlLedger,
++} from './rows';
++import type { Row } from './rows';
++
++interface Props {
++  files: File[];
++  hidden: boolean;
++  onOpen: (file: File) => void;
++  onBack: () => void;
++}
++
++interface State {
++  rows: Row[];
++  pending?: { row: Row; index: number };
++}
++
++function sizeLabel(bytes: number) {
++  const { value, unit } = prettyBytes(bytes);
++  return `${value} ${unit}`;
++}
++
++function changeLabel(row: Row) {
++  const change = Math.round((row.result!.size / row.file.size - 1) * 100);
++  return `${change > 0 ? '+' : ''}${change}%`;
++}
++
++/** Shrinks several images at once with Squoosh's default JPEG settings. */
++export default class Batch extends Component<Props, State> {
++  private readonly urls = new UrlLedger();
++
++  state: State = {
++    rows: (() => {
++      const names = jpgNames(this.props.files.map((file) => file.name));
++      return this.props.files.map((file, id) => ({
++        id,
++        file,
++        thumbUrl: this.urls.create(file),
++        status: 'queued' as const,
++        downloadName: names[id],
++      }));
++    })(),
++  };
++
++  private pumping = false;
++  private unmounted = false;
++  private readonly workerBridge = new WorkerBridge();
++  private readonly aborts = new Map<number, AbortController>();
++
++  componentDidMount() {
++    this.pump();
++  }
++
++  componentWillUnmount() {
++    this.unmounted = true;
++    for (const abort of this.aborts.values()) abort.abort();
++    // Covers rows on screen, rows waiting out an Undo, and any result that
++    // finished after the last render.
++    this.urls.releaseAll();
++  }
++
++  private patchRow(id: number, patch: Partial<Row>) {
++    if (this.unmounted) return;
++    this.setState(({ rows }) => ({
++      rows: rows.map((row) => (row.id === id ? { ...row, ...patch } : row)),
++    }));
++  }
++
++  /** Works through queued rows one at a time; one failure never stops the rest. */
++  private async pump() {
++    if (this.pumping || this.unmounted) return;
++    this.pumping = true;
++    try {
++      while (!this.unmounted) {
++        const row = this.state.rows.find(
++          (r) => r.status === 'queued' && !this.aborts.has(r.id),
++        );
++        if (!row) break;
++        const abort = new AbortController();
++        this.aborts.set(row.id, abort);
++        this.patchRow(row.id, { status: 'working' });
++        try {
++          // Loaded on demand so Compress stays its own chunk.
++          const { decodeImage, compressImage } = await import('../Compress');
++          const decoded = await decodeImage(
++            abort.signal,
++            row.file,
++            this.workerBridge,
++          );
++          const result = await compressImage(
++            abort.signal,
++            decoded,
++            {
++              type: 'mozJPEG',
++              options: encoderMap.mozJPEG.meta.defaultOptions,
++            },
++            row.file.name,
++            this.workerBridge,
++          );
++          if (result.size === 0) throw new Error('Nothing was produced');
++          // Removed or unmounted while encoding: keep nothing, make no URL.
++          if (abort.signal.aborted || this.unmounted) continue;
++          this.patchRow(row.id, {
++            status: 'done',
++            result,
++            resultUrl: this.urls.create(result),
++          });
++        } catch (err) {
++          if (this.unmounted) break;
++          // Removal aborts the signal, and a codec may reject with any error.
++          if (abort.signal.aborted) continue;
++          if (err instanceof Error && err.name === 'AbortError') continue;
++          this.patchRow(row.id, {
++            status: 'failed',
++            error: err instanceof Error ? err.message : 'Failed',
++          });
++        } finally {
++          this.aborts.delete(row.id);
++        }
++      }
++    } finally {
++      this.pumping = false;
++    }
++  }
++
++  private onRemove = (id: number) => {
++    // Preact runs a function updater synchronously, so this reads the live row
++    // (including a result that finished since the last render).
++    const hit: { removed?: Row; index: number } = { index: -1 };
++    this.setState(({ rows }) => {
++      const out = removeRow(rows, id);
++      hit.removed = out.removed;
++      hit.index = out.index;
++      return out.removed ? { rows: out.rows } : null;
++    });
++    const { removed, index } = hit;
++    if (!removed) return;
++    this.aborts.get(id)?.abort();
++
++    // Keep just the most recent removal with this sheet, including during Compare.
++    if (this.state.pending) this.urls.releaseRow(this.state.pending.row);
++    this.setState({ pending: { row: removed, index } });
++  };
++
++  private undo = () => {
++    const { pending } = this.state;
++    if (!pending) return;
++    this.setState(
++      ({ rows }) => ({
++        rows: restoreRow(rows, pending.row, pending.index),
++        pending: undefined,
++      }),
++      () => this.pump(),
++    );
++  };
++
++  private dismiss = () => {
++    if (this.state.pending) this.urls.releaseRow(this.state.pending.row);
++    this.setState({ pending: undefined });
++  };
++
++  render({ hidden }: Props, { rows, pending }: State) {
++    const failed = rows.filter((r) => r.status === 'failed').length;
++
++    return (
++      <div class={style.batch} hidden={hidden}>
++        <header class={style.header}>
++          <button class={style.back} onClick={this.props.onBack}>
++            Back
++          </button>
++          <h1 class={style.title}>
++            {rows.length} {rows.length === 1 ? 'image' : 'images'}
++          </h1>
++          <p class={style.summary} data-failed={failed}>
++            {summaryText(rows, sizeLabel)}
++          </p>
++        </header>
++        {pending && (
++          <div class={style.notice} role="status">
++            <span>Removed {pending.row.file.name}</span>
++            <button class={style.open} onClick={this.undo}>Undo</button>
++            <button class={style.remove} onClick={this.dismiss}>Dismiss</button>
++          </div>
++        )}
++        <ul class={style.sheet}>
++          {rows.map((row) => (
++            <li
++              key={row.id}
++              class={`${style.card} ${
++                row.status === 'failed' ? style.failed : ''
++              }`}
++              data-status={row.status}
++            >
++              <img class={style.thumb} src={row.thumbUrl} alt="" />
++              <div class={style.meta}>
++                <span class={style.name} title={row.file.name}>
++                  {row.file.name}
++                </span>
++                <span class={style.sizes}>
++                  {row.status === 'done' ? (
++                    <span>
++                      {sizeLabel(row.file.size)} to{' '}
++                      {sizeLabel(row.result!.size)}
++                      <strong
++                        class={
++                          row.result!.size <= row.file.size
++                            ? style.smaller
++                            : style.bigger
++                        }
++                      >
++                        {changeLabel(row)}
++                      </strong>
++                    </span>
++                  ) : row.status === 'failed' ? (
++                    <span>{row.error}</span>
++                  ) : (
++                    <span>
++                      {sizeLabel(row.file.size)}
++                      {row.status === 'working' ? ', shrinking' : ', waiting'}
++                    </span>
++                  )}
++                </span>
++              </div>
++              <div class={style.actions}>
++                <button
++                  class={style.open}
++                  disabled={row.status !== 'done'}
++                  onClick={() => this.props.onOpen(row.file)}
++                >
++                  Compare
++                </button>
++                {row.status === 'done' && (
++                  <a
++                    class={style.download}
++                    href={row.resultUrl}
++                    download={row.downloadName}
++                    aria-label={`Download ${row.downloadName}`}
++                  >
++                    Download
++                  </a>
++                )}
++                <button
++                  class={style.remove}
++                  aria-label={`Remove ${row.file.name}`}
++                  onClick={() => this.onRemove(row.id)}
++                >
++                  Remove
++                </button>
++              </div>
++            </li>
++          ))}
++        </ul>
++      </div>
++    );
++  }
++}
+diff --git a/src/client/lazy-app/Batch/rows.ts b/src/client/lazy-app/Batch/rows.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..a67c033684d45c6e9b57f4b21338088ba758cbe6
+--- /dev/null
++++ b/src/client/lazy-app/Batch/rows.ts
+@@ -0,0 +1,122 @@
++export type RowStatus = 'queued' | 'working' | 'done' | 'failed';
++
++export interface Row {
++  id: number;
++  file: File;
++  thumbUrl: string;
++  status: RowStatus;
++  /** The encoded JPEG, kept in memory so Download hands out exactly these bytes. */
++  result?: File;
++  resultUrl?: string;
++  /** Unique `.jpg` name chosen once per row, so Undo never renames it. */
++  downloadName: string;
++  error?: string;
++}
++
++interface UrlApi {
++  createObjectURL(blob: Blob): string;
++  revokeObjectURL(url: string): void;
++}
++
++/** Owns every object URL the sheet creates, so none can outlive the sheet. */
++export class UrlLedger {
++  private readonly live = new Set<string>();
++
++  constructor(private readonly api: UrlApi = URL) {}
++
++  create(blob: Blob): string {
++    const url = this.api.createObjectURL(blob);
++    this.live.add(url);
++    return url;
++  }
++
++  /** Safe to call twice, or with nothing. */
++  release(url?: string) {
++    if (!url || !this.live.delete(url)) return;
++    this.api.revokeObjectURL(url);
++  }
++
++  releaseRow(row: Row) {
++    this.release(row.thumbUrl);
++    this.release(row.resultUrl);
++  }
++
++  releaseAll() {
++    for (const url of Array.from(this.live)) this.release(url);
++  }
++
++  get size() {
++    return this.live.size;
++  }
++}
++
++function jpgBase(name: string): string {
++  const dot = name.lastIndexOf('.');
++  const stem = dot > 0 ? name.slice(0, dot) : name;
++  const clean = stem
++    // eslint-disable-next-line no-control-regex
++    .replace(/[\\/:*?"<>|\u0000-\u001f]/g, '_')
++    .replace(/^[.\s]+|\s+$/g, '')
++    .slice(0, 120);
++  return clean || 'image';
++}
++
++/**
++ * One `.jpg` name per input, in input order. Squoosh's own encoder names an
++ * extensionless file ".jpg" and gives same-named files from different folders
++ * the same name, so the sheet picks names itself. Case-insensitive, because
++ * macOS and Windows treat "A.jpg" and "a.jpg" as one file.
++ */
++export function jpgNames(fileNames: string[]): string[] {
++  const taken = new Set<string>();
++  return fileNames.map((original) => {
++    const base = jpgBase(original);
++    let name = `${base}.jpg`;
++    for (let n = 2; taken.has(name.toLowerCase()); n++) {
++      name = `${base} (${n}).jpg`;
++    }
++    taken.add(name.toLowerCase());
++    return name;
++  });
++}
++
++export function summaryText(
++  rows: Pick<Row, 'status' | 'file' | 'result'>[],
++  size: (bytes: number) => string,
++): string {
++  if (rows.length === 0) return 'No images';
++  const done = rows.filter((r) => r.status === 'done');
++  const failed = rows.filter((r) => r.status === 'failed').length;
++  const busy = rows.length - done.length - failed;
++  const before = done.reduce((sum, r) => sum + r.file.size, 0);
++  const after = done.reduce((sum, r) => sum + r.result!.size, 0);
++  const head = done.length
++    ? `${size(before)} to ${size(after)}`
++    : busy
++      ? 'Working on it'
++      : '';
++  return [head, failed ? `${failed} failed` : ''].filter(Boolean).join(', ');
++}
++
++export function removeRow(rows: Row[], id: number) {
++  const index = rows.findIndex((r) => r.id === id);
++  if (index < 0) return { rows, removed: undefined, index };
++  return {
++    rows: rows.filter((r) => r.id !== id),
++    removed: rows[index],
++    index,
++  };
++}
++
++/**
++ * Puts a removed row back where it was. A finished row returns as the same
++ * object, so its encoded result and URLs are exactly what they were; a row
++ * that was mid-encode starts over.
++ */
++export function restoreRow(rows: Row[], removed: Row, index: number): Row[] {
++  const next = rows.slice();
++  const row: Row =
++    removed.status === 'working' ? { ...removed, status: 'queued' } : removed;
++  next.splice(Math.min(index, next.length), 0, row);
++  return next;
++}
+diff --git a/src/client/lazy-app/Batch/style.css b/src/client/lazy-app/Batch/style.css
+new file mode 100644
+index 0000000000000000000000000000000000000000..49998c1d270dcd306161f0bf8d562e415dabb6e9
+--- /dev/null
++++ b/src/client/lazy-app/Batch/style.css
+@@ -0,0 +1,167 @@
++.batch {
++  position: absolute;
++  inset: 0;
++  overflow-y: auto;
++  background: var(--off-black);
++  color: var(--white);
++  padding: 16px;
++  font-size: 1.2rem;
++
++  &[hidden] {
++    display: none;
++  }
++}
++
++.header {
++  display: grid;
++  grid-template-columns: max-content 1fr;
++  grid-template-areas:
++    'back title'
++    'back summary';
++  column-gap: 16px;
++  align-items: center;
++  max-width: 1100px;
++  margin: 0 auto 16px;
++}
++
++.back {
++  grid-area: back;
++}
++
++.title {
++  grid-area: title;
++  margin: 0;
++  font-size: 1.6rem;
++}
++
++.summary {
++  grid-area: summary;
++  margin: 0;
++  color: var(--less-light-gray);
++}
++
++.sheet {
++  list-style: none;
++  margin: 0 auto;
++  padding: 0;
++  max-width: 1100px;
++  display: grid;
++  gap: 12px;
++  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
++}
++
++.card {
++  display: grid;
++  grid-template-rows: 150px max-content max-content;
++  background: rgba(255, 255, 255, 0.08);
++  border: 2px solid transparent;
++  border-radius: 7px;
++  overflow: hidden;
++
++  &[data-status='working'] {
++    border-color: var(--blue);
++  }
++}
++
++.failed {
++  border-color: var(--hot-pink);
++}
++
++.thumb {
++  width: 100%;
++  height: 150px;
++  object-fit: cover;
++  background: #000;
++}
++
++.failed .thumb {
++  opacity: 0.35;
++}
++
++.meta {
++  display: grid;
++  gap: 4px;
++  padding: 10px 12px 0;
++}
++
++.name {
++  font-weight: 700;
++  white-space: nowrap;
++  overflow: hidden;
++  text-overflow: ellipsis;
++}
++
++.sizes {
++  color: var(--less-light-gray);
++  font-size: 1.1rem;
++
++  strong {
++    margin-left: 8px;
++  }
++}
++
++.smaller {
++  color: var(--blue);
++}
++
++.bigger {
++  color: var(--pink);
++}
++
++.actions {
++  display: flex;
++  flex-wrap: wrap;
++  gap: 8px;
++  padding: 10px 12px 12px;
++}
++
++.back,
++.open,
++.download,
++.remove {
++  display: inline-flex;
++  align-items: center;
++  justify-content: center;
++  box-sizing: border-box;
++  min-height: 40px;
++  padding: 0 14px;
++  border: 0;
++  border-radius: 7px;
++  background: rgba(255, 255, 255, 0.14);
++  color: var(--white);
++  font: inherit;
++  text-decoration: none;
++  cursor: pointer;
++
++  &:disabled {
++    opacity: 0.4;
++    cursor: default;
++  }
++
++  &:focus-visible {
++    outline: 2px solid var(--blue);
++  }
++}
++
++.open {
++  background: var(--dim-blue);
++  flex: 1 1 auto;
++}
++
++.notice {
++  margin: 0 auto 16px;
++  max-width: 1100px;
++  display: flex;
++  align-items: center;
++  flex-wrap: wrap;
++  gap: 8px;
++
++  span {
++    flex: 1 1 50%;
++    overflow-wrap: anywhere;
++  }
++
++  button {
++    flex: 0 0 auto;
++  }
++}
+diff --git a/src/client/lazy-app/Compress/index.tsx b/src/client/lazy-app/Compress/index.tsx
+index 104a4c5f342b79cb6634abea6addda3338db8c41..7910dd6426497638944c4289c3c5b36558bc5112 100644
+--- a/src/client/lazy-app/Compress/index.tsx
++++ b/src/client/lazy-app/Compress/index.tsx
+@@ -88,7 +88,7 @@ interface LoadingFileInfo {
+   filename?: string;
+ }
+
+-async function decodeImage(
++export async function decodeImage(
+   signal: AbortSignal,
+   blob: Blob,
+   workerBridge: WorkerBridge,
+@@ -166,7 +166,7 @@ async function processImage(
+   return result;
+ }
+
+-async function compressImage(
++export async function compressImage(
+   signal: AbortSignal,
+   image: ImageData,
+   encodeData: EncoderState,
+diff --git a/src/shared/prerendered-app/Intro/index.tsx b/src/shared/prerendered-app/Intro/index.tsx
+index 462837e313ad30c0f7186138d6c6322758efaf6b..366acf76f44165af2b1c62c94d8bc6cb28ddbed9 100644
+--- a/src/shared/prerendered-app/Intro/index.tsx
++++ b/src/shared/prerendered-app/Intro/index.tsx
+@@ -71,6 +71,7 @@ async function getImageClipboardItem(
+
+ interface Props {
+   onFile?: (file: File) => void;
++  onFiles?: (files: File[]) => void;
+   showSnack?: SnackBarElement['showSnackbar'];
+ }
+ interface State {
+@@ -119,10 +120,14 @@ export default class Intro extends Component<Props, State> {
+
+   private onFileChange = (event: Event): void => {
+     const fileInput = event.target as HTMLInputElement;
+-    const file = fileInput.files && fileInput.files[0];
+-    if (!file) return;
++    const files = Array.from(fileInput.files || []);
++    if (files.length === 0) return;
+     this.fileInput!.value = '';
+-    this.props.onFile!(file);
++    if (files.length > 1 && this.props.onFiles) {
++      this.props.onFiles(files);
++      return;
++    }
++    this.props.onFile!(files[0]);
+   };
+
+   private onOpenClick = () => {
+@@ -231,6 +236,7 @@ export default class Intro extends Component<Props, State> {
+           class={style.hide}
+           ref={linkRef(this, 'fileInput')}
+           type="file"
++          multiple
+           onChange={this.onFileChange}
+         />
+         <div class={style.main}>

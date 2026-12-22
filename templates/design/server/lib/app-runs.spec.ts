@@ -8,6 +8,7 @@ const mocks = vi.hoisted(() => ({
   limits: vi.fn(),
   record: vi.fn(),
   track: vi.fn(),
+  mutate: vi.fn(),
   requester: "pat@example.com",
   asServiceAccount: false,
 }));
@@ -17,6 +18,9 @@ vi.mock("@agent-native/core/server", () => ({
 }));
 vi.mock("@agent-native/core/server/request-context", () => ({
   getRequestUserEmail: () => "pat@example.com",
+}));
+vi.mock("./design-data-mutation.js", () => ({
+  mutateDesignData: mocks.mutate,
 }));
 vi.mock("./an-studio.js", () => ({ isAnStudioEnabled: mocks.enabled }));
 vi.mock("./app-events.js", () => ({ trackAppEvent: mocks.track }));
@@ -102,6 +106,16 @@ describe("runFusionAgent", () => {
     expect(mocks.insert).not.toHaveBeenCalled();
   });
 
+  it("stamps the run finished unless the send failed outright", async () => {
+    mocks.send.mockResolvedValueOnce({ sent: true, unconfirmed: true });
+    await runFusionAgent({ designId: "d1", kind: "build" }, args);
+    expect(mocks.mutate).toHaveBeenCalledTimes(1);
+
+    mocks.send.mockResolvedValueOnce({ sent: false, error: "boom" });
+    await runFusionAgent({ designId: "d1", kind: "build" }, args);
+    expect(mocks.mutate).toHaveBeenCalledTimes(1);
+  });
+
   it("blocks a run when the branch's credits can't be read", async () => {
     mocks.record.mockRejectedValueOnce(new Error("credit_usage_unavailable"));
 
@@ -112,10 +126,31 @@ describe("runFusionAgent", () => {
     expect(mocks.send).not.toHaveBeenCalled();
   });
 
-  it("logs a completed run with the files its edit tools wrote", async () => {
+  it("logs a completed run with only the files its edit tools wrote successfully", async () => {
     sendWithSteps([
-      { type: "tool", name: "Edit" },
-      { type: "diff", filePath: "app/routes/index.tsx" },
+      {
+        type: "tool",
+        toolName: "Edit",
+        id: "t1",
+        content: JSON.stringify({ file_path: "app/routes/index.tsx" }),
+      },
+      {
+        type: "tool",
+        name: "Edit",
+        id: "t2",
+        content: JSON.stringify({ file_path: "app/root.tsx" }),
+      },
+      { type: "tool_result", result: { tool_use_id: "t2", is_error: true } },
+      {
+        type: "tool_result",
+        result: { tool_use_id: "t1", content: "ok", is_error: false },
+      },
+      {
+        type: "tool",
+        name: "Write",
+        content: JSON.stringify({ file_path: "app/new.tsx" }),
+      },
+      { type: "tool_result", result: { content: "ok" } },
     ]);
 
     await runFusionAgent({ designId: "d1", kind: "build" }, args);
@@ -134,8 +169,39 @@ describe("runFusionAgent", () => {
     expect(mocks.update).toHaveBeenCalledWith(
       expect.objectContaining({
         outcome: "completed",
-        changedFiles: ["app/routes/index.tsx"],
+        changedFiles: ["app/routes/index.tsx", "app/new.tsx"],
       }),
+    );
+  });
+
+  it.each([
+    ["a non-boolean error flag", { is_error: "yes" }],
+    ["no result", null],
+    ["a result with no content", { tool_use_id: "x" }],
+  ])("marks the files unknown for an edit with %s", async (_, result) => {
+    sendWithSteps([
+      {
+        type: "tool",
+        name: "Edit",
+        content: JSON.stringify({ file_path: "app/root.tsx" }),
+      },
+      { type: "tool_result", result },
+    ]);
+
+    await runFusionAgent({ designId: "d1", kind: "build" }, args);
+
+    expect(mocks.update).toHaveBeenCalledWith(
+      expect.objectContaining({ outcome: "completed", changedFiles: null }),
+    );
+  });
+
+  it("marks the files unknown when an edit tool's path can't be read", async () => {
+    sendWithSteps([{ type: "tool", name: "Edit", content: "{" }]);
+
+    await runFusionAgent({ designId: "d1", kind: "build" }, args);
+
+    expect(mocks.update).toHaveBeenCalledWith(
+      expect.objectContaining({ outcome: "completed", changedFiles: null }),
     );
   });
 

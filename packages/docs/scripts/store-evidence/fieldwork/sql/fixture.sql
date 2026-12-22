@@ -1,0 +1,3 @@
+CREATE TABLE orders(id INTEGER PRIMARY KEY,region TEXT, cents INTEGER, customer TEXT);
+WITH RECURSIVE n(i) AS (VALUES(1) UNION ALL SELECT i+1 FROM n WHERE i<100000)
+INSERT INTO orders SELECT i,printf('R%02d',i%20), (i*7919)%100000, printf('Buyer %06d',i) FROM n;
