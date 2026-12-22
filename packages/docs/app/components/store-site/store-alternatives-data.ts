@@ -43,7 +43,10 @@ export type Comparison = {
   name: string;
   slug: string;
   path: string;
-  apps: [App, ...App[]];
+  /** Store apps on the page. Empty when every alternative is outside the Store. */
+  apps: App[];
+  /** The app whose Store listing points to this guide. */
+  cover: App;
   shot: Screenshot;
 };
 
@@ -96,18 +99,22 @@ function buildComparisons() {
     const { name } = listed;
     const chosen = pageApps(slug);
     const apps = chosen ?? listed.apps;
-    const primary =
+    if (!apps.length && !alternativesGuide(slug)?.outside?.length)
+      throw new Error("No alternatives on the " + slug + " page");
+    const candidates = apps.length ? apps : listed.apps;
+    const cover =
       (chosen ? undefined : apps.find((app) => app.id === recommended[slug])) ??
-      apps.find((app) => appScreenshots(app).length > 0);
-    const shot = primary && appScreenshots(primary)[0];
-    if (!primary || !shot)
+      candidates.find((app) => appScreenshots(app).length > 0);
+    const shot = cover && appScreenshots(cover)[0];
+    if (!cover || !shot)
       throw new Error("Missing comparison artwork for " + name);
     return {
       name,
       slug,
       path: alternativesPath + slug + "/",
       shot,
-      apps: [primary, ...apps.filter((app) => app !== primary)],
+      cover,
+      apps: apps.length ? [cover, ...apps.filter((app) => app !== cover)] : [],
     };
   });
   const featured = ["figma", "photoshop"];
@@ -120,6 +127,22 @@ function buildComparisons() {
 
 export const alternatives = buildComparisons();
 
-export function alternativesForApp(id: string) {
-  return alternatives.filter(({ apps }) => apps.some((app) => app.id === id));
+// Only English has the guides whose alternatives are all outside the Store.
+// Other languages compare the original with the listed app.
+export function guideApps(guide: Comparison, locale: string) {
+  return guide.apps.length || locale === "en-US" ? guide.apps : [guide.cover];
+}
+
+/** The names under a guide's title. */
+export function guideAppNames(guide: Comparison, locale: string) {
+  const apps = guideApps(guide, locale);
+  return (apps.length ? apps : (alternativesGuide(guide.slug)?.outside ?? []))
+    .map((app) => app.name)
+    .join(", ");
+}
+
+export function alternativesForApp(id: string, locale: string) {
+  return alternatives.filter((guide) =>
+    guideApps(guide, locale).some((app) => app.id === id),
+  );
 }
