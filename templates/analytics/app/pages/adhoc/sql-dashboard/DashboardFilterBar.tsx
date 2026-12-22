@@ -1,4 +1,9 @@
 import { useT } from "@agent-native/core/client/i18n";
+import type {
+  DashboardFilter,
+  FilterPreset,
+  FilterPresetEdit,
+} from "@agent-native/toolkit/dashboard/sql-dashboard-types";
 import {
   IconCheck,
   IconChevronDown,
@@ -65,6 +70,7 @@ import {
   useDashboardNameDraft,
 } from "./DashboardNameDrafts";
 import {
+  customRangeStartingBounds,
   FILTER_PARAM_PREFIX,
   isDateRangePresetFilter,
   MAX_FILTER_PRESETS,
@@ -73,7 +79,6 @@ import {
   resolveFilterVars,
   usableFilterPresets,
 } from "./filter-vars";
-import type { DashboardFilter, FilterPreset, FilterPresetEdit } from "./types";
 import { useFilterSearchParams } from "./use-filter-search-params";
 
 export { FILTER_PARAM_PREFIX, resolveFilterVars } from "./filter-vars";
@@ -166,6 +171,9 @@ export function extractFilterParams(
 
 interface DashboardFilterBarProps {
   filters: DashboardFilter[];
+  // Narrows only the controls drawn. Saved views, Reset and the changed test
+  // keep reading every filter, so a view keeps other tabs' selections.
+  visibleFilterIds?: ReadonlySet<string> | null;
   /** Rendered after the filters, inside the part of the bar that collapses. */
   trailing?: ReactNode;
   loadedDashboardId?: string | null;
@@ -242,6 +250,7 @@ export function DashboardFilterBar(props: DashboardFilterBarProps) {
 
 function DashboardFilterBarContent({
   filters,
+  visibleFilterIds,
   trailing,
   loadedDashboardId,
   views = NO_VIEWS,
@@ -300,6 +309,10 @@ function DashboardFilterBarContent({
     }
     return unique;
   }, [filters]);
+
+  const drawnFilters = visibleFilterIds
+    ? uniqueFilters.filter((f) => visibleFilterIds.has(f.id))
+    : uniqueFilters;
 
   const getParam = useCallback(
     (key: string) => searchParams.get(FILTER_PARAM_PREFIX + key) ?? "",
@@ -396,7 +409,7 @@ function DashboardFilterBarContent({
           </span>
           <CollapsibleContent className="min-w-0 flex-1">
             <div className="flex flex-wrap gap-3 items-end">
-              {uniqueFilters.map((f) => (
+              {drawnFilters.map((f) => (
                 <FilterControl
                   key={f.id}
                   filter={f}
@@ -1136,17 +1149,18 @@ function FilterControl({
           open={selectOpen && !disabled}
           onOpenChange={(open) => setSelectOpen(open && !disabled)}
           value={current}
-          onValueChange={(v) =>
+          onValueChange={(v) => {
+            const bounds =
+              supportsCustomRange && v === "custom"
+                ? customRangeStartingBounds(filter, vars)
+                : { start: "", end: "" };
             setValue({
               [filter.id]: v,
               ...(supportsCustomRange
-                ? {
-                    [startKey]: v === "custom" ? vars[startKey] || "" : "",
-                    [endKey]: v === "custom" ? vars[endKey] || "" : "",
-                  }
+                ? { [startKey]: bounds.start, [endKey]: bounds.end }
                 : {}),
-            })
-          }
+            });
+          }}
         >
           <SelectTrigger
             size="sm"

@@ -22,6 +22,23 @@ export interface AuthFormProps {
   messageClassName?: string;
 }
 
+export function PreHydrationFieldset({
+  ready,
+  children,
+}: {
+  ready: boolean;
+  children: React.ReactNode;
+}) {
+  return (
+    <fieldset
+      disabled={!ready}
+      style={{ display: "contents", border: 0, margin: 0, padding: 0 }}
+    >
+      {children}
+    </fieldset>
+  );
+}
+
 export function AuthForm({
   id,
   fields,
@@ -41,12 +58,8 @@ export function AuthForm({
     ...buttonProps
   } = submitProps ?? {};
 
-  return (
-    <form
-      id={id}
-      className={className ? `form ${className}` : "form"}
-      onSubmit={onSubmit}
-    >
+  const formBody = (
+    <>
       {fields.map((field) => (
         <React.Fragment key={field.id}>
           <label {...field.labelProps} htmlFor={field.id}>
@@ -64,6 +77,16 @@ export function AuthForm({
           {message}
         </p>
       ) : null}
+    </>
+  );
+
+  return (
+    <form
+      id={id}
+      className={className ? `form ${className}` : "form"}
+      onSubmit={onSubmit}
+    >
+      {formBody}
     </form>
   );
 }

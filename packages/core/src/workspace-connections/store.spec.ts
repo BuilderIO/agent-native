@@ -40,7 +40,7 @@ let previousSecretsEncryptionKey: string | undefined;
 beforeAll(async () => {
   previousSecretsEncryptionKey = process.env.SECRETS_ENCRYPTION_KEY;
   process.env.SECRETS_ENCRYPTION_KEY = "workspace-connections-test-key";
-  pglite = await createTestPglite();
+  pglite = await createTestPglite({ reuseEmptyBootstrap: true });
   sharedClient = {
     async execute(arg) {
       const sql = typeof arg === "string" ? arg : arg.sql;
@@ -97,6 +97,353 @@ afterAll(async () => {
     process.env.SECRETS_ENCRYPTION_KEY = previousSecretsEncryptionKey;
   }
   await pglite.close();
+});
+
+describe("calendar connection across workspaces", () => {
+  async function seedCalendar() {
+    const { runWithRequestContext } =
+      await import("../server/request-context.js");
+    const { upsertWorkspaceConnection, upsertWorkspaceConnectionGrant } =
+      await import("./store.js");
+    const scopes = [
+      "openid",
+      "email",
+      "profile",
+      "https://www.googleapis.com/auth/calendar.readonly",
+      "https://www.googleapis.com/auth/calendar.events",
+    ];
+    await runWithRequestContext(
+      { userEmail: "alice@example.com", orgId: "org-a" },
+      async () => {
+        await upsertWorkspaceConnection({
+          id: "alice-calendar",
+          provider: "google_calendar",
+          accountId: "alice-account",
+          config: { credentialMode: "oauth", workspaceConnectionScope: "user" },
+          scopes,
+          allowedUsers: ["alice@example.com"],
+          allowedApps: ["meeting-notes-2"],
+        });
+        await upsertWorkspaceConnectionGrant({
+          connectionId: "alice-calendar",
+          appId: "meeting-notes-2",
+          provider: "google_calendar",
+          scopes,
+        });
+      },
+    );
+    return runWithRequestContext;
+  }
+
+  it("resolves the owner's calendar after switching workspaces", async () => {
+    const run = await seedCalendar();
+    const {
+      listWorkspaceConnectionsForUser,
+      resolveWorkspaceConnectionForApp,
+    } = await import("./store.js");
+    await run({ userEmail: "alice@example.com", orgId: "org-b" }, async () => {
+      expect(
+        (
+          await listWorkspaceConnectionsForUser({ provider: "google_calendar" })
+        ).map((c) => c.id),
+      ).toContain("alice-calendar");
+      expect(
+        (
+          await resolveWorkspaceConnectionForApp({
+            appId: "meeting-notes-2",
+            provider: "google_calendar",
+            connectionId: "alice-calendar",
+            requireConnected: true,
+          })
+        ).available,
+      ).toBe(true);
+      expect(
+        (
+          await resolveWorkspaceConnectionForApp({
+            appId: "other-app",
+            provider: "google_calendar",
+            connectionId: "alice-calendar",
+          })
+        ).available,
+      ).toBe(false);
+    });
+  });
+
+  it("uses the owner's OAuth token for the calendar after the switch", async () => {
+    const run = await seedCalendar();
+    const { saveOAuthTokens } = await import("../oauth-tokens/store.js");
+    const { createProviderApiRuntime, resolveProviderApiOAuthAccessToken } =
+      await import("../provider-api/index.js");
+    const { getCredentialContext } =
+      await import("../server/request-context.js");
+    await saveOAuthTokens(
+      "google",
+      "alice-account",
+      { access_token: "fake-access-token" },
+      "alice@example.com",
+    );
+    await run({ userEmail: "alice@example.com", orgId: "org-b" }, async () => {
+      const token = await resolveProviderApiOAuthAccessToken(
+        { provider: "google_calendar", connectionId: "alice-calendar" },
+        {
+          appId: "meeting-notes-2",
+          providerIds: ["google_calendar"],
+          getCredentialContext,
+        },
+      );
+      expect(token).toMatchObject({
+        accountId: "alice-account",
+        connectionId: "alice-calendar",
+        accessToken: "fake-access-token",
+      });
+      const fetchMock = vi.fn().mockResolvedValue(
+        new Response(JSON.stringify({ items: [{ id: "fresh-event" }] }), {
+          status: 200,
+          headers: { "content-type": "application/json" },
+        }),
+      );
+      vi.stubGlobal("fetch", fetchMock);
+      try {
+        const runtime = createProviderApiRuntime({
+          appId: "meeting-notes-2",
+          providerIds: ["google_calendar"],
+          getCredentialContext,
+        });
+        const result = await runtime.executeRequest({
+          provider: "google_calendar",
+          method: "GET",
+          connectionId: "alice-calendar",
+          path: "/calendars/primary/events",
+        });
+        expect(result).toMatchObject({
+          response: { status: 200, json: { items: [{ id: "fresh-event" }] } },
+        });
+        expect(fetchMock).toHaveBeenCalledOnce();
+      } finally {
+        vi.unstubAllGlobals();
+      }
+    });
+    await run(
+      { userEmail: "charlie@example.com", orgId: "org-b" },
+      async () => {
+        await expect(
+          resolveProviderApiOAuthAccessToken(
+            { provider: "google_calendar", connectionId: "alice-calendar" },
+            {
+              appId: "meeting-notes-2",
+              providerIds: ["google_calendar"],
+              getCredentialContext,
+            },
+          ),
+        ).rejects.toThrow();
+      },
+    );
+  });
+
+  it("lists the personal calendar alongside a calendar in the active workspace", async () => {
+    const run = await seedCalendar();
+    const { listWorkspaceConnectionsForUser, upsertWorkspaceConnection } =
+      await import("./store.js");
+    await run({ userEmail: "alice@example.com", orgId: "org-b" }, async () => {
+      await upsertWorkspaceConnection({
+        id: "alice-org-b-calendar",
+        provider: "google_calendar",
+        accountId: "alice-org-b-account",
+        config: { credentialMode: "oauth", workspaceConnectionScope: "user" },
+        allowedUsers: ["alice@example.com"],
+      });
+      const ids = (
+        await listWorkspaceConnectionsForUser({ provider: "google_calendar" })
+      ).map((c) => c.id);
+      expect(ids).toContain("alice-org-b-calendar");
+      expect(ids).toContain("alice-calendar");
+      expect(new Set(ids).size).toBe(ids.length);
+      expect(
+        (
+          await listWorkspaceConnectionsForUser({
+            provider: "google_calendar",
+            appId: "other-app",
+          })
+        ).map((c) => c.id),
+      ).not.toContain("alice-calendar");
+    });
+  });
+
+  it("hides a disabled personal calendar unless disabled ones are requested", async () => {
+    const run = await seedCalendar();
+    const { listWorkspaceConnectionsForUser, upsertWorkspaceConnection } =
+      await import("./store.js");
+    await run({ userEmail: "alice@example.com", orgId: "org-a" }, async () => {
+      await upsertWorkspaceConnection({
+        id: "alice-calendar",
+        provider: "google_calendar",
+        accountId: "alice-account",
+        status: "disabled",
+        config: { credentialMode: "oauth", workspaceConnectionScope: "user" },
+        allowedUsers: ["alice@example.com"],
+        allowedApps: ["meeting-notes-2"],
+      });
+    });
+    await run({ userEmail: "alice@example.com", orgId: "org-b" }, async () => {
+      expect(
+        (
+          await listWorkspaceConnectionsForUser({ provider: "google_calendar" })
+        ).map((c) => c.id),
+      ).not.toContain("alice-calendar");
+      expect(
+        (
+          await listWorkspaceConnectionsForUser({
+            provider: "google_calendar",
+            includeDisabled: true,
+          })
+        ).map((c) => c.id),
+      ).toContain("alice-calendar");
+    });
+  });
+
+  it("withholds the personal calendar from non-user credential contexts", async () => {
+    const run = await seedCalendar();
+    const {
+      listWorkspaceConnectionsForUser,
+      resolveWorkspaceConnectionForApp,
+    } = await import("./store.js");
+    const contexts = [
+      {
+        userEmail: "alice@example.com",
+        orgId: "org-b",
+        credentialScope: "org",
+      },
+      {
+        userEmail: "alice@example.com",
+        orgId: "org-b",
+        a2aIdentityAssurance: "organization",
+      },
+      {
+        userEmail: "alice@example.com",
+        orgId: "org-b",
+        a2aIdentityAssurance: "org-member",
+      },
+      {
+        userEmail: "alice@example.com",
+        orgId: "org-b",
+        verifiedServiceIdentity: {
+          userEmail: "alice@example.com",
+          orgId: "org-b",
+        },
+      },
+      { orgId: "org-b" },
+      { userEmail: "   ", orgId: "org-b" },
+    ] as const;
+    for (const context of contexts) {
+      await run({ ...context } as never, async () => {
+        const ids = await listWorkspaceConnectionsForUser({
+          provider: "google_calendar",
+        }).catch(() => []);
+        expect(ids.map((c) => c.id)).not.toContain("alice-calendar");
+        const resolved = await resolveWorkspaceConnectionForApp({
+          appId: "meeting-notes-2",
+          provider: "google_calendar",
+          connectionId: "alice-calendar",
+        }).catch(() => ({ available: false }));
+        expect(resolved.available).toBe(false);
+      });
+    }
+    await run(
+      {
+        userEmail: "alice@example.com",
+        orgId: "org-b",
+        a2aIdentityAssurance: "user",
+      },
+      async () => {
+        expect(
+          (
+            await listWorkspaceConnectionsForUser({
+              provider: "google_calendar",
+            })
+          ).map((c) => c.id),
+        ).toContain("alice-calendar");
+      },
+    );
+  });
+
+  it("ignores owned calendars that are not personal OAuth connections", async () => {
+    const run = await seedCalendar();
+    const { listWorkspaceConnectionsForUser, upsertWorkspaceConnection } =
+      await import("./store.js");
+    await run({ userEmail: "alice@example.com", orgId: "org-a" }, async () => {
+      for (const [id, config] of [
+        [
+          "alice-shared-calendar",
+          { credentialMode: "oauth", workspaceConnectionScope: "org" },
+        ],
+        [
+          "alice-key-calendar",
+          { credentialMode: "api_key", workspaceConnectionScope: "user" },
+        ],
+      ] as const) {
+        await upsertWorkspaceConnection({
+          id,
+          provider: "google_calendar",
+          accountId: `${id}-account`,
+          config: { ...config },
+          allowedUsers: ["alice@example.com"],
+          allowedApps: ["meeting-notes-2"],
+        });
+      }
+    });
+    await run({ userEmail: "alice@example.com", orgId: "org-b" }, async () => {
+      const ids = (
+        await listWorkspaceConnectionsForUser({
+          provider: "google_calendar",
+          appId: "meeting-notes-2",
+        })
+      ).map((c) => c.id);
+      expect(ids).toContain("alice-calendar");
+      expect(ids).not.toContain("alice-shared-calendar");
+      expect(ids).not.toContain("alice-key-calendar");
+    });
+  });
+
+  it("resolves a calendar in its own workspace once", async () => {
+    const run = await seedCalendar();
+    const { resolveWorkspaceConnectionForApp } = await import("./store.js");
+    await run({ userEmail: "alice@example.com", orgId: "org-a" }, async () => {
+      const resolved = await resolveWorkspaceConnectionForApp({
+        appId: "meeting-notes-2",
+        provider: "google_calendar",
+        connectionId: "alice-calendar",
+      });
+      expect(resolved.available).toBe(true);
+      expect(resolved.connection?.id).toBe("alice-calendar");
+    });
+  });
+
+  it("does not expose the owner's calendar to another member", async () => {
+    const run = await seedCalendar();
+    const {
+      listWorkspaceConnectionsForUser,
+      resolveWorkspaceConnectionForApp,
+    } = await import("./store.js");
+    await run(
+      { userEmail: "charlie@example.com", orgId: "org-b" },
+      async () => {
+        expect(
+          await listWorkspaceConnectionsForUser({
+            provider: "google_calendar",
+          }),
+        ).toEqual([]);
+        expect(
+          (
+            await resolveWorkspaceConnectionForApp({
+              appId: "meeting-notes-2",
+              provider: "google_calendar",
+              connectionId: "alice-calendar",
+            })
+          ).available,
+        ).toBe(false);
+      },
+    );
+  });
 });
 
 describe("workspace connection store", () => {
@@ -719,10 +1066,66 @@ describe("workspace connection store", () => {
     expect(lifecycle).toHaveBeenCalledWith({
       type: "connection-deleted",
       connectionId: "conn-personal",
+      provider: "google",
       ownerEmail: "alice@example.com",
       orgId: null,
     });
     unregister();
+  });
+
+  it("refuses an exclusive delete once another app has access", async () => {
+    const { runWithRequestContext } =
+      await import("../server/request-context.js");
+    const {
+      deleteWorkspaceConnection,
+      listWorkspaceConnections,
+      revokeWorkspaceConnectionGrant,
+      upsertWorkspaceConnection,
+      upsertWorkspaceConnectionGrant,
+    } = await import("./store.js");
+    const context = { userEmail: "alice@example.com", orgId: "org-a" };
+
+    await runWithRequestContext(context, async () => {
+      await upsertWorkspaceConnection({
+        id: "conn-dbt",
+        provider: "dbt",
+        label: "dbt",
+        allowedApps: ["analytics"],
+      });
+      await upsertWorkspaceConnectionGrant({
+        connectionId: "conn-dbt",
+        appId: "analytics",
+      });
+      await upsertWorkspaceConnectionGrant({
+        connectionId: "conn-dbt",
+        appId: "dispatch",
+      });
+      await expect(
+        deleteWorkspaceConnection("conn-dbt", { exclusiveToApp: "analytics" }),
+      ).resolves.toBe(false);
+
+      await revokeWorkspaceConnectionGrant("conn-dbt", "dispatch");
+      await upsertWorkspaceConnection({
+        id: "conn-dbt",
+        provider: "dbt",
+        label: "dbt",
+        allowedApps: ["analytics", "dispatch"],
+      });
+      await expect(
+        deleteWorkspaceConnection("conn-dbt", { exclusiveToApp: "analytics" }),
+      ).resolves.toBe(false);
+
+      await upsertWorkspaceConnection({
+        id: "conn-dbt",
+        provider: "dbt",
+        label: "dbt",
+        allowedApps: ["analytics"],
+      });
+      await expect(
+        deleteWorkspaceConnection("conn-dbt", { exclusiveToApp: "analytics" }),
+      ).resolves.toBe(true);
+      expect(await listWorkspaceConnections()).toEqual([]);
+    });
   });
 
   it("uses active org scope when present", async () => {
@@ -839,6 +1242,59 @@ describe("workspace connection store", () => {
         expect(cleared.scopes).toEqual([]);
       },
     );
+  });
+
+  it("report RECONNECT-DUP-CONNECTION-1119 reconnecting the same account updates one row", async () => {
+    const { runWithRequestContext } =
+      await import("../server/request-context.js");
+    const { upsertWorkspaceConnection, listWorkspaceConnections } =
+      await import("./store.js");
+
+    const connect = (
+      email: string,
+      orgId: string,
+      accountId: string,
+      extra: Record<string, unknown> = {},
+    ) =>
+      runWithRequestContext({ userEmail: email, orgId }, () =>
+        upsertWorkspaceConnection({
+          provider: "google",
+          label: `Google: ${accountId}`,
+          accountId,
+          ...extra,
+        }),
+      );
+
+    const first = await connect("alice@example.com", "org-1", "a@x.com", {
+      status: "needs_reauth",
+      scopes: ["openid"],
+      credentialRefs: [{ key: "GOOGLE_TOKEN_OLD", scope: "user" }],
+    });
+    const second = await connect("alice@example.com", "org-1", "a@x.com", {
+      status: "connected",
+      scopes: ["openid", "email"],
+      credentialRefs: [{ key: "GOOGLE_TOKEN_NEW", scope: "user" }],
+    });
+    const otherAccount = await connect("alice@example.com", "org-1", "b@x.com");
+    const otherOwner = await connect("bob@example.com", "org-1", "a@x.com");
+    const otherOrg = await connect("alice@example.com", "org-2", "a@x.com");
+
+    expect(second.id).toBe(first.id);
+    expect(second.status).toBe("connected");
+    expect(second.scopes).toEqual(["openid", "email"]);
+    expect(second.credentialRefs).toEqual([
+      { key: "GOOGLE_TOKEN_NEW", scope: "user" },
+    ]);
+    expect(
+      new Set([first.id, otherAccount.id, otherOwner.id, otherOrg.id]).size,
+    ).toBe(4);
+
+    const rows = await runWithRequestContext(
+      { userEmail: "alice@example.com", orgId: "org-1" },
+      () => listWorkspaceConnections({ provider: "google" }),
+    );
+    expect(rows.filter((row) => row.accountId === "a@x.com")).toHaveLength(2);
+    expect(rows.filter((row) => row.id === first.id)).toHaveLength(1);
   });
 
   it("fails closed on malformed persisted connection restrictions", async () => {
@@ -1757,6 +2213,112 @@ describe("workspace connection store", () => {
     expect(otherOwnerConnection.reason).toMatch(/not found/i);
   });
 
+  it("keeps an org-shared owner-bound OAuth grant to its owner, unlike other providers", async () => {
+    const { runWithRequestContext } =
+      await import("../server/request-context.js");
+    const {
+      resolveWorkspaceConnectionForApp,
+      resolveWorkspaceConnectionsForApp,
+      upsertWorkspaceConnection,
+    } = await import("./store.js");
+
+    const orgOAuth = {
+      credentialMode: "oauth",
+      workspaceConnectionScope: "organization",
+    };
+    const identity = ["openid", "email", "profile"];
+    await runWithRequestContext(
+      { userEmail: "bob@example.com", orgId: "org-1" },
+      async () => {
+        await upsertWorkspaceConnection({
+          id: "sheets-bob",
+          provider: "google_sheets",
+          label: "Bob Sheets",
+          config: orgOAuth,
+          scopes: [...identity, "https://www.googleapis.com/auth/drive.file"],
+        });
+        await upsertWorkspaceConnection({
+          id: "bigquery-service-account",
+          provider: "bigquery",
+          label: "Shared BigQuery",
+          config: { workspaceConnectionScope: "organization" },
+        });
+        await upsertWorkspaceConnection({
+          id: "drive-bob",
+          provider: "google_drive",
+          label: "Bob Drive",
+          config: orgOAuth,
+          scopes: [
+            ...identity,
+            "https://www.googleapis.com/auth/drive.file",
+            "https://www.googleapis.com/auth/drive.readonly",
+          ],
+        });
+      },
+    );
+
+    const asAlice = <T>(run: () => Promise<T>) =>
+      runWithRequestContext(
+        { userEmail: "alice@example.com", orgId: "org-1" },
+        run,
+      );
+
+    const sheets = await asAlice(() =>
+      resolveWorkspaceConnectionForApp({
+        appId: "analytics",
+        provider: "google_sheets",
+        requireConnected: true,
+      }),
+    );
+    expect(sheets).toMatchObject({ available: false, connection: null });
+    expect(
+      await asAlice(() =>
+        resolveWorkspaceConnectionsForApp({
+          appId: "analytics",
+          provider: "google_sheets",
+        }),
+      ),
+    ).toEqual([]);
+
+    const drive = await asAlice(() =>
+      resolveWorkspaceConnectionForApp({
+        appId: "analytics",
+        provider: "google_drive",
+        requireConnected: true,
+      }),
+    );
+    expect(drive).toMatchObject({
+      available: true,
+      connection: { id: "drive-bob" },
+    });
+
+    const serviceAccount = await asAlice(() =>
+      resolveWorkspaceConnectionForApp({
+        appId: "analytics",
+        provider: "bigquery",
+        requireConnected: true,
+      }),
+    );
+    expect(serviceAccount).toMatchObject({
+      available: true,
+      connection: { id: "bigquery-service-account" },
+    });
+
+    const ownSheets = await runWithRequestContext(
+      { userEmail: "bob@example.com", orgId: "org-1" },
+      () =>
+        resolveWorkspaceConnectionForApp({
+          appId: "analytics",
+          provider: "google_sheets",
+          requireConnected: true,
+        }),
+    );
+    expect(ownSheets).toMatchObject({
+      available: true,
+      connection: { id: "sheets-bob" },
+    });
+  });
+
   it("can select an owner's BigQuery connection by account id", async () => {
     const { runWithRequestContext } =
       await import("../server/request-context.js");
@@ -1845,6 +2407,60 @@ describe("workspace connection store", () => {
       },
     });
     expect(resolved.reason).toMatch(/needs_reauth/);
+  });
+
+  it("keeps a Google Calendar connection made before the calendar list scope connected", async () => {
+    const { runWithRequestContext } =
+      await import("../server/request-context.js");
+    const { resolveWorkspaceConnectionForApp, upsertWorkspaceConnection } =
+      await import("./store.js");
+    const requestContext = {
+      userEmail: "alice@example.com",
+      orgId: "org-1",
+    };
+    const connect = (id: string, scopes: string[]) =>
+      runWithRequestContext(requestContext, () =>
+        upsertWorkspaceConnection({
+          id,
+          provider: "google_calendar",
+          label: `Google Calendar ${id}`,
+          accountId: `account-${id}`,
+          status: "connected",
+          scopes,
+          config: { credentialMode: "oauth" },
+        }),
+      );
+    const resolve = (connectionId: string) =>
+      runWithRequestContext(requestContext, () =>
+        resolveWorkspaceConnectionForApp({
+          appId: "calendar",
+          provider: "google_calendar",
+          connectionId,
+          requireConnected: true,
+        }),
+      );
+    const earlierScopes = [
+      "openid",
+      "email",
+      "profile",
+      "https://www.googleapis.com/auth/calendar.readonly",
+      "https://www.googleapis.com/auth/calendar.events",
+    ];
+    await connect("conn-calendar-before-list-scope", earlierScopes);
+    await connect("conn-calendar-readonly-only", earlierScopes.slice(0, 4));
+
+    await expect(
+      resolve("conn-calendar-before-list-scope"),
+    ).resolves.toMatchObject({
+      available: true,
+      connection: { status: "connected" },
+    });
+    await expect(resolve("conn-calendar-readonly-only")).resolves.toMatchObject(
+      {
+        available: false,
+        connection: { status: "needs_reauth" },
+      },
+    );
   });
 
   it("accepts a connected Gmail app grant without the provider-wide scope superset", async () => {

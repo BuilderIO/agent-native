@@ -21,6 +21,10 @@ export {
   bumpChangeVersion,
 } from "../use-change-version.js";
 export {
+  isSyncStreamConnected,
+  useSyncStreamConnected,
+} from "../sync-stream-state.js";
+export {
   useDemoModeStatus,
   type DemoModeStatus,
 } from "../use-demo-mode-status.js";
@@ -65,8 +69,11 @@ export {
 } from "../use-action.js";
 export {
   actionErrorCode,
+  isProviderPausedActionError,
   isTerminalActionError,
+  registerProviderPausedErrorCodes,
 } from "../action-failure-circuit.js";
+export { invalidateForegroundActionQueries } from "../action-query-foreground.js";
 export { createAgentNativeQueryClient } from "../create-query-client.js";
 export {
   APP_CHAT_SIDEBAR_STATE_EVENT,
@@ -102,6 +109,7 @@ export {
   type UsePollLoopHandle,
 } from "../use-poll-loop.js";
 export { useAfterPaint, scheduleAfterPaint } from "../use-after-paint.js";
+export { useDelayedLoading } from "../use-delayed-loading.js";
 export {
   LocalModelStore,
   type CollectionSnapshot,
@@ -114,3 +122,4 @@ export {
   createLocalModelStorage,
   type LocalModelStorageBinding,
 } from "../local-model-storage.js";
+export { useStarterMod } from "./use-starter-mod.js";

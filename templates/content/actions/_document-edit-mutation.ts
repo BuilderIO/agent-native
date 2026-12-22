@@ -19,13 +19,17 @@ import {
 } from "../server/lib/document-body-intents.js";
 import { lockLegacyBodyWrites } from "../server/lib/document-body-revision.js";
 import { rebuildDocumentBodyBase } from "../server/lib/document-body-steps.js";
-import { recordDocumentHistoryTransition } from "../server/lib/document-history.js";
+import {
+  documentHistoryGrouping,
+  recordDocumentHistoryTransition,
+} from "../server/lib/document-history.js";
 import {
   documentContentHash,
   documentRevisionToken,
   parseDocumentRevisionToken,
 } from "../server/lib/document-revision.js";
 import { nextDocumentUpdatedAt } from "../server/lib/document-updated-at.js";
+import { assertInteractiveHtmlBlocks } from "../server/lib/interactive-html-blocks.js";
 import { assertNoNewlySharedVideoIds } from "../server/lib/video-block-ids.js";
 export {
   documentContentHash,
@@ -61,7 +65,10 @@ import {
   assertAgentsMayEditPagesText,
   assertAgentsMayEditPageText,
 } from "./_document-agent-lock.js";
-import { assertSourceAllowsPageEdit } from "./_document-source.js";
+import {
+  assertLocalFolderAllowsPageEdit,
+  assertSourceAllowsPageEdit,
+} from "./_document-source.js";
 
 type Db = ReturnType<typeof getDb>;
 
@@ -200,6 +207,7 @@ export interface DocumentEditMutationResult {
       | "displaced-preserved"
       | "preservation-required";
     displacedCheckpointId?: string;
+    historyGroupId?: string;
     documentId: string;
     revisions: { before: string; after: string };
     bodyRevision: { before: number; after: number };
@@ -300,6 +308,8 @@ async function performDocumentBodyMutation(
     >;
     ctx: ActionRunContext;
     db?: Db;
+    currentBaseOnly?: boolean | undefined;
+    requestDigest?: unknown;
   } & DocumentBodyMutation,
   observation: { staleBase: "true" | "false" | "unknown" },
 ): Promise<DocumentEditMutationResult> {
@@ -340,22 +350,30 @@ async function performDocumentBodyMutation(
     );
   }
   const payloadDigest = digest(
-    normalizedEdits
+    args.requestDigest !== undefined
       ? {
           documentId: args.documentId,
           baseRevision: args.baseRevision,
-          edits: normalizedEdits,
+          request: args.requestDigest,
           creativeContext:
             args.creativeContextDigest ?? args.creativeContext ?? null,
         }
-      : {
-          documentId: args.documentId,
-          baseRevision: args.baseRevision,
-          operation: "initialize",
-          initializeContent: initializationContent,
-          creativeContext:
-            args.creativeContextDigest ?? args.creativeContext ?? null,
-        },
+      : normalizedEdits
+        ? {
+            documentId: args.documentId,
+            baseRevision: args.baseRevision,
+            edits: normalizedEdits,
+            creativeContext:
+              args.creativeContextDigest ?? args.creativeContext ?? null,
+          }
+        : {
+            documentId: args.documentId,
+            baseRevision: args.baseRevision,
+            operation: "initialize",
+            initializeContent: initializationContent,
+            creativeContext:
+              args.creativeContextDigest ?? args.creativeContext ?? null,
+          },
   );
 
   const readReplay = async (client: Db) => {
@@ -426,6 +444,19 @@ async function performDocumentBodyMutation(
       documentContentHash(preflightDocument.content ?? "") === base.contentHash;
     if (preflightDocument)
       observation.staleBase = preflightHasCurrentBase ? "false" : "true";
+    if (args.currentBaseOnly && !preflightHasCurrentBase) {
+      conflict(
+        "STALE_BASE_REVISION",
+        "The page changed after this revision; read it again before editing.",
+        {
+          expectedRevision: args.baseRevision,
+          currentRevision: documentRevisionToken(
+            preflightDocument.bodyRevision,
+            preflightDocument.content,
+          ),
+        },
+      );
+    }
     const preflightBaseContent = preflightHasCurrentBase
       ? (preflightDocument.content ?? "")
       : preflightDocument
@@ -476,11 +507,25 @@ async function performDocumentBodyMutation(
         .where(eq(schema.documents.id, args.documentId));
       assertEditableDocument(document);
       assertSourceAllowsPageEdit(document);
+      await assertLocalFolderAllowsPageEdit(document, "edit", tx);
       assertAgentsMayEditPageText(document, args.ctx);
       const hasCurrentBase =
         document?.bodyRevision === base.revision &&
         documentContentHash(document.content ?? "") === base.contentHash;
       if (document) observation.staleBase = hasCurrentBase ? "false" : "true";
+      if (args.currentBaseOnly && !hasCurrentBase) {
+        conflict(
+          "STALE_BASE_REVISION",
+          "The page changed after this revision; read it again before editing.",
+          {
+            expectedRevision: args.baseRevision,
+            currentRevision: documentRevisionToken(
+              document.bodyRevision,
+              document.content,
+            ),
+          },
+        );
+      }
       const baseContent = hasCurrentBase
         ? (document.content ?? "")
         : document
@@ -506,6 +551,11 @@ async function performDocumentBodyMutation(
         baseContent,
       );
       const { resolved } = validated;
+      assertInteractiveHtmlBlocks(
+        args.ctx,
+        validated.beforeContent,
+        resolved.content,
+      );
 
       if (
         initializationContent !== undefined &&
@@ -620,6 +670,10 @@ async function performDocumentBodyMutation(
         ? document.bodyRevision + 1
         : document.bodyRevision;
       const afterHash = documentContentHash(merged.content);
+      const historyGrouping = documentHistoryGrouping({
+        ctx: args.ctx,
+        operation: "edit-document",
+      });
       if (changed) {
         const primaryBlocksFields = await lockPrimaryBlocksFields(
           tx,
@@ -695,7 +749,11 @@ async function performDocumentBodyMutation(
           after: { title: document.title, content: merged.content },
           beforeBodyRevision: document.bodyRevision,
           afterBodyRevision: afterRevision,
-          cause: { ctx: args.ctx, operation: "edit-document" },
+          cause: {
+            ctx: args.ctx,
+            operation: "edit-document",
+            ...historyGrouping,
+          },
           now,
         });
         if (creativeContext) {
@@ -752,6 +810,7 @@ async function performDocumentBodyMutation(
               ? "applied"
               : "unchanged",
           ...(displacedCheckpointId ? { displacedCheckpointId } : {}),
+          ...(changed ? { historyGroupId: historyGrouping.groupId } : {}),
           documentId: document.id,
           revisions: {
             before: documentRevisionToken(
@@ -914,18 +973,24 @@ async function mutateLiveCopyDocumentBody(input: {
     input.initializeContent,
     baseContent ?? undefined,
   );
+  assertInteractiveHtmlBlocks(input.ctx, beforeContent, resolved.content);
   const rebase: ContentLiveCopyRebaseInput = {
     base: beforeContent,
     candidate: resolved.content,
     authored: resolved.ranges,
   };
   const creativeContext = await input.resolveCreativeContext();
+  const historyGrouping = documentHistoryGrouping({
+    ctx: input.ctx,
+    operation: "edit-document",
+  });
   let result: DocumentEditMutationResult | undefined;
   try {
     await editContentLiveCopy(documentId, {
       cause: {
         ctx: input.ctx,
         operation: "edit-document",
+        historyGrouping,
         intent: {
           intent: {
             writerId: `${input.scope}:edit-document`,
@@ -1009,6 +1074,7 @@ async function mutateLiveCopyDocumentBody(input: {
           receipt: {
             receiptId,
             outcome: changed ? "applied" : "unchanged",
+            ...(changed ? { historyGroupId: historyGrouping.groupId } : {}),
             documentId,
             revisions: {
               before: documentRevisionToken(beforeRevision, before),

@@ -1,3 +1,4 @@
+import { commercialSurfacesHidden } from "@agent-native/core/client/app-config";
 import { useActionQuery } from "@agent-native/core/client/hooks";
 import { useAvatarUrl } from "@agent-native/core/client/hooks";
 import { useDemoModeStatus } from "@agent-native/core/client/hooks";
@@ -81,7 +82,9 @@ import {
   type ReactNode,
 } from "react";
 import { Link, useNavigate } from "react-router";
-import { toast } from "sonner";
+
+import { personInitials } from "../shared/person-initials.js";
+import { toast } from "../shared/toast.js";
 
 export interface OrgSwitcherUtilityLink {
   id: string;
@@ -170,15 +173,24 @@ function useChatEngineChoice(): string | undefined {
   return engine;
 }
 
-export function BuilderCreditNotice({
-  compact = false,
-  showAtLimitOnly = false,
-  className,
-}: {
+interface BuilderCreditNoticeProps {
   compact?: boolean;
   showAtLimitOnly?: boolean;
   className?: string;
-}) {
+}
+
+export function BuilderCreditNotice(props: BuilderCreditNoticeProps) {
+  // Decided before any hook runs: the balance is not even read where the
+  // deployment hides commercial surfaces.
+  if (commercialSurfacesHidden()) return null;
+  return <BuilderCreditMeter {...props} />;
+}
+
+function BuilderCreditMeter({
+  compact = false,
+  showAtLimitOnly = false,
+  className,
+}: BuilderCreditNoticeProps) {
   const { data: org } = useOrg();
   const chatEngine = useChatEngineChoice();
   const builderCreditStatus = useActionQuery<{
@@ -207,6 +219,7 @@ export function BuilderCreditNotice({
       enabled: Boolean(org?.email),
       staleTime: 30_000,
       refetchInterval: 60_000,
+      priority: "low",
       // The 60s poll is the retry; retrying a Builder outage multiplies it.
       retry: false,
     },
@@ -376,17 +389,6 @@ function nameFromEmail(email: string | null | undefined): string {
     .filter(Boolean)
     .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
     .join(" ");
-}
-
-function initials(name: string): string {
-  return (
-    name
-      .split(/[ @._-]+/)
-      .filter(Boolean)
-      .slice(0, 2)
-      .map((part) => part[0]?.toUpperCase())
-      .join("") || "?"
-  );
 }
 
 function isApplePlatform(): boolean {
@@ -683,7 +685,7 @@ export function OrgSwitcher({
     <Avatar
       name={displayName}
       src={avatarUrl}
-      fallback={initials(displayName)}
+      fallback={personInitials(displayName)}
       className={cn(AVATAR_CLASS, compact ? "size-6" : "size-7")}
     />
   );

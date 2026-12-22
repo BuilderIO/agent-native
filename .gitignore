@@ -32,6 +32,7 @@ node-compile-cache/
 
 .react-router/
 .agent-native/
+.agent-native-app-build-id
 
 packages/docs/app/components/searchIndex.ts
 
@@ -111,3 +112,6 @@ e2e/beta/test-results/
 
 # Written by scripts/mutation-changed.ts
 packages/core/vitest.mutation.generated.mts
+
+# Rust single-pass fast-guards build output
+tools/fast-guards/target/

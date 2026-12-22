@@ -8,7 +8,6 @@ import {
   getMethod,
   getHeader,
   getRequestURL,
-  getRequestIP,
   readRawBody,
   getCookie,
   setCookie,
@@ -50,6 +49,7 @@ import {
 } from "../agent/loop-settings.js";
 import {
   createBuilderSignupExperiment,
+  builderSignupClientFailureExperimentId,
   setBuilderSignupVerifiedStarter,
   getBuilderSignupConnectError,
   getBuilderSignupTrackingIdentity,
@@ -84,6 +84,7 @@ import {
 } from "../audit/attribution.js";
 import { recordOrgAdminAuditEvent } from "../audit/org-admin.js";
 import { mountBrowserSessionRoutes } from "../browser-sessions/routes.js";
+import { scrubUrl } from "../client/url-scrub.js";
 import { mountDbAdminRoutes } from "../db-admin/routes.js";
 import {
   getDbExec,
@@ -173,10 +174,12 @@ import {
   corsAllowHeadersFor,
   EMBED_TRANSPLANT_HEADER,
   isMcpEmbedCorsOrigin,
+  AGENT_NATIVE_CORS_EXPOSE_HEADERS,
   MCP_EMBED_CORS_ALLOW_HEADERS,
   shouldAllowMcpEmbedCredentials,
 } from "../shared/mcp-embed-headers.js";
 import { getRuntimeConfigReport } from "../shared/runtime-config.js";
+import { startStagedUploadSweep } from "../staged-upload/sweep.js";
 import { captureException } from "../tracking/error-capture.js";
 import { track } from "../tracking/index.js";
 import { registerBuiltinProviders } from "../tracking/providers.js";
@@ -195,6 +198,12 @@ import {
   readBrowserSessionIdHeader,
   readBrowserTabIdHeader,
 } from "./agent-run-context.js";
+import {
+  AnStudioAccountError,
+  anStudioLinkPendingKey,
+  linkAnStudioKey,
+} from "./an-studio-account.js";
+import { isAnStudioFlagEnabled } from "./an-studio-service-account.js";
 import { isAnonymousWaitlistSessionEmail } from "./anonymous-identity.js";
 import { getConfiguredAppBasePath, stripAppBasePath } from "./app-base-path.js";
 import { readAnalyticsSessionId } from "./attribution.js";
@@ -212,6 +221,7 @@ import {
   BUILDER_CONNECT_PARAM,
   BUILDER_CONNECT_MODE_PARAM,
   BUILDER_AGENT_NATIVE_PROVISION_MODE,
+  BUILDER_BRANCH_PROJECT_ID_SECRET_KEYS,
   BUILDER_CONNECT_ATTEMPT_PARAM,
   BUILDER_CONNECT_STATE_COOKIE,
   BUILDER_ENV_KEYS,
@@ -233,6 +243,7 @@ import {
   getBuilderBrowserOriginForEvent,
   getBuilderBrowserStatusForEvent,
   BuilderAccountProvisioningError,
+  classifyBuilderProvisioningFailure,
   isBuilderAccountAlreadyExistsError,
   isBuilderAccountProvisioningEnabled,
   isBuilderConnectCallbackUrlAllowed,
@@ -258,6 +269,7 @@ import {
   type BuilderRelayCredentials,
   type BuilderPreviewRelayState,
 } from "./builder-browser.js";
+import { BUILDER_CREDENTIAL_KEYS } from "./builder-credential-keys.js";
 import { createBuilderDesktopMessagesHandler } from "./builder-desktop-messages-route.js";
 import {
   BUILDER_OAUTH_SCOPE,
@@ -283,6 +295,7 @@ import {
   createChatGPTSubscriptionOAuthCallbackHandler,
   createChatGPTSubscriptionOAuthStartHandler,
 } from "./chatgpt-subscription-oauth.js";
+import { getClientIp } from "./client-ip.js";
 import {
   resolveCoreRoutesMcpOptions,
   type CoreRoutesMcpOptions,
@@ -323,6 +336,8 @@ import {
 import { getMissingDeploySettings } from "./deploy-settings.js";
 import { createEmbedStartRouteHandler } from "./embed-route.js";
 import {
+  BUILDER_SIGNUP_EXPERIMENT_PATH,
+  awaitFrameworkReadyWithinDeadline,
   FRAMEWORK_AUTH_EARLY_PATHS,
   getH3App,
   type H3AppShim,
@@ -345,7 +360,8 @@ import {
   isAllowedUploadMimeType,
 } from "./h3-helpers.js";
 import { handleIdentitySso } from "./identity-sso.js";
-import { isDirectLoopbackRequest, isLoopbackRequest } from "./loopback.js";
+import { isLocalDevLoopbackRequest } from "./local-dev-identity.js";
+import { isDirectLoopbackRequest } from "./loopback.js";
 import { createOpenRouteHandler } from "./open-route.js";
 import {
   PERSONAL_PROVIDER_KEYS_RESTRICTED_ERROR_CODE,
@@ -357,6 +373,12 @@ import {
   validateSseMaxDurationMs,
 } from "./poll-events.js";
 import { createPollHandler } from "./poll.js";
+import {
+  everyRequest,
+  privilegedRequestRefusal,
+  privilegedRouteHandler,
+  privilegedSessionRefusal,
+} from "./privileged-operation.js";
 import {
   isHostedRealtimeTransport,
   realtimeRegistrationUnavailable,
@@ -382,11 +404,15 @@ import {
   type ScopedKeySaveRequestScope,
 } from "./scoped-key-storage.js";
 import { createSpeakHandler } from "./speak.js";
+import { withoutSharedCacheWhenCookiesStaged } from "./staged-cookie-cache-guard.js";
 import { shouldDisableInProcessSweeps } from "./sweep-runtime.js";
 import { createTranscribeVoiceHandler } from "./transcribe-voice.js";
 import { mountUiActionCapabilityRoute } from "./ui-action-capability.js";
 import { createVoiceProvidersStatusHandler } from "./voice-providers-status.js";
-import { createWorkspaceProviderOAuthHandler } from "./workspace-provider-oauth.js";
+import {
+  createWorkspaceProviderOAuthHandler,
+  WORKSPACE_PROVIDER_OAUTH_PROVIDERS,
+} from "./workspace-provider-oauth.js";
 
 /**
  * The base path prefix for all framework-level routes.
@@ -1367,6 +1393,8 @@ const BUILDER_WAITLIST_USE_CASES = new Set([
 ]);
 const BUILDER_WAITLIST_USE_CASE_GROUPS = new Map([
   ["design_make_real_waitlist", "design_publish_app"],
+  ["design_more_apps_waitlist", "design_publish_app"],
+  ["design_more_credits_waitlist", "design_publish_app"],
   ["design_system_workflows_waitlist", "design_publish_app"],
   ["design_system_waitlist", "design_publish_app"],
 ]);
@@ -1480,30 +1508,11 @@ function normalizeWaitlistRateLimitPart(value: string): string {
   return value.trim().toLowerCase();
 }
 
-function getBuilderWaitlistClientIp(event: H3Event): string | undefined {
-  const trusted =
-    getHeader(event, "x-nf-client-connection-ip") ??
-    getHeader(event, "cf-connecting-ip") ??
-    getHeader(event, "true-client-ip") ??
-    getHeader(event, "x-real-ip");
-  if (trusted && trusted.trim()) return trusted.trim();
-
-  const forwardedFor = getHeader(event, "x-forwarded-for");
-  const forwardedClientIp = forwardedFor?.split(",")[0]?.trim();
-  if (forwardedClientIp) return forwardedClientIp;
-
-  try {
-    return getRequestIP(event) ?? undefined;
-  } catch {
-    return undefined;
-  }
-}
-
 function getBuilderWaitlistRateLimitKeys(
   event: H3Event,
   email: string,
 ): string[] {
-  const clientIp = getBuilderWaitlistClientIp(event);
+  const clientIp = getClientIp(event);
   return [
     `email:${normalizeWaitlistRateLimitPart(email)}`,
     `ip:${normalizeWaitlistRateLimitPart(clientIp ?? "unknown")}`,
@@ -1604,10 +1613,14 @@ export function buildBuilderWaitlistFormPayload(
   sessionEmail: string,
   body: BuilderWaitlistBody,
 ) {
+  // The page URL comes from the browser, or from the Referer when it sent none;
+  // its query and hash can hold a token the form has no use for.
   const appUrl =
-    cleanBuilderWaitlistText(body.pageUrl ?? body.appUrl, 2000) ??
-    cleanBuilderWaitlistText(getHeader(event, "referer"), 2000) ??
-    getOrigin(event);
+    scrubUrl(
+      cleanBuilderWaitlistText(body.pageUrl ?? body.appUrl, 2000) ??
+        cleanBuilderWaitlistText(getHeader(event, "referer"), 2000) ??
+        getOrigin(event),
+    ) ?? "";
   const source =
     cleanBuilderWaitlistText(body.source, 100) ?? BUILDER_WAITLIST_FORM_SOURCE;
   const template = normalizeBuilderWaitlistTemplate(body.template);
@@ -2414,6 +2427,10 @@ export function getBuilderConnectErrorKey(
     : `builder-connect-error:${ownerEmail}`;
 }
 
+function getAnStudioLinkedKey(ownerEmail: string, connectAttemptId: string) {
+  return `an-studio-linked:${ownerEmail}:${connectAttemptId}`;
+}
+
 function getBuilderConnectErrorCleanupKeys(
   ownerEmail: string,
   connectAttemptId: string | null,
@@ -2707,11 +2724,12 @@ export async function activateBuilderAccount(
         "account_exists",
       );
     }
+    const failure = classifyBuilderProvisioningFailure(provisioningError);
     return fail(
       BUILDER_UPSTREAM_FAILURE_STATUS,
-      "Couldn't create your Builder.io account. Try again or sign in with an existing account.",
-      "provision_failed",
-      undefined,
+      failure.message,
+      failure.code,
+      failure.code,
       {
         upstream_response_received: provisioningError?.upstreamStatus != null,
         upstream_status: provisioningError?.upstreamStatus ?? null,
@@ -3121,6 +3139,22 @@ export function createOpenAiAppsChallengeHandler(
   });
 }
 
+/**
+ * Sends a connect popup on to Builder with the waiting page's opener policy.
+ * The framework's own policy would sever a popup that came from that page, and
+ * its opener would read it as closed while the person is still signing in.
+ */
+export function redirectToBuilderAuthorization(
+  event: H3Event,
+  authorizationUrl: string,
+): string {
+  setResponseStatus(event, 302);
+  setResponseHeader(event, "Cache-Control", "no-store");
+  setResponseHeader(event, "Cross-Origin-Opener-Policy", "unsafe-none");
+  setResponseHeader(event, "Location", authorizationUrl);
+  return "";
+}
+
 export function createOAuthPopupWaitingHandler() {
   return defineEventHandler((event: H3Event) => {
     if (getMethod(event) !== "GET") {
@@ -3261,6 +3295,12 @@ export function mountMcpConnectRoutes(
         `${mcpRoutePrefix}/connect/identity`,
         defineEventHandler((event: H3Event) =>
           handleMcpConnect(event, "/identity", mcpConnectOpts),
+        ),
+      );
+      app.use(
+        `${mcpRoutePrefix}/connect/llms.txt`,
+        defineEventHandler((event: H3Event) =>
+          handleMcpConnect(event, "/llms.txt", mcpConnectOpts),
         ),
       );
     }
@@ -3407,6 +3447,21 @@ export function createCoreRoutesPlugin(
       resolveInit = resolve;
       rejectInit = reject;
     });
+    let resolveBuilderSignupReady: () => void = () => {};
+    let rejectBuilderSignupReady: (error: unknown) => void = () => {};
+    let builderSignupReadySettled = false;
+    const builderSignupReadyPromise = new Promise<void>((resolve, reject) => {
+      resolveBuilderSignupReady = () => {
+        if (builderSignupReadySettled) return;
+        builderSignupReadySettled = true;
+        resolve();
+      };
+      rejectBuilderSignupReady = (error: unknown) => {
+        if (builderSignupReadySettled) return;
+        builderSignupReadySettled = true;
+        reject(error);
+      };
+    });
     trackPluginInit(nitroApp, initPromise, {
       paths: [FRAMEWORK_ROUTE_PREFIX, "/mcp", "/.well-known"],
       // Liveness and BYOA auth routes are mounted before the DB-dependent
@@ -3422,6 +3477,48 @@ export function createCoreRoutesPlugin(
         "/.well-known/openai-apps-challenge",
         ...FRAMEWORK_AUTH_EARLY_PATHS,
       ],
+    });
+    trackPluginInit(nitroApp, builderSignupReadyPromise, {
+      paths: [BUILDER_SIGNUP_EXPERIMENT_PATH],
+    });
+    const builderSignupExperiment = createBuilderSignupExperiment({
+      getSession,
+      sameOrigin: isSameOriginConnect,
+      activate: async (event, session, owner) => {
+        const authorization = await authorizeBuilderConnectScope(
+          event,
+          session.email,
+          null,
+        );
+        if ("deny" in authorization)
+          return { ok: false, code: authorization.deny.reason };
+        const result = await activateBuilderAccount(event, {
+          ownerEmail: session.email,
+          session,
+          provisioningToken: signBuilderProvisioningToken(
+            session.email,
+            session.token ?? "",
+          ),
+          requestedScope: null,
+          member: authorization.member,
+          connectAttemptId: null,
+          tracking: getBuilderSignupTrackingIdentity(),
+          newAccountOnly: true,
+          signupActivationReceipt: `${owner.experimentId}:${owner.attempt}`,
+        });
+        if (result.ok) return result;
+        return {
+          ok: false,
+          code: result.code ?? result.reason,
+          message: result.message,
+        };
+      },
+
+      reconcile: reconcileBuilderSignupActivation,
+    });
+    setBuilderSignupVerifiedStarter(async (event, session) => {
+      await awaitFrameworkReadyWithinDeadline(builderSignupReadyPromise);
+      return builderSignupExperiment.startVerifiedSignup(event, session);
     });
     try {
       const P = FRAMEWORK_ROUTE_PREFIX;
@@ -3459,7 +3556,10 @@ export function createCoreRoutesPlugin(
       );
       getH3App(nitroApp).use(
         `${P}/agent-engine/chatgpt-subscription/start`,
-        createChatGPTSubscriptionOAuthStartHandler(),
+        privilegedRouteHandler(
+          createChatGPTSubscriptionOAuthStartHandler(),
+          everyRequest,
+        ),
       );
       getH3App(nitroApp).use(
         CHATGPT_SUBSCRIPTION_CALLBACK_PATH,
@@ -3497,6 +3597,7 @@ export function createCoreRoutesPlugin(
           )) {
             setResponseHeader(event, name, value);
           }
+          withoutSharedCacheWhenCookiesStaged(event, event.res.headers);
           return EMPTY_SPECULATION_RULES;
         }),
       );
@@ -3529,6 +3630,7 @@ export function createCoreRoutesPlugin(
                 phase: "runtime",
                 appName: getAppConfig().app.name,
                 missingDeploySettings: getMissingDeploySettings(),
+                includeSecretStrength: false,
               }),
             };
           }),
@@ -3822,6 +3924,11 @@ export function createCoreRoutesPlugin(
             "Access-Control-Allow-Headers",
             corsAllowHeadersFor(requestedHeaders, MCP_EMBED_CORS_ALLOW_HEADERS),
           );
+          setResponseHeader(
+            event,
+            "Access-Control-Expose-Headers",
+            AGENT_NATIVE_CORS_EXPOSE_HEADERS,
+          );
         }),
       );
 
@@ -3972,26 +4079,13 @@ export function createCoreRoutesPlugin(
         // Audit module not available — skip
       }
 
-      for (const provider of [
-        "figma",
-        "gmail",
-        "google_calendar",
-        "google_docs",
-        "google_drive",
-        "bigquery",
-        "google_sheets",
-        "google_slides",
-        "github",
-        "hubspot",
-        "salesforce",
-        "jira",
-        "sentry",
-        "notion",
-        "sigma",
-      ] as const) {
+      for (const provider of WORKSPACE_PROVIDER_OAUTH_PROVIDERS) {
         getH3App(nitroApp).use(
           `${P}/connections/oauth/${provider}/start`,
-          createWorkspaceProviderOAuthHandler(provider, "start"),
+          privilegedRouteHandler(
+            createWorkspaceProviderOAuthHandler(provider, "start"),
+            everyRequest,
+          ),
         );
         getH3App(nitroApp).use(
           `${P}/connections/oauth/${provider}/callback`,
@@ -4254,11 +4348,8 @@ export function createCoreRoutesPlugin(
             return { error: "executionId required" };
           }
 
-          const {
-            hasConfiguredA2ASecret,
-            isLoopbackAddress,
-            isTrustedLocalRuntime,
-          } = await import("../a2a/auth-policy.js");
+          const { hasConfiguredA2ASecret, isTrustedLocalRequest } =
+            await import("../a2a/auth-policy.js");
           if (hasConfiguredA2ASecret()) {
             const { verifyInternalToken, extractBearerToken } =
               await import("../integrations/internal-token.js");
@@ -4267,17 +4358,12 @@ export function createCoreRoutesPlugin(
               setResponseStatus(event, 401);
               return { error: "Invalid or expired processor token" };
             }
-          } else {
-            const loopback = isLoopbackAddress(
-              getRequestIP(event, { xForwardedFor: false }),
-            );
-            if (!isTrustedLocalRuntime({ loopback })) {
-              setResponseStatus(event, 503);
-              return {
-                error:
-                  "Sandbox execution processor not configured — set A2A_SECRET on this deployment (or A2A_ALLOW_UNSIGNED_INTERNAL=1 for trusted local dev).",
-              };
-            }
+          } else if (!isTrustedLocalRequest(event)) {
+            setResponseStatus(event, 503);
+            return {
+              error:
+                "Sandbox execution processor not configured — set A2A_SECRET on this deployment (or A2A_ALLOW_UNSIGNED_INTERNAL=1 for trusted local dev).",
+            };
           }
 
           try {
@@ -4357,6 +4443,7 @@ export function createCoreRoutesPlugin(
         const ownerContext = await resolveBuilderOwnerContext(event);
         const userEmail = ownerContext.email;
         const signupConnectError = await getBuilderSignupConnectError(
+          event,
           ownerContext.session?.userId,
         );
         const provisioningToken =
@@ -4380,6 +4467,7 @@ export function createCoreRoutesPlugin(
             connectUrl: string;
             configured?: boolean;
             agentNativeProvisioningEnabled?: boolean;
+            anStudioLinkPending?: boolean;
           },
         >(
           status: T,
@@ -4390,6 +4478,7 @@ export function createCoreRoutesPlugin(
           } => {
           const withConnections = {
             ...status,
+            ...(status.anStudioLinkPending ? { configured: false } : {}),
             ...connections,
             effective,
             ...(signupConnectError && status.configured !== true
@@ -4437,13 +4526,35 @@ export function createCoreRoutesPlugin(
             const connectAttemptId = requestUrl.searchParams.get(
               BUILDER_CONNECT_ATTEMPT_PARAM,
             );
+            await prefetchSecrets([
+              ...BUILDER_BRANCH_PROJECT_ID_SECRET_KEYS,
+              ...BUILDER_STATUS_LEGACY_CREDENTIAL_KEYS,
+              ...BUILDER_CREDENTIAL_KEYS,
+            ]);
             const projectId = await resolveBuilderBranchProjectId();
             const requestStatus = {
               ...envStatus,
               builderEnabled: !!projectId,
               branchProjectIdConfigured: !!projectId,
               branchProjectId: projectId || undefined,
+              ...(userEmail &&
+              (await getSetting(anStudioLinkPendingKey(userEmail)))
+                ? { anStudioLinkPending: true }
+                : {}),
             };
+
+            if (
+              userEmail &&
+              connectAttemptId &&
+              (await getSetting(
+                getAnStudioLinkedKey(userEmail, connectAttemptId),
+              ))
+            ) {
+              return withConnectToken({
+                ...requestStatus,
+                anStudioLinked: true,
+              });
+            }
 
             // Surface a recent OAuth callback failure before reporting a
             // deployment fallback as "connected"; otherwise a failed personal
@@ -4825,6 +4936,23 @@ export function createCoreRoutesPlugin(
               },
             );
           }
+          const privilegedRefusal = privilegedRequestRefusal(event, ownerEmail);
+          if (privilegedRefusal) {
+            setResponseHeader(
+              event,
+              "Content-Type",
+              "text/html; charset=utf-8",
+            );
+            return createBuilderBrowserCallbackErrorPage(
+              "Sign in to use Builder.io.",
+              {
+                title: "Sign in required",
+                body: privilegedRefusal.error,
+                parentOrigin: getBuilderBrowserOriginForEvent(event),
+                ...(connectAttemptId ? { attemptId: connectAttemptId } : {}),
+              },
+            );
+          }
 
           const connectToken = requestUrl.searchParams.get(
             BUILDER_CONNECT_PARAM,
@@ -4951,14 +5079,16 @@ export function createCoreRoutesPlugin(
             ownerEmail,
             requestedConnectionScope,
           );
-          if ("deny" in scopeAuthorization) {
-            return denyConnect(
-              403,
-              scopeAuthorization.deny.message,
-              scopeAuthorization.deny.reason,
-            );
+          const anStudioLinkPending =
+            !requestedConnectionScope &&
+            Boolean(await getSetting(anStudioLinkPendingKey(ownerEmail)));
+          const scopeDenied =
+            "deny" in scopeAuthorization ? scopeAuthorization.deny : null;
+          if (scopeDenied && !anStudioLinkPending) {
+            return denyConnect(403, scopeDenied.message, scopeDenied.reason);
           }
-          const scopedConnectAuthorization = scopeAuthorization.member;
+          const scopedConnectAuthorization =
+            "member" in scopeAuthorization ? scopeAuthorization.member : null;
           // Account creation always uses POST /builder/provision so it never
           // depends on a popup or a browser's popup policy.
           if (shouldProvisionAgentNativeAccount) {
@@ -5020,6 +5150,15 @@ export function createCoreRoutesPlugin(
               "org_authorization_required",
             );
           }
+          const anStudioLink =
+            anStudioLinkPending &&
+            (await isAnStudioFlagEnabled({
+              userEmail: ownerEmail,
+              orgId: connectOrgId,
+            }));
+          if (scopeDenied && !anStudioLink) {
+            return denyConnect(403, scopeDenied.message, scopeDenied.reason);
+          }
           // The standard OAuth client discovers Builder's protected-resource
           // metadata, dynamically registers, and creates its S256 verifier.
           // Persist that opaque protocol state encrypted and consume it once.
@@ -5048,6 +5187,7 @@ export function createCoreRoutesPlugin(
               expiresAt: Date.now() + BUILDER_CONNECT_PENDING_TTL_MS,
               tracking: connectTracking,
               ...(connectAttemptId ? { attemptId: connectAttemptId } : {}),
+              ...(anStudioLink ? { purpose: "an-studio-link" } : {}),
             });
             await purgeExpiredBuilderConnectPendingStates().catch(() => 0); // coercion-ok: connect already persisted the new pending row; purge of abandoned rows must not fail OAuth start
             setCookie(
@@ -5114,54 +5254,22 @@ export function createCoreRoutesPlugin(
                 !connectTokenOwner || connectTokenOwner === ownerEmail,
             },
           );
-          setResponseStatus(event, 302);
-          setResponseHeader(event, "Cache-Control", "no-store");
-          setResponseHeader(event, "Location", authorizationUrl);
-          return "";
+          return redirectToBuilderAuthorization(event, authorizationUrl);
         }),
       );
 
-      const builderSignupExperiment = createBuilderSignupExperiment({
-        getSession,
-        sameOrigin: isSameOriginConnect,
-        activate: async (event, session, owner) => {
-          const authorization = await authorizeBuilderConnectScope(
-            event,
-            session.email,
-            null,
-          );
-          if ("deny" in authorization)
-            return { ok: false, code: authorization.deny.reason };
-          return activateBuilderAccount(event, {
-            ownerEmail: session.email,
-            session,
-            provisioningToken: signBuilderProvisioningToken(
-              session.email,
-              session.token ?? "",
-            ),
-            requestedScope: null,
-            member: authorization.member,
-            connectAttemptId: null,
-            tracking: getBuilderSignupTrackingIdentity(),
-            newAccountOnly: true,
-            signupActivationReceipt: `${owner.experimentId}:${owner.attempt}`,
-          });
-        },
-
-        reconcile: reconcileBuilderSignupActivation,
-      });
-      setBuilderSignupVerifiedStarter(
-        builderSignupExperiment.startVerifiedSignup,
-      );
       getH3App(nitroApp).use(
-        `${P}/auth/builder-signup-experiment`,
+        BUILDER_SIGNUP_EXPERIMENT_PATH,
         builderSignupExperiment.handler,
       );
+      resolveBuilderSignupReady();
 
       getH3App(nitroApp).use(
         `${P}/builder/provision`,
-        createBuilderProvisionHandler((event) =>
-          resolveBuilderOwnerContext(event),
+        privilegedRouteHandler(
+          createBuilderProvisionHandler((event) =>
+            resolveBuilderOwnerContext(event),
+          ),
         ),
       );
 
@@ -5790,6 +5898,76 @@ export function createCoreRoutesPlugin(
           }
           const pendingOrgId =
             typeof pending.orgId === "string" ? pending.orgId : null;
+          if (
+            pending.purpose === "an-studio-link" &&
+            (await isAnStudioFlagEnabled({
+              userEmail: ownerEmail,
+              orgId: pendingOrgId,
+            }))
+          ) {
+            if (!(await consumeBuilderConnectPendingState(state))) {
+              return fail(
+                403,
+                "No active Builder.io setup was found. Start it again from Settings.",
+                ownerEmail,
+                "callback_verification_failed",
+                tracking,
+              );
+            }
+            dropConnectStateCookie(state);
+            try {
+              await linkAnStudioKey(
+                { email: ownerEmail, orgId: pendingOrgId },
+                credentials.tokens.access_token,
+              );
+            } catch (error) {
+              if (!(error instanceof AnStudioAccountError)) throw error;
+              return fail(
+                error.code === "setup_failed"
+                  ? BUILDER_UPSTREAM_FAILURE_STATUS
+                  : 403,
+                error.message,
+                ownerEmail,
+                `an_studio_${error.code}`,
+                tracking,
+              );
+            }
+            await deleteSetting(anStudioLinkPendingKey(ownerEmail));
+            await Promise.all(
+              getBuilderConnectErrorCleanupKeys(
+                ownerEmail,
+                callbackAttemptId,
+              ).map((key) => deleteSetting(key)),
+            );
+            if (callbackAttemptId) {
+              await putSetting(
+                getAnStudioLinkedKey(ownerEmail, callbackAttemptId),
+                { at: Date.now() },
+              );
+            }
+            await trackBuilderLifecycle(
+              event,
+              "builder connect succeeded",
+              ownerEmail,
+              {
+                ...builderConnectTrackingProperties(tracking),
+                stage: "callback",
+                purpose: "an-studio-link",
+              },
+            );
+            setResponseHeader(
+              event,
+              "Content-Type",
+              "text/html; charset=utf-8",
+            );
+            return createBuilderBrowserCallbackPage(
+              `${parentOrigin}${getAppBasePath() || "/"}`,
+              {
+                parentOrigin,
+                ...(callbackAttemptId ? { attemptId: callbackAttemptId } : {}),
+              },
+            );
+          }
           // Authority is read again after the external OAuth round trip, in
           // the organization the flow started in (see resolveBuilderCallbackWrite).
           const currentRole = pendingOrgId
@@ -5925,6 +6103,8 @@ export function createCoreRoutesPlugin(
             setResponseStatus(event, 405);
             return { error: "Method not allowed" };
           }
+          const privilegedRefusal = await privilegedSessionRefusal(event);
+          if (privilegedRefusal) return privilegedRefusal;
           if (!isSameOriginRequest(event)) {
             setResponseStatus(event, 403);
             return { error: "Cross-origin request rejected" };
@@ -6294,6 +6474,7 @@ export function createCoreRoutesPlugin(
             const statusStartedAt = Date.now();
             const { userEmail, orgId, orgScope } =
               await resolveAgentEngineStatusIdentity(event);
+            const authUserId = (await getSession(event))?.authUserId;
             const directLoopbackRequest = isDirectLoopbackRequest(event);
             const requestOrigin = directLoopbackRequest
               ? `http://${getHeader(event, "host")}`
@@ -6310,8 +6491,9 @@ export function createCoreRoutesPlugin(
                   {
                     userEmail,
                     orgId,
+                    ...(authUserId ? { authUserId } : {}),
                     ...(orgScope ? { orgScope } : {}),
-                    isLoopbackRequest: isLoopbackRequest(event),
+                    isLoopbackRequest: isLocalDevLoopbackRequest(event),
                     isDirectLoopbackRequest: directLoopbackRequest,
                     ...(requestOrigin ? { requestOrigin } : {}),
                   },
@@ -6421,6 +6603,13 @@ export function createCoreRoutesPlugin(
               ...(browserSessionId ? { sessionId: browserSessionId } : {}),
               telemetryOrigin: "client" as const,
             };
+            const builderSignupExperimentId =
+              builderSignupClientFailureExperimentId(
+                event,
+                validation.name as string,
+              );
+            if (builderSignupExperimentId)
+              Object.assign(trackingSource, { builderSignupExperimentId });
             const trackClientEvent = () =>
               track(validation.name as string, properties, trackingSource);
             if (isFirstRunOnboardingEvent) {
@@ -6694,6 +6883,16 @@ export function createCoreRoutesPlugin(
         }),
       );
 
+      getH3App(nitroApp).use(
+        `${P}/staged-uploads`,
+        lazyRouteHandler(async () => {
+          const { createStagedUploadHandler } =
+            await import("../staged-upload/route.js");
+          return createStagedUploadHandler();
+        }),
+      );
+      nitroApp.hooks?.hook?.("close", startStagedUploadSweep());
+
       // ─── Voice transcription (Whisper) ───────────────────────────────
       // POST /_agent-native/transcribe-voice — multipart audio → text
       getH3App(nitroApp).use(
@@ -6724,7 +6923,9 @@ export function createCoreRoutesPlugin(
 
       // ─── Ad-hoc secrets (user-created keys) ────────────────────────────
       // Must mount before the generic /secrets handler to avoid shadowing.
-      const adHocSecretHandler = createAdHocSecretHandler();
+      const adHocSecretHandler = privilegedRouteHandler(
+        createAdHocSecretHandler(),
+      );
       getH3App(nitroApp).use(`${P}/secrets/adhoc`, adHocSecretHandler);
 
       // ─── Secrets registry ────────────────────────────────────────────
@@ -6733,8 +6934,12 @@ export function createCoreRoutesPlugin(
       // DELETE /_agent-native/secrets/:key         — remove a secret value
       // POST   /_agent-native/secrets/:key/test    — re-run the validator
       const listSecretsHandler = createListSecretsHandler();
-      const writeSecretHandler = createWriteSecretHandler();
-      const testSecretHandler = createTestSecretHandler();
+      const writeSecretHandler = privilegedRouteHandler(
+        createWriteSecretHandler(),
+      );
+      const testSecretHandler = privilegedRouteHandler(
+        createTestSecretHandler(),
+      );
 
       getH3App(nitroApp).use(
         `${P}/secrets`,
@@ -7147,6 +7352,7 @@ export function createCoreRoutesPlugin(
       // every in-flight request on it returns a bare 502. `rejectInit` already
       // routes this failure to the readiness gate, which answers the affected
       // paths with a retryable 503 instead.
+      rejectBuilderSignupReady(error);
       rejectInit(error);
     }
   };

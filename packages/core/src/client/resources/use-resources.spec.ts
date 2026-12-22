@@ -6,6 +6,7 @@ import type { BuiltinCapability } from "./use-builtin-capabilities.js";
 import {
   resourceDownloadUrl,
   resourceWriteError,
+  skillImportFailure,
   withAgentScratchFolder,
   withMcpServersFolder,
   type TreeNode,
@@ -47,6 +48,15 @@ describe("resourceDownloadUrl", () => {
 });
 
 describe("resourceWriteError", () => {
+  it("preserves the reason from a structured HTTP permission error", async () => {
+    const reason = "Only organization admins can edit organization files";
+    const error = await resourceWriteError(
+      Response.json({ status: 403, message: reason }, { status: 403 }),
+      "Delete failed",
+    );
+    expect(actionErrorMessage(error)).toBe(reason);
+  });
+
   it("keeps a refusal's message and free name", async () => {
     const error = await resourceWriteError(
       new Response(
@@ -80,6 +90,17 @@ describe("resourceWriteError", () => {
       "Update failed",
     );
     expect(actionErrorMessage(masked)).toBeUndefined();
+  });
+});
+
+describe("skillImportFailure", () => {
+  it("names the status when there's no status text", () => {
+    expect(skillImportFailure({ status: 504, statusText: "" })).toBe(
+      "Skill import failed (HTTP 504).",
+    );
+    expect(skillImportFailure({ status: 500, statusText: "Oops" })).toBe(
+      "Skill import failed (HTTP 500 Oops).",
+    );
   });
 });
 

@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "openslide-skip-slides",
+  "app": "openslide",
+  "title": "Skip slides",
+  "description": "Give the short version of a talk without deleting the technical slides from your deck.",
+  "summary": "Give the short version of a talk without deleting the technical slides from your deck.",
+  "base": "94bd950352398dff9066ef6962dc7b26428fdf9b",
+  "version": 1,
+  "defaultOn": false,
+  "icon": "assets/icon.svg",
+  "promoTile": "assets/preview-1.webp",
+  "screenshots": ["assets/preview-1.webp", "assets/preview-2.webp"],
+  "author": "Agent Native",
+  "kind": "source",
+  "metadata": {
+    "intent": "Let me skip and unskip slides from the thumbnail menu. Dim skipped slides, keep them editable when reordered, and pass over them in both directions during playback and in Presenter view."
+  }
+}

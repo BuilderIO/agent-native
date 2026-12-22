@@ -1,18 +1,21 @@
 import { z } from "zod";
 
-import { defineAction } from "../../action.js";
+import { defineAction, fail } from "../../action.js";
 import { ForbiddenError } from "../../sharing/access.js";
 import { roleSatisfies } from "../../sharing/schema.js";
 import {
   assertReviewCommentHasContent,
   MAX_REVIEW_IMAGE_ATTACHMENTS,
   sanitizeReviewCommentAttachmentEdit,
+  sanitizeReviewCommentMetadata,
 } from "../attachments.js";
 import { extractReviewMentions, normalizeReviewMentions } from "../mentions.js";
 import {
   assertPersonReviewAnchorKind,
   canCommentOnReviewableResource,
   resolveReviewableResourceAccess,
+  reviewCommentPolicy,
+  reviewWriteRefusal,
 } from "../registry.js";
 import { getReviewCommentById, updateReviewComment } from "../store.js";
 import type { ReviewResourceContext } from "../types.js";
@@ -78,6 +81,7 @@ export default defineAction({
     destructiveHint: true,
     openWorldHint: false,
   },
+  mcpTool: "search",
   run: async (args, ctx) => {
     const actionCtx = ctx as ReviewResourceContext | undefined;
     const scope = {
@@ -97,7 +101,10 @@ export default defineAction({
       comment.resourceType !== args.resourceType ||
       comment.resourceId !== args.resourceId
     ) {
-      throw new Error("Review comment not found");
+      fail("Review comment not found", {
+        statusCode: 404,
+        errorCode: "not_found",
+      });
     }
     const isAuthor =
       Boolean(actionCtx?.userEmail) &&
@@ -114,7 +121,13 @@ export default defineAction({
         ? !isAuthor
         : !isAuthor && !roleSatisfies(access.role, "editor"))
     ) {
-      throw new ForbiddenError("Not allowed to update this review comment");
+      throw new ForbiddenError(
+        reviewWriteRefusal(
+          args.resourceType,
+          access,
+          "Not allowed to update this review comment",
+        ),
+      );
     }
     if (args.anchor !== undefined) {
       // The kind the moved anchor ends up with, worked out as the store does.
@@ -126,21 +139,28 @@ export default defineAction({
             : comment.anchorKind,
       );
     }
-    // New images that fail a new comment's checks are dropped here too; the
-    // ones the comment already keeps stay as they are.
+    const { invalidImages } = reviewCommentPolicy(args.resourceType);
     const attachments =
       args.attachments === undefined
         ? undefined
         : await sanitizeReviewCommentAttachmentEdit(
             args.attachments,
             comment.metadata,
+            invalidImages,
           );
     // Checked here for a quick answer, and again by the store against the
     // locked row, so a change made meanwhile can't empty the comment.
+    const body = args.body ?? comment.body;
+    const needsVisibleImage =
+      changesContent && invalidImages === "reject" && !body.trim();
     if (changesContent) {
+      const metadata =
+        attachments === undefined ? comment.metadata : { attachments };
       assertReviewCommentHasContent(
-        args.body ?? comment.body,
-        attachments === undefined ? comment.metadata : { attachments },
+        body,
+        needsVisibleImage
+          ? await sanitizeReviewCommentMetadata(metadata)
+          : metadata,
       );
     }
     const mentions =
@@ -171,12 +191,19 @@ export default defineAction({
         // change made since is refused as a conflict rather than undone.
         expectedRevision:
           args.expectedRevision ??
-          (attachments !== undefined ? comment.revision : undefined),
+          (attachments !== undefined || needsVisibleImage
+            ? comment.revision
+            : undefined),
         requireContent: changesContent,
         actorEmail: actionCtx?.userEmail ?? null,
       },
     );
-    if (!updated) throw new Error("Review comment not found");
+    if (!updated) {
+      fail("Review comment not found", {
+        statusCode: 404,
+        errorCode: "not_found",
+      });
+    }
     return updated;
   },
   audit: {

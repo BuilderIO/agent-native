@@ -317,6 +317,16 @@ type ExternalEmbedConfig = {
   __agentNativePathState?: unknown;
 };
 
+function hasExternalEmbedConfig(): boolean {
+  if (typeof window === "undefined") return false;
+  const externalEmbed = (
+    window as Window & {
+      __AGENT_NATIVE_EXTERNAL_EMBED?: unknown;
+    }
+  ).__AGENT_NATIVE_EXTERNAL_EMBED;
+  return Boolean(externalEmbed && typeof externalEmbed === "object");
+}
+
 function externalEmbedTargetBasePath(): string | undefined {
   if (typeof window === "undefined") return undefined;
   const externalEmbed = (
@@ -408,13 +418,40 @@ export function appHomePath(): string {
   const appsJson =
     env?.VITE_AGENT_NATIVE_WORKSPACE_APPS_JSON ??
     env?.AGENT_NATIVE_WORKSPACE_APPS_JSON;
+  const homePath =
+    typeof projected === "string" ? projected : serverConfiguredHomePath();
   return resolveAppHomePath(
     {
-      ...(typeof projected === "string" ? { homePath: projected } : {}),
+      ...(homePath === undefined ? {} : { homePath }),
       ...(typeof workspaceId === "string" ? { workspaceId } : {}),
     },
     typeof appsJson === "string" ? { appsJson } : undefined,
   );
+}
+
+/**
+ * A route loader such as the templates' `_index` runs in the server process,
+ * where there is no window projection. Without this, every SSR entry ignored
+ * `defineAppConfig({ app: { homePath } })` and redirected to `/home`. Importing
+ * the config store here would bundle it into the browser, so this reads the
+ * store's process-global layers (app over legacy, as `getAppConfig` merges).
+ */
+function serverConfiguredHomePath(): string | undefined {
+  if (typeof window !== "undefined") return undefined;
+  const layers = (
+    globalThis as typeof globalThis & {
+      __agentNativeAppConfig?: {
+        layers?: Partial<
+          Record<string, { app?: { homePath?: unknown } } | undefined>
+        >;
+      };
+    }
+  ).__agentNativeAppConfig?.layers;
+  for (const layer of [layers?.app, layers?.legacy]) {
+    const homePath = layer?.app?.homePath;
+    if (typeof homePath === "string") return homePath;
+  }
+  return undefined;
 }
 
 function workspaceAppMountPaths(): Set<string> | null {
@@ -567,10 +604,13 @@ export function agentNativePath(path: string): string {
   // separate app function just to re-read that session adds a cold-start
   // waterfall before the app can render. Data/actions retain their app paths.
   // Explicit remote API bases keep their existing credential/mount routing.
+  // An MCP host panel's token covers only this app's mount, so its session
+  // read stays there; the origin authority would answer it unsigned.
   const env = clientEnv();
   if (
     pathname === "/_agent-native/auth/session" &&
     isWorkspaceRuntime() &&
+    !hasExternalEmbedConfig() &&
     (env?.VITE_AGENT_NATIVE_WORKSPACE_AUTH_MODE ??
       env?.AGENT_NATIVE_WORKSPACE_AUTH_MODE) === "shared" &&
     !apiBaseUrl()

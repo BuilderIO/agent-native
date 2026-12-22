@@ -6,6 +6,7 @@ import { createAgentNativeAgentKitTransport } from "@agent-native/core/client/ag
 import { useT } from "@agent-native/core/client/i18n";
 import { AgentKitComposer } from "@agent-native/toolkit/app/agentkit/react/components";
 import { useAgentKitControl } from "@agent-native/toolkit/app/agentkit/react/context";
+import { ConnectToYourAgentPill } from "@agent-native/toolkit/app/chat";
 import { CoreComposerRuntimeProvider } from "@agent-native/toolkit/app/chat/agentkit-chat/composer";
 import { CoreAgentKitRoot } from "@agent-native/toolkit/app/chat/agentkit-chat/index";
 import { useRealtimeVoiceModeOptional } from "@agent-native/toolkit/app/chat/composer";
@@ -100,6 +101,7 @@ function HomeAgentComposer() {
             onSubmit={openChat}
             onVoiceChatStart={startVoiceChat}
           />
+          <ConnectToYourAgentPill variant="sidebar-empty" />
         </CoreAgentKitRoot>
       </CoreComposerRuntimeProvider>
     </div>

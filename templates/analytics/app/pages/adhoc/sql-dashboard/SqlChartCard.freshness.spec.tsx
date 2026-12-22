@@ -2,6 +2,7 @@
 
 import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
+import { MemoryRouter } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import type { PanelFreshness } from "@/components/dashboard/panel-freshness";
@@ -61,7 +62,7 @@ vi.mock("@dnd-kit/core", () => ({
   }),
 }));
 
-vi.mock("@/components/dashboard/SqlChart", () => ({
+vi.mock("@/components/dashboard/SqlChartQuery", () => ({
   ChartFillHeight: ({ children }: { children?: React.ReactNode }) => (
     <>{children}</>
   ),
@@ -102,10 +103,11 @@ vi.mock("@/components/ui/dropdown-menu", () => {
   };
 });
 
+import type { SqlPanel } from "@agent-native/toolkit/dashboard/sql-dashboard-types";
+
 import { TooltipProvider } from "@/components/ui/tooltip";
 
 import { SqlChartCard } from "./SqlChartCard";
-import type { SqlPanel } from "./types";
 
 const FETCHED_AT = "2026-10-14T12:00:00.000Z";
 
@@ -145,13 +147,15 @@ describe("SqlChartCard freshness clock", () => {
     act(async () => {
       root.render(
         <TooltipProvider>
-          <SqlChartCard
-            panel={panel}
-            onRemove={() => {}}
-            dashboardId="dashboard-1"
-            eagerLoad
-            {...props}
-          />
+          <MemoryRouter>
+            <SqlChartCard
+              panel={panel}
+              onRemove={() => {}}
+              dashboardId="dashboard-1"
+              eagerLoad
+              {...props}
+            />
+          </MemoryRouter>
         </TooltipProvider>,
       );
     });

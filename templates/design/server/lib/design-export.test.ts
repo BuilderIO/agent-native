@@ -8,6 +8,7 @@ import {
   HIDDEN_LAYER_EXPORT_CSS,
   injectHiddenLayerExportStyle,
 } from "./design-export";
+import { savedTweakCssVars } from "./export-tweaks";
 
 describe("design export helpers", () => {
   it("escapes closing style tags when bundling CSS into standalone HTML", () => {
@@ -359,5 +360,42 @@ describe("buildSvgForeignObject element parity with the client sanitizer", () =>
     });
     expect(svg).toContain('charset="UTF-8"');
     expect(svg).toContain('name="viewport"');
+  });
+});
+
+describe("saved tweaks in standalone exports", () => {
+  const tweakCssVars = savedTweakCssVars(
+    JSON.stringify({
+      tweaks: [{ id: "accent", cssVar: "--accent", defaultValue: "#2563eb" }],
+      tweakSelections: { accent: "#ff0000" },
+    }),
+  );
+  const screen = (filename: string) => ({
+    filename,
+    fileType: "html",
+    content:
+      "<!doctype html><html><head><style>:root{--accent:#2563eb}</style></head><body></body></html>",
+  });
+
+  it.each(["merged", "stacked"] as const)(
+    "overrides authored values in every %s screen",
+    (screenLayout) => {
+      const html = buildStandaloneHtml({
+        title: "Export",
+        files: [screen("index.html"), screen("two.html")],
+        screenLayout,
+        tweakCssVars,
+      });
+
+      const overrides = html.match(/--accent: #ff0000 !important;/g) ?? [];
+      expect(overrides).toHaveLength(screenLayout === "stacked" ? 2 : 1);
+      expect(html.indexOf("#ff0000")).toBeGreaterThan(
+        html.indexOf("--accent:#2563eb"),
+      );
+    },
+  );
+
+  it("refuses unreadable design data instead of exporting untuned values", () => {
+    expect(() => savedTweakCssVars("{not json")).toThrow(/saved tweaks/);
   });
 });

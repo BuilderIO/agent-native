@@ -1,4 +1,5 @@
 // @vitest-environment happy-dom
+// oracle-change: Motion timeline removed from Design; its specs and assertions are deleted with the feature
 
 import { act } from "react";
 import { createRoot } from "react-dom/client";
@@ -16,9 +17,12 @@ vi.mock("@/components/design/EditPanel", () => ({
 
 type SheetArgs = Parameters<typeof renderMobileInspectorSheet>[0];
 
-function sheetArgs(overrides: {
+function sheetArgs({
+  minimalUi,
+  isMobileViewport = true,
+}: {
   minimalUi: boolean;
-  motionDockOpen?: boolean;
+  isMobileViewport?: boolean;
 }): SheetArgs {
   return {
     editorCore: {
@@ -27,8 +31,8 @@ function sheetArgs(overrides: {
       hostOwnsChrome: false,
     } as unknown as EditorCore,
     editorHistory: {
-      minimalUi: overrides.minimalUi,
-      motionDockOpen: overrides.motionDockOpen ?? false,
+      minimalUi,
+      isMobileViewport,
     } as unknown as EditorHistory,
     editorLiveEditsAndPresence: {
       initialGenerationChromeLimited: false,
@@ -47,10 +51,11 @@ async function mount(args: SheetArgs) {
   const host = document.createElement("div");
   document.body.appendChild(host);
   const root = createRoot(host);
-  await act(async () => {
-    root.render(<>{renderMobileInspectorSheet(args)}</>);
-  });
+  const render = (next: SheetArgs) =>
+    act(async () => root.render(<>{renderMobileInspectorSheet(next)}</>));
+  await render(args);
   return {
+    render,
     unmount: () => act(async () => root.unmount()).then(() => host.remove()),
   };
 }
@@ -63,8 +68,8 @@ describe("mobile inspector sheet", () => {
     await unmount();
   });
 
-  it("stays a closed sheet with its trigger on the docked layout", async () => {
-    const { unmount } = await mount(sheetArgs({ minimalUi: false }));
+  it("opens from the docked mobile layout and dismisses on desktop", async () => {
+    const { render, unmount } = await mount(sheetArgs({ minimalUi: false }));
     expect(document.querySelector('[role="dialog"]')).toBeNull();
     const trigger = document.querySelector(
       'button[aria-label="editPanel.properties"]',
@@ -75,34 +80,8 @@ describe("mobile inspector sheet", () => {
     });
     const dialog = document.querySelector<HTMLElement>('[role="dialog"]');
     expect(dialog?.className).toContain("w-[min(92vw,360px)]");
-    await unmount();
-  });
-
-  it("keeps the inspector non-modal and above the Motion dock", async () => {
-    const { unmount } = await mount(
-      sheetArgs({ minimalUi: false, motionDockOpen: true }),
-    );
-    const trigger = document.querySelector(
-      'button[aria-label="editPanel.properties"]',
-    );
-    expect(trigger).not.toBeNull();
-    await act(async () => {
-      trigger?.dispatchEvent(new MouseEvent("click", { bubbles: true }));
-    });
-
-    const dialog = document.querySelector<HTMLElement>('[role="dialog"]');
-    expect(dialog).not.toBeNull();
-    expect(dialog?.getAttribute("aria-modal")).toBeNull();
-    expect(dialog?.className).toContain("w-[min(max(240px,48vw),360px)]");
-    expect(dialog?.style.height).toBe("auto");
-    expect(document.querySelector("[data-radix-dialog-overlay]")).toBeNull();
-
-    await act(async () => {
-      document.body.dispatchEvent(
-        new MouseEvent("pointerdown", { bubbles: true }),
-      );
-    });
-    expect(document.querySelector('[role="dialog"]')).not.toBeNull();
+    await render(sheetArgs({ minimalUi: false, isMobileViewport: false }));
+    expect(document.querySelector('[role="dialog"]')).toBeNull();
     await unmount();
   });
 });

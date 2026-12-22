@@ -24,6 +24,17 @@ import {
   withMigrationRuntime,
 } from "./migrations.js";
 
+// `vi.clearAllMocks()` clears calls but keeps an earlier case's
+// `mockReturnValue`, so a database URL set by one case leaks into the next
+// describe's "never touches the database" cases. Reset implementations to the
+// factory defaults after every case.
+afterEach(() => {
+  vi.mocked(getMigrationDatabaseUrl).mockReset();
+  vi.mocked(getMigrationDatabaseUrl).mockReturnValue("");
+  vi.mocked(getDbExec).mockReset();
+  vi.mocked(createDbExec).mockReset();
+});
+
 describe("splitSqlStatements", () => {
   it("keeps PostgreSQL function bodies and quoted identifiers intact", () => {
     const sql = `CREATE FUNCTION f() RETURNS trigger LANGUAGE plpgsql AS $body$
@@ -400,6 +411,142 @@ describe("runMigrations – serverless request runtime", () => {
   });
 });
 
+describe("runMigrations – release-owned long-running server", () => {
+  beforeEach(() => {
+    for (const key of [
+      "NETLIFY",
+      "NETLIFY_FUNCTION_NAME",
+      "NETLIFY_LOCAL",
+      "AWS_LAMBDA_FUNCTION_NAME",
+      "LAMBDA_TASK_ROOT",
+      "AWS_EXECUTION_ENV",
+      "VERCEL",
+      "VERCEL_FUNCTION_ID",
+      "VERCEL_REGION",
+    ]) {
+      vi.stubEnv(key, "");
+    }
+    // `node .output/server/index.mjs` from a release-migrating app's build.
+    vi.stubEnv("NODE_ENV", "production");
+    vi.stubEnv("AGENT_NATIVE_BUILD_PRODUCTION_SERVER", "true");
+    vi.stubEnv("AGENT_NATIVE_RELEASE_MIGRATIONS", "1");
+  });
+
+  afterEach(() => {
+    vi.unstubAllEnvs();
+    vi.restoreAllMocks();
+    vi.clearAllMocks();
+  });
+
+  const migrations = [
+    { version: 1, sql: "CREATE TABLE t1 (id INTEGER PRIMARY KEY)" },
+    {
+      version: 2,
+      name: "t1-label",
+      sql: "ALTER TABLE t1 ADD COLUMN label TEXT",
+    },
+  ];
+  const writes = (exec: ReturnType<typeof makeNamedExec>) =>
+    exec.execute.mock.calls
+      .map(([statement]) =>
+        typeof statement === "string" ? statement : statement.sql,
+      )
+      .filter((sql) => !/^\s*SELECT\b/i.test(sql));
+
+  it("fails boot instead of creating schema the release has not applied", async () => {
+    const exec = makeNamedExec({ version: 1, appliedNames: [] });
+    vi.mocked(getDbExec).mockReturnValue(exec);
+    const exit = vi
+      .spyOn(process, "exit")
+      .mockImplementation((() => undefined) as never);
+    const error = vi.spyOn(console, "error").mockImplementation(() => {});
+
+    await runMigrations(migrations, { table: "node_migrations" })(null);
+
+    expect(writes(exec)).toEqual([]);
+    expect(createDbExec).not.toHaveBeenCalled();
+    expect(exit).toHaveBeenCalledWith(1);
+    expect(error).toHaveBeenCalledWith(
+      "[db] Migration failed:",
+      expect.stringContaining('"t1-label" (v2)'),
+    );
+  });
+
+  it("treats a pending DO block as a schema change", async () => {
+    const exec = makeNamedExec({ version: 0, appliedNames: [] });
+    vi.mocked(getDbExec).mockReturnValue(exec);
+    const exit = vi
+      .spyOn(process, "exit")
+      .mockImplementation((() => undefined) as never);
+    vi.spyOn(console, "error").mockImplementation(() => {});
+
+    await runMigrations(
+      [
+        {
+          version: 1,
+          name: "guarded-column",
+          sql: "DO $$ BEGIN ALTER TABLE t1 ADD COLUMN label TEXT; EXCEPTION WHEN duplicate_column THEN NULL; END $$",
+        },
+      ],
+      { table: "node_do_migrations" },
+    )(null);
+
+    expect(writes(exec)).toEqual([]);
+    expect(exit).toHaveBeenCalledWith(1);
+  });
+
+  it("leaves a pending data migration to the release step", async () => {
+    const exec = makeNamedExec({ version: 0, appliedNames: [] });
+    vi.mocked(getDbExec).mockReturnValue(exec);
+    const run = vi.fn(async () => {});
+    const exit = vi
+      .spyOn(process, "exit")
+      .mockImplementation((() => undefined) as never);
+    vi.spyOn(console, "info").mockImplementation(() => {});
+
+    await runMigrations(
+      [
+        { version: 1, name: "repair", sql: {}, run },
+        {
+          version: 2,
+          name: "backfill",
+          sql: "UPDATE t1 SET label = 'x' WHERE label IS NULL; INSERT INTO t1 (id) SELECT 1 WHERE false",
+        },
+      ],
+      { table: "node_data_migrations" },
+    )(null);
+
+    expect(run).not.toHaveBeenCalled();
+    expect(writes(exec)).toEqual([]);
+    expect(exit).not.toHaveBeenCalled();
+  });
+
+  it("still applies migrations in the release step", async () => {
+    const exec = makeNamedExec({ version: 1, appliedNames: [] });
+    vi.mocked(getDbExec).mockReturnValue(exec);
+    vi.mocked(createDbExec).mockResolvedValue(exec);
+    vi.mocked(getMigrationDatabaseUrl).mockReturnValue("postgres://direct");
+
+    const plugin = runMigrations(migrations, { table: "node_migrations" });
+    await withMigrationRuntime(() => plugin(null));
+
+    expect(writes(exec)).toContain("ALTER TABLE t1 ADD COLUMN label TEXT");
+  });
+
+  it("migrates as before under a local platform emulator", async () => {
+    // `netlify serve` runs the production bundle locally.
+    vi.stubEnv("NETLIFY_LOCAL", "true");
+    const exec = makeNamedExec({ version: 1, appliedNames: [] });
+    vi.mocked(getDbExec).mockReturnValue(exec);
+    vi.mocked(createDbExec).mockResolvedValue(exec);
+    vi.mocked(getMigrationDatabaseUrl).mockReturnValue("postgres://direct");
+
+    await runMigrations(migrations, { table: "node_migrations" })(null);
+
+    expect(writes(exec)).toContain("ALTER TABLE t1 ADD COLUMN label TEXT");
+  });
+});
+
 describe("runMigrations – deployed server without a hosted database", () => {
   afterEach(() => {
     vi.unstubAllEnvs();
@@ -739,6 +886,66 @@ describe("runMigrations – Postgres steady-state (no pending migrations)", () =
     expect(createDbExec).not.toHaveBeenCalled();
     expect(run).toHaveBeenCalledTimes(1);
     expect(pooledExec.insertedNames).toContain("run-only-backfill");
+  });
+
+  it("uses the direct exec for a pending run-only migration that changes schema", async () => {
+    const pooledExec = makeNamedExec({ version: 131, appliedNames: [] });
+    vi.mocked(getDbExec).mockReturnValue(pooledExec);
+    vi.mocked(getMigrationDatabaseUrl).mockReturnValue("postgres://direct");
+    const directExec = makeNamedExec({ version: 131, appliedNames: [] });
+    vi.mocked(createDbExec).mockResolvedValue(directExec);
+
+    const run = vi.fn(async () => {});
+    const plugin = runMigrations(
+      [
+        {
+          version: 132,
+          name: "vector-tables",
+          sql: {},
+          changesSchema: true,
+          run,
+        },
+      ],
+      { table: "schema_run_migrations" },
+    );
+    await plugin(null);
+
+    expect(createDbExec).toHaveBeenCalledWith({ url: "postgres://direct" });
+    expect(run).toHaveBeenCalledTimes(1);
+    expect(directExec.insertedNames).toContain("vector-tables");
+    expect(pooledExec.insertedNames).toEqual([]);
+  });
+
+  it("names a run-only migration whose callback fails", async () => {
+    const exec = makeNamedExec({ version: 131, appliedNames: [] });
+    vi.mocked(getDbExec).mockReturnValue(exec);
+    vi.mocked(getMigrationDatabaseUrl).mockReturnValue("postgres://direct");
+    vi.mocked(createDbExec).mockResolvedValue(exec);
+    const error = vi.spyOn(console, "error").mockImplementation(() => {});
+
+    const plugin = runMigrations(
+      [
+        {
+          version: 132,
+          name: "vector-tables",
+          sql: {},
+          changesSchema: true,
+          run: async () => {
+            throw new Error("permission denied for schema public");
+          },
+        },
+      ],
+      { table: "failing_run_migrations" },
+    );
+    await expect(withMigrationRuntime(() => plugin(null))).rejects.toThrow(
+      "permission denied for schema public",
+    );
+
+    expect(error).toHaveBeenCalledWith(
+      '[db] Migration "vector-tables" (v132) FAILED:',
+      "permission denied for schema public",
+    );
+    expect(exec.insertedNames).toEqual([]);
   });
 
   it("closes the direct exec after migrations complete", async () => {

@@ -5,11 +5,7 @@ import { createTestPglite } from "../a2a/test-pglite.js";
 import { table, text, ownableColumns } from "../db/schema.js";
 import { registerShareableResource } from "../sharing/registry.js";
 import { createSharesTable } from "../sharing/schema.js";
-import {
-  AppSyncState,
-  registerChangeDeliveryAccess,
-  SyncEventReadError,
-} from "./poll.js";
+import { AppSyncState, registerChangeDeliveryAccess } from "./poll.js";
 
 vi.mock("../db/ddl-guard.js", () => ({
   ensureIndexExists: vi.fn().mockResolvedValue(undefined),
@@ -188,9 +184,10 @@ describe("action marker replay on cold start", () => {
     expect((await read("stranger@x.com", "org-a")).events).toEqual([]);
     expect((await read("writer@x.com", "org-a")).events).toEqual([]);
     expect((await read("", "org-a")).events).toEqual([]);
-    await expect(read("error@x.com", "org-a")).rejects.toBeInstanceOf(
-      SyncEventReadError,
-    );
+    await expect(read("error@x.com", "org-a")).resolves.toMatchObject({
+      events: [],
+      unreadable: [{ type: "access-unavailable" }],
+    });
     expect(resolver).toHaveBeenCalledWith("ticket-1", {
       userEmail: "reader@x.com",
       orgId: "org-a",
@@ -268,7 +265,7 @@ describe("action marker replay on cold start", () => {
     ).toMatchObject([{ resourceType: "pipe-ticket", resourceId: "group|row" }]);
   });
 
-  it("keeps an unknown unregistered resource unreadable", async () => {
+  it("skips an unregistered foreign resource for non-owners", async () => {
     const db = makeDb([
       {
         session: "writer@x.com",
@@ -281,9 +278,14 @@ describe("action marker replay on cold start", () => {
     const state = new AppSyncState({ getDb: () => db.exec as never });
     await state.seedVersionFromDb();
     await state.checkExternalDbChanges({ durableEvents: false });
-    await expect(
-      state.getCombinedChangesSinceForUser(0, "reader@x.com", "org-a", false),
-    ).rejects.toBeInstanceOf(SyncEventReadError);
+    const result = await state.getCombinedChangesSinceForUser(
+      0,
+      "reader@x.com",
+      "org-a",
+      false,
+    );
+    expect(result.events).toEqual([]);
+    expect(result.unreadable).toBeUndefined();
   });
 
   it("rejects invalid resolver results and conflicting registrations", async () => {
@@ -308,7 +310,10 @@ describe("action marker replay on cold start", () => {
     await state.checkExternalDbChanges({ durableEvents: false });
     await expect(
       state.getCombinedChangesSinceForUser(0, "reader@x.com", "org-a", false),
-    ).rejects.toBeInstanceOf(SyncEventReadError);
+    ).resolves.toMatchObject({
+      events: [],
+      unreadable: [{ type: "access-unavailable" }],
+    });
 
     const share = (type: string) =>
       registerShareableResource({
@@ -349,10 +354,16 @@ describe("action marker replay on cold start", () => {
     share("late-share-repro");
     await expect(
       later.getCombinedChangesSinceForUser(0, "reader@x.com", "org-a", false),
-    ).rejects.toBeInstanceOf(SyncEventReadError);
+    ).resolves.toMatchObject({
+      events: [],
+      unreadable: [{ type: "access-unavailable" }],
+    });
     await expect(
       later.getCombinedChangesSinceForUser(0, "writer@x.com", "org-a", false),
-    ).rejects.toBeInstanceOf(SyncEventReadError);
+    ).resolves.toMatchObject({
+      events: [],
+      unreadable: [{ type: "access-unavailable" }],
+    });
   });
 
   it("uses the real sharing policy for types without a delivery registration", async () => {

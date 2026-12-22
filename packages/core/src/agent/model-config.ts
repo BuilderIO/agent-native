@@ -54,6 +54,8 @@ const MODEL_CONTEXT_WINDOWS: Record<string, number> = {
 
   "gpt-6-sol": 1_050_000,
   "gpt-6.1-sol": 1_050_000,
+  "gpt-6-1-terra": 1_050_000,
+  "gpt-6.1-terra": 1_050_000,
   "gpt-6-luna": 1_050_000,
   "gpt-5.6-sol": 1_050_000,
   "gpt-5.6-terra": 1_050_000,
@@ -122,8 +124,10 @@ export function getKnownContextWindowForModel(
   if (
     id.startsWith("gemini-2") ||
     id.startsWith("gemini-3") ||
+    id.startsWith("gemini-4") ||
     id.includes("/gemini-2") ||
-    id.includes("/gemini-3")
+    id.includes("/gemini-3") ||
+    id.includes("/gemini-4")
   )
     return 1_048_576;
 
@@ -273,13 +277,20 @@ export const BUILDER_MODEL_ALIASES: Readonly<Record<string, string>> = {
   "claude-opus-4-7": "claude-opus-5-5",
   "claude-opus-4-8": "claude-opus-5-5",
   "claude-opus-5": "claude-opus-5-5",
-  "gpt-5-6-sol": "gpt-6-1-sol",
+  "gpt-5-6-sol": "gpt-6-2-sol",
   "gpt-5-6-luna": "gpt-6-luna",
-  "gpt-6-sol": "gpt-6-1-sol",
-  "gpt-6.1-sol": "gpt-6-1-sol",
-  "gemini-3-5-flash": "gemini-3-8-flash",
-  "gemini-3-6-flash": "gemini-3-8-flash",
-  "gemini-3-7-flash": "gemini-3-8-flash",
+  "gpt-6-sol": "gpt-6-2-sol",
+  "gpt-6-1-sol": "gpt-6-2-sol",
+  "gpt-6.1-sol": "gpt-6-2-sol",
+  "gpt-6.2-sol": "gpt-6-2-sol",
+  "gpt-5-6-terra": "gpt-6-1-terra",
+  "gpt-6.1-terra": "gpt-6-1-terra",
+  "gpt-5-1-codex-mini": "gpt-5-4-mini",
+  "gemini-3-1-pro": "gemini-4-argon",
+  "gemini-3-5-flash": "gemini-4-hydrogen",
+  "gemini-3-6-flash": "gemini-4-hydrogen",
+  "gemini-3-7-flash": "gemini-4-hydrogen",
+  "gemini-3-8-flash": "gemini-4-hydrogen",
 };
 
 const ANTHROPIC_DEFAULT_MODEL_ID = CLAUDE_SONNET_MODEL_ID;
@@ -298,6 +309,7 @@ const FRAMEWORK_DEFAULT_OPENROUTER_MODEL = openRouterModelId(
 export const AGENT_MODEL_CONFIG = {
   builder: {
     defaultModel: FRAMEWORK_DEFAULT_BUILDER_MODEL,
+    keepsUnlistedModels: true,
     supportedModels: [
       "auto",
       "claude-haiku-5-5",
@@ -306,12 +318,13 @@ export const AGENT_MODEL_CONFIG = {
       "gpt-5-4",
       "gpt-5-5",
       "gpt-5-4-mini",
-      "gpt-5-1-codex-mini",
-      "gpt-6-1-sol",
-      "gpt-5-6-terra",
+      "gpt-6-2-sol",
+      "gpt-6-1-terra",
       "gpt-6-luna",
-      "gemini-3-1-pro",
-      "gemini-3-8-flash",
+      "gemini-4-hydrogen",
+      "gemini-4-neon",
+      "gemini-4-argon",
+      "gemini-4-carbon",
       "gemini-3-5-flash-lite",
       "gemini-3-1-flash-lite",
       "grok-code-fast",
@@ -333,6 +346,7 @@ export const AGENT_MODEL_CONFIG = {
       CLAUDE_SONNET_MODEL_ID,
       "claude-opus-5-5",
       "claude-opus-4-8",
+      "claude-fable-5-2",
       "claude-fable-5-1",
       "claude-fable-5",
     ],
@@ -346,6 +360,7 @@ export const AGENT_MODEL_CONFIG = {
         CLAUDE_SONNET_MODEL_ID,
         "claude-opus-5-5",
         "claude-opus-4-8",
+        "claude-fable-5-2",
         "claude-fable-5-1",
         "claude-fable-5",
       ],
@@ -354,7 +369,11 @@ export const AGENT_MODEL_CONFIG = {
       defaultModel: FRAMEWORK_DEFAULT_OPENAI_MODEL,
       supportedModels: [
         "gpt-6-luna",
+        "gpt-6.2-sol",
+        "gpt-6.2-astra",
         "gpt-6.1-sol",
+        "gpt-6-sol",
+        "gpt-6.1-terra",
         "gpt-5.6-terra",
         "gpt-5.5",
         "gpt-5.4",
@@ -367,7 +386,11 @@ export const AGENT_MODEL_CONFIG = {
       supportedModels: [
         "openai/gpt-6-luna",
         "openai/gpt-5.6-terra",
+        "openai/gpt-6.2-sol",
+        "openai/gpt-6.2-astra",
         "openai/gpt-6.1-sol",
+        "openai/gpt-6-sol",
+        "openai/gpt-6.1-terra",
         "openai/gpt-6-astra",
         "openai/gpt-6-astra-pro",
         "openai/gpt-5.5",
@@ -380,6 +403,11 @@ export const AGENT_MODEL_CONFIG = {
         "anthropic/claude-opus-4.8",
         "anthropic/claude-fable-5",
         "anthropic/claude-fable-5.1",
+        "anthropic/claude-fable-5.2",
+        "google/gemini-4-carbon",
+        "google/gemini-4-neon",
+        "google/gemini-4-argon",
+        "google/gemini-4-hydrogen",
         "google/gemini-3.8-flash",
         "google/gemini-3.5-flash-lite",
         "google/gemini-3.1-flash-lite",
@@ -403,6 +431,10 @@ export const AGENT_MODEL_CONFIG = {
     google: {
       defaultModel: "gemini-3.8-flash",
       supportedModels: [
+        "gemini-4-carbon",
+        "gemini-4-neon",
+        "gemini-4-argon",
+        "gemini-4-hydrogen",
         "gemini-3.8-flash",
         "gemini-3.5-flash-lite",
         "gemini-3.1-flash-lite",
@@ -410,12 +442,8 @@ export const AGENT_MODEL_CONFIG = {
       ],
     },
     groq: {
-      defaultModel: "llama-3.3-70b-versatile",
-      supportedModels: [
-        "llama-3.3-70b-versatile",
-        "llama3-8b-8192",
-        "llama-3.1-8b-instant",
-      ],
+      defaultModel: "openai/gpt-oss-120b",
+      supportedModels: ["openai/gpt-oss-120b", "openai/gpt-oss-20b"],
     },
     mistral: {
       defaultModel: "mistral-large-latest",

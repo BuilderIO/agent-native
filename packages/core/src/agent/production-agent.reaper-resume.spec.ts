@@ -330,7 +330,11 @@ async function recover(
                 await sendEmail(input);
                 if (failFinalization === "nested-question")
                   return createUrlTools()["ask-question"]!.run(
-                    { question: "Which range?", options: "[]" },
+                    {
+                      question: "Which range?",
+                      options: "[]",
+                      allowFreeText: "false",
+                    },
                     ctx,
                   );
                 const child = defineAction({

@@ -1,0 +1,252 @@
+diff --git a/packages/core/src/app/components/speaker-teleprompter.tsx b/packages/core/src/app/components/speaker-teleprompter.tsx
+new file mode 100644
+index 0000000..ce034f9
+--- /dev/null
++++ b/packages/core/src/app/components/speaker-teleprompter.tsx
+@@ -0,0 +1,213 @@
++import { ChevronLeft, ChevronRight, Minus, Pause, Play, Plus, Timer, X } from "lucide-react";
++import { useEffect, useRef, useState } from "react";
++import { cachedNotes } from "../lib/inspector/use-notes";
++import { SlidePageProvider } from "../lib/page-context";
++import type { SlideModule } from "../lib/sdk";
++import { formatClock } from "../lib/utils";
++import { NoteMarkdown } from "./note-markdown";
++import { PreviewStepHost } from "./preview-step-host";
++import { SlideCanvas } from "./slide-canvas";
++import { SafePage } from "./slide-error";
++import { Button } from "./ui/button";
++import { Dialog, DialogContent, DialogTitle } from "./ui/dialog";
++
++function Elapsed() {
++  const [seconds, setSeconds] = useState(0);
++  useEffect(() => {
++    const start = performance.now();
++    const timer = setInterval(() => setSeconds((performance.now() - start) / 1000), 1000);
++    return () => clearInterval(timer);
++  }, []);
++  return (
++    <span
++      className="flex items-center gap-2 font-mono text-lg tabular-nums"
++      aria-label="Elapsed time"
++    >
++      <Timer className="size-4 text-muted-foreground" />
++      {formatClock(seconds)}
++    </span>
++  );
++}
++
++type Props = {
++  slideId: string;
++  slide: SlideModule;
++  pages: SlideModule["default"];
++  start: number;
++  onExit: () => void;
++};
++
++const speeds = [1, 1.5, 2, 0.5];
++
++export function SpeakerTeleprompter({ slideId, slide, pages, start, onExit }: Props) {
++  const visible = pages.flatMap((page, i) => ("skipped" in page && page.skipped ? [] : [i]));
++  const [position, setPosition] = useState(() => {
++    const first = visible.findIndex((i) => i >= start);
++    return first < 0 ? visible.length - 1 : first;
++  });
++  const index = visible[position];
++  const next = visible[position + 1];
++  const note = cachedNotes(slideId, index) ?? slide.notes?.[index];
++  const [size, setSize] = useState(36);
++  const [speed, setSpeed] = useState(0);
++  const [playing, setPlaying] = useState(false);
++  const scroller = useRef<HTMLDivElement>(null);
++
++  useEffect(() => {
++    const el = scroller.current;
++    if (!playing || !el) return;
++    let last = performance.now();
++    let remainder = 0;
++    const timer = setInterval(() => {
++      const now = performance.now();
++      remainder += (Math.min(now - last, 100) * size * speeds[speed]) / 1500;
++      last = now;
++      const pixels = Math.floor(remainder);
++      if (!pixels) return;
++      el.scrollTop += pixels;
++      remainder -= pixels;
++      if (el.scrollTop + el.clientHeight >= el.scrollHeight - 1) setPlaying(false);
++    }, 32);
++    return () => clearInterval(timer);
++  }, [playing, size, speed, index]);
++
++  function preview(i: number) {
++    return (
++      <div
++        key={i}
++        inert
++        className="aspect-video overflow-hidden rounded-lg ring-1 ring-foreground/10"
++      >
++        <SlideCanvas flat freezeMotion design={slide.design}>
++          <SlidePageProvider index={i} total={pages.length}>
++            <PreviewStepHost revealed={Infinity}>
++              <SafePage page={pages[i]} />
++            </PreviewStepHost>
++          </SlidePageProvider>
++        </SlideCanvas>
++      </div>
++    );
++  }
++
++  return (
++    <Dialog
++      open
++      onOpenChange={(open) => {
++        if (!open) onExit();
++      }}
++    >
++      <DialogContent
++        showCloseButton={false}
++        className="dark h-dvh max-w-none grid-rows-[auto_1fr] rounded-none border-none bg-canvas p-4 text-foreground sm:max-w-none sm:p-7"
++        onKeyDown={(event) => {
++          if (event.metaKey || event.ctrlKey || event.altKey || event.key === "Escape") return;
++          event.stopPropagation();
++          if (event.key === "ArrowRight" && next !== undefined) setPosition(position + 1);
++          if (event.key === "ArrowLeft" && position > 0) setPosition(position - 1);
++        }}
++      >
++        <header className="flex items-center gap-4">
++          <DialogTitle className="mr-auto">Speaker teleprompter</DialogTitle>
++          <Elapsed />
++          <Button variant="outline" onClick={onExit}>
++            <X /> Exit
++          </Button>
++        </header>
++        <div className="grid min-h-0 gap-5 max-md:grid-rows-[auto_1fr] md:grid-cols-[38%_1fr]">
++          <aside className="flex min-h-0 gap-4 overflow-auto p-1 md:flex-col">
++            <div className="flex-1 md:flex-none">
++              {preview(index)}
++              <div className="mt-3 flex items-center justify-between gap-1">
++                <Button
++                  variant="outline"
++                  size="icon"
++                  aria-label="Previous slide"
++                  disabled={!position}
++                  onClick={() => setPosition(position - 1)}
++                >
++                  <ChevronLeft />
++                </Button>
++                <span className="text-sm tabular-nums" aria-live="polite">
++                  Slide {index + 1} of {pages.length}
++                </span>
++                <Button
++                  variant="outline"
++                  size="icon"
++                  aria-label="Next slide"
++                  disabled={next === undefined}
++                  onClick={() => setPosition(position + 1)}
++                >
++                  <ChevronRight />
++                </Button>
++              </div>
++            </div>
++            <div className="w-2/5 md:mt-3 md:w-2/3">
++              <p className="mb-2 text-sm text-muted-foreground">
++                {next === undefined ? "Last slide" : "Up next"}
++              </p>
++              {next !== undefined && preview(next)}
++            </div>
++          </aside>
++          <section className="flex min-h-0 min-w-0 flex-col overflow-hidden rounded-xl bg-card shadow-edge">
++            <div className="flex flex-wrap items-center gap-2 border-b border-border p-4">
++              <Button
++                variant="outline"
++                size="icon"
++                aria-label="Smaller text"
++                disabled={size <= 20}
++                onClick={() => setSize(size - 4)}
++              >
++                <Minus />
++              </Button>
++              <span className="text-sm tabular-nums">{size} px</span>
++              <Button
++                variant="outline"
++                size="icon"
++                aria-label="Larger text"
++                disabled={size >= 72}
++                onClick={() => setSize(size + 4)}
++              >
++                <Plus />
++              </Button>
++              <Button
++                variant="outline"
++                className="ml-auto"
++                title="Change scroll speed"
++                onClick={() => setSpeed((speed + 1) % speeds.length)}
++              >
++                {speeds[speed]}×
++              </Button>
++              <Button
++                variant="brand"
++                disabled={!note?.trim()}
++                onClick={() => {
++                  const el = scroller.current;
++                  if (!playing && el && el.scrollTop + el.clientHeight >= el.scrollHeight - 1)
++                    el.scrollTop = 0;
++                  setPlaying(!playing);
++                }}
++              >
++                {playing ? <Pause /> : <Play />}
++                {playing ? "Pause" : "Auto-scroll"}
++              </Button>
++            </div>
++            <div
++              key={index}
++              ref={scroller}
++              tabIndex={0}
++              aria-label="Speaker notes"
++              className="flex-1 overflow-y-auto p-6 leading-relaxed wrap-anywhere lg:p-9"
++              style={{ fontSize: size }}
++            >
++              {note?.trim() ? (
++                <NoteMarkdown text={note} />
++              ) : (
++                <p className="text-muted-foreground">No speaker notes for this slide.</p>
++              )}
++            </div>
++          </section>
++        </div>
++      </DialogContent>
++    </Dialog>
++  );
++}
+diff --git a/packages/core/src/app/routes/slide.tsx b/packages/core/src/app/routes/slide.tsx
+index d8c7fad..839e928 100644
+--- a/packages/core/src/app/routes/slide.tsx
++++ b/packages/core/src/app/routes/slide.tsx
+@@ -129,4 +129,5 @@ import { getPageError, usePageErrorsVersion } from '../lib/slide-errors';
+ import { usePrefersReducedMotion } from '../lib/use-prefers-reduced-motion';
+ import { useSlideModule } from '../lib/use-slide-module';
++import { SpeakerTeleprompter } from '../components/speaker-teleprompter';
+ 
+ const { showSlideUi, showSlideBrowser, allowHtmlDownload } = config.build;
+@@ -146,4 +147,5 @@ type PagePlan = {
+ 
+ export function Slide() {
++  const [prompting, setPrompting] = useState(false);
+   const { slideId = '' } = useParams();
+   const [searchParams, setSearchParams] = useSearchParams();
+@@ -779,4 +781,7 @@ export function Slide() {
+   return (
+     <HistoryProvider pageIndex={index} onPageChange={goTo}>
++      {prompting && (
++        <SpeakerTeleprompter slideId={slideId} slide={slide} pages={pages} start={index} onExit={() => setPrompting(false)} />
++      )}
+       <InspectorProvider
+         slideId={slideId}
+@@ -993,4 +998,8 @@ export function Slide() {
+                           <DropdownMenuShortcut>↵</DropdownMenuShortcut>
+                         </DropdownMenuItem>
++                        <DropdownMenuItem onClick={() => setPrompting(true)}>
++                          <Presentation />
++                          Speaker teleprompter
++                        </DropdownMenuItem>
+                         <DropdownMenuItem onClick={() => present('fullscreen')}>
+                           <Maximize />

@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 
+import enUS from "../../i18n/en-US";
 import {
   createVisualEditWebMcpActions,
   hasNativeWebMcpHost,
@@ -20,6 +21,8 @@ describe("hasNativeWebMcpHost", () => {
 describe("createVisualEditWebMcpActions", () => {
   it("labels the page-local tool as the primary visual handoff", () => {
     const [action] = createVisualEditWebMcpActions({
+      styleCopy: enUS.renderedLayerStyle,
+      isCurrentScreen: () => false,
       getPrompt: () => ({
         designId: "design_public",
         pendingEditCount: 1,

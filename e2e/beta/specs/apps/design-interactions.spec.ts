@@ -8,12 +8,17 @@ import {
 } from "@playwright/test";
 
 import {
+  STUDIO_CARD,
+  assertStudioInspector,
+} from "../../../../templates/design/e2e/studio-inspector";
+import {
   attemptsFor,
   describeActionFailure,
   isSuccessStatus,
   postActionWithRetry,
 } from "../../lib/action-retry";
 import { collectAppPageErrors } from "../../lib/app";
+import { postActionAsApp } from "../../lib/app-action";
 import {
   assertSignedInOnBeta,
   runMarker,
@@ -470,7 +475,9 @@ async function createFixture(
     });
   } catch (error) {
     try {
-      await postAction(page, "delete-design", { id: designId });
+      await postActionAsApp(page.context(), ORIGIN, "delete-design", {
+        id: designId,
+      });
       onCreated("");
     } catch (cleanupError) {
       throw new AggregateError(
@@ -539,7 +546,9 @@ async function createNestedDropFixture(
     });
   } catch (error) {
     try {
-      await postAction(page, "delete-design", { id: designId });
+      await postActionAsApp(page.context(), ORIGIN, "delete-design", {
+        id: designId,
+      });
       onCreated("");
     } catch (cleanupError) {
       throw new AggregateError(
@@ -617,7 +626,9 @@ async function createCrossScreenOptionDragFixture(
     return { designId, sourceId, destinationId };
   } catch (error) {
     try {
-      await postAction(page, "delete-design", { id: designId });
+      await postActionAsApp(page.context(), ORIGIN, "delete-design", {
+        id: designId,
+      });
       onCreated("");
     } catch (cleanupError) {
       throw new AggregateError(
@@ -683,7 +694,9 @@ async function cleanupTest(options: {
   const failures: string[] = [];
   try {
     if (options.designId) {
-      await postAction(options.page, "delete-design", { id: options.designId });
+      await postActionAsApp(options.page.context(), ORIGIN, "delete-design", {
+        id: options.designId,
+      });
     }
   } catch (error) {
     failures.push(
@@ -878,6 +891,32 @@ test.describe("authenticated beta Design interactions", () => {
   );
 
   test.beforeEach(() => skipUnlessAuthed());
+
+  test("Studio inspector matches the grid at 240, 280 and 320 px", async ({
+    browser,
+  }) => {
+    const { context, page, appErrors } = await openAuthedPage(browser);
+    let designId = "";
+    let primaryFailure = false;
+    try {
+      await createFixture(
+        page,
+        (id) => {
+          designId = id;
+        },
+        STUDIO_CARD,
+      );
+      await openEditor(page, designId, "card");
+      await expandLayers(page);
+      await selectLayer(page, "Grid card");
+      await assertStudioInspector(page);
+    } catch (error) {
+      primaryFailure = true;
+      throw error;
+    } finally {
+      await cleanupTest({ context, page, designId, appErrors, primaryFailure });
+    }
+  });
 
   test("component variant overrides survive propagation, reload, and reset", async ({
     browser,

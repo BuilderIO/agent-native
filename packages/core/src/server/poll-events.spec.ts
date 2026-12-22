@@ -369,7 +369,7 @@ describe("poll event SSE handler", () => {
           a: { id: "shared-id", org: "org-a" },
           b: { id: "shared-id", org: "org-b" },
           restricted: { id: "restricted-id", org: "org-a" },
-          missing: { id: "missing-origin", org: "org-a" },
+          missing: { id: "missing-origin", org: "  " },
           deleted: { id: "deleted-id", org: "org-a" },
         };
         const result = rows[row];
@@ -391,6 +391,7 @@ describe("poll event SSE handler", () => {
     const readerA = await stream("reader@example.com", "org-a");
     const readerB = await stream("reader@example.com", "org-b");
     const stranger = await stream("stranger@example.com", "org-a");
+    const actor = await stream("writer@example.com", "org-a");
     const keys = (event: typeof readerA) =>
       event.pushed
         .filter((data): data is string => typeof data === "string")
@@ -408,7 +409,6 @@ describe("poll event SSE handler", () => {
         const options = {
           actionName: "update-ticket-sse-test",
           ...resource,
-          ...(includeOrg ? {} : { resourceOrgId: undefined }),
         };
         await runWithRequestContext(
           {
@@ -445,6 +445,7 @@ describe("poll event SSE handler", () => {
         orgId: "org-b",
       });
 
+      expect(keys(actor)).toEqual([]);
       const sessionB = await write("b");
       expect(sessionB).not.toBe(sessionA);
       expect(
@@ -504,6 +505,7 @@ describe("poll event SSE handler", () => {
       readerA.close?.();
       readerB.close?.();
       stranger.close?.();
+      actor.close?.();
     }
   });
 

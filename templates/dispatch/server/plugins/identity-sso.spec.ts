@@ -433,14 +433,13 @@ vi.mock("@agent-native/core/db", () => ({
   },
   isProductionServerlessFunctionRuntime: () => false,
 }));
-vi.mock("h3", () => ({
+vi.mock("h3", async (importOriginal) => ({
   defineEventHandler: (handler: any) => handler,
   deleteCookie: (event: any, name: string) => {
     delete event.cookies?.[name];
   },
   getCookie: (event: any, name: string) => event.cookies?.[name],
-  getHeader: (event: any, name: string) =>
-    event.headers?.[name.toLowerCase()] ?? event.headers?.[name],
+  getHeader: (await importOriginal<typeof import("h3")>()).getHeader,
   getMethod: (event: any) => event.method ?? "GET",
   readBody: async (event: any) => event.body,
   setCookie: (event: any, name: string, value: string) => {
@@ -476,16 +475,17 @@ const BROWSER_BINDING_HASH = createHash("sha256")
   .digest("base64url");
 
 function event(path: string, extra: Record<string, unknown> = {}): any {
+  const headers = (extra.headers as HeadersInit | undefined) ?? {
+    host: "dispatch.agent-native.com",
+    "user-agent": "Mozilla/5.0 Chrome/140",
+  };
+  const method = (extra.method as string | undefined) ?? "GET";
   return {
-    method: "GET",
-    headers: {
-      host: "dispatch.agent-native.com",
-      "user-agent": "Mozilla/5.0 Chrome/140",
-      ...((extra.headers as Record<string, string> | undefined) ?? {}),
-    },
+    method,
     node: { req: { url: path } },
     path,
     ...extra,
+    req: new Request(new URL(path, AUTHORITY), { method, headers }),
   };
 }
 

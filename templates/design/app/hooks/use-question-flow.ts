@@ -6,17 +6,16 @@ import {
   type GuidedQuestionAnswers,
 } from "@agent-native/toolkit/app/chat/agentkit-chat";
 import { type PromptComposerSubmitOptions } from "@agent-native/toolkit/app/chat/composer/index";
+import type { DesignHarnessOptions } from "@shared/design-harness/options";
 import { DESIGN_MUTATION_REQUIRED_DIRECTIVE } from "@shared/mutation-turn";
 import { useCallback } from "react";
 
 import { sendToDesignAgentChat } from "@/lib/agent-chat";
+import { formatComposerContext } from "@/lib/composer-context";
 import {
-  formatComposerContext,
-  hasComposerSystemContext,
-} from "@/lib/composer-context";
-import {
+  AFTER_VARIANT_PICK,
   designCanvasIntentDirectives,
-  loadDesignSystemGenerationContext,
+  designTaskDirectives,
   variantContentDirective,
 } from "@/pages/design-editor/generation-prompt-directives";
 
@@ -27,9 +26,9 @@ export interface QuestionFlowModelSelection {
 }
 
 export interface QuestionFlowGenerationBrief {
+  designOptions?: DesignHarnessOptions;
   contextItems?: PromptComposerSubmitOptions["contextItems"];
   prompt?: string;
-  designSystemId?: string | null;
   images?: string[];
   uploadedFileContext?: string;
 }
@@ -63,7 +62,6 @@ function designQuestionsStateKey(designId: string | undefined): string {
 
 export function buildGenerationBriefContext(
   brief: QuestionFlowGenerationBrief | null | undefined,
-  designSystemContext: string,
 ): string {
   return [
     brief?.prompt?.trim()
@@ -86,7 +84,6 @@ export function buildGenerationBriefContext(
       : "",
     brief?.uploadedFileContext?.trim() ?? "",
     formatComposerContext(brief?.contextItems),
-    designSystemContext,
   ]
     .filter(Boolean)
     .join("\n\n");
@@ -111,10 +108,12 @@ function continueDesignInstruction(
   if (!designId) {
     return "Now continue the design. Honor any answer about variations: use variants only if requested; otherwise generate one polished direction.";
   }
-  return (
-    `Now continue the design. Honor any answer about variations: if the user asked to explore options, call present-design-variants with 2-5 concise directions. ${variantContentDirective(brief?.prompt, brief?.designSystemId, brief?.images?.length)}` +
-    ' Wait for their chat pick, delete each unchosen variant screen at most once, call get-design-snapshot exactly once with fileId for the kept screen, then call edit-design exactly once on that same fileId in a bounded pass. Use mode "replace-file" when expanding the representative placeholder into a complete but compact product UI in the chosen direction. Prioritize the primary workflow and render secondary details as visible controls, states, or affordances if the feature list is too large for one reliable edit. Do not repeat delete/snapshot cycles. Do not call generate-design after a variant pick. Stop after the first successful edit-design save. Otherwise call generate-design with one complete, renderable index.html first. Do not ask another question unless a required decision is still genuinely missing.'
-  );
+  return [
+    "Honor the answers. Only if the user requested alternatives, call present-design-variants with 2–5 distinct directions.",
+    variantContentDirective(brief?.prompt, brief?.images?.length),
+    AFTER_VARIANT_PICK,
+    "Otherwise use generate-design for one complete, renderable index.html or the files assigned by generate-screens. Ask another question only if a required decision is missing.",
+  ].join(" ");
 }
 
 export function useQuestionFlow(
@@ -172,19 +171,13 @@ export function useQuestionFlow(
       const previousRunBaselinePromise =
         getPreviousRunBaseline?.(continuationTabId) ?? null;
       flow.clear();
-      const designSystemContext =
-        brief?.designSystemId && !hasComposerSystemContext(brief.contextItems)
-          ? await loadDesignSystemGenerationContext(brief.designSystemId)
-          : "";
       const previousRunBaseline = await previousRunBaselinePromise;
-      const briefContext = buildGenerationBriefContext(
-        brief,
-        designSystemContext,
-      );
+      const briefContext = buildGenerationBriefContext(brief);
       const tabId = sendToDesignAgentChat({
         message,
         context: [
           briefContext,
+          ...designTaskDirectives(brief?.designOptions, brief?.images?.length),
           designCanvasIntentDirectives(brief?.prompt).join("\n"),
           context,
           DESIGN_MUTATION_REQUIRED_DIRECTIVE,

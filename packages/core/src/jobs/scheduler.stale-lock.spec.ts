@@ -230,6 +230,64 @@ function startedRunJournal() {
 }
 
 describe("stale automation run-lock recovery across trigger types", () => {
+  it.each(["completed", "errored"])(
+    "pauses a recovered unknown write before a terminal error (%s)",
+    async (status) => {
+      const fixture = interruptedScheduledJob();
+      fixture.resource.content = fixture.resource.content.replace(
+        "enabled: true",
+        "enabled: true\ndeliveryDestination: test-destination",
+      );
+      vi.mocked(runStore.getRunById).mockResolvedValue({
+        id: "killed-worker",
+        status,
+        errorCode: "http_502",
+      } as never);
+      vi.mocked(runStore.getCurrentTurnEventsForThread).mockResolvedValue([
+        {
+          type: "tool_done",
+          tool: "record-report",
+          completedSideEffect: true,
+          result: "Recorded",
+        },
+        {
+          type: "tool_done",
+          tool: "send-test-email",
+          isError: true,
+          outcomeUnknown: true,
+          errorCode: "http_503",
+          result: "PRIVATE_PROVIDER_RESPONSE",
+        },
+        { type: "error", error: "Gateway failed", errorCode: "http_502" },
+      ]);
+      resourcePutMock.mockImplementation(async (_owner, _path, content) => {
+        fixture.resource.content = content;
+      });
+      const finish = vi
+        .spyOn(runHistory, "finishAutomationRun")
+        .mockResolvedValue();
+      try {
+        await processRecurringJobs(recoveryDeps);
+        const paused = parseJobResource(fixture.resource.content).meta;
+        expect(paused).toMatchObject({
+          enabled: false,
+          lastStatus: "paused",
+          pausedReason: "write_tool_outcome_unknown",
+          consecutiveFailures: 1,
+        });
+        expect(paused.lastError).not.toContain("PRIVATE_PROVIDER_RESPONSE");
+        expect(finish).toHaveBeenCalledOnce();
+        await processRecurringJobs(recoveryDeps);
+        expect(runAgentLoopMock).not.toHaveBeenCalled();
+        expect(startRunMock).not.toHaveBeenCalled();
+        expect(finish).toHaveBeenCalledOnce();
+      } finally {
+        finish.mockRestore();
+        fixture.restore();
+      }
+    },
+  );
+
   it("settles a disabled scheduled firing without starting its successor", async () => {
     const fixture = interruptedScheduledJob();
     fixture.resource.content = fixture.resource.content.replace(
@@ -501,6 +559,11 @@ describe("stale automation run-lock recovery across trigger types", () => {
     "settles an invalid %s firing reference once without replay or foreign history writes",
     async (problem) => {
       const fixture = interruptedScheduledJob();
+      const deps = { ...recoveryDeps, appId: "reports" };
+      fixture.resource.content = fixture.resource.content.replace(
+        "enabled: true",
+        `enabled: true\nappId: ${deps.appId}`,
+      );
       const referenced =
         problem === "missing"
           ? null
@@ -515,7 +578,7 @@ describe("stale automation run-lock recovery across trigger types", () => {
       );
       const finish = vi.spyOn(runHistory, "finishAutomationRun");
       try {
-        await processRecurringJobs(recoveryDeps);
+        await processRecurringJobs(deps);
         expect(resourcePutMock).toHaveBeenCalledOnce();
         const content = resourcePutMock.mock.calls[0]![2];
         const settled = parseJobResource(content).meta;
@@ -530,7 +593,7 @@ describe("stale automation run-lock recovery across trigger types", () => {
         expect(settled.lastError).not.toContain("No delivery was confirmed");
         expect(Date.parse(settled.nextRun!)).toBeGreaterThan(Date.now());
         fixture.resource.content = content;
-        await processRecurringJobs(recoveryDeps);
+        await processRecurringJobs(deps);
         expect(resourcePutMock).toHaveBeenCalledOnce();
         expect(runHistory.getAutomationRun).toHaveBeenCalledOnce();
         expect(finish).not.toHaveBeenCalled();
@@ -1415,6 +1478,33 @@ describe("stale automation run-lock recovery across trigger types", () => {
         finish.mockRestore();
         fixture.restore();
       }
+    },
+  );
+
+  it.each(["Run manual work.", ""])(
+    "does not start a manual run under an unknown-write pause with instructions %j",
+    async (instructions) => {
+      const resource = {
+        id: "manual-resource",
+        owner: "owner@example.com",
+        path: "jobs/manual.md",
+        content: `---\nschedule: "*/2 * * * *"\nenabled: false\npausedReason: write_tool_outcome_unknown\nlastErrorCode: write_tool_outcome_unknown\nlastError: Check the earlier write.\n---\n${instructions}`,
+      };
+      resourceListAllOwnersMock.mockResolvedValue([resource]);
+      resourceGetByPathMock.mockImplementation(async () => ({ ...resource }));
+      resourcePutMock.mockImplementation(async (_owner, _path, content) => {
+        resource.content = content;
+      });
+      const content = resource.content;
+      expect(
+        await runJobNow(resource.owner, "manual", recoveryDeps),
+      ).toMatchObject({
+        status: "skipped",
+        error: expect.stringContaining("resume"),
+      });
+      expect(resource.content).toBe(content);
+      expect(resourcePutMock).not.toHaveBeenCalled();
+      expect(runAgentLoopMock).not.toHaveBeenCalled();
     },
   );
 

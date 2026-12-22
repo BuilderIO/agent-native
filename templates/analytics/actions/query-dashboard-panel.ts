@@ -4,19 +4,22 @@ import {
   type ActionRunContext,
 } from "@agent-native/core/action";
 import { getCredentialContext } from "@agent-native/core/server/request-context";
+import {
+  BREAKDOWN_OVER_BYTE_CAP_ERROR,
+  ROW_BREAKDOWN_MAX_BYTES_BILLED,
+} from "@agent-native/toolkit/dashboard/row-breakdown";
 import { z } from "zod";
 
-import { BigQueryMaximumBytesBilledError } from "../server/lib/bigquery";
+import {
+  BigQueryMaximumBytesBilledError,
+  BigQueryQueryTimeoutError,
+} from "../server/lib/bigquery";
 import { withBigQueryUsageAttribution } from "../server/lib/bigquery-usage";
 import {
   DASHBOARD_PANEL_SOURCES,
   normalizeDashboardPanelQuery,
 } from "../server/lib/dashboard-panel-query";
 import { resolveAnalyticsPanelSource } from "../server/lib/dashboard-panel-source-resolver";
-import {
-  BREAKDOWN_OVER_BYTE_CAP_ERROR,
-  ROW_BREAKDOWN_MAX_BYTES_BILLED,
-} from "../shared/row-breakdown";
 import { TRAFFIC_ENVIRONMENTS } from "../shared/traffic-environment";
 
 export default defineAction({
@@ -80,6 +83,12 @@ export default defineAction({
               ? `These records would read more than ${gib} GiB, so they did not load. Narrow the dashboard filters or the panel's date range and try again.`
               : `This breakdown would read more than ${gib} GiB, so it did not run. Narrow the dashboard filters or the panel's date range and try again.`,
         };
+      }
+      if (error instanceof BigQueryQueryTimeoutError) {
+        fail(error.message, {
+          errorCode: "query_timed_out",
+          statusCode: 504,
+        });
       }
       throw error;
     }

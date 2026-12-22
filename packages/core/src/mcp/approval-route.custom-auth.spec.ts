@@ -107,7 +107,7 @@ const getSession = vi.fn(async (event: H3Event) =>
 );
 
 beforeAll(async () => {
-  pglite = await createTestPglite();
+  pglite = await createTestPglite({ reuseEmptyBootstrap: true });
   await ensureApprovalTable();
 });
 
@@ -142,6 +142,7 @@ async function createdGrant(): Promise<NewMcpApprovalGrant> {
     argumentsJson: storedApprovalArguments({ title: "Team sync" }),
     oauthClientId: "client-1",
     retrySafe: false,
+    createdAt: Date.now(),
   };
   await createMcpApprovalGrant(grant);
   return grant;

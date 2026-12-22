@@ -451,6 +451,41 @@ describe("meeting microphone capture", () => {
     });
   });
 
+  it("leaves the yield flag off for meeting notes", async () => {
+    await startTranscriptionEngine({});
+
+    expect(invokeMock.mock.lastCall?.[1]).not.toHaveProperty("yieldToActive");
+  });
+
+  it("asks both engines to yield when a recording transcribes", async () => {
+    invokeMock
+      .mockRejectedValueOnce("whisper-model-disabled")
+      .mockResolvedValueOnce(undefined);
+
+    const engine = await startTranscriptionEngine({ yieldToActive: true });
+
+    expect(engine).toBe("macos-native");
+    expect(invokeMock).toHaveBeenNthCalledWith(
+      1,
+      "audio_transcription_start",
+      expect.objectContaining({ owner: "meeting", yieldToActive: true }),
+    );
+    expect(invokeMock).toHaveBeenNthCalledWith(
+      2,
+      "native_speech_start",
+      expect.objectContaining({ owner: "meeting", yieldToActive: true }),
+    );
+  });
+
+  it("gives up rather than trying native speech while a meeting holds the engine", async () => {
+    invokeMock.mockRejectedValueOnce("speech-engine-busy-meeting");
+
+    await expect(
+      startTranscriptionEngine({ yieldToActive: true }),
+    ).rejects.toBe("speech-engine-busy-meeting");
+    expect(invokeMock).toHaveBeenCalledTimes(1);
+  });
+
   it("asks the on-device engine for Parakeet when the user chose it", async () => {
     await startTranscriptionEngine({ localModel: "parakeet" });
 

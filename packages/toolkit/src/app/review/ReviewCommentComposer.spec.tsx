@@ -295,6 +295,20 @@ describe("ReviewCommentComposer", () => {
     ).toBe(false);
   });
 
+  it("holds send back while submitDisabled, leaving the box editable", async () => {
+    const onSubmit = vi.fn();
+    await render(
+      <Harness initialValue="Hello" onSubmit={onSubmit} submitDisabled />,
+    );
+    expect(
+      container.querySelector<HTMLButtonElement>('button[type="submit"]')
+        ?.disabled,
+    ).toBe(true);
+    expect(editorDom().getAttribute("contenteditable")).toBe("true");
+    keydown("Enter");
+    expect(onSubmit).not.toHaveBeenCalled();
+  });
+
   it("can expose only a dedicated agent action", async () => {
     const onSubmit = vi.fn();
     await render(
@@ -1484,6 +1498,68 @@ describe("ReviewCommentComposer", () => {
     await act(async () => mentionOption("Alice").click());
     expect(state.value).toBe("@Alice");
     expect(state.mentions).toEqual([alice]);
+  });
+
+  it("separates text typed after a person's mention chip", async () => {
+    let state = { value: "", mentions: [] as ReviewMention[] };
+    await render(<Harness onState={(next) => (state = next)} />);
+    keydown("@");
+    await act(async () => {});
+    await act(async () => mentionOption("Alice").click());
+    typeText("check");
+    expect(state.value).toBe("@Alice check");
+    expect(state.mentions).toEqual([alice]);
+  });
+
+  it("separates text typed after an agent mention chip", async () => {
+    let state = { value: "", mentions: [] as ReviewMention[] };
+    await render(
+      <Harness
+        mentionOptions={[{ label: "agent", id: "agent:default", email: null }]}
+        onState={(next) => (state = next)}
+      />,
+    );
+    keydown("@");
+    await act(async () => {});
+    await act(async () => mentionOption("agent").click());
+    typeText("hi");
+    expect(state.value).toBe("@agent hi");
+  });
+
+  it("keeps punctuation typed after an agent mention chip adjacent", async () => {
+    let state = { value: "", mentions: [] as ReviewMention[] };
+    await render(
+      <Harness
+        mentionOptions={[{ label: "agent", id: "agent:default", email: null }]}
+        onState={(next) => (state = next)}
+      />,
+    );
+    keydown("@");
+    await act(async () => {});
+    await act(async () => mentionOption("agent").click());
+    typeText(",");
+    expect(state.value).toBe("@agent,");
+  });
+
+  it("keeps existing punctuation after an inserted agent mention", async () => {
+    let state = { value: "", mentions: [] as ReviewMention[] };
+    await render(
+      <Harness
+        mentionOptions={[{ label: "agent", id: "agent:default", email: null }]}
+        onState={(next) => (state = next)}
+      />,
+    );
+    keydown("@");
+    await act(async () => {});
+    act(() => {
+      const { state: editorState, view } = editorDom().editor;
+      view.dispatch(editorState.tr.insertText(","));
+      editorDom().editor.commands.setTextSelection(2);
+    });
+    await act(async () => {});
+    expect(mentionOptionLabels()).toContain("agent");
+    await act(async () => mentionOption("agent").click());
+    expect(state.value).toBe("@agent,");
   });
 
   it("replaces the full typed mention token and submits only its metadata", async () => {

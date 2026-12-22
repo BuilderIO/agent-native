@@ -99,11 +99,7 @@ Cada aplicación Agent-Native expone una URL MCP canónica:
 https://<your-app>.agent-native.com/mcp
 ```
 
-En la aplicación, abra **Settings → Connections → Integrations** y busque el nombre del host
-que ya conoce: Claude, Claude Cowork, Claude Code, Anthropic, ChatGPT, OpenAI,
-Codex, Grok o xAI. El único resultado de host externo abre **Settings → MCP server**
-con la guía más adecuada seleccionada. Copie la **MCP server URL** y péguela en
-el host de IA. La URL es la URL base de la aplicación desplegada más `/mcp`.
+En la aplicación, abre **Settings → MCP server** y selecciona tu cliente. Copia la **MCP server URL** y pégala en el cliente. La URL es la dirección base de la aplicación seguida de `/mcp`.
 
 Para trabajos en espacios de trabajo o entre aplicaciones, utilice Dispatch:
 
@@ -151,10 +147,13 @@ de conexión completa. Use **Settings → MCP server** como punto de partida o a
 
 ### Claude y ChatGPT OAuth {#oauth}
 
-Escritorio Claude / Claude: agregue un conector personalizado, pegue el MCP URL, haga clic
-**Conéctese**, inicie sesión con su cuenta Agent-Native, apruebe los alcances MCP,
-y habilitar el conector en un chat. El código Claude usa el mismo URL: agréguelo como
-servidor remoto HTTP MCP, ejecute `/mcp` y luego elija **Autenticar**.
+Claude y Claude Desktop: **Añadir a Claude** abre **Customize → Connectors**. Si el formulario está vacío, añade un conector personalizado con el nombre de la aplicación y la URL MCP. Inicia sesión en Agent-Native, autoriza el acceso y habilita el conector en un chat.
+
+Claude Code: ejecuta el comando de abajo y después `claude mcp get <server-name>` en la misma terminal para comprobar el registro. Abre una sesión nueva, ejecuta `/mcp` y elige **Authenticate**.
+
+```bash
+claude mcp add --transport http --scope user <server-name> <mcp-url>
+```
 
 ChatGPT: las aplicaciones MCP personalizadas requieren un espacio de trabajo web
 de ChatGPT compatible. Si tiene acceso, abra **Settings → Apps → Advanced
@@ -179,14 +178,16 @@ que se explican más abajo en
 
 ### Cursor, VS Code y Codex {#install-links}
 
-Las pestañas **Cursor** y **VS Code** de **Settings → MCP server** y de
-`/mcp/connect` tienen botones de instalación. **Añadir a Cursor** abre el aviso
-**Install MCP server?** de Cursor. **Añadir a VS Code** y **Añadir a VS Code
-Insiders** abren una página del servidor con un botón **Install**. Un enlace
-solo lleva el nombre del servidor, el transporte y la URL de MCP; nunca lleva un
-token, una cabecera ni datos de la cuenta. El cliente hace su propio inicio de
-sesión OAuth la primera vez que se conecta. En VS Code, las herramientas
-aparecen después en la vista Chat en modo Agent.
+Las guías **Claude**, **Cursor** y **VS Code** de **Settings → MCP server** y de
+`/mcp/connect` tienen botones de instalación. **Añadir a Claude** abre el cuadro
+de diálogo para añadir conectores de Claude con el nombre y la URL ya
+rellenados. **Añadir a Cursor** abre el aviso **Install MCP server?** de Cursor.
+**Añadir a VS Code** y **Añadir a VS Code Insiders** abren una página del
+servidor con un botón **Install**. Un enlace solo lleva un nombre y la URL de MCP, además del transporte en VS Code; nunca lleva un token, una cabecera ni datos de la
+cuenta. El cliente hace su propio inicio de sesión OAuth la primera vez que se
+conecta. En VS Code, las herramientas aparecen después en la vista Chat en modo
+Agent. Sin el botón, ejecuta **Chat: Open Customizations**, abre **MCP
+Servers**, selecciona **+**, elige **HTTP** y pega la URL de MCP.
 
 Para Codex, ejecuta `codex mcp add <server-name> --url <mcp-url>` y después
 `codex mcp login <server-name>` para iniciar sesión con OAuth. La pestaña
@@ -302,7 +303,7 @@ La conexión es **por usuario, de ámbito y revocable**. En la ruta OAuth, el ho
 
 La actualización del vínculo de propietario de OAuth requiere que cada conexión OAuth existente [se vuelva a conectar una vez](/docs/external-agents#reconnect). Los tokens de acceso OAuth antiguos se rechazan tras el despliegue. Los tokens de actualización antiguos sin vínculo de propietario devuelven `invalid_grant`, y los códigos de autorización antiguos pendientes deben reiniciar el consentimiento. Los tokens de acceso recién emitidos utilizan la duración configurada y las comprobaciones de pertenencia en cada solicitud. Esta transición no modifica las credenciales antiguas de `mcp-connect` en formato A2A ni los tokens A2A entre aplicaciones. Las conexiones que utilizan tokens antiguos de Connect en formato OAuth también deben volver a conectarse.
 
-Una vez conectado, la autenticación debe persistir a largo plazo: los tokens de acceso duran 30 días de forma predeterminada (anular con `MCP_OAUTH_ACCESS_TOKEN_TTL` en el servidor, por ejemplo, `7d` o `12h`) y las concesiones de actualización no tienen una fecha de caducidad fija, por lo que los 401 aleatorios deberían ser raros. Cuando esto suceda, utilice el comando ligero de reconexión en lugar de reinstalar:
+Una vez conectado, la autenticación debe persistir a largo plazo: los tokens de acceso duran 365 días de forma predeterminada (anular con `MCP_OAUTH_ACCESS_TOKEN_TTL` en el servidor, por ejemplo, `7d` o `12h`) y las concesiones de actualización no tienen una fecha de caducidad fija, por lo que los 401 aleatorios deberían ser raros. Cuando esto suceda, utilice el comando ligero de reconexión en lugar de reinstalar:
 
 ```bash
 npx -y @agent-native/core@latest reconnect https://plan.agent-native.com --client codex

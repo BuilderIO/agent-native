@@ -445,6 +445,28 @@ export function isMcpDirectoryWidgetWriteEmbed(): boolean {
   );
 }
 
+/**
+ * Drop this tab's embed credential, for when the tab moves from a capability
+ * session to the signed-in account. The fetch interceptor otherwise keeps
+ * sending the old credential, and the server refuses it outside its target.
+ */
+export function clearEmbedAuthToken(): void {
+  const win = browserWindow();
+  if (!win) return;
+  const storageKey = currentEmbedTokenStorageKey();
+  if (storageKey === null) return;
+  const hadToken = memoryTokens.delete(storageKey);
+  renewedFromUrlToken = null;
+  try {
+    win.sessionStorage.removeItem(storageKey);
+    win.sessionStorage.removeItem(`${storageKey}:renewed-from`);
+    // coercion-ok: without session storage only the in-memory token existed, and it is gone.
+  } catch {
+    // Session storage may be unavailable; the in-memory token is gone.
+  }
+  if (hadToken && installed) announceFetchTransportChange();
+}
+
 export function isEmbedAuthActive(): boolean {
   const win = browserWindow();
   if (!win) return false;
@@ -945,72 +967,81 @@ export function ensureEmbedAuthFetchInterceptor(): void {
   // calls go through the bound copy.
   const pageFetch = Reflect.get(win, "fetch") as typeof fetch;
   const originalFetch = pageFetch.bind(win);
-  const patchedFetch = (async (
+  const patchedFetch = (
     input: RequestInfo | URL,
     init?: RequestInit,
-  ) => {
-    if (isMcpDirectoryWidgetReadOnlyEmbed() && sameOrigin(input, win)) {
-      const url = inputUrl(input, win);
-      if (url && isReadOnlyWidgetRefusedPath(url.pathname)) {
-        return readOnlyWidgetRefusal();
-      }
+  ): Promise<Response> => {
+    let isSameOrigin: boolean;
+    try {
+      isSameOrigin = sameOrigin(input, win);
+    } catch (error) {
+      return Promise.reject(error);
     }
-    const request = requestUrlAndKey(input, init, win);
-    if (request?.shouldGuard) {
-      const cached = getCachedAuthFailure(request.key);
-      if (cached) return authFailureResponse(cached);
-    }
-
-    const token = getEmbedAuthToken();
-    let fetchInput = input;
-    let fetchInit = init;
-    if (token && sameOrigin(input, win)) {
-      [fetchInput, fetchInit] = withEmbedAuthHeaders(input, init, token, win);
-    }
-
-    const canRenewWidgetSession =
-      Boolean(token) &&
-      isMcpDirectoryWidgetWriteEmbed() &&
-      request &&
-      sameOrigin(input, win);
-    let replayRequest: Request | null = null;
-    let firstRequest: Request | null = null;
-    if (canRenewWidgetSession) {
-      try {
-        firstRequest = new Request(fetchInput as RequestInfo, fetchInit);
-        replayRequest = firstRequest.clone();
-      } catch {
-        // coercion-ok: non-cloneable streamed writes retain their original response and are not replayed.
-      }
-    }
-
-    let response = firstRequest
-      ? await originalFetch(firstRequest)
-      : await originalFetch(fetchInput as any, fetchInit as any);
-    if (response.status === 401 && canRenewWidgetSession) {
-      const sessionExpired =
-        response.headers.get(MCP_DIRECTORY_WIDGET_SESSION_EXPIRED_HEADER) ===
-        "1";
-      if (sessionExpired && replayRequest && token) {
-        const renewed = await requestWidgetSessionRenewal(win);
-        if (renewed) {
-          const [retryInput, retryInit] = withEmbedAuthHeaders(
-            replayRequest,
-            undefined,
-            token,
-            win,
-          );
-          response = await originalFetch(retryInput as any, retryInit as any);
+    if (!isSameOrigin) return originalFetch(input, init);
+    return (async () => {
+      if (isMcpDirectoryWidgetReadOnlyEmbed()) {
+        const url = inputUrl(input, win);
+        if (url && isReadOnlyWidgetRefusedPath(url.pathname)) {
+          return readOnlyWidgetRefusal();
         }
       }
-    }
-    if (request?.shouldGuard && isAuthFailureStatus(response.status)) {
-      await recordAuthFailure(request.key, response);
-    } else if (request?.shouldGuard && response.ok) {
-      clearAuthFailure(request.key);
-    }
-    return response;
-  }) as typeof fetch;
+      const request = requestUrlAndKey(input, init, win);
+      if (request?.shouldGuard) {
+        const cached = getCachedAuthFailure(request.key);
+        if (cached) return authFailureResponse(cached);
+      }
+
+      const token = getEmbedAuthToken();
+      let fetchInput = input;
+      let fetchInit = init;
+      if (token && sameOrigin(input, win)) {
+        [fetchInput, fetchInit] = withEmbedAuthHeaders(input, init, token, win);
+      }
+
+      const canRenewWidgetSession =
+        Boolean(token) &&
+        isMcpDirectoryWidgetWriteEmbed() &&
+        request &&
+        sameOrigin(input, win);
+      let replayRequest: Request | null = null;
+      let firstRequest: Request | null = null;
+      if (canRenewWidgetSession) {
+        try {
+          firstRequest = new Request(fetchInput as RequestInfo, fetchInit);
+          replayRequest = firstRequest.clone();
+        } catch {
+          // coercion-ok: non-cloneable streamed writes retain their original response and are not replayed.
+        }
+      }
+
+      let response = firstRequest
+        ? await originalFetch(firstRequest)
+        : await originalFetch(fetchInput, fetchInit);
+      if (response.status === 401 && canRenewWidgetSession) {
+        const sessionExpired =
+          response.headers.get(MCP_DIRECTORY_WIDGET_SESSION_EXPIRED_HEADER) ===
+          "1";
+        if (sessionExpired && replayRequest && token) {
+          const renewed = await requestWidgetSessionRenewal(win);
+          if (renewed) {
+            const [retryInput, retryInit] = withEmbedAuthHeaders(
+              replayRequest,
+              undefined,
+              token,
+              win,
+            );
+            response = await originalFetch(retryInput, retryInit);
+          }
+        }
+      }
+      if (request?.shouldGuard && isAuthFailureStatus(response.status)) {
+        await recordAuthFailure(request.key, response);
+      } else if (request?.shouldGuard && response.ok) {
+        clearAuthFailure(request.key);
+      }
+      return response;
+    })();
+  };
   // A request carries the embed token when one is stored, and goes out as
   // the page's own otherwise.
   markFetchTransport(patchedFetch, () => {

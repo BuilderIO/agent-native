@@ -13,6 +13,8 @@ export type OffboardMemberOptions = {
   transferTo: string;
   orgId?: string | null;
   actorEmail?: string;
+  /** Keep a Deactivated record of the org membership; requires `orgId`. */
+  deactivate?: boolean;
 };
 
 export type OffboardMemberResult = {
@@ -21,6 +23,27 @@ export type OffboardMemberResult = {
   transferredRows: number;
   revokedSessions: number;
 };
+
+export type OffboardPrepareHook = (input: {
+  email: string;
+  transferTo: string;
+  orgId: string | null;
+}) => Promise<void>;
+
+const prepareHooks = new Set<OffboardPrepareHook>();
+
+/**
+ * Runs before offboarding starts, for work outside the database such as an
+ * external account. Throwing refuses the offboard.
+ */
+export function registerOffboardPrepareHook(
+  hook: OffboardPrepareHook,
+): () => void {
+  prepareHooks.add(hook);
+  return () => {
+    prepareHooks.delete(hook);
+  };
+}
 
 const quote = (identifier: string) => `"${identifier.replaceAll('"', '""')}"`;
 
@@ -51,6 +74,7 @@ function offboardAction(
     entry.table === "user" ||
     entry.mode === "group-json" ||
     entry.mode === "unsupported-oauth" ||
+    entry.mode === "subject" ||
     entry.table === "org_members" ||
     entry.table === "app_member_roles" ||
     entry.table === "workspace_connection_grants"
@@ -86,8 +110,16 @@ export async function offboardMember(
     throw new Error(
       "A different successor is required before offboarding a member",
     );
+  if (options.deactivate && !options.orgId?.trim())
+    throw new Error("Deactivating a member requires an organization");
 
   await ensureAuditTables();
+  for (const hook of prepareHooks)
+    await hook({
+      email: oldEmail,
+      transferTo,
+      orgId: options.orgId?.trim() || null,
+    });
 
   const run = async (tx: DbExec): Promise<OffboardMemberResult> => {
     const orgId = options.orgId?.trim() || null;
@@ -377,6 +409,54 @@ export async function offboardMember(
             args: [oldEmail],
           })
         : { rowsAffected: 0 };
+    if (options.deactivate && orgId) {
+      // Every grant reads only 'pending' invitation rows, so this record confers nothing.
+      await tx.execute({
+        sql: `UPDATE org_invitations SET status = 'canceled'
+              WHERE org_id = ? AND LOWER(email) = ? AND status = 'pending'`,
+        args: [orgId, oldEmail],
+      });
+      // A repeated removal keeps the first record; replacing it would lose it once the
+      // membership row it is copied from is gone.
+      await tx.execute({
+        sql: `INSERT INTO org_invitations (id, org_id, email, invited_by, created_at, status, role)
+              SELECT ?, m.org_id, ?, ?, ?, 'deactivated', m.role FROM org_members m
+              WHERE m.org_id = ? AND LOWER(m.email) = ?
+                AND NOT EXISTS (
+                  SELECT 1 FROM org_invitations d
+                  WHERE d.org_id = m.org_id AND LOWER(d.email) = ?
+                    AND d.status = 'deactivated'
+                )
+              LIMIT 1`,
+        args: [
+          randomUUID(),
+          oldEmail,
+          options.actorEmail ?? "system",
+          Date.now(),
+          orgId,
+          oldEmail,
+          oldEmail,
+        ],
+      });
+    }
+    const hasSecrets = tableColumns.has("app_secrets");
+    const hasSubjects = tableColumns.has("identity_subjects");
+    if (revokeSessions && hasSecrets)
+      await tx.execute({
+        sql: `DELETE FROM app_secrets WHERE scope = 'user' AND LOWER(scope_id) = ?`,
+        args: [oldEmail],
+      });
+    if (revokeSessions && hasSecrets && hasSubjects)
+      await tx.execute({
+        sql: `DELETE FROM app_secrets WHERE scope = 'user'
+                AND scope_id IN (SELECT subject_id FROM identity_subjects WHERE email = ?)`,
+        args: [oldEmail],
+      });
+    if (revokeSessions && hasSubjects)
+      await tx.execute({
+        sql: `DELETE FROM identity_subjects WHERE email = ?`,
+        args: [oldEmail],
+      });
     const memberships = await tx.execute({
       sql: `DELETE FROM org_members WHERE LOWER(email) = ?${
         orgId ? " AND org_id = ?" : ""

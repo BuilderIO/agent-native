@@ -17,6 +17,7 @@ export default defineAction({
   }),
   http: { method: "GET" },
   readOnly: true,
+  mcpTool: false,
   run: async ({ planId, cursor, limit }) => {
     const email = getRequestUserEmail();
     if (!email)
@@ -47,7 +48,7 @@ export default defineAction({
           statusCode: 404,
         });
     }
-    await assertContentTrashPurgeReadAccess(planId);
+    await assertContentTrashPurgeReadAccess(planId, plan.orgId);
     const rows = await getDb()
       .select({
         id: schema.contentTrashPurgePlanItems.id,

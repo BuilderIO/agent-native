@@ -1,4 +1,4 @@
-import { appPath } from "./helpers";
+import { appPath, expectToolArmed } from "./helpers";
 import { expect, expectOnlyChanged, styleOf, test, type App } from "./rails";
 
 const SCREEN_HTML = `<!doctype html>
@@ -123,6 +123,8 @@ test("the scale tool scales a whole multi-selection and keeps it selected", asyn
   page,
 }) => {
   const designId = await seedScreen(app);
+  await app.zoomTo100();
+  await app.settled();
   await selectTextAndRectOnCanvas(app);
   await expect.poll(() => app.selectedLayers()).toEqual(["Frame", "hello bud"]);
   const before = await app.savedNodes(designId);
@@ -136,9 +138,8 @@ test("the scale tool scales a whole multi-selection and keeps it selected", asyn
   }).toEqual({ left: 96, top: 240, right: 362, bottom: 276 });
 
   await page.keyboard.press("k");
-  await expect(
-    page.getByRole("button", { name: "Scale", exact: true }),
-  ).toHaveAttribute("aria-pressed", "true");
+  // oracle-change: Scale has no toolbar button, so the armed check is that no tool button is pressed.
+  await expectToolArmed(page, "Scale");
   const corner = await app.pagePoint(362, 276);
   const halfSize = await app.pagePoint(229, 258);
   await page.mouse.move(corner.x, corner.y);

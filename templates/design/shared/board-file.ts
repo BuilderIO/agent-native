@@ -42,8 +42,18 @@ function getHtmlAttributeValue(tag: string, name: string): string {
   );
 }
 
+const PAGE_BOARD_FILENAME_PREFIX = "__board__-";
+
+export function boardFilenameForPage(pageId: string): string {
+  return `${PAGE_BOARD_FILENAME_PREFIX}${pageId}.html`;
+}
+
 export function isBoardFile(filename: string): boolean {
-  return filename === BOARD_FILENAME;
+  return (
+    filename === BOARD_FILENAME ||
+    (filename.startsWith(PAGE_BOARD_FILENAME_PREFIX) &&
+      filename.endsWith(".html"))
+  );
 }
 
 export function emptyBoardHtml(): string {
@@ -194,10 +204,6 @@ function kindToLayerName(kind: BoardObjectEntry["kind"]): string {
       return "Shape";
   }
 }
-
-// ---------------------------------------------------------------------------
-// backfillBoardPrimitiveMarkers
-// ---------------------------------------------------------------------------
 
 /**
  * Adds `data-an-primitive="<kind>"` to board primitive elements that are

@@ -40,6 +40,7 @@ const rawClient = {
 };
 
 vi.mock("../../db/client.js", () => ({
+  getEnclosingTransactionDbExec: () => undefined,
   getDbExec: () => rawClient,
   getScopedDbExec: () => undefined,
   isProductionServerlessFunctionRuntime: () => false,
@@ -107,7 +108,7 @@ async function addOrgMember(orgId: string, email: string) {
 }
 
 beforeEach(async () => {
-  pglite = await createTestPglite();
+  pglite = await createTestPglite({ reuseEmptyBootstrap: true });
   await pglite.exec(`
     CREATE TABLE tools (
       id TEXT PRIMARY KEY,

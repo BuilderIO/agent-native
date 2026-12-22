@@ -28,6 +28,19 @@ export interface SearchableResourceDocument {
   summary?: string | null;
   body?: string | null;
   modifiedAt?: string | Date | null;
+  /**
+   * Who the resource belongs to: its organization, or its owner when it has
+   * none. Registrations with `semantic` need it, to embed the resource with
+   * that organization's provider and settings and to narrow meaning matches
+   * to likely readers. Access is still checked live on every result.
+   */
+  audience?: { orgId?: string | null; ownerEmail?: string | null };
+  /**
+   * False when search never returns the resource, such as a trashed or
+   * hidden page. It stays in the word index, but isn't sent to the embedding
+   * provider, and its vectors are deleted.
+   */
+  semantic?: boolean;
 }
 
 export interface SearchableResourceRegistration {
@@ -50,7 +63,29 @@ export interface SearchableResourceRegistration {
    * might search; access and filters are checked live at query time.
    */
   load(ids: string[]): Promise<SearchableResourceDocument[]>;
+  /**
+   * Also embed each resource's text so searches can match by meaning (see
+   * `searchSemanticIndex`). Pair it with `semanticSearchMigration()`, and
+   * return `audience` from `load`.
+   */
+  semantic?: boolean;
+  /**
+   * How many chunks of about 1,200 characters of each resource are embedded,
+   * 12 by default (`DEFAULT_SEMANTIC_CHUNK_LIMIT`), at most
+   * `MAX_SEMANTIC_CHUNK_LIMIT`. Raise it for long text such as call
+   * transcripts, where the default covers about the first 15 minutes. Every
+   * 32 chunks of one resource is another embedding call.
+   */
+  semanticChunkLimit?: number;
 }
+
+/** Chunks embedded per resource when a registration doesn't say. */
+export const DEFAULT_SEMANTIC_CHUNK_LIMIT = 12;
+/**
+ * The most a registration may ask for: about three hours of talk. A resource
+ * this long takes seven embedding calls, all in one drain.
+ */
+export const MAX_SEMANTIC_CHUNK_LIMIT = 200;
 
 const registrations = new Map<string, SearchableResourceRegistration>();
 
@@ -62,6 +97,9 @@ function key(app: string, type: string) {
 const AFTER_WRITE_DRAIN_MS = 250;
 /** Share of the recurring sweep's budget search may use. */
 const SWEEP_DRAIN_MS = 20_000;
+/** Budgets for embedding, which waits on a provider. */
+const AFTER_WRITE_SEMANTIC_DRAIN_MS = 2_000;
+const SWEEP_SEMANTIC_DRAIN_MS = 15_000;
 
 let hooksRegistered = false;
 
@@ -81,6 +119,18 @@ function registerDrainHooks() {
       Math.min(deadlineAt - 1_000, Date.now() + SWEEP_DRAIN_MS),
     );
   });
+  // Embedding calls are slower than word indexing, so the meaning lane gets
+  // its own budgets and never delays a search.
+  registerAfterWriteDrain("search-embeddings", async () => {
+    const { drainAllSemanticIndexes } = await import("./semantic.js");
+    await drainAllSemanticIndexes(Date.now() + AFTER_WRITE_SEMANTIC_DRAIN_MS);
+  });
+  registerRecurringSweepHandler("search-embeddings", async ({ deadlineAt }) => {
+    const { drainAllSemanticIndexes } = await import("./semantic.js");
+    await drainAllSemanticIndexes(
+      Math.min(deadlineAt - 1_000, Date.now() + SWEEP_SEMANTIC_DRAIN_MS),
+    );
+  });
 }
 
 /**
@@ -95,6 +145,17 @@ export function registerSearchableResource(
   assertResourceKey(registration.type, "Search resource type");
   if (!Number.isInteger(registration.version) || registration.version < 1) {
     throw new Error("Search registration version must be a positive integer.");
+  }
+  const chunkLimit = registration.semanticChunkLimit;
+  if (
+    chunkLimit !== undefined &&
+    (!Number.isInteger(chunkLimit) ||
+      chunkLimit < 1 ||
+      chunkLimit > MAX_SEMANTIC_CHUNK_LIMIT)
+  ) {
+    throw new Error(
+      `Search registration semanticChunkLimit must be an integer from 1 to ${MAX_SEMANTIC_CHUNK_LIMIT}.`,
+    );
   }
   const triggers = resourceChangeTriggerNames(
     searchableResourceSource(registration),

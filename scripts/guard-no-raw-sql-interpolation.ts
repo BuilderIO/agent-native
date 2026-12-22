@@ -3880,7 +3880,8 @@ export function addChangedSqlExecuteWrapperModules(
           checker,
           sourceFile,
           analysis.executeAliases,
-        )
+        ) &&
+        importedSqlCallTarget(node, sourceFile, new Set(), new Set())
       ) {
         const argumentIndexes = new Set<number>();
         const spreadArgumentIndexes = new Set<number>();

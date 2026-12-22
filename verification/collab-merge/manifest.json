@@ -1,0 +1,56 @@
+{
+  "spec": "CollabMerge.tla",
+  "checks": [
+    {
+      "config": "CollabMerge.cfg",
+      "tier": "quick"
+    },
+    {
+      "config": "CollabMergeSafety.cfg",
+      "tier": "full"
+    }
+  ],
+  "mutations": [
+    {
+      "config": "mutations/BlindSave.cfg",
+      "invariant": "NoLostAckedWrite",
+      "breaks": "the version compare-and-set in editStoredDoc"
+    },
+    {
+      "config": "mutations/AckBeforePersist.cfg",
+      "invariant": "NoLostAckedWrite",
+      "breaks": "acknowledging only after the state is saved"
+    },
+    {
+      "config": "mutations/NoRebaseGuard.cfg",
+      "invariant": "NoLostAckedWrite",
+      "breaks": "adoptProposal's rebase guard (adopted revision and holdsAll)"
+    }
+  ],
+  "findings": [],
+  "coverage": {
+    "syncCommit": "0f0a321f89e869a60a08f78e55e4f14dbfdce6e8",
+    "code": [
+      {
+        "file": "packages/core/src/collab/ydoc-manager.ts",
+        "name": "editStoredDoc",
+        "sha256": "8f3ef71ed744d3d913e5b3c3bc383d132ae5fd60549a1a8e9288d2b685f63ee7"
+      },
+      {
+        "file": "packages/core/src/collab/ydoc-manager.ts",
+        "name": "applyUpdate",
+        "sha256": "a20d22ac2299a77a48c83a9cf3edeb68ae2df8465fc91fa492ce46599e13e766"
+      },
+      {
+        "file": "packages/core/src/collab/ydoc-manager.ts",
+        "name": "adoptProposal",
+        "sha256": "102a466eab072382beb43801a3b70a63fcf6010d219c64a550e191d9762a0c72"
+      },
+      {
+        "file": "packages/core/src/collab/ydoc-manager.ts",
+        "name": "mergeNewerStoredState",
+        "sha256": "9a627afeddfda97855b82eb5d9370d8e72d9eb45af5b66e16ed298c168f2f93f"
+      }
+    ]
+  }
+}

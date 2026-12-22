@@ -1,15 +1,31 @@
 import { ActionContractError } from "@agent-native/core";
 import { defineAction, type ActionRunContext } from "@agent-native/core/action";
-import { assertAccess, currentAccess } from "@agent-native/core/sharing";
+import type { DbExec } from "@agent-native/core/db";
+import {
+  assertAccess,
+  currentAccess,
+  ROLE_RANK,
+} from "@agent-native/core/sharing";
 import { and, eq, isNull, ne } from "drizzle-orm";
 import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
+import { syncAnalyticsChartCitations } from "../server/lib/analytics-chart-citations.js";
+import {
+  enqueuePropertyChangeRuleRuns,
+  scheduleContentRuleRuns,
+} from "../server/lib/content-rule-outbox.js";
 import { documentAttributionActor } from "../server/lib/document-attribution.js";
 import { lockLegacyBodyWrites } from "../server/lib/document-body-revision.js";
 import { documentChangeResource } from "../server/lib/document-change-resource.js";
+import {
+  documentRevisionToken,
+  parseDocumentRevisionToken,
+} from "../server/lib/document-revision.js";
 import { firstRow } from "../server/lib/first-row.js";
+import { assertInteractiveHtmlBlocks } from "../server/lib/interactive-html-blocks.js";
 import { isLiveBodyWriterPage } from "../server/lib/live-body-writer.js";
+import { syncPageLinks } from "../server/lib/page-links.js";
 import { syncPrivateMediaReferences } from "../server/lib/private-media-references.js";
 import { assertNoNewlySharedVideoIds } from "../server/lib/video-block-ids.js";
 import { CONTENT_LIVE_COPY_EDITS } from "../server/live-copy/binding.js";
@@ -22,6 +38,8 @@ import {
 } from "../server/live-copy/write.js";
 import {
   blocksStorageTarget,
+  isBlockedByProperty,
+  isBlockingProperty,
   isBlocksPropertyType,
   isComputedPropertyType,
   normalizePropertyValue,
@@ -40,6 +58,11 @@ import {
   assertPropertyWritableByRowMutation,
   writeStoredBlocksField,
 } from "./_blocks-field-write.js";
+import {
+  assertBlocksFieldNotFrozen,
+  columnRuleDefinitions,
+  keysAFreezeRule,
+} from "./_column-rules.js";
 import { lockContentDatabaseMutation } from "./_content-database-mutation-lock.js";
 import { resolveContentDocumentAccess } from "./_content-document-access.js";
 import {
@@ -50,7 +73,11 @@ import {
 import { lockDatabaseMemberships } from "./_database-membership-lock.js";
 import { assertAgentsMayEditPageText } from "./_document-agent-lock.js";
 import { assertEditableDocument } from "./_document-edit-mutation.js";
-import { NFM_CONTAINER_SYNTAX } from "./_nfm-syntax.js";
+import { assertLocalFolderAllowsPageEdit } from "./_document-source.js";
+import {
+  NFM_CONTAINER_SYNTAX,
+  NFM_INTERACTIVE_HTML_SYNTAX,
+} from "./_nfm-syntax.js";
 import {
   assertPropertyGenerations,
   propertyChangeIdOf,
@@ -68,8 +95,71 @@ import {
   nanoid,
   normalizedValueJson,
 } from "./_property-utils.js";
-import { validateRelationWrite } from "./_relation-values.js";
+import {
+  planBlockingWrite,
+  validateRelationWrite,
+} from "./_relation-values.js";
 import { lockDocumentRows } from "./_row-lock-order.js";
+
+type PropertyDefinitionRow =
+  typeof schema.documentPropertyDefinitions.$inferSelect;
+
+async function blockedByDefinitionOf(
+  db: ReturnType<typeof getDb>,
+  databaseId: string,
+): Promise<PropertyDefinitionRow> {
+  const definitions: PropertyDefinitionRow[] = await db
+    .select()
+    .from(schema.documentPropertyDefinitions)
+    .where(eq(schema.documentPropertyDefinitions.databaseId, databaseId));
+  const blockedBy = definitions.find((definition) =>
+    isBlockedByProperty({
+      type: definition.type,
+      options: parsePropertyOptions(definition.optionsJson),
+    }),
+  );
+  if (!blockedBy) {
+    throw new ActionContractError(
+      "This collection has no Blocked by column, so Blocking has nothing to change. Turn on Dependencies first.",
+      { errorCode: "DEPENDENCY_BLOCKED_BY_MISSING", statusCode: 400 },
+    );
+  }
+  return blockedBy;
+}
+
+async function assertDependencyRowEditable(documentId: string) {
+  const rowAccess = await resolveContentDocumentAccess(documentId);
+  if (!rowAccess || ROLE_RANK[rowAccess.role] < ROLE_RANK.editor) {
+    throw new ActionContractError(
+      "You can't edit one of the rows this would change.",
+      {
+        errorCode: "DEPENDENCY_ROW_NOT_EDITABLE",
+        details: { documentId },
+        statusCode: 403,
+      },
+    );
+  }
+}
+
+function assertPageRevision(
+  baseRevision: string,
+  page: { content: string; bodyRevision: number },
+) {
+  const currentRevision = documentRevisionToken(
+    page.bodyRevision,
+    page.content,
+  );
+  if (baseRevision !== currentRevision) {
+    throw new ActionContractError(
+      "The page changed after it was read. Read it again and retry.",
+      {
+        errorCode: "DOCUMENT_REVISION_CONFLICT",
+        details: { currentRevision },
+        statusCode: 409,
+      },
+    );
+  }
+}
 
 /**
  * Writes a primary Blocks value, which is the page's body, to a switched page
@@ -87,11 +177,16 @@ async function setPrimaryBlocksThroughLiveCopy(args: {
   propertyId: string;
   content: string;
   expectedRevision: number | undefined;
+  baseRevision: string | undefined;
 }): Promise<string | false> {
   if (!(await isLiveBodyWriterPage(args.documentId))) return false;
+  const { baseRevision } = args;
   // guard:allow-unscoped — the caller's editor access was checked above.
   const rows = await getDb()
-    .select({ content: schema.documents.content })
+    .select({
+      content: schema.documents.content,
+      bodyRevision: schema.documents.bodyRevision,
+    })
     .from(schema.documents)
     .where(eq(schema.documents.id, args.documentId));
   const current = firstRow(rows);
@@ -102,6 +197,8 @@ async function setPrimaryBlocksThroughLiveCopy(args: {
     });
   }
   assertNoNewlySharedVideoIds(current.content, args.content);
+  assertInteractiveHtmlBlocks(args.ctx, current.content, args.content);
+  if (baseRevision !== undefined) assertPageRevision(baseRevision, current);
   if (args.expectedRevision !== undefined) {
     const { revision } = await readBlocksFieldIdentity({
       documentId: args.documentId,
@@ -122,6 +219,30 @@ async function setPrimaryBlocksThroughLiveCopy(args: {
         ctx: args.ctx,
         operation: "set-document-property",
         lockCollections: [args.databaseId],
+        // replace-body compares text only, so a body that went A→B→A after
+        // the read above still matches it; the page row is locked here.
+        ...(baseRevision !== undefined
+          ? {
+              beforeWrite: async (tx: DbExec) => {
+                const locked = firstRow(
+                  await drizzleOverExec(tx)
+                    .select({
+                      content: schema.documents.content,
+                      bodyRevision: schema.documents.bodyRevision,
+                    })
+                    .from(schema.documents)
+                    .where(eq(schema.documents.id, args.documentId)),
+                );
+                if (!locked) {
+                  throw new ActionContractError(
+                    `Document "${args.documentId}" not found`,
+                    { errorCode: "DOCUMENT_NOT_FOUND", statusCode: 404 },
+                  );
+                }
+                assertPageRevision(baseRevision, locked);
+              },
+            }
+          : {}),
         ...(args.expectedRevision !== undefined
           ? {
               expectedBlocksFieldRevision: {
@@ -179,9 +300,32 @@ async function setPrimaryBlocksThroughLiveCopy(args: {
     return result.text;
   } catch (error) {
     if (liveCopyBaseChanged(error)) {
+      // guard:allow-unscoped — the caller's editor access was checked above.
+      const page = firstRow(
+        await getDb()
+          .select({
+            content: schema.documents.content,
+            bodyRevision: schema.documents.bodyRevision,
+          })
+          .from(schema.documents)
+          .where(eq(schema.documents.id, args.documentId)),
+      );
       throw new ActionContractError(
         "The page changed before this value could be written. Read it again and retry.",
-        { errorCode: "DOCUMENT_REVISION_CONFLICT", statusCode: 409 },
+        {
+          errorCode: "DOCUMENT_REVISION_CONFLICT",
+          ...(page
+            ? {
+                details: {
+                  currentRevision: documentRevisionToken(
+                    page.bodyRevision,
+                    page.content,
+                  ),
+                },
+              }
+            : {}),
+          statusCode: 409,
+        },
       );
     }
     if (liveCopyWriteLeftPath(error)) return false;
@@ -191,7 +335,7 @@ async function setPrimaryBlocksThroughLiveCopy(args: {
 
 export default defineAction({
   description:
-    "Set one property value on a Content collection document, including an additional Blocks field. Blocks values are NFM: each line is a block, <br> inserts a hard break, and <empty-block/> preserves an empty paragraph. Plain CommonMark blank lines are not preserved.",
+    "Set one property value on a Content collection document, including an additional Blocks field. Blocks values are NFM: each line is a block, <br> inserts a hard break, and <empty-block/> preserves an empty paragraph. Plain CommonMark blank lines are not preserved. A collection rule can freeze a Blocks field while the row's status has certain values; a save to it is then refused with COLUMN_RULE_FROZEN; leave a comment on the page instead.",
   mcpTool: true,
   publicAgent: {
     expose: true,
@@ -215,7 +359,7 @@ export default defineAction({
       .unknown()
       .describe(
         "Value for the property type; Blocks fields take an NFM string: one block per line, <br> for hard breaks, <empty-block/> for empty paragraphs. " +
-          NFM_CONTAINER_SYNTAX,
+          `${NFM_CONTAINER_SYNTAX} ${NFM_INTERACTIVE_HTML_SYNTAX}`,
       ),
     expectedBlocksFieldRevision: z
       .number()
@@ -223,7 +367,13 @@ export default defineAction({
       .nonnegative()
       .optional()
       .describe(
-        "Expected Blocks field revision from list-content-database-blocks; required for Blocks field writes from anything other than the app's own UI (agents, CLI, automations, HTTP)",
+        "Expected Blocks field revision from list-content-database-blocks; required for writes to a collection's other Blocks fields from anything other than the app's own UI (agents, CLI, automations, HTTP)",
+      ),
+    baseRevision: z
+      .string()
+      .optional()
+      .describe(
+        "The page's baseRevision from get-document or list-content-database-blocks. A collection's main Blocks field is the page's body, so writes to it from anything other than the app's own UI send this instead of expectedBlocksFieldRevision.",
       ),
     expectedGeneration: z
       .number()
@@ -231,7 +381,7 @@ export default defineAction({
       .nonnegative()
       .optional()
       .describe(
-        "Write only if the property's generation still equals this one, from propertyGenerations on get-document or get-content-database. A mismatch writes nothing and fails with PROPERTY_GENERATION_CONFLICT. Not for Blocks fields.",
+        "Write only if the property's generation still equals this one, from propertyGenerations on get-document or get-content-database. A mismatch writes nothing and fails with PROPERTY_GENERATION_CONFLICT. Not for Blocks fields or a Blocking column.",
       ),
   }),
   changeResource: (input) => documentChangeResource(input.documentId),
@@ -243,6 +393,7 @@ export default defineAction({
       value,
       expectedBlocksFieldRevision,
       expectedGeneration,
+      baseRevision,
     },
     ctx,
   ) => {
@@ -300,13 +451,52 @@ export default defineAction({
       // can't replace newer text. Only the app's own UI (in the browser or an
       // MCP widget) and internal server calls without a caller are exempt;
       // agents, CLI runs, automations and HTTP requests are not.
-      const isAppUiCaller =
-        ctx?.caller === "frontend" ||
-        ctx?.caller === "mcp-widget" ||
-        ctx?.caller === "mcp-widget-write";
-      if (
+      const isOutsideCaller =
         ctx !== undefined &&
-        !isAppUiCaller &&
+        ctx.caller !== "frontend" &&
+        ctx.caller !== "mcp-widget" &&
+        ctx.caller !== "mcp-widget-write";
+      const checkedTarget = blocksStorageTarget(
+        parsePropertyOptions(definition.optionsJson),
+      );
+      let target = checkedTarget;
+      if (baseRevision !== undefined) {
+        if (target !== "document_body") {
+          throw new ActionContractError(
+            "baseRevision guards a page's body; this Blocks field takes expectedBlocksFieldRevision from list-content-database-blocks.",
+            {
+              errorCode: "BASE_REVISION_UNSUPPORTED",
+              details: { propertyId },
+              statusCode: 400,
+            },
+          );
+        }
+        if (!parseDocumentRevisionToken(baseRevision)) {
+          throw new ActionContractError(
+            "baseRevision is not a valid document revision token.",
+            { errorCode: "INVALID_BASE_REVISION", statusCode: 400 },
+          );
+        }
+      }
+      // A field's own revision can't vouch for the page's body: an alias the
+      // body commit didn't see keeps an old revision while the text moves on.
+      if (
+        isOutsideCaller &&
+        target === "document_body" &&
+        baseRevision === undefined
+      ) {
+        throw new ActionContractError(
+          "Writing a collection's main Blocks field changes the page's body, so it requires baseRevision from get-document or list-content-database-blocks.",
+          {
+            errorCode: "BASE_REVISION_REQUIRED",
+            details: { propertyId },
+            statusCode: 400,
+          },
+        );
+      }
+      if (
+        isOutsideCaller &&
+        target !== "document_body" &&
         expectedBlocksFieldRevision === undefined
       ) {
         throw new ActionContractError(
@@ -318,12 +508,14 @@ export default defineAction({
           },
         );
       }
+      if (target === "document_body") {
+        await assertLocalFolderAllowsPageEdit(document);
+      }
+      const fieldRevision =
+        baseRevision === undefined ? expectedBlocksFieldRevision : undefined;
       await assertAccess("document", documentId, "editor");
       const normalized = normalizePropertyValue(type, value);
       const content = typeof normalized === "string" ? normalized : "";
-      let target = blocksStorageTarget(
-        parsePropertyOptions(definition.optionsJson),
-      );
       const blocksResult = async (stored: string) => ({
         documentId,
         databaseId: database.id,
@@ -352,7 +544,8 @@ export default defineAction({
           definition,
           propertyId,
           content,
-          expectedRevision: expectedBlocksFieldRevision,
+          expectedRevision: fieldRevision,
+          baseRevision,
         }));
       if (stored !== false) return blocksResult(stored);
       await db.transaction(async (tx) => {
@@ -373,6 +566,8 @@ export default defineAction({
           .select({
             trashedAt: schema.documents.trashedAt,
             agentTextLocked: schema.documents.agentTextLocked,
+            sourceMode: schema.documents.sourceMode,
+            sourceKind: schema.documents.sourceKind,
           })
           .from(schema.documents)
           .where(eq(schema.documents.id, documentId));
@@ -410,9 +605,22 @@ export default defineAction({
           database.id,
           lockedDefinition,
         );
+        // Under the page's row lock, which a change to the rule's column takes too.
+        await assertBlocksFieldNotFrozen(
+          tx as unknown as ReturnType<typeof getDb>,
+          { databaseId: database.id, documentId, propertyId },
+        );
         target = blocksStorageTarget(
           parsePropertyOptions(lockedDefinition.optionsJson),
         );
+        // The caller proved freshness for the storage it read: a page token
+        // can't guard a field, and a field revision can't guard the body.
+        if (target !== checkedTarget) {
+          throw new ActionContractError(
+            "Property storage changed before the operation completed.",
+            { errorCode: "PROPERTY_STORAGE_CHANGED", statusCode: 409 },
+          );
+        }
         if (target === "block_field_store") {
           await writeStoredBlocksField(
             tx as unknown as ReturnType<typeof getDb>,
@@ -423,17 +631,26 @@ export default defineAction({
               content,
               expectedRevision: expectedBlocksFieldRevision,
               now,
+              ctx,
             },
           );
           return;
         }
+        await assertLocalFolderAllowsPageEdit(
+          { id: documentId, ...lockedPage },
+          "edit",
+          tx as unknown as ReturnType<typeof getDb>,
+        );
         const legacy = await lockLegacyBodyWrites(tx, [documentId], {
           operation: "set-document-property",
           content,
         });
         const currentDocument = firstRow(
           await tx
-            .select({ content: schema.documents.content })
+            .select({
+              content: schema.documents.content,
+              bodyRevision: schema.documents.bodyRevision,
+            })
             .from(schema.documents)
             .where(eq(schema.documents.id, documentId)),
         );
@@ -443,8 +660,12 @@ export default defineAction({
             statusCode: 404,
           });
         }
+        if (baseRevision !== undefined) {
+          assertPageRevision(baseRevision, currentDocument);
+        }
         const previousContent = currentDocument.content;
         assertNoNewlySharedVideoIds(previousContent, content);
+        assertInteractiveHtmlBlocks(ctx, previousContent, content);
         await tx
           .update(schema.documents)
           .set({
@@ -461,6 +682,15 @@ export default defineAction({
             userEmail: documentAttributionActor(ctx),
           },
         );
+        await syncAnalyticsChartCitations(
+          tx as unknown as ReturnType<typeof getDb>,
+          { documentId, before: previousContent, after: content },
+        );
+        await syncPageLinks(tx as unknown as ReturnType<typeof getDb>, {
+          documentId,
+          before: previousContent,
+          after: content,
+        });
         if (
           !primaryBlocksFields.some((field) => field.propertyId === propertyId)
         ) {
@@ -477,9 +707,7 @@ export default defineAction({
             previousMarkdown: previousContent,
             markdown: content,
             expectedRevision:
-              field.propertyId === propertyId
-                ? expectedBlocksFieldRevision
-                : undefined,
+              field.propertyId === propertyId ? fieldRevision : undefined,
             now,
           });
         }
@@ -487,9 +715,43 @@ export default defineAction({
       return blocksResult(content);
     }
 
+    const dependencyColumn = {
+      type,
+      options: parsePropertyOptions(definition.optionsJson),
+    };
+    const writesBlocking =
+      type === "relation" && isBlockingProperty(dependencyColumn);
+    if (type === "relation" && isBlockedByProperty(dependencyColumn)) {
+      await assertDependencyRowEditable(documentId);
+    }
+    const checkedBlockingRows = new Set<string>();
+    if (writesBlocking && expectedGeneration !== undefined) {
+      throw new ActionContractError(
+        "Blocking is worked out from other rows' Blocked by, so it has no generation to guard. Guard Blocked by on those rows instead.",
+        {
+          errorCode: "PROPERTY_GENERATION_UNSUPPORTED",
+          details: { propertyId },
+          statusCode: 400,
+        },
+      );
+    }
+    if (writesBlocking) {
+      const changes = await planBlockingWrite(db, {
+        databaseId: database.id,
+        blockedByDefinition: await blockedByDefinitionOf(db, database.id),
+        documentId,
+        nextValue: value,
+      });
+      for (const change of changes) {
+        await assertDependencyRowEditable(change.documentId);
+        checkedBlockingRows.add(change.documentId);
+      }
+    }
+
     let valueJson = normalizedValueJson(type, value);
     let webhookEvents = 0;
-    let generation = 0;
+    let ruleRuns = 0;
+    let generation: number | undefined = 0;
     let changeId: number | null = null;
     await db.transaction(async (tx) => {
       await lockContentDatabaseMutation(
@@ -550,13 +812,141 @@ export default defineAction({
         tx as unknown as ReturnType<typeof getDb>,
         database.id,
         lockedDefinition,
+        { value: parsePropertyValue(valueJson) },
       );
+      // A tab frozen by this column checks it under the page's row lock, so
+      // the change takes that lock too: a save to the tab that started before
+      // this change can't land after it.
+      if (
+        keysAFreezeRule(
+          await columnRuleDefinitions(
+            tx as unknown as ReturnType<typeof getDb>,
+            database.id,
+          ),
+          propertyId,
+        )
+      ) {
+        await lockDocumentRows(tx as unknown as ReturnType<typeof getDb>, [
+          documentId,
+        ]);
+      }
       if (expectedGeneration !== undefined) {
         await assertPropertyGenerations(
           tx as unknown as ReturnType<typeof getDb>,
           documentId,
           { [propertyId]: expectedGeneration },
         );
+      }
+      if (
+        writesBlocking &&
+        isBlockingProperty({
+          type: lockedType,
+          options: parsePropertyOptions(lockedDefinition.optionsJson),
+        })
+      ) {
+        const lockedDb = tx as unknown as ReturnType<typeof getDb>;
+        const blockedByDefinition = await blockedByDefinitionOf(
+          lockedDb,
+          database.id,
+        );
+        const changes = await planBlockingWrite(tx, {
+          databaseId: database.id,
+          blockedByDefinition,
+          documentId,
+          nextValue: value,
+        });
+        if (
+          changes.some((change) => !checkedBlockingRows.has(change.documentId))
+        ) {
+          throw new ActionContractError(
+            "Blocked by changed on another row while this was saving. Read the row again and retry.",
+            { errorCode: "DEPENDENCY_CHANGED", statusCode: 409 },
+          );
+        }
+        if (
+          keysAFreezeRule(
+            await columnRuleDefinitions(lockedDb, database.id),
+            blockedByDefinition.id,
+          )
+        ) {
+          await lockDocumentRows(
+            lockedDb,
+            changes.map((change) => change.documentId),
+          );
+        }
+        const rows = [];
+        for (const change of changes) {
+          await assertPropertyWritableByRowMutation(
+            lockedDb,
+            database.id,
+            blockedByDefinition,
+            { value: change.ids },
+          );
+          const nextValueJson = serializePropertyValue(change.ids);
+          const existing = firstRow(
+            await tx
+              .select({
+                id: schema.documentPropertyValues.id,
+                valueJson: schema.documentPropertyValues.valueJson,
+              })
+              .from(schema.documentPropertyValues)
+              .where(
+                and(
+                  eq(
+                    schema.documentPropertyValues.documentId,
+                    change.documentId,
+                  ),
+                  eq(
+                    schema.documentPropertyValues.propertyId,
+                    blockedByDefinition.id,
+                  ),
+                ),
+              ),
+          );
+          if (existing) {
+            await tx
+              .update(schema.documentPropertyValues)
+              .set({ valueJson: nextValueJson, updatedAt: now })
+              .where(eq(schema.documentPropertyValues.id, existing.id));
+          } else {
+            await tx.insert(schema.documentPropertyValues).values({
+              id: nanoid(),
+              ownerEmail: database.ownerEmail,
+              documentId: change.documentId,
+              propertyId: blockedByDefinition.id,
+              valueJson: nextValueJson,
+              createdAt: now,
+              updatedAt: now,
+            });
+          }
+          rows.push({
+            documentId: change.documentId,
+            changes: [
+              {
+                definition: blockedByDefinition,
+                oldValueJson: existing?.valueJson,
+                newValueJson: nextValueJson,
+              },
+            ],
+          });
+        }
+        if (rows.length > 0) {
+          const propertyChanges = {
+            databaseId: database.id,
+            rows,
+            actor: contentChangeActor(ctx),
+          };
+          webhookEvents = await enqueuePropertyChangeWebhooks(
+            lockedDb,
+            propertyChanges,
+          );
+          ruleRuns = await enqueuePropertyChangeRuleRuns(
+            lockedDb,
+            propertyChanges,
+          );
+        }
+        generation = undefined;
+        return;
       }
       if (lockedType === "relation") {
         const [stored] = await tx
@@ -570,6 +960,7 @@ export default defineAction({
           );
         const ids = await validateRelationWrite(tx, {
           definition: lockedDefinition,
+          documentId,
           nextValue: value,
           previousValue: parsePropertyValue(stored?.valueJson),
         });
@@ -716,24 +1107,29 @@ export default defineAction({
             ne(schema.contentDatabaseItemKeyClaims.keyValueJson, valueJson),
           ),
         );
+      const propertyChanges = {
+        databaseId: database.id,
+        rows: [
+          {
+            documentId,
+            changes: [
+              {
+                definition: lockedDefinition,
+                oldValueJson: existing?.valueJson,
+                newValueJson: valueJson,
+              },
+            ],
+          },
+        ],
+        actor: contentChangeActor(ctx),
+      };
       webhookEvents = await enqueuePropertyChangeWebhooks(
         tx as unknown as ReturnType<typeof getDb>,
-        {
-          databaseId: database.id,
-          rows: [
-            {
-              documentId,
-              changes: [
-                {
-                  definition: lockedDefinition,
-                  oldValueJson: existing?.valueJson,
-                  newValueJson: valueJson,
-                },
-              ],
-            },
-          ],
-          actor: contentChangeActor(ctx),
-        },
+        propertyChanges,
+      );
+      ruleRuns = await enqueuePropertyChangeRuleRuns(
+        tx as unknown as ReturnType<typeof getDb>,
+        propertyChanges,
       );
       // Read before commit, while this write still holds the value's row, so
       // a later writer's generation can't be returned as this one's.
@@ -755,6 +1151,7 @@ export default defineAction({
       );
     });
     if (webhookEvents) scheduleContentWebhookDelivery();
+    if (ruleRuns) scheduleContentRuleRuns();
 
     // `generation` and `changeId` are this write's. The page is read after
     // commit, so it carries its own maps from the same read; a write that

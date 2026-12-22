@@ -12,6 +12,7 @@ import {
   ReviewCommentEmptyError,
   ReviewCommentLinkConflictError,
   ReviewCommentRevisionConflictError,
+  ReviewCommentSubmissionConflictError,
   ReviewCursorError,
 } from "./errors.js";
 import {
@@ -106,12 +107,16 @@ export interface QueryReviewCommentsInput {
   targetId?: string | null | undefined;
   /** One surface's comments, or with `null` those on no surface. */
   surfaceId?: string | null | undefined;
+  /** One thread's comments. */
+  threadId?: string | undefined;
   newestFirst?: boolean | undefined;
   rootOnly?: boolean;
   resolutionTargets?: readonly (ReviewResolutionTarget | null)[];
   unconsumedOnly?: boolean;
   /** Oldest first only: start after this comment. */
   after?: ReviewCommentPosition | undefined;
+  /** Oldest first only: skip this many matching comments first. */
+  offset?: number | undefined;
   limit?: number | undefined;
 }
 
@@ -313,6 +318,12 @@ export const reviewStore = defineStore({
            ON agent_review_comment_links (comment_id)`,
       ],
     },
+    {
+      name: "thread-read-at",
+      sql: [
+        "ALTER TABLE agent_review_thread_preferences ADD COLUMN IF NOT EXISTS read_at TEXT",
+      ],
+    },
   ],
 });
 
@@ -320,31 +331,61 @@ export function ensureReviewTables(): Promise<void> {
   return reviewStore.ready();
 }
 
+/**
+ * Turns an actor's reaction on or off. Without `active` it toggles: the
+ * comment's row lock makes two toggles at once take turns, so the second
+ * undoes the first. Actors match whatever their case.
+ */
 export async function setReviewCommentReaction(input: {
   commentId: string;
   actorEmail: string;
   reaction: string;
+  active?: boolean;
+}): Promise<{
+  commentId: string;
+  actorEmail: string;
+  reaction: string;
   active: boolean;
-}) {
+}> {
   await ensureReviewTables();
+  const set = async (client: DbExec) => {
+    let active = input.active;
+    if (active === undefined) {
+      await client.execute({
+        sql: "SELECT id FROM agent_review_comments WHERE id = ? FOR UPDATE",
+        args: [input.commentId],
+      });
+      const { rows } = await client.execute({
+        sql: "SELECT 1 FROM agent_review_comment_reactions WHERE comment_id = ? AND lower(actor_email) = lower(?) AND reaction = ?",
+        args: [input.commentId, input.actorEmail, input.reaction],
+      });
+      active = rows.length === 0;
+    }
+    if (active) {
+      await client.execute({
+        sql: "INSERT INTO agent_review_comment_reactions (comment_id,actor_email,reaction,created_at) SELECT ?,?,?,? WHERE NOT EXISTS (SELECT 1 FROM agent_review_comment_reactions WHERE comment_id = ? AND lower(actor_email) = lower(?) AND reaction = ?) ON CONFLICT (comment_id,actor_email,reaction) DO NOTHING",
+        args: [
+          input.commentId,
+          input.actorEmail,
+          input.reaction,
+          new Date().toISOString(),
+          input.commentId,
+          input.actorEmail,
+          input.reaction,
+        ],
+      });
+    } else {
+      await client.execute({
+        sql: "DELETE FROM agent_review_comment_reactions WHERE comment_id = ? AND lower(actor_email) = lower(?) AND reaction = ?",
+        args: [input.commentId, input.actorEmail, input.reaction],
+      });
+    }
+    return { ...input, active };
+  };
   const client = getDbExec();
-  if (input.active) {
-    await client.execute({
-      sql: "INSERT INTO agent_review_comment_reactions (comment_id,actor_email,reaction,created_at) VALUES (?,?,?,?) ON CONFLICT (comment_id,actor_email,reaction) DO NOTHING",
-      args: [
-        input.commentId,
-        input.actorEmail,
-        input.reaction,
-        new Date().toISOString(),
-      ],
-    });
-  } else {
-    await client.execute({
-      sql: "DELETE FROM agent_review_comment_reactions WHERE comment_id = ? AND actor_email = ? AND reaction = ?",
-      args: [input.commentId, input.actorEmail, input.reaction],
-    });
-  }
-  return { ...input };
+  return input.active === undefined && client.transaction
+    ? client.transaction(set)
+    : set(client);
 }
 
 export async function setReviewThreadPreference(input: {
@@ -359,14 +400,18 @@ export async function setReviewThreadPreference(input: {
     (field) => input[field] !== undefined,
   );
   if (!fields.length) throw new Error("A review thread preference is required");
+  const now = new Date().toISOString();
+  const readAt = input.unread === false ? now : null;
+  // raw-sql-ok: the SET list is built from the fixed muted/unread column names; every value is bound.
   await client.execute({
-    sql: `INSERT INTO agent_review_thread_preferences (thread_id,user_email,muted,unread,updated_at) VALUES (?,?,?,?,?) ON CONFLICT (thread_id,user_email) DO UPDATE SET ${fields.map((field) => `${field} = excluded.${field}`).join(", ")}, updated_at = excluded.updated_at`,
+    sql: `INSERT INTO agent_review_thread_preferences (thread_id,user_email,muted,unread,updated_at,read_at) VALUES (?,?,?,?,?,?) ON CONFLICT (thread_id,user_email) DO UPDATE SET ${fields.map((field) => `${field} = excluded.${field}`).join(", ")}, updated_at = excluded.updated_at${readAt ? ", read_at = excluded.read_at" : ""}`,
     args: [
       input.threadId,
       input.userEmail,
       input.muted ? 1 : 0,
       input.unread ? 1 : 0,
-      new Date().toISOString(),
+      now,
+      readAt,
     ],
   });
   const row = (
@@ -410,14 +455,16 @@ export async function setReviewThreadUnreadPreferences(input: {
     throw new Error("Review thread not found");
   }
   const now = new Date().toISOString();
+  // raw-sql-ok: the VALUES list is placeholders only; every value is bound.
   await client.execute({
-    sql: `INSERT INTO agent_review_thread_preferences (thread_id,user_email,muted,unread,updated_at) VALUES ${threadIds.map(() => "(?,?,?,?,?)").join(",")} ON CONFLICT (thread_id,user_email) DO UPDATE SET unread = excluded.unread, updated_at = excluded.updated_at`,
+    sql: `INSERT INTO agent_review_thread_preferences (thread_id,user_email,muted,unread,updated_at,read_at) VALUES ${threadIds.map(() => "(?,?,?,?,?,?)").join(",")} ON CONFLICT (thread_id,user_email) DO UPDATE SET unread = excluded.unread, updated_at = excluded.updated_at${input.unread ? "" : ", read_at = excluded.read_at"}`,
     args: threadIds.flatMap((threadId) => [
       threadId,
       input.userEmail,
       0,
       input.unread ? 1 : 0,
       now,
+      input.unread ? null : now,
     ]),
   });
   const rows = await client.execute({
@@ -431,9 +478,19 @@ export async function setReviewThreadUnreadPreferences(input: {
   }));
 }
 
+/**
+ * Reactions and thread preferences for these comments, as `userEmail` sees
+ * them. `reactionActor` is whose reactions count as theirs, when that isn't
+ * `userEmail` (see `reviewReactionActor`).
+ */
 export async function getReviewDiscussionStateForComments(
-  comments: Pick<ReviewComment, "id" | "threadId">[],
+  comments: Pick<
+    ReviewComment,
+    "id" | "threadId" | "authorEmail" | "createdBy" | "createdAt"
+  >[],
   userEmail: string | null,
+  reactionActor: string | null = userEmail,
+  options: { unreadFromOthers?: boolean } = {},
 ) {
   const reactions: Record<string, ReviewCommentReaction[]> = {};
   const threadPreferences: Record<string, ReviewThreadPreference> = {};
@@ -445,17 +502,18 @@ export async function getReviewDiscussionStateForComments(
   for (const id of threadIds)
     threadPreferences[id] = { muted: false, unread: false };
   const client = getDbExec();
+  // raw-sql-ok: the IN lists are placeholders only; every value is bound.
   const [reactionRows, preferenceRows] = await Promise.all([
     client.execute({
-      sql: `SELECT comment_id,reaction,COUNT(*) AS count,MAX(CASE WHEN actor_email = ? THEN 1 ELSE 0 END) AS reacted_by_me FROM agent_review_comment_reactions WHERE comment_id IN (${commentIds.map(() => "?").join(",")}) GROUP BY comment_id,reaction ORDER BY comment_id,reaction`,
-      args: [userEmail, ...commentIds],
+      sql: `SELECT comment_id,reaction,COUNT(*) AS count,MAX(CASE WHEN lower(actor_email) = lower(?) THEN 1 ELSE 0 END) AS reacted_by_me FROM agent_review_comment_reactions WHERE comment_id IN (${commentIds.map(() => "?").join(",")}) GROUP BY comment_id,reaction ORDER BY comment_id,reaction`,
+      args: [reactionActor, ...commentIds],
     }),
     userEmail
       ? client.execute({
-          sql: `SELECT thread_id,muted,unread FROM agent_review_thread_preferences WHERE user_email = ? AND thread_id IN (${threadIds.map(() => "?").join(",")})`,
+          sql: `SELECT thread_id,muted,unread,read_at FROM agent_review_thread_preferences WHERE user_email = ? AND thread_id IN (${threadIds.map(() => "?").join(",")})`,
           args: [userEmail, ...threadIds],
         })
-      : Promise.resolve({ rows: [] }),
+      : Promise.resolve({ rows: [] as Array<Record<string, unknown>> }),
   ]);
   for (const row of reactionRows.rows) {
     reactions[String(row.comment_id)].push({
@@ -464,13 +522,74 @@ export async function getReviewDiscussionStateForComments(
       reactedByMe: Boolean(row.reacted_by_me),
     });
   }
+  const readAtByThread = new Map<string, string>();
   for (const row of preferenceRows.rows) {
     threadPreferences[String(row.thread_id)] = {
       muted: Boolean(row.muted),
       unread: Boolean(row.unread),
     };
+    if (row.read_at)
+      readAtByThread.set(String(row.thread_id), String(row.read_at));
+  }
+  if (userEmail && options.unreadFromOthers) {
+    const me = userEmail.trim().toLowerCase();
+    for (const comment of comments) {
+      const preference =
+        comment.threadId in threadPreferences
+          ? threadPreferences[comment.threadId]
+          : undefined;
+      if (!preference || preference.unread) continue;
+      const mine =
+        comment.createdBy !== "agent" &&
+        comment.authorEmail?.trim().toLowerCase() === me;
+      if (mine) continue;
+      const readAt = readAtByThread.get(comment.threadId);
+      if (!readAt || Date.parse(comment.createdAt) > Date.parse(readAt)) {
+        preference.unread = true;
+      }
+    }
   }
   return { reactions, threadPreferences };
+}
+
+const REACTORS_PER_STATEMENT = 1_000;
+
+/**
+ * Who reacted to each comment, by reaction, in the order they reacted. Every
+ * comment asked about has an entry, empty when no one reacted.
+ */
+export async function listReviewCommentReactors(
+  commentIds: readonly string[],
+): Promise<Record<string, Record<string, string[]>>> {
+  const ids = [...new Set(commentIds)];
+  const reactors = new Map<string, Map<string, string[]>>(
+    ids.map((id) => [id, new Map()]),
+  );
+  if (!ids.length) return {};
+  await ensureReviewTables();
+  for (let start = 0; start < ids.length; start += REACTORS_PER_STATEMENT) {
+    const batch = ids.slice(start, start + REACTORS_PER_STATEMENT);
+    // raw-sql-ok: the IN list is placeholders only; every value is bound.
+    const { rows } = await getDbExec().execute({
+      sql: `SELECT comment_id,reaction,actor_email FROM agent_review_comment_reactions WHERE comment_id IN (${batch.map(() => "?").join(",")}) ORDER BY comment_id,created_at,actor_email`,
+      args: batch,
+    });
+    for (const row of rows) {
+      const byReaction = reactors.get(String(row.comment_id));
+      if (!byReaction) continue;
+      const reaction = String(row.reaction);
+      byReaction.set(reaction, [
+        ...(byReaction.get(reaction) ?? []),
+        String(row.actor_email),
+      ]);
+    }
+  }
+  return Object.fromEntries(
+    [...reactors].map(([id, byReaction]) => [
+      id,
+      Object.fromEntries(byReaction),
+    ]),
+  );
 }
 
 export async function filterUnmutedReviewThreadRecipients(
@@ -550,12 +669,13 @@ export async function reviewCommentNotificationCompleted(
 
 export async function markReviewCommentNotificationCompleted(
   id: string,
-): Promise<void> {
+): Promise<boolean> {
   await ensureReviewTables();
-  await getDbExec().execute({
+  const result = await getDbExec().execute({
     sql: "UPDATE agent_review_comments SET notification_completed_at = ? WHERE id = ? AND notification_completed_at IS NULL",
     args: [new Date().toISOString(), id],
   });
+  return result.rowsAffected > 0;
 }
 
 export async function claimReviewNotificationDelivery(
@@ -831,9 +951,7 @@ async function assertMatchingReplyRouteTarget(
     args: [commentId],
   });
   if (result.rows?.[0]?.reply_route_target !== routeTarget) {
-    throw new Error(
-      "Review comment submission ID conflicts with another submission",
-    );
+    throw new ReviewCommentSubmissionConflictError();
   }
 }
 
@@ -1170,9 +1288,7 @@ function assertMatchingReviewCommentReceipt(
       (field) => !reviewReceiptValueEquals(existing[field], submitted[field]),
     )
   ) {
-    throw new Error(
-      "Review comment submission ID conflicts with another submission",
-    );
+    throw new ReviewCommentSubmissionConflictError();
   }
 }
 
@@ -1268,6 +1384,10 @@ async function selectReviewComments(
       filterParams.push(input.surfaceId);
     }
   }
+  if (input.threadId !== undefined) {
+    filters.push("thread_id = ?");
+    filterParams.push(input.threadId);
+  }
   if (input.rootOnly) {
     filters.push("parent_comment_id IS NULL");
   }
@@ -1299,7 +1419,7 @@ async function selectReviewComments(
     );
   }
 
-  if (input.after && input.newestFirst) {
+  if ((input.after || input.offset) && input.newestFirst) {
     throw new ReviewCursorError("Comment lists page oldest first only.");
   }
 
@@ -1374,15 +1494,17 @@ async function selectReviewComments(
          FROM agent_review_comments AS comment
         WHERE ${[...filters, ...(afterSql ? [afterSql] : [])].join(" AND ")}`;
   const order = input.newestFirst ? "DESC" : "ASC";
+  const offset = Math.max(0, Math.floor(input.offset ?? 0));
   // raw-sql-ok: the order is ASC or DESC and the rest constant; values are bound.
   const result = await client.execute({
     sql: `${selectSql}
       ORDER BY created_at ${order}, id ${order}
-      LIMIT ?`,
+      LIMIT ?${offset ? " OFFSET ?" : ""}`,
     args: [
       ...filterParams,
       ...afterParams,
       clampLimit(input.limit) + lookahead,
+      ...(offset ? [offset] : []),
     ],
   });
   const rows = result.rows ?? [];
@@ -1714,7 +1836,7 @@ async function writeReviewCommentChange(
     throw new ReviewCommentRevisionConflictError(id, latest?.revision ?? 1);
   }
   const updated = await getReviewCommentByIdWithClient(client, id);
-  if (!updated) throw new Error("Review comment not found after update");
+  if (!updated) return null;
   const changesContent =
     input.body !== undefined ||
     input.mentions !== undefined ||
@@ -2143,6 +2265,16 @@ export async function deleteReviewComment(
         now,
       )),
     );
+    for (
+      let start = 0;
+      start < deletedIds.length;
+      start += DELETED_REPLIES_PER_STATEMENT
+    ) {
+      await tx.execute(sql`DELETE FROM agent_review_comment_reactions
+          WHERE comment_id IN ${sql.in(
+            deletedIds.slice(start, start + DELETED_REPLIES_PER_STATEMENT),
+          )}`);
+    }
     if (target && deletedIds.length > 0) {
       const resourceType = String(target.resource_type);
       await runReviewCommentWriteHook(

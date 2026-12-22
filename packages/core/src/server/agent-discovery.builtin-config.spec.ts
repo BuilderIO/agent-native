@@ -2,7 +2,16 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import {
+  afterAll,
+  afterEach,
+  beforeAll,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  vi,
+} from "vitest";
 
 import {
   discoverAgents,
@@ -14,15 +23,11 @@ import { resetBuiltinAgentsConfigForTests } from "./builtin-agents.js";
 import { runWithRequestContext } from "./request-context.js";
 
 const mocks = vi.hoisted(() => ({
-  resourceList: vi.fn(),
-  resourceGet: vi.fn(),
   resourceListContentByOwnersAndPrefixes: vi.fn(),
   getSetting: vi.fn(),
 }));
 
 vi.mock("../resources/store.js", () => ({
-  resourceGet: mocks.resourceGet,
-  resourceList: mocks.resourceList,
   resourceListContentByOwnersAndPrefixes:
     mocks.resourceListContentByOwnersAndPrefixes,
   SHARED_OWNER: "__shared__",
@@ -76,14 +81,40 @@ function ids(agents: Array<{ id: string }>): string[] {
   return agents.map((agent) => agent.id).sort();
 }
 
+let isolatedCwd: string;
+
+beforeAll(() => {
+  isolatedCwd = fs.mkdtempSync(
+    path.join(os.tmpdir(), "agent-discovery-builtin-cwd-"),
+  );
+  fs.mkdirSync(path.join(isolatedCwd, "packages/core/src/server"), {
+    recursive: true,
+  });
+  fs.writeFileSync(
+    path.join(isolatedCwd, "packages/core/src/server/agent-discovery.ts"),
+    "",
+  );
+  fs.mkdirSync(path.join(isolatedCwd, "templates"), { recursive: true });
+  fs.writeFileSync(
+    path.join(isolatedCwd, "package.json"),
+    JSON.stringify({
+      name: "agentnative",
+      "agent-native": { workspaceCore: "@agent-native/core" },
+    }),
+  );
+});
+
+afterAll(() => {
+  fs.rmSync(isolatedCwd, { recursive: true, force: true });
+});
+
 beforeEach(() => {
   vi.clearAllMocks();
   for (const key of ENV_KEYS) vi.stubEnv(key, "");
   vi.stubEnv("NODE_ENV", "test");
   vi.stubEnv("APP_URL", "https://workspace.example.test");
+  vi.spyOn(process, "cwd").mockReturnValue(isolatedCwd);
   resetBuiltinAgentsConfigForTests();
-  mocks.resourceList.mockResolvedValue([]);
-  mocks.resourceGet.mockResolvedValue(null);
   mocks.resourceListContentByOwnersAndPrefixes.mockResolvedValue([]);
   mocks.getSetting.mockResolvedValue(null);
 });
@@ -127,12 +158,7 @@ describe("discoverAgents with builder config", () => {
   it("does not let seeded manifests re-add built-ins that are not included", async () => {
     builderConfig({ mode: "selected", include: ["mail"] });
     const manifests = [seededManifest("calendar"), seededManifest("slides")];
-    mocks.resourceList.mockImplementation(async (owner: string) =>
-      owner === "__shared__" ? manifests : [],
-    );
-    mocks.resourceGet.mockImplementation(async (id: string) =>
-      manifests.find((manifest) => manifest.id === id),
-    );
+    mocks.resourceListContentByOwnersAndPrefixes.mockResolvedValue(manifests);
 
     const agents = await runWithRequestContext({ orgId: "org-a" }, () =>
       discoverAgents("dispatch"),
@@ -165,12 +191,7 @@ describe("discoverAgents with builder config", () => {
         }),
       },
     ];
-    mocks.resourceList.mockImplementation(async (owner: string) =>
-      owner === "__shared__" ? manifests : [],
-    );
-    mocks.resourceGet.mockImplementation(async (id: string) =>
-      manifests.find((manifest) => manifest.id === id),
-    );
+    mocks.resourceListContentByOwnersAndPrefixes.mockResolvedValue(manifests);
 
     const agents = await runWithRequestContext({ orgId: "org-a" }, () =>
       discoverAgents("dispatch"),

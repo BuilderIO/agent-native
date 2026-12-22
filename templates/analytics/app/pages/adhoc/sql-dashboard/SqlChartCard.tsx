@@ -1,10 +1,21 @@
 import { sendToAgentChat } from "@agent-native/core/client/agent-chat";
 import { useActionMutation, useSession } from "@agent-native/core/client/hooks";
 import { useT } from "@agent-native/core/client/i18n";
+import { DashboardPanelDescription } from "@agent-native/toolkit/app/dashboard-charts/DashboardPanelDescription";
+import { timeRangeDays } from "@agent-native/toolkit/dashboard/pivot";
+import { isValidPanelBreakdowns } from "@agent-native/toolkit/dashboard/row-breakdown";
+import type {
+  DashboardFilter,
+  SqlPanel,
+  TableColumnConfig,
+} from "@agent-native/toolkit/dashboard/sql-dashboard-types";
 import { useDraggable } from "@dnd-kit/core";
 import { dataNoteInRange, type DataNote } from "@shared/data-notes";
+import {
+  GOOGLE_SHEETS_CONNECT_PATH,
+  GOOGLE_SHEETS_NOT_CONNECTED_ERROR_CODE,
+} from "@shared/google-sheets-export";
 import { isKeyDateChartType } from "@shared/key-dates";
-import { isValidPanelBreakdowns } from "@shared/row-breakdown";
 import {
   IconGripVertical,
   IconDotsVertical,
@@ -21,8 +32,19 @@ import {
   IconLink,
   IconFlag,
   IconEyeOff,
+  IconTable,
+  IconChartBar,
 } from "@tabler/icons-react";
-import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import {
+  memo,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type CSSProperties,
+} from "react";
+import { useNavigate } from "react-router";
 import { toast } from "sonner";
 
 import { isPendingAnnotation } from "@/components/dashboard/annotation-mutations";
@@ -30,7 +52,6 @@ import {
   useDataNoteActions,
   usePanelDataNotes,
 } from "@/components/dashboard/dashboard-annotations-context";
-import { DashboardPanelDescription } from "@/components/dashboard/DashboardPanelDescription";
 import {
   DataNoteFlag,
   DataNoteLines,
@@ -43,7 +64,7 @@ import {
   ChartFillHeight,
   SqlChart,
   type ChartDatum,
-} from "@/components/dashboard/SqlChart";
+} from "@/components/dashboard/SqlChartQuery";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -75,6 +96,7 @@ import {
   DropdownMenuSubTrigger,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import {
   Tooltip,
   TooltipContent,
@@ -92,12 +114,10 @@ import { cn } from "@/lib/utils";
 import { panelTimeRange } from "./interpolate";
 import { serializePanelSql } from "./panel-sql";
 import { PanelDrilldownDialog } from "./PanelDrilldownDialog";
-import { timeRangeDays } from "./pivot";
 import {
   RowBreakdownSheet,
   type RowBreakdownSelection,
 } from "./RowBreakdownSheet";
-import type { DashboardFilter, SqlPanel, TableColumnConfig } from "./types";
 import { ViewSqlPopover } from "./ViewSqlPopover";
 
 const INHERIT_TIME_RANGE = "__inherit__";
@@ -215,6 +235,7 @@ export function SqlChartCard({
   onTimeRangeOverrideChange,
 }: SqlChartCardProps) {
   const t = useT();
+  const navigate = useNavigate();
   const panelDataNotes = usePanelDataNotes(panel);
   const dataNoteActions = useDataNoteActions();
   const timeChart = isKeyDateChartType(panel.chartType);
@@ -252,7 +273,9 @@ export function SqlChartCard({
     panel.config?.columns,
   );
   const tableColumnProps = editable
-    ? { onSaveColumns }
+    ? onSaveColumns
+      ? { onSaveColumns }
+      : {}
     : dashboardId && panel.chartType === "table"
       ? {
           columnWidths: personalColumnWidths.widths,
@@ -275,6 +298,20 @@ export function SqlChartCard({
   const [openConfirmAfterMenuClose, setOpenConfirmAfterMenuClose] =
     useState(false);
   const [expanded, setExpanded] = useState(false);
+  const [expandedView, setExpandedView] = useState<"chart" | "data">("chart");
+  const openExpanded = (view: "chart" | "data") => {
+    setExpandedView(view);
+    setExpanded(true);
+  };
+  // The query's own rows, as the CSV export has them. The chart's config is
+  // left behind: a pivot would reshape the rows, and chart-only keys would
+  // raise config warnings on a table. chartType is not part of the query key,
+  // so this reads the chart's cached result instead of running it again.
+  const canViewData = panel.chartType !== "table";
+  const dataPanel = useMemo<SqlPanel>(() => {
+    const { config: _chartConfig, ...rest } = panel;
+    return { ...rest, chartType: "table" };
+  }, [panel]);
   const [extRefreshKey, setExtRefreshKey] = useState(0);
   const [exportCsv, setExportCsv] = useState<(() => void) | null>(null);
   const [copyTable, setCopyTable] = useState<(() => Promise<void>) | null>(
@@ -417,7 +454,7 @@ export function SqlChartCard({
   }, [queryKey]);
 
   const handleExportToGoogleSheets = useCallback(async () => {
-    if (!dashboardId || panel.chartType !== "table") return;
+    if (!dashboardId) return;
 
     try {
       const result = (await exportToGoogleSheets.mutateAsync({
@@ -442,13 +479,28 @@ export function SqlChartCard({
         toast.success(t("sqlDashboard.googleSheetsExported"));
       }
     } catch (error) {
+      const failure = error as {
+        errorCode?: unknown;
+        details?: { reason?: unknown };
+      } | null;
+      if (failure?.errorCode === GOOGLE_SHEETS_NOT_CONNECTED_ERROR_CODE) {
+        toast.info(
+          t(
+            failure.details?.reason === "reauthorize"
+              ? "sqlDashboard.googleSheetsReconnectRequired"
+              : "sqlDashboard.googleSheetsConnectRequired",
+          ),
+        );
+        void navigate(GOOGLE_SHEETS_CONNECT_PATH);
+        return;
+      }
       toast.error(
         t("sqlDashboard.googleSheetsExportFailed", {
           message: error instanceof Error ? error.message : String(error),
         }),
       );
     }
-  }, [dashboardId, exportToGoogleSheets, filters, panel, t]);
+  }, [dashboardId, exportToGoogleSheets, filters, navigate, panel, t]);
 
   const handlePromoteCustomBlock = useCallback(() => {
     const extensionId = panel.config?.extensionId;
@@ -519,11 +571,6 @@ export function SqlChartCard({
       observer.disconnect();
     };
   }, [forcedVisible, visibilityKey]);
-
-  useEffect(() => {
-    setExportCsv(null);
-    setCopyTable(null);
-  }, [panel.id]);
 
   useEffect(() => {
     if (menuOpen || !openConfirmAfterMenuClose) return;
@@ -762,7 +809,10 @@ export function SqlChartCard({
           ) : null}
         </div>
         <Dialog open={expanded} onOpenChange={setExpanded}>
-          <DialogContent className="flex h-[90vh] w-[95vw] max-w-[1400px] flex-col gap-4">
+          <DialogContent
+            className="flex h-[90vh] w-[95vw] max-w-[1400px] flex-col gap-4"
+            style={{ "--table-surface": "var(--background)" } as CSSProperties}
+          >
             <DialogHeader className="shrink-0 pr-8 text-left">
               <DialogTitle className="truncate">{panel.title}</DialogTitle>
             </DialogHeader>
@@ -934,10 +984,16 @@ export function SqlChartCard({
                       </DropdownMenuSubContent>
                     </DropdownMenuSub>
                   ) : null}
-                  <DropdownMenuItem onSelect={() => setExpanded(true)}>
+                  <DropdownMenuItem onSelect={() => openExpanded("chart")}>
                     <IconMaximize className="h-4 w-4 mr-2" />
                     {t("sqlDashboard.fullScreen")}
                   </DropdownMenuItem>
+                  {canViewData ? (
+                    <DropdownMenuItem onSelect={() => openExpanded("data")}>
+                      <IconTable className="h-4 w-4 mr-2" />
+                      {t("sqlDashboard.viewData")}
+                    </DropdownMenuItem>
+                  ) : null}
                   <DropdownMenuItem onSelect={() => void copyTileLink()}>
                     <IconLink className="h-4 w-4 mr-2" />
                     {t("sidebar.copyLink")}
@@ -969,18 +1025,14 @@ export function SqlChartCard({
                         </DropdownMenuItem>
                       ))
                     : null}
-                  {editable || panel.chartType === "table" ? (
-                    <DropdownMenuSeparator />
-                  ) : null}
-                  {panel.chartType === "table" && (
-                    <DropdownMenuItem
-                      disabled={!exportCsv}
-                      onSelect={() => exportCsv?.()}
-                    >
-                      <IconDownload className="h-4 w-4 mr-2" />
-                      {t("sqlDashboard.downloadCsv")}
-                    </DropdownMenuItem>
-                  )}
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem
+                    disabled={!exportCsv}
+                    onSelect={() => exportCsv?.()}
+                  >
+                    <IconDownload className="h-4 w-4 mr-2" />
+                    {t("sqlDashboard.downloadCsv")}
+                  </DropdownMenuItem>
                   {panel.chartType === "table" && (
                     <DropdownMenuItem
                       disabled={!copyTable}
@@ -990,9 +1042,9 @@ export function SqlChartCard({
                       {t("sqlDashboard.copyTable")}
                     </DropdownMenuItem>
                   )}
-                  {panel.chartType === "table" && dashboardId ? (
+                  {dashboardId ? (
                     <DropdownMenuItem
-                      disabled={exportToGoogleSheets.isPending}
+                      disabled={!exportCsv || exportToGoogleSheets.isPending}
                       onSelect={() => void handleExportToGoogleSheets()}
                     >
                       <IconBrandGoogle className="h-4 w-4 mr-2" />
@@ -1001,9 +1053,7 @@ export function SqlChartCard({
                         : t("sqlDashboard.exportToGoogleSheets")}
                     </DropdownMenuItem>
                   ) : null}
-                  {editable && panel.chartType === "table" ? (
-                    <DropdownMenuSeparator />
-                  ) : null}
+                  {editable ? <DropdownMenuSeparator /> : null}
                   {editable && onEdit && (
                     <DropdownMenuItem onSelect={() => onEdit()}>
                       <IconPencil className="h-4 w-4 mr-2" />
@@ -1078,28 +1128,74 @@ export function SqlChartCard({
       ) : null}
 
       <Dialog open={expanded} onOpenChange={setExpanded}>
-        <DialogContent className="flex h-[90vh] w-[95vw] max-w-[1400px] flex-col gap-4">
-          <DialogHeader className="shrink-0 pr-8 text-left">
-            <DialogTitle className="truncate">{panel.title}</DialogTitle>
+        <DialogContent
+          className="flex h-[90vh] w-[95vw] max-w-[1400px] flex-col gap-4"
+          style={{ "--table-surface": "var(--background)" } as CSSProperties}
+        >
+          <DialogHeader className="shrink-0 flex-row items-center gap-3 space-y-0 pr-8 text-left">
+            <DialogTitle className="min-w-0 flex-1 truncate">
+              {panel.title}
+            </DialogTitle>
+            {canViewData ? (
+              <ToggleGroup
+                type="single"
+                value={expandedView}
+                onValueChange={(value) => {
+                  if (value === "chart" || value === "data") {
+                    setExpandedView(value);
+                  }
+                }}
+                aria-label={t("sqlDashboard.panelViewLabel")}
+                className="h-8 shrink-0 gap-0.5 rounded-md border p-0.5"
+              >
+                <ToggleGroupItem
+                  value="chart"
+                  className="h-6 px-2 text-xs text-muted-foreground aria-checked:bg-accent aria-checked:text-foreground aria-checked:shadow-sm"
+                >
+                  <IconChartBar className="h-3.5 w-3.5" />
+                  {t("sqlDashboard.chartView")}
+                </ToggleGroupItem>
+                <ToggleGroupItem
+                  value="data"
+                  className="h-6 px-2 text-xs text-muted-foreground aria-checked:bg-accent aria-checked:text-foreground aria-checked:shadow-sm"
+                >
+                  <IconTable className="h-3.5 w-3.5" />
+                  {t("sqlDashboard.dataView")}
+                </ToggleGroupItem>
+              </ToggleGroup>
+            ) : null}
           </DialogHeader>
           <div className="flex min-h-0 flex-1 flex-col overflow-auto">
-            <DataNoteRangeProvider value={dataNoteRange}>
+            {canViewData && expandedView === "data" ? (
               <ChartFillHeight>
                 <SqlChart
-                  panel={panel}
+                  panel={dataPanel}
                   resolvedSql={resolvedSql}
                   loadData
                   timeRange={timeRange}
-                  reportScreenshot={reportScreenshot}
                   refreshToken={refreshToken}
                   onRefreshRequested={handleRefresh}
-                  {...tableColumnProps}
                   dashboardId={dashboardId}
-                  onDatumClick={setDrilldownDatum}
-                  extensionContext={extensionContext}
                 />
               </ChartFillHeight>
-            </DataNoteRangeProvider>
+            ) : (
+              <DataNoteRangeProvider value={dataNoteRange}>
+                <ChartFillHeight>
+                  <SqlChart
+                    panel={panel}
+                    resolvedSql={resolvedSql}
+                    loadData
+                    timeRange={timeRange}
+                    reportScreenshot={reportScreenshot}
+                    refreshToken={refreshToken}
+                    onRefreshRequested={handleRefresh}
+                    {...tableColumnProps}
+                    dashboardId={dashboardId}
+                    onDatumClick={setDrilldownDatum}
+                  />
+                </ChartFillHeight>
+              </DataNoteRangeProvider>
+            )}
           </div>
         </DialogContent>
       </Dialog>

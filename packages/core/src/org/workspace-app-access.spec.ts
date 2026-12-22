@@ -4,6 +4,7 @@ import { jwtVerify } from "jose";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { verifyA2AToken } from "../a2a/server.js";
+import { createTestPglite } from "../a2a/test-pglite.js";
 import { resetAppConfigForTests } from "../app-config/index.js";
 import { runWithRequestContext } from "../server/request-context.js";
 import {
@@ -19,6 +20,7 @@ const mocks = vi.hoisted(() => ({
 }));
 
 vi.mock("../db/client.js", () => ({
+  getEnclosingTransactionDbExec: () => undefined,
   getDbExec: () => ({ execute: mocks.execute }),
 }));
 
@@ -34,6 +36,7 @@ vi.mock("./federation.js", () => ({
 
 import {
   checkWorkspaceAppAccess,
+  checkWorkspaceAppAccessFromRows,
   isWorkspaceAppAccessAllowed,
   WORKSPACE_APP_ACCESS_UNAVAILABLE,
 } from "./workspace-app-access.js";
@@ -681,29 +684,328 @@ describe("isWorkspaceAppAccessAllowed", () => {
     );
   });
 
-  it("does not register a configured workspace app for a regular member", async () => {
-    vi.stubEnv(
-      "AGENT_NATIVE_WORKSPACE_APPS_JSON",
-      JSON.stringify([
+  describe("configured app first visits", () => {
+    let database: Awaited<ReturnType<typeof createTestPglite>>;
+
+    beforeEach(async () => {
+      vi.stubEnv(
+        "AGENT_NATIVE_WORKSPACE_APPS_JSON",
+        JSON.stringify([
+          {
+            id: "account-expert",
+            name: "Account Expert",
+            path: "/account-expert/",
+          },
+        ]),
+      );
+      resetAppConfigForTests();
+      database = await createTestPglite({ reuseEmptyBootstrap: true });
+      await database.exec(`
+        CREATE TABLE workspace_apps (
+          id TEXT PRIMARY KEY, owner_email TEXT NOT NULL, org_id TEXT,
+          visibility TEXT NOT NULL, org_enabled BOOLEAN DEFAULT TRUE,
+          name TEXT, description TEXT, path TEXT, created_at BIGINT, updated_at BIGINT
+        );
+        CREATE TABLE organizations (
+          id TEXT PRIMARY KEY, identity_authority TEXT, identity_id TEXT
+        );
+        CREATE TABLE org_members (
+          org_id TEXT, email TEXT, role TEXT, federation_removal_pending_at BIGINT
+        );
+        INSERT INTO organizations (id) VALUES ('org-1');
+        INSERT INTO org_members (org_id, email, role) VALUES
+          ('org-1', 'member@example.com', 'member'),
+          ('org-1', 'admin@example.com', 'admin');
+      `);
+      mocks.execute.mockImplementation((input) =>
+        database.transaction((tx) => tx.execute(input)),
+      );
+    });
+
+    afterEach(async () => {
+      await database.close();
+    });
+
+    it("allows a member to register the configured app and a later admin to claim it", async () => {
+      await expect(
+        checkWorkspaceAppAccess("account-expert", {
+          email: "member@example.com",
+          orgId: "org-1",
+        }),
+      ).resolves.toBe(true);
+      expect(
+        (
+          await database.query(
+            "SELECT id, org_id, owner_email, visibility, name, path FROM workspace_apps",
+          )
+        ).rows,
+      ).toEqual([
         {
           id: "account-expert",
+          org_id: null,
+          owner_email: "",
+          visibility: "org",
           name: "Account Expert",
           path: "/account-expert/",
         },
-      ]),
-    );
-    resetAppConfigForTests();
-    mocks.execute
-      .mockResolvedValueOnce({ rows: [] })
-      .mockResolvedValueOnce({ rows: [{ role: "member" }] });
+      ]);
 
-    await expect(
-      isWorkspaceAppAccessAllowed("account-expert", {
+      await expect(
+        checkWorkspaceAppAccess("account-expert", {
+          email: "admin@example.com",
+          orgId: "org-1",
+        }),
+      ).resolves.toBe(true);
+      expect(
+        (await database.query("SELECT org_id FROM workspace_apps")).rows,
+      ).toEqual([{ org_id: "org-1" }]);
+    });
+
+    it.each([
+      {
+        name: "configured unclaimed app",
+        appId: "account-expert",
+        row: true,
+        owner: "",
+        visibility: "org",
+        resourceOrg: null,
         email: "member@example.com",
-        orgId: "org-1",
-      }),
-    ).resolves.toBe(false);
-    expect(mocks.execute).toHaveBeenCalledTimes(2);
+        allowed: true,
+      },
+      {
+        name: "non-configured missing app",
+        appId: "unregistered",
+        row: false,
+        owner: "",
+        visibility: "org",
+        resourceOrg: null,
+        email: "member@example.com",
+        allowed: false,
+      },
+      {
+        name: "non-configured unclaimed app",
+        appId: "unregistered",
+        row: true,
+        owner: "",
+        visibility: "org",
+        resourceOrg: null,
+        email: "member@example.com",
+        allowed: false,
+      },
+      {
+        name: "non-member with no row",
+        appId: "account-expert",
+        row: false,
+        owner: "",
+        visibility: "org",
+        resourceOrg: null,
+        email: "outsider@example.com",
+        allowed: false,
+      },
+      {
+        name: "non-member with an unclaimed row",
+        appId: "account-expert",
+        row: true,
+        owner: "",
+        visibility: "org",
+        resourceOrg: null,
+        email: "outsider@example.com",
+        allowed: false,
+      },
+      {
+        name: "private configured app",
+        appId: "account-expert",
+        row: true,
+        owner: "",
+        visibility: "private",
+        resourceOrg: null,
+        email: "member@example.com",
+        allowed: false,
+      },
+      {
+        name: "configured app with an owner",
+        appId: "account-expert",
+        row: true,
+        owner: "owner@example.com",
+        visibility: "org",
+        resourceOrg: null,
+        email: "member@example.com",
+        allowed: false,
+      },
+      {
+        name: "non-configured app owned by another org",
+        appId: "unregistered",
+        row: true,
+        owner: "",
+        visibility: "org",
+        resourceOrg: "org-other",
+        email: "member@example.com",
+        allowed: false,
+      },
+    ])(
+      "checks access for $name",
+      async ({
+        appId,
+        row,
+        owner,
+        visibility,
+        resourceOrg,
+        email,
+        allowed,
+      }) => {
+        if (row) {
+          await database.query(
+            "INSERT INTO workspace_apps (id, owner_email, visibility, org_id) VALUES (?, ?, ?, ?)",
+            [appId, owner, visibility, resourceOrg],
+          );
+        }
+        await expect(
+          checkWorkspaceAppAccess(appId, { email, orgId: "org-1" }),
+        ).resolves.toBe(allowed);
+        expect(
+          (await database.query("SELECT org_id FROM workspace_apps")).rows,
+        ).toEqual(row ? [{ org_id: resourceOrg }] : []);
+      },
+    );
+  });
+
+  describe("checkWorkspaceAppAccessFromRows", () => {
+    let database: Awaited<ReturnType<typeof createTestPglite>>;
+    const appRows = async () =>
+      (
+        await database.query(
+          "SELECT id, org_id, owner_email FROM workspace_apps ORDER BY id",
+        )
+      ).rows;
+    const insertClips = (orgId: string | null) =>
+      database.query(
+        "INSERT INTO workspace_apps (id, owner_email, visibility, org_id) VALUES (?, ?, ?, ?)",
+        ["clips", "", "org", orgId],
+      );
+
+    beforeEach(async () => {
+      vi.stubEnv(
+        "AGENT_NATIVE_WORKSPACE_APPS_JSON",
+        JSON.stringify([{ id: "clips", name: "Clips", path: "/clips" }]),
+      );
+      resetAppConfigForTests();
+      database = await createTestPglite({ reuseEmptyBootstrap: true });
+      await database.exec(`
+        CREATE TABLE workspace_apps (
+          id TEXT PRIMARY KEY, owner_email TEXT NOT NULL, org_id TEXT,
+          visibility TEXT NOT NULL, org_enabled BOOLEAN DEFAULT TRUE,
+          name TEXT, description TEXT, path TEXT, created_at BIGINT, updated_at BIGINT
+        );
+        CREATE TABLE organizations (
+          id TEXT PRIMARY KEY, identity_authority TEXT, identity_id TEXT
+        );
+        CREATE TABLE org_members (
+          org_id TEXT, email TEXT, role TEXT, federation_removal_pending_at BIGINT
+        );
+        INSERT INTO organizations (id) VALUES ('org-first'), ('org-second');
+        INSERT INTO org_members (org_id, email, role) VALUES
+          ('org-first', 'first@example.com', 'member'),
+          ('org-second', 'member@example.com', 'member'),
+          ('org-second', 'admin@example.com', 'admin');
+      `);
+      mocks.execute.mockImplementation((input) =>
+        database.transaction((tx) => tx.execute(input)),
+      );
+    });
+
+    afterEach(async () => {
+      await database.close();
+    });
+
+    it("admits another organization's member to a configured app the first organization owns", async () => {
+      await insertClips("org-first");
+
+      await expect(
+        checkWorkspaceAppAccessFromRows("clips", {
+          email: "member@example.com",
+          orgId: "org-second",
+        }),
+      ).resolves.toBe(true);
+      await expect(
+        checkWorkspaceAppAccessFromRows("clips", {
+          email: "new@example.com",
+          orgId: null,
+        }),
+      ).resolves.toBe(true);
+      expect(await appRows()).toEqual([
+        { id: "clips", org_id: "org-first", owner_email: "" },
+      ]);
+    });
+
+    it("denies a caller who isn't a member of the organization they name", async () => {
+      await insertClips("org-first");
+
+      await expect(
+        checkWorkspaceAppAccessFromRows("clips", {
+          email: "stranger@example.com",
+          orgId: "org-second",
+        }),
+      ).resolves.toBe(false);
+    });
+
+    it("decides from the rows without asking a hosted directory", async () => {
+      vi.stubEnv(
+        "AGENT_NATIVE_ORG_DIRECTORY_URL",
+        "https://directory.example.test/dispatch",
+      );
+      resetAppConfigForTests();
+      const fetchMock = vi.fn(
+        async () => new Response("unexpected", { status: 500 }),
+      );
+      vi.stubGlobal("fetch", fetchMock);
+      await insertClips("org-first");
+
+      await expect(
+        checkWorkspaceAppAccessFromRows("clips", {
+          email: "member@example.com",
+          orgId: "org-second",
+        }),
+      ).resolves.toBe(true);
+      expect(fetchMock).not.toHaveBeenCalled();
+    });
+
+    it("denies instead of registering an app that has no row", async () => {
+      await expect(
+        checkWorkspaceAppAccessFromRows("clips", {
+          email: "member@example.com",
+          orgId: "org-second",
+        }),
+      ).resolves.toBe(false);
+      expect(await appRows()).toEqual([]);
+    });
+
+    it("denies an admin instead of claiming an unowned row for their organization", async () => {
+      await insertClips(null);
+
+      await expect(
+        checkWorkspaceAppAccessFromRows("clips", {
+          email: "admin@example.com",
+          orgId: "org-second",
+        }),
+      ).resolves.toBe(false);
+      expect(await appRows()).toEqual([
+        { id: "clips", org_id: null, owner_email: "" },
+      ]);
+    });
+
+    it("admits a member to an unowned configured row without claiming it", async () => {
+      await insertClips(null);
+
+      await expect(
+        checkWorkspaceAppAccessFromRows("clips", {
+          email: "member@example.com",
+          orgId: "org-second",
+        }),
+      ).resolves.toBe(true);
+      expect(await appRows()).toEqual([
+        { id: "clips", org_id: null, owner_email: "" },
+      ]);
+    });
   });
 
   it("opens a registered configured workspace app for a member of another org", async () => {
@@ -786,8 +1088,6 @@ describe("isWorkspaceAppAccessAllowed", () => {
       "AGENT_NATIVE_ORG_DIRECTORY_URL",
       "https://dispatch.example.test",
     );
-    // The second call for the same caller is answered by the registry read the
-    // first call made, so the only other request is the ownerless-app claim.
     const fetchMock = vi
       .fn()
       .mockResolvedValueOnce(
@@ -795,6 +1095,11 @@ describe("isWorkspaceAppAccessAllowed", () => {
           JSON.stringify([{ id: "allowed-app" }, { id: "another-app" }]),
           { headers: { "content-type": "application/json" } },
         ),
+      )
+      .mockResolvedValueOnce(
+        new Response(JSON.stringify([]), {
+          headers: { "content-type": "application/json" },
+        }),
       )
       .mockResolvedValueOnce(
         new Response(JSON.stringify({ allowed: false }), {
@@ -816,9 +1121,9 @@ describe("isWorkspaceAppAccessAllowed", () => {
       }),
     ).resolves.toBe(false);
 
-    expect(fetchMock).toHaveBeenCalledTimes(2);
+    expect(fetchMock).toHaveBeenCalledTimes(3);
     expect(String(fetchMock.mock.calls[0]?.[0])).toBe(
-      "https://dispatch.example.test/_agent-native/actions/list-workspace-apps?includeAgentCards=false&audience=all",
+      "https://dispatch.example.test/_agent-native/actions/list-workspace-apps?includeAgentCards=false&audience=all&appId=allowed-app",
     );
     expect(fetchMock.mock.calls[0]?.[1]).toEqual(
       expect.objectContaining({
@@ -830,9 +1135,12 @@ describe("isWorkspaceAppAccessAllowed", () => {
       }),
     );
     expect(String(fetchMock.mock.calls[1]?.[0])).toBe(
+      "https://dispatch.example.test/_agent-native/actions/list-workspace-apps?includeAgentCards=false&audience=all&appId=private-app",
+    );
+    expect(String(fetchMock.mock.calls[2]?.[0])).toBe(
       "https://dispatch.example.test/_agent-native/actions/claim-workspace-app-organization",
     );
-    expect(fetchMock.mock.calls[1]?.[1]).toEqual(
+    expect(fetchMock.mock.calls[2]?.[1]).toEqual(
       expect.objectContaining({
         method: "POST",
         body: JSON.stringify({ appId: "private-app" }),
@@ -1131,27 +1439,68 @@ describe("isWorkspaceAppAccessAllowed", () => {
     ).rejects.toThrow();
   });
 
-  it("does not call the registry with an unscoped token when the active org has no domain", async () => {
+  it("names the org by id in the registry token when the active org has no domain", async () => {
     vi.stubEnv("A2A_SECRET", "test-a2a-secret");
     vi.stubEnv(
       "AGENT_NATIVE_ORG_DIRECTORY_URL",
       "https://dispatch.example.test",
     );
-    mocks.execute
-      .mockResolvedValueOnce({ rows: [] })
-      .mockResolvedValueOnce({ rows: [] });
+    mocks.execute.mockResolvedValue({ rows: [] });
+    const fetchMock = vi.fn().mockResolvedValue(
+      new Response(JSON.stringify([{ id: "analytics" }]), {
+        headers: { "content-type": "application/json" },
+      }),
+    );
+    vi.stubGlobal("fetch", fetchMock);
+
+    await expect(
+      isWorkspaceAppAccessAllowed("analytics", {
+        email: "member@example.com",
+        orgId: "shared-org",
+      }),
+    ).resolves.toBe(true);
+
+    const authorization = (fetchMock.mock.calls[0]?.[1] as RequestInit)
+      .headers as Record<string, string>;
+    const claims = JSON.parse(
+      Buffer.from(
+        authorization.Authorization.replace(/^Bearer /, "").split(".")[1] ?? "",
+        "base64url",
+      ).toString("utf8"),
+    ) as Record<string, unknown>;
+    expect(claims).toMatchObject({
+      sub: "member@example.com",
+      org_id: "shared-org",
+    });
+    expect(claims).not.toHaveProperty("org_domain");
+  });
+
+  it("still refuses a delegated member when the active org has no domain", async () => {
+    vi.stubEnv("A2A_SECRET", "test-a2a-secret");
+    vi.stubEnv(
+      "AGENT_NATIVE_ORG_DIRECTORY_URL",
+      "https://dispatch.example.test",
+    );
+    mocks.execute.mockResolvedValue({ rows: [] });
     const fetchMock = vi.fn();
     vi.stubGlobal("fetch", fetchMock);
 
     await expect(
-      checkWorkspaceAppAccess("analytics", {
-        email: "member@example.com",
-        orgId: "sender-local-org",
-      }),
+      runWithRequestContext(
+        {
+          userEmail: "member@example.com",
+          orgId: "shared-org",
+          a2aIdentityAssurance: "org-member",
+        },
+        () =>
+          checkWorkspaceAppAccess("analytics", {
+            email: "member@example.com",
+            orgId: "shared-org",
+          }),
+      ),
     ).resolves.toMatchObject({
       status: WORKSPACE_APP_ACCESS_UNAVAILABLE,
       reason: "org-domain-missing",
-      audience: "https://dispatch.example.test",
     });
     expect(fetchMock).not.toHaveBeenCalled();
   });
@@ -1183,7 +1532,7 @@ describe("isWorkspaceAppAccessAllowed", () => {
     ).resolves.toBe(true);
 
     expect(String(fetchMock.mock.calls[0]?.[0])).toBe(
-      "https://community.example.test/dispatch/_agent-native/actions/list-workspace-apps?includeAgentCards=false&audience=all",
+      "https://community.example.test/dispatch/_agent-native/actions/list-workspace-apps?includeAgentCards=false&audience=all&appId=account-expert",
     );
     expect(mocks.execute).not.toHaveBeenCalled();
   });
@@ -1215,7 +1564,7 @@ describe("isWorkspaceAppAccessAllowed", () => {
     ).resolves.toBe(true);
 
     expect(String(fetchMock.mock.calls[0]?.[0])).toBe(
-      "https://community.example.test/_agent-native/actions/list-workspace-apps?includeAgentCards=false&audience=all",
+      "https://community.example.test/_agent-native/actions/list-workspace-apps?includeAgentCards=false&audience=all&appId=account-expert",
     );
     expect(mocks.execute).not.toHaveBeenCalled();
   });
@@ -1328,7 +1677,7 @@ describe("isWorkspaceAppAccessAllowed", () => {
     ).resolves.toBe(true);
 
     expect(String(fetchMock.mock.calls[0]?.[0])).toBe(
-      "https://community.example.test/_agent-native/actions/list-workspace-apps?includeAgentCards=false&audience=all",
+      "https://community.example.test/_agent-native/actions/list-workspace-apps?includeAgentCards=false&audience=all&appId=account-expert",
     );
     expect(mocks.execute).not.toHaveBeenCalled();
   });
@@ -1373,11 +1722,11 @@ describe("isWorkspaceAppAccessAllowed", () => {
     ).resolves.toBe(true);
 
     expect(String(fetchMock.mock.calls[0]?.[0])).toBe(
-      "http://127.0.0.1:8080/dispatch/_agent-native/actions/list-workspace-apps?includeAgentCards=false&audience=all",
+      "http://127.0.0.1:8080/dispatch/_agent-native/actions/list-workspace-apps?includeAgentCards=false&audience=all&appId=analytics",
     );
   });
 
-  it("shares pending registry lists across apps and rechecks after invalidation", async () => {
+  it("isolates app-scoped registry reads and rechecks after invalidation", async () => {
     vi.stubEnv("A2A_SECRET", "test-a2a-secret");
     vi.stubEnv(
       "AGENT_NATIVE_ORG_DIRECTORY_URL",
@@ -1406,17 +1755,16 @@ describe("isWorkspaceAppAccessAllowed", () => {
       email: "member@example.com",
       orgId: null,
     });
-    await vi.waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(1));
+    await vi.waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(2));
 
     const otherUser = isWorkspaceAppAccessAllowed("analytics", {
       email: "another@example.com",
       orgId: null,
     });
-    await vi.waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(2));
-    pendingResponses[0]?.(
-      responseFor([{ id: "analytics" }, { id: "content", orgEnabled: false }]),
-    );
-    pendingResponses[1]?.(responseFor([{ id: "analytics" }]));
+    await vi.waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(3));
+    pendingResponses[0]?.(responseFor([{ id: "analytics" }]));
+    pendingResponses[1]?.(responseFor([{ id: "content", orgEnabled: false }]));
+    pendingResponses[2]?.(responseFor([{ id: "analytics" }]));
 
     await expect(
       Promise.all([...concurrent, otherApp, otherUser]),
@@ -1432,7 +1780,7 @@ describe("isWorkspaceAppAccessAllowed", () => {
         orgId: null,
       }),
     ).resolves.toBe(true);
-    expect(fetchMock).toHaveBeenCalledTimes(2);
+    expect(fetchMock).toHaveBeenCalledTimes(3);
 
     invalidateMemberOrgCaches();
     await expect(
@@ -1441,7 +1789,7 @@ describe("isWorkspaceAppAccessAllowed", () => {
         orgId: null,
       }),
     ).resolves.toBe(false);
-    expect(fetchMock).toHaveBeenCalledTimes(3);
+    expect(fetchMock).toHaveBeenCalledTimes(4);
   });
 
   it("isolates pending registry lists by user, org, and signing credential", async () => {
@@ -1660,6 +2008,7 @@ describe("isWorkspaceAppAccessAllowed", () => {
       }),
     ).resolves.toBe(false);
     expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(String(fetchMock.mock.calls[0]?.[0])).toContain("appId=analytics");
   });
 
   it("honors a local organization disable before hosted registry access", async () => {
@@ -1695,6 +2044,25 @@ describe("isWorkspaceAppAccessAllowed", () => {
     function stubDirectory(origin: string) {
       vi.stubEnv("A2A_SECRET", "test-a2a-secret");
       vi.stubEnv("AGENT_NATIVE_ORG_DIRECTORY_URL", origin);
+    }
+
+    async function settleWithRetries<T>(run: () => Promise<T>): Promise<T> {
+      const realSetTimeout = globalThis.setTimeout;
+      vi.useFakeTimers();
+      try {
+        const progress = { settled: false };
+        const result = run().finally(() => {
+          progress.settled = true;
+        });
+        while (!progress.settled) {
+          // fixed-sleep-ok: real time must pass so the registry fetch can start under fake timers
+          await new Promise<void>((resolve) => realSetTimeout(resolve, 1));
+          if (vi.getTimerCount() > 0) await vi.advanceTimersByTimeAsync(250);
+        }
+        return await result;
+      } finally {
+        vi.useRealTimers();
+      }
     }
 
     it("reports a missing deploy secret without calling the registry", async () => {
@@ -1838,24 +2206,80 @@ describe("isWorkspaceAppAccessAllowed", () => {
 
     it("keeps the status when the registry error body is not JSON", async () => {
       stubDirectory("https://html-error.example.test/dispatch");
-      vi.stubGlobal(
-        "fetch",
-        vi.fn().mockResolvedValue(
+      const fetchMock = vi.fn(
+        async () =>
           new Response("<html>Bad gateway</html>", {
             status: 502,
             headers: { "content-type": "text/html" },
           }),
-        ),
       );
+      vi.stubGlobal("fetch", fetchMock);
 
       await expect(
-        checkWorkspaceAppAccess("analytics", CALLER),
+        settleWithRetries(() => checkWorkspaceAppAccess("analytics", CALLER)),
       ).resolves.toEqual({
         status: WORKSPACE_APP_ACCESS_UNAVAILABLE,
         reason: "registry-http-error",
         upstreamStatus: 502,
         audience: "https://html-error.example.test/dispatch",
       });
+      // Every retry inside the budget answered the same gateway error.
+      expect(fetchMock).toHaveBeenCalledTimes(3);
+    });
+
+    it.each([
+      {
+        name: "a gateway error",
+        coldReply: () =>
+          Promise.resolve(new Response("cold start", { status: 503 })),
+      },
+      {
+        name: "a dropped connection",
+        coldReply: () => Promise.reject(new TypeError("fetch failed")),
+      },
+    ])(
+      "answers from a registry that recovers from $name while Dispatch boots",
+      async ({ coldReply }) => {
+        stubDirectory("https://cold.example.test/dispatch");
+        const fetchMock = vi
+          .fn()
+          .mockImplementationOnce(coldReply)
+          .mockImplementationOnce(coldReply)
+          .mockResolvedValueOnce(
+            new Response(
+              JSON.stringify({
+                apps: [{ id: "analytics", orgEnabled: true }],
+              }),
+              { headers: { "content-type": "application/json" } },
+            ),
+          );
+        vi.stubGlobal("fetch", fetchMock);
+
+        await expect(
+          settleWithRetries(() => checkWorkspaceAppAccess("analytics", CALLER)),
+        ).resolves.toBe(true);
+        expect(fetchMock).toHaveBeenCalledTimes(3);
+      },
+    );
+
+    it("does not re-ask a registry that refused the caller", async () => {
+      stubDirectory("https://forbidden.example.test/dispatch");
+      const fetchMock = vi.fn(
+        async () =>
+          new Response(JSON.stringify({ error: "Forbidden" }), {
+            status: 403,
+            headers: { "content-type": "application/json" },
+          }),
+      );
+      vi.stubGlobal("fetch", fetchMock);
+
+      await expect(
+        checkWorkspaceAppAccess("analytics", CALLER),
+      ).resolves.toMatchObject({
+        reason: "registry-http-error",
+        upstreamStatus: 403,
+      });
+      expect(fetchMock).toHaveBeenCalledOnce();
     });
 
     it("reports a registry reply that is not a list of apps", async () => {
@@ -1889,7 +2313,9 @@ describe("isWorkspaceAppAccessAllowed", () => {
         ),
       );
 
-      const outcome = await checkWorkspaceAppAccess("analytics", CALLER);
+      const outcome = await settleWithRetries(() =>
+        checkWorkspaceAppAccess("analytics", CALLER),
+      );
 
       expect(outcome).toEqual({
         status: WORKSPACE_APP_ACCESS_UNAVAILABLE,

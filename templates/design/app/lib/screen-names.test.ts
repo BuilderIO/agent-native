@@ -13,4 +13,9 @@ describe("prettyScreenName", () => {
     expect(prettyScreenName("page-about.html")).toBe("About");
     expect(prettyScreenName("screen-2-copy.html")).toBe("Screen 2 copy");
   });
+
+  it("does not treat index-prefixed words as copies of index", () => {
+    expect(prettyScreenName("index-copyright.html")).toBe("Index copyright");
+    expect(prettyScreenName("index-copied.html")).toBe("Index copied");
+  });
 });

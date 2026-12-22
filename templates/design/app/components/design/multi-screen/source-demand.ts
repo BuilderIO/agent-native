@@ -18,6 +18,7 @@ export interface SourceDemand {
   pinned: string[];
   /** Sources for static previews, nearest the viewport first; evictable. */
   preview: string[];
+  inView: string[];
 }
 
 /** Every screen that can paint at once: the live pool plus the static pool. */
@@ -46,7 +47,6 @@ export function selectSourceDemand({
   requiredIds?: ScreenIds;
   /** Screens showing a loaded preview or editor. */
   paintedIds?: ScreenIds;
-  /** What is on screen; none skips previews and painted screens. */
   viewport?: OverscannedViewportBounds | null;
   /** Screens near the viewport, previewed after every on-screen one. */
   overscannedViewport?: OverscannedViewportBounds | null;
@@ -55,22 +55,41 @@ export function selectSourceDemand({
    * `board` keeps board order within each band, so the list changes only as
    * screens cross the viewport, not as the camera moves.
    */
-  previewOrder?: "distance" | "board";
+  previewOrder?: "distance" | "board" | "suspended";
 }): SourceDemand {
   const protectedCandidates = [...protectedIds]
     .filter((id) => !requiredIds.has(id))
     .slice(0, OVERVIEW_LIVE_SCREEN_BUDGET);
   const protectedSet = new Set([...requiredIds, ...protectedCandidates]);
-  const live = frames
-    .filter(
-      (frame) =>
-        !protectedSet.has(frame.id) &&
-        liveIds.has(frame.id) &&
-        frame.geometry.width * zoom >= OVERVIEW_LEGIBLE_SCREEN_PX,
-    )
+  const liveCandidates = frames.filter(
+    (frame) =>
+      !protectedSet.has(frame.id) &&
+      liveIds.has(frame.id) &&
+      frame.geometry.width * zoom >= OVERVIEW_LEGIBLE_SCREEN_PX,
+  );
+  const orderedLiveCandidates = viewport
+    ? [
+        ...liveCandidates.filter((frame) =>
+          isFrameWithinOverscannedViewport(frame.geometry, viewport),
+        ),
+        ...liveCandidates.filter(
+          (frame) =>
+            !isFrameWithinOverscannedViewport(frame.geometry, viewport),
+        ),
+      ]
+    : liveCandidates;
+  const live = orderedLiveCandidates
     .slice(0, OVERVIEW_LIVE_SCREEN_BUDGET)
     .map((frame) => frame.id);
-  if (!viewport) return { pinned: [...protectedSet, ...live], preview: [] };
+  if (previewOrder === "suspended") {
+    return {
+      pinned: [...new Set([...protectedSet, ...live, ...paintedIds])],
+      preview: [],
+      inView: [],
+    };
+  }
+  if (!viewport)
+    return { pinned: [...protectedSet, ...live], preview: [], inView: [] };
   const liveSet = new Set(live);
   const painted = frames
     .filter(
@@ -102,9 +121,14 @@ export function selectSourceDemand({
     previewOrder === "board"
       ? band.map(({ id }) => id)
       : orderByViewportDistance(band, viewport);
-  const preview = [...order(onScreen), ...order(nearby)].slice(
+  const onScreenIds = order(onScreen);
+  const preview = [...onScreenIds, ...order(nearby)].slice(
     0,
     Math.max(0, Math.floor(previewBudget)),
   );
-  return { pinned, preview };
+  return {
+    pinned,
+    preview,
+    inView: [...painted, ...onScreenIds.slice(0, preview.length)],
+  };
 }

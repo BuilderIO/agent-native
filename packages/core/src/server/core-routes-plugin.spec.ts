@@ -1,3 +1,4 @@
+// oracle-change: Capabilities are published through authorized discovery after removing the standalone route.
 import { createApp, defineEventHandler, type H3Event } from "h3";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -1030,6 +1031,35 @@ describe("buildBuilderWaitlistFormPayload", () => {
     });
   });
 
+  it("sends a page URL with its query and hash scrubbed", () => {
+    const event = createMockEvent(
+      "https://forms.agent-native.com/_agent-native/builder/branch-waitlist",
+    );
+    const dirty =
+      "https://design.agent-native.com/design/abc?utm_source=news&p-key=canary-secret#access_token=canary-secret";
+    const clean =
+      "https://design.agent-native.com/design/abc?utm_source=news&p-key=%3Credacted%3E#access_token=%3Credacted%3E";
+
+    const fromBody = buildBuilderWaitlistFormPayload(event, "a@example.com", {
+      pageUrl: dirty,
+    });
+    const refererEvent = createMockEvent(
+      "https://forms.agent-native.com/_agent-native/builder/branch-waitlist",
+    );
+    refererEvent.req.headers.set("referer", dirty);
+    const fromReferer = buildBuilderWaitlistFormPayload(
+      refererEvent,
+      "a@example.com",
+      {},
+    );
+
+    for (const payload of [fromBody, fromReferer]) {
+      expect(payload.data.appUrl).toBe(clean);
+      expect(payload._meta.pageUrl).toBe(clean);
+      expect(JSON.stringify(payload)).not.toContain("canary-secret");
+    }
+  });
+
   it("maps the design make-real waitlist to a supported Design category", () => {
     const event = createMockEvent(
       "https://forms.agent-native.com/_agent-native/builder/branch-waitlist",
@@ -1101,6 +1131,25 @@ describe("buildBuilderWaitlistFormPayload", () => {
       },
     });
   });
+
+  it.each(["design_more_credits_waitlist", "design_more_apps_waitlist"])(
+    "maps the Design usage-limit waitlist %s to a supported Design category",
+    (useCase) => {
+      const event = createMockEvent(
+        "https://forms.agent-native.com/_agent-native/builder/branch-waitlist",
+      );
+
+      expect(
+        buildBuilderWaitlistFormPayload(event, "reader@example.com", {
+          source: "design_limit_dialog",
+          useCase,
+        }),
+      ).toMatchObject({
+        data: { useCase: "design_publish_app" },
+        _meta: { useCase: "design_publish_app" },
+      });
+    },
+  );
 
   it("falls back to the default use case for unknown waitlist values", () => {
     const event = createMockEvent(

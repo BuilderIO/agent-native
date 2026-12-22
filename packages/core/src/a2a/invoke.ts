@@ -21,6 +21,10 @@ import {
   type AnthropicManagedAgentContinuation,
 } from "./anthropic-managed-agents.js";
 import {
+  hasA2AActionCallHooks,
+  type A2AActionCallTarget,
+} from "./call-hooks.js";
+import {
   callAction as defaultCallAction,
   callAgent as defaultCallAgent,
 } from "./client.js";
@@ -86,11 +90,16 @@ const invocationProviderKindByTarget = new WeakMap<
   ResolvedAgentInvocationTarget,
   RemoteAgentKind
 >();
+const invocationSourceByTarget = new WeakMap<
+  ResolvedAgentInvocationTarget,
+  string
+>();
 
 export interface AgentInvocationResult {
   target: ResolvedAgentInvocationTarget;
   prompt: string;
   responseText: string;
+  taskId?: string;
   taskState?: "input-required";
   continuation?: AnthropicManagedAgentContinuation;
 }
@@ -128,6 +137,7 @@ export interface InvokeAgentOptions extends ResolveAgentInvocationTargetOptions 
   async?: boolean;
   timeoutMs?: number;
   pollIntervalMs?: number;
+  returnRecoverableArtifactsOnTimeout?: boolean;
   includeInvocationHint?: boolean;
   correlation?: A2ACorrelationMetadata;
   idempotencyKey?: string;
@@ -248,6 +258,7 @@ export async function resolveAgentInvocationTarget(
   if (agent.auth) invocationAuthByTarget.set(resolvedTarget, agent.auth);
   if (agent.kind)
     invocationProviderKindByTarget.set(resolvedTarget, agent.kind);
+  if (agent.source) invocationSourceByTarget.set(resolvedTarget, agent.source);
   return resolvedTarget;
 }
 
@@ -293,6 +304,7 @@ export async function invokeAgent(
           },
         ),
     });
+    const managedTaskId = randomUUID();
     const invokeHandler = async (): Promise<A2AHandlerResult> =>
       (await handler(
         {
@@ -300,7 +312,7 @@ export async function invokeAgent(
           parts: [{ type: "text", text: prompt }],
         },
         {
-          taskId: options.contextId ?? randomUUID(),
+          taskId: managedTaskId,
           contextId: options.contextId,
           writeArtifact: (name) => name,
         },
@@ -342,6 +354,7 @@ export async function invokeAgent(
       target,
       prompt,
       responseText,
+      taskId: managedTaskId,
       ...(taskState ? { taskState } : {}),
       ...(continuation ? { continuation } : {}),
     };
@@ -352,6 +365,7 @@ export async function invokeAgent(
     options.orgId,
   );
   const callAgent = options.runtime?.callAgent ?? defaultCallAgent;
+  let taskId: string | undefined;
   const responseText = await callAgent(target.url, promptToSend, {
     ...(auth
       ? { apiKey: authOptions.token }
@@ -365,6 +379,15 @@ export async function invokeAgent(
     async: options.async,
     timeoutMs: options.timeoutMs,
     pollIntervalMs: options.pollIntervalMs,
+    ...(options.returnRecoverableArtifactsOnTimeout !== undefined
+      ? {
+          returnRecoverableArtifactsOnTimeout:
+            options.returnRecoverableArtifactsOnTimeout,
+        }
+      : {}),
+    onUpdate: (task) => {
+      taskId = task.id;
+    },
     correlation: options.correlation,
     idempotencyKey: options.idempotencyKey,
     ...((options.cardUrl ?? target.cardUrl)
@@ -376,6 +399,19 @@ export async function invokeAgent(
     target,
     prompt: promptToSend,
     responseText,
+    ...(taskId ? { taskId } : {}),
+  };
+}
+
+function actionCallTarget(
+  target: ResolvedAgentInvocationTarget,
+): A2AActionCallTarget {
+  const source = invocationSourceByTarget.get(target);
+  return {
+    kind: target.kind,
+    ...(target.id !== undefined ? { id: target.id } : {}),
+    url: target.url,
+    ...(source ? { source } : {}),
   };
 }
 
@@ -430,10 +466,14 @@ export async function invokeAgentAction(
           orgDomain: options.orgDomain,
           orgSecret: options.orgSecret,
         }),
+    ...(options.orgId !== undefined ? { orgId: options.orgId } : {}),
     requestTimeoutMs: options.requestTimeoutMs,
     correlation: options.correlation,
     ...((options.cardUrl ?? target.cardUrl)
       ? { cardUrl: options.cardUrl ?? target.cardUrl }
+      : {}),
+    ...(hasA2AActionCallHooks()
+      ? { invocationTarget: actionCallTarget(target) }
       : {}),
   });
 

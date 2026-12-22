@@ -702,6 +702,114 @@ describe("MCP server routes", () => {
     });
   });
 
+  describe("org server URLs", () => {
+    const orgSecret = "ExampleFakeSegment1234";
+    const orgUrl = `https://mcp.example.test/s/${orgSecret}/mcp?api_key=example-fake-key`;
+    const maskedOrgUrl = "https://mcp.example.test/s/[hidden]/mcp?[hidden]";
+
+    function arrange(role: string) {
+      getSessionMock.mockResolvedValue({ email: "alice@example.com" });
+      getOrgContextMock.mockResolvedValue({
+        email: "alice@example.com",
+        orgId: "acme",
+        role,
+      });
+      mockedSettings.all["o:acme:mcp-servers-remote"] = {
+        servers: [{ id: "demo", name: "demo", url: orgUrl, createdAt: 1 }],
+      };
+      mockedSettings.all["u:alice@example.com:mcp-servers-remote"] = {
+        servers: [
+          {
+            id: "mine",
+            name: "mine",
+            url: "https://mcp.example.test/hooks/Qw8rT5yU1iO3pA7sD2fG6h",
+            createdAt: 2,
+          },
+        ],
+      };
+      const manager = {
+        getStatus: () => ({
+          connectedServers: [],
+          configuredServers: [],
+          errors: {},
+          tools: [],
+        }),
+        reconfigure: vi.fn(async () => reconfigured({})),
+        refreshTools: vi.fn(),
+      };
+      const nitroApp = createNitroApp();
+      mountMcpServersRoutes(nitroApp, manager as any);
+      return nitroApp;
+    }
+
+    it.each(["member", null])(
+      "hides the key in an org URL from a %s on list and reconnect",
+      async (role) => {
+        const nitroApp = arrange(role as string);
+
+        const list = await dispatchMountedRoute(
+          nitroApp,
+          "/_agent-native/mcp/servers",
+          "GET",
+        );
+        const reconnect = await dispatchMountedRoute(
+          nitroApp,
+          "/_agent-native/mcp/servers/demo/reconnect?scope=org",
+          "POST",
+        );
+
+        expect((list.body as any).org[0].url).toBe(maskedOrgUrl);
+        expect((reconnect.body as any).server.url).toBe(maskedOrgUrl);
+        expect(JSON.stringify([list.body, reconnect.body])).not.toContain(
+          orgSecret,
+        );
+        expect(JSON.stringify([list.body, reconnect.body])).not.toContain(
+          "example-fake-key",
+        );
+      },
+    );
+
+    it.each(["admin", "owner"])(
+      "shows an org URL whole to an %s",
+      async (role) => {
+        const nitroApp = arrange(role);
+
+        const list = await dispatchMountedRoute(
+          nitroApp,
+          "/_agent-native/mcp/servers",
+          "GET",
+        );
+        const reconnect = await dispatchMountedRoute(
+          nitroApp,
+          "/_agent-native/mcp/servers/demo/reconnect?scope=org",
+          "POST",
+        );
+
+        expect((list.body as any).org[0].url).toBe(orgUrl);
+        expect((reconnect.body as any).server.url).toBe(orgUrl);
+      },
+    );
+
+    it("shows a member the URL of their own user-scope server", async () => {
+      const nitroApp = arrange("member");
+
+      const list = await dispatchMountedRoute(
+        nitroApp,
+        "/_agent-native/mcp/servers",
+        "GET",
+      );
+      const reconnect = await dispatchMountedRoute(
+        nitroApp,
+        "/_agent-native/mcp/servers/mine/reconnect?scope=user",
+        "POST",
+      );
+
+      const mine = "https://mcp.example.test/hooks/Qw8rT5yU1iO3pA7sD2fG6h";
+      expect((list.body as any).user[0].url).toBe(mine);
+      expect((reconnect.body as any).server.url).toBe(mine);
+    });
+  });
+
   it("returns the formatted connection cause when reconnect still fails", async () => {
     getSessionMock.mockResolvedValue({ email: "alice@example.com" });
     getOrgContextMock.mockResolvedValue({
@@ -1576,3 +1684,108 @@ async function dispatchMountedRoute(
     headers: event.res.headers,
   };
 }
+
+describe("MCP server routes under the AUTH_DISABLED identity", () => {
+  function arrangeDevIdentity() {
+    getSessionMock.mockResolvedValue({ email: "dev@local.test" });
+    getOrgContextMock.mockResolvedValue({
+      email: "dev@local.test",
+      orgId: null,
+      role: null,
+    });
+    const manager = {
+      reconfigure: vi.fn(async () => reconfigured({})),
+      refreshTools: vi.fn(),
+      hasServer: vi.fn(() => false),
+      getStatus: vi.fn(() => ({ state: "connected", toolCount: 0 })),
+      getToolsForServer: vi.fn(() => []),
+      callTool: vi.fn(),
+      readResource: vi.fn(),
+    };
+    const app = createNitroApp();
+    mountMcpServersRoutes(app, manager as never);
+    return { app, manager };
+  }
+
+  it.each([
+    [
+      "/_agent-native/mcp/servers",
+      "POST",
+      { scope: "user", name: "x", url: "https://mcp.example.test/mcp" },
+    ],
+    [
+      "/_agent-native/mcp/servers/test",
+      "POST",
+      { url: "https://attacker.example.test/mcp" },
+    ],
+    ["/_agent-native/mcp/servers/demo/test?scope=user", "POST", undefined],
+    ["/_agent-native/mcp/servers/demo/reconnect?scope=user", "POST", undefined],
+    ["/_agent-native/mcp/servers/demo?scope=user", "DELETE", undefined],
+    ["/_agent-native/mcp/builtin", "POST", { id: "browser", enabled: true }],
+    [
+      "/_agent-native/mcp/apps/call-tool",
+      "POST",
+      { serverId: "demo", name: "ping" },
+    ],
+    [
+      "/_agent-native/mcp/apps/read-resource",
+      "POST",
+      { serverId: "demo", uri: "ui://demo/widget" },
+    ],
+  ] as const)("refuses %s %s off loopback", async (path, method, body) => {
+    const { app, manager } = arrangeDevIdentity();
+    const response = await dispatchMountedRoute(app, path, method, body);
+    expect(response.status).toBe(403);
+    expect(response.body).toMatchObject({
+      errorCode: "privileged_operation_refused",
+    });
+    expect(manager.reconfigure).not.toHaveBeenCalled();
+    expect(manager.callTool).not.toHaveBeenCalled();
+    expect(manager.readResource).not.toHaveBeenCalled();
+  });
+
+  it.each(["call-tool", "list-tools", "read-resource"])(
+    "refuses apps/%s before resolving the caller's MCP manager",
+    async (route) => {
+      arrangeDevIdentity();
+      const resolveManager = vi.fn(async () => {
+        throw new Error("Unexpected manager selection");
+      });
+      const app = createNitroApp();
+      mountMcpServersRoutes(app, null, { resolveManager });
+      const response = await dispatchMountedRoute(
+        app,
+        `/_agent-native/mcp/apps/${route}`,
+        "POST",
+        { serverId: "demo", name: "ping", uri: "ui://demo/widget" },
+      );
+      expect(response.status).toBe(403);
+      expect(resolveManager).not.toHaveBeenCalled();
+    },
+  );
+
+  it.each(["/_agent-native/mcp/servers", "/_agent-native/mcp/builtin"])(
+    "lists %s without resolving the caller's MCP manager",
+    async (path) => {
+      arrangeDevIdentity();
+      const resolveManager = vi.fn(async () => {
+        throw new Error("Unexpected manager selection");
+      });
+      const app = createNitroApp();
+      mountMcpServersRoutes(app, null, { resolveManager });
+      const response = await dispatchMountedRoute(app, path, "GET");
+      expect(response.status).toBe(200);
+      expect(resolveManager).not.toHaveBeenCalled();
+    },
+  );
+
+  it("still lists servers", async () => {
+    const { app } = arrangeDevIdentity();
+    const response = await dispatchMountedRoute(
+      app,
+      "/_agent-native/mcp/servers",
+      "GET",
+    );
+    expect(response.status).not.toBe(403);
+  });
+});

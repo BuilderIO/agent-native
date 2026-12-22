@@ -1,4 +1,6 @@
 import { appPath } from "@agent-native/core/client/api-path";
+import { injectedAgentNativeAppId } from "@agent-native/core/client/app-config";
+import { themeStorageKeyForApp } from "@agent-native/core/client/theme";
 import {
   AppSidebarFooter,
   AppSidebarHeader,
@@ -103,6 +105,7 @@ import {
   useActionMutation,
   useChangeVersions,
 } from "@agent-native/core/client/hooks";
+import { useHostChat } from "@agent-native/core/client/host-chat";
 import { useT } from "@agent-native/core/client/i18n";
 import {
   OwnershipChatHistoryRail,
@@ -1419,6 +1422,7 @@ function AnalyticsChatsSection({
       className="an-chat-history-rail__collapse"
       data-state={open ? "open" : "closed"}
       aria-hidden={!open}
+      inert={!open || undefined}
     >
       <div className="ms-4 min-w-0 space-y-0.5">
         <OwnershipChatHistoryRail
@@ -1503,6 +1507,7 @@ export function Sidebar({ mobile }: { mobile?: boolean } = {}) {
     ? DASHBOARD_SESSION_LOADING_SCOPE
     : dashboardCacheScope(auth);
 
+  const desktopChat = useHostChat() === "desktop";
   const isAskRoute = isAnalyticsAskPath(location.pathname);
   const askThreadId = analyticsAskThreadIdFromPath(location.pathname);
   const activeDashboardId = useMemo(() => {
@@ -1534,7 +1539,12 @@ export function Sidebar({ mobile }: { mobile?: boolean } = {}) {
   const { data: popularity, isReady: popularityReady } = usePopularity();
 
   useEffect(() => {
-    if (typeof window !== "undefined" && window.localStorage.getItem("theme")) {
+    if (
+      typeof window !== "undefined" &&
+      window.localStorage.getItem(
+        themeStorageKeyForApp(injectedAgentNativeAppId()),
+      )
+    ) {
       return;
     }
     callAction("get-theme", {}, { method: "GET" })
@@ -2226,13 +2236,17 @@ export function Sidebar({ mobile }: { mobile?: boolean } = {}) {
   };
 
   const collapsedNavItems = [
-    {
-      icon: IconMessageCircle,
-      label: t("navigation.ask"),
-      href: "/ask",
-      active: isAskRoute,
-      onClick: handleAskClick,
-    },
+    ...(desktopChat
+      ? []
+      : [
+          {
+            icon: IconMessageCircle,
+            label: t("navigation.ask"),
+            href: "/ask",
+            active: isAskRoute,
+            onClick: handleAskClick,
+          },
+        ]),
     {
       icon: IconChartBar,
       label: t("navigation.dashboards"),
@@ -2375,43 +2389,44 @@ export function Sidebar({ mobile }: { mobile?: boolean } = {}) {
           />
           <div className="flex min-h-0 flex-1 flex-col overflow-hidden py-2">
             <nav className="min-h-0 min-w-0 flex flex-1 flex-col space-y-0.5 overflow-x-hidden overflow-y-auto px-2 py-3">
-              {/* Ask section */}
-              <div className="order-1 group/section min-w-0 space-y-0.5">
-                <div className="flex w-full min-w-0 items-center">
-                  <Link
-                    to="/ask"
-                    onClick={handleAskClick}
-                    className="flex min-w-0 flex-1 items-center gap-2 px-2 py-1.5 text-xs text-primary"
-                  >
-                    <IconMessageCircle className="size-4 shrink-0 text-primary" />
-                    <span className="min-w-0 flex-1 truncate text-primary">
-                      {t("navigation.ask")}
-                    </span>
-                  </Link>
-                  <button
-                    type="button"
-                    onClick={toggleAskOpen}
-                    className="me-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-muted-foreground/70 hover:bg-sidebar-accent hover:text-foreground"
-                    aria-label={
-                      askOpen
-                        ? t("sidebar.collapseAsk")
-                        : t("sidebar.expandAsk")
-                    }
-                    aria-expanded={askOpen}
-                  >
-                    <IconChevronDown
-                      className={cn(
-                        "h-3.5 w-3.5 shrink-0 transition-transform",
-                        !askOpen && "-rotate-90",
-                      )}
-                    />
-                  </button>
+              {desktopChat ? null : (
+                <div className="order-1 group/section min-w-0 space-y-0.5">
+                  <div className="flex w-full min-w-0 items-center">
+                    <Link
+                      to="/ask"
+                      onClick={handleAskClick}
+                      className="flex min-w-0 flex-1 items-center gap-2 px-2 py-1.5 text-xs text-primary"
+                    >
+                      <IconMessageCircle className="size-4 shrink-0 text-primary" />
+                      <span className="min-w-0 flex-1 truncate text-primary">
+                        {t("navigation.ask")}
+                      </span>
+                    </Link>
+                    <button
+                      type="button"
+                      onClick={toggleAskOpen}
+                      className="me-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-muted-foreground/70 hover:bg-sidebar-accent hover:text-foreground"
+                      aria-label={
+                        askOpen
+                          ? t("sidebar.collapseAsk")
+                          : t("sidebar.expandAsk")
+                      }
+                      aria-expanded={askOpen}
+                    >
+                      <IconChevronDown
+                        className={cn(
+                          "h-3.5 w-3.5 shrink-0 transition-transform",
+                          !askOpen && "-rotate-90",
+                        )}
+                      />
+                    </button>
+                  </div>
+                  <AnalyticsChatsSection
+                    askThreadId={askThreadId}
+                    open={askOpen}
+                  />
                 </div>
-                <AnalyticsChatsSection
-                  askThreadId={askThreadId}
-                  open={askOpen}
-                />
-              </div>
+              )}
 
               {/* Sessions link */}
               <Link

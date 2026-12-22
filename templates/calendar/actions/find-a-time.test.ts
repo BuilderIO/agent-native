@@ -20,7 +20,10 @@ vi.mock("./list-events.js", () => ({
 
 vi.mock("./action-chat-ui.js", () => ({
   calendarTimeChoiceChange: () => null,
-  resolveCalendarActionLocale: async () => "en-US",
+}));
+
+vi.mock("@agent-native/core/localization/user-locale", () => ({
+  resolveUserLocale: async () => "en-US",
 }));
 
 vi.mock("../server/lib/google-calendar.js", () => ({

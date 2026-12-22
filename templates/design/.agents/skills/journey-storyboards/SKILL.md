@@ -91,7 +91,7 @@ sizes and persists the whole tree in one transaction.
    could not be updated live and may still show (and re-save) the previous
    version; call again with the same `designId` to retry the live sync.
 
-Options: `designId` (refresh that design), `cardWidth` (default 360),
+Options: `designId` (refresh that design), `pageId` (draw on that page of the design; omit for the first page), `cardWidth` (default 360),
 `maxExamplesPerNode` (default 3, at most 6), `includeScreenshotless` (default false).
 Each call accepts at most 2,000 journey nodes and 900 frame entries, with a
 256 MiB total screenshot-byte limit.

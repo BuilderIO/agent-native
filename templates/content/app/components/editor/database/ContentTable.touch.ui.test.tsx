@@ -41,9 +41,17 @@ function stubHover(canHover: boolean) {
   );
 }
 
-function GutterHarness({ selecting }: { selecting: boolean }) {
-  const { gutterWidth, containerProps } =
-    useContentTableSelectionGutter(selecting);
+function GutterHarness({
+  selecting,
+  rowsCanBeDragged,
+}: {
+  selecting: boolean;
+  rowsCanBeDragged?: boolean;
+}) {
+  const { gutterWidth, containerProps } = useContentTableSelectionGutter(
+    selecting,
+    rowsCanBeDragged,
+  );
   return (
     <div data-gutter-width={gutterWidth} {...containerProps}>
       <div data-table-selection-gutter="">
@@ -74,6 +82,27 @@ describe("selection gutter on touch-only devices", () => {
 
     await act(async () => root.render(<GutterHarness selecting />));
     expect(gutterWidth()).toBe("56");
+  });
+
+  it("narrows to the checkbox when no row can be dragged", async () => {
+    stubHover(true);
+    await act(async () =>
+      root.render(<GutterHarness selecting={false} rowsCanBeDragged={false} />),
+    );
+    expect(gutterWidth()).toBe("32");
+  });
+
+  it("opens only as wide as the checkbox on touch when no row can be dragged", async () => {
+    stubHover(false);
+    await act(async () =>
+      root.render(<GutterHarness selecting={false} rowsCanBeDragged={false} />),
+    );
+    expect(gutterWidth()).toBe("0");
+
+    await act(async () =>
+      root.render(<GutterHarness selecting rowsCanBeDragged={false} />),
+    );
+    expect(gutterWidth()).toBe("32");
   });
 
   it("reveals the gutter while keyboard focus is inside it", async () => {

@@ -305,8 +305,9 @@ test.describe("Cmd+Opt+G frame selection", () => {
     await page
       .locator("[data-design-inspector-section]")
       .filter({ has: page.getByRole("heading", { name: "Fill", exact: true }) })
-      .locator("[data-inspector-action-rail]")
+      .locator(".inspector-section-header")
       .getByRole("button", { name: "Add fill" })
+      .last()
       .click();
 
     await expect(app.node(wrapper.id)).toHaveCSS(

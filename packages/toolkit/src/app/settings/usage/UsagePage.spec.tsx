@@ -11,6 +11,7 @@ import type { UsageMetricsData } from "./usage-model.js";
 const state = vi.hoisted(() => ({
   metrics: undefined as unknown,
   creditUsage: null as unknown,
+  creditQuery: {} as Record<string, unknown>,
   alerts: [] as unknown[],
   chatgpt: undefined as unknown,
   calls: [] as Array<{ name: string; params: unknown }>,
@@ -39,6 +40,7 @@ vi.mock("@agent-native/core/client/hooks", () => ({
         isFetching: false,
         isSuccess: true,
         refetch: vi.fn(),
+        ...state.creditQuery,
       };
     }
     return {
@@ -192,6 +194,7 @@ beforeEach(() => {
   state.alerts = [];
   state.chatgpt = undefined;
   state.creditUsage = null;
+  state.creditQuery = {};
   state.mutations = [];
   container = document.createElement("div");
   document.body.appendChild(container);
@@ -301,6 +304,50 @@ describe("UsagePage", () => {
     ).toBe(true);
     expect(container.textContent).toContain("Workspace balance");
     expect(container.textContent).toContain("50");
+  });
+
+  it("shows no workspace credit balance where commercial surfaces are hidden", () => {
+    vi.stubGlobal("__AGENT_NATIVE_APP_CONFIG__", {
+      billing: { commercialSurfaces: "hide" },
+    });
+    state.metrics = metrics({
+      access: { viewerEmail: "admin@example.com", canViewWorkspace: true },
+    });
+    state.creditUsage = {
+      plan: "paid",
+      balance: 50,
+      quota: { period: "monthly", limit: 100, used: 50, remaining: 50 },
+    };
+    render(admin);
+
+    expect(container.textContent).not.toContain("Workspace balance");
+    expect(container.textContent).not.toMatch(/credits?\b/i);
+  });
+
+  const creditSkeleton = () =>
+    container.querySelector('section[aria-hidden="true"]');
+
+  it("shows the Builder balance skeleton only while the balance is loading", () => {
+    state.metrics = metrics({
+      access: { viewerEmail: "admin@example.com", canViewWorkspace: true },
+    });
+    state.creditUsage = undefined;
+    state.creditQuery = { isSuccess: false, isLoading: true, isFetching: true };
+    render(admin);
+
+    expect(creditSkeleton()).not.toBeNull();
+  });
+
+  it("shows no Builder balance skeleton for a balance read that is not running", () => {
+    state.metrics = metrics({
+      access: { viewerEmail: "admin@example.com", canViewWorkspace: true },
+    });
+    state.creditUsage = undefined;
+    state.creditQuery = { isSuccess: false, isLoading: false };
+    render(admin);
+
+    expect(creditSkeleton()).toBeNull();
+    expect(container.textContent).not.toContain("Workspace balance");
   });
 
   it("hides the Builder balance panel when the workspace is not connected", () => {

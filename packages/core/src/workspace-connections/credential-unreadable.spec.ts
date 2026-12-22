@@ -46,6 +46,7 @@ import {
 
 import { createTestPglite } from "../a2a/test-pglite.js";
 import { resetAppConfigForTests } from "../app-config/index.js";
+import { ensureIdentitySubjectsTable } from "../identity/subjects.js";
 import { writeAppSecret } from "../secrets/storage.js";
 import { runWithRequestContext } from "../server/request-context.js";
 import { lookupKeysForRef } from "./credential-key-aliases.js";
@@ -142,6 +143,8 @@ function resetAppSecretSelects(): void {
 
 function recordAppSecretSelect(sql: string, args: readonly unknown[]): void {
   if (!/^\s*select/i.test(sql) || !/\bfrom\s+app_secrets\b/i.test(sql)) return;
+  if (/\bfrom\s+identity_subjects\b/i.test(sql))
+    args = [args[0], args[5], ...args.slice(7)];
   appSecretSelects.push({
     scope: args[0] == null ? "" : String(args[0]),
     scopeId: args[1] == null ? "" : String(args[1]),
@@ -198,7 +201,7 @@ function safeLookupFailureReason(connectionId: string): string {
 }
 
 beforeAll(async () => {
-  pglite = await createTestPglite();
+  pglite = await createTestPglite({ reuseEmptyBootstrap: true });
   sharedClient = {
     async execute(arg) {
       const sql = typeof arg === "string" ? arg : arg.sql;
@@ -213,6 +216,7 @@ beforeAll(async () => {
       return { rows: [], rowsAffected: Number(result.changes ?? 0) };
     },
   };
+  await ensureIdentitySubjectsTable();
 });
 
 beforeEach(async () => {
@@ -226,6 +230,7 @@ beforeEach(async () => {
     "workspace_connections",
     "workspace_user_groups",
     "app_secrets",
+    "identity_subjects",
     "settings",
     "org_members",
   ]) {

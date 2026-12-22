@@ -1,6 +1,5 @@
 // @vitest-environment happy-dom
-import type { ReactNode } from "react";
-import { act } from "react";
+import React, { act, type ReactNode } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -82,14 +81,20 @@ vi.mock("@tanstack/react-query", () => ({
   useQueryClient: () => ({ setQueryData: vi.fn(), invalidateQueries: vi.fn() }),
 }));
 
-vi.mock("@/components/ui/tooltip", () => ({
+vi.mock("@agent-native/toolkit/ui/base-ui/tooltip", () => ({
   Tooltip: ({ children }: { children?: ReactNode }) => children,
-  TooltipTrigger: ({ children }: { children?: ReactNode }) => children,
-  TooltipContent: () => null,
+  TooltipTrigger: ({
+    render,
+    children,
+  }: {
+    render: React.ReactElement<{ children?: ReactNode }>;
+    children?: ReactNode;
+  }) => React.cloneElement(render, undefined, children),
+  TooltipPopup: () => null,
   TooltipProvider: ({ children }: { children?: ReactNode }) => children,
 }));
-vi.mock("@/components/ui/button", () => ({
-  Button: ({
+vi.mock("@agent-native/toolkit/ui/base-ui/button", () => {
+  const Button = ({
     children,
     "aria-label": label,
     disabled,
@@ -103,14 +108,16 @@ vi.mock("@/components/ui/button", () => ({
     <button aria-label={label} disabled={disabled} onClick={onClick}>
       {children}
     </button>
-  ),
+  );
+  return { Button, IconButton: Button };
+});
+vi.mock("@agent-native/toolkit/ui/base-ui/input", () => ({
+  Input: () => null,
 }));
-vi.mock("@/components/ui/label", () => ({
-  Label: ({ children }: { children?: ReactNode }) => children,
+vi.mock("@agent-native/toolkit/ui/base-ui/switch", () => ({
+  Switch: () => null,
 }));
-vi.mock("@/components/ui/input", () => ({ Input: () => null }));
-vi.mock("@/components/ui/switch", () => ({ Switch: () => null }));
-vi.mock("@/components/ui/select", () => ({
+vi.mock("@agent-native/toolkit/ui/base-ui/select", () => ({
   Select: ({
     children,
     onValueChange,
@@ -124,15 +131,21 @@ vi.mock("@/components/ui/select", () => ({
     }
     return children;
   },
-  SelectContent: ({ children }: { children?: ReactNode }) => children,
+  SelectPopup: ({ children }: { children?: ReactNode }) => children,
   SelectItem: ({ children }: { children?: ReactNode }) => children,
   SelectTrigger: ({ children }: { children?: ReactNode }) => children,
   SelectValue: () => null,
 }));
-vi.mock("@/components/ui/popover", () => ({
+vi.mock("@agent-native/toolkit/ui/base-ui/popover", () => ({
   Popover: ({ children }: { children?: ReactNode }) => children,
-  PopoverContent: ({ children }: { children?: ReactNode }) => children,
-  PopoverTrigger: ({ children }: { children?: ReactNode }) => children,
+  PopoverPopup: ({ children }: { children?: ReactNode }) => children,
+  PopoverTrigger: ({
+    render,
+    children,
+  }: {
+    render: React.ReactElement<{ children?: ReactNode }>;
+    children?: ReactNode;
+  }) => React.cloneElement(render, undefined, children),
 }));
 
 import { buildComponentPropRows, ComponentSection } from "./component-section";

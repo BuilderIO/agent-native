@@ -1,14 +1,13 @@
 import { openCommandMenu } from "@agent-native/toolkit/app/shared";
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import { isBoardFile } from "@shared/board-file";
+import { JUST_THIS_ONE_ATTRIBUTE } from "@shared/code-layer";
 import type { MotionPrototypeTransitionDecodeResult } from "@shared/motion-prototype-transition";
 import { isRunningAppSourceType } from "@shared/source-mode";
 import { visualEditPreviewForViewer } from "@shared/visual-edit-preview";
 import { useState, useEffect, useCallback } from "react";
-import { toast } from "sonner";
 
-import { breakpointLabelForWidth } from "@/components/design/BreakpointBar";
 import type { IframeHotkeyPayload } from "@/components/design/design-canvas/iframe-events";
-import type { MotionTrackWire } from "@/components/design/design-canvas/motion-types";
 import { recordDesignPerformance } from "@/components/design/design-trace";
 import { DesignCanvas } from "@/components/design/DesignCanvas";
 import { getBreakpointIframeId } from "@/components/design/multi-screen/iframe-targeting";
@@ -27,15 +26,6 @@ import { externalPreviewUrlForContent } from "@/pages/design-editor/preview-html
 
 import { codeLayerPatchMessage } from "../code-layer-state";
 import { runApplyToSource } from "../commands/apply-to-source";
-import {
-  beginOptimisticBreakpointSetPatch,
-  optimisticAddBreakpointData,
-} from "../commands/optimistic-breakpoint-mutation";
-import { getDesignBreakpointWidths } from "../data-operations";
-import {
-  cloneCanvasFrameGeometry,
-  getCanvasFrameGeometry,
-} from "../design-data-geometry-utils";
 import { NO_SELECTORS, previewUrlAtLiveRoute } from "../design-editor-shared";
 import { isSupersededSelectionEcho } from "../editor-helpers";
 import { applyKScaleStyleChanges } from "../k-scale";
@@ -84,8 +74,6 @@ import type { EditorSourceAndSync } from "./use-editor-source-and-sync";
 import type { EditorToolsAndVectors } from "./use-editor-tools-and-vectors";
 
 const NO_SELECTOR_GROUPS: string[][] = [];
-
-const NO_MOTION_TRACKS: MotionTrackWire[] = [];
 
 type OverviewScreenRenderer = NonNullable<
   React.ComponentProps<typeof MultiScreenCanvas>["renderScreenContent"]
@@ -144,7 +132,6 @@ export function useEditorScreenRendering({
     t,
     id,
     session,
-    queryClient,
     isVisualEditSurface,
     isLiveCanvasShareLink,
     mode,
@@ -181,7 +168,6 @@ export function useEditorScreenRendering({
     clearPendingOverviewLayerSelectionTimer,
     lockedLayerIds,
     hiddenLayerIds,
-    motionDockOpen,
     activeBreakpointWidthState,
     setActiveBreakpointWidthState,
     activeBreakpointWidthStateRef,
@@ -197,8 +183,6 @@ export function useEditorScreenRendering({
     canCommentDesign,
     liveCollaborationEnabled,
     reviewSendingThreadId,
-    addBreakpointMutation,
-    updateBreakpointMutation,
     reserveVisualEditSnapshot,
     scheduleVisualEditSnapshotPublication,
     handleComponentSourceJump,
@@ -214,28 +198,22 @@ export function useEditorScreenRendering({
     files,
     codeLayerSourceForScreen,
     liveScreenSnapshotsById,
-    designDataJson,
     designSourceType,
     layoutGrids,
-    designDataJsonRef,
     boardFileId,
     overviewScreens,
     localhostPreviewTokenQuery,
     remoteVisualEditPending,
     handleScreenExternalContentSnapshot,
+    advanceLocalhostSourceRevision,
     getScreenRootComputedStylesCallback,
   } = editorFilesAndSaving;
   const {
     effectivePreviewTokensByScreenId,
     effectiveLiveEditCapabilitiesByScreenId,
     effectiveLiveEditRegistrationCapabilitiesByScreenId,
-    responsiveEditScopeRef,
-    lastAppliedActiveBreakpointIdRef,
-    persistActiveBreakpoint,
     publicVisualEditConnectionId,
-    handleGeometryCommit,
     activeFile,
-    designBreakpoints,
     handleBreakpointBarSelect,
     handleEffectivePreviewTokenChange,
     handleLiveEditCapabilityChange,
@@ -259,26 +237,18 @@ export function useEditorScreenRendering({
   } = editorCanvasAndScreens;
   const {
     contentRenderRevision,
-    motionDurationMs,
-    motionDefaultEase,
-    motionEasingVariables,
     zoom,
     selectedCanvasSelectorCandidates,
     selectedCanvasSelector,
     canEditLiveScreen,
     designFusionUrl,
     fusionAppStarting,
-    motionTracksWire,
-    motionPathTargetNodeId,
-    motionPathTrackId,
-    motionSelectedTarget,
-    motionOriginEditing,
+    fusionRunReloadNonce,
   } = editorLiveEditsAndPresence;
   const {
     hoveredCanvasSelectorCandidates,
     hoveredCanvasSelector,
     applyFileContentUpdate,
-    handleMotionCanvasPathTracksChange,
   } = editorContentAndComponents;
   const {
     reviewFocusRequest,
@@ -311,7 +281,6 @@ export function useEditorScreenRendering({
   const {
     runtimeStructureDeleteRequest,
     runtimeStructureRollbackRequest,
-    reflowOverviewScreensForBreakpoints,
     commentPinsHidden,
     handleRuntimeStructureInsertRejected,
     handleRuntimeStructureInsertApplied,
@@ -330,6 +299,8 @@ export function useEditorScreenRendering({
     previewColorScheme,
     screenReloadNonces,
     handleModeChange,
+    appScreenId,
+    editLiveFrame,
   } = editorModes;
   const { exportPreviewScreenId } = editorExportAndHandoff;
   const {
@@ -342,8 +313,13 @@ export function useEditorScreenRendering({
     handleInScreenGradientEditChange,
     statePreviewTarget,
     activeLocalhostRelPath,
-    activeLocalhostSourceSnapshotHtml,
+    activeLocalhostWriteSnapshot,
     handleScreenElementMarqueeSelect,
+    interactCapture: {
+      commentActive: interactCommentActive,
+      commentPinsShown: interactCommentPinsShown,
+      stopComment: stopInteractComment,
+    },
   } = editorLayerActions;
   const { activeLocalhostConnectionId, requestLocalhostWrite } =
     editorSourceAndSync;
@@ -406,6 +382,10 @@ export function useEditorScreenRendering({
         breakpointWidthPx?: number;
       } = {},
     ) => {
+      if (intent && screenId === appScreenId) {
+        editLiveFrame();
+        return;
+      }
       const currentSelection = selectedElementRef.current;
       const supersededEcho = intent
         ? false
@@ -425,7 +405,7 @@ export function useEditorScreenRendering({
       }
       handleScreenElementSelect(screenId, info, intent, options);
     },
-    [handleScreenElementSelect],
+    [handleScreenElementSelect, appScreenId, editLiveFrame],
   );
 
   const handleIframeHotkey = useCallback((payload: IframeHotkeyPayload) => {
@@ -553,12 +533,13 @@ export function useEditorScreenRendering({
         codeLayerSourceForScreen(screenId),
       );
       if (patch.status !== "applied") {
-        toast.error(
-          codeLayerPatchMessage(
+        toast.add({
+          type: "error",
+          title: codeLayerPatchMessage(
             patch.status === "failed" ? patch.reason : null,
             t("designEditor.patchProof.selectorMissing"),
           ),
-        );
+        });
         return false;
       }
       if (patch.content === content) return true;
@@ -592,6 +573,7 @@ export function useEditorScreenRendering({
       const STRIP_ATTRS = [
         "data-agent-native-node-id",
         "data-code-layer-id",
+        JUST_THIS_ONE_ATTRIBUTE,
       ] as const;
       for (const attr of STRIP_ATTRS) {
         doc.querySelectorAll(`[${attr}]`).forEach((el) => {
@@ -613,7 +595,15 @@ export function useEditorScreenRendering({
       runApplyToSource({
         activeLocalhostConnectionId,
         activeLocalhostRelPath,
-        activeLocalhostSourceSnapshotHtml,
+        snapshot: activeLocalhostWriteSnapshot,
+        onWritten: (previous, versionHash) => {
+          if (activeFile)
+            advanceLocalhostSourceRevision(
+              activeFile.id,
+              previous,
+              versionHash,
+            );
+        },
         canEditDesign,
         id,
         latestActiveContentRef,
@@ -628,7 +618,8 @@ export function useEditorScreenRendering({
       activeFile?.id,
       activeLocalhostConnectionId,
       activeLocalhostRelPath,
-      activeLocalhostSourceSnapshotHtml,
+      activeLocalhostWriteSnapshot,
+      advanceLocalhostSourceRevision,
       requestLocalhostWrite,
       t,
     ],
@@ -636,7 +627,7 @@ export function useEditorScreenRendering({
 
   const zoomLabel = `${Math.round(zoom)}%`;
   const [openZoomControl, setOpenZoomControl] = useState<
-    "toolbar" | "inspector" | "topbar" | null
+    "toolbar" | "inspector" | null
   >(null);
   const zoomInputDigits = String(Math.round(zoom));
   const [zoomInputValue, setZoomInputValue] = useState(zoomInputDigits);
@@ -929,7 +920,9 @@ export function useEditorScreenRendering({
             screenSnapshotOnly ? undefined : handleLiveRoutePathChange
           }
           previewColorScheme={screenIsActive ? previewColorScheme : null}
-          previewReloadNonce={screenReloadNonces[screen.id] ?? 0}
+          previewReloadNonce={
+            (screenReloadNonces[screen.id] ?? 0) + fusionRunReloadNonce
+          }
           onPreviewThemeStatus={handlePreviewThemeStatus}
           onPrototypeNavigate={
             mode === "interact" && screenIsActive
@@ -970,6 +963,7 @@ export function useEditorScreenRendering({
           onBootStart={renderOptions?.onBootStart}
           onBootReady={renderOptions?.onBootReady}
           onRuntimeReload={renderOptions?.onRuntimeReload}
+          onReviewPanToReveal={renderOptions?.onReviewPanToReveal}
           onExternalContentSnapshot={
             screenSnapshotOnly
               ? undefined
@@ -1009,29 +1003,6 @@ export function useEditorScreenRendering({
           fusionUrl={designFusionUrl}
           appStarting={fusionAppStarting}
           onComponentSourceJump={handleComponentSourceJump}
-          motionTracks={screenIsActive ? motionTracksWire : NO_MOTION_TRACKS}
-          motionEasingVariables={motionEasingVariables}
-          motionDefaultEase={motionDefaultEase}
-          motionDurationMs={motionDurationMs}
-          motionPathEditingEnabled={
-            screenIsActive &&
-            motionDockOpen &&
-            (canEditDesign || canEditLiveScreen(screen.id))
-          }
-          motionPathTargetNodeId={motionPathTargetNodeId}
-          motionPathTrackId={motionPathTrackId}
-          motionOriginEditingEnabled={
-            screenIsActive &&
-            motionOriginEditing &&
-            motionDockOpen &&
-            (canEditDesign || canEditLiveScreen(screen.id))
-          }
-          motionOriginTargetNodeId={motionSelectedTarget?.nodeId ?? null}
-          onMotionPathTracksChange={
-            screenIsActive && (canEditDesign || canEditLiveScreen(screen.id))
-              ? handleMotionCanvasPathTracksChange
-              : undefined
-          }
           gradientEditTarget={
             inScreenGradientEditTarget?.screenId === screen.id
               ? inScreenGradientEditTarget
@@ -1106,6 +1077,10 @@ export function useEditorScreenRendering({
             });
           }}
           onElementMarqueeSelect={(infos, intent) => {
+            if (intent && screen.id === appScreenId) {
+              editLiveFrame();
+              return;
+            }
             activateResponsiveScope();
             handleScreenElementMarqueeSelect(screen.id, infos, intent);
           }}
@@ -1183,10 +1158,20 @@ export function useEditorScreenRendering({
             handleScreenElementDblClickText(screen.id, info)
           }
           tweakValues={cssVarValues}
-          drawMode={false}
-          pinMode={screenIsActive && pinMode}
-          commentPinsHidden={commentPinsHidden || !screenIsActive}
-          onExitPinMode={handleExitReviewCommentMode}
+          pinMode={
+            screenIsActive &&
+            (mode === "interact" ? interactCommentActive : pinMode)
+          }
+          commentPinsHidden={
+            mode === "interact"
+              ? !(screenIsActive && interactCommentPinsShown)
+              : commentPinsHidden || !screenIsActive
+          }
+          onExitPinMode={
+            mode === "interact"
+              ? stopInteractComment
+              : handleExitReviewCommentMode
+          }
           designId={id}
           reviewCanPost={canCommentDesign}
           reviewCanResolve={canEditDesign}
@@ -1247,17 +1232,8 @@ export function useEditorScreenRendering({
       getRuntimeVerificationSnapshotCallback,
       designFusionUrl,
       fusionAppStarting,
+      fusionRunReloadNonce,
       handleComponentSourceJump,
-      motionTracksWire,
-      motionPathTargetNodeId,
-      motionPathTrackId,
-      motionSelectedTarget,
-      motionOriginEditing,
-      motionDockOpen,
-      handleMotionCanvasPathTracksChange,
-      motionDefaultEase,
-      motionEasingVariables,
-      motionDurationMs,
       inScreenGradientEditTarget,
       handleInScreenGradientEditChange,
       statePreviewTarget,
@@ -1299,6 +1275,8 @@ export function useEditorScreenRendering({
       hiddenLayerIds,
       handleIframeElementSelect,
       handleScreenElementMarqueeSelect,
+      appScreenId,
+      editLiveFrame,
       handleScreenElementHover,
       handleEditorDragStateChange,
       handleScreenElementClear,
@@ -1324,6 +1302,9 @@ export function useEditorScreenRendering({
       repromptDraftRequest,
       handleRepromptDraftConsumed,
       handleExitReviewCommentMode,
+      interactCommentActive,
+      interactCommentPinsShown,
+      stopInteractComment,
       layoutGrids,
       t,
     ],
@@ -1410,163 +1391,12 @@ export function useEditorScreenRendering({
     },
     [boardFileId, handleKScaleStyleBatchChange],
   );
-  const addDesignBreakpoint = useCallback(
-    (widthPx: number, label?: string) => {
-      if (!id) return;
-      const resolvedLabel = label ?? breakpointLabelForWidth(widthPx);
-      const existingWidths = getDesignBreakpointWidths(
-        designDataJsonRef.current,
-      );
-      if (existingWidths.includes(widthPx)) return;
-      const nextWidths = [...new Set([...existingWidths, widthPx])];
-      const optimisticId = `optimistic-bp-${widthPx}`;
-      const geometryBefore = cloneCanvasFrameGeometry(
-        getCanvasFrameGeometry(designDataJsonRef.current),
-      );
-      const { rollback } = beginOptimisticBreakpointSetPatch({
-        designId: id,
-        queryClient,
-        designDataJsonRef,
-        nextData: optimisticAddBreakpointData(designDataJsonRef.current, {
-          id: optimisticId,
-          label: resolvedLabel,
-          widthPx,
-        }),
-      });
-      reflowOverviewScreensForBreakpoints(nextWidths);
-      void addBreakpointMutation
-        .mutateAsync({
-          designId: id,
-          id: optimisticId,
-          label: resolvedLabel,
-          widthPx,
-        })
-        .catch((error) => {
-          rollback();
-          const geometryAfter = getCanvasFrameGeometry(
-            designDataJsonRef.current,
-          );
-          handleGeometryCommit(geometryAfter, geometryBefore);
-          toast.error(t("common.genericError"), {
-            description:
-              error instanceof Error
-                ? error.message
-                : t("designEditor.breakpointBar.addBreakpoint"),
-          });
-        });
-    },
-    [
-      addBreakpointMutation,
-      handleGeometryCommit,
-      id,
-      queryClient,
-      reflowOverviewScreensForBreakpoints,
-      t,
-    ],
-  );
-  const handleBreakpointBarAdd = useCallback(
-    (widthPx: number, label: string) => addDesignBreakpoint(widthPx, label),
-    [addDesignBreakpoint],
-  );
-  const handleBreakpointChangeWidth = useCallback(
-    (breakpointId: string, widthPx: number) => {
-      if (!id) return;
-      const existing = designBreakpoints.find((bp) => bp.id === breakpointId);
-      if (!existing || existing.widthPx === widthPx) return;
-      if (
-        designBreakpoints.some(
-          (bp) => bp.id !== breakpointId && bp.widthPx === widthPx,
-        )
-      ) {
-        return;
-      }
-      const label = breakpointLabelForWidth(widthPx);
-      void updateBreakpointMutation
-        .mutateAsync({
-          designId: id,
-          breakpointId,
-          label,
-          widthPx,
-        })
-        .then((result) => {
-          if (!result?.updated) {
-            toast.error(t("common.genericError"), {
-              description:
-                result?.reason ?? t("designEditor.breakpointBar.changeWidth"),
-            });
-            return;
-          }
-          const reconcilePending = (
-            result as { collabReconcilePending?: unknown } | undefined
-          )?.collabReconcilePending;
-          if (Array.isArray(reconcilePending) && reconcilePending.length > 0) {
-            toast.warning(t("visualEditor.changesSaveWhenReconnected"));
-          }
-          if (activeBreakpointWidthStateRef.current === existing.widthPx) {
-            handleBreakpointBarSelect(widthPx, breakpointId);
-          }
-        })
-        .catch((error) => {
-          toast.error(t("common.genericError"), {
-            description:
-              error instanceof Error
-                ? error.message
-                : t("designEditor.breakpointBar.changeWidth"),
-          });
-        });
-    },
-    [
-      id,
-      designBreakpoints,
-      handleBreakpointBarSelect,
-      t,
-      updateBreakpointMutation,
-    ],
-  );
-
-  const handleOverviewAddBreakpoint = useCallback(
-    (widthPx: number) => addDesignBreakpoint(widthPx),
-    [addDesignBreakpoint],
-  );
   const handleOverviewActiveBreakpointChange = useCallback(
     (_screenId: string, widthPx: number | undefined) => {
       activeBreakpointWidthStateRef.current = widthPx;
       setActiveBreakpointWidthState(widthPx);
-      if (!id) return;
-      const bpSet = (() => {
-        try {
-          const raw = (designDataJson as Record<string, unknown>)
-            ?.breakpointSet;
-          if (
-            raw &&
-            typeof raw === "object" &&
-            Array.isArray((raw as Record<string, unknown>).breakpoints)
-          ) {
-            return raw as {
-              breakpoints: Array<{ id: string; widthPx: number }>;
-            };
-          }
-          // coercion-ok: unreadable breakpoint data reads as "none configured"; the mutation below still clears back to auto.
-        } catch {
-          // Ignore malformed design data; the mutation below can still clear
-          // back to auto.
-        }
-        return null;
-      })();
-      const bp = bpSet?.breakpoints.find((b) => b.widthPx === widthPx);
-      const breakpointId = widthPx !== undefined && bp ? bp.id : "auto";
-      lastAppliedActiveBreakpointIdRef.current = breakpointId;
-      persistActiveBreakpoint(breakpointId, responsiveEditScopeRef.current);
     },
-    [id, designDataJson, persistActiveBreakpoint],
-  );
-  const handleOverviewChangeBreakpointWidth = useCallback(
-    (_screenId: string, widthPx: number, nextWidthPx: number) => {
-      const bp = designBreakpoints.find((b) => b.widthPx === widthPx);
-      if (!bp) return;
-      handleBreakpointChangeWidth(bp.id, nextWidthPx);
-    },
-    [designBreakpoints, handleBreakpointChangeWidth],
+    [activeBreakpointWidthStateRef, setActiveBreakpointWidthState],
   );
 
   useEffect(() => {
@@ -1593,11 +1423,7 @@ export function useEditorScreenRendering({
     handleBoardTextEditingStateChange,
     handleBoardElementDblClickText,
     handleBoardVisualStyleBatchChange,
-    handleBreakpointBarAdd,
-    handleBreakpointChangeWidth,
-    handleOverviewAddBreakpoint,
     handleOverviewActiveBreakpointChange,
-    handleOverviewChangeBreakpointWidth,
   };
 }
 

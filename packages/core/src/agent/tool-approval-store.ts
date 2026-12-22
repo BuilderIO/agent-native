@@ -297,6 +297,52 @@ async function readApprovalRevision(
   return typeof row.tool_revision === "string" ? row.tool_revision : null;
 }
 
+/** One saved "always allow" choice, as the Approvals list reads it. */
+export interface AgentToolApprovalPolicy {
+  toolName: string;
+  toolRevision: string | null;
+  enabled: boolean;
+}
+
+/**
+ * Every "always allow" choice one person saved in one organization, switched
+ * on or off, so the Approvals list can show and undo them.
+ */
+export async function listAgentToolApprovalPolicies(input: {
+  ownerEmail: string;
+  orgId?: string | null;
+}): Promise<AgentToolApprovalPolicy[]> {
+  const ownerEmail = input.ownerEmail.trim().toLowerCase();
+  if (!ownerEmail) throw new Error("Approval policy owner is required.");
+  const orgId = input.orgId?.trim() || null;
+  await ensureAgentToolApprovalPolicyTable();
+  const result = await getDbExec().execute({
+    sql: `SELECT tool_name, tool_revision, enabled FROM agent_tool_approval_policies
+      WHERE owner_email = ?
+        AND ((org_id IS NULL AND CAST(? AS TEXT) IS NULL) OR org_id = CAST(? AS TEXT))`,
+    args: [ownerEmail, orgId, orgId],
+  });
+  return result.rows.flatMap((row) => {
+    const {
+      tool_name: toolName,
+      tool_revision: toolRevision,
+      enabled,
+    } = row as {
+      tool_name?: unknown;
+      tool_revision?: unknown;
+      enabled?: unknown;
+    };
+    if (typeof toolName !== "string") return [];
+    return [
+      {
+        toolName,
+        toolRevision: typeof toolRevision === "string" ? toolRevision : null,
+        enabled: enabled === true || enabled === 1,
+      },
+    ];
+  });
+}
+
 export async function isAgentToolAlwaysAllowed(
   input: AgentToolApprovalPolicyBinding,
 ): Promise<boolean> {

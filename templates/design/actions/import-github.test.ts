@@ -1,11 +1,23 @@
-import { afterEach, describe, expect, it, vi } from "vitest";
+import dns from "node:dns/promises";
+import { syncBuiltinESMExports } from "node:module";
+
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import importGithub from "./import-github";
 
 const originalGitHubToken = process.env.GITHUB_TOKEN;
 
 describe("import-github", () => {
+  beforeEach(() => {
+    vi.spyOn(dns, "lookup").mockResolvedValue([
+      { address: "140.82.112.5", family: 4 },
+    ] as never);
+    syncBuiltinESMExports();
+  });
+
   afterEach(() => {
+    vi.restoreAllMocks();
+    syncBuiltinESMExports();
     if (originalGitHubToken === undefined) delete process.env.GITHUB_TOKEN;
     else process.env.GITHUB_TOKEN = originalGitHubToken;
     vi.unstubAllGlobals();

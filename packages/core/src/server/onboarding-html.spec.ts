@@ -56,6 +56,67 @@ function readAuthPageData(html: string): AuthPageProps {
   return JSON.parse(match[1]!) as AuthPageProps;
 }
 
+describe("auth document build identity", () => {
+  afterEach(() => {
+    resetAppConfigForTests();
+    vi.unstubAllEnvs();
+  });
+
+  function withBuild(env: { id?: string; sha?: string }) {
+    vi.stubEnv("AGENT_NATIVE_BUILD_ID", env.id ?? "");
+    vi.stubEnv("AGENT_NATIVE_BUILD_SHA", env.sha ?? "");
+    resetAppConfigForTests();
+  }
+
+  it("names the release in the head of the sign-in, reset-password and deploy-settings documents", () => {
+    const release = "b".repeat(40);
+    withBuild({ id: release });
+    const meta = `<meta name="agent-native-build-sha" content="${release}"/>`;
+
+    for (const html of [
+      getOnboardingHtml(),
+      getResetPasswordHtml(),
+      getDeploySettingsRequiredHtml({
+        keys: ["DATABASE_URL"],
+        locale: "en-US",
+        dir: "ltr",
+      }),
+    ]) {
+      expect(html.indexOf(meta)).toBeGreaterThan(-1);
+      expect(html.indexOf(meta)).toBeLessThan(html.indexOf("</head>"));
+    }
+  });
+
+  it("names the workspace commit, not the content build id, when a deploy bakes both", () => {
+    const release = "c".repeat(40);
+    withBuild({ id: "content-0123456789abcdef0123456789abcdef", sha: release });
+    const html = getOnboardingHtml();
+
+    expect(html).toContain(
+      `<meta name="agent-native-build-sha" content="${release}"/>`,
+    );
+    expect(html).not.toContain(
+      '<meta name="agent-native-build-sha" content="content-',
+    );
+  });
+
+  it("writes no marker when the release is unknown, and never the string undefined", () => {
+    withBuild({});
+    const html = getOnboardingHtml();
+
+    expect(html).not.toContain("agent-native-build-sha");
+    expect(html).not.toContain("undefined");
+  });
+
+  it("cannot break out of the attribute", () => {
+    withBuild({ id: 'a"b<c&d' });
+
+    expect(getOnboardingHtml()).toContain(
+      '<meta name="agent-native-build-sha" content="a&quot;b&lt;c&amp;d"/>',
+    );
+  });
+});
+
 describe("getOnboardingHtml", () => {
   afterEach(() => {
     resetAppConfigForTests();
@@ -233,7 +294,7 @@ describe("getOnboardingHtml", () => {
     });
 
     expect(html).toContain(
-      ".auth-centered {\n    display: flex;\n    justify-content: center;",
+      ".auth-centered {\n    display: flex;\n    flex-direction: column;\n    align-items: center;",
     );
     expect(html).not.toContain('class="marketing-panel"');
     expect(html).not.toContain("data-agent-native-marketing-home");
@@ -458,7 +519,7 @@ describe("getOnboardingHtml", () => {
     expect(readAuthPageData(html).initialPrompt).toBe(false);
   });
 
-  it("keeps branded auth readable over the wave in light color scheme", () => {
+  it("keeps the legacy branded auth palette readable in light color scheme", () => {
     const html = getOnboardingHtml({
       requestHost: "slides.agent-native.com",
     });
@@ -470,14 +531,18 @@ describe("getOnboardingHtml", () => {
       "--auth-marketing-border: color-mix(in srgb, var(--auth-marketing-foreground) 18%, transparent);",
     );
     expect(html).toContain(
-      ".auth-marketing-home .card input {\n      color: var(--auth-marketing-foreground);\n      border-color: var(--auth-marketing-border);",
+      ".auth-marketing-home .card input:not(.input-control) {\n      color: var(--auth-marketing-foreground);\n      border-color: var(--auth-marketing-border);",
     );
     expect(html).toContain(
       ".auth-marketing-home .auth-marketing-description-link {\n    color: var(--auth-marketing-foreground);",
     );
     expect(html).toContain("--auth-marketing-muted: #9a9997;");
-    expect(html).toContain(".auth-marketing-home .card input:focus {");
-    expect(html).toContain(".auth-marketing-home .card input::placeholder {");
+    expect(html).toContain(
+      ".auth-marketing-home .card input:not(.input-control):focus {",
+    );
+    expect(html).toContain(
+      ".auth-marketing-home .card input:not(.input-control)::placeholder {",
+    );
     expect(html).toContain(
       ".auth-marketing-home .auth-marketing-visual,\n    .auth-marketing-home .marketing-panel,\n    .auth-marketing-home .form-panel {\n      background: transparent;",
     );

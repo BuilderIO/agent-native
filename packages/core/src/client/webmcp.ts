@@ -12,6 +12,7 @@ import type {
   AgentNativeHostContextGetter,
   AgentNativeHostSession,
 } from "./host-bridge.js";
+import { scrubUrl } from "./url-scrub.js";
 
 export interface AgentNativeWebMcpToolAnnotations {
   readOnlyHint?: boolean;
@@ -65,6 +66,7 @@ export class AgentNativeWebMcpUnsupportedError extends Error {
 }
 
 interface NativeModelContext {
+  readonly __isWebMCPPolyfill?: boolean;
   registerTool(
     tool: NativeContextTool,
     options?: NativeRegisterToolOptions,
@@ -84,6 +86,11 @@ interface NativeModelContext {
 }
 
 interface NativeContextDocument extends Document {
+  readonly defaultView:
+    | (Document["defaultView"] & {
+        ModelContext?: { prototype?: NativeModelContext };
+      })
+    | null;
   modelContext?: NativeModelContext;
 }
 
@@ -644,12 +651,18 @@ export function createAgentNativeWebMcpClient(
     }
     jsonLength(input, `WebMCP tool "${tool.name}" input`, limits.maxInputChars);
     const { context, tool: nativeTool } = binding;
-    const usesCodexPageAdapter =
-      typeof context.codexExecuteTool === "function" ||
-      typeof context.codexGetTools === "function";
+    const nativeMethod = getDocument(options.document)?.defaultView
+      ?.ModelContext?.prototype?.executeTool;
+    const usesLegacyChrome =
+      context.executeTool === nativeMethod &&
+      nativeMethod.length === 2 &&
+      typeof context.codexExecuteTool !== "function" &&
+      typeof context.codexGetTools !== "function";
     const result = await context.executeTool(
       nativeTool,
-      usesCodexPageAdapter ? input : JSON.stringify(input),
+      context.__isWebMCPPolyfill === true || usesLegacyChrome
+        ? JSON.stringify(input)
+        : input,
       executionOptions,
     );
     return normalizeToolResult(
@@ -1242,6 +1255,7 @@ export function createAgentNativeServerActionWebMcpRegistration(options?: {
         agentNativePath("/_agent-native/webmcp/manifest"),
         {
           credentials: "same-origin",
+          priority: "low",
           headers: {
             Accept: "application/json",
             "X-Agent-Native-Browser-Tab": getBrowserTabId(),
@@ -1320,15 +1334,16 @@ function createSession(
       : session && typeof session === "object"
         ? session
         : {};
+  const url =
+    base.url ||
+    (typeof window !== "undefined" ? window.location.href : undefined);
   return {
     id:
       base.id ||
       `webmcp-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`,
     connectedAt: base.connectedAt ?? new Date().toISOString(),
-    url:
-      base.url ||
-      (typeof window !== "undefined" ? window.location.href : undefined),
     ...base,
+    url: url ? scrubUrl(url) : undefined,
   };
 }
 

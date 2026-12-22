@@ -1,0 +1,20 @@
+/*
+ * Radix icons are drawn on a 15px grid, with 1px strokes that sit on whole
+ * pixels. A 16px icon slot would scale them by 16/15, and centring 15px in 16
+ * lands them on a half pixel; either smears the strokes. The icon keeps the
+ * slot's size and pads its trailing edge by the difference, so the glyph is
+ * drawn at its own size from the slot's origin.
+ */
+@layer components {
+  svg[viewBox="0 0 15 15"] {
+    box-sizing: border-box;
+    padding-inline-end: max(
+      0px,
+      calc(var(--_icon-size, var(--_toolbar-icon-size, 16px)) - 15px)
+    );
+    padding-block-end: max(
+      0px,
+      calc(var(--_icon-size, var(--_toolbar-icon-size, 16px)) - 15px)
+    );
+  }
+}

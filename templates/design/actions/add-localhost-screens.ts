@@ -1,4 +1,5 @@
 import { defineAction, embedApp } from "@agent-native/core";
+import { fail } from "@agent-native/core/action";
 import {
   applyText,
   hasCollabState,
@@ -19,6 +20,10 @@ import {
 } from "../server/lib/design-data-mutation.js";
 import { snapshotDesignBeforeAgentEdit } from "../server/lib/design-versions.js";
 import { resolveLocalhostConnectionScope } from "../server/lib/localhost-connection.js";
+import {
+  assertVisualEditBoardFileCount,
+  visualEditCapabilityConnectionClause,
+} from "../server/lib/visual-edit-capability.js";
 import { withDesignSourceMutationTransaction } from "../server/source-workspace.js";
 import {
   mergeCanvasFramePlacements,
@@ -444,6 +449,13 @@ export default defineAction({
     "canvas as iframe-backed artboards with editable URL metadata.",
   schema: z.object({
     designId: z.string().describe("Design project ID to add screens to."),
+    pageId: z
+      .string()
+      .min(1)
+      .optional()
+      .describe(
+        "Page (list-design-pages) that receives the screens. Omit for the first page.",
+      ),
     connectionId: z
       .string()
       .optional()
@@ -508,6 +520,7 @@ export default defineAction({
   run: async (
     {
       designId,
+      pageId,
       connectionId,
       routes,
       paths,
@@ -527,11 +540,13 @@ export default defineAction({
     });
     const db = getDb();
 
+    const capabilityClause = await visualEditCapabilityConnectionClause();
     const scopeClauses = [
       eq(schema.designLocalhostConnections.ownerEmail, ownerEmail),
       orgId
         ? eq(schema.designLocalhostConnections.orgId, orgId)
         : isNull(schema.designLocalhostConnections.orgId),
+      ...(capabilityClause ? [capabilityClause] : []),
     ];
     const connectionClauses = [...scopeClauses];
     if (connectionId) {
@@ -548,10 +563,11 @@ export default defineAction({
       .limit(1);
 
     if (!connection) {
-      throw new Error(
+      fail(
         connectionId
           ? `No localhost connection found for ${connectionId}.`
           : "No localhost connection found. Run connect-localhost first.",
+        { errorCode: "localhost_connection_required" },
       );
     }
 
@@ -590,9 +606,9 @@ export default defineAction({
           (candidate) => candidate.id === input.connectionId,
         );
         if (!target) {
-          throw new Error(
-            `No localhost connection found for ${input.connectionId}.`,
-          );
+          fail(`No localhost connection found for ${input.connectionId}.`, {
+            errorCode: "localhost_connection_required",
+          });
         }
         if (
           urlHint &&
@@ -601,8 +617,9 @@ export default defineAction({
             normalizeBaseUrl(target.devServerUrl),
           )
         ) {
-          throw new Error(
+          fail(
             `Route URL ${urlHint} does not match localhost connection ${input.connectionId} (${target.devServerUrl}).`,
+            { errorCode: "localhost_connection_mismatch" },
           );
         }
         return target;
@@ -618,13 +635,15 @@ export default defineAction({
           ),
       );
       if (matchingConnections.length === 0) {
-        throw new Error(
+        fail(
           `No localhost connection is registered for ${new URL(urlHint).origin}. Connect that local app first, then add its URL again.`,
+          { errorCode: "localhost_connection_required" },
         );
       }
       if (matchingConnections.length > 1) {
-        throw new Error(
+        fail(
           `Multiple localhost connections are registered for ${new URL(urlHint).origin}. Pass the route's connectionId to choose the app with the correct root.`,
+          { errorCode: "localhost_connection_ambiguous" },
         );
       }
       return matchingConnections[0]!;
@@ -842,8 +861,9 @@ export default defineAction({
           primaryRouteForSelectedConnection?.url,
       });
       if (!connectionOriginMatches(routeDevServerUrl, url)) {
-        throw new Error(
+        fail(
           `Route URL ${url} does not match localhost connection ${routeConnection.id} (${routeConnection.devServerUrl}).`,
+          { errorCode: "localhost_connection_mismatch" },
         );
       }
       const path = pathFromUrl(
@@ -1091,17 +1111,19 @@ export default defineAction({
       if (!existing) {
         for (let attempt = 0; ; attempt += 1) {
           try {
-            await withDesignSourceMutationTransaction(designId, (tx) =>
-              tx.insert(schema.designFiles).values({
+            await withDesignSourceMutationTransaction(designId, async (tx) => {
+              await assertVisualEditBoardFileCount(designId, tx);
+              await tx.insert(schema.designFiles).values({
                 id: fileId,
                 designId,
                 filename,
                 fileType: "html",
+                pageId: pageId ?? null,
                 content: url,
                 createdAt: now,
                 updatedAt: now,
-              }),
-            );
+              });
+            });
             await seedFromText(fileId, url);
             break;
           } catch (err) {

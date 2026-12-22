@@ -8,9 +8,11 @@ on:
       - "package.json"
       - "pnpm-lock.yaml"
       - "pnpm-workspace.yaml"
+      - "packages/actions/**"
       - "packages/agentkit/**"
       - "packages/core/**"
       - "packages/core-corpus/**"
+      - "packages/design-system/**"
       - "packages/docs/**"
       - "packages/recap-cli/**"
       - "packages/toolkit/**"
@@ -161,9 +163,11 @@ jobs:
               "package.json",
               "pnpm-lock.yaml",
               "pnpm-workspace.yaml",
+              "packages/actions/**",
               "packages/agentkit/**",
               "packages/core/**",
               "packages/core-corpus/**",
+              "packages/design-system/**",
               "packages/docs/**",
               "packages/recap-cli/**",
               "packages/toolkit/**",
@@ -203,8 +207,10 @@ jobs:
 
             core.setOutput("current", "true");
 
-  migrate:
-    name: Migrate docs production schema
+  deploy:
+    name: docs production prebuilt deploy
+    permissions:
+      contents: read
     needs: [docs-source-freshness, pause-netlify-builds]
     if: >-
       ${{ always() && !cancelled() &&
@@ -212,33 +218,6 @@ jobs:
       needs.docs-source-freshness.outputs.current == 'true' &&
       needs.pause-netlify-builds.result == 'success' &&
       needs.pause-netlify-builds.outputs.freshness_current == 'true' }}
-    permissions:
-      contents: read
-    uses: ./.github/workflows/deploy-netlify-prebuilt.yml
-    with:
-      target: production
-      site: fw
-      caller: release-migration
-      source_ref: ${{ inputs.source_ref || github.sha }}
-      build_context: production
-      deploy: false
-      deploy_mode: draft
-      smoke: false
-      migration_only: true
-    secrets: inherit
-
-  deploy:
-    name: docs production prebuilt deploy
-    permissions:
-      contents: read
-    needs: [docs-source-freshness, pause-netlify-builds, migrate]
-    if: >-
-      ${{ always() && !cancelled() &&
-      needs.docs-source-freshness.result == 'success' &&
-      needs.docs-source-freshness.outputs.current == 'true' &&
-      needs.pause-netlify-builds.result == 'success' &&
-      needs.pause-netlify-builds.outputs.freshness_current == 'true' &&
-      needs.migrate.result == 'success' }}
     uses: ./.github/workflows/deploy-netlify-prebuilt.yml
     with:
       target: production
@@ -276,7 +255,10 @@ jobs:
         with:
           ref: ${{ inputs.source_ref || github.sha }}
           fetch-depth: 1
-          sparse-checkout: scripts/netlify-production-sites.json
+          sparse-checkout: |
+            .nvmrc
+            scripts/netlify-production-sites.json
+            scripts/netlify-api-request.ts
           sparse-checkout-cone-mode: false
 
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
@@ -286,6 +268,10 @@ jobs:
           fetch-depth: 1
           sparse-checkout: .github/actions/docs-source-freshness/action.yml
           sparse-checkout-cone-mode: false
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
 
       - name: Verify docs source is current after waiting for production site
         id: docs_post_queue_freshness
@@ -303,8 +289,9 @@ jobs:
         run: |
           set -euo pipefail
           : "${NETLIFY_AUTH_TOKEN:?NETLIFY_AUTH_TOKEN secret is required}"
-          node <<'NODE'
+          node --experimental-strip-types <<'NODE'
           const fs = require('node:fs');
+          const netlifyApi = import('./scripts/netlify-api-request.ts');
 
           const sites = JSON.parse(
             fs.readFileSync('scripts/netlify-production-sites.json', 'utf8'),
@@ -360,14 +347,13 @@ jobs:
           }
 
           async function fetchSiteWithRetry(siteUrl, label) {
+            const { requestNetlifyApi } = await netlifyApi;
             for (let attempt = 1; attempt <= 3; attempt += 1) {
-              const response = await fetch(siteUrl, {
-                headers,
-                signal: AbortSignal.timeout(30_000),
-              });
-              if (![429, 500, 502, 503, 504].includes(response.status) || attempt === 3) {
+              const response = await requestNetlifyApi(siteUrl, { headers });
+              if (response.status < 500 || response.status >= 600 || attempt === 3) {
                 return response;
               }
+              await response.arrayBuffer();
               const retryAfterHeader = response.headers.get('retry-after');
               const retryAfter =
                 retryAfterHeader === null || !retryAfterHeader.trim()
@@ -385,6 +371,7 @@ jobs:
           }
 
           (async () => {
+            const { requestNetlifyApi } = await netlifyApi;
             const siteUrl = `${api}/sites/${siteId}`;
             const current = await readJson(
               await fetchSiteWithRetry(siteUrl, 'Netlify docs site lookup'),
@@ -418,11 +405,10 @@ jobs:
             }
             if (!wasStopped) {
               await readJson(
-                await fetch(siteUrl, {
+                await requestNetlifyApi(siteUrl, {
                   method: 'PATCH',
                   headers,
                   body: JSON.stringify({ build_settings: { stop_builds: true } }),
-                  signal: AbortSignal.timeout(30_000),
                 }),
                 'Netlify docs build pause',
               );
@@ -441,11 +427,10 @@ jobs:
             if (changedStopBuilds) {
               try {
                 await readJson(
-                  await fetch(siteUrl, {
+                  await requestNetlifyApi(siteUrl, {
                     method: 'PATCH',
                     headers,
                     body: JSON.stringify({ build_settings: { stop_builds: false } }),
-                    signal: AbortSignal.timeout(30_000),
                   }),
                   'Netlify docs build pause rollback',
                 );
@@ -469,8 +454,10 @@ jobs:
 
   restore-netlify-builds:
     name: Restore docs site's Git-connected Netlify builds
-    needs: [pause-netlify-builds, migrate, deploy]
-    if: ${{ always() && !cancelled() }}
+    needs: [pause-netlify-builds, deploy]
+    # A queued source rejected before the pause has nothing to restore or hand off.
+    # A failed pause may have changed Netlify, so it still needs cleanup.
+    if: ${{ always() && !cancelled() && needs.pause-netlify-builds.result != 'skipped' }}
     runs-on: ubuntu-latest
     concurrency:
       group: agent-native-production-site-fw
@@ -580,13 +567,14 @@ jobs:
       [
         docs-source-freshness,
         pause-netlify-builds,
-        migrate,
         deploy,
         restore-netlify-builds,
       ]
     # A manual run reports to whoever started it. A push posts only when docs
     # production starts failing or publishes again, not once per merge.
-    if: ${{ !cancelled() && github.event_name == 'push' }}
+    if: >-
+      ${{ !cancelled() && github.event_name == 'push' &&
+      (needs.docs-source-freshness.result == 'failure' || needs.pause-netlify-builds.result != 'skipped') }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -605,7 +593,7 @@ jobs:
             // Restoring the Git build setting runs after the deploy, so its
             // failure does not decide whether docs deployed.
             const published = needs.deploy.result === "success";
-            const failed = ["docs-source-freshness", "pause-netlify-builds", "migrate", "deploy"].filter(
+            const failed = ["docs-source-freshness", "pause-netlify-builds", "deploy"].filter(
               (job) => needs[job].result === "failure",
             );
             // Skipped because a newer docs change reached the queue.
@@ -629,7 +617,7 @@ jobs:
             const deployPathJobs = [
               "Verify docs source before production side effects",
               "Pause docs site's Git-connected Netlify builds",
-              "Migrate docs production schema",
+              "Migrate docs production schema", // Runs before migration moved into deploy.
               "docs production prebuilt deploy",
             ];
             let previous = null;
@@ -670,7 +658,7 @@ jobs:
 
       - name: Post the change
         if: ${{ steps.change.outputs.text != '' }}
-        uses: slackapi/slack-github-action@dcb1066f776dd043e64d0e8ba94ca15cc7e1875d # v4.0.0
+        uses: slackapi/slack-github-action@0bc3581177d9a0f8d555e07689384b376528e8fa # v4.1.0
         with:
           method: chat.postMessage
           token: ${{ secrets.QA_SLACK_BOT_TOKEN }}

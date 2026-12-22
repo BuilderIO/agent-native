@@ -1,14 +1,28 @@
 import { describe, expect, it } from "vitest";
+import { z } from "zod";
 
 import {
+  ACTION_EXECUTION_KEY,
+  actionExecutionKey,
   actionExecutionStorage,
+  currentActionAutomation,
+  currentActionOriginCaller,
   noteObservedWrite,
+  throwIfCurrentActionAborted,
+  LAZY_ACTION_ENTRY,
+  LAZY_SCHEMA_TARGET,
+  LazyActionNotLoadedError,
   observingWrites,
+  resolvedActionSchema,
   withoutWriteObservation,
   type ActionExecutionFrame,
 } from "./action-frame.js";
+import { defineAction } from "./action.js";
 
-function frame(parent?: ActionExecutionFrame): ActionExecutionFrame {
+function frame(
+  parent?: ActionExecutionFrame,
+  signal?: AbortSignal,
+): ActionExecutionFrame {
   return {
     key: {},
     run: async () => undefined,
@@ -17,6 +31,7 @@ function frame(parent?: ActionExecutionFrame): ActionExecutionFrame {
     changeEntered: false,
     writeObserved: false,
     ...(parent ? { parent } : {}),
+    ...(signal ? { context: { caller: "tool", signal } } : {}),
   };
 }
 
@@ -29,6 +44,46 @@ function inFrame<T>(current: ActionExecutionFrame, fn: () => T): T {
 }
 
 const pause = () => new Promise((resolve) => setTimeout(resolve, 1));
+
+describe("throwIfCurrentActionAborted", () => {
+  it("checks cancellation through enclosing action frames", () => {
+    const controller = new AbortController();
+    const root = frame(undefined, controller.signal);
+    const nested = frame(root);
+    controller.abort();
+
+    expect(() => inFrame(nested, throwIfCurrentActionAborted)).toThrow(
+      /aborted/i,
+    );
+  });
+
+  it("ignores a disconnected web request but still stops on an agent cancel", () => {
+    const disconnect = new AbortController();
+    const requestFrame: ActionExecutionFrame = {
+      ...frame(),
+      context: {
+        caller: "frontend",
+        signal: disconnect.signal,
+        signalSource: "http-request",
+      },
+    };
+    disconnect.abort();
+    expect(() =>
+      inFrame(requestFrame, throwIfCurrentActionAborted),
+    ).not.toThrow();
+
+    const cancel = new AbortController();
+    const agentFrame = frame(requestFrame, cancel.signal);
+    cancel.abort();
+    expect(() => inFrame(agentFrame, throwIfCurrentActionAborted)).toThrow(
+      /aborted/i,
+    );
+  });
+
+  it("allows frames without a cancellation signal", () => {
+    expect(() => inFrame(frame(), throwIfCurrentActionAborted)).not.toThrow();
+  });
+});
 
 describe("noteObservedWrite", () => {
   it("does nothing outside an action call", () => {
@@ -188,4 +243,141 @@ describe("observingWrites", () => {
       expect(observingWrites()).toBe(false);
     });
   });
+});
+
+describe("currentActionOriginCaller", () => {
+  it("is undefined outside an action call", () => {
+    expect(currentActionOriginCaller()).toBeUndefined();
+  });
+
+  it("names the outermost call's caller, not a nested call's own", () => {
+    const root = { ...frame(), context: { caller: "mcp" as const } };
+    const child = { ...frame(root), context: { caller: "tool" as const } };
+    expect(inFrame(child, () => currentActionOriginCaller())).toBe("mcp");
+  });
+
+  it("skips an outer frame whose arguments were not validated yet", () => {
+    const root = frame();
+    const child = { ...frame(root), context: { caller: "mcp" as const } };
+    expect(inFrame(child, () => currentActionOriginCaller())).toBe("mcp");
+  });
+
+  it("reads the caller a dispatcher passed to the action, through a nested action", async () => {
+    const seen: unknown[] = [];
+    const inner = defineAction({
+      description: "Inner",
+      schema: z.object({}),
+      run: async () => {
+        seen.push(currentActionOriginCaller());
+        return "inner";
+      },
+    });
+    const outer = defineAction({
+      description: "Outer",
+      schema: z.object({}),
+      run: async () => {
+        seen.push(currentActionOriginCaller());
+        return inner.run({}, { caller: "tool" });
+      },
+    });
+    await outer.run({}, { caller: "mcp" });
+    await outer.run({}, { caller: "frontend" });
+    expect(seen).toEqual(["mcp", "mcp", "frontend", "frontend"]);
+  });
+});
+
+describe("currentActionAutomation", () => {
+  const run = { triggerId: "trigger-1", triggerName: "Enrich new records" };
+
+  it("is undefined outside an action call", () => {
+    expect(currentActionAutomation()).toBeUndefined();
+  });
+
+  it("names the run a nested call belongs to, whatever caller label the run used", () => {
+    const root = {
+      ...frame(),
+      context: { caller: "mcp" as const, automation: run },
+    };
+    const child = { ...frame(root), context: { caller: "tool" as const } };
+    expect(inFrame(child, () => currentActionAutomation())).toEqual(run);
+  });
+
+  it("is undefined for calls no automation started", () => {
+    const root = { ...frame(), context: { caller: "frontend" as const } };
+    const child = { ...frame(root), context: { caller: "tool" as const } };
+    expect(inFrame(child, () => currentActionAutomation())).toBeUndefined();
+  });
+
+  it("reads the automation the runner passed to the action, through a nested action", async () => {
+    const seen: unknown[] = [];
+    const inner = defineAction({
+      description: "Inner",
+      schema: z.object({}),
+      run: async () => {
+        seen.push(currentActionAutomation());
+        return "inner";
+      },
+    });
+    const outer = defineAction({
+      description: "Outer",
+      schema: z.object({}),
+      run: async () => inner.run({}, { caller: "tool" }),
+    });
+    await outer.run({}, { caller: "automation", automation: run });
+    await outer.run({}, { caller: "frontend" });
+    expect(seen).toEqual([run, undefined]);
+  });
+});
+
+describe("actionExecutionKey", () => {
+  const key = {};
+
+  it("reads an entry's own key", () => {
+    expect(actionExecutionKey({ [ACTION_EXECUTION_KEY]: key })).toBe(key);
+  });
+
+  it("reads a lazy entry's key from the action it loaded", () => {
+    const loaded = { [ACTION_EXECUTION_KEY]: key };
+
+    expect(actionExecutionKey({ [LAZY_ACTION_ENTRY]: { entry: loaded } })).toBe(
+      key,
+    );
+  });
+
+  it("throws for a lazy entry that has not loaded", () => {
+    expect(() =>
+      actionExecutionKey({
+        [LAZY_ACTION_ENTRY]: { name: "save", entry: undefined },
+      }),
+    ).toThrow(LazyActionNotLoadedError);
+  });
+
+  it.each([null, "key", 1])(
+    "ignores a key that is not an object (%s)",
+    (value) => {
+      expect(
+        actionExecutionKey({ [ACTION_EXECUTION_KEY]: value }),
+      ).toBeUndefined();
+      expect(
+        actionExecutionKey({
+          [LAZY_ACTION_ENTRY]: { entry: { [ACTION_EXECUTION_KEY]: value } },
+        }),
+      ).toBeUndefined();
+    },
+  );
+});
+
+describe("resolvedActionSchema", () => {
+  it("answers a schema stand-in with the schema it stands for", () => {
+    const schema = z.string();
+
+    expect(resolvedActionSchema({ [LAZY_SCHEMA_TARGET]: schema })).toBe(schema);
+  });
+
+  it.each([z.string(), undefined, null, "schema"])(
+    "returns anything else as it is (%s)",
+    (schema) => {
+      expect(resolvedActionSchema(schema)).toBe(schema);
+    },
+  );
 });

@@ -2,6 +2,7 @@ import {
   useActionMutation,
   useActionQuery,
 } from "@agent-native/core/client/hooks";
+import { useQueryClient } from "@tanstack/react-query";
 
 export interface DesignVersionChatContext {
   threadId?: string;
@@ -18,6 +19,7 @@ export interface DesignVersionListEntry {
   createdAt: string | null;
   source: "chat" | "editor" | "legacy";
   fileCount: number;
+  screenCount: number;
   chatContext: DesignVersionChatContext | null;
   editable?: boolean;
 }
@@ -87,8 +89,18 @@ export function useDesignVersion(
 }
 
 export function useRestoreDesignVersion() {
+  const queryClient = useQueryClient();
   return useActionMutation<
     RestoreDesignVersionResult,
     { designId: string; versionId: string }
-  >("restore-design-version");
+  >("restore-design-version", {
+    onSuccess: async (_, { designId }) => {
+      await queryClient.invalidateQueries({
+        queryKey: ["action", "get-design", { id: designId }],
+      });
+      await queryClient.invalidateQueries({
+        queryKey: ["action", "list-design-versions"],
+      });
+    },
+  });
 }

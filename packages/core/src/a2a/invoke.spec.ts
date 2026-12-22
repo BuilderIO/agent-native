@@ -6,6 +6,7 @@ import {
   runWithRequestContext,
 } from "../server/request-context.js";
 import { ANTHROPIC_MANAGED_AGENTS_METADATA_KEY } from "./anthropic-managed-agents.js";
+import { registerA2AActionCallHook } from "./call-hooks.js";
 import {
   AgentInvocationError,
   buildAgentInvocationPrompt,
@@ -83,6 +84,26 @@ describe("invokeAgent", () => {
         url: "https://slides.agent-native.test",
       },
       responseText: "ok",
+    });
+  });
+
+  it("returns the task id seen in updates and forwards the timeout recovery option", async () => {
+    const callAgent = vi.fn(async (_url, _prompt, opts) => {
+      opts?.onUpdate?.({ id: "task_fixture" } as never);
+      return "done";
+    });
+    const rt = runtime({ callAgent: callAgent as never });
+
+    const result = await invokeAgent({
+      target: "https://slides.agent-native.test",
+      prompt: "Make a deck",
+      returnRecoverableArtifactsOnTimeout: false,
+      runtime: rt,
+    });
+
+    expect(result.taskId).toBe("task_fixture");
+    expect(callAgent.mock.calls[0]?.[2]).toMatchObject({
+      returnRecoverableArtifactsOnTimeout: false,
     });
   });
 
@@ -210,7 +231,7 @@ describe("invokeAgent", () => {
         parts: [{ type: "text" as const, text: "managed result" }],
       },
     }));
-    managedHandlerFactoryMock.mockReturnValueOnce(handler);
+    managedHandlerFactoryMock.mockReturnValue(handler);
     const rt = runtime({
       findAgent: vi.fn(async () => ({
         id: "anthropic-research",
@@ -235,8 +256,17 @@ describe("invokeAgent", () => {
       contextId: "context_fixture",
       runtime: rt,
     });
+    const nextResult = await invokeAgent({
+      target: "anthropic-research",
+      prompt: "Continue this research",
+      userEmail: "alice@example.test",
+      contextId: "context_fixture",
+      runtime: rt,
+    });
 
     expect(result.responseText).toBe("managed result");
+    expect(result.taskId).not.toBe("context_fixture");
+    expect(nextResult.taskId).not.toBe(result.taskId);
     expect(rt.callAgent).not.toHaveBeenCalled();
     expect(managedHandlerFactoryMock).toHaveBeenCalledWith(
       expect.objectContaining({
@@ -252,7 +282,14 @@ describe("invokeAgent", () => {
         parts: [{ type: "text", text: "Research this repository" }],
       },
       expect.objectContaining({
-        taskId: "context_fixture",
+        taskId: result.taskId,
+        contextId: "context_fixture",
+      }),
+    );
+    expect(handler).toHaveBeenCalledTimes(2);
+    expect(handler.mock.calls[1]?.[1]).toEqual(
+      expect.objectContaining({
+        taskId: nextResult.taskId,
         contextId: "context_fixture",
       }),
     );
@@ -383,7 +420,10 @@ describe("invokeAgent", () => {
       "https://analytics.agent-native.test",
       "gong-calls",
       { company: "Edmunds" },
-      expect.objectContaining({ apiKey: "resolved-analytics-token" }),
+      expect.objectContaining({
+        apiKey: "resolved-analytics-token",
+        orgId: "explicit-org",
+      }),
     );
     expect(callAction.mock.calls[0]?.[3]).not.toHaveProperty("userEmail");
     expect(result.target).not.toHaveProperty("auth");
@@ -415,6 +455,50 @@ describe("invokeAgent", () => {
     expect(result).toMatchObject({
       action: "gong-calls",
       result: { status: "completed", output: '{"calls":13}' },
+    });
+  });
+
+  it("names the discovered peer to A2A action call hooks only when one is registered", async () => {
+    const callAction = vi.fn(async (_url, action) => ({
+      action,
+      status: "completed" as const,
+      output: "ok",
+    }));
+    const rt = runtime({
+      findAgent: vi.fn(async () => ({
+        id: "analytics",
+        name: "Analytics",
+        description: "Read calls",
+        url: "https://analytics.agent-native.test",
+        source: "workspace" as const,
+      })),
+      callAction,
+    });
+    const options = {
+      target: "analytics",
+      action: "gong-calls",
+      userEmail: "alice@example.test",
+      runtime: rt,
+    };
+
+    await invokeAgentAction(options);
+    expect(callAction.mock.calls[0]?.[3]).not.toHaveProperty(
+      "invocationTarget",
+    );
+
+    const unregister = registerA2AActionCallHook({ id: "spy" });
+    try {
+      await invokeAgentAction(options);
+    } finally {
+      unregister();
+    }
+    expect(callAction.mock.calls[1]?.[3]).toMatchObject({
+      invocationTarget: {
+        kind: "discovered",
+        id: "analytics",
+        url: "https://analytics.agent-native.test",
+        source: "workspace",
+      },
     });
   });
 

@@ -1,3 +1,4 @@
+import { rethrowLazyActionNotLoaded } from "./action-frame.js";
 import { coerceGatewayStringifiedArgs } from "./action-input-coercion.js";
 import type {
   ActionChangeResource,
@@ -38,7 +39,8 @@ export function classifyActionCall(
     try {
       const read = effect(params) === "read";
       return { readOnly: read, planModeRead: read };
-    } catch {
+    } catch (error) {
+      rethrowLazyActionNotLoaded(error);
       // coercion-ok: plan-mode hints must not make action dispatch fail
       // A predicate that throws says nothing; fall through to the flag.
     }
@@ -148,9 +150,33 @@ export function actionCallIsRetrySafe(
         coerceGatewayStringifiedArgs(params, entry.tool?.parameters),
       ) === true
     );
-  } catch {
+  } catch (error) {
+    rethrowLazyActionNotLoaded(error);
     // coercion-ok: a throwing predicate declares nothing, so the call stays
     // conservative (blocked) rather than being treated as safe to replay.
+    return false;
+  }
+}
+
+/**
+ * Whether one call is a write the app made on its own, as the action's
+ * `automatic` declaration says for these arguments. The predicate sees the
+ * validated arguments and the call's context. One that throws declares
+ * nothing, so the call counts as one someone asked for.
+ */
+export function actionCallIsAutomatic<TInput, TContext>(
+  entry: {
+    automatic?: boolean | ((input: TInput, ctx: TContext) => boolean);
+  },
+  params: TInput,
+  ctx: TContext,
+): boolean {
+  const { automatic } = entry;
+  if (typeof automatic !== "function") return automatic === true;
+  try {
+    return automatic(params, ctx) === true;
+  } catch {
+    // coercion-ok: an analytics label must not fail the call; unlabeled still counts.
     return false;
   }
 }
@@ -205,20 +231,21 @@ export function actionChangeResource(
       typeof resourceType === "string" &&
       resourceType &&
       typeof resourceId === "string" &&
-      resourceId &&
-      (resourceOrgId === undefined ||
-        (typeof resourceOrgId === "string" && resourceOrgId.trim()))
+      resourceId
     ) {
       return {
         resourceType,
         resourceId,
-        ...(resourceOrgId ? { resourceOrgId } : {}),
+        ...(typeof resourceOrgId === "string" && resourceOrgId.trim()
+          ? { resourceOrgId }
+          : {}),
       };
     }
     console.warn(
       "[action-change] changeResource returned no resourceType/resourceId; notifying only the actor",
     );
   } catch (error) {
+    rethrowLazyActionNotLoaded(error);
     console.warn(
       `[action-change] changeResource threw; notifying only the actor: ${describeThrownForLog(error)}`,
     );

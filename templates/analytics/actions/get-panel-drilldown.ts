@@ -1,20 +1,27 @@
 import { defineAction, fail } from "@agent-native/core/action";
+import { PANEL_DRILLDOWN_MAX_SQL_LENGTH } from "@agent-native/toolkit/dashboard/panel-drilldown";
 import { z } from "zod";
 
 import { getFirstPartyDrilldown } from "../server/lib/first-party-metric-catalog";
 import { assertRecordTemplateLiteralContexts } from "../server/lib/read-only-sql";
-import { PANEL_DRILLDOWN_MAX_SQL_LENGTH } from "../shared/panel-drilldown";
 
 export default defineAction({
   agentTool: false,
   readOnly: true,
   http: { method: "POST" },
   description:
-    "Return a panel's declared record-level drill-down SQL template, the first-party catalog template, or null when the panel only has aggregate rows. Templates use {{drillX}}, {{drillXIsNull}} ('true' when the clicked point's x is null) and {{drillSeries}} for the clicked chart point plus dashboard filter variables.",
+    "Return a panel's declared record-level drill-down SQL template, the first-party catalog template, or null when the panel only has aggregate rows. Templates use {{drillX}}, {{drillXIsNull}} ('true' when the clicked point's x is null) and {{drillSeries}} for the clicked chart point plus dashboard filter variables; a metric tile click sends both empty.",
   schema: z.object({
     panelId: z.string().min(1).max(200),
     panelSource: z.string().min(1).max(100),
     panelSql: z.string().min(1).max(50_000),
+    panelChartType: z
+      .string()
+      .max(50)
+      .optional()
+      .describe(
+        "The panel's chart type. A metric tile gets no catalog template, because catalog templates filter on a clicked point.",
+      ),
     drilldown: z
       .object({
         sql: z
@@ -31,7 +38,13 @@ export default defineAction({
         "Panel config.drilldown declaration for BigQuery or first-party SQL; omit to use catalog lookup or aggregate fallback.",
       ),
   }),
-  run: async ({ panelId, panelSource, panelSql, drilldown }) => {
+  run: async ({
+    panelId,
+    panelSource,
+    panelSql,
+    panelChartType,
+    drilldown,
+  }) => {
     if (
       drilldown &&
       panelSource !== "bigquery" &&
@@ -50,7 +63,10 @@ export default defineAction({
     }
     return {
       drilldown:
-        drilldown ?? getFirstPartyDrilldown(panelId, panelSource, panelSql),
+        drilldown ??
+        (panelChartType === "metric"
+          ? null
+          : getFirstPartyDrilldown(panelId, panelSource, panelSql)),
     };
   },
 });

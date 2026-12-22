@@ -21,7 +21,7 @@ proof_requirements:
   ]
 evidence: []
 superseded_by: null
-last_reviewed: "2026-07-29"
+last_reviewed: "2026-12-01"
 ---
 
 # View instances
@@ -62,8 +62,7 @@ the other reflects the canonical result without duplicate history or stale copy.
 
 ## Current evidence
 
-Existing tabs or embeds are donor substrate only; no complete multi-instance contract is
-proven. This Capability remains `approved_shape`.
+No complete multi-instance contract is proven. Donors exist: a linked view block shows an existing Collection on another page with its own tabs, filters, sorts, and columns, keeps the reader's tab in the URL, and saves its changes into the block rather than the Collection's own views. Several browser tabs editing one page converge on the same text, and outside agents act on the tab the person last used. Panes, windows, lazy rendering, and reconciliation of deletion and permission changes across instances are not built. This Capability remains `approved_shape`.
 
 ## Proof plan
 

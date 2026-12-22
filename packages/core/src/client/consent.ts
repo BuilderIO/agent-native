@@ -369,6 +369,15 @@ export function whenConsentDecided(send: (decided: boolean) => void): void {
   heldForDecision.push(send);
 }
 
+/**
+ * Send everything held for a consent answer now, without the visitor id
+ * consent covers. For a pagehide flush whose events were queued during the
+ * pagehide dispatch itself, too late for the listener above to run.
+ */
+export function flushHeldConsentDecisions(): void {
+  releaseHeldForDecision?.(false);
+}
+
 const CONSENT_CHANNEL_NAME = "agent-native-consent";
 let seenChoice: string | null = null;
 let consentChannel: BroadcastChannel | null = null;
@@ -427,10 +436,10 @@ export function openConsentSettings(): void {
 }
 
 /** Whether the banner should show now, for the banner component. */
-export function shouldShowConsentBanner(): boolean {
+export function shouldShowConsentBanner(automaticPrompt = true): boolean {
   const current = state();
   if (current.settingsOpen) return true;
-  return current.region === "consent" && !getConsentChoice();
+  return automaticPrompt && current.region === "consent" && !getConsentChoice();
 }
 
 export function subscribeConsent(listener: () => void): () => void {

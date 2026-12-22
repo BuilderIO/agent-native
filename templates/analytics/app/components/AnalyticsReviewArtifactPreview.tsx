@@ -1,16 +1,25 @@
 import { useActionQuery } from "@agent-native/core/client/hooks";
 import { useT } from "@agent-native/core/client/i18n";
+import { isValidPanelEvent } from "@agent-native/toolkit/dashboard/panel-events";
+import { timeRangeDays } from "@agent-native/toolkit/dashboard/pivot";
+import {
+  PANEL_CHART_TYPES,
+  type DashboardAnnotations,
+  type DataSourceType,
+  type ChartType,
+  type PanelEvent,
+  type SqlPanel,
+} from "@agent-native/toolkit/dashboard/sql-dashboard-types";
 import {
   DATA_NOTE_KINDS,
   DATA_NOTE_STATUSES,
   type DataNote,
 } from "@shared/data-notes";
-import { isValidPanelEvent } from "@shared/panel-events";
 import { useEffect, useMemo, useRef, useState } from "react";
 
 import { ResolvedAnnotationsProvider } from "@/components/dashboard/dashboard-annotations-context";
 import { DataNoteRangeProvider } from "@/components/dashboard/data-note-bands";
-import { SqlChart } from "@/components/dashboard/SqlChart";
+import { SqlChart } from "@/components/dashboard/SqlChartQuery";
 import Markdown from "@/components/Markdown";
 import type { SqlQueryResult } from "@/lib/sql-query";
 import {
@@ -23,14 +32,6 @@ import {
   panelTimeRange,
 } from "@/pages/adhoc/sql-dashboard/interpolate";
 import { serializePanelSql } from "@/pages/adhoc/sql-dashboard/panel-sql";
-import { timeRangeDays } from "@/pages/adhoc/sql-dashboard/pivot";
-import type {
-  DashboardAnnotations,
-  DataSourceType,
-  ChartType,
-  PanelEvent,
-  SqlPanel,
-} from "@/pages/adhoc/sql-dashboard/types";
 import LegacyFusionAnalysis, {
   isLegacyFusionAnalysis,
 } from "@/pages/analyses/LegacyFusionAnalysis";
@@ -48,20 +49,9 @@ const DATA_SOURCES: DataSourceType[] = [
   "demo",
   "prometheus",
   "program",
+  "postgres",
 ];
-const CHART_TYPES: ChartType[] = [
-  "line",
-  "area",
-  "bar",
-  "metric",
-  "table",
-  "pie",
-  "section",
-  "funnel",
-  "heatmap",
-  "callout",
-  "extension",
-];
+const CHART_TYPES: readonly ChartType[] = PANEL_CHART_TYPES;
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }

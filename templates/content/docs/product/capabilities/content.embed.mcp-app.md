@@ -6,11 +6,15 @@ name: "MCP App embedding"
 user_promise: "Compatible agent hosts can show a focused Content surface without receiving a copied object or broader authority."
 primary_user_job: "Open the same governed Content object from a compatible agent host and understand what the host may do."
 kind: "surface"
-state: "approved_shape"
+state: "in_progress"
 publicness: "public"
 availability: "external_host"
 dependencies: ["content.embed.surface", "content.embed.host-grant"]
-related_features: ["content.feature.work-on-content-inside-another-application"]
+related_features:
+  [
+    "content.feature.work-on-content-inside-another-application",
+    "content.feature.use-content-from-chatgpt",
+  ]
 roadmap_boundary: "feature"
 acceptance_summary: "An MCP App integration adapts the canonical embed mount and host-grant contract to compatible hosts, preserves viewer-scoped actions and receipts, and fails clearly when host capabilities are absent."
 proof_requirements:
@@ -19,9 +23,14 @@ proof_requirements:
     "Grant and viewer-authority parity tests against the ordinary embedded surface",
     "Compatible-host mount, mutation, unavailable-host, and revocation workflow",
   ]
-evidence: []
+evidence:
+  [
+    "../../../../../packages/core/src/mcp/build-server.full-app-embed.spec.ts",
+    "../../../actions/create-document-view.db.test.ts",
+    "../../../app/__tests__/page-view.claude.test.tsx",
+  ]
 superseded_by: null
-last_reviewed: "2026-07-29"
+last_reviewed: "2026-12-14"
 ---
 
 # MCP App embedding
@@ -39,6 +48,7 @@ An agent host opens a granted Page as an MCP App. It renders the canonical mount
 - This surface adapts `content.embed.surface` and `content.embed.host-grant`; it does not invent a parallel object, auth, or mutation path.
 - Host capability negotiation names what the host can render or invoke. Missing capability is unavailable, not a successful empty mount.
 - Viewer access, grant scope, validation, Events, history, and receipts remain Content-owned.
+- A view that draws a tool's own answer, as `create-document`'s does, is not a mount. It is read-only, shows what the tool returned, holds no grant or session, and opens the canonical Page in Content.
 
 ## Boundaries and non-goals
 
@@ -56,7 +66,9 @@ Given a host that lacks a required interaction capability, when it requests that
 
 ## Current evidence
 
-Donor evidence: `changelog/2026-07-28-builder-content-reads-now-negotiate-the-newest-mcp-protocol-.md` records protocol-related substrate. No complete Content MCP App mount and grant proof exists; this record remains `approved_shape`.
+Content's MCP App surfaces now run in real hosts. The ChatGPT widget opens and edits a canonical document; MCP App support is corrected across Claude hosts, app views open in Claude's side panel with tools to read and navigate them, embed tools can open as full apps there, agents' suggestions can be reviewed inline, and curated tool catalogs expose the inline apps. Each embed session is scoped to its embed. The page an agent creates shows in the chat read-only, drawn from the tool's own answer at `/view/page`, with no embed session.
+
+Missing: host capability negotiation that reports an unavailable mount instead of an empty one, Content-owned grants and receipts for every host action, and real-host lifecycle proof. This Capability is `in_progress`.
 
 ## Proof plan
 

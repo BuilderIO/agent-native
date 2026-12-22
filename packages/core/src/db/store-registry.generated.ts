@@ -49,6 +49,13 @@ export const FRAMEWORK_STORES: ReadonlyArray<
       ),
   ],
   [
+    "an_studio_spaces",
+    () =>
+      import("../server/an-studio-account.js").then(
+        (m) => m.anStudioSpacesStore,
+      ),
+  ],
+  [
     "app_resource_changes",
     () =>
       import("../resource-changes/store.js").then(
@@ -188,11 +195,21 @@ export const FRAMEWORK_STORES: ReadonlyArray<
     () => import("../extensions/store.js").then((m) => m.extensionsStore),
   ],
   [
+    "framework_cache",
+    () =>
+      import("../cache/postgres-driver.js").then((m) => m.frameworkCacheStore),
+  ],
+  [
     "identity_links",
     () =>
       import("../integrations/identity-links-store.js").then(
         (m) => m.identityLinksStore,
       ),
+  ],
+  [
+    "identity_rekeys",
+    () =>
+      import("../identity/rekey-ledger.js").then((m) => m.identityRekeysStore),
   ],
   [
     "identity_retired_emails",
@@ -205,6 +222,11 @@ export const FRAMEWORK_STORES: ReadonlyArray<
     "identity_sso",
     () =>
       import("../server/identity-sso-store.js").then((m) => m.identitySsoStore),
+  ],
+  [
+    "identity_subjects",
+    () =>
+      import("../identity/subjects.js").then((m) => m.identitySubjectsStore),
   ],
   [
     "integration_campaigns",
@@ -246,12 +268,32 @@ export const FRAMEWORK_STORES: ReadonlyArray<
     () => import("../mcp/approval-store.js").then((m) => m.mcpApprovalsStore),
   ],
   [
+    "mcp_chat_turns",
+    () => import("../mcp/chat-turn-store.js").then((m) => m.mcpChatTurnsStore),
+  ],
+  [
     "mcp_connect",
     () => import("../mcp/connect-store.js").then((m) => m.mcpConnectStore),
   ],
   [
     "mcp_oauth",
     () => import("../mcp/oauth-store.js").then((m) => m.mcpOauthStore),
+  ],
+  [
+    "mcp_script_approvals",
+    () =>
+      import("../mcp/script-approval-store.js").then(
+        (m) => m.mcpScriptApprovalStore,
+      ),
+  ],
+  [
+    "mcp_script_ledger",
+    () => import("../mcp/script-ledger.js").then((m) => m.mcpScriptLedgerStore),
+  ],
+  [
+    "mcp_turn_grants",
+    () =>
+      import("../mcp/turn-grant-store.js").then((m) => m.mcpTurnGrantsStore),
   ],
   [
     "notifications",
@@ -300,6 +342,27 @@ export const FRAMEWORK_STORES: ReadonlyArray<
     () =>
       import("../provider-api/quota-governor.js").then(
         (m) => m.providerQuotaCooldownsStore,
+      ),
+  ],
+  [
+    "provider_work",
+    () =>
+      import("../provider-api/provider-budget.js").then(
+        (m) => m.providerWorkStore,
+      ),
+  ],
+  [
+    "provider_write_enqueue",
+    () =>
+      import("../provider-api/write-queue.js").then(
+        (m) => m.providerWriteEnqueueStore,
+      ),
+  ],
+  [
+    "provider_write_scheduler",
+    () =>
+      import("../provider-api/write-queue.js").then(
+        (m) => m.providerWriteSchedulerStore,
       ),
   ],
   [
@@ -359,6 +422,13 @@ export const FRAMEWORK_STORES: ReadonlyArray<
       ),
   ],
   [
+    "runner_session_nonces",
+    () =>
+      import("../server/runner-session.js").then(
+        (m) => m.runnerSessionNoncesStore,
+      ),
+  ],
+  [
     "sandbox_executions",
     () =>
       import("../coding-tools/sandbox/executions-store.js").then(
@@ -369,6 +439,10 @@ export const FRAMEWORK_STORES: ReadonlyArray<
     "scheduler_health",
     () =>
       import("../jobs/scheduler-health.js").then((m) => m.schedulerHealthStore),
+  ],
+  [
+    "search_embeddings",
+    () => import("../search/semantic.js").then((m) => m.semanticSearchStore),
   ],
   [
     "search_resources",
@@ -391,6 +465,10 @@ export const FRAMEWORK_STORES: ReadonlyArray<
       import("../provider-api/staged-datasets-store.js").then(
         (m) => m.stagedDatasetsStore,
       ),
+  ],
+  [
+    "staged_uploads",
+    () => import("../staged-upload/store.js").then((m) => m.stagedUploadsStore),
   ],
   [
     "sync_events",

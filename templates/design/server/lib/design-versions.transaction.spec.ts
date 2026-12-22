@@ -1,4 +1,5 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
+// oracle-change: restore no longer stages a blob or builds a full snapshot for its Before restore checkpoint; that checkpoint and its rollback are covered in design-versions.manifest.pglite.spec.ts
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const state = vi.hoisted(() => ({
   db: null as Record<string, unknown> | null,
@@ -44,7 +45,6 @@ const schema = vi.hoisted(() => {
       title: column("title"),
       description: column("description"),
       projectType: column("projectType"),
-      designSystemId: column("designSystemId"),
       updatedAt: column("updatedAt"),
     },
     designFiles: {
@@ -112,6 +112,7 @@ vi.mock("@agent-native/core/application-state", () => ({
 vi.mock("@agent-native/core/collab", () => ({
   AGENT_CLIENT_ID: "agent-client",
   applyText: vi.fn(),
+  CollabWriteBusyError: class CollabWriteBusyError extends Error {},
   getText: vi.fn(),
   hasCollabState: state.hasCollabState,
   loadAwarenessRowsStrict: state.loadAwarenessRowsStrict,
@@ -139,6 +140,8 @@ vi.mock("@agent-native/core/private-blob", () => ({
 }));
 
 vi.mock("@agent-native/core/server/request-context", () => ({
+  getRequestAuthCapability: vi.fn(),
+  getRequestRunContext: vi.fn(() => undefined),
   getRequestUserEmail: vi.fn(() => "owner@example.com"),
 }));
 
@@ -309,7 +312,6 @@ beforeEach(() => {
     title: "Landing page",
     description: null,
     projectType: "prototype",
-    designSystemId: null,
     updatedAt: "2026-07-08T00:00:00.000Z",
     ownerEmail: "owner@example.com",
   };
@@ -324,7 +326,6 @@ beforeEach(() => {
       designTitle: "Landing page",
       designDescription: null,
       projectType: "prototype",
-      designSystemId: null,
       files: [
         {
           id: "file-1",
@@ -349,6 +350,189 @@ beforeEach(() => {
   });
 });
 
+describe("restoreDesignVersion collab writes", () => {
+  function useScreens(restored: string[], deleted: string[] = []) {
+    state.files = [...restored, ...deleted].map((id) => ({
+      id,
+      designId: "design-1",
+      filename: `${id}.html`,
+      fileType: "html",
+      content: `<main>${id} current</main>`,
+      createdAt: "2026-07-08T00:00:00.000Z",
+      updatedAt: "2026-07-08T00:00:00.000Z",
+    }));
+    state.targetVersion = {
+      id: "version-1",
+      designId: "design-1",
+      snapshot: JSON.stringify({
+        schemaVersion: 1,
+        snapshotKind: "design-history",
+        designId: "design-1",
+        designData: JSON.stringify({}),
+        designTitle: "Landing page",
+        designDescription: null,
+        projectType: "prototype",
+        files: restored.map((id) => ({
+          id,
+          filename: `${id}.html`,
+          fileType: "html",
+          content: `<main>${id} restored</main>`,
+        })),
+      }),
+    };
+  }
+
+  async function restore() {
+    const outcome = restoreDesignVersion({
+      designId: "design-1",
+      versionId: "version-1",
+    }).then(
+      (result) => ({ result, error: undefined }),
+      (error: unknown) => ({ result: undefined, error }),
+    );
+    await vi.runAllTimersAsync();
+    return outcome;
+  }
+
+  async function collabWrites(
+    respond: (fileId: string, attempt: number) => void,
+  ) {
+    const collab = await import("@agent-native/core/collab");
+    const attempts = new Map<string, number>();
+    const calls: string[] = [];
+    let inFlight = 0;
+    let maxInFlight = 0;
+    vi.mocked(collab.applyText).mockImplementation(async (fileId: string) => {
+      const attempt = (attempts.get(fileId) ?? 0) + 1;
+      attempts.set(fileId, attempt);
+      calls.push(fileId);
+      inFlight += 1;
+      maxInFlight = Math.max(maxInFlight, inFlight);
+      await Promise.resolve();
+      inFlight -= 1;
+      respond(fileId, attempt);
+      return "";
+    });
+    return {
+      calls,
+      maxInFlight: () => maxInFlight,
+      busy: (fileId: string) => new collab.CollabWriteBusyError(fileId),
+    };
+  }
+
+  beforeEach(() => {
+    vi.useFakeTimers();
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  it("retries a screen write that found the screen busy", async () => {
+    useScreens(["file-1"]);
+    const writes = await collabWrites((fileId, attempt) => {
+      if (attempt === 1) throw writes.busy(fileId);
+    });
+
+    const { result, error } = await restore();
+
+    expect(error).toBeUndefined();
+    expect(result?.restoredFileCount).toBe(1);
+    expect(writes.calls).toEqual(["file-1", "file-1"]);
+  });
+
+  it("waits before retrying a busy screen", async () => {
+    useScreens(["file-1"]);
+    const writes = await collabWrites((fileId, attempt) => {
+      if (attempt === 1) throw writes.busy(fileId);
+    });
+
+    const outcome = restoreDesignVersion({
+      designId: "design-1",
+      versionId: "version-1",
+    }).then(
+      () => undefined,
+      (error: unknown) => error,
+    );
+    await vi.advanceTimersByTimeAsync(249);
+    expect(writes.calls).toEqual(["file-1"]);
+    await vi.advanceTimersByTimeAsync(501);
+
+    expect(writes.calls).toEqual(["file-1", "file-1"]);
+    expect(await outcome).toBeUndefined();
+  });
+
+  it("writes screens one at a time", async () => {
+    useScreens(["file-1", "file-2", "file-3"]);
+    const writes = await collabWrites(() => {});
+
+    const { error } = await restore();
+
+    expect(error).toBeUndefined();
+    expect(writes.calls).toEqual(["file-1", "file-2", "file-3"]);
+    expect(writes.maxInFlight()).toBe(1);
+  });
+
+  it("keeps writing later screens after one fails, then reports the restore pending", async () => {
+    useScreens(["file-1", "file-2", "file-3"]);
+    const writes = await collabWrites((fileId) => {
+      if (fileId === "file-2") throw new Error("connection reset");
+    });
+
+    const { error } = await restore();
+
+    expect(error).toBeInstanceOf(Error);
+    expect((error as Error).message).toMatch(
+      /collaboration sync is still pending/,
+    );
+    expect(writes.calls).toEqual(["file-1", "file-2", "file-3"]);
+    expect(state.writeAppState).not.toHaveBeenCalledWith(
+      "refresh-signal",
+      expect.anything(),
+    );
+  });
+
+  it("reports the restore pending when a screen is still busy after its retry", async () => {
+    useScreens(["file-1", "file-2"]);
+    const writes = await collabWrites((fileId) => {
+      if (fileId === "file-1") throw writes.busy(fileId);
+    });
+
+    const { error } = await restore();
+
+    expect((error as Error).message).toMatch(
+      /collaboration sync is still pending/,
+    );
+    expect(writes.calls).toEqual(["file-1", "file-1", "file-2"]);
+  });
+
+  it("does not retry a screen write that failed for another reason", async () => {
+    useScreens(["file-1"]);
+    const writes = await collabWrites(() => {
+      throw new Error("connection reset");
+    });
+
+    const { error } = await restore();
+
+    expect((error as Error).message).toMatch(
+      /collaboration sync is still pending/,
+    );
+    expect(writes.calls).toEqual(["file-1"]);
+  });
+
+  it("retries clearing a removed screen that found it busy", async () => {
+    useScreens(["file-1"], ["file-9"]);
+    const writes = await collabWrites((fileId, attempt) => {
+      if (fileId === "file-9" && attempt === 1) throw writes.busy(fileId);
+    });
+
+    const { error } = await restore();
+
+    expect(error).toBeUndefined();
+    expect(writes.calls).toEqual(["file-1", "file-9", "file-9"]);
+  });
+});
+
 describe("restoreDesignVersion transaction boundary", () => {
   it("ignores cleared awareness tombstones when checking active collaborators", async () => {
     state.awarenessRows = [
@@ -369,109 +553,6 @@ describe("restoreDesignVersion transaction boundary", () => {
     expect(result.restoredFileCount).toBe(1);
     expect(state.files[0]?.content).toBe("<main>restored</main>");
     expect(state.loadAwarenessRowsStrict).toHaveBeenCalledTimes(4);
-  });
-
-  it("captures Before restore on the active transaction before rewriting files", async () => {
-    const result = await restoreDesignVersion({
-      designId: "design-1",
-      versionId: "version-1",
-    });
-
-    expect(result.restoredFileCount).toBe(1);
-    expect(state.files[0]?.content).toBe("<main>restored</main>");
-    expect(state.checkpoints).toHaveLength(1);
-    expect(state.events.indexOf("snapshot")).toBeLessThan(
-      state.events.indexOf("transaction"),
-    );
-    expect(state.events.indexOf("advisory")).toBeLessThan(
-      state.events.indexOf("table"),
-    );
-    expect(state.events.indexOf("table")).toBeLessThan(
-      state.events.indexOf("checkpoint"),
-    );
-    expect(state.events.indexOf("checkpoint")).toBeLessThan(
-      state.events.indexOf("file-update"),
-    );
-    expect(state.buildDesignSnapshot).toHaveBeenCalledWith(
-      "design-1",
-      expect.any(String),
-      {
-        preparedFiles: [
-          expect.objectContaining({ id: "file-1", source: "collab" }),
-        ],
-      },
-    );
-  });
-
-  it("preserves a staged blob when the database commit outcome is unknown", async () => {
-    const blob = {
-      id: "staged-blob",
-      provider: "test",
-      opaque: true as const,
-      encrypted: true,
-    };
-    state.currentSnapshot = {
-      ...state.currentSnapshot,
-      files: [
-        {
-          ...state.currentSnapshot.files[0]!,
-          content: "x".repeat(300 * 1024),
-        },
-      ],
-    };
-    state.failCommitAfterCallback = true;
-    const privateBlob = await import("@agent-native/core/private-blob");
-    vi.mocked(privateBlob.putPrivateBlob).mockResolvedValue(blob);
-    vi.mocked(privateBlob.deletePrivateBlob).mockResolvedValue({
-      deleted: true,
-      provider: "test",
-    });
-
-    await expect(
-      restoreDesignVersion({
-        designId: "design-1",
-        versionId: "version-1",
-      }),
-    ).rejects.toThrow("commit outcome unknown");
-
-    expect(state.checkpoints).toEqual([]);
-    expect(state.files[0]?.content).toBe("<main>current</main>");
-    expect(privateBlob.deletePrivateBlob).not.toHaveBeenCalled();
-  });
-
-  it("deletes the staged blob after a confirmed callback rollback", async () => {
-    const blob = {
-      id: "staged-blob",
-      provider: "test",
-      opaque: true as const,
-      encrypted: true,
-    };
-    state.currentSnapshot = {
-      ...state.currentSnapshot,
-      files: [
-        {
-          ...state.currentSnapshot.files[0]!,
-          content: "x".repeat(300 * 1024),
-        },
-      ],
-    };
-    state.failFinalDesignConfirmation = true;
-    const privateBlob = await import("@agent-native/core/private-blob");
-    vi.mocked(privateBlob.putPrivateBlob).mockResolvedValue(blob);
-    vi.mocked(privateBlob.deletePrivateBlob).mockResolvedValue({
-      deleted: true,
-      provider: "test",
-    });
-
-    await expect(
-      restoreDesignVersion({
-        designId: "design-1",
-        versionId: "version-1",
-      }),
-    ).rejects.toThrow(/Design changed while history was being restored/i);
-
-    expect(state.checkpoints).toEqual([]);
-    expect(privateBlob.deletePrivateBlob).toHaveBeenCalledWith(blob);
   });
 
   it("rolls back the checkpoint and file rewrite when the design CAS fails", async () => {

@@ -1,9 +1,10 @@
 import { AsyncLocalStorage } from "node:async_hooks";
 
-import { sql } from "drizzle-orm";
-import { QueryBuilder } from "drizzle-orm/pg-core";
-import type { PgDatabase, PgQueryResultHKT } from "drizzle-orm/pg-core";
+import { is, sql, Subquery, WithSubquery } from "drizzle-orm";
+import { PgDatabase, PgDialect, QueryBuilder } from "drizzle-orm/pg-core";
+import type { PgQueryResultHKT } from "drizzle-orm/pg-core";
 
+import { throwIfCurrentActionAborted } from "../action-frame.js";
 import {
   annotateMissingTable,
   dbExecQueryBudget,
@@ -14,6 +15,7 @@ import {
   isConnectionError,
   getPgliteClient,
   loadPgliteDrizzle,
+  markDrizzleTransactionExec,
   pgliteDrizzleClient,
   pgPoolOptions,
   neonPoolOptions,
@@ -113,6 +115,7 @@ async function withTransactionStatementTimeout<T>(
     if (timedOut && setupQuery) await setupQuery.catch(() => {});
     throw err;
   }
+  throwIfCurrentActionAborted();
   return await run();
 }
 
@@ -218,6 +221,7 @@ async function withDrizzleTransactionQuery<T>(
   queue: DrizzleTransactionQueryQueue | undefined,
   run: () => Promise<T>,
 ): Promise<T> {
+  throwIfCurrentActionAborted();
   const activeScope = activeDrizzleTransactionScopeForQueue(queue);
   const activeQueue = activeScope?.queue ?? queue;
   if (!activeQueue) return await run();
@@ -230,6 +234,7 @@ async function withDrizzleTransactionQuery<T>(
   try {
     const currentQueue =
       activeDrizzleTransactionScopeForQueue(queue)?.queue ?? queue;
+    throwIfCurrentActionAborted();
     if (currentQueue?.nestedTransactionActive) {
       throw new Error(
         "Cannot use a transaction handle while its nested transaction is active",
@@ -273,17 +278,14 @@ function scopeDrizzlePreparedQuery(
         (prop === "execute" || prop === "all" || prop === "values") &&
         typeof value === "function"
       ) {
-        return (...args: unknown[]) => {
-          // A driver-level hook cannot see this: inside a transaction the
-          // driver is handed a raw client, so the statement is read here.
-          noteSqlStatement(
-            (prepareArgs[0] as { sql?: unknown } | undefined)?.sql,
-          );
-          return withDrizzleTransactionQuery(queue, () => {
+        return (...args: unknown[]) =>
+          withDrizzleTransactionQuery(queue, () => {
+            noteSqlStatement(
+              (prepareArgs[0] as { sql?: unknown } | undefined)?.sql,
+            );
             const current = resolvePrepared(target);
             return current[prop].apply(current, args);
           });
-        };
       }
       return typeof value === "function" ? value.bind(target) : value;
     },
@@ -316,14 +318,13 @@ function scopeDrizzleSessionQueries(
         (prop === "query" || prop === "queryObjects") &&
         typeof value === "function"
       ) {
-        return (...args: unknown[]) => {
-          noteSqlStatement(args[0]);
-          return withDrizzleTransactionQuery(queue, () => {
+        return (...args: unknown[]) =>
+          withDrizzleTransactionQuery(queue, () => {
+            noteSqlStatement(args[0]);
             const activeScope = activeDrizzleTransactionScopeForQueue(queue);
             const querySession = activeScope?.transaction.session ?? target;
             return querySession[prop].apply(querySession, args);
           });
-        };
       }
       return typeof value === "function" ? value.bind(receiver) : value;
     },
@@ -523,10 +524,13 @@ async function withNestedDrizzleTransaction<T>(
         const nestedQueue = createDrizzleTransactionQueryQueue(activeQueue);
         try {
           await withTransactionStatementTimeout(nested, () => undefined);
-          return await runInActiveDrizzleTransactionScope(
+          throwIfCurrentActionAborted();
+          const result = await runInActiveDrizzleTransactionScope(
             { queue: nestedQueue, transaction: nested },
             () => run(nested, nestedQueue),
           );
+          throwIfCurrentActionAborted();
+          return result;
         } finally {
           await closeDrizzleTransactionQueryQueue(nestedQueue);
         }
@@ -571,6 +575,7 @@ function drizzleTransactionExec(
     if (typeof previousTimeout !== "string") {
       throw new Error("Could not read the active statement timeout");
     }
+    throwIfCurrentActionAborted();
     if (timedOut()) return undefined;
 
     await transaction.execute(
@@ -589,11 +594,18 @@ function drizzleTransactionExec(
       await restoreTimeout().catch(() => {});
       return undefined;
     }
+    try {
+      throwIfCurrentActionAborted();
+    } catch (err) {
+      await restoreTimeout().catch(() => {});
+      throw err;
+    }
 
     let queryResult: any;
     let queryError: unknown;
     let queryFailed = false;
     try {
+      throwIfCurrentActionAborted();
       queryResult = await transaction.execute(prepared);
     } catch (err) {
       queryFailed = true;
@@ -619,11 +631,14 @@ function drizzleTransactionExec(
     let inFlight: Promise<any> | undefined;
     let result: any;
     try {
+      // raw-sql-ok: forwards a Drizzle-prepared query to the database observer.
       result = await withDbTimeout(
         "query",
         () => {
           inFlight = withDrizzleTransactionQuery(queryQueue, () => {
             if (timedOut) return Promise.resolve(undefined);
+            throwIfCurrentActionAborted();
+            noteSqlStatement(query);
             started = true;
             return executeStatement(statement, remainingMs, () => timedOut);
           });
@@ -634,7 +649,7 @@ function drizzleTransactionExec(
           timedOut = true;
           if (started) terminateNeonTransactionConnection(transaction);
         },
-        { sql: query },
+        { sql: query, noteStatement: false },
       );
     } catch (err) {
       // A caller can catch the timeout and continue, so drain any query already sent.
@@ -671,7 +686,7 @@ function drizzleTransactionExec(
       });
   }
 
-  return exec;
+  return markDrizzleTransactionExec(exec);
 }
 
 function scopeDbExecToDrizzleTransactions<T extends object>(
@@ -688,6 +703,7 @@ function scopeDbExecToDrizzleTransactions<T extends object>(
           if (typeof run !== "function") {
             return value.apply(target, [run, ...args]);
           }
+          throwIfCurrentActionAborted();
           if (!queryQueue) {
             if (activeDrizzleTransactionScopeForQueue()) {
               throw new Error(
@@ -700,23 +716,31 @@ function scopeDbExecToDrizzleTransactions<T extends object>(
                 try {
                   return await withTransactionStatementTimeout(
                     transaction,
-                    () =>
-                      runHoldingPoolConnection(getActivePool?.() ?? pool, () =>
-                        withDbExec(
-                          drizzleTransactionExec(transaction, transactionQueue),
-                          () =>
-                            runInActiveDrizzleTransactionScope(
-                              { queue: transactionQueue, transaction },
-                              () =>
-                                (run as (transaction: any) => unknown)(
-                                  scopeDbExecToDrizzleTransactions(
-                                    transaction,
-                                    transactionQueue,
-                                  ),
-                                ),
+                    async () => {
+                      const result = await runHoldingPoolConnection(
+                        getActivePool?.() ?? pool,
+                        () =>
+                          withDbExec(
+                            drizzleTransactionExec(
+                              transaction,
+                              transactionQueue,
                             ),
-                        ),
-                      ),
+                            () =>
+                              runInActiveDrizzleTransactionScope(
+                                { queue: transactionQueue, transaction },
+                                () =>
+                                  (run as (transaction: unknown) => unknown)(
+                                    scopeDbExecToDrizzleTransactions(
+                                      transaction,
+                                      transactionQueue,
+                                    ),
+                                  ),
+                              ),
+                          ),
+                      );
+                      throwIfCurrentActionAborted();
+                      return result;
+                    },
                   );
                 } finally {
                   await closeDrizzleTransactionQueryQueue(transactionQueue);
@@ -731,7 +755,7 @@ function scopeDbExecToDrizzleTransactions<T extends object>(
             queryQueue,
             (transaction, nestedQueue) =>
               withDbExec(drizzleTransactionExec(transaction, nestedQueue), () =>
-                (run as (transaction: any) => unknown)(
+                (run as (transaction: unknown) => unknown)(
                   scopeDbExecToDrizzleTransactions(transaction, nestedQueue),
                 ),
               ),
@@ -956,6 +980,7 @@ export function buildResilientPostgresJsClient<
     const isRead = isSqlRead(query);
 
     const runAttempt = (mode: "rows" | "values") => async (): Promise<any> => {
+      throwIfCurrentActionAborted();
       assertPoolConnectionAvailable(getActivePool(), "A database query");
       const pending = client.unsafe(query, params, options);
       return withDbTimeout(
@@ -1011,6 +1036,13 @@ export function buildResilientPostgresJsClient<
 export function isNeonUrl(url: string): boolean {
   return /\.neon\.tech([:/?]|$)/.test(url);
 }
+
+const lazyQueryChains = new WeakMap<
+  object,
+  Array<{ prop: string | symbol; args?: unknown[] }>
+>();
+// Chain steps are shared by derived proxies and by offline and connected replay.
+const callbackResults = new WeakMap<object, Map<number, { value: unknown }>>();
 
 export function createGetDb<T extends Record<string, unknown>>(schema: T) {
   let _db: any;
@@ -1145,6 +1177,83 @@ export function createGetDb<T extends Record<string, unknown>>(schema: T) {
     });
   }
 
+  function isSelectChain(
+    chain: Array<{ prop: string | symbol; args?: unknown[] }>,
+  ): boolean {
+    const first = chain[0]?.prop;
+    const select = first === "with" ? chain[1]?.prop : first;
+    return (
+      select === "select" ||
+      select === "selectDistinct" ||
+      select === "selectDistinctOn"
+    );
+  }
+
+  function resolveOfflineQuery(query: unknown): unknown {
+    const lazyChain =
+      (typeof query === "function" || (typeof query === "object" && query)) &&
+      lazyQueryChains.get(query);
+    if (!lazyChain) return query;
+    const replayed = replayChainOffline(lazyChain);
+    if (replayed) return replayed;
+    throw new Error(
+      "getDb(): accessed an unresolved query chain synchronously. " +
+        "Only select-style query chains can be embedded as a subquery " +
+        "before the database is ready; await the database handle " +
+        "(await getDb()) before constructing the query.",
+    );
+  }
+
+  function resolveChainArgs(
+    chain: Array<{ prop: string | symbol; args?: unknown[] }>,
+    step: { prop: string | symbol; args?: unknown[] },
+  ): unknown[] {
+    const args = step.args ?? [];
+    const select = isSelectChain(chain);
+    const cte = chain[0]?.prop === "$with" && step.prop === "as";
+    const setOperator =
+      select &&
+      (step.prop === "union" ||
+        step.prop === "unionAll" ||
+        step.prop === "intersect" ||
+        step.prop === "intersectAll" ||
+        step.prop === "except" ||
+        step.prop === "exceptAll");
+    const callbackIndex =
+      cte ||
+      setOperator ||
+      (select &&
+        (step.prop === "where" ||
+          step.prop === "having" ||
+          step.prop === "groupBy" ||
+          step.prop === "orderBy"))
+        ? 0
+        : select &&
+            typeof step.prop === "string" &&
+            /^(?:left|right|inner|full)Join(?:Lateral)?$/.test(step.prop)
+          ? 1
+          : -1;
+    return args.map((argument, index) => {
+      if (index !== callbackIndex) return argument;
+      const queryArgument = cte || setOperator;
+      const resolved = queryArgument ? resolveOfflineQuery(argument) : argument;
+      if (typeof resolved !== "function") return resolved;
+      return (...callbackArgs: unknown[]) => {
+        let results = callbackResults.get(step);
+        if (!results) {
+          results = new Map();
+          callbackResults.set(step, results);
+        }
+        const cached = results.get(index);
+        if (cached) return cached.value;
+        const value = resolved(...callbackArgs);
+        const result = queryArgument ? resolveOfflineQuery(value) : value;
+        results.set(index, { value: result });
+        return result;
+      };
+    });
+  }
+
   // A select chain embedded as a subquery only needs its SQL, which a
   // connection-less QueryBuilder of the same dialect can build. Anything else
   // (inserts, relational queries, ...) cannot be answered offline.
@@ -1153,29 +1262,33 @@ export function createGetDb<T extends Record<string, unknown>>(schema: T) {
   ): Record<string | symbol, unknown> | undefined {
     const first = chain[0]?.prop;
     if (
-      first !== "select" &&
-      first !== "selectDistinct" &&
-      first !== "selectDistinctOn"
+      !isSelectChain(chain) &&
+      !(first === "$with" && chain.length === 2 && chain[1]?.prop === "as")
     ) {
       return undefined;
     }
-    let result: unknown = new QueryBuilder();
+    // QueryBuilder.with() drops the WITH list for distinct selects; PgDatabase's
+    // builders preserve it and remain connection-less until execution.
+    let result: unknown =
+      first === "with"
+        ? new PgDatabase(new PgDialect(), undefined as never, undefined)
+        : new QueryBuilder();
     for (const step of chain) {
       if (step.prop === "execute") return undefined;
       if (result == null || !(step.prop in Object(result))) return undefined;
       const target = result as Record<string | symbol, unknown>;
       const val = target[step.prop];
-      result =
-        typeof val === "function" ? val.apply(target, step.args ?? []) : val;
+      const args = resolveChainArgs(chain, step);
+      result = typeof val === "function" ? val.apply(target, args) : val;
     }
     return result as Record<string | symbol, unknown> | undefined;
   }
 
   function createLazyProxy(
     ready: Promise<any>,
-    chain: Array<{ prop: string | symbol; args?: any[] }>,
+    chain: Array<{ prop: string | symbol; args?: unknown[] }>,
   ): any {
-    return new Proxy(function () {} as any, {
+    const proxy = new Proxy(function () {}, {
       get(_target, prop) {
         if (prop === "then" || prop === "catch" || prop === "finally") {
           const promise = ready.then((readyDb) => {
@@ -1183,14 +1296,20 @@ export function createGetDb<T extends Record<string, unknown>>(schema: T) {
             for (const step of chain) {
               const val = result[step.prop];
               result =
-                typeof val === "function" ? val.apply(result, step.args) : val;
+                typeof val === "function"
+                  ? val.apply(result, resolveChainArgs(chain, step))
+                  : val;
             }
             return result;
           });
           promise.catch(() => {});
           return (promise as any)[prop].bind(promise);
         }
-        if (prop === "getSQL" || prop === "shouldOmitSQLParens") {
+        if (
+          prop === "getSQL" ||
+          prop === "getSelectedFields" ||
+          prop === "shouldOmitSQLParens"
+        ) {
           const replayed = replayChainOffline(chain);
           const member = replayed?.[prop];
           if (typeof member === "function") return member.bind(replayed);
@@ -1200,19 +1319,27 @@ export function createGetDb<T extends Record<string, unknown>>(schema: T) {
             "getDb(): accessed an unresolved query chain synchronously " +
               `(reading '${String(prop)}'). Only select-style query chains ` +
               "can be embedded as a subquery before the database is ready; " +
-              "await this chain before using its result.",
+              "await the database handle (await getDb()) before constructing the query.",
           );
         }
         return createLazyProxy(ready, [...chain, { prop }]);
       },
       apply(_target, _thisArg, args) {
-        if (chain.length === 0) return createLazyProxy(ready, []);
-        const last = chain[chain.length - 1];
+        const last = chain.at(-1);
+        if (last === undefined) return createLazyProxy(ready, []);
         const newChain = chain.slice(0, -1);
         newChain.push({ prop: last.prop, args });
+        if (last.prop === "as") {
+          const replayed = replayChainOffline(newChain);
+          if (is(replayed, Subquery) || is(replayed, WithSubquery)) {
+            return replayed;
+          }
+        }
         return createLazyProxy(ready, newChain);
       },
     });
+    lazyQueryChains.set(proxy, chain);
+    return proxy;
   }
 
   function getDb(): PgDatabase<PgQueryResultHKT, T> {

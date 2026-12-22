@@ -2,10 +2,10 @@ import {
   tryCallActionKeepalive,
   useActionMutation,
 } from "@agent-native/core/client/hooks";
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import { tweakSelectionsHash } from "@shared/resolve-tweaks";
 import type { QueryClient } from "@tanstack/react-query";
 import type { Dispatch, RefObject, SetStateAction } from "react";
-import { toast } from "sonner";
 
 import type { DesignSaveOutboxEntry } from "@/lib/design-save-outbox";
 import type {
@@ -71,6 +71,7 @@ function applyTweaksParams(
 interface ApplyTweaksResult {
   appliedTweaks?: Record<string, unknown>;
   selectionsHash?: string;
+  selectionsRevision?: number;
 }
 
 function confirmTweakSave(
@@ -85,15 +86,22 @@ function confirmTweakSave(
     (args.confirmedTweakSelectionsRef.current.revision ?? 0) > sent.revision;
   const applied = (result?.appliedTweaks ??
     sent.selections) as PendingTweakSave["selections"];
+  const selectionsRevision =
+    typeof result?.selectionsRevision === "number" &&
+    Number.isSafeInteger(result.selectionsRevision) &&
+    result.selectionsRevision >= 0
+      ? result.selectionsRevision
+      : args.confirmedTweakSelectionsRef.current.selectionsRevision;
   const hash = staleConfirmation
     ? args.confirmedTweakSelectionsRef.current.hash
     : typeof result?.selectionsHash === "string"
       ? result.selectionsHash
-      : tweakSelectionsHash(applied);
+      : tweakSelectionsHash(applied, selectionsRevision);
   if (!staleConfirmation) {
     args.confirmedTweakSelectionsRef.current = {
       selections: applied,
       hash,
+      selectionsRevision,
       revision: sent.revision,
     };
   }
@@ -118,6 +126,9 @@ function confirmTweakSave(
           data: JSON.stringify({
             ...data,
             tweakSelections: result.appliedTweaks,
+            ...(typeof result.selectionsRevision === "number"
+              ? { tweakSelectionsRevision: result.selectionsRevision }
+              : {}),
           }),
         };
       },
@@ -211,11 +222,17 @@ export function sendLatestTweakSave(args: PersistTweakSaveArgs): void {
       if (overtaken) {
         // Left to the later snapshot's save.
       } else if (failureKind === "conflict") {
-        toast.error(t("designEditor.toasts.tweakConflict"));
+        toast.add({
+          type: "error",
+          title: t("designEditor.toasts.tweakConflict"),
+        });
       } else if (failureKind === "durable-retry") {
         warnChangesWillRetry();
       } else {
-        toast.error(t("designEditor.toasts.tweakSaveNotDurable"));
+        toast.add({
+          type: "error",
+          title: t("designEditor.toasts.tweakSaveNotDurable"),
+        });
       }
       // A conflicting snapshot can never be replayed into a save, and the
       // user was just told to redo it, so it must not wait in the outbox as
@@ -337,9 +354,15 @@ export function sendLatestTweakSaveKeepalive(args: PersistTweakSaveArgs): void {
       // A hidden page is on its way out; only a page still open can be told.
       if (document.visibilityState !== "visible") return;
       if (failureKind === "conflict") {
-        toast.error(t("designEditor.toasts.tweakConflict"));
+        toast.add({
+          type: "error",
+          title: t("designEditor.toasts.tweakConflict"),
+        });
       } else if (!journaled) {
-        toast.error(t("designEditor.toasts.tweakSaveNotDurable"));
+        toast.add({
+          type: "error",
+          title: t("designEditor.toasts.tweakSaveNotDurable"),
+        });
       } else {
         noteSaveLeftQueued();
       }

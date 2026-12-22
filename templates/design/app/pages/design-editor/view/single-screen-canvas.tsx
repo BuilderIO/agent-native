@@ -123,9 +123,6 @@ export function renderSingleScreenCanvas({
     liveCollaborationEnabled,
     reserveVisualEditSnapshot,
     handleComponentSourceJump,
-    drawMode,
-    annotateLab,
-    handleFocusedAnnotationSendingChange,
     pinMode,
     canCommentDesign,
     reviewSendingThreadId,
@@ -150,7 +147,6 @@ export function renderSingleScreenCanvas({
     handleLiveEditCapabilityChange,
     handleLiveEditRegistrationCapabilityChange,
     handleActiveScreenRuntimeReload,
-    interactDeviceSize,
   } = editorActiveScreenAndGeometry;
   const {
     activeContent,
@@ -170,13 +166,7 @@ export function renderSingleScreenCanvas({
     handleActiveRuntimeVerificationSnapshot,
     designFusionUrl,
     fusionAppStarting,
-    motionTracksWire,
-    motionPathTargetNodeId,
-    motionPathTrackId,
-    motionSelectedTarget,
-    motionOriginEditing,
-    motionDefaultEase,
-    motionDurationMs,
+    fusionRunReloadNonce,
     selectedCanvasSelector,
     selectedCanvasSelectorCandidates,
     others,
@@ -185,17 +175,13 @@ export function renderSingleScreenCanvas({
     recentEditsForOverlays,
     othersWithAgentCursor,
   } = editorLiveEditsAndPresence;
-  const { motionDockOpen } = editorHistory;
   const { hoveredCanvasSelector, hoveredCanvasSelectorCandidates } =
     editorContentAndComponents;
   const { localhostPreviewTokenQuery } = editorFilesAndSaving;
-  const { handleMotionCanvasPathTracksChange } = editorContentAndComponents;
   const {
     spacePanActive,
     handleSingleScreenCreatePrimitive,
     handleUpdatePenPath,
-    handleExitFocusedDrawMode,
-    focusedAnnotationResetSignal,
     reviewFocusRequest,
     setOpenReviewThreadId,
     handleDispatchCommentToAgent,
@@ -239,7 +225,10 @@ export function renderSingleScreenCanvas({
   } = editorEditCommands;
   const {
     responsiveInteractActive,
+    interactLocationEnabled,
+    interactRoutePathFor,
     interactZoom,
+    interactPreviewSize,
     previewColorScheme,
     screenReloadNonces,
     handleExitReviewCommentMode,
@@ -257,6 +246,8 @@ export function renderSingleScreenCanvas({
     handleInScreenGradientEditChange,
     statePreviewTarget,
     handleElementMarqueeSelect,
+    activeLocalhostWritablePath,
+    interactCapture,
   } = editorLayerActions;
   const { handleIframeHotkey, handleKScaleStyleBatchChange } =
     editorScreenRendering;
@@ -354,13 +345,23 @@ export function renderSingleScreenCanvas({
         deviceFrame={deviceFrame}
         sourceType={activeCanvasSourceType}
         previewUrlOverride={
-          !activeScreenSnapshotOnly && activeCanvasSourceType === "localhost"
-            ? previewUrlAtLiveRoute(
-                activeScreenPreviewUrl ?? undefined,
-                liveRoutePathsByScreenIdRef.current[activeFile.id],
-              )
-            : undefined
+          activeScreenSnapshotOnly
+            ? undefined
+            : activeCanvasSourceType === "localhost"
+              ? previewUrlAtLiveRoute(
+                  activeScreenPreviewUrl ?? undefined,
+                  liveRoutePathsByScreenIdRef.current[activeFile.id],
+                )
+              : interactLocationEnabled &&
+                  responsiveInteractActive &&
+                  activeCanvasSourceType === "fusion"
+                ? previewUrlAtLiveRoute(
+                    activeScreenPreviewUrl ?? undefined,
+                    interactRoutePathFor(activeFile.id),
+                  )
+                : undefined
         }
+        reportRouteInInteract={interactLocationEnabled}
         previewUrlSourceKey={`${activeFile.id}:${activeScreenPreviewUrl ?? ""}`}
         bridgeUrl={activeScreenBridgeUrl}
         connectionId={
@@ -395,7 +396,9 @@ export function renderSingleScreenCanvas({
         }
         onRuntimeReload={handleActiveScreenRuntimeReload}
         previewColorScheme={previewColorScheme}
-        previewReloadNonce={screenReloadNonces[activeFile.id] ?? 0}
+        previewReloadNonce={
+          (screenReloadNonces[activeFile.id] ?? 0) + fusionRunReloadNonce
+        }
         onPreviewThemeStatus={handlePreviewThemeStatus}
         publicVisualEdit={!activeScreenSnapshotOnly && publicVisualEdit}
         externalSnapshotHtml={
@@ -430,6 +433,11 @@ export function renderSingleScreenCanvas({
             : undefined
         }
         blockPreviewInteraction={remoteVisualEditPending && mode === "interact"}
+        writableSourcePath={
+          canEditDesign && !activeScreenSnapshotOnly
+            ? activeLocalhostWritablePath
+            : undefined
+        }
         onExternalContentSnapshot={
           activeScreenSnapshotOnly
             ? undefined
@@ -466,28 +474,13 @@ export function renderSingleScreenCanvas({
         appStarting={fusionAppStarting}
         previewWidthPx={
           responsiveInteractActive
-            ? interactDeviceSize.width
+            ? interactPreviewSize.width
             : activeBreakpointWidthState
         }
         previewHeightPx={
-          responsiveInteractActive ? interactDeviceSize.height : undefined
+          responsiveInteractActive ? interactPreviewSize.height : undefined
         }
         onComponentSourceJump={handleComponentSourceJump}
-        motionTracks={motionTracksWire}
-        motionDefaultEase={motionDefaultEase}
-        motionDurationMs={motionDurationMs}
-        motionPathEditingEnabled={motionDockOpen && canEditActiveVisualScreen}
-        motionPathTargetNodeId={motionPathTargetNodeId}
-        motionPathTrackId={motionPathTrackId}
-        motionOriginEditingEnabled={
-          motionDockOpen && motionOriginEditing && canEditActiveVisualScreen
-        }
-        motionOriginTargetNodeId={motionSelectedTarget?.nodeId ?? null}
-        onMotionPathTracksChange={
-          canEditActiveVisualScreen
-            ? handleMotionCanvasPathTracksChange
-            : undefined
-        }
         gradientEditTarget={inScreenGradientEditTarget}
         onGradientEditChange={handleInScreenGradientEditChange}
         statePreviewTarget={statePreviewTarget}
@@ -555,16 +548,17 @@ export function renderSingleScreenCanvas({
         }
         onElementDblClickText={handleElementDblClickText}
         tweakValues={cssVarValues}
-        drawMode={drawMode && annotateLab === "on"}
-        onExitDrawMode={() => {
-          handleExitFocusedDrawMode();
-        }}
-        drawOverlayResetSignal={focusedAnnotationResetSignal}
-        retainDrawOverlayWhenHidden
-        onAnnotationSendingChange={handleFocusedAnnotationSendingChange}
-        pinMode={pinMode}
-        commentPinsHidden={commentPinsHidden}
-        onExitPinMode={handleExitReviewCommentMode}
+        pinMode={mode === "interact" ? interactCapture.commentActive : pinMode}
+        commentPinsHidden={
+          mode === "interact"
+            ? !interactCapture.commentPinsShown
+            : commentPinsHidden
+        }
+        onExitPinMode={
+          mode === "interact"
+            ? interactCapture.stopComment
+            : handleExitReviewCommentMode
+        }
         designId={id}
         reviewCanPost={canCommentDesign}
         reviewCanResolve={canEditDesign}

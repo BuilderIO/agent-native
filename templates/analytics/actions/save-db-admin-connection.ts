@@ -7,6 +7,7 @@ import {
 } from "../server/lib/db-admin-connections";
 
 export default defineAction({
+  requiresSignedInBrowser: true,
   description:
     "Create or update an admin-only connected agent-native app database for the Analytics DB admin surface. Requires active organization owner/admin role. Secret values are encrypted and are not returned.",
   schema: z.object({
@@ -19,6 +20,7 @@ export default defineAction({
       .describe("Optional URL for the connected app."),
     databaseUrl: z.string().min(1).describe("Postgres database URL."),
   }),
+  mcpTool: false,
   run: async (args, ctx) => {
     const admin = await requireDbAdminContextFromRequest(ctx);
     return saveDbAdminConnection(admin, args);

@@ -28,8 +28,11 @@ export {
   type AutoLayoutSizing,
   type AutoLayoutSizingAxis,
   type AutoLayoutWrap,
+  SizingConstraintRows,
   SizingField,
+  type SizingConstraintKind,
   type SizingFieldProps,
+  useOpenSizingConstraints,
 } from "./AutoLayoutMatrix";
 export {
   ConstraintsPreview,
@@ -42,20 +45,22 @@ export {
   type VerticalConstraint,
 } from "./ConstraintsWidget";
 export {
+  EXPORT_FORMAT_SETTINGS,
+  exportSettingsFor,
+  type ExportSettingKey,
+} from "./export-format-settings";
+export {
   ExportSettingsPanel,
   type ExportFormat,
-  type ExportSettingsPanelController,
-  type ExportSettingsPanelLabels,
+  useExportRows,
+  type ExportRow,
   type ExportSettingsPanelProps,
   type ExportSettingsValue,
 } from "./ExportSettingsPanel";
 export {
   beginEyedropperPick,
   DesignColorPicker,
-  endPointerGesture,
   hasEyeDropperSupport,
-  POINTER_GESTURE_IDLE,
-  startPointerGesture,
   type DesignColorMode,
   type DesignColorPickerLabels,
   type DesignColorPickerProps,
@@ -66,7 +71,6 @@ export {
   type DesignGradientStopPatch,
   type DesignGradientType,
   type DesignPaintType,
-  type PointerGestureState,
 } from "./DesignColorPicker";
 export {
   parseVarReference,
@@ -82,15 +86,13 @@ export {
   type FrameSizePresetCategoryKey,
 } from "@shared/frame-size-presets";
 export {
-  GradientEditor,
   defaultGradient,
   gradientToCss,
   parseGradientCss,
-  type GradientEditorProps,
   type GradientKind,
   type GradientStopValue,
   type GradientValue,
-} from "./GradientEditor";
+} from "./gradient-css";
 export {
   ImageFillControls,
   imageFillToBackgroundStyles,
@@ -107,12 +109,6 @@ export {
   type InteractionState,
   type InteractionStatePanelProps,
 } from "./InteractionStatePanel";
-export {
-  MotionKeyframeDiamond,
-  motionPropertyHasKeyframe,
-  type MotionKeyframeCssProperty,
-  type MotionKeyframeDiamondProps,
-} from "./MotionKeyframeDiamond";
 export {
   ScrubInput,
   type ScrubInputChangeMeta,

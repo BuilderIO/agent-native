@@ -30,9 +30,14 @@ import { IconShield } from "@tabler/icons-react";
 import { useMemo, useState } from "react";
 import { Link } from "react-router";
 
+import { GoogleBrokerSettingsGroup } from "../../components/google-broker-settings-group.js";
 import { HostedAppsSettingsGroup } from "../../components/hosted-apps-settings-group";
 import { Button } from "../../components/ui/button";
 import { Switch } from "../../components/ui/switch";
+import {
+  useChatHistoryIncludesExternal,
+  writeChatHistoryIncludesExternal,
+} from "../../lib/chat-history-source.js";
 import { dispatchAccessDescriptor } from "../../shared/app-roles.js";
 import { DISPATCH_CONNECT_APPS_FLAG } from "../../shared/feature-flags.js";
 
@@ -116,6 +121,7 @@ export function DispatchSettingsPage({ changelog }: DispatchSettingsPageProps) {
       content: null,
     },
   ];
+  const includeExternalChats = useChatHistoryIncludesExternal();
   const [chatFirstModeState] = useState(() => readChatFirstModeState());
   const [chatFirstMode, setChatFirstMode] = useState(
     () => chatFirstModeState.enabled,
@@ -169,6 +175,12 @@ export function DispatchSettingsPage({ changelog }: DispatchSettingsPageProps) {
         keywords: "chat first codex t3 apps pane navigation",
         hash: "chat-first",
       },
+      {
+        id: "dispatch-external-chats",
+        label: t("mvpShell.externalChatsTitle"),
+        keywords: "slack telegram channels external chats sidebar history",
+        hash: "external-chats",
+      },
     ],
     [redesign, t],
   );
@@ -185,6 +197,20 @@ export function DispatchSettingsPage({ changelog }: DispatchSettingsPageProps) {
       {chatFirstStorageNotice}
     </p>
   ) : null;
+  const externalChatsRow = (
+    <SettingsRow
+      id="external-chats"
+      label={t("mvpShell.externalChatsTitle")}
+      description={t("mvpShell.externalChatsDescription")}
+      control={
+        <Switch
+          aria-label={t("mvpShell.externalChatsTitle")}
+          checked={includeExternalChats}
+          onCheckedChange={writeChatHistoryIncludesExternal}
+        />
+      }
+    />
+  );
   const connectAppsRow = connectAppsEnabled ? (
     <SettingsRow
       id="connect-apps"
@@ -245,27 +271,33 @@ export function DispatchSettingsPage({ changelog }: DispatchSettingsPageProps) {
               </p>
               {chatFirstStorageAlert}
             </SettingsRow>
+            {externalChatsRow}
           </SettingsGroup>
+          <GoogleBrokerSettingsGroup />
         </div>
       }
       generalGroups={
-        <SettingsGroup id="workspace" title={t("settings.workspaceTitle")}>
-          <SettingsRow
-            id="chat-first"
-            label={t("settings.chatFirstTitle")}
-            description={t("settings.chatFirstDescription")}
-            control={chatFirstSwitch}
-          >
-            {chatFirstStorageAlert}
-          </SettingsRow>
-          <SettingsRow
-            id="workspace-resources"
-            label={t("settings.resourcesTitle")}
-            description={t("settings.workspaceDescription")}
-            control={resourceSettingsButton}
-          />
-          {connectAppsRow}
-        </SettingsGroup>
+        <>
+          <SettingsGroup id="workspace" title={t("settings.workspaceTitle")}>
+            <SettingsRow
+              id="chat-first"
+              label={t("settings.chatFirstTitle")}
+              description={t("settings.chatFirstDescription")}
+              control={chatFirstSwitch}
+            >
+              {chatFirstStorageAlert}
+            </SettingsRow>
+            {externalChatsRow}
+            <SettingsRow
+              id="workspace-resources"
+              label={t("settings.resourcesTitle")}
+              description={t("settings.workspaceDescription")}
+              control={resourceSettingsButton}
+            />
+            {connectAppsRow}
+          </SettingsGroup>
+          <GoogleBrokerSettingsGroup />
+        </>
       }
       whatsNew={
         <div className="mx-auto w-full max-w-2xl">

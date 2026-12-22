@@ -24,6 +24,7 @@ import {
   type AgentKitComposerProps,
   AgentMessageActions,
   AgentMessagePartView,
+  AgentMessageView,
   resolveAgentMessageRequestId,
   safeAgentHref,
   safeAgentImageSrc,
@@ -34,6 +35,102 @@ import {
   type AgentRunFailureRenderProps,
 } from "./context.js";
 import { AgentKitRoot } from "./root.js";
+
+it("restores guided answer receipts and keeps ordinary Q/A text as authored", async () => {
+  const text = "Q: Which report?\nA: qtr_usage\nQ: Which format?\nA: Markdown";
+  const legacyContext =
+    "Treat every question below as settled: do not ask it again, and do not ask for a confirmation of it. Continue the work these answers were blocking.";
+  const client = new AgentKitClient({
+    transport: {
+      async startRun() {
+        return { runId: "run-example" };
+      },
+      async *subscribeToRun() {},
+      async cancelRun() {},
+      async getThreadSnapshot() {
+        return {
+          id: "thread-example",
+          createdAt: "2026-08-29T00:00:00.000Z",
+          updatedAt: "2026-08-29T00:00:00.000Z",
+          messages: [
+            {
+              id: "ask-message",
+              role: "assistant",
+              parts: [{ type: "text", text: "I have two questions." }],
+            },
+            {
+              id: "receipt",
+              role: "user",
+              parts: [
+                {
+                  type: "text",
+                  text: `${text}\n\n<context data-agentkit-context-encoding="entities-v1">\n${legacyContext}\n</context>`,
+                },
+              ],
+            },
+            {
+              id: "ordinary",
+              role: "user",
+              parts: [{ type: "text", text }],
+            },
+          ],
+          events: [
+            {
+              id: "ask-message-completed",
+              threadId: "thread-example",
+              runId: "run-example",
+              occurredAt: "2026-08-29T00:00:00.000Z",
+              sequence: 1,
+              type: "message.completed",
+              message: {
+                id: "ask-message",
+                role: "assistant",
+                parts: [{ type: "text", text: "I have two questions." }],
+              },
+            },
+          ],
+          toolCalls: [
+            {
+              id: "ask-tool",
+              name: "ask-question",
+              status: "completed",
+              runId: "run-example",
+              messageId: "ask-message",
+              input: {
+                questions: JSON.stringify([
+                  {
+                    question: "Which report?",
+                    options: [{ value: "qtr_usage", label: "Quarterly usage" }],
+                  },
+                ]),
+              },
+            },
+          ],
+        };
+      },
+    },
+  });
+  await client.loadThread("thread-example");
+
+  const html = renderToStaticMarkup(
+    <AgentKitProvider
+      controller={client}
+      threadId="thread-example"
+      slots={{ message: AgentMessageView }}
+    >
+      <AgentKitChat composer={false} />
+    </AgentKitProvider>,
+  );
+  expect(html).toContain('<dl class="conversation-answers" data-an-mask="">');
+  expect(html).toContain(
+    '<dt dir="auto">Which report?</dt><dd dir="auto">Quarterly usage</dd>',
+  );
+  expect(html).toContain(
+    '<dt dir="auto">Which format?</dt><dd dir="auto">Markdown</dd>',
+  );
+  expect(html).toContain(text);
+  expect(html).not.toContain(legacyContext);
+});
 
 describe("AgentConnectionErrorView replay privacy", () => {
   it("masks connection and recovery messages while preserving the headline and reconnect control", () => {
@@ -155,10 +252,7 @@ describe("AgentMessageActions layout", () => {
   );
 
   it("drops an older user message's hover row by padding, so the pointer never crosses a gap that ends the hover", () => {
-    const styles = readFileSync(
-      new URL("./styles.css", import.meta.url),
-      "utf8",
-    )
+    const styles = readFileSync(new URL("./chat.css", import.meta.url), "utf8")
       .replace(/\r\n/g, "\n")
       .replace(/\/\*[\s\S]*?\*\//g, "");
     const rules = Array.from(styles.matchAll(/([^{}]+)\{([^{}]*)\}/g));
@@ -175,10 +269,7 @@ describe("AgentMessageActions layout", () => {
   });
 
   it("clusters user controls at the logical end without changing assistant grouping", () => {
-    const styles = readFileSync(
-      new URL("./styles.css", import.meta.url),
-      "utf8",
-    )
+    const styles = readFileSync(new URL("./chat.css", import.meta.url), "utf8")
       .replace(/\r\n/g, "\n")
       .replace(/^ {2}/gm, "");
     const rules = Array.from(styles.matchAll(/([^{}]+)\{([^{}]*)\}/g));
@@ -374,11 +465,24 @@ describe("AgentKitChat", () => {
     expect(html).toContain("Review release summary");
   });
 
+  it("lets a failed source wrap to its whole reason instead of clipping it", () => {
+    const styles = readFileSync(new URL("./chat.css", import.meta.url), "utf8")
+      .replace(/\r\n/g, "\n")
+      .replace(/\/\*[\s\S]*?\*\//g, "");
+    const rules = Array.from(styles.matchAll(/([^{}]+)\{([^{}]*)\}/g));
+    const rule = (selector: string) =>
+      rules.find(
+        (match) => match[1]?.trim().replace(/\s+/g, " ") === selector,
+      )?.[2];
+    const text = rule(".agentkit-work-source-failure-text");
+
+    expect(text).toContain("overflow-wrap: anywhere;");
+    expect(text).not.toContain("line-clamp");
+    expect(text).not.toContain("overflow: hidden");
+  });
+
   it("ships standalone fallbacks for every internally rendered Toolkit surface", () => {
-    const styles = readFileSync(
-      new URL("./styles.css", import.meta.url),
-      "utf8",
-    )
+    const styles = readFileSync(new URL("./chat.css", import.meta.url), "utf8")
       .replace(/\r\n/g, "\n")
       .replace(/^ {2}/gm, "");
 
@@ -422,32 +526,28 @@ describe("AgentKitChat", () => {
       /\.agentkit-transcript \{[^}]*inline-size: min\(100%, 47rem\);/,
     );
     expect(styles).toMatch(
-      /\.agentkit-transcript-content \{[\s\S]*inline-size: min\(100%, var\(--agentkit-lane-width\)\);[\s\S]*margin-inline: auto;[\s\S]*inset-inline-start: clamp\([\s\S]*var\(--agentkit-transcript-lane-offset-inline, 0px\),[\s\S]*padding: 1\.5rem 1rem;[\s\S]*padding-block-start: var\(--agentkit-transcript-top-inset, 1\.5rem\);/,
+      /\.agentkit-transcript-content \{[\s\S]*inline-size: min\(100%, var\(--agentkit-lane-width\)\);[\s\S]*margin-inline: auto;[\s\S]*inset-inline-start: clamp\([\s\S]*var\(--agentkit-transcript-lane-offset-inline, 0px\),[\s\S]*padding: var\(--agentkit-transcript-padding\) var\(--agentkit-lane-gutter\);[\s\S]*padding-block-start: var\(\s*--agentkit-transcript-top-inset,\s*var\(--agentkit-transcript-padding\)\s*\);/,
     );
     expect(styles).toContain(
-      "margin-block: 0 var(--agentkit-transcript-message-gap, 1.5rem);",
+      "margin-block: 0 var(--agentkit-transcript-message-gap, var(--space-5));",
     );
     expect(styles).toMatch(
-      /font-family:\s*var\(\s*--agentkit-transcript-font-family,\s*var\(--font-sans,\s*inherit\)\s*\);/,
+      /--conversation-font-family:\s*var\(\s*--agentkit-transcript-font-family,\s*var\(--font-family-sans\)\s*\);/,
+    );
+    expect(styles).toMatch(
+      /--conversation-line-height:\s*var\(\s*--agentkit-transcript-message-line-height,\s*var\(--line-height-3\)/,
     );
     expect(styles).toContain(
-      "line-height: var(--agentkit-transcript-message-line-height, 1.25rem);",
-    );
-    expect(styles).toContain(
-      "--agentkit-user-bubble-line-height,\n    var(--agentkit-transcript-message-line-height, 1.25rem)",
+      "--conversation-bubble-line-height: var(--agentkit-user-bubble-line-height);",
     );
     expect(styles).toContain("var(--agentkit-user-bubble-max-width, 38rem)");
-    expect(styles).toContain(
-      "var(--agentkit-user-bubble-padding-block, 0.75rem)",
-    );
-    expect(styles).toContain(
-      "var(--agentkit-user-bubble-padding-inline, 1rem)",
-    );
+    expect(styles).toContain("--agentkit-user-bubble-padding-block");
+    expect(styles).toContain("--agentkit-user-bubble-padding-inline");
     expect(styles).toContain(
       "inset-inline-start: var(--agentkit-user-bubble-offset-inline, 0px);",
     );
     expect(styles).toMatch(
-      /max-inline-size: min\([\s\S]*94%,[\s\S]*var\(--agentkit-user-bubble-max-width, 38rem\)/,
+      /@container agentkit-chat \(max-width: 40rem\) \{[\s\S]*--conversation-bubble-width: 94%;/,
     );
     expect(styles).toContain("overflow-anchor: none;");
     expect(styles).toMatch(
@@ -466,22 +566,21 @@ describe("AgentKitChat", () => {
     );
     expect(styles).toContain("grid-column: 1;");
     expect(styles.replace(/\s+/g, " ")).toContain(
-      "grid-template-rows: minmax(var(--agentkit-chat-header-reserve, 0px), 1fr) auto 1rem auto minmax(0, 1fr);",
+      "grid-template-rows: minmax(var(--agentkit-chat-header-reserve, 0px), 1fr) auto var(--space-4) auto minmax(0, 1fr);",
     );
     // A centered empty state taller than the panel scrolls instead of clipping.
     expect(styles).toMatch(
       /\.agentkit-chat\[data-empty="true"\]\[data-empty-composer-placement="center"\] \{\s*overflow-y: auto;/,
     );
 
-    const toolbarRule = styles.match(
-      /\.agentkit-chat-toolbar :where\(button, \[role="button"\]\) \{([^}]*)\}/,
-    )?.[1];
-    expect(toolbarRule).toContain("min-inline-size: 1.5rem");
-    expect(toolbarRule).toContain("padding-inline: 0.5rem");
-    expect(toolbarRule).not.toMatch(/(?:^|\n)\s*inline-size:/);
     expect(styles).toMatch(
-      /\.agentkit-chat-toolbar[\s\S]*:has\(> svg:only-child\)[\s\S]*inline-size: 1\.5rem/,
+      /\.agentkit-chat-header \{[^}]*padding-inline-start: calc\(\s*var\(--agentkit-header-lane-gutter\) \+ var\(--agentkit-lane-gutter\) \+\s*var\(--agentkit-header-lane-offset\)/,
     );
+    expect(styles).toMatch(
+      /\.agentkit-chat-header \{[^}]*padding-inline-end: calc\(\s*var\(--agentkit-header-lane-gutter\) \+ var\(--agentkit-lane-gutter\) -\s*var\(--agentkit-header-lane-offset\)/,
+    );
+    expect(styles).not.toContain(".agentkit-chat-toolbar :where(button");
+    expect(styles).not.toContain(".agentkit-message-toolbar button:hover");
     expect(styles).not.toContain("var(--shadow-color,");
     expect(styles).not.toContain("light-dark(");
     expect(styles).not.toContain("--agentkit-elevation-shadow-color");
@@ -489,7 +588,7 @@ describe("AgentKitChat", () => {
     expect(styles).toContain("--agent-kit-composer-border-color,");
     expect(styles).toContain("--agent-kit-composer-focus-border-color,");
     expect(styles).toMatch(
-      /\.agentkit-composer\[data-agent-composer-slot="root"\] \{[^}]*border-color: var\(--agentkit-composer-border\);/,
+      /\.agentkit-composer\[data-agent-composer-slot="root"\],\s*\.agentkit-question \{[^}]*--composer-line: var\(--agentkit-composer-border\);/,
     );
     expect(styles).toContain("--agent-kit-composer-toolbar-control-font-size,");
     expect(styles).toContain(
@@ -516,8 +615,8 @@ describe("AgentKitChat", () => {
     const narrowToolbarRule = styles.match(
       /@container \(max-width: 24rem\) \{\s*\.agentkit-composer \[data-agent-composer-slot="toolbar"\] \{([^}]*)\}/,
     )?.[1];
-    expect(narrowToolbarRule).toContain(
-      "--agentkit-composer-toolbar-control-gap: 0;",
+    expect(narrowToolbarRule).toMatch(
+      /--agentkit-composer-toolbar-control-gap: var\(\s*--agent-kit-composer-toolbar-control-gap-narrow,\s*0\s*\);/,
     );
     expect(narrowToolbarRule).not.toContain(
       "--agentkit-composer-model-max-width",
@@ -539,10 +638,10 @@ describe("AgentKitChat", () => {
       '[data-agent-native-composer-popover="true"]\n  > div\n  > div\n  > div:not(:has([data-mention-index]))',
     );
     const composerFocusRule = styles.match(
-      /\.agentkit-composer\[data-agent-composer-slot="root"\]:focus-within \{([^}]*)\}/,
+      /\.agentkit-composer\[data-agent-composer-slot="root"\],\s*\.agentkit-question \{([^}]*)\}/,
     )?.[1];
     expect(composerFocusRule).toContain(
-      "border-color: var(--agentkit-composer-focus-border)",
+      "--composer-focus-line: var(--agentkit-composer-focus-border)",
     );
     expect(composerFocusRule).not.toContain("var(--agentkit-border)");
     expect(composerFocusRule).not.toContain("var(--agentkit-focus)");
@@ -761,9 +860,12 @@ describe("AgentKitChat", () => {
     expect(html.match(/Planck/g)).toHaveLength(1);
     expect(html).toContain(">finished<");
     // Its calls wait inside the collapsed step, hidden but findable.
-    expect(html).toMatch(
-      /data-state="closed" hidden="" class="[^"]*agentkit-subagent-content"[^>]*>[\s\S]*Read framework contracts/,
-    );
+    const closedContent = html.match(
+      /<div\b[^>]*class="[^"]*agentkit-subagent-content[^"]*"[^>]*>/,
+    )?.[0];
+    expect(closedContent).toContain('data-closed=""');
+    expect(closedContent).toContain('hidden=""');
+    expect(html).toContain("Read framework contracts");
   });
 
   it("gives each delegated call one step and shows why it failed", async () => {
@@ -1758,6 +1860,166 @@ describe("AgentKitChat", () => {
     expect(html).toContain("&quot;kind&quot;:&quot;connect-builder-card&quot;");
   });
 
+  // A live run whose result also arrives as a widget on a message, as the
+  // record-change card of set-resource-visibility does.
+  async function renderLiveResultWithWidget({
+    widgetMessageId,
+    widgetSlot,
+  }: {
+    widgetMessageId: string;
+    widgetSlot: boolean;
+  }) {
+    const transport: AgentTransport = {
+      async startRun() {
+        return { runId: "run-change" };
+      },
+      async *subscribeToRun() {
+        const base = {
+          threadId: "thread-change",
+          runId: "run-change",
+          occurredAt: "2026-11-07T00:00:00.000Z",
+        };
+        const toolCall = {
+          id: "tool-change",
+          name: "set-resource-visibility",
+          output: "Made 7 clips private.",
+          metadata: { chatUI: { renderer: "core.record-change" } },
+        } as const;
+        yield {
+          ...base,
+          id: "event-0",
+          sequence: 1,
+          type: "message.created",
+          message: {
+            id: "assistant-1",
+            role: "assistant",
+            status: "streaming",
+            parts: [{ type: "text", text: "Making them private." }],
+          },
+        } as const;
+        yield {
+          ...base,
+          id: "event-1",
+          sequence: 2,
+          type: "tool.started",
+          toolCall: { ...toolCall, status: "running" },
+        } as const;
+        yield {
+          ...base,
+          id: "event-2",
+          sequence: 3,
+          type: "tool.updated",
+          toolCall: { ...toolCall, status: "completed" },
+        } as const;
+        yield {
+          ...base,
+          id: "event-3",
+          sequence: 4,
+          type: "widget.created",
+          messageId: widgetMessageId,
+          widget: {
+            id: "tool-change:chat-ui",
+            kind: "core.record-change",
+            data: {
+              toolCallId: "tool-change",
+              toolName: "set-resource-visibility",
+            },
+          },
+        } as const;
+        yield {
+          ...base,
+          id: "event-4",
+          sequence: 5,
+          type: "message.completed",
+          message: {
+            id: "assistant-1",
+            role: "assistant",
+            status: "complete",
+            parts: [{ type: "text", text: "Making them private." }],
+          },
+        } as const;
+        yield {
+          ...base,
+          id: "event-5",
+          sequence: 6,
+          type: "run.completed",
+        } as const;
+      },
+      async cancelRun() {},
+    };
+    function ToolResult({ value }: { value: { id: string } }) {
+      return <output data-tool-result={value.id} />;
+    }
+    function Widget({ value }: { value: { id: string } }) {
+      return <output data-widget={value.id} />;
+    }
+    const client = new AgentKitClient({
+      transport: withAiReadiness(transport),
+    });
+    const run = await client.sendMessage({
+      threadId: "thread-change",
+      text: "Make my clips private",
+    });
+    await run.completed;
+
+    return renderToStaticMarkup(
+      <AgentKitProvider
+        controller={client}
+        threadId="thread-change"
+        slots={
+          widgetSlot
+            ? { tool: ToolResult, widget: Widget }
+            : { tool: ToolResult }
+        }
+      >
+        <AgentKitChat composer={false} />
+      </AgentKitProvider>,
+    );
+  }
+
+  it("draws a live result that has a message widget once, as after a reload", async () => {
+    const html = await renderLiveResultWithWidget({
+      widgetMessageId: "assistant-1",
+      widgetSlot: true,
+    });
+
+    // The card shows once, on the message; the call itself stays listed in
+    // the collapsed work details, as a reloaded chat lists it.
+    expect(html.split('data-widget="tool-change:chat-ui"')).toHaveLength(2);
+    expect(html.split('data-tool-result="tool-change"')).toHaveLength(2);
+    const hiddenDetails = html.indexOf(
+      'class="agentkit-disclosure-content" hidden=""',
+    );
+    expect(hiddenDetails).toBeGreaterThan(-1);
+    expect(html.indexOf('data-tool-result="tool-change"')).toBeGreaterThan(
+      hiddenDetails,
+    );
+  });
+
+  it.each([
+    ["is on a message the chat doesn't have", "assistant-gone", true],
+    ["has nothing to draw it", "assistant-1", false],
+  ] as const)(
+    "keeps a live result's card when its widget %s",
+    async (_case, widgetMessageId, widgetSlot) => {
+      const html = await renderLiveResultWithWidget({
+        widgetMessageId,
+        widgetSlot,
+      });
+
+      expect(html).not.toContain('data-widget="tool-change:chat-ui"');
+      expect(html.split('data-tool-result="tool-change"')).toHaveLength(2);
+      const hiddenDetails = html.indexOf(
+        'class="agentkit-disclosure-content" hidden=""',
+      );
+      if (hiddenDetails > -1) {
+        expect(html.indexOf('data-tool-result="tool-change"')).toBeLessThan(
+          hiddenDetails,
+        );
+      }
+    },
+  );
+
   it("passes product slots, labels, and registries through the AgentChat facade", async () => {
     const transport: AgentTransport = {
       capabilities: {
@@ -2267,11 +2529,13 @@ describe("AgentKitChat", () => {
       </AgentKitProvider>,
     );
 
-    expect(defaultHtml.match(/class="agentkit-run-failure"/g)).toHaveLength(1);
+    expect(
+      defaultHtml.match(/class="(?:[^"]* )?agentkit-run-failure(?: [^"]*)?"/g),
+    ).toHaveLength(1);
     expect(defaultHtml).toContain('data-run-id="run-failure"');
     expect(defaultHtml).toContain('data-error-code="tool_timeout"');
-    expect(defaultHtml).toContain(
-      '<span data-an-mask="">The dashboard check timed out.</span>',
+    expect(defaultHtml).toMatch(
+      /<p [^>]*data-an-mask="">The dashboard check timed out\.<\/p>/,
     );
     expect(defaultHtml).toContain("<strong>Run failed</strong>");
 

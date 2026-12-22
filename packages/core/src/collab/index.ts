@@ -42,6 +42,8 @@ export {
 
 export {
   CollabBaseVersionConflictError,
+  CollabWriteBusyError,
+  CollabWriteInTransactionError,
   getDoc,
   saveYDocState,
   withPreparedYDocMutation,

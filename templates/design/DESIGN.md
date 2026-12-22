@@ -22,6 +22,11 @@ DOM/code layers for the active screen. Stable human-readable layer names should
 be stored in `data-agent-native-layer-name`; selector ids such as
 `data-code-layer-id` remain implementation anchors.
 
+The toolbar search button and Cmd/Ctrl+K open the same command menu. Group
+commands by editing task, show platform shortcuts, and keep unavailable
+selection actions discoverable with a short reason. Use the editor’s current
+handlers and permissions for both keyboard and menu invocation.
+
 ## Source Modes
 
 - `inline`: the current SQL-backed Design files and deterministic HTML swaps.

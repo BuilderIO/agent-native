@@ -2,6 +2,7 @@
 
 import { act, type ComponentProps } from "react";
 import { createRoot, type Root } from "react-dom/client";
+import { MemoryRouter } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({
@@ -37,11 +38,12 @@ vi.mock("@agent-native/core/client/agent-chat", async (importOriginal) => ({
   sendToAgentChat: vi.fn(),
 }));
 
-vi.mock("@/components/dashboard/SqlChart", () => ({
+vi.mock("@/components/dashboard/SqlChartQuery", () => ({
   SqlChart: (props: { panel: unknown }) => mocks.chart?.(props) ?? null,
   ChartFillHeight: ({ children }: { children: unknown }) => children,
 }));
 
+import type { SqlPanel } from "@agent-native/toolkit/dashboard/sql-dashboard-types";
 import {
   CONNECT_UNDERCOUNT,
   SETUP_INCIDENT,
@@ -56,7 +58,6 @@ import { useDataNoteLayout } from "@/components/dashboard/data-note-bands";
 import { TooltipProvider } from "@/components/ui/tooltip";
 
 import { SqlChartCard } from "./SqlChartCard";
-import type { SqlPanel } from "./types";
 
 const clicksByStep: SqlPanel = {
   id: "connect-by-step",
@@ -111,7 +112,9 @@ describe("SqlChartCard data-note flag", () => {
             annotations={{}}
             dataNoteActions={dataNoteActions}
           >
-            <SqlChartCard panel={panel} onRemove={() => {}} {...range} />
+            <MemoryRouter>
+              <SqlChartCard panel={panel} onRemove={() => {}} {...range} />
+            </MemoryRouter>
           </DashboardAnnotationsProvider>
         </TooltipProvider>,
       );

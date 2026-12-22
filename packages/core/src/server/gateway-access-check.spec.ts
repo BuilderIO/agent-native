@@ -65,10 +65,9 @@ describe("gateway access-check endpoint", () => {
     );
   });
 
-  it("fails closed for registered custom policies without a trusted event tenant", async () => {
+  it("denies previously signed gateway requests after a custom policy is registered", async () => {
     const { registerChangeDeliveryAccess } = await import("./poll.js");
     const resolver = vi.fn(async () => true);
-    registerChangeDeliveryAccess("gateway-custom-ticket", resolver);
     mockResolveAccess.mockResolvedValue({ role: "viewer" });
 
     const signed = signGatewayAccessToken(
@@ -80,6 +79,10 @@ describe("gateway access-check endpoint", () => {
       },
       SECRET,
     );
+    registerChangeDeliveryAccess("gateway-custom-ticket", resolver);
+    expect((await invoke({ query: { token: signed } })).body).toEqual({
+      allowed: false,
+    });
     const [encoded] = signed.split(".");
     if (!encoded) throw new Error("Missing token payload");
     const base = JSON.parse(Buffer.from(encoded, "base64url").toString("utf8"));

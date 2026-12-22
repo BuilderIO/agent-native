@@ -37,7 +37,11 @@ import {
   type AgentNativeConfigContext,
   type AgentNativeConfigInput,
 } from "../config.js";
-import { getRuntimeDatabaseUrl } from "../db/client.js";
+import {
+  getRuntimeDatabaseUrl,
+  isPgliteUrl,
+  pgliteDataDirFromUrl,
+} from "../db/client.js";
 import { writeAgentNativeNitroPresetMarker } from "../deploy/nitro-preset.js";
 import { findWorkspaceRoot } from "../scripts/workspace-root.js";
 import {
@@ -49,13 +53,13 @@ import {
   removeDevActionDiscoveryFile,
   writeDevActionDiscoveryFile,
 } from "../server/dev-action-bridge.js";
+import { devActionDiscoveryFilePath } from "../server/dev-action-discovery.js";
 import { validateEmbedRequestOrigin } from "../server/embed-request-origin.js";
 import { resolveEmbedSessionTokenForOrigin } from "../server/embed-session.js";
+import { isPublicDevContainer } from "../server/loopback.js";
 import { getForwardedRequestOriginFromHeaders } from "../server/request-origin.js";
-import {
-  resolveAgentNativeBuildId,
-  resolveAgentNativeCommitSha,
-} from "../shared/build-id.js";
+import { isAuthDisabled } from "../shared/auth-disabled.js";
+import { resolveAgentNativeBuildIdentity } from "../shared/build-id.js";
 import {
   EMBED_SESSION_COOKIE,
   EMBED_TOKEN_QUERY_PARAM,
@@ -800,6 +804,37 @@ function hasToolkitDep(pkg: string, cwd: string): boolean {
   );
 }
 
+function resolvesNestedOptimizeDep(entry: string, cwd: string): boolean {
+  let basedir = cwd;
+  for (const specifier of entry.split(">").map((part) => part.trim())) {
+    const segments = specifier.split("/");
+    const packageName = segments
+      .slice(0, specifier.startsWith("@") ? 2 : 1)
+      .join("/");
+    const packageDir = findInstalledPackageDir(packageName, basedir);
+    if (!packageDir) return false;
+    basedir = packageDir;
+  }
+  return true;
+}
+
+function findInstalledPackageDir(
+  packageName: string,
+  fromDir: string,
+): string | null {
+  for (let dir = fromDir; ; dir = path.dirname(dir)) {
+    const candidate = path.join(
+      dir,
+      "node_modules",
+      ...packagePathSegments(packageName),
+    );
+    if (fs.existsSync(path.join(candidate, "package.json"))) {
+      return fs.realpathSync(candidate);
+    }
+    if (path.dirname(dir) === dir) return null;
+  }
+}
+
 function hasOptimizeDep(pkg: string, cwd: string): boolean {
   if (pkg === "@agent-native/core" && findCorePackageRoot(cwd)) return true;
   return hasDep(pkg, cwd) || hasToolkitDep(pkg, cwd) || hasCoreDep(pkg, cwd);
@@ -1260,10 +1295,6 @@ function getDefaultOptimizeDeps(cwd: string): string[] {
     ...(hasDep("@sentry/browser", cwd)
       ? [{ specifier: "@sentry/browser" }]
       : []),
-    {
-      specifier: "@shadcn/react/message-scroller",
-      packageName: "@shadcn/react",
-    },
     { specifier: "@tanstack/react-query" },
     { specifier: "@tabler/icons-react" },
     { specifier: "@uiw/react-codemirror" },
@@ -1469,7 +1500,7 @@ function getAgentKitOptimizeDeps(cwd: string): string[] {
         ]
       : [];
 
-  return [
+  const entries = [
     ...standaloneChatEntries,
     ...(hasCoreDep("cron-parser", cwd) ? ["@agent-native/core/jobs/cron"] : []),
     ...(hasCoreDep("ajv", cwd)
@@ -1544,6 +1575,9 @@ function getAgentKitOptimizeDeps(cwd: string): string[] {
         ]
       : []),
   ];
+  return entries.filter(
+    (entry) => !entry.includes(">") || resolvesNestedOptimizeDep(entry, cwd),
+  );
 }
 
 function getAgentKitOptimizeExcludes(
@@ -1873,6 +1907,22 @@ export interface ClientConfigOptions {
   define?: UserConfig["define"];
   agentNativeConfig?: AgentNativeConfigInput;
   clientCompatibilityVersion?: string;
+  /**
+   * The build id this app's client and server bundles carry, which the served
+   * document stamps and the client compares with the server's. Defaults to the
+   * build environment's id (`DEPLOY_ID`, `AGENT_NATIVE_BUILD_ID`, ...). Set it
+   * when one build process compiles several apps that must report different
+   * builds, such as a mount pinned to an earlier release. Workspace deploy's
+   * served-build manifest records the build environment's id, so an app it
+   * builds leaves this unset; a pipeline that sets it records its own ids.
+   */
+  buildId?: string;
+  /**
+   * The full commit SHA this app was built from, named by the served
+   * document's `agent-native-build-sha` meta. Defaults to the commit the build
+   * environment names.
+   */
+  commitSha?: string;
   routeWarmup?: AgentNativeRouteWarmupConfigInput;
   mcpIntegrations?: McpIntegrationsConfigInput;
   tailwind?: boolean;
@@ -3246,6 +3296,61 @@ function devActionBridgePlugin(): Plugin {
   };
 }
 
+function realpathIfPresent(directory: string): string {
+  try {
+    return fs.realpathSync(directory);
+  } catch {
+    // coercion-ok: a directory that does not exist yet keeps its resolved path.
+    return directory;
+  }
+}
+
+function literalDirectoryGlob(directory: string): string {
+  return `${directory
+    .split(path.sep)
+    .join("/")
+    .replace(/[^\w/.:-]/g, "\\$&")}/**`;
+}
+
+/**
+ * Vite `server.fs.deny` patterns for local state a dev server must never
+ * serve: each served root's `.agent-native/` directory, the dev action
+ * discovery directory, and the local PGlite data directory. Scoped to those
+ * directories: an app can itself live under a `.agent-native/` directory,
+ * such as the desktop workspaces folder.
+ */
+export function agentNativeStateFsDeny(
+  cwd: string,
+  allowRoots: readonly string[],
+  {
+    databaseUrl = "pglite:./data/pglite",
+    root = ".",
+  }: { databaseUrl?: string; root?: string } = {},
+): string[] {
+  const viteRoot = path.resolve(cwd, root);
+  const directories = [
+    ...[".", ...allowRoots].flatMap((allowed) => [
+      path.resolve(cwd, allowed, ".agent-native"),
+      path.resolve(viteRoot, allowed, ".agent-native"),
+    ]),
+    path.dirname(devActionDiscoveryFilePath(cwd)),
+    path.resolve(cwd, "data", "pglite"),
+  ];
+  const pgliteDataDir = isPgliteUrl(databaseUrl)
+    ? pgliteDataDirFromUrl(databaseUrl)
+    : "memory://";
+  if (pgliteDataDir !== "memory://") {
+    directories.push(path.resolve(cwd, pgliteDataDir));
+  }
+  return [
+    ...new Set(
+      directories.flatMap((directory) =>
+        [directory, realpathIfPresent(directory)].map(literalDirectoryGlob),
+      ),
+    ),
+  ];
+}
+
 function devAppDisplayName(appRoot: string): string {
   try {
     const pkg = JSON.parse(
@@ -4526,10 +4631,38 @@ async function requestNitroDevDatabaseLifecycleEvent(
     );
   }
 
+  const on = hot.on.bind(hot);
+  const off = hot.off.bind(hot);
+  const sendPayload = hot.send.bind(hot);
+
   await new Promise<void>((resolve, reject) => {
     const cleanup = () => {
       clearTimeout(timeout);
-      hot.off?.(acknowledgementEvent, onClosed);
+      off("agent-native:dev-database-ready", onReady);
+      off(acknowledgementEvent, onClosed);
+    };
+    const send = (event: string, data?: object) => {
+      try {
+        sendPayload({ type: "custom", event, data });
+      } catch (error) {
+        cleanup();
+        reject(error);
+      }
+    };
+    const waitFor = (stage: string) =>
+      setTimeout(() => {
+        cleanup();
+        reject(
+          new NitroDevDatabaseLifecycleTimeout(
+            `Nitro dev environment did not ${stage} before restart.`,
+          ),
+        );
+      }, 5_000);
+    const onReady = () => {
+      off("agent-native:dev-database-ready", onReady);
+      clearTimeout(timeout);
+      timeout = waitFor(`acknowledge database ${operation}`);
+      send(requestEvent, { requestId });
     };
     const onClosed = (payload: any) => {
       if (payload?.requestId !== requestId) return;
@@ -4544,25 +4677,10 @@ async function requestNitroDevDatabaseLifecycleEvent(
         resolve();
       }
     };
-    const timeout = setTimeout(() => {
-      cleanup();
-      reject(
-        new NitroDevDatabaseLifecycleTimeout(
-          `Nitro dev environment did not acknowledge database ${operation} before restart.`,
-        ),
-      );
-    }, 5_000);
-    hot.on?.(acknowledgementEvent, onClosed);
-    try {
-      hot.send?.({
-        type: "custom",
-        event: requestEvent,
-        data: { requestId },
-      });
-    } catch (error) {
-      cleanup();
-      reject(error);
-    }
+    let timeout = waitFor(`report database ${operation} listeners ready`);
+    on(acknowledgementEvent, onClosed);
+    on("agent-native:dev-database-ready", onReady);
+    send("agent-native:dev-database-ready-check");
   });
 }
 
@@ -4806,8 +4924,7 @@ function externalStoreShimPlugin(): Plugin {
     enforce: "pre",
     resolveId: {
       filter: { id: packageIdFilter(["use-sync-external-store"]) },
-      handler(source, _importer, options) {
-        if (options.ssr) return null;
+      handler(source) {
         if (
           source === "use-sync-external-store" ||
           source === "use-sync-external-store/shim" ||
@@ -5046,7 +5163,10 @@ function createAgentNativeConfig(
   const firstRunOnboardingBuildMode = JSON.stringify(firstRunOnboardingMode);
   const harnessBuildMode = JSON.stringify(harnessMode);
   const requiredEnvBuildValue = JSON.stringify(requiredEnv);
-  const buildId = resolveAgentNativeBuildId(process.env, "development");
+  const { buildId, commitSha } = resolveAgentNativeBuildIdentity(process.env, {
+    buildId: options.buildId,
+    commitSha: options.commitSha,
+  });
   const packageVersions = resolveAgentNativePackageVersions(cwd);
   const frameworkRoutePrefix =
     resolvedAppConfig.runtime?.frameworkRoutePrefix ?? "";
@@ -5110,6 +5230,16 @@ function createAgentNativeConfig(
   const localWorkspacePackageAllow = localWorkspacePackageDeps.map(
     (pkg) => pkg.packageDir,
   );
+  const fsAllow = [
+    ".",
+    ...monorepoPackageAllow,
+    ...monorepoNodeModulesAllow,
+    ...workspaceCoreFsAllow,
+    ...localWorkspacePackageAllow,
+    ...workspaceNodeModulesAllow,
+    ...(userConfig.server?.fs?.allow ?? []),
+    ...(options.fsAllow ?? []),
+  ];
   const localWorkspacePackageResolveAliases = localWorkspacePackageAliases(
     localWorkspacePackageDeps,
   );
@@ -5151,11 +5281,12 @@ function createAgentNativeConfig(
       ...(userConfig.define ?? {}),
       ...(options.define ?? {}),
       __AGENT_NATIVE_BUILD_ID__: JSON.stringify(buildId),
-      __AGENT_NATIVE_COMMIT_SHA__: JSON.stringify(
-        resolveAgentNativeCommitSha(process.env),
-      ),
+      __AGENT_NATIVE_COMMIT_SHA__: JSON.stringify(commitSha),
       __AGENT_NATIVE_LAZY_TOOLKIT_LOCALES__: JSON.stringify(
         process.env.AGENT_NATIVE_LAZY_TOOLKIT_LOCALES === "1",
+      ),
+      __AGENT_NATIVE_FIRST_LOAD_REQUEST_CAP__: JSON.stringify(
+        isBuildCommand(command),
       ),
       __AGENT_NATIVE_PACKAGE_VERSIONS__: JSON.stringify(packageVersions),
       __AGENT_NATIVE_CLIENT_COMPATIBILITY_VERSION__: JSON.stringify(
@@ -5207,9 +5338,7 @@ function createAgentNativeConfig(
         process.env.GTM_CONTAINER_ID?.trim() || "",
       ),
       __AGENT_NATIVE_ROUTE_WARMUP_CONFIG__: JSON.stringify(
-        normalizeAgentNativeRouteWarmupConfig(
-          options.routeWarmup ?? (isWorkspaceChild ? "intent" : undefined),
-        ),
+        normalizeAgentNativeRouteWarmupConfig(options.routeWarmup),
       ),
       __AGENT_NATIVE_MCP_INTEGRATIONS_CONFIG__: JSON.stringify(
         normalizeMcpIntegrationsConfig(options.mcpIntegrations),
@@ -5234,7 +5363,11 @@ function createAgentNativeConfig(
     },
     server: {
       ...(userConfig.server ?? {}),
-      host: userConfig.server?.host ?? "::",
+      host:
+        userConfig.server?.host ??
+        (isAuthDisabled(runtimeEnv) && !isPublicDevContainer()
+          ? "127.0.0.1"
+          : "::"),
       port: options.port ?? userConfig.server?.port ?? 8080,
       allowedHosts: options.allowedHosts ??
         userConfig.server?.allowedHosts ?? [
@@ -5260,21 +5393,16 @@ function createAgentNativeConfig(
       },
       fs: {
         ...(userConfig.server?.fs ?? {}),
-        allow: [
-          ".",
-          ...monorepoPackageAllow,
-          ...monorepoNodeModulesAllow,
-          ...workspaceCoreFsAllow,
-          ...localWorkspacePackageAllow,
-          ...workspaceNodeModulesAllow,
-          ...(userConfig.server?.fs?.allow ?? []),
-          ...(options.fsAllow ?? []),
-        ],
+        allow: fsAllow,
         deny: [
           ".env",
           ".env.*",
           "*.{crt,pem}",
           "**/.git/**",
+          ...agentNativeStateFsDeny(cwd, fsAllow, {
+            databaseUrl: getRuntimeDatabaseUrl("pglite:./data/pglite"),
+            ...(userConfig.root ? { root: userConfig.root } : {}),
+          }),
           ...(userConfig.server?.fs?.deny ?? []),
           ...(options.fsDeny ?? []),
         ],
@@ -5403,16 +5531,16 @@ function createAgentNativeConfig(
         ...arrayFrom((userConfig.resolve as { dedupe?: any })?.dedupe),
       ],
       alias: [
+        ...Object.entries(options.aliases ?? {}).map(([find, replacement]) => ({
+          find,
+          replacement,
+        })),
         ...(isBuildCommand(command) ? [] : getReactRouterAliases(cwd)),
         ...getAssistantUiAliases(cwd),
         ...(isBuildCommand(command) ? [] : getCoreSourceAliases(cwd)),
         ...localWorkspacePackageResolveAliases,
         { find: "@", replacement: path.resolve(cwd, "./app") },
         { find: "@shared", replacement: path.resolve(cwd, "./shared") },
-        ...Object.entries(options.aliases ?? {}).map(([find, replacement]) => ({
-          find,
-          replacement,
-        })),
         ...aliasArrayFrom((userConfig.resolve as { alias?: unknown })?.alias),
       ],
     },

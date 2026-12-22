@@ -1,5 +1,6 @@
 export * from "./config.js";
 export * from "./authorization/index.js";
+export { isValidDelegatedMcpCredentialIssuedAt } from "./mcp/credential-issued-at.js";
 
 export {
   createProductionAgentHandler,
@@ -25,6 +26,8 @@ export {
 export {
   defineAction,
   defineActionErrors,
+  throwIfActionAborted,
+  runActionCleanup,
   type ActionErrors,
   fail,
   type FailOptions,
@@ -56,13 +59,26 @@ export {
   type ActionMcpAppPermissions,
   type ActionMcpAppResourceConfig,
   type ActionMcpAppResourceMeta,
+  type ActionMcpAppResultView,
+  type ActionMcpAppResultViewRead,
+  REVERSIBLE_WRITE_INLINE_APPROVAL_KEY,
+  createReversibleWriteApprovalPolicy,
+  isReversibleWriteInlineApprovalAction,
+  isReversibleWriteNoApprovalsMode,
+  reversibleWriteNeedsApproval,
+  type ReversibleWriteApprovalPredicate,
+  type McpScriptApprovalChange,
+  type McpScriptApprovalContract,
+  type McpScriptReadNote,
 } from "./action.js";
-export { isOutsideAgentCall } from "./action-caller.js";
+export { isAgentCaller, isOutsideAgentCall } from "./action-caller.js";
 export * from "./user-profile/index.js";
 export {
   embedApp,
   MCP_APP_REQUEST_ORIGIN_CSP_SOURCE,
+  type EmbedAppDisplay,
   type EmbedAppOptions,
+  type EmbedResultViewOptions,
 } from "./mcp/embed-app.js";
 export {
   embedRoute,
@@ -270,6 +286,7 @@ export {
   getUserUsageCents,
   calculateCost,
   usageBillingForEngine,
+  deploymentUsageBilling,
   builderCreditsFromCostCents,
   BUILDER_AGENT_CREDIT_MARGIN_MULTIPLIER,
   BUILDER_AGENT_CREDITS_PER_USD,
@@ -454,6 +471,7 @@ export * from "./review/index.js";
 export * from "./org-team/index.js";
 export * from "./navigation/index.js";
 export * from "./command-navigation/index.js";
+export * from "./manifest/index.js";
 export * from "./search/index.js";
 export * from "./embeddings/index.js";
 export {

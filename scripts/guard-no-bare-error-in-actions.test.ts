@@ -30,11 +30,12 @@ describe("bare Error in actions guard", () => {
       "function helper() {",
       '  throw new Error("Not authenticated.");',
       "}",
+      'if (!args.id) throw new Error("--id is required");',
     ].join("\n");
 
     assert.deepEqual(
       flagged(source).map((entry) => entry.split(":")[0]),
-      ["1", "2", "3", "4", "6"],
+      ["1", "2", "3", "4", "6", "8"],
     );
   });
 

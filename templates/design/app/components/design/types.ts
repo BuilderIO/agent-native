@@ -166,6 +166,7 @@ export interface ElementInfo {
   runtimeComponent?: RuntimeComponentIdentity;
   id?: string;
   sourceId?: string;
+  textFromData?: string;
   provenance?: ElementProvenance;
   pendingNodeId?: string;
   repeat?: {
@@ -187,6 +188,7 @@ export interface ElementInfo {
   classes: string[];
   computedStyles: Record<string, string>;
   inlineStyles?: Record<string, string>;
+  mixedTokenStyles?: string[];
   authoredSizeStyles?: Partial<Record<"width" | "height", string>>;
   primitiveKind?: string;
   isGroup?: boolean;
@@ -195,6 +197,7 @@ export interface ElementInfo {
   styleSnapshotCaptureFailed?: boolean;
   styleSnapshotReadOnDemand?: boolean;
   boundingRect: { x: number; y: number; width: number; height: number };
+  parentIsDocumentRoot?: boolean;
   parentBoundingRect?: {
     x: number;
     y: number;
@@ -208,6 +211,7 @@ export interface ElementInfo {
     height: number;
   };
   positionContainingBlockOrigin?: { x: number; y: number };
+  positionContainingBlockSize?: { width: number; height: number };
   positionContainingBlockTransform?: {
     a: number;
     b: number;
@@ -250,6 +254,7 @@ export interface ElementInfo {
   };
   parentLayout?: {
     display?: string;
+    direction?: string;
     flexDirection?: string;
     alignItems?: string;
     justifyContent?: string;
@@ -277,6 +282,7 @@ export interface TextEditingState {
   selector?: string;
   sourceId?: string;
   hasRange?: boolean;
+  dirty?: boolean;
   computedStyles?: Record<string, string>;
   inlineStyles?: Record<string, string>;
   rect?: { width: number; height: number };
@@ -342,14 +348,3 @@ export interface ViewportTab {
 export const ZOOM_PRESETS = [50, 75, 100, 125, 150, 200] as const;
 
 export type ZoomPreset = (typeof ZOOM_PRESETS)[number];
-
-export interface DrawAnnotation {
-  id: string;
-  type: "path" | "text";
-  pathData?: string;
-  text?: string;
-  position: { x: number; y: number };
-  color: string;
-  lineWidth: number;
-  elementContext?: ElementInfo;
-}

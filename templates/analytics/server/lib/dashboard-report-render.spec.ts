@@ -3,18 +3,18 @@ import {
   retainRequestDbPoolScope,
   runWithRequestDbPoolScope,
 } from "@agent-native/core/db/request-pool-context";
+import type { SqlPanel } from "@agent-native/toolkit/dashboard/sql-dashboard-types";
+import {
+  APP_SERIES_COLORS,
+  UNKNOWN_APP_COLOR,
+} from "@agent-native/toolkit/dashboard/tokens/app-series-colors";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import type { SqlPanel } from "../../app/pages/adhoc/sql-dashboard/types";
 import {
   CONNECT_UNDERCOUNT,
   SETUP_INCIDENT,
   SKIPS_UNTRACKED,
 } from "../../shared/annotation-fixtures";
-import {
-  APP_SERIES_COLORS,
-  UNKNOWN_APP_COLOR,
-} from "../../shared/tokens/app-series-colors";
 
 const mocks = vi.hoisted(() => ({
   runWithRequestContext: vi.fn(
@@ -931,6 +931,33 @@ describe("renderReportEmail", () => {
     expect(rendered.text).toContain("day | alpha | beta");
     expect(rendered.text).toContain("2026-07-01 | 5 | 3");
     expect(rendered.text).not.toContain("| team |");
+  });
+
+  it("draws rollup subtotal rows the way the dashboard does", async () => {
+    const rendered = await renderReportEmail({
+      snapshot: snapshotOf([
+        panel({ id: "rollup", config: { subtotalKey: "level" } }),
+      ]),
+      panelData: new Map([
+        [
+          "rollup",
+          {
+            status: "rows" as const,
+            rows: [
+              { region: "EMEA", product: "Pro", revenue: 10, level: 0 },
+              { region: "EMEA", product: null, revenue: 10, level: 1 },
+              { region: null, product: null, revenue: 10, level: 2 },
+            ],
+            schema: [],
+          },
+        ],
+      ]),
+    });
+
+    expect(rendered.text).toContain("region | product | revenue\n");
+    expect(rendered.text).toContain("EMEA | Total | 10");
+    expect(rendered.text).toContain("Total |  | 10");
+    expect(rendered.html).toContain("font-weight:600;");
   });
 
   it("charts legacy stacked-* panels instead of dropping them to a table", async () => {

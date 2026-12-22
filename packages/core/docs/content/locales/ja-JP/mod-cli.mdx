@@ -1,0 +1,39 @@
+---
+title: "Mod CLI"
+description: "コマンドラインでオープンソース アプリをダウンロードし、Mod を適用して、自分用のコピーを起動します。"
+---
+
+# Mod CLI
+
+[スキル](/docs/skills/)はこの CLI を代わりに実行します。スクリプトで使う場合や、手順を自分で実行したい場合は、直接使ってください。
+
+## CLI をセットアップする {#setup}
+
+Node.js ≥ 22.18 · Git · T3 Code (Node.js 26.14.0, pnpm 12.26.0) · OpenCode (Bun 1.4.4)
+
+```bash
+npx an-mod@latest t3-code simple-sidebar
+```
+
+`--plan` で変更を確認し、`--dir <parent>` で親フォルダーを指定できます。`--foreground` を使うとアプリの終了を待ちます。
+
+## Paste table を試す {#paste-table}
+
+Excalidraw · Node.js 22.18+ (22.x) · Yarn Classic 1.22.22
+
+実行前にスクリプトを確認できるよう、[Excalidraw のソース](https://github.com/excalidraw/excalidraw)を確認してください。
+
+```bash
+npx an-mod install excalidraw
+npx an-mod find "paste table"
+npx an-mod add excalidraw-paste-table --plan
+```
+
+プランでターゲット、ファイル、ベースを確認してください。内容が希望どおりであれば、パッチを適用して結果を起動します。
+
+```bash
+npx an-mod add excalidraw-paste-table
+npx an-mod open excalidraw
+```
+
+セルを 2 行コピーしてキャンバスに貼り付け、**テーブル**を選択します。セルを編集してテーブルが動作することを確認してください。直前の変更を取り消すには、`npx an-mod rollback --repo excalidraw` を実行します。

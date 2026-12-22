@@ -135,10 +135,11 @@ vi.mock("@/components/ui/table", async () => {
   };
 });
 
-import type { ChartDatum } from "@/components/dashboard/SqlChart";
+import type { SqlPanel } from "@agent-native/toolkit/dashboard/sql-dashboard-types";
+
+import type { ChartDatum } from "@/components/dashboard/SqlChartQuery";
 
 import { PanelDrilldownDialog } from "./PanelDrilldownDialog";
-import type { SqlPanel } from "./types";
 
 const PANEL: SqlPanel = {
   id: "signups-over-time",
@@ -224,6 +225,7 @@ describe("PanelDrilldownDialog metadata lookup", () => {
       panel.id,
       "bigquery",
       panel.sql,
+      panel.chartType,
       drilldown,
     ]);
     const queryFn = mocks.drilldownQueryOptions[0].queryFn as (context: {
@@ -237,6 +239,7 @@ describe("PanelDrilldownDialog metadata lookup", () => {
         panelId: panel.id,
         panelSource: "bigquery",
         panelSql: panel.sql,
+        panelChartType: panel.chartType,
         drilldown,
       },
       { method: "POST", signal },
@@ -707,7 +710,12 @@ describe("PanelDrilldownDialog metadata lookup", () => {
     expect(sql.length).toBeGreaterThan(27_000);
     expect(mocks.callAction).toHaveBeenCalledWith(
       "get-panel-drilldown",
-      { panelId: panel.id, panelSource: panel.source, panelSql: sql },
+      {
+        panelId: panel.id,
+        panelSource: panel.source,
+        panelSql: sql,
+        panelChartType: panel.chartType,
+      },
       { method: "POST", signal },
     );
   });

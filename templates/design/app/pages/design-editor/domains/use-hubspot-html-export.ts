@@ -1,5 +1,5 @@
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { toast } from "sonner";
 
 import { sendToDesignAgentChat } from "@/lib/agent-chat";
 
@@ -105,11 +105,13 @@ export function useHubspotHtmlExport({
     } catch (error) {
       conversionRef.current = conversion;
       setHubspotEmailConversion(conversion);
-      toast.error(
-        error instanceof Error
-          ? error.message
-          : t("designEditor.toasts.hubspotHtmlExportError"),
-      );
+      toast.add({
+        type: "error",
+        title:
+          error instanceof Error
+            ? error.message
+            : t("designEditor.toasts.hubspotHtmlExportError"),
+      });
     }
   }, [closeHubspotEmailConversion, t]);
 

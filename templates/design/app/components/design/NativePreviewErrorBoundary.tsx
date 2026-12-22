@@ -1,5 +1,5 @@
 import { useT } from "@agent-native/core/client/i18n";
-import { IconAlertCircle } from "@tabler/icons-react";
+import { ExclamationTriangleIcon } from "@radix-ui/react-icons";
 import { Component, type ReactNode } from "react";
 
 import { cn } from "@/lib/utils";
@@ -25,11 +25,11 @@ class PreviewBoundary extends Component<
       <div
         role="alert"
         className={cn(
-          "flex aspect-video flex-col items-center justify-center gap-2 overflow-hidden bg-muted px-3 text-center text-muted-foreground",
+          "flex aspect-video flex-col items-center justify-center gap-2 overflow-hidden bg-surface-sunken px-3 text-center text-fg-muted",
           this.props.className,
         )}
       >
-        <IconAlertCircle className="size-6 shrink-0" aria-hidden />
+        <ExclamationTriangleIcon className="size-6 shrink-0" aria-hidden />
         <span className="text-sm">{this.props.label}</span>
         <code className="max-w-full break-all text-xs">{code}</code>
       </div>

@@ -25,11 +25,16 @@ vi.mock("@/lib/design-save-outbox", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@/lib/design-save-outbox")>()),
   journalDesignSaveOutboxEntry: vi.fn(async () => {}),
 }));
-vi.mock("sonner", () => ({
-  toast: { error: vi.fn(), warning: vi.fn(), success: vi.fn() },
-}));
+vi.mock("@agent-native/toolkit/ui/base-ui/toast", async () => {
+  const { sonnerShapedToast } =
+    await import("@/test-support/sonner-shaped-toast");
+  const recorded = (() => ({
+    toast: { error: vi.fn(), warning: vi.fn(), success: vi.fn() },
+  }))();
+  return { toast: sonnerShapedToast(recorded.toast) };
+});
 
-import { toast } from "sonner";
+import { recordedToast as toast } from "@/test-support/sonner-shaped-toast";
 
 import { useTweaks, type UseTweaksResult } from "./use-tweaks";
 
@@ -59,7 +64,7 @@ interface Deferred {
 
 const roots: ReturnType<typeof createRoot>[] = [];
 
-function mountTweaks() {
+function mountTweaks(designData: { data: string } = DESIGN) {
   const saves: Deferred[] = [];
   const applyTweaksAsync = vi.fn(
     (params: Record<string, unknown>) =>
@@ -68,17 +73,26 @@ function mountTweaks() {
       }),
   );
   const result = { current: undefined as unknown as UseTweaksResult };
-  const args: Parameters<typeof useTweaks>[0] = {
+  let args: Parameters<typeof useTweaks>[0];
+  const queryClient = {
+    setQueryData: (
+      _key: unknown,
+      update: (old: { data: string }) => { data: string },
+    ) => {
+      args.design = update(args.design as { data: string });
+    },
+  };
+  args = {
     acknowledgeOutboxEntry: async () => {},
     applyTweaksAsync: applyTweaksAsync as never,
     canEditDesign: true,
     canEditDesignRef: { current: true },
-    design: DESIGN,
+    design: designData,
     designSaveActorScope: "user-1",
     designSaveOperationSourceRef: { current: "tab-a" },
     id: "design-1",
     noteSaveLeftQueued: () => {},
-    queryClient: { setQueryData: () => {} } as never,
+    queryClient: queryClient as never,
     t: (key) => key,
     warnChangesWillRetry: () => {},
   };
@@ -91,15 +105,24 @@ function mountTweaks() {
   const root = createRoot(host);
   roots.push(root);
   act(() => root.render(createElement(Probe)));
-  return { result, saves, applyTweaksAsync };
+  return {
+    result,
+    saves,
+    applyTweaksAsync,
+    rerender: (nextData: { data: string }) => {
+      args.design = nextData;
+      act(() => root.render(createElement(Probe)));
+    },
+  };
 }
 
-function succeed(save: Deferred) {
+function succeed(save: Deferred, selectionsRevision?: number) {
   const selections = save.params.selections as Record<string, unknown>;
   const applied = { ...PERSISTED, ...selections };
   save.resolve({
     appliedTweaks: applied,
-    selectionsHash: tweakSelectionsHash(applied),
+    selectionsHash: tweakSelectionsHash(applied, selectionsRevision),
+    ...(selectionsRevision === undefined ? {} : { selectionsRevision }),
   });
 }
 
@@ -131,6 +154,111 @@ describe("useTweaks save scheduling", () => {
     vi.unstubAllGlobals();
   });
 
+  it("keeps saved selections pending across reload until source handoff advances the baseline", () => {
+    const { result, rerender } = mountTweaks({
+      data: JSON.stringify({
+        ...JSON.parse(DESIGN.data),
+        tweakSelections: { speed: 3 },
+        tweakSourceBaseline: { speed: 0 },
+      }),
+    });
+    expect(result.current.pendingTweakChanges).toMatchObject([
+      { id: "speed", oldValue: 0, newValue: 3 },
+    ]);
+
+    rerender({
+      data: JSON.stringify({
+        ...JSON.parse(DESIGN.data),
+        tweakSelections: { speed: 3 },
+        tweakSourceBaseline: { speed: 3 },
+      }),
+    });
+    expect(result.current.pendingTweakChanges).toEqual([]);
+  });
+
+  it("hands off a board's own tweaks but not design tokens when no app is running", () => {
+    const { result } = mountTweaks({
+      data: JSON.stringify({
+        ...JSON.parse(DESIGN.data),
+        tweakSelections: { speed: 3 },
+        tweakSourceBaseline: { speed: 0 },
+        tokens: { items: { "--color-gray-950": { value: "#202020" } } },
+      }),
+    });
+    expect(result.current.pendingTweakChanges).toMatchObject([
+      { id: "speed", oldValue: 0, newValue: 3 },
+    ]);
+  });
+
+  it("hands a running app's unconfirmed token values to source", () => {
+    const { result } = mountTweaks({
+      data: JSON.stringify({
+        ...JSON.parse(DESIGN.data),
+        sourceType: "localhost",
+        tokens: {
+          items: {
+            "--color-gray-950": { value: "#202020" },
+            "--space-4": { value: "16px" },
+          },
+          baseline: { "--space-4": "16px" },
+        },
+      }),
+    });
+    expect(result.current.pendingTweakChanges).toMatchObject([
+      {
+        id: "--color-gray-950",
+        oldValue: "(source default)",
+        newValue: "#202020",
+      },
+    ]);
+  });
+
+  it("gives the canvas token variables from the token record next to tweak variables", () => {
+    const { result } = mountTweaks({
+      data: JSON.stringify({
+        ...JSON.parse(DESIGN.data),
+        tokens: { items: { "--color-gray-950": { value: "#202020" } } },
+      }),
+    });
+    expect(result.current.cssVarValues).toMatchObject({
+      "--color-gray-950": "#202020",
+    });
+    expect(result.current.tweakSelections).not.toHaveProperty(
+      "--color-gray-950",
+    );
+  });
+
+  it("still renders tokens an older design kept as selection keys", () => {
+    const { result } = mountTweaks({
+      data: JSON.stringify({
+        ...JSON.parse(DESIGN.data),
+        tweakSelections: { "--color-gray-950": "#202020" },
+      }),
+    });
+    expect(result.current.cssVarValues["--color-gray-950"]).toBe("#202020");
+  });
+
+  it("keeps pending changes unknown and warns when the baseline data is malformed", async () => {
+    const { result, saves } = mountTweaks({ data: "{" });
+    await flushMicrotasks();
+
+    expect(result.current.pendingTweakChanges).toEqual([]);
+    expect(toast.warning).toHaveBeenCalledWith(
+      "designEditor.toasts.tweakBaselineUnreadable",
+      expect.objectContaining({
+        action: expect.objectContaining({
+          label: "designEditor.toasts.resetTweakBaseline",
+        }),
+      }),
+    );
+    expect(result.current.tweakMutationsEnabled).toBe(false);
+    expect(result.current.handleTweakChange("speed", 4)).toEqual({
+      accepted: false,
+      reason: "baseline_unreadable",
+    });
+    expect(saves).toHaveLength(0);
+  });
+
   it("coalesces changes made during an in-flight save into one latest-values save", async () => {
     const { result, saves } = mountTweaks();
 
@@ -156,6 +284,41 @@ describe("useTweaks save scheduling", () => {
     expect(toast.error).not.toHaveBeenCalled();
   });
 
+  it("returns the committed selection revision after settling a queued save", async () => {
+    const { result, saves, rerender } = mountTweaks({
+      data: JSON.stringify({
+        ...JSON.parse(DESIGN.data),
+        tweakSelectionsRevision: 4,
+      }),
+    });
+    act(() => result.current.handleTweakChange("speed", 3));
+
+    let settledRevision: number | null | undefined;
+    let settling!: Promise<number | null>;
+    act(() => {
+      settling = result.current.settlePendingTweakSaves().then((revision) => {
+        settledRevision = revision;
+        return revision;
+      });
+    });
+    await flushMicrotasks();
+    expect(saves).toHaveLength(1);
+
+    succeed(saves[0]!, 5);
+    await act(async () => {
+      await vi.runAllTimersAsync();
+    });
+    await expect(settling).resolves.toBe(5);
+    expect(settledRevision).toBe(5);
+    await expect(result.current.settlePendingTweakSaves()).resolves.toBe(5);
+
+    const refreshedDesign = JSON.parse(DESIGN.data) as Record<string, unknown>;
+    refreshedDesign.tweakSelections = { speed: 2 };
+    refreshedDesign.tweakSelectionsRevision = 6;
+    rerender({ data: JSON.stringify(refreshedDesign) });
+    await expect(result.current.settlePendingTweakSaves()).resolves.toBeNull();
+  });
+
   it("flushes the latest values on pagehide while a save is in flight", async () => {
     const { result, saves } = mountTweaks();
 
@@ -177,7 +340,7 @@ describe("useTweaks save scheduling", () => {
       tweakSelectionsHash(PERSISTED),
     );
     expect(keepalive.calls[0]!.inFlightSelectionsHash).toBe(
-      tweakSelectionsHash({ speed: 1 }),
+      tweakSelectionsHash({ speed: 1 }, 1),
     );
   });
 

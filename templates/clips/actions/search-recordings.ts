@@ -1,20 +1,56 @@
-import { defineAction, embedApp } from "@agent-native/core";
+import { defineAction } from "@agent-native/core";
 import { buildDeepLink } from "@agent-native/core/server";
 import { getRequestUserEmail } from "@agent-native/core/server/request-context";
-import { and, eq, isNull, ne, or, sql } from "drizzle-orm";
+import {
+  and,
+  desc,
+  eq,
+  inArray,
+  isNull,
+  ne,
+  or,
+  sql,
+  type SQL,
+} from "drizzle-orm";
 import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
+import {
+  recordingSearchIndex,
+  transcriptSearchIndex,
+} from "../server/db/search.js";
 import {
   agentRecordingAccessFilter,
   isAgentRecordingCaller,
 } from "../server/lib/agent-recording-access.js";
 import { listingThumbnailUrl } from "../server/lib/player-thumbnail-url.js";
+import {
+  liveRecordingComments,
+  reviewComments,
+  storedVideoTimestampMs,
+} from "../server/lib/recording-comments.js";
 import { recordingExpiryQuery } from "../server/lib/recording-expiry-query.js";
 import { ownerEmailMatches } from "../server/lib/recordings.js";
+import {
+  bestMeaningIds,
+  excludedWordSearch,
+  fuseMatches,
+  indexedWordSearch,
+  LANE_DEPTH,
+  meaningSearch,
+  needleCount,
+  needleSnippet,
+  normalizedTitle,
+  snippetNeedles,
+  usesSearchOperators,
+  withoutExcludedWords,
+  type SemanticSearchStatus,
+} from "../server/lib/search-lanes.js";
 import { buildCaseInsensitiveSearchPattern } from "./search-recordings-utils.js";
 
 const SNIPPET_RADIUS = 80;
+
+const SEARCH_INDEXES = [recordingSearchIndex, transcriptSearchIndex] as const;
 
 type RecordingMatchPanel = "transcript" | "comments" | null;
 
@@ -97,30 +133,57 @@ function transcriptMatch(
   return { snippet: buildSnippet(fullText, query), matchMs: null };
 }
 
+function transcriptNeedleMatch(
+  fullText: string,
+  segmentsJson: string | null | undefined,
+  needles: readonly string[],
+): { snippet: string | null; matchMs: number | null } {
+  let best: { text: string; startMs: number; count: number } | null = null;
+  for (const segment of parseSegments(segmentsJson)) {
+    const count = needleCount(segment.text, needles);
+    if (count > (best?.count ?? 0)) {
+      best = { text: segment.text, startMs: segment.startMs, count };
+      if (count === needles.length) break;
+    }
+  }
+  if (best) {
+    return {
+      snippet: needleSnippet(best.text, needles, SNIPPET_RADIUS) ?? best.text,
+      matchMs: Math.max(0, Math.floor(best.startMs)),
+    };
+  }
+  return {
+    snippet: needleSnippet(fullText, needles, SNIPPET_RADIUS),
+    matchMs: null,
+  };
+}
+
+function wordGroup(matchType: string): number {
+  if (matchType.startsWith("title-")) return 0;
+  return matchType === "transcript" ? 1 : 2;
+}
+
 export default defineAction({
   description:
-    "Search recordings by title, description, transcript text, or comments, including recordings in the caller's Trash. Transcript and comment matches include timestamps for jumping to the matching moment. Public/unlisted recordings are searchable only when owned by or previously viewed by the current user.",
+    "Search recordings by title, description, transcript text, or comments, including recordings in the caller's Trash. Best matches come first; among equally good ones, recordings the caller owns or watched recently. By default a plain query also finds recordings by meaning, so a question finds the call where it was discussed in other words: such results have matchType 'meaning' and open at the start. When meaning search ran, each result's matchedBy says whether it matched by words, meaning, or both, and semanticSearch says whether meaning was used and why not. Pass mode 'words' to match words only; \"quoted phrases\", OR between words, -excluded words and intitle:word always match words only. Transcript and comment matches include timestamps for jumping to the matching moment. Public/unlisted recordings are searchable only when owned by or previously viewed by the current user. Read-only search: to filter the Library UI to matching clips call navigate with view='library' and search='<query>', or call navigate with view='recording' and recordingId to open a single matching clip.",
   schema: z.object({
     query: z.string().min(1).describe("Search text"),
     limit: z.coerce.number().int().min(1).max(100).default(30),
+    mode: z
+      .enum(["hybrid", "words"])
+      .default("hybrid")
+      .describe(
+        "hybrid (default) finds recordings by meaning as well as words; words matches words only",
+      ),
   }),
-  mcpApp: {
-    compactCatalog: true,
-    resource: embedApp({
-      title: "Clip search",
-      description: "Open the best matching recording in the real Clips player.",
-      iframeTitle: "Agent-Native Clips",
-      openLabel: "Open clip",
-      height: 680,
-    }),
-  },
+  mcpApp: { compactCatalog: true },
   http: { method: "GET" },
+  mcpScript: "read",
   run: async (args, ctx) => {
     const db = getDb();
-    const pattern = buildCaseInsensitiveSearchPattern(args.query);
     const recordingAccess = {
       agentOnly: isAgentRecordingCaller(ctx?.caller),
-      userEmail: ctx?.userEmail,
+      ...(ctx?.userEmail === undefined ? {} : { userEmail: ctx.userEmail }),
     };
     const userEmail = ctx?.userEmail ?? getRequestUserEmail();
     const ownerFilter = userEmail
@@ -131,114 +194,168 @@ export default defineAction({
     const lifecycleFilter = sql`case when ${ownerFilter} then true else
       ${schema.recordings.trashedAt} is null and ${expiry.available}
     end`;
-
-    const recMatches = await db
-      .select({
-        id: schema.recordings.id,
-        title: schema.recordings.title,
-        description: schema.recordings.description,
-        thumbnailUrl: schema.recordings.thumbnailUrl,
-        kind: schema.recordings.kind,
-        mediaUpdatedAt: schema.recordings.mediaUpdatedAt,
-        trashedAt: schema.recordings.trashedAt,
-        expiryNeedsRepair,
-        durationMs: schema.recordings.durationMs,
-        ownerEmail: schema.recordings.ownerEmail,
-        visibility: schema.recordings.visibility,
-        createdAt: schema.recordings.createdAt,
-        updatedAt: schema.recordings.updatedAt,
-      })
-      .from(schema.recordings)
-      .where(
-        and(
-          agentRecordingAccessFilter(
-            schema.recordings,
-            schema.recordingShares,
-            schema.recordingViewers,
-            recordingAccess,
-          ),
-          lifecycleFilter,
-          sql`(lower(${schema.recordings.title}) LIKE ${pattern} ESCAPE '\\' OR lower(${schema.recordings.description}) LIKE ${pattern} ESCAPE '\\')`,
-        ),
-      )
-      .limit(args.limit);
-
-    const transcriptRows = await db
-      .select({
-        recordingId: schema.recordingTranscripts.recordingId,
-        fullText: schema.recordingTranscripts.fullText,
-        segmentsJson: schema.recordingTranscripts.segmentsJson,
-        id: schema.recordings.id,
-        title: schema.recordings.title,
-        description: schema.recordings.description,
-        thumbnailUrl: schema.recordings.thumbnailUrl,
-        kind: schema.recordings.kind,
-        mediaUpdatedAt: schema.recordings.mediaUpdatedAt,
-        trashedAt: schema.recordings.trashedAt,
-        expiryNeedsRepair,
-        durationMs: schema.recordings.durationMs,
-        ownerEmail: schema.recordings.ownerEmail,
-        visibility: schema.recordings.visibility,
-        createdAt: schema.recordings.createdAt,
-        updatedAt: schema.recordings.updatedAt,
-      })
-      .from(schema.recordingTranscripts)
-      .innerJoin(
+    const access = () =>
+      agentRecordingAccessFilter(
         schema.recordings,
-        eq(schema.recordingTranscripts.recordingId, schema.recordings.id),
-      )
-      .where(
-        and(
-          agentRecordingAccessFilter(
+        schema.recordingShares,
+        schema.recordingViewers,
+        recordingAccess,
+      );
+    const transcriptAllowed = or(
+      ownerFilter,
+      ne(schema.recordings.visibility, "public"),
+      isNull(schema.recordings.password),
+      eq(schema.recordings.password, ""),
+    );
+    const recordingColumns = {
+      id: schema.recordings.id,
+      title: schema.recordings.title,
+      description: schema.recordings.description,
+      thumbnailUrl: schema.recordings.thumbnailUrl,
+      kind: schema.recordings.kind,
+      mediaUpdatedAt: schema.recordings.mediaUpdatedAt,
+      trashedAt: schema.recordings.trashedAt,
+      expiryNeedsRepair,
+      durationMs: schema.recordings.durationMs,
+      ownerEmail: schema.recordings.ownerEmail,
+      visibility: schema.recordings.visibility,
+      createdAt: schema.recordings.createdAt,
+      updatedAt: schema.recordings.updatedAt,
+    };
+
+    const indexed = await indexedWordSearch(args.query, SEARCH_INDEXES);
+    const skipMeaning: SemanticSearchStatus | null = !indexed.ready
+      ? { status: "skipped", reason: indexed.reason }
+      : args.mode === "words"
+        ? { status: "skipped", reason: "words-mode" }
+        : usesSearchOperators(indexed.parsed)
+          ? { status: "skipped", reason: "operators" }
+          : null;
+    const meaningPending = skipMeaning
+      ? null
+      : meaningSearch(args.query, SEARCH_INDEXES, userEmail);
+    const needles = indexed.ready
+      ? snippetNeedles(args.query, indexed.parsed)
+      : [args.query];
+
+    const viewerEmail = userEmail?.trim().toLowerCase() || null;
+    const lastViewedByMe = viewerEmail
+      ? sql`(select max(${schema.recordingViewers.lastViewedAt}) from ${schema.recordingViewers}
+          where ${schema.recordingViewers.recordingId} = ${schema.recordings.id}
+            and lower(${schema.recordingViewers.viewerEmail}) = ${viewerEmail})`
+      : null;
+    const signalOrder: SQL[] = lastViewedByMe
+      ? [
+          sql`case when ${ownerFilter} or ${lastViewedByMe} is not null then 1 else 0 end desc`,
+          sql`${lastViewedByMe} desc nulls last`,
+          desc(schema.recordings.updatedAt),
+        ]
+      : [desc(schema.recordings.updatedAt)];
+
+    const pattern = buildCaseInsensitiveSearchPattern(args.query);
+    const [recordingSearch, transcriptSearch] = indexed.ready
+      ? indexed.sql
+      : [null, null];
+    const laneLimit = indexed.ready
+      ? Math.max(args.limit, LANE_DEPTH)
+      : args.limit;
+    const excluded = indexed.ready
+      ? excludedWordSearch(indexed.parsed, SEARCH_INDEXES)
+      : null;
+    const unexcluded = excluded
+      ? and(
+          withoutExcludedWords(excluded[0]),
+          withoutExcludedWords(excluded[1], {
+            source: sql`${schema.recordingTranscripts}`,
+            where: and(
+              eq(schema.recordingTranscripts.recordingId, schema.recordings.id),
+              transcriptAllowed,
+            ),
+          }),
+        )
+      : undefined;
+
+    const recMatches = await (recordingSearch
+      ? db
+          .select(recordingColumns)
+          .from(schema.recordings)
+          .innerJoin(recordingSearch.join, recordingSearch.on)
+          .where(
+            and(access(), lifecycleFilter, recordingSearch.match, unexcluded),
+          )
+          .orderBy(...recordingSearch.orderBy, ...signalOrder)
+          .limit(laneLimit)
+      : db
+          .select(recordingColumns)
+          .from(schema.recordings)
+          .where(
+            and(
+              access(),
+              lifecycleFilter,
+              sql`(lower(${schema.recordings.title}) LIKE ${pattern} ESCAPE '\\' OR lower(${schema.recordings.description}) LIKE ${pattern} ESCAPE '\\')`,
+            ),
+          )
+          .limit(args.limit));
+
+    const transcriptColumns = {
+      recordingId: schema.recordingTranscripts.recordingId,
+      fullText: schema.recordingTranscripts.fullText,
+      segmentsJson: schema.recordingTranscripts.segmentsJson,
+      ...recordingColumns,
+    };
+    const transcriptRows = await (transcriptSearch
+      ? db
+          .select(transcriptColumns)
+          .from(schema.recordingTranscripts)
+          .innerJoin(
             schema.recordings,
-            schema.recordingShares,
-            schema.recordingViewers,
-            recordingAccess,
-          ),
-          lifecycleFilter,
-          or(
-            ownerFilter,
-            ne(schema.recordings.visibility, "public"),
-            isNull(schema.recordings.password),
-            eq(schema.recordings.password, ""),
-          ),
-          sql`lower(${schema.recordingTranscripts.fullText}) LIKE ${pattern} ESCAPE '\\'`,
-        ),
-      )
-      .limit(args.limit);
+            eq(schema.recordingTranscripts.recordingId, schema.recordings.id),
+          )
+          .innerJoin(transcriptSearch.join, transcriptSearch.on)
+          .where(
+            and(
+              access(),
+              lifecycleFilter,
+              transcriptAllowed,
+              transcriptSearch.match,
+              unexcluded,
+            ),
+          )
+          .orderBy(...transcriptSearch.orderBy, ...signalOrder)
+          .limit(laneLimit)
+      : db
+          .select(transcriptColumns)
+          .from(schema.recordingTranscripts)
+          .innerJoin(
+            schema.recordings,
+            eq(schema.recordingTranscripts.recordingId, schema.recordings.id),
+          )
+          .where(
+            and(
+              access(),
+              lifecycleFilter,
+              transcriptAllowed,
+              sql`lower(${schema.recordingTranscripts.fullText}) LIKE ${pattern} ESCAPE '\\'`,
+            ),
+          )
+          .limit(args.limit));
 
     const commentRows = await db
       .select({
-        recordingId: schema.recordingComments.recordingId,
-        content: schema.recordingComments.content,
-        videoTimestampMs: schema.recordingComments.videoTimestampMs,
-        id: schema.recordings.id,
-        title: schema.recordings.title,
-        description: schema.recordings.description,
-        thumbnailUrl: schema.recordings.thumbnailUrl,
-        kind: schema.recordings.kind,
-        mediaUpdatedAt: schema.recordings.mediaUpdatedAt,
-        trashedAt: schema.recordings.trashedAt,
-        expiryNeedsRepair,
-        durationMs: schema.recordings.durationMs,
-        ownerEmail: schema.recordings.ownerEmail,
-        visibility: schema.recordings.visibility,
-        createdAt: schema.recordings.createdAt,
-        updatedAt: schema.recordings.updatedAt,
+        recordingId: reviewComments.resourceId,
+        content: reviewComments.body,
+        anchorJson: reviewComments.anchorJson,
+        ...recordingColumns,
       })
-      .from(schema.recordingComments)
+      .from(reviewComments)
       .innerJoin(
         schema.recordings,
-        eq(schema.recordingComments.recordingId, schema.recordings.id),
+        eq(reviewComments.resourceId, schema.recordings.id),
       )
       .where(
         and(
-          agentRecordingAccessFilter(
-            schema.recordings,
-            schema.recordingShares,
-            schema.recordingViewers,
-            recordingAccess,
-          ),
+          liveRecordingComments(),
+          access(),
           lifecycleFilter,
           or(
             ownerFilter,
@@ -251,14 +368,17 @@ export default defineAction({
               ),
             ),
           ),
-          sql`lower(${schema.recordingComments.content}) LIKE ${pattern} ESCAPE '\\'`,
+          sql`lower(${reviewComments.body}) LIKE ${pattern} ESCAPE '\\'`,
+          unexcluded,
         ),
       )
-      .limit(args.limit);
+      .limit(laneLimit);
 
     const transcriptMatches = transcriptRows.map((r) => ({
       recordingId: r.recordingId,
-      ...transcriptMatch(r.fullText, r.segmentsJson, args.query),
+      ...(indexed.ready
+        ? transcriptNeedleMatch(r.fullText, r.segmentsJson, needles)
+        : transcriptMatch(r.fullText, r.segmentsJson, args.query)),
     }));
     const transcriptRecordings = transcriptRows.map((r) => ({
       id: r.id,
@@ -284,7 +404,7 @@ export default defineAction({
       createdAt: r.createdAt,
       updatedAt: r.updatedAt,
       snippet: buildSnippet(r.content, args.query) ?? r.content,
-      matchMs: Math.max(0, Math.floor(r.videoTimestampMs ?? 0)),
+      matchMs: Math.max(0, Math.floor(storedVideoTimestampMs(r.anchorJson))),
     }));
 
     const transcriptById = new Map<
@@ -306,7 +426,9 @@ export default defineAction({
         ...r,
         thumbnailUrl: listingThumbnailUrl(r),
         matchType: "title-description",
-        snippet: buildSnippet(r.description, args.query),
+        snippet: indexed.ready
+          ? needleSnippet(r.description, needles, SNIPPET_RADIUS)
+          : buildSnippet(r.description, args.query),
         matchMs: null,
         matchPanel: null,
       });
@@ -351,23 +473,117 @@ export default defineAction({
       }
     }
 
-    const results = Array.from(merged.values()).sort((a, b) => {
-      const order = {
-        "title-description": 0,
-        "title-transcript": 1,
-        "title-comment": 2,
-        transcript: 3,
-        comment: 4,
-      } as const;
-      const oa = order[a.matchType as keyof typeof order] ?? 5;
-      const ob = order[b.matchType as keyof typeof order] ?? 5;
-      if (oa !== ob) return oa - ob;
-      return (b.updatedAt ?? "").localeCompare(a.updatedAt ?? "");
-    });
+    const byRecency = (
+      a: { updatedAt?: string | null },
+      b: { updatedAt?: string | null },
+    ) => (b.updatedAt ?? "").localeCompare(a.updatedAt ?? "");
+    let results = indexed.ready
+      ? Array.from(merged.values()).sort(
+          (a, b) =>
+            wordGroup(a.matchType) - wordGroup(b.matchType) ||
+            (wordGroup(a.matchType) === 2 ? byRecency(a, b) : 0),
+        )
+      : Array.from(merged.values()).sort((a, b) => {
+          const order: Partial<Record<string, number>> = {
+            "title-description": 0,
+            "title-transcript": 1,
+            "title-comment": 2,
+            transcript: 3,
+            comment: 4,
+          };
+          const oa = order[a.matchType] ?? 5;
+          const ob = order[b.matchType] ?? 5;
+          if (oa !== ob) return oa - ob;
+          return byRecency(a, b);
+        });
+
+    let semanticSearch: SemanticSearchStatus | null = skipMeaning;
+    const meaningRows: Array<(typeof recMatches)[number]> = [];
+    if (meaningPending) {
+      const meaning = await meaningPending;
+      semanticSearch = meaning.status;
+      const [recordingHits, transcriptHits] = meaning.hits;
+      const [recordingVisible, transcriptVisible] = await Promise.all([
+        recordingHits.length
+          ? db
+              .select(recordingColumns)
+              .from(schema.recordings)
+              .where(
+                and(
+                  access(),
+                  lifecycleFilter,
+                  inArray(
+                    schema.recordings.id,
+                    recordingHits.map((hit) => hit.id),
+                  ),
+                ),
+              )
+          : [],
+        transcriptHits.length
+          ? db
+              .select(recordingColumns)
+              .from(schema.recordings)
+              .where(
+                and(
+                  access(),
+                  lifecycleFilter,
+                  transcriptAllowed,
+                  inArray(
+                    schema.recordings.id,
+                    transcriptHits.map((hit) => hit.id),
+                  ),
+                ),
+              )
+          : [],
+      ]);
+      meaningRows.push(...recordingVisible, ...transcriptVisible);
+      const recordingVisibleIds = new Set(recordingVisible.map((r) => r.id));
+      const transcriptVisibleIds = new Set(transcriptVisible.map((r) => r.id));
+      const meaningIds = bestMeaningIds([
+        recordingHits.filter((hit) => recordingVisibleIds.has(hit.id)),
+        transcriptHits.filter((hit) => transcriptVisibleIds.has(hit.id)),
+      ]);
+      if (meaning.status.status === "used") {
+        const searched = normalizedTitle(args.query);
+        const fused = fuseMatches(
+          results.map((r) => r.id),
+          meaningIds,
+          recMatches
+            .filter((r) => normalizedTitle(r.title) === searched)
+            .map((r) => r.id),
+        );
+        const meaningRowById = new Map(meaningRows.map((r) => [r.id, r]));
+        results = fused.ids.flatMap((id) => {
+          const word = merged.get(id);
+          if (word) return [{ ...word, matchedBy: fused.matchedBy.get(id) }];
+          const r = meaningRowById.get(id);
+          if (!r) return [];
+          return [
+            {
+              id: r.id,
+              title: r.title,
+              description: r.description,
+              thumbnailUrl: listingThumbnailUrl(r),
+              trashedAt: r.trashedAt,
+              durationMs: r.durationMs,
+              ownerEmail: r.ownerEmail,
+              visibility: r.visibility,
+              createdAt: r.createdAt,
+              updatedAt: r.updatedAt,
+              matchType: "meaning",
+              snippet: null,
+              matchMs: null,
+              matchPanel: null,
+              matchedBy: "meaning",
+            },
+          ];
+        });
+      }
+    }
 
     const invalidExpiryIds = Array.from(
       new Set(
-        [...recMatches, ...transcriptRows, ...commentRows]
+        [...recMatches, ...transcriptRows, ...commentRows, ...meaningRows]
           .filter((row) => row.expiryNeedsRepair)
           .map((row) => row.id),
       ),
@@ -375,6 +591,7 @@ export default defineAction({
     return {
       query: args.query,
       results: results.slice(0, args.limit),
+      ...(semanticSearch ? { semanticSearch } : {}),
       warnings: invalidExpiryIds.length
         ? [{ code: "invalid_recording_expiry", recordingIds: invalidExpiryIds }]
         : [],

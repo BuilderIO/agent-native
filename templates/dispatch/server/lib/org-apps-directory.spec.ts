@@ -1,4 +1,4 @@
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi } from "vitest";
 
 import {
   ORG_APPS_PATH,
@@ -103,9 +103,15 @@ describe("buildOrgAppsResponse", () => {
     expect(cal.capabilities).toBeUndefined();
   });
 
-  it("only references allow-listed first-party apps when fed the real registry", async () => {
+  it("only references allow-listed first-party apps when fed the real registry", async ({
+    onTestFinished,
+  }) => {
     const { getBuiltinAgents } =
       await import("@agent-native/core/server/agent-discovery");
+    vi.stubEnv("AGENT_NATIVE_BUILTIN_AGENTS_JSON", '{"mode":"all"}');
+    onTestFinished(() => {
+      vi.unstubAllEnvs();
+    });
     const builtins = getBuiltinAgents();
     const res = buildOrgAppsResponse({
       org: "acme.com",

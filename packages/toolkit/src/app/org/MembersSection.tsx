@@ -69,6 +69,7 @@ import {
 } from "@tabler/icons-react";
 import { useEffect, useMemo, useState } from "react";
 
+import { personInitials } from "../shared/person-initials.js";
 import { BulkInviteForm } from "./BulkInviteForm.js";
 import {
   WorkspaceGroupEditor,
@@ -76,6 +77,7 @@ import {
   useWorkspaceUserGroups,
   type WorkspaceGroupEditorController,
 } from "./GroupsSection.js";
+import { InvitationPolicyControl } from "./InvitationPolicyControl.js";
 import { AppRoleControl, AppPermissionsPanel } from "./MemberAppRoles.js";
 import { SuccessorPicker } from "./SuccessorPicker.js";
 import { Button, ErrorText, SectionTooltipProvider } from "./TeamPrimitives.js";
@@ -111,6 +113,8 @@ export function MembersTableCard({
   onRetryMembers,
   currentUserEmail,
   currentUserRole,
+  canInviteMembers,
+  showDisabledInviteForMembers,
   emailConfigured,
   appRoles,
   groups,
@@ -123,6 +127,7 @@ export function MembersTableCard({
   onMemberPageChange,
   onMemberSearchChange,
   onCreateGroup,
+  onInvite,
 }: {
   members: MemberListItem[];
   totalMembers: number | undefined;
@@ -133,6 +138,8 @@ export function MembersTableCard({
   onRetryMembers: () => void;
   currentUserEmail: string;
   currentUserRole: OrgRole | null;
+  canInviteMembers?: boolean;
+  showDisabledInviteForMembers?: boolean;
   emailConfigured?: boolean;
   appRoles?: AppRolesDescriptor;
   groups: WorkspaceUserGroup[];
@@ -145,6 +152,7 @@ export function MembersTableCard({
   onMemberPageChange: (offset: number) => void;
   onMemberSearchChange: (value: string) => void;
   onCreateGroup: (memberEmails: string[]) => void;
+  onInvite?: () => void;
 }) {
   const t = useT();
   const [showInviteForm, setShowInviteForm] = useState(false);
@@ -153,7 +161,7 @@ export function MembersTableCard({
   );
   const [bulkActionKey, setBulkActionKey] = useState(0);
   const [bulkAppRoles, setBulkAppRoles] = useState<string[]>([]);
-  const canInvite = canInviteOrgMembers(currentUserRole);
+  const canInvite = canInviteMembers ?? canInviteOrgMembers(currentUserRole);
   const updateGroupMembers = useActionMutation(
     "bulk-update-workspace-user-groups",
     { errorNotification: "caller" },
@@ -268,18 +276,25 @@ export function MembersTableCard({
               className="h-8 w-full ps-8 text-xs"
             />
           </form>
-          {canInvite && !showInviteForm && (
-            <Button
-              type="button"
-              intent="primary"
-              emphasis="solid"
-              onClick={() => setShowInviteForm(true)}
-              className="inline-flex items-center justify-center gap-1.5 rounded-md bg-primary px-3 py-1.5 text-xs font-medium text-primary-foreground hover:bg-primary/90"
-            >
-              <IconUserPlus size={14} />
-              {t("org.inviteMembers")}
-            </Button>
-          )}
+          {canInvite && !showInviteForm ? (
+            <InviteMembersButton
+              onClick={onInvite ?? (() => setShowInviteForm(true))}
+            />
+          ) : !canInvite &&
+            showDisabledInviteForMembers &&
+            currentUserRole === "member" ? (
+            <Tooltip>
+              <TooltipTrigger asChild>
+                {/* A disabled button gets no pointer events, so the wrapper carries the tooltip. */}
+                <span tabIndex={0} className="inline-flex">
+                  <InviteMembersButton disabled />
+                </span>
+              </TooltipTrigger>
+              <TooltipContent>
+                {t("agentChat.settingsOrg.inviteAdminExplanation")}
+              </TooltipContent>
+            </Tooltip>
+          ) : null}
         </div>
       </div>
       {canInvite && showInviteForm && (
@@ -640,24 +655,13 @@ function RoleBadge({ role }: { role: string }) {
   );
 }
 
-function memberInitials(email: string): string {
-  const localPart = email.split("@", 1)[0] ?? email;
-  const initials = localPart
-    .split(/[._-]+/)
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((part) => part[0]?.toUpperCase())
-    .join("");
-  return initials || "?";
-}
-
 function PendingInviteRow({ invite }: { invite: PendingInviteListItem }) {
   const t = useT();
   return (
     <div className="flex flex-col gap-3 px-5 py-3.5 opacity-70 sm:flex-row sm:items-center">
       <div className="flex min-w-0 flex-1 items-center gap-3">
         <div className="flex size-8 shrink-0 items-center justify-center rounded-full border border-border bg-background text-xs font-medium text-muted-foreground">
-          {memberInitials(invite.email)}
+          {personInitials(invite.email)}
         </div>
         <span className="min-w-0 truncate text-sm">{invite.email}</span>
       </div>
@@ -741,7 +745,7 @@ export function MemberRow({
         <Avatar className="size-8 shrink-0">
           {avatarUrl ? <AvatarImage src={avatarUrl} alt={displayName} /> : null}
           <AvatarFallback className="border border-border bg-background text-xs font-medium text-muted-foreground">
-            {memberInitials(displayName)}
+            {personInitials(displayName)}
           </AvatarFallback>
         </Avatar>
         <div className="min-w-0">
@@ -769,6 +773,7 @@ export function MemberRow({
               appRoles={appRoles}
               assignedRoles={appRole ?? []}
               canManage={Boolean(canManageAppRoles)}
+              orgRole={role}
             />
           </div>
         ) : null}
@@ -900,11 +905,43 @@ export function MemberRow({
  * The members table for the active organization: search, invite, member rows,
  * pending invitations, pagination, and app-role controls.
  */
+function InviteMembersButton({
+  onClick,
+  disabled,
+}: {
+  onClick?: () => void;
+  disabled?: boolean;
+}) {
+  const t = useT();
+  return (
+    <Button
+      type="button"
+      intent="primary"
+      emphasis="solid"
+      disabled={disabled}
+      onClick={onClick}
+      className="inline-flex items-center justify-center gap-1.5 rounded-md bg-primary px-3 py-1.5 text-xs font-medium text-primary-foreground hover:bg-primary/90"
+    >
+      <IconUserPlus size={14} />
+      {t("org.inviteMembers")}
+    </Button>
+  );
+}
+
 export function MembersSection({
   appRoles,
   groupEditor,
+  showDisabledInviteForMembers,
+  onInvite,
 }: {
   appRoles?: AppRolesDescriptor;
+  /**
+   * Shows a member the Invite button disabled, with a tooltip saying only
+   * admins can invite, instead of hiding it.
+   */
+  showDisabledInviteForMembers?: boolean;
+  /** Opens the app's own invite flow in place of the inline invite form. */
+  onInvite?: () => void;
   /**
    * Share one group editor with a `GroupsSection` on the same page. Without
    * it, this section opens its own.
@@ -970,6 +1007,7 @@ export function MembersSection({
 
   return (
     <SectionTooltipProvider>
+      <InvitationPolicyControl org={org} />
       <MembersTableCard
         members={membersData?.members ?? []}
         totalMembers={membersData?.totalCount}
@@ -980,6 +1018,9 @@ export function MembersSection({
         onRetryMembers={() => void refetchMembers()}
         currentUserEmail={org.email}
         currentUserRole={org.role ?? null}
+        canInviteMembers={org.canInviteMembers}
+        showDisabledInviteForMembers={showDisabledInviteForMembers}
+        onInvite={onInvite}
         emailConfigured={org.emailConfigured}
         appRoles={appRoles}
         groups={groupsQuery.data ?? []}

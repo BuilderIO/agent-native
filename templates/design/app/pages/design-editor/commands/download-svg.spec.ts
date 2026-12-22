@@ -13,7 +13,12 @@ const toastMocks = vi.hoisted(() => ({
   success: vi.fn(),
 }));
 
-vi.mock("sonner", () => ({ toast: toastMocks }));
+vi.mock("@agent-native/toolkit/ui/base-ui/toast", async () => {
+  const { sonnerShapedToast } =
+    await import("@/test-support/sonner-shaped-toast");
+  const recorded = (() => ({ toast: toastMocks }))();
+  return { toast: sonnerShapedToast(recorded.toast) };
+});
 
 vi.mock("@/lib/design-export-tracking", () => ({
   browserDesignExportErrorType: () => "unknown",

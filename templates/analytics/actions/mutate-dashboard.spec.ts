@@ -1,10 +1,10 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
-
-import { buildDashboardPanelGroups } from "../app/pages/adhoc/sql-dashboard/dashboard-layout";
 import {
   clampDashboardColumns,
   type SqlPanel,
-} from "../app/pages/adhoc/sql-dashboard/types";
+} from "@agent-native/toolkit/dashboard/sql-dashboard-types";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+
+import { buildDashboardPanelGroups } from "../app/pages/adhoc/sql-dashboard/dashboard-layout";
 import { sameJsonValue } from "./dashboard-mutation-api";
 
 const mocks = vi.hoisted(() => ({
@@ -209,6 +209,18 @@ describe("mutate-dashboard", () => {
     mocks.hasCollabState.mockClear();
     mocks.applyText.mockClear();
     mocks.seedFromText.mockClear();
+  });
+
+  it("rejects an empty mutation as a client input error", async () => {
+    await expect(
+      mutateDashboard.run({ dashboardId: "traffic" }),
+    ).rejects.toMatchObject({
+      errorCode: "action_failed",
+      statusCode: 400,
+      message: "provide `code` or `operations`.",
+    });
+    expect(mocks.getDashboard).not.toHaveBeenCalled();
+    expect(mocks.upsertDashboard).not.toHaveBeenCalled();
   });
 
   it("advertises the returnTypes help-only call without a dashboard id", () => {
@@ -588,6 +600,8 @@ describe("mutate-dashboard", () => {
       "allowEmptyResult",
       "returnConfig",
       "returnTypes",
+      "expectedUpdatedAt",
+      "idempotencyKey",
     ]);
     expect(parameters.required ?? []).not.toContain("dashboardId");
     expect(parameters.properties.dashboardId.minLength).toBe(1);

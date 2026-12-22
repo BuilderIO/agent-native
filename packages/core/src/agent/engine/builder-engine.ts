@@ -1,5 +1,14 @@
 import { isTransientDatabaseError } from "../../db/client.js";
 import {
+  AnStudioAccountError,
+  fetchWithAnStudioKey,
+  getAnStudioKey,
+} from "../../server/an-studio-account.js";
+import {
+  AN_USER_ID_HEADER,
+  type AnStudioChatIdentity,
+} from "../../server/an-studio-service-account.js";
+import {
   BUILDER_OAUTH_SCOPE,
   markBuilderOAuthReconnectRequired,
   resolveBuilderOAuthRequestAccessState,
@@ -9,15 +18,19 @@ import {
   clearBuilderGatewayAuthFailure,
   CredentialStoreUnavailableError,
   isBuilderGatewayDeployConfigured,
+  isPersonalRunBuilderLookup,
   resolveBuilderGatewayCredentialsDetailed,
-  getBuilderGatewayBaseUrl,
+  resolvePersonalRunBuilderOrgId,
   recordBuilderGatewayAuthFailure,
   type BuilderGatewayLane,
 } from "../../server/credential-provider.js";
 import {
+  getRequestContext,
   getRequestOrgId,
   getRequestRunContext,
   getRequestUserEmail,
+  runWithRequestContext,
+  type AnStudioRequestContext,
 } from "../../server/request-context.js";
 import { builderSubscriptionUpgradeUrl } from "../../shared/builder-link-tracking.js";
 import {
@@ -29,7 +42,12 @@ import {
   clearBuilderCreditLimitNotice,
   sendBuilderCreditLimitNotice,
 } from "../../usage/builder-credit-notice.js";
+import {
+  getBuilderGatewayBaseUrl,
+  getCachedBuilderSupportedModels,
+} from "../builder-gateway-models.js";
 import { isInBackgroundFunctionRuntime } from "../durable-background.js";
+import { isShortRequestWallRuntime } from "../host-runtime.js";
 import { BUILDER_MODEL_CONFIG } from "../model-config.js";
 import { getBuilderGatewayRequestHeaders } from "./builder-gateway-headers.js";
 import {
@@ -50,7 +68,9 @@ import {
   isContextOverflowMessage,
   isCreditsLimitErrorCode,
   isGenericInternalServerErrorMessage,
+  isInvalidAttachmentProviderMessage,
   isProviderConnectionErrorMessage,
+  isRejectedRequestErrorCode,
   PROVIDER_TRANSIENT_REJECTION_ERROR_CODE,
 } from "./error-detail.js";
 import { FIRST_STREAM_EVENT_TIMEOUT_MS } from "./first-event-timeout.js";
@@ -95,8 +115,6 @@ export const BUILDER_CAPABILITIES: EngineCapabilities = {
   computerUse: false,
   parallelToolCalls: true,
 };
-
-export const BUILDER_SUPPORTED_MODELS = BUILDER_MODEL_CONFIG.supportedModels;
 
 const BUILDER_RECONNECT_MESSAGE =
   "Builder authentication failed. Sign in to Builder.io again in Settings (free tier available).";
@@ -201,12 +219,16 @@ class BuilderEngine implements AgentEngine {
   readonly name = "builder";
   readonly label = "Builder.io Gateway";
   readonly defaultModel = BUILDER_DEFAULT_MODEL;
-  readonly supportedModels = BUILDER_SUPPORTED_MODELS;
+  get supportedModels(): readonly string[] {
+    return getCachedBuilderSupportedModels();
+  }
+  readonly keepsUnlistedModels = BUILDER_MODEL_CONFIG.keepsUnlistedModels;
   readonly capabilities = BUILDER_CAPABILITIES;
   readonly supportsPrivateContent = true;
 
   constructor(
     private readonly configuredCredentials?: BuilderEngineCredentials,
+    private readonly anStudio?: AnStudioChatIdentity,
   ) {}
 
   async *stream(opts: EngineStreamOptions): AsyncIterable<EngineEvent> {
@@ -235,8 +257,40 @@ class BuilderEngine implements AgentEngine {
     const creds =
       this.configuredCredentials ??
       (await resolveBuilderGatewayCredentialsDetailed());
-    const ownerEmail = getRequestUserEmail();
-    const orgId = getRequestOrgId() ?? null;
+    let studio: AnStudioRequestContext | null = null;
+    if (this.anStudio) {
+      const owner = { email: this.anStudio.email, orgId: this.anStudio.orgId };
+      try {
+        studio = { owner, ...(await getAnStudioKey(owner)) };
+      } catch (error) {
+        if (
+          !(error instanceof AnStudioAccountError) ||
+          error.code !== "account_exists"
+        ) {
+          if (privateContent) {
+            yield builderPrivateStop(500);
+            return;
+          }
+          if (!(error instanceof AnStudioAccountError)) throw error;
+          yield gatewayErrorStop(
+            {
+              error: error.message,
+              errorCode: LLM_MISSING_CREDENTIALS_ERROR_CODE,
+            },
+            false,
+          );
+          return;
+        }
+      }
+    }
+    const ownerEmail = this.anStudio?.email ?? getRequestUserEmail();
+    // A personal automation run with no connection of its own uses its org's.
+    const orgId =
+      (this.anStudio ? this.anStudio.orgId : getRequestOrgId()) ??
+      (isPersonalRunBuilderLookup()
+        ? await resolvePersonalRunBuilderOrgId()
+        : undefined) ??
+      null;
     let oauthAccess:
       | Extract<
           Awaited<ReturnType<typeof resolveBuilderOAuthRequestAccessState>>,
@@ -244,7 +298,7 @@ class BuilderEngine implements AgentEngine {
         >["access"]
       | null = null;
     let hasStoredOAuth = false;
-    if (ownerEmail) {
+    if (ownerEmail && !studio) {
       let accessState: Awaited<
         ReturnType<typeof resolveBuilderOAuthRequestAccessState>
       >;
@@ -323,14 +377,17 @@ class BuilderEngine implements AgentEngine {
         return;
       }
     }
-    const authHeader = oauthAccess
-      ? `Bearer ${oauthAccess.accessToken}`
-      : !hasStoredOAuth && creds.privateKey
-        ? `Bearer ${creds.privateKey}`
-        : null;
-    const spaceId = creds.publicKey;
-    const builderUserId = oauthAccess ? undefined : creds.userId;
-    const creditsLane = oauthAccess ? false : isBuilderCreditsLane(creds);
+    const authHeader = studio
+      ? `Bearer ${studio.key.privateKey}`
+      : oauthAccess
+        ? `Bearer ${oauthAccess.accessToken}`
+        : !hasStoredOAuth && creds.privateKey
+          ? `Bearer ${creds.privateKey}`
+          : null;
+    const spaceId = studio ? studio.key.spaceId : creds.publicKey;
+    const builderUserId = studio || oauthAccess ? undefined : creds.userId;
+    const creditsLane =
+      oauthAccess || studio ? false : isBuilderCreditsLane(creds);
     if (!authHeader || (!oauthAccess && !spaceId)) {
       if (privateContent) {
         yield builderPrivateStop();
@@ -387,6 +444,15 @@ class BuilderEngine implements AgentEngine {
         (typeof thinkingBudget === "number"
           ? mapReasoningEffort(thinkingBudget)
           : undefined),
+    );
+    const requestReasoningEffort =
+      tools.length > 0 && /^gpt-6-luna$/i.test(model)
+        ? undefined
+        : reasoningEffort;
+    const maxOutputTokens = resolveMaxOutputTokensForEngine(
+      this.name,
+      opts.maxOutputTokens,
+      model,
     );
 
     const cacheEnabled =
@@ -449,23 +515,32 @@ class BuilderEngine implements AgentEngine {
       messages: cachedMessages,
       ...(systemValue !== undefined ? { system: systemValue } : {}),
       ...(cachedTools.length > 0 ? { tools: cachedTools } : {}),
-      max_tokens: resolveMaxOutputTokensForEngine(
-        this.name,
-        opts.maxOutputTokens,
-        model,
-      ),
+      max_tokens: maxOutputTokens,
       ...(samplingAllowed && typeof opts.temperature === "number"
         ? { temperature: opts.temperature }
         : {}),
-      ...(reasoningEffort ? { reasoning_effort: reasoningEffort } : {}),
+      ...(requestReasoningEffort
+        ? { reasoning_effort: requestReasoningEffort }
+        : {}),
     };
 
     const payload = JSON.stringify(body);
+    const encoder = new TextEncoder();
     const requestShape: EngineRequestShape = {
       model,
-      payloadBytes: new TextEncoder().encode(payload).length,
+      payloadBytes: encoder.encode(payload).length,
       toolCount: cachedTools.length,
       messageCount: cachedMessages.length,
+      toolBytes:
+        cachedTools.length > 0
+          ? encoder.encode(JSON.stringify(cachedTools)).length
+          : 0,
+      systemBytes:
+        systemValue !== undefined
+          ? encoder.encode(JSON.stringify(systemValue)).length
+          : 0,
+      maxOutputTokens,
+      reasoningEffort: reasoningEffort ?? null,
     };
 
     const gatewayBaseUrl = getBuilderGatewayBaseUrl();
@@ -478,7 +553,7 @@ class BuilderEngine implements AgentEngine {
     const tStart = Date.now();
     if (!privateContent) {
       console.log(
-        `[builder-engine] → POST ${gatewayUrl.origin}${gatewayUrl.pathname} model=${model} tools=${tools.length} effort=${reasoningEffort ?? "unset"} org=${orgLabel}`,
+        `[builder-engine] → POST ${gatewayUrl.origin}${gatewayUrl.pathname} model=${model} tools=${tools.length} maxOutputTokens=${maxOutputTokens} effort=${reasoningEffort ?? "unset"} org=${orgLabel}`,
       );
     }
 
@@ -487,19 +562,27 @@ class BuilderEngine implements AgentEngine {
       opts.abortSignal,
       gatewayTimeoutMs,
     );
-    const requestGateway = (authorization: string) =>
-      fetch(gatewayUrl.toString(), {
+    const requestGateway = (authorization: string) => {
+      const init: RequestInit = {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
           Authorization: authorization,
           ...(spaceId && !oauthAccess ? { "x-builder-api-key": spaceId } : {}),
           ...getBuilderGatewayRequestHeaders(),
+          ...(studio ? { [AN_USER_ID_HEADER]: studio.anUserId } : {}),
           ...(builderUserId ? { "x-builder-user-id": builderUserId } : {}),
         },
         body: payload,
         signal: gatewayAbort.signal,
-      });
+      };
+      return studio
+        ? (runWithRequestContext(
+            { ...getRequestContext(), anStudio: studio },
+            () => fetchWithAnStudioKey(gatewayUrl.toString(), init),
+          ) as Promise<Response>)
+        : fetch(gatewayUrl.toString(), init);
+    };
     const startGatewayRequest = (authorization: string) =>
       startModelDispatch(opts, () => {
         try {
@@ -670,7 +753,7 @@ class BuilderEngine implements AgentEngine {
           creditsLane,
           requestShape,
           privateContent,
-          recordLegacyCredentialFailure: !oauthAccess,
+          recordLegacyCredentialFailure: !oauthAccess && !studio,
           oauthScope: oauthAccess?.scope,
         });
         return;
@@ -745,7 +828,7 @@ class BuilderEngine implements AgentEngine {
         requestStartedAt: tStart,
         requestShape,
         privateContent,
-        recordLegacyCredentialFailure: !oauthAccess,
+        recordLegacyCredentialFailure: !oauthAccess && !studio,
         oauthScope: oauthAccess?.scope,
       });
     } finally {
@@ -762,6 +845,7 @@ interface GatewayErrorStopDetails {
   statusCode?: number;
   providerRetryable?: boolean;
   retryAfterMs?: number;
+  requestId?: string;
 }
 
 const RETRYABLE_GATEWAY_STATUSES = new Set([408, 429, 500, 502, 503, 504, 529]);
@@ -847,6 +931,9 @@ function gatewayErrorStop(
         }),
     ...(isContextOverflowMessage(error) || isContextOverflowCode(errorCode)
       ? { contextOverflow: true }
+      : {}),
+    ...(isInvalidAttachmentProviderMessage(error)
+      ? { attachmentRejection: true }
       : {}),
     ...(requestShape ? { requestShape } : {}),
     ...retry,
@@ -1138,6 +1225,7 @@ async function* parseJsonlStream(
   const parts: EngineContentPart[] = [];
   let pendingText = "";
   let pendingThinking: { text: string; signature?: string } | null = null;
+  let reportedOutputTokens: number | undefined;
 
   const flushPendingText = () => {
     if (pendingText) {
@@ -1281,6 +1369,13 @@ async function* parseJsonlStream(
         }
 
         case "usage": {
+          if (
+            typeof event.outputTokens === "number" &&
+            Number.isFinite(event.outputTokens) &&
+            event.outputTokens >= 0
+          ) {
+            reportedOutputTokens = event.outputTokens;
+          }
           const cacheWrite =
             (event.cacheCreatedTokens ?? 0) + (event.cacheCreated1hTokens ?? 0);
           if (
@@ -1370,6 +1465,15 @@ async function* parseJsonlStream(
           }
           const reason = event.reason ?? "end_turn";
           if (
+            reason === "refusal" ||
+            reason === "content-filter" ||
+            ((reason === "error" || reason === "invalid_request") &&
+              reportedAuthCode === "content_filter")
+          ) {
+            yield { type: "stop", reason: "refusal" };
+            return;
+          }
+          if (
             captureContext.privateContent === true &&
             reason !== "end_turn" &&
             reason !== "tool_use" &&
@@ -1398,10 +1502,21 @@ async function* parseJsonlStream(
               providerRetryable: true,
             });
           } else if (reason === "invalid_request") {
+            const messageFields: unknown[] = [
+              event.error,
+              event.message,
+              event.detail,
+            ];
             const errMsg =
-              event.error ||
-              event.message ||
-              "Builder gateway rejected the request as malformed.";
+              messageFields.find(
+                (value): value is string =>
+                  typeof value === "string" && value.length > 0,
+              ) ??
+              (messageFields.some(
+                (value) => value != null && typeof value !== "string",
+              )
+                ? "Builder gateway returned an invalid error detail."
+                : "Builder gateway rejected the request as malformed.");
             const gatewayErrCode =
               typeof event.errorCode === "string"
                 ? event.errorCode
@@ -1437,9 +1552,11 @@ async function* parseJsonlStream(
               providerRetryable:
                 gatewayErrCode !== undefined &&
                 errCode === BUILDER_GATEWAY_INTERNAL_ERROR_CODE,
+              ...(gatewayRequestId ? { requestId: gatewayRequestId } : {}),
               ...(isCreditsLimitErrorCode(errCode)
                 ? { upgradeUrl: await buildUpgradeUrl() }
                 : {}),
+              ...(gatewayRequestId ? { requestId: gatewayRequestId } : {}),
             });
           } else if (reason === "error") {
             const explicitErrMsg = event.error || event.message || event.detail;
@@ -1488,9 +1605,7 @@ async function* parseJsonlStream(
             const gatewayRequestId = isAuthenticationFailure
               ? undefined
               : rawGatewayRequestId;
-            const isInvalidRequest =
-              gatewayErrCode === "invalid_request" ||
-              gatewayErrCode === "invalid_request_error";
+            const isInvalidRequest = isRejectedRequestErrorCode(gatewayErrCode);
             console.error(
               `[builder-engine] stop reason=error model=${model} code=${safeErrCode ?? "(none)"} requestId=${gatewayRequestId ?? "(none)"} providerMessagePresent=${Boolean(explicitErrMsg)}`,
             );
@@ -1543,6 +1658,19 @@ async function* parseJsonlStream(
             reason === "max_tokens" ||
             reason === "stop_sequence"
           ) {
+            if (
+              !captureContext.privateContent &&
+              (reason === "end_turn" || reason === "max_tokens") &&
+              !parts.some(
+                (part) =>
+                  part.type === "tool-call" ||
+                  (part.type === "text" && part.text.trim()),
+              )
+            ) {
+              console.warn(
+                `[builder-engine] empty stop reason=${reason} requestShape=${JSON.stringify(captureContext.requestShape)} outputTokens=${reportedOutputTokens ?? "(unreported)"}`,
+              );
+            }
             await clearBuilderCreditLimitAfterSuccess(
               captureContext.privateContent === true,
             );
@@ -1677,7 +1805,10 @@ export function createBuilderEngine(
     config.credentials && typeof config.credentials === "object"
       ? (config.credentials as BuilderEngineCredentials)
       : undefined;
-  return new BuilderEngine(configuredCredentials);
+  return new BuilderEngine(
+    configuredCredentials,
+    config.anStudio as AnStudioChatIdentity | undefined,
+  );
 }
 
 function resolveMaxBuilderGatewayTimeoutMs(): number {
@@ -1685,7 +1816,7 @@ function resolveMaxBuilderGatewayTimeoutMs(): number {
     return MAX_BACKGROUND_BUILDER_GATEWAY_TIMEOUT_MS;
   }
 
-  if (!isHostedBuilderRuntime()) {
+  if (!isShortRequestWallRuntime()) {
     return MAX_LOCAL_BUILDER_GATEWAY_TIMEOUT_MS;
   }
 
@@ -1698,30 +1829,6 @@ function resolveMaxBuilderGatewayTimeoutMs(): number {
     // ignore malformed override
   }
   return MAX_HOSTED_FOREGROUND_BUILDER_GATEWAY_TIMEOUT_MS;
-}
-
-function isHostedBuilderRuntime(): boolean {
-  if (
-    process.env.NETLIFY &&
-    process.env.NETLIFY !== "false" &&
-    process.env.NETLIFY_LOCAL !== "true"
-  ) {
-    return true;
-  }
-  if (
-    process.env.AWS_LAMBDA_FUNCTION_NAME &&
-    process.env.NETLIFY_LOCAL !== "true"
-  ) {
-    return true;
-  }
-  return Boolean(
-    process.env.CF_PAGES ||
-    process.env.VERCEL ||
-    process.env.VERCEL_ENV ||
-    process.env.RENDER ||
-    process.env.FLY_APP_NAME ||
-    process.env.K_SERVICE,
-  );
 }
 
 function getBuilderGatewayTimeoutMs(): number {

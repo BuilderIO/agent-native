@@ -1,14 +1,17 @@
-import { defineAction } from "@agent-native/core/action";
+import { defineAction, fail } from "@agent-native/core/action";
 import { writeAppState } from "@agent-native/core/application-state";
 import {
   getRequestUserEmail,
   getRequestUserName,
 } from "@agent-native/core/server/request-context";
 import { assertAccess } from "@agent-native/core/sharing";
-import { and, eq } from "drizzle-orm";
 import { z } from "zod";
 
-import { getDb, schema } from "../server/db/index.js";
+import { getDb } from "../server/db/index.js";
+import {
+  attachableCommentImages,
+  commentWriteByAgent,
+} from "../server/lib/comment-images.js";
 import {
   assertMentionsInText,
   submittedCommentMentions,
@@ -16,7 +19,19 @@ import {
 import { notifyEditedCommentMentions } from "../server/lib/comment-notifications.js";
 import { commentSubmissionSource } from "../server/lib/comment-submission-source.js";
 import { documentChangeResource } from "../server/lib/document-change-resource.js";
+import {
+  findDocumentComment,
+  prepareDocumentComments,
+  readDocumentCommentRows,
+  saveDocumentComments,
+} from "../server/lib/document-comment-store.js";
 import { firstRow } from "../server/lib/first-row.js";
+import {
+  MAX_COMMENT_IMAGES,
+  MAX_SUBMITTED_COMMENT_IMAGES,
+  readStoredCommentImages,
+  serializeStoredCommentImages,
+} from "../shared/comment-images.js";
 import {
   personMentions,
   readStoredCommentMentions,
@@ -27,20 +42,28 @@ import {
   enqueueCommentWebhooks,
   scheduleContentWebhookDelivery,
 } from "./_content-webhooks.js";
+import { assertAgentsMayCommentOnPage } from "./_document-agent-lock.js";
 
 export default defineAction({
   description:
-    "Update one exact document comment by ID. Provide content, mentions, resolved, or a combination; calls without a mutation fail. Comment text supports inline Markdown without headings. Resolving or reopening applies to the full thread; include documentId to fail closed on a mismatched pair.",
+    "Update one exact document comment by ID. Provide content, mentions, attachments, resolved, or a combination; calls without a mutation fail. Comment text supports inline Markdown without headings. Resolving or reopening applies to the full thread; include documentId to fail closed on a mismatched pair.",
   mcpTool: true,
   schema: z.object({
     id: z.string().describe("Comment ID"),
     documentId: z.string().optional().describe("Document ID"),
-    content: z.string().optional().describe("New comment text"),
+    content: z.string().min(1).optional().describe("New comment text"),
     mentions: z
       .union([z.string(), z.array(z.unknown())])
       .optional()
       .describe(
         'JSON-encoded mentions, one per @name in the final text in text order; omitted, the stored mentions must still match it. People: {"email","name"}; agents: {"kind":"agent","model","name"}. A malformed list, or an entry no @name in the final text reaches, is rejected with a 400. People the edit newly mentions are emailed.',
+      ),
+    attachments: z
+      .array(z.unknown())
+      .max(MAX_SUBMITTED_COMMENT_IMAGES)
+      .optional()
+      .describe(
+        `The comment's images after the edit, up to ${MAX_COMMENT_IMAGES}, each { url, name, contentType }: the ones list-comments shows it keeping, plus any the caller uploaded to this page through the comment box, which an agent can't do. An empty list removes them all.`,
       ),
     resolved: z.coerce.boolean().optional().describe("Resolved state"),
   }),
@@ -48,26 +71,17 @@ export default defineAction({
     if (
       args.content === undefined &&
       args.mentions === undefined &&
+      args.attachments === undefined &&
       args.resolved === undefined
     ) {
-      throw new Error(
-        "Provide content, mentions, or resolved to update a comment",
+      fail(
+        "Provide content, mentions, attachments, or resolved to update a comment",
+        { statusCode: 400, errorCode: "comment_update_empty" },
       );
     }
 
     const db = getDb();
-    const [comment] = await db
-      .select({
-        documentId: schema.documentComments.documentId,
-        threadId: schema.documentComments.threadId,
-        authorEmail: schema.documentComments.authorEmail,
-        content: schema.documentComments.content,
-        mentionsJson: schema.documentComments.mentionsJson,
-      })
-      .from(schema.documentComments)
-      .where(eq(schema.documentComments.id, args.id))
-      .limit(1);
-
+    const comment = await findDocumentComment(db, args.id);
     if (
       !comment ||
       (args.documentId && comment.documentId !== args.documentId)
@@ -89,6 +103,7 @@ export default defineAction({
     );
     // guard:allow-bare-error — invariant: assertAccess refuses a signed-out caller
     if (!userEmail) throw new Error("no authenticated user");
+    assertAgentsMayCommentOnPage(access.resource, ctx);
 
     const updatedAt = new Date().toISOString();
     const mentions =
@@ -110,58 +125,44 @@ export default defineAction({
     const addedMentions = personMentions(mentions ?? []).filter(
       (mention) => !alreadyMentioned.has(mention.email.trim().toLowerCase()),
     );
-    const contentUpdates: Partial<typeof schema.documentComments.$inferInsert> =
-      {
-        updatedAt,
-        ...(args.content !== undefined ? { content: args.content } : {}),
-        ...(mentions !== undefined
-          ? {
-              mentionsJson: serializeStoredCommentMentions(mentions),
-            }
-          : {}),
-      };
+    const images =
+      args.attachments === undefined
+        ? undefined
+        : await attachableCommentImages({
+            documentId: comment.documentId,
+            userEmail,
+            images: args.attachments,
+            kept: readStoredCommentImages(comment.attachmentsJson),
+            byAgent: commentWriteByAgent(ctx),
+          });
+    const contentUpdates = {
+      updatedAt,
+      ...(args.content !== undefined ? { content: args.content } : {}),
+      ...(mentions !== undefined
+        ? { mentionsJson: serializeStoredCommentMentions(mentions) }
+        : {}),
+      ...(images !== undefined
+        ? { attachmentsJson: serializeStoredCommentImages(images) }
+        : {}),
+    };
+    const { documentId, threadId } = comment;
 
     let webhookEvents = 0;
+    await prepareDocumentComments(comment.documentId);
     if (args.resolved !== undefined) {
       await db.transaction(async (tx) => {
         const root = firstRow(
-          await tx
-            .select({
-              id: schema.documentComments.id,
-              authorEmail: schema.documentComments.authorEmail,
-              content: schema.documentComments.content,
-              resolved: schema.documentComments.resolved,
-            })
-            .from(schema.documentComments)
-            .where(
-              and(
-                eq(schema.documentComments.id, comment.threadId),
-                eq(schema.documentComments.documentId, comment.documentId),
-              ),
-            )
-            .limit(1)
-            .for("update"),
+          await readDocumentCommentRows(
+            tx,
+            { documentId, ids: [threadId] },
+            "wait",
+          ),
         );
-        if (args.content !== undefined || args.mentions !== undefined) {
-          await tx
-            .update(schema.documentComments)
-            .set(contentUpdates)
-            .where(
-              and(
-                eq(schema.documentComments.id, args.id),
-                eq(schema.documentComments.documentId, comment.documentId),
-              ),
-            );
-        }
-        await tx
-          .update(schema.documentComments)
-          .set({ resolved: args.resolved ? 1 : 0, updatedAt })
-          .where(
-            and(
-              eq(schema.documentComments.documentId, comment.documentId),
-              eq(schema.documentComments.threadId, comment.threadId),
-            ),
-          );
+        const thread = await readDocumentCommentRows(
+          tx,
+          { documentId, threadId },
+          "wait",
+        );
         if (args.resolved && root && !root.resolved) {
           webhookEvents = await enqueueCommentWebhooks(
             tx as unknown as ReturnType<typeof getDb>,
@@ -184,18 +185,31 @@ export default defineAction({
             },
           );
         }
+        await saveDocumentComments(
+          tx,
+          documentId,
+          thread.map((saved) => ({
+            ...saved,
+            ...(saved.id === args.id ? contentUpdates : {}),
+            resolved: args.resolved ? 1 : 0,
+            updatedAt,
+          })),
+        );
       });
       if (webhookEvents) scheduleContentWebhookDelivery();
     } else {
-      await db
-        .update(schema.documentComments)
-        .set(contentUpdates)
-        .where(
-          and(
-            eq(schema.documentComments.id, args.id),
-            eq(schema.documentComments.documentId, comment.documentId),
-          ),
+      await db.transaction(async (tx) => {
+        const edited = await readDocumentCommentRows(
+          tx,
+          { documentId, ids: [args.id] },
+          "wait",
         );
+        await saveDocumentComments(
+          tx,
+          documentId,
+          edited.map((saved) => ({ ...saved, ...contentUpdates })),
+        );
+      });
     }
 
     await writeAppState("refresh-signal", { ts: Date.now() });
@@ -213,6 +227,9 @@ export default defineAction({
           submissionSource: commentSubmissionSource(ctx?.caller),
           content: args.content ?? comment.content,
           mentions: addedMentions,
+          imageCount: (
+            images ?? readStoredCommentImages(comment.attachmentsJson)
+          ).length,
           isReply: comment.threadId !== args.id,
         })
       : undefined;

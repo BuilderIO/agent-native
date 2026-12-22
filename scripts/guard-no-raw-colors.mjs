@@ -53,6 +53,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { requireAddedLines } from "./lib/changed-lines.mjs";
+import { applyGraduatedBaseline } from "./lib/graduated-baselines.mjs";
 
 const REPO_ROOT = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
@@ -61,6 +62,9 @@ const REPO_ROOT = path.resolve(
 
 const IN_SCOPE_DIR = /^templates\//;
 const IN_SCOPE_PKG_SRC = /^packages\/[^/]+\/src\//;
+const IN_SCOPE_DESIGN_SYSTEM_CSS = /^packages\/design-system\/css\//;
+const GENERATED_DESIGN_SYSTEM_CSS =
+  /^packages\/design-system\/css\/(?:tokens\.css|themes\/[^/]+\.css)$/;
 const IN_SCOPE_EXT = /\.(tsx|ts|css)$/;
 
 const EXCLUDED_BUILD_DIR =
@@ -68,6 +72,7 @@ const EXCLUDED_BUILD_DIR =
 const EXCLUDED_TEST_FILE = /\.(stories|spec|test)\./;
 const EXCLUDED_E2E_DIR = /(^|\/)e2e\//;
 const EXCLUDED_TOKEN_PATH = /(^|\/)(brand|tokens|theme)(\/|$)/i;
+const EXCLUDED_REFERENCE_SKIN = /(^|\/)app\/skins\/reference\//;
 const THEME_DEFINITION_FILE =
   /(^|\/)(global\.css|packages\/core\/src\/cli\/templates-meta\.ts)$/;
 
@@ -105,12 +110,18 @@ const HEX_HSL_HELP = `    Use the theme tokens declared in app/global.css instea
 function inScope(relPath) {
   if (EXCLUDED_BUILD_DIR.test(`/${relPath}`)) return false;
   if (!IN_SCOPE_EXT.test(relPath)) return false;
-  if (!IN_SCOPE_DIR.test(relPath) && !IN_SCOPE_PKG_SRC.test(relPath)) {
+  if (
+    !IN_SCOPE_DIR.test(relPath) &&
+    !IN_SCOPE_PKG_SRC.test(relPath) &&
+    !IN_SCOPE_DESIGN_SYSTEM_CSS.test(relPath)
+  ) {
     return false;
   }
+  if (GENERATED_DESIGN_SYSTEM_CSS.test(relPath)) return false;
   if (EXCLUDED_TEST_FILE.test(relPath)) return false;
   if (EXCLUDED_E2E_DIR.test(relPath)) return false;
   if (EXCLUDED_TOKEN_PATH.test(relPath)) return false;
+  if (EXCLUDED_REFERENCE_SKIN.test(relPath)) return false;
   if (THEME_DEFINITION_FILE.test(relPath)) return false;
   return true;
 }
@@ -149,7 +160,7 @@ function checkLine(lineText) {
 function main() {
   const added = requireAddedLines(REPO_ROOT, "guard-no-raw-colors");
 
-  const violations = [];
+  const found = [];
 
   for (const [absFile, lineNumbers] of added) {
     const relPath = path.relative(REPO_ROOT, absFile).replace(/\\/g, "/");
@@ -173,7 +184,7 @@ function main() {
       const violation = checkLine(lineText);
       if (!violation) continue;
 
-      violations.push({
+      found.push({
         relPath,
         lineNumber,
         text: lineText.trim(),
@@ -181,6 +192,13 @@ function main() {
       });
     }
   }
+
+  const { remaining: violations } = applyGraduatedBaseline(
+    "no-raw-colors",
+    found,
+    (violation) => violation.relPath,
+    { root: REPO_ROOT },
+  );
 
   if (violations.length === 0) {
     console.log("guard-no-raw-colors: OK");

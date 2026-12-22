@@ -746,12 +746,39 @@ describe("SuggestionHighlight", () => {
     );
   });
 
+  it("marks the active inserted words over an insertion's resting look", () => {
+    const css = readFileSync(resolve(process.cwd(), "app/global.css"), {
+      encoding: "utf8",
+    });
+    const resting = css.match(
+      /\.content-editor \.suggestion-insert\[data-suggestion-widget\],[\s\S]*?\{([^}]*)\}/,
+    )?.[1];
+    const active = css.match(
+      /\.content-editor\s+\.suggestion-insert\.suggestion-inline-widget\.suggestion-highlight--active\[data-suggestion-widget\],[\s\S]*?\{([^}]*)\}/,
+    )?.[1];
+
+    expect(resting).toContain("background: hsl(var(--suggestion) / 0.12);");
+    expect(active).toContain("background: hsl(var(--suggestion) / 0.16);");
+    expect(active).toContain(
+      "box-shadow: inset 0 -2px hsl(var(--suggestion));",
+    );
+    expect(css).not.toMatch(
+      /\.suggestion-insert\.suggestion-highlight--active/,
+    );
+    expect(css).toMatch(
+      /\.content-editor\s+\.suggestion-block-widget\.suggestion-highlight--active\[data-suggestion-widget\]\s*\{\s*box-shadow: inset 3px 0 hsl\(var\(--suggestion\)\);/,
+    );
+    expect(css).toMatch(
+      /\.content-editor\s+\.suggestion-block-widget\.suggestion-highlight--active\[data-suggestion-widget\]:not\(\s*\.suggestion-delete-widget\s*\)\s*\{\s*text-decoration: none;\s*\}/,
+    );
+  });
+
   it("sets new words apart from the whole words they replace", () => {
     const css = readFileSync(resolve(process.cwd(), "app/global.css"), {
       encoding: "utf8",
     });
     expect(css).toMatch(
-      /\.content-editor\s+\.suggestion-inline-widget\.suggestion-insert--spaced\[data-suggestion-widget\]\s*\{[^}]*margin-inline-start: 0\.3em;/,
+      /\.content-editor\s+\.suggestion-inline-widget\.suggestion-insert--spaced\[data-suggestion-widget\]\s*\{[^}]*margin-inline-start: 0\.55em;/,
     );
 
     const text = "Clips keeps the recording you already made. Colour";
@@ -1621,6 +1648,30 @@ describe("SuggestionHighlight", () => {
     expect(deletion.type.toDOM().textContent).toBe("·⇥");
   });
 
+  it("strikes a deleted link's words without spelling out where it pointed", () => {
+    const source = "Read the [park rules](https://example.com/rules) first.";
+    const from = source.indexOf("[park");
+    const to = source.indexOf(" first");
+    const editorState = setSpecs(state(), [
+      {
+        suggestionId: "deleted-link",
+        kind: "delete",
+        from: 7,
+        to: 7,
+        deletedText: source.slice(from, to),
+        deletedPresentation: { source, from, to },
+      },
+    ]);
+    const deletion = suggestionHighlightKey
+      .getState(editorState)
+      ?.decorations.find()
+      .find((decoration) => decoration.spec.key.includes("deleted-link"));
+    const dom = (
+      deletion as unknown as { type: { toDOM(): HTMLElement } } | undefined
+    )?.type.toDOM();
+    expect(dom?.textContent).toBe("park rules");
+  });
+
   it.each([
     ["`Ec`<br>`ho`", ["Ec", "ho"], 1],
     ["`Ec<br>ho`", ["Ec<br>ho"], 0],
@@ -1894,10 +1945,11 @@ describe("SuggestionHighlight", () => {
       ) as any
     ).type.toDOM() as HTMLElement;
 
+    expect(inserted.textContent).toBe(
+      "Bold Italic Strike Code Underline Link (https://example.test)",
+    );
+    expect(deleted.textContent).toBe("Bold Italic Strike Code Underline Link");
     for (const widget of [inserted, deleted]) {
-      expect(widget.textContent).toBe(
-        "Bold Italic Strike Code Underline Link (https://example.test)",
-      );
       expect(widget.querySelector("strong")?.textContent).toBe("Bold");
       expect(widget.querySelector("em")?.textContent).toBe("Italic");
       expect(widget.querySelector("s")?.textContent).toBe("Strike");
@@ -2301,8 +2353,11 @@ describe("settling suggestions", () => {
         ".suggestion-settling-text .comment-highlight",
       );
       expect(highlight?.getAttribute("data-comment-thread")).toBe("second");
+      expect(highlight?.getAttribute("data-comment-threads")).toBe(
+        "first second",
+      );
       expect(highlight?.className).toBe(
-        "comment-highlight comment-highlight--active",
+        "comment-highlight comment-highlight--overlap comment-highlight--active",
       );
     } finally {
       view.destroy();

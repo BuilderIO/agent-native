@@ -1,7 +1,6 @@
 import { agentNativePath } from "@agent-native/core/client/api-path";
 import { getBrowserTabId, useSession } from "@agent-native/core/client/hooks";
 import { useT } from "@agent-native/core/client/i18n";
-import { serializeIconValue } from "@agent-native/core/icons";
 import {
   AGENT_ACCESS_PARAM,
   getConfiguredAppBasePath,
@@ -14,19 +13,15 @@ import {
   buildResourceSocialMeta,
   safeJsonForHtml,
 } from "@agent-native/core/shared";
-import { BlockRegistryProvider } from "@agent-native/toolkit/app/blocks";
-import type { ContentLinkTarget } from "@shared/api";
 import {
-  CLIP_EMBED_BLOCK_TYPE,
-  clipEmbedRecordingIdFromRaw,
-} from "@shared/clip-embed-block";
-import { nfmToDoc, type PMNode } from "@shared/nfm";
-import { registryBlockSpecByType } from "@shared/nfm-registry";
-import { buildPublicDocumentDescription } from "@shared/og-description";
+  buildPublicDocumentDescription,
+  CONTENT_SITE_NAME,
+  type PublicDocumentKind,
+} from "@shared/og-description";
 import type { PublicReaderContext } from "@shared/public-reader";
 import { IconLock } from "@tabler/icons-react";
 import { and, eq, isNull } from "drizzle-orm";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useEffect } from "react";
 import type {
   HeadersArgs,
   LoaderFunctionArgs,
@@ -34,11 +29,9 @@ import type {
 } from "react-router";
 import { data, useLoaderData } from "react-router";
 
-import { publicContentBlockRegistry } from "@/blocks/publicBlockRegistry";
 import { ContentErrorBoundaryBody } from "@/components/ContentErrorBoundary";
-import { clipShareUrl } from "@/components/editor/clip-embed/use-clips-links";
-import { VisualEditor } from "@/components/editor/VisualEditor";
 import { PublicReader } from "@/components/public-reader/PublicReader";
+import { ReadOnlyMarkdownContent } from "@/components/public-reader/ReadOnlyMarkdownContent";
 import { messagesByLocale } from "@/i18n-data";
 import {
   HIDDEN_WHILE_PRIVATE_LINK_REDIRECTS,
@@ -53,7 +46,6 @@ import { loadPublicReaderContext } from "../../server/lib/public-reader";
 import {
   buildContentDocumentAgentDiscovery,
   contentDocumentMcpInstructionText,
-  buildContentPublicDocumentPath,
   buildContentPublicDocumentUrl,
   DOCUMENT_AGENT_RESOURCE_KIND,
 } from "../../shared/agent-readable";
@@ -64,8 +56,12 @@ type PublicDocumentLoaderData =
         id: string;
         title: string;
         content: string;
+        // guard:allow-required-description - loader data, not a prop; an unset description is ""
+        description: string;
+        kind: PublicDocumentKind;
         updatedAt: string;
         visibility: string;
+        fullWidth: boolean;
       };
       reader: PublicReaderContext;
       agentAccessToken: string | null;
@@ -111,6 +107,11 @@ function publicDocumentLoaderData(
   });
 }
 
+// Public pages stay out of search engines, as in Notion: anyone with the link
+// can read one, but nobody finds it by searching. Crawlers still fetch the
+// page (robots.txt allows it) so they can read this.
+export const PUBLIC_DOCUMENT_ROBOTS = "noindex";
+
 // Every answer keeps the short window, including a thrown not-found, which
 // arrives here as errorHeaders; an answer that asked for less keeps its own.
 export function headers({ loaderHeaders, errorHeaders }: HeadersArgs) {
@@ -118,6 +119,7 @@ export function headers({ loaderHeaders, errorHeaders }: HeadersArgs) {
   if (!answer.has(SSR_MAX_AGE_HEADER)) {
     answer.set(SSR_MAX_AGE_HEADER, String(PUBLIC_DOCUMENT_CACHE_SECONDS));
   }
+  answer.set("X-Robots-Tag", PUBLIC_DOCUMENT_ROBOTS);
   return answer;
 }
 
@@ -125,6 +127,21 @@ export function headers({ loaderHeaders, errorHeaders }: HeadersArgs) {
 // so this route catches its own not-found to keep the short cache window.
 export function ErrorBoundary() {
   return <ContentErrorBoundaryBody />;
+}
+
+/** Whether the page a reader can see is a database, so its preview can say so. */
+async function publicDocumentKind(id: string): Promise<PublicDocumentKind> {
+  const databases = await getDb()
+    .select({ id: schema.contentDatabases.id })
+    .from(schema.contentDatabases)
+    .where(
+      and(
+        eq(schema.contentDatabases.documentId, id),
+        isNull(schema.contentDatabases.deletedAt),
+      ),
+    )
+    .limit(1);
+  return databases.length > 0 ? "database" : "page";
 }
 
 export async function loader({ params, request }: LoaderFunctionArgs) {
@@ -145,11 +162,13 @@ export async function loader({ params, request }: LoaderFunctionArgs) {
       id: schema.documents.id,
       title: schema.documents.title,
       content: schema.documents.content,
+      description: schema.documents.description,
       updatedAt: schema.documents.updatedAt,
       visibility: schema.documents.visibility,
       parentId: schema.documents.parentId,
       icon: schema.documents.icon,
       ownerEmail: schema.documents.ownerEmail,
+      fullWidth: schema.documents.fullWidth,
     })
     .from(schema.documents)
     .where(and(eq(schema.documents.id, id), isNull(schema.documents.trashedAt)))
@@ -163,17 +182,25 @@ export async function loader({ params, request }: LoaderFunctionArgs) {
       }).ok
     : false;
   if (doc.visibility === "public" || tokenAccess) {
-    const { parentId, icon, ownerEmail, ...page } = doc;
+    const { parentId, icon, ownerEmail, fullWidth, ...page } = doc;
+    const [reader, kind] = await Promise.all([
+      loadPublicReaderContext({
+        id: doc.id,
+        parentId,
+        icon,
+        content: doc.content,
+        ownerEmail,
+      }),
+      publicDocumentKind(doc.id),
+    ]);
     return publicDocumentLoaderData(
       {
-        document: page,
-        reader: await loadPublicReaderContext({
-          id: doc.id,
-          parentId,
-          icon,
-          content: doc.content,
-          ownerEmail,
-        }),
+        document: {
+          ...page,
+          kind,
+          fullWidth: kind === "page" && Boolean(fullWidth),
+        },
+        reader,
         agentAccessToken: tokenAccess ? agentAccessToken : null,
         basePath,
         origin,
@@ -202,7 +229,9 @@ export const meta: MetaFunction<typeof loader> = ({ loaderData }) => {
   const description = loaderData?.document
     ? buildPublicDocumentDescription({
         title,
+        description: loaderData.document.description,
         content: loaderData.document.content,
+        kind: loaderData.document.kind,
       })
     : appMeta.metaDescription;
   const documentId = loaderData?.document?.id ?? loaderData?.unavailable?.id;
@@ -224,12 +253,15 @@ export const meta: MetaFunction<typeof loader> = ({ loaderData }) => {
     : null;
   const socialMeta =
     loaderData?.document?.visibility === "public"
-      ? buildResourceSocialMeta({
-          title,
-          description,
-          origin: loaderData.origin,
-          basePath: loaderData.basePath,
-        })
+      ? [
+          ...buildResourceSocialMeta({
+            title,
+            description,
+            origin: loaderData.origin,
+            basePath: loaderData.basePath,
+          }),
+          { property: "og:site_name", content: CONTENT_SITE_NAME },
+        ]
       : [
           { name: "description", content: description },
           { property: "og:title", content: title },
@@ -239,6 +271,7 @@ export const meta: MetaFunction<typeof loader> = ({ loaderData }) => {
         ];
   return [
     { title },
+    { name: "robots", content: PUBLIC_DOCUMENT_ROBOTS },
     ...socialMeta,
     ...(discovery
       ? [
@@ -253,118 +286,6 @@ export const meta: MetaFunction<typeof loader> = ({ loaderData }) => {
       : []),
   ];
 };
-
-function textOf(node: PMNode): string {
-  if (node.type === "text") return node.text ?? "";
-  if (node.type === "hardBreak") return "\n";
-  return (node.content ?? []).map(textOf).join("");
-}
-
-function savedText(value: unknown): string | null {
-  return typeof value === "string" && value.trim() ? value.trim() : null;
-}
-
-/**
- * A registry block before the editor mounts. This HTML is the one public
- * shell every visitor gets, so it is named from the block's saved source and
- * deployment config only, never from a call to Clips or anything a reader's
- * session decides.
- */
-function RegistryBlockFallback({
-  node,
-  clipsAppUrl,
-}: {
-  node: PMNode;
-  clipsAppUrl: string | null;
-}) {
-  const t = useT();
-  const blockType = String(node.attrs?.blockType ?? "");
-  const title = savedText(node.attrs?.title);
-  const summary = savedText(node.attrs?.summary);
-  const recordingId =
-    blockType === CLIP_EMBED_BLOCK_TYPE
-      ? clipEmbedRecordingIdFromRaw(node.attrs?.__raw)
-      : null;
-  const name = title ?? registryBlockSpecByType(blockType)?.label ?? blockType;
-  return (
-    <div className="mt-4 rounded-md border border-border px-3 py-2 text-base leading-7 text-muted-foreground">
-      {recordingId && clipsAppUrl ? (
-        <a
-          href={clipShareUrl(clipsAppUrl, recordingId)}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-foreground underline underline-offset-4"
-        >
-          {title ?? t("clipEmbed.openInClips")}
-        </a>
-      ) : (
-        <span>{name}</span>
-      )}
-      {summary ? <p className="text-sm leading-6">{summary}</p> : null}
-    </div>
-  );
-}
-
-/**
- * The page as plain elements, for the server and the first client render.
- * The editor's own static body draws into the DOM, so it has nothing to send.
- */
-function ServerRenderedBody({
-  content,
-  clipsAppUrl,
-}: {
-  content: string;
-  clipsAppUrl: string | null;
-}) {
-  return nfmToDoc(content).content.map((node, index) => {
-    switch (node.type) {
-      case "registryBlock":
-        return (
-          <RegistryBlockFallback
-            key={index}
-            node={node}
-            clipsAppUrl={clipsAppUrl}
-          />
-        );
-      case "heading":
-        return (
-          <h2
-            key={index}
-            className="mt-8 text-xl font-semibold text-foreground"
-          >
-            {textOf(node)}
-          </h2>
-        );
-      case "bulletList":
-      case "orderedList":
-      case "taskList": {
-        const List = node.type === "orderedList" ? "ol" : "ul";
-        return (
-          <List
-            key={index}
-            className={`mt-4 ${node.type === "orderedList" ? "list-decimal" : "list-disc"} space-y-2 pl-6 text-base leading-7 text-muted-foreground`}
-          >
-            {(node.content ?? []).map((item, itemIndex) => (
-              <li key={itemIndex}>{textOf(item)}</li>
-            ))}
-          </List>
-        );
-      }
-      default: {
-        const text = textOf(node);
-        if (!text.trim()) return null;
-        return (
-          <p
-            key={index}
-            className="mt-4 whitespace-pre-wrap text-base leading-7 text-muted-foreground"
-          >
-            {text}
-          </p>
-        );
-      }
-    }
-  });
-}
 
 function PublicDocumentContextSync({
   document,
@@ -398,79 +319,6 @@ function PublicDocumentContextSync({
   }, [basePath, document.id, document.title]);
 
   return null;
-}
-
-export function ReadOnlyMarkdownContent({
-  documentId,
-  content,
-  clipsAppUrl,
-  pageLinks,
-  basePath,
-}: {
-  documentId: string;
-  content: string;
-  clipsAppUrl: string | null;
-  pageLinks: PublicReaderContext["pageLinks"];
-  basePath: string;
-}) {
-  const [mounted, setMounted] = useState(false);
-  const blockContext = useMemo(
-    () => ({ dialect: "nfm" as const, documentId, canEdit: false }),
-    [documentId],
-  );
-  // Page blocks open the public copy of their page, from the targets the
-  // page loaded with; a reader without an account can't look them up.
-  const resolvePageLink = useMemo(() => {
-    const targets = new Map(Object.entries(pageLinks));
-    return (id: string): ContentLinkTarget | null => {
-      const page = targets.get(id);
-      return page
-        ? {
-            documentId: page.id,
-            title: page.title,
-            icon: serializeIconValue(page.icon),
-          }
-        : null;
-    };
-  }, [pageLinks]);
-  // The editor reads its options once, when it mounts, so page data that
-  // arrives with different targets mounts a new one.
-  const pageLinksKey = useMemo(() => JSON.stringify(pageLinks), [pageLinks]);
-  const openPageLink = useCallback(
-    (id: string) => {
-      window.location.assign(
-        `${basePath}${buildContentPublicDocumentPath(id)}`,
-      );
-    },
-    [basePath],
-  );
-
-  useEffect(() => setMounted(true), []);
-
-  if (!mounted) {
-    return (
-      <div className="content-editor">
-        <ServerRenderedBody content={content} clipsAppUrl={clipsAppUrl} />
-      </div>
-    );
-  }
-
-  return (
-    <BlockRegistryProvider
-      registry={publicContentBlockRegistry}
-      ctx={blockContext}
-    >
-      <VisualEditor
-        key={pageLinksKey}
-        content={content}
-        onChange={() => {}}
-        editable={false}
-        drawDiagrams={false}
-        onOpenNotionPageLink={openPageLink}
-        resolveNotionPageLink={resolvePageLink}
-      />
-    </BlockRegistryProvider>
-  );
 }
 
 export function AgentReadableDocumentDiscovery({
@@ -609,6 +457,7 @@ export default function PublicDocumentPage() {
           content={document.content}
           clipsAppUrl={data.clipsAppUrl ?? null}
           pageLinks={data.reader.pageLinks}
+          interactiveHtml={data.reader.interactiveHtml}
           basePath={data.basePath}
         />
       </PublicReader>

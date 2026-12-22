@@ -5,6 +5,7 @@ import { defineConfig } from "vite";
 
 import { betaNoindexHeadersPlugin } from "./app/vite-beta-noindex-plugin";
 import { sitemapPlugin } from "./app/vite-sitemap-plugin";
+import { prerenderWorkers } from "./scripts/vite-prerender-workers";
 
 const reactRouterPlugins = reactRouter as unknown as () => any[];
 const agentNativePlugins = agentNative as unknown as (
@@ -14,6 +15,7 @@ const agentNativePlugins = agentNative as unknown as (
 export default defineConfig({
   plugins: [
     tailwindcss(),
+    prerenderWorkers(),
     ...reactRouterPlugins(),
     sitemapPlugin(),
     betaNoindexHeadersPlugin(),
@@ -53,12 +55,27 @@ export default defineConfig({
         "@excalidraw/mermaid-to-excalidraw",
         "@assistant-ui/react",
       ],
-      routeWarmup: {
-        strategy: "off",
-        data: true,
-        modules: true,
-        maxConcurrent: 8,
+      // The home page reaches these only in the browser, after Vite's startup
+      // scan. Each one missing here makes the first page load 504 on stale
+      // optimized deps and force a full reload once Vite re-bundles.
+      optimizeDeps: {
+        include: [
+          "@radix-ui/react-dialog",
+          "gray-matter",
+          "@agent-native/core > @agent-native/agentkit > @ag-ui/core",
+          "@agent-native/core > @amplitude/analytics-browser",
+          "@agent-native/core > @mcp-b/webmcp-polyfill",
+          "@agent-native/core > @noble/hashes/sha2.js",
+          "@agent-native/core > @noble/hashes/utils.js",
+          "@agent-native/core > @opentelemetry/api",
+          "@agent-native/core > entities/decode",
+          "@agent-native/core > idb-keyval",
+          "@agent-native/toolkit > @radix-ui/react-dialog",
+          "@agent-native/toolkit > @radix-ui/react-dropdown-menu",
+          "@agent-native/toolkit > culori",
+        ],
       },
+      routeWarmup: "intent",
     }),
   ],
 });

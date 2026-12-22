@@ -135,6 +135,14 @@ local adapter layer, usually `@/components/ui/*`. They must not import
 right home for shared workspace behavior; their presentation flows through the
 registered semantic components, feature controller, and product-level slots.
 
+AgentKit chat, history, and the composer use Base UI by default. Registered
+host component overrides still take precedence. The host setting
+`defineDesignSystem({ agentKit: { controls: "base-ui" } })` also routes shared
+host controls and notifications through Base UI. Hosts can adjust the panel
+and composer with `--agent-kit-panel-font-family`,
+`--agent-kit-composer-toolbar-control-gap-narrow` and
+`--agent-kit-composer-send-radius`.
+
 Import any design-system adapter explicitly; do not auto-detect it or load React
 components from JSON. Run a custom adapter against
 `@agent-native/toolkit/conformance` in the app's CI before adopting it.
@@ -207,6 +215,12 @@ hand-written path.
 Gate UI on a lab with `useLab(LAB_DEFINITION)` rather than `useLab(key)`: a
 definition reads as its `defaultEnabled` until the server answers, while a bare
 key reads as on.
+
+Secondary features belong behind a Lab: declare it with `defineLab` and
+`createLabsPlugin`, gate the UI with `useLab`, and in an action only a Lab uses
+call `await assertLabEnabled(LAB, ctx)` first. Settings › Labs lists them with a
+"Show all Labs features" switch (`set-labs-show-all`), and the `labs`
+application state lists which are on.
 
 ## Integration Setup Preflight
 

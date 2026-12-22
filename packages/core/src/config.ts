@@ -84,6 +84,17 @@ export interface AgentNativeChangelogConfig {
   enabled?: boolean;
 }
 
+export type AgentNativeCommercialSurfaces = "show" | "hide";
+
+export interface AgentNativeBillingConfig {
+  /**
+   * `"hide"` removes credit units and amounts, plan upgrades, free-credit
+   * offers, and referral rewards from the shipped UI; spend in dollars and
+   * token counts still show. Defaults to `"show"`.
+   */
+  commercialSurfaces?: AgentNativeCommercialSurfaces;
+}
+
 export type AgentNativeHarnessRuntime =
   | "claude-code"
   | "codex"
@@ -112,8 +123,15 @@ export interface AgentNativeConfig {
   instructions?: AgentNativeInstructionsConfig;
   translations?: AgentNativeTranslationsConfig;
   changelog?: AgentNativeChangelogConfig;
+  billing?: AgentNativeBillingConfig;
   harness?: AgentNativeHarnessSetting;
   themeFamily?: AgentNativeThemeFamilyConfig;
+  /**
+   * Query params the app uses for its own state, such as `thread` for a Slack
+   * thread. A legacy `?thread=` or `?threadId=` chat link is not read from a
+   * param listed here.
+   */
+  appQueryParams?: string[];
 }
 
 type AgentNativeConfigEnvOverride = Omit<AgentNativeConfig, "themeFamily"> & {
@@ -198,12 +216,15 @@ const AGENT_NATIVE_CONFIG_ENV_NODES: readonly AgentNativeConfigEnvNode[] = [
   { path: ["translations", "locales"], kind: "array" },
   { path: ["changelog"], kind: "object" },
   { path: ["changelog", "enabled"], kind: "boolean" },
+  { path: ["billing"], kind: "object" },
+  { path: ["billing", "commercialSurfaces"], kind: "string" },
   { path: ["harness"], kind: "union" },
   { path: ["harness", "runtimes"], kind: "array" },
   { path: ["themeFamily"], kind: "object" },
   { path: ["themeFamily", "families"], kind: "array" },
   { path: ["themeFamily", "defaultFamily"], kind: "string" },
   { path: ["themeFamily", "accountDefaultsByEmailDomain"], kind: "object" },
+  { path: ["appQueryParams"], kind: "array" },
 ];
 
 function agentNativeConfigEnvSegment(segment: string): string {
@@ -583,8 +604,10 @@ export function normalizeAgentNativeConfig(
   const instructionsValue = input.instructions;
   const translationsValue = input.translations;
   const changelogValue = input.changelog;
+  const billingValue = input.billing;
   const harnessValue = input.harness;
   const themeFamilyValue = input.themeFamily;
+  const appQueryParamsValue = input.appQueryParams;
 
   const normalized: AgentNativeConfig = {
     ...(input.version === undefined
@@ -638,6 +661,22 @@ export function normalizeAgentNativeConfig(
     );
   }
 
+  if (appQueryParamsValue !== undefined) {
+    if (
+      !Array.isArray(appQueryParamsValue) ||
+      appQueryParamsValue.some(
+        (name) => typeof name !== "string" || !name.trim(),
+      )
+    ) {
+      throw new Error(
+        `${source}.appQueryParams must be an array of query param names`,
+      );
+    }
+    normalized.appQueryParams = [
+      ...new Set(appQueryParamsValue.map((name: string) => name.trim())),
+    ];
+  }
+
   if (translationsValue !== undefined) {
     normalized.translations = normalizeTranslationsConfig(
       translationsValue,
@@ -649,6 +688,13 @@ export function normalizeAgentNativeConfig(
     normalized.changelog = normalizeChangelogConfig(
       changelogValue,
       `${source}.changelog`,
+    );
+  }
+
+  if (billingValue !== undefined) {
+    normalized.billing = normalizeBillingConfig(
+      billingValue,
+      `${source}.billing`,
     );
   }
 
@@ -759,6 +805,7 @@ export function mergeAgentNativeConfigs(
           }
         : undefined,
     badgeText: override.badgeText ?? base.badgeText,
+    appQueryParams: override.appQueryParams ?? base.appQueryParams,
     diagnostics:
       base.diagnostics || override.diagnostics
         ? {
@@ -793,6 +840,13 @@ export function mergeAgentNativeConfigs(
         ? {
             ...base.changelog,
             ...override.changelog,
+          }
+        : undefined,
+    billing:
+      base.billing || override.billing
+        ? {
+            ...base.billing,
+            ...override.billing,
           }
         : undefined,
     harness: mergeHarnessSettings(
@@ -1114,6 +1168,26 @@ function normalizeChangelogConfig(
     throw new Error(`${source}.enabled must be a boolean`);
   }
   return value.enabled === undefined ? {} : { enabled: value.enabled };
+}
+
+function normalizeBillingConfig(
+  value: unknown,
+  source: string,
+): AgentNativeBillingConfig {
+  if (!isRecord(value)) {
+    throw new Error(`${source} must be an object`);
+  }
+  for (const key of Object.keys(value)) {
+    if (key !== "commercialSurfaces") {
+      throw new Error(`${source}.${key} is not a supported billing option`);
+    }
+  }
+  const commercialSurfaces = value.commercialSurfaces;
+  if (commercialSurfaces === undefined) return {};
+  if (commercialSurfaces !== "show" && commercialSurfaces !== "hide") {
+    throw new Error(`${source}.commercialSurfaces must be "show" or "hide"`);
+  }
+  return { commercialSurfaces };
 }
 
 function normalizeHarnessConfig(

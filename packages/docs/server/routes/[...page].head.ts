@@ -65,6 +65,7 @@ export default async function docsHeadHandler(event: H3Event) {
   const isLegacyRecovery = isLegacyChunkRecoveryRequest(requestUrl);
   appendVary(headers, ["Accept", "Accept-Encoding"]);
   applyDocsSsrCacheKeyHeaders(headers, {
+    pathname: requestUrl.pathname,
     varyByQuery: isCloudGettingStartedPath(requestUrl),
     varyByLegacyRecovery: isLegacyRecovery,
   });
@@ -129,7 +130,7 @@ function markdownRequestPath(event: H3Event): string {
 
 function markdownRelativePathForRequest(pathname: string): string {
   if (pathname === "/") return "index.md";
-  if (pathname === "/docs") return "docs/getting-started.md";
+  if (pathname === "/docs") return "docs/index.md";
   return `${pathname.replace(/^\//, "")}.md`;
 }
 

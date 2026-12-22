@@ -331,6 +331,8 @@ export function HeaderBar() {
 
 帶有未讀徽章的響鈴圖示。點選可開啟最近通知的下拉清單。使用 shadcn 語義標記，適應主機範本的淺色/深色主題。
 
+在側邊欄選單中，傳入 `variant="sidebar"` 可得到帶未讀數的整列，再傳入 `collapsed` 可用於只顯示圖示的收合側邊欄。關閉通知會將其封存，而不是刪除。
+
 傳遞 `browserNotifications` 來為每個新的未讀專案觸發系統 `new Notification(...)` 快顯視窗 - 當使用者的分頁位於背景時很有用。下拉選單會呈現“啟用”提示，直到使用者授予權限；透過通知 `tag` 欄位防止每個 ID 重複。
 
 ## 代理工具 {#agent-tools}
@@ -341,6 +343,8 @@ export function HeaderBar() {
 | ------ | ----------------------------------------------------------------------- | ---------------------------------- |
 | `send` | `severity`（必填）、`title`（必填）、`body`、`metadataJson`、`channels` | 向使用者的收件箱和註冊頻道傳送通知 |
 | `list` | `unreadOnly`、`limit`（最多 200 個，預設 20 個）                        | 列出脈絡的最近通知                 |
+
+要封存通知，請使用 `list` 回傳的 `id` 呼叫 `archive-notification` 動作。通知選單在關閉通知時也使用同一動作，通知會被保留，不會被刪除。
 
 自動化（請參閱 [Automations](/docs/automations)）可以透過其主體中的 `action=send` 呼叫 `manage-notifications` - 這是將外部事件轉變為使用者可見警報的規範模式。
 

@@ -1,13 +1,11 @@
 import { defineAction } from "@agent-native/core/action";
-import { assertAccess } from "@agent-native/core/sharing";
 import { and, desc, eq, isNull, or, sql } from "drizzle-orm";
 import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
-import type {
-  DocumentHistoryCheckpointKind,
-  DocumentHistoryCheckpointPage,
-} from "../shared/document-history.js";
+import { documentHistoryCheckpoint } from "../server/lib/document-version-names.js";
+import type { DocumentHistoryCheckpointPage } from "../shared/document-history.js";
+import { assertHistoryAccess } from "./_document-history-access.js";
 
 interface CheckpointCursor {
   createdAt: string;
@@ -43,7 +41,7 @@ function encodeCursor(cursor: CheckpointCursor) {
 
 export default defineAction({
   description:
-    "List metadata for the recoverable checkpoints in one document history group.",
+    "List metadata for the recoverable checkpoints in one History entry of a page, newest first: each change records the page before it (checkpointKind before, unless the entry before it already ends there) and after it. Read one checkpoint's full body with get-document-history-checkpoint.",
   schema: z.object({
     documentId: z.string().min(1).describe("Document ID"),
     groupId: z.string().min(1).describe("History group ID"),
@@ -61,8 +59,14 @@ export default defineAction({
   }),
   http: { method: "GET" },
   readOnly: true,
+  mcpTool: true,
+  mcpAnnotations: {
+    readOnlyHint: true,
+    destructiveHint: false,
+    openWorldHint: false,
+  },
   run: async (args): Promise<DocumentHistoryCheckpointPage> => {
-    const access = await assertAccess("document", args.documentId, "viewer");
+    const access = await assertHistoryAccess(args.documentId);
     const ownerEmail = access.resource.ownerEmail as string;
     const cursor = args.cursor ? decodeCursor(args.cursor) : undefined;
     const checkpointRank = sql<number>`case when ${schema.documentVersions.checkpointKind} = 'after' then 1 else 0 end`;
@@ -75,6 +79,9 @@ export default defineAction({
         checkpointKind: schema.documentVersions.checkpointKind,
         checkpointRank,
         createdAt: schema.documentVersions.createdAt,
+        name: schema.documentVersions.name,
+        namedBy: schema.documentVersions.namedBy,
+        namedAt: schema.documentVersions.namedAt,
       })
       .from(schema.documentVersions)
       .where(
@@ -115,15 +122,7 @@ export default defineAction({
     const pageRows = rows.slice(0, args.limit);
     const last = pageRows[pageRows.length - 1];
     return {
-      checkpoints: pageRows.map((row) => ({
-        id: row.id,
-        documentId: row.documentId,
-        groupId: row.groupId ?? row.id,
-        title: row.title,
-        checkpointKind: (row.checkpointKind ??
-          "legacy") as DocumentHistoryCheckpointKind,
-        createdAt: row.createdAt,
-      })),
+      checkpoints: pageRows.map(documentHistoryCheckpoint),
       hasMore,
       nextCursor:
         hasMore && last

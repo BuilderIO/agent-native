@@ -111,6 +111,7 @@ async function renderChat(
   options: {
     submitFeedback?: AgentTransport["submitFeedback"];
     loadRunUsage?: AgentKitRunUsageLoader;
+    showRunCredits?: boolean;
     events?: AgentEvent[];
     toolCalls?: AgentToolCall[];
     transport?: Partial<AgentTransport>;
@@ -208,6 +209,7 @@ async function renderChat(
         }
         onThreadForked={options.onThreadForked ?? (() => undefined)}
         loadRunUsage={options.loadRunUsage}
+        showRunCredits={options.showRunCredits}
         formatModelName={options.formatModelName}
       >
         <AgentKitChat composer={false} />
@@ -404,22 +406,13 @@ describe("assistant reply toolbar", () => {
       vi.useFakeTimers();
       try {
         await act(async () => {
-          button.dispatchEvent(
-            new PointerEvent("pointermove", {
-              bubbles: true,
-              pointerType: "mouse",
-            }),
-          );
+          button.dispatchEvent(new MouseEvent("mouseenter"));
+          button.dispatchEvent(new MouseEvent("mousemove", { bubbles: true }));
           vi.advanceTimersByTime(1000);
         });
         const name = document.querySelector('[role="tooltip"]')?.textContent;
         await act(async () => {
-          button.dispatchEvent(
-            new PointerEvent("pointerleave", {
-              bubbles: true,
-              pointerType: "mouse",
-            }),
-          );
+          button.dispatchEvent(new MouseEvent("mouseleave"));
           vi.advanceTimersByTime(1000);
         });
         return name;
@@ -483,12 +476,8 @@ describe("assistant reply toolbar", () => {
     vi.useFakeTimers();
     try {
       await act(async () => {
-        good.dispatchEvent(
-          new PointerEvent("pointermove", {
-            bubbles: true,
-            pointerType: "mouse",
-          }),
-        );
+        good.dispatchEvent(new MouseEvent("mouseenter"));
+        good.dispatchEvent(new MouseEvent("mousemove", { bubbles: true }));
         vi.advanceTimersByTime(1000);
       });
     } finally {
@@ -502,16 +491,12 @@ describe("assistant reply toolbar", () => {
   it("shows More as pressed while its actions are open, past its hover fill", async () => {
     const { toolbar } = await renderChat();
     const more = toggle(toolbar("assistant-latest"));
-    const classes = () => more.className.split(/\s+/);
-
-    // The open fill is the toolkit's full accent, the hover fill a lighter one.
-    expect(classes()).toEqual(
-      expect.arrayContaining(["aria-expanded:bg-accent", "hover:bg-accent/60"]),
-    );
-    expect(classes()).not.toContain("hover:bg-accent");
+    expect(more.classList.contains("icon-button")).toBe(true);
+    expect(more.dataset.variant).toBe("ghost");
     expect(more.getAttribute("aria-expanded")).toBe("false");
     await press(more);
     expect(more.getAttribute("aria-expanded")).toBe("true");
+    expect(more.dataset.variant).toBe("soft");
   });
 
   it("swaps the primary set for the secondary set in place and reverts on toggle, Esc, outside press and blur", async () => {
@@ -961,6 +946,68 @@ describe("Worked for run details", () => {
       summary.querySelector(".agentkit-activities-label")?.textContent,
     );
     expect(summary.textContent).not.toContain("credits");
+  });
+
+  it("shows provider cost but no credits when the host turns credits off", async () => {
+    const { container } = await renderChat({
+      showRunCredits: false,
+      loadRunUsage: async () => ({
+        durationMs: 1_000,
+        billing: {
+          providerCostUsd: 0.02,
+          providerCostSource: "reported",
+          builderCredits: 2.5,
+          builderCreditsSource: "estimated",
+          incomplete: false,
+        },
+      }),
+      events: runEvents("run-latest", [...toolWork], latestAnswer),
+    });
+    const work = container.querySelector<HTMLElement>(".agentkit-activities")!;
+    await press(
+      work.querySelector<HTMLButtonElement>(".agentkit-activities-summary")!,
+    );
+    await act(async () => {
+      await Promise.resolve();
+    });
+    const details = work.querySelector<HTMLElement>(".agentkit-run-details")!;
+    const rows = Array.from(
+      details.querySelectorAll(".agentkit-run-details-row"),
+      (row) => row.querySelector("dt")?.textContent,
+    );
+    expect(rows).toEqual(["Cost", "Tool calls", "Model used"]);
+    expect(details.textContent).toContain("$0.02");
+    expect(details.textContent).not.toContain("2.5");
+  });
+
+  it("shows no amount row for a credits-only run when the host turns credits off", async () => {
+    const { container } = await renderChat({
+      showRunCredits: false,
+      loadRunUsage: async () => ({
+        durationMs: 1_000,
+        billing: {
+          providerCostUsd: null,
+          providerCostSource: null,
+          builderCredits: 2.5,
+          builderCreditsSource: "estimated",
+          incomplete: false,
+        },
+      }),
+      events: runEvents("run-latest", [...toolWork], latestAnswer),
+    });
+    const work = container.querySelector<HTMLElement>(".agentkit-activities")!;
+    await press(
+      work.querySelector<HTMLButtonElement>(".agentkit-activities-summary")!,
+    );
+    await act(async () => {
+      await Promise.resolve();
+    });
+    const details = work.querySelector<HTMLElement>(".agentkit-run-details")!;
+    const rows = Array.from(
+      details.querySelectorAll(".agentkit-run-details-row"),
+      (row) => row.querySelector("dt")?.textContent,
+    );
+    expect(rows).toEqual(["Tool calls", "Model used"]);
   });
 
   it("shows Unavailable when usage fails to load and the cost when only cost is known", async () => {

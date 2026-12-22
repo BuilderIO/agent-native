@@ -4,11 +4,10 @@ import {
   useActionMutation,
   useActionQuery,
 } from "@agent-native/core/client/hooks";
+import { useHostChat } from "@agent-native/core/client/host-chat";
 import { useT } from "@agent-native/core/client/i18n";
-import { useLabState } from "@agent-native/core/client/labs";
 import { reportWriteFailure } from "@agent-native/core/client/write-failure";
 import { writeClipboardText } from "@agent-native/toolkit/clipboard";
-import { CLIPS_MEETINGS } from "@shared/labs";
 import {
   IconArrowLeft,
   IconCheck,
@@ -27,7 +26,7 @@ import {
 } from "@tabler/icons-react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Navigate, NavLink, useNavigate, useParams } from "react-router";
+import { NavLink, useNavigate, useParams } from "react-router";
 import { toast } from "sonner";
 
 import { ClipsAvatar } from "@/components/clips-avatar";
@@ -44,6 +43,10 @@ import {
   useDeferredNotesWait,
   withEarlierAudioRemoved,
 } from "@/components/meetings/earlier-audio-notice";
+import {
+  isNotesSetupError,
+  MeetingNotesSetupCard,
+} from "@/components/meetings/meeting-notes-setup-card";
 import { QuickAskSidebar } from "@/components/meetings/quick-ask-sidebar";
 import { ShareMeetingPopover } from "@/components/meetings/share-meeting-dialog";
 import {
@@ -482,7 +485,7 @@ function ActionItemTextEditor({
 
 export default function MeetingDetailRoute() {
   const t = useT();
-  const lab = useLabState(CLIPS_MEETINGS.key);
+  const desktopChat = useHostChat() === "desktop";
   const { meetingId } = useParams<{ meetingId: string }>();
   const navigate = useNavigate();
   const qc = useQueryClient();
@@ -1127,10 +1130,6 @@ export default function MeetingDetailRoute() {
     finalize,
   ]);
 
-  if (lab.isSuccess && !lab.enabled) {
-    return <Navigate replace to="/library" />;
-  }
-
   if (isError && !meeting) {
     return (
       <div className="p-6 max-w-2xl mx-auto w-full">
@@ -1385,7 +1384,10 @@ export default function MeetingDetailRoute() {
         onRemove={handleRemoveEarlierAudio}
       />
 
-      {finalize.isError && (
+      {finalize.isError && isNotesSetupError(finalize.error) && (
+        <MeetingNotesSetupCard onRetry={handleFinalize} />
+      )}
+      {finalize.isError && !isNotesSetupError(finalize.error) && (
         <div className="mb-4 rounded-md border border-destructive/30 bg-destructive/5 px-3 py-2 text-xs text-destructive">
           {(finalize.error as Error)?.message ||
             t("meetingDetail.generateNotesFailed")}
@@ -1567,11 +1569,13 @@ export default function MeetingDetailRoute() {
         </div>
       </div>
 
-      <QuickAskSidebar
-        meetingId={meeting.id}
-        meetingTitle={meeting.title}
-        segments={segments}
-      />
+      {desktopChat ? null : (
+        <QuickAskSidebar
+          meetingId={meeting.id}
+          meetingTitle={meeting.title}
+          segments={segments}
+        />
+      )}
     </div>
   );
 }

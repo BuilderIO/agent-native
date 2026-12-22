@@ -1,16 +1,30 @@
-import { IconX } from "@tabler/icons-react";
+import { useT } from "@agent-native/core/client/i18n";
+import { IconButton } from "@agent-native/toolkit/ui/base-ui/button";
+import {
+  PopoverBody,
+  PopoverHeader,
+  PopoverPopup,
+  PopoverTitle,
+} from "@agent-native/toolkit/ui/base-ui/popover";
+import {
+  PropertyLabel,
+  PropertyRow,
+  PropertyValue,
+} from "@agent-native/toolkit/ui/base-ui/property-list";
+import { Separator } from "@agent-native/toolkit/ui/base-ui/separator";
+import { Cross2Icon } from "@radix-ui/react-icons";
 import { type ComponentProps, type ReactNode } from "react";
 
-import { Button } from "@/components/ui/button";
-import { PopoverContent } from "@/components/ui/popover";
 import { cn } from "@/lib/utils";
+
+import { useInspectorEdgeAnchor } from "./inspector-edge-anchor";
 
 export const INSPECTOR_CONTROL_POPOVER_WIDTH_PX = 256;
 
 export function InspectorControlPopoverContent({
   title,
   icon,
-  titleAccessory,
+  titleControl,
   headerActions,
   onClose,
   children,
@@ -20,11 +34,11 @@ export function InspectorControlPopoverContent({
   side = "left",
   align = "start",
   sideOffset = 8,
-  onFocusOutside,
+  anchor,
 }: {
   title: string;
   icon?: ReactNode;
-  titleAccessory?: ReactNode;
+  titleControl?: ReactNode;
   headerActions?: ReactNode;
   onClose: () => void;
   children: ReactNode;
@@ -34,48 +48,49 @@ export function InspectorControlPopoverContent({
   side?: "top" | "right" | "bottom" | "left";
   align?: "start" | "center" | "end";
   sideOffset?: number;
-  onFocusOutside?: ComponentProps<typeof PopoverContent>["onFocusOutside"];
+  anchor?: ComponentProps<typeof PopoverPopup>["anchor"];
 }) {
+  const t = useT();
+  const { id: popupId, anchor: edgeAnchor } = useInspectorEdgeAnchor();
+  const edgeAnchored = anchor === undefined && side === "left";
   return (
-    <PopoverContent
+    <PopoverPopup
+      id={popupId}
+      anchor={edgeAnchored ? edgeAnchor : anchor}
       side={side}
-      align={align}
-      sideOffset={sideOffset}
-      onFocusOutside={onFocusOutside}
-      className={cn(
-        "w-[min(256px,calc(100vw-2rem))] overflow-hidden rounded-xl border-[var(--design-editor-control-border)] bg-[var(--design-editor-panel-bg)] p-0 text-foreground shadow-xl",
-        className,
-      )}
+      align={edgeAnchored ? "start" : align}
+      sideOffset={edgeAnchored ? 0 : sideOffset}
+      width={`min(${INSPECTOR_CONTROL_POPOVER_WIDTH_PX}px, calc(100vw - 2rem))`}
+      className={className}
     >
-      <div className="grid h-10 grid-cols-[24px_minmax(0,1fr)_auto] items-center gap-2 border-b border-[var(--design-editor-control-border)] px-4">
-        <span className="flex size-6 items-center justify-center text-muted-foreground">
-          {icon}
-        </span>
-        <div className="flex min-w-0 items-center gap-1">
-          <span className="truncate !text-[12px] font-medium">{title}</span>
-          {titleAccessory}
-        </div>
-        <div className="flex items-center gap-1">
-          {headerActions}
-          <Button
-            type="button"
-            variant="ghost"
-            size="icon"
-            className="size-6 rounded-md"
-            aria-label={"Close property controls" /* i18n-ignore */}
-            onClick={onClose}
-          >
-            <IconX className="size-3.5" />
-          </Button>
-        </div>
-      </div>
-      <div className={cn("grid gap-2 p-4", bodyClassName)}>{children}</div>
+      <PopoverHeader
+        icon={titleControl ? undefined : icon}
+        actions={
+          <>
+            {headerActions}
+            <IconButton
+              type="button"
+              variant="ghost"
+              color="gray"
+              aria-label={t("designEditor.close")}
+              onClick={onClose}
+            >
+              <Cross2Icon />
+            </IconButton>
+          </>
+        }
+      >
+        {titleControl ?? <PopoverTitle>{title}</PopoverTitle>}
+      </PopoverHeader>
+      <Separator />
+      <PopoverBody className={bodyClassName}>{children}</PopoverBody>
       {footer ? (
-        <div className="flex min-h-12 items-center border-t border-[var(--design-editor-control-border)] px-4 py-2">
-          {footer}
-        </div>
+        <>
+          <Separator />
+          <div className="popover-footer">{footer}</div>
+        </>
       ) : null}
-    </PopoverContent>
+    </PopoverPopup>
   );
 }
 
@@ -91,21 +106,14 @@ export function InspectorControlField({
   labelClassName?: string;
 }) {
   return (
-    <div
-      className={cn(
-        "design-inspector-popover-field grid min-h-6 items-center gap-2",
-        className,
-      )}
-    >
-      <span
-        className={cn(
-          "truncate !text-[11px] text-muted-foreground",
-          labelClassName,
-        )}
+    <PropertyRow className={className}>
+      <PropertyLabel
+        render={<span />}
+        className={cn("truncate", labelClassName)}
       >
         {label}
-      </span>
-      <div className="min-w-0">{children}</div>
-    </div>
+      </PropertyLabel>
+      <PropertyValue>{children}</PropertyValue>
+    </PropertyRow>
   );
 }

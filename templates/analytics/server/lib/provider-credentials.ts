@@ -2,6 +2,7 @@ import {
   fail,
   isAgentConnectionRequiredError,
 } from "@agent-native/core/action";
+import { isOwnerBoundOAuthProvider } from "@agent-native/core/connections";
 import {
   isProviderApiId,
   resolveProviderApiOAuthAccessToken,
@@ -58,6 +59,7 @@ export interface AnalyticsProviderCredential {
   source: AnalyticsProviderCredentialSource;
   connectionId?: string;
   connectionLabel?: string;
+  accountId?: string;
   scope?: SecretRef["scope"];
   scopeId?: string;
 }
@@ -354,7 +356,7 @@ async function resolveWorkspaceOAuthProviderCredential(
     appId: ANALYTICS_APP_ID,
     provider,
     connectionId: requestedConnectionId,
-    ...(provider === "bigquery"
+    ...(isOwnerBoundOAuthProvider(provider)
       ? { connectionOwnerEmail: options.ctx.userEmail }
       : {}),
     requireConnected: true,
@@ -404,6 +406,7 @@ async function resolveWorkspaceOAuthProviderCredential(
     connectionId: oauth.connectionId ?? resolvedConnection.connection.id,
     connectionLabel:
       oauth.connectionLabel ?? resolvedConnection.connection.label,
+    ...(oauth.accountId ? { accountId: oauth.accountId } : {}),
     ...(connectionOrgId
       ? {
           scope: "org" as const,

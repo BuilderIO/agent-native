@@ -683,6 +683,7 @@ export default {
     monitoring: "Monitoring - Analytics",
     agents: "Admin - Analytics",
     session: "Session Replay - Analytics",
+    sessionReport: "Session Report - Analytics",
     tool: "Tool - Analytics",
     extensions: "Extensions - Analytics",
     overview: "Overview - Analytics",
@@ -776,6 +777,10 @@ export default {
     flagsUnavailable: "Feature flags are unavailable",
     flagsUnreachable:
       "The workspace directory could not be reached. Retry when its connection is available.",
+    verifiedFlagChangeOrg:
+      "Verified at {{time}}: {{flag}} in {{app}} is set to {{availability}} for this organization.",
+    verifiedFlagChangeGlobal:
+      "Verified at {{time}}: {{flag}} in {{app}} is set to {{availability}} for every organization.",
     flagsEmpty: "No workspace apps reported flags",
     flagsEmptyDetail:
       "Registered flags will appear here when connected apps are ready.",
@@ -958,6 +963,10 @@ export default {
     collapseDescription: "Collapse description",
     expandDescription: "Expand description",
     drilldownChartPoints: "Chart points",
+    drilldownMetricAggregateOnly:
+      "This tile has no record query, so this shows the tile's own query result.",
+    chartCsvIncomplete:
+      "Incomplete export: the query returned only part of its rows.",
     drilldownPreviousPage: "Previous page of chart points",
     drilldownNextPage: "Next page of chart points",
     drilldownPageRange: "Showing {{start}}–{{end}} of {{total}}",
@@ -1015,6 +1024,10 @@ export default {
     promoteCustomBlockMessage:
       'Promote the custom block "{{title}}" into reusable native Analytics app code.',
     fullScreen: "Full screen",
+    viewData: "View data",
+    panelViewLabel: "Panel view",
+    chartView: "Chart",
+    dataView: "Data",
     refresh: "Refresh",
     refreshing: "Refreshing...",
     updating: "Updating",
@@ -1045,6 +1058,9 @@ export default {
     exportingToGoogleSheets: "Exporting to Google Sheets...",
     googleSheetsExported: "Exported to Google Sheets",
     openGoogleSheet: "Open sheet",
+    googleSheetsConnectRequired: "Connect Google Sheets to export this panel.",
+    googleSheetsReconnectRequired:
+      "Reconnect Google Sheets to export this panel.",
     googleSheetsExportFailed: "Couldn't export to Google Sheets: {{message}}",
     viewSql: "View SQL",
     dragToReorder: "Drag to reorder",
@@ -1359,7 +1375,7 @@ export default {
     uploadFile: "Upload file",
     googleSheetsExport: "Google Sheets export",
     googleSheetsExportDescription:
-      "Export dashboard reports to Google Sheets through a shared Google connection.",
+      "Export dashboard reports to Google Sheets in your own Google Drive.",
     connected: "Connected",
     googleSheets: "Google Sheets",
     open: "Open",
@@ -1583,6 +1599,13 @@ export default {
     chartTypeFunnel: "Funnel",
     chartTypeHeatmap: "Heatmap",
     chartTypeCallout: "Callout",
+    chartTypeScatter: "Scatter",
+    chartTypeRadar: "Radar",
+    chartTypeRadialBar: "Radial bar",
+    chartTypeTreemap: "Treemap",
+    chartTypeSunburst: "Sunburst",
+    chartTypeSankey: "Sankey",
+    chartTypeWaterfall: "Waterfall",
     chartTypeSection: "Section",
     chartTypeExtension: "Custom visualization",
     failedToSavePanel: "Failed to save panel",
@@ -1937,6 +1960,27 @@ export default {
     emptyStepVisit: "Visit app",
     installSnippetTitle: "Add session replay",
     backToSessions: "Back to sessions",
+    createReport: "Create report",
+    createReportTooltip:
+      "Have the agent write a report on this session: what went wrong, its key moments and how to reproduce it.",
+    createReportMessage: "Write a report on this session.",
+    reportCount: "Reports ({{count}})",
+    reportsUnavailable: "Reports unavailable",
+    reportNeedsLab: "Session reports are part of the Sessions triage Lab.",
+    reportNotFound: "This report doesn't exist, or it isn't shared with you.",
+    reportLoadFailed: "Couldn't load this report: {{message}}",
+    reportBackToSession: "Back to session",
+    reportTitleLabel: "Report title",
+    reportSummaryLabel: "Summary",
+    reportSummaryPlaceholder: "What went wrong, and why",
+    reportKeyMoments: "Key moments",
+    reportReproSteps: "Steps to reproduce",
+    reportErrorIssue: "Error issue",
+    reportCommit: "Commit",
+    reportNoCommit: "The session reported no commit",
+    reportSaveFailed: "Couldn't save the report: {{message}}",
+    reportDelete: "Delete report",
+    reportDeleteTitle: "Delete this report? Its agent links stop working.",
     copyForAgent: "Copy for agent",
     copyForAgentTooltip:
       "Copy a temporary private link an agent can use to inspect this replay.",
@@ -2168,6 +2212,12 @@ export default {
   semanticLayer: {
     addDefinition: "Add definition",
     adminOnlyNote: "Only organization admins can change definitions.",
+    dbtEmpty: "No dbt metrics yet.",
+    dbtLoadFailed: "Couldn't load dbt metrics. Try again.",
+    dbtNotConnected:
+      "Connect dbt Cloud in Settings › Integrations to list its metrics here.",
+    dbtPartial: "Some dbt metrics couldn't be read.",
+    dbtSection: "dbt Semantic Layer",
     definitionsSection: "Definitions",
     edit: "Edit",
     editNamed: "Edit {{name}}",
@@ -2217,12 +2267,7 @@ export default {
     scheduleFailed: "The schedule could not be saved.",
     saving: "Saving…",
     saveSchedule: "Save schedule",
-    dbtRepository: "dbt repository",
-    repository: "Repository",
-    repositoryReadFailed: "The repository could not be loaded.",
     notSet: "Not set",
-    saveRepository: "Save repository",
-    repositoryFailed: "The repository could not be saved.",
     runRunning: "Running",
     runSucceeded: "Succeeded",
     runFailed: "Failed",
@@ -2234,6 +2279,15 @@ export default {
     noRuns: "No index builds have run yet.",
     dictionary: "Dictionary",
     dbtStatus: "Status",
+    dbtMcp: "dbt MCP",
+    dbtMcpEndpoint: "Endpoint",
+    dbtMcpAvailable: "Available to the agent",
+    dbtMcpUnavailable: "Not available",
+    dbtMcpNeedsConnection: "Needs a working Semantic Layer connection.",
+    dbtMcpUnsupportedHost:
+      "The Semantic Layer URL doesn’t name a dbt Cloud account host.",
+    dbtMcpSeveralConnections:
+      "Several dbt connections are granted to Analytics, so the agent can’t tell which account’s MCP to use. Keep one.",
     dbtEnvironmentId: "Environment ID",
     dbtEnvironmentPlaceholder: "Example: 123456",
     dbtSemanticLayerUrl: "Semantic Layer base URL",
@@ -2243,11 +2297,20 @@ export default {
     dbtDisabled: "Disabled",
     dbtAdminOnly: "Only organization admins can change this connection.",
     dbtReadFailed: "The dbt connection could not be loaded.",
+    dbtConnectionRestricted:
+      "Analytics has a dbt connection limited to other people, so you cannot see or change it here. An admin can change its access in the workspace's connection settings.",
     dbtSeveralConnections:
       "Several dbt connections are granted to Analytics, so this panel cannot edit one of them. Remove the extra connections in Settings → Integrations to keep one.",
     dbtSave: "Save connection",
     dbtChecking: "Checking",
     dbtSaveFailed: "The dbt connection could not be saved.",
+    dbtDisconnect: "Disconnect",
+    dbtDisconnectTitle: "Disconnect dbt Cloud?",
+    dbtDisconnectDescription:
+      "Analytics stops using this dbt account, and the organization’s dbt token is removed unless another app’s dbt connection still uses it. To use a different dbt account, set it up again afterward.",
+    dbtDisconnectFailed: "dbt Cloud could not be disconnected.",
+    dbtTokenCleanupFailed:
+      "dbt Cloud is disconnected, but its saved token could not be removed. Disconnect again to remove it.",
   },
   dataNotes: {
     since: "Since {{date}}",
@@ -2259,6 +2322,15 @@ export default {
     addedBy: "Added by {{email}}",
     more: "+{{count}} more",
     flagLabel: "Data notes",
+  },
+  citedIn: {
+    menu: "Cited in",
+    menuTooltip: "Content pages with charts from this dashboard",
+    empty: "No Content pages you can open hold charts from this dashboard yet",
+    unavailable:
+      "Couldn't reach Content to list these pages. Try again in a minute.",
+    untitledPage: "Untitled",
+    more: "Content checked only the most recently edited pages, so there may be more.",
   },
   annotations: {
     menu: "Annotations",
