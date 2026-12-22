@@ -6785,7 +6785,7 @@ const reports: Partial<Record<string, Report>> = {
         sources: [
           {
             label: "Hacker News",
-            counts: [10, 11, 11],
+            counts: [21, 14, 15],
           },
         ],
         takeaway:
@@ -7026,7 +7026,7 @@ const reports: Partial<Record<string, Report>> = {
           },
           {
             label: "Steam",
-            counts: [9, 8, 11],
+            counts: [10, 11, 19],
           },
         ],
         takeaway:

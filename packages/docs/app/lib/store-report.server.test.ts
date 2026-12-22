@@ -145,10 +145,11 @@ it("counts each product sample once, while keeping issue-only feedback out of th
     // oracle-change: The music samples add six positive, seven mixed and two negative reports.
     // oracle-change: 66 Mac App Store reviews of OmniGraffle add 23 positive, 15 mixed and 28 negative reports.
     // oracle-change: Twelve more Painter accounts add three positive, two mixed and seven negative reports.
-    reports: 11223,
-    positive: 3048,
-    mixed: 2190,
-    negative: 5985,
+    // oracle-change: 18 SolidWorks and 12 Painter reports add 12 positive, six mixed and 12 negative accounts.
+    reports: 11253,
+    positive: 3060,
+    mixed: 2196,
+    negative: 5997,
   });
   for (const row of [overall, ...categories])
     expect(row.positive + row.mixed + row.negative).toBe(row.reports);
@@ -359,7 +360,8 @@ it("splits the eligible feedback by forum without counting recurring products tw
       // oracle-change: Four of five additional Pixelmator Pro accounts on Hacker News were positive.
       // oracle-change: Three of five new Hacker News reports about Lightroom were positive.
       // oracle-change: Two Conductor reports on Hacker News include one positive.
-      original: { positive: 1312, total: 3106 },
+      // oracle-change: Eleven of the 18 new SolidWorks reports on Hacker News were positive.
+      original: { positive: 1323, total: 3124 },
       // oracle-change: One new StackEdit report counts once across the Notion and Typora guides.
       // oracle-change: 156 additional Ghostty Hacker News reports count on the alternative side, including 61 positive.
       // oracle-change: Seven new Squoosh comments include six positive.
