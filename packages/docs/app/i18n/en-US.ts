@@ -1043,14 +1043,19 @@ const enUS = {
     title: "Build your own app",
     intro:
       "The Agent-Native framework is free, open-source code for building web apps that people and AI agents can use and change together.",
-    start: "Start building",
-    ordersCaption: "Cake Orders, a bakery’s app made with the framework",
+    audience:
+      "For developers, and for anyone who builds with Claude Code, Codex or Cursor.",
+    start: "Create an app",
+    ordersCaption: "Cake Orders, a sample app made with the framework",
     ordersAlt:
       "Saturday’s cake orders in three columns: To bake, Decorating and Ready for pickup.",
     ordersPhoneAlt: "The same cake orders on a phone.",
     waysTitle: "Three ways to get the app you want",
+    waysBody:
+      "Store apps and mods open in our desktop app. What you build with the framework is your own web app, and it opens in any browser.",
     appsTitle: "Get an app",
-    appsBody: "Ready to use. Most are existing open-source projects.",
+    appsBody:
+      "Ready to use. Most are existing open-source projects, not made with this framework.",
     modsTitle: "Mod an app",
     modsBody: "Change how your copy of an app looks or works.",
     buildTitle: "Build an app",
@@ -1058,7 +1063,7 @@ const enUS = {
       "Start your own with this framework, for you, your team or your customers.",
     changeTitle: "Change it once, for everyone",
     changeBody:
-      "Tell your AI agent what to change. It updates the screens and the data behind them. Once you put the new version online, everyone who uses your app has it, on their phones too.",
+      "Every app comes with a guide that shows coding agents how it’s built. This one request changed the screens, the database and what the app’s agent can do. Put the new version online and everyone has it, on their phones too.",
     changeAsk: "Add allergies to every order and warn the kitchen.",
     before: "Before",
     after: "After",
@@ -1070,7 +1075,7 @@ const enUS = {
     afterPhoneAlt: "The allergy warnings on a phone.",
     agentsTitle: "Your AI agent can use it too",
     agentsBody:
-      "Let Claude, ChatGPT, Codex or Cursor do what you do in your app. You choose what they’re allowed to do, and you both work with the same data.",
+      "Ask in the app’s own chat, or from Claude, ChatGPT, Codex or Cursor. You choose what they’re allowed to do, and they work with the same data you see.",
     youPress: "Press the arrow",
     youPressAlt:
       "The lemon birthday cake order with an arrow that moves it to the next column.",
@@ -1082,6 +1087,9 @@ const enUS = {
     sameResult: "The order moves",
     sameResultAlt:
       "The cake orders board with the lemon birthday cake now under Ready for pickup.",
+    codeTitle: "One action runs both",
+    codeBody:
+      "You write each thing your app can do once, as an action. The button runs this code, and so does the agent, with the same rules.",
     builtTitle: "Apps built with Agent-Native",
     builtBody:
       "We made these four with the framework. Open one and look around.",
@@ -1089,11 +1097,10 @@ const enUS = {
     early: "Early build",
     startTitle: "Start your app",
     startBody:
-      "You get a working app on your computer in a few minutes. The code is yours.",
+      "You get a working app on your computer in a few minutes, with all of this already in it. The code is yours.",
     withAgent: "Ask your AI agent",
     prompt:
       "Follow https://www.agent-native.com/docs/create-with-an-agent/ to create and start an Agent-Native app. Then ask me what it should do, and build it with me.",
-    copyPrompt: "Copy prompt",
     withAgentNote:
       "Paste this into Claude Code, Codex, Cursor or another agent that can run commands.",
     withTerminal: "Or use the terminal",
@@ -1101,7 +1108,6 @@ const enUS = {
     linkStart: "Getting started",
     linkDeploy: "Put it online",
     copy: "Copy",
-    includedTitle: "Already included",
     included: {
       signIn: "Sign-in",
       teams: "Teams",

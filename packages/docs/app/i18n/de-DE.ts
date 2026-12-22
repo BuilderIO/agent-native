@@ -1039,6 +1039,84 @@ const deDE = {
       "Beschreiben Sie, was vor diesem Docs-Fehler passiert ist.",
     openGitHubIssue: "GitHub-Issue öffnen",
   },
+  frameworkPage: {
+    metaTitle: "Agent-Native Framework: Baue deine eigene App",
+    title: "Baue deine eigene App",
+    intro:
+      "Das Agent-Native Framework ist kostenloser Open-Source-Code für Web-Apps, die Menschen und KI-Agenten gemeinsam nutzen und verändern können.",
+    audience:
+      "Für Entwickler und für alle, die mit Claude Code, Codex oder Cursor bauen.",
+    start: "App erstellen",
+    ordersCaption: "Cake Orders, eine mit dem Framework gebaute Beispiel-App",
+    ordersAlt:
+      "Die Tortenbestellungen für Samstag in drei Spalten: To bake, Decorating und Ready for pickup.",
+    ordersPhoneAlt: "Dieselben Tortenbestellungen auf einem Smartphone.",
+    waysTitle: "Drei Wege zur App, die du willst",
+    waysBody:
+      "Apps und Mods aus dem Store öffnest du in unserer Desktop-App. Was du mit dem Framework baust, ist deine eigene Web-App, und sie läuft in jedem Browser.",
+    appsTitle: "App holen",
+    appsBody:
+      "Sofort einsatzbereit. Die meisten sind bestehende Open-Source-Projekte, die nicht mit diesem Framework gebaut sind.",
+    modsTitle: "App modden",
+    modsBody: "Ändere, wie deine Kopie einer App aussieht oder funktioniert.",
+    buildTitle: "App bauen",
+    buildBody:
+      "Starte deine eigene mit diesem Framework, für dich, dein Team oder deine Kunden.",
+    changeTitle: "Einmal ändern, für alle",
+    changeBody:
+      "Jede App enthält eine Anleitung, die Coding-Agenten zeigt, wie sie aufgebaut ist. Diese eine Bitte hat die Oberfläche, die Datenbank und die Fähigkeiten des App-Agenten geändert. Stell die neue Version online, und alle haben sie, auch auf dem Smartphone.",
+    changeAsk: "Ergänze bei jeder Bestellung Allergien und warne die Küche.",
+    before: "Vorher",
+    after: "Nachher",
+    beforeAlt: "Eine Bestellkarte mit Torte, Kundin, Abholzeit und Portionen.",
+    afterAlt: "Dieselbe Bestellkarte, jetzt mit einer roten Allergiewarnung.",
+    afterDesktopAlt:
+      "Die Bestellübersicht mit einer Allergiezeile bei jeder Bestellung.",
+    afterPhoneAlt: "Die Allergiewarnungen auf einem Smartphone.",
+    agentsTitle: "Dein KI-Agent kann sie auch benutzen",
+    agentsBody:
+      "Frag im Chat der App oder über Claude, ChatGPT, Codex oder Cursor. Du bestimmst, was sie dürfen, und sie arbeiten mit denselben Daten, die du siehst.",
+    youPress: "Auf den Pfeil drücken",
+    youPressAlt:
+      "Die Bestellung der Zitronentorte mit einem Pfeil, der sie in die nächste Spalte verschiebt.",
+    youAsk: "Oder Claude bitten",
+    moveAsk:
+      "Priya hat gerade angerufen. Ihre Zitronentorte ist fertig, also markiere sie als abholbereit.",
+    moveReply:
+      "Ich habe Priyas Zitronentorte von „Decorating“ nach „Ready“ verschoben. Sie reicht für 16 Personen und wird um 11:00 Uhr abgeholt. In der Bestellung steht eine Nussallergie, das solltest du bei der Abholung erwähnen.",
+    sameResult: "Die Bestellung wandert weiter",
+    sameResultAlt:
+      "Die Bestellübersicht mit der Zitronentorte jetzt unter „Ready for pickup“.",
+    codeTitle: "Eine Aktion für beides",
+    codeBody:
+      "Du schreibst alles, was deine App kann, einmal als Aktion. Der Button führt diesen Code aus und der Agent auch, nach denselben Regeln.",
+    builtTitle: "Apps, die mit Agent-Native gebaut sind",
+    builtBody:
+      "Diese vier haben wir mit dem Framework gebaut. Öffne eine und sieh dich um.",
+    live: "Live",
+    early: "Frühe Version",
+    startTitle: "Starte deine App",
+    startBody:
+      "In wenigen Minuten läuft eine App auf deinem Computer, in der all das schon steckt. Der Code gehört dir.",
+    withAgent: "Bitte deinen KI-Agenten",
+    prompt:
+      "Folge https://www.agent-native.com/docs/create-with-an-agent/, um eine Agent-Native-App zu erstellen und zu starten. Frag mich dann, was sie können soll, und baue sie mit mir.",
+    withAgentNote:
+      "Füge das in Claude Code, Codex, Cursor oder einen anderen Agenten ein, der Befehle ausführen kann.",
+    withTerminal: "Oder nutze das Terminal",
+    withTerminalNote: "Du brauchst Node.js 22.22 oder neuer und pnpm.",
+    linkStart: "Erste Schritte",
+    linkDeploy: "Online stellen",
+    copy: "Kopieren",
+    included: {
+      signIn: "Anmeldung",
+      teams: "Teams",
+      sharing: "Teilen und Berechtigungen",
+      database: "Deine eigene Datenbank",
+      chat: "Ein Chat mit dem Agenten der App",
+      schedules: "Geplante Aufgaben für Agenten",
+    },
+  },
   home: {
     hero: {
       titleLine1: "Das Framework für",

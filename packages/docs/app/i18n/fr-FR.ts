@@ -1053,6 +1053,88 @@ const frFR = {
       "Décrivez ce qui s'est passé avant cette erreur de Docs.",
     openGitHubIssue: "Ouvrir une issue GitHub",
   },
+  frameworkPage: {
+    metaTitle: "Framework Agent-Native : crée ta propre application",
+    title: "Crée ta propre application",
+    intro:
+      "Le framework Agent-Native est du code gratuit et open source pour créer des applications web que les gens et les agents IA peuvent utiliser et modifier ensemble.",
+    audience:
+      "Pour les développeurs, et pour tous ceux qui créent avec Claude Code, Codex ou Cursor.",
+    start: "Créer une application",
+    ordersCaption:
+      "Cake Orders, une application d’exemple créée avec le framework",
+    ordersAlt:
+      "Les commandes de gâteaux du samedi en trois colonnes : To bake, Decorating et Ready for pickup.",
+    ordersPhoneAlt: "Les mêmes commandes de gâteaux sur un téléphone.",
+    waysTitle: "Trois façons d’avoir l’application que tu veux",
+    waysBody:
+      "Les applications et les mods de la Boutique s’ouvrent dans notre application de bureau. Ce que tu crées avec le framework est ta propre application web, et elle s’ouvre dans n’importe quel navigateur.",
+    appsTitle: "Obtenir une application",
+    appsBody:
+      "Prête à l’emploi. La plupart sont des projets open source existants, qui n’ont pas été créés avec ce framework.",
+    modsTitle: "Modder une application",
+    modsBody:
+      "Change l’apparence ou le fonctionnement de ta copie d’une application.",
+    buildTitle: "Créer une application",
+    buildBody:
+      "Lance la tienne avec ce framework, pour toi, ton équipe ou tes clients.",
+    changeTitle: "Un seul changement, pour tout le monde",
+    changeBody:
+      "Chaque application contient un guide qui montre aux agents de code comment elle est faite. Cette seule demande a changé les écrans, la base de données et ce que l’agent de l’application sait faire. Mets la nouvelle version en ligne et tout le monde l’a, sur son téléphone aussi.",
+    changeAsk: "Ajoute les allergies à chaque commande et préviens la cuisine.",
+    before: "Avant",
+    after: "Après",
+    beforeAlt:
+      "Une fiche de commande avec le gâteau, la cliente, l’heure de retrait et le nombre de parts.",
+    afterAlt: "La même fiche, maintenant avec une alerte d’allergie rouge.",
+    afterDesktopAlt:
+      "Le tableau des commandes avec une ligne d’allergies sur chaque commande.",
+    afterPhoneAlt: "Les alertes d’allergie sur un téléphone.",
+    agentsTitle: "Ton agent IA peut s’en servir aussi",
+    agentsBody:
+      "Demande dans le chat de l’application, ou depuis Claude, ChatGPT, Codex ou Cursor. Tu choisis ce qu’ils ont le droit de faire, et ils travaillent sur les mêmes données que toi.",
+    youPress: "Appuie sur la flèche",
+    youPressAlt:
+      "La commande du gâteau au citron avec une flèche qui la fait passer à la colonne suivante.",
+    youAsk: "Ou demande à Claude",
+    moveAsk:
+      "Priya vient d’appeler. Son gâteau au citron est terminé, marque-le comme prêt à être retiré.",
+    moveReply:
+      "J’ai fait passer le gâteau d’anniversaire au citron de Priya de « Decorating » à « Ready ». Il est prévu pour 16 personnes et le retrait est à 11 h. La commande signale une allergie aux fruits à coque, pense à le mentionner au moment du retrait.",
+    sameResult: "La commande avance",
+    sameResultAlt:
+      "Le tableau des commandes avec le gâteau au citron maintenant sous « Ready for pickup ».",
+    codeTitle: "Une seule action pour les deux",
+    codeBody:
+      "Tu écris une seule fois chaque chose que ton application sait faire, sous forme d’action. Le bouton exécute ce code, et l’agent aussi, avec les mêmes règles.",
+    builtTitle: "Des applications créées avec Agent-Native",
+    builtBody:
+      "Nous avons créé ces quatre-là avec le framework. Ouvre-en une et regarde.",
+    live: "Disponible",
+    early: "Version préliminaire",
+    startTitle: "Lance ton application",
+    startBody:
+      "En quelques minutes, tu as une application qui fonctionne sur ton ordinateur, avec tout cela déjà dedans. Le code est à toi.",
+    withAgent: "Demande à ton agent IA",
+    prompt:
+      "Suis https://www.agent-native.com/docs/create-with-an-agent/ pour créer et démarrer une application Agent-Native. Demande-moi ensuite ce qu’elle doit faire, puis crée-la avec moi.",
+    withAgentNote:
+      "Colle ce texte dans Claude Code, Codex, Cursor ou un autre agent capable d’exécuter des commandes.",
+    withTerminal: "Ou utilise le terminal",
+    withTerminalNote:
+      "Il te faut Node.js 22.22 ou une version ultérieure, et pnpm.",
+    linkStart: "Premiers pas",
+    linkDeploy: "Mettre en ligne",
+    copy: "Copier",
+    included: {
+      signIn: "Connexion",
+      teams: "Équipes",
+      sharing: "Partage et autorisations",
+      database: "Ta propre base de données",
+      chat: "Un chat avec l’agent de l’application",
+      schedules: "Tâches d’agent planifiées",
+    },
+  },
   home: {
     hero: {
       titleLine1: "Le framework pour",

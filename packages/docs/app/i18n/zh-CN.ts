@@ -929,6 +929,77 @@ const zhCN = {
     feedbackPlaceholder: "描述此 Docs 错误出现前发生了什么。",
     openGitHubIssue: "打开 GitHub issue",
   },
+  frameworkPage: {
+    metaTitle: "Agent-Native 框架：构建你自己的应用",
+    title: "构建你自己的应用",
+    intro:
+      "Agent-Native 框架是免费的开源代码，用来构建人和 AI 智能体可以一起使用、一起修改的网页应用。",
+    audience:
+      "面向开发者，也面向所有用 Claude Code、Codex 或 Cursor 做开发的人。",
+    start: "创建应用",
+    ordersCaption: "Cake Orders，用这个框架制作的示例应用",
+    ordersAlt:
+      "周六的蛋糕订单，分为 To bake、Decorating 和 Ready for pickup 三列。",
+    ordersPhoneAlt: "手机上显示的同一批蛋糕订单。",
+    waysTitle: "获得理想应用的三种方式",
+    waysBody:
+      "商店里的应用和模组在我们的桌面应用中打开。你用这个框架构建的是自己的网页应用，在任何浏览器中都能打开。",
+    appsTitle: "获取应用",
+    appsBody: "开箱即用。大多数是已有的开源项目，并非用这个框架制作。",
+    modsTitle: "用模组修改应用",
+    modsBody: "改变你自己那份应用的外观或操作方式。",
+    buildTitle: "构建应用",
+    buildBody: "用这个框架为自己、团队或客户打造应用。",
+    changeTitle: "改一次，人人可用",
+    changeBody:
+      "每个应用都自带一份指南，告诉编程智能体它是如何构建的。这一句请求就改动了界面、数据库和应用智能体能做的事。把新版本发布上线，每个人就都能用上，手机上也一样。",
+    changeAsk: "给每个订单加上过敏信息，并提醒厨房。",
+    before: "修改前",
+    after: "修改后",
+    beforeAlt: "一张订单卡片，显示蛋糕、顾客、取货时间和份数。",
+    afterAlt: "同一张订单卡片，现在带有红色过敏警告。",
+    afterDesktopAlt: "每个订单都带有过敏信息的蛋糕订单看板。",
+    afterPhoneAlt: "手机上显示的过敏警告。",
+    agentsTitle: "你的 AI 智能体也能使用它",
+    agentsBody:
+      "可以在应用自带的聊天中提出，也可以通过 Claude、ChatGPT、Codex 或 Cursor。由你决定它们能做什么，它们使用的数据和你看到的一样。",
+    youPress: "点击箭头",
+    youPressAlt: "柠檬生日蛋糕订单，带有移到下一列的箭头。",
+    youAsk: "或者让 Claude 来做",
+    moveAsk: "Priya 刚打来电话。她的柠檬蛋糕做好了，请标记为可以取货。",
+    moveReply:
+      "我已把 Priya 的柠檬生日蛋糕从“Decorating”移到“Ready”。蛋糕可供 16 人食用，取货时间是 11:00。订单注明了坚果过敏，取货时最好提醒一下。",
+    sameResult: "订单随之移动",
+    sameResultAlt: "蛋糕订单看板，柠檬生日蛋糕现在位于“Ready for pickup”下。",
+    codeTitle: "一个操作，两种用法",
+    codeBody:
+      "应用能做的每件事，你只需写一次，写成一个操作。按钮运行这段代码，智能体也运行它，规则相同。",
+    builtTitle: "用 Agent-Native 构建的应用",
+    builtBody: "这四个应用是我们用这个框架制作的。打开一个看看吧。",
+    live: "已上线",
+    early: "早期版本",
+    startTitle: "开始做你的应用",
+    startBody:
+      "几分钟内，你的电脑上就会有一个能运行的应用，以上这些都已包含在内。代码归你所有。",
+    withAgent: "让你的 AI 智能体来做",
+    prompt:
+      "按照 https://www.agent-native.com/docs/create-with-an-agent/ 创建并启动一个 Agent-Native 应用。然后问我它应该做什么，并和我一起构建。",
+    withAgentNote:
+      "粘贴到 Claude Code、Codex、Cursor 或其他能运行命令的智能体中。",
+    withTerminal: "或者使用终端",
+    withTerminalNote: "你需要 Node.js 22.22 或更高版本，以及 pnpm。",
+    linkStart: "快速入门",
+    linkDeploy: "发布上线",
+    copy: "复制",
+    included: {
+      signIn: "登录",
+      teams: "团队",
+      sharing: "共享和权限",
+      database: "你自己的数据库",
+      chat: "与应用的智能体聊天",
+      schedules: "定时智能体任务",
+    },
+  },
   home: {
     hero: {
       titleLine1: "面向",

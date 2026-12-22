@@ -933,6 +933,77 @@ const messages = {
     feedbackPlaceholder: "描述此 Docs 錯誤出現前發生了什麼。",
     openGitHubIssue: "開啟 GitHub issue",
   },
+  frameworkPage: {
+    metaTitle: "Agent-Native 框架：打造你自己的應用程式",
+    title: "打造你自己的應用程式",
+    intro:
+      "Agent-Native 框架是免費的開源程式碼，用來打造人和 AI 代理程式可以一起使用、一起修改的網頁應用程式。",
+    audience:
+      "適合開發者，也適合所有用 Claude Code、Codex 或 Cursor 開發的人。",
+    start: "建立應用程式",
+    ordersCaption: "Cake Orders，用這個框架製作的範例應用程式",
+    ordersAlt:
+      "週六的蛋糕訂單，分為 To bake、Decorating 和 Ready for pickup 三欄。",
+    ordersPhoneAlt: "手機上顯示的同一批蛋糕訂單。",
+    waysTitle: "取得理想應用程式的三種方式",
+    waysBody:
+      "商店裡的應用程式和模組會在我們的桌面應用程式中開啟。你用這個框架打造的是自己的網頁應用程式，在任何瀏覽器中都能開啟。",
+    appsTitle: "取得應用程式",
+    appsBody: "立即可用。大多數是既有的開源專案，並非用這個框架製作。",
+    modsTitle: "用模組修改應用程式",
+    modsBody: "改變你自己那份應用程式的外觀或操作方式。",
+    buildTitle: "打造應用程式",
+    buildBody: "用這個框架為自己、團隊或客戶打造應用程式。",
+    changeTitle: "改一次，人人都有",
+    changeBody:
+      "每個應用程式都附有一份指南，告訴程式設計代理程式它是如何打造的。這一句請求就改動了畫面、資料庫和應用程式的代理程式能做的事。把新版本發布上線，每個人就都能用到，手機上也一樣。",
+    changeAsk: "在每筆訂單加上過敏資訊，並提醒廚房。",
+    before: "修改前",
+    after: "修改後",
+    beforeAlt: "一張訂單卡片，顯示蛋糕、顧客、取貨時間和份數。",
+    afterAlt: "同一張訂單卡片，現在帶有紅色過敏警告。",
+    afterDesktopAlt: "每筆訂單都帶有過敏資訊的蛋糕訂單看板。",
+    afterPhoneAlt: "手機上顯示的過敏警告。",
+    agentsTitle: "你的 AI 代理程式也能使用",
+    agentsBody:
+      "可以在應用程式內建的聊天中提出，也可以透過 Claude、ChatGPT、Codex 或 Cursor。由你決定它們能做什麼，它們使用的資料和你看到的一樣。",
+    youPress: "按下箭頭",
+    youPressAlt: "檸檬生日蛋糕訂單，帶有移到下一欄的箭頭。",
+    youAsk: "或者請 Claude 來做",
+    moveAsk: "Priya 剛打電話來。她的檸檬蛋糕做好了，請標記為可以取貨。",
+    moveReply:
+      "我已把 Priya 的檸檬生日蛋糕從「Decorating」移到「Ready」。蛋糕可供 16 人享用，取貨時間是 11:00。訂單註明了堅果過敏，取貨時最好提醒一下。",
+    sameResult: "訂單隨之移動",
+    sameResultAlt: "蛋糕訂單看板，檸檬生日蛋糕現在位於「Ready for pickup」下。",
+    codeTitle: "一個動作，兩種用法",
+    codeBody:
+      "應用程式能做的每件事，你只需寫一次，寫成一個動作。按鈕會執行這段程式碼，代理程式也會，規則相同。",
+    builtTitle: "用 Agent-Native 打造的應用程式",
+    builtBody: "這四個應用程式是我們用這個框架製作的。打開一個看看吧。",
+    live: "已上線",
+    early: "早期版本",
+    startTitle: "開始做你的應用程式",
+    startBody:
+      "幾分鐘內，你的電腦上就會有一個能運作的應用程式，以上這些都已包含在內。程式碼歸你所有。",
+    withAgent: "請你的 AI 代理程式來做",
+    prompt:
+      "依照 https://www.agent-native.com/docs/create-with-an-agent/ 建立並啟動一個 Agent-Native 應用程式。然後問我它應該做什麼，並和我一起打造。",
+    withAgentNote:
+      "貼到 Claude Code、Codex、Cursor 或其他能執行指令的代理程式中。",
+    withTerminal: "或者使用終端機",
+    withTerminalNote: "你需要 Node.js 22.22 或更新版本，以及 pnpm。",
+    linkStart: "快速入門",
+    linkDeploy: "發布上線",
+    copy: "複製",
+    included: {
+      signIn: "登入",
+      teams: "團隊",
+      sharing: "共用和權限",
+      database: "你自己的資料庫",
+      chat: "與應用程式的代理程式聊天",
+      schedules: "排程代理程式工作",
+    },
+  },
   home: {
     hero: {
       titleLine1: "面向",

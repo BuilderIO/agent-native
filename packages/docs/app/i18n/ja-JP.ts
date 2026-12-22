@@ -1012,6 +1012,81 @@ const jaJP = {
       "この Docs エラーの直前に起きたことを説明してください。",
     openGitHubIssue: "GitHub issue を開く",
   },
+  frameworkPage: {
+    metaTitle: "Agent-Native フレームワーク：自分のアプリを作ろう",
+    title: "自分のアプリを作ろう",
+    intro:
+      "Agent-Native フレームワークは、人と AI エージェントが一緒に使い、変えていける Web アプリを作るための、無料のオープンソースコードです。",
+    audience: "開発者の方にも、Claude Code、Codex、Cursor で作る方にも。",
+    start: "アプリを作成",
+    ordersCaption: "Cake Orders：このフレームワークで作ったサンプルアプリ",
+    ordersAlt:
+      "土曜日のケーキの注文。To bake、Decorating、Ready for pickup の 3 列に並んでいます。",
+    ordersPhoneAlt: "同じケーキの注文をスマートフォンで表示した画面。",
+    waysTitle: "ほしいアプリを手に入れる 3 つの方法",
+    waysBody:
+      "ストアのアプリと Mod は、デスクトップアプリで開きます。このフレームワークで作るのは自分だけの Web アプリで、どのブラウザでも開けます。",
+    appsTitle: "アプリを入手する",
+    appsBody:
+      "すぐに使えます。ほとんどは既存のオープンソースプロジェクトで、このフレームワークで作られたものではありません。",
+    modsTitle: "アプリを Mod で変える",
+    modsBody: "手元のアプリの見た目や動作を変えられます。",
+    buildTitle: "アプリを作る",
+    buildBody:
+      "自分、チーム、お客さまのためのアプリを、このフレームワークで作れます。",
+    changeTitle: "一度変えれば、全員に届く",
+    changeBody:
+      "どのアプリにも、作りをコーディングエージェントに伝えるガイドが付いています。この 1 つの依頼で、画面、データベース、アプリのエージェントができることが変わりました。新しいバージョンを公開すれば、スマートフォンも含めて全員に届きます。",
+    changeAsk: "すべての注文にアレルギーを追加して、厨房に警告して。",
+    before: "変更前",
+    after: "変更後",
+    beforeAlt: "ケーキ、お客さま、受け取り時間、人数が書かれた注文カード。",
+    afterAlt: "同じ注文カードに、赤いアレルギー警告が付いた状態。",
+    afterDesktopAlt: "すべての注文にアレルギーの行が付いた注文ボード。",
+    afterPhoneAlt: "スマートフォンで見たアレルギー警告。",
+    agentsTitle: "AI エージェントも使えます",
+    agentsBody:
+      "アプリ内のチャットでも、Claude、ChatGPT、Codex、Cursor からでも頼めます。何を許可するかは自分で選べ、あなたが見ているのと同じデータを扱います。",
+    youPress: "矢印を押す",
+    youPressAlt: "次の列へ移す矢印が付いた、レモンのバースデーケーキの注文。",
+    youAsk: "または Claude に頼む",
+    moveAsk:
+      "Priya さんから電話がありました。レモンケーキは完成しているので、受け取り可能にしてください。",
+    moveReply:
+      "Priya さんのレモンのバースデーケーキを「Decorating」から「Ready」に移しました。16 人分で、受け取りは 11:00 です。注文にナッツアレルギーの記載があるので、受け取りのときに伝えるとよいでしょう。",
+    sameResult: "注文が移動する",
+    sameResultAlt:
+      "レモンのバースデーケーキが「Ready for pickup」に移った注文ボード。",
+    codeTitle: "1 つのアクションが両方を動かす",
+    codeBody:
+      "アプリにできることを、アクションとして一度だけ書きます。ボタンもエージェントも、同じルールでこのコードを実行します。",
+    builtTitle: "Agent-Native で作られたアプリ",
+    builtBody:
+      "この 4 つは、私たちがこのフレームワークで作りました。開いて見てみてください。",
+    live: "公開中",
+    early: "早期ビルド",
+    startTitle: "アプリを作り始める",
+    startBody:
+      "数分で、これらがすべて入ったアプリが自分のパソコンで動きます。コードはあなたのものです。",
+    withAgent: "AI エージェントに頼む",
+    prompt:
+      "https://www.agent-native.com/docs/create-with-an-agent/ に従って Agent-Native アプリを作成し、起動してください。そのあと、何をするアプリにしたいかを私に聞いて、一緒に作ってください。",
+    withAgentNote:
+      "Claude Code、Codex、Cursor など、コマンドを実行できるエージェントに貼り付けてください。",
+    withTerminal: "またはターミナルを使う",
+    withTerminalNote: "Node.js 22.22 以降と pnpm が必要です。",
+    linkStart: "はじめに",
+    linkDeploy: "公開する",
+    copy: "コピー",
+    included: {
+      signIn: "サインイン",
+      teams: "チーム",
+      sharing: "共有と権限",
+      database: "自分のデータベース",
+      chat: "アプリのエージェントとのチャット",
+      schedules: "エージェントの定期実行",
+    },
+  },
   home: {
     hero: {
       titleLine1: "agentic apps のための",

@@ -1003,6 +1003,81 @@ const koKR = {
       "이 Docs 오류가 나타나기 전에 무슨 일이 있었는지 적어 주세요.",
     openGitHubIssue: "GitHub issue 열기",
   },
+  frameworkPage: {
+    metaTitle: "Agent-Native 프레임워크: 나만의 앱 만들기",
+    title: "나만의 앱을 만드세요",
+    intro:
+      "Agent-Native 프레임워크는 사람과 AI 에이전트가 함께 쓰고 바꿀 수 있는 웹 앱을 만들기 위한 무료 오픈소스 코드입니다.",
+    audience:
+      "개발자는 물론 Claude Code, Codex, Cursor로 만드는 모든 분을 위한 프레임워크입니다.",
+    start: "앱 만들기",
+    ordersCaption: "Cake Orders, 이 프레임워크로 만든 샘플 앱",
+    ordersAlt:
+      "토요일 케이크 주문이 To bake, Decorating, Ready for pickup 세 열로 정리된 화면.",
+    ordersPhoneAlt: "같은 케이크 주문을 휴대폰에서 본 화면.",
+    waysTitle: "원하는 앱을 얻는 세 가지 방법",
+    waysBody:
+      "스토어의 앱과 모드는 데스크톱 앱에서 열립니다. 이 프레임워크로 만드는 것은 나만의 웹 앱이며 어떤 브라우저에서든 열립니다.",
+    appsTitle: "앱 받기",
+    appsBody:
+      "바로 쓸 수 있습니다. 대부분 기존 오픈소스 프로젝트이며 이 프레임워크로 만든 것은 아닙니다.",
+    modsTitle: "앱에 모드 적용하기",
+    modsBody: "내가 쓰는 앱의 모습이나 작동 방식을 바꿉니다.",
+    buildTitle: "앱 만들기",
+    buildBody: "나, 우리 팀, 고객을 위한 앱을 이 프레임워크로 시작하세요.",
+    changeTitle: "한 번 바꾸면 모두에게",
+    changeBody:
+      "모든 앱에는 코딩 에이전트에게 앱의 구조를 알려 주는 안내서가 들어 있습니다. 이 요청 하나로 화면, 데이터베이스, 앱 에이전트가 할 수 있는 일이 바뀌었습니다. 새 버전을 온라인에 올리면 휴대폰을 포함해 모두가 쓸 수 있습니다.",
+    changeAsk: "모든 주문에 알레르기를 추가하고 주방에 경고해 줘.",
+    before: "변경 전",
+    after: "변경 후",
+    beforeAlt: "케이크, 고객, 수령 시간, 인원수가 적힌 주문 카드.",
+    afterAlt: "같은 주문 카드에 빨간색 알레르기 경고가 추가된 모습.",
+    afterDesktopAlt: "모든 주문에 알레르기 항목이 있는 케이크 주문 보드.",
+    afterPhoneAlt: "휴대폰에서 본 알레르기 경고.",
+    agentsTitle: "AI 에이전트도 쓸 수 있습니다",
+    agentsBody:
+      "앱 안의 채팅이나 Claude, ChatGPT, Codex, Cursor에서 부탁하세요. 무엇을 허용할지는 직접 정하고, 에이전트는 내가 보는 것과 같은 데이터로 일합니다.",
+    youPress: "화살표 누르기",
+    youPressAlt: "다음 열로 옮기는 화살표가 있는 레몬 생일 케이크 주문.",
+    youAsk: "또는 Claude에게 부탁하기",
+    moveAsk:
+      "방금 Priya가 전화했어. 레몬 케이크가 다 됐으니 수령 준비 완료로 표시해 줘.",
+    moveReply:
+      "Priya의 레몬 생일 케이크를 ‘Decorating’에서 ‘Ready’로 옮겼습니다. 16인분이고 수령 시간은 11:00입니다. 주문에 견과류 알레르기가 적혀 있으니 수령할 때 알려 주면 좋겠습니다.",
+    sameResult: "주문이 옮겨집니다",
+    sameResultAlt:
+      "레몬 생일 케이크가 이제 ‘Ready for pickup’에 있는 케이크 주문 보드.",
+    codeTitle: "하나의 액션이 둘 다 실행합니다",
+    codeBody:
+      "앱이 할 수 있는 일을 액션으로 한 번만 작성합니다. 버튼도 에이전트도 같은 규칙으로 이 코드를 실행합니다.",
+    builtTitle: "Agent-Native로 만든 앱",
+    builtBody:
+      "이 네 가지는 저희가 이 프레임워크로 만들었습니다. 열어서 둘러보세요.",
+    live: "사용 가능",
+    early: "초기 빌드",
+    startTitle: "내 앱 시작하기",
+    startBody:
+      "몇 분이면 이 모든 것이 들어 있는 앱이 내 컴퓨터에서 작동합니다. 코드는 내 것입니다.",
+    withAgent: "AI 에이전트에게 부탁하기",
+    prompt:
+      "https://www.agent-native.com/docs/create-with-an-agent/ 를 따라 Agent-Native 앱을 만들고 실행해 줘. 그런 다음 어떤 앱이어야 하는지 나에게 묻고 함께 만들어 줘.",
+    withAgentNote:
+      "Claude Code, Codex, Cursor 또는 명령을 실행할 수 있는 다른 에이전트에 붙여 넣으세요.",
+    withTerminal: "또는 터미널 사용하기",
+    withTerminalNote: "Node.js 22.22 이상과 pnpm이 필요합니다.",
+    linkStart: "시작하기",
+    linkDeploy: "온라인에 올리기",
+    copy: "복사",
+    included: {
+      signIn: "로그인",
+      teams: "팀",
+      sharing: "공유 및 권한",
+      database: "나만의 데이터베이스",
+      chat: "앱 에이전트와의 채팅",
+      schedules: "예약된 에이전트 작업",
+    },
+  },
   home: {
     hero: {
       titleLine1: "agentic apps 를 위한",

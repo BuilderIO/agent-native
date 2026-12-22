@@ -1,6 +1,7 @@
 import { trackEvent } from "@agent-native/core/client/analytics";
 import { useLocale, useT } from "@agent-native/core/client/i18n";
 import {
+  IconArrowDown,
   IconArrowRight,
   IconBuilding,
   IconCheck,
@@ -94,13 +95,16 @@ function Hero() {
         <p className="m-0 max-w-[44ch] text-pretty text-lg leading-snug text-[var(--b-text-secondary)]">
           {t("frameworkPage.intro")}
         </p>
+        <p className="m-0 max-w-[44ch] text-pretty text-lg leading-snug">
+          {t("frameworkPage.audience")}
+        </p>
         <div className="flex flex-wrap gap-3">
           <Button
             variant="cta"
             icon={null}
             href={`#${startId}`}
             onClick={() => {
-              trackEvent("click get started", { location: "hero" });
+              trackEvent("click_get_started", { location: "hero" });
               sendAhrefsEvent("hero_get_started_click");
             }}
           >
@@ -158,6 +162,8 @@ function WayCard({
   body: string;
   children: ReactNode;
 }) {
+  const here = to.startsWith("#");
+  const Arrow = here ? IconArrowDown : IconArrowRight;
   const className =
     "store-poster group flex h-full flex-col overflow-hidden rounded-2xl no-underline hover:no-underline";
   const inside = (
@@ -165,10 +171,10 @@ function WayCard({
       <span className="flex flex-col gap-1.5 p-6 pb-5">
         <span className="flex items-center justify-between gap-3 text-2xl font-bold leading-tight tracking-[-0.035em]">
           {title}
-          <IconArrowRight
+          <Arrow
             size={22}
             aria-hidden
-            className="shrink-0 motion-safe:transition-transform motion-safe:group-hover:translate-x-1 rtl:rotate-180"
+            className={`shrink-0 motion-safe:transition-transform ${here ? "motion-safe:group-hover:translate-y-1" : "motion-safe:group-hover:translate-x-1 rtl:rotate-180"}`}
           />
         </span>
         <span className="text-pretty text-[15px] leading-snug">{body}</span>
@@ -178,7 +184,7 @@ function WayCard({
       </span>
     </>
   );
-  return to.startsWith("#") ? (
+  return here ? (
     <a
       href={to}
       data-art={theme.finish}
@@ -203,11 +209,14 @@ function WayCard({
 function Ways() {
   const t = useT();
   const path = useStorePath();
-  const sizes = "(min-width: 1024px) 370px, 90vw";
+  const sizes = "(min-width: 768px) 30vw, 90vw";
   const crop = "block size-full object-cover object-top";
   return (
-    <Section title={t("frameworkPage.waysTitle")}>
-      <ul className="m-0 grid list-none gap-4 p-0 lg:grid-cols-3">
+    <Section
+      title={t("frameworkPage.waysTitle")}
+      body={t("frameworkPage.waysBody")}
+    >
+      <ul className="m-0 grid list-none gap-4 p-0 md:grid-cols-3">
         <li>
           <WayCard
             to={path("/apps")}
@@ -217,7 +226,12 @@ function Ways() {
           >
             <StoreScreenshot
               hero
-              src="/store-preview/apps/photocraft.webp"
+              src="/store-preview/apps/photocraft-960.webp"
+              srcSet={smallerCopies(
+                "/store-preview/apps/photocraft.webp",
+                1920,
+              )}
+              sizes={sizes}
               alt=""
               className={crop}
             />
@@ -233,6 +247,11 @@ function Ways() {
             <StoreScreenshot
               hero
               src="/store-preview/mods/photocraft-darkroom-after-960.webp"
+              srcSet={smallerCopies(
+                "/store-preview/mods/photocraft-darkroom-after.webp",
+                1920,
+              )}
+              sizes={sizes}
               alt=""
               className={crop}
             />
@@ -367,6 +386,12 @@ function Panel({ label, children }: { label: string; children: ReactNode }) {
   );
 }
 
+const actionCode = `export default defineAction({
+  description: "Move a cake order to To bake, Decorating or Ready.",
+  schema: z.object({ id: z.string(), stage: z.enum(stages) }),
+  run: ({ id, stage }) => moveOrder(id, stage),
+});`;
+
 function TwoWays() {
   const t = useT();
   return (
@@ -404,6 +429,22 @@ function TwoWays() {
             className="rounded-xl"
           />
         </Panel>
+      </div>
+      <div className="grid items-center gap-x-10 gap-y-5 rounded-2xl border border-solid border-[var(--b-border-default)] bg-[var(--b-bg-raised)] p-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+        <div className="flex flex-col gap-2">
+          <h3 className="m-0 text-xl font-semibold tracking-[-0.02em]">
+            {t("frameworkPage.codeTitle")}
+          </h3>
+          <p className="m-0 text-pretty text-base leading-snug text-[var(--b-text-secondary)]">
+            {t("frameworkPage.codeBody")}
+          </p>
+        </div>
+        <pre
+          dir="ltr"
+          className="m-0 overflow-x-auto rounded-xl border border-solid border-[var(--b-border-default)] bg-[var(--b-bg-inset)] p-5 text-start font-[family-name:var(--b-font-mono)] text-sm leading-6"
+        >
+          <code>{actionCode}</code>
+        </pre>
       </div>
     </Section>
   );
@@ -474,7 +515,11 @@ function BuiltWith() {
             to={path("/apps/store/" + app.id)}
             theme={app.theme}
             name={app.name}
-            summary={listingText(app.id, t).tagline}
+            summary={
+              app.id === "design"
+                ? t("siteContent.topics.design")
+                : listingText(app.id, t).tagline
+            }
             image={app.image}
             dimensions={{ width: app.width, height: app.height }}
             badge={<StatusPill early={"early" in app} />}
@@ -501,7 +546,7 @@ function CopyRow({
   const [copied, setCopied] = useState(false);
   const Icon = copied ? IconCheck : IconCopy;
   return (
-    <div className="flex items-start gap-3 rounded-xl border border-solid border-[var(--b-border-default)] bg-[var(--b-bg-inset)] p-4">
+    <div className="flex items-start gap-3 rounded-xl border max-sm:flex-col border-solid border-[var(--b-border-default)] bg-[var(--b-bg-inset)] p-4">
       {multiline ? (
         <p className="m-0 min-w-0 flex-1 text-pretty text-base leading-snug">
           {text}
@@ -517,12 +562,14 @@ function CopyRow({
       <button
         type="button"
         aria-label={label}
-        onClick={async () => {
-          if (!(await copyText(text))) return;
-          setCopied(true);
-          onCopy();
-          setTimeout(() => setCopied(false), 2000);
-        }}
+        onClick={() =>
+          void copyText(text).then((ok) => {
+            if (!ok) return;
+            setCopied(true);
+            onCopy();
+            setTimeout(() => setCopied(false), 2000);
+          })
+        }
         className="inline-flex min-h-8 shrink-0 cursor-pointer items-center gap-1.5 rounded-full border-0 bg-[var(--fg)] px-3.5 text-sm font-semibold text-[var(--bg)] hover:opacity-85"
       >
         <Icon size={15} aria-hidden />
@@ -553,13 +600,25 @@ function Start() {
       title={t("frameworkPage.startTitle")}
       body={t("frameworkPage.startBody")}
     >
+      <ul className="m-0 grid list-none grid-cols-2 gap-x-6 gap-y-4 p-0 text-[15px] md:grid-cols-3">
+        {included.map(([key, Icon]) => (
+          <li key={key} className="flex items-center gap-2.5">
+            <Icon
+              size={20}
+              aria-hidden
+              className="shrink-0 text-[var(--b-text-secondary)]"
+            />
+            {t(`frameworkPage.included.${key}`)}
+          </li>
+        ))}
+      </ul>
       <div className="grid gap-4 lg:grid-cols-2">
         <Panel label={t("frameworkPage.withAgent")}>
           <CopyRow
             multiline
-            label={t("frameworkPage.copyPrompt")}
+            label={t("siteContent.copyPrompt")}
             text={t("frameworkPage.prompt")}
-            onCopy={() => trackEvent("copy framework prompt", {})}
+            onCopy={() => trackEvent("copy_framework_prompt", {})}
           />
           <p className={storeMuted}>{t("frameworkPage.withAgentNote")}</p>
         </Panel>
@@ -568,7 +627,7 @@ function Start() {
             label={t("homepage.install.copyCommand")}
             text={installCommand}
             onCopy={() => {
-              trackEvent("copy install command", { command: installCommand });
+              trackEvent("copy_install_command", { command: installCommand });
               sendAhrefsEvent("footer_npx_copy_click");
             }}
           />
@@ -589,21 +648,6 @@ function Start() {
           </div>
         </Panel>
       </div>
-      <h3 className="m-0 mt-2 text-base font-semibold">
-        {t("frameworkPage.includedTitle")}
-      </h3>
-      <ul className="m-0 grid list-none grid-cols-2 gap-x-6 gap-y-4 p-0 text-[15px] md:grid-cols-3">
-        {included.map(([key, Icon]) => (
-          <li key={key} className="flex items-center gap-2.5">
-            <Icon
-              size={20}
-              aria-hidden
-              className="shrink-0 text-[var(--b-text-secondary)]"
-            />
-            {t(`frameworkPage.included.${key}`)}
-          </li>
-        ))}
-      </ul>
     </Section>
   );
 }
