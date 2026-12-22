@@ -13,11 +13,17 @@ export function letterGrade(value: number) {
   return n >= 90 ? "A" : n >= 75 ? "B" : n >= 50 ? "C" : "D";
 }
 
+// i18n-ignore: English comparison guides.
+export const setsTheStandard = "Sets the standard";
+
 export function Grade({
   value,
+  standard = false,
   large = false,
 }: {
   value: number | null;
+  /** An A by definition, so there’s no measured number to show. */
+  standard?: boolean;
   large?: boolean;
 }) {
   if (value === null) return null;
@@ -26,7 +32,8 @@ export function Grade({
   return (
     <span
       className={
-        "inline-flex items-baseline gap-1.5 whitespace-nowrap tabular-nums " +
+        "inline-flex gap-1.5 whitespace-nowrap tabular-nums " +
+        (standard ? "items-center " : "items-baseline ") +
         tone
       }
     >
@@ -42,10 +49,11 @@ export function Grade({
       <span
         className={
           (large ? "text-base " : "text-xs ") +
+          (standard ? "max-w-14 leading-tight whitespace-normal " : "") +
           "font-normal text-[var(--b-text-secondary)]"
         }
       >
-        {display(value)}
+        {standard ? setsTheStandard : display(value)}
       </span>
     </span>
   );

@@ -26,7 +26,8 @@ it("gives an app with only bug reports no bar and no grade", () => {
     <UserFeedback id="reports" name={item.name} reports={item} />,
   );
   // oracle-change: Bug reports no longer count as user feedback, so the block says so.
-  expect(v.getByText("Not enough reviews yet")).toBeTruthy();
+  // oracle-change: Our search missed real posts, so we no longer say an app has too few reports.
+  expect(v.getByText("Still collecting reports")).toBeTruthy();
   expect(v.getByText(/^plus \d+ bug reports on GitHub/)).toBeTruthy();
   expect(v.queryByRole("img")).toBeNull();
   expect(v.getByRole("heading", { level: 3 }).textContent).toBe(

@@ -210,7 +210,8 @@ it("updates the ranking without inventing scores for apps with no weighted evide
   const weights = () =>
     view
       .getAllByRole("slider")
-      .map((slider) => (slider as HTMLInputElement).valueAsNumber);
+      // The page shows whole percentages.
+      .map((slider) => Math.round((slider as HTMLInputElement).valueAsNumber));
   const score = (app: string) =>
     view
       .getByRole("link", { name: (name) => name.startsWith(app + ", ") })
@@ -224,22 +225,26 @@ it("updates the ranking without inventing scores for apps with no weighted evide
   expect(place("PhotoCraft")).toBeLessThan(place("Compositor"));
   expect(place("Compositor")).toBeLessThan(place("GridCraft"));
   expect(place("GridCraft")).toBeLessThan(place("OpenCode"));
-  expect(weights()).toEqual([40, 20, 20, 10, 10]);
+  // oracle-change: User feedback no longer counts toward Overall, so the other weights grow in proportion.
+  expect(weights()).toEqual([44, 22, 22, 11]);
   // oracle-change: The checked DBeaver guides have no timings, so PhotoCraft, which has every grade, covers the weights.
   const value = (app: string) => Number(score(app)?.slice(1));
   // oracle-change: An app without a measured performance score has no overall score.
   expect(score("DBeaver")).toBe("Not yet graded");
   // oracle-change: PhotoCraft’s rechecked reports complete its grades.
-  expect(score("PhotoCraft")).toBe("B77.7");
+  // oracle-change: User feedback no longer counts toward Overall, so the other weights grow in proportion.
+  expect(score("PhotoCraft")).toBe("B78.8");
   expect(score("GridCraft")).toBe("Not yet graded");
-  fireEvent.change(view.getByRole("slider", { name: "User feedback" }), {
+  fireEvent.change(view.getByRole("slider", { name: "Development" }), {
     target: { value: "100" },
   });
-  expect(weights()).toEqual([0, 0, 0, 0, 100]);
+  // oracle-change: User feedback has no weight to adjust, so Development shows that one category can decide the score.
+  expect(view.queryByRole("slider", { name: "User feedback" })).toBeNull();
+  expect(weights()).toEqual([0, 0, 0, 100]);
   const photocraft = rows.find((r) => r.app === "PhotoCraft");
-  if (!photocraft?.feedback || !photocraft.performance)
+  if (!photocraft?.development || !photocraft.performance)
     throw Error("PhotoCraft missing a grade");
-  expect(value("PhotoCraft")).toBeCloseTo(photocraft.feedback, 0);
+  expect(value("PhotoCraft")).toBeCloseTo(photocraft.development, 0);
   expect(score("GridCraft")).toBe("Not yet graded");
   fireEvent.change(view.getByRole("slider", { name: "Compatibility" }), {
     target: { value: "100" },
@@ -257,8 +262,9 @@ it("updates the ranking without inventing scores for apps with no weighted evide
   expect(score("Compositor")).toBe("Not yet graded");
   expect(value("PhotoCraft")).toBeCloseTo(photocraft.performance, 0);
   fireEvent.click(view.getByRole("button", { name: "Reset" }));
-  expect(weights()).toEqual([40, 20, 20, 10, 10]);
-  expect(score("PhotoCraft")).toBe("B77.7");
+  // oracle-change: User feedback no longer counts toward Overall, so the other weights grow in proportion.
+  expect(weights()).toEqual([44, 22, 22, 11]);
+  expect(score("PhotoCraft")).toBe("B78.8");
 });
 
 it("ranks only apps with every grade and lists the rest with the grades they have", () => {

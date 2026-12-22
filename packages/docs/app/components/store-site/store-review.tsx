@@ -310,7 +310,7 @@ export function StoreReview({
               ),
             }))}
           />
-          <HowWeGrade>
+          <HowWeGrade original={original.name}>
             <p className={text}>{review.edition}</p>
             {review.feedback && <p className={text}>{review.feedback}</p>}
             {review.method?.map((parts, i) => (

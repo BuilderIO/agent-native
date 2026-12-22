@@ -264,8 +264,8 @@ it.each(reviews)(
     // oracle-change: Compositor ran two of the four graded tasks, so it has no
     // performance grade and therefore no overall grade.
     expect([overall, values[2]].map((v) => v?.toFixed(1))).toEqual(
-      // oracle-change: PhotoCraft now has a grade in every category.
-      photo ? ["77.7", "83.0"] : [undefined, undefined],
+      // oracle-change: User feedback no longer counts toward Overall, so the other weights grow in proportion.
+      photo ? ["78.8", "83.0"] : [undefined, undefined],
     );
     // The bars run in the trial’s order, not the review’s.
     const bars = html

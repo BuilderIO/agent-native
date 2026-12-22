@@ -2,7 +2,7 @@ import type { benchmarkRows } from "../../lib/store-report.server";
 import { guideData } from "./guides/comparisons";
 import type { FeedbackGap } from "./store-community-data";
 import { development } from "./store-development";
-import { display, letterGrade } from "./store-grade";
+import { display, letterGrade, setsTheStandard } from "./store-grade";
 import type { Status } from "./store-photo-report-data";
 
 export type RankingRows = ReturnType<typeof benchmarkRows>;
@@ -10,10 +10,11 @@ export type RankedApp = RankingRows[number] & {
   compatibility?: { passed: number; total: number; label: string } | undefined;
 };
 /**
- * Turn this off to leave User feedback out of Overall. It keeps its own grade,
- * and the other categories keep their weights relative to each other.
+ * While this is off, User feedback has its own grade beside Overall and doesn’t
+ * count toward it. The other categories keep their weights relative to each
+ * other.
  */
-export const feedbackCountsTowardOverall: boolean = true;
+export const feedbackCountsTowardOverall: boolean = false;
 
 /** One weight for each benchmark field that counts, adding up to 100. */
 export const overallWeights = (
@@ -86,6 +87,7 @@ const noFiles = new Set([
   "datagrip",
   "google-chrome",
   "manus",
+  "midjourney",
   "tableplus",
   "warp",
 ]);
@@ -168,6 +170,8 @@ export type OriginalScores = {
   feedback: number | null;
   development: number | null;
   compares: boolean;
+  /** Why the original gets an A for files in its own format. */
+  standard?: string | undefined;
   discontinued?: boolean | undefined;
 };
 export type GradeValue = {
@@ -175,6 +179,8 @@ export type GradeValue = {
   applies?: boolean;
   gap?: FeedbackGap | undefined;
   gone?: boolean | undefined;
+  /** Why this is an A by definition. Unset when we measured the grade. */
+  standard?: string | undefined;
 };
 export type ProductGrades = { overall: number | null; cells: GradeValue[] };
 export const gradeColumns = [
@@ -191,9 +197,11 @@ export function originalValues(
   weights: readonly number[] = defaults,
 ): ProductGrades {
   const gone = scores?.discontinued;
+  const standard = scores?.standard;
+  const files = standard ? 100 : null;
   const values = [
     gone ? null : (scores?.features ?? null),
-    null,
+    files,
     scores?.performance ?? null,
     gone ? null : (scores?.development ?? null),
     scores?.feedback ?? null,
@@ -202,7 +210,7 @@ export function originalValues(
     overall: overallGrade(values, weights, scores?.compares ?? true).score,
     cells: [
       { value: values[0], gone },
-      { value: null, applies: scores?.compares ?? true },
+      { value: files, applies: scores?.compares ?? true, standard },
       { value: scores?.performance, gone },
       { value: scores?.feedback, gap: scores?.feedbackGap },
       { value: values[3], gone },
@@ -236,6 +244,13 @@ export const weightsText = (countsFeedback = feedbackCountsTowardOverall) =>
     ? "Features count for 40%, file or extension compatibility for 20%, performance for 20%, development for 10% and user feedback for 10%."
     : "Features count four times as much as development. File or extension compatibility and performance each count twice as much. User feedback has its own grade and doesn’t count toward the overall one.") +
   ` An app gets an overall grade once it has a grade in ${everyCategory(countsFeedback)}. A score of 90 earns an A, 75 a B and 50 a C.`;
+
+/** Why an app's Features score can differ between pages. A review names the app it replaces. */
+export const featuresText = (original?: string) =>
+  (original
+    ? `This page scores the features people need when switching from ${original}`
+    : "Each page scores the features people need when switching from that app") +
+  ", so an app’s score can differ from page to page.";
 
 /** Why some apps on the ranking page have no place in it. */
 export function rankingNote(
@@ -333,18 +348,28 @@ export function missingGrades(
   ].join(" ");
 }
 
-export function gradeText({ value, applies, gone }: GradeValue) {
+export function gradeText({ value, applies, gone, standard }: GradeValue) {
   return value == null
     ? gone
       ? discontinued
       : applies === false
         ? doesNotApply
         : notGraded
-    : letterGrade(value) + " · " + display(value) + "/100";
+    : letterGrade(value) +
+        " · " +
+        (standard ? setsTheStandard : display(value) + "/100");
 }
 
 export function gradesMarkdown(product: ProductGrades, shown: boolean[]) {
   return everyGrade(product).flatMap((item, i) =>
-    shown[i] ? ["- " + gradeColumns[i] + " · " + gradeText(item)] : [],
+    shown[i]
+      ? [
+          "- " +
+            gradeColumns[i] +
+            " · " +
+            gradeText(item) +
+            (item.standard ? ". " + item.standard : ""),
+        ]
+      : [],
   );
 }
