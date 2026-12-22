@@ -1,5 +1,6 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
+// oracle-change: both prompts gain the attachment-only rule; the compact one trims nearby wording to fit its size budget
 exports[`assembled prompt snapshots > compact prompt (default examples) matches snapshot 1`] = `
 "
 ### How You Work
@@ -50,6 +51,7 @@ You also have tools for inline embeds, chat history search (\`chat-history\`), r
 "
 `;
 
+// oracle-change: both prompts gain the attachment-only rule; the compact one trims nearby wording to fit its size budget
 exports[`assembled prompt snapshots > full prompt (default examples) matches snapshot 1`] = `
 "
 ### How You Work

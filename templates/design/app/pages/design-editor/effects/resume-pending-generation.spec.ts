@@ -300,7 +300,16 @@ describe("runResumePendingGeneration", () => {
         prompt: "Make a pricing page",
         files: [specFile],
       });
-      const args = createArgs();
+      const args = createArgs({
+        design: {
+          id: "design-1",
+          title: "New design",
+          updatedAt: "",
+          projectType: "prototype",
+          files: [],
+          skipIntakeQuestions: false,
+        },
+      });
 
       runResumePendingGeneration(args);
 
@@ -310,11 +319,9 @@ describe("runResumePendingGeneration", () => {
       expect(message).toBe("Make a pricing page");
       expect(context).toContain('User request: "Make a pricing page"');
       expect(context).not.toContain("attached a file with no typed request");
-      expect(designIntakeQuestionDirectives).toHaveBeenCalledWith(
-        "design-1",
-        0,
-        "Make a pricing page",
-      );
+      expect(
+        vi.mocked(designIntakeQuestionDirectives).mock.calls[0]?.slice(0, 3),
+      ).toEqual(["design-1", 0, "Make a pricing page"]);
     });
 
     it("keeps the starter request when nothing is attached or only an image is", async () => {

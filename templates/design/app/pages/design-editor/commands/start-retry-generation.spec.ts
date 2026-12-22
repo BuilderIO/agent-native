@@ -309,10 +309,8 @@ describe("runStartRetryGeneration attachment-only retry", () => {
     expect(message).toBe("Make a pricing page");
     expect(context).toContain('User request: "Make a pricing page"');
     expect(context).not.toContain(ATTACHMENT_ONLY_DIRECTIVE);
-    expect(designGenerationDirectives).toHaveBeenCalledWith(
-      "design-1",
-      0,
-      "Make a pricing page",
-    );
+    expect(
+      vi.mocked(designGenerationDirectives).mock.calls[0]?.slice(0, 3),
+    ).toEqual(["design-1", 0, "Make a pricing page"]);
   });
 });
