@@ -2,6 +2,7 @@ import { chatgpt } from "./chatgpt";
 import { claudeCode } from "./claude-code";
 import { conductor } from "./conductor";
 import { excel } from "./excel";
+import { googleSheets } from "./google-sheets";
 import { manus } from "./manus";
 import type { GuideData } from "./types";
 import { vsCode } from "./vs-code";
@@ -12,6 +13,7 @@ const pages: GuideData[] = [
   claudeCode,
   conductor,
   excel,
+  googleSheets,
   manus,
   vsCode,
   warp,

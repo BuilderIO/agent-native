@@ -2,6 +2,7 @@ import { chatgptAlternatives } from "./alternatives/chatgpt";
 import { claudeCodeAlternatives } from "./alternatives/claude-code";
 import { conductorAlternatives } from "./alternatives/conductor";
 import { excelAlternatives } from "./alternatives/excel";
+import { googleSheetsAlternatives } from "./alternatives/google-sheets";
 import { manusAlternatives } from "./alternatives/manus";
 import { photoshopAlternatives } from "./alternatives/photoshop";
 import { vsCodeAlternatives } from "./alternatives/vs-code";
@@ -44,6 +45,7 @@ const alternatives: AlternativesGuide[] = [
   claudeCodeAlternatives,
   conductorAlternatives,
   excelAlternatives,
+  googleSheetsAlternatives,
   manusAlternatives,
   photoshopAlternatives,
   vsCodeAlternatives,
