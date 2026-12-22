@@ -24318,7 +24318,7 @@ describe("runAgentLoop", () => {
         yield { type: "stop", reason: "end_turn" };
       },
     };
-    const events: any[] = [];
+    const events: AgentChatEvent[] = [];
     const provider = vi.fn(() => "guard-error");
     const unregister = registerErrorCaptureProvider(
       "agent-final-response-guard-test",
@@ -24367,7 +24367,7 @@ describe("runAgentLoop", () => {
     ]);
 
     const abortController = new AbortController();
-    const abortEvents: any[] = [];
+    const abortEvents: AgentChatEvent[] = [];
     const abortError = new Error("guard cancelled");
     await expect(
       runAgentLoop({
