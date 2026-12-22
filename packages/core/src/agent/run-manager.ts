@@ -1173,14 +1173,30 @@ export function startRun(
   ): Promise<boolean> => {
     if (!(error instanceof StaleExecutionFenceError)) return false;
     const fence = await executionFencePromise;
-    return (
-      fence !== undefined &&
-      error.fence.threadId === fence.threadId &&
-      error.fence.turnId === fence.turnId &&
-      error.fence.runId === fence.runId &&
-      error.fence.generation === fence.generation &&
-      (await isExecutionLeaseRevokedByAbort(fence))
-    );
+    if (
+      fence === undefined ||
+      error.fence.threadId !== fence.threadId ||
+      error.fence.turnId !== fence.turnId ||
+      error.fence.runId !== fence.runId ||
+      error.fence.generation !== fence.generation
+    ) {
+      return false;
+    }
+    try {
+      return await isExecutionLeaseRevokedByAbort(fence);
+    } catch (confirmationError) {
+      // Unconfirmed: report why, and let the caller surface the lost fence.
+      captureError(safeRunError(confirmationError), {
+        route: "/_agent-native/agent-chat",
+        aiTraceId: runId,
+        tags: {
+          source: "agent-run-manager",
+          phase: "execution-lease-abort-confirmation",
+        },
+        extra: { runId, threadId, turnId: run.turnId },
+      });
+      return false;
+    }
   };
 
   let persistenceChain: Promise<void> = Promise.resolve();
@@ -2945,16 +2961,7 @@ export function startRun(
                     markRunAborted(runId, reason),
                   )) || (await reconcileTerminalRun());
               } catch (error) {
-                let revokedByAbort: boolean;
-                try {
-                  revokedByAbort = await lostOwnFenceToDurableAbort(error);
-                } catch (confirmationError) {
-                  throw new AggregateError(
-                    [error, confirmationError],
-                    "Could not confirm the durable abort after losing the execution fence",
-                  );
-                }
-                if (!revokedByAbort) throw error;
+                if (!(await lostOwnFenceToDurableAbort(error))) throw error;
                 terminalPersistenceEstablished = true;
               }
             }
@@ -3140,21 +3147,7 @@ export function startRun(
             try {
               await releaseTurnExecutionLease(fence);
             } catch (error) {
-              let revokedByAbort = false;
-              try {
-                revokedByAbort = await lostOwnFenceToDurableAbort(error);
-              } catch (confirmationError) {
-                captureError(confirmationError, {
-                  route: "/_agent-native/agent-chat",
-                  aiTraceId: runId,
-                  tags: {
-                    source: "agent-run-manager",
-                    phase: "execution-lease-abort-confirmation",
-                  },
-                  extra: { runId, threadId, turnId: run.turnId },
-                });
-              }
-              if (!revokedByAbort) throw error;
+              if (!(await lostOwnFenceToDurableAbort(error))) throw error;
             }
           }
         } catch (error) {
