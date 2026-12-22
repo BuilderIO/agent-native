@@ -177,6 +177,12 @@ export const pixelmatorAlternatives: AlternativesGuide = {
             source: "GitHub, 2026",
             url: "https://github.com/robbietilton/Compositor/issues/225",
           },
+          {
+            kind: "bad",
+            text: "I keep trying it out (because it starts fast and looks clean) yet always stumble upon workflow issues.",
+            source: "GitHub, 2026",
+            url: "https://github.com/robbietilton/Compositor/issues/362",
+          },
         ],
         questions: [
           {

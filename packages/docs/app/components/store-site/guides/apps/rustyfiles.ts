@@ -278,7 +278,7 @@ export const rustyfiles: AppGuide = {
           href: "https://bsky.app/profile/musicvano.bsky.social/post/3n44fwbylo22h",
         },
         {
-          text: "genuinely cannot tell",
+          text: "On the light theme with the default glass material I genuinely cannot tell which file is selected.",
           source: "GitHub, 2026",
           href: "https://github.com/gelenmedya/rustyfiles/issues/4830",
         },
