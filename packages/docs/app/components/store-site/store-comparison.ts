@@ -2,6 +2,7 @@ import type en from "../../i18n/en-US";
 import type { DocsLocale } from "../docs-locale";
 import { alternativesGuide } from "./guides";
 import { guideData } from "./guides/comparisons";
+import { searchDescriptions } from "./guides/search-descriptions";
 import { alternativeGuide } from "./store-alternative-guides";
 import {
   alternatives,
@@ -134,9 +135,14 @@ export function comparisonPage(
         image: entry.shot.src,
         source: "",
       }));
+  const description = introduction.replaceAll("**", "");
   return {
     title,
-    description: introduction.replaceAll("**", ""),
+    description,
+    /** For search results. The page itself opens with `description`. */
+    searchDescription:
+      (locale === "en-US" && guide && searchDescriptions[guide.slug]) ||
+      description,
     path,
 
     items,
