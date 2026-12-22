@@ -166,9 +166,8 @@ export function buildReviewPages(
     const samples = [review.name, original.name].flatMap((name) => {
       const item = feedbackFor({ feedback }, name);
       if (!item) return [];
-      return name === review.name && quotes.length
-        ? [{ ...item, quotes }]
-        : [item];
+      if (!quotes.length) return [item];
+      return [{ ...item, quotes: name === review.name ? quotes : [] }];
     });
     const { verdict } = review;
     const list = (points: string[]) =>

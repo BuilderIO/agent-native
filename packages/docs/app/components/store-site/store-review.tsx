@@ -83,7 +83,11 @@ export function StoreReview({
     },
   ].flatMap((product) => {
     const item = feedbackFor({ feedback }, product.name);
-    return item ? [{ ...product, item }] : [];
+    if (!item) return [];
+    // The new quotes take the place of every older one on the page.
+    return [
+      { ...product, item: highlights.length ? { ...item, quotes: [] } : item },
+    ];
   });
   const windows = pairs?.windows ?? [review.window, original.window];
   const timings =
@@ -213,8 +217,12 @@ export function StoreReview({
                 </div>
               ))}
             </div>
-            <p className={text}>{review.result}</p>
-            <p className={text}>{review.snag}</p>
+            <p className={text}>
+              <Highlights text={review.result} />
+            </p>
+            <p className={text}>
+              <Highlights text={review.snag} />
+            </p>
           </section>
           <FeatureReport
             slug={review.original}

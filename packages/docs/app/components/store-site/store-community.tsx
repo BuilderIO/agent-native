@@ -54,13 +54,11 @@ export function UserFeedback({
   id: string;
   name: string;
   icon?: ReactNode;
-  /** Takes the place of the report’s own quotes. */
   highlights?: ReviewQuote[];
   reports: Reports;
   level?: "h3" | "h4";
 }) {
-  const { sources, love, miss, takeaway, href } = reports;
-  const quotes = highlights.length ? [] : (reports.quotes ?? []);
+  const { sources, love, miss, takeaway, quotes = [], href } = reports;
   const [open, setOpen] = useState(false);
   const panel = id + "-more";
   const Label = Heading === "h3" ? "h4" : "h5";
@@ -157,14 +155,12 @@ export function UserFeedback({
               panel={panel}
               open={open}
               onToggle={() => setOpen(!open)}
-              level={Label}
             />
           </div>
           <MoreQuotes
             quotes={highlights}
             panel={panel}
             open={open}
-            level={Label}
             className="lg:col-span-3 lg:grid-cols-2"
           />
         </>

@@ -153,7 +153,12 @@ it.each(reviews)(
       html.indexOf('id="interface"'),
     );
     const quotes = highlightsFor(review.id);
-    expect(prose.includes("In their words")).toBe(quotes.length > 0);
+    expect(prose.includes("user report highlight")).toBe(quotes.length > 0);
+    // One set of quotes or the other, never both.
+    expect(prose.split("In their words").length - 1).toBeLessThanOrEqual(
+      quotes.length ? 1 : 2,
+    );
+    expect(prose).not.toContain("**");
     for (const { text, url } of quotes) {
       expect(prose).toContain(text);
       expect(html).toContain(`href="${url.replaceAll("&", "&amp;")}"`);
