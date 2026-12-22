@@ -8,6 +8,7 @@ import {
   months,
   newSince,
   releaseSummary,
+  type ProductDevelopment,
 } from "./store-development";
 import { ChangesLine, chartPeak, hasChanges } from "./store-development-chart";
 import { matchedTasks, type Trial } from "./store-fieldwork";
@@ -27,14 +28,16 @@ import {
 const copy = {
   can: "What {{app}} can do",
   releases: "{{app}} had ",
+  everyMonth:
+    "{{app}} had a public release in every one of the {{n}} months we counted",
+  firstMonth: "{{app}} had a public release in its first full month",
   noReleases: "We haven’t found a public release history for {{app}}.",
   changes: "Changes to its public code each month, {{period}}. ",
   scale: "The line uses one scale for every app here.",
   noFeatures: "We haven’t checked enough of {{app}}’s features to grade them.",
-  noFiles:
-    "We can’t grade this until we’ve run {{app}} through the same file tests as the others.",
+  noFiles: "There’s no grade until the file tests for {{app}} are finished.",
   files: "{{app}} got {{passed}} of {{total}}.",
-  noTimes: "We can’t grade this until we’ve timed {{app}} against the others.",
+  noTimes: "There’s no grade until the speed tests for {{app}} are finished.",
   times: "How long each task took",
   fewReports: "There aren’t enough reports to grade yet.",
   held: "We’re still checking how we sorted these reports, so there’s no grade yet.",
@@ -279,9 +282,7 @@ function DevelopmentPanel({
   const since = newSince(item);
   return (
     <>
-      <p className={title}>
-        {about(copy.releases, product) + releaseSummary(item)}
-      </p>
+      <p className={title}>{about(releaseLine(item), product)}</p>
       {since && <p className={line}>{since}</p>}
       {charted && (
         <>
@@ -313,6 +314,15 @@ function DevelopmentPanel({
       )}
     </>
   );
+}
+function releaseLine(item: ProductDevelopment) {
+  const { counted = 0, unknown = 0, released } = item.releases ?? {};
+  const known = counted - unknown;
+  if (item.score === null || released !== known)
+    return copy.releases + releaseSummary(item);
+  return known === 1
+    ? copy.firstMonth
+    : copy.everyMonth.replace("{{n}}", String(known));
 }
 const shortMonth = (month: string) =>
   new Date(month + "-01T00:00:00Z").toLocaleDateString("en-US", {
@@ -425,9 +435,10 @@ function FeedbackPanel({
       )}
       <div className="grid gap-1.5">
         <p className={line}>
-          {text + (plus ? ", " + plus : "")}.
+          {text}
           {counts &&
-            " " + list(counts.map((n, i) => n + " " + feedbackLabels[i])) + "."}
+            ": " + list(counts.map((n, i) => n + " " + feedbackLabels[i]))}
+          .
         </p>
         {sources[0] && (
           <p className={line}>
@@ -437,6 +448,9 @@ function FeedbackPanel({
                 list(sources.map((s) => `${s.label} (${s.total})`)) +
                 "."}
           </p>
+        )}
+        {plus && (
+          <p className={line}>{plus[0]?.toUpperCase() + plus.slice(1)}.</p>
         )}
         {!graded && (
           <p className={line}>{held ? copy.held : copy.fewReports}</p>
