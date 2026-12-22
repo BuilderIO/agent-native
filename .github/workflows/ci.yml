@@ -106,9 +106,21 @@ jobs:
           PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: |
           set -euo pipefail
+          # Gate code comes from the base branch tip the merge commit was built
+          # on (its first parent), never from the PR head. The event's base sha
+          # can be older than that when a PR was opened before main moved.
+          TRUSTED_BASE="$BASE_SHA"
+          if [ "$(git rev-parse HEAD)" != "$PR_HEAD_SHA" ]; then
+            if [ "$(git rev-parse HEAD^2 2>/dev/null)" != "$PR_HEAD_SHA" ]; then
+              echo "::error::HEAD is neither the PR head nor a merge of it; cannot choose trusted gate scripts"
+              exit 1
+            fi
+            TRUSTED_BASE="$(git rev-parse HEAD^1)"
+          fi
+          export BASE_SHA="$TRUSTED_BASE"
           mkdir -p "$RUNNER_TEMP/feedback-proof-gate"
-          if git cat-file -e "$BASE_SHA:scripts/feedback-fix-proof.ts" 2>/dev/null; then
-            git show "$BASE_SHA:scripts/feedback-fix-proof.ts" > "$RUNNER_TEMP/feedback-proof-gate/feedback-fix-proof.ts"
+          if git cat-file -e "$TRUSTED_BASE:scripts/feedback-fix-proof.ts" 2>/dev/null; then
+            git show "$TRUSTED_BASE:scripts/feedback-fix-proof.ts" > "$RUNNER_TEMP/feedback-proof-gate/feedback-fix-proof.ts"
           else
             cp scripts/feedback-fix-proof.ts "$RUNNER_TEMP/feedback-proof-gate/feedback-fix-proof.ts"
           fi
@@ -331,10 +343,22 @@ jobs:
           PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: |
           set -euo pipefail
+          # Gate code comes from the base branch tip the merge commit was built
+          # on (its first parent), never from the PR head. The event's base sha
+          # can be older than that when a PR was opened before main moved.
+          TRUSTED_BASE="$BASE_SHA"
+          if [ "$(git rev-parse HEAD)" != "$PR_HEAD_SHA" ]; then
+            if [ "$(git rev-parse HEAD^2 2>/dev/null)" != "$PR_HEAD_SHA" ]; then
+              echo "::error::HEAD is neither the PR head nor a merge of it; cannot choose trusted gate scripts"
+              exit 1
+            fi
+            TRUSTED_BASE="$(git rev-parse HEAD^1)"
+          fi
+          export BASE_SHA="$TRUSTED_BASE"
           mkdir -p "$RUNNER_TEMP/feedback-proof-gate"
           for f in feedback-fix-proof.ts fix-proof.ts; do
-            if git cat-file -e "$BASE_SHA:scripts/$f" 2>/dev/null; then
-              git show "$BASE_SHA:scripts/$f" > "$RUNNER_TEMP/feedback-proof-gate/$f"
+            if git cat-file -e "$TRUSTED_BASE:scripts/$f" 2>/dev/null; then
+              git show "$TRUSTED_BASE:scripts/$f" > "$RUNNER_TEMP/feedback-proof-gate/$f"
             else
               cp "scripts/$f" "$RUNNER_TEMP/feedback-proof-gate/$f"
             fi

@@ -434,7 +434,7 @@ describe("feedback-fix-proof", () => {
       workflow,
       /name: Re-run feedback fix proofs[\s\S]*?if: needs\.change-scope\.outputs\.has_reports == 'true'/,
     );
-    assert.match(workflow, /git show "\$BASE_SHA:scripts\/\$f"/);
+    assert.match(workflow, /git show "\$TRUSTED_BASE:scripts\/\$f"/);
     assert.match(
       workflow,
       /node --experimental-strip-types --no-warnings[\s\S]*?feedback-fix-proof\.ts"/,
