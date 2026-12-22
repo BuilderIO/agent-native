@@ -116,9 +116,7 @@ function isTimed(row: RankingRows[number], fieldwork: Fieldwork | undefined) {
 
 function filesAnchor({ slug }: RankingRows[number]) {
   if (slug === "vs-code") return "extension-catalog";
-  return ["figma", "photoshop"].includes(slug)
-    ? "file-compatibility"
-    : "scoring";
+  return slug === "photoshop" ? "file-compatibility" : "scoring";
 }
 
 const cell =

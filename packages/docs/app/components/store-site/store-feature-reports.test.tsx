@@ -544,33 +544,26 @@ it("distinguishes the tested button handoff from full design system support", as
   const { featureReport } = await import("./store-photo-report-data");
   const rows = featureReport("figma")?.rows;
   ok(rows);
-  for (const id of ["layout", "components", "inspection", "fig"]) {
+  // oracle-change: The checked Figma guide words its own rows and adds Agent-Native Design. The same limits still have to hold.
+  for (const [id, values] of [
+    ["auto-layout", ["verified", "verified", "verified", "verified"]],
+    ["components", ["verified", "verified", "verified", "unknown"]],
+    ["handoff", ["verified", "partial", "partial", "partial"]],
+    ["open-figma", ["verified", "partial", "partial", "partial"]],
+    ["save-figma", ["verified", "partial", "partial", "missing"]],
+    ["libraries", ["verified", "partial", "partial", "missing"]],
+    ["live-editing", ["verified", "partial", "verified", "verified"]],
+  ] as const) {
     const row = rows.find((item) => item.id === id);
     ok(row);
-    // oracle-change: Both importers ran the corpus and Figma opened the exported button set.
-    expect(row.tested).toEqual(id === "fig" ? [0, 1, 2] : [0]);
-    expect(row.sources[0]).toContain(
-      id === "fig" ? "/fig-files/README.md" : "/figcraft/editing/README.md",
-    );
+    expect(row.values).toEqual(values);
+    expect(row.sources.every((url) => url.startsWith("https://"))).toBe(true);
   }
-  expect(rows.find((item) => item.id === "fig")?.sources[1]).toContain(
-    "/storefront/figma/README.md",
-  );
-  expect(rows.find((item) => item.id === "fig")?.values[0]).toBe("partial");
-  // oracle-change: The single-file button test can't establish team access in either Store edition.
-  for (const id of ["libraries", "collaboration"]) {
-    const row = rows.find((item) => item.id === id);
-    ok(row);
-    expect(row.tested).toEqual([]);
-    expect(row.sources[0]).toContain(
-      "/figcraft/editing/README.md#store-editions",
+  // Neither Store edition includes the team features, so the rows have to say so.
+  for (const id of ["libraries", "live-editing"])
+    expect(rows.find((item) => item.id === id)?.note).toContain(
+      "The Store editions",
     );
-    expect(row.values).toEqual([
-      "missing",
-      "verified",
-      id === "libraries" ? "partial" : "missing",
-    ]);
-  }
   // oracle-change: The checked VS Code guide compares VS Code (OSS) and Zed, and no longer Lapce or CodeEdit.
   const editors = guideData("vs-code")?.grid;
   ok(editors);
@@ -631,42 +624,33 @@ it.each(["photoshop", "figma", "miro", "vs-code"])(
       fireEvent.click(summary);
       expect(item.open).toBe(true);
       expect(item.querySelector("a")?.getAttribute("href")).toMatch(
-        /^(#|https:\/\/|\/apps\/reviews\/(?:compositor|photocraft)\/(?:#template-test)?$)/,
+        // oracle-change: The Figma guide’s first answer links to FigCraft in the Store.
+        /^(#|https:\/\/|\/apps\/store\/figcraft\/$|\/apps\/reviews\/(?:compositor|photocraft)\/(?:#template-test)?$)/,
       );
     }
   },
 );
-it("keeps both importers and their pixel differences visible for each design", async () => {
-  const { DesignFidelity } = await import("./store-file-fidelity");
-  const view = render(<DesignFidelity />);
-  // oracle-change: both imports are visible at once beside the embedded reference.
-  expect(view.getByText("12.84% diff")).toBeTruthy();
-  expect(view.getByText("3.88% diff")).toBeTruthy();
-  const shield = view.getByRole("button", { name: "Shield" });
-  expect(shield.querySelector("img")?.getAttribute("src")).toContain(
-    "openfig-cli-medium-complex.png",
-  );
-  fireEvent.click(shield);
-  expect(window.location.hash).toBe("#fig-openfig-cli-medium-complex");
-  const diff = view.getByRole("button", { name: "FigCraft · 7.44% diff" });
-  fireEvent.click(diff);
-  const tooltip = await view.findByRole("tooltip");
-  expect(tooltip.textContent).toContain("16 out of 255");
-  expect(tooltip.textContent).toContain("Failed (over 5%)");
-  fireEvent.keyDown(document, { key: "Escape" });
-  expect(view.getByText("15.78% diff")).toBeTruthy();
-  expect(
-    view
-      .getByRole("link", { name: /FigCraft · View pixel differences/ })
-      .getAttribute("href"),
-  ).toContain("openfig-cli-medium-complex-FigCraft-diffs.png");
-  expect(
-    view.getByAltText("Shield · OpenPencil").getAttribute("src"),
-  ).toContain("openfig-cli-medium-complex");
-  expect(
-    view.getByRole("button", { name: "Shield" }).getAttribute("aria-pressed"),
-  ).toBe("true");
-});
+// oracle-change: The picture-only .fig test is gone, because it says nothing about what stays editable. Nobody but Figma has a grade for .fig files.
+it.each(["FigCraft", "OpenPencil"])(
+  "leaves %s’s Compatibility ungraded until its .fig files are tested",
+  async (name) => {
+    const { benchmarkRows, guideScores } =
+      await import("../../lib/store-report.server");
+    const { alternatives } = await import("./store-alternatives-data");
+    const { guideScore } = await import("./store-file-results");
+    const { appValues, gradeText } = await import("./store-scoring");
+    const rows = [
+      ...benchmarkRows(),
+      ...alternatives.flatMap((guide) => guideScores(guide).rows),
+    ].filter((row) => row.app === name);
+    expect(rows.length).toBeGreaterThan(1);
+    for (const row of rows) {
+      const cell = appValues(guideScore(row)).cells[1];
+      ok(cell);
+      expect(gradeText(cell)).toBe("Not yet graded");
+    }
+  },
+);
 it.each(["lightroom", "illustrator", "tldraw"])(
   "starts %s switching questions closed",
   async (slug) => {
@@ -708,9 +692,10 @@ it("gives the Office apps no Compatibility grade without tests on real files", a
   expect(["WordCraft", "GridCraft", "DeckCraft"].filter(fileResult)).toEqual(
     [],
   );
+  // oracle-change: FigCraft has no file result now that the picture-only test is gone.
   expect(
     ["PhotoCraft", "FigCraft", "VS Code (OSS)"].filter(fileResult),
-  ).toHaveLength(3);
+  ).toEqual(["PhotoCraft", "VS Code (OSS)"]);
 });
 
 it("keeps the readable-text claim within every paired observation interval", () => {

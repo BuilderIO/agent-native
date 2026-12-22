@@ -39,6 +39,11 @@
     "note": "Free, with no paid plans or upgrades in the app. AI features need an AI account.",
     "url": "https://www.agent-native.com/apps/store/calendar/"
   },
+  "Agent-Native Design": {
+    "label": "Free",
+    "note": "The app is open source. Our hosted version comes with free AI credits up to a daily limit, or you can use your own AI key.",
+    "url": "https://github.com/BuilderIO/agent-native/blob/main/templates/design/CHANGELOG.md"
+  },
   "Agent-Native Clips": {
     "label": "Free",
     "note": "The open-source recorder is free. Share links require connected storage, which may cost extra.",

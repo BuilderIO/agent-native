@@ -104,8 +104,6 @@ const link = (label: string, href: string) => `[${label}](${href})`;
 const compatibility: Partial<Record<string, string>> = {
   photoshop:
     "PhotoCraft and Photoshop produced 12 pixel-perfect matches among 22 comparable PNG pairs. Five more came close. All 26 files reopened in Photoshop. On two designs we also confirmed that a teammate could reverse changes to existing layers and recover the original image.",
-  figma:
-    "FigCraft and OpenPencil both opened all 25 files in the command-line test. Only 21 had usable previews for visual comparison. Text on a curve appeared straight in FigCraft.",
 };
 
 function performance(slug: string, names: readonly string[], trial?: Trial) {
@@ -666,45 +664,33 @@ export function buildAlternativesPages(
                 "",
                 finding,
                 "",
-                ...(slug === "figma"
+                ...(slug === "photoshop"
                   ? [
-                      sampleFindings.figcraft,
-                      sampleFindings.pencil,
-                      sampleFindings.cli,
+                      sampleFindings.poster,
+                      sample("PhotoCraft", "riviera-editor.webp"),
+                      sample("Photoshop", "riviera-photoshop.webp"),
+                      sample("Compositor", "riviera-compositor.webp"),
+                      link("Poster results", evidence("photocraft")),
                       "",
-                      link("Figma import results", evidence("fig-import")),
-                      link("Preview comparisons", evidence("fig-files")),
+                      sampleFindings.photo,
+                      link(
+                        "Compare the PNG exports",
+                        evidence("psd-import/workflow"),
+                      ),
+                      "",
+                      "Three 32-bit files and one artboard with a different crop couldn’t be compared.",
+                      link(
+                        "Per-file data (CSV)",
+                        url("/store-preview/samples/psd/results.csv"),
+                      ),
+                      link("Reproduction instructions", evidence("psd-import")),
+                      link("PSD import results", evidence("psd-import")),
+                      link(
+                        "Reopening in Photoshop",
+                        evidence("psd-import/handoff"),
+                      ),
                     ]
-                  : slug === "photoshop"
-                    ? [
-                        sampleFindings.poster,
-                        sample("PhotoCraft", "riviera-editor.webp"),
-                        sample("Photoshop", "riviera-photoshop.webp"),
-                        sample("Compositor", "riviera-compositor.webp"),
-                        link("Poster results", evidence("photocraft")),
-                        "",
-                        sampleFindings.photo,
-                        link(
-                          "Compare the PNG exports",
-                          evidence("psd-import/workflow"),
-                        ),
-                        "",
-                        "Three 32-bit files and one artboard with a different crop couldn’t be compared.",
-                        link(
-                          "Per-file data (CSV)",
-                          url("/store-preview/samples/psd/results.csv"),
-                        ),
-                        link(
-                          "Reproduction instructions",
-                          evidence("psd-import"),
-                        ),
-                        link("PSD import results", evidence("psd-import")),
-                        link(
-                          "Reopening in Photoshop",
-                          evidence("psd-import/handoff"),
-                        ),
-                      ]
-                    : []),
+                  : []),
                 "",
               ]
             : []),

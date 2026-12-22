@@ -58,7 +58,7 @@ import {
   WorkflowTrial,
   MeasurementsDownload,
 } from "./store-fieldwork";
-import { DesignFidelity, PsdFidelity } from "./store-file-fidelity";
+import { PsdFidelity } from "./store-file-fidelity";
 import { guideScore } from "./store-file-results";
 import { Grade } from "./store-grade";
 import { PreviewGrades } from "./store-grade-preview";
@@ -1292,9 +1292,10 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
   const desktopEditors = Boolean(group && guide.slug === "vs-code");
   const english = page.locale === "en-US";
   const words = english ? alternativesGuide(guide.slug) : undefined;
-  const sharing = decision || desktopEditors ? undefined : words?.compatibility;
+  const psds = decision && guide.slug === "photoshop";
+  const sharing = psds || desktopEditors ? undefined : words?.compatibility;
   const files =
-    decision || sharing
+    psds || sharing
       ? "file-compatibility"
       : desktopEditors
         ? "extension-catalog"
@@ -1474,8 +1475,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
         !(page.locale === "en-US" && guideData(guide.slug)) && (
           <DiagramTrial reverse={page.reverse} />
         )}
-      {decision && guide.slug === "photoshop" && <PsdFidelity />}
-      {decision && guide.slug === "figma" && <DesignFidelity />}
+      {psds && <PsdFidelity />}
       {sharing && <FileCompatibility {...sharing} />}
       {desktopEditors && <EditorTiming />}
       {original?.performance &&

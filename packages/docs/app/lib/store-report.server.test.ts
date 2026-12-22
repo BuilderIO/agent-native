@@ -41,6 +41,8 @@ it("counts each alternative separately and locates the original on either side o
   expect(countsFor("figma")).toMatchObject([
     { app: "FigCraft" },
     { app: "OpenPencil" },
+    // oracle-change: The checked Figma guide compares Agent-Native Design too.
+    { app: "Agent-Native Design" },
   ]);
   expect(
     storeFieldwork("en-US", "autocad")?.grid?.rows.find(
@@ -187,6 +189,10 @@ it("uses the same feedback counts, links and takeaways when a product has a dedi
       "Excalidraw",
       // oracle-change: The checked Miro guide shows the shared count for Miro too.
       "Miro",
+      // oracle-change: The checked Figma guide shows the shared counts for all three.
+      "Figma",
+      "FigCraft",
+      "OpenPencil",
     ]),
   );
 });
@@ -224,16 +230,13 @@ it("keeps every guide complete, with its products, pictures and Markdown edition
     const absent = listed.filter(
       ({ id }) => !rows.some((row) => row.id === id),
     );
-    // oracle-change: A guide can cover an app it hasn’t compared tool by tool, if it says so above the table.
+    // oracle-change: A guide can cover an app it hasn’t compared tool by tool, if it says so above the table. Agent-Native Design is graded in the Figma guide now, so it’s no longer an exception.
     const unchecked = (page?.outside ?? []).filter(
       ({ name }) => !grid.apps.includes(name),
     );
     for (const { name } of unchecked)
       expect(guideData(guide.slug)?.gridIntro).toContain(name);
-    expect(absent.map(({ id }) => id)).toEqual([
-      ...(guide.slug === "figma" ? ["design"] : []),
-      ...unchecked.map(({ id }) => id),
-    ]);
+    expect(absent.map(({ id }) => id)).toEqual(unchecked.map(({ id }) => id));
     expect(rows).toHaveLength(grid.apps.length - 1);
     for (const row of grid.rows) {
       expect(row.values).toHaveLength(grid.apps.length);
