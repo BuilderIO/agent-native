@@ -11,8 +11,6 @@ afterEach(cleanup);
 
 // Serve the real sample file, not the thumbnail or a missing public asset.
 it.each([
-  // oracle-change: Readers now use a real DOCX to test tracked table edits.
-  ["word", "DOCX", "PK\x03\x04"],
   ["photoshop", "PSD", "8BPS"],
   ["illustrator", "SVG", "<svg "],
 ])("offers a usable %s practice file", (slug, format, signature) => {
@@ -27,12 +25,11 @@ it.each([
   ).toBeGreaterThan(0);
 });
 
-it.each([
-  // oracle-change: The checked Acrobat guide replaced the scan exercise and its two practice PDFs.
-  "acrobat",
-  // oracle-change: The checked Lightroom guide replaced the two-photo comparison.
-  "lightroom",
-])("leaves the old exercise off the %s guide", (slug) => {
-  const { container } = render(<StoreTrial slug={slug} />);
-  expect(container.innerHTML).toBe("");
-});
+// oracle-change: The checked Acrobat, Word and Lightroom guides replaced their old exercises and practice files.
+it.each(["acrobat", "word", "lightroom"])(
+  "leaves the old exercise off the %s guide, which has its own page file",
+  (slug) => {
+    const { container } = render(<StoreTrial slug={slug} />);
+    expect(container.innerHTML).toBe("");
+  },
+);
