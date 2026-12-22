@@ -22,7 +22,7 @@ ready-made app or a mod instead, see
 
 - [Node.js](https://nodejs.org) 22.22 or later. Check with `node -v`.
 - pnpm. The `corepack enable` command below turns it on. If your Node.js has no
-  `corepack`, run `npm install -g pnpm`.
+  `corepack`, run `npm install -g pnpm` and skip that command.
 - An AI model is only needed for the app's agent to answer. You can set the app
   up and do most of this guide without one.
 
@@ -101,7 +101,9 @@ With a model connected, type this in the prompt box:
 > Call the hello action for Alex.
 
 The agent picks `hello` from its description, passes `Alex` as `name`, and tells
-you the greeting, `Hello, Alex!`. The exact wording of the reply can differ.
+you the greeting, `Hello, Alex!`. The exact wording of the reply can differ. To
+check that it really ran the action, look for a `hello` tool call in the
+conversation.
 
 ## Inspect the action
 
@@ -132,7 +134,7 @@ export default defineAction({
 - `mcpTool` also offers it to
   [outside AI tools](/docs/actions-other-surfaces#mcp) that connect to your app.
 
-[Defining Actions](/docs/actions-defining) covers every option.
+[Defining Actions](/docs/actions-defining) covers the options.
 
 ## Call the action from React
 
@@ -166,9 +168,10 @@ export default function HelloRoute() {
 }
 ```
 
-Open `http://localhost:8080/hello`. The running server picks up the new file,
-so you don't need to restart it. You see **Hello, Alex!**, and it changes as you
-type another name. You didn't write an API route.
+Add `/hello` to the end of your app's local address and open it, for example
+`http://localhost:8080/hello`. You see **Hello, Alex!**, and it changes as you
+type another name. If the page isn't found, stop `pnpm dev` and start it again.
+You didn't write an API route.
 
 ## Change the action
 
@@ -184,7 +187,7 @@ agent get the new greeting too, because they run the same action.
 ## Call actions in other ways
 
 - [HTTP API](/docs/http-api): from a script or another service. The caller
-  has to be signed in.
+  signs in with a session cookie or a [token](/docs/http-api#mint-token).
 - [Command line](/docs/actions-other-surfaces#cli): run or test an action, as
   you did above.
 - [MCP](/docs/actions-other-surfaces#mcp): let an outside AI tool use your

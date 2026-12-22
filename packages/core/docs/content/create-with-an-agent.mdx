@@ -19,7 +19,7 @@ You don't need to connect an AI model to create the app. You need one when you w
 
 ## Paste this prompt
 
-Open your agent in the empty folder and paste the prompt below. Change `my-app` in the first line to your app's name. Use lowercase letters, numbers, and hyphens, such as `support-tracker`. You only need to change it once.
+Open your agent in the empty folder and paste the prompt below. Change `my-app` in the first line to your app's name. Start with a lowercase letter and use only lowercase letters, numbers, and hyphens, such as `support-tracker`. You only need to change it once.
 
 ```markdown
 Create a new Agent-Native app in a new folder named my-app, and start
@@ -33,7 +33,7 @@ it. Use that name wherever a step below says APP_NAME.
    npx --yes @agent-native/core@latest create APP_NAME \
     --standalone --template chat
 3. In the new APP_NAME folder, run `pnpm install`.
-4. Read APP_NAME/AGENTS.md so you know how the app is laid out.
+4. Read AGENTS.md in that folder so you know how the app is laid out.
 5. Start the app with `pnpm dev --no-open` and keep it running in the background.
 6. Read the local URL that `pnpm dev` prints. Check that it responds,
    with `curl "<url>/_agent-native/ping?configuration=1"`. The reply
@@ -134,7 +134,7 @@ Two agents can work on your app, and they do different jobs.
 - Needs a model [connected to the app](/docs/getting-started#connect-an-llm).
 - Is best for everyday work in the app.
 
-Your own agent builds the app. The app's agent runs it. When your own agent adds an action, the app's agent can call that action right away because both use the same action.
+Your own agent builds the app. The app's agent runs it. When your own agent adds an action, the app's agent can find and use it too, while `pnpm dev` is running.
 
 ### Help your own agent build well
 

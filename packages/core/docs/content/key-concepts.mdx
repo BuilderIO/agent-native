@@ -123,7 +123,8 @@ You can reach the same action in several ways:
   [HTTP API](/docs/http-api).
 - **Outside AI tools** use it over [MCP](/docs/mcp-protocol), when the action is
   offered to them.
-- **Other agents** reach it over [A2A](/docs/a2a-protocol).
+- **Other agents** can hand work to your agent over [A2A](/docs/a2a-protocol),
+  and your agent runs the action. Calling an action directly needs extra setup.
 
 [Agent Surfaces](/docs/agent-surfaces) covers the shapes an app can take, from
 chat only to full pages.
@@ -148,16 +149,18 @@ export const forms = table("forms", {
 ```
 
 This describes the table but doesn't create it. You also add a
-[migration](/docs/server-database#migrations). To look inside the local
-database, stop `pnpm dev`, then run:
+[migration](/docs/server-database#migrations). After it has run and you
+have signed in to the app once, stop `pnpm dev` to look inside the local
+database:
 
 ```bash
 pnpm action db-schema
 pnpm action db-query --sql "SELECT * FROM forms"
 ```
 
-By default the app's agent can read the database this way, and it changes data
-only through actions. See [Database](/docs/server-database) and
+The query returns only rows the signed-in person may see. By default the app's
+agent can read the database this way too, and it changes data only through
+actions. See [Database](/docs/server-database) and
 [agent tools](/docs/actions-agent-tools#production-agent-tools).
 
 ## Agent building blocks {#agent-building-blocks}
@@ -167,7 +170,7 @@ Three kinds of file shape what the agent does:
 - **Instructions**, in `AGENTS.md`: what the app is and what rules to follow.
   The agent reads them on every turn, which means every time it replies.
 - **Skills**, in `.agents/skills/<name>/SKILL.md`: how to do one kind of job.
-  The agent reads one when the task matches its description.
+  The agent can load one when the task matches its description.
 - **Actions**, in `actions/`: what the agent can actually do.
 
 See [Writing agent instructions](/docs/writing-agent-instructions) and
@@ -206,8 +209,10 @@ The person can then reply and correct it. See
 
 ## Live sync {#polling-sync}
 
-When the agent changes data during your chat, your page reloads that data on its
-own. You don't write anything for this.
+When the agent changes data during your chat, pages that read it with
+`useActionQuery()` load it again on their own. The Chat template already sets
+this up. Queries you write yourself need
+[change tracking](/docs/client-sync-internals).
 
 Changes from someone else, a scheduled job, or an incoming message need a page
 to opt in, with a short reason:
@@ -271,7 +276,8 @@ person can shape their agent without their own server. See
 
 ## The three layers {#three-layers}
 
-- **Core** is the framework: everything on this page. Every app uses it.
+- **Core** is the framework: actions, data, sign-in, the agent, and live sync.
+  Every app uses it.
 - **[Toolkit](/docs/agent-native-toolkit)** is optional ready-made parts, such
   as editors, sharing, and settings screens.
 - **Templates** are complete apps you can copy and change. See
