@@ -75,8 +75,8 @@ it("starts each chart in the month the project began and keeps later zeros", () 
   expect(labels("GridCraft")).toEqual(["Oct", "Nov"]);
   // Its repository dates from 2018, so a quiet month counts.
   expect(required("Lapce").changes?.commits).toEqual([0, 0, 0, 17, 0, 7]);
-  // Its repository dates from the last day of July.
-  expect(labels("GenOffice Sheets")?.[0]).toBe("Jul");
+  // Its repository was made on the last day of July, before it had any code.
+  expect(labels("GenOffice Sheets")?.[0]).toBe("Aug");
   const { changes } = required("MaterialCraft");
   expect(changes?.period).toBe("November 2026");
   const view = render(<Development names={["MaterialCraft"]} />);
