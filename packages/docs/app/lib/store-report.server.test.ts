@@ -37,6 +37,12 @@ it("counts each alternative separately and locates the original on either side o
       (row) => row.id === "open-aep-projects",
     )?.values,
   ).toEqual(["verified", "missing", "partial"]);
+  // oracle-change: Studio stopped at browser setup on both attempts, so MP4 rendering remains unverified.
+  expect(
+    storeFieldwork("en-US", "after-effects")?.grid?.rows.find(
+      (row) => row.id === "mp4-rendering",
+    )?.values,
+  ).toEqual(["verified", "unknown", "verified"]);
   // Miro is in the first column. Excalidraw's layout mod is partial.
   expect(comparisons.find((item) => item.slug === "miro")).toMatchObject({
     alternatives: ["Excalidraw", "Mermaid Live Editor"],
@@ -138,10 +144,11 @@ it("counts each product sample once, while keeping issue-only feedback out of th
     // oracle-change: Conductor, T3 Code and Sibelius add 19 positive, 25 mixed and 7 negative reports.
     // oracle-change: The music samples add six positive, seven mixed and two negative reports.
     // oracle-change: 66 Mac App Store reviews of OmniGraffle add 23 positive, 15 mixed and 28 negative reports.
-    reports: 11211,
-    positive: 3045,
-    mixed: 2188,
-    negative: 5978,
+    // oracle-change: Twelve more Painter accounts add three positive, two mixed and seven negative reports.
+    reports: 11223,
+    positive: 3048,
+    mixed: 2190,
+    negative: 5985,
   });
   for (const row of [overall, ...categories])
     expect(row.positive + row.mixed + row.negative).toBe(row.reports);

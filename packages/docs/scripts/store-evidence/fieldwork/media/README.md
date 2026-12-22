@@ -19,6 +19,20 @@ To repeat, put a moving element and a caption in a short clip. Replace the capti
 - **EffectCraft 0.26.0.** Import a video, add a text layer and export the frame at one second to PNG. The exported still showed the title over the video. We did not establish whether the entire sequence would export.
 - **HyperFrames CLI 0.10.42.** Render an HTML title with color patches to a four-second MP4 at 24 fps using one worker. Decode the file and count the frames. Four seconds at this rate gives 96 frames. The decoded frame count, patch colors and title pixels passed the checks.
 
+### HyperFrames Studio on Mac
+
+On December 21, 2026, we installed HyperFrames Studio 0.10.42 from the Store in a fresh profile of Agent-Native Desktop 0.2.1982 on an Apple M2 Pro. Studio displayed a three-layer animation with a title, a track and a moving disc.
+
+1. Open the composition and check that the layers appear in the preview and on the timeline.
+2. Choose **Export** in the toolbar. Select MP4, Auto (960 × 540 for this project), 30 fps and Standard quality. Leave GPU encoding off.
+3. Check the render history and look for the output file. Repeat with **Export** in the Renders panel.
+
+Both attempts failed. Studio reported that it couldn’t find Chrome and then couldn’t reach `storage.googleapis.com` to download Chrome Headless Shell 158.0.8127.107. Both render records showed a failed job. Neither attempt produced an MP4 to play or inspect.
+
+Chrome was already installed on the Mac. [Studio checks for a browser before rendering](https://github.com/heygen-com/hyperframes/blob/929059f380980ee733dcf44edc1784ac25eabab1/packages/cli/src/server/studioServer.ts#L761-L766). It [requests a managed browser](https://github.com/heygen-com/hyperframes/blob/929059f380980ee733dcf44edc1784ac25eabab1/packages/cli/src/browser/preflight.ts#L417-L422). In that mode, HyperFrames [skips automatic fallback to system Chrome](https://github.com/heygen-com/hyperframes/blob/929059f380980ee733dcf44edc1784ac25eabab1/packages/cli/src/browser/manager.ts#L606-L637). The [download error](https://github.com/heygen-com/hyperframes/blob/929059f380980ee733dcf44edc1784ac25eabab1/packages/cli/src/browser/manager.ts#L719-L739) suggested setting a browser path, but we found no such control in the Store editor.
+
+The [command-line test](hyper.py.txt) supplied the browser path explicitly. All three runs exited successfully and [all three movies passed the frame checks](validation.json). The export failure above applies to the fresh Store installation on this Mac. We didn’t compare rendering speeds.
+
 ## Placing audio on a timeline
 
 Use an eight-second mono WAV at 48 kHz with a distinctive waveform. Drag it into the project, export a stereo WAV, then align the original and exported waveforms by cross-correlation. Measure the offset from the start of the output and listen for trailing silence.
@@ -40,7 +54,7 @@ The drivers below reproduce the workflow steps. To adapt them, remove the final 
 
 - [FilmCraft, EffectCraft and SoundCraft driver](run.mjs.txt). With builds in the adjacent `../runtime/` directory and the appropriate `Palette.mp4`, `Palette-edited.fcproj` or `Tide.wav` beside the driver, the invocation is `node run.mjs BUILD TRIAL`. BUILD is `stock`, `single`, `effectcraft-web-0.26.0` or `soundcraft-web-0.21.0`. TRIAL is 1 through 3. For FilmCraft, check each format separately. For EffectCraft, `export.time` is the position of the frame in the video. For SoundCraft, see the WAV checks in [validation.json](validation.json).
 - [openDAW Studio web driver](daw.mjs.txt). Use the build path specified in the driver and place `Tide.wav` beside it. Run `node daw.mjs TRIAL` for trials 1 through 3. The timer stops when Save appears, before the file download. The audio check uses the downloaded file.
-- [HyperFrames driver](hyper.py.txt). With the HTML project under `scene/` and HyperFrames under `../runtime/node_modules/`, run `python3 hyper.py`. Each trial includes the time from starting the command until the process exits.
+- [HyperFrames driver](hyper.py.txt). Set `CHROME` to the full path of the browser executable. With the HTML project under `scene/` and HyperFrames under `../runtime/node_modules/`, run `python3 hyper.py`. Each trial includes the time from starting the command until the process exits.
 - [MuseScore driver](score.py.txt) and [macOS isolation wrapper](isolate.sh.txt). With the app under `../runtime/musescore/`, run `python3 score.py`. It creates the MusicXML input, then times transposition and engraving as separate application invocations.
 - [Output checks](validate.py.txt) and [video verification](verify.py.txt) require the source WAV, score, rendered outputs and FFmpeg with ffprobe. Run `python3 validate.py` in a scratch copy containing those outputs to write a fresh validation file. The image checks expect the original colors and title positions. Adjust them for a different scene.
 

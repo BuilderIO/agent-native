@@ -520,10 +520,13 @@ const reports: Partial<Record<string, Report>> = {
           name: "MP4 rendering",
           id: "mp4-rendering",
           values: ["verified", "unknown", "verified"],
-          note: "The HyperFrames command-line tool produced an MP4. We haven’t verified movie export from HyperFrames Studio in the Store. EffectCraft offers H.264 for MP4 and ProRes 4444 for transparent overlays.",
+          note: "We couldn’t verify MP4 export in the Store edition of HyperFrames Studio 0.10.42. Both attempts on our Mac stopped before rendering because Studio couldn’t download Chrome Headless Shell. The standalone command-line tool produced an MP4. EffectCraft offers H.264 for MP4 and ProRes 4444 for transparent overlays.",
           sources: [
             "https://helpx.adobe.com/after-effects/desktop/render-and-export/export-h-264-from-the-after-effects/exporting-h264-from-the-after-effects-render-queue.html",
-            "https://github.com/heygen-com/hyperframes/blob/929059f380980ee733dcf44edc1784ac25eabab1/packages/cli/src/server/studioServer.ts#L1228-L1242",
+            evidenceUrl.replace(
+              "/README.md",
+              "/fieldwork/media/README.md#hyperframes-studio-on-mac",
+            ),
             "https://github.com/storytold/effectcraft/blob/c9339144c4ed1c5fc58292273b1c2c81c6116b58/crates/project/src/render_queue.rs#L518-L522",
           ],
         },
@@ -533,7 +536,7 @@ const reports: Partial<Record<string, Report>> = {
       timing: { kind: "diagnostic", apps: ["HyperFrames"] },
       metric: "Rendering a title with HyperFrames",
       summary:
-        "All three HyperFrames movies contained **96 frames**. We checked the title and color patches on every frame. In EffectCraft we checked a single still from each run.",
+        "All three movies from the HyperFrames command-line tool contained **96 frames**. We checked the title and color patches on every frame. In EffectCraft we checked a single still from each run.",
       method:
         "December 19, 2026 · M2 Pro · HyperFrames CLI 0.10.42 used one worker at 24 fps. We decoded three four-second MP4s. In EffectCraft 0.26.0 we exported a PNG at one second and checked the same colors and title area. We didn’t test a full EffectCraft movie export. We didn’t run After Effects. Three runs per tested workflow on a shared Mac with uncontrolled background load. We didn’t compare speeds.",
       source: "media/README.md#titles-over-video",
@@ -7015,7 +7018,7 @@ const reports: Partial<Record<string, Report>> = {
     feedback: [
       {
         name: "Substance Painter",
-        period: "2020–2026",
+        period: "2016–2026",
         sources: [
           {
             label: "Hacker News",
@@ -7023,11 +7026,11 @@ const reports: Partial<Record<string, Report>> = {
           },
           {
             label: "Steam",
-            counts: [6, 6, 4],
+            counts: [9, 8, 11],
           },
         ],
         takeaway:
-          "Artists liked **painting directly on detailed models** and moving work between Painter and Blender. Steam reviews raised concerns about licensing and opening files from newer versions. Some reported slowdowns with multiple large texture sets.",
+          "Artists liked **painting directly on 3D models**. One lowered the working resolution without reducing the export resolution. Some ran into crashes while baking textures or editing masks. Others had trouble opening files saved in newer versions.",
         href: "substance-painter.md",
       },
       {
