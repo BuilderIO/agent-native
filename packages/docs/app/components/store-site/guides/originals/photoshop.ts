@@ -43,7 +43,7 @@ export const photoshop: OriginalGuide = {
   guideLink: "Compare free Photoshop alternatives",
   performance: {
     summary:
-      "Photoshop wrote the PNG in about half the time of either alternative. PhotoCraft came close to Photoshop when opening the large PSD, while Compositor needed just over a second.",
+      "Photoshop wrote the PNG in about half the time of either alternative. PhotoCraft came close to Photoshop when opening the large PSD, while Compositor 1.9.5 needed just over a second.",
     scope:
       "Graded on opening, saving and exporting a 340 MB PSD, plus blurring a separate 4K PNG, on one M4 Max. We haven’t timed saving or blur in Compositor.",
     method:

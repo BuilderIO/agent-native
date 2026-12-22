@@ -5963,7 +5963,7 @@ const reports: Partial<Record<string, Report>> = {
       geometric: true,
       metric: "Opening a 340 MB PSD and writing a full-size PNG",
       scope:
-        "Photoshop and PhotoCraft displayed the image in about four tenths of a second. Compositor took about 1.2 seconds and needed File → Import. All three wrote identical pixels, though Photoshop produced the smallest PNG and finished sooner after we clicked Save.",
+        "Photoshop and PhotoCraft displayed the image in about four tenths of a second. Compositor 1.9.5 took about 1.2 seconds and needed File → Import. All three wrote identical pixels, though Photoshop produced the smallest PNG and finished sooner after we clicked Save.",
       summary:
         "We used an uncompressed 4096 × 3072 PSD with eight full-size raster layers. One opaque layer hides the others. Compositor listed all eight by name. We verified every exported PNG against the original composite. The file tests throughput on simple artwork, with no editable type or effects.",
       method:

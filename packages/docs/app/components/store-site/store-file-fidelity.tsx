@@ -877,7 +877,7 @@ const article = {
   filesPassed: "files passed",
   csv: "Download all 26 results (CSV)",
   comparison:
-    "We opened the same 26 small PSDs in the PhotoCraft 0.24.6 and Compositor 2.1.1 Mac apps. Each isolates a feature such as a blend mode or a color adjustment. To pass, a file has to look right in the app, then open in Photoshop from a saved copy with our edit in place and still look right.",
+    "We tried the same 26 small PSDs in the PhotoCraft 0.24.6 and Compositor 2.1.1 Mac apps. Each isolates a feature such as a blend mode or a color adjustment. To pass, a file has to look right in the app, then open in Photoshop from a saved copy with our edit in place and still look right.",
   compositor:
     "Compositor opened 23 of the same 26 files and turned down the three 32-bit ones. Before importing most of them, it listed what it would change or leave out. Color adjustments caused most of its misses. It skipped Brightness/Contrast, Exposure, Invert and Threshold layers, and Curves made no visible difference.",
   psdMethod:
