@@ -71,7 +71,7 @@ export default function DocsLayout({
   hideEditLink,
 }: {
   children: ReactNode;
-  markdownUrl?: string;
+  markdownUrl?: string | undefined;
   toc?: TocItem[];
   hideEditLink?: boolean;
 }) {

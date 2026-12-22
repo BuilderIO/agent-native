@@ -207,14 +207,13 @@ describe("template routes", () => {
     const appsGroup = getDocsNavSections("en-US")
       .find((section) => section.id === "framework")
       ?.items.find((item) => item.id === "legacy-apps");
-    expect(appsGroup?.children).toBeDefined();
 
     const collectPaths = (items: NavItem[]): string[] =>
       items.flatMap((item) => [
         ...(item.to ? [item.to] : []),
         ...(item.children ? collectPaths(item.children) : []),
       ]);
-    const sidebarDocPaths = collectPaths(appsGroup!.children!);
+    const sidebarDocPaths = collectPaths(appsGroup?.children ?? []);
     const catalogTemplatePaths = featuredTemplates.map(getTemplateDocsPath);
 
     for (const catalogPath of catalogTemplatePaths) {

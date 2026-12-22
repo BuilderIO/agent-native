@@ -106,17 +106,19 @@ describe("DocsSidebar", () => {
       ["Getting Started", "/docs/desktop/"],
       ["Mods", "/docs/mods/"],
     ]);
-    const [start, cli, ...rest] = sections[1]?.items ?? [];
-    expect(rest).toEqual([]);
-    expect(start?.to).toBe("/docs/skills/");
-    expect(cli?.label).toBe("CLI");
-    expect(cli?.children?.map((item) => item.to)).toEqual([
-      "/docs/mod-cli/",
-      "/docs/mod-cli-install/",
-      "/docs/mod-cli-stack/",
-      "/docs/mod-cli-publish/",
-      "/docs/mod-cli-reference/",
+    expect(sections[1]?.items.map(({ label, to }) => [label, to])).toEqual([
+      ["Getting Started", "/docs/skills/"],
+      ["CLI", undefined],
     ]);
+    expect(sections[1]?.items.at(-1)?.children?.map((item) => item.to)).toEqual(
+      [
+        "/docs/mod-cli/",
+        "/docs/mod-cli-install/",
+        "/docs/mod-cli-stack/",
+        "/docs/mod-cli-publish/",
+        "/docs/mod-cli-reference/",
+      ],
+    );
   });
 
   it("starts each section on its own first page", () => {
