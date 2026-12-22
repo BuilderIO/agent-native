@@ -26,7 +26,6 @@ const query = (repo) => {
   );
   return `query { repository(owner:"${owner}",name:"${name}"){nameWithOwner isArchived isMirror defaultBranchRef{name target{... on Commit{latest:history(first:1,until:"${through}T23:59:59Z"){nodes{committedDate oid}} ${totals.join(" ")}}}}} }`;
 };
-// The same window only needs the projects added since.
 const previous = read("./snapshot.json");
 const known = previous.through === through ? previous.repositories : {};
 const repositories = {};
