@@ -3,7 +3,6 @@ import {
   IconArrowLeft,
   IconArrowUpRight,
   IconChevronRight,
-  IconSearch,
 } from "@tabler/icons-react";
 import { type ReactNode, useLayoutEffect, useRef } from "react";
 import { Link, useLocation, useNavigate, useSearchParams } from "react-router";
@@ -36,6 +35,7 @@ import { StoreDisclaimer } from "./store-parts";
 import { Rail } from "./store-rail";
 import { reviewCopy } from "./store-review-data";
 import { matchesSearch, useModSearch } from "./store-search";
+import { StoreSearchBox } from "./store-search-box";
 import { scrollerOf, StoreSectionNav } from "./store-section-nav";
 import { useAppShelves } from "./store-shelf";
 import { useStorePath } from "./store-site-flag";
@@ -334,21 +334,11 @@ export function StoreApps() {
               )}
             </div>
             <div className="flex min-w-0 flex-col items-start gap-3">
-              <label className="flex w-full items-center gap-3 rounded-lg border border-solid border-[var(--b-border-default)] bg-[var(--b-bg-raised)] px-4 py-3 focus-within:ring-2">
-                <IconSearch size={20} aria-hidden />
-                <input
-                  aria-label={t(
-                    tab === "mods" ? "store.searchMods" : "store.search",
-                  )}
-                  type="search"
-                  value={query}
-                  onChange={(e) => setQuery(e.target.value)}
-                  placeholder={t(
-                    tab === "mods" ? "store.searchMods" : "store.search",
-                  )}
-                  className="min-w-0 w-full border-0 bg-transparent text-base outline-none"
-                />
-              </label>
+              <StoreSearchBox
+                label={t(tab === "mods" ? "store.searchMods" : "store.search")}
+                value={query}
+                onChange={setQuery}
+              />
               {explain && <ModsIntroLinks browseId={browseId} />}
               {selected && <StoreActions type="mod" id={selected.id} />}
             </div>
