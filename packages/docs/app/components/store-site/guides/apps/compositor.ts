@@ -7,7 +7,7 @@ export const compositor: AppGuide = {
   path: "/apps/reviews/compositor/",
   title: "Compositor review: A free Mac photo editor compared with Photoshop",
   description:
-    "Compositor puts a familiar set of photo editing tools in a much simpler Mac workspace. How much can you strip away from Photoshop before you miss it? We tried both with photos, graphics and complex Photoshop files.",
+    "Compositor suits people with a newer Mac who want a simple photo editor and mostly share finished images. Keep Photoshop if you trade layered PSDs.",
   verdict: {
     intro:
       "Compositor is a free photo editor for people who like how Photoshop works but not how crowded it gets. It suits posters, podcast covers and other graphics you make yourself on a recent Mac. **Keep the whole project in Compositor and it’s a pleasant place to work.** Trading layered files with Photoshop is where it lets you down.",
@@ -79,7 +79,7 @@ export const compositor: AppGuide = {
   takeaway:
     "**Compositor makes sense for Mac users who design their own graphics.** For a podcast cover or tour poster, you can keep one editable project and export a fresh image for each release. We’d steer clear of Compositor for client PSDs. Even when every layer was present, the color or lettering could change enough to spoil the design.",
   feedback:
-    "Compositor has no overall grade yet. We timed opening a PSD and writing a PNG, but not saving or blur, so we can’t grade its performance. Its PSD reader decoded 23 of 26 files, but we haven’t compared all those images with Photoshop’s output. We left compatibility and user feedback ungraded because the image comparisons and independent reports are too limited.",
+    "Compositor has no overall grade yet. We timed opening a PSD and writing a PNG, but not saving or blur, so we can’t grade its performance. Its PSD reader decoded 23 of 26 files, but we haven’t compared all those images with Photoshop’s output. That leaves compatibility ungraded too. User feedback has no grade because we haven’t found any independent reports we can count, only bug reports and requests on GitHub.",
   original: "photoshop",
   performanceText: {
     scope:

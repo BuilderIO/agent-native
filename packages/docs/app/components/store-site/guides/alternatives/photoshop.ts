@@ -238,7 +238,7 @@ export const photoshopAlternatives: AlternativesGuide = {
         bad: [
           "**A PSD can come in looking wrong.** In version 1.9.5, a Hubble photo turned yellow and a poster’s city name lost its last letter. Check every import against the original.",
           "**A PSD you send back is harder to edit.** Text becomes a picture, and adjustment layers such as Curves are left out. Keep the Compositor project for changes.",
-          "**It won’t open on every Mac.** You need Apple silicon and macOS 26 or later, and several people on macOS 15 have been caught out by that.",
+          "**It won’t open on every Mac.** You need Apple silicon and macOS 26 or later, and people on macOS 15 have been caught out by that.",
         ],
         quotes: [
           {
@@ -246,12 +246,6 @@ export const photoshopAlternatives: AlternativesGuide = {
             text: "I especially like the native Apple Silicon experience, non-destructive workflow, layer-based editing, and the overall Photoshop-like approach.",
             source: "GitHub, 2026",
             url: "https://github.com/robbietilton/Compositor/issues/225",
-          },
-          {
-            kind: "good",
-            text: "In an amazing example of the power of modern open source development, I requested the addition of Filter Layers, (like adjustment layers but for blurs and sharpening) and it was added to the app within a day.",
-            source: "ProVideo Coalition, 2026",
-            url: "https://www.provideocoalition.com/roundup-new-software-for-video-editors/",
           },
           {
             kind: "good",
