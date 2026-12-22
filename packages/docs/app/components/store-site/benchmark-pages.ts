@@ -21,7 +21,6 @@ export const benchmarkMethodology = {
   /* i18n-ignore: English research pages only. */ description:
     "See how we choose tasks, check exported files, measure performance and grade open-source alternatives. Follow the results back to the test files and code.",
 };
-export { codingStudy } from "../../../lib/benchmark-redirects";
 
 export function benchmarkHref(
   { slug, id }: { slug: string; id: string },
