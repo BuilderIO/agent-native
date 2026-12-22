@@ -668,7 +668,8 @@ it("withholds the After Effects grade when troubleshooting dominates the sample"
   assert.isDefined(sample);
   expect(communityScore(sample.sources)).toEqual({
     score: null,
-    total: 195,
+    // oracle-change: Five Capterra reports expand the sample while 166 support posts still dominate it.
+    total: 200,
     issues: 166,
   });
 });
