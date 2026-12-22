@@ -1159,9 +1159,7 @@ export default function Index() {
         newDesignMode === "app" &&
         !attachmentOnly
       ) {
-        const appPrompt = [message, fileContext]
-          .filter(Boolean)
-          .join("\n\n");
+        const appPrompt = [message, fileContext].filter(Boolean).join("\n\n");
         try {
           await ready;
         } catch (error) {
