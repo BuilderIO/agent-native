@@ -151,7 +151,8 @@ it("resolves every ranking to a unique score and the evidence in the shared guid
     const panels = [...(html ?? "").matchAll(/href="#(reports-[^"]+)"/g)];
     // oracle-change: Only a product with a User feedback grade links to its reports from the table.
     const graded = html?.match(/ · User feedback · [A-D] · /g) ?? [];
-    expect(graded.length > 0).toBe(html === code);
+    // oracle-change: PhotoCraft’s reports were rechecked, so the Photoshop page has a User feedback grade too.
+    expect(graded.length).toBeGreaterThan(0);
     expect(new Set(panels.map((panel) => panel[1])).size).toBe(graded.length);
     for (const panel of panels) expect(html).toContain('id="' + panel[1] + '"');
   }

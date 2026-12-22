@@ -185,6 +185,41 @@ it("counts bug reports and support posts apart from user feedback", async () => 
   ).toBeNull();
 });
 
+it("grades a rechecked app on 40 reports in total, unless one source sways it", async () => {
+  const { benchmarkFeedback } = await import("./store-community-data");
+  type Counts = [number, number, number];
+  const grade = (rechecked: boolean, ...counts: Counts[]) =>
+    benchmarkFeedback(
+      counts.map((item, i) => ({
+        label: "Source " + i,
+        counts: item,
+        rechecked,
+      })),
+    );
+  expect(grade(true, [15, 4, 1], [16, 2, 2])).toEqual({ total: 40, score: 85 });
+  expect(grade(true, [15, 4, 1], [16, 2, 1])).toMatchObject({
+    score: null,
+    gap: "few",
+  });
+  // Without the first source an A falls to a C, which is two letters.
+  expect(grade(true, [90, 0, 0], [5, 0, 5])).toMatchObject({
+    score: null,
+    gap: "split",
+  });
+  // One letter apart is close enough, and a single source has nothing to leave out.
+  expect(grade(true, [80, 0, 20], [6, 0, 4]).score).toBeCloseTo(78.2, 1);
+  expect(grade(true, [30, 5, 5]).score).toBeCloseTo(81.25);
+  // An app that hasn’t been rechecked can’t gain a letter under the new rule.
+  expect(grade(false, [15, 4, 1], [16, 2, 2])).toMatchObject({
+    score: null,
+    gap: "checking",
+  });
+  expect(grade(false, [30, 5, 5], [0, 0, 39])).toEqual({
+    total: 40,
+    score: 81,
+  });
+});
+
 it("names phone app reviews for what they are and holds unchecked letters", async () => {
   const { currentReports, feedbackSummary, benchmarkFeedback } =
     await import("./store-community-data");

@@ -67,6 +67,33 @@ it("gives an overall grade only to a product graded in every category", () => {
   );
 });
 
+it("says why user feedback has no grade", () => {
+  const line = (feedbackGap: "few" | "checking" | "split", performance = 83) =>
+    missingGrades(
+      "PhotoCraft",
+      appValues(
+        guideScore({
+          ...full,
+          feedback: null,
+          feedbackGap,
+          performance: performance || null,
+        }),
+      ),
+    );
+  expect(line("few")).toBe(
+    "No overall grade yet. PhotoCraft needs more user reports.",
+  );
+  expect(line("checking")).toBe(
+    "No overall grade yet. We’re still checking PhotoCraft’s user reports.",
+  );
+  expect(line("checking", 0)).toBe(
+    "No overall grade yet. PhotoCraft needs speed tests. We’re also still checking PhotoCraft’s user reports.",
+  );
+  expect(line("split")).toBe(
+    "No overall grade yet. PhotoCraft’s user reports differ too much from one source to the next.",
+  );
+});
+
 it("counts a category that doesn’t apply as complete, not as missing", () => {
   const chat = { ...full, app: "PhotoCraft", slug: "chatgpt" };
   expect(guideScore(chat)).toMatchObject({

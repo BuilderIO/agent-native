@@ -1,5 +1,6 @@
 import type { benchmarkRows } from "../../lib/store-report.server";
 import { guideData } from "./guides/comparisons";
+import type { FeedbackGap } from "./store-community-data";
 import { development } from "./store-development";
 import { display, letterGrade } from "./store-grade";
 import type { Status } from "./store-photo-report-data";
@@ -133,6 +134,7 @@ export function rankApps(
 }
 
 export type OriginalScores = {
+  feedbackGap?: FeedbackGap | undefined;
   features: number | null;
   performance: number | null;
   feedback: number | null;
@@ -142,6 +144,7 @@ export type OriginalScores = {
 export type GradeValue = {
   value: number | null | undefined;
   applies?: boolean;
+  gap?: FeedbackGap | undefined;
 };
 export type ProductGrades = { overall: number | null; cells: GradeValue[] };
 export const gradeColumns = [
@@ -170,7 +173,7 @@ export function originalValues(
       { value: scores?.features },
       { value: null, applies: scores?.compares ?? true },
       { value: scores?.performance },
-      { value: scores?.feedback },
+      { value: scores?.feedback, gap: scores?.feedbackGap },
       { value: scores?.development },
     ],
   };
@@ -186,7 +189,7 @@ export function appValues(
       { value: features },
       { value: files, applies: result?.compares ?? true },
       { value: speed },
-      { value: feedback },
+      { value: feedback, gap: result?.feedbackGap },
       { value: development },
     ],
   };
@@ -277,12 +280,26 @@ export function missingGrades(
     .filter(
       ({ value, applies, counts }) =>
         value == null && applies !== false && counts,
-    )
+    );
+  const gap = missing
+    .map((cell) => cell.gap)
+    .find((entry) => entry && entry !== "few");
+  const list = missing
+    .filter((cell) => !gap || cell.gap !== gap)
     .map(({ need }) => need);
-  const list = [missing.slice(0, -1).join(", "), missing.at(-1)]
+  const needed = [list.slice(0, -1).join(", "), list.at(-1)]
     .filter(Boolean)
     .join(" and ");
-  return `No overall grade yet. ${name} needs ${list}.`;
+  return [
+    "No overall grade yet.",
+    ...(needed ? [`${name} needs ${needed}.`] : []),
+    ...(gap === "checking"
+      ? [`We’re ${needed ? "also " : ""}still checking ${name}’s user reports.`]
+      : []),
+    ...(gap === "split"
+      ? [`${name}’s user reports differ too much from one source to the next.`]
+      : []),
+  ].join(" ");
 }
 
 export function gradeText({ value, applies }: GradeValue) {

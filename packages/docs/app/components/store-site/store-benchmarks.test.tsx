@@ -62,14 +62,13 @@ it.each([390, 1440])(
       event.preventDefault();
     });
     for (const [bar, row, href] of [
-      // oracle-change: PhotoCraft has no overall score until it has enough user reports, so only its row links to it.
       [
         /^OpenCode · /,
         /^OpenCode, /,
         "/apps/alternatives/claude-code/#score-opencode",
       ],
       [
-        undefined,
+        /^PhotoCraft · /,
         /^PhotoCraft, Adobe Photoshop, Overall /,
         "/apps/reviews/photocraft/",
       ],
@@ -79,7 +78,7 @@ it.each([390, 1440])(
         "/apps/alternatives/datagrip/#score-dbeaver",
       ],
     ] as const) {
-      for (const name of bar ? [bar, row] : [row]) {
+      for (const name of [bar, row]) {
         const link = view.getByRole("link", { name });
         expect(link.getAttribute("href")).toBe(href);
         expect(link.tabIndex).toBe(0);
@@ -138,8 +137,8 @@ it("filters both rankings and links to the coding comparison and methodology", (
   expect(view.getAllByRole("link", { name: /^GridCraft/ })).toHaveLength(1);
   expect(view.queryByRole("link", { name: /^VS Code \(OSS\)/ })).toBeNull();
   fireEvent.click(view.getByRole("button", { name: "Creative" }));
-  // oracle-change: PhotoCraft has no overall score yet.
-  expect(view.getAllByRole("link", { name: /^PhotoCraft/ })).toHaveLength(1);
+  // oracle-change: PhotoCraft has a grade in every category, so it’s in the chart as well as the table.
+  expect(view.getAllByRole("link", { name: /^PhotoCraft/ })).toHaveLength(2);
   expect(view.queryByRole("link", { name: /^GridCraft/ })).toBeNull();
 });
 
@@ -215,8 +214,8 @@ it("updates the ranking without inventing scores for apps with no weighted evide
   const braveScore = score("Brave");
   // oracle-change: An app without a measured performance score has no overall score.
   expect(braveScore).toMatch(/^[A-D]\d/);
-  // oracle-change: An app without enough user reports has no overall score either.
-  expect(score("PhotoCraft")).toBe("Not yet graded");
+  // oracle-change: PhotoCraft’s rechecked reports complete its grades.
+  expect(score("PhotoCraft")).toBe("B77.7");
   expect(score("GridCraft")).toBe("Not yet graded");
   fireEvent.change(view.getByRole("slider", { name: "User feedback" }), {
     target: { value: "100" },

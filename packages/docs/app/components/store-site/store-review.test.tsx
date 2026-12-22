@@ -208,11 +208,10 @@ it.each(reviews)(
     ).toContain(dataDate("performance"));
     expect(html).toContain("creativecommons.org/licenses/by/4.0/");
     const photo = review.id === "photocraft";
+    // oracle-change: PhotoCraft’s rechecked reports complete its grades, so the line about what’s missing is gone.
     for (const output of [html, md])
-      expect(output).toContain(
-        photo
-          ? "No overall grade yet. PhotoCraft needs more user reports."
-          : "No overall grade yet. Compositor needs ",
+      expect(output?.match(/No overall grade yet\. \w+ needs/)?.at(0)).toBe(
+        photo ? undefined : "No overall grade yet. Compositor needs",
       );
     // oracle-change: The teaser leads into paired workspaces, then one expandable speed chart before the verdict.
     expect(html).toContain(
@@ -226,8 +225,8 @@ it.each(reviews)(
     // oracle-change: Compositor ran two of the four graded tasks, so it has no
     // performance grade and therefore no overall grade.
     expect([overall, values[2]].map((v) => v?.toFixed(1))).toEqual(
-      // oracle-change: PhotoCraft needs more user reports before it gets an overall grade.
-      photo ? [undefined, "83.0"] : [undefined, undefined],
+      // oracle-change: PhotoCraft now has a grade in every category.
+      photo ? ["77.7", "83.0"] : [undefined, undefined],
     );
     // The bars run in the trial’s order, not the review’s.
     const bars = html
