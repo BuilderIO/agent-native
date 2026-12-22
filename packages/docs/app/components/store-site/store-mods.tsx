@@ -25,6 +25,7 @@ import {
   type Mod,
   type ModAppId,
   modAppIds,
+  everydayMods,
   featuredMods,
   illustratedMods,
   modImage,
@@ -90,7 +91,7 @@ function ModTile({ mod, theme }: { mod: Mod; theme: TileTheme }) {
 }
 
 export function DiscoverMods({ previous }: { previous: readonly TileTheme[] }) {
-  const { picks, rows } = useModShelf(mods, featuredMods, true);
+  const { picks, rows } = useModShelf(mods, everydayMods, true);
   return (
     <>
       {picks.length > 0 && <ModPromoGrid list={picks} previous={previous} />}
@@ -368,6 +369,7 @@ export function ModsBrowser({
   appId,
   category,
   action,
+  filters,
 }: {
   previous?: readonly TileTheme[] | undefined;
   term: string;
@@ -375,6 +377,7 @@ export function ModsBrowser({
   appId: ModAppId | "all";
   category?: AppGroupId | undefined;
   action: (id: AppGroupId) => ReactNode;
+  filters?: ReactNode;
 }) {
   const t = useT();
   const path = useStorePath();
@@ -411,6 +414,7 @@ export function ModsBrowser({
           {t("store.modsShelf")}
         </h2>
         <ModAppFilter appId={appId} onSelect={setAppId} />
+        {filters && <div className="w-full min-w-0">{filters}</div>}
       </div>
       {selected && (
         <article className="grid gap-6 rounded-2xl border border-solid border-[var(--b-border-default)] p-5 md:grid-cols-2">

@@ -140,6 +140,28 @@ function triple(counts: number[], name: string) {
   return counts;
 }
 
+// Letters waiting for a check of the labels. Counts, bars and quotes still show.
+const heldGrades = new Set<string>([
+  "AppFlowy",
+  "Photoshop",
+  "Adobe Illustrator",
+  "Gmail",
+  "SolidWorks",
+  "Pixelmator Pro",
+  "Todoist",
+  "Cursor",
+  "T3 Code",
+  "Super Productivity",
+  "LibreOffice Calc",
+  "Adobe Audition",
+  "Shotcut",
+  "Kdenlive",
+  "Adobe After Effects",
+]);
+
+export const feedbackMeaning =
+  "This shows how positive people’s posts about the app are. People post more often when something annoys them, so scores tend to run low.";
+
 export function currentReports<T extends Reports>(item: T, name = item.name) {
   if (isRecounted(name)) {
     const { sources, ...rest } = recounts[name];
@@ -150,6 +172,7 @@ export function currentReports<T extends Reports>(item: T, name = item.name) {
         (source): Source => ({
           ...source,
           counts: triple(source.counts, name),
+          ...(heldGrades.has(name) && { graded: false as const }),
         }),
       ),
       href: undefined,
@@ -197,6 +220,8 @@ export function feedbackSummary({ sources, bugReports }: Reports) {
       const s = n === 1 ? "" : "s";
       if (label === "Reddit")
         return `${n} report${s} from app makers’ own communities on Reddit`;
+      if (label.startsWith("Apple App Store"))
+        return `${n} App Store review${s} of the iPhone and iPad app`;
       return label.startsWith("GitHub")
         ? `${n} bug report${s} on GitHub`
         : `${n} support post${s} on ${label}`;
