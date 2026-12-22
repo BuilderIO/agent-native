@@ -312,4 +312,21 @@ export const rustyfiles: AppGuide = {
       ],
     },
   ],
+  verdict: {
+    intro:
+      "RustyFiles gives you two folders side by side in one window, which is a relief when you have hundreds of files to sort. Use it beside Finder, not in place of it. The Mac version is still a beta, so keep a backup.",
+    good: [
+      "**You can see both ends of a move.** Turn on the second pane, then drag a file across or send it from the menu. If you copy the wrong thing, Undo takes it back. In Finder you’d line up two windows.",
+      "**You can look around a ZIP before you unpack it.** Double-click to open it, copy out the one file you want and leave the rest alone. Finder has to unpack the whole thing first.",
+      "**You can check a batch of new names before they’re used.** Swap a word, add numbers or change the case, and each new name shows beside the old one. It won’t start while two names clash, and one undo brings the old names back. It handles one folder at a time.",
+      "**You can find what’s filling your disk.** Pick a folder and RustyFiles draws what’s inside as blocks, so the biggest stands out. If it isn’t allowed into some folders, it tells you how many it left out.",
+      "**There’s nothing to move, and nothing to pay.** It shows the same folders and color tags as Finder, so you can go back at any time. It’s free, with no account and no ads.",
+    ],
+    bad: [
+      "**It can skip things and not tell you.** On a Mac, the ZIPs RustyFiles makes leave out linked files, which only point to another file, and a program inside may not run once it’s unpacked. Use Finder to zip those. An open report lists other actions that miss a file or stop partway. After a big copy, compare the number of files before you delete the originals.",
+      "**It’s new, and it shows.** It first came out in November 2026 and needs macOS 26 or later. Dragging worked for us, but two people report trouble with it on their Macs. Another can’t tell which file is selected in the light theme.",
+      "**Finder still has jobs to do.** It runs your desktop, and you need it to make a Smart Folder. RustyFiles has AirDrop too, but it’s inside the right-click menu under Send with Ferry. Return opens a file here, where Finder would rename it.",
+      "**Be careful where you download it.** Its maker warns that a lookalike site, rustyfiles.org, hands out a copy with a hidden cryptocurrency miner. Use our Store, rustyfiles.com or its GitHub page. The Store’s copy doesn’t update itself.",
+    ],
+  },
 };

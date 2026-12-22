@@ -57,6 +57,74 @@ export const pixelmatorAlternatives: AlternativesGuide = {
         height: 866,
       },
     ],
+    review: {
+      intro:
+        "Pixelmator Pro looks like it came with your Mac. You pick a tool from a strip of icons and its settings open beside the picture. People often say it's quick to learn.",
+      good: [
+        "**It has tools for the fiddly jobs.** Apple's guide covers removing a background, enlarging a small photo and wiping away an object.",
+        "**One app covers a lot.** Apple lists photo fixes, logo drawing, poster templates and short clips, all in the same program.",
+        "**You can still pay once.** The $49.99 Mac app has no monthly fee, which is why many people picked it over Photoshop.",
+      ],
+      bad: [
+        "**The newest tools cost extra.** Warp, Generate Fill and the iPad app come only with Apple Creator Studio, at $12.99 a month or $129 a year.",
+        "**Tools can be hard to find.** They sit in a column of small icons with no names, and it's a common complaint.",
+        "**It stays with Apple.** There's no Windows version, so a shared project can leave a coworker out.",
+      ],
+      quotes: [
+        {
+          kind: "good",
+          text: "I used Photoshop for years, then transitioned to this, and oh my goodness, it’s snappy, lightweight and super pretty.",
+          source: "Mac App Store, 2026",
+          url: "https://apps.apple.com/gb/app/id1289583905?see-all=reviews",
+        },
+        {
+          kind: "bad",
+          text: "But I do wish their UI had more labeling, especially in the right-hand menu, which is just a giant column of icons.",
+          source: "Hacker News, 2023",
+          url: "https://news.ycombinator.com/item?id=35993214",
+        },
+      ],
+      questions: [
+        {
+          q: "Is the $49.99 Pixelmator Pro still getting updates?",
+          a: "**Yes, though less often than the subscription version.** The one-time app reached version 3.8 in April 2026. The subscription app has had three more updates since then.",
+          sources: [
+            [
+              "Pixelmator Pro on the Mac App Store",
+              "https://apps.apple.com/us/app/pixelmator-pro/id1289583905?mt=12",
+            ],
+            [
+              "The subscription version on the App Store",
+              "https://apps.apple.com/us/app/id6746662575",
+            ],
+          ],
+        },
+        {
+          q: "What happens to my projects if I cancel the subscription?",
+          a: "**You keep your files.** The subscription app stops working when the paid period ends. Apple says you can pick your projects up again if you resubscribe or buy the one-time Mac app. It doesn't say what happens to features the one-time version lacks, so export copies before you cancel.",
+          sources: [
+            [
+              "Apple on the two versions",
+              "https://support.apple.com/en-us/125029",
+            ],
+          ],
+        },
+        {
+          q: "Can Pixelmator Pro open and save Photoshop files?",
+          a: "**Yes, with layers.** Apple doesn't say whether text stays editable in the PSD it saves, so check a copy before you send one to someone.",
+          sources: [
+            [
+              "Pixelmator Pro on the Mac App Store",
+              "https://apps.apple.com/us/app/pixelmator-pro/id1289583905?mt=12",
+            ],
+            [
+              "Apple’s list of supported formats",
+              "https://support.apple.com/guide/pixelmator-pro/supported-media-formats-a7veyq8q24zq/mac",
+            ],
+          ],
+        },
+      ],
+    },
   },
   apps: {
     compositor: {
@@ -89,6 +157,68 @@ export const pixelmatorAlternatives: AlternativesGuide = {
           height: 1191,
         },
       ],
+      review: {
+        intro:
+          "Compositor gives you a big canvas, a short column of tools and a layer list. If you liked Pixelmator Pro because it left you alone with the picture, start here.",
+        good: [
+          "**There's little to learn.** The options above the canvas change with the tool, so you aren't digging through panels.",
+          "**You can bend a layer for free.** Its maker includes Warp, while Pixelmator Pro keeps it for subscribers.",
+          "**RAW photos have their own controls.** Its maker says you can adjust light and color before the photo goes into your design.",
+        ],
+        bad: [
+          "**It needs a recent Mac.** Compositor runs only on Apple silicon with macOS 26 or later.",
+          "**Photoshop files need checking.** In our tests of an earlier version, edited text lost its last letter and one photo's colors changed.",
+          "**Logo work is limited.** You get rectangles, ellipses and lines, but no pen tool for drawing your own shapes.",
+        ],
+        quotes: [
+          {
+            kind: "good",
+            text: "I especially like the native Apple Silicon experience, non-destructive workflow, layer-based editing, and the overall Photoshop-like approach.",
+            source: "GitHub, 2026",
+            url: "https://github.com/robbietilton/Compositor/issues/225",
+          },
+        ],
+        questions: [
+          {
+            q: "Will someone with Photoshop be able to edit what I made in Compositor?",
+            a: "**Only partly.** A PSD from Compositor keeps layers and masks. Text, shapes and effects become pixels, and adjustment layers are left out, so keep the Compositor project for later changes.",
+            sources: [
+              [
+                "Compositor’s PSD export code",
+                "https://github.com/robbietilton/Compositor/blob/56447ac7a2b1fee9630e6649072bd8844dd5869a/Compositor/IO/PSD/PSDWriter.swift",
+              ],
+            ],
+          },
+          {
+            q: "Can Compositor remove a background?",
+            a: "**Yes.** Choose Remove Background from the Filter menu. Its Advanced setting is meant for hair and fur, but we haven't compared it with Pixelmator Pro.",
+            sources: [
+              [
+                "Compositor’s documentation",
+                "https://github.com/robbietilton/Compositor#readme",
+              ],
+              [
+                "Compositor’s filter code",
+                "https://github.com/robbietilton/Compositor/blob/56447ac7a2b1fee9630e6649072bd8844dd5869a/Compositor/UI/FilterSheet.swift#L69-L77",
+              ],
+              [
+                "Compositor’s menu code",
+                "https://github.com/robbietilton/Compositor/blob/56447ac7a2b1fee9630e6649072bd8844dd5869a/Compositor/CompositorApp.swift#L379-L389",
+              ],
+            ],
+          },
+          {
+            q: "Is there a Windows version of Compositor?",
+            a: "**Not from its maker.** Other people have made Windows and Linux versions, but the maker doesn't support them.",
+            sources: [
+              [
+                "Compositor’s documentation",
+                "https://github.com/robbietilton/Compositor#readme",
+              ],
+            ],
+          },
+        ],
+      },
     },
     photocraft: {
       intro:
@@ -123,6 +253,76 @@ export const pixelmatorAlternatives: AlternativesGuide = {
           height: 1020,
         },
       ],
+      review: {
+        intro:
+          "PhotoCraft looks and works a lot like Photoshop, with tools on the left and panels on the right. It asks more of you than Pixelmator Pro and gives you more to work with.",
+        good: [
+          "**Photoshop files stay editable.** Text and most adjustments survive when you open a PSD and save it again.",
+          "**It does more for print and repeat work.** Its documentation covers editing in CMYK, and recording a set of steps to run over a folder. Some Photoshop actions won't load fully.",
+          "**It runs almost anywhere.** There are versions for Windows, Linux and both Intel and Apple silicon Macs.",
+        ],
+        bad: [
+          "**It's early software.** Its makers call it early alpha, so save often and keep a copy of anything important.",
+          "**Cutouts need cleanup.** In our test, one click left much of the background attached, and drawing a box around the subject still lost fine feathers.",
+          "**It can feel crowded.** If you never learned Photoshop, all those panels are a lot to take in.",
+        ],
+        quotes: [
+          {
+            kind: "good",
+            text: "…I downloaded PhotoCraft… and haven’t looked back. It’s free, it’s familiar, and it does everything I need.",
+            source: "Hacker News, 2026",
+            url: "https://news.ycombinator.com/item?id=50709710",
+          },
+          {
+            kind: "good",
+            text: "I've swapped Affinity for the open-source PhotoCraft to add logos and captions to my astrophotos. No subscription, no account, runs across platforms.",
+            source: "Bluesky, 2026",
+            url: "https://bsky.app/profile/astrocamp.bsky.social/post/3n4ntshqcnn2p",
+          },
+          {
+            kind: "bad",
+            text: "I just tried PhotoCraft in the ways that I usually use Photoshop. Conclusion: I can't say too much about other features, but brushes come out pretty pixelized and for my purposes, unusable.",
+            source: "Bluesky, 2026",
+            url: "https://bsky.app/profile/nariwalsh.bsky.social/post/3mxffxut52c27",
+          },
+        ],
+        questions: [
+          {
+            q: "Do I need to know Photoshop to use PhotoCraft?",
+            a: "**No, but it helps.** The tools, panels and menus follow Photoshop's layout. Coming from Pixelmator Pro, expect to spend some time finding things.",
+            sources: [
+              [
+                "PhotoCraft’s documentation",
+                "https://github.com/storytold/photocraft#readme",
+              ],
+            ],
+          },
+          {
+            q: "Can PhotoCraft enlarge a small photo the way Pixelmator Pro does?",
+            a: "**No.** You can resize a photo, but there's no AI tool that adds detail like Super Resolution in Pixelmator Pro.",
+            sources: [
+              [
+                "PhotoCraft’s list of gaps",
+                "https://github.com/storytold/photocraft/blob/e843793ed899253194a5a771b2064d0d8d70d59e/docs/gaps.md",
+              ],
+              [
+                "Apple on enlarging photos",
+                "https://support.apple.com/guide/pixelmator-pro/automatically-increase-image-resolution-pix1d6f0eac3/mac",
+              ],
+            ],
+          },
+          {
+            q: "Can PhotoCraft open RAW photos from my camera?",
+            a: "**It developed all ten we tried, including Canon CR3.** We used its command-line tool. It had no color profile for one of the cameras, so try one of your own files first.",
+            sources: [
+              [
+                "Our RAW photo test",
+                "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/visual/camera-raw.md",
+              ],
+            ],
+          },
+        ],
+      },
     },
   },
 };

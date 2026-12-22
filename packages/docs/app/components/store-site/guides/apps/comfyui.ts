@@ -161,4 +161,20 @@ export const comfyui: AppGuide = {
       "https://docs.midjourney.com/hc/en-us/articles/32019750070669-Stealth-Mode",
     ],
   ],
+  verdict: {
+    intro:
+      "ComfyUI is for people who want a say in every step between the first idea and the finished picture. It’s free on your own computer, but you put the steps together yourself, and Midjourney is far less work if you only want something lovely to look at.",
+    good: [
+      "**You can find the step that went wrong.** On screen, each step is a box joined to the next by a line. Resizing and sharpening are separate boxes, so you can change one and leave the rest alone. In Midjourney, you can reuse the words and settings behind a picture, but you can’t open up the steps.",
+      "**One recipe can handle a whole set.** That suits product photos that should all get the same size and sharpening. You can swap the pictures in one at a time or let a script do it, which Midjourney’s rules don’t allow.",
+      "**Your pictures remember how they were made.** ComfyUI stores the steps and settings inside each PNG, so you can open an old one and carry on. Anyone you send the file to can see them too. Some websites strip them out, so keep your original.",
+      "**Private work can stay private.** With a model on your own computer, you don’t have to upload anything, and you can work without the internet. Midjourney keeps pictures private only on its two most expensive plans, from $60 a month, or $48 a month if you pay for a year.",
+    ],
+    bad: [
+      "**There’s a lot to learn first.** You need to know what each box does before your pictures get better. Making one from words also takes a model, usually a download of several gigabytes. ComfyUI’s ready-made templates tell you which one is missing and can fetch it.",
+      "**Your computer sets the limits.** Plan on a strong graphics card, or a Mac with an Apple chip and at least 16 GB of memory. Without one, you can pay for Comfy Cloud, which starts at $20 a month and works in a browser. Your pictures then leave your computer.",
+      "**The Store edition is only a start.** It comes without a picture model and doesn’t use your graphics card. If you plan to use ComfyUI often, get the full app from comfy.org.",
+      "**An update can upset a working setup.** Community add-ons can stop working or get in each other’s way. They’re also code running on your computer, so stick to ones you trust, and don’t change anything in the middle of a job.",
+    ],
+  },
 };

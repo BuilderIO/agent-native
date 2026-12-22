@@ -284,4 +284,21 @@ export const zen: AppGuide = {
       ],
     },
   ],
+  verdict: {
+    intro:
+      "Zen puts your address bar, pinned pages and tabs in one slim sidebar and gives the page the rest of the window. It will feel familiar if you used Arc, and it helps if you juggle several projects. In return you give up Chrome extensions, a phone app and, for now, Netflix and similar services on Mac and Windows.",
+    good: [
+      "**Every project can have its own space.** Tabs, pins and folders stay with the project, and you switch from the bottom of the sidebar. A space can have its own sign-ins too, so work and personal accounts don’t mix. That part isn’t automatic: you give each space a container, which is a separate set of sign-ins.",
+      "**You can peek at a link and keep your place.** Glance opens it in a panel over what you’re reading. In an ordinary tab, hold Shift and click. In a pinned tab, links to other sites do it without the shortcut.",
+      "**You can compare pages in one window.** Put up to four next to each other, each with its own address and back button. The sidebar treats them as one item. Four is a squeeze on a laptop.",
+      "**The full uBlock Origin runs here.** We installed it and it worked, which Chrome no longer allows. Zen takes Firefox add-ons, so that’s where the rest of your extensions come from too.",
+      "**Your Arc spaces can move in.** Zen’s release notes and code say it brings over spaces, folders and pinned tabs while Arc is still on your computer. We couldn’t test that, because we didn’t have Arc installed when it closed. Unpinned tabs stay behind, so open Arc and export its list of links as well.",
+    ],
+    bad: [
+      "**You’ll need a second browser for streaming.** Zen says Netflix, Disney+, Prime Video and Spotify’s web player don’t work in the current release on Mac or Windows. A fix is in its preview version. Ordinary video isn’t affected.",
+      "**Chrome extensions don’t work.** Look for a Firefox version of each one you rely on before you move. Many have one, but not all.",
+      "**It lives on your computer only.** No phone app is planned. You can use Firefox on your phone and share bookmarks, passwords and history through a free Mozilla account.",
+      "**Some people run into rough edges.** They complain that it uses a lot of memory and that some sites look wrong, since some are built with Chrome in mind. Recent updates fixed several memory leaks. A small team makes Zen and takes in Firefox’s security fixes, so don’t skip its updates.",
+    ],
+  },
 };

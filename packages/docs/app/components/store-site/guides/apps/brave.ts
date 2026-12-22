@@ -304,4 +304,20 @@ export const brave: AppGuide = {
       ],
     },
   ],
+  verdict: {
+    intro:
+      "Brave feels like Chrome after someone has cleared most of the ads away. The habits you have still work, so the switch is mostly an evening of moving your passwords and turning off extras you never asked for.",
+    good: [
+      "**Ads are blocked before you touch a setting.** The blocker is called Shields, and it stops ads and trackers that come from other companies. You’ll notice it more on some sites than others. National Geographic’s home page contacted 10 other web addresses in Brave and at least 35 in Chrome. CNN and The Guardian contacted the same number in both.",
+      "**You can still use the full uBlock Origin.** Chrome no longer runs it. Brave keeps its own copy in the extension settings, for when you want finer control than Shields gives you. For everything else there’s the Chrome Web Store, and Brave says any extension that works in Chrome works here.",
+      "**Trying it doesn’t cost you Chrome.** The two browsers share nothing, so you can use both for a while and there’s nothing to undo. Brave offers to copy your bookmarks, history and extensions across.",
+      "**Your phone can keep up without an account.** Install Brave there too and link the two with a private code. Brave’s documentation says bookmarks, passwords and open tabs can then follow you. We didn’t try this part.",
+    ],
+    bad: [
+      "**You have to tidy it first.** A new tab starts with sponsored ads, a news feed invitation and an offer for a VPN. One switch turns off the ads, and the rest have settings of their own. The crypto wallet and rewards stay off unless you start them.",
+      "**Some sites fight back.** Now and then a page breaks, or a site keeps checking that you’re human. Click the lion in the address bar to turn Shields off for that site and leave it on everywhere else.",
+      "**Your Google Account stops helping.** It won’t fill in your passwords here or show the tabs from your phone. On a Mac, you save your Chrome passwords to a file, import it into Brave, then delete the file because anyone who opens it can read it.",
+      "**It won’t change how you organize your work.** You get named tab groups, along the top or down the side. If you want a separate place for each project, look at Zen.",
+    ],
+  },
 };

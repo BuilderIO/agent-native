@@ -52,6 +52,80 @@ export const midjourneyAlternatives: AlternativesGuide = {
         height: 2048,
       },
     ],
+    review: {
+      intro:
+        "Midjourney is a website with one box to type in. Describe a picture and four versions appear, usually moodier and better lit than what you had in mind. **It feels like handing a note to an artist who has strong opinions.**",
+      good: [
+        "**It has taste when you’re out of ideas.** People who’ve tried the newer rivals still come back for artwork that doesn’t look like a photo.",
+        "**It gets you unstuck.** Scroll through what other people have made, borrow a style and try your own words with it. One contractor uses it for slide artwork and says it saves several hours each time, even though the pictures usually need work in Photoshop.",
+        "**Any computer will do.** Midjourney’s own machines do the work, so an old laptop is fine.",
+      ],
+      bad: [
+        "**It doesn’t always listen.** If you need three red chairs by a window, expect to try again and again. One regular user tried newer models and found they follow details much better.",
+        "**You pay before you know if it suits you.** There’s no free trial on the website, and the cheapest month is $10.",
+        "**Strangers can see your work.** Your pictures are open to other people unless you pay for Pro or Mega, which start at $60 a month or $48 a month if you pay for a year, and switch on Stealth mode.",
+      ],
+      link: ["Visit Midjourney", "https://www.midjourney.com/"],
+      quotes: [
+        {
+          kind: "good",
+          text: "I still use Midjourney, because all of these major players are so bad at stylistic and creative work.",
+          source: "Hacker News, 2025",
+          url: "https://news.ycombinator.com/item?id=46292074",
+        },
+        {
+          kind: "good",
+          text: "I suspect a lot of people try it then bounce off back to Midjourney, like I did.",
+          source: "Hacker News, 2025",
+          url: "https://news.ycombinator.com/item?id=43919768",
+        },
+        {
+          kind: "bad",
+          text: "I just cancelled my Midjourney subscription, it feels like it's fallen too far behind for the stuff I'd like to do.",
+          source: "Hacker News, 2024",
+          url: "https://news.ycombinator.com/item?id=41824926",
+        },
+        {
+          kind: "bad",
+          text: 'I remember really enjoying Midjourney for months, until one day my normal generations were hit with the error "your prompt was safe, but we think the image that was generated goes against our guidelines".',
+          source: "Hacker News, 2026",
+          url: "https://news.ycombinator.com/item?id=51010253",
+        },
+      ],
+      questions: [
+        {
+          q: "Can Midjourney draw the same character twice?",
+          a: "Yes, more or less. You can give it up to four pictures to work from, and it tries to keep the face and clothes. Small details can still change, so check them side by side.",
+          sources: [
+            [
+              "Midjourney on its Edit Model",
+              "https://docs.midjourney.com/hc/en-us/articles/48495453462797-Edit-Model",
+            ],
+          ],
+        },
+        {
+          q: "Do I need Discord to use Midjourney?",
+          a: "No. You can do it all on the Midjourney website now. That wasn’t always so, and older guides still send you to Discord.",
+          sources: [
+            [
+              "Midjourney on its website",
+              "https://docs.midjourney.com/hc/en-us/articles/33390732264589-Creating-on-Web",
+            ],
+          ],
+        },
+        {
+          q: "Do I keep my Midjourney pictures if I cancel?",
+          a: "Yes. Midjourney says the pictures you made are still yours. If your company makes more than $1 million a year, read its terms first, because you’ll need a Pro or Mega plan when you make them.",
+          sources: [
+            ["Midjourney’s prices", "https://www.midjourney.com/pricing"],
+            [
+              "Midjourney’s terms",
+              "https://docs.midjourney.com/hc/en-us/articles/32083055291277-Terms-of-Service",
+            ],
+          ],
+        },
+      ],
+    },
   },
   apps: {
     comfyui: {
@@ -81,6 +155,88 @@ export const midjourneyAlternatives: AlternativesGuide = {
             "In ComfyUI's mask editor, you paint over the part you want to change and leave the rest alone. Photo: NASA/Kennedy Space Center.",
         },
       ],
+      review: {
+        intro:
+          "ComfyUI looks more like a wiring diagram than an art app. Each box does one job, such as loading a photo or writing the description, and you join them with lines. **Press Run and the picture moves from box to box until it’s done.**",
+        good: [
+          "**A saved picture brings its recipe back.** Drop it onto an empty canvas and every step and setting returns. We tried it with a photo edit, without an AI model, and got exactly the same result.",
+          "**You only work it out once.** Swap in the next photo, press Run, and every step repeats. We did six photos this way.",
+          "**Nobody’s watching or counting.** Once a model is on your computer, you can work with the internet off and make as many pictures as you like.",
+        ],
+        bad: [
+          "**The first hour is hard.** You’ll download several gigabytes and meet words like checkpoint and node. Starting from a template helps.",
+          "**Even a good laptop can struggle.** One person waited 399 seconds for a picture on a 24 GB MacBook Pro, and the computer froze while it worked.",
+          "**Updates can break things.** Add-ons made by other people sometimes clash with each other or stop working. If you’ve got a recipe you depend on, don’t update the day before a deadline.",
+        ],
+        quotes: [
+          {
+            kind: "good",
+            text: "…I've found it a nice interface once you get used to it. Copy/paste a workflow to start with if you're lost.",
+            source: "Hacker News, 2026",
+            url: "https://news.ycombinator.com/item?id=48668446",
+          },
+          {
+            kind: "good",
+            text: "I was using ComfyUI recently and the docs told me to drag a screenshot of a node configuration to load it. I was in disbelief but it worked.",
+            source: "Hacker News, 2024",
+            url: "https://news.ycombinator.com/item?id=38986286",
+          },
+          {
+            kind: "good",
+            text: "I love running Flux2 locally via ComfyUI.",
+            source: "Hacker News, 2026",
+            url: "https://news.ycombinator.com/item?id=49185135",
+          },
+          {
+            kind: "bad",
+            text: "In ComfyUI using default z-image workflow, generating a single image just took me 399 seconds, during which the computer froze and my airpods lost audio.",
+            source: "Hacker News, 2025",
+            url: "https://news.ycombinator.com/item?id=46176998",
+          },
+          {
+            kind: "bad",
+            text: "On the hate side, ComfyUI is just so, so difficult to use on a normal size screen with a trackpad.",
+            source: "Hacker News, 2026",
+            url: "https://news.ycombinator.com/item?id=48246474",
+          },
+        ],
+        questions: [
+          {
+            q: "Do I need an NVIDIA graphics card for ComfyUI?",
+            a: "No. It also supports newer AMD cards, Intel’s Arc cards and Macs with Apple’s own chips. It can run without a graphics card, but its makers warn that’s slower. How long you wait depends on the model and your memory.",
+            sources: [
+              [
+                "ComfyUI’s requirements",
+                "https://docs.comfy.org/installation/system_requirements",
+              ],
+            ],
+          },
+          {
+            q: "Can I copy someone else’s ComfyUI recipe?",
+            a: "Yes. If they share the original picture, drop it onto your canvas and the steps appear. Some websites strip that hidden information out, so ask for the workflow file if nothing happens.",
+            sources: [
+              [
+                "ComfyUI’s project page",
+                "https://github.com/Comfy-Org/ComfyUI#readme",
+              ],
+            ],
+          },
+          {
+            q: "Can ComfyUI make videos?",
+            a: "Yes, with a video model and patience. One person made a short dance clip in a couple of minutes on a gaming computer. Another waited over an hour for nine seconds on a 64 GB MacBook Pro.",
+            sources: [
+              [
+                "A Hacker News post",
+                "https://news.ycombinator.com/item?id=44050109",
+              ],
+              [
+                "A Hacker News post",
+                "https://news.ycombinator.com/item?id=49252931",
+              ],
+            ],
+          },
+        ],
+      },
     },
   },
   compatibility: {
