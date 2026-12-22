@@ -41,8 +41,8 @@ export const excel: GuideData = {
       {
         id: "several-people-editing-at-once",
         name: "Several people editing at once",
-        values: ["verified", "missing", "partial", "missing", "partial"],
-        note: "Excel shows everyone’s changes as they type. LibreOffice Calc lets several people edit a shared file, but changes are combined only when each person saves. Univer Sheets does it live in its paid version. GenOffice Sheets doesn’t have it. A proposal to add it was closed in December 2026.",
+        values: ["verified", "missing", "partial", "missing", "missing"],
+        note: "Excel shows everyone’s changes as they type. LibreOffice Calc lets several people edit a shared file, but changes are combined only when each person saves. Univer Sheets has it only in its paid version. GenOffice Sheets doesn’t have it. A proposal to add it was closed in December 2026.",
         sources: [
           "https://support.microsoft.com/en-us/office/collaborate-on-excel-workbooks-at-the-same-time-with-co-authoring-7152aa8b-b791-414c-a3bb-3024e46fb104",
           "https://github.com/storytold/gridcraft/blob/v0.20.0/docs/gaps.md",
@@ -55,12 +55,12 @@ export const excel: GuideData = {
         id: "pivottables",
         name: "PivotTables",
         values: ["verified", "partial", "verified", "verified", "mod"],
-        note: "A PivotTable sums up a long list by group. GridCraft can make them, according to its documentation, but we haven’t tested them. It has no calculated items, some PivotTables lose fields or disappear when it saves, and a Distinct Count turns into a plain Count if you refresh it in Excel. Univer Sheets can make a one-time summary with the Quick pivot mod.",
+        note: "A PivotTable sums up a long list by group. GridCraft can make them, according to its documentation, but we haven’t tested them. It has no calculated items, and a Distinct Count turns into a plain Count if you refresh it in Excel. People report that some PivotTables lose fields when it saves, or turn into plain numbers that no longer update. GenOffice Sheets has them too, according to its documentation, but we haven’t tested those either. Univer Sheets can make a one-time summary with the Quick pivot mod.",
         sources: [
           "https://support.microsoft.com/en-us/excel/get-started/create-a-pivottable-to-analyze-worksheet-data",
           "https://github.com/storytold/gridcraft/blob/v0.20.0/docs/target-app-parity.md",
           "https://help.libreoffice.org/latest/en-US/text/scalc/guide/datapilot.html",
-          "https://github.com/genspark-ai/genoffice/blob/main/apps/sheets/docs/compatibility.md",
+          "https://github.com/genspark-ai/genoffice/blob/main/apps/shell/src/renderer/src/i18n/help/topics/sheets.en.md",
           "https://github.com/BuilderIO/agent-native/tree/main/mods/univer/univer-quick-pivot",
         ],
       },
@@ -124,7 +124,7 @@ export const excel: GuideData = {
     {
       name: "Microsoft Excel",
       love: "**How much it can do**, from bookkeeping to complex financial models. People also like opening the same files on several devices, and how it copes with big ones.",
-      miss: "**Not losing work to a crash** comes up most. Next are the subscription, weaker Mac and phone versions, clunky menus and slowness.",
+      miss: "**Not losing work to a crash** comes up often. So do the subscription, weaker Mac and phone versions, clunky menus and slowness.",
       quotes: [
         {
           text: "Thank you Excel, very cool. I love when you crash for absolutely no reason (logs didn't display any errors) and lose me 2 hours of progress.",
@@ -159,7 +159,7 @@ export const excel: GuideData = {
     },
     {
       name: "GenOffice Sheets",
-      love: "We haven’t found anyone describing what they like about its spreadsheets yet.",
+      love: "We found one blogger who uses it often and likes that it has charts and PivotTables.",
       miss: "Most reports come from a bug tracker and cover the whole GenOffice suite, so they say little about its spreadsheets.",
       quotes: [],
     },
@@ -229,5 +229,5 @@ export const excel: GuideData = {
   takeaway:
     "**Yes, for the spreadsheets you keep yourself.** Start with GridCraft and keep Excel for the few workbooks that need macros, Power Query or live editing.",
   method:
-    "Features come from each project’s documentation and from using the apps. The score is the share of the list an app covers, with partial support counting as half. A is 90 or more, B is 75 or more, C is 50 or more.\n\nFor compatibility, we changed one cell in each of 19 everyday workbooks, saved them from GridCraft, LibreOffice Calc and GenOffice Sheets, and opened the results in desktop Excel. GridCraft ran in its web version. LibreOffice Calc and GenOffice Sheets saved the files through their command-line tools. The chart shows the share Excel opened without a repair message. We don’t know whether the repairs lost anything. Excel has no bar because we haven’t tested its own saved copies yet. For macros, we changed a cell in public workbooks using the command-line tools for GridCraft and GenOffice Sheets, then checked that the macro code inside was identical. LibreOffice Calc saved one such workbook. It kept the macros but rewrote the part of the file that holds them. We didn’t run the macros afterwards. We tried one workbook with a password in GridCraft and LibreOffice Calc. The other GridCraft checks used its web version, which is the one in our Store.\n\nThe development score is the share of full months with a public release, over the last 12 months or since the first release if that’s more recent. LibreOffice Calc and Univer Sheets are counted through the projects they belong to. The charts show changes to the code and don’t affect the score.\n\nUser feedback comes from firsthand reports on Hacker News, Bluesky and Apple’s App Store. The grade is the share that are positive, with mixed reports counting as half. An app needs at least 40 reports from a source before that source counts toward a grade. Some of Excel’s reports are about its phone and tablet app. People use GitHub to report problems, so what they say there can appear under what users miss but never counts toward a grade.\n\nPerformance and overall grades will follow once every app has been measured.",
+    "Features come from each project’s documentation and from using the apps. The score is the share of the list an app covers, with partial support counting as half. A is 90 or more, B is 75 or more, C is 50 or more.\n\nFor compatibility, we changed one cell in each of 19 everyday workbooks, saved them from GridCraft, LibreOffice Calc and GenOffice Sheets, and opened the results in desktop Excel. GridCraft ran in its web version. LibreOffice Calc and GenOffice Sheets saved the files through their command-line tools. There’s no grade from that test yet. Excel offered to repair some of the copies from LibreOffice Calc and one from GenOffice Sheets, and we don’t know whether those repairs lost anything. For macros, we changed a cell in public workbooks using the command-line tools for GridCraft and GenOffice Sheets, then checked that the macro code inside was identical. LibreOffice Calc saved one such workbook. It kept the macros but rewrote the part of the file that holds them. We didn’t run the macros afterwards. We tried one workbook with a password in GridCraft and LibreOffice Calc. The other GridCraft checks used its web version, which is the one in our Store.\n\nThe development score is the share of full months with a public release, over the last 12 months or since the first release if that’s more recent. LibreOffice Calc and Univer Sheets are counted through the projects they belong to. The charts show changes to the code and don’t affect the score.\n\nUser feedback comes from people’s own reports on forums, social networks, app stores, review sites and blogs. The grade is the share that are positive, with mixed reports counting as half. We don’t count reviews of Excel’s iPhone and iPad app. People use GitHub to report problems, so what they say there can appear under what users miss but never counts toward a grade.\n\nPerformance and overall grades will follow once every app has been measured.",
 };
