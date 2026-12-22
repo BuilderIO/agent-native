@@ -1420,8 +1420,7 @@ const messages = {
     customizeOnline: "線上",
     customizeOnlineBadge: "加入等候名單",
     customizeLocally: "本機",
-    newerAppNote:
-      "桌面應用程式會開啟較新版本的 {{name}}，與此範本各自獨立。",
+    newerAppNote: "桌面應用程式會開啟較新版本的 {{name}}，與此範本各自獨立。",
     communityNew: "新應用程式",
     communityComingSoon: "即將推出",
     communityGithubStars: "{{count}} 個 GitHub 星星",

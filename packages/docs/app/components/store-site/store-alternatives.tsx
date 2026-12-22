@@ -36,6 +36,7 @@ import {
 } from "./store-content";
 import { compositorSlides } from "./store-design-comparisons";
 import { openPencilSlides } from "./store-design-comparisons";
+import { development } from "./store-development";
 import { Development } from "./store-development-chart";
 import { DiagramTiming } from "./store-diagram-timing";
 import { DiagramTrial } from "./store-diagram-trial";
@@ -287,11 +288,13 @@ export function SectionNav({
   pair,
   office = false,
   performance = true,
+  activity = true,
   mods = true,
 }: {
   pair: boolean;
   office?: boolean;
   performance?: boolean;
+  activity?: boolean;
   mods?: boolean;
 }) {
   const nav = useRef<HTMLElement>(null);
@@ -303,7 +306,7 @@ export function SectionNav({
     ...(office ? [["office-files", "Compatibility"]] : []),
     ...(performance ? [["performance", "Performance"]] : []),
     ...(pair ? [["file-compatibility", "File imports"]] : []),
-    ["development", "Development"],
+    ...(activity ? [["development", "Development"]] : []),
     ["customization", "Customization"],
     ...(mods ? [["editor-mods", "Mods"]] : []),
     ["recommendation", "Would we switch?"],
@@ -330,7 +333,7 @@ export function SectionNav({
       window.removeEventListener("scroll", update, true);
       window.removeEventListener("resize", update);
     };
-  }, [pair, office, performance, mods]);
+  }, [pair, office, performance, activity, mods]);
   useEffect(() => {
     const bar = nav.current,
       link = bar?.querySelector<HTMLElement>("[aria-current]");
@@ -1365,6 +1368,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
           pair={Boolean(decision)}
           office={office}
           performance={desktopEditors || hasPrimary || Boolean(extra)}
+          activity={scoreGrid?.apps.some(development) ?? false}
           mods={modApps.length > 0}
         />
       )}

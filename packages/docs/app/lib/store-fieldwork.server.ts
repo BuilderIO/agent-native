@@ -3310,50 +3310,35 @@ const reports: Partial<Record<string, Report>> = {
           id: "send-from-gmail",
           values: ["verified", "verified"],
           note: "Agent-Native Mail sends through your existing Gmail account. Your address stays the same.",
-          sources: [
-            "https://support.google.com/mail/answer/2819488?hl=en",
-            "",
-          ],
+          sources: ["https://support.google.com/mail/answer/2819488?hl=en", ""],
         },
         {
           name: "Combined inbox",
           id: "combined-inbox",
           values: ["verified", "missing"],
           note: "Gmail’s mobile app offers All inboxes. Agent-Native Mail shows one account at a time.",
-          sources: [
-            "https://support.google.com/mail/answer/6078445?hl=en",
-            "",
-          ],
+          sources: ["https://support.google.com/mail/answer/6078445?hl=en", ""],
         },
         {
           name: "Automatic filing",
           id: "automatic-filing",
           values: ["verified", "verified"],
           note: "Gmail filters use search criteria. Agent-Native Mail takes instructions in plain language to label or archive messages.",
-          sources: [
-            "https://support.google.com/mail/answer/6579?hl=en",
-            "",
-          ],
+          sources: ["https://support.google.com/mail/answer/6579?hl=en", ""],
         },
         {
           name: "Keyboard shortcuts",
           id: "keyboard-shortcuts",
           values: ["verified", "verified"],
           note: "J, K, E and R carry over for navigation, archiving and replies. Enable keyboard shortcuts in Gmail first.",
-          sources: [
-            "https://support.google.com/mail/answer/6594?hl=en",
-            "",
-          ],
+          sources: ["https://support.google.com/mail/answer/6594?hl=en", ""],
         },
         {
           name: "Search across accounts",
           id: "search-across-accounts",
           values: ["unknown", "missing"],
           note: "Gmail’s Multiple inboxes setting groups mail by search criteria. We couldn’t verify one web search across two accounts. Agent-Native Mail searches the account you have open.",
-          sources: [
-            "https://support.google.com/mail/answer/9694882?hl=en",
-            "",
-          ],
+          sources: ["https://support.google.com/mail/answer/9694882?hl=en", ""],
         },
         {
           name: "Thread summaries",
@@ -3370,10 +3355,7 @@ const reports: Partial<Record<string, Report>> = {
           id: "message-labels",
           values: ["verified", "verified"],
           note: "Gmail lets you organize conversations with labels. Agent-Native Mail can apply them as part of a sorting rule.",
-          sources: [
-            "https://support.google.com/mail/answer/118708?hl=en",
-            "",
-          ],
+          sources: ["https://support.google.com/mail/answer/118708?hl=en", ""],
         },
       ],
     },
@@ -7235,10 +7217,7 @@ const reports: Partial<Record<string, Report>> = {
           id: "draft-replies",
           values: ["verified", "verified"],
           note: "Superhuman can prepare replies automatically. In Agent-Native Mail, ask the agent to draft one from the open thread.",
-          sources: [
-            "https://superhuman.com/apps/mail",
-            "",
-          ],
+          sources: ["https://superhuman.com/apps/mail", ""],
         },
         {
           name: "Open tracking",

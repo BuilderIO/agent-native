@@ -464,7 +464,6 @@ function buildDocsSitePages(rootDir: string): DocsSitePage[] {
     : [];
 
   const templateSource = fs.readFileSync(templateCardPath, "utf8");
-  // These hosted apps moved to newer versions that are not the public template.
   const newerHosted = new Set(["mail", "calendar"]);
   const templatePages = parseTemplatePages(templateSource).map((template) => {
     const copy = enUS.templates[template.slug];

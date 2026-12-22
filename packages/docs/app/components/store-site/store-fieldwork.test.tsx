@@ -390,6 +390,7 @@ it("keeps the two WordCraft studies separate and out of speed grades", () => {
     ],
   ] as const) {
     assert.isDefined(study.grid);
+    assert.isDefined(study.trial);
     const { apps } = study.grid;
     expect(speedRatios(apps, study.trial)).toEqual([null, null]);
     expect(study.trial).not.toHaveProperty("local");
@@ -813,6 +814,7 @@ it("shows the isolated Cursor and Zed measurements without a speed grade", () =>
 it("keeps the four terminal pairs separate from Ghostty’s launch diagnostic", () => {
   const data = storeFieldwork("en-US", "warp");
   assert.isDefined(data?.grid);
+  assert.isDefined(data.trial);
   expect(data.trial.runs.map((r) => r.tasks.map((t) => t.ms.length))).toEqual([
     [4, 4],
     [4, 4],
@@ -858,6 +860,7 @@ it.each([
   (slug, counts, medians) => {
     const data = storeFieldwork("en-US", slug);
     assert.isDefined(data?.grid);
+    assert.isDefined(data.trial);
     expect(data.trial.runs).toEqual([]);
     const study = data.additionalTrials?.[0];
     assert.isDefined(study);

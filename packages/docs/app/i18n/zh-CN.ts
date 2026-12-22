@@ -1415,8 +1415,7 @@ const zhCN = {
     customizeOnline: "在线",
     customizeOnlineBadge: "加入等候名单",
     customizeLocally: "本地",
-    newerAppNote:
-      "桌面应用会打开更新版本的 {{name}}，与此模板相互独立。",
+    newerAppNote: "桌面应用会打开更新版本的 {{name}}，与此模板相互独立。",
     communityNew: "新应用",
     communityComingSoon: "即将推出",
     communityGithubStars: "{{count}} 个 GitHub 星标",
