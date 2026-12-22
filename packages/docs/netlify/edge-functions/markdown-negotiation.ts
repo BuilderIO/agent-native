@@ -72,8 +72,6 @@ export const config = {
     "/:locale/templates",
     "/:locale/templates/",
     "/:locale/templates/*",
-    "/docs/getting-started",
-    "/:locale/docs/getting-started",
     "/docs/resources",
     "/docs/workspace",
     "/:locale/docs/workspace",
