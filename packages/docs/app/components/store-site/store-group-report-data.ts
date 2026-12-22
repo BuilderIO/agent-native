@@ -1,3 +1,4 @@
+import { sharedEntry } from "./guides/comparisons";
 import type { FeatureGrid } from "./store-photo-report-data";
 const groups: Partial<Record<string, FeatureGrid>> = {
   miro: {
@@ -229,5 +230,5 @@ const groups: Partial<Record<string, FeatureGrid>> = {
   },
 };
 export function groupReport(slug: string) {
-  return groups[slug];
+  return sharedEntry(groups, slug);
 }

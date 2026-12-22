@@ -241,9 +241,8 @@ export const zen: AppGuide = {
   reports: [
     {
       name: "Zen",
-      period: "August 2024 to December 2026",
-      href: "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/zen-browser.md",
-      sources: [],
+      love: "**The way it organizes a day.**",
+      miss: "**Polish and speed.** Some see it use a lot of memory. The data-loss report is one person’s account, and the same post describes a falling-out with Zen’s author.",
       quotes: [
         {
           text: "It was almost feature complete for what I needed and haven’t looked back",
@@ -261,14 +260,11 @@ export const zen: AppGuide = {
           href: "https://news.ycombinator.com/item?id=49949314",
         },
       ],
-      love: "**The way it organizes a day.**",
-      miss: "**Polish and speed.** Some see it use a lot of memory. The data-loss report is one person’s account, and the same post describes a falling-out with Zen’s author.",
     },
     {
       name: "Arc",
-      period: "November 2022 to December 2026",
-      href: "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/arc.md",
-      sources: [],
+      love: "**The way it thought about tabs.**",
+      miss: "**A say in when tabs disappear.**",
       quotes: [
         {
           text: "It was a revelation when I first discovered it",
@@ -286,8 +282,6 @@ export const zen: AppGuide = {
           href: "https://news.ycombinator.com/item?id=38147071",
         },
       ],
-      love: "**The way it thought about tabs.**",
-      miss: "**A say in when tabs disappear.**",
     },
   ],
 };

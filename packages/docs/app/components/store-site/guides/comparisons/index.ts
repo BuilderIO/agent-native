@@ -1,12 +1,18 @@
 import { arc } from "./arc";
 import { dropbox } from "./dropbox";
-import { excel } from "./excel";
 import { finder } from "./finder";
 import { googleChrome } from "./google-chrome";
 import type { GuideData } from "./types";
 
-const pages: GuideData[] = [arc, dropbox, excel, finder, googleChrome];
+const pages: GuideData[] = [arc, dropbox, finder, googleChrome];
 
 export function guideData(slug: string | undefined) {
   return pages.find((page) => page.slug === slug);
+}
+
+export function sharedEntry<T>(
+  entries: Partial<Record<string, T>>,
+  slug: string | undefined,
+) {
+  return slug && !guideData(slug) ? entries[slug] : undefined;
 }

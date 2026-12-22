@@ -1,10 +1,11 @@
 import { IconChevronDown } from "@tabler/icons-react";
 
+import { sharedEntry } from "./guides/comparisons";
 import { additionalFeatures } from "./store-additional-features-data";
 import { labels } from "./store-photo-report-data";
 
 export function pairedFeatures(slug: string, apps: readonly string[]) {
-  const tracker = additionalFeatures[slug];
+  const tracker = sharedEntry(additionalFeatures, slug);
   if (
     !tracker ||
     apps.length !== 2 ||
@@ -25,7 +26,7 @@ export function AdditionalFeatures({
   slug: string;
   apps: readonly string[];
 }) {
-  const tracker = additionalFeatures[slug];
+  const tracker = sharedEntry(additionalFeatures, slug);
   if (!tracker || !apps.includes(tracker.app)) return null;
   const { app, reference, rows } = tracker;
   return (

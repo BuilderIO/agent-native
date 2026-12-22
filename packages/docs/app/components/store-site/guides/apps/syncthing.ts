@@ -276,9 +276,8 @@ export const syncthing: AppGuide = {
   reports: [
     {
       name: "Syncthing",
-      period: "May 2014 to December 2026",
-      href: "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/syncthing.md",
-      sources: [],
+      love: "**It keeps going for years** with hardly any attention.",
+      miss: "**Something that’s always on**, and less tidying up after two people change the same note.",
       quotes: [
         {
           text: "I have never had any issues, and I have been running this setup for many years",
@@ -301,8 +300,6 @@ export const syncthing: AppGuide = {
           href: "https://news.ycombinator.com/item?id=37253055",
         },
       ],
-      love: "**It keeps going for years** with hardly any attention.",
-      miss: "**Something that’s always on**, and less tidying up after two people change the same note.",
     },
   ],
 };

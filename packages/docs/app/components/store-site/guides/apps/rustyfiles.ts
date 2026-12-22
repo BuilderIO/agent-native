@@ -267,9 +267,7 @@ export const rustyfiles: AppGuide = {
   reports: [
     {
       name: "RustyFiles",
-      period: "December 2026",
-      href: "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/rustyfiles.md",
-      sources: [],
+      miss: "It’s too early for a score. The app only became public in November 2026. We found two people praising it on Bluesky, and one likes that it’s “incredibly fast, has a clean UI, dual panes, and instant file previews.” Everything else was on its own bug tracker, where people mostly go when something is wrong.",
       quotes: [
         {
           text: "incredibly fast, has a clean UI, dual panes, and instant file previews",
@@ -282,13 +280,11 @@ export const rustyfiles: AppGuide = {
           href: "https://github.com/gelenmedya/rustyfiles/issues/4830",
         },
       ],
-      miss: "It’s too early for a score. The app only became public in November 2026. We found two people praising it on Bluesky, and one likes that it’s “incredibly fast, has a clean UI, dual panes, and instant file previews.” Everything else was on its own bug tracker, where people mostly go when something is wrong.",
     },
     {
       name: "Finder",
-      period: "April 2020 to December 2026",
-      href: "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/finder.md",
-      sources: [],
+      love: "**Columns, and an app that behaves like the rest of the Mac.**",
+      miss: "**A search they can trust, and simple things kept simple.**",
       quotes: [
         {
           text: "the best way to manage and explore files",
@@ -311,8 +307,6 @@ export const rustyfiles: AppGuide = {
           href: "https://news.ycombinator.com/item?id=45260959",
         },
       ],
-      love: "**Columns, and an app that behaves like the rest of the Mac.**",
-      miss: "**A search they can trust, and simple things kept simple.**",
     },
   ],
 };

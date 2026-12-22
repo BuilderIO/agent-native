@@ -261,9 +261,8 @@ export const brave: AppGuide = {
   reports: [
     {
       name: "Brave",
-      period: "January 2017 to December 2026",
-      href: "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/brave-browser.md",
-      sources: [],
+      love: "**How little they have to think about it.**",
+      miss: "**Restraint, and fewer broken pages.** Some fans switched the extras off first, and others never noticed them. Most other complaints are about browsing itself: pages that break or load slowly, trouble on phones and extra checks that you’re human.",
       quotes: [
         {
           text: "I’ve seen zero ads since using Brave. it’s baked in you don’t even think about it",
@@ -281,14 +280,11 @@ export const brave: AppGuide = {
           href: "https://news.ycombinator.com/item?id=46299219",
         },
       ],
-      love: "**How little they have to think about it.**",
-      miss: "**Restraint, and fewer broken pages.** Some fans switched the extras off first, and others never noticed them. Most other complaints are about browsing itself: pages that break or load slowly, trouble on phones and extra checks that you’re human.",
     },
     {
       name: "Google Chrome",
-      period: "December 2009 to October 2026",
-      href: "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/google-chrome.md",
-      sources: [],
+      love: "**Sites that just work, and passwords that follow them.**",
+      miss: "**Their ad blocker, and a lighter touch on their computer.**",
       quotes: [
         {
           text: "Nowadays I stay because I keep my passwords synced over my Google Account",
@@ -306,8 +302,6 @@ export const brave: AppGuide = {
           href: "https://news.ycombinator.com/item?id=48472663",
         },
       ],
-      love: "**Sites that just work, and passwords that follow them.**",
-      miss: "**Their ad blocker, and a lighter touch on their computer.**",
     },
   ],
 };

@@ -19,7 +19,8 @@ it("keeps a pair’s additional checks outside the grades in a three-app compari
   expect(disclosure.open).toBe(false);
   fireEvent.click(trigger);
   expect(disclosure.open).toBe(true);
-  expect(disclosure.querySelectorAll("li")).toHaveLength(19);
+  // oracle-change: The list gained a camera RAW row.
+  expect(disclosure.querySelectorAll("li")).toHaveLength(20);
   expect(disclosure.textContent).not.toContain("Open a layered PSD");
   expect(
     within(disclosure)
