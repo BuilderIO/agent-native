@@ -214,6 +214,12 @@ export const zen: AppGuide = {
   ],
   questions: [
     [
+      "Coming from Chrome instead?",
+      "The original uBlock Origin installs and runs in Zen, which Chrome no longer allows. Check that your other extensions have a Firefox version before you move.",
+      "Best Google Chrome alternatives",
+      "/apps/alternatives/google-chrome/",
+    ],
+    [
       "Is Zen safe to use?",
       "It’s built on Firefox and takes in its security updates. It’s made by a very small team, so keep it up to date and don’t skip releases.",
       "Zen’s release notes",

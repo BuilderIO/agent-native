@@ -177,6 +177,12 @@ export const dropbox: GuideData = {
       "https://docs.syncthing.net/users/versioning.html",
     ],
     [
+      "What do they cost?",
+      "Dropbox Basic is free, with 2 GB for three devices. Plus has 2 TB for one person at $9.99 a month paid yearly, or $11.99 paid monthly. Standard starts at 3 TB for a team, at $15 a person each month, paid yearly. Syncthing is free for any use. **The real cost is a computer that stays on**, if you want your devices to catch up at any hour. An old laptop or a small home server will do.",
+      "Dropbox plans",
+      "https://www.dropbox.com/plans",
+    ],
+    [
       "Does Syncthing work when my other computer is off?",
       "Not until it’s back on. Changes wait, then move once both devices are online.",
       "Syncthing’s FAQ",

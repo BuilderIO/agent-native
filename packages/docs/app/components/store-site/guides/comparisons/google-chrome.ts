@@ -216,6 +216,12 @@ export const googleChrome: GuideData = {
       "https://support.google.com/chrome/answer/95606",
     ],
     [
+      "What do they cost?",
+      "All three browsers are free. Brave also sells extras you can ignore: ad-free search at $3 a month, a VPN at $9.99 a month, a stronger plan for its Leo assistant at $14.99 a month, and Brave Origin, a version without the extras, for $59.99 once. Origin is free on Linux. Some of Chrome’s Gemini features need a paid Google AI plan, from $4.99 a month.",
+      "What Brave Origin costs",
+      "https://brave.com/origin/",
+    ],
+    [
       "Will my Chrome extensions work in Brave?",
       "Yes. Brave installs them from the Chrome Web Store, and says any extension that works in Chrome works there too.",
       "Brave’s comparison with Chrome",
