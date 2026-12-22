@@ -34,6 +34,7 @@ import {
 import { loadSiteContentFromDisk } from "../lib/site-content-node";
 import { communityApps } from "./components/community-apps";
 import {
+  DOCS_HOME_SLUG,
   DOCS_LOCALES,
   docsLocaleFromSegment,
   docsMarkdownPathForSlug,
@@ -252,6 +253,7 @@ export function buildPrerenderPaths(): string[] {
     .filter(
       (page) =>
         !draftSlugs.has(page.docSlug) &&
+        page.docSlug !== DOCS_HOME_SLUG &&
         page.docSlug !== "getting-started" &&
         !isRedirectedDocsPath(page.path) &&
         !isRequestRenderedAppPath(page.path) &&

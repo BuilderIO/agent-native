@@ -115,7 +115,11 @@ function actionFor(link: HTMLAnchorElement) {
     return link.getAttribute("aria-haspopup") === "dialog"
       ? "setup"
       : "get_desktop";
-  if (target === "/docs/" || target === "/docs/quickstart/")
+  if (
+    target === "/docs/" ||
+    target === "/docs/getting-started/" ||
+    target === "/docs/quickstart/"
+  )
     return "start_docs";
 }
 
