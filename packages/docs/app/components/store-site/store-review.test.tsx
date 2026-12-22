@@ -15,6 +15,9 @@ import {
   reviewStudies,
 } from "./guides";
 import { highlightsFor } from "./guides/highlights";
+import { inlineMarkdown } from "./guides/markdown";
+import { InlineText } from "./guides/studies";
+import type { Inline } from "./guides/types";
 import { feedbackFor } from "./store-community-data";
 import { questionsFor } from "./store-comparison-questions";
 import { prices } from "./store-comparison-sources";
@@ -341,4 +344,16 @@ it("shows quotes only for an app with both a good one and a bad one", () => {
   expect(highlightsFor("notecraft")).toEqual([]);
   expect(highlightsFor("rustyfiles")).toEqual([]);
   expect(highlightsFor("unknown")).toEqual([]);
+});
+
+it("separates two links in a row and leaves a sentence with links alone", () => {
+  const cursor = { text: "Cursor", href: "https://example.com/cursor" };
+  const zed = { text: "Zed", href: "https://example.com/zed" };
+  const text = (parts: Inline[]) =>
+    renderToStaticMarkup(<InlineText parts={parts} />).replace(/<[^>]+>/g, "");
+  expect(text([cursor, zed])).toBe("Cursor · Zed");
+  expect(text(["See ", cursor, " and ", zed, "."])).toBe("See Cursor and Zed.");
+  expect(inlineMarkdown([cursor, zed])).toBe(
+    "[Cursor](https://example.com/cursor) · [Zed](https://example.com/zed)",
+  );
 });
