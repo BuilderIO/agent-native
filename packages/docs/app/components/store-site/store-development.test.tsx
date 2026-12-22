@@ -1,150 +1,97 @@
 // @vitest-environment jsdom
-import { cleanup, fireEvent, render } from "@testing-library/react";
+import { cleanup, render } from "@testing-library/react";
 import { afterEach, expect, it } from "vitest";
 
 import projects from "../../../scripts/store-evidence/activity/repos.json";
 import {
-  activityGrade,
-  activitySummary,
   development,
-  monthlyReleases,
+  developmentMarkdown,
   months,
-  through,
+  newSince,
+  releaseScore,
+  releaseSummary,
 } from "./store-development";
 import { Development } from "./store-development-chart";
 
 afterEach(cleanup);
 
-function requiredProject(name: string) {
+function required(name: string) {
   const item = development(name);
-  if (item?.kind !== "repository")
-    throw new Error("No repository activity for " + name);
+  if (!item) throw new Error("No development record for " + name);
   return item;
 }
 
-it("counts recent weeks, with no extra credit for volume", () => {
-  const week = (active: number, stale = 0) =>
-    Array.from({ length: 12 }, (_, i) =>
-      i >= 12 - active - stale && i < 12 - stale ? "commit" : null,
-    );
-  expect(activityGrade(week(10), false)).toBe("A");
-  expect(activityGrade(week(10, 2), false)).toBe("B");
-  expect(activityGrade(week(6, 3), false)).toBe("B");
-  expect(activityGrade(week(6, 4), false)).toBe("C");
-  expect(activityGrade(week(1), false)).toBe("C");
-  expect(activityGrade(week(0), false)).toBe("D");
-  expect(activityGrade(week(12), true)).toBe("D");
-  expect(development("Photoshop")).toBeUndefined();
+// oracle-change: Development grades now count months with a public release instead of weeks with commits.
+it("scores the known months that had a release", () => {
+  expect(releaseScore({ counted: 12, released: 9 })).toBe(75);
+  expect(releaseScore({ counted: 1, released: 1 })).toBe(100);
+  expect(releaseScore({ counted: 0, released: 0 })).toBeNull();
+  expect(releaseScore({ counted: 12, released: 10, unknown: 2 })).toBe(100);
+  expect(releaseScore({ counted: 12, released: 9, unknown: 3 })).toBeNull();
 });
 
-it("scores public releases by full calendar month, at most the last 12", () => {
-  const score = (counts: Record<string, number>, before: string) =>
-    monthlyReleases(new Map(Object.entries(counts)), before);
-  // The month of the first release and the current month are both partial.
-  expect(score({ "2026-10": 20, "2026-11": 10 }, "2026-12")).toEqual({
-    first: "2026-10",
-    released: 1,
-    counted: 1,
-    score: 100,
-  });
-  expect(score({ "2026-10": 1 }, "2026-11")).toBeUndefined();
-  expect(score({ "2024-01": 1, "2026-02": 1 }, "2026-12")).toMatchObject({
-    released: 1,
-    counted: 12,
-  });
-  expect(requiredProject("PhotoCraft").grade).toBe("A");
+it("grades originals and alternatives by the same rule, under either name", () => {
+  expect(required("Adobe Photoshop")).toEqual(required("Photoshop"));
+  expect(required("Photoshop").score).toBeNull();
+  expect(required("Adobe InDesign").score).toBeCloseTo(83.3, 1);
+  expect(required("Adobe Illustrator").score).toBe(75);
+  expect(required("SVG-Edit").score).toBe(25);
+  expect(releaseSummary(required("Excalidraw"))).toContain("not yet graded");
 });
 
-it("grades only stable Mac announcements for Chrome and keeps repository filters separate", () => {
-  const item = development("Google Chrome");
-  if (item?.kind !== "releases") throw new Error("Missing Chrome releases");
-  expect(item.grade).toBe("A");
-  expect(item.active).toBe(12);
-  expect(item.total).toBe(17);
-  expect(item.weeks.map((dates) => dates.length)).toEqual([
-    2, 1, 2, 1, 2, 1, 2, 1, 1, 1, 1, 2,
-  ]);
-  expect(activitySummary(item.name)).toContain(
-    "Stable Mac release announcements in 12/12 weeks",
+it("marks only products with less than a year of releases as new", () => {
+  expect(newSince(required("GridCraft"))).toBe(
+    "New: first released October 2026",
   );
-  expect(item).not.toHaveProperty("counts");
-  expect(item).not.toHaveProperty("repo");
-  const view = render(<Development names={[item.name, "Brave"]} />);
-  const weekly = () => view.getByRole("list", { name: /Stable Mac releases/ });
-  expect(weekly().children).toHaveLength(12);
-  expect(
-    view
-      .getByRole("link", { name: /Latest announcement Dec 17, 2026/ })
-      .getAttribute("href"),
-  ).toBe(item.latest.source_url);
-  fireEvent.change(view.getByRole("combobox"), { target: { value: "3" } });
-  expect(
-    view.getByRole("list", { name: "Brave · Pull requests merged" }),
-  ).toBeTruthy();
-  expect(weekly().children).toHaveLength(12);
-  view.rerender(<Development names={[item.name]} />);
-  expect(view.queryByRole("combobox")).toBeNull();
-  expect(view.queryByText(/Last commit/)).toBeNull();
+  expect(newSince(required("Univer Sheets"))).toBeUndefined();
+  expect(newSince(required("Adobe Illustrator"))).toBeUndefined();
 });
 
-it("keeps all upstream weeks inside their observation windows", () => {
+it("has six months of activity for every listed repository", () => {
   expect(months).toHaveLength(6);
-  for (const { name } of projects) {
-    const project = requiredProject(name);
-    expect(project.weeks).toHaveLength(12);
-    const outsideWindow = project.weeks.filter(
-      (week, i) =>
-        week !== null &&
-        Math.floor((Date.parse(through) - Date.parse(week)) / 604800000) !==
-          11 - i,
-    );
-    expect(outsideWindow).toEqual([]);
-    expect(project.counts).toHaveLength(6);
-    for (const row of project.counts) {
-      expect(row).toHaveLength(5);
-      expect(row.every((v) => Number.isSafeInteger(v) && v >= 0)).toBe(true);
-    }
-  }
+  for (const { name } of projects)
+    for (const count of required(name).changes?.commits ?? [])
+      expect(Number.isSafeInteger(count) && count >= 0).toBe(true);
 });
 
-it("switches both app charts, keeping disabled issue trackers distinct from zero activity", () => {
-  const view = render(
-    <Development names={["PhotoCraft", "Photoshop", "Brave"]} />,
-  );
-  const values = (name: string) =>
-    Array.from(
-      view
-        .getByRole("list", { name })
-        .querySelectorAll("[role=listitem] > span"),
-      (bar) => bar.textContent,
-    );
-  expect(values("Brave · Commits")).toHaveLength(6);
-  // Only Brave had commits in the first three months. PhotoCraft's
-  // first commits should show the new total without a growth rate.
-  expect(view.getAllByText(/%/).map((el) => el.textContent)).toEqual([
-    "+20.3%",
+it("draws public projects on one scale and leaves out private code", () => {
+  const names = ["Microsoft Excel", "GridCraft", "Univer Sheets"];
+  const view = render(<Development names={names} />);
+  const charts = view.getAllByRole("img");
+  expect(charts.map((chart) => chart.getAttribute("aria-label"))).toEqual([
+    expect.stringMatching(
+      /^Changes to GridCraft’s .*Sep 0, Oct [\d,]+, Nov [\d,]+$/,
+    ),
+    expect.stringMatching(/^Changes to Univer Sheets’s .*Nov \d+$/),
   ]);
-  expect(view.getByText("21,277")).toBeTruthy();
-  fireEvent.change(view.getByRole("combobox"), { target: { value: "3" } });
-  expect(view.getAllByText(/%/).map((el) => el.textContent)).toEqual(["-4%"]);
-  for (const [metric, label] of [
-    "Issues opened",
-    "Issues closed",
-    "Pull requests opened",
-    "Pull requests merged",
-    "Commits",
-  ].entries()) {
-    fireEvent.change(view.getByRole("combobox"), {
-      target: { value: String(metric) },
-    });
-    const expected = requiredProject("PhotoCraft").counts.map((row) => {
-      const value = row.at(metric);
-      if (value === undefined) throw new Error("Missing count for " + label);
-      return value.toLocaleString("en-US");
-    });
-    expect(values("PhotoCraft · " + label)).toEqual(expected);
-    expect(view.queryAllByText(/issues turned off/)).toHaveLength(
-      metric < 2 ? 1 : 0,
+  const top = (chart: HTMLElement) =>
+    Math.min(
+      ...(chart.querySelector("polyline")?.getAttribute("points") ?? "")
+        .split(" ")
+        .map((point) => Number(point.split(",")[1])),
     );
-  }
+  const [gridcraft, univer] = charts.map(top);
+  expect(gridcraft).toBe(2);
+  expect(univer).toBeGreaterThan(40);
+  expect(view.getByText(/all on the same scale/)).toBeTruthy();
+  expect(
+    view.getByRole("link", { name: "Microsoft Excel" }).closest("li")
+      ?.textContent,
+  ).toBe("Microsoft Excel: public releases in 12 of 12 months");
+});
+
+it("shows the evidence straight away when there is nothing to chart", () => {
+  const view = render(<Development names={["Microsoft Excel"]} />);
+  expect(view.queryByRole("img")).toBeNull();
+  expect(view.getByRole("group").hasAttribute("open")).toBe(true);
+  expect(render(<Development names={["Unknown"]} />).container.innerHTML).toBe(
+    "",
+  );
+});
+
+it("puts the grades and the charts in Markdown", () => {
+  const text = developmentMarkdown(["Microsoft Excel", "GridCraft"]).join("\n");
+  expect(text).toContain("A (100) · public releases in 12 of 12 months");
+  expect(text).toContain("New: first released October 2026");
+  expect(text).toMatch(/\[GridCraft\]\(https:\/\/github\.com\S+\): Jun 0/);
 });

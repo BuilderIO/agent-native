@@ -1,158 +1,139 @@
-import chrome from "../../../scripts/store-evidence/activity/chrome-releases.json";
-import fixes from "../../../scripts/store-evidence/activity/fixes.json";
 import releases from "../../../scripts/store-evidence/activity/releases.json";
 import projects from "../../../scripts/store-evidence/activity/repos.json";
 import snapshot from "../../../scripts/store-evidence/activity/snapshot.json";
-import { letterGrade } from "./store-grade";
+import { display, letterGrade } from "./store-grade";
 
-export const { through, months } = snapshot;
-const repositories = new Map(Object.entries(snapshot.repositories));
+export const { months } = snapshot;
 export const developmentTitle = "Active development";
 export const developmentRule =
-  "We count weeks with commits unless a release measure is shown. A requires at least 10 of the last 12 weeks, including one of the last two. B requires six active weeks, including one of the last four. C means some activity below those thresholds. D means no activity in 12 weeks or an archived project. A dash means we lack public evidence.";
+  "We divide the months that had a public release by the full months since the product first came out, counting at most the last 12.";
+export const developmentLimits =
+  "Previews and nightly builds don’t count. We leave out months we couldn’t check, and give no grade when that’s more than one in five or when a product publishes neither numbered versions nor dated notes.";
 
-export function activityGrade(
-  weeks: readonly (string | null)[],
-  archived: boolean,
-): "A" | "B" | "C" | "D" {
-  const active = weeks.filter(Boolean).length;
-  if (archived || !active) return "D";
-  if (active >= 10 && weeks.slice(-2).some(Boolean)) return "A";
-  if (active >= 6 && weeks.slice(-4).some(Boolean)) return "B";
-  return "C";
+type Releases = {
+  source?: string;
+  first?: string;
+  counted: number;
+  released: number;
+  unknown?: number;
+  unversioned?: boolean;
+};
+const releasesByProduct = new Map<string, Releases>(Object.entries(releases));
+const activityByRepo = new Map(Object.entries(snapshot.repositories));
+const siteNames: Partial<Record<string, string>> = {
+  "Adobe Photoshop": "Photoshop",
+  "Visual Studio Code": "VS Code",
+  "Brave Browser": "Brave",
+  "Zen Browser": "Zen",
+};
+
+export function releaseScore({ counted, released, unknown = 0 }: Releases) {
+  return !counted || unknown / counted > 0.2
+    ? null
+    : (100 * released) / (counted - unknown);
 }
 
-const releaseMonths = new Map(
-  Object.entries(releases).map(([name, { months }]) => [
-    name,
-    new Map(Object.entries(months)),
-  ]),
-);
-
-/**
- * Full calendar months with a public release, out of the full months since the
- * first one, at most the last 12. The month of the first release is partial.
- */
-export function monthlyReleases(
-  counts: ReadonlyMap<string, number>,
-  before: string,
-) {
-  const first = [...counts.keys()].sort().at(0);
-  if (!first) return;
-  const full: string[] = [];
-  const month = new Date(first + "-01T00:00:00Z");
-  for (;;) {
-    month.setUTCMonth(month.getUTCMonth() + 1);
-    const key = month.toISOString().slice(0, 7);
-    if (key >= before) break;
-    full.push(key);
-  }
-  const counted = full.slice(-12);
-  if (!counted.length) return;
-  const released = counted.filter((key) => counts.get(key)).length;
-  return {
-    first,
-    released,
-    counted: counted.length,
-    score: (100 * released) / counted.length,
-  };
-}
-
-function chromeActivity(name: string) {
-  // A newer repository snapshot needs a matching release window.
-  if (chrome.window.through_utc_date_inclusive !== through) return;
-  const start = chrome.window.start_utc_date_inclusive;
-  if (Date.parse(through) - Date.parse(start) !== 83 * 86400000) return;
-  const weeks = Array.from({ length: 12 }, () => [] as string[]);
-  const posts = [...chrome.primary_releases].sort((a, b) =>
-    a.blog_date.localeCompare(b.blog_date),
-  );
-  const latest = posts.at(-1);
-  if (!latest) return;
-  for (const post of posts) {
-    const index = Math.floor(
-      (Date.parse(post.blog_date) - Date.parse(start)) / 604800000,
-    );
-    if (!Number.isInteger(index) || index < 0) return;
-    const week = weeks.at(index);
-    if (!week) return;
-    week.push(post.blog_date);
-  }
-  const dates = weeks.map((week) => week.at(-1) ?? null);
-  return {
-    kind: "releases" as const,
-    label: "Stable Mac releases", // i18n-ignore: English benchmark edition.
-    name,
-    weeks,
-    active: dates.filter(Boolean).length,
-    grade: activityGrade(dates, false),
-    archived: undefined,
-    start,
-    latest,
-    total: posts.length,
-    url: "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/activity/chrome-releases.json",
-  };
-}
-
-export function development(name: string) {
-  if (name === "Google Chrome") return chromeActivity(name);
-  const project = projects.find((item) => item.name === name);
-  if (!project) return;
-  const stats = repositories.get(project.repo);
-  if (!stats) throw new Error("Missing activity snapshot for " + project.repo);
-  if (stats.mirror) return;
-  const counts = releaseMonths.get(name);
-  const published = counts && monthlyReleases(counts, through.slice(0, 7));
-  return {
-    kind: "repository" as const,
-    ...stats,
-    name,
-    scope: project.scope,
-    active: stats.weeks.filter(Boolean).length,
-    grade: published
-      ? letterGrade(published.score)
-      : activityGrade(stats.weeks, stats.archived),
-    releases: published,
-    url: "https://github.com/" + stats.repo,
-    fixes: fixes
-      .filter(
-        (f) =>
-          f.repo.toLowerCase() === stats.repo.toLowerCase() &&
-          f.date <= through,
-      )
-      .sort((a, b) => b.date.localeCompare(a.date)),
-  };
-}
-
-/** Shown beside the grade of an app with less than a year of releases. */
-export function newSince(project: ReturnType<typeof development>) {
-  if (project?.kind !== "repository" || !project.releases) return;
-  const { first, counted } = project.releases;
-  if (counted >= 12) return;
-  const month = new Date(first + "-01T00:00:00Z").toLocaleDateString("en-US", {
-    month: "long",
-    year: "numeric",
+const monthLabel = (month: string, style: "long" | "short" = "long") =>
+  new Date(month + "-01T00:00:00Z").toLocaleDateString("en-US", {
+    month: style,
     timeZone: "UTC",
   });
-  return "New: first released " + month;
+const [firstMonth = "", lastMonth = ""] = [months.at(0), months.at(-1)];
+export const activityPeriod = `${monthLabel(firstMonth)} to ${monthLabel(lastMonth)} ${lastMonth.slice(0, 4)}`;
+
+function activity(name: string) {
+  const project = projects.find((item) => item.name === name);
+  if (!project) return;
+  const stats = activityByRepo.get(project.repo);
+  if (!stats) throw new Error("Missing activity snapshot for " + project.repo);
+  if (stats.mirror) return;
+  if (stats.commits.length !== months.length)
+    throw new Error("Incomplete activity for " + project.repo);
+  return {
+    commits: stats.commits,
+    archived: stats.archived,
+    scope: project.scope,
+    url: "https://github.com/" + stats.repo,
+  };
 }
 
-export function activitySummary(name: string) {
-  const item = development(name);
-  if (!item) return;
-  if (item.kind === "releases")
-    return `${item.name} · ${item.grade} · Stable Mac release announcements in ${item.active}/12 weeks · Latest announcement ${item.latest.blog_date}`;
-  return (
-    item.name +
-    " · " +
-    item.grade +
-    " · " +
-    (item.releases
-      ? `Public releases in ${item.releases.released} of ${item.releases.counted} full months`
-      : item.active + "/12 weeks with commits") +
-    " · Last commit " +
-    item.last +
-    (item.archived ? " · Archived" : "") +
-    (item.scope ? " · " + item.scope : "")
-  );
+export function development(product: string) {
+  const name = siteNames[product] ?? product;
+  const record = releasesByProduct.get(name);
+  const changes = activity(name);
+  if (!record && !changes) return;
+  return {
+    name,
+    score: record ? releaseScore(record) : null,
+    releases: record,
+    changes,
+  };
+}
+export type ProductDevelopment = NonNullable<ReturnType<typeof development>>;
+
+export function newSince({ releases }: ProductDevelopment) {
+  if (!releases?.first || releases.counted >= 12) return;
+  const month = releases.first.slice(0, 7);
+  return `New: first released ${monthLabel(month)} ${month.slice(0, 4)}`;
+}
+
+export function releaseSummary({ score, releases }: ProductDevelopment) {
+  if (score === null || !releases)
+    return releases?.unversioned
+      ? "no numbered versions or dated notes, so not yet graded"
+      : releases?.first && !releases.counted
+        ? "no full month since its first release, so not yet graded"
+        : "too few months we could check, so not yet graded";
+  const known = releases.counted - (releases.unknown ?? 0);
+  return `public releases in ${releases.released} of ${known} ${known === 1 ? "month" : "months"}`;
+}
+
+export function changesText({ changes }: ProductDevelopment) {
+  return changes?.commits
+    .map(
+      (count, i) =>
+        `${monthLabel(months[i] ?? "", "short")} ${count.toLocaleString("en-US")}`,
+    )
+    .join(", ");
+}
+
+export function developmentMarkdown(names: readonly string[]) {
+  const items = names.map(development).filter((item) => item !== undefined);
+  const charted = items.flatMap((item) => {
+    const line = changesText(item);
+    return line && item.changes
+      ? [
+          `- [${item.name}](${item.changes.url}): ${line}` +
+            (item.changes.scope ? `. ${item.changes.scope}` : ""),
+        ]
+      : [];
+  });
+  return [
+    ...items.map((item) =>
+      [
+        "- " +
+          (item.releases?.source
+            ? `[${item.name}](${item.releases.source})`
+            : item.name),
+        item.score === null
+          ? undefined
+          : `${letterGrade(item.score)} (${display(item.score)})`,
+        releaseSummary(item),
+        newSince(item),
+      ]
+        .filter(Boolean)
+        .join(" · "),
+    ),
+    "",
+    developmentRule + " " + developmentLimits,
+    "",
+    ...(charted.length
+      ? [
+          `Changes to public code per month, ${activityPeriod}:`,
+          "",
+          ...charted,
+          "",
+        ]
+      : []),
+  ];
 }

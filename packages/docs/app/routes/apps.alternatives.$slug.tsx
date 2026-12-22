@@ -130,7 +130,7 @@ const comparisonTitles: Record<string, string> = {
   lightroom: "LightCraft as a free Lightroom alternative for RAW photos",
   illustrator:
     "Free Illustrator alternatives for SVG, PDF and editable artwork",
-  word: "WordCraft as a free Microsoft Word alternative: 20 DOCX files",
+  word: "WordCraft as a free Microsoft Word alternative for DOCX files",
   acrobat: "A free Adobe Acrobat alternative for scans: PdfCraft OCR",
   excel: "Free Excel alternatives: XLSX files, formulas and VBA limits",
   autocad: "CADCraft as a free AutoCAD alternative for 2D drawings",
