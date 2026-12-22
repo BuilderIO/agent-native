@@ -37,7 +37,7 @@
   "Agent-Native Calendar": {
     "level": "extensions",
     "note": "Add a mod, such as Focus Blocks or Conflict Preview, or have your agent make one.",
-    "url": "https://www.agent-native.com/apps/mods/calendar-focus-blocks/"
+    "url": "https://www.agent-native.com/apps/mods/?app=calendar"
   },
   "Agent-Native Clips": {
     "level": "source",
@@ -47,7 +47,7 @@
   "Agent-Native Mail": {
     "level": "extensions",
     "note": "Add a mod, such as Priority Inbox or Split Reading Pane, or have your agent make one.",
-    "url": "https://www.agent-native.com/apps/mods/mail-priority-inbox/"
+    "url": "https://www.agent-native.com/apps/mods/?app=mail"
   },
   "Amplitude": {
     "level": "extensions",
