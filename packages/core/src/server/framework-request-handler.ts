@@ -248,8 +248,7 @@ export function getH3App(nitroApp: any): H3AppShim {
 
     const readinessGate = (async (event: H3Event) => {
       const eventAny = event as any;
-      const reqPath =
-        eventAny.context?._mountedPathname ?? event.url?.pathname ?? "";
+      const reqPath = eventAny.context?._mountedPathname ?? event.url.pathname;
       const startedAt = Date.now();
       try {
         const ready = await awaitFrameworkRoutesReadyForRequest(

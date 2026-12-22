@@ -1490,7 +1490,9 @@ describe("framework request handler", () => {
       expect(hookSettled).toBe(true);
       expect(pageLoad.req.waitUntil).toHaveBeenCalledTimes(1);
       let held = true;
-      void pageLoad.req.waitUntil.mock.calls[0]![0].then(() => {
+      const [pending] = pageLoad.req.waitUntil.mock.calls;
+      if (!pending) throw new Error("Missing plugin initialization promise");
+      void pending[0].then(() => {
         held = false;
       });
       await Promise.resolve();
