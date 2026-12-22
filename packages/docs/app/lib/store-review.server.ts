@@ -30,6 +30,7 @@ import {
   appValues,
   gradeCoverage,
   gradesMarkdown,
+  missingGrades,
   originalValues,
 } from "../components/store-site/store-scoring";
 import { ownReports } from "./store-fieldwork.server";
@@ -166,7 +167,7 @@ export function buildReviewPages(
       gradesMarkdown(grades[0], coverage.shown).join("\n"),
       "### " + original.name,
       gradesMarkdown(grades[1], coverage.shown).join("\n"),
-      ...(coverage.note ? [coverage.note] : []),
+      missingGrades(review.name, grades[0]),
       "## " + review.headline,
       review.body,
 

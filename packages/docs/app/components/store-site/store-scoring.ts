@@ -1,6 +1,8 @@
 import type { benchmarkRows } from "../../lib/store-report.server";
+import { guideData } from "./guides/comparisons";
 import { development } from "./store-development";
 import { display, letterGrade } from "./store-grade";
+import type { Status } from "./store-photo-report-data";
 
 export type RankingRows = ReturnType<typeof benchmarkRows>;
 export type RankedApp = RankingRows[number] & {
@@ -15,6 +17,23 @@ export const benchmarkFields = [
   "User feedback",
 ];
 export const notGraded = "Not yet graded";
+export function featureScore(
+  rows: readonly { values: readonly Status[]; sources: readonly string[] }[],
+  index: number,
+) {
+  const known = rows.flatMap(({ values, sources }) => {
+    const status = values.at(index) ?? "unknown";
+    return status === "unknown" || !sources.at(index) ? [] : [status];
+  });
+  if (!known.length || (rows.length - known.length) * 5 > rows.length)
+    return null;
+  const points = known.reduce(
+    (sum, status) =>
+      sum + (status === "verified" ? 1 : status === "missing" ? 0 : 0.5),
+    0,
+  );
+  return (points * 100) / known.length;
+}
 export const doesNotApply = "Doesn’t apply";
 
 const noFiles = new Set([
@@ -30,16 +49,20 @@ const noFiles = new Set([
 ]);
 const codeEditors = new Set(["vs-code", "cursor"]);
 export function comparesFiles(slug: string, hasResult = false) {
-  return codeEditors.has(slug) ? hasResult : !noFiles.has(slug);
+  return codeEditors.has(slug)
+    ? hasResult && !guideData(slug)
+    : !noFiles.has(slug);
 }
 
 export function fitScore(row: RankedApp, weights: number[]) {
   const project = development(row.app);
+  const compares = comparesFiles(row.slug, Boolean(row.compatibility?.total));
+  const compatibility = compares ? row.compatibility : undefined;
   const total = row.supported + row.partial + row.missing + row.unknown;
   const values = [
-    total ? ((row.supported + row.partial / 2) * 100) / total : null,
-    row.compatibility?.total
-      ? (row.compatibility.passed * 100) / row.compatibility.total
+    row.features,
+    compatibility?.total
+      ? (compatibility.passed * 100) / compatibility.total
       : null,
     row.performance,
     project
@@ -51,7 +74,6 @@ export function fitScore(row: RankedApp, weights: number[]) {
       : null,
     row.feedback,
   ];
-  const compares = comparesFiles(row.slug, Boolean(row.compatibility?.total));
   const complete = values.every(
     (value, i) => value !== null || (i === 1 && !compares),
   );
@@ -63,6 +85,7 @@ export function fitScore(row: RankedApp, weights: number[]) {
   );
   return {
     ...row,
+    compatibility,
     values,
     parts,
     score: sum ? parts.reduce((a, b) => a + b, 0) : null,
@@ -73,6 +96,7 @@ export function fitScore(row: RankedApp, weights: number[]) {
 }
 
 export type OriginalScores = {
+  features: number | null;
   performance: number | null;
   feedback: number | null;
   compares: boolean;
@@ -98,7 +122,7 @@ export function originalValues(
   return {
     overall: null,
     cells: [
-      { value: null },
+      { value: scores?.features },
       { value: null, applies: scores?.compares ?? true },
       { value: scores?.performance },
       { value: scores?.feedback },
@@ -157,6 +181,25 @@ export function gradeCoverage(products: ProductGrades[]) {
         ? "An app gets an overall grade once it has a grade in every category."
         : undefined,
   };
+}
+
+const needs = [
+  "a feature check",
+  "file tests",
+  "speed tests",
+  "more user reports",
+  "a public release history",
+];
+export function missingGrades(name: string, { overall, cells }: ProductGrades) {
+  if (overall !== null) return;
+  const missing = needs.filter((_, i) => {
+    const cell = cells[i];
+    return cell?.value == null && cell?.applies !== false;
+  });
+  const list = [missing.slice(0, -1).join(", "), missing.at(-1)]
+    .filter(Boolean)
+    .join(" and ");
+  return `No overall grade yet. ${name} needs ${list}.`;
 }
 
 export function gradeText({ value, grade, applies }: GradeValue) {

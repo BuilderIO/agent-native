@@ -129,8 +129,16 @@ const cell =
   "flex h-14 items-center px-3 no-underline! hover:bg-[var(--b-bg-raised)]";
 const plain = "text-xs leading-snug text-[var(--b-text-secondary)]";
 
-export function GradeTable({ products }: { products: GradedProduct[] }) {
-  const { shown, note } = gradeCoverage(products);
+export function GradeTable({
+  products,
+  note: ownNote,
+}: {
+  products: GradedProduct[];
+  note?: string | undefined;
+}) {
+  const coverage = gradeCoverage(products);
+  const { shown } = coverage;
+  const note = ownNote ?? coverage.note;
   const labels = copy.columns.filter((_, i) => shown[i] ?? true);
   return (
     <div>

@@ -32,6 +32,7 @@ import { StoreDisclaimer } from "./store-parts";
 import { FeatureReport } from "./store-photo-report";
 import { evidenceUrl } from "./store-photo-report-data";
 import { reviewCopy as copy } from "./store-review-data";
+import { appValues, missingGrades } from "./store-scoring";
 import { AppIcon } from "./store-tiles";
 
 const text =
@@ -132,6 +133,7 @@ export function StoreReview({
             />
           </header>
           <GradeTable
+            note={missingGrades(review.name, appValues(guideScore(score)))}
             products={[
               appGrades(
                 app,
