@@ -47,7 +47,6 @@ import {
   type Trial,
 } from "../components/store-site/store-fieldwork";
 import { compatibilityResults } from "../components/store-site/store-file-results";
-import { display, letterGrade } from "../components/store-site/store-grade";
 import {
   publisherScreens,
   webScreens,
@@ -76,8 +75,10 @@ import {
 import { recommendations } from "../components/store-site/store-recommendations";
 import { reviewCopy } from "../components/store-site/store-review-data";
 import {
-  benchmarkFields,
-  notGraded,
+  appValues,
+  gradeCoverage,
+  gradesMarkdown,
+  originalValues,
 } from "../components/store-site/store-scoring";
 import {
   comparisonTrial,
@@ -281,6 +282,14 @@ export function buildAlternativesPages(
       const report =
         locale === "en-US" && guide ? guideScores(guide) : undefined;
       const fieldwork = report?.fieldwork;
+      const results = (report?.rows ?? []).map((row) => ({
+        ...guideScore(row),
+        row,
+      }));
+      const coverage = gradeCoverage([
+        originalValues(report?.originalScores),
+        ...results.map(appValues),
+      ]);
       const slug = locale === "en-US" ? guide?.slug : undefined;
       const original = originalGuide(slug);
       const trial = slug ? comparisonTrial(slug) : undefined;
@@ -330,33 +339,15 @@ export function buildAlternativesPages(
                   ? [
                       "### " + guide.name,
                       "",
-                      ...(
-                        [
-                          ["Overall", null],
-                          [
-                            benchmarkFields[2],
-                            report.originalScores.performance,
-                          ],
-                          [benchmarkFields[4], report.originalScores.feedback],
-                        ] as const
-                      ).map(
-                        ([field, value]) =>
-                          "- " +
-                          field +
-                          " · " +
-                          (value === null
-                            ? notGraded
-                            : letterGrade(value) +
-                              " · " +
-                              display(value) +
-                              "/100"),
+                      ...gradesMarkdown(
+                        originalValues(report.originalScores),
+                        coverage.shown,
                       ),
                       "",
                     ]
                   : []),
-                ...(report?.rows.flatMap((row) => {
-                  const { score, values, project, compatibility } =
-                    guideScore(row);
+                ...results.flatMap(({ row, ...result }) => {
+                  const { compatibility } = result;
                   return [
                     "### " +
                       link(
@@ -368,22 +359,7 @@ export function buildAlternativesPages(
                         ),
                       ),
                     "",
-                    "- Overall · " +
-                      (score === null
-                        ? notGraded
-                        : letterGrade(score) + " · " + display(score) + "/100"),
-                    ...values.map((value, i) => {
-                      const grade =
-                        value === null
-                          ? notGraded
-                          : (i === 3 && project
-                              ? project.grade
-                              : letterGrade(value)) +
-                            " · " +
-                            display(value) +
-                            "/100";
-                      return "- " + benchmarkFields[i] + " · " + grade;
-                    }),
+                    ...gradesMarkdown(appValues(result), coverage.shown),
                     "- Feature checks · " +
                       row.supported +
                       " supported, " +
@@ -408,7 +384,8 @@ export function buildAlternativesPages(
                       : []),
                     "",
                   ];
-                }) ?? []),
+                }),
+                ...(coverage.note ? [coverage.note, ""] : []),
                 link(
                   benchmarkMethodology.title,
                   url(benchmarkMethodology.path),

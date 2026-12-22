@@ -6192,13 +6192,22 @@ describe("run manager soft timeout", () => {
 
         expect(run.status).toBe("errored");
         expect(provider).not.toHaveBeenCalled();
-        expect(events).toContainEqual(
-          expect.objectContaining({
-            type: "error",
-            error: message,
-            errorCode: code,
-          }),
-        );
+        const expectedError =
+          code === RUN_BUDGET_EXHAUSTED_ERROR_CODE
+            ? {
+                type: "error",
+                error: message,
+                errorCode: code,
+                recoverable: true,
+                providerRetryable: false,
+              }
+            : {
+                type: "error",
+                error: message,
+                errorCode: code,
+                providerRetryable: false,
+              };
+        expect(events).toContainEqual(expectedError);
       } finally {
         unregister();
       }

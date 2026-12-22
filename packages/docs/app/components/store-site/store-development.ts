@@ -147,8 +147,10 @@ export function activitySummary(name: string) {
     " · " +
     item.grade +
     " · " +
-    item.active +
-    "/12 weeks with commits · Last commit " +
+    (item.releases
+      ? `Public releases in ${item.releases.released} of ${item.releases.counted} full months`
+      : item.active + "/12 weeks with commits") +
+    " · Last commit " +
     item.last +
     (item.archived ? " · Archived" : "") +
     (item.scope ? " · " + item.scope : "")

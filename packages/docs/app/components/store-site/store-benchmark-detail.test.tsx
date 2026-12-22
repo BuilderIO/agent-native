@@ -130,9 +130,13 @@ it("resolves every ranking to a unique score and the evidence in the shared guid
   expect(code).toContain("VS Code (OSS) · Features");
   // oracle-change: Every product has an Overall cell. It reads "Not yet graded" until every category has a grade.
   for (const name of ["VS Code (OSS)", "Zed"])
-    expect(
-      code?.split('aria-label="' + name + ' · Overall"')[1]?.split("</a>")[0],
-    ).toContain("Not yet graded");
+    // oracle-change: The link's name now includes the grade.
+    expect(code).toContain(
+      'aria-label="' + name + ' · Overall · Not yet graded"',
+    );
+  expect(pages.get("claude-code")).toContain(
+    'href="/apps/alternatives/conductor/#opencode-vs-t3-code"',
+  );
   expect(code).toContain("Zed · Performance");
   for (const [html, original] of [
     [code, "Visual Studio Code"],

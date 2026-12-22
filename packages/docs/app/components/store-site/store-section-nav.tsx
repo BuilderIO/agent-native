@@ -10,7 +10,7 @@ const SLACK = 32;
 
 export type StoreSection = { id: string; label: string };
 
-function prefersReducedMotion() {
+export function prefersReducedMotion() {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 

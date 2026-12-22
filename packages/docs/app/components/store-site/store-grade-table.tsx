@@ -6,23 +6,23 @@ import type { App } from "./store-content";
 import type { Fieldwork } from "./store-fieldwork";
 import { Grade, letterGrade } from "./store-grade";
 import { validSeries } from "./store-performance-reading";
-import { notGraded, type RankingRows } from "./store-scoring";
+import {
+  appValues,
+  gradeColumns,
+  gradeCoverage,
+  gradeText,
+  originalValues,
+  type GradeValue,
+  type OriginalScores,
+  type ProductGrades,
+  type RankingRows,
+} from "./store-scoring";
 import { AppIcon } from "./store-tiles";
 
 const copy = {
   app: "App",
   table: "Grades for each app",
-  note: "An app gets an overall grade once it has a grade in every category.",
-  columns: [
-    "Overall",
-    "Features",
-    "Compatibility",
-    "Performance",
-    "User feedback",
-    "Development",
-    "Price",
-    "Customization",
-  ],
+  columns: [...gradeColumns, "Price", "Customization"],
   levels: {
     source: "Full source",
     extensions: "Extensions",
@@ -30,16 +30,7 @@ const copy = {
   } as Record<string, string>,
 };
 
-export type OriginalScores = {
-  performance: number | null;
-  feedback: number | null;
-};
-
-type Cell = {
-  value: number | null | undefined;
-  href: string;
-  grade?: string | undefined;
-};
+type Cell = GradeValue & { href: string };
 export type GradedProduct = {
   id?: string;
   name: string;
@@ -77,14 +68,20 @@ export function originalGrades(
     listed,
     href,
     icon: appIcon(icon),
-    overall: null,
-    cells: [
-      { value: null, href: "matrix" },
-      { value: null, href: "scoring" },
-      { value: scores?.performance, href: "performance" },
-      { value: scores?.feedback, href: feedbackId },
-      { value: null, href: "development" },
-    ],
+    ...linked(originalValues(scores), [
+      "matrix",
+      "scoring",
+      "performance",
+      feedbackId,
+      "development",
+    ]),
+  };
+}
+
+function linked({ overall, cells }: ProductGrades, anchors: string[]) {
+  return {
+    overall,
+    cells: cells.map((item, i) => ({ ...item, href: anchors[i] ?? "scoring" })),
   };
 }
 
@@ -96,29 +93,19 @@ export function appGrades(
   feedbackId: string,
   href?: string,
 ): GradedProduct {
-  const result = row && guideScore(row);
-  const [features, files, speed, development, feedback] = result?.values ?? [];
   return {
     id: app.id,
     name: app.name,
     listed,
     href,
     icon: <AppIcon app={app} size={28} />,
-    overall: result?.score ?? null,
-    cells: [
-      { value: features, href: "matrix" },
-      { value: files, href: row ? filesAnchor(row) : "scoring" },
-      {
-        value: speed,
-        href: row && isTimed(row, fieldwork) ? "performance" : "scoring",
-      },
-      { value: feedback, href: feedbackId },
-      {
-        value: development,
-        href: "development",
-        grade: result?.project?.grade,
-      },
-    ],
+    ...linked(appValues(row && guideScore(row)), [
+      "matrix",
+      row ? filesAnchor(row) : "scoring",
+      row && isTimed(row, fieldwork) ? "performance" : "scoring",
+      feedbackId,
+      "development",
+    ]),
   };
 }
 
@@ -143,6 +130,8 @@ const cell =
 const plain = "text-xs leading-snug text-[var(--b-text-secondary)]";
 
 export function GradeTable({ products }: { products: GradedProduct[] }) {
+  const { shown, note } = gradeCoverage(products);
+  const labels = copy.columns.filter((_, i) => shown[i] ?? true);
   return (
     <div>
       <div
@@ -151,10 +140,13 @@ export function GradeTable({ products }: { products: GradedProduct[] }) {
         tabIndex={0}
         className="overflow-x-auto rounded-xl border border-[var(--b-border-subtle)]"
       >
-        <table className="my-0 w-full min-w-[1020px] border-separate border-spacing-0 text-sm">
+        <table
+          className="my-0 w-full border-separate border-spacing-0 text-sm"
+          style={{ minWidth: 204 + 102 * labels.length }}
+        >
           <thead>
             <tr className="text-xs text-[var(--b-text-secondary)]">
-              {[copy.app, ...copy.columns].map((label, i) => (
+              {[copy.app, ...labels].map((label, i) => (
                 <th
                   key={label}
                   scope="col"
@@ -171,14 +163,14 @@ export function GradeTable({ products }: { products: GradedProduct[] }) {
           </thead>
           <tbody>
             {products.map((product) => (
-              <Row key={product.name} product={product} />
+              <Row key={product.name} product={product} shown={shown} />
             ))}
           </tbody>
         </table>
       </div>
-      {products.some(({ overall }) => overall === null) && (
+      {note && (
         <p className="mt-3 mb-6 text-sm text-[var(--b-text-secondary)]">
-          {copy.note}
+          {note}
         </p>
       )}
     </div>
@@ -190,7 +182,7 @@ const first =
 const line = " border-s border-s-[var(--b-border-subtle)]";
 const above = " border-t border-t-[var(--b-border-subtle)]";
 
-function Row({ product }: { product: GradedProduct }) {
+function Row({ product, shown }: { product: GradedProduct; shown: boolean[] }) {
   const { id, name, listed, icon, href, overall, cells } = product;
   const price = prices[listed];
   const custom = options[listed]?.level;
@@ -217,32 +209,38 @@ function Row({ product }: { product: GradedProduct }) {
           </span>
         )}
       </th>
-      <td className={"p-0" + above}>
-        <a href="#scoring" className={cell} aria-label={name + " · Overall"}>
-          {overall === null ? (
-            <span className={plain}>{notGraded}</span>
-          ) : (
-            <Grade value={overall} />
-          )}
-        </a>
-      </td>
-      {cells.map(({ value, href, grade }, i) => (
-        <td key={copy.columns[i + 1]} className={"p-0" + above + line}>
-          {value == null ? (
-            <span className={"flex h-14 items-center px-3 " + plain}>
-              {notGraded}
-            </span>
-          ) : (
-            <a
-              href={"#" + href}
-              className={cell}
-              aria-label={name + " · " + copy.columns[i + 1]}
-            >
-              <Grade value={value} grade={grade ?? letterGrade(value)} />
-            </a>
-          )}
-        </td>
-      ))}
+      {[{ value: overall, href: "scoring" }, ...cells].flatMap((item, i) => {
+        if (!shown[i]) return [];
+        const { value, href } = item;
+        const text = gradeText(item);
+        return (
+          <td
+            key={copy.columns[i]}
+            className={"p-0" + above + (shown.indexOf(true) < i ? line : "")}
+          >
+            {value == null && i ? (
+              <span className={"flex h-14 items-center px-3 " + plain}>
+                {text}
+              </span>
+            ) : (
+              <a
+                href={"#" + href}
+                className={cell}
+                aria-label={[name, copy.columns[i], text].join(" · ")}
+              >
+                {value == null ? (
+                  <span className={plain}>{text}</span>
+                ) : (
+                  <Grade
+                    value={value}
+                    grade={item.grade ?? letterGrade(value)}
+                  />
+                )}
+              </a>
+            )}
+          </td>
+        );
+      })}
       {extras.map(([text, target]) => (
         <td key={target} className={"p-0" + above + line}>
           {text && (

@@ -821,6 +821,45 @@ it("opens a category of mods in full and returns to the same place", () => {
   expect(container.querySelector("#store-tabpanel ul")).toBeNull();
 });
 
+it.each([
+  [false, "smooth"],
+  [true, "auto"],
+])(
+  "animates a row only from its arrows (reduced motion: %s)",
+  (matches, behavior) => {
+    onTestFinished(() => {
+      vi.unstubAllGlobals();
+      vi.restoreAllMocks();
+      Reflect.deleteProperty(HTMLUListElement.prototype, "scrollBy");
+    });
+    vi.stubGlobal("matchMedia", () => ({ matches }));
+    vi.stubGlobal(
+      "ResizeObserver",
+      class {
+        observe() {}
+        disconnect() {}
+      },
+    );
+    const scrollBy = vi.fn();
+    HTMLUListElement.prototype.scrollBy = scrollBy;
+    vi.spyOn(HTMLUListElement.prototype, "scrollWidth", "get").mockReturnValue(
+      900,
+    );
+    const { container } = render(
+      <Rail compact>
+        <a href="/apps/store/figcraft">FigCraft</a>
+      </Rail>,
+    );
+    expect(container.querySelector("ul")?.className).not.toContain(
+      "scroll-smooth",
+    );
+    fireEvent.click(screen.getByRole("button", { name: "docs.next" }));
+    expect(scrollBy).toHaveBeenCalledWith(
+      expect.objectContaining({ behavior }),
+    );
+  },
+);
+
 it("keeps each horizontal snap target in its slot when the visit order replaces the server order", () => {
   const shelf = (ids: string[]) => (
     <Rail compact>

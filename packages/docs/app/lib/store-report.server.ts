@@ -12,6 +12,7 @@ import { appGroups, groupForApp } from "../components/store-site/store-content";
 import { speedRatios } from "../components/store-site/store-fieldwork";
 import { performanceReading } from "../components/store-site/store-performance-reading";
 import { featureReport } from "../components/store-site/store-photo-report-data";
+import { comparesFiles } from "../components/store-site/store-scoring";
 import en from "../i18n/en-US";
 import { storeFieldwork } from "./store-fieldwork.server";
 
@@ -244,6 +245,7 @@ export function guideScores(guide: Comparison) {
   const originalScores = {
     performance: ratio ? 100 / ratio : null,
     feedback: benchmarkFeedback(products.at(original)?.sources ?? []).score,
+    compares: comparesFiles(guide.slug),
   };
   return { rows, fieldwork, grid, original, originalScores };
 }
