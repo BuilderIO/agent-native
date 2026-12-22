@@ -417,7 +417,7 @@ export const gridcraft: AppGuide = {
   takeaway:
     "**Switch to GridCraft if the spreadsheets are yours.** A household budget, a stock list or a project tracker will feel familiar on day one, and you can stop paying for Excel. Turn on AutoSave and keep a backup.\n\n**Stay with Excel if other people depend on the file.** That means macros, Power Query, several editors, very large workbooks or reports that must look exactly right. If you’re in between, try GridCraft on copies of your five most important workbooks and check them in Excel before you cancel.",
   feedback:
-    "Reports about GridCraft from Reddit, Hacker News, Bluesky, app reviews and blogs count as user feedback. Bug reports and its makers’ own Reddit community don’t, because each leans one way.",
+    "Reports about GridCraft from places like Reddit, Hacker News and Bluesky count as user feedback, and so do app reviews. Bug reports and its makers’ own Reddit community don’t, because each leans one way.",
   method: [
     [
       "GridCraft is one of the apps in our Store. We looked for the problems people report as well as what works. We changed one cell in each of 20 public workbooks, saved them from GridCraft’s web version and opened the results in Excel for Mac. We built the same PivotTable and XLOOKUP in Excel and in GridCraft’s Mac app. Everyday formulas, ordinary charts, opening and saving Excel files, and what happens to macros were checked in use too. Lost PivotTable fields, sorting and filtering, live editing, Power Query and desktop app problems come from GridCraft’s documentation and public reports, linked beside each section.",
