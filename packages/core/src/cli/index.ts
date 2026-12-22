@@ -482,11 +482,12 @@ function runBuildStep(
       if (!failure || !childClosed || pendingOutputWrites > 0) return;
       const { exitCode, signal } = failure;
       failure = undefined;
+      const template = inferFirstPartyTemplate(process.cwd());
       const report = buildStepFailureReport({
         label: opts.label,
         exitCode,
         signal,
-        template: inferFirstPartyTemplate(process.cwd()),
+        ...(template !== undefined ? { template } : {}),
       });
       const err = report.error;
       captureCliException(err, {
