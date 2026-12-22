@@ -42,7 +42,7 @@ export const gridcraft: AppGuide = {
       src: "/store-preview/guides/excel/dash-gridcraft.webp",
       alt: "Microsoft’s Project Planner template open in GridCraft",
       caption:
-        "In **GridCraft**, the planner’s bars cover the right dates. Stripes become solid colors, and # signs replace the numbers that don’t fit.",
+        "In **GridCraft**, the planner’s bars cover the right periods. Stripes become solid colors, and # signs replace the numbers that don’t fit.",
     },
   ],
   pairs: {
@@ -65,7 +65,7 @@ export const gridcraft: AppGuide = {
         src: "/store-preview/guides/excel/dash-gridcraft.webp",
         alt: "Microsoft’s Project Planner template open in GridCraft",
         caption:
-          "In **GridCraft**, the planner’s bars cover the right dates. Stripes become solid colors, and # signs replace the numbers that don’t fit.",
+          "In **GridCraft**, the planner’s bars cover the right periods. Stripes become solid colors, and # signs replace the numbers that don’t fit.",
         width: 1600,
         height: 1000,
       },
