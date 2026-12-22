@@ -27,6 +27,7 @@ import { matchedTasks } from "./store-fieldwork";
 import { Prices } from "./store-guide-parts";
 import { listingGuides } from "./store-pages";
 import { StoreReview } from "./store-review";
+import { decodeHtml } from "./store-test-pages";
 
 it.each(reviews)(
   "keeps $name scores, edition and evidence together",
@@ -56,6 +57,8 @@ it.each(reviews)(
         </MemoryRouter>
       </AgentNativeI18nProvider>,
     );
+    // Guide text can hold characters that the page escapes.
+    const shown = decodeHtml(html);
     const anchors = [...html.matchAll(/ id="(score-[^"]+)"/g)].map((m) => m[1]);
     expect(anchors).toEqual(["score-" + review.id]);
     for (const id of [
@@ -84,12 +87,12 @@ it.each(reviews)(
     for (const src of windows)
       expect(html.split("</header>")[0]).toContain(src);
     expect(hero).toContain('decoding="async"');
-    expect(html).toContain(review.headline);
+    expect(shown).toContain(review.headline);
     const intro = html.split('id="interface"')[1]?.split("</p>")[0];
     expect(intro).toContain("<strong");
     expect(intro).not.toContain("**");
     expect(html).not.toContain("Show differences only");
-    expect(html).toContain(review.edition);
+    expect(shown).toContain(review.edition);
     expect(html.split("</header>")[0]).not.toContain(review.edition);
     expect(html.indexOf('id="recommendation"')).toBeGreaterThan(
       html.indexOf('id="reports"'),
@@ -155,14 +158,7 @@ it.each(reviews)(
     for (const output of [html, md])
       for (const label of ["The good", "The bad"])
         expect(output?.includes(label)).toBe(Boolean(verdict));
-    const prose = html
-      .replace(/<[^>]+>/g, "")
-      .replaceAll("&#x27;", "'")
-      .replaceAll("&quot;", '"')
-      // oracle-change: WordCraft's quote has arrows in it, which the page escapes.
-      .replaceAll("&gt;", ">")
-      .replaceAll("&lt;", "<")
-      .replaceAll("&amp;", "&");
+    const prose = decodeHtml(html.replace(/<[^>]+>/g, ""));
     const words = verdict
       ? [verdict.intro, ...verdict.good, ...verdict.bad]
       : [];
@@ -183,7 +179,7 @@ it.each(reviews)(
     expect(prose).not.toContain("**");
     for (const { text, url } of quotes) {
       expect(prose).toContain(text);
-      expect(html).toContain(`href="${url.replaceAll("&", "&amp;")}"`);
+      expect(shown).toContain(`href="${url}"`);
       expect(md).toContain(`(${url})`);
     }
     expect(md).toContain(review.result);
@@ -229,19 +225,19 @@ it.each(reviews)(
     for (const study of studies) {
       const text = study.kind === "edit" ? study.result : study.body;
       // oracle-change: Bold text is markup in the page, so check every part of it.
-      for (const part of text.split("**")) expect(html).toContain(part);
+      for (const part of text.split("**")) expect(shown).toContain(part);
       expect(md).toContain(text);
       expect(study.images.length).toBeGreaterThan(1);
-      expect(html).toContain(study.heading);
+      expect(shown).toContain(study.heading);
       expect(md).toContain(study.heading);
       for (const credit of study.kind === "images" ? study.credit : []) {
-        expect(html).toContain(
+        expect(shown).toContain(
           typeof credit === "string" ? credit : credit.text,
         );
       }
       for (const { src, alt } of study.images) {
         expect(html).toContain(src.split("/").at(-1));
-        expect(html).toContain(alt);
+        expect(shown).toContain(alt);
         expect(md).toContain(src);
       }
     }

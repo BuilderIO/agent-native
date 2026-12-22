@@ -36,3 +36,13 @@ export function StorePages({ at }: { at: string }) {
     </MemoryRouter>
   );
 }
+
+/** A rendered page with its escaped characters turned back, for finding guide text and links in it. */
+export function decodeHtml(html: string) {
+  return html
+    .replaceAll("&#x27;", "'")
+    .replaceAll("&quot;", '"')
+    .replaceAll("&gt;", ">")
+    .replaceAll("&lt;", "<")
+    .replaceAll("&amp;", "&");
+}
