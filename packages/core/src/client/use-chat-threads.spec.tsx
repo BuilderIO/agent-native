@@ -2530,6 +2530,9 @@ describe("useChatThreads", () => {
       root.render(<Harness />);
     });
     await vi.waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(2));
+    expect(fetchMock.mock.calls.map(([url]) => url)).toContain(
+      "/chat/threads/old-thread",
+    );
     expect(hook?.activeThreadId).toBe("old-thread");
 
     await act(async () => {
