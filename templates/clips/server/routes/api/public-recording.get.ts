@@ -526,10 +526,8 @@ export default defineEventHandler(async (event) => {
       // full stored image and carries the same short-lived token as the video
       // URL â€” so the share password gates the image bytes too.
       imageUrl: isImageRecording(rec) ? playbackThumbnailUrl : null,
-      thumbnailUrl: playback.trimmed ? null : playbackThumbnailUrl,
-      animatedThumbnailUrl: playback.trimmed
-        ? null
-        : playbackAnimatedThumbnailUrl,
+      thumbnailUrl: playbackThumbnailUrl,
+      animatedThumbnailUrl: playbackAnimatedThumbnailUrl,
       sourceAppName: rec.sourceAppName,
       durationMs: rec.durationMs,
       editsJson: isImageRecording(rec)

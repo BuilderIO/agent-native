@@ -216,25 +216,6 @@ describe("/api/thumbnail/:recordingId route", () => {
     mockSignShortLivedToken.mockReturnValue("renewed-token");
   });
 
-  it.each([null, "viewer"])(
-    "withholds source thumbnails after a cut for %s",
-    async (role) => {
-      const recording = {
-        ...makeRow(),
-        editsJson: JSON.stringify({
-          trims: [{ startMs: 1000, endMs: 2000, excluded: true }],
-        }),
-      };
-      mockGetDb.mockReturnValue(createDbWithRow(recording));
-      if (role)
-        mockResolveAccess.mockResolvedValue({ role, resource: recording });
-      const event = makeEvent();
-      await handler(event as unknown as Parameters<typeof handler>[0]);
-      expect(event.status).toBe(404);
-      expect(fetch).not.toHaveBeenCalled();
-    },
-  );
-
   it.each([null, "viewer", "editor", "admin"])(
     "does not serve trashed thumbnails to %s callers",
     async (role) => {

@@ -28,10 +28,6 @@ import {
   type H3Event,
 } from "h3";
 
-import {
-  getExcludedRanges,
-  parseEdits,
-} from "../../../../app/lib/timestamp-mapping.js";
 import { getDb, schema } from "../../../db/index.js";
 import {
   readContentPlaybackGrant,
@@ -40,7 +36,6 @@ import {
 } from "../../../lib/content-playback-grant.js";
 import { contextClipIdForFootage } from "../../../lib/context-footage.js";
 import {
-  canViewWhileRedacting,
   isHeldForRedaction,
   REDACTION_HOLD_MESSAGE,
 } from "../../../lib/pending-redactions.js";
@@ -520,15 +515,6 @@ export default defineEventHandler(async (event: H3Event) => {
       if (isHeldForRedaction(recording.editsJson, loaded.role)) {
         setResponseStatus(event, 409);
         return { error: REDACTION_HOLD_MESSAGE };
-      }
-
-      // Stored previews can contain frames from anywhere in the original.
-      if (
-        !canViewWhileRedacting(loaded.role) &&
-        getExcludedRanges(parseEdits(recording.editsJson)).length
-      ) {
-        setResponseStatus(event, 404);
-        return { error: "Not found" };
       }
 
       const query = getQuery(event) as {

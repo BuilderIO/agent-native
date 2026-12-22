@@ -454,11 +454,10 @@ export default defineAction({
           isImageRecording(rec) && canEditRecording
             ? screenshotAnnotationsOf(rec.editsJson)
             : [],
-        thumbnailUrl: playback.trimmed ? null : resolvePlayerThumbnailUrl(rec),
-        animatedThumbnailUrl:
-          !playback.trimmed && rec.animatedThumbnailUrl
-            ? resolvePlayerThumbnailUrl(rec, { animated: true })
-            : null,
+        thumbnailUrl: resolvePlayerThumbnailUrl(rec),
+        animatedThumbnailUrl: rec.animatedThumbnailUrl
+          ? resolvePlayerThumbnailUrl(rec, { animated: true })
+          : null,
         filmstripUrl:
           playback.trimmed || isHeldForRedaction(rec.editsJson, access.role)
             ? null
