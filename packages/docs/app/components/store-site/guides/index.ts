@@ -7,9 +7,11 @@ import { photoshopAlternatives } from "./alternatives/photoshop";
 import { tableplusAlternatives } from "./alternatives/tableplus";
 import { vsCodeAlternatives } from "./alternatives/vs-code";
 import { warpAlternatives } from "./alternatives/warp";
+import { codeServer } from "./apps/code-server";
 import { compositor } from "./apps/compositor";
 import { openclaw } from "./apps/openclaw";
 import { photocraft } from "./apps/photocraft";
+import { t3 } from "./apps/t3";
 import { chatgpt } from "./originals/chatgpt";
 import { claudeCode } from "./originals/claude-code";
 import { conductor } from "./originals/conductor";
@@ -42,7 +44,13 @@ const originals: OriginalGuide[] = [
 ];
 
 /** App reviews, in listing order. */
-export const reviews: AppGuide[] = [photocraft, compositor, openclaw];
+export const reviews: AppGuide[] = [
+  photocraft,
+  compositor,
+  openclaw,
+  t3,
+  codeServer,
+];
 
 const alternatives: AlternativesGuide[] = [
   chatgptAlternatives,
