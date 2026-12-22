@@ -1,7 +1,7 @@
 import { alternatives } from "../components/store-site/store-alternatives-data";
-import { guideScore } from "../components/store-site/store-benchmark-compatibility";
 import { communitySample } from "../components/store-site/store-community-data";
 import { prices } from "../components/store-site/store-comparison-sources";
+import type { compatibilityResults } from "../components/store-site/store-file-results";
 import {
   labels,
   evidenceUrl,
@@ -66,7 +66,9 @@ export function reviewReport(review: Review) {
   return { review, score, grid: pair, trials };
 }
 
-export function buildReviewPages() {
+export function buildReviewPages(
+  guideScore: ReturnType<typeof compatibilityResults>["guideScore"],
+) {
   return reviews.map((review) => {
     const { score: row, grid, trials } = reviewReport(review);
     const { score, values, project } = guideScore(row);

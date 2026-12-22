@@ -61,7 +61,10 @@ import {
 import { reviewFor } from "./components/store-site/store-review-data";
 import enUS from "./i18n/en-US";
 import { LEGAL_POLICY_METADATA } from "./legal-policy-list";
-import { buildAlternativesPages } from "./lib/alternatives-pages.server";
+import {
+  buildAlternativesPages,
+  guideScore,
+} from "./lib/alternatives-pages.server";
 import { storeMessages } from "./lib/store-messages.server";
 import { benchmarkRows } from "./lib/store-report.server";
 import { buildReviewPages } from "./lib/store-review.server";
@@ -802,7 +805,7 @@ function titleFromSlug(slug: string): string {
 
 function benchmarkPages() {
   return [
-    ...buildReviewPages(),
+    ...buildReviewPages(guideScore),
     {
       ...benchmarkIndex,
       markdown: [

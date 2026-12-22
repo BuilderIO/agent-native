@@ -4,6 +4,7 @@ import { MemoryRouter } from "react-router";
 import { assert, expect, it } from "vitest";
 
 import { docsI18nCatalog } from "../../i18n";
+import { guideScore } from "../../lib/alternatives-pages.server";
 import { buildReviewPages } from "../../lib/store-review.server";
 import { loader } from "../../routes/apps.reviews.$slug";
 import { matchedTasks } from "./store-fieldwork";
@@ -60,7 +61,9 @@ it.each(reviews)(
       review.id === "photocraft" ? "Compositor" : "PhotoCraft",
     );
     expect(html).toContain("Mods let you add features");
-    const md = buildReviewPages().find((r) => r.path === review.path)?.markdown;
+    const md = buildReviewPages(guideScore).find(
+      (r) => r.path === review.path,
+    )?.markdown;
     expect(md).toContain(review.result);
     expect(md).not.toContain("undefined");
     const photo = review.id === "photocraft";

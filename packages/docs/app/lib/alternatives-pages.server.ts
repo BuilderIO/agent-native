@@ -85,7 +85,7 @@ import { storeMessages as messages } from "./store-messages.server";
 import { guideScores } from "./store-report.server";
 
 // The sitemap runs while Vite is loading its config, before ?raw imports are available.
-const { guideScore } = compatibilityResults(
+export const { guideScore } = compatibilityResults(
   readFileSync(
     new URL(
       "../../scripts/store-evidence/fieldwork/office/fidelity/cases.csv",
