@@ -141,27 +141,22 @@ function triple(counts: number[], name: string) {
 }
 
 const lettersAwaitingLabelCheck = new Set<string>([
-  "AppFlowy",
-  "Photoshop",
-  "Adobe Illustrator",
-  "Gmail",
-  "SolidWorks",
   "Pixelmator Pro",
   "Todoist",
-  "Cursor",
-  "T3 Code",
   "Super Productivity",
-  "LibreOffice Calc",
-  "Adobe Audition",
-  "Shotcut",
-  "Kdenlive",
-  "Adobe After Effects",
 ]);
 
 export const feedbackMeaning =
   "This shows how positive people’s posts about the app are. People post more often when something annoys them, so scores tend to run low.";
 
-export function currentReports<T extends Reports>(item: T, name = item.name) {
+// Tables shorten "Brave Browser" to "Brave". The counts keep the full name.
+const countedName = (name: string) =>
+  isRecounted(name + " Browser") ? name + " Browser" : name;
+
+export function currentReports<T extends Reports>(
+  item: T,
+  name = countedName(item.name),
+) {
   if (isRecounted(name)) {
     const { sources, ...rest } = recounts[name];
     return {
@@ -174,6 +169,7 @@ export function currentReports<T extends Reports>(item: T, name = item.name) {
           ...(lettersAwaitingLabelCheck.has(name) && {
             graded: false as const,
           }),
+          ...("rechecked" in rest && { rechecked: true }),
         }),
       ),
       href: undefined,
@@ -295,29 +291,62 @@ export function isSupportSource(label: string) {
   );
 }
 
-type Counted = Pick<Source, "label" | "counts" | "graded">;
-export function communityScore(sources: readonly Counted[]) {
-  let total = 0;
-  let points = 0;
-  for (const {
-    counts: [positive, mixed, negative],
-  } of sources) {
-    total += positive + mixed + negative;
-    points += positive + mixed / 2;
-  }
-  return {
-    total,
-    score: total >= 20 ? Math.round((100 * points) / total) : null,
-  };
-}
+type Counted = Pick<Source, "label" | "counts" | "graded" | "rechecked">;
+/** Why there’s no letter: too few reports, a recheck underway, or sources that disagree. */
+export type FeedbackGap = "few" | "checking" | "split";
 
-// The cross-guide ranking needs enough observations in each individual source.
-export function benchmarkSources<T extends Counted>(sources: readonly T[]) {
-  return sources.filter(
-    ({ graded, counts }) =>
-      graded !== false && counts.reduce((sum, n) => sum + n, 0) >= 40,
+const reportsNeeded = 40;
+// Turn this on to take the letter away from every app that hasn’t been rechecked.
+export const lettersNeedRecheck: boolean = false;
+
+function pool(sources: readonly Counted[]) {
+  const [positive, mixed, negative] = [0, 1, 2].map((i) =>
+    sources.reduce((sum, { counts }) => sum + (counts[i] ?? 0), 0),
+  ) as [number, number, number];
+  const total = positive + mixed + negative;
+  return { total, score: (100 * (positive + mixed / 2)) / total };
+}
+const letterRank = (score: number) => "ABCD".indexOf(letterGrade(score));
+
+function swayedByOneSource(sources: readonly Counted[], score: number) {
+  return (
+    sources.length > 1 &&
+    sources.some((left) => {
+      const rest = pool(sources.filter((source) => source !== left));
+      return Math.abs(letterRank(rest.score) - letterRank(score)) > 1;
+    })
   );
 }
-export function benchmarkFeedback(sources: readonly Counted[]) {
-  return communityScore(benchmarkSources(sources));
+
+/**
+ * The User feedback grade. A rechecked app needs 40 reports across its sources,
+ * and no single source may move its letter by more than one. Until an app is
+ * rechecked it keeps the letter it had, which needed 40 from one source.
+ */
+export function benchmarkFeedback(sources: readonly Counted[]): {
+  total: number;
+  score: number | null;
+  gap?: FeedbackGap;
+} {
+  const all = pool(sources);
+  if (sources.some(({ rechecked }) => rechecked)) {
+    if (all.total < reportsNeeded)
+      return { total: all.total, score: null, gap: "few" };
+    return swayedByOneSource(sources, all.score)
+      ? { total: all.total, score: null, gap: "split" }
+      : all;
+  }
+  const counted = lettersNeedRecheck
+    ? []
+    : sources.filter(
+        (source) =>
+          source.graded !== false && pool([source]).total >= reportsNeeded,
+      );
+  const { total, score } = pool(counted);
+  if (total) return { total, score: Math.round(score) };
+  return {
+    total,
+    score: null,
+    gap: all.total >= reportsNeeded ? "checking" : "few",
+  };
 }

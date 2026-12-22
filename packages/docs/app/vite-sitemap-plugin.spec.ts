@@ -110,8 +110,12 @@ describe("docs agent web generation", () => {
     for (const editor of ["photocraft", "compositor"]) {
       const review = byPath.get("/apps/reviews/" + editor + "/")?.markdown;
       expect(review).toContain("Open a 340 MB PSD");
-      // oracle-change: Neither review has an overall grade, so it says what is missing.
-      expect(review).toContain("No overall grade yet. ");
+      // oracle-change: PhotoCraft now has a grade in every category. Compositor doesn’t, so it says what is missing.
+      expect(review).toContain(
+        editor === "photocraft"
+          ? "- Overall · B · 77.7/100"
+          : "No overall grade yet. ",
+      );
     }
     const pilot = "/apps/alternatives/conductor/";
     // oracle-change: The checked Conductor guide has no OpenCode section.

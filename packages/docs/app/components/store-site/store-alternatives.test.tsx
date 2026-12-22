@@ -647,7 +647,7 @@ it("gives every English comparison a table and sourced questions that start clos
     expect(table.match(/scope="row"/g)).toHaveLength(
       1 + page.items.length + (alternativesGuide(slug)?.outside?.length ?? 0),
     );
-    // oracle-change: A column is left out only while nobody on the page has that grade.
+    // oracle-change: Every grade that applies to the page has a column, and a missing one reads “Not yet graded”. Only Compatibility can be left out.
     const columns = [
       "Overall",
       "Features",
@@ -656,7 +656,7 @@ it("gives every English comparison a table and sourced questions that start clos
       "User feedback",
       "Development",
     ].filter((column) => !table.includes(">" + column + "</th>"));
-    expect(columns).not.toContain("Features");
+    expect(columns.filter((column) => column !== "Compatibility")).toEqual([]);
     for (const column of columns)
       expect(html).not.toMatch(new RegExp(" · " + column + " · [A-D] · "));
     expect(html).toContain('id="prices"');

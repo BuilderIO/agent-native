@@ -1,5 +1,7 @@
 import { useState } from "react";
 
+import type { Credit } from "./guides/types";
+import { CreditLine } from "./store-guide-parts";
 import { Highlights } from "./store-highlights";
 import { StoreScreenshot } from "./store-tiles";
 
@@ -15,6 +17,7 @@ export function InterfaceGallery({
     alt: string;
     caption: string;
     source?: string | undefined;
+    credit?: Credit | undefined;
     width?: number | undefined;
     height?: number | undefined;
   }[];
@@ -78,7 +81,12 @@ export function InterfaceGallery({
           </span>
         )}
         <Highlights text={slide.caption} />
-        {slide.source && (
+        {slide.credit && (
+          <span className="mt-1 block text-sm [&_a]:underline! [&_a]:underline-offset-4">
+            <CreditLine {...slide.credit} />
+          </span>
+        )}
+        {slide.source && !slide.credit && (
           <>
             {" "}
             <a className="underline! underline-offset-4" href={slide.source}>

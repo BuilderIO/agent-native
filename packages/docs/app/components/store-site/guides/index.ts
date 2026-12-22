@@ -1,69 +1,4 @@
-import { acrobatAlternatives } from "./alternatives/acrobat";
-import { amplitudeAlternatives } from "./alternatives/amplitude";
-import { appleNotesAlternatives } from "./alternatives/apple-notes";
-import { chatgptAlternatives } from "./alternatives/chatgpt";
-import { claudeCodeAlternatives } from "./alternatives/claude-code";
-import { conductorAlternatives } from "./alternatives/conductor";
-import { cursorAlternatives } from "./alternatives/cursor";
-import { datagripAlternatives } from "./alternatives/datagrip";
-import { dbdiagramIoAlternatives } from "./alternatives/dbdiagram-io";
-import { lucidchartAlternatives } from "./alternatives/lucidchart";
-import { manusAlternatives } from "./alternatives/manus";
-import { miroAlternatives } from "./alternatives/miro";
-import { notionAlternatives } from "./alternatives/notion";
-import { omnigraffleAlternatives } from "./alternatives/omnigraffle";
-import { onenoteAlternatives } from "./alternatives/onenote";
-import { photoshopAlternatives } from "./alternatives/photoshop";
-import { pitchAlternatives } from "./alternatives/pitch";
-import { powerpointAlternatives } from "./alternatives/powerpoint";
-import { sibeliusAlternatives } from "./alternatives/sibelius";
-import { tableplusAlternatives } from "./alternatives/tableplus";
-import { tldrawAlternatives } from "./alternatives/tldraw";
-import { todoistAlternatives } from "./alternatives/todoist";
-import { vsCodeAlternatives } from "./alternatives/vs-code";
-import { warpAlternatives } from "./alternatives/warp";
-import { appflowy } from "./apps/appflowy";
-import { codeServer } from "./apps/code-server";
-import { compositor } from "./apps/compositor";
-import { dbeaver } from "./apps/dbeaver";
-import { drawdb } from "./apps/drawdb";
-import { excalidraw } from "./apps/excalidraw";
-import { ghostty } from "./apps/ghostty";
-import { graphviz } from "./apps/graphviz";
-import { memos } from "./apps/memos";
-import { mermaid } from "./apps/mermaid";
-import { notecraft } from "./apps/notecraft";
-import { openWebui } from "./apps/open-webui";
-import { openclaw } from "./apps/openclaw";
-import { opencode } from "./apps/opencode";
-import { photocraft } from "./apps/photocraft";
-import { superProductivity } from "./apps/super-productivity";
-import { t3 } from "./apps/t3";
-import { zed } from "./apps/zed";
-import { acrobat } from "./originals/acrobat";
-import { amplitude } from "./originals/amplitude";
-import { appleNotes } from "./originals/apple-notes";
-import { chatgpt } from "./originals/chatgpt";
-import { claudeCode } from "./originals/claude-code";
-import { conductor } from "./originals/conductor";
-import { cursor } from "./originals/cursor";
-import { datagrip } from "./originals/datagrip";
-import { dbdiagramIo } from "./originals/dbdiagram-io";
-import { lucidchart } from "./originals/lucidchart";
-import { manus } from "./originals/manus";
-import { miro } from "./originals/miro";
-import { notion } from "./originals/notion";
-import { omnigraffle } from "./originals/omnigraffle";
-import { onenote } from "./originals/onenote";
-import { photoshop } from "./originals/photoshop";
-import { pitch } from "./originals/pitch";
-import { powerpoint } from "./originals/powerpoint";
-import { sibelius } from "./originals/sibelius";
-import { tableplus } from "./originals/tableplus";
-import { tldraw } from "./originals/tldraw";
-import { todoist } from "./originals/todoist";
-import { vsCode } from "./originals/vs-code";
-import { warp } from "./originals/warp";
+import { groups } from "./groups";
 import type {
   AlternativesGuide,
   AppGuide,
@@ -72,83 +7,12 @@ import type {
   Study,
 } from "./types";
 
-// Listed by hand: the sitemap plugin loads this in plain Node, where
-// import.meta.glob does not exist.
-const originals: OriginalGuide[] = [
-  acrobat,
-  amplitude,
-  appleNotes,
-  chatgpt,
-  claudeCode,
-  conductor,
-  cursor,
-  datagrip,
-  dbdiagramIo,
-  lucidchart,
-  manus,
-  miro,
-  notion,
-  omnigraffle,
-  onenote,
-  photoshop,
-  pitch,
-  powerpoint,
-  sibelius,
-  tableplus,
-  tldraw,
-  todoist,
-  vsCode,
-  warp,
-];
+const originals = groups.flatMap((group) => group.originals);
 
 /** App reviews, in listing order. */
-export const reviews: AppGuide[] = [
-  photocraft,
-  compositor,
-  openclaw,
-  appflowy,
-  memos,
-  notecraft,
-  superProductivity,
-  codeServer,
-  dbeaver,
-  drawdb,
-  excalidraw,
-  ghostty,
-  graphviz,
-  mermaid,
-  openWebui,
-  opencode,
-  t3,
-  zed,
-];
+export const reviews = groups.flatMap((group) => group.reviews);
 
-const alternatives: AlternativesGuide[] = [
-  acrobatAlternatives,
-  amplitudeAlternatives,
-  appleNotesAlternatives,
-  chatgptAlternatives,
-  claudeCodeAlternatives,
-  conductorAlternatives,
-  cursorAlternatives,
-  datagripAlternatives,
-  dbdiagramIoAlternatives,
-  lucidchartAlternatives,
-  manusAlternatives,
-  miroAlternatives,
-  notionAlternatives,
-  omnigraffleAlternatives,
-  onenoteAlternatives,
-  photoshopAlternatives,
-  pitchAlternatives,
-  powerpointAlternatives,
-  sibeliusAlternatives,
-  tableplusAlternatives,
-  tldrawAlternatives,
-  todoistAlternatives,
-  vsCodeAlternatives,
-  warpAlternatives,
-];
+const alternatives = groups.flatMap((group) => group.alternatives);
 
 export function alternativesGuide(slug: string | undefined) {
   return alternatives.find((page) => page.slug === slug);

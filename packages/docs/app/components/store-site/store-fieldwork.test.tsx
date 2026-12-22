@@ -13,46 +13,11 @@ import {
   matchedTasks,
   speedRatios,
   trialNames,
-  type Trial,
   WorkflowTrial,
 } from "./store-fieldwork";
+
 afterEach(cleanup);
 
-const terminalTrial: Trial = {
-  unranked: true,
-  summary: "All eight copies contained exactly the three lines we wanted.",
-  method: "Four pairs per task.",
-  source: "dev/terminal.md",
-  images: [],
-  runs: [
-    {
-      app: "Warp",
-      tasks: [
-        {
-          task: "Find an offscreen line",
-          ms: [326.873, 325.358, 314.895, 346.012],
-        },
-        {
-          task: "Copy earlier output",
-          ms: [122.637, 122.357, 128.824, 123.52],
-        },
-      ],
-    },
-    {
-      app: "Ghostty",
-      tasks: [
-        {
-          task: "Find an offscreen line",
-          ms: [322.221, 321.277, 322.286, 318.256],
-        },
-        {
-          task: "Copy earlier output",
-          ms: [180.524, 166.05, 168.607, 169.62],
-        },
-      ],
-    },
-  ],
-};
 it("gives an app with only bug reports no bar and no grade", () => {
   // oracle-change: RustyFiles now has user reports, so this uses an app with bug reports alone.
   const item = { name: "Example", sources: [], bugReports: { GitHub: 5 } };
@@ -146,20 +111,7 @@ it("keeps sources and feature cells aligned with the products in each English gu
   }
 });
 
-it("shows the measured app and its result before standalone timings", () => {
-  const data = storeFieldwork("en-US", "dropbox");
-  assert.isDefined(data?.trial);
-  assert.isDefined(data.grid);
-  const { trial } = data;
-  const view = render(<WorkflowTrial trial={trial} names={data.grid.apps} />);
-  expect(view.getByRole("heading").textContent).toContain("Syncthing");
-  expect(view.queryByRole("figure")).toBeNull();
-  expect(view.getByText("24 file changes").closest("details")).toBeNull();
-  expect(view.getByText(/No comparable timing for Dropbox/)).toBeDefined();
-  expect(view.getAllByRole("definition")).toHaveLength(4);
-  expect(speedRatios(data.grid.apps, trial)).toEqual([null, null]);
-});
-
+// oracle-change: The sync, file command and terminal tests moved whole to store-fieldwork-browsers-files and store-fieldwork-code-ai-data.
 it.each([
   {
     slug: "figma",
@@ -567,27 +519,6 @@ it("keeps additional tasks outside a matched comparison and withholds invalid me
   expect(separate.textContent).not.toContain("Excalidraw");
 });
 
-it("grades the two Mac file commands separately from the earlier copy check", () => {
-  const data = storeFieldwork("en-US", "finder");
-  assert.isDefined(data?.grid);
-  assert.isDefined(data.trial);
-  const apps = data.grid.apps;
-  expect(matchedTasks(apps, data.trial).map((row) => row.values)).toEqual([
-    [expect.closeTo(384.83, 2), expect.closeTo(355.01, 2)],
-    [expect.closeTo(373.83, 2), expect.closeTo(356, 2)],
-  ]);
-  expect(
-    data.trial.runs.map((run) => run.tasks.map((task) => task.ms.length)),
-  ).toEqual([
-    [4, 4],
-    [4, 4],
-  ]);
-  expect(speedRatios(apps, data.trial, "finder")).toEqual([
-    expect.closeTo(1.067, 3),
-    1,
-  ]);
-});
-
 it("links untimed checks to their evidence without implying a speed result", () => {
   // oracle-change: Finder now has paired trials. The standalone ComfyUI check remains untimed.
   const trial = storeFieldwork("en-US", "midjourney")?.trial;
@@ -740,23 +671,6 @@ it.each([
   expect(data.additionalTrials ?? []).toEqual(
     guideData(slug)?.additionalTrials ?? [],
   );
-});
-
-it("matches the four terminal pairs without a speed grade", () => {
-  // oracle-change: The Warp guide no longer shows timings, so the same recorded runs live here.
-  const data = storeFieldwork("en-US", "warp");
-  assert.isDefined(data?.grid);
-  const trial = terminalTrial;
-  expect(trial.runs.map((r) => r.tasks.map((t) => t.ms.length))).toEqual([
-    [4, 4],
-    [4, 4],
-  ]);
-  const results = matchedTasks(data.grid.apps, trial);
-  expect(results.map((row) => row.values.map((ms) => ms.toFixed(2)))).toEqual([
-    ["326.12", "321.75"],
-    ["123.08", "169.11"],
-  ]);
-  expect(speedRatios(data.grid.apps, trial)).toEqual([null, null]);
 });
 
 it.each([
