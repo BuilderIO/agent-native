@@ -1700,7 +1700,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
             )}
             {compact.length > 0 && (
               <ModRows
-                anchors
+                thumbnails
                 list={compact.map((task) => task.mod)}
                 summaries={Object.fromEntries(
                   tasks.map((task) => [task.mod.id, task.summary]),

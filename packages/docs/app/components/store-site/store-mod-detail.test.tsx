@@ -208,7 +208,12 @@ function renderListing(id: string) {
   const selected = findMod(id);
   render(
     <MemoryRouter>
-      <ModsBrowser term="" selected={selected} appId={selected.app} />
+      <ModsBrowser
+        term=""
+        selected={selected}
+        appId={selected.app}
+        action={() => null}
+      />
     </MemoryRouter>,
   );
   return screen
@@ -310,7 +315,12 @@ it.each([
 ])("puts the named mod first for %s", (term) => {
   render(
     <MemoryRouter>
-      <ModsBrowser term={term} appId="all" selected={undefined} />
+      <ModsBrowser
+        term={term}
+        appId="all"
+        selected={undefined}
+        action={() => null}
+      />
     </MemoryRouter>,
   );
   const first = screen.getAllByRole("link").at(0);

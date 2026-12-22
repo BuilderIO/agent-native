@@ -5,7 +5,7 @@ import {
   IconChevronRight,
   IconSearch,
 } from "@tabler/icons-react";
-import { useLayoutEffect, useRef } from "react";
+import { type ReactNode, useLayoutEffect, useRef } from "react";
 import { Link, useLocation, useNavigate, useSearchParams } from "react-router";
 
 import { useShellSettled } from "../../shell-ready";
@@ -85,55 +85,13 @@ function AppShelves({
   previous,
   category,
   discover,
-  tabPath,
-  remember,
+  action,
 }: {
   category?: AppGroupId | undefined;
   discover: boolean;
-  tabPath: (next: Tab, group?: string) => string;
-  remember: (id: AppGroupId, trigger: HTMLElement) => void;
+  action: (id?: AppGroupId) => ReactNode;
 } & ReturnType<typeof useAppShelves>) {
   const t = useT();
-  const navigate = useNavigate();
-  const { state } = useLocation();
-  function seeAll(id?: AppGroupId) {
-    return (
-      <Link
-        className={shelfLink}
-        to={id ? tabPath("apps", id) : tabPath("mods")}
-        state={id ? { fromDiscover: true } : undefined}
-        onClick={(event) => {
-          if (id) remember(id, event.currentTarget);
-        }}
-      >
-        {t("store.seeAll")}
-        <IconChevronRight size={16} className="rtl:rotate-180" aria-hidden />
-      </Link>
-    );
-  }
-  const back = (
-    <>
-      <IconArrowLeft size={16} className="rtl:rotate-180" aria-hidden />
-      {t("store.discover")}
-    </>
-  );
-  function action(id: AppGroupId) {
-    if (discover) return seeAll(id);
-    if (id !== category) return null;
-    return state?.fromDiscover ? (
-      <button
-        type="button"
-        className={shelfLink}
-        onClick={() => void navigate(-1)}
-      >
-        {back}
-      </button>
-    ) : (
-      <Link className={shelfLink} to={tabPath("discover")}>
-        {back}
-      </Link>
-    );
-  }
   return (
     <>
       {shelves.map(({ id, tiles, rows }, index) => (
@@ -161,7 +119,7 @@ function AppShelves({
         </Shelf>
       ))}
       {discover && (
-        <Shelf title={t("store.popularMods")} action={seeAll()}>
+        <Shelf title={t("store.popularMods")} action={action()}>
           <DiscoverMods previous={previous} />
         </Shelf>
       )}
@@ -173,13 +131,15 @@ export function StoreApps() {
   const storePath = useStorePath();
   const t = useT();
   const [params, setParams] = useSearchParams();
+  const navigate = useNavigate();
   const { pathname, state, key } = useLocation();
   const tab = /\/apps\/mods\/?$/.test(pathname)
     ? "mods"
     : (tabs.find((id) => id === params.get("tab")) ?? "discover");
   const overview = useAppShelves(tab === "discover");
   function tabPath(next: Tab, group?: string) {
-    if (next === "mods") return storePath("/apps/mods");
+    if (next === "mods")
+      return storePath("/apps/mods", group && "?category=" + group);
     if (next === "discover") return storePath("/apps");
     return storePath(
       "/apps",
@@ -204,15 +164,16 @@ export function StoreApps() {
   function setQuery(value: string) {
     const next = new URLSearchParams(params);
     next.delete("mod");
+    if (tab === "mods") next.delete("category");
     if (value) next.set("q", value);
     else next.delete("q");
     setParams(next, { replace: true, preventScrollReset: true, state });
   }
   const explain = tab === "mods" && !selected && !modApp && !query;
   const category =
-    tab === "apps"
-      ? appGroups.find((group) => group.id === params.get("category"))
-      : undefined;
+    tab === "discover"
+      ? undefined
+      : appGroups.find((group) => group.id === params.get("category"));
   const term = query.trim().toLowerCase();
   const matchesMod = useModSearch(term);
   const settled = useShellSettled();
@@ -231,7 +192,46 @@ export function StoreApps() {
       left: rail?.scrollLeft ?? 0,
     };
   }
-  const target = !term && sort === "category" ? category?.id : undefined;
+  const overviewTab = tab === "mods" ? "mods" : "discover";
+  function shelfAction(id?: AppGroupId) {
+    if (tab === "discover" || (tab === "mods" && !category)) {
+      return (
+        <Link
+          className={shelfLink}
+          to={tabPath(id && tab === "discover" ? "apps" : "mods", id)}
+          state={id ? { fromOverview: true } : undefined}
+          onClick={(event) => {
+            if (id) remember(id, event.currentTarget);
+          }}
+        >
+          {t("store.seeAll")}
+          <IconChevronRight size={16} className="rtl:rotate-180" aria-hidden />
+        </Link>
+      );
+    }
+    if (id !== category?.id) return null;
+    const back = (
+      <>
+        <IconArrowLeft size={16} className="rtl:rotate-180" aria-hidden />
+        {labels[overviewTab]}
+      </>
+    );
+    return state?.fromOverview ? (
+      <button
+        type="button"
+        className={shelfLink}
+        onClick={() => void navigate(-1)}
+      >
+        {back}
+      </button>
+    ) : (
+      <Link className={shelfLink} to={tabPath(overviewTab)}>
+        {back}
+      </Link>
+    );
+  }
+  const target =
+    !term && !modApp && sort === "category" ? category?.id : undefined;
   useLayoutEffect(() => {
     if (target) {
       // Hydration can change the height of earlier shelves when the promo picks settle.
@@ -241,7 +241,7 @@ export function StoreApps() {
       return;
     }
     const saved = position.current;
-    if (tab !== "discover" || !saved || saved.key !== key) return;
+    if (!saved || saved.key !== key) return;
     const section = document
       .getElementById("category-" + saved.id)
       ?.closest("section");
@@ -253,7 +253,7 @@ export function StoreApps() {
     section
       .querySelector<HTMLAnchorElement>("h2 + a")
       ?.focus({ preventScroll: true });
-  }, [key, tab, target, settled]);
+  }, [key, target, settled]);
   const catalog = term && category ? appsInGroup(category.id) : storeApps;
   const named = term
     ? catalog.filter((app) => {
@@ -397,7 +397,7 @@ export function StoreApps() {
                     <AppRows list={results} />
                     {matchingMods.length > 0 && (
                       <Shelf title={t("guides.mods")}>
-                        <ModRows list={matchingMods} />
+                        <ModRows list={matchingMods} showApp />
                       </Shelf>
                     )}
                   </>
@@ -416,6 +416,8 @@ export function StoreApps() {
                 term={term}
                 selected={selected}
                 appId={modApp ?? "all"}
+                category={category?.id}
+                action={shelfAction}
               />
             ) : (
               <>
@@ -452,8 +454,7 @@ export function StoreApps() {
                     {...overview}
                     category={category?.id}
                     discover={tab === "discover"}
-                    tabPath={tabPath}
-                    remember={remember}
+                    action={shelfAction}
                   />
                 )}
               </>
