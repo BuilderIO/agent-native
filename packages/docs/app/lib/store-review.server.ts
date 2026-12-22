@@ -25,7 +25,6 @@ import type { guideScore as scoreGuide } from "../components/store-site/store-fi
 import {
   labels,
   evidenceUrl,
-  featureReport,
 } from "../components/store-site/store-photo-report-data";
 import { reviewCopy } from "../components/store-site/store-review-data";
 import {
@@ -36,7 +35,7 @@ import {
   originalValues,
 } from "../components/store-site/store-scoring";
 import { ownReports } from "./store-fieldwork.server";
-import { guideScores } from "./store-report.server";
+import { guideScores, reviewGrid } from "./store-report.server";
 
 function requiredCell<T>(cells: T[], index: number) {
   const value = cells.at(index);
@@ -47,7 +46,7 @@ export function reviewReport(review: AppGuide) {
   const guide = alternatives.find((g) => g.slug === review.original);
   if (!guide) throw new Error("Missing comparison: " + review.original);
   const { rows, fieldwork, originalScores } = guideScores(guide, review);
-  const grid = review.grid ?? featureReport(guide.slug, review.id);
+  const grid = reviewGrid(guide, review);
   if (!grid) throw new Error("Missing feature grid");
   const score = rows.find((row) => row.id === review.id);
   if (!score) throw new Error("Missing score for " + review.id);
@@ -130,7 +129,7 @@ export function reviewReport(review: AppGuide) {
     grid: pair,
     trials,
     feedback: [
-      ...(review.grid ? [] : (review.reports ?? []).map(ownReports)),
+      ...(review.features ? [] : (review.reports ?? []).map(ownReports)),
       ...(fieldwork?.feedback ?? []),
     ],
     speeds,

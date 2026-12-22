@@ -29,13 +29,37 @@ import { ownReports, storeFieldwork } from "./store-fieldwork.server";
 function featureCounts() {
   return { supported: 0, partial: 0, missing: 0, unknown: 0 };
 }
+/** The guide's rows with a review's app added, so the original scores the same on both pages. */
+export function reviewGrid(guide: Comparison, review: AppGuide) {
+  const grid = featureReport(guide.slug, review.id);
+  const { features } = review;
+  if (!grid || !features) return grid;
+  const column = grid.apps.length;
+  return {
+    apps: [...grid.apps, review.name],
+    rows: grid.rows.map((row) => {
+      const answer = features[row.id];
+      if (!answer)
+        throw new Error("Missing " + row.id + " answer for " + review.id);
+      return {
+        ...row,
+        note: answer.note,
+        values: [...row.values, answer.value],
+        sources: [...row.sources, answer.source],
+        tested: [...(row.tested ?? []), ...(answer.tested ? [column] : [])],
+      };
+    }),
+  };
+}
+
 function readGuide(guide: Comparison, review?: AppGuide) {
   const { slug, name } = guide;
   const shared = storeFieldwork("en-US", slug);
-  const fieldwork = review?.grid
+  const own = review?.features && reviewGrid(guide, review);
+  const fieldwork = own
     ? {
         ...shared,
-        grid: review.grid,
+        grid: own,
         feedback: [
           ...(review.reports ?? []).map(ownReports),
           ...(shared?.feedback ?? []),
@@ -101,7 +125,7 @@ const groups = {
 };
 
 // Both editions use the same fieldwork snapshot for scores and observations.
-// A review with its own table is graded on that table.
+// A review can add an app the guide leaves out.
 export function guideScores(guide: Comparison, review?: AppGuide) {
   const category =
     Object.entries(groups).find(([, slugs]) =>
@@ -119,7 +143,7 @@ export function guideScores(guide: Comparison, review?: AppGuide) {
   const rows = byApp.flatMap((row) => {
     const index = products.findIndex((p) => p.product === row.app);
     const ratio = ratios[index];
-    const app = [...guide.apps, ...(review?.grid ? [review] : [])].find(
+    const app = [...guide.apps, ...(review?.features ? [review] : [])].find(
       (a) => a.name === row.app || a.name === row.app + " Browser",
     );
     const outside = alternativesGuide(guide.slug)?.outside?.find(

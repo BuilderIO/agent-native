@@ -5,6 +5,7 @@ import { afterEach, assert, expect, it, vi } from "vitest";
 
 import { docsI18nCatalog } from "../../i18n";
 import { buildAlternativesPages } from "../../lib/alternatives-pages.server";
+import { guideScores } from "../../lib/store-report.server";
 import { reviewReport } from "../../lib/store-review.server";
 import { loader } from "../../routes/apps.alternatives.$slug";
 import { alternativesGuide, reviewFor } from "./guides";
@@ -94,15 +95,24 @@ it("prints each app’s review in the Markdown edition", () => {
   expect(page.markdown).not.toContain("StackEdit");
 });
 
-it("grades a review on its own table when the guide leaves the app out", () => {
+it("adds StackEdit to the Typora guide’s rows and scores Typora the same on both pages", () => {
   const review = reviewFor("stackedit");
-  assert.isDefined(review?.grid);
+  const guide = alternatives.find(({ slug }) => slug === "typora");
+  assert.isDefined(review);
+  assert.isDefined(guide);
   const { score, grid, originalScores } = reviewReport(review);
+  const shared = guideScores(guide);
   expect(grid.apps).toEqual(["StackEdit", "Typora"]);
+  expect(grid.rows.map(({ id }) => id)).toEqual(
+    shared.grid.rows.map(({ id }) => id),
+  );
+  expect(Object.keys(review.features ?? {}).sort()).toEqual(
+    grid.rows.map(({ id }) => id).sort(),
+  );
   expect(score.app).toBe("StackEdit");
   expect(score.features).not.toBeNull();
-  expect(originalScores.features).not.toBeNull();
-  expect(grid.rows).toHaveLength(review.grid.rows.length);
+  expect(originalScores).toEqual(shared.originalScores);
+  expect(shared.rows.map(({ app }) => app)).toEqual(["MarkText", "Zettlr"]);
 });
 
 it("still rejects a guide with no alternatives at all", async () => {

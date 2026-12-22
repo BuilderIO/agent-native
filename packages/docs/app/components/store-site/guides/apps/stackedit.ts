@@ -43,7 +43,19 @@ export const stackedit: AppGuide = {
       "href": "https://github.com/benweet/stackedit/blob/master/src/components/menus/ImportExportMenu.vue"
     }
   },
-  "method": [["We used StackEdit 5.15.4 in a browser on a Mac in December 2026. We opened an exhibition plan, a page of math and a whole novel, saved a Markdown file and a web page, and wrote with the connection cut. We didn’t link a cloud account or pay for a sponsorship. Typora 1.14.18 was open on the same plan."], ["The exhibition is a sample plan. The prints are real works by Katsushika Hokusai, from ", {"text": "The Met’s Open Access collection", "href": "https://www.metmuseum.org/art/collection/search/45434"}, "."]],
+  "method": [
+    [
+      "We used StackEdit 5.15.4 in a browser on a Mac in December 2026. We opened an exhibition plan, a page of math and a whole novel, saved a Markdown file and a web page, and wrote with the connection cut. We didn’t link a cloud account or pay for a sponsorship. Typora 1.14.18 was open on the same plan."
+    ],
+    [
+      "The exhibition is a sample plan. The prints are real works by Katsushika Hokusai, from ",
+      {
+        "text": "The Met’s Open Access collection",
+        "href": "https://www.metmuseum.org/art/collection/search/45434"
+      },
+      "."
+    ]
+  ],
   "takeaway": "**Use StackEdit for short pieces you’ll copy or save somewhere else, such as a README, a blog post or a page of math.** Stay with Typora, or choose an app that’s still being updated, for anything long or anything you’d hate to lose.",
   "feedback": "StackEdit has no overall grade yet, because its speed hasn’t been measured. There isn’t enough feedback to grade that either. Much of what we read comes from its public list of bug reports, where people go when something breaks.",
   "original": "typora",
@@ -184,298 +196,6 @@ export const stackedit: AppGuide = {
       "https://www.agent-native.com/apps/store/stackedit/"
     ]
   ],
-  "grid": {
-    "apps": [
-      "Typora",
-      "StackEdit"
-    ],
-    "rows": [
-      {
-        "id": "open-source",
-        "name": "Open source",
-        "values": [
-          "missing",
-          "verified"
-        ],
-        "sources": [
-          "https://store.typora.io/",
-          "https://github.com/benweet/stackedit"
-        ]
-      },
-      {
-        "id": "no-install",
-        "name": "Opens in a browser, with nothing to install",
-        "values": [
-          "missing",
-          "verified"
-        ],
-        "sources": [
-          "https://store.typora.io/",
-          "https://stackedit.io/"
-        ],
-        "tested": [
-          1
-        ]
-      },
-      {
-        "id": "beside",
-        "name": "See your text and the finished page side by side",
-        "values": [
-          "missing",
-          "verified"
-        ],
-        "sources": [
-          "https://typora.io/",
-          "https://stackedit.io/"
-        ],
-        "note": "Typora shows one page, which is why some people prefer it.",
-        "tested": [
-          0,
-          1
-        ]
-      },
-      {
-        "id": "format-in-place",
-        "name": "Symbols disappear as you type",
-        "values": [
-          "verified",
-          "partial"
-        ],
-        "sources": [
-          "https://typora.io/",
-          "https://stackedit.io/"
-        ],
-        "note": "StackEdit makes headings big and words bold while you type, but the symbols stay.",
-        "tested": [
-          0,
-          1
-        ]
-      },
-      {
-        "id": "export-pdf",
-        "name": "Save as a PDF",
-        "values": [
-          "verified",
-          "partial"
-        ],
-        "sources": [
-          "https://support.typora.io/Export/",
-          "https://github.com/benweet/stackedit/blob/master/src/components/menus/ImportExportMenu.vue"
-        ],
-        "note": "StackEdit asks for a sponsorship first, $5 for three months or $15 a year. We didn’t buy one."
-      },
-      {
-        "id": "tables",
-        "name": "Edit tables without typing symbols",
-        "values": [
-          "verified",
-          "partial"
-        ],
-        "sources": [
-          "https://support.typora.io/Table-Editing/",
-          "https://stackedit.io/"
-        ],
-        "note": "StackEdit has a button that adds an empty table. After that, you type between the bars.",
-        "tested": [
-          1
-        ]
-      },
-      {
-        "id": "paste-images",
-        "name": "Paste a picture straight in",
-        "values": [
-          "verified",
-          "missing"
-        ],
-        "sources": [
-          "https://support.typora.io/Images/",
-          "https://github.com/benweet/stackedit/issues/1852"
-        ],
-        "note": "StackEdit asks for the picture’s web address, or for a Google Photos account, which someone says Google blocks too."
-      },
-      {
-        "id": "plain-files",
-        "name": "Keeps ordinary files in your own folders",
-        "values": [
-          "verified",
-          "partial"
-        ],
-        "sources": [
-          "https://support.typora.io/File-Management/",
-          "https://github.com/benweet/stackedit/blob/master/src/components/menus/ImportExportMenu.vue"
-        ],
-        "note": "StackEdit keeps documents inside your browser. You can save each one as an ordinary file.",
-        "tested": [
-          0,
-          1
-        ]
-      },
-      {
-        "id": "search-folder",
-        "name": "Search all your documents",
-        "values": [
-          "verified",
-          "missing"
-        ],
-        "sources": [
-          "https://support.typora.io/Search/",
-          "https://github.com/benweet/stackedit/issues/1347"
-        ],
-        "note": "People have asked StackEdit for this since 2014."
-      },
-      {
-        "id": "long",
-        "name": "Holds a whole novel in one document",
-        "values": [
-          "unknown",
-          "missing"
-        ],
-        "sources": [
-          "https://support.typora.io/",
-          "https://github.com/benweet/stackedit/blob/master/src/data/constants.js"
-        ],
-        "note": "StackEdit cuts a document off after 250,000 characters. We haven’t tried the novel in Typora.",
-        "tested": [
-          1
-        ]
-      },
-      {
-        "id": "phone",
-        "name": "Works on a phone or tablet",
-        "values": [
-          "missing",
-          "partial"
-        ],
-        "sources": [
-          "https://support.typora.io/Sync/",
-          "https://github.com/benweet/stackedit/issues/1903"
-        ],
-        "note": "StackEdit opens in a phone’s browser, but people report typing trouble on Android and a hidden sync button on an iPhone."
-      },
-      {
-        "id": "share",
-        "name": "Work on a document with someone else",
-        "values": [
-          "missing",
-          "partial"
-        ],
-        "sources": [
-          "https://support.typora.io/Sync/",
-          "https://stackedit.io/"
-        ],
-        "note": "In StackEdit, two people can share documents and leave comments once they link cloud storage. It isn’t live, and many people say Google blocks the Drive link."
-      },
-      {
-        "id": "themes",
-        "name": "Change how it looks",
-        "values": [
-          "verified",
-          "partial"
-        ],
-        "sources": [
-          "https://support.typora.io/About-Themes/",
-          "https://github.com/benweet/stackedit/blob/master/src/data/defaults/defaultSettings.yml"
-        ],
-        "note": "StackEdit has a light and a dark look, and you can change how saved web pages look."
-      },
-      {
-        "id": "cloud",
-        "name": "Connects to your cloud storage",
-        "values": [
-          "partial",
-          "partial"
-        ],
-        "sources": [
-          "https://support.typora.io/Sync/",
-          "https://stackedit.io/"
-        ],
-        "note": "Typora has no syncing of its own, but you can keep its files in a synced folder. StackEdit offers Google Drive, Dropbox, GitHub and GitLab, but since late 2024, many people say Google blocks StackEdit from their Drive. We haven’t linked an account."
-      },
-      {
-        "id": "export-word",
-        "name": "Save as a Word document",
-        "values": [
-          "partial",
-          "partial"
-        ],
-        "sources": [
-          "https://support.typora.io/Export/",
-          "https://github.com/benweet/stackedit/blob/master/src/components/menus/ImportExportMenu.vue"
-        ],
-        "note": "Typora needs a free helper called Pandoc. StackEdit asks for a sponsorship, $5 for three months or $15 a year."
-      },
-      {
-        "id": "math",
-        "name": "Math formulas",
-        "values": [
-          "verified",
-          "verified"
-        ],
-        "sources": [
-          "https://support.typora.io/Math/",
-          "https://stackedit.io/"
-        ],
-        "tested": [
-          1
-        ]
-      },
-      {
-        "id": "footnotes",
-        "name": "Footnotes",
-        "values": [
-          "verified",
-          "verified"
-        ],
-        "sources": [
-          "https://support.typora.io/Markdown-Reference/",
-          "https://github.com/benweet/stackedit/blob/master/package.json"
-        ],
-        "tested": [
-          1
-        ]
-      },
-      {
-        "id": "diagrams",
-        "name": "Diagrams from text",
-        "values": [
-          "verified",
-          "verified"
-        ],
-        "sources": [
-          "https://support.typora.io/Draw-Diagrams-With-Markdown/",
-          "https://stackedit.io/"
-        ],
-        "note": "Some people say StackEdit draws certain diagrams wrong, or not at all."
-      },
-      {
-        "id": "outline",
-        "name": "See an outline of the page",
-        "values": [
-          "verified",
-          "verified"
-        ],
-        "sources": [
-          "https://support.typora.io/Outline/",
-          "https://github.com/benweet/stackedit/blob/master/src/components/Toc.vue"
-        ]
-      },
-      {
-        "id": "web-page",
-        "name": "Save as a web page",
-        "values": [
-          "verified",
-          "verified"
-        ],
-        "sources": [
-          "https://support.typora.io/Export/",
-          "https://github.com/benweet/stackedit/blob/master/src/components/menus/ImportExportMenu.vue"
-        ],
-        "tested": [
-          1
-        ]
-      }
-    ]
-  },
   "reports": [
     {
       "name": "StackEdit",
@@ -504,5 +224,113 @@ export const stackedit: AppGuide = {
         }
       ]
     }
-  ]
+  ],
+  "features": {
+    "open-source": {
+      "value": "verified",
+      "source": "https://github.com/benweet/stackedit"
+    },
+    "export-word": {
+      "value": "partial",
+      "source": "https://github.com/benweet/stackedit/blob/master/src/components/menus/ImportExportMenu.vue",
+      "note": "Typora needs a free helper called Pandoc. StackEdit asks for a sponsorship, $5 for three months or $15 a year."
+    },
+    "slides": {
+      "value": "missing",
+      "source": "https://github.com/benweet/stackedit/blob/master/src/components/modals/PandocExportModal.vue",
+      "note": "Typora needs Pandoc for this. StackEdit’s list of ways to save has no slides."
+    },
+    "citations": {
+      "value": "missing",
+      "source": "https://github.com/benweet/stackedit/issues/1580",
+      "note": "People have asked both apps for this."
+    },
+    "one-document": {
+      "value": "missing",
+      "source": "https://github.com/benweet/stackedit/blob/master/src/components/menus/ImportExportMenu.vue",
+      "note": "Both save one document at a time."
+    },
+    "daily-count": {
+      "value": "unknown",
+      "source": "https://github.com/benweet/stackedit/blob/master/src/components/StatusBar.vue",
+      "note": "Both count the words in a document. We couldn’t find a daily total in either."
+    },
+    "mac-check": {
+      "value": "unknown",
+      "source": "https://stackedit.io/",
+      "note": "StackEdit runs in a browser, so it has no Mac app for Apple to check."
+    },
+    "format-in-place": {
+      "value": "partial",
+      "source": "https://stackedit.io/",
+      "note": "StackEdit shows the finished page in a second pane. Where you type, the symbols stay.",
+      "tested": true
+    },
+    "export-pdf": {
+      "value": "partial",
+      "source": "https://github.com/benweet/stackedit/blob/master/src/components/menus/ImportExportMenu.vue",
+      "note": "StackEdit asks for a sponsorship first, $5 for three months or $15 a year. We didn’t buy one."
+    },
+    "phone": {
+      "value": "partial",
+      "source": "https://github.com/benweet/stackedit/issues/1903",
+      "note": "StackEdit opens in a phone’s browser, but people report typing trouble on Android and a hidden sync button on an iPhone."
+    },
+    "tables": {
+      "value": "partial",
+      "source": "https://stackedit.io/",
+      "note": "StackEdit has a button that adds an empty table. After that, you type between the bars.",
+      "tested": true
+    },
+    "search-folder": {
+      "value": "missing",
+      "source": "https://github.com/benweet/stackedit/issues/1347",
+      "note": "People have asked StackEdit for this since 2014."
+    },
+    "outline": {
+      "value": "verified",
+      "source": "https://github.com/benweet/stackedit/blob/master/src/components/Toc.vue"
+    },
+    "footnotes": {
+      "value": "verified",
+      "source": "https://github.com/benweet/stackedit/blob/master/package.json",
+      "tested": true
+    },
+    "paste-images": {
+      "value": "missing",
+      "source": "https://github.com/benweet/stackedit/issues/1852",
+      "note": "StackEdit asks for the picture’s web address, or for a Google Photos account, which someone says Google blocks too."
+    },
+    "math": {
+      "value": "verified",
+      "source": "https://stackedit.io/",
+      "tested": true
+    },
+    "diagrams": {
+      "value": "verified",
+      "source": "https://stackedit.io/",
+      "note": "Some people say StackEdit draws certain diagrams wrong, or not at all."
+    },
+    "web-page": {
+      "value": "verified",
+      "source": "https://github.com/benweet/stackedit/blob/master/src/components/menus/ImportExportMenu.vue",
+      "tested": true
+    },
+    "themes": {
+      "value": "partial",
+      "source": "https://github.com/benweet/stackedit/blob/master/src/data/defaults/defaultSettings.yml",
+      "note": "StackEdit has a light and a dark look, and you can change how saved web pages look."
+    },
+    "plain-files": {
+      "value": "partial",
+      "source": "https://github.com/benweet/stackedit/blob/master/src/components/menus/ImportExportMenu.vue",
+      "note": "StackEdit keeps documents inside your browser. You can save each one as an ordinary file.",
+      "tested": true
+    },
+    "linux": {
+      "value": "verified",
+      "source": "https://stackedit.io/",
+      "note": "StackEdit opens in a browser, so it works on any computer that has one."
+    }
+  }
 };

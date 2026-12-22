@@ -127,6 +127,14 @@ export type Compatibility = {
 /** A file, song or photo whose license asks for credit. */
 export type Credit = { text: string; href?: string; license?: string };
 
+/** One answer in a guide's feature table, with its own note. */
+export type ReviewFeature = {
+  value: FeatureGrid["rows"][number]["values"][number];
+  source: string;
+  note?: string;
+  tested?: boolean;
+};
+
 export type AppGuide = {
   id: string;
   name: string;
@@ -169,8 +177,8 @@ export type AppGuide = {
   activity?: string;
   /** The original this review leads with. */
   original: string;
-  /** This review's own feature table, for an app the original's guide leaves out. */
-  grid?: FeatureGrid;
+  /** This app's answers to the guide's feature rows, keyed by row id, when the guide leaves the app out. */
+  features?: Record<string, ReviewFeature>;
   /** Performance in one or two sentences. */
   performance?: string;
   /** Replaces parts of the original’s performance notes. */
