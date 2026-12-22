@@ -63,6 +63,7 @@ import {
   markRunAbortedAtSafeBoundary,
   markRunThreadProjectionPending,
   getRunAbortState,
+  isExecutionLeaseRevokedByAbort,
   getRunStatus,
   getRunEventsSince,
   getCurrentTurnRunEventsForThread,
@@ -1164,6 +1165,21 @@ export function startRun(
     return withExecutionFence(
       fenceOptions?.outlivesStop ? { ...fence, outlivesStop: true } : fence,
       work,
+    );
+  };
+
+  const lostOwnFenceToDurableAbort = async (
+    error: unknown,
+  ): Promise<boolean> => {
+    if (!(error instanceof StaleExecutionFenceError)) return false;
+    const fence = await executionFencePromise;
+    return (
+      fence !== undefined &&
+      error.fence.threadId === fence.threadId &&
+      error.fence.turnId === fence.turnId &&
+      error.fence.runId === fence.runId &&
+      error.fence.generation === fence.generation &&
+      (await isExecutionLeaseRevokedByAbort(fence))
     );
   };
 
@@ -2923,9 +2939,24 @@ export function startRun(
               terminalPersistenceEstablished =
                 await abortRunAfterExecutionLeaseClaimFailure(runId, reason);
             } else {
-              terminalPersistenceEstablished =
-                (await withWorkerFence(() => markRunAborted(runId, reason))) ||
-                (await reconcileTerminalRun());
+              try {
+                terminalPersistenceEstablished =
+                  (await withWorkerFence(() =>
+                    markRunAborted(runId, reason),
+                  )) || (await reconcileTerminalRun());
+              } catch (error) {
+                let revokedByAbort: boolean;
+                try {
+                  revokedByAbort = await lostOwnFenceToDurableAbort(error);
+                } catch (confirmationError) {
+                  throw new AggregateError(
+                    [error, confirmationError],
+                    "Could not confirm the durable abort after losing the execution fence",
+                  );
+                }
+                if (!revokedByAbort) throw error;
+                terminalPersistenceEstablished = true;
+              }
             }
           } catch (error) {
             terminalPersistenceEstablished = false;
@@ -3105,7 +3136,27 @@ export function startRun(
       if (options?.executionLease && !executionLeaseClaimFailed) {
         try {
           const fence = await executionFencePromise;
-          if (fence) await releaseTurnExecutionLease(fence);
+          if (fence) {
+            try {
+              await releaseTurnExecutionLease(fence);
+            } catch (error) {
+              let revokedByAbort = false;
+              try {
+                revokedByAbort = await lostOwnFenceToDurableAbort(error);
+              } catch (confirmationError) {
+                captureError(confirmationError, {
+                  route: "/_agent-native/agent-chat",
+                  aiTraceId: runId,
+                  tags: {
+                    source: "agent-run-manager",
+                    phase: "execution-lease-abort-confirmation",
+                  },
+                  extra: { runId, threadId, turnId: run.turnId },
+                });
+              }
+              if (!revokedByAbort) throw error;
+            }
+          }
         } catch (error) {
           captureError(safeRunError(error), {
             route: "/_agent-native/agent-chat",
