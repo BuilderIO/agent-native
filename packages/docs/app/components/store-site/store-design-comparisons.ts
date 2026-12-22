@@ -21,9 +21,9 @@ const guides = {
       alt: "Photoshop with the same alpine lake photograph open",
     },
     canvas:
-      "PhotoCraft keeps the toolbar on the left and stacks adjustment controls above the layers on the right.",
+      "The Curves adjustment sits just above the layers, so you can see which part of the picture you’re changing.",
     originalCanvas:
-      "Photoshop puts tool options across the top. The dock on the right groups Properties, Layers and other panels into tabs.",
+      "Photoshop gives Curves its own panel, with the image and adjustment layers visible alongside it.",
     detail: {
       src: "/store-preview/samples/riviera-editor.webp",
       alt: "Riviera poster with five layers visible in PhotoCraft",
@@ -39,7 +39,7 @@ const guides = {
     mod: "photocraft-history-wipe",
     customize: "The editing interface",
     overview:
-      "If you know Photoshop, you can get surprisingly far in PhotoCraft on muscle memory. Select a layer, click its mask thumbnail and paint in black to hide part of the image. Even the first snag feels familiar. You have to unlock the background before you can add the mask. Compositor makes a better case for itself when you’re arranging artwork and revising type. Its own project format keeps a headline editable, but a PSD export turns the letters into pixels.",
+      "Both editors borrow Photoshop’s layout. PhotoCraft goes further. Even the way you move between a layer and its mask feels familiar. Compositor gives the picture more space and keeps the controls for the current tool above the canvas. You’ll feel the difference most when you’re juggling several adjustments at once.",
     summary: // i18n-ignore: English editorial edition only.
       "The biggest difference is **what you need to deliver**. For a finished JPEG, you can judge the result by eye. For a layered PSD, your client also needs to be able to change the headline, swap a photo and keep the effects intact.",
     example:
@@ -126,3 +126,31 @@ export const openPencilSlides = [
 export function designComparison(slug: string) {
   return slug === "figma" || slug === "photoshop" ? guides[slug] : undefined;
 }
+
+type WorkspaceSlide = {
+  src: string;
+  alt: string;
+  caption: string;
+  source?: string;
+};
+export const photoshopWorkspace = guides.photoshop;
+export const compositorSlides: [WorkspaceSlide, ...WorkspaceSlide[]] = [
+  {
+    src: "/store-preview/samples/riviera-compositor.webp",
+    alt: "Riviera travel poster imported with five separate layers in Compositor",
+    caption: // i18n-ignore: Screenshot caption for the English review.
+      "All five layers remain separate. The sun can slide behind the hills without moving the lettering or the coast.",
+  },
+  {
+    src: "/store-preview/samples/riviera-compositor-sun.webp",
+    alt: "Compositor with the sun moved to the left behind the Riviera coastline",
+    caption: "With the sun selected, the handles outline just that layer.", // i18n-ignore: Screenshot caption for the English review.
+  },
+  {
+    src: "/store-preview/samples/compositor-portrait.webp",
+    alt: "A portrait in Compositor with Levels and Curves above the photo",
+    caption: // i18n-ignore: Screenshot caption for the English review.
+      "Compositor keeps the tools and layer stack in view and gives the rest of the window to the photo.",
+    source: "https://github.com/robbietilton/Compositor/blob/v1.9.5/README.md",
+  },
+];

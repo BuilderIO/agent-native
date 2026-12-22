@@ -153,6 +153,7 @@ const esES = {
     cliSetup: "Ver la guía de la habilidad y la CLI",
     cliTerminal: "Terminal",
     cliSkills: "Habilidades del agente",
+    fullComparison: "Leer la comparación completa",
     modsIntro:
       "Los mods te permiten añadir funciones o cambiar el aspecto y el funcionamiento de la app.",
     modsDescription:

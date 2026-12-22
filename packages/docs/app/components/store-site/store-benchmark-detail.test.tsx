@@ -113,8 +113,10 @@ it("resolves every ranking to a unique score and the evidence in the shared guid
   }
   const photo = pages.get("photoshop");
   expect(photo).toContain('id="file-compatibility"');
-  expect(photo?.split('id="psd-reader"')[1]).toContain("0.25 ms");
-  expect(photo).toContain("PSD decoder only");
+  // oracle-change: Show full editor timings instead of the decoder microbenchmark.
+  expect(photo).not.toContain('id="psd-reader"');
+  expect(photo).toContain("Open a 340 MB PSD");
+  expect(photo).toContain("Write PNG after Save");
   expect(pages.get("claude-code")).toContain("Scripted CLI speed");
   expect(pages.get("claude-code")).toContain("https://claude.com/");
   expect(pages.get("google-chrome")).toContain(

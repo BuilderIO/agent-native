@@ -564,16 +564,18 @@ it.each([
   });
   const product =
     id === "openpencil" || id === "figcraft" ? "figma" : "photoshop";
-  // oracle-change: All comparisons now live in a single reading section.
-  const reading = screen.getByRole("region", { name: "alternatives.hub" });
+  // oracle-change: The primary guide follows the app overview. Only related guides remain in the collection.
+  const read = screen.getByRole("link", { name: "store.fullComparison" });
+  expect(read.getAttribute("href")).toBe(
+    "/fr-fr/apps/alternatives/" + product + "/",
+  );
+  const reading = screen.queryByRole("region", { name: "alternatives.hub" });
   const links = (root: Element) =>
     Array.from(root.querySelectorAll("a"), (link) =>
       link.getAttribute("href"),
     ).sort((a, b) => String(a).localeCompare(String(b)));
-  expect(links(reading)).toEqual(
-    (product === "photoshop" ? ["photoshop", "pixelmator"] : ["figma"]).map(
-      (slug) => "/fr-fr/apps/alternatives/" + slug + "/",
-    ),
+  expect(reading ? links(reading) : []).toEqual(
+    product === "photoshop" ? ["/fr-fr/apps/alternatives/pixelmator/"] : [],
   );
   expect(links(section)).toEqual(
     peers.map((peer) => "/fr-fr/apps/store/" + peer + "/").sort(),
@@ -792,4 +794,23 @@ it("keeps each horizontal snap target in its slot when the visit order replaces 
   rerender(shelf(["svgedit", "lightcraft", "design", "figcraft"]));
   expect(screen.getAllByRole("listitem")[0]).toBe(first);
   expect(first?.textContent).toBe("svgedit");
+});
+
+// oracle-change: A listing should expose its primary guide once, before Mods, separately from installation.
+it("ends the T3 Code overview with its detailed comparison", () => {
+  const app = storeApps.find((entry) => entry.id === "t3");
+  if (!app) throw Error("Missing T3 listing");
+  const { container } = render(
+    <MemoryRouter>
+      <AppDetail app={app} />
+    </MemoryRouter>,
+  );
+  const link = screen.getByRole("link", { name: "store.fullComparison" });
+  expect(link.closest("section")?.textContent).toContain(
+    "store.modDetail.about",
+  );
+  expect(link.getAttribute("href")).toBe("/fr-fr/apps/alternatives/conductor/");
+  expect(
+    container.querySelectorAll('a[href$="/apps/alternatives/conductor/"]'),
+  ).toHaveLength(1);
 });

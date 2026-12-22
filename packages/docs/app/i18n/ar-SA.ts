@@ -135,6 +135,7 @@ const arSA = {
     cliSetup: "اقرأ دليل المهارة وسطر الأوامر",
     cliTerminal: "الطرفية",
     cliSkills: "مهارات الوكيل",
+    fullComparison: "اقرأ المقارنة الكاملة",
     modsIntro:
       "تتيح لك التعديلات إضافة ميزات أو تغيير مظهر التطبيق وطريقة عمله.",
     modsDescription:

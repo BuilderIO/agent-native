@@ -6,80 +6,72 @@ export const templateSource = evidenceUrl.replace(
 );
 
 const samplePath = "/store-preview/samples/psd/";
-const button = samplePath + "jungle-button.png";
-const labelCrop = samplePath + "info-label.png";
+export const originalPoster = {
+  download: samplePath + "riviera-type.psd",
+  action: "Download the editable poster (PSD)",
+
+  file: samplePath + "riviera-nice.webp",
+  alt: "Riviera travel poster with NICE above the date, below the hills and setting sun",
+};
+const posterEdits = [
+  {
+    file: samplePath + "riviera-photoshop-label.webp",
+    label: "Photoshop",
+    alt: "LYON centered above the date in Photoshop",
+  },
+  {
+    file: samplePath + "riviera-photocraft-label.webp",
+    label: "PhotoCraft",
+    alt: "All four letters of LYON above the date in PhotoCraft",
+  },
+  {
+    file: samplePath + "riviera-compositor-label.webp",
+    label: "Compositor",
+    alt: "Only LYO appears above the date in Compositor",
+  },
+] as const;
 export const templateStudies = {
   photoshop: {
-    question: "What happens when you change one word in a PSD?",
-    images: [
-      {
-        file: button,
-        label: "Original PSD", // i18n-ignore: English editorial edition only.
-        alt: "SPIN in thick white letters on a purple button",
-      },
-      {
-        file: button,
-        label: "PhotoCraft",
-        alt: "The full word PLAY in thinner type",
-      },
-      {
-        file: button,
-        label: "Compositor",
-        alt: "Only PLA is visible on the button",
-      },
-    ],
+    question: "Can you keep editing a Photoshop template?",
+    images: posterEdits,
     result:
-      "We changed SPIN to PLAY in a 271-layer game illustration. Our Mac lacked the original Jellee font. PhotoCraft drew all four letters in a thinner face. Compositor saved the full word as editable text, but the PNG read PLA, even after we reopened the project.",
+      "A travel poster ought to be easy to reuse. Change the city, keep the design. When we changed Nice to Lyon on this poster, Photoshop and PhotoCraft exported the full name. Compositor’s PNG stopped at LYO.",
     advice:
-      "We’d try PhotoCraft first for a template someone else designed. Bring the fonts with you and check a full-size export before making the rest of your edits. We couldn’t tell whether the missing font alone explained the lost Y.",
-    source: "See the original artwork and both Mac tests",
+      "A missing font can change a layout in Photoshop, too. Here, Arial Bold was installed on the same Mac for all three apps. PhotoCraft’s PSD kept the name editable in Photoshop. Compositor turned it into an image, missing letter and all.",
+    source: "Compare the original type and exports",
+    href: templateSource + "#type-on-the-riviera-poster",
   },
   photocraft: {
     question: "Could a teammate pick up the PSD in Photoshop?",
-    images: [
-      {
-        file: samplePath + "jungle-before.png",
-        label: "Original in Photoshop", // i18n-ignore: English editorial edition only.
-        alt: "A cartoon monkey covers the lower left of the game board",
-      },
-      {
-        file: samplePath + "jungle-reopened.png",
-        label: "PhotoCraft edit reopened in Photoshop", // i18n-ignore: English editorial edition only.
-        alt: "Hiding the monkey reveals the fruit and the left column of numbers",
-      },
-    ],
+    images: [posterEdits[0], posterEdits[1]],
     result:
-      "We hid the monkey in PhotoCraft and sent the layered file back to Photoshop. We made the same edit in Photoshop as a control. After Photoshop saved both versions, all 271 layer images matched pixel for pixel. The 31 type layers, 92 vector masks and 14 Smart Object placements survived.",
+      "Yes. The city name on this poster stayed editable in Photoshop, with its font, size and letter spacing intact. Look closely at the Y in Lyon. PhotoCraft set the word about three pixels farther left than Photoshop did.",
     advice:
-      "We’d be comfortable making a visibility change like this. We didn’t replace the artwork inside a Smart Object, and a missing font kept us from testing a text change in Photoshop. Check your final PNG too. When we exported the original illustration from both apps, the edges around the monkey’s face looked different up close.",
-    source: "Check the layers, export differences and original PSD",
+      "That small shift matters more on a business card than on a travel poster. Once Photoshop refreshed the type, the two versions matched pixel for pixel. For a print job, proof the final layout in the app that will produce it.",
+    source: "See the typography comparison",
+    href: templateSource + "#type-on-the-riviera-poster",
   },
   compositor: {
-    question: "Will text stay in place when you import a PSD?",
-    images: [
-      {
-        file: labelCrop,
-        label: "Original PSD", // i18n-ignore: English editorial edition only.
-        alt: "OFFLINE centered on a dark status button",
-      },
-      {
-        file: labelCrop,
-        label: "PhotoCraft",
-        alt: "AWAY appears in the original label area",
-      },
-      {
-        file: labelCrop,
-        label: "Compositor",
-        alt: "AWAY sits to the left of the status button",
-      },
-    ],
+    question: "Text and fonts",
+    images: [posterEdits[0], posterEdits[2]],
     result:
-      "We replaced OFFLINE with AWAY in a Photoshop template. Compositor drew every letter, but the label was already out of place on import. The new label started 60 pixels farther left and 8 pixels higher than it did in PhotoCraft. At actual size, that put the word outside its button.",
+      "We changed NICE to LYON on this travel poster. Compositor stored the full name, but the canvas and export both read LYO. Even the original NICE came through as NIC.",
     advice:
-      "Check the Layers panel too. Compositor dropped three adjustment layers and turned 12 Smart Objects into pixels. The mask on a fill layer held up well. We inverted it, saved, reopened and inverted it again. Every pixel of Compositor’s first export came back.",
-    source: "See the status graphic, mask test and export results",
+      "Arial Bold was installed, and Photoshop showed all four letters on the same Mac. The discrepancy affected less than half a percent of the poster’s pixels, yet you couldn’t send this version to print.",
+    source: "Compare the type layers and exports",
+    href: templateSource + "#type-on-the-riviera-poster",
   },
 } as const;
+
+export const layerStudy = {
+  title: "Layers and Smart Objects", // i18n-ignore: English editorial edition only.
+  evidence: "See the layer comparison",
+  href: templateSource + "#opening-photocrafts-revision-in-photoshop",
+  photocraft:
+    "A Smart Object lets a designer reuse the same artwork at different sizes without losing the original. In a 271-layer illustration, all 14 placements still pointed to the right artwork when we took the PSD back to Photoshop. The groups and vector masks survived too. That’s encouraging if you’re revising a layout around a photo someone else will replace later.",
+  photoshop:
+    "If a client needs to swap a product shot next week, a Smart Object keeps the original artwork available inside the layout. PhotoCraft preserved all 14 Smart Object placements in a 271-layer illustration we brought back to Photoshop. In a separate template, Compositor turned all 12 into ordinary image layers. You can still move the pictures, but you lose the link to the originals.",
+};
 
 export function templateMarkdown(editor: keyof typeof templateStudies) {
   const study = templateStudies[editor];
@@ -87,6 +79,93 @@ export function templateMarkdown(editor: keyof typeof templateStudies) {
     "## " + study.question,
     study.result,
     study.advice,
-    "[" + study.source + "](" + templateSource + ")",
+    "[" + originalPoster.action + "](" + originalPoster.download + ")",
+    "[" + study.source + "](" + study.href + ")",
+    ...(editor === "compositor"
+      ? []
+      : [
+          "### " + layerStudy.title,
+          layerStudy[editor],
+          "[" + layerStudy.evidence + "](" + layerStudy.href + ")",
+        ]),
+  ].join("\n\n");
+}
+
+const colorEdit = {
+  credit: "Bug Nebula",
+  contributor: "and Albert Zijlstra",
+  edits: "Cropped, with one color adjustment hidden in both edits.",
+  methods: "See both color tests",
+  heading: "Color adjustments", // i18n-ignore: English editorial edition only.
+  body: "Changing a single Hue/Saturation layer turns the gold clouds in this Hubble photograph turquoise. Both editors preserved all 12 layers. The two edits of the Bug Nebula differed by at most one shade per color channel. On a second photograph, the Omega Nebula, the gap reached six shades. Both were hard to spot by eye.",
+  images: [
+    [
+      "Original",
+      "ngc-original",
+      "Gold and olive clouds around the bright core of the Bug Nebula",
+    ],
+    [
+      "Photoshop",
+      "ngc-photoshop",
+      "The golden clouds shift to turquoise in Photoshop",
+    ],
+    ["PhotoCraft", "ngc-photocraft", "The same turquoise shift in PhotoCraft"],
+  ],
+  source: "https://esahubble.org/projects/fits_liberator/ngc6302data/",
+  proof: templateSource + "#color-adjustments",
+} as const;
+
+const colorImports = [
+  [
+    "Photoshop",
+    "ngc-original",
+    "Green and gold clouds in the Bug Nebula, identical to the original in Photoshop",
+  ],
+  [
+    "PhotoCraft",
+    "ngc-photocraft-import",
+    "The same green shadows and gold highlights in PhotoCraft",
+  ],
+  [
+    "Compositor",
+    "ngc-compositor-import",
+    "The clouds and shadows turn yellow in Compositor",
+  ],
+] as const;
+
+const colorImport = {
+  ...colorEdit,
+  heading: "How closely do the colors match?", // i18n-ignore: English editorial edition only.
+  body: "All three editors kept the 12 layers in this Hubble photograph. Only two kept its colors. Photoshop reproduced the original exactly, and we could barely tell PhotoCraft’s version apart. Compositor turned the nebula yellow. Every pixel in its PNG had a blue value of zero.",
+  edits: "Matching details from the unedited PSD.",
+  images: colorImports,
+};
+
+export const colorStudies = {
+  photocraft: colorEdit,
+  photoshop: colorImport,
+  compositor: {
+    ...colorImport,
+    heading: "Color adjustments", // i18n-ignore: English editorial edition only.
+    body: "See the green shadows around the bright clouds? They turned mustard yellow in Compositor. All 12 layers were there, and we could still switch the color adjustment on and off. But the exported image had no blue at all. For color work, compare the image with the original before you start editing.",
+    images: [colorImports[0], colorImports[2]],
+  },
+} as const;
+
+export function colorMarkdown(editor: keyof typeof colorStudies) {
+  const study = colorStudies[editor];
+  return [
+    "## " + study.heading,
+    study.body,
+    ...study.images.map(
+      ([label, id]) => "[" + label + " detail](" + samplePath + id + ".webp)",
+    ),
+    "[Bug Nebula](" +
+      study.source +
+      ") · ESA/NASA " +
+      study.contributor +
+      " · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · " +
+      study.edits,
+    "[Hubble PSD and color measurements](" + study.proof + ")",
   ].join("\n\n");
 }

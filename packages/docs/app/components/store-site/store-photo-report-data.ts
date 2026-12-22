@@ -56,7 +56,7 @@ export type Report = {
 };
 export const featureIntros: Partial<Record<string, string>> = {
   photoshop:
-    "All three editors let you work with layers and masks. The difference shows up when you pass a file along. **Compositor drops adjustment layers from PSD exports**. PhotoCraft kept a Curves layer, though we left the curve at its default setting.",
+    "All three editors let you work with layers and masks. The difference shows up when you pass a file along. **Compositor drops adjustment layers from PSD exports**. If your team needs to adjust the contrast later, that distinction matters.",
   figma:
     "All three editors let you **reuse components**. For a clickable prototype you can send offline, choose FigCraft. For **live editing and a hosted team library**, choose Figma. The FigCraft and OpenPencil columns cover the Store editions.",
   miro: "For **live workshops**, Miro has the widest range of tools. Excalidraw is a good fit for **sketching together**, while Mermaid keeps **diagrams editable as text**.",
@@ -79,7 +79,7 @@ const reports: Partial<Record<string, Report>> = {
         "Open a layered PSD",
         "verified",
         "verified",
-        "Photoshop and the standard web version of PhotoCraft opened all 26 PSDs. Of 22 comparable exports, 12 matched exactly and 17 stayed within 8 levels per channel. We excluded three 32-bit files and one artboard with different dimensions.",
+        "PhotoCraft opened all 26 sample PSDs. Layers can remain editable even when effects look different, especially patterns and color adjustments.",
         samples + "riviera.psd",
         psd,
       ],
@@ -88,7 +88,7 @@ const reports: Partial<Record<string, Report>> = {
         "Layer masks",
         "verified",
         "verified",
-        "Both editors let you hide part of a layer without erasing it. PhotoCraft kept a blank mask when we reopened the PSD. In a separate Mac test, we could still paint on a mask after reopening a .pcraft project.",
+        "Masks let you hide part of a layer without erasing it. In a saved PhotoCraft project you can keep refining the mask while the original image stays intact.",
         photo + "#L119-L125",
         adobe + "create-masks/layer-masks/edit-and-refine-layer-masks.html",
       ],
@@ -97,7 +97,7 @@ const reports: Partial<Record<string, Report>> = {
         "Curves adjustment layers",
         "verified",
         "verified",
-        "PhotoCraft reopened the Curves controls. Photoshop recognized the adjustment layer. We didn’t test custom points.",
+        "A Curves adjustment stayed separate from the image in both editors. We haven’t checked how precisely a custom curve carries over.",
         photo + "#L103-L105",
         adobe +
           "adjust-color/color-corrections/apply-color-adjustments-with-adjustments-panel.html",
@@ -107,7 +107,7 @@ const reports: Partial<Record<string, Report>> = {
         "Editable filters",
         "verified",
         "verified",
-        "We could still adjust Gaussian Blur on a Smart Object after reopening the PSD in PhotoCraft. Photoshop kept the blur enabled at the same radius. We didn’t adjust it there.",
+        "Gaussian Blur stayed adjustable in PhotoCraft. Photoshop recognized the Smart Filter with the same radius.",
         photo,
         adjustments,
       ],
@@ -137,7 +137,7 @@ const reports: Partial<Record<string, Report>> = {
         "Text and masks in saved PSDs",
         "partial",
         "verified",
-        "After replacing a missing font, we could edit the new text layer in Photoshop. Both blank masks stayed linked and enabled. We didn’t test painted edges in a PSD.",
+        "Text stayed editable in Photoshop, even after replacing a missing font. Blank masks stayed linked and enabled. We haven’t checked whether fine painted edges survive a PSD handoff.",
         photoEditing,
         photoEditing + "#photoshop-handoff",
       ],

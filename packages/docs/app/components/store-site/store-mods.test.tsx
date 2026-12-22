@@ -138,7 +138,8 @@ it("keeps search compact and suggests only siblings below the selected mod", () 
   }
 });
 
-it("keeps every OpenPencil mod reachable with four large cards on app and mod pages", () => {
+// oracle-change: App pages have two lead cards and screenshot rows. Mod detail pages retain four suggestions.
+it("keeps every OpenPencil mod reachable on app and mod pages", () => {
   const list = modsForApp("openpencil");
   const selected = list.find((mod) => mod.id === "openpencil-remap-fonts");
   if (!selected) throw new Error("Missing Remap fonts");
@@ -152,9 +153,12 @@ it("keeps every OpenPencil mod reachable with four large cards on app and mod pa
       container,
       list.filter((mod) => mod !== current),
     );
-    expect(container.querySelectorAll('div[id^="mod-"]')).toHaveLength(4);
+    const featured = current ? 4 : 2;
+    expect(container.querySelectorAll('div[id^="mod-"]')).toHaveLength(
+      featured,
+    );
     expect(container.querySelectorAll('a[id^="mod-"]')).toHaveLength(
-      list.length - 4 - Number(Boolean(current)),
+      list.length - featured - Number(Boolean(current)),
     );
     unmount();
   }

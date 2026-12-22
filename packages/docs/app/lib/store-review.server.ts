@@ -1,5 +1,6 @@
 import { alternatives } from "../components/store-site/store-alternatives-data";
 import { communitySample } from "../components/store-site/store-community-data";
+import { questions } from "../components/store-site/store-comparison-questions";
 import { prices } from "../components/store-site/store-comparison-sources";
 import type { compatibilityResults } from "../components/store-site/store-file-results";
 import {
@@ -13,7 +14,10 @@ import {
   type Review,
 } from "../components/store-site/store-review-data";
 import { benchmarkFields } from "../components/store-site/store-scoring";
-import { templateMarkdown } from "../components/store-site/store-template-study-data";
+import {
+  templateMarkdown,
+  colorMarkdown,
+} from "../components/store-site/store-template-study-data";
 import { guideScores } from "./store-report.server";
 
 function requiredCell<T>(cells: T[], index: number) {
@@ -73,12 +77,11 @@ export function buildReviewPages(
   return reviews.map((review) => {
     const { score: row, grid, trials } = reviewReport(review);
     const { score, values, project } = guideScore(row);
-    const sample = communitySample(review.id);
+    const samples = [communitySample(review.id), communitySample("photoshop")];
     const markdown = [
       "# " + review.title,
       review.description,
-      review.edition,
-      review.takeaway,
+
       "## Benchmark scores against Photoshop",
       ["Overall", ...benchmarkFields]
         .map((field, i) => {
@@ -94,7 +97,7 @@ export function buildReviewPages(
       reviewCopy.scope,
       "## " + review.headline,
       review.body,
-      "### " + review.check,
+
       review.result,
       review.snag,
       "[" +
@@ -105,6 +108,7 @@ export function buildReviewPages(
           "fieldwork/visual/README.md#" + review.proof,
         ) +
         ")",
+      colorMarkdown(review.id),
       templateMarkdown(review.id),
       "## " + review.comparison,
       review.tradeoff,
@@ -128,11 +132,14 @@ export function buildReviewPages(
           "\n\n" +
           item.note,
       ),
+      "## " +
+        (review.id === "photocraft" ? "PSD compatibility" : reviewCopy.reader),
       review.id === "photocraft"
-        ? "In the web editor, 12 of 22 comparable exports matched Photoshop exactly. Another five differed by at most 8/255 per channel. Three 32-bit images and a different artboard crop were excluded. [See all 26 results](/store-preview/samples/psd/results.csv)"
+        ? "PhotoCraft opened 26 sample PSDs. Of 22 comparable exports, 12 matched Photoshop exactly and five had only small color differences. Three 32-bit images and a different artboard crop were excluded. [See all 26 results](/store-preview/samples/psd/results.csv)"
         : reviewCopy.caveat,
+      "## Performance",
+      review.edition,
       ...trials.flatMap((t) => [
-        "## " + t.metric,
         t.scope,
         t.summary,
         ...t.runs.flatMap((r) =>
@@ -157,12 +164,25 @@ export function buildReviewPages(
           prices[name]?.note,
       ),
       "## " + reviewCopy.voice,
-      sample.praise + " " + sample.criticism,
+      ...samples.flatMap((sample) => [
+        "### " + sample.name,
+        sample.praise + " " + sample.criticism,
+        ...sample.sources.map((s) => "[" + s.label + "](" + s.href + ")"),
+      ]),
       review.feedback,
-      ...sample.sources.map((s) => "[" + s.label + "](" + s.href + ")"),
       ...(project
         ? ["## Development", project.active + " of 12 weeks with commits."]
         : []),
+      "## Would we switch?",
+      review.takeaway,
+      "## Frequently asked questions",
+      ...(questions[review.id] ?? []).flatMap(
+        ([question, answer, label, href]) => [
+          "### " + question,
+          answer,
+          "[" + label + "](" + href + ")",
+        ],
+      ),
       "[" + reviewCopy.guide + "](/apps/alternatives/photoshop/)",
       "[Get " + review.name + "](/apps/store/" + review.id + "/)",
     ].join("\n\n");

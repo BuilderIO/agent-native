@@ -23,8 +23,8 @@ const apps: Record<Id, [string, string, string, string]> = {
   compositor: [
     "Compositor",
     "icons/compositor.svg",
-    "One user expected an edit to affect just the selection and saw the **whole layer change** instead.",
-    "Another liked the speed but struggled with shortcuts on a non-English keyboard. All eight reports came from GitHub issues, so they tell us little about how often these problems occur.",
+    "Compositor reports flagged **edits that crossed selection boundaries** and keyboard shortcuts that failed on non-English layouts.",
+    "All eight accounts came from GitHub issues. They point to trouble spots and tell us little about everyday satisfaction.",
   ],
   openpencil: [
     "OpenPencil",
@@ -177,13 +177,16 @@ export function communityScore(
 }
 
 // The cross-guide ranking needs enough observations in each individual source.
+export function benchmarkSources<
+  T extends Parameters<typeof communityScore>[0][number],
+>(sources: readonly T[]) {
+  return sources.filter(
+    ({ label, counts }) =>
+      !isSupportSource(label) && counts.reduce((sum, n) => sum + n, 0) >= 40,
+  );
+}
 export function benchmarkFeedback(
   sources: Parameters<typeof communityScore>[0],
 ) {
-  return communityScore(
-    sources.filter(
-      ({ label, counts }) =>
-        !isSupportSource(label) && counts.reduce((sum, n) => sum + n, 0) >= 40,
-    ),
-  );
+  return communityScore(benchmarkSources(sources));
 }

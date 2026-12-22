@@ -32,17 +32,19 @@ import {
   canPromote,
   groupForApp,
 } from "./store-content";
+import { compositorSlides } from "./store-design-comparisons";
 import { openPencilSlides } from "./store-design-comparisons";
 import { Development } from "./store-development-chart";
 import { DiagramTiming } from "./store-diagram-timing";
 import { DiagramTrial } from "./store-diagram-trial";
 import { EditorLabel } from "./store-editor-label";
+import { EditorPerformance } from "./store-editor-performance";
 import {
   BoardSamples,
-  PhotoSamples,
   EditorTiming,
   DesignSamples,
 } from "./store-editor-timing";
+import { EditorWindows } from "./store-editor-windows";
 import { ExtensionCatalog } from "./store-extension-catalog";
 import {
   type Fieldwork,
@@ -53,9 +55,10 @@ import {
   MeasurementsDownload,
 } from "./store-fieldwork";
 import { DesignFidelity, PsdFidelity } from "./store-file-fidelity";
+import { Grade } from "./store-grade";
 import { groupReport } from "./store-group-report-data";
 import { GuideScores } from "./store-guide-scores";
-import { Highlights } from "./store-highlights";
+import { Highlights, Recommendation } from "./store-highlights";
 import {
   InterfaceGallery,
   publisherScreenshot,
@@ -84,7 +87,7 @@ import {
 import { recommendations } from "./store-recommendations";
 import { reviews, reviewCopy, reviewFor } from "./store-review-data";
 import { useStorePath } from "./store-site-flag";
-import { TemplateStudy } from "./store-template-study";
+import { ColorStudy, TemplateStudy } from "./store-template-study";
 import {
   AppIcon,
   FeatureCard,
@@ -335,12 +338,29 @@ export function SectionNav({
     <nav
       ref={nav}
       aria-label={article.nav}
-      className="sticky top-16 z-30 -mt-10 flex gap-5 md:-mt-14 overflow-x-auto border-y border-[var(--b-border-subtle)] bg-[var(--b-bg-page)] py-3 text-sm whitespace-nowrap text-[var(--b-text-secondary)]"
+      className="sticky top-16 z-30 -mt-10 flex gap-5 md:-mt-14 overflow-x-auto  border-y border-[var(--b-border-subtle)] bg-[var(--b-bg-page)] py-3 text-sm whitespace-nowrap text-[var(--b-text-secondary)]"
     >
+      <select
+        className="w-full min-w-0 bg-[var(--b-bg-page)] text-base text-[var(--b-text-primary)] lg:hidden"
+        aria-label={article.nav}
+        value={active}
+        onChange={(event) => {
+          window.location.hash = event.target.value;
+        }}
+      >
+        <option value="" disabled>
+          {article.nav}
+        </option>
+        {links.map(([id, label]) => (
+          <option key={id} value={id}>
+            {label}
+          </option>
+        ))}
+      </select>
       {links.map(([id, label]) => (
         <a
           key={id}
-          className="hover:text-[var(--b-text-primary)] aria-[current=location]:text-[var(--b-text-primary)] last:ms-auto last:text-blue-300 light:last:text-blue-800"
+          className="hidden lg:block hover:text-[var(--b-text-primary)] aria-[current=location]:text-[var(--b-text-primary)] last:ms-auto last:text-blue-300 light:last:text-blue-800"
           aria-current={active === id ? "location" : undefined}
           href={"#" + id}
         >
@@ -652,6 +672,18 @@ function heroImage(
   app: Comparison["apps"][number],
   index: number,
 ): { shot: Page["shot"]; alt: string; caption?: string } | undefined {
+  if (
+    page.locale === "en-US" &&
+    slug === "photoshop" &&
+    app.id === "compositor"
+  ) {
+    const review = reviewFor(app.id);
+    if (review)
+      return {
+        shot: { src: review.image, width: 1300, height: 816 },
+        alt: review.alt,
+      };
+  }
   const shots = appScreenshots(app);
   const shot = index === 0 ? page.shot : shots.at(0);
   if (!shot) return;
@@ -764,7 +796,6 @@ function ComparisonHero({
   page: Page;
   slug: string;
 }) {
-  const [active, setActive] = useState(0);
   const { decision } = page;
 
   const windows = apps
@@ -802,77 +833,7 @@ function ComparisonHero({
       alt: reference.caption,
     });
   }
-  const step = 13 / Math.max(1, windows.length - 1);
-  const offset = (windows.length - 1) * step;
-  return (
-    <div className="min-w-0">
-      <div className="relative aspect-[8/5]">
-        {windows.map(({ name, shot, alt }, i) => {
-          const depth = (i - active + windows.length) % windows.length;
-          const ratio = shot.width / shot.height / (8 / 5);
-          const frame = 100 - offset;
-          const width = frame * Math.min(1, ratio);
-          const height = frame * Math.min(1, 1 / ratio);
-          return (
-            <a
-              key={name}
-              href={depth === 0 ? shot.src : undefined}
-              target="_blank"
-              rel="noreferrer"
-              aria-hidden={depth !== 0}
-              className={
-                "absolute rounded-lg shadow-xl motion-safe:transition-[left,top] " +
-                (depth === 0 ? "cursor-zoom-in" : "pointer-events-none")
-              }
-              style={{
-                width: width + "%",
-                left: (100 - offset - width) / 2 + depth * step + "%",
-                top: (100 - offset - height) / 2 + offset - depth * step + "%",
-                height: height + "%",
-                zIndex: windows.length - depth,
-              }}
-            >
-              <StoreScreenshot
-                {...shot}
-                hero
-                alt={alt}
-                className="h-full w-full rounded-lg object-contain"
-              />
-            </a>
-          );
-        })}
-      </div>
-      {windows[active]?.caption && (
-        <p className="mt-2 mb-0 text-center text-sm text-[var(--b-text-secondary)]">
-          {windows[active].caption}
-        </p>
-      )}
-      {windows.length > 1 && (
-        <div className="mt-3 flex flex-wrap justify-center gap-1">
-          {windows.map(({ name, icon }, i) => (
-            <button
-              type="button"
-              key={name}
-              aria-pressed={active === i}
-              onClick={() => setActive(i)}
-              className="flex min-h-11 cursor-pointer items-center gap-2 rounded-full px-3 text-sm text-[var(--b-text-secondary)] hover:bg-white/5 aria-pressed:bg-white/10 aria-pressed:text-[var(--b-text-primary)]"
-            >
-              <img
-                decoding="async"
-                loading="lazy"
-                src={icon}
-                alt=""
-                className="size-[22px] object-contain"
-                width={22}
-                height={22}
-              />
-              {name}
-            </button>
-          ))}
-        </div>
-      )}
-    </div>
-  );
+  return <EditorWindows windows={windows} />;
 }
 
 export function guideScreens(
@@ -901,7 +862,9 @@ export function guideScreens(
   if (decision) {
     const image =
       highlight && (modDetail(highlight)?.screenshot ?? modImage(highlight));
+    const posterFirst = guide.slug === "photoshop";
     captures.set(primary.name, [
+      ...(posterFirst ? [decision.detail] : []),
       {
         ...(decision.galleryPair?.app ?? {
           src: page.shot.src,
@@ -909,18 +872,18 @@ export function guideScreens(
         }),
         caption: decision.canvas,
       },
-      decision.detail,
-      ...(image
+      ...(posterFirst ? [] : [decision.detail]),
+      ...(!posterFirst && image
         ? [{ src: image, alt: decision.modAlt, caption: decision.example }]
         : []),
     ]);
     captures.set(decision.reference.name, [
+      ...(posterFirst ? [decision.originalDetail] : []),
       {
         ...(decision.galleryPair?.original ?? decision.editor),
         caption: decision.originalCanvas,
       },
-      decision.originalDetail,
-      decision.reference,
+      ...(posterFirst ? [] : [decision.originalDetail, decision.reference]),
     ]);
   }
   const web = page.locale === "en-US" && webScreens[guide.slug];
@@ -956,6 +919,10 @@ export function guideScreens(
     const name = displayName(app.name);
     if (roster.length && !roster.includes(name)) continue;
     const slides = captures.get(name) ?? [];
+    if (guide.slug === "photoshop" && app.id === "compositor") {
+      captures.set(name, compositorSlides);
+      continue;
+    }
     const shot = appScreenshots(app).at(0);
     if (shot && !slides.some((item) => item.src === shot.src)) {
       const caption =
@@ -1056,33 +1023,38 @@ function GuideInterfaces({
                 )}
               </h3>
               <InterfaceGallery slides={slides} />
-              {decision?.reference.name === name && (
-                <a href={decision.reference.url} className={link + " mt-3"}>
-                  {decision.reference.label}
-                  <IconArrowUpRight size={16} aria-hidden />
-                </a>
-              )}
-              {highlight && app === primary && (
-                <Link className={link + " mt-3"} to={modHref(path, highlight)}>
-                  {modName(highlight.id)} mod
-                  <IconArrowRight size={16} aria-hidden />
-                </Link>
-              )}
-              {publisher?.app === name && (
-                <a href={publisher.source} className={link + " mt-2"}>
-                  {article.source}
-                  <IconArrowUpRight size={15} aria-hidden />
-                </a>
-              )}
-              {app && (apps.length === 1 || decision) && (
-                <Link
-                  to={path("/apps/store/" + app.id + "/")}
-                  className={link + " mt-2"}
-                >
-                  {article.more + app.name}
-                  <IconArrowRight size={15} aria-hidden />
-                </Link>
-              )}
+              <div className="flex flex-wrap items-baseline gap-x-5">
+                {decision?.reference.name === name && (
+                  <a href={decision.reference.url} className={link + " mt-3"}>
+                    {decision.reference.label}
+                    <IconArrowUpRight size={16} aria-hidden />
+                  </a>
+                )}
+                {highlight && app === primary && (
+                  <Link
+                    className={link + " mt-3"}
+                    to={modHref(path, highlight)}
+                  >
+                    {modName(highlight.id)} mod
+                    <IconArrowRight size={16} aria-hidden />
+                  </Link>
+                )}
+                {publisher?.app === name && (
+                  <a href={publisher.source} className={link + " mt-2"}>
+                    {article.source}
+                    <IconArrowUpRight size={15} aria-hidden />
+                  </a>
+                )}
+                {app && (apps.length === 1 || decision) && (
+                  <Link
+                    to={path("/apps/store/" + app.id + "/")}
+                    className={link + " mt-2"}
+                  >
+                    {article.more + app.name}
+                    <IconArrowRight size={15} aria-hidden />
+                  </Link>
+                )}
+              </div>
             </div>
           );
         })}
@@ -1145,7 +1117,9 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
       ? (page.fieldwork?.grid ?? featureReport(guide.slug))
       : undefined;
   const desktop = desktopSuites[guide.slug];
-  const modTasks = page.tasks.filter(({ mod }) => mod.id !== highlight?.id);
+  const modTasks = report
+    ? page.tasks
+    : page.tasks.filter(({ mod }) => mod.id !== highlight?.id);
   const modApps = apps.filter((app) =>
     modTasks.some(({ mod }) => mod.app === app.id),
   );
@@ -1219,46 +1193,15 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
           page={page}
         />
       </div>
-      {report ? (
-        <div className="grid gap-6 border-t border-[var(--b-border-subtle)] pt-6 lg:grid-cols-3">
-          {reviews.map((review) => (
-            <section
-              key={review.id}
-              id={"score-" + review.id}
-              className="scroll-mt-32"
-            >
-              <h2 className="m-0 text-xl font-medium">
-                <Link
-                  className="inline-flex items-center gap-2 hover:underline"
-                  to={review.path}
-                >
-                  <EditorLabel name={review.name} />
-                  <IconArrowRight size={18} aria-hidden />
-                </Link>
-              </h2>
-              <p className="mt-2 mb-1 font-medium">{review.choice}</p>
-              <p className={body}>{review.reason}</p>
-              <Link to={review.path} className={link + " mt-3 underline!"}>
-                {reviewCopy.link}
-              </Link>
-            </section>
-          ))}
-          <section>
-            <h2 className="m-0 text-xl font-medium">{reviewCopy.original}</h2>
-            <p className={body + " mt-2"}>{reviewCopy.keep}</p>
-          </section>
-        </div>
-      ) : (
-        scores.length > 0 && (
-          <GuideScores
-            rows={
-              subtitle && scores.length > 1
-                ? scores.filter((row) => row.id === primary.id)
-                : scores
-            }
-            fieldwork={page.fieldwork}
-          />
-        )
+      {!report && scores.length > 0 && (
+        <GuideScores
+          rows={
+            subtitle && scores.length > 1
+              ? scores.filter((row) => row.id === primary.id)
+              : scores
+          }
+          fieldwork={page.fieldwork}
+        />
       )}
       {page.locale === "en-US" && (
         <SectionNav
@@ -1271,7 +1214,41 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
       {page.locale === "en-US" && (
         <GuideInterfaces guide={guide} apps={apps} screens={screens} />
       )}
-      {report && <TemplateStudy editor="photoshop" />}
+      {report && (
+        <div className="grid gap-6 md:grid-cols-2">
+          {reviews.map((r) => (
+            <section
+              key={r.id}
+              id={"score-" + r.id}
+              className="min-w-0 scroll-mt-32 border-t border-[var(--b-border-subtle)] pt-5"
+            >
+              <h2 className="mt-0 mb-2 flex items-center justify-between gap-3 text-xl font-medium">
+                <Link to={r.path} className="hover:underline">
+                  <EditorLabel name={r.name} />
+                </Link>
+                {scores
+                  .filter((row) => row.id === r.id)
+                  .map((row) => (
+                    <a
+                      key={row.id}
+                      href="#scoring"
+                      className="flex items-baseline gap-2 text-sm font-normal text-[var(--b-text-secondary)]"
+                    >
+                      {article.overall}
+                      <Grade large value={guideScore(row).score} />
+                    </a>
+                  ))}
+              </h2>
+              <p className={body}>{r.reason}</p>
+              <Link to={r.path} className={link + " mt-3 underline!"}>
+                {reviewCopy.link}
+                <IconArrowRight size={16} aria-hidden />
+              </Link>
+            </section>
+          ))}
+        </div>
+      )}
+
       {page.locale === "en-US" && (
         <FeatureReport
           slug={guide.slug}
@@ -1354,10 +1331,16 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
         </details>
       )}
       {desktopEditors && <ExtensionCatalog />}
-      {decision && guide.slug === "photoshop" && <PhotoSamples showDecoder />}
+
       {decision && guide.slug === "figma" && <DesignSamples />}
       {group && guide.slug === "miro" && <BoardSamples />}
-      {decision && guide.slug === "photoshop" && <PsdFidelity />}
+      {decision && guide.slug === "photoshop" && (
+        <>
+          <ColorStudy editor="photoshop" />
+          <TemplateStudy editor="photoshop" />
+          <PsdFidelity />
+        </>
+      )}
       {decision && guide.slug === "figma" && <DesignFidelity />}
       {page.locale === "en-US" && <OfficeFiles slug={guide.slug} />}
       {page.locale === "en-US" && !decision && comparisonTrial(guide.slug) && (
@@ -1374,37 +1357,49 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
         </details>
       )}
       {desktopEditors && <EditorTiming />}
-      {page.fieldwork?.trial && (
-        <WorkflowTrial
+      {report && page.fieldwork?.trial ? (
+        <EditorPerformance
           trial={page.fieldwork.trial}
-          names={trialNames(page.fieldwork)}
-          score={scores.length === 1 ? (scores[0]?.performance ?? null) : null}
+          extras={page.fieldwork.additionalTrials ?? []}
+          slug="photoshop"
         />
-      )}
-      {extra && !hasPrimary && (
-        <WorkflowTrial trial={extra} names={extra.runs.map((r) => r.app)} />
-      )}
-      {extras.map((trial, index) =>
-        hasGuideTimings(trial) ? (
-          <details key={trial.source} className="group/extra min-w-0">
-            <summary className="flex cursor-pointer list-none items-center justify-center gap-2 rounded-lg border border-[var(--b-border-default)] px-4 py-3 text-center text-sm font-medium hover:bg-white/5 [&::-webkit-details-marker]:hidden">
-              {article.moreTasks} · {trial.runs[0]?.tasks.length} ·{" "}
-              {trial.runs.map((r) => r.app).join(" vs. ")}
-              <IconChevronDown
-                size={17}
-                aria-hidden
-                className="group-open/extra:rotate-180"
-              />
-            </summary>
+      ) : (
+        <>
+          {page.fieldwork?.trial && (
             <WorkflowTrial
-              id={"performance-" + (index + 2)}
-              trial={trial}
-              names={trial.runs.map((r) => r.app)}
+              trial={page.fieldwork.trial}
+              names={trialNames(page.fieldwork)}
+              score={
+                scores.length === 1 ? (scores[0]?.performance ?? null) : null
+              }
             />
-          </details>
-        ) : (
-          <WorkflowTrial key={trial.source} trial={trial} names={[]} />
-        ),
+          )}
+          {extra && !hasPrimary && (
+            <WorkflowTrial trial={extra} names={extra.runs.map((r) => r.app)} />
+          )}
+          {extras.map((trial, index) =>
+            hasGuideTimings(trial) ? (
+              <details key={trial.source} className="group/extra min-w-0">
+                <summary className="flex cursor-pointer list-none items-center justify-center gap-2 rounded-lg border border-[var(--b-border-default)] px-4 py-3 text-center text-sm font-medium hover:bg-white/5 [&::-webkit-details-marker]:hidden">
+                  {article.moreTasks} · {trial.runs[0]?.tasks.length} ·{" "}
+                  {trial.runs.map((r) => r.app).join(" vs. ")}
+                  <IconChevronDown
+                    size={17}
+                    aria-hidden
+                    className="group-open/extra:rotate-180"
+                  />
+                </summary>
+                <WorkflowTrial
+                  id={"performance-" + (index + 2)}
+                  trial={trial}
+                  names={trial.runs.map((r) => r.app)}
+                />
+              </details>
+            ) : (
+              <WorkflowTrial key={trial.source} trial={trial} names={[]} />
+            ),
+          )}
+        </>
       )}
       {guide.slug === "tldraw" && <DiagramTrial reverse={page.reverse} />}
       {group && guide.slug === "miro" && <DiagramTiming />}
@@ -1697,6 +1692,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
             )}
             {compact.length > 0 && (
               <ModRows
+                anchors
                 list={compact.map((task) => task.mod)}
                 summaries={Object.fromEntries(
                   tasks.map((task) => [task.mod.id, task.summary]),
@@ -1734,20 +1730,6 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
           <IconArrowUpRight size={16} aria-hidden />
         </a>
       )}
-      {verdict && (
-        <section
-          id="recommendation"
-          className="scroll-mt-32 rounded-xl bg-[var(--b-bg-alternative)] p-5 sm:p-8"
-        >
-          <h2 className="mt-0 mb-3 text-2xl font-medium tracking-tight text-[var(--b-text-link)]">
-            {article.verdict}
-          </h2>
-          <p className="m-0 max-w-[72ch] text-pretty text-lg leading-relaxed text-[var(--b-text-highlight)] [&_strong]:font-semibold">
-            <Highlights text={verdict} />
-          </p>
-        </section>
-      )}
-      {page.locale === "en-US" && <ComparisonQuestions slug={guide.slug} />}
       {report && (
         <Shelf title={reviewCopy.other}>
           <p className={body}>{reviewCopy.outside}</p>
@@ -1763,6 +1745,8 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
           </ul>
         </Shelf>
       )}
+      {verdict && <Recommendation heading={article.verdict} text={verdict} />}
+      {page.locale === "en-US" && <ComparisonQuestions slug={guide.slug} />}
       {subtitle && scores.length > 1 && (
         <GuideScores
           rows={scores.filter((row) => row.id !== primary.id)}
@@ -1924,6 +1908,7 @@ const article = {
     "Core features count for 40%, file or extension compatibility for 20%, performance for 20%, development for 10% and user sentiment for 10%. We redistribute the weight of unscored categories across the others. A score of 90 earns an A, 75 a B and 50 a C. The development letter also accounts for how recently the project was active.",
   feedbackRule:
     "For sentiment, we count sources with at least 40 firsthand reports each and exclude support forums. You can still read the full sample above.",
+  overall: "Overall",
   verdict: "Our recommendation",
   nav: "On this page",
   editorMods: "Show mods by editor",

@@ -57,7 +57,7 @@ export function compatibilityResults(cases: string) {
       "PhotoCraft",
       {
         ...psdGrade,
-        label: "PSDs within 8/255", // i18n-ignore: English benchmark edition.
+        label: "Exact or close PSD matches", // i18n-ignore: English benchmark edition.
       },
     ],
     ...designGrades.map(

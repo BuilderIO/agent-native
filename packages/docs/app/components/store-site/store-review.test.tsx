@@ -10,7 +10,7 @@ import { loader } from "../../routes/apps.reviews.$slug";
 import { matchedTasks } from "./store-fieldwork";
 import { StoreReview } from "./store-review";
 import { reviews } from "./store-review-data";
-import { templateStudies } from "./store-template-study-data";
+import { colorStudies, templateStudies } from "./store-template-study-data";
 
 it.each(reviews)(
   "keeps $name scores, edition and evidence together",
@@ -53,10 +53,26 @@ it.each(reviews)(
       .split(">")
       .find((tag) => tag.includes(`src="${review.image}"`));
     expect(hero).toContain('loading="eager"');
+    expect(html.split("</header>")[0]).toContain("lake-photoshop.webp");
+    expect(html.split("</header>")[0]).toContain("lake-" + review.id + ".webp");
     expect(hero).toContain('decoding="async"');
     expect(html).toContain(review.headline);
     expect(html).toContain(review.edition);
-    expect(html).toContain(review.speed);
+    // oracle-change: The teaser leads into paired workspaces, then one expandable speed chart before the verdict.
+    expect(html).toContain(
+      review.id === "photocraft"
+        ? "lake-photoshop.webp"
+        : "riviera-photoshop.webp",
+    );
+    expect(html.split("</header>")[0]).not.toContain(review.edition);
+    const speed = html.split('id="performance"')[1]?.split("</section>")[0];
+    assert.isDefined(speed);
+    expect(speed.match(/<details/g)).toHaveLength(1);
+    expect(speed).toContain("Show all timings");
+    expect(speed).toContain("Open a 340 MB PSD");
+    expect(html.indexOf('id="recommendation"')).toBeGreaterThan(
+      html.indexOf('id="reports"'),
+    );
     for (const match of html.matchAll(/href="#([^"]+)"/g))
       expect(html).toContain('id="' + match[1] + '"');
     const csv = decodeURIComponent(
@@ -71,6 +87,18 @@ it.each(reviews)(
       (r) => r.path === review.path,
     )?.markdown;
     expect(md).toContain(review.result);
+    const colors = colorStudies[review.id];
+    expect(html).toContain(colors.body);
+    expect(md).toContain(colors.body);
+    for (const [, id] of colors.images) {
+      expect(html).toContain(id + ".webp");
+      expect(md).toContain(id + ".webp");
+    }
+    expect(html).toContain(colors.contributor);
+    expect(html).toContain("creativecommons.org/licenses/by/4.0/");
+    expect(html + md).not.toMatch(
+      /Lake Day|Lake Night|jungle-|info-label|SPIN → PLAY/,
+    );
     const study = templateStudies[review.id];
     expect(html).toContain(study.question);
     expect(md).toContain(study.result);

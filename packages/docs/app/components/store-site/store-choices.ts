@@ -12,6 +12,8 @@ export type EditorChoice = {
   sources: readonly { label: string; url: string }[];
 };
 
+export const photoshopTitle = "Best free Photoshop alternatives in 2027"; // i18n-ignore: English editorial edition only.
+
 const choices: Partial<Record<string, EditorChoice>> = {
   ...creativeChoices,
   ...documentChoices,
@@ -21,8 +23,8 @@ const choices: Partial<Record<string, EditorChoice>> = {
       width: 1560,
       height: 1020,
     },
-    title: "Two free Photoshop alternatives for layered images", // i18n-ignore: English editorial edition only.
-    lead: "We’d start with **PhotoCraft** for masks and simple composites and **Compositor** for graphics you’ll revise on a Mac. The deciding question is who makes the next edit. Both can deliver a finished image. Send the same work back as a layered Photoshop file and the differences matter.",
+    title: photoshopTitle, // i18n-ignore: English editorial edition only.
+    lead: "What would you miss if you gave up Photoshop? We compared two free, open-source editors, **PhotoCraft** and **Compositor**, with **Adobe Photoshop** to see how they handle the work behind a finished image, from the first color correction to a last-minute client revision.",
     prompt:
       "When I export a JPEG, warn me if I’ve left a layer named Proof visible.",
     columns: ["PhotoCraft", "Photoshop"],

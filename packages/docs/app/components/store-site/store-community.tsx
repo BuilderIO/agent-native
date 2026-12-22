@@ -3,6 +3,7 @@ import {
   communitySample,
   communityScore,
   benchmarkFeedback,
+  benchmarkSources,
   directory,
 } from "./store-community-data";
 import { DataDate } from "./store-data-date";
@@ -74,17 +75,19 @@ export function sentimentIndex(id: Id) {
   return { id, ...communityScore(communitySample(id).sources) };
 }
 export function CommunityReports({ app, only }: { app: string; only?: Id }) {
-  const ids = only ? [only] : pairs[app];
+  const ids: Id[] | undefined = only ? [only, "photoshop"] : pairs[app];
   if (!ids) return null;
   return (
     <>
       <div
         className={
-          only ? "mt-4 max-w-3xl" : "mt-4 grid gap-x-8 gap-y-5 md:grid-cols-2"
+          "mt-4 grid gap-x-8 gap-y-5 md:grid-cols-2 " +
+          (ids.length === 3 ? "xl:grid-cols-3" : "")
         }
       >
         {ids.map((id) => {
           const { sources, name, praise, criticism } = communitySample(id);
+          const scored = only ? benchmarkSources(sources) : [];
           return (
             <article
               key={id}
@@ -102,7 +105,13 @@ export function CommunityReports({ app, only }: { app: string; only?: Id }) {
                 </p>
               )}
               <div className="mt-4">
-                <PooledBreakdown sources={sources} />
+                <PooledBreakdown sources={scored.length ? scored : sources} />
+                {scored.length > 0 && scored.length !== sources.length && (
+                  <p className="mt-2 mb-0 text-sm text-[var(--b-text-secondary)]">
+                    {article.inGrade}{" "}
+                    {scored.map((source) => source.label).join(", ")}
+                  </p>
+                )}
               </div>
               {sources.length > 0 && (
                 <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-[var(--b-text-secondary)]">
@@ -129,7 +138,7 @@ export function CommunityReports({ app, only }: { app: string; only?: Id }) {
           );
         })}
       </div>
-      {!only && (
+      {!only && app !== "photocraft" && (
         <p className="mt-5 max-w-3xl text-sm text-[var(--b-text-secondary)]">
           {article.selection}
         </p>
@@ -149,6 +158,7 @@ export function CommunityReports({ app, only }: { app: string; only?: Id }) {
 
 // Editorial content for the English comparison edition.
 const article = {
+  inGrade: "Grade and chart based on", // i18n-ignore: English editorial edition only.
   empty: "No firsthand reports",
   single: " report",
   multiple: " reports",

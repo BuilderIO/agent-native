@@ -185,3 +185,29 @@ Both editors ran in headless Chrome for Testing 159.0.8154.6 with WebGL 2 over M
 After each input we checked the first 360 × 240 browser screencast frame matching that editor’s reference. At 20%, 50% and 80% across the photo’s horizontal midline, each region had to match within 2.5 RGB levels per channel and differ from the opposite state by at least 15 levels in one channel. We then checked the exposure value in Lightroom’s input and read the LightCraft control with optical character recognition. All 24 retained previews matched their own full-size reference exactly. Frame cadence and capture overhead affect when a match appears in the recording. These checks cover only the JPEG preview. We did not test RAW processing or export in this exercise.
 
 One setup session stopped before the trials. After one warmup per editor, we excluded rounds 1–4 for competing CPU activity, with uneven disk reads and page-ins in round 1. We kept rounds 5–10 in order, alternating the first editor each round starting with Lightroom. We made no exclusions based on response time. The separate LightCraft export above used a different file.
+
+### Compositor interface images
+
+[Portrait screenshot](https://github.com/robbietilton/Compositor/blob/v1.9.5/docs/images/compositor.webp) from the publisher’s 1.9.5 README.
+
+MIT License
+
+Copyright (c) 2026 Wonder Assembly LLC
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

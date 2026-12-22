@@ -16,6 +16,8 @@ const text = {
   method: "How we grade development",
   measure: "Monthly activity",
   scales: "Each chart uses its own scale.",
+  cadence:
+    "PhotoCraft’s grade reflects how regularly the project changed. The commit count includes automated work, so the jump in October and November doesn’t tell you how many new features shipped.",
   weekly: "Weekly announcements",
   announcements: "announcements",
   announced: "Latest announcement",
@@ -339,6 +341,11 @@ export function Development({
           )}
         </div>
       </div>
+      {metric === 4 && names.includes("PhotoCraft") && (
+        <p className={"mt-3 mb-1 max-w-[70ch] leading-relaxed " + muted}>
+          {text.cadence}
+        </p>
+      )}
       {projects.length > 1 && (
         <p className={"mt-2 mb-0 text-xs " + muted}>{text.scales}</p>
       )}

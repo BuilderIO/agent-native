@@ -16,6 +16,7 @@ import {
   alternatives,
   alternativesPath,
 } from "../components/store-site/store-alternatives-data";
+import { photoshopTitle } from "../components/store-site/store-choices";
 import { comparisonPage } from "../components/store-site/store-comparison";
 import { storeRequestEnabled } from "../components/store-site/store-site-flag";
 import { loadDocsMessages } from "../i18n";
@@ -124,7 +125,7 @@ export default function Alternatives() {
 // English search titles name the task or limitation a reader can check on the page.
 // Keep clients, demos and products with separate usage costs distinct.
 const comparisonTitles: Record<string, string> = {
-  photoshop: "Free Photoshop alternatives: PhotoCraft or Compositor?",
+  photoshop: photoshopTitle + " | PhotoCraft vs. Compositor",
   lightroom: "LightCraft as a free Lightroom alternative for RAW photos",
   illustrator:
     "Free Illustrator alternatives for SVG, PDF and editable artwork",

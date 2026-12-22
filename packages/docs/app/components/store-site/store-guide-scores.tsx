@@ -2,7 +2,7 @@ import { IconChevronRight } from "@tabler/icons-react";
 
 import { guideScore } from "./store-benchmark-compatibility";
 import type { Fieldwork } from "./store-fieldwork";
-import { display, letterGrade } from "./store-grade";
+import { Grade, letterGrade, gradeColors } from "./store-grade";
 import { validSeries } from "./store-performance-reading";
 import { benchmarkFields, type RankingRows } from "./store-scoring";
 
@@ -12,40 +12,22 @@ const copy = {
 
   activity: "Development",
   cli: "Scripted CLI speed",
-  support: "supported",
-  scored: "reports scored",
-  weeks: "of 12 weeks active",
-  tasks: "tasks measured",
-  median: "median",
-  task: "task measured",
-  missing: "No matched tests",
-  unavailable: "Insufficient data",
-  untested: "No file tests",
-  excludes: "Excludes speed",
-  categories: "categories scored",
-  archived: "Archived project",
 };
-const grades = {
-  A: "text-emerald-300 light:text-emerald-800",
-  B: "text-blue-300 light:text-blue-800",
-  C: "text-orange-300 light:text-orange-800",
-  D: "text-rose-300 light:text-rose-800",
-};
-
 export function GuideScores({
   rows,
   showName = false,
   fieldwork,
+  measuredOnly = false,
 }: {
   rows: RankingRows;
   showName?: boolean;
+  measuredOnly?: boolean;
   fieldwork?: Fieldwork | undefined;
 }) {
   return (
     <div className="divide-y divide-[var(--b-border-subtle)] border-t border-[var(--b-border-subtle)]">
       {rows.map((row) => {
-        const { score, values, total, project, compatibility } =
-          guideScore(row);
+        const { score, values, project, compatibility } = guideScore(row);
         const tasks = [
           fieldwork?.trial,
           ...(fieldwork?.additionalTrials ?? []),
@@ -57,7 +39,7 @@ export function GuideScores({
               ?.tasks.filter(validSeries).length ?? 0),
           0,
         );
-        const measured = values.filter((v) => v !== null).length;
+
         const files =
           row.slug === "vs-code"
             ? "extension-catalog"
@@ -74,38 +56,6 @@ export function GuideScores({
           "development",
           "reports",
         ];
-        const observation =
-          row.slug === "photoshop" && row.performance === null
-            ? row.reading
-            : undefined;
-        const details = [
-          measured === 4 && row.performance === null
-            ? copy.excludes
-            : measured + " " + copy.categories,
-          row.supported + " of " + total + " " + copy.support,
-          compatibility
-            ? compatibility.passed +
-              "/" +
-              compatibility.total +
-              " · " +
-              compatibility.label
-            : row.slug === "photoshop" && row.id === "compositor"
-              ? "23/26 decoded"
-              : copy.untested,
-          observation
-            ? observation.task + " · " + copy.median
-            : tasks
-              ? tasks + " " + (tasks === 1 ? copy.task : copy.tasks)
-              : row.performance !== null
-                ? "2 " + copy.tasks
-                : copy.missing,
-          project
-            ? project.archived
-              ? copy.archived
-              : project.active + " " + copy.weeks
-            : copy.unavailable,
-          row.reports ? row.reports + " " + copy.scored : copy.unavailable,
-        ];
         return (
           <section
             key={row.id}
@@ -116,8 +66,16 @@ export function GuideScores({
             {(showName || rows.length > 1) && (
               <h2 className="mt-0 mb-3 text-lg font-medium">{row.app}</h2>
             )}
-            <div className="grid gap-y-1 sm:grid-cols-3 sm:gap-5 xl:grid-cols-6">
+            <div
+              className={
+                "grid grid-cols-2 gap-x-5 gap-y-4 sm:gap-5 " +
+                (measuredOnly && values.filter((v) => v != null).length === 3
+                  ? "sm:grid-cols-4"
+                  : "sm:grid-cols-3 xl:grid-cols-6")
+              }
+            >
               {[score, ...values].map((value, i) => {
+                if (measuredOnly && value == null) return null;
                 const grade =
                   value == null
                     ? null
@@ -136,7 +94,7 @@ export function GuideScores({
                   <a
                     key={i}
                     href={"#" + hrefs[i]}
-                    className="group grid min-w-0 grid-cols-[minmax(0,1fr)_minmax(0,42%)] items-center gap-x-3 gap-y-1 py-2 no-underline! sm:flex sm:flex-col sm:items-stretch sm:gap-2 sm:py-0"
+                    className="group flex min-w-0 flex-col gap-1 no-underline! sm:gap-2"
                   >
                     <span className="flex items-center justify-between gap-1 text-sm font-medium group-hover:underline">
                       {label}
@@ -146,20 +104,13 @@ export function GuideScores({
                         className="hidden opacity-60 group-hover:opacity-100 sm:block"
                       />
                     </span>
-                    <span className="flex items-baseline gap-3 text-xl font-semibold tracking-tight tabular-nums sm:text-2xl">
-                      {grade ? (
-                        <>
-                          <span className={grades[grade]}>{grade}</span>
-                          {display(value)}
-                        </>
-                      ) : (
-                        <span className="text-base leading-8 font-normal text-[var(--b-text-secondary)] sm:text-lg">
-                          {i === 3 && observation
-                            ? observation.time
-                            : copy.unscored}
-                        </span>
-                      )}
-                    </span>
+                    {grade ? (
+                      <Grade large grade={grade} value={value} />
+                    ) : (
+                      <span className="text-base leading-10 font-normal text-[var(--b-text-secondary)] sm:text-lg">
+                        {copy.unscored}
+                      </span>
+                    )}
                     <span
                       aria-hidden
                       className="h-1.5 overflow-hidden rounded-xs bg-[var(--b-border-default)]"
@@ -168,14 +119,11 @@ export function GuideScores({
                         <span
                           className={
                             "block h-full rounded-xs bg-current " +
-                            grades[grade]
+                            gradeColors[grade]
                           }
                           style={{ width: value + "%" }}
                         />
                       )}
-                    </span>
-                    <span className="text-xs leading-4 text-[var(--b-text-secondary)]">
-                      {details[i]}
                     </span>
                   </a>
                 );

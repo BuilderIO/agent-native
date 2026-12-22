@@ -128,6 +128,7 @@ const hiIN = {
     cliSetup: "स्किल और CLI की गाइड पढ़ें",
     cliTerminal: "टर्मिनल",
     cliSkills: "एजेंट स्किल",
+    fullComparison: "पूरी तुलना पढ़ें",
     modsIntro:
       "मॉड की मदद से आप नई सुविधाएँ जोड़ सकते हैं या ऐप का रूप और काम करने का तरीका बदल सकते हैं।",
     modsDescription:

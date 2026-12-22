@@ -214,7 +214,7 @@ it("checks photocraft community evidence", async () => {
   expect(
     view.getByText("Methodology and sources").getAttribute("href"),
   ).toContain("/community/december/README.md");
-  expect(view.queryByText(/66 of 77 Reddit reports/)).toBeNull();
+  expect(view.queryByText(/66 of (?:the )?77 Reddit reports/)).toBeNull();
   expect(
     view.getByRole("link", {
       name: /PhotoCraft · Hacker News · 17 Positive, 3 Mixed, 8 Negative/,
@@ -342,16 +342,26 @@ it("tracks the current section while reading a comparison", async () => {
   ok(matrix);
   matrix.getBoundingClientRect = () => new DOMRect(0, y, 0, 0);
 
+  // oracle-change: Desktop links and the mobile section picker follow the same scroll position.
+  const picker = view.getByRole("combobox") as HTMLSelectElement;
+  const overview = view.getByRole("link", { name: "Interface" });
   fireEvent.scroll(window);
-  expect(view.getByText("Interface").getAttribute("aria-current")).toBe(
-    "location",
-  );
+  expect(overview.getAttribute("aria-current")).toBe("location");
+  expect(picker.value).toBe("interface");
   y = 128;
   fireEvent.scroll(window);
-  expect(view.getByText("Features").getAttribute("aria-current")).toBe(
-    "location",
-  );
-  expect(view.getByText("Interface").hasAttribute("aria-current")).toBe(false);
+  expect(
+    view.getByRole("link", { name: "Features" }).getAttribute("aria-current"),
+  ).toBe("location");
+  expect(overview.hasAttribute("aria-current")).toBe(false);
+  expect(picker.value).toBe("matrix");
+  const href = window.location.href;
+  try {
+    fireEvent.change(picker, { target: { value: "performance" } });
+    expect(window.location.hash).toBe("#performance");
+  } finally {
+    window.history.replaceState(null, "", href);
+  }
 });
 
 // oracle-change: Preserve file outcomes without presenting browser timings as desktop evidence.
@@ -497,7 +507,7 @@ it.each(["photoshop", "figma", "miro", "vs-code"])(
       fireEvent.click(summary);
       expect(item.open).toBe(true);
       expect(item.querySelector("a")?.getAttribute("href")).toMatch(
-        /^(#|https:\/\/|\/apps\/reviews\/compositor\/$)/,
+        /^(#|https:\/\/|\/apps\/reviews\/(?:compositor|photocraft)\/(?:#template-test)?$)/,
       );
     }
   },
@@ -674,68 +684,55 @@ it("keeps the readable-text claim within every paired observation interval", () 
   }
 });
 
-it("changes the PSD tolerance while keeping the comparison mask and exclusions fixed", async () => {
-  const { PsdFidelity } = await import("./store-file-fidelity");
+// oracle-change: Keep a fixed, explained threshold and the complete raw data behind a gallery of real artwork.
+it("accounts for all comparable PSDs without showing the synthetic fixtures", async () => {
+  const { PsdFidelity, psdGrade } = await import("./store-file-fidelity");
   const view = render(<PsdFidelity />);
+  expect(psdGrade).toEqual({ passed: 17, total: 22 });
   const figure = view.container.querySelector("#psd-benchmark");
   ok(figure);
-  expect(figure.textContent).toContain("17/22");
-  fireEvent.click(view.getByText("Change the color tolerance"));
-  for (const [button, count] of [
-    ["Exact", 12],
-    ["1", 16],
-    ["16", 17],
-    ["64", 20],
-    ["8", 17],
-  ] as const) {
-    fireEvent.click(view.getByRole("button", { name: button }));
-    expect(figure.textContent).toContain(count + "/22");
-    expect(figure.textContent).toContain(
-      button === "Exact" ? "pixel for pixel" : button + "/255",
-    );
-    expect(view.getByText("Pixels over 8/255")).toBeTruthy();
-  }
-  const previous = location.href;
-  try {
-    // oracle-change: Focus the gallery on real edits. Diagnostic layers are under a disclosure.
-    fireEvent.click(view.getByText("Layer and effect tests"));
-    fireEvent.click(view.getByRole("button", { name: "Blend modes" }));
-    expect(view.getByText(/rendered it purple/)).toBeTruthy();
-    expect(location.hash).toBe("#psd-blend-and-clipping");
-  } finally {
-    history.replaceState(null, "", previous);
-  }
+  expect(
+    Array.from(figure.querySelectorAll("strong"), (node) => node.textContent),
+  ).toEqual(["12", "5", "5"]);
+  expect(figure.textContent).not.toContain("/255");
+  expect(view.container.querySelector("tbody")?.textContent).not.toMatch(
+    /\d+ ms/,
+  );
+  expect(view.container.textContent).toContain("23 of the same 26");
+  expect(view.container.textContent).not.toMatch(
+    /Retro interface|Illuminated reeds/,
+  );
+  expect(view.container.querySelector("#psd-blend-and-clipping")).toBeNull();
+  expect(view.container.querySelectorAll("details tbody tr")).toHaveLength(26);
   expect(view.getByText(/Download all 26 results/).getAttribute("href")).toBe(
     "/store-preview/samples/psd/results.csv",
   );
 });
 
-it("reopens the PSD sample shared from a clean page and tracks later links", async () => {
+it("reopens a real PSD example from a shared link and tracks later selections", async () => {
   const { PsdFidelity } = await import("./store-file-fidelity");
   const previous = location.href;
   try {
     history.replaceState(null, "", "/apps/alternatives/photoshop/");
     const gallery = render(<PsdFidelity />);
-    // oracle-change: The separate diagnostic disclosure opens on a deep link.
-    fireEvent.click(gallery.getByText("Layer and effect tests"));
-    fireEvent.click(gallery.getByRole("button", { name: "Patterns" }));
-    expect(location.hash).toBe("#psd-patterns");
+    // oracle-change: Preserve deep links and history navigation on the new native artwork examples.
+    fireEvent.click(gallery.getByRole("button", { name: "Omega Nebula" }));
+    expect(location.hash).toBe("#psd-m17");
     gallery.unmount();
-
     const reopened = render(<PsdFidelity />);
     expect(
-      reopened.getByText("Layer and effect tests").closest("details")?.open,
-    ).toBe(true);
-    expect(
-      reopened.getByRole("button", { name: "Patterns", pressed: true }),
+      reopened.getByRole("button", { name: "Omega Nebula", pressed: true }),
     ).toBeTruthy();
-    history.replaceState(null, "", "#psd-blend-and-clipping");
+    history.replaceState(null, "", "#psd-summit");
     fireEvent(window, new HashChangeEvent("hashchange"));
-    expect(reopened.getByText(/rendered it purple/)).toBeTruthy();
-    fireEvent.click(
-      reopened.getByRole("button", { name: "Mountain landscape" }),
-    );
-    expect(location.hash).toBe("#psd-summit");
+    expect(
+      reopened.getByRole("button", {
+        name: "Mountain landscape",
+        pressed: true,
+      }),
+    ).toBeTruthy();
+    fireEvent.click(reopened.getByRole("button", { name: "Omega Nebula" }));
+    expect(location.hash).toBe("#psd-m17");
   } finally {
     history.replaceState(null, "", previous);
   }

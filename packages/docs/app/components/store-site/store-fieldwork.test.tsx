@@ -887,7 +887,12 @@ it("uses the same PSD import and PNG write observations for all three native edi
       [215.449, 400.59, 407.583],
     ].map((r) => r.map((v) => expect.closeTo(v, 3))),
   );
-  expect(speedRatios(apps, trial)).toEqual([null, null, null]);
+  // oracle-change: Grade the two shared desktop file operations, excluding launch and pair-only diagnostics.
+  expect(speedRatios(apps, trial)).toEqual([
+    1,
+    expect.closeTo((418.804 / 378.908 + 400.59 / 215.449) / 2, 4),
+    expect.closeTo((1209.352 / 378.908 + 407.583 / 215.449) / 2, 4),
+  ]);
 });
 
 it("keeps launch and the excluded saves separate from the three-editor study", () => {

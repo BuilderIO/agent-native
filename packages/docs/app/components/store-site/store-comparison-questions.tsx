@@ -282,12 +282,64 @@ export const questions: Partial<Record<string, Question[]>> = {
       "#matrix-connected-arrows",
     ],
   ],
+  photocraft: [
+    [
+      "Can I send a PhotoCraft file to someone who uses Photoshop?",
+      "**Send a PSD and a reference image.** The PSD gives your colleague layers to edit. A PNG gives them a way to spot a shifted headline or a change in color before they start.",
+      "See the travel poster",
+      "#template-test",
+    ],
+    [
+      "Is PhotoCraft faster than Photoshop?",
+      "**It depends on the job.** The two were close on blur and opening a large file. PhotoCraft saved the PSD a little sooner, while Photoshop wrote the PNG in about half the time.",
+      "Compare the timings",
+      "#performance",
+    ],
+    [
+      "Can I keep using my Photoshop plug-ins?",
+      "**Photoshop plug-ins won’t load in PhotoCraft.** If you depend on one for retouching or batch exports, check whether PhotoCraft has an equivalent tool before switching.",
+      "Compare the tools",
+      "#matrix",
+    ],
+    [
+      "Can I change a mask after reopening a project?",
+      "**Yes.** PhotoCraft kept the mask separate from the underlying photograph. Even where the preview lagged behind, we could recover the original pixels.",
+      "See how the editors compare",
+      "#interface",
+    ],
+  ],
+  compositor: [
+    [
+      "Which format should I use for a design I’ll update?",
+      "**Keep the Compositor project.** A PSD export can turn a headline into a picture, so a designer in Photoshop may have to typeset it again.",
+      "Compare the lettering",
+      "#template-test",
+    ],
+    [
+      "Why did the colors change when I imported a PSD?",
+      "**An adjustment layer can behave differently in another editor.** Our Hubble image kept all its layers, yet the colors shifted as soon as we opened it. Check your design against a reference export from Photoshop.",
+      "Compare the colors",
+      "#color-adjustments",
+    ],
+    [
+      "Can Compositor open a Photoshop file on a Mac?",
+      "**Use Import for a PSD.** Compositor brought in all five layers of the original travel poster, but more complex designs lost adjustment layers and editable Smart Objects.",
+      "See the imported poster",
+      "#interface",
+    ],
+    [
+      "Do I need a new Mac for Compositor?",
+      "**You need Apple silicon and macOS 26 or later.** That rules out Intel Macs, even if an older version of Photoshop still runs on yours.",
+      "Check the app requirements",
+      "/apps/store/compositor/",
+    ],
+  ],
   photoshop: [
     [
       "Can I send a PhotoCraft PSD back to someone using Photoshop?",
-      "**Test a copy with the edits your client needs.** Photoshop reopened all 26 PSDs after we added a blank layer in PhotoCraft. We left the artwork untouched. PhotoCraft exported a purple square as red in one PNG, but Photoshop rendered the returned PSD exactly as before.",
-      "See the blend mode example",
-      "#psd-blend-and-clipping",
+      "**Yes, for the revisions we tried.** Photoshop could still change the glow in a photo and restore an effects group in a second design. If your client needs to replace a photo inside a Smart Object, try that separately before committing to the switch.",
+      "See the before and after",
+      "/apps/reviews/photocraft/#template-test",
     ],
     [
       "Is there a free editor that does everything Photoshop does?",

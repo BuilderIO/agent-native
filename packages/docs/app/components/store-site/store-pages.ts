@@ -64,6 +64,23 @@ export function storeModPage(mod: Mod, copy = enUS.store) {
   return { path: storeModPath(mod), title, description, name, app, detail };
 }
 
+// English app reviews take precedence over the main comparison. Keep other
+// comparisons in the related section, without repeating the primary link.
+export function listingGuides(appId: string, locale: string) {
+  const guides = alternativesForApp(appId);
+  const review = locale === "en-US" ? reviewFor(appId) : undefined;
+  const alternative = listingCopy(appId)?.alternative;
+  const comparisonGuide = guides.find((guide) => guide.name === alternative);
+  return {
+    review,
+    comparisonGuide,
+    readingPath: review?.path ?? comparisonGuide?.path,
+    relatedGuides: review
+      ? guides
+      : guides.filter((guide) => guide !== comparisonGuide),
+  };
+}
+
 function comparisonLink(
   guide: { name: string; path: string },
   title = enUS.alternatives.title,
@@ -254,7 +271,10 @@ export function buildStorePages(storeFlag: string | undefined) {
   const pages = storeApps.map((app) => {
     const related = modsForApp(app.id);
     const listing = listingCopy(app.id);
-    const review = reviewFor(app.id);
+    const { review, readingPath, relatedGuides } = listingGuides(
+      app.id,
+      "en-US",
+    );
     const { path, title, description } = storeAppPage(app);
     return {
       path,
@@ -265,9 +285,6 @@ export function buildStorePages(storeFlag: string | undefined) {
         "",
         description,
         "",
-        ...(review
-          ? ["[" + reviewCopy.link + "](" + review.path + ")", ""]
-          : []),
         ...(
           appDescriptions[app.id] ?? (listing ? [listing.overview] : [])
         ).flatMap((paragraph) => [paragraph, ""]),
@@ -275,12 +292,20 @@ export function buildStorePages(storeFlag: string | undefined) {
           (feature) => "- " + feature,
         ),
         "",
+        ...(readingPath
+          ? [
+              "[" +
+                (review ? reviewCopy.link : enUS.store.fullComparison) +
+                "](" +
+                readingPath +
+                ")",
+              "",
+            ]
+          : []),
         ...(related.length
           ? ["## " + enUS.guides.mods, "", ...related.map(modBullet), ""]
           : []),
-        ...alternativesForApp(app.id).map(
-          (guide) => "- " + comparisonLink(guide),
-        ),
+        ...relatedGuides.map((guide) => "- " + comparisonLink(guide)),
         ...(app.source ? [`- [${enUS.store.source}](${app.source})`] : []),
         `- [${isLinuxOnly(app.id) ? enUS.downloadPage.platforms.linux.primary : enUS.store.download}](/download/${storeDownloadHash({ type: "app", id: app.id })})`,
         `- [${enUS.store.all}](/apps/)`,

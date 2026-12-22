@@ -41,7 +41,6 @@ import {
   type Feedback,
   type Trial,
 } from "../components/store-site/store-fieldwork";
-import { decoderMedian } from "../components/store-site/store-file-fidelity";
 import { compatibilityResults } from "../components/store-site/store-file-results";
 import { display, letterGrade } from "../components/store-site/store-grade";
 import {
@@ -70,13 +69,12 @@ import {
   labels,
 } from "../components/store-site/store-photo-report-data";
 import { recommendations } from "../components/store-site/store-recommendations";
-import {
-  reviewFor,
-  reviews,
-  reviewCopy,
-} from "../components/store-site/store-review-data";
+import { reviewFor, reviews } from "../components/store-site/store-review-data";
 import { benchmarkFields } from "../components/store-site/store-scoring";
-import { templateMarkdown } from "../components/store-site/store-template-study-data";
+import {
+  colorMarkdown,
+  templateMarkdown,
+} from "../components/store-site/store-template-study-data";
 import {
   comparisonTrial,
   drawings,
@@ -107,7 +105,7 @@ const compatibility: Partial<Record<string, string>> = {
   powerpoint:
     "All 40 remaining slide titles across 20 sample decks stayed editable. One link lost its color and one deck displayed boxes for 東京 while preserving the text.",
   photoshop:
-    "PhotoCraft and Photoshop produced 12 pixel-perfect matches among 22 comparable PNG pairs. In 17 pairs, no channel differed by more than 8/255. Photoshop reopened all 26 PSDs with the new layer added in PhotoCraft. All 23 eight-bit files rendered identically in Photoshop before and after. Existing artwork was left untouched.",
+    "PhotoCraft and Photoshop produced 12 pixel-perfect matches among 22 comparable PNG pairs. Five more came close. All 26 files reopened in Photoshop. On two designs we also confirmed that a teammate could reverse changes to existing layers and recover the original image.",
   figma:
     "FigCraft and OpenPencil both opened all 25 files in the command-line test. Only 21 had usable previews for visual comparison. Text on a curve appeared straight in FigCraft.",
 };
@@ -223,7 +221,9 @@ function performance(slug: string, names: readonly string[], trial?: Trial) {
     );
   } else return [];
   return [
-    "## " + (trial?.metric ?? "Performance comparison"),
+    ...(slug === "photoshop"
+      ? []
+      : ["## " + (trial?.metric ?? "Performance comparison")]),
     "",
     ...(singleApp ? [trial.summary, ""] : []),
     ...(lines.some((line) => line.startsWith("- "))
@@ -310,7 +310,8 @@ export function buildAlternativesPages(
                   (review) =>
                     link(review.name, url(review.path)) + " · " + review.reason,
                 ),
-                reviewCopy.keep,
+                "",
+                colorMarkdown("photoshop"),
                 "",
                 templateMarkdown("photoshop"),
                 "",
@@ -565,6 +566,14 @@ export function buildAlternativesPages(
                       "",
                     ]
                   : []),
+                ...(slug === "photoshop"
+                  ? [
+                      "## Performance",
+                      "",
+                      "The speed grades cover the two tasks all three editors completed on the same file. Photoshop wrote the PNG in about half the time of either alternative. PhotoCraft came close to Photoshop when opening the PSD.",
+                      "",
+                    ]
+                  : []),
                 ...performance(slug, trialNames(fieldwork), fieldwork?.trial),
                 ...(fieldwork?.additionalTrials ?? []).flatMap((t) =>
                   performance(
@@ -634,6 +643,7 @@ export function buildAlternativesPages(
                         sampleFindings.poster,
                         sample("PhotoCraft", "riviera-editor.webp"),
                         sample("Photoshop", "riviera-photoshop.webp"),
+                        sample("Compositor", "riviera-compositor.webp"),
                         link("Poster results", evidence("photocraft")),
                         "",
                         sampleFindings.photo,
@@ -642,18 +652,7 @@ export function buildAlternativesPages(
                           evidence("psd-import/workflow"),
                         ),
                         "",
-                        sampleFindings.decoder,
-                        ...(decoderMedian()
-                          ? [
-                              `Standalone reader only · ${decoderMedian()} median per decoded file in memory.`,
-                            ]
-                          : []),
-                        link(
-                          "Decoder results",
-                          evidence("psd-import/compositor"),
-                        ),
-                        "",
-                        "Three 32-bit files needed tone mapping and an artboard produced different image sizes. The standalone Compositor decoder read 23 of 26 files.",
+                        "Three 32-bit files and one artboard with a different crop couldn’t be compared.",
                         link(
                           "Per-file data (CSV)",
                           url("/store-preview/samples/psd/results.csv"),

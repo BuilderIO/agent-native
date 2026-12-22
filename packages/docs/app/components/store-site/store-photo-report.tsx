@@ -69,12 +69,14 @@ export function FeatureReport({
   guide,
   grid,
   showIntro = true,
+  intro,
   score,
 }: {
   slug: string;
   guide?: Comparison | undefined;
   grid?: FeatureGrid | undefined;
   showIntro?: boolean;
+  intro?: React.ReactNode;
   score?: number | null;
 }) {
   const report = useMemo(() => grid ?? featureReport(slug), [grid, slug]);
@@ -158,11 +160,12 @@ export function FeatureReport({
         </h2>
         <Grade value={score ?? null} />
       </div>
-      {showIntro && featureIntros[slug] && (
-        <p className="mt-3 mb-5 lg:max-w-[75%] leading-relaxed text-[var(--b-text-secondary)]">
-          <Highlights text={featureIntros[slug]} />
-        </p>
-      )}
+      {intro ??
+        (showIntro && featureIntros[slug] && (
+          <p className="mt-3 mb-5 lg:max-w-[75%] leading-relaxed text-[var(--b-text-secondary)]">
+            <Highlights text={featureIntros[slug]} />
+          </p>
+        ))}
       <div className="flex flex-wrap items-center justify-between gap-x-5 gap-y-2 pb-3">
         <ul className="m-0 flex flex-wrap gap-x-5 gap-y-2 p-0 text-sm text-[var(--b-text-secondary)]">
           {legend
@@ -220,7 +223,9 @@ export function FeatureReport({
             style={
               apps.length > 3
                 ? { minWidth: 120 + apps.length * 100 }
-                : undefined
+                : slug === "photoshop"
+                  ? { minWidth: apps.length === 3 ? 320 : 274 }
+                  : undefined
             }
           >
             <thead>
@@ -233,7 +238,7 @@ export function FeatureReport({
                     (apps.length > 3
                       ? "w-[120px] md:w-[24%]"
                       : apps.length === 3
-                        ? "w-[34%] md:w-[30%]"
+                        ? "w-[29%] md:w-[30%]"
                         : "w-[40%] md:w-[30%]")
                   }
                 >
@@ -251,12 +256,12 @@ export function FeatureReport({
                       : app && !pair && !grid
                         ? "#option-" + app.id
                         : undefined);
-                  const label = <EditorLabel name={name} />;
+                  const label = <EditorLabel name={name} compact />;
                   return (
                     <th
                       key={name}
                       scope="col"
-                      className="px-0.5 py-3 text-center align-top text-xs font-medium [overflow-wrap:anywhere] sm:align-middle sm:text-sm md:text-base [&>a>span]:max-sm:flex-col [&>span]:max-sm:flex-col [&>*]:max-w-full"
+                      className="px-0.5 py-3 text-center align-top text-[11px] font-medium sm:align-middle sm:text-sm md:text-base [&>a>span]:max-sm:flex-col [&>span]:max-sm:flex-col [&>*]:max-w-full"
                     >
                       {href ? (
                         <a

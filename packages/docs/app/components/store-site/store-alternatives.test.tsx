@@ -70,11 +70,14 @@ it("keeps app links and visible switching advice in the generated guides", async
       image.includes('src="/store-preview/samples/lake-photocraft.webp"'),
     );
   expect(hero).toContain('loading="eager"');
+  expect(html).toContain("lake-compositor.webp");
+  expect(html).toContain("lake-photoshop.webp");
   // oracle-change: A three-way comparison offers both reviews without a single-app hero.
   expect(html).toContain('href="/apps/reviews/photocraft/"');
   expect(html).toContain('href="/apps/reviews/compositor/"');
-  expect(html).toContain("Two free Photoshop alternatives");
-  expect(html).toContain("Opening a 340 MB PSD and writing a full-size PNG");
+  // oracle-change: The 2027 edition compares free editors across photo and design work.
+  expect(html).toContain("Best free Photoshop alternatives in 2027");
+  expect(html).toContain("opening a 340 MB PSD and writing a full-size PNG");
   // oracle-change: Installed visitors can open the app inside the Get dialog.
   expect(html).not.toContain('href="agentnative-app:');
   expect(html).toContain("layered PSD");
@@ -86,8 +89,8 @@ it("keeps app links and visible switching advice in the generated guides", async
   expect(html).toContain("mod=photocraft-history-wipe");
   expect(html).toContain("Partial");
   expect(html).toContain("Toggle Last State");
-  // oracle-change: We also opened Riviera in the official, unmodified web release.
-  expect(html).toContain("standard web version of PhotoCraft");
+  // oracle-change: The feature summary keeps the version and method in the linked evidence.
+  expect(html).toContain("PhotoCraft opened all 26 sample PSDs");
   expect(html).toContain("photocraft/editing/README.md");
   // oracle-change: One support mark accepts primary sources or direct results.
   expect(html).toContain(
@@ -95,12 +98,19 @@ it("keeps app links and visible switching advice in the generated guides", async
   );
   expect(html).toContain("Hands-on");
   expect(html).toContain("Other editors worth considering");
-  expect(html).toContain("jungle-button.png");
+  // oracle-change: The shared example compares the same live type in three native exports.
+  expect(html).toContain("riviera-nice.webp");
+  for (const app of ["photoshop", "photocraft", "compositor"])
+    expect(html).toContain("riviera-" + app + "-label.webp");
+  expect(html).not.toMatch(/compositor-(day|night)\.webp|info-label\.png/);
+  expect(html).not.toContain("jungle-");
   expect(html).toContain("template-edits.md");
   expect(html).not.toContain("Compositor · Mods");
   expect(html).not.toContain("Work in layers to change one part");
-  // oracle-change: Lead with the deliverable and a specific reason to keep Photoshop.
-  expect(html).toContain("keep the Photoshop master");
+  // oracle-change: Keep the recommendation below the comparison.
+  expect(html.indexOf('id="recommendation"')).toBeGreaterThan(
+    html.indexOf('id="performance"'),
+  );
   expect(html).not.toContain("Open source Adobe Photoshop alternative");
   // oracle-change: The actual migration test is now the lead, without generic FAQs.
   // oracle-change: The visible lead highlights key phrases while metadata stays plain.
@@ -115,7 +125,8 @@ it("keeps app links and visible switching advice in the generated guides", async
     (p) => p.path === "/apps/alternatives/photoshop/",
   )?.markdown;
   for (const output of [html, markdown]) {
-    expect(output).toContain("Photoshop updated the Layers panel sooner");
+    // oracle-change: Individual times and sources stay in the expanded chart.
+    expect(output).toContain("Open a 340 MB PSD");
     expect(output).toContain("visual/layers.md");
     expect(output).toContain("Duplicate a layer");
     expect(output).toContain("Undo the duplication");
@@ -294,7 +305,7 @@ it.each([
         for (const term of [
           "/apps/reviews/photocraft/",
           "/apps/reviews/compositor/",
-          "keep the Photoshop master",
+          "Can you keep editing a Photoshop template?",
           ...[...choice.voices, ...choice.sources].map(({ url }) => url),
         ])
           assert.include(content, term);
@@ -379,7 +390,8 @@ it("names guide destinations and keeps app badges off directory links", async ()
     expect(card).toContain("/store-preview/brands/" + guide.slug + ".png");
   }
   expect(html).toContain("FigCraft vs. Figma");
-  expect(html).toContain("Two free Photoshop alternatives");
+  // oracle-change: The 2027 edition compares free editors across photo and design work.
+  expect(html).toContain("Best free Photoshop alternatives in 2027");
 });
 
 it("lets readers compare Miro alternatives before offering either app", async () => {
