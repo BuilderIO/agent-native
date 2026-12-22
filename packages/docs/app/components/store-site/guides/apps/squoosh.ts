@@ -7,7 +7,7 @@ export const squoosh: AppGuide = {
   path: "/apps/reviews/squoosh/",
   title: "Squoosh review: Can it replace TinyPNG in 2027?",
   description:
-    "Squoosh shrinks a picture on your own computer and lets you check the damage before you save. See when that's worth the care, and when TinyPNG is the better tool.",
+    "Squoosh suits anyone who wants one picture small and still sharp, without uploading it. Keep TinyPNG if you have a whole folder of pictures to shrink.",
   verdict: {
     intro:
       "Squoosh is for the moment when one picture matters: the photo at the top of your page, or a portfolio shot that has to stay sharp. You decide how small it gets while you watch what that does to it. It's free and needs no account. What it won't do is clear a folder for you.",

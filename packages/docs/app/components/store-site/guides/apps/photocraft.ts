@@ -7,7 +7,7 @@ export const photocraft: AppGuide = {
   path: "/apps/reviews/photocraft/",
   title: "PhotoCraft review 2027: Can it replace Photoshop?",
   description:
-    "What PhotoCraft does well, where Photoshop still wins, and who should switch.",
+    "PhotoCraft suits everyday photo editing with familiar Photoshop tools. Keep Photoshop if you rely on plug-ins or Generative Fill, or edit for a living.",
   intro:
     "Open PhotoCraft and you might reach for your favorite Photoshop shortcut without thinking. The panels are where you left them, and your PSDs open with their layers intact. So what would you miss if you cancelled Photoshop?",
   verdict: {
