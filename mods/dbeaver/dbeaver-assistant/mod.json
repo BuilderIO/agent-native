@@ -20,7 +20,10 @@
     "dbeaverVersion": "26.3.0",
     "upstreamCommit": "152768e134fedc4c03c0a5c6e8181343e39a914b",
     "compiler": "native/dbeaver-assistant/build.ts",
-    "screenshotNote": "Uses approved synthetic DBeaver 26.3.0 SQL editor capture from listings.json; dedicated Ask dialog screenshot pending Store media capture.",
-    "legacyIds": ["dbeaver:assistant", "assistant", "com.agentnative.dbeaver.assistant"]
+    "legacyIds": [
+      "dbeaver:assistant",
+      "assistant",
+      "com.agentnative.dbeaver.assistant"
+    ]
   }
 }
