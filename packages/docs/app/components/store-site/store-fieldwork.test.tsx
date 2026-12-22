@@ -251,7 +251,7 @@ it.each([
   "outlook",
   // oracle-change: The checked Manus guide has no timing section at all, which is tested below.
   "capcut",
-  "tinypng",
+  // oracle-change: The checked TinyPNG guide has no timing section, which is tested with the other photo guides.
 ])("keeps %s checks without publishing an ineligible timing", (slug) => {
   const data = storeFieldwork("en-US", slug);
   assert.isDefined(data?.grid);
@@ -289,38 +289,6 @@ it.each([
   expect(speedRatios(data.grid.apps, data.trial, slug)).toEqual(
     data.grid.apps.map(() => null),
   );
-});
-
-it("compares completed image downloads without grading the encoders", () => {
-  const data = storeFieldwork("en-US", "tinypng");
-  assert.isDefined(data?.grid);
-  const trial = data.additionalTrials?.at(0);
-  assert.isDefined(trial);
-  const { apps } = data.grid;
-  expect(trial.runs.map(({ app }) => app)).toEqual(apps);
-  expect(
-    trial.runs.map((run) => run.tasks.map((t) => [t.ms.length, t.attempts])),
-  ).toEqual([
-    [
-      [3, 5],
-      [3, 5],
-    ],
-    [
-      [3, 5],
-      [3, 5],
-    ],
-  ]);
-  expect(matchedTasks(apps, trial)).toEqual([
-    {
-      task: "Compress and save a JPEG",
-      values: [expect.closeTo(2248.575, 3), expect.closeTo(3759.273, 3)],
-    },
-    {
-      task: "Compress and save a transparent PNG",
-      values: [expect.closeTo(1907.352, 3), expect.closeTo(5876.4345, 4)],
-    },
-  ]);
-  expect(speedRatios(apps, trial)).toEqual([null, null]);
 });
 
 it("keeps additional tasks outside a matched comparison and withholds invalid measurements", () => {

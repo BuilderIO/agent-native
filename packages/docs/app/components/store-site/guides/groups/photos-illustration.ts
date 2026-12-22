@@ -2,6 +2,7 @@ import { googlePhotosAlternatives } from "../alternatives/google-photos";
 import { indesignAlternatives } from "../alternatives/indesign";
 import { lightroomAlternatives } from "../alternatives/lightroom";
 import { photoshopAlternatives } from "../alternatives/photoshop";
+import { tinypngAlternatives } from "../alternatives/tinypng";
 import { compositor } from "../apps/compositor";
 import { designcraft } from "../apps/designcraft";
 import { immich } from "../apps/immich";
@@ -10,6 +11,7 @@ import { squoosh } from "../apps/squoosh";
 import { googlePhotos as googlePhotosData } from "../comparisons/google-photos";
 import { indesign as indesignData } from "../comparisons/indesign";
 import { lightroom as lightroomData } from "../comparisons/lightroom";
+import { tinypng as tinypngData } from "../comparisons/tinypng";
 import { googlePhotos } from "../originals/google-photos";
 import { indesign } from "../originals/indesign";
 import { lightroom } from "../originals/lightroom";
@@ -25,6 +27,7 @@ export const photosIllustration: GuideGroup = {
     indesignAlternatives,
     lightroomAlternatives,
     photoshopAlternatives,
+    tinypngAlternatives,
   ],
-  comparisons: [googlePhotosData, indesignData, lightroomData],
+  comparisons: [googlePhotosData, indesignData, lightroomData, tinypngData],
 };
