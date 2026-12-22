@@ -37,7 +37,7 @@ function Arrow() {
       <span
         className={
           line +
-          " start-6 end-2 top-2 bottom-7 rounded-es-xl border-b-[1.5px] border-s-[1.5px] max-md:hidden"
+          " start-6 -end-3 top-2 bottom-7 lg:max-xl:bottom-4 rounded-es-xl border-b-[1.5px] border-s-[1.5px] max-md:hidden"
         }
       >
         <span
@@ -75,12 +75,12 @@ function ModExample() {
   return (
     <Link
       to={modHref(path, mod)}
-      className="grid grid-cols-[42%_minmax(0,1fr)] gap-y-5 text-[var(--b-text-primary)] no-underline hover:no-underline md:grid-cols-[36%_minmax(0,1fr)] md:grid-rows-[auto_minmax(0,1fr)] md:gap-y-0"
+      className="grid grid-cols-[42%_minmax(0,1fr)] gap-y-5 text-[var(--b-text-primary)] no-underline hover:no-underline md:grid-cols-[36%_minmax(0,1fr)] md:grid-rows-[auto_minmax(0,1fr)] md:gap-x-5 md:gap-y-0"
     >
       {shot("before")}
-      <span className="relative md:min-h-28">
+      <span className="relative md:min-h-28 lg:max-xl:min-h-0">
         <Arrow />
-        <span className="absolute start-4 end-9 top-[54px] text-[13px] font-medium leading-snug md:start-11 md:end-6 md:top-auto md:bottom-10 md:text-[15px]">
+        <span className="block ps-4 pe-9 pt-[54px] text-[13px] font-medium leading-snug md:absolute md:start-11 md:end-2 md:bottom-10 md:p-0 md:text-[15px] lg:max-xl:bottom-6 lg:max-xl:text-[13px]">
           {t("store.modsWhat.with", { app: app.name, mod: copy.name(mod.id) })}
         </span>
       </span>
