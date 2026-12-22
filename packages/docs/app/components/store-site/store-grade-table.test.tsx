@@ -106,7 +106,8 @@ it("never lets a row we couldn’t check, or a list checked for one app, raise a
   expect(featureScore([...yes(4), uncheckedSource], 0)).toBe(100);
   expect(featureScore([...yes(4), ...rows("missing"), openSource], 0)).toBe(80);
   const page = (slug: string) => featureReportMarkdown(slug).join("\n");
-  expect(page("notion")).toContain("The open source row isn’t counted here");
+  for (const slug of ["notion", "vs-code"])
+    expect(page(slug)).toContain("The open source row isn’t counted here");
   expect(page("amplitude")).toContain("The source code row isn’t counted here");
   expect(page("photoshop")).not.toContain("isn’t counted here");
 
