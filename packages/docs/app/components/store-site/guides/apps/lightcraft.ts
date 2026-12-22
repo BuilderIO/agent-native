@@ -21,7 +21,7 @@ export const lightcraft: AppGuide = {
   },
   verdict: {
     intro:
-      "LightCraft sets out to be a free Lightroom, and it looks the part. It suits someone with a folder of photos on one computer who doesn't want to pay $11.99 a month to edit a few of them. It suits you less if you shoot RAW and love how Lightroom makes those files look, because that's where its users complain most.",
+      "LightCraft sets out to be a free Lightroom, and it looks the part. It suits someone with a folder of photos on one computer who doesn't want to pay $11.99 a month to edit a few of them. It suits you less if you shoot RAW and love how Lightroom makes those files look.",
     good: [
       "**You'll know where things are.** Stars, flags, side-by-side comparison and the light and color sliders are where a Lightroom user would look for them. One person who tried it for color correction found it very similar.",
       "**Your presets can come with you.** LightCraft's makers say their desktop app reads current and older Lightroom preset files, though not Adobe's own color profiles. One user says every preset they had in Lightroom Classic came across.",
@@ -29,7 +29,7 @@ export const lightcraft: AppGuide = {
     ],
     bad: [
       "**RAW photos may not look the way you expect.** For many cameras, LightCraft estimates the colors, so the same slider values give you a different picture. Several photographers found their RAW files flat, washed out or simply worse than in Lightroom.",
-      "**Masks let people down.** Darkening a sky by hand worked for us. For most photos, the one-click Sky and Subject buttons follow simple rules instead of using an AI model, according to LightCraft's documentation, and masking is one of the most common complaints.",
+      "**Masks let people down.** Darkening a sky by hand worked for us. For most photos, the one-click Sky and Subject buttons follow simple rules instead of using an AI model, according to LightCraft's documentation.",
       "**It stays on one computer.** There's no phone app, no cloud library and no way to share an album as a web page. With Lightroom, you can start an edit on your phone and finish it on a laptop.",
     ],
   },
@@ -257,7 +257,7 @@ export const lightcraft: AppGuide = {
     {
       name: "Adobe Lightroom",
       love: "**Good results without much learning**, and noise reduction that rescues dark photos.",
-      miss: "**Paying once.** People who edit a few times a year resent the monthly bill most.",
+      miss: "**Paying once.** People who edit a few times a year resent the monthly bill.",
       quotes: [
         {
           text: "Lightroom has taken my time to edit a batch of photos from many hours to under an hour with better results and virtually no learning curve.",
