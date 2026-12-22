@@ -1987,14 +1987,16 @@ async function filterWorkspaceAppsByAccess(
   const admittedFromRows = await Promise.all(
     otherOrgApps.map(async (app) => {
       try {
-        return (await checkWorkspaceAppAccessFromRows(app.id, {
+        const allowed = await checkWorkspaceAppAccessFromRows(app.id, {
           email: userEmail,
           ...(orgId ? { orgId } : {}),
-        }))
-          ? app.id
-          : null;
+        });
+        return allowed === true ? app.id : null;
       } catch (error) {
-        console.warn("[dispatch] workspace app row access check failed", error);
+        console.warn(
+          "[dispatch] workspace app row access check failed",
+          workspaceAccessFailureDiagnostic(error),
+        );
         return null;
       }
     }),

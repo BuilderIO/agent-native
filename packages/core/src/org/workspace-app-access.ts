@@ -1086,7 +1086,14 @@ export async function checkWorkspaceAppAccessFromRows(
   const normalizedAppId = appId.trim();
   const email = normalizedEmail(context.email);
   if (!normalizedAppId || !email) return false;
-  return checkWorkspaceAppRowAccess(normalizedAppId, context, email, false);
+  return (
+    (await checkWorkspaceAppRowAccess(
+      normalizedAppId,
+      context,
+      email,
+      false,
+    )) === true
+  );
 }
 
 async function checkWorkspaceAppRowAccess(
@@ -1094,7 +1101,7 @@ async function checkWorkspaceAppRowAccess(
   context: WorkspaceAppAccessContext,
   email: string,
   mayWrite: boolean,
-): Promise<boolean> {
+): Promise<WorkspaceAppAccessCheck> {
   // One line per denial naming the branch that denied, so the next person (or the
   // next session) reads the answer instead of adding a fourth hypothesis. 11/5: a
   // fresh account's first action on a configured app was denied and three different

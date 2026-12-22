@@ -1003,6 +1003,17 @@ describe("isWorkspaceAppAccessAllowed", () => {
       expect(fetchMock).not.toHaveBeenCalled();
     });
 
+    it("does not grant row-only access when the local lookup is unavailable", async () => {
+      mocks.execute.mockRejectedValueOnce(new Error("Database unavailable"));
+      await expect(
+        checkWorkspaceAppAccessFromRows("clips", {
+          email: "member@example.com",
+          orgId: "org-second",
+        }),
+      ).resolves.toBe(false);
+      expect(await appRows()).toEqual([]);
+    });
+
     it("denies instead of registering an app that has no row", async () => {
       await expect(
         checkWorkspaceAppAccessFromRows("clips", {

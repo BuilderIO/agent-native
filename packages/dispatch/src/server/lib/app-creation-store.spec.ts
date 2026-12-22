@@ -602,6 +602,9 @@ describe("listWorkspaceApps", () => {
       );
       const run = vi.fn(async () => ({ ok: true }));
       const request = (appId = "analytics") => {
+        vi.stubEnv("AGENT_NATIVE_APP_ID", appId);
+        vi.stubEnv("AGENT_NATIVE_WORKSPACE_APP_ID", appId);
+        resetAppConfigForTests();
         const app = createApp();
         mountActionRoutes(
           { app },
@@ -658,22 +661,15 @@ describe("listWorkspaceApps", () => {
           upstreamStatus: 503,
         });
       }
-      expect(registryResults).toEqual([
-        {
+      expect(registryResults).toEqual(
+        Array(6).fill({
           status: 503,
           body: {
             error: "Workspace app access is temporarily unavailable.",
             errorCode: "workspace_app_access_unavailable",
           },
-        },
-        {
-          status: 503,
-          body: {
-            error: "Workspace app access is temporarily unavailable.",
-            errorCode: "workspace_app_access_unavailable",
-          },
-        },
-      ]);
+        }),
+      );
       expect(run).not.toHaveBeenCalled();
       expect(errorLog).toHaveBeenCalledWith(
         "[dispatch] workspace app batch access lookup failed",
@@ -686,10 +682,16 @@ describe("listWorkspaceApps", () => {
       expect((await request()).status).toBe(200);
       expect((await request("board")).status).toBe(200);
       expect(registryCalls).toEqual(
-        Array(3).fill("/_agent-native/actions/list-workspace-apps"),
+        Array(8).fill("/_agent-native/actions/list-workspace-apps"),
+      );
+      expect(registryResults.slice(6)).toEqual(
+        ["analytics", "board"].map((id) => ({
+          status: 200,
+          body: [expect.objectContaining({ id })],
+        })),
       );
       expect(run).toHaveBeenCalledTimes(2);
-    });
+    }, 15_000);
 
     it.each(["membership", "claim"])(
       "reports claim %s failures as unavailable",
@@ -739,11 +741,7 @@ describe("listWorkspaceApps", () => {
         "/_agent-native/actions/list-workspace-apps",
         "/_agent-native/actions/claim-workspace-app-organization",
       ]);
-      expect(
-        (registryResults[0]?.body as Array<{ id: string }>).map(
-          (app) => app.id,
-        ),
-      ).toEqual(["dispatch", "board"]);
+      expect(registryResults[0]).toEqual({ status: 200, body: [] });
       expect(registryResults[1]).toEqual({
         status: 200,
         body: { allowed: false },
@@ -2958,7 +2956,7 @@ describe("listWorkspaceApps", () => {
         expect(ids).toEqual(["dispatch"]);
         expect(warn).toHaveBeenCalledWith(
           "[dispatch] workspace app row access check failed",
-          expect.any(Error),
+          { kind: "Error" },
         );
         warn.mockRestore();
       });
