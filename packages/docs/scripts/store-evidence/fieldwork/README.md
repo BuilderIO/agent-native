@@ -37,7 +37,7 @@ In December 2026 we collected firsthand experiences by searching product names, 
 
 **How to read the numbers.** We published a product breakdown only when we had at least five reports and an editorial summary. The [sentiment calculation](../README.md#reading-the-alternatives-scorecards) requires at least 20 reports outside GitHub issues and troubleshooting posts from Super User, Adobe Community, Creative COW and Stack Exchange, with support sources contributing at most half of all reports. Support reports remain visible in the counts and are excluded from scores. A missing score means insufficient evidence. It does not count as zero.
 
-**Who’s missing.** The sample reflects what we could find and read. Hacker News favors technical users and GitHub issues concentrate on problems that may already be fixed. Some Reddit threads were inaccessible. Reports span 2005 to 2026. An older version or a mobile app can behave differently from the current desktop release. Apple review links include review IDs but may open the ratings list instead of a specific review. Use the recurring themes to decide what to check in your own workflow.
+**Who’s missing.** The sample reflects what we could find and read. Hacker News favors technical users and GitHub issues concentrate on problems that may already be fixed. Some Reddit threads were inaccessible. Reports span 2002 to 2026. An older version or a mobile app can behave differently from the current desktop release. Apple review links include review IDs but may open the ratings list instead of a specific review. Use the recurring themes to decide what to check in your own workflow.
 
 ### Browser, design and developer tools
 
