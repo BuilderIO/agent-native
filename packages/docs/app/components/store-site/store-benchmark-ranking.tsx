@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-import { alternativesPath } from "./store-alternatives-data";
+import { benchmarkHref } from "./benchmark-pages";
 import { storeApps } from "./store-content";
 import { Grade, display } from "./store-grade";
 import {
@@ -76,7 +76,7 @@ export function Ranking({
     return {
       ...r,
       icon,
-      href: path(alternativesPath + r.slug + "/") + "#score-" + r.id,
+      href: benchmarkHref(r, path),
     };
   });
   return (

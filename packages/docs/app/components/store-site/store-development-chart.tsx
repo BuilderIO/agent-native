@@ -16,6 +16,8 @@ const text = {
   method: "How we grade development",
   measure: "Monthly activity",
   scales: "Each chart uses its own scale.",
+  cadence:
+    "PhotoCraft’s grade reflects how regularly the project changed. The commit count includes automated work, so the jump in October and November doesn’t tell you how many new features shipped.",
   weekly: "Weekly announcements",
   announcements: "announcements",
   announced: "Latest announcement",
@@ -63,28 +65,38 @@ function monthlyCounts(item: Project, metric: number) {
   });
 }
 
-function ActivityHeading({ item }: { item: Activity }) {
+function ActivityHeading({
+  item,
+  showGrade,
+}: {
+  item: Activity;
+  showGrade: boolean;
+}) {
   return (
     <div className="flex items-baseline justify-between gap-2">
       <a href={item.url} className={"font-medium " + link}>
         <EditorLabel name={item.name} />
       </a>
-      <span className={"text-xl font-semibold " + colors[item.grade]}>
-        {item.grade}
-      </span>
+      {showGrade && (
+        <span className={"text-xl font-semibold " + colors[item.grade]}>
+          {item.grade}
+        </span>
+      )}
     </div>
   );
 }
 
 function ReleaseChart({
   item,
+  showGrade,
 }: {
   item: Extract<Activity, { kind: "releases" }>;
+  showGrade: boolean;
 }) {
   return (
     <div className="row-span-3 grid min-w-0 grid-rows-subgrid gap-y-0">
       <div>
-        <ActivityHeading item={item} />
+        <ActivityHeading item={item} showGrade={showGrade} />
         <p className={"mt-1 mb-0 text-sm " + muted}>
           {item.label} · {item.active}/12 {text.active}
         </p>
@@ -242,11 +254,19 @@ function MonthlyTrend({ item, metric }: { item: Project; metric: number }) {
   );
 }
 
-function Chart({ item, metric }: { item: Project; metric: number }) {
+function Chart({
+  item,
+  metric,
+  showGrade,
+}: {
+  item: Project;
+  metric: number;
+  showGrade: boolean;
+}) {
   return (
     <div className="row-span-3 grid min-w-0 grid-rows-subgrid gap-y-0">
       <div>
-        <ActivityHeading item={item} />
+        <ActivityHeading item={item} showGrade={showGrade} />
         <p className={"mt-1 mb-0 text-sm " + muted}>
           {item.archived ? text.archive + " · " : ""}
           {item.active}/12 {text.active} ·{" "}
@@ -278,7 +298,13 @@ function Chart({ item, metric }: { item: Project; metric: number }) {
   );
 }
 
-export function Development({ names }: { names: readonly string[] }) {
+export function Development({
+  names,
+  showGrade = true,
+}: {
+  names: readonly string[];
+  showGrade?: boolean;
+}) {
   const items = names
     .map(development)
     .filter((item): item is Activity => !!item);
@@ -315,6 +341,11 @@ export function Development({ names }: { names: readonly string[] }) {
           )}
         </div>
       </div>
+      {metric === 4 && names.includes("PhotoCraft") && (
+        <p className={"mt-3 mb-1 max-w-[70ch] leading-relaxed " + muted}>
+          {text.cadence}
+        </p>
+      )}
       {projects.length > 1 && (
         <p className={"mt-2 mb-0 text-xs " + muted}>{text.scales}</p>
       )}
@@ -330,9 +361,14 @@ export function Development({ names }: { names: readonly string[] }) {
       >
         {items.map((item) =>
           item.kind === "releases" ? (
-            <ReleaseChart key={item.name} item={item} />
+            <ReleaseChart showGrade={showGrade} key={item.name} item={item} />
           ) : (
-            <Chart key={item.name} item={item} metric={metric} />
+            <Chart
+              showGrade={showGrade}
+              key={item.name}
+              item={item}
+              metric={metric}
+            />
           ),
         )}
       </div>

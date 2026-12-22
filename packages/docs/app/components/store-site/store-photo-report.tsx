@@ -31,6 +31,7 @@ import {
   type Status,
   type FeatureGrid,
 } from "./store-photo-report-data";
+import { reviewFor } from "./store-review-data";
 
 const marks = {
   verified: [
@@ -68,18 +69,19 @@ export function FeatureReport({
   guide,
   grid,
   showIntro = true,
+  intro,
   score,
 }: {
   slug: string;
   guide?: Comparison | undefined;
   grid?: FeatureGrid | undefined;
   showIntro?: boolean;
+  intro?: React.ReactNode;
   score?: number | null;
 }) {
   const report = useMemo(() => grid ?? featureReport(slug), [grid, slug]);
   const [expanded, setExpanded] = useState<string[]>([]);
   const [more, setMore] = useState(false);
-  const [different, setDifferent] = useState(false);
   const tracker = additionalFeatures[slug];
   // A two-column checklist is only comparable when both products line up.
   const combined =
@@ -120,7 +122,6 @@ export function FeatureReport({
         (hash.startsWith("#matrix-") && rows.some((row) => row.id === id))
       ) {
         setMore(true);
-        setDifferent(false);
         if (hash.startsWith("#matrix-")) setExpanded([id]);
         requestAnimationFrame(() =>
           document
@@ -137,9 +138,6 @@ export function FeatureReport({
   const { apps } = report;
   const all = expanded.length === rows.length;
   const limit = Math.min(7, report.rows.length);
-  const differs = (row: FeatureGrid["rows"][number]) =>
-    new Set(row.values).size > 1;
-  const differences = rows.filter(differs).length;
   const legend: Status[] = ["verified", "mod", "partial", "missing", "unknown"];
   const sticky =
     "sticky start-0 z-10 bg-[var(--b-bg-page)] text-left font-normal";
@@ -157,11 +155,12 @@ export function FeatureReport({
         </h2>
         <Grade value={score ?? null} />
       </div>
-      {showIntro && featureIntros[slug] && (
-        <p className="mt-3 mb-5 lg:max-w-[75%] leading-relaxed text-[var(--b-text-secondary)]">
-          <Highlights text={featureIntros[slug]} />
-        </p>
-      )}
+      {intro ??
+        (showIntro && featureIntros[slug] && (
+          <p className="mt-3 mb-5 lg:max-w-[75%] leading-relaxed text-[var(--b-text-secondary)]">
+            <Highlights text={featureIntros[slug]} />
+          </p>
+        ))}
       <div className="flex flex-wrap items-center justify-between gap-x-5 gap-y-2 pb-3">
         <ul className="m-0 flex flex-wrap gap-x-5 gap-y-2 p-0 text-sm text-[var(--b-text-secondary)]">
           {legend
@@ -175,17 +174,6 @@ export function FeatureReport({
               </li>
             ))}
         </ul>
-        {differences > 0 && differences < rows.length && (
-          <label className="flex min-h-11 cursor-pointer items-center gap-2 text-sm">
-            <input
-              type="checkbox"
-              checked={different}
-              aria-controls="feature-table"
-              onChange={(e) => setDifferent(e.target.checked)}
-            />
-            {article.differences} ({differences})
-          </label>
-        )}
         <button
           type="button"
           className="min-h-11 cursor-pointer text-sm underline underline-offset-4"
@@ -193,7 +181,6 @@ export function FeatureReport({
           aria-expanded={all}
           onClick={() => {
             setExpanded(all ? [] : rows.map((r) => r.id));
-            setDifferent(false);
             setMore(!all);
           }}
         >
@@ -219,7 +206,9 @@ export function FeatureReport({
             style={
               apps.length > 3
                 ? { minWidth: 120 + apps.length * 100 }
-                : undefined
+                : slug === "photoshop"
+                  ? { minWidth: apps.length === 3 ? 320 : 274 }
+                  : undefined
             }
           >
             <thead>
@@ -232,7 +221,7 @@ export function FeatureReport({
                     (apps.length > 3
                       ? "w-[120px] md:w-[24%]"
                       : apps.length === 3
-                        ? "w-[34%] md:w-[30%]"
+                        ? "w-[29%] md:w-[30%]"
                         : "w-[40%] md:w-[30%]")
                   }
                 >
@@ -244,17 +233,18 @@ export function FeatureReport({
                   );
                   const pair = slug === "figma" || slug === "photoshop";
                   const href =
-                    pair && i === 2
+                    reviewFor(app?.id)?.path ??
+                    (pair && i === 2
                       ? "/apps/store/" + name.toLowerCase() + "/"
                       : app && !pair && !grid
                         ? "#option-" + app.id
-                        : undefined;
-                  const label = <EditorLabel name={name} />;
+                        : undefined);
+                  const label = <EditorLabel name={name} compact />;
                   return (
                     <th
                       key={name}
                       scope="col"
-                      className="px-0.5 py-3 text-center align-top text-xs font-medium [overflow-wrap:anywhere] sm:align-middle sm:text-sm md:text-base [&>a>span]:max-sm:flex-col [&>span]:max-sm:flex-col [&>*]:max-w-full"
+                      className="px-0.5 py-3 text-center align-top text-[11px] font-medium sm:align-middle sm:text-sm md:text-base [&>a>span]:max-sm:flex-col [&>span]:max-sm:flex-col [&>*]:max-w-full"
                     >
                       {href ? (
                         <a
@@ -274,9 +264,7 @@ export function FeatureReport({
             <tbody>
               {rows.map((row, index) => {
                 const { id, name, values, note, sources, mod, tested } = row;
-                const hidden = different
-                  ? !differs(row)
-                  : !more && index >= limit;
+                const hidden = !more && index >= limit;
                 const key = "matrix-" + id;
                 const open = expanded.includes(id);
                 const toggle = () =>
@@ -406,19 +394,17 @@ export function FeatureReport({
           </table>
         </div>
       </TooltipProvider>
-      {!different && (
-        <ExpandRows
-          expanded={more}
-          onToggle={() => {
-            setMore(!more);
-            if (more) setExpanded([]);
-          }}
-          count={rows.length}
-          limit={limit}
-          noun="features"
-          target="feature-table"
-        />
-      )}
+      <ExpandRows
+        expanded={more}
+        onToggle={() => {
+          setMore(!more);
+          if (more) setExpanded([]);
+        }}
+        count={rows.length}
+        limit={limit}
+        noun="features"
+        target="feature-table"
+      />
       {combined && (
         <p
           id="additional-features"
@@ -459,7 +445,6 @@ export function FeatureReport({
 
 // Editorial content for the English comparison edition.
 const article = {
-  differences: "Show differences only", // i18n-ignore: English editorial edition.
   core: "Core features graded for the benchmark ·",
   extra: "· Additional checks for switching ·",
   method: "How we verify features",

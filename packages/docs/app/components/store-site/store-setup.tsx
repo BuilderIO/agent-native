@@ -401,7 +401,7 @@ export function StoreSetup(props: SetupProps) {
         aria-haspopup="dialog"
         aria-expanded={open}
         className={buttonClassName({
-          variant: "cta",
+          variant: props.makeMod ? "secondary" : "cta",
           className: "max-w-full whitespace-normal! text-center",
         })}
         href={

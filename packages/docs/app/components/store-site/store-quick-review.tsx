@@ -10,7 +10,7 @@ import {
   benchmarkFeedback,
   pilotIds,
 } from "./store-community-data";
-import { options, prices } from "./store-comparison-sources";
+import { editorPrice, options, prices } from "./store-comparison-sources";
 import {
   development,
   developmentTitle,
@@ -19,8 +19,10 @@ import {
 import { EditorLabel } from "./store-editor-label";
 import { speedRatios, type Fieldwork } from "./store-fieldwork";
 import { Grade } from "./store-grade";
+import { Highlights } from "./store-highlights";
 import { performanceReading } from "./store-performance-reading";
 import { type FeatureGrid, type Status } from "./store-photo-report-data";
+import { reviews, reviewCopy } from "./store-review-data";
 
 const green = "text-emerald-300 light:text-emerald-800";
 const yellow = "text-amber-200 light:text-amber-800";
@@ -42,12 +44,15 @@ function customGrade(name: string) {
 
 export function Customization({
   names,
-  modHosts,
-  selectHost,
+  modLinks,
+  showGrade = true,
 }: {
+  showGrade?: boolean;
   names: readonly string[];
-  modHosts: ReadonlyMap<string, string>;
-  selectHost: (id: string) => void;
+  modLinks?: ReadonlyMap<
+    string,
+    { href: "#editor-mods" | "#mods"; onClick?: () => void }
+  >;
 }) {
   return (
     <section
@@ -60,7 +65,7 @@ export function Customization({
       <div className="mt-5 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {names.map((name) => {
           const item = options[name],
-            host = modHosts.get(name),
+            modLink = modLinks?.get(name),
             grade = customGrade(name);
           if (!item) return null;
           return (
@@ -69,17 +74,17 @@ export function Customization({
                 <a href={item.url} className="underline underline-offset-4">
                   <EditorLabel name={name} />
                 </a>
-                <span className={colors[grade]}>{grade}</span>
+                {showGrade && <span className={colors[grade]}>{grade}</span>}
               </h3>
               <p className="mt-2 mb-0 grow leading-relaxed text-[var(--b-text-secondary)]">
                 {item.note}
               </p>
-              {host && (
+              {modLink && (
                 <a
                   className="mt-2 inline-flex items-center gap-1 text-sm font-medium underline-offset-4 hover:underline! focus-visible:underline!"
-                  href="#editor-mods"
+                  href={modLink.href}
                   aria-label={article.mods + " · " + name}
-                  onClick={() => selectHost(host)}
+                  onClick={modLink.onClick}
                 >
                   {article.mods} <IconArrowDown size={15} aria-hidden />
                 </a>
@@ -157,6 +162,57 @@ function Metric({
     </a>
   ) : (
     <div className={layout}>{content}</div>
+  );
+}
+
+export function EditorPrices({ names }: { names: readonly string[] }) {
+  return (
+    <section
+      id="prices"
+      className="grid gap-4 min-w-0 scroll-mt-32 border-t border-[var(--b-border-subtle)] pt-8"
+    >
+      <h2 className="m-0 text-2xl font-medium tracking-tight">
+        {reviewCopy.cost}
+      </h2>
+      <p className="m-0 max-w-[74ch] text-base leading-relaxed text-[var(--b-text-secondary)]">
+        {reviewCopy.plans}
+      </p>
+      <dl className="m-0 max-w-3xl">
+        {names.map((name) => {
+          const price = editorPrice(name);
+          return (
+            <div
+              className="grid grid-cols-[1fr_auto] gap-2 border-b border-[var(--b-border-subtle)] py-3"
+              key={name}
+            >
+              <dt>
+                {reviews.some((review) => review.name === name) ? (
+                  <a
+                    className="hover:underline"
+                    href={reviews.find((review) => review.name === name)?.path}
+                  >
+                    {name}
+                  </a>
+                ) : (
+                  name
+                )}
+              </dt>
+              <dd className="m-0">
+                <a
+                  className="text-sm font-medium underline! underline-offset-4"
+                  href={price.url}
+                >
+                  {price.label}
+                </a>
+              </dd>
+              <dd className="col-span-2 m-0 text-sm text-[var(--b-text-secondary)]">
+                <Highlights text={price.note} />
+              </dd>
+            </div>
+          );
+        })}
+      </dl>
+    </section>
   );
 }
 
@@ -267,6 +323,7 @@ export function GroupQuickReview({
           </div>
         </details>
       </div>
+
       <div
         className={
           "grid gap-x-6 gap-y-4 sm:grid-cols-2 " +

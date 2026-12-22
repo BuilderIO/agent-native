@@ -3,6 +3,7 @@ import os from "node:os";
 import path from "path";
 import { fileURLToPath } from "url";
 
+import { loadConfigFromFile } from "vite";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
 import {
@@ -41,6 +42,21 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, "..");
 const AGENT_WEB_GENERATION_TIMEOUT_MS = 60_000;
 
+// Vitest transforms ?raw in its own module graph. Vite must load the sitemap before those transforms exist.
+it(
+  "loads the production Vite config with the sitemap plugin",
+  async () => {
+    const loaded = await loadConfigFromFile(
+      { command: "build", mode: "production" },
+      path.join(rootDir, "vite.config.ts"),
+    );
+    expect(loaded?.config.plugins).toContainEqual(
+      expect.objectContaining({ name: sitemapPlugin().name }),
+    );
+  },
+  AGENT_WEB_GENERATION_TIMEOUT_MS,
+);
+
 describe("docs agent web generation", () => {
   let pages: ReturnType<typeof buildAgentWebPages>;
 
@@ -69,7 +85,12 @@ describe("docs agent web generation", () => {
     }
     for (const { id, slug, app, performance } of benchmarkRows()) {
       const path = "/apps/alternatives/" + slug + "/";
-      expect(index).toContain("(" + path + "#score-" + id + ")");
+      // oracle-change: Reviews are the one destination for the matching editorial and data.
+      const destination =
+        slug === "photoshop"
+          ? "/apps/reviews/" + id + "/"
+          : path + "#score-" + id;
+      expect(index).toContain("(" + destination + ")");
       const scores = byPath
         .get(path)
         ?.markdown?.split("### [" + app + "](")[1]
@@ -78,6 +99,11 @@ describe("docs agent web generation", () => {
       expect(scores?.includes("- Performance · Unscored")).toBe(
         performance === null,
       );
+    }
+    for (const editor of ["photocraft", "compositor"]) {
+      const review = byPath.get("/apps/reviews/" + editor + "/")?.markdown;
+      expect(review).toContain("Open a 340 MB PSD");
+      expect(review).toContain("- Overall · ");
     }
     const pilot = "/apps/alternatives/conductor/";
     expect(index).toContain("](" + pilot + "#opencode-vs-t3-code)");
@@ -520,7 +546,8 @@ describe("docs agent web generation", () => {
       );
       // oracle-change: The English Photoshop guide now compares both editors by name.
       expect(read("llms.txt")).toContain(
-        "[PhotoCraft vs. Photoshop](https://www.agent-native.com/apps/alternatives/photoshop/)",
+        // oracle-change: The guide uses its full 2027 comparison title in the index.
+        "[Best free Photoshop alternatives in 2027](https://www.agent-native.com/apps/alternatives/photoshop/)",
       );
       expect(read("llms-full.txt")).toContain(
         "[PhotoCraft](https://www.agent-native.com/fr-fr/apps/store/photocraft/)",

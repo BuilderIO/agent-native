@@ -7,27 +7,27 @@ export const relatedFeatures: Record<
     "open-psd": [
       "partial",
       "Compositor’s PSD reader decoded 23 of the 26 files. It rejected all three 32-bit files.",
-      "https://github.com/robbietilton/Compositor/blob/cabf6f4beb7b8f447ad19791139629da1f31a6fd/Compositor/IO/PSD/PSDReader.swift#L29-L49",
+      "https://github.com/robbietilton/Compositor/blob/e2b9831308bbfbaa5cd955f1e86c9e56e61139ba/Compositor/IO/PSD/PSDReader.swift#L29-L49",
     ],
     masks: [
       "verified",
       "Compositor imports layer masks and keeps their link settings.",
-      "https://github.com/robbietilton/Compositor/blob/cabf6f4beb7b8f447ad19791139629da1f31a6fd/Compositor/IO/PSD/PSDDocumentBuilder.swift#L113-L115",
+      "https://github.com/robbietilton/Compositor/blob/e2b9831308bbfbaa5cd955f1e86c9e56e61139ba/Compositor/IO/PSD/PSDDocumentBuilder.swift#L113-L115",
     ],
     curves: [
-      "verified",
-      "Compositor reads Curves adjustments as editable layers.",
-      "https://github.com/robbietilton/Compositor/blob/cabf6f4beb7b8f447ad19791139629da1f31a6fd/Compositor/IO/PSD/PSDReader.swift#L526-L558",
+      "partial",
+      "Compositor reads Curves adjustments but leaves adjustment layers out of a PSD export.",
+      "https://github.com/robbietilton/Compositor/blob/e2b9831308bbfbaa5cd955f1e86c9e56e61139ba/Compositor/IO/PSD/PSDWriter.swift#L4-L41",
     ],
     "smart-filters": [
       "missing",
       "Compositor turns imported Smart Objects into pixels.",
-      "https://github.com/robbietilton/Compositor/blob/cabf6f4beb7b8f447ad19791139629da1f31a6fd/Compositor/IO/PSD/PSDDocumentBuilder.swift#L42-L44",
+      "https://github.com/robbietilton/Compositor/blob/e2b9831308bbfbaa5cd955f1e86c9e56e61139ba/Compositor/IO/PSD/PSDDocumentBuilder.swift#L42-L44",
     ],
     history: [
       "partial",
       "Compositor keeps undo history for the current session.",
-      "https://github.com/robbietilton/Compositor/blob/cabf6f4beb7b8f447ad19791139629da1f31a6fd/Compositor/Document/DocumentHistory.swift#L86-L94",
+      "https://github.com/robbietilton/Compositor/blob/e2b9831308bbfbaa5cd955f1e86c9e56e61139ba/Compositor/Document/DocumentHistory.swift#L86-L94",
     ],
     divider: [
       "mod",
@@ -37,7 +37,7 @@ export const relatedFeatures: Record<
     "psd-handoff": [
       "partial",
       "Compositor keeps masks but converts text to pixels on PSD export.",
-      "https://github.com/robbietilton/Compositor/blob/cabf6f4beb7b8f447ad19791139629da1f31a6fd/Compositor/IO/PSD/PSDWriter.swift#L4-L8",
+      "https://github.com/robbietilton/Compositor/blob/e2b9831308bbfbaa5cd955f1e86c9e56e61139ba/Compositor/IO/PSD/PSDWriter.swift#L4-L8",
     ],
     actions: [
       "missing",

@@ -9,6 +9,7 @@ import { useLayoutEffect, useRef } from "react";
 import { Link, useLocation, useNavigate, useSearchParams } from "react-router";
 
 import { useShellSettled } from "../../shell-ready";
+import { buttonClassName } from "../website-redesign/ds/button";
 import { GridInner, PageSection } from "../website-redesign/page-grid";
 import { GuideLinks } from "./store-alternatives";
 import { alternativesForApp } from "./store-alternatives-data";
@@ -28,9 +29,11 @@ import { listingCopy, listingText, useListingCopy } from "./store-listing-copy";
 import { DiscoverMods, ModRows, ModsBrowser, StoreMods } from "./store-mods";
 import { mods, modAppIds, modsForApp } from "./store-mods-data";
 import { StoreActions } from "./store-open";
+import { listingGuides } from "./store-pages";
 import { tint } from "./store-palettes";
 import { StoreDisclaimer } from "./store-parts";
 import { Rail } from "./store-rail";
+import { reviewCopy } from "./store-review-data";
 import { matchesSearch, useModSearch } from "./store-search";
 import { scrollerOf, StoreSectionNav } from "./store-section-nav";
 import { useAppShelves } from "./store-shelf";
@@ -517,9 +520,10 @@ export function AppDetail({ app }: { app: App }) {
   const template = app.url.startsWith("/") ? storePath(app.url) : undefined;
   const legacyUrl = !canOpenInDesktop && !template && app.url;
   const appMods = modsForApp(app.id);
-  const guides = alternativesForApp(app.id);
-  const comparisonGuide = guides.find(
-    (guide) => guide.name === listing?.alternative,
+  const { locale } = useLocale();
+  const { review, comparisonGuide, readingPath, relatedGuides } = listingGuides(
+    app.id,
+    locale,
   );
   // A guide can also cover tools suited to only one part of the workflow.
   const peers = comparisonGuide?.apps.filter(
@@ -527,7 +531,6 @@ export function AppDetail({ app }: { app: App }) {
       peer.id !== app.id &&
       listingCopy(peer.id)?.alternative === comparisonGuide.name,
   );
-  const { locale } = useLocale();
   const customIntro = customizationIntro(app.id, t);
   const editorial = locale === "en-US" ? appDescriptions[app.id] : undefined;
   const highlights =
@@ -623,13 +626,30 @@ export function AppDetail({ app }: { app: App }) {
                     ))}
                   </ul>
                 )}
+                {readingPath && (
+                  <Link
+                    to={storePath(readingPath)}
+                    className={buttonClassName({
+                      variant: "secondary",
+                      className:
+                        "self-start max-w-full whitespace-normal! text-start",
+                    })}
+                  >
+                    {review ? reviewCopy.link : t("store.fullComparison")}
+                    <IconChevronRight
+                      size={16}
+                      className="shrink-0 rtl:rotate-180"
+                      aria-hidden
+                    />
+                  </Link>
+                )}
               </div>
             </Shelf>
           )}
           <StoreMods appId={app.id} />
-          {guides.length > 0 && (
+          {relatedGuides.length > 0 && (
             <Shelf title={t("alternatives.hub")}>
-              <GuideLinks list={guides} />
+              <GuideLinks list={relatedGuides} />
             </Shelf>
           )}
           {comparisonGuide && peers?.length ? (

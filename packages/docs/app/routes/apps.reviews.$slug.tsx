@@ -1,0 +1,60 @@
+import {
+  data,
+  useLoaderData,
+  type LoaderFunctionArgs,
+  type MetaFunction,
+} from "react-router";
+
+import { StoreReview } from "../components/store-site/store-review";
+import { reviewFor } from "../components/store-site/store-review-data";
+import { storeRequestEnabled } from "../components/store-site/store-site-flag";
+import { reviewReport } from "../lib/store-review.server";
+import { SITE_URL, withDefaultSocialImage } from "../seo";
+
+export function loader({
+  params,
+  request,
+}: Pick<LoaderFunctionArgs, "params" | "request">) {
+  const review = reviewFor(params.slug);
+  if (!review || !storeRequestEnabled(request))
+    return data(null, { status: 404 });
+  return reviewReport(review);
+}
+
+export const meta: MetaFunction<typeof loader> = ({ loaderData }) => {
+  if (!loaderData) return [{ name: "robots", content: "noindex" }];
+  const { title, description, path, image, alt, name } = loaderData.review;
+  const url = SITE_URL + path;
+  return withDefaultSocialImage([
+    { title },
+    { name: "description", content: description },
+    { name: "robots", content: "max-image-preview:large" },
+    { property: "og:type", content: "article" },
+    { property: "og:title", content: title },
+    { property: "og:description", content: description },
+    { property: "og:image", content: SITE_URL + image },
+    { property: "og:image:alt", content: alt },
+    {
+      tagName: "link",
+      rel: "alternate",
+      type: "text/markdown",
+      href: url.slice(0, -1) + ".md",
+    },
+    {
+      "script:ld+json": {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        headline: title,
+        description,
+        url,
+        image: SITE_URL + image,
+        about: { "@type": "SoftwareApplication", name },
+      },
+    },
+  ]);
+};
+
+export default function ReviewPage() {
+  const report = useLoaderData<typeof loader>();
+  return report ? <StoreReview {...report} /> : <h1>404</h1>;
+}

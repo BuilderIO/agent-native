@@ -155,6 +155,9 @@ const enUS = {
     cliSetup: "Read the skill and CLI guide",
     cliTerminal: "Terminal",
     cliSkills: "Agent Skills",
+    fullComparison: "Read the full comparison",
+    modsIntro:
+      "Mods let you add features or change how the app looks and works.",
     modsDescription:
       "Find mods by app or task, see what changes and open them in Agent-Native.",
     univerLimit: "This edition of Univer cannot import or export Excel files.",

@@ -107,7 +107,9 @@ export function FeatureCard({
             />
           )}
           {!closeUp && badge && (
-            <div className="absolute -bottom-3 -start-2">{badge}</div>
+            <div className="absolute -bottom-3 -start-2 @max-[500px]:-bottom-8 @max-[500px]:start-0 @max-[500px]:origin-bottom-left @max-[500px]:scale-[0.67]">
+              {badge}
+            </div>
           )}
         </div>
       </div>

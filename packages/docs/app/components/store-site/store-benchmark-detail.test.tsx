@@ -36,6 +36,7 @@ it("moves each old study and its Markdown mirror to its guide before content neg
         ? "#score-" + id
         : "",
   }));
+  studies.push({ segment: "photocraft", slug: "photoshop", hash: "" });
   studies.push({
     segment: "opencode-vs-t3-code",
     slug: "conductor",
@@ -44,8 +45,11 @@ it("moves each old study and its Markdown mirror to its guide before content neg
   for (const { segment, slug, hash } of studies) {
     for (const suffix of ["/", "", ".md"]) {
       const from = "/oss-benchmarks/" + segment + suffix;
-      const to =
-        "/apps/alternatives/" + slug + (suffix === ".md" ? ".md" : "/" + hash);
+      const to = ["compositor", "photocraft"].includes(segment)
+        ? "/apps/reviews/" + segment + (suffix === ".md" ? ".md" : "/")
+        : "/apps/alternatives/" +
+          slug +
+          (suffix === ".md" ? ".md" : "/" + hash);
       expect(nitro.routeRules[from]).toEqual({ redirect: { to, status: 301 } });
       const response = read(from);
       if (!(response instanceof Response))
@@ -109,8 +113,10 @@ it("resolves every ranking to a unique score and the evidence in the shared guid
   }
   const photo = pages.get("photoshop");
   expect(photo).toContain('id="file-compatibility"');
-  expect(photo?.split('id="psd-reader"')[1]).toContain("0.25 ms");
-  expect(photo).toContain("PSD decoder only");
+  // oracle-change: Show full editor timings instead of the decoder microbenchmark.
+  expect(photo).not.toContain('id="psd-reader"');
+  expect(photo).toContain("Open a 340 MB PSD");
+  expect(photo).toContain("Write PNG after Save");
   expect(pages.get("claude-code")).toContain("Scripted CLI speed");
   expect(pages.get("claude-code")).toContain("https://claude.com/");
   expect(pages.get("google-chrome")).toContain(

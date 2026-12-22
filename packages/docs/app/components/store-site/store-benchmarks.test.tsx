@@ -35,6 +35,14 @@ async function showGuide(slug: string) {
   return show(<StoreAlternatives page={page} />);
 }
 
+it("rejects a Photoshop benchmark without a dedicated review", () => {
+  const row = benchmarkRows().find(({ id }) => id === "figcraft");
+  if (!row) throw new Error("Missing FigCraft fixture");
+  expect(() =>
+    show(<StoreBenchmarks rows={[{ ...row, slug: "photoshop" }]} />),
+  ).toThrow("Missing Photoshop review for figcraft");
+});
+
 // oracle-change: Both chart and ranking link to the measured app within a single comparison guide.
 it.each([390, 1440])(
   "links each bar and row directly to its study at %ipx",
@@ -61,7 +69,7 @@ it.each([390, 1440])(
       [
         /^PhotoCraft · /,
         /^PhotoCraft, Adobe Photoshop, Score /,
-        "/apps/alternatives/photoshop/#score-photocraft",
+        "/apps/reviews/photocraft/",
       ],
       [
         /^FigCraft · /,
@@ -130,20 +138,17 @@ it("filters both rankings and links to the coding comparison and methodology", (
   expect(view.queryByRole("link", { name: /^GridCraft/ })).toBeNull();
 });
 
-it("opens the study on the layered photo and keeps the diagnostic and source data accessible", async () => {
+it("opens the study on the landscape and keeps the complete source data accessible", async () => {
   const view = await showGuide("photoshop");
-  // oracle-change: Show the edited community artwork before synthetic fixtures.
+  // oracle-change: Use the mountain image first and keep synthetic fixtures out of the gallery.
   expect(
-    view.container.querySelector("#psd-reeds")?.getAttribute("aria-pressed"),
+    view.container.querySelector("#psd-summit")?.getAttribute("aria-pressed"),
   ).toBe("true");
-  expect(
-    view.container.querySelector("#psd-blend-and-clipping")?.closest("details")
-      ?.open,
-  ).toBe(false);
+  expect(view.container.querySelector("#psd-blend-and-clipping")).toBeNull();
   expect(
     view.container.querySelector('a[href$="/psd/results.csv"]'),
   ).toBeTruthy();
-  expect(view.container.textContent).toContain("blank layer");
+  expect(view.container.textContent).toContain("26 sample files reopened");
   // oracle-change: The full Photoshop study owns the PSD sample captions.
   expect(
     Array.from(
@@ -186,11 +191,18 @@ it("updates the ranking without inventing scores for apps with no weighted evide
   const readings: Record<string, { task: string; time: string }> = {
     wordcraft: { task: "Save the edited DOCX", time: "238.64 ms" },
     openpencil: { task: "Move the rectangle 10 units right", time: "55.22 ms" },
-    compositor: { task: "Duplicate the layer", time: "133.77 ms" },
   };
+  // oracle-change: Both editors have a shared two-task desktop file score.
+  expect(rows.find((r) => r.id === "photocraft")?.performance).toBeCloseTo(
+    67.46,
+    2,
+  );
+  expect(rows.find((r) => r.id === "compositor")?.performance).toBeCloseTo(
+    39.3,
+    1,
+  );
   const held = [
     "figcraft",
-    "photocraft",
     "excalidraw",
     "mermaid",
     "code-server",
@@ -236,7 +248,9 @@ it("updates the ranking without inventing scores for apps with no weighted evide
   for (const row of rows.filter(({ id }) => held.includes(id))) {
     expect(score(row.app)).toBe("—");
   }
-  expect(score("Compositor")).toBe("—");
+  // oracle-change: File task performance is now available even without a compatibility grade.
+  expect(score("Compositor")).toBe("D39.3");
+  expect(score("PhotoCraft")).toBe("C67.5");
   expect(score("Brave")).toBe("A96");
   fireEvent.click(view.getByRole("button", { name: "Reset" }));
   expect(weights()).toEqual([40, 20, 20, 10, 10]);

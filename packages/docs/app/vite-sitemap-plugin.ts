@@ -45,6 +45,7 @@ import {
 import { isRedirectedDocsPath } from "./components/docs-slug-redirects";
 import { methodologyMarkdown } from "./components/store-site/benchmark-methodology";
 import {
+  benchmarkHref,
   benchmarkIndex,
   benchmarkMethodology,
   codingStudy,
@@ -60,9 +61,13 @@ import {
 } from "./components/store-site/store-pages";
 import enUS from "./i18n/en-US";
 import { LEGAL_POLICY_METADATA } from "./legal-policy-list";
-import { buildAlternativesPages } from "./lib/alternatives-pages.server";
+import {
+  buildAlternativesPages,
+  guideScore,
+} from "./lib/alternatives-pages.server";
 import { storeMessages } from "./lib/store-messages.server";
 import { benchmarkRows } from "./lib/store-report.server";
+import { buildReviewPages } from "./lib/store-review.server";
 
 export const SITE_URL = "https://www.agent-native.com";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -800,6 +805,7 @@ function titleFromSlug(slug: string): string {
 
 function benchmarkPages() {
   return [
+    ...buildReviewPages(guideScore, SITE_URL),
     {
       ...benchmarkIndex,
       markdown: [
@@ -808,8 +814,7 @@ function benchmarkPages() {
         benchmarkIndex.description,
         "",
         ...benchmarkRows().map(
-          ({ app, original, slug, id }) =>
-            `- [${app} vs. ${original}](${alternativesPath}${slug}/#score-${id})`,
+          (row) => `- [${row.app} vs. ${row.original}](${benchmarkHref(row)})`,
         ),
         "",
         `- [${benchmarkMethodology.title}](${benchmarkMethodology.path})`,

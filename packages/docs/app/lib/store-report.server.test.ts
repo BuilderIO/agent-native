@@ -86,11 +86,12 @@ it("covers every guide once, including unverified cells and the four pilot matri
     // oracle-change: The four Figma library and collaboration checks reflect the Store builds.
     // oracle-change: Store TextureCraft cannot edit exposed MaterialCraft controls.
     // oracle-change: The standalone HyperFrames CLI render does not verify Store Studio export.
-    supported: 332,
+    // oracle-change: Compositor imports Curves but drops adjustment layers on PSD export.
+    supported: 331,
     // oracle-change: CADCraft rejects DWG. FilmCraft includes the H.264 fix but lacks speech recognition in three guides. Store SoundCraft lacks microphone input.
     // oracle-change: Store NoteCraft’s file picker cannot select a OneNote section for import.
     // oracle-change: Store drawDB lacks live coediting. Only Lucidchart includes it in the original checklist.
-    partial: 57,
+    partial: 58,
     // oracle-change: Importing existing audio and MIDI files does not enable either input.
     // oracle-change: Linked material controls require the desktop MaterialCraft CLI.
     missing: 90,

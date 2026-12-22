@@ -114,11 +114,6 @@
     "note": "Local ComfyUI is free. Cloud GPUs, hosted models and paid APIs can cost extra.",
     "url": "https://github.com/Comfy-Org/ComfyUI"
   },
-  "Compositor": {
-    "label": "Free",
-    "note": "MIT-licensed Mac editor. Build and run locally for free.",
-    "url": "https://github.com/robbietilton/Compositor"
-  },
   "Conductor": {
     "label": "Free",
     "note": "The Mac app is free. Agent subscriptions or API usage are billed separately.",
@@ -378,6 +373,11 @@
     "label": "Free",
     "note": "Open-source desktop app. The code is available under MIT or Apache 2.0.",
     "url": "https://github.com/storytold/pdfcraft#readme"
+  },
+  "Compositor": {
+    "label": "Free",
+    "note": "Open-source editor for Apple silicon Macs running macOS 26 or later.",
+    "url": "https://github.com/robbietilton/Compositor"
   },
   "PhotoCraft": {
     "label": "Free",

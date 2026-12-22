@@ -5,6 +5,8 @@ import {
   storeSocialImageMeta,
   withDefaultSocialImage,
 } from "../../seo";
+import { alternativesPath } from "./store-alternatives-data";
+import { reviewFor } from "./store-review-data";
 
 // English research pages share their metadata with the sitemap and Markdown exports.
 export const benchmarkIndex = {
@@ -20,6 +22,18 @@ export const benchmarkMethodology = {
     "See how we choose tasks, check exported files, measure performance and grade open-source alternatives. Follow the results back to the test files and code.",
 };
 export { codingStudy } from "../../../lib/benchmark-redirects";
+
+export function benchmarkHref(
+  { slug, id }: { slug: string; id: string },
+  guidePath: (path: string) => string = (path) => path,
+) {
+  if (slug === "photoshop") {
+    const review = reviewFor(id);
+    if (!review) throw new Error("Missing Photoshop review for " + id);
+    return review.path;
+  }
+  return guidePath(alternativesPath + slug + "/") + "#score-" + id;
+}
 
 export function benchmarkMeta(page: typeof benchmarkIndex): MetaFunction {
   return ({ loaderData }) => {

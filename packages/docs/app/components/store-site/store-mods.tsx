@@ -159,15 +159,27 @@ export function ModRows({
       to={modHref(path, mod)}
       className="flex min-w-0 scroll-mt-36 items-center gap-3 rounded-xl p-2.5 text-[var(--b-text-primary)] no-underline hover:bg-[var(--b-bg-raised)] hover:no-underline data-[highlighted=true]:bg-[var(--b-bg-raised)] data-[highlighted=true]:outline-2 data-[highlighted=true]:outline-[var(--b-text-primary)] data-[highlighted=true]:outline-solid"
     >
-      <img
-        loading="lazy"
-        decoding="async"
-        width={44}
-        height={44}
-        className="size-11 shrink-0 rounded-xl"
-        src={modIcon(mod)}
-        alt=""
-      />
+      {anchors && modImage(mod) ? (
+        <img
+          loading="lazy"
+          decoding="async"
+          width={160}
+          height={100}
+          className="w-[32%] max-w-40 shrink-0 rounded-lg object-contain"
+          src={modImage(mod)}
+          alt=""
+        />
+      ) : (
+        <img
+          loading="lazy"
+          decoding="async"
+          width={44}
+          height={44}
+          className="size-11 shrink-0 rounded-xl"
+          src={modIcon(mod)}
+          alt=""
+        />
+      )}
       <span className="min-w-0 flex-1">
         <span className="block text-[15px] font-semibold">
           {copy.name(mod.id)}
@@ -527,8 +539,10 @@ const detailPicks = new Set([
 
 export function StoreMods({
   appId,
+  simple = false,
   current,
 }: {
+  simple?: boolean;
   appId: string;
   current?: Mod;
 }) {
@@ -543,7 +557,7 @@ export function StoreMods({
     .sort(
       (a, b) => Number(detailPicks.has(b.id)) - Number(detailPicks.has(a.id)),
     );
-  const promos = candidates.slice(0, 4);
+  const promos = simple ? [] : candidates.slice(0, current ? 4 : 2);
   const compact = list.filter((mod) => !promos.includes(mod));
   return (
     <section id="mods" className="flex scroll-mt-36 flex-col gap-5">
@@ -561,6 +575,11 @@ export function StoreMods({
           <IconArrowRight size={18} aria-hidden className="rtl:rotate-180" />
         </Link>
       </h2>
+      {!current && (
+        <p className="m-0 -mt-2 text-base leading-relaxed text-[var(--b-text-secondary)]">
+          {t("store.modsIntro")}
+        </p>
+      )}
       {promos.length > 0 && <ModPromoGrid list={promos} />}
       {compact.length > 0 && <ModRows list={compact} anchors />}
       <MakeModAction appId={appId} />

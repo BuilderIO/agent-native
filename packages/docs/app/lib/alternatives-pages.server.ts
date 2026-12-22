@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import type { AgentWebPage } from "../../../core/src/agent-web/index";
 import { sitePathForLocale, type DocsLocale } from "../components/docs-locale";
 import {
+  benchmarkHref,
   benchmarkIndex,
   benchmarkMethodology,
   codingStudy,
@@ -11,6 +12,7 @@ import { additionalFeatures } from "../components/store-site/store-additional-fe
 import { alternatives } from "../components/store-site/store-alternatives-data";
 import {
   communitySample,
+  feedbackMarkdown,
   pilotIds,
 } from "../components/store-site/store-community-data";
 import {
@@ -19,6 +21,7 @@ import {
 } from "../components/store-site/store-comparison";
 import { questions } from "../components/store-site/store-comparison-questions";
 import {
+  editorPrice,
   options,
   prices,
   desktopSuites,
@@ -41,7 +44,6 @@ import {
   type Feedback,
   type Trial,
 } from "../components/store-site/store-fieldwork";
-import { decoderMedian } from "../components/store-site/store-file-fidelity";
 import { compatibilityResults } from "../components/store-site/store-file-results";
 import { display, letterGrade } from "../components/store-site/store-grade";
 import {
@@ -70,7 +72,15 @@ import {
   labels,
 } from "../components/store-site/store-photo-report-data";
 import { recommendations } from "../components/store-site/store-recommendations";
+import {
+  reviewCopy,
+  reviews,
+} from "../components/store-site/store-review-data";
 import { benchmarkFields } from "../components/store-site/store-scoring";
+import {
+  colorMarkdown,
+  templateMarkdown,
+} from "../components/store-site/store-template-study-data";
 import {
   comparisonTrial,
   drawings,
@@ -80,7 +90,7 @@ import { storeMessages as messages } from "./store-messages.server";
 import { guideScores } from "./store-report.server";
 
 // The sitemap runs while Vite is loading its config, before ?raw imports are available.
-const { guideScore } = compatibilityResults(
+export const { guideScore } = compatibilityResults(
   readFileSync(
     new URL(
       "../../scripts/store-evidence/fieldwork/office/fidelity/cases.csv",
@@ -101,7 +111,7 @@ const compatibility: Partial<Record<string, string>> = {
   powerpoint:
     "All 40 remaining slide titles across 20 sample decks stayed editable. One link lost its color and one deck displayed boxes for 東京 while preserving the text.",
   photoshop:
-    "PhotoCraft and Photoshop produced 12 pixel-perfect matches among 22 comparable PNG pairs. In 17 pairs, no channel differed by more than 8/255. Photoshop reopened all 26 PSDs with the new layer added in PhotoCraft. All 23 eight-bit files rendered identically in Photoshop before and after. Existing artwork was left untouched.",
+    "PhotoCraft and Photoshop produced 12 pixel-perfect matches among 22 comparable PNG pairs. Five more came close. All 26 files reopened in Photoshop. On two designs we also confirmed that a teammate could reverse changes to existing layers and recover the original image.",
   figma:
     "FigCraft and OpenPencil both opened all 25 files in the command-line test. Only 21 had usable previews for visual comparison. Text on a curve appeared straight in FigCraft.",
 };
@@ -217,7 +227,9 @@ function performance(slug: string, names: readonly string[], trial?: Trial) {
     );
   } else return [];
   return [
-    "## " + (trial?.metric ?? "Performance comparison"),
+    ...(slug === "photoshop"
+      ? []
+      : ["## " + (trial?.metric ?? "Performance comparison")]),
     "",
     ...(singleApp ? [trial.summary, ""] : []),
     ...(lines.some((line) => line.startsWith("- "))
@@ -236,9 +248,15 @@ function pilotFeedback(names: readonly string[]): Feedback[] {
   return names.flatMap((name) => {
     const id = pilotIds[name];
     if (!id) return [];
-    const { sources, href, praise, criticism } = communitySample(id);
+    const sample = communitySample(id);
     return [
-      { name, sources, href, takeaway: praise + " " + criticism, period: "" },
+      {
+        name,
+        sources: sample.sources,
+        href: sample.href,
+        takeaway: feedbackMarkdown(sample),
+        period: "",
+      },
     ];
   });
 }
@@ -283,7 +301,8 @@ export function buildAlternativesPages(
       const reference = slug ? interfaceReferences[slug] : undefined;
       const desktop = slug && desktopSuites[slug];
       const tracker = slug ? additionalFeatures[slug] : undefined;
-      const comparison = choice ?? reading?.comparison;
+      const comparison =
+        slug === "photoshop" ? undefined : (choice ?? reading?.comparison);
       const capture = (label: string, src: string) =>
         link(label, new URL(src, url(path)).href);
       const finding = slug && compatibility[slug];
@@ -297,6 +316,15 @@ export function buildAlternativesPages(
           "",
           description,
           "",
+          ...(slug === "photoshop"
+            ? [
+                ...reviews.map(
+                  (review) =>
+                    link(review.name, url(review.path)) + " · " + review.reason,
+                ),
+                "",
+              ]
+            : []),
           ...(slug
             ? [
                 "## Benchmark scores",
@@ -305,7 +333,15 @@ export function buildAlternativesPages(
                   const { score, values, project, compatibility } =
                     guideScore(row);
                   return [
-                    "### " + link(row.app, url("/apps/store/" + row.id + "/")),
+                    "### " +
+                      link(
+                        row.app,
+                        url(
+                          slug === "photoshop"
+                            ? benchmarkHref(row)
+                            : "/apps/store/" + row.id + "/",
+                        ),
+                      ),
                     "",
                     ...[score, ...values].map((value, i) => {
                       const label =
@@ -422,7 +458,8 @@ export function buildAlternativesPages(
                 "### Price and customization",
                 "",
                 ...names.flatMap((name) => {
-                  const price = prices[name],
+                  const price =
+                      slug === "photoshop" ? editorPrice(name) : prices[name],
                     custom = options[name];
                   return price && custom
                     ? [
@@ -538,6 +575,14 @@ export function buildAlternativesPages(
                       "",
                     ]
                   : []),
+                ...(slug === "photoshop"
+                  ? [
+                      "## Performance",
+                      "",
+                      "The speed grades cover the two tasks all three editors completed on the same file. Photoshop wrote the PNG in about half the time of either alternative. PhotoCraft came close to Photoshop when opening the PSD.",
+                      "",
+                    ]
+                  : []),
                 ...performance(slug, trialNames(fieldwork), fieldwork?.trial),
                 ...(fieldwork?.additionalTrials ?? []).flatMap((t) =>
                   performance(
@@ -587,6 +632,14 @@ export function buildAlternativesPages(
                 "",
               ]
             : []),
+          ...(slug === "photoshop"
+            ? [
+                colorMarkdown("photoshop"),
+                "",
+                templateMarkdown("photoshop"),
+                "",
+              ]
+            : []),
           ...(finding
             ? [
                 "## File compatibility",
@@ -607,6 +660,7 @@ export function buildAlternativesPages(
                         sampleFindings.poster,
                         sample("PhotoCraft", "riviera-editor.webp"),
                         sample("Photoshop", "riviera-photoshop.webp"),
+                        sample("Compositor", "riviera-compositor.webp"),
                         link("Poster results", evidence("photocraft")),
                         "",
                         sampleFindings.photo,
@@ -615,18 +669,7 @@ export function buildAlternativesPages(
                           evidence("psd-import/workflow"),
                         ),
                         "",
-                        sampleFindings.decoder,
-                        ...(decoderMedian()
-                          ? [
-                              `Standalone reader only · ${decoderMedian()} median per decoded file in memory.`,
-                            ]
-                          : []),
-                        link(
-                          "Decoder results",
-                          evidence("psd-import/compositor"),
-                        ),
-                        "",
-                        "Three 32-bit files needed tone mapping and an artboard produced different image sizes. The standalone Compositor decoder read 23 of 26 files.",
+                        "Three 32-bit files and one artboard with a different crop couldn’t be compared.",
                         link(
                           "Per-file data (CSV)",
                           url("/store-preview/samples/psd/results.csv"),
@@ -780,6 +823,19 @@ export function buildAlternativesPages(
               ? [modGuide.example, "", "> " + choice.prompt, ""]
               : []),
           ]),
+          ...(slug === "photoshop" && guide
+            ? [
+                "## " +
+                  store.otherAlternatives.replace("{{product}}", guide.name),
+                "",
+                reviewCopy.outside,
+                "",
+                ...reviewCopy.choices.map(
+                  ([name, href, fit]) => "- " + link(name, href) + " " + fit,
+                ),
+                "",
+              ]
+            : []),
           ...(verdict ? ["## Our recommendation", "", verdict, ""] : []),
           ...(faq?.length
             ? [

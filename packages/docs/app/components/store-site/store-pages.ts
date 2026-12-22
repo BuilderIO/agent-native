@@ -24,6 +24,7 @@ import {
 import { modExample } from "./store-mod-examples";
 import { modName, modSummary } from "./store-mods-copy";
 import { mods, modsForApp, type Mod } from "./store-mods-data";
+import { reviewFor, reviewCopy } from "./store-review-data";
 import type { useStorePath } from "./store-site-flag";
 
 export function modsHubPage(
@@ -61,6 +62,23 @@ export function storeModPage(mod: Mod, copy = enUS.store) {
   const summaries: Partial<Record<Mod["id"], string>> = copy.modSummaries;
   const description = summaries[mod.id] ?? modSummary(mod.id);
   return { path: storeModPath(mod), title, description, name, app, detail };
+}
+
+// English app reviews take precedence over the main comparison. Keep other
+// comparisons in the related section, without repeating the primary link.
+export function listingGuides(appId: string, locale: string) {
+  const guides = alternativesForApp(appId);
+  const review = locale === "en-US" ? reviewFor(appId) : undefined;
+  const alternative = listingCopy(appId)?.alternative;
+  const comparisonGuide = guides.find((guide) => guide.name === alternative);
+  return {
+    review,
+    comparisonGuide,
+    readingPath: review?.path ?? comparisonGuide?.path,
+    relatedGuides: review
+      ? guides
+      : guides.filter((guide) => guide !== comparisonGuide),
+  };
 }
 
 function comparisonLink(
@@ -253,6 +271,10 @@ export function buildStorePages(storeFlag: string | undefined) {
   const pages = storeApps.map((app) => {
     const related = modsForApp(app.id);
     const listing = listingCopy(app.id);
+    const { review, readingPath, relatedGuides } = listingGuides(
+      app.id,
+      "en-US",
+    );
     const { path, title, description } = storeAppPage(app);
     return {
       path,
@@ -270,12 +292,20 @@ export function buildStorePages(storeFlag: string | undefined) {
           (feature) => "- " + feature,
         ),
         "",
+        ...(readingPath
+          ? [
+              "[" +
+                (review ? reviewCopy.link : enUS.store.fullComparison) +
+                "](" +
+                readingPath +
+                ")",
+              "",
+            ]
+          : []),
         ...(related.length
           ? ["## " + enUS.guides.mods, "", ...related.map(modBullet), ""]
           : []),
-        ...alternativesForApp(app.id).map(
-          (guide) => "- " + comparisonLink(guide),
-        ),
+        ...relatedGuides.map((guide) => "- " + comparisonLink(guide)),
         ...(app.source ? [`- [${enUS.store.source}](${app.source})`] : []),
         `- [${isLinuxOnly(app.id) ? enUS.downloadPage.platforms.linux.primary : enUS.store.download}](/download/${storeDownloadHash({ type: "app", id: app.id })})`,
         `- [${enUS.store.all}](/apps/)`,
