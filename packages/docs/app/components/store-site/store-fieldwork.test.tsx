@@ -263,20 +263,7 @@ it("publishes no WordCraft timings on the Word and Google Docs guides", () => {
 
 // oracle-change: The Sibelius comparison covers First only, separate from the full product grid.
 it.each([
-  {
-    slug: "excel",
-    apps: ["Microsoft Excel", "Univer Sheets"],
-    tasks: [
-      {
-        task: "Jump from A1 to A28",
-        values: [expect.closeTo(149.146, 3), expect.closeTo(39.276, 3)],
-      },
-      {
-        task: "Select A2 through A31",
-        values: [expect.closeTo(139.972, 3), expect.closeTo(36.755, 3)],
-      },
-    ],
-  },
+  // oracle-change: The Excel guide dropped its old timings. It has none until the new ones are measured.
   {
     slug: "illustrator",
     apps: ["Adobe Illustrator", "SVG-Edit"],
@@ -324,7 +311,7 @@ it.each([
 );
 
 it.each([
-  "excel",
+  // oracle-change: The Excel guide has no timing section until its new timings are measured.
   "autocad",
   "solidworks",
   "substance-3d-painter",

@@ -15,6 +15,7 @@ import {
 } from "../components/docs-content";
 import {
   DEFAULT_DOCS_LOCALE,
+  DOCS_HOME_SLUG,
   docsPathForSlug,
   docsLocaleFromSegment,
 } from "../components/docs-locale";
@@ -28,7 +29,7 @@ export async function loader({ params }: LoaderFunctionArgs) {
   const slugLocale = docsLocaleFromSegment(slug);
   if (slugLocale) {
     throw withSsrHtmlContentType(
-      redirect(docsPathForSlug("getting-started", slugLocale), 302),
+      redirect(docsPathForSlug(DOCS_HOME_SLUG, slugLocale), 302),
     );
   }
 

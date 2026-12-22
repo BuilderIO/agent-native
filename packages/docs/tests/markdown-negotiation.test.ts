@@ -110,8 +110,6 @@ describe("markdown negotiation edge function", () => {
       "/templates",
       "/templates/*",
       "/:locale/templates/*",
-      "/docs/getting-started",
-      "/:locale/docs/getting-started",
       "/docs/resources",
       "/docs/workspace",
       "/:locale/docs/workspace",
@@ -119,6 +117,8 @@ describe("markdown negotiation edge function", () => {
     ]) {
       expect(config).toContain(`"${redirectPath}"`);
     }
+    // oracle-change: Getting Started is a page again, not a redirect to /docs/.
+    expect(config).not.toContain('"/docs/getting-started"');
   });
 });
 
