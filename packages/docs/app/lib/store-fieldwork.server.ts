@@ -519,8 +519,8 @@ const reports: Partial<Record<string, Report>> = {
         {
           name: "MP4 rendering",
           id: "mp4-rendering",
-          values: ["verified", "missing", "verified"],
-          note: "Both MP4 exports failed in HyperFrames Studio 0.10.42 on a Mac with a fresh Store install. Studio couldn’t download Chrome Headless Shell. The standalone command-line tool produced an MP4. EffectCraft offers H.264 for MP4 and ProRes 4444 for transparent overlays.",
+          values: ["verified", "unknown", "verified"],
+          note: "We couldn’t verify MP4 export in the Store edition of HyperFrames Studio 0.10.42. Both attempts on our Mac stopped before rendering because Studio couldn’t download Chrome Headless Shell. The standalone command-line tool produced an MP4. EffectCraft offers H.264 for MP4 and ProRes 4444 for transparent overlays.",
           sources: [
             "https://helpx.adobe.com/after-effects/desktop/render-and-export/export-h-264-from-the-after-effects/exporting-h264-from-the-after-effects-render-queue.html",
             evidenceUrl.replace(

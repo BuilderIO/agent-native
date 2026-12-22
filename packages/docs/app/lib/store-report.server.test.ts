@@ -37,12 +37,12 @@ it("counts each alternative separately and locates the original on either side o
       (row) => row.id === "open-aep-projects",
     )?.values,
   ).toEqual(["verified", "missing", "partial"]);
-  // oracle-change: Both export controls failed in the clean Mac Store install. Only the separate CLI produced a movie.
+  // oracle-change: Studio stopped at browser setup on both attempts, so MP4 rendering remains unverified.
   expect(
     storeFieldwork("en-US", "after-effects")?.grid?.rows.find(
       (row) => row.id === "mp4-rendering",
     )?.values,
-  ).toEqual(["verified", "missing", "verified"]);
+  ).toEqual(["verified", "unknown", "verified"]);
   // Miro is in the first column. Excalidraw's layout mod is partial.
   expect(comparisons.find((item) => item.slug === "miro")).toMatchObject({
     alternatives: ["Excalidraw", "Mermaid Live Editor"],
@@ -93,9 +93,9 @@ it("covers every guide once, including unverified cells and the four pilot matri
     partial: 57,
     // oracle-change: Importing existing audio and MIDI files does not enable either input.
     // oracle-change: Linked material controls require the desktop MaterialCraft CLI.
-    // oracle-change: The Store edition of HyperFrames failed both MP4 exports on Mac.
-    missing: 91,
-    unknown: 0,
+    missing: 90,
+    // oracle-change: MP4 delivery from the Store edition of HyperFrames remains unverified.
+    unknown: 1,
   });
 });
 
