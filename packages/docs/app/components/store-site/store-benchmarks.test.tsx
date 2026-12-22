@@ -154,7 +154,10 @@ it("opens the study on the landscape and keeps the complete source data accessib
   expect(
     view.container.querySelector('a[href$="/psd/results.csv"]'),
   ).toBeTruthy();
-  expect(view.container.textContent).toContain("26 sample files reopened");
+  // oracle-change: The files were saved again from PhotoCraft's Mac app.
+  expect(view.container.textContent).toContain(
+    "All 26 files we saved in PhotoCraft reopened in Photoshop",
+  );
   // oracle-change: The full Photoshop study owns the PSD sample captions.
   expect(
     Array.from(

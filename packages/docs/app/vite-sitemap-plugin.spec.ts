@@ -134,7 +134,9 @@ describe("docs agent web generation", () => {
     expect(byPath.get("/oss-benchmarks/")?.markdown).toContain(methods);
     expect(study).toContain(methods);
     expect(study).not.toMatch(/5\.59 seconds|1\.42 seconds/);
-    expect(study).toContain("12 pixel-perfect matches");
+    // oracle-change: The study now reports passes in both Mac apps instead of web version matches.
+    expect(study).toContain("17 looked right in PhotoCraft’s Mac app");
+    expect(study).toContain("Compositor 2.1.1 managed nine");
     expect(byPath.get(methods)?.markdown).toContain(
       "scripts/store-evidence/psd-import/README.md",
     );
