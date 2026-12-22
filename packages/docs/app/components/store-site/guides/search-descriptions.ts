@@ -48,7 +48,7 @@ export const searchDescriptions: Partial<Record<string, string>> = {
   gmail:
     "Agent-Native Mail suits people who want their Gmail split into tabs, with an assistant built in. Keep to Gmail if its filters already keep your inbox calm.",
   "google-calendar":
-    "Agent-Native Calendar suits people who want a free desktop app that works with Google Calendar. Keep Google’s booking pages if you charge for appointments.",
+    "Agent-Native Calendar suits people who want a free calendar app that works with Google Calendar. Keep Google’s booking pages if you charge for appointments.",
   "google-chrome":
     "Brave suits people who want ads blocked and most of their extensions kept. Zen suits people with a lot of tabs. Keep Chrome if you rely on Google sync.",
   "google-docs":
