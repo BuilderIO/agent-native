@@ -20,6 +20,7 @@ export default defineAction({
   description:
     "Read the text the comment is on (the Page body, or the Blocks field tab named in `field`) and the exact submitted comment conversation before acting. This starts or resumes a bounded reasoning attempt. If a prior action reports refreshRequired, call this again and reason from this new attempt before publishing.",
   schema: z.object({}),
+  mcpTool: false,
   run: async (_args, ctx) => {
     const request = await requireCommentAiRequest();
     const receipt = serializeCommentAiRequest(request);

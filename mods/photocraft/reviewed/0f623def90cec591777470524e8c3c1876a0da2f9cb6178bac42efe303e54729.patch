@@ -1,0 +1,2255 @@
+diff --git a/apps/photocraft-web/src/web.rs b/apps/photocraft-web/src/web.rs
+index d74cb0a..fabf353 100644
+--- a/apps/photocraft-web/src/web.rs
++++ b/apps/photocraft-web/src/web.rs
+@@ -98,7 +98,7 @@ pub fn start() {
+                     let ctx = cc.egui_ctx.clone();
+                     let wake = wasm_bindgen::closure::Closure::<dyn Fn()>::new(move || ctx.request_repaint());
+                     set_wake(wake.into_js_value());
+-                    PhotocraftApp::setup_context(&cc.egui_ctx, AppTheme::pro());
++                    PhotocraftApp::setup_context(&cc.egui_ctx, AppTheme::darkroom());
+                     let inbox: Inbox = Arc::default();
+                     let place_inbox: PlaceInbox = Arc::default();
+                     let served: Served = Arc::default();
+@@ -121,7 +121,8 @@ pub fn start() {
+                         );
+                     }
+                     listen_pen(&pen_target, app.stylus.feed.clone());
+-                    app.set_theme(&cc.egui_ctx, AppTheme::pro());
++                    app.set_theme(&cc.egui_ctx, AppTheme::darkroom());
++                    open_darkroom_once(&mut app, &cc.egui_ctx);
+                     if let Some(rs) = cc.wgpu_render_state.clone()
+                         && !force_cpu
+                     {
+@@ -799,6 +800,25 @@ fn local_storage() -> Option<web_sys::Storage> {
+     web_sys::window()?.local_storage().ok().flatten()
+ }
+ 
++/// Set once the Darkroom workspace has been shown, so a workspace the user picks after it stays theirs.
++const DARKROOM_SHOWN_KEY: &str = "photocraft.darkroomLayoutShown";
++
++/// The first launch with the Darkroom layout switches to its workspace once; Window › Workspace switches back.
++fn open_darkroom_once(app: &mut photocraft_ui_egui::PhotocraftApp, ctx: &egui::Context) {
++    let Some(storage) = local_storage() else { return };
++    if storage.get_item(DARKROOM_SHOWN_KEY).ok().flatten().is_some() {
++        return;
++    }
++    match photocraft_ui_egui::menus::invoke(app, ctx, "window.workspace.darkroom", serde_json::json!({})) {
++        Ok(_) => {
++            app.ui.layers_settings.show_filters = false;
++            photocraft_ui_egui::layers_panel_ui::persist_options(app);
++            let _ = storage.set_item(DARKROOM_SHOWN_KEY, "1");
++        }
++        Err(error) => log::warn!("photocraft-web: Darkroom workspace: {error}"),
++    }
++}
++
+ fn stored_preferences() -> Option<String> {
+     local_storage()?.get_item(PREFS_KEY).ok().flatten()
+ }
+diff --git a/crates/ui-egui/src/app/commands.rs b/crates/ui-egui/src/app/commands.rs
+index 1ad02cf..c610700 100644
+--- a/crates/ui-egui/src/app/commands.rs
++++ b/crates/ui-egui/src/app/commands.rs
+@@ -549,14 +549,17 @@ impl PhotocraftApp {
+             }
+         }
+         // A new document opens on a zoom stop below its fit only in a docked tab (#17927); one that opens in a floating
+-        // window keeps the exact fit it had.
++        // window keeps the exact fit it had. In Darkroom, open edge-to-edge so art fills underneath the floating chrome.
++        let darkroom_workspace = self.workspaces.set.current == "darkroom";
+         for (i, id) in ids.iter().enumerate() {
+-            if !self.view_docs.contains(id)
+-                && crate::view_cmds::document_is_floating(self, *id)
+-                && self.ui.views[i].pending == [craft::ui::canvas::ViewRequest::Open]
+-            {
+-                self.ui.views[i].clear_pending();
+-                self.ui.views[i].place(craft::ui::canvas::ViewCommands::FitOnScreen);
++            if !self.view_docs.contains(id) && self.ui.views[i].pending == [craft::ui::canvas::ViewRequest::Open] {
++                if darkroom_workspace && !crate::view_cmds::document_is_floating(self, *id) {
++                    self.ui.views[i].clear_pending();
++                    self.ui.views[i].place(craft::ui::canvas::ViewCommands::FillScreen);
++                } else if crate::view_cmds::document_is_floating(self, *id) {
++                    self.ui.views[i].clear_pending();
++                    self.ui.views[i].place(craft::ui::canvas::ViewCommands::FitOnScreen);
++                }
+             }
+         }
+         self.canvases.retain(|(doc, _), _| ids.contains(doc));
+diff --git a/crates/ui-egui/src/app/frame.rs b/crates/ui-egui/src/app/frame.rs
+index 02babef..940a139 100644
+--- a/crates/ui-egui/src/app/frame.rs
++++ b/crates/ui-egui/src/app/frame.rs
+@@ -239,6 +239,7 @@ impl PhotocraftApp {
+             self.ui.tool_preset_picker = false;
+         }
+         let shell_status = status_bar && !home && panels::status_bar::uses_shell_slot(self);
++        let darkroom = panels::darkroom::is_active(self, home);
+         let window_title = panels::title_bar::window_title(self);
+         let auto_show_hidden_panels = self.session.prefs().workspace.auto_show_hidden_panels;
+         // The shell binds a copy of the mode, since `show` takes the app too; the copy goes back
+@@ -259,10 +260,10 @@ impl PhotocraftApp {
+             // short pause, and hides it a moment after the pointer leaves.
+             .edge_reveal(auto_show_hidden_panels)
+             .delay_side_reveal(true)
+-            .title_bar_if(menu_bar, |app| Some(panels::region_versions::title_bar(app)), |ui, _cx, app| panels::title_bar(app, ui))
+-            .options_bar(options_bar && !home, |app| Some(panels::region_versions::options_bar(app)), |ui, _cx, app| panels::options_bar(app, ui))
++            .title_bar_if(menu_bar && !darkroom, |app| Some(panels::region_versions::title_bar(app)), |ui, _cx, app| panels::title_bar(app, ui))
++            .options_bar(options_bar && !home && !darkroom, |app| Some(panels::region_versions::options_bar(app)), |ui, _cx, app| panels::options_bar(app, ui))
+             .options_bar_layout(|app| Some(panels::region_versions::options_bar_layout(app)))
+-            .status(shell_status, |app| Some(panels::region_versions::status_bar(app)), |ui, _cx, app| panels::status_bar(app, ui))
++            .status(shell_status && !darkroom, |app| Some(panels::region_versions::status_bar(app)), |ui, _cx, app| panels::status_bar(app, ui))
+             .body(|ui, cx, app| {
+                 // The body runs every pass; the dock's columns and the document area replay while their versions hold.
+                 canvas::document_area::each_pass(app, ui.ctx());
+@@ -271,7 +272,11 @@ impl PhotocraftApp {
+                 } else {
+                     // Shift+Tab hides the panels and keeps the tools: the toolbar is a panel of the dock.
+                     let panels_hidden = cx.shell().is_some_and(|shell| shell.panels_hidden());
+-                    crate::panel_docking::show(app, ui, panels_hidden);
++                    if panels::darkroom::is_active(app, false) {
++                        panels::darkroom::show(app, ui, panels_hidden);
++                    } else {
++                        crate::panel_docking::show(app, ui, panels_hidden);
++                    }
+                 }
+                 notices::show(app, ui);
+                 smart_svg_ui::host(app, &ui.ctx().clone());
+diff --git a/crates/ui-egui/src/canvas/document_area.rs b/crates/ui-egui/src/canvas/document_area.rs
+index 2ef10be..fa81d82 100644
+--- a/crates/ui-egui/src/canvas/document_area.rs
++++ b/crates/ui-egui/src/canvas/document_area.rs
+@@ -211,7 +211,8 @@ fn documents(app: &mut PhotocraftApp, ui: &mut egui::Ui) {
+     app.dock_drop_rect = Some(Rect::from_min_size(area.min, egui::vec2(area.width(), DOCK_BAND.min(area.height()))));
+     // Files opening in the background (#210) have tabs before they have documents.
+     let opening = !app.jobs.opens.is_empty();
+-    let has_tabs = opening || app.ui.document_windows.docked.iter().any(|group| !group.documents.is_empty());
++    let darkroom = crate::panels::darkroom::is_active(app, false);
++    let has_tabs = opening || (!darkroom && app.ui.document_windows.docked.iter().any(|group| !group.documents.is_empty()));
+     // The tabs region and the document run one after the other inside `show`, each with the app to itself.
+     let out = {
+         let shared = RefCell::new(&mut *app);
+diff --git a/crates/ui-egui/src/canvas/document_display.rs b/crates/ui-egui/src/canvas/document_display.rs
+index cdc80d3..ab6e74e 100644
+--- a/crates/ui-egui/src/canvas/document_display.rs
++++ b/crates/ui-egui/src/canvas/document_display.rs
+@@ -196,7 +196,11 @@ const FIT_MARGIN_BITMAP_PX: f32 = 10.0;
+ /// How thick the scroll bars along the canvas's bottom and right edges are, in points; 0 when the screen mode hides
+ /// them. Document chrome draws them `size.icon.md` thick, with no margin.
+ pub(crate) fn scroll_bar_thickness(app: &PhotocraftApp, ui: &egui::Ui) -> f32 {
+-    if app.ui.view.hides_chrome() { 0.0 } else { craft::ui::runtime::env::Env::of(ui).tokens.tokens().size.icon.md }
++    if app.ui.view.hides_chrome() || crate::panels::darkroom::is_active(app, false) {
++        0.0
++    } else {
++        craft::ui::runtime::env::Env::of(ui).tokens.tokens().size.icon.md
++    }
+ }
+ 
+ /// What the view commands fit and fill: the document, its artboard (the active board, else the last, production's
+@@ -716,7 +720,8 @@ fn canvas_controls(
+     // The task bars float above everything, so they stay inside the canvas short of the scroll bars: a bar that slides
+     // over a crop frame larger than the view would otherwise sit on the horizontal bar and take its presses (#16231).
+     let mut bar_area = rect;
+-    if !app.ui.view.hides_chrome() {
++    let darkroom = crate::panels::darkroom::is_active(app, false);
++    if !app.ui.view.hides_chrome() && !darkroom {
+         let thickness = scroll_bar_thickness(app, ui);
+         bar_area.max -= egui::vec2(thickness, thickness);
+         let size = app.session.documents()[host.idx].doc.size;
+@@ -743,7 +748,7 @@ fn canvas_controls(
+         }
+         drawn |= crate::frame_tool::task_bar::show(ui, app, bar_area);
+         // The image bar is the fallback: a pass where another bar drew (one that ended in it, say) shows none.
+-        if !drawn {
++        if !drawn && !darkroom {
+             crate::tools::place_action_bar::draw(app, ui, bar_area);
+         }
+     }
+diff --git a/crates/ui-egui/src/menu_catalog.rs b/crates/ui-egui/src/menu_catalog.rs
+index 179332f..68eed8a 100644
+--- a/crates/ui-egui/src/menu_catalog.rs
++++ b/crates/ui-egui/src/menu_catalog.rs
+@@ -776,6 +776,7 @@ pub static CATALOG: &[(&[&str], &str, Option<&str>, &str)] = &[
+     (&["Window", "Arrange"], "---", None, "---"),
+     (&["Window", "Arrange"], "New Window", None, "window.arrange.newWindowForDocument"),
+     (&["Window", "Workspace"], "Essentials", None, "window.workspace.essentials"),
++    (&["Window", "Workspace"], "Darkroom", None, "window.workspace.darkroom"),
+     (&["Window", "Workspace"], "Photography", None, "window.workspace.photography"),
+     (&["Window", "Workspace"], "Painting", None, "window.workspace.painting"),
+     (&["Window", "Workspace"], "Pixel Art", None, "window.workspace.pixelArt"),
+diff --git a/crates/ui-egui/src/menus/workspace_ui.rs b/crates/ui-egui/src/menus/workspace_ui.rs
+index df23dbc..2e078f8 100644
+--- a/crates/ui-egui/src/menus/workspace_ui.rs
++++ b/crates/ui-egui/src/menus/workspace_ui.rs
+@@ -48,8 +48,9 @@ pub struct Workspaces {
+ }
+ 
+ /// The built-in workspaces as (id, English name), in menu order (the catalog's Window › Workspace rows).
+-const BUILTIN: [(&str, &str); 6] = [
++const BUILTIN: [(&str, &str); 7] = [
+     ("essentials", "Essentials"),
++    ("darkroom", "Darkroom"),
+     ("photography", "Photography"),
+     ("painting", "Painting"),
+     ("pixelArt", "Pixel Art"),
+diff --git a/crates/ui-egui/src/options_bar_workspace_switcher_tests.rs b/crates/ui-egui/src/options_bar_workspace_switcher_tests.rs
+index d71b1fb..0630284 100644
+--- a/crates/ui-egui/src/options_bar_workspace_switcher_tests.rs
++++ b/crates/ui-egui/src/options_bar_workspace_switcher_tests.rs
+@@ -98,7 +98,7 @@ fn the_menu_lists_the_built_in_workspaces_sorted_then_reset_new_and_delete() {
+     let rows = menu_rows(&h);
+     assert_eq!(
+         names(&rows),
+-        ["Essentials", "Graphic and Web", "Motion", "Painting", "Photography", "Pixel Art", "Reset Essentials", "New Workspace…", "Delete Workspace…"],
++        ["Darkroom", "Essentials", "Graphic and Web", "Motion", "Painting", "Photography", "Pixel Art", "Reset Essentials", "New Workspace…", "Delete Workspace…"],
+         "{rows:?}"
+     );
+     let checked: Vec<&str> = rows.iter().filter(|(_, on, _)| *on).map(|(n, ..)| n.as_str()).collect();
+diff --git a/crates/ui-egui/src/panels.rs b/crates/ui-egui/src/panels.rs
+index 5cbc3de..5b01cba 100644
+--- a/crates/ui-egui/src/panels.rs
++++ b/crates/ui-egui/src/panels.rs
+@@ -38,6 +38,7 @@ pub(crate) mod color;
+ pub mod color_hud;
+ pub mod color_panel_ui;
+ pub mod comps_ui;
++pub(crate) mod darkroom;
+ pub mod doc_props_ui;
+ pub mod histogram_panel;
+ pub(crate) mod history;
+diff --git a/crates/ui-egui/src/panels/darkroom.rs b/crates/ui-egui/src/panels/darkroom.rs
+new file mode 100644
+index 0000000..781cfde
+--- /dev/null
++++ b/crates/ui-egui/src/panels/darkroom.rs
+@@ -0,0 +1,1590 @@
++//! Darkroom floating canvas shell: edge-to-edge art underneath a compact 1-row dark header,
++//! a thin translucent info bar, floating rounded translucent Layers and Color Adjustments cards,
++//! and a separate narrow one-column tool rail at the far right.
++
++use craft::ui::contract::{Scroll, ShowContainer as _, ThemeScope};
++use craft::ui::layout_components::Stack;
++use egui::{Align, Color32, CornerRadius, FontId, Frame, Id, Layout as EguiLayout, Margin, Order, Rect, RichText, Sense, Shadow, Stroke, StrokeKind, Ui, pos2, vec2};
++use photocraft_color::{ColorMode, SampleType};
++use photocraft_doc::adjust::ToneSpace;
++use photocraft_doc::{Adjustment, LayerContent, LayerId};
++use serde_json::json;
++
++use crate::PhotocraftApp;
++use crate::theme::{darkroom_card_theme_def, medium, semibold};
++use crate::tone::{self, HistSource};
++
++/// Compact single-row dark header height.
++pub(crate) const HEADER_HEIGHT: f32 = 40.0;
++/// Thin translucent info bar height.
++pub(crate) const INFO_BAR_HEIGHT: f32 = 22.0;
++/// Outer inset around floating cards and gap between cards.
++pub(crate) const CARD_INSET: f32 = 7.0;
++/// Keep the shared Layers panel wide enough for the lock buttons and Fill control.
++pub(crate) const LAYERS_WIDTH: f32 = 234.0;
++/// Right Color Adjustments / inspector card target width at reference size (1303×818).
++pub(crate) const INSPECTOR_WIDTH: f32 = 236.0;
++/// Separate narrow single-column tool rail width at the far right.
++pub(crate) const TOOL_RAIL_WIDTH: f32 = 38.0;
++/// Corner radius for floating panel cards.
++const CARD_RADIUS: f32 = 14.0;
++const TWO_PANELS_WIDTH: f32 = 780.0;
++const COMMENTS_WIDTH: f32 = 306.0;
++const COMMENTS_TAB: &str = "layerCommentsTab";
++/// Corner radius for the far-right floating tool pill.
++const RAIL_RADIUS: f32 = 19.0;
++
++const PINK: Color32 = Color32::from_rgb(240, 78, 126);
++const HEADER_BG: Color32 = Color32::from_rgb(31, 32, 36);
++const HEADER_BORDER: Color32 = Color32::from_rgb(52, 53, 60);
++const PILL_BG: Color32 = Color32::from_rgb(47, 48, 55);
++const PILL_BORDER: Color32 = Color32::from_rgba_premultiplied(255, 255, 255, 28);
++const TEXT_PRIMARY: Color32 = Color32::from_rgb(244, 244, 248);
++const TEXT_MUTED: Color32 = Color32::from_rgb(196, 198, 208);
++const TEXT_FAINT: Color32 = Color32::from_rgb(154, 156, 168);
++
++fn glass_fill() -> Color32 {
++    Color32::from_rgba_unmultiplied(40, 42, 50, 156)
++}
++
++fn glass_subcard() -> Color32 {
++    Color32::from_rgba_unmultiplied(24, 26, 34, 88)
++}
++
++fn glass_border() -> Color32 {
++    Color32::from_rgba_unmultiplied(255, 255, 255, 62)
++}
++
++fn info_glass_fill() -> Color32 {
++    Color32::from_rgba_unmultiplied(32, 36, 46, 118)
++}
++
++/// Whether the Darkroom floating canvas shell owns the main window this pass.
++pub(crate) fn is_active(app: &PhotocraftApp, home: bool) -> bool {
++    !home && !app.ui.view.hides_chrome() && app.workspaces.set.current == "darkroom"
++}
++
++/// Which real PhotoCraft panel the right floating card currently shows.
++#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
++enum RightPane {
++    #[default]
++    Adjustments,
++    Properties,
++    Color,
++    History,
++}
++
++impl RightPane {
++    fn title(self) -> &'static str {
++        match self {
++            RightPane::Adjustments => "Color Adjustments",
++            RightPane::Properties => "Properties",
++            RightPane::Color => "Color",
++            RightPane::History => "History",
++        }
++    }
++}
++
++/// Ephemeral UI state for the Darkroom shell, stored in egui temp data so no app prefs change.
++#[derive(Clone, Debug)]
++struct ShellState {
++    show_layers: bool,
++    show_inspector: bool,
++    right_pane: RightPane,
++    compare_hidden: Vec<LayerId>,
++    selective_on: bool,
++    balance_on: bool,
++    hue_channel: usize,
++    balance_tone: usize,
++}
++
++impl Default for ShellState {
++    fn default() -> Self {
++        Self {
++            show_layers: true,
++            show_inspector: true,
++            right_pane: RightPane::Adjustments,
++            compare_hidden: Vec::new(),
++            selective_on: true,
++            balance_on: true,
++            hue_channel: 0,
++            balance_tone: 1,
++        }
++    }
++}
++
++fn state_id() -> Id {
++    Id::unique("photocraft.darkroom.shell_state")
++}
++
++fn load_state(ctx: &egui::Context) -> ShellState {
++    ctx.data(|d| d.get_temp::<ShellState>(state_id())).unwrap_or_default()
++}
++
++fn store_state(ctx: &egui::Context, state: ShellState) {
++    ctx.data_mut(|d| d.insert_temp(state_id(), state));
++}
++
++/// Computed layout rectangles for the floating Darkroom shell.
++#[derive(Clone, Copy, Debug, PartialEq)]
++pub(crate) struct Geometry {
++    pub header: Rect,
++    pub canvas: Rect,
++    pub info_bar: Rect,
++    pub layers: Option<Rect>,
++    pub inspector: Option<Rect>,
++    pub tool_rail: Rect,
++}
++
++impl Geometry {
++    /// Computes exact rects for reference (1303×818), narrow, and wide viewports.
++    pub(crate) fn compute(area: Rect, show_layers: bool, show_inspector: bool, comments: bool) -> Self {
++        let header = Rect::from_min_max(area.min, pos2(area.max.x, (area.min.y + HEADER_HEIGHT).min(area.max.y)));
++        let canvas = Rect::from_min_max(pos2(area.min.x, header.max.y), area.max);
++        let info_bar = Rect::from_min_max(canvas.min, pos2(canvas.max.x, (canvas.min.y + INFO_BAR_HEIGHT).min(canvas.max.y)));
++
++        let cards_top = (info_bar.max.y + CARD_INSET).min(canvas.max.y);
++        let cards_bottom = (canvas.max.y - CARD_INSET).max(cards_top);
++        let width = area.width();
++
++        let inspector_w = if width >= 1040.0 { INSPECTOR_WIDTH } else { 214.0 };
++
++        let rail_max_x = (area.max.x - CARD_INSET).max(area.min.x);
++        let rail_min_x = (rail_max_x - TOOL_RAIL_WIDTH).max(area.min.x);
++        let tool_rail = Rect::from_min_max(pos2(rail_min_x, cards_top), pos2(rail_max_x, cards_bottom));
++
++        let compact = width < TWO_PANELS_WIDTH;
++        let inspector = (show_inspector && !(compact && comments)).then(|| {
++            let max_x = (tool_rail.min.x - CARD_INSET).max(area.min.x);
++            let min_x = (max_x - inspector_w).max(area.min.x);
++            Rect::from_min_max(pos2(min_x, cards_top), pos2(max_x, cards_bottom))
++        });
++
++        let fits_comments = width >= LAYERS_WIDTH + COMMENTS_WIDTH + TOOL_RAIL_WIDTH + 4.0 * CARD_INSET;
++        let room_for_layers = !compact || (inspector.is_none() && (!comments || fits_comments));
++        let layers = (show_layers && room_for_layers).then(|| {
++            let min_x = area.min.x + CARD_INSET;
++            let max_x = (min_x + LAYERS_WIDTH).min(inspector.map_or(tool_rail.min.x, |r| r.min.x) - CARD_INSET).max(min_x);
++            Rect::from_min_max(pos2(min_x, cards_top), pos2(max_x, cards_bottom))
++        });
++
++        Self { header, canvas, info_bar, layers, inspector, tool_rail }
++    }
++}
++
++/// Renders the full Darkroom floating canvas workspace.
++pub(crate) fn show(app: &mut PhotocraftApp, ui: &mut Ui, panels_hidden: bool) {
++    let ctx = ui.ctx().clone();
++    let mut state = load_state(&ctx);
++    let comments = crate::panel_docking::window_menu_checked(app, COMMENTS_TAB);
++    let geom = Geometry::compute(ui.max_rect(), state.show_layers && !panels_hidden, state.show_inspector && !panels_hidden, comments);
++
++    // 1. Compact single-row dark header at the top edge.
++    ui.scope_builder(egui::UiBuilder::new().max_rect(geom.header), |ui| {
++        ui.shrink_clip_rect(geom.header);
++        show_header(app, ui, &geom, &mut state);
++    });
++
++    // 2. Edge-to-edge canvas filling the entire area underneath the info bar and floating cards.
++    ui.scope_builder(egui::UiBuilder::new().max_rect(geom.canvas), |ui| {
++        ui.shrink_clip_rect(geom.canvas);
++        crate::canvas::document_area(app, ui);
++    });
++
++    // 3. Translucent floating chrome over the canvas (Order::Middle so popups/menus stay above). These are context-level
++    //    areas, so the shell's measuring run of this body must not show them: they would paint twice.
++    if !panels_hidden && !craft::ui::runtime::measure::active(&ctx) {
++        show_info_bar(app, &ctx, geom.info_bar);
++        if let Some(rect) = geom.layers {
++            show_layers_card(app, &ctx, rect);
++        }
++        if let Some(rect) = geom.inspector {
++            show_inspector_card(app, &ctx, rect, &mut state);
++        }
++        show_tool_rail_card(app, &ctx, geom.tool_rail);
++        // Layer comments float beside the Layers card; the docked layout that hosts them elsewhere is not drawn here.
++        if comments {
++            show_comments_card(app, &ctx, comments_card_rect(&geom));
++        }
++    }
++
++    store_state(&ctx, state);
++}
++
++// ----------------------------------------------------------------------------- Top Header
++
++fn show_header(app: &mut PhotocraftApp, ui: &mut Ui, geom: &Geometry, state: &mut ShellState) {
++    let rect = geom.header;
++    let painter = ui.painter();
++    painter.rect_filled(rect, CornerRadius::ZERO, HEADER_BG);
++    painter.line_segment([pos2(rect.min.x, rect.max.y - 0.5), pos2(rect.max.x, rect.max.y - 0.5)], Stroke::new(1.0, HEADER_BORDER));
++
++    let inner = rect.shrink2(vec2(10.0, 5.0));
++    ui.scope_builder(egui::UiBuilder::new().max_rect(inner).layout(EguiLayout::left_to_right(Align::Center)), |ui| {
++        ui.spacing_mut().item_spacing.x = 8.0;
++
++        // Left pill: sidebar toggle + menu chevron.
++        header_pill(ui, |ui| {
++            let toggle = pill_vector_btn(ui, HeaderIcon::Sidebar, geom.layers.is_some(), "Toggle Layers Sidebar");
++            if toggle.clicked() {
++                state.show_layers = geom.layers.is_none();
++                if rect.width() < TWO_PANELS_WIDTH {
++                    state.show_inspector = false;
++                    show_comments(app, false);
++                }
++            }
++            pill_divider(ui);
++            let chevron = pill_vector_btn(ui, HeaderIcon::ChevronDown, false, "App Menu & Workspaces");
++            let menu_id = chevron.id.with("darkroom-app-menu");
++            if chevron.clicked() {
++                egui::Popup::toggle_id(ui.ctx(), menu_id);
++            }
++            egui::Popup::from_response(&chevron)
++                .id(menu_id)
++                .open_memory(None)
++                .close_behavior(egui::PopupCloseBehavior::CloseOnClickOutside)
++                .show(|ui| app_menu_popup(app, ui, state));
++        });
++
++        // Zoom slider pill: − [pink slider + white thumb] +
++        if rect.width() >= 680.0 {
++            header_pill(ui, |ui| {
++                if pill_vector_btn(ui, HeaderIcon::Minus, false, "Zoom Out").clicked() {
++                    let _ = crate::menus::invoke(app, ui.ctx(), "view.zoomOut", json!({}));
++                }
++                header_zoom_slider(app, ui, if rect.width() >= 1000.0 { 96.0 } else { 64.0 });
++                if pill_vector_btn(ui, HeaderIcon::Plus, false, "Zoom In").clicked() {
++                    let _ = crate::menus::invoke(app, ui.ctx(), "view.zoomIn", json!({}));
++                }
++            });
++        }
++
++        // Right-aligned controls.
++        ui.with_layout(EguiLayout::right_to_left(Align::Center), |ui| {
++            ui.spacing_mut().item_spacing.x = 8.0;
++
++            // Right grouped action pill.
++            header_pill(ui, |ui| {
++                // Right-to-left layout: render far-right first.
++                let more = pill_vector_btn(ui, HeaderIcon::More, false, "Workspace & Menus");
++                let more_id = more.id.with("darkroom-more-menu");
++                if more.clicked() {
++                    egui::Popup::toggle_id(ui.ctx(), more_id);
++                }
++                egui::Popup::from_response(&more)
++                    .id(more_id)
++                    .open_memory(None)
++                    .close_behavior(egui::PopupCloseBehavior::CloseOnClickOutside)
++                    .show(|ui| app_menu_popup(app, ui, state));
++
++                if pill_vector_btn(ui, HeaderIcon::Share, false, "Export As…").clicked() {
++                    let _ = crate::menus::invoke(app, ui.ctx(), "file.export.exportAs", json!({}));
++                }
++                let mut select = |ui: &mut Ui, pane: RightPane, icon: Option<HeaderIcon>| {
++                    let active = geom.inspector.is_some() && state.right_pane == pane;
++                    let button = match icon {
++                        Some(icon) => pill_vector_btn(ui, icon, active, pane.title()),
++                        None => header_color_dot(ui, active),
++                    };
++                    if button.clicked() {
++                        state.show_inspector = !active;
++                        state.right_pane = pane;
++                        if rect.width() < TWO_PANELS_WIDTH {
++                            state.show_layers = false;
++                            show_comments(app, false);
++                        }
++                    }
++                };
++                select(ui, RightPane::History, Some(HeaderIcon::History));
++                select(ui, RightPane::Properties, Some(HeaderIcon::Properties));
++                select(ui, RightPane::Adjustments, Some(HeaderIcon::Adjustments));
++                select(ui, RightPane::Color, None);
++            });
++
++            // Small circular Fit / Fill toggle button beside the right pill.
++            let (btn_rect, resp) = ui.allocate_exact_size(vec2(28.0, 28.0), Sense::click());
++            let bg = if resp.hovered() { Color32::from_rgb(62, 64, 73) } else { PILL_BG };
++            ui.painter().circle(btn_rect.center(), 13.5, bg, Stroke::new(1.0, PILL_BORDER));
++            paint_header_icon(ui.painter(), btn_rect.center(), HeaderIcon::FitFill, TEXT_PRIMARY);
++            if resp.on_hover_text("Fill / Fit Screen").clicked() {
++                let _ = crate::menus::invoke(app, ui.ctx(), "view.fillScreen", json!({}));
++            }
++            // The two button groups own their space before either line of the title is laid out.
++            if ui.available_width() > 0.0 {
++                header_doc_title(app, ui);
++            }
++        });
++    });
++}
++
++fn header_pill(ui: &mut Ui, add: impl FnOnce(&mut Ui)) {
++    Frame::new()
++        .fill(PILL_BG)
++        .stroke(Stroke::new(1.0, PILL_BORDER))
++        .corner_radius(CornerRadius::same(13))
++        .inner_margin(Margin::symmetric(6, 2))
++        .show(ui, |ui| {
++            ui.horizontal(|ui| {
++                ui.spacing_mut().item_spacing.x = 2.0;
++                add(ui);
++            });
++        });
++}
++
++fn pill_divider(ui: &mut Ui) {
++    let (r, _) = ui.allocate_exact_size(vec2(5.0, 16.0), Sense::hover());
++    ui.painter().line_segment([pos2(r.center().x, r.min.y + 2.0), pos2(r.center().x, r.max.y - 2.0)], Stroke::new(1.0, Color32::from_rgba_unmultiplied(255, 255, 255, 34)));
++}
++
++#[derive(Clone, Copy)]
++enum HeaderIcon {
++    Sidebar,
++    ChevronDown,
++    Minus,
++    Plus,
++    FitFill,
++    Adjustments,
++    Properties,
++    History,
++    Share,
++    More,
++    Mask,
++    Compare,
++    Close,
++}
++
++fn pill_vector_btn(ui: &mut Ui, icon: HeaderIcon, active: bool, tip: &str) -> egui::Response {
++    let (rect, resp) = ui.allocate_exact_size(vec2(22.0, 22.0), Sense::click());
++    if active {
++        ui.painter().rect_filled(rect, CornerRadius::same(7), Color32::from_rgba_unmultiplied(240, 78, 126, 76));
++    } else if resp.hovered() {
++        ui.painter().rect_filled(rect, CornerRadius::same(7), Color32::from_rgba_unmultiplied(255, 255, 255, 24));
++    }
++    let color = if active { Color32::WHITE } else { TEXT_PRIMARY };
++    paint_header_icon(ui.painter(), rect.center(), icon, color);
++    resp.on_hover_text(tip)
++}
++
++fn paint_header_icon(p: &egui::Painter, c: egui::Pos2, icon: HeaderIcon, color: Color32) {
++    let s = Stroke::new(1.25, color);
++    match icon {
++        HeaderIcon::Sidebar => {
++            let r = Rect::from_center_size(c, vec2(12.5, 9.5));
++            p.rect_stroke(r, CornerRadius::same(2), s, StrokeKind::Inside);
++            p.line_segment([pos2(r.min.x + 4.2, r.min.y + 0.5), pos2(r.min.x + 4.2, r.max.y - 0.5)], s);
++        }
++        HeaderIcon::ChevronDown => {
++            p.line_segment([pos2(c.x - 3.2, c.y - 1.2), pos2(c.x, c.y + 2.0)], s);
++            p.line_segment([pos2(c.x, c.y + 2.0), pos2(c.x + 3.2, c.y - 1.2)], s);
++        }
++        HeaderIcon::Minus => {
++            p.line_segment([pos2(c.x - 3.5, c.y), pos2(c.x + 3.5, c.y)], s);
++        }
++        HeaderIcon::Plus => {
++            p.line_segment([pos2(c.x - 4.0, c.y), pos2(c.x + 4.0, c.y)], s);
++            p.line_segment([pos2(c.x, c.y - 4.0), pos2(c.x, c.y + 4.0)], s);
++        }
++        HeaderIcon::FitFill => {
++            let r = Rect::from_center_size(c, vec2(10.5, 8.5));
++            p.rect_stroke(r, CornerRadius::same(2), s, StrokeKind::Inside);
++            p.rect_filled(r.shrink(2.5), CornerRadius::same(1), color);
++        }
++        HeaderIcon::Adjustments => {
++            p.circle_filled(pos2(c.x - 2.3, c.y - 1.8), 2.7, Color32::from_rgb(245, 92, 102));
++            p.circle_filled(pos2(c.x + 2.3, c.y - 1.8), 2.7, Color32::from_rgb(92, 214, 128));
++            p.circle_filled(pos2(c.x, c.y + 2.2), 2.7, Color32::from_rgb(86, 152, 248));
++        }
++        HeaderIcon::Properties => {
++            for dy in [-3.2, 0.0, 3.2] {
++                p.line_segment([pos2(c.x - 5.0, c.y + dy), pos2(c.x + 5.0, c.y + dy)], s);
++            }
++            p.circle_filled(pos2(c.x - 1.8, c.y - 3.2), 1.6, color);
++            p.circle_filled(pos2(c.x + 2.0, c.y), 1.6, color);
++            p.circle_filled(pos2(c.x - 1.0, c.y + 3.2), 1.6, color);
++        }
++        HeaderIcon::History => {
++            p.circle_stroke(c, 5.2, s);
++            p.line_segment([c, pos2(c.x, c.y - 3.0)], s);
++            p.line_segment([c, pos2(c.x + 2.4, c.y + 1.2)], s);
++        }
++        HeaderIcon::Share => {
++            let box_r = Rect::from_min_max(pos2(c.x - 4.5, c.y - 1.0), pos2(c.x + 4.5, c.y + 5.2));
++            p.rect_stroke(box_r, CornerRadius::same(1), s, StrokeKind::Inside);
++            p.line_segment([pos2(c.x, c.y + 1.5), pos2(c.x, c.y - 5.0)], s);
++            p.line_segment([pos2(c.x - 2.6, c.y - 2.6), pos2(c.x, c.y - 5.2)], s);
++            p.line_segment([pos2(c.x + 2.6, c.y - 2.6), pos2(c.x, c.y - 5.2)], s);
++        }
++        HeaderIcon::More => {
++            for dx in [-4.0, 0.0, 4.0] {
++                p.circle_filled(pos2(c.x + dx, c.y), 1.25, color);
++            }
++        }
++        HeaderIcon::Mask => {
++            let r = Rect::from_center_size(c, vec2(10.5, 10.5));
++            p.rect_stroke(r, CornerRadius::same(2), s, StrokeKind::Inside);
++            p.circle_filled(c, 2.4, color);
++        }
++        HeaderIcon::Compare => {
++            let r = Rect::from_center_size(c, vec2(12.0, 9.0));
++            p.rect_stroke(r, CornerRadius::same(2), s, StrokeKind::Inside);
++            let left = Rect::from_min_max(r.min, pos2(c.x, r.max.y));
++            p.rect_filled(left.shrink(1.5), CornerRadius::same(1), color);
++            p.line_segment([pos2(c.x, r.min.y - 1.5), pos2(c.x, r.max.y + 1.5)], s);
++        }
++        HeaderIcon::Close => {
++            p.line_segment([pos2(c.x - 3.5, c.y - 3.5), pos2(c.x + 3.5, c.y + 3.5)], s);
++            p.line_segment([pos2(c.x - 3.5, c.y + 3.5), pos2(c.x + 3.5, c.y - 3.5)], s);
++        }
++    }
++}
++
++fn header_color_dot(ui: &mut Ui, active: bool) -> egui::Response {
++    let (rect, resp) = ui.allocate_exact_size(vec2(22.0, 22.0), Sense::click());
++    if active {
++        ui.painter().rect_filled(rect, CornerRadius::same(7), Color32::from_rgba_unmultiplied(255, 255, 255, 32));
++    } else if resp.hovered() {
++        ui.painter().rect_filled(rect, CornerRadius::same(7), Color32::from_rgba_unmultiplied(255, 255, 255, 20));
++    }
++    ui.painter().circle_filled(rect.center(), 5.5, Color32::from_rgb(238, 56, 56));
++    resp.on_hover_text("Color Panel")
++}
++
++fn header_zoom_slider(app: &mut PhotocraftApp, ui: &mut Ui, width: f32) {
++    let (rect, resp) = ui.allocate_exact_size(vec2(width, 22.0), Sense::click_and_drag());
++    let zoom = app.current_zoom().clamp(0.1, 8.0);
++    // Log mapping: 0.1..=8.0 -> 0..=1.
++    let min_ln = 0.1_f32.ln();
++    let max_ln = 8.0_f32.ln();
++    let mut t = ((zoom.ln() - min_ln) / (max_ln - min_ln)).clamp(0.0, 1.0);
++
++    if (resp.clicked() || resp.dragged())
++        && let Some(pos) = resp.interact_pointer_pos()
++    {
++        t = ((pos.x - rect.min.x) / rect.width().max(1.0)).clamp(0.0, 1.0);
++        let next_zoom = (min_ln + t * (max_ln - min_ln)).exp();
++        if let Some(i) = app.session.active_index()
++            && let Some(view) = app.ui.views.get_mut(i)
++        {
++            view.zoom = next_zoom;
++        }
++    }
++
++    let cy = rect.center().y;
++    let track = Rect::from_min_max(pos2(rect.min.x + 4.0, cy - 2.0), pos2(rect.max.x - 4.0, cy + 2.0));
++    let thumb_x = track.min.x + t * track.width();
++    let active_track = Rect::from_min_max(track.min, pos2(thumb_x, track.max.y));
++
++    ui.painter().rect_filled(track, CornerRadius::same(2), Color32::from_rgba_unmultiplied(255, 255, 255, 42));
++    ui.painter().rect_filled(active_track, CornerRadius::same(2), PINK);
++    ui.painter().circle(pos2(thumb_x, cy), 5.0, Color32::WHITE, Stroke::new(0.5, Color32::from_black_alpha(90)));
++    resp.on_hover_text(format!("Zoom: {}%", (zoom * 100.0).round() as i32));
++}
++
++fn header_doc_title(app: &PhotocraftApp, ui: &mut Ui) {
++    let (title, subtitle) = match app.session.active() {
++        Some(st) => {
++            let name = st.doc.name.strip_suffix(".png").or_else(|| st.doc.name.strip_suffix(".jpg")).or_else(|| st.doc.name.strip_suffix(".jpeg")).unwrap_or(&st.doc.name).to_owned();
++            let sub = if st.is_dirty() { "Edited".to_owned() } else { format!("{} × {}", st.doc.size.width, st.doc.size.height) };
++            (name, sub)
++        }
++        None => ("PhotoCraft".to_owned(), "Darkroom".to_owned()),
++    };
++    ui.vertical(|ui| {
++        ui.spacing_mut().item_spacing.y = 0.0;
++        ui.add(egui::Label::new(RichText::new(title).font(semibold(12.0)).color(TEXT_PRIMARY)).truncate());
++        ui.add(egui::Label::new(RichText::new(subtitle).font(FontId::proportional(9.5)).color(TEXT_FAINT)).truncate());
++    });
++}
++
++fn menu_row_btn(ui: &mut Ui, label: &str, checked: bool) -> egui::Response {
++    let width = ui.available_width().max(188.0);
++    let (rect, resp) = ui.allocate_exact_size(vec2(width, 23.0), Sense::click());
++    if resp.hovered() {
++        ui.painter().rect_filled(rect, CornerRadius::same(6), Color32::from_rgba_unmultiplied(240, 78, 126, 130));
++    }
++    if checked {
++        ui.painter().text(pos2(rect.min.x + 8.0, rect.center().y), egui::Align2::LEFT_CENTER, "✓", semibold(11.0), TEXT_PRIMARY);
++    }
++    ui.painter().text(
++        pos2(rect.min.x + 22.0, rect.center().y),
++        egui::Align2::LEFT_CENTER,
++        label,
++        FontId::proportional(11.5),
++        TEXT_PRIMARY,
++    );
++    resp
++}
++
++fn app_menu_popup(app: &mut PhotocraftApp, ui: &mut Ui, state: &mut ShellState) {
++    ui.set_width(196.0);
++    let height = (ui.ctx().content_rect().height() - HEADER_HEIGHT - 2.0 * CARD_INSET).max(0.0);
++    ui.set_max_height(height);
++    // Register with the same wheel service as the canvas so only the foreground menu scrolls.
++    Stack::new().fill_width().scroll(Scroll::vertical().overlay().at_rest()).show(ui, |ui, _| app_menu_items(app, ui, state));
++}
++
++fn app_menu_items(app: &mut PhotocraftApp, ui: &mut Ui, state: &mut ShellState) {
++    let ctx = ui.ctx().clone();
++    let menu_item = |app: &mut PhotocraftApp, ui: &mut Ui, label: &str, cmd: &str| {
++        if menu_row_btn(ui, label, false).clicked() {
++            let _ = crate::menus::invoke(app, &ctx, cmd, json!({}));
++            ui.close();
++        }
++    };
++    menu_item(app, ui, "New Document…", "file.new");
++    menu_item(app, ui, "Open…", "file.open");
++    menu_item(app, ui, "Export As…", "file.export.exportAs");
++    ui.separator();
++    menu_item(app, ui, "Undo", "edit.undo");
++    menu_item(app, ui, "Redo", "edit.redo");
++    ui.separator();
++    menu_item(app, ui, "Fill Screen", "view.fillScreen");
++    menu_item(app, ui, "Fit on Screen", "view.fitOnScreen");
++    menu_item(app, ui, "100% Actual Pixels", "view.actualPixels");
++    ui.separator();
++    ui.label(RichText::new("Workspace").font(semibold(10.5)).color(TEXT_FAINT));
++    let entries = crate::workspace_ui::switcher_entries(&app.workspaces.set);
++    let current_cmd = format!("window.workspace.{}", app.workspaces.set.current);
++    for entry in entries {
++        let Some(pick) = entry.value() else {
++            ui.separator();
++            continue;
++        };
++        let cmd = pick.command();
++        if menu_row_btn(ui, entry.label().as_str(), cmd == current_cmd).clicked() {
++            let _ = crate::menus::invoke(app, &ctx, &cmd, json!({}));
++            if cmd == "workspace.reset" {
++                state.show_layers = true;
++                state.show_inspector = true;
++                state.right_pane = RightPane::Adjustments;
++            }
++            ui.close();
++        }
++    }
++}
++
++// ----------------------------------------------------------------------------- Translucent Info Bar
++
++fn show_info_bar(app: &mut PhotocraftApp, ctx: &egui::Context, rect: Rect) {
++    let hover = crate::panels::info::hover_pixel(app);
++    let rgb = hover.and_then(|pt| crate::panels::info::pointer_sample(app, pt));
++    let (r_txt, g_txt, b_txt) = match rgb {
++        Some(c) => (
++            format!("{}", (c[0].clamp(0.0, 1.0) * 255.0).round() as u8),
++            format!("{}", (c[1].clamp(0.0, 1.0) * 255.0).round() as u8),
++            format!("{}", (c[2].clamp(0.0, 1.0) * 255.0).round() as u8),
++        ),
++        None => ("---".into(), "---".into(), "---".into()),
++    };
++    let (cx_txt, cy_txt) = match hover {
++        Some((x, y)) => (fmt_int(x), fmt_int(y)),
++        None => ("---".into(), "---".into()),
++    };
++    let (w, h, dpi, profile, bits) = match app.session.active() {
++        Some(st) => {
++            let mode = match st.doc.mode {
++                ColorMode::Rgb => "sRGB",
++                ColorMode::Cmyk => "CMYK",
++                ColorMode::Grayscale => "Gray",
++                ColorMode::Lab => "Lab",
++                ColorMode::Indexed => "Indexed",
++                ColorMode::Bitmap => "Bitmap",
++                ColorMode::Duotone => "Duotone",
++                ColorMode::Multichannel => "Multichannel",
++            };
++            let bpc = match st.doc.depth {
++                SampleType::U8 => 8,
++                SampleType::U16 => 16,
++                SampleType::F32 => 32,
++            };
++            (st.doc.size.width, st.doc.size.height, st.doc.resolution_dpi.round() as u32, mode, bpc)
++        }
++        None => (0, 0, 72, "sRGB", 8),
++    };
++
++    egui::Area::new(Id::unique("darkroom-info-bar"))
++        .order(Order::Middle)
++        .interactable(false)
++        .constrain(false)
++        .default_size(rect.size())
++        .fixed_pos(rect.min)
++        .show(ctx, |ui| {
++            ui.set_min_size(rect.size());
++            ui.set_max_size(rect.size());
++            let painter = ui.painter();
++            painter.rect_filled(rect, CornerRadius::ZERO, info_glass_fill());
++            painter.line_segment(
++                [pos2(rect.min.x, rect.max.y - 0.5), pos2(rect.max.x, rect.max.y - 0.5)],
++                Stroke::new(0.5, Color32::from_rgba_unmultiplied(255, 255, 255, 44)),
++            );
++
++            let inner = rect.shrink2(vec2(12.0, 0.0));
++            ui.scope_builder(egui::UiBuilder::new().max_rect(inner).layout(EguiLayout::left_to_right(Align::Center)), |ui| {
++                ui.spacing_mut().item_spacing.x = 14.0;
++                let font = FontId::proportional(10.5);
++                let bright = Color32::from_rgb(245, 246, 250);
++                ui.label(RichText::new(format!("R: {r_txt:>3}   G: {g_txt:>3}   B: {b_txt:>3}")).font(FontId::monospace(10.5)).color(bright));
++                if rect.width() >= 580.0 {
++                    ui.label(RichText::new(format!("Cursor Position  x: {cx_txt:>wx$}   y: {cy_txt:>wy$}", wx = fmt_int(w as i32).len().max(3), wy = fmt_int(h as i32).len().max(3))).font(FontId::monospace(10.5)).color(bright));
++                }
++                if rect.width() >= 980.0 && w > 0 {
++                    ui.label(RichText::new(format!("Width: {}   Height: {}", fmt_int(w as i32), fmt_int(h as i32))).font(font.clone()).color(bright));
++                }
++                ui.with_layout(EguiLayout::right_to_left(Align::Center), |ui| {
++                    ui.spacing_mut().item_spacing.x = 16.0;
++                    if w > 0 {
++                        ui.label(RichText::new(format!("{w} × {h}  {dpi} dpi")).font(font.clone()).color(bright));
++                    }
++                    if rect.width() >= 760.0 {
++                        ui.label(RichText::new(format!("{bits} bits per channel")).font(font.clone()).color(bright));
++                    }
++                    if rect.width() >= 880.0 {
++                        ui.label(RichText::new(profile).font(font).color(bright));
++                    }
++                });
++            });
++        });
++}
++
++fn fmt_int(n: i32) -> String {
++    let neg = n < 0;
++    let s = n.unsigned_abs().to_string();
++    let mut out = String::with_capacity(s.len() + 4);
++    for (i, ch) in s.chars().rev().enumerate() {
++        if i > 0 && i % 3 == 0 {
++            out.push(',');
++        }
++        out.push(ch);
++    }
++    if neg {
++        out.push('-');
++    }
++    out.chars().rev().collect()
++}
++
++// ----------------------------------------------------------------------------- Floating Glass Shell Helper
++
++fn paint_glass_card(ui: &Ui, rect: Rect, radius: f32) {
++    let cr = CornerRadius::same(radius.round() as u8);
++    let shadow = Shadow { offset: [0, 8], blur: 22, spread: 0, color: Color32::from_black_alpha(92) };
++    ui.painter().add(shadow.as_shape(rect, cr));
++    ui.painter().rect_filled(rect, cr, glass_fill());
++    // Subtle top specular highlight for macOS frosted depth.
++    let sheen = Rect::from_min_max(pos2(rect.min.x + 1.0, rect.min.y + 1.0), pos2(rect.max.x - 1.0, (rect.min.y + 26.0).min(rect.max.y)));
++    ui.painter().rect_filled(sheen, cr, Color32::from_rgba_unmultiplied(255, 255, 255, 10));
++    ui.painter().rect_stroke(rect, cr, Stroke::new(1.0, glass_border()), StrokeKind::Inside);
++}
++
++fn floating_card_area(ctx: &egui::Context, id: &str, rect: Rect, radius: f32, body: impl FnOnce(&mut Ui)) {
++    egui::Area::new(Id::unique(id))
++        .order(Order::Middle)
++        .interactable(true)
++        .constrain(false)
++        .default_size(rect.size())
++        .fixed_pos(rect.min)
++        .sense(Sense::click_and_drag())
++        .show(ctx, |ui| {
++            ui.set_min_size(rect.size());
++            ui.set_max_size(rect.size());
++            paint_glass_card(ui, rect, radius);
++            ui.scope_builder(egui::UiBuilder::new().max_rect(rect), |ui| {
++                ui.shrink_clip_rect(rect);
++                body(ui);
++            });
++        });
++}
++
++fn card_icon_btn(ui: &mut Ui, icon: HeaderIcon, tip: &str) -> egui::Response {
++    let (r, resp) = ui.allocate_exact_size(vec2(20.0, 20.0), Sense::click());
++    if resp.hovered() {
++        ui.painter().rect_filled(r, CornerRadius::same(6), Color32::from_rgba_unmultiplied(255, 255, 255, 24));
++    }
++    paint_header_icon(ui.painter(), r.center(), icon, TEXT_PRIMARY);
++    resp.on_hover_text(tip)
++}
++
++// ----------------------------------------------------------------------------- Left Floating Layers Card
++
++fn show_layers_card(app: &mut PhotocraftApp, ctx: &egui::Context, rect: Rect) {
++    floating_card_area(ctx, "darkroom-layers-card", rect, CARD_RADIUS, |ui| {
++        let header_rect = Rect::from_min_max(rect.min, pos2(rect.max.x, rect.min.y + 32.0));
++        ui.scope_builder(
++            egui::UiBuilder::new().max_rect(header_rect.shrink2(vec2(12.0, 4.0))).layout(EguiLayout::left_to_right(Align::Center)),
++            |ui| {
++                ui.label(RichText::new("Layers").font(semibold(12.5)).color(TEXT_PRIMARY));
++                ui.with_layout(EguiLayout::right_to_left(Align::Center), |ui| {
++                    ui.spacing_mut().item_spacing.x = 4.0;
++                    let more = card_icon_btn(ui, HeaderIcon::More, "Layers Options");
++                    let more_id = more.id.with("layers-more");
++                    if more.clicked() {
++                        egui::Popup::toggle_id(ui.ctx(), more_id);
++                    }
++                    egui::Popup::from_response(&more)
++                        .id(more_id)
++                        .open_memory(None)
++                        .close_behavior(egui::PopupCloseBehavior::CloseOnClickOutside)
++                        .show(|ui| layers_card_menu(app, ui));
++
++                    if card_icon_btn(ui, HeaderIcon::Mask, "Add Layer Mask").clicked() {
++                        let _ = crate::menus::invoke(app, ui.ctx(), "layer.layerMask.revealAll", json!({}));
++                    }
++                    if card_icon_btn(ui, HeaderIcon::Plus, "New Layer").clicked() {
++                        let _ = crate::menus::invoke(app, ui.ctx(), "layer.new.layer", json!({}));
++                    }
++                });
++            },
++        );
++
++        let body_rect = Rect::from_min_max(pos2(rect.min.x + 4.0, header_rect.max.y), pos2(rect.max.x - 4.0, rect.max.y - 6.0));
++        ui.scope_builder(egui::UiBuilder::new().max_rect(body_rect), |ui| {
++            ui.shrink_clip_rect(body_rect);
++            let scope = ThemeScope::new().theme(darkroom_card_theme_def());
++            Stack::new().fill().theme(scope).show(ui, |ui, _| {
++                crate::panels::layers::layers(app, ui);
++            });
++        });
++    });
++}
++
++// The card mirrors the native Comments tab. Selecting Layers keeps the tab in its group.
++fn show_comments(app: &mut PhotocraftApp, show: bool) {
++    if show != crate::panel_docking::window_menu_checked(app, COMMENTS_TAB) {
++        let tab = if show { COMMENTS_TAB } else { "layers" };
++        let _ = crate::panel_docking::show_panel(app, tab, Some(true));
++    }
++}
++
++/// Place the Comments card beside Layers when space allows, clear of the inspector and tool rail.
++fn comments_card_rect(geom: &Geometry) -> Rect {
++    let left = geom.layers.map_or(geom.canvas.min.x + CARD_INSET, |r| r.max.x + CARD_INSET);
++    let top = geom.info_bar.max.y + CARD_INSET;
++    let right = (left + COMMENTS_WIDTH).min(geom.inspector.unwrap_or(geom.tool_rail).min.x - CARD_INSET).max(left);
++    let bottom = (top + 452.0).min(geom.canvas.max.y - CARD_INSET).max(top);
++    Rect::from_min_max(pos2(left, top), pos2(right, bottom))
++}
++
++fn show_comments_card(app: &mut PhotocraftApp, ctx: &egui::Context, rect: Rect) {
++    floating_card_area(ctx, "darkroom-comments-card", rect, CARD_RADIUS, |ui| {
++        let header_rect = Rect::from_min_max(rect.min, pos2(rect.max.x, rect.min.y + 32.0));
++        ui.scope_builder(
++            egui::UiBuilder::new().max_rect(header_rect.shrink2(vec2(12.0, 4.0))).layout(EguiLayout::left_to_right(Align::Center)),
++            |ui| {
++                ui.label(RichText::new("Comments").font(semibold(12.5)).color(TEXT_PRIMARY));
++                ui.with_layout(EguiLayout::right_to_left(Align::Center), |ui| {
++                    if card_icon_btn(ui, HeaderIcon::Close, "Close Comments").clicked() {
++                        show_comments(app, false);
++                    }
++                });
++            },
++        );
++
++        let body_rect = Rect::from_min_max(pos2(rect.min.x + 4.0, header_rect.max.y), pos2(rect.max.x - 4.0, rect.max.y - 6.0));
++        ui.scope_builder(egui::UiBuilder::new().max_rect(body_rect), |ui| {
++            ui.shrink_clip_rect(body_rect);
++            let scope = ThemeScope::new().theme(darkroom_card_theme_def());
++            Stack::new().fill().theme(scope).show(ui, |ui, _| {
++                crate::panel_docking::body(app, ui, COMMENTS_TAB);
++            });
++        });
++    });
++}
++
++fn layers_card_menu(app: &mut PhotocraftApp, ui: &mut Ui) {
++    let ctx = ui.ctx().clone();
++    let filters = app.ui.layers_settings.show_filters;
++    if menu_row_btn(ui, "Show Filter Bar", filters).clicked() {
++        app.ui.layers_settings.show_filters = !filters;
++        crate::layers_panel_ui::persist_options(app);
++        ui.close();
++    }
++    if app.services.send_note.is_some() && app.session.active().and_then(|st| st.active_layer()).is_some() {
++        let comments_open = crate::panel_docking::window_menu_checked(app, COMMENTS_TAB);
++        if menu_row_btn(ui, "Layer Comments", comments_open).clicked() {
++            show_comments(app, !comments_open);
++            ui.close();
++        }
++    }
++    ui.separator();
++    for (label, cmd) in [
++        ("New Layer", "layer.new.layer"),
++        ("Duplicate Layer", "layer.duplicate"),
++        ("Add Hue/Saturation Layer", "layer.newAdjustmentLayer.hueSaturation"),
++        ("Add Color Balance Layer", "layer.newAdjustmentLayer.colorBalance"),
++        ("Merge Visible", "layer.mergeVisible"),
++        ("Flatten Image", "layer.flattenImage"),
++    ] {
++        if menu_row_btn(ui, label, false).clicked() {
++            let _ = crate::menus::invoke(app, &ctx, cmd, json!({}));
++            ui.close();
++        }
++    }
++}
++
++// ----------------------------------------------------------------------------- Right Floating Color Adjustments / Inspector Card
++
++fn show_inspector_card(app: &mut PhotocraftApp, ctx: &egui::Context, rect: Rect, state: &mut ShellState) {
++    floating_card_area(ctx, "darkroom-inspector-card", rect, CARD_RADIUS, |ui| {
++        let header_rect = Rect::from_min_max(rect.min, pos2(rect.max.x, rect.min.y + 32.0));
++        ui.scope_builder(
++            egui::UiBuilder::new().max_rect(header_rect.shrink2(vec2(12.0, 4.0))).layout(EguiLayout::left_to_right(Align::Center)),
++            |ui| {
++                ui.label(RichText::new(state.right_pane.title()).font(semibold(12.5)).color(TEXT_PRIMARY));
++                ui.with_layout(EguiLayout::right_to_left(Align::Center), |ui| {
++                    ui.spacing_mut().item_spacing.x = 4.0;
++                    let more = card_icon_btn(ui, HeaderIcon::More, "Switch Inspector Panel");
++                    let more_id = more.id.with("inspector-more");
++                    if more.clicked() {
++                        egui::Popup::toggle_id(ui.ctx(), more_id);
++                    }
++                    egui::Popup::from_response(&more)
++                        .id(more_id)
++                        .open_memory(None)
++                        .close_behavior(egui::PopupCloseBehavior::CloseOnClickOutside)
++                        .show(|ui| {
++                            for pane in [RightPane::Adjustments, RightPane::Properties, RightPane::Color, RightPane::History] {
++                                if menu_row_btn(ui, pane.title(), state.right_pane == pane).clicked() {
++                                    state.right_pane = pane;
++                                    ui.close();
++                                }
++                            }
++                        });
++
++                    if state.right_pane == RightPane::Adjustments {
++                        let add = card_icon_btn(ui, HeaderIcon::Plus, "Add Adjustment Layer");
++                        let add_id = add.id.with("add-adjustment");
++                        if add.clicked() {
++                            egui::Popup::toggle_id(ui.ctx(), add_id);
++                        }
++                        egui::Popup::from_response(&add)
++                            .id(add_id)
++                            .open_memory(None)
++                            .close_behavior(egui::PopupCloseBehavior::CloseOnClickOutside)
++                            .show(|ui| add_adjustment_menu(app, ui));
++                    }
++                });
++            },
++        );
++
++        let body_rect = Rect::from_min_max(pos2(rect.min.x + 8.0, header_rect.max.y + 2.0), pos2(rect.max.x - 8.0, rect.max.y - 8.0));
++        ui.scope_builder(egui::UiBuilder::new().max_rect(body_rect), |ui| {
++            ui.shrink_clip_rect(body_rect);
++            match state.right_pane {
++                RightPane::Adjustments => show_adjustments_body(app, ui, body_rect, state),
++                RightPane::Properties => show_scoped_panel(ui, |ui| crate::panels::properties::panel(app, ui)),
++                RightPane::Color => show_scoped_panel(ui, |ui| crate::panels::color::panel(app, ui)),
++                RightPane::History => show_scoped_panel(ui, |ui| crate::panels::history::history(app, ui)),
++            }
++        });
++    });
++}
++
++fn show_scoped_panel(ui: &mut Ui, mut body: impl FnMut(&mut Ui)) {
++    let scope = ThemeScope::new().theme(darkroom_card_theme_def());
++    Stack::new().fill().theme(scope).show(ui, |ui, _| body(ui));
++}
++
++fn add_adjustment_menu(app: &mut PhotocraftApp, ui: &mut Ui) {
++    let ctx = ui.ctx().clone();
++    for (label, cmd) in [
++        ("Hue / Saturation", "layer.newAdjustmentLayer.hueSaturation"),
++        ("Color Balance", "layer.newAdjustmentLayer.colorBalance"),
++        ("Brightness / Contrast", "layer.newAdjustmentLayer.brightnessContrast"),
++        ("Levels", "layer.newAdjustmentLayer.levels"),
++        ("Curves", "layer.newAdjustmentLayer.curves"),
++        ("Exposure", "layer.newAdjustmentLayer.exposure"),
++        ("Vibrance", "layer.newAdjustmentLayer.vibrance"),
++        ("Selective Color", "layer.newAdjustmentLayer.selectiveColor"),
++        ("Black & White", "layer.newAdjustmentLayer.blackWhite"),
++        ("Photo Filter", "layer.newAdjustmentLayer.photoFilter"),
++    ] {
++        if menu_row_btn(ui, label, false).clicked() {
++            let _ = crate::menus::invoke(app, &ctx, cmd, json!({}));
++            ui.close();
++        }
++    }
++}
++
++fn show_adjustments_body(app: &mut PhotocraftApp, ui: &mut Ui, body_rect: Rect, state: &mut ShellState) {
++    let footer_h = 34.0;
++    let scroll_rect = Rect::from_min_max(body_rect.min, pos2(body_rect.max.x, (body_rect.max.y - footer_h).max(body_rect.min.y)));
++    let footer_rect = Rect::from_min_max(pos2(body_rect.min.x, scroll_rect.max.y + 4.0), body_rect.max);
++
++    ui.scope_builder(egui::UiBuilder::new().max_rect(scroll_rect), |ui| {
++        ui.shrink_clip_rect(scroll_rect);
++        Stack::new().fill().scroll(Scroll::vertical().overlay().at_rest()).show(ui, |ui, _| {
++            ui.spacing_mut().item_spacing.y = 8.0;
++
++            // Auto Enhance pill button (real image.autoTone command).
++            if auto_enhance_button(ui, app.session.active().is_some()).clicked() {
++                let _ = crate::menus::invoke(app, ui.ctx(), "image.autoTone", json!({}));
++            }
++
++            // Active adjustment layer editor when an adjustment layer other than Hue/Sat or ColorBalance is selected.
++            let active_custom_adj = app.session.active().and_then(|st| {
++                let id = st.active_layer?;
++                let layer = st.doc.layer(id)?;
++                match &layer.content {
++                    LayerContent::Adjustment(adj) if !matches!(adj, Adjustment::HueSaturation { .. } | Adjustment::ColorBalance { .. }) => {
++                        Some((id, adj.clone(), layer.name.clone()))
++                    }
++                    _ => None,
++                }
++            });
++
++            if let Some((id, adj, name)) = active_custom_adj {
++                adjustment_subcard(ui, &name, true, |_| {}, |ui| {
++                    let scope = ThemeScope::new().theme(darkroom_card_theme_def());
++                    Stack::new().fill_width().theme(scope).show(ui, |ui, _| {
++                        crate::adjust_editors::layer_editor(app, ui, id, &adj);
++                    });
++                });
++            }
++
++            // Section 1: Color & Tone (live RGB Histogram + Hue / Saturation / Brightness backed by real HueSaturation layer).
++            show_hue_sat_card(app, ui, state);
++
++            // Section 2: Color Balance (Shadows / Midtones / Highlights backed by real ColorBalance layer).
++            show_color_balance_card(app, ui, state);
++        });
++    });
++
++    // Bottom pill buttons: Compare | Reset.
++    ui.scope_builder(egui::UiBuilder::new().max_rect(footer_rect), |ui| {
++        show_adjustments_footer(app, ui, footer_rect, state);
++    });
++}
++
++fn auto_enhance_button(ui: &mut Ui, enabled: bool) -> egui::Response {
++    let width = ui.available_width();
++    let (rect, resp) = ui.allocate_exact_size(vec2(width, 26.0), if enabled { Sense::click() } else { Sense::hover() });
++    let fill = if !enabled {
++        Color32::from_rgba_unmultiplied(255, 255, 255, 16)
++    } else if resp.is_pointer_button_down_on() {
++        Color32::from_rgba_unmultiplied(255, 255, 255, 58)
++    } else if resp.hovered() {
++        Color32::from_rgba_unmultiplied(255, 255, 255, 44)
++    } else {
++        Color32::from_rgba_unmultiplied(255, 255, 255, 32)
++    };
++    ui.painter().rect_filled(rect, CornerRadius::same(13), fill);
++    ui.painter().rect_stroke(rect, CornerRadius::same(13), Stroke::new(0.75, Color32::from_rgba_unmultiplied(255, 255, 255, 34)), StrokeKind::Inside);
++    ui.painter().text(rect.center(), egui::Align2::CENTER_CENTER, "Auto Enhance", medium(11.5), if enabled { TEXT_PRIMARY } else { TEXT_FAINT });
++    resp.on_hover_text("Apply real Auto Tone to the active layer (Undo with Cmd+Z)")
++}
++
++fn adjustment_subcard(ui: &mut Ui, title: &str, enabled: bool, on_toggle: impl FnOnce(bool), body: impl FnOnce(&mut Ui)) {
++    Frame::new()
++        .fill(glass_subcard())
++        .stroke(Stroke::new(0.75, Color32::from_rgba_unmultiplied(255, 255, 255, 28)))
++        .corner_radius(CornerRadius::same(11))
++        .inner_margin(Margin::symmetric(10, 8))
++        .show(ui, |ui| {
++            ui.set_width(ui.available_width());
++            ui.horizontal(|ui| {
++                ui.label(RichText::new(title).font(semibold(11.5)).color(TEXT_PRIMARY));
++                ui.with_layout(EguiLayout::right_to_left(Align::Center), |ui| {
++                    if pink_toggle_switch(ui, enabled).clicked() {
++                        on_toggle(!enabled);
++                    }
++                });
++            });
++            ui.add_space(4.0);
++            body(ui);
++        });
++}
++
++fn pink_toggle_switch(ui: &mut Ui, on: bool) -> egui::Response {
++    let (rect, resp) = ui.allocate_exact_size(vec2(28.0, 15.0), Sense::click());
++    let cr = CornerRadius::same(8);
++    let bg = if on { PINK } else { Color32::from_rgba_unmultiplied(255, 255, 255, 38) };
++    ui.painter().rect_filled(rect, cr, bg);
++    let knob_x = if on { rect.max.x - 7.5 } else { rect.min.x + 7.5 };
++    ui.painter().circle_filled(pos2(knob_x, rect.center().y), 5.5, Color32::WHITE);
++    resp
++}
++
++fn find_adjustment_layer(app: &PhotocraftApp, want_hue_sat: bool) -> Option<(LayerId, Adjustment, bool)> {
++    let st = app.session.active()?;
++    let matches_kind = |adj: &Adjustment| {
++        if want_hue_sat { matches!(adj, Adjustment::HueSaturation { .. }) } else { matches!(adj, Adjustment::ColorBalance { .. }) }
++    };
++    if let Some(id) = st.active_layer
++        && let Some(layer) = st.doc.layer(id)
++        && let LayerContent::Adjustment(adj) = &layer.content
++        && matches_kind(adj)
++    {
++        return Some((id, adj.clone(), layer.visible));
++    }
++    st.doc.layers.iter().rev().find_map(|layer| match &layer.content {
++        LayerContent::Adjustment(adj) if matches_kind(adj) => Some((layer.id, adj.clone(), layer.visible)),
++        _ => None,
++    })
++}
++
++fn ensure_adjustment_layer(app: &mut PhotocraftApp, want_hue_sat: bool) -> Option<LayerId> {
++    if let Some((id, ..)) = find_adjustment_layer(app, want_hue_sat) {
++        return Some(id);
++    }
++    let cmd = if want_hue_sat { "layer.newAdjustmentLayer.hueSaturation" } else { "layer.newAdjustmentLayer.colorBalance" };
++    let _ = app.run(cmd, json!({}));
++    find_adjustment_layer(app, want_hue_sat).map(|(id, ..)| id)
++}
++
++const HUE_RANGE_KEYS: [&str; 6] = ["reds", "yellows", "greens", "cyans", "blues", "magentas"];
++
++fn show_hue_sat_card(app: &mut PhotocraftApp, ui: &mut Ui, state: &mut ShellState) {
++    let existing = find_adjustment_layer(app, true);
++    let channel = state.hue_channel.min(6);
++    let (mut hue, mut sat, mut light, visible) = match &existing {
++        Some((_, Adjustment::HueSaturation { hue, saturation, lightness, ranges, .. }, vis)) => {
++            if channel == 0 {
++                (*hue, *saturation, *lightness, *vis)
++            } else {
++                let r = &ranges[channel - 1];
++                (r.hue, r.saturation, r.lightness, *vis)
++            }
++        }
++        _ => (0.0, 0.0, 0.0, state.selective_on),
++    };
++    let existing_id = existing.as_ref().map(|(id, ..)| *id);
++    let mut toggled = None;
++
++    let mut changed = false;
++    adjustment_subcard(
++        ui,
++        "Color & Tone",
++        visible,
++        |next| toggled = Some(next),
++        |ui| {
++            // Live PhotoCraft RGB Histogram.
++            paint_live_histogram(app, ui);
++            ui.add_space(6.0);
++
++            // Real Hue/Saturation target selector: Master + 6 engine HueRange bands.
++            let dots: [(&str, Color32); 7] = [
++                ("Master (All Colors)", Color32::from_rgb(214, 216, 224)),
++                ("Reds", Color32::from_rgb(236, 86, 82)),
++                ("Yellows", Color32::from_rgb(244, 218, 72)),
++                ("Greens", Color32::from_rgb(122, 224, 96)),
++                ("Cyans", Color32::from_rgb(92, 216, 228)),
++                ("Blues", Color32::from_rgb(66, 114, 240)),
++                ("Magentas", Color32::from_rgb(232, 108, 224)),
++            ];
++            ui.horizontal(|ui| {
++                ui.spacing_mut().item_spacing.x = 6.0;
++                for (idx, (tip, color)) in dots.iter().enumerate() {
++                    let (r, resp) = ui.allocate_exact_size(vec2(18.0, 18.0), Sense::click());
++                    let active = channel == idx;
++                    if active {
++                        ui.painter().circle(r.center(), 8.0, *color, Stroke::new(2.0, PINK));
++                    } else {
++                        ui.painter().circle(r.center(), 6.5, *color, Stroke::new(0.75, Color32::from_rgba_unmultiplied(255, 255, 255, 88)));
++                    }
++                    if idx == 0 {
++                        // Subtle inner ring distinguishes Master (All Colors) from single hue bands.
++                        ui.painter().circle_stroke(r.center(), 3.4, Stroke::new(1.2, Color32::from_rgb(48, 50, 58)));
++                    }
++                    if resp.on_hover_text(*tip).clicked() {
++                        state.hue_channel = idx;
++                    }
++                }
++            });
++            ui.add_space(6.0);
++
++            changed |= color_slider_row(ui, "Hue", &mut hue, -180.0..=180.0, "°", SliderGradient::Hue);
++            changed |= color_slider_row(ui, "Saturation", &mut sat, -100.0..=100.0, "%", SliderGradient::Saturation);
++            changed |= color_slider_row(ui, "Brightness", &mut light, -100.0..=100.0, "%", SliderGradient::Brightness);
++        },
++    );
++
++    if let Some(next) = toggled {
++        state.selective_on = next;
++        if let Some(id) = existing_id {
++            let _ = app.run("layer.setVisibility", json!({"layer": id.0, "visible": next}));
++        }
++    }
++    if changed
++        && app.session.active().is_some()
++        && let Some(id) = ensure_adjustment_layer(app, true)
++    {
++        let params = if channel == 0 {
++            json!({
++                "layer": id.0,
++                "hue": hue,
++                "saturation": sat,
++                "lightness": light,
++                "coalesce": format!("darkroom-hs:{}:0", id.0)
++            })
++        } else {
++            let key = HUE_RANGE_KEYS[channel - 1];
++            json!({
++                "layer": id.0,
++                key: { "hue": hue, "saturation": sat, "lightness": light },
++                "coalesce": format!("darkroom-hs:{}:{key}", id.0)
++            })
++        };
++        let _ = app.run("layer.setAdjustment", params);
++    }
++}
++
++fn show_color_balance_card(app: &mut PhotocraftApp, ui: &mut Ui, state: &mut ShellState) {
++    let existing = find_adjustment_layer(app, false);
++    let (mut shadows, mut midtones, mut highlights, visible) = match &existing {
++        Some((_, Adjustment::ColorBalance { shadows, midtones, highlights, .. }, vis)) => (*shadows, *midtones, *highlights, *vis),
++        _ => ([0.0; 3], [0.0; 3], [0.0; 3], state.balance_on),
++    };
++    let existing_id = existing.as_ref().map(|(id, ..)| *id);
++    let mut toggled = None;
++    let mut changed = false;
++
++    adjustment_subcard(
++        ui,
++        "Color Balance",
++        visible,
++        |next| toggled = Some(next),
++        |ui| {
++            // Tone range selector pills: Shadows / Midtones / Highlights (equal-width so narrow never clips).
++            let gap = 4.0;
++            let pill_w = ((ui.available_width() - 2.0 * gap) / 3.0).max(46.0);
++            ui.horizontal(|ui| {
++                ui.spacing_mut().item_spacing.x = gap;
++                for (idx, label) in [(0, "Shadows"), (1, "Midtones"), (2, "Highlights")] {
++                    let selected = state.balance_tone == idx;
++                    let (r, resp) = ui.allocate_exact_size(vec2(pill_w, 21.0), Sense::click());
++                    let fill = if selected {
++                        Color32::from_rgba_unmultiplied(240, 78, 126, 86)
++                    } else if resp.hovered() {
++                        Color32::from_rgba_unmultiplied(255, 255, 255, 34)
++                    } else {
++                        Color32::from_rgba_unmultiplied(255, 255, 255, 20)
++                    };
++                    ui.painter().rect_filled(r, CornerRadius::same(6), fill);
++                    ui.painter().text(r.center(), egui::Align2::CENTER_CENTER, label, FontId::proportional(9.5), TEXT_PRIMARY);
++                    if resp.clicked() {
++                        state.balance_tone = idx;
++                    }
++                }
++            });
++            ui.add_space(6.0);
++
++            let active = match state.balance_tone {
++                0 => &mut shadows,
++                2 => &mut highlights,
++                _ => &mut midtones,
++            };
++            changed |= color_slider_row(ui, "Cyan – Red", &mut active[0], -100.0..=100.0, "", SliderGradient::CyanRed);
++            changed |= color_slider_row(ui, "Magenta – Green", &mut active[1], -100.0..=100.0, "", SliderGradient::MagentaGreen);
++            changed |= color_slider_row(ui, "Yellow – Blue", &mut active[2], -100.0..=100.0, "", SliderGradient::YellowBlue);
++        },
++    );
++
++    if let Some(next) = toggled {
++        state.balance_on = next;
++        if let Some(id) = existing_id {
++            let _ = app.run("layer.setVisibility", json!({"layer": id.0, "visible": next}));
++        }
++    }
++    if changed
++        && app.session.active().is_some()
++        && let Some(id) = ensure_adjustment_layer(app, false)
++    {
++        let _ = app.run(
++            "layer.setAdjustment",
++            json!({
++                "layer": id.0,
++                "shadows": shadows,
++                "midtones": midtones,
++                "highlights": highlights,
++                "preserveLuminosity": true,
++                "coalesce": format!("darkroom-cb:{}", id.0)
++            }),
++        );
++    }
++}
++
++#[derive(Clone, Copy)]
++enum SliderGradient {
++    Hue,
++    Saturation,
++    Brightness,
++    CyanRed,
++    MagentaGreen,
++    YellowBlue,
++}
++
++fn color_slider_row(ui: &mut Ui, label: &str, value: &mut f32, range: std::ops::RangeInclusive<f32>, unit: &str, grad: SliderGradient) -> bool {
++    let mut changed = false;
++    ui.horizontal(|ui| {
++        ui.label(RichText::new(label).font(FontId::proportional(10.5)).color(TEXT_MUTED));
++        ui.with_layout(EguiLayout::right_to_left(Align::Center), |ui| {
++            ui.label(RichText::new(format!("{}{unit}", value.round() as i32)).font(FontId::proportional(10.5)).color(TEXT_PRIMARY));
++        });
++    });
++
++    let width = ui.available_width();
++    let (rect, resp) = ui.allocate_exact_size(vec2(width, 16.0), Sense::click_and_drag());
++    let (min_v, max_v) = (*range.start(), *range.end());
++    let mut t = ((*value - min_v) / (max_v - min_v)).clamp(0.0, 1.0);
++    if (resp.clicked() || resp.dragged())
++        && let Some(pos) = resp.interact_pointer_pos()
++    {
++        t = ((pos.x - rect.min.x) / rect.width().max(1.0)).clamp(0.0, 1.0);
++        let next = (min_v + t * (max_v - min_v)).round();
++        if (next - *value).abs() >= 0.5 {
++            *value = next;
++            changed = true;
++        }
++    }
++    if resp.double_clicked() && *value != 0.0 {
++        *value = 0.0;
++        changed = true;
++    }
++
++    let cy = rect.center().y;
++    let track = Rect::from_min_max(pos2(rect.min.x + 5.0, cy - 2.0), pos2(rect.max.x - 5.0, cy + 2.0));
++    paint_slider_gradient(ui.painter(), track, grad);
++    let thumb_x = track.min.x + t * track.width();
++    ui.painter().circle(pos2(thumb_x, cy), 5.0, Color32::WHITE, Stroke::new(0.6, Color32::from_black_alpha(110)));
++    changed
++}
++
++fn paint_slider_gradient(painter: &egui::Painter, rect: Rect, grad: SliderGradient) {
++    let stops: &[Color32] = match grad {
++        SliderGradient::Hue => &[
++            Color32::from_rgb(76, 176, 224),
++            Color32::from_rgb(74, 114, 240),
++            Color32::from_rgb(176, 86, 236),
++            Color32::from_rgb(238, 88, 148),
++            Color32::from_rgb(240, 164, 72),
++            Color32::from_rgb(112, 208, 108),
++        ],
++        SliderGradient::Saturation => &[Color32::from_rgb(112, 114, 122), Color32::from_rgb(78, 126, 244)],
++        SliderGradient::Brightness => &[Color32::from_rgb(44, 46, 54), Color32::from_rgb(228, 230, 238)],
++        SliderGradient::CyanRed => &[Color32::from_rgb(72, 206, 224), Color32::from_rgb(148, 150, 158), Color32::from_rgb(238, 86, 86)],
++        SliderGradient::MagentaGreen => &[Color32::from_rgb(226, 92, 212), Color32::from_rgb(148, 150, 158), Color32::from_rgb(92, 214, 112)],
++        SliderGradient::YellowBlue => &[Color32::from_rgb(238, 212, 76), Color32::from_rgb(148, 150, 158), Color32::from_rgb(78, 128, 242)],
++    };
++    let segs = (stops.len() - 1).max(1);
++    let seg_w = rect.width() / segs as f32;
++    let mut mesh = egui::Mesh::default();
++    for i in 0..segs {
++        let x0 = rect.min.x + i as f32 * seg_w;
++        let x1 = if i + 1 == segs { rect.max.x } else { x0 + seg_w };
++        let c0 = stops[i];
++        let c1 = stops[i + 1];
++        let base = mesh.vertices.len() as u32;
++        mesh.colored_vertex(pos2(x0, rect.min.y), c0);
++        mesh.colored_vertex(pos2(x1, rect.min.y), c1);
++        mesh.colored_vertex(pos2(x1, rect.max.y), c1);
++        mesh.colored_vertex(pos2(x0, rect.max.y), c0);
++        mesh.add_triangle(base, base + 1, base + 2);
++        mesh.add_triangle(base, base + 2, base + 3);
++    }
++    painter.add(egui::Shape::mesh(mesh));
++}
++
++fn paint_live_histogram(app: &mut PhotocraftApp, ui: &mut Ui) {
++    let width = ui.available_width();
++    let (rect, _) = ui.allocate_exact_size(vec2(width, 52.0), Sense::hover());
++    ui.painter().rect_filled(rect, CornerRadius::same(6), Color32::from_rgba_unmultiplied(16, 18, 24, 96));
++
++    let Some(top_layer) = app.session.active().and_then(|st| st.doc.layers.last().map(|l| l.id)) else {
++        return;
++    };
++    let hist = tone::histograms(app, HistSource::UpTo(top_layer), ToneSpace::Rgb);
++    // Channels 1, 2, 3 are R, G, B (channel 0 is composite).
++    let channels = [
++        (hist.ch.get(1), Color32::from_rgba_unmultiplied(245, 110, 96, 150)),
++        (hist.ch.get(2), Color32::from_rgba_unmultiplied(128, 220, 126, 130)),
++        (hist.ch.get(3), Color32::from_rgba_unmultiplied(104, 152, 250, 150)),
++    ];
++    let max_bin = channels
++        .iter()
++        .filter_map(|(c, _)| *c)
++        .flat_map(|bins| bins.iter().skip(2).take(252))
++        .copied()
++        .max()
++        .unwrap_or(1)
++        .max(1) as f32;
++
++    let inner = rect.shrink2(vec2(4.0, 4.0));
++    let bar_count = 64usize;
++    let step_w = inner.width() / bar_count as f32;
++    for (bins, color) in channels {
++        let Some(bins) = bins else { continue };
++        for i in 0..bar_count {
++            let b0 = i * 4;
++            let avg = bins[b0..(b0 + 4).min(bins.len())].iter().sum::<u32>() as f32 / 4.0;
++            let h = ((avg / max_bin).sqrt().clamp(0.0, 1.0)) * inner.height();
++            if h >= 0.75 {
++                let x = inner.min.x + i as f32 * step_w;
++                let bar = Rect::from_min_max(pos2(x, inner.max.y - h), pos2(x + (step_w - 0.5).max(1.0), inner.max.y));
++                ui.painter().rect_filled(bar, CornerRadius::ZERO, color);
++            }
++        }
++    }
++}
++
++fn show_adjustments_footer(app: &mut PhotocraftApp, ui: &mut Ui, rect: Rect, state: &mut ShellState) {
++    let gap = 6.0;
++    let half_w = ((rect.width() - gap) * 0.5).max(40.0);
++    let comparing = !state.compare_hidden.is_empty();
++    ui.horizontal(|ui| {
++        ui.spacing_mut().item_spacing.x = gap;
++        if footer_pill_icon_btn(ui, HeaderIcon::Compare, half_w, comparing, "Compare Original / Adjusted").clicked() {
++            toggle_compare(app, state);
++        }
++        if footer_pill_btn(ui, "Reset", half_w, false, "Reset Color Adjustments").clicked() {
++            reset_adjustments(app, state);
++        }
++    });
++}
++
++fn footer_pill_icon_btn(ui: &mut Ui, icon: HeaderIcon, width: f32, active: bool, tip: &str) -> egui::Response {
++    let (rect, resp) = ui.allocate_exact_size(vec2(width, 26.0), Sense::click());
++    let fill = if active {
++        Color32::from_rgba_unmultiplied(240, 78, 126, 92)
++    } else if resp.hovered() {
++        Color32::from_rgba_unmultiplied(255, 255, 255, 42)
++    } else {
++        Color32::from_rgba_unmultiplied(255, 255, 255, 28)
++    };
++    ui.painter().rect_filled(rect, CornerRadius::same(13), fill);
++    ui.painter().rect_stroke(rect, CornerRadius::same(13), Stroke::new(0.75, Color32::from_rgba_unmultiplied(255, 255, 255, 34)), StrokeKind::Inside);
++    paint_header_icon(ui.painter(), rect.center(), icon, TEXT_PRIMARY);
++    resp.on_hover_text(tip)
++}
++
++fn footer_pill_btn(ui: &mut Ui, label: &str, width: f32, active: bool, tip: &str) -> egui::Response {
++    let (rect, resp) = ui.allocate_exact_size(vec2(width, 26.0), Sense::click());
++    let fill = if active {
++        Color32::from_rgba_unmultiplied(240, 78, 126, 92)
++    } else if resp.hovered() {
++        Color32::from_rgba_unmultiplied(255, 255, 255, 42)
++    } else {
++        Color32::from_rgba_unmultiplied(255, 255, 255, 28)
++    };
++    ui.painter().rect_filled(rect, CornerRadius::same(13), fill);
++    ui.painter().rect_stroke(rect, CornerRadius::same(13), Stroke::new(0.75, Color32::from_rgba_unmultiplied(255, 255, 255, 34)), StrokeKind::Inside);
++    ui.painter().text(rect.center(), egui::Align2::CENTER_CENTER, label, medium(11.5), TEXT_PRIMARY);
++    resp.on_hover_text(tip)
++}
++
++fn toggle_compare(app: &mut PhotocraftApp, state: &mut ShellState) {
++    if !state.compare_hidden.is_empty() {
++        let ids = std::mem::take(&mut state.compare_hidden);
++        for id in ids {
++            let _ = app.run("layer.setVisibility", json!({"layer": id.0, "visible": true}));
++        }
++        return;
++    }
++    let visible_adj: Vec<LayerId> = app
++        .session
++        .active()
++        .map(|st| {
++            st.doc
++                .layers
++                .iter()
++                .filter(|l| l.visible && matches!(l.content, LayerContent::Adjustment(_)))
++                .map(|l| l.id)
++                .collect()
++        })
++        .unwrap_or_default();
++    for id in &visible_adj {
++        let _ = app.run("layer.setVisibility", json!({"layer": id.0, "visible": false}));
++    }
++    state.compare_hidden = visible_adj;
++}
++
++fn reset_adjustments(app: &mut PhotocraftApp, state: &mut ShellState) {
++    if !state.compare_hidden.is_empty() {
++        toggle_compare(app, state);
++    }
++    let layers: Vec<(LayerId, Adjustment)> = app
++        .session
++        .active()
++        .map(|st| {
++            st.doc
++                .layers
++                .iter()
++                .filter_map(|l| match &l.content {
++                    LayerContent::Adjustment(adj) => Some((l.id, adj.clone())),
++                    _ => None,
++                })
++                .collect()
++        })
++        .unwrap_or_default();
++    for (id, adj) in layers {
++        let params = crate::adjust_editors::layer_reset(app, id, &adj);
++        let _ = app.run("layer.setAdjustment", params);
++    }
++}
++
++// ----------------------------------------------------------------------------- Far-Right Separate Floating Tool Rail
++
++fn show_tool_rail_card(app: &mut PhotocraftApp, ctx: &egui::Context, rect: Rect) {
++    floating_card_area(ctx, "darkroom-tool-rail", rect, RAIL_RADIUS, |ui| {
++        let inner = rect.shrink2(vec2(1.0, 8.0));
++        ui.scope_builder(egui::UiBuilder::new().max_rect(inner), |ui| {
++            ui.shrink_clip_rect(inner);
++            crate::panels::toolbar::toolbar_floating(app, ui);
++        });
++    });
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++    use egui::Pos2;
++
++    #[test]
++    fn reference_1303x818_geometry_matches_pixelmator_spec() {
++        let area = Rect::from_min_size(Pos2::ZERO, vec2(1303.0, 818.0));
++        let g = Geometry::compute(area, true, true, false);
++        assert_eq!(g.header.height(), 40.0);
++        assert_eq!(g.canvas.min.y, 40.0);
++        assert_eq!(g.canvas.width(), 1303.0);
++        assert_eq!(g.info_bar.height(), 22.0);
++        let layers = g.layers.expect("layers visible at reference size");
++        let inspector = g.inspector.expect("inspector visible at reference size");
++        assert_eq!(layers.min.x, 7.0);
++        assert_eq!(layers.width(), 234.0);
++        assert_eq!(inspector.width(), 236.0);
++        assert_eq!(g.tool_rail.width(), 38.0);
++        assert_eq!(area.max.x - g.tool_rail.max.x, 7.0);
++        assert_eq!(g.tool_rail.min.x - inspector.max.x, 7.0);
++        assert_eq!(layers.min.y, g.info_bar.max.y + 7.0);
++        assert_eq!(area.max.y - layers.max.y, 7.0);
++        // Canvas extends behind all floating chrome edge-to-edge.
++        assert!(g.canvas.contains_rect(layers));
++        assert!(g.canvas.contains_rect(inspector));
++        assert!(g.canvas.contains_rect(g.tool_rail));
++    }
++
++    #[test]
++    fn narrow_and_wide_geometry_stay_non_overlapping() {
++        for (w, h) in [(900.0, 680.0), (1180.0, 760.0), (1680.0, 1000.0)] {
++            let area = Rect::from_min_size(Pos2::ZERO, vec2(w, h));
++            let g = Geometry::compute(area, true, true, false);
++            let layers = g.layers.expect("layers shown");
++            let inspector = g.inspector.expect("inspector shown");
++            assert!(layers.max.x < inspector.min.x, "gap between layers and inspector at {w}x{h}");
++            assert!(inspector.max.x < g.tool_rail.min.x, "gap between inspector and tool rail at {w}x{h}");
++        }
++    }
++
++    #[test]
++    fn narrow_cards_share_the_canvas_without_covering_each_other() {
++        for width in [390.0, 640.0, 779.0] {
++            let area = Rect::from_min_size(Pos2::ZERO, vec2(width, 560.0));
++            let layers = Geometry::compute(area, true, false, false);
++            assert!(layers.layers.is_some_and(|r| r.width() == LAYERS_WIDTH && r.right() < layers.tool_rail.left()));
++            let inspector = Geometry::compute(area, true, true, false);
++            assert!(inspector.layers.is_none() && inspector.inspector.is_some());
++            let comments = Geometry::compute(area, true, false, true);
++            let card = comments_card_rect(&comments);
++            assert!(card.width() >= COMMENTS_WIDTH && card.right() < comments.tool_rail.left());
++            assert!(comments.layers.is_none_or(|r| r.right() < card.left()));
++        }
++    }
++
++    /// Layer › Comments in Darkroom: the docked layout that hosts the Comments window elsewhere is not drawn, so the
++    /// open panel shows as its own floating card with the comments body, and closing it removes the card.
++    #[test]
++    fn darkroom_shows_layer_comments_as_a_floating_card_while_open() {
++        use egui_kittest::Harness;
++        use egui_kittest::kittest::Queryable;
++
++        const EMPTY: &str = "Connect an assistant in Settings to use @mentions.";
++        fn names() -> String {
++            "[]".into()
++        }
++        fn read(_: &str, _: &str) -> String {
++            "{}".into()
++        }
++        fn send(_: &str, _: &str, _: &str, _: &str) {}
++
++        let mut h = Harness::builder().with_size(vec2(1303.0, 818.0)).with_max_steps(64).build_eframe(|cc| {
++            PhotocraftApp::setup_context(&cc.egui_ctx, Default::default());
++            let services = crate::Services { assistant_names: Some(names), assistant_response: Some(read), send_note: Some(send), ..Default::default() };
++            let mut app = PhotocraftApp::with_context(cc.egui_ctx.clone(), photocraft_engine::Session::new(), services);
++            app.run("file.new", json!({"width": 64, "height": 48})).unwrap();
++            crate::menus::invoke(&mut app, &cc.egui_ctx, "window.workspace.darkroom", json!({})).unwrap();
++            app
++        });
++        h.run_steps(8);
++        let card = egui::LayerId::new(Order::Middle, Id::unique("darkroom-comments-card"));
++        let shown = |h: &Harness<'_, Box<PhotocraftApp>>| h.ctx.memory(|m| m.areas().is_visible(&card));
++        assert!(is_active(h.state(), false), "Darkroom is the workspace");
++        assert!(!shown(&h) && h.query_by_label(EMPTY).is_none(), "no card while Comments is closed");
++
++        show_comments(h.state_mut(), true);
++        h.run_steps(8);
++        assert!(shown(&h), "the Comments card shows");
++        assert!(h.query_by_label(EMPTY).is_some(), "with the comments body");
++
++        show_comments(h.state_mut(), false);
++        h.run_steps(8);
++        assert!(!shown(&h) && h.query_by_label(EMPTY).is_none(), "closing Comments removes the card");
++        assert!(crate::panel_docking::is_shown(h.state(), COMMENTS_TAB), "the tab stays in its group");
++        assert!(crate::panel_docking::window_menu_checked(h.state(), "layers"));
++        show_comments(h.state_mut(), true);
++        h.run_steps(8);
++        assert!(shown(&h) && h.query_by_label(EMPTY).is_some(), "the same tab reopens");
++
++        crate::panel_docking::show_panel(h.state_mut(), "channels", Some(true)).unwrap();
++        show_comments(h.state_mut(), false);
++        assert!(crate::panel_docking::window_menu_checked(h.state(), "channels"), "other tabs keep focus");
++    }
++
++    /// The floating cards are context-level areas, so a measuring run of the shell body must not paint them: a second
++    /// copy shows as a ghost card, 10 px off after Tab moves the body clear of the edge reveal's strip.
++    #[test]
++    fn darkroom_floating_cards_are_painted_once_per_frame() {
++        use egui_kittest::Harness;
++
++        fn glass_cards(out: &egui::FullOutput) -> Vec<Rect> {
++            fn walk(shape: &egui::Shape, cards: &mut Vec<Rect>) {
++                match shape {
++                    egui::Shape::Vec(shapes) => shapes.iter().for_each(|shape| walk(shape, cards)),
++                    egui::Shape::Rect(rect) if rect.fill == glass_fill() => cards.push(rect.rect),
++                    _ => {}
++                }
++            }
++            let mut cards = Vec::new();
++            out.shapes.iter().for_each(|clipped| walk(&clipped.shape, &mut cards));
++            cards
++        }
++        fn assert_single(h: &Harness<'_, Box<PhotocraftApp>>, when: &str) {
++            let cards = glass_cards(h.output());
++            assert!(!cards.is_empty(), "{when}: Darkroom shows its floating cards");
++            for (i, a) in cards.iter().enumerate() {
++                for b in &cards[i + 1..] {
++                    assert!(!a.intersects(*b), "{when}: card {a:?} is painted again at {b:?} (all: {cards:?})");
++                }
++            }
++        }
++
++        let mut h = Harness::builder().with_size(vec2(1303.0, 818.0)).with_max_steps(64).build_eframe(|cc| {
++            PhotocraftApp::setup_context(&cc.egui_ctx, Default::default());
++            let mut app = PhotocraftApp::with_context(cc.egui_ctx.clone(), photocraft_engine::Session::new(), Default::default());
++            app.run("file.new", json!({"width": 64, "height": 48})).unwrap();
++            crate::menus::invoke(&mut app, &cc.egui_ctx, "window.workspace.darkroom", json!({})).unwrap();
++            app
++        });
++        h.run_steps(8);
++        assert!(is_active(h.state(), false), "Darkroom is the workspace");
++        assert_single(&h, "Darkroom");
++
++        let ctx = h.ctx.clone();
++        crate::menus::invoke(h.state_mut(), &ctx, "window.workspace.essentials", json!({})).unwrap();
++        h.run_steps(8);
++        crate::menus::invoke(h.state_mut(), &ctx, "window.workspace.darkroom", json!({})).unwrap();
++        h.run_steps(8);
++        assert_single(&h, "Darkroom after Essentials");
++
++        h.key_press(egui::Key::Tab);
++        h.run_steps(8);
++        assert_single(&h, "after Tab");
++    }
++}
+diff --git a/crates/ui-egui/src/panels/layer_transfer.rs b/crates/ui-egui/src/panels/layer_transfer.rs
+index 444aca7..1b1b920 100644
+--- a/crates/ui-egui/src/panels/layer_transfer.rs
++++ b/crates/ui-egui/src/panels/layer_transfer.rs
+@@ -300,6 +300,10 @@ fn drop(app: &mut PhotocraftApp, ctx: &egui::Context, dest: usize, at: Option<[f
+ 
+ /// The dragged layers' name next to the pointer, for a Move-tool transfer.
+ fn ghost(ctx: &egui::Context, p: egui::Pos2, label: &str) {
++    // A context-level layer: a measuring run of the window body that holds the canvas would paint a second copy.
++    if craft::ui::runtime::measure::active(ctx) {
++        return;
++    }
+     let t = crate::theme::Tokens::get(ctx);
+     let painter = ctx.layer_painter(egui::LayerId::new(egui::Order::Tooltip, egui::Id::unique("layer-transfer-ghost")));
+     let g = painter.layout_no_wrap(label.to_string(), egui::FontId::proportional(12.0), t.text);
+diff --git a/crates/ui-egui/src/panels/panel_docking/tests.rs b/crates/ui-egui/src/panels/panel_docking/tests.rs
+index 9f7113a..6d4f6d7 100644
+--- a/crates/ui-egui/src/panels/panel_docking/tests.rs
++++ b/crates/ui-egui/src/panels/panel_docking/tests.rs
+@@ -352,11 +352,33 @@ fn main_workspace_file_loads_as_the_default_and_saves_as_a_workspace() {
+ 
+ /// The dock edge the toolbar's column is docked on.
+ fn toolbar_edge(app: &PhotocraftApp) -> Option<DockEdge> {
++    dock_edge(app, registry::TOOLBAR)
++}
++
++/// The dock edge `panel`'s column is docked on.
++fn dock_edge(app: &PhotocraftApp, panel: &str) -> Option<DockEdge> {
+     let layout = app.ui.docking.layout();
+-    let Some(PanelPlace::Dock { path, .. }) = layout.place(&registry::TOOLBAR.to_owned()) else { return None };
++    let Some(PanelPlace::Dock { path, .. }) = layout.place(&panel.to_owned()) else { return None };
+     [DockEdge::Start, DockEdge::End].into_iter().find(|edge| layout.dock_path(*edge).as_ref() == Some(&path))
+ }
+ 
++/// Darkroom docks Layers at the start edge and the toolbar beside Properties at the end edge; Essentials puts the
++/// toolbar back at the start edge and Layers at the end.
++#[test]
++fn darkroom_docks_layers_at_the_start_and_the_tools_at_the_end() {
++    let mut app = app();
++    invoke(&mut app, "window.workspace.darkroom", json!({})).unwrap();
++    assert_eq!(dock_edge(&app, "layers"), Some(DockEdge::Start), "Layers is the start sidebar");
++    assert_eq!(toolbar_edge(&app), Some(DockEdge::End), "the tools are at the end edge");
++    assert_eq!(dock_edge(&app, "properties"), Some(DockEdge::End), "Properties is beside the tools");
++    for panel in ["layers", "properties"] {
++        assert!(is_front(&app, panel) && !iconic(&app, panel), "{panel} shows");
++    }
++    invoke(&mut app, "window.workspace.essentials", json!({})).unwrap();
++    assert_eq!(toolbar_edge(&app), Some(DockEdge::Start), "Essentials has the tools at the start edge");
++    assert_eq!(dock_edge(&app, "layers"), Some(DockEdge::End), "and Layers at the end");
++}
++
+ /// Essentials shows Color, Properties and Layers in front, and Navigator, History and Brushes as the icons of a collapsed
+ /// column beside the canvas.
+ #[test]
+diff --git a/crates/ui-egui/src/panels/registry.rs b/crates/ui-egui/src/panels/registry.rs
+index 18505c1..a93a497 100644
+--- a/crates/ui-egui/src/panels/registry.rs
++++ b/crates/ui-egui/src/panels/registry.rs
+@@ -404,14 +404,42 @@ fn full_layout() -> Layout<String> {
+         Node::split(Axis::Y, SplitSize::FixedSecond(TIMELINE_HEIGHT), Node::tabs(vec![CANVAS.to_owned()], 0), Node::tabs(vec!["timeline".to_owned()], 0));
+     let beside = Node::split(Axis::X, SplitSize::Ratio(0.8), canvas, Node::dock(DockEdge::End, vec![expanded, icons]));
+     let root = Node::split(Axis::X, SplitSize::FixedFirst(TOOLBAR_DOCK_WIDTH), Node::dock(DockEdge::Start, vec![toolbar]), beside);
+-    // Ids from the table order, so the built-in layout's windows are the same on every build of it.
+-    let floating = PANELS
++    Layout::new(Some(root), floating_panels())
++}
++
++/// The width of Darkroom's Layers sidebar at the start edge.
++const DARKROOM_LAYERS_WIDTH: f32 = 234.0;
++
++/// The width of Darkroom's inspector column, beside the one-column toolbar at the window edge.
++const DARKROOM_INSPECTOR_WIDTH: f32 = 236.0;
++
++/// Darkroom: a Mac-style editor layout. Layers, Channels and Paths are a sidebar at the start edge; the canvas runs
++/// between the sidebars; the end dock holds, from the window edge inward, the one-column toolbar, the inspector column
++/// (Properties above Color and Character) and the column of icons. Every panel keeps a place, so the Window menu
++/// reopens each of them where it belongs.
++fn darkroom_layout() -> Layout<String> {
++    let toolbar = Column::new(vec![Group::new(vec![TOOLBAR.to_owned()], 0)]).with_steps(1);
++    let mut layers = Column::new(vec![legacy_group("layers")]);
++    layers.width = Some(DARKROOM_LAYERS_WIDTH);
++    let mut inspector = Column::new(["properties", "color", "character"].into_iter().map(legacy_group).collect());
++    inspector.width = Some(DARKROOM_INSPECTOR_WIDTH);
++    let icons = Column::new(["navigator", "history", "brushes"].into_iter().map(legacy_group).collect()).with_iconic(true);
++    let canvas =
++        Node::split(Axis::Y, SplitSize::FixedSecond(TIMELINE_HEIGHT), Node::tabs(vec![CANVAS.to_owned()], 0), Node::tabs(vec!["timeline".to_owned()], 0));
++    let beside = Node::split(Axis::X, SplitSize::FixedSecond(DARKROOM_INSPECTOR_WIDTH + TOOLBAR_DOCK_WIDTH), canvas, Node::dock(DockEdge::End, vec![toolbar, inspector, icons]));
++    let root = Node::split(Axis::X, SplitSize::FixedFirst(DARKROOM_LAYERS_WIDTH), Node::dock(DockEdge::Start, vec![layers]), beside);
++    Layout::new(Some(root), floating_panels())
++}
++
++/// Each panel that floats by default in its own window, with ids from the table order, so the built-in layouts'
++/// windows are the same on every build.
++fn floating_panels() -> Vec<Floating<String>> {
++    PANELS
+         .iter()
+         .filter_map(|panel| panel.float_size.map(|size| (panel.id, size)))
+         .zip(1_u64..)
+         .map(|((id, size), window)| Floating::single(window, vec![id.to_owned()], 0, float_rect(id, size)))
+-        .collect();
+-    Layout::new(Some(root), floating)
++        .collect()
+ }
+ 
+ /// The panels a built-in workspace shows, by name; any other name is Essentials.
+@@ -424,6 +452,8 @@ fn preset_panels(name: &str) -> Vec<&'static str> {
+         // Color includes Swatches; the Navigator keeps the pixel canvas easy to inspect.
+         "Pixel Art" => &["color", "navigator", "layers"],
+         "Motion" => &["properties", "layers"],
++        // Layers at the start edge, the tools and Properties at the end edge, as a Mac photo editor lays them out.
++        "Darkroom" => &["properties", "layers"],
+         _ => &["color", "properties", "layers", "navigator", "history", "brushes"],
+     };
+     let mut shown: Vec<&'static str> = vec![TOOLBAR];
+@@ -443,11 +473,12 @@ fn preset_panels(name: &str) -> Vec<&'static str> {
+ pub(crate) fn preset(name: &str) -> Workspace<String> {
+     let shown = preset_panels(name);
+     let closes = PANELS.iter().map(|panel| panel.id).filter(|id| !shown.contains(id)).map(|id| Action::close(id.to_owned()));
+-    let mut workspace = Workspace::new(full_layout());
++    let layout = if name == "Darkroom" { darkroom_layout } else { full_layout };
++    let mut workspace = Workspace::new(layout());
+     // The built-in layout holds every registered panel once and each of them may close, so a refusal does not arise; the
+     // full layout with every panel shown is the fallback.
+     if workspace.apply_all(closes, false, |panel: &String| permissions(panel)).is_err() {
+-        workspace = Workspace::new(full_layout());
++        workspace = Workspace::new(layout());
+     }
+     workspace
+ }
+diff --git a/crates/ui-egui/src/panels/status_bar.rs b/crates/ui-egui/src/panels/status_bar.rs
+index 587aacd..5576abe 100644
+--- a/crates/ui-egui/src/panels/status_bar.rs
++++ b/crates/ui-egui/src/panels/status_bar.rs
+@@ -81,7 +81,7 @@ pub(crate) fn uses_shell_slot(app: &PhotocraftApp) -> bool {
+ pub(crate) fn document_area_status(app: &mut PhotocraftApp, ui: &mut egui::Ui) {
+     let env = Env::of(ui);
+     let normal_body = env.get::<ShellEntry>().0.is_some_and(|shell| shell.body_mode() == BodyMode::Normal);
+-    if !normal_body || !app.ui.panels.status_bar || app.home_screen_up() || uses_shell_slot(app) {
++    if !normal_body || !app.ui.panels.status_bar || app.home_screen_up() || uses_shell_slot(app) || super::darkroom::is_active(app, false) {
+         return;
+     }
+     let label = env.words::<ShellWords>().status.clone();
+diff --git a/crates/ui-egui/src/panels/toolbar.rs b/crates/ui-egui/src/panels/toolbar.rs
+index d3d4fcb..f0585ba 100644
+--- a/crates/ui-egui/src/panels/toolbar.rs
++++ b/crates/ui-egui/src/panels/toolbar.rs
+@@ -2,15 +2,15 @@ use super::{PhotocraftApp, Tool, json};
+ use craft::behavior::IconId;
+ use craft::behavior::overlay::{Align, Side};
+ use craft::color_ui::ui::{PairWell, SwatchPair, Well};
+-use craft::ui::buttons::{IconButton, PopupMark};
++use craft::ui::buttons::{ActiveLook, IconButton, PopupMark};
+ use craft::ui::contract::overlay::{Anchor, Place};
+-use craft::ui::contract::{Bind, Entry, Gap, MemoProps, MemoView, PopupKind, Props as _, Show as _, ShowContainer as _, Tracked, clicked};
++use craft::ui::contract::{Bind, Entry, Gap, MemoProps, MemoView, PopupKind, Props as _, Show as _, ShowContainer as _, ThemeScope, Tracked, clicked};
+ use craft::ui::layout::RowAlign;
+ use craft::ui::layout_components::{Row, Stack};
+ use craft::ui::menu::Menu;
+ use craft::ui::popover::Popover;
+ use craft::ui::primitives::IconSpec;
+-use craft::ui::rails::{FlyoutButton, LastUsed, RailFooter, RailTool, ToolRail, ToolSlot, visible_slots};
++use craft::ui::rails::{FlyoutButton, LastUsed, RailDensity, RailFooter, RailTool, ToolRail, ToolSlot, visible_slots};
+ use craft::ui::runtime::commands::{CommandRef, CommandState};
+ use craft::ui::runtime::env::Label;
+ use craft::ui::shell::ScreenModeButton;
+@@ -450,14 +450,35 @@ fn measure_now(app: &mut PhotocraftApp, ui: &egui::Ui, width: f32) -> f32 {
+ /// A frame can run this twice. Every outcome comes from the pass's own widgets (a click, a drop), and the slots and
+ /// remembered tools are read again at the start of each pass, so a second pass applies only its own input.
+ pub fn toolbar(app: &mut PhotocraftApp, ui: &mut egui::Ui) {
++    toolbar_with(app, ui, false);
++}
++
++/// Floating single-column tool rail for Darkroom: opens flyouts inward (`Side::Start`), uses dense
++/// single-column spacing, high-contrast active highlight and the translucent card theme scope.
++pub(crate) fn toolbar_floating(app: &mut PhotocraftApp, ui: &mut egui::Ui) {
++    toolbar_with(app, ui, true);
++}
++
++fn toolbar_with(app: &mut PhotocraftApp, ui: &mut egui::Ui, floating: bool) {
+     let ctx = ui.ctx().clone();
+     let slots = app.toolbar_slots.get(&app.session.prefs);
+     let extras = app.toolbar_slots.extras(&app.session.prefs);
+     let remembered = app.toolbar_slots.remembered(last_used(&slots, &extras, &app.ui.group_tools));
+     let current = app.ui.tool;
+-    let opens = FLYOUTS_OPEN;
++    let opens = if floating { Side::Start } else { FLYOUTS_OPEN };
+     let (show_more, ..) = shown(app);
+-    let out = rail(&slots, &extras, &current, &remembered, opens, show_more).show_rail(ui, |ui, at| footer(app, ui, at, false));
++    let mut r = rail(&slots, &extras, &current, &remembered, opens, show_more);
++    if floating {
++        r = r
++            .density(RailDensity::Dense)
++            .active_look(ActiveLook::Inverted)
++            .theme(ThemeScope::new().theme(crate::theme::darkroom_card_theme_def()));
++    }
++    let out = r.show_rail(ui, |ui, at| {
++        if !floating {
++            footer(app, ui, at, false);
++        }
++    });
+ 
+     if let Some(tool) = out.select {
+         crate::tool_memory::select(app, tool);
+diff --git a/crates/ui-egui/src/prefs/prefs_ui/appearance.rs b/crates/ui-egui/src/prefs/prefs_ui/appearance.rs
+index a51de37..2478564 100644
+--- a/crates/ui-egui/src/prefs/prefs_ui/appearance.rs
++++ b/crates/ui-egui/src/prefs/prefs_ui/appearance.rs
+@@ -77,8 +77,8 @@ pub(crate) fn step_brightness(app: &mut PhotocraftApp, ctx: &egui::Context, ligh
+ pub fn theme_menu(app: &PhotocraftApp) -> ThemeMenu {
+     let interface = &app.session.prefs().interface;
+     let mut rows = Vec::new();
+-    for (row, dark) in [(AppTheme::light_row(), false), (AppTheme::dark_row(), true)] {
+-        for theme in &row {
++    for (row, dark) in [(&AppTheme::light_row()[..], false), (&AppTheme::dark_row()[..], true)] {
++        for theme in row {
+             rows.push(ThemeRow::new(theme.id().clone(), dark, app.framework.theme_name(theme.id(), dark)));
+         }
+     }
+diff --git a/crates/ui-egui/src/theme.rs b/crates/ui-egui/src/theme.rs
+index 62d3e8b..e2bc841 100644
+--- a/crates/ui-egui/src/theme.rs
++++ b/crates/ui-egui/src/theme.rs
+@@ -18,7 +18,7 @@
+ //!
+ //! Widgets read [`Tokens::get`] instead of hard-coding colours, so every theme applies everywhere.
+ 
+-use craft::theme::{ColorToken, ThemeDef, ThemeId};
++use craft::theme::{ColorToken, RadiusSet, Rgba, ShapeSeed, ThemeDef, ThemeId};
+ use craft::ui::fonts::UiFonts;
+ use egui::{Color32, CornerRadius, FontData, FontFamily, FontId, Stroke, TextStyle, Visuals};
+ use photocraft_engine::prefs::UiFontSize;
+@@ -53,10 +53,12 @@ enum Palette {
+     SoftDark,
+     /// A low-contrast light theme: pale violet-grey surfaces, softened dark text and a periwinkle accent.
+     SoftLight,
++    /// Darkroom: the suite's Graphite seeds as a Mac-style dark editor on the Studio layout.
++    Darkroom,
+ }
+ 
+ impl Palette {
+-    const ALL: [Palette; 14] = [
++    const ALL: [Palette; 15] = [
+         Palette::Pro,
+         Palette::ProMedium,
+         Palette::ProLightGray,
+@@ -71,6 +73,7 @@ impl Palette {
+         Palette::BreezeDark,
+         Palette::SoftDark,
+         Palette::SoftLight,
++        Palette::Darkroom,
+     ];
+ 
+     /// The suite theme id and mode the palette draws.
+@@ -90,6 +93,7 @@ impl Palette {
+             Palette::BreezeDark => ("craft.breeze", true),
+             Palette::SoftDark => ("craft.soft", true),
+             Palette::SoftLight => ("craft.soft", false),
++            Palette::Darkroom => ("craft.graphite", true),
+         }
+     }
+ 
+@@ -109,6 +113,7 @@ impl Palette {
+             Palette::BreezeDark => "Breeze Dark",
+             Palette::SoftDark => "Soft Dark",
+             Palette::SoftLight => "Soft Light",
++            Palette::Darkroom => "Darkroom",
+         }
+     }
+ 
+@@ -117,8 +122,8 @@ impl Palette {
+         [Palette::ProLight, Palette::ProLightGray, Palette::StudioLight, Palette::Classic, Palette::Adwaita, Palette::BreezeLight, Palette::SoftLight];
+ 
+     /// The Dark Theme row, in PhotoCraft's order.
+-    const DARK_ROW: [Palette; 7] =
+-        [Palette::ProMedium, Palette::Pro, Palette::Studio, Palette::SolarizedDark, Palette::AdwaitaDark, Palette::BreezeDark, Palette::SoftDark];
++    const DARK_ROW: [Palette; 8] =
++        [Palette::Darkroom, Palette::ProMedium, Palette::Pro, Palette::Studio, Palette::SolarizedDark, Palette::AdwaitaDark, Palette::BreezeDark, Palette::SoftDark];
+ 
+     /// Photoshop's four interface brightnesses, darkest first.
+     const BRIGHTNESSES: [Palette; 4] = [Palette::Pro, Palette::ProMedium, Palette::ProLightGray, Palette::ProLight];
+@@ -166,10 +171,87 @@ impl Default for AppTheme {
+ impl From<Palette> for AppTheme {
+     fn from(palette: Palette) -> Self {
+         let (id, _) = palette.theme();
+-        AppTheme { id: ThemeId::parse(id).unwrap_or_else(|_| ThemeId::suite_default()), tokens: Tokens::for_palette(palette), library: None }
++        let library = matches!(palette, Palette::Darkroom).then(darkroom_theme_def);
++        AppTheme { id: ThemeId::parse(id).unwrap_or_else(|_| ThemeId::suite_default()), tokens: Tokens::for_palette(palette), library }
+     }
+ }
+ 
++/// Custom suite theme definition for Darkroom: dark graphite surfaces, restrained macOS pink
++/// accent and soft rounded corners.
++pub(crate) fn darkroom_theme_def() -> Arc<ThemeDef> {
++    static DEF: std::sync::OnceLock<Arc<ThemeDef>> = std::sync::OnceLock::new();
++    Arc::clone(DEF.get_or_init(|| {
++        let mut def = craft::theme::builtins()
++            .iter()
++            .find(|t| t.id.as_str() == "craft.graphite")
++            .cloned()
++            .unwrap_or_else(|| craft::theme::builtins()[0].clone());
++        let pink = Rgba([240, 78, 126, 255]);
++        def.seeds.accent = pink;
++        def.mode_seeds.dark.accent = Some(pink);
++        def.shape = Some(ShapeSeed {
++            radius: Some(RadiusSet {
++                sm: 4.0,
++                control: 7.0,
++                surface: 14.0,
++                window: 14.0,
++                panel: 14.0,
++                button: 8.0,
++                pill: 999.0,
++            }),
++            radius_offset: None,
++            button_radius: None,
++            edge: None,
++            knob: None,
++            wells: None,
++        });
++        let dark = &mut def.pins.dark.colors;
++        dark.insert(ColorToken::AccentSolid, pink);
++        dark.insert(ColorToken::AccentStrong, Rgba([232, 66, 114, 255]));
++        dark.insert(ColorToken::AccentSoft, Rgba([240, 78, 126, 62]));
++        dark.insert(ColorToken::AccentBorder, Rgba([240, 78, 126, 185]));
++        dark.insert(ColorToken::AccentText, Rgba([255, 160, 188, 255]));
++        dark.insert(ColorToken::LineFocus, pink);
++        dark.insert(ColorToken::TextOnAccent, Rgba([255, 255, 255, 255]));
++        dark.insert(ColorToken::TextOnStrong, Rgba([255, 255, 255, 255]));
++        dark.insert(ColorToken::SurfaceBackground, Rgba([24, 24, 28, 255]));
++        dark.insert(ColorToken::SurfaceCanvas, Rgba([20, 20, 24, 255]));
++        dark.insert(ColorToken::SurfaceChrome, Rgba([34, 34, 38, 255]));
++        dark.insert(ColorToken::SurfacePanel, Rgba([38, 40, 48, 232]));
++        dark.insert(ColorToken::SurfaceRaised, Rgba([62, 64, 74, 204]));
++        dark.insert(ColorToken::SurfaceSunken, Rgba([22, 23, 29, 175]));
++        dark.insert(ColorToken::LineBorder, Rgba([255, 255, 255, 48]));
++        dark.insert(ColorToken::LineDivider, Rgba([255, 255, 255, 24]));
++        dark.insert(ColorToken::LineControlEdge, Rgba([255, 255, 255, 42]));
++        dark.insert(ColorToken::StateHover, Rgba([255, 255, 255, 26]));
++        dark.insert(ColorToken::StatePressed, Rgba([255, 255, 255, 44]));
++        dark.insert(ColorToken::StateSelected, Rgba([255, 255, 255, 36]));
++        dark.insert(ColorToken::TextNormal, Rgba([243, 243, 247, 255]));
++        dark.insert(ColorToken::TextMuted, Rgba([204, 205, 214, 255]));
++        dark.insert(ColorToken::TextFaint, Rgba([162, 164, 176, 255]));
++        Arc::new(def)
++    }))
++}
++
++/// Scoped theme for Darkroom's floating translucent cards: clears `SurfaceChrome` so the
++/// single-column `ToolRail` sits cleanly inside its rounded pill glass card, and keeps panels,
++/// inputs and sections translucent so the photo shows through.
++pub(crate) fn darkroom_card_theme_def() -> Arc<ThemeDef> {
++    static DEF: std::sync::OnceLock<Arc<ThemeDef>> = std::sync::OnceLock::new();
++    Arc::clone(DEF.get_or_init(|| {
++        let mut def = (*darkroom_theme_def()).clone();
++        let dark = &mut def.pins.dark.colors;
++        dark.insert(ColorToken::SurfaceChrome, Rgba([0, 0, 0, 0]));
++        dark.insert(ColorToken::SurfacePanel, Rgba([36, 38, 46, 176]));
++        dark.insert(ColorToken::SurfaceBackground, Rgba([28, 30, 38, 130]));
++        dark.insert(ColorToken::SurfaceCanvas, Rgba([255, 255, 255, 14]));
++        dark.insert(ColorToken::SurfaceSunken, Rgba([20, 22, 28, 120]));
++        dark.insert(ColorToken::SurfaceRaised, Rgba([255, 255, 255, 30]));
++        dark.insert(ColorToken::StateSelected, Rgba([255, 255, 255, 42]));
++        Arc::new(def)
++    }))
++}
++
+ macro_rules! palette_themes {
+     ($($name:ident => $variant:ident),+ $(,)?) => {
+         impl AppTheme {
+@@ -182,12 +264,12 @@ palette_themes! {
+     pro => Pro, pro_medium => ProMedium, pro_light_gray => ProLightGray, pro_light => ProLight,
+     studio => Studio, studio_light => StudioLight, classic => Classic, solarized_dark => SolarizedDark,
+     adwaita => Adwaita, adwaita_dark => AdwaitaDark, breeze_light => BreezeLight, breeze_dark => BreezeDark,
+-    soft_dark => SoftDark, soft_light => SoftLight,
++    soft_dark => SoftDark, soft_light => SoftLight, darkroom => Darkroom,
+ }
+ 
+ impl AppTheme {
+     /// The themes PhotoCraft has palettes for, in the order of its Appearance settings.
+-    pub fn all() -> [AppTheme; 14] {
++    pub fn all() -> [AppTheme; 15] {
+         Palette::ALL.map(AppTheme::from)
+     }
+ 
+@@ -197,7 +279,7 @@ impl AppTheme {
+     }
+ 
+     /// The themes the Dark Theme row offers, in its order.
+-    pub fn dark_row() -> [AppTheme; 7] {
++    pub fn dark_row() -> [AppTheme; 8] {
+         Palette::DARK_ROW.map(AppTheme::from)
+     }
+ 
+@@ -831,6 +913,46 @@ impl Tokens {
+                 caption_close_text: Color32::WHITE,
+                 scrim: Color32::from_black_alpha(90),
+             },
++            // Darkroom: translucent frosted-glass graphite surfaces, quiet dark surround,
++            // restrained macOS pink accent and soft rounded corners.
++            Palette::Darkroom => Tokens {
++                dark: kind.is_dark(),
++                chrome: Color32::from_rgb(33, 34, 38),
++                canvas: Color32::from_rgb(20, 20, 24),
++                dock: Color32::from_rgba_unmultiplied(32, 34, 42, 168),
++                card: Color32::from_rgba_unmultiplied(32, 34, 42, 242),
++                card_border: Color32::from_rgba_unmultiplied(255, 255, 255, 58),
++                field: Color32::from_rgba_unmultiplied(22, 23, 30, 136),
++                field_border: Color32::from_rgba_unmultiplied(255, 255, 255, 44),
++                hover: Color32::from_rgba_unmultiplied(255, 255, 255, 26),
++                pressed: Color32::from_rgba_unmultiplied(255, 255, 255, 44),
++                text: Color32::from_rgb(243, 243, 247),
++                text_dim: Color32::from_rgb(204, 205, 214),
++                text_faint: Color32::from_rgb(162, 164, 176),
++                icon: Color32::from_rgb(232, 233, 238),
++                accent: Color32::from_rgb(240, 78, 126),
++                accent_soft: Color32::from_rgba_unmultiplied(240, 78, 126, 62),
++                accent_border: Color32::from_rgba_unmultiplied(240, 78, 126, 180),
++                accent_text: Color32::from_rgb(255, 166, 192),
++                separator: Color32::from_rgba_unmultiplied(255, 255, 255, 24),
++                shadow: Color32::from_black_alpha(120),
++                primary_bg: Color32::from_rgb(232, 66, 114),
++                primary_text: Color32::WHITE,
++                danger: Color32::from_rgb(255, 98, 89),
++                warning: Color32::from_rgb(255, 193, 77),
++                radius_sm: 6.0,
++                radius: 10.0,
++                radius_lg: 14.0,
++                bevel: false,
++                pro: false,
++                tab_strip: Color32::TRANSPARENT,
++                row_selected: Color32::from_rgba_unmultiplied(255, 255, 255, 36),
++                histogram_bg: Color32::from_rgba_unmultiplied(20, 22, 28, 110),
++                histogram_level: 224,
++                caption_close: Color32::from_rgb(224, 68, 62),
++                caption_close_text: Color32::WHITE,
++                scrim: Color32::from_black_alpha(110),
++            },
+             // Ethan Schoonover's Solarized Dark palette: base03 canvas, base02 surfaces, base0
+             // body text and the Solarized blue accent. https://ethanschoonover.com/solarized/
+             // (MIT; see LICENSE-solarized.txt)

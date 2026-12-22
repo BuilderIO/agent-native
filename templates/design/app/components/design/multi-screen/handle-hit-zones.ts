@@ -82,6 +82,21 @@ export function getEdgeOutwardReachClearOf(
   return reach;
 }
 
+export function topReachClearOfLabel(
+  span: { left: number; right: number },
+  frameTop: number,
+  label: HitRect | null | undefined,
+  outward: number,
+): number {
+  if (!label) return outward;
+  const labelBottom = label.y + label.height;
+  const overlapsX = label.x < span.right && label.x + label.width > span.left;
+  if (!overlapsX || labelBottom <= frameTop - outward || label.y >= frameTop) {
+    return outward;
+  }
+  return Math.max(0, Math.min(outward, frameTop - labelBottom));
+}
+
 export interface CornerHandleGeometry {
   size: number;
   offsetX: number;
@@ -113,12 +128,14 @@ export function getCornerHitGeometry(
   scaleY: number,
   width: number,
   height: number,
+  maxOutwardY = Number.POSITIVE_INFINITY,
 ) {
   const outwardX = CORNER_HIT_REACH_PX * scaleX;
-  const outwardY = CORNER_HIT_REACH_PX * scaleY;
+  const nominalY = CORNER_HIT_REACH_PX * scaleY;
+  const outwardY = Math.max(0, Math.min(nominalY, maxOutwardY));
   return {
     width: outwardX + clampHandleInwardReach(outwardX, width),
-    height: outwardY + clampHandleInwardReach(outwardY, height),
+    height: outwardY + clampHandleInwardReach(nominalY, height),
     outwardX,
     outwardY,
   };

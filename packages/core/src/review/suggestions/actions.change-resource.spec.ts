@@ -9,6 +9,7 @@ import {
   getResourceSuggestion,
   getResourceSuggestionProposalByCreationKey,
   listResourceSuggestions,
+  reopenResourceSuggestion,
   updateResourceSuggestion,
 } from "./actions.js";
 import type { ResourceSuggestion } from "./types.js";
@@ -48,6 +49,12 @@ describe("suggestion change events", () => {
         { suggestions: [suggestion] } as never,
       ),
     ).toEqual(resource);
+    expect(
+      reopenResourceSuggestion.changeResource?.(
+        { id: "s-1" } as never,
+        { suggestion } as never,
+      ),
+    ).toEqual(resource);
   });
 
   it("name nothing when a decision returns no suggestion", () => {
@@ -70,6 +77,7 @@ describe("suggestion change events", () => {
       updateResourceSuggestion,
       decideResourceSuggestion,
       decideResourceSuggestionProposal,
+      reopenResourceSuggestion,
     ]) {
       expect(
         action.changeResource?.({} as never, undefined as never),
@@ -99,6 +107,7 @@ describe("suggestion actions over MCP", () => {
   it.each([
     ["decide-resource-suggestion", decideResourceSuggestion],
     ["decide-resource-suggestion-proposal", decideResourceSuggestionProposal],
+    ["reopen-resource-suggestion", reopenResourceSuggestion],
   ] as const)(
     "serves %s unlisted, and asks only outside agents to approve it",
     async (_name, action) => {

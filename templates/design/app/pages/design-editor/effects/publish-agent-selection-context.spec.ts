@@ -74,7 +74,6 @@ function argsFor({
     persistedSelectionContextRef: { current: null },
     persistedSelectionStateRef: { current: null },
     persistedSelectionWriteTimerRef: { current: null },
-    responsiveEditScope: "base" as Args["responsiveEditScope"],
     reviewThreadId: null,
     screens: summarizeAgentSelectionScreens(files, {}, new Map()),
     selectedElement: null,

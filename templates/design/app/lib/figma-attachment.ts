@@ -2,13 +2,7 @@ import { callAction } from "@agent-native/core/client/hooks";
 import type { FigmaReferenceFrame } from "@shared/figma-reference";
 
 import { getFigmaClipboardContent } from "@/lib/design-import";
-import {
-  browserImageUploader,
-  browserImportId,
-  completeFigInBrowser,
-  prepareFigImport,
-  type PreparedFigImport,
-} from "@/lib/fig-client-import";
+import type { PreparedFigImport } from "@/lib/fig-client-import";
 import {
   extractFigmeta,
   resolveFigmaPasteImportCall,
@@ -214,6 +208,12 @@ async function gzipBase64(text: string): Promise<string> {
 }
 
 async function readFileReference(file: File): Promise<FigmaReference> {
+  const {
+    browserImageUploader,
+    browserImportId,
+    completeFigInBrowser,
+    prepareFigImport,
+  } = await import("@/lib/fig-client-import");
   const prepared = await prepareFigImport(file);
   let rendered: Awaited<ReturnType<PreparedFigImport["render"]>>;
   try {

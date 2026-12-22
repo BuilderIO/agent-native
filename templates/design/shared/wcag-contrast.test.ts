@@ -1,11 +1,11 @@
-import { describe, expect, it } from "vitest";
-
 import {
   linearSrgbToOklch,
   linearToRgbaGamutMapped,
   rgbaToLinearSrgb,
   type Vec3,
-} from "./color-spaces";
+} from "@agent-native/toolkit/ui/base-ui/color-spaces";
+import { describe, expect, it } from "vitest";
+
 import { parseCssColor, rgbaToHex } from "./color-utils";
 import {
   compositeOver,

@@ -88,6 +88,7 @@ afterEach(async () => {
 
 function canvas(props: {
   interactMode: boolean;
+  reportRouteInInteract?: boolean;
   content?: string;
   sourceType?: "inline" | "localhost" | "fusion";
   embedded?: boolean;
@@ -100,6 +101,7 @@ function canvas(props: {
       contentKey="screen-home"
       screenId="screen-home"
       sourceType={props.sourceType}
+      reportRouteInInteract={props.reportRouteInInteract ?? false}
       bridgeUrl={localhost ? "http://127.0.0.1:7331" : undefined}
       connectionId={localhost ? "localhost_connection" : undefined}
       previewToken={localhost ? "preview-token" : undefined}
@@ -484,9 +486,40 @@ describe("DesignCanvas in Interact: a screen served from a URL", () => {
     ]);
     expect(script).not.toContain("data-agent-native-editor-chrome-bridge");
     expect(
-      container.querySelector(".bg-background\\/85"),
+      container.querySelector(".bg-surface-app\\/85"),
       "no blocking cover waits for an editor bridge Interact never installs",
     ).toBeNull();
+  });
+
+  it("adds the route and source bridges for a Builder app only when Studio asks for them", async () => {
+    await act(async () =>
+      root.render(
+        canvas({
+          interactMode: true,
+          reportRouteInInteract: true,
+          sourceType: "fusion",
+          content: "https://branch.builder.test/app",
+        }),
+      ),
+    );
+    const iframe = previewIframe();
+    const target = iframe?.contentWindow;
+    if (!iframe || !target) throw new Error("Expected the preview frame");
+    const post = vi.spyOn(target, "postMessage");
+    await act(async () => {
+      iframe.dispatchEvent(new Event("load"));
+    });
+    const install = post.mock.calls.find(
+      ([message]) =>
+        (message as { type?: string } | null)?.type ===
+        "agentNative.installBridge",
+    );
+    const script = String((install?.[0] as { script?: string }).script);
+    expect(scriptMarkers(script).map((tag) => tag.trim())).toEqual([
+      "<script data-agent-native-live-route-bridge>",
+      `<script data-agent-native-interact-source-bridge data-host-origin="${window.location.origin}">`,
+      "<script data-agent-native-interact-capture-bridge>",
+    ]);
   });
 
   it("does not hand the editor bridge to a page served from another origin", async () => {

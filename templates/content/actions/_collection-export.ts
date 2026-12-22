@@ -852,7 +852,7 @@ export async function buildCollectionExportProjection(
         pageItems,
         requiredProperties,
         { ...query, sorts: [] },
-        { today, timeZone },
+        { today, timeZone, viewerEmail: getRequestUserEmail() },
       );
     }
     const remainingIds = new Set(pageItems.map((item) => item.document.id));

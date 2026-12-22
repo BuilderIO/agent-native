@@ -1,6 +1,6 @@
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import { isRunningAppSourceType } from "@shared/source-mode";
 import { useState, useEffect, useCallback, useRef } from "react";
-import { toast } from "sonner";
 
 import { flipScale } from "@/components/design/edit-panel/transform-helpers";
 import { resolveScreenHeightMode } from "@/components/design/multi-screen/screen-height";
@@ -134,7 +134,6 @@ export function useEditorEditCommands({
     latestClipboardMutationContentRef,
     clipboardPasteUndoStackRef,
     clipboardPasteRedoStackRef,
-    activeBreakpointWidthStateRef,
     undoManagerRef,
     contentUndoStackRef,
     contentRedoStackRef,
@@ -189,13 +188,11 @@ export function useEditorEditCommands({
     updateLiveScreenSnapshotContent,
   } = editorFilesAndSaving;
   const {
-    responsiveEditScopeRef,
     applyGeometryHistoryContentChangesRef,
     enqueueFrameGeometryDataSave,
     writeFrameGeometrySnapshot,
     handleGeometryCommit,
     activeFile,
-    activeBreakpointUpperBoundPx,
     activeCanvasSourceType,
   } = editorActiveScreenAndGeometry;
   const {
@@ -372,8 +369,10 @@ export function useEditorEditCommands({
             : current,
         );
         if (!rollbackIsComplete) {
-          toast.error(t("designEditor.toasts.layerMoveFailed"), {
-            duration: 4000,
+          toast.add({
+            type: "error",
+            title: t("designEditor.toasts.layerMoveFailed"),
+            timeout: 4000,
           });
         }
         return;
@@ -383,8 +382,10 @@ export function useEditorEditCommands({
           runtimeStructurePendingTransactionRef,
           transactionId,
         );
-        toast.error(t("designEditor.toasts.layerMoveFailed"), {
-          duration: 4000,
+        toast.add({
+          type: "error",
+          title: t("designEditor.toasts.layerMoveFailed"),
+          timeout: 4000,
         });
         return;
       }
@@ -401,8 +402,10 @@ export function useEditorEditCommands({
         );
       }
       if (!rollbackIsComplete) {
-        toast.error(t("designEditor.toasts.layerMoveFailed"), {
-          duration: 4000,
+        toast.add({
+          type: "error",
+          title: t("designEditor.toasts.layerMoveFailed"),
+          timeout: 4000,
         });
       }
     },
@@ -664,12 +667,19 @@ export function useEditorEditCommands({
               throw new Error("Screen source could not be loaded");
             deleteScreens(loaded);
           } catch {
-            toast.error(t("designEditor.sourceLoadFailed"));
+            toast.add({
+              type: "error",
+              title: t("designEditor.sourceLoadFailed"),
+            });
           } finally {
             release();
           }
         },
-        () => toast.error(t("designEditor.sourceLoadFailed")),
+        () =>
+          toast.add({
+            type: "error",
+            title: t("designEditor.sourceLoadFailed"),
+          }),
       );
       return false;
     },
@@ -773,8 +783,6 @@ export function useEditorEditCommands({
         {
           activeFile,
           applyLinkedComponentEdit,
-          activeBreakpointUpperBoundPx,
-          activeBreakpointWidthStateRef,
           applyLocalContentUpdate,
           canEditDesign,
           codeLayerOwnerByNodeIdRef,
@@ -793,15 +801,15 @@ export function useEditorEditCommands({
             };
           },
           reportRefusal: (reason) =>
-            toast.error(
-              t(
+            toast.add({
+              type: "error",
+              title: t(
                 reason === "linked-component"
                   ? "designEditor.componentInstances.linkedEditScopeUnsupported"
                   : "designEditor.patchProof.selectorMissing",
               ),
-              { duration: 4000 },
-            ),
-          responsiveEditScopeRef,
+              timeout: 4000,
+            }),
           selectedElement,
           selectedLayerIdsState,
           setSelectedElement,
@@ -811,7 +819,6 @@ export function useEditorEditCommands({
     },
     [
       activeFile,
-      activeBreakpointUpperBoundPx,
       applyLinkedComponentEdit,
       applyLocalContentUpdate,
       canEditDesign,
@@ -892,7 +899,6 @@ export function useEditorEditCommands({
       return runNudgeSelection(
         {
           activeFile,
-          activeBreakpointUpperBoundPx,
           applyLinkedComponentEdit,
           applyLocalContentUpdate,
           boardFileId,
@@ -926,7 +932,6 @@ export function useEditorEditCommands({
       );
     },
     [
-      activeBreakpointUpperBoundPx,
       activeCanvasSourceType,
       activeFile,
       applyLinkedComponentEdit,

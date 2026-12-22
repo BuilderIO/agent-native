@@ -1,4 +1,4 @@
-import { defineAction } from "@agent-native/core/action";
+import { defineAction, isOutsideAgentCall } from "@agent-native/core/action";
 import { z } from "zod";
 
 import {
@@ -32,5 +32,7 @@ export default defineAction({
         "The set's updatedAt from list-key-dates when the rename was made; refuses it if the set changed since",
       ),
   }),
+  mcpTool: "search",
+  needsApproval: (_args, ctx) => isOutsideAgentCall(ctx),
   run: async (input) => saveKeyDateSet(requireKeyDateScope(), input),
 });

@@ -6,7 +6,7 @@ name: "References"
 user_promise: "A compact reference points to a stable Page, Collection, or Block without pretending to be computation."
 primary_user_job: "Mention and reuse a known object so people can navigate, render, and index the same identity everywhere."
 kind: "primitive"
-state: "approved_shape"
+state: "in_progress"
 publicness: "public"
 availability: "universal"
 dependencies: ["content.object.page", "content.object.block"]
@@ -20,9 +20,9 @@ proof_requirements:
     "Portable encoding and explicit broken/deleted target states",
     "Renderer inheritance and UI/Action parity",
   ]
-evidence: []
+evidence: ["../../../actions/block-links.db.test.ts"]
 superseded_by: null
-last_reviewed: "2026-07-29"
+last_reviewed: "2026-12-01"
 ---
 
 # References
@@ -61,7 +61,9 @@ Given a reference to a Page a reader cannot access, when the reader opens, searc
 
 ## Current evidence
 
-Current Content can link Pages and has reference-like editor substrate. It does not yet prove a generic stable Reference value across Page, Collection, and Block targets, portable degradation, or universal access-safe indexing; this remains `approved_shape`.
+Pages link to and mention Pages, and a Block's menu copies a link to that one Block: opening it scrolls to the Block and outlines it, and a deleted Block, one the page never had, or one the reader can't see is named instead of failing silently. The editor sends each Block's ID with every save, so a link survives rewrites, type changes, drags, and edits. Database tests cover stable IDs for every editor, stale tabs and merges, retried saves, a deleted Block found again after undo, and missing or unreadable targets.
+
+Missing: one Reference value shared by Pages, Collections, and Blocks, portable degradation in export, and access-safe indexing of every reference. This Capability is `in_progress`.
 
 ## Proof plan
 

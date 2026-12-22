@@ -170,7 +170,7 @@ describe("source demand", () => {
       { width: 480, height: 320 },
     );
     const painted = new Set(["screen-262", "screen-263", "screen-0"]);
-    const { pinned, preview } = selectSourceDemand({
+    const { pinned, preview, inView } = selectSourceDemand({
       frames,
       liveIds: new Set(),
       protectedIds: new Set(),
@@ -180,6 +180,8 @@ describe("source demand", () => {
     });
     expect(pinned).toEqual(["screen-262", "screen-263"]);
     expect(preview).not.toContain("screen-262");
+    expect(inView.slice(0, 2)).toEqual(["screen-262", "screen-263"]);
+    expect(inView.slice(2)).toEqual(preview.slice(0, inView.length - 2));
     // A painted screen out of view is only a preview candidate, never held.
     expect(pinned).not.toContain("screen-0");
   });
@@ -247,6 +249,7 @@ describe("source demand", () => {
     ).toEqual({
       pinned: ["screen-0", "screen-1"],
       preview: [],
+      inView: [],
     });
     const settled = selectSourceDemand({
       ...options,

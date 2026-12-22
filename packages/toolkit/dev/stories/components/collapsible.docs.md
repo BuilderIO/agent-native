@@ -5,12 +5,12 @@ Compose `CollapsibleTrigger` with a Button through `render`. Base UI maintains t
 Use `defaultOpen` for an initial preference. For a view that restores a saved preference, pass `open` and `onOpenChange` to `Collapsible`. The States story shows independent open and closed regions.
 
 ```tsx
+import { Button } from "@agent-native/toolkit/ui/base-ui/button";
 import {
   Collapsible,
   CollapsibleTrigger,
   CollapsiblePanel,
 } from "@agent-native/toolkit/ui/base-ui/collapsible";
-import { Button } from "@agent-native/toolkit/ui/base-ui/button";
 
 export function PaddingDetails() {
   return (

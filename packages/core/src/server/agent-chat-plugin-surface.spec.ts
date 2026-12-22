@@ -406,7 +406,9 @@ describe("request-scoped action surface", () => {
     expect(route).toContain("...orgScope,");
     expect(route).toContain("const titleRequestContext = {");
     expect(route).toContain("requestOrigin: getForwardedRequestOrigin(event)");
-    expect(route).toContain("isLoopbackRequest: isLoopbackRequest(event)");
+    expect(route).toContain(
+      "isLoopbackRequest: isLocalDevLoopbackRequest(event)",
+    );
     expect(route).toContain(
       "isDirectLoopbackRequest: isDirectLoopbackRequest(event)",
     );
@@ -456,7 +458,7 @@ describe("request-scoped action surface", () => {
       "requestOrigin: getForwardedRequestOrigin(event)",
     );
     expect(queueMutation).toContain(
-      "isLoopbackRequest: isLoopbackRequest(event)",
+      "isLoopbackRequest: isLocalDevLoopbackRequest(event)",
     );
     expect(queueMutation).toContain(
       "isDirectLoopbackRequest: isDirectLoopbackRequest(event)",
@@ -702,14 +704,12 @@ describe("connect setup initial tool names", () => {
 });
 
 describe("interactive agent run options — wiring guards", () => {
-  it("spreads resolveInteractiveAgentRunOptions(options) into every createProductionAgentHandler call site", () => {
+  it("spreads resolveInteractiveAgentRunOptions(options) into every createChatRunHandler call site", () => {
     const source = readFileSync(agentChatPluginSourceUrl, {
       encoding: "utf-8",
     });
 
-    const handlerCallSites = [
-      ...source.matchAll(/createProductionAgentHandler\(\{/g),
-    ];
+    const handlerCallSites = [...source.matchAll(/createChatRunHandler\(\{/g)];
     const handlerBlocks = handlerCallSites.map((handlerCallSite, index) => {
       const start = handlerCallSite.index ?? 0;
       const end = handlerCallSites[index + 1]?.index ?? source.length;

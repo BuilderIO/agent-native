@@ -176,6 +176,32 @@ export function isDirectLoopbackRequest(
   options: { behindDevProxy?: boolean } = {},
 ): boolean {
   const request = event.node?.req;
+  if (!request) {
+    const webRequest = event.req as Request & {
+      context?: { directLoopback?: unknown };
+    };
+    if (
+      !isLoopbackRequest(event) ||
+      webRequest.context?.directLoopback !== true ||
+      !URL.canParse(webRequest.url) ||
+      [...webRequest.headers.keys()].some(
+        (name) => name === "forwarded" || name.startsWith("x-forwarded-"),
+      )
+    ) {
+      return false;
+    }
+    const url = new URL(webRequest.url);
+    const hostHeader = webRequest.headers.get("host");
+    return (
+      (url.protocol === "http:" || url.protocol === "https:") &&
+      url.username === "" &&
+      url.password === "" &&
+      (hostHeader === null || hostHeader === url.host) &&
+      url.hostname === "127.0.0.1" &&
+      url.port !== "0"
+    );
+  }
+
   const headers = request?.headers;
   const host = headers?.host;
   const socket = request?.socket;

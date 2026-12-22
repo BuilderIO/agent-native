@@ -1,0 +1,265 @@
+import { AgentNativeI18nProvider } from "@agent-native/core/client/i18n";
+import { renderToStaticMarkup } from "react-dom/server";
+import { MemoryRouter } from "react-router";
+import { assert, expect, it } from "vitest";
+
+import { docsI18nCatalog } from "../../i18n";
+import { guideScore } from "../../lib/alternatives-pages.server";
+import { buildReviewPages } from "../../lib/store-review.server";
+import { loader } from "../../routes/apps.reviews.$slug";
+import { DOCS_LOCALES } from "../docs-locale";
+import { reviews, reviewSections, reviewStudies } from "./guides";
+import { questions } from "./store-comparison-questions";
+import { prices } from "./store-comparison-sources";
+import { dataDate } from "./store-data-date";
+import { matchedTasks } from "./store-fieldwork";
+import { listingGuides } from "./store-pages";
+import { EditorPrices } from "./store-quick-review";
+import { StoreReview } from "./store-review";
+
+it.each(reviews)(
+  "keeps $name scores, edition and evidence together",
+  (review) => {
+    const siteUrl = "https://www.agent-native.com";
+    const report = loader({
+      params: { slug: review.id },
+      request: new Request(siteUrl + review.path),
+    });
+    assert("score" in report);
+    expect(report.grid.apps).toEqual([review.name, "Photoshop"]);
+    expect(
+      report.grid.rows.every(
+        (row) => row.values.length === 2 && row.sources.length === 2,
+      ),
+    ).toBe(true);
+    expect(
+      report.trials.every((t) => t.runs.some((run) => run.app === review.name)),
+    ).toBe(true);
+    const html = renderToStaticMarkup(
+      <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
+        <MemoryRouter initialEntries={[review.path]}>
+          <StoreReview {...report} />
+        </MemoryRouter>
+      </AgentNativeI18nProvider>,
+    );
+    const anchors = [...html.matchAll(/ id="(score-[^"]+)"/g)].map((m) => m[1]);
+    expect(anchors).toEqual(["score-" + review.id]);
+    for (const id of [
+      "matrix",
+      "reports",
+      "development",
+      "scoring",
+      "prices",
+      "performance",
+      "file-compatibility",
+    ])
+      expect(html).toContain('id="' + id + '"');
+    expect(html).toContain('href="/download/#store=app/' + review.id + '"');
+    // oracle-change: A review can bring its own matched pair of windows.
+    const windows = review.pairs?.windows.map(({ src }) => src) ?? [
+      review.window.src,
+      "/store-preview/samples/lake-photoshop.webp",
+    ];
+    const hero = html
+      .split(">")
+      .find((tag) => tag.includes(`src="${windows[0]}"`));
+    expect(hero).toContain('loading="eager"');
+    for (const src of windows)
+      expect(html.split("</header>")[0]).toContain(src);
+    expect(hero).toContain('decoding="async"');
+    expect(html).toContain(review.headline);
+    const intro = html.split('id="interface"')[1]?.split("</p>")[0];
+    expect(intro).toContain("<strong");
+    expect(intro).not.toContain("**");
+    expect(html).not.toContain("Show differences only");
+    expect(html).toContain(review.edition);
+    // oracle-change: The teaser leads into paired workspaces, then one expandable speed chart before the verdict.
+    expect(html).toContain(
+      review.id === "photocraft"
+        ? "curves-photoshop.webp"
+        : "riviera-photoshop.webp",
+    );
+    expect(html.split("</header>")[0]).not.toContain(review.edition);
+    const speed = html.split('id="performance"')[1]?.split("</section>")[0];
+    assert.isDefined(speed);
+    expect(speed.match(/<details/g)).toHaveLength(1);
+    expect(speed.split("</details>")[1]).toContain(dataDate("performance"));
+    expect(speed).toContain("Show all timings");
+    expect(speed).toContain("Open a 340 MB PSD");
+    expect(html.indexOf('id="recommendation"')).toBeGreaterThan(
+      html.indexOf('id="reports"'),
+    );
+    const order = [
+      "matrix",
+      "performance",
+      "development",
+      "customization",
+      "mods",
+      "recommendation",
+      "questions",
+    ];
+    expect(
+      [...html.matchAll(/ id="([^"]+)"/g)]
+        .map(([, id]) => id)
+        .filter((id) => order.some((section) => section === id)),
+    ).toEqual(order);
+    for (const match of html.matchAll(/href="#([^"]+)"/g))
+      expect(html).toContain('id="' + match[1] + '"');
+    const csv = decodeURIComponent(
+      html.split("data:text/csv;charset=utf-8,")[1]?.split('"')[0] ?? "",
+    );
+    expect(csv).toContain(review.name);
+    expect(csv).not.toContain(
+      review.id === "photocraft" ? "Compositor" : "PhotoCraft",
+    );
+    const customization = html
+      .split('id="customization"')[1]
+      ?.split("</section>")[0];
+    assert.isDefined(customization);
+    expect(customization.match(/href="#mods"/g)).toHaveLength(1);
+    expect(customization).toContain(
+      `aria-label="Customize with mods · ${review.name}"`,
+    );
+    const mods = html.split('id="mods"')[1]?.split("</section>")[0];
+    expect(mods).toContain(`href="/apps/mods/?app=${review.id}"`);
+    // oracle-change: The review explains mods in its own words.
+    expect(html).toContain("Mods change how an app looks or works.");
+    const md = buildReviewPages(guideScore, siteUrl).find(
+      (r) => r.path === review.path,
+    )?.markdown;
+    expect(md).toContain(review.result);
+    expect(md?.split("## Performance")[1]?.split("## Pricing")[0]).toContain(
+      dataDate("performance"),
+    );
+    const related = html.split('id="related-guides"')[1];
+    expect(html.indexOf('id="related-guides"')).toBeGreaterThan(
+      html.indexOf('id="scoring"'),
+    );
+    assert.isDefined(related);
+    expect(related).toContain('href="/apps/alternatives/photoshop/"');
+    for (const item of reviews) {
+      expect(related.includes(`href="${item.path}"`)).toBe(item !== review);
+      expect(md?.includes(`](${siteUrl}${item.path})`)).toBe(item !== review);
+    }
+    for (const output of [html, md]) {
+      expect(output?.match(/What users love/g)).toHaveLength(2);
+      expect(output?.match(/What users miss/g)).toHaveLength(2);
+    }
+    const faq = questions[review.id];
+    assert.isDefined(faq);
+    for (const [, , label, href] of faq) {
+      const target = href.startsWith("#")
+        ? siteUrl + review.path + href
+        : new URL(href, siteUrl).href;
+      expect(md).toContain(`[${label}](${target})`);
+    }
+    for (const [, , , href] of faq.filter(([, , , url]) =>
+      url.startsWith("#"),
+    )) {
+      expect(html).toContain(`id="${href.slice(1)}"`);
+    }
+    const studies = reviewStudies(review);
+    expect(studies.map(({ id }) => id)).toEqual(Object.keys(review.studies));
+    for (const study of studies) {
+      const text = study.kind === "edit" ? study.result : study.body;
+      expect(html).toContain(text);
+      expect(md).toContain(text);
+      expect(study.images.length).toBeGreaterThan(1);
+      expect(html).toContain(study.heading);
+      expect(md).toContain(study.heading);
+      for (const credit of study.kind === "images" ? study.credit : []) {
+        expect(html).toContain(
+          typeof credit === "string" ? credit : credit.text,
+        );
+      }
+      for (const { src, alt } of study.images) {
+        expect(html).toContain(src.split("/").at(-1));
+        expect(html).toContain(alt);
+        expect(md).toContain(src);
+      }
+    }
+    expect(html).toContain("creativecommons.org/licenses/by/4.0/");
+    expect(html + md).not.toMatch(
+      /Lake Day|Lake Night|jungle-|info-label|SPIN → PLAY/,
+    );
+    expect(md).not.toContain("undefined");
+    const photo = review.id === "photocraft";
+    expect(html.includes("Duplicate a layer")).toBe(!photo);
+    expect(html.includes("Save a layered PSD")).toBe(photo);
+    // The review and the alternatives page read the same grade.
+    const { score: overall, values } = guideScore(report.score);
+    // oracle-change: Compositor ran two of the four graded tasks, so it has no
+    // performance grade and therefore no overall grade.
+    expect([overall, values[2]].map((v) => v?.toFixed(1))).toEqual(
+      photo ? ["76.1", "83.0"] : [undefined, undefined],
+    );
+    // The bars run in the trial’s order, not the review’s.
+    const bars = html
+      .split('id="performance"')[1]
+      ?.split("<details")[0]
+      ?.replace(/<[^>]+>/g, "");
+    expect(bars).toMatch(
+      photo
+        ? /PhotoshopA97\.9PhotoCraftB83/
+        : /PhotoshopA97\.9CompositorNot yet graded/,
+    );
+    expect(html.includes("New: first released October 2026")).toBe(photo);
+    for (const section of reviewSections(review)) {
+      expect(html).toContain('id="' + section.id + '"');
+      expect(md).toContain("## " + section.heading);
+    }
+    expect(html).not.toContain("Median read");
+    const trial = report.trials[0];
+    assert(trial);
+    expect(
+      matchedTasks(
+        trial.runs.map((run) => run.app),
+        trial,
+      )[0],
+    ).toEqual({
+      task: "Open a 340 MB PSD",
+      values: [
+        expect.closeTo(378.908, 3),
+        expect.closeTo(photo ? 418.804 : 1209.352, 3),
+      ],
+    });
+  },
+);
+it("does not route unknown apps to a default review", () => {
+  const result = loader({
+    params: { slug: "unknown" },
+    request: new Request("https://www.agent-native.com/apps/reviews/unknown/"),
+  });
+  assert("init" in result);
+  expect(result.init?.status).toBe(404);
+});
+
+it("rejects an editor with no price in both the table and review Markdown", () => {
+  const price = prices.Compositor;
+  assert.isDefined(price);
+  try {
+    delete prices.Compositor;
+    expect(() =>
+      renderToStaticMarkup(
+        <EditorPrices names={["Photoshop", "Compositor"]} />,
+      ),
+    ).toThrow("Missing price for Compositor");
+    expect(() =>
+      buildReviewPages(guideScore, "https://www.agent-native.com"),
+    ).toThrow("Missing price for Compositor");
+  } finally {
+    prices.Compositor = price;
+  }
+});
+
+it.each(reviews)(
+  "links to the $name review only from English listings",
+  (review) => {
+    expect(listingGuides(review.id, "en-US").readingPath).toBe(review.path);
+    for (const locale of DOCS_LOCALES.filter((id) => id !== "en-US")) {
+      const links = listingGuides(review.id, locale);
+      expect(links.review).toBeUndefined();
+      expect(links.readingPath).toBe("/apps/alternatives/photoshop/");
+    }
+  },
+);

@@ -1,6 +1,6 @@
 import { sendToAgentChat } from "@agent-native/core/client/agent-chat";
 import { useT } from "@agent-native/core/client/i18n";
-import { Button } from "@agent-native/toolkit/ui/button";
+import { Button } from "@agent-native/toolkit/ui/base-ui/button";
 import { type ReactNode, useCallback } from "react";
 
 import { PromptBar } from "./composer/index.js";
@@ -73,8 +73,15 @@ export function AgentAskPopover({
       trigger={
         <Button
           type="button"
-          variant={variant}
-          size={size}
+          variant={
+            variant === "default"
+              ? "solid"
+              : variant === "secondary"
+                ? "soft"
+                : "outline"
+          }
+          color={variant === "default" ? "accent" : "gray"}
+          size={size === "xs" ? "sm" : "md"}
           className={className ?? "cursor-pointer"}
         >
           {icon}
@@ -83,7 +90,7 @@ export function AgentAskPopover({
       }
     >
       {title ? (
-        <div className="px-2 py-1 text-xs font-medium text-muted-foreground">
+        <div className="px-2 py-1 text-xs font-medium text-fg-muted">
           {title}
         </div>
       ) : null}

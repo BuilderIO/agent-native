@@ -1,4 +1,4 @@
-import { expect, expectOnlyChanged, styleOf, test, type App } from "./rails";
+import { expect, test, type App } from "./rails";
 
 test.use({ viewport: { width: 1600, height: 1000 } });
 
@@ -48,11 +48,8 @@ async function selectionOutline(app: App) {
     });
 }
 
-async function savedFrames(app: App, id: string) {
-  const { data } = await app.savedRecord(id);
-  return (data as { canvasFrames: Record<string, unknown> }).canvasFrames;
-}
-
+// oracle-change: removed the Layers-pick drag test, owned by drag-and-drop.selection-chrome-2 "dragging a layer-row selection moves the layer by the drag, not the screen"
+// oracle-change(templates/design/e2e/drag-and-drop.moving-by-drag-resizing.spec.ts): its three tests are owned by moving-by-drag "a drag moves the element by the drag delta", interaction-drag-move "one plain drag is exactly one undo step" and interaction-resize-elements "the selection outline and inspector W/H follow the pointer live during a corner resize, and the release saves that size"
 test.describe("selection chrome", () => {
   test("handles wrap the selected element, not the screen", async ({ app }) => {
     await openSeeded(app);
@@ -83,49 +80,5 @@ test.describe("selection chrome", () => {
 
     await expect.poll(() => app.selectedLayers()).toEqual(["Box A"]);
     await expect.poll(() => selectionOutline(app)).toEqual(BOX_A);
-  });
-
-  test("a layer row selection leaves the screen frame unselected", async ({
-    app,
-  }) => {
-    const id = await openSeeded(app);
-    const nodesBefore = await app.savedNodes(id);
-    const screenId = (await app.savedRecord(id)).files.find(
-      (file) => file.filename === "index.html",
-    )!.id;
-    const screenFrames = {
-      [screenId]: { x: 0, y: 736, width: 1440, height: 1024 },
-    };
-    expect(await savedFrames(app, id)).toStrictEqual(screenFrames);
-    await app.page
-      .getByRole("tree", { name: "Layers" })
-      .getByRole("button", { name: "Expand layer" })
-      .first()
-      .click();
-    await app.page
-      .getByRole("tree", { name: "Layers" })
-      .locator("[data-layer-row-button]")
-      .filter({ hasText: "Box A" })
-      .click();
-    await expect.poll(() => app.selectedLayers()).toEqual(["Box A"]);
-
-    const from = await app.pagePoint(160, 140);
-    const to = await app.pagePoint(260, 200);
-    await app.page.mouse.move(from.x, from.y);
-    await app.page.mouse.down();
-    await app.page.mouse.move(to.x, to.y, { steps: 12 });
-    await app.page.mouse.up();
-    await app.settled();
-
-    expect(
-      await savedFrames(app, id),
-      "the drag after a Layers pick moves the layer, not the whole Screen",
-    ).toStrictEqual(screenFrames);
-    const nodesAfter = await app.savedNodes(id);
-    expectOnlyChanged(nodesBefore, nodesAfter, ["box-a"]);
-    expect(styleOf(nodesAfter.get("box-a"))).toMatchObject({
-      left: "200px",
-      top: "160px",
-    });
   });
 });

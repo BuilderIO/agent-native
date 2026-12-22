@@ -1,10 +1,10 @@
 // @vitest-environment happy-dom
 
+import { Toolbar } from "@agent-native/toolkit/ui/base-ui/toolbar";
+import { TooltipProvider } from "@agent-native/toolkit/ui/base-ui/tooltip";
 import { act, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-
-import { TooltipProvider } from "@/components/ui/tooltip";
 
 import {
   InteractDevicePanel,
@@ -42,7 +42,11 @@ async function mount(node: ReactNode) {
   document.body.appendChild(host);
   const root = createRoot(host);
   await act(async () => {
-    root.render(<TooltipProvider>{node}</TooltipProvider>);
+    root.render(
+      <TooltipProvider>
+        <Toolbar>{node}</Toolbar>
+      </TooltipProvider>,
+    );
   });
   unmounts.push(() =>
     act(async () => root.unmount()).then(() => host.remove()),
@@ -93,7 +97,7 @@ function must<T>(value: T | null | undefined): T {
 
 describe("InteractDevicePanel", () => {
   const theme = (overrides: Partial<InteractThemeControl> = {}) => ({
-    mode: "light" as const,
+    scheme: "light" as const,
     darkAvailable: true,
     onChange: vi.fn(),
     ...overrides,
@@ -104,6 +108,7 @@ describe("InteractDevicePanel", () => {
   ) {
     const onDeviceChange = vi.fn();
     const onFormatChange = vi.fn();
+    const onRotate = vi.fn();
     const onFixedSizeChange = vi.fn();
     const host = await mount(
       <InteractDevicePanel
@@ -113,6 +118,7 @@ describe("InteractDevicePanel", () => {
         height={874}
         onDeviceChange={onDeviceChange}
         onFormatChange={onFormatChange}
+        onRotate={onRotate}
         onFixedSizeChange={onFixedSizeChange}
         theme={theme()}
         {...overrides}
@@ -129,22 +135,20 @@ describe("InteractDevicePanel", () => {
       panel,
       onDeviceChange,
       onFormatChange,
+      onRotate,
       onFixedSizeChange,
     };
   }
 
-  const kinds = (panel: HTMLElement | null) =>
+  const screenItems = (panel: HTMLElement | null) =>
     Array.from(
       panel?.querySelectorAll<HTMLElement>(
         "[data-design-interact-device-kind] button",
       ) ?? [],
     );
-  const formatItems = (panel: HTMLElement | null) =>
-    Array.from(
-      panel?.querySelectorAll<HTMLElement>(
-        "[data-design-interact-format] button",
-      ) ?? [],
-    );
+  const kinds = (panel: HTMLElement | null) => screenItems(panel).slice(1);
+  const rotateButton = (panel: HTMLElement | null) =>
+    panel?.querySelector<HTMLElement>("[data-design-interact-rotate]") ?? null;
   const sizeInput = (panel: HTMLElement | null, axis: "width" | "height") =>
     must(
       panel?.querySelector<HTMLInputElement>(
@@ -198,7 +202,7 @@ describe("InteractDevicePanel", () => {
       "designEditor.responsiveInteract.deviceTablet",
       "designEditor.responsiveInteract.devicePhone",
     ]);
-    expect(phone.getAttribute("data-state")).toBe("on");
+    expect(phone.getAttribute("aria-pressed")).toBe("true");
     await click(phone);
     expect(onDeviceChange).not.toHaveBeenCalled();
     await click(tablet);
@@ -207,30 +211,52 @@ describe("InteractDevicePanel", () => {
     );
   });
 
-  it("puts Responsive and Fixed after the device kind, the current one on, and reports a pick", async () => {
-    const { panel, onFormatChange } = await openPanel();
-    const items = formatItems(panel);
-    expect(items.map((item) => item.textContent)).toEqual([
+  it("leads the Screen row with Responsive, on in Responsive, and reports either pick", async () => {
+    const { panel, onFormatChange, onDeviceChange } = await openPanel({
+      format: "responsive",
+    });
+    const items = screenItems(panel);
+    expect(items.map((item) => item.textContent)).toContain(
       "designEditor.responsiveInteract.formatResponsive",
-      "designEditor.responsiveInteract.formatFixed",
-    ]);
-    expect(items.map((item) => item.getAttribute("data-state"))).toEqual([
-      "off",
-      "on",
-    ]);
-    const rows = Array.from(panel?.children ?? []);
-    const kindRow = rows.findIndex((row) =>
-      row.querySelector("[data-design-interact-device-kind]"),
     );
-    const formatRow = rows.findIndex((row) =>
-      row.querySelector("[data-design-interact-format]"),
+    expect(items[0]?.textContent).toBe(
+      "designEditor.responsiveInteract.formatResponsive",
     );
-    expect(kindRow).toBeGreaterThan(-1);
-    expect(formatRow).toBe(kindRow + 1);
-    await click(items[1]);
-    expect(onFormatChange).not.toHaveBeenCalled();
+    expect(items.map((item) => item.getAttribute("aria-pressed"))).toEqual([
+      "true",
+      "false",
+      "false",
+      "false",
+    ]);
+    expect(panel?.querySelector("[data-design-interact-format]")).toBeNull();
     await click(items[0]);
+    expect(onFormatChange).not.toHaveBeenCalled();
+    await click(items[3]);
+    expect(onDeviceChange).toHaveBeenCalledExactlyOnceWith("iPhone 17");
+    expect(onFormatChange).not.toHaveBeenCalled();
+  });
+
+  it("leaves a fixed device for Responsive through the Screen row", async () => {
+    const { panel, onFormatChange } = await openPanel();
+    await click(screenItems(panel)[0]);
     expect(onFormatChange).toHaveBeenCalledExactlyOnceWith("responsive");
+  });
+
+  it("rotates a tablet or phone in Fixed, and offers no Rotate for a desktop or in Responsive", async () => {
+    let { panel, onRotate } = await openPanel();
+    await click(rotateButton(panel));
+    expect(onRotate).toHaveBeenCalledOnce();
+    for (const unmount of unmounts.splice(0).reverse()) await unmount();
+    ({ panel } = await openPanel({
+      deviceName: 'MacBook Air 13"',
+      width: 1440,
+      height: 900,
+    }));
+    expect(panel?.querySelector("input")).not.toBeNull();
+    expect(rotateButton(panel)).toBeNull();
+    for (const unmount of unmounts.splice(0).reverse()) await unmount();
+    ({ panel } = await openPanel({ format: "responsive" }));
+    expect(rotateButton(panel)).toBeNull();
   });
 
   it("reads the pane's size on the toolbar button in both formats", async () => {
@@ -308,7 +334,14 @@ describe("InteractDevicePanel", () => {
     expect(onDeviceChange).toHaveBeenCalledWith("iPhone 17 Pro Max");
   });
 
-  it("shows the preset dropdown only in Fixed, and not for a kind with one preset", async () => {
+  it("shows the preset dropdown in Fixed for every kind, even one with a single preset", async () => {
+    const optionNames = async (panel: HTMLElement | null) => {
+      await openSelect(presetTrigger(panel));
+      return Array.from(
+        document.querySelectorAll<HTMLElement>("[role=option]"),
+        (option) => option.textContent,
+      );
+    };
     let { panel } = await openPanel({ format: "responsive" });
     expect(presetTrigger(panel)).toBeNull();
     for (const unmount of unmounts.splice(0).reverse()) await unmount();
@@ -317,14 +350,27 @@ describe("InteractDevicePanel", () => {
       width: 1440,
       height: 900,
     }));
-    expect(presetTrigger(panel)).toBeNull();
+    expect(presetTrigger(panel)?.textContent).toContain('MacBook Air 13"');
+    expect(await optionNames(panel)).toEqual([
+      'MacBook Air 13"designEditor.responsiveInteract.deviceSize|1440x900',
+    ]);
     for (const unmount of unmounts.splice(0).reverse()) await unmount();
     ({ panel } = await openPanel({
       deviceName: 'iPad Pro 11" Portrait',
       width: 834,
       height: 1194,
     }));
-    expect(presetTrigger(panel)).not.toBeNull();
+    expect(await optionNames(panel)).toEqual([
+      'iPad Pro 11" PortraitdesignEditor.responsiveInteract.deviceSize|834x1194',
+    ]);
+    for (const unmount of unmounts.splice(0).reverse()) await unmount();
+    ({ panel } = await openPanel({
+      deviceName: "iPhone 17",
+      width: 874,
+      height: 402,
+    }));
+    expect(presetTrigger(panel)?.textContent).toContain("iPhone 17");
+    expect(await optionNames(panel)).toHaveLength(4);
   });
 
   it("offers every preset from Custom, so it can be left", async () => {
@@ -351,30 +397,32 @@ describe("InteractDevicePanel", () => {
       panel?.querySelector("[data-design-interact-device-preset]")?.textContent,
     ).toContain("designEditor.responsiveInteract.deviceCustom|1000x700");
     expect(
-      kinds(panel).filter((item) => item.getAttribute("data-state") === "on"),
+      kinds(panel).filter(
+        (item) => item.getAttribute("aria-pressed") === "true",
+      ),
     ).toEqual([]);
   });
 
-  it("ends with a Theme row of Light, Dark and System, the current one on, and reports a pick", async () => {
+  it("ends with a Theme row of Light and Dark, the shown scheme on, and reports a pick", async () => {
     const onChange = vi.fn();
-    const { panel } = await openPanel({ theme: theme({ onChange }) });
+    const { panel } = await openPanel({
+      theme: theme({ scheme: "dark", onChange }),
+    });
     const items = themeItems(panel);
     expect(items.map((item) => item.textContent)).toEqual([
       "designEditor.responsiveInteract.themeLight",
       "designEditor.responsiveInteract.themeDark",
-      "designEditor.responsiveInteract.themeSystem",
     ]);
-    expect(items.map((item) => item.getAttribute("data-state"))).toEqual([
-      "on",
-      "off",
-      "off",
+    expect(items.map((item) => item.getAttribute("aria-pressed"))).toEqual([
+      "false",
+      "true",
     ]);
     expect(
       panel?.lastElementChild?.querySelector("[data-design-interact-theme]"),
     ).not.toBeNull();
-    await click(items[2]);
-    expect(onChange).toHaveBeenCalledWith("system");
     await click(items[0]);
+    expect(onChange).toHaveBeenCalledExactlyOnceWith("light");
+    await click(items[1]);
     expect(onChange).toHaveBeenCalledTimes(1);
   });
 
@@ -386,10 +434,8 @@ describe("InteractDevicePanel", () => {
     const items = themeItems(panel);
     const light = must(items[0]);
     const dark = must(items[1]);
-    const system = must(items[2]);
     expect(light.hasAttribute("data-design-theme-unavailable")).toBe(false);
     expect(dark.hasAttribute("data-design-theme-unavailable")).toBe(true);
-    expect(system.hasAttribute("data-design-theme-unavailable")).toBe(false);
     expect(dark.hasAttribute("disabled")).toBe(false);
     await click(dark);
     expect(onChange).toHaveBeenCalledWith("dark");

@@ -2,7 +2,20 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import {
+  beforeAll,
+  afterEach,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  vi,
+} from "vitest";
+
+beforeAll(async () => {
+  await import("../agent/production-agent.js");
+  vi.resetModules();
+}, 120_000);
 
 const appState = vi.hoisted(() => new Map<string, Record<string, unknown>>());
 const tmpRoots: string[] = [];

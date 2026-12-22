@@ -20,7 +20,7 @@ export const selectTriggerProps = {
 } as const;
 
 export const selectPopupProps = {
-  variant: variantProp(["solid", "soft"], "soft"),
+  variant: variantProp(["solid", "soft"], "solid"),
   color: popupColorProp,
   highContrast: highContrastProp,
 } as const;

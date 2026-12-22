@@ -5,6 +5,8 @@ import {
   IconAlignLeft,
   IconAlignRight,
 } from "@tabler/icons-react";
+import { useState } from "react";
+import { expect } from "storybook/test";
 
 import {
   ToggleGroup,
@@ -18,7 +20,11 @@ const controls = propControls(toggleGroupProps);
 
 function Alignment(props: ToggleGroupProps) {
   return (
-    <ToggleGroup defaultValue={["left"]} aria-label="Align" {...props}>
+    <ToggleGroup
+      defaultValue={props.value ? undefined : ["left"]}
+      aria-label="Align"
+      {...props}
+    >
       <Toggle value="left" aria-label="Left">
         <IconAlignLeft aria-hidden />
       </Toggle>
@@ -46,7 +52,40 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 /** The group with the props from the controls, which its toggles take. */
-export const Playground: Story = {};
+export const Playground: Story = {
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole("button", { name: "Center" }));
+    await expect(canvas.getByText(/An exhibition of light/)).toHaveStyle({
+      textAlign: "center",
+    });
+    await userEvent.click(canvas.getByRole("button", { name: "Left" }));
+    await expect(canvas.getByText(/An exhibition of light/)).toHaveStyle({
+      textAlign: "left",
+    });
+  },
+  render: function Paragraph(args) {
+    const [value, setValue] = useState(["left"]);
+    const alignment = value.at(-1);
+    return (
+      <div className="grid max-w-sm justify-items-start gap-3">
+        <Alignment {...args} value={value} onValueChange={setValue} />
+        <p
+          className="w-full rounded-card border border-line p-4 text-sm"
+          style={{
+            textAlign:
+              alignment === "center" || alignment === "right"
+                ? alignment
+                : "left",
+          }}
+        >
+          Paper Studies
+          <br />
+          An exhibition of light, shape and color.
+        </p>
+      </div>
+    );
+  },
+};
 
 /** md and sm, set once on the group. */
 export const Sizes: Story = {

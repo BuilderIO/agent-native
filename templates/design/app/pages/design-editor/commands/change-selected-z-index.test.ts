@@ -399,6 +399,7 @@ function directChildNames(content: string, parentName = "screen") {
   );
 }
 
+// oracle-change: z-order no longer has a breakpoint edit scope, so its responsive cases were removed
 function multiHarness(
   content: string,
   selectedNames: string[],
@@ -406,9 +407,6 @@ function multiHarness(
     selectedElement?: Partial<ElementInfo>;
     rendered?: Record<string, Partial<ElementInfo>>;
     publicationStatus?: "accepted" | "rejected";
-    responsiveEditScope?: "all" | "cascade-smaller" | "only";
-    activeBreakpointUpperBoundPx?: number | null;
-    activeBreakpointWidthPx?: number;
   } = {},
 ) {
   const selectedNodes = selectedNames.map((name) =>
@@ -454,10 +452,6 @@ function multiHarness(
   const reportRefusal = vi.fn();
   const commitVisualStyles = vi.fn();
   const args = {
-    activeBreakpointUpperBoundPx: options.activeBreakpointUpperBoundPx,
-    activeBreakpointWidthStateRef: {
-      current: options.activeBreakpointWidthPx,
-    },
     activeFile: { id: source.fileId },
     applyLocalContentUpdate,
     applyLinkedComponentEdit: vi.fn(),
@@ -474,9 +468,6 @@ function multiHarness(
     getFreshActiveContent: () => currentContent,
     renderedElementInfoByLayerKeyRef: { current: rendered },
     reportRefusal,
-    responsiveEditScopeRef: {
-      current: options.responsiveEditScope ?? "all",
-    },
     selectedElement,
     selectedLayerIdsState: selectedNodes.map((node) => node.id),
     setSelectedElement: vi.fn(),
@@ -630,37 +621,6 @@ describe("runChangeSelectedZIndex — rendered multi-selection order", () => {
     expect(next).toMatch(/data-agent-native-node-id="C"[^>]*z-index/);
   });
 
-  it("publishes responsive z-index and isolation scope without a base DOM move", () => {
-    const content = `<div data-agent-native-node-id="screen">
-<div data-agent-native-node-id="S"></div>
-<div data-agent-native-node-id="A" style="position:absolute"></div>
-<div data-agent-native-node-id="B"></div>
-<div data-agent-native-node-id="C"></div>
-</div>`;
-    const { args, applyLocalContentUpdate } = multiHarness(
-      content,
-      ["A", "B"],
-      {
-        activeBreakpointUpperBoundPx: 640,
-        activeBreakpointWidthPx: 480,
-        responsiveEditScope: "only",
-        rendered: {
-          A: { computedStyles: { position: "absolute", zIndex: "auto" } },
-          B: { computedStyles: { position: "static", zIndex: "auto" } },
-        },
-      },
-    );
-
-    runChangeSelectedZIndex(args, "back");
-
-    expect(applyLocalContentUpdate).toHaveBeenCalledOnce();
-    const next = applyLocalContentUpdate.mock.calls[0]![0];
-    expect(directChildNames(next)).toEqual(["S", "A", "B", "C"]);
-    expect(next).toMatch(/isolation:\s*isolate/);
-    expect(next).toMatch(/max-width:\s*640px/);
-    expect(next).toMatch(/min-width:\s*480px/);
-  });
-
   it("publishes a mixed base move, z-index, and isolation edit once", () => {
     const content = `<div data-agent-native-node-id="screen">
 <div data-agent-native-node-id="S"></div>
@@ -796,27 +756,6 @@ describe("runChangeSelectedZIndex — refusal is atomic and visible", () => {
     expect(result).toEqual({ status: "refused", reason: "linked-component" });
     expect(applyLocalContentUpdate).not.toHaveBeenCalled();
     expect(reportRefusal).toHaveBeenCalledWith("linked-component");
-  });
-
-  it("refuses responsive linked-component style edits before delegation", () => {
-    const content = `<section data-agent-native-node-id="main" data-agent-native-component-id="card">
-<div data-agent-native-node-id="first" style="position:absolute"></div>
-</section>`;
-    const { args, applyLocalContentUpdate, reportRefusal } = multiHarness(
-      content,
-      ["first"],
-      {
-        activeBreakpointUpperBoundPx: 640,
-        rendered: { first: { computedStyles: { position: "absolute" } } },
-      },
-    );
-
-    expect(runChangeSelectedZIndex(args, "front")).toEqual({
-      status: "refused",
-      reason: "responsive-scope",
-    });
-    expect(applyLocalContentUpdate).not.toHaveBeenCalled();
-    expect(reportRefusal).toHaveBeenCalledWith("responsive-scope");
   });
 
   it("reorders a linked component root beside an outer sibling", () => {

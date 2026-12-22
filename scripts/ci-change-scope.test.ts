@@ -973,9 +973,9 @@ test("runs cold-request query budgets for framework and template changes", () =>
   assert.equal(creativeContextTest.checks.neon_query_budget, false);
   assert.deepEqual(creativeContext.queryBudgetApps, [
     "analytics",
-    "assets",
-    "content",
     "design",
+    "content",
+    "assets",
     "slides",
   ]);
   assert.equal(template.checks.neon_query_budget, true);
@@ -1025,7 +1025,7 @@ test("measures only the changed templates for a template-only change", () => {
 
   assert.equal(scope.full, false);
   assert.equal(scope.checks.neon_query_budget, true);
-  assert.deepEqual(scope.queryBudgetApps, ["forms", "mail"]);
+  assert.deepEqual(scope.queryBudgetApps, ["mail", "forms"]);
 });
 
 test("measures every template for database runtime and budget changes, and Creative Context consumers", () => {
@@ -1048,9 +1048,9 @@ test("measures every template for database runtime and budget changes, and Creat
   assert.equal(creativeContext.checks.neon_query_budget, true);
   assert.deepEqual(creativeContext.queryBudgetApps, [
     "analytics",
-    "assets",
-    "content",
     "design",
+    "content",
+    "assets",
     "slides",
   ]);
   assert.equal(budget.checks.neon_query_budget, true);
@@ -1059,16 +1059,19 @@ test("measures every template for database runtime and budget changes, and Creat
   assert.deepEqual(full.queryBudgetApps, [...QUERY_BUDGET_APPS]);
 });
 
-test("splits every query budget template across two shards", () => {
+test("splits every query budget template across four shards", () => {
   const scope = classifyChangedPaths(["packages/core/src/db/client.ts"]);
 
   assert.deepEqual(
     scope.queryBudgetShards.map((shard) => shard.shard),
-    ["1/2", "2/2"],
+    ["1/4", "2/4", "3/4", "4/4"],
   );
-  const [first, second] = scope.queryBudgetShards.map((shard) => shard.apps);
-  assert.ok(Math.abs(first.length - second.length) <= 1);
-  assert.deepEqual([...first, ...second].sort(), [...QUERY_BUDGET_APPS].sort());
+  const sizes = scope.queryBudgetShards.map((shard) => shard.apps.length);
+  assert.ok(Math.max(...sizes) - Math.min(...sizes) <= 1);
+  assert.deepEqual(
+    scope.queryBudgetShards.flatMap((shard) => shard.apps).sort(),
+    [...QUERY_BUDGET_APPS].sort(),
+  );
 });
 
 test("runs one query budget job for a one-template change and none when off", () => {
@@ -1160,6 +1163,7 @@ test("checks the Builder Code starter scaffold for core and Chat changes", () =>
   assert.equal(core.checks.scaffold, true);
   assert.equal(core.checks.builder_code_starter_scaffold, true);
   for (const path of [
+    "packages/core/src/cli/app-quality-scaffold.ts",
     "packages/core/src/cli/setup-agents.ts",
     "packages/core/src/cli/skills.ts",
     "packages/core/src/cli/tar-command.ts",
@@ -4135,6 +4139,9 @@ test("selects Core integration E2E for its runtime dependencies and specs", () =
     "packages/core/src/provider-api/write-queue.ts",
     "packages/core/src/provider-api/provider-budget.ts",
     "packages/core/src/provider-api/write-queue.postgres.integration.test.ts",
+    "packages/core/src/collab/ydoc-manager.ts",
+    "packages/core/src/collab/storage.ts",
+    "packages/core/src/collab/ydoc-manager.postgres.integration.test.ts",
     "packages/core/src/agent/engine/translate-ai-sdk.ts",
     "packages/core/src/db/client.ts",
     "packages/core/src/scripts/db/postgres-client.ts",
@@ -4168,6 +4175,7 @@ test("selects Core integration E2E for its runtime dependencies and specs", () =
   for (const path of [
     "packages/core/src/feature-flags/registry.ts",
     "packages/core/src/localization/server.spec.ts",
+    "packages/core/src/collab/client.ts",
     "packages/toolkit/src/index.ts",
   ]) {
     assert.equal(
@@ -4473,23 +4481,25 @@ test("keeps workspace selectors when instructions change with a template", () =>
   assert.equal(scope.checks.qa_static, true);
 });
 
-test("runs guard scripts and root script tests in the guards job only", () => {
-  for (const path of [
-    "scripts/guard-no-drizzle-push.mjs",
-    "scripts/guard-agentkit-stream-ownership.test.ts",
-    "scripts/lib/guard-run-summary.ts",
-    "scripts/neon-transfer-alert.spec.ts",
-    "scripts/trusted-acceptance/controller.spec.ts",
-    "scripts/serverless-function-baseline.json",
-  ]) {
+test("scopes guard scripts and root script tests", () => {
+  for (const [path, typecheck] of [
+    ["scripts/guard-no-drizzle-push.mjs", false],
+    ["scripts/guard-mobile-build-paths.ts", true],
+    ["scripts/guard-agentkit-stream-ownership.test.ts", true],
+    ["scripts/lib/guard-run-summary.ts", true],
+    ["scripts/neon-transfer-alert.spec.ts", true],
+    ["scripts/trusted-acceptance/controller.spec.ts", true],
+    ["scripts/serverless-function-baseline.json", false],
+  ] as const) {
     assert.equal(isGuardScopedScriptPath(path), true, path);
     const scope = classifyChangedPaths([path]);
     assert.equal(scope.full, false, path);
+    assert.equal(scope.checks.typecheck, typecheck, path);
     assert.deepEqual(
       Object.entries(scope.checks)
         .filter(([, enabled]) => enabled)
         .map(([name]) => name),
-      ["lint", "guards"],
+      typecheck ? ["lint", "typecheck", "guards"] : ["lint", "guards"],
       path,
     );
   }
@@ -4590,6 +4600,7 @@ test("selects the release workflow test when the publish workflow changes", () =
   const scope = classifyChangedPaths([".github/workflows/auto-publish.yml"]);
 
   assert.deepEqual(scope.scriptTests, [
+    "scripts/nightly-publish-build.test.ts",
     "scripts/package-release-workflow.test.ts",
   ]);
 });
@@ -4761,6 +4772,66 @@ test("runs the oracle ratchet only for changes that can alter test modes", () =>
   }
 });
 
+void test("shared visual candidates keep broad selectors until the lane planner verifies TSX", () => {
+  const css = "packages/design-system/css/parts/button.css";
+  const tokens =
+    "packages/design-system/src/tokens/files/themes/design.dark.tokens.json";
+  const toolkit = "packages/toolkit/src/styles.css";
+  const scopeFor = (paths: string[]) =>
+    classifyChangedPaths(paths, [], process.cwd(), [], [], {
+      regularEditsWithChangesetsOnly: true,
+    });
+  for (const paths of [
+    [css],
+    [tokens],
+    [toolkit],
+    [css, tokens, toolkit, ".changeset/align-input-slots.md"],
+  ]) {
+    const scope = scopeFor(paths);
+    assert.equal(scope.visualTestCandidate, true);
+    assert.equal(scope.checks.storybook_tests, true);
+    assert.equal(scope.checks.fast_tests, true);
+    assert.equal(scope.checks.typecheck, true);
+    assert.deepEqual(scope.workspaceFilters, workspaceFiltersForPaths(paths));
+    assert.ok(
+      scope.testWorkspaceFilters.includes(
+        paths.includes(css) || paths.includes(tokens)
+          ? "...{packages/design-system}"
+          : "...{packages/toolkit}",
+      ),
+    );
+  }
+  assert.deepEqual(classifyChangedPaths([css]).visualTestCandidate, false);
+  for (const other of [
+    "packages/toolkit/src/ui/base-ui/sidebar-search.test.tsx",
+    "packages/toolkit/src/editor/useCollabReconcile.ts",
+    "packages/design-system/src/tokens/source.ts",
+    "packages/design-system/src/tokens/files/other.json",
+    "packages/design-system/package.json",
+    "packages/toolkit/dev/fixture.css",
+    "templates/design/app/global.css",
+    "templates/content/actions/save.ts",
+    "pnpm-lock.yaml",
+    "scripts/ci-test-lanes.ts",
+  ]) {
+    assert.deepEqual(scopeFor([css, other]).visualTestCandidate, false, other);
+  }
+  const mixed = scopeFor([
+    css,
+    tokens,
+    "packages/toolkit/src/ui/base-ui/sidebar-search.tsx",
+    "templates/design/app/components/layout/DesignWorkspaceSection.tsx",
+    "templates/design/e2e/canvas-background.spec.ts",
+  ]);
+  assert.equal(mixed.visualTestCandidate, true);
+  assert.deepEqual(mixed.testWorkspaceFilters, [
+    "...{packages/design-system}",
+    "...{packages/toolkit}",
+    "...{templates/design}",
+    "!./community-templates/**",
+  ]);
+});
+
 void test("runs story tests for the stories, the source they render, and their config", () => {
   for (const path of [
     "packages/toolkit/dev/stories/components/button.stories.tsx",
@@ -4768,8 +4839,13 @@ void test("runs story tests for the stories, the source they render, and their c
     "packages/toolkit/.storybook/preview.tsx",
     "packages/toolkit/src/ui/base-ui/table.tsx",
     "packages/toolkit/src/app/settings/SettingsSection.tsx",
+    "templates/design/app/components/design/edit-panel/layout-section.tsx",
+    "templates/design/app/components/design/inspector/AutoLayoutMatrix.tsx",
+    "templates/design/storybook/inspector-geometry.ts",
     "packages/design-system/css/parts/table.css",
     "packages/design-system/src/index.ts",
+    "packages/design-system-react/package.json",
+    "packages/design-system-react/scripts/build.ts",
     "packages/toolkit/vitest.storybook.config.ts",
     "packages/toolkit/package.json",
   ]) {
@@ -4781,6 +4857,7 @@ void test("runs story tests for the stories, the source they render, and their c
   }
   for (const path of [
     "packages/toolkit/src/ui/base-ui/table.spec.tsx",
+    "templates/design/app/components/design/inspector/AutoLayoutMatrix.test.tsx",
     "packages/design-system/src/palette.test.ts",
     "packages/toolkit/vitest.config.ts",
     "packages/core/src/feature-flags/registry.ts",
@@ -4937,11 +5014,13 @@ test(
         "scripts/design-e2e-regression-pins.test.ts",
         "scripts/guard-no-unbounded-table-reads.test.ts",
         "scripts/deploy-alerts-workflow.test.ts",
+        "scripts/nightly-publish-build.test.ts",
         "scripts/package-release-workflow.test.ts",
         "scripts/feedback-fix-proof.test.ts",
         "scripts/qa-deploy-paths-lib.ts",
         "scripts/design-e2e-regression-pins.ts",
         "scripts/design-e2e-spec-selection.ts",
+        ".github/workflows/auto-publish.yml",
         ".github/workflows/ci.yml",
         ".github/workflows/slides-authoring-nightly.yml",
         ".github/workflows/slides-authoring-image.yml",

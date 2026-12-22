@@ -166,10 +166,9 @@ test("Undo restores deleted Screen metadata and variant membership", async ({
   await expandAllLayers(page);
   const alphaLayer = page
     .getByRole("tree", { name: "Layers" })
-    .locator(`[data-layer-row-button][data-layer-node-id="${alphaId}"]`)
-    .locator("xpath=ancestor::*[@role='treeitem']");
+    .locator(`[role="treeitem"][data-layer-node-id="${alphaId}"]`);
   await expect(alphaLayer).toHaveCount(1);
-  await alphaLayer.locator("[data-layer-row-button]").click();
+  await alphaLayer.click();
   await expect(alphaLayer).toHaveAttribute("aria-selected", "true");
 
   const deleteResponsePromise = page.waitForResponse((response) => {
@@ -378,18 +377,16 @@ test("Delete removes all selected Screens", async ({ app, page }) => {
   await gotoEditor(page, designId);
   await expandAllLayers(page);
   const layers = page.getByRole("tree", { name: "Layers" });
-  const firstLayer = layers
-    .locator(`[data-layer-row-button][data-layer-node-id="${firstScreenId}"]`)
-    .locator("xpath=ancestor::*[@role='treeitem']");
-  const secondLayer = layers
-    .locator(`[data-layer-row-button][data-layer-node-id="${secondScreenId}"]`)
-    .locator("xpath=ancestor::*[@role='treeitem']");
+  const firstLayer = layers.locator(
+    `[role="treeitem"][data-layer-node-id="${firstScreenId}"]`,
+  );
+  const secondLayer = layers.locator(
+    `[role="treeitem"][data-layer-node-id="${secondScreenId}"]`,
+  );
   await expect(firstLayer).toHaveCount(1);
   await expect(secondLayer).toHaveCount(1);
-  await firstLayer.locator("[data-layer-row-button]").click();
-  await secondLayer
-    .locator("[data-layer-row-button]")
-    .click({ modifiers: ["Shift"] });
+  await firstLayer.click();
+  await secondLayer.click({ modifiers: ["Shift"] });
   await expect(
     layers.locator('[role="treeitem"][aria-selected="true"]'),
   ).toHaveCount(2);
@@ -426,7 +423,7 @@ test("Delete removes the last selected Screen", async ({ app, page }) => {
   );
   await expect(screenTitle).toBeVisible();
   await screenTitle.click();
-  await expect(page.getByRole("button", { name: "Remove page" })).toBeVisible();
+  // oracle-change: removed the absence assertion for the old inspector Remove page button; Delete on the canvas is the only path
 
   await page.keyboard.press("Delete");
   await expect

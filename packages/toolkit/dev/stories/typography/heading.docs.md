@@ -5,9 +5,13 @@ Choose `as` from the surrounding hierarchy, then choose the text style for the l
 ```tsx
 import { Heading } from "@agent-native/toolkit/ui/base-ui/heading";
 
-<Heading as="h2" textStyle="title-small">
-  Recent projects
-</Heading>;
+export function Example() {
+  return (
+    <Heading as="h2" textStyle="title-small">
+      Recent projects
+    </Heading>
+  );
+}
 ```
 
 [Radix Themes · Heading](https://www.radix-ui.com/themes/docs/components/heading)

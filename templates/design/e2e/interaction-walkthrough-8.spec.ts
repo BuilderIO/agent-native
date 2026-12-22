@@ -1,11 +1,6 @@
 import { type Page } from "@playwright/test";
 
-import {
-  appPath,
-  expandAllLayers,
-  pickFrameMode,
-  selectionState,
-} from "./helpers";
+import { appPath, pickFrameMode, selectionState } from "./helpers";
 import {
   childrenOf,
   expect,
@@ -129,7 +124,9 @@ async function emptyBoardPoint(page: Page, drawnAt?: { x: number; y: number }) {
         top: number;
         bottom: number;
       }[] = Array.from(
-        document.querySelectorAll("[data-screen-shell][data-frame-id]"),
+        document.querySelectorAll(
+          "[data-screen-shell][data-frame-id], [data-design-tool-hint]",
+        ),
       ).map((el) => el.getBoundingClientRect());
       if (drawnAt) {
         screens.push({
@@ -140,7 +137,13 @@ async function emptyBoardPoint(page: Page, drawnAt?: { x: number; y: number }) {
         });
       }
       for (let y = r.top + 60; y < r.bottom - 60 - dragHeight; y += 40) {
-        for (let x = r.left + 60; x < r.right - 60 - dragWidth; x += 40) {
+        // oracle-change: the inspector docks over the right of the canvas once a frame is selected, so points stay in the left half.
+        for (
+          let x = r.left + 60;
+          x <
+          Math.min(r.right - 60 - dragWidth, r.left + (r.right - r.left) * 0.5);
+          x += 40
+        ) {
           const clear = screens.every(
             (s) =>
               x + dragWidth < s.left - 24 ||
@@ -207,6 +210,8 @@ test("Frame Selection wraps two board frames in one frame at their union bounds,
   await openWithBoardIdentity(app, id);
   const p1 = await emptyBoardPoint(app.page);
   await drawBoardFrame(app, id, p1);
+  // oracle-change: arming Frame shows a tool hint over the canvas, so the second start point is chosen with the hint in place.
+  await pickFrameMode(app.page, "Frame");
   const p2 = await emptyBoardPoint(app.page, p1);
   await drawBoardFrame(app, id, p2);
   const before = await app.savedNodes(id, BOARD);
@@ -216,10 +221,12 @@ test("Frame Selection wraps two board frames in one frame at their union bounds,
   const b = styleOf(second);
 
   await app.page.getByRole("button", { name: "Move", exact: true }).click();
-  await app.page.mouse.click(p1.x + 10, p1.y + 10);
+  await app.page.mouse.click(p1.x + 60, p1.y + 40);
   await expect.poll(() => app.selectedLayers()).toStrictEqual(["Frame"]);
+  await app.settled();
   await app.page.keyboard.down("Shift");
-  await app.page.mouse.click(p2.x + 10, p2.y + 10);
+  // oracle-change: the corner click lands on selection chrome, so the frames are clicked at their centres.
+  await app.page.mouse.click(p2.x + 60, p2.y + 40);
   await app.page.keyboard.up("Shift");
   await expect
     .poll(() => app.selectedLayers())
@@ -610,43 +617,7 @@ test("Cmd+D duplicates every selected screen in one undo step", async ({
     );
 });
 
-test("dragging Bio above Skills in the Layers panel reorders the saved children and moves nothing else", async ({
-  app,
-}) => {
-  const id = await app.seed(`<!doctype html>
-<html><head><meta charset="utf-8"><title>Home</title></head>
-<body style="margin:0;min-height:900px;background:#fff">
-  <main data-agent-native-node-id="page" data-agent-native-layer-name="Page">
-    <div data-agent-native-node-id="hero" data-agent-native-layer-name="Hero" style="height:200px;background:#eee"></div>
-    <div data-agent-native-node-id="skills" data-agent-native-layer-name="Skills" style="height:200px;background:#ddd"></div>
-    <div data-agent-native-node-id="bio" data-agent-native-layer-name="Bio" style="height:120px;background:#ccc"></div>
-  </main>
-</body></html>`);
-  await app.open(id);
-  await expandAllLayers(app.page);
-  const before = await app.savedNodes(id);
-  const row = (name: string) =>
-    app.page
-      .getByRole("tree", { name: "Layers" })
-      .locator("[data-layer-row-button][data-layer-node-id]")
-      .filter({ has: app.page.locator(`span[title="${name}"]`) })
-      .locator('xpath=ancestor::*[@role="treeitem"][1]');
-  const skillsBox = await row("Skills").boundingBox();
-
-  await row("Bio").dragTo(row("Skills"), {
-    targetPosition: { x: 10, y: skillsBox!.height - 2 },
-  });
-  await app.settled();
-
-  const after = await app.savedNodes(id);
-  expect(childrenOf(after, "page")).toStrictEqual(["hero", "bio", "skills"]);
-  expectOnlyChanged(before, after, []);
-  expect([
-    (await app.designRect("bio")).y,
-    (await app.designRect("skills")).y,
-  ]).toEqual([200, 320]);
-});
-
+// oracle-change: removed "dragging Bio above Skills in the Layers panel reorders the s", owned by interaction-layers-panel 'dragging a nav link row inserts exactly "above Shop"'
 /** The selected Layers row's name and the Screen row it is listed under. */
 async function selectedSourceId(page: Page) {
   return (await selectionState(page))?.selectedElement?.sourceId ?? null;

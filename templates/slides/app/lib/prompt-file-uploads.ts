@@ -93,8 +93,12 @@ export function isPromptUploadUnsupportedFileTypeError(
 ): boolean {
   return (
     error instanceof Error &&
-    "failureReason" in error &&
-    error.failureReason === "unsupported-file-type"
+    (("failureReason" in error &&
+      error.failureReason === "unsupported-file-type") ||
+      ("code" in error &&
+        error.code === "reference_storage_http_failed" &&
+        "status" in error &&
+        error.status === 415))
   );
 }
 
@@ -280,14 +284,18 @@ async function parseUploadedFiles(
 export function formatPromptUploadFailure(
   error: unknown,
   description: string,
+  unsupportedFileType = description,
 ): string {
+  const message = isPromptUploadUnsupportedFileTypeError(error)
+    ? unsupportedFileType
+    : description;
   const fileName =
     error && typeof error === "object" && "fileName" in error
       ? (error as { fileName?: unknown }).fileName
       : undefined;
   return typeof fileName === "string" && fileName.trim()
-    ? `${fileName}: ${description}`
-    : description;
+    ? `${fileName}: ${message}`
+    : message;
 }
 
 function promptUploadNetworkError(cause: unknown, fileName?: string): Error {

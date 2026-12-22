@@ -40,6 +40,12 @@ import {
   isUnsupportedBodyWriter,
   lockLegacyBodyWrites,
 } from "./document-body-revision.js";
+import {
+  deleteDocumentComments,
+  prepareDocumentComments,
+  readDocumentCommentRows,
+  saveDocumentComments,
+} from "./document-comment-store.js";
 import { nextDocumentUpdatedAt } from "./document-updated-at.js";
 import { getCurrentOwnerEmail } from "./documents.js";
 import {
@@ -847,24 +853,31 @@ export async function unlinkDocumentFromNotion(
       ),
     );
 
-  await db
-    .delete(schema.documentComments)
-    .where(
-      and(
-        eq(schema.documentComments.documentId, documentId),
-        eq(schema.documentComments.ownerEmail, owner),
-        eq(schema.documentComments.authorEmail, "notion@sync"),
-      ),
+  await prepareDocumentComments(documentId);
+  await db.transaction(async (tx) => {
+    const pulled = (
+      await readDocumentCommentRows(tx, { documentId, pageOwner: owner })
+    ).filter(({ authorEmail }) => authorEmail === "notion@sync");
+    await deleteDocumentComments(
+      tx,
+      documentId,
+      pulled.map(({ id }) => id),
     );
-  await db
-    .update(schema.documentComments)
-    .set({ notionCommentId: null })
-    .where(
-      and(
-        eq(schema.documentComments.documentId, documentId),
-        eq(schema.documentComments.ownerEmail, owner),
-      ),
+  });
+  await db.transaction(async (tx) => {
+    const linked = (
+      await readDocumentCommentRows(
+        tx,
+        { documentId, pageOwner: owner },
+        "wait",
+      )
+    ).filter(({ notionCommentId }) => notionCommentId !== null);
+    await saveDocumentComments(
+      tx,
+      documentId,
+      linked.map((comment) => ({ ...comment, notionCommentId: null })),
     );
+  });
 }
 
 export async function getDocumentSyncStatus(

@@ -28,6 +28,11 @@ type CapturedProps = {
 const mocks = vi.hoisted(() => ({
   useOrg: vi.fn(),
   props: null as CapturedProps | null,
+  appProjects: false,
+}));
+
+vi.mock("@agent-native/core/client/launchdarkly", () => ({
+  useLaunchDarklyFlag: () => mocks.appProjects,
 }));
 
 vi.mock("@agent-native/core/client/changelog", () => ({
@@ -87,6 +92,25 @@ vi.mock("@agent-native/toolkit/app/settings", () => ({
   useAgentSettingsTabs: () => [],
 }));
 
+vi.mock("@agent-native/toolkit/app/org", () => ({
+  OrgGeneralPageActionsProvider: ({
+    actions,
+    children,
+  }: {
+    actions: React.ReactNode;
+    children: React.ReactNode;
+  }) => (
+    <div data-testid="org-actions-provider">
+      <div data-testid="org-actions">{actions}</div>
+      {children}
+    </div>
+  ),
+}));
+
+vi.mock("@/components/layout/CreateOrganizationDialog", () => ({
+  CreateOrganizationButton: () => <button>create-organization</button>,
+}));
+
 vi.mock("@shared/labs", () => ({
   FULL_APP_BUILDING_LAB: { key: "full-app-building" },
 }));
@@ -121,6 +145,18 @@ describe("Design settings", () => {
   function renderSettings() {
     act(() => root.render(<SettingsRoute />));
   }
+
+  it("hands Create organization to the Organization page header", () => {
+    renderSettings();
+
+    const provider = container.querySelector(
+      '[data-testid="org-actions-provider"]',
+    );
+    expect(
+      provider?.querySelector('[data-testid="org-actions"]')?.textContent,
+    ).toBe("create-organization");
+    expect(provider?.querySelector("main")).not.toBeNull();
+  });
 
   const observabilityTab = () =>
     container.querySelector<HTMLAnchorElement>(
@@ -208,10 +244,21 @@ describe("Design settings", () => {
         mocks.props?.labs?.find((lab) => lab.key === "full-app-building"),
       ).toMatchObject({
         displayName: "settings.labFullAppBuilding",
-        description: "settings.labFullAppBuildingDescription",
+        description: "settings.labFullAppBuildingDescriptionBuilder",
       });
       expect(mocks.props?.labsIntro).toBeUndefined();
       expect(mocks.props?.mcpAbout).toBe("settings.mcpAbout");
+    });
+
+    it("uses the neutral lab copy only when an-studio is on", () => {
+      mocks.appProjects = true;
+      renderSettings();
+      expect(
+        mocks.props?.labs?.find((lab) => lab.key === "full-app-building"),
+      ).toMatchObject({
+        description: "settings.labFullAppBuildingDescription",
+      });
+      mocks.appProjects = false;
     });
   });
 });

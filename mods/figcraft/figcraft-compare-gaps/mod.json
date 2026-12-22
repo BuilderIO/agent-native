@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "figcraft-compare-gaps",
+  "app": "figcraft",
+  "title": "Compare gaps",
+  "description": "Spot the one uneven gap in a row of cards.",
+  "summary": "Spot the one uneven gap in a row of cards.",
+  "base": "7caa0f2a188a0ce83e7d50562dfff50d81705d20",
+  "version": 1,
+  "defaultOn": false,
+  "icon": "assets/icon.svg",
+  "promoTile": "assets/preview-1.webp",
+  "screenshots": ["assets/preview-1.webp", "assets/preview-2.webp"],
+  "author": "Agent Native",
+  "kind": "source",
+  "metadata": {
+    "intent": "Select a row or column of sibling layers or their frame. Choose View > Compare gaps or press Alt+Shift+R to measure every adjacent gap and highlight exceptions to the majority. Press Escape or deselect to clear the measurements."
+  }
+}

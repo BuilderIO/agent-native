@@ -1,0 +1,114 @@
+---
+title: "Staged Uploads"
+description: "將超過主機單次請求限制的檔案分塊上傳到私有儲存，然後把控制代碼傳給伺服器端程式碼。"
+---
+
+# Staged Uploads
+
+Staged Uploads 用於傳送超過單一請求本體大小的檔案。瀏覽器把檔案分塊上傳到私有儲存，之後伺服器端程式碼透過控制代碼讀取完整檔案。
+
+## 何時使用 {#when-to-use}
+
+當檔案可能超過主機的單次請求限制時，使用 Staged Uploads。在 serverless 主機上，該限制預設為 4 MB。回應同樣受此限制，因此回傳大型檔案的伺服器端 action 也可以先暫存檔案，再回傳一個連結。
+
+低於限制的檔案可以透過一般請求傳送。暫存的檔案是私有的，一小時後過期。如果檔案需要持久的 URL，請改用 [File Uploads](/docs/file-uploads)。
+
+## 前置條件 {#requirements}
+
+必須連接私有儲存。否則，啟動上傳或暫存伺服器位元組時會失敗，回傳 `storage_unavailable`（HTTP 503）。錯誤訊息會提示連接 Builder.io，或在設定的 File uploads 中新增相容 S3 的儲存。
+
+暫存需要已登入的使用者。控制代碼只對建立它的使用者有效。
+
+## 瀏覽器 API {#browser-api}
+
+`@agent-native/core/client/staged-upload` 中的 `stageUpload()` 會上傳一個 `Blob` 並回傳控制代碼：
+
+```ts
+import { stageUpload } from "@agent-native/core/client/staged-upload";
+
+const { handle } = await stageUpload(file, {
+  purpose: "design-export",
+  onProgress: (sentBytes, totalBytes) => {
+    setPercent(Math.round((sentBytes / totalBytes) * 100));
+  },
+});
+
+// 將 `handle` 傳給伺服器端 action。該 action 使用 readStagedUpload() 讀取檔案。
+```
+
+選項：
+
+- `purpose`（必填）：1 到 64 個字元，只能包含小寫字母、數字、`.`、`_` 或 `-`，且以字母或數字開頭。
+- `onProgress(sentBytes, totalBytes)`：選用的進度回呼。
+- `signal`：用來取消上傳的 `AbortSignal`。
+
+此函式會在瀏覽器中計算檔案的 SHA-256，開始上傳，並每次最多同時傳送 3 個分塊。因網路錯誤或 5xx 回應而失敗的分塊會重試一次。如果同一使用者已經暫存了相同的位元組（相同的雜湊、大小和 MIME 類型），函式會回傳既有的控制代碼，不會再傳送任何資料。
+
+失敗時會擲出 `StagedUploadClientError`。其 `kind` 可能是伺服器錯誤類型、沒有收到回應時的 `network`，或回應不是暫存上傳錯誤時的 `unexpected_response`。
+
+## 伺服器端 API {#server-api}
+
+伺服器端程式碼使用 `@agent-native/core/staged-upload` 中的 `readStagedUpload()` 讀取控制代碼：
+
+```ts
+import { readStagedUpload } from "@agent-native/core/staged-upload";
+
+const file = await readStagedUpload(handle);
+// file.bytes, file.mimeType, file.sha256, file.byteLength
+```
+
+同一模組中的其他函式：
+
+- `stageServerBytes(bytes, { purpose, mimeType })` 儲存伺服器產生的位元組，並回傳 `{ handle, expiresAt }`。
+- `getStagedUploadReadUrl(handle, { contentType?, contentDisposition? })` 回傳 `{ url, expiresAt }`，這是一個在上傳過期前直接從儲存讀取檔案的連結。當儲存無法提供連結時回傳 `null`：Blob 已加密，或上傳包含多個分塊。
+- `deleteStagedUploads(handles)` 立即刪除使用者的上傳，而不是等待其過期。
+
+## HTTP 路由 {#routes}
+
+用戶端會呼叫 `/_agent-native/staged-uploads` 底下的以下路由。大多數應用程式不會直接呼叫它們。
+
+- `GET limits` 回傳 `transportCeilingBytes` 和 `maxUploadBytes`。
+- `POST start` 接收 `byteLength`、`sha256`、`mimeType` 和 `purpose`。建立新上傳時回傳 201，包含 `uploadId` 和分塊資訊；位元組已暫存時回傳 200，包含 `handle`。
+- `PUT chunk?uploadId=…&index=…` 以原始 `application/octet-stream` 請求本體接收一個分塊。
+- `POST finish` 接收 `uploadId`，驗證 SHA-256，並回傳 `handle` 和 `expiresAt`。
+
+## 設定 {#config}
+
+這些欄位屬於伺服器端應用程式設定中的 `stagedUploads` 區段。每個欄位都有對應的環境變數。
+
+| 欄位                    | 環境變數                                      | 作用                                                                                               |
+| ----------------------- | --------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| `transportCeilingBytes` | `AGENT_NATIVE_TRANSPORT_CEILING_BYTES`        | 主機在一次呼叫中允許的最大請求或回應本體。未設定時使用主機預設值。`null` 表示不設上限。最小 1 MB。 |
+| `maxUploadBytes`        | `AGENT_NATIVE_STAGED_UPLOAD_MAX_BYTES`        | 瀏覽器上傳的單一檔案最大可容納的大小。                                                             |
+| `perUserQuotaBytes`     | `AGENT_NATIVE_STAGED_UPLOAD_USER_QUOTA_BYTES` | 一位使用者在未過期的暫存上傳中最多可持有的位元組數。                                               |
+
+## 限制 {#limits}
+
+大小使用二進位單位，因此 1 MB 等於 1,048,576 位元組。
+
+| 限制                         | 預設值                                 | 欄位                    |
+| ---------------------------- | -------------------------------------- | ----------------------- |
+| 請求和回應上限               | serverless 主機為 4 MB，其他主機無上限 | `transportCeilingBytes` |
+| 單一檔案最大大小（瀏覽器）   | 50 MB                                  | `maxUploadBytes`        |
+| 每位使用者持有的未過期位元組 | 256 MB                                 | `perUserQuotaBytes`     |
+
+- **分塊大小。** 分塊大小經過計算，使其 base64 形式仍低於上限，因為有些主機會對二進位請求本體做 base64 編碼。在預設的 4 MB 上限下，每個分塊約為 3 MB。
+- **配額。** 配額會計算未過期的上傳，並在上傳開始時檢查。兩個同時開始的上傳可能會稍微超出配額。
+- **過期。** 上傳在最後一次開始、完成或重用之後一小時過期。即使清理作業尚未刪除已過期的上傳，讀取操作也會拒絕它。
+- **清理作業。** 清理作業會刪除過期的分塊及其儲存的位元組，然後刪除上傳紀錄。它作為網站整體清理作業的一部分執行。長時間執行的伺服器也會在程序內每 15 分鐘執行一次，第一次在啟動後 30 秒執行。
+
+## 錯誤 {#errors}
+
+伺服器錯誤以 `{ error, message }` 形式回傳，`error` 為下表中的類型。`StagedUploadClientError.kind` 使用相同的值。
+
+| 類型                  | HTTP 狀態                   | 意義                                                                        |
+| --------------------- | --------------------------- | --------------------------------------------------------------------------- |
+| `storage_unavailable` | 503                         | 尚未連接私有儲存。                                                          |
+| `quota_exceeded`      | 413                         | 此次上傳會超過 `perUserQuotaBytes`。                                        |
+| `expired`             | 410                         | 上傳已超過有效期限。                                                        |
+| `not_found`           | 404                         | 沒有此 ID 對應的上傳。                                                      |
+| `forbidden`           | 403，未登入使用者時為 401   | 上傳屬於其他使用者，或沒有已登入的使用者。                                  |
+| `too_large`           | 413                         | 檔案或分塊超過了限制。                                                      |
+| `incomplete`          | 409                         | 缺少分塊，或上傳從未完成。                                                  |
+| `hash_mismatch`       | 422                         | 位元組與宣告的 SHA-256 不符，或已儲存分塊的大小不正確。伺服器會刪除該上傳。 |
+| `invalid_request`     | 400（請求方法錯誤時為 405） | 請求本體或欄位格式不正確。                                                  |

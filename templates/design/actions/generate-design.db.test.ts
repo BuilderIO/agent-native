@@ -98,6 +98,7 @@ beforeAll(async () => {
     content_operation_source TEXT, content_operation_revision INTEGER,
     content_operation_result_hash TEXT,
     content_operation_revisions TEXT NOT NULL DEFAULT '{}',
+    page_id TEXT,
     created_at TEXT, updated_at TEXT
   )`,
   });

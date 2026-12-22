@@ -10,7 +10,12 @@ const toastMock = vi.hoisted(() => ({
   error: vi.fn(),
   dismiss: vi.fn(),
 }));
-vi.mock("sonner", () => ({ toast: toastMock }));
+vi.mock("@agent-native/toolkit/ui/base-ui/toast", async () => {
+  const { sonnerShapedToast } =
+    await import("@/test-support/sonner-shaped-toast");
+  const recorded = (() => ({ toast: toastMock }))();
+  return { toast: sonnerShapedToast(recorded.toast) };
+});
 vi.mock("@agent-native/core/client/hooks", () => ({ callAction: vi.fn() }));
 
 import type { ImportResult } from "@/lib/design-import";
@@ -276,9 +281,14 @@ describe("runImportDesignFile", () => {
       {
         id: FIG_IMPORT_TOAST_ID,
         description: "Invalid Zstandard frame",
-        action: { label: "homeContext.retry", onClick: onRetry },
+        action: {
+          label: "homeContext.retry",
+          onClick: expect.any(Function),
+        },
       },
     );
+    toastMock.error.mock.lastCall?.[1].action.onClick();
+    expect(onRetry).toHaveBeenCalledTimes(1);
   });
 
   it("reports a worker crash with a retry when no upload fallback is available", async () => {
@@ -298,9 +308,14 @@ describe("runImportDesignFile", () => {
       {
         id: FIG_IMPORT_TOAST_ID,
         description: "The .fig import worker failed: out of memory.",
-        action: { label: "homeContext.retry", onClick: onRetry },
+        action: {
+          label: "homeContext.retry",
+          onClick: expect.any(Function),
+        },
       },
     );
+    toastMock.error.mock.lastCall?.[1].action.onClick();
+    expect(onRetry).toHaveBeenCalledTimes(1);
   });
 
   it("imports a standalone HTML file", async () => {

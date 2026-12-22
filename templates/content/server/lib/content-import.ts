@@ -71,6 +71,7 @@ import { wikiLinkNames } from "../../shared/import/wiki-links.js";
 import { docToNfm, nfmToDoc } from "../../shared/nfm.js";
 import { privateMediaPath } from "../../shared/private-media.js";
 import { getDb, schema } from "../db/index.js";
+import { connectWikiLinksTo } from "./connect-wiki-links.js";
 import { requireDocumentRequestActor } from "./document-attribution.js";
 import { recordDocumentHistoryTransition } from "./document-history.js";
 import { existingWikiPages, importedPageNames } from "./wiki-link-targets.js";
@@ -346,6 +347,12 @@ export async function runContentImport(
   } finally {
     await deleteUnusedUploads(serverUploads, usedUploads);
   }
+
+  await connectWikiLinksTo({
+    ctx,
+    spaceId: destination.spaceId,
+    documentIds: pages.flatMap((page) => (page.id ? [page.id] : [])),
+  });
 
   return importResult({
     importId,

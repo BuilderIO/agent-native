@@ -43,9 +43,8 @@ function nestedScrollableConsumesVerticalIntent(
 }
 
 /**
- * @deprecated Nothing in this repo calls this any more — `AgentConversation`
- * and `AssistantChat` both stick to the bottom via the shadcn `MessageScroller`
- * primitive, which does it with one mechanism instead of five.
+ * @deprecated The conversation and chat surfaces manage scroll following
+ * within their scroll regions. This hook is retained for external templates.
  *
  * What is below is five independent things all writing `scrollTop`: a scroll
  * listener with a content-shrank heuristic, a ResizeObserver re-attached to

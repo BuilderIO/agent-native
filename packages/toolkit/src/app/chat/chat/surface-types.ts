@@ -19,6 +19,9 @@ import type {
   AgentSuggestionInput,
   ComposerContextMenuItem,
   ComposerContextSnapshot,
+  MentionItem,
+  MentionMediaRenderer,
+  MentionPopoverOptions,
   Reference,
 } from "@agent-native/toolkit/composer";
 import type {
@@ -29,6 +32,7 @@ import type {
 import type { ExportedMessageRepository } from "@assistant-ui/react";
 import type * as React from "react";
 
+import type { AgentUserMessageMentionsRenderInput } from "../../agentkit/react/components.js";
 import type { AgentKitWorkedForSummaryRenderProps } from "../../agentkit/react/context.js";
 import type { AgentChatDataChartLayout } from "../../agentkit/react/data-chart-layout.js";
 import type { AgentMessageContentOrderResolver } from "../../agentkit/react/message-content-order.js";
@@ -394,6 +398,26 @@ export interface AssistantChatProps {
   composerToolbarSlot?: React.ReactNode;
   /** Optional action rendered beside the voice/send controls. */
   composerExtraActionButton?: React.ReactNode;
+  /** Host items for the composer's @ popover, filtered by what the user types. */
+  composerMentionItems?: MentionItem[] | undefined;
+  /** Keep the built-in @ search (files, agents) beside the host items. Defaults to true. */
+  composerIncludeDefaultMentionSearch?: boolean | undefined;
+  /** Opt-in @ popover tweaks. Leaving it out keeps the default popover. */
+  composerMentionPopoverOptions?: MentionPopoverOptions | undefined;
+  /**
+   * Draws mention media (popover rows, composer chips, sent messages) for the
+   * mention kinds the host owns; return undefined to keep the built-in icon.
+   */
+  renderMentionMedia?: MentionMediaRenderer | undefined;
+  /**
+   * "above" takes a sent message's mentions out of its text and shows them as
+   * a row of chips above it. Defaults to "inline".
+   */
+  userMessageMentionPlacement?: "inline" | "above" | undefined;
+  /** Replaces the default chip row when mentions are drawn above the text. */
+  renderUserMessageMentions?:
+    | ((input: AgentUserMessageMentionsRenderInput) => React.ReactNode)
+    | undefined;
   /** Allow file input when storage is ready. Defaults to true. */
   composerAttachmentsEnabled?: boolean;
   /** Show app context menu and selection entries; staged context remains available. */

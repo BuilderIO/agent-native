@@ -370,6 +370,13 @@ describe("standalone scaffold — chat template", { timeout: 180_000 }, () => {
     expect(pkg.devDependencies?.["@react-router/fs-routes"]).toBeUndefined();
     expect(pkg.devDependencies?.["react-router"]).toBeUndefined();
     expect(pkg.devDependencies?.vite).toBeUndefined();
+    const workspaceYaml = fs.readFileSync(
+      path.join(tmpDir, "test-app", "pnpm-workspace.yaml"),
+      "utf-8",
+    );
+    expect(
+      parseYaml(workspaceYaml).overrides["@react-router/fs-routes>minimatch"],
+    ).toBe("10.2.6");
   });
 
   it("catalog: refs resolve to semver-like strings", async () => {
@@ -404,7 +411,7 @@ describe("standalone scaffold — chat template", { timeout: 180_000 }, () => {
     }
   });
 
-  it("allows required native builds through pnpm-workspace.yaml", async () => {
+  it("keeps node-pty optional and allows native builds through pnpm-workspace.yaml", async () => {
     await createApp("test-app", { template: "chat" });
     const root = path.join(tmpDir, "test-app");
     const pkg = readPkg(root);
@@ -414,11 +421,17 @@ describe("standalone scaffold — chat template", { timeout: 180_000 }, () => {
     );
 
     expect(pkg.pnpm).toBeUndefined();
+    expect(pkg.optionalDependencies?.["node-pty"]).toBeDefined();
+    expect(pkg.dependencies?.["node-pty"]).toBeUndefined();
     expect(workspaceYaml).toContain("allowBuilds:");
     expect(workspaceYaml).toContain("node-pty: true");
     expect(workspaceYaml).toContain("node-pty@*:");
     expect(workspaceYaml).toContain("node-gyp: ^12.4.0");
-    expect(workspaceYaml).toContain("tesseract.js: true");
+    expect(parseYaml(workspaceYaml).allowBuilds).toMatchObject({
+      "tesseract.js": true,
+      "@vgpu/adapter-node": false,
+      webgpu: false,
+    });
     expect(workspaceYaml).toContain("ffmpeg-static: true");
     expect(workspaceYaml).not.toContain("onlyBuiltDependencies:");
   });
@@ -884,6 +897,30 @@ describe.skipIf(!RUN_HEADLESS_INSTALL_E2E)(
   },
 );
 
+// oracle-change: new install e2e, gated on a built local core like the headless one above
+describe.skipIf(!RUN_HEADLESS_INSTALL_E2E)(
+  "chat onboarding — install + typecheck",
+  { timeout: 600000 },
+  () => {
+    it("a freshly created chat app passes pnpm typecheck", async () => {
+      await createApp("chat-e2e", { template: "chat" });
+      const appDir = path.join(tmpDir, "chat-e2e");
+
+      const install = runPnpm(["install", "--prefer-offline"], appDir);
+      expect(
+        install.status,
+        `pnpm install failed:\n${install.stdout}\n${install.stderr}`,
+      ).toBe(0);
+
+      const typecheck = runPnpm(["typecheck"], appDir);
+      expect(
+        typecheck.status,
+        `pnpm typecheck failed:\n${typecheck.stdout}\n${typecheck.stderr}`,
+      ).toBe(0);
+    });
+  },
+);
+
 describe("workspace scaffold — required packages", { timeout: 60000 }, () => {
   it("merges workspace entries only within their own YAML section", () => {
     const yaml = [
@@ -1281,7 +1318,7 @@ describe("workspace scaffold — required packages", { timeout: 60000 }, () => {
     expect(wsYaml).toContain("tailwindcss");
   });
 
-  it("allows Tesseract builds in workspace settings", async () => {
+  it("allows Tesseract builds and skips optional Node GPU scripts in workspaces", async () => {
     const wsDir = await scaffoldWorkspace("my-ws", ["chat"]);
     const wsYaml = fs.readFileSync(
       path.join(wsDir, "pnpm-workspace.yaml"),
@@ -1289,7 +1326,11 @@ describe("workspace scaffold — required packages", { timeout: 60000 }, () => {
     );
 
     expect(wsYaml).toContain("allowBuilds:");
-    expect(wsYaml).toContain("tesseract.js: true");
+    expect(parseYaml(wsYaml).allowBuilds).toMatchObject({
+      "tesseract.js": true,
+      "@vgpu/adapter-node": false,
+      webgpu: false,
+    });
   });
 
   it("does not override the framework Tiptap versions in workspaces", async () => {

@@ -1,5 +1,5 @@
 import { chromium } from "@playwright/test";
-import { describe, expect, it } from "vitest";
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
 import { editorChromeBridgeScript } from "../../../../.generated/bridge/editor-chrome.generated";
 
@@ -18,6 +18,14 @@ function hydratedBridge(): string {
 }
 
 describe("pointer gesture behavior", () => {
+  let sharedBrowser: Awaited<ReturnType<typeof chromium.launch>>;
+  beforeAll(async () => {
+    sharedBrowser = await chromium.launch({ headless: true });
+  });
+  afterAll(async () => {
+    await sharedBrowser.close();
+  });
+
   it.each([
     { additive: false, focus: "preview" },
     { additive: true, focus: "parent" },
@@ -149,16 +157,31 @@ describe("pointer gesture behavior", () => {
     }
   });
 
-  it("preserves the existing translation and scale when dragging a stylesheet-transformed layer's rotation handle", async () => {
+  it.each([
+    {
+      source: "stylesheet",
+      stylesheetTransform: "translate(40px, 25px) rotate(15deg) scale(2)",
+      inlineTransform: "",
+      expectedAngle: 105,
+    },
+    {
+      source: "inline turn",
+      stylesheetTransform: "none",
+      inlineTransform:
+        "transform: translate(40px, 25px) rotate(.125turn) scale(2);",
+      expectedAngle: 135,
+    },
+  ])("rotating $source preserves scale and translation", async (testCase) => {
+    const { stylesheetTransform, inlineTransform, expectedAngle } = testCase;
     const browser = await chromium.launch({ headless: true });
     try {
       const page = await browser.newPage({
         viewport: { width: 800, height: 600 },
       });
       await page.setContent(`<!doctype html><html>
-        <head><style>.transformed { transform: translate(40px, 25px) rotate(15deg) scale(2); }</style></head>
+        <head><style>.transformed { transform: ${stylesheetTransform}; }</style></head>
         <body style="margin:0">
-          <div id="target" data-agent-native-node-id="target" class="transformed" style="position:absolute;left:200px;top:200px;width:120px;height:80px;background:#334155"></div>
+          <div id="target" data-agent-native-node-id="target" class="transformed" style="position:absolute;left:200px;top:200px;width:120px;height:80px;background:#334155;${inlineTransform}"></div>
         </body>
       </html>`);
       await page.addScriptTag({ content: hydratedBridge() });
@@ -198,7 +221,11 @@ describe("pointer gesture behavior", () => {
           translation: [matrix.e, matrix.f],
         };
       });
-      expect(result).toEqual({ angle: 105, scale: 2, translation: [40, 25] });
+      expect(result).toEqual({
+        angle: expectedAngle,
+        scale: 2,
+        translation: [40, 25],
+      });
     } finally {
       await browser.close();
     }
@@ -362,6 +389,103 @@ describe("pointer gesture behavior", () => {
       await browser.close();
     }
   }, 60_000);
+
+  it.each([
+    {
+      handleSelector: '[data-agent-native-edit-handle="se"]',
+      property: "width" as const,
+      interruption: "pointercancel" as const,
+    },
+    {
+      handleSelector: '[data-agent-native-rotate-handle="ne"]',
+      property: "transform" as const,
+      interruption: "lostpointercapture" as const,
+    },
+  ])(
+    "rolls back live $property on $interruption and commits the next drag once",
+    async ({ handleSelector, property, interruption }) => {
+      const page = await sharedBrowser.newPage({
+        viewport: { width: 700, height: 500 },
+      });
+      try {
+        await page.setContent(`<!doctype html><html><body style="margin:0">
+          <div id="target" data-agent-native-node-id="target" style="position:absolute;left:100px;top:100px;width:120px;height:90px;background:#334155"></div>
+        </body></html>`);
+        await page.addScriptTag({ content: hydratedBridge() });
+        await page.waitForSelector('[data-agent-native-edit-overlay="shield"]');
+        const overlaySelector = '[data-agent-native-edit-overlay="selection"]';
+        await page.mouse.click(150, 140);
+        const overlay = page.locator(overlaySelector);
+        const handle = page.locator(handleSelector);
+        const target = page.locator("#target");
+        const readValue = () =>
+          target.evaluate((element, key) => element.style[key], property);
+        const original = await readValue();
+        await page.evaluate(() => {
+          const commits: unknown[] = [];
+          (window as Window & { gestureCommits?: unknown[] }).gestureCommits =
+            commits;
+          window.addEventListener("message", (event) => {
+            if (
+              event.data?.type === "visual-style-change" &&
+              event.data.phase !== "preview"
+            ) {
+              commits.push(event.data.styles);
+            }
+          });
+        });
+        const readCommits = () =>
+          page.evaluate(
+            () =>
+              (window as Window & { gestureCommits?: unknown[] })
+                .gestureCommits,
+          );
+        const dragToPreview = async () => {
+          const box = await handle.boundingBox();
+          if (!box) throw new Error("Missing transform handle bounds");
+          const x = box.x + box.width / 2;
+          const y = box.y + box.height / 2;
+          await page.mouse.move(x, y);
+          await page.mouse.down();
+          await page.mouse.move(x + 50, y + 28, { steps: 4 });
+          expect(await readValue()).not.toBe(original);
+          return { x: x + 50, y: y + 28 };
+        };
+
+        const end = await dragToPreview();
+        await overlay.evaluate((element, eventType) => {
+          const owner = Array.from({ length: 8 }, (_, id) => id).find((id) =>
+            element.hasPointerCapture(id),
+          );
+          if (owner === undefined) throw new Error("Missing captured pointer");
+          if (eventType === "lostpointercapture") {
+            element.releasePointerCapture(owner);
+          } else {
+            element.dispatchEvent(
+              new PointerEvent(eventType, { bubbles: true, pointerId: owner }),
+            );
+          }
+        }, interruption);
+        await page.mouse.move(end.x + 10, end.y + 10);
+        const interrupted = await readValue();
+        await page.mouse.up();
+        expect({ interrupted, commits: await readCommits() }).toEqual({
+          interrupted: original,
+          commits: [],
+        });
+
+        await dragToPreview();
+        await page.mouse.up();
+        await expect
+          .poll(readCommits)
+          .toEqual([
+            expect.objectContaining({ [property]: await readValue() }),
+          ]);
+      } finally {
+        await page.close();
+      }
+    },
+  );
 
   it("keeps the opposite edge of a rotated layer fixed during resize", async () => {
     const browser = await chromium.launch({ headless: true });

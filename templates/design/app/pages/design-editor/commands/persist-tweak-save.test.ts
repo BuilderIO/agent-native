@@ -1,9 +1,9 @@
 import { tweakSelectionsHash } from "@shared/resolve-tweaks";
-import { toast } from "sonner";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { createDesignSaveOutboxEntry } from "@/lib/design-save-outbox";
 import type { PendingTweakSave } from "@/pages/design-editor/tweak-save";
+import { recordedToast as toast } from "@/test-support/sonner-shaped-toast";
 
 import {
   sendLatestTweakSave,
@@ -17,9 +17,14 @@ vi.mock("@agent-native/core/client/hooks", () => ({
   useActionMutation: vi.fn(),
 }));
 
-vi.mock("sonner", () => ({
-  toast: { error: vi.fn(), warning: vi.fn(), success: vi.fn() },
-}));
+vi.mock("@agent-native/toolkit/ui/base-ui/toast", async () => {
+  const { sonnerShapedToast } =
+    await import("@/test-support/sonner-shaped-toast");
+  const recorded = (() => ({
+    toast: { error: vi.fn(), warning: vi.fn(), success: vi.fn() },
+  }))();
+  return { toast: sonnerShapedToast(recorded.toast) };
+});
 
 const PENDING: PendingTweakSave = {
   selections: {},

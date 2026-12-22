@@ -57,7 +57,7 @@ describe("direct recording route shell cue", () => {
       "legacyAgentSidebar === AGENT_SIDEBAR_QUERY_VALUE_OPEN",
     );
     expect(route).toContain(
-      'if (panelParam === "agent") {\n      setPanel("agent");\n      return;',
+      'if (panelParam === "agent") {\n      setPanel(desktopChat ? defaultPanel : "agent");\n      return;',
     );
     expect(route).not.toContain(
       'if (panelParam === "agent") {\n      setPanel("agent");\n      setSidePanelCollapsed(false);',
@@ -347,7 +347,9 @@ describe("direct recording route shell cue", () => {
     expect(appRoute).toContain("<LibraryLayout>");
     expect(appRoute).not.toContain("showAgentSidebar");
     expect(layout).toContain("<AgentSidebar");
-    expect(layout).toContain("enabled={!isRecordingRoute}");
+    expect(layout).toContain(
+      "enabled={!isRecordingRoute && !mcpAppWidgetEmbed}",
+    );
     const sidebarStart = layout.indexOf("<AgentSidebar");
     const pageShellStart = layout.indexOf(
       'className="agent-layout-main-surface',
@@ -365,7 +367,7 @@ describe("direct recording route shell cue", () => {
     expect(layout).toContain("showWhenOpen");
     expect(layout).not.toContain("IconLayoutSidebarRight");
     expect(layout).toContain("<ClipsAgentToggleButton />");
-    expect(layout).toContain("!isRecordingRoute ? (");
+    expect(layout).toContain("!isRecordingRoute && !mcpAppWidgetEmbed ? (");
     expect(layout).toContain("[--agent-native-viewport-height:100%]");
     expect(layout).not.toContain("[&>.agent-sidebar-shell]:h-full");
     expect(layout).not.toContain("showAgentSidebar");

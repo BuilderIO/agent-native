@@ -375,9 +375,9 @@ async function runDrag(
             return c &&
               b &&
               c.right > 0 &&
-              c.left < 1280 &&
+              c.left < innerWidth &&
               c.bottom > 0 &&
-              c.top < 720
+              c.top < innerHeight
               ? [c.left, c.top, c.right, c.bottom, b.top, b.height]
                   .map(Math.round)
                   .join(",")

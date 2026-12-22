@@ -168,6 +168,26 @@ Then check the result before using it:
   script attribution point at raster or image decode, not JavaScript: look
   for `LayerTreeHost::WaitForCommitCompletion` on the main thread overlapping
   `Decode Image` / `ImageDecoder` work on raster workers.
+- rAF only sees the top page. For freezes you felt but rAF does not show, add
+  `--frame-trace`: it records a Chrome trace per sampler window and reports
+  `extra.presented` (presented-frame intervals, gaps over 50/100 ms, dropped
+  frames, and long tasks on the page, the screens-iframe renderer and the GPU
+  main thread). Tracing adds overhead, so `compare` refuses traced vs untraced
+  results; add `--keep-trace` to keep the trace files for inspection. Gaps
+  also count pauses where nothing changed, so use it on pan and
+  replay-trace. See the README, "Presented frames".
+- For a jank you only get while panning slowly (screens loading mid-pan), run
+  `--action pan-slow --frame-trace` next to `pan --frame-trace`. `pan-slow`
+  wheels in short bursts with 200 ms pauses, longer than the canvas's 120 ms
+  view commit, so screens load during the pan. Read
+  `extra.screenLoadsDuringAction` (screen iframes added while sampling, also
+  reported by `pan`) next to `extra.presented` gaps; it fails
+  if no screen loaded. Use `presentedGapsOver100MsDuringInput`, not
+  `presentedGapsOver100Ms` (that one counts the pauses). To ask whether slow
+  frames follow loads, compare `longFramesNearLoads` with
+  `longFramesNearLoadsExpected`; the timestamps are in `screenLoadStartsMs`,
+  `wheelBurstsMs` and `framesOver50EndMs`. A run is about a minute (each leg is
+  `LEG_FRACTION` of the board).
 - Check a variant still contains what you think. For example, a screen that
   builds its `<img>` tags in JavaScript loses its images too when you remove
   its scripts.
@@ -191,6 +211,20 @@ the actions that do run. Adapting a check to a board shape is allowed only when
 a known-answer test still proves it catches broken input (the `pan` family
 accepts an unchanged set of visible screens only when every screen was already
 in view and the screens moved with the camera).
+
+## Before a canvas PR merges
+
+The `Runtime budget` check counts what the big-board fixes removed, but it
+cannot judge frame times on a headless runner. Before a canvas PR merges, run
+`pan,zoom,idle` headed on a Mac against a production build, on a 1,000-screen
+board and on the Stripe export, one benchmark at a time, and compare with
+main:
+
+```sh
+pnpm exec tsx scripts/canvas-bench/make-sweep-source.ts --screens 1000 --out ../../.tmp/sweep/screens-1000.json
+pnpm perf:canvas-bench --base-url http://127.0.0.1:9444 --source ../../.tmp/sweep/screens-1000.json --action pan,zoom,idle
+pnpm perf:canvas-bench:compare <main-results> <branch-results>
+```
 
 ## Report
 

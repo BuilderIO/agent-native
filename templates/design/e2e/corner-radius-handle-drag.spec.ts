@@ -101,8 +101,8 @@ async function selectLayerFromTree(page: Page, layerName: string) {
     .locator("[data-layer-row-button][data-layer-node-id]")
     .filter({ has: page.locator(`span[title="${layerName}"]`) })
     .first()
-    .locator('xpath=ancestor::*[@role="treeitem"][1]');
-  await row.locator("[data-layer-row-button]").click();
+    .locator('xpath=ancestor-or-self::*[@role="treeitem"][1]');
+  await row.click();
   await expect(row).toHaveAttribute("aria-selected", "true");
 }
 

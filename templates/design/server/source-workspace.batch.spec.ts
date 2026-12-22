@@ -150,6 +150,7 @@ beforeAll(async () => {
     `),
   );
   await execute("ALTER TABLE designs ADD COLUMN IF NOT EXISTS data TEXT");
+  // raw-sql-ok: fixed test DDL literal, no interpolation
   await getDb().execute(
     sql.raw(`
       CREATE TABLE IF NOT EXISTS design_files (
@@ -161,6 +162,7 @@ beforeAll(async () => {
         content_operation_revision INTEGER,
         content_operation_result_hash TEXT,
         file_type TEXT NOT NULL,
+        page_id TEXT,
         created_at TEXT,
         updated_at TEXT
       )
@@ -168,6 +170,10 @@ beforeAll(async () => {
   );
   await execute(
     "ALTER TABLE design_files ADD COLUMN IF NOT EXISTS content_operation_revisions TEXT NOT NULL DEFAULT '{}'",
+  );
+  // raw-sql-ok: fixed test DDL literal, no interpolation
+  await execute(
+    "CREATE TABLE IF NOT EXISTS design_frame_element_edits (id TEXT PRIMARY KEY, design_id TEXT NOT NULL, frame_id TEXT NOT NULL, target TEXT NOT NULL, edited_by TEXT NOT NULL, edited_at TEXT NOT NULL)",
   );
   await deleteCollabState("source-batch-table-init");
 });

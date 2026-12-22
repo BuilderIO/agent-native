@@ -1,9 +1,10 @@
 import {
-  canonicalizeNfm,
-  closesFence,
-  FENCE_CLOSE,
-  matchFenceOpen,
-} from "./nfm.js";
+  ORDERED_ITEM,
+  orderedItem,
+  orderedItems,
+  type OrderedItem,
+} from "./list-numbers.js";
+import { canonicalizeNfm } from "./nfm.js";
 import {
   suggestionFormattingChanges,
   suggestionMarkedSourceRanges,
@@ -295,7 +296,7 @@ function absorbIncidentalEqualities(parts: DiffPart[]): DiffPart[] {
   });
 }
 
-function changeBoundaryRank(text: string, position: number): number {
+export function changeBoundaryRank(text: string, position: number): number {
   if (
     position === 0 ||
     position === text.length ||
@@ -577,8 +578,17 @@ function foldShortEqualities(parts: DiffPart[]): DiffPart[] {
     const merged = insertions
       ? left.inserted + equality + right.inserted
       : left.deleted + equality + right.deleted;
+    const leftText = insertions ? left.inserted : left.deleted;
+    const rightText = insertions ? right.inserted : right.deleted;
+    const keepsLineWord =
+      (/\n[^\p{L}\p{M}\n]*$/u.test(leftText) ||
+        /^[^\p{L}\p{M}\n]*\n/u.test(rightText)) &&
+      /^[\p{L}\p{M}\p{N}]+$/u.test(equality) &&
+      !WORD_CHARACTER.test(leftText.slice(-1)) &&
+      !WORD_CHARACTER.test(rightText.charAt(0));
     if (
       !oneSided ||
+      keepsLineWord ||
       (equality.includes("\n") &&
         !merged.startsWith(equality) &&
         !merged.endsWith(equality)) ||
@@ -856,17 +866,39 @@ export function suggestionDiffParts(
   return parts && absorbIncidentalEqualities(parts);
 }
 
+const MARK_OPENING = /^(?:<span\b[^>]*>|[*~`[])+/u;
+const MARK_CLOSING = /(?:<\/span>|\]\([^\s)]*\)|[*~`])+$/u;
+
+function textEdges(text: string, at: number, marked: MarkedSourceRanges) {
+  let first = 0;
+  let last = text.length;
+  for (const run of marked) {
+    const from = run.from - at;
+    const to = run.to - at;
+    if (from === 0 && to > 0)
+      first = MARK_OPENING.exec(text.slice(0, to))?.[0].length ?? 0;
+    if (to === text.length && from < to)
+      last =
+        to -
+        (MARK_CLOSING.exec(text.slice(Math.max(0, from)))?.[0].length ?? 0);
+  }
+  return { first, last };
+}
+
 function wholeWordReplacements(
   before: string,
   operations: MarkdownSuggestionOperation[],
   beforeMarked: MarkedSourceRanges,
   afterMarked: MarkedSourceRanges,
 ): MarkdownSuggestionOperation[] {
-  const groups: Array<{
+  type Group = {
     from: number;
     to: number;
+    reach: { from: number; to: number };
     members: MarkdownSuggestionOperation[];
-  }> = [];
+  };
+  const groups: Group[] = [];
+  let shift = 0;
   for (const operation of operations) {
     const { from, to } = operation.anchor;
     const removed = operation.before.changedText;
@@ -876,28 +908,57 @@ function wholeWordReplacements(
     // sits beside the neighboring block's word without splitting it.
     const lineEdge = (edge: (text: string) => boolean) =>
       edge(removed) && (!inserted || edge(inserted));
-    const widensBefore =
-      isWordBefore(before, from) && !lineEdge((text) => text.startsWith("\n"));
-    const widensAfter =
-      isWordAt(before, to) && !lineEdge((text) => text.endsWith("\n"));
-    let group = { from, to, members: [operation] };
-    if (
+    const reaches =
       lexicalChange &&
       !/<br\/?\s*>/u.test(removed + inserted) &&
-      (removed || !/\s/u.test(inserted)) &&
-      (widensBefore || widensAfter)
-    ) {
-      while (widensBefore && isWordBefore(before, group.from))
-        group.from -= characterBefore(before, group.from).length;
-      while (widensAfter && isWordAt(before, group.to))
-        group.to += characterAt(before, group.to).length;
-    }
+      (removed || !/\s/u.test(inserted));
+    const reachesBefore =
+      reaches &&
+      isWordBefore(before, from) &&
+      !lineEdge((text) => text.startsWith("\n"));
+    const reachesAfter =
+      reaches &&
+      isWordAt(before, to) &&
+      !lineEdge((text) => text.endsWith("\n"));
+    let group: Group = { from, to, reach: { from, to }, members: [operation] };
+    while (reachesBefore && isWordBefore(before, group.reach.from))
+      group.reach.from -= characterBefore(before, group.reach.from).length;
+    while (reachesAfter && isWordAt(before, group.reach.to))
+      group.reach.to += characterAt(before, group.reach.to).length;
+    const sides = [
+      { text: removed, ...textEdges(removed, from, beforeMarked) },
+      { text: inserted, ...textEdges(inserted, from + shift, afterMarked) },
+    ];
+    shift += inserted.length - removed.length;
+    if (
+      sides.some(({ text, first }) =>
+        text ? isWordAt(text, first) : isWordAt(before, to),
+      )
+    )
+      group.from = group.reach.from;
+    if (
+      sides.some(({ text, last }) =>
+        text ? isWordBefore(text, last) : isWordBefore(before, from),
+      )
+    )
+      group.to = group.reach.to;
     // Two edits inside one word are one review decision.
-    while (groups.length && group.from < groups[groups.length - 1]!.to) {
-      const previous = groups.pop()!;
+    for (
+      let previous = groups.pop();
+      previous !== undefined;
+      previous = groups.pop()
+    ) {
+      if (group.reach.from >= previous.reach.to) {
+        groups.push(previous);
+        break;
+      }
       group = {
         from: Math.min(previous.from, group.from),
         to: Math.max(previous.to, group.to),
+        reach: {
+          from: Math.min(previous.reach.from, group.reach.from),
+          to: Math.max(previous.reach.to, group.reach.to),
+        },
         members: [...previous.members, ...group.members],
       };
     }
@@ -1185,9 +1246,18 @@ export function findReplaceSuggestionSummary(
   find: string,
   replace: string,
 ): string {
-  return replace
-    ? `Replace "${find.slice(0, 80)}" with "${replace.slice(0, 80)}"`
-    : `Delete "${find.slice(0, 80)}"`;
+  return wellFormedText(
+    replace
+      ? `Replace "${find.slice(0, 80)}" with "${replace.slice(0, 80)}"`
+      : `Delete "${find.slice(0, 80)}"`,
+  );
+}
+
+export function wellFormedText(text: string): string {
+  return text.replace(
+    /[\uD800-\uDBFF][\uDC00-\uDFFF]|[\uD800-\uDFFF]/g,
+    (unit) => (unit.length === 2 ? unit : "\uFFFD"),
+  );
 }
 
 /** A one-line review label for a single operation's change. */
@@ -1293,14 +1363,7 @@ export function markdownSuggestionOperationsForReplacements(input: {
   return isolateSiblingAnchorContexts(result);
 }
 
-const ORDERED_ITEM = /^(\t*)(\d+)([.)] )/;
 const MAX_LIST_LINE_CELLS = 250_000;
-
-interface OrderedItem {
-  indent: string;
-  digits: string;
-  marker: string;
-}
 
 interface ListLine {
   key: string;
@@ -1313,29 +1376,11 @@ function itemAt<T>(items: readonly T[], index: number): T | undefined {
   return items[index];
 }
 
-function orderedItem(line: string): OrderedItem | null {
-  const match = ORDERED_ITEM.exec(line);
-  if (!match) return null;
-  const indent = itemAt(match, 1);
-  const digits = itemAt(match, 2);
-  const marker = itemAt(match, 3);
-  return indent === undefined || digits === undefined || marker === undefined
-    ? null
-    : { indent, digits, marker };
-}
-
 function listLines(markdown: string): ListLine[] {
-  let fence: string | null = null;
-  return markdown.split("\n").map((line) => {
-    const text = line.replace(/^\t+/, "");
-    const indent = line.length - text.length;
-    let item: OrderedItem | null = null;
-    if (fence) {
-      if (closesFence(text.match(FENCE_CLOSE), fence)) fence = null;
-    } else {
-      fence = matchFenceOpen(text)?.[1] ?? null;
-      if (!fence) item = orderedItem(line);
-    }
+  const items = orderedItems(markdown);
+  return markdown.split("\n").map((line, index) => {
+    const indent = line.length - line.replace(/^\t+/, "").length;
+    const item = itemAt(items, index) ?? null;
     return {
       key: item
         ? `\0${item.indent}${item.marker}${line.slice(

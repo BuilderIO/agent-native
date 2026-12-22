@@ -26,7 +26,6 @@ function applyConversion(content: string): string {
       target: { nodeId: "container" },
       property,
       value,
-      upperBoundPx: null,
     });
     expect(patch.result.status).toBe("applied");
     return patch.content;

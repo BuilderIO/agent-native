@@ -5,6 +5,11 @@ export interface ScrubExpressionOptions {
   min?: number;
   max?: number;
   precision?: number;
+  /**
+   * `"away"` rounds an exact tie away from zero as a person reads it
+   * (1.005 at two decimals is 1.01, -0.5 is -1). Unset keeps `Math.round`.
+   */
+  roundTies?: "away";
 }
 
 export interface ScrubRelativeExpression {
@@ -72,16 +77,24 @@ type Token =
 const NUMBER_CHAR_PATTERN = /[0-9.]/;
 const NUMBER_OR_COMMA_CHAR_PATTERN = /[0-9.,]/;
 
+/** Evaluate before rounding so a keyboard adjustment can be part of the same edit. */
+export function evaluateScrubExpression(
+  input: string,
+  currentValue: number | null,
+  unit?: string,
+): number | null {
+  if (currentValue === null && /\bx\b/i.test(input)) return null;
+  return evaluateNumericExpression(
+    toNumericExpression(input, currentValue ?? 0, unit),
+  );
+}
+
 export function parseScrubExpression(
   input: string,
   currentValue: number,
   options: ScrubExpressionOptions = {},
 ): ParsedScrubExpression | null {
-  const raw = input.trim();
-  if (!raw) return null;
-
-  const expression = toNumericExpression(raw, currentValue, options.unit);
-  const value = evaluateNumericExpression(expression);
+  const value = evaluateScrubExpression(input, currentValue, options.unit);
   if (value === null) return null;
 
   const normalizedValue = normalizeScrubNumber(value, options);
@@ -100,19 +113,11 @@ export function parseScrubRelativeExpression(
   const expressionWithMixed = normalizeScrubMixedExpression(input, mixedLabel);
   if (!expressionWithMixed) return null;
 
-  const expression = toNumericExpression(
+  return parseScrubExpression(
     expressionWithMixed.replace(/\bMixed\b/i, `(${currentValue})`),
     currentValue,
-    options.unit,
+    options,
   );
-  const value = evaluateNumericExpression(expression);
-  if (value === null) return null;
-
-  const normalizedValue = normalizeScrubNumber(value, options);
-  return {
-    value: normalizedValue,
-    normalized: formatScrubValue(normalizedValue, options),
-  };
 }
 
 export function normalizeScrubMixedExpression(
@@ -145,7 +150,13 @@ export function normalizeScrubNumber(
     ? Math.max(0, options.precision ?? DEFAULT_SCRUB_PRECISION)
     : DEFAULT_SCRUB_PRECISION;
   const scale = 10 ** precision;
-  next = Math.round(next * scale) / scale;
+  if (!Number.isFinite(next * scale)) return next;
+  if (options.roundTies === "away") {
+    const scaled = Number((Math.abs(next) * scale).toPrecision(15));
+    next = (Math.sign(next) * Math.round(scaled)) / scale;
+  } else {
+    next = Math.round(next * scale) / scale;
+  }
   return Object.is(next, -0) ? 0 : next;
 }
 
@@ -211,8 +222,11 @@ function toNumericExpression(
 
   for (const accepted of acceptedUnits(unit)) {
     expression = expression.replace(
-      new RegExp(escapeRegExp(accepted), "gi"),
-      "",
+      new RegExp(
+        `([0-9)x])\\s*${escapeRegExp(accepted)}(?=\\s*(?:[-+*/^)]|$))`,
+        "gi",
+      ),
+      "$1",
     );
   }
 
@@ -317,6 +331,7 @@ function tokenizeExpression(expression: string): Token[] {
     }
 
     if (isOperator(char)) {
+      if (previousWasOperator) return [];
       tokens.push({ type: "operator", value: char });
       previousWasOperator = true;
       index += 1;

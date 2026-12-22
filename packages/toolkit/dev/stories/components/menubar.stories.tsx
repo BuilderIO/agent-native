@@ -96,7 +96,7 @@ type Story = StoryObj<MenubarMenuProps>;
  */
 export const Playground: Story = {
   render: (args) => (
-    <div className="h-[320px] p-8">
+    <div className="p-4">
       <MenubarSample {...args} />
     </div>
   ),

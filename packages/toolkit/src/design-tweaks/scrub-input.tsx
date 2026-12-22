@@ -1,5 +1,5 @@
+import { MinusIcon, PlusIcon } from "@radix-ui/react-icons";
 import { IconArrowsHorizontal } from "@tabler/icons-react";
-import { IconMinus, IconPlus } from "@tabler/icons-react";
 import {
   useEffect,
   useId,
@@ -54,6 +54,8 @@ export interface ScrubInputProps extends ScrubExpressionOptions {
   value: number;
   onChange: (value: number, meta: ScrubInputChangeMeta) => void;
   textValue?: string | undefined;
+  /** The bound token's resolved value, shown as a chip until the field is focused or edited. */
+  tokenChip?: string | undefined;
   onTextCommit?: (
     draft: string,
     meta: ScrubInputChangeMeta,
@@ -94,6 +96,8 @@ export interface ScrubInputProps extends ScrubExpressionOptions {
 export interface ScrubInputApi {
   /** Drops an uncommitted draft and shows the field's value again. */
   resetDraft: () => void;
+  /** Commits `text` as if it were typed into the field and Enter pressed. */
+  commitText: (text: string) => void;
   focus: () => void;
   blur: () => void;
 }
@@ -443,6 +447,11 @@ export function VisualScrubInput({
         draftRef.current = shown;
         setDraft(shown);
       },
+      commitText: (text) => {
+        rawDraftChangedRef.current = true;
+        draftRef.current = text;
+        commitDraft();
+      },
       focus: () => inputRef.current?.focus(),
       blur: () => inputRef.current?.blur(),
     };
@@ -672,9 +681,9 @@ export function VisualScrubInput({
       className="flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground disabled:pointer-events-none disabled:opacity-50"
     >
       {direction > 0 ? (
-        <IconPlus className="size-3.5" />
+        <PlusIcon className="size-3.5" />
       ) : (
-        <IconMinus className="size-3.5" />
+        <MinusIcon className="size-3.5" />
       )}
     </button>
   );

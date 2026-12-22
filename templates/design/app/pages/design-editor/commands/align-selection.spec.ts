@@ -1,5 +1,4 @@
 import { buildCodeLayerProjection } from "@shared/code-layer";
-import { toast } from "sonner";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import type { ElementInfo } from "@/components/design/types";
@@ -25,8 +24,14 @@ import type {
   SharedRect,
   StylePatch,
 } from "@/pages/design-editor/layout-operations";
+import { recordedToast as toast } from "@/test-support/sonner-shaped-toast";
 
-vi.mock("sonner", () => ({ toast: { error: vi.fn() } }));
+vi.mock("@agent-native/toolkit/ui/base-ui/toast", async () => {
+  const { sonnerShapedToast } =
+    await import("@/test-support/sonner-shaped-toast");
+  const recorded = (() => ({ toast: { error: vi.fn() } }))();
+  return { toast: sonnerShapedToast(recorded.toast) };
+});
 
 const HTML = `<!doctype html>
 <html>
@@ -113,6 +118,7 @@ function autoLayoutNode(
   id: string,
   parent: Partial<AutoLayoutParent> = {},
   fillsCrossAxis = false,
+  selfAlignment?: { alignSelf?: string; justifySelf?: string },
 ): MeasuredAlignNode {
   return flowNode(
     id,
@@ -123,6 +129,7 @@ function autoLayoutNode(
         kind: "auto-layout-child",
         parent: { ...ROW_PARENT, ...parent },
         fillsCrossAxis,
+        ...selfAlignment,
       },
     },
   );
@@ -728,6 +735,38 @@ describe("runAlignSelection", () => {
     );
   });
 
+  it.each([
+    {
+      parent: { display: "flex" },
+      selfAlignment: { alignSelf: "flex-end" },
+      edge: "center-v",
+      property: "align-self",
+    },
+    {
+      parent: { display: "grid" },
+      selfAlignment: { justifySelf: "end" },
+      edge: "center-h",
+      property: "justify-self",
+    },
+  ] as const)("aligns the child that overrides $property", (testCase) => {
+    const fixture = nodes();
+    const { args, commitNodePositions } = runArgs(
+      [fixture.item.id],
+      measuring([
+        autoLayoutNode(
+          fixture.item.id,
+          testCase.parent,
+          false,
+          testCase.selfAlignment,
+        ),
+      ]),
+    );
+    runAlignSelection(args, testCase.edge);
+    expect(commitNodePositions.mock.calls[0]?.[1]).toEqual(
+      new Map([[fixture.item.id, [[testCase.property, "center"]]]]),
+    );
+  });
+
   it("reports a commit the source editor refused", () => {
     const fixture = nodes();
     const { args } = runArgs(
@@ -880,6 +919,7 @@ describe("overview layout of rotated screens", () => {
       args: {
         ...run.args,
         designDataJsonRef: { current: { canvasFrames: frames } },
+        overviewScreenGeometryById: {},
         overviewScreens: selected.map((id) => ({ id })) as never,
         overviewSelectedScreenIds: selected,
         viewModeRef: { current: "overview" as const },
@@ -905,6 +945,40 @@ describe("overview layout of rotated screens", () => {
     runDistributeSelection(args, "vertical");
     expect(handleGeometryCommit.mock.calls[0]?.[1]).toMatchObject({
       middle: { x: 0, y: 1100 },
+    });
+  });
+
+  it("aligns to the visible bottom of a content-sized screen", () => {
+    const { args, handleGeometryCommit } = overviewArgs(["first", "middle"]);
+    runAlignSelection(
+      {
+        ...args,
+        overviewScreenGeometryById: { first: { width: 400, height: 2500 } },
+      },
+      "bottom",
+    );
+    expect(handleGeometryCommit.mock.calls[0]?.[1]).toEqual({
+      ...frames,
+      middle: { ...frames.middle, y: 1700 },
+    });
+  });
+
+  it("distributes using the visible height without saving it as authored height", () => {
+    const { args, handleGeometryCommit } = overviewArgs([
+      "first",
+      "middle",
+      "last",
+    ]);
+    runDistributeSelection(
+      {
+        ...args,
+        overviewScreenGeometryById: { first: { width: 400, height: 1200 } },
+      },
+      "vertical",
+    );
+    expect(handleGeometryCommit.mock.calls[0]?.[1]).toEqual({
+      ...frames,
+      middle: { ...frames.middle, y: 1400 },
     });
   });
 });

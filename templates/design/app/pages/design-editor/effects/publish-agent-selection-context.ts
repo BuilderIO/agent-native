@@ -17,7 +17,6 @@ import {
 import type { RefObject } from "react";
 
 import type { ElementInfo } from "@/components/design/types";
-import type { ResponsiveEditScope } from "@/pages/design-editor/command-types";
 import { KEEPALIVE_ACTION_MAX_BYTES } from "@/pages/design-editor/data-operations";
 import { DESIGN_SELECTION_ZOOM_SAVE_DELAY_MS } from "@/pages/design-editor/editor-constants";
 import { designSelectionStateKeys } from "@/pages/design-editor/editor-helpers";
@@ -288,7 +287,6 @@ export interface PublishAgentSelectionContextArgs {
   persistedSelectionContextRef: RefObject<string | null>;
   persistedSelectionStateRef: RefObject<string | null>;
   persistedSelectionWriteTimerRef: RefObject<number | null>;
-  responsiveEditScope: ResponsiveEditScope;
   reviewThreadId: string | null;
   screens: readonly AgentSelectionScreen[];
   selectedElement: ElementInfo | null;
@@ -320,7 +318,6 @@ export function runPublishAgentSelectionContext({
   persistedSelectionContextRef,
   persistedSelectionStateRef,
   persistedSelectionWriteTimerRef,
-  responsiveEditScope,
   reviewThreadId,
   screens,
   selectedElement,
@@ -390,7 +387,6 @@ export function runPublishAgentSelectionContext({
       }
       return undefined;
     })(),
-    responsiveEditScope,
     breakpointSetId: (() => {
       try {
         const raw = (designDataJson as Record<string, unknown>)?.breakpointSet;
@@ -429,7 +425,6 @@ export function runPublishAgentSelectionContext({
     reviewThreadId: selection.reviewThreadId,
     breakpoint: selection.breakpoint,
     activeBreakpointId: selection.activeBreakpointId,
-    responsiveEditScope: selection.responsiveEditScope,
     breakpointSetId: selection.breakpointSetId,
     selectedStateId: selection.selectedStateId,
     layoutGrid: selection.layoutGrid,

@@ -142,7 +142,8 @@ Code, and a human equally). `pnpm guards --list` prints the current set;
 `no-heavy-dashboard-list-reads`, `no-unbounded-table-reads`,
 `no-bare-error-in-actions`, `no-unobserved-writes`, `external-result-contract`,
 `no-source-reading-tests`, `no-oracle-loosening`, `no-wall-clock-assertions`,
-`no-raw-sql-interpolation`, `action-output-schema`, and `strict-lint` check
+`no-cold-setup-in-tests`, `no-raw-sql-interpolation`, `action-output-schema`,
+and `strict-lint` check
 only lines this branch added, each with a documented opt-out pragma reviewers
 see. `no-new-legacy-mcp-hints`, `no-new-mcp-parity-gaps`,
 `no-new-escape-hatches`, and `compiler-strictness` are ratchet-scoped with no
@@ -342,6 +343,11 @@ instructions, and application state.
   `delegate-to-agent` for details.
 
 ## Packages And Releases
+
+- Author Store mods in `mods/<app>/<id>`. See [mods/README.md](mods/README.md)
+  for package checks, CLI snapshots and the Desktop revision update. Keep the
+  CLI and shared application code in `packages/mods`, the npm shortcut in
+  `packages/an-mod` and the entry skill in `skills/an-mod`.
 
 - Publishable package source changes (any package listed in
   `scripts/public-package-names.ts`) need a `.changeset/*.md` (`patch` or

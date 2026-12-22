@@ -1,11 +1,13 @@
 import { getAppConfig } from "../app-config/store.js";
 import { safeValue } from "../tracking/redaction.js";
 import { listTrackingProviders, track } from "../tracking/registry.js";
+import { MCP_CONNECT_OAUTH_CLIENT_ID } from "./connect-store.js";
 import {
   databaseFailureCode,
   databaseFailureMessage,
   isDatabaseQueryFailure,
 } from "./embed-redaction.js";
+import { isUrlBasedOAuthClientId } from "./oauth-client-metadata.js";
 
 const CLIENT_INFO_META_KEY = "io.modelcontextprotocol/clientInfo";
 const PROTOCOL_VERSION_META_KEY = "io.modelcontextprotocol/protocolVersion";
@@ -18,6 +20,8 @@ export const MCP_ANALYTICS_EVENTS = {
   resourceRead: "$mcp_resource_read",
   oauthAuthorizeOpened: "$mcp_oauth_authorize_opened",
   oauthLoginWallShown: "$mcp_oauth_login_wall_shown",
+  tokenGrant: "$mcp_token_grant",
+  authRefused: "$mcp_auth_refused",
 } as const;
 
 export interface McpAnalyticsContext {
@@ -343,6 +347,82 @@ export function trackMcpOAuthLoginWallShown(
   if (!mcpAnalyticsEnabled()) return;
   emit(MCP_ANALYTICS_EVENTS.oauthLoginWallShown, ctx, {
     $mcp_oauth_route: args.route,
+  });
+}
+
+/** How a client identified itself: a metadata-document URL, a registered id, or a connect token. */
+export type McpClientKind = "cimd" | "dcr" | "connect-token" | "unknown";
+
+export function mcpClientKind(clientId: string | undefined): McpClientKind {
+  if (!clientId) return "unknown";
+  if (clientId === MCP_CONNECT_OAUTH_CLIENT_ID) return "connect-token";
+  return isUrlBasedOAuthClientId(clientId) ? "cimd" : "dcr";
+}
+
+/**
+ * Token-endpoint outcomes, so a disconnect shows up as a count of
+ * `invalid_grant` or 5xx by reason instead of only as a user report.
+ */
+export function trackMcpOAuthTokenGrant(
+  ctx: McpAnalyticsContext,
+  args: {
+    grantType: string;
+    outcome: "success" | "invalid_grant" | "client_error" | "server_error";
+    reason?: string;
+    status: number;
+    clientKind: McpClientKind;
+  },
+): void {
+  if (!mcpAnalyticsEnabled()) return;
+  emit(MCP_ANALYTICS_EVENTS.tokenGrant, ctx, {
+    $mcp_oauth_grant_type: args.grantType,
+    $mcp_oauth_outcome: args.outcome,
+    ...(args.reason ? { $mcp_oauth_reason: args.reason } : {}),
+    $mcp_oauth_status: args.status,
+    $mcp_client_kind: args.clientKind,
+  });
+}
+
+/**
+ * Names why a refused bearer token was refused and which kind of client sent
+ * it. It reads the token's unverified claims and returns neither the token nor
+ * any claim value; `exp` and `client_id` only select a label.
+ */
+export function describeRefusedBearer(
+  authHeader: string | undefined,
+  refusal: string | undefined,
+): { reason: string; clientKind: McpClientKind } {
+  const token = /^Bearer\s+(.+)$/i.exec(authHeader?.trim() ?? "")?.[1]?.trim();
+  let claims: Record<string, unknown> = {};
+  if (token) {
+    try {
+      const segment = (token.split(".")[1] ?? "")
+        .replace(/-/g, "+")
+        .replace(/_/g, "/");
+      claims = JSON.parse(atob(segment));
+    } catch {
+      // coercion-ok: a bearer that is not a JWT has no claims to label; it is reported as unverifiable.
+    }
+  }
+  const clientId =
+    typeof claims.client_id === "string" ? claims.client_id : undefined;
+  const clientKind = mcpClientKind(clientId);
+  if (refusal && refusal !== "invalid") return { reason: refusal, clientKind };
+  if (!token) return { reason: "missing_token", clientKind };
+  if (typeof claims.exp === "number" && claims.exp * 1000 < Date.now()) {
+    return { reason: "expired_access_token", clientKind };
+  }
+  return { reason: "unverifiable_token", clientKind };
+}
+
+export function trackMcpAuthRefused(
+  ctx: McpAnalyticsContext,
+  args: { reason: string; clientKind: McpClientKind },
+): void {
+  if (!mcpAnalyticsEnabled()) return;
+  emit(MCP_ANALYTICS_EVENTS.authRefused, ctx, {
+    $mcp_refusal_reason: args.reason,
+    $mcp_client_kind: args.clientKind,
   });
 }
 

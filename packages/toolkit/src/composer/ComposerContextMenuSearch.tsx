@@ -1,6 +1,7 @@
+import { IconSearch } from "@tabler/icons-react";
 import { useEffect, useRef, type ReactNode } from "react";
 
-import { MenuSearchInput } from "../ui/command.js";
+import { Input, InputSlot } from "../ui/base-ui/input.js";
 
 export function ComposerContextMenuSearch({
   placeholder,
@@ -27,14 +28,17 @@ export function ComposerContextMenuSearch({
     return () => cancelAnimationFrame(frame);
   }, [placeholder]);
   return (
-    <MenuSearchInput
+    <Input
       ref={input}
       placeholder={placeholder}
       aria-label={placeholder}
       aria-invalid={invalid}
       value={value}
       onChange={(event) => onValueChange(event.target.value)}
-      leading={leading}
+      type="search"
+      role="searchbox"
+      size="sm"
+      variant="soft"
       onKeyDown={(event) => {
         const menu = input.current?.closest('[role="menu"]');
         const rows = Array.from(
@@ -61,6 +65,8 @@ export function ComposerContextMenuSearch({
           event.stopPropagation();
         }
       }}
-    />
+    >
+      <InputSlot side="left">{leading ?? <IconSearch aria-hidden />}</InputSlot>
+    </Input>
   );
 }

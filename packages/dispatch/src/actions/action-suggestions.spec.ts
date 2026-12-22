@@ -1,6 +1,6 @@
 import type { ActionSuggestion } from "@agent-native/agentkit/protocol";
 import type { ActionRunContext } from "@agent-native/core/action";
-import { beforeEach, expect, it, vi } from "vitest";
+import { beforeEach, expect, it, onTestFinished, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({
   getOrgId: vi.fn(),
@@ -65,6 +65,9 @@ const filter = {
 const browser = { caller: "frontend" } satisfies ActionRunContext;
 
 beforeEach(() => {
+  // Owner-only actions refuse a call with no signed-in caller.
+  vi.stubEnv("AGENT_USER_EMAIL", "owner@example.test");
+  onTestFinished(() => vi.unstubAllEnvs());
   vi.resetAllMocks();
   mocks.getOrgId.mockReturnValue("workspace");
   mocks.getSettings.mockResolvedValue({ builderBranchingEnabled: true });
@@ -329,7 +332,8 @@ it("opens the pending Builder branch when the app is already being created", asy
   mocks.listWorkspaceApps.mockResolvedValue([
     {
       id: "equipment",
-      url: "https://builder.example.test/branches/equipment",
+      url: null,
+      builderUrl: "https://builder.example.test/branches/equipment",
       status: "pending",
     },
   ]);

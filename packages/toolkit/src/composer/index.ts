@@ -153,6 +153,10 @@ export {
   type ReadAgentPromptAttachmentOptions,
 } from "./prompt-attachments.js";
 export { MentionChip, type MentionChipProps } from "./MentionChip.js";
+export {
+  MentionMediaRendererProvider,
+  type MentionMediaRenderer,
+} from "./MentionItemMedia.js";
 export { MentionPopover } from "./MentionPopover.js";
 export { useMentionSearch } from "./use-mention-search.js";
 export {
@@ -169,6 +173,7 @@ export type {
   SkillResult,
   MentionItem,
   MentionItemMedia,
+  MentionPopoverOptions,
   MentionReferenceInsert,
   Reference,
   SlashCommand,

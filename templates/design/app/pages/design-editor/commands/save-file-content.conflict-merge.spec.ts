@@ -4,7 +4,6 @@ import {
   type SourceContentPatch,
 } from "@shared/source-workspace";
 import type { QueryClient } from "@tanstack/react-query";
-import { toast } from "sonner";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import {
@@ -13,6 +12,7 @@ import {
   setCanvasOutcomeContext,
 } from "@/lib/canvas-outcome-tracking";
 import type { FileContentSaveRequest } from "@/pages/design-editor/editor-state";
+import { recordedToast as toast } from "@/test-support/sonner-shaped-toast";
 
 const outcomeMocks = vi.hoisted(() => ({ trackDesignRelay: vi.fn() }));
 
@@ -137,7 +137,7 @@ function setup(options: {
 }
 
 describe("runSaveFileContent concurrent edit merge", () => {
-  const errorToast = vi.spyOn(toast, "error");
+  const errorToast = toast.error;
 
   beforeEach(() => {
     __clearKnownSaveContentsForTests();
@@ -347,9 +347,7 @@ describe("runSaveFileContent concurrent edit merge", () => {
   });
 
   it("keeps a save the server could not verify queued for retry, without a conflict toast", async () => {
-    const warningToast = vi
-      .spyOn(toast, "warning")
-      .mockImplementation(() => "test-toast");
+    const warningToast = toast.warning.mockImplementation(() => "test-toast");
     const { args, pending, mutateAsync, rollbackPendingLocalFileContent } =
       setup({
         mutate: async () => {
@@ -569,8 +567,8 @@ describe("runSaveFileContent outcome counts", () => {
     __resetCanvasOutcomeTrackingForTests();
     setCanvasOutcomeContext({ designId: undefined, signedIn: true });
     outcomeMocks.trackDesignRelay.mockReset();
-    vi.spyOn(toast, "error").mockImplementation(() => "test-toast");
-    vi.spyOn(toast, "warning").mockImplementation(() => "test-toast");
+    toast.error.mockImplementation(() => "test-toast");
+    toast.warning.mockImplementation(() => "test-toast");
   });
   afterEach(() => {
     vi.unstubAllGlobals();
@@ -664,4 +662,17 @@ describe("runSaveFileContent outcome counts", () => {
     ).resolves.toBe("retryable");
     expect(saveOutcomes()).toEqual({ "save/deferred/offline_queued": 1 });
   });
+});
+
+vi.mock("@agent-native/toolkit/ui/base-ui/toast", async () => {
+  const { sonnerShapedToast } =
+    await import("@/test-support/sonner-shaped-toast");
+  return {
+    toast: sonnerShapedToast({
+      error: vi.fn(),
+      warning: vi.fn(),
+      success: vi.fn(),
+      info: vi.fn(),
+    }),
+  };
 });

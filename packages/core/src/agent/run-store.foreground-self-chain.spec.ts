@@ -365,7 +365,7 @@ describe("execution lease revocation by control-plane transitions", () => {
     await setStaleLiveness(runId, Date.now() - 60_000);
     await pglite
       .prepare(
-        "UPDATE agent_execution_leases SET lease_expires_at = clock_timestamp() - INTERVAL '1 second' WHERE thread_id = ? AND turn_id = ?",
+        "UPDATE agent_execution_leases SET lease_expires_at = clock_timestamp() - INTERVAL '1 second', updated_at = clock_timestamp() WHERE thread_id = ? AND turn_id = ?",
       )
       .run(thread, turnId);
 

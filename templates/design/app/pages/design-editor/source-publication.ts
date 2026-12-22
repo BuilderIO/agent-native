@@ -4,6 +4,7 @@ import {
   ensureCodeLayerNodeIdsInHtml,
   hasCanonicalCodeLayerNodeIds,
   mapCodeLayerSourceOffsetThroughEdits,
+  migrateOverflowingFixedTextHeightsInHtml,
   type CodeLayerProjection,
   type CodeLayerSource,
   type CodeLayerSourceEdit,
@@ -11,6 +12,8 @@ import {
 } from "@shared/code-layer";
 import { isStandaloneHttpUrl } from "@shared/html-content";
 import { assertDesignHtmlEditIntegrity } from "@shared/html-integrity";
+
+import { canvasImageProxyOrigin } from "@/components/design/design-canvas/canvas-image-sources";
 
 import { isKnownCanonical, rememberCanonical } from "./canonical-verdicts";
 
@@ -130,10 +133,12 @@ export function prepareCanonicalSourceContent(
   }
   const restored = restoreCanvasImageUrls(
     content,
-    typeof location === "undefined" ? undefined : location.origin,
+    typeof location === "undefined"
+      ? undefined
+      : (canvasImageProxyOrigin() ?? location.origin),
   );
   const restoredImageUrls = restored !== content;
-  content = restored;
+  content = migrateOverflowingFixedTextHeightsInHtml(restored);
 
   const cached = canonicalSourceCache.get(options.fileId);
   if (cached?.content === content) {

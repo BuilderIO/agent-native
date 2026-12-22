@@ -1,3 +1,4 @@
+import { getSplitPaneKeyAction } from "@agent-native/toolkit/ui/base-ui/split-pane";
 import type {
   KeyboardEvent as ReactKeyboardEvent,
   PointerEvent as ReactPointerEvent,
@@ -28,15 +29,15 @@ export function SidebarResizeHandle({
   onReset: () => void;
 }) {
   const handleKeyDown = (event: ReactKeyboardEvent<HTMLDivElement>) => {
+    const action = getSplitPaneKeyAction(event, "vertical");
+    if (action === null) return;
     const step = event.shiftKey ? KEY_SHIFT_STEP_PX : KEY_STEP_PX;
-    const growKey = edge === "end" ? "ArrowRight" : "ArrowLeft";
-    const shrinkKey = edge === "end" ? "ArrowLeft" : "ArrowRight";
-    let next: number | null = null;
-    if (event.key === growKey) next = width + step;
-    else if (event.key === shrinkKey) next = width - step;
-    else if (event.key === "Home") next = minWidth;
-    else if (event.key === "End") next = maxWidth;
-    if (next === null) return;
+    const next =
+      action === "min"
+        ? minWidth
+        : action === "max"
+          ? maxWidth
+          : width + action * (edge === "end" ? step : -step);
     event.preventDefault();
     event.stopPropagation();
     onWidthChange(next);
@@ -53,7 +54,7 @@ export function SidebarResizeHandle({
       tabIndex={0}
       data-design-sidebar-resize-handle={edge}
       className={cn(
-        "absolute top-0 z-[80] h-full w-1 cursor-col-resize bg-transparent outline-none transition-colors hover:bg-[var(--design-editor-selection-color)] focus-visible:bg-[var(--design-focus-ring-color)]",
+        "absolute top-0 z-[80] h-full w-1 cursor-col-resize bg-transparent outline-none transition-colors hover:bg-fill-brand-subtle focus-visible:bg-line-focus",
         edge === "end" ? "right-[-2px]" : "left-[-2px]",
       )}
       onPointerDown={onPointerDown}

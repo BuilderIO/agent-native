@@ -15,6 +15,7 @@ export interface CanvasImageAuth {
 
 export interface CanvasImageProxy {
   origin: string;
+  pageOrigin: string;
   route: string;
   auth: CanvasImageAuth;
 }
@@ -38,7 +39,8 @@ export function toCanvasImageUrl(
   if (!URL.canParse(absolute)) return null;
   const parsed = new URL(absolute);
   if (parsed.protocol !== "http:" && parsed.protocol !== "https:") return null;
-  if (parsed.origin === proxy.origin) return null;
+  if (parsed.origin === proxy.origin || parsed.origin === proxy.pageOrigin)
+    return null;
   if (PRIVATE_HOST.test(parsed.hostname)) return null;
   if (NON_RASTER_PATH.test(parsed.pathname)) return null;
   if (isCanvasImagePath(parsed.pathname)) return null;
@@ -74,8 +76,7 @@ const MARKUP_RE = new RegExp(
     `|<([a-zA-Z][^\\s/>]*)(${ATTRS})>`,
   "gi",
 );
-const ATTR_RE =
-  /(\s)([^\s"'<>\/=]+)(\s*=\s*)(?:"([^"]*)"|'([^']*)'|([^\s>]+))/g;
+const ATTR_RE = /(\s)([^\s"'<>/=]+)(\s*=\s*)(?:"([^"]*)"|'([^']*)'|([^\s>]+))/g;
 const CSS_DECLARATION_RE =
   /((?:-webkit-)?(?:background(?:-image|-size)?|border-image(?:-source)?|list-style(?:-image)?|mask(?:-image)?|content|--[\w-]+)\s*:)((?:url\([^)]*\)|[^;}])*)/gi;
 const CSS_URL_RE =
@@ -138,7 +139,7 @@ export function withCanvasImageSizing(
 }
 
 const RESTORE_RE = new RegExp(
-  `(https?:\\/\\/[^\\s"'()<>\\/]+)?(?:\\/[^\\s"'()<>?\\/]+)*${CANVAS_IMAGE_ROUTE.replace(/[.*+?^${}()|[\]\\\/]/g, "\\$&")}\\?src=([^&\\s"'()<>]*)&(amp;)?w=\\d+(?:&(?:amp;)?u=[\\w-]+&(?:amp;)?exp=\\d+&(?:amp;)?t=[\\w-]+)?`,
+  `(https?:\\/\\/[^\\s"'()<>\\/]+)?(?:\\/[^\\s"'()<>?\\/]+)*${CANVAS_IMAGE_ROUTE.replace(/[.*+?^${}()|[\]\\/]/g, "\\$&")}\\?src=([^&\\s"'()<>]*)&(amp;)?w=\\d+(?:&(?:amp;)?u=[\\w-]+&(?:amp;)?exp=\\d+&(?:amp;)?t=[\\w-]+)?`,
   "g",
 );
 
@@ -180,7 +181,7 @@ function isOpaqueObject(node: object): boolean {
 
 export function restoreCanvasImageUrlsInMessage(
   data: unknown,
-  origin: string,
+  origin?: string,
 ): void {
   if (typeof data !== "object" || data === null) return;
   const seen = new WeakSet<object>();
@@ -434,11 +435,11 @@ function escapeAttr(value: string): string {
 const SCRIPT_CLOSE = ["</", "script>"].join("");
 
 export function canvasImageFrameBootstrap(proxy: CanvasImageProxy): string {
-  const { origin, route, auth } = proxy;
+  const { origin, pageOrigin, route, auth } = proxy;
   const literal = (value: unknown) =>
     JSON.stringify(value).replace(/</g, "\\u003c");
   return `<script data-agent-native-canvas-image-bootstrap data-origin="${escapeAttr(origin)}">${String.raw`(function(){try{
-var ORIGIN=${literal(origin)},AUTH=${literal(auth)},ROUTE=${literal(CANVAS_IMAGE_ROUTE)},PATH=${literal(route)},DENIED=${literal(CANVAS_IMAGE_DENIED_MESSAGE)},EDGE=${CANVAS_IMAGE_MAX_EDGE};
+var ORIGIN=${literal(origin)},PAGE=${literal(pageOrigin)},AUTH=${literal(auth)},ROUTE=${literal(CANVAS_IMAGE_ROUTE)},PATH=${literal(route)},DENIED=${literal(CANVAS_IMAGE_DENIED_MESSAGE)},EDGE=${CANVAS_IMAGE_MAX_EDGE};
 var NON_RASTER=/\.svg$/i,PRIVATE_HOST=new RegExp(${literal(PRIVATE_HOST.source)},"i");
 var PROXY="(?:https?://[^\\s\"'()<>/]+)?(?:/[^\\s\"'()<>?/]+)*"+ROUTE+"\\?src=([^&\\s\"'()<>]*)&w=\\d+(?:&u=[\\w-]+&exp=\\d+&t=[\\w-]+)?";
 var RESTORE=new RegExp(PROXY,"g");
@@ -452,7 +453,7 @@ var abs=rel?"https:"+src:src;
 if(!URL.canParse(abs))return null;
 var u=new URL(abs);
 if(u.protocol!=="http:"&&u.protocol!=="https:")return null;
-if(u.origin===ORIGIN||PRIVATE_HOST.test(u.hostname)||NON_RASTER.test(u.pathname)||u.pathname.slice(-ROUTE.length)===ROUTE)return null;
+if(u.origin===ORIGIN||u.origin===PAGE||PRIVATE_HOST.test(u.hostname)||NON_RASTER.test(u.pathname)||u.pathname.slice(-ROUTE.length)===ROUTE)return null;
 return ORIGIN+PATH+"?src="+enc(src)+"&w="+EDGE+"&u="+encodeURIComponent(AUTH.subject)+"&exp="+AUTH.exp+"&t="+encodeURIComponent(AUTH.token);
 }
 function toSrcset(raw){
@@ -473,7 +474,7 @@ out+=raw.slice(i,end);i=end;
 }
 return out;
 }
-function denied(){parent.postMessage({type:DENIED},ORIGIN);}
+function denied(){parent.postMessage({type:DENIED},PAGE);}
 function restore(s){return s.replace(RESTORE,function(m,e){try{return decodeURIComponent(e);}catch(x){return m;}});}
 function fix(el){
 var tag=el.localName;

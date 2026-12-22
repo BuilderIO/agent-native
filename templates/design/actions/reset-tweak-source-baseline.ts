@@ -3,6 +3,7 @@ import { assertAccess } from "@agent-native/core/sharing";
 import { z } from "zod";
 
 import { mutateDesignData } from "../server/lib/design-data-mutation.js";
+import { migrateLegacyTokens } from "../shared/design-token-store.js";
 
 export default defineAction({
   description:
@@ -19,7 +20,8 @@ export default defineAction({
     await assertAccess("design", designId, "editor");
     const { data } = await mutateDesignData({
       designId,
-      mutate: (current) => {
+      mutate: (raw) => {
+        const current = migrateLegacyTokens(raw);
         const selections = current.tweakSelections;
         const safeSelections =
           selections &&

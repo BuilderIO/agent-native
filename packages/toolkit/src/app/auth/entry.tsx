@@ -295,7 +295,22 @@ if (root && data) {
       authProps,
     );
     const page = <AuthPage {...authProps} />;
-    if (root.dataset.agentNativeAuthFallback) createRoot(root).render(page);
-    else hydrateRoot(root, page);
+    if (root.dataset.agentNativeAuthFallback) {
+      if (document.head.querySelector("[data-hosted-sign-in]")) {
+        createRoot(root).render(page);
+      } else {
+        void import("./hosted-sign-in-head.js")
+          .then(({ installHostedSignInStyles }) => {
+            installHostedSignInStyles();
+            createRoot(root).render(page);
+          })
+          .catch((error) => {
+            console.error("Could not load hosted sign-in styles.", error);
+            createRoot(root).render(page);
+          });
+      }
+    } else {
+      hydrateRoot(root, page);
+    }
   }
 }

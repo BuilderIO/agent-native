@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "dbeaver-compare-results",
+  "app": "dbeaver",
+  "title": "Compare results",
+  "description": "Find added, removed and changed cells across two open SQL results.",
+  "summary": "Find added, removed and changed cells across two open SQL results.",
+  "base": "039e17ab96283211c8a649da4612036f305fe51978c84e4f7bf171cc95ec7eda",
+  "version": 1,
+  "defaultOn": false,
+  "icon": "assets/icon.svg",
+  "promoTile": "assets/preview-1.webp",
+  "screenshots": ["assets/preview-1.webp", "assets/preview-2.webp"],
+  "author": "Agent Native",
+  "kind": "compiled",
+  "metadata": {
+    "bundleId": "com.agentnative.dbeaver.compare",
+    "bundleVersion": "1.0.0",
+    "jarSha256": "6c17f1b5d8242bef4e907cc8901089599e84a3da9553ff392686d7c16d348a63",
+    "dbeaverVersion": "26.3.0",
+    "compiler": "native/dbeaver-assistant/build.ts"
+  }
+}

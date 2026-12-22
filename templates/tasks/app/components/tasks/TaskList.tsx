@@ -1,3 +1,4 @@
+import { useAppSelection } from "@agent-native/core/client/host";
 import { useT } from "@agent-native/core/client/i18n";
 import { reportWriteFailure } from "@agent-native/core/client/write-failure";
 import { focusAgentChat } from "@agent-native/toolkit/app/chat";
@@ -16,6 +17,7 @@ import { ListViewHeader } from "@/components/shared/ListViewHeader";
 import { ListSelectionBar } from "@/components/shared/selection/ListSelectionBar";
 import { useListSelection } from "@/components/shared/selection/use-list-selection";
 import { TaskFieldsSidebar } from "@/components/tasks/fields/TaskFieldsSidebar";
+import { tasksAppSelection } from "@/components/tasks/task-app-selection";
 import { TaskListHeaderRow } from "@/components/tasks/TaskListHeaderRow";
 import { TaskListRow } from "@/components/tasks/TaskListRow";
 import { useTaskSave } from "@/hooks/use-task-save";
@@ -93,6 +95,11 @@ export function TaskList({
     !includeDone && tasks.length === 0 && (hasTasks || hasCompletedTasks);
   const selection = useListSelection(tasks, "tasksSelection");
   const selectionActive = selection.state.selectionMode;
+  const appSelection = useMemo(
+    () => tasksAppSelection(selection.state.selectedItems),
+    [selection.state.selectedItems],
+  );
+  useAppSelection(appSelection);
   const toolbarBusy = bulkUpdateTasks.isPending || taskSave.isPending;
   const panelTask = activeTaskId
     ? (allTasks.find((task) => task.id === activeTaskId) ?? null)
