@@ -70,12 +70,8 @@ export const autocad: GuideData = {
         sources: [
           "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-Core/files/GUID-5692ECA7-091D-446B-B946-BC8FF893E296.htm",
           "https://github.com/storytold/cadcraft/blob/v0.22.1/docs/file-format-parity.md",
-          "https://github.com/storytold/cadcraft/blob/v0.22.1/docs/gaps.md",
-          "https://github.com/storytold/cadcraft/blob/v0.22.1/docs/roadmap.md",
           "https://dokuwiki.librecad.org/doku.php/usage:faq",
           "https://qcad.org/en/features/",
-          "https://github.com/LibreCAD/LibreCAD/blob/v2.2.1.6/README.md",
-          "https://sourceforge.net/projects/libdxfrw/",
         ],
         tested: [1, 2, 3],
       },
@@ -85,9 +81,9 @@ export const autocad: GuideData = {
         values: ["verified", "partial", "partial", "partial"],
         note: "CADCraft’s browser edition left two openings clear. Its hatch dialog lacks a preview. In LibreCAD and QCAD Community on Linux, selecting both circles kept the hole clear after saving. We didn’t test automatic fills of complex areas in LibreCAD. QCAD reserves those for Professional.",
         sources: [
-          "https://github.com/storytold/cadcraft/blob/v0.22.1/docs/gaps.md",
           "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-Core/files/GUID-27C104F2-B687-4025-B50B-A58E37329832.htm",
-          "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-Core/files/GUID-006BE8D3-0731-47BA-A7CF-1B50282CD108.htm",
+          "https://github.com/storytold/cadcraft/blob/v0.22.1/docs/gaps.md",
+          "",
           "https://qcad.org/en/features/",
         ],
         tested: [1, 2, 3],
@@ -100,6 +96,8 @@ export const autocad: GuideData = {
         sources: [
           "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-Core/files/GUID-E6BCE05D-B9E3-4875-BBBC-29134EA6FD51.htm",
           "https://github.com/storytold/cadcraft/blob/v0.22.1/docs/gaps.md",
+          "",
+          "",
         ],
       },
       {
@@ -110,6 +108,8 @@ export const autocad: GuideData = {
         sources: [
           "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-Core/files/GUID-3A038CCF-A659-4E8A-AE6E-1D88D00D3A23.htm",
           "https://github.com/storytold/cadcraft/blob/v0.22.1/docs/gaps.md",
+          "",
+          "",
         ],
       },
       {
@@ -118,8 +118,10 @@ export const autocad: GuideData = {
         values: ["verified", "partial", "unknown", "unknown"],
         note: "CADCraft’s browser edition plotted our colored plan in black. Its documentation says it can’t import binary CTB or STB plot styles from AutoCAD.",
         sources: [
-          "https://github.com/storytold/cadcraft/blob/v0.22.1/docs/gaps.md",
           "https://help.autodesk.com/view/ACD/2026/ENU/?guid=GUID-2FD01085-DDD8-49D2-A910-E63EA45A7FED",
+          "https://github.com/storytold/cadcraft/blob/v0.22.1/docs/gaps.md",
+          "",
+          "",
         ],
         tested: [1],
       },
@@ -131,6 +133,8 @@ export const autocad: GuideData = {
         sources: [
           "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-Core/files/GUID-07CB282A-2C71-46FE-937F-BC3DFB2C068B.htm",
           "https://github.com/storytold/cadcraft/blob/v0.22.1/docs/gaps.md",
+          "",
+          "",
         ],
       },
       {
@@ -141,10 +145,8 @@ export const autocad: GuideData = {
         sources: [
           "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-Core/files/GUID-7410E7FB-3E0D-4411-B8F6-DBD59C71E87D.htm",
           "https://github.com/storytold/cadcraft/blob/v0.22.1/docs/ui-parity.md",
-          "https://github.com/storytold/cadcraft/blob/v0.22.1/docs/gaps.md",
-          "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-Core/files/GUID-D57D4195-72FC-4FA5-B9F4-E021291D808C.htm",
-          "https://qcad.org/en/features/",
           "https://docs.librecad.org/en/latest/guides/blocks.html",
+          "https://qcad.org/en/features/",
         ],
         tested: [2, 3],
       },
@@ -156,9 +158,7 @@ export const autocad: GuideData = {
         sources: [
           "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-OnBoarding/files/ACD_FOUNDATIONS_MAIN6.html",
           "https://github.com/storytold/cadcraft/blob/v0.22.1/docs/ui-parity.md#object-snaps--45",
-          "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-Core/files/GUID-D2C4AB61-9F54-4513-9921-B959815C6C5E.htm",
           "https://docs.librecad.org/en/latest/ref/snaps.html",
-          "https://docs.librecad.org/en/latest/ref/fundamentals.html",
           "https://qcad.org/en/features/",
         ],
         tested: [2, 3],
@@ -171,6 +171,8 @@ export const autocad: GuideData = {
         sources: [
           "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-Core/files/GUID-34D889BC-19AD-4CD1-ADB1-F359D9B515FB.htm",
           "https://github.com/storytold/cadcraft/blob/v0.22.1/docs/gaps.md",
+          "",
+          "",
         ],
       },
       {
@@ -181,6 +183,8 @@ export const autocad: GuideData = {
         sources: [
           "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-Platform/files/GUID-5D5E0BA1-10E7-4662-8118-E046EC579B08.htm",
           "https://github.com/storytold/cadcraft/blob/v0.22.1/docs/gaps.md",
+          "",
+          "",
         ],
       },
       {
@@ -191,6 +195,8 @@ export const autocad: GuideData = {
         sources: [
           "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-Core/files/GUID-0C34FD41-C06A-4CEE-B5C6-D783A1774062.htm",
           "https://github.com/storytold/cadcraft/blob/v0.22.1/docs/gaps.md",
+          "",
+          "",
         ],
       },
       {
@@ -227,7 +233,7 @@ export const autocad: GuideData = {
         sources: [
           "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-Core/files/GUID-5469B348-3425-41C6-9CEC-F267BF6CCCA2.htm",
           "https://github.com/storytold/cadcraft/blob/v0.22.1/crates/ui-egui/src/managers/dimstyle.rs",
-          "https://github.com/storytold/cadcraft/blob/v0.22.1/docs/gaps.md",
+          "",
           "https://qcad.org/en/features/",
         ],
       },
@@ -239,6 +245,8 @@ export const autocad: GuideData = {
         sources: [
           "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-Core/files/GUID-668B1B7D-9991-44CA-8607-83665A82FF7F.htm",
           "https://github.com/storytold/cadcraft/blob/v0.22.1/docs/geometry-parity.md",
+          "",
+          "",
         ],
       },
       {
@@ -249,7 +257,7 @@ export const autocad: GuideData = {
         sources: [
           "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-Core/files/GUID-93E88E2A-3BA8-40C1-8BF5-9A50B716EB34.htm",
           "https://github.com/storytold/cadcraft/blob/v0.22.1/crates/engine/src/cmd/layout/viewports.rs",
-          "https://github.com/storytold/cadcraft/blob/v0.22.1/docs/roadmap.md",
+          "",
           "https://qcad.org/en/features/",
         ],
         tested: [1, 2, 3],
@@ -260,8 +268,9 @@ export const autocad: GuideData = {
         values: ["verified", "verified", "unknown", "missing"],
         note: "AutoCAD and CADCraft can attach, reload and unload a drawing. CADCraft’s notes say the unloaded state lasts only until you close the drawing. QCAD reserves external references for Professional.",
         sources: [
-          "https://github.com/storytold/cadcraft/blob/v0.22.1/docs/gaps.md",
           "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-Core/files/GUID-70599862-DF52-4291-B64B-8A4C45599F39.htm",
+          "https://github.com/storytold/cadcraft/blob/v0.22.1/docs/gaps.md",
+          "",
           "https://qcad.org/en/features/",
         ],
       },
@@ -273,7 +282,6 @@ export const autocad: GuideData = {
         sources: [
           "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-Core/files/GUID-5692ECA7-091D-446B-B946-BC8FF893E296.htm",
           "https://github.com/storytold/cadcraft/blob/v0.22.1/docs/file-format-parity.md",
-          "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-Core/files/GUID-E2CEA3F2-43CA-41D0-A2C6-BACF2229715A.htm",
           "https://dokuwiki.librecad.org/doku.php/usage:faq",
           "https://qcad.org/en/features/",
         ],
@@ -300,6 +308,8 @@ export const autocad: GuideData = {
         sources: [
           "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-Core/files/GUID-2D69E78D-5C82-464F-B864-CD29D5720EB9.htm",
           "https://github.com/storytold/cadcraft/blob/v0.22.1/docs/gaps.md",
+          "",
+          "",
         ],
       },
     ],

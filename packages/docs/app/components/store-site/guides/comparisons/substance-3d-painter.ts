@@ -41,8 +41,6 @@ export const substance3dPainter: GuideData = {
         note: "TextureCraft’s file guide lists its own .tcraft projects. Its makers confirm there’s no reader for Painter’s .spp files.",
         sources: [
           "https://experienceleague.adobe.com/en/docs/substance-3d-dev/painter-python/api/substancepainter-package/project",
-          "https://github.com/storytold/texturecraft/blob/v0.7.4/docs/features.md#files-and-texture-sets",
-          "https://github.com/storytold/texturecraft/blob/v0.7.4/README.md",
           "https://github.com/storytold/texturecraft/blob/v0.7.4/ROADMAP.md?plain=1#L14-L20",
         ],
       },
@@ -64,7 +62,6 @@ export const substance3dPainter: GuideData = {
         sources: [
           "https://experienceleague.adobe.com/en/docs/substance-3d-painter/using/painting/paint-tools/paint-brush",
           "https://github.com/storytold/texturecraft/releases/tag/v0.7.3",
-          "https://github.com/storytold/texturecraft/blob/v0.7.4/docs/features.md#paint-in-3d",
         ],
       },
       {
@@ -117,9 +114,7 @@ export const substance3dPainter: GuideData = {
         note: "Adobe and TextureCraft list presets for Unreal, Unity and Roblox. TextureCraft also lists Godot 4. Check how the maps look in your engine.",
         sources: [
           "https://experienceleague.adobe.com/en/docs/substance-3d-painter/using/export/output-templates/default-output-templates/default-presets",
-          "https://experienceleague.adobe.com/en/docs/substance-3d-painter/using/export/output-templates/creating-export-presets",
           "https://github.com/storytold/texturecraft/blob/v0.7.4/crates/formats/src/presets.rs",
-          "https://github.com/storytold/texturecraft/blob/v0.7.4/docs/features.md#bake-and-export",
         ],
       },
       {
