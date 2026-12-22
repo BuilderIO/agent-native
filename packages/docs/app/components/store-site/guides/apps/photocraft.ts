@@ -102,7 +102,7 @@ export const photocraft: AppGuide = {
       "The timings and the editing examples ran in the Mac app. The Smart Object, cutout and object removal examples used the command-line tool that ships inside it.",
     ],
     [
-      "Those three examples, along with Generative Fill, don’t count toward the features grade. If you rely on them, weigh them yourself.",
+      "Those three examples, along with brush strokes and Generative Fill, don’t count toward the features grade. If you rely on them, weigh them yourself.",
     ],
     [
       "Development is the share of full calendar months with a public release since the first one, counting at most the last 12. ",
@@ -127,6 +127,52 @@ export const photocraft: AppGuide = {
     evidence: "How we timed the 340 MB PSD",
   },
   stories: [
+    {
+      kind: "story",
+      id: "brush-strokes",
+      heading: "Are the brush strokes smooth?",
+      blocks: [
+        {
+          text: [
+            "With a big soft brush, yes. **A small hard brush can leave corners on quick curves.** In our test, the same fast mouse drag gave smooth loops in Photoshop and short straight segments in PhotoCraft, all three times. We didn’t test a pen, but ",
+            {
+              text: "one person using a pen",
+              href: "https://www.reddit.com/r/ArtCraftAI/comments/1ymbwk8/issue_with_pen_strokes_in_photocraft/",
+            },
+            " reported jagged strokes too. If you draw or letter by hand, try that first.",
+          ],
+        },
+        {
+          images: [
+            {
+              label: "Photoshop",
+              src: "/store-preview/guides/photocraft/photoshop-brush.webp",
+              alt: "Three smooth, looping brush strokes above a soft wave in Photoshop",
+              width: 2000,
+              height: 1250,
+            },
+            {
+              label: "PhotoCraft",
+              src: "/store-preview/guides/photocraft/photocraft-brush.webp",
+              alt: "The same loops with visible corners above an equally soft wave in PhotoCraft",
+              width: 2000,
+              height: 1250,
+            },
+            {
+              label: "PhotoCraft",
+              detail: "up close",
+              src: "/store-preview/guides/photocraft/photocraft-brush-close.webp",
+              alt: "A close view of the PhotoCraft loops, made of short straight segments",
+              width: 1280,
+              height: 800,
+            },
+          ],
+        },
+      ],
+      credit: [
+        "40-pixel hard brush and 300-pixel soft brush, with default smoothing and 60 mouse positions a second in both apps. A mouse or pen that sends more positions may draw smoother curves.",
+      ],
+    },
     {
       kind: "story",
       id: "cutouts",

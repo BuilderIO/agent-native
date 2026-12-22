@@ -24,7 +24,7 @@ export type RowImage = {
 const columns: Record<number, string> = {
   1: "",
   2: "grid-cols-2",
-  3: "grid-cols-2 sm:grid-cols-3 max-sm:*:first:col-span-2",
+  3: "grid-cols-3",
   4: "grid-cols-2 sm:grid-cols-4",
 };
 const step =
@@ -44,14 +44,7 @@ export function ImageRow({
     setOpen((i) => (i === null ? i : (i + by + images.length) % images.length));
   return (
     <>
-      <div
-        className={
-          "grid gap-2 sm:gap-4 " +
-          (wide && images.length === 3
-            ? "grid-cols-3"
-            : (columns[images.length] ?? ""))
-        }
-      >
+      <div className={"grid gap-2 sm:gap-4 " + (columns[images.length] ?? "")}>
         {images.map(({ label, detail, src, alt, width, height }, i) => (
           <figure key={src} className="m-0 grid min-w-0 content-end gap-2">
             <figcaption className="flex min-h-5 flex-wrap items-center gap-x-1.5 text-xs font-medium sm:text-sm">
