@@ -1,288 +1,113 @@
 ---
 title: "ऑनबोर्डिंग और API कुंजियाँ"
-description: "प्रथम-रन कॉन्फ़िगरेशन के लिए सेटअप चेकलिस्ट - API कुंजी, OAuth, और प्रदाता कनेक्शन"
+description: "Chat टेम्पलेट को संदेशों का जवाब देने के लिए मॉडल चाहिए। आप Builder.io कनेक्ट कर सकते हैं या अपने प्रदाता की कुंजी इस्तेमाल कर सकते हैं। फिर एक छोटा संदेश भेजकर कनेक्शन जाँचें।"
 ---
 
-# ऑनबोर्डिंग
+# मॉडल कनेक्ट करें {#onboarding}
 
-जब आप पहली बार एजेंट-नेटिव फ्रेमवर्क पर बने किसी ऐप को खोलेंगे, तो आपको एक
-**सेटअप** चेकलिस्ट एजेंट साइडबार में। यह प्रथम-रन कॉन्फ़िगरेशन को बंद रखता है
-एजेंट चैट के लिए: एक एआई इंजन कनेक्ट करें, वैकल्पिक रूप से ऐप को साझा पर इंगित करें
-बुनियादी ढांचे, और प्रदाताओं को केवल तभी जोड़ें जब आपको उनकी आवश्यकता हो।
+आपका ऐप मॉडल के बिना भी चलता है। उसके एजेंट को संदेशों का जवाब देने के लिए मॉडल चाहिए। स्टैंडअलोन Chat टेम्पलेट में आप कुंजी कॉपी किए बिना Builder.io इस्तेमाल कर सकते हैं।
 
-<Diagram id="doc-block-achnga" title={"सेटअप चेकलिस्ट"} summary={"केवल AI इंजन कनेक्ट करना आवश्यक है। पैनल पूर्णता को ट्रैक करता है और सभी आवश्यक चीजें पूरी हो जाने पर स्वतः छिप जाता है।"}>
+1. **होम** खोलें। अगर पहले स्थानीय स्वागत स्क्रीन दिखे, तो **स्थानीय डेवलपर के रूप में जारी रखें** चुनें।
+2. **AI कनेक्ट करें** में पहले **Builder.io इस्तेमाल करें** और फिर **Builder.io से कनेक्ट करें** चुनें।
+3. Builder.io में साइन इन करें या खाता बनाएँ और ऐप पर लौटें।
 
-```html
-<div class="ob">
-  <div class="diagram-card">
-    <span class="diagram-pill warn">required</span
-    ><strong>AI इंजन कनेक्ट करें</strong
-    ><small class="diagram-muted"
-      >Builder.io का उपयोग करें (one click) or paste an LLM key</small
-    >
-  </div>
-  <div class="diagram-card">
-    <span class="diagram-pill">optional</span><strong>Database</strong
-    ><small class="diagram-muted">set <code>DATABASE_URL</code></small>
-  </div>
-  <div class="diagram-card">
-    <span class="diagram-pill">optional</span><strong>Authentication</strong
-    ><small class="diagram-muted">OAuth / access token</small>
-  </div>
-  <div class="diagram-card">
-    <span class="diagram-pill">optional</span><strong>ईमेल डिलीवरी</strong
-    ><small class="diagram-muted">Resend / SendGrid</small>
-  </div>
-  <div class="diagram-arrow diagram-accent" aria-hidden="true">&rarr;</div>
-  <div class="diagram-box ok">all required done &rarr; panel auto-hides</div>
-</div>
-```
+कनेक्शन जाँचने के लिए “जवाब में सिर्फ़ तैयार लिखो” भेजें। जवाब मिलने से पुष्टि होती है कि एजेंट किसी मॉडल से जुड़ सकता है। अगर आप अपने प्रदाता का इस्तेमाल करना चाहते हैं, तो नीचे दिए गए चरण अपनाएँ।
 
-```css
-.ob {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-.ob .diagram-card {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  padding: 12px 14px;
-}
-.ob .diagram-arrow {
-  font-size: 22px;
-}
-```
+## अपनी API कुंजी इस्तेमाल करें {#for-end-users}
 
-</Diagram>
+### मॉडल की सेटिंग ढूँढें {#what-youll-see}
 
-## अंतिम उपयोगकर्ताओं के लिए
+1. **होम** पर **AI कनेक्ट करें** के तहत **कस्टम कुंजियाँ** चुनें।
+2. डेवलपमेंट के दौरान **सेटिंग में कुंजी जोड़ें** चुनें। डिप्लॉय किए गए Chat ऐप में सीधे **मॉडल** खुलता है।
+3. **प्रदाता** मेन्यू देखने के लिए **प्रदाता जोड़ें** चुनें।
 
-### आप क्या देखेंगे
+### प्रदाता जोड़ें {#how-to-complete-each-step}
 
-- एजेंट चैट के ऊपर एक **सेटअप** पैनल जिसमें "कनेक्ट एन एआई
-  इंजन", "ईमेल डिलीवरी", आदि
-- शीर्ष पर एक काउंटर (उदाहरण के लिए "4 में से 1") दिखाता है कि कितने चरण तैयार हैं।
-- वर्तमान चरण का विस्तार किया गया है; समाप्त चरण हरे रंग का चेक दिखाएं और रुकें
-  यदि आप उन्हें खोलते हैं तो पढ़ने योग्य।
-- आवश्यक चरण एक छोटी लाल **आवश्यक** गोली दिखाते हैं। पैनल दृश्यमान रहता है
-  जब तक कि प्रत्येक आवश्यक चरण पूरा न हो जाए।
-- एक बार जब सभी आवश्यक चीजें पूरी हो जाती हैं, तो पैनल अपने आप छिप जाता है।
-- पूरे पैनल को शीर्ष-दाईं ओर शेवरॉन के साथ ढहाया जा सकता है, या
-  नीचे **सेटअप छुपाएं** के साथ पूरी तरह छिपा हुआ।
+1. अपना प्रदाता चुनें। उदाहरण के लिए, **OpenAI** चुनें और API कुंजी बनाने के लिए [**platform.openai.com**](https://platform.openai.com/api-keys) लिंक खोलें। प्रदाता उपयोग का शुल्क उस खाते से लेता है जिसकी कुंजी है।
+2. कुंजी को **API कुंजी** में पेस्ट करें। इसे चैट, ब्राउज़र में चलने वाले कोड और Git से दूर रखें।
+3. **मॉडल** में वह मॉडल चुनें जिसे आप चैट में इस्तेमाल करना चाहते हैं।
+4. अगर **कौन इस्तेमाल कर सकता है** दिखे और कुंजी सिर्फ़ आपके लिए हो, तो **व्यक्तिगत** चुनें। मालिकों को डिफ़ॉल्ट रूप से **संगठन** चुना हुआ दिख सकता है। इससे कनेक्शन दूसरे सदस्यों के साथ साझा हो जाता है।
+5. **प्रदाता जोड़ें** और फिर **ऐप पर वापस जाएँ** चुनें। चैट में मॉडल चुनें और ऊपर दिया गया टेस्ट संदेश भेजें।
 
-### प्रत्येक चरण को कैसे पूरा करें
+### सेटअप के दूसरे विकल्प {#the-built-in-steps-youll-usually-see}
 
-चरण एक या अधिक **तरीके** प्रदान करते हैं — उन्हें संतुष्ट करने के विभिन्न तरीके
-आवश्यकता. प्राथमिक पथ पहले दिखाया गया है; द्वितीयक पथों को संक्षिप्त रखा जाता है
-एक पिकर या प्रकटीकरण के पीछे जब एक चरण में कई समकक्ष प्रदाता होते हैं।
+स्थानीय टेक्स्ट चैट के लिए आप डेटाबेस, फ़ाइल स्टोरेज और ईमेल का सेटअप छोड़ सकते हैं। पूरे डिप्लॉयमेंट में एक ही कुंजी साझा करने से पहले [मॉडल प्रदाता के एनवायरमेंट वेरिएबल](/docs/environment-variables#llm-provider-keys) पढ़ें। साझा कुंजी से दूसरे लोगों के अनुरोधों का शुल्क भी आपके खाते पर लग सकता है।
 
-- **एक सेवा सेट अप करें (एक क्लिक)** — जैसे मैनेज्ड AI gateway के लिए _Builder.io का उपयोग करें_। ऐप में ही अपना खाता बनाएँ या सक्रिय करें। पहले से खाता है, तो साइन-इन विकल्प चुनें। कोई कुंजी कॉपी करने की ज़रूरत नहीं।
-- **एक API कुंजी चिपकाएँ या एक फ़ॉर्म भरें** — उदा. एक LLM प्रदाता, डेटाबेस चुनें
-  OAuth प्रदाता, या ईमेल प्रदाता, मान पेस्ट करें, **सहेजें** पर क्लिक करें।
-  गुप्त फ़ील्ड पासवर्ड इनपुट का उपयोग करते हैं इसलिए मान स्क्रीन पर नहीं दिखाया जाता है। सहेजा गया
-  मान आपके स्थानीय `.env` (या कार्यक्षेत्र सेटिंग्स) में जाते हैं - देखें
-  [Security](/docs/security) जहां वे रहते हैं।
-- **एक लिंक खोलें** — कुछ चरण एक साइन-इन पृष्ठ या दस्तावेज़ की ओर इशारा करते हैं। क्लिक करें
-  **जारी रखें** और नए टैब में प्रवाह समाप्त करें।
-- **एजेंट से पूछें** - कुछ चरण "एजेंट को इसे सेट करने दें" विकल्प प्रदान करते हैं।
-  इसे क्लिक करें और एजेंट आपको चैट में ले जाएगा, आपको किसी भी चीज़ के बारे में बताएगा
-  बाहरी सेटअप (OAuth क्रेडेंशियल आदि बनाना)।
+### सेटिंग पर लौटें या कनेक्शन की समस्या ठीक करें {#coming-back-to-the-checklist}
 
-### अंतर्निहित चरण जो आप आमतौर पर देखेंगे
+अगर **AI कनेक्ट करें** अब नहीं दिखता, तब भी अपने ऐप के पते पर `/settings/model` खोलें। आप खाते के मेन्यू से **सेटिंग्स** खोलकर **एजेंट** के तहत **मॉडल** भी चुन सकते हैं।
 
-- **एआई इंजन कनेक्ट करें** (आवश्यक) - एकमात्र अनिवार्य कदम। कनेक्ट करें
-  एक-क्लिक प्रबंधित गेटवे के लिए Builder, या द्वितीयक प्रदाता-कुंजी खोलें
-  अपनी स्वयं की LLM कुंजी चुनें और चिपकाएँ।
-- **डेटाबेस** (वैकल्पिक) - जब आप किसी विशिष्ट का उपयोग करना चाहते हैं तो `DATABASE_URL` सेट करें
-  PostgreSQL कनेक्शन स्ट्रिंग।
-- **प्रमाणीकरण** (वैकल्पिक) - अंतर्निहित ईमेल/पासवर्ड खाते इसके द्वारा काम करते हैं
-  डिफ़ॉल्ट. OAuth या एक्सेस-टोकन साइन-इन तभी जोड़ें जब आप वे पथ चाहते हों।
-- **ईमेल डिलीवरी** (वैकल्पिक) - पासवर्ड रीसेट के लिए तैनात करने से पहले उपयोगी,
-  टीम आमंत्रण, और सूचनाएं साझा करें। उस प्रदाता का उपयोग करें जिसका आप पहले से उपयोग कर रहे हैं;
-  स्थानीय विकास इसके बिना चल सकता है।
+- **कोई मॉडल नहीं दिख रहा है।** जाँचें कि कुंजी चुने हुए प्रदाता की है और उसे मॉडल का ऐक्सेस है। सीधे OpenAI से कनेक्ट करते समय **एंडपॉइंट URL** खाली छोड़ें।
+- **व्यक्तिगत कुंजियाँ उपलब्ध नहीं हैं।** मालिक इनके इस्तेमाल पर रोक लगा सकता है। दूसरी कुंजी जोड़ने से पहले देखें कि संगठन के लिए कोई प्रदाता पहले से है या नहीं।
+- **प्रदाता सेव की गई कुंजी स्वीकार नहीं करता।** प्रदाता के पास बिलिंग और कुंजी की स्थिति जाँचें। अगर **कुंजी बदलें** दिखे तो उसका इस्तेमाल करें।
+- **आप कनेक्शन हटाना चाहते हैं।** जिस कुंजी को आप मैनेज करते हैं, उसके बगल में **प्रबंधित करें** → **प्रदाता हटाएँ** चुनें। अगर कुंजी उजागर हो गई है, तो प्रदाता के पास भी उसे रद्द करें।
 
-टेम्प्लेट इनके शीर्ष पर अपने स्वयं के चरण जोड़ सकते हैं - उदाहरण के लिए। एक CRM टेम्पलेट
-"कनेक्ट Gmail" जोड़ें, एक डॉक्स टेम्पलेट "एक डिफ़ॉल्ट कार्यक्षेत्र चुनें" जोड़ सकता है। देखें
-साइन-इन सेटअप विवरण के लिए [Authentication](/docs/authentication)।
+## अपने ऐप में सेटअप चेकलिस्ट जोड़ें {#for-developers}
 
-### चेकलिस्ट पर वापस आते हैं
+Chat में संदेश लिखने के बॉक्स के पास मॉडल का सेटअप दिखता है। अगर आपके ऐप को अलग चेकलिस्ट चाहिए, तो फ़्रेमवर्क चरण उपलब्ध कराता है और टूलकिट उन्हें दिखाती है।
 
-यदि आप **सेटअप छुपाएं** दबाते हैं, तो पैनल उस ब्राउज़र सत्र के लिए गायब हो जाता है।
-आवश्यक चरण जो अभी तक पूरे नहीं हुए हैं वे अगले लोड पर फिर से सामने आएंगे। एक बार
-सभी आवश्यक चीजें पूरी हो गई हैं, पैनल हमेशा के लिए अपने आप छिप जाता है - कुछ भी नहीं है
-करना बाकी है.
+### React में चेकलिस्ट दिखाएँ {#client-usage}
 
-## डेवलपर्स के लिए
+Chat में यह रूट जोड़ें और मॉडल कनेक्ट करने से पहले `/setup` खोलें।
 
-यदि आप एक टेम्पलेट बना रहे हैं, तो आप ऑनबोर्डिंग चरणों को पंजीकृत करते हैं ताकि वे इसमें दिखाई दें
-उपयोगकर्ता की साइडबार चेकलिस्ट। फ़्रेमवर्क रेंडरिंग, पूर्णता
-ट्रैकिंग, और बर्खास्तगी - आप बस घोषणा करें कि कदम क्या है और यह कैसा है
-संतुष्ट।
+```tsx filename="app/routes/setup.tsx"
+import { OnboardingPanel } from "@agent-native/toolkit/app/onboarding/OnboardingPanel";
 
-सिस्टम **ऑटो-माउंटेड** है। टेम्प्लेट प्राप्त करने के लिए कुछ भी तार लगाने की आवश्यकता नहीं है
-चार अंतर्निहित चरण (LLM, डेटाबेस, ऑथ, ईमेल)। ऐप-विशिष्ट जोड़ने के लिए
-चरण (Gmail, Slack, Notion, आदि), एक से `registerOnboardingStep()` पर कॉल करें
-सर्वर प्लगइन.
-
-### स्वचालित मार्ग
-
-सभी मार्ग `/_agent-native/onboarding/` के अंतर्गत रहते हैं:
-
-| मार्ग                                               | उद्देश्य                                  |
-| --------------------------------------------------- | ----------------------------------------- |
-| `GET /_agent-native/onboarding/steps`               | पूर्णता स्थिति के साथ चरणों की सूची बनाएं |
-| `POST /_agent-native/onboarding/steps/:id/complete` | चरण पूर्ण (ओवरराइड) चिह्नित करें          |
-| `POST /_agent-native/onboarding/dismiss`            | ऑनबोर्डिंग बैनर को ख़ारिज करें            |
-| `POST /_agent-native/onboarding/reopen`             | बर्खास्तगी साफ़ करें (पैनल फिर से दिखाएं) |
-| `GET /_agent-native/onboarding/dismissed`           | बर्खास्तगी पढ़ें + सभी पूर्ण ध्वज         |
-
-<Endpoint id="doc-block-ut874q" title={"ऑनबोर्डिंग चरणों की सूची बनाएं"} method="GET" path="/_agent-native/onboarding/steps" summary={"सभी पंजीकृत चरणों को उनकी पूर्णता स्थिति के साथ सूचीबद्ध करें"} responses={[
-  {
-    "status": "200",
-    "description": "Array of steps with completion status for the current user/app."
-  }
-]}>
-
-Drives the sidebar checklist — returns each step's id, title, methods, required flag, and whether `isComplete` currently passes.
-
-</Endpoint>
-
-### टेम्पलेट से एक चरण जोड़ना
-
-<AnnotatedCode
-  id="doc-block-kly1t5"
-  title={"एक कस्टम ऑनबोर्डिंग चरण पंजीकृत करना"}
-  filename="server/plugins/my-onboarding.ts"
-  language="ts"
-  code={
-    'import { defineNitroPlugin } from "@agent-native/core/server";\nimport { registerOnboardingStep } from "@agent-native/core/onboarding";\nimport { listOAuthAccounts } from "@agent-native/core/oauth-tokens";\n\nexport default defineNitroPlugin(() => {\n  registerOnboardingStep({\n    id: "gmail",\n    order: 100,\n    title: "Connect Gmail",\n    description: "Grant read/send access so the agent can work with email.",\n    methods: [\n      {\n        id: "oauth",\n        kind: "link",\n        primary: true,\n        label: "Sign in with Google",\n        payload: { url: "/_agent-native/google/auth-url?scope=mail", external: false },\n      },\n      {\n        id: "delegate",\n        kind: "agent-task",\n        label: "Let the agent set it up",\n        badge: "beta",\n        payload: { prompt: "Walk me through connecting Gmail. Set env vars as needed." },\n      },\n    ],\n    isComplete: async () => {\n      const accounts = await listOAuthAccounts("google");\n      return accounts.length > 0;\n    },\n  });\n});'
-  }
-  annotations={[
-    {
-      lines: "5",
-      label: "ऑटो-माउंटेड",
-      note: "Nitro प्लगइन से रजिस्टर करें - फ्रेमवर्क रेंडरिंग, पूर्णता ट्रैकिंग और बर्खास्तगी को संभालता है।",
-    },
-    {
-      lines: "7",
-      label: "स्टैक आईडी",
-      note: "डिफ़ॉल्ट लोड के बाद उसी `id` के साथ पुनः पंजीकरण करना एक अंतर्निहित चरण को ओवरराइड करता है।",
-    },
-    {
-      lines: "12-19",
-      label: "प्राथमिक विधि",
-      note: '`primary: true` marks the big CTA. `kind: "link"` sends the user into the OAuth flow.',
-    },
-    {
-      lines: "20-26",
-      label: "प्रतिनिधि पथ",
-      note: '`kind: "agent-task"` सेटअप को एक प्रॉम्प्ट के साथ एजेंट चैट को सौंपता है।',
-    },
-    {
-      lines: "28-31",
-      label: "समापन जांच",
-      note: "`isComplete` सर्वर-साइड चलता है। OAuth टोकन `oauth_tokens` स्टोर में रहते हैं - इसे जांचें, `process.env.GMAIL_REFRESH_TOKEN` नहीं।",
-    },
-  ]}
-/>
-
-### ऑनबोर्डिंग में कार्यक्षेत्र कनेक्शन की जाँच करना
-
-बाहरी सेवाओं (जैसे Slack, Google Workspace, GitHub, या HubSpot) के साथ इंटरैक्ट करने वाले टेम्प्लेट बनाते समय, आपको जांचना चाहिए कि क्या वर्कस्पेस पहले से ही कनेक्ट हो चुका है और उस प्रदाता को आपके एप्लिकेशन से कनेक्शन दे चुका है। यह उपयोगकर्ताओं को केंद्रीय, प्रबंधित कनेक्शन मौजूद होने पर उनके स्थानीय पर्यावरण चर में क्रेडेंशियल्स (जैसे API कुंजी या रीफ्रेश टोकन) को डुप्लिकेट करने से रोकता है।
-
-आप कनेक्शन कैटलॉग APIs का उपयोग करके अपने `isComplete` कॉलबैक में कनेक्शन की तैयारी की जांच कर सकते हैं:
-
-```ts
-import { listWorkspaceConnectionProviderCatalogForApp } from "@agent-native/core/workspace-connections";
-import {
-  getRequestOrgId,
-  getRequestUserEmail,
-} from "@agent-native/core/server";
-
-// Inside registerOnboardingStep:
-isComplete: async () => {
-  // Check if a managed workspace connection exists and is ready
-  const catalog = await listWorkspaceConnectionProviderCatalogForApp({
-    appId: "mail",
-    templateUse: "mail",
-    provider: "gmail",
-  });
-  const connection = catalog.providers[0];
-
-  if (
-    connection?.readiness.status === "ready" &&
-    connection.workspaceConnection.grantState === "granted"
-  ) {
-    return true;
-  }
-
-  // If there is no reusable connection, check the caller-scoped credential
-  // store - never a deployment environment variable.
-  const { resolveCredential } = await import("@agent-native/core/credentials");
-  return Boolean(
-    await resolveCredential("GMAIL_REFRESH_TOKEN", {
-      userEmail: getRequestUserEmail(),
-      orgId: getRequestOrgId(),
-    }),
-  );
-};
-```
-
-कनेक्शन प्रदाता कैटलॉग विधियों की पूरी सूची के लिए [Workspace Connections](/docs/workspace-connections) दस्तावेज़ देखें।
-
-### विधि प्रकार
-
-| प्रकार             | पेलोड                                                 | के लिए उपयोग करें                                      |
-| ------------------ | ----------------------------------------------------- | ------------------------------------------------------ |
-| `link`             | `{ url, external? }`                                  | उपयोगकर्ता को OAuth प्रवाह या दस्तावेज़ पृष्ठ पर भेजें |
-| `form`             | `{ fields, writeScope? }`                             | एनवी संस्करण (कुंजियाँ, रहस्य, URLs) एकत्र करें        |
-| `builder-cli-auth` | `{ scope: "llm" \| "browser" \| "image-generation" }` | Builder.io का उपयोग करें (unlocks shared infra)        |
-| `agent-task`       | `{ prompt }`                                          | एजेंट चैट को संभालने के लिए एक संकेत भेजें             |
-| `file-storage`     | -                                                     | साझा S3-संगत स्टोरेज फ़ॉर्म दिखाएं                     |
-
-`primary: true` ध्वज एक विधि को उसके चरण के लिए बड़े CTA के रूप में चिह्नित करता है।
-जब सेटअप पथ दिखाई दे तो `badge: "soon"` प्लस `disabled: true` का उपयोग करें
-उपलब्ध होने से पहले।
-
-### अंतर्निहित चरण
-
-| आईडी       | आवश्यक | विवरण                                                    |
-| ---------- | ------ | -------------------------------------------------------- |
-| `llm`      | हां    | Builder कनेक्शन या प्रदाता LLM कुंजी                     |
-| `database` | नहीं   | Hosted PostgreSQL URL या local PGlite के लिए खाली छोड़ें |
-| `auth`     | नहीं   | अंतर्निहित खाते, वैकल्पिक OAuth या एक्सेस टोकन           |
-| `email`    | नहीं   | लेन-देन संबंधी ईमेल के लिए पुनः भेजें या सेंडग्रिड       |
-
-इनमें से किसी को भी उसी `id` के साथ पुनः पंजीकृत करके ओवरराइड किया जा सकता है
-डिफ़ॉल्ट लोड.
-
-### क्लाइंट उपयोग
-
-पैनल पहले से ही `<AgentPanel>` के अंदर है। एक कस्टम लेआउट बनाने के लिए:
-
-```tsx
-import {
-  OnboardingPanel,
-  OnboardingBanner,
-  useOnboarding,
-} from "@agent-native/core/client/onboarding";
-
-function MySidebar() {
-  const { allComplete, dismissed, currentStepId } = useOnboarding();
-  if (allComplete || dismissed) return <Chat />;
-  return (
-    <>
-      <OnboardingPanel />
-      <Chat />
-    </>
-  );
+export default function SetupPage() {
+  return <OnboardingPanel />;
 }
 ```
 
-पृष्ठभूमि के लिए जहां चरण मान संग्रहीत किए जाते हैं और रहस्यों को कैसे प्रबंधित किया जाता है,
-[Security](/docs/security) देखें। अंतिम-उपयोगकर्ता मैसेजिंग टचप्वाइंट (आमंत्रण,
-पासवर्ड रीसेट) जो **ईमेल डिलीवरी** चरण पर निर्भर करता है, देखें
-[Messaging](/docs/messaging).
+**Setup** और **Connect an AI engine** देखें। ज़रूरी चरण पूरे होने पर पैनल छिप जाता है। **Hide setup** चुनने पर पेज दोबारा लोड करने के बाद भी यह छिपा रहता है, इसलिए इसे स्थायी लेआउट में दूसरी सामग्री के साथ रखें। कस्टम लेआउट के लिए `@agent-native/core/client/onboarding` का `useOnboarding()` चरण और `reopen()` उपलब्ध कराता है। चेकलिस्ट दोबारा खोलने पर वह फिर दिखने लगती है और पूरे किए गए चरण रीसेट नहीं होते।
+
+### पहले से उपलब्ध चरण {#built-in-steps}
+
+डिफ़ॉल्ट चेकलिस्ट में सिर्फ़ `llm` ज़रूरी है। कौन से चरण उपलब्ध हैं, यह आपके ऐप और उसके कॉन्फ़िगरेशन पर निर्भर करता है।
+
+| चरण की आईडी | क्या सेट होता है |
+| ------------------- | ----------------------------------------------------------- |
+| `llm`               | मॉडल का कनेक्शन |
+| `file-storage`      | [फ़ाइल अपलोड और स्टोरेज](/docs/file-uploads) |
+| `database`          | [PostgreSQL कनेक्शन](/docs/server-database#production) |
+| `auth`              | [साइन इन के विकल्प](/docs/authentication) |
+| `email`             | [ईमेल भेजने की सुविधा](/docs/deployment#email-provider) |
+| `github-repository` | GitHub रिपॉज़िटरी का ऐक्सेस |
+
+### टेम्पलेट से चरण जोड़ें {#adding-a-step-from-a-template}
+
+`server/plugins/` में किसी सर्वर प्लगइन से `@agent-native/core/onboarding` के `registerOnboardingStep()` को एक ऑब्जेक्ट के साथ कॉल करें। उसमें एक अलग `id`, एक `title`, एक `description`, `order` के लिए एक संख्या और `methods` की सूची दें। `isComplete()` से जाँचें कि सेवा मौजूदा उपयोगकर्ता के लिए तैयार है या नहीं। `required: true` तभी सेट करें जब उपयोगकर्ता को शुरुआत करने के लिए यह सेवा चाहिए। [सेटअप और कनेक्शन किट](/docs/toolkit-setup-connections#api) देखें।
+
+### ऑनबोर्डिंग के दौरान वर्कस्पेस के कनेक्शन जाँचें {#checking-workspace-connections-in-onboarding}
+
+हो सकता है कि कोई वर्कस्पेस पहले से आपके ऐप के साथ कनेक्शन साझा कर रहा हो। इस ऐप और प्रदाता के लिए [प्रदाता कैटलॉग](/docs/workspace-connections#provider-catalog) देखें। कनेक्शन को इस्तेमाल के लिए तैयार मानने से पहले जाँचें कि `readiness.status === "ready"` और `workspaceConnection.grantState === "granted"` दोनों शर्तें पूरी होती हैं। वरना दूसरी कुंजी माँगने से पहले मौजूदा उपयोगकर्ता का ऐक्सेस जाँचें।
+
+### तरीकों के प्रकार {#method-kinds}
+
+हर तरीके में `id`, `label` और `kind` होते हैं। पसंदीदा तरीके पर `primary: true` सेट करें। ज़्यादातर प्रकारों में `payload` भी दिया जा सकता है।
+
+| प्रकार | उपयोगकर्ता क्या कर सकता है | पेलोड |
+| ------------------ | ------------------------------------------- | ----------------------------------------------------- |
+| `link`             | सेटिंग पेज या साइन इन URL खोलना | `{ url, external? }`                                  |
+| `form`             | फ़ील्ड भरना | `{ fields, writeScope? }`                             |
+| `builder-cli-auth` | Builder.io कनेक्ट करना | `{ scope: "llm" \| "browser" \| "image-generation" }` |
+| `agent-task`       | पहले से कनेक्ट किए गए एजेंट को प्रॉम्प्ट भेजना | `{ prompt }`                                          |
+| `file-storage`     | Amazon S3 के साथ काम करने वाला स्टोरेज सेट करना | कोई नहीं |
+
+किसी तरीके को उपलब्ध होने से पहले दिखाने के लिए `badge: "soon"` और `disabled: true` जोड़ें।
+
+### अपने आप रजिस्टर होने वाले रूट {#auto-mounted-routes}
+
+फ़्रेमवर्क इन रूट को `/_agent-native/onboarding` के तहत रजिस्टर करता है। अपने ऐप से भेजे गए [एक ही ओरिजिन वाले POST अनुरोधों](/docs/http-api#csrf-cors) में `Content-Type: application/json` या `X-Agent-Native-CSRF: 1` शामिल करें।
+
+| रूट | उद्देश्य |
+| -------------------------- | ------------------------------------------------- |
+| `GET /steps`               | चरण और उनके पूरा होने की स्थिति पढ़ना |
+| `GET /dismissed`           | `dismissed` और `allComplete` पढ़ना |
+| `POST /dismiss`            | चेकलिस्ट छिपाना |
+| `POST /reopen`             | चेकलिस्ट फिर दिखाना |
+| `POST /steps/:id/complete` | सेवा कनेक्ट किए बिना चरण को पूरा हुआ चिह्नित करना |
+
+## आगे क्या है {#whats-next}
+
+- [आपका पहला ऐक्शन](/docs/actions-overview#hello-action) एजेंट को एक नया टूल देता है।
+- [सुरक्षा](/docs/security) में क्रेडेंशियल और ऐक्सेस की जाँच के बारे में बताया गया है।
