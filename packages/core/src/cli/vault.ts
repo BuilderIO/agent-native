@@ -121,7 +121,7 @@ Commands:
   get <key>            Print an app item's value.
   list                 List app item keys.
   delete <key>         Delete an app item.
-    --org <id>          Org the app items belong to (default: dev)
+    --org <id>          Org the app items belong to (default: "default")
 
 The private key never leaves this machine. Tokens are kept in ${STATE_FILE}.
 For a self-signed test certificate, point NODE_EXTRA_CA_CERTS at it.`;
@@ -578,7 +578,7 @@ async function item(
   command: "set" | "get" | "delete" | "list",
   flags: Flags,
 ): Promise<void> {
-  const org = flags.values.get("org") ?? "dev";
+  const org = flags.values.get("org") ?? "default";
   if (!AN_VAULT_ID_PATTERN.test(org))
     throw new UsageError(`Invalid --org "${org}"`);
   const key = flags.positional.at(0) ?? "";

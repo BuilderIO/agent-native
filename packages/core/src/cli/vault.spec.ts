@@ -456,17 +456,17 @@ describe("vault items", () => {
       {
         method: "POST",
         path: "/v1/api/principals",
-        claims: { org: "dev", role: "owner" },
+        claims: { org: "default", role: "owner" },
       },
       {
         method: "POST",
         path: "/v1/api/principals",
-        claims: { org: "dev", role: "owner" },
+        claims: { org: "default", role: "owner" },
       },
       {
         method: "PUT",
         path: "/v1/api/items/app/HELLO",
-        claims: { org: "dev", role: "owner" },
+        claims: { org: "default", role: "owner" },
       },
     ]);
     expect(itemCalls.at(-1)?.claims).toEqual({
