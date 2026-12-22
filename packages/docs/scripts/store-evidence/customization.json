@@ -573,5 +573,20 @@
     "level": "source",
     "note": "Edit the web app or the server to change how tasks and projects behave, then host your own build.",
     "url": "https://github.com/go-vikunja/vikunja"
+  },
+  "LibreOffice Writer": {
+    "level": "source",
+    "note": "LibreOffice is open source. You can also install extensions from its site or write your own macros.",
+    "url": "https://extensions.libreoffice.org/"
+  },
+  "ONLYOFFICE": {
+    "level": "source",
+    "note": "ONLYOFFICE is open source, so you can change the code.",
+    "url": "https://github.com/ONLYOFFICE/DesktopEditors"
+  },
+  "GenOffice Docs": {
+    "level": "source",
+    "note": "GenOffice is open source, so you can change the code.",
+    "url": "https://github.com/genspark-ai/genoffice"
   }
 }
