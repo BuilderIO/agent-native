@@ -580,7 +580,8 @@ export async function buildPromptComposerSubmission(options: {
 
   const attachmentOnlyText =
     !rawText.trim() &&
-    (pastedTextAttachmentBlocks.length > 0 || files.some(isInlineableTextFile));
+    (pastedTextAttachmentBlocks.length > 0 ||
+      files.some((file) => !file.type.startsWith("image/")));
 
   return {
     text: attachmentOnlyText

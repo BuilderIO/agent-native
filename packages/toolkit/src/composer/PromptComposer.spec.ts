@@ -149,6 +149,19 @@ describe("buildPromptComposerSubmission", () => {
       expect(result).toEqual({ text: "Review\n\nPasted notes", files: [] });
     });
   });
+  it("uses the attachment-only sentinel for non-inlineable uploaded files", async () => {
+    const file = new File(["%PDF-1.7"], "brief.pdf", {
+      type: "application/pdf",
+    });
+    const result = await buildPromptComposerSubmission({
+      text: "",
+      inlineTextAttachments: false,
+      attachments: [{ file, name: file.name, id: "brief", type: "document" }],
+    });
+
+    expect(result).toEqual({ text: ATTACHMENT_ONLY_MESSAGE, files: [file] });
+  });
+
   it("uses the attachment-only sentinel for extracted uploaded text", async () => {
     const file = new File(["Build a pricing page"], "prompt.txt", {
       type: "text/plain",
