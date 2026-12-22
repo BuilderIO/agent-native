@@ -7,7 +7,7 @@ export const openclaw: AppGuide = {
   path: "/apps/reviews/openclaw/",
   title: "OpenClaw review: should you run your own assistant in 2027?",
   description:
-    "OpenClaw is a free assistant that runs on your own computer and can answer you in WhatsApp, Telegram or Slack. What it does well, what it gets wrong, and who should stay with Manus.",
+    "OpenClaw suits people who like running their own software and have small jobs that repeat. Choose Manus if you want finished reports with no setup.",
   edition: "Checked December 2026 · OpenClaw 2026.12.17 · Apple silicon Mac",
   choice: "A free assistant you run yourself",
   reason:

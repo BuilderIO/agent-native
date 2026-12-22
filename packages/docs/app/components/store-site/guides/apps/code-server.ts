@@ -7,7 +7,7 @@ export const codeServer: AppGuide = {
   path: "/apps/reviews/code-server/",
   title: "VS Code (OSS) review 2027: Can it replace Visual Studio Code?",
   description:
-    "VS Code (OSS) is the open-source VS Code editor in a browser window, running on your computer or your own server. Here’s what you keep, which extensions you lose, and who should switch.",
+    "VS Code (OSS) suits people who want one workspace they can reach from any browser. Keep VS Code if you need Microsoft’s Python, C# or C++ extensions.",
   edition:
     "December 2026 · VS Code (OSS), code-server 4.151.0 · Hosted on Windows, macOS or Linux, used in a browser",
   choice:

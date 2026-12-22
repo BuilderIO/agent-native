@@ -7,7 +7,7 @@ export const mermaid: AppGuide = {
   path: "/apps/reviews/mermaid/",
   title: "Mermaid Live Editor review: Can it replace Lucidchart?",
   description:
-    "What if fixing a diagram were as easy as fixing a typo? In Mermaid Live Editor, you write what connects to what and the drawing appears. Here’s what it draws well, and what still needs Lucidchart.",
+    "Mermaid Live Editor suits diagrams that change often, because you edit them as text. Keep Lucidchart to arrange shapes by hand or draw together.",
   edition: "December 2026 · Mermaid Live Editor in a browser",
   choice: "A free, open-source page that turns text into diagrams",
   reason:

@@ -7,7 +7,7 @@ export const excalidraw: AppGuide = {
   path: "/apps/reviews/excalidraw/",
   title: "Excalidraw review: Can it replace Miro?",
   description:
-    "Why would anyone want their diagrams to look unfinished? Because people argue with a sketch and nod along to a polished slide. Here’s how far Excalidraw’s rough look can take you, and when Miro is still worth paying for.",
+    "Excalidraw suits quick sketches with a small group, and guests don’t need an account. Keep Miro for workshops with votes, timers and a crowd.",
   edition: "December 2026 · Excalidraw in a browser",
   choice: "A free, open-source whiteboard with a hand-drawn look",
   reason:

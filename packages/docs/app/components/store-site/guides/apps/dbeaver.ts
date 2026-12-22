@@ -7,7 +7,7 @@ export const dbeaver: AppGuide = {
   path: "/apps/reviews/dbeaver/",
   title: "DBeaver review: Can it replace DataGrip or TablePlus?",
   description:
-    "DBeaver is free at work and opens almost any SQL database. Here’s how it compares with DataGrip and TablePlus for everyday queries, safe edits and diagrams, and what you’d give up.",
+    "DBeaver suits people who work with many kinds of database and want one free app. Keep DataGrip if you write SQL all day or often compare databases.",
   edition:
     "Tested December 2026 · DBeaver Community 26.3.1 · On a Mac, with PostgreSQL",
   choice: "A free, open source app for almost any SQL database",

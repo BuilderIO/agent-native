@@ -8,7 +8,7 @@ export const t3: AppGuide = {
   title:
     "T3 Code review 2027: One app for every coding agent, compared with Conductor",
   description:
-    "T3 Code runs Claude Code, Codex, OpenCode and other agents in one free app, and follows you to your phone. Conductor lays out the whole job, from first prompt to merge. Which one fits the way you work?",
+    "T3 Code suits people who run coding agents on Windows or Linux, or carry an Android phone. Keep Conductor if you want agents running in the cloud.",
   edition: "December 2026 · T3 Code 0.1.17 · Mac, Windows and Linux",
   choice: "A free, open-source Conductor alternative for any computer",
   reason:

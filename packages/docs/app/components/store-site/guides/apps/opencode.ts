@@ -7,7 +7,7 @@ export const opencode: AppGuide = {
   path: "/apps/reviews/opencode/",
   title: "OpenCode review 2027: Is it good enough to leave Claude Code?",
   description:
-    "OpenCode is a free, open-source coding agent that works with almost any model, even one on your own computer. Claude Code is built around Claude. Here’s who should switch, and who shouldn’t.",
+    "OpenCode suits people who want to choose their AI model or keep code on their own computer. Keep Claude Code for jobs that run in the cloud.",
   edition: "December 2026 · OpenCode 2.6.7 · Mac, Windows and Linux",
   choice:
     "A free, open-source Claude Code alternative that works with any model",

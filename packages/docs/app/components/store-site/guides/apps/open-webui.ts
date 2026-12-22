@@ -7,7 +7,7 @@ export const openWebui: AppGuide = {
   path: "/apps/reviews/open-webui/",
   title: "Open WebUI review: Can it replace ChatGPT?",
   description:
-    "Open WebUI gives you a familiar chat window and lets you choose the AI behind it, even one that runs on your own computer. Here’s what that feels like day to day, and what you give up when you leave ChatGPT.",
+    "Open WebUI suits people who want private chats or one assistant for a home or office. Keep ChatGPT for OpenAI’s best models with no setup.",
   edition:
     "Reviewed December 2026 · Open WebUI 0.14.3 · With Qwen 3.5 9B on a Mac with 16 GB of memory",
   choice: "A private ChatGPT alternative for people who don’t mind some setup",

@@ -7,7 +7,7 @@ export const zed: AppGuide = {
   path: "/apps/reviews/zed/",
   title: "Zed review 2027: Can it replace VS Code or Cursor?",
   description:
-    "Zed is a free, open-source code editor with AI agents and live collaboration built in. VS Code still has the extensions, and Cursor has its own AI. Here’s who should switch, and who shouldn’t.",
+    "Zed suits people who want a free editor that works with the AI agent they choose. Keep VS Code for its extensions, or Cursor for its cloud agents.",
   edition: "December 2026 · Zed 1.33.0 · Mac, Windows and Linux",
   choice:
     "A free, open-source VS Code and Cursor alternative that runs the AI agent you choose",

@@ -7,7 +7,7 @@ export const drawdb: AppGuide = {
   path: "/apps/reviews/drawdb/",
   title: "drawDB review: Can it replace dbdiagram.io?",
   description:
-    "A good database diagram settles an argument before anyone writes code. dbdiagram.io made drawing one as quick as typing. drawDB copies that trick, adds a mouse and drops the sign-in. Here’s what you give up in return.",
+    "drawDB suits people who design databases on their own and don’t want an account. Keep dbdiagram.io to edit with colleagues or work inside VS Code.",
   edition: "December 2026 · drawDB in a browser",
   choice: "A free, open-source designer for databases",
   reason:

@@ -7,7 +7,7 @@ export const ghostty: AppGuide = {
   path: "/apps/reviews/ghostty/",
   title: "Ghostty review 2027: A free terminal compared with Warp",
   description:
-    "Ghostty gives you a prompt and stays out of the way. Warp wraps yours in a text box, tidy blocks of output and an AI agent. What would you miss if you went back to a plain window?",
+    "Ghostty suits people who want a quiet terminal on a Mac, with no account. Keep Warp if you use Windows, its text box or sharing with teammates.",
   edition: "December 2026 · Ghostty 1.4.0 · Mac and Linux",
   choice: "A free, open-source Warp alternative for Mac and Linux",
   reason:

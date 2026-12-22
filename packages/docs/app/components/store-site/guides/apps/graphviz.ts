@@ -7,7 +7,7 @@ export const graphviz: AppGuide = {
   path: "/apps/reviews/graphviz/",
   title: "Graphviz Online review: Can it replace OmniGraffle?",
   description:
-    "Some diagrams are too tangled to draw by hand. Think of airline routes, family trees or the parts of a computer system. OmniGraffle can arrange those for you, and so can this free page, because both use the same engine. Here’s where the free one stops.",
+    "Graphviz Online suits maps of connections you’d rather type than draw. Keep OmniGraffle for floor plans, wireframes and anything you place by hand.",
   edition: "December 2026 · Graphviz Online in a browser",
   choice: "A free, open-source page that arranges a map of connections for you",
   reason:
