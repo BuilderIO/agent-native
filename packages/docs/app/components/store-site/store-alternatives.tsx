@@ -609,8 +609,9 @@ const heroDescriptions: Partial<Record<string, string>> = {
   gridcraft: "A quarterly sales table with column and pie charts",
   univer: "An order spreadsheet with colored status labels",
   rustyfiles: "A project folder with file sizes, types and modification dates",
-  mail: "An inbox with split tabs and important messages listed first",
-  calendar: "A week of appointments with one event’s details open on the right",
+  mail: "Split tabs, with the optional Priority Inbox mod listing important messages first",
+  calendar:
+    "A week of appointments with the optional Pre-Meeting Briefs mod in the event details",
   brave: "A video with a summary and key points in the sidebar",
   wordcraft: "A handbook with a heading outline and a formatting ribbon",
   immich: "A photo library with landscape thumbnails grouped by day",
