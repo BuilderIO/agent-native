@@ -269,6 +269,21 @@ describe("Builder gateway error retryability", () => {
         expectedErrorCode: "builder_gateway_internal_error",
       },
       {
+        label: "in-stream invalid_request reason with internal error envelope",
+        response: () =>
+          jsonlResponse([
+            {
+              type: "stop",
+              reason: "invalid_request",
+              code: "invalid_request",
+              error:
+                "Sorry, we ran into an issue processing your request. ERROR ID: bebaeb5da13441539790834b63ff955a",
+            },
+          ]),
+        retryable: true,
+        expectedErrorCode: "builder_gateway_internal_error",
+      },
+      {
         label: "in-stream invalid_request with transient wording",
         response: () =>
           jsonlResponse([
