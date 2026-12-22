@@ -1498,6 +1498,8 @@ const reports: Partial<Record<string, Report>> = {
             label: "Reddit",
             counts: [0, 0, 1],
           },
+          { label: "Capterra", counts: [2, 11, 1] },
+          { label: "TrustRadius", counts: [0, 1, 0] },
         ],
         takeaway:
           "Longtime users sped up **repetitive drawings with commands and scripts**. Others struggled to learn 3D modeling or keep older licenses working. These reports span several releases, including AutoCAD LT.",
@@ -5577,6 +5579,8 @@ const reports: Partial<Record<string, Report>> = {
           { label: "Mac App Store", counts: [23, 15, 28] },
           { label: "Hacker News", counts: [23, 10, 12] },
           { label: "Blog", counts: [1, 2, 0] },
+          { label: "Capterra", counts: [1, 2, 0] },
+          { label: "TrustRadius", counts: [0, 1, 0] },
         ],
         takeaway:
           "People used **precise alignment and reusable stencils** to draw diagrams and wireframes. Some exchanged Visio files without losing the layout. Others saw text shift or shapes change during import. These Mac reports span 2006 to 2026, so older accounts may describe behavior that has since changed.",
@@ -6797,6 +6801,8 @@ const reports: Partial<Record<string, Report>> = {
             label: "Hacker News",
             counts: [21, 14, 15],
           },
+          { label: "Capterra", counts: [5, 16, 6] },
+          { label: "TrustRadius", counts: [0, 1, 0] },
         ],
         takeaway:
           "Users valued **modeling parts that move together** and preparing them for printing. Others struggled to round edges reliably or manage large assemblies with teammates.",
