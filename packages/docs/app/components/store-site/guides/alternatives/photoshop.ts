@@ -1,6 +1,6 @@
 import type { AlternativesGuide } from "../types";
 
-// i18n-ignore: English comparison guide.
+// i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const photoshopAlternatives: AlternativesGuide = {
   slug: "photoshop",
   original: {
