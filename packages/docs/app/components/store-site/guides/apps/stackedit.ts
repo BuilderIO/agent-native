@@ -238,12 +238,12 @@ export const stackedit: AppGuide = {
     "slides": {
       "value": "missing",
       "source": "https://github.com/benweet/stackedit/blob/master/src/components/modals/PandocExportModal.vue",
-      "note": "Typora needs Pandoc for this. StackEdit’s list of ways to save has no slides."
+      "note": "Typora can do this with Pandoc, a separate free tool. StackEdit’s list of ways to save has no slides."
     },
     "citations": {
       "value": "missing",
       "source": "https://github.com/benweet/stackedit/issues/1580",
-      "note": "People have asked both apps for this."
+      "note": "People have asked StackEdit for citations and Typora for reference manager support."
     },
     "one-document": {
       "value": "missing",
@@ -258,12 +258,12 @@ export const stackedit: AppGuide = {
     "mac-check": {
       "value": "missing",
       "source": "https://stackedit.io/",
-      "note": "StackEdit runs in a browser, so it has no Mac app for Apple to check."
+      "note": "StackEdit’s maker offers it as a website, with no Mac app for Apple to check."
     },
     "format-in-place": {
       "value": "partial",
       "source": "https://stackedit.io/",
-      "note": "StackEdit shows the finished page in a second pane. Where you type, the symbols stay.",
+      "note": "StackEdit shows the finished page in a second pane. The pane you type in still shows the Markdown symbols.",
       "tested": true
     },
     "export-pdf": {
@@ -330,7 +330,7 @@ export const stackedit: AppGuide = {
     "linux": {
       "value": "verified",
       "source": "https://stackedit.io/",
-      "note": "StackEdit opens in a browser, so it works on any computer that has one."
+      "note": "StackEdit opens in a browser, so it works on Mac, Windows and Linux."
     }
   }
 };
