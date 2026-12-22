@@ -1,3 +1,18 @@
+## 0.38.0
+
+### Minor Changes
+
+- 99e1584: Expose the opt-in labs flag for the Connect Apps surface.
+
+### Patch Changes
+
+- bd9b451: Infer a root home route for workspace apps that do not define a `/home` route, and keep local and autonomous app discovery aligned with the deployed registry.
+- Release all public npm packages with a patch version bump.
+- c9cb7de: Remove retired Macros app references from dispatch and toolkit surfaces.
+- Updated dependencies
+- Updated dependencies [c9cb7de]
+  - @agent-native/toolkit@0.20.2
+
 ## 0.37.0
 
 ### Minor Changes

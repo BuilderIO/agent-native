@@ -3,10 +3,20 @@
 All notable user-facing changes to Agent-Native Slides are documented here. Open it any
 time from the command menu (Cmd+K → "What's new").
 
+## 2026-12-22
+
+### Fixed
+
+- Slides now accepts numeric font weights when creating or updating a design system.
+- Slides now points out invalid design system fields when you save.
+
 ## 2026-12-21
 
 ### Fixed
 
+- Changing the words in a selected text box keeps the formatting applied to all its text.
+- Restoring a chat response brings back the slides saved at the end of that response.
+- When you preview animations in Slides, each object stays hidden until its turn.
 - Slides identifies files whose contents do not match their format and lets you choose a replacement without retrying the same file.
 
 ## 2026-12-17
@@ -1469,11 +1479,5 @@ time from the command menu (Cmd+K → "What's new").
 
 - Comment load failures now show a retry action instead of saying there are no comments.
 - Deck and design system load failures now show a retry action instead of an empty collection.
-
-## 2026-07-10
-
-### Improved
-
-- Deck lists load much faster and no longer re-download slide content in the background
 
 For the full list of updates, see the [changelog folder](./changelog/).

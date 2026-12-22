@@ -1,6 +1,6 @@
 import type { AlternativesGuide } from "../types";
 
-// i18n-ignore: English comparison guide.
+// i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const excelAlternatives: AlternativesGuide = {
   slug: "excel",
   lead: "Excel is the spreadsheet everyone knows, and for most people the desktop app means another subscription. We compared it with **GridCraft**, **LibreOffice Calc**, **GenOffice Sheets** and **Univer Sheets** to find out which free one could take over the workbook you open every week.",
@@ -162,12 +162,12 @@ export const excelAlternatives: AlternativesGuide = {
         intro:
           "Open GridCraft and **your hands already know where to go**, because the tabs, ribbon and formula bar sit where Excel puts them. It’s only months old, though, so keep a backup of anything that matters.",
         good: [
-          "**It goes well past the basics.** PivotTables, Flash Fill and Forecast Sheet are all here.",
-          "**Your files still open in Excel.** Excel opened the workbooks we saved without a repair message, and their formulas kept working. The exceptions people report are pictures placed inside cells and some PivotTables. Excel had to repair those workbooks or couldn’t open them, and one person lost every picture.",
+          "**It goes well past the basics.** Flash Fill and Forecast Sheet are here, and so are PivotTables, with some limits.",
+          "**Your files still open in Excel.** Excel opened the workbooks we saved without a repair message, and their formulas kept working. People do report trouble with pictures placed inside cells: Excel had to repair those workbooks or couldn’t open them, and one person lost every picture. Some PivotTables also lose fields or disappear when GridCraft saves.",
           "**You can add what’s missing.** Pick a ready-made mod, or describe a change and have an agent build it.",
         ],
         bad: [
-          "**It can change a workbook someone designed.** Some charts come out differently, custom table colors can disappear for good, and some cells can turn black in Excel.",
+          "**It can change a workbook someone designed.** Some charts come out differently, custom table colors can disappear for good, and some cells can turn black in Excel. Text can vanish too, if part of a cell had its own color. It happened to the state names in a census table we tried.",
           "**Some reported bugs can cost you work.** Deleting rows while a filter is on also deletes the hidden ones, so clear the filter first. One person lost work when GridCraft closed without asking to save.",
           "**Saving can be awkward.** People say it keeps asking them to save CSV files. In GridCraft’s own Mac app, Save As can also leave out XLSX or close the app. The version in our Store does save XLSX.",
           "**There are no Excel macros, Power Query or live co-editing.** If your team works in one file together, this isn’t the app for it.",
