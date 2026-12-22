@@ -388,7 +388,7 @@ export const figmaAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**It can’t save a Figma file.** You can export a picture format that Figma opens as editable layers, but there’s no going back and forth with a team on Figma.",
-          "**There’s no shared library of buttons and styles.** You can reuse parts inside one design, but we can’t yet say whether changing the main one updates every copy. Its guide and its release notes disagree.",
+          "**There’s no shared library of buttons and styles.** You can reuse parts inside one design. Its documentation is out of date on whether changing the main one updates every copy, and we haven’t tried it in the app yet.",
           "**Imported Figma designs are translated, not opened.** Figma files become web pages, so some effects are approximated and some shapes turn into flat pictures. You get a report of what changed.",
         ],
         questions: [
