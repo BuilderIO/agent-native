@@ -210,7 +210,11 @@ function queryFailure(error: unknown): QueryFailure {
             : "The first-party Analytics source rejected a SQL function it does not support. Rewrite with supported functions, or use the BigQuery action if the query needs GoogleSQL-specific syntax.",
         };
       case "invalid_query":
-        return QUERY_FAILURES.invalid_query;
+        return {
+          ...QUERY_FAILURES.invalid_query,
+          message:
+            "The first-party Analytics action could not parse this SQL, so it was not sent to the warehouse. Fix the syntax, such as an unclosed string, comment, or parenthesis, then make one corrected attempt.",
+        };
     }
   }
   if (!(error instanceof Error)) {

@@ -169,6 +169,11 @@ describe("query-agent-native-analytics", () => {
       "[cross_backend_join; recovery=stop]",
       "Query each source separately",
     ],
+    [
+      "invalid_query",
+      "[invalid_query; recovery=rewrite_once]",
+      "it was not sent to the warehouse",
+    ],
   ] as const)(
     "maps source validation code %s to safe recovery without echoing SQL",
     async (code, expectedClass, guidance) => {
