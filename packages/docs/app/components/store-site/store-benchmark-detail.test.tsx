@@ -168,13 +168,11 @@ it("resolves every ranking to a unique score and the evidence in the shared guid
   }
   const fig = pages.get("figma");
   if (!fig) throw Error("Missing Figma guide");
-  expect(fig).toContain("57 of 2,334");
-  expect(fig).toContain("fig-handoff/README.md");
   expect(fig.indexOf('id="interface"')).toBeGreaterThan(0);
-  expect(fig.indexOf('id="file-compatibility"')).toBeGreaterThan(
-    fig.indexOf('id="interface"'),
-  );
-  expect(fig).toContain("12.84% diff");
+  // oracle-change: The picture-only .fig test is gone. The section returns with the guide’s own compatibility text.
+  expect(fig).not.toContain("% diff");
+  expect(fig).toContain(".fig is Figma’s own format");
+  expect(fig).not.toMatch(/(FigCraft|OpenPencil) · Compatibility · [A-D]/);
 });
 
 // oracle-change: OpenCode isn’t compared in the checked Conductor guide, so its section and chart are gone.

@@ -48,7 +48,7 @@ export const methodSections: MethodSection[] = [
       {
         topic: topic(1),
         explanation:
-          "We score the share of comparable files or extension IDs that pass each check. For VS Code (OSS), we look up the recommended extensions of three projects in Open VSX by publisher and ID. This measures catalog availability only. For PSD and Figma files we check visual differences. A decoder check alone earns no compatibility score. When the files are in the original app’s own format, such as PSD for Photoshop, the original gets an A that says “Sets the standard” instead of a score. We don’t measure that grade. It counts as 100 in the original’s overall grade.",
+          "We score the share of comparable files or extension IDs that pass each check. For VS Code (OSS), we look up the recommended extensions of three projects in Open VSX by publisher and ID. This measures catalog availability only. For PSD files we check visual differences. We don’t grade .fig files yet. A decoder check alone earns no compatibility score. When the files are in the original app’s own format, such as PSD for Photoshop, the original gets an A that says “Sets the standard” instead of a score. We don’t measure that grade. It counts as 100 in the original’s overall grade.",
         sources: [
           ["File test criteria", benchmarkMethodology.path + "#evidence"],
           ["Recorded file comparisons", components + "store-file-results.ts"],
@@ -135,16 +135,6 @@ export const methodSections: MethodSection[] = [
           ["Photoshop study", "/apps/alternatives/photoshop/"],
           ["PSD protocol", evidence + "psd-import/README.md"],
           ["Pixel comparison code", evidence + "psd-import/compare.py"],
-        ],
-      },
-      {
-        topic: "Grade Figma imports",
-        explanation:
-          "FigCraft and OpenPencil opened all 25 public Figma files. We could compare 21 nonblank designs to embedded previews at the same crop and scale. Three files lacked previews and another had no page content. We count a pixel as different if any RGB channel shifts by more than 16 levels out of 255. A file passes if at most 5% of its pixels differ. The grade is 100 × passes ÷ 21, rounded to one decimal place. These cutoffs allow for small rendering differences. A stale preview or a missing font can still affect this visual check.",
-        sources: [
-          ["Design files", evidence + "fig-files/manifest.json"],
-          ["Rendering protocol", evidence + "fig-files/README.md"],
-          ["Per-file results", evidence + "fig-files/report.json"],
         ],
       },
       {
