@@ -63,7 +63,7 @@ export function promptWithAttachedText(
   );
   let spare =
     maxChars -
-    parts.join("").length -
+    (parts.length > 0 ? prompt.length : -separator.length) -
     noteLengths.reduce((total, length) => total + length, 0);
   attached.forEach((file, index) => {
     const reserved = noteLengths[index]!;
