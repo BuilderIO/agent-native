@@ -179,6 +179,11 @@ it.each(["direct", "runtime"])(
           () => (window as any).__snapshots.length > 0,
         );
 
+      const placeholderRequests: string[] = [];
+      page.on("request", (request) => {
+        if (new URL(request.url()).hostname === "export.invalid")
+          placeholderRequests.push(request.url());
+      });
       const serialized = await page.evaluate(async (mode) => {
         if (mode === "runtime") return (window as any).__snapshots[0] as string;
         const iframe = document.createElement("iframe");
@@ -208,6 +213,7 @@ it.each(["direct", "runtime"])(
           ),
         };
       }, serialized);
+      expect(placeholderRequests).toEqual([]);
       expect(inlined.errorCode).toBeUndefined();
       expect(inlined.complete).toBe(true);
       expect([...requested].sort()).toEqual(
