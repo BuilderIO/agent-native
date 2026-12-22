@@ -7,6 +7,7 @@ import { docsI18nCatalog } from "../../i18n";
 import { guideScore } from "../../lib/alternatives-pages.server";
 import { buildReviewPages } from "../../lib/store-review.server";
 import { loader } from "../../routes/apps.reviews.$slug";
+import { questions } from "./store-comparison-questions";
 import { matchedTasks } from "./store-fieldwork";
 import { StoreReview } from "./store-review";
 import { reviews } from "./store-review-data";
@@ -15,9 +16,10 @@ import { colorStudies, templateStudies } from "./store-template-study-data";
 it.each(reviews)(
   "keeps $name scores, edition and evidence together",
   (review) => {
+    const siteUrl = "https://www.agent-native.com";
     const report = loader({
       params: { slug: review.id },
-      request: new Request("https://www.agent-native.com" + review.path),
+      request: new Request(siteUrl + review.path),
     });
     assert("score" in report);
     expect(report.grid.apps).toEqual([review.name, "Photoshop"]);
@@ -95,10 +97,19 @@ it.each(reviews)(
       review.id === "photocraft" ? "Compositor" : "PhotoCraft",
     );
     expect(html).toContain("Mods let you add features");
-    const md = buildReviewPages(guideScore).find(
+    const md = buildReviewPages(guideScore, siteUrl).find(
       (r) => r.path === review.path,
     )?.markdown;
     expect(md).toContain(review.result);
+    const faq = questions[review.id];
+    assert.isDefined(faq);
+    for (const [, , label, href] of faq) {
+      const target = href.startsWith("#")
+        ? siteUrl + review.path + href
+        : new URL(href, siteUrl).href;
+      expect(md).toContain(`[${label}](${target})`);
+      if (href.startsWith("#")) expect(html).toContain(`id="${href.slice(1)}"`);
+    }
     const colors = colorStudies[review.id];
     expect(html).toContain(colors.body);
     expect(md).toContain(colors.body);

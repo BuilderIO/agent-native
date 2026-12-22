@@ -73,8 +73,10 @@ export function reviewReport(review: Review) {
 
 export function buildReviewPages(
   guideScore: ReturnType<typeof compatibilityResults>["guideScore"],
+  siteUrl: string,
 ) {
   return reviews.map((review) => {
+    const canonical = new URL(review.path, siteUrl);
     const { score: row, grid, trials } = reviewReport(review);
     const { score, values, project } = guideScore(row);
     const samples = [communitySample(review.id), communitySample("photoshop")];
@@ -180,7 +182,7 @@ export function buildReviewPages(
         ([question, answer, label, href]) => [
           "### " + question,
           answer,
-          "[" + label + "](" + href + ")",
+          `[${label}](${new URL(href, canonical).href})`,
         ],
       ),
       "[" + reviewCopy.guide + "](/apps/alternatives/photoshop/)",

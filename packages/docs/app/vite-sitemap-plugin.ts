@@ -805,7 +805,7 @@ function titleFromSlug(slug: string): string {
 
 function benchmarkPages() {
   return [
-    ...buildReviewPages(guideScore),
+    ...buildReviewPages(guideScore, SITE_URL),
     {
       ...benchmarkIndex,
       markdown: [
