@@ -28,7 +28,35 @@ beforeEach(() => {
     insert: () => ({ values: mocks.insert }),
   });
 });
-describe("create-design-system flag", () => {
+
+function systemData(
+  headingWeight: string | number,
+  bodyWeight: string | number,
+) {
+  const colors = Object.fromEntries(
+    [
+      "primary",
+      "secondary",
+      "accent",
+      "background",
+      "surface",
+      "text",
+      "textMuted",
+    ].map((key) => [key, "black"]),
+  );
+
+  return JSON.stringify({
+    colors,
+    typography: {
+      headingFont: "Inter",
+      bodyFont: "Inter",
+      headingWeight,
+      bodyWeight,
+    },
+  });
+}
+
+describe("create-design-system", () => {
   it("rejects off before reading or writing the database", async () => {
     mocks.enabled.mockResolvedValue(false);
     await expect(
@@ -39,38 +67,47 @@ describe("create-design-system flag", () => {
     });
     expect(mocks.db).not.toHaveBeenCalled();
   });
-  it("preserves owned creation and first-default behavior when on", async () => {
-    mocks.enabled.mockResolvedValue(true);
-    const colors = Object.fromEntries(
-      [
-        "primary",
-        "secondary",
-        "accent",
-        "background",
-        "surface",
-        "text",
-        "textMuted",
-      ].map((key) => [key, "black"]),
-    );
-    await action.run({
-      title: "Example",
-      data: JSON.stringify({
-        colors,
-        typography: {
-          headingFont: "Inter",
-          bodyFont: "Inter",
-          headingWeight: "600",
-          bodyWeight: "400",
-        },
-      }),
-    });
-    expect(mocks.insert).toHaveBeenCalledWith(
-      expect.objectContaining({
+  it.each([0, 1001])(
+    "rejects an out-of-range numeric weight of %s before storage",
+    async (headingWeight) => {
+      mocks.enabled.mockResolvedValue(true);
+      await expect(
+        action.run({
+          title: "Invalid",
+          data: systemData(headingWeight, "400"),
+        }),
+      ).rejects.toThrow(/typography\.headingWeight must be between/);
+      expect(mocks.db).not.toHaveBeenCalled();
+    },
+  );
+  it.each([
+    ["600", "400"],
+    [650, 380],
+  ])(
+    "saves weights %s and %s as strings on the first owned system",
+    async (headingWeight, bodyWeight) => {
+      mocks.enabled.mockResolvedValue(true);
+      await action.run({
         title: "Example",
-        ownerEmail: "member@example.com",
-        orgId: "org-example",
-        isDefault: true,
-      }),
-    );
-  });
+        data: systemData(headingWeight, bodyWeight),
+      });
+      const insert = mocks.insert.mock.calls.at(0);
+      if (!insert) throw new Error("Expected a saved design system");
+      const saved = JSON.parse(insert[0].data);
+      expect(saved.typography).toEqual({
+        headingFont: "Inter",
+        bodyFont: "Inter",
+        headingWeight: String(headingWeight),
+        bodyWeight: String(bodyWeight),
+      });
+      expect(mocks.insert).toHaveBeenCalledWith(
+        expect.objectContaining({
+          title: "Example",
+          ownerEmail: "member@example.com",
+          orgId: "org-example",
+          isDefault: true,
+        }),
+      );
+    },
+  );
 });
