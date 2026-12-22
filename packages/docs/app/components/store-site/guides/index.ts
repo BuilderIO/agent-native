@@ -1,6 +1,15 @@
+import { arcAlternatives } from "./alternatives/arc";
+import { dropboxAlternatives } from "./alternatives/dropbox";
+import { googleChromeAlternatives } from "./alternatives/google-chrome";
 import { photoshopAlternatives } from "./alternatives/photoshop";
+import { brave } from "./apps/brave";
 import { compositor } from "./apps/compositor";
 import { photocraft } from "./apps/photocraft";
+import { syncthing } from "./apps/syncthing";
+import { zen } from "./apps/zen";
+import { arc } from "./originals/arc";
+import { dropbox } from "./originals/dropbox";
+import { googleChrome } from "./originals/google-chrome";
 import { photoshop } from "./originals/photoshop";
 import type {
   AlternativesGuide,
@@ -12,12 +21,23 @@ import type {
 
 // Listed by hand: the sitemap plugin loads this in plain Node, where
 // import.meta.glob does not exist.
-const originals: OriginalGuide[] = [photoshop];
+const originals: OriginalGuide[] = [arc, dropbox, googleChrome, photoshop];
 
 /** App reviews, in listing order. */
-export const reviews: AppGuide[] = [photocraft, compositor];
+export const reviews: AppGuide[] = [
+  photocraft,
+  compositor,
+  brave,
+  syncthing,
+  zen,
+];
 
-const alternatives: AlternativesGuide[] = [photoshopAlternatives];
+const alternatives: AlternativesGuide[] = [
+  arcAlternatives,
+  dropboxAlternatives,
+  googleChromeAlternatives,
+  photoshopAlternatives,
+];
 
 export function alternativesGuide(slug: string | undefined) {
   return alternatives.find((page) => page.slug === slug);
