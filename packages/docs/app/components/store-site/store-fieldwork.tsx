@@ -29,12 +29,17 @@ export type Trial = {
 export type Feedback = {
   name: string;
   period: string;
-  sources: { label: string; counts: [number, number, number] }[];
+  sources: {
+    label: string;
+    counts: [number, number, number];
+    graded?: boolean;
+  }[];
+  bugReports?: Record<string, number>;
   love?: string;
   miss?: string;
   takeaway?: string;
   quotes?: { text: string; source: string; href: string }[];
-  href: string;
+  href?: string | undefined;
 };
 export type Fieldwork = {
   grid?: FeatureGrid;

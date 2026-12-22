@@ -9,8 +9,8 @@ import { validSeries } from "./store-performance-reading";
 import {
   appValues,
   gradeColumns,
+  gradeCoverage,
   gradeText,
-  notGraded,
   originalValues,
   type GradeValue,
   type OriginalScores,
@@ -22,7 +22,6 @@ import { AppIcon } from "./store-tiles";
 const copy = {
   app: "App",
   table: "Grades for each app",
-  note: "An app gets an overall grade once it has a grade in every category.",
   columns: [...gradeColumns, "Price", "Customization"],
   levels: {
     source: "Full source",
@@ -87,7 +86,7 @@ function linked({ overall, cells }: ProductGrades, anchors: string[]) {
 }
 
 export function appGrades(
-  app: App,
+  app: Pick<App, "id" | "name" | "icon">,
   listed: string,
   row: RankingRows[number] | undefined,
   fieldwork: Fieldwork | undefined,
@@ -131,6 +130,8 @@ const cell =
 const plain = "text-xs leading-snug text-[var(--b-text-secondary)]";
 
 export function GradeTable({ products }: { products: GradedProduct[] }) {
+  const { shown, note } = gradeCoverage(products);
+  const labels = copy.columns.filter((_, i) => shown[i] ?? true);
   return (
     <div>
       <div
@@ -139,10 +140,13 @@ export function GradeTable({ products }: { products: GradedProduct[] }) {
         tabIndex={0}
         className="overflow-x-auto rounded-xl border border-[var(--b-border-subtle)]"
       >
-        <table className="my-0 w-full min-w-[1020px] border-separate border-spacing-0 text-sm">
+        <table
+          className="my-0 w-full border-separate border-spacing-0 text-sm"
+          style={{ minWidth: 204 + 102 * labels.length }}
+        >
           <thead>
             <tr className="text-xs text-[var(--b-text-secondary)]">
-              {[copy.app, ...copy.columns].map((label, i) => (
+              {[copy.app, ...labels].map((label, i) => (
                 <th
                   key={label}
                   scope="col"
@@ -159,14 +163,14 @@ export function GradeTable({ products }: { products: GradedProduct[] }) {
           </thead>
           <tbody>
             {products.map((product) => (
-              <Row key={product.name} product={product} />
+              <Row key={product.name} product={product} shown={shown} />
             ))}
           </tbody>
         </table>
       </div>
-      {products.some(({ overall }) => overall === null) && (
+      {note && (
         <p className="mt-3 mb-6 text-sm text-[var(--b-text-secondary)]">
-          {copy.note}
+          {note}
         </p>
       )}
     </div>
@@ -178,7 +182,7 @@ const first =
 const line = " border-s border-s-[var(--b-border-subtle)]";
 const above = " border-t border-t-[var(--b-border-subtle)]";
 
-function Row({ product }: { product: GradedProduct }) {
+function Row({ product, shown }: { product: GradedProduct; shown: boolean[] }) {
   const { id, name, listed, icon, href, overall, cells } = product;
   const price = prices[listed];
   const custom = options[listed]?.level;
@@ -205,44 +209,38 @@ function Row({ product }: { product: GradedProduct }) {
           </span>
         )}
       </th>
-      <td className={"p-0" + above}>
-        <a
-          href="#scoring"
-          className={cell}
-          aria-label={[
-            name,
-            copy.columns[0],
-            gradeText({ value: overall }),
-          ].join(" · ")}
-        >
-          {overall === null ? (
-            <span className={plain}>{notGraded}</span>
-          ) : (
-            <Grade value={overall} />
-          )}
-        </a>
-      </td>
-      {cells.map(({ value, href, grade }, i) => (
-        <td key={copy.columns[i + 1]} className={"p-0" + above + line}>
-          {value == null ? (
-            <span className={"flex h-14 items-center px-3 " + plain}>
-              {notGraded}
-            </span>
-          ) : (
-            <a
-              href={"#" + href}
-              className={cell}
-              aria-label={[
-                name,
-                copy.columns[i + 1],
-                gradeText({ value, grade }),
-              ].join(" · ")}
-            >
-              <Grade value={value} grade={grade ?? letterGrade(value)} />
-            </a>
-          )}
-        </td>
-      ))}
+      {[{ value: overall, href: "scoring" }, ...cells].flatMap((item, i) => {
+        if (!shown[i]) return [];
+        const { value, href } = item;
+        const text = gradeText(item);
+        return (
+          <td
+            key={copy.columns[i]}
+            className={"p-0" + above + (shown.indexOf(true) < i ? line : "")}
+          >
+            {value == null && i ? (
+              <span className={"flex h-14 items-center px-3 " + plain}>
+                {text}
+              </span>
+            ) : (
+              <a
+                href={"#" + href}
+                className={cell}
+                aria-label={[name, copy.columns[i], text].join(" · ")}
+              >
+                {value == null ? (
+                  <span className={plain}>{text}</span>
+                ) : (
+                  <Grade
+                    value={value}
+                    grade={item.grade ?? letterGrade(value)}
+                  />
+                )}
+              </a>
+            )}
+          </td>
+        );
+      })}
       {extras.map(([text, target]) => (
         <td key={target} className={"p-0" + above + line}>
           {text && (

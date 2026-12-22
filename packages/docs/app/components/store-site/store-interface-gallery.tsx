@@ -1,5 +1,6 @@
 import { useState } from "react";
 
+import { Highlights } from "./store-highlights";
 import { StoreScreenshot } from "./store-tiles";
 
 export const publisherScreenshot = "Publisher screenshot"; // i18n-ignore: English comparison articles only.
@@ -76,7 +77,7 @@ export function InterfaceGallery({
             {name}
           </span>
         )}
-        {slide.caption}
+        <Highlights text={slide.caption} />
         {slide.source && (
           <>
             {" "}

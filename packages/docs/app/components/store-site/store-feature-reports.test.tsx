@@ -5,13 +5,12 @@ import { readFileSync } from "node:fs";
 import { fireEvent, render, cleanup, within } from "@testing-library/react";
 import { it, expect, afterEach } from "vitest";
 
-import counts from "../../../scripts/store-evidence/community/december/counts.json";
 import readable from "../../../scripts/store-evidence/editors/readable/trials.json";
 import saves from "../../../scripts/store-evidence/editors/save/results.json";
 import designImports from "../../../scripts/store-evidence/fig-import/results.json";
 import designExports from "../../../scripts/store-evidence/figexports/chart-input.json";
 import { alternatives } from "./store-alternatives-data";
-import { feedbackFor } from "./store-community-data";
+import { feedbackFor, pilotIds } from "./store-community-data";
 import { TimingChart, BoardSamples } from "./store-editor-timing";
 import { groupReport } from "./store-group-report-data";
 import { FeatureReport } from "./store-photo-report";
@@ -131,129 +130,67 @@ async function showFeedback(...names: string[]) {
     </>,
   );
 }
-const samples = {
-  PhotoCraft: "photocraft",
-  Photoshop: "photoshop",
-  Compositor: "compositor",
-  FigCraft: "figcraft",
-  Figma: "figma",
-  OpenPencil: "openpencil",
-  Miro: "miro",
-  Excalidraw: "excalidraw",
-  "Mermaid Live Editor": "mermaid",
-  "VS Code": "vscode",
-  "VS Code (OSS)": "code-server",
-  Lapce: "lapce",
-  CodeEdit: "codeedit",
-  Zed: "zed",
-} as const;
-const anchors: Record<string, string> = {
-  hn: "hacker-news",
-  reddit: "reddit",
-  github: "github",
-  trustpilot: "trustpilot",
-  youtube: "youtube",
-  bluesky: "bluesky",
-  osd: "open-source-design",
-};
-it.each(Object.entries(samples))(
-  "pools %s reports and links to each contributing source",
-  async (name, id) => {
+const totalFor = (name: string) =>
+  feedbackFor(undefined, name)
+    ?.sources.flatMap(({ counts }) => counts)
+    .reduce((a, b) => a + b, 0) ?? 0;
+const products = Object.keys(pilotIds);
+// oracle-change: One bar and one count replace the three counts and per-source links.
+it.each(products.filter((name) => totalFor(name) >= 20))(
+  "shows one bar and one count for %s",
+  async (name) => {
     const { container: card } = await showFeedback(name);
-    // oracle-change: One block holds the count bar, what users love and what they miss.
-    const headings = within(card)
-      .queryAllByRole("heading", { level: 4 })
-      .map((heading) => heading.textContent);
-    expect(headings).toEqual(
-      name === "CodeEdit" ? [] : ["Users love", "Users miss"],
+    expect(within(card).getByRole("img").getAttribute("aria-label")).toMatch(
+      /^\d+ positive, \d+ mixed, \d+ negative$/,
     );
-    {
-      const sources = counts[id];
-      const links = Array.from(card.querySelectorAll("a"), (link) =>
-        link.href.split("/community/december/").at(-1),
-      );
-      expect(links).toEqual(
-        Object.keys(sources).map((key) => id + ".md#" + anchors[key]),
-      );
-      // oracle-change: The chart covers the same sources as the grade: 40 or more
-      // reports and no support threads. With none, it shows every report.
-      const graded = Object.entries<number[]>(sources).filter(
-        ([key, n]) => key !== "github" && n.reduce((a, b) => a + b, 0) >= 40,
-      );
-      const values = graded.length
-        ? graded.map(([, n]) => n)
-        : Object.values<number[]>(sources);
-      const total = values.flat().reduce((a, b) => a + b, 0);
-      expect(
-        within(card).getByText(
-          total ? total + " reports" : "No firsthand reports",
-        ),
-      ).toBeTruthy();
-      if (!total) return;
-      for (const [i, label] of ["Positive", "Mixed", "Negative"].entries()) {
-        const count = values.reduce((sum, source) => sum + (source[i] ?? 0), 0);
-        expect(within(card).getByText(count + " " + label)).toBeTruthy();
-      }
-    }
+    expect(within(card).getByText(totalFor(name) + " reports")).toBeTruthy();
+    for (const { label } of feedbackFor(undefined, name)?.sources ?? [])
+      expect(card.textContent).toContain(label);
   },
 );
-it("checks figcraft community evidence", async () => {
-  const view = await showFeedback("FigCraft");
+it.each(products.filter((name) => totalFor(name) < 20))(
+  "shows no bar for %s",
+  async (name) => {
+    const { container: card } = await showFeedback(name);
+    expect(within(card).queryByRole("img")).toBeNull();
+    expect(
+      within(card).getByText(/^(\d+ reports?|Not enough reviews yet)$/),
+    ).toBeTruthy();
+  },
+);
+
+it("counts bug reports and support posts apart from user feedback", async () => {
+  const { currentReports, feedbackSummary, benchmarkFeedback } =
+    await import("./store-community-data");
+  const reports = currentReports({
+    name: "Example",
+    sources: [
+      { label: "GitHub Issues", counts: [0, 0, 40] },
+      { label: "Adobe Community", counts: [0, 1, 0] },
+      { label: "Hacker News", counts: [20, 10, 10] },
+      { label: "Bluesky", counts: [0, 0, 3] },
+    ],
+    bugReports: { Reddit: 66 },
+  });
+  expect(feedbackSummary(reports)).toEqual({
+    counts: [20, 10, 13],
+    text: "43 reports",
+    plus: "plus 66 reports from app makers’ own communities on Reddit, 40 bug reports on GitHub and 1 support post on Adobe Community, which we don’t score",
+  });
+  expect(benchmarkFeedback(reports.sources)).toEqual({ total: 40, score: 63 });
   expect(
-    view.getByRole("link", {
-      name: /FigCraft · Reddit · 15 Positive, 5 Mixed, 5 Negative/,
-    }),
-  ).toBeTruthy();
-  expect(
-    view
-      .getByRole("link", {
-        name: /FigCraft · YouTube · 1 Positive, 4 Mixed, 0 Negative/,
-      })
-      .getAttribute("href"),
-  ).toContain("figcraft.md#youtube");
-  expect(
-    view
-      .getByRole("link", {
-        name: /FigCraft · Bluesky · 1 Positive, 0 Mixed, 0 Negative/,
-      })
-      .getAttribute("href"),
-  ).toContain("figcraft.md#bluesky");
+    benchmarkFeedback([
+      { label: "Hacker News", counts: [40, 0, 0], graded: false },
+    ]).score,
+  ).toBeNull();
 });
 
-it("checks vs-code community evidence", async () => {
-  const view = await showFeedback("CodeEdit", "Zed");
-  expect(view.getByText("No firsthand reports")).toBeTruthy();
-  expect(
-    view.getByRole("link", {
-      name: /Zed · Reddit · 12 Positive, 17 Mixed, 20 Negative/,
-    }),
-  ).toBeTruthy();
-});
-
-it("checks photocraft community evidence", async () => {
-  const view = await showFeedback("PhotoCraft", "Photoshop");
-  expect(
-    view.getByRole("link", {
-      name: /PhotoCraft · Reddit · 30 Positive, 19 Mixed, 28 Negative/,
-    }),
-  ).toBeTruthy();
-  // oracle-change: Reviews link the method once, below the last product.
+it("links the feedback method once, below the last product", async () => {
   const { FeedbackMethod } = await import("./store-community");
   const method = render(<FeedbackMethod />);
   expect(
     method.getByText("Methodology and sources").getAttribute("href"),
   ).toContain("/community/december/README.md");
-  expect(view.queryByText(/66 of (?:the )?77 Reddit reports/)).toBeNull();
-  expect(
-    view.getByRole("link", {
-      name: /PhotoCraft · Hacker News · 17 Positive, 3 Mixed, 8 Negative/,
-    }),
-  ).toBeTruthy();
-  expect(
-    view.getByRole("link", {
-      name: /Photoshop · Reddit · 25 Positive, 3 Mixed, 13 Negative/,
-    }),
-  ).toBeTruthy();
 });
 
 it("keeps two-editor text navigation out of other editor comparisons", async () => {
@@ -575,16 +512,6 @@ it("keeps both importers and their pixel differences visible for each design", a
     view.getByRole("button", { name: "Shield" }).getAttribute("aria-pressed"),
   ).toBe("true");
 });
-it("leaves small samples unscored and gives mixed reports half weight", async () => {
-  const { sentimentIndex } = await import("./store-community");
-  expect(sentimentIndex("openpencil").score).toBeNull();
-  expect(sentimentIndex("compositor").score).toBeNull();
-  // oracle-change: FigCraft has 25 Reddit, five YouTube and one Bluesky report. The editorial review stays separate.
-  expect(sentimentIndex("figcraft")).toMatchObject({ total: 31, score: 69 });
-  expect(sentimentIndex("openpencil").total).toBe(2);
-  expect(sentimentIndex("figma")).toMatchObject({ total: 133, score: 36 });
-});
-
 it.each(["lightroom", "illustrator", "tldraw"])(
   "starts %s switching questions closed",
   async (slug) => {
