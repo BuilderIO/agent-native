@@ -286,7 +286,7 @@ export const abletonLiveAlternatives: AlternativesGuide = {
   },
   compatibility: {
     heading: "Can I finish my Live projects in another app?",
-    body: "**Not as Live Sets.** openDAW and Helio don’t open .als files. What travels well is sound and notes. Export each track from Live as audio with the same starting point, export the melodies you still want to change as MIDI, and keep the Live Set safe. You’ll lose the instruments, effects and scene grid, so finish what’s nearly done and start the next song in the new app.",
+    body: "**Not as Live Sets.** openDAW and Helio don’t open .als files. Keep the Live Set. For openDAW, export audio tracks with the same starting point. For either app, export editable melodies as MIDI. Neither route preserves Live’s instruments, effects controls or scene grid. We haven’t tried a full move from Live.",
     evidence: {
       label: "Exporting from Ableton Live",
       href: "https://www.ableton.com/en/manual/managing-files-and-sets/",
