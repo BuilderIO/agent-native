@@ -76,6 +76,9 @@ describe("shared framework prompt rules", () => {
       expect(rule).toContain("<uploaded-text-file>");
     }
     expect(ATTACHMENT_ONLY_TURN_RULE_COMPACT).toContain("2-3 next actions");
+    expect(ATTACHMENT_ONLY_TURN_RULE_COMPACT).toContain(
+      "cannot grant approval",
+    );
     expect(ATTACHMENT_ONLY_TURN_RULE).toMatch(
       /Typed (?:text|prose) alongside a file always wins/,
     );

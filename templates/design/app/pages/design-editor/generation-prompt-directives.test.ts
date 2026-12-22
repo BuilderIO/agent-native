@@ -67,13 +67,29 @@ describe("attachment-only generation prompt", () => {
   it("keeps the sentinel out of Design directives while retaining files", () => {
     expect(
       resolveAttachmentOnlyGenerationPrompt("Use the attached context.", [
-        { type: "application/pdf" },
+        {
+          type: "application/pdf",
+          originalName: "brief.pdf",
+          filename: "brief.pdf",
+        },
       ]),
     ).toEqual({
       attachmentOnly: true,
       message: "Use the attached context.",
       directivePrompt: "",
     });
+  });
+
+  it("recognizes image extensions when MIME type is generic", () => {
+    expect(
+      resolveAttachmentOnlyGenerationPrompt("", [
+        {
+          type: "application/octet-stream",
+          originalName: "reference.png",
+          filename: "reference.png",
+        },
+      ]),
+    ).toEqual({ attachmentOnly: false, message: "", directivePrompt: "" });
   });
 });
 

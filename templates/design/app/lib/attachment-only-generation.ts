@@ -1,21 +1,25 @@
 import { ATTACHMENT_ONLY_MESSAGE } from "@agent-native/core/shared";
 
 import type { UploadedFile } from "@/components/editor/PromptDialog";
+import { isVisualImageAttachment } from "@/lib/chat-image-attachments";
 
 export { ATTACHMENT_ONLY_MESSAGE };
 
+type AttachmentOnlyFile = Pick<UploadedFile, "type"> &
+  Partial<Pick<UploadedFile, "originalName" | "filename">>;
+
 export function isAttachmentOnlyGeneration(
   prompt: string | undefined,
-  files: readonly Pick<UploadedFile, "type">[],
+  files: readonly AttachmentOnlyFile[],
 ): boolean {
   const trimmedPrompt = prompt?.trim();
   if (trimmedPrompt && trimmedPrompt !== ATTACHMENT_ONLY_MESSAGE) return false;
-  return files.some((file) => !file.type.startsWith("image/"));
+  return files.some((file) => !isVisualImageAttachment(file));
 }
 
 export function resolveAttachmentOnlyGenerationPrompt(
   prompt: string,
-  files: readonly Pick<UploadedFile, "type">[],
+  files: readonly AttachmentOnlyFile[],
 ) {
   const attachmentOnly = isAttachmentOnlyGeneration(prompt, files);
   return {

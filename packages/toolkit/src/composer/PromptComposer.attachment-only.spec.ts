@@ -13,23 +13,32 @@ function submit(file: File, text: string) {
 }
 
 describe("a file with no typed request, for a host that extracts uploads", () => {
-  it.each(["pasted-text-example.txt", "prompt.txt"])(
-    "sends the shared attachment-only message with %s",
-    async (name) => {
-      const file = new File(["Build a pricing page"], name, {
-        type: "text/plain",
-      });
-      const read = vi.spyOn(file, "text");
-      const result = await submit(file, "");
-      expect(result).toEqual({ text: ATTACHMENT_ONLY_MESSAGE, files: [file] });
-      expect(result.files[0]).toBe(file);
-      expect(read).not.toHaveBeenCalled();
-    },
-  );
+  it("sends the shared attachment-only message with a document", async () => {
+    const name = "prompt.txt";
+
+    const file = new File(["Build a pricing page"], name, {
+      type: "text/plain",
+    });
+    const read = vi.spyOn(file, "text");
+    const result = await submit(file, "");
+    expect(result).toEqual({ text: ATTACHMENT_ONLY_MESSAGE, files: [file] });
+    expect(result.files[0]).toBe(file);
+    expect(read).not.toHaveBeenCalled();
+  });
+
+  it("does not classify a generic-MIME image as an attachment-only text request", async () => {
+    const file = new File(["image bytes"], "photo.png", {
+      type: "application/octet-stream",
+    });
+    await expect(submit(file, "")).resolves.toEqual({
+      text: "",
+      files: [file],
+    });
+  });
 
   it("leaves typed text as the whole request", async () => {
-    const file = new File(["Pasted notes"], "pasted-text-example.txt", {
-      type: "text/plain",
+    const file = new File(["Pasted notes"], "brief.pdf", {
+      type: "application/pdf",
     });
     await expect(submit(file, "Review")).resolves.toEqual({
       text: "Review",

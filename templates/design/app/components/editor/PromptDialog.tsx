@@ -2,6 +2,7 @@ import { trackEvent } from "@agent-native/core/client/analytics";
 import { appApiPath } from "@agent-native/core/client/api-path";
 import { useT } from "@agent-native/core/client/i18n";
 import { useOrg } from "@agent-native/core/client/org";
+import { ATTACHMENT_ONLY_MESSAGE } from "@agent-native/core/shared";
 import {
   type AgentChatContextItem,
   type ComposerContextMenuItem,
@@ -529,7 +530,12 @@ export default function PromptPopover({
       options: PromptComposerSubmitOptions,
     ) => {
       if (submittingRef.current) return;
-      const recoveryText = inline ? (draftTextRef.current ?? text) : text;
+      const recoveryText =
+        text === ATTACHMENT_ONLY_MESSAGE && files.length > 0
+          ? ""
+          : inline
+            ? (draftTextRef.current ?? text)
+            : text;
       const submissionScope = recoveryScope;
       submittingRef.current = true;
       setSubmitting(true);

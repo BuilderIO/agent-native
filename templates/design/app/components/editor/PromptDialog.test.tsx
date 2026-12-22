@@ -622,6 +622,25 @@ describe("PromptPopover inline home", () => {
     );
   });
 
+  it("does not restore the generated sentinel after a file-only submit fails", async () => {
+    const onSubmit = vi.fn().mockRejectedValue(new Error("submit failed"));
+    await renderPopover({ onSubmit });
+    const file = new File(["%PDF"], "brief.pdf", { type: "application/pdf" });
+
+    await act(async () => {
+      await expect(
+        mockComposer.current!.onSubmit(
+          "Use the attached context.",
+          [file],
+          [],
+          {},
+        ),
+      ).rejects.toThrow("submit failed");
+    });
+
+    expect(mockComposer.current?.initialText).toBe("");
+  });
+
   it("rejects a combined over-limit selection before uploading attached batches", async () => {
     const onSubmit = vi.fn();
     const beforeSubmitContext = vi.fn();

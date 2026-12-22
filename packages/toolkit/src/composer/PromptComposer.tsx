@@ -465,6 +465,13 @@ export function createChatAttachmentAdapter(
   ]);
 }
 
+function isImageAttachmentFile(file: File): boolean {
+  const type = file.type.split(";", 1)[0]?.trim().toLowerCase() ?? "";
+  if (type.startsWith("image/svg")) return false;
+  if (type.startsWith("image/")) return true;
+  return /\.(?:avif|bmp|gif|jpe?g|png|tiff?|webp)$/i.test(file.name);
+}
+
 function isInlineableTextFile(file: File): boolean {
   if (file.type.startsWith("text/")) return true;
   if (
@@ -542,10 +549,6 @@ export async function buildPromptComposerSubmission(options: {
     if ("file" in a && a.file instanceof File) {
       const file = a.file;
       if (isPastedTextAttachmentName(file.name)) {
-        if (options.inlineTextAttachments === false) {
-          files.push(file);
-          continue;
-        }
         try {
           const text = await file.text();
           pastedTextBlocks.push(text);
@@ -581,7 +584,7 @@ export async function buildPromptComposerSubmission(options: {
   const attachmentOnlyText =
     options.inlineTextAttachments === false &&
     !rawText.trim() &&
-    files.some((file) => !file.type.startsWith("image/"));
+    files.some((file) => !isImageAttachmentFile(file));
 
   return {
     text: attachmentOnlyText

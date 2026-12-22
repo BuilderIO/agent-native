@@ -11,7 +11,11 @@ import { DESIGN_MUTATION_REQUIRED_DIRECTIVE } from "@shared/mutation-turn";
 import { hasSpecifiedDesignPrompt } from "@shared/specified-design-prompt";
 
 import type { UploadedFile } from "@/components/editor/PromptDialog";
-import { agentChatContentFromImages } from "@/lib/chat-image-attachments";
+import {
+  agentChatContentFromImages,
+  isVisualImageAttachment,
+} from "@/lib/chat-image-attachments";
+import { MAX_TOTAL_EXTRACTED_TEXT_CHARS } from "@/lib/upload-limits";
 
 import {
   INTAKE_QUESTION_TOPIC_LABELS,
@@ -34,20 +38,26 @@ export function formatUploadedFileContext(files: UploadedFile[]): string {
     `The user uploaded ${files.length} file(s) for context:`,
   ];
 
+  let remainingChars = MAX_TOTAL_EXTRACTED_TEXT_CHARS;
   files.forEach((file, index) => {
     lines.push(
       `${index + 1}. ${file.originalName} (${file.type}, ${(file.size / 1024).toFixed(1)}KB) at path: ${file.path}`,
     );
-    const text = file.textContent?.trim();
-    if (text || file.textTruncated) {
-      lines.push(
-        `Extracted text${file.textTruncated ? " (truncated)" : ""}:\n${text}`,
-      );
-      if (file.textTruncated) {
+    const extracted = file.textContent?.trim() ?? "";
+    const text = extracted.slice(0, remainingChars);
+    remainingChars -= text.length;
+    const truncated = file.textTruncated || text.length < extracted.length;
+    if (text || (!extracted && file.textTruncated)) {
+      lines.push(`Extracted text${truncated ? " (truncated)" : ""}:\n${text}`);
+      if (truncated) {
         lines.push(
           `Only the first ${text?.length ?? 0} characters were extracted and the rest of this file was not read; say so rather than guessing at it.`,
         );
       }
+    } else if (extracted) {
+      lines.push(
+        "Extracted text: omitted (the other files used up the space for attached text); say so rather than guessing at its contents.",
+      );
     } else if (file.textUnreadable) {
       lines.push(
         "Extracted text: unavailable (the file's text could not be read); say so rather than guessing at its contents.",
@@ -56,7 +66,7 @@ export function formatUploadedFileContext(files: UploadedFile[]): string {
       lines.push(
         "Extracted text: unavailable (this file format was not extracted); say so rather than guessing at its contents.",
       );
-    } else if (!file.type.startsWith("image/")) {
+    } else if (!isVisualImageAttachment(file)) {
       lines.push(
         "Extracted text: none (the file is empty or has no extractable text); say so rather than guessing at its contents.",
       );

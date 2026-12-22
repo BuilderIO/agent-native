@@ -104,7 +104,7 @@ describe("buildPromptComposerSubmission", () => {
       return [{ file, name: file.name, id: "paste", type: "document" }];
     }
 
-    it("uses the shared attachment-only message when a host extracts uploads", async () => {
+    it("keeps pasted text as the request when a host extracts uploads", async () => {
       const file = pastedFile();
       const read = vi.spyOn(file, "text");
       const result = await buildPromptComposerSubmission({
@@ -112,20 +112,18 @@ describe("buildPromptComposerSubmission", () => {
         inlineTextAttachments: false,
         attachments: attachmentOf(file),
       });
-      expect(result).toEqual({ text: ATTACHMENT_ONLY_MESSAGE, files: [file] });
-      expect(result.files[0]).toBe(file);
-      expect(read).not.toHaveBeenCalled();
+      expect(result).toEqual({ text: "Pasted notes", files: [] });
+      expect(read).toHaveBeenCalledOnce();
+      expect(result.text).not.toContain(ATTACHMENT_ONLY_MESSAGE);
     });
 
-    it("leaves typed text as the whole request when the host extracts uploads", async () => {
-      const file = pastedFile();
+    it("keeps typed text and pasted content when the host extracts uploads", async () => {
       const result = await buildPromptComposerSubmission({
         text: "Review",
         inlineTextAttachments: false,
-        attachments: attachmentOf(file),
+        attachments: attachmentOf(pastedFile()),
       });
-      expect(result).toEqual({ text: "Review", files: [file] });
-      expect(result.text).not.toContain("Pasted notes");
+      expect(result).toEqual({ text: "Review\n\nPasted notes", files: [] });
     });
 
     it("keeps default-inline pasted text as the request", async () => {
