@@ -45,13 +45,10 @@ import {
   recordingEmbedProvider,
 } from "../../shared/embed-provider.js";
 import { isLoomRecordingSource } from "../../shared/loom.js";
-import {
-  normalizeTranscriptSegments,
-  parseTranscriptSegments,
-  storedSegmentsUnreadable,
-} from "../../shared/transcript-segments.js";
+import { storedSegmentsUnreadable } from "../../shared/transcript-segments.js";
 import { resolveTranscriptPresentation } from "../../shared/transcript-status.js";
 import { getDb, schema } from "../db/index.js";
+import { playbackTranscript } from "./playback-transcript.js";
 import { buildAgentEditedTimeline } from "./agent-edited-timeline.js";
 import {
   openAgentFrameRange,
@@ -591,6 +588,7 @@ export async function canReadAppActivityEvents(
 export async function loadAgentTranscript(
   recordingId: string,
   durationMs: number,
+  editsJson: string | null | undefined,
 ) {
   const [transcript] = await getDb()
     .select()
@@ -598,11 +596,11 @@ export async function loadAgentTranscript(
     .where(eq(schema.recordingTranscripts.recordingId, recordingId))
     .limit(1);
 
-  const normalized = normalizeTranscriptSegments({
-    segments: parseTranscriptSegments(transcript?.segmentsJson),
-    fullText: transcript?.fullText,
+  const { segments: normalized } = playbackTranscript(
+    transcript,
     durationMs,
-  });
+    editsJson,
+  );
   const presentation = resolveTranscriptPresentation(transcript);
 
   return {

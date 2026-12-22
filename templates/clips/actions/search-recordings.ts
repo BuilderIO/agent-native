@@ -14,6 +14,7 @@ import {
 } from "drizzle-orm";
 import { z } from "zod";
 
+import { getExcludedRanges, parseEdits } from "../app/lib/timestamp-mapping.js";
 import { getDb, schema } from "../server/db/index.js";
 import {
   recordingSearchIndex,
@@ -297,13 +298,22 @@ export default defineAction({
           )
           .limit(args.limit));
 
+    // Both search indexes describe the original transcript. Even a match
+    // without a snippet confirms the query, so omit it for shared cuts.
+    const canSearchSource = (row: {
+      ownerEmail: string | null;
+      editsJson: string | null;
+    }) =>
+      (viewerEmail && row.ownerEmail?.trim().toLowerCase() === viewerEmail) ||
+      !getExcludedRanges(parseEdits(row.editsJson)).length;
     const transcriptColumns = {
+      editsJson: schema.recordings.editsJson,
       recordingId: schema.recordingTranscripts.recordingId,
       fullText: schema.recordingTranscripts.fullText,
       segmentsJson: schema.recordingTranscripts.segmentsJson,
       ...recordingColumns,
     };
-    const transcriptRows = await (transcriptSearch
+    const sourceRows = await (transcriptSearch
       ? db
           .select(transcriptColumns)
           .from(schema.recordingTranscripts)
@@ -340,6 +350,7 @@ export default defineAction({
           )
           .limit(args.limit));
 
+    const transcriptRows = sourceRows.filter(canSearchSource);
     const commentRows = await db
       .select({
         recordingId: reviewComments.resourceId,
@@ -503,7 +514,7 @@ export default defineAction({
       const meaning = await meaningPending;
       semanticSearch = meaning.status;
       const [recordingHits, transcriptHits] = meaning.hits;
-      const [recordingVisible, transcriptVisible] = await Promise.all([
+      const [recordingVisible, sourceVisible] = await Promise.all([
         recordingHits.length
           ? db
               .select(recordingColumns)
@@ -521,7 +532,10 @@ export default defineAction({
           : [],
         transcriptHits.length
           ? db
-              .select(recordingColumns)
+              .select({
+                ...recordingColumns,
+                editsJson: schema.recordings.editsJson,
+              })
               .from(schema.recordings)
               .where(
                 and(
@@ -536,6 +550,7 @@ export default defineAction({
               )
           : [],
       ]);
+      const transcriptVisible = sourceVisible.filter(canSearchSource);
       meaningRows.push(...recordingVisible, ...transcriptVisible);
       const recordingVisibleIds = new Set(recordingVisible.map((r) => r.id));
       const transcriptVisibleIds = new Set(transcriptVisible.map((r) => r.id));

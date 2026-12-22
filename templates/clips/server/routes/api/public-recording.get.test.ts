@@ -135,14 +135,6 @@ vi.mock("../../../shared/agent-context.js", () => ({
   CLIPS_AGENT_ACCESS_PARAM: "agent_access",
 }));
 
-vi.mock("../../../shared/transcript-segments.js", async (importOriginal) => ({
-  ...(await importOriginal<
-    typeof import("../../../shared/transcript-segments.js")
-  >()),
-  normalizeTranscriptSegments: vi.fn(() => []),
-  parseTranscriptSegments: vi.fn(() => []),
-}));
-
 import handler from "./public-recording.get";
 
 function createDbWithSelectResults(results: unknown[][]) {
@@ -543,6 +535,35 @@ describe("/api/public-recording route", () => {
       resourceId: "rec-1:password-scoped",
     });
   });
+
+  it.each([true, false])(
+    "omits cut captions and download controls for viewers (downloads=%s)",
+    async (enableDownloads) => {
+      const recording = makeRecording({
+        enableDownloads,
+        editsJson: JSON.stringify({
+          trims: [{ startMs: 1000, endMs: 2000, excluded: true }],
+        }),
+      });
+      const kept = { startMs: 0, endMs: 1000, text: "before" };
+      const transcript = {
+        status: "ready",
+        fullText: "before marker",
+        segmentsJson: JSON.stringify([
+          kept,
+          { startMs: 900, endMs: 2100, text: "marker" },
+        ]),
+      };
+      mockGetDb.mockReturnValue(
+        createDbWithSelectResults([[recording], [transcript], [], []]),
+      );
+      const result = await handler({ setCookies: [] } as any);
+      expect(result).toMatchObject({
+        recording: { enableDownloads: false },
+        transcript: { fullText: "before", segments: [kept] },
+      });
+    },
+  );
 
   it("keeps static and animated thumbnails behind the same-origin proxy", async () => {
     const event = { setCookies: [] as unknown[] };
