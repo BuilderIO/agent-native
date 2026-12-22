@@ -179,7 +179,7 @@ export const appsGuides: Partial<Record<string, Reading>> = {
     ],
   },
   superhuman: {
-    lead: "If you use Superhuman’s Split Inbox for Gmail, **try the open-source Mail template**. It turns labels and saved filters into tabs. The hosted app may organize messages differently. Keep Superhuman if you also need Microsoft 365 mail in the same app.",
+    lead: "If you use Superhuman’s Split Inbox for Gmail, **try Agent-Native Mail**. It turns any search into a tab. Keep Superhuman if you also need Microsoft 365 mail in the same app.",
     options: {
       mail: {
         fit: "Organize Gmail with tabs and keyboard shortcuts.",
@@ -191,14 +191,14 @@ export const appsGuides: Partial<Record<string, Reading>> = {
       {
         title: "Which messages should come first?", // i18n-ignore: English editorial edition only.
         detail:
-          "Turn on “Split inbox into tabs” in Mail. Find the same request, newsletter and receipt in both apps. Which tabs or splits contain each one? Archive the newsletter by keyboard in each app and check which message comes next. Try the Priority Inbox mod afterward if you want a different order. In our local example, one invoice matched both a label and a saved filter.",
+          "Add a split in Mail for each kind of message you want apart. Find the same request, newsletter and receipt in both apps. Which tabs or splits contain each one? Archive the newsletter by keyboard in each app and check which message comes next. Try the Priority Inbox mod afterward if you want a different order.",
         label: "How Superhuman’s default splits work", // i18n-ignore: English editorial edition only.
         url: "https://help.superhuman.com/hc/en-us/articles/46005619081101-Default-Split-Inbox",
       },
     ],
   },
   gmail: {
-    lead: "The open-source Agent-Native Mail template lets you search several Gmail accounts together while keeping your addresses. This guide covers the template. The hosted app may offer different search options.",
+    lead: "Agent-Native Mail works on top of your Gmail account and keeps your address. It shows one account at a time.",
     options: {
       mail: {
         fit: "Keep the conversation beside your reply.",
@@ -217,7 +217,7 @@ export const appsGuides: Partial<Record<string, Reading>> = {
       {
         title: "Where does archived mail go?", // i18n-ignore: English editorial edition only.
         detail:
-          "Our sample invitation showed sender and recipient details. To check archiving with your account, archive a labeled thread in Mail. In Gmail, look for it in All Mail with the label intact and confirm it’s gone from Inbox.",
+          "To check archiving with your account, archive a labeled thread in Mail. In Gmail, look for it in All Mail with the label intact and confirm it’s gone from Inbox.",
         label: "How Gmail handles archived messages", // i18n-ignore: English editorial edition only.
         url: "https://support.google.com/mail/answer/6576?hl=en",
       },
@@ -243,7 +243,7 @@ export const appsGuides: Partial<Record<string, Reading>> = {
     ],
   },
   "google-calendar": {
-    lead: "The open-source Agent-Native Calendar template connects to Google Calendar. This guide covers its scheduling rules. If you use the hosted app, check which calendars block bookings before you share a link.",
+    lead: "Agent-Native Calendar works on top of Google Calendar and adds booking links. Check which calendars block a booking before you share one.",
     options: {
       calendar: {
         fit: "Plan around a busy week.",
@@ -262,7 +262,7 @@ export const appsGuides: Partial<Record<string, Reading>> = {
       {
         title: "Can guests book over a personal event?", // i18n-ignore: English editorial edition only.
         detail:
-          "Google checks the calendars you select for conflicts. Agent-Native’s booking links check primary Google calendars by default. Before sharing either link, mark a slot busy on a secondary calendar, then open both links as a guest. If the slot still appears, guests could book over it. We tested search with sample events only.",
+          "Both let you choose the calendars that block a booking. Mark a slot busy, then open your link as a guest to check. If the slot still appears, guests could book over it.",
         label: "Google’s conflict settings", // i18n-ignore: English editorial edition only.
         url: "https://support.google.com/calendar/answer/16287054?hl=en",
       },

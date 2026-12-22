@@ -64,7 +64,7 @@ export const methodSections: MethodSection[] = [
       {
         topic: "Active development · 10%",
         explanation:
-          "For Chrome we count weeks with stable Mac release announcements. For public repositories we count weeks with commits. One commit counts as much as a hundred in a week. Nine active weeks out of 12 earn 75 points. Archived projects score zero. We count the whole default branch, including automated work. Our Mail, Calendar and Clips guides show the same activity because those apps share a repository.",
+          "For Chrome we count weeks with stable Mac release announcements. For public repositories we count weeks with commits. One commit counts as much as a hundred in a week. Nine active weeks out of 12 earn 75 points. Archived projects score zero. We count the whole default branch, including automated work. Our Clips guide shows activity for the whole repository that holds it. Mail and Calendar have no public repository, so we don’t grade their activity.",
         sources: [
           ["Project mapping", evidence + "activity/repos.json"],
           ["GitHub queries", evidence + "activity/collect.mjs"],

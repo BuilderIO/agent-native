@@ -36,8 +36,8 @@
   },
   "Agent-Native Calendar": {
     "label": "Free",
-    "note": "The open-source Calendar app connects to Google Calendar. Hosting and AI provider charges may apply.",
-    "url": "https://www.agent-native.com/docs/template-calendar/"
+    "note": "Free, with no paid plans or upgrades in the app. AI features need an AI account.",
+    "url": "https://www.agent-native.com/apps/store/calendar/"
   },
   "Agent-Native Clips": {
     "label": "Free",
@@ -46,8 +46,8 @@
   },
   "Agent-Native Mail": {
     "label": "Free",
-    "note": "Free open-source Gmail client. Your AI provider may charge separately for model usage.",
-    "url": "https://www.agent-native.com/apps/mail/"
+    "note": "Free, with no paid plans or upgrades in the app. AI features need an AI account.",
+    "url": "https://www.agent-native.com/apps/store/mail/"
   },
   "Amplitude": {
     "label": "Free tier",

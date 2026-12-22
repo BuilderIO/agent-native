@@ -151,12 +151,12 @@ export const appsTables: Record<string, NonNullable<Reading["comparison"]>> = {
     rows: [
       [
         "Choose an inbox",
-        "Pin a label or save a filter. A conversation can appear in both tabs.",
+        "Turn any search into a split",
         "Open a specific Split Inbox, such as Important",
       ],
       [
         "Separate newsletters",
-        "Give a newsletter label its own tab",
+        "Turn a search for newsletters into a split",
         "Give newsletters their own split",
       ],
       [
@@ -231,7 +231,7 @@ export const appsTables: Record<string, NonNullable<Reading["comparison"]>> = {
       ],
       [
         "Avoid double bookings",
-        "Booking links check primary Google calendars by default",
+        "Choose which calendars block a booking",
         "Choose which calendars to check for booking conflicts",
       ],
     ],

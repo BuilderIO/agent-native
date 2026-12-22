@@ -263,16 +263,10 @@ export const appsQuestions: Record<string, Question[]> = {
   ],
   superhuman: [
     [
-      "Does an open count mean someone read my email?",
-      "**An open in the Mail template means the tracking image was requested.** Image blocking can hide a read, and automated requests can count as opens or clicks. Check the totals below the sent message. Ask for a reply if you need confirmation.",
-      "How Agent-Native Mail records opens and clicks",
-      "https://github.com/BuilderIO/agent-native/blob/8053be697a781990d965b99998e1e2a1ed086ac8/templates/mail/server/lib/email-tracking.ts#L84-L118",
-    ],
-    [
       "Can I search both Gmail inboxes at once in Agent-Native Mail?",
-      "**Yes, in the open-source Mail template.** Leave both inboxes checked under Accounts. Type the sender’s address in the search bar and press Enter. Before replying, check which address you’re sending from.",
-      "How Mail submits a search",
-      "https://github.com/BuilderIO/agent-native/blob/ba8ae9568069da3ef9a730ed445c408920cb4a9b/templates/mail/app/components/layout/SearchBar.tsx#L284-L297",
+      "**No.** Agent-Native Mail shows and searches one account at a time. Switch accounts and search again.",
+      "About Agent-Native Mail",
+      "/apps/store/mail/",
     ],
     [
       "Does Mail’s Unanswered questions mod replace Superhuman’s Remind Me?",
@@ -283,20 +277,20 @@ export const appsQuestions: Record<string, Question[]> = {
     [
       "Which shortcuts can I use to clear my inbox in Agent-Native Mail?",
       "**Use J and K to move between threads.** Press E to archive, R to reply or C to start a new message.",
-      "Mail’s keyboard shortcuts",
-      "https://github.com/BuilderIO/agent-native/tree/main/templates/mail#features",
+      "About Agent-Native Mail",
+      "/apps/store/mail/",
     ],
     [
       "Can I have a teammate check a reply before I send it?",
-      "**Queue the draft for review in Mail.** A teammate can check the wording through Slack before you send the message.",
-      "Mail’s draft review options",
-      "https://github.com/BuilderIO/agent-native/tree/main/templates/mail#features",
+      "**Share the draft by link.** Your teammate can comment before you send it.",
+      "About Agent-Native Mail",
+      "/apps/store/mail/",
     ],
     [
       "Can Mail sort newsletters for me as they arrive?",
-      "**Create an auto-triage rule in plain English.** For example, ask Mail to label messages from a particular newsletter and archive them so they skip the inbox.",
-      "Mail’s automatic sorting rules",
-      "https://github.com/BuilderIO/agent-native/tree/main/templates/mail#features",
+      "**Describe the mail in plain words.** Mail shows what matches, and archives it from then on once you approve.",
+      "About Agent-Native Mail",
+      "/apps/store/mail/",
     ],
   ],
   gmail: [
@@ -314,9 +308,9 @@ export const appsQuestions: Record<string, Question[]> = {
     ],
     [
       "Do I need a new email address to use Agent-Native Mail?",
-      "**Keep your existing address.** In the Mail template, connect both Gmail accounts and leave both checked under Accounts. Type at least three characters in the search bar and press Enter without picking a suggestion. In a separate test with simulated inboxes, asking the agent to search both returned an error when one was unavailable. Asking it to search just the working account succeeded.",
-      "How the Mail search action handles errors",
-      "https://github.com/BuilderIO/agent-native/blob/ba8ae9568069da3ef9a730ed445c408920cb4a9b/templates/mail/actions/search-emails.ts#L259-L283",
+      "**Keep your existing address.** Connect your Gmail account and send from it as usual.",
+      "About Agent-Native Mail",
+      "/apps/store/mail/",
     ],
     [
       "Where can I find a message I archived in Gmail?",
@@ -373,20 +367,20 @@ export const appsQuestions: Record<string, Question[]> = {
     [
       "Should I subscribe to an ICS calendar or connect my Google account?",
       "**Connect the account for a calendar you edit.** To follow a school schedule, click + beside Other Calendars in Agent-Native Calendar, choose From URL, paste the school’s ICS feed link and click Add Calendar. Edit events at the source. Changes can take a few minutes to appear.",
-      "How to subscribe to a calendar by URL",
-      "https://github.com/BuilderIO/agent-native/blob/c1660ce0f86150cbca547f63f038046b572691e9/templates/calendar/app/components/calendar/AddCalendarDialog.tsx#L434-L498",
+      "About Agent-Native Calendar",
+      "/apps/store/calendar/",
     ],
     [
       "Can I collect a project brief when someone books a call?",
       "**Add a custom field to your Agent-Native Calendar booking link.** Ask the person booking the call to paste a link to the brief so you can read it before the meeting.",
-      "Agent-Native Calendar booking links",
-      "https://github.com/BuilderIO/agent-native/tree/main/templates/calendar#features",
+      "About Agent-Native Calendar",
+      "/apps/store/calendar/",
     ],
     [
       "Can I see my work and personal schedules in the same week?",
       "**Connect both Google accounts to Agent-Native Calendar.** Overlay them in Week view to see where events overlap without moving them between accounts.",
-      "Calendar’s multi-account views",
-      "https://github.com/BuilderIO/agent-native/tree/main/templates/calendar#features",
+      "About Agent-Native Calendar",
+      "/apps/store/calendar/",
     ],
     [
       "Why can someone book time during an event on my second Google calendar?",

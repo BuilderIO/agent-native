@@ -466,7 +466,7 @@ export function GroupQuickReview({
                     ? activity.label
                     : developmentTitle
                 }
-                href="#development"
+                href={activity ? "#development" : undefined}
                 tone={colors[activity?.grade ?? "—"]}
               >
                 {activity?.grade ?? "—"}

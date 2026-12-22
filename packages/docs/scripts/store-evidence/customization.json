@@ -35,9 +35,9 @@
     "url": "https://developer.adobe.com/lightroom-classic/"
   },
   "Agent-Native Calendar": {
-    "level": "source",
-    "note": "Edit the calendar source to change how guests choose available times on public booking pages.",
-    "url": "https://github.com/BuilderIO/agent-native/tree/main/templates/calendar"
+    "level": "extensions",
+    "note": "Add a mod, such as Focus Blocks or Conflict Preview, or have your agent make one.",
+    "url": "https://www.agent-native.com/apps/mods/?app=calendar"
   },
   "Agent-Native Clips": {
     "level": "source",
@@ -45,9 +45,9 @@
     "url": "https://github.com/BuilderIO/agent-native/tree/main/templates/clips"
   },
   "Agent-Native Mail": {
-    "level": "source",
-    "note": "Edit the Gmail client’s source to change inbox navigation or keyboard shortcuts.",
-    "url": "https://github.com/BuilderIO/agent-native/tree/main/templates/mail"
+    "level": "extensions",
+    "note": "Add a mod, such as Priority Inbox or Split Reading Pane, or have your agent make one.",
+    "url": "https://www.agent-native.com/apps/mods/?app=mail"
   },
   "Amplitude": {
     "level": "extensions",

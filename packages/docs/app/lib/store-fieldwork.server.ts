@@ -144,7 +144,7 @@ const docsNavigation: RecordedTrial = {
 };
 
 type Report = Omit<Fieldwork, "trial" | "additionalTrials"> & {
-  trial: RecordedTrial;
+  trial?: RecordedTrial;
   additionalTrials?: RecordedTrial[];
 };
 const reports: Partial<Record<string, Report>> = {
@@ -326,8 +326,8 @@ const reports: Partial<Record<string, Report>> = {
         {
           name: "Permanent redaction",
           id: "permanent-redaction",
-          values: ["verified", "verified"],
-          note: "Both provide redaction tools for removing sensitive content before sharing a copy.",
+          values: ["verified", "partial"],
+          note: "Limited in PdfCraft: it removes the marked words but can delete a photo behind them. Compare each page with the original before you share a copy.",
           sources: [
             "https://helpx.adobe.com/acrobat/desktop/protect-documents/redact-pdfs/redacting-sanitizing.html",
             "https://github.com/storytold/pdfcraft#readme",
@@ -3310,50 +3310,35 @@ const reports: Partial<Record<string, Report>> = {
           id: "send-from-gmail",
           values: ["verified", "verified"],
           note: "Agent-Native Mail sends through your existing Gmail account. Your address stays the same.",
-          sources: [
-            "https://support.google.com/mail/answer/2819488?hl=en",
-            "https://github.com/BuilderIO/agent-native/tree/main/templates/mail#features",
-          ],
+          sources: ["https://support.google.com/mail/answer/2819488?hl=en", ""],
         },
         {
           name: "Combined inbox",
           id: "combined-inbox",
-          values: ["verified", "verified"],
-          note: "Gmail’s mobile app offers All inboxes. The open-source Mail template combines multiple Gmail accounts in one inbox.",
-          sources: [
-            "https://support.google.com/mail/answer/6078445?hl=en",
-            "https://github.com/BuilderIO/agent-native/tree/main/templates/mail#features",
-          ],
+          values: ["verified", "missing"],
+          note: "Gmail’s mobile app offers All inboxes. Agent-Native Mail shows one account at a time.",
+          sources: ["https://support.google.com/mail/answer/6078445?hl=en", ""],
         },
         {
           name: "Automatic filing",
           id: "automatic-filing",
           values: ["verified", "verified"],
           note: "Gmail filters use search criteria. Agent-Native Mail takes instructions in plain language to label or archive messages.",
-          sources: [
-            "https://support.google.com/mail/answer/6579?hl=en",
-            "https://github.com/BuilderIO/agent-native/tree/main/templates/mail#features",
-          ],
+          sources: ["https://support.google.com/mail/answer/6579?hl=en", ""],
         },
         {
           name: "Keyboard shortcuts",
           id: "keyboard-shortcuts",
           values: ["verified", "verified"],
           note: "J, K, E and R carry over for navigation, archiving and replies. Enable keyboard shortcuts in Gmail first.",
-          sources: [
-            "https://support.google.com/mail/answer/6594?hl=en",
-            "https://github.com/BuilderIO/agent-native/tree/main/templates/mail#features",
-          ],
+          sources: ["https://support.google.com/mail/answer/6594?hl=en", ""],
         },
         {
           name: "Search across accounts",
           id: "search-across-accounts",
-          values: ["unknown", "verified"],
-          note: "Gmail’s Multiple inboxes setting groups mail by search criteria. We couldn’t verify one web search across two accounts. Search each separately. In Agent-Native Mail, select both inboxes under Accounts and search once. If one account fails to respond, the results may be incomplete.",
-          sources: [
-            "https://support.google.com/mail/answer/9694882?hl=en",
-            "https://github.com/BuilderIO/agent-native/blob/ba8ae9568069da3ef9a730ed445c408920cb4a9b/templates/mail/server/lib/list-inbox-emails.ts#L116-L177",
-          ],
+          values: ["unknown", "missing"],
+          note: "Gmail’s Multiple inboxes setting groups mail by search criteria. We couldn’t verify one web search across two accounts. Agent-Native Mail searches the account you have open.",
+          sources: ["https://support.google.com/mail/answer/9694882?hl=en", ""],
         },
         {
           name: "Thread summaries",
@@ -3362,7 +3347,7 @@ const reports: Partial<Record<string, Report>> = {
           note: "Gmail offers summaries through Gemini on eligible accounts. Agent-Native Mail can summarize the thread you have open.",
           sources: [
             "https://support.google.com/mail/answer/14355636?hl=en",
-            "https://github.com/BuilderIO/agent-native/tree/main/templates/mail#features",
+            "",
           ],
         },
         {
@@ -3370,32 +3355,7 @@ const reports: Partial<Record<string, Report>> = {
           id: "message-labels",
           values: ["verified", "verified"],
           note: "Gmail lets you organize conversations with labels. Agent-Native Mail can apply them as part of a sorting rule.",
-          sources: [
-            "https://support.google.com/mail/answer/118708?hl=en",
-            "https://github.com/BuilderIO/agent-native/tree/main/templates/mail#features",
-          ],
-        },
-      ],
-    },
-    trial: {
-      summary:
-        "We gave the open-source Mail template three messages from the same sender across two simulated inboxes. It returned **two conversations** and kept the unread message with the right account. If an invitation shows only a first name, expand the header to check both addresses.",
-      method:
-        "December 19–20, 2026 · We tested the search action with simulated mailbox responses and checked a sample invitation in the reader separately. No live Gmail accounts were connected.",
-      source: "comms/mail-search.md",
-      runs: [],
-      images: [
-        {
-          app: "Agent-Native Mail",
-          src: "/store-preview/workflows/comms-mail-before.webp",
-          caption:
-            "The invitation shows only the sender’s first name in the isolated Mail reader.",
-        },
-        {
-          app: "Agent-Native Mail",
-          src: "/store-preview/workflows/comms-mail-after.webp",
-          caption:
-            "Expanding the header reveals both addresses and the time of the invitation.",
+          sources: ["https://support.google.com/mail/answer/118708?hl=en", ""],
         },
       ],
     },
@@ -3426,7 +3386,7 @@ const reports: Partial<Record<string, Report>> = {
           note: "Agent-Native Calendar writes events to Google Calendar, so your team can keep its existing calendars.",
           sources: [
             "https://support.google.com/calendar/answer/72143?hl=en",
-            "https://github.com/BuilderIO/agent-native/tree/main/templates/calendar#features",
+            "",
           ],
         },
         {
@@ -3436,7 +3396,7 @@ const reports: Partial<Record<string, Report>> = {
           note: "Google lets you embed a booking page on a website. Agent-Native Calendar provides a public link for each booking page.",
           sources: [
             "https://support.google.com/calendar/answer/11608416?hl=en",
-            "https://github.com/BuilderIO/agent-native/tree/main/templates/calendar#features",
+            "",
           ],
         },
         {
@@ -3446,7 +3406,7 @@ const reports: Partial<Record<string, Report>> = {
           note: "Both let you set a weekly schedule. Check the time zone before sharing a link across offices.",
           sources: [
             "https://support.google.com/calendar/answer/10729749?hl=en",
-            "https://github.com/BuilderIO/agent-native/tree/main/templates/calendar#features",
+            "",
           ],
         },
         {
@@ -3456,17 +3416,17 @@ const reports: Partial<Record<string, Report>> = {
           note: "Both accept custom fields, so you can ask for a project brief when someone books.",
           sources: [
             "https://support.google.com/calendar/answer/10729749?hl=en",
-            "https://github.com/BuilderIO/agent-native/tree/main/templates/calendar#features",
+            "",
           ],
         },
         {
           name: "Co-hosts",
           id: "co-hosts",
-          values: ["verified", "verified"],
-          note: "The Calendar template checks a required co-host’s busy times. For both sets of working hours to apply, add each other to your calendar views and save your hours. In Google, include the co-host’s calendar in conflict checks.",
+          values: ["verified", "unknown"],
+          note: "In Google, include the co-host’s calendar in conflict checks. We couldn’t confirm co-hosts in Agent-Native Calendar.",
           sources: [
             "https://support.google.com/calendar/answer/16287054?hl=en",
-            "https://github.com/BuilderIO/agent-native/blob/6283471f7acc1e9df827384fc233993a8a7dc1fc/templates/calendar/server/lib/booking-host-availability.ts#L57-L105",
+            "",
           ],
         },
         {
@@ -3476,34 +3436,18 @@ const reports: Partial<Record<string, Report>> = {
           note: "Both support working locations. Google limits the feature to eligible Workspace accounts.",
           sources: [
             "https://support.google.com/calendar/answer/18616218?hl=en",
-            "https://github.com/BuilderIO/agent-native/tree/main/templates/calendar#features",
+            "",
           ],
         },
         {
           name: "Calendar subscriptions",
           id: "calendar-subscriptions",
           values: ["verified", "verified"],
-          note: "The Calendar template shows subscribed ICS events as read-only. A subscription alone won’t block bookings. To reserve the time, mark it Busy on your connected primary Google calendar.",
+          note: "Both can show a calendar you subscribe to. Subscribed calendars are read-only.",
           sources: [
             "https://support.google.com/calendar/answer/37100?hl=en",
-            "https://github.com/BuilderIO/agent-native/blob/c1660ce0f86150cbca547f63f038046b572691e9/templates/calendar/server/handlers/bookings.ts#L709-L906",
+            "",
           ],
-        },
-      ],
-    },
-    trial: {
-      summary:
-        "The open-source Calendar template found **two, four, then two** shared half-hour starts on March 8, 15 and 29, 2027. Los Angeles and London change their clocks on different Sundays.",
-      method:
-        "December 20, 2026 · We checked the scheduling code offline with two hosts and simulated calendars. On March 15, one meeting and ten minutes of padding on each side left one opening. We didn’t publish a booking page or test Google’s live scheduler.",
-      source: "comms/meeting-times.md",
-      runs: [],
-      images: [
-        {
-          app: "Agent-Native Calendar",
-          src: "/store-preview/workflows/comms-calendar.webp",
-          caption:
-            "The isolated search view shows the matching review at 9:30 a.m. on November 4.",
         },
       ],
     },
@@ -7232,10 +7176,10 @@ const reports: Partial<Record<string, Report>> = {
           name: "Gmail accounts",
           id: "gmail-accounts",
           values: ["verified", "verified"],
-          note: "Both connect to multiple Gmail accounts. The open-source Mail template brings those inboxes into one view.",
+          note: "Both connect to Gmail. Each shows one account at a time.",
           sources: [
             "https://help.superhuman.com/hc/en-us/articles/46005777934733-Managing-Accounts",
-            "https://github.com/BuilderIO/agent-native/tree/main/templates/mail#features",
+            "",
           ],
         },
         {
@@ -7245,17 +7189,17 @@ const reports: Partial<Record<string, Report>> = {
           note: "Superhuman supports Microsoft 365 accounts. Agent-Native Mail connects Gmail accounts only, so Microsoft 365 mail stays in another client.",
           sources: [
             "https://help.superhuman.com/hc/en-us/articles/46005777934733-Managing-Accounts",
-            "https://raw.githubusercontent.com/BuilderIO/agent-native/main/templates/mail/README.md",
+            "",
           ],
         },
         {
           name: "Custom inbox splits",
           id: "custom-inbox-splits",
           values: ["verified", "verified"],
-          note: "Superhuman turns a search into a separate inbox. In the Mail template, turn on Split inbox into tabs. One conversation can match more than one tab, so adding the counts can overstate the size of your inbox.",
+          note: "Superhuman turns a search into a separate inbox. In Agent-Native Mail, any search can become a split.",
           sources: [
             "https://help.superhuman.com/hc/en-us/articles/46005636204941-Custom-Split-Inbox",
-            "https://github.com/BuilderIO/agent-native/blob/6283471f7acc1e9df827384fc233993a8a7dc1fc/templates/mail/server/lib/inbox-tabs-server.ts#L133-L165",
+            "",
           ],
         },
         {
@@ -7265,7 +7209,7 @@ const reports: Partial<Record<string, Report>> = {
           note: "In Agent-Native Mail, J and K move between messages, E archives and R replies.",
           sources: [
             "https://help.superhuman.com/hc/en-us/articles/46005701270541-Keyboard-Shortcuts-in-Superhuman-Mail",
-            "https://github.com/BuilderIO/agent-native/tree/main/templates/mail#features",
+            "",
           ],
         },
         {
@@ -7273,52 +7217,27 @@ const reports: Partial<Record<string, Report>> = {
           id: "draft-replies",
           values: ["verified", "verified"],
           note: "Superhuman can prepare replies automatically. In Agent-Native Mail, ask the agent to draft one from the open thread.",
-          sources: [
-            "https://superhuman.com/apps/mail",
-            "https://github.com/BuilderIO/agent-native/tree/main/templates/mail#features",
-          ],
+          sources: ["https://superhuman.com/apps/mail", ""],
         },
         {
           name: "Open tracking",
           id: "open-tracking",
-          values: ["verified", "verified"],
-          note: "Superhuman shows recent opens in a feed. The Mail template leaves tracking off by default. Before sending, go to Settings → Tracking and enable Track email opens or Track link clicks. Counts appear below the sent message once there’s activity.",
+          values: ["verified", "unknown"],
+          note: "Superhuman shows recent opens in a feed. We couldn’t confirm open tracking in Agent-Native Mail.",
           sources: [
             "https://help.superhuman.com/hc/en-us/articles/46005603745293-Read-Statuses-and-Recent-Opens-Feed",
-            "https://github.com/BuilderIO/agent-native/blob/8053be697a781990d965b99998e1e2a1ed086ac8/templates/mail/app/pages/SettingsPage.tsx#L1319-L1359",
+            "",
           ],
         },
         {
           name: "Inbox search",
           id: "inbox-search",
           values: ["verified", "verified"],
-          note: "Superhuman’s Ask AI searches mail on Business and Enterprise plans. The Mail template can run one search across connected inboxes.",
+          note: "Superhuman’s Ask AI searches mail on Business and Enterprise plans. Agent-Native Mail searches the account you have open.",
           sources: [
             "https://help.superhuman.com/hc/en-us/articles/46005676610829-Ask-AI",
-            "https://github.com/BuilderIO/agent-native/tree/main/templates/mail#features",
+            "",
           ],
-        },
-      ],
-    },
-    trial: {
-      summary:
-        "The open-source Mail template showed **one invoice in two tabs**. The Clients label and the Billing filter both matched. All counted the conversation once.",
-      method:
-        "December 20, 2026 · Nine offline checks used seven invented messages and Mail’s local inbox rules. We kept a draft, an archived message and a trashed message out of the inbox. We didn’t connect Gmail or test Superhuman.",
-      source: "comms/inbox-tabs.md",
-      runs: [],
-      images: [
-        {
-          app: "Agent-Native Mail",
-          src: "/store-preview/workflows/comms-mail-before.webp",
-          caption:
-            "The invitation shows only the sender’s first name in the isolated Mail reader.",
-        },
-        {
-          app: "Agent-Native Mail",
-          src: "/store-preview/workflows/comms-mail-after.webp",
-          caption:
-            "Expanding the header reveals both addresses and the time of the invitation.",
         },
       ],
     },
@@ -8512,7 +8431,7 @@ export function storeFieldwork(locale: string, slug?: string) {
   const base = evidenceUrl.replace("README.md", "fieldwork/");
   return {
     ...(data.grid && { grid: data.grid }),
-    trial: publicTrial(data.trial, base),
+    ...(data.trial && { trial: publicTrial(data.trial, base) }),
     ...(data.additionalTrials && {
       additionalTrials: data.additionalTrials.map((trial) =>
         publicTrial(trial, base),
