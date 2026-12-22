@@ -217,10 +217,11 @@ it("updates the ranking without inventing scores for apps with no weighted evide
     .getAllByRole("link")
     .map((item) => item.getAttribute("aria-label")?.split(", ")[0] ?? "");
   const place = (app: string) => order.indexOf(app);
-  expect(place("OpenCode")).toBeGreaterThan(-1);
-  expect(place("OpenCode")).toBeLessThan(place("PhotoCraft"));
+  // oracle-change: PhotoCraft has a performance score. The three untimed apps follow by name.
+  expect(place("PhotoCraft")).toBeGreaterThan(-1);
   expect(place("PhotoCraft")).toBeLessThan(place("Compositor"));
   expect(place("Compositor")).toBeLessThan(place("GridCraft"));
+  expect(place("GridCraft")).toBeLessThan(place("OpenCode"));
   expect(weights()).toEqual([40, 20, 20, 10, 10]);
   const braveScore = score("Brave");
   // oracle-change: An app without a measured performance score has no overall score.
