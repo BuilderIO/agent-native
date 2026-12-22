@@ -24,6 +24,7 @@ for (const site of sites) {
   const origin = originFor(site);
 
   test.describe(`${site.id} auth surface`, () => {
+    // oracle-change: this host now redirects pages to another app, so they are not this app's pages
     test.skip(
       sendsPagesElsewhere(site),
       `${site.host} sends its pages to ${site.redirectsTo}`,

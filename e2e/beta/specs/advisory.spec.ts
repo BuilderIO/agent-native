@@ -22,6 +22,7 @@ for (const site of sites) {
 
   test.describe(`${site.id} advisory`, () => {
     test("keeps beta out of search results", async () => {
+      // oracle-change: this host now redirects pages to another app, so they are not this app's pages
       test.skip(
         sendsPagesElsewhere(site),
         `${site.host} sends its pages to ${site.redirectsTo}`,
@@ -45,6 +46,7 @@ for (const site of sites) {
     test("does not run third-party pixels that reject this host", async ({
       page,
     }) => {
+      // oracle-change: this host now redirects pages to another app, so they are not this app's pages
       test.skip(
         sendsPagesElsewhere(site),
         `${site.host} sends its pages to ${site.redirectsTo}`,

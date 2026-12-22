@@ -53,6 +53,7 @@ for (const site of sites) {
     });
 
     test("serves a working landing page", async ({ page }) => {
+      // oracle-change: this host now redirects pages to another app, so they are not this app's pages
       test.skip(
         sendsPagesElsewhere(site),
         `${site.host} sends its pages to ${site.redirectsTo}`,
@@ -96,6 +97,7 @@ for (const site of sites) {
     });
 
     test("offers a sign-in that works", async ({ page }) => {
+      // oracle-change: this host now redirects pages to another app, so they are not this app's pages
       test.skip(
         sendsPagesElsewhere(site),
         `${site.host} sends its pages to ${site.redirectsTo}`,
@@ -341,6 +343,7 @@ for (const site of sites) {
     test("sends an anonymous visitor to sign-in without looping", async ({
       page,
     }) => {
+      // oracle-change: this host now redirects pages to another app, so they are not this app's pages
       test.skip(
         sendsPagesElsewhere(site),
         `${site.host} sends its pages to ${site.redirectsTo}`,
