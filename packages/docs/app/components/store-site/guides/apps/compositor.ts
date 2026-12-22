@@ -14,10 +14,10 @@ export const compositor: AppGuide = {
     good: [
       "**A design is easy to rework.** We brought in a layered travel poster and slid the sun behind the hills, and the lettering and coastline stayed put. You could keep one project for a series of shows and export a new picture for each.",
       "**The controls you need are close by.** Pick a headline and its size and alignment appear in the bar above the canvas. There are far fewer panels than in Photoshop, so the photo gets most of the window.",
-      "**It’s good at cutting out a subject.** Remove Background took away nearly all of the background behind an owl, where PhotoCraft left much of it attached. Photoshop still keeps wispy feathers better.",
+      "**It gave us a better cutout than PhotoCraft.** Remove Background took away nearly all of the background behind an owl, while PhotoCraft left much of it attached. Photoshop still keeps wispy feathers better.",
     ],
     bad: [
-      "**Colors and letters can go wrong on the way in.** All 12 layers of a space photo arrived, but its green shadows turned mustard yellow. On a poster we changed the city to LYON, and both the screen and the exported picture showed LYO. Compositor lists what it will change or leave out before importing most PSDs, so read that list.",
+      "**Colors and letters can go wrong on the way in.** All 12 layers of a space photo arrived, but its green shadows turned mustard yellow. On a poster we changed the city to LYON, and both the screen and the exported picture showed LYO.",
       "**Sending a PSD back loses the parts people edit.** Photoshop opened our returned poster, but the city name was now a picture, so fixing it meant setting the type again. Smart Objects don’t survive the trip in either. Swapping a logo across a set of mockups becomes a job you do by hand.",
       "**Your Mac may be too old for it.** Compositor needs Apple silicon and macOS 26 or later, and there’s no official version for Windows or Linux. If that rules you out, PhotoCraft is free and has a web version.",
     ],
@@ -61,7 +61,7 @@ export const compositor: AppGuide = {
   originalLead: "/store-preview/samples/riviera-photoshop.webp",
   compatibility: {
     heading: "Sharing files with Photoshop",
-    body: "**Nine of our 22 sample PSDs looked right in Compositor 2.1.1 and again in Photoshop after we saved them.** Five of those nine came back less editable: a color adjustment was dropped, or Smart Objects, shapes or fill layers became plain pixels.\n\nColor adjustments caused most of the misses. Compositor skipped Brightness/Contrast, Exposure, Invert and Threshold layers, and Curves made no visible difference. Before it imports most of these files, it lists what it will change or leave out. It gave no warning for one that mixes blend modes with clipping, though, and that one looked clearly different.\n\nOur edit was only an empty layer, so this doesn’t test changing a mask, text or a filter. Keep a Compositor project for revisions and send a PNG when the client only needs the finished design.",
+    body: "**Nine of the 22 sample PSDs we could score looked right in Compositor 2.1.1 and again in Photoshop after we saved them.** Five of those nine came back less editable: a color adjustment was dropped, or Smart Objects, shapes or fill layers became plain pixels.\n\nColor adjustments caused most of the misses. Compositor skipped Brightness/Contrast, Exposure, Invert and Threshold layers, and Curves made no visible difference. Before it imports most of these files, it lists what it will change or leave out. It gave no warning for one that mixes blend modes with clipping, though, and that one looked clearly different.\n\nOur edit was only an empty layer, so this doesn’t test changing a mask, text or a filter. Keep a Compositor project for revisions and send a PNG when the client only needs the finished design.",
     evidence: {
       label: "See all 26 results",
       href: "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/psd-import/mac-apps/README.md",
@@ -82,7 +82,7 @@ export const compositor: AppGuide = {
     "Compositor has no overall grade yet. We timed opening a PSD and writing a PNG, but not saving or blur, so we can’t grade its performance.",
   method: [
     [
-      "We used Compositor 2.1.1 for the sample PSDs, cutouts, object removal, the space photo, the city name and the Smart Object template. We turned off network access, update checks and access to coding agents’ folders in our copy. The timings, the poster we sent back to Photoshop, the project we saved and reopened, and the other pictures of the window come from version 1.9.5, without those limits.",
+      "We used Compositor 2.1.1 for the sample PSDs, cutouts, object removal, the space photo, the city name and the Smart Object template. We turned off network access, update checks and access to coding agents’ folders in our copy. The timings, the poster we sent back to Photoshop, the project we saved and reopened, and the other pictures of the window come from version 1.9.5, without those limits. So do the pictures of the space photo and the city name, because 2.1.1 had the same problems.",
     ],
     [
       "Compatibility counts 22 of our 26 small sample files. To pass, a file has to look right in Compositor, then open in Photoshop from a saved copy with our edit in place and still look right. We allow a difference of up to eight levels per color channel, on a scale of 0 to 255. The other four don’t count. Compositor turned down three 32-bit files, and one has an artboard.",
@@ -110,7 +110,7 @@ export const compositor: AppGuide = {
       blocks: [
         {
           text: [
-            "Clean enough for a poster or a thumbnail. **Remove Background took away nearly all of the background** behind this owl. It missed a patch between the feathers of the left ear, and Photoshop holds on to more of the wispy ones around the edge. The Basic setting shown here leaves the outline slightly jagged. Advanced makes it softer but keeps the same patch.",
+            "Good enough for a small picture, but check the edges before you print one. **Remove Background took away nearly all of the background** behind this owl. It missed a patch between the feathers of the left ear and left a thin, slightly jagged rim around the face. Photoshop keeps more of the wispy feathers. This is the Basic setting. Advanced gives a softer outline but keeps the same patch.",
           ],
         },
         {

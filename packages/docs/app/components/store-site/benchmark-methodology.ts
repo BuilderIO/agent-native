@@ -130,10 +130,10 @@ export const methodSections: MethodSection[] = [
       {
         topic: "Compare the pixels",
         explanation:
-          "We scripted Photoshop and drove PhotoCraft in a browser. Both opened 26 PSDs. Three needed tone mapping and one exported at different dimensions. Of 22 comparable pairs, 12 matched exactly on black and white backgrounds. With a tolerance of eight levels per color channel, 17 passed. A small patch can change the design even when most pixels match.",
+          "We opened 26 PSDs in the PhotoCraft and Compositor Mac apps and compared each exported PNG with Photoshop’s, over black and white backgrounds. Then we added an empty layer, saved a copy and opened it in Photoshop. We didn’t save copies of files that already looked wrong in Compositor. Three 32-bit files and one with an artboard aren’t counted. With a tolerance of eight levels per color channel, 17 of the other 22 passed in PhotoCraft and nine in Compositor. A small patch can change the design even when most pixels match.",
         sources: [
           ["Photoshop study", "/apps/alternatives/photoshop/"],
-          ["PSD protocol", evidence + "psd-import/README.md"],
+          ["PSD protocol", evidence + "psd-import/mac-apps/README.md"],
           ["Pixel comparison code", evidence + "psd-import/compare.py"],
         ],
       },

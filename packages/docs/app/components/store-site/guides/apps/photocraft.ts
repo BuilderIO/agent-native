@@ -110,7 +110,7 @@ export const photocraft: AppGuide = {
       "Performance covers opening, saving and exporting one 340 MB PSD, plus a blur on a separate 4K PNG, all in the Mac apps on one M4 Max. We take the median of at least three runs per task. The apps ran one after another, not in alternating rounds.",
     ],
     [
-      "PSD compatibility counts 22 of our 26 small sample files. We opened and saved them all in the Mac app, and every one looked the same as in our earlier web test. To pass, a file has to look right in PhotoCraft, then open in Photoshop from a saved copy with our edit in place and still look right. The edit was only an empty layer, so this doesn’t test changing a mask, text or a filter. ",
+      "PSD compatibility counts 22 of our 26 small sample files. We opened and saved all 26 in the Mac app. The 22 we count scored the same as in our earlier web test. To pass, a file has to look right in PhotoCraft, then open in Photoshop from a saved copy with our edit in place and still look right. The edit was only an empty layer, so this doesn’t test changing a mask, text or a filter. ",
       {
         text: "All 26 results",
         href: "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/psd-import/mac-apps/README.md",

@@ -464,7 +464,7 @@ export function PsdFidelity({
         <a
           href={evidenceUrl.replace(
             "/README.md",
-            "/psd-import/handoff/README.md",
+            "/psd-import/mac-apps/README.md",
           )}
         >
           {article.handoff}
@@ -869,7 +869,7 @@ const article = {
   soloExample: "Here’s a layered landscape you’d struggle to tell apart.",
   soloHandoff:
     "Going the other way works too. All 26 PSDs we saved in PhotoCraft’s Mac app opened in Photoshop with their layers. We only added an empty layer, so this doesn’t test changing a mask, text or a filter. If a brand color has to match exactly, proof it against the original before you send it.",
-  handoff: "Photoshop reopen results",
+  handoff: "Results in both Mac apps",
   existing:
     "All 26 files we saved in PhotoCraft reopened in Photoshop. Our edit was only an empty layer, so this doesn’t test changing a mask, text or a filter. PhotoCraft’s biggest visible differences in the small samples were in patterns and Hue/Saturation, where roughly one pixel in ten exceeded our color tolerance. The other three involved masks, clipping and blending. If a brand color needs to match exactly, proof it against the Photoshop original.",
   breakdown: "How closely did PhotoCraft match Photoshop?",
@@ -894,9 +894,9 @@ const article = {
   compositor:
     "Compositor 2.1.1 opened 23 of the same 26 files and turned down the three 32-bit ones. Before importing most of them, it listed what it would change or leave out. Color adjustments caused most of its misses. It skipped Brightness/Contrast, Exposure, Invert and Threshold layers, and Curves made no visible difference.",
   psdMethod:
-    "We compared the red, green and blue values of every pixel on a scale of 0 to 255. A difference of up to eight levels in each channel counted as small. The percentages below show how much of PhotoCraft’s picture exceeded that limit. The number under Pass or Fail is the largest difference we found, in the app or in Photoshop after saving. We excluded three 32-bit files and one artboard with a different crop. These small compatibility samples are separate from the Mac performance tests and the artwork above.",
+    "We compared the red, green and blue values of every pixel on a scale of 0 to 255. A difference of up to eight levels in each channel counted as small. The percentages below show how much of PhotoCraft’s picture exceeded that limit. The number under Pass or Fail is the largest difference we found, in the app or in Photoshop after saving. We didn’t save copies of files that already looked wrong in Compositor. We excluded three 32-bit files and one artboard with a different crop. These small compatibility samples are separate from the Mac performance tests and the artwork above.",
   psdFile: "Source PSD",
-  threshold: "Area outside tolerance",
+  threshold: "PhotoCraft · Area outside tolerance",
   evidence: "Test files, code and results",
   // i18n-ignore: English research edition.
   figSave:

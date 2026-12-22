@@ -128,7 +128,7 @@ export const photoshopAlternatives: AlternativesGuide = {
         bad: [
           "**Bugs can cost you time or work.** People report crashes. One found version 0.24.6 painfully slow until they set it to use their graphics card and more memory. Save often and keep the original.",
           "**Quick strokes with a small, hard brush can have corners.** A fast mouse stroke came out as short straight lines in our test. Some artists say the brushes don’t work for them at all.",
-          "**Cutouts need cleaning up.** In our test with its command-line tool, it left background around an owl’s feathers that Photoshop removed in one click, so you’d be finishing the mask by hand.",
+          "**Cutouts need cleaning up.** In its Mac app, one click left much of the background around an owl. Photoshop’s came out clean. For hair, fur or feathers, you’d be finishing the mask by hand.",
         ],
         quotes: [
           {
@@ -232,12 +232,12 @@ export const photoshopAlternatives: AlternativesGuide = {
           "Compositor feels like a Mac app that happens to do Photoshop’s job. **The photo fills most of the window**, and the row above it changes with the tool you pick. It’s free, and one person maintains it.",
         good: [
           "**There’s less to learn.** Far fewer panels compete for space. Its documentation says many shortcuts match Photoshop’s, and that ⌘F finds any tool or command by name.",
-          "**Its cutouts beat PhotoCraft’s.** In version 2.1.1, Remove Background took away nearly all of the background behind an owl. PhotoCraft left much of it attached.",
+          "**It cut out an owl better than PhotoCraft did.** In version 2.1.1, Remove Background took away nearly all of the background, while PhotoCraft left much of it attached. You’d still want to clean up the edges.",
           "**Requests do get built.** Trim and layered PSD export were both asked for on GitHub, and both are now in the app.",
         ],
         bad: [
           "**A PSD can come in looking wrong.** In version 2.1.1, a Hubble photo turned yellow and a poster’s city name lost its last letter. Check every import against the original.",
-          "**PSDs don’t travel well.** Nine of our 22 sample files looked right in Compositor and again in Photoshop after saving. Five of those nine came back less editable: a color adjustment was dropped, or Smart Objects, shapes or fill layers became plain pixels. Text becomes a picture too, so keep the Compositor project for changes.",
+          "**PSDs don’t travel well.** Nine of the 22 sample files we could score looked right in Compositor and again in Photoshop after saving. Five of those nine came back less editable: a color adjustment was dropped, or Smart Objects, shapes or fill layers became plain pixels. Text becomes a picture too, so keep the Compositor project for changes.",
           "**It won’t open on every Mac.** You need Apple silicon and macOS 26 or later, and people on macOS 15 have been caught out by that.",
         ],
         quotes: [
