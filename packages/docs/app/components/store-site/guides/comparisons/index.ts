@@ -1,6 +1,8 @@
 import { acrobat } from "./acrobat";
 import { amplitude } from "./amplitude";
 import { appleNotes } from "./apple-notes";
+import { gmail } from "./gmail";
+import { googleCalendar } from "./google-calendar";
 import { notion } from "./notion";
 import { onenote } from "./onenote";
 import { pitch } from "./pitch";
@@ -12,6 +14,8 @@ const pages: GuideData[] = [
   acrobat,
   amplitude,
   appleNotes,
+  gmail,
+  googleCalendar,
   notion,
   onenote,
   pitch,

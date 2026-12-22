@@ -91,10 +91,10 @@ it("keeps sources and feature cells aligned with the products in each English gu
     for (const row of grid.rows) {
       assert.lengthOf(row.values, grid.apps.length);
       assert.lengthOf(row.sources, grid.apps.length);
-      // oracle-change: Mail and Calendar have no public source to cite.
+      // oracle-change: Mail and Calendar have no public source, so they cite nothing or our own site.
       for (const [i, url] of row.sources.entries()) {
         if (/^Agent-Native (Mail|Calendar)$/.test(grid.apps[i] ?? ""))
-          assert.equal(url, "");
+          assert.match(url, /^$|^https:\/\/([a-z]+\.)?agent-native\.com(\/|$)/);
         // oracle-change: A feature we couldn't confirm has no page to cite.
         else if (url === "") assert.equal(row.values[i], "unknown");
         else assert.equal(new URL(url).protocol, "https:");

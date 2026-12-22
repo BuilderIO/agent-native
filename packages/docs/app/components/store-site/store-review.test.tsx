@@ -171,7 +171,8 @@ it.each(reviews)(
     expect(studies.map(({ id }) => id)).toEqual(Object.keys(review.studies));
     for (const study of studies) {
       const text = study.kind === "edit" ? study.result : study.body;
-      expect(html).toContain(text);
+      // oracle-change: Bold text is markup in the page, so check every part of it.
+      for (const part of text.split("**")) expect(html).toContain(part);
       expect(md).toContain(text);
       expect(study.images.length).toBeGreaterThan(1);
       expect(html).toContain(study.heading);
@@ -289,7 +290,9 @@ it.each(reviews)(
     for (const locale of DOCS_LOCALES.filter((id) => id !== "en-US")) {
       const links = listingGuides(review.id, locale);
       expect(links.review).toBeUndefined();
-      expect(links.readingPath).toBe(`/apps/alternatives/${review.original}/`);
+      // oracle-change: Open Slide's listing compares it with Pitch, while its review compares it with PowerPoint.
+      const original = review.id === "openslide" ? "pitch" : review.original;
+      expect(links.readingPath).toBe(`/apps/alternatives/${original}/`);
     }
   },
 );

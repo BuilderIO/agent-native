@@ -1,6 +1,8 @@
 import { acrobatAlternatives } from "./alternatives/acrobat";
 import { amplitudeAlternatives } from "./alternatives/amplitude";
 import { appleNotesAlternatives } from "./alternatives/apple-notes";
+import { gmailAlternatives } from "./alternatives/gmail";
+import { googleCalendarAlternatives } from "./alternatives/google-calendar";
 import { notionAlternatives } from "./alternatives/notion";
 import { onenoteAlternatives } from "./alternatives/onenote";
 import { photoshopAlternatives } from "./alternatives/photoshop";
@@ -9,13 +11,19 @@ import { powerpointAlternatives } from "./alternatives/powerpoint";
 import { todoistAlternatives } from "./alternatives/todoist";
 import { appflowy } from "./apps/appflowy";
 import { compositor } from "./apps/compositor";
+import { deckcraft } from "./apps/deckcraft";
 import { memos } from "./apps/memos";
 import { notecraft } from "./apps/notecraft";
+import { openslide } from "./apps/openslide";
+import { pdfcraft } from "./apps/pdfcraft";
 import { photocraft } from "./apps/photocraft";
+import { posthog } from "./apps/posthog";
 import { superProductivity } from "./apps/super-productivity";
 import { acrobat } from "./originals/acrobat";
 import { amplitude } from "./originals/amplitude";
 import { appleNotes } from "./originals/apple-notes";
+import { gmail } from "./originals/gmail";
+import { googleCalendar } from "./originals/google-calendar";
 import { notion } from "./originals/notion";
 import { onenote } from "./originals/onenote";
 import { photoshop } from "./originals/photoshop";
@@ -36,6 +44,8 @@ const originals: OriginalGuide[] = [
   acrobat,
   amplitude,
   appleNotes,
+  gmail,
+  googleCalendar,
   notion,
   onenote,
   photoshop,
@@ -52,12 +62,18 @@ export const reviews: AppGuide[] = [
   memos,
   notecraft,
   superProductivity,
+  deckcraft,
+  openslide,
+  pdfcraft,
+  posthog,
 ];
 
 const alternatives: AlternativesGuide[] = [
   acrobatAlternatives,
   amplitudeAlternatives,
   appleNotesAlternatives,
+  gmailAlternatives,
+  googleCalendarAlternatives,
   notionAlternatives,
   onenoteAlternatives,
   photoshopAlternatives,
