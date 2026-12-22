@@ -2097,6 +2097,12 @@ describe("AgentKitAssistantChat host behavior", () => {
       ),
     );
     expect(
+      workSteps[0]?.querySelector(".agentkit-work-group-label")?.textContent,
+    ).toBe("agentChat.workSteps.searchedOne");
+    expect(
+      container.querySelector(".agentkit-work-steps .agentkit-activity-item"),
+    ).toBeNull();
+    expect(
       workSteps.map((workStep) => [
         workStep.querySelector(".agentkit-work-step-label")?.textContent,
         workStep
