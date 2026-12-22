@@ -247,7 +247,7 @@ it("records which files every guide compares", () => {
     const applies = comparesFiles(slug);
     // Code editors compare extensions, and other guides have no files.
     expect([slug, Boolean(comparedFiles[slug])]).toEqual([slug, applies]);
-    if (!applies) expect(standardFor(slug, name)).toBeUndefined();
+    expect(applies || standardFor(slug, name) === undefined).toBe(true);
   }
   expect(standardFor("lightroom", "Adobe Lightroom")).toBeUndefined();
   expect(standardFor("after-effects", "Adobe After Effects")).toContain(
