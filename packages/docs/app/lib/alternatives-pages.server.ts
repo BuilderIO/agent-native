@@ -16,6 +16,10 @@ import {
   productText,
   reviews,
 } from "../components/store-site/guides";
+import {
+  guideData,
+  sharedEntry,
+} from "../components/store-site/guides/comparisons";
 import { studyMarkdown } from "../components/store-site/guides/markdown";
 import { additionalFeatures } from "../components/store-site/store-additional-features-data";
 import { alternatives } from "../components/store-site/store-alternatives-data";
@@ -28,7 +32,7 @@ import {
   modGuide,
   comparisonPage,
 } from "../components/store-site/store-comparison";
-import { questions } from "../components/store-site/store-comparison-questions";
+import { questionsFor } from "../components/store-site/store-comparison-questions";
 import {
   editorPrice,
   options,
@@ -79,7 +83,7 @@ import {
   evidenceUrl,
   labels,
 } from "../components/store-site/store-photo-report-data";
-import { recommendations } from "../components/store-site/store-recommendations";
+import { recommendationFor } from "../components/store-site/store-recommendations";
 import { reviewCopy } from "../components/store-site/store-review-data";
 import {
   appValues,
@@ -304,17 +308,17 @@ export function buildAlternativesPages(
       const diagram = messages[locale].alternatives.diagram;
       const sample = (label: string, file: string) =>
         `[${label}](https://www.agent-native.com/store-preview/samples/${file})`;
-      const faq = slug ? questions[slug] : undefined;
+      const faq = slug ? questionsFor(slug) : undefined;
       const grid = fieldwork?.grid ?? (slug ? featureReport(slug) : undefined);
       const names = grid?.apps ?? [];
       const feedback = fieldwork?.feedback ?? pilotFeedback(names);
       const verdict =
-        reading?.takeaway ?? (slug ? recommendations[slug] : undefined);
-      const web = slug ? webScreens[slug] : undefined;
-      const publisher = slug ? publisherScreens[slug] : undefined;
-      const reference = slug ? interfaceReferences[slug] : undefined;
-      const desktop = slug && desktopSuites[slug];
-      const tracker = slug ? additionalFeatures[slug] : undefined;
+        reading?.takeaway ?? (slug ? recommendationFor(slug) : undefined);
+      const web = sharedEntry(webScreens, slug);
+      const publisher = sharedEntry(publisherScreens, slug);
+      const reference = sharedEntry(interfaceReferences, slug);
+      const desktop = sharedEntry(desktopSuites, slug);
+      const tracker = sharedEntry(additionalFeatures, slug);
       const comparison =
         slug === "photoshop" ? undefined : (choice ?? reading?.comparison);
       const capture = (label: string, src: string) =>
@@ -718,7 +722,7 @@ export function buildAlternativesPages(
                 "",
               ]
             : []),
-          ...(slug === "miro"
+          ...(slug === "miro" && !guideData(slug)
             ? [
                 "## AI generation comparison",
                 "",

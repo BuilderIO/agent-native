@@ -1,3 +1,5 @@
+import { alternativesGuide } from "./guides";
+import { guideData } from "./guides/comparisons";
 import {
   appScreenshots,
   storeApps,
@@ -45,6 +47,19 @@ export type Comparison = {
   shot: Screenshot;
 };
 
+function pageApps(slug: string) {
+  const page = guideData(slug) && alternativesGuide(slug);
+  if (!page) return;
+  const outside = page.outside?.map(({ id }) => id) ?? [];
+  return Object.keys(page.apps)
+    .filter((id) => !outside.includes(id))
+    .map((id) => {
+      const app = storeApps.find((entry) => entry.id === id);
+      if (!app) throw new Error("Unknown app on the " + slug + " page: " + id);
+      return app;
+    });
+}
+
 function buildComparisons() {
   const byProduct = new Map<string, { name: string; apps: App[] }>();
   function add(name: string, app: App) {
@@ -77,9 +92,12 @@ function buildComparisons() {
     figma: "figcraft",
     outlook: "mailcraft",
   };
-  const guides = Array.from(byProduct, ([slug, { name, apps }]): Comparison => {
+  const guides = Array.from(byProduct, ([slug, listed]): Comparison => {
+    const { name } = listed;
+    const chosen = pageApps(slug);
+    const apps = chosen ?? listed.apps;
     const primary =
-      apps.find((app) => app.id === recommended[slug]) ??
+      (chosen ? undefined : apps.find((app) => app.id === recommended[slug])) ??
       apps.find((app) => appScreenshots(app).length > 0);
     const shot = primary && appScreenshots(primary)[0];
     if (!primary || !shot)

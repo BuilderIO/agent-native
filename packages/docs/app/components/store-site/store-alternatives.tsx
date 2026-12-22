@@ -15,6 +15,7 @@ import {
   originalGuide,
   reviewFor,
 } from "./guides";
+import { guideData, sharedEntry } from "./guides/comparisons";
 import { GuideStudies } from "./guides/studies";
 import {
   alternatives,
@@ -96,7 +97,7 @@ import { themedTiles } from "./store-palettes";
 import { StoreDisclaimer } from "./store-parts";
 import { FeatureReport } from "./store-photo-report";
 import { featureReport } from "./store-photo-report-data";
-import { recommendations } from "./store-recommendations";
+import { recommendationFor } from "./store-recommendations";
 import { reviewCopy } from "./store-review-data";
 import {
   gradeColumns,
@@ -715,17 +716,17 @@ function ComparisonHero({
 }) {
   const { decision } = page;
   const words = page.locale === "en-US" ? alternativesGuide(slug) : undefined;
-  if (words?.outside) {
+  if (words && (words.outside || guideData(slug))) {
     const tour = [
-      ...inPageOrder(slug, [...apps, ...words.outside]).map((app) => ({
+      ...inPageOrder(slug, [...apps, ...(words.outside ?? [])]).map((app) => ({
         name: app.name,
         icon: "/store-preview/icons/" + app.icon,
-        slide: words.apps[app.id]?.slides?.[0],
+        slide: reviewFor(app.id)?.window ?? words.apps[app.id]?.slides?.[0],
       })),
       {
         name: originalName,
         icon: "/store-preview/brands/" + slug + ".png",
-        slide: words.original.slides?.[0],
+        slide: originalGuide(slug)?.window ?? words.original.slides?.[0],
       },
     ];
     return (
@@ -768,7 +769,8 @@ function ComparisonHero({
       alt: decision.editor.alt,
     });
   }
-  const reference = page.locale === "en-US" && publisherScreens[slug];
+  const reference =
+    page.locale === "en-US" && sharedEntry(publisherScreens, slug);
   if (!decision && reference && reference.width && reference.height) {
     windows.push({
       name: reference.app,
@@ -837,10 +839,10 @@ export function guideScreens(
       ...(posterFirst ? [] : [decision.originalDetail, decision.reference]),
     ]);
   }
-  const web = page.locale === "en-US" && webScreens[guide.slug];
+  const web = page.locale === "en-US" && sharedEntry(webScreens, guide.slug);
   if (web) captures.set(guide.name, [web]);
-  const publisher = publisherScreens[guide.slug];
-  const reference = interfaceReferences[guide.slug];
+  const publisher = sharedEntry(publisherScreens, guide.slug);
+  const reference = sharedEntry(interfaceReferences, guide.slug);
   if (publisher)
     captures.set(publisher.app, [
       {
@@ -1269,7 +1271,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
   if (!first) throw new Error("Missing comparison items for " + guide.slug);
   const verdict =
     page.reading?.takeaway ??
-    (page.locale === "en-US" ? recommendations[guide.slug] : undefined);
+    (page.locale === "en-US" ? recommendationFor(guide.slug) : undefined);
   const group = page.locale === "en-US" && groupReport(guide.slug);
   const desktopEditors = Boolean(group && guide.slug === "vs-code");
   const english = page.locale === "en-US";
@@ -1311,7 +1313,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
     page.locale === "en-US"
       ? (page.fieldwork?.grid ?? featureReport(guide.slug))
       : undefined;
-  const desktop = desktopSuites[guide.slug];
+  const desktop = sharedEntry(desktopSuites, guide.slug);
   const modTasks = page.tasks;
   const modApps = apps.filter((app) =>
     modTasks.some(({ mod }) => mod.app === app.id),
@@ -1450,7 +1452,9 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
       {decision && guide.slug === "photoshop" && <PsdFidelity />}
       {decision && guide.slug === "figma" && <DesignFidelity />}
       {desktopEditors && <EditorTiming />}
-      {original && page.locale === "en-US" && page.fieldwork?.trial ? (
+      {original?.performance &&
+      page.locale === "en-US" &&
+      page.fieldwork?.trial ? (
         <EditorPerformance
           trial={page.fieldwork.trial}
           extras={page.fieldwork.additionalTrials ?? []}
@@ -1812,6 +1816,14 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
               </Link>
             )}
           </nav>
+          {english &&
+            guideData(guide.slug)
+              ?.method?.split("\n\n")
+              .map((paragraph) => (
+                <p key={paragraph} className="m-0 max-w-[80ch] leading-relaxed">
+                  <Highlights text={paragraph} />
+                </p>
+              ))}
         </HowWeGrade>
       )}
       <Link
