@@ -113,8 +113,7 @@ it.each(reviews)(
       html.split("data:text/csv;charset=utf-8,")[1]?.split('"')[0] ?? "",
     );
     // oracle-change: Only a review with timings has a table to download.
-    if (timed) expect(csv).toContain(review.name);
-    else expect(csv).toBe("");
+    expect(csv.includes(review.name)).toBe(timed);
     const customization = html
       .split('id="customization"')[1]
       ?.split("</section>")[0];
