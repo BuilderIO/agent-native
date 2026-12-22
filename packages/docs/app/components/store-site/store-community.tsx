@@ -129,7 +129,7 @@ export function UserFeedback({
                 “{quote.text}”{" "}
                 <a
                   href={quote.href}
-                  className="whitespace-nowrap text-[var(--b-text-primary)] underline underline-offset-4"
+                  className="inline-block max-w-full text-[var(--b-text-primary)] underline underline-offset-4"
                 >
                   {quote.source}
                 </a>
