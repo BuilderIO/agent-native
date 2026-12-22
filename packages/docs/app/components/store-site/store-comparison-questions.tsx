@@ -515,9 +515,11 @@ export function ComparisonQuestions({ slug }: { slug: string }) {
             />
           </summary>
           <div className="lg:max-w-[75%] pb-6 leading-relaxed text-[var(--b-text-secondary)]">
-            <p className="m-0 mb-3">
-              <Highlights text={answer} />
-            </p>
+            {answer.split("\n\n").map((paragraph) => (
+              <p key={paragraph} className="m-0 mb-3">
+                <Highlights text={paragraph} />
+              </p>
+            ))}
             <a
               className="text-sm underline underline-offset-4 hover:text-[var(--b-text-primary)]"
               href={href}

@@ -77,6 +77,8 @@ export type OriginalGuide = {
   icon: string;
   window?: GuideWindow;
   slides: GuideSlide[];
+  /** Nobody can run it any more, so its grades read "No longer available". */
+  discontinued?: boolean;
   /** What the original costs and what its plan includes. */
   plans: string;
   /** Good options outside this Store: name, link, who it suits. */

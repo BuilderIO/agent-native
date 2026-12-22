@@ -31,6 +31,7 @@ export const benchmarkFields = [
   "User feedback",
 ];
 export const notGraded = "Not yet graded";
+export const discontinued = "No longer available";
 type FeatureRow = {
   values: readonly Status[];
   sources: readonly string[];
@@ -167,11 +168,13 @@ export type OriginalScores = {
   feedback: number | null;
   development: number | null;
   compares: boolean;
+  discontinued?: boolean | undefined;
 };
 export type GradeValue = {
   value: number | null | undefined;
   applies?: boolean;
   gap?: FeedbackGap | undefined;
+  gone?: boolean | undefined;
 };
 export type ProductGrades = { overall: number | null; cells: GradeValue[] };
 export const gradeColumns = [
@@ -187,21 +190,22 @@ export function originalValues(
   scores: OriginalScores | undefined,
   weights: readonly number[] = defaults,
 ): ProductGrades {
+  const gone = scores?.discontinued;
   const values = [
-    scores?.features ?? null,
+    gone ? null : (scores?.features ?? null),
     null,
     scores?.performance ?? null,
-    scores?.development ?? null,
+    gone ? null : (scores?.development ?? null),
     scores?.feedback ?? null,
   ];
   return {
     overall: overallGrade(values, weights, scores?.compares ?? true).score,
     cells: [
-      { value: scores?.features },
+      { value: values[0], gone },
       { value: null, applies: scores?.compares ?? true },
-      { value: scores?.performance },
+      { value: scores?.performance, gone },
       { value: scores?.feedback, gap: scores?.feedbackGap },
-      { value: scores?.development },
+      { value: values[3], gone },
     ],
   };
 }
@@ -297,7 +301,7 @@ export function missingGrades(
   { overall, cells }: ProductGrades,
   countsFeedback = feedbackCountsTowardOverall,
 ) {
-  if (overall !== null) return;
+  if (overall !== null || cells.some(({ gone }) => gone)) return;
   const missing = cells
     .map((cell, i) => ({
       ...cell,
@@ -329,11 +333,13 @@ export function missingGrades(
   ].join(" ");
 }
 
-export function gradeText({ value, applies }: GradeValue) {
+export function gradeText({ value, applies, gone }: GradeValue) {
   return value == null
-    ? applies === false
-      ? doesNotApply
-      : notGraded
+    ? gone
+      ? discontinued
+      : applies === false
+        ? doesNotApply
+        : notGraded
     : letterGrade(value) + " · " + display(value) + "/100";
 }
 

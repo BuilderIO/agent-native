@@ -141,19 +141,22 @@ function triple(counts: number[], name: string) {
 }
 
 const lettersAwaitingLabelCheck = new Set<string>([
-  "AppFlowy",
-  "SolidWorks",
   "Pixelmator Pro",
   "Todoist",
-  "T3 Code",
   "Super Productivity",
-  "Adobe Audition",
 ]);
 
 export const feedbackMeaning =
   "This shows how positive people’s posts about the app are. People post more often when something annoys them, so scores tend to run low.";
 
-export function currentReports<T extends Reports>(item: T, name = item.name) {
+// Tables shorten "Brave Browser" to "Brave". The counts keep the full name.
+const countedName = (name: string) =>
+  isRecounted(name + " Browser") ? name + " Browser" : name;
+
+export function currentReports<T extends Reports>(
+  item: T,
+  name = countedName(item.name),
+) {
   if (isRecounted(name)) {
     const { sources, ...rest } = recounts[name];
     return {

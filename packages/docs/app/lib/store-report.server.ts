@@ -1,4 +1,7 @@
-import { alternativesGuide } from "../components/store-site/guides";
+import {
+  alternativesGuide,
+  originalGuide,
+} from "../components/store-site/guides";
 import { sharedEntry } from "../components/store-site/guides/comparisons";
 import { additionalFeatures } from "../components/store-site/store-additional-features-data";
 import {
@@ -146,6 +149,7 @@ export function guideScores(guide: Comparison) {
     feedbackGap: feedback.gap,
     development: development(guide.name)?.score ?? null,
     compares: comparesFiles(guide.slug),
+    discontinued: originalGuide(guide.slug)?.discontinued,
   };
   return { rows, fieldwork, grid, original, originalScores };
 }
