@@ -951,6 +951,11 @@ describe("add-content-database-source-field-property Builder refresh", () => {
     );
 
     expect(sourceRowsAfterConflict).toEqual(originalSourceRows);
+    const definitions = await db
+      .select({ id: schema.documentPropertyDefinitions.id })
+      .from(schema.documentPropertyDefinitions)
+      .where(eq(schema.documentPropertyDefinitions.databaseId, f.databaseId));
+    expect(definitions).toEqual([{ id: result.property.definition.id }]);
     expect(readBuilderEntries).toHaveBeenCalledOnce();
     expect(result.itemValues).toEqual([
       {
