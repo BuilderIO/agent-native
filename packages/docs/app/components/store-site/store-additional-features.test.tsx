@@ -1,0 +1,37 @@
+// @vitest-environment jsdom
+import { cleanup, fireEvent, render, within } from "@testing-library/react";
+import { afterEach, expect, it } from "vitest";
+
+import { FeatureReport } from "./store-photo-report";
+
+afterEach(cleanup);
+
+it("keeps a pair’s additional checks outside the grades in a three-app comparison", () => {
+  const view = render(<FeatureReport slug="photoshop" />);
+  // oracle-change: The shared grade table replaced the letter scorecard.
+  const trigger = view.getByText("Additional features", {
+    selector: "summary",
+  });
+  const disclosure = trigger.closest("details");
+  if (!disclosure) throw new Error("Missing feature disclosure");
+  expect(disclosure.open).toBe(false);
+  fireEvent.click(trigger);
+  expect(disclosure.open).toBe(true);
+  expect(disclosure.querySelectorAll("li")).toHaveLength(19);
+  expect(disclosure.textContent).not.toContain("Open a layered PSD");
+  expect(
+    within(disclosure)
+      .getByRole("link", { name: "Embedded Smart Objects · Photoshop" })
+      .getAttribute("href"),
+  ).toContain("helpx.adobe.com");
+  expect(
+    within(disclosure)
+      .getByRole("link", {
+        name: "PhotoCraft · Embedded Smart Objects · Supported",
+      })
+      .getAttribute("href"),
+  ).toContain("github.com/storytold/photocraft/blob/");
+  expect(view.getByRole("table").textContent).not.toContain(
+    "Embedded Smart Objects",
+  );
+});

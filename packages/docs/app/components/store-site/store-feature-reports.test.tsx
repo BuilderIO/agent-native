@@ -11,10 +11,10 @@ import saves from "../../../scripts/store-evidence/editors/save/results.json";
 import designImports from "../../../scripts/store-evidence/fig-import/results.json";
 import designExports from "../../../scripts/store-evidence/figexports/chart-input.json";
 import { alternatives } from "./store-alternatives-data";
+import { feedbackFor } from "./store-community-data";
 import { TimingChart, BoardSamples } from "./store-editor-timing";
 import { groupReport } from "./store-group-report-data";
 import { FeatureReport } from "./store-photo-report";
-import { featureReport as scoreGrid } from "./store-photo-report-data";
 
 afterEach(cleanup);
 it.each(["vs-code", "miro"])(
@@ -117,6 +117,20 @@ it("keeps the raw SVG observations outside the browser board comparison", () => 
     }
 });
 
+async function showFeedback(...names: string[]) {
+  const { UserFeedback } = await import("./store-community");
+  return render(
+    <>
+      {names.map((name) => {
+        const reports = feedbackFor(undefined, name);
+        ok(reports);
+        return (
+          <UserFeedback key={name} id={name} name={name} reports={reports} />
+        );
+      })}
+    </>,
+  );
+}
 const samples = {
   PhotoCraft: "photocraft",
   Photoshop: "photoshop",
@@ -145,14 +159,12 @@ const anchors: Record<string, string> = {
 it.each(Object.entries(samples))(
   "pools %s reports and links to each contributing source",
   async (name, id) => {
-    const { CommunityReports } = await import("./store-community");
-    const view = render(<CommunityReports names={[name]} />);
-    expect(view.getByText("Last updated December 2026")).toBeTruthy();
-    const cards = view.getAllByRole("article");
-    expect(cards).toHaveLength(1);
+    const { container: card } = await showFeedback(name);
+    // oracle-change: One block holds the count bar, what users love and what they miss.
+    if (name !== "CodeEdit")
+      for (const label of ["Users love", "Users miss"])
+        expect(within(card).getByRole("heading", { name: label })).toBeTruthy();
     {
-      const card = cards.at(0);
-      ok(card);
       const sources = counts[id];
       const links = Array.from(card.querySelectorAll("a"), (link) =>
         link.href.split("/community/december/").at(-1),
@@ -160,7 +172,6 @@ it.each(Object.entries(samples))(
       expect(links).toEqual(
         Object.keys(sources).map((key) => id + ".md#" + anchors[key]),
       );
-      expect(card.closest("details")).toBeNull();
       // oracle-change: The chart covers the same sources as the grade: 40 or more
       // reports and no support threads. With none, it shows every report.
       const graded = Object.entries<number[]>(sources).filter(
@@ -184,8 +195,7 @@ it.each(Object.entries(samples))(
   },
 );
 it("checks figcraft community evidence", async () => {
-  const { CommunityReports } = await import("./store-community");
-  const view = render(<CommunityReports names={["FigCraft"]} />);
+  const view = await showFeedback("FigCraft");
   expect(
     view.getByRole("link", {
       name: /FigCraft · Reddit · 15 Positive, 5 Mixed, 5 Negative/,
@@ -208,8 +218,7 @@ it("checks figcraft community evidence", async () => {
 });
 
 it("checks vs-code community evidence", async () => {
-  const { CommunityReports } = await import("./store-community");
-  const view = render(<CommunityReports names={["CodeEdit", "Zed"]} />);
+  const view = await showFeedback("CodeEdit", "Zed");
   expect(view.getByText("No firsthand reports")).toBeTruthy();
   expect(
     view.getByRole("link", {
@@ -219,16 +228,17 @@ it("checks vs-code community evidence", async () => {
 });
 
 it("checks photocraft community evidence", async () => {
-  const { CommunityReports } = await import("./store-community");
-  const view = render(<CommunityReports names={["PhotoCraft", "Photoshop"]} />);
+  const view = await showFeedback("PhotoCraft", "Photoshop");
   expect(
     view.getByRole("link", {
       name: /PhotoCraft · Reddit · 30 Positive, 19 Mixed, 28 Negative/,
     }),
   ).toBeTruthy();
-  // oracle-change: Source concentration and scoring rules now live in the linked method.
+  // oracle-change: Reviews link the method once, below the last product.
+  const { FeedbackMethod } = await import("./store-community");
+  const method = render(<FeedbackMethod />);
   expect(
-    view.getByText("Methodology and sources").getAttribute("href"),
+    method.getByText("Methodology and sources").getAttribute("href"),
   ).toContain("/community/december/README.md");
   expect(view.queryByText(/66 of (?:the )?77 Reddit reports/)).toBeNull();
   expect(
@@ -345,10 +355,12 @@ it("shows the three-trial M2 edit medians separately from M4 saves", async () =>
 });
 
 it("tracks the current section while reading a comparison", async () => {
-  const { SectionNav } = await import("./store-alternatives");
+  const { SectionNav } = await import("./store-guide-parts");
   const view = render(
     <>
-      <SectionNav pair />
+      <SectionNav
+        sections={{ interface: true, matrix: true, performance: true }}
+      />
       <section id="interface" />
       <section id="matrix" />
     </>,
@@ -570,45 +582,6 @@ it("leaves small samples unscored and gives mixed reports half weight", async ()
   expect(sentimentIndex("figma")).toMatchObject({ total: 133, score: 36 });
 });
 
-it("links each PhotoCraft assessment to its evidence and keeps forum sentiment separate", async () => {
-  const { GroupQuickReview } = await import("./store-quick-review");
-  const grid = scoreGrid("photoshop");
-  ok(grid);
-  const view = render(<GroupQuickReview group={grid} slug="photoshop" />);
-  // oracle-change: Every product links directly to the relevant evidence from its scorecard.
-  const targets = new Set(
-    Array.from(view.container.querySelectorAll("a[href^='#']"), (link) =>
-      link.getAttribute("href"),
-    ),
-  );
-  expect(targets).toEqual(
-    new Set([
-      "#customization",
-      "#development",
-      "#pricing",
-      "#additional-features",
-      "#matrix",
-      // oracle-change: Browser speed and decoder-only timings do not have product links.
-      "#reports",
-    ]),
-  );
-  // oracle-change: Only the 77 Reddit reports clear the per-source minimum for PhotoCraft.
-  expect(view.getByText("51/100")).toBeTruthy();
-  // oracle-change: Use the common rubric when only one alternative has an extended checklist.
-  expect(
-    view.getByText("Grading & pricing").closest("details")?.textContent,
-  ).toContain("core features only");
-});
-// oracle-change: Reusing an app name must never restore excluded export grades.
-it("keeps design scorecards ungraded for performance without a matched study", async () => {
-  const { GroupQuickReview } = await import("./store-quick-review");
-  const grid = scoreGrid("figma");
-  ok(grid);
-  const view = render(<GroupQuickReview group={grid} slug="figma" />);
-  expect(view.queryAllByRole("link", { name: /Performance/ })).toHaveLength(0);
-  expect(view.getAllByText("No timing")).toHaveLength(3);
-  expect(view.queryByText(/median exports/)).toBeNull();
-});
 it.each(["lightroom", "illustrator", "tldraw"])(
   "starts %s switching questions closed",
   async (slug) => {

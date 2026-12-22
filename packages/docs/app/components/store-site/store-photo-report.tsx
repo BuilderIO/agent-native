@@ -446,7 +446,7 @@ export function FeatureReport({
 
 // Editorial content for the English comparison edition.
 const article = {
-  core: "Core features graded for the benchmark ·",
+  core: "Features graded for the benchmark ·",
   extra: "· Additional checks for switching ·",
   method: "How we verify features",
   scroll: "Swipe across the table to see all the apps.",

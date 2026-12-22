@@ -1,11 +1,4 @@
-import { PooledBreakdown } from "./store-community";
-import {
-  benchmarkFeedback,
-  benchmarkSources,
-  isSupportSource,
-} from "./store-community-data";
 import { TimingChart, TimingSection } from "./store-editor-timing";
-import { Grade } from "./store-grade";
 import { Highlights } from "./store-highlights";
 import {
   studyRatio,
@@ -32,7 +25,13 @@ export type Feedback = {
   name: string;
   period: string;
   sources: { label: string; counts: [number, number, number] }[];
-  takeaway: string;
+  /** What people love and what they miss, a sentence or two each. */
+  love?: string;
+  miss?: string;
+  /** One summary, for reports that don't split into love and miss. */
+  takeaway?: string;
+  /** Exact words, each linked to its post. */
+  quotes?: { text: string; source: string; href: string }[];
   href: string;
 };
 export type Fieldwork = {
@@ -296,8 +295,6 @@ export function WorkflowTrial({
 }
 
 const copy = {
-  context:
-    "The totals include support requests. We exclude them from scores because support forums attract more complaints.",
   timing: "Performance comparison",
   details: "Test details",
   download: "Download",
@@ -316,48 +313,4 @@ const copy = {
   median: "ms median",
   of: "of",
   validated: "attempts verified",
-  evidence: "Read the reports",
 };
-
-export function feedbackFor(
-  fieldwork: Fieldwork | undefined,
-  ...names: string[]
-) {
-  return fieldwork?.feedback?.find((item) => names.includes(item.name));
-}
-
-export function FieldFeedbackGrade({
-  sources,
-}: {
-  sources: Feedback["sources"];
-}) {
-  return <Grade value={benchmarkFeedback(sources).score} />;
-}
-
-/** One product's reports from a guide's own fieldwork. */
-export function FieldFeedback({ item }: { item: Feedback }) {
-  const { href, sources, takeaway } = item;
-  // The chart counts the sources the grade counts, or every source if none qualify.
-  const graded = benchmarkSources(sources);
-  return (
-    <>
-      <p className="m-0 leading-relaxed text-[var(--b-text-secondary)]">
-        <Highlights text={takeaway} />
-      </p>
-      <div>
-        <PooledBreakdown sources={graded.length ? graded : sources} />
-        <a
-          href={href}
-          className="mt-3 inline-block text-sm underline underline-offset-4"
-        >
-          {copy.evidence}
-        </a>
-        {sources.some(({ label }) => isSupportSource(label)) && (
-          <p className="mt-3 mb-0 text-sm text-[var(--b-text-secondary)]">
-            {copy.context}
-          </p>
-        )}
-      </div>
-    </>
-  );
-}

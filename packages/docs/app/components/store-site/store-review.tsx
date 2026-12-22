@@ -2,19 +2,26 @@ import { Link } from "react-router";
 
 import type { reviewReport } from "../../lib/store-review.server";
 import { GridInner, PageSection } from "../website-redesign/page-grid";
-import { benchmarkIndex, benchmarkMethodology } from "./benchmark-pages";
 import { reviewOriginal, reviewStudies } from "./guides";
 import { GuideStudies } from "./guides/studies";
 import { guideScore } from "./store-benchmark-compatibility";
-import { CommunityReports } from "./store-community";
+import { FeedbackMethod, UserFeedback } from "./store-community";
+import { feedbackFor } from "./store-community-data";
 import { ComparisonQuestions } from "./store-comparison-questions";
 import { storeApps } from "./store-content";
+import { development } from "./store-development";
 import { Development } from "./store-development-chart";
 import { EditorLabel } from "./store-editor-label";
 import { EditorPerformance } from "./store-editor-performance";
 import { EditorWindows } from "./store-editor-windows";
 import { PsdFidelity } from "./store-file-fidelity";
-import { GuideScores } from "./store-guide-scores";
+import { appGrades, GradeTable, originalGrades } from "./store-grade-table";
+import {
+  HowWeGrade,
+  Prices,
+  RelatedGuides,
+  SectionNav,
+} from "./store-guide-parts";
 import { Highlights, Recommendation } from "./store-highlights";
 import { InterfaceGallery } from "./store-interface-gallery";
 import { StoreMods } from "./store-mods";
@@ -23,7 +30,7 @@ import { StoreActions } from "./store-open";
 import { StoreDisclaimer } from "./store-parts";
 import { FeatureReport } from "./store-photo-report";
 import { evidenceUrl } from "./store-photo-report-data";
-import { Customization, EditorPrices } from "./store-quick-review";
+import { Customization } from "./store-customization";
 import { reviewCopy as copy } from "./store-review-data";
 import { AppIcon } from "./store-tiles";
 
@@ -34,27 +41,33 @@ const section =
 const heading = "m-0 text-2xl font-medium tracking-tight";
 const link = "w-fit text-sm font-medium underline! underline-offset-4";
 const words = {
-  features: "See all three editors side by side", // i18n-ignore: English review routes only.
+  features: "Compare every alternative to ", // i18n-ignore: English review routes only.
   verdict: "Would we switch?", // i18n-ignore: English review routes only.
-  context: "Compared with ", // i18n-ignore: English review routes only.
-  more: "See the benchmark methodology", // i18n-ignore: English review routes only.
-  scores: "All benchmarks", // i18n-ignore: English review routes only.
 };
 
 export function StoreReview({
   review,
   score,
+  originalScores,
   grid,
   trials,
+  feedback = [],
   related,
 }: ReturnType<typeof reviewReport>) {
   const app = storeApps.find((entry) => entry.id === review.id);
-  if (!app) throw new Error("Unknown editor");
+  if (!app) throw new Error("Unknown app: " + review.id);
   const original = reviewOriginal(review);
   const trial = trials.at(0);
   const extras = trials.slice(1);
   const fieldwork = trial && { trial, additionalTrials: extras };
   const { compatibility } = review;
+  const reports = [
+    { id: "reports-" + review.id, name: review.name },
+    { id: "reports-original", name: original.name },
+  ].flatMap((product) => {
+    const item = feedbackFor({ feedback }, product.name);
+    return item ? [{ ...product, item }] : [];
+  });
   const editors = [
     {
       name: app.name,
@@ -103,12 +116,37 @@ export function StoreReview({
             </div>
             <EditorWindows windows={editors} />
           </header>
-          <div>
-            <p className="mt-0 mb-3 text-sm text-[var(--b-text-secondary)]">
-              {words.context + original.name}
-            </p>
-            <GuideScores measuredOnly rows={[score]} fieldwork={fieldwork} />
-          </div>
+          <GradeTable
+            products={[
+              appGrades(
+                app,
+                review.name,
+                score,
+                fieldwork,
+                "reports-" + app.id,
+              ),
+              originalGrades(
+                original.name,
+                original.name,
+                original.icon,
+                originalScores,
+                "reports-original",
+              ),
+            ]}
+          />
+          <SectionNav
+            sections={{
+              interface: true,
+              matrix: true,
+              "file-compatibility": true,
+              performance: Boolean(trial),
+              prices: true,
+              reports: reports.length > 0,
+              development: Boolean(development(review.name)),
+              customization: true,
+              mods: modsForApp(app.id).length > 0,
+            }}
+          />
           <section id="interface" className={section}>
             <h2 className={heading}>{review.headline}</h2>
             <p className={text}>
@@ -138,22 +176,13 @@ export function StoreReview({
                   to={`/apps/alternatives/${review.original}/#matrix`}
                   className={link}
                 >
-                  {words.features}
+                  {words.features + original.name}
                 </Link>
               </div>
             }
             grid={grid}
             score={guideScore(score).values[0] ?? null}
           />
-          {trial && (
-            <EditorPerformance
-              trial={trial}
-              extras={extras}
-              slug={review.id}
-              text={original.performance}
-              summary={review.performance}
-            />
-          )}
           <GuideStudies
             studies={[...reviewStudies(review), ...(review.stories ?? [])]}
           />
@@ -168,16 +197,28 @@ export function StoreReview({
               </a>
             </section>
           )}
-
-          <EditorPrices names={grid.apps} plans={original.plans} />
-          <section id="reports" className={section}>
-            <h2 className={heading}>{copy.voice}</h2>
-            <CommunityReports names={[review.name, original.name]} />
-          </section>
+          {trial && (
+            <EditorPerformance
+              trial={trial}
+              extras={extras}
+              slug={review.id}
+              text={original.performance}
+              summary={review.performance}
+            />
+          )}
+          <Prices names={grid.apps} plans={original.plans} />
+          {reports.length > 0 && (
+            <section id="reports" className={section}>
+              <h2 className={heading}>{copy.voice}</h2>
+              {reports.map(({ id, name, item }) => (
+                <UserFeedback key={id} id={id} name={name} reports={item} />
+              ))}
+              <FeedbackMethod />
+            </section>
+          )}
           <Development names={[review.name]} />
           <Customization
             names={grid.apps}
-            showGrade={false}
             modLinks={
               new Map(
                 modsForApp(app.id).length
@@ -190,10 +231,25 @@ export function StoreReview({
           <Recommendation heading={words.verdict} text={review.takeaway} />
           <ComparisonQuestions slug={review.id} />
 
-          <section id="scoring" className={section}>
-            <h2 className={heading}>{copy.methodology}</h2>
+          <RelatedGuides
+            title={copy.related}
+            items={related.map(({ icon, ...item }) => ({
+              ...item,
+              icon: (
+                <img
+                  alt=""
+                  src={icon}
+                  width={32}
+                  height={32}
+                  loading="lazy"
+                  decoding="async"
+                  className="size-8 shrink-0 rounded-[22%] object-contain"
+                />
+              ),
+            }))}
+          />
+          <HowWeGrade>
             <p className={text}>{review.edition}</p>
-            <p className={text}>{copy.scope}</p>
             <p className={text}>{review.feedback}</p>
             <a
               className={link}
@@ -204,27 +260,7 @@ export function StoreReview({
             >
               {copy.proof}
             </a>
-            <div className="flex flex-wrap gap-5">
-              <Link className={link} to={benchmarkMethodology.path}>
-                {words.more}
-              </Link>
-              <Link className={link} to={benchmarkIndex.path}>
-                {words.scores}
-              </Link>
-            </div>
-          </section>
-          <nav aria-labelledby="related-guides" className={section}>
-            <h2 className={heading} id="related-guides">
-              {copy.related}
-            </h2>
-            <div className="flex flex-wrap gap-x-6 gap-y-3">
-              {related.map(({ name, path }) => (
-                <Link key={path} className={link} to={path}>
-                  {name}
-                </Link>
-              ))}
-            </div>
-          </nav>
+          </HowWeGrade>
         </GridInner>
       </PageSection>
       <StoreDisclaimer />

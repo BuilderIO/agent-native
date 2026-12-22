@@ -7,6 +7,7 @@ import {
   benchmarkFields,
   defaults,
   fitScore,
+  notGraded,
   type RankedApp,
 } from "./store-scoring";
 import { useStorePath } from "./store-site-flag";
@@ -25,7 +26,7 @@ const text = {
   gap: "Adjust the weights above to match what matters to you.",
   observations: "View timings",
   cli: "Scripted CLI speed",
-  overall: "Score",
+  overall: "Overall",
   leaderboard: "Rankings",
   original: "Compared with",
   app: "App",
@@ -105,37 +106,42 @@ export function Ranking({
                 </span>
               </div>
             ))}
-            {items.map((r) => (
-              <a
-                key={r.id}
-                href={r.href}
-                title={r.app + " · " + display(r.score)}
-                aria-label={r.app + " · " + display(r.score)}
-                className="group relative flex min-w-0 items-center gap-2 py-2 pe-10 hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 md:max-w-32 md:flex-1 md:flex-col md:gap-0 md:p-0 md:pt-6"
-              >
-                <span className="flex w-28 shrink-0 items-center gap-2 md:order-last md:mt-3 md:w-full md:flex-col md:gap-1">
-                  <AppIcon app={r.icon} size={22} />
-                  <span
-                    className="max-w-full truncate leading-tight group-hover:underline md:text-[11px]"
-                    title={r.app}
-                  >
-                    {r.app}
-                  </span>
-                </span>
-                <span className="flex h-3 w-full md:h-[190px] md:max-w-11 md:flex-col-reverse">
-                  {r.parts.map((p, i) => (
+            {items
+              .filter((r) => r.score !== null)
+              .map((r) => (
+                <a
+                  key={r.id}
+                  href={r.href}
+                  title={r.app + " · " + display(r.score)}
+                  aria-label={r.app + " · " + display(r.score)}
+                  className="group relative flex min-w-0 items-center gap-2 py-2 pe-10 hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 md:max-w-32 md:flex-1 md:flex-col md:gap-0 md:p-0 md:pt-6"
+                >
+                  <span className="flex w-28 shrink-0 items-center gap-2 md:order-last md:mt-3 md:w-full md:flex-col md:gap-1">
+                    <AppIcon app={r.icon} size={22} />
                     <span
-                      key={i}
-                      className="shrink-0"
-                      style={{ flexBasis: p + "%", backgroundColor: colors[i] }}
-                    />
-                  ))}
-                  <strong className="absolute end-0 shrink-0 self-center font-medium md:static md:mb-1">
-                    {display(r.score)}
-                  </strong>
-                </span>
-              </a>
-            ))}
+                      className="max-w-full truncate leading-tight group-hover:underline md:text-[11px]"
+                      title={r.app}
+                    >
+                      {r.app}
+                    </span>
+                  </span>
+                  <span className="flex h-3 w-full md:h-[190px] md:max-w-11 md:flex-col-reverse">
+                    {r.parts.map((p, i) => (
+                      <span
+                        key={i}
+                        className="shrink-0"
+                        style={{
+                          flexBasis: p + "%",
+                          backgroundColor: colors[i],
+                        }}
+                      />
+                    ))}
+                    <strong className="absolute end-0 shrink-0 self-center font-medium md:static md:mb-1">
+                      {display(r.score)}
+                    </strong>
+                  </span>
+                </a>
+              ))}
           </div>
         </div>
         <div className="lg:border-s lg:border-[var(--b-border-subtle)] lg:ps-7">
@@ -184,7 +190,7 @@ export function Ranking({
         <h2 className="m-0 text-2xl font-medium tracking-tight">
           {text.leaderboard}
         </h2>
-        <div className="mt-5 grid grid-cols-[1fr_1fr_5rem] items-center gap-2 text-sm lg:grid-cols-[1.45fr_1.3fr_5rem_repeat(5,1fr)]">
+        <div className="mt-5 grid grid-cols-[1fr_1fr_6rem] items-center gap-2 text-sm lg:grid-cols-[1.45fr_1.3fr_6rem_repeat(5,1fr)]">
           {[text.app, text.original, text.overall, ...text.fields].map(
             (field, i) => (
               <span
@@ -206,7 +212,9 @@ export function Ranking({
               aria-label={[
                 r.app,
                 r.original,
-                text.overall + " " + display(r.score),
+                text.overall +
+                  " " +
+                  (r.score === null ? notGraded : display(r.score)),
                 ...text.fields.map(
                   (field, i) =>
                     (r.id === "opencode" && i === 2 ? text.cli : field) +
@@ -229,7 +237,13 @@ export function Ranking({
               </span>
               <span className={muted}>{r.original}</span>
               <span className="text-end">
-                {r.score === null ? display(null) : <Grade value={r.score} />}
+                {r.score === null ? (
+                  <span className={fine + " whitespace-nowrap"}>
+                    {notGraded}
+                  </span>
+                ) : (
+                  <Grade value={r.score} />
+                )}
               </span>
               {r.values.map((value, i) => (
                 <span key={i} className="hidden text-end lg:block">

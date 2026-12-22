@@ -127,11 +127,12 @@ it("resolves every ranking to a unique score and the evidence in the shared guid
   expect(code).not.toMatch(/\d\/5 metrics/);
   expect(code).toContain("6/10");
   expect(code).toContain("ms-vscode.extension-test-runner");
-  // oracle-change: An editor gets an overall grade only once its performance is measured.
   expect(code).toContain("VS Code (OSS) · Features");
-  expect(code).not.toContain("VS Code (OSS) · Overall");
-  // oracle-change: The table shows an overall grade for every product or for none.
-  expect(code).not.toContain("Zed · Overall");
+  // oracle-change: Every product has an Overall cell. It reads "Not yet graded" until every category has a grade.
+  for (const name of ["VS Code (OSS)", "Zed"])
+    expect(
+      code?.split('aria-label="' + name + ' · Overall"')[1]?.split("</a>")[0],
+    ).toContain("Not yet graded");
   expect(code).toContain("Zed · Performance");
   for (const [html, original] of [
     [code, "Visual Studio Code"],

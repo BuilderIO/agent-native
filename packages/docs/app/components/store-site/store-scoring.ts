@@ -7,12 +7,14 @@ export type RankedApp = RankingRows[number] & {
 };
 export const defaults = [40, 20, 20, 10, 10];
 export const benchmarkFields = [
-  "Core features",
+  "Features",
   "Compatibility",
   "Performance",
-  "Active development",
-  "User sentiment",
+  "Development",
+  "User feedback",
 ];
+export const notGraded = "Not yet graded";
+
 export function fitScore(row: RankedApp, weights: number[]) {
   const project = development(row.app);
   const total = row.supported + row.partial + row.missing + row.unknown;
@@ -25,7 +27,11 @@ export function fitScore(row: RankedApp, weights: number[]) {
     project ? (project.archived ? 0 : (project.active * 100) / 12) : null,
     row.feedback,
   ];
-  const sum = weights.reduce((n, w, i) => n + (values[i] === null ? 0 : w), 0);
+  // No measured performance, no overall grade.
+  const sum =
+    row.performance === null
+      ? 0
+      : weights.reduce((n, w, i) => n + (values[i] === null ? 0 : w), 0);
   const parts = values.map((v, i) =>
     sum ? ((v ?? 0) * (weights[i] ?? 0)) / sum : 0,
   );
