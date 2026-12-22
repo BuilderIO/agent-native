@@ -20,7 +20,7 @@ export const searchDescriptions: Partial<Record<string, string>> = {
   audition:
     "Audacity suits recording and cleaning up speech. SoundCraft suits mixing narration with music. Keep Audition if you rely on your usual plug-ins.",
   autocad:
-    "CADCraft suits 2D plans you share as DXF files. Keep AutoCAD if you work with DWG files, which the CADCraft version in our store can’t open or save.",
+    "Use DXF for LibreCAD and QCAD Community. Try CADCraft for personal 2D plans and PDFs. Keep AutoCAD if clients need editable DWGs.",
   capcut:
     "FilmCraft suits interviews and screen recordings you cut on a computer. Keep CapCut for automatic captions and making videos on your phone.",
   chatgpt:
@@ -92,7 +92,7 @@ export const searchDescriptions: Partial<Record<string, string>> = {
   sibelius:
     "MuseScore Studio suits writing scores and making parts for free. Keep Sibelius for music your players already rehearse from, since page turns can move.",
   solidworks:
-    "SolidCraft suits designing your own parts and sharing them as STEP or STL. Keep SolidWorks for existing assemblies, which SolidCraft can’t open.",
+    "Try SolidCraft for 3D printing or FreeCAD for CNC machining. Keep SOLIDWORKS when customers need to edit the original sketches and assemblies.",
   "substance-3d-designer":
     "MaterialCraft suits a surface with a fixed look, made on a Mac. Keep Substance Designer if other artists need SBSAR files with controls they can adjust.",
   "substance-3d-painter":

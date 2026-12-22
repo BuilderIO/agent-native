@@ -69,6 +69,11 @@
     "note": "On Mac, Arc let you write Boosts with CSS and JavaScript to change how individual websites looked and behaved.",
     "url": "https://resources.arc.net/hc/en-us/articles/20498417809815-Arc-for-macOS-2022-Release-Notes"
   },
+  "ArmorPaint": {
+    "level": "source",
+    "note": "ArmorPaint’s code is public, so you can change it and build your own copy.",
+    "url": "https://github.com/armory3d/armory"
+  },
   "Audacity": {
     "level": "source",
     "note": "Edit the audio editor’s source and build your own version with changes to multitrack editing or recording.",
@@ -189,6 +194,11 @@
     "note": "Use a Finder Sync extension to add status badges and contextual menus to files in monitored folders.",
     "url": "https://developer.apple.com/library/archive/documentation/General/Conceptual/ExtensibilityPG/Finder.html"
   },
+  "FreeCAD": {
+    "level": "source",
+    "note": "FreeCAD’s code is public, so you can change it and build your own copy.",
+    "url": "https://github.com/FreeCAD/FreeCAD"
+  },
   "Ghostty": {
     "level": "source",
     "note": "Modify the native macOS interface to change how terminal tabs and splits work.",
@@ -253,6 +263,11 @@
     "level": "source",
     "note": "Edit the Rust source to change how the code editor draws text or handles commands.",
     "url": "https://github.com/lapce/lapce"
+  },
+  "LibreCAD": {
+    "level": "source",
+    "note": "LibreCAD’s code is public, so you can change it and build your own copy.",
+    "url": "https://github.com/LibreCAD/LibreCAD"
   },
   "LightCraft": {
     "level": "source",
@@ -414,6 +429,11 @@
     "note": "Build a UXP plugin to automate edits on a Premiere timeline.",
     "url": "https://developer.adobe.com/premiere-pro/uxp/"
   },
+  "QCAD Community": {
+    "level": "source",
+    "note": "The Community edition’s code is public, so you can change it and build your own copy.",
+    "url": "https://github.com/qcad/qcad"
+  },
   "RustyFiles": {
     "level": "source",
     "note": "Edit the file manager’s source to customize folder navigation or file previews.",
@@ -434,7 +454,7 @@
     "note": "Edit the CAD source to change how parameter edits rebuild a model.",
     "url": "https://github.com/tangency-labs/solidcraft"
   },
-  "SolidWorks": {
+  "SOLIDWORKS": {
     "level": "extensions",
     "note": "Record a sequence of modeling commands as a macro and replay it on another part.",
     "url": "https://help.solidworks.com/2025/english/SolidWorks/sldworks/c_recording_playing_macros.htm"

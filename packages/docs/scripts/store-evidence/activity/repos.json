@@ -10,6 +10,11 @@
     "scope": "Client applications. The cloud server has a separate repository."
   },
   {
+    "name": "ArmorPaint",
+    "repo": "armory3d/armory",
+    "scope": "Includes the Armory game engine, which shares ArmorPaint’s repository."
+  },
+  {
     "name": "Audacity",
     "repo": "audacity/audacity"
   },
@@ -71,6 +76,10 @@
     "repo": "storytold/filmcraft"
   },
   {
+    "name": "FreeCAD",
+    "repo": "FreeCAD/FreeCAD"
+  },
+  {
     "name": "GenOffice Docs",
     "repo": "genspark-ai/genoffice",
     "scope": "The whole GenOffice suite, not only Docs."
@@ -110,6 +119,10 @@
   {
     "name": "Lapce",
     "repo": "lapce/lapce"
+  },
+  {
+    "name": "LibreCAD",
+    "repo": "LibreCAD/LibreCAD"
   },
   {
     "name": "LibreOffice Calc",
@@ -196,6 +209,10 @@
     "name": "PostHog",
     "repo": "PostHog/posthog",
     "scope": "Product monorepo includes enterprise code."
+  },
+  {
+    "name": "QCAD Community",
+    "repo": "qcad/qcad"
   },
   {
     "name": "RustyFiles",

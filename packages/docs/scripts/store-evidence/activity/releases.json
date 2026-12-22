@@ -84,6 +84,11 @@
     "released": 0,
     "unknown": 12
   },
+  "ArmorPaint": {
+    "source": "https://github.com/armory3d/armory/tags",
+    "counted": 12,
+    "released": 2
+  },
   "Audacity": {
     "source": "https://github.com/audacity/audacity/releases",
     "counted": 12,
@@ -220,6 +225,11 @@
     "counted": 12,
     "released": 11
   },
+  "FreeCAD": {
+    "source": "https://github.com/FreeCAD/FreeCAD/releases",
+    "counted": 12,
+    "released": 4
+  },
   "GenOffice Docs": {
     "source": "https://github.com/genspark-ai/genoffice/releases",
     "first": "2026-08-02",
@@ -298,6 +308,11 @@
     "source": "https://github.com/immich-app/immich/releases",
     "counted": 12,
     "released": 9
+  },
+  "LibreCAD": {
+    "source": "https://github.com/LibreCAD/LibreCAD/tags",
+    "counted": 12,
+    "released": 4
   },
   "LibreOffice Calc": {
     "source": "https://blog.documentfoundation.org/blog/category/announcements/",
@@ -492,6 +507,11 @@
     "released": 0,
     "unknown": 12
   },
+  "QCAD Community": {
+    "source": "https://qcad.org/en/changelog/",
+    "counted": 12,
+    "released": 8
+  },
   "RustyFiles": {
     "source": "https://github.com/gelenmedya/rustyfiles/releases",
     "first": "2026-11-08",
@@ -510,7 +530,7 @@
     "counted": 1,
     "released": 1
   },
-  "SolidWorks": {
+  "SOLIDWORKS": {
     "source": "https://www.solidworks.com/sw/support/CustomerBulletins.html?atime=365",
     "counted": 12,
     "released": 0,
