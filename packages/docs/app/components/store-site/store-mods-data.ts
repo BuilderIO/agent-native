@@ -913,7 +913,6 @@ export const featuredMods = illustratedMods.filter(
 
 // Lead each shelf with a mod that makes sense without knowing the app's field.
 export const everydayMods = [
-  "squoosh-batch-compression",
   "excalidraw-tidy-diagram",
   "figcraft-classic-tools",
   "excalidraw-dark",
