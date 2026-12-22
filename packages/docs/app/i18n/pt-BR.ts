@@ -3548,6 +3548,7 @@ const ptBR = {
   nav: {
     mods: "Mods",
     cli: "CLI",
+    customFrontend: "Interface própria",
     legacyApps: "Apps antigas",
     headlessApps: "Apps sem interface",
     modStart: "Início rápido",

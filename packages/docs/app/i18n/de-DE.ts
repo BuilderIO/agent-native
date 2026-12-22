@@ -3567,6 +3567,7 @@ const deDE = {
   nav: {
     mods: "Mods",
     cli: "CLI",
+    customFrontend: "Eigene Oberfläche",
     legacyApps: "Alte Apps",
     headlessApps: "Apps ohne Oberfläche",
     modStart: "Schnellstart",

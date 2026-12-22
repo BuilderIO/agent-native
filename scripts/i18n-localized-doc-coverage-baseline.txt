@@ -16,6 +16,7 @@ ar-SA|actions-package-why
 ar-SA|agent-native-config
 ar-SA|agentkit
 ar-SA|automation-connectors
+ar-SA|custom-frontends
 ar-SA|desktop
 ar-SA|docs-components
 ar-SA|drafts/clips-experimental-features
@@ -83,6 +84,7 @@ de-DE|actions-package-why
 de-DE|agent-native-config
 de-DE|agentkit
 de-DE|automation-connectors
+de-DE|custom-frontends
 de-DE|desktop
 de-DE|docs-components
 de-DE|drafts/clips-experimental-features
@@ -150,6 +152,7 @@ es-ES|actions-package-why
 es-ES|agent-native-config
 es-ES|agentkit
 es-ES|automation-connectors
+es-ES|custom-frontends
 es-ES|desktop
 es-ES|docs-components
 es-ES|drafts/clips-experimental-features
@@ -217,6 +220,7 @@ fr-FR|actions-package-why
 fr-FR|agent-native-config
 fr-FR|agentkit
 fr-FR|automation-connectors
+fr-FR|custom-frontends
 fr-FR|desktop
 fr-FR|docs-components
 fr-FR|drafts/clips-experimental-features
@@ -284,6 +288,7 @@ hi-IN|actions-package-why
 hi-IN|agent-native-config
 hi-IN|agentkit
 hi-IN|automation-connectors
+hi-IN|custom-frontends
 hi-IN|desktop
 hi-IN|docs-components
 hi-IN|drafts/clips-experimental-features
@@ -351,6 +356,7 @@ ja-JP|actions-package-why
 ja-JP|agent-native-config
 ja-JP|agentkit
 ja-JP|automation-connectors
+ja-JP|custom-frontends
 ja-JP|desktop
 ja-JP|docs-components
 ja-JP|drafts/clips-experimental-features
@@ -418,6 +424,7 @@ ko-KR|actions-package-why
 ko-KR|agent-native-config
 ko-KR|agentkit
 ko-KR|automation-connectors
+ko-KR|custom-frontends
 ko-KR|desktop
 ko-KR|docs-components
 ko-KR|drafts/clips-experimental-features
@@ -485,6 +492,7 @@ pt-BR|actions-package-why
 pt-BR|agent-native-config
 pt-BR|agentkit
 pt-BR|automation-connectors
+pt-BR|custom-frontends
 pt-BR|desktop
 pt-BR|docs-components
 pt-BR|drafts/clips-experimental-features
@@ -552,6 +560,7 @@ zh-CN|actions-package-why
 zh-CN|agent-native-config
 zh-CN|agentkit
 zh-CN|automation-connectors
+zh-CN|custom-frontends
 zh-CN|desktop
 zh-CN|docs-components
 zh-CN|drafts/clips-experimental-features
@@ -619,6 +628,7 @@ zh-TW|actions-package-why
 zh-TW|agent-native-config
 zh-TW|agentkit
 zh-TW|automation-connectors
+zh-TW|custom-frontends
 zh-TW|desktop
 zh-TW|docs-components
 zh-TW|drafts/clips-experimental-features
