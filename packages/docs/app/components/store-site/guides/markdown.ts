@@ -1,5 +1,5 @@
 import { reviewCopy } from "../store-review-data";
-import type { Inline, StoryStudy, Study, Verdict } from "./types";
+import type { FileResults, Inline, StoryStudy, Study, Verdict } from "./types";
 
 const link = (text: string, href: string) => "[" + text + "](" + href + ")";
 /** Puts a dot between two links in a row, so their names don't run together. */
@@ -16,6 +16,21 @@ export const inlineMarkdown = (parts: Inline[]) =>
       typeof part === "string" ? part : link(part.text, part.href),
     )
     .join("");
+
+export function fileTableMarkdown({ columns, rows, caption }: FileResults) {
+  const row = (cells: (string | number)[]) => "| " + cells.join(" | ") + " |";
+  const table = [
+    row(["App", ...columns]),
+    row(["App", ...columns].map(() => "---")),
+    ...rows.map(({ app, cells = [], note }) =>
+      row([
+        app,
+        ...columns.map((_, i) => (i ? cells[i] : (note ?? cells[i])) ?? ""),
+      ]),
+    ),
+  ].join("\n");
+  return caption ? table + "\n\n" + caption : table;
+}
 
 /** The good and bad points, on a review and on an alternatives page. */
 export function pointsMarkdown({ good, bad }: Verdict, level: string) {

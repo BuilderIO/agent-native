@@ -8,6 +8,7 @@ import {
 } from "../components/store-site/guides";
 import { highlightsFor } from "../components/store-site/guides/highlights";
 import {
+  fileTableMarkdown,
   inlineMarkdown,
   pointsMarkdown,
   studyMarkdown,
@@ -234,6 +235,9 @@ export function buildReviewPages(
       ),
       ...reviewSections(review).map(studyMarkdown),
       "## " + review.compatibility.heading,
+      ...(review.compatibility.table
+        ? [fileTableMarkdown(review.compatibility.table)]
+        : []),
       `${review.compatibility.body} [${review.compatibility.evidence.label}](${review.compatibility.evidence.href})`,
       ...(trials.length ? ["## Performance", review.edition] : []),
       ...trials.flatMap((t) => [

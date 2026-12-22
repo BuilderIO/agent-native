@@ -18,6 +18,7 @@ import {
   sharedEntry,
 } from "../components/store-site/guides/comparisons";
 import {
+  fileTableMarkdown,
   pointsMarkdown,
   studyMarkdown,
 } from "../components/store-site/guides/markdown";
@@ -675,6 +676,9 @@ export function buildAlternativesPages(
             ? [
                 "## " + words.compatibility.heading,
                 "",
+                ...(words.compatibility.table
+                  ? [fileTableMarkdown(words.compatibility.table), ""]
+                  : []),
                 words.compatibility.body,
                 "",
                 link(

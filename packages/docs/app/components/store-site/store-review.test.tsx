@@ -347,9 +347,12 @@ it.each(reviews.filter(({ id }) => storeApps.some((app) => app.id === id)))(
       expect(links.review).toBeUndefined();
       // oracle-change: These listings lead with a different guide from the one their review uses.
       const guide =
-        { dbeaver: "tableplus", zed: "cursor", openslide: "pitch" }[
-          review.id
-        ] ?? review.original;
+        {
+          dbeaver: "tableplus",
+          openslide: "pitch",
+          univer: "google-sheets",
+          zed: "cursor",
+        }[review.id] ?? review.original;
       expect(links.readingPath).toBe(`/apps/alternatives/${guide}/`);
     }
   },

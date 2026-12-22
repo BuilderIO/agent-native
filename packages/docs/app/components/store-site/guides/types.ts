@@ -115,9 +115,21 @@ export type GuideSlide = {
   height?: number;
 };
 
+/** How each app did with the same test files. */
+export type FileResults = {
+  columns: string[];
+  /** The column that sets the grade, counting from 0. It stands out. */
+  graded?: number;
+  /** An app has a cell for every column, or one note across the whole row. */
+  rows: { app: string; cells?: (string | number)[]; note?: string }[];
+  caption?: string;
+};
+
 export type Compatibility = {
   /** The reader’s question. */
   heading: string;
+  /** Shown before the text. */
+  table?: FileResults;
   body: string;
   evidence: { label: string; href: string };
   /** Adds the interactive results for the PSD sample set. */

@@ -7,6 +7,7 @@ import { reviews } from "./guides";
 import type { Compatibility, Credit } from "./guides/types";
 import { feedbackMeaning } from "./store-community-data";
 import { editorPrice } from "./store-comparison-sources";
+import { FileTable } from "./store-file-table";
 import { Grade } from "./store-grade";
 import type { GradedProduct } from "./store-grade-table";
 import { Highlights } from "./store-highlights";
@@ -337,12 +338,14 @@ export function Prices({
 
 export function FileCompatibility({
   heading: title,
+  table,
   body,
   evidence,
 }: Omit<Compatibility, "samples">) {
   return (
     <section id="file-compatibility" className={"grid gap-4 " + section}>
       <h2 className={heading}>{title}</h2>
+      {table && <FileTable {...table} />}
       {body.split("\n\n").map((paragraph) => (
         <p
           key={paragraph}
