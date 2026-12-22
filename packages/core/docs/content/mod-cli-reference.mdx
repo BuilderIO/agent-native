@@ -26,9 +26,11 @@ npx an-mod@latest opencode opencode-diff-bookmarks --plan
 Without `--plan`, the command applies the mod and runs the app's scripts. If prompted, press **Enter** to install or choose **2** for **Use an existing clone and remember it**.
 
 - `--repo <clone>` selects a clone and saves its path after the mod is applied. `--plan` saves no choice.
-- `--dir <folder>` selects a CLI copy for this run only. The shortcut accepts either `--dir` or `--repo`.
-- `--yes` skips the prompt and uses the saved clone or default install. This also happens with `--json`, in CI or without a terminal.
+- `--dir <folder>` selects a CLI copy for this run only. `<app> <mod>` accepts `--dir` or `--repo`, not both.
+- `--yes` skips the prompt. The CLI uses the saved clone or default copy. If there is none, it installs one and runs it. `--json`, `--dir`, CI and running without a terminal skip the prompt too.
 - `--foreground` waits for the app to exit.
+
+T3 Code opens in your browser with its own data, so your existing chats aren't there. The CLI doesn't separate data for other apps, which may use the same data as the version you already have.
 
 ## Shared flags {#flags}
 
@@ -44,7 +46,7 @@ Without `--plan`, the command applies the mod and runs the app's scripts. If pro
 | -------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `list --apps`                    | List CLI and Desktop installs. Add `--dir` to list CLI copies in one folder.                                                                                           |
 | `install <app>`                  | Clone a catalog ID or `owner/repo[@ref]`. [Install options](/docs/mod-cli-install/#source) include `--dir`, `--no-setup`, `--desktop-base` and `--dock`.               |
-| `open <app>`                     | Start a registered app in the background. Use `--foreground` for terminal output and `--dir` to select a copy.                                                         |
+| `open <app>`                     | Start a registered app in the background. Use `--foreground` for terminal output and to stop it with **Ctrl+C**. Use `--dir` to select a copy.                         |
 | `shortcut add <app>`             | Create a macOS launcher in `~/Applications`. Accepts `--dir`.                                                                                                          |
 | `shortcut remove <app>`          | Remove the launcher and keep the checkout. Accepts `--dir`.                                                                                                            |
 | `search [query]`, `find [query]` | Search IDs, titles, summaries and app names. Omit the query to browse. Filter with `--repo`.                                                                           |
@@ -67,12 +69,12 @@ For a [stack](/docs/mod-cli-stack/) in `~/Projects/apps/excalidraw`, use `--repo
 
 ## Authoring {#authoring}
 
-| Command                              | What it does                                                                                                                            |
-| ------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------- |
-| `diff`                               | Print tracked changes against `--base <ref>` (default `HEAD`).                                                                          |
-| `init <id>`                          | Save that diff in `.agent-native/mods/<id>`. Accepts the same `--base` option.                                                          |
-| `validate [dir]`                     | Check the package and report its manifest and digest. Defaults to the current folder.                                                   |
-| `publish [dir] --to owner/repo/path` | Push a branch with the package from the given folder or current folder. [Preview first](/docs/mod-cli-publish/#share) with `--dry-run`. |
+| Command                              | What it does                                                                                                                                            |
+| ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `diff`                               | Print tracked changes against `--base <ref>` (default `HEAD`).                                                                                          |
+| `init <id>`                          | Save that diff in `.agent-native/mods/<id>`. Accepts the same `--base` option.                                                                          |
+| `validate [dir]`                     | Check the package and report its manifest and digest. Defaults to the current folder.                                                                   |
+| `publish [dir] --to owner/repo/path` | Push a branch with the package from the given folder or current folder, without asking. [Preview first](/docs/mod-cli-publish/#share) with `--dry-run`. |
 
 ## Update checks {#updates}
 
@@ -99,13 +101,13 @@ Use `desktop:excalidraw` to select a Desktop install. On macOS, `open` can reque
 
 Check the JSON `state` too. Plans, launch requests and Desktop links can all return `0` without applying a patch.
 
-| Code | State              | Next step                                                                    |
-| ---- | ------------------ | ---------------------------------------------------------------------------- |
-| `0`  | Varies by command  | Inspect the result and test the feature after applying.                      |
-| `1`  | `error`            | Check the reported failure, such as a Git fetch error.                       |
-| `2`  | `invalid`          | Correct the input or review the stated restriction.                          |
-| `3`  | `busy_or_stale`    | Wait for other changes to finish, check the target and plan again.           |
-| `4`  | `needs_resolution` | [Repair the saved files](/docs/mod-cli-stack/#conflicts), verify and commit. |
+| Code | State              | Next step                                                                                             |
+| ---- | ------------------ | ----------------------------------------------------------------------------------------------------- |
+| `0`  | Varies by command  | Inspect the result and test the feature after applying.                                               |
+| `1`  | `error`            | Check the reported failure, such as a Git fetch error.                                                |
+| `2`  | `invalid`          | Correct the input or review the stated restriction.                                                   |
+| `3`  | `busy_or_stale`    | Read the error. Another command may be running, you may have several copies, or the checkout changed. |
+| `4`  | `needs_resolution` | [Repair the saved files](/docs/mod-cli-stack/#conflicts), verify and commit.                          |
 
 ## If something goes wrong
 

@@ -15,7 +15,7 @@ A catalog ID selects a specific Git commit. Use `--no-setup` to defer dependency
 npx an-mod@latest install excalidraw --no-setup
 ```
 
-This creates `~/.agent-native/apps/excalidraw`. To put a second copy in `~/Projects/apps/excalidraw`, use a GitHub `owner/repo@ref`. The optional `@ref` selects a branch, tag or commit.
+This creates `~/.agent-native/apps/excalidraw`. To put a second copy in `~/Projects/apps/excalidraw`, add `--dir`. You can also name a GitHub `owner/repo@ref` instead of a catalog ID. The optional `@ref` selects a branch, tag or commit.
 
 ```bash
 npx an-mod@latest install excalidraw/excalidraw@a2ec2889babf7d2295469c6d90ebe77fae57df84 --dir ~/Projects/apps
@@ -40,7 +40,9 @@ npx an-mod@latest open excalidraw --dir ~/.agent-native/apps --foreground
 npx an-mod@latest open excalidraw --dir ~/Projects/apps --foreground
 ```
 
-`--foreground` shows app output and lets you stop with **Ctrl+C**. Otherwise, `open` returns a process ID. Check that the app loads. After you add a mod, `open` runs the result in a separate folder without your uncommitted edits.
+`--foreground` shows app output and lets you stop with **Ctrl+C**. Without it, the app runs in the background and `open` returns a process ID. The CLI has no `stop` command, so use `--foreground` if you want an easy way to stop the app. Check that the app loads.
+
+After you add a mod, `open` runs the result in a separate folder without your uncommitted edits. [Don't commit in a copy that has mods](/docs/mod-cli-stack/#commits).
 
 ## Keep a launcher in the Dock {#dock}
 

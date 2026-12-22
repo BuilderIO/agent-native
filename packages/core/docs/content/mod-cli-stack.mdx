@@ -32,6 +32,8 @@ npx an-mod@latest add excalidraw-paste-table excalidraw-export-grid --repo . --p
 
 Check `target`, then review the files and checks in each step. `drift: true` means the mod was written for a different app commit. Inspect the differences first. Even with `drift: false`, patches can conflict. Planning doesn't apply them.
 
+The plan doesn't show the code. Read each mod's `changes.patch` on GitHub before you add it. `add` doesn't ask for confirmation, and opening the app runs the code.
+
 ```bash
 npx an-mod@latest add excalidraw-paste-table excalidraw-export-grid --repo .
 npx an-mod@latest status --repo .
@@ -41,6 +43,13 @@ The CLI applies the patches to your current commit or existing stack in a separa
 
 Run the `git diff HEAD ...` command shown in `next` after `add`. For an installed copy, [reopen the app](/docs/mod-cli-install/#launch) to test both changes.
 
+### Keep your own commits separate {#commits}
+
+Don't commit or switch branches in a copy that has mods. The CLI ties your mods to the branch or commit you started from.
+
+- A copy made by `install` isn't on a branch. After a commit there, `status` and `open` no longer find your mods. Run `git switch -c my-changes` before you commit. The new branch starts without mods.
+- In your own clone, a commit after adding mods makes later commands stop with `Checkout changed since publication`.
+
 ## Install a mod from a GitHub URL {#github}
 
 A mod doesn't need a Store listing. This example targets Ghostty on macOS.
@@ -49,7 +58,7 @@ A mod doesn't need a Store listing. This example targets Ghostty on macOS.
 npx an-mod@latest info https://github.com/BuilderIO/agent-native/tree/main/mods/ghostty-natural-language-terminal --json
 ```
 
-Review `mod.target`, `mod.base` and `mod.files`. In a clone of `ghostty-org/ghostty` at `mod.base`, replace `URL` with `mod.url` to use the exact commit you inspected. Only apply a plan you trust.
+Review `mod.target`, `mod.base` and `mod.files`. In a clone of `ghostty-org/ghostty` at `mod.base`, replace `URL` with `mod.url` to use the exact commit you inspected. Read `changes.patch` at that address first.
 
 ```bash
 npx an-mod@latest add URL --repo . --plan
@@ -71,7 +80,7 @@ npx an-mod@latest resolve OPERATION --repo . --verify
 npx an-mod@latest resolve OPERATION --repo . --commit
 ```
 
-If another patch conflicts, repeat with the details from the new error.
+If another patch conflicts, repeat with the details from the new error. Finish the repair before you run other stack commands or commit. Otherwise you can't save it.
 
 ## Undo a change {#undo}
 

@@ -61,6 +61,7 @@ On a fresh copy, `mods` is now empty. To keep later changes, [remove just Paste 
 ## If something goes wrong
 
 - `Already installed. Use open excalidraw or specify a different --dir.` Check the path with `npx an-mod@latest list --apps`. Skip installation to reuse it.
+- `Cannot read properties of undefined (reading 'endsWith')` Your Node.js is too old. Install 22.18 or later.
 - `Already installed: excalidraw-paste-table` Skip both `add` commands and go straight to `status` and `open`.
 - `Nothing to roll back` Check `status --repo excalidraw` for the right copy and its installed mods.
 
