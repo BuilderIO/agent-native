@@ -159,12 +159,15 @@ const deDE = {
     modsDescription:
       "Finde Mods nach App oder Aufgabe, sieh dir die Änderungen an und öffne die Mods in Agent-Native.",
     modsWhat: {
+      heading: "Passe eine App an deine Arbeitsweise an",
+      intro:
+        "Mods geben einer App neue Funktionen oder ändern ihr Aussehen. Hol dir unten einen Mod oder sag deinem KI-Agenten, was du möchtest.",
+      all: "Alle",
       title: "Mods ändern, wie eine App aussieht und funktioniert",
       body: "Füge einen Mod hinzu, den jemand anderes erstellt hat, oder beschreibe die gewünschte Änderung und lass sie von deinem Agenten umsetzen. Du kannst einen Mod jederzeit entfernen oder deinen eigenen mit anderen teilen. Mods funktionieren mit vielen der kostenlosen Open-Source-Apps im Store.",
       developers:
         "Für Entwickler ist es wie ein Paketmanager für Änderungen am Quellcode einer App.",
       guide: "So funktionieren Mods",
-      browse: "Mods ansehen",
       darkroomBefore:
         "Ein Foto von einem Bergsee mit Menüs darüber und angedockten Bedienfeldern auf der rechten Seite.",
       darkroomAfter:

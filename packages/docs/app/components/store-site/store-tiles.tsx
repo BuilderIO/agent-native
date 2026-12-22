@@ -11,6 +11,8 @@ import { useFeaturedShelf } from "./store-shelf";
 import { useStorePath } from "./store-site-flag";
 
 const asset = "/store-preview/icons/";
+export const storeTitle =
+  "m-0 text-[length:var(--b-t-heading-4)] font-medium leading-tight tracking-[-0.025em]";
 const pill =
   "hidden @min-[330px]:inline-flex shrink-0 items-center rounded-full px-3.5 py-1.5 text-sm font-medium";
 
@@ -52,6 +54,7 @@ export function FeatureCard({
   dimensions,
   eager = false,
   carousel,
+  hero = false,
   closeUp,
   badge,
   action,
@@ -64,10 +67,35 @@ export function FeatureCard({
   dimensions?: { width: number; height: number };
   eager?: boolean;
   carousel?: boolean;
+  hero?: boolean;
   closeUp?: ReactNode;
   badge?: ReactNode;
   action: string;
 }) {
+  if (hero) {
+    return (
+      <Link
+        data-an-prefetch="viewport"
+        to={to}
+        data-art={theme.finish}
+        style={theme.style}
+        className="store-poster @container block h-full overflow-hidden rounded-[14px] no-underline hover:no-underline"
+      >
+        <div className="store-hero">
+          <h3>{name}</h3>
+          <p>{summary}</p>
+          <span className="store-hero-action">{action}</span>
+          <StoreScreenshot
+            hero={eager}
+            src={image}
+            width={dimensions?.width}
+            height={dimensions?.height}
+            alt=""
+          />
+        </div>
+      </Link>
+    );
+  }
   return (
     <Link
       data-an-prefetch="viewport"
@@ -121,11 +149,13 @@ export function PromoTile({
   theme,
   eager,
   carousel,
+  hero,
 }: {
   app: App;
   theme: TileTheme;
   eager?: boolean;
   carousel?: boolean;
+  hero?: boolean;
 }) {
   const t = useT();
   const path = useStorePath();
@@ -139,6 +169,7 @@ export function PromoTile({
       dimensions={appScreenshots(app)[0]}
       eager={eager}
       carousel={carousel}
+      hero={hero}
       action={t("store.view")}
     />
   );
@@ -202,23 +233,45 @@ export function Shelf({
 
 export const rowGrid = "grid gap-x-4 gap-y-1 sm:grid-cols-2 lg:grid-cols-3";
 
-export function FeaturedApps({ discover = false }: { discover?: boolean }) {
+export function FeaturedApps({ action }: { action?: ReactNode }) {
   const { key } = useLocation();
   const { tiles, rows } = useFeaturedShelf();
-  return (
-    <>
-      <Rail restoreKey={key}>
-        {tiles.map(({ item: app, theme }, index) => (
-          <PromoTile
-            key={app.id}
-            app={app}
-            theme={theme}
-            carousel
-            eager={discover && index < 2}
-          />
-        ))}
+  const t = useT();
+  const id = useId();
+  const cards = tiles.map(({ item: app, theme }, index) => (
+    <PromoTile
+      key={app.id}
+      app={app}
+      theme={theme}
+      carousel
+      hero={!!action}
+      eager={!!action && index === 0}
+    />
+  ));
+  // With an action this leads the Apps page: one app at a time, full width.
+  return action ? (
+    <section aria-labelledby={id}>
+      <Rail
+        restoreKey={key}
+        hero={(controls) => (
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+            <h2 id={id} className={storeTitle}>
+              {t("store.featured")}
+            </h2>
+            <div className="flex items-center gap-4">
+              {action}
+              {controls}
+            </div>
+          </div>
+        )}
+      >
+        {cards}
       </Rail>
-      {!discover && <AppRows list={rows} scroll />}
+    </section>
+  ) : (
+    <>
+      <Rail restoreKey={key}>{cards}</Rail>
+      <AppRows list={rows} scroll />
     </>
   );
 }
@@ -226,16 +279,18 @@ export function FeaturedApps({ discover = false }: { discover?: boolean }) {
 export function AppRows({
   list,
   scroll = false,
+  stack = false,
 }: {
-  list: App[];
+  list: readonly App[];
   scroll?: boolean;
+  stack?: boolean;
 }) {
   const rows = list.map((app) => <AppRow key={app.id} app={app} />);
   if (!rows.length) return null;
   return scroll ? (
     <Rail compact>{rows}</Rail>
   ) : (
-    <div data-app-rows="" className={rowGrid}>
+    <div data-app-rows="" className={stack ? "grid gap-y-1" : rowGrid}>
       {rows}
     </div>
   );

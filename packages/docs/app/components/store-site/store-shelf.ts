@@ -12,7 +12,7 @@ import {
   type AppGroupId,
 } from "./store-content";
 import {
-  featuredMods,
+  everydayMods,
   modAppIds,
   mods,
   modsInGroup,
@@ -79,12 +79,11 @@ function shelfItems<T extends App | Mod>(
 ) {
   function score(item: T) {
     if (item === preferred) return -1;
-    return mounted ? visitRank(item) : 0;
+    const niche = "app" in item && !everydayMods.includes(item);
+    return (mounted ? visitRank(item) : 0) + Number(niche);
   }
   function order(list: readonly T[]) {
-    return mounted || preferred
-      ? [...list].sort((a, b) => score(a) - score(b))
-      : list;
+    return [...list].sort((a, b) => score(a) - score(b));
   }
   const ranked = order(candidates.filter((item) => items.includes(item)));
   const lead = ranked.at(0);
@@ -121,7 +120,7 @@ export function useModShelves(
             (a, b) => modAppIds.indexOf(a.app) - modAppIds.indexOf(b.app),
           )
         : group,
-      featuredMods,
+      everydayMods,
       !category,
     );
     const tiles = themedTiles(picks, above);
@@ -134,7 +133,8 @@ export function useModShelves(
 export function useAppShelves(discover: boolean) {
   const mounted = useShellSettled();
   const featured = useFeaturedShelf();
-  let previous = featured.tiles.map((tile) => tile.theme);
+  // Featured shows one full-width card, so only that color sits above the shelves.
+  let previous = featured.tiles.slice(0, 1).map((tile) => tile.theme);
   const shelves = appGroups.map(({ id }) => {
     const group = appsInGroup(id);
     const { picks, rows } = shelfItems(
@@ -144,8 +144,10 @@ export function useAppShelves(discover: boolean) {
       discover,
       group.find(categoryLead),
     );
+    // One large card alone leaves half the row empty.
+    if (picks.length < 2) return { id, tiles: [], rows: group };
     const tiles = themedTiles(picks, previous);
-    if (tiles.length) previous = tiles.map((tile) => tile.theme);
+    previous = tiles.map((tile) => tile.theme);
     return { id, tiles, rows };
   });
   return { shelves, previous };

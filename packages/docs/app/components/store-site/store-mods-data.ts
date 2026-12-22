@@ -911,6 +911,32 @@ export const featuredMods = illustratedMods.filter(
   (mod) => canPromote(mod.app) && modImage(mod),
 );
 
+// Lead each shelf with a mod that makes sense without knowing the app's field.
+export const everydayMods = [
+  "squoosh-batch-compression",
+  "excalidraw-tidy-diagram",
+  "figcraft-classic-tools",
+  "excalidraw-dark",
+  "simple-sidebar",
+  "browser-element-picker",
+  "pireel-correct-all",
+  "opendaw-strip-silence",
+  "pireel-import-captions",
+  "univer-highlight-duplicates",
+  "pdfcraft-find-blanks",
+  "wordcraft-find-repeats",
+  "univer-compare-sheets",
+  "posthog-rotate-dashboards",
+  "posthog-pin-baseline",
+  "zen-snooze-tabs",
+  "brave-ask-my-tabs",
+  "zen-tab-cleanup",
+  "mailcraft-split-inbox",
+  "mailcraft-check-audience",
+  "super-productivity-quick-capture",
+  "super-productivity-freshstart",
+].flatMap((id) => mods.find((mod) => mod.id === id) ?? []);
+
 // Apps that have at least one mod, in catalog order.
 export const modAppIds = [...new Set(mods.map((mod) => mod.app))];
 

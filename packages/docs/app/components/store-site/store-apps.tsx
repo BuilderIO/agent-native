@@ -18,7 +18,6 @@ import {
   storeMuted,
   storePanel,
   StoreSearch,
-  storeTitle,
   useSeeAll,
 } from "./store-browse";
 import {
@@ -53,6 +52,7 @@ import {
   PromoTile,
   Shelf,
   StoreScreenshot,
+  storeTitle,
 } from "./store-tiles";
 
 const stars: Record<string, number> = snapshot.stars;
@@ -132,6 +132,8 @@ export function StoreApps() {
   const shelves = category
     ? overview.shelves.filter(({ id }) => id === category.id)
     : overview.shelves;
+  const large = shelves.filter(({ tiles }) => tiles.length > 0);
+  const small = shelves.filter(({ tiles }) => !tiles.length);
   return (
     <div className="builder-brand-tokens font-[family-name:var(--b-font-sans)] text-[var(--b-text-primary)]">
       <PageSection gridLines="edges">
@@ -213,8 +215,7 @@ export function StoreApps() {
                   </div>
                 )}
                 {!all && !category && (
-                  <Shelf
-                    title={t("store.featured")}
+                  <FeaturedApps
                     action={
                       <Link className={shelfLink} to={appsPath()}>
                         {t("store.all")}
@@ -225,9 +226,7 @@ export function StoreApps() {
                         />
                       </Link>
                     }
-                  >
-                    <FeaturedApps discover />
-                  </Shelf>
+                  />
                 )}
                 {all && sort !== "category" ? (
                   <AppRows
@@ -238,7 +237,7 @@ export function StoreApps() {
                     )}
                   />
                 ) : (
-                  shelves.map(({ id, tiles, rows }, index) => (
+                  large.map(({ id, tiles, rows }, index) => (
                     <Fragment key={id}>
                       <Shelf
                         title={t(`store.${id}`)}
@@ -273,6 +272,21 @@ export function StoreApps() {
                       )}
                     </Fragment>
                   ))
+                )}
+                {(!all || sort === "category") && small.length > 0 && (
+                  <div
+                    className={`grid gap-10 md:gap-x-4 ${small.length > 1 ? "md:grid-cols-2" : ""}`}
+                  >
+                    {small.map(({ id, rows }) => (
+                      <Shelf
+                        key={id}
+                        title={t(`store.${id}`)}
+                        headingId={"category-" + id}
+                      >
+                        <AppRows list={rows} stack={small.length > 1} />
+                      </Shelf>
+                    ))}
+                  </div>
                 )}
                 {!all && (
                   <Link

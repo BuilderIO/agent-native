@@ -14,7 +14,7 @@ import {
 import { appGroups } from "./store-content";
 import { ModsBrowser } from "./store-mods";
 import { modAppIds, mods, modsInGroup } from "./store-mods-data";
-import { ModsHero, type HeroVersion } from "./store-mods-intro";
+import { ModsIntro } from "./store-mods-intro";
 import { StoreActions } from "./store-open";
 import { StoreDisclaimer } from "./store-parts";
 import { useStorePath } from "./store-site-flag";
@@ -28,10 +28,6 @@ export function StoreModsPage() {
   const [params, setParams] = useSearchParams();
   const seeAll = useSeeAll();
   const settled = useShellSettled();
-  // TEMPORARY for the pick: ?v=1, 2 or 3 chooses the page structure.
-  const v = params.get("v");
-  const version: HeroVersion = v === "2" || v === "3" ? v : "1";
-  const keep = v ? "v=" + v : "";
   const selected = mods.find((mod) => mod.id === params.get("mod"));
   const appId =
     selected?.app ?? modAppIds.find((id) => id === params.get("app"));
@@ -47,10 +43,7 @@ export function StoreModsPage() {
     setParams(next, { replace: true, preventScrollReset: true });
   }
   function modsPath(group?: string) {
-    const search = [group && "category=" + group, keep]
-      .filter(Boolean)
-      .join("&");
-    return path("/apps/mods", search && "?" + search);
+    return path("/apps/mods", group && "?category=" + group);
   }
   const target = selected || term ? undefined : (category?.id ?? appId);
   useLayoutEffect(() => {
@@ -79,7 +72,7 @@ export function StoreModsPage() {
               <StoreActions type="mod" id={selected.id} />
             </div>
           ) : (
-            <ModsHero version={version} search={search} searching={!!term} />
+            <ModsIntro search={search} searching={!!term} />
           )}
           <div id={browseId} className="scroll-mt-20">
             <ModsBrowser
@@ -88,11 +81,6 @@ export function StoreModsPage() {
               appId={appId ?? "all"}
               category={category?.id}
               action={(id) => (category ? null : seeAll(modsPath(id), id))}
-              search={
-                version !== "1" && !selected ? (
-                  <div className="w-64 min-w-0 max-sm:flex-1">{search}</div>
-                ) : undefined
-              }
               filters={
                 !selected && (
                   <StoreFilters
@@ -100,7 +88,7 @@ export function StoreModsPage() {
                     items={[
                       {
                         id: "all",
-                        label: t("store.modsHero.all", { defaultValue: "All" }),
+                        label: t("store.modsWhat.all"),
                         to: modsPath(),
                         current: !category && !appId && !term,
                       },

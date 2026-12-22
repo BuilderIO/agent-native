@@ -159,12 +159,15 @@ const esES = {
     modsDescription:
       "Busca mods por aplicación o tarea, consulta los cambios y ábrelos en Agent-Native.",
     modsWhat: {
+      heading: "Haz que una app funcione a tu manera",
+      intro:
+        "Los mods añaden funciones a una app o cambian su aspecto. Consigue uno aquí abajo o dile a tu agente de IA lo que quieres.",
+      all: "Todos",
       title: "Los mods cambian el aspecto y el funcionamiento de una app",
       body: "Añade un mod creado por otra persona o describe el cambio que quieres y pide a tu agente que lo haga. Puedes quitar un mod cuando quieras o compartir el tuyo para que otros lo usen. Los mods funcionan con muchas de las apps gratuitas y de código abierto de la Tienda.",
       developers:
         "Para desarrolladores, es como un gestor de paquetes para cambios en el código fuente de una app.",
       guide: "Cómo funcionan los mods",
-      browse: "Explorar mods",
       darkroomBefore:
         "Una foto de un lago de montaña con menús en la parte superior y paneles acoplados a la derecha.",
       darkroomAfter:

@@ -25,6 +25,7 @@ import {
   type Mod,
   type ModAppId,
   modAppIds,
+  everydayMods,
   featuredMods,
   illustratedMods,
   modImage,
@@ -90,7 +91,7 @@ function ModTile({ mod, theme }: { mod: Mod; theme: TileTheme }) {
 }
 
 export function DiscoverMods({ previous }: { previous: readonly TileTheme[] }) {
-  const { picks, rows } = useModShelf(mods, featuredMods, true);
+  const { picks, rows } = useModShelf(mods, everydayMods, true);
   return (
     <>
       {picks.length > 0 && <ModPromoGrid list={picks} previous={previous} />}
@@ -368,7 +369,6 @@ export function ModsBrowser({
   appId,
   category,
   action,
-  search,
   filters,
 }: {
   previous?: readonly TileTheme[] | undefined;
@@ -377,7 +377,6 @@ export function ModsBrowser({
   appId: ModAppId | "all";
   category?: AppGroupId | undefined;
   action: (id: AppGroupId) => ReactNode;
-  search?: ReactNode;
   filters?: ReactNode;
 }) {
   const t = useT();
@@ -414,14 +413,7 @@ export function ModsBrowser({
         <h2 className="m-0 text-[length:var(--b-t-heading-4)] font-medium leading-tight tracking-[-0.025em]">
           {t("store.modsShelf")}
         </h2>
-        <div
-          className={
-            "flex min-w-0 items-center gap-3" + (search ? " max-sm:w-full" : "")
-          }
-        >
-          {search}
-          <ModAppFilter appId={appId} onSelect={setAppId} />
-        </div>
+        <ModAppFilter appId={appId} onSelect={setAppId} />
         {filters && <div className="w-full min-w-0">{filters}</div>}
       </div>
       {selected && (

@@ -7,8 +7,6 @@ import { useShellSettled } from "../../shell-ready";
 import type { AppGroupId } from "./store-content";
 import { scrollerOf } from "./store-section-nav";
 
-export const storeTitle =
-  "m-0 text-[length:var(--b-t-heading-4)] font-medium leading-tight tracking-[-0.025em]";
 export const storeMuted =
   "m-0 text-[15px] leading-[1.45] text-[var(--b-text-secondary)]";
 export const storePanel =
