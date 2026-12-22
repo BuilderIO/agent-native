@@ -34,7 +34,7 @@ export const recommendations: Record<string, string> = {
   "after-effects":
     "For MP4 delivery, test a short export first. The **HyperFrames command-line tool** rendered our animated title, but both attempts in the Store editor failed on our Mac. If a client needs to revise keyframes in an AEP file, keep the project in After Effects.",
   "final-cut-pro":
-    "FilmCraft kept our zooms after a caption edit, making it a good choice for **MOV exports**. Keep the original Final Cut Pro library if another editor needs to move the interview and its connected cutaways together.",
+    "For a review copy, FilmCraft for Mac can **burn captions into an MP4 or MOV**. Keep the original Final Cut Pro library if another editor needs to move the interview and its connected cutaways together.",
   "premiere-pro":
     "Keep Premiere Pro for an ongoing series. FilmCraft **can’t open a .prproj file**. For a new cut, try FilmCraft with a short captioned scene and check the exported movie before you commit.",
   capcut:
@@ -61,7 +61,7 @@ export const recommendations: Record<string, string> = {
   illustrator:
     "Use VectorCraft for web logos when the SVG is the finished product. Keep Illustrator for **editable corner radii**, since VectorCraft turned rounded rectangles into paths on export.",
   lightroom:
-    "For a local collection in LightCraft, **mark your picks with stars**. Our resized JPEGs kept the five-star rating, but we couldn’t recover the Pick flag. Choose Lightroom to sync edits between phone and computer.",
+    "For a local collection in LightCraft, **mark your picks with stars**. Our resized JPEG kept the rating. The Pick flag stayed in the catalog. Choose Lightroom to sync edits between phone and computer.",
   indesign:
     "DesignCraft exported our four-page magazine as a **PDF with selectable text**. Use it for a new digital issue. Keep InDesign if the next designer needs an editable INDD file with the same page breaks.",
   midjourney:

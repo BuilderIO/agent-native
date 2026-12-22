@@ -54,9 +54,9 @@ export const appsGuides: Partial<Record<string, Reading>> = {
       {
         title: "Check MP4 delivery first", // i18n-ignore: English editorial edition only.
         detail:
-          "The Store build includes a fix for H.264 export. Export ten seconds with sound and captions and try the actual upload destination before you cut the full interview.",
-        label: "How the Store builds FilmCraft", // i18n-ignore: English editorial edition only.
-        url: "https://github.com/BuilderIO/agent-native/blob/b9c412b8fc27a7732cca5314ac5f607281feb174/mods/build.sh#L52-L60",
+          "FilmCraft for Mac showed our caption in the preview even when the exported MP4 left it out. Play a short export with sound and captions at the actual upload destination before cutting the full interview.",
+        label: "FilmCraft caption and export checks", // i18n-ignore: English editorial edition only.
+        url: "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/media/README.md#filmcraft-0211",
       },
     ],
   },

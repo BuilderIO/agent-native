@@ -272,9 +272,9 @@ const guides: Partial<Record<string, Reading>> = {
       {
         title: "Can you export for free?", // i18n-ignore: English editorial edition only.
         detail:
-          "Yes. We exported a MOV without paying or signing in. Our locally patched MP4 had no visible watermark. Export a few seconds in your own copy and check the result before editing a full video.",
-        label: "FilmCraft’s H.264 build settings", // i18n-ignore: English editorial edition only.
-        url: "https://github.com/BuilderIO/agent-native/blob/b9c412b8fc27a7732cca5314ac5f607281feb174/mods/build.sh#L52-L60",
+          "Yes. We exported MP4 and MOV files from FilmCraft 0.21.1 for Mac without signing in or paying. Our earlier test of the original web release produced MOV files but failed to export MP4. We haven’t tested the packaged Store download.",
+        label: "FilmCraft caption and export checks", // i18n-ignore: English editorial edition only.
+        url: "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/media/README.md#filmcraft-0211",
       },
     ],
   },

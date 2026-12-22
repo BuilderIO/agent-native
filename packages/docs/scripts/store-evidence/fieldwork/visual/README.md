@@ -73,6 +73,12 @@ Squoosh used an existing build at the revision above. Its replay checks the exac
 
 Apollo 11 frame AS11-40-5878 by NASA / Edwin “Buzz” Aldrin. [NASA caption](https://science.nasa.gov/resource/apollo-11-bootprint/) and [Lunar and Planetary Institute scan](https://www.lpi.usra.edu/resources/apollo/images/print/AS11/40/5878.jpg). The compression image and the small sharpness samples come from [Squoosh’s bundled demo photo](https://github.com/GoogleChromeLabs/squoosh/blob/e8d35e0fb66eb16eff6fe8fc773eabcbb7128de3/src/shared/prerendered-app/Intro/imgs/demos/demo-large-photo.jpg). The magazine is DesignCraft’s built-in sample.
 
+## Keeping a rating in a resized JPEG
+
+On December 22, 2026, we imported the [3,900 × 3,900 Apollo 11 scan](https://www.lpi.usra.edu/resources/apollo/images/print/AS11/40/5878.jpg) in [LightCraft 0.22.0 for Mac](https://github.com/storytold/lightcraft/releases/tag/v0.22.0) on an M2 Pro. Press **5** to give the photo five stars, **P** to mark it as a Pick, then **D** to open Develop. Export a JPEG in sRGB at quality 90 with Long Edge set to 2,048 pixels and Metadata set to All.
+
+We quit and reopened LightCraft. Both marks remained on the photo in the catalog. The single 2,048 × 2,048 JPEG contained an sRGB profile and a rating of 5 in both EXIF and XMP. We found no Pick field in either and no sidecar file. The JPEG was 1,396,637 bytes. We didn’t test importing the rating in Lightroom or Pixelmator Pro.
+
 ## Changing a word in a saved Compositor project
 
 On December 22, 2026, we tested [Compositor 1.9.5](https://github.com/robbietilton/Compositor/releases/tag/v1.9.5), build 91, on an M2 Pro Mac. We created the text in Compositor and closed and reopened the projects within one app session. We didn’t test text imported from a PSD, restart the app or run Pixelmator Pro.

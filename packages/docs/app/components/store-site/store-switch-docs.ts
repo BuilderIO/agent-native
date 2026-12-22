@@ -40,9 +40,9 @@ export const docsGuides: Partial<Record<string, Reading>> = {
       {
         title: "Sending a cut for review", // i18n-ignore: English editorial edition only.
         detail:
-          "The Store build includes a fix for H.264 export. Send a short MP4 to your reviewer first. If their player struggles with it, try the MOV export that worked in both versions we tested.",
-        label: "How the Store builds FilmCraft", // i18n-ignore: English editorial edition only.
-        url: "https://github.com/BuilderIO/agent-native/blob/b9c412b8fc27a7732cca5314ac5f607281feb174/mods/build.sh#L52-L60",
+          "In FilmCraft for Mac, select the format first. Switching to QuickTime reset our caption choice and turned audio back on. Check both controls before exporting.",
+        label: "FilmCraft caption and export checks", // i18n-ignore: English editorial edition only.
+        url: "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/media/README.md#filmcraft-0211",
       },
     ],
   },

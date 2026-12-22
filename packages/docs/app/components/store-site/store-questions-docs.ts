@@ -60,9 +60,9 @@ export const docsQuestions: Record<string, Question[]> = {
     ],
     [
       "Can I send an MP4 for review?",
-      "**Send a short sample first.** Include a caption and a moving shot, then ask the reviewer to play the file on the device they’ll use. Both builds we tried could also export MOV.",
-      "FilmCraft’s H.264 build settings",
-      "https://github.com/BuilderIO/agent-native/blob/b9c412b8fc27a7732cca5314ac5f607281feb174/mods/build.sh#L52-L60",
+      "**Yes. In FilmCraft for Mac, choose H.264 and expand Captions.** Choose Burn Captions Into Video if the reviewer needs to see the words without loading a separate file. Play the exported MP4 to check it.",
+      "FilmCraft caption and export checks",
+      "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/media/README.md#filmcraft-0211",
     ],
     [
       "Can the next editor reopen my FilmCraft cut in Final Cut?",
