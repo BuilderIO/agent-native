@@ -26,6 +26,7 @@ import { alternatives } from "../components/store-site/store-alternatives-data";
 import {
   communitySample,
   feedbackMarkdown,
+  feedbackMeaning,
   pilotIds,
 } from "../components/store-site/store-community-data";
 import {
@@ -545,6 +546,8 @@ export function buildAlternativesPages(
           ...(feedback.length
             ? [
                 "## User feedback",
+                "",
+                feedbackMeaning,
                 "",
                 ...feedback.flatMap((item) => [
                   "### " +
