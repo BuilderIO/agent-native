@@ -182,7 +182,7 @@ export function AppReview({
       </div>
       <div className={"min-w-0 pt-5 lg:col-start-1 " + rule}>
         <div className="flex flex-wrap items-start gap-x-10 gap-y-5">
-          <div>
+          <div className="empty:hidden">
             {grades}
             {text.note && (
               <p className={"mt-1 mb-0 text-sm " + muted}>{text.note}</p>

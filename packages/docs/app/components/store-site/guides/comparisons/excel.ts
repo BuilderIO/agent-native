@@ -21,7 +21,7 @@ export const excel: GuideData = {
           "https://github.com/storytold/gridcraft/blob/v0.20.0/docs/file-format-parity.md",
           "https://help.libreoffice.org/latest/en-US/text/shared/guide/ms_import_export_limitations.html",
           "https://github.com/genspark-ai/genoffice/blob/main/apps/sheets/docs/compatibility.md",
-          "",
+          "https://docs.univer.ai/guides/sheets",
         ],
       },
       {
@@ -34,7 +34,7 @@ export const excel: GuideData = {
           "https://github.com/storytold/gridcraft/blob/v0.20.0/docs/gaps.md",
           "https://help.libreoffice.org/latest/en-US/text/scalc/01/data_provider.html",
           "https://github.com/genspark-ai/genoffice/blob/main/apps/sheets/docs/compatibility.md",
-          "",
+          "https://docs.univer.ai/guides/sheets",
         ],
       },
       {
@@ -56,7 +56,7 @@ export const excel: GuideData = {
         values: ["verified", "verified", "verified", "verified", "mod"],
         note: "A PivotTable sums up a long list by group. GridCraft’s covers the basics but has no calculated items, and a Distinct Count turns into a plain Count if you refresh it in Excel. Univer Sheets gets one through the Quick pivot mod.",
         sources: [
-          "",
+          "https://support.microsoft.com/en-us/excel/get-started/create-a-pivottable-to-analyze-worksheet-data",
           "https://github.com/storytold/gridcraft/blob/v0.20.0/docs/target-app-parity.md",
           "https://help.libreoffice.org/latest/en-US/text/scalc/guide/datapilot.html",
           "https://github.com/genspark-ai/genoffice/blob/main/apps/sheets/docs/compatibility.md",
@@ -69,7 +69,7 @@ export const excel: GuideData = {
         values: ["verified", "partial", "partial", "partial", "missing"],
         note: "Ordinary charts work in all of them except Univer Sheets, which sells charts as a paid add-on. Special types are harder. A Pareto chart becomes a different chart in GridCraft, and stays blank in LibreOffice Calc and GenOffice Sheets. GenOffice Sheets also leaves out some details, such as second axes and trendlines.",
         sources: [
-          "",
+          "https://support.microsoft.com/en-us/excel/get-started/create-a-chart-from-start-to-finish",
           "https://github.com/storytold/gridcraft/blob/v0.20.0/docs/chart-parity.md",
           "https://help.libreoffice.org/latest/en-US/text/shared/guide/chart_insert.html",
           "https://github.com/genspark-ai/genoffice/blob/main/apps/sheets/docs/compatibility.md",
@@ -82,11 +82,11 @@ export const excel: GuideData = {
         values: ["verified", "verified", "verified", "verified", "missing"],
         note: "Univer Sheets needs its commercial version for this. How well the others do it is under Compatibility.",
         sources: [
-          "",
+          "https://support.microsoft.com/en-us/excel/file-formats-that-are-supported-in-excel",
           "https://github.com/storytold/gridcraft/blob/v0.20.0/docs/file-format-parity.md",
           "https://help.libreoffice.org/latest/en-US/text/shared/guide/ms_import_export_limitations.html",
           "https://github.com/genspark-ai/genoffice/blob/main/apps/sheets/docs/compatibility.md",
-          "/apps/store/univer/",
+          "https://univer.ai/pricing/",
         ],
       },
       {

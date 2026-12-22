@@ -395,7 +395,7 @@ export const excelAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "The ribbon in GenOffice Sheets is close to Excel’s, so **you won’t hunt for much**, and an AI agent sits beside the sheet. This one is only months old too, so keep a backup.",
+          "The ribbon in GenOffice Sheets is close to Excel’s, so **you won’t hunt for much**, and an AI agent sits beside the sheet. It’s only months old, so keep a backup.",
         note: "New: first released August 2026",
         good: [
           "**Files that go back to Excel are its strong point.** Designed templates saved with its command-line tool, which works without opening the app, looked the same there afterwards, though Excel asked to repair one of the other workbooks we saved. We haven’t tested saving from its own window, so check your first few.",

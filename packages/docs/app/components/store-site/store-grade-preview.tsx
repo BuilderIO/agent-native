@@ -42,6 +42,11 @@ function GradeLink({
     clearTimeout(timer.current);
     setOpen(Boolean(preview));
   };
+  // Passing over a grade on the way elsewhere opens nothing.
+  const hover = () => {
+    clearTimeout(timer.current);
+    timer.current = setTimeout(show, 120);
+  };
   // The delay leaves time to reach the preview with the mouse.
   const hide = () => {
     clearTimeout(timer.current);
@@ -49,7 +54,7 @@ function GradeLink({
   };
   const mouse = {
     onPointerEnter: (event: React.PointerEvent) =>
-      event.pointerType === "mouse" && show(),
+      event.pointerType === "mouse" && hover(),
     onPointerLeave: (event: React.PointerEvent) =>
       event.pointerType === "mouse" && hide(),
   };

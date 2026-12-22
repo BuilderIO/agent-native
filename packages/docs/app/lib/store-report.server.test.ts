@@ -88,16 +88,17 @@ it("covers every guide once, including unverified cells and the four pilot matri
     // oracle-change: The standalone HyperFrames CLI render does not verify Store Studio export.
     // oracle-change: Compositor imports Curves but drops adjustment layers on PSD export.
     // oracle-change: Agent-Native Mail shows and searches one account at a time. Its open tracking and Calendar’s co-hosts are unconfirmed.
-    supported: 327,
+    // oracle-change: The Excel guide compares LibreOffice Calc and GenOffice Sheets too, on a new feature list.
+    supported: 335,
     // oracle-change: CADCraft rejects DWG. FilmCraft includes the H.264 fix but lacks speech recognition in three guides. Store SoundCraft lacks microphone input.
     // oracle-change: Store NoteCraft’s file picker cannot select a OneNote section for import.
     // oracle-change: Store drawDB lacks live coediting. Only Lucidchart includes it in the original checklist.
     // oracle-change: PdfCraft’s redaction can delete a photo behind the marked words.
-    partial: 59,
+    partial: 67,
     // oracle-change: Importing existing audio and MIDI files does not enable either input.
     // oracle-change: Linked material controls require the desktop MaterialCraft CLI.
     // oracle-change: Agent-Native Mail has no combined inbox.
-    missing: 91,
+    missing: 95,
     // oracle-change: MP4 delivery from the Store edition of HyperFrames remains unverified.
     // oracle-change: Mail’s open tracking and Calendar’s co-hosts are unconfirmed.
     unknown: 3,
@@ -332,7 +333,8 @@ it("requires one alternative to cover the whole checklist and separates uncertai
   expect(comparisons.find((row) => row.slug === "todoist")?.outcome).toBe(
     "compromise",
   );
-  expect(comparisons.flatMap((c) => c.byApp)).toHaveLength(73);
+  // oracle-change: LibreOffice Calc and GenOffice Sheets joined the Excel guide.
+  expect(comparisons.flatMap((c) => c.byApp)).toHaveLength(75);
   for (const row of comparisons) {
     expect(row.byApp.map((item) => item.app)).toEqual(row.alternatives);
     for (const key of ["supported", "partial", "missing", "unknown"] as const)
