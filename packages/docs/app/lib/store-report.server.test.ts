@@ -57,15 +57,16 @@ it("counts each alternative separately and locates the original on either side o
   ).toEqual(["partial", "partial"]);
   expect(
     storeFieldwork("en-US", "after-effects")?.grid?.rows.find(
-      (row) => row.id === "open-aep-projects",
+      (row) => row.id === "open-aep",
     )?.values,
-  ).toEqual(["verified", "missing", "partial"]);
-  // oracle-change: Studio stopped at browser setup on both attempts, so MP4 rendering remains unverified.
+    // oracle-change: The checked After Effects guide lists EffectCraft before HyperFrames.
+  ).toEqual(["verified", "partial", "missing"]);
+  // oracle-change: The newer browser editor and the command line both exported the film, so MP4 export is confirmed for all three.
   expect(
     storeFieldwork("en-US", "after-effects")?.grid?.rows.find(
-      (row) => row.id === "mp4-rendering",
+      (row) => row.id === "mp4",
     )?.values,
-  ).toEqual(["verified", "unknown", "verified"]);
+  ).toEqual(["verified", "verified", "verified"]);
   // Miro is in the first column. Excalidraw's layout mod is partial.
   expect(countsFor("miro")).toMatchObject([
     { app: "Excalidraw" },
