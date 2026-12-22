@@ -40,13 +40,10 @@ export const methodSections: MethodSection[] = [
       {
         topic: "Compatibility · 20%",
         explanation:
-          "We score the share of comparable files or extension IDs that pass each check. For VS Code (OSS), we look up the recommended extensions of three projects in Open VSX by publisher and ID. This measures catalog availability only. For PSD and Figma files we check visual differences. For Office files we check content after export, editing and reopening. A decoder check alone earns no compatibility score.",
+          "We score the share of comparable files or extension IDs that pass each check. For VS Code (OSS), we look up the recommended extensions of three projects in Open VSX by publisher and ID. This measures catalog availability only. For PSD and Figma files we check visual differences. A decoder check alone earns no compatibility score.",
         sources: [
           ["File test criteria", benchmarkMethodology.path + "#evidence"],
-          [
-            "Recorded file comparisons",
-            components + "store-benchmark-compatibility.ts",
-          ],
+          ["Recorded file comparisons", components + "store-file-results.ts"],
           ["Extension catalog checks", evidence + "editors/catalog/README.md"],
         ],
       },
@@ -125,19 +122,6 @@ export const methodSections: MethodSection[] = [
           ["Design files", evidence + "fig-files/manifest.json"],
           ["Rendering protocol", evidence + "fig-files/README.md"],
           ["Per-file results", evidence + "fig-files/report.json"],
-        ],
-      },
-      {
-        topic: "Check an edited file",
-        explanation:
-          "We added a word to the title of 20 documents and deleted a slide from each of 20 presentations, then read the saved files with a separate tool. We also introduced deliberate errors to make sure the checks caught them. A file can preserve text yet display missing characters, so we record visual problems separately.",
-        sources: [
-          ["Office cases", evidence + "fieldwork/office/fidelity/cases.csv"],
-          ["File checks", evidence + "fieldwork/office/fidelity/check.py.txt"],
-          [
-            "Deliberate errors",
-            evidence + "fieldwork/office/fidelity/controls.py.txt",
-          ],
         ],
       },
       {

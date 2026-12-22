@@ -4,7 +4,7 @@ import { afterEach, assert, expect, it } from "vitest";
 
 import { benchmarkRows } from "../../lib/store-report.server";
 import { alternatives } from "./store-alternatives-data";
-import { guideScore } from "./store-benchmark-compatibility";
+import { guideScore } from "./store-file-results";
 import { appGrades, GradeTable, originalGrades } from "./store-grade-table";
 import { defaults, fitScore } from "./store-scoring";
 

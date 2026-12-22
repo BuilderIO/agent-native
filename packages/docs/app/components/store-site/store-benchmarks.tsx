@@ -8,8 +8,8 @@ import {
   codingStudy,
 } from "./benchmark-pages";
 import { alternatives, alternativesPath } from "./store-alternatives-data";
-import { fileResult } from "./store-benchmark-compatibility";
 import { Ranking, type RankingRows } from "./store-benchmark-ranking";
+import { fileResult } from "./store-file-results";
 import { StoreDisclaimer } from "./store-parts";
 import { useStorePath } from "./store-site-flag";
 type CategoryId = "all" | "creative" | "editors" | "office" | "data";

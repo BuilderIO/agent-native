@@ -6292,7 +6292,7 @@ const reports: Partial<Record<string, Report>> = {
           name: "Editable PPTX files",
           id: "editable-pptx-files",
           values: ["verified", "verified", "partial"],
-          note: "We edited 40 titles and replaced four chart series in DeckCraft exports using another tool. In Open Slide, we chose “Export as PPTX” and found all nine text boxes in the file. We haven’t checked how PowerPoint renders them.",
+          note: "DeckCraft opens and saves PPTX files. In Open Slide, we chose “Export as PPTX” and found all nine text boxes in the file. We haven’t checked how PowerPoint renders them.",
           sources: [
             "https://support.microsoft.com/en-us/powerpoint/file-formats-that-are-supported-in-powerpoint",
             "https://github.com/storytold/deckcraft#readme",
