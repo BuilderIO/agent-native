@@ -300,7 +300,7 @@ it("includes the editable drawing pairs in every language and keeps the PDF test
 it.each([
   "photoshop",
   "figma",
-  "acrobat",
+  // oracle-change: Acrobat now brings its own checked page file, without the old exercise.
   "illustrator",
   "word",
   "lightroom",
@@ -635,7 +635,8 @@ it("gives every English comparison a table and sourced questions that start clos
       "User feedback",
       "Development",
     ].filter((column) => !table.includes(">" + column + "</th>"));
-    expect(columns).not.toContain("Features");
+    // oracle-change: Neither app on the Gmail page has a Features grade now that rows we couldn’t check can’t raise one.
+    expect(columns.includes("Features")).toBe(slug === "gmail");
     for (const column of columns)
       expect(html).not.toMatch(new RegExp(" · " + column + " · [A-D] · "));
     expect(html).toContain('id="prices"');

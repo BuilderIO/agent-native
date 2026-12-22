@@ -9,6 +9,7 @@ import { appGrades, GradeTable, originalGrades } from "./store-grade-table";
 import {
   appValues,
   defaults,
+  featureScore,
   fitScore,
   gradeColumns,
   missingGrades,
@@ -66,6 +67,33 @@ it("gives an overall grade only to a product graded in every category", () => {
   expect(cells(view, "Adobe Photoshop").slice(0, 6)).toEqual(
     Array(6).fill("Not yet graded"),
   );
+});
+
+it("never lets a row we couldn’t check, or a list checked for one app, raise a grade", () => {
+  type Row = Parameters<typeof featureScore>[0][number];
+  const rows = (...statuses: Row["values"][number][]): Row[] =>
+    statuses.map((status) => ({ values: [status], sources: ["source"] }));
+  const yes = (count: number) => rows(...Array(count).fill("verified"));
+
+  // A "yes" needs a source or a test of ours.
+  const unsourced: Row = { values: ["verified"], sources: [""] };
+  expect(featureScore([...yes(6), unsourced], 0)).toBeNull();
+  expect(featureScore([...yes(6), { ...unsourced, tested: [0] }], 0)).toBe(100);
+
+  // More than one unknown row in five.
+  expect(
+    featureScore([...yes(7), ...rows("unknown", "unknown")], 0),
+  ).toBeNull();
+  // The same letter either way shows the lower number.
+  expect(featureScore([...yes(19), ...rows("unknown")], 0)).toBe(95);
+  // A 100 without the unknown row and B 87.5 with it missing.
+  expect(featureScore([...yes(7), ...rows("unknown")], 0)).toBeNull();
+
+  // The extra list can lower a score, never raise it.
+  const mixed = [...yes(3), ...rows("missing")];
+  expect(featureScore(mixed, 0)).toBe(75);
+  expect(featureScore(mixed, 0, ["verified", "verified"])).toBe(75);
+  expect(featureScore(mixed, 0, ["missing", "missing"])).toBe(50);
 });
 
 it("says why user feedback has no grade", () => {
