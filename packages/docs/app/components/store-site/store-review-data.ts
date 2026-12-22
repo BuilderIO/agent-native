@@ -89,7 +89,7 @@ export const reviewCopy = {
       "https://www.gimp.org/",
       "for photo editing on Linux, macOS or Windows",
     ],
-  ],
+  ] as const,
   proof: "See the editing results",
   voice: "What users say",
   methodology: "How we grade",

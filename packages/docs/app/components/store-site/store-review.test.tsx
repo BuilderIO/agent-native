@@ -89,7 +89,7 @@ it.each(reviews)(
     expect(
       [...html.matchAll(/ id="([^"]+)"/g)]
         .map(([, id]) => id)
-        .filter((id) => order.includes(id)),
+        .filter((id) => order.some((section) => section === id)),
     ).toEqual(order);
     for (const match of html.matchAll(/href="#([^"]+)"/g))
       expect(html).toContain('id="' + match[1] + '"');
@@ -103,7 +103,8 @@ it.each(reviews)(
     const customization = html
       .split('id="customization"')[1]
       ?.split("</section>")[0];
-    expect(customization?.match(/href="#mods"/g)).toHaveLength(1);
+    assert.isDefined(customization);
+    expect(customization.match(/href="#mods"/g)).toHaveLength(1);
     expect(customization).toContain(
       `aria-label="Customize with mods · ${review.name}"`,
     );
@@ -118,9 +119,10 @@ it.each(reviews)(
     expect(html.indexOf('id="related-guides"')).toBeGreaterThan(
       html.indexOf('id="scoring"'),
     );
+    assert.isDefined(related);
     expect(related).toContain('href="/apps/alternatives/photoshop/"');
     for (const item of reviews) {
-      expect(related?.includes(`href="${item.path}"`)).toBe(item !== review);
+      expect(related.includes(`href="${item.path}"`)).toBe(item !== review);
       expect(md?.includes(`](${siteUrl}${item.path})`)).toBe(item !== review);
     }
     for (const output of [html, md]) {
@@ -134,7 +136,11 @@ it.each(reviews)(
         ? siteUrl + review.path + href
         : new URL(href, siteUrl).href;
       expect(md).toContain(`[${label}](${target})`);
-      if (href.startsWith("#")) expect(html).toContain(`id="${href.slice(1)}"`);
+    }
+    for (const [, , , href] of faq.filter(([, , , url]) =>
+      url.startsWith("#"),
+    )) {
+      expect(html).toContain(`id="${href.slice(1)}"`);
     }
     const colors = colorStudies[review.id];
     expect(html).toContain(colors.body);
