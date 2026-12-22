@@ -2659,6 +2659,8 @@ jobs:
           DEPLOY_ID: ${{ steps.beta_first_publish.outputs.deploy_id || steps.beta_first_publish_reconcile.outputs.deploy_id || (steps.previous.outputs.published_deploy_id != '' && steps.deploy.outputs.deploy_id) }}
           DEPLOY_URL: ${{ steps.beta_first_publish.outputs.deploy_url || steps.beta_first_publish_reconcile.outputs.deploy_url || (steps.previous.outputs.published_deploy_id != '' && steps.deploy.outputs.deploy_url) }}
           HOST: ${{ steps.target.outputs.host }}
+          PUBLISHED_URL: ${{ (steps.target.outputs.redirects_to != '' && (steps.beta_first_publish.outputs.deploy_url || steps.beta_first_publish_reconcile.outputs.deploy_url || steps.deploy.outputs.deploy_url)) || format('https://{0}', steps.target.outputs.host) }}
+          REDIRECTS_TO: ${{ steps.target.outputs.redirects_to }}
           SOURCE_TEMPLATE: ${{ steps.target.outputs.source_template }}
         run: |
           set -euo pipefail
@@ -2671,7 +2673,10 @@ jobs:
             smoke_args+=(--asset-path /overview)
           fi
           if [[ "$DEPLOY_MODE" == "production" ]]; then
-            url="https://$HOST"
+            url="$PUBLISHED_URL"
+            if [[ -n "$REDIRECTS_TO" ]]; then
+              smoke_args+=(--preview)
+            fi
             node --experimental-strip-types scripts/smoke-check-health.ts \
               --url "$url" --canonical-host "$HOST" "${smoke_args[@]}"
           else
@@ -3150,8 +3155,19 @@ jobs:
           steps.beta_freshness.outputs.current != 'false' &&
           inputs.smoke && inputs.deploy_mode == 'production' && success()
         env:
+          PUBLISHED_URL: ${{ (steps.target.outputs.redirects_to != '' && (steps.beta_first_publish.outputs.deploy_url || steps.beta_first_publish_reconcile.outputs.deploy_url || steps.deploy.outputs.deploy_url)) || format('https://{0}', steps.target.outputs.host) }}
+        run: node scripts/check-production-cache-contract.mjs --host "$PUBLISHED_URL"
+
+      - name: Verify the public host still redirects
+        if: >-
+          inputs.deploy && steps.deploy.outputs.deploy_id != '' &&
+          steps.beta_freshness.outputs.current != 'false' &&
+          inputs.smoke && inputs.deploy_mode == 'production' &&
+          steps.target.outputs.redirects_to != '' && success()
+        env:
           HOST: ${{ steps.target.outputs.host }}
-        run: node scripts/check-production-cache-contract.mjs --host "$HOST"
+          REDIRECTS_TO: ${{ steps.target.outputs.redirects_to }}
+        run: node --experimental-strip-types scripts/check-redirected-host.ts --host "$HOST" --redirects-to "$REDIRECTS_TO"
 
       - name: Pin the beta site after a failed cutover
         id: beta_failure_cleanup
