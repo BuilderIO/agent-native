@@ -82,7 +82,6 @@ export function FeatureReport({
   const report = useMemo(() => grid ?? featureReport(slug), [grid, slug]);
   const [expanded, setExpanded] = useState<string[]>([]);
   const [more, setMore] = useState(false);
-  const [different, setDifferent] = useState(false);
   const tracker = additionalFeatures[slug];
   // A two-column checklist is only comparable when both products line up.
   const combined =
@@ -123,7 +122,6 @@ export function FeatureReport({
         (hash.startsWith("#matrix-") && rows.some((row) => row.id === id))
       ) {
         setMore(true);
-        setDifferent(false);
         if (hash.startsWith("#matrix-")) setExpanded([id]);
         requestAnimationFrame(() =>
           document
@@ -140,9 +138,6 @@ export function FeatureReport({
   const { apps } = report;
   const all = expanded.length === rows.length;
   const limit = Math.min(7, report.rows.length);
-  const differs = (row: FeatureGrid["rows"][number]) =>
-    new Set(row.values).size > 1;
-  const differences = rows.filter(differs).length;
   const legend: Status[] = ["verified", "mod", "partial", "missing", "unknown"];
   const sticky =
     "sticky start-0 z-10 bg-[var(--b-bg-page)] text-left font-normal";
@@ -179,17 +174,6 @@ export function FeatureReport({
               </li>
             ))}
         </ul>
-        {differences > 0 && differences < rows.length && (
-          <label className="flex min-h-11 cursor-pointer items-center gap-2 text-sm">
-            <input
-              type="checkbox"
-              checked={different}
-              aria-controls="feature-table"
-              onChange={(e) => setDifferent(e.target.checked)}
-            />
-            {article.differences} ({differences})
-          </label>
-        )}
         <button
           type="button"
           className="min-h-11 cursor-pointer text-sm underline underline-offset-4"
@@ -197,7 +181,6 @@ export function FeatureReport({
           aria-expanded={all}
           onClick={() => {
             setExpanded(all ? [] : rows.map((r) => r.id));
-            setDifferent(false);
             setMore(!all);
           }}
         >
@@ -281,9 +264,7 @@ export function FeatureReport({
             <tbody>
               {rows.map((row, index) => {
                 const { id, name, values, note, sources, mod, tested } = row;
-                const hidden = different
-                  ? !differs(row)
-                  : !more && index >= limit;
+                const hidden = !more && index >= limit;
                 const key = "matrix-" + id;
                 const open = expanded.includes(id);
                 const toggle = () =>
@@ -413,19 +394,17 @@ export function FeatureReport({
           </table>
         </div>
       </TooltipProvider>
-      {!different && (
-        <ExpandRows
-          expanded={more}
-          onToggle={() => {
-            setMore(!more);
-            if (more) setExpanded([]);
-          }}
-          count={rows.length}
-          limit={limit}
-          noun="features"
-          target="feature-table"
-        />
-      )}
+      <ExpandRows
+        expanded={more}
+        onToggle={() => {
+          setMore(!more);
+          if (more) setExpanded([]);
+        }}
+        count={rows.length}
+        limit={limit}
+        noun="features"
+        target="feature-table"
+      />
       {combined && (
         <p
           id="additional-features"
@@ -466,7 +445,6 @@ export function FeatureReport({
 
 // Editorial content for the English comparison edition.
 const article = {
-  differences: "Show differences only", // i18n-ignore: English editorial edition.
   core: "Core features graded for the benchmark ·",
   extra: "· Additional checks for switching ·",
   method: "How we verify features",

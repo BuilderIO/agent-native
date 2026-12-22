@@ -738,7 +738,7 @@ it("reopens a real PSD example from a shared link and tracks later selections", 
   }
 });
 
-it("keeps extra Word checks in the same matrix and filters across collapsed rows", async () => {
+it("keeps extra Word checks in the same expandable matrix without a differences filter", async () => {
   const { storeFieldwork } = await import("../../lib/store-fieldwork.server");
   const grid = storeFieldwork("en-US", "word")?.grid;
   ok(grid);
@@ -754,17 +754,18 @@ it("keeps extra Word checks in the same matrix and filters across collapsed rows
   fireEvent.click(toggle);
   expect(visible()).toHaveLength(19);
   expect(toggle.getAttribute("aria-expanded")).toBe("true");
-  fireEvent.click(toggle);
-  const filter = view.getByRole("checkbox", { name: /Show differences only/ });
-  fireEvent.click(filter);
-  expect(visible()).toHaveLength(6);
   expect(
     visible().some((cell) =>
       cell.parentElement?.id.startsWith("matrix-extra-"),
     ),
   ).toBe(true);
-  fireEvent.click(filter);
+  fireEvent.click(toggle);
   expect(visible()).toHaveLength(7);
+  // oracle-change: All comparisons keep the full feature set and retire the differences filter.
+  expect(
+    view.queryByRole("checkbox", { name: /Show differences only/ }),
+  ).toBeNull();
+  expect(toggle.getAttribute("aria-expanded")).toBe("false");
 });
 
 it("keeps performance observations in the page when readers collapse longer charts", () => {

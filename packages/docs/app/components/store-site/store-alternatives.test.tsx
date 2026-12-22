@@ -125,6 +125,9 @@ it("keeps app links and visible switching advice in the generated guides", async
   )?.markdown;
   for (const output of [html, markdown]) {
     // oracle-change: Secondary suggestions name the original product in both formats.
+    expect(output?.match(/What users love/g)).toHaveLength(3);
+    expect(output?.match(/What users miss/g)).toHaveLength(3);
+    expect(output).toContain("All eight reports came from GitHub issues");
     expect(output).toContain("Other alternatives to Adobe Photoshop");
     expect(output).toContain("https://www.photopea.com/");
     // oracle-change: Individual times and sources stay in the expanded chart.

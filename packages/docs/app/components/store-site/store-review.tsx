@@ -25,7 +25,7 @@ import { StoreDisclaimer } from "./store-parts";
 import { FeatureReport } from "./store-photo-report";
 import { evidenceUrl } from "./store-photo-report-data";
 import { Customization, EditorPrices } from "./store-quick-review";
-import { reviewCopy as copy, reviews } from "./store-review-data";
+import { reviewCopy as copy } from "./store-review-data";
 import { TemplateStudy, ColorStudy } from "./store-template-study";
 import { AppIcon } from "./store-tiles";
 
@@ -48,13 +48,13 @@ export function StoreReview({
   score,
   grid,
   trials,
+  related,
 }: ReturnType<typeof reviewReport>) {
   const app = storeApps.find((entry) => entry.id === review.id);
   if (!app) throw new Error("Unknown editor");
   const photo = review.id === "photocraft";
-  const other = reviews.find((item) => item.id !== review.id);
   const trial = trials.at(0);
-  if (!other || !trial) throw new Error("Missing comparison for " + review.id);
+  if (!trial) throw new Error("Missing comparison for " + review.id);
   const fieldwork = { trial, additionalTrials: trials.slice(1) };
   const editors = [
     {
@@ -122,7 +122,9 @@ export function StoreReview({
           </div>
           <section id="interface" className={section}>
             <h2 className={heading}>{review.headline}</h2>
-            <p className={text}>{review.body}</p>
+            <p className={text}>
+              <Highlights text={review.body} />
+            </p>
             <div className="grid min-w-0 gap-6 md:grid-cols-2">
               {editors.map(({ name, slides }) => (
                 <div className="min-w-0" key={name}>
@@ -187,16 +189,7 @@ export function StoreReview({
           <Development names={[review.name]} />
           <Customization names={grid.apps} showGrade={false} />
           <StoreMods appId={app.id} simple />
-          <Recommendation heading={words.verdict} text={review.takeaway}>
-            <div className="mt-4 flex flex-wrap gap-5">
-              <Link className={link} to="/apps/alternatives/photoshop/">
-                {copy.guide}
-              </Link>
-              <Link className={link} to={other.path}>
-                {other.name} review
-              </Link>
-            </div>
-          </Recommendation>
+          <Recommendation heading={words.verdict} text={review.takeaway} />
           <ComparisonQuestions slug={review.id} />
 
           <section id="scoring" className={section}>
@@ -222,6 +215,18 @@ export function StoreReview({
               </Link>
             </div>
           </section>
+          <nav aria-labelledby="related-guides" className={section}>
+            <h2 className={heading} id="related-guides">
+              {copy.related}
+            </h2>
+            <div className="flex flex-wrap gap-x-6 gap-y-3">
+              {related.map(({ name, path }) => (
+                <Link key={path} className={link} to={path}>
+                  {name}
+                </Link>
+              ))}
+            </div>
+          </nav>
         </GridInner>
       </PageSection>
       <StoreDisclaimer />

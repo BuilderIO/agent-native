@@ -59,6 +59,10 @@ it.each(reviews)(
     expect(html.split("</header>")[0]).toContain("lake-" + review.id + ".webp");
     expect(hero).toContain('decoding="async"');
     expect(html).toContain(review.headline);
+    const intro = html.split('id="interface"')[1]?.split("</p>")[0];
+    expect(intro).toContain("<strong");
+    expect(intro).not.toContain("**");
+    expect(html).not.toContain("Show differences only");
     expect(html).toContain(review.edition);
     // oracle-change: The teaser leads into paired workspaces, then one expandable speed chart before the verdict.
     expect(html).toContain(
@@ -101,6 +105,19 @@ it.each(reviews)(
       (r) => r.path === review.path,
     )?.markdown;
     expect(md).toContain(review.result);
+    const related = html.split('id="related-guides"')[1];
+    expect(html.indexOf('id="related-guides"')).toBeGreaterThan(
+      html.indexOf('id="scoring"'),
+    );
+    expect(related).toContain('href="/apps/alternatives/photoshop/"');
+    for (const item of reviews) {
+      expect(related?.includes(`href="${item.path}"`)).toBe(item !== review);
+      expect(md?.includes(`](${siteUrl}${item.path})`)).toBe(item !== review);
+    }
+    for (const output of [html, md]) {
+      expect(output?.match(/What users love/g)).toHaveLength(2);
+      expect(output?.match(/What users miss/g)).toHaveLength(2);
+    }
     const faq = questions[review.id];
     assert.isDefined(faq);
     for (const [, , label, href] of faq) {

@@ -1,5 +1,8 @@
 import { alternatives } from "../components/store-site/store-alternatives-data";
-import { communitySample } from "../components/store-site/store-community-data";
+import {
+  communitySample,
+  feedbackMarkdown,
+} from "../components/store-site/store-community-data";
 import { questions } from "../components/store-site/store-comparison-questions";
 import { prices } from "../components/store-site/store-comparison-sources";
 import type { compatibilityResults } from "../components/store-site/store-file-results";
@@ -10,6 +13,7 @@ import {
 } from "../components/store-site/store-photo-report-data";
 import {
   reviewCopy,
+  reviewFor,
   reviews,
   type Review,
 } from "../components/store-site/store-review-data";
@@ -68,7 +72,18 @@ export function reviewReport(review: Review) {
           : trial,
       ),
   ];
-  return { review, score, grid: pair, trials };
+  const related = [
+    { name: reviewCopy.guide, path: guide.path },
+    ...guide.apps
+      .filter((app) => app.id !== review.id)
+      .map((app) => {
+        const other = reviewFor(app.id);
+        return other
+          ? { name: other.name + " review", path: other.path }
+          : { name: app.name, path: "/apps/store/" + app.id + "/" };
+      }),
+  ];
+  return { review, score, grid: pair, trials, related };
 }
 
 export function buildReviewPages(
@@ -77,7 +92,7 @@ export function buildReviewPages(
 ) {
   return reviews.map((review) => {
     const canonical = new URL(review.path, siteUrl);
-    const { score: row, grid, trials } = reviewReport(review);
+    const { score: row, grid, trials, related } = reviewReport(review);
     const { score, values, project } = guideScore(row);
     const samples = [communitySample(review.id), communitySample("photoshop")];
     const markdown = [
@@ -168,7 +183,7 @@ export function buildReviewPages(
       "## " + reviewCopy.voice,
       ...samples.flatMap((sample) => [
         "### " + sample.name,
-        sample.praise + " " + sample.criticism,
+        feedbackMarkdown(sample),
         ...sample.sources.map((s) => "[" + s.label + "](" + s.href + ")"),
       ]),
       review.feedback,
@@ -185,8 +200,11 @@ export function buildReviewPages(
           `[${label}](${new URL(href, canonical).href})`,
         ],
       ),
-      "[" + reviewCopy.guide + "](/apps/alternatives/photoshop/)",
       "[Get " + review.name + "](/apps/store/" + review.id + "/)",
+      "## " + reviewCopy.related,
+      ...related.map(
+        ({ name, path }) => `- [${name}](${new URL(path, canonical).href})`,
+      ),
     ].join("\n\n");
     return {
       path: review.path,

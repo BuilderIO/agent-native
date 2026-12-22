@@ -11,6 +11,7 @@ import { additionalFeatures } from "../components/store-site/store-additional-fe
 import { alternatives } from "../components/store-site/store-alternatives-data";
 import {
   communitySample,
+  feedbackMarkdown,
   pilotIds,
 } from "../components/store-site/store-community-data";
 import {
@@ -246,9 +247,15 @@ function pilotFeedback(names: readonly string[]): Feedback[] {
   return names.flatMap((name) => {
     const id = pilotIds[name];
     if (!id) return [];
-    const { sources, href, praise, criticism } = communitySample(id);
+    const sample = communitySample(id);
     return [
-      { name, sources, href, takeaway: praise + " " + criticism, period: "" },
+      {
+        name,
+        sources: sample.sources,
+        href: sample.href,
+        takeaway: feedbackMarkdown(sample),
+        period: "",
+      },
     ];
   });
 }

@@ -19,7 +19,7 @@ export const reviews = [
     image: "/store-preview/samples/lake-photocraft.webp",
     alt: "An alpine lake photo open in PhotoCraft with the Layers panel visible",
     headline: "How much Photoshop muscle memory carries over?",
-    body: "Enough that you can get straight to work. The toolbar runs down the left, the layer stack sits on the right, and the familiar shortcuts for the brush and move tools carry over. The difference is in the smaller movements. PhotoCraft puts the curve right above the layers. On a laptop that saves a little space, though it leaves less room to see a long stack of adjustments.",
+    body: "Enough that you can get straight to work. The toolbar runs down the left, the layer stack sits on the right, and the **familiar shortcuts for the brush and move tools** carry over. The difference is in the smaller movements. PhotoCraft puts **Curves right above the layers**. On a laptop that saves a little space, though it leaves less room to see a long stack of adjustments.",
     result:
       "Masks stay editable in a saved PhotoCraft project. If you cut away too much hair today, you can bring it back tomorrow without starting over.",
     snag: "The one snag was the preview. Sometimes a hidden mask still appeared to be cutting out part of the picture. The export was correct and reopening the project refreshed the canvas.",
@@ -51,7 +51,7 @@ export const reviews = [
     image: "/store-preview/samples/lake-compositor.webp",
     alt: "The alpine lake photograph open in Compositor with the toolbar and Layers panel visible",
     headline: "How does Compositor feel next to Photoshop?",
-    body: "Compositor gives the photo more room. There’s a familiar strip of tools on the left and a layer stack on the right, but far fewer panels competing for space. The options above the canvas change with the tool, so type size and alignment are right above a selected headline.",
+    body: "Compositor gives **the photo more room**. There’s a familiar strip of tools on the left and a layer stack on the right, but far fewer panels competing for space. The **options above the canvas change with the tool**, so type size and alignment are right above a selected headline.",
     result:
       "Moving artwork around a poster feels much like working in Photoshop. It’s easy to pick out the sun in the Layers panel. Just remember to use Import for a PSD. The regular Open dialog wouldn’t let us choose one.",
     snag: "The difference shows up with more complicated designs. Compositor imported a template with all 12 Smart Objects flattened into ordinary image layers. You can reposition the artwork, but replacing a logo across a set of mockups becomes a manual job.",
@@ -71,6 +71,7 @@ export function reviewFor(id: string | undefined) {
   return reviews.find((review) => review.id === id);
 }
 export const reviewCopy = {
+  related: "Related guides",
   link: "Read the review and benchmarks",
   guide: "Compare free Photoshop alternatives",
   original: "When to keep Photoshop",

@@ -86,12 +86,18 @@ export function CommunityReports({ app, only }: { app: string; only?: Id }) {
         }
       >
         {ids.map((id) => {
-          const { sources, name, praise, criticism } = communitySample(id);
+          const { sources, name, praise, criticism, topics } =
+            communitySample(id);
           const scored = only ? benchmarkSources(sources) : [];
           return (
             <article
               key={id}
-              className="min-w-0 border-t border-[var(--b-border-subtle)] pt-4"
+              className={
+                "min-w-0 border-t border-[var(--b-border-subtle)] pt-4" +
+                (topics
+                  ? " md:row-span-5 md:grid md:grid-rows-subgrid md:gap-y-0"
+                  : "")
+              }
             >
               <h3 className="mt-0 mb-3 flex items-center justify-between gap-2 text-base font-medium">
                 <EditorLabel name={name} />
@@ -99,10 +105,23 @@ export function CommunityReports({ app, only }: { app: string; only?: Id }) {
                   <Grade value={benchmarkFeedback(sources).score} />
                 )}
               </h3>
-              {sources.length > 0 && (
-                <p className="mt-3 mb-0 leading-relaxed text-[var(--b-text-secondary)]">
-                  <Highlights text={praise + " " + criticism} />
-                </p>
+              {topics ? (
+                <dl className="m-0 grid gap-3 md:row-span-2 md:grid-rows-subgrid">
+                  {topics.map(({ label, body }) => (
+                    <div key={label}>
+                      <dt className="text-sm font-medium">{label}</dt>
+                      <dd className="m-0 mt-1 leading-relaxed text-[var(--b-text-secondary)]">
+                        <Highlights text={body} />
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              ) : (
+                sources.length > 0 && (
+                  <p className="mt-3 mb-0 leading-relaxed text-[var(--b-text-secondary)]">
+                    <Highlights text={praise + " " + criticism} />
+                  </p>
+                )
               )}
               <div className="mt-4">
                 <PooledBreakdown sources={scored.length ? scored : sources} />

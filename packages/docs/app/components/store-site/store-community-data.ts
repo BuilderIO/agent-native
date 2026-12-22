@@ -23,8 +23,8 @@ const apps: Record<Id, [string, string, string, string]> = {
   compositor: [
     "Compositor",
     "icons/compositor.svg",
-    "Compositor reports flagged **edits that crossed selection boundaries** and keyboard shortcuts that failed on non-English layouts.",
-    "All eight accounts came from GitHub issues. They point to trouble spots and tell us little about everyday satisfaction.",
+    "All eight reports came from GitHub issues. That’s too little evidence to say what people love about Compositor.",
+    "Users missed **precise text selection**. Resizing a few letters could change the whole layer. Some shortcuts failed on non-English keyboards.",
   ],
   openpencil: [
     "OpenPencil",
@@ -35,14 +35,14 @@ const apps: Record<Id, [string, string, string, string]> = {
   photocraft: [
     "PhotoCraft",
     "icons/photocraft.png",
-    "People coming from Photoshop liked being able to **work with layers and masks** right away. Some kept PhotoCraft around for quick file conversions.",
-    "Drawing exposed a different side of the editor. Artists described **brush lag and jagged strokes**, and some users had trouble getting a clean cutout with Select Subject.",
+    "Photoshop users felt at home with **layers and masks**. Some kept PhotoCraft handy for quick file conversions.",
+    "Artists wanted **smoother brush strokes**. They reported lag and jagged edges. Others struggled to get a clean cutout with Select Subject.",
   ],
   photoshop: [
     "Photoshop",
     "brands/photoshop.png",
-    "Precise **retouching and layer controls** kept people using it.",
-    "People objected to **subscription costs and cancellation fees**.",
+    "People valued **precise brushes and selections** for retouching fine details.",
+    "Some longtime users missed **buying Photoshop outright**. Subscription costs and cancellation fees were recurring complaints.",
   ],
   figcraft: [
     "FigCraft",
@@ -138,7 +138,22 @@ export function communitySample(id: Id) {
     };
   });
   const [name, icon, praise, criticism] = apps[id];
-  return { name, icon, praise, criticism, sources, href };
+  const topics =
+    id === "photocraft" || id === "photoshop" || id === "compositor"
+      ? [
+          { label: "What users love", body: praise }, // i18n-ignore: English editorial edition only.
+          { label: "What users miss", body: criticism }, // i18n-ignore: English editorial edition only.
+        ]
+      : undefined;
+  return { name, icon, praise, criticism, sources, href, topics };
+}
+
+export function feedbackMarkdown(sample: ReturnType<typeof communitySample>) {
+  return (
+    sample.topics
+      ?.map(({ label, body }) => `**${label}**\n\n${body}`)
+      .join("\n\n") ?? sample.praise + " " + sample.criticism
+  );
 }
 
 export function isSupportSource(label: string) {
