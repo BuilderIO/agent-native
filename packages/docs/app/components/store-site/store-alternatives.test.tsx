@@ -743,7 +743,9 @@ it.each(["tinypng", "lucidchart", "outlook"])(
       html.matchAll(/<[i]mg\s[^>]*loading="eager"[^>]*>/g),
       (match) => match[0],
     );
-    expect(screenshots).toHaveLength(slug === "lucidchart" ? 3 : 1);
+    // oracle-change: The checked TinyPNG guide opens with both app windows.
+    const count = { tinypng: 2, lucidchart: 3, outlook: 1 }[slug];
+    expect(screenshots).toHaveLength(count ?? 0);
     for (const screenshot of screenshots) {
       const alt = screenshot.match(/alt="([^"]+)"/)?.[1];
       expect(alt).toBeTruthy();
