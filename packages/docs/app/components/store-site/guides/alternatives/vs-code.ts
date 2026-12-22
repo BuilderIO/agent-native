@@ -255,6 +255,12 @@ export const vsCodeAlternatives: AlternativesGuide = {
             source: "Hacker News, 2026",
             url: "https://news.ycombinator.com/item?id=47949703",
           },
+          {
+            kind: "bad",
+            text: "I really like Zed, and I want to use it but I keep going back to VSCode when I need to be productive on my code instead of messing with my editor.",
+            source: "Hacker News, 2026",
+            url: "https://news.ycombinator.com/item?id=46588830",
+          },
         ],
         questions: [
           {
