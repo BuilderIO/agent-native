@@ -125,6 +125,8 @@ function stripOptionalToolPlaceholders(
     invalid: boolean;
     invalidNonNull: boolean;
     unsafeValid: boolean;
+    acceptedNull: boolean;
+    safeEmpty: boolean;
     safeEmptyFields: readonly string[];
     nullOnly: boolean;
     listsEraseNothing: boolean;
@@ -199,8 +201,9 @@ function stripOptionalToolPlaceholders(
         placeholders.push(key);
         continue;
       }
-      if (entry === null && emptyValues.safeEmptyFields.length) {
-        emptyValues.unsafeValid = true;
+      if (entry === null) emptyValues.acceptedNull = true;
+      else if (depth === 0 && emptyValues.safeEmptyFields.includes(key)) {
+        emptyValues.safeEmpty = true;
       }
       // A valid `false` sets a value, and `[]` on an action that says an empty
       // list erases nothing is padding. `null` on an optional field is absent:
@@ -283,6 +286,8 @@ export function normalizeOptionalToolPlaceholders(
     invalid: false,
     invalidNonNull: false,
     unsafeValid: false,
+    acceptedNull: false,
+    safeEmpty: false,
     safeEmptyFields: entry.nullPaddingSafeEmptyFields ?? [],
     nullOnly,
     listsEraseNothing: entry.emptyListsEraseNothing === true,
@@ -301,6 +306,7 @@ export function normalizeOptionalToolPlaceholders(
   if (
     emptyValues.invalid &&
     (emptyValues.unsafeValid ||
+      (emptyValues.acceptedNull && emptyValues.safeEmpty) ||
       (emptyValues.valid && emptyValues.invalidNonNull)) &&
     !(entry.readOnly === true && entry.planMode === undefined)
   ) {
