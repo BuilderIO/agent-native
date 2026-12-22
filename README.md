@@ -4,7 +4,7 @@
 
 Pick a free, open-source app from the **Agent-Native** Store. Make it yours by telling your agent what to change or installing mods from the community.
 
-**[Download for Mac](https://www.agent-native.com/download/?utm_source=github&utm_medium=referral&utm_content=readme)** · [Browse apps](https://www.agent-native.com/apps/?utm_source=github&utm_medium=referral&utm_content=readme) · [Browse mods](https://www.agent-native.com/apps/?tab=mods&utm_source=github&utm_medium=referral&utm_content=readme) · [Windows and Linux waitlist](https://www.agent-native.com/download/?utm_source=github&utm_medium=referral&utm_content=readme#platforms)
+**[Download for Mac](https://www.agent-native.com/download/?utm_source=github&utm_medium=referral&utm_content=readme)** · [Browse apps](https://www.agent-native.com/apps/?utm_source=github&utm_medium=referral&utm_content=readme) · [Browse mods](https://www.agent-native.com/apps/mods/?utm_source=github&utm_medium=referral&utm_content=readme) · [Windows and Linux waitlist](https://www.agent-native.com/download/?utm_source=github&utm_medium=referral&utm_content=readme#platforms)
 
 ## Describe a change. See it happen.
 
@@ -29,7 +29,7 @@ A mod is a change you can add to an app. Choose **Explore without AI** to try on
 
 You can combine mods. Try **Simple Sidebar** and **Inbox** together in T3 Code, then remove either one independently.
 
-[See all mods](https://www.agent-native.com/apps/?tab=mods&utm_source=github&utm_medium=referral&utm_content=readme) · [How to install and undo mods](https://www.agent-native.com/docs/mods/?utm_source=github&utm_medium=referral&utm_content=readme)
+[See all mods](https://www.agent-native.com/apps/mods/?utm_source=github&utm_medium=referral&utm_content=readme) · [How to install and undo mods](https://www.agent-native.com/docs/mods/?utm_source=github&utm_medium=referral&utm_content=readme#install-a-mod)
 
 ## One agent across your apps
 

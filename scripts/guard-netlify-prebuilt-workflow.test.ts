@@ -3271,6 +3271,10 @@ describe("production Netlify site concurrency guard", () => {
     );
     assert.match(String(requiredMigration.run), /exit 1/);
     const netlifyBuildEnv = netlifyBuild.env as Workflow;
+    assert.equal(
+      netlifyBuildEnv.AGENT_NATIVE_DOCS_WORKSPACE_SHA,
+      "${{ inputs.target == 'production' && inputs.site == 'fw' && steps.release_migration.outcome == 'success' && steps.source.outputs.source_ref || '' }}",
+    );
     assert.match(
       String(netlifyBuildEnv.SKIP_BUILD_MIGRATIONS),
       /inputs\.target == 'production'[\s\S]*source_template == 'mail'[\s\S]*source_template == '@agent-native\/docs'/,

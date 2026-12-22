@@ -144,9 +144,20 @@ describe("docs agent web generation", () => {
     expect(study).toContain("/store-preview/samples/psd/results.csv");
   });
   it(
-    "includes docs markdown mirrors with getting-started at /docs",
+    "includes docs markdown mirrors for the start page and every section",
     () => {
-      const gettingStarted = pages.find((page) => page.path === "/docs/");
+      // oracle-change: /docs/ is the start page; Getting Started has its own address.
+      const byPath = new Map(pages.map((page) => [page.path, page]));
+      expect(byPath.get("/docs/")).toMatchObject({
+        title: "Agent-Native docs",
+        markdownPath: "/docs/index.md",
+      });
+      for (const slug of ["desktop", "mods", "skills", "mod-cli"]) {
+        expect(byPath.get(`/docs/${slug}/`)?.markdownPath).toBe(
+          `/docs/${slug}.md`,
+        );
+      }
+      const gettingStarted = byPath.get("/docs/getting-started/");
 
       expect(gettingStarted).toMatchObject({
         title: "Getting Started",

@@ -49,7 +49,7 @@ npx an-mod@latest opencode opencode-diff-bookmarks
 | `shortcut add <app>`    | 在 `~/Applications` 中创建一个 macOS 启动器。                                                                                                      |
 | `shortcut remove <app>` | 移除启动器并保留源码工作副本。                                                                                                                     |
 | `search`, `find`        | 搜索 ID、标题、摘要和应用。多词查询请加引号。                                                                                                      |
-| `skills install`        | 安装五项[智能体技能](/docs/mod-cli/#skills)。 `--agent <name>`, `--global`, `--yes`, `--json --yes`                                                |
+| `skills install`        | 安装五项[智能体技能](/docs/skills/#skills)。 `--agent <name>`, `--global`, `--yes`, `--json --yes`                                                 |
 | `info <ref>`            | 用 ID 或 source ID 查看商店条目。                                                                                                                  |
 
 发现过程先试实时索引，再试已验证的缓存，再试内置目录。获取未缓存的源码文件仍需要连接。
@@ -94,7 +94,7 @@ npx an-mod updates disable
 
 审查分支跟踪 `.agent-native/mods.lock.json`。它记录上游提交、仓库、源码树、有序基线补丁和每个 mod 的收据。每份收据包含 ID、来源、摘要、意图、检查以及是否需要修复。请结合补丁一起审查该文件。
 
-除非你在安装时请求 `--desktop-base`，否则 CLI 从普通上游开始。该选项应用目录中有序的基线补丁。它不会动 Agent-Native Desktop 的配置文件。仅主机条目请用 [Desktop](/docs/mods/)。源码更改请分享[固定的 Git 引用](/docs/mod-cli-publish/#share)，或在 Git 中审查该分支。
+除非你在安装时请求 `--desktop-base`，否则 CLI 从普通上游开始。该选项应用目录中有序的基线补丁。它不会动 Agent-Native Desktop 的配置文件。仅主机条目请用 [Desktop](/apps/mods/)。源码更改请分享[固定的 Git 引用](/docs/mod-cli-publish/#share)，或在 Git 中审查该分支。
 
 ## 退出代码 {#exit-codes}
 

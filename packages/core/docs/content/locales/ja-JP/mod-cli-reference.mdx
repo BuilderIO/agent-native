@@ -49,7 +49,7 @@ npx an-mod@latest opencode opencode-diff-bookmarks
 | `shortcut add <app>`    | `~/Applications` に macOS ランチャーを作成します。                                                                                                                                                                           |
 | `shortcut remove <app>` | ランチャーを削除し、ソース チェックアウトは保持します。                                                                                                                                                                      |
 | `search`, `find`        | ID、タイトル、概要、アプリを検索します。複数単語のクエリは引用符で囲んでください。                                                                                                                                           |
-| `skills install`        | 5 つの[エージェントスキル](/docs/mod-cli/#skills)をインストールします。 `--agent <name>`, `--global`, `--yes`, `--json --yes`                                                                                                |
+| `skills install`        | 5 つの[エージェントスキル](/docs/skills/#skills)をインストールします。 `--agent <name>`, `--global`, `--yes`, `--json --yes`                                                                                                 |
 | `info <ref>`            | ID または source ID を使って Store リスティングを確認します。                                                                                                                                                                |
 
 検索ではライブ インデックスを試し、次に検証済みキャッシュ、次に同梱カタログの順に試みます。キャッシュされていないソース ファイルの取得には接続が必要です。
@@ -94,7 +94,7 @@ npx an-mod updates disable
 
 レビュー ブランチは `.agent-native/mods.lock.json` を追跡します。このファイルにはアップストリーム コミット、リポジトリ、ソース ツリー、順序付きベース パッチ、各 mod の領収書が記録されます。領収書には ID、ソース、ダイジェスト、意図、チェック、修復が必要だったかどうかが含まれます。パッチと合わせてファイルを確認してください。
 
-CLI はインストール時に `--desktop-base` を指定しない限り、プレーンなアップストリームから開始します。このオプションではカタログの順序付きベース パッチが適用されます。Agent-Native Desktop プロファイルには一切触れません。ホストのみのリスティングには [Desktop](/docs/mods/) を使用してください。ソース変更については[固定 Git 参照](/docs/mod-cli-publish/#share)を共有するか、ブランチを Git で確認してください。
+CLI はインストール時に `--desktop-base` を指定しない限り、プレーンなアップストリームから開始します。このオプションではカタログの順序付きベース パッチが適用されます。Agent-Native Desktop プロファイルには一切触れません。ホストのみのリスティングには [Desktop](/apps/mods/) を使用してください。ソース変更については[固定 Git 参照](/docs/mod-cli-publish/#share)を共有するか、ブランチを Git で確認してください。
 
 ## 終了コード {#exit-codes}
 
