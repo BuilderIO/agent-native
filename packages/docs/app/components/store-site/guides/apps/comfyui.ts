@@ -135,4 +135,30 @@ export const comfyui: AppGuide = {
       credit: ["Photo: NASA/Kennedy Space Center"],
     },
   ],
+  questions: [
+    [
+      "Is ComfyUI really free?",
+      "Yes, on your own computer. Cloud computers and some hosted models inside the app cost extra, and they're optional.",
+      "ComfyUI's prices",
+      "https://www.comfy.org/pricing",
+    ],
+    [
+      "Will it run on my Mac?",
+      "Yes, on Macs with Apple's own chips. The bigger the model, the more memory it needs. One person waited more than six minutes for a picture from a newer model. Another got a small picture in about six seconds from an older model on a high-end Mac.",
+      "Installing ComfyUI",
+      "https://docs.comfy.org/installation/desktop/install",
+    ],
+    [
+      "Do I have to use the canvas of boxes?",
+      "Not for everything. Start with a template, change the words and press Run. App Mode shows a recipe as a simple form.",
+      "App Mode",
+      "https://docs.comfy.org/interface/app-mode",
+    ],
+    [
+      "Are my pictures private?",
+      "In ComfyUI, yes, as long as you use models on your own computer. In Midjourney, other people can see your pictures unless you're on Pro or Mega and turn on Stealth mode.",
+      "Midjourney's Stealth mode",
+      "https://docs.midjourney.com/hc/en-us/articles/32019750070669-Stealth-Mode",
+    ],
+  ],
 };
