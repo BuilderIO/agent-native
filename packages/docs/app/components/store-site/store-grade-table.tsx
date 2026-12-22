@@ -24,6 +24,7 @@ import { AppIcon } from "./store-tiles";
 const copy = {
   app: "App",
   table: "Grades for each app",
+  method: "How we grade",
   columns: [...gradeColumns, "Price", "Customization"],
   levels: {
     source: "Full source",
@@ -250,7 +251,20 @@ function Row({
         if (!shown[i]) return [];
         const { value, href } = item;
         const text = gradeText(item);
-        const panel = panels?.find(({ label }) => label === copy.columns[i]);
+        const column = copy.columns[i] ?? "";
+        const panel =
+          panels?.find((entry) => entry.label === column) ??
+          // This A has no number, so it always comes with its reason.
+          (item.standard && {
+            label: column,
+            href: "#" + href,
+            go: copy.method,
+            panel: (
+              <p className="m-0 text-sm text-[var(--b-text-secondary)]">
+                {item.standard}
+              </p>
+            ),
+          });
         const grade =
           value == null ? (
             <span className={plain}>{text}</span>

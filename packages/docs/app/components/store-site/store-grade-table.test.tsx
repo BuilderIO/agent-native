@@ -233,6 +233,12 @@ it("gives the original an A for its own file format, without a number", () => {
   expect(cell).toContain("ASets the standard");
   expect(cell).toContain(standard);
   expect(cell).not.toContain("100");
+  cleanup();
+  // The guides’ table has no other panels, and still gives the reason.
+  const guide = render(<GradeTable products={[product]} />);
+  expect(
+    cells(guide, "Photoshop").at(gradeColumns.indexOf("Compatibility")),
+  ).toContain(standard);
 });
 
 it("records which files every guide compares", () => {
