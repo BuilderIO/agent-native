@@ -6,7 +6,7 @@ name: "Typed Relationships"
 user_promise: "One typed edge substrate powers relation Properties, inline typed Page references, backlinks, Info, graph queries, and Graph editing"
 primary_user_job: "Connect two Pages once, give that connection a useful meaning, and manage it consistently from any Content surface."
 kind: "primitive"
-state: "approved_shape"
+state: "in_progress"
 publicness: "public"
 availability: "universal"
 dependencies:
@@ -33,9 +33,9 @@ proof_requirements:
     "Access-first traversal and aggregation plus identical permission decisions through UI and Actions",
     "Real-interface keyboard, accessibility, recovery, and Undo workflows",
   ]
-evidence: []
+evidence: ["../../../actions/relation-properties.db.test.ts"]
 superseded_by: null
-last_reviewed: "2026-07-29"
+last_reviewed: "2026-12-01"
 ---
 
 # Typed Relationships
@@ -164,7 +164,9 @@ Given an authorized Page related to an endpoint the viewer cannot access, when t
 
 ## Current evidence
 
-Current code can model and display some relation values, which is useful donor substrate. Relation is not yet a generally user-creatable Property, and the current Notion path treats relations as unsupported. No evidence currently proves the shared type identity, universal Connections editor, bulk/deletion semantics, cardinality, access closure, source policy, or causal concurrency contract. This Capability therefore remains `approved_shape`.
+Relation is now a user-creatable Property. A person or an agent adds a one-way relation to a Collection in the same space, offered the current Collection first for sub-rows; the target can't be changed afterwards. A cell opens a searchable picker of the related Collection's rows, links or removes rows, reorders them, and can create a new related row by title. Linked rows show as titles, and as links in table cells and Info. One server module validates and resolves every relation value: added IDs must be live rows of the target, links an editor can't see are kept, at most 100 per value, and titles resolve only for rows the viewer may read. Database tests cover creation, cross-space refusal, retargeting refusal, linking, clearing, trashed targets, search, and access.
+
+Missing: values are stored per Property rather than as shared typed edges, so relations have no reverse side, backlinks, cardinality, or bulk and deletion semantics, and page backlinks in Info come from page links rather than this substrate. Inline typed references, graph queries, and source policy are not built. This Capability is `in_progress`.
 
 ## Proof plan
 

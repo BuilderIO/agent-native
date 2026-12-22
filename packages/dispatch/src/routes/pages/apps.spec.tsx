@@ -140,6 +140,7 @@ describe("Dispatch apps route", () => {
   let root: Root;
 
   beforeEach(() => {
+    vi.stubGlobal("location", new URL("https://apps.agent-native.com"));
     vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
     queryState.workspaceApps = [];
     queryState.workspaceAppsError = null;
@@ -317,6 +318,17 @@ describe("Dispatch apps route", () => {
     expect(errors).toContain(
       "list-connected-agents: Connected agent list failed",
     );
+  });
+
+  it("keeps workspace apps without the community catalog on custom hosts", async () => {
+    vi.stubGlobal("location", new URL("https://workspace.example.org"));
+    queryState.communityAppsEnabled = true;
+    queryState.workspaceApps = [
+      { id: "notes", name: "Notes", path: "/notes", status: "ready" },
+    ];
+    await renderAppsRoute();
+    expect(container.textContent).toContain("Notes");
+    expect(container.textContent).not.toContain("dispatch.pages.communityApps");
   });
 
   it("hides community apps while the Lab is off", async () => {

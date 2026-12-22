@@ -67,14 +67,21 @@ import {
 import { resolveSecret } from "./credential-provider.js";
 import { canonicalFrameworkPathname } from "./framework-route-prefix.js";
 import {
+  DESKTOP_OAUTH_HANDOFF_HEADER,
   decodeOAuthState,
+  desktopOAuthHandoffScheme,
   encodeOAuthState,
   getAppUrl,
   logOAuthStateDecodeFailure,
   oauthErrorPage,
   resolveOAuthRedirectUri,
+  workspaceOAuthFlowCookieName,
   type OAuthStatePayload,
 } from "./google-oauth.js";
+import {
+  PRIVILEGED_OPERATION_REFUSED_MESSAGE,
+  refusesPrivilegedOAuthCallback,
+} from "./privileged-operation.js";
 import { queryEchoSafeRedirect } from "./query-echo-safe-redirect.js";
 import { runWithRequestContext } from "./request-context.js";
 
@@ -193,6 +200,8 @@ export interface WorkspaceProviderOAuthFlow {
    */
   suiteProviders?: GoogleSuiteProviderId[];
   targetAccountEmail?: string;
+  /** This flow re-asks Google for access a previous consent left unticked. */
+  consentRetry?: true;
   returnUrl?: string;
   salesforceLoginUrl?: string;
   sigmaApiBaseUrl?: string;
@@ -244,6 +253,7 @@ function isWorkspaceProviderOAuthFlow(
         flow.suiteProviders.every(isGoogleSuiteProviderId))) &&
     (flow.targetAccountEmail === undefined ||
       isTargetAccountEmail(flow.targetAccountEmail)) &&
+    (flow.consentRetry === undefined || flow.consentRetry === true) &&
     (flow.returnUrl === undefined || typeof flow.returnUrl === "string") &&
     (flow.salesforceLoginUrl === undefined ||
       typeof flow.salesforceLoginUrl === "string") &&
@@ -518,7 +528,14 @@ export async function handleWorkspaceProviderOAuthStart(
         orgId,
         app: appId,
         scope: orgContext.oauthScope,
-        ...(useRootGoogleCallback ? { provider: providerId } : {}),
+        ...(useRootGoogleCallback
+          ? {
+              provider: providerId,
+              handoffScheme: desktopOAuthHandoffScheme(
+                getRequestHeader(event, DESKTOP_OAUTH_HANDOFF_HEADER),
+              ),
+            }
+          : {}),
         flowId,
       });
       const flow: WorkspaceProviderOAuthFlow = {
@@ -534,6 +551,7 @@ export async function handleWorkspaceProviderOAuthStart(
         ...(optionalScopes ? { optionalScopes } : {}),
         ...(suiteProviders ? { suiteProviders } : {}),
         ...(targetAccountEmail ? { targetAccountEmail } : {}),
+        ...(query.consentRetry === "1" ? { consentRetry: true as const } : {}),
         ...(returnUrl ? { returnUrl } : {}),
         ...(salesforceLoginUrl ? { salesforceLoginUrl } : {}),
         expiresAt: Date.now() + FLOW_TTL_SECONDS * 1_000,
@@ -638,6 +656,9 @@ export async function handleWorkspaceProviderOAuthCallback(
   if (getMethod(event) !== "GET") return methodNotAllowed(event);
   const session = await getSession(event);
   if (!session?.email) return unauthorized(event);
+  if (refusesPrivilegedOAuthCallback(session.email, event)) {
+    return oauthFlowFailure(event, 403, PRIVILEGED_OPERATION_REFUSED_MESSAGE);
+  }
   const query = getQuery(event);
   const code = text(query.code);
   const stateParam = text(query.state);
@@ -749,7 +770,9 @@ export async function handleWorkspaceProviderOAuthCallback(
         }
         [clientId, clientSecret] = credentials;
       }
-      const tokens = await exchangeWorkspaceProviderOAuthCode({
+      const exchangeInput: Parameters<
+        typeof exchangeWorkspaceProviderOAuthCode
+      >[0] = {
         providerId,
         provider,
         clientId,
@@ -774,7 +797,25 @@ export async function handleWorkspaceProviderOAuthCallback(
               },
             }
           : {}),
-      });
+      };
+      let tokens: Record<string, unknown>;
+      try {
+        tokens = await exchangeWorkspaceProviderOAuthCode(exchangeInput);
+      } catch (error) {
+        if (error instanceof OAuthTokenExchangeError && error.isClientError) {
+          return oauthFlowFailure(
+            event,
+            400,
+            error.message + " Start the connection again.",
+          );
+        }
+        if (!isGoogleWorkspaceOAuthProvider(providerId)) throw error;
+        return oauthFlowFailure(
+          event,
+          502,
+          `${provider.label} could not complete the OAuth token exchange. Start the connection again.`,
+        );
+      }
       const personalGrant =
         isPersonalProviderOAuth(providerId) &&
         resolvePersonalGrant(provider, flow, tokens);
@@ -898,7 +939,7 @@ export async function handleWorkspaceProviderOAuthCallback(
             tokenScopes(
               tokens,
               mergeWorkspaceOAuthValues(
-                flow.requestedScopes ?? provider.oauth.scopes,
+                flow.requestedScopes ?? defaultAuthorizationScopes(provider),
                 flow.optionalScopes ?? [],
               ),
             ),
@@ -986,6 +1027,45 @@ export async function handleWorkspaceProviderOAuthCallback(
             );
           }
         }
+      }
+      if (googleGrant?.missingRequired) {
+        if (flow.consentRetry) {
+          return oauthFlowFailure(
+            event,
+            403,
+            `Google did not grant the ${provider.label} access this app needs. Connect again and allow every permission Google lists.`,
+          );
+        }
+        const accountEmail = identities[0]?.accountId;
+        const retry = new URLSearchParams({
+          appId: flow.appId,
+          scope: flow.scope,
+          consentRetry: "1",
+        });
+        if (flow.requestedScopes?.length) {
+          retry.set("requestedScopes", flow.requestedScopes.join(" "));
+        }
+        if (flow.optionalScopes?.length) {
+          retry.set("optionalScopes", flow.optionalScopes.join(" "));
+        }
+        if (flow.suiteProviders?.length) {
+          retry.set("suite", flow.suiteProviders.join(","));
+        }
+        if (isTargetAccountEmail(accountEmail)) {
+          retry.set("targetAccountEmail", accountEmail);
+        }
+        const retryReturn = flow.returnUrl ?? state.returnUrl;
+        if (retryReturn) retry.set("return", retryReturn);
+        return queryEchoSafeRedirect(
+          event,
+          redirectWithStagedCookies(
+            event,
+            getAppUrl(
+              event,
+              `${workspaceProviderOAuthPath(providerId, "start")}?${retry}`,
+            ),
+          ),
+        );
       }
       const returnPath =
         flow.returnUrl ??
@@ -1097,6 +1177,16 @@ export function buildWorkspaceProviderAuthorizationUrl(input: {
   return url.href;
 }
 
+class OAuthTokenExchangeError extends Error {
+  readonly isClientError: boolean;
+
+  constructor(providerLabel: string, status: number, providerError: unknown) {
+    super(`${providerLabel} OAuth token exchange failed (${status}).`);
+    this.isClientError =
+      providerError === "invalid_client" || (status >= 400 && status < 500);
+  }
+}
+
 export async function exchangeWorkspaceProviderOAuthCode(input: {
   providerId: GenericWorkspaceOAuthProvider;
   provider: WorkspaceConnectionProvider;
@@ -1151,8 +1241,10 @@ export async function exchangeWorkspaceProviderOAuthCode(input: {
       !Number.isFinite(expiresIn) ||
       expiresIn <= 0
     ) {
-      throw new Error(
-        `${input.provider.label} OAuth token exchange failed (${response.status}).`,
+      throw new OAuthTokenExchangeError(
+        input.provider.label,
+        response.status,
+        body.error,
       );
     }
     return {
@@ -1189,8 +1281,10 @@ export async function exchangeWorkspaceProviderOAuthCode(input: {
     );
     const accessToken = text(body.access_token);
     if (!response.ok || !accessToken) {
-      throw new Error(
-        `${input.provider.label} OAuth token exchange failed (${response.status}).`,
+      throw new OAuthTokenExchangeError(
+        input.provider.label,
+        response.status,
+        body.error,
       );
     }
     return {
@@ -1219,8 +1313,10 @@ export async function exchangeWorkspaceProviderOAuthCode(input: {
     );
     const accessToken = text(body.access_token);
     if (!response.ok || !accessToken) {
-      throw new Error(
-        `${input.provider.label} OAuth token exchange failed (${response.status}).`,
+      throw new OAuthTokenExchangeError(
+        input.provider.label,
+        response.status,
+        body.error,
       );
     }
     return {
@@ -1249,8 +1345,10 @@ export async function exchangeWorkspaceProviderOAuthCode(input: {
     );
     const accessToken = text(body.access_token);
     if (!response.ok || !accessToken) {
-      throw new Error(
-        `${input.provider.label} OAuth token exchange failed (${response.status}).`,
+      throw new OAuthTokenExchangeError(
+        input.provider.label,
+        response.status,
+        body.error,
       );
     }
     const expiresIn = Number(body.expires_in);
@@ -1280,8 +1378,10 @@ export async function exchangeWorkspaceProviderOAuthCode(input: {
     const tokenBody = record(body) ?? {};
     const accessToken = text(tokenBody.access_token);
     if (!response.ok || !accessToken) {
-      throw new Error(
-        `${input.provider.label} OAuth token exchange failed (${response.status}).`,
+      throw new OAuthTokenExchangeError(
+        input.provider.label,
+        response.status,
+        tokenBody.error,
       );
     }
     const expiresIn = Number(tokenBody.expires_in);
@@ -1328,8 +1428,10 @@ export async function exchangeWorkspaceProviderOAuthCode(input: {
       !text(grant?.access_token) ||
       (rotating && (!hasExpiry || !text(grant?.refresh_token)))
     ) {
-      throw new Error(
-        `${input.provider.label} OAuth token exchange failed (${response.status}).`,
+      throw new OAuthTokenExchangeError(
+        input.provider.label,
+        response.status,
+        body.error,
       );
     }
     return {
@@ -1390,8 +1492,10 @@ export async function exchangeWorkspaceProviderOAuthCode(input: {
   );
   const accessToken = text(body.access_token);
   if (!response.ok || !accessToken) {
-    throw new Error(
-      `${input.provider.label} OAuth token exchange failed (${response.status}).`,
+    throw new OAuthTokenExchangeError(
+      input.provider.label,
+      response.status,
+      body.error,
     );
   }
   const expiresIn = Number(body.expires_in);
@@ -2176,9 +2280,11 @@ function isPersonalProviderOAuth(
 }
 
 function defaultAuthorizationScopes(provider: WorkspaceConnectionProvider) {
-  return provider.id === "slack"
-    ? SLACK_PUBLIC_HISTORY_OAUTH_SCOPES
-    : (provider.oauth?.scopes ?? []);
+  if (provider.id === "slack") return SLACK_PUBLIC_HISTORY_OAUTH_SCOPES;
+  const scopes = provider.oauth?.scopes ?? [];
+  return provider.id === "bigquery"
+    ? (provider.oauth?.requiredScopes ?? scopes)
+    : scopes;
 }
 
 function resolvePersonalGrant(
@@ -2246,7 +2352,8 @@ function resolveGoogleGrant(
   flow: WorkspaceProviderOAuthFlow,
   provider: ReturnType<typeof requiredProvider>,
 ) {
-  const requested = flow.requestedScopes ?? provider.oauth.scopes;
+  const requested =
+    flow.requestedScopes ?? defaultAuthorizationScopes(provider);
   const optional = flow.optionalScopes ?? [];
   if (tokens.scope !== undefined && typeof tokens.scope !== "string") {
     throw new Error("Google returned an invalid OAuth scope.");
@@ -2460,7 +2567,7 @@ function flowCookieName(
   provider: GenericWorkspaceOAuthProvider,
   flowId: string,
 ): string {
-  return `an_workspace_oauth_${provider}_${flowId}`;
+  return workspaceOAuthFlowCookieName(provider, flowId);
 }
 
 function legacyFlowCookieName(provider: GenericWorkspaceOAuthProvider): string {

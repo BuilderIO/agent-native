@@ -1,0 +1,61 @@
+---
+title: "Mod CLI und Agent Skills"
+description: "Die Mod CLI gibt Ihnen eine lokale Kopie einer Open-Source-App. Fügen Sie ein Feature auf einem Git-Branch aus Ihrem Terminal oder mit einem Coding-Agenten hinzu."
+---
+
+# Mod CLI und Agent Skills
+
+## Richten Sie Agent Skills ein {#skills}
+
+Führen Sie den Befehl einmal im Projekt aus und wählen Sie Ihren Coding-Agenten.
+
+```bash
+npx an-mod skills install
+```
+
+Geben Sie im Chat einen dieser Befehle ein. Der Agent lädt die gewählte Version herunter, wendet den Mod in einem eigenen Git-Branch an und startet die App. Führen Sie nur Code aus, dem Sie vertrauen.
+
+```text
+/an-mod t3-code simple-sidebar
+/an-mod opencode opencode-diff-bookmarks
+```
+
+## Richten Sie die CLI ein {#setup}
+
+Node.js ≥ 22.18 · Git · T3 Code (Node.js 26.14.0, pnpm 12.26.0) · OpenCode (Bun 1.4.4)
+
+```bash
+npx an-mod@latest t3-code simple-sidebar
+```
+
+Mit `--plan` prüfen Sie die Änderungen vorab. `--dir <parent>` legt den übergeordneten Ordner fest. Mit `--foreground` wartet die CLI, bis die App geschlossen wird.
+
+## Probieren Sie Paste table aus {#paste-table}
+
+Excalidraw · Node.js 22.18+ (22.x) · Yarn Classic 1.22.22
+
+Prüfen Sie den [Excalidraw-Quellcode](https://github.com/excalidraw/excalidraw), bevor Sie dessen Skripte ausführen.
+
+```bash
+npx an-mod install excalidraw
+npx an-mod find "paste table"
+npx an-mod add excalidraw-paste-table --plan
+```
+
+Prüfen Sie Ziel, Dateien und Basis im Plan. Wenn diese Ihren Erwartungen entsprechen, wenden Sie den Patch an und starten Sie das Ergebnis.
+
+```bash
+npx an-mod add excalidraw-paste-table
+npx an-mod open excalidraw
+```
+
+Kopieren Sie zwei Zeilen mit Zellen, fügen Sie sie auf der Zeichenfläche ein und wählen Sie **Table**. Bearbeiten Sie eine Zelle, um zu prüfen, ob die Tabelle funktioniert. Um die letzte Änderung rückgängig zu machen, führen Sie `npx an-mod rollback --repo excalidraw` aus.
+
+## Weitere Skills
+
+| Im Chat ausprobieren                                               | Aktion des Agenten                                                                                             |
+| ------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------- |
+| [`/an-install excalidraw`](/docs/mod-cli-install/)                 | Richtet eine bearbeitbare Kopie von Excalidraw ein und zeigt ihren Pfad an.                                    |
+| [`/an-mod-search paste table`](/docs/mod-cli-stack/)               | Sucht nach Paste table und prüft, ob ein Quellcode-Patch vorliegt.                                             |
+| [`/an-mod-add excalidraw-paste-table`](/docs/mod-cli-stack/#stack) | Wendet den Patch auf einem eigenen Branch an und zeigt dir die Änderungen.                                     |
+| [`/an-mod-publish my-mod`](/docs/mod-cli-publish/)                 | Verpackt die Änderungen als `my-mod` und zeigt das Ziel an. Ein Push erfordert deine ausdrückliche Zustimmung. |

@@ -17,9 +17,14 @@ import { parseCssColorExtended } from "./color-utils";
 import {
   linkedComponentRootForNode,
   COMPONENT_ID_ATTR,
+  COMPONENT_NAME_ATTR,
+  COMPONENT_REF_ATTR,
+  COMPONENT_PROP_PREFIX,
+  componentSelectionTone,
   isComponentInstance,
   instanceFromNode,
   type ComponentInstance,
+  type ComponentSelectionTone,
 } from "./component-model";
 import type { TailwindBreakpointPrefix } from "./design-state.js";
 import {
@@ -172,7 +177,6 @@ export type VisualStyleProperty =
   | "background-size"
   | "background-repeat"
   | "background-position"
-  | "background-clip"
   | "-webkit-background-clip"
   | "-webkit-box-orient"
   | "-webkit-line-clamp"
@@ -421,6 +425,7 @@ export interface CodeLayerTreeNode {
   type: CodeLayerTreeNodeType;
   isNativeTextPrimitive?: boolean;
   isComponent?: boolean;
+  selectionTone?: ComponentSelectionTone;
   tag: string;
   selector: string;
   detail: string;
@@ -519,6 +524,7 @@ export interface TextEditIntent {
 
 export interface AttributeEditIntent {
   kind: "attribute";
+  operation?: "remove";
   target: EditIntentTarget;
   name: string;
   value: string;
@@ -4620,6 +4626,12 @@ function treeFieldsFor(
   const explicitLayerName =
     node.layerNameSource === "attribute" ? node.layerName : undefined;
   const type = treeTypeForNode(node, nodesById);
+  const selectionTone = componentSelectionTone({
+    componentId: node.dataAttributes[COMPONENT_ID_ATTR],
+    componentName: node.dataAttributes[COMPONENT_NAME_ATTR],
+    componentRef: node.dataAttributes[COMPONENT_REF_ATTR],
+    variant: node.dataAttributes[`${COMPONENT_PROP_PREFIX}variant`],
+  });
   const fields: CodeLayerTreeFields = {
     id: node.id,
     name:
@@ -4630,6 +4642,9 @@ function treeFieldsFor(
     type,
     isNativeTextPrimitive: node.dataAttributes["data-an-primitive"] === "text",
     isComponent: treeNodeIsComponent(node),
+    ...(selectionTone !== "object" || type === "component"
+      ? { selectionTone }
+      : {}),
     tag: node.tag,
     selector: node.selector,
     detail: `<${node.tag}>`,
@@ -5412,6 +5427,95 @@ export function migrateMaxWidthClassBoundsInHtml(
     );
   }
   return nextHtml;
+}
+
+const OLD_DRAG_TEXT_NORMAL_LINE_HEIGHT = 1.2;
+const HEIGHT_ROUNDING_SLACK_PX = 1;
+const OLD_DRAG_TEXT_DEFAULT_FONT_SIZE = 16;
+
+function declaredPx(value: string | undefined): number | null {
+  const match = /^(\d+(?:\.\d+)?)px$/i.exec((value ?? "").trim());
+  return match?.[1] ? Number(match[1]) : null;
+}
+
+function oneLineHeightPx(parsed: ParsedStyleDeclarations): number {
+  const fontSize =
+    declaredPx(lastDeclarationValue(parsed, "font-size")) ??
+    OLD_DRAG_TEXT_DEFAULT_FONT_SIZE;
+  const lineHeight = (lastDeclarationValue(parsed, "line-height") ?? "")
+    .trim()
+    .toLowerCase();
+  if (/^\d+(\.\d+)?$/.test(lineHeight)) return fontSize * Number(lineHeight);
+  if (/^\d+(\.\d+)?%$/.test(lineHeight)) {
+    return (fontSize * Number.parseFloat(lineHeight)) / 100;
+  }
+  return declaredPx(lineHeight) ?? fontSize * OLD_DRAG_TEXT_NORMAL_LINE_HEIGHT;
+}
+
+export function migrateOverflowingFixedTextHeightsInHtml(html: string): string {
+  if (!html.includes("data-an-primitive")) return html;
+  const elements = parseHtmlElements(html);
+  const updates: Array<{ element: ParsedElement; style: string }> = [];
+  for (const element of elements) {
+    if (
+      element.selfClosing ||
+      attributeValue(element, "data-an-primitive") !== "text"
+    ) {
+      continue;
+    }
+    let locked = false;
+    for (
+      let node: ParsedElement | undefined = element;
+      node;
+      node =
+        node.parentIndex === undefined ? undefined : elements[node.parentIndex]
+    ) {
+      const lock = attributeValue(node, "data-agent-native-locked");
+      if (lock !== null && lock !== "false") locked = true;
+    }
+    if (locked) continue;
+    const content = html.slice(element.contentStart, element.contentEnd);
+    if (content.replace(/<[^>]*>/g, "").trim() === "") continue;
+    const styleAttribute = attributeValue(element, "style");
+    if (styleAttribute === null) continue;
+    let parsed: ParsedStyleDeclarations;
+    try {
+      parsed = parseStyleDeclarations(styleAttribute);
+    } catch (error) {
+      if (error instanceof InvalidInlineStyleError) continue;
+      throw error;
+    }
+    const height = declaredPx(lastDeclarationValue(parsed, "height"));
+    if (height === null) continue;
+    const clips = ["overflow", "overflow-y", "text-overflow", "line-clamp"]
+      .concat("-webkit-line-clamp")
+      .some((property) => {
+        const value = (lastDeclarationValue(parsed, property) ?? "")
+          .trim()
+          .toLowerCase();
+        return value !== "" && value !== "visible" && value !== "none";
+      });
+    if (clips) continue;
+    const lines = 1 + (content.match(/<br\b/gi)?.length ?? 0);
+    if (height + HEIGHT_ROUNDING_SLACK_PX >= lines * oneLineHeightPx(parsed)) {
+      continue;
+    }
+    setStyleDeclaration(parsed, "height", "auto");
+    if (lastDeclarationValue(parsed, "min-height") === undefined) {
+      setStyleDeclaration(parsed, "min-height", "1lh");
+    }
+    updates.push({ element, style: serializeStyleDeclarations(parsed) });
+  }
+  let next = html;
+  for (const update of [...updates].reverse()) {
+    next = replaceOrInsertAttribute(
+      next,
+      update.element,
+      "style",
+      update.style,
+    );
+  }
+  return next;
 }
 
 function removeAttributeFromHtml(
@@ -8447,9 +8551,14 @@ function applyAttributeEdit(
   if (!intent.name || !SAFE_ATTRIBUTE_NAME.test(intent.name)) {
     return "unsupported";
   }
-  if (!isSafeAttributeValue(intent.name, intent.value)) return "unsupported";
+  if (
+    intent.operation !== "remove" &&
+    !isSafeAttributeValue(intent.name, intent.value)
+  ) {
+    return "unsupported";
+  }
   const attributes: Record<string, string | null> = {
-    [intent.name]: intent.value,
+    [intent.name]: intent.operation === "remove" ? null : intent.value,
   };
   if (intent.name.toLowerCase() === "fill-opacity") {
     const marker = updateOpenPenPathFillOpacityAttribute(element, intent.value);
@@ -9709,7 +9818,7 @@ function promoteSelectionBackgroundRectangle(
   const children = childFragments.join("");
   if (promotedRoot.selfClosing) {
     const opening = promoted.slice(promotedRoot.start, promotedRoot.openEnd);
-    promoted = `${opening.replace(/\/\>\s*$/, ">")}${children}</${promotedRoot.tag}>`;
+    promoted = `${opening.replace(/\/>\s*$/, ">")}${children}</${promotedRoot.tag}>`;
   } else {
     promoted = `${promoted.slice(0, promotedRoot.contentStart)}${children}${promoted.slice(promotedRoot.contentEnd)}`;
   }
@@ -12894,8 +13003,11 @@ export function applyOrdinaryVisualStyleBatch(
   };
 }
 
+export const JUST_THIS_ONE_ATTRIBUTE = "data-agent-native-just-this-one";
+
 const EDITOR_ONLY_ATTRIBUTES: readonly string[] = [
   "data-agent-native-node-id",
+  JUST_THIS_ONE_ATTRIBUTE,
   GENERATED_FLEX_ALIGNMENT_ATTRIBUTE,
 ];
 

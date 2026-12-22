@@ -13,6 +13,7 @@ export default defineAction({
   schema: z.object({
     id: z.string().min(1).describe("Connection id to remove."),
   }),
+  mcpTool: false,
   run: async ({ id }, ctx) => {
     const admin = await requireDbAdminContextFromRequest(ctx);
     return deleteDbAdminConnection(admin, id);

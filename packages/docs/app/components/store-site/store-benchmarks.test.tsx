@@ -1,0 +1,279 @@
+// @vitest-environment jsdom
+import { AgentNativeI18nProvider } from "@agent-native/core/client/i18n";
+import { cleanup, fireEvent, render } from "@testing-library/react";
+import { MemoryRouter } from "react-router";
+import { afterEach, expect, it, vi } from "vitest";
+
+import { docsI18nCatalog } from "../../i18n";
+import { benchmarkRows } from "../../lib/store-report.server";
+import { loader } from "../../routes/apps.alternatives.$slug";
+import { StoreAlternatives } from "./store-alternatives";
+import { alternatives } from "./store-alternatives-data";
+import { StoreBenchmarkMethodology } from "./store-benchmark-methodology";
+import { StoreBenchmarks } from "./store-benchmarks";
+import { openPencilSlides } from "./store-design-comparisons";
+
+afterEach(() => {
+  cleanup();
+  vi.unstubAllGlobals();
+});
+
+function show(page: React.ReactElement) {
+  return render(
+    <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
+      <MemoryRouter>{page}</MemoryRouter>
+    </AgentNativeI18nProvider>,
+  );
+}
+
+async function showGuide(slug: string) {
+  const request = new Request(
+    "https://www.agent-native.com/apps/alternatives/" + slug + "/",
+  );
+  const page = await loader({ params: { slug }, request });
+  if (!("title" in page)) throw Error("Missing comparison: " + slug);
+  return show(<StoreAlternatives page={page} />);
+}
+
+it("rejects a Photoshop benchmark without a dedicated review", () => {
+  const row = benchmarkRows().find(({ id }) => id === "figcraft");
+  if (!row) throw new Error("Missing FigCraft fixture");
+  expect(() =>
+    show(<StoreBenchmarks rows={[{ ...row, slug: "photoshop" }]} />),
+  ).toThrow("Missing Photoshop review for figcraft");
+});
+
+// oracle-change: Both chart and ranking link to the measured app within a single comparison guide.
+it.each([390, 1440])(
+  "links each bar and row directly to its study at %ipx",
+  (width) => {
+    vi.stubGlobal("innerWidth", width);
+    const view = show(<StoreBenchmarks rows={benchmarkRows()} />);
+    expect(
+      view
+        .getByRole("link", { name: "Test files and scoring criteria" })
+        .getAttribute("href"),
+    ).toBe("/oss-benchmarks/methodology/#evidence");
+    const clicks: boolean[] = [];
+    // Observe native navigation after React handlers, then keep jsdom on this page.
+    view.container.addEventListener("click", (event) => {
+      clicks.push(event.defaultPrevented);
+      event.preventDefault();
+    });
+    for (const [bar, row, href] of [
+      [
+        /^VS Code \(OSS\) · /,
+        /^VS Code \(OSS\), /,
+        "/apps/alternatives/vs-code/#score-code-server",
+      ],
+      [
+        /^PhotoCraft · /,
+        /^PhotoCraft, Adobe Photoshop, Score /,
+        "/apps/reviews/photocraft/",
+      ],
+      [
+        /^FigCraft · /,
+        /^FigCraft, /,
+        "/apps/alternatives/figma/#score-figcraft",
+      ],
+    ] as const) {
+      for (const name of [bar, row]) {
+        const link = view.getByRole("link", { name });
+        expect(link.getAttribute("href")).toBe(href);
+        expect(link.tabIndex).toBe(0);
+        link.focus();
+        expect(document.activeElement).toBe(link);
+        expect(link.hasAttribute("aria-expanded")).toBe(false);
+        fireEvent.click(link);
+        fireEvent.click(link, { metaKey: true });
+        expect(clicks.splice(0)).toEqual([false, false]);
+      }
+    }
+  },
+);
+
+it("links to every guide, including comparisons outside the ranked sample", () => {
+  const view = show(<StoreBenchmarks rows={benchmarkRows()} />);
+  const guides = view.getByRole("navigation", {
+    name: "All comparison guides",
+  });
+  for (const guide of alternatives)
+    expect(guides.querySelector(`a[href="${guide.path}"]`)?.textContent).toBe(
+      guide.name,
+    );
+});
+it("links from the methodology directly to each merged study and the evidence section", () => {
+  const view = show(<StoreBenchmarkMethodology />);
+  for (const [name, href] of [
+    [
+      "OpenCode vs. T3 Code",
+      "/apps/alternatives/conductor/#opencode-vs-t3-code",
+    ],
+    ["Photoshop study", "/apps/alternatives/photoshop/"],
+    ["File test criteria", "/oss-benchmarks/methodology/#evidence"],
+  ] as const)
+    expect(view.getByRole("link", { name }).getAttribute("href")).toBe(href);
+});
+
+it("filters both rankings and links to the coding comparison and methodology", () => {
+  const view = show(<StoreBenchmarks rows={benchmarkRows()} />);
+  expect(
+    view.getByRole("link", { name: "How we score apps" }).getAttribute("href"),
+  ).toBe("/oss-benchmarks/methodology/");
+  fireEvent.click(view.getByRole("button", { name: "Coding tools" }));
+  expect(
+    view
+      .getByRole("link", { name: /OpenCode vs\. T3 Code/ })
+      .getAttribute("href"),
+  ).toBe("/apps/alternatives/conductor/#opencode-vs-t3-code");
+  expect(view.getAllByRole("link", { name: /^VS Code \(OSS\)/ })).toHaveLength(
+    2,
+  );
+  expect(view.queryByRole("link", { name: /^GridCraft/ })).toBeNull();
+  fireEvent.click(view.getByRole("button", { name: "Office" }));
+  expect(view.getAllByRole("link", { name: /^GridCraft/ })).toHaveLength(2);
+  expect(view.queryByRole("link", { name: /^VS Code \(OSS\)/ })).toBeNull();
+  fireEvent.click(view.getByRole("button", { name: "Creative" }));
+  expect(view.getAllByRole("link", { name: /^PhotoCraft/ })).toHaveLength(2);
+  expect(view.queryByRole("link", { name: /^GridCraft/ })).toBeNull();
+});
+
+it("opens the study on the landscape and keeps the complete source data accessible", async () => {
+  const view = await showGuide("photoshop");
+  // oracle-change: Use the mountain image first and keep synthetic fixtures out of the gallery.
+  expect(
+    view.container.querySelector("#psd-summit")?.getAttribute("aria-pressed"),
+  ).toBe("true");
+  expect(view.container.querySelector("#psd-blend-and-clipping")).toBeNull();
+  expect(
+    view.container.querySelector('a[href$="/psd/results.csv"]'),
+  ).toBeTruthy();
+  expect(view.container.textContent).toContain("26 sample files reopened");
+  // oracle-change: The full Photoshop study owns the PSD sample captions.
+  expect(
+    Array.from(
+      view.container.querySelectorAll(
+        "#file-compatibility > div > [role=group] + div figcaption img",
+      ),
+      (image) => [image.getAttribute("src"), image.getAttribute("alt")],
+    ),
+  ).toEqual([
+    ["/store-preview/brands/photoshop.png", ""],
+    ["/store-preview/icons/photocraft.png", ""],
+  ]);
+});
+
+it("updates the ranking without inventing scores for apps with no weighted evidence", () => {
+  const rows = benchmarkRows();
+  // oracle-change: add Brave and OpenCode with repeated matched workloads.
+  expect(rows).toHaveLength(16);
+  // oracle-change: Lapce now has 43 eligible Hacker News reports in addition to its Reddit sample.
+  // oracle-change: WordCraft passes 40 on Reddit and code-server passes 40 on Hacker News.
+  expect(rows.filter((r) => r.feedback !== null)).toHaveLength(10);
+  expect(rows.find((r) => r.app === "VS Code (OSS)")).toMatchObject({
+    reports: 42,
+    feedback: 75,
+  });
+  expect(rows.find((r) => r.app === "WordCraft")).toMatchObject({
+    reports: 45,
+    feedback: 54,
+  });
+  expect(rows.find((r) => r.app === "Lapce")).toMatchObject({
+    reports: 43,
+    feedback: 40,
+  });
+  expect(rows.find((r) => r.app === "DBeaver")).toMatchObject({
+    reports: 48,
+    feedback: 64,
+  });
+  // oracle-change: The native Photoshop and Figma studies supply individual
+  // task readings for Compositor and Store OpenPencil, without a speed grade.
+  const readings: Record<string, { task: string; time: string }> = {
+    wordcraft: { task: "Save the edited DOCX", time: "238.64 ms" },
+    openpencil: { task: "Move the rectangle 10 units right", time: "55.22 ms" },
+  };
+  // oracle-change: Both editors have a shared two-task desktop file score.
+  expect(rows.find((r) => r.id === "photocraft")?.performance).toBeCloseTo(
+    67.46,
+    2,
+  );
+  expect(rows.find((r) => r.id === "compositor")?.performance).toBeCloseTo(
+    39.3,
+    1,
+  );
+  const held = [
+    "figcraft",
+    "excalidraw",
+    "mermaid",
+    "code-server",
+    "gridcraft",
+    "deckcraft",
+    ...Object.keys(readings),
+  ];
+  for (const id of held) {
+    const row = rows.find((entry) => entry.id === id);
+    expect(row?.performance).toBeNull();
+    expect(row?.reading).toEqual(readings[id]);
+  }
+  const view = show(<StoreBenchmarks rows={rows} />);
+  const weights = () =>
+    view
+      .getAllByRole("slider")
+      .map((slider) => (slider as HTMLInputElement).valueAsNumber);
+  const score = (app: string) =>
+    view
+      .getByRole("link", { name: (name) => name.startsWith(app + ", ") })
+      .querySelector(":scope > span:nth-child(3)")?.textContent;
+  expect(weights()).toEqual([40, 20, 20, 10, 10]);
+  const gridScore = score("GridCraft");
+  // oracle-change: A grade precedes the smaller numeric score. Missing evidence remains ungraded.
+  expect(gridScore).toMatch(/^[A-D]\d/);
+  fireEvent.change(view.getByRole("slider", { name: "User sentiment" }), {
+    target: { value: "100" },
+  });
+  expect(weights()).toEqual([0, 0, 0, 0, 100]);
+  const photo = rows.find((r) => r.app === "PhotoCraft");
+  if (!photo) throw Error("PhotoCraft missing");
+  expect(score("PhotoCraft")).toBe("C" + photo.feedback);
+  expect(score("GridCraft")).toBe("—");
+  fireEvent.change(view.getByRole("slider", { name: "Compatibility" }), {
+    target: { value: "100" },
+  });
+  expect(score("FigCraft")).toBe("B81");
+  expect(score("Compositor")).toBe("—");
+  fireEvent.change(view.getByRole("slider", { name: "Performance" }), {
+    target: { value: "100" },
+  });
+  // oracle-change: Performance-only weighting must leave every held study ungraded.
+  for (const row of rows.filter(({ id }) => held.includes(id))) {
+    expect(score(row.app)).toBe("—");
+  }
+  // oracle-change: File task performance is now available even without a compatibility grade.
+  expect(score("Compositor")).toBe("D39.3");
+  expect(score("PhotoCraft")).toBe("C67.5");
+  expect(score("Brave")).toBe("A96");
+  fireEvent.click(view.getByRole("button", { name: "Reset" }));
+  expect(weights()).toEqual([40, 20, 20, 10, 10]);
+  expect(score("GridCraft")).toBe(gridScore);
+});
+
+it("switches OpenPencil screenshots, captions and full-size links together", async () => {
+  const slides = openPencilSlides;
+  const next = slides.at(1);
+  if (!next) throw Error("Missing the second OpenPencil screenshot");
+  expect(slides.length).toBeGreaterThanOrEqual(3);
+  const view = await showGuide("figma");
+  const button = view.getByRole("button", { name: next.alt });
+  const gallery = button.closest("figure");
+  if (!gallery) throw Error("Missing screenshot gallery");
+  expect(gallery.querySelector("a")?.getAttribute("href")).toBe(
+    slides.at(0)?.src,
+  );
+  fireEvent.click(button);
+  expect(button.getAttribute("aria-pressed")).toBe("true");
+  expect(gallery.querySelector("a")?.getAttribute("href")).toBe(next.src);
+  expect(gallery.querySelector("a img")?.getAttribute("alt")).toBe(next.alt);
+  expect(gallery.querySelector("figcaption")?.textContent).toContain(
+    next.caption,
+  );
+});

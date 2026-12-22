@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "pireel-correct-all",
+  "app": "pireel",
+  "title": "Find and replace",
+  "description": "Correct a name or phrase across captions without changing their timing.",
+  "summary": "Correct a name or phrase across captions without changing their timing.",
+  "base": "f5a06e00da77573c52b324864a3742f5ca706aa5",
+  "version": 2,
+  "defaultOn": false,
+  "icon": "assets/icon.svg",
+  "promoTile": "assets/preview-1.webp",
+  "screenshots": ["assets/preview-1.webp", "assets/preview-2.webp"],
+  "author": "Agent Native",
+  "kind": "source",
+  "metadata": {
+    "intent": "Find a misspelled name in captions and replace all matches in one undoable edit. Show the match count first and keep the timing."
+  }
+}

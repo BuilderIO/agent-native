@@ -3,6 +3,9 @@ import type { ToolkitAgentChatTranslation } from "../types.js";
 const messages: ToolkitAgentChatTranslation = {
   "settingsOrg.inviteAdminExplanation":
     "只有管理員可以邀請其他人。請向管理員尋求邀請協助，或請管理員也將你設為管理員。",
+  "settingsOrg.onlyAdminsCanInvite": "僅管理員可以邀請成員",
+  "settingsOrg.invitationPolicyInvalid":
+    "已儲存的邀請設定無效，因此只有管理員可以邀請。請選擇一個設定來修復。",
   "settingsApiKeys.approvedOrigins": "已核准的來源",
   "settingsApiKeys.originsHint":
     "每行填寫一個確切的 HTTPS 來源。留空會封鎖轉送。允許本機 HTTP。",
@@ -28,6 +31,8 @@ const messages: ToolkitAgentChatTranslation = {
   "composer.contextLoadFailed": "無法載入內容脈絡。",
   "composer.contextLinkRequired": "請輸入連結。",
   "composer.submitFailed": "無法提交。請重試。",
+  "composer.buildingDesignChanges": "正在建置設計變更",
+  "composer.cancelSend": "取消",
   "composer.attachmentsRemainAfterSubmit":
     "訊息已送出，但仍有附件。請先移除附件再傳送下一則訊息。",
   "composer.addContext": "新增上下文",
@@ -66,6 +71,24 @@ const messages: ToolkitAgentChatTranslation = {
   "agent.failureReason.budget": "已超出時限",
   "agent.failureReason.response": "沒有可用的結果",
   "agent.closed": "已關閉",
+  "approvals.noApprovals": "無需核准",
+  "approvals.noApprovalsDescription":
+    "在此應用程式的聊天中，以及你從外部連接的代理中，不經詢問即可執行動作。已鎖定的動作仍會詢問；若動作要求，外部代理仍需經過審查頁面。",
+  "approvals.actionsTitle": "可能詢問的動作",
+  "approvals.actionsDescription":
+    "選擇哪些動作在此應用程式的聊天中執行前詢問。你從外部連接的代理（例如 Claude Code）仍會詢問，除非已開啟「無需核准」。",
+  "approvals.ask": "詢問",
+  "approvals.dontAsk": "不詢問",
+  "approvals.someCalls": "部分呼叫時詢問",
+  "approvals.locked": "已鎖定",
+  "approvals.lockedReason":
+    "此應用程式不允許關閉此項。每當此動作需要核准時都會詢問。",
+  "approvals.coveredByNoApprovals": "「無需核准」開啟期間不詢問。",
+  "approvals.saveError": "無法儲存此選擇。請再試一次。",
+  "approvals.loadError": "無法載入動作。",
+  "approvals.retry": "重試",
+  "approvals.empty": "此應用程式中沒有需要核准的動作。",
+  "approvals.askLabel": "執行 {{action}} 前詢問",
   "approval.alwaysAllow": "一律允許",
   "approval.alwaysAllowHint": "核准並一律允許這個完全相同的命令",
   "approval.alwaysAllowAction": "一律允許此動作",
@@ -131,6 +154,9 @@ const messages: ToolkitAgentChatTranslation = {
   "observability.summaryExpired":
     "摘要尚未顯示。你可以重試，但代理程式可能仍在處理。",
   "onboarding.back": "返回",
+  "onboarding.authSocialSignInLabel": "在主機上設定社群登入",
+  "onboarding.authSocialSignInDescription":
+    "為 Google 登入設定 GOOGLE_SIGN_IN_CLIENT_ID 和 GOOGLE_SIGN_IN_CLIENT_SECRET，或設定 GOOGLE_CLIENT_ID 和 GOOGLE_CLIENT_SECRET。為 GitHub 登入設定 GITHUB_CLIENT_ID 和 GITHUB_CLIENT_SECRET。",
   "onboarding.chooseRole": "選擇你的角色",
   "onboarding.customizeRole": "讓我們為你客製化。",
   "onboarding.roleQuestion": "哪一項最符合你的角色？",
@@ -233,6 +259,7 @@ const messages: ToolkitAgentChatTranslation = {
     "使用 Builder.io（免費）或設定自己的相容 S3 物件儲存空間。",
   "onboarding.fileStorage.reconnectBuilder": "使用 Builder.io",
   "onboarding.fileStorage.custom": "使用自訂金鑰",
+  "onboarding.fileStorage.setUp": "設定儲存空間",
   "onboarding.fileStorage.customDescription":
     "設定具有穩定公開 URL 的相容 S3 儲存桶。",
   "onboarding.capability.voiceInput.label": "語音輸入",
@@ -276,6 +303,10 @@ const messages: ToolkitAgentChatTranslation = {
   "common.agent": "代理",
   "common.you": "你",
   "agentPanel.mode": "模式",
+  "agentPanel.hostChatFailed": "無法傳送到聊天。請再試一次。",
+  "agentPanel.hostChatDraft": "此聊天無法保留草稿。請在聊天中輸入你的請求。",
+  "agentPanel.hostChatAttachments": "此聊天無法接收這些附件。",
+  "agentPanel.hostChatTextOnly": "僅傳送了文字。此聊天無法接收附件。",
   "agentPanel.uiMode": "介面",
   "agentPanel.keyScope": "金鑰範圍",
   "agentPanel.personalKeyScope": "個人",
@@ -574,6 +605,9 @@ const messages: ToolkitAgentChatTranslation = {
   "mentions.sections.connectedAgents": "已連線的代理",
   "mentions.sections.files": "檔案",
   "mentions.sections.other": "其他",
+  "mentions.keyHintClose": "esc 關閉",
+  "mentions.keyHintMove": "↑↓ 移動",
+  "mentions.keyHintPick": "↵ 標記",
   "mentions.skills": "技能",
   "mentions.typeToSearch": "輸入以搜尋...",
   "pastedText.characters": "{{formattedCount}} 個字元",
@@ -693,7 +727,7 @@ const messages: ToolkitAgentChatTranslation = {
   "errorMessages.malformedRequestAttachment":
     "模型拒絕了一個附加檔案，因此這則訊息並未送出。請移除附件後重試：PDF、純文字檔案以及 JPEG、PNG、GIF、WebP 圖片可直接讀取；其他格式需要先上傳再以連結引用。",
   "errorMessages.invalidAttachment":
-    "模型供應商因附件格式或大小不受支援而拒絕了該附件。圖片請匯出為較小的 PNG、JPEG、GIF 或 WebP；文件請使用支援的檔案格式，或貼上相關文字，然後重新附加。",
+    "模型供應商無法讀取此附件。圖片請使用較小的 PNG、JPEG、GIF 或 WebP；文件請使用支援的格式，或貼上相關文字。如果這是 URL，請確認它可公開存取且尚未過期，然後重新附加。",
   "errorMessages.noProviderConnected":
     "尚未連線 LLM 供應商。開啟設定 > 代理 > AI 供應商，然後連線 Builder.io 或新增供應商金鑰。",
   "errorMessages.openBuilderSpaceSettings": "開啟 Builder 空間設定",
@@ -711,6 +745,10 @@ const messages: ToolkitAgentChatTranslation = {
   "errorMessages.providerTransientRejection":
     "AI 供應商暫時拒絕了這個請求。這種情況通常會在一分鐘內恢復,請重試。",
   "errorMessages.startNewChat": "開始新聊天",
+  "errorMessages.outOfCreditsUntil":
+    "你的點數已用完，將於 {{time}} 恢復。傳送訊息給代理程式需要點數。",
+  "errorMessages.workspaceOutOfCreditsUntil":
+    "你的工作區點數已用完，將於 {{time}} 恢復。代理程式需要點數才能回覆。",
   "errorMessages.addCreditsInBuilder": "在 Builder 中新增點數",
   "feedback.inaccurate": "不準確",
   "feedback.keyboardHint": "{{shortcut}} Enter 送出",
@@ -1200,7 +1238,7 @@ const messages: ToolkitAgentChatTranslation = {
   "recovery.copyFailed": "複製失敗",
   "recovery.continueUnavailable": "此執行已無法繼續。傳送訊息以繼續。",
   "errorMessages.invalidAttachmentNamed":
-    "模型供應商拒絕了 {{name}}，因為其格式或大小不受支援。圖片請匯出為較小的 PNG、JPEG、GIF 或 WebP；文件請使用支援的格式，或貼上相關文字後重試。",
+    "模型供應商無法讀取 {{name}}。圖片請使用較小的 PNG、JPEG、GIF 或 WebP；文件請使用支援的格式，或貼上相關文字。如果這是 URL，請確認它可公開存取且尚未過期，然後重新附加。",
   "recovery.resendVerificationEmail": "重新傳送應用程式帳戶驗證郵件",
   "recovery.sendingVerificationEmail": "正在傳送...",
   "recovery.verificationEmailRequested":
@@ -1221,6 +1259,10 @@ const messages: ToolkitAgentChatTranslation = {
   "recovery.forking": "正在建立分支...",
   "recovery.newChatHint":
     "如果重試後仍出現相同錯誤，請開始新的聊天工作階段，並從已完成的變更繼續。",
+  "recovery.peerEndpointBlocked": "與其他代理的連線遭到封鎖",
+  "recovery.peerEndpointBlockedHint":
+    "網路原則封鎖了為其他代理設定的位址。工作區管理員可以檢查此連線。",
+  "recovery.timeoutHistory": "逾時記錄",
   "recovery.backgroundTimeout":
     "上一次代理背景執行在完成前達到時間限制。部分工作已保留；請繼續或重試以從這裡接續。",
   "recovery.noProgress":
@@ -2612,6 +2654,7 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsShell.openNav": "開啟設定選單",
   "settingsShell.page.apiKeys": "API 金鑰",
   "settingsShell.page.appGeneral": "一般",
+  "settingsShell.page.approvals": "核准",
   "settingsShell.page.apps": "應用程式",
   "settingsShell.page.audit": "稽核記錄",
   "settingsShell.page.auth": "驗證",
@@ -2697,10 +2740,6 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsResources.skills.emptyTitle": "還沒有技能",
   "settingsResources.skills.orgEmpty": "還沒有共用技能",
   "settingsResources.skills.add": "新增技能",
-  "settingsResources.skills.describe": "向代理程式描述",
-  "settingsResources.skills.upload": "上傳技能檔案",
-  "settingsResources.skills.describePlaceholder":
-    "檢查提取要求安全性問題的技能",
   "settingsResources.skills.personalHint": "只有您擁有這些技能。",
   "settingsResources.skills.orgHint":
     "與 {{org}} 的所有人共用。您的開關只對您生效。",
@@ -2742,6 +2781,70 @@ const messages: ToolkitAgentChatTranslation = {
     "無法變更 {{name}} 對其他人的預設狀態。",
   "settingsResources.skills.addForMe": "為我新增",
   "settingsResources.skills.addForEveryone": "為所有人新增",
+  "settingsResources.skills.import.title": "新增技能",
+  "settingsResources.skills.import.intro":
+    "貼上 GitHub 連結或技能文字，說明您想要什麼，或拖入它的檔案。",
+  "settingsResources.skills.import.boxLabel": "GitHub 連結、技能文字或說明",
+  "settingsResources.skills.import.boxPlaceholder":
+    "https://github.com/owner/repo、一個 SKILL.md，或技能要做的事",
+  "settingsResources.skills.import.hintGithub": "列出此連結中的技能供您選擇。",
+  "settingsResources.skills.import.hintSkill": "新增前先顯示技能內容。",
+  "settingsResources.skills.import.hintDescription":
+    "代理程式會根據這段說明撰寫技能。",
+  "settingsResources.skills.import.dropHint":
+    "將資料夾、ZIP、Claude .skill 檔案或 SKILL.md 拖到這裡",
+  "settingsResources.skills.import.chooseFiles": "選擇檔案",
+  "settingsResources.skills.import.chooseFolder": "選擇資料夾",
+  "settingsResources.skills.import.cancel": "取消",
+  "settingsResources.skills.import.findSkills": "尋找技能",
+  "settingsResources.skills.import.preview": "預覽",
+  "settingsResources.skills.import.askAgent": "讓代理程式撰寫",
+  "settingsResources.skills.import.yourFiles": "您的檔案",
+  "settingsResources.skills.import.pastedText": "貼上的文字",
+  "settingsResources.skills.import.found_one":
+    "在{{source}}中找到 {{count}} 個技能。",
+  "settingsResources.skills.import.found_other":
+    "在{{source}}中找到 {{count}} 個技能。",
+  "settingsResources.skills.import.noneFound":
+    "在{{source}}中沒有找到技能。技能是一個包含 SKILL.md 檔案的資料夾。",
+  "settingsResources.skills.import.listLabel": "找到的技能",
+  "settingsResources.skills.import.files_one": "{{count}} 個檔案",
+  "settingsResources.skills.import.files_other": "{{count}} 個檔案",
+  "settingsResources.skills.import.flagsIntro":
+    "新增前請閱讀被標記的行。它們可能無害，但技能中可能含有不是您寫的指示。",
+  "settingsResources.skills.import.flagHidden":
+    "{{path}} 第 {{line}} 行有隱藏字元",
+  "settingsResources.skills.import.flagOverride":
+    "{{path}} 第 {{line}} 行有要代理程式忽略其指示的文字",
+  "settingsResources.skills.import.flagNetwork":
+    "會連上網際網路的指令碼：{{path}}，第 {{line}} 行",
+  "settingsResources.skills.import.skippedBinary_one":
+    "已略過 {{count}} 個非文字檔案。",
+  "settingsResources.skills.import.skippedBinary_other":
+    "已略過 {{count}} 個非文字檔案。",
+  "settingsResources.skills.import.skippedOutside_one":
+    "已略過 {{count}} 個不屬於任何技能的檔案。",
+  "settingsResources.skills.import.skippedOutside_other":
+    "已略過 {{count}} 個不屬於任何技能的檔案。",
+  "settingsResources.skills.import.back": "返回",
+  "settingsResources.skills.import.added": "已新增 {{name}}",
+  "settingsResources.skills.import.addedMany_one": "已新增 {{count}} 個技能",
+  "settingsResources.skills.import.addedMany_other": "已新增 {{count}} 個技能",
+  "settingsResources.skills.import.empty": "那裡沒有找到檔案。",
+  "settingsResources.skills.import.oneZip":
+    "一次只能新增一個 ZIP 或 .skill 檔案。",
+  "settingsResources.skills.import.readFailed": "無法讀取 {{name}}。",
+  "settingsResources.skills.import.timedOut":
+    "讀取時間太長。請重試，或貼上單一技能資料夾的連結。",
+  "settingsResources.skills.import.tooManyFiles":
+    "共有 {{files}} 個檔案，超過 300 個的上限。",
+  "settingsResources.skills.import.tooLarge":
+    "這些檔案共 {{size}}，超過 10 MB 的上限。",
+  "settingsResources.skills.import.connectGithub": "連結 GitHub",
+  "settingsResources.skills.flagged_one": "{{count}} 個標記",
+  "settingsResources.skills.flagged_other": "{{count}} 個標記",
+  "settingsResources.skills.flaggedHint":
+    "新增時被標記。依賴這個技能前，請檢查這些行。",
   "settingsResources.skills.offFor_other": "{{count}} 人中有 {{off}} 人關閉",
   "settingsResources.skills.onFor_other": "{{count}} 人中有 {{on}} 人開啟",
   "settingsResources.skills.ownVersions_other": "{{count}} 人有自己的版本",
@@ -3285,6 +3388,8 @@ const messages: ToolkitAgentChatTranslation = {
   "toolCells.showEarlierLines": "顯示前面的 {{count}} 行",
   "toolCells.showMoreLines": "再顯示 {{count}} 行",
   "toolCells.partial": "部分",
+  "toolCells.callPeer": "呼叫 {{agent}}",
+  "toolCells.notRun": "未執行",
   "toolCells.timedOut": "已逾時",
   "toolCells.exitCode": "結束代碼 {{code}}",
   "toolCells.copyOutput": "複製輸出",
@@ -3422,8 +3527,8 @@ const messages: ToolkitAgentChatTranslation = {
   "composer.modelDescription.auto": "使用預設模型",
   "composer.modelDescription.claude-opus-5-5":
     "最強的 Claude 模型，適合複雜工作",
-  "composer.modelDescription.gpt-6-1-sol": "最強的 GPT 模型，適合複雜推理",
-  "composer.modelDescription.gemini-3-1-pro":
+  "composer.modelDescription.gpt-6-2-sol": "最強的 GPT 模型，適合複雜推理",
+  "composer.modelDescription.gemini-4-carbon":
     "最強的 Gemini 模型，適合複雜工作",
   "composer.modelDescription.claude-sonnet-5-5": "速度與能力均衡，適合日常工作",
   "composer.modelDescription.gpt-5-6-terra":
@@ -3432,7 +3537,7 @@ const messages: ToolkitAgentChatTranslation = {
     "最快的 Claude 模型，適合快速任務",
   "composer.modelDescription.gpt-6-luna":
     "快速、低成本的 GPT 模型，適合日常任務",
-  "composer.modelDescription.gemini-3-8-flash":
+  "composer.modelDescription.gemini-4-hydrogen":
     "快速的 Gemini 模型，適合日常任務",
   "composer.modelDescription.gpt-5-4-mini": "小型低成本 GPT 模型",
   "composer.modelDescription.gpt-5-1-codex-mini":
@@ -3576,7 +3681,29 @@ const messages: ToolkitAgentChatTranslation = {
     "顯示 {{total}} 個資料點中的最後 {{shown}} 個",
   "sqlDashboard.chartPointLimitNewest":
     "顯示 {{total}} 個資料點中最新的 {{shown}} 個",
+  "sqlDashboard.waterfallTotal": "總計",
+  "sqlDashboard.subtotalLabel": "總計",
+  "sqlDashboard.waterfallSubtotal": "小計",
+  "sqlDashboard.waterfallIncrease": "增加",
+  "sqlDashboard.waterfallDecrease": "減少",
+  "sqlDashboard.rowsNotDrawnNonNumericPoint":
+    "未繪製的列（x 或 y 不是數字）：{{formattedCount}}",
+  "sqlDashboard.rowsNotDrawnNonPositiveValue":
+    "未繪製的列（值缺少、為零或為負）：{{formattedCount}}",
+  "sqlDashboard.rowsNotDrawnSelfLink":
+    "未繪製的列（連結到同一節點）：{{formattedCount}}",
+  "sqlDashboard.rowsNotDrawnCycleLink":
+    "未繪製的列（會形成循環）：{{formattedCount}}",
+  "sqlDashboard.rowsNotDrawnNonNumericValue":
+    "未繪製的列（值不是數字）：{{formattedCount}}",
+  "sqlDashboard.rowsNotDrawnMissingEndpoint":
+    "未繪製的列（沒有來源欄和目標欄）：{{formattedCount}}",
   "sqlDashboard.collapseDescription": "折疊說明",
+  "sqlDashboard.columnConditionalFormat": "依值著色",
+  "sqlDashboard.columnConditionalFormatOff": "關閉",
+  "sqlDashboard.columnConditionalFormatHigherBetter": "越高越好",
+  "sqlDashboard.columnConditionalFormatLowerBetter": "越低越好",
+  "sqlDashboard.columnConditionalFormatRules": "自訂規則",
   "sqlDashboard.columnFormat": "格式",
   "sqlDashboard.columnFormatCurrency": "貨幣",
   "sqlDashboard.columnFormatDate": "日期",
@@ -3591,6 +3718,7 @@ const messages: ToolkitAgentChatTranslation = {
   "sqlDashboard.columnShow": '顯示"{{name}}"',
   "sqlDashboard.columnShowHidden": "顯示隱藏的欄位",
   "sqlDashboard.drilldownChartPoints": "圖表資料點",
+  "sqlDashboard.metricShowRows": "顯示此數字的資料",
   "sqlDashboard.drilldownNextPage": "下一頁圖表資料點",
   "sqlDashboard.drilldownPageRange":
     "顯示第 {{start}}–{{end}} 項，共 {{total}} 項",
@@ -3790,13 +3918,29 @@ const messages: ToolkitAgentChatTranslation = {
   "googleServices.reconnect": "重新連線",
   "googleServices.retry": "重試",
   "googleServices.loadFailed": "無法檢查 Google 存取權。",
-  "connectAgent.pillLabel": "連線到你的代理程式",
+  "connectAgent.pillLabel": "連線你的所有代理程式",
   "connectAgent.copiedLabel": "已複製提示詞",
   "connectAgent.copyFailed": "無法複製提示詞",
   "connectAgent.menuItem": "連線到你的代理程式",
   "connectAgent.copiedToast":
     "已複製提示詞 — 貼到 Claude、ChatGPT、Codex 或你的代理程式中",
   "connectAgent.pillAriaLabel": "複製提示詞以將此應用程式連線到你的代理程式",
+  "approvalsTab.askBeforeRowChanges": "代理程式變更資料列前先詢問",
+  "approvalsTab.askBeforeRowChangesDescription":
+    "代理程式在變更集合中的資料列之前會先詢問你。",
+  "approvalsTab.askBeforeRowChangesOverridden":
+    "「無需核准」已開啟，因此代理程式不會詢問。",
+  "notifications.title": "通知",
+  "notifications.markAllRead": "全部標為已讀",
+  "notifications.empty": "尚無通知。",
+  "notifications.browserPrompt": "有新通知時顯示系統提醒。",
+  "notifications.enableBrowser": "啟用",
+  "notifications.dismiss": "關閉通知",
+  "notifications.unread_one": "{{count}} 則未讀",
+  "notifications.unread_other": "{{count}} 則未讀",
+  "notifications.severity.info": "資訊",
+  "notifications.severity.warning": "警告",
+  "notifications.severity.critical": "嚴重",
 };
 
 export default messages;

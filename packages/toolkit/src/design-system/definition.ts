@@ -11,6 +11,12 @@ export interface DesignSystemDefinition {
   /** Base UI primitives this design system draws its own way, by export name. */
   primitives?: DesignSystemPrimitiveOverrides | undefined;
   theme?: DesignSystemTheme;
+  /** Also use Base UI for shared host controls and notifications. AgentKit itself always uses Base UI. */
+  agentKit?: DesignSystemAgentKit;
+}
+
+export interface DesignSystemAgentKit {
+  controls: "base-ui";
 }
 
 type KnownKeysOnly<Definition> = {

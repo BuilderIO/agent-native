@@ -1,9 +1,9 @@
 import { useActionMutation } from "@agent-native/core/client/hooks";
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import type { CanvasFrameGeometryById } from "@shared/canvas-frames";
 import { getFrameGroupBounds } from "@shared/canvas-math";
 import type { QueryClient } from "@tanstack/react-query";
 import type { RefObject } from "react";
-import { toast } from "sonner";
 
 import { getInitialFrameGeometry } from "@/components/design/multi-screen/frame-geometry";
 import type { FrameGeometry } from "@/components/design/multi-screen/types";
@@ -36,10 +36,12 @@ export interface AddScreenArgs {
     filename: string;
     fileType: DesignFile["fileType"];
     content: string;
+    pageId?: string | undefined;
     result?: Record<string, unknown> | null;
   }) => void;
   overviewScreens: OverviewScreen[];
   pendingBlankScreenFilenamesRef: RefObject<Set<string>>;
+  pageId?: string | undefined;
   queryClient: QueryClient;
   recordFileCreationHistoryEntry: (entry: FileCreationHistoryEntry) => void;
   t: (key: string, options?: Record<string, unknown>) => string;
@@ -61,6 +63,7 @@ export function runAddScreen({
   optimisticallyInsertCreatedFile,
   overviewScreens,
   pendingBlankScreenFilenamesRef,
+  pageId,
   queryClient,
   recordFileCreationHistoryEntry,
   t,
@@ -86,14 +89,15 @@ export function runAddScreen({
       includeResponsivePreviews: true,
     }),
   );
-  const nextGeometry = bounds
-    ? {
-        x: bounds.right + 56,
-        y: bounds.top,
-        width: defaultGeometry.width,
-        height: defaultGeometry.height,
-      }
-    : defaultGeometry;
+  const nextGeometry =
+    bounds && !pageId
+      ? {
+          x: bounds.right + 56,
+          y: bounds.top,
+          width: defaultGeometry.width,
+          height: defaultGeometry.height,
+        }
+      : defaultGeometry;
   const framesAtRequest = getCanvasFrameGeometry(designDataJsonRef.current);
   void createFileMutation
     .mutateAsync({
@@ -102,6 +106,7 @@ export function runAddScreen({
       content,
       fileType: "html",
       ifNameTaken: "next-free",
+      ...(pageId ? { pageId } : {}),
     } as Parameters<typeof createFileMutation.mutateAsync>[0])
     .then(
       (response: unknown) => {
@@ -114,6 +119,7 @@ export function runAddScreen({
             filename: savedFilename,
             fileType: "html",
             content,
+            pageId,
             result,
           });
           const frames = getCanvasFrameGeometry(designDataJsonRef.current);
@@ -144,11 +150,13 @@ export function runAddScreen({
         }
       },
       (error: unknown) => {
-        toast.error(
-          error instanceof Error
-            ? error.message
-            : t("designEditor.toasts.screenDuplicateError"),
-        );
+        toast.add({
+          type: "error",
+          title:
+            error instanceof Error
+              ? error.message
+              : t("designEditor.toasts.screenDuplicateError"),
+        });
       },
     )
     .finally(() => {

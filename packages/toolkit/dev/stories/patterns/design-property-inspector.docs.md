@@ -8,20 +8,35 @@ If a saved aspect ratio falls outside `sizeLimits`, width and height stay readab
 
 Responsive fields show **Mixed** when values differ or a layer has no rule. Adding a rule fills in missing rules. Editing a breakpoint preserves each layer’s padding, and editing padding preserves its breakpoint.
 
-Use `renderPositionAction` to place a constraints picker beside the X and Y fields. It receives the same editable selection as the property fields.
+Use `renderPositionAction` to place a constraints picker in the Position header. It receives the same editable selection as the property fields.
 
-Set `--inspector-inset-start` for the field edge and `--inspector-inset-end` for the trailing action area. Property rows share two equal field columns and a trailing action column. Position uses two equal columns between the field insets for its alignment and rotation rows. The transform group extends to the action inset. A wide field can span both field columns. Use `--inspector-gap` for field spacing and `--inspector-action-width` for each trailing button slot. The grid mirrors in RTL. [Custom grid](?path=/story/patterns-design-property-inspector--custom-grid)
+Set `--inspector-inset-start` for the field edge and `--inspector-inset-end` for the trailing action area. Property rows share two equal field columns and a trailing action column. At 280 px, Position uses three 80 px cells for X, Y and rotation. The size row uses two 104 px cells and a 32 px action column with a centered 24 px button. Single-letter labels, icons and chevrons occupy 24 px. A wide field can span both field columns. Use `--inspector-gap` for field spacing and `--inspector-action-width` for each trailing button slot. The grid mirrors in RTL. [Custom grid](?path=/story/patterns-design-property-inspector--custom-grid)
+
+Compare the actual Design section at [240 px](?path=/story/patterns-studio-inspector--compact), [280 px](?path=/story/patterns-studio-inspector--default) and [320 px](?path=/story/patterns-studio-inspector--wide) with the [Studio inspector frames](https://www.figma.com/design/oJQ7t9q4e8oHzLZKuki7k1/AN-Studio?node-id=5508-11084).
 
 Pass an element in `sections` to replace a group, or `null` to hide it. The inspector skips the built-in group’s calculations in both cases. Supply children for additional groups. For a different set of properties, assemble `DesignPropertyInspector`, `DesignSelectionHeader` and `DesignPropertySection` directly. Give each inspector a distinct accessible name when several panels share the screen.
 
 ```tsx
 import { DesignSelectionProperties } from "@agent-native/toolkit/ui/base-ui/design-property-inspector";
+import { type ComponentProps, type ReactNode } from "react";
 
-<DesignSelectionProperties
-  {...selectionProps}
-  sections={{ fill: customFillSection, effects: null }}
-  exportSection={exportControls}
-/>;
+export function DesignPropertyInspectorExample({
+  selectionProps,
+  customFillSection,
+  exportControls,
+}: {
+  selectionProps: ComponentProps<typeof DesignSelectionProperties>;
+  customFillSection: ReactNode;
+  exportControls: ReactNode;
+}) {
+  return (
+    <DesignSelectionProperties
+      {...selectionProps}
+      sections={{ fill: customFillSection, effects: null }}
+      exportSection={exportControls}
+    />
+  );
+}
 ```
 
 See [Layout Properties](?path=/docs/patterns-layout-properties--docs) for handling mixed dimensions and aspect-ratio locks.

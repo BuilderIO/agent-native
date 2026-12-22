@@ -1,0 +1,374 @@
+diff --git a/packages/excalidraw/actions/actionExport.tsx b/packages/excalidraw/actions/actionExport.tsx
+--- a/packages/excalidraw/actions/actionExport.tsx
++++ b/packages/excalidraw/actions/actionExport.tsx
+@@ -206,4 +206,9 @@
+         app.files,
+         app.getName(),
++        () =>
++          app.syncActionResult({
++            appState: { toast: { message: t("toast.fileSaved") } },
++            captureUpdate: CaptureUpdateAction.EVENTUALLY,
++          }),
+       );
+       return {
+@@ -213,5 +218,5 @@
+           openDialog: null,
+           fileHandle,
+-          toast: { message: t("toast.fileSaved") },
++          toast: fileHandle ? { message: t("toast.fileSaved") } : null,
+         },
+       };
+diff --git a/packages/excalidraw/components/App.tsx b/packages/excalidraw/components/App.tsx
+--- a/packages/excalidraw/components/App.tsx
++++ b/packages/excalidraw/components/App.tsx
+@@ -2156,4 +2156,5 @@
+
+     if (actionResult.files) {
++      this.imageImportGeneration++;
+       this.addMissingFiles(actionResult.files, actionResult.replaceFiles);
+       this.addNewImagesToImageCache();
+@@ -2255,4 +2256,5 @@
+   private resetScene = withBatchedUpdates(
+     (opts?: { resetLoadingState: boolean }) => {
++      this.imageImportGeneration++;
+       this.scene.replaceAllElements([]);
+       this.setState((state) => ({
+@@ -3060,16 +3062,5 @@
+         }
+
+-        const imageElement = this.createImageElement({ sceneX, sceneY });
+-        this.insertImageElement(imageElement, file);
+-        this.initializeImageDimensions(imageElement);
+-        this.setState({
+-          selectedElementIds: makeNextSelectedElementIds(
+-            {
+-              [imageElement.id]: true,
+-            },
+-            this.state,
+-          ),
+-        });
+-
++        await this.insertImageFromFile(file, sceneX, sceneY);
+         return;
+       }
+@@ -9755,5 +9746,43 @@
+     }
+   };
++
++  private imageImportGeneration = 0;
+
++  private insertImageFromFile = async (
++    imageFile: File,
++    sceneX: number,
++    sceneY: number,
++  ) => {
++    const generation = this.imageImportGeneration;
++    const imageElement = this.createImageElement({ sceneX, sceneY });
++    try {
++      // Keep the placeholder out of history while other edits can still commit.
++      const image = await this.initializeImage({ imageElement, imageFile });
++      if (this.unmounted || generation !== this.imageImportGeneration) {
++        return;
++      }
++      if (image.frameId && !this.scene.getNonDeletedElement(image.frameId)) {
++        return;
++      }
++      if (!image.width || !image.height) {
++        throw new Error(t("errors.imageInsertError"));
++      }
++      this.store.shouldCaptureIncrement();
++      this.scene.insertElement(image);
++      this.setState({
++        selectedElementIds: makeNextSelectedElementIds(
++          { [image.id]: true },
++          this.state,
++        ),
++      });
++    } catch (error: any) {
++      if (!this.unmounted && generation === this.imageImportGeneration) {
++        this.setState({
++          errorMessage: error.message || t("errors.imageInsertError"),
++        });
++      }
++    }
++  };
++
+   private initializeImage = async ({
+     imageFile,
+@@ -9857,5 +9886,8 @@
+           if (!cachedImageData) {
+             this.addNewImagesToImageCache();
+-            await this.updateImageCache([imageElement]);
++            const { erroredFiles } = await this.updateImageCache([imageElement]);
++            if (erroredFiles.has(fileId)) {
++              throw new Error(t("errors.imageInsertError"));
++            }
+           }
+           if (cachedImageData?.image instanceof Promise) {
+@@ -10328,14 +10360,5 @@
+         // ---------------------------------------------------------------------
+
+-        const imageElement = this.createImageElement({ sceneX, sceneY });
+-        this.insertImageElement(imageElement, file);
+-        this.initializeImageDimensions(imageElement);
+-        this.setState({
+-          selectedElementIds: makeNextSelectedElementIds(
+-            { [imageElement.id]: true },
+-            this.state,
+-          ),
+-        });
+-
++        await this.insertImageFromFile(file, sceneX, sceneY);
+         return;
+       }
+diff --git a/packages/excalidraw/components/LibraryMenuHeaderContent.tsx b/packages/excalidraw/components/LibraryMenuHeaderContent.tsx
+--- a/packages/excalidraw/components/LibraryMenuHeaderContent.tsx
++++ b/packages/excalidraw/components/LibraryMenuHeaderContent.tsx
+@@ -157,9 +157,5 @@
+         libraryItems: fileOpen({
+           description: "Excalidraw library files",
+-          // ToDo: Be over-permissive until https://bugs.webkit.org/show_bug.cgi?id=34442
+-          // gets resolved. Else, iOS users cannot open `.excalidraw` files.
+-          /*
+-            extensions: [".json", ".excalidrawlib"],
+-            */
++          extensions: ["excalidrawlib", "json"],
+         }),
+         merge: true,
+diff --git a/packages/excalidraw/data/filesystem.ts b/packages/excalidraw/data/filesystem.ts
+--- a/packages/excalidraw/data/filesystem.ts
++++ b/packages/excalidraw/data/filesystem.ts
+@@ -5,12 +5,9 @@
+   supported as nativeFileSystemSupported,
+ } from "browser-fs-access";
+-import { EVENT, MIME_TYPES } from "../constants";
++import { MIME_TYPES } from "../constants";
+ import { AbortError } from "../errors";
+-import { debounce } from "../utils";
+
+ type FILE_EXTENSION = Exclude<keyof typeof MIME_TYPES, "binary">;
+
+-const INPUT_CHANGE_INTERVAL_MS = 500;
+-
+ export const fileOpen = <M extends boolean | undefined = false>(opts: {
+   extensions?: FILE_EXTENSION[];
+@@ -39,36 +36,10 @@
+     mimeTypes,
+     multiple: opts.multiple ?? false,
+-    legacySetup: (resolve, reject, input) => {
+-      const scheduleRejection = debounce(reject, INPUT_CHANGE_INTERVAL_MS);
+-      const focusHandler = () => {
+-        checkForFile();
+-        document.addEventListener(EVENT.KEYUP, scheduleRejection);
+-        document.addEventListener(EVENT.POINTER_UP, scheduleRejection);
+-        scheduleRejection();
+-      };
+-      const checkForFile = () => {
+-        // this hack might not work when expecting multiple files
+-        if (input.files?.length) {
+-          const ret = opts.multiple ? [...input.files] : input.files[0];
+-          resolve(ret as RetType);
+-        }
+-      };
+-      requestAnimationFrame(() => {
+-        window.addEventListener(EVENT.FOCUS, focusHandler);
+-      });
+-      const interval = window.setInterval(() => {
+-        checkForFile();
+-      }, INPUT_CHANGE_INTERVAL_MS);
++    legacySetup: (_resolve, reject, input) => {
++      // A sandboxed file picker can close without the editor regaining focus.
++      input.addEventListener("cancel", reject);
+       return (rejectPromise) => {
+-        clearInterval(interval);
+-        scheduleRejection.cancel();
+-        window.removeEventListener(EVENT.FOCUS, focusHandler);
+-        document.removeEventListener(EVENT.KEYUP, scheduleRejection);
+-        document.removeEventListener(EVENT.POINTER_UP, scheduleRejection);
+-        if (rejectPromise) {
+-          // so that something is shown in console if we need to debug this
+-          console.warn("Opening the file was canceled (legacy-fs).");
+-          rejectPromise(new AbortError());
+-        }
++        input.removeEventListener("cancel", reject);
++        rejectPromise?.(new AbortError());
+       };
+     },
+@@ -85,4 +56,5 @@
+     mimeTypes?: string[];
+     description: string;
++    onSaved?: () => void;
+     /** existing FileSystemHandle */
+     fileHandle?: FileSystemHandle | null;
+@@ -96,4 +68,25 @@
+       extensions: [`.${opts.extension}`],
+       mimeTypes: opts.mimeTypes,
++      legacySetup: (_resolve, _reject, anchor) => () => {
++        const { onSaved } = opts;
++        if (!onSaved) {
++          return;
++        }
++        // The fallback resolves on click, before Desktop's save dialog closes.
++        const url = anchor.href;
++        const onDownload = (event: Event) => {
++          const { detail } = event as CustomEvent;
++          if (detail?.url !== url) {
++            return;
++          }
++          window.removeEventListener("agentNative.download", onDownload);
++          if (detail.state === "completed") {
++            onSaved();
++          }
++        };
++        window.addEventListener("agentNative.download", onDownload, {
++          signal: AbortSignal.timeout(300000),
++        });
++      },
+     },
+     opts.fileHandle,
+diff --git a/packages/excalidraw/data/json.ts b/packages/excalidraw/data/json.ts
+--- a/packages/excalidraw/data/json.ts
++++ b/packages/excalidraw/data/json.ts
+@@ -75,4 +75,5 @@
+   /** filename */
+   name: string = appState.name || DEFAULT_FILENAME,
++  onSaved?: () => void,
+ ) => {
+   const serialized = serializeAsJSON(elements, appState, files, "local");
+@@ -85,4 +86,5 @@
+     extension: "excalidraw",
+     description: "Excalidraw file",
++    onSaved,
+     fileHandle: isImageFileHandle(appState.fileHandle)
+       ? null
+diff --git a/packages/excalidraw/tests/filesystem.test.ts b/packages/excalidraw/tests/filesystem.test.ts
+new file mode 100644
+--- /dev/null
++++ b/packages/excalidraw/tests/filesystem.test.ts
+@@ -0,0 +1,64 @@
++import { vi } from "vitest";
++import { fileOpen, fileSave } from "../data/filesystem";
++
++it("releases a cancelled file picker without a window focus event", async () => {
++  const click = vi
++    .spyOn(HTMLInputElement.prototype, "click")
++    .mockImplementationOnce(function (this: HTMLInputElement) {
++      this.dispatchEvent(new Event("cancel"));
++    });
++  try {
++    await expect(fileOpen({ description: "Library" })).rejects.toMatchObject({
++      name: "AbortError",
++    });
++  } finally {
++    click.mockRestore();
++  }
++});
++
++it("reports a save only when Desktop completes that download", async () => {
++  let id = 0;
++  vi.stubGlobal(
++    "URL",
++    class extends URL {
++      static createObjectURL() {
++        return "blob:https://example.test/" + ++id;
++      }
++    },
++  );
++  const click = vi
++    .spyOn(HTMLAnchorElement.prototype, "click")
++    .mockImplementation(function (this: HTMLAnchorElement) {
++      this.dispatchEvent(new Event("click"));
++    });
++  const finish = (id: number, state: string) =>
++    window.dispatchEvent(
++      new CustomEvent("agentNative.download", {
++        detail: { url: "blob:https://example.test/" + id, state },
++      }),
++    );
++  try {
++    const save = async () => {
++      const onSaved = vi.fn();
++      await fileSave(new Blob(), {
++        name: "Test",
++        description: "Excalidraw file",
++        extension: "excalidraw",
++        onSaved,
++      });
++      return onSaved;
++    };
++    const cancelled = await save();
++    const retry = await save();
++    finish(1, "cancelled");
++    finish(1, "completed");
++    expect(cancelled).not.toHaveBeenCalled();
++    expect(retry).not.toHaveBeenCalled();
++    finish(2, "completed");
++    finish(2, "completed");
++    expect(retry).toHaveBeenCalledTimes(1);
++  } finally {
++    click.mockRestore();
++    vi.unstubAllGlobals();
++  }
++});
+diff --git a/packages/excalidraw/tests/flip.test.tsx b/packages/excalidraw/tests/flip.test.tsx
+--- a/packages/excalidraw/tests/flip.test.tsx
++++ b/packages/excalidraw/tests/flip.test.tsx
+@@ -734,4 +734,15 @@
+ //TODO: currently there is no test for pixel colors at flipped positions.
+ describe("image", () => {
++  beforeEach(() => {
++    // jsdom does not decode PNGs. Match the file id supplied by the blob mock.
++    API.setAppState({ width: 1000, height: 800 });
++    const image = new Image();
++    Object.defineProperties(image, {
++      naturalWidth: { value: 96 },
++      naturalHeight: { value: 58 },
++    });
++    h.app.imageCache.set("fileId" as FileId, { image, mimeType: "image/png" });
++  });
++
+   const createImage = async () => {
+     const sendPasteEvent = (file?: File) => {
+@@ -742,4 +753,25 @@
+     sendPasteEvent(await API.loadFile("./fixtures/smiley_embedded_v2.png"));
+   };
++
++  it.each(["paste", "drop"])(
++    "undoes only the image after %s",
++    async (entry) => {
++      createAndSelectOneRectangle();
++      const original = h.elements[0].id;
++      if (entry === "paste") {
++        await createImage();
++      } else {
++        await API.drop(await API.loadFile("./fixtures/smiley.png"));
++      }
++      await waitFor(() => expect(h.elements[1]?.width).toBe(96));
++      const image = h.elements[1].id;
++      const visible = () =>
++        h.elements.filter((el) => !el.isDeleted).map((el) => el.id);
++      Keyboard.undo();
++      expect(visible()).toEqual([original]);
++      Keyboard.redo();
++      expect(visible()).toEqual([original, image]);
++    },
++  );
+
+   it("flips an unrotated image horizontally correctly", async () => {
+diff --git a/packages/excalidraw/tests/library.test.tsx b/packages/excalidraw/tests/library.test.tsx
+--- a/packages/excalidraw/tests/library.test.tsx
++++ b/packages/excalidraw/tests/library.test.tsx
+@@ -13,4 +13,5 @@
+ import type { ExcalidrawGenericElement } from "../element/types";
+ import { getCommonBoundingBox } from "../element/bounds";
++import { fileOpen } from "../data/filesystem";
+ import { parseLibraryJSON } from "../data/blob";
+
+@@ -218,4 +219,7 @@
+     );
+     fireEvent.click(queryByTestId(container, "lib-dropdown--load")!);
++    expect(fileOpen).toHaveBeenCalledWith(
++      expect.objectContaining({ extensions: ["excalidrawlib", "json"] }),
++    );
+
+     const libraryItems = parseLibraryJSON(await libraryJSONPromise);

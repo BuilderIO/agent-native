@@ -27,6 +27,7 @@ export default defineAction({
       .optional()
       .describe("Target source ID (defaults to the primary source)"),
   }),
+  mcpTool: "search",
   run: async (args, context): Promise<ContentDatabaseResponsePayload> => {
     const database = await resolveDatabaseForSourceMutation(args);
     if (!database) throw new Error("Database not found.");

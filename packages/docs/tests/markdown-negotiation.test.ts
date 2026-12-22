@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 
 import { describe, expect, it } from "vitest";
 
+import { DOCS_LOCALES } from "../app/components/docs-locale";
 import markdownNegotiation, {
   acceptsMarkdown,
   config,
@@ -66,6 +67,24 @@ describe("markdown negotiation edge function", () => {
       ),
     ).toBeUndefined();
   });
+
+  it.each(["", ...DOCS_LOCALES.map((locale) => "/" + locale.toLowerCase())])(
+    "lets %s/mods reach its redirect without touching the pages that have Markdown",
+    (prefix) => {
+      const rewrite = (path: string) =>
+        markdownNegotiation(
+          new Request("https://www.agent-native.com" + prefix + path, {
+            headers: { Accept: "text/markdown" },
+          }),
+        )?.pathname;
+      for (const path of ["/mods", "/mods/", "/mods?app=figcraft"]) {
+        expect(rewrite(path)).toBeUndefined();
+      }
+      for (const path of ["/apps/mods/", "/docs/mods/"]) {
+        expect(rewrite(path)).toBe("/__agent-native-markdown" + prefix + path);
+      }
+    },
+  );
 
   it("does not rewrite the internal root path a second time", () => {
     expect(

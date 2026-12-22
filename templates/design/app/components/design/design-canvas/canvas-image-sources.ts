@@ -99,6 +99,10 @@ function subscribeToSettled(listener: () => void): () => void {
   return () => settledListeners.delete(listener);
 }
 
+export function primeCanvasImageToken(): void {
+  startCanvasImageToken();
+}
+
 export function useCanvasImagesReady(): boolean {
   useEffect(startCanvasImageToken, []);
   return useSyncExternalStore(
@@ -108,17 +112,40 @@ export function useCanvasImagesReady(): boolean {
   );
 }
 
-function canvasImageRoute(): string | null {
-  const route = appApiPath(CANVAS_IMAGE_ROUTE);
-  return route.startsWith("/") ? route : null;
+let warnedUnsupportedProxyProtocol = false;
+
+function canvasImageEndpoint(): { origin: string; route: string } | null {
+  if (typeof window === "undefined") return null;
+  const { href, protocol } = window.location;
+  if (protocol !== "http:" && protocol !== "https:") return null;
+  const endpoint = new URL(appApiPath(CANVAS_IMAGE_ROUTE), href);
+  if (endpoint.protocol !== "http:" && endpoint.protocol !== "https:") {
+    if (!warnedUnsupportedProxyProtocol) {
+      warnedUnsupportedProxyProtocol = true;
+      console.warn(
+        `[canvas-image] proxy disabled: ${endpoint.protocol} is not an http(s) API base`,
+      );
+    }
+    return null;
+  }
+  return { origin: endpoint.origin, route: endpoint.pathname };
+}
+
+// The proxy lives on the API origin, which differs from the page origin when
+// the frontend and backend are split. Restore call sites need that origin.
+export function canvasImageProxyOrigin(): string | undefined {
+  return canvasImageEndpoint()?.origin;
 }
 
 function canvasImageProxy(): CanvasImageProxy | null {
-  if (typeof window === "undefined" || canvasImageAuth === null) return null;
-  const { origin, protocol } = window.location;
-  if (protocol !== "http:" && protocol !== "https:") return null;
-  const route = canvasImageRoute();
-  return route === null ? null : { origin, route, auth: canvasImageAuth };
+  if (canvasImageAuth === null) return null;
+  const endpoint = canvasImageEndpoint();
+  if (endpoint === null) return null;
+  return {
+    ...endpoint,
+    pageOrigin: window.location.origin,
+    auth: canvasImageAuth,
+  };
 }
 
 export function withCanvasRenderSources(html: string): string {

@@ -56,6 +56,9 @@ describe("default onboarding steps", () => {
   beforeEach(() => {
     vi.resetModules();
     vi.unstubAllEnvs();
+    vi.stubEnv("RESEND_API_KEY", "");
+    vi.stubEnv("SENDGRID_API_KEY", "");
+    vi.stubEnv("EMAIL_FROM", "");
     vi.clearAllMocks();
     resolveHasCompleteBuilderConnectionMock.mockResolvedValue(false);
     detectEngineFromUserSecretsMock.mockResolvedValue(null);
@@ -144,6 +147,28 @@ describe("default onboarding steps", () => {
     expect(step.description).toContain("RESEND_API_KEY");
     expect(step.description).toContain("EMAIL_FROM");
     await expect(step.isAvailable?.()).resolves.toBe(true);
+  });
+
+  it("directs social sign-in setup to host environment variables", async () => {
+    const step = await loadDefaultStep("auth");
+
+    expect(step.methods).toEqual([
+      expect.objectContaining({
+        id: "host-variables",
+        kind: "link",
+        labelKey: "onboarding.authSocialSignInLabel",
+        descriptionKey: "onboarding.authSocialSignInDescription",
+        payload: {
+          url: "https://agent-native.com/docs/authentication#social-providers",
+          external: true,
+        },
+      }),
+    ]);
+    expect(step.methods.some((method) => method.kind === "form")).toBe(false);
+    expect(step.methods[0]?.description).toContain("GOOGLE_SIGN_IN_CLIENT_ID");
+    expect(step.methods[0]?.description).toContain("GOOGLE_CLIENT_ID");
+    expect(step.methods[0]?.description).toContain("GITHUB_CLIENT_ID");
+    expect(step.methods[0]?.description).toContain("GITHUB_CLIENT_SECRET");
   });
 
   it("drops the email step when the deployment provides email", async () => {

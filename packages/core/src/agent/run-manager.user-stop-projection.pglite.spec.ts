@@ -78,6 +78,7 @@ const { abortRunAndTurnDurably, abortRunDurably, startRun } =
 const {
   AgentRunEventNotPersistedError,
   ensureRunTables,
+  getRunEventsSince,
   insertRun,
   claimTurnExecutionLease,
   markRunAborted,
@@ -88,7 +89,7 @@ const { buildAssistantTurnFromRunJournal } =
   await import("./run-thread-projector.js");
 
 beforeAll(async () => {
-  pglite = await createTestPglite();
+  pglite = await createTestPglite({ reuseEmptyBootstrap: true });
   await ensureRunTables();
   await pglite.exec(
     "CREATE TABLE stop_projection_saves (run_id TEXT PRIMARY KEY, reply TEXT)",
@@ -208,6 +209,78 @@ function savedText(reply: { content: { type: string; text?: string }[] }) {
     .map((part) => part.text)
     .join("");
 }
+
+it("projects the reply from a private run's journal with its tool data redacted", async () => {
+  const runId = "run-private-reply";
+  const threadId = "thread-private-reply";
+  const input = { body: "omitted-tool-input" };
+  const result = "omitted-tool-result";
+  const reply = "I found the requested record.";
+  const run = startRun(
+    runId,
+    threadId,
+    async (send) => {
+      await send({ type: "text", text: "I’ll check the record." });
+      await send({
+        type: "tool_start",
+        tool: "read",
+        id: "read-1",
+        input,
+        omitFromPersistedHistory: true,
+      });
+      await send({
+        type: "tool_done",
+        tool: "read",
+        id: "read-1",
+        input,
+        result,
+      });
+      await send({ type: "clear", allText: true });
+      await send({ type: "thinking", text: "omitted-reasoning" });
+      await send({
+        type: "text",
+        text: "omitted-explicit-text",
+        omitFromPersistedHistory: true,
+      });
+      const finalText = { type: "text" as const, text: reply, result };
+      await send(finalText);
+    },
+    undefined,
+    { softTimeoutMs: 0, noProgressTimeoutMs: 0, executionLease: true },
+  );
+  await run.finalized;
+
+  const journal = await getRunEventsSince(runId, 0);
+  expect(journal.map(({ eventData }) => JSON.parse(eventData))).toEqual(
+    expect.arrayContaining([
+      { type: "text", text: reply },
+      expect.objectContaining({
+        type: "tool_done",
+        input: {},
+        result: "[Private content omitted]",
+        omitFromPersistedHistory: true,
+      }),
+    ]),
+  );
+  const { assistant } = await buildAssistantTurnFromRunJournal({
+    threadId,
+    turnId: run.turnId,
+    runId,
+    runEvents: run.events,
+  });
+  expect(assistant?.content).toEqual([
+    expect.objectContaining({
+      type: "tool-call",
+      args: {},
+      argsText: "{}",
+      result: "[Private content omitted]",
+    }),
+    { type: "text", text: reply, omitFromModelHistory: true },
+  ]);
+  expect(JSON.stringify({ journal, assistant })).not.toMatch(
+    /omitted-(tool-input|tool-result|reasoning|explicit-text)/,
+  );
+});
 
 describe("a stopped leased run's completion", () => {
   it("saves the partial reply the run streamed before Stop, marked as stopped", async () => {
@@ -539,7 +612,8 @@ describe("durable abort with queued batch events", () => {
     );
     try {
       await entered.promise;
-      expect(await updateRunStatusIfRunning(runId, "aborted")).toBe(true);
+      // oracle-change: a reaper's errored status displaces the run; an aborted row is now always adopted as a Stop, which no longer races into this path.
+      expect(await updateRunStatusIfRunning(runId, "errored")).toBe(true);
       await vi.waitFor(() => expect(run.abort.signal.aborted).toBe(true), {
         timeout: 6_000,
       });
@@ -555,7 +629,7 @@ describe("durable abort with queued batch events", () => {
       });
 
       await pglite.query(
-        "UPDATE agent_execution_leases SET lease_expires_at = clock_timestamp() - INTERVAL '1 second' WHERE thread_id = ? AND turn_id = ?",
+        "UPDATE agent_execution_leases SET lease_expires_at = clock_timestamp() - INTERVAL '1 second', updated_at = clock_timestamp() WHERE thread_id = ? AND turn_id = ?",
         [runId, runId],
       );
       await insertRun(`${runId}-successor`, runId, runId);
@@ -578,7 +652,7 @@ describe("durable abort with queued batch events", () => {
         [runId],
       );
       expect(state.rows[0]).toEqual({
-        status: "aborted",
+        status: "errored",
         owner_run_id: `${runId}-successor`,
       });
     } finally {
@@ -639,7 +713,7 @@ describe("durable abort with queued batch events", () => {
 
       run.abort.abort("user");
       await pglite.query(
-        "UPDATE agent_execution_leases SET lease_expires_at = clock_timestamp() - INTERVAL '1 second' WHERE thread_id = ? AND turn_id = ?",
+        "UPDATE agent_execution_leases SET lease_expires_at = clock_timestamp() - INTERVAL '1 second', updated_at = clock_timestamp() WHERE thread_id = ? AND turn_id = ?",
         [runId, runId],
       );
       await insertRun(`${runId}-successor`, runId, runId);
@@ -704,7 +778,7 @@ describe("durable abort with queued batch events", () => {
     try {
       await entered.promise;
       await pglite.query(
-        "UPDATE agent_execution_leases SET lease_expires_at = clock_timestamp() - INTERVAL '1 second' WHERE thread_id = ? AND turn_id = ?",
+        "UPDATE agent_execution_leases SET lease_expires_at = clock_timestamp() - INTERVAL '1 second', updated_at = clock_timestamp() WHERE thread_id = ? AND turn_id = ?",
         [runId, runId],
       );
       await insertRun(`${runId}-successor`, runId, runId);

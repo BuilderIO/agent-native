@@ -1,19 +1,4 @@
 #!/usr/bin/env tsx
-/**
- * Model-check the turn execution lease and durable step journal
- * (verification/execution-lease) with TLC, and check that the code the model
- * describes has not changed since the model was last confirmed against it.
- *
- * Exit codes follow the guard contract: 0 passed, 1 failed (an invariant is
- * violated, a mutation or known finding no longer fails, or covered code
- * drifted), 2 could not run (no Java, the TLA+ tools could not be fetched or
- * verified, or TLC itself errored).
- *
- *   pnpm verify:execution-lease                    everything below
- *   pnpm verify:execution-lease --quick            skip mutations and findings
- *   pnpm verify:execution-lease --update-coverage  re-record covered code after
- *                                                  confirming the model matches
- */
 import { execFileSync, spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import {
@@ -27,6 +12,7 @@ import {
 } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { parseArgs } from "node:util";
 
 import ts from "typescript";
 
@@ -156,16 +142,20 @@ async function ensureTlaTools(tools: Manifest["tlaTools"]): Promise<string> {
   return jar;
 }
 
-type TlcOutcome =
+type CheckOutcome =
   | { kind: "pass"; summary: string }
   | { kind: "violation"; invariant: string; summary: string; trace: string };
 
-function runTlc(java: string, jar: string, spec: string, config: string) {
-  const metadir = path.join(REPO_ROOT, ".tmp", "tlc-states");
-  const started = Date.now();
-  const result = spawnSync(
-    java,
-    [
+type CheckerCommand = { command: string; args: string[] };
+
+async function tlcCommand(
+  tools: Manifest["tlaTools"],
+): Promise<CheckerCommand> {
+  const java = findJava();
+  const jar = await ensureTlaTools(tools);
+  return {
+    command: java,
+    args: [
       "-Xmx2g",
       "-XX:+UseParallelGC",
       "-cp",
@@ -175,34 +165,112 @@ function runTlc(java: string, jar: string, spec: string, config: string) {
       "2",
       "-cleanup",
       "-metadir",
-      metadir,
+      path.join(REPO_ROOT, ".tmp", "tlc-states"),
+    ],
+  };
+}
+
+function everystateCommand(): CheckerCommand {
+  return {
+    command: process.execPath,
+    args: [
+      fileURLToPath(
+        new URL("../bin/everystate.mjs", import.meta.resolve("everystate")),
+      ),
+      "-workers",
+      "auto",
+    ],
+  };
+}
+
+function parseWasmOutcome(
+  output: string,
+  status: number | null,
+  seconds: string,
+): CheckOutcome | undefined {
+  const result: unknown = JSON.parse(output);
+  if (
+    typeof result !== "object" ||
+    result === null ||
+    !("status" in result) ||
+    !("distinct" in result) ||
+    typeof result.distinct !== "number"
+  ) {
+    return undefined;
+  }
+  const summary = `${result.distinct} distinct states, ${seconds}s`;
+  if (status === 0 && result.status === "ok") {
+    return { kind: "pass", summary };
+  }
+  if (
+    status === 12 &&
+    (result.status === "invariant" || result.status === "invariant-init") &&
+    "name" in result &&
+    typeof result.name === "string"
+  ) {
+    return {
+      kind: "violation",
+      invariant: result.name,
+      summary: `${result.name} violated (${summary})`,
+      trace: output,
+    };
+  }
+  return undefined;
+}
+
+function runCheck(
+  engine: "everystate" | "tlc",
+  { command, args }: CheckerCommand,
+  spec: string,
+  config: string,
+): CheckOutcome {
+  const started = Date.now();
+  const result = spawnSync(
+    command,
+    [
+      ...args,
       "-config",
       path.join(MODEL_DIR, config),
       path.join(MODEL_DIR, spec),
     ],
     { cwd: MODEL_DIR, encoding: "utf8", maxBuffer: 64 * 1024 * 1024 },
   );
+  if (result.error) {
+    throw new CouldNotRun(
+      `${engine} failed to run ${config}: ${result.error.message}`,
+    );
+  }
   const output = `${result.stdout ?? ""}${result.stderr ?? ""}`;
   const seconds = ((Date.now() - started) / 1000).toFixed(1);
-  // Progress lines also report distinct states; the final summary is last.
+  if (
+    engine === "everystate" &&
+    (result.status === 0 || result.status === 12) &&
+    result.stderr.includes("using the WebAssembly build")
+  ) {
+    const outcome = parseWasmOutcome(result.stdout, result.status, seconds);
+    if (outcome) return outcome;
+  }
   const states =
     [...output.matchAll(/([\d,]+) distinct states found/g)].at(-1)?.[1] ?? "?";
   const summary = `${states} distinct states, ${seconds}s`;
-  if (output.includes("Model checking completed. No error has been found.")) {
-    return { kind: "pass", summary } satisfies TlcOutcome;
+  if (
+    result.status === 0 &&
+    output.includes("Model checking completed. No error has been found.")
+  ) {
+    return { kind: "pass", summary };
   }
-  const violated = output.match(/Error: Invariant (\w+) is violated/);
-  if (violated) {
+  const invariant = output.match(/^Error: Invariant (\w+) is violated\b/m)?.[1];
+  if (result.status === 12 && invariant) {
     const traceStart = output.indexOf("Error: The behavior up to this point");
     return {
       kind: "violation",
-      invariant: violated[1]!,
-      summary: `${violated[1]} violated (${summary})`,
+      invariant,
+      summary: `${invariant} violated (${summary})`,
       trace: traceStart >= 0 ? output.slice(traceStart) : output,
-    } satisfies TlcOutcome;
+    };
   }
   throw new CouldNotRun(
-    `TLC did not finish ${config}:\n${output.slice(-4000)}`,
+    `${engine} did not finish ${config} (${result.signal ?? `exit ${result.status}`}):\n${output.slice(-4000)}`,
   );
 }
 
@@ -285,7 +353,7 @@ function updateCoverage(manifest: Manifest): void {
 }
 
 function expectViolation(
-  outcome: TlcOutcome,
+  outcome: CheckOutcome,
   expected: { config: string; invariant: string },
 ): string | null {
   if (
@@ -300,9 +368,21 @@ function expectViolation(
 }
 
 async function main(): Promise<number> {
-  const args = new Set(process.argv.slice(2));
+  const { values: args } = parseArgs({
+    options: {
+      engine: { type: "string", default: "everystate" },
+      quick: { type: "boolean" },
+      "update-coverage": { type: "boolean" },
+    },
+  });
+  const engine = args.engine;
+  if (engine !== "everystate" && engine !== "tlc") {
+    throw new CouldNotRun(
+      `unknown engine "${engine}"; expected everystate or tlc`,
+    );
+  }
   const manifest = readManifest();
-  if (args.has("--update-coverage")) {
+  if (args["update-coverage"]) {
     updateCoverage(manifest);
     return 0;
   }
@@ -317,19 +397,23 @@ async function main(): Promise<number> {
     );
   }
 
-  const java = findJava();
-  const jar = await ensureTlaTools(manifest.tlaTools);
+  const checker =
+    engine === "tlc"
+      ? await tlcCommand(manifest.tlaTools)
+      : everystateCommand();
+  const run = (config: string) =>
+    runCheck(engine, checker, manifest.spec, config);
   for (const check of manifest.checks) {
-    const outcome = runTlc(java, jar, manifest.spec, check.config);
+    const outcome = run(check.config);
     console.log(`${check.config}: ${outcome.kind} (${outcome.summary})`);
     if (outcome.kind === "violation") {
       problems.push(`${check.config}: ${outcome.summary}`);
       console.log(outcome.trace);
     }
   }
-  if (!args.has("--quick")) {
+  if (!args.quick) {
     for (const mutation of manifest.mutations) {
-      const outcome = runTlc(java, jar, manifest.spec, mutation.config);
+      const outcome = run(mutation.config);
       console.log(`${mutation.config}: ${outcome.kind} (${outcome.summary})`);
       const problem = expectViolation(outcome, mutation);
       if (problem) {
@@ -339,7 +423,7 @@ async function main(): Promise<number> {
       }
     }
     for (const finding of manifest.findings) {
-      const outcome = runTlc(java, jar, manifest.spec, finding.config);
+      const outcome = run(finding.config);
       console.log(`${finding.config}: ${outcome.kind} (${outcome.summary})`);
       const problem = expectViolation(outcome, finding);
       if (problem) {

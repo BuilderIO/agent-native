@@ -1,15 +1,13 @@
 import {
   ContextMenuItem,
   ContextMenuShortcut,
-} from "@/components/ui/context-menu";
+} from "@agent-native/toolkit/ui/base-ui/context-menu";
+import { Text } from "@agent-native/toolkit/ui/base-ui/text";
 import {
   Tooltip,
-  TooltipContent,
+  TooltipPopup,
   TooltipTrigger,
-} from "@/components/ui/tooltip";
-
-export const MENU_CONTENT_CLASS =
-  "w-52 min-w-[200px] data-[state=open]:!animate-none data-[state=closed]:!animate-none";
+} from "@agent-native/toolkit/ui/base-ui/tooltip";
 
 export function CanvasMenuItem({
   hidden,
@@ -35,18 +33,22 @@ export function CanvasMenuItem({
   const item = (
     <ContextMenuItem
       disabled={disabled}
-      onSelect={onSelect}
-      variant={destructive ? "destructive" : "default"}
+      onClick={(event) => onSelect(event.nativeEvent)}
+      color={destructive ? "danger" : undefined}
+      trailing={
+        shortcut ? <ContextMenuShortcut>{shortcut}</ContextMenuShortcut> : null
+      }
     >
       {description ? (
         <span className="flex min-w-0 flex-1 flex-col gap-0.5">
           <span className="truncate">{label}</span>
-          <span className="truncate text-muted-foreground">{description}</span>
+          <Text textStyle="caption" color="gray" truncate>
+            {description}
+          </Text>
         </span>
       ) : (
         <span className="flex-1 truncate">{label}</span>
       )}
-      {shortcut ? <ContextMenuShortcut>{shortcut}</ContextMenuShortcut> : null}
     </ContextMenuItem>
   );
 
@@ -54,10 +56,10 @@ export function CanvasMenuItem({
 
   return (
     <Tooltip>
-      <TooltipTrigger asChild>
-        <span className="block">{item}</span>
+      <TooltipTrigger render={<span className="block" />}>
+        {item}
       </TooltipTrigger>
-      <TooltipContent side="right">{disabledReason}</TooltipContent>
+      <TooltipPopup side="right">{disabledReason}</TooltipPopup>
     </Tooltip>
   );
 }

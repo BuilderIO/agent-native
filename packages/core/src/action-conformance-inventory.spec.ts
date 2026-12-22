@@ -1,10 +1,11 @@
-import { readdirSync, existsSync, writeFileSync, mkdirSync } from "node:fs";
+import { existsSync, writeFileSync, mkdirSync } from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 
 import { describe, expect, it } from "vitest";
 
 import onboarding from "../action-conformance-onboarding.json";
+import { readTemplateScope } from "../vitest.template-scope.js";
 import { workspaceRoot } from "../vitest.workspace-root.js";
 import {
   actionContractFindings,
@@ -15,13 +16,15 @@ import {
   type ConformanceAdapter,
 } from "./action-conformance.js";
 import { loadActionsFromStaticRegistry } from "./server/action-discovery.js";
+import { loadAllLazyActions } from "./server/lazy-actions.js";
 import { generateActionRegistryForProject } from "./vite/action-types-plugin.js";
 
-const templates = readdirSync(path.join(workspaceRoot, "templates")).filter(
-  (name) => existsSync(path.join(workspaceRoot, "templates", name, "actions")),
+const scope = readTemplateScope();
+const templates = scope.list((name) =>
+  existsSync(path.join(workspaceRoot, "templates", name, "actions")),
 );
 // oracle-change: staged onboarding requested in review; the all-template audit
-const onboarded = new Set<string>(onboarding.apps);
+const onboarded = new Set<string>(onboarding.apps.filter(scope.includes));
 function writeReport(app: string, measurement: Record<string, unknown>): void {
   const reportDir = path.join(workspaceRoot, ".tmp/action-conformance");
   mkdirSync(reportDir, { recursive: true });
@@ -59,6 +62,7 @@ describe("template action contracts", () => {
         pathToFileURL(path.join(root, ".generated/actions-registry.ts")).href
       );
       const actions = loadActionsFromStaticRegistry(registry.default);
+      await loadAllLazyActions();
       const schemaFailures = actionContractFindings(app, actions);
       const fixturePath = path.join(
         root,

@@ -210,7 +210,10 @@ export default defineAction({
     }
 
     if (action === "delete") {
-      if (!args.id) throw new Error("--id is required for delete");
+      if (!args.id)
+        fail("--id is required for delete", {
+          errorCode: "action_invalid_parameters",
+        });
       const safeId = sanitizeDraftId(args.id);
       if (!safeId) throw new Error(`Invalid draft ID "${args.id}"`);
       const deleted = await deleteAppState(draftKey(safeId));

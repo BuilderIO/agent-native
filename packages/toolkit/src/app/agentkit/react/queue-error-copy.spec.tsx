@@ -158,13 +158,7 @@ async function renderQueuedChat(
     },
     async openMenu() {
       await act(async () => {
-        queueButton("More actions")?.dispatchEvent(
-          new PointerEvent("pointerdown", {
-            bubbles: true,
-            button: 0,
-            pointerType: "mouse",
-          }),
-        );
+        queueButton("More actions")?.click();
         await Promise.resolve();
       });
     },

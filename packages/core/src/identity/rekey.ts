@@ -3,13 +3,17 @@ import { randomUUID } from "node:crypto";
 import { jwtVerify } from "jose";
 
 import { AGENT_AUDIT_LOG_CREATE_SQL } from "../audit/store.js";
+import { defineCache } from "../cache/index.js";
 import { sql } from "../db/sql.js";
 import {
   decryptSecretValue,
   encryptSecretValue,
   isEncryptedSecretValue,
 } from "../secrets/crypto.js";
-import { createTtlCache } from "../shared/ttl-cache.js";
+import {
+  IDENTITY_REKEYS_CREATE_SQL,
+  IDENTITY_REKEYS_OLD_NEW_INDEX_SQL,
+} from "./rekey-ledger.js";
 import {
   IDENTITY_RETIRED_EMAILS_CREATE_SQL,
   identityCredentialLockKey,
@@ -39,6 +43,7 @@ export type IdentityColumn = {
     | "typed-scope"
     | "custom-scope"
     | "scope-key"
+    | "subject"
     | "unsupported-oauth";
   /** Email-change behavior. Omitted means rewrite the value to the new address. */
   emailChange?: IdentityEmailChange;
@@ -156,6 +161,7 @@ export const IDENTITY_REKEY_COLUMNS: readonly IdentityColumn[] = [
   { table: "workspace_apps", column: "owner_email" },
   { table: "private_icon_assets", column: "owner_email" },
   { table: "private_media", column: "owner_email" },
+  { table: "staged_uploads", column: "owner_email" },
   { table: "application_state", column: "session_id", mode: "state-session" },
   { table: "oauth_tokens", column: "owner", mode: "unsupported-oauth" },
   { table: "workspace_connections", column: "owner_email" },
@@ -179,6 +185,7 @@ export const IDENTITY_REKEY_COLUMNS: readonly IdentityColumn[] = [
   { table: "tool_shares", column: "principal_id", mode: "user-share" },
   { table: "tool_shares", column: "created_by" },
   { table: "app_secrets", column: "scope_id", mode: "user-scope" },
+  { table: "identity_subjects", column: "email", mode: "subject" },
   {
     table: "integration_installations",
     column: "secret_scope_id",
@@ -216,6 +223,16 @@ export const IDENTITY_REKEY_COLUMNS: readonly IdentityColumn[] = [
   },
   {
     table: "mcp_script_calls",
+    column: "owner_email",
+    offboard: "retain",
+  },
+  {
+    table: "mcp_script_continuations",
+    column: "owner_email",
+    offboard: "retain",
+  },
+  {
+    table: "mcp_script_approval_batches",
     column: "owner_email",
     offboard: "retain",
   },
@@ -696,19 +713,18 @@ export interface IdentityRekeyResult {
  * retry of a rekey that already failed once.
  */
 const IDLE_REKEY_PROBE_TTL_MS = 15_000;
-const idleRekeyEmails = createTtlCache<true>({
+const idleRekeyEmails = defineCache<true>({
+  name: "identity.idle-rekey",
   ttlMs: IDLE_REKEY_PROBE_TTL_MS,
   maxEntries: 4_096,
 });
-let rekeyLedgerGeneration = 0;
 
 function markRekeyLedgerPending(): void {
-  rekeyLedgerGeneration += 1;
-  idleRekeyEmails.clear();
+  void idleRekeyEmails.clear();
 }
 
 export function __resetIdleIdentityRekeyProbeCacheForTests(): void {
-  idleRekeyEmails.clear();
+  void idleRekeyEmails.clear();
 }
 
 export type IdentityRekeyLedgerStatus = "pending" | "done";
@@ -743,27 +759,8 @@ export async function listPendingIdentityRekeys(
 export async function ensureIdentityRekeyLedger(
   db: IdentityRekeyDb,
 ): Promise<void> {
-  await db.unsafe(`
-    CREATE TABLE IF NOT EXISTS identity_rekeys (
-      id TEXT PRIMARY KEY,
-      -- guard:allow-identity-column — immutable rekey source recorded for recovery
-      old_email TEXT NOT NULL,
-      -- guard:allow-identity-column — immutable rekey destination recorded for recovery
-      new_email TEXT NOT NULL,
-      status TEXT NOT NULL DEFAULT 'pending',
-      error TEXT,
-      -- guard:allow-identity-column — operator attribution, never used for access
-      actor_email TEXT,
-      counts_json TEXT,
-      created_at BIGINT NOT NULL,
-      updated_at BIGINT NOT NULL,
-      completed_at BIGINT
-    )
-  `);
-  await db.unsafe(
-    `CREATE UNIQUE INDEX IF NOT EXISTS identity_rekeys_old_new_idx
-     ON identity_rekeys (LOWER(old_email), LOWER(new_email))`,
-  );
+  await db.unsafe(IDENTITY_REKEYS_CREATE_SQL);
+  await db.unsafe(IDENTITY_REKEYS_OLD_NEW_INDEX_SQL);
 }
 
 export async function beginIdentityRekey(
@@ -894,11 +891,13 @@ export async function resumePendingIdentityRekeys(
   options: { ensureLedger?: boolean; cacheIdle?: boolean } = {},
 ): Promise<void> {
   const normalizedEmail = email.trim().toLowerCase();
-  if (options.cacheIdle && idleRekeyEmails.get(normalizedEmail)) return;
-  const generation = rekeyLedgerGeneration;
-  const rememberIdle = () => {
-    if (options.cacheIdle && generation === rekeyLedgerGeneration) {
-      idleRekeyEmails.set(normalizedEmail, true);
+  if (options.cacheIdle && (await idleRekeyEmails.get(normalizedEmail))) {
+    return;
+  }
+  const generation = idleRekeyEmails.generation;
+  const rememberIdle = async () => {
+    if (options.cacheIdle) {
+      await idleRekeyEmails.set(normalizedEmail, true, { generation });
     }
   };
   if (options.ensureLedger !== false) await ensureIdentityRekeyLedger(db);
@@ -921,13 +920,13 @@ export async function resumePendingIdentityRekeys(
           String((error as { message?: unknown }).message ?? error),
         ))
     ) {
-      rememberIdle();
+      await rememberIdle();
       return;
     }
     throw error;
   }
   if (rows.length === 0) {
-    rememberIdle();
+    await rememberIdle();
     return;
   }
   for (const row of rows) {
@@ -1371,6 +1370,10 @@ export async function rekeyIdentity(
       throw new Error(
         "app_secrets schema is not recognized; refusing to rewrite credential scopes.",
       );
+    if (entry.mode === "subject" && !available.has("subject_id"))
+      throw new Error(
+        "identity_subjects is missing subject_id; refusing to rewrite credential subjects.",
+      );
     if (entry.mode === "typed-scope" && !available.has("scope_type"))
       throw new Error(
         `${entry.table} is missing scope_type; refusing to rewrite an ambiguous scope id.`,
@@ -1448,6 +1451,21 @@ export async function rekeyIdentity(
     );
     const count = Number(rows[0]?.count ?? 0);
     counts[`${entry.table}.${entry.column}`] = count;
+    if (entry.mode === "subject") {
+      const destination = await db.unsafe(
+        `SELECT subject_id, EXISTS (SELECT 1 FROM app_secrets WHERE scope = 'user' AND scope_id = s.subject_id) AS holds_secrets FROM identity_subjects s WHERE email = LOWER($1) LIMIT 1`,
+        [newEmail],
+      );
+      const taken = destination.at(0);
+      if (taken?.holds_secrets === true)
+        throw new Error(
+          "Credential subject collision detected; no identity data was changed.",
+        );
+      if (taken && !options.dryRun)
+        await db.unsafe(`DELETE FROM identity_subjects WHERE subject_id = $1`, [
+          taken.subject_id,
+        ]);
+    }
     if (!count) continue;
 
     if (entry.emailChange === "delete") {
@@ -1469,6 +1487,12 @@ export async function rekeyIdentity(
         await db.unsafe(
           `UPDATE app_secrets SET scope_id = CASE WHEN scope = 'user' THEN $3 ELSE $4 END WHERE ${where}`,
           [...args, newEmail, `solo:${newEmail}`],
+        );
+    } else if (entry.mode === "subject") {
+      if (!options.dryRun)
+        await db.unsafe(
+          `UPDATE identity_subjects SET email = LOWER($2) WHERE ${where}`,
+          [...args, newEmail],
         );
     } else if (entry.mode === "secret-scope") {
       if (!options.dryRun)

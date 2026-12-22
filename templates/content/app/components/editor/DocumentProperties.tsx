@@ -1,6 +1,7 @@
 import { emailToName } from "@agent-native/core/client/collab";
 import { useSession } from "@agent-native/core/client/hooks";
 import { useT } from "@agent-native/core/client/i18n";
+import { useLabState } from "@agent-native/core/client/labs";
 import { useFileUploadStatus } from "@agent-native/core/client/uploads";
 import { reportWriteFailure } from "@agent-native/core/client/write-failure";
 import {
@@ -28,6 +29,8 @@ import type {
   DocumentProperty,
   DocumentPropertyRelationTarget,
 } from "@shared/api";
+import { databaseOptionsInRoom } from "@shared/database-table-column-sizing";
+import { CONTENT_DEPENDENCIES, CONTENT_SUB_ITEMS } from "@shared/labs";
 import { privateMediaIdFromSrc } from "@shared/private-media";
 import {
   CONTENT_FORM_RESPONSE_ANONYMOUS,
@@ -40,8 +43,10 @@ import {
   documentPropertyDatePart,
   isAppLinkUrl,
   isEmptyPropertyValue,
+  dependencyRole,
   isComputedPropertyType,
   isOnlyBlocksFieldDeletion,
+  isSubItemsParentProperty,
   isUrlPropertyValue,
   MAX_RELATION_TARGETS,
   normalizeDatePropertyValue,
@@ -177,12 +182,14 @@ import { cn } from "@/lib/utils";
 
 import { ContentIcon } from "../icons/ContentIcon";
 import { BuilderArticleAutosavePanel } from "./database-sources/BuilderArticleAutosave";
+import { useShownChoice } from "./database/after-next-paint";
 import {
   ColumnFillCellActions,
   columnFillCellLabel,
   useColumnFillCell,
 } from "./database/column-fill";
 import { ColumnPresentationMenuItems } from "./database/DatabaseColumnPresentation";
+import { withDependencyColumnsForLab } from "./database/dependencies";
 import {
   clearDatabaseFiltersForColumn,
   clearDatabaseSort,
@@ -195,7 +202,14 @@ import {
   databaseRowPropertyLayout,
 } from "./database/row-view-layout";
 import { databaseSortDirectionLabel } from "./database/sort-direction";
-import type { DatabaseFilter, DatabaseSort } from "./database/types";
+import { measureDatabaseLabel } from "./database/table-column-widths";
+import type {
+  DatabaseFilter,
+  DatabaseFiltersChange,
+  DatabaseSort,
+  DatabaseSortsChange,
+} from "./database/types";
+import { DocumentSubItems } from "./DocumentSubItems";
 import { EmojiPicker } from "./EmojiPicker";
 import { imageUploadErrorMessage, uploadImageFile } from "./image-upload";
 import {
@@ -436,6 +450,7 @@ export function displayValue(
   displayOptions: {
     interactiveRelations?: boolean;
     interactiveUrls?: boolean;
+    optionsRoom?: number | undefined;
   } = {},
 ) {
   const value = property.value;
@@ -517,7 +532,8 @@ export function displayValue(
   }
 
   if (type === "relation") {
-    const ids = relationItems(value);
+    const inTrash = new Set(property.dependencyLinksInTrash ?? []);
+    const ids = relationItems(value).filter((id) => !inTrash.has(id));
     if (ids.length === 0) {
       return <span className="text-muted-foreground/70">{empty}</span>;
     }
@@ -564,6 +580,19 @@ export function displayValue(
   if (type === "multi_select" && Array.isArray(value)) {
     if (value.length === 0)
       return <span className="text-muted-foreground/70">{empty}</span>;
+    if (
+      presentation === "compact" &&
+      displayOptions.optionsRoom !== undefined
+    ) {
+      return (
+        <CountedOptionPills
+          options={value
+            .map((id) => optionById(property, id))
+            .filter((option) => option != null)}
+          room={displayOptions.optionsRoom}
+        />
+      );
+    }
     return (
       <span
         className={cn(
@@ -636,6 +665,41 @@ function OptionPill({
       <span className={propertyValueTextClass(presentation)}>
         {option.name}
       </span>
+    </span>
+  );
+}
+
+function CountedOptionPills({
+  options,
+  room,
+}: {
+  options: readonly DocumentPropertyOption[];
+  room: number;
+}) {
+  const { shown, fullWidth } = databaseOptionsInRoom(
+    options.map((option) => option.name),
+    room,
+    measureDatabaseLabel,
+  );
+  const hidden = options.filter((_, index) => !shown.includes(index));
+  return (
+    <span
+      className="inline-flex max-w-full min-w-0 flex-nowrap items-center gap-1 overflow-hidden"
+      data-fit-width={fullWidth}
+    >
+      {options
+        .filter((_, index) => shown.includes(index))
+        .map((option) => (
+          <OptionPill key={option.id} option={option} />
+        ))}
+      {hidden.length > 0 ? (
+        <span
+          className="shrink-0 text-xs font-medium text-muted-foreground"
+          title={hidden.map((option) => option.name).join(", ")}
+        >
+          +{hidden.length}
+        </span>
+      ) : null}
     </span>
   );
 }
@@ -1150,9 +1214,21 @@ export function DocumentProperties({
     (schemaRowsExpected &&
       ((!dataUpdatedAt && !isError) ||
         (loaded && data.canManageSchema === true)));
-  const properties = (loaded ? data.properties : []).filter(
-    (property) => property.definition.type !== "blocks",
+  const dependenciesLab = useLabState(CONTENT_DEPENDENCIES).enabled;
+  const properties = withDependencyColumnsForLab(
+    (loaded ? data.properties : []).filter(
+      (property) => property.definition.type !== "blocks",
+    ),
+    dependenciesLab,
   );
+  const subItemsLab = useLabState(CONTENT_SUB_ITEMS).enabled;
+  const subItemsProperty = subItemsLab
+    ? (properties.find(
+        (property) =>
+          isSubItemsParentProperty(property.definition) &&
+          property.subItems !== undefined,
+      ) ?? null)
+    : null;
   const layout = databaseRowPropertyLayout(properties, rowView);
   const emptyWhenOpened = useEmptyWhenOpened(
     `${documentId}\n${databaseId}`,
@@ -1282,6 +1358,21 @@ export function DocumentProperties({
             />
           ) : null}
         </CollapsedProperties>
+      ) : null}
+
+      {subItemsProperty &&
+      databaseId &&
+      databaseDocumentId &&
+      !rowViewPending &&
+      (!readFailed || leaveReadFailureToPage) ? (
+        <DocumentSubItems
+          key={documentId}
+          property={subItemsProperty}
+          documentId={documentId}
+          databaseId={databaseId}
+          databaseDocumentId={databaseDocumentId}
+          canAdd={canEditValues}
+        />
       ) : null}
 
       {showSchemaRows &&
@@ -1730,8 +1821,8 @@ export function PropertyManagementPopover({
   sources?: ContentDatabaseSource[];
   sorts?: DatabaseSort[];
   filters?: DatabaseFilter[];
-  onSortsChange?: (sorts: DatabaseSort[]) => void;
-  onFiltersChange?: (filters: DatabaseFilter[]) => void;
+  onSortsChange?: DatabaseSortsChange;
+  onFiltersChange?: DatabaseFiltersChange;
   onMoveLeft?: () => void | Promise<void>;
   onMoveRight?: () => void | Promise<void>;
   onHide?: () => void | Promise<void>;
@@ -1747,10 +1838,21 @@ export function PropertyManagementPopover({
     onSortsChange &&
     onFiltersChange
   );
+  const [shownSorts, showSorts] = useShownChoice(sorts ?? []);
+  const [shownFilters, showFilters] = useShownChoice(filters ?? []);
+  const chooseSorts = (change: (current: DatabaseSort[]) => DatabaseSort[]) => {
+    onSortsChange?.(change);
+    showSorts(change(shownSorts));
+  };
+  const chooseFilters = (
+    change: (current: DatabaseFilter[]) => DatabaseFilter[],
+  ) => {
+    onFiltersChange?.(change);
+    showFilters(change(shownFilters));
+  };
   const columnKey = property.definition.id;
-  const columnSort =
-    (sorts ?? []).find((sort) => sort.key === columnKey) ?? null;
-  const columnFilterCount = (filters ?? []).filter(
+  const columnSort = shownSorts.find((sort) => sort.key === columnKey) ?? null;
+  const columnFilterCount = shownFilters.filter(
     (filter) => filter.key === columnKey,
   ).length;
   const quickFilters = databaseQuickFilterOptionsForColumn(
@@ -2145,9 +2247,9 @@ export function PropertyManagementPopover({
                       key={quickFilter.operator}
                       onSelect={(event) => {
                         event.preventDefault();
-                        onFiltersChange?.(
+                        chooseFilters((current) =>
                           upsertDatabaseQuickFilter(
-                            filters ?? [],
+                            current,
                             columnKey,
                             property.definition.name,
                             quickFilter.operator,
@@ -2162,11 +2264,8 @@ export function PropertyManagementPopover({
                     <DropdownMenuItem
                       onSelect={(event) => {
                         event.preventDefault();
-                        onFiltersChange?.(
-                          clearDatabaseFiltersForColumn(
-                            filters ?? [],
-                            columnKey,
-                          ),
+                        chooseFilters((current) =>
+                          clearDatabaseFiltersForColumn(current, columnKey),
                         );
                       }}
                     >
@@ -2188,9 +2287,9 @@ export function PropertyManagementPopover({
                   <DropdownMenuItem
                     onSelect={(event) => {
                       event.preventDefault();
-                      onSortsChange?.(
+                      chooseSorts((current) =>
                         upsertDatabaseSort(
-                          sorts ?? [],
+                          current,
                           columnKey,
                           property.definition.name,
                           "asc",
@@ -2212,9 +2311,9 @@ export function PropertyManagementPopover({
                   <DropdownMenuItem
                     onSelect={(event) => {
                       event.preventDefault();
-                      onSortsChange?.(
+                      chooseSorts((current) =>
                         upsertDatabaseSort(
-                          sorts ?? [],
+                          current,
                           columnKey,
                           property.definition.name,
                           "desc",
@@ -2237,8 +2336,8 @@ export function PropertyManagementPopover({
                     <DropdownMenuItem
                       onSelect={(event) => {
                         event.preventDefault();
-                        onSortsChange?.(
-                          clearDatabaseSort(sorts ?? [], columnKey),
+                        chooseSorts((current) =>
+                          clearDatabaseSort(current, columnKey),
                         );
                       }}
                     >
@@ -2835,6 +2934,13 @@ function PropertyOptionSettingsRow({
   );
 }
 
+const PROPERTY_VALUE_LINKS_ROW_CLASS =
+  "group flex min-h-6 w-full min-w-0 cursor-pointer items-center gap-1 rounded px-1 hover:bg-accent";
+const PROPERTY_VALUE_LINKS_EDIT_CLASS =
+  "shrink-0 rounded p-0.5 text-muted-foreground opacity-0 hover:text-foreground focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring group-focus-within:opacity-100 group-hover:opacity-100 aria-expanded:opacity-100";
+const PROPERTY_VALUE_TRIGGER_CLASS =
+  "flex min-h-6 w-full min-w-0 items-center rounded px-1 text-left hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
+
 export function PropertyValuePopover({
   property,
   documentId,
@@ -2871,7 +2977,7 @@ export function PropertyValuePopover({
         // button semantics.
         <PopoverAnchor asChild>
           <div
-            className="group flex min-h-6 w-full min-w-0 cursor-pointer items-center gap-1 rounded px-1 hover:bg-accent"
+            className={PROPERTY_VALUE_LINKS_ROW_CLASS}
             onClick={(event) => {
               // Mouse convenience only: keyboard and assistive tech use the
               // trigger button, and the links keep their own behaviour.
@@ -2885,7 +2991,7 @@ export function PropertyValuePopover({
                 type="button"
                 aria-label={editLabel}
                 aria-describedby={describedBy}
-                className="shrink-0 rounded p-0.5 text-muted-foreground opacity-0 hover:text-foreground focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring group-focus-within:opacity-100 group-hover:opacity-100 aria-expanded:opacity-100"
+                className={PROPERTY_VALUE_LINKS_EDIT_CLASS}
               >
                 <IconEdit className="size-3.5" />
               </button>
@@ -2898,7 +3004,7 @@ export function PropertyValuePopover({
             type="button"
             aria-label={editLabel}
             aria-describedby={describedBy}
-            className="flex min-h-6 w-full min-w-0 items-center rounded px-1 text-left hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className={PROPERTY_VALUE_TRIGGER_CLASS}
           >
             {children}
           </button>
@@ -2928,6 +3034,65 @@ export function PropertyValuePopover({
         />
       </PopoverContent>
     </Popover>
+  );
+}
+
+export function PropertyValueTrigger({
+  property,
+  documentId,
+  t,
+  children,
+}: {
+  property: DocumentProperty;
+  documentId: string;
+  t: ReturnType<typeof useT>;
+  children: React.ReactNode;
+}) {
+  const fillStatusId = useId();
+  const fillCell = useColumnFillCell(property.definition.id, documentId);
+  const fillStatus = fillCell
+    ? columnFillCellLabel(t, fillCell.cell.status)
+    : null;
+  const button = {
+    type: "button",
+    "aria-label": t("editor.properties.editProperty", {
+      name: property.definition.name,
+    }),
+    "aria-describedby": fillStatus ? fillStatusId : undefined,
+    "aria-haspopup": "dialog",
+    "aria-expanded": false,
+    "data-state": "closed",
+    "data-database-light-control": "",
+  } as const;
+
+  return (
+    <>
+      {propertyValueHasLinks(property) ? (
+        <div
+          className={PROPERTY_VALUE_LINKS_ROW_CLASS}
+          onClick={(event) => {
+            if ((event.target as HTMLElement).closest("a, button")) return;
+            event.currentTarget
+              .querySelector<HTMLElement>(":scope > button")
+              ?.click();
+          }}
+        >
+          <div className="min-w-0 flex-1">{children}</div>
+          <button {...button} className={PROPERTY_VALUE_LINKS_EDIT_CLASS}>
+            <IconEdit className="size-3.5" />
+          </button>
+        </div>
+      ) : (
+        <button {...button} className={PROPERTY_VALUE_TRIGGER_CLASS}>
+          {children}
+        </button>
+      )}
+      {fillStatus ? (
+        <span id={fillStatusId} className="sr-only">
+          {fillStatus}
+        </span>
+      ) : null}
+    </>
   );
 }
 
@@ -3239,6 +3404,9 @@ function RelationValueEditor({
     databaseDocumentId,
   );
   const targetDatabaseId = property.definition.options.relation?.databaseId;
+  const parentRelation = isSubItemsParentProperty(property.definition);
+  const dependencyRelation = dependencyRole(property.definition) !== null;
+  const derivedOrder = dependencyRole(property.definition) === "blocking";
   // Every pick and removal saves at once. Saves run one at a time and always
   // send the latest list, so a slow or failed save can't undo a newer one.
   // `savedRef` is the last value the server accepted, for rolling back.
@@ -3380,7 +3548,15 @@ function RelationValueEditor({
 
   function add(id: string) {
     const current = selectedRef.current;
-    if (current.includes(id) || current.length >= MAX_RELATION_TARGETS) {
+    if (parentRelation) {
+      if (id !== documentId && current[0] !== id) commit([id]);
+      return;
+    }
+    if (
+      current.includes(id) ||
+      current.length >= MAX_RELATION_TARGETS ||
+      (dependencyRelation && id === documentId)
+    ) {
       return;
     }
     commit([...current, id]);
@@ -3430,16 +3606,23 @@ function RelationValueEditor({
   }
 
   const unselectedRows = rows.filter(
-    (row) => !selected.includes(row.documentId),
+    (row) =>
+      !selected.includes(row.documentId) &&
+      !(
+        (parentRelation || dependencyRelation) &&
+        row.documentId === documentId
+      ),
   );
   const needle = query.trim().toLowerCase();
   const canCreate =
     searchIsCurrent &&
     !!firstPage?.rowCreation &&
     !!needle &&
-    selected.length < MAX_RELATION_TARGETS &&
+    (parentRelation || selected.length < MAX_RELATION_TARGETS) &&
     !rows.some((row) => row.title.trim().toLowerCase() === needle);
-  const visibleSelected = selected.filter((id) => {
+  const inTrash = new Set(property.dependencyLinksInTrash ?? []);
+  const shownSelected = selected.filter((id) => !inTrash.has(id));
+  const visibleSelected = shownSelected.filter((id) => {
     if (!needle) return true;
     const title = known.get(id)?.title ?? "";
     return title.toLowerCase().includes(needle);
@@ -3479,7 +3662,7 @@ function RelationValueEditor({
           <>
             <div className="px-2 pb-1 pt-2 text-xs font-medium text-muted-foreground">
               {t("editor.properties.selectedCount", {
-                count: selected.length,
+                count: shownSelected.length,
               })}
             </div>
             <DndContext
@@ -3502,7 +3685,7 @@ function RelationValueEditor({
                       }
                       icon={row?.icon ?? null}
                       // Reordering a filtered list would be ambiguous.
-                      dragDisabled={!!needle}
+                      dragDisabled={!!needle || derivedOrder}
                       onRemove={() => remove(id)}
                     />
                   );
@@ -3511,13 +3694,13 @@ function RelationValueEditor({
             </DndContext>
           </>
         ) : null}
-        {selected.length > 0 &&
+        {shownSelected.length > 0 &&
         !needle &&
         !search.isLoading &&
         unselectedRows.length === 0 ? null : (
           <>
             <div className="px-2 pb-1 pt-2 text-xs font-medium text-muted-foreground">
-              {selected.length > 0
+              {shownSelected.length > 0 && !parentRelation
                 ? t("editor.properties.selectMore")
                 : t("editor.properties.selectAPage")}
             </div>
@@ -3555,7 +3738,8 @@ function RelationValueEditor({
                   key={row.documentId}
                   className="flex w-full items-center gap-2 rounded px-2 py-1.5 text-left text-sm hover:bg-accent disabled:opacity-50"
                   disabled={
-                    !searchIsCurrent || selected.length >= MAX_RELATION_TARGETS
+                    !searchIsCurrent ||
+                    (!parentRelation && selected.length >= MAX_RELATION_TARGETS)
                   }
                   onClick={() => add(row.documentId)}
                 >
@@ -4503,12 +4687,13 @@ function OptionValueEditor({
 
   async function setSelected(next: string | string[]) {
     setSelectedIds(Array.isArray(next) ? next : next ? [next] : []);
-    await setValue.mutateAsync({
+    const saved = setValue.mutateAsync({
       documentId,
       propertyId: property.definition.id,
       value: next,
     });
     if (property.definition.type !== "multi_select") onDone();
+    await saved;
   }
 
   async function addOption(name = optionQuery) {

@@ -8,20 +8,26 @@ import {
   type MigrationRunResult,
 } from "@agent-native/core/db";
 import { registerEvent } from "@agent-native/core/event-bus";
+import {
+  searchIndexMigration,
+  semanticSearchMigration,
+  semanticVectorStoreMigration,
+} from "@agent-native/core/search";
 import { z } from "zod";
 
 import "../db/index.js";
 import * as schema from "../db/schema.js";
+import {
+  meetingSearchIndex,
+  recordingSearchIndex,
+  transcriptSearchIndex,
+} from "../db/search.js";
 import {
   captureMarkersMigration,
   captureSessionPendingOutcomeMigration,
   captureTablesMigration,
 } from "../lib/capture-tables-schema.js";
 import { orderMigrationsByVersion } from "../lib/migration-order.js";
-import {
-  addMissingRecordingCommentsToReviewKit,
-  type RecordingCommentCopyReport,
-} from "../lib/recording-comment-mirror.js";
 import { recordingMediaCleanupMigration } from "../lib/recording-media-cleanup-schema.js";
 import {
   uploadLeaseExpiry,
@@ -1507,7 +1513,7 @@ export const migrations = runMigrations(
       version: 109,
       name: "recording-comments-add-missing-to-review-kit",
       sql: {},
-      run: addMissingRecordingComments,
+      run: async () => {},
     },
     {
       version: 110,
@@ -1517,26 +1523,37 @@ export const migrations = runMigrations(
     captureTablesMigrationEntry,
     captureSessionPendingOutcomeEntry,
     captureMarkersMigrationEntry,
+    searchIndexMigration(recordingSearchIndex, {
+      version: 114,
+      name: "search-index-recordings",
+    }),
+    searchIndexMigration(transcriptSearchIndex, {
+      version: 115,
+      name: "search-index-recording-transcripts",
+    }),
+    searchIndexMigration(meetingSearchIndex, {
+      version: 116,
+      name: "search-index-meetings",
+    }),
+    semanticSearchMigration(recordingSearchIndex, {
+      version: 117,
+      name: "search-embeddings-recordings",
+    }),
+    semanticSearchMigration(transcriptSearchIndex, {
+      version: 118,
+      name: "search-embeddings-recording-transcripts",
+    }),
+    semanticSearchMigration(meetingSearchIndex, {
+      version: 119,
+      name: "search-embeddings-meetings",
+    }),
+    semanticVectorStoreMigration({
+      version: 120,
+      name: "search-vectors-1024",
+    }),
   ]),
   { table: "clips_migrations" },
 );
-
-async function addMissingRecordingComments(): Promise<MigrationRunResult> {
-  let report: RecordingCommentCopyReport;
-  try {
-    report = await addMissingRecordingCommentsToReviewKit();
-  } catch (error) {
-    console.error(
-      "[db] Couldn't copy recording comments to the review kit; it runs again on the next start:",
-      error instanceof Error ? error.message : error,
-    );
-    return deferMigration();
-  }
-  console.log(
-    `[db] Checked ${report.comments} comment(s) on ${report.recordings} recording(s); added ${report.added} the review kit lacked and linked ${report.linked} reply(ies) to their thread`,
-  );
-  if (report.failedRecordings.length > 0) return deferMigration();
-}
 
 async function syncWorkspacesToOrganizations(): Promise<MigrationRunResult> {
   const exec = getDbExec();

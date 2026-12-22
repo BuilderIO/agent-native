@@ -6,6 +6,9 @@ import {
   cdpScreenshot,
   designFrame,
   expandAllLayers,
+  openAppMenuSubmenu,
+  toastLocator,
+  expectToolArmed,
 } from "./helpers";
 import { expect, expectOnlyChanged, styleOf, test, type App } from "./rails";
 
@@ -164,7 +167,7 @@ function layerRow(page: Page, name: string) {
     .locator("[data-layer-row-button][data-layer-node-id]")
     .filter({ has: page.locator(`span[title="${name}"]`) })
     .first()
-    .locator('xpath=ancestor::*[@role="treeitem"][1]');
+    .locator('xpath=ancestor-or-self::*[@role="treeitem"][1]');
 }
 
 async function chooseBoardLayer(page: Page, name: string) {
@@ -320,9 +323,8 @@ test("K-dragging a Frame to 1.5x scales its size, borders, spacing and fixed chi
   const before = await app.savedNodes(designId);
 
   await page.keyboard.press("k");
-  await expect(
-    page.getByRole("button", { name: "Scale", exact: true }),
-  ).toHaveAttribute("aria-pressed", "true");
+  // oracle-change: Scale has no toolbar button, so the armed check is that no tool button is pressed.
+  await expectToolArmed(page, "Scale");
   await dragHandleBy(app, fileId, 100, 80);
 
   expect(await renderedBox(app, "ordinary-frame")).toEqual({
@@ -413,12 +415,8 @@ test("group K scales a nested Frame batch once and persists one undoable edit", 
     .locator("iframe[data-screen-iframe-id]")
     .first()
     .contentFrame();
-  await layerRow(page, "Nested frame")
-    .locator("[data-layer-row-button]")
-    .click();
-  await layerRow(page, "Other frame")
-    .locator("[data-layer-row-button]")
-    .click({ modifiers: ["Shift"] });
+  await layerRow(page, "Nested frame").click();
+  await layerRow(page, "Other frame").click({ modifiers: ["Shift"] });
   await expect(page.getByText("2 selected")).toBeVisible();
   await expect
     .poll(async () => (await app.selectedLayers()).sort())
@@ -653,9 +651,8 @@ test("board K scales a selected nested Frame through the reserved board file", a
   expect(before.frame.height).toBeCloseTo(90, 0);
 
   await page.keyboard.press("k");
-  await expect(
-    page.getByRole("button", { name: "Scale", exact: true }),
-  ).toHaveAttribute("aria-pressed", "true");
+  // oracle-change: Scale has no toolbar button, so the armed check is that no tool button is pressed.
+  await expectToolArmed(page, "Scale");
   await expect(
     page.getByRole("combobox", { name: "W size in pixels" }),
   ).toHaveValue("120");
@@ -888,7 +885,12 @@ test("a refused K-scale source update restores the live preview, saves nothing, 
 
   await expect(child).toHaveCSS("width", "60px");
   expect(await app.savedHtml(designId)).toBe(savedBefore);
-  await expect(page.getByText(selectorMissing, { exact: true })).toBeVisible();
+  // oracle-change: the refusal is announced in a live region as well as the toast, so the message is read from the toast
+  await expect(
+    toastLocator(page, { error: true }).getByText(selectorMissing, {
+      exact: true,
+    }),
+  ).toBeVisible();
 });
 
 test("a malformed K-scale batch commits none of its valid entries and leaves nothing to undo", async ({
@@ -932,8 +934,7 @@ test("a malformed K-scale batch commits none of its valid entries and leaves not
 
   await expect(child).toHaveCSS("width", "60px");
   expect(await app.savedHtml(designId)).toBe(savedBefore);
-  await page.getByRole("button", { name: "More" }).click();
-  await page.getByRole("menuitem", { name: /^Edit$/ }).hover();
+  await openAppMenuSubmenu(page, "Edit");
   await expect(page.getByRole("menuitem", { name: /Undo/ })).toBeDisabled();
 });
 
@@ -953,9 +954,8 @@ test("K-dragging a Frame to 1.5x scales its SVG child to 120x90, saves it, and u
   const before = await app.savedNodes(designId);
 
   await page.keyboard.press("k");
-  await expect(
-    page.getByRole("button", { name: "Scale", exact: true }),
-  ).toHaveAttribute("aria-pressed", "true");
+  // oracle-change: Scale has no toolbar button, so the armed check is that no tool button is pressed.
+  await expectToolArmed(page, "Scale");
   await dragHandleBy(app, fileId, 100, 80);
 
   expect(await renderedBox(app, "vector-frame")).toEqual({

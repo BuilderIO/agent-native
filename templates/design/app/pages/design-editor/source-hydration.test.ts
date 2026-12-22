@@ -11,6 +11,7 @@ import {
   EAGER_SOURCE_MAX_BYTES,
   EAGER_SOURCE_MAX_FILE_BYTES,
   eagerSourceIds,
+  SOURCE_HYDRATION_MAX_IN_VIEW,
   SourceHydration,
 } from "./source-hydration";
 import { useDesignSourceHydration } from "./use-design-source-hydration";
@@ -331,7 +332,7 @@ describe("SourceHydration", () => {
     }));
     const loader = new SourceHydration(read, () => {}, 4, 10);
     loader.sync(["a", "b", "c", "d"].map((id) => ({ id, updatedAt: id })));
-    loader.setDemand(new Set(["a"]), ["b", "c"]);
+    loader.setDemand(new Set(["a"]), ["b", "c"], []);
     await Promise.all([
       loader.request("a"),
       loader.request("b", "low"),
@@ -340,7 +341,7 @@ describe("SourceHydration", () => {
     expect(loader.get("c").status).toBe("ready");
     // A preview that paints becomes pinned; for a moment it is in neither set
     // unless both change together.
-    loader.setDemand(new Set(["a", "c", "d"]), ["b"]);
+    loader.setDemand(new Set(["a", "c", "d"]), ["b"], []);
     await loader.request("d");
     expect(["a", "b", "c", "d"].map((id) => loader.get(id).status)).toEqual([
       "ready",
@@ -363,6 +364,132 @@ describe("SourceHydration", () => {
     await loader.request("big", "low");
     expect(loader.get("big").status).toBe("unloaded");
     expect(read).not.toHaveBeenCalled();
+  });
+
+  describe("in-view sources", () => {
+    const bigLoader = (maxBytes: number, ids: string[]) => {
+      const read = vi.fn(async (_id: string) => ({
+        content: "x".repeat(10),
+        updatedAt: "1",
+      }));
+      const loader = new SourceHydration(read, () => {}, 4, maxBytes);
+      loader.sync(ids.map((id) => ({ id, updatedAt: "1", contentBytes: 10 })));
+      return { loader, read };
+    };
+    const status = (loader: SourceHydration, ids: string[]) =>
+      ids.map((id) => loader.get(id).status);
+
+    it("load past the byte budget while off-screen ones stay deferred", async () => {
+      const ids = ["a", "b", "c", "d"];
+      const { loader } = bigLoader(5, ids);
+      loader.setDemand(new Set(), ids, ["a", "b", "c"]);
+      for (const id of ids) await loader.request(id, "low");
+      expect(status(loader, ids)).toEqual([
+        "ready",
+        "ready",
+        "ready",
+        "unloaded",
+      ]);
+      expect(loader.canLoad("d")).toBe(false);
+    });
+
+    it("do not count against the budget of off-screen sources", async () => {
+      const ids = ["a", "b", "c"];
+      const { loader } = bigLoader(10, ids);
+      loader.setDemand(new Set(), ids, ["a", "b"]);
+      for (const id of ids) await loader.request(id, "low");
+      expect(status(loader, ids)).toEqual(["ready", "ready", "ready"]);
+    });
+
+    it("are kept while off-screen sources are evicted to stay in budget", () => {
+      const { loader } = bigLoader(5, ["a", "c"]);
+      loader.setDemand(new Set(), ["a", "c"], ["a"]);
+      loader.prime("a", { content: "x".repeat(10), updatedAt: "1" });
+      loader.prime("c", { content: "x".repeat(10), updatedAt: "1" });
+      expect(status(loader, ["a", "c"])).toEqual(["ready", "unloaded"]);
+    });
+
+    it("are capped by count", async () => {
+      const ids = Array.from(
+        { length: SOURCE_HYDRATION_MAX_IN_VIEW + 3 },
+        (_, i) => `s${i}`,
+      );
+      const { loader } = bigLoader(5, ids);
+      loader.setDemand(new Set(), ids, ids);
+      for (const id of ids) await loader.request(id, "low");
+      const loaded = ids.filter((id) => loader.get(id).status === "ready");
+      expect(loaded).toEqual(ids.slice(0, SOURCE_HYDRATION_MAX_IN_VIEW));
+    });
+
+    it("stay capped once the loaded ones are painted and pinned", async () => {
+      const ids = Array.from(
+        { length: SOURCE_HYDRATION_MAX_IN_VIEW + 3 },
+        (_, i) => `s${i}`,
+      );
+      const { loader } = bigLoader(5, ids);
+      loader.setDemand(new Set(), ids, ids);
+      for (const id of ids) await loader.request(id, "low");
+      const painted = ids.slice(0, SOURCE_HYDRATION_MAX_IN_VIEW);
+      const rest = ids.slice(SOURCE_HYDRATION_MAX_IN_VIEW);
+      loader.setDemand(new Set(painted), rest, ids);
+      for (const id of rest) await loader.request(id, "low");
+      expect(status(loader, rest)).toEqual(rest.map(() => "unloaded"));
+      expect(status(loader, painted)).toEqual(painted.map(() => "ready"));
+    });
+
+    it("bring the sources they depend on past the budget too", async () => {
+      const ids = ["a", "a.css", "b"];
+      const { loader } = bigLoader(5, ids);
+      loader.setDemand(new Set(), ids, ["a"], new Map([["a", ["a.css"]]]));
+      for (const id of ids) await loader.request(id, "low");
+      expect(status(loader, ids)).toEqual(["ready", "ready", "unloaded"]);
+    });
+
+    it("count screens, not their dependencies, against the cap", async () => {
+      const screens = Array.from(
+        { length: SOURCE_HYDRATION_MAX_IN_VIEW },
+        (_, i) => `s${i}`,
+      );
+      const ids = [...screens, "shared.css"];
+      const { loader } = bigLoader(5, ids);
+      loader.setDemand(
+        new Set(),
+        ids,
+        screens,
+        new Map(screens.map((id) => [id, ["shared.css"]])),
+      );
+      for (const id of ids) await loader.request(id, "low");
+      expect(ids.every((id) => loader.get(id).status === "ready")).toBe(true);
+    });
+
+    it("let a deferred screen load once the in-view set changes", async () => {
+      const ids = Array.from(
+        { length: SOURCE_HYDRATION_MAX_IN_VIEW + 1 },
+        (_, i) => `s${i}`,
+      );
+      const last = `s${SOURCE_HYDRATION_MAX_IN_VIEW}`;
+      const { loader } = bigLoader(5, ids);
+      loader.setDemand(new Set(), ids, ids);
+      for (const id of ids) await loader.request(id, "low");
+      expect(loader.get(last).status).toBe("unloaded");
+      expect(loader.canLoad(last)).toBe(false);
+      loader.setDemand(new Set(), ids.slice(1), ids.slice(1));
+      expect(loader.canLoad(last)).toBe(true);
+      await loader.request(last, "low");
+      expect(loader.get(last).status).toBe("ready");
+    });
+
+    it("let a deferred off-screen source load once the sources ahead of it leave", async () => {
+      const ids = ["a", "b"];
+      const { loader } = bigLoader(10, ids);
+      loader.setDemand(new Set(), ids, []);
+      await loader.request("a", "low");
+      await loader.request("b", "low");
+      expect(status(loader, ids)).toEqual(["ready", "unloaded"]);
+      loader.setDemand(new Set(), ["b"], []);
+      await loader.request("b", "low");
+      expect(status(loader, ids)).toEqual(["unloaded", "ready"]);
+    });
   });
 
   it("forgets a measured size once the source has a new version", async () => {
@@ -938,4 +1065,49 @@ it("loads every preview and its dependencies, however many previews there are", 
     ).toEqual([]);
   });
   await act(async () => root.unmount());
+});
+
+it("settles on the last demand after rapid changes while loads land", async () => {
+  const files = ["a", "b", "c"].map((id) => ({
+    id,
+    filename: `${id}.html`,
+    updatedAt: "1",
+  }));
+  callAction.mockReset();
+  callAction.mockImplementation(
+    (_name, args) =>
+      new Promise((resolve) =>
+        setTimeout(
+          () =>
+            resolve({
+              files: [
+                { id: args.fileId, content: "<main></main>", updatedAt: "1" },
+              ],
+            }),
+          5,
+        ),
+      ),
+  );
+  const empty = new Set<string>();
+  let current: ReturnType<typeof useDesignSourceHydration> | undefined;
+  function Harness({ demanded }: { demanded: string[] }) {
+    current = useDesignSourceHydration("design", files, demanded, empty, empty);
+    return null;
+  }
+  const root = createRoot(document.createElement("div"));
+  await act(async () => {
+    root.render(createElement(Harness, { demanded: ["a"] }));
+  });
+  for (const demanded of [["b"], ["a"], ["c"]]) {
+    await act(async () => {
+      root.render(createElement(Harness, { demanded }));
+    });
+  }
+  await vi.waitFor(() => {
+    expect(current?.loader?.get("c").status).toBe("ready");
+    expect(current?.dependencyStatusByRoot.get("c")).toBe("ready");
+  });
+  await act(async () => {
+    root.unmount();
+  });
 });

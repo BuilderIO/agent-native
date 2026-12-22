@@ -5,7 +5,7 @@ import {
 import { Dialog as BaseDialog } from "@base-ui/react/dialog";
 import { mergeProps } from "@base-ui/react/merge-props";
 import { useRender } from "@base-ui/react/use-render";
-import { IconX } from "@tabler/icons-react";
+import { Cross2Icon } from "@radix-ui/react-icons";
 import * as React from "react";
 
 import { ModalLayerProvider } from "../modal-layer.js";
@@ -133,7 +133,7 @@ const DialogPopup = React.forwardRef<HTMLDivElement, DialogPopupProps>(
               disabled={closeDisabled}
               aria-label={closeLabel}
             >
-              <IconX aria-hidden />
+              <Cross2Icon aria-hidden />
             </BaseDialog.Close>
           )}
         </BaseDialog.Popup>
@@ -227,6 +227,34 @@ export function DialogBody({
   });
 }
 
+function dialogPart(className: string, tag: "div" | "nav" | "h3" = "div") {
+  return ({ render, ref, ...props }: useRender.ComponentProps<"div">) =>
+    useRender({
+      defaultTagName: tag,
+      render,
+      ref,
+      props: mergeProps<"div">({ className }, props),
+    });
+}
+
+/**
+ * Lays a nav column and a scrolling pane under the dialog's header, for a
+ * dialog that browses a long list by section. Pair with DialogSplitNav and
+ * DialogSplitContent.
+ *
+ * @import import { DialogSplit, DialogSplitNav, DialogSplitContent, DialogSplitHeading } from "@agent-native/toolkit/ui/base-ui/dialog";
+ */
+const DialogSplit = dialogPart("dialog-split");
+
+/** The column of search and navigation beside a DialogSplit's content. */
+const DialogSplitNav = dialogPart("dialog-split-nav");
+
+/** The pane of a DialogSplit that scrolls on its own. */
+const DialogSplitContent = dialogPart("dialog-split-content");
+
+/** A section title in a DialogSplitContent that stays under the header while its section scrolls. */
+const DialogSplitHeading = dialogPart("dialog-split-heading", "h3");
+
 export type { DialogPopupProps, DialogMotion, DialogBackdropProps };
 export {
   DialogBackdrop,
@@ -235,4 +263,8 @@ export {
   DialogFooter,
   DialogTitle,
   DialogDescription,
+  DialogSplit,
+  DialogSplitNav,
+  DialogSplitContent,
+  DialogSplitHeading,
 };

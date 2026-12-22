@@ -344,6 +344,32 @@ describe("BuilderConnectPopover", () => {
     expect(flow.start).not.toHaveBeenCalled();
   });
 
+  it("opens beside the trigger unless the caller places it", () => {
+    const flow = { connecting: false, start: vi.fn() };
+    const chooser = () =>
+      document.querySelector<HTMLElement>(
+        "[aria-labelledby='builder-connect-popover-title']",
+      );
+
+    render(React.createElement(BuilderConnectPopover, { flow }, trigger()));
+    click(connectButton());
+    expect(chooser()?.dataset.side).toBe("right");
+    expect(chooser()?.dataset.align).toBe("center");
+
+    act(() => root.unmount());
+    root = createRoot(container);
+    render(
+      React.createElement(
+        BuilderConnectPopover,
+        { flow, side: "bottom", align: "end" },
+        trigger(),
+      ),
+    );
+    click(connectButton());
+    expect(chooser()?.dataset.side).toBe("bottom");
+    expect(chooser()?.dataset.align).toBe("end");
+  });
+
   it("opens the chooser first and sends Create and activate to provisioning", async () => {
     const open = vi.spyOn(window, "open");
     const flow = {

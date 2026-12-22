@@ -13,7 +13,8 @@ const mockResourceList = vi.fn();
 const mockResourceListAccessible = vi.fn();
 const mockResourceListOrganization = vi.fn();
 const mockResourceMove = vi.fn();
-const mockResourceMoveIfCurrent = vi.fn();
+const mockResourceMoveSkillIfCurrent = vi.fn();
+const mockResourceDeleteSkillIfCurrent = vi.fn();
 const mockResourceStoredPathsTaken = vi.fn();
 const mockIsSameLocalWorkspaceFile = vi.fn();
 const mockResourceEffectiveContext = vi.fn();
@@ -68,8 +69,10 @@ vi.mock("./store.js", () => ({
   resourceListOrganization: (...args: any[]) =>
     mockResourceListOrganization(...args),
   resourceMove: (...args: any[]) => mockResourceMove(...args),
-  resourceMoveIfCurrent: (...args: unknown[]) =>
-    mockResourceMoveIfCurrent(...args),
+  resourceMoveSkillIfCurrent: (...args: unknown[]) =>
+    mockResourceMoveSkillIfCurrent(...args),
+  resourceDeleteSkillIfCurrent: (...args: unknown[]) =>
+    mockResourceDeleteSkillIfCurrent(...args),
   resourceStoredPathsTaken: (...args: unknown[]) =>
     mockResourceStoredPathsTaken(...args),
   resourceStoredSpellings: async () => [],
@@ -208,7 +211,8 @@ describe("resource handlers", () => {
     mockResourcePutIfCurrent.mockReset().mockResolvedValue(null);
     mockResourcePutIfSnapshot.mockReset().mockResolvedValue(null);
     mockResourceDeleteIfCurrent.mockResolvedValue(true);
-    mockResourceMoveIfCurrent.mockReset();
+    mockResourceMoveSkillIfCurrent.mockReset();
+    mockResourceDeleteSkillIfCurrent.mockReset();
     mockCanWriteLocalWorkspaceResourcePath.mockResolvedValue(false);
     mockIsLocalWorkspaceResourceId.mockReturnValue(false);
     mockIsLegacyOrganizationWorkspaceFile.mockReturnValue(false);
@@ -2685,27 +2689,83 @@ Legacy webhook.`,
         path: `trash/skills/${skill.id}/${skill.path}`,
       };
       mockResourceGet.mockResolvedValue(skill);
-      mockResourceMoveIfCurrent.mockResolvedValue(trashed);
+      mockResourceMoveSkillIfCurrent.mockResolvedValue(trashed);
 
       const event = { _params: { id: skill.id }, context: {} };
       await expect(
         handleDeleteResource({ ...event, _query: { trashSkill: "true" } }),
       ).resolves.toEqual({ ok: true });
-      expect(mockResourceMoveIfCurrent).toHaveBeenLastCalledWith(
+      expect(mockResourceMoveSkillIfCurrent).toHaveBeenLastCalledWith(
         skill,
         trashed.path,
+        { orgId: null },
       );
       expect(mockResourceDeleteIfCurrent).not.toHaveBeenCalled();
 
       mockResourceGet.mockResolvedValue(trashed);
-      mockResourceMoveIfCurrent.mockResolvedValue(skill);
+      mockResourceMoveSkillIfCurrent.mockResolvedValue(skill);
       await expect(
         handleUpdateResource({ ...event, _body: { restoreSkill: true } }),
       ).resolves.toEqual(withRevision(skill));
-      expect(mockResourceMoveIfCurrent).toHaveBeenLastCalledWith(
+      expect(mockResourceMoveSkillIfCurrent).toHaveBeenLastCalledWith(
         trashed,
         skill.path,
+        { orgId: null },
       );
+    });
+
+    it("refuses to restore a whole deployment's skill for one organization", async () => {
+      mockGetOrgContext.mockResolvedValue({
+        email: "test@test.com",
+        orgId: "org-1",
+        orgName: "Org One",
+        role: "admin",
+      });
+      mockResourceGet.mockResolvedValue({
+        id: "skill-1",
+        path: "trash/skills/skill-1/skills/review/SKILL.md",
+        owner: "__shared__",
+        content: "Review the current task",
+        metadata: null,
+      });
+
+      await expect(
+        handleUpdateResource({
+          _params: { id: "skill-1" },
+          _body: { restoreSkill: true },
+          context: {},
+        }),
+      ).resolves.toEqual({
+        error:
+          "This is an inherited app default, so an organization can't restore it.",
+      });
+      expect(lastStatus).toBe(403);
+      expect(mockResourceMoveSkillIfCurrent).not.toHaveBeenCalled();
+    });
+
+    it("deletes a skill with its folder only when asked to", async () => {
+      const skill = {
+        id: "skill-1",
+        path: "skills/review/SKILL.md",
+        owner: "test@test.com",
+        content: "Review the current task",
+        metadata: null,
+      };
+      mockResourceGet.mockResolvedValue(skill);
+      mockResourceDeleteSkillIfCurrent.mockResolvedValue(true);
+      const event = { _params: { id: skill.id }, context: {} };
+
+      await expect(
+        handleDeleteResource({ ...event, _query: { skillFolder: "true" } }),
+      ).resolves.toEqual({ ok: true });
+      expect(mockResourceDeleteSkillIfCurrent).toHaveBeenCalledWith(skill, {
+        orgId: null,
+      });
+      expect(mockResourceDeleteIfCurrent).not.toHaveBeenCalled();
+
+      await handleDeleteResource(event);
+      expect(mockResourceDeleteIfCurrent).toHaveBeenCalledWith(skill);
+      expect(mockResourceDeleteSkillIfCurrent).toHaveBeenCalledTimes(1);
     });
 
     it("deletes resource and returns ok", async () => {

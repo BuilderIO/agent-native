@@ -32,10 +32,6 @@ vi.mock("isbot", () => ({
   isbot: () => false,
 }));
 
-vi.mock("./analytics.js", () => ({
-  wrapWithAnalytics: (body: ReadableStream<Uint8Array>) => body,
-}));
-
 function renderedElement() {
   return mocks.renderToReadableStream.mock.calls.at(-1)?.[0] as
     | ReactElement<{
@@ -67,8 +63,10 @@ const DOCUMENT_CHUNKS = [
   'ad><link rel="modulepreload" href="/assets/root.js"><link rel="stylesheet" href="/assets/app.css"></head><body><script data-agent-native-session-bootstrap="1"></script><script type="module" src="/assets/entry.js"></script></body></html>',
 ];
 
-async function renderDocument() {
-  const handler = createDocumentRequestHandler(() => null);
+async function renderDocument(
+  options?: Parameters<typeof createDocumentRequestHandler>[1],
+) {
+  const handler = createDocumentRequestHandler(() => null, options);
   const response = await handler(
     new Request("https://dispatch.test/overview"),
     200,
@@ -83,6 +81,33 @@ describe("createDocumentRequestHandler", () => {
   beforeEach(() => {
     mocks.renderToReadableStream.mockClear();
   });
+
+  it.each([
+    { options: undefined, included: true },
+    { options: {}, included: true },
+    {
+      options: { includeAnalytics: (path: string) => path === "/overview" },
+      included: true,
+    },
+    {
+      options: { includeAnalytics: (path: string) => path !== "/overview" },
+      included: false,
+    },
+  ])(
+    "includes configured analytics by default and honors the app's path filter ($#)",
+    async ({ options, included }) => {
+      vi.stubEnv("GTM_CONTAINER_ID", "GTM-TEST");
+      try {
+        mocks.renderToReadableStream.mockImplementationOnce(async () =>
+          streamOf(...DOCUMENT_CHUNKS),
+        );
+        const html = await renderDocument(options);
+        expect(html.includes("googletagmanager.com/gtm.js")).toBe(included);
+      } finally {
+        vi.unstubAllEnvs();
+      }
+    },
+  );
 
   it("renders with the ServerRouter supplied by the app entry", async () => {
     function AppServerRouter() {

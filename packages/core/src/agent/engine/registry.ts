@@ -7,6 +7,12 @@ import {
 } from "../../credentials/index.js";
 import { isBlockedExtensionUrlWithDns } from "../../extensions/url-safety.js";
 import {
+  resolveAnStudioChatIdentity,
+  tagAnStudioChatEngine,
+  isAnStudioChatEngine,
+  type AnStudioChatIdentity,
+} from "../../server/an-studio-service-account.js";
+import {
   BUILDER_OAUTH_SCOPE,
   hasBuilderOAuthSession,
   resolveBuilderOAuthRequestAccess,
@@ -83,6 +89,7 @@ export interface AgentEngineEntry {
   defaultModel: string;
   supportedModels: readonly string[];
   acceptsCustomModels?: boolean;
+  keepsUnlistedModels?: boolean;
   requiredEnvVars: string[];
   alternateRequiredEnvVars?: AgentEngineEnvCredentialSet[];
   create(config: Record<string, unknown>): AgentEngine;
@@ -231,6 +238,7 @@ type ModelResolvableEngine = Pick<
   | "supportedModels"
   | "acceptsCustomModels"
   | "preserveCustomModels"
+  | "keepsUnlistedModels"
 >;
 
 function resolveModelHintForEngine(
@@ -843,7 +851,7 @@ async function builderOAuthLaneUsable(
   }
 }
 
-async function hasUsableBuilderConnection(
+export async function hasUsableBuilderConnection(
   identity?: BuilderCredentialLookupIdentity,
 ): Promise<boolean> {
   const oauthLane = await builderOAuthLaneUsable(identity);
@@ -917,6 +925,25 @@ async function chatGPTSubscriptionUsableForRequest(
   const email = identityUserEmail(identity);
   if (!email) return false;
   return hasChatGPTSubscriptionCredential(email);
+}
+
+export async function getChatGPTSubscriptionFallback(
+  identity?: BuilderCredentialLookupIdentity,
+): Promise<AgentEngineEntry | null> {
+  const context = getRequestContext();
+  if (context?.orgScope !== "personal" || context.isSyntheticTraffic === true) {
+    return null;
+  }
+  const entry = _registry.get(CHATGPT_SUBSCRIPTION_ENGINE_NAME);
+  const ownerEmail = getRequestUserEmail()?.trim();
+  if (
+    !entry ||
+    !ownerEmail ||
+    (identity && identityUserEmail(identity) !== ownerEmail)
+  ) {
+    return null;
+  }
+  return (await chatGPTSubscriptionUsableForRequest(identity)) ? entry : null;
 }
 
 /**
@@ -998,6 +1025,21 @@ function credentialOrgIdFor(
     !provenance.scopeId.startsWith("solo:")
     ? provenance.scopeId
     : undefined;
+}
+
+export function createAnStudioChatEngine(
+  identity: AnStudioChatIdentity,
+): AgentEngine {
+  const entry = _registry.get("builder");
+  if (!entry)
+    throw new Error("[agent-engine] Builder engine is not registered.");
+  const engine = entry.create({
+    credentials: { privateKey: null, publicKey: null },
+    anStudio: identity,
+  });
+  tagEngineCredentialOwner(engine, "builder");
+  tagAnStudioChatEngine(engine, identity);
+  return engine;
 }
 
 async function createEngineForEntry(
@@ -1317,6 +1359,7 @@ export async function isResolvedEngineUsableForRequest(
     credentialIdentity?: BuilderCredentialLookupIdentity;
   } = {},
 ): Promise<boolean> {
+  if (isAnStudioChatEngine(engine)) return true;
   const entry = _registry.get(engine.name);
   // Custom engines may have their own credential contract outside the core
   // registry metadata, so do not block them speculatively.
@@ -1432,6 +1475,9 @@ export async function resolveEngine(
     }
     return engineOption as AgentEngine;
   }
+
+  const anStudio = await resolveAnStudioChatIdentity();
+  if (anStudio) return createAnStudioChatEngine(anStudio);
 
   if (
     engineOption &&
@@ -1584,14 +1630,16 @@ export async function resolveEngine(
     );
   }
 
-  const anthropicEntry = _registry.get("anthropic");
-  if (!anthropicEntry) {
+  const fallback =
+    (!apiKey && (await getChatGPTSubscriptionFallback(credentialIdentity))) ||
+    _registry.get("anthropic");
+  if (!fallback) {
     throw new Error(
       "[agent-engine] Default Anthropic engine is not registered. Did builtin.ts fail to load?",
     );
   }
   return await createEngineForEntry(
-    anthropicEntry,
+    fallback,
     apiKey,
     undefined,
     "automatic",

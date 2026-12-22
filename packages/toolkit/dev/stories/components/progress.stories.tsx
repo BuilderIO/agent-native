@@ -93,12 +93,9 @@ export const States: Story = {
         <ProgressLabel>Waiting</ProgressLabel>
       </Progress>
       {progressProps.radius.values.map((radius) => (
-        <Progress
-          key={radius}
-          value={60}
-          radius={radius}
-          aria-label={`Radius ${radius}`}
-        />
+        <Progress key={radius} value={60} radius={radius}>
+          <ProgressLabel>Radius {radius}</ProgressLabel>
+        </Progress>
       ))}
     </div>
   ),
@@ -142,7 +139,11 @@ export const NarrowPanel: Story = {
   render: (args) => (
     <div style={{ inlineSize: 128 }}>
       <Progress {...args} value={63}>
-        <ProgressLabel>HomepageHero@3x.avif</ProgressLabel>
+        <ProgressLabel>
+          HomepageHero
+          <wbr />
+          @3x.avif
+        </ProgressLabel>
         <ProgressValue />
       </Progress>
     </div>

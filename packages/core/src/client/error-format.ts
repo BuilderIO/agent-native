@@ -14,6 +14,7 @@ import {
   isContextOverflowMessage,
   isProviderTokenRateLimitMessage,
   isRejectedRequestErrorCode,
+  isStudioLimitMessage,
   PROVIDER_TRANSIENT_REJECTION_ERROR_CODE,
 } from "../agent/engine/error-detail.js";
 import {
@@ -90,6 +91,8 @@ const CREDITS_LIMIT_REACHED_MESSAGE = "You've reached your AI credits limit.";
 const ATTACHMENT_PASSWORD_PROTECTED_MESSAGE =
   "This PDF is password-protected, so it can't be read. Remove the password protection or paste the relevant text, then retry.";
 const INVALID_ATTACHMENT_MESSAGE =
+  "The model provider couldn't read this attachment. For images, use a smaller PNG, JPEG, GIF, or WebP; for documents, use a supported format or paste the relevant text. If it's a URL, make sure it's publicly accessible and hasn't expired, then attach it again.";
+const LEGACY_INVALID_ATTACHMENT_MESSAGE =
   "The model provider rejected this attachment's format or size. For images, export a smaller PNG, JPEG, GIF, or WebP; for documents, use a supported file format or paste the relevant text, then attach it again.";
 const MALFORMED_REQUEST_ATTACHMENT_MESSAGE =
   "The model rejected an attached file, so this message was never sent. Remove the attachment and retry — a PDF, a plain-text file, or a JPEG, PNG, GIF, or WebP image is read directly; other formats have to be uploaded and linked instead.";
@@ -157,7 +160,9 @@ export interface NormalizedChatError {
 }
 
 function isServerChosenVisitorMessage(text: string): boolean {
-  return text === GATEWAY_UNAVAILABLE_VISITOR_MESSAGE;
+  return (
+    text === GATEWAY_UNAVAILABLE_VISITOR_MESSAGE || isStudioLimitMessage(text)
+  );
 }
 
 type ErrorTranslate = (
@@ -179,6 +184,10 @@ const KNOWN_CHAT_ERROR_KEYS = new Map<string, string>([
     "agentChat.errorMessages.attachmentPasswordProtected",
   ],
   [INVALID_ATTACHMENT_MESSAGE, "agentChat.errorMessages.invalidAttachment"],
+  [
+    LEGACY_INVALID_ATTACHMENT_MESSAGE,
+    "agentChat.errorMessages.invalidAttachment",
+  ],
   [CHAT_REQUEST_TOO_LARGE_MESSAGE, "agentChat.errorMessages.requestTooLarge"],
   [
     CHAT_CAPABILITY_UNAVAILABLE_MESSAGE,
@@ -326,8 +335,12 @@ function normalizeErrorCode(errorCode?: string): string {
     .toLowerCase();
 }
 
+const GATEWAY_OWN_LIMIT_PATTERN =
+  /gateway request cap|concurrent gateway requests/i;
+
 function isProviderRateLimit(text: string, errorCode?: string): boolean {
   const code = normalizeErrorCode(errorCode);
+  if (GATEWAY_OWN_LIMIT_PATTERN.test(text)) return false;
   return (
     code === "provider_rate_limited" ||
     code === "http_429" ||
@@ -536,6 +549,10 @@ export function normalizeChatError(
       message: PROVIDER_TRANSIENT_REJECTION_MESSAGE,
       details: text,
     };
+  }
+
+  if (code === "an_studio_limit_reached") {
+    return { message: text };
   }
 
   if (

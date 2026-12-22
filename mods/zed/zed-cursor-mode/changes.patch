@@ -1,0 +1,65 @@
+diff --git a/config/settings.json b/config/settings.json
+new file mode 100644
+--- /dev/null
++++ b/config/settings.json
+@@ -0,0 +1,31 @@
++{
++  "base_keymap": "VSCode",
++  "theme": {
++    "mode": "system",
++    "dark": "Cursor Dark Midnight",
++    "light": "Cursor Light"
++  },
++  "ui_font_size": 13,
++  "buffer_font_size": 13.5,
++  "buffer_line_height": { "custom": 1.55 },
++  "tabs": {
++    "file_icons": true,
++    "git_status": true,
++    "show_diagnostics": "errors"
++  },
++  "tab_bar": { "show_nav_history_buttons": false },
++  "toolbar": {
++    "breadcrumbs": true,
++    "quick_actions": false,
++    "selections_menu": false
++  },
++  "indent_guides": { "enabled": true, "coloring": "fixed" },
++  "scrollbar": { "show": "auto" },
++  "minimap": { "show": "never" },
++  "project_panel": { "dock": "left" },
++  "agent": { "dock": "right" },
++  "title_bar": {
++    "show_branch_icon": true,
++    "show_onboarding_banner": false
++  }
++}
+diff --git a/config/keymap.json b/config/keymap.json
+new file mode 100644
+--- /dev/null
++++ b/config/keymap.json
+@@ -0,0 +1,24 @@
++[
++  {
++    "bindings": { "cmd-shift-p": "command_palette::Toggle" }
++  },
++  {
++    "bindings": { "cmd-p": "file_finder::Toggle" }
++  },
++  {
++    "bindings": { "cmd-b": "workspace::ToggleLeftDock" }
++  },
++  {
++    "bindings": { "cmd-j": "workspace::ToggleBottomDock" }
++  },
++  {
++    "bindings": { "cmd-l": "agent::ToggleFocus" }
++  },
++  {
++    "bindings": { "cmd-i": "agent::ToggleFocus" }
++  },
++  {
++    "context": "Editor || Terminal",
++    "bindings": { "cmd-k": "assistant::InlineAssist" }
++  }
++]

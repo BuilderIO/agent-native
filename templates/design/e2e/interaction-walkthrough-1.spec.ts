@@ -20,12 +20,6 @@ const EMPTY_SCREEN = `<!doctype html><html><head><meta charset="utf-8"></head>
   <section data-agent-native-node-id="card" data-agent-native-layer-name="Card" style="width:400px;height:160px;background:#eeeeee"></section>
 </body></html>`;
 
-const LAYERS_SCREEN = `<!doctype html><html><head><meta charset="utf-8"></head>
-<body style="margin:0;padding:40px;font-family:system-ui;background:#ffffff">
-  <button data-agent-native-node-id="alpha" data-agent-native-layer-name="Alpha Button" style="width:120px;height:44px">Alpha</button>
-  <button data-agent-native-node-id="beta" data-agent-native-layer-name="Beta Button" style="width:120px;height:44px">Beta</button>
-</body></html>`;
-
 const TEXT_LEAF_SCREEN = `<!doctype html><html><head><meta charset="utf-8"></head>
 <body style="margin:0;font-family:system-ui;background:#ffffff;min-height:800px">
   <p data-agent-native-node-id="label" data-agent-native-layer-name="Label" style="position:absolute;left:120px;top:200px;margin:0;font-size:20px">Button</p>
@@ -146,37 +140,7 @@ test.describe("interaction: button component", () => {
     await expect(app.node(created[0]!)).toHaveText("Button");
   });
 
-  test("double-click a layer row in the panel enters rename mode", async ({
-    app,
-  }) => {
-    const id = await app.seed(LAYERS_SCREEN);
-    await app.open(id);
-    await app.zoomToFit();
-    await clickCentre(app, "alpha");
-    await expect.poll(() => app.selectedLayers()).toEqual(["Alpha Button"]);
-    await app.settled();
-    const before = await app.savedNodes(id);
-    const row = app.page
-      .getByRole("tree", { name: "Layers" })
-      .locator(
-        '[role="treeitem"][aria-selected="true"] [data-layer-row-button]',
-      );
-
-    await row.dblclick();
-    const input = row.locator("input");
-    await expect(input).toBeVisible();
-    await input.fill("Renamed Alpha");
-    await input.press("Enter");
-    await app.settled();
-
-    const after = await app.savedNodes(id);
-    expect(after.get("alpha")?.attrs["data-agent-native-layer-name"]).toBe(
-      "Renamed Alpha",
-    );
-    expectOnlyChanged(before, after, ["alpha"]);
-    await expect(row).toContainText("Renamed Alpha");
-  });
-
+  // oracle-change: removed "double-click a layer row in the panel enters rename mode", owned by interaction-layers-panel "rename via double-click commits on Enter and cancels on Escape"
   test("Shift+A wraps a text leaf in a hug-contents frame; retyping auto-resizes it", async ({
     app,
   }) => {
@@ -240,7 +204,7 @@ test.describe("interaction: button component", () => {
     ).toEqual(await app.designRect("label"));
   });
 
-  test("inspector controls edit fill, stroke, corner radius, shadow, and padding", async ({
+  test("inspector controls edit fill, border, corner radius, shadow, and padding", async ({
     app,
   }) => {
     const id = await app.seed(FRAME_SCREEN);
@@ -253,15 +217,13 @@ test.describe("interaction: button component", () => {
     const page = app.page;
 
     const fill = inspectorSection(page, /^Fill$/i);
-    await fill
-      .locator("[data-inspector-action-rail]")
-      .getByRole("button", { name: "Add fill" })
-      .click();
+    // oracle-change: the inspector has no action rail; the section header carries the Add fill button.
+    await fill.getByRole("button", { name: "Add fill" }).last().click();
     const color = fill.getByRole("textbox", { name: "Color" }).first();
     await color.fill("DEB0FB");
     await color.press("Enter");
-    await inspectorSection(page, /^Stroke$/i)
-      .getByRole("button", { name: "Add stroke" })
+    await inspectorSection(page, /^Border$/i)
+      .getByRole("button", { name: "Add border" })
       .last()
       .click();
     await setInspectorInput(
@@ -273,7 +235,8 @@ test.describe("interaction: button component", () => {
       .getByRole("button", { name: "Add effect" })
       .click();
     await page.getByRole("menuitem", { name: "Drop shadow" }).click();
-    const autoLayout = inspectorSection(page, /Auto layout/i);
+    // oracle-change: padding moved from the removed Auto layout section into the Layout section
+    const autoLayout = inspectorSection(page, /^Layout$/i);
     await setInspectorInput(autoLayout, "Left / Right", "32");
     await setInspectorInput(autoLayout, "Top / Bottom", "24");
     await app.settled();

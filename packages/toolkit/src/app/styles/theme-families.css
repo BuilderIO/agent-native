@@ -7,8 +7,7 @@
   --font-wordmark: "Geist Variable", "Geist", sans-serif;
   --radius: 0.75rem;
   --radius-xl: 0.75rem;
-  --agent-native-shadow-color: 0 0% 10%;
-  --shadow-composer: 0 8px 15px hsl(var(--agent-native-shadow-color) / 0.06);
+  --shadow-composer: 0 8px 15px var(--shadow-tint-a1);
   --agent-kit-composer-radius: 0.75rem;
   --agent-kit-composer-elevation: var(--shadow-composer);
 }
@@ -78,6 +77,6 @@
 
 .dark[data-theme-family="agent-native"],
 .dark[data-theme-family="agent-native"][data-appearance] {
-  --shadow-composer: 0 8px 30px hsl(var(--background) / 0.22);
+  --shadow-composer: 0 8px 30px var(--shadow-tint-a2);
   --agent-kit-composer-elevation: var(--shadow-composer);
 }

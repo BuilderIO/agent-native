@@ -1,0 +1,81 @@
+/*
+ * Part: image-panel
+ *
+ *   <div class="image-panel" [data-radius] [data-dragging] [data-loading]
+ *        [data-disabled] [data-filled]>
+ *     <div class="image-panel-image">          the chosen image, when there is one
+ *     <div class="image-panel-actions">        the upload and make buttons, Buttons
+ *
+ * A dashed drop zone that fills the room it is given. Buttons sit centered at
+ * the control grid's width; a dragged file turns the border solid and the
+ * ground sunken.
+ */
+
+@layer components {
+  .image-panel {
+    position: relative;
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    min-height: calc(12 * var(--space-2));
+    padding: var(--space-3);
+    overflow: hidden;
+    border: 1px dashed var(--line-strong);
+    border-radius: calc(var(--shape-control) * var(--corner-scale, 1));
+    corner-shape: var(--corner-shape, round);
+    background: var(--surface-sunken);
+  }
+
+  .image-panel[data-dragging] {
+    border-style: solid;
+    border-color: var(--line-focus);
+    background: var(--accent-a3);
+  }
+
+  .image-panel-image {
+    position: absolute;
+    inset: 0;
+    background-color: var(--surface-sunken);
+    background-image: var(--image-panel-src, none);
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+  }
+
+  .image-panel[data-fit="fit"] .image-panel-image {
+    background-size: contain;
+  }
+
+  .image-panel[data-fit="tile"] .image-panel-image {
+    background-position: top left;
+    background-repeat: repeat;
+    background-size: auto;
+  }
+
+  .image-panel-actions {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    min-width: calc(14 * var(--space-1));
+  }
+
+  .image-panel[data-filled] .image-panel-actions {
+    margin-top: auto;
+    padding: var(--space-2);
+    border-radius: calc(
+      var(--shape-control) * var(--corner-scale, 1) + var(--space-2)
+    );
+    background-color: var(--surface-raised);
+    box-shadow: var(--shadow-2);
+  }
+
+  @media (forced-colors: active) {
+    .image-panel {
+      forced-color-adjust: none;
+      border-color: ButtonText;
+    }
+  }
+}

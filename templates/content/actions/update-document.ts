@@ -31,6 +31,7 @@ import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
 import { commitCanonicalDocumentBodyMutation } from "../server/lib/canonical-document-body-mutation.js";
+import { connectWikiLinksTo } from "../server/lib/connect-wiki-links.js";
 import {
   documentEditAttribution,
   requireDocumentRequestActor,
@@ -2144,6 +2145,13 @@ const updateDocumentAction = defineAction({
             artifactType: "document",
             artifactId: id,
             ...creativeContext,
+          });
+        }
+        if (titleChanged) {
+          await connectWikiLinksTo({
+            ctx,
+            spaceId: existing.spaceId ?? null,
+            documentIds: [id],
           });
         }
         resolvingDocumentAccess = true;

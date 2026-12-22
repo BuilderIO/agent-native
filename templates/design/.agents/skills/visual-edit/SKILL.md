@@ -57,6 +57,8 @@ handlers (stable first, `launch.desktopProtocol`); browsers cannot. `dispatched`
 `desktop-not-detected`, `blocked`, or `failed` require browser fallback.
 These URLs transfer no capability; account editing needs sign-in and a paired bridge.
 
+Pass `pageId` (from `list-design-pages`) to place the localhost frames on a page other than the first; the same `pageId` is used to navigate there.
+
 **Copy prompt** hands edits to the coding agent. `openUrl` is read-only.
 Inline hosts use WebMCP at `https://design.agent-native.com/visual-edit`
 without a connector. VS Code uses its webview; other hosts use authenticated

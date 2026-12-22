@@ -1,7 +1,7 @@
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import { sourceContentHash } from "@shared/source-workspace";
 import type { QueryClient } from "@tanstack/react-query";
 import type { RefObject } from "react";
-import { toast } from "sonner";
 import * as Y from "yjs";
 
 import { isShaderWriteInFlight } from "@/components/design/shader-source-coordination";
@@ -159,7 +159,9 @@ export function runApplyFileContentUpdate(
 ): ApplyFileContentUpdateResult {
   if (!canEditDesignRef.current) return { status: "refused" };
   if (isShaderWriteInFlight(fileId) && !options.shaderWriteCompletion) {
-    toast.error(t("designEditor.toasts.saveConflict"), {
+    toast.add({
+      type: "error",
+      title: t("designEditor.toasts.saveConflict"),
       id: `design-source-shader-conflict:${fileId}`,
     });
     return { status: "refused" };
@@ -170,7 +172,7 @@ export function runApplyFileContentUpdate(
   const previousFile = files.find((file) => file.id === fileId);
   // A file in `files` has its body; dependency loading must not block edits.
   if (!previousFile || previousFile.sourceState === "error") {
-    toast.error(t("designEditor.sourceLoadFailed"));
+    toast.add({ type: "error", title: t("designEditor.sourceLoadFailed") });
     return { status: "refused" };
   }
   const previousContent =
@@ -185,7 +187,9 @@ export function runApplyFileContentUpdate(
       fileType: previousFile?.fileType,
     });
   } catch (error) {
-    toast.error(designSaveErrorMessage(error) ?? t("common.genericError"), {
+    toast.add({
+      type: "error",
+      title: designSaveErrorMessage(error) ?? t("common.genericError"),
       id: `design-source-integrity:${fileId}`,
     });
     return { status: "refused" };

@@ -20,6 +20,7 @@ const REPO_ROOT = path.resolve(
 );
 
 const LEGACY_TITLE_SCAN_MAX_PAGES = 5;
+const SWEEP_MAX_PAGES = 5;
 
 export function parseNetlifyDeployIdFromPreviewUrl(url: string): string | null {
   const match = /^https:\/\/([0-9a-f]+)--/i.exec(url.trim());
@@ -347,18 +348,74 @@ export async function deactivateGithubPreviewDeployments(input: {
   }
 }
 
-async function main(): Promise<void> {
-  const prNumberRaw = argumentValue("--pr");
-  if (!prNumberRaw) {
-    throw new Error(
-      "Usage: cleanup-netlify-pr-previews.ts --pr <number> [--site <name>]",
-    );
-  }
-  const prNumber = Number(prNumberRaw);
-  if (!Number.isInteger(prNumber) || prNumber <= 0) {
-    throw new Error(`Invalid PR number: ${prNumberRaw}`);
-  }
+type CleanupContext = {
+  authToken: string;
+  githubToken: string;
+  owner: string;
+  repo: string;
+  siteNames: readonly string[];
+  sites: ProductionSites;
+};
 
+/** PR numbers that still have a GitHub Actions preview deploy among these Netlify deploys. */
+export function previewPullRequestNumbers(
+  deploys: readonly Pick<NetlifyDeploy, "branch" | "title">[],
+): number[] {
+  const numbers = new Set<number>();
+  for (const deploy of deploys) {
+    const match = /^pr-(\d+)$/.exec(deploy.branch ?? "");
+    if (!match) continue;
+    const prNumber = Number(match[1]);
+    if ((deploy.title ?? "").startsWith(previewDeployTitlePrefix(prNumber)))
+      numbers.add(prNumber);
+  }
+  return [...numbers].sort((a, b) => a - b);
+}
+
+async function sweepClosedPullRequests(
+  context: CleanupContext,
+  maxPages: number,
+): Promise<void> {
+  const deploys: NetlifyDeploy[] = [];
+  for (const siteName of context.siteNames) {
+    const site = context.sites[siteName];
+    if (!site?.siteId) continue;
+    for (let page = 1; page <= maxPages; page += 1) {
+      const pageDeploys = await listNetlifyDeploys({
+        authToken: context.authToken,
+        page,
+        siteId: site.siteId,
+      });
+      deploys.push(...pageDeploys);
+      if (pageDeploys.length < 100) break;
+    }
+  }
+  const candidates = previewPullRequestNumbers(deploys);
+  const closed: number[] = [];
+  for (const prNumber of candidates) {
+    const response = await githubRequest(
+      `/repos/${context.owner}/${context.repo}/pulls/${prNumber}`,
+      context.githubToken,
+    );
+    const pull = (await response.json()) as { state: string };
+    if (pull.state === "closed") closed.push(prNumber);
+  }
+  console.log(
+    `Found previews for ${candidates.length} PR(s); ${closed.length} closed: ${closed.join(", ") || "none"}.`,
+  );
+  const errors: unknown[] = [];
+  for (const prNumber of closed) {
+    try {
+      await cleanupPullRequestPreviews(context, prNumber);
+    } catch (error) {
+      errors.push(error);
+    }
+  }
+  if (errors.length)
+    throw new AggregateError(errors, "Closed PR preview sweep failed.");
+}
+
+async function main(): Promise<void> {
   const authToken = process.env.NETLIFY_AUTH_TOKEN;
   if (!authToken) {
     throw new Error("NETLIFY_AUTH_TOKEN is required.");
@@ -371,9 +428,36 @@ async function main(): Promise<void> {
   if (!owner || !repo) {
     throw new Error("GITHUB_REPOSITORY must be set to owner/repo.");
   }
+  const context: CleanupContext = {
+    authToken,
+    githubToken,
+    owner,
+    repo,
+    siteNames: cleanupSiteNames(argumentValue("--site")),
+    sites: readProductionSites(),
+  };
 
-  const sites = readProductionSites();
-  const siteNames = cleanupSiteNames(argumentValue("--site"));
+  if (process.argv.includes("--sweep-closed")) {
+    await sweepClosedPullRequests(context, SWEEP_MAX_PAGES);
+    return;
+  }
+  const prNumberRaw = argumentValue("--pr");
+  if (!prNumberRaw) {
+    throw new Error(
+      "Usage: cleanup-netlify-pr-previews.ts (--pr <number> | --sweep-closed) [--site <name>]",
+    );
+  }
+  const prNumber = Number(prNumberRaw);
+  if (!Number.isInteger(prNumber) || prNumber <= 0) {
+    throw new Error(`Invalid PR number: ${prNumberRaw}`);
+  }
+  await cleanupPullRequestPreviews(context, prNumber);
+}
+
+async function cleanupPullRequestPreviews(
+  { authToken, githubToken, owner, repo, siteNames, sites }: CleanupContext,
+  prNumber: number,
+): Promise<void> {
   const titlePrefix = previewDeployTitlePrefix(prNumber);
 
   const githubTargets = await collectTargetsFromGithubDeployments({

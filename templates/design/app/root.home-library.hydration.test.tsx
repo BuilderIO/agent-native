@@ -11,8 +11,8 @@ vi.mock("@agent-native/toolkit/app/providers", () => ({
     clientOnlyFallback,
 }));
 
-vi.mock("@/components/ui/toolkit-provider", () => ({
-  AppToolkitProvider: ({ children }: { children: ReactNode }) => children,
+vi.mock("@agent-native/toolkit/provider", () => ({
+  ToolkitProvider: ({ children }: { children: ReactNode }) => children,
 }));
 
 // The real module imports a build-generated worker bundle that a fresh checkout

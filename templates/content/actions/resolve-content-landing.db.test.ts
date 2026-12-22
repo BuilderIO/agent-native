@@ -38,6 +38,7 @@ let schema: Schema;
 let provisionContentSpaces: typeof import("./_content-spaces.js").provisionContentSpaces;
 let createContentSpaceAction: typeof import("./create-content-space.js").default;
 let createDocumentAction: typeof import("./create-document.js").default;
+let createContentDatabaseAction: typeof import("./create-content-database.js").default;
 let resolveContentLandingAction: typeof import("./resolve-content-landing.js").default;
 
 beforeAll(async () => {
@@ -49,6 +50,8 @@ beforeAll(async () => {
   createContentSpaceAction = (await import("./create-content-space.js"))
     .default;
   createDocumentAction = (await import("./create-document.js")).default;
+  createContentDatabaseAction = (await import("./create-content-database.js"))
+    .default;
   resolveContentLandingAction = (await import("./resolve-content-landing.js"))
     .default;
   const plugin = (await import("../server/plugins/db.js")).default;
@@ -66,6 +69,30 @@ beforeAll(async () => {
 afterAll(() => {
   rmSync(TEST_DB_PATH, { force: true, recursive: true });
 });
+
+async function createPersonalCollection(userEmail: string) {
+  return runWithRequestContext({ userEmail }, async () => {
+    await provisionContentSpaces(getDb(), userEmail);
+    const created = await createContentDatabaseAction.run({
+      title: "Saved collection",
+    } as Parameters<typeof createContentDatabaseAction.run>[0]);
+    const databaseId = created.database.id as string;
+    const documentId = created.database.documentId as string;
+    await getDb()
+      .update(schema.contentDatabases)
+      .set({
+        viewConfigJson: JSON.stringify({
+          activeViewId: "table",
+          views: [
+            { id: "table", name: "Table", type: "table" },
+            { id: "board", name: "Board", type: "board" },
+          ],
+        }),
+      })
+      .where(eq(schema.contentDatabases.id, databaseId));
+    return { databaseId, documentId };
+  });
+}
 
 async function createPersonalDocument(userEmail: string, id: string) {
   const provisioned = await runWithRequestContext({ userEmail }, () =>
@@ -276,6 +303,70 @@ describe("resolve-content-landing", () => {
 
     const result = await runWithRequestContext({ userEmail }, async () => {
       await writeAppState(CONTENT_LAST_LOCATION_STATE_KEY, { documentId });
+      return resolveContentLandingAction.run({});
+    });
+
+    expect(result).toEqual({
+      documentId,
+      resolution: "restored",
+      account: { email: userEmail, orgId: null },
+    });
+  });
+
+  it("restores the saved collection view at /home", async () => {
+    const userEmail = "landing-saved-view@example.com";
+    const collection = await createPersonalCollection(userEmail);
+
+    const result = await runWithRequestContext({ userEmail }, async () => {
+      await writeAppState(CONTENT_LAST_LOCATION_STATE_KEY, {
+        documentId: collection.documentId,
+        databaseId: collection.databaseId,
+        viewId: "board",
+      });
+      return resolveContentLandingAction.run({});
+    });
+
+    expect(result).toEqual({
+      documentId: collection.documentId,
+      databaseId: collection.databaseId,
+      viewId: "board",
+      resolution: "restored",
+      account: { email: userEmail, orgId: null },
+    });
+  });
+
+  it("leaves a deleted saved view out at /home", async () => {
+    const userEmail = "landing-deleted-view@example.com";
+    const collection = await createPersonalCollection(userEmail);
+
+    const result = await runWithRequestContext({ userEmail }, async () => {
+      await writeAppState(CONTENT_LAST_LOCATION_STATE_KEY, {
+        documentId: collection.documentId,
+        databaseId: collection.databaseId,
+        viewId: "deleted-view",
+      });
+      return resolveContentLandingAction.run({});
+    });
+
+    expect(result).toEqual({
+      documentId: collection.documentId,
+      databaseId: collection.databaseId,
+      resolution: "restored",
+      account: { email: userEmail, orgId: null },
+    });
+  });
+
+  it("restores the saved page at /home when its saved collection is gone", async () => {
+    const userEmail = "landing-missing-collection@example.com";
+    const documentId = "landing-missing-collection-document";
+    await createPersonalDocument(userEmail, documentId);
+
+    const result = await runWithRequestContext({ userEmail }, async () => {
+      await writeAppState(CONTENT_LAST_LOCATION_STATE_KEY, {
+        documentId,
+        databaseId: "missing-database",
+        viewId: "board",
+      });
       return resolveContentLandingAction.run({});
     });
 

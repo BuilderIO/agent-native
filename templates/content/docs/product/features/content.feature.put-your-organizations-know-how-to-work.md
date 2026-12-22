@@ -21,7 +21,7 @@ enhancing_capabilities:
 increments: []
 feature_proof: null
 publicness: "public"
-last_reviewed: "2026-07-29"
+last_reviewed: "2026-12-01"
 ---
 
 # Feature 15: Put your organization's know-how to work

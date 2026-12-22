@@ -123,6 +123,7 @@ export function requestInteractCapture(
   mode: InteractCaptureMode,
   options: {
     inlineResources?: boolean;
+    codeLocations?: boolean;
     timeoutMs?: number;
     windowRef?: Pick<Window, "addEventListener" | "removeEventListener">;
   } = {},
@@ -164,6 +165,7 @@ export function requestInteractCapture(
         requestId,
         mode,
         ...(inlineResources ? { inlineResources: true } : {}),
+        ...(options.codeLocations ? { codeLocations: true } : {}),
       })
     ) {
       finish({ ok: false, reason: "snapshot-unavailable" });

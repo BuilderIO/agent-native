@@ -1,9 +1,7 @@
 import { useT } from "@agent-native/core/client/i18n";
+import { Button } from "@agent-native/toolkit/ui/base-ui/button";
 import { ChevronRightIcon } from "@radix-ui/react-icons";
 import { Fragment } from "react";
-
-import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
 
 import type { InteractPick } from "../domains/use-interact-capture";
 
@@ -23,7 +21,7 @@ export function InteractPickTag({
     <nav
       aria-label={t("designEditor.interactCapture.pickPath")}
       data-interact-pick-tag=""
-      className="pointer-events-auto fixed z-[65] flex max-w-[min(32rem,calc(100vw-2rem))] items-center overflow-hidden rounded-md border border-border bg-popover px-0.5 text-popover-foreground shadow-sm"
+      className="pointer-events-auto fixed z-[65] flex max-w-[min(32rem,calc(100vw-2rem))] items-center overflow-hidden rounded-popup border border-line bg-surface-raised px-1 text-fg shadow-elevation-2"
       style={{
         left: Math.max(8, pick.anchor.left),
         top: above
@@ -35,26 +33,18 @@ export function InteractPickTag({
       {pick.steps.map((step, index) => (
         <Fragment key={step.layerId}>
           {index > 0 ? (
-            <ChevronRightIcon
-              aria-hidden
-              className="size-3 shrink-0 text-muted-foreground"
-            />
+            <ChevronRightIcon aria-hidden className="shrink-0 text-fg-muted" />
           ) : null}
           <Button
             type="button"
             variant="ghost"
             size="sm"
+            color="gray"
+            highContrast={step.layerId === pick.activeLayerId}
             aria-current={
               step.layerId === pick.activeLayerId ? "true" : undefined
             }
-            className={cn(
-              // guard:allow-part-geometry breadcrumb steps in the pick path tag are 20px chips, smaller than any Button size
-              "h-5 min-w-0 truncate rounded-sm px-1.5 text-xs font-normal",
-              step.layerId === pick.activeLayerId
-                ? // guard:allow-part-geometry breadcrumb steps in the pick path tag are 20px chips, smaller than any Button size
-                  "font-medium text-foreground"
-                : "text-muted-foreground",
-            )}
+            className="min-w-0 truncate"
             onClick={() => onSelectStep(step.layerId)}
           >
             {step.label}

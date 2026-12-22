@@ -6,7 +6,7 @@ name: "Personal View state"
 user_promise: "A shared View remembers one private arrangement per person and supports named Only-me Views without copying records."
 primary_user_job: "Explore and remember a useful personal arrangement without changing the dependable View everyone else shares."
 kind: "surface"
-state: "approved_shape"
+state: "in_progress"
 publicness: "public"
 availability: "universal"
 dependencies: ["content.view.query", "content.share.views"]
@@ -20,9 +20,13 @@ proof_requirements:
     "Focused View Instance containing shared, personal, effective, and delta state for UI and agents",
     "Access isolation, link behavior, persistence, multi-device recovery, and no record copying",
   ]
-evidence: []
+evidence:
+  [
+    "../../../actions/update-content-database-personal-view.test.ts",
+    "../../../actions/content-database-lifecycle.db.test.ts",
+  ]
 superseded_by: null
-last_reviewed: "2026-07-29"
+last_reviewed: "2026-12-01"
 ---
 
 # Personal View state
@@ -84,7 +88,9 @@ Given a focused View with temporary personal filters, when an agent is asked abo
 
 ## Current evidence
 
-Existing View controls and application-state patterns are useful substrate, but the complete unnamed persistence model, named Only-me Views, delta indication, scoped save/update actions, multi-device behavior, and agent-effective context are not proven. This Capability remains `approved_shape`.
+Each person's changes to a shared Collection View, such as filters, sorts, and the sidebar's order, are kept as personal overrides through a per-person Action. The toolbar marks them with a Not saved control offering Reset and Save for everyone, with an Undo toast, and deleting a Property drops it from everyone's personal overrides. Action tests cover grouped filter overrides, clearing, sidebar order, and pruning stale IDs.
+
+Missing: named Only-me Views, multi-device and agent-effective context proof, and scoped update Actions for every View setting. This Capability is `in_progress`.
 
 ## Proof plan
 

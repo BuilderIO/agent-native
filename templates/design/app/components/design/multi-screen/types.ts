@@ -7,6 +7,7 @@ import type {
 } from "@shared/canvas-math";
 import type { CodeLayerProjection, CodeLayerSource } from "@shared/code-layer";
 import type { LayoutGridById } from "@shared/layout-grid";
+import type { AppFramePreview } from "@shared/live-patch";
 import type { PenCuspLatch, PenPath } from "@shared/pen-path";
 import type { SourceNodeProvenance } from "@shared/preview-source-provenance";
 import type { VectorEndpointStyle } from "@shared/vector-endpoints";
@@ -172,6 +173,7 @@ export interface ScreenContentRenderOptions {
   onBootStart?: () => void;
   onBootReady?: () => void;
   onRuntimeReload?: () => void;
+  onReviewPanToReveal?: (overflow: { x: number; y: number }) => void;
   cacheKey?: string | number | null;
 }
 
@@ -181,6 +183,7 @@ export interface MultiScreenCanvasProps {
   onSourceDemandChange?: (demand: {
     pinned: readonly string[];
     preview: readonly string[];
+    inView: readonly string[];
   }) => void;
   onSourceRetry?: (screenId: string) => void;
   zoom: number;
@@ -193,6 +196,10 @@ export interface MultiScreenCanvasProps {
   lockedScreenIds?: ReadonlySet<string> | readonly string[];
   pendingReviewScreenIds?: ReadonlySet<string> | readonly string[];
   onReviewPendingScreen?: (screenId: string) => void;
+  appFrameLabels?: Record<string, AppFrameLabel>;
+  liveBuilding?: boolean;
+  liveFrameId?: string | null;
+  onEditLiveFrame?: () => void;
   interactMode?: boolean;
   interactScreenId?: string | null;
   focusedInteractViewport?: { width: number; height: number } | null;
@@ -761,39 +768,13 @@ export interface VectorEditOverlayState {
   onExit: () => void;
 }
 
-/**
- * On-canvas gradient editing handles (follow-up to IP21's
- * inspector-only `GradientEditor`). Supplied by the parent (DesignEditor)
- * whenever a fill's gradient tab is open in the inspector for a selected
- * board/draft primitive or screen frame this canvas renders chrome for; see
- * `GradientEditSessionTarget` in `inspector/GradientEditor.tsx` for the full
- * wiring contract both sides agree on. `frameOrDraftId` must match a
- * currently-selected draft primitive id or screen id for the overlay to
- * render — this component does not itself resolve "the selection", it only
- * draws chrome for whichever single selected frame/draft's id matches.
- *
- * Scope note: this renders in the *parent-DOM* chrome layer (same layer as
- * `SelectionBox`/`VectorEditOverlay`), so it only covers overview-canvas
- * board/draft primitives and screen-frame-level selections. Gradient handles
- * for elements *inside* a screen's iframe content are a separate follow-up
- * (an in-iframe bridge overlay, analogous to how `boardEditMode` element
- * selection already bridges into iframe content) — not implemented here.
- *
- * Linear-gradient only for now: `GradientEditor` also supports radial/
- * angular/diamond kinds, but this overlay only draws handles when `cssValue`
- * parses as `linear-gradient(...)`. Non-linear values (or values that fail
- * to parse) render nothing, matching the "no behavior change" contract for
- * every other unrecognized/absent target.
- */
 export interface GradientEditOverlayTarget {
   frameOrDraftId: string;
   cssValue: string;
   onChange: (nextCss: string, meta?: { phase: "preview" | "commit" }) => void;
 }
 
-export interface GradientLinePoint extends Point {
-  position: number;
-}
+export type { GradientLinePoint } from "./gradient-overlay-geometry";
 
 export type DraftPrimitiveKind =
   | "frame"
@@ -1125,6 +1106,12 @@ export type {
   RuntimeStructureInsertRequest,
   RuntimeStructureRollbackRequest,
 };
+
+export interface AppFrameLabel {
+  page: string;
+  stale?: boolean;
+  preview?: AppFramePreview;
+}
 
 export interface ResolvedScreenMetadata {
   source: ScreenSourceType;

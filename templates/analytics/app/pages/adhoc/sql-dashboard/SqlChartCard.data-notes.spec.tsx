@@ -2,6 +2,7 @@
 
 import { act, type ComponentProps } from "react";
 import { createRoot, type Root } from "react-dom/client";
+import { MemoryRouter } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({
@@ -111,7 +112,9 @@ describe("SqlChartCard data-note flag", () => {
             annotations={{}}
             dataNoteActions={dataNoteActions}
           >
-            <SqlChartCard panel={panel} onRemove={() => {}} {...range} />
+            <MemoryRouter>
+              <SqlChartCard panel={panel} onRemove={() => {}} {...range} />
+            </MemoryRouter>
           </DashboardAnnotationsProvider>
         </TooltipProvider>,
       );

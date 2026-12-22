@@ -116,7 +116,7 @@ function layerRowButton(page: Page, name: string): Locator {
 
 function layerRow(page: Page, name: string): Locator {
   return layerRowButton(page, name).locator(
-    'xpath=ancestor::*[@role="treeitem"][1]',
+    'xpath=ancestor-or-self::*[@role="treeitem"][1]',
   );
 }
 
@@ -127,10 +127,8 @@ async function layerChildNames(page: Page, parentName: string) {
     .evaluateAll((elements) =>
       elements.map((element) => ({
         level: Number(element.getAttribute("aria-level")),
-        name:
-          element
-            .querySelector("[data-layer-row-name]")
-            ?.getAttribute("title") ?? "",
+        // oracle-change: rows no longer carry data-layer-row-name; the name is the row's title span.
+        name: element.querySelector("span[title]")?.getAttribute("title") ?? "",
       })),
     );
   const start = rows.findIndex((row) => row.name === parentName);

@@ -3,6 +3,18 @@
 All notable user-facing changes to Agent-Native Slides are documented here. Open it any
 time from the command menu (Cmd+K → "What's new").
 
+## 2026-12-21
+
+### Fixed
+
+- Slides identifies files whose contents do not match their format and lets you choose a replacement without retrying the same file.
+
+## 2026-12-17
+
+### Improved
+
+- Inside Agent-Native Desktop, Slides leaves chat to the Desktop sidebar: the full-page chat, the Open chat pill and the open-agent-only toolbar button no longer appear.
+
 ## 2026-11-29
 
 ### Fixed
@@ -36,6 +48,12 @@ time from the command menu (Cmd+K → "What's new").
 ### Improved
 
 - Only a comment's author can change what it says, and deleting a thread that holds other people's replies takes edit access.
+
+## 2026-11-15
+
+### Fixed
+
+- Slide edits no longer reject empty regex flags when unused fields are padded.
 
 ## 2026-11-13
 
@@ -1457,30 +1475,5 @@ time from the command menu (Cmd+K → "What's new").
 ### Improved
 
 - Deck lists load much faster and no longer re-download slide content in the background
-
-## 2026-07-09
-
-### Fixed
-
-- Fixed the slide rail going permanently stale during a long agent run if the live-update connection dropped, so new slides now show up without needing a page reload
-
-## 2026-07-08
-
-### Improved
-
-- Settings are cleaner and searchable, with a consistent navigation that jumps straight to any setting.
-
-### Fixed
-
-- Deck generation now follows hydrated Builder design-system guidance before adding slides.
-- Dropping an image onto a slide and sending it to the agent works even when Builder.io storage isn't connected yet
-- Generated slide images now return hosted file-storage URLs instead of inline data URLs.
-- Undo works after the agent edits a slide, so you can reverse chat-driven changes from the toolbar
-
-## 2026-07-06
-
-### Fixed
-
-- Mobile layouts no longer stack a desktop header under the navigation bar.
 
 For the full list of updates, see the [changelog folder](./changelog/).

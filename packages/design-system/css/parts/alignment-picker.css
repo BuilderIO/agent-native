@@ -44,6 +44,11 @@
     transition-timing-function: var(--ease-standard);
   }
 
+  :is(.alignment-picker, .grid-size-picker)[data-fill] {
+    --_cell: var(--control-height-3);
+    width: 100%;
+  }
+
   :is(.alignment-picker, .grid-size-picker)[data-variant="surface"] {
     background-color: var(--fill-field);
     box-shadow: inset 0 0 0 1px var(--line-strong);
@@ -92,12 +97,20 @@
   /* ---- alignment-picker ---- */
 
   .alignment-picker {
+    --_bar: 100%;
     --_mark: calc(var(--_cell) / 8);
     --_edge: calc((var(--_cell) - var(--_mark)) / 2);
     display: inline-grid;
     grid-template-columns: repeat(3, var(--_cell));
     grid-template-rows: repeat(3, var(--_cell));
     gap: var(--space-1);
+  }
+
+  .alignment-picker[data-fill] {
+    --_mark: calc(var(--control-height-1) / 8);
+    --_bar: calc(var(--control-height-1) - 2 * var(--_mark));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: calc(var(--space-1) / 2);
   }
 
   .alignment-picker-cell {
@@ -171,6 +184,12 @@
     background-color: currentColor;
   }
 
+  .alignment-picker[data-mixed]
+    .alignment-picker-cell[data-row="2"][data-column="2"]
+    .alignment-picker-mark {
+    width: calc(4 * var(--_mark));
+  }
+
   /* ---- unselected: dots ---- */
 
   .alignment-picker-cell:not([data-checked])
@@ -207,19 +226,19 @@
   .alignment-picker[data-direction="row"]
     .alignment-picker-cell[data-checked]
     .alignment-picker-mark:nth-child(1) {
-    height: 50%;
+    height: calc(var(--_bar) * 0.5);
   }
 
   .alignment-picker[data-direction="row"]
     .alignment-picker-cell[data-checked]
     .alignment-picker-mark:nth-child(2) {
-    height: 100%;
+    height: var(--_bar);
   }
 
   .alignment-picker[data-direction="row"]
     .alignment-picker-cell[data-checked]
     .alignment-picker-mark:nth-child(3) {
-    height: 75%;
+    height: calc(var(--_bar) * 0.75);
   }
 
   .alignment-picker[data-direction="column"]
@@ -231,19 +250,19 @@
   .alignment-picker[data-direction="column"]
     .alignment-picker-cell[data-checked]
     .alignment-picker-mark:nth-child(1) {
-    width: 50%;
+    width: calc(var(--_bar) * 0.5);
   }
 
   .alignment-picker[data-direction="column"]
     .alignment-picker-cell[data-checked]
     .alignment-picker-mark:nth-child(2) {
-    width: 100%;
+    width: var(--_bar);
   }
 
   .alignment-picker[data-direction="column"]
     .alignment-picker-cell[data-checked]
     .alignment-picker-mark:nth-child(3) {
-    width: 75%;
+    width: calc(var(--_bar) * 0.75);
   }
 
   .alignment-picker[data-align="start"] [data-checked] .alignment-picker-glyph {

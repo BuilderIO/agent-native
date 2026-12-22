@@ -290,7 +290,7 @@ describe("Content action-owned agent catalogs", () => {
       'phase="verify": requires databaseId, idempotencyKey, expectedPostDigest',
     );
 
-    expect(batchParameters?.allOf).toBeDefined();
+    expect(batchParameters?.type).toBe("object");
     expect(batchInputSchema.type).toBe("object");
     expect(batchInputSchema).not.toHaveProperty("allOf");
     expect(batchInputSchema.properties).toEqual(

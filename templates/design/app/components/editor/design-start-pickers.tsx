@@ -1,23 +1,31 @@
 import { trackEvent } from "@agent-native/core/client/analytics";
 import { useT } from "@agent-native/core/client/i18n";
-import { IconCheck, IconChevronDown, IconTemplate } from "@tabler/icons-react";
-
-import { TemplatePreview } from "@/components/templates/TemplatePreview";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import {
-  Command,
-  CommandEmpty,
-  CommandGroup,
-  CommandInput,
-  CommandItem,
-  CommandList,
-} from "@/components/ui/command";
+  Autocomplete,
+  AutocompleteCollection,
+  AutocompleteEmpty,
+  AutocompleteGroup,
+  AutocompleteGroupLabel,
+  AutocompleteInput,
+  AutocompleteItem,
+  AutocompleteList,
+} from "@agent-native/toolkit/ui/base-ui/autocomplete";
+import { Badge } from "@agent-native/toolkit/ui/base-ui/badge";
+import { Button } from "@agent-native/toolkit/ui/base-ui/button";
+import { InputSlot } from "@agent-native/toolkit/ui/base-ui/input";
 import {
   Popover,
-  PopoverContent,
+  PopoverPopup,
   PopoverTrigger,
-} from "@/components/ui/popover";
+} from "@agent-native/toolkit/ui/base-ui/popover";
+import {
+  CheckIcon,
+  ChevronDownIcon,
+  LayoutIcon,
+  MagnifyingGlassIcon,
+} from "@radix-ui/react-icons";
+
+import { TemplatePreview } from "@/components/templates/TemplatePreview";
 import { cn } from "@/lib/utils";
 
 export interface PromptTemplateOption {
@@ -30,6 +38,17 @@ export interface PromptTemplateOption {
   previewHtml?: string | null;
   isBuiltIn: boolean;
 }
+
+type TemplateEntry = {
+  id: string | null;
+  template: PromptTemplateOption | null;
+};
+type TemplateGroup = { value: string; items: TemplateEntry[] };
+
+const toEntry = (template: PromptTemplateOption): TemplateEntry => ({
+  id: template.id,
+  template,
+});
 
 export function TemplatePickerControl({
   open,
@@ -69,119 +88,143 @@ export function TemplatePickerControl({
     onOpenChange(false);
   };
 
-  const item = (template: PromptTemplateOption) => (
-    <CommandItem
-      key={template.id}
-      value={`${template.title} ${template.description ?? ""} ${template.category ?? ""}`}
-      onSelect={() => choose(template.id)}
-      data-template-option={template.id}
-      className="min-h-12 gap-3 px-3 py-2"
-    >
-      <TemplatePreview
-        html={template.previewHtml}
-        title={template.title}
-        width={template.width}
-        height={template.height}
-        className="h-8 w-12 shrink-0 rounded-md border bg-muted/40"
-      />
-      <span className="min-w-0 flex-1 truncate">{template.title}</span>
-      {template.isBuiltIn ? (
-        <Badge
-          variant="secondary"
-          className="h-5 shrink-0 px-1.5 text-[10px] font-medium"
-        >
-          {t("promptDialog.builtIn")}
-        </Badge>
-      ) : null}
-      {selectedId === template.id ? (
-        <IconCheck className="size-4 shrink-0" />
-      ) : null}
-    </CommandItem>
-  );
+  const entryText = (entry: TemplateEntry) =>
+    entry.template
+      ? `${entry.template.title} ${entry.template.description ?? ""} ${entry.template.category ?? ""}`
+      : t("promptDialog.blank");
+  const groups: TemplateGroup[] = [
+    { value: "", items: [{ id: null, template: null }] },
+    ...(userTemplates.length > 0
+      ? [
+          {
+            value: t("promptDialog.yourTemplates"),
+            items: userTemplates.map(toEntry),
+          },
+        ]
+      : []),
+    ...(builtInTemplates.length > 0
+      ? [
+          {
+            value: t("promptDialog.builtInTemplates"),
+            items: builtInTemplates.map(toEntry),
+          },
+        ]
+      : []),
+  ];
+
+  const item = (entry: TemplateEntry) => {
+    const { template } = entry;
+    return (
+      <AutocompleteItem
+        key={entry.id ?? "blank"}
+        value={entry}
+        onClick={() => choose(entry.id)}
+        data-template-option={entry.id ?? "blank"}
+      >
+        {template ? (
+          <TemplatePreview
+            html={template.previewHtml}
+            title={template.title}
+            width={template.width}
+            height={template.height}
+            className="h-8 w-12 shrink-0 rounded-control border border-line bg-surface-sunken"
+          />
+        ) : (
+          <span className="flex h-8 w-12 shrink-0 items-center justify-center rounded-control border border-line bg-surface-sunken text-fg-muted">
+            <LayoutIcon />
+          </span>
+        )}
+        <span className="min-w-0 flex-1 truncate">
+          {template ? template.title : t("promptDialog.blank")}
+        </span>
+        {template?.isBuiltIn ? (
+          <Badge>{t("promptDialog.builtIn")}</Badge>
+        ) : null}
+        {(template ? selectedId === template.id : !selectedId) ? (
+          <CheckIcon className="shrink-0" />
+        ) : null}
+      </AutocompleteItem>
+    );
+  };
 
   return (
     <Popover open={open} onOpenChange={onOpenChange}>
-      <PopoverTrigger asChild>
-        <Button
-          type="button"
-          variant="outline"
-          size="sm"
-          className="h-9 w-full min-w-0 justify-start gap-2 px-2.5 text-xs"
-          aria-label={t("promptDialog.chooseTemplate")}
-          disabled={loading}
-          data-template-picker-trigger
-        >
-          {selected ? (
-            <TemplatePreview
-              html={selected.previewHtml}
-              title={selected.title}
-              width={selected.width}
-              height={selected.height}
-              className="h-4 w-7 shrink-0 rounded-[3px] border bg-muted/40"
-            />
-          ) : (
-            <IconTemplate className="size-4 shrink-0 text-muted-foreground" />
+      <PopoverTrigger
+        render={
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            className="w-full min-w-0 justify-start"
+            aria-label={t("promptDialog.chooseTemplate")}
+            disabled={loading}
+            data-template-picker-trigger
+            color="gray"
+          />
+        }
+      >
+        {selected ? (
+          <TemplatePreview
+            html={selected.previewHtml}
+            title={selected.title}
+            width={selected.width}
+            height={selected.height}
+            className="h-4 w-7 shrink-0 rounded-control border border-line bg-surface-sunken"
+          />
+        ) : (
+          <LayoutIcon className="shrink-0 text-fg-muted" />
+        )}
+        <span
+          className={cn(
+            "min-w-0 truncate",
+            selected ? "text-fg" : "text-fg-muted",
           )}
-          <span
-            className={cn(
-              "min-w-0 truncate",
-              selected ? "text-foreground" : "text-muted-foreground",
-            )}
-          >
-            {t("promptDialog.template")} ·{" "}
-            {selected ? selected.title : t("promptDialog.blank")}
-          </span>
-          {selected?.isBuiltIn ? (
-            <Badge
-              variant="secondary"
-              className="h-5 shrink-0 px-1.5 text-[10px] font-medium"
-            >
-              {t("promptDialog.builtIn")}
-            </Badge>
-          ) : null}
-          <IconChevronDown className="ms-auto size-4 shrink-0 text-muted-foreground" />
-        </Button>
+        >
+          {t("promptDialog.template")} ·{" "}
+          {selected ? selected.title : t("promptDialog.blank")}
+        </span>
+        {selected?.isBuiltIn ? (
+          <Badge>{t("promptDialog.builtIn")}</Badge>
+        ) : null}
+        <ChevronDownIcon className="ms-auto shrink-0 text-fg-muted" />
       </PopoverTrigger>
-      <PopoverContent
+      <PopoverPopup
         align="start"
         side="top"
         sideOffset={8}
         data-agent-native-template-popover
-        className="w-[min(360px,calc(100vw-32px))] p-0"
       >
-        <Command>
-          <CommandInput placeholder={t("promptDialog.searchTemplates")} />
-          <CommandList className="max-h-[min(420px,60vh)]">
-            <CommandEmpty>{t("promptDialog.noTemplatesFound")}</CommandEmpty>
-            <CommandGroup>
-              <CommandItem
-                value={t("promptDialog.blank")}
-                onSelect={() => choose(null)}
-                data-template-option="blank"
-                className="min-h-12 gap-3 px-3 py-2"
+        <Autocomplete
+          aria-label={t("promptDialog.searchTemplates")}
+          items={groups}
+          inline
+          open
+          autoHighlight="always"
+          itemToStringValue={entryText}
+        >
+          <AutocompleteInput placeholder={t("promptDialog.searchTemplates")}>
+            <InputSlot>
+              <MagnifyingGlassIcon aria-hidden />
+            </InputSlot>
+          </AutocompleteInput>
+          <AutocompleteEmpty>
+            {t("promptDialog.noTemplatesFound")}
+          </AutocompleteEmpty>
+          <AutocompleteList>
+            {(group: TemplateGroup) => (
+              <AutocompleteGroup
+                key={group.value || "blank"}
+                items={group.items}
               >
-                <span className="flex h-8 w-12 shrink-0 items-center justify-center rounded-md border bg-muted/40 text-muted-foreground">
-                  <IconTemplate className="size-4" />
-                </span>
-                <span className="min-w-0 flex-1 truncate">
-                  {t("promptDialog.blank")}
-                </span>
-                {!selectedId ? <IconCheck className="size-4 shrink-0" /> : null}
-              </CommandItem>
-            </CommandGroup>
-            {userTemplates.length > 0 ? (
-              <CommandGroup heading={t("promptDialog.yourTemplates")}>
-                {userTemplates.map(item)}
-              </CommandGroup>
-            ) : null}
-            {builtInTemplates.length > 0 ? (
-              <CommandGroup heading={t("promptDialog.builtInTemplates")}>
-                {builtInTemplates.map(item)}
-              </CommandGroup>
-            ) : null}
-          </CommandList>
-        </Command>
-      </PopoverContent>
+                {group.value ? (
+                  <AutocompleteGroupLabel>{group.value}</AutocompleteGroupLabel>
+                ) : null}
+                <AutocompleteCollection>{item}</AutocompleteCollection>
+              </AutocompleteGroup>
+            )}
+          </AutocompleteList>
+        </Autocomplete>
+      </PopoverPopup>
     </Popover>
   );
 }

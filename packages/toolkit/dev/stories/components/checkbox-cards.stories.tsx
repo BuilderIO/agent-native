@@ -99,7 +99,7 @@ export const KeyboardSelection: Story = {
 /** Each variant in every color, then in high contrast. */
 export const Variants: Story = {
   render: (args) => (
-    <div className="flex flex-col gap-8">
+    <div className="grid gap-8 [grid-template-columns:repeat(auto-fit,minmax(min(100%,28rem),1fr))]">
       {[false, true].map((highContrast) =>
         checkboxCardsProps.variant.values.map((variant) => (
           <div
@@ -172,7 +172,9 @@ export const NarrowPanel: Story = {
     <div style={{ inlineSize: 144 }}>
       <CheckboxCards {...args} aria-label="Templates">
         <CheckboxCardsItem value="design">
-          <span>DesignSystemComponents</span>
+          <span title="DesignSystemComponents" className="min-w-0 truncate">
+            DesignSystemComponents
+          </span>
         </CheckboxCardsItem>
         <CheckboxCardsItem value="assets">Assets</CheckboxCardsItem>
       </CheckboxCards>
@@ -194,6 +196,7 @@ export const NarrowPanel: Story = {
 export const ItemOverrides: Story = {
   render: () => (
     <CheckboxCards
+      className="max-w-md"
       aria-label="Notifications"
       variant="soft"
       color="gray"

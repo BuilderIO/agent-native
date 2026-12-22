@@ -244,7 +244,9 @@ describe("agent-engine/status route failure handling", () => {
       "const directLoopbackRequest = isDirectLoopbackRequest(event)",
     );
     expect(body).toContain('`http://${getHeader(event, "host")}`');
-    expect(body).toContain("isLoopbackRequest: isLoopbackRequest(event)");
+    expect(body).toContain(
+      "isLoopbackRequest: isLocalDevLoopbackRequest(event)",
+    );
     expect(body).toContain("isDirectLoopbackRequest: directLoopbackRequest");
     expect(body).toContain("orgScope,");
     expect(body).not.toContain("shareAgentEngineStatusLookup");

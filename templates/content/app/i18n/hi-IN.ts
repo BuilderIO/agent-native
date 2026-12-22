@@ -2,16 +2,61 @@ import { commentAttributionMessagesByLocale } from "../../shared/comment-attribu
 import { buildMessagesForLocale } from "../i18n-data";
 
 const database = {
+  subItems: "उप-आइटम",
+  subItemsParentColumnName: "मूल आइटम",
+  addSubItem: "उप-आइटम जोड़ें",
+  newSubItemTitle: "नए उप-आइटम का शीर्षक",
+  openSubItemsOf: "{{title}} के उप-आइटम दिखाएँ",
+  closeSubItemsOf: "{{title}} के उप-आइटम छिपाएँ",
+  subItemsContextRow: "दिखाया गया क्योंकि एक उप-आइटम मेल खाता है",
+  failedToAddSubItem: "उप-आइटम नहीं जोड़ा जा सका",
+  subItemAddedAtTopLevel: "पंक्ति जोड़ दी गई, लेकिन उप-आइटम के रूप में नहीं",
+  subItemLoop:
+    "किसी पंक्ति को खुद के नीचे या अपने ही किसी उप-आइटम के नीचे नेस्ट नहीं किया जा सकता।",
+  subItemOneParent: "किसी पंक्ति का केवल एक मूल आइटम हो सकता है।",
+  failedToTurnOnSubItems: "उप-आइटम चालू नहीं किए जा सके",
+  searchForAParent: "मूल आइटम खोजें",
+  removeParent: "मूल आइटम हटाएँ",
+  dependencies: "निर्भरताएँ",
+  dependenciesBlockedByColumnName: "द्वारा अवरुद्ध",
+  dependenciesBlockingColumnName: "अवरुद्ध करता है",
+  dependencyLoop:
+    "कोई पंक्ति खुद से अवरुद्ध नहीं हो सकती, न ही ऐसी पंक्ति से जिसे वह पहले से सीधे या दूसरी पंक्तियों के ज़रिए अवरुद्ध करती है।",
+  dependencyRowNotEditable:
+    "आप इनमें से एक पंक्ति संपादित नहीं कर सकते, इसलिए उसका “द्वारा अवरुद्ध” नहीं बदल सकता।",
+  dependencyChanged: "सहेजते समय ये पंक्तियाँ बदल गईं। फिर से कोशिश करें।",
+  failedToTurnOnDependencies: "निर्भरताएँ चालू नहीं की जा सकीं",
+  turnOffDependenciesQuestion: "निर्भरताएँ बंद करें?",
+  turnOffDependenciesDescription:
+    "इससे “द्वारा अवरुद्ध” और “अवरुद्ध करता है” कॉलम और उनके सभी लिंक हट जाएँगे। इसे पहले जैसा नहीं किया जा सकता।",
+  turnOff: "बंद करें",
+  failedToTurnOffDependencies: "निर्भरताएँ बंद नहीं की जा सकीं",
+  searchForABlocker: "इन्हें अवरुद्ध करने वाली पंक्ति खोजें",
+  clearBlockedBy: "“द्वारा अवरुद्ध” खाली करें",
   fitToWidth: "चौड़ाई में फ़िट करें",
   githubLinkTitle: "GitHub फ़ोल्डर लिंक करें",
   githubNewCollectionTitle: "GitHub फ़ोल्डर से नया संग्रह",
   githubLinkDescription:
-    "इसके दस्तावेज़ यहाँ केवल पढ़ने योग्य पेज के रूप में दिखेंगे, और GitHub पर फ़ाइलें बदलने पर अपने आप अपडेट होंगे।",
+    "इसके दस्तावेज़ यहाँ पेज के रूप में दिखेंगे, और GitHub पर फ़ाइलें बदलने पर अपने आप अपडेट होंगे।",
   githubNewCollectionDescription:
-    "Content फ़ोल्डर के नाम से एक संग्रह बनाता है। इसके दस्तावेज़ वहाँ केवल पढ़ने योग्य पेज के रूप में दिखेंगे, और GitHub पर फ़ाइलें बदलने पर अपने आप अपडेट होंगे।",
+    "Content फ़ोल्डर के नाम से एक संग्रह बनाता है। इसके दस्तावेज़ वहाँ पेज के रूप में दिखेंगे, और GitHub पर फ़ाइलें बदलने पर अपने आप अपडेट होंगे।",
   githubLinkUrlLabel: "GitHub फ़ोल्डर का लिंक",
   githubLinkUrlHelp: "GitHub पर फ़ोल्डर खोलें और अपने ब्राउज़र से उसका पता कॉपी करें।",
   githubLinkCheck: "फ़ोल्डर जाँचें",
+  githubModeHeading: "संपादन",
+  githubModeViewOnly: "केवल देखने के लिए",
+  githubModeViewOnlyHelp: "पेज बदलने के लिए GitHub पर उसकी फ़ाइल संपादित करें।",
+  githubModeReview: "वापस लिखने से पहले समीक्षा",
+  githubModeReviewHelp:
+    "पेज यहाँ संपादित होते हैं। Content का GitHub बॉट इन बदलावों को एक पुल रिक्वेस्ट में प्रस्तावित करता है, और हर push उनके साथ मर्ज होता है।",
+  githubModeBotNotInstalled:
+    "यहाँ संपादन के लिए इस रिपॉज़िटरी पर Content का GitHub बॉट होना चाहिए।",
+  githubModeInstallBot: "GitHub पर बॉट इंस्टॉल करें",
+  githubModeCheckAgain: "फिर से जाँचें",
+  githubModeBotSuspended:
+    "इस रिपॉज़िटरी पर Content का GitHub बॉट निलंबित है। रिपॉज़िटरी को प्रबंधित करने वाला व्यक्ति GitHub की सेटिंग में उसे फिर से चालू कर सकता है।",
+  githubModeBotUnreachable:
+    "इस रिपॉज़िटरी पर Content का GitHub बॉट जाँचा नहीं जा सका।",
   githubLinkReading: "GitHub पर फ़ोल्डर पढ़ा जा रहा है…",
   githubConnectChecking: "आपका GitHub कनेक्शन जाँचा जा रहा है…",
   githubConnectPrompt: "अपना GitHub खाता कनेक्ट करें ताकि Content आपके फ़ोल्डर पढ़ सके।",
@@ -157,6 +202,8 @@ const database = {
   sourceLoadingPageContent: "पेज की सामग्री लोड हो रही है: {{total}} में से {{done}}",
   sourceEditingGitHub:
     "आप इन पेजों को यहाँ संपादित नहीं कर सकते। इन्हें GitHub पर संपादित करें।",
+  sourceEditingGitHubReview:
+    "आप इन पेजों को यहाँ संपादित कर सकते हैं। अगर इस रिपॉज़िटरी पर Content का GitHub बॉट इंस्टॉल है, तो वह इन बदलावों को एक पुल रिक्वेस्ट में प्रस्तावित करता है। GitHub पर हर push इन बदलावों के साथ मर्ज होता है।",
   sourceEditingNotion:
     "आप Notion के विवरण यहाँ संपादित नहीं कर सकते। इन्हें Notion में संपादित करें।",
   sourceEditingBuilderDetails:
@@ -182,6 +229,8 @@ const database = {
   sourceMatchedOn: "पेज {{field}} के आधार पर मिलाए जाते हैं।",
   sourceMatchedOnIgnoringCase:
     "पेज {{field}} के आधार पर मिलाए जाते हैं, बड़े-छोटे अक्षरों को अनदेखा करके।",
+  sourceAmbiguousMatch:
+    "एक से ज़्यादा स्रोत पंक्तियाँ मेल खाने के कारण कुछ सेल खाली हैं। मिलान फ़ील्ड में डुप्लिकेट मान देखें।",
   sourceMatchedOnCustom: "पेज {{field}} के आधार पर एक कस्टम नियम से मिलाए जाते हैं।",
   sourceUnlinkKeepsPages: "पेज यहीं रहेंगे और आप उन्हें संपादित कर सकेंगे।",
   sourceUnlinkKeepsDetailPages:
@@ -710,6 +759,13 @@ const databaseExactEnglish = {
 };
 
 const localFiles = {
+  localWorkingCopies: "स्थानीय कार्यशील प्रतियां",
+  workingCopyAdded: "{{time}} जोड़ी गई",
+  workingCopyUnavailable: "कार्यशील प्रति अब उपलब्ध नहीं है",
+  workingCopyMediaUnavailable:
+    "कार्यशील प्रति के पेज में छवियां और मीडिया नहीं जोड़े जा सकते।",
+  workingCopyLocalMediaHidden: "कार्यशील प्रति में स्थानीय मीडिया नहीं दिखाया जाता।",
+  workingCopyBlockHidden: "यह ब्लॉक कार्यशील प्रति में नहीं दिखाया जाता।",
   interruptedPicker:
     "पिछली बार फ़ोल्डर पिकर पूरा नहीं हुआ था, इसलिए इसे इस ब्राउज़र प्रोफ़ाइल में बंद कर दिया गया है। Agent-Native Desktop, Chrome, Edge या किसी अन्य Chromium ब्राउज़र का उपयोग करें।",
   unsupportedElectron:
@@ -762,6 +818,30 @@ const editor = {
   githubSourceReadOnly:
     "केवल देखने के लिए। यह पेज GitHub की एक फ़ाइल का अनुसरण करता है और हर push के बाद अपडेट होता है।",
   githubSourceOpenFile: "GitHub में खोलें",
+  githubSourceReview:
+    "यह पेज GitHub की एक फ़ाइल का अनुसरण करता है। अगर रिपॉज़िटरी पर Content का GitHub बॉट इंस्टॉल है, तो वह यहाँ किए गए बदलावों को एक पुल रिक्वेस्ट में प्रस्तावित करता है। हर push इन बदलावों के साथ मर्ज होता है।",
+  githubSourceConflict:
+    "GitHub पर एक push ने कुछ ऐसा बदला जो यहाँ भी संपादित हुआ था, इसलिए इस पेज ने अपने बदलाव रखे और फ़ाइल का वह संस्करण छोड़ दिया।",
+  githubSourceUseFile: "GitHub का संस्करण इस्तेमाल करें",
+  githubSourceUseFileConfirmTitle: "इस पेज का GitHub संस्करण इस्तेमाल करें?",
+  githubSourceUseFileConfirmBody:
+    "पेज का टेक्स्ट, शीर्षक और कॉलम फ़ाइल वाले हो जाएँगे। पहले का टेक्स्ट और शीर्षक इतिहास में रहेंगे; कॉलम के पुराने मान नहीं।",
+  githubSourceTakingFile: "GitHub का संस्करण लिया जा रहा है…",
+  githubSourceUseFileFailed: "GitHub का संस्करण नहीं लिया जा सका। फिर से कोशिश करें।",
+  githubSourceUseFileQueued:
+    "Content अगले सिंक पर GitHub का संस्करण इस्तेमाल करेगा, जब तक कि उससे पहले कोई पेज संपादित न कर दे।",
+  githubSourceTryAgain: "फिर से कोशिश करें",
+  githubSourceUseFileHeldAgain:
+    "आपके अनुरोध के बाद पेज संपादित हुआ, इसलिए Content ने वे बदलाव रखे और GitHub का संस्करण इस्तेमाल नहीं किया।",
+  githubSourceReviewSends:
+    "यह पेज GitHub की एक फ़ाइल का अनुसरण करता है। यहाँ किए गए बदलाव एक पुल रिक्वेस्ट में जाते हैं, और हर push उनके साथ मर्ज होता है।",
+  githubWriteBackInPullRequest: "PR #{{number}} में",
+  githubWriteBackWaiting: "नए बदलाव प्रतीक्षा में",
+  githubWriteBackWaitingReason:
+    "इस पेज के नए बदलाव GitHub को भेजे जाने की प्रतीक्षा में हैं।",
+  githubWriteBackRefused: "नए बदलाव नहीं भेजे गए",
+  githubWriteBackRefusedReason: "इस पेज के नए बदलाव GitHub को नहीं भेजे जा सकते।",
+  githubWriteBackLine: "फ़ाइल की लाइन {{line}} देखें।",
   syncedPageBuilder: "यह पेज Builder में {{name}} मॉडल से आता है।",
   syncedPageBuilderReadOnly: "यहाँ किए गए बदलाव Builder को नहीं भेजे जाते।",
   syncedPageBuilderStageOnly:
@@ -961,6 +1041,8 @@ const editor = {
     imageAdded: "छवि जोड़ी गई",
     imagesAdded: "छवियाँ जोड़ी गईं",
     imageBroken: "छवि लोड नहीं हो सकी",
+    audioBroken: "ऑडियो लोड नहीं हो सका",
+    videoBroken: "वीडियो लोड नहीं हो सका",
     imageCopied: "छवि कॉपी की गई.",
     imageDownloadStarted: "छवि डाउनलोड प्रारंभ हुआ.",
     imageLinkHint: "वेब से किसी भी छवि के साथ काम करता है",
@@ -1331,6 +1413,8 @@ const editor = {
     orgLinkCanView: "आपके संगठन का कोई भी व्यक्ति जिसके पास लिंक है, देख सकता है",
     pin: "पिन करें",
     unpin: "अनपिन करें",
+    fullWidth: "पूरी चौड़ाई",
+    fullWidthUpdateFailed: "पेज की चौड़ाई बदली नहीं जा सकी।",
     printDialogOpened: "प्रिंट संवाद खोला गया",
     printDialogOpenedDescription:
       "निर्यात समाप्त करने के लिए पीडीएफ के रूप में सहेजें चुनें।",
@@ -1471,10 +1555,12 @@ const rawLiterals = {
   publicDocument: {
     chat: "चैट",
     freeAndOpenSource: "GitHub पर मुफ़्त और ओपन सोर्स",
+    openToRead: "इस पेज को पढ़ने के लिए इसे Content में खोलें।",
     pagePath: "पेज पथ",
     privateDescription:
       "इस लिंक को खोलने से पहले मालिक से इसे आपके खाते या वर्कस्पेस के साथ साझा करने के लिए कहें।",
     privateTitle: "यह दस्तावेज़ निजी है",
+    restInContent: "यह पेज की शुरुआत है। बाकी हिस्सा Content में है।",
     signIn: "साइन इन",
     signUp: "साइन अप",
     signUpFree: "मुफ़्त में साइन अप करें",
@@ -1532,6 +1618,12 @@ const comments = {
   suggestionRemoveText: "“{{text}}” हटाएँ",
   suggestionAddParagraph: "अनुच्छेद “{{text}}” जोड़ें",
   suggestionRemoveParagraph: "अनुच्छेद “{{text}}” हटाएँ",
+  suggestionFormat: "“{{text}}” को फ़ॉर्मैट करें: {{formats}}",
+  suggestionRemoveFormat: "“{{text}}” से फ़ॉर्मैटिंग हटाएँ: {{formats}}",
+  suggestionAddLineBreak: "“{{text}}” के बाद लाइन ब्रेक जोड़ें",
+  suggestionRemoveLineBreak: "“{{text}}” के बाद का लाइन ब्रेक हटाएँ",
+  suggestionAddParagraphBreak: "“{{text}}” के बाद पैराग्राफ़ ब्रेक जोड़ें",
+  suggestionRemoveParagraphBreak: "“{{text}}” के बाद का पैराग्राफ़ ब्रेक हटाएँ",
   suggestionDetails: "सुझाव का विवरण",
   proposalEditCount_one: "{{count}} संपादन",
   proposalEditCount_other: "{{count}} संपादन",
@@ -1590,6 +1682,7 @@ const reference = {
 const sidebarPinned = {
   recent: "हाल ही में देखे गए",
   customizeSidebar: "साइडबार अनुकूलित करें",
+  sections: "साइडबार अनुभाग",
   noRecentVisits: "हाल ही में कोई पेज नहीं देखा",
   noPinnedItems: "कोई पिन किया गया आइटम नहीं",
   showMore: "और दिखाएँ",
@@ -1642,6 +1735,13 @@ const exactEnglish = {
     suggestionRejectFailed: "सुझाव अस्वीकार नहीं किया जा सका",
     proposalAcceptFailed: "सुझाव स्वीकार नहीं किए जा सके",
     proposalRejectFailed: "सुझाव अस्वीकार नहीं किए जा सके",
+    suggestionUndoAcceptFailed: "इस सुझाव को स्वीकार करना पूर्ववत नहीं हो सका",
+    suggestionUndoAcceptEdited:
+      "स्वीकार करने के बाद इसके शब्द बदले गए, इसलिए यह स्वीकार ही रहेगा। टेक्स्ट को खुद वापस बदलें।",
+    suggestionUndoAcceptDecidedAgain:
+      "तब से इसे फिर से खोला या स्वीकार किया गया है, इसलिए यह जैसा है वैसा ही रहेगा।",
+    suggestionRedoAcceptChanged:
+      "स्वीकृति पूर्ववत करने के बाद इसमें बदलाव हुआ, इसलिए यह जैसा है वैसा ही रहेगा।",
     suggestionDecisionReverted:
       "यह फिर से लंबित है। उसके बाद आपने जो भी टाइप किया, वह सुरक्षित है।",
     proposalDecisionReverted:
@@ -1774,6 +1874,26 @@ const history = {
   historyGroupGitHub: "GitHub से सिंक किया गया",
   historyGroupOperation: "कार्रवाई",
   historyGroupRestore: "पुनर्स्थापना",
+  historyGroupNamed: "नाम वाला संस्करण",
+  historyAllChanges: "सभी बदलाव",
+  historyCompareIdentical: "यह संस्करण मौजूदा पेज से मेल खाता है।",
+  historyCompareLabel: "इस संस्करण से मौजूदा पेज तक के बदलाव",
+  historyCompareLoadError: "मौजूदा पेज से तुलना नहीं हो सकी।",
+  historyCompareTitle: "शीर्षक",
+  historyCompareWithCurrent: "मौजूदा से तुलना करें",
+  historyNameCurrentVersion: "मौजूदा संस्करण को नाम दें",
+  historyNameVersion: "इस संस्करण को नाम दें",
+  historyNamedVersions: "नाम वाले संस्करण",
+  historyPreview: "पूर्वावलोकन",
+  historyRemoveVersionName: "नाम हटाएँ",
+  historyRenameVersion: "नाम बदलें",
+  historySaveVersionName: "नाम सहेजें",
+  historyVersionNameFailed: "इस संस्करण को नाम नहीं दिया जा सका।",
+  historyVersionNameLabel: "संस्करण का नाम",
+  historyVersionNameRemoved: "नाम हटाया गया।",
+  historyVersionNameTaken: "इस पेज के किसी दूसरे संस्करण का नाम पहले से “{{name}}” है।",
+  historyVersionNamed: "“{{name}}” के रूप में सहेजा गया।",
+  historyViewMode: "दिखाएँ",
   historyGroupUndo: "पूर्ववत",
   historyGroupAgentUndo: "एजेंट द्वारा पूर्ववत",
   historyViewChanges: "बदलाव देखें",
@@ -1976,6 +2096,18 @@ const overrides = {
     labCreativeContext: "क्रिएटिव संदर्भ",
     labCreativeContextDescription:
       "Content में प्रबंधित संदर्भ संदर्भ को कनेक्ट और पुन: उपयोग करें।",
+    labRules: "नियम",
+    labRulesDescription:
+      "जब कोई पंक्ति जोड़ी जाए या कोई दूसरा कॉलम बदले, तो संग्रह का एक कॉलम अपने आप सेट करें।",
+    labSubItems: "उप-आइटम",
+    labSubItemsDescription:
+      "टेबल और लिस्ट व्यू में किसी संग्रह की पंक्तियों को मूल पंक्ति के नीचे नेस्ट करता है, और हर पंक्ति के पेज पर उसके उप-आइटम दिखाता है।",
+    labDependencies: "निर्भरताएँ",
+    labDependenciesDescription:
+      "किसी संग्रह में “द्वारा अवरुद्ध” और “अवरुद्ध करता है” कॉलम जोड़ता है, ताकि हर पंक्ति बता सके कि वह किन पंक्तियों का इंतज़ार कर रही है।",
+    labSaveCheck: "पेज सहेजने की जाँच",
+    labSaveCheckDescription:
+      "आपके लिखते समय Content जो सहेजता है, उसकी तुलना उससे करता है जो सहेजने का नया तरीका सहेजता। आपके पेज पहले की तरह ही सहेजे जाते हैं और नतीजों में आपका लिखा कभी शामिल नहीं होता।",
     labSlashAdvancedCode: "उन्नत कोड ब्लॉक",
     labSlashAdvancedCodeDescription: "स्लैश मेनू में कोड और कोड टैब ब्लॉक जोड़ें।",
     labSlashLayouts: "लेआउट ब्लॉक",
@@ -2141,6 +2273,7 @@ const overrides = {
     t3NewThread: "नया थ्रेड",
     t3PickedThread: "चुना गया थ्रेड",
     t3LastAnsweredHere: "इस पेज पर पिछली बार इसी ने जवाब दिया",
+    t3AnsweringThisDiscussion: "इस चर्चा में जवाब दे रहा है",
     t3OtherThreads: "हाल के थ्रेड",
     t3NoThreads: "कोई थ्रेड मेल नहीं खाता।",
     t3ThreadsLoadFailed: "थ्रेड दिखाने के लिए T3 Code तक नहीं पहुँच सके।",

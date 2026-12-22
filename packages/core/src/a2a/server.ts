@@ -6,6 +6,7 @@ import {
   setResponseStatus,
   getMethod,
   getRequestHeader,
+  type H3Event,
 } from "h3";
 import * as jose from "jose";
 
@@ -41,6 +42,7 @@ import { readDeployCredentialEnv } from "../server/credential-provider.js";
 import { getH3App } from "../server/framework-request-handler.js";
 import { publicFrameworkPath } from "../server/framework-route-prefix.js";
 import { readBody } from "../server/h3-helpers.js";
+import { loadAllLazyActions } from "../server/lazy-actions.js";
 import { hasSameOriginBrowserEvidence } from "../server/request-origin.js";
 import type { AgentProfileMetadata } from "../shared/agent-profile.js";
 import { generateAgentCard } from "./agent-card.js";
@@ -52,6 +54,11 @@ import {
   isTrustedLocalRequest,
   UNSIGNED_REMOTE_REQUEST_REFUSED,
 } from "./auth-policy.js";
+import {
+  A2A_CHANNEL_REQUESTER_CLAIM,
+  isChannelAccountEmail,
+  normalizeChannelRequesterEmail,
+} from "./channel-requester.js";
 import { handleJsonRpcH3, processA2ATaskFromQueue } from "./handlers.js";
 import {
   A2A_ORG_MEMBER_DELEGATION_TYPE,
@@ -110,6 +117,11 @@ export interface A2ATokenPayload {
   orgDomain: string | null;
   orgId?: string;
   identityAssurance?: "user" | "organization" | "org-member";
+  /**
+   * Who tagged the chat bot, on a user assertion for the channel's shared
+   * account bound to an org. Unchecked until the receiver confirms membership.
+   */
+  channelRequester?: string;
   claims?: jose.JWTPayload;
 }
 
@@ -158,6 +170,10 @@ function identityPayload(
           : { org_domain: undefined }),
       }
     : payload;
+  const channelRequester =
+    verifiedOrganization && !identityAssurance && isChannelAccountEmail(email)
+      ? normalizeChannelRequesterEmail(payload[A2A_CHANNEL_REQUESTER_CLAIM])
+      : null;
   return {
     email,
     orgDomain:
@@ -167,6 +183,7 @@ function identityPayload(
       ? { identityAssurance: "organization" as const }
       : {}),
     ...(identityAssurance ? { identityAssurance } : {}),
+    ...(channelRequester ? { channelRequester } : {}),
     ...(audienceOptions?.includeClaims ? { claims } : {}),
   };
 }
@@ -410,6 +427,7 @@ async function diagnoseVerifiedPayload(
 export async function diagnoseA2ATokenFailure(
   token: string,
   event?: any,
+  audienceOptions?: { routePrefix?: string },
 ): Promise<A2ATokenFailureCause> {
   let claims: jose.JWTPayload;
   try {
@@ -422,7 +440,7 @@ export async function diagnoseA2ATokenFailure(
 
   const options: jose.JWTVerifyOptions = { algorithms: A2A_TOKEN_ALGORITHMS };
   if (typeof claims.aud !== "undefined") {
-    const audience = expectedJwtAudience(event);
+    const audience = expectedJwtAudience(event, audienceOptions);
     if (!audience) return "audience-unresolvable";
     options.audience = audience;
   }
@@ -468,6 +486,57 @@ export async function diagnoseA2ATokenFailure(
   return organizationPrincipalClaims(orgCheck.payload, organization)
     ? "undetermined"
     : "org-binding";
+}
+
+const MAX_LOGGED_CLAIM_LENGTH = 200;
+
+function loggableClaim(value: unknown): string | undefined {
+  if (typeof value === "undefined") return undefined;
+  const text = typeof value === "string" ? value : JSON.stringify(value);
+  return text
+    .slice(0, MAX_LOGGED_CLAIM_LENGTH)
+    .replace(/[^\s"@]*@[^\s"@]*/g, "[redacted]");
+}
+
+const reportedTokenRefusals = new Set<
+  A2ATokenFailureCause | "diagnosis-failed"
+>();
+
+async function reportTokenRefusalOnce(
+  token: string,
+  event: H3Event,
+  routePrefix: string,
+): Promise<void> {
+  try {
+    const cause = await diagnoseA2ATokenFailure(token, event, { routePrefix });
+    if (reportedTokenRefusals.has(cause)) return;
+    const claims = cause === "malformed" ? undefined : jose.decodeJwt(token);
+    const facts = {
+      cause,
+      expectedAudience: loggableClaim(
+        expectedJwtAudience(event, { routePrefix }),
+      ),
+      ...(claims
+        ? {
+            iss: loggableClaim(claims.iss),
+            aud: loggableClaim(claims.aud),
+            typ: loggableClaim(claims.typ),
+            orgDomain: loggableClaim(claims.org_domain),
+            hasOrgDomain: claims.org_domain !== undefined,
+            hasOrgId: claims.org_id !== undefined,
+            hasSub: claims.sub !== undefined,
+          }
+        : {}),
+    };
+    reportedTokenRefusals.add(cause);
+    console.warn("[a2a] refused bearer token", facts);
+  } catch (error) {
+    if (reportedTokenRefusals.has("diagnosis-failed")) return;
+    reportedTokenRefusals.add("diagnosis-failed");
+    console.warn("[a2a] could not diagnose a refused bearer token", {
+      error: error instanceof Error ? error.name : typeof error,
+    });
+  }
 }
 
 async function verifyA2ATokenInternal(
@@ -839,6 +908,7 @@ export function mountA2A(
   getH3App(nitroApp).use(
     `${routePrefix}/a2a/approvals`,
     defineEventHandler(async (event) => {
+      await loadAllLazyActions();
       const approvalId = (event.path || "")
         .split("?")[0]
         .replace(/^\//, "")
@@ -1021,6 +1091,7 @@ export function mountA2A(
   getH3App(nitroApp).use(
     `${routePrefix}/a2a/_process-task`,
     defineEventHandler(async (event) => {
+      await loadAllLazyActions();
       if (getMethod(event) !== "POST") {
         setResponseStatus(event, 405);
         return { error: "Method not allowed" };
@@ -1070,6 +1141,7 @@ export function mountA2A(
   getH3App(nitroApp).use(
     `${routePrefix}/a2a`,
     defineEventHandler(async (event) => {
+      await loadAllLazyActions();
       if (getMethod(event) !== "POST") {
         setResponseStatus(event, 405);
         return { error: "Method not allowed" };
@@ -1084,6 +1156,7 @@ export function mountA2A(
       let verifiedOrgDomain: string | null = null;
       let verifiedOrgId: string | undefined;
       let verifiedOrgFromSoleMembership = false;
+      let verifiedChannelRequester: string | undefined;
       let verifiedIdentityAssurance:
         | "user"
         | "organization"
@@ -1188,6 +1261,40 @@ export function mountA2A(
             };
           }
         }
+
+        if (
+          tokenPayload.channelRequester &&
+          verifiedIdentityAssurance === "user" &&
+          verifiedOrgId &&
+          isChannelAccountEmail(verifiedCallerEmail)
+        ) {
+          try {
+            const { isOrgMemberForA2A } = await import("../org/membership.js");
+            if (
+              await isOrgMemberForA2A(
+                verifiedOrgId,
+                tokenPayload.channelRequester,
+                event,
+              )
+            ) {
+              verifiedChannelRequester = tokenPayload.channelRequester;
+            }
+          } catch (error) {
+            console.error(
+              "[a2a] channel requester membership check failed:",
+              error,
+            );
+            setResponseStatus(event, 503);
+            return {
+              jsonrpc: "2.0",
+              id: null,
+              error: {
+                code: -32003,
+                message: "A2A identity verification is temporarily unavailable",
+              },
+            };
+          }
+        }
       }
 
       if (!bearerTokenVerified && config.apiKeyEnv) {
@@ -1218,7 +1325,8 @@ export function mountA2A(
         // failure after the legacy exact-match apiKeyEnv path has had a
         // chance to succeed. Do not let bad tokens fall through to tasks/get
         // and get reported as lookup misses.
-        if (bearerTokenRejectedByJwt) {
+        if (bearerToken && bearerTokenRejectedByJwt) {
+          await reportTokenRefusalOnce(bearerToken, event, routePrefix);
           setResponseStatus(event, 401);
           return {
             jsonrpc: "2.0",
@@ -1279,6 +1387,12 @@ export function mountA2A(
       }
       if (verifiedOrgFromSoleMembership) {
         event.context.__a2aOrgFromSoleMembership = true;
+      }
+      if (verifiedChannelRequester && verifiedOrgId) {
+        event.context.__a2aChannelMember = {
+          requesterEmail: verifiedChannelRequester,
+          orgId: verifiedOrgId,
+        };
       }
       if (servicePrincipalAllowedActions !== undefined) {
         event.context.__a2aServicePrincipalAllowedActions =

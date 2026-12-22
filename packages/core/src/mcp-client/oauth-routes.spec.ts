@@ -372,6 +372,21 @@ describe("MCP OAuth callback flow validation", () => {
     expect(reconfigure).not.toHaveBeenCalled();
   });
 
+  it("refuses the shared AUTH_DISABLED identity before persisting credentials", async () => {
+    callbackMocks.getSession.mockResolvedValue({ email: "dev@local.test" });
+    const reconfigure = vi.fn(async () => true);
+    const { event } = await invokeCallback(
+      { ...baseFlow, scopeId: "dev@local.test", owner: "dev@local.test" },
+      {},
+      reconfigure,
+    );
+
+    expect(event.res.status).toBe(403);
+    expect(callbackMocks.finishMcpOAuthAuthorization).not.toHaveBeenCalled();
+    expect(callbackMocks.addOAuthRemoteServer).not.toHaveBeenCalled();
+    expect(reconfigure).not.toHaveBeenCalled();
+  });
+
   it("rejects anonymous OAuth callbacks before resolving or persisting credentials", async () => {
     callbackMocks.getSession.mockResolvedValue({
       email: "anon-visitor@agent-native.com",

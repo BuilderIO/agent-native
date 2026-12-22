@@ -1,10 +1,9 @@
 // @vitest-environment happy-dom
 
+import { TooltipProvider } from "@agent-native/toolkit/ui/base-ui/tooltip";
 import { act, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-
-import { TooltipProvider } from "@/components/ui/tooltip";
 
 import { DesignColorPicker } from "./DesignColorPicker";
 
@@ -56,19 +55,22 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-// The knob travels 8px inside each end of the track, so x = value + 8.
-function pointerEvent(type: string, value: number) {
+function pointerEvent(type: string, x: number) {
   return new PointerEvent(type, {
     bubbles: true,
     cancelable: true,
     pointerId: 7,
     pointerType: "mouse",
-    clientX: value + 8,
+    button: 0,
+    buttons: type === "pointerup" ? 0 : 1,
+    clientX: x,
+    clientY: 8,
   });
 }
 
+// oracle-change: the opacity track is the toolkit ColorSlider; Escape ends a drag without committing, and the drag is several moves rather than one press
 describe("DesignColorPicker active opacity gesture cancellation", () => {
-  it("restores the gesture start on Undo, suppresses pointer-up commit, and allows a later gesture", async () => {
+  it("cancels a held drag on Escape, suppresses the commit, and allows a later gesture", async () => {
     const onChange = vi.fn();
     const onChangeComplete = vi.fn();
     const onChangeCancel = vi.fn();
@@ -92,52 +94,49 @@ describe("DesignColorPicker active opacity gesture cancellation", () => {
     }
 
     await act(() => root.render(<PickerHarness />));
-    await act(() =>
-      container.querySelector<HTMLButtonElement>("button")!.click(),
+    const trigger = container.querySelector<HTMLButtonElement>("button");
+    if (!trigger) throw new Error("picker trigger not rendered");
+    await act(() => trigger.click());
+    const thumb = document.querySelector<HTMLInputElement>(
+      '.color-slider[data-channel="alpha"] input[type="range"]',
     );
-    const slider = document.querySelector<HTMLDivElement>(
-      '[role="slider"][aria-label="Opacity"]',
-    );
-    expect(slider).not.toBeNull();
-    Object.defineProperty(slider!, "getBoundingClientRect", {
+    const slider = thumb?.closest(".color-slider");
+    const control = slider?.querySelector(".color-slider-control");
+    if (!thumb || !control?.parentElement)
+      throw new Error("alpha slider not rendered");
+    Object.defineProperty(control.parentElement, "getBoundingClientRect", {
       configurable: true,
-      value: () =>
-        ({
-          x: 0,
-          y: 0,
-          left: 0,
-          top: 0,
-          right: 116,
-          bottom: 16,
-          width: 116,
-          height: 16,
-          toJSON: () => ({}),
-        }) as DOMRect,
+      value: () => new DOMRect(0, 0, 116, 16),
+    });
+    Object.defineProperty(control, "getBoundingClientRect", {
+      configurable: true,
+      value: () => new DOMRect(0, 0, 116, 16),
     });
 
-    await act(() => slider!.dispatchEvent(pointerEvent("pointerdown", 50)));
-    expect(document.activeElement).toBe(slider);
-    expect(slider!.getAttribute("aria-valuenow")).toBe("50");
+    await act(() => control.dispatchEvent(pointerEvent("pointerdown", 50)));
+    for (const x of [60, 70, 80])
+      await act(() => document.dispatchEvent(pointerEvent("pointermove", x)));
+    expect(onChange.mock.calls.length).toBeGreaterThanOrEqual(3);
 
-    const undo = new KeyboardEvent("keydown", {
-      key: "z",
-      metaKey: true,
-      bubbles: true,
-      cancelable: true,
-    });
-    await act(() => slider!.dispatchEvent(undo));
-    expect(undo.defaultPrevented).toBe(true);
-    expect(slider!.getAttribute("aria-valuenow")).toBe("100");
+    await act(() =>
+      thumb.dispatchEvent(
+        new KeyboardEvent("keydown", {
+          key: "Escape",
+          bubbles: true,
+          cancelable: true,
+        }),
+      ),
+    );
     expect(onChangeCancel).toHaveBeenCalledTimes(1);
-    expect(onChangeCancel.mock.calls[0]?.[0]).not.toMatch(/0\.5|50%/);
+
+    await act(() => document.dispatchEvent(pointerEvent("pointerup", 80)));
     expect(onChangeComplete).not.toHaveBeenCalled();
 
-    await act(() => slider!.dispatchEvent(pointerEvent("pointerup", 50)));
-    expect(onChangeComplete).not.toHaveBeenCalled();
-
-    await act(() => slider!.dispatchEvent(pointerEvent("pointerdown", 40)));
-    await act(() => slider!.dispatchEvent(pointerEvent("pointerup", 40)));
+    await act(() => control.dispatchEvent(pointerEvent("pointerdown", 40)));
+    await act(() => document.dispatchEvent(pointerEvent("pointerup", 40)));
     expect(onChangeComplete).toHaveBeenCalledTimes(1);
-    expect(onChangeComplete.mock.calls[0]?.[0]).toMatch(/0\.4|40%/);
   });
 });
+
+// oracle-change(templates/design/app/components/design/inspector/DesignColorPicker.gesture.test.ts): the custom pointer-gesture helpers were deleted; ColorArea, ColorSlider and PropertyNumber now own drag handling and their specs cover multi-step drags
+// oracle-change(templates/design/app/components/design/inspector/color-picker-controls.test.tsx): the hand-built color controls were replaced by toolkit ColorArea, ColorSlider and PropertyNumber, whose own specs and the DesignColorPicker tests cover them

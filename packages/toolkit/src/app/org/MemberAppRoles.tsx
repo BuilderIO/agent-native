@@ -7,6 +7,7 @@ import { useSetAppMemberRoles } from "@agent-native/core/client/org";
 // Type-only: erased at build time, so declaring app roles pulls no server or
 // database code into the browser bundle.
 import type { AppRolesDescriptor } from "@agent-native/core/org/app-roles";
+import type { OrgRole } from "@agent-native/core/org/types";
 import { Button as ToolkitButton } from "@agent-native/toolkit/ui/button";
 import { Checkbox } from "@agent-native/toolkit/ui/checkbox";
 import {
@@ -33,11 +34,13 @@ export function AppRoleControl({
   appRoles,
   assignedRoles,
   canManage,
+  orgRole,
 }: {
   email: string;
   appRoles: AppRolesDescriptor;
   assignedRoles: string[];
   canManage: boolean;
+  orgRole?: OrgRole | null;
 }) {
   const t = useT();
   const [open, setOpen] = useState(false);
@@ -51,14 +54,22 @@ export function AppRoleControl({
 
   // An unassigned member shows the app's default only as a hint. The default
   // never satisfies a server guard, so it must not read as a granted role.
+  const accessFromOrgRole =
+    !draftRoles.length &&
+    appRoles.orgAdminsHaveAccess === true &&
+    (orgRole === "owner" || orgRole === "admin");
   const summary = draftRoles.length
     ? draftRoles.map(labelFor).join(", ")
-    : t("org.notAssigned");
+    : accessFromOrgRole
+      ? t("org.appAccessFromOrgRole")
+      : t("org.notAssigned");
   const display = (
     <span
       className={cn(
         "text-sm",
-        draftRoles.length ? "text-foreground" : "text-muted-foreground",
+        draftRoles.length || accessFromOrgRole
+          ? "text-foreground"
+          : "text-muted-foreground",
       )}
     >
       {summary}

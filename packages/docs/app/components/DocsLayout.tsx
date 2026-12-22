@@ -55,13 +55,17 @@ export default function DocsLayout({
   children,
   markdownUrl,
   toc,
+  hideEditLink,
 }: {
   children: ReactNode;
   markdownUrl?: string;
   toc?: TocItem[];
+  hideEditLink?: boolean;
 }) {
   const location = useLocation();
-  const editUrl = docsEditUrlForPathname(location.pathname);
+  const editUrl = hideEditLink
+    ? undefined
+    : docsEditUrlForPathname(location.pathname);
   useLegacyFragmentRedirect(location.pathname, location.hash);
 
   return (

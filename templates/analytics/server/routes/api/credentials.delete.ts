@@ -1,4 +1,4 @@
-import { readBody } from "@agent-native/core/server";
+import { privilegedRequestRefusal, readBody } from "@agent-native/core/server";
 import { defineEventHandler, setResponseStatus } from "h3";
 
 import { credentialKeys } from "../../lib/credential-keys";
@@ -31,6 +31,8 @@ export default defineEventHandler(async (event) => {
     setResponseStatus(event, 401);
     return { error: "Sign in to delete credentials" };
   }
+  const privilegedRefusal = privilegedRequestRefusal(event, ctx.userEmail);
+  if (privilegedRefusal) return privilegedRefusal;
 
   for (const key of filtered) {
     await deleteResolvedCredential(key, ctx);

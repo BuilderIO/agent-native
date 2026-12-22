@@ -1,0 +1,61 @@
+---
+title: "واجهة سطر الأوامر للMods ومهارات الوكيل"
+description: "تمنحك واجهة سطر الأوامر للMods نسخة محلية من تطبيق مفتوح المصدر. أضف ميزة على فرع Git من الطرفية أو باستخدام وكيل برمجة."
+---
+
+# واجهة سطر الأوامر للMods ومهارات الوكيل
+
+## إعداد مهارات الوكيل {#skills}
+
+شغّل هذا الأمر مرة واحدة في المشروع واختر وكيل البرمجة.
+
+```bash
+npx an-mod skills install
+```
+
+أدخل أحد الأمرين في المحادثة. ينزّل الوكيل الإصدار المحدد ويطبّق التعديل على فرع Git مستقل ثم يشغّل التطبيق. شغّل فقط التعليمات البرمجية التي تثق بها.
+
+```text
+/an-mod t3-code simple-sidebar
+/an-mod opencode opencode-diff-bookmarks
+```
+
+## إعداد واجهة سطر الأوامر {#setup}
+
+Node.js ≥ 22.18 · Git · T3 Code (Node.js 26.14.0, pnpm 12.26.0) · OpenCode (Bun 1.4.4)
+
+```bash
+npx an-mod@latest t3-code simple-sidebar
+```
+
+استخدم `--plan` لمعاينة التغييرات و`--dir <parent>` لاختيار المجلد الأب و`--foreground` للانتظار حتى إغلاق التطبيق.
+
+## تجربة Paste table {#paste-table}
+
+Excalidraw · Node.js 22.18+ (22.x) · Yarn Classic 1.22.22
+
+راجع [مصدر Excalidraw](https://github.com/excalidraw/excalidraw) قبل تشغيل نصوصه البرمجية.
+
+```bash
+npx an-mod install excalidraw
+npx an-mod find "paste table"
+npx an-mod add excalidraw-paste-table --plan
+```
+
+تحقق من الهدف والملفات والأساس في الخطة. عندما تطابق ما تريد طبق التصحيح وشغل النتيجة.
+
+```bash
+npx an-mod add excalidraw-paste-table
+npx an-mod open excalidraw
+```
+
+انسخ صفي خلايا والصقهما على لوحة الرسم واختر **Table**. حرر خلية للتحقق من عمل الجدول. للتراجع عن آخر تغيير شغل `npx an-mod rollback --repo excalidraw`.
+
+## مهارات أخرى
+
+| جرّب في المحادثة                                                   | ما يفعله الوكيل                                                          |
+| ------------------------------------------------------------------ | ------------------------------------------------------------------------ |
+| [`/an-install excalidraw`](/docs/mod-cli-install/)                 | يُعدّ نسخة قابلة للتعديل من Excalidraw ويعرض مسارها.                     |
+| [`/an-mod-search paste table`](/docs/mod-cli-stack/)               | يبحث عن Paste table ويتحقق من توفر رقعة للشيفرة المصدرية.                |
+| [`/an-mod-add excalidraw-paste-table`](/docs/mod-cli-stack/#stack) | يطبّق الرقعة على فرع منفصل ويعرض الفروق.                                 |
+| [`/an-mod-publish my-mod`](/docs/mod-cli-publish/)                 | يحزم التغييرات باسم `my-mod` ويعرض الوجهة. يتطلب الدفع إذنًا صريحًا منك. |

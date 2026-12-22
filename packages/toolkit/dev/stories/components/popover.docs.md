@@ -7,13 +7,13 @@ Use a `className` callback to style a part from its current state. For example, 
 The root accepts `open` and `onOpenChange` when selection or navigation controls its visibility. `OverlayScope` supplies a themed portal target, and `container` on the popup overrides that target. Keep field values outside the popup when edits should survive dismissal. Inside a dialog, Escape closes the popover and returns focus to its trigger. A second Escape closes the dialog.
 
 ```tsx
+import { Button } from "@agent-native/toolkit/ui/base-ui/button";
 import {
   Popover,
   PopoverTrigger,
   PopoverPopup,
   PopoverTitle,
 } from "@agent-native/toolkit/ui/base-ui/popover";
-import { Button } from "@agent-native/toolkit/ui/base-ui/button";
 import { Switch } from "@agent-native/toolkit/ui/base-ui/switch";
 
 export function GridSettings() {
@@ -32,6 +32,10 @@ export function GridSettings() {
   );
 }
 ```
+
+Set `padding` (`none`, `2`, `3` or `4`) and `width` (pixels, or a CSS length such as `var(--anchor-width)`) on `PopoverPopup` instead of overriding them with utility classes. Use `padding="none"` for content that draws to the edge.
+
+Put a `PopoverHeader` first for a row with an `icon`, the `PopoverTitle` as its child, an `accessory` that stays visible when the title truncates, and trailing `actions`. Follow it with a `PopoverBody` for the stacked content; the popup stacks them with separators between.
 
 [Edit a value inside a dialog](?path=/story/components-popover--inside-dialog)
 

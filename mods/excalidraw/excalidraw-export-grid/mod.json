@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "excalidraw-export-grid",
+  "app": "excalidraw",
+  "title": "Export grid",
+  "description": "Keep the graph paper behind a floor plan when saving it as a PNG.",
+  "summary": "Keep the graph paper behind a floor plan when saving it as a PNG.",
+  "base": "a2ec2889babf7d2295469c6d90ebe77fae57df84",
+  "version": 1,
+  "defaultOn": false,
+  "icon": "assets/icon.svg",
+  "promoTile": "assets/preview-1.webp",
+  "screenshots": ["assets/preview-1.webp", "assets/preview-2.webp"],
+  "author": "Agent Native",
+  "kind": "source",
+  "metadata": {
+    "intent": "Add Include grid beside Background in Export image. Use the drawing’s grid spacing and origin for the preview, PNG, clipboard and SVG without changing the canvas."
+  }
+}

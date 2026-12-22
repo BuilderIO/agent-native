@@ -80,7 +80,12 @@ warm count are constants at the top of `MultiScreenCanvas.tsx`.
    renderer, previews included. The gates (heap, blanked screens, live
    editors) each carry their reason in the JSON; editor churn and frame times
    are reported only, because shared runners are too noisy for a fixed limit.
-   When a change improves a gated number, lower its `max` in the same PR.
+   After the session it seeds a 700-screen board (`bigBoardScreens`) and gates
+   counts, not timings: painted off-screen screens, DOM nodes per screen,
+   mounted layer rows and unpaused screen iframes. A change that makes work
+   grow with screen count fails there even though the 48-screen session never
+   sees it. When a change improves a gated number, lower its `max` in the
+   same PR.
 3. **Frame times for pan, zoom, idle, load or drag**: `pnpm perf:canvas-bench`.
    Use the `design-canvas-bench` skill to record and compare them.
 4. **When the budget fails or a report comes in**, read

@@ -103,6 +103,10 @@ export function createCustomProviderRegistrationAction<
 >(options: CreateCustomProviderRegistrationActionOptions<TSchema> = {}) {
   const schema = options.schema ?? CustomProviderRegistrationSchema;
   return defineAction({
+    privileged: (args) => {
+      const { operation } = args as RegistrationArgs;
+      return operation === "upsert" || operation === "delete";
+    },
     requiresSignedInBrowser: true,
     description:
       options.description ??

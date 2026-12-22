@@ -25,6 +25,7 @@ import {
   isTrustedFrameMessage,
   tryDelegateBuildRequestToBuilder,
 } from "@agent-native/core/client/host";
+import { useHostChat } from "@agent-native/core/client/host-chat";
 import { useFormatters, useT } from "@agent-native/core/client/i18n";
 import { useOrg } from "@agent-native/core/client/org";
 import {
@@ -92,6 +93,10 @@ function ProviderSettingsLink() {
   );
 }
 
+function useComposerHostChat(): boolean {
+  return useHostChat() !== null;
+}
+
 export const coreComposerAdapters: CoreComposerRuntimeAdapters = {
   resolvePath: resolveComposerPath,
   models: {
@@ -102,6 +107,7 @@ export const coreComposerAdapters: CoreComposerRuntimeAdapters = {
   },
   agentChat: {
     sendToAgentChat,
+    useHostChat: useComposerHostChat,
     setContextItem: setAgentChatContextItem,
     requestThreadOpen: requestAgentChatThreadOpen,
     formatContextItems: (items) =>

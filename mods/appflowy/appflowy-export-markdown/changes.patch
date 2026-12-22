@@ -1,0 +1,547 @@
+diff --git a/frontend/appflowy_flutter/lib/agent_native/markdown_action.dart b/frontend/appflowy_flutter/lib/agent_native/markdown_action.dart
+new file mode 100644
+index 0000000..76f177a
+--- /dev/null
++++ b/frontend/appflowy_flutter/lib/agent_native/markdown_action.dart
+@@ -0,0 +1,91 @@
++import 'dart:io';
++
++import 'package:appflowy/agent_native/markdown_tree.dart' as tree;
++import 'package:appflowy/generated/flowy_svgs.g.dart';
++import 'package:appflowy/generated/locale_keys.g.dart';
++import 'package:appflowy/plugins/document/application/document_data_pb_extension.dart';
++import 'package:appflowy/plugins/document/application/document_service.dart';
++import 'package:appflowy/shared/loading.dart';
++import 'package:appflowy/startup/startup.dart';
++import 'package:appflowy/workspace/application/view/view_ext.dart';
++import 'package:appflowy/workspace/application/view/view_service.dart';
++import 'package:appflowy/workspace/presentation/home/toast.dart';
++import 'package:appflowy/workspace/presentation/widgets/pop_up_action.dart';
++import 'package:appflowy_backend/protobuf/flowy-folder/view.pb.dart';
++import 'package:appflowy_result/appflowy_result.dart';
++import 'package:easy_localization/easy_localization.dart';
++import 'package:flowy_infra/file_picker/file_picker_service.dart';
++import 'package:flowy_infra_ui/flowy_infra_ui.dart';
++import 'package:flutter/material.dart';
++
++final markdownEnabled =
++    Platform.environment['AGENT_NATIVE_APPFLOWY_MARKDOWN'] == '1';
++
++String get markdownLabel => '${LocaleKeys.settings_files_export.tr()} Markdown';
++
++tree.Page _page(ViewPB view) => (
++      id: view.id,
++      name: view.nameOrDefault,
++      document: !view.isSpace && view.layout == ViewLayoutPB.Document,
++    );
++
++Future<void> exportMarkdown(BuildContext context, tree.Page root) async {
++  final loading = Loading(context);
++  try {
++    final path = await getIt<FilePickerService>().getDirectoryPath(
++      title: '$markdownLabel: ${root.name}',
++    );
++    if (path == null || path.isEmpty || !context.mounted) return;
++    loading.start();
++    final service = DocumentService();
++    final folder = await tree.exportMarkdownTree(
++      destination: Directory(path),
++      root: root,
++      children: (id) async {
++        final views =
++            await ViewBackendService.getChildViews(viewId: id).getOrThrow();
++        return views.map(_page).toList();
++      },
++      read: (id) async {
++        final data = await service.getDocument(documentId: id).getOrThrow();
++        final document = data.toDocument();
++        if (document == null) throw const FormatException();
++        return document.toJson();
++      },
++    );
++    showMessageToast(
++      '${LocaleKeys.settings_files_exportFileSuccess.tr()}\n${folder.path}',
++    );
++  } catch (_) {
++    showMessageToast(LocaleKeys.settings_files_exportFileFail.tr());
++  } finally {
++    loading.stop();
++  }
++}
++
++class MarkdownAction extends CustomActionCell {
++  MarkdownAction(this.view);
++  final ViewPB view;
++
++  @override
++  Widget buildWithContext(
++    BuildContext context,
++    PopoverController controller,
++    PopoverMutex? mutex,
++  ) {
++    return SizedBox(
++      height: 34,
++      child: FlowyIconTextButton(
++        margin: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
++        iconPadding: 10,
++        leftIconBuilder: (_) => const FlowySvg(FlowySvgs.export_markdown_s),
++        textBuilder: (_) =>
++            FlowyText.regular(markdownLabel, fontSize: 14, figmaLineHeight: 18),
++        onTap: () {
++          controller.close();
++          exportMarkdown(context, _page(view));
++        },
++      ),
++    );
++  }
++}
+diff --git a/frontend/appflowy_flutter/lib/agent_native/markdown_tree.dart b/frontend/appflowy_flutter/lib/agent_native/markdown_tree.dart
+new file mode 100644
+index 0000000..b47a08a
+--- /dev/null
++++ b/frontend/appflowy_flutter/lib/agent_native/markdown_tree.dart
+@@ -0,0 +1,199 @@
++import 'dart:io';
++
++typedef Block = Map<String, dynamic>;
++typedef Page = ({String id, String name, bool document});
++
++List<Block> _children(Block node) =>
++    (node['children'] as List? ?? const []).cast<Block>();
++
++String _escape(String text) => text
++    .replaceAllMapped(RegExp(r'[\\*`_\[\]<>~]'), (m) => '\\${m[0]}')
++    .replaceAllMapped(
++      RegExp(r'^(\s*)(\d*)([#.+)-])(?=\s)', multiLine: true),
++      (m) => '${m[1]}${m[2]}\\${m[3]}',
++    );
++
++String _ticks(String text, int minimum) {
++  var length = minimum;
++  for (final run in RegExp('`+').allMatches(text)) {
++    if (run.end - run.start >= length) length = run.end - run.start + 1;
++  }
++  return '`' * length;
++}
++
++String _inline(Block op) {
++  final insert = op['insert'];
++  if (insert is! String) return '';
++  final marks = op['attributes'] as Map? ?? const {};
++  var text = _escape(insert);
++  if (marks['code'] == true) {
++    final ticks = _ticks(insert, 1);
++    final pad = insert.startsWith('`') || insert.endsWith('`') ? ' ' : '';
++    text = '$ticks$pad$insert$pad$ticks';
++  }
++  if (marks['bold'] == true) text = '**$text**';
++  if (marks['italic'] == true) text = '*$text*';
++  if (marks['strikethrough'] == true) text = '~~$text~~';
++  final href = marks['href'];
++  if (href is String &&
++      ['http', 'https', 'mailto'].contains(Uri.tryParse(href)?.scheme)) {
++    text = '[$text](<${Uri.encodeFull(href)}>)';
++  }
++  return text;
++}
++
++String _table(Block node) {
++  final rows = <List<String>>[];
++  String cell(Block block) =>
++      _render(block).replaceAll('|', r'\|').replaceAll('\n', '<br>');
++  final children = _children(node);
++  if (node['type'] == 'table') {
++    final columns = node['data']['colsLen'] as int;
++    if (columns <= 0) throw const FormatException();
++    final ordered = children.toList();
++    int position(Block cell) =>
++        (cell['data']['rowPosition'] as int) * columns +
++        (cell['data']['colPosition'] as int);
++    ordered.sort((a, b) => position(a).compareTo(position(b)));
++    for (final child in ordered) {
++      if (rows.isEmpty || rows.last.length == columns) rows.add([]);
++      rows.last.add(cell(child));
++    }
++  } else {
++    for (final row in children) {
++      rows.add(_children(row).map(cell).toList());
++    }
++  }
++  if (rows.isEmpty) return '';
++  final width = rows.map((r) => r.length).reduce((a, b) => a > b ? a : b);
++  rows.insert(1, List.filled(width, '---'));
++  return rows
++      .map(
++        (row) => '| ${[
++          ...row,
++          ...List.filled(width - row.length, ''),
++        ].join(' | ')} |',
++      )
++      .join('\n');
++}
++
++String _render(Block node) {
++  final data = node['data'] as Map? ?? const {};
++  final ops = (data['delta'] as List? ?? const []).cast<Block>();
++  final type = node['type'];
++  if (type == 'simple_table' || type == 'table') return _table(node);
++  if (type == 'code') {
++    final code = ops.map((op) => op['insert']).whereType<String>().join();
++    final fence = _ticks(code, 3);
++    final lang = (data['language'] as String? ?? '')
++        .replaceAll(RegExp(r'[^\w.+#-]'), '');
++    return '$fence$lang\n$code${code.endsWith('\n') ? '' : '\n'}$fence';
++  }
++  final text = ops.map(_inline).join();
++  final prefix = switch (type) {
++    'todo_list' => data['checked'] == true ? '- [x] ' : '- [ ] ',
++    'bulleted_list' => '- ',
++    'numbered_list' => '1. ',
++    _ => '',
++  };
++  final parts = StringBuffer(
++    switch (type) {
++      'heading' => '${'#' * ((data['level'] as int? ?? 1).clamp(1, 6))} $text',
++      'divider' => '---',
++      _ => '$prefix$text',
++    },
++  );
++  var previousList = false;
++  for (final child in _children(node)) {
++    final body = _render(child);
++    if (body.isEmpty) continue;
++    final list = const ['todo_list', 'bulleted_list', 'numbered_list']
++        .contains(child['type']);
++    if (parts.isNotEmpty)
++      parts.write(list && (previousList || prefix.isNotEmpty) ? '\n' : '\n\n');
++    final indent = prefix.isEmpty
++        ? ''
++        : prefix == '1. '
++            ? '   '
++            : '  ';
++    parts.write(indent + body.replaceAll('\n', '\n$indent'));
++    previousList = list;
++  }
++  final body = parts.toString();
++  return type == 'quote' ? '> ${body.replaceAll('\n', '\n> ')}' : body;
++}
++
++String markdown(String title, Block json) {
++  final body = _render(json['document'] as Block);
++  return '# ${_escape(title)}${body.isEmpty ? '' : '\n\n$body'}\n';
++}
++
++String _stem(String title) {
++  final name = String.fromCharCodes(title.runes.take(55))
++      .replaceAll(RegExp(r'[\\/:*?"<>|\x00-\x1f]'), '-')
++      .replaceAll(RegExp(r'^[. ]+|[. ]+$'), '');
++  if (name.isEmpty) return 'Untitled';
++  return RegExp(r'^(con|prn|aux|nul|com\d|lpt\d)(\.|$)', caseSensitive: false)
++          .hasMatch(name)
++      ? '_$name'
++      : name;
++}
++
++Future<Directory> exportMarkdownTree({
++  required Directory destination,
++  required Page root,
++  required Future<List<Page>> Function(String id) children,
++  required Future<Block> Function(String id) read,
++}) async {
++  final folder = await destination.createTemp('${_stem(root.name)} ');
++  final seen = <String>{};
++  var count = 0;
++  Future<void> write(Page page, Directory parent, String name) async {
++    if (!seen.add(page.id)) throw const FormatException();
++    if (page.document) {
++      final body = markdown(
++        page.name.trim().replaceAll(RegExp(r'[\r\n]+'), ' '),
++        await read(page.id),
++      );
++      final file = File('${parent.path}/$name.md');
++      await file.create(exclusive: true);
++      await file.writeAsString(body);
++      count++;
++    }
++    final nested = await children(page.id);
++    if (nested.isEmpty) return;
++    final dir = page == root
++        ? folder
++        : await Directory('${parent.path}/$name').create();
++    final used = <String>{};
++    if (page == root && page.document) used.add('$name.md'.toLowerCase());
++    for (final child in nested) {
++      final stem = _stem(child.name);
++      var next = stem;
++      var suffix = 2;
++      while (used.contains(next.toLowerCase()) ||
++          used.contains('$next.md'.toLowerCase())) {
++        next = '$stem (${suffix++})';
++      }
++      used.add(next.toLowerCase());
++      used.add('$next.md'.toLowerCase());
++      await write(child, dir, next);
++    }
++  }
++
++  try {
++    await write(root, folder, _stem(root.name));
++    if (count == 0) throw const FormatException();
++    final stem = _stem(root.name);
++    var target = '${destination.path}/$stem';
++    var suffix = 2;
++    while (await FileSystemEntity.type(target, followLinks: false) !=
++        FileSystemEntityType.notFound) {
++      target = '${destination.path}/$stem (${suffix++})';
++    }
++    return await folder.rename(target);
++  } catch (_) {
++    await folder.delete(recursive: true);
++    rethrow;
++  }
++}
+diff --git a/frontend/appflowy_flutter/lib/workspace/presentation/home/menu/sidebar/space/space_more_popup.dart b/frontend/appflowy_flutter/lib/workspace/presentation/home/menu/sidebar/space/space_more_popup.dart
+index 4bc63bf..da88af1 100644
+--- a/frontend/appflowy_flutter/lib/workspace/presentation/home/menu/sidebar/space/space_more_popup.dart
++++ b/frontend/appflowy_flutter/lib/workspace/presentation/home/menu/sidebar/space/space_more_popup.dart
+@@ -1,3 +1,4 @@
++import 'package:appflowy/agent_native/markdown_action.dart';
+ import 'package:appflowy/features/workspace/logic/workspace_bloc.dart';
+ import 'package:appflowy/generated/flowy_svgs.g.dart';
+ import 'package:appflowy/generated/locale_keys.g.dart';
+@@ -31,10 +32,13 @@ class SpaceMorePopup extends StatelessWidget {
+   @override
+   Widget build(BuildContext context) {
+     final wrappers = _buildActionTypeWrappers();
+-    return PopoverActionList<SpaceMoreActionTypeWrapper>(
++    return PopoverActionList<CustomActionCell>(
+       direction: PopoverDirection.bottomWithLeftAligned,
+       offset: const Offset(0, 8),
+-      actions: wrappers,
++      actions: [
++        ...wrappers,
++        if (markdownEnabled) MarkdownAction(space),
++      ],
+       constraints: const BoxConstraints(
+         minWidth: 260,
+       ),
+diff --git a/frontend/appflowy_flutter/lib/workspace/presentation/home/menu/view/view_more_action_button.dart b/frontend/appflowy_flutter/lib/workspace/presentation/home/menu/view/view_more_action_button.dart
+index 5e49de1..71bad4c 100644
+--- a/frontend/appflowy_flutter/lib/workspace/presentation/home/menu/view/view_more_action_button.dart
++++ b/frontend/appflowy_flutter/lib/workspace/presentation/home/menu/view/view_more_action_button.dart
+@@ -1,3 +1,4 @@
++import 'package:appflowy/agent_native/markdown_action.dart';
+ import 'package:appflowy/generated/flowy_svgs.g.dart';
+ import 'package:appflowy/shared/icon_emoji_picker/flowy_icon_emoji_picker.dart';
+ import 'package:appflowy/shared/icon_emoji_picker/tab.dart';
+@@ -39,11 +40,15 @@ class ViewMoreActionPopover extends StatelessWidget {
+   @override
+   Widget build(BuildContext context) {
+     final wrappers = _buildActionTypeWrappers();
+-    return PopoverActionList<ViewMoreActionTypeWrapper>(
++    return PopoverActionList<CustomActionCell>(
+       controller: controller,
+       direction: PopoverDirection.bottomWithLeftAligned,
+       offset: const Offset(0, 8),
+-      actions: wrappers,
++      actions: [
++        ...wrappers,
++        if (markdownEnabled && view.layout == ViewLayoutPB.Document)
++          MarkdownAction(view),
++      ],
+       constraints: const BoxConstraints(minWidth: 260),
+       onPopupBuilder: () => onEditing(true),
+       buildChild: buildChild,
+diff --git a/frontend/appflowy_flutter/lib/workspace/presentation/settings/pages/settings_manage_data_view.dart b/frontend/appflowy_flutter/lib/workspace/presentation/settings/pages/settings_manage_data_view.dart
+index 2763ae8..93a216c 100644
+--- a/frontend/appflowy_flutter/lib/workspace/presentation/settings/pages/settings_manage_data_view.dart
++++ b/frontend/appflowy_flutter/lib/workspace/presentation/settings/pages/settings_manage_data_view.dart
+@@ -1,5 +1,6 @@
+ import 'dart:async';
+ 
++import 'package:appflowy/agent_native/markdown_action.dart';
+ import 'package:appflowy/core/helpers/url_launcher.dart';
+ import 'package:appflowy/features/settings/settings.dart';
+ import 'package:appflowy/generated/flowy_svgs.g.dart';
+@@ -121,6 +122,21 @@ class SettingsManageDataView extends StatelessWidget {
+                     LocaleKeys.settings_manageDataPage_importData_tooltip.tr(),
+                 children: const [_ImportDataField()],
+               ),
++              if (markdownEnabled && !isCloudWorkspace)
++                SettingsCategory(
++                  title: LocaleKeys.settings_files_exportData.tr(),
++                  children: [
++                    SingleSettingAction(
++                      label: workspace.name,
++                      buttonLabel: markdownLabel,
++                      onPressed: () => exportMarkdown(context, (
++                        id: workspace.workspaceId,
++                        name: workspace.name,
++                        document: false,
++                      )),
++                    ),
++                  ],
++                ),
+               if (kDebugMode) ...[
+                 SettingsCategory(
+                   title: LocaleKeys.settings_files_exportData.tr(),
+diff --git a/frontend/appflowy_flutter/test/agent_native/markdown_tree_test.dart b/frontend/appflowy_flutter/test/agent_native/markdown_tree_test.dart
+new file mode 100644
+index 0000000..8ec7163
+--- /dev/null
++++ b/frontend/appflowy_flutter/test/agent_native/markdown_tree_test.dart
+@@ -0,0 +1,154 @@
++import 'dart:io';
++
++import '../../lib/agent_native/markdown_tree.dart';
++
++void equal(Object actual, Object expected) {
++  if (actual != expected)
++    throw StateError('Expected <$expected>, got <$actual>');
++}
++
++Block block(
++  String type, [
++  String text = '',
++  Block data = const {},
++  List<Block> children = const [],
++]) =>
++    {
++      'type': type,
++      'data': {
++        if (text.isNotEmpty)
++          'delta': [
++            {'insert': text},
++          ],
++        ...data,
++      },
++      'children': children,
++    };
++
++Block document(List<Block> blocks) =>
++    {'document': block('page', '', {}, blocks)};
++
++Future<void> main() async {
++  Block row(List<String> values) => block('simple_table_row', '', {}, [
++        for (final v in values)
++          block('simple_table_cell', '', {}, [block('paragraph', v)]),
++      ]);
++  final note = document([
++    block('heading', 'Launch', {'level': 2}),
++    block('paragraph', '', {
++      'delta': [
++        {
++          'insert': 'Ship',
++          'attributes': {'bold': true},
++        },
++        {'insert': ' to '},
++        {
++          'insert': 'beta',
++          'attributes': {'href': 'https://example.org/'},
++        },
++      ],
++    }),
++    block(
++      'todo_list',
++      'Test',
++      {'checked': true},
++      [block('todo_list', 'Offline')],
++    ),
++    block('todo_list', 'Release'),
++    block('simple_table', '', {}, [
++      row(['Name', 'Day']),
++      row(['A|B', 'Tue\nWed']),
++    ]),
++    block('code', 'print("```")\n  # unchanged', {'language': 'python'}),
++  ]);
++  equal(markdown('Studio', note), r'''# Studio
++
++## Launch
++
++**Ship** to [beta](<https://example.org/>)
++
++- [x] Test
++  - [ ] Offline
++- [ ] Release
++
++| Name | Day |
++| --- | --- |
++| A\|B | Tue<br>Wed |
++
++````python
++print("```")
++  # unchanged
++````
++''');
++  equal(
++    markdown(
++      'Legacy',
++      document([
++        block('table', '', {
++          'colsLen': 2,
++        }, [
++          for (final i in [0, 2, 1, 3])
++            block(
++              'table/cell',
++              '',
++              {'rowPosition': i ~/ 2, 'colPosition': i % 2},
++              [block('paragraph', '$i')],
++            ),
++        ]),
++      ]),
++    ),
++    '# Legacy\n\n| 0 | 1 |\n| --- | --- |\n| 2 | 3 |\n',
++  );
++
++  const root = (id: 'root', name: 'Studio', document: false);
++  const page = (id: 'page', name: 'Plan', document: true);
++  final views = <String, List<Page>>{
++    'root': [page, (id: 'second', name: 'plan', document: true)],
++    'page': [(id: 'sub', name: '../Task', document: true)],
++    'sub': [(id: 'deep', name: 'CON', document: true)],
++  };
++  final temp = await Directory.systemTemp.createTemp();
++  try {
++    Future<Directory> run(Page start) => exportMarkdownTree(
++          destination: temp,
++          root: start,
++          children: (id) async => views[id] ?? [],
++          read: (id) async =>
++              id == 'page' ? note : document([block('paragraph', id)]),
++        );
++    final first = await run(root);
++    equal(first.path, '${temp.path}/Studio');
++    equal(
++      await File('${first.path}/Plan.md').readAsString(),
++      markdown('Plan', note),
++    );
++    equal(
++      await File('${first.path}/plan (2).md').readAsString(),
++      '# plan\n\nsecond\n',
++    );
++    equal(
++      await File('${first.path}/Plan/-Task/_CON.md').readAsString(),
++      '# CON\n\ndeep\n',
++    );
++    equal((await run(root)).path, '${temp.path}/Studio (2)');
++    final subtree = await run(page);
++    equal(
++      await File('${subtree.path}/-Task.md').readAsString(),
++      '# ../Task\n\nsub\n',
++    );
++    equal(await File('${subtree.path}/plan (2).md').exists(), false);
++    views['deep'] = [root];
++    try {
++      await run(root);
++      throw StateError('Cycle accepted');
++    } on FormatException {
++      equal(await temp.list().length, 3);
++      equal(
++        await File('${first.path}/Plan.md').readAsString(),
++        markdown('Plan', note),
++      );
++    }
++  } finally {
++    await temp.delete(recursive: true);
++  }
++}

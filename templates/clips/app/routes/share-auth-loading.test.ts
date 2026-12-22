@@ -41,12 +41,12 @@ describe("authenticated recording route loading", () => {
       "h-[var(--agent-native-viewport-height,100vh)] min-h-0",
     );
     expect(route).toMatch(/className="[^"]*min-h-0 flex-1 overflow-y-auto/);
-    expect(route).toContain("request-recording-access");
-    expect(route).toContain("RequestAccessDialog");
-    expect(route).toContain("requesterEmail");
-    expect(route).toContain("submitGuestAccessRequest");
-    expect(route).toContain("deniedData.accessRequestToken");
-    expect(route).toContain("...(userEmail ? { viewerEmail: userEmail } : {})");
+    // oracle-change: Clips access requests moved to the framework's shared flow, so the share page keeps no request code of its own.
+    expect(route).toContain("<RecordingAccessScreen");
+    expect(route).not.toContain("request-recording-access");
+    expect(route).not.toContain("RequestAccessDialog");
+    expect(route).not.toContain("requesterEmail");
+    expect(route).not.toContain("accessRequestToken");
     expect(route).toContain("apiAccessDeniedStatus");
     expect(route).toContain("accessDeniedStatus");
     expect(route).toContain('const startAt = searchParams.get("at")');

@@ -108,7 +108,7 @@
         "alpha": 1,
         "hex": "#ffffff"
       },
-      "$description": "Fill of the movable thumb.",
+      "$description": "Fill of the movable thumb. When unset, the checked surface variant uses the accent contrast color.",
       "$extensions": {
         "com.agent-native": {
           "cssVariable": "--surface-raised"
@@ -124,9 +124,9 @@
       "$type": "color",
       "$value": {
         "colorSpace": "srgb",
-        "components": [0.623529, 0.164706, 0.164706],
+        "components": [0.898039, 0.282353, 0.301961],
         "alpha": 1,
-        "hex": "#9f2a2a"
+        "hex": "#e5484d"
       },
       "$description": "Ring around an invalid unchecked track.",
       "$extensions": {

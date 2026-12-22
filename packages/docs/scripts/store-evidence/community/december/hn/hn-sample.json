@@ -1,0 +1,138 @@
+{
+  "Photoshop": {
+    "query": "https://hn.algolia.com/api/v1/search_by_date?query=Photoshop&typoTolerance=false&tags=comment&hitsPerPage=1000&numericFilters=created_at_i%3C1797638400",
+    "updated": "2026-12",
+    "accounts": 48,
+    "threads": 29,
+    "largestThread": 6,
+    "earliest": "2026-08-17",
+    "latest": "2026-12-09",
+    "counts": {
+      "positive": 19,
+      "mixed": 9,
+      "negative": 20
+    }
+  },
+  "Figma": {
+    "query": "https://hn.algolia.com/api/v1/search_by_date?query=Figma&typoTolerance=false&tags=comment&hitsPerPage=1000&numericFilters=created_at_i%3C1797638400",
+    "updated": "2026-12",
+    "accounts": 44,
+    "threads": 21,
+    "largestThread": 9,
+    "earliest": "2026-05-21",
+    "latest": "2026-12-16",
+    "counts": {
+      "negative": 21,
+      "positive": 16,
+      "mixed": 7
+    }
+  },
+  "VSCode": {
+    "query": "https://hn.algolia.com/api/v1/search_by_date?query=VSCode&typoTolerance=false&tags=comment&hitsPerPage=1000&numericFilters=created_at_i%3C1797638400",
+    "updated": "2026-12",
+    "accounts": 47,
+    "threads": 35,
+    "largestThread": 5,
+    "earliest": "2026-09-24",
+    "latest": "2026-12-15",
+    "counts": {
+      "positive": 29,
+      "negative": 17,
+      "mixed": 1
+    }
+  },
+  "Zed": {
+    "query": "https://hn.algolia.com/api/v1/search_by_date?query=Zed&typoTolerance=false&tags=comment&hitsPerPage=1000&numericFilters=created_at_i%3C1797638400",
+    "updated": "2026-12",
+    "accounts": 44,
+    "threads": 27,
+    "largestThread": 6,
+    "earliest": "2026-08-25",
+    "latest": "2026-12-16",
+    "counts": {
+      "mixed": 5,
+      "negative": 13,
+      "positive": 26
+    }
+  },
+  "Lapce": {
+    "query": "https://hn.algolia.com/api/v1/search_by_date?query=Lapce&typoTolerance=false&tags=comment&hitsPerPage=1000&numericFilters=created_at_i%3C1797638400",
+    "updated": "2026-12",
+    "accounts": 21,
+    "threads": 13,
+    "largestThread": 5,
+    "earliest": "2022-03-17",
+    "latest": "2025-07-23",
+    "counts": {
+      "mixed": 4,
+      "negative": 9,
+      "positive": 8
+    }
+  },
+  "Miro": {
+    "query": "https://hn.algolia.com/api/v1/search_by_date?query=Miro&queryType=prefixNone&typoTolerance=false&tags=comment&hitsPerPage=1000&numericFilters=created_at_i%3C1797638400",
+    "updated": "2026-12",
+    "accounts": 45,
+    "threads": 40,
+    "largestThread": 4,
+    "earliest": "2021-07-14",
+    "latest": "2026-10-28",
+    "counts": {
+      "positive": 22,
+      "negative": 11,
+      "mixed": 12
+    }
+  },
+  "Excalidraw": {
+    "query": "https://hn.algolia.com/api/v1/search_by_date?query=Excalidraw&typoTolerance=false&tags=comment&hitsPerPage=1000&numericFilters=created_at_i%3C1797638400",
+    "updated": "2026-12",
+    "accounts": 44,
+    "threads": 30,
+    "largestThread": 9,
+    "earliest": "2023-12-03",
+    "latest": "2026-11-13",
+    "counts": {
+      "negative": 13,
+      "mixed": 5,
+      "positive": 26
+    }
+  },
+  "Mermaid": {
+    "query": "https://hn.algolia.com/api/v1/search_by_date?query=Mermaid&typoTolerance=false&tags=comment&hitsPerPage=1000&numericFilters=created_at_i%3C1797638400",
+    "updated": "2026-12",
+    "accounts": 42,
+    "threads": 30,
+    "largestThread": 5,
+    "earliest": "2025-05-24",
+    "latest": "2026-12-11",
+    "counts": {
+      "positive": 20,
+      "negative": 13,
+      "mixed": 9
+    }
+  },
+  "CodeEdit": {
+    "query": "https://hn.algolia.com/api/v1/search_by_date?query=CodeEdit&typoTolerance=false&tags=comment&hitsPerPage=1000&numericFilters=created_at_i%3C1797638400",
+    "updated": "2026-12",
+    "accounts": 0,
+    "threads": 0,
+    "largestThread": 0,
+    "earliest": null,
+    "latest": null,
+    "counts": {}
+  },
+  "code-server": {
+    "query": "https://hn.algolia.com/api/v1/search_by_date?query=code-server&typoTolerance=false&tags=comment&hitsPerPage=1000&numericFilters=created_at_i%3C1797638400",
+    "updated": "2026-12",
+    "accounts": 30,
+    "threads": 25,
+    "largestThread": 3,
+    "earliest": "2023-02-06",
+    "latest": "2026-11-05",
+    "counts": {
+      "positive": 18,
+      "negative": 7,
+      "mixed": 5
+    }
+  }
+}

@@ -42,7 +42,7 @@ const key = {
 };
 
 beforeEach(async () => {
-  pglite = await createTestPglite();
+  pglite = await createTestPglite({ reuseEmptyBootstrap: true });
   __resetStoreLedgerSnapshotForTests();
   db.execute.mockClear();
   _resetIntegrationScopeStoreForTests();

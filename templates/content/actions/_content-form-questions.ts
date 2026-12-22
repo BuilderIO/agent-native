@@ -23,6 +23,7 @@ import {
 import { parseRegistryBlockData } from "../shared/nfm-registry.js";
 import { nfmToDoc, type PMNode } from "../shared/nfm.js";
 import {
+  isBlockingProperty,
   isComputedPropertyType,
   isEmptyPropertyValue,
   parsePropertyOptions,
@@ -311,7 +312,11 @@ function askableDefinitions(definitions: PropertyDefinitionRow[]) {
       .filter(
         (definition) =>
           !definition.systemRole &&
-          !isComputedPropertyType(definition.type as DocumentPropertyType),
+          !isComputedPropertyType(definition.type as DocumentPropertyType) &&
+          !isBlockingProperty({
+            type: definition.type,
+            options: parsePropertyOptions(definition.optionsJson),
+          }),
       )
       .map((definition) => [definition.id, definition]),
   );
@@ -375,6 +380,7 @@ export async function loadContentFormQuestions(input: {
       id: definition.id,
       type: definition.type as DocumentPropertyType,
       systemRole: definition.systemRole as DocumentPropertySystemRole | null,
+      options: parsePropertyOptions(definition.optionsJson),
     },
   }));
   const listed = new Set(

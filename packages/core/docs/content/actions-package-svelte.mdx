@@ -47,7 +47,7 @@ Run \`npx @agent-native/actions init\`, add agentNativeActionsPlugin({ devMiddle
 
 ### SvelteKit {#sveltekit-setup}
 
-1. Add `agentNativeActionsPlugin({ devMiddleware: false })` to `vite.config.ts` so SvelteKit's `hooks.server.ts` and `+server.ts` route own every request in both dev and production:
+1. Add `agentNativeActionsPlugin({ devMiddleware: false })` to `vite.config.ts` so SvelteKit's `hooks.server.ts` and `+server.ts` route own every request in both dev and production. Add it to the config you already have: the current SvelteKit template sets its adapter in `vite.config.ts` (it has no `svelte.config.js`), and without it `vite build` exits cleanly, builds nothing and prints `No adapter specified`. To deploy on Node, swap `adapter-auto` for `adapter-node` in the same file.
 
 ```ts
 // vite.config.ts
@@ -56,6 +56,7 @@ import { defineConfig } from "vite";
 import { agentNativeActionsPlugin } from "@agent-native/actions/vite";
 
 export default defineConfig({
+  // keep the options your config already has, such as the adapter
   plugins: [sveltekit(), agentNativeActionsPlugin({ devMiddleware: false })],
 });
 ```
@@ -78,6 +79,8 @@ For a client-side Svelte 5 app on Vite without SvelteKit, omit `devMiddleware: f
 ## Usage {#usage}
 
 ### Components
+
+The example imports the package's default helpers for brevity. They aren't typed per action yet, so in your app build a typed module with `createSvelteActionHooks<AppActions>()` (with `AppActions` from `.generated/actions`) and import `createActionQuery` and `createActionMutation` from it.
 
 ```svelte
 <script lang="ts">
@@ -108,17 +111,17 @@ For a client-side Svelte 5 app on Vite without SvelteKit, omit `devMiddleware: f
 
 ### Server Load (`+page.server.ts`)
 
-Call actions directly from SvelteKit server loaders with zero HTTP hop using `callSvelteKitAction()`:
+Call actions directly from SvelteKit server loaders with zero HTTP hop using `callSvelteKitAction()`. Import the registry under another name than `actions`, which is the export SvelteKit reads form actions from:
 
 ```ts
 // src/routes/todos/+page.server.ts
 import { callSvelteKitAction } from "@agent-native/actions/svelte/server";
-import { actions } from "../../../.generated/actions";
+import { actions as registry } from "../../../.generated/actions";
 import type { PageServerLoad } from "./$types";
 
 export const load: PageServerLoad = async (event) => {
   const todos = await callSvelteKitAction(
-    actions,
+    registry,
     "list-todos",
     { done: false },
     event,

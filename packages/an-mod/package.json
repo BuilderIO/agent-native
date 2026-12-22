@@ -1,0 +1,28 @@
+{
+  "name": "an-mod",
+  "version": "0.2.1",
+  "description": "Find and apply source mods on a separate Git branch",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/BuilderIO/agent-native",
+    "directory": "packages/an-mod"
+  },
+  "bin": {
+    "an-mod": "./cli.js"
+  },
+  "files": [
+    "cli.js"
+  ],
+  "type": "module",
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "dependencies": {
+    "@agent-native/mod": "workspace:*"
+  },
+  "engines": {
+    "node": ">=22.18.0"
+  }
+}
