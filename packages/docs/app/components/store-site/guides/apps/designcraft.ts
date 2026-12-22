@@ -7,7 +7,7 @@ export const designcraft: AppGuide = {
   path: "/apps/reviews/designcraft/",
   title: "DesignCraft review: Can it replace InDesign in 2027?",
   description:
-    "DesignCraft is free, familiar and opens InDesign files. See what happens to a real 28-page booklet, and which jobs to leave with InDesign.",
+    "DesignCraft suits your own flyers, menus, zines and small booklets, and it's free. Stay with InDesign for long books and paid work with a deadline.",
   edition:
     "Tested December 2026 · DesignCraft 0.23.0, web version and command-line tool",
   choice:
