@@ -144,10 +144,8 @@ it("resolves every ranking to a unique score and the evidence in the shared guid
   ]) {
     expect(html).toContain('id="option-original"');
     expect(html).toContain(original + " · Performance");
-    // oracle-change: Photoshop’s letter is on hold while its reports are checked.
-    expect(html?.includes(original + " · User feedback · ")).toBe(
-      html === code,
-    );
+    // oracle-change: Photoshop’s reports have been rechecked, so it has a letter again.
+    expect(html).toContain(original + " · User feedback · ");
     const panels = [...(html ?? "").matchAll(/href="#(reports-[^"]+)"/g)];
     // oracle-change: Only a product with a User feedback grade links to its reports from the table.
     const graded = html?.match(/ · User feedback · [A-D] · /g) ?? [];

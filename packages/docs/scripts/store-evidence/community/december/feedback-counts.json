@@ -1,33 +1,32 @@
 {
   "Ableton Live": {
+    "rechecked": true,
+    "labeledFromSummary": 10,
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [54, 19, 40]
+        "counts": [13, 2, 7]
       },
       {
         "label": "Bluesky",
-        "counts": [19, 6, 22]
+        "counts": [14, 1, 5]
       },
       {
         "label": "KVR Audio Forum",
-        "counts": [4, 7, 2]
-      },
-      {
-        "label": "Personal blog",
-        "counts": [1, 1, 0]
+        "counts": [2, 4, 4]
       }
     ]
   },
   "Adobe Acrobat": {
+    "rechecked": true,
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [66, 72, 123]
+        "counts": [4, 1, 39]
       },
       {
         "label": "Bluesky",
-        "counts": [3, 4, 41]
+        "counts": [0, 0, 24]
       }
     ],
     "bugReports": {
@@ -35,18 +34,20 @@
     }
   },
   "Adobe After Effects": {
+    "rechecked": true,
+    "labeledFromSummary": 4,
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [25, 8, 24]
+        "counts": [16, 3, 13]
       },
       {
         "label": "Bluesky",
-        "counts": [12, 1, 32]
+        "counts": [6, 1, 20]
       },
       {
         "label": "Capterra",
-        "counts": [0, 5, 0]
+        "counts": [1, 1, 2]
       }
     ],
     "bugReports": {
@@ -100,46 +101,50 @@
     }
   },
   "Adobe Illustrator": {
+    "rechecked": true,
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [36, 7, 40]
+        "counts": [10, 2, 25]
       },
       {
         "label": "Bluesky",
-        "counts": [11, 4, 30]
+        "counts": [12, 2, 23]
       }
     ]
   },
   "Adobe InDesign": {
+    "rechecked": true,
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [36, 16, 22]
+        "counts": [19, 0, 21]
       },
       {
         "label": "Bluesky",
-        "counts": [13, 5, 28]
+        "counts": [4, 0, 22]
       }
     ]
   },
   "Adobe Lightroom": {
+    "rechecked": true,
+    "labeledFromSummary": 1,
     "sources": [
       {
-        "label": "Apple App Store (Mac)",
-        "counts": [40, 60, 125]
+        "label": "Hacker News",
+        "counts": [24, 2, 27]
       },
       {
-        "label": "Hacker News",
-        "counts": [45, 14, 32]
+        "label": "Apple App Store (Mac)",
+        "counts": [25, 1, 14]
       },
       {
         "label": "Bluesky",
-        "counts": [17, 4, 20]
+        "counts": [6, 1, 7]
       },
       {
         "label": "Personal blog",
-        "counts": [0, 1, 0]
+        "counts": [0, 0, 1]
       }
     ],
     "bugReports": {
@@ -225,10 +230,15 @@
     ]
   },
   "Arc": {
+    "rechecked": true,
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [26, 18, 18]
+        "counts": [36, 10, 22]
+      },
+      {
+        "label": "Bluesky",
+        "counts": [34, 4, 5]
       }
     ]
   },
@@ -248,26 +258,24 @@
     }
   },
   "AutoCAD": {
+    "rechecked": true,
+    "labeledFromSummary": 14,
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [36, 4, 28]
+        "counts": [9, 1, 24]
       },
       {
         "label": "Bluesky",
-        "counts": [11, 3, 16]
+        "counts": [5, 0, 11]
       },
       {
         "label": "Capterra",
-        "counts": [2, 11, 1]
+        "counts": [2, 5, 6]
       },
       {
         "label": "Reddit",
         "counts": [0, 0, 1]
-      },
-      {
-        "label": "TrustRadius",
-        "counts": [0, 1, 0]
       }
     ],
     "bugReports": {
@@ -343,10 +351,15 @@
     ]
   },
   "Claude Code": {
+    "rechecked": true,
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [26, 8, 23]
+        "counts": [22, 4, 13]
+      },
+      {
+        "label": "Bluesky",
+        "counts": [11, 2, 5]
       }
     ]
   },
@@ -456,10 +469,15 @@
     ]
   },
   "DataGrip": {
+    "rechecked": true,
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [17, 11, 15]
+        "counts": [62, 10, 19]
+      },
+      {
+        "label": "Bluesky",
+        "counts": [15, 0, 7]
       }
     ]
   },
@@ -604,10 +622,16 @@
     }
   },
   "Dropbox": {
+    "rechecked": true,
+    "labeledFromSummary": 3,
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [74, 33, 51]
+        "counts": [10, 2, 23]
+      },
+      {
+        "label": "Bluesky",
+        "counts": [9, 1, 21]
       },
       {
         "label": "MacRumors Forums",
@@ -615,7 +639,7 @@
       },
       {
         "label": "DEV Community",
-        "counts": [0, 1, 0]
+        "counts": [1, 0, 0]
       }
     ]
   },
@@ -768,6 +792,12 @@
       }
     ]
   },
+  "GenOffice Docs": {
+    "sources": [],
+    "bugReports": {
+      "GitHub": 46
+    }
+  },
   "GenOffice Sheets": {
     "sources": [
       {
@@ -780,18 +810,24 @@
     }
   },
   "Ghostty": {
+    "rechecked": true,
+    "labeledFromSummary": 33,
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [84, 59, 72]
+        "counts": [23, 1, 5]
       },
       {
-        "label": "Lobsters",
-        "counts": [7, 5, 6]
+        "label": "Bluesky",
+        "counts": [17, 3, 5]
       },
       {
         "label": "Personal blog",
-        "counts": [6, 11, 0]
+        "counts": [15, 2, 0]
+      },
+      {
+        "label": "Lobsters",
+        "counts": [9, 0, 7]
       }
     ]
   },
@@ -823,14 +859,15 @@
     }
   },
   "Google Calendar": {
+    "rechecked": true,
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [45, 6, 39]
+        "counts": [13, 2, 23]
       },
       {
         "label": "Bluesky",
-        "counts": [21, 2, 16]
+        "counts": [8, 0, 17]
       }
     ],
     "bugReports": {
@@ -838,18 +875,28 @@
     }
   },
   "Google Chrome": {
+    "rechecked": true,
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [27, 18, 24]
+        "counts": [10, 0, 33]
+      },
+      {
+        "label": "Bluesky",
+        "counts": [6, 0, 35]
       }
     ]
   },
   "Google Docs": {
+    "rechecked": true,
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [22, 13, 22]
+        "counts": [13, 1, 14]
+      },
+      {
+        "label": "Bluesky",
+        "counts": [4, 0, 21]
       }
     ]
   },
@@ -1042,30 +1089,41 @@
     }
   },
   "Immich": {
+    "rechecked": true,
+    "labeledFromSummary": 37,
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [99, 50, 13]
+        "counts": [45, 4, 16]
+      },
+      {
+        "label": "Bluesky",
+        "counts": [25, 0, 4]
       },
       {
         "label": "Lemmy",
-        "counts": [13, 14, 1]
+        "counts": [15, 8, 1]
       },
       {
         "label": "Personal blog",
-        "counts": [7, 7, 0]
+        "counts": [8, 5, 0]
       }
     ]
   },
   "Kdenlive": {
+    "rechecked": true,
     "sources": [
       {
-        "label": "Linux app store reviews",
-        "counts": [18, 26, 19]
+        "label": "Hacker News",
+        "counts": [50, 6, 16]
       },
       {
-        "label": "Hacker News",
-        "counts": [16, 7, 10]
+        "label": "Linux app store reviews",
+        "counts": [19, 2, 18]
+      },
+      {
+        "label": "Bluesky",
+        "counts": [18, 3, 8]
       }
     ]
   },
@@ -1098,6 +1156,19 @@
       {
         "label": "Hacker News",
         "counts": [23, 6, 16]
+      }
+    ]
+  },
+  "LibreOffice Writer": {
+    "sources": [
+      {
+        "label": "Hacker News",
+        "counts": [28, 8, 21],
+        "graded": false
+      },
+      {
+        "label": "Apple App Store (Mac)",
+        "counts": [11, 3, 13]
       }
     ]
   },
@@ -1259,18 +1330,19 @@
     }
   },
   "Microsoft Excel": {
+    "rechecked": true,
     "sources": [
       {
-        "label": "Apple App Store (Mac)",
-        "counts": [23, 4, 83]
+        "label": "Hacker News",
+        "counts": [24, 3, 17]
       },
       {
-        "label": "Hacker News",
-        "counts": [48, 14, 36]
+        "label": "Apple App Store (Mac)",
+        "counts": [6, 1, 31]
       },
       {
         "label": "Bluesky",
-        "counts": [10, 5, 38]
+        "counts": [4, 1, 4]
       }
     ],
     "bugReports": {
@@ -1299,18 +1371,19 @@
     ]
   },
   "Microsoft Outlook": {
+    "rechecked": true,
     "sources": [
       {
-        "label": "Apple App Store (Mac)",
-        "counts": [88, 69, 1582]
-      },
-      {
         "label": "Hacker News",
-        "counts": [23, 4, 62]
+        "counts": [8, 2, 49]
       },
       {
         "label": "Bluesky",
-        "counts": [3, 0, 40]
+        "counts": [6, 1, 50]
+      },
+      {
+        "label": "Apple App Store (Mac)",
+        "counts": [9, 3, 27]
       }
     ],
     "bugReports": {
@@ -1357,10 +1430,15 @@
     }
   },
   "Midjourney": {
+    "rechecked": true,
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [21, 11, 12]
+        "counts": [30, 6, 16]
+      },
+      {
+        "label": "Bluesky",
+        "counts": [7, 0, 1]
       }
     ]
   },
@@ -1457,7 +1535,19 @@
       "Apple App Store (iPhone and iPad)": 51
     }
   },
-  "ONLYOFFICE": {
+  "ONLYOFFICE Document Editor": {
+    "sources": [
+      {
+        "label": "Hacker News",
+        "counts": [36, 7, 11],
+        "graded": false
+      }
+    ],
+    "bugReports": {
+      "Apple App Store (iPhone and iPad)": 20
+    }
+  },
+  "ONLYOFFICE Spreadsheet Editor": {
     "sources": [
       {
         "label": "Hacker News",
@@ -1485,10 +1575,15 @@
     }
   },
   "Open WebUI": {
+    "rechecked": true,
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [23, 15, 17]
+        "counts": [33, 2, 7]
+      },
+      {
+        "label": "Bluesky",
+        "counts": [9, 0, 2]
       }
     ]
   },
@@ -1635,18 +1730,20 @@
     }
   },
   "Photoshop": {
+    "rechecked": true,
+    "labeledFromSummary": 32,
     "sources": [
       {
+        "label": "Reddit",
+        "counts": [18, 1, 13]
+      },
+      {
         "label": "Hacker News",
-        "counts": [30, 14, 47]
+        "counts": [9, 3, 17]
       },
       {
         "label": "Bluesky",
-        "counts": [4, 5, 32]
-      },
-      {
-        "label": "Reddit",
-        "counts": [23, 3, 12]
+        "counts": [9, 1, 7]
       }
     ],
     "bugReports": {
@@ -1764,14 +1861,19 @@
     }
   },
   "Shotcut": {
+    "rechecked": true,
     "sources": [
       {
         "label": "Linux app store reviews",
-        "counts": [19, 15, 19]
+        "counts": [19, 0, 20]
+      },
+      {
+        "label": "Bluesky",
+        "counts": [22, 2, 15]
       },
       {
         "label": "Hacker News",
-        "counts": [14, 12, 7]
+        "counts": [18, 2, 15]
       }
     ]
   },
@@ -1961,22 +2063,20 @@
     ]
   },
   "Substance Painter": {
+    "rechecked": true,
+    "labeledFromSummary": 36,
     "sources": [
       {
         "label": "Bluesky",
-        "counts": [16, 6, 25]
+        "counts": [24, 3, 53]
       },
       {
         "label": "Steam",
-        "counts": [10, 11, 19]
+        "counts": [10, 8, 18]
       },
       {
         "label": "Hacker News",
-        "counts": [5, 1, 1]
-      },
-      {
-        "label": "Blender Artists",
-        "counts": [1, 0, 2]
+        "counts": [8, 0, 1]
       }
     ]
   },
@@ -2008,26 +2108,15 @@
     }
   },
   "Superhuman": {
+    "rechecked": true,
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [18, 13, 18]
+        "counts": [11, 4, 9]
       },
       {
         "label": "Bluesky",
-        "counts": [7, 1, 2]
-      },
-      {
-        "label": "MPU Talk",
-        "counts": [0, 2, 1]
-      },
-      {
-        "label": "Prism Legal (blog)",
-        "counts": [0, 0, 1]
-      },
-      {
-        "label": "The Mobile Spoon (blog)",
-        "counts": [1, 0, 0]
+        "counts": [4, 0, 1]
       }
     ],
     "bugReports": {
@@ -2058,10 +2147,15 @@
     }
   },
   "Syncthing": {
+    "rechecked": true,
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [41, 11, 5]
+        "counts": [44, 2, 8]
+      },
+      {
+        "label": "Bluesky",
+        "counts": [28, 0, 8]
       }
     ]
   },
@@ -2089,10 +2183,15 @@
     }
   },
   "TablePlus": {
+    "rechecked": true,
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [26, 11, 4]
+        "counts": [34, 5, 8]
+      },
+      {
+        "label": "Bluesky",
+        "counts": [7, 1, 6]
       }
     ]
   },
@@ -2147,10 +2246,15 @@
     }
   },
   "tldraw": {
+    "rechecked": true,
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [16, 11, 14]
+        "counts": [21, 7, 8]
+      },
+      {
+        "label": "Bluesky",
+        "counts": [5, 2, 2]
       }
     ],
     "bugReports": {
@@ -2178,14 +2282,15 @@
     ]
   },
   "Typora": {
+    "rechecked": true,
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [53, 18, 12]
+        "counts": [44, 1, 8]
       },
       {
         "label": "Bluesky",
-        "counts": [8, 2, 6]
+        "counts": [19, 2, 6]
       }
     ]
   },
@@ -2252,18 +2357,20 @@
     }
   },
   "VS Code": {
+    "rechecked": true,
+    "labeledFromSummary": 14,
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [53, 34, 27]
+        "counts": [11, 1, 21]
       },
       {
         "label": "Bluesky",
-        "counts": [22, 5, 15]
+        "counts": [12, 1, 11]
       },
       {
         "label": "Reddit",
-        "counts": [7, 4, 5]
+        "counts": [7, 0, 7]
       }
     ],
     "bugReports": {
@@ -2290,26 +2397,32 @@
     }
   },
   "Warp": {
+    "rechecked": true,
+    "labeledFromSummary": 21,
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [58, 42, 50]
+        "counts": [39, 9, 27]
+      },
+      {
+        "label": "Bluesky",
+        "counts": [29, 3, 11]
       },
       {
         "label": "Personal blog",
-        "counts": [2, 4, 0]
+        "counts": [3, 3, 0]
       },
       {
         "label": "Lobsters",
-        "counts": [0, 2, 3]
+        "counts": [1, 1, 3]
       },
       {
         "label": "Atomic Object",
-        "counts": [2, 2, 0]
+        "counts": [2, 1, 1]
       },
       {
         "label": "Zenn",
-        "counts": [2, 1, 0]
+        "counts": [3, 0, 0]
       },
       {
         "label": "DEV Community",
@@ -2317,10 +2430,6 @@
       },
       {
         "label": "Substack",
-        "counts": [0, 1, 0]
-      },
-      {
-        "label": "Medium",
         "counts": [1, 0, 0]
       }
     ]
@@ -2358,10 +2467,15 @@
     }
   },
   "Zen Browser": {
+    "rechecked": true,
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [26, 13, 16]
+        "counts": [33, 2, 18]
+      },
+      {
+        "label": "Bluesky",
+        "counts": [22, 2, 7]
       }
     ]
   }

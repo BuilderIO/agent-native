@@ -142,8 +142,6 @@ function triple(counts: number[], name: string) {
 
 const lettersAwaitingLabelCheck = new Set<string>([
   "AppFlowy",
-  "Photoshop",
-  "Adobe Illustrator",
   "Gmail",
   "SolidWorks",
   "Pixelmator Pro",
@@ -153,9 +151,6 @@ const lettersAwaitingLabelCheck = new Set<string>([
   "Super Productivity",
   "LibreOffice Calc",
   "Adobe Audition",
-  "Shotcut",
-  "Kdenlive",
-  "Adobe After Effects",
 ]);
 
 export const feedbackMeaning =

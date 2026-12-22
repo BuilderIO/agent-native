@@ -228,9 +228,21 @@ it("names phone app reviews for what they are and holds unchecked letters", asyn
     "plus 57 App Store reviews of the iPhone and iPad app, which we don’t score",
   );
   expect(benchmarkFeedback(reports("Google Sheets").sources).score).toBe(48);
-  const held = reports("Photoshop");
-  expect(benchmarkFeedback(held.sources).score).toBeNull();
+  // oracle-change: Photoshop has been rechecked. LibreOffice Calc hasn’t.
+  const held = reports("LibreOffice Calc");
+  expect(benchmarkFeedback(held.sources)).toMatchObject({
+    score: null,
+    gap: "checking",
+  });
   expect(feedbackSummary(held).counts).toBeDefined();
+  // Every report about GenOffice Docs is a bug report, so nothing is left to count.
+  const none = reports("GenOffice Docs");
+  expect(benchmarkFeedback(none.sources)).toEqual({
+    total: 0,
+    score: null,
+    gap: "few",
+  });
+  expect(feedbackSummary(none).plus).toContain("46 bug reports on GitHub");
 });
 
 it("links the feedback method once, below the last product", async () => {
