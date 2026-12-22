@@ -166,6 +166,7 @@ import { useAutoFocusSelect } from "@/lib/use-auto-focus-select";
 import BlankDashboard from "../BlankDashboard";
 import { DashboardSkeleton } from "../DashboardSkeleton";
 import { useAnnotationEditing } from "./annotation-editing";
+import { CitedInMenu } from "./CitedInMenu";
 import {
   canPersistDashboardFilterPreference,
   dashboardFilterParams,
@@ -232,6 +233,7 @@ import { serializePanelSql } from "./panel-sql";
 import { AddPanelPopover, PanelEditorDialog } from "./PanelEditorDialog";
 import { listReportablePanelIds } from "./report-panel-window";
 import { dashboardTileElementId, SqlChartCard } from "./SqlChartCard";
+import { tabFilterIds } from "./tab-filters";
 import {
   dashboardFiltersWithTraffic,
   dashboardTrafficEnvironment,
@@ -2309,13 +2311,18 @@ function SqlDashboardPageContent({
 
   const shownFilters = useMemo(
     () =>
-      dashboardFiltersWithTraffic(dashboard?.filters, dashboard?.panels ?? [], {
-        label: t("sessions.traffic"),
-        all: t("sessions.allTraffic"),
-        production: t("sessions.productionTraffic"),
-        beta: t("sessions.betaTraffic"),
-      }),
-    [dashboard?.filters, dashboard?.panels, t],
+      dashboardFiltersWithTraffic(
+        dashboard?.filters,
+        dashboard?.panels ?? [],
+        {
+          label: t("sessions.traffic"),
+          all: t("sessions.allTraffic"),
+          production: t("sessions.productionTraffic"),
+          beta: t("sessions.betaTraffic"),
+        },
+        dashboard?.variables,
+      ),
+    [dashboard?.filters, dashboard?.panels, dashboard?.variables, t],
   );
 
   const vars = useMemo<Record<string, string>>(() => {
@@ -2469,6 +2476,12 @@ function SqlDashboardPageContent({
       if (firstTab) handleTabChange(firstTab);
     },
     [groupedTabs.groups, handleTabChange],
+  );
+
+  const tabFilters = useMemo(
+    () =>
+      tabFilterIds(shownFilters, dashboard?.panels ?? [], activeTab ?? null),
+    [shownFilters, dashboard?.panels, activeTab],
   );
 
   const visiblePanels = useMemo(() => {
@@ -2866,6 +2879,7 @@ function SqlDashboardPageContent({
           <ViewsMenu dashboardId={dashboardId} canEdit={canEdit} />
         )}
         {annotationEditing.menu}
+        {dashboardId && <CitedInMenu dashboardId={dashboardId} />}
         {dashboardId && !builtinDashboard ? (
           <ShareButton
             resourceType="dashboard"
@@ -3361,11 +3375,12 @@ function SqlDashboardPageContent({
       )}
 
       {/* Filters */}
-      {!reportScreenshot && shownFilters.length > 0 && (
+      {!reportScreenshot && (tabFilters?.size ?? shownFilters.length) > 0 && (
         <DashboardFilterBar
           key={`filters:${loadedDashboardId}`}
           loadedDashboardId={loadedDashboardId}
           filters={shownFilters}
+          visibleFilterIds={tabFilters}
           trailing={
             shownFilters.some((f) => f.id === TRAFFIC_FILTER_ID) &&
             dashboardTrafficEnvironment(vars) !== "beta" ? (

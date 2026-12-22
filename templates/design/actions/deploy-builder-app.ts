@@ -1,4 +1,8 @@
-import { defineAction, fail } from "@agent-native/core/action";
+import {
+  defineAction,
+  fail,
+  isOutsideAgentCall,
+} from "@agent-native/core/action";
 import {
   deployFusionProject,
   getFusionHostingUrl,
@@ -11,6 +15,7 @@ import { schema } from "../server/db/index.js";
 import { mutateDesignData } from "../server/lib/design-data-mutation.js";
 import "../server/db/index.js";
 import { isFullAppBuildingEnabled } from "../server/lib/full-app-lab.js";
+import { withOwnerBuilderAccess } from "../server/lib/owner-access.js";
 import { readFusionApp, writeFusionApp } from "../shared/full-app.js";
 
 const MAX_SLUG_LENGTH = 40;
@@ -48,6 +53,8 @@ export default defineAction({
           "use the design's already-reserved slug, or derive one from the title.",
       ),
   }),
+  needsApproval: (_args, ctx) => isOutsideAgentCall(ctx),
+  mcpTool: "search",
   run: async ({ designId, slug }, ctx) => {
     if (!(await isFullAppBuildingEnabled(ctx))) {
       fail("Full app building is not enabled", {
@@ -73,10 +80,12 @@ export default defineAction({
 
     let reservedSlug: string;
     try {
-      const reservation = await reserveFusionHostingSlug({
-        projectId: fusionApp.projectId,
-        slug: requestedSlug,
-      });
+      const reservation = await withOwnerBuilderAccess(designId, () =>
+        reserveFusionHostingSlug({
+          projectId: fusionApp.projectId,
+          slug: requestedSlug,
+        }),
+      );
       reservedSlug = reservation.slug;
     } catch (error) {
       const message = error instanceof Error ? error.message : String(error);
@@ -86,10 +95,12 @@ export default defineAction({
       );
     }
 
-    const deploy = await deployFusionProject({
-      projectId: fusionApp.projectId,
-      checkoutBranch: fusionApp.branchName,
-    });
+    const deploy = await withOwnerBuilderAccess(designId, () =>
+      deployFusionProject({
+        projectId: fusionApp.projectId,
+        checkoutBranch: fusionApp.branchName,
+      }),
+    );
 
     const deployedUrl = getFusionHostingUrl(reservedSlug);
     const now = new Date().toISOString();

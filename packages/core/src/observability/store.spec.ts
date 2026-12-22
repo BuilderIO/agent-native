@@ -35,6 +35,7 @@ function createCapturingDb() {
 const mockDb = createCapturingDb();
 
 vi.mock("../db/client.js", () => ({
+  getEnclosingTransactionDbExec: () => undefined,
   getDbExec: () => mockDb,
   retryOnDdlRace: <T>(fn: () => Promise<T>) => fn(),
 }));
@@ -102,7 +103,7 @@ async function withThreadOrgDb(
   seed: string,
   run: (pg: Awaited<ReturnType<typeof createTestPglite>>) => Promise<void>,
 ): Promise<void> {
-  const pg = await createTestPglite();
+  const pg = await createTestPglite({ reuseEmptyBootstrap: true });
   const capturingExecute = vi.mocked(mockDb.execute).getMockImplementation()!;
   try {
     await pg.exec(`
@@ -229,7 +230,7 @@ describe("observability store: per-user isolation", () => {
     });
 
     it("rolls recurring automation runs up by resource without crossing orgs", async () => {
-      const pg = await createTestPglite();
+      const pg = await createTestPglite({ reuseEmptyBootstrap: true });
       try {
         await pg.exec(`
           CREATE TABLE agent_trace_summaries (
@@ -473,7 +474,7 @@ describe("observability store: per-user isolation", () => {
     });
 
     it("makes a NULL-org thread reviewable by its trace org only, and only for its owner", async () => {
-      const pg = await createTestPglite();
+      const pg = await createTestPglite({ reuseEmptyBootstrap: true });
       const capturingExecute = vi
         .mocked(mockDb.execute)
         .getMockImplementation()!;
@@ -545,7 +546,7 @@ describe("observability store: per-user isolation", () => {
     });
 
     it("adopts a NULL-org thread only when the owner's runs on it name a single org", async () => {
-      const pg = await createTestPglite();
+      const pg = await createTestPglite({ reuseEmptyBootstrap: true });
       const capturingExecute = vi
         .mocked(mockDb.execute)
         .getMockImplementation()!;
@@ -904,7 +905,7 @@ describe("observability store: per-user isolation", () => {
     });
 
     it("keeps scoped threads from summary runs without exposing those runs", async () => {
-      const pg = await createTestPglite();
+      const pg = await createTestPglite({ reuseEmptyBootstrap: true });
       try {
         await pg.exec(`
           CREATE TABLE agent_trace_summaries (
@@ -1848,6 +1849,62 @@ describe("observability store: per-user isolation", () => {
       expect(call!.sql).toMatch(/ON CONFLICT DO NOTHING/);
     });
   });
+});
+
+describe("promoted eval datasets on Postgres", () => {
+  it.each([["alice@example.com"], [null]])(
+    "finds and claims a dataset for owner %s",
+    async (userId) => {
+      const pg = await createTestPglite({ reuseEmptyBootstrap: true });
+      const capturingExecute = vi
+        .mocked(mockDb.execute)
+        .getMockImplementation()!;
+      try {
+        await pg.exec(`
+          CREATE TABLE agent_eval_datasets (
+            id TEXT PRIMARY KEY, name TEXT NOT NULL,
+            description TEXT NOT NULL DEFAULT '',
+            entries TEXT NOT NULL DEFAULT '[]',
+            created_at BIGINT NOT NULL, updated_at BIGINT NOT NULL,
+            user_id TEXT, idempotency_key TEXT
+          );
+        `);
+        await pg.query(
+          `INSERT INTO agent_eval_datasets
+            (id, name, description, created_at, updated_at, user_id)
+            VALUES (?, ?, ?, ?, ?, ?)`,
+          ["legacy", "promoted", "from run-1", 1, 1, userId],
+        );
+        vi.mocked(mockDb.execute).mockImplementation(async (input) => {
+          const { sql, args } =
+            typeof input === "string" ? { sql: input, args: [] } : input;
+          const result = await pg.query(sql, args ?? []);
+          return { rows: result.rows, rowsAffected: result.affectedRows ?? 0 };
+        });
+
+        const claimed = await findPromotedEvalDataset({
+          idempotencyKey: "run-1",
+          description: "from run-1",
+          userId,
+        });
+        expect(claimed).toMatchObject({
+          id: "legacy",
+          userId,
+          idempotencyKey: "run-1",
+        });
+
+        const found = await findPromotedEvalDataset({
+          idempotencyKey: "run-1",
+          description: "from run-1",
+          userId,
+        });
+        expect(found?.id).toBe("legacy");
+      } finally {
+        vi.mocked(mockDb.execute).mockImplementation(capturingExecute);
+        await pg.close();
+      }
+    },
+  );
 });
 
 describe("observability list bounds", () => {

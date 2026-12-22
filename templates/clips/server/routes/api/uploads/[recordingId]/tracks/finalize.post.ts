@@ -14,6 +14,7 @@
  */
 import { randomUUID } from "node:crypto";
 
+import type { FileUploadResult } from "@agent-native/core/file-upload";
 import { runWithRequestContext } from "@agent-native/core/server";
 import { and, eq, isNull, notInArray } from "drizzle-orm";
 import {
@@ -34,17 +35,21 @@ import {
 } from "../../../../../lib/pending-redactions.js";
 import {
   claimLease,
+  isLeaseLost,
+  leaseHeld,
+  LeaseLostError,
   releaseLease,
   renewLease,
+  type RecordingLease,
 } from "../../../../../lib/recording-leases.js";
 import { deleteStoredMediaUrl } from "../../../../../lib/recording-media-cleanup.js";
-import { withRecordingMediaProduction } from "../../../../../lib/recording-media-lifecycle.js";
 import {
   richRecordingStopped,
   snapshotRichRecordingPolicy,
 } from "../../../../../lib/recording-policy.js";
 import {
   compareAndSetTrackSession,
+  completeClosedTrackUpload,
   deleteStoredRecordingTracks,
   deleteTrackSessionIf,
   discardTrackUpload,
@@ -52,6 +57,7 @@ import {
   listRecordingTracks,
   listTrackSessions,
   type RecordingTrackRow,
+  retireTrackUpload,
   trackSessionGeneration,
 } from "../../../../../lib/recording-tracks.js";
 import {
@@ -62,13 +68,12 @@ import type { StoredResumableSession } from "../../../../../lib/resumable-sessio
 import { resolveResumableUploadProvider } from "../../../../../lib/resumable-upload-provider.js";
 import {
   buildRichRecordingManifest,
+  type FinalizeRichRecordingInput,
   finalizeRichRecordingSchema,
   sanitizeTrackMeta,
 } from "../../../../../lib/rich-recording-manifest.js";
-import {
-  deleteRejectedHostedUpload,
-  uploadRecordingMedia,
-} from "../../../../../lib/upload-recording-media.js";
+import { isUploadPrivateToCaller } from "../../../../../lib/s3-upload-provider-ids.js";
+import { uploadRecordingMedia } from "../../../../../lib/upload-recording-media.js";
 import { addHostedClipRecordingBytes } from "../../../../../lib/video-storage.js";
 
 type DroppedTrack = {
@@ -82,6 +87,12 @@ type DroppedTrack = {
  * stops once it has lapsed, since another finalize may have taken over.
  */
 const FINALIZE_LEASE_MS = 2 * 60 * 1000;
+
+async function keepFinalizeLease(lease: RecordingLease): Promise<void> {
+  if (!(await renewLease(lease, FINALIZE_LEASE_MS))) {
+    throw new LeaseLostError(lease);
+  }
+}
 
 function errorMessage(error: unknown): string {
   return error instanceof Error ? error.message : String(error);
@@ -100,24 +111,32 @@ function trackSummary(rows: RecordingTrackRow[]) {
  * the session before anything else, so a retry after a lost response reuses
  * it instead of completing the upload again.
  */
-async function completeTrackUpload(input: {
+export async function completeTrackUpload(input: {
   recordingId: string;
   ownerEmail: string;
   track: RichTrackId;
   session: StoredResumableSession;
+  lease?: RecordingLease;
 }): Promise<
-  | { ok: true; url: string; session: StoredResumableSession }
+  | {
+      ok: true;
+      url: string;
+      session: StoredResumableSession;
+      recorded: boolean;
+    }
   | { ok: false; retryable: boolean }
 > {
   let session = input.session;
   const completedUrl = session.meta.completedUrl;
   if (typeof completedUrl === "string" && completedUrl) {
-    return { ok: true, url: completedUrl, session };
+    return { ok: true, url: completedUrl, session, recorded: true };
   }
   const provider = await resolveResumableUploadProvider(session.providerId);
   if (!provider?.resumable) return { ok: false, retryable: true };
+  const { lease } = input;
 
   if (!session.providerClosed) {
+    if (lease) await keepFinalizeLease(lease);
     const closed = await provider.resumable.relayChunk(
       { sessionId: session.sessionId, meta: session.meta },
       `bytes */${session.bytesUploaded}`,
@@ -142,6 +161,7 @@ async function completeTrackUpload(input: {
         input.track,
         session,
         next,
+        lease,
       ))
     ) {
       return { ok: false, retryable: true };
@@ -149,35 +169,25 @@ async function completeTrackUpload(input: {
     session = next;
   }
 
-  const completeSession = provider.resumable.completeSession.bind(
-    provider.resumable,
-  );
-  const produced = await withRecordingMediaProduction(
-    {
-      recordingId: input.recordingId,
-      ownerEmail: input.ownerEmail,
-      recordAsset: false,
-    },
-    async () => ({
-      provider: provider.id,
-      url: await completeSession(
-        { sessionId: session.sessionId, meta: session.meta },
-        typeof session.meta.filename === "string" ? session.meta.filename : "",
-        { stableUrl: true, recordAsset: false },
-      ),
-    }),
-  );
+  if (lease) await keepFinalizeLease(lease);
+  const url = await completeClosedTrackUpload({
+    recordingId: input.recordingId,
+    ownerEmail: input.ownerEmail,
+    session,
+  });
+  if (!url) return { ok: false, retryable: true };
   const completed: StoredResumableSession = {
     ...session,
-    meta: { ...session.meta, completedUrl: produced.url },
+    meta: { ...session.meta, completedUrl: url },
   };
-  await compareAndSetTrackSession(
+  const recorded = await compareAndSetTrackSession(
     input.recordingId,
     input.track,
     session,
     completed,
+    lease,
   );
-  return { ok: true, url: produced.url, session: completed };
+  return { ok: true, url, session: completed, recorded };
 }
 
 export async function handleFinalizeTracks(event: H3Event) {
@@ -207,20 +217,32 @@ export async function handleFinalizeTracks(event: H3Event) {
       })),
     };
   }
-  const input = parsed.data;
-
-  let ownerEmail: string;
-  let orgId: string | undefined;
-  let authUserId: string | undefined;
+  let context: Awaited<ReturnType<typeof getEventOwnerContext>>;
   try {
-    const context = await getEventOwnerContext(event);
-    ownerEmail = context.userEmail;
-    orgId = context.orgId;
-    authUserId = context.authUserId;
+    context = await getEventOwnerContext(event);
   } catch {
     throw createError({ statusCode: 401, message: "Unauthorized" });
   }
+  return finalizeRecordingTracks({
+    recordingId,
+    input: parsed.data,
+    ownerEmail: context.userEmail,
+    orgId: context.orgId,
+    authUserId: context.authUserId,
+    setStatus: (status) => setResponseStatus(event, status),
+  });
+}
 
+export async function finalizeRecordingTracks(params: {
+  recordingId: string;
+  input: FinalizeRichRecordingInput;
+  ownerEmail: string;
+  orgId?: string | undefined;
+  authUserId?: string | undefined;
+  setStatus: (status: number) => void;
+}) {
+  const { recordingId, input, ownerEmail, orgId, authUserId, setStatus } =
+    params;
   return runWithRequestContext(
     {
       userEmail: ownerEmail,
@@ -273,7 +295,7 @@ export async function handleFinalizeTracks(event: H3Event) {
 
       const generationId = existing.uploadGenerationId ?? null;
       if ((input.uploadGenerationId ?? null) !== generationId) {
-        setResponseStatus(event, 409);
+        setStatus(409);
         return {
           ok: false,
           error: "A newer upload of this recording is active.",
@@ -284,7 +306,7 @@ export async function handleFinalizeTracks(event: H3Event) {
       // the flattened video always goes first, so tracks wait for it.
       // An interrupted upload resumes on the same attempt, tracks included.
       if (existing.status === "failed") {
-        setResponseStatus(event, 409);
+        setStatus(409);
         return isRetryableUploadInterruption(existing.failureReason)
           ? {
               ok: false,
@@ -299,7 +321,7 @@ export async function handleFinalizeTracks(event: H3Event) {
             };
       }
       if (existing.status === "uploading") {
-        setResponseStatus(event, 409);
+        setStatus(409);
         return {
           ok: false,
           error: "Finalize the recording before its tracks.",
@@ -322,7 +344,7 @@ export async function handleFinalizeTracks(event: H3Event) {
             `[track-finalize] still stored after a burned redaction: ${left.join(", ")}`,
           );
         }
-        setResponseStatus(event, 409);
+        setStatus(409);
         return {
           ok: false,
           error:
@@ -332,7 +354,7 @@ export async function handleFinalizeTracks(event: H3Event) {
       }
 
       const tracksOff = () => {
-        setResponseStatus(event, 403);
+        setStatus(403);
         return {
           ok: false,
           error: "Separate tracks are off for this recording.",
@@ -349,7 +371,7 @@ export async function handleFinalizeTracks(event: H3Event) {
       // The tracks can show what the owner marked for redaction, so they wait
       // until the marks are burned in, which discards them, or cleared.
       if (isHeldForRedaction(existing.editsJson, null)) {
-        setResponseStatus(event, 409);
+        setStatus(409);
         return {
           ok: false,
           error:
@@ -364,7 +386,7 @@ export async function handleFinalizeTracks(event: H3Event) {
         FINALIZE_LEASE_MS,
       );
       if (!lease) {
-        setResponseStatus(event, 409);
+        setStatus(409);
         return {
           ok: false,
           error:
@@ -373,11 +395,36 @@ export async function handleFinalizeTracks(event: H3Event) {
         };
       }
       const lapsed = () => {
-        setResponseStatus(event, 409);
+        setStatus(409);
         return {
           ok: false,
           error:
             "This finalize ran too long, so another may have taken over. Finalize again.",
+          retryable: true,
+        };
+      };
+      const changedMidway = async (
+        track: RichTrackId,
+        url: string,
+        session: StoredResumableSession,
+      ) => {
+        const current = await getTrackSession(recordingId, track);
+        const referenced = (
+          await listRecordingTracks(recordingId, ownerEmail)
+        ).some((row) => row.url === url);
+        if (!referenced && current?.sessionId !== session.sessionId) {
+          await discardTrackUpload({
+            recordingId,
+            ownerEmail,
+            storageMode: existing.storageMode,
+            session,
+          });
+        }
+        setStatus(409);
+        return {
+          ok: false,
+          error:
+            "The recording changed while its tracks were finalized. Finalize again.",
           retryable: true,
         };
       };
@@ -412,23 +459,27 @@ export async function handleFinalizeTracks(event: H3Event) {
             current &&
             listed.has(track) &&
             !stored.has(track) &&
-            session.bytesUploaded > 0
+            session.bytesUploaded > 0 &&
+            !session.discarding
           ) {
             continue;
           }
-          if (
-            (typeof session.meta.completedUrl === "string" &&
-              session.meta.completedUrl === stored.get(track)?.url) ||
-            (await discardTrackUpload({
-              recordingId,
-              ownerEmail,
-              storageMode: existing.storageMode,
-              session,
-            }))
-          ) {
-            // Unless a chunk started a newer upload over it meanwhile.
-            await deleteTrackSessionIf(recordingId, track, session);
+          const keptByTrack =
+            typeof session.meta.completedUrl === "string" &&
+            session.meta.completedUrl === stored.get(track)?.url;
+          if (keptByTrack) {
+            await deleteTrackSessionIf(recordingId, track, session, lease);
+            continue;
           }
+          await keepFinalizeLease(lease);
+          await retireTrackUpload({
+            recordingId,
+            ownerEmail,
+            storageMode: existing.storageMode,
+            track,
+            session,
+            lease,
+          });
         }
 
         const dropped: DroppedTrack[] = [];
@@ -437,14 +488,13 @@ export async function handleFinalizeTracks(event: H3Event) {
           const uploaded = sessions.find(
             (entry) =>
               entry.track === track.id &&
-              trackSessionGeneration(entry.session) === generationId,
+              trackSessionGeneration(entry.session) === generationId &&
+              !entry.session.discarding,
           )?.session;
           if (!uploaded || uploaded.bytesUploaded <= 0) {
             dropped.push({ id: track.id, reason: "not_uploaded" });
             continue;
           }
-          if (!(await renewLease(lease, FINALIZE_LEASE_MS))) return lapsed();
-
           let completed;
           try {
             completed = await completeTrackUpload({
@@ -452,8 +502,10 @@ export async function handleFinalizeTracks(event: H3Event) {
               ownerEmail,
               track: track.id,
               session: uploaded,
+              lease,
             });
           } catch (err) {
+            if (isLeaseLost(err)) throw err;
             console.warn(
               `[track-finalize] ${track.id} track of ${recordingId} did not complete:`,
               errorMessage(err),
@@ -462,7 +514,7 @@ export async function handleFinalizeTracks(event: H3Event) {
           }
           if (!completed.ok) {
             if (completed.retryable) {
-              setResponseStatus(event, 502);
+              setStatus(502);
               return {
                 ok: false,
                 error: `Storage did not finish the ${track.id} track. Finalize again.`,
@@ -470,31 +522,57 @@ export async function handleFinalizeTracks(event: H3Event) {
               };
             }
             dropped.push({ id: track.id, reason: "storage_refused" });
-            await deleteTrackSessionIf(recordingId, track.id, uploaded);
+            await deleteTrackSessionIf(recordingId, track.id, uploaded, lease);
             continue;
           }
 
+          if (!completed.recorded) {
+            await keepFinalizeLease(lease);
+            return changedMidway(track.id, completed.url, completed.session);
+          }
           let session = completed.session;
           if (
             existing.storageMode === "hosted" &&
             session.meta.hostedBytesCounted !== true
           ) {
+            await keepFinalizeLease(lease);
+            const uncounted = session;
+            const counted: StoredResumableSession = {
+              ...uncounted,
+              meta: { ...uncounted.meta, hostedBytesCounted: true },
+            };
             let accounting;
             try {
               accounting = await addHostedClipRecordingBytes({
                 recordingId,
                 ownerEmail,
                 userId: authUserId ?? null,
-                additionalBytes: session.bytesUploaded,
+                additionalBytes: uncounted.bytesUploaded,
+                whileCharging: async () => {
+                  if (
+                    !(await compareAndSetTrackSession(
+                      recordingId,
+                      track.id,
+                      uncounted,
+                      counted,
+                      lease,
+                    ))
+                  ) {
+                    throw new Error(
+                      "The track's upload changed while its bytes were counted.",
+                    );
+                  }
+                },
               });
             } catch (err) {
+              if (isLeaseLost(err)) throw err;
               // Most often the recording's own bytes aren't counted yet. The
               // completed track is kept on its session for the next try.
               console.warn(
                 `[track-finalize] ${track.id} track of ${recordingId} could not be counted yet:`,
                 errorMessage(err),
               );
-              setResponseStatus(event, 409);
+              setStatus(409);
               return {
                 ok: false,
                 error:
@@ -504,43 +582,23 @@ export async function handleFinalizeTracks(event: H3Event) {
               };
             }
             if (!accounting.ok) {
-              // The helper throws the failure it was given once the file is
-              // gone, and counts the bytes when it couldn't delete them.
-              const full = new Error("Hosted Clips storage is full.");
-              const deleted = await deleteRejectedHostedUpload({
+              await keepFinalizeLease(lease);
+              const discarded = await retireTrackUpload({
                 recordingId,
                 ownerEmail,
-                url: completed.url,
-                additionalBytes: session.bytesUploaded,
-                failure: full,
-              }).catch((err: unknown) => {
-                if (err === full) return true;
-                console.warn(
-                  `[track-finalize] ${track.id} track of ${recordingId} over the hosted limit:`,
-                  errorMessage(err),
-                );
-                return false;
+                storageMode: existing.storageMode,
+                track: track.id,
+                session: uncounted,
+                lease,
               });
-              dropped.push({ id: track.id, reason: "storage_full" });
-              // A file storage kept keeps its session, the only thing that
-              // points to it, so a retry or permanent deletion still finds it.
-              if (deleted) {
-                await deleteTrackSessionIf(recordingId, track.id, session);
+              if (!discarded) {
+                console.warn(
+                  `[track-finalize] ${track.id} track of ${recordingId} over the hosted limit is still stored`,
+                );
               }
+              dropped.push({ id: track.id, reason: "storage_full" });
               continue;
             }
-            // Marked before the row is written, so a retry never counts the
-            // track twice. Losing the mark only counts it twice, never zero.
-            const counted: StoredResumableSession = {
-              ...session,
-              meta: { ...session.meta, hostedBytesCounted: true },
-            };
-            await compareAndSetTrackSession(
-              recordingId,
-              track.id,
-              session,
-              counted,
-            );
             session = counted;
           }
 
@@ -559,7 +617,7 @@ export async function handleFinalizeTracks(event: H3Event) {
             metaJson: JSON.stringify(sanitizeTrackMeta(track.id, track.meta)),
             updatedAt: now,
           };
-          if (!(await renewLease(lease, FINALIZE_LEASE_MS))) return lapsed();
+          await keepFinalizeLease(lease);
           // The recording's row stays locked while the track's row is written:
           // a redaction marked since the read either lands first, and the track
           // isn't kept, or waits, and the burn that follows it deletes the track.
@@ -573,6 +631,7 @@ export async function handleFinalizeTracks(event: H3Event) {
                   eq(schema.recordings.mediaFormat, "flat"),
                   editsUnchanged,
                   attemptUnchanged,
+                  leaseHeld(lease),
                 ),
               )
               .for("update")
@@ -604,50 +663,31 @@ export async function handleFinalizeTracks(event: H3Event) {
               ? ("kept" as const)
               : ("changed" as const);
           });
+          if (kept !== "kept") await keepFinalizeLease(lease);
           if (kept === "stopped") {
             // No finalize keeps this track now, so its upload goes too, unless
             // a stored track already points to the same file.
             const referenced = (
               await listRecordingTracks(recordingId, ownerEmail)
             ).some((row) => row.url === completed.url);
-            if (
-              referenced ||
-              (await discardTrackUpload({
+            if (referenced) {
+              await deleteTrackSessionIf(recordingId, track.id, session, lease);
+            } else {
+              await retireTrackUpload({
                 recordingId,
                 ownerEmail,
                 storageMode: existing.storageMode,
+                track: track.id,
                 session,
-              }))
-            ) {
-              await deleteTrackSessionIf(recordingId, track.id, session);
+                lease,
+              });
             }
             return tracksOff();
           }
           if (kept === "changed") {
-            // The completed upload stays on its session for the next try, unless
-            // a burn already discarded the session and left the file to this
-            // one. A file a stored track points to is never this one's to delete.
-            const current = await getTrackSession(recordingId, track.id);
-            const referenced = (
-              await listRecordingTracks(recordingId, ownerEmail)
-            ).some((row) => row.url === completed.url);
-            if (!referenced && current?.meta.completedUrl !== completed.url) {
-              await discardTrackUpload({
-                recordingId,
-                ownerEmail,
-                storageMode: existing.storageMode,
-                session,
-              });
-            }
-            setResponseStatus(event, 409);
-            return {
-              ok: false,
-              error:
-                "The recording changed while its tracks were finalized. Finalize again.",
-              retryable: true,
-            };
+            return changedMidway(track.id, completed.url, session);
           }
-          await deleteTrackSessionIf(recordingId, track.id, session);
+          await deleteTrackSessionIf(recordingId, track.id, session, lease);
         }
 
         const rows = await listRecordingTracks(recordingId, ownerEmail);
@@ -663,9 +703,9 @@ export async function handleFinalizeTracks(event: H3Event) {
           };
         }
 
-        if (!(await renewLease(lease, FINALIZE_LEASE_MS))) return lapsed();
+        await keepFinalizeLease(lease);
         const manifest = buildRichRecordingManifest(recordingId, input, rows);
-        let manifestUrl: string;
+        let manifestUpload: FileUploadResult;
         try {
           const uploaded = await uploadRecordingMedia({
             recordingId,
@@ -677,13 +717,13 @@ export async function handleFinalizeTracks(event: H3Event) {
             recordAsset: false,
           });
           if (!uploaded) throw new Error("No file storage took the manifest.");
-          manifestUrl = uploaded.url;
+          manifestUpload = uploaded;
         } catch (err) {
           console.warn(
             `[track-finalize] manifest of ${recordingId} was not stored:`,
             errorMessage(err),
           );
-          setResponseStatus(event, 502);
+          setStatus(502);
           return {
             ok: false,
             error: "Storage did not take the track manifest. Finalize again.",
@@ -691,6 +731,7 @@ export async function handleFinalizeTracks(event: H3Event) {
           };
         }
 
+        const manifestUrl = manifestUpload.url;
         const richBytes = rows.reduce((sum, row) => sum + row.bytes, 0);
         // Under the row lock and the stop check, like each track's row.
         const flipped = await db.transaction(async (tx) => {
@@ -704,6 +745,7 @@ export async function handleFinalizeTracks(event: H3Event) {
                 // A redaction marked since the read would make these tracks stale.
                 editsUnchanged,
                 attemptUnchanged,
+                leaseHeld(lease),
               ),
             )
             .for("update")
@@ -726,22 +768,24 @@ export async function handleFinalizeTracks(event: H3Event) {
         if (flipped !== "rich") {
           // Another finalize finished first, the recording's edits changed, or
           // a burn stopped its tracks; this manifest copy is surplus either way.
-          const surplusDeleted = await deleteStoredMediaUrl(manifestUrl, {
-            storageMode: existing.storageMode,
-            recordingId,
-          }).catch((err: unknown) => {
-            console.warn(
-              `[track-finalize] surplus manifest of ${recordingId} could not be deleted:`,
-              errorMessage(err),
-            );
-            return false;
-          });
+          const held = await renewLease(lease, FINALIZE_LEASE_MS);
+          const surplusDeleted =
+            isUploadPrivateToCaller(manifestUpload) &&
+            (await deleteStoredMediaUrl(manifestUrl, {
+              storageMode: existing.storageMode,
+              recordingId,
+            }).catch((err: unknown) => {
+              console.warn(
+                `[track-finalize] surplus manifest of ${recordingId} could not be deleted:`,
+                errorMessage(err),
+              );
+              return false;
+            }));
           if (!surplusDeleted) {
             console.warn(
               `[track-finalize] surplus manifest of ${recordingId} is left in storage: ${manifestUrl}`,
             );
           }
-          if (flipped === "stopped") return tracksOff();
           const currentRows = await db
             .select({
               mediaFormat: schema.recordings.mediaFormat,
@@ -751,30 +795,32 @@ export async function handleFinalizeTracks(event: H3Event) {
             .where(recordingWhere)
             .limit(1);
           const current = currentRows.length ? currentRows[0] : null;
+          if (current?.mediaFormat === "rich") {
+            return {
+              ok: true,
+              recordingId,
+              mediaFormat: "rich" as const,
+              richBytes: current.richBytes,
+              tracks: trackSummary(
+                await listRecordingTracks(recordingId, ownerEmail),
+              ),
+              alreadyFinalized: true,
+            };
+          }
+          if (!held) return lapsed();
+          if (flipped === "stopped") return tracksOff();
           if (!current) {
             throw createError({
               statusCode: 404,
               message: "Recording not found",
             });
           }
-          if (current.mediaFormat !== "rich") {
-            setResponseStatus(event, 409);
-            return {
-              ok: false,
-              error:
-                "The recording changed while its tracks were finalized. Finalize again.",
-              retryable: true,
-            };
-          }
+          setStatus(409);
           return {
-            ok: true,
-            recordingId,
-            mediaFormat: "rich" as const,
-            richBytes: current.richBytes,
-            tracks: trackSummary(
-              await listRecordingTracks(recordingId, ownerEmail),
-            ),
-            alreadyFinalized: true,
+            ok: false,
+            error:
+              "The recording changed while its tracks were finalized. Finalize again.",
+            retryable: true,
           };
         }
 
@@ -786,6 +832,9 @@ export async function handleFinalizeTracks(event: H3Event) {
           tracks: trackSummary(rows),
           ...(dropped.length ? { droppedTracks: dropped } : {}),
         };
+      } catch (err) {
+        if (isLeaseLost(err)) return lapsed();
+        throw err;
       } finally {
         try {
           await releaseLease(lease);

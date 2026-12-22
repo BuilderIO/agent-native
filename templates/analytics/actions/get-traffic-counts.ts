@@ -35,6 +35,7 @@ export default defineAction({
   }),
   http: { method: "GET" },
   readOnly: true,
+  mcpTool: false,
   run: async ({ days = DEFAULT_DAYS }) => {
     const userEmail = getRequestUserEmail();
     if (!userEmail) {

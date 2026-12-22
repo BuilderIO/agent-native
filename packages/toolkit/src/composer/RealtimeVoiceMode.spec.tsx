@@ -4,7 +4,7 @@ import React, { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { TooltipProvider } from "../ui/tooltip.js";
+import { TooltipProvider } from "../ui/base-ui/tooltip.js";
 import { createRealtimeVoiceAudioLevelStore } from "./realtime-voice-audio-level.js";
 import {
   RealtimeVoiceComposerControls,
@@ -150,7 +150,7 @@ describe("RealtimeVoiceComposerControls", () => {
     expect(
       slot("voice-chat-status")?.querySelector("[data-voice-waveform]")
         ?.className,
-    ).toContain("text-muted-foreground");
+    ).toContain("text-fg-muted");
   });
 
   it("follows the speaking side's level and holds still under reduced motion", async () => {

@@ -162,24 +162,24 @@ async function addComment(
   if (at < 0) throw new Error(`"${quote}" is not in the page text`);
   const id = `comment-${documentId}-${at}`;
   const now = new Date().toISOString();
-  await getDb()
-    .insert(schema.documentComments)
-    .values({
-      id,
-      ownerEmail,
-      documentId,
-      threadId: `thread-${id}`,
-      content: "Look at this",
-      quotedText: quote,
-      anchorPrefix: text.slice(Math.max(0, at - 32), at),
-      anchorSuffix: text.slice(at + quote.length, at + quote.length + 32),
-      anchorStartOffset: at,
-      fieldId: fieldId ?? null,
-      fieldName: fieldId ? "Notes" : null,
-      authorEmail: ownerEmail,
-      createdAt: now,
-      updatedAt: now,
-    });
+  const { seedDocumentComments } =
+    await import("./document-comment-mirror.test-fixture.js");
+  await seedDocumentComments({
+    id,
+    ownerEmail,
+    documentId,
+    threadId: `thread-${id}`,
+    content: "Look at this",
+    quotedText: quote,
+    anchorPrefix: text.slice(Math.max(0, at - 32), at),
+    anchorSuffix: text.slice(at + quote.length, at + quote.length + 32),
+    anchorStartOffset: at,
+    fieldId: fieldId ?? null,
+    fieldName: fieldId ? "Notes" : null,
+    authorEmail: ownerEmail,
+    createdAt: now,
+    updatedAt: now,
+  });
   return id;
 }
 
@@ -321,17 +321,16 @@ describe("rebaselinePageForCanonicalBody", () => {
       previousText,
       "__bold words__ here",
     );
+    const { copyDocumentComments, storedComment } =
+      await import("./document-comment-mirror.test-fixture.js");
+    await copyDocumentComments(documentId);
     const report = await convert(documentId, previousText);
     expect(report).toMatchObject({
       status: "rebaselined",
       comments: [{ id: commentId, outcome: "rebased" }],
     });
-    const [comment] = await getDb()
-      .select()
-      .from(schema.documentComments)
-      .where(
-        (await import("drizzle-orm")).eq(schema.documentComments.id, commentId),
-      );
+    // oracle-change: Content no longer keeps a copy in its old table to compare with the kit.
+    const comment = await storedComment(commentId);
     expect(comment).toMatchObject({
       quotedText: "bold words here",
       anchorPrefix: "Keep ",
@@ -404,13 +403,11 @@ describe("rebaselinePageForCanonicalBody", () => {
       "cat sat",
       "notes",
     );
-    const { eq } = await import("drizzle-orm");
-    const comment = () =>
-      getDb()
-        .select()
-        .from(schema.documentComments)
-        .where(eq(schema.documentComments.id, commentId));
+    const { storedComment } =
+      await import("./document-comment-mirror.test-fixture.js");
+    const comment = () => storedComment(commentId);
     const before = await comment();
+    expect(before).toBeDefined();
     expect(await convert(documentId, previousText)).toEqual({
       status: "rebaselined",
       suggestions: [],

@@ -1,3 +1,4 @@
+import { AgentConnectionRequiredError } from "@agent-native/core/action";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({
@@ -120,12 +121,12 @@ describe("export-dashboard-panel-to-google-sheet", () => {
       panelId: "table-1",
       panelTitle: "Recent orders",
       source: "bigquery",
+      chartType: "table",
       rows: [{ order_id: "order-1", total: 42 }],
       schema: [
         { name: "order_id", type: "string" },
         { name: "total", type: "number" },
       ],
-      truncated: false,
       bytesProcessed: undefined,
     });
     expect(result).toEqual({
@@ -175,7 +176,7 @@ describe("export-dashboard-panel-to-google-sheet", () => {
     });
   });
 
-  it("rejects non-table panels before running their query", async () => {
+  it("exports a chart panel's raw query rows", async () => {
     mocks.getDashboard.mockResolvedValue({
       ...dashboard,
       config: {
@@ -183,13 +184,70 @@ describe("export-dashboard-panel-to-google-sheet", () => {
       },
     });
 
+    await exportDashboardPanelToGoogleSheet.run({
+      dashboardId: "dashboard-1",
+      panelId: "table-1",
+    });
+
+    expect(mocks.exportDashboardPanelToGoogleSheet).toHaveBeenCalledWith(
+      expect.objectContaining({
+        chartType: "bar",
+        rows: [{ order_id: "order-1", total: 42 }],
+      }),
+    );
+  });
+
+  it.each([{ truncated: true }, { partial: true }])(
+    "refuses to write a sheet from an incomplete result (%o)",
+    async (incomplete) => {
+      mocks.resolveAnalyticsPanelSource.mockResolvedValue({
+        rows: [{ order_id: "order-1", total: 42 }],
+        schema: [{ name: "order_id", type: "string" }],
+        ...incomplete,
+      });
+
+      await expect(
+        exportDashboardPanelToGoogleSheet.run({
+          dashboardId: "dashboard-1",
+          panelId: "table-1",
+        }),
+      ).rejects.toThrow("returned only part of its rows");
+      expect(mocks.exportDashboardPanelToGoogleSheet).not.toHaveBeenCalled();
+    },
+  );
+
+  it("counts row keys toward the cell cap when the schema is empty", async () => {
+    const wideRow = Object.fromEntries(
+      Array.from({ length: 30 }, (_, column) => [`c${column}`, column]),
+    );
+    mocks.resolveAnalyticsPanelSource.mockResolvedValue({
+      // 50,000 rows x 30 keys is past the 1,000,000-cell cap.
+      rows: Array.from({ length: 50_000 }, () => wideRow),
+      schema: [],
+    });
+
     await expect(
       exportDashboardPanelToGoogleSheet.run({
         dashboardId: "dashboard-1",
         panelId: "table-1",
       }),
-    ).rejects.toThrow("Only table dashboard panels can be exported");
-    expect(mocks.resolveAnalyticsPanelSource).not.toHaveBeenCalled();
+    ).rejects.toThrow("too wide to export");
+    expect(mocks.exportDashboardPanelToGoogleSheet).not.toHaveBeenCalled();
+  });
+
+  it("refuses results past the row cap before creating a sheet", async () => {
+    mocks.resolveAnalyticsPanelSource.mockResolvedValue({
+      rows: Array.from({ length: 100_001 }, (_, index) => ({ id: index })),
+      schema: [{ name: "id", type: "number" }],
+    });
+
+    await expect(
+      exportDashboardPanelToGoogleSheet.run({
+        dashboardId: "dashboard-1",
+        panelId: "table-1",
+      }),
+    ).rejects.toThrow("more than 100,000 rows");
+    expect(mocks.exportDashboardPanelToGoogleSheet).not.toHaveBeenCalled();
   });
 
   it("surfaces missing source credentials without creating a sheet", async () => {
@@ -205,6 +263,63 @@ describe("export-dashboard-panel-to-google-sheet", () => {
       }),
     ).rejects.toThrow("Connect your BigQuery account");
     expect(mocks.exportDashboardPanelToGoogleSheet).not.toHaveBeenCalled();
+  });
+
+  it("tells the UI to connect Google Sheets when the user has no Sheets connection", async () => {
+    mocks.exportDashboardPanelToGoogleSheet.mockRejectedValue(
+      new AgentConnectionRequiredError(
+        "google_sheets requires an available workspace connection.",
+        { provider: "google_sheets", reason: "connect" },
+      ),
+    );
+
+    await expect(
+      exportDashboardPanelToGoogleSheet.run({
+        dashboardId: "dashboard-1",
+        panelId: "table-1",
+      }),
+    ).rejects.toMatchObject({
+      errorCode: "google_sheets_not_connected",
+      statusCode: 409,
+      details: { reason: "connect" },
+    });
+  });
+
+  it("tells the UI to reconnect Google Sheets when its authorization lapsed", async () => {
+    mocks.exportDashboardPanelToGoogleSheet.mockRejectedValue(
+      new AgentConnectionRequiredError(
+        "Google Sheets needs to be reconnected.",
+        {
+          provider: "google_sheets",
+          reason: "reauthorize",
+        },
+      ),
+    );
+
+    await expect(
+      exportDashboardPanelToGoogleSheet.run({
+        dashboardId: "dashboard-1",
+        panelId: "table-1",
+      }),
+    ).rejects.toMatchObject({
+      errorCode: "google_sheets_not_connected",
+      message: expect.stringContaining("reconnected"),
+      details: { reason: "reauthorize" },
+    });
+  });
+
+  it("leaves another provider's connection error unchanged", async () => {
+    const error = new AgentConnectionRequiredError("Connect BigQuery.", {
+      provider: "bigquery",
+    });
+    mocks.exportDashboardPanelToGoogleSheet.mockRejectedValue(error);
+
+    await expect(
+      exportDashboardPanelToGoogleSheet.run({
+        dashboardId: "dashboard-1",
+        panelId: "table-1",
+      }),
+    ).rejects.toBe(error);
   });
 
   it("requires approval and keeps arbitrary provider writes out of extensions", () => {

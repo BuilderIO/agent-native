@@ -103,6 +103,7 @@ export default function PresenterView({
   });
   const index = position.index;
   const [elapsed, setElapsed] = useState(0);
+  const startedAtRef = useRef(Date.now());
   const safeSlides = useMemo(
     () =>
       Array.isArray(slides)
@@ -156,7 +157,10 @@ export default function PresenterView({
   }, [deckId]);
 
   useEffect(() => {
-    const timer = window.setInterval(() => setElapsed((s) => s + 1), 1000);
+    const timer = window.setInterval(
+      () => setElapsed(Math.floor((Date.now() - startedAtRef.current) / 1000)),
+      1000,
+    );
     return () => window.clearInterval(timer);
   }, []);
 

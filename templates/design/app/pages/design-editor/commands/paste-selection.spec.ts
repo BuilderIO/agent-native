@@ -10,9 +10,14 @@ vi.mock("@/components/design/shader-source-coordination", () => ({
   isShaderWriteInFlight: (fileId: string | undefined) =>
     Boolean(fileId && shaderWrites.has(fileId)),
 }));
-vi.mock("sonner", () => ({
-  toast: { error: (...args: unknown[]) => toastError(...args) },
-}));
+vi.mock("@agent-native/toolkit/ui/base-ui/toast", async () => {
+  const { sonnerShapedToast } =
+    await import("@/test-support/sonner-shaped-toast");
+  const recorded = (() => ({
+    toast: { error: (...args: unknown[]) => toastError(...args) },
+  }))();
+  return { toast: sonnerShapedToast(recorded.toast) };
+});
 
 import { buildCodeLayerProjection } from "@shared/code-layer";
 import { analyzeComponentLinks } from "@shared/component-links";

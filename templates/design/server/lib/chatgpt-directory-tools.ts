@@ -150,7 +150,11 @@ export const CHATGPT_DIRECTORY_PROFILE = {
   },
   widgetReadActionArguments: {
     "get-design-snapshot": { designId: "designId" },
-    "get-design": { id: "designId" },
+    "get-design": {
+      id: "designId",
+      fileId: { type: "actionSchema" as const },
+      includeFileContent: { type: "actionSchema" as const },
+    },
     "list-resource-shares": {
       resourceType: "resourceType",
       resourceId: "designId",

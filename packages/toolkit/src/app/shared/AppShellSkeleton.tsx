@@ -43,7 +43,7 @@ export interface AppShellFirstPaintHome {
   pageTitle: string;
   headerHeight?: number;
   headerActionWidths?: readonly number[];
-  promptTitle: string;
+  promptTitle: ReactNode;
   promptPlaceholder: string;
   suggestedPromptsLabel: string;
   sidebarItems: readonly {
@@ -56,6 +56,14 @@ export interface AppShellFirstPaintHome {
   browseAllLabel: string;
   library?: ReactNode;
   skipPromptLabel?: string;
+  /**
+   * The app's own frame (sidebar, canvas) around the first-paint main content,
+   * in place of the default sidebar and page header, so the swap to the real
+   * shell does not move anything.
+   */
+  frame?: (main: ReactNode) => ReactNode;
+  /** Painted until the real composer mounts, in place of the muted block. */
+  composerFallback?: ReactNode;
   suggestionRole?: string;
   suggestionSeed?: number;
   promptDraftScope?: string;
@@ -386,6 +394,15 @@ function PromptLibraryLayout({
 }: {
   firstPaintHome?: AppShellFirstPaintHome;
 } = {}) {
+  if (firstPaintHome?.frame) {
+    return (
+      <>
+        {firstPaintHome.frame(
+          <FirstPaintPromptLibrary config={firstPaintHome} />,
+        )}
+      </>
+    );
+  }
   return (
     <>
       <Sidebar {...(firstPaintHome ? { firstPaintHome } : {})} />
@@ -496,7 +513,9 @@ function FirstPaintPromptLibrary({
   const composer = (
     <ClientOnly
       fallback={
-        <Block style={{ width: "100%", height: 112, borderRadius: 16 }} />
+        config.composerFallback ?? (
+          <Block style={{ width: "100%", height: 112, borderRadius: 16 }} />
+        )
       }
     >
       {composerElement}

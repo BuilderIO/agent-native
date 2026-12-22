@@ -53,6 +53,7 @@ export default defineAction({
     threadId: z.string().min(1).optional(),
   }),
   http: { method: "GET" },
+  mcpTool: "search",
   run: async ({ deckId, limit, threadId }) => {
     const access = await assertAccess("deck", deckId, "viewer");
     const ownerEmail = access.resource.ownerEmail as string;
@@ -145,7 +146,12 @@ export default defineAction({
           title: version.title,
           label: version.changeLabel,
           createdAt: version.createdAt,
-          editable: Boolean(chatContext),
+          // Tool backups remain in version history but aren't chat results.
+          // Before phases were recorded, only Chat autosave marked a completed turn.
+          editable: Boolean(
+            chatContext &&
+            (chatContext.phase || version.changeLabel === "Chat autosave"),
+          ),
           ...(chatContext ? { chatContext } : {}),
           ...summarizeVersionData(version.data),
         };

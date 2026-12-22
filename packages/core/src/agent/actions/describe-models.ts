@@ -2,6 +2,10 @@ import { z } from "zod";
 
 import { defineAction, fail } from "../../action.js";
 import { REASONING_EFFORTS } from "../../shared/reasoning-effort.js";
+import {
+  readBuilderGatewayModels,
+  type BuilderGatewayModelsResult,
+} from "../builder-gateway-models.js";
 import { registerBuiltinEngines } from "../engine/builtin.js";
 import { getAgentEngineEntry } from "../engine/registry.js";
 import {
@@ -121,8 +125,10 @@ export default defineAction({
   outputSchema: describeModelsResultSchema,
   http: { method: "GET" },
   readOnly: true,
+  mcpTool: false,
   run: async (args): Promise<DescribeModelsResult> => {
     let modelIds = args.models;
+    let builderCatalog: BuilderGatewayModelsResult | undefined;
     if (!modelIds && args.engine) {
       registerBuiltinEngines();
       const entry = getAgentEngineEntry(args.engine);
@@ -132,13 +138,25 @@ export default defineAction({
           statusCode: 404,
         });
       }
-      modelIds = [...entry.supportedModels];
+      if (args.engine === "builder") {
+        builderCatalog = await readBuilderGatewayModels();
+        modelIds =
+          builderCatalog.state === "available"
+            ? [...builderCatalog.modelIds]
+            : [...entry.supportedModels];
+      } else {
+        modelIds = [...entry.supportedModels];
+      }
     }
     const metadata =
       args.engine && LIVE_METADATA_ENGINES.has(args.engine)
         ? await readAnthropicModelMetadata()
         : undefined;
     const live = metadata?.state === "available" ? metadata.models : undefined;
+    const builderDisplayNames =
+      builderCatalog?.state === "available"
+        ? builderCatalog.displayNames
+        : undefined;
     const ids = modelIds ?? MODEL_CATALOG.map((entry) => entry.id);
     // A key can reach models the static list does not name; describe those
     // too, so the picker can show their real window and levels.
@@ -155,9 +173,13 @@ export default defineAction({
               ...(metadata.status ? { status: metadata.status } : {}),
             }
         : { state: "not-applicable" },
-      models: allIds.map((id) =>
-        describeModelForEngine(id, args.engine, live?.[id]),
-      ),
+      models: allIds.map((id) => {
+        const description = describeModelForEngine(id, args.engine, live?.[id]);
+        if (!description.name && builderDisplayNames?.[id]) {
+          return { ...description, name: builderDisplayNames[id] };
+        }
+        return description;
+      }),
     };
   },
 });

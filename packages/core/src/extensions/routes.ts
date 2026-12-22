@@ -2,6 +2,7 @@ import { randomUUID } from "node:crypto";
 
 import {
   defineEventHandler,
+  getHeader,
   getMethod,
   setResponseStatus,
   setResponseHeader,
@@ -10,6 +11,7 @@ import {
 
 import { getDbExec } from "../db/client.js";
 import { getOrgContext } from "../org/context.js";
+import { referencesSavedKeys } from "../secrets/key-reference.js";
 import {
   resolveKeyReferencesWithRequestScopes,
   validateUrlAllowlist,
@@ -18,6 +20,7 @@ import {
 } from "../secrets/substitution.js";
 import { getSession } from "../server/auth.js";
 import { readBody } from "../server/h3-helpers.js";
+import { privilegedRequestRefusal } from "../server/privileged-operation.js";
 import {
   runWithRequestContext,
   getRequestOrgId,
@@ -225,6 +228,10 @@ async function dispatch(
   }
 
   if (method === "GET" && parts.length === 2 && parts[1] === "render") {
+    if (getHeader(event, "sec-fetch-dest")?.toLowerCase() === "document") {
+      setResponseStatus(event, 403);
+      return { error: "Extensions open inside the app" };
+    }
     const localExtension = await getLocalExtension(parts[0]);
     if (localExtension) {
       const search = event.url?.search || "";
@@ -739,6 +746,10 @@ async function handleProxy(
   }
   const rawHeaders: Record<string, string> = body.headers || {};
   const rawBody = body.body;
+  if (referencesSavedKeys(rawUrl, rawHeaders, rawBody)) {
+    const privilegedRefusal = privilegedRequestRefusal(event, userEmail);
+    if (privilegedRefusal) return privilegedRefusal;
+  }
 
   let resolvedUrl = rawUrl;
   const parsedHeaders: Record<string, string> = {};

@@ -88,7 +88,7 @@ function ctx(userEmail: string) {
 }
 
 beforeAll(async () => {
-  pglite = await createTestPglite();
+  pglite = await createTestPglite({ reuseEmptyBootstrap: true });
   await pglite.exec(`CREATE TABLE org_members (
     org_id TEXT NOT NULL,
     email TEXT NOT NULL,
@@ -100,7 +100,8 @@ beforeAll(async () => {
     scope TEXT NOT NULL,
     scope_id TEXT NOT NULL,
     key TEXT NOT NULL,
-    encrypted_value TEXT NOT NULL
+    encrypted_value TEXT NOT NULL,
+    updated_at BIGINT NOT NULL DEFAULT 0
   )`);
   const members: Array<[string, string]> = [
     [OWNER, "owner"],
@@ -226,10 +227,14 @@ describe("manage-provider-key-policy", () => {
       isPersonalProviderKeyUseRestricted({ email: MEMBER, orgId: ORG }),
     ).resolves.toBe(false);
     const { rows } = await pglite.query(
-      "SELECT key FROM app_secrets WHERE scope = 'user' AND scope_id = ?",
+      "SELECT s.key FROM app_secrets s LEFT JOIN identity_subjects i ON i.subject_id = s.scope_id WHERE s.scope = 'user' AND LOWER(COALESCE(i.email, s.scope_id)) = LOWER(?) ORDER BY s.key",
       [MEMBER],
     );
-    expect(rows).toHaveLength(2);
+    expect(rows).toEqual([
+      { key: "ANTHROPIC_API_KEY" },
+      { key: "NOTION_TOKEN" },
+      { key: "OPENAI_API_KEY" },
+    ]);
   });
 
   it("refuses a member's change and audits the attempt", async () => {
@@ -298,4 +303,9 @@ describe("manage-provider-key-policy", () => {
       action.run({}, { caller: "tool", userEmail: MEMBER }),
     ).rejects.toMatchObject({ statusCode: 400 });
   });
+});
+
+it("keeps manage-provider-key-policy in the app, off MCP", async () => {
+  const { default: action } = await import("./manage-provider-key-policy.js");
+  expect(action.mcpTool).toBe(false);
 });

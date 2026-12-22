@@ -1,0 +1,333 @@
+diff --git a/crates/ui-egui/src/acronyms.rs b/crates/ui-egui/src/acronyms.rs
+new file mode 100644
+index 0000000..d0fe5c7
+--- /dev/null
++++ b/crates/ui-egui/src/acronyms.rs
+@@ -0,0 +1,275 @@
++use egui::{RichText, Ui};
++use std::sync::Arc;
++
++const TITLE: &str = "Check acronyms";
++const SLOT: &str = "craft_document_review";
++#[derive(Clone)]
++struct Report {
++    doc: u64,
++    rev: u64,
++    original: Selection,
++    rows: Arc<Vec<Row>>,
++    current: Option<usize>,
++}
++
++struct Row {
++    title: String,
++    detail: String,
++    target: Selection,
++}
++
++fn excerpt(text: &str) -> String {
++    let line = text.split_whitespace().collect::<Vec<_>>().join(" ");
++    if line.chars().count() <= 48 { line } else { format!("{}…", line.chars().take(47).collect::<String>()) }
++}
++
++pub(crate) fn open(app: &mut crate::WordApp, ui: &Ui) {
++    let (doc, rev) = (app.session.document_id(), app.session.rev());
++    let rows = scan(&app.session.doc);
++    let report = Report { doc, rev, original: app.session.sel.clone(), rows: Arc::new(rows), current: None };
++    ui.data_mut(|m| {
++        m.insert_temp(egui::Id::unique(SLOT), TITLE);
++        m.insert_temp(egui::Id::unique(TITLE), report);
++    });
++    ui.ctx().request_repaint();
++}
++
++pub(crate) fn cancel(app: &mut crate::WordApp, ctx: &egui::Context) -> bool {
++    let slot = egui::Id::unique(SLOT);
++    let key = egui::Id::unique(TITLE);
++    let Some(report) = ctx.data_mut(|m| {
++        if m.get_temp::<&str>(slot) != Some(TITLE) {
++            return None;
++        }
++        let report = m.get_temp::<Report>(key);
++        m.remove::<Report>(key);
++        m.remove::<&str>(slot);
++        report
++    }) else {
++        return false;
++    };
++    if (app.session.document_id(), app.session.rev()) != (report.doc, report.rev) {
++        return false;
++    }
++    if report.current.is_some() {
++        app.session.set_selection(report.original);
++        app.canvas.scroll_to_caret = true;
++    }
++    ctx.request_repaint();
++    true
++}
++
++pub(crate) fn show(app: &mut crate::WordApp, ui: &mut Ui) {
++    let slot = egui::Id::unique(SLOT);
++    let key = egui::Id::unique(TITLE);
++    let Some(mut report) =
++        ui.data_mut(|m| (m.get_temp::<&str>(slot) == Some(TITLE)).then(|| m.get_temp::<Report>(key)).flatten())
++    else {
++        return;
++    };
++    let (doc, rev) = (app.session.document_id(), app.session.rev());
++    if (report.doc, report.rev) != (doc, rev) {
++        ui.data_mut(|m| {
++            m.remove::<Report>(key);
++            m.remove::<&str>(slot);
++        });
++        return;
++    }
++    use craft::ui::runtime::keys::{Intent, with_window_intents};
++    let mut close = with_window_intents(ui.ctx(), false, |w| w.take(Intent::Cancel))
++        || ui.input_mut(|i| i.consume_key(egui::Modifiers::NONE, egui::Key::Escape));
++    let rows = &report.rows;
++    let count = rows.len();
++    let mut jump = None;
++    let t = if app.ui_is_dark() { egui::Visuals::dark() } else { egui::Visuals::light() };
++    let (bg, text, muted, accent, selected, hover) = (
++        t.panel_fill,
++        t.strong_text_color(),
++        t.text_color(),
++        t.hyperlink_color.lerp_to_gamma(t.strong_text_color(), 0.28),
++        t.selection.bg_fill.gamma_multiply(0.22),
++        t.widgets.hovered.weak_bg_fill,
++    );
++    egui::Panel::right(TITLE)
++        .default_size(316.0)
++        .size_range(274.0..=410.0)
++        .frame(egui::Frame::NONE.fill(bg).inner_margin(egui::Margin::symmetric(16, 14)))
++        .show(ui, |ui| {
++            ui.style_mut().visuals = t;
++            ui.horizontal(|ui| {
++                ui.label(RichText::new(TITLE).strong().size(17.0).color(text));
++                ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
++                    close |= ui
++                        .add(egui::Button::new(RichText::new("×").size(19.0).color(muted)).frame(false))
++                        .on_hover_text("Close (Esc)")
++                        .clicked();
++                });
++            });
++            ui.add_space(6.0);
++            ui.label(
++                RichText::new("First uses without a matching definition. Select a term to review it.")
++                    .size(13.0)
++                    .color(muted),
++            );
++            ui.add_space(10.0);
++            if count == 0 {
++                ui.separator();
++                ui.label(RichText::new("No undefined acronyms found.").color(text));
++                return;
++            }
++            ui.horizontal(|ui| {
++                let label = match report.current {
++                    Some(i) => format!("{} of {count}", i + 1),
++                    None => format!("{count} {}", if count == 1 { "term" } else { "terms" }),
++                };
++                ui.label(RichText::new(label).strong().color(accent));
++                ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
++                    if ui.button("Next").clicked() {
++                        jump = Some(report.current.map_or(0, |i| (i + 1) % count));
++                    }
++                    if ui.button("Previous").clicked() {
++                        jump = Some(report.current.map_or(count - 1, |i| (i + count - 1) % count));
++                    }
++                });
++            });
++            ui.add_space(6.0);
++            ui.separator();
++            ui.add_space(4.0);
++            egui::ScrollArea::vertical().auto_shrink([false, false]).show(ui, |ui| {
++                for (i, row) in rows.iter().enumerate() {
++                    let active = jump.or(report.current) == Some(i);
++                    let frame = egui::Frame::NONE.inner_margin(10).corner_radius(6);
++                    let mut item = frame.begin(ui);
++                    let inner = &mut item.content_ui;
++                    inner.set_min_width(inner.available_width());
++                    inner.style_mut().interaction.selectable_labels = false;
++                    inner.label(RichText::new(&row.title).size(14.0).strong().color(if active {
++                        accent
++                    } else {
++                        text
++                    }));
++                    inner.add_space(2.0);
++                    inner.label(RichText::new(&row.detail).size(13.0).color(muted));
++                    let response = item
++                        .allocate_space(ui)
++                        .interact(egui::Sense::click())
++                        .on_hover_cursor(egui::CursorIcon::PointingHand);
++                    if response.clicked() {
++                        jump = Some(i);
++                    }
++                    item.frame.fill = if active {
++                        selected
++                    } else if response.hovered() {
++                        hover
++                    } else {
++                        egui::Color32::TRANSPARENT
++                    };
++                    item.paint(ui);
++                    if jump == Some(i) {
++                        response.scroll_to_me(None);
++                    }
++                    ui.add_space(2.0);
++                }
++            });
++        });
++    if close {
++        cancel(app, ui.ctx());
++    } else if let Some(i) = jump {
++        let target = &rows[i].target;
++        app.session.set_selection(target.clone());
++        app.canvas.mini_dismissed = Some(target.clone());
++        app.canvas.scroll_to_caret = true;
++        report.current = Some(i);
++        ui.data_mut(|m| m.insert_temp(key, report));
++    }
++}
++
++use wordcraft_doc::{Document, Pos, StoryRef};
++use wordcraft_engine::Selection;
++
++fn matches_initials(words: &str, token: &str, suffix: bool) -> bool {
++    let matches = |initials: &str| if suffix { initials.ends_with(token) } else { initials == token };
++    let mut full = String::new();
++    let mut short = String::new();
++    for word in words.split(|c: char| !c.is_alphanumeric()) {
++        let Some(initial) = word.chars().next().map(|c| c.to_ascii_uppercase()) else { continue };
++        full.push(initial);
++        if !matches!(word, "of" | "and" | "the" | "for" | "in" | "to") {
++            short.push(initial);
++        }
++    }
++    matches(&full) || matches(&short)
++}
++
++fn defined(before: &str, token: &str, after: &str) -> bool {
++    let before = before.trim_end();
++    let after = after.trim_start();
++    if let Some(left) = before.strip_suffix('(')
++        && after.starts_with(')')
++        && matches_initials(left.rsplit(['.', '!', '?', ';', '\n']).next().unwrap_or(""), token, true)
++    {
++        return true;
++    }
++    if let Some((words, _)) = after.strip_prefix('(').and_then(|s| s.split_once(')')) {
++        return matches_initials(words, token, false);
++    }
++    false
++}
++
++fn scan(doc: &Document) -> Vec<Row> {
++    let mut seen = std::collections::HashSet::new();
++    let mut rows = Vec::new();
++    for (n, path) in doc.para_paths(StoryRef::Body).into_iter().enumerate() {
++        let Some(p) = doc.para(StoryRef::Body, &path) else { continue };
++        let text = p.text.as_str();
++        let deleted = p.deleted_ranges();
++        let mut begin = 0;
++        for (end, ch) in text.char_indices().chain(std::iter::once((text.len(), ' '))) {
++            if ch.is_alphanumeric() || ch == '_' {
++                continue;
++            }
++            let start = begin;
++            begin = end + ch.len_utf8();
++            let raw = &text[start..end];
++            let token = raw.strip_suffix('s').unwrap_or(raw);
++            if !(2..=10).contains(&token.len())
++                || !token.bytes().all(|b| b.is_ascii_uppercase() || b.is_ascii_digit())
++                || !token.as_bytes()[0].is_ascii_uppercase()
++                || token.bytes().filter(u8::is_ascii_uppercase).count() < 2
++                || deleted.iter().any(|r| r.contains(&start))
++                || !seen.insert(token.to_owned())
++                || defined(&text[..start], token, &text[end..])
++            {
++                continue;
++            }
++            let target = Selection {
++                anchor: Pos::new(StoryRef::Body, path.clone(), start),
++                focus: Pos::new(StoryRef::Body, path.clone(), end),
++            };
++            let prefix = text[..start].char_indices().rev().nth(16).map_or(0, |(i, _)| i);
++            rows.push(Row {
++                title: format!("{token}  ·  Paragraph {}", n + 1),
++                detail: excerpt(&text[prefix..]),
++                target,
++            });
++        }
++    }
++    rows
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++    #[test]
++    fn checks_only_first_use_with_unicode_positions_and_both_definition_orders() {
++        let doc = Document::from_text(
++            "Café APIs first.\nApplication programming interface (API)\nService level agreement (SLA) and SLA.\nSDK (software development kit)\nUX (new) and UX.",
++        );
++        let rows = scan(&doc);
++        assert_eq!(rows.len(), 2);
++        assert!(scan(&Document::from_text("National Aeronautics and Space Administration (NASA)")).is_empty());
++        assert_eq!(rows[0].target.anchor, Pos::body(0, "Café ".len()));
++        assert_eq!(rows[0].target.focus.off, "Café APIs".len());
++        assert!(rows[1].title.starts_with("UX"));
++    }
++}
+diff --git a/crates/ui-egui/src/keys/canvas.rs b/crates/ui-egui/src/keys/canvas.rs
+index f87e7fe..162127d 100644
+--- a/crates/ui-egui/src/keys/canvas.rs
++++ b/crates/ui-egui/src/keys/canvas.rs
+@@ -692,6 +692,7 @@ fn cancel(app: &mut WordApp, ctx: &egui::Context) {
+         let _ = app.run("insert.closeHeader", json!({}));
+         return;
+     }
++    if crate::acronyms::cancel(app, ctx) { return; }
+     if leave_full_screen(app, ctx, Key::Escape, Modifiers::NONE, true) {
+         return;
+     }
+diff --git a/crates/ui-egui/src/lib.rs b/crates/ui-egui/src/lib.rs
+index 856fcab..b6f4132 100644
+--- a/crates/ui-egui/src/lib.rs
++++ b/crates/ui-egui/src/lib.rs
+@@ -65,6 +65,7 @@ pub mod print_page;
+ pub mod printing;
+ pub mod proofing_pane;
+ pub mod read_aloud;
++mod acronyms;
+ mod restrict_pane;
+ pub mod ribbon;
+ mod save_types;
+diff --git a/crates/ui-egui/src/panes/host.rs b/crates/ui-egui/src/panes/host.rs
+index 68344fe..0089626 100644
+--- a/crates/ui-egui/src/panes/host.rs
++++ b/crates/ui-egui/src/panes/host.rs
+@@ -27,6 +27,7 @@ pub fn show(app: &mut WordApp, ui: &mut Ui, mut centre: impl FnMut(&mut Ui, &mut
+         let env = Env::of(ui);
+         (env.direction.is_rtl(), env.tokens.size)
+     };
++    crate::acronyms::show(app, ui);
+     let open = open(app);
+     let requests = {
+         let cell = RefCell::new(&mut *app);
+diff --git a/crates/ui-egui/src/ribbon/review.rs b/crates/ui-egui/src/ribbon/review.rs
+index 7402e25..d3fdf63 100644
+--- a/crates/ui-egui/src/ribbon/review.rs
++++ b/crates/ui-egui/src/ribbon/review.rs
+@@ -40,6 +40,11 @@ pub(super) fn review(row: &mut RibbonRow<'_>, app: &mut WordApp) {
+             .arrangement(Arrangement::Stacked)
+             .show(ui);
+     });
++    row.group(RibbonGroup::new("review.acronyms", "Definitions".to_string(), crate::icons::spec("language")), |ui| {
++        if Button::new("Check\nacronyms").icon(crate::icons::spec("language")).arrangement(Arrangement::Stacked).show(ui).clicked() {
++            crate::acronyms::open(app, ui);
++        }
++    });
+     row.group(RibbonGroup::new("review.language", tl!("Language").to_string(), crate::icons::spec("language")), |ui| {
+         Button::command(CommandRef::new("review.translate"))
+             .label(tl!("Translate").to_string())

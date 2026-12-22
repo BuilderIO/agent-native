@@ -68,6 +68,7 @@ import {
   getAutomationTriggerSweepCursor,
   hasPendingStaleAutomationTriggerEvents,
   listReadyAutomationTriggerIds,
+  nextAutomationTriggerEventDueAt,
   purgeExpiredAutomationTriggerEvents,
   reserveAutomationTriggerEventPurge,
   retryAutomationTriggerEvent,
@@ -111,6 +112,8 @@ export type AutomationEventGate = (input: {
   automationId: string;
   orgId: string | undefined;
   eventOwner: string;
+  eventName: string;
+  payload: unknown;
 }) => boolean | Promise<boolean>;
 
 let _eventGate: AutomationEventGate | undefined;
@@ -375,9 +378,16 @@ export async function initTriggerDispatcher(
   _eventAutomationGeneration += 1;
   if (_anyEventSubscriptionId) unsubscribe(_anyEventSubscriptionId);
   _anyEventSubscriptionId = subscribeAll(handleAnyEvent);
-  registerRecurringSweepHandler("automation-trigger-queue", async (context) => {
-    await drainReadyTriggerQueue(context);
-  });
+  registerRecurringSweepHandler(
+    "automation-trigger-queue",
+    async (context) => {
+      await drainReadyTriggerQueue(context);
+    },
+    {
+      nextDueAt: async () =>
+        _deps ? nextAutomationTriggerEventDueAt(_deps.appId) : null,
+    },
+  );
   startTriggerQueueWorker();
 }
 
@@ -1362,6 +1372,8 @@ async function dispatchQueuedAutomationEvent(
       automationId: resource.id,
       orgId: identity.orgId,
       eventOwner: identity.eventOwner,
+      eventName: queued.eventName,
+      payload: queued.payload,
     }))
   ) {
     return "completed";

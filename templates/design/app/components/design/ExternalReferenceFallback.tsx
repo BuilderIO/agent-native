@@ -1,12 +1,13 @@
 import { sendToAgentChat } from "@agent-native/core/client/agent-chat";
 import { useT } from "@agent-native/core/client/i18n";
-import { IconCopy, IconRefresh } from "@tabler/icons-react";
+import { Button } from "@agent-native/toolkit/ui/base-ui/button";
+import { CopyIcon, ReloadIcon } from "@radix-ui/react-icons";
 import { useEffect, useState } from "react";
 
-import { Button } from "@/components/ui/button";
 import { loadDesignReferenceCopy } from "@/lib/design-reference-copy";
 
 import { FrameRecoveryControls } from "./FrameRecoveryControls";
+import { useScreenSelected } from "./ScreenSelectedContext";
 
 export function ExternalReferenceFallback({
   url,
@@ -32,6 +33,7 @@ export function ExternalReferenceFallback({
   onReferenceChange: (active: boolean) => void;
 }) {
   const t = useT();
+  const selected = useScreenSelected();
   const [html, setHtml] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
   const [error, setError] = useState(false);
@@ -44,15 +46,16 @@ export function ExternalReferenceFallback({
   // keeps the compact recovery toolbar even though it is not marked failed.
   if (!failed && !compact && html === null) return null;
   const compactControls = html !== null || compact;
+  const controlsActive = active && (selected || !compactControls);
   return (
     <div
       data-design-reference-fallback
       className={
         html
-          ? "absolute inset-0 z-30 bg-background"
+          ? "absolute inset-0 z-30 bg-surface-app"
           : compact
             ? "pointer-events-none absolute inset-0 z-30"
-            : "absolute inset-0 z-30 flex items-center justify-center bg-background/95"
+            : "absolute inset-0 z-30 flex items-center justify-center bg-surface-app"
       }
     >
       {html !== null ? (
@@ -65,11 +68,11 @@ export function ExternalReferenceFallback({
           className="h-full w-full border-0"
         />
       ) : null}
-      <FrameRecoveryControls active={active}>
+      <FrameRecoveryControls active={controlsActive}>
         <div
           className={
             compactControls
-              ? "pointer-events-auto flex w-max flex-wrap items-center gap-2 rounded-md border border-border bg-background px-2 py-1 text-xs"
+              ? "pointer-events-auto flex w-max flex-wrap items-center gap-2 rounded-md border border-line bg-surface-app px-2 py-1 text-xs"
               : "flex max-w-sm flex-col items-center gap-2 p-4 text-center text-xs"
           }
         >
@@ -115,7 +118,7 @@ export function ExternalReferenceFallback({
                     .finally(() => setPending(false));
                 }}
               >
-                <IconCopy className="size-3.5" />
+                <CopyIcon className="size-3.5" />
                 {t(
                   pending
                     ? "designEditor.referenceCopy.loading"
@@ -130,6 +133,7 @@ export function ExternalReferenceFallback({
                   size="sm"
                   variant="ghost"
                   onClick={() => setHtml(snapshotHtml)}
+                  color="gray"
                 >
                   {t("designEditor.referenceCopy.snapshot")}
                 </Button>
@@ -138,8 +142,13 @@ export function ExternalReferenceFallback({
               ) : null}
             </>
           ) : (
-            <Button size="sm" variant="ghost" onClick={() => setHtml(null)}>
-              <IconRefresh className="size-3.5" />
+            <Button
+              size="sm"
+              variant="ghost"
+              onClick={() => setHtml(null)}
+              color="gray"
+            >
+              <ReloadIcon className="size-3.5" />
               {t("designEditor.referenceCopy.original")}
             </Button>
           )}

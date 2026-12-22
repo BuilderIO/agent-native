@@ -12,7 +12,8 @@ import { openMcpAppHostLink } from "@agent-native/core/client/mcp-app-host";
 import { oauthPopupWaitingUrl } from "@agent-native/core/client/oauth-popup";
 import { applyBuilderUtmTrackingParams } from "@agent-native/core/shared/builder-link-tracking";
 import { useState, useEffect, useCallback, useRef } from "react";
-import { toast } from "sonner";
+
+import { toast } from "../shared/toast.js";
 
 /**
  * A Builder.io connection: the organization's shared one, or the caller's
@@ -96,6 +97,10 @@ export interface BuilderStatus {
   isEnterprise?: boolean;
   isFreeAccount?: boolean;
   connectError?: { message: string; at: number; code?: string };
+  /** This connect attempt linked an existing Builder account to AN Studio. */
+  anStudioLinked?: boolean;
+  /** An existing Builder credential doesn't finish a connect until the AN Studio link lands. */
+  anStudioLinkPending?: boolean;
   authError?: { message: string; at: number };
 }
 
@@ -121,48 +126,44 @@ export function useBuilderStatus({
   const lastGoodStatusRef = useRef<BuilderStatus | null>(null);
   const requestGenerationRef = useRef(0);
 
-  const fetchStatus = useCallback(async () => {
-    if (!enabled) return;
-    const requestGeneration = ++requestGenerationRef.current;
-    const isCurrentRequest = () =>
-      requestGeneration === requestGenerationRef.current;
-    const keepLastGoodStatus = (message: string) => {
-      if (!isCurrentRequest()) return;
-      const lastGoodStatus = lastGoodStatusRef.current;
-      setStatus(lastGoodStatus);
-      setStale(!!lastGoodStatus);
-      setError(message);
-    };
+  const fetchStatus = useCallback(
+    async (fresh = false) => {
+      if (!enabled) return;
+      const requestGeneration = ++requestGenerationRef.current;
+      const isCurrentRequest = () =>
+        requestGeneration === requestGenerationRef.current;
+      const keepLastGoodStatus = (message: string) => {
+        if (!isCurrentRequest()) return;
+        const lastGoodStatus = lastGoodStatusRef.current;
+        setStatus(lastGoodStatus);
+        setStale(!!lastGoodStatus);
+        setError(message);
+      };
 
-    try {
-      const res = await fetch(
-        agentNativePath("/_agent-native/connection-status/builder"),
-        {
-          headers: {
-            "x-agent-native-preview-origin": window.location.origin,
-          },
-        },
-      );
-      if (!res.ok) {
-        keepLastGoodStatus(`Builder status unavailable (${res.status})`);
-        return;
+      try {
+        const read = await readBuilderStatus(fresh);
+        if (!read.ok) {
+          keepLastGoodStatus(`Builder status unavailable (${read.status})`);
+          return;
+        }
+        const nextStatus = read.status;
+        if (!isCurrentRequest()) return;
+        lastGoodStatusRef.current = nextStatus;
+        setStatus(nextStatus);
+        setStale(false);
+        setError(null);
+      } catch (err) {
+        const message =
+          err instanceof Error
+            ? `Builder status unavailable: ${err.message}`
+            : "Builder status unavailable";
+        keepLastGoodStatus(message);
+      } finally {
+        if (isCurrentRequest()) setLoading(false);
       }
-      const nextStatus = (await res.json()) as BuilderStatus;
-      if (!isCurrentRequest()) return;
-      lastGoodStatusRef.current = nextStatus;
-      setStatus(nextStatus);
-      setStale(false);
-      setError(null);
-    } catch (err) {
-      const message =
-        err instanceof Error
-          ? `Builder status unavailable: ${err.message}`
-          : "Builder status unavailable";
-      keepLastGoodStatus(message);
-    } finally {
-      if (isCurrentRequest()) setLoading(false);
-    }
-  }, [enabled]);
+    },
+    [enabled],
+  );
 
   useEffect(() => {
     if (!enabled) {
@@ -206,7 +207,56 @@ export function useBuilderStatus({
     };
   }, [enabled, fetchStatus]);
 
-  return { status, loading, error, stale, refetch: fetchStatus };
+  const refetch = useCallback(() => fetchStatus(true), [fetchStatus]);
+  return { status, loading, error, stale, refetch };
+}
+
+type BuilderStatusRead =
+  | { ok: true; status: BuilderStatus }
+  | { ok: false; status: number };
+
+let builderStatusGeneration = 0;
+let builderStatusRead:
+  | { generation: number; promise: Promise<BuilderStatusRead> }
+  | undefined;
+if (
+  typeof window !== "undefined" &&
+  typeof window.addEventListener === "function" &&
+  typeof document !== "undefined"
+) {
+  const nextGeneration = () => {
+    builderStatusGeneration += 1;
+  };
+  window.addEventListener("agent-engine:configured-changed", nextGeneration);
+  window.addEventListener("focus", nextGeneration);
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") nextGeneration();
+  });
+}
+
+function readBuilderStatus(fresh: boolean): Promise<BuilderStatusRead> {
+  if (fresh) builderStatusGeneration += 1;
+  const shared = builderStatusRead;
+  if (shared?.generation === builderStatusGeneration) return shared.promise;
+  const read = {
+    generation: builderStatusGeneration,
+    promise: fetch(
+      agentNativePath("/_agent-native/connection-status/builder"),
+      {
+        headers: { "x-agent-native-preview-origin": window.location.origin },
+        priority: "low",
+      },
+    )
+      .then(async (res): Promise<BuilderStatusRead> => {
+        if (!res.ok) return { ok: false, status: res.status };
+        return { ok: true, status: (await res.json()) as BuilderStatus };
+      })
+      .finally(() => {
+        if (builderStatusRead === read) builderStatusRead = undefined;
+      }),
+  };
+  builderStatusRead = read;
+  return read.promise;
 }
 
 export interface BuilderConnectTransport {
@@ -455,6 +505,11 @@ function isAgentNativeDesktop() {
   return /AgentNativeDesktop/i.test(navigator.userAgent || "");
 }
 
+function isDesktopHostRenderer() {
+  if (typeof window === "undefined") return false;
+  return Boolean((window as Window & { electronAPI?: unknown }).electronAPI);
+}
+
 function hasSignedConnectToken(url: string | null | undefined): boolean {
   if (!url || typeof window === "undefined") return false;
   try {
@@ -656,12 +711,21 @@ export interface OpenBuilderConnectPopupOptions {
   features?: string;
 }
 
-export function openBuilderConnectPopup({
-  url,
-  source = "builder_connect",
-  flow,
-  features = "noopener,noreferrer",
-}: OpenBuilderConnectPopupOptions = {}): Window | null {
+export function openBuilderConnectPopup(
+  options: OpenBuilderConnectPopupOptions = {},
+): Window | null {
+  return openConnectWindow(options);
+}
+
+function openConnectWindow(
+  {
+    url,
+    source = "builder_connect",
+    flow,
+    features = "noopener,noreferrer",
+  }: OpenBuilderConnectPopupOptions,
+  fallback?: { url: string; onOpened: () => void },
+): Window | null {
   if (typeof window === "undefined") return null;
   const origin = getCallbackOrigin() || window.location.origin;
   const href =
@@ -682,7 +746,18 @@ export function openBuilderConnectPopup({
     connect_url_kind: connectUrlKind,
   });
   try {
-    const opened = window.open(trackedHref, "_blank", features);
+    let opened = window.open(trackedHref, "_blank", features);
+    if (!opened && fallback) {
+      opened = window.open(
+        withBuilderConnectTrackingParams(fallback.url, {
+          source,
+          ...(flow !== undefined ? { flow } : {}),
+        }),
+        "_blank",
+        features,
+      );
+      if (opened) fallback.onOpened();
+    }
     if (!opened && !/AgentNativeDesktop/i.test(navigator.userAgent || "")) {
       trackEvent("builder connect popup blocked", {
         feature: "builder",
@@ -817,12 +892,20 @@ export interface BuilderConnectTarget {
  * is "configured" before their personal connect has even begun.
  */
 export function isBuilderConnectComplete(
-  s: Pick<BuilderStatus, "configured" | "envManaged" | "grants"> & {
+  s: Pick<
+    BuilderStatus,
+    | "configured"
+    | "envManaged"
+    | "grants"
+    | "anStudioLinked"
+    | "anStudioLinkPending"
+  > & {
     credentialSource?: BuilderStatus["credentialSource"] | null;
   },
   target: BuilderConnectTarget | null,
 ): boolean {
-  if (!target) return hasBuilderOAuthCredential(s);
+  if (s.anStudioLinked) return true;
+  if (!target) return !s.anStudioLinkPending && hasBuilderOAuthCredential(s);
   const grant = s.grants?.[target.scope];
   if (!grant || grant.needsReconnect) return false;
   return !target.hadGrant || grant.connectedAt !== target.connectedAtAtStart;
@@ -1554,7 +1637,7 @@ export function useBuilderConnectFlow(
         cachedFreshUrl ?? signedPropUrl ?? fallbackUrl,
       );
 
-      if (isAgentNativeDesktop()) {
+      if (isAgentNativeDesktop() && (transport || isDesktopHostRenderer())) {
         const openDesktopConnectUrl = transport?.openConnectUrl;
         if (!openDesktopConnectUrl) {
           connectStartedAtRef.current = null;
@@ -1632,14 +1715,82 @@ export function useBuilderConnectFlow(
             );
           }
         })();
+      } else if (isAgentNativeDesktop()) {
+        const openDesktopWebviewUrl = (url: string) => {
+          const opened = openBuilderConnectPopup({
+            url,
+            source: clickTrackingSource,
+            ...(clickTrackingFlow !== undefined
+              ? { flow: clickTrackingFlow }
+              : {}),
+          });
+          if (opened) activePopupRef.current = opened;
+        };
+
+        if (cachedFreshUrl || signedPropUrl) {
+          openDesktopWebviewUrl(directUrl);
+        } else {
+          void (async () => {
+            const status = await fetchStatus(undefined, connectAttemptId);
+            const isCurrentAttempt = () =>
+              mountedRef.current &&
+              connectAttemptIdRef.current === connectAttemptId &&
+              cancelledConnectAttemptIdRef.current !== connectAttemptId;
+            if (!isCurrentAttempt()) return;
+            if (!status) {
+              markStatusUnavailable();
+              connectStartedAtRef.current = null;
+              setConnecting(false);
+              restoreExistingAccount();
+              return;
+            }
+            markStatusAvailable();
+            setHasFetchedStatus(true);
+            setStatusResolved(true);
+            setConfigured(!!status.configured);
+            setCodeChangeConfigured(isCodeChangeConfigured(status));
+            setEnvManaged(!!status.envManaged);
+            setCredentialSource(status.credentialSource ?? null);
+            setConnections(builderConnectionsFromStatus(status));
+            setCanDisconnect(!!status.canDisconnect);
+            setAgentNativeProvisioningEnabled(
+              !!status.agentNativeProvisioningEnabled,
+            );
+            setAgentNativeProvisioningToken(
+              status.agentNativeProvisioningToken ?? null,
+            );
+            setAccountExists(status.connectError?.code === "account_exists");
+            setBuilderEnabled(!!status.builderEnabled);
+            setOrgName(status.orgName ?? null);
+            const nextConnectUrl = status.connectUrl || null;
+            setStatusConnectUrl(nextConnectUrl);
+            statusConnectUrlAtRef.current = nextConnectUrl ? Date.now() : null;
+            openDesktopWebviewUrl(
+              withConnectAttempt(nextConnectUrl || fallbackUrl),
+            );
+          })();
+        }
       } else {
         const embeddedWindow = isEmbeddedWindow();
-        const opened = openBuilderConnectPopup({
-          url: embeddedWindow ? oauthPopupWaitingUrl() : "about:blank",
-          source: clickTrackingSource,
-          flow: clickTrackingFlow,
-          features: "width=600,height=700",
-        });
+        let popupLoadsWaitingPage = embeddedWindow;
+        const opened = openConnectWindow(
+          {
+            url: embeddedWindow ? oauthPopupWaitingUrl() : "about:blank",
+            source: clickTrackingSource,
+            ...(clickTrackingFlow !== undefined
+              ? { flow: clickTrackingFlow }
+              : {}),
+            features: "width=600,height=700",
+          },
+          embeddedWindow
+            ? undefined
+            : {
+                url: oauthPopupWaitingUrl(),
+                onOpened: () => {
+                  popupLoadsWaitingPage = true;
+                },
+              },
+        );
         if (opened) activePopupRef.current = opened;
         if (!opened) {
           if (!embeddedWindow) {
@@ -1716,7 +1867,7 @@ export function useBuilderConnectFlow(
             connectAttemptIdRef.current === connectAttemptId &&
             connectStartedAtRef.current === started &&
             cancelledConnectAttemptIdRef.current !== connectAttemptId;
-          const popupReady = embeddedWindow
+          const popupReady = popupLoadsWaitingPage
             ? waitForBuilderConnectPopupLoad(
                 opened,
                 () => !isCurrentConnectAttempt() || isPopupClosed(opened),

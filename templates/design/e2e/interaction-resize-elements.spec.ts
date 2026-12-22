@@ -268,6 +268,24 @@ test.describe("element resize", () => {
     expectOnlyChanged(before, after, ["box-a"]);
   });
 
+  test("Escape immediately before release cancels a resize", async ({
+    app,
+  }) => {
+    const { id, before } = await openWithBoxA(app);
+    await app.page.getByRole("button", { name: "Move", exact: true }).focus();
+    const start = await app.pagePoint(160, 80);
+    const end = await app.pagePoint(220, 80);
+    await app.page.mouse.move(start.x, start.y);
+    await app.page.mouse.down();
+    await app.page.mouse.move(end.x, end.y, { steps: 10 });
+    await expect(app.node("box-a")).not.toHaveCSS("width", "120px");
+    await app.page.keyboard.press("Escape");
+    await app.page.mouse.up();
+    await expect(app.node("box-a")).toHaveCSS("width", "120px");
+    await app.settled();
+    expectOnlyChanged(before, await app.savedNodes(id), []);
+  });
+
   test("one resize gesture is exactly one undo step", async ({ app }) => {
     const { id, before } = await openWithBoxA(app);
     await dragDesign(app, { x: 160, y: 120 }, { x: 240, y: 150 });

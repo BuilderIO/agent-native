@@ -4,6 +4,17 @@ import {
   useActionQuery,
 } from "@agent-native/core/client/hooks";
 import { useT } from "@agent-native/core/client/i18n";
+import { Callout, CalloutText } from "@agent-native/toolkit/ui/base-ui/callout";
+import { InspectorGrid } from "@agent-native/toolkit/ui/base-ui/inspector";
+import {
+  Item,
+  ItemContent,
+  ItemMedia,
+  ItemTitle,
+} from "@agent-native/toolkit/ui/base-ui/item";
+import { Skeleton } from "@agent-native/toolkit/ui/base-ui/skeleton";
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
+import { MinusIcon } from "@radix-ui/react-icons";
 import { resolveCodeLayerTarget } from "@shared/code-layer";
 import {
   listShaderMounts,
@@ -11,17 +22,10 @@ import {
   removeShaderFill,
   removeShaderFromNode,
 } from "@shared/shader-fills";
-import { IconMinus, IconWaveSine } from "@tabler/icons-react";
+import { IconWaveSine } from "@tabler/icons-react";
 import { useMemo, useState } from "react";
-import { toast } from "sonner";
-
-import { Skeleton } from "@/components/ui/skeleton";
 
 import { SectionIconButton } from "../edit-panel/inspector-controls";
-import {
-  InspectorGridCell,
-  InspectorPaintRow,
-} from "../edit-panel/inspector-grid";
 import type { ShaderEditorContext } from "../shader-source-coordination";
 import {
   broadcastShaderMessage,
@@ -158,11 +162,13 @@ export function useRemoveSavedGlslShader(context: ShaderEditorContext) {
         return true;
       });
     } catch (error) {
-      toast.error(
-        error instanceof Error
-          ? error.message
-          : t("editPanel.shaders.saveFailed"),
-      );
+      toast.add({
+        type: "error",
+        title:
+          error instanceof Error
+            ? error.message
+            : t("editPanel.shaders.saveFailed"),
+      });
       return false;
     } finally {
       setBusy(false);
@@ -185,34 +191,37 @@ export function SavedGlslEffectRow({
   if (!mount && source.status === "ready") return null;
   if (!mount) {
     return (
-      <InspectorPaintRow>
-        <InspectorGridCell span={28}>
+      <InspectorGrid className="items-center">
+        <div className="col-span-3 min-w-0">
           {source.status === "pending" ? (
-            <Skeleton className="h-6 w-full" />
+            <Skeleton className="w-full" />
           ) : (
-            <div role="alert" className="text-muted-foreground !text-[11px]">
-              {t("common.genericError")}
-            </div>
+            <Callout role="alert" color="warning">
+              <CalloutText>{t("common.genericError")}</CalloutText>
+            </Callout>
           )}
-        </InspectorGridCell>
-      </InspectorPaintRow>
+        </div>
+      </InspectorGrid>
     );
   }
   const definition = source.definitions.find(
     (item) => item.id === mount.shaderId,
   );
   return (
-    <InspectorPaintRow>
-      <InspectorGridCell span={20}>
-        <div className="flex h-6 min-w-0 items-center gap-1.5 rounded-md border border-[var(--design-editor-control-border)] bg-[var(--design-editor-control-bg)] px-1.5 !text-[11px]">
-          <IconWaveSine className="size-3.5 shrink-0 text-muted-foreground" />
-          <span className="min-w-0 flex-1 truncate font-medium text-foreground">
-            {definition?.name ?? mount.shaderId}
-          </span>
-        </div>
-      </InspectorGridCell>
-      <InspectorGridCell span={4} className="flex justify-center" />
-      <InspectorGridCell span={4} className="flex justify-center">
+    <InspectorGrid className="items-center">
+      <div className="col-span-2 min-w-0">
+        <Item variant="soft">
+          <ItemMedia>
+            <IconWaveSine />
+          </ItemMedia>
+          <ItemContent>
+            <ItemTitle className="truncate">
+              {definition?.name ?? mount.shaderId}
+            </ItemTitle>
+          </ItemContent>
+        </Item>
+      </div>
+      <div className="flex justify-center">
         <SectionIconButton
           label={t("editPanel.shaders.removeShaderEffect")}
           disabled={busy}
@@ -222,10 +231,10 @@ export function SavedGlslEffectRow({
             })
           }
         >
-          <IconMinus className="size-3.5" />
+          <MinusIcon />
         </SectionIconButton>
-      </InspectorGridCell>
-    </InspectorPaintRow>
+      </div>
+    </InspectorGrid>
   );
 }
 

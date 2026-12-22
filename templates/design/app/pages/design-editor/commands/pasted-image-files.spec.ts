@@ -52,8 +52,6 @@ function args(
   replacePreviewContent: PastedImageFilesArgs["replacePreviewContent"],
   uploadMediaFileForHtml: PastedImageFilesArgs["uploadMediaFileForHtml"],
   getFreshActiveContent: () => string = () => "<main></main>",
-  getFreshActivePreviewContent: PastedImageFilesArgs["getFreshActivePreviewContent"] = () =>
-    null,
 ): PastedImageFilesArgs {
   return {
     activeFile: { id: "screen-1" } as DesignFile,
@@ -65,7 +63,6 @@ function args(
     getVisibleCanvasRect: () => null,
     canvasFrameGeometryById: {},
     getFreshActiveContent,
-    getFreshActivePreviewContent,
     getScreenContent: () => "<main></main>",
     overviewScreens: [],
     overviewSelectedScreenIds: [],
@@ -330,10 +327,7 @@ describe("runPastedImageFiles", () => {
           resolveUpload = resolve;
         }),
     );
-    let livePreviewContent: string | null = null;
-    const replacePreviewContent = vi.fn((content: string) => {
-      livePreviewContent = content;
-    });
+    const replacePreviewContent = vi.fn();
     const applyLocalContentUpdate = vi.fn();
 
     runPastedImageFiles(
@@ -342,7 +336,6 @@ describe("runPastedImageFiles", () => {
         replacePreviewContent,
         upload,
         () => "<main></main>",
-        () => livePreviewContent,
       ),
       [file],
       { fileId: "screen-1", point: { x: 0, y: 0 } },
@@ -393,7 +386,6 @@ describe("runPastedImageFiles", () => {
       replacePreviewContent,
       upload,
       () => "<main></main>",
-      () => previewContent,
     );
     pasteArgs.registerPendingPastedMedia = registerPendingPastedMedia;
     pasteArgs.isPendingPastedMediaCancelled = (screenId, nodeId) =>
@@ -489,7 +481,6 @@ describe("runPastedImageFiles", () => {
       replacePreviewContent,
       upload,
       () => "<main></main>",
-      () => previewContent,
     );
     pasteArgs.registerPendingPastedMedia = registerPendingPastedMedia;
     pasteArgs.isPendingPastedMediaCancelled = (screenId, nodeId) =>
@@ -557,7 +548,6 @@ describe("runPastedImageFiles", () => {
       replacePreviewContent,
       upload,
       () => replayedContent,
-      () => previewContent,
     );
     pasteArgs.registerPendingPastedMedia = (screenId, nodeId) => {
       let pending = pendingByScreen.get(screenId);
@@ -674,7 +664,6 @@ describe("runPastedImageFiles", () => {
       replacePreviewContent,
       upload,
       () => "<main></main>",
-      () => previewContent,
     );
     pasteArgs.activeFileIdRef = activeFileIdRef;
 
@@ -781,7 +770,6 @@ describe("runPastedImageFiles durable base", () => {
         },
         async () => "https://cdn.example/photo.png",
         () => durable,
-        () => preview,
       ),
       [file],
       { fileId: "screen-1", point: { x: 0, y: 0 } },
@@ -799,6 +787,52 @@ describe("runPastedImageFiles durable base", () => {
     expect(written.querySelector("img")?.getAttribute("src")).toBe(
       "https://cdn.example/photo.png",
     );
+  });
+
+  it.each([
+    ["succeeds", "https://cdn.example/late.png"],
+    ["returns no URL", ""],
+  ])("keeps edits made while the upload %s", async (_outcome, url) => {
+    vi.spyOn(URL, "createObjectURL").mockReturnValue("blob:late");
+    vi.spyOn(URL, "revokeObjectURL").mockImplementation(() => {});
+    let durable = '<main><div data-agent-native-node-id="box">old</div></main>';
+    let preview: string | null = null;
+    let resolveUpload!: (url: string) => void;
+    const upload = vi.fn(
+      () =>
+        new Promise<string>((resolve) => {
+          resolveUpload = resolve;
+        }),
+    );
+    const applyLocalContentUpdate = vi.fn((content: string) => {
+      durable = content;
+      preview = content;
+    });
+    const pasteArgs = args(
+      applyLocalContentUpdate,
+      (content: string) => {
+        preview = content;
+      },
+      upload,
+      () => durable,
+    );
+    pasteArgs.clearPendingPastedMedia = vi.fn();
+
+    runPastedImageFiles(pasteArgs, [file], {
+      fileId: "screen-1",
+      point: { x: 0, y: 0 },
+    });
+    await vi.waitFor(() => expect(upload).toHaveBeenCalledOnce());
+
+    durable = durable.replace("old", "edited");
+    resolveUpload(url);
+    await vi.waitFor(() =>
+      expect(pasteArgs.clearPendingPastedMedia).toHaveBeenCalled(),
+    );
+
+    expect(durable).toContain("edited");
+    expect(durable.includes("cdn.example/late.png")).toBe(url !== "");
+    expect(preview).toContain("edited");
   });
 
   it("writes to the target screen without previewing it after an active screen switch", async () => {
@@ -939,6 +973,45 @@ describe("runPastedImageFiles placement", () => {
     expect(image.style.height).toBe("80px");
     expect(image.style.left).toBe("894px");
     expect(image.style.top).toBe("500px");
+  });
+
+  it("fans out files dropped together and cascades repeated screen pastes", async () => {
+    vi.spyOn(URL, "createObjectURL").mockReturnValue("blob:sized");
+    vi.spyOn(URL, "revokeObjectURL").mockImplementation(() => {});
+    const applyLocalContentUpdate = vi.fn();
+    const pasteArgs = args(
+      applyLocalContentUpdate,
+      vi.fn(),
+      async () => "https://cdn.example/photo.png",
+    );
+    const leftOf = (call: number) =>
+      new DOMParser()
+        .parseFromString(
+          applyLocalContentUpdate.mock.calls[call]?.[0] as string,
+          "text/html",
+        )
+        .querySelector<HTMLImageElement>("img")?.style.left;
+
+    runPastedImageFiles(pasteArgs, [file, file], {
+      fileId: "screen-1",
+      point: { x: 960, y: 540 },
+    });
+    await vi.waitFor(() =>
+      expect(applyLocalContentUpdate).toHaveBeenCalledTimes(2),
+    );
+    expect([leftOf(0), leftOf(1)]).toEqual(["894px", "910px"]);
+
+    for (let paste = 0; paste < 2; paste += 1) {
+      runPastedImageFiles(pasteArgs, [file], {
+        fileId: "screen-1",
+        point: { x: 960, y: 540 },
+        cascade: true,
+      });
+      await vi.waitFor(() =>
+        expect(applyLocalContentUpdate).toHaveBeenCalledTimes(3 + paste),
+      );
+    }
+    expect([leftOf(2), leftOf(3)]).toEqual(["894px", "910px"]);
   });
 
   it("pastes an SVG file as vector layers without uploading it", async () => {

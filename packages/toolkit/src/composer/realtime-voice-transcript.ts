@@ -5,6 +5,7 @@ export interface RealtimeVoiceTranscriptMessage {
   threadId: string;
   role: RealtimeVoiceTranscriptRole;
   text: string;
+  format?: "markdown";
   createdAt: string;
   /** Streaming updates repeat the id with longer text until the final one. */
   status?: "streaming" | "complete";
@@ -116,8 +117,9 @@ export function createRealtimeVoiceTranscriptRegistry(): RealtimeVoiceTranscript
     publish(message) {
       const id = message.id.trim();
       const threadId = message.threadId.trim();
-      const text = message.text.trim();
-      if (!id || !threadId || !text || delivered.has(id)) return;
+      const text =
+        message.format === "markdown" ? message.text : message.text.trim();
+      if (!id || !threadId || !text.trim() || delivered.has(id)) return;
       const queued = pending.get(id);
       const streaming = message.status === "streaming";
       // A final transcript already queued outranks a late streaming update.

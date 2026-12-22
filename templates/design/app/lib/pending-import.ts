@@ -1,4 +1,4 @@
-import { toast } from "sonner";
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 
 import type { PreparedFigImport } from "@/lib/fig-client-import";
 
@@ -32,7 +32,13 @@ export function updateFigImportToast(
   description: string,
 ) {
   if (toastOwner !== owner) return;
-  toast.loading(message, { id: FIG_IMPORT_TOAST_ID, description });
+  toast.add({
+    type: "loading",
+    title: message,
+    id: FIG_IMPORT_TOAST_ID,
+    description,
+    timeout: 0,
+  });
 }
 
 export function releaseFigImportToast(owner: FigImportToastOwner): boolean {
@@ -42,7 +48,7 @@ export function releaseFigImportToast(owner: FigImportToastOwner): boolean {
 }
 
 export function dismissFigImportToast(owner: FigImportToastOwner) {
-  if (releaseFigImportToast(owner)) toast.dismiss(FIG_IMPORT_TOAST_ID);
+  if (releaseFigImportToast(owner)) toast.close(FIG_IMPORT_TOAST_ID);
 }
 
 const pendingImports = new Map<string, PendingDesignImport>();

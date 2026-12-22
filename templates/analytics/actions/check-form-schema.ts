@@ -8,6 +8,7 @@ export default defineAction({
     "Get the schema of the HubSpot form_submissions table in BigQuery.",
   schema: z.object({}),
   http: false,
+  mcpTool: false,
   run: async () => {
     const sql = `
     SELECT column_name, data_type

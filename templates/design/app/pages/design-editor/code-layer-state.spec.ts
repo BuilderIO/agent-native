@@ -14,6 +14,8 @@ import type { ElementInfo } from "@/components/design/types";
 
 import {
   CodeLayerOwnerIndex,
+  cachedCodeLayerTreeToPanelNodes,
+  collectCodeLayerAncestors,
   canonicalElementInfoForCodeLayerNode,
   canonicalizeElementInfoFromProjection,
   codeLayerNodeLooksLikeComponent,
@@ -37,6 +39,60 @@ import {
   runtimeLayerStateHandoffMode,
   previewCodeLayerTreeMove,
 } from "./code-layer-state";
+
+function at<T>(items: readonly T[], index: number): T {
+  const item = items[index < 0 ? items.length + index : index];
+  if (item === undefined) throw new Error(`no item at ${index}`);
+  return item;
+}
+
+describe("Layers panel screen state", () => {
+  it("inherits the screen state and preserves direct child toggles", () => {
+    const tree = buildCodeLayerTree(
+      buildCodeLayerProjection('<div id="group"><div id="child"></div></div>'),
+    );
+    const screenId = "screen";
+    const child = tree
+      .flatMap(({ children }) => children)
+      .find(({ selector }) => selector === "#child");
+    if (!child) throw new Error("Expected a child layer in the fixture");
+    const childId = child.id;
+    const directStates = new Set([childId]);
+    const inheritedStates = new Set([screenId, childId]);
+
+    const [lockedScreenGroup] = cachedCodeLayerTreeToPanelNodes(
+      tree,
+      inheritedStates,
+      inheritedStates,
+      screenId,
+    );
+    expect(lockedScreenGroup).toMatchObject({
+      locked: true,
+      hidden: true,
+      lockable: false,
+      hideable: false,
+      children: [
+        { locked: true, hidden: true, lockable: true, hideable: true },
+      ],
+    });
+
+    const [unlockedScreenGroup] = cachedCodeLayerTreeToPanelNodes(
+      tree,
+      directStates,
+      directStates,
+      screenId,
+    );
+    expect(unlockedScreenGroup).toMatchObject({
+      locked: false,
+      hidden: false,
+      lockable: true,
+      hideable: true,
+      children: [
+        { locked: true, hidden: true, lockable: true, hideable: true },
+      ],
+    });
+  });
+});
 
 describe("codeLayerPatchMessage", () => {
   it("hides internal target-resolution details behind the caller fallback", () => {
@@ -1677,5 +1733,130 @@ describe("CodeLayerOwnerIndex", () => {
     );
 
     expect(index.sync([nextA]).size).toBe(nextA.projection.nodes.length);
+  });
+});
+
+describe("collectCodeLayerAncestors", () => {
+  const tree = buildCodeLayerTree(
+    buildCodeLayerProjection(
+      "<main><section><div><p>a</p></div></section><aside><b>b</b></aside></main>",
+    ),
+  );
+  const idOf = (tag: string) => {
+    const find = (nodes: typeof tree): string | undefined => {
+      for (const node of nodes) {
+        if (node.tag === tag) return node.id;
+        const nested = find(node.children);
+        if (nested) return nested;
+      }
+    };
+    const id = find(tree);
+    if (id === undefined) throw new Error(`no <${tag}> in the tree`);
+    return id;
+  };
+
+  it("returns the chain from the root down to the parent", () => {
+    expect(collectCodeLayerAncestors(tree, idOf("p"))).toEqual([
+      idOf("main"),
+      idOf("section"),
+      idOf("div"),
+    ]);
+    expect(collectCodeLayerAncestors(tree, idOf("b"))).toEqual([
+      idOf("main"),
+      idOf("aside"),
+    ]);
+  });
+
+  it("returns no ancestors for a root or an unknown id", () => {
+    expect(collectCodeLayerAncestors(tree, idOf("main"))).toEqual([]);
+    expect(collectCodeLayerAncestors(tree, "missing")).toEqual([]);
+  });
+
+  it("answers for a subtree passed on its own", () => {
+    const section = at(at(tree, 0).children, 0);
+    expect(collectCodeLayerAncestors(section.children, idOf("p"))).toEqual([
+      idOf("div"),
+    ]);
+  });
+});
+
+describe("collectCodeLayerAncestors against the depth-first search it replaced", () => {
+  type Tree = ReturnType<typeof buildCodeLayerTree>;
+  function reference(
+    nodes: Tree,
+    targetId: string,
+    ancestors: string[] = [],
+  ): string[] {
+    for (const node of nodes) {
+      if (node.id === targetId) return ancestors;
+      const match = reference(node.children, targetId, [...ancestors, node.id]);
+      if (match.length > 0) return match;
+    }
+    return [];
+  }
+  function ids(nodes: Tree): string[] {
+    return nodes.flatMap((node) => [node.id, ...ids(node.children)]);
+  }
+  function page(depth: number, breadth: number): string {
+    const level = (d: number): string =>
+      d === 0
+        ? "<p>leaf</p><img src='a.png'><button>go</button>"
+        : Array.from(
+            { length: breadth },
+            (_, i) =>
+              `<${i % 2 ? "section" : "div"} class="c${d}-${i}">${level(d - 1)}</${i % 2 ? "section" : "div"}>`,
+          ).join("");
+    return `<main><header><nav><a>1</a><a>2</a></nav></header>${level(depth)}<footer>f</footer></main>`;
+  }
+
+  it.each([
+    ["shallow", page(1, 3)],
+    ["deep and narrow", page(7, 1)],
+    ["wide and nested", page(3, 4)],
+  ])("matches for every layer of a %s screen", (_name, html) => {
+    const tree = buildCodeLayerTree(buildCodeLayerProjection(html));
+    const all = ids(tree);
+    expect(all.length).toBeGreaterThan(5);
+    for (const id of all) {
+      expect(collectCodeLayerAncestors(tree, id)).toEqual(reference(tree, id));
+    }
+    expect(collectCodeLayerAncestors(tree, "not-a-layer")).toEqual([]);
+  });
+
+  it("matches for a multi-select spanning two screens' trees", () => {
+    const trees = [page(2, 3), page(3, 2)].map((html) =>
+      buildCodeLayerTree(buildCodeLayerProjection(html)),
+    );
+    for (const tree of trees) {
+      for (const id of ids(tree)) {
+        const other = trees.find((candidate) => candidate !== tree);
+        if (!other) throw new Error("expected a second screen tree");
+        expect(collectCodeLayerAncestors(other, id)).toEqual(
+          reference(other, id),
+        );
+      }
+    }
+  });
+
+  it("returns a fresh array each call", () => {
+    const tree = buildCodeLayerTree(buildCodeLayerProjection(page(2, 2)));
+    const target = at(ids(tree), -2);
+    const first = collectCodeLayerAncestors(tree, target);
+    first.push("mutated");
+    expect(collectCodeLayerAncestors(tree, target)).toEqual(
+      reference(tree, target),
+    );
+  });
+
+  it("keeps the first match for a duplicated id and terminates", () => {
+    const node = (id: string, children: Tree = []) =>
+      ({ id, children }) as unknown as Tree[number];
+    const tree = [
+      node("a", [node("b", [node("a", [node("c")])]), node("c")]),
+      node("c"),
+    ];
+    for (const id of ["a", "b", "c", "x"]) {
+      expect(collectCodeLayerAncestors(tree, id)).toEqual(reference(tree, id));
+    }
   });
 });

@@ -39,6 +39,7 @@ async function liveContent(
 }
 
 export default defineAction({
+  allowsAgentNavigation: true,
   description:
     "Find the main instance of a component. Canonical linked components " +
     "resolve by their persisted component id; legacy name-only annotations " +
@@ -58,6 +59,7 @@ export default defineAction({
         "Design file id the instance currently lives in; defaults to index.html",
       ),
   }),
+  mcpTool: false,
   run: async ({ designId, nodeId, fileId }) => {
     const access = await resolveAccess("design", designId);
     if (!access)

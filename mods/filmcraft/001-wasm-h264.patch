@@ -1,0 +1,19 @@
+diff --git a/Cargo.toml b/Cargo.toml
+index 77b98ed..600ddc8 100644
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -87,3 +87,3 @@ craft-audio = { version = "0.1.0", git = "https://github.com/storytold/craft-lib
+ # The video codecs (including H.264 encode, APV encode, ProRes, DNxHD / DNxHR and decoders), on the same commit as craft-media.
+-craft-video = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "a4db799563c9ccd7217e1731ec34c58f6ba57248", features = ["h264-decode", "h264-encode", "hevc-decode", "vp9-decode", "av1-decode", "vp8-decode", "mpeg2", "apv", "prores", "dnx", "threads"] }
++craft-video = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "a4db799563c9ccd7217e1731ec34c58f6ba57248", features = ["h264-decode", "h264-encode", "hevc-decode", "vp9-decode", "av1-decode", "vp8-decode", "mpeg2", "apv", "prores", "dnx"] }
+ # Exact time, EDL / ALE and the interchange report; serde for the project file's time fields.
+diff --git a/crates/codecs/Cargo.toml b/crates/codecs/Cargo.toml
+index 18246c7..e326a02 100644
+--- a/crates/codecs/Cargo.toml
++++ b/crates/codecs/Cargo.toml
+@@ -36 +36,5 @@ serde_json = { workspace = true }
+ image = { version = "0.25", default-features = false, features = ["jpeg"] }
++
++[target.'cfg(not(target_arch = "wasm32"))'.dependencies.craft-video]
++workspace = true
++features = ["threads"]

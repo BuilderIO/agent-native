@@ -6,11 +6,12 @@ import { appPath } from "@agent-native/core/client/api-path";
 import { useT } from "@agent-native/core/client/i18n";
 import { writeClipboardText } from "@agent-native/toolkit/clipboard";
 import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@agent-native/toolkit/ui/dropdown-menu";
+  Menu,
+  MenuPopup,
+  MenuItem,
+  MenuLinkItem,
+  MenuTrigger,
+} from "@agent-native/toolkit/ui/base-ui/menu";
 import {
   IconCamera,
   IconCompass,
@@ -18,7 +19,7 @@ import {
   IconDotsVertical,
   IconNotebook,
 } from "@tabler/icons-react";
-import { forwardRef } from "react";
+import type { MouseEvent } from "react";
 
 import { toast } from "../../../../hooks/use-toast.js";
 import type {
@@ -74,58 +75,57 @@ function navigateSameAppHref(href: string): void {
   });
 }
 
-const WidgetActionLink = forwardRef<
-  HTMLAnchorElement,
-  {
-    href: string;
-    label: string;
-    className: string;
-    icon?: DataWidgetActionIcon;
-    iconOnly?: boolean;
-    iconPosition?: "start" | "end";
-    labelFontSize?: number;
-    labelFontWeight?: number;
-    labelLineHeight?: number;
+function handleWidgetLink(event: MouseEvent<HTMLAnchorElement>) {
+  const href = event.currentTarget.getAttribute("href");
+  if (!href) return;
+  if (
+    event.defaultPrevented ||
+    event.button !== 0 ||
+    event.metaKey ||
+    event.ctrlKey ||
+    event.shiftKey ||
+    event.altKey ||
+    typeof window === "undefined"
+  ) {
+    return;
   }
->(function WidgetActionLink(
-  {
-    href,
-    label,
-    className,
-    icon,
-    iconOnly,
-    iconPosition = "end",
-    labelFontSize,
-    labelFontWeight,
-    labelLineHeight,
-  },
-  ref,
-) {
+
+  const url = new URL(href, window.location.href);
+  if (url.origin !== window.location.origin) return;
+
+  event.preventDefault();
+  navigateSameAppHref(href);
+}
+
+type WidgetActionLinkProps = {
+  href: string;
+  label: string;
+  className: string;
+  icon?: DataWidgetActionIcon;
+  iconOnly?: boolean;
+  iconPosition?: "start" | "end";
+  labelFontSize?: number;
+  labelFontWeight?: number;
+  labelLineHeight?: number;
+};
+
+function WidgetActionLink({
+  href,
+  label,
+  className,
+  icon,
+  iconOnly,
+  iconPosition = "end",
+  labelFontSize,
+  labelFontWeight,
+  labelLineHeight,
+}: WidgetActionLinkProps) {
   return (
     <a
-      ref={ref}
       href={href}
       aria-label={iconOnly ? label : undefined}
       title={iconOnly ? label : undefined}
-      onClick={(event) => {
-        if (
-          event.defaultPrevented ||
-          event.button !== 0 ||
-          event.metaKey ||
-          event.ctrlKey ||
-          event.shiftKey ||
-          event.altKey ||
-          typeof window === "undefined"
-        ) {
-          return;
-        }
-
-        const url = new URL(href, window.location.href);
-        if (url.origin !== window.location.origin) return;
-
-        event.preventDefault();
-        navigateSameAppHref(href);
-      }}
+      onClick={handleWidgetLink}
       className={className}
       style={{
         fontSize: labelFontSize,
@@ -155,7 +155,7 @@ const WidgetActionLink = forwardRef<
       ) : null}
     </a>
   );
-});
+}
 
 type PreparedDisplayAction =
   | {
@@ -261,10 +261,10 @@ export function DataWidgetDisplayControls({
           labelLineHeight={actionLabelLineHeight}
           className={
             variant === "secondary"
-              ? "inline-flex max-w-44 items-center gap-1.5 truncate rounded-md border border-border px-2 py-1 text-[11px] font-medium text-foreground no-underline hover:bg-muted hover:no-underline"
+              ? "inline-flex max-w-44 items-center gap-1.5 truncate rounded-md border border-line px-2 py-1 text-[11px] font-medium text-fg no-underline hover:bg-fill-neutral hover:no-underline"
               : variant === "quiet"
-                ? "inline-flex max-w-44 items-center gap-1.5 truncate rounded-sm px-1 py-0.5 text-[11px] font-medium text-muted-foreground no-underline hover:bg-muted hover:text-foreground hover:no-underline"
-                : "inline-flex max-w-44 items-center gap-1.5 truncate rounded-md bg-primary px-2 py-1 text-[11px] font-medium text-primary-foreground no-underline hover:bg-primary/90 hover:no-underline"
+                ? "inline-flex max-w-44 items-center gap-1.5 truncate rounded-sm px-1 py-0.5 text-[11px] font-medium text-fg-muted no-underline hover:bg-fill-neutral hover:text-fg hover:no-underline"
+                : "inline-flex max-w-44 items-center gap-1.5 truncate rounded-md bg-fill-brand px-2 py-1 text-[11px] font-medium text-fg-on-brand no-underline hover:bg-fill-brand/90 hover:no-underline"
           }
         />
       ) : null}
@@ -275,46 +275,50 @@ export function DataWidgetDisplayControls({
           label={item.action.label}
           icon={item.action.icon}
           iconOnly
-          className={`inline-flex ${variant === "quiet" ? "size-7" : "size-8"} shrink-0 items-center justify-center rounded-md ${variant === "quiet" ? "" : "border border-border"} text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring`}
+          className={`inline-flex ${variant === "quiet" ? "size-7" : "size-8"} shrink-0 items-center justify-center rounded-md ${variant === "quiet" ? "" : "border border-line"} text-fg-muted transition-colors hover:bg-fill-neutral hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-line-focus`}
         />
       ))}
       {overflowActions.length > 0 ? (
-        <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <button
-              type="button"
-              aria-label={actionsLabel}
-              title={actionsLabel}
-              className={`inline-flex ${variant === "quiet" ? "size-7" : "size-8"} shrink-0 items-center justify-center rounded-md ${variant === "quiet" ? "" : "border border-border"} text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring`}
-            >
-              <IconDotsVertical aria-hidden="true" className="size-4" />
-            </button>
-          </DropdownMenuTrigger>
-          <DropdownMenuContent align="end">
+        <Menu>
+          <MenuTrigger
+            type="button"
+            aria-label={actionsLabel}
+            title={actionsLabel}
+            className={`inline-flex ${variant === "quiet" ? "size-7" : "size-8"} shrink-0 items-center justify-center rounded-md ${variant === "quiet" ? "" : "border border-line"} text-fg-muted transition-colors hover:bg-fill-neutral hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-line-focus`}
+          >
+            <IconDotsVertical aria-hidden="true" className="size-4" />
+          </MenuTrigger>
+          <MenuPopup align="end">
             {overflowActions.map((item) =>
               item.type === "copy" ? (
-                <DropdownMenuItem
+                <MenuItem
                   key={item.key}
-                  onSelect={() => void copyText(item.action.text)}
+                  onClick={() => void copyText(item.action.text)}
+                  leading={<IconCopy aria-hidden="true" />}
                 >
-                  <IconCopy aria-hidden="true" className="size-4" />
                   {item.action.label}
-                </DropdownMenuItem>
+                </MenuItem>
               ) : (
-                <DropdownMenuItem key={item.key} asChild>
-                  <WidgetActionLink
-                    href={item.href}
-                    label={item.action.label}
-                    icon={
-                      item.action.type === "link" ? item.action.icon : undefined
-                    }
-                    className="flex w-full items-center justify-between gap-3"
-                  />
-                </DropdownMenuItem>
+                <MenuLinkItem
+                  key={item.key}
+                  href={item.href}
+                  onClick={handleWidgetLink}
+                  trailing={
+                    item.action.icon === "explore" ? (
+                      <IconCompass />
+                    ) : item.action.icon === "camera" ? (
+                      <IconCamera />
+                    ) : item.action.icon ? (
+                      <IconNotebook />
+                    ) : undefined
+                  }
+                >
+                  {item.action.label}
+                </MenuLinkItem>
               ),
             )}
-          </DropdownMenuContent>
-        </DropdownMenu>
+          </MenuPopup>
+        </Menu>
       ) : null}
     </div>
   );
@@ -334,16 +338,16 @@ export function DataWidgetSourceChips({
       aria-label={t("agentChat.widget.dataSources", {
         defaultValue: "Data sources",
       })}
-      className="flex flex-wrap items-center gap-1.5 border-t border-border px-3 py-2"
+      className="flex flex-wrap items-center gap-1.5 border-t border-line px-3 py-2"
       role="group"
     >
-      <span className="text-[10px] font-medium text-muted-foreground">
+      <span className="text-[10px] font-medium text-fg-muted">
         {t("agentChat.widget.dataSources", { defaultValue: "Data sources" })}
       </span>
       {sources.map((source, index) => {
         const href = source.href ? normalizeActionHref(source.href) : null;
         const className =
-          "inline-flex max-w-52 items-center truncate rounded-full border border-border bg-muted/30 px-2 py-0.5 text-[10px] font-medium text-muted-foreground no-underline hover:bg-muted hover:text-foreground hover:no-underline";
+          "inline-flex max-w-52 items-center truncate rounded-full border border-line bg-fill-neutral/30 px-2 py-0.5 text-[10px] font-medium text-fg-muted no-underline hover:bg-fill-neutral hover:text-fg hover:no-underline";
 
         return href ? (
           <WidgetActionLink

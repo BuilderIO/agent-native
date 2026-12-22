@@ -36,6 +36,9 @@ vi.mock("@agent-native/core/client/hooks", async (importOriginal) => ({
 import { DesignThumbnail } from "../design/DesignThumbnail";
 import { TemplatePreview } from "./TemplatePreview";
 
+await import("../design/DesignThumbnailContent");
+await import("./TemplatePreviewContent");
+
 let container: HTMLDivElement;
 let root: ReturnType<typeof createRoot>;
 let intersectionObservers: Array<{
@@ -400,7 +403,7 @@ describe("template artboard preview", () => {
       opacity: "1",
       visibility: "visible",
     } as CSSStyleDeclaration);
-    act(() =>
+    void act(() =>
       frame.dispatchEvent(new Event("transitionend", { bubbles: true })),
     );
     expect(frame.hasAttribute("data-agent-native-session-replay")).toBe(true);

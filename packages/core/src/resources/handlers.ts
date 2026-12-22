@@ -14,6 +14,7 @@ import { uploadFile } from "../file-upload/index.js";
 import { nameTaken, nextFreeName } from "../free-name/server.js";
 import { parseJobResource } from "../jobs/frontmatter.js";
 import { getOrgContext } from "../org/context.js";
+import { canManageDeploymentWithoutOrg } from "../org/orgless-access.js";
 import { saveConflict, saveIfCurrent } from "../save-conflict/server.js";
 import { getSession } from "../server/auth.js";
 import {
@@ -35,6 +36,9 @@ import {
   getFrontmatterValue,
   getResourceKind,
   isRemoteAgentPath,
+  isSkillPath,
+  restorePathForTrashedSkill,
+  SKILL_TRASH_PREFIX,
   parseFrontmatter,
   parseCustomAgentProfile,
   parseRemoteAgentManifest,
@@ -44,6 +48,7 @@ import {
   type SkillMetadata,
 } from "./metadata.js";
 import { RESOURCE_PACK_MAX_BODY_BYTES } from "./pack.js";
+import { canonicalResourcePath } from "./path-form.js";
 import {
   RESOURCE_CONTENT_RECORD,
   resourceContentRevision,
@@ -57,11 +62,14 @@ import {
   resourcePutIfSnapshot,
   resourceDelete,
   resourceDeleteIfCurrent,
+  resourceDeleteSkillIfCurrent,
   resourceList,
   resourceListAccessible,
   resourceListOrganization,
   resourceMove,
+  resourceMoveSkillIfCurrent,
   resourceStoredPathsTaken,
+  resourceStoredSpellings,
   resourceEffectiveContext,
   ensurePersonalDefaults,
   canWriteLocalWorkspaceResourcePath,
@@ -75,8 +83,10 @@ import {
   sharedResourceOwner,
   SHARED_OWNER,
   WORKSPACE_OWNER,
+  ResourcePathTakenError,
   type Resource,
   type ResourceMeta,
+  type ResourceWriteOptions,
 } from "./store.js";
 
 function isSameSkillUpload(
@@ -132,6 +142,23 @@ function withContentRevision<R extends Pick<Resource, "content">>(resource: R) {
   return { ...resource, revision: resourceContentRevision(resource) };
 }
 
+function isInheritedAppDefault(resource: ResourceMeta, orgId: string | null) {
+  return (
+    resource.owner === SHARED_OWNER &&
+    sharedResourceOwner(orgId) !== SHARED_OWNER &&
+    !isLegacyOrganizationWorkspaceFile(resource, orgId)
+  );
+}
+
+function withResourceInheritance<R extends ResourceMeta>(
+  resource: R,
+  orgId: string | null,
+) {
+  return isInheritedAppDefault(resource, orgId)
+    ? { ...resource, inheritedFromAppDefault: true as const }
+    : resource;
+}
+
 function resourceDownloadDisposition(path: string): string {
   const basename = path.replaceAll("\\", "/").split("/").pop()?.trim() || "";
   const filename = Array.from(basename)
@@ -173,8 +200,11 @@ async function assertCanEditShared(event: any): Promise<void> {
     throw createError({ statusCode: 401, statusMessage: "Unauthenticated" });
   }
   const ctx = await getOrgContext(event);
-  if (!ctx.orgId) return;
-  if (ctx.role === "owner" || ctx.role === "admin") return;
+  if (!ctx.orgId) {
+    if (canManageDeploymentWithoutOrg(session.email)) return;
+  } else if (ctx.role === "owner" || ctx.role === "admin") {
+    return;
+  }
   throw createError({
     statusCode: 403,
     message: "Only organization admins can edit organization files",
@@ -212,7 +242,10 @@ interface TreeNode {
   remoteAgentMeta?: RemoteAgentManifest;
 }
 
-function buildTree(resources: ResourceMeta[]): TreeNode[] {
+function buildTree(
+  resources: ResourceMeta[],
+  orgId: string | null,
+): TreeNode[] {
   const root: TreeNode[] = [];
 
   for (const res of resources) {
@@ -230,7 +263,7 @@ function buildTree(resources: ResourceMeta[]): TreeNode[] {
           path: currentPath,
           type: "file",
           kind: getResourceKind(res.path),
-          resource: res,
+          resource: withResourceInheritance(res, orgId),
         });
       } else {
         let folder = current.find(
@@ -278,7 +311,7 @@ export async function handleListResources(event: any) {
     ? { includeAgentScratch: true, userEmail: email, orgId }
     : { userEmail: email, orgId };
 
-  await ensurePersonalDefaults(email);
+  if (prefix !== SKILL_TRASH_PREFIX) await ensurePersonalDefaults(email);
 
   let resources: ResourceMeta[];
 
@@ -310,7 +343,7 @@ export async function handleGetResourceTree(event: any) {
     ? { includeAgentScratch: true, userEmail: email, orgId }
     : { userEmail: email, orgId };
 
-  await ensurePersonalDefaults(email);
+  if (query.seedDefaults !== "false") await ensurePersonalDefaults(email);
 
   let resources: ResourceMeta[];
 
@@ -338,7 +371,7 @@ export async function handleGetResourceTree(event: any) {
     );
   }
 
-  const tree = buildTree(resources);
+  const tree = buildTree(resources, orgId);
 
   await enrichTreeNodes(tree, orgId);
 
@@ -492,6 +525,11 @@ export async function handleGetResource(event: any) {
     setResponseHeader(event, "Content-Length", String(buf.length));
     setResponseHeader(event, "Cache-Control", "private, no-store");
     setResponseHeader(event, "X-Content-Type-Options", "nosniff");
+    setResponseHeader(
+      event,
+      "Content-Security-Policy",
+      "sandbox; default-src 'none'; img-src 'self' data:; media-src 'self'; style-src 'unsafe-inline'",
+    );
     if (wantsDownload) {
       setResponseHeader(
         event,
@@ -510,10 +548,10 @@ export async function handleGetResource(event: any) {
 
   if (isBinary) {
     const { content: _content, ...meta } = resource;
-    return { ...meta, content: "" };
+    return { ...withResourceInheritance(meta, orgId), content: "" };
   }
 
-  return withContentRevision(resource);
+  return withContentRevision(withResourceInheritance(resource, orgId));
 }
 
 export async function handleCreateResource(event: any) {
@@ -530,6 +568,29 @@ export async function handleCreateResource(event: any) {
 
   const owner = await resolveOwner(event, body.shared);
 
+  if (body.uniquePath) {
+    const path = canonicalResourcePath(body.path);
+    if (!path) {
+      setResponseStatus(event, 400);
+      return { error: "path is required" };
+    }
+    const put = await putUnderFreePath(
+      owner,
+      path,
+      body.content ?? "",
+      body.mimeType || "text/markdown",
+      {
+        resend: false,
+        ...(body.metadata !== undefined
+          ? { write: { metadata: body.metadata } }
+          : {}),
+      },
+    );
+    if (!put) return resourcePathTaken(event, owner, path, false);
+    setResponseStatus(event, put.created ? 201 : 200);
+    return withContentRevision(put.resource);
+  }
+
   if (body.uniqueSkillPath) {
     const match = /^skills\/([a-z0-9]+(?:-[a-z0-9]+)*)\/SKILL\.md$/.exec(
       body.path,
@@ -542,6 +603,7 @@ export async function handleCreateResource(event: any) {
     const writeOptions =
       body.metadata !== undefined ? { metadata: body.metadata } : undefined;
     const organizationId = organizationIdFromResourceOwner(owner);
+    const lookup = { orgId: organizationId };
     const uploaderEmail = organizationId
       ? (await getOrgContext(event)).email
       : undefined;
@@ -550,12 +612,10 @@ export async function handleCreateResource(event: any) {
       const path =
         suffix === 1 ? body.path : `skills/${match[1]}-${suffix}/SKILL.md`;
       const legacySharedResource = organizationId
-        ? await resourceGetByPath(SHARED_OWNER, path, { orgId: organizationId })
+        ? await resourceNamed(SHARED_OWNER, path, lookup)
         : null;
       const personalResource = uploaderEmail
-        ? await resourceGetByPath(uploaderEmail, path, {
-            orgId: organizationId,
-          })
+        ? await resourceNamed(uploaderEmail, path, lookup)
         : null;
       if (
         personalResource &&
@@ -563,10 +623,7 @@ export async function handleCreateResource(event: any) {
       ) {
         continue;
       }
-      if (
-        legacySharedResource &&
-        !(await resourceGetByPath(owner, path, { orgId: organizationId }))
-      ) {
+      if (legacySharedResource && !(await resourceNamed(owner, path, lookup))) {
         continue;
       }
       let nextPath = false;
@@ -585,9 +642,7 @@ export async function handleCreateResource(event: any) {
           }
         }
 
-        const existing = await resourceGetByPath(owner, path, {
-          orgId: organizationId,
-        });
+        const existing = await resourceNamed(owner, path, lookup);
         if (!existing) {
           if (legacySharedResource) {
             nextPath = true;
@@ -603,7 +658,7 @@ export async function handleCreateResource(event: any) {
 
         const updated = await resourcePutIfCurrent({
           owner,
-          path,
+          path: existing.path,
           content,
           expectedId: existing.id,
           expectedUpdatedAt: existing.updatedAt,
@@ -635,9 +690,9 @@ export async function handleCreateResource(event: any) {
     const organizationId = organizationIdFromResourceOwner(owner);
     for (let attempt = 0; attempt < 3; attempt += 1) {
       const existing =
-        (await resourceGetByPath(owner, body.path)) ??
+        (await resourceNamed(owner, body.path)) ??
         (organizationId
-          ? await resourceGetByPath(SHARED_OWNER, body.path, {
+          ? await resourceNamed(SHARED_OWNER, body.path, {
               orgId: organizationId,
             })
           : null);
@@ -674,6 +729,34 @@ export async function handleCreateResource(event: any) {
   return withContentRevision(resource);
 }
 
+async function resourceNamed(
+  owner: string,
+  path: string,
+  lookup?: { orgId: string | null },
+  matches: (resource: Resource) => boolean = () => true,
+): Promise<Resource | null> {
+  const stored = await resourceStoredSpellings(owner, path, lookup);
+  for (const spelling of [path, ...stored.filter((other) => other !== path)]) {
+    const resource = await resourceGetByPath(owner, spelling, lookup);
+    if (resource && matches(resource)) return resource;
+  }
+  return null;
+}
+
+async function claimedPathsTaken(
+  owner: string,
+  paths: string[],
+  localFiles: boolean,
+): Promise<Set<string>> {
+  const taken = await resourceStoredPathsTaken(owner, paths, { localFiles });
+  const orgId = organizationIdFromResourceOwner(owner);
+  if (localFiles || !orgId) return taken;
+  const legacy = await resourceStoredPathsTaken(SHARED_OWNER, paths, {
+    orgId,
+  });
+  return new Set([...taken, ...legacy]);
+}
+
 /** How many numbered paths a rename refusal checks for a free one, and how many it asks the database about at once. */
 const FREE_PATH_LIMIT = 1000;
 const FREE_PATH_BATCH = 50;
@@ -691,7 +774,17 @@ async function freeResourcePath(
   path: string,
   localFiles: boolean,
 ): Promise<string | null> {
-  if (localFiles && !path.startsWith("skills/")) return null;
+  return (await searchFreeResourcePath(owner, path, localFiles)).free;
+}
+
+async function searchFreeResourcePath(
+  owner: string,
+  path: string,
+  localFiles: boolean,
+): Promise<{ free: string | null; passed: string[] }> {
+  if (localFiles && !path.startsWith("skills/")) {
+    return { free: null, passed: [] };
+  }
   const skillName = /^skills\/([^/]+)\/SKILL\.md$/.exec(path)?.[1];
   const folder = path.slice(0, path.lastIndexOf("/") + 1);
   const base = skillName ?? path.slice(folder.length);
@@ -701,6 +794,7 @@ async function freeResourcePath(
   // before a file further on that can't be read.
   const batchSize = localFiles ? 1 : FREE_PATH_BATCH;
   const named = new Set([base]);
+  const passed: string[] = [];
   for (let checked = 0; checked < FREE_PATH_LIMIT; checked += batchSize) {
     const names: string[] = [];
     while (names.length < batchSize) {
@@ -713,10 +807,12 @@ async function freeResourcePath(
       names.map(pathFor),
       localFiles,
     );
-    const free = names.find((name) => !taken.has(pathFor(name)));
-    if (free) return pathFor(free);
+    for (const name of names) {
+      if (!taken.has(pathFor(name))) return { free: pathFor(name), passed };
+      passed.push(pathFor(name));
+    }
   }
-  return null;
+  return { free: null, passed };
 }
 
 /**
@@ -730,7 +826,7 @@ async function suggestionPathsTaken(
   localFiles: boolean,
 ): Promise<Set<string>> {
   try {
-    return await resourceStoredPathsTaken(owner, paths, { localFiles });
+    return await claimedPathsTaken(owner, paths, localFiles);
   } catch (error) {
     if (!localFiles) throw error;
     return new Set(paths);
@@ -814,6 +910,31 @@ export async function handleUpdateResource(event: any) {
   }
 
   const body = await readBody(event);
+  if (body.restoreSkill === true) {
+    const restorePath = restorePathForTrashedSkill(existing);
+    if (!restorePath) {
+      if (isSkillPath(existing.path)) return withContentRevision(existing);
+      setResponseStatus(event, 404);
+      return { error: "Trashed skill not found" };
+    }
+    if (isInheritedAppDefault(existing, orgId)) {
+      setResponseStatus(event, 403);
+      return {
+        error:
+          "This is an inherited app default, so an organization can't restore it.",
+      };
+    }
+    const restored = await resourceMoveSkillIfCurrent(existing, restorePath, {
+      orgId,
+    });
+    if (!restored) {
+      setResponseStatus(event, 409);
+      return {
+        error: "The skill changed or its restore path is already in use",
+      };
+    }
+    return withContentRevision(restored);
+  }
   const expectedRevision: unknown = body.expectedRevision;
   if (expectedRevision !== undefined && typeof expectedRevision !== "string") {
     setResponseStatus(event, 400);
@@ -840,13 +961,15 @@ export async function handleUpdateResource(event: any) {
       ((body.metadata === null || typeof body.metadata === "string"
         ? body.metadata
         : JSON.stringify(body.metadata)) || null) === resource.metadata);
+  const requestedPath =
+    typeof body.path === "string" ? canonicalResourcePath(body.path) : "";
+  const nextPath =
+    !requestedPath || requestedPath === canonicalResourcePath(existing.path)
+      ? existing.path
+      : requestedPath;
   // The move and the content write are separate statements, so a conflict
   // found after the move would leave the resource renamed but not saved.
-  if (
-    checksRevision &&
-    body.path !== undefined &&
-    body.path !== existing.path
-  ) {
+  if (checksRevision && nextPath !== existing.path) {
     setResponseStatus(event, 400);
     return {
       error:
@@ -866,12 +989,19 @@ export async function handleUpdateResource(event: any) {
       );
     }
   }
-  const nextPath = body.path ?? existing.path;
   const isLegacyOrganizationWorkspaceResource =
     existing.owner === SHARED_OWNER &&
     isLegacyOrganizationWorkspaceFile(existing, orgId);
 
   if (existing.owner === SHARED_OWNER && activeSharedOwner !== SHARED_OWNER) {
+    if (
+      nextPath !== existing.path &&
+      (await resourceStoredPathsTaken(SHARED_OWNER, [nextPath], { orgId })).has(
+        nextPath,
+      )
+    ) {
+      return resourcePathTaken(event, activeSharedOwner, nextPath, false);
+    }
     const metadata =
       body.metadata !== undefined ? body.metadata : existing.metadata;
     const writeOptions = isLegacyOrganizationWorkspaceResource
@@ -999,20 +1129,25 @@ export async function handleUpdateResource(event: any) {
   // write below would replace the file already there.
   if (
     nextPath !== existing.path &&
-    (
-      await resourceStoredPathsTaken(existing.owner, [nextPath], { localFiles })
-    ).has(nextPath)
+    (await claimedPathsTaken(existing.owner, [nextPath], localFiles)).has(
+      nextPath,
+    )
   ) {
     return resourcePathTaken(event, existing.owner, nextPath, localFiles);
   }
 
-  if (!isLocalWorkspaceResource && body.path && body.path !== existing.path) {
+  if (!isLocalWorkspaceResource && nextPath !== existing.path) {
     try {
-      await resourceMove(id, body.path);
+      await resourceMove(id, nextPath);
     } catch (error) {
       // Another write took the path between the check and the move.
-      if (!isUniqueViolation(error)) throw error;
-      return resourcePathTaken(event, existing.owner, body.path, false);
+      if (
+        !isUniqueViolation(error) &&
+        !(error instanceof ResourcePathTakenError)
+      ) {
+        throw error;
+      }
+      return resourcePathTaken(event, existing.owner, nextPath, false);
     }
   }
 
@@ -1154,11 +1289,7 @@ export async function handleDeleteResource(event: any) {
     await assertCanEditShared(event);
   }
 
-  if (
-    existing.owner === SHARED_OWNER &&
-    sharedResourceOwner(orgId) !== SHARED_OWNER &&
-    !isLegacyOrganizationWorkspaceFile(existing, orgId)
-  ) {
+  if (isInheritedAppDefault(existing, orgId)) {
     setResponseStatus(event, 403);
     return {
       error:
@@ -1166,15 +1297,31 @@ export async function handleDeleteResource(event: any) {
     };
   }
 
-  const deleted =
-    existing.owner === SHARED_OWNER &&
-    sharedResourceOwner(orgId) !== SHARED_OWNER &&
-    isLegacyOrganizationWorkspaceFile(existing, orgId) &&
-    typeof existing.metadata === "string"
-      ? await resourceDeleteIfCurrent(existing)
-      : isLocalWorkspaceResource
-        ? await resourceDelete(id)
-        : await resourceDeleteIfCurrent(existing);
+  const query = getQuery(event);
+  const trashSkill = query.trashSkill === "true";
+  // Settings removes a skill as a whole; the file tree deletes one file. A
+  // move to Trash never deletes a folder, since Restore couldn't bring it back.
+  const deleteCurrent = (resource: Resource) =>
+    query.skillFolder === "true" && !trashSkill
+      ? resourceDeleteSkillIfCurrent(resource, { orgId })
+      : resourceDeleteIfCurrent(resource);
+  if (trashSkill && restorePathForTrashedSkill(existing)) return { ok: true };
+  if (trashSkill && (!isSkillPath(existing.path) || isLocalWorkspaceResource)) {
+    setResponseStatus(event, 400);
+    return { error: "Only stored skill files can be moved to Trash" };
+  }
+
+  const deleted = trashSkill
+    ? Boolean(
+        await resourceMoveSkillIfCurrent(
+          existing,
+          `${SKILL_TRASH_PREFIX}${existing.id}/${existing.path}`,
+          { orgId },
+        ),
+      )
+    : isLocalWorkspaceResource
+      ? await resourceDelete(id)
+      : await deleteCurrent(existing);
   if (deleted && existingOrganizationId === orgId) {
     const legacy = await resourceGetByPath(SHARED_OWNER, existing.path, {
       orgId,
@@ -1184,12 +1331,16 @@ export async function handleDeleteResource(event: any) {
       isLegacyOrganizationWorkspaceFile(legacy, orgId) &&
       typeof legacy.metadata === "string"
     ) {
-      await resourceDeleteIfCurrent(legacy);
+      await deleteCurrent(legacy);
     }
   }
   if (!deleted) {
     setResponseStatus(event, 409);
-    return { error: "Resource changed before it could be deleted" };
+    return {
+      error: trashSkill
+        ? "Skill changed before it could be moved to Trash"
+        : "Resource changed before it could be deleted",
+    };
   }
   return { ok: true };
 }
@@ -1219,9 +1370,13 @@ export async function handleUploadResource(event: any) {
   }
 
   const fileName = filePart.filename || "upload";
-  const path = pathPart?.data
-    ? Buffer.from(pathPart.data).toString("utf8") || `/${fileName}`
-    : `/${fileName}`;
+  const path = canonicalResourcePath(
+    (pathPart?.data && Buffer.from(pathPart.data).toString("utf8")) || fileName,
+  );
+  if (!path) {
+    setResponseStatus(event, 400);
+    return { error: "path is required" };
+  }
   const shared = sharedPart?.data
     ? Buffer.from(sharedPart.data).toString("utf8") === "true"
     : false;
@@ -1260,9 +1415,16 @@ export async function handleUploadResource(event: any) {
       ? await runWithRequestContext({ userEmail: credentialEmail }, doUpload)
       : await doUpload();
     if (uploaded) {
-      const resource = await resourcePut(owner, path, uploaded.url, mimeType);
-      setResponseStatus(event, 201);
-      return { ...resource, url: uploaded.url, provider: uploaded.provider };
+      const put = await putUnderFreePath(owner, path, uploaded.url, mimeType, {
+        resend: true,
+      });
+      if (!put) return resourcePathTaken(event, owner, path, false);
+      setResponseStatus(event, put.created ? 201 : 200);
+      return {
+        ...put.resource,
+        url: uploaded.url,
+        provider: uploaded.provider,
+      };
     }
     setResponseStatus(event, 503);
     return {
@@ -1274,10 +1436,96 @@ export async function handleUploadResource(event: any) {
 
   const content = Buffer.from(filePart.data).toString("utf-8");
 
-  const resource = await resourcePut(owner, path, content, mimeType);
+  const put = await putUnderFreePath(owner, path, content, mimeType, {
+    resend: true,
+  });
+  if (!put) return resourcePathTaken(event, owner, path, false);
+  setResponseStatus(event, put.created ? 201 : 200);
+  return withContentRevision(put.resource);
+}
 
-  setResponseStatus(event, 201);
-  return resource;
+const CLAIM_PATH_ATTEMPTS = 5;
+
+async function putUnderFreePath(
+  owner: string,
+  path: string,
+  content: string,
+  mimeType: string,
+  options: { resend: boolean; write?: ResourceWriteOptions },
+): Promise<{ resource: Resource; created: boolean } | null> {
+  const orgId = organizationIdFromResourceOwner(owner);
+  const lookup = orgId ? { orgId } : undefined;
+  let target = path;
+  for (let attempt = 0; attempt < CLAIM_PATH_ATTEMPTS; attempt += 1) {
+    const legacyTaken = orgId
+      ? (await resourceStoredPathsTaken(SHARED_OWNER, [target], { orgId })).has(
+          target,
+        )
+      : false;
+    if (!legacyTaken) {
+      const created = options.write
+        ? await resourcePutIfAbsent(
+            owner,
+            target,
+            content,
+            mimeType,
+            options.write,
+          )
+        : await resourcePutIfAbsent(owner, target, content, mimeType);
+      if (created) return { resource: created, created: true };
+    }
+    if (options.resend) {
+      const holds = (resource: Resource) =>
+        resource.content === content && resource.mimeType === mimeType;
+      const existing =
+        (await resourceNamed(owner, target, lookup, holds)) ??
+        (lookup
+          ? await resourceNamed(SHARED_OWNER, target, lookup, holds)
+          : null);
+      if (existing) return { resource: existing, created: false };
+    }
+    const { free, passed } = await searchFreeResourcePath(owner, path, false);
+    if (options.resend) {
+      const resent = await uploadStoredAt(
+        owner,
+        passed,
+        content,
+        mimeType,
+        lookup,
+      );
+      if (resent) return { resource: resent, created: false };
+    }
+    if (!free) return null;
+    target = free;
+  }
+  return null;
+}
+
+async function uploadStoredAt(
+  owner: string,
+  paths: readonly string[],
+  content: string,
+  mimeType: string,
+  lookup: { orgId: string } | undefined,
+): Promise<Resource | null> {
+  for (let start = 0; start < paths.length; start += FREE_PATH_BATCH) {
+    const batch = paths.slice(start, start + FREE_PATH_BATCH);
+    const holding = await resourceStoredPathsTaken(owner, batch, {
+      holding: { content, mimeType },
+    });
+    for (const candidate of batch) {
+      if (!holding.has(candidate)) continue;
+      const earlier = await resourceNamed(
+        owner,
+        candidate,
+        lookup,
+        (resource) =>
+          resource.content === content && resource.mimeType === mimeType,
+      );
+      if (earlier) return earlier;
+    }
+  }
+  return null;
 }
 
 function contractErrorResponse(event: H3Event, err: unknown) {
@@ -1346,3 +1594,5 @@ export async function handleImportResourcePack(event: any) {
     return contractErrorResponse(event, err);
   }
 }
+
+export { assertCanEditShared, resolveOwner };

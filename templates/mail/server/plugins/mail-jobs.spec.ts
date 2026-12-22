@@ -17,6 +17,7 @@ const mocks = vi.hoisted(() => ({
   getClientFromAccount: vi.fn(),
   startWatch: vi.fn(),
   getDuePendingJobs: vi.fn(),
+  getNextScheduledJobDueAt: vi.fn(),
   markJobCancelled: vi.fn(),
   markJobDone: vi.fn(),
   markJobProcessing: vi.fn(),
@@ -90,6 +91,7 @@ vi.mock("../lib/inbox-store.js", async (importOriginal) => {
 });
 vi.mock("../lib/jobs.js", () => ({
   getDuePendingJobs: mocks.getDuePendingJobs,
+  getNextScheduledJobDueAt: mocks.getNextScheduledJobDueAt,
   getSnoozeThreadId: mocks.getSnoozeThreadId,
   markJobCancelled: mocks.markJobCancelled,
   markJobDone: mocks.markJobDone,
@@ -175,6 +177,26 @@ describe("Mail background job scheduling", () => {
     expect(mocks.startIntervalJob).not.toHaveBeenCalled();
   });
 
+  it("tells an idle deploy when the next snooze or send-later is due", async () => {
+    const plugin = await loadMailJobsPlugin();
+    plugin();
+
+    expect(mocks.registerRecurringSweepHandler).toHaveBeenCalledWith(
+      "mail-background-jobs",
+      expect.any(Function),
+      {
+        nextDueAt: mocks.getNextScheduledJobDueAt,
+        failureStepLabels: [
+          "processJobs",
+          "processAutomations",
+          "renewAllWatches",
+          "AI-filter undo cleanup",
+          "AI-filter backfill cleanup",
+        ],
+      },
+    );
+  });
+
   it("runs every durable step despite failures and reports one aggregate failure", async () => {
     vi.stubEnv("GMAIL_WATCH_TOPIC", "");
     mocks.purgeExpiredMailAiFilterRuleUndoSnapshots.mockRejectedValueOnce(
@@ -238,7 +260,18 @@ describe("Mail background job scheduling", () => {
 
     expect(error).toBeInstanceOf(Error);
     expect((error as Error).name).toBe("AggregateError");
+    expect((error as Error).message).toBe(
+      "One or more Mail background jobs failed: processJobs, AI-filter undo cleanup, AI-filter backfill cleanup.",
+    );
     expect((error as Error & { errors: unknown[] }).errors).toHaveLength(3);
+    expect(
+      (error as Error & { recurringSweepFailureSteps: unknown })
+        .recurringSweepFailureSteps,
+    ).toEqual([
+      "processJobs",
+      "AI-filter undo cleanup",
+      "AI-filter backfill cleanup",
+    ]);
     expect(
       mocks.purgeExpiredMailAiFilterRuleUndoSnapshots,
     ).toHaveBeenCalledOnce();

@@ -128,6 +128,7 @@ vi.mock("../server/embed-route.js", () => ({
 vi.mock("./oauth-store.js", () => ({
   MCP_OAUTH_ACCESS_TOKEN_TTL: "30d",
   MCP_OAUTH_ACCESS_TOKEN_TTL_SECONDS: 30 * 86400,
+  getOAuthGrantStanding: vi.fn(async () => "active"),
   getOAuthClient: vi.fn(async () => null),
 }));
 
@@ -412,6 +413,7 @@ describe("connector-catalog tier", () => {
         "open_app",
         "ask_app",
         "ask_app_status",
+        "create_embed_session",
       ].sort();
 
       expect(names).toEqual(expected);
@@ -434,6 +436,7 @@ describe("connector-catalog tier", () => {
           "open_app",
           "ask_app",
           "ask_app_status",
+          "create_embed_session",
         ].sort(),
       );
 
@@ -1114,6 +1117,7 @@ describe("connector-catalog tier — env flag not required", () => {
         "open_app",
         "ask_app",
         "ask_app_status",
+        "create_embed_session",
       ].sort(),
     );
     expect(names).not.toContain("db-exec");
@@ -1165,7 +1169,10 @@ describe("connector-catalog tier — no connectorCatalog declared", () => {
       run: async () => ({ ok: true }),
     };
     const actions = {
-      "set-resource-visibility": setResourceVisibility,
+      "set-resource-visibility": {
+        ...setResourceVisibility,
+        mcpTool: undefined,
+      },
       "declared-read": read,
       "declared-write": write,
       "unrelated-read": read,
@@ -1195,6 +1202,7 @@ describe("connector-catalog tier — no connectorCatalog declared", () => {
     expect(before).toEqual([
       "ask_app",
       "ask_app_status",
+      "create_embed_session",
       "list_apps",
       "open_app",
       "set-resource-visibility",
@@ -1256,6 +1264,7 @@ describe("connector-catalog tier — no connectorCatalog declared", () => {
     expect(names).toEqual([
       "ask_app",
       "ask_app_status",
+      "create_embed_session",
       "list_apps",
       "open_app",
     ]);

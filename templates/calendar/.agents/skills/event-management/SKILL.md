@@ -117,6 +117,27 @@ Creating without `accountEmail` is only unambiguous when one Google account is
 connected. The action does not support arbitrary non-primary Google calendar
 IDs.
 
+### Account and feed descriptions
+
+The user can describe what each connected account and subscribed feed is for,
+such as "Work meetings and team 1:1s go here". Reads return it:
+`description` on `list-events` inventory `accounts` and `sourceCoverage`, on the
+Google status accounts, and on `list-external-calendars` feeds;
+`accountDescription` on each `list-google-calendars` calendar. Use it to choose
+`accountEmail` for a new event, and ask only when no description settles it.
+
+When the user says what an account or feed is for, offer to save it, then pass
+exactly one target:
+
+```bash
+pnpm action update-calendar-description --accountEmail work@example.com \
+  --description "Work meetings and team 1:1s go here"
+pnpm action update-calendar-description --feedId feed-id --description ""
+```
+
+An empty description clears it. The note lives in Calendar only; Google
+Calendar is not changed.
+
 When attendees are invited and no video link/provider is supplied, Calendar
 automatically adds a Google Meet link by default. Pass `--addGoogleMeet=false`
 only when the user explicitly wants no video conferencing. If the user provides
@@ -128,14 +149,14 @@ Native Google Calendar status events are supported:
 ```bash
 # Full-day out of office. Start and end are inclusive human dates; Calendar
 # writes Google-compatible local-midnight timed bounds in this timezone.
+# autoDeclineMode defaults to declineNone (nothing is declined).
 pnpm action create-event \
   --start 2026-04-03 \
   --end 2026-04-07 \
   --startTimeZone America/New_York \
   --fullDay true \
   --eventType outOfOffice \
-  --autoDeclineMode declineAllConflictingInvitations \
-  --declineMessage "Declined because I am out of office"
+  --autoDeclineMode declineNone
 
 # Partial-day out of office
 pnpm action create-event \
@@ -161,6 +182,36 @@ pnpm action create-event \
   --workingLocationType homeOffice
 ```
 
+### Out of office and auto-decline
+
+Out of office defaults to `autoDeclineMode: declineNone`. Auto-decline sends
+real declines to other people, so never enable it silently. Before creating an
+out-of-office event:
+
+1. Read the selected destination account and the full intended interval with
+   `list-events` in inventory mode, passing structured args
+   `{"format": "inventory", "sources": ["google"], "accountEmails":
+["<destination>"], "from": <interval start>, "to": <interval end>}` and
+   following `cursor` until the response says `complete: true`. For a full-day
+   event with inclusive end dates, query through the next local date
+   (exclusive).
+2. Show the user the overlapping invitations (title, organizer if available,
+   date and time).
+3. Ask whether they explicitly want those invitations declined. Only after a
+   yes, call `create-event` with `declineAllConflictingInvitations` (or
+   `declineOnlyNewConflictingInvitations`). The generic approval prompt does not
+   list conflicts, so it is not a substitute for this step.
+4. If they say no, create normally with `--autoDeclineMode declineNone`.
+
+If coverage is incomplete (the read did not reach `complete: true`, or the
+Google source reports an error), or any overlapping event lacks the attendee
+data needed to identify it as an invitation, do not claim there are no
+conflicts and never enable auto-decline. Tell the user what is covered, then retry the read or offer to create the
+event with `declineNone`.
+
+Explain that auto-decline may also apply to new conflicting invitations that
+arrive during the out-of-office interval.
+
 Working-location events sync from Google with `workingLocationProperties` and
 render as native working locations in the UI instead of generic all-day events.
 They are transparent/non-blocking for availability. All-day working locations
@@ -184,8 +235,9 @@ all-day keeps that single day; do not add another exclusive day.
 Google an all-day `date` event, which Google rejects for this event type.
 Instead, the action converts inclusive dates to timed local-midnight bounds,
 sets provider `allDay` false, and preserves the chosen IANA timezone across DST.
-The default auto-decline mode covers all conflicting invitations; override it
-with `declineOnlyNewConflictingInvitations` or `declineNone` when requested.
+The default auto-decline mode is `declineNone`. Use
+`declineAllConflictingInvitations` or `declineOnlyNewConflictingInvitations`
+only after the user has seen the conflicts and explicitly confirmed.
 
 For a visible occurrence in a recurring working-location series, default to
 `scope: "single"` and pass the occurrence's event `id`, not its
@@ -257,6 +309,12 @@ location, attendees, reminders, attachments, color, and video provider.
 Update an existing Google Calendar event. Use the event `id` from `list-events`,
 `search-events`, or `get-event`. Always preserve the event's `accountEmail` on
 the update so multi-account calendars use the right connected account.
+
+Those reads return the event's `revision`. Send it back as `--expectedRevision`.
+If the event changed in Google Calendar after your read (a guest, another app or
+the person on screen), nothing is written and the update fails with
+`save_conflict`: redo your edit on `details.current` and resend with
+`details.currentRevision`.
 
 To move an existing event between connected Google account calendars, pass its
 current account as `--accountEmail` and the destination account as
@@ -520,7 +578,7 @@ When the user says:
 | "schedule a meeting"                           | `create-event --title ... --start ... --end ...`                             |
 | "draft an invite"                              | `manage-event-draft --action create --title ... --start ... --end ...`       |
 | "schedule a Zoom meeting"                      | `create-event --title ... --start ... --end ... --addZoom=true`              |
-| "move an event to another connected calendar"   | `update-event --id ... --accountEmail ... --targetAccountEmail ...`         |
+| "move an event to another connected calendar"  | `update-event --id ... --accountEmail ... --targetAccountEmail ...`          |
 | "move/rename/update a meeting"                 | `update-event --id ...`                                                      |
 | "add Zoom to this meeting"                     | `update-event --id ... --addZoom=true`                                       |
 | "delete/remove a meeting"                      | `delete-event --id ...`                                                      |

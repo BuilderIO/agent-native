@@ -30,6 +30,7 @@ export default defineAction({
     spaceId: z.string().optional(),
     dryRun: z.boolean().optional().default(false),
   }),
+  mcpTool: false,
   run: async ({ connectionId, file, spaceId, dryRun }, ctx) => {
     const options = localOptions();
     const app = await getLocalArtifactApp(options);

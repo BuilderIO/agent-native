@@ -59,7 +59,7 @@ export function signInLandingLoader(
           encodeContinuation(appPath(workspaceHome), appBasePath())
         : "";
       const destination = authFirst
-        ? `${appPath(SIGN_IN_ENTRY_PATH)}${
+        ? `${SIGN_IN_ENTRY_PATH}${
             token ? `?${SIGN_IN_CONTINUATION_PARAM}=${token}` : ""
           }`
         : target;
@@ -68,7 +68,7 @@ export function signInLandingLoader(
       });
     }
   }
-  if (!base) return redirectDocument(appPath(SIGN_IN_ENTRY_PATH));
+  if (!base) return redirectDocument(SIGN_IN_ENTRY_PATH);
 
   const uiOrigin =
     (
@@ -78,15 +78,10 @@ export function signInLandingLoader(
     (typeof window === "undefined" ? undefined : window.location.href);
   if (!uiOrigin) return redirectDocument(`${base}${SIGN_IN_ENTRY_PATH}`);
   // Resume at the UI's home, never at this route: it would sign in again.
-  const uiHomePath =
-    homePath ??
-    (typeof window === "undefined"
-      ? undefined
-      : window.__AGENT_NATIVE_CONFIG__?.appHomePath);
   const { resumeHref } = signInJourney({
     at: "",
     basePath: appBasePath(),
-    ...(uiHomePath ? { homePath: uiHomePath } : {}),
+    homePath: homePath ?? appHomePath(),
   });
   return redirectDocument(
     serverSignInHref(base, new URL(resumeHref, uiOrigin).href),

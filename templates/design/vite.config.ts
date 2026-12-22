@@ -20,9 +20,6 @@ export default defineConfig({
   optimizeDeps: {
     entries: ["app/root.tsx"],
     include: [
-      "@radix-ui/react-dialog",
-      "@radix-ui/react-dropdown-menu",
-      "@radix-ui/react-hover-card",
       "acorn",
       "drizzle-orm/pg-proxy",
       "jspdf",

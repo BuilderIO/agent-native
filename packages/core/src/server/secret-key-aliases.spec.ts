@@ -16,6 +16,7 @@ vi.mock("./credential-provider.js", async (importOriginal) => {
     assertCredentialStoreReadable: actual.assertCredentialStoreReadable,
     CredentialStoreUnavailableError: actual.CredentialStoreUnavailableError,
     CredentialStoreLookupError: actual.CredentialStoreLookupError,
+    prefetchSecrets: async () => {},
     readDeployCredentialEnv: (key: string) => mocks.env.get(key),
     resolveSecret: mocks.resolveSecret,
     resolveSecretDetailed: vi.fn(

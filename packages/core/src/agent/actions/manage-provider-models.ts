@@ -7,7 +7,7 @@ import {
   PROVIDER_MODEL_SELECTION_AUDIT_TARGET_TYPE,
   PROVIDER_MODEL_SELECTION_PROVIDERS,
   ProviderModelSelectionError,
-  recommendedProviderModels,
+  recommendedProviderModelsAsync,
   resetProviderModelSelection,
   resolveProviderModelSelectionScope,
   writeProviderModelSelection,
@@ -25,6 +25,7 @@ function auditScope(
 }
 
 export default defineAction({
+  privileged: true,
   description:
     'Choose which models a model provider shows in the chat model picker and the default-model select. action "set" stores the checked models (an empty list hides the provider\'s chat models, for a key used only by services); "reset" goes back to the provider\'s recommended models. scope "user" is the caller\'s personal selection, "org" the organization\'s (owners and admins only); omit it to change the selection in effect, which follows the key in effect. Chats already on an unchecked model keep running. Read the current selection and the recommended models with get-provider-models.',
   schema: z.object({
@@ -74,6 +75,7 @@ export default defineAction({
     destructiveHint: false,
     openWorldHint: false,
   },
+  mcpTool: false,
   run: async (args, ctx) => {
     if (!ctx?.userEmail) fail("Not authenticated.", { statusCode: 401 });
     const provider = args.provider as ProviderModelSelectionProvider;
@@ -96,7 +98,9 @@ export default defineAction({
           : await resetProviderModelSelection(selectionCtx, provider, scope);
       return {
         ...row,
-        recommendedModels: [...recommendedProviderModels(provider)],
+        recommendedModels: [
+          ...(await recommendedProviderModelsAsync(provider)),
+        ],
       };
     } catch (err) {
       if (err instanceof ProviderModelSelectionError) {

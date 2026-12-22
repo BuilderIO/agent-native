@@ -1,0 +1,303 @@
+diff --git a/examples/src/mods/split-rows.ts b/examples/src/mods/split-rows.ts
+new file mode 100644
+index 0000000..b39f982
+--- /dev/null
++++ b/examples/src/mods/split-rows.ts
+@@ -0,0 +1,24 @@
++import type { Univer } from '@univerjs/core';
++import { ILayoutService } from '@univerjs/ui';
++import type { FUniver } from '@univerjs/core/facade';
++import { splitSelection } from './split-rows/dialog';
++import { strings } from './split-rows/strings';
++
++document.addEventListener(
++    'univer-ready',
++    () => {
++        const { univerAPI: api, univer } = window as typeof window & { univerAPI?: FUniver; univer?: Univer };
++        if (!api || !univer) return;
++        const layout = univer.__getInjector().get(ILayoutService);
++        const menu = api.createMenu({
++            id: 'split-rows',
++            title: strings.title,
++            icon: 'InsertRowBelowDoubleIcon',
++            order: 2.6,
++            action: () => splitSelection(api, layout),
++        });
++        menu.appendTo(['contextMenu.mainArea', 'contextMenu.data']);
++        menu.appendTo(['contextMenu.colHeader', 'contextMenu.data']);
++    },
++    { once: true }
++);
+diff --git a/examples/src/mods/split-rows/__tests__/split.spec.ts b/examples/src/mods/split-rows/__tests__/split.spec.ts
+new file mode 100644
+index 0000000..d83d594
+--- /dev/null
++++ b/examples/src/mods/split-rows/__tests__/split.spec.ts
+@@ -0,0 +1,26 @@
++import { expect, it } from 'vitest';
++import { expand, parts } from '../split';
++
++it('trims mixed separators, keeps quoted names and skips empty items', () => {
++    expect(parts(' Jo, ; "Ng, Kim";Sam\r\nLee\n"Pat ""PJ"" Green",')).toEqual([
++        'Jo',
++        'Ng, Kim',
++        'Sam',
++        'Lee',
++        'Pat "PJ" Green',
++    ]);
++    expect(parts('"Pat, Lee')).toEqual(['"Pat, Lee']);
++});
++
++it('copies sparse siblings and keeps unsplit rows once without editing the original', () => {
++    const guest = { v: 'Jo; Lee', s: 'name' };
++    const row = { 0: { v: 'Lunch' }, 2: guest, 22: { v: 0 } };
++    const { cellData, columnCount } = expand([row, { 0: { v: 'Dinner' } }], 2, () => 90);
++    expect(columnCount).toBe(23);
++    expect(cellData).toEqual({
++        0: { ...row, 2: { v: 'Jo', t: 1, s: 'name' } },
++        1: { ...row, 2: { v: 'Lee', t: 1, s: 'name' } },
++        2: { 0: { v: 'Dinner' } },
++    });
++    expect(guest.v).toBe('Jo; Lee');
++});
+diff --git a/examples/src/mods/split-rows/dialog.tsx b/examples/src/mods/split-rows/dialog.tsx
+new file mode 100644
+index 0000000..0af6ceb
+--- /dev/null
++++ b/examples/src/mods/split-rows/dialog.tsx
+@@ -0,0 +1,62 @@
++import type { ILayoutService } from '@univerjs/ui';
++import type { FUniver } from '@univerjs/core/facade';
++import { numberToABC } from '@univerjs/core';
++import { Button, MessageType, Select } from '@univerjs/design';
++import { useState } from 'react';
++import { expand, selectedRows } from './split';
++import { strings } from './strings';
++
++export function splitSelection(api: FUniver, layout: ILayoutService) {
++    const book = api.getActiveWorkbook();
++    const range = book?.getActiveRange()?.getRange();
++    const notify = (content: string) => api.showMessage({ content, type: MessageType.Info });
++    if (!book || !range) return notify(strings.empty);
++    if (!book.getWorkbookPermission().canEdit()) return notify(strings.readOnly);
++    const sheet = book.getActiveSheet().getSheet();
++    const { rows, columns } = selectedRows(sheet, range);
++    if (!columns.length) return notify(strings.empty);
++
++    function run(column: number) {
++        if (!book?.getWorkbookPermission().canEdit()) return notify(strings.readOnly);
++        book.insertSheet(strings.title, { sheet: expand(rows, column, (c) => sheet.getColumnWidth(c)) });
++        requestAnimationFrame(() => layout.focus(book.getId()));
++    }
++    if (columns.length === 1) return run(columns[0]);
++
++    function Picker() {
++        const [column, select] = useState(String(columns[0]));
++        return (
++            <span className="univer-grid univer-gap-3">
++                {strings.column}
++                <Select
++                    aria-label={strings.column}
++                    value={column}
++                    onChange={select}
++                    options={columns.map((c) => ({
++                        value: String(c),
++                        label: [numberToABC(c), rows[0][c]?.v].filter(Boolean).join(' · '),
++                    }))}
++                />
++                <span className="univer-flex univer-justify-end univer-gap-2">
++                    <Button onClick={() => dialog.dispose()}>{strings.cancel}</Button>
++                    <Button
++                        variant="primary"
++                        onClick={() => {
++                            dialog.dispose();
++                            run(Number(column));
++                        }}
++                    >
++                        {strings.title}
++                    </Button>
++                </span>
++            </span>
++        );
++    }
++
++    const dialog = api.openDialog({
++        id: 'split-rows',
++        width: 340,
++        title: { label: strings.title },
++        children: { title: <Picker /> },
++    });
++}
+diff --git a/examples/src/mods/split-rows/split.ts b/examples/src/mods/split-rows/split.ts
+new file mode 100644
+index 0000000..0a57b35
+--- /dev/null
++++ b/examples/src/mods/split-rows/split.ts
+@@ -0,0 +1,86 @@
++import type { ICellData, IRange, IWorksheetData, Worksheet } from '@univerjs/core';
++import { CellValueType, getOriginCellValue, VerticalAlign } from '@univerjs/core';
++
++type Row = Record<number, ICellData>;
++
++export function parts(value: string) {
++    const items: string[] = [];
++    let item = '';
++    let quoted = false;
++    for (let i = 0; i < value.length; i++) {
++        const ch = value[i];
++        if (ch === '"' && (quoted || !item.trim())) {
++            if (quoted && value[i + 1] === '"') {
++                item += '"';
++                i++;
++            } else {
++                quoted = !quoted;
++            }
++        } else if (!quoted && /[,;\r\n]/.test(ch)) {
++            if (item.trim()) items.push(item.trim());
++            item = '';
++        } else {
++            item += ch;
++        }
++    }
++    if (quoted) return [value];
++    if (item.trim()) items.push(item.trim());
++    return items;
++}
++
++export function selectedRows(sheet: Worksheet, range: IRange) {
++    const rows: Row[] = [];
++    const columns = new Set<number>();
++    sheet.getCellMatrix().forEach((r, cells) => {
++        if (r < range.startRow || r > range.endRow) return;
++        const row: Row = {};
++        for (const [key, cell] of Object.entries(cells)) {
++            if (!cell || (cell.v == null && !cell.p)) continue;
++            const c = Number(key);
++            // Keep calculated values and formatting without moving a relative formula to a new address.
++            const { v, t, p, s } = cell;
++            row[c] = { v, t, p, s };
++            if (c < range.startColumn || c > range.endColumn || columns.has(c)) continue;
++            const text = getOriginCellValue(cell);
++            if (typeof text === 'string' && /[,;\r\n]/.test(text) && parts(text).length > 1) columns.add(c);
++        }
++        if (Object.keys(row).length) rows.push(row);
++    });
++    return { rows, columns: [...columns].sort((a, b) => a - b) };
++}
++
++export function expand(rows: Row[], column: number, width: (column: number) => number) {
++    const cellData: IWorksheetData['cellData'] = {};
++    const columnData: IWorksheetData['columnData'] = {};
++    let count = 0;
++    let last = column;
++    let longest = 0;
++    for (const row of rows) {
++        for (const key of Object.keys(row)) {
++            const c = Number(key);
++            columnData[c] ??= { w: width(c) };
++            last = Math.max(c, last);
++        }
++        const cell = row[column];
++        const value = getOriginCellValue(cell);
++        const items = typeof value === 'string' && /[,;\r\n]/.test(value) ? parts(value) : [];
++        if (!items.length) {
++            cellData[count++] = row;
++            if (typeof value === 'string') longest = Math.max(longest, value.trim().length);
++            continue;
++        }
++        for (const v of items) {
++            longest = Math.max(longest, v.length);
++            cellData[count++] = { ...row, [column]: { v, t: CellValueType.STRING, s: cell.s } };
++        }
++    }
++    columnData[column] = { w: Math.max(128, Math.min(360, longest * 8 + 28)) };
++    return {
++        cellData,
++        columnData,
++        rowCount: Math.max(100, count),
++        columnCount: Math.max(20, last + 1),
++        defaultStyle: { cl: { rgb: 'gray.900' }, vt: VerticalAlign.MIDDLE, pd: { l: 6, r: 6 } },
++        defaultRowHeight: 28,
++    };
++}
+diff --git a/examples/src/mods/split-rows/strings.ts b/examples/src/mods/split-rows/strings.ts
+new file mode 100644
+index 0000000..8eb8040
+--- /dev/null
++++ b/examples/src/mods/split-rows/strings.ts
+@@ -0,0 +1,75 @@
++const labels = {
++    en: {
++        title: 'Split rows',
++        column: 'Column to split',
++        cancel: 'Cancel',
++        empty: 'Select cells with items separated by commas, semicolons or line breaks.',
++        readOnly: 'This workbook is read-only.',
++    },
++    de: {
++        title: 'Zeilen teilen',
++        column: 'Zu teilende Spalte',
++        cancel: 'Abbrechen',
++        empty: 'Wähle Zellen mit durch Kommas, Semikolons oder Zeilenumbrüche getrennten Einträgen aus.',
++        readOnly: 'Diese Arbeitsmappe ist schreibgeschützt.',
++    },
++    es: {
++        title: 'Dividir filas',
++        column: 'Columna que se dividirá',
++        cancel: 'Cancelar',
++        empty: 'Selecciona celdas con elementos separados por comas, puntos y comas o saltos de línea.',
++        readOnly: 'Este libro es de solo lectura.',
++    },
++    fr: {
++        title: 'Fractionner les lignes',
++        column: 'Colonne à fractionner',
++        cancel: 'Annuler',
++        empty: 'Sélectionnez des cellules contenant des éléments séparés par des virgules, des points-virgules ou des sauts de ligne.',
++        readOnly: 'Ce classeur est en lecture seule.',
++    },
++    ja: {
++        title: '行を分割',
++        column: '分割する列',
++        cancel: 'キャンセル',
++        empty: 'カンマ、セミコロン、改行で区切られた項目を含むセルを選択してください。',
++        readOnly: 'このブックは読み取り専用です。',
++    },
++    ko: {
++        title: '행 분할',
++        column: '분할할 열',
++        cancel: '취소',
++        empty: '쉼표, 세미콜론 또는 줄 바꿈으로 항목을 구분한 셀을 선택하세요.',
++        readOnly: '이 통합 문서는 읽기 전용입니다.',
++    },
++    pt: {
++        title: 'Dividir linhas',
++        column: 'Coluna a dividir',
++        cancel: 'Cancelar',
++        empty: 'Selecione células com itens separados por vírgulas, ponto e vírgula ou quebras de linha.',
++        readOnly: 'Esta pasta de trabalho é somente leitura.',
++    },
++    ru: {
++        title: 'Разделить строки',
++        column: 'Столбец для разделения',
++        cancel: 'Отмена',
++        empty: 'Выберите ячейки с элементами, разделёнными запятыми, точками с запятой или переносами строк.',
++        readOnly: 'Книга доступна только для чтения.',
++    },
++    sv: {
++        title: 'Dela upp rader',
++        column: 'Kolumn att dela upp',
++        cancel: 'Avbryt',
++        empty: 'Markera celler med poster avgränsade med kommatecken, semikolon eller radbrytningar.',
++        readOnly: 'Arbetsboken är skrivskyddad.',
++    },
++    zh: {
++        title: '拆分行',
++        column: '要拆分的列',
++        cancel: '取消',
++        empty: '请选择包含以逗号、分号或换行符分隔的项目的单元格。',
++        readOnly: '此工作簿为只读。',
++    },
++};
++
++const language = navigator.language.slice(0, 2);
++export const strings = labels[language as keyof typeof labels] ?? labels.en;

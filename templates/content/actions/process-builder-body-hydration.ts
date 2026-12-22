@@ -18,6 +18,7 @@ export default defineAction({
     documentId: z.string().optional(),
     limit: z.number().int().positive().max(600).optional(),
     retryFailed: z.boolean().optional(),
+    retryTerminal: z.boolean().optional(),
   }),
   agentTool: false,
   run: async (
@@ -46,6 +47,7 @@ export default defineAction({
       limit: args.limit,
       preloadBodies: !args.documentId,
       retryFailed: args.retryFailed,
+      retryTerminal: args.retryTerminal,
     });
   },
 });

@@ -19,7 +19,11 @@
  * migration is preview-only until the user approves cutover.
  */
 
-import { defineAction, fail } from "@agent-native/core/action";
+import {
+  defineAction,
+  fail,
+  isOutsideAgentCall,
+} from "@agent-native/core/action";
 import {
   runBuilderAgent,
   resolveBuilderBranchProjectId,
@@ -30,6 +34,7 @@ import { assertAccess, resolveAccess } from "@agent-native/core/sharing";
 import { z } from "zod";
 
 import "../server/db/index.js";
+import { isAnStudioEnabled } from "../server/lib/an-studio.js";
 import { mutateDesignData } from "../server/lib/design-data-mutation.js";
 import { createDesignVersionSnapshotWithSourceMutationLock } from "../server/lib/design-versions.js";
 import {
@@ -99,6 +104,8 @@ export default defineAction({
           "Builder cloud agent as context).",
       ),
   }),
+  needsApproval: (_args, ctx) => isOutsideAgentCall(ctx),
+  mcpTool: "search",
   run: async ({ designId, branchName, purpose }) => {
     await assertAccess("design", designId, "editor");
     const access = await resolveAccess("design", designId);
@@ -119,7 +126,10 @@ export default defineAction({
         : false;
     const caps =
       sourceType === "fusion"
-        ? resolveFusionCapabilities(builderEnabled)
+        ? resolveFusionCapabilities(
+            builderEnabled,
+            await isAnStudioEnabled(designId),
+          )
         : resolveSourceCapabilities(sourceType);
 
     if (!hasCapability(caps, "branch")) {

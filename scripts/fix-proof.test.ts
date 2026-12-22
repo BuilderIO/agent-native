@@ -265,4 +265,49 @@ describe("fix-proof", () => {
       /no non-test changes[^\n]*test-only change needs no fix proof/,
     );
   });
+
+  it("cannot run on a docs-only commit and says it needs no proof", () => {
+    mkdirSync(join(repo, "docs"), { recursive: true });
+    write("docs/guide.mdx", "# Guide\n");
+    sh("git", "add", "docs/guide.mdx");
+    sh("git", "commit", "-qm", "docs-only");
+    const r = sh("node", SCRIPT, "--fix", "HEAD", "--", "true");
+    assert.equal(r.status, 2);
+    assert.match(r.stderr, /only docs changed[^\n]*`fix-proof: docs-only`/);
+  });
+
+  it("with --fix, refuses a merge commit as the fix", () => {
+    const branch = sh("git", "rev-parse", "--abbrev-ref", "HEAD").stdout.trim();
+    sh("git", "checkout", "-q", "-b", "side");
+    write("merged.txt", "merged\n");
+    sh("git", "add", "merged.txt");
+    sh("git", "commit", "-qm", "side change");
+    sh("git", "checkout", "-q", branch);
+    sh("git", "merge", "-q", "--no-ff", "-m", "merge side", "side");
+    const r = sh(
+      "node",
+      SCRIPT,
+      "--fix",
+      "HEAD",
+      "--",
+      "grep",
+      "-q",
+      "merged",
+      "merged.txt",
+    );
+    assert.equal(r.status, 2, r.stdout + r.stderr);
+    assert.match(r.stderr, /is a merge or a root commit/);
+    const single = sh(
+      "node",
+      SCRIPT,
+      "--fix",
+      "side",
+      "--",
+      "grep",
+      "-q",
+      "merged",
+      "merged.txt",
+    );
+    assert.equal(single.status, 0, single.stdout + single.stderr);
+  });
 });

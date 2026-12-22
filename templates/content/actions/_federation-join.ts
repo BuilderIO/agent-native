@@ -22,7 +22,31 @@ import { evaluateNormalizationFormula } from "../shared/properties.js";
 import {
   contentDatabaseSourceFieldAllowsLocalWrite,
   contentDatabaseSourceManagedPropertyIds,
+  contentDatabaseSourceWritebackPropertyIds,
 } from "../shared/source-field-policy.js";
+
+export function isLocalCollectionSource(
+  source: Pick<
+    ContentDatabaseSource,
+    "sourceType" | "sourceTable" | "databaseId"
+  >,
+) {
+  return (
+    source.sourceType === "mock-local" &&
+    source.sourceTable === source.databaseId
+  );
+}
+
+export function localRowValues(item: ContentDatabaseItem) {
+  const values: Record<string, DocumentPropertyValue> = {
+    title: item.document.title,
+  };
+  for (const property of item.properties) {
+    const id = property.definition.id;
+    if (id) values[id] = property.value;
+  }
+  return values;
+}
 
 export function computeNormalizedKey(args: {
   normalizationFormula: string;
@@ -42,9 +66,9 @@ export function federateSources(args: {
   const { items, sources } = args;
   const primary =
     sources.find((source) => source.metadata.federation?.role === "primary") ??
-    sources[0] ??
-    null;
+    (sources.length ? sources[0] : null);
   const primaryFederation = primary?.metadata.federation;
+  const local = primary && isLocalCollectionSource(primary);
 
   const primaryRowByDocumentId = new Map(
     (primary?.rows ?? []).map((row) => [row.documentId, row]),
@@ -66,13 +90,15 @@ export function federateSources(args: {
     )
     .map((source) => {
       const federation = source.metadata.federation!;
-      const byKey = new Map<string, ContentDatabaseSourceRow>();
+      const byKey = new Map<string, ContentDatabaseSourceRow | null>();
       for (const row of source.rows) {
         const key = computeNormalizedKey({
           normalizationFormula: federation.join.normalizationFormula,
           sourceValues: row.sourceValues,
         });
-        if (key !== null && !byKey.has(key)) byKey.set(key, row);
+        if (key === null) continue;
+        if (!byKey.has(key)) byKey.set(key, row);
+        else if (local) byKey.set(key, null);
       }
       return { source, federation, byKey };
     });
@@ -89,17 +115,20 @@ export function federateSources(args: {
 
   return items.map((item) => {
     const primaryRow = primaryRowByDocumentId.get(item.document.id);
-    const canonicalKey = primaryRow
+    const values = local ? localRowValues(item) : primaryRow?.sourceValues;
+    const canonicalKey = values
       ? computeNormalizedKey({
           normalizationFormula: primaryFederation.join.normalizationFormula,
-          sourceValues: primaryRow.sourceValues,
+          sourceValues: values,
         })
       : null;
 
     const overlays: ContentDatabaseSourceOverlay[] = [];
+    const ambiguousSourceIds: string[] = [];
     if (canonicalKey !== null) {
       for (const { source, byKey } of secondaries) {
         const match = byKey.get(canonicalKey);
+        if (match === null) ambiguousSourceIds.push(source.id);
         if (!match) continue;
         overlays.push({
           sourceId: source.id,
@@ -118,6 +147,7 @@ export function federateSources(args: {
         rowByDocumentId.get(item.document.id) ??
         item.sourceRecord,
       canonicalKey,
+      ...(ambiguousSourceIds.length ? { ambiguousSourceIds } : {}),
       sourceOverlays: overlays.length > 0 ? overlays : undefined,
     };
   });
@@ -129,6 +159,16 @@ export function applyFederatedOverlayValues(
 ): ContentDatabaseItem[] {
   const sourceManagedPropertyIds = contentDatabaseSourceManagedPropertyIds(
     sources.flatMap((source) => source.fields),
+  );
+  const sourceWritebackPropertyIds = contentDatabaseSourceWritebackPropertyIds(
+    sources.flatMap((source) =>
+      source.fields.map((field) => ({
+        ...field,
+        sourceType: source.sourceType,
+        sourceTable: source.sourceTable,
+        sourceMetadataJson: JSON.stringify(source.metadata),
+      })),
+    ),
   );
   const secondaryPropertyIds = new Set(
     sources
@@ -173,9 +213,14 @@ export function applyFederatedOverlayValues(
           };
         }
         if (!sourceManagedPropertyIds.has(propertyId)) return property;
-        return secondaryPropertyIds.has(propertyId) &&
+        if (
+          secondaryPropertyIds.has(propertyId) &&
           !primaryOrStandalonePropertyIds.has(propertyId)
-          ? { ...property, value: null, editable: false }
+        ) {
+          return { ...property, value: null, editable: false };
+        }
+        return sourceWritebackPropertyIds.has(propertyId)
+          ? property
           : { ...property, editable: false };
       }),
     };

@@ -1,0 +1,354 @@
+// @vitest-environment jsdom
+
+import { cleanup, render, screen } from "@testing-library/react";
+import { createMemoryRouter, RouterProvider } from "react-router";
+import { afterEach, expect, it, vi } from "vitest";
+
+import sourceLock from "../../../../../mods/source-lock.json" with { type: "json" };
+import index from "../../../public/mods/index.json" with { type: "json" };
+import deDE from "../../i18n/de-DE";
+import Detail, { loader, meta } from "../../routes/apps.mods.$slug";
+import { canonicalPathForPath } from "../docs-seo";
+import { storeApps } from "./store-content";
+import { storeModMeta } from "./store-meta";
+import * as eligibility from "./store-mod-details";
+import { modName, modSummary } from "./store-mods-copy";
+import { mods, modsForApp } from "./store-mods-data";
+import {
+  buildStorePages,
+  publicMod,
+  storeModPage,
+  storeModPath,
+  storeSharePath,
+} from "./store-pages";
+
+vi.mock("@agent-native/core/client/i18n", async (original) => ({
+  ...(await original<typeof import("@agent-native/core/client/i18n")>()),
+  useLocale: () => ({ locale: "en-US" }),
+  useT: () => (key: string, options?: { defaultValue?: string }) =>
+    options?.defaultValue ?? key,
+}));
+afterEach(cleanup);
+
+const site = "https://www.agent-native.com";
+const { hasModDetail, isModIndexable, modDetail } = eligibility;
+const published = mods.filter(hasModDetail);
+it.each(published)(
+  "opens the exact mod from $id with unrelated query parameters",
+  async (mod) => {
+    const path = "/apps/mods/" + mod.id + "/";
+    const initial = path + "?install=true&app=wrong&q=unrelated";
+    const router = createMemoryRouter(
+      [{ path: "/apps/mods/:slug", loader, Component: Detail }],
+      { initialEntries: [initial] },
+    );
+    try {
+      render(<RouterProvider router={router} />);
+      // oracle-change: The listing heading identifies the installed command.
+      expect(
+        (await screen.findByRole("heading", { level: 1 })).textContent,
+      ).toBe(modName(mod.id));
+      const host = screen.getByRole("link", { name: "store.modDetail.about" });
+      expect(host.getAttribute("href")).toBe("/apps/store/" + mod.app + "/");
+      const siblings = modsForApp(mod.app).filter((item) => item.id !== mod.id);
+      const cards = [...document.querySelectorAll('#mods [id^="mod-"]')];
+      expect(cards.length > 0).toBe(siblings.length > 0);
+      // oracle-change: Keep all siblings discoverable and cap full-size artwork at four.
+      expect(cards).toHaveLength(siblings.length);
+      expect(
+        document.querySelectorAll('#mods div[id^="mod-"]').length,
+      ).toBeLessThanOrEqual(4);
+      expect(
+        cards.every((card) =>
+          siblings.some((item) => card.id === "mod-" + item.id),
+        ),
+      ).toBe(true);
+      const head = meta({
+        loaderData: { mod },
+        matches: [],
+        params: { slug: mod.id },
+        location: router.state.location,
+      });
+      expect(head).toContainEqual({
+        property: "og:image",
+        content: site + modDetail(mod)?.screenshot,
+      });
+      expect(JSON.stringify(head)).not.toContain("unrelated");
+      const link = screen.getByRole("link", {
+        name: "openApp" in mod ? "store.open" : "store.openInAgentNative",
+      });
+      const primary = screen.getByRole("link", { name: "store.modDetail.get" });
+      expect(link.nextElementSibling).toBe(primary);
+      expect(primary.getAttribute("href")).toBe(
+        "/download/#store=mod/" + mod.id,
+      );
+      expect(link.getAttribute("href")).toBe(
+        "openApp" in mod
+          ? "agentnative-app://store/app/" + mod.app
+          : "agentnative-app://store/mod/" + mod.id,
+      );
+      expect(
+        screen
+          .getByRole("link", { name: "store.seeAllMods" })
+          .getAttribute("href"),
+      ).toBe("/apps/mods/");
+      expect(
+        screen
+          .getAllByRole("link")
+          .some(
+            (anchor) =>
+              anchor.getAttribute("href") === "/apps/store/" + mod.app + "/",
+          ),
+      ).toBe(true);
+      // oracle-change: App pages own comparisons. Feature pages link to the host.
+      expect(
+        screen.queryByRole("link", { name: "alternatives.title" }),
+      ).toBeNull();
+      const encoded = mod.id.replaceAll("-", "%2D");
+      const old = new URL(
+        site +
+          "/fr-fr/apps/?tab=mods&mod=" +
+          encoded +
+          "&app=wrong&q=unrelated&install=true",
+      );
+      expect(storeSharePath(old)).toBe("/fr-fr" + path);
+      expect(canonicalPathForPath("/fr-fr/apps/mods/" + encoded)).toBe(
+        "/fr-fr" + path,
+      );
+    } finally {
+      router.dispose();
+    }
+  },
+);
+
+it("publishes the flowchart result but holds the unreleased SVG comparison", () => {
+  const pages = buildStorePages(undefined);
+  const flowchart = pages.find(
+    (page) => page.path === "/apps/mods/excalidraw-tidy-diagram/",
+  );
+  expect(flowchart?.markdown).toContain("excalidraw-tidy-diagram-result.webp");
+  expect(flowchart?.markdown).toContain("#store=mod/excalidraw-tidy-diagram");
+  const svg = publicMod("svgedit-merge-shades");
+  if (!svg) throw new Error("Missing SVG-Edit guide");
+  expect(storeModMeta(svg, undefined, true)).toContainEqual({
+    name: "robots",
+    content: "noindex",
+  });
+  expect(pages.some((page) => page.path === storeModPath(svg))).toBe(false);
+});
+
+it("indexes only complete records and uses each original screenshot for sharing", () => {
+  const pages = buildStorePages(undefined).filter(
+    (p) => p.path.startsWith("/apps/mods/") && p.path !== "/apps/mods/",
+  );
+  expect(published.length).toBeGreaterThan(0);
+  expect(new Set(pages.map((page) => page.title)).size).toBe(pages.length);
+  expect(new Set(pages.map((page) => page.description)).size).toBe(
+    pages.length,
+  );
+  expect(pages.map((p) => p.path).sort()).toEqual(
+    published
+      .filter(isModIndexable)
+      .map((mod) => "/apps/mods/" + mod.id + "/")
+      .sort(),
+  );
+  for (const mod of published) {
+    const detail = modDetail(mod);
+    if (!detail) throw new Error(mod.id);
+    const tags = storeModMeta(mod, undefined, true);
+    const path = "/apps/mods/" + mod.id + "/";
+    expect(storeModMeta(mod, undefined, false)).toContainEqual({
+      name: "robots",
+      content: "noindex",
+    });
+    const image = site + detail.screenshot;
+    expect(tags).toContainEqual({ property: "og:image", content: image });
+    expect(tags).toContainEqual({ name: "twitter:image", content: image });
+    const indexable = isModIndexable(mod);
+    expect(
+      tags.filter((tag) => "name" in tag && tag.name === "robots"),
+    ).toEqual(indexable ? [] : [{ name: "robots", content: "noindex" }]);
+    const mirrors = tags.filter(
+      (tag) => "type" in tag && tag.type === "text/markdown",
+    );
+    expect(mirrors).toEqual(
+      indexable
+        ? [
+            {
+              tagName: "link",
+              rel: "alternate",
+              type: "text/markdown",
+              href: site + path.slice(0, -1) + ".md",
+            },
+          ]
+        : [],
+    );
+    expect(tags.some((tag) => "script:ld+json" in tag)).toBe(indexable);
+    if (!indexable) continue;
+    const page = pages.find((entry) => entry.path === path);
+    const app = storeApps.find((entry) => entry.id === mod.app);
+    if (!app) throw new Error(mod.app);
+    expect(page?.title).toContain(app.name);
+    expect(page?.markdown).toContain(detail.workflow);
+    expect(tags).toContainEqual({ title: page?.title });
+    expect(tags).toContainEqual({
+      name: "description",
+      content: page?.description,
+    });
+    expect(tags).toContainEqual({
+      "script:ld+json": expect.objectContaining({
+        "@graph": expect.arrayContaining([
+          expect.objectContaining({
+            "@type": "SoftwareApplication",
+            url: site + path,
+            description: page?.description,
+            featureList: "id" in detail ? detail.task : detail.workflow,
+            softwareRequirements: app.name,
+            image,
+          }),
+          expect.objectContaining({ "@type": "BreadcrumbList" }),
+        ]),
+      }),
+    });
+  }
+});
+
+// oracle-change: Comparison intent belongs to app pages. Mod snippets describe the task.
+it.each(published)("keeps $id focused on its own workflow", (mod) => {
+  const { title, description, detail, name, app } = storeModPage(mod);
+  const task = "id" in detail ? detail.task : name;
+  expect(title.startsWith(name)).toBe(true);
+  expect(title).toContain(task);
+  expect(title).toContain(app.name);
+  expect(description.length).toBeGreaterThan(0);
+  expect(description).toBe(modSummary(mod.id));
+  expect(title + " " + description).not.toMatch(/alternative to/i);
+  expect(storeModMeta(mod, undefined, true)).toEqual(
+    expect.arrayContaining([
+      { title },
+      { property: "og:title", content: title },
+      { name: "twitter:title", content: title },
+      { name: "description", content: description },
+      { property: "og:description", content: description },
+      { name: "twitter:description", content: description },
+    ]),
+  );
+});
+
+it("returns a 404 for missing and unillustrated slugs", () => {
+  const request = new Request(site + "/apps/mods/unknown/");
+  for (const slug of [
+    "unknown",
+    "../install",
+    ...mods.filter((mod) => !hasModDetail(mod)).map((mod) => mod.id),
+  ]) {
+    expect(loader({ request, params: { slug } })).toMatchObject({
+      data: null,
+      init: { status: 404 },
+    });
+  }
+});
+
+it("publishes an eligible record in the sitemap input, both related mirrors and localized schema", () => {
+  const mod = published.find((item) => item.id === "figcraft-classic-tools");
+  if (!mod) throw new Error("Missing Classic UI");
+  // oracle-change: Exercise the actual verified listing and its localized mirror.
+  expect(isModIndexable(mod)).toBe(true);
+  const path = "/apps/mods/" + mod.id + "/";
+  const pages = buildStorePages(undefined);
+  for (const ref of ["/apps/mods/", "/apps/store/figcraft/"]) {
+    expect(pages.find((page) => page.path === ref)?.markdown).toContain(
+      "](" + path + ")",
+    );
+  }
+  // oracle-change: Markdown follows the same mod → app → comparison path.
+  expect(pages.find((page) => page.path === path)?.markdown).not.toContain(
+    "/apps/alternatives/",
+  );
+  expect(pages.find((page) => page.path === path)?.markdown).toContain(
+    "](/apps/store/figcraft/)",
+  );
+  expect(
+    pages.find((page) => page.path === "/apps/store/figcraft/")?.markdown,
+  ).toContain("](/apps/alternatives/figma/)");
+  expect(buildStorePages("false")).toEqual([]);
+  const tags = storeModMeta(mod, "de-de", true, deDE.store);
+  expect(tags).toContainEqual(
+    expect.objectContaining({
+      property: "og:image:alt",
+      content: deDE.store.modImages.figcraft.after,
+    }),
+  );
+  expect(tags).toContainEqual(
+    expect.objectContaining({
+      name: "description",
+      content: expect.stringContaining(deDE.store.modSummaries[mod.id]),
+    }),
+  );
+  expect(tags).toContainEqual(
+    expect.objectContaining({
+      type: "text/markdown",
+      href: site + "/de-de" + path.slice(0, -1) + ".md",
+    }),
+  );
+  expect(tags).toContainEqual({
+    "script:ld+json": expect.objectContaining({
+      "@graph": expect.arrayContaining([
+        expect.objectContaining({
+          "@type": "SoftwareApplication",
+          url: site + "/de-de" + path,
+          softwareRequirements: "FigCraft",
+        }),
+        expect.objectContaining({
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            expect.objectContaining({ item: site + "/de-de/apps/mods/" }),
+            expect.objectContaining({ item: site + "/de-de" + path }),
+          ],
+        }),
+      ]),
+    }),
+  });
+});
+
+it("canonicalizes encoded Store slugs without decoding path separators", () => {
+  expect(canonicalPathForPath("/apps/store/%66igcraft/")).toBe(
+    "/apps/store/figcraft/",
+  );
+  expect(canonicalPathForPath("/apps/mods/unknown%2Froute/")).toBe(
+    "/apps/mods/unknown%2Froute/",
+  );
+});
+
+it("keeps the CLI index aligned with Store labels and reachable listing URLs", () => {
+  // The ordered Store catalog comes first. Packages without a Store listing
+  // follow it and link directly to their public source directories.
+  const listings = index.mods.slice(0, mods.length);
+  expect(listings.map(({ id }) => id)).toEqual(mods.map(({ id }) => id));
+  for (const mod of mods) {
+    const path = publicMod(mod.id)
+      ? storeModPath(mod)
+      : "/apps/?tab=mods&mod=" + mod.id;
+    expect(listings.find((entry) => entry.id === mod.id)).toMatchObject({
+      app: mod.app,
+      title: modName(mod.id),
+      summary: modSummary(mod.id),
+      url: site + path,
+    });
+  }
+});
+
+it("indexes each pinned source mod once and routes unlisted packages to GitHub", () => {
+  const packages = index.mods.flatMap(({ app, source }) =>
+    source ? [app + "/" + source.id] : [],
+  );
+  expect(packages.sort()).toEqual(Object.keys(sourceLock).sort());
+  expect(new Set(index.mods.map(({ id }) => id)).size).toBe(index.mods.length);
+  for (const entry of index.mods.slice(mods.length)) {
+    expect(entry).toMatchObject({
+      status: "source",
+      source: { id: entry.id },
+      url: `https://github.com/BuilderIO/agent-native/tree/main/mods/${entry.app}/${entry.id}`,
+    });
+  }
+});

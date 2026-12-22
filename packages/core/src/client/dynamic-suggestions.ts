@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { readClientAppState } from "./application-state.js";
 import { getBrowserTabId } from "./browser-tab-id.js";
+import { useSyncStreamConnected } from "./sync-stream-state.js";
 import { useChangeVersions } from "./use-change-version.js";
 import type { ChatThreadScope } from "./use-chat-threads.js";
 import { usePollLoop } from "./use-poll-loop.js";
@@ -36,11 +37,11 @@ export interface AgentDynamicSuggestionsResult {
 }
 
 interface UseAgentDynamicSuggestionsOptions {
-  staticSuggestions?: readonly string[];
-  dynamicSuggestions?: AgentDynamicSuggestionsOption;
-  browserTabId?: string;
-  scope?: ChatThreadScope | null;
-  enabled?: boolean;
+  staticSuggestions?: readonly string[] | undefined;
+  dynamicSuggestions?: AgentDynamicSuggestionsOption | undefined;
+  browserTabId?: string | undefined;
+  scope?: ChatThreadScope | null | undefined;
+  enabled?: boolean | undefined;
 }
 
 interface NormalizedAgentDynamicSuggestionsConfig {
@@ -98,6 +99,13 @@ function appStateKeyForBrowserTab(key: string, browserTabId?: string): string {
 async function readAppState(key: string): Promise<unknown> {
   return readClientAppState(key).catch(() => null);
 }
+
+const SUGGESTION_CONTEXT_KEYS = [
+  "navigation",
+  "selection",
+  "pending-selection-context",
+  "__url__",
+] as const;
 
 async function readScopedAppState(
   key: string,
@@ -323,6 +331,12 @@ export function mergeAgentSuggestions(options: {
   return dedupeSuggestions(merged).slice(0, options.max);
 }
 
+function suggestionScopeKey(scope: ChatThreadScope | null | undefined) {
+  return scope
+    ? `${scope.type}:${scope.id}:${scope.label ?? ""}:${scope.contextVersion ?? ""}`
+    : "none";
+}
+
 export function useAgentDynamicSuggestionsResult(
   options: UseAgentDynamicSuggestionsOptions,
 ): AgentDynamicSuggestionsResult {
@@ -358,10 +372,20 @@ export function useAgentDynamicSuggestionsResult(
       optionScope?.type,
     ],
   );
-  const scopeKey = scope
-    ? `${scope.type}:${scope.id}:${scope.label ?? ""}:${scope.contextVersion ?? ""}`
-    : "none";
-  const appStateVersion = useChangeVersions(["app-state"]);
+  const scopeKey = suggestionScopeKey(scope);
+  // Only the keys `load` reads: the editor's own app-state writes (render
+  // heartbeats, export requests) would otherwise reload suggestions on a loop.
+  const appStateVersion = useChangeVersions(
+    useMemo(
+      () => [
+        ...SUGGESTION_CONTEXT_KEYS.map(
+          (key) => `app-state:${appStateKeyForBrowserTab(key, browserTabId)}`,
+        ),
+        "app-state:*",
+      ],
+      [browserTabId],
+    ),
+  );
   const enabled = options.enabled !== false && config.enabled;
   const [context, setContext] = useState<AgentDynamicSuggestionContext | null>(
     null,
@@ -378,12 +402,11 @@ export function useAgentDynamicSuggestionsResult(
       if (showLoading) setIsLoading(true);
       try {
         const [navigation, selection, pendingSelection, url] =
-          await Promise.all([
-            readScopedAppState("navigation", browserTabId),
-            readScopedAppState("selection", browserTabId),
-            readScopedAppState("pending-selection-context", browserTabId),
-            readScopedAppState("__url__", browserTabId),
-          ]);
+          await Promise.all(
+            SUGGESTION_CONTEXT_KEYS.map((key) =>
+              readScopedAppState(key, browserTabId),
+            ),
+          );
         if (generation !== loadGenerationRef.current) return;
         setContext({ navigation, selection, pendingSelection, url, scope });
       } catch {
@@ -414,10 +437,12 @@ export function useAgentDynamicSuggestionsResult(
     void load(true);
   }, [appStateVersion, enabled, load, scopeKey, config]);
 
+  // A live stream already reloads on every context-key change above.
+  const streamConnected = useSyncStreamConnected();
   usePollLoop(() => load(false), {
     intervalMs: config.pollMs,
     leading: false,
-    enabled: enabled && config.pollMs > 0,
+    enabled: enabled && config.pollMs > 0 && !streamConnected,
   });
 
   const suggestions = useMemo(() => {
@@ -443,7 +468,11 @@ export function useAgentDynamicSuggestionsResult(
 
   return {
     suggestions,
-    isLoading: enabled && (context === null || isLoading),
+    isLoading:
+      enabled &&
+      (context === null ||
+        isLoading ||
+        suggestionScopeKey(context.scope) !== scopeKey),
   };
 }
 

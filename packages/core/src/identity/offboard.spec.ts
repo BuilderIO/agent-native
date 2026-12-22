@@ -180,7 +180,7 @@ describe("offboardMember", () => {
   );
 
   it("sweeps first-time Connect and OAuth issuance committed before the member lock and keeps grants revoked after re-add", async () => {
-    pglite = await createTestPglite();
+    pglite = await createTestPglite({ reuseEmptyBootstrap: true });
     await pglite.exec(`
       CREATE TABLE organizations (id TEXT PRIMARY KEY, identity_authority TEXT, identity_id TEXT);
       CREATE TABLE org_members (
@@ -310,7 +310,7 @@ describe("offboardMember", () => {
   }, 30_000);
 
   it("refuses missing membership schema without transferring account-owned rows", async () => {
-    pglite = await createTestPglite();
+    pglite = await createTestPglite({ reuseEmptyBootstrap: true });
     await pglite.exec(`
       CREATE TABLE "user" (id TEXT PRIMARY KEY, email TEXT UNIQUE);
       CREATE TABLE workspace_connections (id TEXT PRIMARY KEY, owner_email TEXT);
@@ -330,7 +330,7 @@ describe("offboardMember", () => {
   }, 30_000);
 
   it("transfers owned rows, removes access, revokes sessions, and audits", async () => {
-    pglite = await createTestPglite();
+    pglite = await createTestPglite({ reuseEmptyBootstrap: true });
     await pglite.exec(`
       CREATE TABLE "user" (id TEXT PRIMARY KEY, email TEXT UNIQUE);
       CREATE TABLE "session" (id TEXT PRIMARY KEY, "userId" TEXT);
@@ -416,7 +416,7 @@ describe("offboardMember", () => {
   }, 30_000);
 
   it("refuses a missing successor before changing anything", async () => {
-    pglite = await createTestPglite();
+    pglite = await createTestPglite({ reuseEmptyBootstrap: true });
     await pglite.exec(
       `CREATE TABLE "user" (id TEXT PRIMARY KEY, email TEXT UNIQUE);`,
     );
@@ -428,7 +428,7 @@ describe("offboardMember", () => {
   }, 30_000);
 
   it("requires the successor to be active in the requested organization", async () => {
-    pglite = await createTestPglite();
+    pglite = await createTestPglite({ reuseEmptyBootstrap: true });
     await pglite.exec(`
       CREATE TABLE "user" (id TEXT PRIMARY KEY, email TEXT UNIQUE);
       CREATE TABLE org_members (
@@ -459,7 +459,7 @@ describe("offboardMember", () => {
   }, 30_000);
 
   it("refuses an unregistered identity column before changing the roster", async () => {
-    pglite = await createTestPglite();
+    pglite = await createTestPglite({ reuseEmptyBootstrap: true });
     await pglite.exec(`
       CREATE TABLE org_members (
         id TEXT PRIMARY KEY, org_id TEXT, email TEXT,
@@ -483,7 +483,7 @@ describe("offboardMember", () => {
   }, 30_000);
 
   it("keeps sessions when the member remains active in another organization", async () => {
-    pglite = await createTestPglite();
+    pglite = await createTestPglite({ reuseEmptyBootstrap: true });
     await pglite.exec(`
       CREATE TABLE "user" (id TEXT PRIMARY KEY, email TEXT UNIQUE);
       CREATE TABLE "session" (id TEXT PRIMARY KEY, "userId" TEXT);
@@ -523,7 +523,7 @@ describe("offboardMember", () => {
   }, 30_000);
 
   it("uses the shared identity registry for account-wide cleanup", async () => {
-    pglite = await createTestPglite();
+    pglite = await createTestPglite({ reuseEmptyBootstrap: true });
     await pglite.exec(`
       CREATE TABLE "user" (id TEXT PRIMARY KEY, email TEXT UNIQUE);
       CREATE TABLE "session" (id TEXT PRIMARY KEY, "userId" TEXT);
@@ -587,8 +587,107 @@ describe("offboardMember", () => {
     });
   }, 30_000);
 
+  it("ends the member's credential subject when they leave the whole workspace", async () => {
+    pglite = await createTestPglite({ reuseEmptyBootstrap: true });
+    await pglite.exec(`
+      CREATE TABLE "user" (id TEXT PRIMARY KEY, email TEXT UNIQUE);
+      CREATE TABLE "session" (id TEXT PRIMARY KEY, "userId" TEXT);
+      CREATE TABLE org_members (id TEXT PRIMARY KEY, org_id TEXT, email TEXT, federation_removal_pending_at BIGINT);
+      CREATE TABLE app_secrets (id TEXT PRIMARY KEY, scope TEXT, scope_id TEXT);
+      CREATE TABLE identity_subjects (email TEXT PRIMARY KEY, subject_id TEXT NOT NULL UNIQUE, created_at BIGINT NOT NULL);
+      CREATE TABLE agent_audit_log (
+        id TEXT PRIMARY KEY, created_at BIGINT, action TEXT, caller TEXT,
+        actor_kind TEXT, actor_email TEXT, org_id TEXT, target_type TEXT,
+        target_id TEXT, status TEXT, summary TEXT, input TEXT,
+        owner_email TEXT, visibility TEXT
+      );
+      INSERT INTO "user" VALUES ('old-id', 'old@example.test'), ('new-id', 'new@example.test');
+      INSERT INTO identity_subjects VALUES ('old@example.test', 'subject-old', 1), ('new@example.test', 'subject-new', 2);
+      INSERT INTO app_secrets VALUES ('secret-1', 'user', 'subject-old'), ('secret-2', 'user', 'subject-new'), ('secret-3', 'user', 'old@example.test');
+      INSERT INTO org_members VALUES ('member-1', 'org-1', 'old@example.test', NULL), ('member-2', 'org-1', 'new@example.test', NULL);
+    `);
+
+    await offboardMember(dbExec(pglite), "old@example.test", {
+      transferTo: "new@example.test",
+      orgId: "org-1",
+      actorEmail: "admin@example.test",
+    });
+
+    expect(
+      await pglite.prepare("SELECT email FROM identity_subjects").all(),
+    ).toEqual([{ email: "new@example.test" }]);
+    expect(
+      await pglite.prepare("SELECT id FROM app_secrets ORDER BY id").all(),
+    ).toEqual([{ id: "secret-2" }]);
+  }, 30_000);
+
+  it("deletes the member's email-keyed secrets even before the subject table exists", async () => {
+    pglite = await createTestPglite({ reuseEmptyBootstrap: true });
+    await pglite.exec(`
+      CREATE TABLE "user" (id TEXT PRIMARY KEY, email TEXT UNIQUE);
+      CREATE TABLE "session" (id TEXT PRIMARY KEY, "userId" TEXT);
+      CREATE TABLE org_members (id TEXT PRIMARY KEY, org_id TEXT, email TEXT, federation_removal_pending_at BIGINT);
+      CREATE TABLE app_secrets (id TEXT PRIMARY KEY, scope TEXT, scope_id TEXT);
+      CREATE TABLE agent_audit_log (
+        id TEXT PRIMARY KEY, created_at BIGINT, action TEXT, caller TEXT,
+        actor_kind TEXT, actor_email TEXT, org_id TEXT, target_type TEXT,
+        target_id TEXT, status TEXT, summary TEXT, input TEXT,
+        owner_email TEXT, visibility TEXT
+      );
+      INSERT INTO "user" VALUES ('old-id', 'old@example.test'), ('new-id', 'new@example.test');
+      INSERT INTO app_secrets VALUES ('secret-1', 'user', 'Old@example.test'), ('secret-2', 'user', 'new@example.test');
+      INSERT INTO org_members VALUES ('member-1', 'org-1', 'old@example.test', NULL), ('member-2', 'org-1', 'new@example.test', NULL);
+    `);
+
+    await offboardMember(dbExec(pglite), "old@example.test", {
+      transferTo: "new@example.test",
+      orgId: "org-1",
+      actorEmail: "admin@example.test",
+    });
+
+    expect(
+      await pglite.prepare("SELECT id FROM app_secrets ORDER BY id").all(),
+    ).toEqual([{ id: "secret-2" }]);
+  }, 30_000);
+
+  it("keeps the member's credential subject while another organization still has them", async () => {
+    pglite = await createTestPglite({ reuseEmptyBootstrap: true });
+    await pglite.exec(`
+      CREATE TABLE "user" (id TEXT PRIMARY KEY, email TEXT UNIQUE);
+      CREATE TABLE "session" (id TEXT PRIMARY KEY, "userId" TEXT);
+      CREATE TABLE org_members (id TEXT PRIMARY KEY, org_id TEXT, email TEXT, federation_removal_pending_at BIGINT);
+      CREATE TABLE app_secrets (id TEXT PRIMARY KEY, scope TEXT, scope_id TEXT);
+      CREATE TABLE identity_subjects (email TEXT PRIMARY KEY, subject_id TEXT NOT NULL UNIQUE, created_at BIGINT NOT NULL);
+      CREATE TABLE agent_audit_log (
+        id TEXT PRIMARY KEY, created_at BIGINT, action TEXT, caller TEXT,
+        actor_kind TEXT, actor_email TEXT, org_id TEXT, target_type TEXT,
+        target_id TEXT, status TEXT, summary TEXT, input TEXT,
+        owner_email TEXT, visibility TEXT
+      );
+      INSERT INTO "user" VALUES ('old-id', 'old@example.test'), ('new-id', 'new@example.test');
+      INSERT INTO identity_subjects VALUES ('old@example.test', 'subject-old', 1), ('new@example.test', 'subject-new', 2);
+      INSERT INTO app_secrets VALUES ('secret-1', 'user', 'subject-old'), ('secret-2', 'user', 'subject-new'), ('secret-3', 'user', 'old@example.test');
+      INSERT INTO org_members VALUES ('member-1', 'org-1', 'old@example.test', NULL), ('member-2', 'org-1', 'new@example.test', NULL), ('member-3', 'org-2', 'old@example.test', NULL);
+    `);
+
+    await offboardMember(dbExec(pglite), "old@example.test", {
+      transferTo: "new@example.test",
+      orgId: "org-1",
+      actorEmail: "admin@example.test",
+    });
+
+    expect(
+      await pglite
+        .prepare("SELECT email FROM identity_subjects ORDER BY email")
+        .all(),
+    ).toEqual([{ email: "new@example.test" }, { email: "old@example.test" }]);
+    expect(
+      await pglite.prepare("SELECT id FROM app_secrets ORDER BY id").all(),
+    ).toEqual([{ id: "secret-1" }, { id: "secret-2" }, { id: "secret-3" }]);
+  }, 30_000);
+
   it("revokes or deletes the member's MCP credentials instead of handing them to the successor", async () => {
-    pglite = await createTestPglite();
+    pglite = await createTestPglite({ reuseEmptyBootstrap: true });
     await pglite.exec(`
       CREATE TABLE org_members (
         id TEXT PRIMARY KEY, org_id TEXT, email TEXT,
@@ -722,7 +821,7 @@ describe("offboardMember", () => {
         reason: "Bearer keys act as their owner.",
       },
     ]);
-    pglite = await createTestPglite();
+    pglite = await createTestPglite({ reuseEmptyBootstrap: true });
     await pglite.exec(`
       CREATE TABLE org_members (
         id TEXT PRIMARY KEY, org_id TEXT, email TEXT,

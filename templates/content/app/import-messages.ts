@@ -64,6 +64,8 @@ const en = {
   noteStructureChangedOnSave: "Structure changed when saved",
   noteCalloutIconReplaced: "Custom callout icons replaced",
   noteExpiringLinkRehosted: "Files behind expiring links uploaded",
+  noteWikiLinkNotInContent: "Wiki links to pages not in Content yet",
+  noteWikiLinkAmbiguous: "Wiki links that name more than one page",
   noteExpiringLinkNotRehosted: "Expiring file links couldn't be uploaded",
   skipUnusedFile: "No page links to this file",
   skipNestedArchive: "Zip files inside a zip aren't opened",
@@ -171,6 +173,9 @@ const translations: Record<
     noteCalloutIconReplaced:
       "Se reemplazaron los iconos personalizados de los avisos destacados",
     noteExpiringLinkRehosted: "Se subieron los archivos de enlaces que caducan",
+    noteWikiLinkNotInContent:
+      "Enlaces wiki a páginas que aún no están en Content",
+    noteWikiLinkAmbiguous: "Enlaces wiki que nombran más de una página",
     noteExpiringLinkNotRehosted:
       "No se pudieron subir archivos de enlaces que caducan",
     skipUnusedFile: "Ninguna página enlaza este archivo",
@@ -273,6 +278,9 @@ const translations: Record<
     noteCalloutIconReplaced: "Icônes personnalisées des encadrés remplacées",
     noteExpiringLinkRehosted:
       "Fichiers derrière des liens temporaires téléversés",
+    noteWikiLinkNotInContent:
+      "Liens wiki vers des pages pas encore dans Content",
+    noteWikiLinkAmbiguous: "Liens wiki qui désignent plusieurs pages",
     noteExpiringLinkNotRehosted:
       "Des liens de fichiers temporaires n’ont pas pu être téléversés",
     skipUnusedFile: "Aucune page ne renvoie à ce fichier",
@@ -374,6 +382,9 @@ const translations: Record<
     noteStructureChangedOnSave: "Struktur hat sich beim Speichern geändert",
     noteCalloutIconReplaced: "Eigene Callout-Symbole ersetzt",
     noteExpiringLinkRehosted: "Dateien hinter ablaufenden Links hochgeladen",
+    noteWikiLinkNotInContent:
+      "Wiki-Links zu Seiten, die noch nicht in Content sind",
+    noteWikiLinkAmbiguous: "Wiki-Links, die mehr als eine Seite benennen",
     noteExpiringLinkNotRehosted:
       "Ablaufende Dateilinks konnten nicht hochgeladen werden",
     skipUnusedFile: "Keine Seite verlinkt diese Datei",
@@ -474,6 +485,9 @@ const translations: Record<
     noteStructureChangedOnSave: "A estrutura mudou ao salvar",
     noteCalloutIconReplaced: "Ícones personalizados dos destaques substituídos",
     noteExpiringLinkRehosted: "Arquivos de links que expiram foram enviados",
+    noteWikiLinkNotInContent:
+      "Links wiki para páginas que ainda não estão no Content",
+    noteWikiLinkAmbiguous: "Links wiki que indicam mais de uma página",
     noteExpiringLinkNotRehosted:
       "Não foi possível enviar arquivos de links que expiram",
     skipUnusedFile: "Nenhuma página tem link para este arquivo",
@@ -568,6 +582,8 @@ const translations: Record<
     noteStructureChangedOnSave: "保存时结构发生了变化",
     noteCalloutIconReplaced: "已替换标注的自定义图标",
     noteExpiringLinkRehosted: "已上传会过期链接中的文件",
+    noteWikiLinkNotInContent: "指向尚未在 Content 中的页面的 wiki 链接",
+    noteWikiLinkAmbiguous: "对应多个页面的 wiki 链接",
     noteExpiringLinkNotRehosted: "无法上传会过期的文件链接",
     skipUnusedFile: "没有页面链接到此文件",
     skipNestedArchive: "不会打开 zip 中的 zip 文件",
@@ -659,6 +675,8 @@ const translations: Record<
     noteStructureChangedOnSave: "儲存時結構有所變更",
     noteCalloutIconReplaced: "已取代標註的自訂圖示",
     noteExpiringLinkRehosted: "已上傳會過期連結中的檔案",
+    noteWikiLinkNotInContent: "指向尚未在 Content 中的頁面的 wiki 連結",
+    noteWikiLinkAmbiguous: "對應多個頁面的 wiki 連結",
     noteExpiringLinkNotRehosted: "無法上傳會過期的檔案連結",
     skipUnusedFile: "沒有頁面連結到此檔案",
     skipNestedArchive: "不會開啟 zip 中的 zip 檔案",
@@ -756,6 +774,8 @@ const translations: Record<
     noteStructureChangedOnSave: "保存時に構造が変わりました",
     noteCalloutIconReplaced: "コールアウトのカスタムアイコンを置き換えました",
     noteExpiringLinkRehosted: "期限付きリンクのファイルをアップロードしました",
+    noteWikiLinkNotInContent: "まだ Content にないページへの wiki リンク",
+    noteWikiLinkAmbiguous: "複数のページに一致する wiki リンク",
     noteExpiringLinkNotRehosted:
       "期限付きのファイルリンクをアップロードできませんでした",
     skipUnusedFile: "このファイルにリンクしているページはありません",
@@ -853,6 +873,8 @@ const translations: Record<
     noteStructureChangedOnSave: "저장할 때 구조가 바뀌었습니다",
     noteCalloutIconReplaced: "콜아웃의 사용자 지정 아이콘이 바뀌었습니다",
     noteExpiringLinkRehosted: "만료되는 링크의 파일을 업로드했습니다",
+    noteWikiLinkNotInContent: "아직 Content에 없는 페이지로 연결되는 위키 링크",
+    noteWikiLinkAmbiguous: "둘 이상의 페이지와 일치하는 위키 링크",
     noteExpiringLinkNotRehosted: "만료되는 파일 링크를 업로드하지 못했습니다",
     skipUnusedFile: "이 파일에 연결된 페이지가 없습니다",
     skipNestedArchive: "zip 안의 zip 파일은 열지 않습니다",
@@ -946,6 +968,8 @@ const translations: Record<
     noteStructureChangedOnSave: "सहेजते समय संरचना बदल गई",
     noteCalloutIconReplaced: "कॉलआउट के कस्टम आइकन बदले गए",
     noteExpiringLinkRehosted: "समाप्त होने वाले लिंक की फ़ाइलें अपलोड की गईं",
+    noteWikiLinkNotInContent: "उन पेजों के विकी लिंक जो अभी Content में नहीं हैं",
+    noteWikiLinkAmbiguous: "एक से ज़्यादा पेज से मेल खाने वाले विकी लिंक",
     noteExpiringLinkNotRehosted: "समाप्त होने वाले फ़ाइल लिंक अपलोड नहीं हो सके",
     skipUnusedFile: "कोई पेज इस फ़ाइल से लिंक नहीं करता",
     skipNestedArchive: "zip के अंदर की zip फ़ाइलें नहीं खोली जातीं",
@@ -1040,6 +1064,8 @@ const translations: Record<
     noteCalloutIconReplaced: "استُبدلت الأيقونات المخصصة لمربعات التمييز",
     noteExpiringLinkRehosted:
       "رُفعت الملفات التي تشير إليها روابط تنتهي صلاحيتها",
+    noteWikiLinkNotInContent: "روابط ويكي إلى صفحات ليست في Content بعد",
+    noteWikiLinkAmbiguous: "روابط ويكي تطابق أكثر من صفحة",
     noteExpiringLinkNotRehosted: "تعذّر رفع ملفات من روابط تنتهي صلاحيتها",
     skipUnusedFile: "لا ترتبط أي صفحة بهذا الملف",
     skipNestedArchive: "لا تُفتح ملفات zip الموجودة داخل ملف zip",

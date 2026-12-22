@@ -25,7 +25,7 @@ proof_requirements:
   ]
 evidence: []
 superseded_by: null
-last_reviewed: "2026-07-29"
+last_reviewed: "2026-12-01"
 ---
 
 # Fast keyboard capture
@@ -67,9 +67,7 @@ the rendered value rolls back, focus remains useful, and the failure is announce
 
 ## Current evidence
 
-Existing Collection editing and View machinery are donor substrate. No complete proof yet
-covers keyboard semantics, Action parity, rollback, accessibility, and recovery; this
-Capability remains `approved_shape`.
+Collection tables accept new rows, inline cell edits, and bulk edits across a Shift-clicked range of rows, applied before the save answers and rolled back for any row the server refuses. There is no keyboard grid navigation between cells, no keyboard-only row creation with View-derived defaults, and no proof of Action parity, rollback, accessibility, or recovery for capture. This Capability remains `approved_shape`.
 
 ## Proof plan
 

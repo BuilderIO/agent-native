@@ -1,7 +1,7 @@
 ===================================================================
 --- a/.agents/skills/build-an-app/SKILL.md
 +++ b/.agents/skills/build-an-app/SKILL.md
-@@ -61,9 +61,10 @@
+@@ -70,9 +70,10 @@
  
  In a generated app, read `package.json` at
  `["agent-native"].scaffold.template` and choose the matching reference:
