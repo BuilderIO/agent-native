@@ -6331,9 +6331,10 @@ const reports: Partial<Record<string, Report>> = {
             label: "Hacker News",
             counts: [29, 14, 9],
           },
+          { label: "Mac App Store", counts: [279, 231, 939] },
         ],
         takeaway:
-          "Long-running desktop users praise the **freeform page, handwriting and ink** and notebook search across growing notebooks. They fault **edition churn that drops local notebooks**, blocked or cloud-only sync, and one-way export.",
+          "People used **notebooks and sections** to keep projects separate and search their notes. Some picked up where they left off on another device. Others found recent edits missing after syncing or saw page breaks cut through text when printing.",
         href: "microsoft-onenote.md",
       },
     ],
@@ -6448,9 +6449,10 @@ const reports: Partial<Record<string, Report>> = {
             label: "Hacker News",
             counts: [8, 4, 29],
           },
+          { label: "Mac App Store", counts: [25, 32, 486] },
         ],
         takeaway:
-          "Some users valued **mail rules and calendar integration**. Others ran into repeated sign-in prompts or had trouble with sync and search. Experiences varied by version and workplace setup.",
+          "People liked seeing **mail and calendars together**. When search missed mail from a known sender, one person spent ten minutes scrolling to the right day. Others had trouble opening or sending attachments.",
         href: "microsoft-outlook.md",
       },
       {
