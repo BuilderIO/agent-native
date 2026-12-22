@@ -12,6 +12,22 @@ export const drawdb: AppGuide = {
   choice: "A free, open-source designer for databases",
   reason:
     "drawDB is the better pick when you design alone. **You get text, mouse and SQL without giving anyone your email address.** dbdiagram.io is easier to share and to edit with other people.",
+  verdict: {
+    intro:
+      "drawDB is a drawing board that understands databases. Each table is a card you can change by clicking or typing, lines show which tables belong together, and it can write the SQL that creates them. You can do all of that without signing in, so **it suits one person with a design to work out**.",
+    good: [
+      "**You don’t have to start over.** Open your dbdiagram.io text and the tables, links, colors and column notes come with it. You can also begin from a SQL file, or from a query you run on a database you already have.",
+      "**It checks your work.** drawDB warns you about slips such as a table with no primary key. We ran its PostgreSQL in an empty database, and every table, key and link was there.",
+      "**It can tidy up after you.** Choose one of five layouts and drawDB arranges the tables. Then gather the ones that belong together into areas and color their headers, which dbdiagram.io charges for.",
+      "**You can find your way around a big design.** We opened one with more than 150 tables. That’s far too many to read at once, but there’s a search box and a list of every table.",
+    ],
+    bad: [
+      "**A second person costs money.** Editing together needs Team Pro, at $17 a month for each of you. drawDB lists version history under Solo Pro, at $14 a month.",
+      "**Don’t open Share on a private design.** Opening that window can be enough to put a copy online, and the button that removes it may not work. Send a saved file or a picture instead.",
+      "**Free diagrams stay in one browser.** Clear its data and they can disappear. Opening the same diagram in two tabs can also erase newer changes, so save a file as you go.",
+      "**Check SQL going in and coming out.** drawDB skips views, which are saved queries, when it opens a SQL file. There’s also an open report of errors in its MySQL. Whichever database you use, check the default values and indexes.",
+    ],
+  },
   window: {
     src: "/store-preview/guides/drawdb-review/diagram-drawdb.webp",
     width: 2880,

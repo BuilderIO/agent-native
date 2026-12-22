@@ -29,11 +29,11 @@ export const claudeCode: GuideData = {
       {
         id: "scheduled-cloud",
         name: "Scheduled jobs with your computer off",
-        values: ["verified", "unknown"],
-        note: "Claude Code runs scheduled tasks in the cloud. We couldn’t confirm the same for OpenCode, so this row isn’t in either score.",
+        values: ["verified", "partial"],
+        note: "Claude Code runs scheduled tasks in the cloud. OpenCode has no schedule of its own there, but its documentation shows how to run it on one with GitHub Actions. You set that up yourself, for a project on GitHub.",
         sources: [
           "https://code.claude.com/docs/en/overview",
-          "https://opencode.ai/docs/",
+          "https://opencode.ai/docs/github/",
         ],
       },
       {
@@ -212,5 +212,5 @@ export const claudeCode: GuideData = {
   takeaway:
     "**Switch to OpenCode** if you want to try an agent without paying, if you move between models, or if your code has to stay on your own machine.\n\n**Stay with Claude Code** if Claude is the model you want anyway, or you rely on cloud jobs that finish after you close your laptop.\n\nIf you already pay for Claude, you can try OpenCode with the same plan before deciding.",
   method:
-    "Versions. Claude Code 2.1.355 and OpenCode 2.6.7, December 2026. Features and prices come from each product’s own pages, read December 22, 2026. We haven’t yet given both the same coding job, so this page doesn’t say which writes better code.\n\nFeature score. One point for supported, half for partial, across the 10 rows confirmed for both. Claude Code scores 9 and OpenCode 9.5. Scheduled jobs are left out because we could not confirm them for OpenCode.\n\nCompatibility. Doesn’t apply. Both work on the same project files, so nothing has to be converted.\n\nUser feedback. The grades come from Hacker News. A positive report is worth one point and a mixed one half.\n\nDevelopment. The number of months with a dated public release, out of the last 12 full months, or every full month since the first release if that’s shorter. Both had releases in 12 of 12 months.\n\nLeft out. Earlier timings covered finding a version number and a one-line fix. They are too small to count as performance.\n\nPictures. All the pictures are the makers’ own, from their documentation and press pages. Some show earlier models.",
+    "Versions. Claude Code 2.1.355 and OpenCode 2.6.7, December 2026. Features and prices come from each product’s own pages, read December 22, 2026. We haven’t yet given both the same coding job, so this page doesn’t say which writes better code.\n\nFeature score. One point for supported, half for partial, across the 10 rows confirmed for both. Claude Code scores 9 and OpenCode 9.5.\n\nCompatibility. Doesn’t apply. Both work on the same project files, so nothing has to be converted.\n\nUser feedback. The grades come from Hacker News. A positive report is worth one point and a mixed one half.\n\nDevelopment. The number of months with a dated public release, out of the last 12 full months, or every full month since the first release if that’s shorter. Both had releases in 12 of 12 months.\n\nLeft out. Earlier timings covered finding a version number and a one-line fix. They are too small to count as performance.\n\nPictures. All the pictures are the makers’ own, from their documentation and press pages. Some show earlier models.",
 };

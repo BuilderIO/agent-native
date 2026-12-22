@@ -13,6 +13,20 @@ export const zed: AppGuide = {
     "A free, open-source VS Code and Cursor alternative that runs the AI agent you choose",
   reason:
     "Zed keeps code at the center and lets you bring your own agent. Claude, Codex and others run in a panel beside your files, on the plan you already have. You don’t need an account to edit.",
+  verdict: {
+    intro:
+      "Zed is a free, open-source code editor built from the ground up instead of on VS Code’s code. If you’ve used VS Code, the layout will look familiar, but some of what you’d add there with extensions is already inside.",
+    good: [
+      "**A lot comes in the box.** Debuggers for eight languages, a Git panel, Vim controls and live collaboration with voice are all part of Zed. None of them needs an extension.",
+      "**You choose the AI, or none at all.** Run Claude, Codex, Copilot or OpenCode in a panel beside your code, on the plan you already have. Zed doesn’t charge for that. One setting turns all AI off.",
+      "**People say it feels light.** They praise how fast it feels, often after leaving VS Code. We haven’t timed it for this guide, so that’s their opinion and not our result.",
+    ],
+    bad: [
+      "**VS Code’s extensions don’t run in it.** Zed has its own, smaller catalog. Its extensions can’t add a panel of their own, so there’s no database browser or live preview to install.",
+      "**Notebooks and merge conflicts get basic tools.** You can run code cells inside an ordinary file, but there’s no finished notebook editor. For a conflict you get three buttons, where VS Code has a full merge editor.",
+      "**Language support is uneven.** Zed covers hundreds, but in 2025 one person still went back to PyCharm regularly for Python, and another said VS Code handled TypeScript better in projects with an unusual setup.",
+    ],
+  },
   window: {
     src: "/store-preview/guides/zed-review/c-zed-main.webp",
     width: 1760,
@@ -25,7 +39,7 @@ export const zed: AppGuide = {
   body: "Zed looks familiar: files down the side, tabs along the top, a terminal when you want one. What’s different is what comes in the box. **Debugging, Git, Vim controls, AI agents and working together live are all part of Zed**, where VS Code adds some of them with extensions. Cursor, now called Grok Build, started from VS Code’s code, though its newer agents window leaves that layout behind.",
   result:
     "Zed suits people who want an editor first and AI second. You can hide the AI completely, or line up several agents down the side and read their changes as they arrive.",
-  snag: "Extensions are where Zed gives something up. It has its own catalog, and VS Code’s extensions don’t run in it. **If one VS Code extension holds your work together, look for it in Zed before anything else.** One person who moved from Cursor to Zed still opens VS Code now and then for exactly that reason.",
+  snag: "Extensions are where Zed gives something up. It has its own catalog, and VS Code’s extensions don’t run in it. If one VS Code extension holds your work together, look for it in Zed before anything else. One person who moved from Cursor to Zed still opens VS Code now and then for exactly that reason.",
   comparison: "Features: can Zed replace VS Code or Cursor?",
   tradeoff:
     "For everyday coding, yes. Editing, Git, debugging and AI are all there, and the source is open. **Most of what you give up comes from VS Code’s extensions:** panels such as a database browser, full notebooks and a list of all your tests. You also lose a proper merge editor. Leaving Cursor costs one more thing, its cloud agents, which run on Cursor’s computers instead of yours. VS Code has cloud agents too, still marked experimental.",

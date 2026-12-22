@@ -13,6 +13,20 @@ export const openWebui: AppGuide = {
   choice: "A private ChatGPT alternative for people who don’t mind some setup",
   reason:
     "Open WebUI feels like ChatGPT from the first message, puts answers from different companies’ models side by side and can run without sending your words to anyone. The answers are only as good as the model you connect.",
+  verdict: {
+    intro:
+      "Open WebUI is a chat window much like ChatGPT’s, with the choice of AI left to you. Connect a paid model from OpenAI, Anthropic or Google, or run one on your own computer and keep the conversation there. The app is free, but someone has to set it up and look after it.",
+    good: [
+      "**You decide who answers.** Pick a model for each chat, change it halfway through, or ask two at once and compare what they say. ChatGPT only offers OpenAI’s models.",
+      "**A private question can stay private.** With a model on your own computer and web search off, what you type never leaves it. That suits a health worry or a contract you’ve promised not to share. ChatGPT has no way to work like that.",
+      "**One setup can serve a whole home or team for free.** Everyone gets their own account and chats, with no fee for each person. Whoever runs it may be able to read those chats, so tell people first.",
+    ],
+    bad: [
+      "**You have to bring the AI yourself.** Either download a model, or open a developer account with a company such as OpenAI and pay for what you use. Paying for ChatGPT Plus doesn’t help, because ordinary chats here are billed separately. Web search and making pictures need their own setup after that.",
+      "**A small model gets more wrong.** If yours has to fit on a laptop, expect it to know less than ChatGPT. Ours wrote a confident museum label for a photo of space, with some of the science wrong. When the facts matter, check them or ask a stronger model.",
+      "**There’s no deep research and no phone app of its own.** ChatGPT can take a big question away and come back with a report drawn from many sources. Open WebUI has nothing like that built in. On a phone, you use the browser or an independent app such as Conduit, and the phone has to be able to reach the computer Open WebUI runs on.",
+    ],
+  },
   window: {
     src: "/store-preview/guides/open-webui/open-webui-picture.webp",
     width: 2880,
@@ -30,8 +44,8 @@ export const openWebui: AppGuide = {
   headline: "Does Open WebUI feel like ChatGPT?",
   body: "Yes, right away. Your chats are on the left, the conversation is in the middle and the message box is at the bottom. Open WebUI suggests what to ask next, reads answers aloud and names your chats for you. The difference is a small menu inside the message box. **You choose which AI answers**, and you can change your mind in the middle of a chat.",
   result:
-    "Open WebUI is at its best when you want a second opinion. **Send one question to two models and read the answers side by side**, even when the models come from different companies. ChatGPT only offers OpenAI’s own. Both apps can redo an answer and keep the earlier one.",
-  snag: "Someone has to look after it. Open WebUI’s settings run to more than twenty pages, and **you can’t chat until a model is connected**. If nobody in the house or office wants that job, ChatGPT is the kinder choice.",
+    "Open WebUI is at its best when you want a second opinion. Send one question to two models and read the answers side by side, even when the models come from different companies. ChatGPT only offers OpenAI’s own. Both apps can redo an answer and keep the earlier one.",
+  snag: "Someone has to look after it. Open WebUI’s settings run to more than twenty pages, and you can’t chat until a model is connected. If nobody in the house or office wants that job, ChatGPT is the kinder choice.",
   comparison: "Features",
   tradeoff:
     "Open WebUI covers most of what people do in ChatGPT every day, but more of it needs turning on. **Web search and image making are the two you’ll miss first**, because someone has to set each one up. Open WebUI has no built-in match for ChatGPT’s deep research, which reads many sources and writes a report. It has no phone app of its own either. You add it to the home screen from the browser, or connect an independent app such as Conduit. Both work as long as the phone can reach the computer Open WebUI runs on. Away from home, that usually takes a private connection such as Tailscale. In return you get the one thing ChatGPT doesn’t offer: a model on your own computer. The version in our Store leaves out searching your own documents, so get the original if you need that.",

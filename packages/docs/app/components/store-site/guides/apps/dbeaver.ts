@@ -13,6 +13,20 @@ export const dbeaver: AppGuide = {
   choice: "A free, open source app for almost any SQL database",
   reason:
     "DBeaver gives you diagrams, query plans and careful editing without a subscription, across more kinds of database than most people will ever meet. The price is a crowded window.",
+  verdict: {
+    intro:
+      "DBeaver is the app to have when you never know which database the next project will use. The free Community edition handles the daily work, and you can use it at your job without paying. You put up with a crowded window in return, and a few jobs cost extra.",
+    good: [
+      "**One app opens nearly every SQL database.** DBeaver connects to around a hundred kinds, so what you learn on PostgreSQL still helps when a client uses MySQL or Oracle. Unlike free TablePlus, it lets you open as many tabs as you like.",
+      "**It helps you understand a database for free.** DBeaver draws a map of the tables and the links between them. It can also list the steps of a query with the cost of each, for PostgreSQL, MySQL and Oracle but not SQL Server.",
+      "**It gives you a chance to catch a mistake.** Change a value and nothing reaches the database until you press Save. You can also read the SQL before it runs. Label your live database as Production on day one. New connections don’t ask before a change. Production ones do, and they wait for you to commit it.",
+    ],
+    bad: [
+      "**The screen is busy.** Toolbars and panels surround every query, and people complain about popups too. You can hide the parts you never use, but don’t expect it to feel as calm as TablePlus.",
+      "**A few jobs need a paid edition.** To open MongoDB or chart the answer to a query, you need Lite, at $113 a year. Checking whether two tables hold the same rows takes Enterprise, at $255. Free DBeaver can still show you how two databases are built differently. DataGrip’s single paid edition does all of this, so compare the two before you upgrade.",
+      "**DataGrip helps more while you write SQL.** Both apps suggest names and finish joins. DataGrip can also rename a column in every place that uses it, and DBeaver has no match for that. It matters most if SQL fills your day.",
+    ],
+  },
   window: {
     src: "/store-preview/guides/dbeaver/query-dbeaver.webp",
     width: 2880,
@@ -35,8 +49,8 @@ export const dbeaver: AppGuide = {
   headline: "How does DBeaver feel next to DataGrip and TablePlus?",
   body: "You’ll know your way around. Your databases are on the left, your SQL is on top and the answer is below. **DBeaver puts far more buttons around them**, so give yourself a day or two to learn which ones to ignore. If you chose TablePlus for its tidy window, this will be the hardest part of moving.",
   result:
-    "What you get in return is reach. **One free app opens almost any SQL database**, so a new job or client rarely means learning a new tool. Diagrams, query plans, imports and backups come with it.",
-  snag: "DataGrip does more to help you write and tidy SQL. It can rename a column everywhere it’s used. In DBeaver, even renaming a nickname inside one script is still a request. **Turning a query result into a chart and opening MongoDB both cost extra in DBeaver.** DataGrip and TablePlus include them. Free DBeaver does have a dashboard with ready-made charts of how some databases are running. To chart your own data there, you write a query.",
+    "What you get in return is reach. One free app opens almost any SQL database, so a new job or client rarely means learning a new tool. Diagrams, query plans, imports and backups come with it.",
+  snag: "DataGrip does more to help you write and tidy SQL. It can rename a column everywhere it’s used. In DBeaver, even renaming a nickname inside one script is still a request. Turning a query result into a chart and opening MongoDB both cost extra in DBeaver. DataGrip and TablePlus include them. Free DBeaver does have a dashboard with ready-made charts of how some databases are running. To chart your own data there, you write a query.",
   comparison: "Features",
   tradeoff:
     "DBeaver covers the daily jobs: writing queries, fixing rows, moving data in and out, and backing up. **The gaps are around the edges**: turning a result into a chart, MongoDB, and comparing the data in two tables. It can list how two databases differ in structure, but it won’t write the script that makes them match. If you need one of those often, compare prices before you upgrade. DataGrip has them all for $109 in the first year if you pay for it yourself, or $259 a year for a company seat. In DBeaver, comparing data takes the Enterprise edition, at $255 a year.",

@@ -12,6 +12,20 @@ export const ghostty: AppGuide = {
   choice: "A free, open-source Warp alternative for Mac and Linux",
   reason:
     "Ghostty is a good terminal that leaves you alone. There’s no account to create and nothing to buy, and it works well before you change a single setting.",
+  verdict: {
+    intro:
+      "Ghostty is a native terminal for Mac and Linux that gives you a prompt and very little else. It suits people who already know their commands and want tabs, panes and search without an AI agent beside them. Warp’s terminal is free too and its account is optional, so the choice is about how much help you want on screen.",
+    good: [
+      "**There’s almost nothing to set up.** You don’t make an account or pay for anything, and it works well before you change a setting. Tabs, panes and shortcuts follow your system’s habits, so there’s little to learn.",
+      "**It copes with long output.** Search lights up every match in a pane, and version 1.4 keeps five times as much old output as before. Hold Command on a Mac, or Ctrl on Linux, and triple-click to select everything one command printed.",
+      "**It can drop down over your other apps.** Give it a shortcut and Ghostty appears for a quick command, then hides again. That works on a Mac and some Linux desktops, but not on GNOME or X11.",
+    ],
+    bad: [
+      "**You’re on your own with commands.** Ghostty doesn’t suggest the rest as you type or write a command from a description. Warp does both, and lets you edit a long command like a paragraph.",
+      "**You change settings by editing text.** Each option has a name to look up before you can use it. A settings window is planned, but it isn’t here yet.",
+      "**It’s rougher on Linux, and there’s no Windows version.** Crashes and slow starts come up again and again in Linux users’ reports. Ghostty can’t reopen your tabs and panes there either, which it can do on a Mac.",
+    ],
+  },
   window: {
     src: "/store-preview/guides/warp/ghostty-output.webp",
     width: 2236,
@@ -33,7 +47,7 @@ export const ghostty: AppGuide = {
   body: "Ghostty is a window with your prompt in it. **If you’ve used the Terminal app on a Mac, you already know how to use it**, because tabs, panes and shortcuts follow the system’s habits. Warp moves your typing into a text box, keeps every command and its result together as a block, and has an AI agent close by.",
   result:
     "The quiet is the point. Some people left Warp over its growing focus on AI. In Ghostty, the only thing waiting for you is the prompt.",
-  snag: "Changing Ghostty is less friendly. **Its settings are a text file**, so you look up an option’s name before you can use it. A proper settings window is planned, but it isn’t here yet.",
+  snag: "Changing Ghostty is less friendly. Its settings are a text file, so you look up an option’s name before you can use it. A proper settings window is planned, but it isn’t here yet.",
   comparison: "Features: can Ghostty replace Warp?",
   tradeoff:
     "Ghostty covers everyday terminal work, with tabs, panes, search and themes. On a Mac and some Linux desktops, it can also drop down over other apps. **What you give up is help with the command itself.** Warp lets you edit a long command like a paragraph, suggests the rest as you type and can write one from a description. Ghostty lets you click to move within a command, and leaves the rest to your shell. On a Mac, a mod can write a command from a description, but you have to build Ghostty yourself to use it.",

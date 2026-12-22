@@ -13,6 +13,20 @@ export const t3: AppGuide = {
   choice: "A free, open-source Conductor alternative for any computer",
   reason:
     "T3 Code suits people who don’t want to settle on one agent or one computer. It runs on Mac, Windows and Linux, lets you change from Claude to Codex in the middle of a conversation, and follows you to an iPhone or an Android phone.",
+  verdict: {
+    intro:
+      "T3 Code is a free, open-source app that runs coding agents such as Claude Code, Codex and OpenCode in one window. You hand out tasks, get on with something else and answer the ones that come back to you, at your desk or from your phone.",
+    good: [
+      "**You aren’t tied to one agent.** You can move a conversation from Claude to Codex halfway through, as you can in Conductor. You can also send one request to several models at once, and each works in its own copy of the project.",
+      "**It works across your computers and phones.** It runs on Mac, Windows and Linux. From an iPhone, iPad or Android phone you can start a task, approve an agent’s next step and read its changes.",
+      "**It can take a job through to the merge.** Comment on the lines you don’t like, send them back to the agent, then open and merge the pull request in the same app. It works with GitLab, Bitbucket and Azure DevOps as well as GitHub.",
+    ],
+    bad: [
+      "**Your computer has to stay awake.** The agents run there, and your phone only controls them. T3 Code has no hosted computers of its own, so work stops unless you run it on another machine that stays on. Conductor sells hosted ones as Conductor Cloud, on a paid plan.",
+      "**The starting settings need a look.** Agents run commands and edit files without asking, the commit and pull request buttons are hidden, and finished copies of a project stay on your disk. You can change all three in the settings.",
+      "**It’s young, and it shows.** The first version came out in March 2026. Updates arrive every few days, and the public issue tracker is busy with bugs.",
+    ],
+  },
   window: {
     src: "/store-preview/guides/conductor/t3-thread.webp",
     width: 2880,
@@ -25,7 +39,7 @@ export const t3: AppGuide = {
   body: "T3 Code opens on one question: what should we build? **It starts from the conversation**, and keeps changed files, a terminal and a browser in panels you open when you want them. Conductor starts from the job. Each task gets its own workspace, with the changed files and the pull request beside the chat.",
   result:
     "The list on the left of T3 Code works like an inbox. A conversation moves out of the way while its agent is busy, then comes back to the top when it’s done or needs an answer.",
-  snag: "T3 Code is young, and it shows. **Its public issue tracker is busy with bugs**, and updates come every few days. It also hides its commit and pull request buttons until you turn them on in the settings, so the end of a job is less obvious than in Conductor.",
+  snag: "T3 Code is young, and it shows. Its public issue tracker is busy with bugs, and updates come every few days. It also hides its commit and pull request buttons until you turn them on in the settings, so the end of a job is less obvious than in Conductor.",
   comparison: "Features: can T3 Code replace Conductor?",
   tradeoff:
     "On your own computer, yes, for most people. T3 Code runs many agents side by side, as Conductor does, and adds Windows, Linux and Android. **What you give up is Conductor Cloud**, where agents keep going on a hosted computer after you close your laptop. T3 Code can only do that if you have another machine that stays on.",

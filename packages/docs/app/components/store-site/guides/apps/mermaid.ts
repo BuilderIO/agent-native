@@ -12,6 +12,22 @@ export const mermaid: AppGuide = {
   choice: "A free, open-source page that turns text into diagrams",
   reason:
     "Mermaid Live Editor is for diagrams that keep changing. **Edit a line of text and the whole picture rearranges itself.** Lucidchart is better when the layout itself matters, because you place every shape.",
+  verdict: {
+    intro:
+      "Mermaid Live Editor asks you to describe a diagram, not draw it. Each step is a line of text, and the picture beside it changes to match. If you’ve ever spent an afternoon nudging boxes into rows, **that’s a job you can stop doing**.",
+    good: [
+      "**It’s at its best showing who does what, and when.** List the messages in order and the layout takes care of itself. Numbered steps, notes and “either this or that” boxes take a short line each.",
+      "**You never face an empty page.** Buttons load a working sample of each kind of diagram, so you can swap in your own words. An AI assistant can write a first version too.",
+      "**Your diagram stays easy to update.** It’s a few lines of text, so you can keep it with the document it explains and fix it when something changes. GitHub draws it right on the page.",
+      "**Drawing and downloading pictures are free.** You don’t need an account, and the PNG and SVG files hold the diagram and nothing else. Lucidchart’s free plan stops at three diagrams.",
+    ],
+    bad: [
+      "**You give up control of the layout.** With a dozen steps and a few decisions, an ordinary flowchart sends lines on long loops. Lanes help, and you can type a row and column for a box, but you can’t drag the one that’s in the way.",
+      "**Nobody can work on it with you.** A link holds your diagram as it was when you shared it. Change a line and you have to send a new link.",
+      "**Your Lucidchart diagrams don’t come with you.** Mermaid Live Editor can’t open them, so you’d retype the ones you still change.",
+      "**There’s no PDF, and the SVG can be fussy.** Some people can’t open the SVG in other apps, though it opens in a browser. If you’re not sure what someone will open it with, send a PNG.",
+    ],
+  },
   window: {
     src: "/store-preview/guides/mermaid-review/sequence-mermaid.webp",
     width: 2880,

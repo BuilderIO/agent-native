@@ -12,6 +12,22 @@ export const excalidraw: AppGuide = {
   choice: "A free, open-source whiteboard with a hand-drawn look",
   reason:
     "Excalidraw is the quickest way to draw something with other people. **You send a link and they join, with no account.** Miro does more once a workshop needs votes and a timer.",
+  verdict: {
+    intro:
+      "Open Excalidraw and you’re drawing. There’s no sign-up page and no gallery to choose from, only a white page and a row of tools. Everything looks sketched by hand, including what your colleagues add beside you. **It’s made for working something out, not for presenting the answer.**",
+    good: [
+      "**The people you invite can draw too.** They open your link and a cursor with a name on it appears on the page. They don’t need an account or an app, and drawing together is free. One person says they’ve used it a lot for remote job interviews.",
+      "**You can rearrange as you think.** Drag a step somewhere else and its arrows come along. Colors, line styles and fonts stay out of sight until you select something.",
+      "**Typed text can give you a head start.** Paste in Mermaid text, perhaps from an AI assistant, and you get real shapes to move around. That works for flowcharts, sequences, Gantt charts and database tables.",
+      "**It keeps going when the internet doesn’t.** Once you’ve opened Excalidraw in a browser, you can reload it without a connection and carry on alone. Miro says it has no plans to work offline.",
+    ],
+    bad: [
+      "**A free drawing is only as safe as your browser.** Excalidraw keeps one there, and clearing your browser’s data can erase it. Save a file of anything you’d hate to redraw, or pay for Plus to get folders and online storage.",
+      "**A big session needs a referee.** Nothing in Excalidraw counts votes or keeps time, and everyone with the live link can change the drawing. If some people should only watch, you need Plus or a separate copy.",
+      "**It never looks finished.** You can straighten the lines and pick a plain font, but you can’t make one word bold. A customer or an auditor will still see a sketch.",
+      "**Moving in means redrawing.** Neither Miro nor Excalidraw offers a way to move a whole board over, and a picture saved from another app arrives as one flat image. Mermaid text is the exception.",
+    ],
+  },
   window: {
     src: "/store-preview/guides/excalidraw-review/board-excalidraw.webp",
     width: 2880,

@@ -12,6 +12,22 @@ export const graphviz: AppGuide = {
   choice: "A free, open-source page that arranges a map of connections for you",
   reason:
     "Graphviz Online is for untangling. **You list what connects to what, and it decides where everything goes.** OmniGraffle costs money because you can take over from there and finish the drawing by hand.",
+  verdict: {
+    intro:
+      "Graphviz Online helps when you know what connects to what, but not how to draw it. You type the connections, one to a line, and it finds a place for everything. The page is bare, with a text box, a drawing and a short menu. **You can’t drag anything in the drawing**, so you save effort but give up control.",
+    good: [
+      "**One list gives you several pictures.** Type in some airline routes, and one menu turns them into a circle of cities, then a loose network. The circle makes each city’s routes easier to follow, and the network pulls neighbors together.",
+      "**Your list can come from somewhere else.** If the names are already in a spreadsheet, you add arrows, quotation marks and a line above and below the list. One researcher has a statistics program write the text.",
+      "**The page’s address holds the whole map.** Copy it, and whoever opens it gets the same map, ready to change, with no account. Leave the Share button alone if the map is private, because it sends everything through two outside services.",
+      "**It’s free, and the engine is a good one.** OmniGraffle uses the same engine for its automatic layout, and buying that app for the Mac costs at least $149.99.",
+    ],
+    bad: [
+      "**A shape or label in the wrong place is hard to move.** Some layouts let you type a position for a shape, but you’ll be guessing at numbers. People have asked to drag things instead, and you still can’t.",
+      "**Flowcharts aren’t its strength.** We drew a plan with 13 steps. You could read it, but some lines took long loops and one ran through a heading. For steps people must follow, try Excalidraw.",
+      "**Nothing is saved for you.** The plain page always opens with its own example, so bookmark your map’s address or keep the text in a file.",
+      "**A very large map may not appear.** A few people have seen that happen. Installing Graphviz on your own computer might not help either, so try part of your list first.",
+    ],
+  },
   window: {
     src: "/store-preview/guides/graphviz-review/circle-graphviz.webp",
     width: 2880,
