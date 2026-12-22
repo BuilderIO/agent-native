@@ -1,5 +1,5 @@
 import type { Question } from "../store-comparison-questions";
-import type { GuideFeedback } from "./comparisons/types";
+import type { GuideData, GuideFeedback } from "./comparisons/types";
 
 // The shape of every comparison guide. Owners fill these in, the two templates
 // draw them. Data only: no JSX, no functions, no class names.
@@ -242,4 +242,12 @@ export type OutsideApp = {
   icon: string;
   href: string;
   action: string;
+};
+
+/** The pages one part of the guides adds to the lists in index.ts. */
+export type GuideGroup = {
+  originals: OriginalGuide[];
+  reviews: AppGuide[];
+  alternatives: AlternativesGuide[];
+  comparisons: GuideData[];
 };
