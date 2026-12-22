@@ -688,6 +688,7 @@ const messages = {
     all: "所有應用程式",
     get: "下載 Agent-Native",
     source: "檢視原始碼",
+    builtWith: "以 Agent-Native 打造",
     explore: "探索更多",
     open: "開啟 {{app}}",
     desktop: "桌面預覽版",

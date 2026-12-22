@@ -763,6 +763,7 @@ const enUS = {
     all: "All apps",
     get: "Download Agent-Native",
     source: "View source",
+    builtWith: "Built with Agent-Native",
     explore: "More to explore",
     open: "Open {{app}}",
     desktop: "Desktop preview",

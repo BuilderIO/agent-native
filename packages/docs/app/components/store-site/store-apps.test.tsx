@@ -326,6 +326,25 @@ it.each(["design", "clips"])(
   },
 );
 
+it("says which apps are built with Agent-Native", () => {
+  const labelled = apps.filter((app) => {
+    const { unmount } = render(
+      <MemoryRouter>
+        <AppDetail app={app} />
+      </MemoryRouter>,
+    );
+    const href = screen
+      .queryByRole("link", { name: "store.builtWith" })
+      ?.getAttribute("href");
+    unmount();
+    if (href) expect(href).toBe("/fr-fr/framework/");
+    return href;
+  });
+  expect(labelled.map(({ id }) => id).sort()).toEqual(
+    Object.keys(firstPartyNames).sort(),
+  );
+});
+
 it.each([true, false])(
   "hydrates localized app links with Store enabled=%s",
   async (enabled) => {

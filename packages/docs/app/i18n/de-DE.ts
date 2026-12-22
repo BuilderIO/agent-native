@@ -769,6 +769,7 @@ const deDE = {
     all: "Alle Apps",
     get: "Agent-Native herunterladen",
     source: "Quellcode ansehen",
+    builtWith: "Mit Agent-Native gebaut",
     explore: "Mehr entdecken",
     open: "{{app}} öffnen",
     desktop: "Desktop-Vorschau",

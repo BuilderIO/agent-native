@@ -751,6 +751,7 @@ const jaJP = {
     all: "すべてのアプリ",
     get: "Agent-Native をダウンロード",
     source: "ソースを見る",
+    builtWith: "Agent-Native で作られたアプリ",
     explore: "さらに見る",
     open: "{{app}} を開く",
     desktop: "デスクトッププレビュー",
