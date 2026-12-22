@@ -1,4 +1,4 @@
-import { type DbExec, type MigrationEntry } from "@agent-native/core/db";
+import type { DbExec, MigrationEntry } from "@agent-native/core/db";
 
 const dispatchTimestampColumns: Record<string, string[]> = {
   dispatch_destinations: ["created_at", "updated_at"],
@@ -372,6 +372,48 @@ export const dispatchMigrations: MigrationEntry[] = [
             AND s.org_id = g.org_id;
         END IF;
       END $$;
+    `,
+  },
+  {
+    version: 11,
+    name: "google-broker-grants-rate-and-audit",
+    sql: `
+      CREATE TABLE IF NOT EXISTS dispatch_google_broker_grants (
+          handle_hash text PRIMARY KEY,
+          owner_user_id text NOT NULL,
+          google_account_id text NOT NULL,
+          app_id text NOT NULL,
+          service text NOT NULL CHECK (service IN ('gmail', 'calendar', 'drive')),
+          created_at timestamptz NOT NULL DEFAULT statement_timestamp(),
+          revoked_at timestamptz
+        );
+      CREATE TABLE IF NOT EXISTS dispatch_google_broker_rate (
+          owner_user_id text NOT NULL,
+          app_id text NOT NULL,
+          bucket timestamptz NOT NULL,
+          request_count integer NOT NULL,
+          PRIMARY KEY (owner_user_id, app_id)
+        );
+      CREATE TABLE IF NOT EXISTS dispatch_google_broker_audit (
+          id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+          owner_user_id text NOT NULL,
+          app_id text NOT NULL,
+          service text NOT NULL,
+          operation text NOT NULL,
+          attempted_at timestamptz NOT NULL DEFAULT statement_timestamp()
+        );
+      CREATE INDEX IF NOT EXISTS dispatch_google_broker_grants_owner_idx
+          ON dispatch_google_broker_grants (owner_user_id, created_at DESC);
+    `,
+  },
+  {
+    version: 12,
+    name: "google-broker-grant-delivery",
+    sql: `
+      ALTER TABLE dispatch_google_broker_grants ADD COLUMN IF NOT EXISTS encrypted_handle text;
+        CREATE UNIQUE INDEX IF NOT EXISTS dispatch_google_broker_grants_delivery_idx
+          ON dispatch_google_broker_grants (owner_user_id, app_id, service)
+          WHERE revoked_at IS NULL AND encrypted_handle IS NOT NULL;
     `,
   },
 ];

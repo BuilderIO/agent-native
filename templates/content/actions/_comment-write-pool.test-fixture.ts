@@ -280,7 +280,9 @@ export function connectionPoolRegressionSuite(postgresUrl: string) {
         createdBy: OWNER,
       },
     ]);
-    await db.insert(schema.documentComments).values({
+    const { seedDocumentComments } =
+      await import("../server/lib/document-comment-mirror.test-fixture.js");
+    await seedDocumentComments({
       id: rootId,
       ownerEmail: OWNER,
       documentId,
@@ -697,11 +699,9 @@ export function connectionPoolRegressionSuite(postgresUrl: string) {
     "saves a top-level %s comment on the held connection",
     async (caller) => {
       const result = await add(caller);
-      const [saved] = await database
-        .getDb()
-        .select()
-        .from(database.schema.documentComments)
-        .where(eq(database.schema.documentComments.id, result.id));
+      const { storedComment } =
+        await import("../server/lib/document-comment-mirror.test-fixture.js");
+      const saved = await storedComment(result.id);
       expect(saved).toMatchObject({
         documentId,
         threadId: result.id,
@@ -728,11 +728,9 @@ export function connectionPoolRegressionSuite(postgresUrl: string) {
           { caller: "mcp", userEmail: WRITER },
         ),
       );
-      const [saved] = await database
-        .getDb()
-        .select()
-        .from(database.schema.documentComments)
-        .where(eq(database.schema.documentComments.id, result.id));
+      const { storedComment } =
+        await import("../server/lib/document-comment-mirror.test-fixture.js");
+      const saved = await storedComment(result.id);
       expect(saved).toMatchObject({
         documentId,
         threadId: rootId,
@@ -851,11 +849,11 @@ export function connectionPoolRegressionSuite(postgresUrl: string) {
         content: BODY,
         bodyRevision: 0,
       });
-      const comments = await database
-        .getDb()
-        .select()
-        .from(database.schema.documentComments)
-        .where(eq(database.schema.documentComments.documentId, documentId));
+      const { storedComments } =
+        await import("../server/lib/document-comment-mirror.test-fixture.js");
+      const comments = await storedComments(
+        (comment) => comment.documentId === documentId,
+      );
       expect(comments).toHaveLength(1);
     },
     TIMEOUT,
@@ -877,11 +875,11 @@ export function connectionPoolRegressionSuite(postgresUrl: string) {
         content: BODY,
         bodyRevision: 0,
       });
-      const comments = await database
-        .getDb()
-        .select()
-        .from(database.schema.documentComments)
-        .where(eq(database.schema.documentComments.documentId, documentId));
+      const { storedComments } =
+        await import("../server/lib/document-comment-mirror.test-fixture.js");
+      const comments = await storedComments(
+        (comment) => comment.documentId === documentId,
+      );
       expect(comments).toHaveLength(1);
       const receipts = await database
         .getDb()
@@ -935,6 +933,9 @@ export function connectionPoolRegressionSuite(postgresUrl: string) {
         ),
       );
       expect(applied.status).toBe("resolved");
+      const { storedComment } =
+        await import("../server/lib/document-comment-mirror.test-fixture.js");
+      expect((await storedComment(rootId))?.resolved).toBe(1);
       expect(await storedDocument()).toMatchObject({
         content: "Alpha changed. Beta two.",
         bodyRevision: 1,
@@ -943,16 +944,11 @@ export function connectionPoolRegressionSuite(postgresUrl: string) {
         undoRequest.run({ requestId }, { caller: "mcp", userEmail: WRITER }),
       );
       expect(undone.result?.undone).toBe(true);
+      expect((await storedComment(rootId))?.resolved).toBe(0);
       expect(await storedDocument()).toMatchObject({
         content: BODY,
         bodyRevision: 2,
       });
-      const [root] = await database
-        .getDb()
-        .select()
-        .from(database.schema.documentComments)
-        .where(eq(database.schema.documentComments.id, rootId));
-      expect(root!.resolved).toBe(0);
     },
     TIMEOUT,
   );

@@ -32,7 +32,8 @@
 
 import crypto from "node:crypto";
 
-import type { ActionRunContext } from "../../action.js";
+import type { ActionCaller, ActionRunContext } from "../../action.js";
+import { CredentialUseLedger } from "../../credentials/use-ledger.js";
 import { isServerlessRuntime } from "../../db/client.js";
 import { registerBackgroundJobStop } from "../../server/background-jobs.js";
 import { runWithRequestContext } from "../../server/request-context.js";
@@ -46,7 +47,9 @@ import {
   getSandboxExecutionInternal,
   listDueSandboxExecutions,
   renewSandboxExecutionLease,
+  type SandboxExecutionNetworkProtocol,
   type SandboxExecutionRow,
+  type SandboxOrgSharedReadPolicy,
 } from "./executions-store.js";
 
 export const SANDBOX_PROCESS_EXECUTION_PATH =
@@ -62,6 +65,9 @@ export interface SandboxExecutionRunInput {
   code: string;
   timeoutMs: number;
   context?: ActionRunContext;
+  /** Characters of each stream the execution keeps once it finishes. */
+  maxOutputChars?: number;
+  credentialLedger?: CredentialUseLedger;
 }
 
 export interface SandboxExecutionRunOutput {
@@ -70,6 +76,7 @@ export interface SandboxExecutionRunOutput {
   exitCode: number | null;
   timedOut: boolean;
   bridgeToolsUsed: string[];
+  stdoutTruncated?: boolean;
 }
 
 export interface SandboxExecutionRunner {
@@ -123,6 +130,9 @@ export interface EnqueueSandboxExecutionInput {
   orgId?: string | null;
   threadId?: string | null;
   allowedActionNames?: readonly string[];
+  caller?: ActionCaller | null;
+  networkProtocol?: SandboxExecutionNetworkProtocol | null;
+  credentialPolicy?: SandboxOrgSharedReadPolicy | null;
 }
 
 export interface EnqueueSandboxExecutionResult {
@@ -141,6 +151,9 @@ export async function enqueueSandboxExecution(
     timeoutMs: input.timeoutMs,
     maxOutputChars: input.maxOutputChars,
     allowedActionNames: input.allowedActionNames,
+    caller: input.caller ?? null,
+    networkProtocol: input.networkProtocol ?? null,
+    credentialPolicy: input.credentialPolicy ?? null,
   });
   let driveNote: string | undefined;
   try {
@@ -266,13 +279,25 @@ export async function processQueuedSandboxExecution(
   }, HEARTBEAT_INTERVAL_MS);
   (heartbeat as { unref?: () => void }).unref?.();
 
+  const policy = claimed.credentialPolicy;
+  const credentialLedger = policy
+    ? new CredentialUseLedger({
+        readsOnly: true,
+        orgCredentialsOnly: true,
+        bridgeTools: new Set(policy.bridgeTools),
+      })
+    : undefined;
   try {
     const context: ActionRunContext = {
-      caller: "tool",
+      caller: claimed.caller ?? "tool",
+      ...(claimed.networkProtocol === null
+        ? {}
+        : { networkProtocol: claimed.networkProtocol }),
       userEmail: claimed.owner,
       orgId: claimed.orgId,
       threadId: claimed.threadId ?? undefined,
       actionName: "run-code",
+      ...(policy ? { credentialScope: "org" as const } : {}),
     };
     const output = await runWithRequestContext(
       {
@@ -288,6 +313,8 @@ export async function processQueuedSandboxExecution(
           code: claimed.code,
           timeoutMs: claimed.timeoutMs,
           context,
+          maxOutputChars: claimed.maxOutputChars,
+          ...(credentialLedger ? { credentialLedger } : {}),
         }),
     );
     const finalStatus = output.timedOut
@@ -299,9 +326,11 @@ export async function processQueuedSandboxExecution(
       status: finalStatus,
       stdout: output.stdout,
       stderr: output.stderr,
+      ...(output.stdoutTruncated ? { stdoutTruncated: true } : {}),
       exitCode: output.exitCode,
       timedOut: output.timedOut,
       bridgeToolsUsed: output.bridgeToolsUsed,
+      ...(credentialLedger ? { credentialUses: credentialLedger.uses } : {}),
       error: output.timedOut
         ? `Execution exceeded its ${claimed.timeoutMs}ms background timeout and was terminated.`
         : null,
@@ -310,6 +339,7 @@ export async function processQueuedSandboxExecution(
   } catch (err) {
     await finalizeSandboxExecution(executionId, claimToken, {
       status: "failed",
+      ...(credentialLedger ? { credentialUses: credentialLedger.uses } : {}),
       error: `Sandbox executor error: ${err instanceof Error ? err.message : String(err)}`,
     });
     return { status: "completed", finalStatus: "failed" };

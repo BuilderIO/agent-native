@@ -28,6 +28,7 @@ import {
   getRequestOrgId,
   getRequestUserEmail,
 } from "../server/request-context.js";
+import { MCP_RESULT_VIEW_META_KEY } from "../shared/mcp-result-view.js";
 import { describeMcpError } from "./analytics.js";
 import {
   actionApprovalError,
@@ -38,6 +39,7 @@ import {
   getMcpDirectoryWidgetResourceUri,
   hasVerifiedMcpUserIdentity,
   MCP_ACTION_APPROVAL_INPUT_KEY,
+  MCP_ACTION_CONNECTION_INPUT_KEY,
   type MCPActionEntry,
   type MCPCallerIdentity,
   type MCPConfig,
@@ -73,19 +75,31 @@ import {
   redactEmbedText,
 } from "./embed-redaction.js";
 import {
+  canonicalJson,
   embedCredentialSources,
+  extractMcpConnectionRequiredFromError,
+  extractMcpConnectionRequiredFromResult,
+  isMcpActionConnectionState,
   type EmbedCredentialGuard,
   mcpActionErrorCode,
   redactEmbedCredentials,
+  resolveTrustedMcpConnectUrl,
   returnedResult,
   runMcpActionCallUnredacted,
+  sha256Base64Url,
   toJsonData,
   UnreadableResultError,
   type McpActionApprovalState,
   type McpActionCallContext,
+  type McpActionConnectionState,
+  type McpActionRequestState,
   type McpApprovalReview,
+  type McpConnectionRequiredDetails,
 } from "./execute-action-call.js";
+import { openedAppText } from "./opened-app-text.js";
 import { mcpResponseOutputCheck } from "./output-contract.js";
+import { resultViewAnswer } from "./result-view.js";
+import { isMcpScriptApprovalRequestState } from "./script-approvals.js";
 
 /**
  * The direct `tools/call` adapter's action branch, and the only caller of
@@ -102,6 +116,9 @@ export interface DirectActionCallScope {
   config: MCPConfig;
   actions: Record<string, ActionEntry>;
   advertisedActions: Record<string, ActionEntry>;
+  /** Served actions `tools/list` leaves out (`mcpTool: "search"`): callable
+   *  like listed ones, by name or through `call-tool`. */
+  unlistedActions: Record<string, ActionEntry>;
   /** False for an action whose input schema the request leaves out. */
   isAdvertisable: (name: string) => boolean;
   visibleActions: Record<string, ActionEntry>;
@@ -117,6 +134,12 @@ export interface DirectActionCallScope {
     review: McpApprovalReview,
     ctx: ServerContext,
   ) => Promise<InputRequiredResult | CallToolResult>;
+  requestMcpActionConnection?: (
+    name: string,
+    args: unknown,
+    connection: McpConnectionRequiredDetails,
+    ctx: ServerContext,
+  ) => Promise<InputRequiredResult | undefined>;
 }
 
 /** The analytics record of a call that failed. */
@@ -130,6 +153,7 @@ export function createDirectActionCall(scope: DirectActionCallScope) {
     config,
     actions,
     advertisedActions,
+    unlistedActions,
     isAdvertisable,
     visibleActions,
     fullCatalogRequested,
@@ -140,7 +164,9 @@ export function createDirectActionCall(scope: DirectActionCallScope) {
     acceptedContent,
     inputResponse,
     requestMcpActionApproval,
+    requestMcpActionConnection,
   } = scope;
+  const servedActions = { ...advertisedActions, ...unlistedActions };
 
   const writeChangeMarker = async (
     entry: ActionEntry,
@@ -156,9 +182,12 @@ export function createDirectActionCall(scope: DirectActionCallScope) {
         orgId: getRequestOrgId() ?? undefined,
       });
     } catch (error) {
-      console.warn(
-        `Could not write the action-change marker after an MCP tool call: ${describeThrownForLog(error)}`,
-      );
+      console.warn({
+        event: "action_change_marker_failed",
+        transport: "mcp",
+        action: name,
+        errorType: error instanceof Error ? error.name : typeof error,
+      });
     }
   };
   // What a call that ran has done, read when its result is checked; one
@@ -179,7 +208,7 @@ export function createDirectActionCall(scope: DirectActionCallScope) {
     fail: (failure: DirectActionCallFailure) => void,
   ) => {
     const { name, args, request, ctx } = call;
-    const callableActions = fullCatalogRequested ? actions : advertisedActions;
+    const callableActions = fullCatalogRequested ? actions : servedActions;
 
     // A directory profile may project results arbitrarily, so the derived
     // contract is advertised and enforced on app catalogs only. It compiles
@@ -267,6 +296,76 @@ export function createDirectActionCall(scope: DirectActionCallScope) {
       return actionError(err);
     }
 
+    const rawRequestState =
+      ctx.mcpReq.requestState<McpActionRequestState>() ?? undefined;
+    let resumedConnection: McpActionConnectionState | undefined;
+    if (isMcpActionConnectionState(rawRequestState)) {
+      const providerLabel =
+        typeof rawRequestState.provider === "string" &&
+        rawRequestState.provider.trim().length > 0
+          ? rawRequestState.provider.trim()
+          : "the provider";
+      let argsHash: string | undefined;
+      try {
+        // coercion-ok: a call that omits `arguments` passes no arguments, which is an empty object.
+        argsHash = await sha256Base64Url(canonicalJson(args ?? {}));
+      } catch {
+        // coercion-ok: non-JSON arguments fail state verification below rather than throwing past the error boundary.
+        argsHash = undefined;
+      }
+      if (
+        rawRequestState.actionName !== name ||
+        argsHash === undefined ||
+        rawRequestState.argumentsHash !== argsHash ||
+        !Number.isFinite(rawRequestState.expiresAt) ||
+        rawRequestState.expiresAt < Date.now() ||
+        typeof rawRequestState.provider !== "string" ||
+        rawRequestState.provider.trim().length === 0
+      ) {
+        return toolCallError({
+          errorType: "connection_required_invalid_state",
+          errorMessage: `Connection setup for ${name} is invalid, expired, or does not match this exact call. Do not retry automatically; ask the user to connect ${providerLabel} first.`,
+        });
+      }
+      const connectionReply = inputResponse(
+        ctx.mcpReq.inputResponses,
+        MCP_ACTION_CONNECTION_INPUT_KEY,
+      );
+      if (
+        connectionReply.kind !== "elicit" ||
+        connectionReply.action !== "accept"
+      ) {
+        const replyAction =
+          connectionReply.kind === "elicit"
+            ? connectionReply.action
+            : "incomplete";
+        const reasonText =
+          replyAction === "decline"
+            ? `the user declined to connect ${providerLabel}`
+            : replyAction === "cancel"
+              ? `connecting ${providerLabel} was cancelled`
+              : `connecting ${providerLabel} was not completed`;
+        return toolCallError({
+          errorType: `connection_required_${replyAction}`,
+          errorMessage: `${name} cannot run because ${reasonText}. Do not retry automatically; ask the user to connect ${providerLabel} before trying again.`,
+        });
+      }
+      resumedConnection = rawRequestState;
+    }
+
+    const connectionStillMissingError = (
+      connection: McpConnectionRequiredDetails,
+    ) => {
+      const trustedUrl = resolveTrustedMcpConnectUrl(
+        connection.connectUrl,
+        requestMeta,
+      );
+      return toolCallError({
+        errorType: "connection_required_still_unconnected",
+        errorMessage: `${name} cannot run because ${connection.provider} is still not connected.${trustedUrl ? ` Complete setup at ${trustedUrl}, then ask again.` : ""} Do not retry automatically.`,
+      });
+    };
+
     const outcome = await runMcpActionCallUnredacted(actionCallContext, {
       name,
       args,
@@ -283,7 +382,10 @@ export function createDirectActionCall(scope: DirectActionCallScope) {
       },
       approval: {
         state: () =>
-          ctx.mcpReq.requestState<McpActionApprovalState>() ?? undefined,
+          isMcpActionConnectionState(rawRequestState) ||
+          isMcpScriptApprovalRequestState(rawRequestState)
+            ? undefined
+            : rawRequestState,
         decision: () =>
           (
             acceptedContent(
@@ -349,6 +451,51 @@ export function createDirectActionCall(scope: DirectActionCallScope) {
           undefined,
         );
       }
+      const connectionRequired =
+        outcome.stage === "action" &&
+        !outcome.execution.evidence?.nestedWriteEntered
+          ? extractMcpConnectionRequiredFromError(outcome.error)
+          : undefined;
+      if (connectionRequired) {
+        if (resumedConnection) {
+          return connectionStillMissingError(connectionRequired);
+        }
+        try {
+          const elicited = await requestMcpActionConnection?.(
+            name,
+            args,
+            connectionRequired,
+            ctx,
+          );
+          if (elicited) return elicited;
+        } catch (err) {
+          return actionError(err);
+        }
+        const fallback = actionError(outcome.error);
+        const trustedUrl = resolveTrustedMcpConnectUrl(
+          connectionRequired.connectUrl,
+          requestMeta,
+        );
+        const firstBlock = fallback.content.at(0);
+        if (
+          trustedUrl &&
+          firstBlock &&
+          !firstBlock.text.includes(trustedUrl) &&
+          !firstBlock.text.includes(connectionRequired.connectUrl)
+        ) {
+          return {
+            ...fallback,
+            content: [
+              {
+                ...firstBlock,
+                text: `${firstBlock.text}\nConnect ${connectionRequired.provider}: ${trustedUrl}`,
+              },
+              ...fallback.content.slice(1),
+            ],
+          };
+        }
+        return fallback;
+      }
       return actionError(outcome.error);
     }
     if (outcome.status === "approval-required") {
@@ -394,6 +541,26 @@ export function createDirectActionCall(scope: DirectActionCallScope) {
     // action's value again. What it returned is classified before anything
     // can fail, and the response normalizes only the parts read there.
     const returned = returnedResult(outcome.result);
+    const returnedConnectionRequired =
+      !execution.evidence?.nestedWriteEntered && !returned.unread
+        ? extractMcpConnectionRequiredFromResult(returned.result)
+        : undefined;
+    if (returnedConnectionRequired) {
+      if (resumedConnection) {
+        return connectionStillMissingError(returnedConnectionRequired);
+      }
+      try {
+        const elicited = await requestMcpActionConnection?.(
+          name,
+          args,
+          returnedConnectionRequired,
+          ctx,
+        );
+        if (elicited) return elicited;
+      } catch (err) {
+        return actionError(err);
+      }
+    }
     const { upstream } = returned;
     let stage: "normalize" | "respond" = "normalize";
     let guardSoFar: EmbedCredentialGuard | undefined;
@@ -444,6 +611,9 @@ export function createDirectActionCall(scope: DirectActionCallScope) {
       const projectedRawResult = project(rawResult);
       const projectedResultForClient = project(resultForClient);
       const appResource = { unresolved: false };
+      const resultView = directoryCatalog
+        ? undefined
+        : entry.mcpApp?.resource?.resultView;
       const mcpAppResourceCandidate =
         requestMeta?.inlineMcpApps &&
         mcpAppWidgetsEnabledForIdentity(config, effectiveIdentity)
@@ -470,6 +640,7 @@ export function createDirectActionCall(scope: DirectActionCallScope) {
       >;
       if (
         !mcpResultIsError &&
+        !resultView &&
         mcpAppResourceCandidate &&
         getRequestContext()?.requestOrigin &&
         hasVerifiedMcpUserIdentity(effectiveIdentity) &&
@@ -575,9 +746,10 @@ export function createDirectActionCall(scope: DirectActionCallScope) {
       const rawResultForClient = fullAppEmbed
         ? fullAppEmbedResult
         : entry.mcpApp?.resource !== undefined &&
+            !resultView &&
             (!directoryWidget || suppressDirectoryWidget)
           ? withoutMcpAppEmbedTicket(projectedRawResult)
-          : mcpAppResourceCandidate
+          : mcpAppResourceCandidate && !resultView
             ? await withServerMintedMcpAppEmbedStart(
                 projectedRawResult,
                 requestMeta,
@@ -607,11 +779,12 @@ export function createDirectActionCall(scope: DirectActionCallScope) {
             typeof metadataObject(actionResultForClient).embedStartUrl ===
               "string")) &&
         !mcpResultIsError &&
-        embedHasContent
+        (embedHasContent || resultView)
           ? mcpAppResourceCandidate
           : null;
       const embedProducedNothing =
         !!mcpAppResourceCandidate &&
+        !resultView &&
         !missingWidgetCapability &&
         !mcpResultIsError &&
         !embedHasContent;
@@ -623,13 +796,14 @@ export function createDirectActionCall(scope: DirectActionCallScope) {
         (noWidgetOpened && fullAppOrigin !== "none" && !mcpAppResource);
       const fullAppOptedOut =
         metadataObject(projectedRawResult).embed === false;
-      const mcpAppOpenLinkMeta = mcpAppResource
-        ? mcpAppEmbedOpenLinkMeta(
-            actionResultForClient,
-            mcpAppResource,
-            requestMeta,
-          )
-        : {};
+      const mcpAppOpenLinkMeta =
+        mcpAppResource && !resultView
+          ? mcpAppEmbedOpenLinkMeta(
+              actionResultForClient,
+              mcpAppResource,
+              requestMeta,
+            )
+          : {};
       const toolUiMeta = metadataObject((entry.tool as any)._meta?.ui);
       const toolVisibility = entry.mcpApp?.visibility ?? toolUiMeta.visibility;
       const isAppOnlyVisibility =
@@ -666,18 +840,14 @@ export function createDirectActionCall(scope: DirectActionCallScope) {
                 args,
                 result: { ...record, embed: false },
               });
-              if (
-                linked?.url &&
-                linked.url !== HIDDEN_EMBED_URL &&
-                !isEmbedStartUrl(linked.url)
-              )
-                return linked;
+              const isOffered = (value: unknown): value is string =>
+                typeof value === "string" &&
+                value.trim().length > 0 &&
+                value !== HIDDEN_EMBED_URL &&
+                !isEmbedStartUrl(value);
+              if (linked && isOffered(linked.url)) return linked;
               const url = [record.deepLinkUrl, record.url, record.path].find(
-                (value): value is string =>
-                  typeof value === "string" &&
-                  value.trim().length > 0 &&
-                  value !== HIDDEN_EMBED_URL &&
-                  !isEmbedStartUrl(value),
+                isOffered,
               );
               return {
                 url: url ?? `${requestMeta?.basePath ?? ""}/`,
@@ -697,18 +867,39 @@ export function createDirectActionCall(scope: DirectActionCallScope) {
         ...handoffMeta,
       };
       const guard = produced(block?.text, responseMeta);
+      const opensFullApp =
+        mcpAppResource &&
+        metadataObject(projectedRawResult).embed === true &&
+        "agent-native/embedStart" in responseMeta;
+      const serverOpenLink = responseMeta["agent-native/openLink"];
+      const validatedWebUrl = metadataObject(serverOpenLink).webUrl;
       // Text and `structuredContent` read `visible`, the result without its
       // images, redacted against the whole call. Images are checked whole
       // with the rest of the response. Only the embed start in `_meta` comes
       // from the unredacted result. A field that held an embed URL stays,
       // masked, which an opted-in action's contract may require.
       const visible = redactEmbedCredentials(actionResultForClient, guard);
+      if (opensFullApp) {
+        delete metadataObject(visible).openLink;
+        if (typeof validatedWebUrl === "string") {
+          const checked = metadataObject(
+            redactEmbedCredentials({ openLink: serverOpenLink }, guard),
+          );
+          if (metadataObject(checked.openLink).webUrl !== validatedWebUrl) {
+            delete responseMeta["agent-native/openLink"];
+          }
+        }
+      }
       const textResultForClient =
         returned.text !== undefined ? projectedResultForClient : visible;
+      // What the model reads must not depend on a result view.
+      const sessionView = resultView ? null : mcpAppResource;
       const wantsStructuredResult =
         (returnsQueryPayload(entry) ||
           entry.mcpApp?.structuredContent === true ||
-          (!mcpResultIsError && entry.mcpApp?.resource !== undefined)) &&
+          (!mcpResultIsError &&
+            entry.mcpApp?.resource !== undefined &&
+            !resultView)) &&
         visible &&
         typeof visible === "object";
       const contracted = () =>
@@ -719,7 +910,7 @@ export function createDirectActionCall(scope: DirectActionCallScope) {
         ? checkOutput && !mcpResultIsError && !embedProducedNothing
           ? checkOutput(contracted, { actionName: name, effect })
           : contracted()
-        : mcpAppResource
+        : sessionView
           ? mcpAppStructuredContent(visible, responseMeta)
           : isAppOnlyVisibility &&
               visible &&
@@ -733,7 +924,8 @@ export function createDirectActionCall(scope: DirectActionCallScope) {
         entry.tool.parameters,
         entry.readOnly === true,
       );
-      const text = mcpAppResource
+      const openedAppUrl = metadataObject(structuredContent?.openLink).webUrl;
+      const text = sessionView
         ? conciseMcpAppToolText(
             name,
             textResultForClient,
@@ -756,13 +948,35 @@ export function createDirectActionCall(scope: DirectActionCallScope) {
             embedProducedNothing && isWrite
               ? `${name} completed; its change was saved, but it produced no widget content.`
               : fullAppNotOpened
-                ? `${name} completed${isWrite ? "; its change was saved" : ""}, but ${fullAppOptedOut ? "it opens as a link, not here" : "its app could not open here"}. Use the link to open it. ${text}`
+                ? `${name} completed${isWrite ? "; its change was saved" : ""}, but ${fullAppOptedOut ? "it opens as a link, not here" : "its app could not open here"}. ${block ? "Use the link to open it." : "There is no link to open it with."} ${text}`
                 : upstream === "unknown"
                   ? `${upstreamStatusText(name, upstream)} ${text}`
-                  : text,
+                  : opensFullApp
+                    ? openedAppText(
+                        text === `${name} completed.` ? "" : text,
+                        typeof validatedWebUrl === "string" &&
+                          openedAppUrl === validatedWebUrl,
+                        requestMeta?.clientName,
+                      )
+                    : text,
         },
       ];
       if (block) content.push(block);
+      // Added after the text and structured content, which read `responseMeta`.
+      if (resultView && mcpAppResource) {
+        try {
+          const answer = await resultViewAnswer(
+            resultView,
+            { args: callArgs(), result: actionResultForClient },
+            guard,
+          );
+          if (answer) responseMeta[MCP_RESULT_VIEW_META_KEY] = answer;
+        } catch (error) {
+          console.warn(
+            `[mcp] ${name} completed, but its view got no answer to draw: ${describeThrownForLog(error)}`,
+          );
+        }
+      }
       const assembled = {
         content,
         ...(mcpResultIsError || embedProducedNothing || fullAppNotOpened

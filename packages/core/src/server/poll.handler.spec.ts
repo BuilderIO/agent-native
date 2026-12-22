@@ -22,6 +22,7 @@ vi.mock("h3", () => ({
 }));
 
 vi.mock("../db/client.js", () => ({
+  getEnclosingTransactionDbExec: () => undefined,
   getDbExec: () => ({ execute: mockExecute }),
   isProductionServerlessFunctionRuntime:
     mockIsProductionServerlessFunctionRuntime,
@@ -29,6 +30,7 @@ vi.mock("../db/client.js", () => ({
 
 vi.mock("../db/migration-policy.js", () => ({
   appMigratesAtRelease: mockAppMigratesAtRelease,
+  releaseOwnedSchemaRuntime: () => null,
   schemaEnsureSkipRequested: () => false,
 }));
 

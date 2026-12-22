@@ -99,12 +99,7 @@ Jede Agent-Native-App stellt eine kanonische MCP-URL bereit:
 https://<your-app>.agent-native.com/mcp
 ```
 
-Öffnen Sie in der App **Settings → Connections → Integrations** und suchen Sie nach dem Ihnen
-bekannten Hostnamen: Claude, Claude Cowork, Claude Code, Anthropic, ChatGPT,
-OpenAI, Codex, Grok oder xAI. Das einzige Ergebnis für externe Hosts öffnet
-**Settings → MCP server** und wählt die passendste Anleitung aus. Kopieren Sie die
-**MCP server URL** und fügen Sie sie in den KI-Host ein. Die URL ist die
-Basis-URL der bereitgestellten App plus `/mcp`.
+Öffne in der App **Settings → MCP server** und wähle deinen Client. Kopiere die **MCP server URL** und füge sie im Client ein. Die URL besteht aus der Basisadresse der App und `/mcp`.
 
 Für arbeitsplatz- oder app-übergreifendes Arbeiten verwenden Sie Dispatch:
 
@@ -152,14 +147,13 @@ Verwenden Sie **Settings → MCP server** als Startpunkt in der App oder öffnen
 
 ### Claude und ChatGPT OAuth {#oauth}
 
-Claude / Claude Desktop: **Zu Claude hinzufügen** öffnet **Customize →
-Connectors** mit dem Dialog **Add custom connector**, in dem App-Name und
-MCP-URL bereits eingetragen sind. Wählen Sie **Add**, melden Sie sich mit Ihrem
-Agent-Native-Konto an, genehmigen Sie die MCP-Bereiche und aktivieren Sie den
-Connector in einem Chat. Claude Code verwendet dieselbe URL: Führen Sie
-`claude mcp add --transport http --scope user <server-name> <mcp-url>` aus,
-damit der Server in jedem Projekt verfügbar ist, führen Sie dann `/mcp` aus und
-wählen Sie **Authenticate**.
+Claude und Claude Desktop: **Zu Claude hinzufügen** öffnet **Customize → Connectors**. Wenn das Formular leer ist, füge einen benutzerdefinierten Connector mit dem App-Namen und der MCP-URL hinzu. Melde dich bei Agent-Native an, erlaube den Zugriff und aktiviere den Connector in einem Chat.
+
+Claude Code: Führe den folgenden Befehl aus und prüfe die Registrierung im selben Terminal mit `claude mcp get <server-name>`. Öffne eine neue Sitzung, rufe `/mcp` auf und wähle **Authenticate**.
+
+```bash
+claude mcp add --transport http --scope user <server-name> <mcp-url>
+```
 
 ChatGPT: Benutzerdefinierte MCP-Apps benötigen einen unterstützten ChatGPT-Web-
 Arbeitsbereich. Wenn Sie Zugriff haben, öffnen Sie **Settings → Apps → Advanced
@@ -310,7 +304,7 @@ Die Verbindung ist **pro Benutzer, bereichsbezogen und widerrufbar**. Im OAuth-P
 
 Die Aktualisierung zur OAuth-Eigentümerbindung erfordert für jede bestehende OAuth-Verbindung eine [einmalige erneute Verbindung](/docs/external-agents#reconnect). Alte OAuth-Zugriffstoken werden nach der Einführung abgelehnt. Ungebundene bisherige Aktualisierungstoken liefern `invalid_grant`, und für noch ausstehende alte Autorisierungscodes muss der Zustimmungsablauf neu gestartet werden. Neu ausgestellte Zugriffstoken nutzen die konfigurierte Gültigkeitsdauer und die laufenden Mitgliedschaftsprüfungen. Bisherige `mcp-connect`-Zugangsdaten im A2A-Format und appübergreifende A2A-Token bleiben durch diese Umstellung unverändert. Verbindungen mit alten Connect-Token im OAuth-Format müssen ebenfalls erneut hergestellt werden.
 
-Sobald die Verbindung hergestellt ist, sollte die Authentifizierung langfristig bestehen bleiben – Zugriffstokens sind standardmäßig 30 Tage gültig (Überschreibung durch `MCP_OAUTH_ACCESS_TOKEN_TTL` auf dem Server, z. B. `7d` oder `12h`) und Erneuerungsfreigaben haben kein festes Ablaufdatum, sodass zufällige 401-Fehler selten sein sollten. Wenn einer auftritt, verwenden Sie den einfachen Befehl zum erneuten Verbinden, anstatt eine Neuinstallation durchzuführen:
+Sobald die Verbindung hergestellt ist, sollte die Authentifizierung langfristig bestehen bleiben – Zugriffstokens sind standardmäßig 365 Tage gültig (Überschreibung durch `MCP_OAUTH_ACCESS_TOKEN_TTL` auf dem Server, z. B. `7d` oder `12h`) und Erneuerungsfreigaben haben kein festes Ablaufdatum, sodass zufällige 401-Fehler selten sein sollten. Wenn einer auftritt, verwenden Sie den einfachen Befehl zum erneuten Verbinden, anstatt eine Neuinstallation durchzuführen:
 
 ```bash
 npx -y @agent-native/core@latest reconnect https://plan.agent-native.com --client codex

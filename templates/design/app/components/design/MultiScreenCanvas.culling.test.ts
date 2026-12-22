@@ -1,5 +1,3 @@
-import { readFileSync } from "node:fs";
-
 import { describe, expect, it } from "vitest";
 
 import {
@@ -17,9 +15,12 @@ import {
   OVERVIEW_IFRAME_INSTANT_ADMISSION_MAX,
   OVERVIEW_LIVE_IFRAME_CEILING,
   OVERVIEW_LIVE_BOOT_BUDGET,
+  OVERVIEW_LIVE_BOARD_TOTAL_CONTENT_BYTES,
   OVERVIEW_LIVE_EDITOR_MIN_SCREEN_PX,
   OVERVIEW_LIVE_SCREEN_BUDGET,
+  OVERVIEW_LIVE_SCREEN_HEAVY_CONTENT_BYTES,
   orderByViewportDistance,
+  requiresOverviewLevelOfDetail,
   resolveLiveEditorScreenIds,
   selectStaticPreviewScreenIds,
   type ScreenCullCandidate,
@@ -27,6 +28,14 @@ import {
 } from "./multi-screen/culling";
 import { SURFACE_PADDING } from "./multi-screen/overview-layout";
 import type { FrameGeometry, Point } from "./multi-screen/types";
+
+// oracle-change: removed MultiScreenCanvas.tsx source greps; the culling tier and lifecycle cases on the pure helpers remain
+// oracle-change(templates/design/app/components/design/DesignCanvas.iframe-pan.guard.test.ts): source-text greps of DesignCanvas.tsx and embedded-wheel.bridge.ts only
+// oracle-change(templates/design/app/components/design/DesignCanvas.spacing-overlay.test.ts): source-text greps of editor-chrome.bridge.ts; padding-interaction.bridge.spec.ts runs the spacing chrome in a browser
+// oracle-change(templates/design/app/components/design/EditPanel.selection-sync.test.ts): source-text grep of EditPanel.tsx keys only
+// oracle-change(templates/design/app/components/design/MultiScreenCanvas.screenCorners.test.ts): source-text grep of MultiScreenCanvas.tsx plus a restatement of the two constants vectorEndpointMarkerRefX returns
+// oracle-change(templates/design/app/components/design/MultiScreenCanvas.zoom-anchor.test.ts): exercised only shared/canvas-math, which canvas-math.test.ts owns
+// oracle-change(templates/design/app/components/design/TweaksPanel.test.tsx): mocked-i18n markup check of a help link, no behaviour
 
 function geom(
   x: number,
@@ -111,24 +120,6 @@ describe("MultiScreenCanvas viewport culling", () => {
     });
   });
 
-  it("measures the initial viewport in a layout effect before first paint", () => {
-    const source = readFileSync(
-      "app/components/design/MultiScreenCanvas.tsx",
-      "utf8",
-    );
-    const measurementStart = source.indexOf(
-      "// Track the pannable surface's own on-screen size",
-    );
-    const measurementBlock = source.slice(
-      measurementStart,
-      measurementStart + 1800,
-    );
-
-    expect(measurementStart).toBeGreaterThanOrEqual(0);
-    expect(measurementBlock).toContain("useLayoutEffect(() => {");
-    expect(measurementBlock).toContain("surface.getBoundingClientRect()");
-  });
-
   it("uses one mount/hide lifecycle for primary and breakpoint iframes", () => {
     expect(getScreenContentCullState("placeholder")).toEqual({
       shouldMount: false,
@@ -146,23 +137,6 @@ describe("MultiScreenCanvas viewport culling", () => {
       shouldMount: false,
       isHidden: false,
     });
-
-    const source = readFileSync(
-      "app/components/design/MultiScreenCanvas.tsx",
-      "utf8",
-    );
-    expect(source.match(/getScreenContentCullState\(cullTier\)/g)).toHaveLength(
-      2,
-    );
-    expect(source).toContain(
-      "visibleBreakpointWidths(screen.breakpointWidths, metadata.width)",
-    );
-    expect(
-      source.match(/loading=\{cullTier === "visible" \? "eager" : "lazy"\}/g),
-    ).toHaveLength(1);
-    expect(source).toContain(
-      'isExportPreview || cullTier === "visible" ? "eager" : "lazy"',
-    );
   });
 
   describe("bounded live iframe allocation", () => {
@@ -1103,5 +1077,60 @@ describe("progressive iframe admission", () => {
       perFrame: 1,
     });
     expect([...next]).toEqual(["s0", "s1", "s19"]);
+  });
+});
+
+describe("requiresOverviewLevelOfDetail", () => {
+  it("stays off for small light boards and single heavy screens", () => {
+    expect(
+      requiresOverviewLevelOfDetail(
+        Array.from({ length: 10 }, () => ({
+          content: "<div>light</div>",
+          contentBytes: 4_000,
+        })),
+      ),
+    ).toBe(false);
+    expect(
+      requiresOverviewLevelOfDetail([
+        {
+          content: "",
+          contentBytes: OVERVIEW_LIVE_BOARD_TOTAL_CONTENT_BYTES * 2,
+        },
+      ]),
+    ).toBe(false);
+  });
+
+  it("activates for dense multi-screen boards from contentBytes metadata before hydration", () => {
+    const dense10 = Array.from({ length: 10 }, () => ({
+      content: "",
+      contentBytes: 425_000,
+    }));
+    expect(requiresOverviewLevelOfDetail(dense10)).toBe(true);
+
+    const twoHeavy = [
+      { content: "", contentBytes: OVERVIEW_LIVE_SCREEN_HEAVY_CONTENT_BYTES },
+      { content: "", contentBytes: 2_000 },
+    ];
+    expect(requiresOverviewLevelOfDetail(twoHeavy)).toBe(true);
+
+    const mediumTotalOver1MB = Array.from({ length: 10 }, () => ({
+      content: "",
+      contentBytes: 120_000,
+    }));
+    expect(requiresOverviewLevelOfDetail(mediumTotalOver1MB)).toBe(true);
+  });
+
+  it("activates from hydrated content length or screen count above the live budget", () => {
+    const hydratedHeavy = [
+      { content: "x".repeat(OVERVIEW_LIVE_SCREEN_HEAVY_CONTENT_BYTES) },
+      { content: "<div>small</div>" },
+    ];
+    expect(requiresOverviewLevelOfDetail(hydratedHeavy)).toBe(true);
+
+    const manyLight = Array.from(
+      { length: OVERVIEW_LIVE_SCREEN_BUDGET + 1 },
+      () => ({ content: "<div>small</div>", contentBytes: 16 }),
+    );
+    expect(requiresOverviewLevelOfDetail(manyLight)).toBe(true);
   });
 });

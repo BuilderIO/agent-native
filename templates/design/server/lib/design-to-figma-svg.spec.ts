@@ -757,6 +757,13 @@ describe("safeFigmaSvgFilename", () => {
   it("falls back to 'design' for an empty/undefined title", () => {
     expect(safeFigmaSvgFilename(undefined)).toMatch(/^design-figma-\d+\.svg$/);
   });
+
+  it("keeps non-Latin titles instead of reducing them to dashes", () => {
+    expect(safeFigmaSvgFilename("ダッシュボード 設計")).toMatch(
+      /^ダッシュボード-設計-figma-\d+\.svg$/,
+    );
+    expect(safeFigmaSvgFilename("!!!")).toMatch(/^design-figma-\d+\.svg$/);
+  });
 });
 
 describe("buildFillLayersFromComputedStyle", () => {

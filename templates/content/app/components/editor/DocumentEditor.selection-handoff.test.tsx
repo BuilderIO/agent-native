@@ -2,8 +2,8 @@
 
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { Editor } from "@tiptap/core";
-import { TextSelection } from "@tiptap/pm/state";
-import { act, createElement } from "react";
+import { AllSelection, TextSelection } from "@tiptap/pm/state";
+import { act, createElement, type ReactNode } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { MemoryRouter } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -22,6 +22,10 @@ vi.mock("@tiptap/react", async (importOriginal) => {
     },
   };
 });
+vi.mock("@tiptap/react/menus", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@tiptap/react/menus")>()),
+  BubbleMenu: ({ children }: { children?: ReactNode }) => children,
+}));
 vi.mock("@agent-native/core/client/i18n", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@agent-native/core/client/i18n")>()),
   useT: () => (key: string) => key,
@@ -114,6 +118,7 @@ describe("DocumentEditor selection handoff", () => {
     onInitialSelectionApplied?: (
       selection: VisualEditorInitialSelection,
     ) => void,
+    onSuggestEdit?: (selection: VisualEditorSelectionSnapshot | null) => void,
   ) {
     await act(async () => {
       root.render(
@@ -137,6 +142,7 @@ describe("DocumentEditor selection handoff", () => {
                 initialSelection,
                 onInitialSelectionApplied,
                 onSelectionControllerChange,
+                onSuggestEdit,
               }),
             ),
           ),
@@ -290,6 +296,108 @@ describe("DocumentEditor selection handoff", () => {
     expect(shouldResumeSelectedSuggestionFromPageActions(null)).toBe(true);
   });
 
+  it("never reopens a selected suggestion from the selection toolbar", () => {
+    expect(shouldResumeSelectedSuggestionFromPageActions(null, true)).toBe(
+      false,
+    );
+  });
+
+  it("starts Suggesting mode on the range selected when Suggest edit is pressed", async () => {
+    const onSuggestEdit =
+      vi.fn<(selection: VisualEditorSelectionSnapshot | null) => void>();
+    const suggestEditButton = () =>
+      container.querySelector<HTMLButtonElement>(
+        'button[aria-label="editor.suggestEdit"]',
+      );
+    await render(
+      "canonical",
+      vi.fn(),
+      null,
+      "document-a",
+      undefined,
+      onSuggestEdit,
+    );
+    const canonical = captured.editor;
+    if (!canonical) throw new Error("The editor didn't mount.");
+    act(() => {
+      canonical.view.dispatch(
+        canonical.state.tr.setSelection(
+          TextSelection.create(canonical.state.doc, 11, 7),
+        ),
+      );
+      canonical.view.focus();
+    });
+
+    const button = suggestEditButton();
+    if (!button) throw new Error("Suggest edit isn't in the toolbar.");
+    act(() => {
+      button.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true }));
+    });
+    expect(onSuggestEdit).toHaveBeenCalledOnce();
+    const snapshot = onSuggestEdit.mock.calls[0]?.[0] ?? null;
+    expect(snapshot).toMatchObject({ anchor: 11, head: 7 });
+
+    await render(
+      "suggesting",
+      vi.fn(),
+      snapshot,
+      "document-a",
+      undefined,
+      onSuggestEdit,
+    );
+    expect(captured.editor?.state.selection.from).toBe(7);
+    expect(captured.editor?.state.selection.to).toBe(11);
+    expect(suggestEditButton()).toBeNull();
+  });
+
+  it("passes a select-all on as the page's text when Suggest edit is pressed", async () => {
+    const onSuggestEdit =
+      vi.fn<(selection: VisualEditorSelectionSnapshot | null) => void>();
+    await render(
+      "canonical",
+      vi.fn(),
+      null,
+      "document-a",
+      undefined,
+      onSuggestEdit,
+    );
+    const canonical = captured.editor;
+    if (!canonical) throw new Error("The editor didn't mount.");
+    act(() => {
+      canonical.view.focus();
+      canonical.view.dispatch(
+        canonical.state.tr.setSelection(new AllSelection(canonical.state.doc)),
+      );
+    });
+    expect(canonical.state.selection).toBeInstanceOf(AllSelection);
+
+    const button = container.querySelector<HTMLButtonElement>(
+      'button[aria-label="editor.suggestEdit"]',
+    );
+    if (!button) throw new Error("Suggest edit isn't in the toolbar.");
+    act(() => {
+      button.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true }));
+    });
+    const snapshot = onSuggestEdit.mock.calls[0]?.[0] ?? null;
+    if (!snapshot) throw new Error("Suggest edit passed on no selection.");
+
+    await render(
+      "suggesting",
+      vi.fn(),
+      snapshot,
+      "document-a",
+      undefined,
+      onSuggestEdit,
+    );
+    const suggesting = captured.editor;
+    if (!suggesting) throw new Error("The suggesting editor didn't mount.");
+    const { doc, selection } = suggesting.state;
+    expect(selection).toBeInstanceOf(TextSelection);
+    expect(selection.empty).toBe(false);
+    expect(doc.textBetween(0, selection.from)).toBe("");
+    expect(doc.textBetween(selection.to, doc.content.size)).toBe("");
+  });
+
   it("clears a remembered selection when the reused editor changes documents", async () => {
     let controller: VisualEditorSelectionController | null = null;
     const onSelectionControllerChange = (
@@ -322,6 +430,83 @@ describe("DocumentEditor selection handoff", () => {
     toolbar.remove();
   });
 
+  it("puts focus back in the editor at the selection it kept, unless the editor is read-only", async () => {
+    const controllers: (VisualEditorSelectionController | null)[] = [];
+    await render("canonical", (next) => {
+      controllers.push(next);
+    });
+    const controller = controllers.pop();
+    const editor = captured.editor;
+    if (!controller || !editor) throw new Error("The editor didn't mount");
+    act(() => {
+      editor.commands.setTextSelection({ from: 7, to: 11 });
+    });
+    const elsewhere = document.createElement("button");
+    document.body.append(elsewhere);
+    elsewhere.focus();
+
+    expect(controller.focus()).toBe(true);
+    expect(editor.isFocused).toBe(true);
+    expect(editor.state.selection.from).toBe(7);
+    expect(editor.state.selection.to).toBe(11);
+
+    elsewhere.focus();
+    act(() => {
+      editor.setEditable(false);
+    });
+    expect(controller.focus()).toBe(false);
+    expect(document.activeElement).toBe(elsewhere);
+    act(() => {
+      editor.setEditable(true);
+    });
+    elsewhere.remove();
+  });
+
+  it("puts focus back at the words the caret was between after the page's text changed", async () => {
+    const controllers: (VisualEditorSelectionController | null)[] = [];
+    await render("canonical", (next) => {
+      controllers.push(next);
+    });
+    const controller = controllers.pop();
+    const editor = captured.editor;
+    if (!controller || !editor) throw new Error("The editor didn't mount");
+    const elsewhere = document.createElement("button");
+    document.body.append(elsewhere);
+    elsewhere.focus();
+    expect(controller.captureTextSelection()).toBeNull();
+
+    act(() => {
+      editor.commands.setTextSelection(14);
+      editor.view.focus();
+    });
+    const kept = controller.captureTextSelection();
+    expect(kept).not.toBeNull();
+    elsewhere.focus();
+    act(() => {
+      editor.commands.setContent({
+        type: "doc",
+        content: [
+          {
+            type: "paragraph",
+            content: [{ type: "text", text: "Alpha and then beta gamma." }],
+          },
+          {
+            type: "paragraph",
+            content: [{ type: "text", text: "Second paragraph." }],
+          },
+        ],
+      });
+    });
+    expect(editor.state.selection.from).not.toBe(23);
+
+    expect(controller.focus(kept)).toBe(true);
+    expect(editor.isFocused).toBe(true);
+    expect(editor.state.selection.from).toBe(23);
+    expect(editor.state.selection.empty).toBe(true);
+    expect(editor.state.doc.textBetween(21, 23)).toBe("ga");
+    elsewhere.remove();
+  });
+
   it("releases preservation and restores the captured range after startup fails", () => {
     const snapshot: VisualEditorSelectionSnapshot = {
       anchor: 11,
@@ -335,6 +520,8 @@ describe("DocumentEditor selection handoff", () => {
       preserveSelection: vi.fn(),
       releaseSelectionPreservation,
       restoreSelection,
+      captureTextSelection: vi.fn(),
+      focus: vi.fn(),
     };
 
     expect(restoreCapturedEditorSelection(controller, snapshot)).toBe(true);

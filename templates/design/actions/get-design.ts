@@ -18,13 +18,31 @@ import { and, eq, sql } from "drizzle-orm";
 import { getDb, schema } from "../server/db/index.js";
 import { designDataForAccessRole } from "../server/lib/design-data-access.js";
 import { designFileOrder } from "../server/lib/design-file-order.js";
+import {
+  ensureDesignPages,
+  readDesignPages,
+} from "../server/lib/design-pages.js";
 import { isHumanCaller, trackDesign } from "../server/lib/design-tracking.js";
+import { isDesignFirstPromptNoQuestionsEnabled } from "../server/lib/first-prompt-intake.js";
 import "../server/db/index.js";
 import { getDesignSchema } from "./get-design.schema.js";
 
 const DESIGN_VIEW_TRACK_WINDOW_MS = 30 * 60 * 1000;
 const DESIGN_VIEW_TRACK_MAX_KEYS = 5000;
 const lastDesignViewTrackedAt = new Map<string, number>();
+
+// The container's preview URL is for the UI and server only; the model repeats whatever it reads.
+function previewUrlOf(data: unknown): string | undefined {
+  try {
+    const parsed = typeof data === "string" ? JSON.parse(data) : data;
+    const url = (parsed as { fusionApp?: { previewUrl?: unknown } } | null)
+      ?.fusionApp?.previewUrl;
+    return typeof url === "string" && url ? url.replace(/\/+$/, "") : undefined;
+  } catch (err) {
+    console.warn("[get-design] could not read fusionApp.previewUrl", err);
+    return undefined;
+  }
+}
 
 const ANALYTICS_ANONYMOUS_ID_PATTERN = /^[A-Za-z0-9_-]{1,128}$/;
 
@@ -98,14 +116,21 @@ function trackDesignView(
 
 export default defineAction({
   description:
-    "Get a design project by ID. Returns the full design data. By default, returns all associated files; pass `includeFileContent=false` for file metadata only, then pass a `fileId` to read just one file.",
+    "Read a design by ID. For large boards, pass `includeFileContent=false` for the file index, then pass `fileId` to read one file. Pass `includeDesignData=false` when you only need file data. By default, returns the board data and all associated files.",
   schema: getDesignSchema,
   readOnly: true,
   requiresAuth: false,
   publicAgent: { expose: true, readOnly: true, requiresAuth: true },
   http: { method: "GET" },
   run: async (
-    { id, fileId, includeFileContent, reviewPreview, reviewOrgId },
+    {
+      id,
+      fileId,
+      includeFileContent,
+      includeDesignData,
+      reviewPreview,
+      reviewOrgId,
+    },
     ctx,
   ) => {
     const db = getDb();
@@ -180,6 +205,7 @@ export default defineAction({
       id: schema.designFiles.id,
       filename: schema.designFiles.filename,
       fileType: schema.designFiles.fileType,
+      pageId: schema.designFiles.pageId,
       contentBytes: sql<
         number | null
       >`octet_length(${schema.designFiles.content})`,
@@ -236,25 +262,46 @@ export default defineAction({
       trackDesignView(ctx, id, access.role, row.visibility);
     }
 
+    const pages = canPersistSource
+      ? await ensureDesignPages(id)
+      : await readDesignPages(id);
+    const previewUrl = previewUrlOf(row.data);
+    // The editor loads through this action and needs the URL; only the agent's view is scrubbed.
+    const withoutPreviewUrl = <T extends string | null | undefined>(
+      text: T,
+    ): T =>
+      previewUrl && typeof text === "string" && !isHumanCaller(ctx)
+        ? (text.split(previewUrl).join("") as T)
+        : text;
+    const designData =
+      includeDesignData === false
+        ? null
+        : designDataForAccessRole(row.data ?? null, access.role, {
+            liveCollaborationEnabled: row.liveCollaborationEnabled === true,
+          });
     return {
       id: row.id,
+      pages,
       title: row.title,
       description: row.description,
       projectType: row.projectType,
       liveCollaborationEnabled: row.liveCollaborationEnabled === true,
-      data: designDataForAccessRole(row.data ?? null, access.role, {
-        liveCollaborationEnabled: row.liveCollaborationEnabled === true,
-      }),
+      data:
+        typeof designData === "string"
+          ? withoutPreviewUrl(designData)
+          : designData,
       visibility: row.visibility,
       createdAt: row.createdAt,
       updatedAt: row.updatedAt,
       accessRole: access.role,
+      skipIntakeQuestions: isDesignFirstPromptNoQuestionsEnabled(),
       canPersistSource,
       files: files.map((f) => {
         const metadata = {
           id: f.id,
           filename: f.filename,
           fileType: f.fileType,
+          pageId: f.pageId,
           contentBytes: f.contentBytes,
           createdAt: f.createdAt,
           updatedAt: f.updatedAt,
@@ -263,7 +310,10 @@ export default defineAction({
         if (!("content" in f)) {
           throw new Error("File content was requested but not selected");
         }
-        return { ...metadata, content: f.content };
+        return {
+          ...metadata,
+          content: withoutPreviewUrl(f.content as string | null),
+        };
       }),
     };
   },

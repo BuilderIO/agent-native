@@ -13,6 +13,9 @@ const mocks = vi.hoisted(() => ({
   isPending: false,
   composer: {} as {
     onChange?: (value: string) => void;
+    onMentionsChange?: (
+      mentions: { label: string; email?: string | null }[],
+    ) => void;
     onSubmit?: () => void;
   },
 }));
@@ -76,13 +79,13 @@ vi.mock("@/components/workspace/notifications-list", () => ({
   ),
 }));
 
-vi.mock("@/components/player/comment-composer", () => ({
-  CommentComposer: (props: {
-    onChange: (value: string) => void;
-    onSubmit: () => void;
-  }) => {
+vi.mock("@/components/player/clip-comment-box", async (importOriginal) => ({
+  ...(await importOriginal<
+    typeof import("@/components/player/clip-comment-box")
+  >()),
+  ClipCommentBox: (props: typeof mocks.composer) => {
     mocks.composer = props;
-    return <textarea readOnly />;
+    return <div role="textbox" />;
   },
 }));
 
@@ -125,6 +128,23 @@ describe("NotificationsRoute reply", () => {
         recordingId: "rec-1",
         content: "On it",
         threadId: "thread-1",
+      }),
+    );
+  });
+
+  it("sends the person a reply mentions with Clips' mention args", async () => {
+    await openReply("@Sam Rivera can you check?");
+    act(() =>
+      mocks.composer.onMentionsChange?.([
+        { label: "Sam Rivera", email: "sam@example.com" },
+      ]),
+    );
+    await act(async () => mocks.composer.onSubmit?.());
+
+    expect(mocks.mutateAsync).toHaveBeenCalledWith(
+      expect.objectContaining({
+        content: "@Sam Rivera can you check?",
+        mentions: [{ email: "sam@example.com", name: "Sam Rivera" }],
       }),
     );
   });

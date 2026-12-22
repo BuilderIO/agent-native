@@ -17,6 +17,7 @@ import {
 import {
   assertReviewCommentAccess,
   normalizeReviewVisibility,
+  reviewCommentPolicy,
 } from "../registry.js";
 import {
   getReviewCommentById,
@@ -63,6 +64,7 @@ export default defineAction({
     destructiveHint: false,
     openWorldHint: true,
   },
+  mcpTool: "search",
   run: async (args, ctx) => {
     const actionCtx = ctx as ReviewResourceContext | undefined;
     const scope = {
@@ -119,7 +121,10 @@ export default defineAction({
         errorCode: "thread_not_open",
       });
     }
-    const metadata = await sanitizeReviewCommentMetadata(args.metadata);
+    const metadata = await sanitizeReviewCommentMetadata(
+      args.metadata,
+      reviewCommentPolicy(args.resourceType).invalidImages,
+    );
     assertReviewCommentHasContent(args.body, metadata);
     const mentions = normalizeReviewMentions([
       ...normalizeReviewMentions(args.mentions),

@@ -1,6 +1,6 @@
 import { compareRasterImages } from "@agent-native/core/ingestion";
-import { chromium } from "playwright";
-import { describe, expect, it, vi } from "vitest";
+import { chromium, type Browser } from "playwright";
+import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 
 import {
   reassembleNativeCreativeArtifact,
@@ -9,7 +9,17 @@ import {
 import type { ContextDetail } from "../types.js";
 import { FigmaContextConnector } from "./figma.js";
 
+const BROWSER_SETUP_TIMEOUT_MS = 120_000;
+
 describe("Figma connector generated HTML", () => {
+  let browser: Browser;
+  beforeAll(async () => {
+    browser = await chromium.launch({ headless: true });
+  }, BROWSER_SETUP_TIMEOUT_MS);
+  afterAll(async () => {
+    await browser.close();
+  }, BROWSER_SETUP_TIMEOUT_MS);
+
   it("renders converted fixture content as expected", async () => {
     const frame = {
       id: "frame-visual",
@@ -71,12 +81,11 @@ describe("Figma connector generated HTML", () => {
 
     const sourceRender =
       '<!doctype html><html><head><style>*,*::before,*::after{box-sizing:border-box}html,body{margin:0;min-width:100%;min-height:100%}</style></head><body><div style="position:relative;width:320px;height:180px;background:#fff"><div style="position:absolute;left:60px;top:40px;width:200px;height:100px;background:#f00"></div></div></body></html>';
-    const browser = await chromium.launch({ headless: true });
+    const page = await browser.newPage({
+      viewport: { width: 320, height: 180 },
+      deviceScaleFactor: 1,
+    });
     try {
-      const page = await browser.newPage({
-        viewport: { width: 320, height: 180 },
-        deviceScaleFactor: 1,
-      });
       const render = async (html: string) => {
         await page.setContent(html);
         return page.screenshot({ type: "png" });
@@ -89,9 +98,9 @@ describe("Figma connector generated HTML", () => {
       });
       expect(difference.meanAbsoluteDifference).toBeLessThan(0.5);
     } finally {
-      await browser.close();
+      await page.close();
     }
-  }, 15_000);
+  });
 
   it("visually preserves hierarchical placement and z-order after reassembly", async () => {
     const background = {
@@ -199,12 +208,11 @@ describe("Figma connector generated HTML", () => {
     });
     const sourceRender =
       '<!doctype html><html><head><style>*,*::before,*::after{box-sizing:border-box}html,body{margin:0;min-width:100%;min-height:100%}</style></head><body><div style="position:relative;width:13000px;height:180px;background:#fff"><div style="position:absolute;left:30px;top:25px;width:180px;height:110px;background:#f00"></div><div style="position:absolute;left:110px;top:60px;width:160px;height:90px;background:#00f"></div></div></body></html>';
-    const browser = await chromium.launch({ headless: true });
+    const page = await browser.newPage({
+      viewport: { width: 320, height: 180 },
+      deviceScaleFactor: 1,
+    });
     try {
-      const page = await browser.newPage({
-        viewport: { width: 320, height: 180 },
-        deviceScaleFactor: 1,
-      });
       const render = async (html: string) => {
         await page.setContent(html);
         return page.screenshot({ type: "png" });
@@ -215,7 +223,7 @@ describe("Figma connector generated HTML", () => {
       });
       expect(difference.meanAbsoluteDifference).toBeLessThan(0.5);
     } finally {
-      await browser.close();
+      await page.close();
     }
-  }, 20_000);
+  });
 });

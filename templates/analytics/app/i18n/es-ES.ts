@@ -748,7 +748,7 @@ export default {
     uploadFile: "Subir archivo",
     googleSheetsExport: "Exportación a Google Sheets",
     googleSheetsExportDescription:
-      "Exporte informes del panel a Google Sheets mediante una conexión de Google compartida.",
+      "Exporte informes del panel a Google Sheets en su propio Google Drive.",
     connected: "Conectado",
     googleSheets: "Google Sheets",
     open: "Abierto",
@@ -979,6 +979,13 @@ export default {
     chartTypeFunnel: "Embudo",
     chartTypeHeatmap: "Mapa de calor",
     chartTypeCallout: "Aviso",
+    chartTypeScatter: "Dispersión",
+    chartTypeRadar: "Radar",
+    chartTypeRadialBar: "Barras radiales",
+    chartTypeTreemap: "Mapa de árbol",
+    chartTypeSunburst: "Proyección solar",
+    chartTypeSankey: "Sankey",
+    chartTypeWaterfall: "Cascada",
     chartTypeSection: "Sección",
     chartTypeExtension: "Visualización personalizada",
     failedToSavePanel: "No se pudo guardar el panel",
@@ -1400,6 +1407,10 @@ export default {
     collapseDescription: "Contraer descripción",
     expandDescription: "Ampliar descripción",
     drilldownChartPoints: "Puntos del gráfico",
+    drilldownMetricAggregateOnly:
+      "Este mosaico no tiene una consulta de registros, así que aquí se muestra el resultado de su propia consulta.",
+    chartCsvIncomplete:
+      "Exportación incompleta: la consulta devolvió solo parte de sus filas.",
     drilldownPreviousPage: "Página anterior de puntos del gráfico",
     drilldownNextPage: "Página siguiente de puntos del gráfico",
     drilldownPageRange: "Mostrando {{start}}–{{end}} de {{total}}",
@@ -1458,6 +1469,10 @@ export default {
     promoteCustomBlockMessage:
       'Promueve el bloque personalizado "{{title}}" a código nativo y reutilizable de Analytics.',
     fullScreen: "Pantalla completa",
+    viewData: "Ver datos",
+    panelViewLabel: "Vista del panel",
+    chartView: "Gráfico",
+    dataView: "Datos",
     refresh: "Actualizar",
     refreshing: "Actualizando...",
     updating: "Actualizando",
@@ -1492,6 +1507,10 @@ export default {
     exportingToGoogleSheets: "Exportando a Google Sheets...",
     googleSheetsExported: "Exportado a Google Sheets",
     openGoogleSheet: "Abrir hoja",
+    googleSheetsConnectRequired:
+      "Conecta Google Sheets para exportar este panel.",
+    googleSheetsReconnectRequired:
+      "Vuelve a conectar Google Sheets para exportar este panel.",
     googleSheetsExportFailed:
       "No se pudo exportar a Google Sheets: {{message}}",
     viewSql: "Ver SQL",
@@ -2192,6 +2211,10 @@ export default {
     flagsUnavailable: "Los indicadores de funciones no están disponibles",
     flagsUnreachable:
       "No se pudo acceder al directorio del espacio de trabajo. Inténtalo de nuevo cuando esté disponible.",
+    verifiedFlagChangeOrg:
+      "Verificado a las {{time}}: {{flag}} en {{app}} está configurado como {{availability}} para esta organización.",
+    verifiedFlagChangeGlobal:
+      "Verificado a las {{time}}: {{flag}} en {{app}} está configurado como {{availability}} para todas las organizaciones.",
     flagsEmpty: "Ninguna aplicación informó indicadores",
     flagsEmptyDetail:
       "Los indicadores registrados aparecerán aquí cuando las aplicaciones conectadas estén listas.",
@@ -2265,6 +2288,13 @@ export default {
     addDefinition: "Añadir definición",
     adminOnlyNote:
       "Solo los administradores de la organización pueden cambiar las definiciones.",
+    dbtEmpty: "Aún no hay métricas de dbt.",
+    dbtLoadFailed:
+      "No se pudieron cargar las métricas de dbt. Inténtalo de nuevo.",
+    dbtNotConnected:
+      "Conecta dbt Cloud en Configuración › Integraciones para ver sus métricas aquí.",
+    dbtPartial: "No se pudieron leer algunas métricas de dbt.",
+    dbtSection: "dbt Semantic Layer",
     definitionsSection: "Definiciones",
     edit: "Editar",
     editNamed: "Editar {{name}}",
@@ -2314,12 +2344,7 @@ export default {
     scheduleFailed: "No se pudo guardar la programación.",
     saving: "Guardando…",
     saveSchedule: "Guardar programación",
-    dbtRepository: "repositorio de dbt",
-    repository: "Repositorio",
-    repositoryReadFailed: "No se pudo cargar el repositorio.",
     notSet: "Sin configurar",
-    saveRepository: "Guardar repositorio",
-    repositoryFailed: "No se pudo guardar el repositorio.",
     runRunning: "En curso",
     runSucceeded: "Completada",
     runFailed: "Error",
@@ -2331,6 +2356,16 @@ export default {
     noRuns: "Todavía no se ha compilado ningún índice.",
     dictionary: "Diccionario",
     dbtStatus: "Estado",
+    dbtMcp: "MCP de dbt",
+    dbtMcpEndpoint: "Endpoint",
+    dbtMcpAvailable: "Disponible para el agente",
+    dbtMcpUnavailable: "No disponible",
+    dbtMcpNeedsConnection:
+      "Requiere una conexión de Semantic Layer que funcione.",
+    dbtMcpUnsupportedHost:
+      "La URL de Semantic Layer no indica un host de cuenta de dbt Cloud.",
+    dbtMcpSeveralConnections:
+      "Analytics tiene varias conexiones de dbt, así que el agente no sabe qué MCP de cuenta usar. Conserva solo una.",
     dbtEnvironmentId: "ID del entorno",
     dbtEnvironmentPlaceholder: "Ejemplo: 123456",
     dbtSemanticLayerUrl: "URL base de Semantic Layer",
@@ -2341,11 +2376,20 @@ export default {
     dbtAdminOnly:
       "Solo los administradores de la organización pueden cambiar esta conexión.",
     dbtReadFailed: "No se pudo cargar la conexión con dbt.",
+    dbtConnectionRestricted:
+      "Analytics tiene una conexión de dbt limitada a otras personas, así que no puede verla ni cambiarla aquí. Un administrador puede cambiar su acceso en la configuración de conexiones del espacio de trabajo.",
     dbtSeveralConnections:
       "Varias conexiones de dbt están concedidas a Analytics, así que este panel no puede editar ninguna. Quite las conexiones adicionales en Configuración → Integraciones para conservar una.",
     dbtSave: "Guardar conexión",
     dbtChecking: "Comprobando",
     dbtSaveFailed: "No se pudo guardar la conexión con dbt.",
+    dbtDisconnect: "Desconectar",
+    dbtDisconnectTitle: "¿Desconectar dbt Cloud?",
+    dbtDisconnectDescription:
+      "Analytics deja de usar esta cuenta de dbt y se elimina el token de dbt de la organización, salvo que la conexión de dbt de otra app lo siga usando. Para usar otra cuenta de dbt, vuelve a configurarla después.",
+    dbtDisconnectFailed: "No se pudo desconectar dbt Cloud.",
+    dbtTokenCleanupFailed:
+      "dbt Cloud está desconectado, pero no se pudo eliminar su token guardado. Vuelve a desconectar para eliminarlo.",
   },
   dataNotes: {
     since: "Desde el {{date}}",
@@ -2357,6 +2401,16 @@ export default {
     addedBy: "Añadido por {{email}}",
     more: "+{{count}} más",
     flagLabel: "Notas de datos",
+  },
+  citedIn: {
+    menu: "Citado en",
+    menuTooltip: "Páginas de Content con gráficos de este panel",
+    empty:
+      "Aún no hay páginas de Content que pueda abrir con gráficos de este panel",
+    unavailable:
+      "No se pudo conectar con Content. Inténtelo de nuevo en un minuto.",
+    untitledPage: "Sin título",
+    more: "Content solo revisó las páginas editadas más recientemente, así que puede haber más.",
   },
   annotations: {
     menu: "Anotaciones",

@@ -1,3 +1,4 @@
+import { isAgentCaller } from "../action-caller.js";
 import type {
   ReviewActorKind,
   ReviewComment,
@@ -21,7 +22,7 @@ export function reviewActorKindFromContext(
   ctx: ReviewResourceContext | undefined,
 ): ReviewActorKind {
   const caller = typeof ctx?.caller === "string" ? ctx.caller : "";
-  if (caller === "agent" || caller === "tool") {
+  if (isAgentCaller(caller)) {
     return "agent";
   }
   return ctx?.userEmail ? "human" : "system";
@@ -53,6 +54,12 @@ export function shouldRedactReviewIdentity(
 export function redactPublicReviewCommentIdentity(
   comment: ReviewComment,
 ): ReviewComment {
+  const metadata = redactPublicReviewMetadata(comment.metadata);
+  if (Array.isArray(metadata?.attachments)) {
+    metadata.attachments = metadata.attachments.map((image: unknown) =>
+      image && typeof image === "object" ? { ...image, name: "image" } : image,
+    );
+  }
   return {
     ...comment,
     authorEmail: null,
@@ -64,7 +71,7 @@ export function redactPublicReviewCommentIdentity(
     orgId: null,
     resolvedBy: null,
     deletedBy: null,
-    metadata: redactPublicReviewMetadata(comment.metadata),
+    metadata,
   };
 }
 

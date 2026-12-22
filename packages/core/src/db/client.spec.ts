@@ -1,9 +1,17 @@
-import { existsSync, mkdtempSync, rmSync } from "node:fs";
+import {
+  existsSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 
+import type { ActionExecutionFrame } from "../action-frame.js";
+import type { DbExec } from "./client.js";
 import { sql as budgetSql, withSqlBudget } from "./sql.js";
 
 async function resetAppConfig(): Promise<void> {
@@ -11,12 +19,83 @@ async function resetAppConfig(): Promise<void> {
   resetAppConfigForTests();
 }
 
+function runInActionExecutionFrame<T>(
+  storage: typeof import("../action-frame.js").actionExecutionStorage,
+  frame: ActionExecutionFrame,
+  run: () => T,
+): T {
+  if (!storage) throw new Error("No AsyncLocalStorage.");
+  return storage.run({ frame, failures: new WeakMap() }, run);
+}
+
+function transactionForTest(exec: DbExec): NonNullable<DbExec["transaction"]> {
+  if (!exec.transaction)
+    throw new Error("Database transaction is unavailable.");
+  return exec.transaction.bind(exec);
+}
+
+describe("action cancellation at database dispatch", () => {
+  it("rejects a cancelled query before recording or dispatching its SQL", async () => {
+    const [{ withDbTimeout }, { actionExecutionStorage }] = await Promise.all([
+      import("./client.js"),
+      import("../action-frame.js"),
+    ]);
+    const controller = new AbortController();
+    const frame: ActionExecutionFrame = {
+      key: {},
+      run: async () => undefined,
+      context: { caller: "tool", signal: controller.signal },
+      handlerEntered: true,
+      writeEntered: false,
+      changeEntered: false,
+      writeObserved: false,
+    };
+    const dispatch = vi.fn(async () => ({ rows: [] }));
+    controller.abort();
+
+    await expect(
+      runInActionExecutionFrame(actionExecutionStorage, frame, () =>
+        withDbTimeout("query", dispatch, 1_000, undefined, {
+          sql: "UPDATE settings SET value = 1",
+        }),
+      ),
+    ).rejects.toMatchObject({ name: "AbortError" });
+    expect(dispatch).not.toHaveBeenCalled();
+    expect(frame.writeObserved).toBe(false);
+  });
+
+  it("does not count timeout setup as an action write", async () => {
+    const [{ withDbTimeout }, { actionExecutionStorage }] = await Promise.all([
+      import("./client.js"),
+      import("../action-frame.js"),
+    ]);
+    const frame: ActionExecutionFrame = {
+      key: {},
+      run: async () => undefined,
+      context: { caller: "tool" },
+      handlerEntered: true,
+      writeEntered: false,
+      changeEntered: false,
+      writeObserved: false,
+    };
+
+    await runInActionExecutionFrame(actionExecutionStorage, frame, () =>
+      withDbTimeout("query", async () => ({ rows: [] }), 1_000, undefined, {
+        sql: "UPDATE settings SET value = 1",
+        noteStatement: false,
+      }),
+    );
+    expect(frame.writeObserved).toBe(false);
+  });
+});
+
 describe("PGlite dev reloads", () => {
   const processState = process as NodeJS.Process & {
     __agentNativePgliteClients?: Map<string, Promise<unknown>>;
     __agentNativePgliteClientsPendingClose?: Map<string, { client: unknown }>;
     __agentNativePgliteProcessLocks?: Map<string, unknown>;
     __agentNativePgliteProcessExitCleanupRegistered?: boolean;
+    __agentNativePgliteLockProbeAnswerer?: boolean;
   };
   let dataDir = "";
 
@@ -30,6 +109,7 @@ describe("PGlite dev reloads", () => {
     delete processState.__agentNativePgliteClientsPendingClose;
     delete processState.__agentNativePgliteProcessLocks;
     delete processState.__agentNativePgliteProcessExitCleanupRegistered;
+    delete processState.__agentNativePgliteLockProbeAnswerer;
     vi.doUnmock("@electric-sql/pglite");
     vi.resetModules();
     if (dataDir) rmSync(dataDir, { recursive: true, force: true });
@@ -78,6 +158,59 @@ describe("PGlite dev reloads", () => {
 
     expect(reloaded).toBe(first);
     expect(create).toHaveBeenCalledTimes(1);
+  });
+
+  it("reclaims an own-pid lock no live thread answers for, but not one that is answered", async () => {
+    dataDir = mkdtempSync(join(tmpdir(), "agent-native-pglite-thread-lock-"));
+    const lockPath = `${dataDir}.agent-native-pglite.lock`;
+    const create = vi.fn(async () => ({ close: vi.fn(async () => {}) }));
+    vi.doMock("@electric-sql/pglite", () => ({ PGlite: { create } }));
+    const { getPgliteClient } = await import("./client.js");
+    const { BroadcastChannel } = await import("node:worker_threads");
+    const liveThread = new BroadcastChannel(
+      "agent-native-pglite-process-locks",
+    );
+    const held = new Set(["live"]);
+    const writeLock = (token: string) =>
+      writeFileSync(lockPath, JSON.stringify({ pid: process.pid, token }));
+    const readLock = () => JSON.parse(readFileSync(lockPath, "utf8"));
+    let onHeld: (held: unknown) => void = () => {};
+    liveThread.onmessage = (event) => {
+      const data = (event as { data: { probe?: string; held?: string } }).data;
+      if (data.held) onHeld(data.held);
+      if (data.probe === "taken-while-probing") {
+        writeLock("racer");
+        held.add("racer");
+      } else if (data.probe && held.has(data.probe)) {
+        liveThread.postMessage({ held: data.probe });
+      }
+    };
+    try {
+      writeLock("live");
+      await expect(getPgliteClient(`pglite:${dataDir}`)).rejects.toThrow(
+        /already owned by process/,
+      );
+      expect(readLock().token).toBe("live");
+
+      writeLock("taken-while-probing");
+      await expect(getPgliteClient(`pglite:${dataDir}`)).rejects.toThrow(
+        /already owned by process/,
+      );
+      expect(readLock().token).toBe("racer");
+
+      writeLock("dead");
+      await getPgliteClient(`pglite:${dataDir}`);
+      const reclaimed = readLock();
+      expect(reclaimed.pid).toBe(process.pid);
+      expect(reclaimed.token).toMatch(new RegExp(`^${process.pid}:`));
+
+      const answer = new Promise((resolve) => (onHeld = resolve));
+      liveThread.postMessage({ probe: "not-held" });
+      liveThread.postMessage({ probe: reclaimed.token });
+      await expect(answer).resolves.toBe(reclaimed.token);
+    } finally {
+      liveThread.close();
+    }
   });
 
   it("keeps the process lock until an interrupted PGlite client closes", async () => {
@@ -138,6 +271,87 @@ describe("PGlite dev reloads", () => {
       await Promise.allSettled([opening]);
       resumePgliteClientAccess();
       await closePgliteClients();
+    }
+  });
+
+  it("does not begin a PGlite transaction after cancellation", async () => {
+    const transaction = vi.fn(async (run: (tx: unknown) => Promise<unknown>) =>
+      run({ query: vi.fn() }),
+    );
+    const client = { transaction, close: vi.fn(async () => {}) };
+    const [{ pgliteDrizzleClient }, { actionExecutionStorage }] =
+      await Promise.all([import("./client.js"), import("../action-frame.js")]);
+    const controller = new AbortController();
+    const frame: ActionExecutionFrame = {
+      key: {},
+      run: async () => undefined,
+      context: { caller: "tool", signal: controller.signal },
+      handlerEntered: true,
+      writeEntered: false,
+      changeEntered: false,
+      writeObserved: false,
+    };
+    controller.abort();
+
+    await expect(
+      runInActionExecutionFrame(actionExecutionStorage, frame, () =>
+        pgliteDrizzleClient("pglite:memory", client).transaction(
+          async () => {},
+        ),
+      ),
+    ).rejects.toMatchObject({ name: "AbortError" });
+    expect(transaction).not.toHaveBeenCalled();
+    await client.close();
+  });
+
+  it("does not enter a PGlite transaction callback after cancellation", async () => {
+    let releaseTransaction!: () => void;
+    const transactionReleased = new Promise<void>((resolve) => {
+      releaseTransaction = resolve;
+    });
+    let signalTransactionStarted!: () => void;
+    const transactionStarted = new Promise<void>((resolve) => {
+      signalTransactionStarted = resolve;
+    });
+    const transaction = vi.fn(
+      async (run: (tx: unknown) => Promise<unknown>) => {
+        signalTransactionStarted();
+        await transactionReleased;
+        return run({ query: vi.fn(async () => ({ rows: [] })) });
+      },
+    );
+    const client = { transaction, close: vi.fn(async () => {}) };
+    const [{ pgliteDrizzleClient }, { actionExecutionStorage }] =
+      await Promise.all([import("./client.js"), import("../action-frame.js")]);
+    const controller = new AbortController();
+    const frame: ActionExecutionFrame = {
+      key: {},
+      run: async () => undefined,
+      context: { caller: "tool", signal: controller.signal },
+      handlerEntered: true,
+      writeEntered: false,
+      changeEntered: false,
+      writeObserved: false,
+    };
+    let callbackEntered = false;
+    const invocation = runInActionExecutionFrame(
+      actionExecutionStorage,
+      frame,
+      () =>
+        pgliteDrizzleClient("pglite:memory", client).transaction(async () => {
+          callbackEntered = true;
+        }),
+    );
+
+    try {
+      await transactionStarted;
+      controller.abort();
+      releaseTransaction();
+      await expect(invocation).rejects.toMatchObject({ name: "AbortError" });
+      expect(callbackEntered).toBe(false);
+    } finally {
+      releaseTransaction();
+      await client.close();
     }
   });
 
@@ -221,6 +435,183 @@ describe("PGlite dev reloads", () => {
       }
     },
   );
+});
+
+describe("enclosing transaction executor", () => {
+  afterEach(async () => {
+    const { closeDbExec } = await import("./client.js");
+    await closeDbExec();
+    vi.unstubAllEnvs();
+    vi.doUnmock("@neondatabase/serverless");
+    vi.doUnmock("@electric-sql/pglite");
+    await resetAppConfig();
+    vi.resetModules();
+  });
+
+  it("recognizes scoped Drizzle transaction handles but not ordinary scopes", async () => {
+    const {
+      getEnclosingTransactionDbExec,
+      getScopedDbExec,
+      markDrizzleTransactionExec,
+      withDbExec,
+    } = await import("./client.js");
+    const execute = vi.fn(async () => ({ rows: [], rowsAffected: 0 }));
+    const ordinary = { execute };
+    const transaction = markDrizzleTransactionExec({ execute });
+
+    expect(getEnclosingTransactionDbExec()).toBeUndefined();
+    await withDbExec(ordinary, async () => {
+      expect(getEnclosingTransactionDbExec()).toBeUndefined();
+      await withDbExec(transaction, async () => {
+        const enclosing = getEnclosingTransactionDbExec();
+        expect(enclosing).toBe(getScopedDbExec());
+        if (!enclosing) throw new Error("Expected a scoped transaction");
+        await enclosing.execute("SELECT 1");
+        await withDbExec(ordinary, async () => {
+          expect(getEnclosingTransactionDbExec()).toBeUndefined();
+        });
+        expect(getEnclosingTransactionDbExec()).toBe(enclosing);
+      });
+      expect(getEnclosingTransactionDbExec()).toBeUndefined();
+    });
+    expect(execute).toHaveBeenCalledWith("SELECT 1");
+    expect(getEnclosingTransactionDbExec()).toBeUndefined();
+  });
+
+  it("requires a transaction callback to scope its own handle unless explicitly opted out", async () => {
+    vi.stubEnv(
+      "DATABASE_URL",
+      "postgresql://user:pass@ep-test.us-east-1.aws.neon.tech/db",
+    );
+    vi.stubEnv("AGENT_NATIVE_WORKSPACE_APP_ID", "");
+    vi.stubEnv("NETLIFY_DATABASE_URL", "");
+    await resetAppConfig();
+    const query = vi.fn(async (_statement: string) => ({
+      rows: [],
+      rowCount: 0,
+    }));
+    const client = { query, release: vi.fn() };
+    const pool = {
+      connect: vi.fn(async () => client),
+      end: vi.fn(async () => {}),
+      on: vi.fn(),
+    };
+    const Pool = vi.fn(function MockPool() {
+      return pool;
+    });
+    vi.doMock("@neondatabase/serverless", () => ({
+      Pool,
+      neon: vi.fn(),
+      neonConfig: {},
+    }));
+
+    const {
+      getDbExec,
+      getEnclosingTransactionDbExec,
+      getScopedDbExec,
+      withDbExec,
+    } = await import("./client.js");
+    const unrelated = {
+      execute: vi.fn(async () => ({ rows: [], rowsAffected: 0 })),
+    };
+    const exec = getDbExec();
+    if (!exec.transaction) throw new Error("Expected transaction support");
+    await exec.transaction(async (tx) => {
+      expect(() => getEnclosingTransactionDbExec()).toThrow(
+        "Scope this transaction's handle with withDbExec(tx, …)",
+      );
+      expect(
+        getEnclosingTransactionDbExec({ allowUnscoped: true }),
+      ).toBeUndefined();
+      await withDbExec(unrelated, async () => {
+        expect(() => getEnclosingTransactionDbExec()).toThrow(
+          "Scope this transaction's handle with withDbExec(tx, …)",
+        );
+        expect(
+          getEnclosingTransactionDbExec({ allowUnscoped: true }),
+        ).toBeUndefined();
+      });
+      await withDbExec(tx, async () => {
+        const enclosing = getEnclosingTransactionDbExec();
+        expect(enclosing).toBe(getScopedDbExec());
+        if (!enclosing) throw new Error("Expected a scoped transaction");
+        expect(getEnclosingTransactionDbExec({ allowUnscoped: true })).toBe(
+          enclosing,
+        );
+        await enclosing.execute("SELECT 1");
+      });
+      expect(() => getEnclosingTransactionDbExec()).toThrow();
+    });
+    expect(query.mock.calls.map(([statement]) => statement)).toContain(
+      "SELECT 1",
+    );
+    expect(unrelated.execute).not.toHaveBeenCalled();
+    expect(getEnclosingTransactionDbExec()).toBeUndefined();
+  });
+
+  it("joins only the PGlite transaction for the runtime database", async () => {
+    const dataDir = mkdtempSync(
+      join(tmpdir(), "agent-native-transaction-scope-"),
+    );
+    const runtimeUrl = `pglite:${join(dataDir, "runtime")}`;
+    const otherUrl = `pglite:${join(dataDir, "other")}`;
+    vi.stubEnv("DATABASE_URL", runtimeUrl);
+    await resetAppConfig();
+    const runtimeQuery = vi.fn(async () => ({
+      rows: [{ database: "runtime" }],
+    }));
+    const otherQuery = vi.fn(async () => ({ rows: [{ database: "other" }] }));
+    const createClient = (query: typeof runtimeQuery) => ({
+      query,
+      transaction: async (run: (tx: unknown) => Promise<unknown>) =>
+        run({ query }),
+      close: vi.fn(async () => {}),
+    });
+    const runtimeClient = createClient(runtimeQuery);
+    const otherClient = createClient(otherQuery);
+    vi.doMock("@electric-sql/pglite", () => ({
+      PGlite: {
+        create: vi.fn(async (dir: string) =>
+          dir === join(dataDir, "runtime") ? runtimeClient : otherClient,
+        ),
+      },
+    }));
+    const {
+      closeDbExec,
+      createDbExec,
+      getDbExec,
+      getEnclosingTransactionDbExec,
+    } = await import("./client.js");
+    try {
+      const runtime = await createDbExec({ url: runtimeUrl });
+      const other = await createDbExec({ url: otherUrl });
+      if (!runtime.transaction || !other.transaction) {
+        throw new Error("Expected PGlite transaction support");
+      }
+
+      expect(getEnclosingTransactionDbExec()).toBeUndefined();
+      await other.transaction(async () => {
+        expect(getEnclosingTransactionDbExec()).toBeUndefined();
+        await expect(getDbExec().execute("SELECT 1")).resolves.toMatchObject({
+          rows: [{ database: "runtime" }],
+        });
+        await runtime.transaction(async () => {
+          const enclosing = getEnclosingTransactionDbExec();
+          if (!enclosing) throw new Error("Expected the runtime transaction");
+          await expect(enclosing.execute("SELECT 2")).resolves.toMatchObject({
+            rows: [{ database: "runtime" }],
+          });
+        });
+        expect(getEnclosingTransactionDbExec()).toBeUndefined();
+      });
+      expect(runtimeQuery).toHaveBeenCalledTimes(2);
+      expect(otherQuery).not.toHaveBeenCalled();
+      expect(getEnclosingTransactionDbExec()).toBeUndefined();
+    } finally {
+      await closeDbExec();
+      rmSync(dataDir, { recursive: true, force: true });
+    }
+  });
 });
 
 describe("db/client Postgres URL handling", () => {
@@ -425,6 +816,27 @@ describe("db/client Postgres URL handling", () => {
     vi.stubEnv("CF_PAGES", "");
     expect(pgPoolOptions("postgres://example.test/db").max).toBe(3);
     expect(neonPoolMax()).toBe(3);
+  });
+
+  it("keeps idle Neon connections between requests on long-running servers", async () => {
+    vi.stubEnv("NETLIFY", "");
+    vi.stubEnv("NETLIFY_FUNCTION_NAME", "");
+    vi.stubEnv("VERCEL", "");
+    vi.stubEnv("AWS_LAMBDA_FUNCTION_NAME", "");
+    vi.stubEnv("LAMBDA_TASK_ROOT", "");
+    vi.stubEnv("CF_PAGES", "");
+    const { neonPoolOptions } = await import("./client.js");
+
+    expect(neonPoolOptions()).toMatchObject({
+      idleTimeoutMillis: 240_000,
+      maxLifetimeSeconds: 1800,
+    });
+    expect(neonPoolOptions()).not.toHaveProperty(
+      "idle_in_transaction_session_timeout",
+    );
+
+    vi.stubEnv("NETLIFY", "true");
+    expect(neonPoolOptions()).not.toHaveProperty("idleTimeoutMillis");
   });
 
   it("uses the runtime defaults when the database pool override is absent", async () => {
@@ -658,6 +1070,25 @@ describe("db/client Postgres URL handling", () => {
     expect(() =>
       assertSchemaMutationAllowed("CREATE TABLE runtime_guard (id TEXT)"),
     ).toThrow(/release job/);
+  });
+
+  it("rejects schema mutations on a release-owned Node server outside the release step", async () => {
+    vi.stubEnv("NODE_ENV", "production");
+    vi.stubEnv("AGENT_NATIVE_BUILD_PRODUCTION_SERVER", "true");
+    vi.stubEnv("AGENT_NATIVE_RELEASE_MIGRATIONS", "1");
+    await resetAppConfig();
+    const { assertSchemaMutationAllowed } = await import("./client.js");
+    const { withMigrationRuntime } = await import("./migration-runtime.js");
+    const ddl = "CREATE TABLE IF NOT EXISTS node_guard (id TEXT)";
+
+    expect(() => assertSchemaMutationAllowed(ddl)).toThrow(/release step owns/);
+    await withMigrationRuntime(async () => {
+      expect(() => assertSchemaMutationAllowed(ddl)).not.toThrow();
+    });
+
+    vi.stubEnv("AGENT_NATIVE_RELEASE_MIGRATIONS", "");
+    await resetAppConfig();
+    expect(() => assertSchemaMutationAllowed(ddl)).not.toThrow();
   });
 
   it("allows DDL only while a hosted runtime migration is executing", async () => {
@@ -2089,6 +2520,296 @@ describe("Neon foreground statement budgets", () => {
     expect(client.release).toHaveBeenCalledWith(undefined);
   });
 
+  it("rolls back after cancellation without blocking required cleanup", async () => {
+    vi.stubEnv("NETLIFY", "true");
+    const query = vi.fn(async (_sql: string) => ({ rows: [], rowCount: 0 }));
+    const client = { query, release: vi.fn() };
+    const pool = {
+      connect: vi.fn(async () => client),
+      end: vi.fn(async () => {}),
+      on: vi.fn(),
+    };
+    const Pool = vi.fn(function MockPool() {
+      return pool;
+    });
+    vi.doMock("@neondatabase/serverless", () => ({
+      Pool,
+      neon: vi.fn(),
+      neonConfig: {},
+    }));
+
+    const [{ createDbExec }, { actionExecutionStorage }] = await Promise.all([
+      import("./client.js"),
+      import("../action-frame.js"),
+    ]);
+    const exec = await createDbExec({
+      url: "postgresql://user:pass@ep-test.us-east-1.aws.neon.tech/db",
+    });
+    const controller = new AbortController();
+    const frame: ActionExecutionFrame = {
+      key: {},
+      run: async () => undefined,
+      context: { caller: "tool", signal: controller.signal },
+      handlerEntered: true,
+      writeEntered: false,
+      changeEntered: false,
+      writeObserved: false,
+    };
+
+    await expect(
+      runInActionExecutionFrame(actionExecutionStorage, frame, () =>
+        transactionForTest(exec)(async () => {
+          controller.abort();
+        }),
+      ),
+    ).rejects.toMatchObject({ name: "AbortError" });
+
+    expect(query.mock.calls.map(([sql]) => sql)).toEqual([
+      "BEGIN; SET LOCAL idle_in_transaction_session_timeout = 30000",
+      "ROLLBACK",
+    ]);
+    expect(client.release).toHaveBeenCalledWith(undefined);
+  });
+
+  it("releases a Neon client when cancellation prevents BEGIN dispatch", async () => {
+    vi.stubEnv("NETLIFY", "true");
+    const controller = new AbortController();
+    const query = vi.fn(async () => ({ rows: [], rowCount: 0 }));
+    const client = { query, release: vi.fn() };
+    const pool = {
+      connect: vi.fn(async () => {
+        controller.abort();
+        return client;
+      }),
+      end: vi.fn(async () => {}),
+      on: vi.fn(),
+    };
+    const Pool = vi.fn(function MockPool() {
+      return pool;
+    });
+    vi.doMock("@neondatabase/serverless", () => ({
+      Pool,
+      neon: vi.fn(),
+      neonConfig: {},
+    }));
+
+    const [{ createDbExec }, { actionExecutionStorage }] = await Promise.all([
+      import("./client.js"),
+      import("../action-frame.js"),
+    ]);
+    const exec = await createDbExec({
+      url: "postgresql://user:pass@ep-test.us-east-1.aws.neon.tech/db",
+    });
+    const frame: ActionExecutionFrame = {
+      key: {},
+      run: async () => undefined,
+      context: { caller: "tool", signal: controller.signal },
+      handlerEntered: true,
+      writeEntered: false,
+      changeEntered: false,
+      writeObserved: false,
+    };
+
+    await expect(
+      runInActionExecutionFrame(actionExecutionStorage, frame, () =>
+        transactionForTest(exec)(async () => undefined),
+      ),
+    ).rejects.toMatchObject({ name: "AbortError" });
+
+    expect(query.mock.calls.map(([sql]) => sql)).toEqual(["ROLLBACK"]);
+    expect(client.release).toHaveBeenCalledWith(undefined);
+  });
+
+  it("does not enter a Neon transaction callback after cancellation during BEGIN", async () => {
+    vi.stubEnv("NETLIFY", "true");
+    const controller = new AbortController();
+    const query = vi.fn(async (sql: string) => {
+      if (sql.startsWith("BEGIN;")) controller.abort();
+      return { rows: [], rowCount: 0 };
+    });
+    const client = { query, release: vi.fn() };
+    const pool = {
+      connect: vi.fn(async () => client),
+      end: vi.fn(async () => {}),
+      on: vi.fn(),
+    };
+    const Pool = vi.fn(function MockPool() {
+      return pool;
+    });
+    vi.doMock("@neondatabase/serverless", () => ({
+      Pool,
+      neon: vi.fn(),
+      neonConfig: {},
+    }));
+
+    const [{ createDbExec }, { actionExecutionStorage }] = await Promise.all([
+      import("./client.js"),
+      import("../action-frame.js"),
+    ]);
+    const exec = await createDbExec({
+      url: "postgresql://user:pass@ep-test.us-east-1.aws.neon.tech/db",
+    });
+    const frame: ActionExecutionFrame = {
+      key: {},
+      run: async () => undefined,
+      context: { caller: "tool", signal: controller.signal },
+      handlerEntered: true,
+      writeEntered: false,
+      changeEntered: false,
+      writeObserved: false,
+    };
+    let callbackEntered = false;
+
+    await expect(
+      runInActionExecutionFrame(actionExecutionStorage, frame, () =>
+        transactionForTest(exec)(async () => {
+          callbackEntered = true;
+        }),
+      ),
+    ).rejects.toMatchObject({ name: "AbortError" });
+
+    expect(callbackEntered).toBe(false);
+    expect(query.mock.calls.map(([sql]) => sql)).toEqual([
+      "BEGIN; SET LOCAL idle_in_transaction_session_timeout = 30000",
+      "ROLLBACK",
+    ]);
+    expect(client.release).toHaveBeenCalledWith(undefined);
+  });
+
+  it("restores a transaction timeout when cancellation prevents statement dispatch", async () => {
+    vi.stubEnv("NETLIFY", "true");
+    const controller = new AbortController();
+    const query = vi.fn(async (sql: string) => {
+      if (sql.includes("current_setting('statement_timeout')")) {
+        controller.abort();
+        return {
+          rows: [{ previous: "0", previous_ms: "0" }],
+          rowCount: 1,
+        };
+      }
+      return { rows: [], rowCount: 0 };
+    });
+    const client = { query, release: vi.fn() };
+    const pool = {
+      connect: vi.fn(async () => client),
+      end: vi.fn(async () => {}),
+      on: vi.fn(),
+    };
+    const Pool = vi.fn(function MockPool() {
+      return pool;
+    });
+    vi.doMock("@neondatabase/serverless", () => ({
+      Pool,
+      neon: vi.fn(),
+      neonConfig: {},
+    }));
+
+    const [{ createDbExec }, { actionExecutionStorage }] = await Promise.all([
+      import("./client.js"),
+      import("../action-frame.js"),
+    ]);
+    const exec = await createDbExec({
+      url: "postgresql://user:pass@ep-test.us-east-1.aws.neon.tech/db",
+    });
+    const frame: ActionExecutionFrame = {
+      key: {},
+      run: async () => undefined,
+      context: { caller: "tool", signal: controller.signal },
+      handlerEntered: true,
+      writeEntered: false,
+      changeEntered: false,
+      writeObserved: false,
+    };
+
+    await expect(
+      runInActionExecutionFrame(actionExecutionStorage, frame, () =>
+        transactionForTest(exec)((tx) =>
+          tx.execute({
+            sql: "UPDATE settings SET value = 1",
+            timeoutMs: 4_000,
+          }),
+        ),
+      ),
+    ).rejects.toMatchObject({ name: "AbortError" });
+
+    const statements = query.mock.calls.map(([sql]) => sql);
+    expect(statements[0]).toBe(
+      "BEGIN; SET LOCAL idle_in_transaction_session_timeout = 30000",
+    );
+    expect(
+      statements.some((sql) => String(sql).startsWith("UPDATE settings")),
+    ).toBe(false);
+    expect(
+      statements.some((sql) =>
+        String(sql).startsWith(
+          "SELECT set_config('statement_timeout', $1, true)",
+        ),
+      ),
+    ).toBe(true);
+    expect(statements.at(-1)).toBe("ROLLBACK");
+    expect(client.release).toHaveBeenCalledWith(undefined);
+  });
+
+  it("does not enter a postgres-js transaction callback after cancellation", async () => {
+    let releaseBegin!: () => void;
+    const beginReleased = new Promise<void>((resolve) => {
+      releaseBegin = resolve;
+    });
+    let beginStarted!: () => void;
+    const beginStartedPromise = new Promise<void>((resolve) => {
+      beginStarted = resolve;
+    });
+    const pool = {
+      options: { max: 2 },
+      begin: vi.fn(async (run: (tx: unknown) => Promise<unknown>) => {
+        beginStarted();
+        await beginReleased;
+        return run({ unsafe: vi.fn() });
+      }),
+      unsafe: vi.fn(),
+      end: vi.fn(async () => {}),
+    };
+    const postgres = vi.fn(() => pool);
+    vi.doMock("postgres", () => ({ default: postgres }));
+
+    const [{ createDbExec }, { actionExecutionStorage }] = await Promise.all([
+      import("./client.js"),
+      import("../action-frame.js"),
+    ]);
+    const exec = await createDbExec({ url: "postgres://db.test/agent-native" });
+    const controller = new AbortController();
+    const frame: ActionExecutionFrame = {
+      key: {},
+      run: async () => undefined,
+      context: { caller: "tool", signal: controller.signal },
+      handlerEntered: true,
+      writeEntered: false,
+      changeEntered: false,
+      writeObserved: false,
+    };
+    let callbackEntered = false;
+    const invocation = runInActionExecutionFrame(
+      actionExecutionStorage,
+      frame,
+      () =>
+        transactionForTest(exec)(async () => {
+          callbackEntered = true;
+        }),
+    );
+
+    try {
+      await beginStartedPromise;
+      controller.abort();
+      releaseBegin();
+      await expect(invocation).rejects.toMatchObject({ name: "AbortError" });
+      expect(callbackEntered).toBe(false);
+      expect(pool.unsafe).not.toHaveBeenCalled();
+    } finally {
+      releaseBegin();
+      await exec.close?.();
+    }
+  });
+
   it("discards a connection when transaction rollback fails", async () => {
     vi.stubEnv("NETLIFY", "true");
     const transactionError = Object.assign(new Error("lock timeout"), {
@@ -2403,6 +3124,7 @@ describe("db/client shared connection pools", () => {
 
 describe("db/client postgres-js request pool recovery", () => {
   afterEach(async () => {
+    vi.useRealTimers();
     const { closeDbExec } = await import("./client.js");
     await closeDbExec();
     vi.doUnmock("postgres");
@@ -2412,7 +3134,54 @@ describe("db/client postgres-js request pool recovery", () => {
     vi.resetModules();
   });
 
+  it.each(["pooled", "worker"] as const)(
+    "does not start a %s transaction after cancellation",
+    async (runtime) => {
+      if (runtime === "worker") vi.stubGlobal("__cf_env", {});
+      const begin = vi.fn(async (run: (tx: unknown) => Promise<unknown>) =>
+        run({ unsafe: vi.fn() }),
+      );
+      const pool = Object.assign(() => undefined, {
+        begin,
+        unsafe: vi.fn(),
+        end: vi.fn(async () => {}),
+      });
+      const postgres = vi.fn(() => pool);
+      vi.doMock("postgres", () => ({ default: postgres }));
+      const [{ createDbExec }, { actionExecutionStorage }] = await Promise.all([
+        import("./client.js"),
+        import("../action-frame.js"),
+      ]);
+      const exec = await createDbExec({ url: "postgres://db.test/app" });
+      const controller = new AbortController();
+      controller.abort();
+      const frame: ActionExecutionFrame = {
+        key: {},
+        run: async () => undefined,
+        context: { caller: "tool", signal: controller.signal },
+        handlerEntered: true,
+        writeEntered: false,
+        changeEntered: false,
+        writeObserved: false,
+      };
+      let callbackEntered = false;
+
+      await expect(
+        runInActionExecutionFrame(actionExecutionStorage, frame, () =>
+          transactionForTest(exec)(async () => {
+            callbackEntered = true;
+          }),
+        ),
+      ).rejects.toMatchObject({ name: "AbortError" });
+
+      expect(begin).not.toHaveBeenCalled();
+      expect(pool.unsafe).not.toHaveBeenCalled();
+      expect(callbackEntered).toBe(false);
+    },
+  );
+
   it("bounds a budgeted transaction statement on the server, and only that statement", async () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
     vi.stubEnv("DATABASE_URL", "postgres://db.test/app");
     vi.stubEnv("DATABASE_URL_UNPOOLED", "");
     vi.stubEnv("NETLIFY_DATABASE_URL", "");
@@ -2748,6 +3517,79 @@ describe("retryOnConnectionError budget", () => {
     expect(value).toBe("ok");
     expect(attempt).toHaveBeenCalledTimes(3);
   });
+
+  it.each(["57P03", "08001", "08004", "ECONNREFUSED", "EAI_AGAIN"])(
+    "retries a connection the database refused before any statement ran: %s",
+    async (code) => {
+      vi.useFakeTimers();
+      vi.stubEnv("DB_OP_TIMEOUT_MS", "15000");
+      const { retryOnConnectionError } = await import("./client.js");
+      const attempt = vi
+        .fn<() => Promise<string>>()
+        .mockRejectedValueOnce(
+          Object.assign(new Error("the database system is starting up"), {
+            code,
+          }),
+        )
+        .mockResolvedValue("ok");
+
+      const { value } = await runUntilSettled(() =>
+        retryOnConnectionError(attempt),
+      );
+
+      expect(value).toBe("ok");
+      expect(attempt).toHaveBeenCalledTimes(2);
+    },
+  );
+
+  it("fails with the same transient error when the database keeps refusing", async () => {
+    vi.useFakeTimers();
+    vi.stubEnv("DB_OP_TIMEOUT_MS", "15000");
+    const { isTransientDatabaseError, retryOnConnectionError } =
+      await import("./client.js");
+    const refusal = Object.assign(
+      new Error("the database system is starting up"),
+      { code: "57P03" },
+    );
+    const attempt = vi.fn<() => Promise<string>>().mockRejectedValue(refusal);
+
+    const { error } = await runUntilSettled(() =>
+      retryOnConnectionError(attempt),
+    );
+
+    expect(error).toBe(refusal);
+    expect(attempt).toHaveBeenCalledTimes(3);
+    expect(isTransientDatabaseError(error)).toBe(true);
+  });
+
+  it.each([
+    {
+      code: "23505",
+      message:
+        'duplicate key value violates unique constraint "connection_closed_events_pkey"',
+    },
+    { code: "57014", message: "canceling statement due to statement timeout" },
+    {
+      code: "57P01",
+      message: "terminating connection due to administrator command",
+    },
+  ])(
+    "does not retry a $code error a retry could repeat or make worse",
+    async ({ code, message }) => {
+      vi.useFakeTimers();
+      vi.stubEnv("DB_OP_TIMEOUT_MS", "15000");
+      const { retryOnConnectionError } = await import("./client.js");
+      const failure = Object.assign(new Error(message), { code });
+      const attempt = vi.fn<() => Promise<string>>().mockRejectedValue(failure);
+
+      const { error } = await runUntilSettled(() =>
+        retryOnConnectionError(attempt),
+      );
+
+      expect(error).toBe(failure);
+      expect(attempt).toHaveBeenCalledTimes(1);
+    },
+  );
 });
 
 describe("isUniqueViolation", () => {

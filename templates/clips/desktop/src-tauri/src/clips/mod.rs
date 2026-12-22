@@ -16,6 +16,7 @@ use tauri::{
     WebviewWindow, WebviewWindowBuilder,
 };
 
+use crate::accessibility::DictationDelivery;
 use crate::dlog;
 use crate::state::{
     ActiveMeetingId, DictationActive, LastTranscript, MeetingActive, PopoverParked,
@@ -41,6 +42,9 @@ static TOOLBAR_FINISHING: AtomicBool = AtomicBool::new(false);
 const BUBBLE_LABEL: &str = "bubble";
 pub(crate) const BUBBLE_WINDOW_TITLE: &str = "Clips Camera";
 const BUBBLE_DESTROYED_EVENT: &str = "clips:bubble-destroyed";
+/// Sent when the bubble lets go of the camera; a rich recording's camera
+/// track lets go of it too.
+pub(crate) const RELEASE_CAMERA_EVENT: &str = "clips:release-camera";
 const PREPARING_LABEL: &str = "preparing";
 const FINALIZING_LABEL: &str = "finalizing";
 const FLOW_BAR_LABEL: &str = "flow-bar";
@@ -1973,7 +1977,7 @@ pub async fn hide_recording_chrome(
 }
 
 fn close_bubble_window(app: &AppHandle) {
-    let _ = app.emit("clips:release-camera", ());
+    let _ = app.emit(RELEASE_CAMERA_EVENT, ());
     if let Some(w) = app.get_webview_window(BUBBLE_LABEL) {
         let _ = w.hide();
         dlog!("[clips-tray] close_bubble - destroying bubble webview");
@@ -2549,21 +2553,24 @@ pub async fn complete_voice_dictation(app: AppHandle, text: String) -> Result<St
     }
     crate::tray::rebuild_tray_menu(&app);
     #[cfg(target_os = "macos")]
-    {
-        let had_text_field_at_start = app
-            .try_state::<VoiceTargetTextField>()
-            .and_then(|state| state.0.lock().ok().and_then(|g| *g))
-            .unwrap_or_else(crate::accessibility::focused_text_field_available);
-        if !had_text_field_at_start {
-            write_clipboard(&trimmed)?;
-            eprintln!(
-                "[clips-tray] complete_voice_dictation: no focused text field — copied to clipboard"
-            );
-            return Ok("copied".into());
-        }
+    let delivery = app
+        .try_state::<VoiceTargetTextField>()
+        .and_then(|state| state.0.lock().ok().and_then(|g| *g))
+        .unwrap_or_else(crate::accessibility::focused_dictation_delivery);
+    #[cfg(not(target_os = "macos"))]
+    let delivery = DictationDelivery::Paste;
+    if delivery == DictationDelivery::Copy {
+        write_clipboard(&trimmed)?;
+        eprintln!(
+            "[clips-tray] complete_voice_dictation: no focused text field — copied to clipboard"
+        );
+        return Ok("copied".into());
     }
 
-    match insert_text_for_frontmost(&app, &trimmed, "complete_voice_dictation") {
+    match insert_text_for_frontmost(&app, &trimmed, "complete_voice_dictation", delivery) {
+        Ok(()) if delivery == DictationDelivery::PasteAndKeepOnClipboard => {
+            Ok("inserted-and-copied".into())
+        }
         Ok(()) => Ok("inserted".into()),
         Err(insert_error) => match write_clipboard(&trimmed) {
             Ok(()) => {
@@ -2601,13 +2608,19 @@ pub async fn paste_last_dictation(app: AppHandle) -> Result<(), String> {
     let Some(text) = text.filter(|t| !t.trim().is_empty()) else {
         return Ok(());
     };
-    insert_text_for_frontmost(&app, text.trim(), "paste_last_dictation")
+    insert_text_for_frontmost(
+        &app,
+        text.trim(),
+        "paste_last_dictation",
+        DictationDelivery::Paste,
+    )
 }
 
 fn insert_text_for_frontmost(
     app: &AppHandle,
     trimmed: &str,
     caller: &'static str,
+    delivery: DictationDelivery,
 ) -> Result<(), String> {
     #[cfg(target_os = "macos")]
     let frontmost_bundle_id = frontmost_bundle_identifier();
@@ -2641,14 +2654,22 @@ fn insert_text_for_frontmost(
     #[cfg(target_os = "macos")]
     match strategy {
         TextInsertionStrategy::ClipboardPaste => {
-            let prior_clipboard = read_clipboard();
+            let prior_clipboard = delivery.clipboard_to_restore(read_clipboard());
             write_clipboard(&trimmed)?;
             paste_clipboard(voice_target_bundle_id, trimmed.clone(), prior_clipboard);
         }
-        TextInsertionStrategy::UnicodeType => type_text_unicode(&trimmed, voice_target_bundle_id),
+        TextInsertionStrategy::UnicodeType => {
+            type_text_unicode(&trimmed, voice_target_bundle_id);
+            if delivery == DictationDelivery::PasteAndKeepOnClipboard {
+                write_clipboard(&trimmed)?;
+            }
+        }
     }
     #[cfg(not(target_os = "macos"))]
-    type_text_unicode(trimmed);
+    {
+        let _ = delivery;
+        type_text_unicode(trimmed);
+    }
     Ok(())
 }
 
@@ -2681,7 +2702,17 @@ pub fn remember_voice_target(app: &AppHandle) {
     #[cfg(target_os = "macos")]
     {
         let target = frontmost_bundle_identifier();
-        let has_text_field = crate::accessibility::focused_text_field_available();
+        let state = crate::accessibility::focused_text_field_state();
+        let delivery = DictationDelivery::from_focus(state);
+        eprintln!(
+            "[clips-tray] voice target {}: text field {}",
+            target.as_deref().unwrap_or("-"),
+            match state {
+                Some(true) => "yes",
+                Some(false) => "no",
+                None => "unknown (Accessibility did not answer; will paste and keep on clipboard)",
+            }
+        );
         if let Some(state) = app.try_state::<VoiceTargetBundle>() {
             if let Ok(mut g) = state.0.lock() {
                 *g = target;
@@ -2689,7 +2720,7 @@ pub fn remember_voice_target(app: &AppHandle) {
         }
         if let Some(state) = app.try_state::<VoiceTargetTextField>() {
             if let Ok(mut g) = state.0.lock() {
-                *g = Some(has_text_field);
+                *g = Some(delivery);
             }
         }
     }

@@ -158,7 +158,8 @@ test.describe("drag feedback", () => {
       steps: 4,
     });
     await page.mouse.move(dst.x + dst.width / 2, dst.y + 3, { steps: 14 });
-    await expect(page.locator("[data-layer-drop-indicator]")).toHaveCount(1);
+    // oracle-change: the design-system layer tree marks the drop target with data-drop
+    await expect(page.locator(".layer-tree-row[data-drop]")).toHaveCount(1);
     await page.mouse.up();
     await app.settled();
 
@@ -190,8 +191,10 @@ test.describe("drag feedback", () => {
         return surface ? getComputedStyle(surface).cursor : null;
       });
     expect(await cursor()).toBe("default");
-    await toolbar(page).locator('button[aria-label="Move options"]').click();
-    await page.getByRole("menuitem", { name: /Hand/i }).first().click();
+    // oracle-change: Hand is its own toolbar button (Pan), not an item in a Move menu.
+    await toolbar(page)
+      .getByRole("button", { name: "Pan", exact: true })
+      .click();
     await expect.poll(cursor).toBe("grab");
   });
 });

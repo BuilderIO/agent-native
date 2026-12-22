@@ -1,4 +1,4 @@
-import { defineAction } from "@agent-native/core/action";
+import { defineAction, isOutsideAgentCall } from "@agent-native/core/action";
 import { z } from "zod";
 
 import { getDb } from "../server/db/index.js";
@@ -18,9 +18,14 @@ export default defineAction({
     direction: z.enum(["pull", "push"]),
   }),
   http: { method: "POST" },
+  needsApproval: ({ direction }, ctx) =>
+    direction === "push" && isOutsideAgentCall(ctx),
+  mcpTool: "search",
   run: async (args, ctx) => {
     const documentId = resolveDocumentId(args);
-    const owner = await getNotionDocumentOwner(documentId);
+    const owner = await getNotionDocumentOwner(documentId, {
+      requireOwner: args.direction === "push",
+    });
     if (args.direction === "pull") {
       // Pulling writes Notion's text into the page. Pushing leaves the page alone.
       await assertAgentsMayEditPagesText(getDb(), [documentId], ctx);

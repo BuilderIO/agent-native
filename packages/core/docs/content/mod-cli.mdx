@@ -1,0 +1,34 @@
+---
+title: "Mod CLI"
+description: "Use the command line to download an open-source app, apply a mod and run your own copy."
+---
+
+# Mod CLI
+
+The [skills](/docs/skills/) run this CLI for you. Use it directly in scripts or when you want to run each step yourself.
+
+## Set up the CLI {#setup}
+
+Use Node.js 22.18 or later and Git with your author name and email configured. Each app has its own requirements. This T3 Code revision uses Node.js 26.14.0 and pnpm 12.26.0. OpenCode uses Bun 1.4.4.
+
+```bash
+npx an-mod@latest t3-code simple-sidebar
+```
+
+Add `--plan` to inspect the repository, base revision and files before installing. The default parent is `~/.agent-native/apps`. Use `--dir <parent>` for a separate copy. Repeating the command opens the same modded branch. Use `npx an-mod rollback --repo t3` to undo the last change.
+
+## Apply a mod step by step {#paste-table}
+
+To try [Paste table](/apps/mods/excalidraw-paste-table/) in Excalidraw, review the [upstream source](https://github.com/excalidraw/excalidraw) and run the following commands.
+
+```bash
+npx an-mod install excalidraw
+npx an-mod find "paste table"
+npx an-mod add excalidraw-paste-table --plan
+npx an-mod add excalidraw-paste-table
+npx an-mod open excalidraw
+```
+
+Copy two rows of cells, paste them onto the canvas and choose **Table**. Edit a cell to check that the table works.
+
+The [CLI reference](/docs/mod-cli-reference/) lists the commands, flags and exit codes for scripts.

@@ -1,16 +1,25 @@
-import { defineAction } from "@agent-native/core/action";
+import { defineAction, defineActionErrors } from "@agent-native/core/action";
 import { writeAppState } from "@agent-native/core/application-state";
-import { eq } from "drizzle-orm";
+import { and, eq, ne, sql } from "drizzle-orm";
 import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
 import { requireOrganizationAccess } from "../server/lib/recordings.js";
 
+const errors = defineActionErrors("space_name_taken");
+
 export default defineAction({
-  description: "Rename a space and/or change its color / emoji.",
+  description:
+    "Rename a space and/or change its color / emoji. Names are unique within an organization, ignoring case and surrounding whitespace.",
   schema: z.object({
     id: z.string().describe("Space id"),
-    name: z.string().min(1).optional().describe("New name"),
+    name: z
+      .string()
+      .min(1)
+      .optional()
+      .describe(
+        "New name; must be unique within the organization, ignoring case and surrounding whitespace",
+      ),
     color: z
       .string()
       .regex(/^#[0-9a-fA-F]{3,8}$/)
@@ -21,6 +30,8 @@ export default defineAction({
       .nullish()
       .describe("New emoji glyph — pass null to clear"),
   }),
+  mcpTool: "search",
+  errors,
   run: async (args) => {
     const db = getDb();
     const [existing] = await db
@@ -45,10 +56,36 @@ export default defineAction({
       };
     }
 
-    await db
-      .update(schema.spaces)
-      .set(patch)
-      .where(eq(schema.spaces.id, args.id));
+    await db.transaction(async (tx) => {
+      if (typeof patch.name === "string") {
+        await tx.execute(
+          sql`SELECT pg_advisory_xact_lock(hashtextextended(${`clips:space-name:${existing.organizationId}`}, 0::bigint))`,
+        );
+        const duplicates = await tx
+          .select({ id: schema.spaces.id })
+          .from(schema.spaces)
+          .where(
+            and(
+              eq(schema.spaces.organizationId, existing.organizationId),
+              ne(schema.spaces.id, args.id),
+              sql`lower(trim(${schema.spaces.name})) = lower(${patch.name})`,
+            ),
+          )
+          .limit(1);
+        if (duplicates.length > 0) {
+          errors.noWrite(
+            "A space with that name already exists in this organization.",
+            "space_name_taken",
+            { statusCode: 409 },
+          );
+        }
+      }
+
+      await tx
+        .update(schema.spaces)
+        .set(patch)
+        .where(eq(schema.spaces.id, args.id));
+    });
     await writeAppState("refresh-signal", { ts: Date.now() });
 
     const [updated] = await db

@@ -1,6 +1,7 @@
 // @vitest-environment happy-dom
 
-import { act, type ReactNode } from "react";
+import { setAgentKitControlsRoute } from "@agent-native/toolkit/design-system/agentkit-controls-route";
+import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -13,21 +14,25 @@ vi.mock("@agent-native/core/client/i18n", () => ({
       options ? `${key}:${JSON.stringify(options)}` : key,
 }));
 
-vi.mock("@/components/ui/tooltip", () => ({
-  Tooltip: ({ children }: { children: ReactNode }) => children,
-  TooltipTrigger: ({ children }: { children: ReactNode }) => children,
-  TooltipContent: ({ children }: { children: ReactNode }) => (
-    <div data-tooltip-content>{children}</div>
-  ),
-}));
-
 const sendToDesignAgentChat = vi.fn((..._args: unknown[]) => "tab-1");
 vi.mock("@/lib/agent-chat", () => ({
   sendToDesignAgentChat: (...args: unknown[]) => sendToDesignAgentChat(...args),
 }));
 
 const toastFn = vi.fn();
-vi.mock("sonner", () => ({ toast: (...args: unknown[]) => toastFn(...args) }));
+vi.mock("@agent-native/toolkit/ui/base-ui/toast", async () => {
+  const { registerBaseUiToast } =
+    await import("@agent-native/toolkit/design-system/base-ui-toast-handle");
+  const toast = {
+    add: (options: { title: unknown }) => {
+      toastFn(options.title);
+      return "toast-1";
+    },
+    close: () => {},
+  };
+  registerBaseUiToast(toast);
+  return { toast };
+});
 
 const CANVAS_RECT = {
   x: 0,
@@ -118,6 +123,7 @@ async function renderPins(
 let cleanup: (() => Promise<void>) | undefined;
 
 beforeEach(() => {
+  setAgentKitControlsRoute("base-ui");
   (
     globalThis as typeof globalThis & { IS_REACT_ACT_ENVIRONMENT: boolean }
   ).IS_REACT_ACT_ENVIRONMENT = true;

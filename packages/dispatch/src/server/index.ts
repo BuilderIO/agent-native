@@ -7,6 +7,7 @@ import {
 import { dispatchActions } from "../actions/index.js";
 import type { DispatchConfig } from "../config.js";
 import { dispatchAccessDescriptor } from "../shared/app-roles.js";
+import { getDispatchConfig, setDispatchConfig } from "./lib/dispatch-config.js";
 export {
   listOrganizationVisibleWorkspaceApps,
   listWorkspaceApps,
@@ -22,18 +23,16 @@ export {
   orgAppsDirectoryCache,
 } from "./lib/org-apps-directory-cache.js";
 
-defineAppRoles(dispatchAccessDescriptor, { allowOrgAdmins: true });
+defineAppRoles(dispatchAccessDescriptor, {
+  allowOrgAdmins: dispatchAccessDescriptor.orgAdminsHaveAccess,
+});
 
 registerPackageActions(dispatchActions);
 
-let activeConfig: DispatchConfig = {};
-
-export function getDispatchConfig(): DispatchConfig {
-  return activeConfig;
-}
+export { getDispatchConfig };
 
 export function setupDispatch(config: DispatchConfig = {}): NitroPluginDef {
-  activeConfig = Object.freeze({ ...config });
+  setDispatchConfig(config);
   return (nitroApp) => {
     void nitroApp;
   };
@@ -49,3 +48,6 @@ export {
 export { default as dispatchCoreRoutesPlugin } from "./plugins/core-routes.js";
 
 export type { DispatchConfig } from "../config.js";
+
+export { createGoogleBrokerAdmission } from "../db/google-broker-admission.js";
+export { handleGoogleBrokerRpc } from "./lib/google-broker-rpc.js";

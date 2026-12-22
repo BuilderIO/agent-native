@@ -2,17 +2,63 @@ import { commentAttributionMessagesByLocale } from "../../shared/comment-attribu
 import { buildMessagesForLocale } from "../i18n-data";
 
 const database = {
+  subItems: "Subitens",
+  subItemsParentColumnName: "Item pai",
+  addSubItem: "Adicionar subitem",
+  newSubItemTitle: "Título do novo subitem",
+  openSubItemsOf: "Mostrar subitens de {{title}}",
+  closeSubItemsOf: "Ocultar subitens de {{title}}",
+  subItemsContextRow: "Exibido porque um subitem corresponde",
+  failedToAddSubItem: "Não foi possível adicionar o subitem",
+  subItemAddedAtTopLevel: "A linha foi adicionada, mas não como subitem",
+  subItemLoop:
+    "Uma linha não pode ficar aninhada sob ela mesma nem sob um dos próprios subitens.",
+  subItemOneParent: "Uma linha só pode ter um item pai.",
+  failedToTurnOnSubItems: "Não foi possível ativar os subitens",
+  searchForAParent: "Buscar um item pai",
+  removeParent: "Remover item pai",
+  dependencies: "Dependências",
+  dependenciesBlockedByColumnName: "Bloqueado por",
+  dependenciesBlockingColumnName: "Bloqueando",
+  dependencyLoop:
+    "Uma linha não pode ser bloqueada por ela mesma nem por uma linha que ela já bloqueia, diretamente ou por meio de outras linhas.",
+  dependencyRowNotEditable:
+    "Você não pode editar uma dessas linhas, então o “Bloqueado por” dela não pode mudar.",
+  dependencyChanged: "Essas linhas mudaram enquanto salvávamos. Tente de novo.",
+  failedToTurnOnDependencies: "Não foi possível ativar as dependências",
+  turnOffDependenciesQuestion: "Desativar as dependências?",
+  turnOffDependenciesDescription:
+    "Isso exclui as colunas “Bloqueado por” e “Bloqueando” e todos os vínculos nelas. Não dá para desfazer.",
+  turnOff: "Desativar",
+  failedToTurnOffDependencies: "Não foi possível desativar as dependências",
+  searchForABlocker: "Buscar uma linha que bloqueia estas",
+  clearBlockedBy: "Limpar “Bloqueado por”",
   fitToWidth: "Ajustar à largura",
   githubLinkTitle: "Vincular uma pasta do GitHub",
   githubNewCollectionTitle: "Nova coleção a partir de uma pasta do GitHub",
   githubLinkDescription:
-    "Os documentos da pasta aparecem aqui como páginas somente leitura e se atualizam sozinhos quando os arquivos mudam no GitHub.",
+    "Os documentos da pasta aparecem aqui como páginas e se atualizam sozinhos quando os arquivos mudam no GitHub.",
   githubNewCollectionDescription:
-    "O Content cria uma coleção com o nome da pasta. Os documentos da pasta aparecem lá como páginas somente leitura e se atualizam sozinhos quando os arquivos mudam no GitHub.",
+    "O Content cria uma coleção com o nome da pasta. Os documentos da pasta aparecem lá como páginas e se atualizam sozinhos quando os arquivos mudam no GitHub.",
   githubLinkUrlLabel: "Link da pasta do GitHub",
   githubLinkUrlHelp:
     "No GitHub, abra a pasta e copie o endereço do seu navegador.",
   githubLinkCheck: "Verificar pasta",
+  githubModeHeading: "Edição",
+  githubModeViewOnly: "Somente leitura",
+  githubModeViewOnlyHelp:
+    "Para mudar uma página, edite o arquivo dela no GitHub.",
+  githubModeReview: "Revisar antes de enviar as alterações",
+  githubModeReviewHelp:
+    "As páginas são editadas aqui. O bot do GitHub do Content propõe essas edições em um pull request, e cada push é mesclado com elas.",
+  githubModeBotNotInstalled:
+    "Para editar aqui, este repositório precisa do bot do GitHub do Content.",
+  githubModeInstallBot: "Instalar o bot no GitHub",
+  githubModeCheckAgain: "Verificar de novo",
+  githubModeBotSuspended:
+    "O bot do GitHub do Content está suspenso neste repositório. Quem gerencia o repositório pode reativá-lo nas configurações do GitHub.",
+  githubModeBotUnreachable:
+    "Não foi possível verificar o bot do GitHub do Content neste repositório.",
   githubLinkReading: "Lendo a pasta no GitHub…",
   githubConnectChecking: "Verificando sua conexão com o GitHub…",
   githubConnectPrompt:
@@ -107,31 +153,102 @@ const database = {
   githubDetailFolder: "Pasta",
   githubDetailBranch: "Branch",
   githubDetailVersion: "Versão",
-  githubDetailUpdated: "Última atualização",
-  githubCheckForUpdates: "Verificar atualizações",
+  sourceDetailUpdated: "Última atualização",
   githubOpenFolder: "Abrir no GitHub",
-  githubUnlinkFolder: "Desvincular pasta…",
   githubUnlinkTitle: "Desvincular esta pasta do GitHub?",
   githubUnlinkBodyOne:
     "A página continua aqui e vira uma página normal que você pode editar. As mudanças no GitHub não vão mais chegar. Para vincular esta pasta de novo depois, você vai usar uma nova coleção.",
   githubUnlinkBody:
     "As {{count}} páginas continuam aqui e viram páginas normais que você pode editar. As mudanças no GitHub não vão mais chegar. Para vincular esta pasta de novo depois, você vai usar uma nova coleção.",
-  githubUnlink: "Desvincular",
-  githubUnlinking: "Desvinculando…",
-  githubUnlinkedToast:
-    "Pasta desvinculada. Suas páginas foram mantidas e agora você pode editá-las.",
-  githubUnlinkFailed: "Não foi possível desvincular a pasta",
+  sourceUnlinkConfirm: "Desvincular",
+  sourceUnlinking: "Desvinculando…",
+  sourceUnlinkedToast:
+    "Desvinculado. Suas páginas foram mantidas e agora você pode editá-las.",
+  sourceSyncNow: "Sincronizar agora",
+  sourceUnlink: "Desvincular…",
+  sourceUnlinkFailed: "Não foi possível desvincular",
+  sourceFromBuilderModel: "Do modelo {{name}} no Builder",
+  sourceDetailsFromBuilderModel: "Detalhes do modelo {{name}} no Builder",
+  sourceDetailsFromNotionDatabase:
+    "Detalhes do banco de dados {{name}} no Notion",
+  sourceDetailModel: "Modelo",
+  sourceDetailDatabase: "Banco de dados",
+  sourceUnlinkBuilderTitle: "Desvincular este modelo do Builder?",
+  sourceUnlinkBuilderBodyOne:
+    "A página continua aqui e vira uma página normal que você pode editar. As mudanças no Builder não vão mais chegar.",
+  sourceUnlinkBuilderBody:
+    "As {{count}} páginas continuam aqui e viram páginas normais que você pode editar. As mudanças no Builder não vão mais chegar.",
+  sourceUnlinkNotionTitle: "Desvincular este banco de dados do Notion?",
+  sourceUnlinkNotionBodyOne:
+    "A página continua aqui e você ainda pode editá-la. Os detalhes do Notion não vão mais chegar.",
+  sourceUnlinkNotionBody:
+    "As {{count}} páginas continuam aqui e você ainda pode editá-las. Os detalhes do Notion não vão mais chegar.",
+  sourceProblemNotion: "Não foi possível atualizar a partir do Notion.",
+  sourceProblemBuilder: "Não foi possível atualizar do Builder.",
+  sourceShowingDetailsAsOf: "Mostrando os detalhes como estavam {{time}}.",
+  notionSyncedToast: "Atualizado a partir do Notion.",
   githubFromFolder: "Da pasta {{folder}} no GitHub",
   githubFromRepo: "De {{repo}} no GitHub",
-  githubUpdatedAgo: "Última atualização: {{time}}",
-  githubJustNow: "agora mesmo",
-  githubNotUpdatedYet: "Ainda sem atualização",
+  sourceUpdatedAgo: "Última atualização: {{time}}",
+  sourceJustNow: "agora mesmo",
+  sourceNotUpdatedYet: "Ainda sem atualização",
   githubEditOnGitHub: "Editar no GitHub",
-  githubDetails: "Detalhes",
+  sourceDetails: "Detalhes",
   githubNotShownOne: "1 arquivo não exibido",
   githubNotShown: "{{count}} arquivos não exibidos",
   githubNotShownHeading: "Não exibidos",
-  githubShowingAsOf: "Mostrando as páginas como estavam {{time}}.",
+  sourceShowingPagesAsOf: "Mostrando as páginas como estavam {{time}}.",
+  sourcePanelFromGitHubFolder:
+    "As páginas vêm da pasta {{folder}} em {{repo}}.",
+  sourcePanelFromGitHubRepo: "As páginas vêm de {{repo}}.",
+  sourcePanelFromBuilderModel: "As páginas vêm do modelo {{name}}.",
+  sourcePanelDetailsFromBuilderModel:
+    "Os detalhes vêm do modelo {{name}} e são adicionados às páginas correspondentes aqui.",
+  sourcePanelDetailsFromNotionDatabase:
+    "Os detalhes vêm do banco de dados {{name}} e são adicionados às páginas correspondentes aqui.",
+  sourceUpToDate: "Atualizado · verificado {{time}}",
+  sourceNoDetailsChosen: "Nenhum detalhe escolhido ainda.",
+  sourceLoadingPageContent:
+    "Carregando o conteúdo das páginas: {{done}} de {{total}}",
+  sourceEditingGitHub:
+    "Você não pode editar estas páginas aqui. Edite no GitHub.",
+  sourceEditingGitHubReview:
+    "Você pode editar estas páginas aqui. Se o bot do GitHub do Content estiver instalado neste repositório, ele propõe essas edições em um pull request. Cada push para o GitHub é mesclado com elas.",
+  sourceEditingNotion:
+    "Você não pode editar aqui os detalhes do Notion. Edite no Notion.",
+  sourceEditingBuilderDetails:
+    "Você não pode editar aqui os detalhes do Builder. Edite no Builder.",
+  sourceEditingBuilderReadOnly:
+    "As edições feitas aqui não são enviadas ao Builder.",
+  sourceEditingBuilderStageOnly:
+    "As edições feitas aqui são salvas no Builder para revisão, sem publicar.",
+  sourceEditingBuilderPublish:
+    "As edições feitas aqui mudam o site no ar depois da revisão.",
+  sourceNoChangesWaiting: "Nenhuma mudança esperando",
+  sourcePagesChangedOne: "1 página alterada",
+  sourcePagesChanged: "{{count}} páginas alteradas",
+  sourceChangesCheckFailed: "Não foi possível verificar se há mudanças.",
+  sourceReviewAndSend: "Revisar e enviar",
+  sourceMore: "Mais",
+  sourceBuilderEditsHeading: "O que acontece com minhas edições",
+  sourceBuilderEditsDontSend: "Não enviar",
+  sourceBuilderEditsSaveForReview: "Salvar no Builder para revisão",
+  sourceBuilderEditsPublish: "Publicar no site no ar",
+  sourceBuilderPublishConfirmTitle: "Publicar as edições no site no ar?",
+  sourceBuilderPublishConfirmBody:
+    "As edições que você enviar daqui depois da revisão vão mudar o site no ar na hora.",
+  sourceMatchedOn: "As páginas são combinadas por {{field}}.",
+  sourceMatchedOnIgnoringCase:
+    "As páginas são combinadas por {{field}}, ignorando maiúsculas.",
+  sourceAmbiguousMatch:
+    "Algumas células estão vazias porque várias linhas de origem correspondem. Verifique se há duplicatas no campo de correspondência.",
+  sourceMatchedOnCustom:
+    "As páginas são combinadas por {{field}} com uma regra própria.",
+  sourceUnlinkKeepsPages:
+    "As páginas continuam aqui e passam a ser suas para editar.",
+  sourceUnlinkKeepsDetailPages:
+    "As páginas continuam aqui e você ainda pode editá-las.",
+  sourceChooseDetails: "Escolher detalhes",
   githubSyncingProgress: "Trazendo mudanças: {{done}} de {{total}} arquivos",
   githubPicturesWaiting:
     "Algumas imagens só vão aparecer quando um administrador do espaço de trabalho configurar o armazenamento de arquivos.",
@@ -352,6 +469,8 @@ const database = {
   checksOnly: "Apenas verificações",
   pushed: "Enviado",
   ready: "Pronto",
+  openFullScreen: "Abrir em tela cheia",
+  closeFullScreen: "Fechar tela cheia",
   openAsFullPage: "Abrir como página completa",
   pick: "e escolher",
   addAStatusSelectMultiSelectOrCheckboxPropertyToGroup:
@@ -365,7 +484,6 @@ const database = {
   addProperty: "Adicionar propriedade",
   back: "Voltar",
   builderSpace: "Espaço do Builder",
-  connectNotionFirst: "Conecte o Notion primeiro",
   connected: "Conectado",
   builderBulkUpdateNotStaged: "Atualização em massa do Builder não preparada",
   builderBulkUpdateStaged: "Atualização em massa do Builder preparada",
@@ -373,8 +491,6 @@ const database = {
   builderWriteModeWasNotChanged: "O modo de escrita do Builder não mudou",
   closeDatabaseSettings: "Fechar configurações da coleção",
   closeSearch: "Fechar busca",
-  databaseRowsAndLocalPropertiesWereKeptIntact:
-    "As linhas do banco e propriedades locais foram mantidas.",
   failedToAttachSource: "Falha ao anexar fonte",
   failedToCreateRow: "Falha ao criar linha",
   pageCreatedCollectionRefreshFailed:
@@ -405,16 +521,17 @@ const database = {
   failedToSavePagePreview: "Falha ao salvar prévia da página",
   failedToSaveView: "Falha ao salvar visualização",
   failedToUpdateCheckbox: "Falha ao atualizar caixa de seleção",
+  undoPropertyChangedSince:
+    "Não desfeito: esta propriedade mudou depois da sua edição",
+  redoPropertyChangedSince:
+    "Não refeito: esta propriedade mudou depois de desfazer",
+  undoPropertyFailed: "Não foi possível desfazer a alteração da propriedade",
+  redoPropertyFailed: "Não foi possível refazer a alteração da propriedade",
   failedToUpdateEverySelectedRow:
     "Falha ao atualizar todas as linhas selecionadas",
   filter: "Filtro",
-  filterBy: "Filtrar por...",
-  addAdvancedFilter: "Adicionar filtro avancado",
-  addFilterRule: "Adicionar regra de filtro",
-  addFilterGroup: "Adicionar grupo de filtros",
   nestedFilterGroupUnavailable:
     "Grupos de filtros aninhados precisam de atualizacao do modelo de dados",
-  deleteFilter: "Excluir filtro",
   where: "Onde",
   sortBy: "Ordenar por...",
   group: "Grupo",
@@ -423,8 +540,6 @@ const database = {
   layout: "Layout",
   matchExistingItemsToDetails:
     "Correspondência de itens existentes com detalhes",
-  moveFilterDown: "Mover para baixo",
-  moveFilterUp: "Mover para cima",
   name: "Nome",
   nameColumnMenu: "Menu da coluna Nome",
   newBoardGroupName: "Nome do novo grupo do quadro",
@@ -436,6 +551,7 @@ const database = {
   newProperty: "Nova propriedade",
   newViewName: "Nome da nova visualização",
   nextDatabasePage: "Próxima página da coleção",
+  previewPosition: "{{index}} de {{total}}",
   nextMonth: "Próximo mês",
   nextTimelineRange: "Próximo intervalo da linha do tempo",
   noRowsMatchThisView: "Nenhuma linha corresponde a esta visualização",
@@ -451,6 +567,27 @@ const database = {
   resizeNameColumn: "Redimensionar coluna Nome",
   search: "Buscar",
   saveForEveryone: "Salvar para todos",
+  notSaved: "Não salvo",
+  notSavedNote: "Só você vê estas alterações.",
+  resetToSavedView: "Redefinir para a visualização salva",
+  savedForEveryone: "Salvo para todos",
+  undo: "Desfazer",
+  undoSaveSavedSince:
+    "Alguém salvou esta visualização desde então, por isso ela fica como essa pessoa deixou.",
+  sortedBy: "Ordenado por",
+  sortDragHandle: "Arrastar {{sort}}",
+  removeSortLine: "Remover ordenação: {{sort}}",
+  filterShowingWhere: "Mostrando linhas em que",
+  filterRowShown: "{{count}} linha exibida",
+  filterRowsShown: "{{count}} linhas exibidas",
+  filterNone: "Sem filtros. Todas as linhas aparecem.",
+  filterAnd: "e",
+  filterNoRowsMatchSearch:
+    "Nenhuma linha desta visualização corresponde a “{{search}}”",
+  filterRowHiddenBy: "“{{row}}” corresponde, mas um filtro a oculta:",
+  filterAGroup: "um grupo de filtros",
+  filterAndMore: "e mais {{count}}",
+  filterRows: "linhas",
   searchBuilderModels: "Buscar modelos do Builder",
   searchGroupProperties: "Buscar propriedades de grupo",
   searchModels: "Buscar modelos",
@@ -459,8 +596,6 @@ const database = {
   searchProperties: "Buscar propriedades",
   somethingWentWrong: "Algo deu errado",
   sort: "Ordenar",
-  sourceDisconnected: "Fonte desconectada",
-  sourceWasNotDisconnected: "A fonte não foi desconectada",
   sources: "Fontes",
   table: "Tabela",
   tryAgain: "Tente novamente.",
@@ -474,65 +609,71 @@ const database = {
   unfreezeColumns: "Desafixar colunas",
   selectAllLoadedRows: "Selecionar todas as linhas carregadas",
   clearSelectedRows: "Desmarcar linhas",
-  filterOperatorContains: "Contém",
-  filterOperatorDoesNotContain: "Não contém",
-  filterOperatorStartsWith: "Começa com",
-  filterOperatorEndsWith: "Termina com",
-  filterOperatorIs: "É",
-  filterOperatorIsNot: "Não é",
-  filterOperatorGreaterThan: "Maior que",
-  filterOperatorLessThan: "Menor que",
-  filterOperatorGreaterThanOrEqual: "Maior ou igual a",
-  filterOperatorLessThanOrEqual: "Menor ou igual a",
-  filterOperatorBefore: "Antes de",
-  filterOperatorAfter: "Depois de",
-  filterOperatorOnOrBefore: "Igual ou anterior a",
-  filterOperatorOnOrAfter: "Igual ou posterior a",
-  filterOperatorBetween: "Entre",
-  filterOperatorIsWithin: "Está dentro de",
-  filterOperatorIsEmpty: "Está vazio",
-  filterOperatorIsNotEmpty: "Não está vazio",
-  filterOperatorChecked: "Marcado",
-  filterOperatorUnchecked: "Desmarcado",
-  filterDateExact: "Data exata",
-  filterDateToday: "Hoje",
-  filterDateTomorrow: "Amanhã",
-  filterDateYesterday: "Ontem",
-  filterDatePast: "Passado",
-  filterDateThis: "Este",
-  filterDateNext: "Próximo",
-  filterDateDays_zero: "dias",
-  filterDateDays_one: "dia",
-  filterDateDays_two: "dias",
-  filterDateDays_few: "dias",
-  filterDateDays_many: "dias",
-  filterDateDays_other: "dias",
-  filterDateWeeks_zero: "semanas",
-  filterDateWeeks_one: "semana",
-  filterDateWeeks_two: "semanas",
-  filterDateWeeks_few: "semanas",
-  filterDateWeeks_many: "semanas",
-  filterDateWeeks_other: "semanas",
-  filterDateMonths_zero: "meses",
-  filterDateMonths_one: "mês",
-  filterDateMonths_two: "meses",
-  filterDateMonths_few: "meses",
-  filterDateMonths_many: "meses",
-  filterDateMonths_other: "meses",
-  filterDateYears_zero: "anos",
-  filterDateYears_one: "ano",
-  filterDateYears_two: "anos",
-  filterDateYears_few: "anos",
-  filterDateYears_many: "anos",
-  filterDateYears_other: "anos",
-  filterDatePastRange: "Desde {{count}} {{unit}} atrás",
-  filterDateNextRange: "Até daqui a {{count}} {{unit}}",
-  filterDateThisWeek: "Esta semana",
-  filterDateThisMonth: "Este mês",
-  filterDateThisYear: "Este ano",
-  filterDateRangeValue: "{{start}} a {{end}}",
-  filterChooseDates: "Escolher datas",
-  filterChooseOption: "Escolher opção",
+  fillWithAi: "Preencher com IA",
+  fillWithAiTitle: "Preencher {{name}} com IA",
+  fillWithAiDescription:
+    "Cada linha tem sua própria execução de IA, que lê a página dessa linha e escreve apenas na célula dela.",
+  fillWithAiDescriptionOptions:
+    "Cada linha tem sua própria execução de IA, que lê a página dessa linha e escolhe entre as opções desta coluna.",
+  fillWithAiInstructionLabel: "O que deve ir em cada célula?",
+  fillWithAiInstructionPlaceholder:
+    "Por exemplo: uma descrição da página em uma frase para resultados de busca",
+  fillWithAiRewrite: "Reescrever também as células que têm um valor",
+  fillWithAiCount_zero: "Preenche {{count}} célula vazia nesta visualização",
+  fillWithAiCount_one: "Preenche {{count}} célula vazia nesta visualização",
+  fillWithAiCount_two: "Preenche {{count}} células vazias nesta visualização",
+  fillWithAiCount_few: "Preenche {{count}} células vazias nesta visualização",
+  fillWithAiCount_many: "Preenche {{count}} células vazias nesta visualização",
+  fillWithAiCount_other: "Preenche {{count}} células vazias nesta visualização",
+  fillWithAiRewriteCount_zero: "Preenche {{count}} célula nesta visualização",
+  fillWithAiRewriteCount_one: "Preenche {{count}} célula nesta visualização",
+  fillWithAiRewriteCount_two: "Preenche {{count}} células nesta visualização",
+  fillWithAiRewriteCount_few: "Preenche {{count}} células nesta visualização",
+  fillWithAiRewriteCount_many: "Preenche {{count}} células nesta visualização",
+  fillWithAiRewriteCount_other: "Preenche {{count}} células nesta visualização",
+  fillWithAiNothingEmpty:
+    "Todas as células desta visualização já têm um valor.",
+  fillWithAiNoRows: "Não há linhas para preencher nesta visualização.",
+  fillWithAiTooMany:
+    "Preencher com IA preenche até {{max}} células por vez. Filtre a visualização para ter menos linhas.",
+  fillWithAiLoadedOnly: "Só as linhas carregadas até agora estão incluídas.",
+  fillWithAiAlreadyRunning: "Esta coluna já está sendo preenchida.",
+  fillWithAiNeedsSetup: "Configure a IA para preencher células.",
+  fillWithAiSetUp: "Configurar IA",
+  fillWithAiStart: "Preencher",
+  fillWithAiStartFailed: "Não foi possível iniciar o preenchimento.",
+  fillProgress: "Preenchendo {{done}} de {{total}}",
+  fillStopping: "Parando…",
+  fillStop: "Parar",
+  fillStopLabel: "Parar de preencher {{name}}",
+  fillStopFailed: "Não foi possível parar o preenchimento.",
+  fillCellWaiting: "Aguardando",
+  fillCellRunning: "Preenchendo…",
+  fillCellFailed: "Não foi possível preencher",
+  fillTryAgain: "Tentar novamente",
+  fillRetryFailed: "Não foi possível tentar novamente.",
+  fillOpenChat: "Abrir chat",
+  fillEditInChat: "Editar no chat",
+  fillStarted_zero: "Preenchendo {{count}} célula em {{name}}.",
+  fillStarted_one: "Preenchendo {{count}} célula em {{name}}.",
+  fillStarted_two: "Preenchendo {{count}} células em {{name}}.",
+  fillStarted_few: "Preenchendo {{count}} células em {{name}}.",
+  fillStarted_many: "Preenchendo {{count}} células em {{name}}.",
+  fillStarted_other: "Preenchendo {{count}} células em {{name}}.",
+  fillFinished: "Preenchimento de {{name}} concluído.",
+  fillFinishedWithFailures_zero:
+    "Preenchimento de {{name}} concluído. Não foi possível preencher {{count}} célula.",
+  fillFinishedWithFailures_one:
+    "Preenchimento de {{name}} concluído. Não foi possível preencher {{count}} célula.",
+  fillFinishedWithFailures_two:
+    "Preenchimento de {{name}} concluído. Não foi possível preencher {{count}} células.",
+  fillFinishedWithFailures_few:
+    "Preenchimento de {{name}} concluído. Não foi possível preencher {{count}} células.",
+  fillFinishedWithFailures_many:
+    "Preenchimento de {{name}} concluído. Não foi possível preencher {{count}} células.",
+  fillFinishedWithFailures_other:
+    "Preenchimento de {{name}} concluído. Não foi possível preencher {{count}} células.",
+  fillStoppedAnnouncement: "Preenchimento de {{name}} interrompido.",
 };
 
 const databaseExactEnglish = {
@@ -555,7 +696,6 @@ const databaseExactEnglish = {
   calendarBy: "Calendario por",
   checkingBuilderConnection: "Comprobando conexión de Builder",
   clearAll: "Borrar todo",
-  clearFilters: "Borrar filtros",
   clearSearchAndFilters: "Borrar búsqueda y filtros",
   clearSorts: "Borrar ordenaciones",
   clearSort: "Borrar ordenación",
@@ -662,6 +802,14 @@ const databaseExactEnglish = {
 };
 
 const localFiles = {
+  localWorkingCopies: "Cópias de trabalho locais",
+  workingCopyAdded: "Adicionada {{time}}",
+  workingCopyUnavailable: "A cópia de trabalho não está mais disponível",
+  workingCopyMediaUnavailable:
+    "Não é possível adicionar imagens e mídia a uma página de cópia de trabalho.",
+  workingCopyLocalMediaHidden:
+    "Mídias locais não são exibidas em uma cópia de trabalho.",
+  workingCopyBlockHidden: "Este bloco não é exibido em uma cópia de trabalho.",
   interruptedPicker:
     "O seletor de pastas não foi concluído da última vez, por isso foi desativado neste perfil do navegador. Use o Agent-Native Desktop, Chrome, Edge ou outro navegador Chromium.",
   unsupportedElectron:
@@ -716,6 +864,46 @@ const editor = {
   githubSourceReadOnly:
     "Somente visualização. Esta página acompanha um arquivo no GitHub e é atualizada após cada push.",
   githubSourceOpenFile: "Abrir no GitHub",
+  githubSourceReview:
+    "Esta página acompanha um arquivo no GitHub. Se o bot do GitHub do Content estiver instalado no repositório, ele propõe as edições feitas aqui em um pull request. Cada push é mesclado com essas edições.",
+  githubSourceConflict:
+    "Um push para o GitHub mudou algo que também foi editado aqui, então esta página manteve as edições e pulou essa versão do arquivo.",
+  githubSourceUseFile: "Usar a versão do GitHub",
+  githubSourceUseFileConfirmTitle: "Usar a versão do GitHub desta página?",
+  githubSourceUseFileConfirmBody:
+    "O texto, o título e as colunas da página passam a ser os do arquivo. O texto e o título anteriores ficam no histórico; os valores anteriores das colunas, não.",
+  githubSourceTakingFile: "Usando a versão do GitHub…",
+  githubSourceUseFileFailed:
+    "Não foi possível usar a versão do GitHub. Tente de novo.",
+  githubSourceUseFileQueued:
+    "O Content vai usar a versão do GitHub na próxima sincronização, a menos que alguém edite a página antes.",
+  githubSourceTryAgain: "Tentar novamente",
+  githubSourceUseFileHeldAgain:
+    "A página foi editada depois do seu pedido, então o Content manteve essas edições e não usou a versão do GitHub.",
+  githubSourceReviewSends:
+    "Esta página acompanha um arquivo no GitHub. As edições feitas aqui vão para um pull request, e cada push é mesclado com elas.",
+  githubWriteBackInPullRequest: "No PR #{{number}}",
+  githubWriteBackWaiting: "Novas edições aguardando",
+  githubWriteBackWaitingReason:
+    "As novas edições desta página estão aguardando envio ao GitHub.",
+  githubWriteBackRefused: "Novas edições não enviadas",
+  githubWriteBackRefusedReason:
+    "As novas edições desta página não podem ser enviadas ao GitHub.",
+  githubWriteBackLine: "Veja a linha {{line}} do arquivo.",
+  syncedPageBuilder: "Esta página vem do modelo {{name}} no Builder.",
+  syncedPageBuilderReadOnly:
+    "As edições feitas aqui não são enviadas ao Builder.",
+  syncedPageBuilderStageOnly:
+    "As edições feitas aqui podem ser salvas no Builder depois de revisadas, mas nunca publicadas.",
+  syncedPageBuilderPublish:
+    "As edições feitas aqui podem ser publicadas no Builder depois de revisadas.",
+  syncedPageNotion:
+    "Alguns detalhes desta página vêm do banco de dados {{name}} no Notion e aqui são somente para visualização.",
+  syncedPageSourceUnreadable:
+    "Não foi possível verificar de onde vem esta página.",
+  syncedPageCheckAgain: "Tentar novamente",
+  localFileMissing:
+    "O arquivo não está mais disponível. Ele foi movido ou excluído no disco, então esta página não pode ser editada.",
   textColor: "Cor do texto",
   resizeColumns: "Redimensionar colunas",
   backgroundColor: "Cor de fundo",
@@ -743,6 +931,8 @@ const editor = {
     delete: "Excluir",
     insertBelow: "Inserir bloco abaixo",
     insertAbove: "Inserir bloco acima",
+    turnIntoCollection: "Transformar em coleção",
+    turnIntoTable: "Transformar em tabela",
     askAgent: "Perguntar ao agente",
     columns: "Colunas",
     syncedBlock: "Bloco sincronizado",
@@ -763,6 +953,30 @@ const editor = {
     lockedSuggesting:
       "Sugestões não podem adicionar nem remover este tipo de bloco.",
     lockedPage: "Esta página não permite essa alteração.",
+    lockedCollection: "Uma coleção fica na página a que pertence.",
+    lockedUploadedClip:
+      "Um Clip enviado para esta página fica nela, porque é a página que define quem pode assisti-lo.",
+    moveTo: "Mover para",
+    moveToTitle: "Mover bloco para",
+    movingTo: "Movendo para {{title}}…",
+    movedTo: "Movido para {{title}}",
+    copiedTo:
+      "Copiado para {{title}}. O bloco mudou enquanto era movido, então também continua aqui.",
+    copiedPageClosed:
+      "Copiado para {{title}}. A página de origem foi fechada antes de o movimento terminar, então o bloco também continua lá.",
+    moveChanged: "O bloco mudou antes de ser movido, então nada foi movido.",
+    moveFailed: "Não foi possível mover o bloco para {{title}}",
+    openPage: "Abrir",
+    copyLink: "Copiar link",
+    linkCopied: "Link copiado",
+    copyLinkFailed: "Não foi possível copiar o link",
+    linkNotReady:
+      "O link deste bloco ainda não está pronto. Tente de novo em instantes.",
+    linkedBlockDeleted: "O bloco para o qual este link aponta foi excluído.",
+    linkedBlockMissing:
+      "Não foi possível encontrar o bloco para o qual este link aponta.",
+    linkedBlockLookupFailed:
+      "Não foi possível abrir o bloco para o qual este link aponta. Recarregue a página para tentar de novo.",
   },
   noDocumentSelected: "Nenhum documento selecionado",
   registryBlockLoadError:
@@ -794,9 +1008,36 @@ const editor = {
   creatingDatabase: "Criando coleção embutida...",
   databaseCreated: "Coleção criada",
   emptyBlockPlaceholder: "Pressione “/” para comandos",
+  newPagePlaceholder: "Comece a escrever",
+  newPageLine: "Comece a escrever, {{draft}} ou {{import}}",
+  newPageLineWithoutImport: "Comece a escrever ou {{draft}}",
+  newPageLineDraft: "rascunhe com o agente",
+  newPageLineImport: "importe Markdown",
+  newPageDraftPrompt: "Rascunhe esta página sobre ",
+  newPageDraftPromptTitled: "Rascunhe esta página sobre {{title}}",
+  newPageAgentContextLabel: "Esta página",
   describeWhatToGenerate: "Descreva o que gerar...",
   enterToSubmit: "Entre para enviar",
   failedToCreateDatabase: "Falha ao criar coleção embutida",
+  turningIntoCollection: "Transformando a tabela em uma coleção...",
+  turnedIntoCollection: "Tabela transformada em coleção",
+  failedToTurnIntoCollection:
+    "Não foi possível transformar a tabela em uma coleção",
+  tableChangedWhileTurning:
+    "A tabela mudou enquanto era transformada em coleção, então foi mantida como estava. Tente novamente.",
+  tableTooBigForCollection:
+    "Uma coleção aceita tabelas de até 500 linhas e 50 colunas.",
+  tableTextTooLongForCollection:
+    "Em uma coleção, o nome de uma linha (a primeira coluna da tabela) pode ter até 500 caracteres, e as outras células até 20.000. Encurte as células longas e tente novamente.",
+  turningIntoTable: "Transformando a coleção em uma tabela...",
+  turnedIntoTable: "Coleção transformada em tabela",
+  failedToTurnIntoTable: "Não foi possível transformar a coleção em uma tabela",
+  collectionChangedWhileTurning:
+    "A coleção mudou enquanto era transformada em tabela, então foi mantida como estava. Tente novamente.",
+  collectionTooBigForTable:
+    "Uma tabela aceita visualizações de até 500 linhas e 50 colunas. Filtre a visualização ou oculte algumas propriedades e tente novamente.",
+  collectionStillLoading:
+    "A coleção ainda está carregando. Tente novamente em instantes.",
   generateWithAi: "Gere com IA",
   untitledDatabase: "Coleção sem título",
   media: {
@@ -806,8 +1047,9 @@ const editor = {
     addImage: "Adicione uma imagem",
     addVideo: "Adicionar um vídeo",
     altText: "Texto alternativo",
-    altTextGenerationFailed:
-      "Não foi possível iniciar a geração de texto alternativo.",
+    altTextAdded: "Texto alternativo adicionado.",
+    altTextGenerationFailed: "Não foi possível escrever o texto alternativo.",
+    altTextNeedsAiSetup: "Configure a IA para escrever texto alternativo.",
     assets: "Ativos",
     assetsCopyFailed:
       "Não foi possível copiar esta imagem dos ativos. Tente novamente ou envie o arquivo.",
@@ -840,10 +1082,12 @@ const editor = {
     currentDocumentMissing: "Não foi possível encontrar o documento atual.",
     delete: "Excluir",
     describeThisImage: "Descreva esta imagem",
+    dismissAltTextStatus: "Dispensar",
     download: "Baixar",
     downloadAudio: "Baixar áudio",
     downloadImage: "Baixar imagem",
     downloadVideo: "Baixar vídeo",
+    editAltTextInChat: "Editar no chat",
     embedAudio: "Incorporar áudio",
     embedImage: "Incorporar imagem",
     embedVideo: "Incorporar vídeo",
@@ -852,11 +1096,13 @@ const editor = {
     expandImage: "Expandir imagem",
     expandVideo: "Expandir vídeo",
     generateAltText: "Gerar texto alternativo",
-    generatingAltText: "Gerando texto alternativo...",
+    generatingAltText: "Escrevendo texto alternativo…",
     image: "Imagem",
     imageAdded: "Imagem adicionada",
     imagesAdded: "Imagens adicionadas",
     imageBroken: "Não foi possível carregar a imagem",
+    audioBroken: "Não foi possível carregar o áudio",
+    videoBroken: "Não foi possível carregar o vídeo",
     imageCopied: "Imagem copiada.",
     imageDownloadStarted: "O download da imagem foi iniciado.",
     imageLinkHint: "Funciona com qualquer imagem da web",
@@ -866,12 +1112,17 @@ const editor = {
     imageUploadsFailed:
       "Não foi possível enviar {{failed}} de {{total}} imagens.",
     imageView: "Visualização de imagem",
+    imagePosition: "{{current}} de {{total}}",
+    nextImage: "Próxima imagem",
+    previousImage: "Imagem anterior",
+    keptYourAltText: "Seu texto alternativo foi mantido.",
     link: "Ligação",
     loadingAssetsPicker: "Carregando seletor de ativos",
     more: "Mais",
     moreAudioActions: "Mais ações de áudio",
     moreImageActions: "Mais ações de imagem",
     moreVideoActions: "Mais ações de vídeo",
+    openChat: "Abrir chat",
     openedAudioInNewTab: "Áudio aberto em uma nova guia.",
     openedImageInNewTab: "Imagem aberta em uma nova aba.",
     openedVideoInNewTab: "Vídeo aberto em uma nova guia.",
@@ -900,6 +1151,7 @@ const editor = {
     transcriptBlockFailed:
       "Não foi possível adicionar um bloco de transcrição.",
     transcriptionStarted: "A transcrição foi iniciada.",
+    tryAgain: "Tentar novamente",
     upload: "Carregar",
     uploadFile: "Carregar arquivo",
     uploadingAudio: "Carregando áudio...",
@@ -922,6 +1174,8 @@ const editor = {
     addOption: "Adicionar opção",
     addProperty: "Adicionar propriedade",
     addPropertyFailed: "Não foi possível adicionar a propriedade.",
+    addPropertyTypeUnsupported:
+      "Esta coleção não aceita propriedades do tipo {{type}}.",
     addPropertyLink: "Adicionar link {{name}}",
     addPropertyPerson: "Adicionar pessoa {{name}}",
     addPropertyType: "Adicionar propriedade {{type}}",
@@ -1001,6 +1255,10 @@ const editor = {
     noFilesOrMedia: "Nenhum arquivo ou mídia",
     noMatchingOptions: "Nenhuma opção de correspondência",
     noMatchingPropertyTypes: "Nenhum tipo de propriedade correspondente",
+    typeChangeUnavailable:
+      "Não é possível alterar o tipo da propriedade para proteger os valores existentes.",
+    propertyChangedElsewhere:
+      "Esta propriedade mudou em outro lugar, então sua alteração não foi salva. As configurações mais recentes dela aparecem agora.",
     notMappedToBuilder: "Não mapeado para o Builder.",
     onlyBlocksPropertyWarning:
       "Esta é a única propriedade de blocos presente neste tipo de objeto. Isso excluirá o conteúdo principal (corpo) de todos os objetos deste tipo.",
@@ -1053,6 +1311,10 @@ const editor = {
     remove: "Remover",
     removeFileOrMedia: "Remover {{name}}",
     removeOption: "Remover opção {{name}}",
+    optionInUse:
+      "{{name}} ainda está em uso. Mova as linhas para outra opção e tire-a dos filtros de visualização; depois, remova-a.",
+    optionKeptByRule:
+      "Uma regra depende de {{name}}, então a opção não pode ser removida até que a regra mude.",
     removePerson: "Remover {{name}}",
     renameOption: "Renomear opção {{name}}",
     reorderOption: "Reordenar opção {{name}}",
@@ -1079,6 +1341,7 @@ const editor = {
       "Em todas as linhas, para todos. Uma visualização ainda pode ocultá-la.",
   },
   slash: {
+    ai: "IA",
     audio: "Áudio",
     audioDescription: "Carregar ou incorporar áudio",
     basicBlocks: "Blocos básicos",
@@ -1093,6 +1356,8 @@ const editor = {
     fourColumns: "4 colunas",
     codeBlock: "Bloco de código",
     codeBlockDescription: "Trecho de código",
+    interactiveHtml: "HTML interativo",
+    interactiveHtmlDescription: "HTML que é executado na página",
     toggleHeading1: "Título recolhível 1",
     toggleHeading2: "Título recolhível 2",
     toggleHeading3: "Título recolhível 3",
@@ -1100,6 +1365,13 @@ const editor = {
     collapsibleBlockDescription: "Bloco dobrável",
     database: "Coleção",
     databaseDescription: "Coleção embutida nesta página",
+    linkedView: "Visualização vinculada de coleção",
+    linkedViewDescription:
+      "Mostre aqui uma coleção existente com suas próprias abas",
+    linkedViewSearch: "Pesquisar coleções…",
+    linkedViewLoading: "Carregando coleções…",
+    linkedViewLoadFailed: "Não foi possível carregar as coleções",
+    linkedViewEmpty: "Nenhuma coleção encontrada",
     collectionInline: "Coleção — embutida",
     collectionInlineDescription: "Adicione uma coleção nesta página",
     collectionFullPage: "Coleção — página inteira",
@@ -1215,6 +1487,8 @@ const editor = {
       "Qualquer pessoa na sua organização com o link pode visualizar",
     pin: "Fixar",
     unpin: "Desafixar",
+    fullWidth: "Largura total",
+    fullWidthUpdateFailed: "Não foi possível alterar a largura da página.",
     printDialogOpened: "Caixa de diálogo de impressão aberta",
     printDialogOpenedDescription:
       "Escolha Salvar como PDF para finalizar a exportação.",
@@ -1356,10 +1630,12 @@ const rawLiterals = {
   publicDocument: {
     chat: "Chat",
     freeAndOpenSource: "Gratuito e de código aberto no GitHub",
+    openToRead: "Abra esta página no Content para lê-la.",
     pagePath: "Caminho da página",
     privateDescription:
       "Peça ao proprietário para compartilhá-lo com sua conta ou espaço de trabalho antes de abrir este link.",
     privateTitle: "Este documento é privado",
+    restInContent: "Este é o começo da página. O restante está no Content.",
     signIn: "Entrar",
     signUp: "Criar conta",
     signUpFree: "Crie sua conta grátis",
@@ -1416,10 +1692,19 @@ const comments = {
   openRowComments_other: "{{count}} comentários abertos em {{title}}",
   openRow: "Abrir linha",
   suggestions: "Sugestões",
-  suggestionAdd: "Adicionar",
-  suggestionDelete: "Excluir",
-  suggestionWith: "por",
-  suggestionReplace: "Substituir",
+  suggestionReplaceWith: "Substituir “{{old}}” por “{{new}}”",
+  suggestionAddText: "Adicionar “{{text}}”",
+  suggestionRemoveText: "Remover “{{text}}”",
+  suggestionAddParagraph: "Adicionar parágrafo “{{text}}”",
+  suggestionRemoveParagraph: "Remover parágrafo “{{text}}”",
+  suggestionFormat: "Formatar “{{text}}”: {{formats}}",
+  suggestionRemoveFormat: "Remover formatação de “{{text}}”: {{formats}}",
+  suggestionAddLineBreak: "Adicionar quebra de linha depois de “{{text}}”",
+  suggestionRemoveLineBreak: "Remover a quebra de linha depois de “{{text}}”",
+  suggestionAddParagraphBreak:
+    "Adicionar quebra de parágrafo depois de “{{text}}”",
+  suggestionRemoveParagraphBreak:
+    "Remover a quebra de parágrafo depois de “{{text}}”",
   suggestionDetails: "Detalhes da sugestão",
   proposalEditCount_one: "{{count}} edição",
   proposalEditCount_many: "{{count}} edições",
@@ -1479,6 +1764,7 @@ const reference = {
 const sidebarPinned = {
   recent: "Recentes",
   customizeSidebar: "Personalizar barra lateral",
+  sections: "Seções da barra lateral",
   noRecentVisits: "Nenhuma visita recente",
   noPinnedItems: "Nenhum item fixado",
   showMore: "Mostrar mais",
@@ -1531,6 +1817,14 @@ const exactEnglish = {
     suggestionRejectFailed: "Não foi possível rejeitar a sugestão",
     proposalAcceptFailed: "Não foi possível aceitar as sugestões",
     proposalRejectFailed: "Não foi possível rejeitar as sugestões",
+    suggestionUndoAcceptFailed:
+      "Não foi possível desfazer a aceitação desta sugestão",
+    suggestionUndoAcceptEdited:
+      "O texto foi editado depois que você a aceitou, então ela continua aceita. Edite o texto de volta você mesmo.",
+    suggestionUndoAcceptDecidedAgain:
+      "Ela foi reaberta ou aceita de novo desde então, por isso continua como está.",
+    suggestionRedoAcceptChanged:
+      "Ela mudou depois que a aceitação foi desfeita, por isso continua como está.",
     suggestionDecisionReverted:
       "Ela voltou a ficar pendente. Tudo o que você digitou depois foi mantido.",
     proposalDecisionReverted:
@@ -1545,6 +1839,20 @@ const exactEnglish = {
       doneShortcut: "Fechar o código-fonte (Esc)",
       editDiagram: "Editar diagrama",
       cantDraw: "Não foi possível desenhar este diagrama",
+    },
+    interactiveHtml: {
+      untitled: "HTML interativo",
+      showSource: "Mostrar código-fonte",
+      hideSource: "Ocultar código-fonte",
+      copyHtml: "Copiar HTML",
+      copied: "HTML copiado",
+      copyFailed: "Não foi possível copiar o HTML",
+      copyLink: "Copiar link para este bloco",
+      fullScreen: "Tela cheia",
+      closeFullScreen: "Fechar tela cheia",
+      run: "Executar",
+      runHint: "Este bloco executa o próprio código em um quadro isolado.",
+      runsOnPage: "Executar na página",
     },
     failedToCreatePage: "Não foi possível criar a página",
     slash: {
@@ -1653,6 +1961,45 @@ const history = {
   historyGroupGitHub: "Sincronizado do GitHub",
   historyGroupOperation: "Operação",
   historyGroupRestore: "Restauração",
+  historyGroupNamed: "Versão nomeada",
+  historyAllChanges: "Todas as alterações",
+  historyCompareIdentical: "Esta versão é igual à página atual.",
+  historyCompareLabel: "Alterações desta versão para a página atual",
+  historyCompareLoadError: "Não foi possível comparar com a página atual.",
+  historyCompareTitle: "Título",
+  historyCompareWithCurrent: "Comparar com a atual",
+  historyNameCurrentVersion: "Nomear versão atual",
+  historyNameVersion: "Nomear esta versão",
+  historyNamedVersions: "Versões nomeadas",
+  historyPreview: "Pré-visualização",
+  historyRemoveVersionName: "Remover nome",
+  historyRenameVersion: "Renomear",
+  historySaveVersionName: "Salvar nome",
+  historyVersionNameFailed: "Não foi possível nomear esta versão.",
+  historyVersionNameLabel: "Nome da versão",
+  historyVersionNameRemoved: "Nome removido.",
+  historyVersionNameTaken: "Outra versão desta página já se chama “{{name}}”.",
+  historyVersionNamed: "Salva como “{{name}}”.",
+  historyViewMode: "Mostrar",
+  historyGroupUndo: "Desfazer",
+  historyGroupAgentUndo: "Desfeito pelo agente",
+  historyViewChanges: "Ver alterações",
+  historyChangesLoadError: "Não foi possível carregar estas alterações.",
+  historyChangesNone: "Nenhuma alteração para mostrar.",
+  historyChangesInParts:
+    "Outra pessoa editou a página nesse meio-tempo, então estas alterações aparecem em partes.",
+  historyChangesMore: "Mostrando as primeiras 100 alterações.",
+  historyUndoChanges: "Desfazer estas alterações",
+  historyUndoingChanges: "Desfazendo…",
+  historyUndoTooMany:
+    "Alterações demais para desfazer de uma vez. Restaure um ponto de controle em vez disso.",
+  historyUndoFailed: "Não foi possível desfazer estas alterações.",
+  historyChangesUndone: "Alterações desfeitas.",
+  historyUndoAlreadyDone: "Estas alterações já foram desfeitas.",
+  historyUndoPartly:
+    "Desfeito, exceto os blocos que alguém editou depois, que ficam como estão. Veja o que estas alterações fizeram com eles.",
+  historyUndoNothing:
+    "Nada foi desfeito: alguém editou depois cada bloco alterado, então eles ficam como estão. Veja o que estas alterações fizeram com eles.",
   historyLoadError: "Não foi possível carregar o histórico de versões.",
   historyLoadMore: "Carregar mais",
   historyLinkedLocalRestoreUnavailable:
@@ -1710,6 +2057,25 @@ const overrides = {
     builderReviewShowMore: "Mostrar mais",
     builderReviewRemainingBatches:
       "Revise novamente após este lote para preparar as alterações restantes do Builder.",
+    builderReviewLoadingMorePagesOne: "Carregando alterações de mais 1 página…",
+    builderReviewLoadingMorePages:
+      "Carregando alterações de mais {{count}} páginas…",
+    builderReviewConfirmingBodiesOne:
+      "Conferindo 1 alteração do corpo com o Builder…",
+    builderReviewConfirmingBodies:
+      "Conferindo {{count}} alterações do corpo com o Builder…",
+    builderReviewFindingPages: "Procurando páginas com alterações…",
+    builderReviewRowsMatchBuilderOne:
+      "1 página já corresponde ao Builder depois que o corpo é convertido, então ficou de fora.",
+    builderReviewRowsMatchBuilder:
+      "{{count}} páginas já correspondem ao Builder depois que os corpos são convertidos, então ficaram de fora.",
+    builderReviewLoadFailed: "Algumas alterações não carregaram: {{message}}",
+    bodyDiffAdded: "Adicionado:",
+    bodyDiffRemoved: "Removido:",
+    bodyDiffMoreLinesOne: "Mais 1 linha alterada",
+    bodyDiffMoreLines: "Mais {{count}} linhas alteradas",
+    bodyDiffMoreChangesOne: "Mais 1 alteração não exibida",
+    bodyDiffMoreChanges: "Mais {{count}} alterações não exibidas",
     builderBodiesSyncingProgress:
       "Sincronizando {{hydrated}} de {{total}} corpos.",
     builderBodiesSyncFinishedWithFailures:
@@ -1726,8 +2092,6 @@ const overrides = {
     builderRowsLoadingBackground:
       "O Builder ainda está carregando linhas em segundo plano.",
     attachingReadOnly: "Anexando · somente leitura",
-    builderRowsLoadingHitSnag:
-      "O carregamento de linhas do Builder encontrou um problema.",
     opening: "Abrindo...",
   },
   localFiles: localFiles,
@@ -1750,6 +2114,16 @@ const overrides = {
     searchAnyDate: "Qualquer data",
     searchPastWeek: "Última semana",
     searchPastMonth: "Último mês",
+    searchEditor: "Editado por último por",
+    searchAnyEditor: "Qualquer pessoa",
+    searchEditedByMe: "Editado por mim",
+    searchEditedBy: "Editado por {{name}}",
+    searchMe: "Eu",
+    searchPeoplePlaceholder: "Pesquise pessoas ou digite um e-mail",
+    searchNoPeople: "Nenhuma pessoa encontrada",
+    searchMorePeople: "Carregar mais",
+    searchPeopleUnavailable:
+      "Não foi possível carregar as pessoas. Você ainda pode digitar um e-mail.",
     searchPrevious: "Resultados anteriores",
     searchNext: "Próximos resultados",
     searchRetry: "Tentar novamente",
@@ -1824,6 +2198,18 @@ const overrides = {
     labCreativeContext: "Contexto criativo",
     labCreativeContextDescription:
       "Conecte e reutilize contexto de referência regulado no Content.",
+    labRules: "Regras",
+    labRulesDescription:
+      "Preenche uma coluna da coleção automaticamente quando uma linha é adicionada ou outra coluna muda.",
+    labSubItems: "Subitens",
+    labSubItemsDescription:
+      "Aninha as linhas de uma coleção sob uma linha pai nas visualizações de Tabela e Lista e mostra os subitens de cada linha na página dela.",
+    labDependencies: "Dependências",
+    labDependenciesDescription:
+      "Dá a uma coleção as colunas “Bloqueado por” e “Bloqueando”, para que uma linha possa dizer por quais linhas ela espera.",
+    labSaveCheck: "Verificação do salvamento",
+    labSaveCheckDescription:
+      "Compara o que o Content salva enquanto você escreve com o que a nova forma de salvar salvaria. Suas páginas são salvas normalmente, e os resultados nunca incluem o que você escreve.",
     labSlashAdvancedCode: "Blocos de código avançados",
     labSlashAdvancedCodeDescription:
       "Adiciona blocos de código e abas de código ao menu de comandos.",
@@ -1853,6 +2239,9 @@ const overrides = {
     pageMissing: "Esta página não existe",
     pageInTrash: "Esta página está na lixeira",
     pageInTrashAskOwner: "Peça ao proprietário para restaurá-la.",
+    pageInTrashFileDeleted:
+      "O arquivo dela foi excluído ou movido para fora da pasta, então esta página foi para a lixeira. Restaurá-la não recria o arquivo.",
+    localFileGone: "O arquivo não está mais disponível",
     openTrash: "Abrir a lixeira",
     goToMyPages: "Ir para minhas páginas",
     noPageDescription:
@@ -1890,6 +2279,7 @@ const overrides = {
     heading6: "Título 6",
     link: "Link",
     comment: "Comentário",
+    suggestEdit: "Sugerir alteração",
     pasteLink: "Cole o link...",
     apply: "Aplicar",
     plainText: "Texto sem formatação",
@@ -1971,13 +2361,66 @@ const overrides = {
     agentBadge: "Agente",
     addEmoji: "Adicionar emoji",
     mentionSomeone: "Mencionar alguém",
+    attachImage: "Adicionar imagem",
+    removeImage: "Remover imagem",
+    uploadingImage: "Enviando imagem…",
+    imageUploadFailed: "Não foi possível enviar a imagem. Tente de novo.",
+    imageTypeUnsupported:
+      "Um comentário aceita imagens PNG, JPEG, GIF ou WebP.",
+    imageTooLarge: "Cada imagem pode ter até 10 MB.",
+    imageLimit: "Um comentário comporta até {{count}} imagens.",
+    imagesNeedStorage:
+      "Imagens precisam de armazenamento privado de arquivos, que este espaço de trabalho não conectou.",
+    commentImages: "Imagens",
+    openImage: "Abrir imagem: {{name}}",
     mentionPeople: "Pessoas",
     mentionPeopleLoadFailed: "Não foi possível carregar as pessoas.",
     mentionAgents: "Agentes",
+    mentionYourAgents: "Seus agentes",
+    t3AgentDescription: "Seu plano, pelo T3 Code",
+    t3AgentAuthor: "{{agent}}, para {{name}}",
+    t3PickThread: "Escolha a conversa em que {{agent}} responde",
+    t3SearchThreads: "Pesquisar conversas de {{agent}}",
+    t3NewThread: "Nova conversa",
+    t3PickedThread: "Conversa escolhida",
+    t3LastAnsweredHere: "Respondeu por último nesta página",
+    t3AnsweringThisDiscussion: "Respondendo nesta discussão",
+    t3OtherThreads: "Conversas recentes",
+    t3NoThreads: "Nenhuma conversa corresponde.",
+    t3ThreadsLoadFailed:
+      "Não foi possível acessar o T3 Code para listar as conversas.",
+    t3Sending: "Enviando para {{agent}}…",
+    t3Working: "{{agent}} está trabalhando em {{thread}}…",
+    t3NeedsYou: "{{agent}} está esperando você no T3 Code.",
+    t3OpenInT3: "Abrir no T3 Code",
+    t3Failed: "{{agent}} não conseguiu responder: {{reason}}",
+    t3FailedUnknown: "algo deu errado.",
+    t3Unreachable:
+      "Não foi possível acessar o T3 Code agora. O Content continua tentando enquanto esta página estiver aberta.",
     identityPerson: "Pessoa",
     identityEffort: "Esforço",
-    acceptAllAndResolve: "Aceitar tudo e resolver",
-    acceptAndResolve: "Aceitar e resolver",
+    acceptEdits_one: "Aceitar {{count}} edição",
+    acceptEdits_many: "Aceitar {{count}} edições",
+    acceptEdits_other: "Aceitar {{count}} edições",
+    acceptRemainingEdits_one: "Aceitar {{count}} restante",
+    acceptRemainingEdits_many: "Aceitar {{count}} restantes",
+    acceptRemainingEdits_other: "Aceitar {{count}} restantes",
+    rejectEdits: "Rejeitar",
+    acceptEdit: "Aceitar esta edição",
+    rejectEdit: "Rejeitar esta edição",
+    editPosition: "Edição {{index}} de {{total}}",
+    previousEdit: "Edição anterior",
+    nextEdit: "Próxima edição",
+    editsAccepted_one: "{{count}} edição aceita",
+    editsAccepted_many: "{{count}} edições aceitas",
+    editsAccepted_other: "{{count}} edições aceitas",
+    editsRejected_one: "{{count}} edição rejeitada",
+    editsRejected_many: "{{count}} edições rejeitadas",
+    editsRejected_other: "{{count}} edições rejeitadas",
+    showEdits: "Mostrar",
+    hideEdits: "Ocultar",
+    replyToKeepGoing: "ou responda para continuar",
+    waitingForEditor: "Aguardando um editor.",
     suggestionLoadFailed: "Não foi possível carregar esta sugestão",
     identityRan: "Executado",
     identityNotRecorded: "Não registrado",
@@ -2003,7 +2446,9 @@ const overrides = {
     aiResponseMode: "Resposta",
     aiChooseSendMode: "Escolher modo de envio da IA",
     aiSuggestChanges: "Sugerir alterações",
-    aiUnavailable: "Indisponível",
+    aiModelNotConnected:
+      "{{model}} não está conectado. Clique no nome para escolher outro modelo.",
+    aiModelNotConnectedAlone: "{{model}} não está conectado.",
     aiReplyInThread: "Responder na conversa",
     aiApplyAndResolve: "Aplicar alterações e resolver",
     aiPromptSuggest: "Sugira alterações para este comentário.",
@@ -2034,11 +2479,28 @@ const overrides = {
     aiCancelled: "Solicitação de IA interrompida",
     aiStop: "Parar",
     aiStopping: "Parando…",
+    aiSuggestionReady: "Sugeriu uma alteração",
+    aiBusyInThread:
+      "A IA ainda está trabalhando nesta conversa. Aguarde a resposta ou pare-a e envie de novo.",
+    aiFailedNoReason: "A IA parou sem dizer por quê.",
+    aiStoppedEarly: "A IA parou antes de terminar.",
+    aiStoppedRateLimited:
+      "O provedor de IA está limitando as solicitações agora. Aguarde um minuto e tente novamente.",
+    aiStoppedTimeLimit: "A IA atingiu o limite de tempo antes de terminar.",
+    aiSignInToUse: "Entre para usar",
     aiReplyToAi: "Responder à IA",
     aiReplyingToAi: "Respondendo à IA",
     aiOpenConversation: "Abrir conversa com a IA",
     aiConversationPrefill: "Continuar esta conversa de comentários…",
     aiConversationUnavailable: "Esta conversa com a IA não está disponível.",
+    aiRetryRefusedNewer:
+      "A IA já está respondendo a uma mensagem mais recente nesta conversa.",
+    aiRetryRefusedStarted: "Esta solicitação de IA já foi reiniciada.",
+    aiRetryRefusedResolved: "Reabra a conversa para tentar de novo.",
+    aiRetryRefusedEditApplied:
+      "A IA já editou a página para esta mensagem. Revise a alteração em vez de tentar de novo.",
+    aiRetryRefusedViewOnly:
+      "Agentes só podem ver esta página, então a IA não pode responder a comentários nela.",
     aiFollowUpYou: "Você",
     aiFollowUpIncomplete: "Esta resposta terminou antes de ser concluída.",
     aiRequestCouldNotBeConfirmed:
@@ -2072,6 +2534,8 @@ const overrides = {
     discardFailedCreatePageDescription:
       "Isso limpa a criação pendente e qualquer rascunho não salvo. Se a página já tiver sido salva, ela permanecerá no seu espaço de trabalho.",
     failedDeletePage: "Falha ao excluir página",
+    workspaceReferenceProtected:
+      "As referências a espaços de trabalho são protegidas e não podem ser alteradas como páginas.",
     failedPermanentDeletePage: "Falha ao excluir a página permanentemente",
     failedRestorePage: "Falha ao restaurar a página",
     failedMovePage: "Falha ao mover página",

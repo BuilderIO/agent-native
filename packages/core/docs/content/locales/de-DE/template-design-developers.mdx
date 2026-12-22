@@ -112,18 +112,15 @@ Jeder design-spezifische Vorgang ist eine TypeScript-Datei in
 | `hydrate-figma-paste-images`  | Bildreferenzen aus einem Figma-Zwischenablage-Paste auflösen                                                                                      |
 | `fill-figma-paste-image`      | Ein fehlendes Bild aus einem Figma-Paste mit einem hochgeladenen Bild füllen                                                                      |
 
-### Breakpoints und Bildschirmzustände
+### Bildschirmzustände
 
-| Aktion                  | Was sie tut                                                          |
-| ----------------------- | -------------------------------------------------------------------- |
-| `add-breakpoint`        | Einen responsiven Breakpoint hinzufügen                              |
-| `remove-breakpoint`     | Einen responsiven Breakpoint entfernen                               |
-| `set-active-breakpoint` | Festlegen, welcher Breakpoint gerade bearbeitet wird                 |
-| `create-design-state`   | Einen benannten alternativen Zustand speichern, wie leer oder Fehler |
-| `apply-design-state`    | Einen gespeicherten Zustand anwenden                                 |
-| `capture-design-state`  | Den aktuellen Zustand als benannte Momentaufnahme erfassen           |
-| `list-design-states`    | Gespeicherte Zustände auflisten                                      |
-| `delete-design-state`   | Einen gespeicherten Zustand löschen                                  |
+| Aktion                 | Was sie tut                                                          |
+| ---------------------- | -------------------------------------------------------------------- |
+| `create-design-state`  | Einen benannten alternativen Zustand speichern, wie leer oder Fehler |
+| `apply-design-state`   | Einen gespeicherten Zustand anwenden                                 |
+| `capture-design-state` | Den aktuellen Zustand als benannte Momentaufnahme erfassen           |
+| `list-design-states`   | Gespeicherte Zustände auflisten                                      |
+| `delete-design-state`  | Einen gespeicherten Zustand löschen                                  |
 
 ### Komponenten
 
@@ -467,11 +464,11 @@ gerenderten Datei gedacht. Das Ebenenfenster spiegelt diese Trennung wider:
 Bildschirme sind Rahmen der obersten Ebene, mit verschachtelten
 DOM-/Code-Ebenen für den aktiven Bildschirm darunter.
 
-Jeder Bildschirm ist ein Dokument, das bei unterschiedlichen Breiten
-gerendert wird, keine separaten Kopien pro Breakpoint: Ein Basis-Rahmen (der
-breiteste) kaskadiert nach unten, und Bearbeitungen, die bei einem
-schmaleren aktiven Breakpoint vorgenommen werden, bleiben als
-breitenbezogene Überschreibungen darüber erhalten.
+Jeder Bildschirm ist ein einziges Dokument. Er passt sich der Breite über sein
+eigenes Layout an (Umbruch, Füllen und Umschließen, Mindest- und
+Höchstgrößen, automatisch passende Rasterspalten), nicht über Überschreibungen
+pro Breite. Geräterahmen und skalierte Bildschirme zeigen dieses eine Dokument
+in anderen Breiten als Vorschau.
 
 ## Erweiterungen im Editor
 

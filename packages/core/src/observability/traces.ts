@@ -4,6 +4,7 @@ import {
 } from "../agent/engine/credential-owner.js";
 import { credentialStateTrackingProperties } from "../agent/engine/credential-state.js";
 import { runErrorTelemetryProperties } from "../agent/engine/error-telemetry.js";
+import { currentLeaseRenewalDiagnostics } from "../agent/lease-renewal-diagnostics.js";
 import type {
   ModelAttemptMetrics,
   ModelAttemptObserver,
@@ -46,6 +47,7 @@ import {
 } from "./trace-redaction.js";
 export { redactSensitiveFields } from "./trace-redaction.js";
 import { llmConnectionTrackingProperties } from "../shared/llm-connection.js";
+import { shouldOmitChatEventFromHistory } from "../shared/private-snapshot.js";
 import {
   recordAgentToolCall,
   recordGenAiChat,
@@ -701,6 +703,7 @@ export async function instrumentAgentLoop(opts: {
   const orgId = getRequestOrgId() ?? null;
   const spanName = opts.spanName?.trim() || "agent_run";
   const runStart = Date.now();
+  const leaseRenewalDiagnostics = currentLeaseRenewalDiagnostics(runId);
   const parentSpanId = spanId();
   const precedingResponsePromise =
     config.inferredSentimentEnabled && opts.sentimentInput && threadId && userId
@@ -1045,7 +1048,10 @@ export async function instrumentAgentLoop(opts: {
         const currentIndex = modelRoundTrips.length - 1;
         if (currentIndex >= 0) privateModelRoundTrips.add(currentIndex);
         privateTurn = true;
-        if (event.omitFromPersistedHistory !== true) {
+        if (
+          shouldOmitChatEventFromHistory(event, true) &&
+          event.omitFromPersistedHistory !== true
+        ) {
           event = { ...event, omitFromPersistedHistory: true };
         }
       }
@@ -1890,6 +1896,9 @@ export async function instrumentAgentLoop(opts: {
       const runPaused =
         runStatus !== "error" &&
         effectiveTerminalOutcome?.state === "input_required";
+      const leaseRenewals = privateTurn
+        ? undefined
+        : leaseRenewalDiagnostics?.snapshot();
       const parentSpan: TraceSpan = {
         id: parentSpanId,
         runId,
@@ -1906,7 +1915,9 @@ export async function instrumentAgentLoop(opts: {
         durationMs: totalDurationMs,
         status: runPaused ? "paused" : runStatus,
         errorMessage: redactCapturedError(errorMessage),
-        metadata: runMetadata,
+        metadata: leaseRenewals
+          ? { ...runMetadata, leaseRenewals }
+          : runMetadata,
         createdAt: runStart,
       };
       spans.push(parentSpan);

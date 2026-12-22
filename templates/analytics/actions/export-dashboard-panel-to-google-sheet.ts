@@ -1,4 +1,8 @@
-import { defineAction } from "@agent-native/core/action";
+import {
+  defineAction,
+  fail,
+  isAgentConnectionRequiredError,
+} from "@agent-native/core/action";
 import { getCredentialContext } from "@agent-native/core/server/request-context";
 import { z } from "zod";
 
@@ -10,6 +14,7 @@ import {
 import { resolveAnalyticsPanelSource } from "../server/lib/dashboard-panel-source-resolver";
 import { exportDashboardPanelToGoogleSheet } from "../server/lib/google-sheets-export";
 import { openDashboard } from "../server/lib/open-dashboard";
+import { GOOGLE_SHEETS_NOT_CONNECTED_ERROR_CODE } from "../shared/google-sheets-export";
 import {
   readTrafficFilterValue,
   TRAFFIC_FILTER_ID,
@@ -23,8 +28,10 @@ type DashboardPanel = {
   chartType?: unknown;
 };
 
-const MAX_EXPORT_ROWS = 10_000;
-const MAX_EXPORT_CELLS = 500_000;
+// Each export writes a new spreadsheet in batches inside one request, so the
+// cell cap bounds both the payload and the function's time budget.
+const MAX_EXPORT_ROWS = 100_000;
+const MAX_EXPORT_CELLS = 1_000_000;
 
 function asPanels(config: Record<string, unknown>): DashboardPanel[] {
   return Array.isArray(config.panels)
@@ -48,13 +55,19 @@ function panelFailureMessage(result: unknown): string | null {
 
 export default defineAction({
   description:
-    "Export one accessible Analytics SQL dashboard table panel's underlying query results to a newly created Google Sheet using the connected Google Sheets account. Returns the Sheet URL, spreadsheet id, row count, and export metadata. Only chartType=table panels are supported.",
+    "Export one accessible Analytics SQL dashboard panel's underlying query results (any chart type, up to 100,000 rows and 1,000,000 cells) to a newly created Google Sheet in the requesting user's own Google Drive, through their personal Google Sheets connection. Charts export their raw query rows, not the drawn series. Fails instead of writing a partial sheet when the query returned only part of its rows; a source's own page limit (one BigQuery result page of about 10 MB, 5,000 rows for first-party analytics, one GA4 page) can stop an export below 100,000 rows. Returns the Sheet URL, spreadsheet id, row count, and export metadata.",
   schema: z.object({
     dashboardId: z.string().trim().min(1).describe("The SQL dashboard ID"),
-    panelId: z.string().trim().min(1).describe("The table panel ID"),
+    panelId: z.string().trim().min(1).describe("The panel ID"),
     filters: z.record(z.string(), z.string()).optional().default({}),
   }),
   http: { method: "POST" },
+  mcpTool: true,
+  mcpAnnotations: {
+    readOnlyHint: false,
+    destructiveHint: false,
+    openWorldHint: true,
+  },
   needsApproval: true,
   toolCallable: false,
   run: async ({ dashboardId, panelId, filters }) => {
@@ -85,9 +98,6 @@ export default defineAction({
       throw Object.assign(new Error("Dashboard panel not found"), {
         statusCode: 404,
       });
-    }
-    if (panel.chartType !== "table") {
-      throw new Error("Only table dashboard panels can be exported.");
     }
     if (!isDashboardPanelSource(panel.source)) {
       throw new Error("Dashboard panel has an unsupported data source.");
@@ -124,9 +134,20 @@ export default defineAction({
       throw new Error("Dashboard panel query returned an invalid result.");
     }
     const queryResult = result;
-    const columnCount = Array.isArray(queryResult.schema)
-      ? queryResult.schema.length
-      : Object.keys(queryResult.rows[0] ?? {}).length;
+    if (
+      queryResult.truncated === true ||
+      ("partial" in queryResult && queryResult.partial === true)
+    ) {
+      fail(
+        "This panel's query returned only part of its rows, so the sheet would be incomplete. Narrow the dashboard filters before exporting.",
+        { errorCode: "export_result_incomplete", statusCode: 422 },
+      );
+    }
+    // Same fallback as the sheet writer: an empty schema means row keys.
+    const columnCount =
+      Array.isArray(queryResult.schema) && queryResult.schema.length > 0
+        ? queryResult.schema.length
+        : Object.keys(queryResult.rows[0] ?? {}).length;
     if (queryResult.rows.length > MAX_EXPORT_ROWS) {
       throw new Error(
         `This panel returned more than ${MAX_EXPORT_ROWS.toLocaleString()} rows. Narrow the dashboard filters before exporting.`,
@@ -138,7 +159,7 @@ export default defineAction({
       );
     }
 
-    return exportDashboardPanelToGoogleSheet({
+    const exportInput = {
       dashboardId,
       dashboardTitle:
         typeof title === "string" && title.trim()
@@ -150,10 +171,35 @@ export default defineAction({
           ? panel.title
           : panelId,
       source: panel.source,
+      chartType:
+        typeof panel.chartType === "string" && panel.chartType
+          ? panel.chartType
+          : null,
       rows: queryResult.rows,
       schema: Array.isArray(queryResult.schema) ? queryResult.schema : [],
-      truncated: queryResult.truncated,
       bytesProcessed: queryResult.bytesProcessed,
-    });
+    };
+    try {
+      return await exportDashboardPanelToGoogleSheet(exportInput);
+    } catch (error) {
+      // The panel source can also need a connection; only the Sheets one
+      // sends the user to connect Google Sheets.
+      if (
+        isAgentConnectionRequiredError(error) &&
+        error.provider === "google_sheets"
+      ) {
+        fail(
+          error.reason === "reauthorize"
+            ? "Google Sheets needs to be reconnected. Reconnect it on the Data Sources page, then export again."
+            : "Google Sheets is not connected. Connect it on the Data Sources page, then export again.",
+          {
+            errorCode: GOOGLE_SHEETS_NOT_CONNECTED_ERROR_CODE,
+            statusCode: 409,
+            details: { reason: error.reason },
+          },
+        );
+      }
+      throw error;
+    }
   },
 });

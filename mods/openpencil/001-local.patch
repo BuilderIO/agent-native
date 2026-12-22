@@ -1,0 +1,520 @@
+diff --git a/packages/core/src/runtime-assets/install.ts b/packages/core/src/runtime-assets/install.ts
+index 93273e40e7d1199439b9edc330aa380af76ff899..2465d65ee21fcc19ced2e17a8dfb5395b5971717 100644
+--- a/packages/core/src/runtime-assets/install.ts
++++ b/packages/core/src/runtime-assets/install.ts
+@@ -13,8 +13,6 @@ import emojiMetrics from '#core-assets/OpenPencilEmojiMetrics-Regular.ttf?url'
+  * `dist`, so the app's Vite resolves them, the fonts through Core's `#core-assets` import.
+  */
+ import canvasKit from '@open-pencil/canvaskit/dist/canvaskit.wasm?url'
+-import { setHTMLEngineLocator } from '@open-pencil/html-engine/styles'
+-import htmlEngine from '@open-pencil/html-engine/wasm/html-engine.wasm?url'
+ 
+ import { setCanvasKitLocator } from '#core/canvaskit'
+ import { fontManager } from '#core/text/font/manager'
+@@ -30,6 +28,4 @@ const FONT_URLS: Record<string, string> = {
+ }
+ 
+ setCanvasKitLocator(() => canvasKit)
+-// The HTML engine applies SVG stylesheets, so it loads where SVG is imported (`loadSVGStyles`).
+-setHTMLEngineLocator(() => htmlEngine)
+ fontManager.setBundledFontLocator((file) => FONT_URLS[file] ?? `/${file}`)
+diff --git a/src/app/ai/models/settings/onboarding/dialog.ts b/src/app/ai/models/settings/onboarding/dialog.ts
+index 66f30dfc4e274759ae092c638088a298a103a8e7..05bd1b4354db2fa3d18735624226fe4495176489 100644
+--- a/src/app/ai/models/settings/onboarding/dialog.ts
++++ b/src/app/ai/models/settings/onboarding/dialog.ts
+@@ -30,17 +30,7 @@ export function closeAISetup(): void {
+  * Offers the welcome to a fresh install; anyone who already configured AI never sees it.
+  * Returns whether the welcome opened.
+  */
+-export function offerAISetupOnFirstRun({ inTour }: { inTour: boolean }): boolean {
+-  // The native test binary starts every run with an empty data store.
+-  if (import.meta.env.MODE === 'native-test') return false
+-  if (appPreferences.value.onboarding.aiSetup === 'done') return false
+-  // Someone who came through their agent is here to watch it design; the welcome waits for a visit
+-  // without one.
+-  if (pairedWithAgent()) return false
+-  if (!isUnconfiguredModelSettings(aiModelSettings.value)) {
+-    updateAISetupState('done')
+-    return false
+-  }
+-  openAISetup('welcome', !inTour)
+-  return true
++export function offerAISetupOnFirstRun({ inTour: _inTour }: { inTour: boolean }): boolean {
++  // Local Agent Native builds keep manual AI settings available without auto-opening a modal on first launch.
++  return false
+ }
+diff --git a/src/app/automation/mcp/runtime.ts b/src/app/automation/mcp/runtime.ts
+index f64883cc628588c92583287d48208bc1159db912..8f0266a59caa1d372d8ee1bf66a84d05e4328075 100644
+--- a/src/app/automation/mcp/runtime.ts
++++ b/src/app/automation/mcp/runtime.ts
+@@ -238,7 +238,7 @@ const appMCPRuntime = createMCPRuntimeService({
+   connect: (getStore, authToken) =>
+     connectAutomation(getStore, authToken, automationWebSocketURL()).disconnect,
+   canConnect: localMCPAvailable,
+-  readHealth: readAutomationHealth,
++  readHealth: (authToken) => (localMCPAvailable() ? readAutomationHealth(authToken) : Promise.resolve(null)),
+   setToolDescriptors: setMCPToolDescriptors,
+   spawn: spawnMCPIfNeeded,
+   getStartupFailure: getAutomationStartupFailure,
+diff --git a/src/app/comments/mod-hooks.ts b/src/app/comments/mod-hooks.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..363421a41c870032c67e515d0b032591c324846a
+--- /dev/null
++++ b/src/app/comments/mod-hooks.ts
+@@ -0,0 +1,103 @@
++import type { CommentReply, CommentThread } from '@open-pencil/scene-graph'
++
++import type { EditorStore } from '@/app/editor/active-store'
++
++import type { MentionPerson } from './mentions/links'
++
++export interface CommentPostEvent {
++  readonly store: EditorStore
++  readonly thread: CommentThread
++  readonly postedText: string
++  readonly isReply: boolean
++}
++
++export interface CommentMod {
++  mentionable?: () => readonly MentionPerson[]
++  onPost?: (event: CommentPostEvent) => void
++  pendingReplies?: (store: EditorStore, threadId: string) => readonly CommentReply[]
++  isTransientReply?: (replyId: string) => boolean
++  subscribe?: (listener: () => void) => () => void
++}
++
++const mods = new Set<CommentMod>()
++const listeners = new Set<() => void>()
++const modStops = new Map<CommentMod, () => void>()
++
++function emitChange(): void {
++  for (const listener of listeners) listener()
++}
++
++export function registerCommentMod(mod: CommentMod): () => void {
++  mods.add(mod)
++  if (mod.subscribe) {
++    modStops.set(mod, mod.subscribe(emitChange))
++  }
++  emitChange()
++  return () => {
++    modStops.get(mod)?.()
++    modStops.delete(mod)
++    mods.delete(mod)
++    emitChange()
++  }
++}
++
++export function hasCommentMods(): boolean {
++  return mods.size > 0
++}
++
++export function subscribeCommentMods(listener: () => void): () => void {
++  listeners.add(listener)
++  return () => listeners.delete(listener)
++}
++
++export function commentModMentionable(existing: readonly MentionPerson[]): MentionPerson[] {
++  if (mods.size === 0) return [...existing]
++  const seen = new Set(existing.map((person) => person.name.toLowerCase()))
++  const merged = [...existing]
++  for (const mod of mods) {
++    for (const person of mod.mentionable?.() ?? []) {
++      const key = person.name.toLowerCase()
++      if (!person.name.trim() || seen.has(key)) continue
++      seen.add(key)
++      merged.push(person)
++    }
++  }
++  return merged
++}
++
++export function notifyCommentPost(event: CommentPostEvent): void {
++  for (const mod of mods) {
++    try {
++      mod.onPost?.(event)
++    } catch (error) {
++      console.warn('[Comments] Comment mod post handler failed:', error)
++    }
++  }
++}
++
++export function isTransientCommentReply(replyId: string): boolean {
++  for (const mod of mods) {
++    if (mod.isTransientReply?.(replyId)) return true
++  }
++  return false
++}
++
++export function overlayCommentModThreads(
++  store: EditorStore | null,
++  threads: readonly CommentThread[]
++): CommentThread[] {
++  if (!store || mods.size === 0) return [...threads]
++  let changed = false
++  const overlaid = threads.map((thread) => {
++    if (thread.deleted) return thread
++    const extra: CommentReply[] = []
++    for (const mod of mods) {
++      const pending = mod.pendingReplies?.(store, thread.id)
++      if (pending && pending.length > 0) extra.push(...pending)
++    }
++    if (extra.length === 0) return thread
++    changed = true
++    return { ...thread, replies: [...thread.replies, ...extra] }
++  })
++  return changed ? overlaid : [...threads]
++}
+diff --git a/src/app/comments/use.ts b/src/app/comments/use.ts
+index 8fb75226d501755836f3c2761d5ea4fde5d27cbe..416c04528b5d0bdb1643e021a15fca087055099d 100644
+--- a/src/app/comments/use.ts
++++ b/src/app/comments/use.ts
+@@ -26,6 +26,13 @@ import {
+ 
+ import { commentsKeptElsewhere, followDocumentComments } from './document'
+ import type { MentionPerson } from './mentions/links'
++import {
++  commentModMentionable,
++  isTransientCommentReply,
++  notifyCommentPost,
++  overlayCommentModThreads,
++  subscribeCommentMods
++} from './mod-hooks'
+ import { createOpenComments } from './open'
+ 
+ /** A comment preference the list and menus read and change in place. */
+@@ -62,7 +69,15 @@ export const useComments = createGlobalState(() => {
+   const listSort = preference('sort')
+ 
+   const documentComments = followDocumentComments(storeRef, open.swap)
+-  const { threads, mutate, update, pinPosition } = documentComments
++  const { mutate, update, pinPosition } = documentComments
++  const modVersion = ref(0)
++  subscribeCommentMods(() => {
++    modVersion.value += 1
++  })
++  const threads = computed(() => {
++    void modVersion.value
++    return overlayCommentModThreads(documentComments.store(), documentComments.threads.value)
++  })
+ 
+   /**
+    * Who writes here: who the document's tab is in its room, such as a Cloud member under their
+@@ -91,12 +106,14 @@ export const useComments = createGlobalState(() => {
+ 
+   /** Whether this tab may delete the thread, or a reply of it; anything where the file keeps them. */
+   function canDelete(threadId: string, replyId?: string): boolean {
++    if (replyId && isTransientCommentReply(replyId)) return false
+     return kept.value ? kept.value.canDelete(threadId, replyId) : true
+   }
+ 
+-  /** Whom a comment may name: the people the server lets see the document; nobody elsewhere. */
+-  function mentionable(): Promise<readonly MentionPerson[]> {
+-    return kept.value?.people() ?? Promise.resolve([])
++  /** Whom a comment may name: the people the server lets see the document, plus any local comment mod. */
++  async function mentionable(): Promise<readonly MentionPerson[]> {
++    const existing = kept.value ? await kept.value.people() : []
++    return commentModMentionable(existing)
+   }
+ 
+   // An open thread is read, including what arrives while it is open.
+@@ -141,6 +158,7 @@ export const useComments = createGlobalState(() => {
+     draft.value = null
+     activeThreadId.value = thread.id
+     mutate((current) => [...current, thread])
++    notifyCommentPost({ store, thread, postedText: body, isReply: false })
+   }
+ 
+   /** A dragged pin lands on whatever is under it now, as in Figma. */
+@@ -152,9 +170,17 @@ export const useComments = createGlobalState(() => {
+ 
+   function reply(threadId: string, text: string) {
+     const body = text.trim()
+-    if (!body || !canComment.value) return
++    const store = documentComments.store()
++    if (!store || !body || !canComment.value) return
+     const entry = createCommentReply(me.value, body, now())
+-    update(threadId, (thread) => replyToCommentThread(thread, entry))
++    let updated: (typeof threads.value)[number] | undefined
++    update(threadId, (thread) => {
++      updated = replyToCommentThread(thread, entry)
++      return updated
++    })
++    if (updated && !updated.deleted) {
++      notifyCommentPost({ store, thread: updated, postedText: body, isReply: true })
++    }
+   }
+ 
+   function setResolved(threadId: string, resolved: boolean) {
+diff --git a/src/app/shell/updater/web.ts b/src/app/shell/updater/web.ts
+index 9b3486a5b7f0073988369af7d54af9e5a90cb27a..67bd419fb761a42eb6f909a9f47798c65baa1f00 100644
+--- a/src/app/shell/updater/web.ts
++++ b/src/app/shell/updater/web.ts
+@@ -158,65 +158,6 @@ export function takeWebUpdate(update: WaitingUpdate): void {
+  * overlays are known.
+  */
+ export function useWebUpdates(): void {
+-  // Plain HTTP away from localhost has no service workers, as some browsers do not.
+-  if (IS_TAURI || !('serviceWorker' in navigator)) return
+-  const overlays = useOpenOverlays()
+-  // A first visit's worker taking control of the page is no new version.
+-  const controlledAtStart = navigator.serviceWorker.controller !== null
+-  // Imported when called: tests load this module, and only Vite supplies the plugin's modules.
+-  void import('virtual:pwa-register/vue').then(({ useRegisterSW }) => {
+-    let taking = false
+-    let takenElsewhere = false
+-    // The plugin's own reload is left out (`onNeedReload`): it would reload every tab.
+-    const { needRefresh, updateServiceWorker } = useRegisterSW({ onNeedReload: () => undefined })
+-    void navigator.serviceWorker.getRegistration().then((registration) => {
+-      if (registration)
+-        watchNewVersions(registration, () => {
+-          needRefresh.value = true
+-        })
+-      return undefined
+-    })
+-    // Offline, or with the server unreachable, the next check tries again.
+-    watchForWebUpdates(
+-      () =>
+-        void navigator.serviceWorker
+-          .getRegistration()
+-          .then((registration) => registration?.update())
+-          .catch(() => undefined)
+-    )
+-    // Taking the new version switches every open tab to it. Only the tab that took it reloads at
+-    // once; another tab keeps, or now gets, the offer, which reloads when it will not lose
+-    // anything, even when the switch reached it before the plugin reported the version.
+-    useEventListener(navigator.serviceWorker, 'controllerchange', () => {
+-      if (taking) {
+-        window.location.reload()
+-      } else if (controlledAtStart) {
+-        takenElsewhere = true
+-        needRefresh.value = true
+-      }
+-    })
+-    whenever(
+-      needRefresh,
+-      () =>
+-        offerWebUpdate({
+-          // Workbox reports a version already waiting before `onRegisteredSW` runs, so the
+-          // registration is looked up when the update is taken rather than kept from that callback.
+-          reload: () =>
+-            void navigator.serviceWorker.getRegistration().then((registration) => {
+-              taking = true
+-              takeWebUpdate({
+-                takenElsewhere,
+-                controlled: navigator.serviceWorker.controller !== null,
+-                waiting: registration?.waiting ?? null,
+-                activate: () => void updateServiceWorker(true),
+-                reload: () => window.location.reload()
+-              })
+-              return undefined
+-            }),
+-          overlayOpen: () => overlays?.holdsKeys() ?? false
+-        }),
+-      { once: true }
+-    )
+-    return undefined
+-  })
++  // Local editions are served directly from disk and switch immediately without service-worker caching.
++  return
+ }
+diff --git a/src/boot.ts b/src/boot.ts
+index 0d233439e9a928640b6226d7b05749714f36b508..80ab58d3dd3ebe44107f4fb713930f0b773c0a68 100644
+--- a/src/boot.ts
++++ b/src/boot.ts
+@@ -2,6 +2,7 @@ import { createHead } from '@unhead/vue/client'
+ import { createApp, nextTick } from 'vue'
+ 
+ import { RefusedEditError } from '@open-pencil/core'
++import { fontManager } from '@open-pencil/core/text'
+ import { messageStores } from '@open-pencil/vue/i18n'
+ import { createOpenOverlaysPlugin } from '@open-pencil/vue/lifecycle/overlays'
+ 
+@@ -34,6 +35,7 @@ export async function boot(): Promise<void> {
+     installNativeFigArchives()
+   }
+   announceViteReloads()
++  fontManager.setOnlineFontProviders({})
+   preloadCanvasKit()
+   preloadFonts()
+   const head = createHead()
+diff --git a/src/main.ts b/src/main.ts
+index 5fa62339b449b5342d7f09a05dafa20b8a5e98f8..e7359980e525627356a64c25cd0550205f48db32 100644
+--- a/src/main.ts
++++ b/src/main.ts
+@@ -1,5 +1,8 @@
+ import { reportBootFailure, runSupportGate } from '@/app/shell/support/gate'
+ 
++// Opt-in local mods register synchronously before window load so host bridges never miss the handshake.
++import.meta.glob('./mods/*.ts', { eager: true })
++
+ // Keep this module free of the app bundle: it must evaluate on engines that
+ // cannot run the app so it can explain why (see src/app/shell/support/).
+ async function start(): Promise<void> {
+diff --git a/src/service-worker/sw.ts b/src/service-worker/sw.ts
+index dda6fa34ade6da9a787294d667187534dc18746e..19ef2a01fd9b929573c1277dba6bc9aac7ef7e54 100644
+--- a/src/service-worker/sw.ts
++++ b/src/service-worker/sw.ts
+@@ -1,40 +1,18 @@
+ /// <reference lib="webworker" />
+-/**
+- * The web editor's service worker, which vite-plugin-pwa builds with the precache manifest
+- * (`vite/pwa.ts`). It keeps the editor's files for offline use and serves the editor's page for
+- * every navigation the server does not own (`servedByServer`).
+- */
+-import { ExpirationPlugin } from 'workbox-expiration'
+-import {
+-  cleanupOutdatedCaches,
+-  createHandlerBoundToURL,
+-  precacheAndRoute
+-} from 'workbox-precaching'
+-import { registerRoute } from 'workbox-routing'
+-import { CacheFirst } from 'workbox-strategies'
+-
+-import { servedByServer } from './routes'
+-
+ declare let self: ServiceWorkerGlobalScope
+ 
+-// A new version waits until the person takes it (`src/app/shell/updater/web.ts`), which
+-// vite-plugin-pwa's client asks for with this message.
+-self.addEventListener('message', (event: ExtendableMessageEvent) => {
+-  const data: unknown = event.data
+-  if (typeof data === 'object' && data !== null && 'type' in data && data.type === 'SKIP_WAITING')
+-    void self.skipWaiting()
+-})
+-
+-precacheAndRoute(self.__WB_MANIFEST)
+-cleanupOutdatedCaches()
++// Local Agent Native editions switch directly on disk without service-worker precaching.
++void self.__WB_MANIFEST
+ 
+-registerRoute(
+-  ({ request, url }) => request.mode === 'navigate' && !servedByServer(url.pathname),
+-  createHandlerBoundToURL('/index.html')
+-)
++self.addEventListener('install', () => {
++  void self.skipWaiting()
++})
+ 
+-// Shiki's grammars and themes are cached on first use, not precached (`chunkFileNames`).
+-registerRoute(
+-  ({ url }) => url.pathname.startsWith('/assets/shiki/'),
+-  new CacheFirst({ cacheName: 'shiki', plugins: [new ExpirationPlugin({ maxEntries: 100 })] })
+-)
++self.addEventListener('activate', (event: ExtendableEvent) => {
++  event.waitUntil(
++    caches
++      .keys()
++      .then((keys) => Promise.all(keys.map((key) => caches.delete(key))))
++      .then(() => self.registration.unregister())
++  )
++})
+diff --git a/vite/aliases.ts b/vite/aliases.ts
+index 17007e4920fcff0894f652311f4a1a89d5b98711..5299f12c12d3ea3f775ccb948288a268dd2a49a6 100644
+--- a/vite/aliases.ts
++++ b/vite/aliases.ts
+@@ -67,6 +67,47 @@ export function createOpenPencilAliases(rootDir: string, options: { cloud?: bool
+     { find: '@open-pencil/scene-graph', replacement: resolve(rootDir, 'packages/scene-graph/src') },
+     { find: '#std', replacement: resolve(rootDir, 'packages/std/src') },
+     { find: '@open-pencil/std', replacement: resolve(rootDir, 'packages/std/src') },
++    { find: '#collab', replacement: resolve(rootDir, 'packages/collab/src') },
++    {
++      find: /^@open-pencil\/collab\/automation$/,
++      replacement: resolve(rootDir, 'packages/collab/src/automation/index.ts')
++    },
++    {
++      find: /^@open-pencil\/collab$/,
++      replacement: resolve(rootDir, 'packages/collab/src/index.ts')
++    },
++    { find: '@open-pencil/collab', replacement: resolve(rootDir, 'packages/collab/src') },
++    { find: '#embed', replacement: resolve(rootDir, 'packages/embed/src') },
++    {
++      find: /^@open-pencil\/embed$/,
++      replacement: resolve(rootDir, 'packages/embed/src/index.ts')
++    },
++    { find: '@open-pencil/embed', replacement: resolve(rootDir, 'packages/embed/src') },
++    {
++      find: /^@open-pencil\/drawio$/,
++      replacement: resolve(rootDir, 'packages/drawio/src/index.ts')
++    },
++    {
++      find: /^@open-pencil\/sketch$/,
++      replacement: resolve(rootDir, 'packages/sketch/src/index.ts')
++    },
++    {
++      find: /^@open-pencil\/mermaid$/,
++      replacement: resolve(rootDir, 'packages/mermaid/src/index.ts')
++    },
++    {
++      find: /^@open-pencil\/harness$/,
++      replacement: resolve(rootDir, 'packages/harness/src/index.ts')
++    },
++    {
++      find: /^@open-pencil\/html-engine\/styles$/,
++      replacement: resolve(rootDir, 'packages/html-engine/src/styles/index.ts')
++    },
++    {
++      find: /^@open-pencil\/html-engine$/,
++      replacement: resolve(rootDir, 'packages/html-engine/src/index.ts')
++    },
++    { find: '@open-pencil/html-engine', replacement: resolve(rootDir, 'packages/html-engine/src') },
+     { find: '#cloud', replacement: resolve(rootDir, 'packages/cloud/src') },
+     {
+       find: /^@open-pencil\/cloud\/(contract|client|email)$/,
+@@ -87,6 +128,14 @@ export function createOpenPencilAliases(rootDir: string, options: { cloud?: bool
+       replacement: resolve(rootDir, 'packages/emit/src/index.ts')
+     },
+     { find: '#design-jsx', replacement: resolve(rootDir, 'packages/design-jsx/src') },
++    {
++      find: /^@open-pencil\/design-jsx\/jsx-runtime$/,
++      replacement: resolve(rootDir, 'packages/design-jsx/src/jsx-runtime.ts')
++    },
++    {
++      find: /^@open-pencil\/design-jsx\/jsx-dev-runtime$/,
++      replacement: resolve(rootDir, 'packages/design-jsx/src/jsx-dev-runtime.ts')
++    },
+     {
+       find: /^@open-pencil\/design-jsx$/,
+       replacement: resolve(rootDir, 'packages/design-jsx/src/index.ts')
+@@ -96,6 +145,11 @@ export function createOpenPencilAliases(rootDir: string, options: { cloud?: bool
+     { find: '@open-pencil/kiwi', replacement: resolve(rootDir, 'packages/kiwi/src') },
+     { find: /^@open-pencil\/fig$/, replacement: resolve(rootDir, 'packages/fig/src/index.ts') },
+     { find: '@open-pencil/fig', replacement: resolve(rootDir, 'packages/fig/src') },
++    { find: '#mcp', replacement: resolve(rootDir, 'packages/mcp/src') },
++    {
++      find: /^@open-pencil\/mcp\/tools$/,
++      replacement: resolve(rootDir, 'packages/mcp/src/tool/index.ts')
++    },
+     {
+       find: /^@open-pencil\/mcp\/discovery$/,
+       replacement: resolve(rootDir, 'packages/mcp/src/transport/discovery.ts')
+diff --git a/vite/automation.ts b/vite/automation.ts
+index ed707b138a8e16bcbb762d60a47605023449de7f..e898252487d66594da18208ff386dcdea09b8e71 100644
+--- a/vite/automation.ts
++++ b/vite/automation.ts
+@@ -1,10 +1,9 @@
+ import { randomUUID } from 'node:crypto'
+ import process from 'node:process'
+ 
+-import { AUTOMATION_HTTP_PORT } from '@open-pencil/core/constants'
++import { AUTOMATION_HTTP_PORT } from '../packages/core/src/constants'
+ 
+ import { devAutomationRoute } from '../src/app/automation/bridge/portless-route'
+-import { automationPlugin } from '../src/app/automation/bridge/vite-plugin'
+ 
+ const devAutomationAuthToken = process.env.OPENPENCIL_DEV_TOKEN ?? randomUUID()
+ 
+@@ -34,9 +33,9 @@ export function localAutomationRoute(host: string | undefined) {
+ }
+ 
+ export function openPencilAutomationPlugin(
+-  command: string,
+-  mode: string,
+-  host: string | undefined
++  _command: string,
++  _mode: string,
++  _host: string | undefined
+ ) {
+-  return automationPlugin(localAutomationToken(command, mode), localAutomationRoute(host))
++  return undefined
+ }

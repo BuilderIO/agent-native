@@ -21,3 +21,14 @@ export function databaseRowOpenTargetAt(
   const documentId = element?.getAttribute(ROW_OPEN_ATTRIBUTE);
   return element && documentId ? { element, documentId } : null;
 }
+
+export function isDatabasePreviewPortalInteraction(
+  target: EventTarget | null,
+  container?: Element | null,
+) {
+  if (!(target instanceof Element)) return false;
+  const layer = target.closest(
+    '[data-database-preview-portal], [data-radix-popper-content-wrapper], [role="dialog"], [role="alertdialog"]',
+  );
+  return !!layer && layer !== container;
+}

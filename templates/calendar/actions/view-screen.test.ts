@@ -34,6 +34,10 @@ vi.mock("@agent-native/core/sharing", () => ({
   accessFilter: vi.fn(),
 }));
 
+vi.mock("../server/lib/google-calendar.js", () => ({
+  listGoogleCalendars: vi.fn(async () => ({ calendars: [], errors: [] })),
+}));
+
 vi.mock("./list-events.js", () => ({
   listCalendarEvents: listCalendarEventsMock,
 }));

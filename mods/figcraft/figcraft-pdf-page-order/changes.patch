@@ -1,0 +1,329 @@
+diff --git a/crates/engine/src/catalog.rs b/crates/engine/src/catalog.rs
+index 84a21001..fcd35af5 100644
+--- a/crates/engine/src/catalog.rs
++++ b/crates/engine/src/catalog.rs
+@@ -47,6 +47,7 @@ pub static MENU: &[MenuItem] = &[
+     m!("File", SEP, ""),
+     m!("File", "Export…", "file.export"),
+     m!("File", "Export frames to PDF…", "file.exportFramesPdf"),
++    m!("File", "PDF page order…", "file.pdfPageOrder"),
+     // FigCraft's own (in `OWN`): the prototype as one HTML file to open offline.
+     m!("File", "Export prototype as HTML…", "file.exportPrototypeHtml"),
+     m!("File", "Export selection as SVG…", "file.exportSvg"),
+@@ -309,9 +310,9 @@ pub static MENU: &[MenuItem] = &[
+     m!("Tools", "Actions", "app.actions"),
+ ];
+ 
+-/// Items that are real commands (not separators).
++/// Commands eligible for shortcut bindings and parity counts, excluding the PDF chooser.
+ pub fn items() -> impl Iterator<Item = &'static MenuItem> {
+-    MENU.iter().filter(|m| m.label != SEP)
++    MENU.iter().filter(|m| m.label != SEP && m.id != "file.pdfPageOrder")
+ }
+ 
+ /// Items the parity count leaves out (as it does the `collab.` ones): FigCraft's own, and the
+diff --git a/crates/engine/src/cmd/file.rs b/crates/engine/src/cmd/file.rs
+index af58ad31..458af8f9 100644
+--- a/crates/engine/src/cmd/file.rs
++++ b/crates/engine/src/cmd/file.rs
+@@ -154,7 +154,7 @@ pub fn specs() -> Vec<CommandSpec> {
+         spec!(
+             "file.exportFramesPdf",
+             "Export frames to PDF",
+-            "{path?, page? (page id, default the current page), bleed? (PDF: points, or with a unit: \"3mm\", \"0.125in\", \"9pt\"), cropMarks?, bleedMarks?, cmyk? (PDF print options)}  every top-level frame in reading order, one PDF page each; returns base64 `data` without a path",
++            "{path?, page? (page id, default the current page), frames? (ordered visible top-level frame ids, no duplicates), bleed? (PDF: points, or with a unit: \"3mm\", \"0.125in\", \"9pt\"), cropMarks?, bleedMarks?, cmyk? (PDF print options)}  defaults to all visible top-level frames in reading order, one PDF page each; returns base64 `data` without a path",
+             false,
+             export_frames_pdf
+         ),
+diff --git a/crates/engine/src/cmd/file/export.rs b/crates/engine/src/cmd/file/export.rs
+index a52245ee..9c508646 100644
+--- a/crates/engine/src/cmd/file/export.rs
++++ b/crates/engine/src/cmd/file/export.rs
+@@ -444,6 +444,10 @@ pub fn frames_pdf(doc: &Document, page: NodeId, print: &PrintSettings) -> Result
+     if frames.is_empty() {
+         return Err(EngineError::Disabled("file.exportFramesPdf".into(), "the page has no visible frames".into()));
+     }
++    ordered_pdf(doc, &frames, print)
++}
++
++fn ordered_pdf(doc: &Document, frames: &[NodeId], print: &PrintSettings) -> Result<(Vec<u8>, usize)> {
+     let groups: Vec<Vec<NodeId>> = frames.iter().map(|f| vec![*f]).collect();
+     Ok((pdf_bytes(&doc.in_srgb(), &groups, print, None)?, frames.len()))
+ }
+@@ -457,7 +461,22 @@ pub(super) fn export_frames_pdf(s: &mut Session, p: &Value) -> Result<Value> {
+         None => s.page()?,
+     };
+     let print = print_param("file.exportFramesPdf", p, PrintSettings::default())?;
+-    let (bytes, pages) = frames_pdf(doc, page, &print)?;
++    let (bytes, pages) = if let Some(order) = p.get("frames") {
++        let invalid = || bad("file.exportFramesPdf", "expected a nonempty list of distinct visible top-level frames on this page");
++        let rows = order.as_array().filter(|rows| !rows.is_empty()).ok_or_else(invalid)?;
++        let mut available: std::collections::BTreeSet<_> = doc.top_frames(page).into_iter().collect();
++        let mut frames = Vec::new();
++        for row in rows {
++            let frame = crate::params::id_of(row).ok_or_else(invalid)?;
++            if !available.remove(&frame) || !doc.node(frame).is_some_and(|n| n.visible) {
++                return Err(invalid());
++            }
++            frames.push(frame);
++        }
++        ordered_pdf(doc, &frames, &print)?
++    } else {
++        frames_pdf(doc, page, &print)?
++    };
+     match string(p, "path") {
+         Some(path) => {
+             write(&path, &bytes)?;
+diff --git a/crates/engine/src/pdf_print_tests.rs b/crates/engine/src/pdf_print_tests.rs
+index e6df61f3..f7b988ca 100644
+--- a/crates/engine/src/pdf_print_tests.rs
++++ b/crates/engine/src/pdf_print_tests.rs
+@@ -90,3 +90,25 @@ fn the_frames_pdf_takes_print_options() {
+     assert_eq!(t.matches("/TrimBox[").count(), 2, "{t}");
+     assert_eq!(t.matches("/BleedBox[").count(), 2, "{t}");
+ }
++
++#[test]
++fn ordered_pdf_is_a_validated_subset_and_leaves_the_canvas_alone() {
++    let (mut s, a) = session();
++    let mut frame = |x| s.execute("frame.create", &json!({"x":x,"y":0,"width":x,"height":100})).unwrap()["id"].clone();
++    let b = frame(300);
++    let c = frame(700);
++    let before = s.undo_depth();
++    let selected = s.selection();
++    let r = s.execute("file.exportFramesPdf", &json!({"frames":[c,a]})).unwrap();
++    assert_eq!(r["pages"], 2);
++    let pdf = pdf_text(&r);
++    assert!(pdf.find("/MediaBox[0 0 700 100]").unwrap() < pdf.find("/MediaBox[0 0 200 100]").unwrap());
++    assert!(!pdf.contains("/MediaBox[0 0 300 100]"));
++    assert_eq!(s.undo_depth(), before);
++    assert_eq!(s.selection(), selected);
++    assert_eq!(s.execute("file.exportFramesPdf", &json!({})).unwrap()["pages"], 3);
++    s.execute("node.set", &json!({"id":b,"visible":false})).unwrap();
++    for frames in [json!([]), json!([a,a]), json!([b]), json!([s.page().unwrap()]), json!(null)] {
++        assert!(s.execute("file.exportFramesPdf", &json!({"frames":frames})).is_err());
++    }
++}
+diff --git a/crates/ui-egui/src/a11y.rs b/crates/ui-egui/src/a11y.rs
+index 89fc1b68..4dc3cb5c 100644
+--- a/crates/ui-egui/src/a11y.rs
++++ b/crates/ui-egui/src/a11y.rs
+@@ -627,6 +627,7 @@ pub(crate) fn blocked(app: &FigApp) -> bool {
+         || u.about
+         || u.preferences
+         || u.variables.is_some()
++        || u.pdf_order.is_some()
+         || u.export_preview
+         || u.color_profile.is_some()
+         || u.present.is_some()
+diff --git a/crates/ui-egui/src/dialogs.rs b/crates/ui-egui/src/dialogs.rs
+index 9d1d8fe3..1899345f 100644
+--- a/crates/ui-egui/src/dialogs.rs
++++ b/crates/ui-egui/src/dialogs.rs
+@@ -18,6 +18,7 @@ mod batch_rename;
+ mod color_profile;
+ mod export;
+ mod menu_input;
++pub(crate) mod pdf_order;
+ 
+ pub use batch_rename::BatchRenameUi;
+ use batch_rename::batch_rename_dialog;
+@@ -182,7 +183,8 @@ pub fn keys(app: &mut FigApp, ctx: &Context) {
+         return;
+     }
+     let u = &mut app.ui;
+-    if u.menu_input.take().is_some()
++    if u.pdf_order.take().is_some()
++        || u.menu_input.take().is_some()
+         || u.color_profile.take().is_some()
+         || u.find.take().is_some()
+         || u.batch_rename.take().is_some()
+@@ -213,6 +215,7 @@ pub(crate) fn open(u: &crate::UiState) -> bool {
+         || u.missing_fonts.is_some()
+         || u.confirm_close
+         || matches!(u.close_tab, Some(crate::windows::TabClose::Ask(_)))
++        || u.pdf_order.is_some()
+         || u.export_preview
+         || u.shortcuts_panel
+         || u.preferences
+@@ -426,6 +429,7 @@ pub fn show(app: &mut FigApp, ctx: &Context) {
+         }
+         app.ui.find = if open { Some((find, replace)) } else { None };
+     }
++    pdf_order::show(app, ctx);
+     batch_rename_dialog(app, ctx);
+     menu_input_dialog(app, ctx);
+     crate::variables_panel::show(app, ctx);
+diff --git a/crates/ui-egui/src/dialogs/pdf_order.rs b/crates/ui-egui/src/dialogs/pdf_order.rs
+new file mode 100644
+index 00000000..70de2e53
+--- /dev/null
++++ b/crates/ui-egui/src/dialogs/pdf_order.rs
+@@ -0,0 +1,101 @@
++use super::*;
++
++pub(crate) struct Order {
++    uid: u64,
++    page: NodeId,
++    rows: Vec<(NodeId, bool)>,
++}
++
++pub(super) fn show(app: &mut FigApp, ctx: &Context) {
++    let Some(mut order) = app.ui.pdf_order.take() else { return };
++    let Ok(ds) = app.session.ds() else { return };
++    if ds.uid != order.uid || ds.page != order.page {
++        return;
++    }
++    let t = Tokens::get(ctx);
++    let mut open = true;
++    let mut export = false;
++    let mut cancel = false;
++    let rows = &mut order.rows;
++    rows.retain(|(id, _)| ds.doc.node(*id).is_some_and(|n| n.visible));
++    let mut swap = None;
++    window(tr("PDF page order"), ctx).open(&mut open).show(ctx, |ui| {
++        ui.set_width(356.0);
++        ui.horizontal(|ui| {
++            if ui.button(tr("All")).clicked() {
++                rows.iter_mut().for_each(|r| r.1 = true);
++            }
++            if ui.button(tr("None")).clicked() {
++                rows.iter_mut().for_each(|r| r.1 = false);
++            }
++            if ui.button(tr("Frame name")).clicked() {
++                rows.sort_by_cached_key(|(id, _)| ds.doc.node(*id).map(|n| n.name.to_lowercase()));
++            }
++            if ui.button(tr("Canvas order")).clicked() {
++                let positions: std::collections::BTreeMap<_, _> = ds.doc.top_frames(ds.page).into_iter().enumerate().map(|(i, id)| (id, i)).collect();
++                rows.sort_by_key(|(id, _)| positions.get(id).copied());
++            }
++        });
++        ui.separator();
++        let len = rows.len();
++        let mut count = 0;
++        egui::ScrollArea::vertical().max_height((ctx.content_rect().height() - 210.0).clamp(80.0, 380.0)).show(ui, |ui| {
++            for (i, (id, checked)) in rows.iter_mut().enumerate() {
++                let Some(node) = ds.doc.node(*id) else { continue };
++                ui.push_id(*id, |ui| {
++                    ui.horizontal(|ui| {
++                        ui.set_min_height(32.0);
++                        let number = if *checked { count += 1; format!("{count:02}") } else { "–".into() };
++                        ui.add_sized([24.0, 24.0], egui::Label::new(RichText::new(number).font(semibold(12.0)).color(t.text_secondary)));
++                        ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
++                            if ui.add_enabled(i + 1 < len, egui::Button::new("↓")).on_hover_text(tr("Move down")).clicked() {
++                                swap = Some((i, i + 1));
++                            }
++                            if ui.add_enabled(i > 0, egui::Button::new("↑")).on_hover_text(tr("Move up")).clicked() {
++                                swap = Some((i, i - 1));
++                            }
++                            ui.with_layout(egui::Layout::left_to_right(egui::Align::Center), |ui| {
++                                ui.style_mut().wrap_mode = Some(egui::TextWrapMode::Truncate);
++                                ui.checkbox(checked, &node.name).on_hover_text(&node.name);
++                            });
++                        });
++                    });
++                });
++            }
++        });
++        ui.separator();
++        let total = rows.iter().filter(|r| r.1).count();
++        ui.horizontal(|ui| {
++            ui.label(RichText::new(format!("{total} / {len}")).color(t.text_secondary));
++            ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
++                let button = egui::Button::new(RichText::new(tr("Export PDF")).color(t.accent_on)).fill(t.accent).min_size(vec2(96.0, 28.0));
++                export = ui.add_enabled(total != 0, button).clicked();
++                cancel = ui.button(tr("Cancel")).clicked();
++            });
++        });
++    });
++    if let Some((a, b)) = swap {
++        rows.swap(a, b);
++    }
++    if export {
++        let frames: Vec<_> = rows.iter().filter(|r| r.1).map(|r| r.0).collect();
++        crate::menus::export_page_with(app, "file.exportFramesPdf", "pdf", json!({"frames":frames, "page":order.page}));
++    } else if open && !cancel {
++        app.ui.pdf_order = Some(order);
++    }
++}
++
++pub(crate) fn open(app: &mut FigApp) {
++    let Ok(ds) = app.session.ds() else { return };
++    let selected: std::collections::BTreeSet<_> = app.session.selection().into_iter().collect();
++    let mut rows: Vec<_> = ds.doc.top_frames(ds.page).into_iter().filter(|id| ds.doc.node(*id).is_some_and(|n| n.visible))
++        .map(|id| (id, selected.contains(&id))).collect();
++    if rows.is_empty() {
++        app.toast(tr("No visible frames on this page"));
++        return;
++    }
++    if !rows.iter().any(|r| r.1) {
++        rows.iter_mut().for_each(|r| r.1 = true);
++    }
++    app.ui.pdf_order = Some(Order { uid: ds.uid, page: ds.page, rows });
++}
+diff --git a/crates/ui-egui/src/lib.rs b/crates/ui-egui/src/lib.rs
+index 0a7a13af..6db7b581 100644
+--- a/crates/ui-egui/src/lib.rs
++++ b/crates/ui-egui/src/lib.rs
+@@ -741,6 +741,7 @@ pub struct UiState {
+     pub quit: bool,
+     /// The Export dialog is open.
+     pub export_preview: bool,
++    pub(crate) pdf_order: Option<dialogs::pdf_order::Order>,
+     /// The Export dialog's PDF print options (bleed, marks, CMYK).
+     pub pdf_print: figcraft_doc::PrintSettings,
+     /// The Color profile dialog is open, with this profile chosen.
+@@ -950,6 +951,7 @@ impl Default for UiState {
+             render_ms: 0.0,
+             quit: false,
+             export_preview: false,
++            pdf_order: None,
+             pdf_print: figcraft_doc::PrintSettings::default(),
+             color_profile: None,
+             style_picker: None,
+diff --git a/crates/ui-egui/src/menus.rs b/crates/ui-egui/src/menus.rs
+index 782d86c7..6a95b81d 100644
+--- a/crates/ui-egui/src/menus.rs
++++ b/crates/ui-egui/src/menus.rs
+@@ -40,6 +40,7 @@ pub const UI_COMMANDS: &[&str] = &[
+     "file.saveAs",
+     "file.export",
+     "file.exportSvg",
++    "file.pdfPageOrder",
+     "edit.copyAsText",
+     "edit.copyAsCss",
+     "edit.copyAsSvg",
+@@ -118,6 +119,7 @@ pub fn invoke(app: &mut FigApp, id: &str) {
+         "file.saveVersion" => crate::versions::start_save(app),
+         "branch.create" => crate::versions::start_branch(app),
+         "file.export" | "file.exportSvg" => app.ui.export_preview = true,
++        "file.pdfPageOrder" => crate::dialogs::pdf_order::open(app),
+         "file.exportFramesPdf" => export_page_file(app, id, "pdf"),
+         "file.exportPrototypeHtml" => export_page_file(app, id, "html"),
+         "edit.copyAsCss" => {
+@@ -252,10 +254,14 @@ pub fn invoke(app: &mut FigApp, id: &str) {
+ /// a save dialog or a browser download: a PDF page each, or the prototype as HTML. The toast counts
+ /// what was left out.
+ fn export_page_file(app: &mut FigApp, id: &str, ext: &str) {
++    export_page_with(app, id, ext, json!({}));
++}
++
++pub(crate) fn export_page_with(app: &mut FigApp, id: &str, ext: &str, mut params: serde_json::Value) {
+     let name = app.session.doc().map(|d| d.name.clone()).unwrap_or_else(|_| "Untitled".into());
+     let file = format!("{name}.{ext}");
+     if app.services.downloads() {
+-        if let Some(mut r) = app.run(id, json!({}))
++        if let Some(mut r) = app.run(id, params)
+             && app.download(&file, &r)
+         {
+             r["name"] = json!(file);
+@@ -265,7 +271,8 @@ fn export_page_file(app: &mut FigApp, id: &str, ext: &str) {
+     }
+     let id = id.to_string();
+     app.pick_save(tr("Export"), &file, &[ext], move |app, p| {
+-        if let Some(r) = app.run(&id, json!({"path": p.to_string_lossy()})) {
++        params["path"] = json!(p.to_string_lossy());
++        if let Some(r) = app.run(&id, params) {
+             crate::dialogs::fig_exported(app, &r);
+         }
+     });

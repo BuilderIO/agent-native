@@ -51,17 +51,45 @@ runs:
             // live deploy is already newer. Asking again for the newest on
             // main after a build lets a busy main refuse every build.
             let response;
-            for (let attempt = 1; attempt <= 3; attempt += 1) {
-              if (attempt > 1) await new Promise((resolve) => setTimeout(resolve, 2_000 * (attempt - 1)));
+            let attempts = 0;
+            let rateLimitAttempts = 0;
+            let transientAttempts = 0;
+            while (attempts < 6) {
+              attempts += 1;
               try {
                 response = await fetch(`https://api.netlify.com/api/v1/sites/${encodeURIComponent(liveSiteId)}`, {
                   headers: { Authorization: `Bearer ${process.env.NETLIFY_AUTH_TOKEN}` },
                 });
               } catch (error) {
-                if (attempt === 3) throw error;
+                if (transientAttempts === 2) throw error;
+                const delayMs = 2_000 * (transientAttempts + 1);
+                transientAttempts += 1;
+                await new Promise((resolve) => setTimeout(resolve, delayMs));
                 continue;
               }
-              if (response.ok || (response.status < 500 && response.status !== 429)) break;
+              if (response.status === 429) {
+                if (rateLimitAttempts === 5) break;
+                const retryAfter = response.headers.get("retry-after");
+                const seconds = retryAfter === null ? Number.NaN : Number(retryAfter);
+                const retryAt = retryAfter === null ? Number.NaN : Date.parse(retryAfter);
+                const delayMs = Number.isFinite(seconds) && seconds >= 0
+                  ? Math.min(120_000, seconds * 1_000)
+                  : Number.isFinite(retryAt)
+                    ? Math.min(120_000, Math.max(0, retryAt - Date.now()))
+                    : Math.min(120_000, 30_000 * 2 ** rateLimitAttempts);
+                await response.arrayBuffer();
+                rateLimitAttempts += 1;
+                core.warning(`Netlify site lookup returned HTTP 429; retrying ${rateLimitAttempts + 1}/6 in ${Math.ceil(delayMs / 1_000)}s.`);
+                await new Promise((resolve) => setTimeout(resolve, delayMs));
+                continue;
+              }
+              if (response.status >= 500 && response.status < 600 && transientAttempts < 2) {
+                const delayMs = 2_000 * (transientAttempts + 1);
+                transientAttempts += 1;
+                await new Promise((resolve) => setTimeout(resolve, delayMs));
+                continue;
+              }
+              break;
             }
             if (!response.ok) {
               core.setFailed(`Netlify site ${liveSiteId} lookup failed with HTTP ${response.status}.`);
@@ -80,13 +108,33 @@ runs:
               return;
             }
             if (liveRef !== sourceRef) {
-              const { status } = (await github.rest.repos.compareCommits({
-                owner: context.repo.owner,
-                repo: context.repo.repo,
-                base: liveRef,
-                head: sourceRef,
-                per_page: 1,
-              })).data;
+              let status;
+              try {
+                ({ status } = (await github.rest.repos.compareCommits({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  base: liveRef,
+                  head: sourceRef,
+                  per_page: 1,
+                })).data);
+              } catch (error) {
+                if (error?.status !== 404) throw error;
+                // The comparison 404s when either commit is missing. If the
+                // source exists (this read throws when it doesn't), the live
+                // deploy names a commit GitHub never had, as when it was
+                // published from outside this repository. Like an untitled
+                // deploy, it has no source to order against.
+                await github.rest.repos.getCommit({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  ref: sourceRef,
+                });
+                core.warning(
+                  `Live deploy ${live.id} names commit ${liveRef}, which GitHub can't find; nothing to regress against.`,
+                );
+                core.setOutput("current", "true");
+                return;
+              }
               if (status === "behind") {
                 const message = `Docs source ${sourceRef} is older than the live deploy's ${liveRef}.`;
                 if (
@@ -198,9 +246,11 @@ runs:
             "package.json",
             "pnpm-lock.yaml",
             "pnpm-workspace.yaml",
+            "packages/actions/**",
             "packages/agentkit/**",
             "packages/core/**",
             "packages/core-corpus/**",
+            "packages/design-system/**",
             "packages/docs/**",
             "packages/recap-cli/**",
             "packages/toolkit/**",

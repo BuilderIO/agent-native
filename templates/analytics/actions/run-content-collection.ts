@@ -25,6 +25,7 @@ export default defineAction({
       .optional()
       .describe("Steps to run. Defaults to every enabled step."),
   }),
+  mcpTool: false,
   run: async ({ steps }, ctx) => {
     const admin = await requireAnalyticsAdminContext({
       userEmail: getRequestUserEmail() || ctx?.userEmail,

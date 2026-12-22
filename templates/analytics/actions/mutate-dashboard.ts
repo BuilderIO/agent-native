@@ -32,6 +32,7 @@ import {
   verifyPanelWrite,
   type PanelVerification,
   type PanelWriteVerdict,
+  withOutsideAgentVerificationBudget,
 } from "../server/lib/dashboard-panel-verification";
 import {
   getDashboard,
@@ -121,6 +122,7 @@ const insertPanelSchema = z
         "demo",
         "prometheus",
         "program",
+        "postgres",
       ])
       .optional(),
     sql: z.string().optional(),
@@ -483,10 +485,12 @@ function helpResult() {
   };
 }
 
+const budgetedRun = withOutsideAgentVerificationBudget("mutate-dashboard");
+
 export default defineAction({
   searchHints: ["add a chart", "add a panel", "edit a chart", "remove a chart"],
   description:
-    "Edit an existing SQL dashboard atomically. Typed `operations` or constrained `code` can move, insert, duplicate, remove, and update panels (title, SQL, width, height, config), dashboard fields, and filter defaults. Panel width spans 1–6 grid columns; optional height is 1–6 units of 180px, and `clearHeight()` restores content-based height. Place panels with nextToPanelId or rowNumber. Read existing panels with `get-sql-dashboard` first. First-party SQL must bind to a dashboard time filter; use `compose-dashboard` for catalog metrics and keep large SQL out of `code`. Changed panels are validated and checked as the page renders them. Report `verified` and per-panel results; when false, on errors, or after a report that nothing changed, call `inspect-dashboard-panel` before claiming the edit worked.",
+    "Edit an existing SQL dashboard atomically. Typed `operations` or constrained `code` can move, insert, duplicate, remove, and update panels (title, SQL, size, config), dashboard fields, and filter defaults. Width is 1–6 grid columns; height is 1–6 units of 180px, and `clearHeight()` restores auto height. Place panels with nextToPanelId or rowNumber. Read existing panels with `get-sql-dashboard` first. First-party SQL must bind to a dashboard time filter; use `compose-dashboard` for catalog metrics and keep large SQL out of `code`. Changed panels are validated and render-checked. Report `verified` and per-panel results; when false, on errors, or after a no-change report, call `inspect-dashboard-panel` before claiming the edit worked.",
   schema: z.object({
     dashboardId: z.string().optional().describe("Dashboard id."),
     id: z
@@ -548,7 +552,7 @@ export default defineAction({
   // A replayed insert or duplicate fails on the existing id, a replayed remove
   // fails on the missing id, and every move, patch, and filter default is an end state.
   retrySafe: true,
-  run: async (args, actionContext) => {
+  run: budgetedRun(async (args, actionContext, verificationBudget) => {
     const code = nonEmptyCode(args.code);
     const requestedOperations = nonEmptyOperations(args.operations);
     const wantsHelpOnly =
@@ -562,7 +566,7 @@ export default defineAction({
     const dashboardId = resolveDashboardId(args);
     const suppliedModes = [code, requestedOperations].filter(Boolean).length;
     if (suppliedModes === 0) {
-      throw new Error("provide `code` or `operations`.");
+      fail("provide `code` or `operations`.");
     }
     if (suppliedModes > 1) {
       throw new Error("provide only one of `code` or `operations`.");
@@ -606,6 +610,7 @@ export default defineAction({
         allowEmptyResult: args.allowEmptyResult,
         memo: verificationMemo,
         dashboardId,
+        budget: verificationBudget,
       });
     }
 
@@ -834,7 +839,7 @@ export default defineAction({
           ? ""
           : "Full config omitted; call get-sql-dashboard with panelIds for a panel's SQL and config (includeConfig=true only to review the whole dashboard)."),
     };
-  },
+  }),
   link: ({ result }) => {
     const dashboardId =
       result && typeof result === "object"

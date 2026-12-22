@@ -1,6 +1,7 @@
 export {
   BUILDER_CREDIT_USAGE_REPORTING_FLAG,
   CONNECT_APPS_FLAG,
+  CONNECT_TO_YOUR_AGENT_FLAG,
   defineFeatureFlag,
   defineFeatureFlags,
   getFeatureFlagDefinition,

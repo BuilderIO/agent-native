@@ -46,6 +46,7 @@ export default defineAction({
   readOnly: true,
   publicAgent: { expose: true, readOnly: true, requiresAuth: true },
   timeoutMs: 55_000,
+  mcpTool: "search",
   run: async (args, actionContext) => {
     const email = getRequestUserEmail();
     if (!email) {
@@ -120,6 +121,9 @@ export default defineAction({
       ...inspected,
       config: panel.config ?? null,
       summary: `Panel "${inspected.title}" (${inspected.panelId}) ${describePanelOutcome(inspected)}.`,
+      ...(verification.bigQueryBudget
+        ? { bigQueryBudget: verification.bigQueryBudget }
+        : {}),
     };
   },
 });

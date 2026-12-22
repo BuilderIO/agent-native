@@ -493,8 +493,7 @@ interface KeyboardMessagesSource {
       | "rect"
       | "ellipse"
       | "line"
-      | "arrow"
-      | "imageVideo",
+      | "arrow",
       string
     >;
     undo: string;
@@ -513,6 +512,9 @@ interface KeyboardMessagesSource {
   layersPanel: {
     title: string;
     screens: string;
+    pages: string;
+    deletePageTitle: string;
+    deletePageDescription: string;
     searchPlaceholder: string;
     copy: string;
     pasteHere: string;
@@ -607,7 +609,6 @@ export function attachLocalizedKeyboardShortcuts<
           ellipse: d.tools.ellipse,
           line: d.tools.line,
           arrow: d.tools.arrow,
-          imageVideo: d.tools.imageVideo,
           booleanSubtract: layers.subtract,
           selectAll: labels.selection,
           selectParent: `${labels.selection}: ${layers.title}`,

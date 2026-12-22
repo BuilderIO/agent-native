@@ -6,6 +6,7 @@ const _executedSql: string[] = [];
 const _int4Columns = new Map<string, string[]>();
 
 vi.mock("../db/client.js", () => ({
+  getEnclosingTransactionDbExec: () => undefined,
   isProductionServerlessFunctionRuntime: () => false,
   getDbExec: () => ({
     execute: async (sql: string | { sql: string; args: unknown[] }) => {
@@ -197,6 +198,8 @@ vi.mock("../server/request-context.js", () => ({
     userEmail: "ada@example.com",
     orgId: "org-1",
   }),
+  getRequestContext: () => undefined,
+  getRequestUserEmail: () => "ada@example.com",
 }));
 
 vi.mock("../extensions/url-safety.js", () => ({

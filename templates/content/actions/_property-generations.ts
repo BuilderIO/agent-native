@@ -4,8 +4,11 @@ import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
 import {
+  isBlockingProperty,
   isBlocksPropertyType,
   isComputedPropertyType,
+  parsePropertyOptions,
+  type DocumentPropertyOptions,
   type DocumentPropertyType,
 } from "../shared/properties.js";
 
@@ -208,6 +211,8 @@ type PropertyDefinition = {
   id: string;
   type: DocumentPropertyType;
   systemRole?: string | null;
+  options?: DocumentPropertyOptions;
+  optionsJson?: string | null;
 };
 
 type ReadProperty = { definition: PropertyDefinition };
@@ -221,7 +226,13 @@ function isStoredValueProperty(definition: PropertyDefinition) {
   return (
     !definition.systemRole &&
     !isBlocksPropertyType(definition.type) &&
-    !isComputedPropertyType(definition.type)
+    !isComputedPropertyType(definition.type) &&
+    !isBlockingProperty({
+      type: definition.type,
+      options:
+        definition.options ??
+        parsePropertyOptions(definition.optionsJson ?? null),
+    })
   );
 }
 
@@ -239,7 +250,12 @@ function storedValueProperties(properties: ReadProperty[]) {
  */
 export function unguardablePropertyIds(
   expected: PropertyGenerations | undefined,
-  definitions: Array<{ id: string; type: string; systemRole?: string | null }>,
+  definitions: Array<{
+    id: string;
+    type: string;
+    systemRole?: string | null;
+    optionsJson?: string | null;
+  }>,
 ): string[] {
   if (!expected) return [];
   const guardable = new Set(
@@ -340,6 +356,21 @@ export async function propertyGenerationConflicts(
     expected?: PropertyGenerations | undefined;
   }>,
 ): Promise<Map<string, PropertyGenerationConflict[]>> {
+  return generationConflicts(tx, expectations, true);
+}
+
+export async function unlockedPropertyGenerationConflicts(
+  db: Db,
+  expectations: Parameters<typeof propertyGenerationConflicts>[1],
+): Promise<Map<string, PropertyGenerationConflict[]>> {
+  return generationConflicts(db, expectations, false);
+}
+
+async function generationConflicts(
+  tx: Db,
+  expectations: Parameters<typeof propertyGenerationConflicts>[1],
+  lock: boolean,
+): Promise<Map<string, PropertyGenerationConflict[]>> {
   const guarded = expectations.flatMap(({ documentId, expected }) =>
     expected && Object.keys(expected).length > 0
       ? [{ documentId, expected }]
@@ -352,7 +383,7 @@ export async function propertyGenerationConflicts(
     guarded.map((entry) => entry.documentId),
     {
       propertyIds: guarded.flatMap((entry) => Object.keys(entry.expected)),
-      lock: true,
+      lock,
     },
   );
   for (const { documentId, expected } of guarded) {

@@ -48,6 +48,7 @@ import React, {
   useCallback,
   useContext,
   useEffect,
+  useLayoutEffect,
   useRef,
   useState,
   lazy,
@@ -55,10 +56,10 @@ import React, {
   type ReactNode,
 } from "react";
 import { flushSync } from "react-dom";
-import { toast } from "sonner";
 
 import { AboutAgentNativeDialog } from "./AboutAgentNativeDialog.js";
 import { LazyChunkErrorBoundary } from "./LazyChunkErrorBoundary.js";
+import { toast } from "./toast.js";
 
 const LazyChangelogDialog = lazy(async () => {
   const { ChangelogDialog } =
@@ -69,6 +70,7 @@ const LazyChangelogDialog = lazy(async () => {
 interface CommandMenuContextValue {
   search: string;
   onOpenChange: (open: boolean) => void;
+  selectCommand: () => void;
   registerNestedDialog: (dismiss: () => void) => () => void;
   selectionEnabled: boolean;
 }
@@ -89,11 +91,13 @@ function CommandSelectionTracker({
 function FirstResultPromoter({
   enabled,
   navigatedRef,
+  containerRef,
   getFirstValue,
   onPromote,
 }: {
   enabled: boolean;
   navigatedRef: { current: boolean };
+  containerRef: { current: HTMLElement | null };
   getFirstValue: () => string | null | undefined;
   onPromote: (value: string) => void;
 }) {
@@ -104,6 +108,44 @@ function FirstResultPromoter({
     const first = getFirstValue();
     if (first) onPromote(first);
   }, [count, enabled, getFirstValue, navigatedRef, onPromote]);
+
+  useEffect(() => {
+    const container = containerRef.current;
+    if (!enabled || !container) return;
+    const observer = new MutationObserver(() => {
+      if (navigatedRef.current) return;
+      const first = getFirstValue();
+      if (first) flushSync(() => onPromote(first));
+    });
+    observer.observe(container, { childList: true, subtree: true });
+    return () => observer.disconnect();
+  }, [containerRef, enabled, getFirstValue, navigatedRef, onPromote]);
+  return null;
+}
+
+function SelectedRowScroller({
+  containerRef,
+  hoveredValueRef,
+}: {
+  containerRef: { current: HTMLElement | null };
+  hoveredValueRef: { current: string | null };
+}) {
+  const value = useCommandState((state) => state.value);
+
+  useLayoutEffect(() => {
+    if (!value || value === hoveredValueRef.current) return;
+    const item = Array.from(
+      containerRef.current?.querySelectorAll("[cmdk-item]") ?? [],
+    ).find((row) => row.getAttribute("data-value") === value);
+    if (!item) return;
+    if (item.parentElement?.firstChild === item) {
+      item
+        .closest("[cmdk-group]")
+        ?.querySelector("[cmdk-group-heading]")
+        ?.scrollIntoView({ block: "nearest" });
+    }
+    item.scrollIntoView({ block: "nearest" });
+  }, [containerRef, hoveredValueRef, value]);
   return null;
 }
 
@@ -199,6 +241,10 @@ type CommandItemProps = {
   keywords?: string[];
   disabled?: boolean;
   className?: string;
+  /**
+   * Set to false to run the command synchronously, before the menu closes. The
+   * open dialog still traps focus then, so a command that moves focus must defer.
+   */
   deferSelect?: boolean;
   /**
    * Stable identity for keyboard selection. Without it, the selection is keyed
@@ -225,7 +271,8 @@ function CommandItem({
   disabled = false,
   preview,
 }: CommandItemProps) {
-  const { onOpenChange, selectionEnabled } = useCommandMenuContext();
+  const { onOpenChange, selectCommand, selectionEnabled } =
+    useCommandMenuContext();
   const selectedValue = useCommandState((state) => state.value);
 
   const handleSelect = () => {
@@ -235,6 +282,7 @@ function CommandItem({
       return;
     }
 
+    selectCommand();
     onOpenChange(false);
     setTimeout(onSelect, 50);
   };
@@ -273,7 +321,12 @@ function CommandShortcut({ children, className }: CommandShortcutProps) {
 }
 
 function CommandSeparator({ className }: { className?: string }) {
-  return <CommandSeparatorPrimitive className={cn("my-1", className)} />;
+  return (
+    <CommandSeparatorPrimitive
+      aria-hidden="true"
+      className={cn("my-1", className)}
+    />
+  );
 }
 
 export interface CommandMenuDoc {
@@ -336,6 +389,10 @@ interface AppCommandBase<TAppContext> {
     | ((context: AppCommandContext<TAppContext>) => ReactNode);
   visibleWhen?: (context: AppCommandContext<TAppContext>) => boolean;
   enabledWhen?: (context: AppCommandContext<TAppContext>) => boolean;
+  /**
+   * Set to false to run the command synchronously, before the menu closes. The
+   * open dialog still traps focus then, so a command that moves focus must defer.
+   */
   deferSelect?: boolean;
   /** Set to false to run the command and keep the menu open with focus in the search field. */
   closeOnSelect?: boolean;
@@ -630,6 +687,7 @@ export function CommandMenu<TAppContext = unknown>({
   const [selectedCommandValue, setSelectedCommandValue] = useState("");
   const [promotedValue, setPromotedValue] = useState<string>();
   const navigatedRef = useRef(false);
+  const hoveredValueRef = useRef<string | null>(null);
   const models = useChatModels({
     enabled: open && showAgentFallback,
     storageKey: chatModelSelectionStorageKey(chatStorageKey),
@@ -645,6 +703,7 @@ export function CommandMenu<TAppContext = unknown>({
   const chatReady = providerStatus === "configured";
   const inputRef = useRef<HTMLInputElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
+  const commandSelectedRef = useRef(false);
   const searchValueRef = useRef("");
   const selectionEnabledRef = useRef(false);
   const [selectionEnabled, setSelectionEnabled] = useState(false);
@@ -659,6 +718,7 @@ export function CommandMenu<TAppContext = unknown>({
     if (searchValueRef.current === value) return;
     searchValueRef.current = value;
     navigatedRef.current = false;
+    hoveredValueRef.current = null;
     setSearch(value);
     onSearchChangeRef.current?.(value);
   }, []);
@@ -986,6 +1046,7 @@ export function CommandMenu<TAppContext = unknown>({
       closeMenu();
       return;
     }
+    commandSelectedRef.current = true;
     closeMenu();
     setTimeout(() => command.onSelect?.(appCommandContext), 50);
   };
@@ -1004,12 +1065,12 @@ export function CommandMenu<TAppContext = unknown>({
         ? (renderResultsHasItems?.(search) ?? hasCommandItems(renderedResults))
         : hasCommandItems(renderedResults));
     const hasResults = hasCommandResults || hasDynamicItems;
+    const hasSystemResults =
+      !activeAppPage &&
+      (showSettingsRow || showChangelogRow || showAboutRow || showSignOutRow);
     const noMatchSuggestions =
       !hasResults && search.trim() ? noMatchSuggestionsSlot?.(search) : null;
-    const list = (
-      // Fit the menu's own content instead of a fixed number of rows: a fixed height cut the lower rows ("Log out",
-      // "Ask AI anything...") below the fold. A viewport-relative cap keeps the whole menu visible when it fits and still
-      // bounds a long list on a short window, where the list scrolls rather than overflowing.
+    const optionsList = (
       <CommandListPrimitive className="max-h-[min(420px,60vh)]">
         {activeAppPage ? (
           <CommandGroup heading={activeAppPage.title}>
@@ -1091,25 +1152,7 @@ export function CommandMenu<TAppContext = unknown>({
 
         {renderResultsPosition === "after" ? renderedResults : null}
 
-        {!hasResults && (emptyState != null || noMatchSuggestions != null) ? (
-          <div
-            role="status"
-            aria-live="polite"
-            className="px-3 py-6 text-center text-sm text-muted-foreground"
-          >
-            {emptyState}
-            {noMatchSuggestions != null ? (
-              <div className="mt-3">{noMatchSuggestions}</div>
-            ) : null}
-          </div>
-        ) : null}
-
-        {!activeAppPage &&
-        (showSettingsRow ||
-          showChangelogRow ||
-          showAboutRow ||
-          showSignOutRow ||
-          showAgentFallback) ? (
+        {!activeAppPage && (hasSystemResults || showAgentFallback) ? (
           <>
             {hasResults ? <CommandSeparator /> : null}
             {/* One group, one heading, an icon on every row, and the same row rhythm as the app command groups above. */}
@@ -1242,6 +1285,26 @@ export function CommandMenu<TAppContext = unknown>({
         ) : null}
       </CommandListPrimitive>
     );
+    const list = (
+      <>
+        {!hasResults &&
+        !(search.trim() && hasSystemResults) &&
+        (emptyState != null || noMatchSuggestions != null) ? (
+          <div
+            role="status"
+            aria-live="polite"
+            className="px-3 py-6 text-center text-sm text-muted-foreground"
+          >
+            {emptyState}
+            {noMatchSuggestions != null ? (
+              <div className="mt-3">{noMatchSuggestions}</div>
+            ) : null}
+          </div>
+        ) : null}
+
+        {optionsList}
+      </>
+    );
 
     if (!activeAppPage && appCommandGroups === undefined && !embeddedChatSlot) {
       return list;
@@ -1302,14 +1365,17 @@ export function CommandMenu<TAppContext = unknown>({
               (event.ctrlKey && ["n", "j", "p", "k"].includes(event.key))
             ) {
               navigatedRef.current = true;
+              hoveredValueRef.current = null;
             }
           }}
           onPointerMoveCapture={(event) => {
-            if (
-              event.target instanceof Element &&
-              event.target.closest("[cmdk-item]")
-            ) {
+            const hoveredRow =
+              event.target instanceof Element
+                ? event.target.closest("[cmdk-item]")
+                : null;
+            if (hoveredRow) {
               navigatedRef.current = true;
+              hoveredValueRef.current = hoveredRow.getAttribute("data-value");
             }
             if (
               initialSelection === "none" &&
@@ -1351,7 +1417,21 @@ export function CommandMenu<TAppContext = unknown>({
             "rounded-lg border border-border bg-popover p-0 text-popover-foreground shadow-lg",
             className,
           )}
-          onCloseAutoFocus={onCloseAutoFocus}
+          onCloseAutoFocus={(event) => {
+            onCloseAutoFocus?.(event);
+            const active = document.activeElement;
+            if (
+              commandSelectedRef.current &&
+              active instanceof HTMLElement &&
+              active.isConnected &&
+              active !== document.body &&
+              active !== document.documentElement &&
+              !containerRef.current?.contains(active)
+            ) {
+              event.preventDefault();
+            }
+            commandSelectedRef.current = false;
+          }}
           style={{
             animation: "none",
             transition: "none",
@@ -1369,6 +1449,9 @@ export function CommandMenu<TAppContext = unknown>({
               value={{
                 search,
                 onOpenChange,
+                selectCommand: () => {
+                  commandSelectedRef.current = true;
+                },
                 registerNestedDialog,
                 selectionEnabled:
                   initialSelection !== "none" || selectionEnabled,
@@ -1377,8 +1460,13 @@ export function CommandMenu<TAppContext = unknown>({
               <FirstResultPromoter
                 enabled={open && commandMenuValue === undefined}
                 navigatedRef={navigatedRef}
+                containerRef={containerRef}
                 getFirstValue={getFirstCommandValue}
                 onPromote={setPromotedValue}
+              />
+              <SelectedRowScroller
+                containerRef={containerRef}
+                hoveredValueRef={hoveredValueRef}
               />
               {(appCommandGroups !== undefined ||
                 embeddedChatSlot ||
@@ -1401,7 +1489,10 @@ export function CommandMenu<TAppContext = unknown>({
                 leading={
                   inputAdornment != null ? (
                     <>
-                      <IconSearch className="me-2 h-4 w-4 shrink-0 opacity-50" />
+                      <IconSearch
+                        aria-hidden="true"
+                        className="me-2 h-4 w-4 shrink-0 opacity-50"
+                      />
                       {inputAdornment}
                     </>
                   ) : undefined

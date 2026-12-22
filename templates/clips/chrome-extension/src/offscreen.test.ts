@@ -17,19 +17,106 @@ let errorResponse: (error: unknown) => {
   errorDevice?: string;
 };
 let abortServerUpload: (...args: any[]) => Promise<void>;
+let cleanup: typeof import("./offscreen").cleanup;
+let startNow: typeof import("./offscreen").startNow;
+let correctMicStreamIfNeeded: (
+  stream: MediaStream,
+  requestedDeviceId: string,
+  requestedDeviceLabel: string,
+) => Promise<MediaStream>;
+
+function micStream(deviceId: string, label: string): MediaStream {
+  const track = {
+    label,
+    getSettings: () => ({ deviceId }),
+    stop: vi.fn(),
+  };
+  return {
+    getAudioTracks: () => [track],
+    getTracks: () => [track],
+  } as unknown as MediaStream;
+}
+
+function stubMicrophones() {
+  const replacement = micStream("built-in", "MacBook Pro Microphone");
+  const getUserMedia = vi.fn(async () => replacement);
+  vi.stubGlobal("navigator", {
+    mediaDevices: {
+      enumerateDevices: async () => [
+        { kind: "audioinput", deviceId: "ipad", label: "iPad Mic" },
+        {
+          kind: "audioinput",
+          deviceId: "built-in",
+          label: "MacBook Pro Microphone",
+        },
+      ],
+      getUserMedia,
+    },
+  });
+  return { getUserMedia, replacement };
+}
 
 beforeAll(async () => {
   (globalThis as { chrome?: unknown }).chrome = {
     runtime: {
       onMessage: { addListener: () => undefined },
+      onConnect: { addListener: () => undefined },
       getManifest: () => ({ version: "test" }),
     },
     storage: {
       sync: { get: async () => ({}) },
     },
   };
-  ({ displayConstraints, errorResponse, abortServerUpload } =
-    await import("./offscreen"));
+  ({
+    displayConstraints,
+    errorResponse,
+    abortServerUpload,
+    correctMicStreamIfNeeded,
+    cleanup,
+    startNow,
+  } = await import("./offscreen"));
+});
+
+describe("offscreen phone-like microphone correction", () => {
+  it("records from a phone-like mic the user picked", async () => {
+    const { getUserMedia } = stubMicrophones();
+    try {
+      const picked = micStream("ipad", "iPad Mic");
+
+      await expect(
+        correctMicStreamIfNeeded(picked, "ipad", "iPad Mic"),
+      ).resolves.toBe(picked);
+      expect(getUserMedia).not.toHaveBeenCalled();
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
+  it("moves the system default off a phone-like mic", async () => {
+    const { getUserMedia, replacement } = stubMicrophones();
+    try {
+      const systemDefault = micStream("ipad", "iPad Mic");
+
+      await expect(
+        correctMicStreamIfNeeded(systemDefault, "", ""),
+      ).resolves.toBe(replacement);
+      expect(getUserMedia).toHaveBeenCalledWith(
+        expect.objectContaining({
+          audio: expect.objectContaining({ deviceId: { exact: "built-in" } }),
+        }),
+      );
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+});
+
+describe("offscreen agent take start", () => {
+  it("reports that no take began for a session it does not hold", () => {
+    expect(
+      startNow({ type: "CLIPS_OFFSCREEN_START_NOW", sessionId: "take-a" }),
+    ).toEqual({ ok: true, started: false });
+  });
 });
 
 describe("offscreen error replies", () => {
@@ -75,6 +162,30 @@ describe("offscreen upload cancellation", () => {
       }),
     );
     vi.unstubAllGlobals();
+  });
+});
+
+describe("offscreen recorder cleanup", () => {
+  it("releases a recording's resources once when cancel and a late stop both clean up", () => {
+    const stopTrack = vi.fn();
+    const stream = { getTracks: () => [{ stop: stopTrack }] } as never;
+    const recording = {
+      cleanedUp: false,
+      limitTimer: null,
+      maxDurationTimer: null,
+      stopCompositor: vi.fn(),
+      cleanupAudio: vi.fn(),
+      outputStream: stream,
+      sourceStreams: [stream],
+      audioContext: null,
+    };
+
+    cleanup(recording);
+    cleanup(recording);
+
+    expect(recording.stopCompositor).toHaveBeenCalledTimes(1);
+    expect(recording.cleanupAudio).toHaveBeenCalledTimes(1);
+    expect(stopTrack).toHaveBeenCalledTimes(2);
   });
 });
 

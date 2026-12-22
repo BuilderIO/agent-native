@@ -69,6 +69,7 @@ import {
 } from "@tabler/icons-react";
 import { useEffect, useMemo, useState } from "react";
 
+import { personInitials } from "../shared/person-initials.js";
 import { BulkInviteForm } from "./BulkInviteForm.js";
 import {
   WorkspaceGroupEditor,
@@ -76,6 +77,7 @@ import {
   useWorkspaceUserGroups,
   type WorkspaceGroupEditorController,
 } from "./GroupsSection.js";
+import { InvitationPolicyControl } from "./InvitationPolicyControl.js";
 import { AppRoleControl, AppPermissionsPanel } from "./MemberAppRoles.js";
 import { SuccessorPicker } from "./SuccessorPicker.js";
 import { Button, ErrorText, SectionTooltipProvider } from "./TeamPrimitives.js";
@@ -111,6 +113,7 @@ export function MembersTableCard({
   onRetryMembers,
   currentUserEmail,
   currentUserRole,
+  canInviteMembers,
   showDisabledInviteForMembers,
   emailConfigured,
   appRoles,
@@ -135,6 +138,7 @@ export function MembersTableCard({
   onRetryMembers: () => void;
   currentUserEmail: string;
   currentUserRole: OrgRole | null;
+  canInviteMembers?: boolean;
   showDisabledInviteForMembers?: boolean;
   emailConfigured?: boolean;
   appRoles?: AppRolesDescriptor;
@@ -157,7 +161,7 @@ export function MembersTableCard({
   );
   const [bulkActionKey, setBulkActionKey] = useState(0);
   const [bulkAppRoles, setBulkAppRoles] = useState<string[]>([]);
-  const canInvite = canInviteOrgMembers(currentUserRole);
+  const canInvite = canInviteMembers ?? canInviteOrgMembers(currentUserRole);
   const updateGroupMembers = useActionMutation(
     "bulk-update-workspace-user-groups",
     { errorNotification: "caller" },
@@ -651,24 +655,13 @@ function RoleBadge({ role }: { role: string }) {
   );
 }
 
-function memberInitials(email: string): string {
-  const localPart = email.split("@", 1)[0] ?? email;
-  const initials = localPart
-    .split(/[._-]+/)
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((part) => part[0]?.toUpperCase())
-    .join("");
-  return initials || "?";
-}
-
 function PendingInviteRow({ invite }: { invite: PendingInviteListItem }) {
   const t = useT();
   return (
     <div className="flex flex-col gap-3 px-5 py-3.5 opacity-70 sm:flex-row sm:items-center">
       <div className="flex min-w-0 flex-1 items-center gap-3">
         <div className="flex size-8 shrink-0 items-center justify-center rounded-full border border-border bg-background text-xs font-medium text-muted-foreground">
-          {memberInitials(invite.email)}
+          {personInitials(invite.email)}
         </div>
         <span className="min-w-0 truncate text-sm">{invite.email}</span>
       </div>
@@ -752,7 +745,7 @@ export function MemberRow({
         <Avatar className="size-8 shrink-0">
           {avatarUrl ? <AvatarImage src={avatarUrl} alt={displayName} /> : null}
           <AvatarFallback className="border border-border bg-background text-xs font-medium text-muted-foreground">
-            {memberInitials(displayName)}
+            {personInitials(displayName)}
           </AvatarFallback>
         </Avatar>
         <div className="min-w-0">
@@ -780,6 +773,7 @@ export function MemberRow({
               appRoles={appRoles}
               assignedRoles={appRole ?? []}
               canManage={Boolean(canManageAppRoles)}
+              orgRole={role}
             />
           </div>
         ) : null}
@@ -1013,6 +1007,7 @@ export function MembersSection({
 
   return (
     <SectionTooltipProvider>
+      <InvitationPolicyControl org={org} />
       <MembersTableCard
         members={membersData?.members ?? []}
         totalMembers={membersData?.totalCount}
@@ -1023,6 +1018,7 @@ export function MembersSection({
         onRetryMembers={() => void refetchMembers()}
         currentUserEmail={org.email}
         currentUserRole={org.role ?? null}
+        canInviteMembers={org.canInviteMembers}
         showDisabledInviteForMembers={showDisabledInviteForMembers}
         onInvite={onInvite}
         emailConfigured={org.emailConfigured}

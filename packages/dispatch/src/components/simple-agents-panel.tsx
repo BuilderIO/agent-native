@@ -338,10 +338,8 @@ function AgentEditorDialog({
           <DialogTitle>
             {isEditing ? "Manage agent" : "Create agent"}
           </DialogTitle>
-          <DialogDescription className="sr-only">
-            {isEditing
-              ? "Update this reusable agent profile."
-              : "Create a reusable agent profile."}
+          <DialogDescription className={isEditing ? undefined : "sr-only"}>
+            {isEditing ? name : "Create a reusable agent profile."}
           </DialogDescription>
         </DialogHeader>
         <div className="flex flex-col gap-4 py-2">

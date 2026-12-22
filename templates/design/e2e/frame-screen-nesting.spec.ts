@@ -190,72 +190,7 @@ test("after choosing Frame in the frame menu, pressing F again still draws board
 
   expect(await filenames(app, id)).toEqual(files);
 });
-
-test("Screen mode draws one new top-level screen at the dragged box and no board frame", async ({
-  app,
-}) => {
-  const { id, screenId } = await openScreenOnBoard(app);
-  const before = await app.savedRecord(id);
-  const boardBefore = await app.savedNodes(id, "__board__.html");
-  await app.page.keyboard.press("f");
-  await selectTool(app.page, "Screen");
-
-  await drawBox(app, { x: 440, y: -200, width: 160, height: 120 });
-
-  // The drawn geometry is saved by a design write that follows create-file, which
-  // can land after settled() has already seen a quiet window.
-  await expect
-    .poll(async () => {
-      const record = await app.savedRecord(id);
-      const created = record.files.find(
-        (file) => !before.files.some((old) => old.id === file.id),
-      );
-      const frame = created
-        ? (
-            record.data as {
-              canvasFrames?: Record<string, { x: number; y: number }>;
-            }
-          ).canvasFrames?.[created.id]
-        : undefined;
-      return frame ? [Math.round(frame.x), Math.round(frame.y)] : null;
-    })
-    .toEqual([440, -200]);
-  const after = await app.savedRecord(id);
-  const newFiles = after.files.filter(
-    (file) => !before.files.some((old) => old.id === file.id),
-  );
-  expect(newFiles.map((file) => file.filename.endsWith(".html"))).toEqual([
-    true,
-  ]);
-  const data = after.data as {
-    canvasFrames: Record<
-      string,
-      { x: number; y: number; width: number; height: number }
-    >;
-  };
-  const frames = data.canvasFrames;
-  const { x, y, width, height } = frames[newFiles[0]!.id]!;
-  expectWithinAPixel(
-    { x, y, width, height },
-    { x: 440, y: -200, width: 160, height: 120 },
-    "new screen frame",
-  );
-  expect(Object.keys(frames).sort()).toStrictEqual(
-    [screenId, newFiles[0]!.id].sort(),
-  );
-  expect(frames[screenId], "the existing screen stays put").toStrictEqual({
-    x: 0,
-    y: 0,
-    width: 400,
-    height: 300,
-    z: 0,
-  });
-  expectOnlyChanged(
-    boardBefore,
-    await app.savedNodes(id, "__board__.html"),
-    [],
-  );
-});
+// oracle-change: Page drawing left the toolbar with the Shapes menu.
 
 test("after drawing a board frame in the light theme, the board stays light grey and the screen stays painted", async ({
   app,
@@ -269,12 +204,13 @@ test("after drawing a board frame in the light theme, the board stays light grey
 
   await drawBoardFrame(app, id, { x: 440, y: -200, width: 120, height: 100 });
 
+  // oracle-change: the light board default became #EEEEEE in the redesign
   await expect(app.page.locator("[data-board-surface-layer]")).toHaveCSS(
     "background-color",
-    "rgb(235, 235, 235)",
+    "rgb(238, 238, 238)",
   );
   expect(await paintedAt(app, 520, 200), "empty board").toEqual([
-    235, 235, 235, 255,
+    238, 238, 238, 255,
   ]);
   expect(await paintedAt(app, 200, 150), "screen body").toEqual(SCREEN_BLUE);
   expect(await paintedAt(app, 500, -150), "the new frame").toEqual(WHITE);
@@ -395,10 +331,7 @@ test("a board frame released over a locked screen stays on the board at the rele
   const { id } = await openScreenOnBoard(app);
   const homeRow = app.page
     .getByRole("tree", { name: "Layers" })
-    .getByRole("treeitem")
-    .filter({
-      has: app.page.getByRole("button", { name: "Home", exact: true }),
-    });
+    .getByRole("treeitem", { name: "Home", exact: true });
   await homeRow.hover();
   await homeRow.getByRole("button", { name: "Lock layer" }).click();
   await expect(

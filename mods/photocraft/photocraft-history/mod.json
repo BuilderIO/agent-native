@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "photocraft-history",
+  "app": "photocraft",
+  "title": "History wipe",
+  "description": "Pin a state in History, then drag the divider to compare it with your current image.",
+  "summary": "Slide across your canvas to compare edits.",
+  "base": "3d66f4ef4448acd3ff969884df052d4b8cacf2f7",
+  "version": 1,
+  "defaultOn": false,
+  "icon": "assets/icon.svg",
+  "promoTile": "assets/promo.png",
+  "screenshots": ["assets/preview-1.webp", "assets/preview-2.webp"],
+  "author": "Agent Native",
+  "kind": "source",
+  "metadata": {
+    "intent": "Let me pin a History state or snapshot and drag a divider over the canvas to compare it with the live image. Align both sides through zoom and pan, including at 200%. Escape should exit comparison without changing history, layers, pixels or selection. Verify that Undo still reverses the last real edit."
+  }
+}

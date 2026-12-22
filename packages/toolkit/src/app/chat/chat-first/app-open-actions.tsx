@@ -1,11 +1,3 @@
-import { cn } from "@agent-native/toolkit";
-import { Button } from "@agent-native/toolkit/ui/button";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@agent-native/toolkit/ui/dropdown-menu";
 import {
   IconAppWindow,
   IconArrowUpRight,
@@ -14,6 +6,16 @@ import {
   IconPlus,
 } from "@tabler/icons-react";
 import type { ReactNode } from "react";
+
+import { Button, ButtonLink, IconButton } from "../../../ui/base-ui/button.js";
+import {
+  Menu,
+  MenuItem,
+  MenuLinkItem,
+  MenuPopup,
+  MenuTrigger,
+} from "../../../ui/base-ui/menu.js";
+import { cn } from "../../../utils.js";
 
 export const APP_ACTION_MENU_CONTENT_CLASS = "w-48";
 
@@ -71,104 +73,91 @@ export function AppOpenActions({
   className?: string;
 }) {
   const labels = { ...DEFAULT_LABELS, ...labelOverrides };
-  const primaryUsesHref = Boolean(href) && !onOpen;
-  const canOfferNewTab = Boolean(href) && showNewTabOption;
   const hasMenu =
     Boolean(onAddApp) ||
-    (Boolean(href) && (Boolean(onOpenInline) || canOfferNewTab)) ||
+    Boolean(href && ((showInlineOption && onOpenInline) || showNewTabOption)) ||
     Boolean(menuItems?.length);
-  const canOpen = primaryUsesHref || Boolean(onOpen);
-  const externalIcon = external ? (
-    <IconArrowUpRight size={13} aria-hidden="true" />
-  ) : null;
-
-  if (!canOpen && !hasMenu) {
-    return (
-      <Button size="sm" variant="outline" disabled>
-        {labels.openApp}
-      </Button>
-    );
-  }
+  const primary = {
+    className: "app-open-actions__primary",
+    "aria-label": labels.openAppAccessible ?? `Open ${name}`,
+    variant: "outline",
+    color: "gray",
+    size: "md",
+  } as const;
+  const content = (
+    <>
+      {labels.openApp}
+      {external && <IconArrowUpRight aria-hidden />}
+    </>
+  );
 
   return (
     <div
       className={cn(
-        "app-open-actions flex shrink-0 overflow-hidden rounded-md border border-border focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2",
+        "app-open-actions flex shrink-0 items-center gap-1",
         className,
       )}
     >
-      <Button
-        asChild={primaryUsesHref}
-        size="sm"
-        variant="outline"
-        className="app-open-actions__primary h-7 rounded-none border-0 border-e border-border px-0 pe-2 ps-3 text-xs"
-        disabled={!canOpen}
-        onClick={onOpen}
-        type={primaryUsesHref ? undefined : "button"}
-        aria-label={labels.openAppAccessible ?? `Open ${name}`}
-      >
-        {primaryUsesHref ? (
-          <a href={href ?? undefined} target={target} rel={rel}>
-            {labels.openApp}
-            {externalIcon}
-          </a>
-        ) : (
-          <span className="inline-flex items-center gap-1">
-            {labels.openApp}
-            {externalIcon}
-          </span>
-        )}
-      </Button>
-      {hasMenu ? (
-        <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <Button
-              type="button"
-              size="sm"
-              variant="outline"
-              className="app-open-actions__menu size-7 rounded-none border-0 p-0 text-xs"
-              aria-label={labels.moreOptions ?? `Open options for ${name}`}
-            >
-              <IconChevronDown size={15} />
-            </Button>
-          </DropdownMenuTrigger>
-          <DropdownMenuContent
-            align="end"
-            className={cn(APP_ACTION_MENU_CONTENT_CLASS, "min-w-max")}
+      {href && !onOpen ? (
+        <ButtonLink {...primary} href={href} target={target} rel={rel}>
+          {content}
+        </ButtonLink>
+      ) : (
+        <Button {...primary} disabled={!onOpen} onClick={onOpen}>
+          {content}
+        </Button>
+      )}
+      {hasMenu && (
+        <Menu>
+          <MenuTrigger
+            render={
+              <IconButton
+                size="md"
+                variant="ghost"
+                color="gray"
+                className="app-open-actions__menu"
+                aria-label={labels.moreOptions ?? `Open options for ${name}`}
+              />
+            }
           >
-            {onAddApp ? (
-              <DropdownMenuItem onSelect={onAddApp}>
-                <IconPlus size={14} aria-hidden="true" />
+            <IconChevronDown aria-hidden />
+          </MenuTrigger>
+          <MenuPopup align="end">
+            {onAddApp && (
+              <MenuItem onClick={onAddApp} leading={<IconPlus aria-hidden />}>
                 {labels.addApp}
-              </DropdownMenuItem>
-            ) : null}
-            {showInlineOption && href && onOpenInline ? (
-              <DropdownMenuItem onSelect={onOpenInline}>
-                <IconAppWindow size={14} aria-hidden="true" />
+              </MenuItem>
+            )}
+            {showInlineOption && href && onOpenInline && (
+              <MenuItem
+                onClick={onOpenInline}
+                leading={<IconAppWindow aria-hidden />}
+              >
                 {labels.openInline}
-              </DropdownMenuItem>
-            ) : null}
-            {canOfferNewTab && href ? (
-              <DropdownMenuItem asChild>
-                <a href={href ?? undefined} target="_blank" rel="noreferrer">
-                  <IconExternalLink size={14} aria-hidden="true" />
-                  {labels.openInNewTab}
-                </a>
-              </DropdownMenuItem>
-            ) : null}
+              </MenuItem>
+            )}
+            {showNewTabOption && href && (
+              <MenuLinkItem
+                href={href}
+                target="_blank"
+                rel="noreferrer"
+                leading={<IconExternalLink aria-hidden />}
+              >
+                {labels.openInNewTab}
+              </MenuLinkItem>
+            )}
             {menuItems?.map((item) => (
-              <DropdownMenuItem key={item.id} onSelect={item.onSelect}>
-                {item.icon ? (
-                  <span aria-hidden="true" className="shrink-0">
-                    {item.icon}
-                  </span>
-                ) : null}
+              <MenuItem
+                key={item.id}
+                onClick={item.onSelect}
+                leading={item.icon}
+              >
                 {item.label}
-              </DropdownMenuItem>
+              </MenuItem>
             ))}
-          </DropdownMenuContent>
-        </DropdownMenu>
-      ) : null}
+          </MenuPopup>
+        </Menu>
+      )}
     </div>
   );
 }

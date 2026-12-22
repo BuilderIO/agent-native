@@ -331,6 +331,8 @@ export function HeaderBar() {
 
 Glockensymbol mit ungelesenem Abzeichen. Durch Klicken auf wird ein Dropdown-Menü mit den letzten Benachrichtigungen geöffnet. Verwendet semantische Shadcn-Token und passt sich dem Hell-/Dunkel-Thema der Host-Vorlage an.
 
+Für ein Seitenleistenmenü übergib `variant="sidebar"` für eine Zeile in voller Breite mit Anzahl der ungelesenen Benachrichtigungen, dazu `collapsed` für die eingeklappte Seitenleiste mit nur einem Symbol. Das Ausblenden einer Benachrichtigung archiviert sie, statt sie zu löschen.
+
 Übergeben Sie `browserNotifications`, um auch System-Popups `new Notification(...)` für jedes neue ungelesene Element auszulösen – nützlich, wenn sich die Registerkarte des Benutzers im Hintergrund befindet. Das Dropdown-Menü gibt eine „Aktivieren“-Eingabeaufforderung aus, bis der Benutzer die Berechtigung erteilt. Duplikate werden pro ID über das Feld „Benachrichtigung `tag`“ verhindert.
 
 ## Agent-Tools {#agent-tools}
@@ -341,6 +343,8 @@ In jeder Vorlage ist ein einzelnes `manage-notifications`-Tool registriert. Der 
 | ------ | ------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
 | `send` | `severity` (erforderlich), `title` (erforderlich), `body`, `metadataJson`, `channels` | Senden Sie eine Benachrichtigung an den Posteingang und die registrierten Kanäle des Benutzers |
 | `list` | `unreadOnly`, `limit` (maximal 200, Standard 20)                                      | Letzte Benachrichtigungen für den Kontext auflisten                                            |
+
+Um eine Benachrichtigung zu archivieren, rufe die Aktion `archive-notification` mit einer `id` aus `list` auf. Das Benachrichtigungsmenü nutzt dieselbe Aktion, wenn jemand eine ausblendet; die Benachrichtigung bleibt erhalten und wird nicht gelöscht.
 
 Automatisierungen (siehe [Automations](/docs/automations)) können `manage-notifications` mit `action=send` in ihrem Körper aufrufen – dies ist das kanonische Muster, um ein externes Ereignis in eine für den Benutzer sichtbare Warnung umzuwandeln.
 

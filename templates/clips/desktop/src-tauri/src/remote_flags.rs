@@ -1,6 +1,6 @@
 //! Server-controlled feature flags for the desktop capture pipeline
-//! (`useCustomSCKPipeline`, `customSCKPipelineLiveUploadEnabled`) — flipping
-//! either requires no desktop rebuild. This module fetches the flags from the
+//! (`useCustomSCKPipeline`, `customSCKPipelineLiveUploadEnabled`,
+//! `rewindPassiveFiveFps`) — flipping any of them requires no desktop rebuild. This module fetches the flags from the
 //! backend's `get-feature-flags` action and caches them in memory so
 //! backend-selection stays a synchronous, zero-latency read.
 //!
@@ -9,10 +9,16 @@
 //! `MeetingsWatcherState::session_snapshot()` rather than tracking its own);
 //! recording start also kicks off a best-effort (non-blocking) refresh so the
 //! cache stays warm without ever delaying a recording start. Both paths share
-//! the same rejection budget. A fetch failure (offline, no session yet, 401)
-//! just leaves the last-known-good value in
-//! place — the cache never resets to defaults once a real value has been
-//! fetched.
+//! the same rejection budget. A transport failure (offline, timeout) just
+//! leaves the last-known-good values in place — the cache never resets to
+//! defaults once a real value has been fetched. The passive Rewind cadence
+//! flag is stricter: a refresh that is rejected (401/403 or any other HTTP
+//! error) or returns a malformed body turns it off, so Rewind falls back to
+//! its ordinary frame rate. The older capture flags keep their last-known-good
+//! behavior. Signing out sends no refresh at all (both callers skip the poll
+//! when there are no credentials), so the cached passive flag keeps its last
+//! value, as it does after a transport failure. A `rewindPassiveFiveFps` value
+//! that isn't a boolean reads as off without failing the rest of the payload.
 //!
 //! `refresh` skips the request entirely when neither a cookie nor a bearer
 //! token is available (a request would just 401), and `spawn_watcher` backs
@@ -37,7 +43,17 @@ fn default_false() -> bool {
     false
 }
 
-#[derive(Debug, Clone, Copy, Deserialize)]
+fn true_or_off<'de, D>(deserializer: D) -> Result<bool, D::Error>
+where
+    D: serde::Deserializer<'de>,
+{
+    Ok(matches!(
+        serde_json::Value::deserialize(deserializer)?,
+        serde_json::Value::Bool(true)
+    ))
+}
+
+#[derive(Debug, Clone, Copy, Deserialize, Eq, PartialEq)]
 pub(crate) struct RemoteFeatureFlags {
     #[serde(rename = "useCustomSCKPipeline", default = "default_false")]
     pub(crate) use_custom_sck_pipeline: bool,
@@ -46,6 +62,15 @@ pub(crate) struct RemoteFeatureFlags {
         default = "default_false"
     )]
     pub(crate) custom_sck_pipeline_live_upload_enabled: bool,
+    /// Default-off: capture passive Rewind at about 5 fps while no explicit
+    /// Clip is attached to its producer. Any value but `true` reads as off,
+    /// so a malformed value can't block the older flags from updating.
+    #[serde(
+        rename = "rewindPassiveFiveFps",
+        default = "default_false",
+        deserialize_with = "true_or_off"
+    )]
+    pub(crate) rewind_passive_five_fps: bool,
 }
 
 impl Default for RemoteFeatureFlags {
@@ -53,6 +78,7 @@ impl Default for RemoteFeatureFlags {
         Self {
             use_custom_sck_pipeline: false,
             custom_sck_pipeline_live_upload_enabled: false,
+            rewind_passive_five_fps: false,
         }
     }
 }
@@ -66,13 +92,57 @@ pub(crate) fn current() -> RemoteFeatureFlags {
     *cache().lock().unwrap_or_else(|e| e.into_inner())
 }
 
+/// Turn the passive Rewind cadence flag off, leaving the other flags as they
+/// were. Returns whether it was on.
+fn disable_passive_cadence() -> bool {
+    let mut cached = cache().lock().unwrap_or_else(|error| error.into_inner());
+    let changed = cached.rewind_passive_five_fps;
+    cached.rewind_passive_five_fps = false;
+    changed
+}
+
+/// Store a freshly fetched set of flags. Returns whether the passive Rewind
+/// cadence flag changed.
+fn store_flags(flags: RemoteFeatureFlags) -> bool {
+    let mut cached = cache().lock().unwrap_or_else(|error| error.into_inner());
+    let changed = cached.rewind_passive_five_fps != flags.rewind_passive_five_fps;
+    *cached = flags;
+    changed
+}
+
+/// Whether a refresh changed the passive Rewind cadence flag, after failing it
+/// closed for every outcome except a transport failure.
+fn settle_passive_cadence(outcome: &Result<bool, RefreshError>) -> bool {
+    match outcome {
+        Ok(changed) => *changed,
+        Err(error) if error.fails_passive_cadence_closed() => disable_passive_cadence(),
+        Err(_) => false,
+    }
+}
+
 #[derive(Debug)]
 pub(crate) enum RefreshError {
     /// Neither a cookie nor a bearer token was available — the request was
     /// never sent, since it would just 401.
     NoCredentials,
     Unauthorized,
+    /// The server answered with a non-success status other than 401/403.
+    Rejected(String),
+    /// The server answered, but the body was not a valid flag set.
+    Malformed(String),
+    /// The request never got an answer (offline, timeout, TLS).
     Other(String),
+}
+
+impl RefreshError {
+    /// Every outcome that is not a transport failure turns the passive
+    /// cadence flag off: an unauthenticated, rejected or malformed answer
+    /// never keeps Rewind at 5 fps. `NoCredentials` is included for a direct
+    /// caller; the pollers skip a refresh without credentials, so signing out
+    /// leaves the cached value as it was.
+    fn fails_passive_cadence_closed(&self) -> bool {
+        !matches!(self, RefreshError::Other(_))
+    }
 }
 
 impl std::fmt::Display for RefreshError {
@@ -80,7 +150,11 @@ impl std::fmt::Display for RefreshError {
         match self {
             RefreshError::NoCredentials => write!(f, "no session credentials"),
             RefreshError::Unauthorized => write!(f, "fetch feature flags: HTTP 401/403"),
-            RefreshError::Other(msg) => write!(f, "{msg}"),
+            RefreshError::Rejected(msg)
+            | RefreshError::Malformed(msg)
+            | RefreshError::Other(msg) => {
+                write!(f, "{msg}")
+            }
         }
     }
 }
@@ -90,7 +164,7 @@ pub(crate) async fn refresh(
     server_url: &str,
     cookie: Option<&str>,
     auth_token: Option<&str>,
-) -> Result<(), RefreshError> {
+) -> Result<bool, RefreshError> {
     if cookie.is_none() && auth_token.is_none() {
         return Err(RefreshError::NoCredentials);
     }
@@ -112,7 +186,7 @@ pub(crate) async fn refresh(
         return Err(RefreshError::Unauthorized);
     }
     if !resp.status().is_success() {
-        return Err(RefreshError::Other(format!(
+        return Err(RefreshError::Rejected(format!(
             "fetch feature flags: HTTP {}",
             resp.status()
         )));
@@ -120,9 +194,8 @@ pub(crate) async fn refresh(
     let flags: RemoteFeatureFlags = resp
         .json()
         .await
-        .map_err(|e| RefreshError::Other(format!("parse feature flags: {e}")))?;
-    *cache().lock().unwrap_or_else(|e| e.into_inner()) = flags;
-    Ok(())
+        .map_err(|e| RefreshError::Malformed(format!("parse feature flags: {e}")))?;
+    Ok(store_flags(flags))
 }
 
 pub(crate) fn spawn_refresh(app: AppHandle) {
@@ -150,15 +223,18 @@ pub(crate) fn spawn_refresh(app: AppHandle) {
                 return;
             }
         };
-        match refresh(
+        let outcome = refresh(
             &client,
             &server_url,
             snapshot.session_cookie.as_deref(),
             snapshot.auth_token.as_deref(),
         )
-        .await
-        {
-            Ok(()) => state.note_authorized(Poller::FeatureFlags, &credentials),
+        .await;
+        if settle_passive_cadence(&outcome) {
+            apply_rewind_cadence_flag(app.clone());
+        }
+        match outcome {
+            Ok(_) => state.note_authorized(Poller::FeatureFlags, &credentials),
             Err(RefreshError::Unauthorized) => {
                 let _ = app.emit("meetings:auth-needed", serde_json::json!({}));
                 state.note_unauthorized(
@@ -199,15 +275,18 @@ pub(crate) fn spawn_watcher(app: AppHandle) {
                 let now = Instant::now();
                 if state.should_poll(Poller::FeatureFlags, &credentials, now) {
                     if let Some(server_url) = snapshot.server_url {
-                        match refresh(
+                        let outcome = refresh(
                             &client,
                             &server_url,
                             snapshot.session_cookie.as_deref(),
                             snapshot.auth_token.as_deref(),
                         )
-                        .await
-                        {
-                            Ok(()) => {
+                        .await;
+                        if settle_passive_cadence(&outcome) {
+                            apply_rewind_cadence_flag(app.clone());
+                        }
+                        match outcome {
+                            Ok(_) => {
                                 fetched_once = true;
                                 state.note_authorized(Poller::FeatureFlags, &credentials);
                             }
@@ -237,9 +316,143 @@ pub(crate) fn spawn_watcher(app: AppHandle) {
     });
 }
 
+/// Apply a changed passive cadence flag to a running Rewind producer. Screen
+/// Memory decides whether a transition is safe now or waits for a Clip.
+fn apply_rewind_cadence_flag(app: AppHandle) {
+    tauri::async_runtime::spawn_blocking(move || {
+        if let Err(error) = crate::screen_memory::sync_remote_capture_profile(&app) {
+            crate::logfile::diagnostic(&format!(
+                "[capture-profile] code=rewind-passive-flag-apply-failed error={error}"
+            ));
+        }
+    });
+}
+
 #[cfg(test)]
 mod tests {
-    use super::{refresh, RefreshError};
+    use super::{
+        cache, current, disable_passive_cadence, refresh, settle_passive_cadence, store_flags,
+        RefreshError, RemoteFeatureFlags,
+    };
+
+    // The cache is process-wide, so the tests that write it run one at a time.
+    fn cache_test_lock() -> std::sync::MutexGuard<'static, ()> {
+        static LOCK: std::sync::Mutex<()> = std::sync::Mutex::new(());
+        LOCK.lock().unwrap_or_else(|error| error.into_inner())
+    }
+
+    fn set_cache(flags: RemoteFeatureFlags) {
+        *cache().lock().unwrap_or_else(|error| error.into_inner()) = flags;
+    }
+
+    const ALL_ON: RemoteFeatureFlags = RemoteFeatureFlags {
+        use_custom_sck_pipeline: true,
+        custom_sck_pipeline_live_upload_enabled: true,
+        rewind_passive_five_fps: true,
+    };
+
+    #[test]
+    fn passive_cadence_flag_defaults_off_when_missing() {
+        let flags: RemoteFeatureFlags = serde_json::from_value(serde_json::json!({
+            "useCustomSCKPipeline": true
+        }))
+        .unwrap();
+        assert!(!flags.rewind_passive_five_fps);
+        assert!(!RemoteFeatureFlags::default().rewind_passive_five_fps);
+    }
+
+    #[test]
+    fn passive_cadence_flag_reads_registered_key() {
+        let flags: RemoteFeatureFlags = serde_json::from_value(serde_json::json!({
+            "rewindPassiveFiveFps": true
+        }))
+        .unwrap();
+        assert!(flags.rewind_passive_five_fps);
+    }
+
+    #[test]
+    fn malformed_passive_cadence_value_reads_off_without_blocking_older_flags() {
+        let flags: RemoteFeatureFlags = serde_json::from_value(serde_json::json!({
+            "useCustomSCKPipeline": true,
+            "rewindPassiveFiveFps": "yes"
+        }))
+        .unwrap();
+        assert!(flags.use_custom_sck_pipeline);
+        assert!(!flags.rewind_passive_five_fps);
+
+        for value in [
+            serde_json::json!(null),
+            serde_json::json!(1),
+            serde_json::json!("true"),
+            serde_json::json!(false),
+        ] {
+            let flags: RemoteFeatureFlags = serde_json::from_value(serde_json::json!({
+                "customSCKPipelineLiveUploadEnabled": true,
+                "rewindPassiveFiveFps": value
+            }))
+            .unwrap();
+            assert!(flags.custom_sck_pipeline_live_upload_enabled);
+            assert!(!flags.rewind_passive_five_fps);
+        }
+    }
+
+    #[test]
+    fn invalid_remote_state_disables_only_passive_cadence() {
+        let _guard = cache_test_lock();
+        set_cache(ALL_ON);
+
+        assert!(disable_passive_cadence());
+        assert_eq!(
+            current(),
+            RemoteFeatureFlags {
+                use_custom_sck_pipeline: true,
+                custom_sck_pipeline_live_upload_enabled: true,
+                rewind_passive_five_fps: false,
+            }
+        );
+        assert!(!disable_passive_cadence());
+        set_cache(RemoteFeatureFlags::default());
+    }
+
+    #[test]
+    fn every_answer_but_a_transport_failure_fails_passive_cadence_closed() {
+        let _guard = cache_test_lock();
+        for error in [
+            RefreshError::NoCredentials,
+            RefreshError::Unauthorized,
+            RefreshError::Rejected("fetch feature flags: HTTP 500".into()),
+            RefreshError::Malformed("parse feature flags: bad body".into()),
+        ] {
+            set_cache(ALL_ON);
+            assert!(settle_passive_cadence(&Err(error)));
+            assert!(!current().rewind_passive_five_fps);
+            assert!(current().use_custom_sck_pipeline);
+            assert!(current().custom_sck_pipeline_live_upload_enabled);
+        }
+
+        set_cache(ALL_ON);
+        assert!(!settle_passive_cadence(&Err(RefreshError::Other(
+            "fetch feature flags: offline".into()
+        ))));
+        assert_eq!(current(), ALL_ON);
+        set_cache(RemoteFeatureFlags::default());
+    }
+
+    #[test]
+    fn storing_flags_reports_only_passive_cadence_changes() {
+        let _guard = cache_test_lock();
+        set_cache(RemoteFeatureFlags::default());
+        assert!(store_flags(ALL_ON));
+        assert!(!store_flags(ALL_ON));
+        assert!(!store_flags(RemoteFeatureFlags {
+            use_custom_sck_pipeline: false,
+            ..ALL_ON
+        }));
+        assert!(store_flags(RemoteFeatureFlags::default()));
+        assert!(settle_passive_cadence(&Ok(true)));
+        assert!(!settle_passive_cadence(&Ok(false)));
+        set_cache(RemoteFeatureFlags::default());
+    }
 
     /// No cookie and no token — `refresh` must return `NoCredentials`
     /// without sending anything. If this ever regressed into an actual

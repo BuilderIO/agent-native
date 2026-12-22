@@ -32,6 +32,7 @@ import {
   reservedIdentityMessage,
   runtimeFailureNextRun,
   TRANSIENT_PROBE_RESUME_PATCH,
+  transientPauseProbeAt,
   withDeliveryNote,
   type AutomationFailure,
 } from "./automation-outcome.js";
@@ -223,6 +224,68 @@ export async function processRecurringJobs(deps: SchedulerDeps): Promise<void> {
   if (shouldThrowReleaseError) throw releaseErrorToThrow;
 }
 
+/**
+ * When this app's scheduled automations next need a sweep, for the Netlify
+ * idle marker: `now` when one is running, newly enabled, expired, or due;
+ * otherwise the earliest `nextRun`, end date, identity-failure retry, or
+ * transient-pause probe; `null` when none is scheduled. It mirrors the checks
+ * `processRecurringJobs` makes before running a job. Rechecks of a job paused
+ * for a missing credential wait for the idle cap.
+ */
+export async function nextRecurringJobWakeAt(
+  deps: Pick<SchedulerDeps, "appId" | "additionalJobAppIds">,
+  now: number = Date.now(),
+): Promise<number | null> {
+  const jobResources = await resourceListAllOwners("jobs/");
+  let earliest: number | null = null;
+  const wakeAt = (at: number) => {
+    earliest = earliest === null ? at : Math.min(earliest, at);
+  };
+  for (const resource of jobResources) {
+    if (!resource.path.endsWith(".md") || resource.path.endsWith(".keep")) {
+      continue;
+    }
+    const { meta, body } = parseJobFrontmatter(resource.content);
+    if (
+      !jobBelongsToApp(meta, deps.appId, deps.additionalJobAppIds) &&
+      !isRecoveredFactoryJob(meta, resource.path, deps.appId, resource.owner)
+    ) {
+      continue;
+    }
+    if (meta.lastStatus === "running" || hasStalePause(meta)) return now;
+    const isScheduleTrigger =
+      meta.triggerType === undefined || meta.triggerType === "schedule";
+    if (!isScheduleTrigger) continue;
+    if (isPausedByFramework(meta)) {
+      const probeAt = transientPauseProbeAt(meta);
+      if (probeAt === null) continue;
+      if (probeAt <= now) return now;
+      wakeAt(probeAt);
+      continue;
+    }
+    if (!meta.enabled || (!meta.schedule && meta.triggerType === undefined)) {
+      continue;
+    }
+    const expiration = meta.expiresAt ? Date.parse(meta.expiresAt) : NaN;
+    if (Number.isFinite(expiration)) {
+      if (expiration <= now) return now;
+      wakeAt(expiration);
+    }
+    if (invalidScheduledJobReason(meta, body) || !meta.nextRun) return now;
+    const nextRun = Date.parse(meta.nextRun);
+    if (nextRun > now) {
+      wakeAt(nextRun);
+      continue;
+    }
+    if (hasRecentIdentityFailure(meta, new Date(now))) {
+      wakeAt(Date.parse(meta.lastCheck ?? "") + IDENTITY_FAILURE_RETRY_MS);
+      continue;
+    }
+    return now;
+  }
+  return earliest;
+}
+
 async function processRecurringJobsWithLease(
   deps: SchedulerDeps,
   leaseSignal: AbortSignal,
@@ -339,7 +402,8 @@ async function processRecurringJobsWithLease(
                     }),
                 )
               : null;
-          if (recovery?.state === "active") continue;
+          if (recovery?.state === "active" || recovery?.state === "other-app")
+            continue;
           if (recovery?.state === "resume") {
             dueJobCandidates.push({
               key: `${resource.owner}:${resource.path}`,
@@ -449,7 +513,7 @@ async function processRecurringJobsWithLease(
         continue;
       }
 
-      if (!meta.enabled || !meta.schedule || !isValidCron(meta.schedule)) {
+      if (!meta.enabled || (!meta.schedule && meta.triggerType === undefined)) {
         continue;
       }
 
@@ -466,6 +530,16 @@ async function processRecurringJobsWithLease(
         continue;
       }
 
+      const configError = invalidScheduledJobReason(meta, body);
+      if (configError) {
+        await disableAutomation(resource, meta, now, {
+          code: CONFIG_INVALID_ERROR_CODE,
+          message: configError,
+          precondition: true,
+        });
+        continue;
+      }
+
       if (meta.nextRun) {
         const nextRunDate = new Date(meta.nextRun);
         if (nextRunDate > now) continue;
@@ -475,8 +549,6 @@ async function processRecurringJobsWithLease(
         await updateResource(resource, meta, body);
         continue;
       }
-
-      if (!body.trim()) continue;
 
       if (hasRecentIdentityFailure(meta, now)) continue;
 
@@ -811,6 +883,13 @@ async function rejectAutomationRecovery(
     assertCanWrite,
   );
   return { status: "error", error };
+}
+
+function invalidScheduledJobReason(meta: JobFrontmatter, body: string) {
+  if (!isValidCron(meta.schedule))
+    return "This automation needs a valid schedule.";
+  if (!body.trim()) return "This automation needs instructions.";
+  return undefined;
 }
 
 function isPermanentIdentityFailure(code: string | undefined): boolean {
@@ -1220,7 +1299,12 @@ async function executeJob(
     runningMeta.lastRunAdvanceSchedule = options.advanceSchedule !== false;
   }
   runningMeta.lastStatus = "running";
-  runningMeta.lastError = undefined;
+  if (
+    !isPausedByFramework(meta) ||
+    meta.pausedReason !== "write_tool_outcome_unknown"
+  ) {
+    delete runningMeta.lastError;
+  }
   let markerWritten: boolean;
   if (!historyId && !remoteHostId) {
     await ensureResourcesTable();
@@ -1502,11 +1586,26 @@ export async function runJobNow(
   const resource = await resourceGetByPath(owner, path);
   if (!resource) throw new Error(`Automation "${name}" not found.`);
   const { meta, body } = parseJobFrontmatter(resource.content);
+  const { historyId } = options;
+  if (
+    isPausedByFramework(meta) &&
+    meta.pausedReason === "write_tool_outcome_unknown"
+  ) {
+    const error =
+      "The automation is paused because a previous write may have applied. Review the earlier write and explicitly resume the automation before running it again.";
+    if (historyId) {
+      await finishAutomationRun(historyId, "skipped", error, undefined, {
+        requirePersisted: true,
+      });
+    }
+    return { status: "skipped", error };
+  }
+
   if (!body.trim())
     throw new Error(`Automation "${name}" has no instructions.`);
   return executeJob(resource, meta, body, deps, new Date(), {
     advanceSchedule: false,
-    historyId: options.historyId,
+    historyId,
     manual: true,
   });
 }
@@ -1601,7 +1700,6 @@ type ExecutionOutcome = Pick<
 interface ExecutionFailure {
   failure: AutomationFailure;
   recordedError?: string;
-  /** A manual run records its cause but never pauses the automation. */
   countTowardPause: boolean;
   eventId?: string;
   pauseImmediately?: boolean;
@@ -1644,7 +1742,12 @@ async function recordExecutionOutcome(
   let extra: JobFrontmatterPatch = {};
   let resumed = false;
   let pausedAfter: number | undefined;
-  if (failed) {
+  const safetyPause =
+    isPausedByFramework(current.meta) &&
+    current.meta.pausedReason === "write_tool_outcome_unknown";
+  if (safetyPause) {
+    extra = { lastStatus: "paused", lastError: current.meta.lastError };
+  } else if (failed) {
     const transition = failed.pauseImmediately
       ? pauseNow(
           {
@@ -1670,8 +1773,6 @@ async function recordExecutionOutcome(
       );
     }
   } else if (outcome.lastStatus === "success") {
-    // A successful run proves the cause is gone: an automation the framework
-    // paused (this can only be a manual run) resumes with a clean slate.
     resumed = isPausedByFramework(current.meta);
     extra = resumed
       ? { ...CLEAR_FAILURE_STATE, enabled: true }

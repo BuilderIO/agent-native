@@ -92,6 +92,9 @@ vi.mock("../server/lib/recordings.js", () => ({
     calls.requireOrgAccess(...args),
   stringifySpaceIds: () => "[]",
 }));
+vi.mock("../server/lib/original-capture-metadata.js", () => ({
+  inheritedMotionCaptureMetadataJson: async () => null,
+}));
 vi.mock("./lib/recording-scope.js", () => ({
   validateRecordingScope: async () => [],
 }));
@@ -115,6 +118,7 @@ vi.mock("../server/lib/source-fingerprint.js", () => ({
     calls.findUploadedSource(...args),
 }));
 
+import { personStartedContext } from "../server/lib/recording-made-by.js";
 import { S3MultipartStartError } from "../server/lib/s3-upload-provider.js";
 import createRecording, {
   classifyInitialUploadFailure,
@@ -161,18 +165,18 @@ describe("create-recording policy", () => {
     calls.track.mockReset();
   });
 
-  it("returns the duration cap only for hosted recordings", async () => {
+  it("says which storage each recording uses, with a duration cap only for hosted", async () => {
     const action = createRecording as unknown as {
       run: (
         args: Record<string, unknown>,
         context: { userEmail: string },
-      ) => Promise<{ maxClipDurationMs: number | null }>;
+      ) => Promise<{ storageMode: string; maxClipDurationMs: number | null }>;
     };
     const context = { userEmail: "owner@example.com" };
 
     await expect(
       action.run({ id: "rec-own", recordingPlatform: "web" }, context),
-    ).resolves.toMatchObject({ maxClipDurationMs: null });
+    ).resolves.toMatchObject({ storageMode: "own", maxClipDurationMs: null });
 
     calls.resolveStorage.mockResolvedValueOnce({
       mode: "hosted",
@@ -186,7 +190,10 @@ describe("create-recording policy", () => {
     calls.authUserId = "user-1";
     await expect(
       action.run({ id: "rec-hosted", recordingPlatform: "web" }, context),
-    ).resolves.toMatchObject({ maxClipDurationMs: 10 * 60 * 1000 });
+    ).resolves.toMatchObject({
+      storageMode: "hosted",
+      maxClipDurationMs: 10 * 60 * 1000,
+    });
     expect(calls.withReservation).toHaveBeenCalledWith(
       expect.objectContaining({ recordingId: "rec-hosted", userId: "user-1" }),
     );
@@ -359,6 +366,107 @@ describe("create-recording policy", () => {
     );
     expect(calls.insert).not.toHaveBeenCalledWith(
       expect.objectContaining({ sourceHeadSha256: sha256 }),
+    );
+  });
+
+  it("records an agent's Clip as made by that agent, on the agent platform", async () => {
+    const action = createRecording as unknown as {
+      run: (
+        args: Record<string, unknown>,
+        context: Record<string, unknown>,
+      ) => Promise<unknown>;
+    };
+
+    await action.run(
+      { id: "rec-1", recordingSource: "agent_upload" },
+      {
+        userEmail: "owner@example.com",
+        caller: "mcp",
+        mcpClient: { name: "claude-code" },
+      },
+    );
+
+    expect(calls.insert).toHaveBeenCalledWith(
+      expect.objectContaining({
+        madeBy: "agent",
+        madeByAgent: "Claude",
+        recordingPlatform: "agent",
+      }),
+    );
+    expect(calls.track).toHaveBeenCalledWith(
+      "recording_created",
+      expect.objectContaining({
+        recording_platform: "agent",
+        recording_source: "agent_upload",
+      }),
+      expect.anything(),
+    );
+  });
+
+  it("records a person's recording as theirs and keeps its recorder platform", async () => {
+    const action = createRecording as unknown as {
+      run: (
+        args: Record<string, unknown>,
+        context: Record<string, unknown>,
+      ) => Promise<unknown>;
+    };
+
+    await action.run(
+      { id: "rec-1", recordingPlatform: "web" },
+      { userEmail: "owner@example.com", caller: "frontend" },
+    );
+
+    expect(calls.insert).toHaveBeenCalledWith(
+      expect.objectContaining({
+        madeBy: "person",
+        madeByAgent: null,
+        recordingPlatform: "web",
+      }),
+    );
+  });
+
+  it("records a Content page upload as a person's though it arrives over A2A", async () => {
+    const action = createRecording as unknown as {
+      run: (
+        args: Record<string, unknown>,
+        context: Record<string, unknown>,
+      ) => Promise<unknown>;
+    };
+
+    await action.run(
+      { id: "rec-1", recordingSource: "file_upload" },
+      personStartedContext({
+        userEmail: "owner@example.com",
+        caller: "a2a",
+        networkProtocol: "a2a",
+      }),
+    );
+
+    expect(calls.insert).toHaveBeenCalledWith(
+      expect.objectContaining({
+        madeBy: "person",
+        madeByAgent: null,
+        recordingPlatform: "unknown",
+      }),
+    );
+  });
+
+  it("leaves who made it unrecorded when the call doesn't say", async () => {
+    const action = createRecording as unknown as {
+      run: (
+        args: Record<string, unknown>,
+        context: Record<string, unknown>,
+      ) => Promise<unknown>;
+    };
+
+    await action.run({ id: "rec-1" }, { userEmail: "owner@example.com" });
+
+    expect(calls.insert).toHaveBeenCalledWith(
+      expect.objectContaining({
+        madeBy: null,
+        madeByAgent: null,
+        recordingPlatform: "unknown",
+      }),
     );
   });
 

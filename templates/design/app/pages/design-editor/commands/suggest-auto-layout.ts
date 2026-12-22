@@ -1,8 +1,8 @@
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import type { CodeLayerNode } from "@shared/code-layer";
 import { buildCodeLayerProjection } from "@shared/code-layer";
 import { sourceContentHash } from "@shared/source-workspace";
 import type { Dispatch, RefObject, SetStateAction } from "react";
-import { toast } from "sonner";
 
 import { trace } from "@/components/design/design-trace";
 import type { AutoLayoutSuggestion } from "@/pages/design-editor/auto-layout-suggestion";
@@ -59,7 +59,10 @@ export function runSuggestAutoLayout({
       ? runtimeLayerSnapshotsById[activeFile.id]?.html
       : getFreshActiveContent();
   if (!sourceContent) {
-    toast.error(t("designEditor.toasts.reactSourceAnchorsLoading"));
+    toast.add({
+      type: "error",
+      title: t("designEditor.toasts.reactSourceAnchorsLoading"),
+    });
     return;
   }
   const projection = buildCodeLayerProjection(sourceContent, {
@@ -71,12 +74,16 @@ export function runSuggestAutoLayout({
   const nodesById = new Map(projection.nodes.map((node) => [node.id, node]));
   const selectedIds = getActiveFileSelectedNodeIds(sourceContent);
   if (selectedIds.length !== 1) {
-    toast(t("designEditor.autoLayoutSuggestion.selectContainer"));
+    toast.add({
+      title: t("designEditor.autoLayoutSuggestion.selectContainer"),
+    });
     return;
   }
   const container = nodesById.get(selectedIds[0]!);
   if (!container || container.children.length === 0) {
-    toast(t("designEditor.autoLayoutSuggestion.selectContainer"));
+    toast.add({
+      title: t("designEditor.autoLayoutSuggestion.selectContainer"),
+    });
     return;
   }
   const measured = measureLayoutFrame(container);
@@ -88,7 +95,10 @@ export function runSuggestAutoLayout({
           ? "unidentified-children"
           : measured.reason,
     });
-    toast.error(t("designEditor.toasts.layoutUnmeasurable"));
+    toast.add({
+      type: "error",
+      title: t("designEditor.toasts.layoutUnmeasurable"),
+    });
     return;
   }
   // Children are measured from the container's padding box, so the padding
@@ -108,7 +118,9 @@ export function runSuggestAutoLayout({
     })),
   });
   if (!suggestion) {
-    toast(t("designEditor.autoLayoutSuggestion.selectContainer"));
+    toast.add({
+      title: t("designEditor.autoLayoutSuggestion.selectContainer"),
+    });
     return;
   }
   setAutoLayoutSuggestionPreview({

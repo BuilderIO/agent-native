@@ -5,6 +5,7 @@ import {
   createSourceDocumentProvenance,
   readSourceNodeProvenance,
   resolveSourceNodeProvenance,
+  sourceDocumentProvenanceFromTree,
 } from "./preview-source-provenance";
 import { sourceContentHash } from "./source-workspace";
 
@@ -42,6 +43,7 @@ describe("preview source provenance", () => {
       <div data-builder-id="builder">builder</div>
       <div data-loc="loc">loc</div>
       <div id="authored">id</div>
+      <div id="once" data-loc="once">aliases on a single node</div>
       <div data-agent-native-node-id="same" id="same">same aliases on one node</div>
       <div data-code-layer-id="same">same on another node</div>
       <div id="duplicate">duplicate one</div>
@@ -50,8 +52,36 @@ describe("preview source provenance", () => {
 
     expect(createSourceDocumentProvenance(content)).toEqual({
       versionHash: sourceContentHash(content),
-      uniqueNodeIds: ["authored", "builder", "code", "layer", "loc", "native"],
+      uniqueNodeIds: [
+        "authored",
+        "builder",
+        "code",
+        "layer",
+        "loc",
+        "native",
+        "once",
+      ],
     });
+  });
+
+  it("can traverse more siblings than fit in one function call", () => {
+    const siblings = Array.from({ length: 150_000 }, () => ({
+      tagName: "span",
+    }));
+    expect(
+      sourceDocumentProvenanceFromTree(
+        {
+          childNodes: [
+            ...siblings,
+            {
+              tagName: "button",
+              attrs: [{ name: "id", value: "after-wide-tree" }],
+            },
+          ],
+        },
+        "<p>Representative source</p>",
+      ).uniqueNodeIds,
+    ).toEqual(["after-wide-tree"]);
   });
 
   it("counts aliases across template content and rendered elements", () => {

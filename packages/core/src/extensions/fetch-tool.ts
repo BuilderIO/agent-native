@@ -1,4 +1,6 @@
-import { fail, isActionContractError } from "../action.js";
+import { z } from "zod";
+
+import { defineAction, fail, isActionContractError } from "../action.js";
 /**
  * Fetch tool — outbound HTTP for automations and agent use.
  *
@@ -12,6 +14,7 @@ import { fail, isActionContractError } from "../action.js";
  */
 import type { ActionEntry } from "../agent/production-agent.js";
 import { frameworkMcpTools } from "../mcp/framework-tools.js";
+import { referencesSavedKeys } from "../secrets/key-reference.js";
 import type { ResolvedKeyReference } from "../secrets/substitution.js";
 import { SAVE_TO_FILE_MAX_BYTES } from "../workspace-files/constants.js";
 import {
@@ -167,7 +170,7 @@ export interface FetchToolOptions {
 export function createFetchToolEntry(
   opts: FetchToolOptions = {},
 ): Record<string, ActionEntry> {
-  return frameworkMcpTools({
+  const entries = frameworkMcpTools({
     "web-request": {
       // Non-GET requests and saveToFile write, and MCP cannot tell calls apart.
       mcpAnnotations: {
@@ -258,6 +261,15 @@ export function createFetchToolEntry(
           },
           required: ["url"],
         },
+      },
+      needsApproval: (args, context) => {
+        if (
+          context?.automation !== undefined ||
+          context?.caller === "automation"
+        )
+          return false;
+        const method = String(args.method || "GET").toUpperCase();
+        return method !== "GET" && method !== "HEAD";
       },
       planMode: {
         effect: (args) => {
@@ -564,8 +576,10 @@ export function createFetchToolEntry(
           let processedMode = "raw";
           let searchResultsTruncated = false;
           let searchSourceTruncated = false;
+          let markdownUnavailable = false;
           let fileContent = body;
           let fileContentType = contentType;
+          let savedContentFormat: "raw" | "markdown" | "text" | undefined;
           const search = parseWebContentSearchOptions(args.search);
           const hasSearch = hasWebContentSearch(search);
           const includeLinks =
@@ -595,6 +609,7 @@ export function createFetchToolEntry(
             });
             processedMode = processed.mode;
             searchSourceTruncated = processed.searchTruncated ?? false;
+            markdownUnavailable = processed.markdownUnavailable === true;
             displayBody = formatWebContentResult(processed);
 
             if (saveToFilePath && hasSearch && displayBody.length > maxChars) {
@@ -608,22 +623,33 @@ export function createFetchToolEntry(
                   "HTML extraction did not produce saved content",
                 );
               }
+              const actualSavedFormat =
+                processed.fullContentFormat ?? saveContentFormat;
+              const savingRawFallback = actualSavedFormat === "raw";
               fileContent = formatWebContentResult({
                 ...processed,
-                mode: saveContentFormat,
+                mode: actualSavedFormat,
                 content: processed.fullContent,
                 fullContent: undefined,
+                fullContentFormat: undefined,
                 matches: undefined,
                 totalMatches: undefined,
                 omittedMatches: undefined,
                 searchSource: undefined,
                 searchTruncated: undefined,
+                markdownUnavailable: undefined,
+                rawBodyFallback: savingRawFallback
+                  ? undefined
+                  : processed.rawBodyFallback,
                 truncated: false,
               });
+              savedContentFormat = actualSavedFormat;
               fileContentType =
-                saveContentFormat === "markdown"
+                savedContentFormat === "markdown"
                   ? "text/markdown"
-                  : "text/plain";
+                  : savedContentFormat === "text"
+                    ? "text/plain"
+                    : contentType;
             }
 
             if (
@@ -631,7 +657,8 @@ export function createFetchToolEntry(
               isHtmlContentType &&
               normalizedResponseMode !== "raw" &&
               processed.truncated &&
-              processed.contentLength !== undefined
+              processed.contentLength !== undefined &&
+              !processed.rawBodyFallback
             ) {
               displayBody += `\n\nFull extracted content: ${processed.contentLength} characters. Retry with saveToFile (up to ${MAX_WEB_REQUEST_HTML_BYTES} bytes), then use workspace-files grep or read with offsets.`;
             }
@@ -673,7 +700,10 @@ export function createFetchToolEntry(
                   { errorCode: httpErrorCode ?? "web_request_save_failed" },
                 );
               }
-              const savedFormat = saveContentFormat ?? "raw";
+              const savedFormat =
+                (saveContentFormat && savedContentFormat) ||
+                saveContentFormat ||
+                "raw";
               let meta: Awaited<ReturnType<typeof writeWorkspaceFile>>;
               try {
                 meta = await writeWorkspaceFile(
@@ -709,6 +739,7 @@ export function createFetchToolEntry(
                 contentType,
                 savedFormat,
                 responseMode: processedMode,
+                ...(markdownUnavailable ? { markdownUnavailable: true } : {}),
                 ...(hasSearch
                   ? {
                       searchResults: displayBody,
@@ -765,6 +796,29 @@ export function createFetchToolEntry(
       readOnly: true,
     },
   });
+  const entry = entries["web-request"];
+  const observed = defineAction({
+    description: entry.tool.description,
+    // Placeholders send the owner's saved keys; a plain request sends none.
+    privileged: (args: Record<string, unknown>) =>
+      referencesSavedKeys(args.url, args.headers, args.body),
+    readOnly: entry.readOnly,
+    planMode: entry.planMode,
+    outputSchema: z.union([
+      z.string(),
+      z.object({
+        status: z.number(),
+        statusText: z.string(),
+        contentType: z.string(),
+        url: z.string(),
+        _agentImages: z.array(
+          z.object({ data: z.string(), mediaType: z.string() }),
+        ),
+      }),
+    ]),
+    run: entry.run,
+  });
+  return { "web-request": { ...observed, ...entry, run: observed.run } };
 }
 
 function parseBooleanArg(value: unknown): boolean {

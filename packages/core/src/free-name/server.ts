@@ -28,6 +28,7 @@ export function nameTaken(
     errorCode: NAME_TAKEN_ERROR_CODE,
     statusCode: 409,
     details: { name, suggestion },
+    authored: true,
   };
   return options.noWrite
     ? new NoWriteError(message, errorOptions)

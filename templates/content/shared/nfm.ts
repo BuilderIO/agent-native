@@ -1,4 +1,8 @@
 import {
+  readFullScreenBlockLink,
+  type FullScreenBlockLink,
+} from "./block-link.js";
+import {
   formatColumnRatio,
   normalizeColumnRatios,
   parseColumnRatio,
@@ -8,6 +12,10 @@ import {
   matchInlineMathAt,
   MAX_INLINE_MATH_LENGTH,
 } from "./inline-math.js";
+import {
+  INTERACTIVE_HTML_LANGUAGE,
+  readInteractiveHtmlNote,
+} from "./interactive-html-language.js";
 import { registryBlockSpecByTag } from "./nfm-registry.js";
 
 export interface PMMark {
@@ -1009,10 +1017,11 @@ function indexOverLimitMath(input: string): Set<number> {
 }
 
 function parseInline(input: string, depth = 0): PMNode[] {
+  const hasInlineSyntax = /[\\$`<*~_[]/.test(input);
+  if (!hasInlineSyntax) return input ? [textNode(input, [])] : [];
   if (depth > MAX_INLINE_DEPTH) {
-    // Without a character that opens a construct, text reads as itself.
-    if (/[\\$`<*~_[]/.test(input)) reportLoss("dropped-formatting", input);
-    return input ? [textNode(input, [])] : [];
+    reportLoss("dropped-formatting", input);
+    return [textNode(input, [])];
   }
   const out: PMNode[] = [];
   let buf = "";
@@ -1549,13 +1558,22 @@ function isEmptyParagraphNode(node: PMNode | undefined): boolean {
   return (Number(node.attrs?.indent) || 0) === 0;
 }
 
+export function isEditorTerminalFiller(
+  last: PMNode | undefined,
+  previous: Pick<PMNode, "type"> | undefined,
+): boolean {
+  return (
+    isEmptyParagraphNode(last) &&
+    previous !== undefined &&
+    previous.type !== "paragraph"
+  );
+}
+
 function trimEditorTerminalFiller(blocks: PMNode[]): PMNode[] {
   if (blocks.length < 2) return blocks;
   const last = blocks[blocks.length - 1];
   const previous = blocks[blocks.length - 2];
-  if (!isEmptyParagraphNode(last) || previous?.type === "paragraph") {
-    return blocks;
-  }
+  if (!isEditorTerminalFiller(last, previous)) return blocks;
   return blocks.slice(0, -1);
 }
 
@@ -1915,7 +1933,10 @@ function serializeTaskList(node: PMNode, indent: number): string[] {
 }
 
 // A cell reads back as one line, so its children share one underscore check.
-function serializeCellInline(cell: PMNode, escapeUnderscore = false): string {
+export function serializeCellInline(
+  cell: PMNode,
+  escapeUnderscore = false,
+): string {
   const parts: string[] = [];
   for (const child of cell.content || []) {
     const part = serializeCellChildInline(child, escapeUnderscore);
@@ -2019,7 +2040,7 @@ function leadingTabs(line: string): number {
 // Code fences open with three or more backticks or tildes, and close with at
 // least as many of the same character.
 const FENCE_OPEN = /^(`{3,}|~{3,})(.*)$/;
-const FENCE_CLOSE = /^(`{3,}|~{3,})\s*$/;
+export const FENCE_CLOSE = /^(`{3,}|~{3,})\s*$/;
 
 function splitCodeFenceInfo(info: string | undefined): {
   lang: string;
@@ -2036,12 +2057,12 @@ function splitCodeFenceInfo(info: string | undefined): {
 
 // A backtick fence's language holds no backtick, so a line that starts with
 // a long code span, as the editor writes ``` `` ```, stays a paragraph.
-function matchFenceOpen(line: string): RegExpMatchArray | null {
+export function matchFenceOpen(line: string): RegExpMatchArray | null {
   const open = line.match(FENCE_OPEN);
   return open && open[1][0] === "`" && open[2].includes("`") ? null : open;
 }
 
-function closesFence(
+export function closesFence(
   close: RegExpMatchArray | null,
   marker: string,
 ): close is RegExpMatchArray {
@@ -2074,6 +2095,19 @@ export function parseNfmWithLosses(nfm: string | null | undefined): {
   }
 }
 
+export interface NfmBlockSpan {
+  nodes: PMNode[];
+  startLine: number;
+  endLine: number;
+}
+
+export function locateNfmBlocks(nfm: string): NfmBlockSpan[] {
+  const spans: NfmBlockSpan[] = [];
+  const lines = nfm.replace(/\r\n?/g, "\n").split("\n");
+  parseBlockSequence(lines, 0, 0, (span) => spans.push(span));
+  return spans;
+}
+
 interface ParseResult {
   nodes: PMNode[];
   end: number;
@@ -2094,6 +2128,7 @@ function parseBlockSequence(
   lines: string[],
   start: number,
   baseIndent: number,
+  onBlock?: (span: NfmBlockSpan) => void,
 ): ParseResult {
   const out: PMNode[] = [];
   let i = start;
@@ -2113,6 +2148,11 @@ function parseBlockSequence(
     const pipeTable = parseGfmPipeTable(lines, i, ind, rel);
     if (pipeTable) {
       out.push(pipeTable.nodes[0]);
+      onBlock?.({
+        nodes: pipeTable.nodes,
+        startLine: i,
+        endLine: pipeTable.end,
+      });
       i = pipeTable.end;
       continue;
     }
@@ -2126,12 +2166,14 @@ function parseBlockSequence(
     if (listKind) {
       const res = parseList(lines, i, ind, listKind);
       out.push(res.nodes[0]);
+      onBlock?.({ nodes: res.nodes, startLine: i, endLine: res.end });
       i = res.end;
       continue;
     }
 
     const res = parseSingleBlock(lines, i, ind, rel);
     pushAll(out, res.nodes);
+    onBlock?.({ nodes: res.nodes, startLine: i, endLine: res.end });
     i = res.end;
   }
 
@@ -2321,8 +2363,8 @@ function lastBacktickRuns(value: string): Map<number, number> {
 }
 
 export function splitGfmPipeRow(line: string): string[] | null {
+  if (!line.includes("|")) return null;
   const value = line.trim();
-  if (!value) return null;
 
   const cells: string[] = [];
   let cell = "";
@@ -2360,6 +2402,16 @@ export function splitGfmPipeRow(line: string): string[] | null {
   if (value.startsWith("|")) cells.shift();
   if (endsWithUnescapedPipe(value)) cells.pop();
   return cells;
+}
+
+export function escapeGfmPipes(value: string): string {
+  return value.replace(/\\[\s\S]|\|/g, (match) =>
+    match === "|" ? "\\|" : match,
+  );
+}
+
+function unescapeGfmPipes(value: string): string {
+  return value.replace(/\\[\s\S]/g, (match) => (match === "\\|" ? "|" : match));
 }
 
 function isGfmDelimiterCell(value: string): boolean {
@@ -2426,7 +2478,12 @@ function parseGfmPipeTable(
     content: Array.from({ length: columnCount }, (_, index) => ({
       type: rowIndex === 0 ? "tableHeader" : "tableCell",
       attrs: { color: null, textAlign: alignments[index] ?? null },
-      content: [{ type: "paragraph", content: parseInline(row[index] ?? "") }],
+      content: [
+        {
+          type: "paragraph",
+          content: parseInline(unescapeGfmPipes(row[index] ?? "")),
+        },
+      ],
     })),
   }));
   const attrs: Record<string, unknown> = {
@@ -2440,6 +2497,92 @@ function parseGfmPipeTable(
     nodes: [{ type: "table", attrs, content: tableRows }],
     end,
   };
+}
+
+export interface NfmTableSource {
+  startLine: number;
+  endLine: number;
+  indent: number;
+}
+
+function containerCloseLine(
+  lines: readonly string[],
+  start: number,
+  indent: number,
+  tagKey: string,
+): number {
+  const closeTag = CONTAINER_CLOSE[tagKey];
+  let depth = 1;
+  let fence: string | undefined;
+  for (const [i, line] of lines.entries()) {
+    if (i <= start) continue;
+    const tabs = leadingTabs(line);
+    const dedent = line.slice(tabs);
+    if (fence !== undefined) {
+      if (closesFence(dedent.match(FENCE_CLOSE), fence)) fence = undefined;
+      continue;
+    }
+    if (matchFenceOpen(dedent)) {
+      fence = dedent.replace(FENCE_OPEN, "$1");
+      continue;
+    }
+    if (tabs !== indent) continue;
+    if (matchContainerOpen(dedent) === tagKey) depth++;
+    else if (dedent === closeTag && --depth === 0) return i;
+  }
+  return -1;
+}
+
+export function locateNfmTables(lines: readonly string[]): NfmTableSource[] {
+  const source = [...lines];
+  const tables: NfmTableSource[] = [];
+  let fence: { marker: string; indent: number } | undefined;
+  let next = 0;
+  let ends: number[] = [];
+  for (const [i, line] of source.entries()) {
+    ends = ends.filter((end) => end > i);
+    if (i < next) continue;
+    const indent = leadingTabs(line);
+    const dedent = line.slice(indent);
+    if (fence) {
+      if (
+        indent >= fence.indent &&
+        closesFence(dedent.trim().match(FENCE_CLOSE), fence.marker)
+      ) {
+        fence = undefined;
+      }
+      continue;
+    }
+    const open = matchFenceOpen(dedent);
+    if (open) {
+      fence = { marker: dedent.replace(FENCE_OPEN, "$1"), indent };
+      continue;
+    }
+    const container = matchContainerOpen(dedent);
+    if (container === "<table") {
+      const bound = Math.min(source.length, ...ends);
+      const close = source.findIndex(
+        (candidate, at) =>
+          at > i && at < bound && candidate.trim() === "</table>",
+      );
+      if (close === -1) continue;
+      tables.push({ startLine: i, endLine: close + 1, indent });
+      next = close + 1;
+      continue;
+    }
+    if (container) {
+      const close = containerCloseLine(source, i, indent, container);
+      if (close !== -1 && container === "<meeting-notes>") next = close + 1;
+      else if (close !== -1) ends.push(close);
+      continue;
+    }
+    const pipeTable = parseGfmPipeTable(source, i, indent, 0);
+    if (pipeTable) {
+      tables.push({ startLine: i, endLine: pipeTable.end, indent });
+      next = pipeTable.end;
+    }
+  }
+  return tables;
 }
 
 type ListKind = "bullet" | "ordered" | "task";
@@ -3023,33 +3166,105 @@ function matchLocalMdxComponentOpen(dedent: string): string | null {
   return registryBlockSpecByTag(tag) ? null : tag;
 }
 
-function scanOpenTagEnd(
+type OpenTagScan = {
+  depth: number;
+  quote: string | null;
+  escaped: boolean;
+  previous: string;
+};
+
+function startOpenTagScan(text: string): OpenTagScan {
+  return { depth: 0, quote: null, escaped: false, previous: text.charAt(0) };
+}
+
+function continueOpenTagScan(
+  scan: OpenTagScan,
   text: string,
+  from: number,
 ): { end: number; selfClosing: boolean } | null {
-  let depth = 0;
-  let quote: string | null = null;
-  for (let i = 1; i < text.length; i++) {
-    const ch = text[i];
-    if (quote) {
-      if (ch === "\\") {
-        i++;
-        continue;
-      }
-      if (ch === quote) quote = null;
+  for (let i = from; i < text.length; i++) {
+    const ch = text.charAt(i);
+    const previous = scan.previous;
+    scan.previous = ch;
+    if (scan.escaped) {
+      scan.escaped = false;
+      continue;
+    }
+    if (scan.quote) {
+      if (ch === "\\") scan.escaped = true;
+      else if (ch === scan.quote) scan.quote = null;
       continue;
     }
     if (ch === '"' || ch === "'") {
-      quote = ch;
+      scan.quote = ch;
       continue;
     }
-    if (ch === "{" || ch === "[") depth++;
-    else if (ch === "}" || ch === "]") depth--;
-    else if (ch === ">" && depth <= 0) {
-      const selfClosing = text[i - 1] === "/";
-      return { end: i + 1, selfClosing };
-    }
+    if (ch === "{" || ch === "[") scan.depth++;
+    else if (ch === "}" || ch === "]") scan.depth--;
+    else if (ch === ">" && scan.depth <= 0)
+      return { end: i + 1, selfClosing: previous === "/" };
   }
   return null;
+}
+
+function scanOpenTagEnd(
+  text: string,
+): { end: number; selfClosing: boolean } | null {
+  return continueOpenTagScan(startOpenTagScan(text), text, 1);
+}
+
+function openTagEndLine(
+  lines: readonly string[],
+  start: number,
+  indent: number,
+): { line: number; selfClosing: boolean } {
+  const first = stripTabs(lines[start] || "", indent);
+  const scan = startOpenTagScan(first);
+  let found = continueOpenTagScan(scan, first, 1);
+  let line = start;
+  while (!found && line + 1 < lines.length) {
+    line++;
+    found = continueOpenTagScan(
+      scan,
+      `\n${stripTabs(lines[line] || "", indent)}`,
+      0,
+    );
+  }
+  return { line, selfClosing: found?.selfClosing ?? false };
+}
+
+function stripTabsFrom(
+  lines: readonly string[],
+  start: number,
+  end: number,
+  indent: number,
+): string[] {
+  return lines.slice(start, end).map((line) => stripTabs(line, indent));
+}
+
+function closeTagLine(
+  lines: readonly string[],
+  start: number,
+  indent: number,
+  tag: string,
+): number {
+  const closeTag = `</${tag}>`;
+  const openTag = new RegExp(`^<${tag}(?:[\\s/>]|$)`);
+  let depth = 1;
+  let i = start;
+  for (; i < lines.length; i++) {
+    const raw = lines[i] || "";
+    const li = leadingTabs(raw);
+    const ld = raw.slice(li);
+    if (li >= indent) {
+      if (openTag.test(ld)) depth++;
+      if (ld.trimEnd().endsWith(closeTag)) {
+        depth--;
+        if (depth === 0) break;
+      }
+    }
+  }
+  return Math.min(i, lines.length - 1);
 }
 
 function parseRegistryBlock(
@@ -3063,49 +3278,18 @@ function parseRegistryBlock(
     if (rel > 0) node.attrs = { ...(node.attrs || {}), indent: rel };
     return node;
   };
-  const closeTag = `</${tag}>`;
+  const { line: openEndLine, selfClosing } = openTagEndLine(
+    lines,
+    start,
+    indent,
+  );
+  const end = selfClosing
+    ? openEndLine + 1
+    : closeTagLine(lines, openEndLine + 1, indent, tag) + 1;
 
-  const dedented = lines.map((l) => stripTabs(l, indent));
-
-  let openEndLine = start;
-  let selfClosing = false;
-  {
-    let joined = "";
-    for (let i = start; i < lines.length; i++) {
-      joined += (i === start ? "" : "\n") + dedented[i];
-      const res = scanOpenTagEnd(joined);
-      if (res) {
-        openEndLine = i;
-        selfClosing = res.selfClosing;
-        break;
-      }
-      openEndLine = i;
-    }
-  }
-
-  let end: number;
-  if (selfClosing) {
-    end = openEndLine + 1;
-  } else {
-    let depth = 1;
-    let i = openEndLine + 1;
-    for (; i < lines.length; i++) {
-      const li = leadingTabs(lines[i]);
-      const ld = lines[i].slice(li);
-      if (li >= indent) {
-        if (new RegExp(`^<${tag}(?:[\\s/>]|$)`).test(ld)) depth++;
-        if (ld.trimEnd().endsWith(closeTag)) {
-          depth--;
-          if (depth === 0) break;
-        }
-      }
-    }
-    end = Math.min(i + 1, lines.length);
-  }
-
-  const rawLines = dedented.slice(start, end);
+  const rawLines = stripTabsFrom(lines, start, end, indent);
   const openAttrs = parseAttrs(
-    dedented.slice(start, openEndLine + 1).join("\n"),
+    rawLines.slice(0, openEndLine + 1 - start).join("\n"),
   );
   const spec = registryBlockSpecByTag(tag);
   const node: PMNode = {
@@ -3132,24 +3316,8 @@ function parseContentReference(
     if (rel > 0) node.attrs = { ...(node.attrs || {}), indent: rel };
     return node;
   };
-  const dedented = lines.map((l) => stripTabs(l, indent));
-
-  let openEndLine = start;
-  {
-    let joined = "";
-    for (let i = start; i < lines.length; i++) {
-      joined += (i === start ? "" : "\n") + dedented[i];
-      const res = scanOpenTagEnd(joined);
-      if (res) {
-        openEndLine = i;
-        break;
-      }
-      openEndLine = i;
-    }
-  }
-
-  const rawLines = dedented.slice(start, openEndLine + 1);
-  const raw = rawLines.join("\n");
+  const openEndLine = openTagEndLine(lines, start, indent).line;
+  const raw = stripTabsFrom(lines, start, openEndLine + 1, indent).join("\n");
   const props = parseAttrs(raw);
   const node: PMNode = {
     type: "contentReference",
@@ -3174,48 +3342,18 @@ function parseLocalMdxComponent(
     if (rel > 0) node.attrs = { ...(node.attrs || {}), indent: rel };
     return node;
   };
-  const closeTag = `</${tag}>`;
-  const dedented = lines.map((l) => stripTabs(l, indent));
+  const { line: openEndLine, selfClosing } = openTagEndLine(
+    lines,
+    start,
+    indent,
+  );
+  const end = selfClosing
+    ? openEndLine + 1
+    : closeTagLine(lines, openEndLine + 1, indent, tag) + 1;
 
-  let openEndLine = start;
-  let selfClosing = false;
-  {
-    let joined = "";
-    for (let i = start; i < lines.length; i++) {
-      joined += (i === start ? "" : "\n") + dedented[i];
-      const res = scanOpenTagEnd(joined);
-      if (res) {
-        openEndLine = i;
-        selfClosing = res.selfClosing;
-        break;
-      }
-      openEndLine = i;
-    }
-  }
-
-  let end: number;
-  if (selfClosing) {
-    end = openEndLine + 1;
-  } else {
-    let depth = 1;
-    let i = openEndLine + 1;
-    for (; i < lines.length; i++) {
-      const li = leadingTabs(lines[i]);
-      const ld = lines[i].slice(li);
-      if (li >= indent) {
-        if (new RegExp(`^<${tag}(?:[\\s/>]|$)`).test(ld)) depth++;
-        if (ld.trimEnd().endsWith(closeTag)) {
-          depth--;
-          if (depth === 0) break;
-        }
-      }
-    }
-    end = Math.min(i + 1, lines.length);
-  }
-
-  const rawLines = dedented.slice(start, end);
+  const rawLines = stripTabsFrom(lines, start, end, indent);
   const raw = rawLines.join("\n");
-  const openingSource = dedented.slice(start, openEndLine + 1).join("\n");
+  const openingSource = rawLines.slice(0, openEndLine + 1 - start).join("\n");
   const props = parseAttrs(openingSource);
   const node: PMNode = {
     type: "localMdxComponent",
@@ -3966,6 +4104,11 @@ export function canonicalizeNfm(nfm: string | null | undefined): string {
   return canonical;
 }
 
+export function appendNfmBlocks(body: string, blocks: string): string {
+  const kept = body.replace(/[\r\n]+$/, "");
+  return kept && kept !== "<empty-block/>" ? `${kept}\n${blocks}` : blocks;
+}
+
 /**
  * Canonical Markdown that keeps a trailing empty block. A Notion page can end
  * in an empty paragraph its author made, and its pulls, pushes and sync hashes
@@ -3993,7 +4136,48 @@ export function notionMarkdownToNfm(markdown: string): string {
   } finally {
     readingNotionMarkdown = previous;
   }
+  readInteractiveHtmlFromNotion(doc);
   return notionNfmFromDoc(doc);
+}
+
+export function soleLinkHref(node: PMNode): unknown {
+  if (node.type !== "paragraph" && node.type !== "heading") return null;
+  const hrefs = new Set<unknown>(
+    (node.content ?? []).map(
+      (child) =>
+        (child.marks ?? []).find((mark) => mark.type === "link")?.attrs?.href,
+    ),
+  );
+  return hrefs.size === 1 ? [...hrefs][0] : null;
+}
+
+function readInteractiveHtmlFromNotion(parent: PMNode): void {
+  if (!parent.content) return;
+  const kept: PMNode[] = [];
+  let above: FullScreenBlockLink | null = null;
+  for (const node of parent.content) {
+    const link = readFullScreenBlockLink(soleLinkHref(node));
+    const captions: boolean =
+      above !== null &&
+      link?.pagePath === above.pagePath &&
+      link.blockId === above.blockId;
+    above = captions ? null : readInteractiveHtmlCode(node);
+    if (captions) continue;
+    if (!above) readInteractiveHtmlFromNotion(node);
+    kept.push(node);
+  }
+  parent.content = kept;
+}
+
+function readInteractiveHtmlCode(node: PMNode): FullScreenBlockLink | null {
+  if (node.type !== "codeBlock" || node.attrs?.language !== "html") return null;
+  const noted = readInteractiveHtmlNote(
+    (node.content ?? []).map((text) => text.text ?? "").join(""),
+  );
+  if (!noted) return null;
+  node.attrs = { ...node.attrs, language: INTERACTIVE_HTML_LANGUAGE };
+  node.content = noted.source ? [{ type: "text", text: noted.source }] : [];
+  return noted.link;
 }
 
 function notionNfmFromDoc(doc: PMDoc): string {
