@@ -102,7 +102,7 @@ sent when someone shares a resource.
 import {
   escapeEmailHtml,
   overrideTransactionalEmail,
-} from "@agent-native/core/server"
+} from "@agent-native/core/server";
 
 export default function registerEmailTemplates(): void {
   overrideTransactionalEmail("core.resource-shared", (props) => ({
@@ -110,7 +110,7 @@ export default function registerEmailTemplates(): void {
     html: `<p>${escapeEmailHtml(props.sender.name)} invited you to
       <a href="${escapeEmailHtml(props.resource.url)}">${escapeEmailHtml(props.resource.title)}</a>
       in ${escapeEmailHtml(props.app.name)}.</p>`,
-  }))
+  }));
 }
 ```
 

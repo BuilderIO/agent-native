@@ -23,8 +23,8 @@ action that welcomes someone to a chat. The filename gives it the name
 `welcome`.
 
 ```ts filename="actions/welcome.ts"
-import { defineAction } from "@agent-native/core/action"
-import { z } from "zod"
+import { defineAction } from "@agent-native/core/action";
+import { z } from "zod";
 
 export default defineAction({
   description: "Welcome someone to the chat by name.",
@@ -33,7 +33,7 @@ export default defineAction({
   http: { method: "GET" },
   readOnly: true,
   run: async ({ name }) => ({ message: `Welcome, ${name}!` }),
-})
+});
 ```
 
 `defineAction()` takes one object. The `description` tells the agent when to
@@ -60,16 +60,16 @@ Both should print `{ message: 'Welcome, Sam!' }`. To check validation, run
 Add this file under `app/routes/`. Chat turns it into a page at `/welcome`.
 
 ```tsx filename="app/routes/welcome.tsx"
-import { useActionQuery } from "@agent-native/core/client/hooks"
-import { useSearchParams } from "react-router"
+import { useActionQuery } from "@agent-native/core/client/hooks";
+import { useSearchParams } from "react-router";
 
 export default function WelcomePage() {
-  const [params] = useSearchParams()
-  const name = params.get("name") ?? "Sam"
-  const { data, error } = useActionQuery("welcome", { name })
+  const [params] = useSearchParams();
+  const name = params.get("name") ?? "Sam";
+  const { data, error } = useActionQuery("welcome", { name });
 
-  if (error) return <p role="alert">{error.message}</p>
-  return <h1>{data?.message ?? "Loading…"}</h1>
+  if (error) return <p role="alert">{error.message}</p>;
+  return <h1>{data?.message ?? "Loading…"}</h1>;
 }
 ```
 
