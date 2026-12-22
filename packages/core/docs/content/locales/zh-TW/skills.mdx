@@ -1,0 +1,34 @@
+---
+title: "程式碼代理的技能"
+description: "安裝這些技能後，Claude Code、Codex 或其他程式碼代理就能下載開放原始碼應用程式、新增模組並執行你自己的副本。"
+---
+
+# 程式碼代理的技能
+
+這些技能教你的程式碼代理下載開放原始碼應用程式、用模組修改它，並執行你自己的副本。你在聊天中提出要求，代理會完成各個步驟。
+
+## 設定 Agent Skills {#skills}
+
+在專案中執行一次以下指令，並選擇程式設計代理程式。
+
+```bash
+npx an-mod skills install
+```
+
+在聊天中輸入以下任一指令。代理程式會下載指定版本，在獨立的 Git 分支套用模組並啟動應用程式。請只執行您信任的程式碼。
+
+```text
+/an-mod t3-code simple-sidebar
+/an-mod opencode opencode-diff-bookmarks
+```
+
+## 其他技能 {#other-skills}
+
+| 在聊天中試用                                                       | 代理程式的操作                                               |
+| ------------------------------------------------------------------ | ------------------------------------------------------------ |
+| [`/an-install excalidraw`](/docs/mod-cli-install/)                 | 準備可編輯的 Excalidraw 副本並顯示路徑。                     |
+| [`/an-mod-search paste table`](/docs/mod-cli-stack/)               | 尋找 Paste table 並檢查是否提供原始碼修補檔。                |
+| [`/an-mod-add excalidraw-paste-table`](/docs/mod-cli-stack/#stack) | 在獨立的分支上套用修補檔並顯示差異。                         |
+| [`/an-mod-publish my-mod`](/docs/mod-cli-publish/)                 | 將變更封裝為 `my-mod` 並預覽發佈位置。推送前需要你明確授權。 |
+
+每項技能都使用 [Mod CLI](/docs/mod-cli/)。你也可以自己執行這些命令。
