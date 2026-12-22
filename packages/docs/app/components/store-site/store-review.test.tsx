@@ -149,6 +149,8 @@ it.each(reviews)(
       .replace(/<[^>]+>/g, "")
       .replaceAll("&#x27;", "'")
       .replaceAll("&quot;", '"')
+      // oracle-change: A WordCraft quote contains “>”, which the page escapes.
+      .replaceAll("&gt;", ">")
       .replaceAll("&amp;", "&");
     const words = verdict
       ? [verdict.intro, ...verdict.good, ...verdict.bad]

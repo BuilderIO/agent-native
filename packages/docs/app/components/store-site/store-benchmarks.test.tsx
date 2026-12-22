@@ -12,6 +12,7 @@ import { StoreAlternatives } from "./store-alternatives";
 import { alternatives } from "./store-alternatives-data";
 import { StoreBenchmarkMethodology } from "./store-benchmark-methodology";
 import { StoreBenchmarks } from "./store-benchmarks";
+import { development } from "./store-development";
 
 afterEach(() => {
   cleanup();
@@ -241,9 +242,10 @@ it("updates the ranking without inventing scores for apps with no weighted evide
   expect(view.queryByRole("slider", { name: "User feedback" })).toBeNull();
   expect(weights()).toEqual([0, 0, 0, 100]);
   const photocraft = rows.find((r) => r.app === "PhotoCraft");
-  if (!photocraft?.development || !photocraft.performance)
+  const releases = development("PhotoCraft")?.score;
+  if (!releases || !photocraft?.performance)
     throw Error("PhotoCraft missing a grade");
-  expect(value("PhotoCraft")).toBeCloseTo(photocraft.development, 0);
+  expect(value("PhotoCraft")).toBeCloseTo(releases, 0);
   expect(score("GridCraft")).toBe("Not yet graded");
   fireEvent.change(view.getByRole("slider", { name: "Compatibility" }), {
     target: { value: "100" },
