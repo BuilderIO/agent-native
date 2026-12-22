@@ -17,7 +17,26 @@ import { and, desc, eq, inArray, isNull, sql } from "drizzle-orm";
 import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
+import {
+  meetingSearchIndex,
+  transcriptSearchIndex,
+} from "../server/db/search.js";
 import { meetingRecordingTranscriptFilter } from "../server/lib/meeting-recording-access.js";
+import {
+  bestMeaningIds,
+  excludedWordSearch,
+  fuseMatches,
+  indexedWordSearch,
+  LANE_DEPTH,
+  meaningSearch,
+  needleSnippet,
+  normalizedTitle,
+  snippetNeedles,
+  usesSearchOperators,
+  withoutExcludedWords,
+  type MatchedBy,
+  type SemanticSearchStatus,
+} from "../server/lib/search-lanes.js";
 import { booleanParam } from "./lib/cli-params.js";
 import {
   AGENT_MEETINGS_PER_CALL,
@@ -27,6 +46,8 @@ import {
 import { buildCaseInsensitiveSearchPattern } from "./search-recordings-utils.js";
 
 const SNIPPET_RADIUS = 90;
+
+const SEARCH_INDEXES = [meetingSearchIndex, transcriptSearchIndex] as const;
 
 const MEETING_COLUMNS = {
   id: schema.meetings.id,
@@ -57,7 +78,8 @@ type MeetingMatchType =
   | "summary"
   | "notes"
   | "participant"
-  | "transcript";
+  | "transcript"
+  | "meaning";
 
 const MATCH_PRECEDENCE: MeetingMatchType[] = [
   "transcript",
@@ -83,13 +105,19 @@ function buildSnippet(
 
 export default defineAction({
   description:
-    "Search meetings by title, AI summary, user notes, attendee name/email, or the transcript of the linked recording. Returns each match with a snippet showing why it matched. Use this to find an older call by what was said in it — list-meetings only filters by date. Agent calls get at most 25 matches, each with summaryPreview and hasNotes in place of its whole summary and notes; get-meeting has those and the transcript. hasMore=true means more meetings match than came back; narrow the query to reach them.",
+    "Search meetings by title, AI summary, user notes, attendee name/email, or the transcript of the linked recording. Returns each match with a snippet showing why it matched, best matches first. By default a plain query also finds meetings by meaning, so a question finds the call where it was discussed in other words: such results have matchType 'meaning'. When meaning search ran, each result's matchedBy says whether it matched by words, meaning, or both, and semanticSearch says whether meaning was used and why not. Pass mode 'words' to match words only; \"quoted phrases\", OR between words, -excluded words and intitle:word always match words only. Use this to find an older call by what was said in it — list-meetings only filters by date. Agent calls get at most 25 matches, each with summaryPreview and hasNotes in place of its whole summary and notes; get-meeting has those and the transcript. hasMore=true means more meetings match than came back; narrow the query to reach them.",
   schema: z.object({
     query: z.string().min(1).max(200).describe("Search text"),
     limit: z.coerce.number().int().min(1).max(100).default(30),
     includeTrashed: booleanParam
       .default(false)
       .describe("Include meetings that have been moved to trash."),
+    mode: z
+      .enum(["hybrid", "words"])
+      .default("hybrid")
+      .describe(
+        "hybrid (default) finds meetings by meaning as well as words; words matches words only",
+      ),
   }),
   mcpApp: { compactCatalog: true },
   http: { method: "GET" },
@@ -103,6 +131,7 @@ export default defineAction({
     const limit = forAgent
       ? Math.min(args.limit, AGENT_MEETINGS_PER_CALL)
       : args.limit;
+    const userEmail = getRequestUserEmail();
 
     const visible = () => {
       const clauses = [accessFilter(schema.meetings, schema.meetingShares)];
@@ -115,36 +144,48 @@ export default defineAction({
     const recencyExpr = sql`COALESCE(${schema.meetings.actualStart}, ${schema.meetings.scheduledStart}, ${schema.meetings.createdAt})`;
     const recencyOrder = desc(recencyExpr);
 
-    const [ownRows, participantMeetingIds, transcriptRows] = await Promise.all([
-      db
-        .select(MEETING_COLUMNS)
-        .from(schema.meetings)
-        .where(
-          and(
-            visible(),
-            sql`(lower(${schema.meetings.title}) LIKE ${pattern} ESCAPE '\\' OR lower(${schema.meetings.summaryMd}) LIKE ${pattern} ESCAPE '\\' OR lower(${schema.meetings.userNotesMd}) LIKE ${pattern} ESCAPE '\\')`,
-          ),
+    const indexed = await indexedWordSearch(args.query, SEARCH_INDEXES);
+    const skipMeaning: SemanticSearchStatus | null = !indexed.ready
+      ? { status: "skipped", reason: indexed.reason }
+      : args.mode === "words"
+        ? { status: "skipped", reason: "words-mode" }
+        : usesSearchOperators(indexed.parsed)
+          ? { status: "skipped", reason: "operators" }
+          : null;
+    const meaningPending = skipMeaning
+      ? null
+      : meaningSearch(args.query, SEARCH_INDEXES, userEmail);
+    const needles = indexed.ready
+      ? snippetNeedles(args.query, indexed.parsed)
+      : [args.query];
+    const snippetOf = (text: string | null | undefined) =>
+      indexed.ready
+        ? needleSnippet(text, needles, SNIPPET_RADIUS)
+        : buildSnippet(text, args.query);
+    const [meetingSearch, transcriptSearch] = indexed.ready
+      ? indexed.sql
+      : [null, null];
+    const laneLimit = indexed.ready
+      ? Math.max(limit + 1, LANE_DEPTH)
+      : limit + 1;
+    const excluded = indexed.ready
+      ? excludedWordSearch(indexed.parsed, SEARCH_INDEXES)
+      : null;
+    const unexcluded = excluded
+      ? and(
+          withoutExcludedWords(excluded[0]),
+          withoutExcludedWords(excluded[1], {
+            source: sql`${schema.recordings} inner join ${schema.recordingTranscripts} on ${eq(schema.recordingTranscripts.recordingId, schema.recordings.id)}`,
+            where: and(
+              eq(schema.recordings.id, schema.meetings.recordingId),
+              meetingRecordingTranscriptFilter(userEmail),
+            ),
+          }),
         )
-        .orderBy(recencyOrder)
-        .limit(limit + 1),
-      db
-        .selectDistinct({
-          meetingId: schema.meetingParticipants.meetingId,
-          recency: recencyExpr,
-        })
-        .from(schema.meetingParticipants)
-        .innerJoin(
-          schema.meetings,
-          eq(schema.meetingParticipants.meetingId, schema.meetings.id),
-        )
-        .where(
-          and(
-            visible(),
-            sql`(lower(${schema.meetingParticipants.email}) LIKE ${pattern} ESCAPE '\\' OR lower(${schema.meetingParticipants.name}) LIKE ${pattern} ESCAPE '\\')`,
-          ),
-        )
-        .orderBy(recencyOrder)
-        .limit(limit + 1),
+      : undefined;
+
+    const transcriptQuery = () =>
+      // guard:allow-unbounded-read — both callers add the meeting's visibility filter and a limit.
       db
         .select({
           ...MEETING_COLUMNS,
@@ -161,16 +202,70 @@ export default defineAction({
             schema.meetings.recordingId,
             schema.recordingTranscripts.recordingId,
           ),
+        );
+
+    const [ownRows, participantMeetingIds, transcriptRows] = await Promise.all([
+      meetingSearch
+        ? db
+            .select(MEETING_COLUMNS)
+            .from(schema.meetings)
+            .innerJoin(meetingSearch.join, meetingSearch.on)
+            .where(and(visible(), meetingSearch.match, unexcluded))
+            .orderBy(...meetingSearch.orderBy, recencyOrder)
+            .limit(laneLimit)
+        : db
+            .select(MEETING_COLUMNS)
+            .from(schema.meetings)
+            .where(
+              and(
+                visible(),
+                sql`(lower(${schema.meetings.title}) LIKE ${pattern} ESCAPE '\\' OR lower(${schema.meetings.summaryMd}) LIKE ${pattern} ESCAPE '\\' OR lower(${schema.meetings.userNotesMd}) LIKE ${pattern} ESCAPE '\\')`,
+              ),
+            )
+            .orderBy(recencyOrder)
+            .limit(limit + 1),
+      db
+        .selectDistinct({
+          meetingId: schema.meetingParticipants.meetingId,
+          recency: recencyExpr,
+        })
+        .from(schema.meetingParticipants)
+        .innerJoin(
+          schema.meetings,
+          eq(schema.meetingParticipants.meetingId, schema.meetings.id),
         )
         .where(
           and(
             visible(),
-            meetingRecordingTranscriptFilter(getRequestUserEmail()),
-            sql`lower(${schema.recordingTranscripts.fullText}) LIKE ${pattern} ESCAPE '\\'`,
+            sql`(lower(${schema.meetingParticipants.email}) LIKE ${pattern} ESCAPE '\\' OR lower(${schema.meetingParticipants.name}) LIKE ${pattern} ESCAPE '\\')`,
+            unexcluded,
           ),
         )
         .orderBy(recencyOrder)
-        .limit(limit + 1),
+        .limit(laneLimit),
+      transcriptSearch
+        ? transcriptQuery()
+            .innerJoin(transcriptSearch.join, transcriptSearch.on)
+            .where(
+              and(
+                visible(),
+                meetingRecordingTranscriptFilter(userEmail),
+                transcriptSearch.match,
+                unexcluded,
+              ),
+            )
+            .orderBy(...transcriptSearch.orderBy, recencyOrder)
+            .limit(laneLimit)
+        : transcriptQuery()
+            .where(
+              and(
+                visible(),
+                meetingRecordingTranscriptFilter(userEmail),
+                sql`lower(${schema.recordingTranscripts.fullText}) LIKE ${pattern} ESCAPE '\\'`,
+              ),
+            )
+            .orderBy(recencyOrder)
+            .limit(limit + 1),
     ]);
 
     const participantMeetingIdList = participantMeetingIds.map(
@@ -203,6 +298,10 @@ export default defineAction({
       string,
       MeetingRow & { matchType: MeetingMatchType; snippet: string | null }
     >();
+    const firstFound = new Map<string, number>();
+    for (const row of [...ownRows, ...participantRows, ...transcriptRows]) {
+      if (!firstFound.has(row.id)) firstFound.set(row.id, firstFound.size);
+    }
 
     const record = (
       meeting: MeetingRow,
@@ -221,15 +320,15 @@ export default defineAction({
     };
 
     for (const { fullText, ...meeting } of transcriptRows) {
-      record(meeting, "transcript", buildSnippet(fullText, args.query));
+      record(meeting, "transcript", snippetOf(fullText));
     }
     for (const row of ownRows) {
-      const summarySnippet = buildSnippet(row.summaryMd, args.query);
+      const summarySnippet = snippetOf(row.summaryMd);
       if (summarySnippet) {
         record(row, "summary", summarySnippet);
         continue;
       }
-      const notesSnippet = buildSnippet(row.userNotesMd, args.query);
+      const notesSnippet = snippetOf(row.userNotesMd);
       if (notesSnippet) {
         record(row, "notes", notesSnippet);
         continue;
@@ -245,7 +344,107 @@ export default defineAction({
       );
     }
 
-    const ids = Array.from(merged.keys());
+    let ordered = Array.from(merged.values()).sort((a, b) => {
+      if (indexed.ready) {
+        return (
+          (firstFound.get(a.id) ?? Number.MAX_SAFE_INTEGER) -
+          (firstFound.get(b.id) ?? Number.MAX_SAFE_INTEGER)
+        );
+      }
+      const aStart = Date.parse(a.actualStart ?? a.scheduledStart ?? "");
+      const bStart = Date.parse(b.actualStart ?? b.scheduledStart ?? "");
+      return (
+        (Number.isNaN(bStart) ? 0 : bStart) -
+        (Number.isNaN(aStart) ? 0 : aStart)
+      );
+    });
+    let matchCount = merged.size;
+    let matchedBy: Map<string, MatchedBy> | null = null;
+
+    let semanticSearch: SemanticSearchStatus | null = skipMeaning;
+    if (meaningPending) {
+      const meaning = await meaningPending;
+      semanticSearch = meaning.status;
+      const [meetingHits, transcriptHits] = meaning.hits;
+      const [meetingVisible, transcriptVisible] = await Promise.all([
+        meetingHits.length
+          ? db
+              .select(MEETING_COLUMNS)
+              .from(schema.meetings)
+              .where(
+                and(
+                  visible(),
+                  inArray(
+                    schema.meetings.id,
+                    meetingHits.map((hit) => hit.id),
+                  ),
+                ),
+              )
+          : [],
+        transcriptHits.length
+          ? db
+              .select(MEETING_COLUMNS)
+              .from(schema.meetings)
+              .innerJoin(
+                schema.recordings,
+                eq(schema.recordings.id, schema.meetings.recordingId),
+              )
+              .where(
+                and(
+                  visible(),
+                  meetingRecordingTranscriptFilter(userEmail),
+                  inArray(
+                    schema.meetings.recordingId,
+                    transcriptHits.map((hit) => hit.id),
+                  ),
+                ),
+              )
+          : [],
+      ]);
+      const meetingVisibleIds = new Set(meetingVisible.map((row) => row.id));
+      const meetingsByRecording = new Map<string, string[]>();
+      for (const row of transcriptVisible) {
+        if (!row.recordingId) continue;
+        const ids = meetingsByRecording.get(row.recordingId) ?? [];
+        ids.push(row.id);
+        meetingsByRecording.set(row.recordingId, ids);
+      }
+      const meaningIds = bestMeaningIds([
+        meetingHits.filter((hit) => meetingVisibleIds.has(hit.id)),
+        transcriptHits.flatMap((hit) =>
+          (meetingsByRecording.get(hit.id) ?? []).map((id) => ({
+            id,
+            score: hit.score,
+          })),
+        ),
+      ]);
+      if (meaning.status.status === "used") {
+        const searched = normalizedTitle(args.query);
+        const fused = fuseMatches(
+          ordered.map((meeting) => meeting.id),
+          meaningIds,
+          ownRows
+            .filter((row) => normalizedTitle(row.title) === searched)
+            .map((row) => row.id),
+        );
+        const meaningRowById = new Map(
+          [...meetingVisible, ...transcriptVisible].map((row) => [row.id, row]),
+        );
+        ordered = fused.ids.flatMap((id) => {
+          const word = merged.get(id);
+          if (word) return [word];
+          const row = meaningRowById.get(id);
+          return row
+            ? [{ ...row, matchType: "meaning" as const, snippet: null }]
+            : [];
+        });
+        matchCount = ordered.length + fused.omitted;
+        matchedBy = fused.matchedBy;
+      }
+    }
+
+    const page = ordered.slice(0, limit);
+    const ids = page.map((meeting) => meeting.id);
     const participants = ids.length
       ? await db
           .select()
@@ -259,26 +458,17 @@ export default defineAction({
       participantsByMeeting.set(participant.meetingId, list);
     }
 
-    const meetings = Array.from(merged.values())
-      .map((meeting) => ({
-        ...meeting,
-        participants: participantsByMeeting.get(meeting.id) ?? [],
-      }))
-      .sort((a, b) => {
-        const aStart = Date.parse(a.actualStart ?? a.scheduledStart ?? "");
-        const bStart = Date.parse(b.actualStart ?? b.scheduledStart ?? "");
-        return (
-          (Number.isNaN(bStart) ? 0 : bStart) -
-          (Number.isNaN(aStart) ? 0 : aStart)
-        );
-      })
-      .slice(0, limit);
+    const meetings = page.map((meeting) => ({
+      ...meeting,
+      ...(matchedBy ? { matchedBy: matchedBy.get(meeting.id) } : {}),
+      participants: participantsByMeeting.get(meeting.id) ?? [],
+    }));
 
     return {
       meetings: forAgent ? meetings.map(meetingRowForAgent) : meetings,
-      // Each source reads one past the page, so a match left out shows here.
-      hasMore: merged.size > limit,
+      hasMore: matchCount > page.length,
       query: args.query,
+      ...(semanticSearch ? { semanticSearch } : {}),
     };
   },
 });

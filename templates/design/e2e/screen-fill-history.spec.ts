@@ -15,6 +15,7 @@ test("a transparent Screen fill reveals the board without fading child layers", 
     .getByRole("heading", { name: "Fill", exact: true })
     .locator("xpath=ancestor::section");
   await fill.getByRole("button", { name: "Open color picker" }).click();
+  await page.getByRole("tab", { name: "Custom" }).click();
   // oracle-change: the picker's Opacity field is a text field that shows its value with a percent sign, not a spinbutton.
   const pickerOpacity = page
     .getByRole("dialog", { name: "Color picker" })
@@ -42,6 +43,7 @@ test("a transparent Screen fill reveals the board without fading child layers", 
     );
   }
   await fill.getByRole("button", { name: "Open color picker" }).click();
+  await page.getByRole("tab", { name: "Custom" }).click();
   await expect(pickerOpacity).toHaveValue("50%");
   await pickerOpacity.fill("25");
   await pickerOpacity.press("Enter");
@@ -65,6 +67,7 @@ test("a transparent Screen fill reveals the board without fading child layers", 
     "rgba(15, 17, 21, 0.25)",
   );
   await fill.getByRole("button", { name: "Open color picker" }).click();
+  await page.getByRole("tab", { name: "Custom" }).click();
   await pickerOpacity.fill("0");
   await pickerOpacity.press("Enter");
   await page.keyboard.press("Escape");
@@ -95,10 +98,8 @@ for (const interruptWithUndo of [false, true]) {
       const appearance = page
         .getByRole("heading", { name: "Appearance", exact: true })
         .locator("xpath=ancestor::section");
-      const opacity = appearance.getByRole("combobox", {
-        name: "Opacity",
-        exact: true,
-      });
+      // oracle-change: Opacity renders as a plain text field when no opacity tokens exist
+      const opacity = appearance.getByLabel("Opacity", { exact: true });
       await expect(opacity).toHaveValue("100%");
       if (interruptWithUndo) {
         await opacity.fill("80");

@@ -4,7 +4,7 @@ import {
   readAppStateForCurrentTab,
 } from "@agent-native/core/application-state";
 import { accessFilter, resolveAccess } from "@agent-native/core/sharing";
-import { and, asc, inArray, isNull } from "drizzle-orm";
+import { and, asc, eq, inArray, isNull } from "drizzle-orm";
 import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
@@ -1116,10 +1116,20 @@ export default defineAction({
       const databaseItems = await db
         .select({ documentId: schema.contentDatabaseItems.documentId })
         .from(schema.contentDatabaseItems)
+        .innerJoin(
+          schema.contentDatabases,
+          eq(
+            schema.contentDatabases.id,
+            schema.contentDatabaseItems.databaseId,
+          ),
+        )
         .where(
-          inArray(
-            schema.contentDatabaseItems.documentId,
-            docs.map((doc) => doc.id),
+          and(
+            inArray(
+              schema.contentDatabaseItems.documentId,
+              docs.map((doc) => doc.id),
+            ),
+            isNull(schema.contentDatabases.systemRole),
           ),
         );
       const listedDocs = filterDatabaseContainedDocuments(

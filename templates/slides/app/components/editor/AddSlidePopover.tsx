@@ -223,6 +223,7 @@ export function AddSlidePopover({
                           : error instanceof Error
                             ? error.message
                             : t("editorSidebar.uploadAttachedFileFailed"),
+                t("home.importMenu.unsupportedFileType"),
               ),
             });
             return;
@@ -345,6 +346,7 @@ export function AddSlidePopover({
                       : error instanceof Error
                         ? error.message
                         : t("editorSidebar.uploadAttachedFileFailed"),
+            t("home.importMenu.unsupportedFileType"),
           ),
         });
       });

@@ -142,6 +142,7 @@ const chatMocks = vi.hoisted(() => ({
   guidedQuestions: [] as any[],
   runtimeOptions: null as any,
   inBuilder: false,
+  hostChat: null as "desktop" | null,
   useRealRoot: false,
   renderRealToolCalls: false,
   realComposerController: null as AgentKitClient | null,
@@ -717,6 +718,9 @@ vi.mock("./agentkit-chat/parity-renderers.js", () => ({
 }));
 
 vi.mock("@agent-native/core/client/application-state", () => ({
+  runBeforeAgentTurnGates: vi.fn(async () => true),
+  hasBeforeAgentTurnGates: () => false,
+  subscribeBeforeAgentTurnGates: () => () => {},
   compareAndSetClientAppState: vi.fn(
     async (key: string, expected: unknown, next: unknown) => {
       const current = chatMocks.appState.get(key) ?? null;
@@ -743,6 +747,14 @@ vi.mock("@agent-native/core/client/host", async (importOriginal) => {
   const actual =
     await importOriginal<typeof import("@agent-native/core/client/host")>();
   return { ...actual, isInBuilderFrame: () => chatMocks.inBuilder };
+});
+
+vi.mock("@agent-native/core/client/host-chat", async (importOriginal) => {
+  const actual =
+    await importOriginal<
+      typeof import("@agent-native/core/client/host-chat")
+    >();
+  return { ...actual, useHostChat: () => chatMocks.hostChat };
 });
 
 vi.mock("@agent-native/core/client/agent-chat", async (importOriginal) => {
@@ -812,11 +824,15 @@ vi.mock("./chat/run-recovery.js", async (importOriginal) => {
     await importOriginal<typeof import("./chat/run-recovery.js")>();
   return {
     ...actual,
-    RunErrorRecoveryCard: (props: unknown) => {
+    RunErrorRecoveryCard: (
+      props: React.ComponentProps<typeof actual.RunErrorRecoveryCard>,
+    ) => {
       chatMocks.failureProps = props;
       chatMocks.failurePropsHistory.push(props);
       return React.createElement("div", {
         "data-testid": "run-error-recovery-card",
+        "data-run-id": props.info.runId,
+        "data-compact": props.compact,
       });
     },
     BuilderSetupCard: (props: unknown) => {
@@ -1256,6 +1272,7 @@ beforeEach(() => {
   chatMocks.runtimeOptions = null;
   chatMocks.transportOptions = null;
   chatMocks.inBuilder = false;
+  chatMocks.hostChat = null;
   chatMocks.useRealRoot = false;
   chatMocks.renderRealToolCalls = false;
   chatMocks.realComposerController = null;
@@ -1773,6 +1790,78 @@ describe("AgentKitAssistantChat host behavior", () => {
     expect(chatMocks.rootProps.slots.widget).toBe(AgentKitActionWidget);
   });
 
+  it("shows the action question without an expandable tool row while approval is pending", async () => {
+    const input = { event: { attendees: [{ email: "alex@example.com" }] } };
+    const tool: AgentToolCall = {
+      id: "calendar-tool",
+      name: "update-calendar-event",
+      input,
+      status: "completed",
+      runId: "run-1",
+      messageId: "assistant-1",
+      metadata: { chatUI: { renderer: "calendar.event" } },
+    };
+    const request = {
+      id: "approval-1",
+      title: "Update this calendar event?",
+      kind: "approval",
+      metadata: {
+        toolCallId: tool.id,
+        toolName: tool.name,
+        actionQuestion: true,
+        input,
+      },
+    };
+    chatMocks.useRealChat = true;
+    chatMocks.useRealRoot = true;
+    chatMocks.renderRealToolCalls = true;
+    chatMocks.thread.messages = [
+      {
+        id: "assistant-1",
+        role: "assistant",
+        status: "complete",
+        parts: [{ type: "text", text: "Waiting for approval." }],
+      },
+    ];
+    chatMocks.thread.tools = { [tool.id]: tool };
+    chatMocks.thread.runs = {
+      "run-1": { id: "run-1", status: "awaiting_approval", lastSequence: 2 },
+    };
+    chatMocks.thread.approvals = { [request.id]: request };
+    chatMocks.thread.approvalRunIds = { [request.id]: "run-1" };
+    chatMocks.thread.events = [
+      {
+        id: "calendar-tool-updated",
+        threadId: chatMocks.threadId,
+        runId: "run-1",
+        sequence: 1,
+        occurredAt: "2026-09-28T00:00:00.000Z",
+        type: "tool.updated",
+        toolCall: tool,
+      },
+      {
+        id: "calendar-approval-requested",
+        threadId: chatMocks.threadId,
+        runId: "run-1",
+        sequence: 2,
+        occurredAt: "2026-09-28T00:00:01.000Z",
+        type: "approval.requested",
+        request,
+      },
+    ];
+    await useRealComposer();
+    await mount(baseProps({ isNewThread: false }));
+
+    expect(chatMocks.approvalCardProps.question).toBe(
+      "Update this calendar event?",
+    );
+    expect(
+      container.querySelector("[data-agent-tool-call-id=calendar-tool]"),
+    ).toBeNull();
+    expect(container.querySelector("pre, code")).toBeNull();
+    expect(container.textContent).not.toContain("alex@example.com");
+  });
+
   it("shows failed tools through the shared fallback without an app renderer", async () => {
     const at = "2026-09-28T00:00:00.000Z";
     const failedTool: AgentToolCall = {
@@ -2094,13 +2183,12 @@ describe("AgentKitAssistantChat host behavior", () => {
       }),
     );
 
-    expect(chatMocks.readinessOptions).toMatchObject({
-      source: {
-        statusUrl:
-          "https://clips.example.test/_agent-native/agent-engine/status",
-        credentials: "include",
-      },
-    });
+    const source = {
+      statusUrl: "https://clips.example.test/_agent-native/agent-engine/status",
+      credentials: "include",
+    };
+    expect(chatMocks.readinessOptions).toMatchObject({ source });
+    expect(chatMocks.composerProps.agentEngineSource).toEqual(source);
   });
 
   it("asks for a title on the engine and model the first prompt was sent with", async () => {
@@ -5177,6 +5265,38 @@ describe("AgentKitAssistantChat host behavior", () => {
     expect(onRetryModelList).not.toHaveBeenCalled();
   });
 
+  it("leaves a failed readiness check to the composer's own notice", async () => {
+    chatMocks.readiness = {
+      canChat: false,
+      missing: false,
+      state: "unavailable",
+    };
+    await mount(baseProps());
+
+    expect(chatMocks.providerGateProps).toBeNull();
+  });
+
+  it("shows a failed readiness check itself when a host runs the composer", async () => {
+    const dispatch = vi.spyOn(window, "dispatchEvent");
+    chatMocks.hostChat = "desktop";
+    chatMocks.readiness = {
+      canChat: false,
+      missing: false,
+      state: "unavailable",
+    };
+    await mount(baseProps());
+
+    expect(chatMocks.providerGateProps).toMatchObject({
+      modelListUnavailable: false,
+      providerStatus: "unavailable",
+    });
+    act(() => (chatMocks.providerGateProps?.onRetry as () => void)());
+    expect(dispatch).toHaveBeenCalledWith(
+      expect.objectContaining({ type: "agent-engine:configured-changed" }),
+    );
+    dispatch.mockRestore();
+  });
+
   it("offers a model catalog retry when AI is configured", async () => {
     const onRetryModelList = vi.fn();
     chatMocks.readiness = {
@@ -5491,7 +5611,7 @@ describe("AgentKitAssistantChat host behavior", () => {
       "Ask about revenue, signups, or churn for any range.",
     );
     expect(hint?.className).toContain("text-sm");
-    expect(hint?.className).toContain("text-muted-foreground");
+    expect(hint?.className).toContain("text-fg-muted");
   });
 
   it("forwards transcript layout options to the shared chat component", async () => {
@@ -5557,6 +5677,15 @@ describe("AgentKitAssistantChat host behavior", () => {
     expect(
       composer.querySelector('[data-testid="composer-context-banner-slot"]'),
     ).not.toBeNull();
+  });
+
+  it("hands the host's header row to the composer only when one is passed", async () => {
+    const header = <div data-testid="host-composer-header">3 changes</div>;
+    await mount(baseProps({ composerHeaderSlot: header }));
+    expect(chatMocks.composerProps.headerSlot).toBe(header);
+
+    await mount(baseProps());
+    expect(chatMocks.composerProps.headerSlot).toBeUndefined();
   });
 
   it("puts the beginning revert before messages inside the scrollable transcript", async () => {
@@ -10269,6 +10398,32 @@ describe("AgentKitAssistantChat host behavior", () => {
     expect(acted.metadata.requestMode).toBe("act");
   });
 
+  it("sends a /skill reference with the run so the server applies the skill", async () => {
+    await mount(baseProps());
+    const skill: Reference = {
+      type: "skill",
+      path: "skills/release-notes/SKILL.md",
+      name: "release-notes",
+      source: "resource",
+    };
+
+    await act(async () => {
+      await chatMocks.composerProps.onSubmit(
+        "/release-notes 1.2",
+        [],
+        [skill],
+        { intent: "immediate" },
+      );
+    });
+
+    expect(chatMocks.control.sendMessage).toHaveBeenCalledExactlyOnceWith(
+      expect.objectContaining({
+        references: [skill],
+        metadata: expect.objectContaining({ references: [skill] }),
+      }),
+    );
+  });
+
   it("forwards inline actions through the shared action surface", async () => {
     await mount(baseProps());
     const invokeAction = chatMocks.transportOptions.operations.invokeAction;
@@ -10419,18 +10574,21 @@ describe("AgentKitAssistantChat host behavior", () => {
     ).rejects.toBe(submissionError);
   });
 
-  it("shows the missing-final-response warning from recovered run metadata", async () => {
+  it("shows the missing-final-response transcript once even with recovered warning metadata", async () => {
+    const warning =
+      "The agent stopped after reading mail without sending a final message.";
     chatMocks.thread.messages = [
       {
         id: "assistant-warning",
         role: "assistant",
         status: "complete",
         createdAt: new Date().toISOString(),
-        parts: [{ type: "text", text: "The tool completed." }],
+        parts: [{ type: "text", text: warning }],
         metadata: {
           custom: {
             runWarning: {
               errorCode: "final_response_missing_after_tool",
+              message: warning,
             },
           },
         },
@@ -10438,7 +10596,7 @@ describe("AgentKitAssistantChat host behavior", () => {
     ];
     await mount(baseProps());
 
-    expect(container.querySelector('[role="status"]')?.textContent).toContain(
+    expect(container.textContent).not.toContain(
       "agentChat.message.missingFinal",
     );
   });
@@ -11106,6 +11264,7 @@ describe("AgentKitAssistantChat host behavior", () => {
       references: [reference],
       custom: { agentNativeRecoveryAction: "retry" },
     });
+    expect(request).not.toHaveProperty("references");
     expect(request.options).toMatchObject({
       model: "model-original",
       mode: "plan",
@@ -11634,6 +11793,127 @@ describe("AgentKitAssistantChat host behavior", () => {
     expect(container.textContent).not.toContain("No LLM provider is connected");
     expect(container.textContent).not.toContain("Open Settings > Agent");
   });
+
+  it("puts earlier timeouts in one disclosure with the latest recovery visible", async () => {
+    const error = {
+      code: "run_timeout",
+      message:
+        "The run reached its time limit before completion was confirmed.",
+      retryable: true,
+    };
+    chatMocks.failureError = error;
+    chatMocks.failureCopies = 2;
+    chatMocks.failureRunIds = ["run-1", "run-2"];
+    chatMocks.thread.runs = {
+      "run-1": {
+        id: "run-1",
+        status: "failed",
+        startedAt: "2026-10-01T00:00:00.000Z",
+        error,
+      },
+      "run-2": {
+        id: "run-2",
+        status: "failed",
+        startedAt: "2026-10-01T00:01:00.000Z",
+        error,
+      },
+    };
+
+    await mount(baseProps());
+
+    expect(
+      container.querySelectorAll('[data-testid="run-error-recovery-card"]'),
+    ).toHaveLength(1);
+    const history = Array.from(container.querySelectorAll("button")).find(
+      (button) => button.textContent === "agentChat.recovery.timeoutHistory",
+    );
+    expect(history?.getAttribute("aria-expanded")).toBe("false");
+    expect(container.querySelector('[data-run-id="run-1"]')).toBeNull();
+    await act(async () => history?.click());
+    expect(history?.getAttribute("aria-expanded")).toBe("true");
+    expect(
+      container.querySelectorAll('[data-testid="run-error-recovery-card"]'),
+    ).toHaveLength(2);
+    expect(
+      container
+        .querySelector('[data-run-id="run-1"]')
+        ?.getAttribute("data-compact"),
+    ).toBe("true");
+    expect(
+      container
+        .querySelector('[data-run-id="run-2"]')
+        ?.getAttribute("data-compact"),
+    ).toBe("false");
+  });
+
+  it.each(["completed run", "new prompt"])(
+    "keeps separate timeout notices across a %s",
+    async (boundary) => {
+      const error = {
+        code: "run_timeout",
+        message: "Timeout",
+        retryable: true,
+      };
+      chatMocks.failureError = error;
+      chatMocks.failureCopies = 2;
+      chatMocks.failureRunIds = ["run-1", "run-2"];
+      chatMocks.thread.runs = {
+        "run-1": {
+          id: "run-1",
+          status: "failed",
+          startedAt: "2026-10-01T00:00:00.000Z",
+          error,
+        },
+        "run-2": {
+          id: "run-2",
+          status: "failed",
+          startedAt: "2026-10-01T00:02:00.000Z",
+          error,
+        },
+        ...(boundary === "completed run"
+          ? {
+              "run-middle": {
+                id: "run-middle",
+                status: "completed",
+                startedAt: "2026-10-01T00:01:00.000Z",
+              },
+            }
+          : {}),
+      };
+      if (boundary === "new prompt") {
+        chatMocks.thread.messages = [
+          {
+            id: "prompt-1",
+            role: "user",
+            createdAt: "2026-10-01T00:00:00.000Z",
+            parts: [{ type: "text", text: "First request" }],
+          },
+          {
+            id: "prompt-2",
+            role: "user",
+            createdAt: "2026-10-01T00:01:00.000Z",
+            parts: [{ type: "text", text: "A separate request" }],
+          },
+        ];
+      }
+
+      await mount(baseProps());
+
+      expect(container.textContent).not.toContain(
+        "agentChat.recovery.timeoutHistory",
+      );
+      expect(
+        container
+          .querySelector('[data-run-id="run-1"]')
+          ?.getAttribute("data-compact"),
+      ).toBe("true");
+      expect(
+        container
+          .querySelector('[data-run-id="run-2"]')
+          ?.getAttribute("data-compact"),
+      ).toBe("false");
+    },
+  );
 
   it("shows one credit-limit recovery card for the latest failed run", async () => {
     chatMocks.failureError = {

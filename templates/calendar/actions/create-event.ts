@@ -5,6 +5,7 @@ import {
   DEFAULT_LOCALE,
   type LocaleCode,
 } from "@agent-native/core/localization";
+import { resolveUserLocale } from "@agent-native/core/localization/user-locale";
 import { buildDeepLink, getRequestUserEmail } from "@agent-native/core/server";
 import { track } from "@agent-native/core/tracking";
 import { z } from "zod";
@@ -23,7 +24,6 @@ import {
   timezoneShortName,
 } from "../shared/timezone.js";
 import { zoomAddFailedMessages } from "../shared/zoom-add-failed-messages.js";
-import { resolveCalendarActionLocale } from "./action-chat-ui.js";
 import {
   availabilityInput,
   autoDeclineModeInput,
@@ -218,6 +218,7 @@ function eventDeepLink(
 
 export default defineAction({
   searchHints: ["new meeting", "book a meeting", "add to calendar"],
+  nullPaddingSafeEmptyFields: ["attendees", "recurrence"],
   mcpTool: true,
   mcpAnnotations: {
     readOnlyHint: false,
@@ -269,7 +270,7 @@ export default defineAction({
       "Google Calendar visibility: default, public, private, or confidential.",
     ),
     autoDeclineMode: autoDeclineModeInput.describe(
-      "For eventType=outOfOffice: decline all conflicting invitations, only new conflicts, or none. Defaults to all conflicts.",
+      "For eventType=outOfOffice: decline all conflicting invitations, only new conflicts, or none. Defaults to declineNone (no auto-decline). Only choose a decline mode after the user has seen the conflicting invitations and explicitly confirmed declining them.",
     ),
     declineMessage: z
       .string()
@@ -344,7 +345,9 @@ export default defineAction({
   needsApproval: ({ sendUpdates, attendees, eventType, autoDeclineMode }) =>
     ((normalizeAttendees(attendees)?.length ?? 0) > 0 &&
       sendUpdates !== "none") ||
-    (eventType === "outOfOffice" && autoDeclineMode !== "declineNone"),
+    (eventType === "outOfOffice" &&
+      autoDeclineMode !== undefined &&
+      autoDeclineMode !== "declineNone"),
   run: async (args, actionContext?: ActionRunContext) => {
     const email = getRequestUserEmail();
     if (!email) throw new Error("no authenticated user");
@@ -382,10 +385,7 @@ export default defineAction({
       normalizeAttendees(args.attendees),
       acctEmail,
     );
-    const locale = await resolveCalendarActionLocale(
-      email,
-      actionContext?.requestHeaders,
-    );
+    const locale = await resolveUserLocale(email);
     const reminderFields = buildReminderOverrides({
       reminders: args.reminders,
       reminderMinutes: args.reminderMinutes,

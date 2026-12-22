@@ -21,20 +21,19 @@ import {
   SelectValue,
 } from "@agent-native/toolkit/ui/base-ui/select";
 import {
-  IconBorderCorners,
-  IconBorderRadius,
-  IconCrop,
-  IconDroplet,
-  IconDropletFilled,
-  IconEye,
-  IconEyeOff,
-  IconGridDots,
-  IconMinus,
-  IconRadiusBottomLeft,
-  IconRadiusBottomRight,
-  IconRadiusTopLeft,
-  IconRadiusTopRight,
-} from "@tabler/icons-react";
+  BlendingModeIcon,
+  CornerBottomLeftIcon,
+  CornerBottomRightIcon,
+  CornerTopLeftIcon,
+  CornerTopRightIcon,
+  CornersIcon,
+  CropIcon,
+  EyeClosedIcon,
+  EyeOpenIcon,
+  GridIcon,
+  MinusIcon,
+  OpacityIcon,
+} from "@radix-ui/react-icons";
 import {
   Fragment,
   useState,
@@ -51,7 +50,10 @@ import type { ElementInfo } from "../types";
 import { elementIdentityKey } from "./element-identity";
 import { FieldTrailer } from "./field-primitives";
 import { SectionIconButton, SectionIconToggle } from "./inspector-controls";
-import { authoredStyleValue } from "./interaction-state-helpers";
+import {
+  authoredBorderRadiusValue,
+  authoredStyleValue,
+} from "./interaction-state-helpers";
 import { PanelSection } from "./panel-primitives";
 import { cssLengthNumber, fourValuesEqual } from "./position-helpers";
 import { isMixedValue, MIXED_VALUE } from "./selection-helpers";
@@ -133,6 +135,7 @@ export function CornerRadiusControl({
   parentGrid = false,
   vectorPointRadius,
   hideForVectorPoint,
+  disabled = false,
 }: {
   styles: Record<string, string>;
   onStyleChange: StyleChangeHandler;
@@ -146,6 +149,7 @@ export function CornerRadiusControl({
     onChange: (value: number, meta?: ScrubInputChangeMeta) => void;
   };
   hideForVectorPoint?: boolean;
+  disabled?: boolean;
 }) {
   const t = useT();
   const independentCornersLabel = t("editPanel.labels.independentCorners");
@@ -253,7 +257,7 @@ export function CornerRadiusControl({
     element && !cornersDiffer
       ? {
           accepts: ["radius"],
-          authored: authoredStyleValue(element, "borderRadius"),
+          authored: authoredBorderRadiusValue(element),
           onBind: (cssVar) => writeRadius(`var(${cssVar})`),
           onDetach: (resolved) =>
             resolved ? writeRadius(resolved) : commitRadius(radius),
@@ -264,14 +268,15 @@ export function CornerRadiusControl({
       <TokenScrubInput
         label={t("editPanel.labels.cornerRadius")}
         ariaLabel={t("editPanel.labels.cornerRadius")}
-        icon={IconBorderRadius}
+        icon={CornerTopLeftIcon}
         value={radius}
         onChange={commitRadius}
         unit={radiusUnit}
         mixed={radiusMixed}
         min={0}
         precision={0}
-        tokenBinding={radiusTokenBinding}
+        disabled={disabled}
+        tokenBinding={disabled ? undefined : radiusTokenBinding}
       />
       {element ? (
         <FieldTrailer
@@ -291,7 +296,7 @@ export function CornerRadiusControl({
             <TokenScrubInput
               label={t("editPanel.labels.cornerRadius")}
               ariaLabel={t("editPanel.labels.cornerRadius")}
-              icon={IconBorderRadius}
+              icon={CornerTopLeftIcon}
               value={vectorPointRadius.value}
               onChange={vectorPointRadius.onChange}
               unit="px"
@@ -307,92 +312,94 @@ export function CornerRadiusControl({
   const independentCornersAction = (
     <SectionIconToggle
       label={independentCornersLabel}
-      active={showIndependentCorners}
+      active={!disabled && showIndependentCorners}
+      disabled={disabled}
       onClick={() => setShowIndependentCorners(!showIndependentCorners)}
     >
-      <IconBorderCorners />
+      <CornersIcon />
     </SectionIconToggle>
   );
-  const independentCornersFields = showIndependentCorners ? (
-    <>
-      <div className="min-w-0">
-        <TokenScrubInput
-          label={t("editPanel.labels.topLeft")}
-          ariaLabel="Top left"
-          icon={IconRadiusTopLeft}
-          value={corners.topLeft}
-          unit={cornerUnits.topLeft}
-          onChange={(value, meta) =>
-            onStyleChange(
-              "borderTopLeftRadius",
-              `${Math.max(0, Math.round(value))}${cornerUnits.topLeft}`,
-              meta,
-            )
-          }
-          mixed={cornerMixed.topLeft}
-          min={0}
-          precision={1}
-        />
-      </div>
-      <div className="min-w-0 col-span-2">
-        <TokenScrubInput
-          label={t("editPanel.labels.topRight")}
-          ariaLabel="Top right"
-          icon={IconRadiusTopRight}
-          value={corners.topRight}
-          unit={cornerUnits.topRight}
-          onChange={(value, meta) =>
-            onStyleChange(
-              "borderTopRightRadius",
-              `${Math.max(0, Math.round(value))}${cornerUnits.topRight}`,
-              meta,
-            )
-          }
-          mixed={cornerMixed.topRight}
-          min={0}
-          precision={1}
-        />
-      </div>
-      <div className="min-w-0">
-        <TokenScrubInput
-          label={t("editPanel.labels.bottomLeft")}
-          ariaLabel="Bottom left"
-          icon={IconRadiusBottomLeft}
-          value={corners.bottomLeft}
-          unit={cornerUnits.bottomLeft}
-          onChange={(value, meta) =>
-            onStyleChange(
-              "borderBottomLeftRadius",
-              `${Math.max(0, Math.round(value))}${cornerUnits.bottomLeft}`,
-              meta,
-            )
-          }
-          mixed={cornerMixed.bottomLeft}
-          min={0}
-          precision={1}
-        />
-      </div>
-      <div className="min-w-0 col-span-2">
-        <TokenScrubInput
-          label={t("editPanel.labels.bottomRight")}
-          ariaLabel="Bottom right"
-          icon={IconRadiusBottomRight}
-          value={corners.bottomRight}
-          unit={cornerUnits.bottomRight}
-          onChange={(value, meta) =>
-            onStyleChange(
-              "borderBottomRightRadius",
-              `${Math.max(0, Math.round(value))}${cornerUnits.bottomRight}`,
-              meta,
-            )
-          }
-          mixed={cornerMixed.bottomRight}
-          min={0}
-          precision={1}
-        />
-      </div>
-    </>
-  ) : null;
+  const independentCornersFields =
+    !disabled && showIndependentCorners ? (
+      <>
+        <div className="min-w-0">
+          <TokenScrubInput
+            label={t("editPanel.labels.topLeft")}
+            ariaLabel="Top left"
+            icon={CornerTopLeftIcon}
+            value={corners.topLeft}
+            unit={cornerUnits.topLeft}
+            onChange={(value, meta) =>
+              onStyleChange(
+                "borderTopLeftRadius",
+                `${Math.max(0, Math.round(value))}${cornerUnits.topLeft}`,
+                meta,
+              )
+            }
+            mixed={cornerMixed.topLeft}
+            min={0}
+            precision={1}
+          />
+        </div>
+        <div className="min-w-0 col-span-2">
+          <TokenScrubInput
+            label={t("editPanel.labels.topRight")}
+            ariaLabel="Top right"
+            icon={CornerTopRightIcon}
+            value={corners.topRight}
+            unit={cornerUnits.topRight}
+            onChange={(value, meta) =>
+              onStyleChange(
+                "borderTopRightRadius",
+                `${Math.max(0, Math.round(value))}${cornerUnits.topRight}`,
+                meta,
+              )
+            }
+            mixed={cornerMixed.topRight}
+            min={0}
+            precision={1}
+          />
+        </div>
+        <div className="min-w-0">
+          <TokenScrubInput
+            label={t("editPanel.labels.bottomLeft")}
+            ariaLabel="Bottom left"
+            icon={CornerBottomLeftIcon}
+            value={corners.bottomLeft}
+            unit={cornerUnits.bottomLeft}
+            onChange={(value, meta) =>
+              onStyleChange(
+                "borderBottomLeftRadius",
+                `${Math.max(0, Math.round(value))}${cornerUnits.bottomLeft}`,
+                meta,
+              )
+            }
+            mixed={cornerMixed.bottomLeft}
+            min={0}
+            precision={1}
+          />
+        </div>
+        <div className="min-w-0 col-span-2">
+          <TokenScrubInput
+            label={t("editPanel.labels.bottomRight")}
+            ariaLabel="Bottom right"
+            icon={CornerBottomRightIcon}
+            value={corners.bottomRight}
+            unit={cornerUnits.bottomRight}
+            onChange={(value, meta) =>
+              onStyleChange(
+                "borderBottomRightRadius",
+                `${Math.max(0, Math.round(value))}${cornerUnits.bottomRight}`,
+                meta,
+              )
+            }
+            mixed={cornerMixed.bottomRight}
+            min={0}
+            precision={1}
+          />
+        </div>
+      </>
+    ) : null;
 
   if (parentGrid) {
     return (
@@ -407,7 +414,7 @@ export function CornerRadiusControl({
   }
 
   return (
-    <div className="space-y-2">
+    <div className="flex flex-col gap-2">
       <InspectorGrid className="items-center">
         <div className="col-span-2 min-w-0">{uniformField}</div>
         <div className="flex min-w-0 justify-center">
@@ -568,7 +575,7 @@ function BlendModeRow({
           label={t("editPanel.labels.removeBlendMode")}
           onClick={() => onSelect("pass-through")}
         >
-          <IconMinus />
+          <MinusIcon />
         </SectionIconButton>
       </div>
     </InspectorGrid>
@@ -621,7 +628,7 @@ export function AppearanceProperties({
             onClick={onToggleHidden}
             disabled={!onToggleHidden}
           >
-            {hidden ? <IconEyeOff /> : <IconEye />}
+            {hidden ? <EyeClosedIcon /> : <EyeOpenIcon />}
           </SectionIconToggle>
           {element.primitiveKind === "frame" ||
           element.tagName.toLowerCase() === "body" ? (
@@ -636,7 +643,7 @@ export function AppearanceProperties({
                 )
               }
             >
-              <IconCrop />
+              <CropIcon />
             </SectionIconToggle>
           ) : null}
           <BlendModeMenu
@@ -649,12 +656,11 @@ export function AppearanceProperties({
                 variant={open ? "soft" : "ghost"}
                 {...(open ? {} : { color: "gray" as const })}
                 aria-label={t("editPanel.labels.blendMode")}
-                aria-pressed={open}
               >
                 {blendMenuSelection === "pass-through" ? (
-                  <IconDroplet />
+                  <OpacityIcon />
                 ) : (
-                  <IconDropletFilled />
+                  <BlendingModeIcon />
                 )}
               </IconButton>
             )}
@@ -667,7 +673,7 @@ export function AppearanceProperties({
           <TokenScrubInput
             label={t("editPanel.labels.opacity")}
             ariaLabel={t("editPanel.labels.opacity")}
-            icon={IconGridDots}
+            icon={GridIcon}
             value={
               isMixedValue(styles.opacity)
                 ? 0
@@ -718,7 +724,8 @@ export function AppearanceProperties({
               ? { ...vectorPointRadius, onChange: onVectorPointRadiusChange }
               : undefined
           }
-          hideForVectorPoint={vectorPointSelected || !showCornerRadius}
+          hideForVectorPoint={vectorPointSelected}
+          disabled={!showCornerRadius}
         />
       </InspectorGrid>
       {blendMenuSelection !== "pass-through" ? (

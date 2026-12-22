@@ -2,12 +2,12 @@
  * Part: badge
  *
  *   <span class="badge"
- *         data-variant="solid|soft|surface|outline"
+ *         [data-size="xs"] data-variant="solid|soft|surface|outline"
  *         [data-color="accent|gray|danger|warning|success|info"]
  *         [data-high-contrast] [data-radius] [data-dot]>
  *
- * Radix Themes' badge on the system's scale: xs, sm and md are 16, 20 and
- * 24px tall. Like Button, a variant decides how the nearest `data-color`
+ * Radix Themes' badge on the system's scale: xs and sm are 16 and 20px tall,
+ * and sm is the default. Like Button, a variant decides how the nearest `data-color`
  * applies. A dot is a 6px circle in the solid color, its label kept for
  * assistive technology.
  */
@@ -46,6 +46,13 @@
   button.badge:focus-visible {
     outline: var(--focus-ring-width) solid var(--line-focus);
     outline-offset: var(--focus-ring-offset);
+  }
+
+  .badge[data-size="xs"] {
+    height: var(--control-height-1);
+    padding: 0 var(--control-padding-x-1);
+    font-size: var(--font-size-0);
+    line-height: var(--line-height-0);
   }
 
   .badge svg {

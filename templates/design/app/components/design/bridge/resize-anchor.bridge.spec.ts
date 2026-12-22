@@ -109,8 +109,19 @@ it.each([
       const centerY = (before.top + before.bottom) / 2;
       await page.mouse.click(centerX, centerY);
       if (mode === "scale") {
-        await page.evaluate(() =>
-          window.postMessage({ type: "scale-tool-mode", enabled: true }, "*"),
+        await page.evaluate(
+          () =>
+            new Promise<void>((resolve) => {
+              window.addEventListener("message", function delivered(event) {
+                if (event.data?.type !== "scale-tool-mode") return;
+                window.removeEventListener("message", delivered);
+                resolve();
+              });
+              window.postMessage(
+                { type: "scale-tool-mode", enabled: true },
+                "*",
+              );
+            }),
         );
       }
       const west = handle.includes("w");

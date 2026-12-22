@@ -88,10 +88,11 @@ test.beforeEach(async ({ page }) => {
   await gotoEditor(page, designId);
 });
 
+// oracle-change: the Library tab is named Tokens now
 test("token file import continues after an oversized selection", async ({
   page,
 }) => {
-  await page.getByRole("tab", { name: "Library", exact: true }).click();
+  await page.getByRole("tab", { name: "Tokens", exact: true }).click();
   await page
     .getByRole("button", { name: "Import tokens", exact: true })
     .click();
@@ -132,7 +133,7 @@ test("token file import continues after an oversized selection", async ({
 test("DTCG JSON import updates the token list and shows success feedback", async ({
   page,
 }) => {
-  await page.getByRole("tab", { name: "Library", exact: true }).click();
+  await page.getByRole("tab", { name: "Tokens", exact: true }).click();
   await page
     .getByRole("button", { name: "Import tokens", exact: true })
     .click();
@@ -155,7 +156,13 @@ test("DTCG JSON import updates the token list and shows success feedback", async
   await expect(
     page.getByText("Imported 1 tokens", { exact: true }),
   ).toBeVisible();
+  // oracle-change: token rows are named by their CSS name and the swatch trigger sits in an aria-hidden slot, so the row and its imported value are asserted instead.
+  const row = page.getByRole("treeitem", {
+    name: "color-primary",
+    exact: true,
+  });
+  await expect(row).toBeVisible();
   await expect(
-    page.getByRole("button", { name: "Edit Color Primary", exact: true }),
-  ).toBeVisible();
+    row.getByRole("button", { name: "Value of color-primary", exact: true }),
+  ).toHaveText("#2563eb");
 });

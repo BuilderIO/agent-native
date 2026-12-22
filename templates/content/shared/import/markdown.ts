@@ -107,6 +107,41 @@ export interface MarkdownImportDraft {
   coverage:
     | { kind: "markdown"; visible: string[]; accounted: string[] }
     | { kind: "nfm"; source: string; accounted: string[] };
+  /**
+   * Which part of the file made each block of `doc`, so an edit to the page can
+   * be written back to the lines it came from. Only when the input asked for
+   * it, and null when the file wasn't read as plain Markdown or lost lines
+   * before it was read.
+   */
+  sourceMap: MarkdownSourceMap | null;
+}
+
+/** One top-level stretch of the body and the number of `doc` blocks it made. */
+export interface MarkdownSourceSpan {
+  /** Offsets into {@link MarkdownSourceMap.body}. */
+  start: number;
+  end: number;
+  /** A link definition, footnote, or HTML comment makes none. */
+  blocks: number;
+  /**
+   * It marks a footnote the file defines. The page shows the marker as text
+   * like `[1]`, so a rewrite would lose the footnote.
+   */
+  footnoteMarker: boolean;
+}
+
+export interface MarkdownSourceMap {
+  /**
+   * The body the spans index: the file after its frontmatter, without a byte
+   * order mark, with every line ending read as `\n`.
+   */
+  body: string;
+  /** In file order. The blocks they made come first in `doc`, in this order. */
+  spans: MarkdownSourceSpan[];
+  /** The first block a span made became the title, so it isn't in `doc`. */
+  titleTaken: boolean;
+  /** Blocks at the end of `doc` no span made: footnotes gathered there. */
+  trailingBlocks: number;
 }
 
 const FRONTMATTER_RE =
@@ -308,15 +343,16 @@ export interface ParseMarkdownImportInput {
   tablePadding: TablePaddingBudget;
   fallbackTitle?: string;
   asideCallouts?: boolean;
+  /** Fill in the draft's `sourceMap`, for writing page edits back to the file. */
+  sourceMap?: boolean;
   notes?: ReadonlyArray<{ kind: ImportNoteKind; sample?: string }>;
 }
 
 export function parseMarkdownImport(
   input: ParseMarkdownImportInput,
 ): MarkdownImportDraft {
-  const exported = splitMarkdownExportManifest(
-    input.text.replace(/^﻿/, "").replace(/\r\n?/g, "\n"),
-  );
+  const normalized = input.text.replace(/^﻿/, "").replace(/\r\n?/g, "\n");
+  const exported = splitMarkdownExportManifest(normalized);
   const text = exported.body;
   const notes = new ImportNoteBag();
   for (const note of input.notes ?? []) notes.add(note.kind, note.sample);
@@ -337,6 +373,7 @@ export function parseMarkdownImport(
   let blocks: PMNode[];
   let slots: ImportReferenceSlot[];
   let coverage: MarkdownImportDraft["coverage"];
+  let sourceMap: MarkdownSourceMap | null = null;
   if (dialect === "nfm") {
     const converted = convertNfm(
       input.sourcePath,
@@ -353,9 +390,10 @@ export function parseMarkdownImport(
       accounted: converted.dropped.map(visibleWikiText),
     };
   } else {
+    const source = dropDeepContainerLines(body, notes);
     const converter = new MarkdownConverter(
       input.sourcePath,
-      dropDeepContainerLines(body, notes),
+      source,
       notes,
       referencePrefix,
       input.tablePadding,
@@ -363,6 +401,21 @@ export function parseMarkdownImport(
     );
     blocks = converter.convert();
     slots = converter.slots;
+    // Offsets hold only for the file as written: an export's manifest and
+    // dropped lines both change the text the converter read.
+    if (
+      input.sourceMap &&
+      converter.spans &&
+      source === body &&
+      exported.body === normalized
+    ) {
+      sourceMap = {
+        body,
+        spans: converter.spans,
+        titleTaken: false,
+        trailingBlocks: converter.trailingBlocks,
+      };
+    }
     coverage = {
       kind: "markdown",
       visible: converter.visibleText(),
@@ -377,6 +430,7 @@ export function parseMarkdownImport(
     notes,
     bodyOwnsOpeningHeading(body, bodyField),
   );
+  if (sourceMap) sourceMap.titleTaken = title.heading !== null;
   return {
     sourceName: input.sourcePath,
     dialect,
@@ -397,6 +451,7 @@ export function parseMarkdownImport(
     slots,
     notes,
     coverage,
+    sourceMap,
   };
 }
 
@@ -770,6 +825,10 @@ class MarkdownConverter {
   >();
   private readonly footnotes = new Map<string, FootnoteDefinition>();
   private readonly footnoteNumbers = new Map<string, number>();
+  /** Where each top-level block came from; null when a node had no position. */
+  spans: MarkdownSourceSpan[] | null = null;
+  /** Footnote blocks `convert` put after the spans' blocks. */
+  trailingBlocks = 0;
   private depth = 0;
   private root: Root | null = null;
   private wiki: WikiStandIns | null = null;
@@ -810,9 +869,14 @@ class MarkdownConverter {
     });
     this.numberFootnotes(root);
 
-    const blocks = this.blocks(root.children);
+    const spans: SpanRecord[] = [];
+    const blocks = this.blocks(root.children, spans);
     const footnotes = this.footnoteSection();
     if (blocks[blocks.length - 1]?.type === "horizontalRule") footnotes.shift();
+    this.spans = sourceSpans(root.children, spans, (node) =>
+      this.marksFootnote(node),
+    );
+    this.trailingBlocks = footnotes.length;
     return [...blocks, ...footnotes];
   }
 
@@ -825,6 +889,19 @@ class MarkdownConverter {
     const texts = visibleTextOf(node);
     const wiki = this.wiki;
     return wiki ? texts.map((text) => wiki.visible(text)) : texts;
+  }
+
+  private marksFootnote(node: Nodes): boolean {
+    let found = false;
+    walk(node, (child) => {
+      if (
+        child.type === "footnoteReference" &&
+        this.footnoteNumbers.has(normalizeIdentifier(child.identifier))
+      ) {
+        found = true;
+      }
+    });
+    return found;
   }
 
   private numberFootnotes(root: Root) {
@@ -877,7 +954,11 @@ class MarkdownConverter {
     ];
   }
 
-  private blocks(source: readonly RootContent[]): PMNode[] {
+  /** `spans`, when given, gets the source nodes and block count of each step. */
+  private blocks(
+    source: readonly RootContent[],
+    spans?: SpanRecord[],
+  ): PMNode[] {
     // Every later pass over the page recurses per level, so blocks nested
     // past this are reported instead of overflowing the stack.
     if (this.depth >= MAX_BLOCK_NESTING) {
@@ -885,40 +966,60 @@ class MarkdownConverter {
     }
     this.depth += 1;
     try {
-      return this.blocksAtDepth(source);
+      return this.blocksAtDepth(source, spans);
     } finally {
       this.depth -= 1;
     }
   }
 
-  private blocksAtDepth(source: readonly RootContent[]): PMNode[] {
+  private blocksAtDepth(
+    source: readonly RootContent[],
+    spans?: SpanRecord[],
+  ): PMNode[] {
     const out: PMNode[] = [];
     const nodes = [...source];
-    for (let index = 0; index < nodes.length; index++) {
-      const node = nodes[index];
-      if (node.type === "html" && /^\s*<details\b/i.test(node.value)) {
-        const toggle = this.details(nodes, index);
-        out.push(toggle.node);
-        index = toggle.end;
-        // Text after `</details>` in the same HTML block is read as a block of
-        // its own, which may open another toggle.
-        if (toggle.after.trim()) {
-          nodes[index] = { type: "html", value: toggle.after };
-          index--;
-        }
-        continue;
-      }
-      if (this.asideCallouts && ASIDE_OPEN_RE.test(htmlSource(node) ?? "")) {
-        const callout = this.aside(nodes, index);
-        if (callout) {
-          out.push(callout.node);
-          index = callout.end;
-          continue;
-        }
-      }
-      pushAll(out, this.block(node));
+    let index = 0;
+    while (index < nodes.length) {
+      const made = out.length;
+      const step = this.blockStep(nodes, index, out);
+      if (spans) recordSpan(spans, index, step.last, out.length - made);
+      index = step.next;
     }
     return out;
+  }
+
+  /**
+   * Converts the node at `index`, with any later ones that close it, into
+   * `out`. `last` is the last node it read; `next` is the node to read next,
+   * which is `last` again when text after a toggle's end is left in it.
+   */
+  private blockStep(
+    nodes: RootContent[],
+    index: number,
+    out: PMNode[],
+  ): { last: number; next: number } {
+    const node = itemAt(nodes, index);
+    if (!node) return { last: index, next: index + 1 };
+    if (node.type === "html" && /^\s*<details\b/i.test(node.value)) {
+      const toggle = this.details(nodes, index);
+      out.push(toggle.node);
+      // Text after `</details>` in the same HTML block is read as a block of
+      // its own, which may open another toggle.
+      if (toggle.after.trim()) {
+        nodes[toggle.end] = { type: "html", value: toggle.after };
+        return { last: toggle.end, next: toggle.end };
+      }
+      return { last: toggle.end, next: toggle.end + 1 };
+    }
+    if (this.asideCallouts && ASIDE_OPEN_RE.test(htmlSource(node) ?? "")) {
+      const callout = this.aside(nodes, index);
+      if (callout) {
+        out.push(callout.node);
+        return { last: callout.end, next: callout.end + 1 };
+      }
+    }
+    pushAll(out, this.block(node));
+    return { last: index, next: index + 1 };
   }
 
   private block(node: RootContent): PMNode[] {
@@ -2454,6 +2555,53 @@ function takeLeadingEmoji(blocks: PMNode[]): string | null {
   if (content.length) blocks[0] = { ...first, content };
   else blocks.shift();
   return icon;
+}
+
+/** Top-level nodes `first` through `last` made `blocks` blocks. */
+interface SpanRecord {
+  first: number;
+  last: number;
+  blocks: number;
+}
+
+function itemAt<T>(items: readonly T[], index: number): T | undefined {
+  return items[index];
+}
+
+/** A step that reads a node an earlier one read joins that one's span. */
+function recordSpan(
+  spans: SpanRecord[],
+  first: number,
+  last: number,
+  blocks: number,
+) {
+  const previous = itemAt(spans, spans.length - 1);
+  if (previous && first <= previous.last) {
+    previous.last = Math.max(previous.last, last);
+    previous.blocks += blocks;
+  } else {
+    spans.push({ first, last, blocks });
+  }
+}
+
+function sourceSpans(
+  nodes: readonly RootContent[],
+  records: readonly SpanRecord[],
+  marksFootnote: (node: RootContent) => boolean,
+): MarkdownSourceSpan[] | null {
+  const spans: MarkdownSourceSpan[] = [];
+  for (const record of records) {
+    const start = itemAt(nodes, record.first)?.position?.start.offset;
+    const end = itemAt(nodes, record.last)?.position?.end.offset;
+    if (typeof start !== "number" || typeof end !== "number") return null;
+    let footnoteMarker = false;
+    for (let index = record.first; index <= record.last; index++) {
+      const node = itemAt(nodes, index);
+      if (record.blocks && node && marksFootnote(node)) footnoteMarker = true;
+    }
+    spans.push({ start, end, blocks: record.blocks, footnoteMarker });
+  }
+  return spans;
 }
 
 function htmlSource(node: RootContent | undefined): string | null {

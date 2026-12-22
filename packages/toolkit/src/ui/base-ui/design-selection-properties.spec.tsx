@@ -34,7 +34,7 @@ function mountSelection<Geometry extends DesignLayerGeometry>(
   lockedLayerIds?: ReadonlySet<string>,
   slots: Pick<
     DesignSelectionPropertiesProps<Geometry>,
-    "sections" | "renderPositionAction" | "sizeLimits"
+    "sections" | "renderPositionAction" | "sizeLimits" | "labels" | "locale"
   > = {},
 ) {
   const apply = vi.fn<DesignSelectionPropertiesProps<Geometry>["apply"]>();
@@ -70,6 +70,39 @@ function mountSelection<Geometry extends DesignLayerGeometry>(
   );
   return apply;
 }
+
+it("uses host labels and number formatting while preserving document enum values", async () => {
+  const apply = mountSelection(
+    [{ id: "layer", name: "Box", kind: "frame" }],
+    [{ ...first, width: 41.5 }],
+    undefined,
+    {
+      labels: {
+        widthPresets: "Breitenvorgaben",
+        dimensions: { width: "Breite" },
+        previewState: "Vorschau",
+        states: { Default: "Standard", Hover: "Darüber" },
+        paint: { add: "Füllung hinzufügen" },
+      },
+      locale: "de-DE",
+    },
+  );
+  expect(
+    screen.getByRole<HTMLInputElement>("textbox", { name: "Breite" }).value,
+  ).toBe("41,5");
+  expect(screen.getByRole("button", { name: "Breitenvorgaben" })).toBeDefined();
+  expect(
+    screen.getByRole("button", { name: "Füllung hinzufügen" }),
+  ).toBeDefined();
+  const state = screen.getByRole("combobox", { name: "Vorschau" });
+  expect(state.textContent).toContain("Standard");
+  fireEvent.click(state);
+  const option = await screen.findByRole("option", { name: "Darüber" });
+  fireEvent.pointerDown(option, { pointerType: "mouse", button: 0 });
+  fireEvent.click(option);
+  expect(apply).toHaveBeenCalledOnce();
+  expect(apply.mock.calls[0][0](first).state).toBe("Hover");
+});
 
 it("exposes mixed flip states and applies the next value to every selected layer", () => {
   const original = { ...first, componentId: "wordmark" };

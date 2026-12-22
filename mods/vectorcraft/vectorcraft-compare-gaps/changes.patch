@@ -1,0 +1,418 @@
+diff --git a/crates/ui-egui/src/addons.rs b/crates/ui-egui/src/addons.rs
+index 0145edccfd..3ba38fc868 100644
+--- a/crates/ui-egui/src/addons.rs
++++ b/crates/ui-egui/src/addons.rs
+@@ -3,6 +3,7 @@
+ pub mod arrange;
+ pub mod cleanup;
+ pub mod color;
++pub mod compare_gaps;
+ pub mod compounds;
+ pub mod contour;
+ pub mod cutting;
+@@ -26,6 +27,8 @@ use crate::menus::{Sep, sub};
+ /// The add-on panels' state, which lasts for the run and is not saved with a document.
+ #[derive(Default)]
+ pub(crate) struct Panels {
++    /// The gap Object › Align › Compare Gaps marked, until Escape or an edit.
++    pub compare_gaps: Option<compare_gaps::Marks>,
+     /// The last Artwork Cleanup scan, shown until the next.
+     pub cleanup: Option<cleanup::Results>,
+     /// The colour the Color Effects panel last picked.
+diff --git a/crates/ui-egui/src/addons/compare_gaps.rs b/crates/ui-egui/src/addons/compare_gaps.rs
+new file mode 100644
+index 0000000000..e3f5ae967e
+--- /dev/null
++++ b/crates/ui-egui/src/addons/compare_gaps.rs
+@@ -0,0 +1,312 @@
++//! Object › Align › Compare Gaps: a read-only check of the spacing between three or more selected
++//! objects. It sorts their bounds along the axis they are spread on, measures each gap between
++//! neighbours and marks the one whose size differs most from the typical gap. The mark is a band on
++//! the canvas with the gap and the typical size; it changes nothing in the document, and Escape, a
++//! new selection or an edit clears it.
++
++use serde_json::{Value, json};
++use vectorcraft_doc::NodeId;
++use vectorcraft_geom::{Point, Rect};
++use vectorcraft_tools::Overlay;
++
++use crate::VectorcraftApp;
++
++/// The command.
++pub const COMMAND: &str = "addon.align.compareGaps";
++
++/// A gap within this many document units of the typical one counts as the same.
++const TOLERANCE: f64 = 0.5;
++
++/// The fewest objects with a gap to compare: two gaps need three objects.
++const MIN_OBJECTS: usize = 3;
++
++/// The band's fill and the edge lines, RGB and RGBA.
++const BAND: [u8; 4] = [0xe8, 0x6a, 0x10, 0x80];
++const EDGE: [u8; 3] = [0xe8, 0x6a, 0x10];
++
++#[derive(Clone, Copy, Debug, PartialEq, Eq)]
++pub(crate) enum Axis {
++    Horizontal,
++    Vertical,
++}
++
++/// The space between two neighbours along the axis: `from` to `to`, `size` long (negative when they overlap).
++#[derive(Clone, Copy, Debug, PartialEq)]
++pub(crate) struct Gap {
++    /// Indices into the bounds given to [`analyze`].
++    pub before: usize,
++    pub after: usize,
++    pub from: f64,
++    pub to: f64,
++    pub size: f64,
++}
++
++#[derive(Clone, Debug, PartialEq)]
++pub(crate) struct Spacing {
++    pub axis: Axis,
++    /// In order along the axis.
++    pub gaps: Vec<Gap>,
++    /// The lower median of the gap sizes.
++    pub typical: f64,
++    /// How many gaps differ from the typical one by more than the tolerance.
++    pub differing: usize,
++    /// The index in `gaps` of the gap that differs most, if any differs.
++    pub outlier: Option<usize>,
++}
++
++/// The gaps between `bounds` along the axis they are spread on, and the outlier among them. None for fewer than
++/// three bounds. Equal spreads count as a row.
++pub(crate) fn analyze(bounds: &[Rect]) -> Option<Spacing> {
++    if bounds.len() < MIN_OBJECTS {
++        return None;
++    }
++    let spread = |centre: fn(&Rect) -> f64| {
++        let (lo, hi) = bounds.iter().map(centre).fold((f64::INFINITY, f64::NEG_INFINITY), |(lo, hi), c| (lo.min(c), hi.max(c)));
++        hi - lo
++    };
++    let axis = if spread(|r| r.center().y) > spread(|r| r.center().x) { Axis::Vertical } else { Axis::Horizontal };
++    let (lo, hi): (fn(&Rect) -> f64, fn(&Rect) -> f64) = match axis {
++        Axis::Horizontal => (|r| r.x0, |r| r.x1),
++        Axis::Vertical => (|r| r.y0, |r| r.y1),
++    };
++    let mut order: Vec<usize> = (0..bounds.len()).collect();
++    order.sort_by(|&a, &b| lo(&bounds[a]).total_cmp(&lo(&bounds[b])));
++    let gaps: Vec<Gap> = order
++        .windows(2)
++        .map(|pair| {
++            let (from, to) = (hi(&bounds[pair[0]]), lo(&bounds[pair[1]]));
++            Gap { before: pair[0], after: pair[1], from, to, size: to - from }
++        })
++        .collect();
++    let mut sizes: Vec<f64> = gaps.iter().map(|g| g.size).collect();
++    sizes.sort_by(f64::total_cmp);
++    let typical = sizes[(sizes.len() - 1) / 2];
++    let deviation = |g: &Gap| (g.size - typical).abs();
++    let differing = gaps.iter().filter(|g| deviation(g) > TOLERANCE).count();
++    let outlier = gaps
++        .iter()
++        .enumerate()
++        .filter(|(_, g)| deviation(g) > TOLERANCE)
++        .fold(None, |best: Option<(usize, f64)>, (i, g)| if best.is_none_or(|(_, d)| deviation(g) > d) { Some((i, deviation(g))) } else { best })
++        .map(|(i, _)| i);
++    Some(Spacing { axis, gaps, typical, differing, outlier })
++}
++
++/// What one run marked, kept until Escape, another selection or an edit of the document.
++pub(crate) struct Marks {
++    uid: u64,
++    revision: u64,
++    selection: Vec<NodeId>,
++    /// The band and its edge lines, in document space.
++    overlays: Vec<Overlay>,
++    pill: Pill,
++}
++
++/// The sizes' label: placed in screen terms, so it keeps its distance from the art at every zoom.
++struct Pill {
++    axis: Axis,
++    /// The middle of the gap along the axis, and the extent of the neighbours across it.
++    along: f64,
++    cross_lo: f64,
++    cross_hi: f64,
++    text: String,
++}
++
++/// The pill's size in screen points, about: the measure pill of the tool marks is not measured until painted.
++const PILL_HEIGHT: f64 = 18.0;
++const PILL_CHAR: f64 = 5.9;
++const PILL_PAD: f64 = 16.0;
++/// How far the tool marks paint a measure pill from its point, in screen points.
++const PILL_SHIFT: f64 = 14.0;
++/// Space between the pill and the art, in screen points.
++const PILL_MARGIN: f64 = 6.0;
++
++impl Pill {
++    /// The point to give [`Overlay::Measure`] at `zoom` so the pill sits above a row's band, or beside a column's.
++    fn point(&self, zoom: f64) -> Point {
++        let width = self.text.chars().count() as f64 * PILL_CHAR + PILL_PAD;
++        let (x, y) = match self.axis {
++            Axis::Horizontal => (self.along * zoom - width / 2.0, self.cross_lo * zoom - PILL_MARGIN - PILL_HEIGHT),
++            Axis::Vertical => (self.cross_hi * zoom + PILL_MARGIN, self.along * zoom - PILL_HEIGHT / 2.0),
++        };
++        Point::new((x - PILL_SHIFT) / zoom, (y - PILL_SHIFT) / zoom)
++    }
++}
++
++/// `v` points as the document's unit shows it, without trailing zeros.
++fn length(v: f64, unit: vectorcraft_doc::Unit) -> String {
++    let text = format!("{:.2}", v / unit.points());
++    format!("{} {}", text.trim_end_matches('0').trim_end_matches('.'), unit.suffix())
++}
++
++/// The band and edge lines of `gap`, spanning both neighbours' extent across the axis, and the pill with the sizes.
++fn overlays(spacing: &Spacing, gap: &Gap, bounds: &[Rect], unit: vectorcraft_doc::Unit) -> (Vec<Overlay>, Pill) {
++    let (a, b) = (bounds[gap.before], bounds[gap.after]);
++    let (cross_lo, cross_hi, point): (f64, f64, fn(f64, f64) -> Point) = match spacing.axis {
++        Axis::Horizontal => (a.y0.min(b.y0), a.y1.max(b.y1), |along, across| Point::new(along, across)),
++        Axis::Vertical => (a.x0.min(b.x0), a.x1.max(b.x1), |along, across| Point::new(across, along)),
++    };
++    let (from, to) = (gap.from.min(gap.to), gap.from.max(gap.to));
++    let text =
++        crate::i18n::fmt(&tl!("Gap {gap}, typical {typical}"), &[("gap", &length(gap.size, unit)), ("typical", &length(spacing.typical, unit))]);
++    let band = vec![
++        Overlay::Highlight { quad: [point(from, cross_lo), point(to, cross_lo), point(to, cross_hi), point(from, cross_hi)], color: BAND },
++        Overlay::Line { a: point(from, cross_lo), b: point(from, cross_hi), color: EDGE, dashed: false },
++        Overlay::Line { a: point(to, cross_lo), b: point(to, cross_hi), color: EDGE, dashed: false },
++    ];
++    (band, Pill { axis: spacing.axis, along: (from + to) / 2.0, cross_lo, cross_hi, text })
++}
++
++/// Compares the gaps of the selection and marks the outlier. A selection of fewer than three objects is an error
++/// that the status bar shows.
++pub(crate) fn run(app: &mut VectorcraftApp) -> Result<Value, String> {
++    let st = app.session.active().ok_or_else(|| "no document".to_string())?;
++    let (uid, revision, selection) = (st.uid, st.revision, st.selection.objects.clone());
++    let unit = st.doc.units;
++    let bounds: Vec<Rect> = selection
++        .iter()
++        .filter_map(|id| st.doc.node(*id))
++        .filter(|n| !n.is_guide())
++        .filter_map(|n| n.visual_bounds())
++        .filter(|r| r.x0.is_finite() && r.y0.is_finite() && r.x1.is_finite() && r.y1.is_finite())
++        .collect();
++    app.addon_panels.compare_gaps = None;
++    let Some(spacing) = analyze(&bounds) else {
++        let message = tl!("Select three or more objects").to_string();
++        app.status(message.clone());
++        return Err(message);
++    };
++    let axis = if spacing.axis == Axis::Horizontal { "horizontal" } else { "vertical" };
++    let sizes: Vec<f64> = spacing.gaps.iter().map(|g| g.size).collect();
++    let typical = length(spacing.typical, unit);
++    let Some(i) = spacing.outlier else {
++        app.status(crate::i18n::fmt(&tl!("Gaps are even: {typical}"), &[("typical", &typical)]));
++        return Ok(json!({"axis": axis, "gaps": sizes, "typical": spacing.typical, "differing": 0, "outlier": null}));
++    };
++    let gap = spacing.gaps[i];
++    let template = if spacing.differing == 1 {
++        tl!("Gap {n} of {total} is {gap}; typical is {typical}")
++    } else {
++        tl!("Gap {n} of {total} differs most: {gap}; typical is {typical}, {count} gaps differ")
++    };
++    app.status(crate::i18n::fmt(
++        &template,
++        &[
++            ("n", &(i + 1).to_string()),
++            ("total", &spacing.gaps.len().to_string()),
++            ("gap", &length(gap.size, unit)),
++            ("typical", &typical),
++            ("count", &spacing.differing.to_string()),
++        ],
++    ));
++    let (overlays, pill) = overlays(&spacing, &gap, &bounds, unit);
++    app.addon_panels.compare_gaps = Some(Marks { uid, revision, selection, overlays, pill });
++    Ok(json!({"axis": axis, "gaps": sizes, "typical": spacing.typical, "differing": spacing.differing, "outlier": {"index": i, "size": gap.size}}))
++}
++
++/// The marks to draw: none while off, and dropped once the document, its selection or its content is not the one
++/// they were measured on.
++pub(crate) fn marks(app: &mut VectorcraftApp, zoom: f64) -> Vec<Overlay> {
++    let Some(marks) = &app.addon_panels.compare_gaps else { return vec![] };
++    if app.session.active().is_some_and(|st| st.uid == marks.uid && st.revision == marks.revision && st.selection.objects == marks.selection) {
++        let mut shown = marks.overlays.clone();
++        if zoom.is_finite() && zoom > 0.0 {
++            shown.push(Overlay::Measure { p: marks.pill.point(zoom), text: marks.pill.text.clone() });
++        }
++        return shown;
++    }
++    app.addon_panels.compare_gaps = None;
++    vec![]
++}
++
++/// Escape: clears the marks; whether there were any.
++pub(crate) fn clear(app: &mut VectorcraftApp) -> bool {
++    app.addon_panels.compare_gaps.take().is_some()
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    fn row(xs: &[f64]) -> Vec<Rect> {
++        xs.iter().map(|x| Rect::new(*x, 0.0, x + 10.0, 10.0)).collect()
++    }
++
++    #[test]
++    fn a_wider_gap_in_a_row_is_the_outlier() {
++        let s = analyze(&row(&[0.0, 20.0, 40.0, 80.0, 100.0, 120.0])).unwrap();
++        assert_eq!(s.axis, Axis::Horizontal);
++        assert_eq!(s.gaps.len(), 5);
++        assert_eq!(s.differing, 1);
++        let g = s.gaps[s.outlier.unwrap()];
++        assert!(g.size > s.typical);
++        assert_eq!((g.from, g.to), (50.0, 80.0));
++    }
++
++    #[test]
++    fn even_gaps_mark_nothing() {
++        let s = analyze(&row(&[0.0, 20.0, 40.0, 60.0])).unwrap();
++        assert_eq!((s.differing, s.outlier), (0, None));
++    }
++
++    #[test]
++    fn a_difference_within_the_tolerance_is_even() {
++        let s = analyze(&row(&[0.0, 20.0, 40.3, 60.0])).unwrap();
++        assert_eq!(s.outlier, None);
++    }
++
++    #[test]
++    fn a_column_is_measured_vertically_whatever_the_order_given() {
++        let rects: Vec<Rect> = [60.0, 0.0, 30.0, 150.0].iter().map(|y| Rect::new(5.0, *y, 15.0, y + 10.0)).collect();
++        let s = analyze(&rects).unwrap();
++        assert_eq!(s.axis, Axis::Vertical);
++        let g = s.gaps[s.outlier.unwrap()];
++        assert_eq!((g.before, g.after), (0, 3));
++    }
++
++    #[test]
++    fn the_gap_that_differs_most_wins_and_the_rest_are_counted() {
++        let s = analyze(&row(&[0.0, 20.0, 40.0, 70.0, 130.0])).unwrap();
++        assert_eq!(s.differing, 2);
++        assert_eq!(s.gaps[s.outlier.unwrap()].size, 50.0);
++    }
++
++    #[test]
++    fn two_gaps_that_differ_flag_the_looser_one() {
++        let s = analyze(&row(&[0.0, 20.0, 60.0])).unwrap();
++        assert_eq!(s.gaps[s.outlier.unwrap()].size, 30.0);
++    }
++
++    #[test]
++    fn an_overlap_is_a_negative_gap() {
++        let s = analyze(&row(&[0.0, 20.0, 25.0, 45.0])).unwrap();
++        assert_eq!(s.gaps[s.outlier.unwrap()].size, -5.0);
++    }
++
++    #[test]
++    fn the_pill_stays_above_a_row_at_any_zoom() {
++        let pill = Pill { axis: Axis::Horizontal, along: 100.0, cross_lo: 50.0, cross_hi: 90.0, text: "Gap 72 px, typical 24 px".into() };
++        for zoom in [0.25, 1.0, 8.0] {
++            let p = pill.point(zoom);
++            let top_left = (p.y * zoom + PILL_SHIFT, p.x * zoom + PILL_SHIFT);
++            assert!(top_left.0 + PILL_HEIGHT <= pill.cross_lo * zoom, "zoom {zoom}");
++        }
++    }
++
++    #[test]
++    fn fewer_than_three_objects_has_nothing_to_compare() {
++        assert!(analyze(&row(&[0.0, 20.0])).is_none());
++        assert!(analyze(&[]).is_none());
++    }
++
++    #[test]
++    fn the_marks_span_both_neighbours_across_the_axis() {
++        let mut rects = row(&[0.0, 20.0, 40.0, 80.0]);
++        rects[3] = Rect::new(80.0, -5.0, 90.0, 20.0);
++        let s = analyze(&rects).unwrap();
++        let (o, _) = overlays(&s, &s.gaps[s.outlier.unwrap()], &rects, vectorcraft_doc::Unit::Pixels);
++        let Overlay::Highlight { quad, .. } = &o[0] else { panic!("band first") };
++        assert_eq!((quad[0].x, quad[1].x), (50.0, 80.0));
++        assert_eq!((quad[0].y, quad[2].y), (-5.0, 20.0));
++    }
++}
+diff --git a/crates/ui-egui/src/canvas/tool_adapter.rs b/crates/ui-egui/src/canvas/tool_adapter.rs
+index 068679ff6c..3d353c8f75 100644
+--- a/crates/ui-egui/src/canvas/tool_adapter.rs
++++ b/crates/ui-egui/src/canvas/tool_adapter.rs
+@@ -819,6 +819,7 @@ fn show_overlays(app: &mut VectorcraftApp, ui: &mut Ui, pass: &ToolPass, view_in
+     let mut extra = crate::dialogs::live_paint_gaps::overlays(app);
+     // Rearrange waiting for its click shows where its artboards go.
+     extra.extend(crate::dialogs::rearrange_artboards::placement_overlays(app));
++    extra.extend(crate::addons::compare_gaps::marks(app, space.view.zoom));
+     if app.ui.view.edges && !revolve {
+         if app.ui.view.text_threads {
+             extra.extend(super::marks::thread_overlays(app, space.view.zoom));
+diff --git a/crates/ui-egui/src/menus/run.rs b/crates/ui-egui/src/menus/run.rs
+index 5a1d35f572..f69c3ef832 100644
+--- a/crates/ui-egui/src/menus/run.rs
++++ b/crates/ui-egui/src/menus/run.rs
+@@ -832,6 +832,7 @@ fn run_ui_part6(app: &mut VectorcraftApp, id: &str, p: &Value) -> Option<Result<
+         crate::addons::pathtools::corner::COMMAND => crate::addons::pathtools::corner::open(app),
+         crate::addons::pathtools::shared_edge::COMMAND => crate::addons::pathtools::shared_edge::open(app),
+         crate::addons::arrange::ZOOM => crate::addons::arrange::zoom(app),
++        crate::addons::compare_gaps::COMMAND => crate::addons::compare_gaps::run(app),
+         crate::addons::select::link_status::COMMAND => crate::addons::select::link_status::run(app, p),
+         crate::addons::document::SAVE_COPY => crate::addons::document::save_copy(app, p),
+         crate::addons::document::EXPORT_ALL => crate::addons::document::export_all(app, p),
+diff --git a/crates/ui-egui/src/menus/state.rs b/crates/ui-egui/src/menus/state.rs
+index 193a8432a7..bdceec4337 100644
+--- a/crates/ui-egui/src/menus/state.rs
++++ b/crates/ui-egui/src/menus/state.rs
+@@ -379,6 +379,7 @@ fn ui_enabled(app: &VectorcraftApp, id: &str) -> bool {
+         | "view.actualSize"
+         | "view.outline"
+         | "view.rotate" => app.session.active().is_some(),
++        crate::addons::compare_gaps::COMMAND => app.session.active().is_some(),
+         "view.rotateToSelection" | crate::addons::arrange::ZOOM => app.session.active().is_some_and(|d| !d.selection.objects.is_empty()),
+         id if id.starts_with("file.openRecent") => recent_slot(app, id).is_some(),
+         "file.clearRecent" => !app.ui.recent_files.is_empty(),
+diff --git a/crates/ui-egui/src/menus/tree.rs b/crates/ui-egui/src/menus/tree.rs
+index b086d8407a..4abf37e3ba 100644
+--- a/crates/ui-egui/src/menus/tree.rs
++++ b/crates/ui-egui/src/menus/tree.rs
+@@ -210,6 +210,8 @@ fn built_in_tree(english_names: bool, listed: &Listed) -> Vec<(&'static str, Vec
+                         c("Align to Selection", "align.toSelection"),
+                         c("Align to Key Object", "align.toKeyObject"),
+                         c("Align to Artboard", "align.toArtboard"),
++                        Sep,
++                        c("Compare Gaps", crate::addons::compare_gaps::COMMAND),
+                     ],
+                 ),
+                 // The Align panel's Distribute Objects and Distribute Spacing buttons: each item runs
+diff --git a/crates/ui-egui/src/menus/ui_commands.rs b/crates/ui-egui/src/menus/ui_commands.rs
+index b23c8808c4..140df6efbe 100644
+--- a/crates/ui-egui/src/menus/ui_commands.rs
++++ b/crates/ui-egui/src/menus/ui_commands.rs
+@@ -1,5 +1,11 @@
+ /// UI-level commands: (id, label, shortcut, params doc).
+ pub const UI_COMMANDS: &[(&str, &str, &str, &str)] = &[
++    (
++        crate::addons::compare_gaps::COMMAND,
++        "Compare Gaps",
++        "",
++        "{} Object › Align › Compare Gaps: with three or more objects selected, sort their bounds along the axis they are spread on, measure each gap between neighbours and mark the one gap that differs most from the typical (lower median) gap by more than 0.5 document units, as a band on the canvas with its size and the typical size; changes nothing in the document and not the selection, and Escape, another selection or an edit clears the mark → {axis: horizontal|vertical, gaps: [sizes in points], typical, differing, outlier: {index, size}|null}; an error with fewer than three objects",
++    ),
+     (
+         crate::addons::pathtools::corner::COMMAND,
+         "Corner Tool",
+diff --git a/crates/ui-egui/src/shortcuts.rs b/crates/ui-egui/src/shortcuts.rs
+index 997a738bbe..e0007024bc 100644
+--- a/crates/ui-egui/src/shortcuts.rs
++++ b/crates/ui-egui/src/shortcuts.rs
+@@ -186,6 +186,9 @@ pub(crate) fn escape(app: &mut VectorcraftApp, ctx: &egui::Context) {
+         crate::canvas::apply_requests(app, r);
+         return;
+     }
++    if crate::addons::compare_gaps::clear(app) {
++        return;
++    }
+     escape_ends_one_thing(app, ctx);
+ }
+ 

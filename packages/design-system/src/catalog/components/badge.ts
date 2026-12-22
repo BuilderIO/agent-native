@@ -1,12 +1,15 @@
 import {
+  BADGE_SIZES,
   booleanProp,
   colorProp,
   highContrastProp,
   radiusProp,
+  sizeProp,
   variantProp,
 } from "../props.js";
 
 export const badgeProps = {
+  size: sizeProp(BADGE_SIZES, "sm", "Badge height"),
   variant: variantProp(["solid", "soft", "surface", "outline"], "soft"),
   color: colorProp,
   highContrast: highContrastProp,

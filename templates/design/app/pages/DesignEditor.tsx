@@ -1,3 +1,6 @@
+import { useActionQuery } from "@agent-native/core/client/hooks";
+import type { AppEventProperties } from "@shared/app-events";
+import { useMemo } from "react";
 import { useParams } from "react-router";
 
 import { useCanvasImagesReady } from "@/components/design/design-canvas/canvas-image-sources";
@@ -7,10 +10,21 @@ import {
 } from "@/components/design/design-canvas/linked-stylesheets";
 import { DesignBootingContext } from "@/components/design/DesignBootingContext";
 import { DesignEditorLoading } from "@/components/design/DesignEditorLoading";
+import { sourceChipLabel } from "@/components/design/edit-panel/code-section";
+import { useBlockPagePinchZoom } from "@/hooks/use-block-page-pinch-zoom";
 import { useContainHorizontalOverscroll } from "@/hooks/use-contain-horizontal-overscroll";
 import { useSelectAllOnFocus } from "@/hooks/use-select-all-on-focus";
+import { trackAppEventRelay } from "@/lib/app-events";
+import {
+  FramePinRunIdsContext,
+  FramePinSourcesContext,
+} from "@/lib/frame-pin-sources";
 import { ReviewAgentProvider } from "@/lib/review-agent/review-agent-context";
 import { useReviewAgentRequests } from "@/lib/review-agent/use-review-agent-requests";
+import {
+  ReviewCommentEventContext,
+  type ReportReviewComment,
+} from "@/lib/review-comment-events";
 
 import { AgentChatContextBookkeeping } from "./design-editor/agent-chat-context-bookkeeping";
 import { useDesignAgentSelect } from "./design-editor/design-agent-select";
@@ -37,11 +51,19 @@ import { useEditorScreenRendering } from "./design-editor/domains/use-editor-scr
 import { useEditorSelectionAndStyles } from "./design-editor/domains/use-editor-selection-and-styles";
 import { useEditorSourceAndSync } from "./design-editor/domains/use-editor-source-and-sync";
 import { useEditorToolsAndVectors } from "./design-editor/domains/use-editor-tools-and-vectors";
+import { useSelectionSourceChip } from "./design-editor/effects/selection-source-chip";
+import { useAppEvents } from "./design-editor/use-app-events";
 import { useEditorPreviewCache } from "./design-editor/use-editor-preview-cache";
+import { useLivePatches } from "./design-editor/use-live-patches";
+import { usePendingChanges } from "./design-editor/use-pending-changes";
+
+const NO_FRAME_ELEMENTS = {};
+const NO_FRAME_RUN_IDS = {};
 
 export default function DesignEditorRoute() {
   const { id } = useParams<{ id: string }>();
   useContainHorizontalOverscroll();
+  useBlockPagePinchZoom();
   useSelectAllOnFocus();
   return <DesignEditor key={id ?? "missing-design"} />;
 }
@@ -226,7 +248,6 @@ function DesignEditor() {
     editorToolsAndVectors,
     editorSelectionAndStyles,
     editorClipboard,
-    editorEditCommands,
     editorLayerModels,
   });
   const editorLayerActions = useEditorLayerActions({
@@ -244,6 +265,7 @@ function DesignEditor() {
     editorLayoutAndStructure,
     editorEditCommands,
     editorLayerModels,
+    editorModes,
   });
   const editorSourceAndSync = useEditorSourceAndSync({
     editorCore,
@@ -292,6 +314,52 @@ function DesignEditor() {
     editorFilesAndSaving.files,
   );
   const canvasImagesReady = useCanvasImagesReady();
+  const pendingChanges = usePendingChanges({
+    designId: editorCore.id,
+    enabled: editorLiveEditsAndPresence.anStudioEnabled,
+    files: editorFilesAndSaving.files,
+    activeContent: editorCanvasAndScreens.activeContent,
+    getScreenContent: editorCanvasAndScreens.getScreenContent,
+    applyFileContentUpdate: editorContentAndComponents.applyFileContentUpdate,
+  });
+  useAppEvents(editorLiveEditsAndPresence.anStudioEnabled, pendingChanges);
+  const appFramePreview = useLivePatches({
+    designId: editorCore.id ?? "",
+    enabled: editorLiveEditsAndPresence.anStudioEnabled,
+    files: editorFilesAndSaving.files,
+    changes: pendingChanges.changes,
+    elementsByFrame: pendingChanges.elementsByFrame,
+    captureByFrame: pendingChanges.captureByFrame,
+    liveRoutePaths: editorCore.liveRoutePathsByScreenId,
+  });
+  const sourceChipScreenId =
+    editorLiveEditsAndPresence.anStudioEnabled &&
+    editorLiveEditsAndPresence.fullAppBuildingEnabled &&
+    editorCore.mode === "edit"
+      ? (editorActiveScreenAndGeometry.activeFile?.id ?? null)
+      : null;
+  const sourceChipNodeId = editorCore.selectedElement?.sourceId;
+  const sourceChipAnchor =
+    sourceChipScreenId && sourceChipNodeId
+      ? pendingChanges.anchorOf(sourceChipScreenId, sourceChipNodeId)
+      : null;
+  useSelectionSourceChip({
+    screenId: sourceChipScreenId,
+    label: sourceChipAnchor ? sourceChipLabel(sourceChipAnchor) : null,
+  });
+  const { data: designRole } = useActionQuery<{
+    role: AppEventProperties["app_review_commented"]["role"] | null;
+  }>(
+    "get-design-role",
+    { designId: editorCore.id ?? "" },
+    { enabled: editorLiveEditsAndPresence.anStudioEnabled && !!editorCore.id },
+  );
+  const reportReviewComment = useMemo<ReportReviewComment | null>(() => {
+    const role = designRole?.role;
+    if (!editorLiveEditsAndPresence.anStudioEnabled || !role) return null;
+    return (surface) =>
+      trackAppEventRelay("app_review_commented", { role, surface });
+  }, [designRole?.role, editorLiveEditsAndPresence.anStudioEnabled]);
   const boot = useDesignEditorBoot({
     designLoading: editorGenerationAndAccess.designLoading,
     canvasImagesReady,
@@ -310,6 +378,8 @@ function DesignEditor() {
   const view = useDesignEditorView({
     canvasImagesReady,
     bootLoading: boot.loading,
+    pendingChanges,
+    appFramePreview,
     editorCore,
     editorHistory,
     editorGenerationAndAccess,
@@ -344,7 +414,17 @@ function DesignEditor() {
         <ReviewAgentProvider
           controller={reviewAgent.enabled ? reviewAgent : null}
         >
-          {view}
+          <FramePinSourcesContext.Provider
+            value={pendingChanges.elementsByFrame ?? NO_FRAME_ELEMENTS}
+          >
+            <FramePinRunIdsContext.Provider
+              value={pendingChanges.captureRunIdByFrame ?? NO_FRAME_RUN_IDS}
+            >
+              <ReviewCommentEventContext.Provider value={reportReviewComment}>
+                {view}
+              </ReviewCommentEventContext.Provider>
+            </FramePinRunIdsContext.Provider>
+          </FramePinSourcesContext.Provider>
         </ReviewAgentProvider>
       </DesignBootingContext.Provider>
       {boot.screenUp ? (

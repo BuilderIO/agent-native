@@ -393,13 +393,15 @@ describe("agent-native skills", () => {
           path.join(codexHome, "skills", "rewind", "SKILL.md"),
           "utf-8",
         ),
-      ).toContain("ask permission\n   before opening or downloading anything");
+      ).toContain("an existing standalone Clips Desktop");
       expect(
         fs.readFileSync(
           path.join(codexHome, "skills", "rewind", "SKILL.md"),
           "utf-8",
         ),
-      ).toContain("https://clips.agent-native.com/download");
+      ).toContain(
+        "If the standalone app is absent, report that setup is unavailable",
+      );
       const config = fs.readFileSync(
         path.join(codexHome, "config.toml"),
         "utf-8",
@@ -577,7 +579,7 @@ describe("agent-native skills", () => {
           { baseDir: root },
         ),
       ).rejects.toThrow(
-        /https:\/\/clips\.agent-native\.com\/download.*was not installed or enabled automatically/,
+        /Rewind setup requires an existing standalone Clips Desktop installation/,
       );
 
       expect(
@@ -625,7 +627,7 @@ describe("agent-native skills", () => {
           { baseDir: root, telemetry },
         ),
       ).rejects.toThrow(
-        /https:\/\/clips\.agent-native\.com\/download.*was not installed or enabled automatically/,
+        /Rewind setup requires an existing standalone Clips Desktop installation/,
       );
       await expect(
         runSkills(
@@ -642,7 +644,7 @@ describe("agent-native skills", () => {
           { baseDir: root, telemetry },
         ),
       ).rejects.toThrow(
-        /https:\/\/clips\.agent-native\.com\/download.*was not installed or enabled automatically/,
+        /Rewind setup requires an existing standalone Clips Desktop installation/,
       );
 
       expect(telemetry.track).not.toHaveBeenCalled();
@@ -1734,6 +1736,15 @@ describe("agent-native skills", () => {
     expect(result.id).toBe("design");
     expect(result.skillNames).toEqual(["design-exploration"]);
     const skillDir = path.join(root, ".agents", "skills", "design-exploration");
+    const guide = fs.readFileSync(path.join(skillDir, "SKILL.md"), "utf8");
+    for (const name of [
+      "start-design-task",
+      "get-design-style",
+      "take-design-screenshot",
+      "targetNodeIds",
+    ]) {
+      expect(guide).toContain(name);
+    }
     expect(result.written).toContain(skillDir);
     expect(fs.existsSync(path.join(skillDir, "SKILL.md"))).toBe(true);
     expect(result.mcpUrl).toBe("https://design.agent-native.com/mcp");
@@ -2305,9 +2316,11 @@ describe("agent-native skills", () => {
         "utf8",
       ),
     ).toContain("`/an slides`");
-    expect(
-      fs.readFileSync(path.join(root, ".claude", "commands", "an.md"), "utf8"),
-    ).toContain("call `open_app` with app `slides`");
+    for (const command of ["an", "agent-native"]) {
+      const file = path.join(root, ".claude", "commands", `${command}.md`);
+      expect(result.written).toContain(file);
+      expect(fs.readFileSync(file, "utf8")).toContain("Use the an skill");
+    }
     expect(
       JSON.parse(fs.readFileSync(path.join(root, ".mcp.json"), "utf8"))
         .mcpServers["agent-native-dispatch"].url,

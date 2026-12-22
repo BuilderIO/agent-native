@@ -99,10 +99,10 @@ describe("DesignLibraryPage", () => {
     expect(mocks.params[0]).toMatchObject({ archived: false });
     const items = await openMenu();
     expect(items.map((item) => item.textContent)).toEqual([
-      "home.open",
-      "home.copyLink",
+      "home.open↩",
+      "home.copyLinkCtrl+C",
       "home.archiveDesign",
-      "home.delete",
+      "home.delete…⌦",
     ]);
     await act(async () => (items[2] as HTMLElement).click());
     expect(mocks.archive).toHaveBeenCalledWith("d-1");
@@ -113,13 +113,52 @@ describe("DesignLibraryPage", () => {
     expect(mocks.params[0]).toMatchObject({ archived: true });
     const items = await openMenu();
     expect(items.map((item) => item.textContent)).toEqual([
-      "home.open",
-      "home.copyLink",
+      "home.open↩",
+      "home.copyLinkCtrl+C",
       "home.restoreDesign",
-      "home.delete",
+      "home.delete…⌦",
     ]);
     await act(async () => (items[2] as HTMLElement).click());
     expect(mocks.restore).toHaveBeenCalledWith("d-1");
+  });
+
+  it("asks before deleting selected files and leaves them intact on cancel", async () => {
+    mocks.designs.push({ id: "d-2", title: "Details" });
+    await render(false);
+    const press = async (key: string, ctrlKey = false) => {
+      await act(async () => {
+        card().dispatchEvent(
+          new KeyboardEvent("keydown", {
+            key,
+            ctrlKey,
+            bubbles: true,
+            cancelable: true,
+          }),
+        );
+      });
+    };
+    await press("a", true);
+    expect(host.querySelectorAll('[aria-selected="true"]')).toHaveLength(2);
+    vi.useFakeTimers();
+    try {
+      await press("Delete");
+      await act(async () => {
+        vi.advanceTimersByTime(0);
+      });
+    } finally {
+      vi.useRealTimers();
+    }
+    const dialog = document.querySelector('[role="alertdialog"]');
+    expect(dialog?.textContent).toContain("home.deleteDesignsTitle");
+    await act(async () => {
+      const cancel = Array.from(dialog?.querySelectorAll("button") ?? []).find(
+        (el) => el.textContent === "home.cancel",
+      );
+      if (!cancel) throw new Error("Missing cancel button");
+      cancel.click();
+    });
+    expect(host.querySelectorAll('[role="option"]')).toHaveLength(2);
+    expect(mocks.archive).not.toHaveBeenCalled();
   });
 
   it("selects on click, opens on double click and Enter", async () => {

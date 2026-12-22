@@ -24,6 +24,27 @@ export type OffboardMemberResult = {
   revokedSessions: number;
 };
 
+export type OffboardPrepareHook = (input: {
+  email: string;
+  transferTo: string;
+  orgId: string | null;
+}) => Promise<void>;
+
+const prepareHooks = new Set<OffboardPrepareHook>();
+
+/**
+ * Runs before offboarding starts, for work outside the database such as an
+ * external account. Throwing refuses the offboard.
+ */
+export function registerOffboardPrepareHook(
+  hook: OffboardPrepareHook,
+): () => void {
+  prepareHooks.add(hook);
+  return () => {
+    prepareHooks.delete(hook);
+  };
+}
+
 const quote = (identifier: string) => `"${identifier.replaceAll('"', '""')}"`;
 
 const ATTRIBUTION_COLUMNS = new Set([
@@ -53,6 +74,7 @@ function offboardAction(
     entry.table === "user" ||
     entry.mode === "group-json" ||
     entry.mode === "unsupported-oauth" ||
+    entry.mode === "subject" ||
     entry.table === "org_members" ||
     entry.table === "app_member_roles" ||
     entry.table === "workspace_connection_grants"
@@ -92,6 +114,12 @@ export async function offboardMember(
     throw new Error("Deactivating a member requires an organization");
 
   await ensureAuditTables();
+  for (const hook of prepareHooks)
+    await hook({
+      email: oldEmail,
+      transferTo,
+      orgId: options.orgId?.trim() || null,
+    });
 
   const run = async (tx: DbExec): Promise<OffboardMemberResult> => {
     const orgId = options.orgId?.trim() || null;
@@ -411,6 +439,24 @@ export async function offboardMember(
         ],
       });
     }
+    const hasSecrets = tableColumns.has("app_secrets");
+    const hasSubjects = tableColumns.has("identity_subjects");
+    if (revokeSessions && hasSecrets)
+      await tx.execute({
+        sql: `DELETE FROM app_secrets WHERE scope = 'user' AND LOWER(scope_id) = ?`,
+        args: [oldEmail],
+      });
+    if (revokeSessions && hasSecrets && hasSubjects)
+      await tx.execute({
+        sql: `DELETE FROM app_secrets WHERE scope = 'user'
+                AND scope_id IN (SELECT subject_id FROM identity_subjects WHERE email = ?)`,
+        args: [oldEmail],
+      });
+    if (revokeSessions && hasSubjects)
+      await tx.execute({
+        sql: `DELETE FROM identity_subjects WHERE email = ?`,
+        args: [oldEmail],
+      });
     const memberships = await tx.execute({
       sql: `DELETE FROM org_members WHERE LOWER(email) = ?${
         orgId ? " AND org_id = ?" : ""

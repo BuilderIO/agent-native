@@ -134,6 +134,32 @@ describe("getDesktopDownloadManifest", () => {
     });
   });
 
+  it("marks the saved manifest stale across a failed refresh until recovery", async () => {
+    vi.useFakeTimers();
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce(
+        jsonResponse([release("v1.0.0", "2026-01-01T00:00:00Z")]),
+      )
+      .mockRejectedValueOnce(new Error("offline"))
+      .mockResolvedValueOnce(
+        jsonResponse([release("v1.1.0", "2026-01-01T00:06:00Z")]),
+      );
+    vi.stubGlobal("fetch", fetchMock);
+    await getDesktopDownloadManifest();
+    vi.advanceTimersByTime(360000);
+    for (let i = 0; i < 2; i++) {
+      await expect(getDesktopDownloadManifest()).resolves.toMatchObject({
+        version: "1.0.0",
+        stale: true,
+      });
+      await flushPromises();
+    }
+    const current = await getDesktopDownloadManifest();
+    expect(current.version).toBe("1.1.0");
+    expect(current.stale).toBeUndefined();
+  });
+
   it("keeps Nightly releases out of production and serves them separately", async () => {
     vi.stubGlobal(
       "fetch",

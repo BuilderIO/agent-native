@@ -142,6 +142,16 @@ describe("editor chrome frame name labels", () => {
     try {
       await page.setContent(content);
       await page.evaluate(() => {
+        Object.assign(window, {
+          __anEditorBridgeThemeVars: {
+            "--canvas-field-background": "rgb(12, 34, 56)",
+            "--canvas-field-foreground": "rgb(231, 205, 189)",
+          },
+        });
+        document.documentElement.style.setProperty(
+          "--background",
+          "transparent",
+        );
         window.addEventListener("message", (event) => {
           if (event.data?.type === "frame-label-rename")
             (window as any).renamed = event.data;
@@ -153,6 +163,12 @@ describe("editor chrome frame name labels", () => {
       await page.locator("[data-agent-native-frame-label]").dblclick();
       const input = page.locator("[data-agent-native-frame-label-input]");
       expect(await input.count()).toBe(1);
+      expect(
+        await input.evaluate((field) => {
+          const style = getComputedStyle(field);
+          return [style.backgroundColor, style.color];
+        }),
+      ).toEqual(["rgb(12, 34, 56)", "rgb(231, 205, 189)"]);
       await input.fill("Workspace");
       await input.press("Enter");
       await page.waitForFunction(() => Boolean((window as any).renamed));

@@ -18,7 +18,7 @@ export const autocompleteProps = {
 } as const;
 
 export const autocompletePopupProps = {
-  variant: variantProp(["solid", "soft"], "soft"),
+  variant: variantProp(["solid", "soft"], "solid"),
   color: popupColorProp,
   highContrast: highContrastProp,
   layout: enumProp(

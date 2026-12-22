@@ -36,6 +36,7 @@ import {
   type ExecuteBuilderSourceExecutionRequest,
 } from "../shared/api.js";
 import {
+  BUILDER_ARTICLE_AUTOSAVE_SETTLED_STOPS,
   BUILDER_ARTICLE_AUTOSAVE_UNCONFIRMED_STOP,
   builderArticleAutosaveAllowsEffect,
   builderArticleAutosaveExecutionUnsettled,
@@ -73,6 +74,8 @@ import {
   builderCmsEditConflictKey,
   builderCmsSourceFieldMatches,
   builderCmsUnpublishedChangesAfterWrite,
+  builderCmsUnpublishedChangesOutdated,
+  hasBodyRecord,
   readBuilderCmsEditConflicts,
   readBuilderCmsPublicationIntent,
   readBuilderCmsUnpublishedChanges,
@@ -87,6 +90,7 @@ import type {
 } from "./_builder-cms-write-adapter.js";
 import {
   buildBuilderCmsExecutionPlan,
+  builderCmsAutosaveRequestWithLiveData,
   builderCmsExecutionIdempotencyKey,
   builderCmsPayloadForLivePublication,
   builderCmsWrittenSourceFields,
@@ -670,6 +674,7 @@ export function builderCmsReconciledSourceValuesJson(args: {
           values: livePreflight?.values ?? null,
           blocksHash: livePreflight?.blocksHash ?? null,
           bodyEmpty: livePreflight?.bodyEmpty === true,
+          hasAutosaves: livePreflight?.hasAutosaves ?? null,
           lastUpdated: livePreflight?.lastUpdated ?? null,
         },
       }),
@@ -857,6 +862,36 @@ function livePreflightBlockMessage(args: {
   // Content's own unpublished save doesn't account for it either.
   if (args.effect === "publish" && args.liveState.hasAutosaves === true) {
     return "This entry has unpublished changes saved in Builder's editor, which Content can't see. Publish it from Builder.";
+  }
+  if (
+    isBuilderCmsUnpublishedSaveEffect(args.effect) &&
+    args.liveState.published === "published"
+  ) {
+    if (!args.liveState.data) {
+      return "Builder did not return this entry's current fields; refresh and re-review.";
+    }
+    if (args.liveState.hasAutosaves === true && !savedOver) {
+      return "This entry has unpublished changes saved in Builder's editor, which Content can't see. Publish or discard them in Builder, then save again.";
+    }
+    const pending =
+      savedOver &&
+      !builderCmsUnpublishedChangesOutdated(savedOver, args.liveState)
+        ? savedOver
+        : null;
+    const notSentAgain = pending
+      ? Object.keys(pending.liveValues)
+          .filter(
+            (key) =>
+              key.startsWith("data.") && !written.fieldKeys.includes(key),
+          )
+          .map(args.fieldLabel)
+      : [];
+    if (pending && hasBodyRecord(pending) && !written.wroteBody) {
+      notSentAgain.push("the body");
+    }
+    if (notSentAgain.length > 0) {
+      return `Content's earlier change to ${notSentAgain.join(", ")} isn't published yet, and this save would undo it. Publish it in Builder, then save again.`;
+    }
   }
   return null;
 }
@@ -1066,6 +1101,39 @@ async function reconcileBuilderCmsWrite(args: {
       throw new Error(
         "Builder write succeeded, but the local source row was missing.",
       );
+    }
+    const autosaveItemId = row?.databaseItemId ?? args.changeSet.databaseItemId;
+    if (autosaveItemId) {
+      await tx
+        .update(schema.contentDatabaseBuilderAutosaves)
+        .set({
+          state: "saved",
+          reason: null,
+          lastError: null,
+          lastSavedAt: args.now,
+          updatedAt: args.now,
+        })
+        .where(
+          and(
+            eq(schema.contentDatabaseBuilderAutosaves.sourceId, args.source.id),
+            eq(
+              schema.contentDatabaseBuilderAutosaves.databaseItemId,
+              autosaveItemId,
+            ),
+            or(
+              ...BUILDER_ARTICLE_AUTOSAVE_SETTLED_STOPS.map((stop) =>
+                and(
+                  eq(schema.contentDatabaseBuilderAutosaves.state, stop.state),
+                  eq(
+                    schema.contentDatabaseBuilderAutosaves.reason,
+                    stop.reason,
+                  ),
+                ),
+              ),
+            ),
+            isNull(schema.contentDatabaseBuilderAutosaves.attemptId),
+          ),
+        );
     }
     await writeBuilderStatusValues(tx, {
       sourceId: args.source.id,
@@ -2329,6 +2397,7 @@ export async function executeBuilderSourceExecutionWithDeps(
       });
 
     let writePayload: BuilderCmsExecutionPayload = validatedPayload;
+    let liveData: Record<string, unknown> | null | undefined;
     if (preflightEntryId) {
       // This check runs after the claim so it sits as close to the write as
       // possible. The claim keeps other Content pushes to this entry out, but a
@@ -2441,6 +2510,7 @@ export async function executeBuilderSourceExecutionWithDeps(
         ),
         livePreflight,
       };
+      liveData = liveState.data;
     }
     // The claim and live preflight can take a while, so the page edit access
     // a publish or unpublish needs is checked again just before it is sent.
@@ -2467,7 +2537,10 @@ export async function executeBuilderSourceExecutionWithDeps(
     try {
       writeResult = await timing.measure("write_dispatch", () =>
         deps.executeWrite({
-          request: writePayload.request,
+          request: builderCmsAutosaveRequestWithLiveData(
+            writePayload.request,
+            liveData,
+          ),
           expectedSourceSpace: source.metadata.builderSpacePublicKey,
           expectedSourceConnectionId: source.metadata.connectionId,
         }),

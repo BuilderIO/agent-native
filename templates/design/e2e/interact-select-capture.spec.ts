@@ -40,4 +40,22 @@ test("Capture to the canvas saves the running page as a new screen", async ({
   await expect(
     page.getByText("Captured to the canvas as index-capture.html"),
   ).toBeVisible();
+
+  await page.getByRole("button", { name: "Show on canvas" }).click();
+  await expect(
+    page.locator('[data-design-bottom-toolbar] button[aria-label="Design"]'),
+  ).toHaveAttribute("aria-pressed", "true");
+  await expect(page).not.toHaveURL(/mode=interact/);
+  await expect
+    .poll(() =>
+      page.evaluate(
+        () =>
+          (
+            window as unknown as {
+              __designSelection?: { activeFilename?: string | null };
+            }
+          ).__designSelection?.activeFilename ?? null,
+      ),
+    )
+    .toBe("index-capture.html");
 });

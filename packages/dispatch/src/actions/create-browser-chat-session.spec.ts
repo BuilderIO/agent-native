@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it, onTestFinished, vi } from "vitest";
 
 const server = vi.hoisted(() => ({
   buildStartPath: vi.fn(
@@ -37,6 +37,9 @@ const parentOrigin = `chrome-extension://${extensionId}`;
 
 describe("create-browser-chat-session", () => {
   beforeEach(() => {
+    // Owner-only actions refuse a call with no signed-in caller.
+    vi.stubEnv("AGENT_USER_EMAIL", "owner@example.test");
+    onTestFinished(() => vi.unstubAllEnvs());
     server.createTicket.mockReset();
     server.getContext.mockReturnValue({
       orgId: "org-example",

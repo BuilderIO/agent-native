@@ -220,7 +220,7 @@ function loadImage(doc: Document, src: string): Promise<HTMLImageElement> {
 function resolveTokenColor(doc: Document, token: string): string {
   const probe = doc.createElement("span");
   probe.style.display = "none";
-  probe.style.color = `hsl(var(${token}))`;
+  probe.style.color = `var(${token})`;
   doc.body.appendChild(probe);
   const color = doc.defaultView?.getComputedStyle(probe).color ?? "";
   probe.remove();
@@ -260,7 +260,7 @@ export function createStatusFaviconRenderer(
     context.globalCompositeOperation = "source-over";
     context.fillStyle = resolveTokenColor(
       doc,
-      status === "running" ? "--muted-foreground" : "--foreground",
+      status === "running" ? "--fg-muted" : "--fg-default",
     );
     context.beginPath();
     context.arc(center, center, DOT_RADIUS, 0, Math.PI * 2);

@@ -188,7 +188,7 @@ function patchHistoryWrite(
   documentId: string,
   page: Document,
 ) {
-  patchDocumentCaches(queryClient, documentId, {
+  const patch = {
     title: page.title,
     content: page.content,
     updatedAt: page.updatedAt,
@@ -199,7 +199,15 @@ function patchHistoryWrite(
     ...(page.contentHash !== undefined
       ? { contentHash: page.contentHash }
       : {}),
-  });
+  };
+  if (page.collabContentRevision !== undefined) {
+    patchDocumentCaches(queryClient, documentId, patch, {
+      ...patch,
+      collabContentRevision: page.collabContentRevision,
+    });
+  } else {
+    patchDocumentCaches(queryClient, documentId, patch);
+  }
   const renamedContentSpace = patchContentSpaceNameCaches(
     queryClient,
     documentId,

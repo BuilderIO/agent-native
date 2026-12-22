@@ -63,7 +63,6 @@ import { useHostChat } from "@agent-native/core/client/host-chat";
 import { useT } from "@agent-native/core/client/i18n";
 import { isFirstRunOnboardingEnabled } from "@agent-native/core/client/onboarding";
 import { useOnboardingPreviewMode } from "@agent-native/core/client/onboarding";
-import { Tooltip as DesignSystemTooltip } from "@agent-native/toolkit/design-system";
 import { cn } from "@agent-native/toolkit/utils";
 import { IconLayoutSidebarRight } from "@tabler/icons-react";
 import React, {
@@ -79,10 +78,9 @@ import React, {
 import { createPortal, flushSync } from "react-dom";
 
 import { setComposerReferenceEventTarget } from "../../composer/runtime-adapters.js";
-import {
-  Skeleton,
-  useAgentKitControlsAttributes,
-} from "../agentkit/react/controls.js";
+import { Tooltip as DesignSystemTooltip } from "../../design-system/agentkit-base-ui.js";
+import { IconButton } from "../../ui/base-ui/button.js";
+import { Skeleton } from "../../ui/base-ui/skeleton.js";
 import { useFirstRunOnboardingGateOwnsSurface } from "../onboarding/first-run-startup-gate.js";
 import type { BuilderConnectTransport } from "../settings/index.js";
 import { LazyChunkErrorBoundary } from "../shared/LazyChunkErrorBoundary.js";
@@ -218,7 +216,7 @@ function ResizeHandle({
       aria-valuemin={AGENT_SIDEBAR_MIN_WIDTH}
       aria-valuemax={maxWidth}
       tabIndex={0}
-      className="agent-sidebar-resize-handle relative z-20 w-px shrink-0 cursor-col-resize touch-none select-none bg-transparent transition-colors hover:bg-border focus-visible:bg-ring focus-visible:outline-none active:bg-border"
+      className="agent-sidebar-resize-handle relative z-20 w-px shrink-0 cursor-col-resize touch-none select-none bg-transparent transition-colors hover:bg-line focus-visible:bg-line-focus focus-visible:outline-none active:bg-line"
       onPointerDown={(event) => {
         if (event.button !== 0) return;
         event.preventDefault();
@@ -1797,8 +1795,8 @@ export function AgentSidebar({
       zIndex: SIDEBAR_OVERLAY_Z_INDEX,
       "--agent-sidebar-background": "var(--agent-kit-nav-surface)",
       background: "var(--agent-sidebar-background)",
-      borderLeft: isLeft ? "none" : "1px solid hsl(var(--border))",
-      borderRight: isLeft ? "1px solid hsl(var(--border))" : "none",
+      borderLeft: isLeft ? "none" : "1px solid var(--line-default)",
+      borderRight: isLeft ? "1px solid var(--line-default)" : "none",
       display: mobileAnimationEnabled || panelOpen ? "flex" : "none",
       "--agent-sidebar-closed-transform": `translateX(${isLeft ? "-" : ""}calc(100% + 1px))`,
       pointerEvents: mobileAnimationEnabled && !panelOpen ? "none" : undefined,
@@ -1815,8 +1813,8 @@ export function AgentSidebar({
       zIndex: SIDEBAR_DRAWER_Z_INDEX,
       "--agent-sidebar-background": "var(--agent-kit-nav-surface)",
       background: "var(--agent-sidebar-background)",
-      borderLeft: isLeft ? "none" : "1px solid hsl(var(--border))",
-      borderRight: isLeft ? "1px solid hsl(var(--border))" : "none",
+      borderLeft: isLeft ? "none" : "1px solid var(--line-default)",
+      borderRight: isLeft ? "1px solid var(--line-default)" : "none",
       display: "flex",
       ...(drawerMorphing
         ? { viewTransitionName: SIDEBAR_DRAWER_VIEW_TRANSITION_NAME }
@@ -1835,11 +1833,11 @@ export function AgentSidebar({
       borderLeft:
         !panelOpen || isLeft || showResizeHandle
           ? "none"
-          : "1px solid hsl(var(--border))",
+          : "1px solid var(--line-default)",
       borderRight:
         !panelOpen || !isLeft || showResizeHandle
           ? "none"
-          : "1px solid hsl(var(--border))",
+          : "1px solid var(--line-default)",
       display: desktopAnimationEnabled || panelOpen ? "flex" : "none",
       pointerEvents: desktopAnimationEnabled && !panelOpen ? "none" : undefined,
       ...(drawerMorphing
@@ -1970,13 +1968,11 @@ export function AgentSidebar({
     return () => window.clearTimeout(timer);
   }, [hostedPanelHeld]);
 
-  const controlsAttributes = useAgentKitControlsAttributes();
   const sidebar = !shouldRenderPanel ? null : hostedPanel ? (
     <>
       {createPortal(
         <div
           className="agent-sidebar-panel agent-kit-density relative flex min-h-0 flex-1 flex-col overflow-hidden"
-          {...controlsAttributes}
           data-agent-sidebar-layout="hosted"
           data-agent-sidebar-state={panelOpen ? "open" : "closed"}
           aria-busy={hostedPanelHeld || undefined}
@@ -2028,7 +2024,6 @@ export function AgentSidebar({
           "agent-sidebar-panel agent-kit-density flex shrink-0 flex-col overflow-hidden antialiased",
           chatViewTransition && AGENT_CHAT_VIEW_TRANSITION_CLASS,
         )}
-        {...controlsAttributes}
         data-agent-sidebar-animation={
           wideDrawerEnabled
             ? "drawer"
@@ -2116,7 +2111,7 @@ export function AgentSidebar({
           (mobileAnimationEnabled ? shouldRenderPanel : open) && (
             <div
               className={cn(
-                "agent-sidebar-backdrop fixed inset-0 bg-background/45 backdrop-blur-[1px]",
+                "agent-sidebar-backdrop fixed inset-0 bg-surface-canvas/45 backdrop-blur-[1px]",
                 mobileAnimationEnabled && !panelOpen && "pointer-events-none",
               )}
               data-agent-sidebar-animation={
@@ -2226,7 +2221,10 @@ export function AgentToggleButton({
   return (
     <DesignSystemTooltip
       trigger={
-        <button
+        <IconButton
+          color="gray"
+          size="sm"
+          variant={open ? "soft" : "ghost"}
           type="button"
           aria-label={t("agentPanel.toggleAgent")}
           aria-pressed={open}
@@ -2239,14 +2237,10 @@ export function AgentToggleButton({
               }),
             )
           }
-          className={cn(
-            "inline-flex size-6 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent/40 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-            open && "bg-accent text-foreground",
-            className,
-          )}
+          className={className}
         >
           {icon ?? <IconLayoutSidebarRight size={16} aria-hidden />}
-        </button>
+        </IconButton>
       }
       content={t("agentPanel.toggleAgent")}
       delayMs={200}

@@ -32,14 +32,13 @@ import { Spinner } from "@agent-native/toolkit/ui/base-ui/spinner";
 import { Text } from "@agent-native/toolkit/ui/base-ui/text";
 import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import {
-  IconCircleCheck,
-  IconDeviceFloppy,
-  IconFolderOpen,
-  IconInfoCircle,
-  IconLock,
-  IconLogin2,
-  IconMessage,
-} from "@tabler/icons-react";
+  ChatBubbleIcon,
+  CheckCircledIcon,
+  EnterIcon,
+  InfoCircledIcon,
+  LockClosedIcon,
+} from "@radix-ui/react-icons";
+import { IconDeviceFloppy, IconFolderOpen } from "@tabler/icons-react";
 import {
   useCallback,
   useEffect,
@@ -278,7 +277,7 @@ export function LocalhostWriteConsentDialog({
           {blocked ? (
             <Callout role="alert" variant="surface" color="warning">
               <CalloutIcon>
-                <IconLock />
+                <LockClosedIcon />
               </CalloutIcon>
               <CalloutText>
                 {blocked === "sign-in"
@@ -310,7 +309,7 @@ export function LocalhostWriteConsentDialog({
               aria-disabled={preparingSignIn || undefined}
               onClick={(event) => void handleSignIn(event)}
             >
-              {preparingSignIn ? <Spinner /> : <IconLogin2 />}
+              {preparingSignIn ? <Spinner /> : <EnterIcon />}
               {t("localhostWrite.signIn")}
             </ButtonLink>
           ) : blocked === "denied" ? null : (
@@ -394,6 +393,15 @@ export function useLocalhostWriteConsent({
     LOCALHOST_CONSENT_RETURN_PARAM,
   );
 
+  // The editor already loads this list; the same query key shares its cache.
+  const connectionsQuery = useActionQuery<{ connections?: unknown[] }>(
+    "list-localhost-connections",
+    { designId: designId ?? "" },
+    { enabled: Boolean(designId && canEditDesign) },
+  );
+  const noLocalhostConnection =
+    connectionsQuery.data?.connections?.length === 0;
+
   // Agent requests run in a design-scoped capability session, separate from
   // the browser's app-state session, so retrieve the handoff through an editor
   // action instead of reading it from client app state.
@@ -409,6 +417,7 @@ export function useLocalhostWriteConsent({
             request && designId ? consentRequestKey(designId, request) : null,
           failedClearKey,
           queryFailed: query.state.status === "error",
+          noLocalhostConnection,
         });
       },
       notifyOnChangeProps: [
@@ -600,7 +609,7 @@ function LocalhostWriteConsentNoticeDialog({
       <DialogPopup>
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
-            {approved ? <IconCircleCheck /> : <IconInfoCircle />}
+            {approved ? <CheckCircledIcon /> : <InfoCircledIcon />}
             {approved
               ? t("designEditor.localhostConsent.approvedTitle")
               : t("designEditor.localhostConsent.unavailableTitle")}
@@ -628,7 +637,7 @@ function LocalhostWriteConsentNoticeDialog({
                 onClose();
               }}
             >
-              <IconMessage />
+              <ChatBubbleIcon />
               {t("designEditor.localhostConsent.retryInChat")}
             </Button>
           ) : null}

@@ -9,6 +9,7 @@ export {
   clearAnalyticsSessionId,
   configureTracking,
   getAnalyticsAnonymousId,
+  getAnalyticsPageLoadId,
   isAgentNativeAnalyticsConfigured,
   getAnalyticsSessionId,
   getFirstTouchAttribution,

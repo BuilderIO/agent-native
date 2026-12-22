@@ -13,22 +13,28 @@ import {
   TableFile,
   TableMedia,
 } from "@agent-native/toolkit/ui/base-ui/table";
+import { useState } from "react";
 
-<FileTable
-  selectedIds={selected}
-  onSelectedIdsChange={setSelected}
-  onOpen={open}
->
-  <TableBody>
-    <FileTableRow fileId="a">
-      <TableCell>
-        <TableFile>
-          <TableMedia />
-          Landing page
-        </TableFile>
-      </TableCell>
-      <TableCell>6 minutes ago</TableCell>
-    </FileTableRow>
-  </TableBody>
-</FileTable>;
+export function FileTableExample({ open }: { open: (id: string) => void }) {
+  const [selected, setSelected] = useState(new Set<string>());
+  return (
+    <FileTable
+      selectedIds={selected}
+      onSelectedIdsChange={setSelected}
+      onOpen={open}
+    >
+      <TableBody>
+        <FileTableRow fileId="a">
+          <TableCell>
+            <TableFile>
+              <TableMedia />
+              Landing page
+            </TableFile>
+          </TableCell>
+          <TableCell>6 minutes ago</TableCell>
+        </FileTableRow>
+      </TableBody>
+    </FileTable>
+  );
+}
 ```

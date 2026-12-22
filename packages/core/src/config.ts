@@ -126,6 +126,12 @@ export interface AgentNativeConfig {
   billing?: AgentNativeBillingConfig;
   harness?: AgentNativeHarnessSetting;
   themeFamily?: AgentNativeThemeFamilyConfig;
+  /**
+   * Query params the app uses for its own state, such as `thread` for a Slack
+   * thread. A legacy `?thread=` or `?threadId=` chat link is not read from a
+   * param listed here.
+   */
+  appQueryParams?: string[];
 }
 
 type AgentNativeConfigEnvOverride = Omit<AgentNativeConfig, "themeFamily"> & {
@@ -218,6 +224,7 @@ const AGENT_NATIVE_CONFIG_ENV_NODES: readonly AgentNativeConfigEnvNode[] = [
   { path: ["themeFamily", "families"], kind: "array" },
   { path: ["themeFamily", "defaultFamily"], kind: "string" },
   { path: ["themeFamily", "accountDefaultsByEmailDomain"], kind: "object" },
+  { path: ["appQueryParams"], kind: "array" },
 ];
 
 function agentNativeConfigEnvSegment(segment: string): string {
@@ -600,6 +607,7 @@ export function normalizeAgentNativeConfig(
   const billingValue = input.billing;
   const harnessValue = input.harness;
   const themeFamilyValue = input.themeFamily;
+  const appQueryParamsValue = input.appQueryParams;
 
   const normalized: AgentNativeConfig = {
     ...(input.version === undefined
@@ -651,6 +659,22 @@ export function normalizeAgentNativeConfig(
       instructionsValue,
       `${source}.instructions`,
     );
+  }
+
+  if (appQueryParamsValue !== undefined) {
+    if (
+      !Array.isArray(appQueryParamsValue) ||
+      appQueryParamsValue.some(
+        (name) => typeof name !== "string" || !name.trim(),
+      )
+    ) {
+      throw new Error(
+        `${source}.appQueryParams must be an array of query param names`,
+      );
+    }
+    normalized.appQueryParams = [
+      ...new Set(appQueryParamsValue.map((name: string) => name.trim())),
+    ];
   }
 
   if (translationsValue !== undefined) {
@@ -781,6 +805,7 @@ export function mergeAgentNativeConfigs(
           }
         : undefined,
     badgeText: override.badgeText ?? base.badgeText,
+    appQueryParams: override.appQueryParams ?? base.appQueryParams,
     diagnostics:
       base.diagnostics || override.diagnostics
         ? {

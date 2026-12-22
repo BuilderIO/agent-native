@@ -18,7 +18,8 @@ import {
   MenuTrigger,
 } from "@agent-native/toolkit/ui/base-ui/menu";
 import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
-import { IconChevronDown, IconPhotoOff, IconX } from "@tabler/icons-react";
+import { ChevronDownIcon, Cross2Icon } from "@radix-ui/react-icons";
+import { IconPhotoOff } from "@tabler/icons-react";
 import { useMemo, useRef, useState } from "react";
 
 import {
@@ -279,7 +280,7 @@ export function FigmaPasteImagesNotice({
               />
             }
           >
-            <IconChevronDown />
+            <ChevronDownIcon />
           </MenuTrigger>
           <MenuPopup size="sm" container={noticeEl} side="top" align="end">
             {missingImages.length === 1 ? (
@@ -313,7 +314,7 @@ export function FigmaPasteImagesNotice({
               disabled={busy}
               onClick={() => figInputRef.current?.click()}
             >
-              {t("designEditor.import.figmaHydrationChooseFig")}
+              {t("designEditor.import.figmaHydrationChooseFig")}…
             </MenuItem>
             <MenuItem
               disabled={busy}
@@ -322,7 +323,7 @@ export function FigmaPasteImagesNotice({
                 onConnect();
               }}
             >
-              {t("designEditor.import.figmaHydrationConnectAndLoad")}
+              {t("designEditor.import.figmaHydrationConnectAndLoad")}…
             </MenuItem>
             <MenuItem
               onClick={() => {
@@ -340,7 +341,7 @@ export function FigmaPasteImagesNotice({
           aria-label={t("home.cancel")}
           onClick={onClose}
         >
-          <IconX />
+          <Cross2Icon />
         </IconButton>
       </CalloutActions>
     </Callout>

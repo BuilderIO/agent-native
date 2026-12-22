@@ -1,7 +1,7 @@
 import { createError } from "h3";
 
 const RELEASES_URL_BASE =
-  "https://api.github.com/repos/BuilderIO/agent-native/releases";
+  "https://api.github.com/repos/BuilderIO/agent-native-desktop-releases/releases";
 const PER_PAGE = 100;
 const MAX_RELEASE_PAGES = 10;
 const CACHE_FRESH_MS = 5 * 60_000;
@@ -59,6 +59,7 @@ export interface DesktopDownloadManifest {
   tag: string;
   pub_date: string | null;
   notes?: string;
+  stale?: boolean;
   assets: {
     name: string;
     url: string;
@@ -123,17 +124,20 @@ export function isDesktopUpdateMetadataAsset(name: string): boolean {
   return DESKTOP_UPDATE_METADATA.has(name);
 }
 
-function isDesktopMacUpdateZipAsset(name: string): boolean {
-  const n = name.toLowerCase();
-  return isAgentNativeAsset(name) && n.endsWith("-mac.zip");
-}
-
 export function isDesktopUpdaterAsset(name: string): boolean {
+  const n = name.toLowerCase();
+  const archiveName = n.replace(/\.blockmap$/, "");
+  if (archiveName.endsWith(".zip")) {
+    return (
+      isAgentNativeAsset(name) &&
+      /-(?:arm64|x64|universal|mac)\.zip$/.test(archiveName)
+    );
+  }
+
   return (
     classifyDesktopAsset(name) !== "unknown" ||
     isDesktopUpdateMetadataAsset(name) ||
-    isDesktopMacUpdateZipAsset(name) ||
-    (isAgentNativeAsset(name) && name.toLowerCase().endsWith(".blockmap"))
+    (isAgentNativeAsset(name) && n.endsWith(".blockmap"))
   );
 }
 
@@ -203,6 +207,29 @@ async function findLatestDesktopRelease(
   return best;
 }
 
+// The updater endpoint serves only the legacy com.agentnative.desktop app.
+// Current Agent-Native builds (com.agentnative.app) read their GitHub feed directly. Their
+// bundle cannot satisfy a legacy client's code requirement, so a legacy client is told
+// there is no update instead of being redirected to a download that can never install.
+const LEGACY_NO_UPDATE_VERSION = "0.0.1";
+const EMPTY_SHA512 =
+  "z4PhNX7vuL3xVChQ1m2AB9Yg5AULVxXcg/SpIdNs6c5H0NE8XYXysP+DGNKHfuwvY7kxvUdBeoGlODJ6+SfaPg==";
+
+export function legacyNoUpdateManifest(): string {
+  const file = `Agent-Native-${LEGACY_NO_UPDATE_VERSION}-arm64.zip`;
+  return [
+    `version: ${LEGACY_NO_UPDATE_VERSION}`,
+    "files:",
+    `  - url: ${file}`,
+    `    sha512: ${EMPTY_SHA512}`,
+    "    size: 0",
+    `path: ${file}`,
+    `sha512: ${EMPTY_SHA512}`,
+    "releaseDate: '2020-01-01T00:00:00.000Z'",
+    "",
+  ].join("\n");
+}
+
 async function buildManifest(
   channel: DesktopReleaseChannel,
 ): Promise<DesktopDownloadManifest> {
@@ -264,6 +291,7 @@ export async function getDesktopDownloadManifest(
   if (cached) {
     if (now - cached.ts >= CACHE_FRESH_MS) {
       void refreshDesktopDownloadManifest(channel).catch(() => undefined);
+      return { ...cached.data, stale: true };
     }
     return cached.data;
   }

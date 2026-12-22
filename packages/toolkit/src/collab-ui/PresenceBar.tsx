@@ -17,6 +17,7 @@ import {
   type CollabUser,
   dedupeCollabUsersByEmail,
   emailToColor,
+  identityInk,
   emailToName,
 } from "./types.js";
 
@@ -129,6 +130,7 @@ function UserAvatar({
           style={{
             ...baseAvatarStyle,
             backgroundColor: color,
+            color: identityInk(color),
             marginLeft: isFirst ? 0 : OVERLAP,
             cursor: onClick ? "pointer" : "default",
             // guard:allow-raw-color -- existing follow-mode ring color
@@ -287,6 +289,7 @@ function OverflowMenu({
                   width: 24,
                   height: 24,
                   backgroundColor: user.color || emailToColor(user.email),
+                  color: identityInk(user.color || emailToColor(user.email)),
                   fontSize: 10,
                 }}
               >

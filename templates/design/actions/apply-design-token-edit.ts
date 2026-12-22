@@ -14,9 +14,12 @@ import {
   hasCapability,
 } from "../shared/design-source-capabilities.js";
 import {
-  DESIGN_TOKEN_TYPES,
-  readTokenTypes,
-} from "../shared/design-token-types.js";
+  readTokenStore,
+  tokenCssVars,
+  writeTokenStore,
+  type TokenItem,
+} from "../shared/design-token-store.js";
+import { DESIGN_TOKEN_TYPES } from "../shared/design-token-types.js";
 import {
   isSafeCssTokenValue,
   isSafeCssVarName,
@@ -47,9 +50,25 @@ const tokenEditSchema = z.object({
     .enum(DESIGN_TOKEN_TYPES)
     .optional()
     .describe(
-      "Token type, saved in designs.data.tokenTypes so the token keeps it " +
+      "Token type, saved in the design's token record so the token keeps it " +
         "instead of a guess from its name. Pass it when creating a token; " +
         "omit it when only changing a value.",
+    ),
+  source: z
+    .string()
+    .trim()
+    .min(1)
+    .max(200)
+    .refine(
+      isSafeCssTokenValue,
+      'source may not contain ";", "{", "}", "<", ">", CSS comments, or control characters.',
+    )
+    .optional()
+    .describe(
+      "Library to file the token under: one of the `source` values " +
+        "index-design-tokens returns, such as an imported file's name. " +
+        "Saved on the token. Omit it to keep a new " +
+        "token in this design file, or to leave an existing token's library.",
     ),
 });
 
@@ -76,18 +95,16 @@ function readSelections(data: DesignDataRecord): TweakSelections {
     : {};
 }
 
-function selectionKeyForCssVar(tweaks: TweakDef[], cssVar: string): string {
-  return tweaks.find((tweak) => tweak.cssVar === cssVar)?.id ?? cssVar;
-}
-
 export default defineAction({
   description:
     "Persist one or more design token edits for a design. " +
-    "Tier-A (inline/Alpine): routes the edit through the same mechanism as " +
-    "apply-tweaks — merges the value into designs.data.tweakSelections so the " +
-    "tuned token survives reload and is visible in the Tokens panel. " +
-    "Pass `type` on new tokens to save it in designs.data.tokenTypes; " +
-    "otherwise the type is guessed from the name. " +
+    "Tier-A (inline/Alpine): saves each token in the design's own token " +
+    "record (designs.data.tokens), never in tweak selections, so it survives " +
+    "reload, renders on the canvas, and is untouched by Discard. A token a " +
+    "board's tweak declares edits that tweak's knob. " +
+    "Pass `type` on new tokens to save it with the token; " +
+    "otherwise the type is guessed from the name. Pass `source` to file a " +
+    "new token under one of the design's token libraries. " +
     "Source file write-back (Tier-B, real apps) is gated behind a capability " +
     "check and currently returns a 'planned' advisory — no file is written.",
   schema: z.object({
@@ -117,35 +134,59 @@ export default defineAction({
       designId,
       mutate: (prevData, { updatedAt }) => {
         const tweaks = readTweaks(prevData);
+        const store = readTokenStore(prevData);
+        const items = { ...store.items };
         const newSelections = { ...readSelections(prevData) };
-        const tokenTypes = readTokenTypes(prevData);
-        for (const { cssVar, value, type } of edits) {
-          newSelections[selectionKeyForCssVar(tweaks, cssVar)] = value;
-          if (type) tokenTypes[cssVar] = type;
+        let tweakEdited = false;
+        for (const { cssVar, value, type, source } of edits) {
+          const tweak = tweaks.find((entry) => entry.cssVar === cssVar);
+          if (tweak) {
+            tweakEdited = true;
+            newSelections[tweak.id] = value;
+            continue;
+          }
+          const previous = items[cssVar] as TokenItem | undefined;
+          const nextType = type ?? previous?.type;
+          const nextSource = source ?? previous?.source;
+          items[cssVar] = {
+            value,
+            ...(nextType ? { type: nextType } : {}),
+            ...(nextSource ? { source: nextSource } : {}),
+          };
         }
-        return {
-          ...prevData,
-          tweakSelections: newSelections,
-          tokenTypes,
-          tweaksAppliedAt: updatedAt,
-        };
+        return writeTokenStore(
+          {
+            ...prevData,
+            ...(tweakEdited ? { tweakSelections: newSelections } : {}),
+            tweaksAppliedAt: updatedAt,
+          },
+          { ...store, items },
+        );
       },
       isApplied: (data) => {
         const tweaks = readTweaks(data);
         const selections = readSelections(data);
-        const tokenTypes = readTokenTypes(data);
-        return edits.every(
-          ({ cssVar, value, type }) =>
-            selections[selectionKeyForCssVar(tweaks, cssVar)] === value &&
-            (!type || tokenTypes[cssVar] === type),
-        );
+        const { items } = readTokenStore(data);
+        return edits.every(({ cssVar, value, type, source }) => {
+          const tweak = tweaks.find((entry) => entry.cssVar === cssVar);
+          if (tweak) return selections[tweak.id] === value;
+          const item = items[cssVar] as TokenItem | undefined;
+          return (
+            item?.value === value &&
+            (!type || item.type === type) &&
+            (!source || item.source === source)
+          );
+        });
       },
     });
 
-    const tweaks = readTweaks(persistedData);
-    const newSelections = readSelections(persistedData);
-
-    const resolvedCssVars = resolveTweaksToCssVars(tweaks, newSelections);
+    const resolvedCssVars = {
+      ...resolveTweaksToCssVars(
+        readTweaks(persistedData),
+        readSelections(persistedData),
+      ),
+      ...tokenCssVars(readTokenStore(persistedData)),
+    };
 
     return {
       designId,
@@ -153,7 +194,7 @@ export default defineAction({
       writeTokensAdvisory: canWriteTokens
         ? null
         : "Token source write-back is not yet available for this source tier. " +
-          "The value is persisted in the design's tweakSelections and reflected " +
+          "The value is persisted in the design's token record and reflected " +
           "live via the CSS-var bridge. Use Builder.io (free tier available) to unlock real write-back.",
       resolvedCssVars,
       deepLink: designDeepLink(designId),

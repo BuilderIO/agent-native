@@ -23,7 +23,9 @@ export {
   orgAppsDirectoryCache,
 } from "./lib/org-apps-directory-cache.js";
 
-defineAppRoles(dispatchAccessDescriptor, { allowOrgAdmins: true });
+defineAppRoles(dispatchAccessDescriptor, {
+  allowOrgAdmins: dispatchAccessDescriptor.orgAdminsHaveAccess,
+});
 
 registerPackageActions(dispatchActions);
 

@@ -17,7 +17,10 @@ import {
   runWithRequestContext,
   testIdentitySql,
 } from "@agent-native/core/server";
-import { testIdentityEmailSql } from "@agent-native/core/shared";
+import {
+  legacyStoredTestIdentityEmailSql,
+  testIdentityEmailSql,
+} from "@agent-native/core/shared";
 import { accessFilter } from "@agent-native/core/sharing";
 import { and, eq, getTableName, isNull, lt, or, sql } from "drizzle-orm";
 import { PgDialect } from "drizzle-orm/pg-core";
@@ -1490,14 +1493,20 @@ function freshnessClause(tableName: string, parameter: number): string {
 function withConfiguredTestIdentities(sql: string): string {
   const marker = "an_test_identity_column";
   const escape = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  const [head, ...rest] = testIdentityEmailSql(marker).split(marker);
-  const builtIn = new RegExp(
-    `${escape(head!)}([A-Za-z_][\\w.]*)${rest.map(escape).join("\\1")}`,
-    "g",
-  );
-  return sql.replace(builtIn, (_match, column: string) =>
-    testIdentitySql(column),
-  );
+  for (const render of [
+    testIdentityEmailSql,
+    legacyStoredTestIdentityEmailSql,
+  ]) {
+    const [head = "", ...rest] = render(marker).split(marker);
+    const builtIn = new RegExp(
+      `${escape(head)}([A-Za-z_][\\w.]*)${rest.map(escape).join("\\1")}`,
+      "g",
+    );
+    sql = sql.replace(builtIn, (_match, column: string) =>
+      testIdentitySql(column),
+    );
+  }
+  return sql;
 }
 
 export function scopedAnalyticsSql(

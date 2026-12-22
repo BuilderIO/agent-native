@@ -102,6 +102,9 @@ export function databaseColumnContentWidths(
       element.style.whiteSpace = "nowrap";
       element.style.maxWidth = "none";
       element.style.flexWrap = "nowrap";
+      if (element.dataset.fitWidth) {
+        element.style.width = `${element.dataset.fitWidth}px`;
+      }
     }
     cell.append(copy);
     const width = copy.getBoundingClientRect().width;
