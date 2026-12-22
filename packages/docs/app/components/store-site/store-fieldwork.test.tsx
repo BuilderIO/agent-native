@@ -96,7 +96,7 @@ it("keeps sources and feature cells aligned with the products in each English gu
         if (/^Agent-Native (Mail|Calendar)$/.test(grid.apps[i] ?? ""))
           assert.equal(url, "");
         // oracle-change: A feature we couldn't confirm has no page to cite.
-        else if (url === "") expect(row.values[i]).toBe("unknown");
+        else if (url === "") assert.equal(row.values[i], "unknown");
         else assert.equal(new URL(url).protocol, "https:");
       }
     }
