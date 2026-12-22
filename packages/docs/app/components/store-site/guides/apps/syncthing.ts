@@ -106,6 +106,9 @@ export const syncthing: AppGuide = {
     [
       "Last updated December 2026. We used Syncthing 2.2 as three separate devices on one Mac, and stopped one of them to stand in for a sleeping laptop. We haven’t used Dropbox, and we didn’t try phones or relays. Those answers come from each maker’s documentation.",
     ],
+    [
+      "Compatibility. Doesn’t apply. Both apps keep ordinary files in sync, so there’s nothing to convert.",
+    ],
   ],
   stories: [
     {
