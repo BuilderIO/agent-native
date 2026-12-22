@@ -1267,7 +1267,7 @@ export const additionalFeatures: Partial<Record<string, Tracker>> = {
   },
   "substance-3d-designer": {
     app: "MaterialCraft",
-    reference: "Substance Designer",
+    reference: "Substance 3D Designer",
     rows: [
       {
         feature: "Blur",
@@ -1361,7 +1361,7 @@ export const additionalFeatures: Partial<Record<string, Tracker>> = {
   },
   "substance-3d-painter": {
     app: "TextureCraft",
-    reference: "Substance Painter",
+    reference: "Substance 3D Painter",
     rows: [
       {
         feature: "Automatic UV unwrapping",
