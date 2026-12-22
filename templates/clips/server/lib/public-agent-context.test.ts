@@ -1731,7 +1731,7 @@ describe("loadRecordingMediaBytes", () => {
         statusCode: 503,
       });
       expect(log.mock.calls).toEqual([
-        ["[agent-frame] Media cleanup failed.", "EACCES"],
+        ["[agent-frame] Media cleanup failed.", "EACCES", { retainedSlots: 1 }],
       ]);
       blocked = false;
       const replacement = await loadRecordingMediaFile(recording);

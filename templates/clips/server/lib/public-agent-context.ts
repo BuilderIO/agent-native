@@ -249,7 +249,9 @@ async function acquireAgentFrameMediaFileAdmission(
 } | null> {
   await Promise.all(
     [...pendingAgentFrameCleanups].map((cleanup) =>
-      cleanup().catch(logFrameMediaCleanupFailure),
+      cleanup().catch((error: unknown) =>
+        logFrameMediaCleanupFailure(error, pendingAgentFrameCleanups.size),
+      ),
     ),
   );
   if (

@@ -8,7 +8,10 @@ export class RecordingMediaFetchError extends Error {
   }
 }
 
-export function logFrameMediaCleanupFailure(error: unknown) {
+export function logFrameMediaCleanupFailure(
+  error: unknown,
+  retainedSlots?: number,
+) {
   const code =
     typeof error === "object" && error !== null && "code" in error
       ? error.code
@@ -28,6 +31,7 @@ export function logFrameMediaCleanupFailure(error: unknown) {
   console.error(
     "[agent-frame] Media cleanup failed.",
     typeof code === "string" && safeCodes.includes(code) ? code : "UNKNOWN",
+    ...(retainedSlots === undefined ? [] : [{ retainedSlots }]),
   );
 }
 
