@@ -14,9 +14,9 @@ export const photocraft: AppGuide = {
     intro:
       "If you’ve spent years in Photoshop, PhotoCraft won’t ask you to start again. The tools and layers are where you expect them, and every PSD we tried opened with its layers. **It’s enough for a lot of everyday editing, but not if you rely on Photoshop plug-ins or Generative Fill.** Its makers call it early alpha and say it isn’t ready to replace Photoshop for daily professional work.",
     good: [
-      "**You can share PSDs with people who use Photoshop.** Layers, text and curves came through in our sample files, and text we changed in PhotoCraft could still be edited in Photoshop. Check files with Hue/Saturation layers, artboards, pattern fills or 32-bit color before you rely on them.",
+      "**You can share PSDs with people who use Photoshop.** Every sample file we saved from PhotoCraft opened in Photoshop with its layers, and text we changed could still be edited there. When a PSD comes to you, check masks, pattern fills, Hue/Saturation layers, artboards, 32-bit color and clipped layers with blend modes. PhotoCraft may show them differently.",
       "**It costs nothing, and you don’t need an account.** With a year’s commitment, Photoshop is $22.99 a month in the US, or $19.99 in a plan with Lightroom. PhotoCraft is open source and runs on Mac, Windows and Linux. Its documentation says it works offline too.",
-      "**Big files don’t have to mean long waits.** In the Mac app, opening and saving a large, simple PSD took about as long as in Photoshop. PNG export took nearly twice as long, which adds up if you do it all day.",
+      "**A large, simple PSD opens and saves about as fast as in Photoshop.** That was one file in the Mac app on a fast Mac, so try one of your own. PNG export took nearly twice as long, which adds up if you do it all day.",
     ],
     bad: [
       "**Crashes and slowdowns still happen.** People report it closing while they work, including one on Windows who was merging layers in version 0.24.6. Save often and keep the original file. If it feels slow, check that it’s using your graphics card and has enough memory. That fixed it for one person.",
@@ -104,7 +104,7 @@ export const photocraft: AppGuide = {
   tradeoff:
     "Curves, masks and blend modes cover most everyday color work. **Automation is where the switch gets harder.** Photoshop plug-ins won’t load, and an action can stop partway through if it calls a command PhotoCraft doesn’t support. If you mostly open a photo, adjust it and export it, you may never run into either. If your week depends on a retouching panel or a batch action, check that first.",
   takeaway:
-    "**Switch if you mostly edit photos.** PhotoCraft is also a good second editor for opening and fixing PSDs.\n\n**Stay with Photoshop if you depend on clean cutouts, Generative Fill or warped Smart Objects.** PhotoCraft can flatten a warped mockup when you swap the picture inside. A free editor gets expensive quickly if you have to redo that work by hand.",
+    "**Switch if you edit photos for yourself and can live with an early alpha.** Save often. PhotoCraft is also a good second editor for opening and fixing PSDs.\n\n**Stay with Photoshop if you depend on plug-ins, clean cutouts, Generative Fill or warped Smart Objects.** PhotoCraft can flatten a warped mockup when you swap the picture inside. A free editor gets expensive quickly if you have to redo that work by hand.",
   method: [
     [
       "Performance covers opening, saving and exporting one 340 MB PSD, plus a blur on a separate 4K PNG, all in the Mac apps on one M4 Max. We take the median of at least three runs per task. The apps ran one after another, not in alternating rounds.",
@@ -117,6 +117,24 @@ export const photocraft: AppGuide = {
     ],
     [
       "Those three examples, along with brush strokes and Generative Fill, don’t count toward the features grade. If you rely on them, weigh them yourself.",
+    ],
+    [
+      "The crash and slowdown reports are on GitHub: ",
+      {
+        text: "merging layers on Windows",
+        href: "https://github.com/storytold/photocraft/issues/24150",
+      },
+      ", ",
+      {
+        text: "clicking between text fields",
+        href: "https://github.com/storytold/photocraft/issues/24025",
+      },
+      " and ",
+      {
+        text: "slow editing fixed by changing settings",
+        href: "https://github.com/storytold/photocraft/issues/24688",
+      },
+      ". We haven’t reproduced them ourselves.",
     ],
     [
       "Development is the share of full calendar months with a public release since the first one, counting at most the last 12. ",
