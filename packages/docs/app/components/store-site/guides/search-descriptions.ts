@@ -30,11 +30,11 @@ export const searchDescriptions: Partial<Record<string, string>> = {
   conductor:
     "T3 Code suits people who run several coding agents and use Windows, Linux or Android. Conductor suits Mac users who want agents running in the cloud.",
   cursor:
-    "Zed suits people who want to choose which AI suggests their code. Keep Cursor if your project uses different rules for different files.",
+    "Zed suits people who already use Claude Code or Codex, or want a free editor. Keep Cursor for its Tab autocomplete or its cloud agents.",
   datagrip:
     "DBeaver’s free edition suits queries, edits and CSV exports. Keep DataGrip to copy differences between tables, which DBeaver only does in paid editions.",
   "dbdiagram-io":
-    "drawDB suits drawing a database by hand on your own computer, with no account. Keep dbdiagram.io if you write DBML or your team reviews changes in it.",
+    "drawDB suits designing a database on your own, with no account. Keep dbdiagram.io to edit with colleagues or keep DBML files in VS Code.",
   dropbox:
     "Syncthing keeps your own computers in step, free and with no account. Keep Dropbox if you send people links or your devices are rarely on together.",
   excel:
@@ -65,7 +65,7 @@ export const searchDescriptions: Partial<Record<string, string>> = {
     "LightCraft suits sorting and editing RAW photos on one computer. Keep Lightroom if you also edit on your phone or rely on a Classic catalog.",
   loom: "Agent-Native Clips suits people who want recordings, meetings and voice notes in one place. Keep Loom if you’d rather not connect storage to share a link.",
   lucidchart:
-    "Mermaid suits diagrams in your docs, drawDB suits databases and Graphviz suits networks. Keep Lucidchart if your team edits diagrams together.",
+    "Excalidraw suits quick sketches, Mermaid suits diagrams in your docs and drawDB suits databases. Keep Lucidchart for shared, formal diagrams or Visio files.",
   manus:
     "OpenClaw suits people happy to set up software and run small jobs on their own computer. Manus suits people who want finished reports with no setup.",
   midjourney:

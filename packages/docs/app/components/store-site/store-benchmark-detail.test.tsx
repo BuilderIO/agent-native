@@ -23,8 +23,10 @@ function read(path: string) {
 }
 
 it("moves each old study and its Markdown mirror to its guide before content negotiation", () => {
-  // oracle-change: Zen joined the Chrome guide after the old studies had moved, so it never had one.
-  const rows = benchmarkRows().filter(({ id }) => id !== "zen");
+  // oracle-change: Zen and Agent-Native Design joined their guides after the old studies had moved, so they never had one.
+  const rows = benchmarkRows().filter(
+    ({ id }) => id !== "zen" && id !== "design",
+  );
   const studies = rows.map(({ id, slug }) => ({
     segment:
       id === "photocraft"
@@ -143,7 +145,8 @@ it("resolves every ranking to a unique score and the evidence in the shared guid
   expect(code).not.toMatch(
     /aria-label="[^"]+ · (Overall|Performance) · [A-D] · /,
   );
-  expect(code).toContain("Performance and overall grades are coming.");
+  // oracle-change: No speed test is planned for these editors, so the note no longer promises one.
+  expect(code).toContain("Performance and overall aren’t graded yet.");
   // oracle-change: The OpenCode study is gone, so related guides link to the Conductor guide itself.
   expect(pages.get("claude-code")).toContain(
     'href="/apps/alternatives/conductor/"',
@@ -168,13 +171,11 @@ it("resolves every ranking to a unique score and the evidence in the shared guid
   }
   const fig = pages.get("figma");
   if (!fig) throw Error("Missing Figma guide");
-  expect(fig).toContain("57 of 2,334");
-  expect(fig).toContain("fig-handoff/README.md");
   expect(fig.indexOf('id="interface"')).toBeGreaterThan(0);
-  expect(fig.indexOf('id="file-compatibility"')).toBeGreaterThan(
-    fig.indexOf('id="interface"'),
-  );
-  expect(fig).toContain("12.84% diff");
+  // oracle-change: The picture-only .fig test is gone. The section returns with the guide’s own compatibility text.
+  expect(fig).not.toContain("% diff");
+  expect(fig).toContain(".fig is Figma’s own format");
+  expect(fig).not.toMatch(/(FigCraft|OpenPencil) · Compatibility · [A-D]/);
 });
 
 // oracle-change: OpenCode isn’t compared in the checked Conductor guide, so its section and chart are gone.

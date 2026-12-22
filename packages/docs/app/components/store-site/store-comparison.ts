@@ -7,6 +7,8 @@ import { alternativeGuide } from "./store-alternative-guides";
 import {
   alternatives,
   alternativesPath,
+  guideAppNames,
+  guideApps,
   type Comparison,
 } from "./store-alternatives-data";
 import { editorChoice } from "./store-choices";
@@ -61,21 +63,21 @@ export function comparisonPage(
         ? copy.diagram.title
         : label.replace("{{product}}", entry.name),
     );
+  const cover = guide ?? alternatives.at(0);
+  if (!cover) throw new Error("The alternatives hub needs a featured guide");
+  const listed = guideApps(cover, locale);
+  const primary =
+    listed.find((app) => app.id === decision?.app) ?? listed.at(0);
   const title = guide
     ? titleFor(
         guide,
-        guide.apps.length === 1
+        primary && listed.length === 1
           ? locale === "en-US"
-            ? guide.apps[0].name +
-              ", a free, open-source alternative to {{product}}"
-            : guide.apps[0].name + " · " + store.freeAlternative
+            ? primary.name + ", a free, open-source alternative to {{product}}"
+            : primary.name + " · " + store.freeAlternative
           : copy.title,
       )
     : copy.hub;
-  const cover = guide ?? alternatives.at(0);
-  if (!cover) throw new Error("The alternatives hub needs a featured guide");
-  const primary =
-    cover.apps.find((app) => app.id === decision?.app) ?? cover.apps[0];
   if (guide && !Object.hasOwn(copy.trials, guide.slug)) {
     throw new Error(
       "Missing switching advice for " + guide.slug + " in " + locale,
@@ -93,9 +95,10 @@ export function comparisonPage(
       : (lead ?? choice?.lead ?? reading?.lead ?? trial);
   const guideCopy: Partial<Record<string, { task: string }>> = store.modGuides;
   const summaries: Partial<Record<string, string>> = store.modSummaries;
-  const apps = guide
-    ? [primary, ...guide.apps.filter((app) => app !== primary)]
-    : [];
+  const apps =
+    guide && primary
+      ? [primary, ...listed.filter((app) => app !== primary)]
+      : [];
   const tasks = apps.flatMap((app) => {
     const available = modsForApp(app.id).flatMap((mod) => {
       const summary =
@@ -130,9 +133,13 @@ export function comparisonPage(
     : alternatives.map((entry) => ({
         name: titleFor(entry, copy.linkTitle),
         path: entry.path,
-        description: entry.apps.map((app) => app.name).join(", "),
+        description: guideAppNames(entry, locale),
         features: undefined,
-        image: entry.shot.src,
+        image:
+          (guideApps(entry, locale).length
+            ? undefined
+            : alternativesGuide(entry.slug)?.original.slides?.[0]?.src) ??
+          entry.shot.src,
         source: "",
       }));
   const description = introduction.replaceAll("**", "");
@@ -155,9 +162,12 @@ export function comparisonPage(
       guide?.slug === "tldraw" && choice
         ? "Keep the original Excalidraw file if you plan to revise the diagram. Pasting either version back into Excalidraw gave us the labels in a single text box. The boxes and arrows were only editable when we pasted into tldraw."
         : undefined,
-    primaryId: primary.id,
-    shot: choice?.artwork ?? appScreenshots(primary).at(0) ?? cover.shot,
-    imageAlt: decision?.alt ?? primary.name,
+    primaryId: primary?.id,
+    shot:
+      choice?.artwork ??
+      appScreenshots(primary ?? cover.cover).at(0) ??
+      cover.shot,
+    imageAlt: decision?.alt ?? (primary ?? cover.cover).name,
     hub: copy.hub,
     appsLabel: store.apps,
   };

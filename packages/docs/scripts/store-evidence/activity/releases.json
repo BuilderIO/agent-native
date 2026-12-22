@@ -35,9 +35,9 @@
     "released": 9
   },
   "AFFiNE": {
-    "source": "https://github.com/toeverything/AFFiNE/tags",
+    "source": "https://github.com/toeverything/AFFiNE/releases",
     "counted": 12,
-    "released": 7
+    "released": 8
   },
   "Agent-Native Calendar": {
     "source": "https://github.com/BuilderIO/agent-native/tree/main/templates/calendar/changelog",
@@ -299,6 +299,11 @@
     "counted": 12,
     "released": 9
   },
+  "Kdenlive": {
+    "source": "https://apps.kde.org/kdenlive/",
+    "counted": 12,
+    "released": 12
+  },
   "LibreOffice Calc": {
     "source": "https://blog.documentfoundation.org/blog/category/announcements/",
     "counted": 12,
@@ -342,6 +347,11 @@
     "first": "2026-11-03",
     "counted": 0,
     "released": 0
+  },
+  "Material Maker": {
+    "source": "https://github.com/RodZill4/material-maker/tags",
+    "counted": 12,
+    "released": 5
   },
   "Memos": {
     "source": "https://github.com/usememos/memos/releases",
@@ -493,6 +503,11 @@
     "counted": 0,
     "released": 0
   },
+  "Shotcut": {
+    "source": "https://github.com/mltframework/shotcut/releases",
+    "counted": 12,
+    "released": 8
+  },
   "Sibelius": {
     "source": "https://www.avid.com/resource-center/sibelius-december-2025-release",
     "counted": 12,
@@ -527,12 +542,12 @@
     "counted": 12,
     "released": 0
   },
-  "Substance Designer": {
+  "Substance 3D Designer": {
     "source": "https://experienceleague.adobe.com/en/docs/substance-3d-designer/using/release-notes/all-changes",
     "counted": 12,
     "released": 10
   },
-  "Substance Painter": {
+  "Substance 3D Painter": {
     "source": "https://experienceleague.adobe.com/en/docs/substance-3d-painter/using/release-notes/all-changes",
     "counted": 12,
     "released": 11

@@ -2,7 +2,10 @@
 import { render, cleanup, within } from "@testing-library/react";
 import { afterEach, assert, it, expect } from "vitest";
 
-import { storeFieldwork } from "../../lib/store-fieldwork.server";
+import {
+  recordedFieldwork,
+  storeFieldwork,
+} from "../../lib/store-fieldwork.server";
 import { guideData } from "./guides/comparisons";
 import { alternatives } from "./store-alternatives-data";
 import { UserFeedback } from "./store-community";
@@ -23,7 +26,8 @@ it("gives an app with only bug reports no bar and no grade", () => {
     <UserFeedback id="reports" name={item.name} reports={item} />,
   );
   // oracle-change: Bug reports no longer count as user feedback, so the block says so.
-  expect(v.getByText("Not enough reviews yet")).toBeTruthy();
+  // oracle-change: Our search missed real posts, so we no longer say an app has too few reports.
+  expect(v.getByText("Still collecting reports")).toBeTruthy();
   expect(v.getByText(/^plus \d+ bug reports on GitHub/)).toBeTruthy();
   expect(v.queryByRole("img")).toBeNull();
   expect(v.getByRole("heading", { level: 3 }).textContent).toBe(
@@ -32,7 +36,8 @@ it("gives an app with only bug reports no bar and no grade", () => {
 });
 
 it("requires the same repeated task for every product in a speed comparison", () => {
-  const trial = storeFieldwork("en-US", "tldraw")?.trial;
+  // oracle-change: The checked guide leaves these timings out, so this reads the recorded runs.
+  const trial = recordedFieldwork("tldraw")?.trial;
   assert.isDefined(trial);
   // oracle-change: Only full PNG export and warm reload have six comparable pairs. Drawing was driver-bound.
   expect(matchedTasks(["Excalidraw", "tldraw"], trial)).toEqual([
@@ -110,14 +115,7 @@ it("keeps sources and feature cells aligned with the products in each English gu
 
 // oracle-change: The sync, file command and terminal tests moved whole to store-fieldwork-browsers-files and store-fieldwork-code-ai-data.
 it.each([
-  {
-    slug: "figma",
-    apps: ["Figma", "OpenPencil"],
-    times: [
-      [53.874, 55.219],
-      [57.334, 50.205],
-    ],
-  },
+  // oracle-change: The checked Figma guide has no timings. The next test keeps them off the page.
   {
     slug: "photoshop",
     apps: ["Photoshop", "Compositor"],
@@ -148,22 +146,25 @@ it.each([
     expect(run.tasks.map(({ ms }) => ms.length)).toEqual([6, 6]);
 });
 
-it("keeps the long report timings ungraded after the disk filter changed", () => {
+it("shows no speed chart in the Figma guide", () => {
+  const data = storeFieldwork("en-US", "figma");
+  assert.isDefined(data?.grid);
+  expect(data.trial).toBeUndefined();
+  expect(data.additionalTrials ?? []).toEqual([]);
+});
+
+// oracle-change: The Typora guide has its own page now, without the ungraded StackEdit timings.
+it("leaves speed ungraded on the Typora guide", () => {
   const data = storeFieldwork("en-US", "typora");
-  assert.isDefined(data?.trial);
-  assert.isDefined(data.grid);
-  expect(matchedTasks(data.grid.apps, data.trial)).toHaveLength(2);
-  for (const run of data.trial.runs)
-    expect(run.tasks.map((t) => [t.ms.length, t.attempts])).toEqual([
-      [5, 8],
-      [3, 12],
-    ]);
-  expect(speedRatios(data.grid.apps, data.trial)).toEqual([null, null]);
+  assert.isDefined(data?.grid);
+  expect(data.trial).toBeUndefined();
+  expect(speedRatios(data.grid.apps, data.trial)).toEqual([null, null, null]);
 });
 
 // oracle-change: The paired query study now supplies the grade. CSV export remains a separate diagnostic.
 it("separates the CSV save from database query speed", () => {
-  const data = storeFieldwork("en-US", "datagrip");
+  // oracle-change: The checked guide leaves these timings out, so this reads the recorded runs.
+  const data = recordedFieldwork("datagrip");
   assert.isDefined(data?.trial);
   assert.isDefined(data.grid);
   expect(speedRatios(data.grid.apps, data.trial)).toEqual([
@@ -225,7 +226,8 @@ it.each([
 ])(
   "keeps the $slug pair separate from the full grid and out of speed grades",
   ({ slug, apps, tasks }) => {
-    const data = storeFieldwork("en-US", slug);
+    // oracle-change: The checked Sibelius guide leaves its timings out, so this reads the recorded runs.
+    const data = recordedFieldwork(slug);
     assert.isDefined(data?.grid);
     const trial = data.additionalTrials?.at(0);
     assert.isDefined(trial);
@@ -248,9 +250,8 @@ it.each([
   "loom",
   "outlook",
   // oracle-change: The checked Manus guide has no timing section at all, which is tested below.
-  "google-photos",
   "capcut",
-  "tinypng",
+  // oracle-change: The checked TinyPNG guide has no timing section, which is tested with the other photo guides.
 ])("keeps %s checks without publishing an ineligible timing", (slug) => {
   const data = storeFieldwork("en-US", slug);
   assert.isDefined(data?.grid);
@@ -290,66 +291,9 @@ it.each([
   );
 });
 
-it("compares the two warm photo views without ranking local and hosted libraries", () => {
-  const data = storeFieldwork("en-US", "google-photos");
-  assert.isDefined(data?.grid);
-  const trial = data.additionalTrials?.at(0);
-  assert.isDefined(trial);
-  const { apps } = data.grid;
-  expect(trial.runs.map((run) => run.app)).toEqual(["Google Photos", "Immich"]);
-  for (const run of trial.runs) {
-    expect(run.tasks.map(({ ms, attempts }) => [ms.length, attempts])).toEqual([
-      [3, 6],
-      [3, 6],
-    ]);
-  }
-  expect(matchedTasks(apps, trial)).toEqual([
-    {
-      task: "Show the next photo",
-      values: [expect.closeTo(367.029416, 6), expect.closeTo(65.317208, 6)],
-    },
-    {
-      task: "Return to the previous photo",
-      values: [expect.closeTo(361.586542, 6), expect.closeTo(62.931541, 6)],
-    },
-  ]);
-  expect(speedRatios(apps, trial)).toEqual([null, null]);
-});
-
-it("compares completed image downloads without grading the encoders", () => {
-  const data = storeFieldwork("en-US", "tinypng");
-  assert.isDefined(data?.grid);
-  const trial = data.additionalTrials?.at(0);
-  assert.isDefined(trial);
-  const { apps } = data.grid;
-  expect(trial.runs.map(({ app }) => app)).toEqual(apps);
-  expect(
-    trial.runs.map((run) => run.tasks.map((t) => [t.ms.length, t.attempts])),
-  ).toEqual([
-    [
-      [3, 5],
-      [3, 5],
-    ],
-    [
-      [3, 5],
-      [3, 5],
-    ],
-  ]);
-  expect(matchedTasks(apps, trial)).toEqual([
-    {
-      task: "Compress and save a JPEG",
-      values: [expect.closeTo(2248.575, 3), expect.closeTo(3759.273, 3)],
-    },
-    {
-      task: "Compress and save a transparent PNG",
-      values: [expect.closeTo(1907.352, 3), expect.closeTo(5876.4345, 4)],
-    },
-  ]);
-  expect(speedRatios(apps, trial)).toEqual([null, null]);
-});
-
 it("keeps additional tasks outside a matched comparison and withholds invalid measurements", () => {
-  const trial = storeFieldwork("en-US", "tldraw")?.trial;
+  // oracle-change: The checked guide leaves these timings out, so this reads the recorded runs.
+  const trial = recordedFieldwork("tldraw")?.trial;
   assert.isDefined(trial);
   const names = ["Excalidraw", "tldraw"];
   const view = render(
@@ -415,7 +359,8 @@ it("links untimed checks to their evidence without implying a speed result", () 
 });
 
 it("grades only the two shared database diagram tasks", () => {
-  const data = storeFieldwork("en-US", "dbdiagram-io");
+  // oracle-change: The checked guide leaves these timings out, so this reads the recorded runs.
+  const data = recordedFieldwork("dbdiagram-io");
   assert.isDefined(data?.trial);
   assert.isDefined(data.grid);
   expect(matchedTasks(data.grid.apps, data.trial)).toEqual([
@@ -436,7 +381,8 @@ it("grades only the two shared database diagram tasks", () => {
 });
 
 it("keeps five verified fits per app without grading Lucidchart navigation", () => {
-  const data = storeFieldwork("en-US", "lucidchart");
+  // oracle-change: The checked guide leaves these timings out, so this reads the recorded runs.
+  const data = recordedFieldwork("lucidchart");
   assert.isDefined(data?.grid);
   assert.isDefined(data.trial);
   // oracle-change: Equal pointer travel moved the diagrams different distances. Only Fit restored a common view.
@@ -458,7 +404,8 @@ it("keeps five verified fits per app without grading Lucidchart navigation", () 
 });
 
 it("keeps the two-app diagram study separate from the four-app fit check", () => {
-  const data = storeFieldwork("en-US", "lucidchart");
+  // oracle-change: The checked guide leaves these timings out, so this reads the recorded runs.
+  const data = recordedFieldwork("lucidchart");
   const pair = data?.additionalTrials?.at(0);
   assert.isDefined(data?.grid);
   assert.isDefined(pair);
@@ -481,7 +428,8 @@ it("keeps the two-app diagram study separate from the four-app fit check", () =>
 });
 
 it("shows the isolated Cursor and Zed measurements without a speed grade", () => {
-  const trial = storeFieldwork("en-US", "cursor")?.trial;
+  // oracle-change: The checked guide leaves these timings out, so this reads the recorded runs.
+  const trial = recordedFieldwork("cursor")?.trial;
   assert.isDefined(trial);
   const names = ["Cursor", "Zed"];
   expect(matchedTasks(names, trial)).toEqual([
@@ -494,47 +442,30 @@ it("shows the isolated Cursor and Zed measurements without a speed grade", () =>
   expect(view.getByText(/Six of 20 pairs/)).toBeTruthy();
 });
 
-it.each(["vs-code", "warp", "conductor", "claude-code", "manus", "chatgpt"])(
-  "leaves old timings out of the %s guide",
-  (slug) => {
-    const data = storeFieldwork("en-US", slug);
-    assert.isDefined(data?.grid);
-    expect(data.trial).toEqual(guideData(slug)?.trial);
-    expect(data.additionalTrials ?? []).toEqual(
-      guideData(slug)?.additionalTrials ?? [],
-    );
-  },
-);
-
 it.each([
-  [
-    "indesign",
-    [6, 4],
-    [
-      [38.274, 37.533],
-      [35.221, 36.293],
-    ],
-  ],
-  // oracle-change: Todoist now brings its own page, without timings.
-] as const)(
-  "publishes only the matched Mac workflows for %s without a speed grade",
-  (slug, counts, medians) => {
-    const data = storeFieldwork("en-US", slug);
-    assert.isDefined(data?.grid);
-    assert.isDefined(data.trial);
-    expect(data.trial.runs).toEqual([]);
-    const study = data.additionalTrials?.[0];
-    assert.isDefined(study);
-    expect(speedRatios(data.grid.apps, study)).toEqual([null, null]);
-    expect(
-      matchedTasks(data.grid.apps, study).map(({ values }) =>
-        values.map((ms) => Number(ms.toFixed(3))),
-      ),
-    ).toEqual(medians);
-    for (const run of study.runs)
-      expect(run.tasks.map((task) => task.ms.length)).toEqual(counts);
-  },
-);
+  "vs-code",
+  "cursor",
+  "warp",
+  "conductor",
+  "claude-code",
+  "manus",
+  "chatgpt",
+  "datagrip",
+  "tableplus",
+  "miro",
+  "lucidchart",
+  "omnigraffle",
+  "dbdiagram-io",
+  "tldraw",
+  "sibelius",
+])("leaves old timings out of the %s guide", (slug) => {
+  const data = storeFieldwork("en-US", slug);
+  assert.isDefined(data?.grid);
+  expect(data.trial).toEqual(guideData(slug)?.trial);
+  expect(data.additionalTrials ?? []).toEqual(
+    guideData(slug)?.additionalTrials ?? [],
+  );
+});
 
 it("uses the same PSD import and PNG write observations for all three native editors", () => {
   const trial = storeFieldwork("en-US", "photoshop")?.trial;

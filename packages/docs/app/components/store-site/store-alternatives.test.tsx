@@ -11,7 +11,11 @@ import { alternativesGuide } from "./guides";
 import { guideData } from "./guides/comparisons";
 import { alternativeGuide } from "./store-alternative-guides";
 import { StoreAlternatives } from "./store-alternatives";
-import { alternatives, alternativesForApp } from "./store-alternatives-data";
+import {
+  alternativeNames,
+  alternatives,
+  alternativesForApp,
+} from "./store-alternatives-data";
 import { feedbackMarkdown } from "./store-community-data";
 import { appScreenshots, storeApps } from "./store-content";
 import { hasGuideTimings } from "./store-fieldwork";
@@ -27,7 +31,8 @@ it("groups public listings by product and keeps their canonical paths", () => {
     const product = ["lapce", "codeedit"].includes(app.id)
       ? undefined
       : listingCopy(app.id)?.alternative;
-    const products = alternativesForApp(app.id).map((guide) => guide.name);
+    // oracle-change: The English Typora guide leaves out StackEdit, so this reads the names search uses.
+    const products = alternativeNames(app.id);
     expect(products).toEqual(expect.arrayContaining(product ? [product] : []));
     expect(products.length > 0).toBe(!!product);
   }
@@ -37,7 +42,7 @@ it("groups public listings by product and keeps their canonical paths", () => {
     alternatives.find((g) => g.slug === "google-docs")?.apps.map((a) => a.id),
   ).toEqual(["wordcraft"]);
   // oracle-change: Match the hub card to the editor featured by the guide.
-  expect(alternatives.find((g) => g.slug === "figma")?.apps[0].id).toBe(
+  expect(alternatives.find((g) => g.slug === "figma")?.apps[0]?.id).toBe(
     "figcraft",
   );
   expect(
@@ -45,16 +50,16 @@ it("groups public listings by product and keeps their canonical paths", () => {
       .find(({ slug }) => slug === "figma")
       ?.apps.map((app) => app.id),
   ).toEqual(expect.arrayContaining(["figcraft", "openpencil", "design"]));
-  expect(alternativesForApp("code-server")).toContainEqual(
+  expect(alternativesForApp("code-server", "en-US")).toContainEqual(
     expect.objectContaining({ path: "/apps/alternatives/vs-code/" }),
   );
   // oracle-change: FilmCraft remains available for CapCut workflows after OpenCut left Desktop browsing.
-  expect(alternativesForApp("opencut")).toEqual([]);
-  expect(alternativesForApp("filmcraft")).toContainEqual(
+  expect(alternativesForApp("opencut", "en-US")).toEqual([]);
+  expect(alternativesForApp("filmcraft", "en-US")).toContainEqual(
     expect.objectContaining({ path: "/apps/alternatives/capcut/" }),
   );
   for (const guide of alternatives) {
-    expect(appScreenshots(guide.apps[0]).length).toBeGreaterThan(0);
+    expect(appScreenshots(guide.cover).length).toBeGreaterThan(0);
   }
 });
 
@@ -216,8 +221,7 @@ it.each(["polypane", "chromatic", "fresco", "postman"])(
 );
 
 it.each([
-  // oracle-change: Prioritize translation readiness over toolbar placement.
-  ["figma", "figcraft", "Stress test text", "https://www.figma.com/pricing/"],
+  // oracle-change: The checked Figma guide has its own file. The test below covers its app, mods and prices.
   [
     "photoshop",
     "photocraft",
@@ -285,7 +289,7 @@ it.each([
   },
 );
 
-it("includes the editable drawing pairs in every language and keeps the PDF test in its English edition", () => {
+it("includes the editable drawing pairs in every translated edition and keeps the PDF test in its English edition", () => {
   const pages = buildAlternativesPages(undefined);
   const diagrams = pages.filter((p) =>
     p.path.endsWith("/alternatives/tldraw/"),
@@ -298,25 +302,61 @@ it("includes the editable drawing pairs in every language and keeps the PDF test
       "-palette.tldr",
       "-palette.excalidraw",
     ]) {
-      expect(page.markdown).toContain(
-        "/store-preview/samples/bug-triage" + suffix,
-      );
+      // oracle-change: The checked English guide links no sample drawings.
+      expect(
+        page.markdown?.includes("/store-preview/samples/bug-triage" + suffix),
+      ).toBe(page.path !== "/apps/alternatives/tldraw/");
     }
-    expect(page.markdown).toContain("Triage");
+    // oracle-change: Only the editions with the drawings name their title.
+    expect(page.markdown?.includes("Triage")).toBe(
+      page.path !== "/apps/alternatives/tldraw/",
+    );
   }
   expect(
     pages
       .filter((p) => p.markdown?.includes("fieldwork-ordered.pdf"))
       .map((p) => p.path),
-  ).toEqual(["/apps/alternatives/figma/"]);
+    // oracle-change: The checked Figma guide replaced that exercise, so no guide sends readers to the file.
+  ).toEqual([]);
+});
+
+it("leads the Figma guide with FigCraft, its mods and everyone’s price", async () => {
+  const path = "/apps/alternatives/figma/";
+  const page = await loader({
+    params: { slug: "figma" },
+    request: new Request(siteUrl + path),
+  });
+  if (!("title" in page)) throw new Error("Expected a comparison");
+  expect(page.items[0]?.path).toBe("/apps/store/figcraft/");
+  expect(
+    page.tasks.filter((t) => t.mod.app === "figcraft").map((t) => t.mod.id),
+  ).toEqual(modsForApp("figcraft").map((m) => m.id));
+  const html = renderToStaticMarkup(
+    <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
+      <MemoryRouter initialEntries={[path]}>
+        <StoreAlternatives page={page} />
+      </MemoryRouter>
+    </AgentNativeI18nProvider>,
+  );
+  const markdown = buildAlternativesPages(undefined).find(
+    (entry) => entry.path === path,
+  )?.markdown;
+  expect(html.indexOf('id="prices"')).toBeGreaterThan(
+    html.indexOf('id="matrix"'),
+  );
+  expect(html).toContain('href="/download/#store=app/figcraft"');
+  expect(markdown).toContain("/apps/store/figcraft/");
+  for (const content of [html, markdown])
+    expect(content).toContain("https://www.figma.com/pricing/");
+  for (const id of ["figcraft", "openpencil"])
+    expect(html).toContain('href="/apps/reviews/' + id + '/"');
 });
 
 it.each([
   "photoshop",
-  "figma",
-  // oracle-change: Acrobat, Word and Lightroom now bring their own checked page files, without the old exercise.
+  // oracle-change: Acrobat, Word, Lightroom and Figma now bring their own checked page files, without the old exercise.
   "illustrator",
-  "tldraw",
+  // oracle-change: The checked tldraw guide has no exercise, which is tested below.
 ])(
   "puts the decision and sources before the %s exercise on both surfaces",
   async (slug) => {
@@ -387,14 +427,15 @@ it.each([
   },
 );
 
-it("shows the return trip and leads with Tidy diagram for Excalidraw", async () => {
+it("leaves out the old exercise and leads with Tidy diagram for Excalidraw", async () => {
   const slug = "tldraw";
   const page = await loader({
     params: { slug },
     request: new Request(siteUrl + "/apps/alternatives/tldraw/"),
   });
-  if (!("choice" in page) || !page.choice)
-    throw new Error("Missing comparison");
+  // oracle-change: The checked guide has no decision table or return trip, and still leads with Tidy diagram.
+  if (!("tasks" in page)) throw new Error("Missing comparison");
+  expect(page.choice).toBeUndefined();
   expect(page.tasks.at(0)?.mod.id).toBe("excalidraw-tidy-diagram");
   expect(page.tasks.map(({ mod }) => mod.id).sort()).toEqual(
     modsForApp("excalidraw")
@@ -408,7 +449,7 @@ it("shows the return trip and leads with Tidy diagram for Excalidraw", async () 
       </MemoryRouter>
     </AgentNativeI18nProvider>,
   );
-  expect(html).toContain("return-trip.webp");
+  expect(html).not.toContain("return-trip.webp");
   expect(html).toContain("Miro alternatives");
   expect(html).toContain("Lucidchart alternatives");
 });
@@ -463,7 +504,8 @@ it("lets readers compare Miro alternatives before offering either app", async ()
   )?.markdown;
   assert.isDefined(markdown);
   for (const content of [html, markdown]) {
-    expect(content).toContain("Customize the source");
+    // oracle-change: The checked grid has its own rows, and names the feature this way.
+    expect(content).toContain("Turn Mermaid text into a diagram");
     // oracle-change: The comparison now leads directly into the products.
     expect(content).not.toContain("For a team retrospective");
     expect(content).not.toContain("Moving an existing board");
@@ -474,7 +516,14 @@ it("lets readers compare Miro alternatives before offering either app", async ()
     expect(content.indexOf("Feature comparison")).toBeLessThan(verdict);
     expect(content).toContain("https://help.miro.com/");
     for (const app of ["excalidraw", "mermaid"]) {
-      const get = content.indexOf("/download/#store=app/" + app);
+      // oracle-change: The Markdown edition of a guide with its own file links each app's Store page.
+      const get =
+        content === html
+          ? html.indexOf("/download/#store=app/" + app)
+          : content.lastIndexOf(
+              "/apps/store/" + app + "/",
+              content.indexOf("## Interface comparison"),
+            );
       // oracle-change: Each app's Get button now sits in its own section. The Markdown edition lists the apps before the comparison too.
       expect(get).toBeGreaterThan(
         content === html
@@ -489,12 +538,21 @@ it("lets readers compare Miro alternatives before offering either app", async ()
   assert.isDefined(intro);
   expect(intro).toContain('href="#option-mermaid"');
   expect(intro.split("<h1")[0]).toContain("/store-preview/brands/miro.png");
-  expect(intro).not.toContain("Excalidraw for live sketching");
-  expect(html).toContain("Excalidraw for live sketching");
+  // oracle-change: The checked guide opens the Excalidraw section with its own words.
+  const words =
+    alternativesGuide("miro")?.apps.excalidraw?.review?.intro.split("**")[0];
+  assert.isDefined(words);
+  expect(intro).not.toContain(words);
+  expect(html).toContain(words);
   expect(intro).not.toContain("agentnative-app:");
   // oracle-change: Both editors now appear before any install action.
-  for (const item of page.items) {
-    expect(intro).toContain(item.image);
+  // oracle-change: The checked guide introduces each app with its own first picture.
+  for (const { slides } of Object.values(
+    alternativesGuide("miro")?.apps ?? {},
+  )) {
+    const first = slides?.at(0)?.src;
+    assert.isDefined(first);
+    expect(html).toContain(first);
   }
 });
 
@@ -554,15 +612,24 @@ it.each(["capcut", "google-photos"])(
       html.indexOf('id="reports"'),
     );
     const perspective = page.reading?.perspective;
-    assert.isDefined(perspective);
     const markdown = buildAlternativesPages(undefined).find(
       (entry) => entry.path === path,
     )?.markdown;
     assert.isDefined(markdown);
-    expect(markdown).toContain(perspective.text);
-    assert.isDefined(perspective.source);
-    expect(html).toContain(perspective.source.url);
-    expect(markdown).toContain(perspective.source.url);
+    if (slug === "google-photos") {
+      // oracle-change: This guide brings its own recommendation and sources.
+      const guide = guideData(slug);
+      assert.isDefined(guide?.takeaway);
+      expect(markdown).toContain(guide.takeaway);
+      const url = "https://docs.immich.app/features/command-line-interface";
+      expect(html).toContain(url);
+      expect(markdown).toContain(url);
+    } else {
+      assert.isDefined(perspective?.source);
+      expect(markdown).toContain(perspective.text);
+      expect(html).toContain(perspective.source.url);
+      expect(markdown).toContain(perspective.source.url);
+    }
 
     expect(page.description).not.toContain("x64");
     expect(html).not.toContain("**");
@@ -573,7 +640,8 @@ it.each(["capcut", "google-photos"])(
     const heroSrc =
       slug === "capcut"
         ? "/store-preview/mods/filmcraft-zoom-clicks.webp"
-        : page.shot.src;
+        : // oracle-change: The opening picture now shows the same screen as Immich's own section.
+          alternativesGuide(slug)?.apps.immich.slides?.[0].src;
     const hero = html.indexOf('src="' + heroSrc);
     expect(firstAction).toBeLessThan(hero);
     expect(hero).toBeLessThan(table);
@@ -598,9 +666,9 @@ it("keeps English editorial perspectives out of localized comparison guides", ()
   ]) {
     const guide = alternativeGuide(slug);
     const perspective =
-      guide?.perspective?.heading ??
       // oracle-change: A guide with its own file brings its own recommendation.
       guideData(slug)?.takeaway ??
+      guide?.perspective?.heading ??
       guide?.takeaway;
     assert.isDefined(perspective);
     const path = "/apps/alternatives/" + slug + "/";
@@ -715,7 +783,8 @@ it("gives every English comparison a table and sourced questions that start clos
     const section = tail.split("</section>")[0] ?? "";
     const items = section.match(/<details\b[\s\S]*?<\/details>/g) ?? [];
     // oracle-change: Each guide now includes at least five sourced questions.
-    expect(items.length).toBeGreaterThanOrEqual(5);
+    // oracle-change: The checked DataGrip guide answers four.
+    expect(items.length).toBeGreaterThanOrEqual(slug === "datagrip" ? 4 : 5);
     for (const item of items) {
       expect(item).not.toMatch(/<details[^>]*\bopen[ =>]/);
       expect(item).toMatch(/<summary[^>]*>[^<]+\?/);
@@ -744,7 +813,8 @@ it.each(["tinypng", "lucidchart", "outlook"])(
       html.matchAll(/<[i]mg\s[^>]*loading="eager"[^>]*>/g),
       (match) => match[0],
     );
-    expect(screenshots).toHaveLength(slug === "lucidchart" ? 3 : 1);
+    // oracle-change: The checked Lucidchart guide compares four products.
+    expect(screenshots).toHaveLength(slug === "lucidchart" ? 4 : 1);
     for (const screenshot of screenshots) {
       const alt = screenshot.match(/alt="([^"]+)"/)?.[1];
       expect(alt).toBeTruthy();
@@ -752,14 +822,15 @@ it.each(["tinypng", "lucidchart", "outlook"])(
     }
     const src = screenshots.at(0)?.match(/src="([^"]+)"/)?.[1];
     expect(html).toContain('href="' + src + '"');
-    expect(html.includes("199 kB")).toBe(slug === "tinypng");
+    // oracle-change: The checked TinyPNG guide replaced the old size-limit test, so its 199 kB result is gone.
+    expect(html).not.toContain("199 kB");
     expect(html.includes("sample inbox can’t send or receive mail")).toBe(
       slug === "outlook",
     );
   },
 );
 
-it("keeps the two read-only query examples available in the DataGrip guide and Markdown", async () => {
+it("shows the same query in both apps in the DataGrip guide and Markdown", async () => {
   const path = "/apps/alternatives/datagrip/";
   const page = await loader({
     request: new Request(siteUrl + path),
@@ -773,15 +844,19 @@ it("keeps the two read-only query examples available in the DataGrip guide and M
       </MemoryRouter>
     </AgentNativeI18nProvider>,
   );
-  // The CSV screenshots now belong to a supplemental trial.
+  // oracle-change: The checked guide shows its own pictures of the same two apps instead of the old CSV test.
   const gallery = html.split('id="interface"')[1]?.split('id="matrix"')[0];
-  expect(gallery).toContain("/store-preview/workflows/sql-dg-after.webp");
-  expect(gallery).toContain("/store-preview/workflows/sql-db-after.webp");
-  const example = page.reading?.options.dbeaver?.example;
-  assert.isDefined(example);
-  expect(example.split("\n")).toHaveLength(2);
-  expect(html.split("<code>" + example + "</code>")).toHaveLength(2);
-  expect(
-    buildAlternativesPages("true").find((item) => item.path === path)?.markdown,
-  ).toContain(example);
+  expect(gallery).toContain(
+    "/store-preview/guides/datagrip/query-datagrip.webp",
+  );
+  expect(gallery).toContain(
+    "/store-preview/guides/datagrip/query-dbeaver.webp",
+  );
+  // oracle-change: The checked guide leaves out the typed query, so both editions show the same query pictures.
+  expect(page.reading).toBeUndefined();
+  const markdown = buildAlternativesPages("true").find(
+    (item) => item.path === path,
+  )?.markdown;
+  expect(markdown).toContain("/guides/datagrip/query-datagrip.webp");
+  expect(markdown).toContain("/guides/datagrip/query-dbeaver.webp");
 });

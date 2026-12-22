@@ -19,7 +19,7 @@ import {
   buildAlternativesPages,
   guideScore,
 } from "./alternatives-pages.server";
-import { storeFieldwork } from "./store-fieldwork.server";
+import { recordedFieldwork, storeFieldwork } from "./store-fieldwork.server";
 import { guideScores } from "./store-report.server";
 import { buildReviewPages, reviewReport } from "./store-review.server";
 
@@ -41,6 +41,8 @@ it("counts each alternative separately and locates the original on either side o
   expect(countsFor("figma")).toMatchObject([
     { app: "FigCraft" },
     { app: "OpenPencil" },
+    // oracle-change: The checked Figma guide compares Agent-Native Design too.
+    { app: "Agent-Native Design" },
   ]);
   expect(
     storeFieldwork("en-US", "autocad")?.grid?.rows.find(
@@ -71,9 +73,9 @@ it("counts each alternative separately and locates the original on either side o
   ]);
 });
 
-// oracle-change: The new TablePlus grid timings replace the CSV baseline in this guide only.
+// oracle-change: The checked TablePlus and DataGrip guides leave timings out, so these read the recorded runs.
 it("scores only the two matched desktop queries for TablePlus", () => {
-  const trial = storeFieldwork("en-US", "tableplus")?.trial;
+  const trial = recordedFieldwork("tableplus")?.trial;
   if (!trial) throw new Error("Missing query results");
   const apps = ["TablePlus", "DBeaver"];
   expect(matchedTasks(apps, trial)).toEqual([
@@ -109,7 +111,7 @@ it("scores only the two matched desktop queries for TablePlus", () => {
 });
 
 it("keeps the earlier DataGrip CSV export separate from query timings", () => {
-  const data = storeFieldwork("en-US", "datagrip");
+  const data = recordedFieldwork("datagrip");
   assert.isDefined(data?.trial);
   expect(
     matchedTasks(["DataGrip", "DBeaver"], data.trial).map((r) => r.task),
@@ -147,13 +149,18 @@ it("keeps the local OpenClaw edition distinct from upstream automation and names
     ["capcut", "automatic-captions"],
     ["final-cut-pro", "automatic-captions"],
     ["premiere-pro", "speech-transcription"],
-    ["audition", "recording-retakes"],
   ] as const) {
     const row = storeFieldwork("en-US", slug)?.grid?.rows.find(
       (item) => item.id === id,
     );
     expect(row?.values.at(-1)).toBe("missing");
   }
+  // oracle-change: SoundCraft records in its own desktop version but not in the Store version, so the checked guide marks it partial.
+  expect(
+    storeFieldwork("en-US", "audition")?.grid?.rows.find(
+      (row) => row.id === "recording",
+    )?.values,
+  ).toEqual(["verified", "verified", "partial"]);
 });
 
 it("uses the same feedback counts, links and takeaways when a product has a dedicated study", () => {
@@ -180,24 +187,35 @@ it("uses the same feedback counts, links and takeaways when a product has a dedi
       "Mermaid Live Editor",
       "PhotoCraft",
       "Excalidraw",
+      // oracle-change: The checked Miro guide shows the shared count for Miro too.
+      "Miro",
+      // oracle-change: The checked Figma guide shows the shared counts for all three.
+      "Figma",
+      "FigCraft",
+      "OpenPencil",
     ]),
   );
 });
 
 it("counts missing recording and backup features against each alternative", () => {
   // oracle-change: The covered and compromise totals described no page, so only the per-app counts remain.
+  // oracle-change: The checked Google Photos guide covers the full version of Immich, not the smaller Store edition.
   expect(countsFor("google-photos")).toMatchObject([
-    { app: "Immich", supported: 1, missing: 5 },
+    { app: "Immich", supported: 9, missing: 2 },
   ]);
-  // oracle-change: Neither Store alternative covers Live’s microphone recording.
+  // oracle-change: The checked guide counts what the openDAW website records and says the Store version can’t.
   const live = storeFieldwork("en-US", "ableton-live")?.grid;
   expect(live?.apps).toEqual(["Ableton Live", "openDAW", "Helio"]);
-  expect(
-    live?.rows.find((row) => row.id === "microphone-recording")?.values,
-  ).toEqual(["verified", "missing", "missing"]);
-  expect(
-    live?.rows.find((row) => row.id === "midi-performance-capture")?.values,
-  ).toEqual(["verified", "missing", "verified"]);
+  expect(live?.rows.find((row) => row.id === "microphone")?.values).toEqual([
+    "verified",
+    "partial",
+    "missing",
+  ]);
+  expect(live?.rows.find((row) => row.id === "midi-keyboard")?.values).toEqual([
+    "verified",
+    "partial",
+    "verified",
+  ]);
 });
 
 // oracle-change: Site-wide totals changed with every page. These checks catch a missing page, product, picture or Markdown edition instead.
@@ -213,9 +231,13 @@ it("keeps every guide complete, with its products, pictures and Markdown edition
     const absent = listed.filter(
       ({ id }) => !rows.some((row) => row.id === id),
     );
-    expect(absent.map(({ id }) => id)).toEqual(
-      guide.slug === "figma" ? ["design"] : [],
+    // oracle-change: A guide can cover an app it hasn’t compared tool by tool, if it says so above the table. Agent-Native Design is graded in the Figma guide now, so it’s no longer an exception.
+    const unchecked = (page?.outside ?? []).filter(
+      ({ name }) => !grid.apps.includes(name),
     );
+    for (const { name } of unchecked)
+      expect(guideData(guide.slug)?.gridIntro).toContain(name);
+    expect(absent.map(({ id }) => id)).toEqual(unchecked.map(({ id }) => id));
     expect(rows).toHaveLength(grid.apps.length - 1);
     for (const row of grid.rows) {
       expect(row.values).toHaveLength(grid.apps.length);
@@ -237,8 +259,9 @@ it("keeps every review complete, with its pictures and Markdown edition", () => 
 });
 
 it("reviews an app from its guide's own feature list when the original has no comparison file", () => {
-  const review = reviews.find(({ id }) => id === "squoosh");
-  const guide = alternatives.find(({ slug }) => slug === "tinypng");
+  const review = reviews.find(({ id }) => id === "compositor");
+  // oracle-change: TinyPNG now has its own comparison file. Photoshop still has none.
+  const guide = alternatives.find(({ slug }) => slug === "photoshop");
   assert.isDefined(review);
   assert.isDefined(guide);
   expect(guideData(guide.slug)).toBeUndefined();
@@ -253,12 +276,16 @@ it("reviews an app from its guide's own feature list when the original has no co
   expect(report.trials).toEqual([]);
 });
 
-it("uses the same Graphviz Online sample for both diagram guides", () => {
+// oracle-change: The checked Lucidchart guide no longer compares Graphviz Online.
+it("shows the Graphviz Online sample only in the guide that compares it", () => {
   const sample = (slug: string) =>
     storeFieldwork("en-US", slug)?.feedback?.find(
       (item) => item.name === "Graphviz Online",
     );
   const graphviz = sample("omnigraffle");
   assert.isDefined(graphviz);
-  expect(sample("lucidchart")).toEqual(graphviz);
+  expect(sample("lucidchart")).toBeUndefined();
+  expect(storeFieldwork("en-US", "lucidchart")?.grid?.apps).not.toContain(
+    "Graphviz Online",
+  );
 });
