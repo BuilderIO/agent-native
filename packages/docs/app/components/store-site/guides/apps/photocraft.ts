@@ -12,16 +12,16 @@ export const photocraft: AppGuide = {
     "Open PhotoCraft and you might reach for your favorite Photoshop shortcut without thinking. The panels are where you left them, and your PSDs open with their layers intact. So what would you miss if you cancelled Photoshop?",
   verdict: {
     intro:
-      "If you’ve spent years in Photoshop, PhotoCraft won’t ask you to start again. The tools and layers are where you expect them, and most PSDs open with their layers intact. **It’s ready for a lot of everyday editing, but not for every job Photoshop does**, and its makers still call it early alpha.",
+      "If you’ve spent years in Photoshop, PhotoCraft won’t ask you to start again. The tools and layers are where you expect them, and every PSD we tried opened with its layers. **It’s enough for a lot of everyday editing, but not if you rely on Photoshop plug-ins or Generative Fill.** Its makers call it early alpha and say it isn’t ready to replace Photoshop for daily professional work.",
     good: [
-      "**You can share PSDs with people who use Photoshop.** Layers, text and curves came through in our sample files, and text we changed in PhotoCraft could still be edited in Photoshop. Check files with artboards, pattern fills or 32-bit color before you rely on them.",
-      "**It costs nothing, and you don’t need an account.** Photoshop alone is $22.99 a month in the US with a year’s commitment, or about $276 a year. PhotoCraft is open source and runs on Mac, Windows and Linux. Its documentation says it works offline too.",
-      "**Large files can open quickly.** A simple 340 MB PSD took about four tenths of a second in both editors, and saving it back was slightly quicker in PhotoCraft. PNG export was the slow spot, at nearly twice Photoshop’s time.",
+      "**You can share PSDs with people who use Photoshop.** Layers, text and curves came through in our sample files, and text we changed in PhotoCraft could still be edited in Photoshop. Check files with Hue/Saturation layers, artboards, pattern fills or 32-bit color before you rely on them.",
+      "**It costs nothing, and you don’t need an account.** With a year’s commitment, Photoshop is $22.99 a month in the US, or $19.99 in a plan with Lightroom. PhotoCraft is open source and runs on Mac, Windows and Linux. Its documentation says it works offline too.",
+      "**Big files don’t have to mean long waits.** In the Mac app, opening and saving a large, simple PSD took about as long as in Photoshop. PNG export took nearly twice as long, which adds up if you do it all day.",
     ],
     bad: [
-      "**A crash can cost you unsaved work.** One person says version 0.24.6 often closes when they merge two layers, so save before big changes and keep the original file. If it feels slow, check which graphics card it’s using. Changing that and allowing more memory fixed it for someone else.",
-      "**Cutouts and big removals take handwork.** Photoshop separated an owl from its background in one click, while PhotoCraft left much of the background attached. Where we removed a bus, it left rough, repeated rock. Small spots, like a star on a soft background, disappear cleanly.",
-      "**Fast lines with a small, hard brush can look jagged.** The same quick mouse stroke was smooth in Photoshop but made of short straight pieces in PhotoCraft. Big soft brushes were fine. We haven’t tested a pen, so try yours first if you draw for a living.",
+      "**Crashes and slowdowns still happen.** People report it closing while they work, including one on Windows who was merging layers in version 0.24.6. Save often and keep the original file. If it feels slow, check that it’s using your graphics card and has enough memory. That fixed it for one person.",
+      "**Cutouts and big removals take handwork.** A one-click cutout can leave much of the background behind, even when Photoshop’s comes out clean. Removing something large can leave a rough patch to rebuild with the Clone Stamp. Small spots on a soft background disappear cleanly.",
+      "**Fast lines with a small, hard brush can look jagged.** A quick mouse stroke that was smooth in Photoshop came out as short, straight pieces in PhotoCraft. Big soft brushes were fine. We haven’t tested a pen, so try yours first if you draw for a living.",
     ],
   },
   edition:
@@ -104,7 +104,7 @@ export const photocraft: AppGuide = {
   tradeoff:
     "Curves, masks and blend modes cover most everyday color work. **Automation is where the switch gets harder.** Photoshop plug-ins won’t load, and an action can stop partway through if it calls a command PhotoCraft doesn’t support. If you mostly open a photo, adjust it and export it, you may never run into either. If your week depends on a retouching panel or a batch action, check that first.",
   takeaway:
-    "**Switch if you mostly edit photos.** It’s also a good second editor for opening and fixing PSDs. PhotoCraft is still in early alpha, so keep backups.\n\n**Stay with Photoshop if you depend on clean cutouts, Generative Fill or warped Smart Objects.** PhotoCraft can flatten a warped mockup when you swap the picture inside. A free editor gets expensive quickly if you have to redo that work by hand.",
+    "**Switch if you mostly edit photos.** PhotoCraft is also a good second editor for opening and fixing PSDs.\n\n**Stay with Photoshop if you depend on clean cutouts, Generative Fill or warped Smart Objects.** PhotoCraft can flatten a warped mockup when you swap the picture inside. A free editor gets expensive quickly if you have to redo that work by hand.",
   method: [
     [
       "Performance covers opening, saving and exporting one 340 MB PSD, plus a blur on a separate 4K PNG, all in the Mac apps on one M4 Max. We take the median of at least three runs per task. The apps ran one after another, not in alternating rounds.",
