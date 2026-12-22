@@ -55,7 +55,7 @@ it("finishes once without a second model call when final verification throws syn
   expect(calls).toBe(1);
   expect(guard).toHaveBeenCalledTimes(1);
   expect(capture).toHaveBeenCalledExactlyOnceWith(
-    failure,
+    expect.objectContaining({ message: "Internal Server Error" }),
     expect.objectContaining({
       route: "agent-chat",
       errorMessagePolicy: "omit",
