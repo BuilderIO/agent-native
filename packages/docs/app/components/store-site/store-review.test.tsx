@@ -104,7 +104,8 @@ it.each(reviews)(
       "reports",
       "development",
       "customization",
-      "mods",
+      // oracle-change: Mods are for apps in the Store.
+      ...(listed ? ["mods"] : []),
       "recommendation",
       "questions",
       "related-guides",
@@ -126,18 +127,27 @@ it.each(reviews)(
       .split('id="customization"')[1]
       ?.split("</section>")[0];
     assert.isDefined(customization);
-    expect(customization.match(/href="#mods"/g)).toHaveLength(1);
-    expect(customization).toContain(
-      `aria-label="Customize with mods · ${review.name}"`,
+    // oracle-change: Mods are for apps in the Store, so other reviews never mention them.
+    expect(customization.match(/href="#mods"/g) ?? []).toHaveLength(
+      listed ? 1 : 0,
     );
+    expect(
+      customization.includes(
+        `aria-label="Customize with mods · ${review.name}"`,
+      ),
+    ).toBe(listed);
     const mods = html.split('id="mods"')[1]?.split("</section>")[0];
     // The app’s icon is on the picture, not beside the mod’s name.
-    assert.isDefined(mods);
-    for (const title of mods.split("<h3").slice(1))
+    expect(Boolean(mods)).toBe(listed);
+    for (const title of mods?.split("<h3").slice(1) ?? [])
       expect(title.split("</h3>")[0]).not.toContain("src=");
-    expect(mods).toContain(`href="/apps/mods/?app=${review.id}"`);
+    expect(mods?.includes(`href="/apps/mods/?app=${review.id}"`) ?? false).toBe(
+      listed,
+    );
     // oracle-change: The review explains mods in its own words.
-    expect(html).toContain("Mods change how an app looks or works.");
+    expect(html.includes("Mods change how an app looks or works.")).toBe(
+      listed,
+    );
     const md = buildReviewPages(guideScore, siteUrl).find(
       (r) => r.path === review.path,
     )?.markdown;
@@ -338,9 +348,12 @@ it.each(reviews.filter(({ id }) => storeApps.some((app) => app.id === id)))(
       expect(links.review).toBeUndefined();
       // oracle-change: These listings lead with a different guide from the one their review uses.
       const guide =
-        { dbeaver: "tableplus", zed: "cursor", openslide: "pitch" }[
-          review.id
-        ] ?? review.original;
+        {
+          dbeaver: "tableplus",
+          openslide: "pitch",
+          univer: "google-sheets",
+          zed: "cursor",
+        }[review.id] ?? review.original;
       expect(links.readingPath).toBe(`/apps/alternatives/${guide}/`);
     }
   },

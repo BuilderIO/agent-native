@@ -241,7 +241,7 @@ export const wordcraft: AppGuide = {
     "mail-merge":
       "Word can print or email merged letters. WordCraft creates the letters but doesn’t send them. Google Docs has no mail merge of its own, but add-ons from other companies can make the letters.",
     "ai-writing-help":
-      "Copilot in Word and Gemini in Google Docs need an eligible plan. WordCraft has no built-in assistant.",
+      "Copilot in Word and Gemini in Google Docs need an eligible plan. WordCraft has none of its own, but you can connect an outside one, such as Claude, with some technical setup.",
     "spelling-and-grammar":
       "All three check spelling. Word and Google Docs check grammar too. WordCraft has simpler grammar rules for a few languages.",
     dictation:

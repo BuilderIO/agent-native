@@ -145,13 +145,13 @@ export const onenote: GuideData = {
       {
         id: "search-pictures",
         name: "Find words inside pictures",
-        values: ["verified", "partial", "unknown"],
+        values: ["verified", "partial", "missing"],
         sources: [
           "https://support.microsoft.com/en-us/onenote/onenote-help-and-learning/search-notes-in-onenote",
           "https://github.com/AlienTechSoftware/notecraft/blob/main/docs/feature-parity.md",
-          "",
+          "https://github.com/toeverything/AFFiNE/blob/v0.27.4/packages/common/reader/src/reader.ts#L719-L729",
         ],
-        note: "NoteCraft reads printed words in Latin letters, once you’ve set up its text reader. We haven’t tried this.",
+        note: "NoteCraft reads printed words in Latin letters, once you’ve set up its text reader. We haven’t tried this. AFFiNE’s search covers a picture’s caption, not the words in the picture.",
       },
       {
         id: "password",

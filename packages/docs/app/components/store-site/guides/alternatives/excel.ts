@@ -485,7 +485,27 @@ export const excelAlternatives: AlternativesGuide = {
   },
   compatibility: {
     heading: "Do Excel files survive the round trip?",
-    body: "**Plain tables did better. Designed templates failed in every app.** We opened the same 20 workbooks in each app, changed one cell, saved, and opened the copy in Excel. A workbook passes only if it looks right in the app and again in Excel, and Excel doesn’t ask to repair it. The grade is the share that pass.\n\n**GenOffice Sheets: 9 of 20.** Its saved copies held up best, and 19 of them looked right in Excel. Excel asked to repair the other one. On screen it’s a different story: all eight designed templates had black areas, often with the text hidden. We made these copies with its command-line tool, not from its window.\n\n**LibreOffice Calc: 9 of 20, one short of a C.** We saved these copies with a script, not by clicking Save. Excel asked to repair six of them, all designed templates. Two of its other fails were close calls, and it would get a C if you excused either one. In a sales table, 1,321 units sold became $1,321.00. In a company valuation workbook, a box of black text turned blue on screen.\n\n**GridCraft: 6 of 20.** We saved these copies from its web version. Excel opened them all without complaint, but nine didn’t look right there. Some templates lost their table colors, one chart turned into a different kind, and the state names in a census table disappeared. Five more workbooks looked right in Excel but wrong in GridCraft itself.\n\n**Univer Sheets: 0 of 20.** We never got as far as testing the files, because the free version can’t open an Excel file. Its maker sells that as part of the paid version.",
+    table: {
+      columns: [
+        "Opens in Excel, edit kept",
+        "Copy looks right",
+        "Looks right in the app too",
+        "How we saved it",
+      ],
+      graded: 2,
+      rows: [
+        { app: "GenOffice Sheets", cells: [19, 19, 9, "Command-line tool"] },
+        { app: "LibreOffice Calc", cells: [14, 11, 9, "Script"] },
+        { app: "GridCraft", cells: [20, 11, 6, "Web version"] },
+        {
+          app: "Univer Sheets",
+          note: "0. The free version can’t open Excel files.",
+        },
+      ],
+      caption:
+        "Out of the same 20 workbooks. “Looks right in the app too” sets the grade.",
+    },
+    body: "**Plain tables did better. Designed templates failed in every app.** We opened the same 20 workbooks in each app, changed one cell, saved, and opened the copy in Excel. A workbook passes only if it looks right in the app and again in Excel, and Excel doesn’t ask to repair it. The grade is the share that pass.\n\n**GenOffice Sheets: 9 of 20.** Its saved copies held up best, and 19 of them looked right in Excel. Excel asked to repair the other one. On screen it’s a different story: all eight designed templates had black areas, often with the text hidden. We made these copies with its command-line tool, not from its window.\n\n**LibreOffice Calc: 9 of 20, one short of a C.** We saved these copies with a script, not by clicking Save. Excel asked to repair six of them, all designed templates. Two of its other fails were close calls, and it would get a C if you excused either one. In a sales table, 1,321 units sold became $1,321.00. In a company valuation workbook, a box of black text turned blue on screen.\n\n**GridCraft: 6 of 20.** We saved these copies from its web version. Excel opened them all without complaint, but nine didn’t look right there. Some templates lost their table colors, one chart turned into a different kind, and the state names in a census table disappeared. Five more workbooks looked right in Excel but wrong in GridCraft itself.\n\n**Univer Sheets: 0 of 20.** We never got as far as testing the files, because the free version can’t open an Excel file. Its maker sells that as part of the paid version.\n\nExcel gets an A because the format is its own. We didn’t measure it.",
     evidence: {
       label: "What Univer’s paid version adds",
       href: "https://univer.ai/pricing/",

@@ -25,6 +25,9 @@ const siteNames: Partial<Record<string, string>> = {
   "Visual Studio Code": "VS Code",
   "Brave Browser": "Brave",
   "Zen Browser": "Zen",
+  // One download, so one release history.
+  "ONLYOFFICE Document Editor": "ONLYOFFICE",
+  "ONLYOFFICE Spreadsheet Editor": "ONLYOFFICE",
 };
 
 export function releaseScore({ counted, released, unknown = 0 }: Releases) {

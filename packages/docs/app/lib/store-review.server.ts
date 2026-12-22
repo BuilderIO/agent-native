@@ -8,6 +8,7 @@ import {
 } from "../components/store-site/guides";
 import { highlightsFor } from "../components/store-site/guides/highlights";
 import {
+  fileTableMarkdown,
   inlineMarkdown,
   pointsMarkdown,
   studyMarkdown,
@@ -113,6 +114,7 @@ export function reviewReport(review: AppGuide) {
           ),
       ]
     : [];
+  const guideOutside = alternativesGuide(guide.slug)?.outside ?? [];
   const related = [
     {
       name: reviewOriginal(review).guideLink,
@@ -129,13 +131,27 @@ export function reviewReport(review: AppGuide) {
           : { name: app.name, path: "/apps/store/" + app.id + "/", icon };
       }),
     // These links stay on this site, so an app outside the Store needs a review.
-    ...(alternativesGuide(guide.slug)?.outside ?? []).flatMap((app) => {
-      const other = app.id === review.id ? undefined : reviewFor(app.id);
-      const icon = "/store-preview/icons/" + app.icon;
-      return other
-        ? [{ name: other.name + " review", path: other.path, icon }]
-        : [];
-    }),
+    // A review can bring its own app before its guide lists it.
+    ...reviews
+      .filter(
+        ({ id, original }) =>
+          id !== review.id &&
+          (original === review.original ||
+            guideOutside.some((app) => app.id === id)) &&
+          !guide.apps.some((app) => app.id === id),
+      )
+      .flatMap((other) => {
+        const app = outsideApp(other.name);
+        return app
+          ? [
+              {
+                name: other.name + " review",
+                path: other.path,
+                icon: "/store-preview/icons/" + app.icon,
+              },
+            ]
+          : [];
+      }),
   ];
   return {
     review,
@@ -234,6 +250,9 @@ export function buildReviewPages(
       ),
       ...reviewSections(review).map(studyMarkdown),
       "## " + review.compatibility.heading,
+      ...(review.compatibility.table
+        ? [fileTableMarkdown(review.compatibility.table)]
+        : []),
       `${review.compatibility.body} [${review.compatibility.evidence.label}](${review.compatibility.evidence.href})`,
       ...(trials.length ? ["## Performance", review.edition] : []),
       ...trials.flatMap((t) => [

@@ -31,7 +31,7 @@ export const filmcraft: AppGuide = {
   path: "/apps/reviews/filmcraft/",
   title: "FilmCraft review: Can a free editor replace Premiere Pro in 2027?",
   description:
-    "FilmCraft suits Premiere editors making short videos from their own footage. Keep Premiere Pro if clients need editable projects back or you rely on After Effects.",
+    "FilmCraft suits Premiere editors making short videos from their own footage. Keep Premiere Pro if clients need editable projects or you use After Effects.",
   intro:
     "FilmCraft puts a familiar pair of monitors above the timeline and lets you edit for free. If you already cut in Premiere Pro, how much of your work can you bring with you?",
   edition:

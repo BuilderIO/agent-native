@@ -273,7 +273,14 @@ it("reviews an app from its guide's own feature list when the original has no co
   const listed = rows.find(({ id }) => id === review.id);
   assert.isDefined(listed);
   expect(guideScore(report.score).values[0]).toBe(guideScore(listed).values[0]);
-  expect(report.trials).toEqual([]);
+});
+
+// oracle-change: Compositor has timings, so the review without any gets its own check.
+it("shows no timings on a review without performance text", () => {
+  const review = reviews.find(({ id }) => id === "squoosh");
+  assert.isDefined(review);
+  expect(review.performance).toBeUndefined();
+  expect(reviewReport(review).trials).toEqual([]);
 });
 
 // oracle-change: The checked Lucidchart guide no longer compares Graphviz Online.

@@ -342,6 +342,11 @@
     "counted": 12,
     "released": 12
   },
+  "MarkText": {
+    "source": "https://github.com/marktext/marktext/releases",
+    "counted": 12,
+    "released": 3
+  },
   "MaterialCraft": {
     "source": "https://github.com/storytold/materialcraft/releases",
     "first": "2026-11-03",
@@ -624,6 +629,11 @@
     "counted": 1,
     "released": 1
   },
+  "Vikunja": {
+    "source": "https://github.com/go-vikunja/vikunja/releases",
+    "counted": 12,
+    "released": 8
+  },
   "VS Code": {
     "source": "https://github.com/microsoft/vscode/releases",
     "counted": 12,
@@ -660,5 +670,10 @@
     "first": "2026-08-27",
     "counted": 3,
     "released": 3
+  },
+  "Zettlr": {
+    "source": "https://github.com/Zettlr/Zettlr/releases",
+    "counted": 12,
+    "released": 11
   }
 }
