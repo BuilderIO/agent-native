@@ -4,7 +4,7 @@ import { guideScore } from "./store-benchmark-compatibility";
 import { options, prices } from "./store-comparison-sources";
 import type { App } from "./store-content";
 import type { Fieldwork } from "./store-fieldwork";
-import { Grade, letterGrade } from "./store-grade";
+import { Grade } from "./store-grade";
 import { validSeries } from "./store-performance-reading";
 import {
   appValues,
@@ -239,10 +239,7 @@ function Row({ product, shown }: { product: GradedProduct; shown: boolean[] }) {
                 {value == null ? (
                   <span className={plain}>{text}</span>
                 ) : (
-                  <Grade
-                    value={value}
-                    grade={item.grade ?? letterGrade(value)}
-                  />
+                  <Grade value={value} />
                 )}
               </a>
             )}
