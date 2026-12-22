@@ -4,7 +4,6 @@ import path from "node:path";
 import dotenv from "dotenv";
 
 import {
-  AN_VAULT_DEFAULT_ADMIN_URL,
   AN_VAULT_DEFAULT_URL,
   AN_VAULT_ID_PATTERN,
   AnVaultError,
@@ -70,7 +69,7 @@ interface Flags {
   switches: Set<string>;
 }
 
-const VALUE_FLAGS = new Set(["app", "workspace", "url", "admin-url", "org"]);
+const VALUE_FLAGS = new Set(["app", "workspace", "url", "org"]);
 
 function parseFlags(argv: string[]): Flags {
   const flags: Flags = {
@@ -113,8 +112,7 @@ Commands:
     --app <id>          App id (default: package.json name)
     --workspace <name>  Workspace name in the vault (default: workspace folder name)
     --reenroll          Give the connected app a new key instead
-    --url <url>         Data plane (default: ${AN_VAULT_DEFAULT_URL})
-    --admin-url <url>   Approval host (default: ${AN_VAULT_DEFAULT_ADMIN_URL})
+    --url <url>         AN Vault URL (default: ${AN_VAULT_DEFAULT_URL})
     --no-open           Print the approval link without opening a browser
   status       Enroll if needed, refresh the tokens and show the app.
   set <key> [value]    Write an app item (value from stdin when omitted).
@@ -343,12 +341,8 @@ async function connect(r: Resolved, flags: Flags): Promise<void> {
   const url = trimSlash(
     flags.values.get("url") ?? env[AN_VAULT_ENV.url] ?? AN_VAULT_DEFAULT_URL,
   );
-  const adminUrl = trimSlash(
-    flags.values.get("admin-url") ?? AN_VAULT_DEFAULT_ADMIN_URL,
-  );
-
   const key = generateAppKey();
-  const start = await postJson<RequestStart>(r, `${adminUrl}/v1/app-requests`, {
+  const start = await postJson<RequestStart>(r, `${url}/v1/app-requests`, {
     appId,
     workspace,
     publicKey: key.publicKeyB64,
@@ -362,7 +356,7 @@ async function connect(r: Resolved, flags: Flags): Promise<void> {
   }
   const link =
     start.verificationUri ??
-    `${adminUrl}/#/approve?code=${encodeURIComponent(start.userCode)}`;
+    `${url}/#/approve?code=${encodeURIComponent(start.userCode)}`;
   r.out("");
   if (connected) {
     r.out(`  Re-enrolling ${appId} in workspace ${workspace}`);
@@ -380,7 +374,7 @@ async function connect(r: Resolved, flags: Flags): Promise<void> {
   r.out("  Check that the page shows this code and fingerprint, then approve.");
   if (!flags.switches.has("no-open")) r.openBrowser(link);
 
-  const result = await pollUntilDecided(r, adminUrl, start);
+  const result = await pollUntilDecided(r, url, start);
   if (result.status !== "approved") {
     throw new Error(pollFailure(result));
   }
@@ -438,7 +432,7 @@ function pollFailure(
 
 async function pollUntilDecided(
   r: Resolved,
-  adminUrl: string,
+  url: string,
   start: RequestStart,
 ): Promise<PollResult> {
   const deadline = new Date(start.expiresAt).getTime();
@@ -447,11 +441,10 @@ async function pollUntilDecided(
     await r.sleep(interval);
     let result: PollResult;
     try {
-      result = await postJson<PollResult>(
-        r,
-        `${adminUrl}/v1/app-requests/poll`,
-        { requestId: start.requestId, pollSecret: start.pollSecret },
-      );
+      result = await postJson<PollResult>(r, `${url}/v1/app-requests/poll`, {
+        requestId: start.requestId,
+        pollSecret: start.pollSecret,
+      });
     } catch (error) {
       if (error instanceof AnVaultError && error.status === 429) {
         interval += POLL_INTERVAL_MS;

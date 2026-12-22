@@ -8,9 +8,8 @@ import {
   type KeyObject,
 } from "node:crypto";
 
+/** One host: the data plane, the approval API and the console, split by path. */
 export const AN_VAULT_DEFAULT_URL = "https://vault.agent-native.com";
-export const AN_VAULT_DEFAULT_ADMIN_URL =
-  "https://admin.vault.agent-native.com";
 
 /** Ids the vault accepts for apps, orgs and item keys. */
 export const AN_VAULT_ID_PATTERN = /^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$/;

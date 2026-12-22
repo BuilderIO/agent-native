@@ -12,8 +12,7 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
 import { AN_VAULT_ENV, runVault } from "./vault.js";
 
-const ADMIN = "https://admin.vault.example.test";
-const DATA = "https://vault.example.test";
+const VAULT = "https://vault.example.test";
 const NOW = new Date("2027-01-04T10:00:00.000Z");
 const later = (ms: number) => new Date(NOW.getTime() + ms).toISOString();
 
@@ -91,7 +90,11 @@ function fakeVault(): FakeVault {
         };
       };
 
-      if (url.origin === ADMIN) {
+      if (url.origin !== VAULT) {
+        return reply(404, { error: { code: "not_found", message: url.href } });
+      }
+
+      if (url.pathname.startsWith("/v1/app-requests")) {
         vault.requests.push({ path: url.pathname, body: json });
         if (url.pathname === "/v1/app-requests") {
           vault.publicKey = json.publicKey as string;
@@ -105,7 +108,7 @@ function fakeVault(): FakeVault {
             pollSecret: "poll-secret-placeholder",
             fingerprint: `SHA256:${digest}`,
             expiresAt: later(15 * 60_000),
-            verificationUri: `${ADMIN}/#/approve?code=BCDF-GHJK`,
+            verificationUri: `${VAULT}/#/approve?code=BCDF-GHJK`,
           });
         }
         if (url.pathname === "/v1/app-requests/poll") {
@@ -113,7 +116,10 @@ function fakeVault(): FakeVault {
         }
       }
 
-      if (url.origin === DATA) {
+      if (
+        url.pathname.startsWith("/v1/auth/") ||
+        url.pathname.startsWith("/v1/api/")
+      ) {
         if (
           !vault.publicKey ||
           !verifySignature(request, body, vault.publicKey)
@@ -257,14 +263,7 @@ const state = () =>
   JSON.parse(
     fs.readFileSync(path.join(dir, ".agent-native", "an-vault.json"), "utf8"),
   );
-const connectArgs = [
-  "--admin-url",
-  ADMIN,
-  "--url",
-  DATA,
-  "--workspace",
-  "acme",
-];
+const connectArgs = ["--url", VAULT, "--workspace", "acme"];
 
 describe("vault connect", () => {
   it("sends only the public key, opens the approval page and enrolls once approved", async () => {
@@ -279,7 +278,7 @@ describe("vault connect", () => {
       path: "/v1/app-requests",
       body: { appId: "mail", workspace: "acme", publicKey: vault.publicKey },
     });
-    expect(opened).toEqual([`${ADMIN}/#/approve?code=BCDF-GHJK`]);
+    expect(opened).toEqual([`${VAULT}/#/approve?code=BCDF-GHJK`]);
     expect(out.join("\n")).toContain("BCDF-GHJK");
     expect(out.join("\n")).toMatch(/Fingerprint: +SHA256:/);
     expect(out.join("\n")).toContain(
@@ -292,7 +291,7 @@ describe("vault connect", () => {
       new RegExp(`^${AN_VAULT_ENV.workspaceId}=ws_1$`, "m"),
     );
     expect(written).toMatch(new RegExp(`^${AN_VAULT_ENV.appId}=mail$`, "m"));
-    expect(written).toContain(`${AN_VAULT_ENV.url}=${DATA}`);
+    expect(written).toContain(`${AN_VAULT_ENV.url}=${VAULT}`);
     expect(written).toMatch(new RegExp(`^${AN_VAULT_ENV.appKey}=\\S+$`, "m"));
     expect(written).not.toContain(AN_VAULT_ENV.enrollmentCode);
     expect(written).not.toContain(String(vault.publicKey));
@@ -386,7 +385,7 @@ describe("vault connect in a workspace", () => {
   });
 
   it("refuses to run at the workspace root and sends nothing", async () => {
-    await runIn(root, "connect", "--admin-url", ADMIN, "--url", DATA);
+    await runIn(root, "connect", "--url", VAULT);
     expect(process.exitCode).toBe(1);
     expect(err).toEqual([
       "This folder is the agent-native workspace root. Run `agent-native vault connect` from the app's folder, apps/<app-id>.",
@@ -406,7 +405,7 @@ describe("vault connect in a workspace", () => {
       fs.mkdirSync(folder, { recursive: true });
       err = [];
       process.exitCode = undefined;
-      await runIn(folder, "connect", "--admin-url", ADMIN, "--url", DATA);
+      await runIn(folder, "connect", "--url", VAULT);
       expect(process.exitCode).toBe(1);
       expect(err).toEqual([
         "This folder isn't one of the workspace's apps. Run `agent-native vault connect` from the app's folder, apps/<app-id>.",
@@ -418,7 +417,7 @@ describe("vault connect in a workspace", () => {
 
   it("connects from apps/<app-id>, naming the workspace after its root folder", async () => {
     vault.pollAnswers.push(APPROVED);
-    await runIn(appDir, "connect", "--admin-url", ADMIN, "--url", DATA);
+    await runIn(appDir, "connect", "--url", VAULT);
     expect(err).toEqual([]);
     expect(vault.requests[0]?.body).toMatchObject({
       appId: "mail",
