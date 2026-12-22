@@ -563,5 +563,15 @@
     "label": "Free",
     "note": "The tldraw.com whiteboard is free. The SDK has separate licensing terms.",
     "url": "https://tldraw.dev/faq"
+  },
+  "LibreOffice Calc": {
+    "label": "Free",
+    "note": "Free and open source, with the full LibreOffice suite included.",
+    "url": "https://www.libreoffice.org/download/download-libreoffice/"
+  },
+  "GenOffice Sheets": {
+    "label": "Free",
+    "note": "Free and open source. The AI agent uses your own key or a Genspark account.",
+    "url": "https://github.com/genspark-ai/genoffice"
   }
 }

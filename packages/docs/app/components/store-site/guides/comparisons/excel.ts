@@ -15,7 +15,7 @@ export const excel: GuideData = {
         id: "excel-macros",
         name: "Excel macros",
         values: ["verified", "missing", "partial", "missing", "missing"],
-        note: "LibreOffice Calc runs some of them if you turn that on. GenOffice Sheets doesn’t run them but leaves them in the file. GridCraft’s web version, the one in our Store, leaves them out. Its command-line tool kept them. We haven’t tested saving from its desktop app.",
+        note: "LibreOffice Calc runs some of them if you allow it in its security settings. GenOffice Sheets doesn’t run them but leaves them in the file. GridCraft’s web version, the one in our Store, leaves them out. Its command-line tool kept them. We haven’t tested saving from its desktop app.",
         sources: [
           "https://support.microsoft.com/en-us/excel/get-started-with-excel/quick-start-create-a-macro",
           "https://github.com/storytold/gridcraft/blob/v0.20.0/docs/file-format-parity.md",
@@ -41,7 +41,7 @@ export const excel: GuideData = {
         id: "several-people-editing-at-once",
         name: "Several people editing at once",
         values: ["verified", "missing", "partial", "missing", "partial"],
-        note: "Excel shows everyone’s changes as they type. LibreOffice Calc lets several people edit a shared file, but changes are combined only when each person saves. Univer Sheets does it live if you run its server. GenOffice Sheets doesn’t have it. A proposal to add it was closed in December 2026.",
+        note: "Excel shows everyone’s changes as they type. LibreOffice Calc lets several people edit a shared file, but changes are combined only when each person saves. Univer Sheets does it live in its paid version. GenOffice Sheets doesn’t have it. A proposal to add it was closed in December 2026.",
         sources: [
           "https://support.microsoft.com/en-us/office/collaborate-on-excel-workbooks-at-the-same-time-with-co-authoring-7152aa8b-b791-414c-a3bb-3024e46fb104",
           "https://github.com/storytold/gridcraft/blob/v0.20.0/docs/gaps.md",
@@ -130,16 +130,6 @@ export const excel: GuideData = {
           source: "Bluesky, 2026",
           href: "https://bsky.app/profile/lilithrose.bsky.social/post/3mzq7bvbnqk2e",
         },
-        {
-          text: "Unless someone comes up with an answer for Power Query,Dynamic Arrays & the likes, Microsoft has everyone beat.",
-          source: "Bluesky, 2026",
-          href: "https://bsky.app/profile/canuck666.bsky.social/post/3mi5qycwun22u",
-        },
-        {
-          text: "Every day I have a dataset corrupted by having CAS numbers switched to dates.",
-          source: "Bluesky, 2025",
-          href: "https://bsky.app/profile/kzrt.bsky.social/post/3lp2usn5z6s2s",
-        },
       ],
     },
     {
@@ -148,14 +138,9 @@ export const excel: GuideData = {
       miss: "**Excel features that aren’t there yet** and fonts that don’t show up in the list. A few people lost work, or found cells turned black when the file went back to Excel.",
       quotes: [
         {
-          text: "I’ve been using Gridcraft for some spreadsheet stuff. It’s so fast, and the binary is only 23MB!",
-          source: "Bluesky, 2026",
-          href: "https://bsky.app/profile/iamstan.dev/post/3mxrfrjrygs2q",
-        },
-        {
-          text: "… I have almost 2000 fonts on my system but GridCraft can’t list them. I see only a few default fonts in font picker.",
-          source: "GitHub",
-          href: "https://github.com/storytold/gridcraft/issues/5077",
+          text: "… If you are not a poweruser, but want to keep some lists and to calculation with the standard formulas, that does work. PowerQuery and more advanced features are still missing, also localization.",
+          source: "Lemmy, 2026",
+          href: "https://feddit.org/comment/16159822",
         },
       ],
     },
@@ -165,43 +150,27 @@ export const excel: GuideData = {
       miss: "**Excel features that aren’t there**, and an easier interface. People used to Excel say the change slows them down.",
       quotes: [
         {
-          text: "cancelling my Office 365 subscription after finally migrating my accounting related Excel sheets successfully into LibreOffice (and getting no complaints from my accountant about the output).",
+          text: "… cancelling my Office 365 subscription after finally migrating my accounting related Excel sheets successfully into LibreOffice (and getting no complaints from my accountant about the output).",
           source: "Bluesky, 2025",
           href: "https://bsky.app/profile/foosel.chaos.social.ap.brid.gy/post/3m4ebj35tcst2",
-        },
-        {
-          text: "Switched to Libreoffice Calc for an experiment and I feel so unproductive. The tool can do what I need to do, but the years of conditioning on Excel makes slower by a big factor.",
-          source: "Bluesky, 2025",
-          href: "https://bsky.app/profile/sokz.app/post/3lllm4nwwyc2u",
         },
       ],
     },
     {
       name: "GenOffice Sheets",
       love: "We haven’t found anyone describing what they like about its spreadsheets yet.",
-      miss: "**Files that open and look right.** Most reports come from a bug tracker and cover the whole GenOffice suite, not only spreadsheets.",
-      quotes: [
-        {
-          text: "When I trying to open my old XLS file, I got: … Unable to read the workbook",
-          source: "GitHub",
-          href: "https://github.com/genspark-ai/genoffice/issues/2038",
-        },
-      ],
+      miss: "Most reports come from a bug tracker and cover the whole GenOffice suite, so they say little about its spreadsheets.",
+      quotes: [],
     },
     {
       name: "Univer Sheets",
       love: "The **power of the engine** underneath.",
-      miss: "**An easier setup and better documentation**, plus copy and paste that behaves.",
+      miss: "**An easier setup and better documentation.**",
       quotes: [
         {
-          text: "My experience with it has been that it’s very powerful, but quite difficult to use due to the boilerplate involved, the lacking documentation, and the fact that it seems to be developed mainly for the Chinese market.",
+          text: "My experience with it has been that it's very powerful, but quite difficult to use due to the boilerplate involved, the lacking documentation, and the fact that it seems to be developed mainly for the Chinese market.",
           source: "Hacker News, 2024",
           href: "https://news.ycombinator.com/item?id=42099219",
-        },
-        {
-          text: "When copying text from Microsoft Excel and pasting it into Univer Sheet, extra whitespaces are unexpectedly inserted between words.",
-          source: "GitHub",
-          href: "https://github.com/dream-num/univer/issues/6531",
         },
       ],
     },

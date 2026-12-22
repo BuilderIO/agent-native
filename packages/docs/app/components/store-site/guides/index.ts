@@ -1,3 +1,4 @@
+import { excelAlternatives } from "./alternatives/excel";
 import { photoshopAlternatives } from "./alternatives/photoshop";
 import { compositor } from "./apps/compositor";
 import { photocraft } from "./apps/photocraft";
@@ -17,7 +18,10 @@ const originals: OriginalGuide[] = [photoshop];
 /** App reviews, in listing order. */
 export const reviews: AppGuide[] = [photocraft, compositor];
 
-const alternatives: AlternativesGuide[] = [photoshopAlternatives];
+const alternatives: AlternativesGuide[] = [
+  excelAlternatives,
+  photoshopAlternatives,
+];
 
 export function alternativesGuide(slug: string | undefined) {
   return alternatives.find((page) => page.slug === slug);
