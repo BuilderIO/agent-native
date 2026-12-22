@@ -28,6 +28,23 @@ export const superProductivity: AppGuide = {
     },
   ],
   originalLead: "/store-preview/guides/todoist/official-todoist.webp",
+  verdict: {
+    intro:
+      "Super Productivity plans your day in hours as well as tasks. You guess how long each job will take, time it as you work and see whether the plan fits. It’s free, but it asks more of you than Todoist does.",
+    good: [
+      "**You find out where your time goes.** Press play on a task, and the time you’ve spent sits next to the time you guessed. That helps if you bill by the hour. Use the desktop app for this, because the browser version only counts while it’s open.",
+      "**It shows when you’ve promised too much.** The planner puts your days side by side, each with the hours you’ve planned and the hours you have. A day that’s over its limit turns red. Only tasks with an estimate count, so the plan is as good as your guesses.",
+      "**One line can set up a whole task.** Type “Dust the frames @every friday 20m” and you get a weekly task with a 20-minute estimate. You do need the @ in front of the date. Todoist understands “every friday” without it.",
+      "**Nothing costs extra.** There’s no paid version, no ads and no account. You can also choose the reminder time for each task. On Todoist’s free plan, one setting decides how far ahead timed tasks remind you, and a separate reminder for one task takes Pro.",
+      "**There’s an importer made for Todoist.** It brings projects, tasks, labels and due dates, and most repeating tasks written in English keep repeating. Sections, reminders and finished tasks stay behind. We haven’t moved a real account, so check a project or two before you cancel Todoist.",
+    ],
+    bad: [
+      "**Your phone won’t match until you set it up.** You pick a sync service and connect it on each device. Its own service is free and encrypted, but still a test version, so its guide suggests Dropbox or Nextcloud if you’d rather wait. Some people praise the syncing, but failures come up often in the bug reports we read.",
+      "**The iPhone app needs care.** A reminder you set on another device arrives only after you open the app. One person says updates cost them notes, so save a backup file now and then.",
+      "**It isn’t for shared projects.** The team feature is a test version that relies on a separate service. If you plan work with other people, stay with Todoist.",
+      "**There’s more to learn.** Estimates, timers and totals put more on screen than a plain list does, and some of it needs explaining. Give it a week before you decide.",
+    ],
+  },
   headline: "How does Super Productivity feel next to Todoist?",
   body: "Both keep today, an inbox and your projects down the side. **The difference in Super Productivity is the numbers.** Every task can carry an estimate, there’s a play button at the top, and the day has a running total.",
   result:

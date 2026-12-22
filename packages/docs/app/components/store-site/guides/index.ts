@@ -1,23 +1,29 @@
 import { acrobatAlternatives } from "./alternatives/acrobat";
 import { amplitudeAlternatives } from "./alternatives/amplitude";
 import { appleNotesAlternatives } from "./alternatives/apple-notes";
+import { arcAlternatives } from "./alternatives/arc";
 import { chatgptAlternatives } from "./alternatives/chatgpt";
 import { claudeCodeAlternatives } from "./alternatives/claude-code";
 import { conductorAlternatives } from "./alternatives/conductor";
+import { dropboxAlternatives } from "./alternatives/dropbox";
+import { finderAlternatives } from "./alternatives/finder";
 import { gmailAlternatives } from "./alternatives/gmail";
 import { googleCalendarAlternatives } from "./alternatives/google-calendar";
+import { googleChromeAlternatives } from "./alternatives/google-chrome";
 import { googleDocsAlternatives } from "./alternatives/google-docs";
 import { manusAlternatives } from "./alternatives/manus";
 import { notionAlternatives } from "./alternatives/notion";
 import { onenoteAlternatives } from "./alternatives/onenote";
 import { photoshopAlternatives } from "./alternatives/photoshop";
 import { pitchAlternatives } from "./alternatives/pitch";
+import { pixelmatorAlternatives } from "./alternatives/pixelmator";
 import { powerpointAlternatives } from "./alternatives/powerpoint";
 import { todoistAlternatives } from "./alternatives/todoist";
 import { vsCodeAlternatives } from "./alternatives/vs-code";
 import { warpAlternatives } from "./alternatives/warp";
 import { wordAlternatives } from "./alternatives/word";
 import { appflowy } from "./apps/appflowy";
+import { brave } from "./apps/brave";
 import { compositor } from "./apps/compositor";
 import { deckcraft } from "./apps/deckcraft";
 import { memos } from "./apps/memos";
@@ -27,22 +33,30 @@ import { openslide } from "./apps/openslide";
 import { pdfcraft } from "./apps/pdfcraft";
 import { photocraft } from "./apps/photocraft";
 import { posthog } from "./apps/posthog";
+import { rustyfiles } from "./apps/rustyfiles";
 import { superProductivity } from "./apps/super-productivity";
+import { syncthing } from "./apps/syncthing";
 import { wordcraft } from "./apps/wordcraft";
+import { zen } from "./apps/zen";
 import { acrobat } from "./originals/acrobat";
 import { amplitude } from "./originals/amplitude";
 import { appleNotes } from "./originals/apple-notes";
+import { arc } from "./originals/arc";
 import { chatgpt } from "./originals/chatgpt";
 import { claudeCode } from "./originals/claude-code";
 import { conductor } from "./originals/conductor";
+import { dropbox } from "./originals/dropbox";
+import { finder } from "./originals/finder";
 import { gmail } from "./originals/gmail";
 import { googleCalendar } from "./originals/google-calendar";
+import { googleChrome } from "./originals/google-chrome";
 import { googleDocs } from "./originals/google-docs";
 import { manus } from "./originals/manus";
 import { notion } from "./originals/notion";
 import { onenote } from "./originals/onenote";
 import { photoshop } from "./originals/photoshop";
 import { pitch } from "./originals/pitch";
+import { pixelmator } from "./originals/pixelmator";
 import { powerpoint } from "./originals/powerpoint";
 import { todoist } from "./originals/todoist";
 import { vsCode } from "./originals/vs-code";
@@ -62,17 +76,22 @@ const originals: OriginalGuide[] = [
   acrobat,
   amplitude,
   appleNotes,
+  arc,
   chatgpt,
   claudeCode,
   conductor,
+  dropbox,
+  finder,
   gmail,
   googleCalendar,
+  googleChrome,
   googleDocs,
   manus,
   notion,
   onenote,
   photoshop,
   pitch,
+  pixelmator,
   powerpoint,
   todoist,
   vsCode,
@@ -89,6 +108,10 @@ export const reviews: AppGuide[] = [
   memos,
   notecraft,
   superProductivity,
+  brave,
+  rustyfiles,
+  syncthing,
+  zen,
   deckcraft,
   openslide,
   pdfcraft,
@@ -100,17 +123,22 @@ const alternatives: AlternativesGuide[] = [
   acrobatAlternatives,
   amplitudeAlternatives,
   appleNotesAlternatives,
+  arcAlternatives,
   chatgptAlternatives,
   claudeCodeAlternatives,
   conductorAlternatives,
+  dropboxAlternatives,
+  finderAlternatives,
   gmailAlternatives,
   googleCalendarAlternatives,
+  googleChromeAlternatives,
   googleDocsAlternatives,
   manusAlternatives,
   notionAlternatives,
   onenoteAlternatives,
   photoshopAlternatives,
   pitchAlternatives,
+  pixelmatorAlternatives,
   powerpointAlternatives,
   todoistAlternatives,
   vsCodeAlternatives,

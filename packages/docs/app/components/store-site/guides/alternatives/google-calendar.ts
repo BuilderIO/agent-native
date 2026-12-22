@@ -9,10 +9,6 @@ export const googleCalendarAlternatives: AlternativesGuide = {
   original: {
     intro:
       "Google Calendar is the shared calendar many families and offices already use, free with any Google account.",
-    unique:
-      "**One Google Calendar can hold a household or a whole team**, and nearly everyone you invite already knows how to answer.",
-    good: "Google Calendar is easy to share and has its own apps for iPhone and Android. **Reminders and color coding keep people on track**, and it can add flights and bookings from your Gmail.",
-    bad: "**People report events that move, vanish or repeat wrongly**, many of them in the iPhone and iPad app, and views that feel crowded. Some booking tools cost extra too, including checking more than one calendar for conflicts.",
     slides: [
       {
         src: "/store-preview/guides/google-calendar-alternatives/month-google-calendar.webp",
@@ -37,15 +33,73 @@ export const googleCalendarAlternatives: AlternativesGuide = {
           "https://workspace.google.com/resources/appointment-scheduling/",
       },
     ],
+    review: {
+      intro:
+        "Google Calendar is a grid of colored blocks, one color for each calendar you keep. Click an empty hour, type a name and it’s booked. You can lay your family’s calendar over your own and see the clash before you agree to anything.",
+      good: [
+        "**A household can run on it.** Make a calendar, share it, and everyone sees the dentist and the school play. One person says it “works way better” than anything their family tried before.",
+        "**It gets your attention.** Reminders pop up on your phone and computer. One person prefers it to the Microsoft calendar at work for that reason.",
+        "**Other apps can build on it.** It has add-ons, and developers can connect their own apps. Agent-Native Calendar works that way, so you can try it and keep your calendar.",
+      ],
+      bad: [
+        "**Strangers can put things on it.** Spam invitations turn up as events. Choose “Only if the sender is known” in settings to keep strangers’ invitations off your calendar.",
+        "**Some simple repeats aren’t there.** One person can’t set a payday reminder for the last working day of each month.",
+        "**Some tools aren’t in a free account.** Taking payment for bookings needs a paid Google plan that includes it. Focus time needs a work or school account that includes it.",
+      ],
+      quotes: [
+        {
+          kind: "good",
+          text: "Now we use a shared Google calendar, which works way better than prior solutions.",
+          source: "Hacker News, 2025",
+          url: "https://news.ycombinator.com/item?id=43647404",
+        },
+        {
+          kind: "bad",
+          text: '…I can\'t set my payday reminder on it to "last working day of each month"',
+          source: "Bluesky, 2025",
+          url: "https://bsky.app/profile/behemous.bsky.social/post/3lo465orjuc2v",
+        },
+        {
+          kind: "good",
+          text: "Google Calendar is better because it reminds you - the Microsoft one at work either forgets or does it so quietly that I don't notice.",
+          source: "Bluesky, 2026",
+          url: "https://bsky.app/profile/advanced-ict.info/post/3mnwduhns3k2w",
+        },
+        {
+          kind: "bad",
+          text: "Our family shared calendar just disappeared overnight. It’s not even listed on the list of calendars anymore.",
+          source: "App Store (iPhone and iPad), 2026",
+          url: "https://apps.apple.com/us/app/id909319292?see-all=reviews",
+        },
+      ],
+      questions: [
+        {
+          q: "Can I take my events with me if I leave Google Calendar?",
+          a: "Yes. On a computer, open settings and export your calendars as .ics files, which most calendar apps can import. You can’t do it from the phone app.",
+          sources: [
+            [
+              "Google’s help page",
+              "https://support.google.com/calendar/answer/37111",
+            ],
+          ],
+        },
+        {
+          q: "Can I see my Outlook or iCloud calendar in Google Calendar?",
+          a: "Yes, to look at. Google says a calendar has to be public before you can add its link, so think about what’s on it. Add the link on a computer. To change an event, go back to the calendar it came from.",
+          sources: [
+            [
+              "Google’s help page",
+              "https://support.google.com/calendar/answer/37100",
+            ],
+          ],
+        },
+      ],
+    },
   },
   apps: {
     calendar: {
       intro:
         "Agent-Native Calendar is a free calendar that works on top of Google Calendar, with booking links and an assistant built in. The assistant needs an AI account, which may cost money.",
-      unique:
-        "Agent-Native Calendar gives you **booking links that can check all your Google calendars**, which Google keeps for paid plans. Add the others yourself, because a new link starts with one.",
-      good: "**An Agent-Native Calendar link that offers specific times can close after one booking**, and any link can stop on a date you pick. You can also ask the assistant in plain words for a time that suits several people, and it suggests some.",
-      bad: "**Agent-Native Calendar doesn’t email people who book with you**, so they get no invitation or reminder. It can’t take payments or connect an Outlook or iCloud account, and it has no phone app of its own.",
       slides: [
         {
           src: "/store-preview/guides/google-calendar-alternatives/calendar-focus-blocks-agent-native-calendar.webp",
@@ -54,6 +108,42 @@ export const googleCalendarAlternatives: AlternativesGuide = {
             "A week in Agent-Native Calendar. The Focus Blocks mod has found three free slots for uninterrupted work.",
         },
       ],
+      review: {
+        intro:
+          "Agent-Native Calendar is a different window onto your Google Calendar. The week looks familiar, with your bookable hours and an assistant alongside. Ask it to find an hour with a colleague, and it’s designed to suggest times and open a draft for you to check. The assistant needs an AI account. We’ve studied how it works but haven’t run it on a live calendar yet.",
+        good: [
+          "**You can run your bookings from it for free.** Add questions, ask for a day’s notice, or make a link that works once and then expires.",
+          "**You can hide the details and still block the time.** Copy a doctor’s appointment to your work calendar, one event at a time, and your colleagues see only “busy.”",
+          "**Nothing has to move.** Events stay in Google Calendar, and a change in either one shows up in the other. If you stop using it, your Google events stay put. Replace any booking links you’ve shared, because those are kept on Agent-Native’s servers.",
+        ],
+        bad: [
+          "**You can’t charge for a booking.** If clients pay when they book, use a paid Google plan that includes it, or a booking service.",
+          "**A new booking link may miss a clash.** It only checks the calendar it books into until you add the others. Do that before you send the link to anyone.",
+          "**You’d be early.** There’s no phone app, and we found no public reviews. Keep Google Calendar open beside it for the first week.",
+        ],
+        questions: [
+          {
+            q: "Will my family still see our shared calendar?",
+            a: "Yes. The events stay in Google Calendar, and that’s where the sharing is set. They don’t need to install anything or know you’ve changed apps.",
+            sources: [
+              [
+                "Google’s help page",
+                "https://support.google.com/calendar/answer/37082",
+              ],
+            ],
+          },
+          {
+            q: "Can I still get reminders on my phone?",
+            a: "Yes, by keeping the Google Calendar app installed. Agent-Native Calendar has no phone app of its own, but the events are the same ones, so Google’s alerts keep working.",
+            sources: [
+              [
+                "Google’s help page",
+                "https://support.google.com/calendar/answer/37242",
+              ],
+            ],
+          },
+        ],
+      },
     },
   },
 };

@@ -43,6 +43,20 @@ export const posthog: AppGuide = {
     },
   ],
   originalLead: "/store-preview/guides/amplitude/chart-amplitude.webp",
+  verdict: {
+    intro:
+      "PostHog is analytics for the people who write the code. Charts, session recordings and a full error tracker sit in one app with feature flags, which let you turn something on for some people first. Most of its source code is open. The same breadth can make it hard going for everyone else on the team.",
+    good: [
+      "**You can follow a bad number to the bug behind it.** Open the recording of someone who gave up, find the error they hit and assign it to an engineer, all in PostHog. Amplitude has recordings too, but it doesn’t have that list of errors to assign and resolve.",
+      "**You can start for free without risking a bill.** If you pass the free limit with no card on file, PostHog stops collecting until the next month. You get a gap in your data, not a bill. Test results are free too, so you can see which version of an A/B test won.",
+      "**It’s open about its code and its prices.** Engineers can check how a number is worked out, because most of the source is public. If the rules say your data has to stay with you, there’s a free version to install yourself. The rates are published as well, so you can estimate a bill without a sales call.",
+    ],
+    bad: [
+      "**There’s a lot to find your way around.** Charts share one long menu with tools for errors, surveys and moving data, and some people find it overwhelming. If product managers or marketers will use PostHog, have them build a chart in it before you decide.",
+      "**Hosting it yourself makes you the administrator.** You install it, keep it updated and fix it when it breaks, because PostHog doesn’t offer support for your own copy. Some features are missing too, such as grouping your numbers by customer company. Past about 100,000 events a month, PostHog recommends moving to its hosted service.",
+      "**Amplitude’s free plan covers more events.** It allows twice as many a month as PostHog’s. You also have to join a paid PostHog plan before you bring your Amplitude history over, though PostHog doesn’t charge for the import. Once you’re paying, events from signed-in people cost far more than anonymous ones, so check which kind you mostly have.",
+    ],
+  },
   headline: "Will PostHog feel like home after Amplitude?",
   body: "If you’re an engineer, it should. PostHog keeps **charts, recordings, errors and feature flags in one long menu**, with an SQL editor among them. The basics carry over from Amplitude: funnels, retention and paths work on the same idea of events and the people behind them. What changes is how much sits around them, from surveys to data pipelines.",
   result:

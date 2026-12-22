@@ -5,6 +5,7 @@ import type { App } from "./store-content";
 import type { Fieldwork } from "./store-fieldwork";
 import { guideScore } from "./store-file-results";
 import { Grade } from "./store-grade";
+import { GradeLink, type gradePanels } from "./store-grade-preview";
 import { validSeries } from "./store-performance-reading";
 import {
   appValues,
@@ -30,6 +31,7 @@ const copy = {
   } as Record<string, string>,
 };
 
+type GradePanels = ReturnType<typeof gradePanels>;
 type Cell = GradeValue & { href: string };
 export type GradedProduct = {
   id?: string;
@@ -132,12 +134,18 @@ const plain = "text-xs leading-snug text-[var(--b-text-secondary)]";
 export function GradeTable({
   products,
   note: ownNote,
+  panels,
 }: {
   products: GradedProduct[];
   note?: string | undefined;
+  /** Adds a panel to every grade of a product. */
+  panels?: ((product: GradedProduct) => GradePanels) | undefined;
 }) {
   const coverage = gradeCoverage(products);
-  const { shown } = coverage;
+  const shown = gradeColumns.map(
+    (_, i) =>
+      i === 0 || products.some(({ cells }) => cells[i - 1]?.applies !== false),
+  );
   const note = ownNote ?? coverage.note;
   const labels = copy.columns.filter((_, i) => shown[i] ?? true);
   return (
@@ -171,7 +179,12 @@ export function GradeTable({
           </thead>
           <tbody>
             {products.map((product) => (
-              <Row key={product.name} product={product} shown={shown} />
+              <Row
+                key={product.name}
+                product={product}
+                shown={shown}
+                panels={panels?.(product)}
+              />
             ))}
           </tbody>
         </table>
@@ -190,7 +203,15 @@ const first =
 const line = " border-s border-s-[var(--b-border-subtle)]";
 const above = " border-t border-t-[var(--b-border-subtle)]";
 
-function Row({ product, shown }: { product: GradedProduct; shown: boolean[] }) {
+function Row({
+  product,
+  shown,
+  panels,
+}: {
+  product: GradedProduct;
+  shown: boolean[];
+  panels?: GradePanels | undefined;
+}) {
   const { id, name, listed, icon, href, overall, cells } = product;
   const price = prices[listed];
   const custom = options[listed]?.level;
@@ -221,12 +242,23 @@ function Row({ product, shown }: { product: GradedProduct; shown: boolean[] }) {
         if (!shown[i]) return [];
         const { value, href } = item;
         const text = gradeText(item);
+        const panel = panels?.find(({ label }) => label === copy.columns[i]);
+        const grade =
+          value == null ? (
+            <span className={plain}>{text}</span>
+          ) : (
+            <Grade value={value} />
+          );
         return (
           <td
             key={copy.columns[i]}
             className={"p-0" + above + (shown.indexOf(true) < i ? line : "")}
           >
-            {value == null && i ? (
+            {panel ? (
+              <GradeLink name={name} {...panel} side="bottom" className={cell}>
+                {grade}
+              </GradeLink>
+            ) : value == null && i ? (
               <span className={"flex h-14 items-center px-3 " + plain}>
                 {text}
               </span>
@@ -236,11 +268,7 @@ function Row({ product, shown }: { product: GradedProduct; shown: boolean[] }) {
                 className={cell}
                 aria-label={[name, copy.columns[i], text].join(" · ")}
               >
-                {value == null ? (
-                  <span className={plain}>{text}</span>
-                ) : (
-                  <Grade value={value} />
-                )}
+                {grade}
               </a>
             )}
           </td>

@@ -33,6 +33,22 @@ export const openslide: AppGuide = {
       source: "https://svs.gsfc.nasa.gov/14175",
     },
   ],
+  verdict: {
+    intro:
+      "Making a deck in Open Slide is mostly giving directions: you say what the talk needs, your AI agent builds the pages and you tidy them up in your browser. It suits a new talk you’ll give yourself, and it’s a poor fit for decks other people have to edit.",
+    good: [
+      "**It uses the AI you already have.** Open Slide’s documentation says it works through your Claude Code or Codex login, so there’s no second AI bill. You can leave notes all over a deck and have your agent deal with them together. We haven’t tried that part, so we can’t say how good its slides are.",
+      "**Small fixes don’t need the agent.** Retype a heading, change its size or color, or drag a picture to a better spot yourself. You can also change the typeface for the whole deck at once, if its slides were built to share fonts.",
+      "**The presenter window is made for speaking.** It shows your notes, a timer and what’s coming next. You can enlarge the notes, turn the screen black or type a number to jump to a slide. Rehearse before a video call, though. One person reports that the talk ends if the shared window leaves full screen.",
+      "**You can hand a deck over in several ways.** Save it as a web page, a PDF or a PowerPoint file, and none of them costs extra. Use a browser other than Safari when you want a PDF.",
+    ],
+    bad: [
+      "**Your old decks stay behind.** Open Slide has no way to import a deck from PowerPoint, Keynote or Pitch, and it only makes widescreen slides. If your talks usually start from last year’s file, you’d be rebuilding it first.",
+      "**In Open Slide 2.6.0, you can’t put something new on a slide by hand.** Your agent has to add any new text box, shape or blank page. You can duplicate a page and change what’s on it. Tools to add new items and pages came too late for 2.6.0, but the Agent-Native Store version has them.",
+      "**It’s hard to share the work.** Nobody can join you in a deck live, and comments are instructions for your agent, with no names or replies. Colleagues can change words and pictures in a PowerPoint copy, but people report losing animations, transitions and playable videos.",
+      "**The version with the agent needs a terminal.** That’s where you install and start Open Slide, and the terminal window has to stay open whenever you work on a deck. The Agent-Native Store version doesn’t need one, but it has no agent panel, so you edit a ready-made deck by hand.",
+    ],
+  },
   headline: "How does Open Slide feel next to PowerPoint?",
   body: "Quieter. Open Slide has a list of pages, your slide and one panel that changes with what you click. **PowerPoint shows you every tool. Open Slide shows you the slide.**",
   result:

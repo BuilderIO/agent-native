@@ -27,6 +27,22 @@ export const notecraft: AppGuide = {
     },
   ],
   originalLead: "/store-preview/guides/onenote/official-onenote.webp",
+  verdict: {
+    intro:
+      "NoteCraft gives you OneNote’s layout on top of ordinary files. If you mostly type, you’ll feel at home right away, and your notes stay in folders you control. It’s also new and unfinished, so don’t keep your only copy in it.",
+    good: [
+      "**You can type anywhere on the page.** Click an empty spot and start. Each piece of text gets its own box that you can move, and pictures go wherever you like. Notebooks, sections and the ribbon are where a OneNote user would look for them.",
+      "**It can bring in years of OneNote notes.** The desktop app opens exported notebooks with their typed notes, slides and pictures, even ones with more than a thousand pictures. A few pictures or files can go missing, and password-protected sections and page dates stay behind. Keep the original.",
+      "**One search covers every notebook.** The results stay beside your page while you read, so you don’t lose your place.",
+      "**Your notes don’t depend on NoteCraft.** Every page is a folder with its text and pictures inside, and you can read it without the app. Keep your notebooks in Dropbox or iCloud and you can use them on a second computer. There’s no account and nothing to pay.",
+    ],
+    bad: [
+      "**Handwriting is the weak spot.** On a Mac, NoteCraft can’t tell how hard you press. On the two marked-up pages we checked after importing, underlines and highlights sat about two lines above their words. It’s fine for an arrow or a word in the margin, but OneNote is safer for whole pages.",
+      "**It’s not ready to trust on its own.** Its makers call it an early version and tell you to keep a backup. Trouble installing or starting it came up most in the bug reports we read. Your computer may also warn you about the download, because it isn’t signed with a trusted certificate.",
+      "**It’s hard to share or take with you.** Two people can use the same folder, but they have to take turns. There’s no iPhone or iPad app, and the Android one is a test version.",
+      "**The browser version keeps nothing.** Your edits last only while the tab is open. The edition in our Store works the same way, so use it to look around and get the desktop app from GitHub for real notes.",
+    ],
+  },
   headline: "How does NoteCraft feel next to OneNote?",
   body: "Familiar from the first minute. **NoteCraft has notebooks, sections and pages down the side, and a ribbon with pens, tags and checklists.** It opens without an account. Every page is a folder with its text and pictures inside, which you can read without NoteCraft. To keep two computers in step, put your notebook in a folder you already sync, such as Dropbox or iCloud.",
   result: "In NoteCraft, you already know where everything is.",

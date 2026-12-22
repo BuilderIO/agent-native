@@ -42,6 +42,20 @@ export const wordcraft: AppGuide = {
       source: "https://workspace.google.com/products/docs/",
     },
   ],
+  verdict: {
+    intro:
+      "WordCraft gives you a Word-style window on Mac, Windows and Linux for free. It suits the letters, reports and essays you write on your own. It’s also an early release, so don’t start with the one document you can’t afford to lose.",
+    good: [
+      "**Your Word habits still work.** Footnotes are under References, tracked changes are under Review and equations are under Insert, just as you’d expect. Google Docs users have more to learn, because there are far more buttons.",
+      "**Everyday Word files usually keep their pages.** Most of the published files we opened came out at the same length in WordCraft. After we edited and saved a set of them, the text, comments and tracked changes were still there to edit. We haven’t opened the saved files in Word, so test one with a colleague first.",
+      "**The tools for an essay or thesis are there.** WordCraft makes the contents list, numbers your footnotes and formats citations in styles such as APA and MLA. If you keep your sources in Zotero, you can use them here. EndNote and Mendeley don’t connect. Try one chapter first, because a finished thesis can change length when you move it over.",
+    ],
+    bad: [
+      "**You need to keep your own copies.** WordCraft is an alpha, which means an early test version, and its makers guess it’s about 60% of the way to being ready for real work. People have reported it closing suddenly and losing changes, and some of those reports are still open. There’s no list of earlier versions to go back to, so save a copy under a new name before a big edit.",
+      "**It’s for one writer at a time.** You can’t join someone in the same document, so you’d swap copies and combine the changes. Macros made in Word won’t run either. If you rely on live editing or Word macros, stay with what you have.",
+      "**A long, formal document may not keep its pages.** A 44-page United Nations budget came out at 53 in WordCraft. Tables can be stubborn too, with styles that may not change and columns that shift. If anyone will refer to a page number, send a PDF as well.",
+    ],
+  },
   headline: "Does WordCraft feel like Microsoft Word?",
   body: "Yes, from the first click. Home, Insert, Layout, References, Mailings and Review are all there, in the order you know, and **the buttons on them are the ones you’d look for**. Styles sit along the top, comments sit in the margin and your headings can sit down the side. If you’re coming from Google Docs, expect many more buttons, and files on your computer in place of pages in a browser.",
   result:

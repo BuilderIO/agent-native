@@ -28,6 +28,21 @@ export const deckcraft: AppGuide = {
     },
   ],
   originalLead: "/store-preview/guides/powerpoint/galaxy-powerpoint.webp",
+  verdict: {
+    intro:
+      "DeckCraft is easy to trust with writing a talk and harder to trust with giving one. It opened every one of the 26 public PowerPoint decks we compared, and the decks we saved kept nearly all their words and notes. What catches people out is fonts, and what happens once the show starts.",
+    good: [
+      "**Your words and notes come back intact.** We saved 30 public decks with DeckCraft. The words matched in 29 of them and the speaker notes in all 30. Four that we then opened in PowerPoint for Mac showed no repair message.",
+      "**Everyday edits take no searching.** Home, Insert, Transitions, Animations and Slide Show are where PowerPoint puts them. The slide sorter shows the whole deck, and Replace Fonts changes a font everywhere at once.",
+      "**There’s nothing to sign up for.** You don’t need an account or a subscription, there’s no built-in AI assistant, and the desktop app works offline on Mac, Windows and Linux.",
+    ],
+    bad: [
+      "**Fonts decide how a deck looks.** Of 27 public decks we checked for fonts, 25 used at least one font our Mac didn’t have, most often Calibri. DeckCraft swaps in a similar font, and lines can then run out of their box. Install the missing fonts first.",
+      "**Presenting is where surprises happen.** People have reported a crash as the show starts on a MacBook Pro with a Touch Bar, a video that didn’t start and private notes showing in a shared screen. DeckCraft can’t play WMV videos, and it plays about a third of PowerPoint’s animation effects.",
+      "**You have to remember to save.** DeckCraft can recover work after a crash, but it doesn’t save as you go.",
+      "**Some files should stay in PowerPoint.** DeckCraft doesn’t support decks with macros (.pptm), and saving over one can damage it. If you change a chart’s numbers, the Excel sheet behind it is removed. In six of the 30 decks we saved, some animation details changed. We’ve played only one of those in PowerPoint, so keep your original.",
+    ],
+  },
   headline: "What is DeckCraft like if you know PowerPoint?",
   body: "DeckCraft’s tabs have the names you know, thumbnails run down the left and notes sit under the slide. **You’ll spend your time on the deck, not on the app.**",
   result:

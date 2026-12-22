@@ -32,6 +32,22 @@ export const memos: AppGuide = {
     },
   ],
   originalLead: "/store-preview/guides/apple-notes/official-apple-notes.webp",
+  verdict: {
+    intro:
+      "Memos is for people who jot. You type in a box, press Save and move on, and everything you’ve written sits in one stream in your browser. It’s free, but it runs on a computer or server that you look after.",
+    good: [
+      "**Writing something down takes no decisions.** There’s no title to think up and no folder to choose. A note can still hold a checklist, a table or pictures, and a # turns any word into a tag.",
+      "**Old notes are easy to find.** Search shows each matching note in full with your word highlighted, and the first few letters are enough. If you only remember roughly when you wrote it, look through the calendar. Apple Notes goes further and finds words in handwriting and photos.",
+      "**You can share a note for a limited time.** Make a link that stops working after a day, a week or a month. That’s handy for showing someone a note, but not for working on it together.",
+      "**You can take everything with you.** One button saves all your notes and pictures as ordinary files in a zip. Only the person who runs the server can use it. In our Store edition the button may not save the file yet, so check that it arrived.",
+    ],
+    bad: [
+      "**It’s a poor fit for a family list.** Other people on your server can read a shared list and comment on it, but only its writer or an admin can tick things off. An admin can also read everyone’s private notes.",
+      "**You do the upkeep.** Updates that break something are the most common complaint in the bug reports we read. Back up the database and attachments before each one, because the export leaves out accounts and settings. Our Store edition needs no setup, but it keeps your notes on one Mac.",
+      "**Your Apple Notes won’t come with you.** Memos only imports notes that came out of Memos, so you’d copy each Apple note across by hand. It’s easier to leave the old ones where they are and start fresh.",
+      "**It isn’t made for long documents.** A new server refuses any note over about 8,000 characters until you raise the limit in the settings. Even then, a stream can feel like a pile if you often go back and rework what you wrote.",
+    ],
+  },
   headline: "How does Memos feel next to Apple Notes?",
   body: "Apple Notes opens on folders and a list of titles. Memos opens on an empty box with your latest notes underneath, pictures and all. **You don’t name a note or pick a folder.** You type, press Save and carry on.",
   result:
