@@ -1,6 +1,5 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 
-import { guideScore } from "./store-file-results";
 import { feedbackSummary, type Reports } from "./store-community-data";
 import {
   activityPeriod,
@@ -12,9 +11,9 @@ import {
 } from "./store-development";
 import { ChangesLine, chartPeak, hasChanges } from "./store-development-chart";
 import { matchedTasks, type Trial } from "./store-fieldwork";
+import { guideScore } from "./store-file-results";
 import { Grade } from "./store-grade";
 import type { GradedProduct } from "./store-grade-table";
-import { formatDuration } from "./store-performance-reading";
 import { Mark } from "./store-photo-report";
 import type { FeatureGrid } from "./store-photo-report-data";
 import {
@@ -32,13 +31,21 @@ const copy = {
     "{{app}} had a public release in every one of the {{n}} months we counted",
   firstMonth: "{{app}} had a public release in its first full month",
   noReleases: "We haven’t found a public release history for {{app}}.",
-  changes: "Changes to its public code each month, {{period}}. ",
+  tooFewMonths:
+    "We could check too few months of {{app}}’s releases to grade them.",
+  noVersions:
+    "{{app}} has no numbered versions or dated release notes, so we can’t grade its releases.",
+  noMonth: "{{app}} hasn’t been out for a full month yet, so there’s no grade.",
+  changes:
+    "Changes to its public code each month, {{period}}, automated ones included. ",
   scale: "The line uses one scale for every app here.",
   noFeatures: "We haven’t checked enough of {{app}}’s features to grade them.",
   noFiles: "There’s no grade until the file tests for {{app}} are finished.",
-  files: "{{app}} got {{passed}} of {{total}}.",
+  reference:
+    "We compare the others with {{app}}. Its own grade has to wait until we’ve tested the copies it saves.",
   noTimes: "There’s no grade until the speed tests for {{app}} are finished.",
   times: "How long each task took",
+  faster: "Lower is faster.",
   fewReports: "There aren’t enough reports to grade yet.",
   held: "We’re still checking how we sorted these reports, so there’s no grade yet.",
   oneSource: "Every report comes from {{source}}.",
@@ -56,6 +63,13 @@ const go: Record<string, string> = {
   Performance: "See the speed tests",
   Development: "See active development",
   "User feedback": "See what people say",
+};
+// By guide. Any other result shows its own label.
+const fileTests: Partial<Record<string, string>> = {
+  photoshop:
+    "{{passed}} of {{total}} sample PSDs looked the same or very close.",
+  figma: "{{passed}} of {{total}} sample .fig previews looked almost the same.",
+  "vs-code": "{{passed}} of {{total}} extensions we looked for were available.",
 };
 const feedbackColors = ["bg-emerald-300", "bg-amber-200", "bg-rose-300"];
 const feedbackLabels = ["positive", "mixed", "negative"];
@@ -222,10 +236,9 @@ function FeaturePanel({
   if (!grid || own < 0)
     return <p className={line}>{about(copy.noFeatures, product)}</p>;
   // Beside the original, in the page's own order. The original stands alone.
-  const original = place(products.find(({ id }) => !id));
-  const columns = [...new Set([original, own])]
-    .filter((i) => i >= 0)
-    .sort((a, b) => a - b);
+  const columns = products.flatMap((item) =>
+    item === product || !item.id ? (place(item) >= 0 ? [place(item)] : []) : [],
+  );
   return (
     <>
       <p className={title}>{about(copy.can, product)}</p>
@@ -272,13 +285,11 @@ function DevelopmentPanel({
   const item = development(product.name) ?? development(product.listed);
   if (!item) return <p className={line}>{about(copy.noReleases, product)}</p>;
   const charted = hasChanges(item) ? item : undefined;
-  const peak = chartPeak(
-    products
-      .flatMap(
-        ({ name, listed }) => development(name) ?? development(listed) ?? [],
-      )
-      .filter(hasChanges),
-  );
+  const charts = products
+    .flatMap(
+      ({ name, listed }) => development(name) ?? development(listed) ?? [],
+    )
+    .filter(hasChanges);
   const since = newSince(item);
   return (
     <>
@@ -287,7 +298,7 @@ function DevelopmentPanel({
       {charted && (
         <>
           <div className="mt-3">
-            <ChangesLine item={charted} peak={peak} />
+            <ChangesLine item={charted} peak={chartPeak(charts)} />
           </div>
           <ol
             aria-hidden
@@ -308,7 +319,7 @@ function DevelopmentPanel({
           <p className={line + " mt-2"}>
             {copy.changes.replace("{{period}}", activityPeriod)}
             {charted.changes.scope ? charted.changes.scope + " " : ""}
-            {copy.scale}
+            {charts.length > 1 && copy.scale}
           </p>
         </>
       )}
@@ -316,10 +327,20 @@ function DevelopmentPanel({
   );
 }
 function releaseLine(item: ProductDevelopment) {
-  const { counted = 0, unknown = 0, released } = item.releases ?? {};
+  const {
+    counted = 0,
+    unknown = 0,
+    released,
+    first,
+    unversioned,
+  } = item.releases ?? {};
   const known = counted - unknown;
-  if (item.score === null || released !== known)
-    return copy.releases + releaseSummary(item);
+  if (item.score === null) {
+    if (unversioned) return copy.noVersions;
+    if (!item.releases) return copy.noReleases;
+    return first && !counted ? copy.noMonth : copy.tooFewMonths;
+  }
+  if (released !== known) return copy.releases + releaseSummary(item);
   return known === 1
     ? copy.firstMonth
     : copy.everyMonth.replace("{{n}}", String(known));
@@ -335,10 +356,12 @@ function PerformancePanel({
   product,
   products,
   trials,
+  taskLabels,
 }: {
   product: GradedProduct;
   products: GradedProduct[];
   trials: readonly Trial[];
+  taskLabels: Record<string, string>;
 }) {
   const timed = products.filter(({ name, listed }) =>
     trials.some(({ runs }) =>
@@ -347,8 +370,9 @@ function PerformancePanel({
   );
   const original = timed.find(({ id }) => !id);
   const other = timed.find((item) => item !== original);
-  const columns = [original, product === original ? other : product].flatMap(
-    (item) => (item && timed.includes(item) ? [item] : []),
+  const columns = timed.filter(
+    (item) =>
+      item === original || item === (product === original ? other : product),
   );
   const rows = trials.flatMap((trial) => {
     const names = columns.flatMap(
@@ -361,7 +385,8 @@ function PerformancePanel({
     return <p className={line}>{about(copy.noTimes, product)}</p>;
   return (
     <>
-      <p className={title}>{copy.times}</p>
+      <p className="m-0 font-medium">{copy.times}</p>
+      <p className={line + " mb-2"}>{copy.faster}</p>
       <table className={"my-0 w-full text-sm tabular-nums " + muted}>
         <thead>
           <tr>
@@ -378,14 +403,14 @@ function PerformancePanel({
           {rows.map(({ task, values }) => (
             <tr key={task}>
               <th scope="row" className="py-1 text-start font-normal">
-                {task}
+                {taskLabels[task] ?? task}
               </th>
               {values.map((ms, i) => (
                 <td
                   key={columns[i]?.name}
                   className="py-1 ps-3 text-end whitespace-nowrap"
                 >
-                  {formatDuration(ms)}
+                  {shortTime(ms, Math.min(...values))}
                 </td>
               ))}
             </tr>
@@ -394,6 +419,12 @@ function PerformancePanel({
       </table>
     </>
   );
+}
+
+/** One unit per task, so its times are easy to compare. */
+function shortTime(ms: number, smallest: number) {
+  if (smallest >= 100) return (ms / 1000).toFixed(2) + " s";
+  return ms.toFixed(smallest >= 10 ? 0 : 1) + " ms";
 }
 
 function FeedbackPanel({
@@ -526,6 +557,7 @@ export function gradePanels({
   trials = [],
   reports,
   results,
+  taskLabels = {},
 }: {
   product: GradedProduct;
   products: GradedProduct[];
@@ -533,6 +565,8 @@ export function gradePanels({
   trials?: readonly Trial[];
   reports?: Reports | undefined;
   results?: RankingRows | undefined;
+  /** Short names for long timed tasks. */
+  taskLabels?: Record<string, string> | undefined;
 }) {
   const [features, files, speed, feedback, activity] = product.cells;
   const grades = [features, files, speed, activity, feedback].flatMap(
@@ -549,20 +583,25 @@ export function gradePanels({
     Features: (
       <FeaturePanel product={product} products={products} grid={grid} />
     ),
-    Compatibility: compatibility?.total ? (
-      <>
-        <p className={title}>{compatibility.label}</p>
-        <p className={line}>
-          {about(copy.files, product)
-            .replace("{{passed}}", String(compatibility.passed))
-            .replace("{{total}}", String(compatibility.total))}
-        </p>
-      </>
-    ) : (
-      <p className={line}>{about(copy.noFiles, product)}</p>
+    Compatibility: (
+      <p className={line}>
+        {compatibility?.total
+          ? (
+              fileTests[row?.slug ?? ""] ??
+              compatibility.label + ": {{passed}} of {{total}}."
+            )
+              .replace("{{passed}}", String(compatibility.passed))
+              .replace("{{total}}", String(compatibility.total))
+          : about(product.id ? copy.noFiles : copy.reference, product)}
+      </p>
     ),
     Performance: (
-      <PerformancePanel product={product} products={products} trials={trials} />
+      <PerformancePanel
+        product={product}
+        products={products}
+        trials={trials}
+        taskLabels={taskLabels}
+      />
     ),
     Development: <DevelopmentPanel product={product} products={products} />,
   };

@@ -1185,6 +1185,9 @@ function AppSections({
                       trials={trials}
                       reports={reports}
                       results={page.scores}
+                      taskLabels={
+                        originalGuide(guide.slug)?.performance?.shortLabels
+                      }
                     />
                   )
                 }

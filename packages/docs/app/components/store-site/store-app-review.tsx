@@ -35,18 +35,20 @@ export function Quote({ quote }: { quote: Omit<ReviewQuote, "kind"> }) {
   );
 }
 
-/** The good points, then the bad ones. Full reviews set them side by side. */
+/** The good points, then the bad ones. Full reviews set them side by side as h2. */
 export function GoodAndBad({
   verdict,
   className = "",
+  level = "h4",
 }: {
   verdict: Pick<Verdict, "good" | "bad">;
   className?: string;
+  level?: "h2" | "h4";
 }) {
   return (
     <div className={className}>
-      <Points label={copy.good} points={verdict.good} />
-      <Points label={copy.bad} points={verdict.bad} />
+      <Points label={copy.good} points={verdict.good} level={level} />
+      <Points label={copy.bad} points={verdict.bad} level={level} />
     </div>
   );
 }
@@ -63,10 +65,24 @@ export function VerdictText({ verdict }: { verdict: Verdict }) {
   );
 }
 
-function Points({ label, points }: { label: string; points: string[] }) {
+function Points({
+  label,
+  points,
+  level: Heading,
+}: {
+  label: string;
+  points: string[];
+  level: "h2" | "h4";
+}) {
   return (
     <div className={"mt-5 pt-4 " + rule}>
-      <h4 className={heading}>{label}</h4>
+      <Heading
+        className={
+          Heading === "h2" ? "m-0 text-xl font-medium tracking-tight" : heading
+        }
+      >
+        {label}
+      </Heading>
       <ul className="m-0 mt-2 grid list-none gap-2.5 p-0">
         {points.map((point) => (
           <li key={point} className={body}>
