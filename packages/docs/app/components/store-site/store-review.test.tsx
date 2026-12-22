@@ -142,6 +142,7 @@ it.each(reviews)(
       .replace(/<[^>]+>/g, "")
       .replaceAll("&#x27;", "'")
       .replaceAll("&quot;", '"')
+      .replaceAll("&gt;", ">")
       .replaceAll("&amp;", "&");
     const words = verdict
       ? [verdict.intro, ...verdict.good, ...verdict.bad]
@@ -327,7 +328,12 @@ it.each(reviews)(
       const links = listingGuides(review.id, locale);
       expect(links.review).toBeUndefined();
       // oracle-change: Open Slide's listing compares it with Pitch, while its review compares it with PowerPoint.
-      const original = review.id === "openslide" ? "pitch" : review.original;
+      // oracle-change: Univer Sheets' listing compares it with Google Sheets, while its review compares it with Excel.
+      const listed: Partial<Record<string, string>> = {
+        openslide: "pitch",
+        univer: "google-sheets",
+      };
+      const original = listed[review.id] ?? review.original;
       expect(links.readingPath).toBe(`/apps/alternatives/${original}/`);
     }
   },

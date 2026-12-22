@@ -160,7 +160,7 @@ export const excel: GuideData = {
     {
       name: "GenOffice Sheets",
       love: "One blogger uses it often and likes that it has charts and PivotTables.",
-      miss: "**Smoother scrolling and quicker filtering.** One person’s workbook lags as they scroll through sheets of about 2,000 rows, and another finds filtering too slow. A third had a chart cut off when they turned a workbook into a PDF.",
+      miss: "**Smoother scrolling and quicker filtering.** One person’s workbook lags as they scroll through sheets of about 2,000 rows, and another finds filtering too slow. A third had a chart cut off when they turned a workbook into a PDF with GenOffice’s command-line tool.",
       quotes: [],
     },
     {
@@ -179,7 +179,7 @@ export const excel: GuideData = {
   questions: [
     [
       "What’s the best free alternative to Excel?",
-      "LibreOffice Calc. It covers more of what Excel does than the other free apps here, and only GenOffice Sheets did as well in our file test. Its menus are laid out differently, so expect to hunt at first. GridCraft looks and works the most like Excel, but fewer of our workbooks passed in it. Don’t pick either one if you send workbooks back and forth with people on Excel: of the 20 copies we saved from each app, only 11 looked right in Excel. No free app here is safe for a designed workbook, so keep Excel for those.",
+      "LibreOffice Calc. It covers more of what Excel does than the other free apps here, and only GenOffice Sheets did as well in our file test. Its menus are laid out differently, so expect to hunt at first. GridCraft looks and works the most like Excel, but fewer of our workbooks passed in it. Don’t pick either one if you send workbooks back and forth with people on Excel: only 11 of the 20 copies we saved from each app looked right in Excel. No free app here is safe for a designed workbook, so keep Excel for those.",
       "Get LibreOffice Calc",
       "https://www.libreoffice.org/download/download-libreoffice/",
     ],
