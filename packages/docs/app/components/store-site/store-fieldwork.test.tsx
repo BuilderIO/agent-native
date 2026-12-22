@@ -147,17 +147,12 @@ it.each([
     expect(run.tasks.map(({ ms }) => ms.length)).toEqual([6, 6]);
 });
 
-it("keeps the long report timings ungraded after the disk filter changed", () => {
+// oracle-change: The Typora guide has its own page now, without the ungraded StackEdit timings.
+it("leaves speed ungraded on the Typora guide", () => {
   const data = storeFieldwork("en-US", "typora");
-  assert.isDefined(data?.trial);
-  assert.isDefined(data.grid);
-  expect(matchedTasks(data.grid.apps, data.trial)).toHaveLength(2);
-  for (const run of data.trial.runs)
-    expect(run.tasks.map((t) => [t.ms.length, t.attempts])).toEqual([
-      [5, 8],
-      [3, 12],
-    ]);
-  expect(speedRatios(data.grid.apps, data.trial)).toEqual([null, null]);
+  assert.isDefined(data?.grid);
+  expect(data.trial).toBeUndefined();
+  expect(speedRatios(data.grid.apps, data.trial)).toEqual([null, null, null]);
 });
 
 // oracle-change: The paired query study now supplies the grade. CSV export remains a separate diagnostic.

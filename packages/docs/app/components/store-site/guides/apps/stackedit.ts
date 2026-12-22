@@ -6,7 +6,7 @@ export const stackedit: AppGuide = {
   "name": "StackEdit",
   "path": "/apps/reviews/stackedit/",
   "title": "StackEdit review: is it still a good free Typora alternative in 2027?",
-  "description": "StackEdit is a free Markdown editor in your browser that shows the finished page beside your text. See how it handles math, cloud storage and long documents, and why you should keep copies.",
+  "description": "StackEdit suits people who want to write a page of Markdown right now, on any computer. Keep Typora for anything long or anything you’d hate to lose.",
   "edition": "Tested December 2026 · StackEdit 5.15.4 · In a browser, on a Mac",
   "choice": "A free, open-source Markdown editor in your browser",
   "reason": "StackEdit suits people who want to write a page of Markdown right now, on any computer. **There’s nothing to install and no account to make.**",
@@ -45,7 +45,7 @@ export const stackedit: AppGuide = {
   },
   "method": [["We used StackEdit 5.15.4 in a browser on a Mac in December 2026. We opened an exhibition plan, a page of math and a whole novel, saved a Markdown file and a web page, and wrote with the connection cut. We didn’t link a cloud account or pay for a sponsorship. Typora 1.14.18 was open on the same plan."], ["The exhibition is a sample plan. The prints are real works by Katsushika Hokusai, from ", {"text": "The Met’s Open Access collection", "href": "https://www.metmuseum.org/art/collection/search/45434"}, "."]],
   "takeaway": "**Use StackEdit for short pieces you’ll copy or save somewhere else, such as a README, a blog post or a page of math.** Stay with Typora, or choose an app that’s still being updated, for anything long or anything you’d hate to lose.",
-  "feedback": "StackEdit has no overall grade yet, because its speed hasn’t been measured. There isn’t enough feedback in any one place to grade that either. Much of what we read comes from its public list of bug reports, where people go when something breaks.",
+  "feedback": "StackEdit has no overall grade yet, because its speed hasn’t been measured. There isn’t enough feedback to grade that either. Much of what we read comes from its public list of bug reports, where people go when something breaks.",
   "original": "typora",
   "studies": {},
   "stories": [

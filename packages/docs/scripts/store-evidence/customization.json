@@ -579,6 +579,16 @@
     "note": "Edit the MIT-licensed community edition to change how pages and whiteboards work, then host your own build.",
     "url": "https://github.com/toeverything/AFFiNE"
   },
+  "MarkText": {
+    "level": "source",
+    "note": "Pick a theme, or change the code. MarkText is open source.",
+    "url": "https://github.com/marktext/marktext"
+  },
+  "Zettlr": {
+    "level": "source",
+    "note": "Write your own CSS and reusable snippets, or change the code. Zettlr is open source.",
+    "url": "https://github.com/Zettlr/Zettlr"
+  },
   "Vikunja": {
     "level": "source",
     "note": "Edit the web app or the server to change how tasks and projects behave, then host your own build.",

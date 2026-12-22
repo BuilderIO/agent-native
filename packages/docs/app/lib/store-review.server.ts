@@ -6,6 +6,7 @@ import {
 } from "../components/store-site/guides";
 import {
   inlineMarkdown,
+  pointsMarkdown,
   studyMarkdown,
 } from "../components/store-site/guides/markdown";
 import type { AppGuide } from "../components/store-site/guides/types";
@@ -161,8 +162,6 @@ export function buildReviewPages(
       return item ? [item] : [];
     });
     const { verdict } = review;
-    const list = (points: string[]) =>
-      points.map((point) => "- " + point).join("\n");
     const markdown = [
       "# " + review.title,
       verdict?.intro ?? review.intro ?? review.description,
@@ -173,14 +172,7 @@ export function buildReviewPages(
       "### " + original.name,
       gradesMarkdown(grades[1], coverage.shown).join("\n"),
       missingGrades(review.name, grades[0]),
-      ...(verdict
-        ? [
-            "## " + reviewCopy.good,
-            list(verdict.good),
-            "## " + reviewCopy.bad,
-            list(verdict.bad),
-          ]
-        : []),
+      ...(verdict ? pointsMarkdown(verdict, "##") : []),
       "## " + review.headline,
       review.body,
 
