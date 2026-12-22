@@ -96,41 +96,49 @@ it("keeps closed highlights in the page and out of reach", () => {
   const html = renderToStaticMarkup(
     review([quote("bad", "a"), quote("good", "b"), quote("bad", "c")]),
   );
-  expect(html).toContain("2 more user report highlights");
+  // oracle-change: Every app leads with a quote from each side, so one fewer is behind the button.
+  expect(html).toContain("1 more user report highlight<");
   expect(
     renderToStaticMarkup(review([quote("good", "a"), quote("bad", "b")])),
-  ).toContain("1 more user report highlight<");
+  ).not.toContain("more user report");
   expect(renderToStaticMarkup(review([]))).not.toContain("In their words");
 
-  // Long text leaves room for one more quote, from the other side.
-  const quotes = [quote("good", "a"), quote("good", "b"), quote("bad", "c")];
-  const long = renderToStaticMarkup(
+  render(
     <AppReview
-      text={{ ...text(quotes), intro: "Long. ".repeat(300) }}
+      text={text([
+        quote("good", "a"),
+        quote("good", "b"),
+        quote("bad", "c"),
+        quote("bad", "d"),
+      ])}
       slides={[]}
+      grades={<a href="#reports-app">User feedback</a>}
       feedbackId="reports-app"
       actions={null}
     />,
   );
-  const [lead = "", rest = ""] = long.split("1 more user report highlight<");
-  expect(lead).toContain("“a”");
-  expect(lead).toContain("“c”");
-  expect(rest).toContain("“b”");
-
-  render(review([quote("bad", "a"), quote("good", "b"), quote("bad", "c")]));
-  const button = screen.getByRole("button", { name: /2 more/ });
   const panel = document.getElementById("reports-app-more");
-  if (!panel) throw new Error("Missing highlights");
+  const lead = document.getElementById("reports-app");
+  if (!panel || !lead) throw new Error("Missing quotes");
+  expect(lead.textContent).toContain("“a”");
+  expect(lead.textContent).toContain("“c”");
   expect(panel.hidden).toBe(true);
-  expect(panel.textContent).toContain("“b”");
+  const button = screen.getByRole("button", { name: /2 more/ });
   fireEvent.click(button);
+  expect(panel.hidden).toBe(false);
+  fireEvent.click(button);
+  expect(panel.hidden).toBe(true);
+  // The User feedback grade goes to the quotes and opens the rest.
+  const link = screen.getByRole("link", { name: "User feedback" });
+  onTestFinished(() => window.history.replaceState(null, "", "/"));
+  fireEvent.click(link);
   expect(panel.hidden).toBe(false);
   const headings = within(panel).getAllByRole("heading");
   const liked = headings.at(0)?.parentElement;
   const disliked = headings.at(1)?.parentElement;
   expect(liked?.textContent).toContain("“b”");
-  expect(liked?.textContent).not.toContain("“c”");
-  expect(disliked?.textContent).toContain("“c”");
+  expect(liked?.textContent).not.toContain("“d”");
+  expect(disliked?.textContent).toContain("“d”");
 });
 
 it("opens a grade panel on the first tap and follows the link on the second", () => {

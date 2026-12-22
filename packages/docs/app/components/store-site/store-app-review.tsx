@@ -231,9 +231,10 @@ export function MoreQuotes({
 }
 
 /**
- * One app as a short review: a picture, its grades and a quote beside the words.
+ * One app as a short review: a picture, its grades and quotes beside the words.
  * The questions go under both columns, so either one can run long. On a phone
- * the button is last.
+ * the grades follow the picture, the quotes follow the words, and the button is
+ * last.
  */
 export function AppReview({
   text,
@@ -250,35 +251,47 @@ export function AppReview({
   actions: ReactNode;
 }) {
   const [open, setOpen] = useState(false);
+  // Every app leads with one quote from each side, when it has both.
   const quotes = {
     quotes: text.quotes ?? [],
     panel: feedbackId + "-more",
     open,
-    // A long text leaves room under the picture for a second quote.
-    both: [text.intro, ...text.good, ...text.bad].join("").length > 1500,
+    both: true,
   };
+  const quoted = quotes.quotes.length > 0;
   return (
-    <div className="mt-6 flex flex-col gap-6 lg:grid lg:grid-cols-[minmax(0,540px)_minmax(0,1fr)] lg:grid-rows-[auto_1fr_auto] lg:items-start lg:gap-x-11">
+    <div className="mt-6 flex flex-col gap-6 lg:grid lg:grid-cols-[minmax(0,540px)_minmax(0,1fr)] lg:grid-rows-[auto_auto_1fr] lg:items-start lg:gap-x-11">
       {slides.length > 0 && (
-        <div className="min-w-0">
+        <div className="min-w-0 lg:col-start-1">
           <InterfaceGallery slides={slides} />
         </div>
       )}
-      <div className="contents lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:block">
+      {grades && (
+        <div
+          id={quoted ? undefined : feedbackId}
+          className={"min-w-0 scroll-mt-32 pt-5 lg:col-start-1 " + rule}
+          onClick={(event) => {
+            // The User feedback grade goes to the quotes and opens the rest. A
+            // first tap only shows the grade's panel.
+            const link = (event.target as Element).closest("a");
+            if (!event.isDefaultPrevented() && link?.hash === "#" + feedbackId)
+              setOpen(true);
+          }}
+        >
+          {grades}
+        </div>
+      )}
+      <div className="contents lg:col-start-2 lg:row-span-3 lg:row-start-1 lg:block">
         <VerdictText verdict={text} />
         <div className="order-last flex min-w-0 flex-wrap items-center gap-x-5 gap-y-3 lg:mt-6">
           {actions}
         </div>
       </div>
-      <div
-        id={feedbackId}
-        className={
-          "grid min-w-0 scroll-mt-32 gap-5 pt-5 lg:col-start-1 " + rule
-        }
-      >
-        {grades}
-        <LeadQuote {...quotes} onToggle={() => setOpen(!open)} />
-      </div>
+      {quoted && (
+        <div id={feedbackId} className="min-w-0 scroll-mt-32 lg:col-start-1">
+          <LeadQuote {...quotes} onToggle={() => setOpen(!open)} />
+        </div>
+      )}
       <MoreQuotes
         {...quotes}
         className={

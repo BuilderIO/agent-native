@@ -28,7 +28,12 @@ const copy = {
   noMonth: "{{app}} hasn’t been out for a full month yet, so there’s no grade.",
   changes:
     "Changes to its public code each month, {{period}}, automated ones included. ",
-  scale: "The line uses one scale for every app here.",
+  scale: "The line uses one scale for every app here. ",
+  line: "It doesn’t affect the grade.",
+  oneLine: "The line doesn’t affect the grade.",
+  half: "Partial support or a mod counts as half.",
+  share:
+    "The score is the share that are positive, with mixed reports counting as half.",
   noFeatures: "We haven’t checked enough of {{app}}’s features to grade them.",
   noFiles: "There’s no grade until the file tests for {{app}} are finished.",
   reference:
@@ -39,7 +44,6 @@ const copy = {
   fewReports: "There aren’t enough reports to grade yet.",
   held: "We’re still checking how we sorted these reports, so there’s no grade yet.",
   oneSource: "Every report comes from {{source}}.",
-  sources: "From ",
   reports: "What people say about {{app}}",
   overall: "How {{app}}’s overall grade adds up",
   weight: "{{n}}% of the grade",
@@ -269,6 +273,7 @@ function FeaturePanel({
           ))}
         </tbody>
       </table>
+      <p className={line + " mt-2"}>{copy.half}</p>
     </>
   );
 }
@@ -315,7 +320,7 @@ function DevelopmentPanel({
           <p className={line + " mt-2"}>
             {copy.changes.replace("{{period}}", charted.changes.period)}
             {charted.changes.scope ? charted.changes.scope + " " : ""}
-            {charts.length > 1 && copy.scale}
+            {charts.length > 1 ? copy.scale + copy.line : copy.oneLine}
           </p>
         </>
       )}
@@ -454,15 +459,15 @@ function FeedbackPanel({
           <p className={line}>
             {sources.length === 1
               ? copy.oneSource.replace("{{source}}", sources[0].label)
-              : copy.sources +
-                list(sources.map((s) => `${s.label} (${s.total})`)) +
-                "."}
+              : list(sources.map((s) => `${s.total} from ${s.label}`)) + "."}
           </p>
         )}
         {plus && (
           <p className={line}>{plus[0]?.toUpperCase() + plus.slice(1)}.</p>
         )}
-        {!graded && (
+        {graded ? (
+          <p className={line}>{copy.share}</p>
+        ) : (
           <p className={line}>{held ? copy.held : copy.fewReports}</p>
         )}
       </div>

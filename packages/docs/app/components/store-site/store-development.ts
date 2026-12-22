@@ -40,8 +40,13 @@ const monthLabel = (month: string, style: "long" | "short" = "long") =>
   });
 const [firstMonth = "", lastMonth = ""] = [months.at(0), months.at(-1)];
 const periodFrom = (first: string) =>
-  (first === lastMonth ? "" : monthLabel(first) + " to ") +
-  `${monthLabel(lastMonth)} ${lastMonth.slice(0, 4)}`;
+  (first === lastMonth
+    ? ""
+    : monthLabel(first) +
+      (first.slice(0, 4) === lastMonth.slice(0, 4)
+        ? ""
+        : " " + first.slice(0, 4)) +
+      " to ") + `${monthLabel(lastMonth)} ${lastMonth.slice(0, 4)}`;
 export const activityPeriod = periodFrom(firstMonth);
 
 function activity(name: string) {
@@ -105,18 +110,19 @@ export function releaseSummary({ score, releases }: ProductDevelopment) {
     return every
       ? `a public release in all ${known} months we could check, out of the last ${counted}`
       : `public releases in ${released} of the ${known} months we could check, out of the last ${counted}`;
-  // The first, partial month never counts, so say which months do.
-  const since =
-    first && counted < 12
-      ? `since ${monthLabel(first.slice(0, 7))} ${first.slice(0, 4)}`
-      : undefined;
-  if (every)
-    return since
-      ? `a public release in every full month ${since}`
-      : `a public release in each of the last ${counted} months`;
-  return since
-    ? `public releases in ${released} of ${counted} full months ${since}`
-    : `public releases in ${released} of the last ${counted} months`;
+  if (counted >= 12 || !first)
+    return every
+      ? `a public release in each of the last ${counted} months`
+      : `public releases in ${released} of the last ${counted} months`;
+  // The first, partial month never counts, so name the months that do.
+  const from = new Date(lastMonth + "-01T00:00:00Z");
+  from.setUTCMonth(from.getUTCMonth() - counted + 1);
+  const period = periodFrom(from.toISOString().slice(0, 7));
+  if (counted === 1)
+    return `${released ? "a" : "no"} public release in ${period}, its only full month so far`;
+  return every
+    ? `a public release in all ${counted} of its full months, ${period}`
+    : `public releases in ${released} of its ${counted} full months, ${period}`;
 }
 
 export function changesText({ changes }: ProductDevelopment) {

@@ -39,10 +39,13 @@ it("grades originals and alternatives by the same rule, under either name", () =
   expect(releaseSummary(required("Excalidraw"))).toContain("not yet graded");
   // One rule for every product: name the months that count.
   expect(releaseSummary(required("GridCraft"))).toBe(
-    "a public release in every full month since October 2026",
+    "a public release in November 2026, its only full month so far",
   );
   expect(releaseSummary(required("OpenPencil"))).toBe(
-    "public releases in 7 of 9 full months since March 2026",
+    "public releases in 7 of its 9 full months, March to November 2026",
+  );
+  expect(releaseSummary(required("GenOffice Sheets"))).toBe(
+    "a public release in all 3 of its full months, September to November 2026",
   );
   expect(releaseSummary(required("LibreOffice Calc"))).toBe(
     "public releases in 11 of the last 12 months",
