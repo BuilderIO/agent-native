@@ -285,6 +285,30 @@ describe("callAction", () => {
     );
   });
 
+  it("sends the browser's locale with an action call", async () => {
+    vi.stubGlobal("navigator", { languages: ["fr", "en-US"] });
+    const fetchMock = vi.fn().mockResolvedValue(jsonResponse({ ok: true }));
+    vi.stubGlobal("fetch", fetchMock);
+
+    await callAction("list-files", {}, { method: "GET" });
+
+    expect(fetchMock.mock.calls[0]?.[1]?.headers).toMatchObject({
+      "x-user-locale": "fr-FR",
+    });
+  });
+
+  it("sends no locale header when the browser reports no language", async () => {
+    vi.stubGlobal("navigator", { languages: [] });
+    const fetchMock = vi.fn().mockResolvedValue(jsonResponse({ ok: true }));
+    vi.stubGlobal("fetch", fetchMock);
+
+    await callAction("list-files", {}, { method: "GET" });
+
+    expect(fetchMock.mock.calls[0]?.[1]?.headers).not.toHaveProperty(
+      "x-user-locale",
+    );
+  });
+
   it("attributes the response to the route template the request started on", async () => {
     vi.stubEnv("VITE_AGENT_NATIVE_ACTION_TELEMETRY_SAMPLE_RATE", "1");
     const location = { pathname: "/sessions/rec_42", href: "" };

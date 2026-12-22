@@ -1,6 +1,12 @@
 import type { Page } from "@playwright/test";
 
-import { runQaHistoryNavigation } from "./qa-history-navigation.ts";
+import { expectQaText } from "./qa-fixture-title.ts";
+import {
+  normalizeQaTargetRoute,
+  waitForQaUrl,
+  runQaHistoryNavigation,
+} from "./qa-history-navigation.ts";
+import { resolveReadOnlyQaPath } from "./qa-read-only.ts";
 import { QA_SIGN_IN_PATH } from "./qa-sign-in-selectors.ts";
 
 export type QaStep =
@@ -28,6 +34,7 @@ export type QaStep =
 
 export type QaStepRuntime = {
   appBase: string;
+  target: { app: string; write?: string };
   vars: Record<string, unknown>;
   actionReadbacks: { action: string; path: string; got: unknown }[];
   interpolate: <T>(value: T) => T;
@@ -80,9 +87,19 @@ export async function runStep(
   step: QaStep,
   runtime: QaStepRuntime,
 ): Promise<void> {
+  const {
+    appBase,
+    target,
+    interpolate,
+    repeatSignIn,
+    callAction,
+    vars,
+    actionReadbacks,
+    shot,
+  } = runtime;
   if ("ifVisible" in step) {
     const shown = await page
-      .locator(runtime.interpolate(step.ifVisible))
+      .locator(interpolate(step.ifVisible))
       .first()
       .waitFor({ state: "visible", timeout: 5_000 })
       .then(
@@ -93,38 +110,46 @@ export async function runStep(
       for (const inner of step.then) await runStep(page, inner, runtime);
     return;
   }
-  const s = runtime.interpolate(step);
+  const s = interpolate(step);
   if ("goto" in s) {
-    await page.goto(
-      `${runtime.appBase}${s.goto.startsWith("/") ? s.goto : `/${s.goto}`}`,
-      {
-        waitUntil: "domcontentloaded",
-        timeout: 60_000,
-      },
-    );
+    const route = normalizeQaTargetRoute(target.app, s.goto);
+    const gotoPath = route.startsWith("/") ? route : `/${route}`;
+    await page.goto(`${appBase}${resolveReadOnlyQaPath(target, gotoPath)}`, {
+      waitUntil: "domcontentloaded",
+      timeout: 60_000,
+    });
   } else if ("click" in s)
     await page.locator(s.click).first().click({ timeout: 20_000 });
   else if ("press" in s) await page.keyboard.press(s.press);
   else if ("history" in s) await runQaHistoryNavigation(page, s.history);
   else if ("freshSignIn" in s) {
-    const signIn = runtime.repeatSignIn;
-    if (!signIn) throw new Error("QA sign-in is unavailable");
+    if (!repeatSignIn) throw new Error("QA sign-in is unavailable");
     await page.goto("about:blank");
     await page.context().clearCookies();
-    await signIn(page);
+    await repeatSignIn(page);
   } else if ("reload" in s)
     await page.reload({ waitUntil: "domcontentloaded", timeout: 60_000 });
   else if ("expectUrl" in s)
-    await page.waitForURL((url) => url.href.includes(s.expectUrl), {
-      timeout: 20_000,
-    });
+    await waitForQaUrl(
+      page,
+      target.app,
+      normalizeQaTargetRoute(target.app, s.expectUrl),
+      new URL(appBase).origin,
+    );
   else if ("fill" in s)
     await page.locator(s.fill).first().fill(s.value, { timeout: 20_000 });
   else if ("expectText" in s)
-    await page
-      .getByText(s.expectText)
-      .first()
-      .waitFor({ state: "visible", timeout: 20_000 });
+    await expectQaText(
+      target.app,
+      page.url(),
+      s.expectText,
+      () =>
+        page
+          .getByText(s.expectText)
+          .first()
+          .waitFor({ state: "visible", timeout: 20_000 }),
+      (input) => callAction(page, "search-documents", input, "GET"),
+    );
   else if ("expectVisible" in s)
     await page
       .locator(s.expectVisible)
@@ -148,8 +173,8 @@ export async function runStep(
         `${s.attr}=${JSON.stringify(actual)}, want ${JSON.stringify(s.value)}`,
       );
   } else if ("action" in s) {
-    const out = await runtime.callAction(page, s.action, s.input, s.method);
-    if (s.as) runtime.vars[s.as] = out;
+    const out = await callAction(page, s.action, s.input, s.method);
+    if (s.as) vars[s.as] = out;
     for (const [dotted, want] of Object.entries(s.expect ?? {})) {
       const got = dotted
         .split(".")
@@ -157,11 +182,11 @@ export async function runStep(
           (acc, part) => (acc as Record<string, unknown> | undefined)?.[part],
           out,
         );
-      runtime.actionReadbacks.push({ action: s.action, path: dotted, got });
+      actionReadbacks.push({ action: s.action, path: dotted, got });
       if (got !== want)
         throw new Error(
           `${s.action} ${dotted}=${JSON.stringify(got)}, want ${JSON.stringify(want)}`,
         );
     }
-  } else if ("screenshot" in s) await runtime.shot(page, s.screenshot);
+  } else if ("screenshot" in s) await shot(page, s.screenshot);
 }

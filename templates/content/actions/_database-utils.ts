@@ -63,6 +63,7 @@ import {
 } from "../shared/og-description.js";
 import {
   evaluatePropertyFormula,
+  isBlockingProperty,
   isBlocksPropertyType,
   isComputedPropertyType,
   isPrimaryBlocksField,
@@ -220,8 +221,16 @@ export const contentDatabaseCompactRowsSchema =
 function contentDatabaseTableQueryMode(
   query: ContentDatabaseTableQuery | undefined,
   sourceFields: DatabasePropertySchema["sourceFields"],
+  derivedPropertyIds: ReadonlySet<string>,
 ) {
   if (!query) return undefined;
+  if (
+    [...query.filters, ...query.sorts].some((constraint) =>
+      derivedPropertyIds.has(constraint.key),
+    )
+  ) {
+    return "client-required";
+  }
   const secondaryPropertyIds = new Set<string>();
   for (const field of sourceFields) {
     let role: unknown = null;
@@ -297,6 +306,7 @@ export const contentDatabaseListDocumentSelection = {
   agentTextLocked: schema.documents.agentTextLocked,
   bodyRevision: schema.documents.bodyRevision,
   sourceMode: schema.documents.sourceMode,
+  sourceWriteMode: schema.documents.sourceWriteMode,
   sourceKind: schema.documents.sourceKind,
   sourcePath: schema.documents.sourcePath,
   sourceRootPath: schema.documents.sourceRootPath,
@@ -832,17 +842,21 @@ export async function getContentDatabasePageResponse(
       `Table constraints support up to ${CONTENT_DATABASE_MAX_READ_LIMIT} rows; this database has ${totalVisibleItems}.`,
     );
   }
-  const tableQueryMode = contentDatabaseTableQueryMode(
-    tableQuery,
-    propertySchema.sourceFields,
-  );
-  const serverTableQuery = tableQueryMode === "server" ? tableQuery : undefined;
-
   const databaseProperties = await listPropertiesForDatabase(
     databaseId,
     undefined,
     { propertySchema },
   );
+  const tableQueryMode = contentDatabaseTableQueryMode(
+    tableQuery,
+    propertySchema.sourceFields,
+    new Set(
+      databaseProperties
+        .filter((property) => isBlockingProperty(property.definition))
+        .map((property) => property.definition.id),
+    ),
+  );
+  const serverTableQuery = tableQueryMode === "server" ? tableQuery : undefined;
   const boundedProjectionPropertyIds =
     serverTableQuery && !database.systemRole
       ? boundedTableQueryProjectionPropertyIds(
@@ -1299,7 +1313,8 @@ export async function getContentDatabasePageResponse(
           .filter(
             (property) =>
               !isBlocksPropertyType(property.definition.type) &&
-              !isComputedPropertyType(property.definition.type),
+              !isComputedPropertyType(property.definition.type) &&
+              !isBlockingProperty(property.definition),
           )
           .map((property) => ({
             propertyId: property.definition.id,
@@ -1338,12 +1353,25 @@ export async function getContentDatabasePageResponse(
         .filter((item) => item.document.canView)
         .map((item) => item.document.id)
     : [];
-  const [sourceSnapshots, bodyPrefixByDocumentId] = await Promise.all([
+  const reviewPages = serializedItems
+    .filter(
+      ({ document }) =>
+        document.canView && document.source?.writeMode === "review",
+    )
+    .map(({ document }) => document);
+  const [sourceSnapshots, github, bodyPrefixByDocumentId] = await Promise.all([
     options.includeSources === false
       ? []
       : getAllContentDatabaseSourceSnapshots(database, {
-          documentIds: limit !== null ? [...serializedDocumentIds] : undefined,
+          ...(limit !== null
+            ? { documentIds: [...serializedDocumentIds] }
+            : {}),
         }),
+    reviewPages.length
+      ? import("./_github-sender.js").then(({ readGitHubPageStatuses }) =>
+          readGitHubPageStatuses(reviewPages, database.id),
+        )
+      : undefined,
     // Only the start of each returned page's body, and only when a view
     // shows it. Filters and sorts that run here have already cut the page.
     // The read takes one character more to tell a longer body from one that
@@ -1453,6 +1481,14 @@ export async function getContentDatabasePageResponse(
         })
       : sources;
   const pagedPrimary = pagedSources[0] ?? null;
+  if (github) {
+    for (const { document } of pageItems) {
+      const status = github.get(document.id);
+      if (status && document.source) {
+        document.source = { ...document.source, ...status };
+      }
+    }
+  }
 
   const federatedItems = federateSources({
     items: pageItems,

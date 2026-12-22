@@ -8,6 +8,12 @@ import {
 // oracle-change: removed replays of core context-stripping edge cases (nested marker, lookalike tags, encoded producer); packages/core/src/shared/agent-chat-context.spec.ts owns stripAgentChatContextFromMessage
 
 describe("fallbackChatTitle", () => {
+  it("marks longer fallback titles with one ellipsis without splitting a character", () => {
+    const headline = "🍃".repeat(79);
+    expect(fallbackChatTitle(headline)).toBe(headline);
+    expect(fallbackChatTitle(`${headline}xy`)).toBe(`${headline}…`);
+  });
+
   it("strips inline legacy context whether it is closed or unclosed", () => {
     expect(fallbackChatTitle("Plan <context>private</context> next")).toBe(
       "Plan next",

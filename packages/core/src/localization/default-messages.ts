@@ -1440,6 +1440,7 @@ const messages = {
     applicationAccessDisabled: "Disabled",
     appRolesOptional: "App roles",
     noAppRolesFound: "No roles found.",
+    appAccessFromOrgRole: "Full access",
     notAssigned: "Not assigned",
     resetToDefaults: "Reset to defaults",
     createTitle: "Create your organization",

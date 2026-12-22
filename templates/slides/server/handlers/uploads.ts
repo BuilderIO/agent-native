@@ -209,7 +209,10 @@ export async function saveUploadedReferenceFile(args: {
     );
   }
   if (!hasExpectedSignature(ext, args.data)) {
-    throw new Error(`File contents do not match ${ext} upload type`);
+    throw Object.assign(
+      new Error(`File contents do not match ${ext} upload type`),
+      { statusCode: 415 },
+    );
   }
   let data = args.data;
   if (ext === ".svg") {

@@ -248,7 +248,7 @@ const messages = {
     newFolder: "新規フォルダ",
     noSpaces: "チームの Clips をひとつの場所にまとめましょう",
     noSpacesAdminCta: "組織の管理者に最初のスペース作成を依頼してください。",
-    desktopCta: "デスクトップアプリを入手",
+    desktopCta: "Agent-Native デスクトップアプリ",
     desktopTitle: "Clips デスクトップアプリを入手しましょう。",
     desktopBody:
       "メニューバー、グローバルショートカット、自動更新から録画できます。",
@@ -525,47 +525,13 @@ const messages = {
     passwordProtected: "このクリップはパスワードで保護されています",
     linkExpired: "リンクの有効期限が切れました",
     linkExpiredMessage: "作成者はこの共有リンクに有効期限を設定しました。",
-    privateClip: "非公開クリップ",
-    privateClipMessage:
-      "このクリップは非公開です。アクセスをリクエストすると、所有者に通知されます。",
-    privateClipSignedOutMessage:
-      "このクリップは非公開です。サインインするか、メールアドレスを入力してアクセスをリクエストしてください。",
-    requestAccess: "アクセスをリクエスト",
-    requestAccessDialogTitle: "アクセスをリクエスト",
-    requestAccessDialogDescription:
-      "このクリップを共有するときに、所有者があなたを確認する方法を選択してください。",
-    requestAccessSignIn: "サインインまたは登録",
-    requestAccessOr: "または",
-    requestAccessEmailLabel: "メールアドレス",
-    requestAccessEmailPlaceholder: "you@example.com",
-    requestAccessEmailHint:
-      "アクセスが許可されたら、このメールアドレスでサインインしてクリップを表示します。",
-    requestAccessWithEmail: "メールでリクエスト",
-    requestAccessEmailRequired: "有効なメールアドレスを入力してください。",
-    requestingAccess: "アクセスをリクエスト中...",
-    accessRequested: "アクセスをリクエストしました",
-    accessRequestSent: "クリップの所有者に通知しました。",
-    accessRequestSentWithEmail:
-      "所有者に、このクリップを {{email}} と共有するよう依頼しました。",
-    accessRequestFailed:
-      "アクセスをリクエストできませんでした。もう一度お試しください。",
-    accessApprovalTitle: "アクセスを許可しました",
-    accessApprovalAlreadyTitle: "アクセスはすでに許可されています",
-    accessApprovalMessage:
-      "{{email}} はこのクリップを閲覧できるようになりました。",
-    accessApprovalAlreadyMessage:
-      "{{email}} はすでにこのクリップにアクセスできます。",
-    accessApprovalErrorTitle: "アクセスを許可できませんでした",
-    accessApprovalInvalid: "このアクセスリクエストは無効か、期限切れです。",
-    accessApprovalSignInTitle: "アクセスを許可するにはサインインしてください",
-    accessApprovalSignInMessage:
-      "このリクエストを承認するには、クリップの所有者または管理者としてサインインしてください。",
-    accessApprovalOpenClip: "クリップを開く",
-    accessApprovalSignIn: "サインイン",
-    accessApprovalLoading: "アクセスを許可しています...",
     clipUnavailable: "クリップが使用できません",
-    clipUnavailableMessage:
-      "この録音は公開されていないか、リンクが無効です。自分のクリップの場合は、サインインしてアクセスを確認してください。",
+    clipUnavailableMessage: "このクリップは現在表示できません。",
+    clipNoAccess: "このクリップへのアクセス権がありません",
+    clipMissing: "このクリップは存在しません",
+    clipInTrash: "このクリップはゴミ箱にあります",
+    clipInTrashAskOwner: "オーナーに復元を依頼してください。",
+    goToLibrary: "マイライブラリへ",
     signIn: "ログイン",
     somethingWentWrong: "何か問題が発生しました",
     pleaseTryAgain: "もう一度試してください。",
@@ -985,36 +951,10 @@ const messages = {
     saved: "保存済み",
   },
   downloadRoute: {
-    pageTitle: "ダウンロード",
-    description:
-      "システムトレイから画面を録画します。macOS、Windows、Linux 向けの自動更新デスクトップアプリです。",
-    macSublabel: "ユニバーサル (Apple Silicon + Intel)",
-    windowsSublabel: "64 ビット MSI インストーラー",
-    downloadFor: "翻訳済み: Download for {{platform}}",
-    downloadStarted: "ダウンロードを開始しました",
-    downloadAgain: "うまくいきませんでしたか？もう一度ダウンロード",
-    alsoFor: "{{platform}}でもご利用いただけます",
+    pageTitle: "Agent-Native デスクトップアプリをダウンロード",
+    downloadFor: "{{platform}} 用をダウンロード",
     backToLibrary: "ライブラリに戻る",
-    clipsDesktop: "Clips をダウンロード",
-    stable: "安定版",
-    nightly: "Nightly",
-    allPlatforms: "すべてのプラットフォーム",
-    releaseChannel: "リリースチャンネル",
-    switchToNightly: "Nightly ビルドに切り替え",
-    switchToStable: "安定版ビルドに切り替え",
-    retry: "再試行",
-    mountError:
-      "Clips のワークスペース内のパスを特定できませんでした。ワークスペース管理者にアプリのマウント設定を確認してもらってください。",
-    heroDescription:
-      "画面、カメラ、画面+カメラのメニューバーレコーダー。ワンクリックで開始、ドラッグ可能なカメラバブル、停止時のインスタント共有リンク。",
-    versionReleased: "バージョン {{version}} — リリースされた {{date}}",
-    version: "バージョン{{version}}",
-    manifestError:
-      "リリース マニフェストを読み込めませんでした。もう一度お試しください。",
-    loadingRelease: "最新リリースを読み込んでいます…",
     chromeTitle: "ブラウザログ用のChrome拡張子",
-    chromeDescription:
-      "録画と編集されたコンソールが必要な場合、および起動元のタブから診断/フェッチ/XHR 診断が必要な場合は、この拡張機能を使用します。デスクトップ アプリは今でも最もスムーズな日常のレコーダーです。",
     installChrome: "Chrome拡張機能をインストールする",
     chromePending: "Chrome Web Store URL 保留中",
   },
@@ -1351,6 +1291,9 @@ const messages = {
     clear: "フィルターをクリア",
   },
   libraryGrid: {
+    addToSpace: "スペースに追加",
+    addedToSpace: "スペースに{{count}}件追加しました",
+    addToSpaceFailed: "スペースに{{count}}件追加できませんでした",
     spaceRoot: "スペースのルート",
     libraryRoot: "ライブラリのルート",
     engagement: "エンゲージメント",
@@ -1413,6 +1356,8 @@ const messages = {
     titleLabel: "タイトル",
     combining:
       "ffmpeg.wasm で結合中 — {{progress}}%。大きな結合は 1 分ほどかかる場合があります。",
+    combiningWithoutProgress:
+      "ffmpeg.wasm で結合中。大きな結合は 1 分ほどかかる場合があります。",
     combine: "結合",
   },
   inviteDialog: {
@@ -1574,6 +1519,7 @@ const messages = {
     transcript: "文字起こし",
     comment: "コメント",
     titleOrDescription: "タイトルまたは説明",
+    meaning: "意味が近い",
     matchAt: "動画内の {{time}} に一致",
   },
   organizationSwitcher: {
@@ -1692,6 +1638,7 @@ const messages = {
   spaceDialog: {
     deleteSpace: "スペースを削除",
     renameSpace: "スペース名を変更",
+    nameTaken: "この組織には同じ名前のスペースがすでにあります。",
     deleteTitle: "「{{name}}」を削除しますか？",
     deleteDescription:
       "スペースを削除し、すべての録画から削除します。この操作は元に戻せません。",
@@ -1829,8 +1776,7 @@ const messages = {
     chromeDescription: "Chrome 拡張機能でブラウザのタブをキャプチャします。",
     chromePendingDescription:
       "Browser logs option is ready, pending the Chrome Web Store URL. (ローカライズ済み)",
-    desktopTitle: "Desktop app (ローカライズ済み)",
-    desktopDescription: "グローバルショートカットとシステム音声で録画します。",
+    desktopTitle: "Agent-Native デスクトップアプリ",
     openDesktopApp: "Open desktop app (ローカライズ済み)",
   },
   editableTitle: {
@@ -1842,6 +1788,10 @@ const messages = {
     editLabel: "Edit clip title (ローカライズ済み)",
   },
   chapterList: {
+    intro: "はじめに",
+    copyChapters: "チャプターをコピー",
+    loopSelection: "選択範囲をループ再生",
+    stopLoop: "ループ再生を停止",
     add: "チャプターを追加",
     editLabel: "チャプターを編集",
     placeholder: "0:00 はじめに\n1:30 次のセクション",
@@ -2321,6 +2271,7 @@ const messages = {
     flowSavingHistory: "履歴に保存しています…",
     flowPasted: "貼り付けました",
     flowCopied: "クリップボードにコピーしました",
+    flowAlsoOnClipboard: "クリップボードにもコピーしました",
     flowPastedHistoryFailed: "貼り付けましたが、履歴に保存できませんでした",
     flowCopiedHistoryFailed: "コピーしましたが、履歴に保存できませんでした",
     flowHistoryNotSaved: "音声入力を履歴に保存できませんでした",

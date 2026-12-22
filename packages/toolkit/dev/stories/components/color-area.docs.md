@@ -4,12 +4,25 @@ Arrow keys move one step, Shift moves ten, Page Up and Page Down move brightness
 
 ```tsx
 import { ColorArea } from "@agent-native/toolkit/ui/base-ui/color-area";
+import { useState } from "react";
 
-<ColorArea
-  hue={211}
-  value={{ saturation: 95, brightness: 84 }}
-  onValueChange={(value, { phase }) => update(value, phase)}
-/>;
+export function ColorAreaExample({
+  save,
+}: {
+  save: (color: { saturation: number; brightness: number }) => void;
+}) {
+  const [color, setColor] = useState({ saturation: 95, brightness: 84 });
+  return (
+    <ColorArea
+      hue={211}
+      value={color}
+      onValueChange={(value, { phase }) => {
+        setColor(value);
+        if (phase === "commit") save(value);
+      }}
+    />
+  );
+}
 ```
 
 `labels` replaces the English names used in the accessible name and value text.

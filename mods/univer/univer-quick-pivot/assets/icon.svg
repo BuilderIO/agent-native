@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" stroke-linejoin="round" stroke-linecap="round">
+<defs><linearGradient id="bg" x1="0.16" y1="0" x2="0.87" y2="1"><stop offset="0.00" stop-color="#FFC84F"/><stop offset="1.00" stop-color="#EE6F17"/></linearGradient><linearGradient id="gl" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".26"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient><filter id="sh" x="-25%" y="-25%" width="150%" height="160%"><feDropShadow dx="0" dy="1.6" stdDeviation="1.6" flood-color="#0b0420" flood-opacity=".34"/></filter></defs>
+<rect width="64" height="64" rx="15" fill="url(#bg)"/><rect width="64" height="64" rx="15" fill="url(#gl)"/>
+
+<g filter="url(#sh)"><rect x="7" y="9" width="50" height="46" rx="6" fill="#fff"/></g>
+<rect x="7" y="9" width="50" height="10" rx="5" fill="#7A2E08"/><rect x="7" y="14" width="50" height="5" fill="#7A2E08"/><rect x="7" y="19" width="13" height="36" fill="#F7DFC4"/><path d="M7 49v2a4 4 0 0 0 4 4h9V49Z" fill="#F7DFC4"/>
+<g><rect x="22" y="21" width="10" height="8.500" rx="1.800" fill="#FFE2B0"/><rect x="33.500" y="21" width="10" height="8.500" rx="1.800" fill="#FFB35C"/><rect x="45" y="21" width="9" height="8.500" rx="1.800" fill="#FF8A3D"/>
+<rect x="22" y="31" width="10" height="8.500" rx="1.800" fill="#FFB35C"/><rect x="33.500" y="31" width="10" height="8.500" rx="1.800" fill="#E8580F"/><rect x="45" y="31" width="9" height="8.500" rx="1.800" fill="#FFE2B0"/>
+<rect x="22" y="41" width="10" height="8.500" rx="1.800" fill="#FF8A3D"/><rect x="33.500" y="41" width="10" height="8.500" rx="1.800" fill="#FFE2B0"/><rect x="45" y="41" width="9" height="8.500" rx="1.800" fill="#FFB35C"/></g>
+<g fill="#C98A5A"><rect x="9.500" y="23" width="8" height="3" rx="1.500"/><rect x="9.500" y="33" width="8" height="3" rx="1.500"/><rect x="9.500" y="43" width="8" height="3" rx="1.500"/></g><g fill="#FFD9B0"><rect x="23" y="12.500" width="8" height="3" rx="1.500"/><rect x="34.500" y="12.500" width="8" height="3" rx="1.500"/><rect x="46" y="12.500" width="7" height="3" rx="1.500"/></g>
+<g filter="url(#sh)"><circle cx="50" cy="50" r="9.500" fill="#2A1204"/></g><path d="M45.500 48.500a5 5 0 0 1 8.500-1.800M54.500 51.500a5 5 0 0 1-8.500 1.800" fill="none" stroke="#fff" stroke-width="2"/><path d="M55 44.500v3.800h-3.800M45 55.500v-3.800h3.800" fill="none" stroke="#fff" stroke-width="2"/>
+<rect x=".6" y=".6" width="62.8" height="62.8" rx="14.5" fill="none" stroke="#fff" stroke-opacity=".24" stroke-width="1.2"/>
+</svg>

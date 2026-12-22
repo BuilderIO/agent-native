@@ -133,6 +133,24 @@ describe("appendCanvasPrimitiveToHtml on a URL-backed live screen", () => {
     expect(element?.style.height).toBe("auto");
   });
 
+  it("keeps a dragged text box's drawn width and lets its height follow the content", () => {
+    const html = appendCanvasPrimitiveToHtml(
+      "<!doctype html><html><head></head><body></body></html>",
+      {
+        kind: "text",
+        nodeId: "drawn",
+        geometry: { x: 20, y: 20, width: 180, height: 42 },
+        text: "Testing",
+      },
+    );
+    const element = new DOMParser()
+      .parseFromString(html ?? "", "text/html")
+      .querySelector<HTMLElement>('[data-agent-native-node-id="drawn"]');
+
+    expect(element?.style.width).toBe("180px");
+    expect(element?.style.height).toBe("auto");
+  });
+
   // oracle-change: drag-drawn text now hugs its content like click-created text
   it("hugs drag-drawn text instead of fixing the dragged width", () => {
     const html = appendCanvasPrimitiveToHtml(

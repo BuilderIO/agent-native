@@ -6,7 +6,7 @@ import {
   type AttributedRecentEdit,
   type OtherPresence,
 } from "@agent-native/core/client/collab";
-import { useLab } from "@agent-native/core/client/labs";
+import { useLab, useLabState } from "@agent-native/core/client/labs";
 import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import { resolveSourceCapabilities } from "@shared/capability-resolver";
 import {
@@ -32,6 +32,7 @@ import { useState, useEffect, useCallback, useRef, useMemo } from "react";
 import { componentInstanceHasLocalOverrides } from "@/components/design/edit-panel/component-section";
 import { findCanvasIframeForScreen } from "@/components/design/multi-screen/iframe-targeting";
 
+import { useAnStudioEnabled } from "../../../lib/an-studio";
 import {
   bridgeSourceIdForCodeLayerNode,
   codeLayerSelectorAliases,
@@ -918,7 +919,9 @@ export function useEditorLiveEditsAndPresence({
     setBuilderHostConfirmed(true);
   }, [fusionApp?.source]);
 
-  const fullAppBuildingEnabled = useLab(FULL_APP_BUILDING_LAB);
+  const anStudioEnabled = useAnStudioEnabled();
+  const fullAppBuildingEnabled =
+    useLab(FULL_APP_BUILDING_LAB) || anStudioEnabled;
 
   const designFusionUrl = useMemo(() => {
     const raw = (designDataJson as { fusionUrl?: unknown }).fusionUrl;
@@ -926,10 +929,22 @@ export function useEditorLiveEditsAndPresence({
     return fusionApp?.previewUrl;
   }, [designDataJson, fusionApp]);
   // Only editors check the app, so only they wait for it: a viewer's saved
-  // status may never move, and loading the URL wakes the container anyway.
+  // status may never move, and viewers can't wake a stopped container.
   const fusionAppStarting = Boolean(
     fullAppBuildingEnabled && canEditDesign && fusionApp?.status === "building",
   );
+  // A quiet wake persists nothing, so nothing else tells a frame that loaded
+  // while the container slept to reload once it is up.
+  const [fusionWakeNonce, setFusionWakeNonce] = useState(0);
+  const handleFusionWoke = useCallback(
+    () => setFusionWakeNonce((n) => n + 1),
+    [],
+  );
+  const fusionRunReloadNonce =
+    (fusionApp?.lastRunFinishedAt
+      ? Date.parse(fusionApp.lastRunFinishedAt)
+      : 0) + fusionWakeNonce;
+  const fullAppBuildingResolved = !useLabState(FULL_APP_BUILDING_LAB).isLoading;
 
   const handleActiveRuntimeLayerSnapshot = useCallback(
     (snapshot: RuntimeLayerSnapshot) => {
@@ -1187,8 +1202,12 @@ export function useEditorLiveEditsAndPresence({
     sourceCapabilities,
     fusionApp,
     fullAppBuildingEnabled,
+    fullAppBuildingResolved,
+    handleFusionWoke,
+    anStudioEnabled,
     designFusionUrl,
     fusionAppStarting,
+    fusionRunReloadNonce,
     handleActiveRuntimeLayerSnapshot,
     handleActiveRuntimeVerificationSnapshot,
     selectedComponentNodeId,

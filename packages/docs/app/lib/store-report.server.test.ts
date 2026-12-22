@@ -1,0 +1,264 @@
+import { existsSync } from "node:fs";
+
+import { assert, expect, it } from "vitest";
+
+import {
+  alternativesGuide,
+  originalGuide,
+  reviews,
+} from "../components/store-site/guides";
+import { guideData } from "../components/store-site/guides/comparisons";
+import { alternatives } from "../components/store-site/store-alternatives-data";
+import {
+  communitySample,
+  pilotIds,
+} from "../components/store-site/store-community-data";
+import { matchedTasks } from "../components/store-site/store-fieldwork";
+import en from "../i18n/en-US";
+import {
+  buildAlternativesPages,
+  guideScore,
+} from "./alternatives-pages.server";
+import { storeFieldwork } from "./store-fieldwork.server";
+import { guideScores } from "./store-report.server";
+import { buildReviewPages, reviewReport } from "./store-review.server";
+
+function countsFor(slug: string) {
+  const guide = alternatives.find((entry) => entry.slug === slug);
+  assert.isDefined(guide);
+  return guideScores(guide).rows;
+}
+
+function missingPictures(content: unknown) {
+  const paths = JSON.stringify(content).match(/\/store-preview\/[^"]+/g) ?? [];
+  return paths.filter((path) => !existsSync("public" + path));
+}
+
+it("counts each alternative separately and locates the original on either side of a grid", () => {
+  // Figma is in the second column. Its nine supported rows give two sets
+  // of nine checks, even when both alternatives support the same task.
+  // oracle-change: Each app has its own counts, and every row in the list counts.
+  expect(countsFor("figma")).toMatchObject([
+    { app: "FigCraft" },
+    { app: "OpenPencil" },
+  ]);
+  expect(
+    storeFieldwork("en-US", "autocad")?.grid?.rows.find(
+      (row) => row.id === "dwg-editing",
+    )?.values,
+  ).toEqual(["verified", "missing"]);
+  // oracle-change: The checked Lightroom guide counts what each app leaves behind, and neither moves a whole catalog. EffectCraft can import a subset of After Effects projects.
+  expect(
+    storeFieldwork("en-US", "lightroom")?.grid?.rows.find(
+      (row) => row.id === "move-a-classic-catalog",
+    )?.values,
+  ).toEqual(["partial", "partial"]);
+  expect(
+    storeFieldwork("en-US", "after-effects")?.grid?.rows.find(
+      (row) => row.id === "open-aep-projects",
+    )?.values,
+  ).toEqual(["verified", "missing", "partial"]);
+  // oracle-change: Studio stopped at browser setup on both attempts, so MP4 rendering remains unverified.
+  expect(
+    storeFieldwork("en-US", "after-effects")?.grid?.rows.find(
+      (row) => row.id === "mp4-rendering",
+    )?.values,
+  ).toEqual(["verified", "unknown", "verified"]);
+  // Miro is in the first column. Excalidraw's layout mod is partial.
+  expect(countsFor("miro")).toMatchObject([
+    { app: "Excalidraw" },
+    { app: "Mermaid Live Editor" },
+  ]);
+});
+
+// oracle-change: The new TablePlus grid timings replace the CSV baseline in this guide only.
+it("scores only the two matched desktop queries for TablePlus", () => {
+  const trial = storeFieldwork("en-US", "tableplus")?.trial;
+  if (!trial) throw new Error("Missing query results");
+  const apps = ["TablePlus", "DBeaver"];
+  expect(matchedTasks(apps, trial)).toEqual([
+    {
+      task: "Group orders by region",
+      values: [expect.closeTo(92.477833, 5), expect.closeTo(119.0782915, 5)],
+    },
+    {
+      task: "Show the 20 largest purchases",
+      values: [expect.closeTo(88.757479, 5), expect.closeTo(96.0109795, 5)],
+    },
+  ]);
+  const [tablePlus, dbeaver] = apps.map(
+    (name) => trial.runs.find((run) => run.app === name)?.tasks,
+  );
+  if (!tablePlus || !dbeaver) throw new Error("Missing client");
+  for (const tasks of [tablePlus, dbeaver]) {
+    expect(tasks.map((t) => [t.ms.length, t.attempts])).toEqual([
+      [6, 7],
+      [6, 8],
+    ]);
+  }
+  expect(
+    tablePlus.map(
+      (t, i) =>
+        t.ms.filter((ms, j) => {
+          const other = dbeaver.at(i)?.ms.at(j);
+          if (other === undefined) throw new Error("Unpaired measurement");
+          return ms < other;
+        }).length,
+    ),
+  ).toEqual([6, 3]);
+});
+
+it("keeps the earlier DataGrip CSV export separate from query timings", () => {
+  const data = storeFieldwork("en-US", "datagrip");
+  assert.isDefined(data?.trial);
+  expect(
+    matchedTasks(["DataGrip", "DBeaver"], data.trial).map((r) => r.task),
+  ).toEqual(["Group orders by region", "Show the 20 largest purchases"]);
+  for (const run of data.trial.runs)
+    expect(run.tasks.map((t) => [t.ms.length, t.attempts])).toEqual([
+      [6, 6],
+      [6, 8],
+    ]);
+  const runs = data.additionalTrials?.[0]?.runs;
+  expect(runs?.map((r) => r.app)).toEqual(["DataGrip", "DBeaver"]);
+  for (const run of runs ?? []) {
+    expect(run.tasks).toHaveLength(1);
+    expect(run.tasks[0]?.task).toBe("Save a 20-row CSV after confirmation");
+    expect(run.tasks[0]?.ms).toHaveLength(3);
+  }
+});
+
+it("keeps the local OpenClaw edition distinct from upstream automation and names the tested FilmCraft export", () => {
+  expect(
+    storeFieldwork("en-US", "manus")?.grid?.rows.find(
+      (r) => r.id === "schedules",
+    )?.values,
+  ).toEqual(["verified", "verified"]);
+  // oracle-change: The checked guide scores the full app and says what the Store edition leaves out.
+  expect(guideData("manus")?.gridIntro).toContain(
+    "with schedules and chat apps turned off",
+  );
+  expect(
+    storeFieldwork("en-US", "capcut")?.grid?.rows.find(
+      (r) => r.id === "h264-mp4-export",
+    )?.values,
+  ).toEqual(["verified", "verified"]);
+  for (const [slug, id] of [
+    ["capcut", "automatic-captions"],
+    ["final-cut-pro", "automatic-captions"],
+    ["premiere-pro", "speech-transcription"],
+    ["audition", "recording-retakes"],
+  ] as const) {
+    const row = storeFieldwork("en-US", slug)?.grid?.rows.find(
+      (item) => item.id === id,
+    );
+    expect(row?.values.at(-1)).toBe("missing");
+  }
+});
+
+it("uses the same feedback counts, links and takeaways when a product has a dedicated study", () => {
+  const names = new Set<string>();
+  for (const { slug } of alternatives) {
+    for (const sample of storeFieldwork("en-US", slug)?.feedback ?? []) {
+      const id = pilotIds[sample.name];
+      if (!id) continue;
+      const { sources, href, love, miss } = communitySample(id);
+      // oracle-change: A guide with its own file words its own takeaways and shares only the counts.
+      expect(sample).toMatchObject(
+        guideData(slug) ? { sources } : { sources, href, love, miss },
+      );
+      names.add(sample.name);
+    }
+  }
+  expect(names).toEqual(
+    new Set([
+      "Compositor",
+      // oracle-change: The checked VS Code guide names both editors as the shared counts do.
+      "VS Code",
+      "VS Code (OSS)",
+      "Zed",
+      "Mermaid Live Editor",
+      "PhotoCraft",
+      "Excalidraw",
+    ]),
+  );
+});
+
+it("counts missing recording and backup features against each alternative", () => {
+  // oracle-change: The covered and compromise totals described no page, so only the per-app counts remain.
+  expect(countsFor("google-photos")).toMatchObject([
+    { app: "Immich", supported: 1, missing: 5 },
+  ]);
+  // oracle-change: Neither Store alternative covers Live’s microphone recording.
+  const live = storeFieldwork("en-US", "ableton-live")?.grid;
+  expect(live?.apps).toEqual(["Ableton Live", "openDAW", "Helio"]);
+  expect(
+    live?.rows.find((row) => row.id === "microphone-recording")?.values,
+  ).toEqual(["verified", "missing", "missing"]);
+  expect(
+    live?.rows.find((row) => row.id === "midi-performance-capture")?.values,
+  ).toEqual(["verified", "missing", "verified"]);
+});
+
+// oracle-change: Site-wide totals changed with every page. These checks catch a missing page, product, picture or Markdown edition instead.
+it("keeps every guide complete, with its products, pictures and Markdown edition", () => {
+  expect(alternatives.map(({ slug }) => slug).sort()).toEqual(
+    Object.keys(en.alternatives.trials).sort(),
+  );
+  const pages = buildAlternativesPages(undefined);
+  for (const guide of alternatives) {
+    const { rows, grid } = guideScores(guide);
+    const page = alternativesGuide(guide.slug);
+    const listed = [...guide.apps, ...(page?.outside ?? [])];
+    const absent = listed.filter(
+      ({ id }) => !rows.some((row) => row.id === id),
+    );
+    expect(absent.map(({ id }) => id)).toEqual(
+      guide.slug === "figma" ? ["design"] : [],
+    );
+    expect(rows).toHaveLength(grid.apps.length - 1);
+    for (const row of grid.rows) {
+      expect(row.values).toHaveLength(grid.apps.length);
+      expect(row.sources).toHaveLength(grid.apps.length);
+    }
+    expect(pages.some(({ path }) => path === guide.path)).toBe(true);
+    expect(
+      missingPictures([page, originalGuide(guide.slug), guideData(guide.slug)]),
+    ).toEqual([]);
+  }
+});
+
+it("keeps every review complete, with its pictures and Markdown edition", () => {
+  const pages = buildReviewPages(guideScore, "https://www.agent-native.com");
+  expect(pages.map(({ path }) => path)).toEqual(
+    reviews.map(({ path }) => path),
+  );
+  expect(missingPictures(reviews)).toEqual([]);
+});
+
+it("reviews an app from its guide's own feature list when the original has no comparison file", () => {
+  const review = reviews.find(({ id }) => id === "squoosh");
+  const guide = alternatives.find(({ slug }) => slug === "tinypng");
+  assert.isDefined(review);
+  assert.isDefined(guide);
+  expect(guideData(guide.slug)).toBeUndefined();
+  const { rows, grid } = guideScores(guide);
+  const report = reviewReport(review);
+  expect(report.grid.rows.map(({ id }) => id)).toEqual(
+    grid.rows.map(({ id }) => id),
+  );
+  const listed = rows.find(({ id }) => id === review.id);
+  assert.isDefined(listed);
+  expect(guideScore(report.score).values[0]).toBe(guideScore(listed).values[0]);
+  expect(report.trials).toEqual([]);
+});
+
+it("uses the same Graphviz Online sample for both diagram guides", () => {
+  const sample = (slug: string) =>
+    storeFieldwork("en-US", slug)?.feedback?.find(
+      (item) => item.name === "Graphviz Online",
+    );
+  const graphviz = sample("omnigraffle");
+  assert.isDefined(graphviz);
+  expect(sample("lucidchart")).toEqual(graphviz);
+});

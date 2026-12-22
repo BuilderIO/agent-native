@@ -130,6 +130,75 @@ describe("ResourceEditor markdown editing", () => {
     );
   });
 
+  it("shows a skill in the / menu and used automatically unless its header says otherwise", () => {
+    act(() => {
+      root.render(
+        <ResourceEditor resource={resource} onSave={vi.fn()} view="visual" />,
+      );
+    });
+    const slashMenu = container.querySelector<HTMLInputElement>(
+      "[data-skill-slash-menu] input",
+    );
+    const useAutomatically = container.querySelector(
+      "[data-skill-use-automatically] [role=switch]",
+    );
+    expect(slashMenu?.checked).toBe(true);
+    expect(useAutomatically?.getAttribute("aria-checked")).toBe("true");
+
+    act(() => root.unmount());
+    root = createRoot(container);
+    act(() => {
+      root.render(
+        <ResourceEditor
+          resource={{
+            ...resource,
+            content:
+              "---\nname: Release\nuser-invocable: no\ndisable-model-invocation: true\n---\n# Original\n",
+          }}
+          onSave={vi.fn()}
+          view="visual"
+        />,
+      );
+    });
+    expect(
+      container.querySelector<HTMLInputElement>("[data-skill-slash-menu] input")
+        ?.checked,
+    ).toBe(false);
+    expect(
+      container
+        .querySelector("[data-skill-use-automatically] [role=switch]")
+        ?.getAttribute("aria-checked"),
+    ).toBe("false");
+  });
+
+  it("saves Use automatically off as disable-model-invocation and keeps list settings", () => {
+    const onSave = vi.fn();
+    act(() => {
+      root.render(
+        <ResourceEditor
+          resource={{
+            ...resource,
+            content:
+              "---\nname: Release\ndescription: Ship safely\nallowed-tools:\n  - Read\n---\n# Original\n",
+          }}
+          onSave={onSave}
+          view="visual"
+        />,
+      );
+    });
+    act(() => {
+      container
+        .querySelector<HTMLElement>(
+          "[data-skill-use-automatically] [role=switch]",
+        )
+        ?.click();
+      vi.advanceTimersByTime(1000);
+    });
+    expect(onSave).toHaveBeenLastCalledWith(
+      "---\nname: Release\ndescription: Ship safely\nallowed-tools:\n  - Read\ndisable-model-invocation: true\n---\n# Original\n",
+    );
+  });
+
   it("offers the current Claude models for custom agents", () => {
     const onSave = vi.fn();
     act(() => {

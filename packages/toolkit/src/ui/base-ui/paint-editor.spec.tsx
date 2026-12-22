@@ -9,6 +9,9 @@ import {
 import { afterEach, expect, it, vi } from "vitest";
 
 import {
+  GradientEndpoint,
+  GradientStop,
+  GradientTrack,
   PaintColorField,
   PaintEditor,
   PaintGradientStops,
@@ -17,6 +20,72 @@ import {
 } from "./paint-editor.js";
 
 afterEach(cleanup);
+
+it("keeps the canvas handle controlled and reports editing keys within its range", () => {
+  const onValueChange = vi.fn();
+  const stop = (value: number) => (
+    <GradientTrack
+      layout="canvas"
+      start={{ x: 0, y: 30 }}
+      end={{ x: 140, y: 30 }}
+    >
+      <GradientStop
+        layout="canvas"
+        point={{ x: value, y: 44 }}
+        color="red"
+        value={value}
+        aria-label="Middle stop"
+        onValueChange={onValueChange}
+      />
+    </GradientTrack>
+  );
+  const { rerender } = render(stop(50));
+  const handle = screen.getByRole("slider", { name: "Middle stop" });
+  handle.focus();
+  expect(handle.getAttribute("aria-valuemax")).toBe("100");
+  fireEvent.keyDown(handle, { key: "ArrowRight" });
+  expect(onValueChange).toHaveBeenLastCalledWith(51);
+  expect(handle.getAttribute("aria-valuenow")).toBe("50");
+  fireEvent.keyDown(handle, { key: "PageUp" });
+  expect(onValueChange).toHaveBeenLastCalledWith(60);
+  fireEvent.keyDown(handle, { key: "Home", ctrlKey: true });
+  fireEvent.keyDown(handle, { key: "Home", isComposing: true });
+  expect(onValueChange).toHaveBeenCalledTimes(2);
+  rerender(stop(100));
+  fireEvent.keyDown(handle, { key: "ArrowUp" });
+  expect(onValueChange).toHaveBeenCalledTimes(2);
+  fireEvent.keyDown(handle, { key: "Home" });
+  expect(onValueChange).toHaveBeenLastCalledWith(0);
+  expect(document.activeElement).toBe(handle);
+});
+
+it("lets the canvas endpoint reach 360 degrees and keeps disabled handles out of tab order", () => {
+  const onValueChange = vi.fn();
+  const { rerender } = render(
+    <GradientEndpoint
+      point={{ x: 140, y: 30 }}
+      value={90}
+      aria-label="Gradient end"
+      onValueChange={onValueChange}
+    />,
+  );
+  const handle = screen.getByRole("slider", { name: "Gradient end" });
+  fireEvent.keyDown(handle, { key: "End" });
+  expect(onValueChange).toHaveBeenCalledExactlyOnceWith(360);
+  rerender(
+    <GradientEndpoint
+      point={{ x: 140, y: 30 }}
+      value={90}
+      aria-label="Gradient end"
+      onValueChange={onValueChange}
+      disabled
+    />,
+  );
+  expect(handle.getAttribute("aria-disabled")).toBe("true");
+  expect(handle.tabIndex).toBe(-1);
+  fireEvent.keyDown(handle, { key: "Home" });
+  expect(onValueChange).toHaveBeenCalledTimes(1);
+});
 
 it.each([true, false])(
   "discards an unmounted stop editor without rewriting removed stops (cancel handler %s)",
@@ -47,6 +116,45 @@ it.each([true, false])(
     expect(cancel).toHaveBeenCalledTimes(withHandler ? 1 : 0);
   },
 );
+
+it("restores a canceled stop preview without sending a commit to legacy consumers", () => {
+  const onChange = vi.fn();
+  const editor = (stops: readonly PaintStop[]) => (
+    <PaintGradientStops stops={stops} onChange={onChange} />
+  );
+  const { rerender } = render(editor(three));
+  const input = screen.getByRole("textbox", { name: "Stop position" });
+  fireEvent.change(input, { target: { value: "30" } });
+  expect(onChange).toHaveBeenCalledExactlyOnceWith(
+    [{ ...three[0], offset: 30 }, three[1], three[2]],
+    "preview",
+  );
+  rerender(editor(onChange.mock.calls[0][0]));
+  fireEvent.keyDown(input, { key: "Escape" });
+  expect(onChange).toHaveBeenCalledTimes(2);
+  expect(onChange).toHaveBeenLastCalledWith(three, "preview");
+});
+
+it("reports one cancellation and no history entry when an opacity preview is abandoned", async () => {
+  const onEdit = vi.fn();
+  const paint = {
+    id: "1",
+    kind: "solid" as const,
+    color: { value: "red" },
+    opacity: 100,
+    visible: true,
+  };
+  const { unmount } = render(<PaintEditor value={[paint]} onEdit={onEdit} />);
+  fireEvent.click(screen.getByRole("button", { name: /Edit Solid/i }));
+  const field = await screen.findByRole("textbox", { name: "Opacity" });
+  fireEvent.input(field, { target: { value: "25" } });
+  fireEvent.keyDown(field, { key: "Escape" });
+  unmount();
+  expect(onEdit.mock.calls).toEqual([
+    [{ phase: "preview", value: [{ ...paint, opacity: 25 }] }],
+    [{ phase: "cancel" }],
+  ]);
+});
 
 it("discards a literal draft when the host binds the field to a token", () => {
   const onChange = vi.fn();

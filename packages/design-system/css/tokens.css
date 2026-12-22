@@ -17,6 +17,9 @@
   --radius-5: calc(12px * var(--radius-factor));
   --radius-6: calc(16px * var(--radius-factor));
   --radius-full: 9999px;
+  --canvas-component-badge: #8347b9;
+  --canvas-instance-badge: #8e4ec6;
+  --canvas-variant-badge: #654dc4;
   --font-size-0: 10px;
   --line-height-0: 16px;
   --letter-spacing-0: 0.01em;
@@ -283,6 +286,11 @@
   --shadow-tint-a5: #0000004d;
   --shadow-tint-a6: #00000066;
   --shadow-tint-a7: #00000080;
+  --canvas-component-line: #8347b9;
+  --canvas-instance-line: #8e4ec6;
+  --canvas-variant-line: #654dc4;
+  --canvas-component-label: #8145b5;
+  --canvas-variant-label: #6550b9;
 }
 
 .dark {
@@ -481,6 +489,11 @@
   --shadow-tint-a5: #00000080;
   --shadow-tint-a6: #00000099;
   --shadow-tint-a7: #000000b3;
+  --canvas-component-line: #9a5cd0;
+  --canvas-instance-line: #8e4ec6;
+  --canvas-variant-line: #7d66d9;
+  --canvas-component-label: #d19dff;
+  --canvas-variant-label: #baa7ff;
 }
 
 @supports (color: color(display-p3 1 1 1)) {

@@ -11,7 +11,9 @@ function isSkillResult(skill: unknown): skill is SkillResult {
     typeof candidate.path === "string" &&
     (candidate.source === "codebase" || candidate.source === "resource") &&
     (candidate.description === undefined ||
-      typeof candidate.description === "string")
+      typeof candidate.description === "string") &&
+    (candidate.argumentHint === undefined ||
+      typeof candidate.argumentHint === "string")
   );
 }
 

@@ -5,6 +5,7 @@ import type { Page } from "@playwright/test";
 
 import {
   LABS_QA_ORIGIN,
+  formatQaSetupFailure,
   labsQaEmailLink,
   QaSignInError,
   qaEmailLinkFailureDiagnostics,
@@ -21,6 +22,7 @@ import {
 await test("fresh sign-in leaves the current document before clearing cookies", async () => {
   const steps: string[] = [];
   const runtime: QaStepRuntime = {
+    target: { app: "analytics-2" },
     appBase: "https://labs.agent-native.com/analytics-2",
     vars: {},
     actionReadbacks: [],
@@ -203,6 +205,22 @@ await test("redacts email addresses and URLs from failure causes", () => {
   ).cause;
   assert.equal(urlCause, "page.goto: net::ERR_ABORTED at [url]");
   assert.equal(urlCause.includes("token=secret"), false);
+});
+
+await test("reports the pre-browser setup stage and redacts request details", () => {
+  assert.equal(
+    formatQaSetupFailure("prepare the QA user", new Error("fetch failed")),
+    "QA setup failed while trying to prepare the QA user: fetch failed",
+  );
+  assert.equal(
+    formatQaSetupFailure(
+      "start the Browserbase session",
+      new Error(
+        "request failed for qa-fleet-1@example.test https://browserbase.test/v1/sessions?token=private",
+      ),
+    ),
+    "QA setup failed while trying to start the Browserbase session: request failed for [email] [url]",
+  );
 });
 
 await test("records wrapped fresh and peer sign-in errors from the timed path", async () => {

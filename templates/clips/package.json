@@ -40,7 +40,7 @@
     "react-dom": "catalog:",
     "react-router": "^8.1.0",
     "yjs": "catalog:",
-    "zod": "^4.3.6"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@radix-ui/react-accordion": "^1.2.12",

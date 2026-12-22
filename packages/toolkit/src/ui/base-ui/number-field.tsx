@@ -4,16 +4,11 @@ import {
   numberFieldProps,
 } from "@agent-native/design-system";
 import { NumberField as BaseNumberField } from "@base-ui/react/number-field";
-import {
-  IconArrowsHorizontal,
-  IconArrowsVertical,
-  IconMinus,
-  IconPlus,
-} from "@tabler/icons-react";
+import { MinusIcon, PlusIcon } from "@radix-ui/react-icons";
+import { IconArrowsHorizontal, IconArrowsVertical } from "@tabler/icons-react";
 import * as React from "react";
 import { flushSync } from "react-dom";
 
-import { cn } from "../../utils.js";
 import { IconButton } from "./button.js";
 import { observeFieldsetDisabled } from "./observe-fieldset-disabled.js";
 import { partClassName } from "./part-class.js";
@@ -52,8 +47,8 @@ type InputProps = Omit<
 
 export interface NumberFieldProps
   extends RootProps, InputProps, NumberFieldOwnProps {
-  className?: string;
-  style?: React.CSSProperties;
+  className?: BaseNumberField.Root.Props["className"];
+  style?: BaseNumberField.Root.Props["style"];
   /** A localized unit rendered with the value, such as "degree" or "percent". */
   unit?: string | undefined;
   /**
@@ -191,7 +186,7 @@ const NumberField = React.forwardRef<HTMLInputElement, NumberFieldProps>(
           }
           {...attributes}
           id={inputId}
-          className={cn("input number-field", className)}
+          className={partClassName("input number-field", className)}
           style={style}
         >
           <BaseNumberField.Input
@@ -504,7 +499,7 @@ const NumberFieldDecrement = createStepper(
   "number-field-decrement",
   "NumberFieldDecrement",
   BaseNumberField.Decrement,
-  <IconMinus aria-hidden />,
+  <MinusIcon aria-hidden />,
 );
 
 /**
@@ -516,7 +511,7 @@ const NumberFieldIncrement = createStepper(
   "number-field-increment",
   "NumberFieldIncrement",
   BaseNumberField.Increment,
-  <IconPlus aria-hidden />,
+  <PlusIcon aria-hidden />,
 );
 
 export {

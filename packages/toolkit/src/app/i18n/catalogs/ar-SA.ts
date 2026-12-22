@@ -35,6 +35,8 @@ const messages: ToolkitAgentChatTranslation = {
   "composer.contextLoadFailed": "تعذّر تحميل السياق.",
   "composer.contextLinkRequired": "أدخل رابطًا.",
   "composer.submitFailed": "تعذّر الإرسال. حاول مجددًا.",
+  "composer.buildingDesignChanges": "جارٍ إنشاء تغييرات التصميم",
+  "composer.cancelSend": "إلغاء",
   "composer.attachmentsRemainAfterSubmit":
     "تم إرسال الرسالة، لكن ما زالت هناك مرفقات. أزِلها قبل الإرسال مرة أخرى.",
   "composer.addContext": "إضافة سياق",
@@ -765,12 +767,14 @@ const messages: ToolkitAgentChatTranslation = {
     "توقفت قبل تكرار إجراء الكتابة لأن محاولة سابقة ربما حفظت تغييرات بالفعل ولم أتمكن من تأكيد النتيجة. تحقق مما تم حفظه قبل إعادة المحاولة.",
   "errorMessages.runUnverified":
     "فقدت هذه المحادثة تتبّع الوكيل، وقد يكون لا يزال قيد التشغيل. أعد التحميل لرؤية تقدّمه.",
+  "errorMessages.credentialStoreLookupFailed":
+    "تعذّرت قراءة الاتصالات المحفوظة لديك. أعد ربط الاتصال إذا استمرت المشكلة.",
   "errorMessages.runSignedOut":
     "لقد سجّلت الخروج، لذا لا يمكن لهذه المحادثة متابعة الوكيل. سجّل الدخول مجددًا، ثم أعد التحميل.",
   "errorMessages.malformedRequestAttachment":
     "رفض النموذج ملفًا مرفقًا، لذلك لم تُرسل هذه الرسالة إطلاقًا. أزل المرفق وأعد المحاولة — تُقرأ ملفات PDF والنصوص العادية وصور JPEG وPNG وGIF وWebP مباشرةً، أما الصيغ الأخرى فيجب رفعها والإشارة إليها برابط.",
   "errorMessages.invalidAttachment":
-    "رفض مزوّد النموذج هذا المرفق بسبب نوعه أو حجمه. للصور، صدّر نسخة أصغر بصيغة PNG أو JPEG أو GIF أو WebP؛ وللمستندات، استخدم تنسيق ملف مدعومًا أو الصق النص ذي الصلة، ثم أرفقه مجددًا.",
+    "تعذّر على مزوّد النموذج قراءة هذا المرفق. للصور، استخدم صورة أصغر بصيغة PNG أو JPEG أو GIF أو WebP؛ وللمستندات، استخدم تنسيقًا مدعومًا أو الصق النص ذي الصلة. إذا كان المرفق رابطًا، فتأكد من إمكانية الوصول إليه علنًا ومن عدم انتهاء صلاحيته، ثم أرفقه مجددًا.",
   "errorMessages.noProviderConnected":
     "لا يوجد موفّر LLM متصل. افتح الإعدادات > الوكيل > موفّرو الذكاء الاصطناعي، ثم اربط Builder.io أو أضف مفتاح موفّر.",
   "errorMessages.openBuilderSpaceSettings": "فتح إعدادات مساحة Builder",
@@ -788,6 +792,10 @@ const messages: ToolkitAgentChatTranslation = {
   "errorMessages.providerTransientRejection":
     "رفض مزوّد الذكاء الاصطناعي هذا الطلب مؤقتًا. عادةً ما يُحل هذا خلال دقيقة — أعد المحاولة.",
   "errorMessages.startNewChat": "بدء محادثة جديدة",
+  "errorMessages.outOfCreditsUntil":
+    "نفدت أرصدتك حتى {{time}}. تحتاج الرسائل إلى الوكيل إلى أرصدة.",
+  "errorMessages.workspaceOutOfCreditsUntil":
+    "نفدت أرصدة مساحة عملك حتى {{time}}. يحتاج الوكيل إلى أرصدة للرد.",
   "errorMessages.addCreditsInBuilder": "إضافة أرصدة في Builder",
   "feedback.inaccurate": "غير دقيق",
   "feedback.keyboardHint": "{{shortcut}} Enter للإرسال",
@@ -1320,7 +1328,7 @@ const messages: ToolkitAgentChatTranslation = {
   "recovery.continueUnavailable":
     "لم يعد بالإمكان متابعة هذا التشغيل. أرسل رسالة للمتابعة.",
   "errorMessages.invalidAttachmentNamed":
-    "رفض موفّر النموذج {{name}} لأن تنسيقه أو حجمه غير مدعوم. صدّر الصور بحجم أصغر بصيغة PNG أو JPEG أو GIF أو WebP. للمستندات، استخدم تنسيقًا مدعومًا أو الصق النص ذي الصلة ثم أعد المحاولة.",
+    "تعذّر على مزوّد النموذج قراءة {{name}}. للصور، استخدم صورة أصغر بصيغة PNG أو JPEG أو GIF أو WebP؛ وللمستندات، استخدم تنسيقًا مدعومًا أو الصق النص ذي الصلة. إذا كان المرفق رابطًا، فتأكد من إمكانية الوصول إليه علنًا ومن عدم انتهاء صلاحيته، ثم أرفقه مجددًا.",
   "recovery.resendVerificationEmail":
     "إعادة إرسال رسالة التحقق من حساب التطبيق",
   "recovery.sendingVerificationEmail": "جارٍ الإرسال...",
@@ -1343,6 +1351,10 @@ const messages: ToolkitAgentChatTranslation = {
   "recovery.forking": "جارٍ التفريع...",
   "recovery.newChatHint":
     "إذا أدت إعادة المحاولة إلى الخطأ نفسه، فابدأ جلسة محادثة جديدة وتابع استنادًا إلى التغييرات التي تمت بالفعل.",
+  "recovery.peerEndpointBlocked": "حُظر اتصال الوكيل النظير",
+  "recovery.peerEndpointBlockedHint":
+    "حظرت سياسة الشبكة العنوان المضبوط للوكيل النظير. يمكن لمسؤول مساحة العمل مراجعة الاتصال.",
+  "recovery.timeoutHistory": "سجل انتهاء المهلة",
   "recovery.backgroundTimeout":
     "بلغ تشغيل الوكيل السابق في الخلفية الحد الزمني قبل الاكتمال. تم الاحتفاظ بالعمل الجزئي؛ تابع أو أعد المحاولة من هنا.",
   "recovery.noProgress":
@@ -3109,10 +3121,6 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsResources.skills.emptyTitle": "لا توجد مهارات بعد",
   "settingsResources.skills.orgEmpty": "لا توجد مهارات مشتركة بعد",
   "settingsResources.skills.add": "إضافة مهارة",
-  "settingsResources.skills.describe": "صِفها للوكيل",
-  "settingsResources.skills.upload": "رفع ملف مهارة",
-  "settingsResources.skills.describePlaceholder":
-    "مهارة تراجع طلبات الدمج بحثًا عن مشكلات أمنية",
   "settingsResources.skills.personalHint": "أنت فقط من يملك هذه.",
   "settingsResources.skills.orgHint":
     "مشتركة مع الجميع في {{org}}. مفاتيحك تخصك وحدك.",
@@ -3155,6 +3163,110 @@ const messages: ToolkitAgentChatTranslation = {
     "تعذّر تغيير كيفية بدء {{name}} للآخرين.",
   "settingsResources.skills.addForMe": "إضافة لي",
   "settingsResources.skills.addForEveryone": "إضافة للجميع",
+  "settingsResources.skills.import.title": "إضافة مهارة",
+  "settingsResources.skills.import.intro":
+    "الصق رابط GitHub أو نص مهارة، أو صف ما تريد، أو أفلت ملفاتها هنا.",
+  "settingsResources.skills.import.boxLabel":
+    "رابط GitHub أو نص المهارة أو وصفها",
+  "settingsResources.skills.import.boxPlaceholder":
+    "https://github.com/owner/repo أو ملف SKILL.md أو ما يجب أن تفعله المهارة",
+  "settingsResources.skills.import.hintGithub":
+    "يعرض المهارات الموجودة في هذا الرابط لتختار منها.",
+  "settingsResources.skills.import.hintSkill": "يعرض المهارة قبل إضافتها.",
+  "settingsResources.skills.import.hintDescription":
+    "سيكتب الوكيل مهارة من هذا الوصف.",
+  "settingsResources.skills.import.dropHint":
+    "أفلت هنا مجلدًا أو ملف ZIP أو ملف .skill من Claude أو SKILL.md",
+  "settingsResources.skills.import.chooseFiles": "اختيار ملفات",
+  "settingsResources.skills.import.chooseFolder": "اختيار مجلد",
+  "settingsResources.skills.import.cancel": "إلغاء",
+  "settingsResources.skills.import.findSkills": "البحث عن المهارات",
+  "settingsResources.skills.import.preview": "معاينة",
+  "settingsResources.skills.import.askAgent": "اطلب من الوكيل كتابتها",
+  "settingsResources.skills.import.yourFiles": "ملفاتك",
+  "settingsResources.skills.import.pastedText": "النص الملصق",
+  "settingsResources.skills.import.found_one":
+    "عُثر على {{count}} مهارة في {{source}}.",
+  "settingsResources.skills.import.found_zero":
+    "عُثر على {{count}} مهارة في {{source}}.",
+  "settingsResources.skills.import.found_two":
+    "عُثر على {{count}} مهارتين في {{source}}.",
+  "settingsResources.skills.import.found_few":
+    "عُثر على {{count}} مهارات في {{source}}.",
+  "settingsResources.skills.import.found_many":
+    "عُثر على {{count}} مهارةً في {{source}}.",
+  "settingsResources.skills.import.found_other":
+    "عُثر على {{count}} مهارات في {{source}}.",
+  "settingsResources.skills.import.noneFound":
+    "لم يُعثر على أي مهارة في {{source}}. المهارة مجلد يحتوي على ملف SKILL.md.",
+  "settingsResources.skills.import.listLabel": "المهارات التي عُثر عليها",
+  "settingsResources.skills.import.files_one": "{{count}} ملف",
+  "settingsResources.skills.import.files_zero": "{{count}} ملف",
+  "settingsResources.skills.import.files_two": "{{count}} ملفان",
+  "settingsResources.skills.import.files_few": "{{count}} ملفات",
+  "settingsResources.skills.import.files_many": "{{count}} ملفًا",
+  "settingsResources.skills.import.files_other": "{{count}} ملفات",
+  "settingsResources.skills.import.flagsIntro":
+    "اقرأ الأسطر المعلَّمة قبل الإضافة. قد تكون غير ضارة، لكن المهارة قد تحمل تعليمات لم تكتبها أنت.",
+  "settingsResources.skills.import.flagHidden":
+    "أحرف مخفية في {{path}}، السطر {{line}}",
+  "settingsResources.skills.import.flagOverride":
+    "نص يطلب من الوكيل تجاهل تعليماته في {{path}}، السطر {{line}}",
+  "settingsResources.skills.import.flagNetwork":
+    "نص برمجي يتصل بالإنترنت: {{path}}، السطر {{line}}",
+  "settingsResources.skills.import.skippedBinary_one":
+    "تم تخطي {{count}} ملف ليس نصًا.",
+  "settingsResources.skills.import.skippedBinary_zero":
+    "تم تخطي {{count}} ملف ليس نصًا.",
+  "settingsResources.skills.import.skippedBinary_two":
+    "تم تخطي {{count}} ملفين ليسا نصًا.",
+  "settingsResources.skills.import.skippedBinary_few":
+    "تم تخطي {{count}} ملفات ليست نصًا.",
+  "settingsResources.skills.import.skippedBinary_many":
+    "تم تخطي {{count}} ملفًا ليس نصًا.",
+  "settingsResources.skills.import.skippedBinary_other":
+    "تم تخطي {{count}} ملفات ليست نصًا.",
+  "settingsResources.skills.import.skippedOutside_one":
+    "تم تخطي {{count}} ملف خارج أي مهارة.",
+  "settingsResources.skills.import.skippedOutside_zero":
+    "تم تخطي {{count}} ملف خارج أي مهارة.",
+  "settingsResources.skills.import.skippedOutside_two":
+    "تم تخطي {{count}} ملفين خارج أي مهارة.",
+  "settingsResources.skills.import.skippedOutside_few":
+    "تم تخطي {{count}} ملفات خارج أي مهارة.",
+  "settingsResources.skills.import.skippedOutside_many":
+    "تم تخطي {{count}} ملفًا خارج أي مهارة.",
+  "settingsResources.skills.import.skippedOutside_other":
+    "تم تخطي {{count}} ملفات خارج أي مهارة.",
+  "settingsResources.skills.import.back": "رجوع",
+  "settingsResources.skills.import.added": "تمت إضافة {{name}}",
+  "settingsResources.skills.import.addedMany_one": "تمت إضافة {{count}} مهارة",
+  "settingsResources.skills.import.addedMany_zero": "تمت إضافة {{count}} مهارة",
+  "settingsResources.skills.import.addedMany_two":
+    "تمت إضافة {{count}} مهارتين",
+  "settingsResources.skills.import.addedMany_few": "تمت إضافة {{count}} مهارات",
+  "settingsResources.skills.import.addedMany_many": "تمت إضافة {{count}} مهارةً",
+  "settingsResources.skills.import.addedMany_other":
+    "تمت إضافة {{count}} مهارات",
+  "settingsResources.skills.import.empty": "لم يُعثر على ملفات هناك.",
+  "settingsResources.skills.import.oneZip":
+    "أضف ملف ZIP أو .skill واحدًا في كل مرة.",
+  "settingsResources.skills.import.readFailed": "تعذّرت قراءة {{name}}.",
+  "settingsResources.skills.import.timedOut":
+    "استغرقت القراءة وقتًا طويلًا. حاول مرة أخرى، أو استخدم رابط مجلد مهارة واحدة.",
+  "settingsResources.skills.import.tooManyFiles":
+    "هذه {{files}} ملفات، وهذا يتجاوز حد 300 ملف.",
+  "settingsResources.skills.import.tooLarge":
+    "يبلغ حجم هذه الملفات {{size}}، وهذا يتجاوز حد 10 ميغابايت.",
+  "settingsResources.skills.import.connectGithub": "ربط GitHub",
+  "settingsResources.skills.flagged_one": "{{count}} تنبيه",
+  "settingsResources.skills.flagged_zero": "{{count}} تنبيه",
+  "settingsResources.skills.flagged_two": "{{count}} تنبيهان",
+  "settingsResources.skills.flagged_few": "{{count}} تنبيهات",
+  "settingsResources.skills.flagged_many": "{{count}} تنبيهًا",
+  "settingsResources.skills.flagged_other": "{{count}} تنبيهات",
+  "settingsResources.skills.flaggedHint":
+    "عُلِّمت عند إضافتها. راجع هذه الأسطر قبل الاعتماد عليها.",
   "settingsResources.skills.offFor_zero": "متوقفة لدى {{off}} من {{count}} شخص",
   "settingsResources.skills.offFor_one": "متوقفة لدى {{off}} من {{count}} شخص",
   "settingsResources.skills.offFor_two":
@@ -3817,6 +3929,8 @@ const messages: ToolkitAgentChatTranslation = {
   "toolCells.showEarlierLines": "عرض {{count}} من الأسطر السابقة",
   "toolCells.showMoreLines": "عرض {{count}} من الأسطر الإضافية",
   "toolCells.partial": "جزئي",
+  "toolCells.callPeer": "استدعاء {{agent}}",
+  "toolCells.notRun": "لم يُنفّذ",
   "toolCells.timedOut": "انتهت المهلة",
   "toolCells.exitCode": "رمز الخروج {{code}}",
   "toolCells.copyOutput": "نسخ المخرجات",
@@ -4113,7 +4227,29 @@ const messages: ToolkitAgentChatTranslation = {
   "sqlDashboard.chartPointLimitLast": "عرض آخر {{shown}} من أصل {{total}} نقطة",
   "sqlDashboard.chartPointLimitNewest":
     "عرض أحدث {{shown}} من أصل {{total}} نقطة",
+  "sqlDashboard.waterfallTotal": "الإجمالي",
+  "sqlDashboard.subtotalLabel": "الإجمالي",
+  "sqlDashboard.waterfallSubtotal": "الإجمالي الفرعي",
+  "sqlDashboard.waterfallIncrease": "زيادة",
+  "sqlDashboard.waterfallDecrease": "انخفاض",
+  "sqlDashboard.rowsNotDrawnNonNumericPoint":
+    "صفوف لم تُرسم (قيمة x أو y غير رقمية): {{formattedCount}}",
+  "sqlDashboard.rowsNotDrawnNonPositiveValue":
+    "صفوف لم تُرسم (قيمة مفقودة أو صفر أو سالبة): {{formattedCount}}",
+  "sqlDashboard.rowsNotDrawnSelfLink":
+    "صفوف لم تُرسم (رابط إلى العقدة نفسها): {{formattedCount}}",
+  "sqlDashboard.rowsNotDrawnCycleLink":
+    "صفوف لم تُرسم (ستُغلق حلقة): {{formattedCount}}",
+  "sqlDashboard.rowsNotDrawnNonNumericValue":
+    "صفوف لم تُرسم (قيمة غير رقمية): {{formattedCount}}",
+  "sqlDashboard.rowsNotDrawnMissingEndpoint":
+    "صفوف لم تُرسم (لا توجد أعمدة للمصدر والهدف): {{formattedCount}}",
   "sqlDashboard.collapseDescription": "طي الوصف",
+  "sqlDashboard.columnConditionalFormat": "التلوين حسب القيمة",
+  "sqlDashboard.columnConditionalFormatOff": "إيقاف",
+  "sqlDashboard.columnConditionalFormatHigherBetter": "الأعلى أفضل",
+  "sqlDashboard.columnConditionalFormatLowerBetter": "الأدنى أفضل",
+  "sqlDashboard.columnConditionalFormatRules": "قواعد مخصصة",
   "sqlDashboard.columnFormat": "التنسيق",
   "sqlDashboard.columnFormatCurrency": "عملة",
   "sqlDashboard.columnFormatDate": "تاريخ",
@@ -4128,6 +4264,7 @@ const messages: ToolkitAgentChatTranslation = {
   "sqlDashboard.columnShow": 'إظهار "{{name}}"',
   "sqlDashboard.columnShowHidden": "إظهار الأعمدة المخفية",
   "sqlDashboard.drilldownChartPoints": "نقاط المخطط",
+  "sqlDashboard.metricShowRows": "عرض بيانات هذا الرقم",
   "sqlDashboard.drilldownNextPage": "الصفحة التالية لنقاط المخطط",
   "sqlDashboard.drilldownPageRange":
     "عرض {{start}}–{{end}} من إجمالي {{total}}",
@@ -4329,7 +4466,7 @@ const messages: ToolkitAgentChatTranslation = {
   "googleServices.reconnect": "إعادة الربط",
   "googleServices.retry": "إعادة المحاولة",
   "googleServices.loadFailed": "تعذّر التحقق من وصول Google.",
-  "connectAgent.pillLabel": "الاتصال بوكيلك",
+  "connectAgent.pillLabel": "اربط جميع وكلائك",
   "connectAgent.copiedLabel": "تم نسخ المطالبة",
   "connectAgent.copyFailed": "تعذّر نسخ المطالبة",
   "connectAgent.menuItem": "الاتصال بوكيلك",

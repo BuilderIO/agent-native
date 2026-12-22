@@ -57,6 +57,8 @@ handlers (stable first, \`launch.desktopProtocol\`); browsers cannot. \`dispatch
 \`desktop-not-detected\`, \`blocked\`, or \`failed\` require browser fallback.
 These URLs transfer no capability; account editing needs sign-in and a paired bridge.
 
+Pass \`pageId\` (from \`list-design-pages\`) to place the localhost frames on a page other than the first; the same \`pageId\` is used to navigate there.
+
 **Copy prompt** hands edits to the coding agent. \`openUrl\` is read-only.
 Inline hosts use WebMCP at \`https://design.agent-native.com/visual-edit\`
 without a connector. VS Code uses its webview; other hosts use authenticated
@@ -122,9 +124,12 @@ is canonical; \`navigator.modelContext\` is deprecated:
 const ctx = document.modelContext;
 const tool = (await ctx.getTools()).find((candidate) => candidate.name === NAME);
 if (!tool) throw new Error(\`WebMCP tool not found: \${NAME}\`);
-const codex = typeof ctx.codexExecuteTool === "function" ||
-  typeof ctx.codexGetTools === "function";
-const result = await ctx.executeTool(tool, codex ? ARGS : JSON.stringify(ARGS));
+const legacyChrome = ctx.executeTool === document.defaultView?.ModelContext?.prototype?.executeTool &&
+  ctx.executeTool.length === 2 && typeof ctx.codexExecuteTool !== "function" &&
+  typeof ctx.codexGetTools !== "function";
+const input = ctx.__isWebMCPPolyfill === true || legacyChrome
+  ? JSON.stringify(ARGS) : ARGS;
+const result = await ctx.executeTool(tool, input);
 \`\`\`
 
 The helper handles live discovery, partial registries, and pending calls. If a

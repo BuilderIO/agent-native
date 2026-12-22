@@ -1,18 +1,17 @@
 import { IconBrandGoogleFilled } from "@tabler/icons-react";
 import * as React from "react";
 
-import { Button } from "./button.js";
+import { Button, type ButtonProps } from "./button.js";
 import { Card } from "./card.js";
 import { Field, FieldLabel } from "./field.js";
 import { Form } from "./form.js";
-import { Input } from "./input.js";
+import { Input, type InputProps } from "./input.js";
 import { partClassName } from "./part-class.js";
 import { Separator } from "./separator.js";
 
-export interface SignInFormProps extends Omit<
-  React.ComponentPropsWithoutRef<"div">,
-  "onSubmit" | "children"
-> {
+type SignInCardProps = Omit<React.ComponentPropsWithoutRef<"div">, "onSubmit">;
+
+export interface SignInFormProps extends Omit<SignInCardProps, "children"> {
   /** Names the email field. */
   emailLabel: string;
   /** The primary button: continue with the email typed above. */
@@ -37,6 +36,58 @@ export interface SignInFormProps extends Omit<
   defaultEmail?: string;
 }
 
+/** Use children when the host owns multiple sign-in methods or steps. */
+type ComposedSignInFormProps = SignInCardProps & { children: React.ReactNode };
+
+export function SignInFormField({
+  label,
+  id,
+  ...props
+}: Omit<InputProps, "render"> & { label: React.ReactNode }) {
+  const generatedId = React.useId();
+  const controlId = id ?? generatedId;
+  return (
+    <Field name={props.name}>
+      <FieldLabel htmlFor={controlId}>{label}</FieldLabel>
+      <Input
+        size="lg"
+        id={controlId}
+        render={<input id={controlId} />}
+        {...props}
+      />
+    </Field>
+  );
+}
+
+export function SignInFormDivider(
+  props: React.ComponentPropsWithoutRef<"div">,
+) {
+  const { children, className, ...rest } = props;
+  return (
+    <div
+      {...rest}
+      className={partClassName("sign-in-form-divider", className) as string}
+    >
+      <Separator />
+      <span>{children}</span>
+      <Separator />
+    </div>
+  );
+}
+
+export function SignInFormProvider({ className, ...props }: ButtonProps) {
+  return (
+    <Button
+      type="button"
+      size="lg"
+      variant="outline"
+      color="gray"
+      {...props}
+      className={partClassName("sign-in-form-provider", className)}
+    />
+  );
+}
+
 /**
  * The card a signed-out visitor signs in through: an email field and its
  * primary button, a divider, a Google button and a footer line. The caller
@@ -45,7 +96,18 @@ export interface SignInFormProps extends Omit<
  *
  * @import import { SignInForm } from "@agent-native/toolkit/ui/base-ui/sign-in-form";
  */
-function SignInForm({
+function SignInForm(props: SignInFormProps | ComposedSignInFormProps) {
+  if ("onSubmitEmail" in props) return <EmailSignInForm {...props} />;
+  const { className, ...rest } = props;
+  return (
+    <Card
+      {...rest}
+      className={partClassName("sign-in-form", className) as string}
+    />
+  );
+}
+
+function EmailSignInForm({
   emailLabel,
   submitLabel,
   dividerLabel,
@@ -56,57 +118,41 @@ function SignInForm({
   footer,
   emailPlaceholder,
   defaultEmail,
-  className,
   ...rest
 }: SignInFormProps) {
   const [email, setEmail] = React.useState(defaultEmail ?? "");
   return (
-    <Card
-      {...rest}
-      className={partClassName("sign-in-form", className) as string}
-    >
+    <SignInForm {...rest}>
       <Form
         onSubmit={(event) => {
           event.preventDefault();
           void onSubmitEmail(email.trim());
         }}
       >
-        <Field name="email">
-          <FieldLabel>{emailLabel}</FieldLabel>
-          <Input
-            size="lg"
-            type="email"
-            name="email"
-            autoComplete="email"
-            required
-            placeholder={emailPlaceholder}
-            value={email}
-            onChange={(event) => setEmail(event.target.value)}
-          />
-        </Field>
+        <SignInFormField
+          label={emailLabel}
+          type="email"
+          name="email"
+          autoComplete="email"
+          required
+          placeholder={emailPlaceholder}
+          value={email}
+          onChange={(event) => setEmail(event.target.value)}
+        />
         <Button type="submit" size="lg" loading={pending}>
           {submitLabel}
         </Button>
       </Form>
       {google ? (
         <>
-          <div className="sign-in-form-divider">
-            <Separator />
-            <span>{dividerLabel}</span>
-            <Separator />
-          </div>
-          <Button
-            type="button"
-            size="lg"
-            variant="outline"
-            color="gray"
-            className="sign-in-form-provider"
+          <SignInFormDivider>{dividerLabel}</SignInFormDivider>
+          <SignInFormProvider
             disabled={pending}
             onClick={() => void google.onClick()}
           >
-            <IconBrandGoogleFilled />
+            <IconBrandGoogleFilled aria-hidden="true" />
             {google.label}
-          </Button>
+          </SignInFormProvider>
         </>
       ) : null}
       {error ? (
@@ -115,7 +161,7 @@ function SignInForm({
         </p>
       ) : null}
       {footer ? <p className="sign-in-form-footer">{footer}</p> : null}
-    </Card>
+    </SignInForm>
   );
 }
 

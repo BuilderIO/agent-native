@@ -1,0 +1,436 @@
+diff --git a/packages/excalidraw/clipboard.ts b/packages/excalidraw/clipboard.ts
+index 296a341..727b9ae 100644
+--- a/packages/excalidraw/clipboard.ts
++++ b/packages/excalidraw/clipboard.ts
+@@ -3,6 +3,7 @@ import type {
+   NonDeletedExcalidrawElement,
+ } from "./element/types";
+ import type { BinaryFiles } from "./types";
++import { parseTable } from "./table";
+ import type { Spreadsheet } from "./charts";
+ import { tryParseSpreadsheet, VALID_SPREADSHEET } from "./charts";
+ import {
+@@ -31,6 +32,7 @@ export type PastedMixedContent = { type: "text" | "imageUrl"; value: string }[];
+
+ export interface ClipboardData {
+   spreadsheet?: Spreadsheet;
++  table?: NonNullable<ReturnType<typeof parseTable>>;
+   elements?: readonly ExcalidrawElement[];
+   files?: BinaryFiles;
+   text?: string;
+@@ -361,6 +363,7 @@ export const parseClipboard = async (
+   event: ClipboardEvent,
+   isPlainPaste = false,
+ ): Promise<ClipboardData> => {
++  const rawText = event?.clipboardData?.getData(MIME_TYPES.text);
+   const parsedEventData = await parseClipboardEventTextData(
+     event,
+     isPlainPaste,
+@@ -378,6 +381,10 @@ export const parseClipboard = async (
+     const spreadsheetResult =
+       !isPlainPaste && parsePotentialSpreadsheet(parsedEventData.value);
+
++    const table = !isPlainPaste && parseTable(rawText || parsedEventData.value);
++    if (table) {
++      return { ...(spreadsheetResult || {}), table };
++    }
+     if (spreadsheetResult) {
+       return spreadsheetResult;
+     }
+diff --git a/packages/excalidraw/components/App.tsx b/packages/excalidraw/components/App.tsx
+index cf2ef3c..83f3d6e 100644
+--- a/packages/excalidraw/components/App.tsx
++++ b/packages/excalidraw/components/App.tsx
+@@ -3051,7 +3051,7 @@ class App extends React.Component<AppProps, AppState> {
+       }
+
+       // prefer spreadsheet data over image file (MS Office/Libre Office)
+-      if (isSupportedImageFile(file) && !data.spreadsheet) {
++      if (isSupportedImageFile(file) && !data.spreadsheet && !data.table) {
+         if (!this.isToolSupported("image")) {
+           this.setState({ errorMessage: t("errors.imageToolNotSupported") });
+           return;
+@@ -3084,10 +3084,11 @@ class App extends React.Component<AppProps, AppState> {
+
+       if (data.errorMessage) {
+         this.setState({ errorMessage: data.errorMessage });
+-      } else if (data.spreadsheet && !isPlainPaste) {
++      } else if ((data.spreadsheet || data.table) && !isPlainPaste) {
+         this.setState({
+           pasteDialog: {
+-            data: data.spreadsheet,
++            data: data.spreadsheet ?? null,
++            table: data.table,
+             shown: true,
+           },
+         });
+diff --git a/packages/excalidraw/components/PasteChartDialog.scss b/packages/excalidraw/components/PasteChartDialog.scss
+index 855b4ad..eeb5e28 100644
+--- a/packages/excalidraw/components/PasteChartDialog.scss
++++ b/packages/excalidraw/components/PasteChartDialog.scss
+@@ -8,6 +8,52 @@
+         flex-direction: column;
+       }
+     }
++    .TablePreview {
++      overflow: auto;
++      max-height: 40vh;
++      border: 1px solid var(--default-border-color);
++      border-radius: var(--border-radius-lg);
++      table {
++        border-spacing: 0;
++        width: 100%;
++        font-size: 0.875rem;
++        text-align: center;
++        white-space: pre-wrap;
++        @include isMobile {
++          font-size: 0.75rem;
++        }
++      }
++      th,
++      td {
++        padding: 0.75rem;
++        @include isMobile {
++          padding: 0.625rem 0.375rem;
++        }
++        &:not(:last-child) {
++          border-right: 1px solid var(--default-border-color);
++        }
++      }
++      tr + tr td {
++        border-top: 1px solid var(--default-border-color);
++      }
++      th {
++        background: var(--color-primary-light);
++        color: var(--color-primary-darker);
++      }
++    }
++    .TableOptions {
++      display: flex;
++      flex-direction: row-reverse;
++      justify-content: flex-start;
++      gap: 0.5rem;
++      margin-top: 1rem;
++      & + .container {
++        margin-top: 1rem;
++        svg {
++          filter: var(--theme-filter);
++        }
++      }
++    }
+     .container {
+       display: flex;
+       align-items: center;
+diff --git a/packages/excalidraw/components/PasteChartDialog.tsx b/packages/excalidraw/components/PasteChartDialog.tsx
+index 08a5634..ff2802b 100644
+--- a/packages/excalidraw/components/PasteChartDialog.tsx
++++ b/packages/excalidraw/components/PasteChartDialog.tsx
+@@ -8,6 +8,9 @@ import { t } from "../i18n";
+ import { exportToSvg } from "../scene/export";
+ import type { UIAppState } from "../types";
+ import { useApp } from "./App";
++import { tableElements } from "../table";
++import { newTextElement } from "../element/newElement";
++import DialogActionButton from "./DialogActionButton";
+ import { Dialog } from "./Dialog";
+
+ import "./PasteChartDialog.scss";
+@@ -90,7 +93,8 @@ export const PasteChartDialog = ({
+   onClose: () => void;
+   setAppState: React.Component<any, UIAppState>["setState"];
+ }) => {
+-  const { onInsertElements } = useApp();
++  const { onInsertElements, focusContainer } = useApp();
++  const table = appState.pasteDialog.shown && appState.pasteDialog.table;
+   const handleClose = React.useCallback(() => {
+     if (onClose) {
+       onClose();
+@@ -113,24 +117,69 @@ export const PasteChartDialog = ({
+     <Dialog
+       size="small"
+       onCloseRequest={handleClose}
+-      title={t("labels.pasteCharts")}
++      title={table ? t("labels.paste") : t("labels.pasteCharts")}
+       className={"PasteChartDialog"}
+       autofocus={false}
+     >
+-      <div className={"container"}>
+-        <ChartPreviewBtn
+-          chartType="bar"
+-          spreadsheet={appState.pasteDialog.data}
+-          selected={appState.currentChartType === "bar"}
+-          onClick={handleChartClick}
+-        />
+-        <ChartPreviewBtn
+-          chartType="line"
+-          spreadsheet={appState.pasteDialog.data}
+-          selected={appState.currentChartType === "line"}
+-          onClick={handleChartClick}
+-        />
+-      </div>
++      {table && (
++        <>
++          <div className="TablePreview">
++            <table>
++              <tbody>
++                {table.rows.map((row, i) => (
++                  <tr key={i}>
++                    {row.map((cell, j) =>
++                      i === 0 ? (
++                        <th key={j}>{cell}</th>
++                      ) : (
++                        <td key={j}>{cell}</td>
++                      ),
++                    )}
++                  </tr>
++                ))}
++              </tbody>
++            </table>
++          </div>
++          <div className="TableOptions">
++            <DialogActionButton
++              actionType="primary"
++              autoFocus={!appState.pasteDialog.data}
++              label={t("labels.table")}
++              onClick={() => {
++                onInsertElements(tableElements(table.rows));
++                handleClose();
++                focusContainer();
++              }}
++            />
++            <DialogActionButton
++              label={t("toolBar.text")}
++              onClick={() => {
++                onInsertElements([
++                  newTextElement({ x: 0, y: 0, text: table.source }),
++                ]);
++                handleClose();
++                focusContainer();
++              }}
++            />
++          </div>
++        </>
++      )}
++      {appState.pasteDialog.data && (
++        <div className={"container"}>
++          <ChartPreviewBtn
++            chartType="bar"
++            spreadsheet={appState.pasteDialog.data}
++            selected={appState.currentChartType === "bar"}
++            onClick={handleChartClick}
++          />
++          <ChartPreviewBtn
++            chartType="line"
++            spreadsheet={appState.pasteDialog.data}
++            selected={appState.currentChartType === "line"}
++            onClick={handleChartClick}
++          />
++        </div>
++      )}
+     </Dialog>
+   );
+ };
+diff --git a/packages/excalidraw/locales/en.json b/packages/excalidraw/locales/en.json
+index f14b797..98120c7 100644
+--- a/packages/excalidraw/locales/en.json
++++ b/packages/excalidraw/locales/en.json
+@@ -2,6 +2,7 @@
+   "labels": {
+     "paste": "Paste",
+     "pasteAsPlaintext": "Paste as plaintext",
++    "table": "Table",
+     "pasteCharts": "Paste charts",
+     "selectAll": "Select all",
+     "multiSelect": "Add element to selection",
+diff --git a/packages/excalidraw/table.ts b/packages/excalidraw/table.ts
+new file mode 100644
+index 0000000..3c7f3a3
+--- /dev/null
++++ b/packages/excalidraw/table.ts
+@@ -0,0 +1,105 @@
++import type { NonDeletedExcalidrawElement } from "./element/types";
++import { csvParseRows, tsvParseRows } from "d3-dsv";
++import { COLOR_PALETTE } from "./colors";
++import { DEFAULT_FONT_SIZE, FONT_FAMILY, VERTICAL_ALIGN } from "./constants";
++import { newElement, newTextElement } from "./element/newElement";
++import { getTextWidth, measureText } from "./element/textMeasurements";
++import { wrapText } from "./element/textWrapping";
++import { getLineHeight } from "./fonts";
++import { randomId } from "./random";
++import { getFontString } from "./utils";
++
++export const parseTable = (source: string) => {
++  if (
++    source.length > 100000 ||
++    !/[\t,]/.test(source) ||
++    /^\s*<svg\b/i.test(source)
++  ) {
++    return null;
++  }
++  const tsv = source.includes("\t");
++  const rows = (tsv ? tsvParseRows : csvParseRows)(source);
++  const columns = rows[0]?.length;
++  // A single line of prose with commas is ambiguous. Tabs are explicit.
++  if (
++    !columns ||
++    columns < 2 ||
++    (!tsv && rows.length < 2) ||
++    rows.length * columns > 1000 ||
++    rows.some(
++      (row) => row.length !== columns || row.some((cell) => cell.length > 2000),
++    )
++  ) {
++    return null;
++  }
++  return { rows, source };
++};
++
++export const tableElements = (rows: string[][]) => {
++  const groupIds = [randomId()];
++  const style = { fontFamily: FONT_FAMILY.Nunito, fontSize: DEFAULT_FONT_SIZE };
++  const font = getFontString(style);
++  const lineHeight = getLineHeight(style.fontFamily);
++  const widths = rows[0].map((_, col) =>
++    Math.min(
++      320,
++      Math.max(
++        120,
++        ...rows.map((row) => Math.ceil(getTextWidth(row[col], font)) + 40),
++      ),
++    ),
++  );
++  let y = 0;
++  return rows.flatMap((row, index) => {
++    const height =
++      Math.max(
++        ...row.map(
++          (cell, col) =>
++            measureText(
++              wrapText(cell, font, widths[col] - 24),
++              font,
++              lineHeight,
++            ).height,
++        ),
++      ) + 24;
++    let x = 0;
++    const elements = row.flatMap<NonDeletedExcalidrawElement>((cell, col) => {
++      const width = widths[col];
++      const rect = newElement({
++        type: "rectangle",
++        groupIds,
++        x,
++        y,
++        width,
++        height,
++        roughness: 0,
++        strokeWidth: 1,
++        strokeColor: COLOR_PALETTE.gray[3],
++        fillStyle: "solid",
++        backgroundColor:
++          index === 0 ? COLOR_PALETTE.blue[0] : COLOR_PALETTE.white,
++      });
++      x += width;
++      if (!cell) {
++        return [rect];
++      }
++      const text = newTextElement({
++        ...style,
++        groupIds,
++        containerId: rect.id,
++        text: cell,
++        x: rect.x + width / 2,
++        y: y + height / 2,
++        textAlign: "center",
++        verticalAlign: VERTICAL_ALIGN.MIDDLE,
++        strokeColor: index === 0 ? COLOR_PALETTE.blue[4] : COLOR_PALETTE.black,
++      });
++      return [
++        { ...rect, boundElements: [{ type: "text" as const, id: text.id }] },
++        text,
++      ];
++    });
++    y += height;
++    return elements;
++  });
++};
+diff --git a/packages/excalidraw/tests/table.test.ts b/packages/excalidraw/tests/table.test.ts
+new file mode 100644
+index 0000000..91a0ebc
+--- /dev/null
++++ b/packages/excalidraw/tests/table.test.ts
+@@ -0,0 +1,61 @@
++import { createPasteEvent, parseClipboard } from "../clipboard";
++import { parseTable, tableElements } from "../table";
++
++it("preserves quoted fields, line breaks and edge blanks", () => {
++  expect(parseTable('Work,Owner\r\n"Plan, Q2","Lee\nKim"\r\n')?.rows).toEqual([
++    ["Work", "Owner"],
++    ["Plan, Q2", "Lee\nKim"],
++  ]);
++  expect(parseTable("\tOwner\t\nPlan\tLee\tDone")?.rows[0]).toEqual([
++    "",
++    "Owner",
++    "",
++  ]);
++});
++
++it("leaves prose, ragged rows and oversized pastes alone", () => {
++  for (const text of ["hello, world", "a,b\nc", "a\tb\n".repeat(501)]) {
++    expect(parseTable(text)).toBeNull();
++  }
++});
++
++it("groups aligned rectangles with reciprocal text bindings", () => {
++  const elements = tableElements([
++    ["Project", "Lead"],
++    ["Search", "Mina\nLee"],
++  ]);
++  expect(elements).toHaveLength(8);
++  expect(new Set(elements.map((el) => el.groupIds[0])).size).toBe(1);
++  for (let i = 0; i < elements.length; i += 2) {
++    const rect = elements[i];
++    expect(rect.boundElements).toEqual([
++      { type: "text", id: elements[i + 1].id },
++    ]);
++    expect(elements[i + 1]).toMatchObject({
++      type: "text",
++      containerId: rect.id,
++    });
++  }
++  expect(elements[2].x).toBe(elements[0].width);
++  expect(elements[4].y).toBe(elements[0].height);
++  expect(elements[4].height).toBe(elements[6].height);
++});
++
++it("keeps chart choices for numeric data and respects plaintext paste", async () => {
++  const text = "Sprint,Points\nOne,13\nTwo,21";
++  const event = createPasteEvent({ types: { "text/plain": text } });
++  expect(await parseClipboard(event)).toMatchObject({
++    table: { source: text },
++    spreadsheet: { values: [13, 21] },
++  });
++  expect(await parseClipboard(event, true)).toEqual({ text });
++});
++
++it("offers a table without a chart for text-only cells", async () => {
++  const event = createPasteEvent({
++    types: { "text/plain": "Owner\tStatus\nLee\tReady" },
++  });
++  const paste = await parseClipboard(event);
++  expect(paste.table?.rows[1]).toEqual(["Lee", "Ready"]);
++  expect(paste.spreadsheet).toBeUndefined();
++});
+diff --git a/packages/excalidraw/types.ts b/packages/excalidraw/types.ts
+index 0562736..785eaa9 100644
+--- a/packages/excalidraw/types.ts
++++ b/packages/excalidraw/types.ts
+@@ -388,7 +388,8 @@ export interface AppState {
+       }
+     | {
+         shown: true;
+-        data: Spreadsheet;
++        data: Spreadsheet | null;
++        table?: import("./clipboard").ClipboardData["table"];
+       };
+   /** imageElement waiting to be placed on canvas */
+   pendingImageElementId: ExcalidrawImageElement["id"] | null;

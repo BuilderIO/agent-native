@@ -14,6 +14,7 @@ import {
   type BoardExtent,
   type CanvasBenchAction,
 } from "../lib.ts";
+import { collectProcessMemory, memoryExtra } from "../process-memory.ts";
 
 const PAN_METHOD = 3;
 
@@ -345,6 +346,7 @@ export async function runPan(
     const legs = [forward, firstBack, ...sustainedLegs];
     const frames = legs.flatMap((leg) => leg.frames);
     if (!frames.length) ctx.fail(`run ${run} sampled no frames`);
+    const memory = await collectProcessMemory(page);
     const result: ActionResult = {
       frames,
       longFrames: legs.flatMap((leg) => leg.longFrames),
@@ -373,6 +375,7 @@ export async function runPan(
           travelPx,
         })),
         returnedErrorPx: returnErrorPx,
+        ...memoryExtra(memory),
       },
     };
     return { result, legs, ticks, pxPerTick, extent };

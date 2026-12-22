@@ -1,0 +1,42 @@
+diff --git a/excalidraw-app/App.tsx b/excalidraw-app/App.tsx
+--- a/excalidraw-app/App.tsx
++++ b/excalidraw-app/App.tsx
+@@ -130,5 +130,4 @@
+   loadSavedDebugState,
+ } from "./components/DebugCanvas";
+-import { AIComponents } from "./components/AI";
+ import { ExcalidrawPlusIframeExport } from "./ExcalidrawPlusIframeExport";
+ import { isElementLink } from "@excalidraw/excalidraw/element/elementLink";
+@@ -893,6 +892,4 @@
+         </OverwriteConfirmDialog>
+         <AppFooter onChange={() => excalidrawAPI?.refresh()} />
+-        {excalidrawAPI && <AIComponents excalidrawAPI={excalidrawAPI} />}
+-
+         <TTDDialogTrigger />
+         {isCollaborating && isOffline && (
+diff --git a/packages/excalidraw/components/TTDDialog/TTDDialogTrigger.tsx b/packages/excalidraw/components/TTDDialog/TTDDialogTrigger.tsx
+--- a/packages/excalidraw/components/TTDDialog/TTDDialogTrigger.tsx
++++ b/packages/excalidraw/components/TTDDialog/TTDDialogTrigger.tsx
+@@ -3,8 +3,6 @@
+ import { useTunnels } from "../../context/tunnels";
+ import DropdownMenu from "../dropdownMenu/DropdownMenu";
+-import { useExcalidrawSetAppState } from "../App";
+ import { brainIcon } from "../icons";
+ import { t } from "../../i18n";
+-import { trackEvent } from "../../analytics";
+
+ export const TTDDialogTrigger = ({
+@@ -16,5 +14,4 @@
+ }) => {
+   const { TTDDialogTriggerTunnel } = useTunnels();
+-  const setAppState = useExcalidrawSetAppState();
+
+   return (
+@@ -22,6 +19,5 @@
+       <DropdownMenu.Item
+         onSelect={() => {
+-          trackEvent("ai", "dialog open", "ttd");
+-          setAppState({ openDialog: { name: "ttd", tab: "text-to-diagram" } });
++          window.parent.postMessage({ channel: "excalidraw:diagram-chat" }, "*");
+         }}
+         icon={icon ?? brainIcon}

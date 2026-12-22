@@ -11,7 +11,7 @@ import {
   TooltipPopup,
   TooltipTrigger,
 } from "@agent-native/toolkit/ui/base-ui/tooltip";
-import { IconDots } from "@tabler/icons-react";
+import { DotsHorizontalIcon } from "@radix-ui/react-icons";
 import { Fragment, useRef } from "react";
 
 function MoreActionsTrigger({
@@ -37,7 +37,7 @@ function MoreActionsTrigger({
           />
         }
       >
-        <IconDots aria-hidden="true" />
+        <DotsHorizontalIcon aria-hidden="true" />
       </TooltipTrigger>
       <TooltipPopup data-review-popover="" side="bottom">
         {label}
@@ -97,6 +97,8 @@ export function ReviewThreadMenu({
           {copyLinkLabel}
         </MenuItem>
       ) : null,
+    ],
+    [
       onDelete ? (
         <MenuItem key="delete" color="danger" onClick={onDelete}>
           {deleteLabel}

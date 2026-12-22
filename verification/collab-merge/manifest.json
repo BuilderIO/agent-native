@@ -14,7 +14,7 @@
     {
       "config": "mutations/BlindSave.cfg",
       "invariant": "NoLostAckedWrite",
-      "breaks": "the version compare-and-set in persistMergedState"
+      "breaks": "the version compare-and-set in editStoredDoc"
     },
     {
       "config": "mutations/AckBeforePersist.cfg",
@@ -29,17 +29,17 @@
   ],
   "findings": [],
   "coverage": {
-    "syncCommit": "d6190e4945133539a51a4533a86e64fe01174376",
+    "syncCommit": "0f0a321f89e869a60a08f78e55e4f14dbfdce6e8",
     "code": [
       {
         "file": "packages/core/src/collab/ydoc-manager.ts",
-        "name": "persistMergedState",
-        "sha256": "232d3775308402e522eef783fc8bb1f98a7271675db3362b1685445f430c8d1d"
+        "name": "editStoredDoc",
+        "sha256": "8f3ef71ed744d3d913e5b3c3bc383d132ae5fd60549a1a8e9288d2b685f63ee7"
       },
       {
         "file": "packages/core/src/collab/ydoc-manager.ts",
         "name": "applyUpdate",
-        "sha256": "bbed25b7b2e1736a5aa78f8f116e94cc96443ef528549c94f72bb6c33d7c3299"
+        "sha256": "a20d22ac2299a77a48c83a9cf3edeb68ae2df8465fc91fa492ce46599e13e766"
       },
       {
         "file": "packages/core/src/collab/ydoc-manager.ts",

@@ -26,15 +26,33 @@ function catalog<T>(tokens: readonly PropertyToken<T>[]) {
   return index;
 }
 
+/** Consumers can flag a stale ID while still rendering its authored fallback. */
+export function inspectPropertyToken<T>(
+  property: PropertyBinding<T>,
+  tokens: readonly PropertyToken<T>[],
+) {
+  if (property.token === undefined) {
+    return {
+      status: "literal",
+      token: undefined,
+      resolved: property.value,
+    } as const;
+  }
+  const token = findPropertyToken(property.token, tokens);
+  return token
+    ? ({ status: "bound", token, resolved: token.value } as const)
+    : ({
+        status: "missing",
+        token: undefined,
+        resolved: property.value,
+      } as const);
+}
+
 export function resolvePropertyToken<T>(
   property: PropertyBinding<T>,
   tokens: readonly PropertyToken<T>[],
 ) {
-  const token =
-    property.token === undefined
-      ? undefined
-      : catalog(tokens).get(property.token);
-  return token ? token.value : property.value;
+  return inspectPropertyToken(property, tokens).resolved;
 }
 
 export function findPropertyToken<T>(

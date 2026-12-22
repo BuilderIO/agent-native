@@ -33,7 +33,7 @@ export function FileStorageSetupContent(props: FileStorageSetupContentProps) {
           <h2 className="flex items-center gap-2 text-sm font-medium leading-5">
             <IconCloudUpload
               aria-hidden="true"
-              className="size-4 shrink-0 text-muted-foreground"
+              className="size-4 shrink-0 text-fg-muted"
             />
             {t("onboarding.fileStorage.statusUnavailable")}
           </h2>
@@ -117,7 +117,7 @@ export function FileStorageSetupContent(props: FileStorageSetupContentProps) {
               <div className="grid gap-2">
                 <div className="grid gap-1">
                   <h2 className="text-sm font-medium leading-5">{title}</h2>
-                  <p className="text-xs leading-4 text-muted-foreground">
+                  <p className="text-xs leading-4 text-fg-muted">
                     {description}
                   </p>
                 </div>
@@ -125,7 +125,9 @@ export function FileStorageSetupContent(props: FileStorageSetupContentProps) {
                   {[secondaryAction, primaryAction]}
                 </div>
                 {viewModel.error ? (
-                  <p className="text-xs text-destructive">{viewModel.error}</p>
+                  <p className="text-xs text-status-danger-fg">
+                    {viewModel.error}
+                  </p>
                 ) : null}
               </div>
             );

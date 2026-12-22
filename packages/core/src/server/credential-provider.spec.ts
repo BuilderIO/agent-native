@@ -54,6 +54,7 @@ vi.mock("../secrets/storage.js", () => ({
   readAppSecret: (...args: any[]) => mockReadAppSecret(...args),
   readAppSecretMeta: (...args: any[]) => mockReadAppSecretMeta(...args),
   readAppSecrets: (...args: any[]) => mockReadAppSecrets(...args),
+  prefetchAppSecrets: async () => {},
   writeAppSecret: (...args: any[]) => mockWriteAppSecret(...args),
   deleteAppSecret: (...args: any[]) => mockDeleteAppSecret(...args),
 }));
@@ -67,6 +68,16 @@ vi.mock("./builder-oauth.js", () => ({
   getBuilderOAuthSession: (...args: any[]) =>
     mockGetBuilderOAuthSession(
       ...(args as [string, string | null | undefined, string | undefined]),
+    ),
+  resolveBuilderOAuthRequestAccess: (input: {
+    ownerEmail: string;
+    requiredScope: string;
+    orgId?: string | null;
+  }) =>
+    mockGetBuilderOAuthSession(
+      input.ownerEmail,
+      input.orgId,
+      input.requiredScope,
     ),
 }));
 vi.mock("./request-context.js", () => ({
@@ -1524,6 +1535,39 @@ describe("resolveBuilderCredential", () => {
 
     await expect(resolveHasCompleteBuilderConnection()).resolves.toBe(true);
   });
+
+  it("reports an OAuth-only Builder connection as complete", async () => {
+    mockGetRequestUserEmail.mockReturnValue("member@b.com");
+    mockGetRequestOrgId.mockReturnValue("builder_io");
+    mockReadAppSecret.mockResolvedValue(null);
+    mockHasBuilderOAuthSession.mockResolvedValue(true);
+    mockGetBuilderOAuthSession.mockResolvedValue({
+      accessToken: "oauth-access-token",
+      scopes: ["builder:ai:invoke"],
+      scope: "user",
+    });
+
+    await expect(resolveHasCompleteBuilderConnection()).resolves.toBe(true);
+    expect(mockGetBuilderOAuthSession).toHaveBeenCalledWith(
+      "member@b.com",
+      "builder_io",
+      "builder:ai:invoke",
+    );
+  });
+
+  it("does not report an unusable OAuth grant as a complete Builder connection", async () => {
+    mockGetRequestUserEmail.mockReturnValue("member@b.com");
+    mockGetRequestOrgId.mockReturnValue("builder_io");
+    mockReadAppSecret.mockImplementation(async ({ key }) =>
+      key === "BUILDER_PRIVATE_KEY" || key === "BUILDER_PUBLIC_KEY"
+        ? { value: `user-${key}`, last4: "-key", updatedAt: 1 }
+        : null,
+    );
+    mockHasBuilderOAuthSession.mockResolvedValue(true);
+    mockGetBuilderOAuthSession.mockResolvedValue(null);
+
+    await expect(resolveHasCompleteBuilderConnection()).resolves.toBe(false);
+  });
 });
 
 describe("Builder org fallback (transient org-context dropout)", () => {
@@ -2869,6 +2913,26 @@ describe("unreadable credential store is not 'not configured'", () => {
         cause: new AppSecretDecryptionError(),
       }),
     ).toThrow(CredentialStoreLookupError);
+  });
+
+  it("uses a safe public message for permanent credential lookup failures", () => {
+    let failure: unknown;
+    try {
+      assertCredentialStoreReadable({
+        lookupFailed: true,
+        cause: new AppSecretDecryptionError(),
+      });
+    } catch (error) {
+      failure = error;
+    }
+
+    expect(failure).toMatchObject({
+      publicMessage:
+        "Could not read your saved connections. Reconnect the connection if the issue continues.",
+      statusCode: 500,
+      errorCode: "credential_store_lookup_failed",
+      retryable: false,
+    });
   });
 
   it.each([

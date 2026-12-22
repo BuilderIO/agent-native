@@ -221,11 +221,28 @@ export function readBuilderCmsUnpublishedChanges(
   };
 }
 
-function hasBodyRecord(changes: BuilderCmsUnpublishedChanges) {
+export function hasBodyRecord(changes: BuilderCmsUnpublishedChanges) {
   return (
     !!changes.liveBlocksHash ||
     !!changes.liveBodyEmpty ||
     changes.liveBodyLastUpdated !== undefined
+  );
+}
+
+export function builderCmsUnpublishedChangesOutdated(
+  changes: BuilderCmsUnpublishedChanges,
+  live: {
+    hasAutosaves?: boolean | null;
+    lastUpdated: number | string | null | undefined;
+  },
+) {
+  const liveEpoch = epochMs(live.lastUpdated);
+  const savedEpoch = epochMs(changes.liveLastUpdated);
+  return (
+    live.hasAutosaves === false &&
+    liveEpoch !== null &&
+    savedEpoch !== null &&
+    liveEpoch > savedEpoch
   );
 }
 
@@ -608,13 +625,17 @@ export function builderCmsUnpublishedChangesAfterWrite(args: {
     blocksHash: string | null;
     /** Builder returned an empty body, unlike a read that left it out. */
     bodyEmpty?: boolean;
+    hasAutosaves?: boolean | null;
     lastUpdated: number | string | null;
   };
 }): BuilderCmsUnpublishedChanges | null {
   if (args.effect === "publish" || args.effect === "unpublish") return null;
   const read = readBuilderCmsUnpublishedChanges(args.existing);
   const current: BuilderCmsUnpublishedChanges =
-    read.state === "pending" ? read.changes : { liveValues: {} };
+    read.state === "pending" &&
+    !builderCmsUnpublishedChangesOutdated(read.changes, args.live)
+      ? read.changes
+      : { liveValues: {} };
   const liveValues = { ...current.liveValues };
   let liveLastUpdated = current.liveLastUpdated;
   let liveBlocksHash = current.liveBlocksHash;

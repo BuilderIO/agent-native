@@ -383,6 +383,13 @@ export default defineAction({
   allowsAgentNavigation: true,
   capabilityScopes: ["visual-edit-bootstrap"],
   schema: z.object({
+    pageId: z
+      .string()
+      .min(1)
+      .optional()
+      .describe(
+        "Page (list-design-pages) of the existing design that receives the frames. Omit for the first page.",
+      ),
     designId: z
       .string()
       .optional()
@@ -740,6 +747,7 @@ export default defineAction({
         ? await addLocalhostScreensAction.run(
             {
               designId,
+              ...(args.pageId ? { pageId: args.pageId } : {}),
               connectionId: connection.id,
               routes:
                 viewports && requestedRoutes
@@ -793,6 +801,7 @@ export default defineAction({
           view: "editor",
           designId,
           editorView: "overview",
+          ...(args.pageId ? { pageId: args.pageId } : {}),
           path: urlPath,
         });
       }

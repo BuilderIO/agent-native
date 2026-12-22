@@ -105,7 +105,7 @@ describe("postAnalyticsBeacon", () => {
     );
   });
 
-  it("goes without keepalive while application state holds the shared room", async () => {
+  it("keeps keepalive for analytics while application state holds its whole room", async () => {
     const { fetchMock } = installBrowser();
     const { postAnalyticsBeacon, budget } = await freshModules();
     budget.reserveKeepaliveBytes(
@@ -116,7 +116,7 @@ describe("postAnalyticsBeacon", () => {
     postAnalyticsBeacon(ENDPOINT, BODY);
 
     expect(sentInit(fetchMock)).toEqual([
-      expect.objectContaining({ keepalive: false, credentials: "omit" }),
+      expect.objectContaining({ keepalive: true, credentials: "omit" }),
     ]);
   });
 

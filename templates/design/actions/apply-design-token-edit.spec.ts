@@ -107,8 +107,10 @@ describe("apply-design-token-edit", () => {
     expect(mockSet).toHaveBeenCalledTimes(1);
     const persisted = JSON.parse(designStore.row.data) as {
       tweakSelections: Record<string, string>;
+      tokens: { items: Record<string, { value: string }> };
     };
-    expect(persisted.tweakSelections["--shadow-glow"]).toBe(glow);
+    expect(persisted.tokens.items["--shadow-glow"].value).toBe(glow);
+    expect(persisted.tweakSelections).not.toHaveProperty("--shadow-glow");
     expect(mockUpdateWhere).toHaveBeenCalledTimes(1);
   });
 
@@ -128,16 +130,58 @@ describe("apply-design-token-edit", () => {
 
     const persisted = JSON.parse(designStore.row.data) as {
       tweakSelections: Record<string, string>;
-      tokenTypes: Record<string, string>;
+      tokens: { items: Record<string, { value: string; type?: string }> };
     };
-    expect(persisted.tweakSelections).toMatchObject({
-      "--opacity-1": "0.5",
-      "--font-size-1": "16px",
+    expect(persisted.tokens.items).toEqual({
+      "--opacity-1": { value: "0.5", type: "opacity" },
+      "--font-size-1": { value: "16px", type: "font-size" },
     });
-    expect(persisted.tokenTypes).toEqual({
-      "--opacity-1": "opacity",
-      "--font-size-1": "font-size",
+    expect(persisted.tweakSelections).toEqual({});
+  });
+
+  it("files a new token under the library it names and keeps other sources", async () => {
+    designStore.row.data = JSON.stringify({
+      tweakSelections: { "--text-sm": "14px" },
+      tokenImportSources: { "--text-sm": "starter-tokens.dtcg.json" },
     });
+
+    await action.run({
+      designId: "design_1",
+      edits: [
+        {
+          cssVar: "--font-size-45",
+          value: "45px",
+          type: "font-size",
+          source: "starter-tokens.dtcg.json",
+        },
+        { cssVar: "--space-9", value: "36px", type: "spacing" },
+      ],
+    });
+
+    const persisted = JSON.parse(designStore.row.data) as {
+      tokens: { items: Record<string, { source?: string }> };
+    };
+    expect(
+      Object.fromEntries(
+        Object.entries(persisted.tokens.items).map(([name, item]) => [
+          name,
+          item.source,
+        ]),
+      ),
+    ).toEqual({
+      "--text-sm": "starter-tokens.dtcg.json",
+      "--font-size-45": "starter-tokens.dtcg.json",
+      "--space-9": undefined,
+    });
+  });
+
+  it("rejects a library name that could break out of the data", () => {
+    expect(
+      action.schema.safeParse({
+        designId: "design_1",
+        edits: [{ cssVar: "--a", value: "1px", source: "brand<script>" }],
+      }).success,
+    ).toBe(false);
   });
 
   it("rejects unknown token types", () => {

@@ -9,3 +9,7 @@
 # then reports "could not run" instead of checking the branch's added lines.
 *.ts diff
 *.tsx diff
+
+# Preserve whitespace in unified patch context lines.
+mods/**/*.patch whitespace=-blank-at-eol,-space-before-tab,-blank-at-eof
+mods/zen/LICENSE whitespace=-blank-at-eol,-blank-at-eof

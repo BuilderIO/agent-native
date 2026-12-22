@@ -5,6 +5,7 @@ import {
   expandAllLayers,
   selectTool,
   type ToolbarTool,
+  expectToolArmed,
 } from "./helpers";
 import {
   childrenOf,
@@ -58,19 +59,8 @@ async function selectLayer(app: App, name: string) {
 
 async function useTool(page: Page, name: ToolbarTool) {
   await selectTool(page, name);
-  const frameGroup = page.locator(
-    '[data-design-bottom-toolbar] [data-design-toolbar-group="frame"]',
-  );
-  // oracle-change: Frame arms the group's main button; a shape armed from the Frame menu marks the group's options button
-  if (name === "Frame" || name === "Page") {
-    await expect(
-      frameGroup.getByRole("button", { name: "Frame", exact: true }),
-    ).toHaveAttribute("aria-pressed", "true");
-  } else {
-    await expect(
-      frameGroup.locator("[data-toolbar-disclosure]"),
-    ).toHaveAttribute("data-pressed", "");
-  }
+  // oracle-change: shapes are armed by shortcut and have no pressed toolbar button.
+  await expectToolArmed(page, name);
 }
 
 /** Page pixels are whole numbers; this returns the design point the pointer really reaches. */
@@ -306,34 +296,7 @@ test("Add grid on the selected screen saves a 1px uniform layout grid for that s
   expectOnlyChanged(before, await app.savedNodes(id), []);
 });
 
-test("ArrowRight nudges the selected frame 1px right and moves nothing else", async ({
-  app,
-}) => {
-  const id = await openFixture(app, ICON_GRID_HTML);
-  const before = await app.savedNodes(id);
-  // oracle-change: a focused Layers row owns the arrow keys for tree navigation, so the frame is selected on the canvas to nudge it
-  const rect = await app.designRect("icon-grid");
-  const point = await app.pagePoint(
-    rect.x + rect.width / 2,
-    rect.y + rect.height / 2,
-  );
-  await app.page.mouse.click(point.x, point.y);
-  await expect.poll(() => app.selectedLayers()).toEqual(["Icon grid"]);
-
-  await app.page.keyboard.press("ArrowRight");
-
-  await expect
-    .poll(async () => styleOf((await app.savedNodes(id)).get("icon-grid")).left)
-    .toBe("41px");
-  await app.settled();
-  const after = await app.savedNodes(id);
-  expect(styleOf(after.get("icon-grid"))).toEqual({
-    ...styleOf(before.get("icon-grid")),
-    left: "41px",
-  });
-  expectOnlyChanged(before, after, ["icon-grid"]);
-});
-
+// oracle-change: removed "ArrowRight nudges the selected frame 1px right and moves not", owned by interaction-drag-move "in-screen: arrow-nudge after a drag continues from the dropped position"
 test("Pen draws a two-point line inside the frame, and the stroke weight typed in the inspector is saved", async ({
   app,
 }) => {
@@ -486,7 +449,8 @@ test("the Rectangle tool draws a board rectangle outside the screen; radius 1 sa
     "height",
   );
 
-  const radius = page.getByRole("combobox", { name: "Corner radius" });
+  // oracle-change: Corner radius renders as a plain text field when no radius tokens exist
+  const radius = page.getByLabel("Corner radius", { exact: true });
   await radius.fill("1");
   await radius.press("Enter");
   await expect

@@ -1,0 +1,190 @@
+import { launch, open } from "./guest.ts";
+import { PNG } from "pngjs";
+import fs from "node:fs";
+import { execFileSync } from "node:child_process";
+import { unzipSync, strFromU8 } from "fflate";
+import { PDFDocument } from "pdf-lib";
+import assert from "node:assert/strict";
+const ids = ["wordcraft", "gridcraft", "deckcraft", "pdfcraft", "openslide", "univer"];
+const fixture = ["brief.docx", "counts.xlsx", "coast.pptx", "coast.pdf"];
+const pause = (ms) => new Promise((r) => setTimeout(r, ms));
+const browser = await launch();
+const title = "Coastal bird survey",
+  subtitle = "Eight stations along the western shore";
+const xml = (f, key) => strFromU8(unzipSync(fs.readFileSync(f))[key]);
+const text = (f) => execFileSync("pdftotext", [f, "-"], { encoding: "utf8" }).trim();
+async function verify(n, f) {
+  if (n === 0) {
+    const plain = (file) =>
+      xml(file, "word/document.xml")
+        .replace(/<[^>]*>/g, "")
+        .trim();
+    assert.equal(plain(f), "Annual " + plain("fixtures/brief.docx"));
+    return "All document text matches the original with Annual prefixed";
+  }
+  if (n === 1) {
+    let sheet = xml(f, "xl/worksheets/sheet1.xml");
+    assert.match(sheet, /r="C6"[^>]*><v>158<\/v>/);
+    let totals = [...sheet.matchAll(/<f>SUM\(B(\d):E\1\)<\/f><v>(\d+)<\/v>/g)].map((m) => +m[2]);
+    assert.deepEqual(totals, [363, 309, 243, 409, 488, 278, 207, 344]);
+    return { C6: 158, totals };
+  }
+  let pdf = await PDFDocument.load(fs.readFileSync(f)),
+    rotation = pdf.getPages().map((p) => p.getRotation().angle);
+  assert.deepEqual(rotation, n === 2 ? [0, 0, 0] : [90, 0, 0]);
+  assert.equal(text(f).replace(/\s+/g, " "), text("fixtures/coast.pdf").replace(/\s+/g, " "));
+  return { rotation, text: "All six lines match in order" };
+}
+async function test(n, i) {
+  const id = ids[n],
+    p = await open(browser, id),
+    name = id + "-" + i;
+  const row = { id, i, date: new Date().toISOString(), chrome: browser.version() };
+  const key = (k) => p.keyboard.press(k),
+    click = (x, y) => p.mouse.click(x, y),
+    shot = async () => {
+      await p.screenshot({ path: "screens/" + name + ".png", scale: "css" });
+      if (i !== 4) return;
+      if (n === 2) await p.mouse.click(708, 548);
+      if (n === 5) await p.setViewportSize({ width: 960, height: 610 });
+      await p.mouse.move(10, 5);
+      await pause(n === 3 ? 5000 : 700);
+      await p.screenshot({ path: "public/" + id + ".png", scale: n >= 4 ? "device" : "css" });
+    };
+  const stamp = () => Math.round(performance.now() - start);
+  let start;
+  try {
+    await p.waitForTimeout(2300);
+    if (n < 4) {
+      await p.evaluate(() => {
+        delete window.showSaveFilePicker;
+      });
+      const chooser = p.waitForEvent("filechooser");
+      const deadline = Date.now() + 5000;
+      await key("Meta+o");
+      await (await chooser).setFiles("fixtures/" + fixture[n]);
+      const [x, y, color] = [
+        [320, 480, [22, 54, 80]],
+        [600, 340, [18, 99, 95]],
+        [1120, 375, [16, 54, 82]],
+        [1090, 275, [15, 54, 82]],
+      ][n];
+      while (true) {
+        const img = PNG.sync.read(
+          await p.screenshot({
+            scale: "css",
+            clip: { x: x - 12, y: y - 12, width: 24, height: 24 },
+          }),
+        );
+        let count = 0;
+        for (let j = 0; j < img.data.length; j += 4)
+          if (color.every((v, k) => Math.abs(img.data[j + k] - v) < 4)) count++;
+        if (count > 15) break;
+        if (Date.now() > deadline) throw Error("Import marker absent");
+      }
+      await pause(450);
+      if (n === 0) await p.keyboard.type("Annual ", { delay: 55 });
+      if (n === 1) {
+        await click(320, 402);
+        await pause(160);
+        await p.keyboard.type("158", { delay: 115 });
+        await key("Enter");
+      }
+      if (n === 2) await click(153, 325);
+      if (n === 3) {
+        await click(85, 315);
+        await pause(230);
+        await click(380, 398);
+      }
+      await pause(220);
+      const download = p.waitForEvent("download", { timeout: 4500 });
+      if (n <= 1) await key("Meta+s");
+      if (n === 2) {
+        await click(31, 51);
+        await pause(180);
+        await click(64, 396);
+        await pause(180);
+        await click(540, 290);
+      }
+      if (n === 3) await click(740, 102);
+      const d = await download;
+      row.output = "results/" + name + "." + ["docx", "xlsx", "pdf", "pdf"][n];
+      await d.saveAs(row.output);
+      row.check = await verify(n, row.output);
+      if (n === 2) await key("Escape");
+      await p.mouse.move(1410, 890);
+      await pause(n === 2 ? 4100 : 420);
+      await shot();
+    } else if (n === 4) {
+      const newDeck = p.getByText("New deck", { exact: true }).first();
+      await newDeck.waitFor();
+      start = performance.now();
+      await newDeck.click();
+      await p.getByText("Untitled Presentation", { exact: true }).last().waitFor();
+      for (const [selector, value] of [
+        ["h1", title],
+        ["p", subtitle],
+      ]) {
+        await p
+          .locator(selector + "[data-slide-loc]")
+          .last()
+          .dblclick();
+        await key("Meta+a");
+        await p.keyboard.insertText(value);
+        await click(730, 598);
+        await pause(160);
+      }
+      await p.getByText("Save", { exact: true }).first().click();
+      await p.getByText("Saved", { exact: true }).first().waitFor();
+      row.saveMs = stamp();
+      await p.reload();
+      for (let v of [title, subtitle]) await p.getByText(v, { exact: true }).last().waitFor();
+      row.taskMs = stamp();
+      row.check = "Title and subtitle visible after reload";
+      await p.mouse.move(1400, 880);
+      await pause(420);
+      await shot();
+    } else {
+      await p.context().grantPermissions(["clipboard-read", "clipboard-write"]);
+      await p.evaluate(
+        (x) => navigator.clipboard.writeText(x),
+        fs.readFileSync("fixtures/counts.tsv", "utf8"),
+      );
+      start = performance.now();
+      await key("Meta+v");
+      await p.waitForFunction(() => window.readCell("E9") === 61);
+      await click(522, 162);
+      await p.keyboard.type("=SUM(B2:E2)", { delay: 45 });
+      await key("Enter");
+      await p.waitForFunction(() => window.readCell("F2") === 363);
+      await click(524, 161);
+      await p.keyboard.down("Shift");
+      await click(524, 330);
+      await p.keyboard.up("Shift");
+      await key("Meta+d");
+      await p.waitForFunction(() => window.readCell("F9") === 344);
+      row.check = await p.evaluate(() =>
+        Array.from({ length: 8 }, (_, j) => window.readCell("F" + (j + 2))),
+      );
+      assert.deepEqual(row.check, [363, 309, 243, 409, 478, 278, 207, 344]);
+      row.taskMs = stamp();
+      await pause(400);
+      await shot();
+    }
+    row.pass = true;
+  } catch (e) {
+    row.pass = false;
+    row.error = e.message.slice(0, 400);
+    await shot();
+  } finally {
+    console.log(row);
+    fs.appendFileSync("raw.ndjson", JSON.stringify(row) + "\n");
+    await p.context().close();
+  }
+}
+try {
+  for (let i = +process.argv[2]; i <= +process.argv[3]; i++)
+    for (let n of process.argv[4] || "012345") await test(+n, i);
+} finally {
+  await browser.close();
+}

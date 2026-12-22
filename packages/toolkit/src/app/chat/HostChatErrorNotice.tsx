@@ -3,6 +3,13 @@ import {
   type HostChatError,
 } from "@agent-native/core/client/host-chat";
 import { useT } from "@agent-native/core/client/i18n";
+import { IconButton } from "@agent-native/toolkit/ui/base-ui/button";
+import {
+  Callout,
+  CalloutActions,
+  CalloutIcon,
+  CalloutText,
+} from "@agent-native/toolkit/ui/base-ui/callout";
 import { IconAlertTriangle, IconX } from "@tabler/icons-react";
 import { useEffect, useState } from "react";
 
@@ -32,25 +39,24 @@ export function HostChatErrorNotice() {
 
   if (!error) return null;
   return (
-    <div
-      role="alert"
-      data-host-chat-error={error.reason}
-      className="fixed inset-x-3 bottom-3 z-[1000] mx-auto flex max-w-md items-start gap-2 rounded-md border border-border bg-background p-3 text-sm text-foreground shadow-sm"
-    >
-      <IconAlertTriangle
-        size={16}
-        aria-hidden
-        className="mt-0.5 shrink-0 text-destructive"
-      />
-      <p className="min-w-0 flex-1">{t(messageKey(error))}</p>
-      <button
-        type="button"
-        aria-label={t("agentChat.common.dismiss")}
-        onClick={() => setError(null)}
-        className="inline-flex size-5 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent/40 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-      >
-        <IconX size={14} aria-hidden />
-      </button>
+    <div className="fixed inset-x-3 bottom-3 z-[1000] mx-auto max-w-md">
+      <Callout role="alert" color="warning" data-host-chat-error={error.reason}>
+        <CalloutIcon>
+          <IconAlertTriangle />
+        </CalloutIcon>
+        <CalloutText>{t(messageKey(error))}</CalloutText>
+        <CalloutActions>
+          <IconButton
+            size="sm"
+            color="gray"
+            variant="ghost"
+            aria-label={t("agentChat.common.dismiss")}
+            onClick={() => setError(null)}
+          >
+            <IconX aria-hidden />
+          </IconButton>
+        </CalloutActions>
+      </Callout>
     </div>
   );
 }

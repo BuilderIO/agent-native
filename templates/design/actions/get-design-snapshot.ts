@@ -5,12 +5,16 @@ import { resolveAccess } from "@agent-native/core/sharing";
 import { z } from "zod";
 
 import { schema } from "../server/db/index.js";
+import { isAnStudioEnabled } from "../server/lib/an-studio.js";
+import { collectPendingChanges } from "../server/lib/build-frame-changes.js";
 import { buildDesignSnapshot } from "../server/lib/design-snapshot.js";
 import {
   parseDesignTemplateData,
   readDesignTemplateSource,
 } from "../server/lib/design-template-data.js";
-import { parseDesignDataBlob } from "../shared/full-app.js";
+import { readFrameCapture } from "../server/lib/frame-captures.js";
+import { readFrameStatuses } from "../server/lib/frame-status.js";
+import { parseDesignDataBlob, readFusionApp } from "../shared/full-app.js";
 import { lockedLayerSnapshots } from "../shared/locked-layers.js";
 import { resolveScreenFrameType } from "../shared/screen-frame-type.js";
 import "../server/db/index.js";
@@ -25,6 +29,51 @@ function designDeepLink(designId: string): string {
 
 function resultChars(value: unknown): number {
   return JSON.stringify(value, null, 2).length;
+}
+
+const EDITOR_ROLES = new Set(["owner", "editor", "admin"]);
+const MAX_UNBUILT_EDITS_PER_FRAME = 20;
+
+async function readCapturedFrames(
+  designId: string,
+  fileIds: string[],
+  canEdit: boolean,
+) {
+  const reads = await Promise.all(
+    fileIds.map(async (fileId) => ({
+      fileId,
+      read: await readFrameCapture(designId, fileId),
+    })),
+  );
+  const captured = reads.flatMap(({ fileId, read }) =>
+    read ? [{ fileId, capture: read.capture }] : [],
+  );
+  if (captured.length === 0) return [];
+  const statuses = await readFrameStatuses(designId);
+  const changes = canEdit ? await collectPendingChanges(designId) : [];
+  const frameStatuses: Partial<typeof statuses.frames> = statuses.frames;
+  return captured.map(({ fileId, capture }) => {
+    const status = frameStatuses[fileId];
+    const frameChanges = changes.filter((change) => change.frameId === fileId);
+    return {
+      fileId,
+      sourcePage: capture.location,
+      codeChanged: status?.codeChanged ?? false,
+      statusUnknown: status?.statusUnknown ?? true,
+      ...(canEdit
+        ? {
+            unbuiltEditCount: frameChanges.length,
+            unbuiltEdits: frameChanges
+              .slice(0, MAX_UNBUILT_EDITS_PER_FRAME)
+              .map(({ property, before, after }) => ({
+                property,
+                before,
+                after,
+              })),
+          }
+        : {}),
+    };
+  });
 }
 
 export default defineAction({
@@ -113,6 +162,15 @@ export default defineAction({
       throw err;
     }
     const boundedFile = requestedFileId || requestedFilename ? files[0] : null;
+    const fusionApp = readFusionApp(designData);
+    const studioApp = fusionApp && (await isAnStudioEnabled(designId));
+    const capturedFrames = studioApp
+      ? await readCapturedFrames(
+          designId,
+          snapshot.files.map((file) => file.id),
+          EDITOR_ROLES.has(access.role),
+        )
+      : [];
     const resultCap = ctx?.maxResultChars ?? resolveToolMaxResultChars({});
     const describedFiles = files.map((file) => ({
       file,
@@ -189,6 +247,21 @@ export default defineAction({
                 `For an in-place refinement, call edit-design with designId ${designId} and fileId ${boundedFile.id} (${boundedFile.filename}). Use one pass or smaller sequential batches when appropriate. If a batch conflicts, none of its edits were saved; re-read the current file with get-design-snapshot and retry all intended edits in the rejected batch with unique context. ` +
                 'For a requested HubSpot email rebuild, use this source to author a new email-safe HTML sibling with create-file and frameType "hubspot-email", and preserve the original. ' +
                 "Do not call delete-file unless the user requests it.",
+            }
+          : {}),
+        ...(studioApp
+          ? {
+              fusionApp: {
+                projectId: fusionApp.projectId,
+                branchName: fusionApp.branchName,
+                status: fusionApp.status,
+              },
+              capturedFrames,
+              nextRequiredAction:
+                `This design is a Fusion app. Edits the user asks for on a captured frame stay on that frame: change it with edit-design. ` +
+                `Requests about the app itself go to code: call send-builder-message with designId ${designId} and the user's request. ` +
+                "Moving edits between a frame and code happens only when the user asks: build-frame-changes sends frame edits to code, and capture-screen-to-canvas refreshes a frame from code. " +
+                "When you sync, say what you decided and why. When in doubt, keep the user's edits. Never call generate-design or create-file for it.",
             }
           : {}),
       };

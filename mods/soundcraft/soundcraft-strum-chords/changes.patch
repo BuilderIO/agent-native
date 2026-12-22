@@ -1,0 +1,267 @@
+diff --git a/crates/engine/src/cmd/midi.rs b/crates/engine/src/cmd/midi.rs
+index b0a2faa..43d445e 100644
+--- a/crates/engine/src/cmd/midi.rs
++++ b/crates/engine/src/cmd/midi.rs
+@@ -23,4 +23,5 @@ pub fn specs() -> Vec<CommandSpec> {
+         cmd!("midi.note_edit", "Edit Note", [], None, "{clip, index, pitch?, start_ticks?, length_ticks?, velocity?}", always, note_edit),
+         cmd!("midi.note_delete", "Delete Notes", [], None, "{clip, indices: [n]}", always, note_delete),
++        cmd!("midi.strum", "Strum chords", [], None, "{clip, indices, ticks, down}", always, strum),
+         cmd!("midi.notes_move", "Move Notes", [], None, "{clip, indices: [n], ticks?: 0, semitones?: 0}", always, notes_move),
+     ]
+@@ -152,4 +153,23 @@ fn notes_move(e: &mut Engine, p: &Value) -> Result<Value> {
+ }
+ 
++fn strum(e: &mut Engine, p: &Value) -> Result<Value> {
++    const CMD: &str = "midi.strum";
++    let id = clip_id(p, CMD)?;
++    let ticks = i64_or(p, "ticks", 24);
++    let down = p.get("down").and_then(Value::as_bool).unwrap_or(false);
++    let seq = seq_mut(e, id, CMD)?;
++    let changes = soundcraft_midi::strum::plan(&seq.notes, &indices(p), ticks, down);
++    if changes.is_empty() {
++        return Err(bad(CMD, "Select a chord with room to stagger its notes"));
++    }
++    for (index, delay) in &changes {
++        let note = &mut seq.notes[*index];
++        note.start += delay;
++        note.length -= delay;
++    }
++    seq.sort();
++    Ok(json!({"moved": changes.len()}))
++}
++
+ #[cfg(test)]
+ mod tests {
+@@ -241,2 +261,31 @@ mod tests {
+     }
+ }
++
++#[cfg(test)]
++mod strum_tests {
++    use super::*;
++    use soundcraft_model::{ChannelFormat, TrackKind};
++
++    #[test]
++    fn strum_orders_only_selected_chords_and_undo_restores_every_note() {
++        let mut e = Engine::default();
++        let t = e.session_mut().add_track(TrackKind::Instrument, ChannelFormat::Stereo, Some("Keys"));
++        let id = e.execute("midi.new_clip", &json!({"track":t.0})).unwrap()["clip"].as_u64().unwrap();
++        for t in [0, 960] {
++            for pitch in [60, 64, 67] {
++                e.execute("midi.note_add", &json!({"clip":id,"pitch":pitch,"start_ticks":t})).unwrap();
++            }
++        }
++        let before = e.execute("midi.notes", &json!({"clip":id})).unwrap();
++        for down in [true, false] {
++            e.execute("midi.strum", &json!({"clip":id,"indices":[0,1,2],"ticks":48,"down":down})).unwrap();
++            let after = e.execute("midi.notes", &json!({"clip":id})).unwrap();
++            assert_eq!(after["notes"][0]["pitch"], if down { 67 } else { 60 });
++            assert_eq!(after["notes"][2]["start"], 96);
++            assert_eq!(after["notes"][2]["length"], 384);
++            assert_eq!(after["notes"][4], before["notes"][4]);
++            assert!(e.undo());
++            assert_eq!(e.execute("midi.notes", &json!({"clip":id})).unwrap(), before);
++        }
++    }
++}
+diff --git a/crates/midi/src/lib.rs b/crates/midi/src/lib.rs
+index f6635c7..c7f6ba1 100644
+--- a/crates/midi/src/lib.rs
++++ b/crates/midi/src/lib.rs
+@@ -13,4 +13,5 @@ mod names;
+ pub mod ops;
+ mod rng;
++pub mod strum;
+ 
+ pub use craft_midi::{
+diff --git a/crates/midi/src/strum.rs b/crates/midi/src/strum.rs
+new file mode 100644
+index 0000000..39c508a
+--- /dev/null
++++ b/crates/midi/src/strum.rs
+@@ -0,0 +1,47 @@
++use crate::Note;
++use std::collections::{BTreeMap, BTreeSet};
++
++/// Delay distinct pitches together, keeping releases fixed and never crossing the next onset.
++pub fn plan(notes: &[Note], selected: &[usize], ticks: i64, down: bool) -> Vec<(usize, i64)> {
++    let selected: BTreeSet<_> = selected.iter().copied().collect();
++    if ticks <= 0 || ticks > 120 || selected.last().is_some_and(|i| *i >= notes.len()) {
++        return vec![];
++    }
++    let mut groups = BTreeMap::<i64, BTreeMap<u8, Vec<usize>>>::new();
++    for (i, n) in notes.iter().enumerate() {
++        let chord = groups.entry(n.start).or_default();
++        if selected.is_empty() || selected.contains(&i) {
++            chord.entry(if down { u8::MAX - n.pitch } else { n.pitch }).or_default().push(i);
++        }
++    }
++    let mut changes = Vec::new();
++    let mut next = i64::MAX;
++    for (start, chord) in groups.into_iter().rev() {
++        let mut gap = ticks;
++        for (rank, voices) in chord.values().enumerate().skip(1) {
++            let room = voices.iter().map(|&i| notes[i].length).min().unwrap_or_default().min(next.saturating_sub(start));
++            gap = gap.min(room.saturating_sub(1) / rank as i64);
++        }
++        if gap > 0 {
++            for (rank, voices) in chord.into_values().enumerate().skip(1) {
++                changes.extend(voices.into_iter().map(|i| (i, gap * rank as i64)));
++            }
++        }
++        next = start;
++    }
++    changes
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    #[test]
++    fn strum_shares_unisons_respects_next_onset_and_skips_short_chords() {
++        let note = |pitch, start, length| Note { pitch, start, length, velocity: 90, release_velocity: 64, channel: 0 };
++        let notes = [note(60, 0, 100), note(64, 0, 100), note(64, 0, 100), note(67, 0, 100), note(72, 9, 1)];
++        assert_eq!(plan(&notes, &[], 20, false), [(1, 4), (2, 4), (3, 8)]);
++        assert!(plan(&notes, &[0, 4], 20, true).is_empty());
++        assert!(plan(&[note(60, 0, 20), note(65, 0, 1)], &[], 24, false).is_empty());
++    }
++}
+diff --git a/crates/ui-egui/src/menus.rs b/crates/ui-egui/src/menus.rs
+index 7be6eea..a499cb4 100644
+--- a/crates/ui-egui/src/menus.rs
++++ b/crates/ui-egui/src/menus.rs
+@@ -314,4 +314,7 @@ pub fn menu_bar(app: &mut SoundApp, ui: &mut egui::Ui) {
+                                     }
+                                 }
++                                if root.path == "Event" && app.ui.show_midi_editor {
++                                    crate::midi_editor::strum::menu(app, ui);
++                                }
+                                 if root.path == "AudioSuite" {
+                                     ui.separator();
+diff --git a/crates/ui-egui/src/panels/midi_editor.rs b/crates/ui-egui/src/panels/midi_editor.rs
+index 4638367..8b6427e 100644
+--- a/crates/ui-egui/src/panels/midi_editor.rs
++++ b/crates/ui-egui/src/panels/midi_editor.rs
+@@ -65,4 +65,6 @@ pub fn target_clip(app: &SoundApp) -> Option<ClipId> {
+ }
+ 
++pub(crate) mod strum;
++
+ fn is_black(p: i32) -> bool {
+     matches!(p.rem_euclid(12), 1 | 3 | 6 | 8 | 10)
+@@ -344,4 +346,6 @@ fn note_pointer(app: &mut SoundApp, ui: &mut Ui, g: &Roll<'_>, cid: ClipId, penc
+     // Interaction.
+     let resp = ui.interact(roll, ui.scope_id().with(("roll", cid.0)), Sense::click_and_drag());
++    resp.context_menu(|ui| strum::menu(app, ui));
++    strum::show(app, ui, cid, sequence);
+     if resp.drag_started()
+         && let Some(p) = resp.interact_pointer_pos()
+diff --git a/crates/ui-egui/src/panels/midi_editor/strum.rs b/crates/ui-egui/src/panels/midi_editor/strum.rs
+new file mode 100644
+index 0000000..ea07ab3
+--- /dev/null
++++ b/crates/ui-egui/src/panels/midi_editor/strum.rs
+@@ -0,0 +1,102 @@
++use super::{ClipId, SoundApp, Ui, json, target_clip};
++use egui::{Color32, Rect, Sense, pos2, vec2};
++
++#[derive(Clone)]
++struct Strum {
++    clip: ClipId,
++    revision: u64,
++    selected: Vec<usize>,
++    ticks: i64,
++    down: bool,
++}
++
++fn key() -> egui::Id {
++    egui::Id::unique("midi.strum")
++}
++
++pub(crate) fn menu(app: &SoundApp, ui: &mut Ui) {
++    let Some(clip) = target_clip(app) else { return };
++    if ui.button("Strum chords…").clicked() {
++        let selected = if app.midi.clip == Some(clip) { app.midi.selected.clone() } else { Vec::new() };
++        ui.ctx().data_mut(|d| d.insert_temp(key(), Strum { clip, revision: app.engine.revision, selected, ticks: 36, down: false }));
++        ui.close();
++    }
++}
++
++pub(super) fn show(app: &mut SoundApp, ui: &Ui, cid: ClipId, seq: &soundcraft_midi::Sequence) {
++    let Some(mut state) = ui.ctx().data_mut(|d| d.get_temp::<Strum>(key())) else { return };
++    let ctx = ui.ctx().clone();
++    ctx.data_mut(|d| d.remove::<Strum>(key()));
++    if crate::framework::escape_pressed(&ctx) || state.clip != cid || state.revision != app.engine.revision {
++        return;
++    }
++    let mut apply = false;
++    let response = egui::Modal::new(key()).frame(egui::Frame::popup(ui.style()).inner_margin(18)).show(&ctx, |ui| {
++        ui.set_width(372.0);
++        ui.heading("Strum chords");
++        ui.weak(if state.selected.is_empty() { "All chords in this clip" } else { "Selected notes only" });
++        ui.add_space(10.0);
++        ui.horizontal(|ui| {
++            ui.selectable_value(&mut state.down, false, "Up · Low to high");
++            ui.selectable_value(&mut state.down, true, "Down · High to low");
++        });
++        ui.add_space(6.0);
++        ui.add(egui::Slider::new(&mut state.ticks, 1..=120).text("ticks per note"));
++        let changes = soundcraft_midi::strum::plan(&seq.notes, &state.selected, state.ticks, state.down);
++        ui.add_space(6.);
++        let (r, _) = ui.allocate_exact_size(vec2(ui.available_width(), 88.0), Sense::hover());
++        let paint = ui.painter();
++        paint.rect_filled(r, 6.0, ui.visuals().extreme_bg_color);
++        if let Some((i, _)) = changes.first() {
++            let start = seq.notes[*i].start;
++            let mut chord: Vec<_> =
++                seq.notes.iter().enumerate().filter(|(i, n)| n.start == start && (state.selected.is_empty() || state.selected.contains(i))).collect();
++            chord.sort_by_key(|(_, n)| n.pitch);
++            let h = (r.height() - 16.0) / chord.len() as f32;
++            let length = chord.iter().map(|(_, n)| n.length).max().unwrap_or(1).max(1);
++            let scale = (r.width() - 28.0) / length as f32;
++            for (row, (i, n)) in chord.iter().enumerate() {
++                let delay = changes.iter().find(|(j, _)| j == i).map_or(0, |(_, d)| *d);
++                let x = r.left() + 14.0;
++                let y = r.bottom() - 8.0 - row as f32 * h;
++                paint.rect_filled(
++                    Rect::from_min_max(pos2(x + delay as f32 * scale, y - h * 0.8), pos2(x + n.length as f32 * scale, y - h * 0.2)),
++                    3.0,
++                    Color32::from_rgb(93, 191, 239),
++                );
++            }
++        } else {
++            paint.text(
++                r.center(),
++                egui::Align2::CENTER_CENTER,
++                "Choose notes that start together.",
++                egui::FontId::proportional(14.0),
++                ui.visuals().text_color(),
++            );
++        }
++        ui.add_space(4.);
++        ui.label(format!("{} notes delayed · Note ends stay fixed", changes.len()));
++        ui.add_space(8.0);
++        ui.horizontal(|ui| {
++            apply = ui
++                .add_enabled(
++                    !changes.is_empty(),
++                    egui::Button::new("Apply strum").fill(ui.visuals().selection.bg_fill).min_size(egui::vec2(112., 28.)),
++                )
++                .clicked();
++            if ui.add(egui::Button::new("Cancel").min_size(egui::vec2(72., 28.))).clicked() {
++                ui.close();
++            }
++        });
++    });
++    if response.should_close() {
++        return;
++    }
++    if apply {
++        if app.run("midi.strum", json!({"clip":cid.0,"indices":state.selected,"ticks":state.ticks,"down":state.down})).is_ok() {
++            app.midi.selected.clear();
++        }
++    } else {
++        ctx.data_mut(|d| d.insert_temp(key(), state));
++    }
++}

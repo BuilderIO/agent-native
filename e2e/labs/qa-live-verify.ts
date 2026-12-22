@@ -11,6 +11,7 @@ import {
 import { readCalendarSettingsFocus } from "./qa-calendar-focus.ts";
 import {
   formatQaEmailLinkFailure,
+  formatQaSetupFailure,
   LABS_QA_ORIGIN,
   labsQaEmailLink,
   QaSignInError,
@@ -20,6 +21,7 @@ import {
   type QaEmailLinkFailureStage,
   type SignInStage,
 } from "./qa-email-link.ts";
+import { normalizeQaTargetRoute } from "./qa-history-navigation.ts";
 import {
   runStep,
   signInThroughUi,
@@ -27,8 +29,14 @@ import {
   type QaStepRuntime,
 } from "./qa-live-steps.ts";
 import {
+  MAIL_SNIPPETS_LAB_KEY,
+  needsMailSnippetsLab,
+  planSnippetsLab,
+} from "./qa-mail-snippets-lab.ts";
+import {
   assertReadOnlyQaTarget,
   allowsReadOnlyQaRequest,
+  resolveReadOnlyQaPath,
 } from "./qa-read-only.ts";
 import { runSharedObject } from "./qa-shared-object.ts";
 import { validateSharedObjectTarget } from "./qa-shared-target.ts";
@@ -278,6 +286,7 @@ async function shot(page: Page, name: string) {
 }
 
 const stepRuntime: QaStepRuntime = {
+  target,
   appBase,
   vars,
   actionReadbacks,
@@ -604,7 +613,7 @@ async function main() {
   let activePage: Page | undefined;
   let sessionId: string | undefined;
   let failure: string | undefined;
-  let setupStage: QaEmailLinkFailureStage = "prepare the QA browser";
+  let setupStage: QaEmailLinkFailureStage = "prepare the QA user";
   let identityVerified = false;
   const cleanups: (() => Promise<void>)[] = [];
   try {
@@ -674,11 +683,46 @@ async function main() {
     await timed(signInLabel, () => signIn(page));
     identityVerified = true;
     signingIn = false;
-    await timed("open app", async () => {
-      await page.goto(`${appBase}${target.path ?? "/"}`, {
-        waitUntil: "domcontentloaded",
-        timeout: 60_000,
+    if (needsMailSnippetsLab(target)) {
+      await timed(`enable lab ${MAIL_SNIPPETS_LAB_KEY}`, async () => {
+        const labStates = readOnlyMode
+          ? {
+              [MAIL_SNIPPETS_LAB_KEY]: {
+                enabled: (
+                  await callAction<Record<string, boolean>>(
+                    page,
+                    "get-labs",
+                    {},
+                    "GET",
+                  )
+                )[MAIL_SNIPPETS_LAB_KEY],
+                source: "read-only",
+              },
+            }
+          : await callAction(page, "get-lab-states", {}, "GET");
+        const plan = planSnippetsLab(labStates, { readOnly: readOnlyMode });
+        if (!plan.enable) return;
+        cleanups.push(async () => {
+          await callAction(page, "set-lab", {
+            key: MAIL_SNIPPETS_LAB_KEY,
+            enabled: plan.restore,
+          });
+        });
+        await callAction(page, "set-lab", {
+          key: MAIL_SNIPPETS_LAB_KEY,
+          enabled: true,
+        });
       });
+    }
+    await timed("open app", async () => {
+      const route = normalizeQaTargetRoute(target.app, target.path ?? "/");
+      await page.goto(
+        `${appBase}${readOnlyMode ? resolveReadOnlyQaPath(target, route) : route}`,
+        {
+          waitUntil: "domcontentloaded",
+          timeout: 60_000,
+        },
+      );
       await page
         .waitForLoadState("networkidle", { timeout: 20_000 })
         .catch(() => undefined);
@@ -753,7 +797,9 @@ async function main() {
     failure =
       emailLinkMode && !identityVerified && !signInFailed
         ? formatQaEmailLinkFailure(setupStage)
-        : detail;
+        : steps.length === 0
+          ? formatQaSetupFailure(setupStage, err)
+          : detail;
     const page = activePage;
     if (page && (!emailLinkMode || identityVerified))
       await shot(page, "failure").catch((shotErr: unknown) => {

@@ -114,9 +114,8 @@ test("editor renders the toolbar and the design iframe content", async ({
   await openFixture(app);
   const page = app.page;
   const toolbar = page.locator("[data-design-bottom-toolbar]");
-  // oracle-change: Rectangle left the toolbar for the Frame options menu, so it is no longer a standalone button.
-  // oracle-change: Ask agent is a toolbar button between Pen and Comment (ENG-14611), so it is listed instead of asserted absent.
-  for (const tool of ["Move", "Frame", "Text", "Pen", "Ask agent", "Comment"]) {
+  // oracle-change: the toolbar holds Move, Pan, Frame, Text, Pen and Comment; Ask agent and shapes are reached by shortcut.
+  for (const tool of ["Move", "Pan", "Frame", "Text", "Pen", "Comment"]) {
     await expect(
       toolbar.getByRole("button", { name: tool, exact: true }),
     ).toBeVisible();
@@ -161,7 +160,14 @@ test("agent rail keeps the shared chat header and chat switcher", async ({
   ).toBeVisible();
   await expect(
     agentPanel.getByRole("button", { name: "Collapse sidebar", exact: true }),
+  ).toHaveCount(0);
+  await agentPanel
+    .getByRole("button", { name: "Agent panel options", exact: true })
+    .click();
+  await expect(
+    page.getByRole("menuitem", { name: "Collapse sidebar" }),
   ).toBeVisible();
+  await page.keyboard.press("Escape");
   for (const removed of ["Chat", "Workspace", "Workspace mode", "Share"]) {
     await expect(
       agentPanel.getByRole("button", { name: removed, exact: true }),
@@ -321,12 +327,10 @@ test("visual-edit route has no top bar and keeps Share, zoom and the mode tabs",
       toolbar.getByRole("button", { name: tab, exact: true }),
     ).toBeVisible();
   }
-  await expect(
-    toolbar.getByRole("button", { name: "Annotate", exact: true }),
-  ).toHaveCount(0);
 });
 
 // oracle-change: the editor top bar is gone; its Share, presence and zoom moved into the 48px column heads and the bottom toolbar, so this now pins those heads.
+// oracle-change: removed absence assertions for Annotate, Add to Context and Shader Fills, labels that no longer exist anywhere in the app
 test("column heads are 48px and keep Share in the right head and zoom in the bottom toolbar", async ({
   app,
 }) => {
@@ -345,10 +349,6 @@ test("column heads are 48px and keep Share in the right head and zoom in the bot
   expect(rightHeadBox.x + rightHeadBox.width).toBeLessThanOrEqual(
     (await page.evaluate(() => innerWidth)) + 1,
   );
-  await expect(
-    page.getByRole("button", { name: "Add to Context" }),
-  ).toHaveCount(0);
-
   const shareBox = must(
     await rightHead
       .getByRole("button", { name: /^share(?: \(.+\))?$/i })
@@ -533,9 +533,6 @@ if (process.env.E2E_SHOW_DESIGN_SECONDARY_LEFT_PANELS === "0") {
       await expect(
         app.page.getByRole("tree", { name: "Layers" }),
       ).toBeVisible();
-      await expect(
-        app.page.getByRole("button", { name: /Shader Fills/ }),
-      ).toHaveCount(0);
     }
   });
 }

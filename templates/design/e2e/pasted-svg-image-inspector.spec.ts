@@ -54,7 +54,8 @@ async function createDesign(app: App, content = HTML) {
   });
   return { designId, screenId };
 }
-test("image border and outline remain separate inside and outside strokes", async ({
+// oracle-change: an HTML element's border and outline are separate Border and Outline sections, with no Inside/Outside position
+test("image border and outline remain separate Border and Outline sections", async ({
   app,
   page,
 }) => {
@@ -67,19 +68,18 @@ test("image border and outline remain separate inside and outside strokes", asyn
     .first()
     .click();
 
-  const stroke = page
-    .getByRole("heading", { name: "Stroke", exact: true })
-    .locator("xpath=ancestor::section");
-  const positions = stroke.getByRole("combobox");
-  const weights = stroke.locator('input[aria-label="Weight"]');
-  await expect(positions).toHaveCount(2);
-  await expect(positions.nth(0)).toHaveText("Inside");
-  await expect(positions.nth(1)).toHaveText("Outside");
-  await expect(weights).toHaveCount(2);
-  await expect(weights.nth(0)).toHaveValue("9");
-  await expect(weights.nth(1)).toHaveValue("9");
+  const section = (name: "Border" | "Outline") =>
+    page
+      .getByRole("heading", { name, exact: true })
+      .locator("xpath=ancestor::section[1]");
+  const widths = (name: "Border" | "Outline") =>
+    section(name).locator('input[aria-label="Width"]');
+  await expect(widths("Border")).toHaveCount(1);
+  await expect(widths("Border")).toHaveValue("9");
+  await expect(widths("Outline")).toHaveCount(1);
+  await expect(widths("Outline")).toHaveValue("9");
 
-  await stroke.getByRole("button", { name: "Remove layer" }).first().click();
+  await section("Border").getByRole("button", { name: "Remove layer" }).click();
   const image = designFrame(page, screenId).locator(
     '[data-agent-native-node-id="dual-stroke"]',
   );
@@ -99,14 +99,8 @@ test("image border and outline remain separate inside and outside strokes", asyn
     .filter({ hasText: "Dual stroke image" })
     .first()
     .click();
-  const reloadedStroke = page
-    .getByRole("heading", { name: "Stroke", exact: true })
-    .locator("xpath=ancestor::section");
-  await expect(reloadedStroke.getByRole("combobox")).toHaveCount(1);
-  await expect(reloadedStroke.getByRole("combobox")).toHaveText("Outside");
-  await expect(
-    reloadedStroke.locator('input[aria-label="Weight"]'),
-  ).toHaveValue("9");
+  await expect(widths("Outline")).toHaveValue("9");
+  await expect(widths("Border")).toHaveCount(0);
 });
 
 async function createSecondScreen(page: Page, designId: string) {

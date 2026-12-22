@@ -6,6 +6,11 @@ import { type Locator, type Page } from "@playwright/test";
 import { e2eBaseURL } from "./base-url";
 import { appPath, cdpScreenshot, expandAllLayers, gotoEditor } from "./helpers";
 import { expect, test } from "./rails";
+import {
+  STUDIO_CARD,
+  assertStudioInspector,
+  resizeInspector,
+} from "./studio-inspector";
 
 const CHROME_FIXTURE = `<!doctype html>
 <html lang="en">
@@ -56,7 +61,8 @@ const APP_GEOMETRY_CONTRACT = {
   autoLayoutSectionPadding: 16,
   autoLayoutSectionEndPadding: 8,
   autoLayoutPairGutter: 8,
-  sizingMenuItemMinHeight: 24,
+  // oracle-change: sizing modes are small token-list rows (20px), not 24px menu items
+  sizingMenuItemMinHeight: 20,
   sizingMenuItemMaxHeight: 32,
 } as const;
 
@@ -248,7 +254,10 @@ async function assertLayersChrome(page: Page): Promise<void> {
 async function assertAutoLayoutGeometry(page: Page): Promise<void> {
   const section = page
     .locator("[data-design-inspector-section]")
-    .filter({ has: page.getByRole("heading", { name: "Auto layout" }) })
+    // oracle-change: the Auto layout section became the Layout section
+    .filter({
+      has: page.getByRole("heading", { name: "Layout", exact: true }),
+    })
     .first();
   await expect(section).toBeVisible();
   // oracle-change: the inspector section is a design system part that owns the side and bottom padding on the section element and no longer exposes data-design-inspector-section-header, -content, or data-inspector-layout hooks.
@@ -275,9 +284,14 @@ async function assertAutoLayoutGeometry(page: Page): Promise<void> {
   );
 
   // oracle-change: the paired fields are a plain inspector-grid whose gutter is column-gap, not a middle grid track.
-  const pair = section.locator(".inspector-grid").nth(2);
+  // oracle-change: the paired W and H fields are the grid row holding the W field
+  const pair = section
+    .locator(".inspector-grid")
+    .filter({ has: page.getByRole("combobox", { name: "W size in pixels" }) })
+    .first();
   const cells = pair.locator(":scope > .min-w-0");
-  await expect(cells).toHaveCount(2);
+  // oracle-change: the W and H row also holds the aspect lock cell, so the pair is its first two cells
+  await expect(cells).toHaveCount(3);
   const pairGeometry = await readGeometry(pair, [
     "grid-template-columns",
     "column-gap",
@@ -302,14 +316,15 @@ async function assertAutoLayoutGeometry(page: Page): Promise<void> {
     pairGeometry.x + pairGeometry.width + 1,
   );
 
-  const widthTrigger = page.getByRole("button", { name: /^W / }).first();
+  // oracle-change: W is a token field; clicking it opens its list, whose Hug contents and Fill container rows replace the sizing menu
+  const widthTrigger = page.getByRole("combobox", { name: "W size in pixels" });
   await widthTrigger.click();
-  const hug = page.locator('[data-design-sizing-menu-item="Hug contents"]');
-  const fill = page.locator('[data-design-sizing-menu-item="Fill container"]');
-  await expect(hug).toBeVisible();
-  await expect(fill).toBeVisible();
+  const hug = page.locator('[data-property-token-option="mode-hug"]');
+  const fill = page.locator('[data-property-token-option="mode-fill"]');
+  await expect(hug).toHaveText("Hug contents");
+  await expect(fill).toHaveText("Fill container");
   await hug.evaluate(async (item) => {
-    const menu = item.closest<HTMLElement>('[role="menu"]');
+    const menu = item.closest<HTMLElement>('[role="listbox"]');
     await Promise.all(
       menu?.getAnimations().map((animation) => animation.finished) ?? [],
     );
@@ -362,13 +377,12 @@ async function assertLayersInteractions(page: Page): Promise<void> {
   await page.keyboard.press("Escape");
   await expect(input).toBeHidden();
 
-  // oracle-change: screens are now Pages in the file panel (add-page menu, page buttons), disclosure state lives on the treeitem's aria-expanded, and Collapse all moved into the filter menu.
+  // oracle-change: screens are now Pages in the file panel (add-page button creates an empty page, page buttons), disclosure state lives on the treeitem's aria-expanded, and Collapse all moved into the filter menu.
   const screenRows = page.locator(".design-file-panel-page");
   await expect(screenRows).toHaveCount(1);
   const addScreen = page.locator('[data-layers-panel-action="add-page"]');
   await expect(addScreen).toBeEnabled();
   await addScreen.click();
-  await page.getByRole("menuitem", { name: "Blank page", exact: true }).click();
   await expect.poll(() => screenRows.count(), { timeout: 15_000 }).toBe(2);
   await screenRows.first().click();
 
@@ -403,13 +417,13 @@ async function chooseWidthMode(
   page: Page,
   label: "Hug contents" | "Fill container",
 ): Promise<void> {
-  const widthTrigger = page.getByRole("button", { name: /^W / }).first();
+  // oracle-change: W is a token field whose list holds the sizing modes and whose text shows the chosen mode
+  const widthTrigger = page.getByRole("combobox", { name: "W size in pixels" });
   await widthTrigger.click();
-  await page.locator(`[data-design-sizing-menu-item="${label}"]`).click();
+  const mode = label === "Hug contents" ? "hug" : "fill";
+  await page.locator(`[data-property-token-option="mode-${mode}"]`).click();
   const triggerMode = label === "Hug contents" ? "Hug" : "Fill";
-  await expect(widthTrigger).toHaveAccessibleName(
-    new RegExp(`^W .* ${triggerMode}$`),
-  );
+  await expect(widthTrigger).toHaveValue(triggerMode);
 }
 
 async function assertEmptyLayersState(page: Page): Promise<void> {
@@ -479,10 +493,16 @@ test("keeps Design chrome geometry stable at compact and wide inspector widths",
   await assertAutoLayoutGeometry(page);
   await chooseWidthMode(page, "Hug contents");
   await reopenAutoCard(page, designId);
-  await expect(page.getByRole("button", { name: /^W .* Hug$/ })).toBeVisible();
+  // oracle-change: the W field's text shows the Hug mode
+  await expect(
+    page.getByRole("combobox", { name: "W size in pixels" }),
+  ).toHaveValue("Hug");
   await chooseWidthMode(page, "Fill container");
   await reopenAutoCard(page, designId);
-  await expect(page.getByRole("button", { name: /^W .* Fill$/ })).toBeVisible();
+  // oracle-change: the W field's text shows the Fill mode
+  await expect(
+    page.getByRole("combobox", { name: "W size in pixels" }),
+  ).toHaveValue("Fill");
   await assertEmptyLayersState(page);
 
   await reopenAutoCard(page, designId);
@@ -490,13 +510,9 @@ test("keeps Design chrome geometry stable at compact and wide inspector widths",
   await assertLayersChrome(page);
   await cdpScreenshot(page, COMPACT_SCREENSHOT);
 
-  const separator = page.locator(
-    '[data-design-chrome-region="right-panel"] > [role="separator"]',
-  );
   const rightPanel = page
     .locator('[data-design-chrome-region="right-panel"]')
     .first();
-  const separatorGeometry = await readGeometry(separator);
   const currentPanelGeometry = await readGeometry(rightPanel);
   const rightHeadGeometry = await readGeometry(
     page.locator('[data-design-chrome-region="right-toolbar"]').first(),
@@ -520,26 +536,24 @@ test("keeps Design chrome geometry stable at compact and wide inspector widths",
     currentPanelGeometry.x + currentPanelGeometry.width,
     0,
   );
-  const targetPanelWidth = 320;
-  const dragStartX = separatorGeometry.x + separatorGeometry.width / 2;
-  await page.mouse.move(
-    dragStartX,
-    separatorGeometry.y + separatorGeometry.height / 2,
-  );
-  await page.mouse.down();
-  await page.mouse.move(
-    dragStartX - (targetPanelWidth - currentPanelGeometry.width),
-    separatorGeometry.y + separatorGeometry.height / 2,
-    { steps: 8 },
-  );
-  await page.mouse.up();
-  await expect
-    .poll(async () => (await readGeometry(rightPanel, ["width"])).styles.width)
-    .toBe(`${targetPanelWidth}px`);
+  await resizeInspector(page, rightPanel, 320);
 
   await assertInspectorHeader(page);
   await assertLayersChrome(page);
   await assertAutoLayoutGeometry(page);
   await cdpScreenshot(page, WIDE_SCREENSHOT);
   await assertLeftPanelWidth(page);
+});
+
+test("Studio grid keeps position and min/max values aligned as the inspector resizes", async ({
+  app,
+  page,
+}) => {
+  await app.open(await app.seed(STUDIO_CARD));
+  await expandAllLayers(page);
+  await selectLayer(page, "Grid card");
+  await expect(
+    page.getByRole("combobox", { name: "W size in pixels" }),
+  ).toHaveValue("320");
+  await assertStudioInspector(page);
 });

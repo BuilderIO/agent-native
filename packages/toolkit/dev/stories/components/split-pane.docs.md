@@ -3,14 +3,18 @@ Split Pane lets people resize two neighboring regions, such as an outline and a 
 ```tsx
 import { SplitPane } from "@agent-native/toolkit/ui/base-ui/split-pane";
 
-<SplitPane
-  label="Outline width"
-  defaultSize={240}
-  minSize={120}
-  pane={<nav aria-label="Outline">Pages</nav>}
->
-  Document
-</SplitPane>;
+export function Example() {
+  return (
+    <SplitPane
+      label="Outline width"
+      defaultSize={240}
+      minSize={120}
+      pane={<nav aria-label="Outline">Pages</nav>}
+    >
+      Document
+    </SplitPane>
+  );
+}
 ```
 
 Set `defaultSize` for an initial width, or pass `size` and update it on commit to control the pane. Use `minContentSize` to reserve space for the neighboring region. Changing the size limits or supplying a new controlled size during a drag cancels the gesture at the rendered size. A host can echo the current preview without interrupting the drag.
@@ -28,6 +32,8 @@ Set `disabled` to lock the divider while keeping both panes interactive. A drag 
 | Home / End                  | Use the smallest or largest size       |
 | Enter                       | Collapse or restore a collapsible pane |
 | Escape                      | Cancel a drag                          |
+
+For a custom layout that owns pointer capture, use `getSplitPaneKeyAction(event, orientation)` from the same module. Pass the separator’s ARIA orientation. It returns `-1` for left or up, `1` for right or down, `"min"` for Home and `"max"` for End. A `null` result leaves the key to the browser or input method. Apply your own step and growth direction, and prevent default only when handling the action.
 
 Give the separator a label that identifies the pane. Use `separatorRef` to return focus when an external control hides the pane.
 

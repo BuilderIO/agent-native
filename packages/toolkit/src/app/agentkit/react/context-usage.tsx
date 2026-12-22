@@ -5,24 +5,28 @@ import {
 } from "@tabler/icons-react";
 import { useId, useState, type CSSProperties, type ReactNode } from "react";
 
-import { COMPOSER_POPOVER_SURFACE_CLASS } from "../../../composer/popover-surface.js";
 import {
   fallbackContextTranslate,
   type ContextTranslate,
 } from "../../../context-ui/types.js";
-import { Button } from "../../../ui/button.js";
+import { Button, IconButton } from "../../../ui/base-ui/button.js";
 import {
   Popover,
-  PopoverContent,
+  PopoverPopup,
   PopoverTrigger,
-} from "../../../ui/popover.js";
+} from "../../../ui/base-ui/popover.js";
+import {
+  Table,
+  TableBody,
+  TableRow,
+  TableCell,
+} from "../../../ui/base-ui/table.js";
 import {
   Tooltip,
-  TooltipContent,
+  TooltipPopup,
   TooltipProvider,
   TooltipTrigger,
-} from "../../../ui/tooltip.js";
-import { Spinner } from "./controls.js";
+} from "../../../ui/base-ui/tooltip.js";
 
 export const CONTEXT_USAGE_WARNING_FRACTION = 0.8;
 
@@ -98,7 +102,7 @@ function ContextRing({
         cy="10"
         r={CONTEXT_RING_RADIUS}
         fill="none"
-        strokeWidth="3"
+        strokeWidth="2.5"
         className="agentkit-context-ring-track"
         data-context-ring-track=""
       />
@@ -107,7 +111,7 @@ function ContextRing({
         cy="10"
         r={CONTEXT_RING_RADIUS}
         fill="none"
-        strokeWidth="3"
+        strokeWidth="2.5"
         strokeLinecap="butt"
         strokeDasharray={CONTEXT_RING_CIRCUMFERENCE}
         strokeDashoffset={contextRingDashOffset(fraction)}
@@ -142,36 +146,43 @@ export function ContextUsageRing({
     percent: contextUsagePercent(usedTokens, windowTokens),
   });
   return (
-    <TooltipProvider delayDuration={200}>
+    <TooltipProvider delay={200}>
       <Popover open={open} onOpenChange={onOpenChange}>
         <Tooltip>
-          <TooltipTrigger asChild>
-            <PopoverTrigger asChild>
-              <button
-                type="button"
-                aria-label={label}
-                data-agent-composer-slot="context-ring"
-                data-warning={warning ? "true" : undefined}
-                data-state={open ? "open" : "closed"}
-                className="agentkit-context-ring-trigger"
-              >
-                <ContextRing fraction={fraction} warning={warning} />
-              </button>
-            </PopoverTrigger>
-          </TooltipTrigger>
-          <TooltipContent>{label}</TooltipContent>
+          <TooltipTrigger
+            render={
+              <PopoverTrigger
+                render={
+                  <IconButton
+                    type="button"
+                    variant="ghost"
+                    color="gray"
+                    size="md"
+                    aria-label={label}
+                    data-agent-composer-slot="context-ring"
+                    data-warning={warning ? "true" : undefined}
+                    className="agentkit-context-ring-trigger"
+                  >
+                    <ContextRing fraction={fraction} warning={warning} />
+                  </IconButton>
+                }
+              />
+            }
+          />
+          <TooltipPopup>{label}</TooltipPopup>
         </Tooltip>
-        <PopoverContent
+        <PopoverPopup
           side="top"
           align="end"
           sideOffset={6}
           collisionPadding={8}
           data-agent-native-composer-popover="true"
           // Portaled outside the chat, so it needs `agentkit-tokens` itself.
-          className={`agentkit-tokens w-[min(calc(100vw-2rem),22rem)] ${COMPOSER_POPOVER_SURFACE_CLASS}`}
+          className="agentkit-tokens"
+          width="min(calc(100vw - 2rem),22rem)"
         >
           {children}
-        </PopoverContent>
+        </PopoverPopup>
       </Popover>
     </TooltipProvider>
   );
@@ -229,11 +240,12 @@ export function ContextUsagePanel({
             percent,
           })}
         </span>
-        <Button
+        <IconButton
           type="button"
           variant="ghost"
-          size="icon-xs"
-          className="agentkit-context-usage-toggle rounded-[var(--agent-kit-radius-xs,0.25rem)]"
+          size="sm"
+          color="gray"
+          className="agentkit-context-usage-toggle"
           aria-label={breakdownLabel}
           aria-expanded={expanded}
           aria-controls={breakdownId}
@@ -244,7 +256,7 @@ export function ContextUsagePanel({
           ) : (
             <IconChevronRight aria-hidden="true" className="agentkit-icon" />
           )}
-        </Button>
+        </IconButton>
       </div>
       <div
         role="img"
@@ -275,29 +287,39 @@ export function ContextUsagePanel({
         className="agentkit-context-usage-breakdown"
         data-context-usage-breakdown=""
       >
-        <table>
-          <tbody>
+        <Table dividers="none">
+          <TableBody>
             {rows.map((row) => (
-              <tr key={row.kind} data-context-usage-row={row.kind}>
-                <td>
-                  <span
-                    aria-hidden="true"
-                    data-context-usage-swatch=""
-                    className={
-                      row.colorClass
-                        ? `agentkit-context-usage-swatch ${row.colorClass}`
-                        : "agentkit-context-usage-swatch"
-                    }
-                    style={segmentStyle(row)}
-                  />
-                </td>
-                <td>{row.label}</td>
-                <td>{formatContextWindowTokens(row.tokens)}</td>
-                <td>{formatWindowShare(row.tokens, windowTokens)}</td>
-              </tr>
+              <TableRow
+                align="center"
+                key={row.kind}
+                data-context-usage-row={row.kind}
+              >
+                <TableCell>
+                  <span className="flex items-center gap-2">
+                    <span
+                      aria-hidden="true"
+                      data-context-usage-swatch=""
+                      className={
+                        row.colorClass
+                          ? `agentkit-context-usage-swatch ${row.colorClass}`
+                          : "agentkit-context-usage-swatch"
+                      }
+                      style={segmentStyle(row)}
+                    />
+                    {row.label}
+                  </span>
+                </TableCell>
+                <TableCell justify="end" className="tabular-nums text-fg-muted">
+                  {formatContextWindowTokens(row.tokens)}
+                </TableCell>
+                <TableCell justify="end" className="tabular-nums">
+                  {formatWindowShare(row.tokens, windowTokens)}
+                </TableCell>
+              </TableRow>
             ))}
-          </tbody>
-        </table>
+          </TableBody>
+        </Table>
       </div>
       {tokensUntilAutoCompact !== undefined ? (
         <p
@@ -333,15 +355,11 @@ export function ContextUsagePanel({
           <Button
             type="button"
             variant="outline"
-            size="xs"
-            className="rounded-[var(--agent-kit-radius-xs,0.25rem)]"
-            disabled={compact.state === "running"}
-            aria-busy={compact.state === "running" || undefined}
+            size="sm"
+            color="gray"
+            loading={compact.state === "running"}
             onClick={onCompact}
           >
-            {compact.state === "running" ? (
-              <Spinner className="size-3" />
-            ) : null}
             {translate("agentChat.contextRing.compactNow", {
               defaultValue: "Compact now",
             })}

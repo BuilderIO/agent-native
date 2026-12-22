@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "super-productivity-quick-capture",
+  "app": "super-productivity",
+  "title": "Quick capture",
+  "description": "Type a task, date, #project and duration in one line. Press Enter to save.",
+  "summary": "Type a task, date, #project and duration in one line. Press Enter to save.",
+  "base": "6b023e11b87c2e5087950ac203eea941e4d79ade",
+  "version": 1,
+  "defaultOn": false,
+  "icon": "assets/icon.svg",
+  "promoTile": "assets/preview-1.webp",
+  "screenshots": ["assets/preview-1.webp", "assets/preview-2.webp"],
+  "author": "Steve Sewell",
+  "kind": "source",
+  "metadata": {
+    "intent": "Open Quick capture from the header or Ctrl or Command + Shift + N. Preview dates, projects and estimates while typing. Save with Enter and offer Undo."
+  }
+}

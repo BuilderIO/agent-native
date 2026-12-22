@@ -9,7 +9,7 @@ import {
   TooltipPopup,
   TooltipTrigger,
 } from "@agent-native/toolkit/ui/base-ui/tooltip";
-import { IconExternalLink, IconRefresh } from "@tabler/icons-react";
+import { ExternalLinkIcon, ReloadIcon } from "@radix-ui/react-icons";
 
 import { cn } from "@/lib/utils";
 import type { UrlScreen } from "@/pages/design-editor/derive/url-screen";
@@ -57,7 +57,7 @@ export function UrlScreenControls({
           label={t("designEditor.responsiveInteract.reload")}
           onClick={onReload}
         >
-          <IconRefresh />
+          <ReloadIcon />
         </TopBarIconAction>
         <Tooltip>
           {screen.openUrl ? (
@@ -74,7 +74,7 @@ export function UrlScreenControls({
                 />
               }
             >
-              <IconExternalLink />
+              <ExternalLinkIcon />
             </TooltipTrigger>
           ) : (
             <TooltipTrigger
@@ -88,7 +88,7 @@ export function UrlScreenControls({
                 className={TOP_BAR_ICON_BUTTON_CLASS}
                 color="gray"
               >
-                <IconExternalLink />
+                <ExternalLinkIcon />
               </IconButton>
             </TooltipTrigger>
           )}

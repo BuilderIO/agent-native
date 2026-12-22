@@ -430,9 +430,7 @@ describe("DispatchControlPlane", () => {
     ];
     expect(onboardingMenus).toHaveLength(1);
     await act(async () => {
-      onboardingMenus[0]?.dispatchEvent(
-        new MouseEvent("pointerdown", { bubbles: true, button: 0 }),
-      );
+      onboardingMenus[0]?.click();
     });
     const onboardingNewTabLink = document.querySelector<HTMLAnchorElement>(
       'a[href="/onboarding/home"][target="_blank"]',

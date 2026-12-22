@@ -160,6 +160,7 @@ export function DesignPropertySection({
 export {
   DesignSelectionProperties,
   type DesignSelectionPropertiesProps,
+  type DesignSelectionLabels,
   type DesignLayerGeometry,
   type DesignLayerIdentity,
 } from "./design-selection-properties.js";

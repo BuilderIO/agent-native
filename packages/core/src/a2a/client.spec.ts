@@ -565,6 +565,105 @@ describe("A2AClient", () => {
     expect(taskReads).toBe(1);
   });
 
+  it("notifies onUpdate with the submitted task before polling", async () => {
+    const updates: Array<{ id: string; state: string }> = [];
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (_url: string, init?: RequestInit) => {
+        if (init?.method !== "POST") {
+          return new Response("not found", { status: 404 });
+        }
+        const body = JSON.parse(String(init.body));
+        if (body.method === "message/send") {
+          return workingResponse(body, "task-submitted");
+        }
+        return completedResponse(body, "done");
+      }),
+    );
+
+    await expect(
+      callAgent("https://agent.test", "hello", {
+        timeoutMs: 1_000,
+        pollIntervalMs: 1,
+        onUpdate: (task) =>
+          updates.push({ id: task.id, state: task.status.state }),
+      }),
+    ).resolves.toBe("done");
+    expect(updates[0]).toEqual({ id: "task-submitted", state: "working" });
+    expect(updates.length).toBeGreaterThanOrEqual(2);
+  });
+
+  it("notifies onUpdate once for a task already terminal at submission", async () => {
+    const updates: Array<{ id: string; state: string }> = [];
+    const fetchMock = vi.fn(async (_url: string, init?: RequestInit) => {
+      if (init?.method !== "POST") {
+        return new Response("not found", { status: 404 });
+      }
+      return completedResponse(JSON.parse(String(init.body)), "instant");
+    });
+    vi.stubGlobal("fetch", fetchMock);
+
+    await expect(
+      callAgent("https://agent.test", "hello", {
+        onUpdate: (task) =>
+          updates.push({ id: task.id, state: task.status.state }),
+      }),
+    ).resolves.toBe("instant");
+    expect(updates).toEqual([{ id: "task-ok", state: "completed" }]);
+    expect(
+      fetchMock.mock.calls.filter(
+        ([, init]) =>
+          init?.method === "POST" && /tasks\/get/.test(String(init.body)),
+      ),
+    ).toHaveLength(0);
+  });
+
+  it("notifies onUpdate with the task from the synchronous send branch", async () => {
+    const updates: Array<{ id: string; state: string }> = [];
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (_url: string, init?: RequestInit) => {
+        if (init?.method !== "POST") {
+          return new Response("not found", { status: 404 });
+        }
+        return completedResponse(JSON.parse(String(init.body)), "sync done");
+      }),
+    );
+
+    await expect(
+      callAgent("https://agent.test", "hello", {
+        async: false,
+        onUpdate: (task) =>
+          updates.push({ id: task.id, state: task.status.state }),
+      }),
+    ).resolves.toBe("sync done");
+    expect(updates).toEqual([{ id: "task-ok", state: "completed" }]);
+  });
+
+  it("still notifies the submitted task id when polling times out", async () => {
+    const updates: string[] = [];
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (_url: string, init?: RequestInit) => {
+        if (init?.method !== "POST") {
+          return new Response("not found", { status: 404 });
+        }
+        const body = JSON.parse(String(init.body));
+        return workingResponse(body, "task-timeout-update");
+      }),
+    );
+
+    await expect(
+      callAgent("https://agent.test", "hello", {
+        timeoutMs: 30,
+        pollIntervalMs: 1,
+        returnRecoverableArtifactsOnTimeout: false,
+        onUpdate: (task) => updates.push(task.id),
+      }),
+    ).rejects.toBeInstanceOf(A2ATaskTimeoutError);
+    expect(updates[0]).toBe("task-timeout-update");
+  });
+
   it("bounds a hung task-status request by the overall poll deadline", async () => {
     vi.useFakeTimers();
     const fetchMock = vi.fn(
@@ -1656,6 +1755,51 @@ describe("A2AClient", () => {
     await assertion;
   });
 
+  it("signs the channel requester only from a verified Slack sender", async () => {
+    process.env.A2A_SECRET = "global-a2a-secret";
+    const decode = async (token: string) =>
+      (
+        await jose.jwtVerify(
+          token,
+          new TextEncoder().encode("global-a2a-secret"),
+        )
+      ).payload;
+    const forged = { extraClaims: { channel_requester: "ceo@builder.io" } };
+
+    const outside = await signA2AToken(
+      "integration@slack",
+      "builder.io",
+      undefined,
+      forged,
+    );
+    expect(await decode(outside)).not.toHaveProperty("channel_requester");
+
+    const inside = await runWithRequestContext(
+      {
+        userEmail: "integration@slack",
+        orgId: "org-builder",
+        integration: {
+          taskId: "task-1",
+          principalType: "service",
+          incoming: {
+            platform: "slack",
+            externalThreadId: "C1:1.0",
+            text: "add a row",
+            senderEmail: "Alice@Builder.io",
+            senderVerified: true,
+            actorTrust: { memberType: "member", verified: true },
+            platformContext: {},
+          },
+        },
+      },
+      () => signA2AToken("integration@slack", "builder.io", undefined, forged),
+    );
+    expect(await decode(inside)).toMatchObject({
+      sub: "integration@slack",
+      channel_requester: "alice@builder.io",
+    });
+  });
+
   it("can prefer the shared global A2A secret before an org secret", async () => {
     process.env.A2A_SECRET = "global-a2a-secret";
 
@@ -1738,6 +1882,9 @@ describe("A2AClient", () => {
     expect(payload.exp! - payload.iat!).toBeLessThanOrEqual(5 * 60);
     expect(payload).not.toHaveProperty("email");
     expect(payload).not.toHaveProperty("org_id");
+    expect(payload).not.toHaveProperty(
+      "agent_native_mcp_credential_issued_at_ms",
+    );
   });
 
   it("signs an organization-id-only token with the shared A2A secret", async () => {

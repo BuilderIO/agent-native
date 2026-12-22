@@ -490,8 +490,7 @@ jobs:
           (inputs.migration_only ||
           (inputs.target == 'production' &&
           steps.target.outputs.source_template == '@agent-native/docs' &&
-          inputs.deploy && inputs.deploy_mode == 'production' &&
-          inputs.caller != 'docs')) &&
+          inputs.deploy && inputs.deploy_mode == 'production')) &&
           !(inputs.target == 'production' &&
           steps.target.outputs.source_template == 'mail')
         run: pnpm install --frozen-lockfile
@@ -502,8 +501,7 @@ jobs:
           inputs.target == 'production' &&
           steps.target.outputs.source_template == '@agent-native/docs' &&
           (inputs.migration_only ||
-          (inputs.deploy && inputs.deploy_mode == 'production' &&
-          inputs.caller != 'docs'))
+          (inputs.deploy && inputs.deploy_mode == 'production'))
         uses: ./.docs-freshness-action/.github/actions/docs-source-freshness
         with:
           source-ref: ${{ steps.source.outputs.source_ref }}
@@ -512,12 +510,12 @@ jobs:
           netlify-auth-token: ${{ secrets.NETLIFY_AUTH_TOKEN }}
 
       - name: Run the release migration from the Netlify environment
+        id: release_migration
         if: >-
           (inputs.migration_only ||
           (inputs.target == 'production' &&
           steps.target.outputs.source_template == '@agent-native/docs' &&
-          inputs.deploy && inputs.deploy_mode == 'production' &&
-          inputs.caller != 'docs')) &&
+          inputs.deploy && inputs.deploy_mode == 'production')) &&
           !(inputs.target == 'production' &&
           steps.target.outputs.source_template == 'mail') &&
           (inputs.target != 'production' ||
@@ -557,9 +555,19 @@ jobs:
           echo "::error::Release migration failed after 3 attempts."
           exit 1
 
+      - name: Require a successful migration before building production docs
+        if: >-
+          inputs.target == 'production' && inputs.site == 'fw' &&
+          inputs.deploy && inputs.deploy_mode == 'production' &&
+          steps.release_migration.outcome != 'success'
+        run: |
+          echo "::error::The production docs migration did not run."
+          exit 1
+
       - name: Build with the Netlify project configuration
         if: inputs.migration_only != true && inputs.artifact_download != true
         env:
+          AGENT_NATIVE_DOCS_WORKSPACE_SHA: ${{ inputs.target == 'production' && inputs.site == 'fw' && steps.release_migration.outcome == 'success' && steps.source.outputs.source_ref || '' }}
           BUILD_CONTEXT: ${{ inputs.build_context }}
           BUILD_BRANCH: ${{ inputs.target == 'beta' && inputs.build_context == 'branch-deploy' && 'main' || '' }}
           ARTIFACT_DOWNLOAD: ${{ inputs.artifact_download }}
@@ -1241,6 +1249,7 @@ jobs:
           (steps.docs_pre_unlock_freshness.outcome == 'success' &&
           steps.docs_pre_unlock_freshness.outputs.current == 'true'))
         env:
+          DOCS_PRODUCTION: ${{ inputs.target == 'production' && inputs.site == 'fw' }}
           NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
           NETLIFY_SITE_ID: ${{ steps.target.outputs.site_id }}
           TARGET: ${{ inputs.target }}
@@ -1346,9 +1355,12 @@ jobs:
           async function drainPendingDeploys(publishedId, preexistingDeployIds) {
             const deadline = Date.now() + 5 * 60 * 1000;
             const states = [...ACTIVE_PRODUCTION_DEPLOY_STATES, "ready"];
+            const cancellationStates = process.env.DOCS_PRODUCTION === "true"
+              ? ACTIVE_PRODUCTION_DEPLOY_STATES
+              : states;
             while (Date.now() < deadline) {
               let pending = pendingProductionDeploys(
-                await listDeploys("Netlify pending production deploy lookup", states),
+                await listDeploys("Netlify pending production deploy lookup", cancellationStates),
                 publishedId,
                 preexistingDeployIds,
               );
@@ -3113,6 +3125,30 @@ jobs:
           });
           NODE
 
+      # The purge above leaves the Store pages to be rendered for whoever opens
+      # them first, about a second. Open them here so visitors get cached copies.
+      - name: Render the Store pages into the CDN cache
+        if: >-
+          inputs.target == 'production' && inputs.deploy &&
+          steps.deploy.outputs.deploy_id != '' &&
+          inputs.deploy_mode == 'production' &&
+          steps.target.outputs.source_template == '@agent-native/docs'
+        continue-on-error: true
+        timeout-minutes: 3
+        env:
+          HOST: ${{ steps.target.outputs.host }}
+        run: |
+          set -euo pipefail
+          locales=("" ar-sa/ de-de/ es-es/ fr-fr/ hi-in/ ja-jp/ ko-kr/ pt-br/ zh-cn/ zh-tw/)
+          for locale in "${locales[@]}"; do
+            for page in apps/ apps/mods/; do
+              curl --fail --silent --show-error --max-time 30 --output /dev/null \
+                --write-out "%{http_code} %{time_starttransfer}s ${locale}${page}\n" \
+                "https://${HOST}/${locale}${page}" ||
+                echo "::warning::Could not cache /${locale}${page} after the deploy."
+            done
+          done
+
       - name: Verify the deployed site still caches a miss
         if: >-
           inputs.deploy && steps.deploy.outputs.deploy_id != '' &&
@@ -3132,6 +3168,7 @@ jobs:
           NETLIFY_SITE_ID: ${{ steps.target.outputs.site_id }}
           baselineDeployId: ${{ steps.previous.outputs.published_deploy_id }}
           baselineWasLocked: ${{ steps.unlock.outputs.was_locked }}
+          baselineCaptureOutcome: ${{ steps.previous.outcome }}
         run: |
           set -euo pipefail
           node --experimental-strip-types <<'NODE'
@@ -3158,6 +3195,20 @@ jobs:
               );
               const currentId = site.published_deploy?.id || "";
               if (!currentId) {
+                if (
+                  !originalId &&
+                  process.env.baselineCaptureOutcome === "success"
+                ) {
+                  console.log(
+                    "Netlify beta site has no published deploy and no rollback baseline; nothing to pin.",
+                  );
+                  return;
+                }
+                if (!originalId) {
+                  throw new Error(
+                    "Netlify beta failure cleanup cannot confirm whether a rollback baseline exists.",
+                  );
+                }
                 throw new Error("Netlify beta failure cleanup found no published deploy to pin.");
               }
               if (currentId === originalId && !originalWasLocked) {
@@ -3202,6 +3253,7 @@ jobs:
           inputs.deploy_mode == 'production' &&
           steps.deploy.outputs.deploy_id != '' && success()
         env:
+          DOCS_PRODUCTION: ${{ inputs.target == 'production' && inputs.site == 'fw' }}
           DEPLOY_ID: ${{ steps.deploy.outputs.deploy_id }}
           NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
           NETLIFY_SITE_ID: ${{ steps.target.outputs.site_id }}
@@ -3238,7 +3290,9 @@ jobs:
             );
           }
           const deployUrl = `${api}/deploys/${process.env.DEPLOY_ID}`;
-          const deploy = await readJson(await request(deployUrl), "Netlify deploy lock lookup");
+          const deploy = process.env.DOCS_PRODUCTION === "true" && site.published_deploy.locked === false
+            ? site.published_deploy
+            : await readJson(await request(deployUrl), "Netlify deploy lock lookup");
           if (deploy.locked !== true) {
             await readJson(
               await request(`${deployUrl}/lock`, { method: "POST" }),

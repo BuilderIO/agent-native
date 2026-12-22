@@ -112,6 +112,7 @@ export function serializeRuntimeLayerSnapshot(
     var runtimeNodeId = hooks.nodeIdFor(sourceNode);
     cloneNode.setAttribute("data-agent-native-node-id", runtimeNodeId);
     cloneNode.removeAttribute("data-agent-native-runtime-locked");
+    cloneNode.removeAttribute("data-an-patch");
     if (
       sourceNode instanceof HTMLInputElement &&
       cloneNode instanceof HTMLInputElement

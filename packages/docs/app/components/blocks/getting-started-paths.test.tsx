@@ -55,7 +55,8 @@ describe("GettingStartedPathsBlock", () => {
       screen
         .getByRole("link", { name: /Build in the cloud/ })
         .getAttribute("href"),
-    ).toBe("/docs/?tab=cloud");
+      // oracle-change: /docs/ is the start page; Getting Started has its own address.
+    ).toBe("/docs/getting-started/?tab=cloud");
   });
 
   it("renders the cloud path content and direct Builder link when selected", () => {

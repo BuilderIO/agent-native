@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "musescore-check-page-turns",
+  "app": "musescore",
+  "title": "Check page turns",
+  "summary": "Jump to part page breaks with too little rest to turn the page.",
+  "description": "Inspect laid-out page boundaries across your score or instrumental part and flag every page turn that lacks enough trailing and leading rest (or has a note tied across the break). Open Plugins > Check page turns, pick your minimum rest in beats, and jump straight to each tight page break with native selection without editing the score. Turn it off anytime to remove the QML plugin cleanly.",
+  "base": "9d6f24d9cdf7293a1c6e9c5486e8f281ea18c91bf6794c48bc20ded255e63207",
+  "version": 2,
+  "defaultOn": false,
+  "icon": "assets/icon.svg",
+  "promoTile": "assets/preview-1.webp",
+  "screenshots": ["assets/preview-1.webp", "assets/preview-2.webp"],
+  "author": "Agent Native",
+  "kind": "preset",
+  "metadata": {
+    "musescoreVersion": "4.7.8",
+    "nativeExternalAppId": "musescore",
+    "nativeExternalModId": "check-page-turns",
+    "menuPath": "Plugins > Check page turns"
+  }
+}
