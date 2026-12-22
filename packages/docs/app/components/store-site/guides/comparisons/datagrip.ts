@@ -106,7 +106,7 @@ export const datagrip: GuideData = {
         values: ["verified", "partial"],
         note: "Both list the differences. DataGrip also writes the script that makes them match, which DBeaver keeps for Enterprise and Ultimate.",
         sources: [
-          "https://www.jetbrains.com/help/datagrip/differences-viewer-for-table-structures.html",
+          "https://www.jetbrains.com/help/datagrip/schema-comparison-and-migration.html",
           "https://github.com/dbeaver/dbeaver/wiki/Simple-Structure-Compare",
         ],
       },
@@ -173,11 +173,11 @@ export const datagrip: GuideData = {
       {
         id: "export-excel",
         name: "Export to Excel",
-        values: ["verified", "partial"],
-        note: "Free DBeaver needs its Office extension first. Without it, export a CSV and open that in Excel.",
+        values: ["verified", "verified"],
+        note: "Both save a table or a query result as an Excel file, and DBeaver does it for free.",
         sources: [
           "https://www.jetbrains.com/help/datagrip/export-data.html",
-          "https://github.com/dbeaver/dbeaver/wiki/Data-transfer",
+          "https://github.com/dbeaver/dbeaver/wiki/Data-export",
         ],
       },
       {
@@ -348,7 +348,7 @@ export const datagrip: GuideData = {
     ],
     [
       "Will I lose my data if I leave DataGrip?",
-      "**No. Your data stays in your database, whichever app you open it with.** DBeaver can import your DataGrip connections, but not their passwords, so keep those handy. Your SQL files open in either app, and you can run both side by side while you decide.",
+      "**No. Your data stays in your database, whichever app you open it with.** DBeaver can import your DataGrip connections, but not passwords or SSH keys, so have those and your user names handy. Your SQL files open in either app, and you can run both side by side while you decide.",
       "How DBeaver imports connections",
       "https://github.com/dbeaver/dbeaver/wiki/How-to-import-Connections-from-External-Tools",
     ],
@@ -356,9 +356,9 @@ export const datagrip: GuideData = {
       "Who should stay with DataGrip?",
       "**Stay if you compare databases, chart results and rename things often.** No one free app here does all of that. Stay, too, if you only use it for personal projects, where it’s already free. Switch if you mostly look things up and fix the odd row.",
       "How DataGrip compares two databases",
-      "https://www.jetbrains.com/help/datagrip/differences-viewer-for-table-structures.html",
+      "https://www.jetbrains.com/help/datagrip/schema-comparison-and-migration.html",
     ],
   ],
   takeaway:
-    "**Switch to DBeaver** if you use many kinds of database at work and want one free app.\n\n**Switch to Beekeeper Studio** if you mostly look things up, write queries and fix the odd row.\n\n**Switch to DbGate** if MongoDB or Redis sits next to your SQL databases.\n\n**Switch to pgAdmin** if you look after PostgreSQL servers.\n\n**Switch to HeidiSQL** if MySQL or MariaDB is your world and you value a light app.",
+    "**Switch to DBeaver** if you use many kinds of database at work and want one free app.\n\n**Stay with DataGrip** if you write complex SQL for most of the day. Its completion, safe renaming and comparisons are the parts the free apps don’t match together. Stay, too, if you only use it for personal projects, where it is already free.",
 };

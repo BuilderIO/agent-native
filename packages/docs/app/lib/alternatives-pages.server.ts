@@ -157,7 +157,7 @@ function performance(slug: string, names: readonly string[], trial?: Trial) {
       trial.method,
       link("Methodology", trial.source),
     );
-  } else if (slug === "miro") {
+  } else if (slug === "miro" && !guideData(slug)) {
     return [
       sampleFindings.boards,
       "",
@@ -597,7 +597,7 @@ export function buildAlternativesPages(
                   (note) => "- " + link(note.label, note.url),
                 ) ?? []),
                 "",
-                ...(trial && !finding
+                ...(trial && !finding && !guideData(slug)
                   ? [
                       "### Sample files",
                       "",
@@ -616,7 +616,7 @@ export function buildAlternativesPages(
                   : []),
               ]
             : []),
-          ...(guide?.slug === "tldraw"
+          ...(guide?.slug === "tldraw" && !guideData(slug)
             ? [
                 "## " + (slug ? "File compatibility" : diagram.test),
                 "",

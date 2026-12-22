@@ -2,23 +2,44 @@ import { chatgptAlternatives } from "./alternatives/chatgpt";
 import { claudeCodeAlternatives } from "./alternatives/claude-code";
 import { conductorAlternatives } from "./alternatives/conductor";
 import { datagripAlternatives } from "./alternatives/datagrip";
+import { dbdiagramIoAlternatives } from "./alternatives/dbdiagram-io";
+import { lucidchartAlternatives } from "./alternatives/lucidchart";
 import { manusAlternatives } from "./alternatives/manus";
+import { miroAlternatives } from "./alternatives/miro";
+import { omnigraffleAlternatives } from "./alternatives/omnigraffle";
 import { photoshopAlternatives } from "./alternatives/photoshop";
+import { sibeliusAlternatives } from "./alternatives/sibelius";
 import { tableplusAlternatives } from "./alternatives/tableplus";
+import { tldrawAlternatives } from "./alternatives/tldraw";
 import { vsCodeAlternatives } from "./alternatives/vs-code";
 import { warpAlternatives } from "./alternatives/warp";
 import { codeServer } from "./apps/code-server";
 import { compositor } from "./apps/compositor";
+import { dbeaver } from "./apps/dbeaver";
+import { drawdb } from "./apps/drawdb";
+import { excalidraw } from "./apps/excalidraw";
+import { ghostty } from "./apps/ghostty";
+import { graphviz } from "./apps/graphviz";
+import { mermaid } from "./apps/mermaid";
+import { openWebui } from "./apps/open-webui";
 import { openclaw } from "./apps/openclaw";
+import { opencode } from "./apps/opencode";
 import { photocraft } from "./apps/photocraft";
 import { t3 } from "./apps/t3";
+import { zed } from "./apps/zed";
 import { chatgpt } from "./originals/chatgpt";
 import { claudeCode } from "./originals/claude-code";
 import { conductor } from "./originals/conductor";
 import { datagrip } from "./originals/datagrip";
+import { dbdiagramIo } from "./originals/dbdiagram-io";
+import { lucidchart } from "./originals/lucidchart";
 import { manus } from "./originals/manus";
+import { miro } from "./originals/miro";
+import { omnigraffle } from "./originals/omnigraffle";
 import { photoshop } from "./originals/photoshop";
+import { sibelius } from "./originals/sibelius";
 import { tableplus } from "./originals/tableplus";
+import { tldraw } from "./originals/tldraw";
 import { vsCode } from "./originals/vs-code";
 import { warp } from "./originals/warp";
 import type {
@@ -36,9 +57,15 @@ const originals: OriginalGuide[] = [
   claudeCode,
   conductor,
   datagrip,
+  dbdiagramIo,
+  lucidchart,
   manus,
+  miro,
+  omnigraffle,
   photoshop,
+  sibelius,
   tableplus,
+  tldraw,
   vsCode,
   warp,
 ];
@@ -48,8 +75,17 @@ export const reviews: AppGuide[] = [
   photocraft,
   compositor,
   openclaw,
-  t3,
+  dbeaver,
+  drawdb,
+  excalidraw,
+  ghostty,
+  graphviz,
+  mermaid,
+  openWebui,
   codeServer,
+  opencode,
+  t3,
+  zed,
 ];
 
 const alternatives: AlternativesGuide[] = [
@@ -57,9 +93,15 @@ const alternatives: AlternativesGuide[] = [
   claudeCodeAlternatives,
   conductorAlternatives,
   datagripAlternatives,
+  dbdiagramIoAlternatives,
+  lucidchartAlternatives,
   manusAlternatives,
+  miroAlternatives,
+  omnigraffleAlternatives,
   photoshopAlternatives,
+  sibeliusAlternatives,
   tableplusAlternatives,
+  tldrawAlternatives,
   vsCodeAlternatives,
   warpAlternatives,
 ];

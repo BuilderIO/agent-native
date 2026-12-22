@@ -154,11 +154,11 @@ export const tableplus: GuideData = {
       {
         id: "export-excel",
         name: "Export to Excel",
-        values: ["verified", "partial"],
-        note: "Free DBeaver needs its Office extension first. Without it, export a CSV and open that in Excel.",
+        values: ["verified", "verified"],
+        note: "Both save a table or a query result as an Excel file.",
         sources: [
           "https://tableplus.com/docs/gui-tools/import-and-export",
-          "https://github.com/dbeaver/dbeaver/wiki/Data-transfer",
+          "https://github.com/dbeaver/dbeaver/wiki/Data-export",
         ],
       },
       {
@@ -264,7 +264,7 @@ export const tableplus: GuideData = {
     {
       name: "TablePlus",
       love: "**People love how TablePlus looks and how quick it feels.** Several are glad they could pay once and keep it.",
-      miss: "**The free version’s limits annoy some people.** Others asked to work with cells as they would in a spreadsheet, and TablePlus now lets you select, copy and paste a block of them.",
+      miss: "**The free version’s limits annoy some people.** Others asked to work with cells as they would in a spreadsheet, and TablePlus for Mac now lets you select, copy and paste a block of them.",
       quotes: [
         {
           text: "I've been using TablePlus for some years now and really like it. Well designed and fast.",
@@ -338,7 +338,7 @@ export const tableplus: GuideData = {
     ],
     [
       "Can I bring my TablePlus connections to DBeaver?",
-      "**No, you’ll need to enter each one again.** DBeaver imports connections from several other apps, but TablePlus isn’t on its list. Your data stays in your database either way. Copy across any saved queries you want to keep.",
+      "**No, you’ll need to enter each one again.** DBeaver imports connections from several other apps, but TablePlus isn’t on its list. If you have a lot, you can list them in a CSV file and import that. Your data stays in your database either way. Copy across any saved queries you want to keep.",
       "Apps DBeaver can import from",
       "https://github.com/dbeaver/dbeaver/wiki/How-to-import-Connections-from-External-Tools",
     ],
@@ -350,5 +350,5 @@ export const tableplus: GuideData = {
     ],
   ],
   takeaway:
-    "**Switch to TablePro** if you want a native app like TablePlus with open code and no tab limit. Keep a second app handy while it matures.\n\n**Switch to Sequel Ace** if you use a Mac and only MySQL or MariaDB.\n\n**Switch to Beekeeper Studio** if you want the same simple approach on any computer.\n\n**Switch to DBeaver** if you’ve outgrown TablePlus and need more depth.\n\n**Switch to DbGate** if you want MongoDB and Redis for free, or an app your team can host.\n\n**Switch to HeidiSQL** if you’re on Windows and want something light.",
+    "**Switch to DBeaver** if you’ve outgrown TablePlus and need more depth.\n\n**Stay with TablePlus** if you’ve already paid and it suits you. The license doesn’t expire. You only pay again if you want newer versions. Stay, too, if you use the iPhone app or rely on its dashboards.",
 };
