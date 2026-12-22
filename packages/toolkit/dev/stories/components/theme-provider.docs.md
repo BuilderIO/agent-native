@@ -1,16 +1,22 @@
 Use ThemeProvider to theme an app or a region. Nested providers inherit each setting you omit.
 
 ```tsx
-import "@agent-native/design-system/editor.css";
-import { ThemeProvider } from "@agent-native/toolkit/ui/base-ui/theme-provider";
 import { Button } from "@agent-native/toolkit/ui/base-ui/button";
+import { ThemeProvider } from "@agent-native/toolkit/ui/base-ui/theme-provider";
 
-<ThemeProvider appearance="dark" density="compact">
-  <Button>Apply</Button>
-  <ThemeProvider appearance="light" render={<section aria-label="Preview" />}>
-    <Button>Preview changes</Button>
-  </ThemeProvider>
-</ThemeProvider>;
+export function ThemeProviderExample() {
+  return (
+    <ThemeProvider appearance="dark" density="compact">
+      <Button>Apply</Button>
+      <ThemeProvider
+        appearance="light"
+        render={<section aria-label="Preview" />}
+      >
+        <Button>Preview changes</Button>
+      </ThemeProvider>
+    </ThemeProvider>
+  );
+}
 ```
 
 Load the styles once at the app entry point. The scoped stylesheet includes the baseline theme. For a named app theme, follow the [global Toolkit setup](?path=/docs/introduction--docs) and load the stylesheet matching `appTheme`. In the example, the preview switches to light mode and keeps the compact density.

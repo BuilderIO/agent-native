@@ -1,12 +1,22 @@
 import { useT } from "@agent-native/core/client/i18n";
 import {
+  MenuGroup,
+  MenuGroupLabel,
+  MenuItem,
+  MenuSeparator,
+  MenuShortcut,
+} from "@agent-native/toolkit/ui/base-ui/menu";
+import {
   PropertyTokenCombobox,
   type PropertyTokenCreateFormApi,
   type PropertyTokenOptionGroup,
 } from "@agent-native/toolkit/ui/base-ui/property-token-combobox";
+import { Text } from "@agent-native/toolkit/ui/base-ui/text";
 import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import type { DesignTokenType } from "@shared/design-token-types";
-import { useMemo, type ReactNode } from "react";
+import { Fragment, useEffect, useMemo, type ReactNode } from "react";
+
+import { useShortcutLabel } from "@/hooks/use-shortcut-label";
 
 import { useDesignTokenSource } from "../edit-panel/design-color-tokens";
 import { useInspectorEdit } from "../edit-panel/inspector-edit-context";
@@ -22,6 +32,7 @@ import {
   tokenFieldName,
   tokenLibraries,
   tokenLibraryName,
+  unitlessTokenValue,
   tokenOptionMatchesDraft,
   type TokenFieldGroup,
   type TokenLibrary,
@@ -87,12 +98,13 @@ export function useTokenFieldMenu(
     source?.tokens.status === "ready" ? source.tokens.tokens : undefined;
   const boundVar = binding ? boundTokenVar(binding.authored) : null;
   return useMemo(() => {
-    const groups =
-      tokens && binding ? buildTokenFieldGroups(tokens, binding.accepts) : [];
+    const groups = mergeLibraries(
+      tokens && binding ? buildTokenFieldGroups(tokens, binding.accepts) : [],
+    );
     const byVar = new Map((tokens ?? []).map((token) => [token.cssVar, token]));
     const menuGroups: TokenMenuGroup[] = groups.map((group) => ({
-      key: `${group.library.key}:${group.type}:${group.tier}`,
-      label: groups.length > 1 ? tokenGroupLabel(t, group) : undefined,
+      key: `${group.type}:${group.tier}`,
+      label: groups.length > 1 ? tokenGroupLabel(t, group, groups) : undefined,
       options: group.options,
     }));
     return {
@@ -113,18 +125,31 @@ function tokenTypeLabel(t: ReturnType<typeof useT>, type: DesignTokenType) {
   return key ? t(key) : type;
 }
 
+function mergeLibraries(groups: readonly TokenFieldGroup[]): TokenFieldGroup[] {
+  const merged = new Map<string, TokenFieldGroup>();
+  for (const group of groups) {
+    const key = `${group.type}:${group.tier}`;
+    const existing = merged.get(key);
+    if (existing) existing.options.push(...group.options);
+    else merged.set(key, { ...group, options: [...group.options] });
+  }
+  return [...merged.values()];
+}
+
 function tokenGroupLabel(
   t: ReturnType<typeof useT>,
   group: TokenFieldGroup,
+  groups: readonly TokenFieldGroup[],
 ): string {
   const type = tokenTypeLabel(t, group.type);
-  return t("designEditor.tokens.field.heading", {
-    library: tokenLibraryName(t, group.library),
-    group:
-      group.tier === "primitive"
-        ? t("designEditor.tokens.field.primitives", { group: type })
-        : type,
-  });
+  const split =
+    group.tier === "primitive" &&
+    groups.some(
+      (other) => other.type === group.type && other.tier === "semantic",
+    );
+  return split
+    ? t("designEditor.tokens.field.primitives", { group: type })
+    : type;
 }
 
 export function showTokenUndoToast(
@@ -166,6 +191,76 @@ export function useTrackUndoableEdit() {
     edit();
     return null;
   };
+}
+
+type TokenFieldMenuState = ReturnType<typeof useTokenFieldMenu>;
+
+export function TokenMenuItems({
+  binding,
+  menu,
+  trailingSeparator = false,
+}: {
+  binding: Pick<TokenFieldBinding, "onBind" | "onDetach">;
+  menu: TokenFieldMenuState;
+  trailingSeparator?: boolean;
+}) {
+  const t = useT();
+  const detachShortcut = useShortcutLabel("backspace");
+  const sections: ReactNode[] = [];
+  if (menu.boundVar) {
+    sections.push(
+      <MenuItem
+        key="detach"
+        onClick={() => binding.onDetach(menu.boundResolved)}
+        trailing={<MenuShortcut>{detachShortcut}</MenuShortcut>}
+      >
+        <span className="min-w-0 flex-1 truncate">
+          {t("designEditor.tokens.field.detach")}
+        </span>
+      </MenuItem>,
+    );
+  }
+  if (menu.status === "loading" || menu.status === "error") {
+    sections.push(
+      <MenuGroupLabel key="status">
+        {menu.status === "loading"
+          ? t("designEditor.tokens.field.loading")
+          : t("editPanel.colorPicker.tokensFailed")}
+      </MenuGroupLabel>,
+    );
+  }
+  if (menu.groups.length > 0) {
+    sections.push(
+      <Fragment key="tokens">
+        {menu.groups.map((group) => (
+          <MenuGroup key={group.key}>
+            {group.label ? (
+              <MenuGroupLabel>{group.label}</MenuGroupLabel>
+            ) : null}
+            {group.options.map((option) => (
+              <MenuItem
+                key={option.cssVar}
+                data-token-field-option={option.name}
+                onClick={() => binding.onBind(option.cssVar, option.resolved)}
+              >
+                <span className="min-w-0 flex-1 truncate">{option.name}</span>
+                <Text color="gray" className="shrink-0 tabular-nums">
+                  {option.value}
+                </Text>
+              </MenuItem>
+            ))}
+          </MenuGroup>
+        ))}
+      </Fragment>,
+    );
+  }
+  const items = sections.flatMap((section, index) =>
+    index ? [<MenuSeparator key={`separator-${index}`} />, section] : [section],
+  );
+  if (trailingSeparator && items.length) {
+    items.push(<MenuSeparator key="separator-end" />);
+  }
+  return <>{items}</>;
 }
 
 export function TokenScrubInput({
@@ -339,6 +434,15 @@ function TokenCombobox({
     libraries.find((library) => library.kind !== "file") ??
     libraries[0];
 
+  useEffect(() => source?.request(), [source]);
+  const hasOptions =
+    source?.tokens.status === "error" ||
+    boundVar !== null ||
+    (binding.extraGroups ?? []).some((group) => group.items.length > 0) ||
+    (tokens !== undefined &&
+      buildTokenFieldGroups(tokens, binding.accepts, "", props.unit).length >
+        0);
+
   const groupsFor = (query: string): PropertyTokenOptionGroup[] => {
     const tokenGroups: TokenFieldGroup[] = tokens
       ? buildTokenFieldGroups(tokens, binding.accepts, query, props.unit)
@@ -359,10 +463,11 @@ function TokenCombobox({
         )
       : [];
     const exactVars = new Set(exact.map((option) => option.cssVar));
-    const withTokens: PropertyTokenOptionGroup[] = tokenGroups
+    const listed = mergeLibraries(tokenGroups);
+    const withTokens: PropertyTokenOptionGroup[] = listed
       .map((group) => ({
-        id: `${group.library.key}:${group.type}:${group.tier}`,
-        label: tokenGroupLabel(t, group),
+        id: `${group.type}:${group.tier}`,
+        label: tokenGroupLabel(t, group, listed),
         options: group.options
           .filter((option) => !exactVars.has(option.cssVar))
           .map(toOption),
@@ -394,8 +499,8 @@ function TokenCombobox({
             },
           ]
         : []),
-      ...withTokens,
       ...extra,
+      ...withTokens,
     ];
   };
 
@@ -450,6 +555,8 @@ function TokenCombobox({
     };
   };
 
+  if (!hasOptions) return <ScrubInput {...props} />;
+
   return (
     <PropertyTokenCombobox
       groups={groupsFor}
@@ -495,8 +602,6 @@ function TokenCombobox({
             label: propertyName,
             query,
           }),
-        search: t("designEditor.tokens.field.search"),
-        searchLabel: t("designEditor.tokens.field.searchLabel"),
       }}
     >
       {(field) => (
@@ -507,6 +612,11 @@ function TokenCombobox({
             ? { mixedLabel: t("designEditor.tokens.field.mixedTokens") }
             : {})}
           textValue={field.textValue ?? props.textValue}
+          tokenChip={
+            boundResolved !== null && field.textValue !== undefined
+              ? unitlessTokenValue(boundResolved, props.unit)
+              : undefined
+          }
           apiRef={field.apiRef}
           onInputKeyDown={(event) => {
             field.onKeyDown(event);

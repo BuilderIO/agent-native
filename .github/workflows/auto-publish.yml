@@ -51,6 +51,9 @@ on:
       - "packages/frame/**"
       - "packages/migrate/**"
       - "packages/shared-app-config/**"
+      - "packages/mods/**"
+      - "packages/an-mod/**"
+      - "packages/docs/public/mods/index.json"
       - ".changeset/**"
       - ".github/workflows/auto-publish.yml"
       - "scripts/changeset-publish-sequential.ts"
@@ -206,6 +209,9 @@ jobs:
             packages/frame/**
             packages/migrate/**
             packages/shared-app-config/**
+            packages/mods/**
+            packages/an-mod/**
+            packages/docs/public/mods/index.json
             .changeset/**
             .github/workflows/auto-publish.yml
             scripts/changeset-publish-sequential.ts
@@ -284,6 +290,14 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
 
+      # Moving a dist-tag over OIDC needs npm 11.21.0+, newer than the npm
+      # Node 24 bundles. A global self-upgrade is broken on the runner image
+      # (actions/runner-images#13883), so it goes in its own prefix.
+      - name: Install npm with trusted dist-tag support
+        run: |
+          npm install --global --prefix "$RUNNER_TEMP/npm-cli" --no-audit --no-fund --ignore-scripts npm@11.21.3
+          echo "$RUNNER_TEMP/npm-cli/bin" >> "$GITHUB_PATH"
+
       - name: Create nightly snapshot versions
         id: snapshot
         run: |
@@ -300,7 +314,7 @@ jobs:
 
       - name: Build all packages
         if: steps.snapshot.outputs.changed == 'true'
-        run: pnpm -r build
+        run: node --experimental-strip-types scripts/ci-build-workspaces.ts --full
 
       - name: Publish nightly packages sequentially
         if: steps.snapshot.outputs.changed == 'true'
@@ -383,6 +397,14 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
 
+      # Moving a dist-tag over OIDC needs npm 11.21.0+, newer than the npm
+      # Node 24 bundles. A global self-upgrade is broken on the runner image
+      # (actions/runner-images#13883), so it goes in its own prefix.
+      - name: Install npm with trusted dist-tag support
+        run: |
+          npm install --global --prefix "$RUNNER_TEMP/npm-cli" --no-audit --no-fund --ignore-scripts npm@11.21.3
+          echo "$RUNNER_TEMP/npm-cli/bin" >> "$GITHUB_PATH"
+
       - name: Reject conflicting snapshot inputs
         if: ${{ inputs.betaTag != '' && inputs.devTag != '' }}
         run: |
@@ -434,7 +456,7 @@ jobs:
           done
 
       - name: Build all packages
-        run: pnpm -r build
+        run: node --experimental-strip-types scripts/ci-build-workspaces.ts --full
 
       - name: Publish dev snapshot packages sequentially
         id: publish
@@ -586,6 +608,14 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
 
+      # Moving a dist-tag over OIDC needs npm 11.21.0+, newer than the npm
+      # Node 24 bundles. A global self-upgrade is broken on the runner image
+      # (actions/runner-images#13883), so it goes in its own prefix.
+      - name: Install npm with trusted dist-tag support
+        run: |
+          npm install --global --prefix "$RUNNER_TEMP/npm-cli" --no-audit --no-fund --ignore-scripts npm@11.21.3
+          echo "$RUNNER_TEMP/npm-cli/bin" >> "$GITHUB_PATH"
+
       - name: Create all-package release changeset
         if: github.event_name == 'workflow_dispatch'
         env:
@@ -641,7 +671,9 @@ jobs:
                 . == "@agent-native/recap-cli" or
                 . == "@agent-native/scheduling" or
                 . == "@agent-native/skills" or
-                . == "@agent-native/toolkit"))
+                . == "@agent-native/toolkit" or
+                . == "@agent-native/mod" or
+                . == "an-mod"))
             | .id + ".md"
           ' "$hold/status.json" > "$hold/eligible.txt"
           for file in "${pending[@]}"; do
@@ -669,6 +701,8 @@ jobs:
           --filter '@agent-native/scheduling...'
           --filter '@agent-native/skills...'
           --filter '@agent-native/toolkit...'
+          --filter '@agent-native/mod...'
+          --filter 'an-mod...'
           run build
 
       - name: Create stable Release PR or publish to npm
@@ -938,6 +972,8 @@ jobs:
             core_version="$(published_version @agent-native/core)"
             dispatch_version="$(published_version @agent-native/dispatch)"
             toolkit_version="$(published_version @agent-native/toolkit)"
+            agentkit_version="$(published_version @agent-native/agentkit)"
+            otel_version="$(published_version @agent-native/otel)"
             payload="$(jq -cn \
               --arg p "$packages" \
               --arg c "$RELEASE_CHANNEL" \
@@ -947,7 +983,9 @@ jobs:
               --arg core "$core_version" \
               --arg dispatch "$dispatch_version" \
               --arg toolkit "$toolkit_version" \
-              '{event_type:"agent-native-packages-published",client_payload:{channel:$c,releaseChannel:$rc,core_version:$core,dispatch_version:$dispatch,toolkit_version:$toolkit,publishedPackages:$p,sourceRepository:$r,sourceRunUrl:$u}}')"
+              --arg agentkit "$agentkit_version" \
+              --arg otel "$otel_version" \
+              '{event_type:"agent-native-packages-published",client_payload:{channel:$c,releaseChannel:$rc,core_version:$core,dispatch_version:$dispatch,toolkit_version:$toolkit,agentkit_version:$agentkit,otel_version:$otel,publishedPackages:$p,sourceRepository:$r,sourceRunUrl:$u}}')"
             dispatch "Builder workspace" "BuilderIO/builder-agent-native-workspace" "$WORKSPACE_TOKEN" "$payload" || rc=1
           else
             note "Builder workspace not notified: no package it consumes was published."

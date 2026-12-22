@@ -1,0 +1,434 @@
+diff --git a/plugins/agent-native-find-parallels.qml b/plugins/agent-native-find-parallels.qml
+new file mode 100644
+--- /dev/null
++++ b/plugins/agent-native-find-parallels.qml
+@@ -0,0 +1,413 @@
++import QtQuick
++import QtQuick.Layouts
++import Muse.Ui
++import Muse.UiComponents as MU
++import MuseScore 3.0
++
++MuseScore {
++    id: root
++    version: "4.7"
++    title: "Find parallels"
++    description: "Analyze two selected monophonic parts at shared note attacks for parallel 5ths and octaves and step through suspect pairs using native selection."
++    pluginType: "dialog"
++    requiresScore: true
++    width: 560
++    height: 410
++
++    property var staffOptions: []
++    property int staffCount: 0
++    property int staffA: 0
++    property int staffB: 1
++    property string staffALabel: "Staff 1"
++    property string staffBLabel: "Staff 2"
++    property var findings: []
++    property int currentIndex: -1
++    property string statusMessage: ""
++    property int skippedPolyphonic: 0
++    property bool scanRangeOnly: false
++    property int rangeStartTick: 0
++    property int rangeEndTick: -1
++
++    function noteName(note) {
++        if (!note) return "?";
++        var names = ["C", "C#", "D", "Eb", "E", "F", "F#", "G", "Ab", "A", "Bb", "B"];
++        var tpcNames = {
++            6: "Fb", 7: "Cb", 8: "Gb", 9: "Db", 10: "Ab", 11: "Eb", 12: "Bb",
++            13: "F", 14: "C", 15: "G", 16: "D", 17: "A", 18: "E", 19: "B",
++            20: "F#", 21: "C#", 22: "G#", 23: "D#", 24: "A#", 25: "E#", 26: "B#"
++        };
++        var label = tpcNames[note.tpc] !== undefined ? tpcNames[note.tpc] : names[((note.pitch % 12) + 12) % 12];
++        var octave = Math.floor(note.pitch / 12) - 1;
++        return label + octave;
++    }
++
++    function staffLabel(idx) {
++        if (!curScore) return "Staff " + (idx + 1);
++        var staff = curScore.staves[idx];
++        var partName = staff && staff.part ? (staff.part.longName || staff.part.partName || "") : "";
++        partName = partName.replace(/\s+/g, " ").trim();
++        if (partName.length > 0) return partName + " (Staff " + (idx + 1) + ")";
++        return "Staff " + (idx + 1);
++    }
++
++    function refreshStaffLabels() {
++        staffALabel = staffLabel(staffA);
++        staffBLabel = staffLabel(staffB);
++    }
++
++    function buildStaffList() {
++        var opts = [];
++        if (!curScore) {
++            staffCount = 0;
++            return opts;
++        }
++        staffCount = curScore.nstaves;
++        for (var i = 0; i < curScore.nstaves; ++i) {
++            opts.push({ index: i, label: staffLabel(i) });
++        }
++        return opts;
++    }
++
++    function detectInitialStaves() {
++        scanRangeOnly = false;
++        rangeStartTick = 0;
++        rangeEndTick = -1;
++        if (!curScore || curScore.nstaves < 2) {
++            staffA = 0;
++            staffB = 0;
++            refreshStaffLabels();
++            return;
++        }
++        var sel = curScore.selection;
++        if (sel && sel.isRange && sel.endStaff - sel.startStaff >= 2) {
++            staffA = sel.startStaff;
++            staffB = sel.startStaff + 1;
++            if (sel.startSegment) {
++                scanRangeOnly = true;
++                rangeStartTick = sel.startSegment.tick;
++                rangeEndTick = sel.endSegment ? sel.endSegment.tick : -1;
++            }
++            refreshStaffLabels();
++            return;
++        }
++        if (sel && sel.elements && sel.elements.length > 0) {
++            var seen = {};
++            var list = [];
++            for (var i = 0; i < sel.elements.length; ++i) {
++                var el = sel.elements[i];
++                if (!el || el.track === undefined || el.track < 0) continue;
++                var st = Math.floor(el.track / 4);
++                if (st >= 0 && st < curScore.nstaves && !seen[st]) {
++                    seen[st] = true;
++                    list.push(st);
++                }
++            }
++            list.sort(function(a, b) { return a - b; });
++            if (list.length >= 2) {
++                staffA = list[0];
++                staffB = list[1];
++                refreshStaffLabels();
++                return;
++            }
++        }
++        staffA = 0;
++        staffB = 1;
++        refreshStaffLabels();
++    }
++
++    function analyzeScore() {
++        findings = [];
++        currentIndex = -1;
++        skippedPolyphonic = 0;
++        refreshStaffLabels();
++        if (!curScore) {
++            statusMessage = "Open a score to check for parallel 5ths and octaves.";
++            return;
++        }
++        if (curScore.nstaves < 2) {
++            statusMessage = "This score has only 1 staff. Select two monophonic parts to compare.";
++            return;
++        }
++        if (staffA === staffB) {
++            statusMessage = "Choose two different staves to compare.";
++            return;
++        }
++
++        var trackA = staffA * 4;
++        var trackB = staffB * 4;
++        var found = [];
++        var prev = null;
++        var measureIndex = 0;
++        var measure = curScore.firstMeasure;
++
++        while (measure) {
++            measureIndex += 1;
++            // MuseScore 4 Measure.no is 0-based in the engraving API.
++            var displayMeasure = (measure.no !== undefined && measure.no >= 0)
++                ? (measure.no + 1 + (measure.noOffset || 0))
++                : measureIndex;
++            var seg = measure.firstSegment;
++            while (seg) {
++                if (seg.segmentType === Segment.ChordRest) {
++                    var tick = seg.tick;
++                    var inRange = !scanRangeOnly || (tick >= rangeStartTick && (rangeEndTick < 0 || tick < rangeEndTick));
++                    if (inRange) {
++                        var elA = seg.elementAt(trackA);
++                        var elB = seg.elementAt(trackB);
++                        if ((elA && elA.type === Element.REST) || (elB && elB.type === Element.REST)) {
++                            prev = null;
++                        } else if (elA && elB && elA.type === Element.CHORD && elB.type === Element.CHORD) {
++                            if (elA.notes.length !== 1 || elB.notes.length !== 1) {
++                                skippedPolyphonic += 1;
++                                prev = null;
++                            } else {
++                                var noteA = elA.notes[0];
++                                var noteB = elB.notes[0];
++                                if (!noteA.tieBack && !noteB.tieBack) {
++                                    var cur = {
++                                        tick: tick,
++                                        measureNo: displayMeasure,
++                                        noteA: noteA,
++                                        noteB: noteB,
++                                        pitchA: noteA.pitch,
++                                        pitchB: noteB.pitch,
++                                        labelA: noteName(noteA),
++                                        labelB: noteName(noteB)
++                                    };
++                                    if (prev !== null) {
++                                        var dA = cur.pitchA - prev.pitchA;
++                                        var dB = cur.pitchB - prev.pitchB;
++                                        var sameDir = dA !== 0 && dB !== 0 && ((dA > 0 && dB > 0) || (dA < 0 && dB < 0));
++                                        if (sameDir) {
++                                            var diffPrev = Math.abs(prev.pitchA - prev.pitchB);
++                                            var diffCur = Math.abs(cur.pitchA - cur.pitchB);
++                                            var modPrev = diffPrev % 12;
++                                            var modCur = diffCur % 12;
++                                            var kind = "";
++                                            if (modPrev === 7 && modCur === 7) {
++                                                kind = "Parallel 5th";
++                                            } else if (modPrev === 0 && modCur === 0) {
++                                                kind = (diffPrev === 0 && diffCur === 0) ? "Parallel unison" : "Parallel octave";
++                                            }
++                                            if (kind.length > 0) {
++                                                var loc = prev.measureNo === cur.measureNo
++                                                    ? ("m. " + cur.measureNo)
++                                                    : ("m. " + prev.measureNo + " -> m. " + cur.measureNo);
++                                                found.push({
++                                                    kind: kind,
++                                                    location: loc,
++                                                    detail: prev.labelA + "/" + prev.labelB + " -> " + cur.labelA + "/" + cur.labelB,
++                                                    notes: [prev.noteA, prev.noteB, cur.noteA, cur.noteB]
++                                                });
++                                            }
++                                        }
++                                    }
++                                    prev = cur;
++                                }
++                            }
++                        }
++                    }
++                }
++                seg = seg.nextInMeasure;
++            }
++            measure = measure.nextMeasure;
++        }
++
++        findings = found;
++        var scopeText = scanRangeOnly ? "selected range" : "full score";
++        if (found.length === 0) {
++            statusMessage = "No parallel 5ths or octaves found in " + scopeText + ".";
++        } else {
++            statusMessage = found.length + (found.length === 1 ? " suspect pair" : " suspect pairs") + " found in " + scopeText + ". Stepping uses native selection only.";
++            selectFinding(0);
++        }
++    }
++
++    function selectFinding(idx) {
++        if (!curScore || idx < 0 || idx >= findings.length) return;
++        currentIndex = idx;
++        var item = findings[idx];
++        if (item.notes[0]) {
++            curScore.selection.clear();
++            curScore.selection.select(item.notes[0], false);
++            cmd("next-element");
++            cmd("prev-element");
++        }
++        curScore.selection.clear();
++        for (var i = 0; i < item.notes.length; ++i) {
++            if (item.notes[i]) {
++                curScore.selection.select(item.notes[i], i > 0);
++            }
++        }
++    }
++
++    function stepFinding(delta) {
++        if (findings.length === 0) return;
++        var next = (currentIndex + delta + findings.length) % findings.length;
++        selectFinding(next);
++    }
++
++    onRun: {
++        staffOptions = buildStaffList();
++        detectInitialStaves();
++        analyzeScore();
++    }
++
++    ColumnLayout {
++        anchors.fill: parent
++        anchors.margins: 16
++        spacing: 10
++
++        MU.StyledTextLabel {
++            Layout.fillWidth: true
++            text: "Find parallels"
++            font: ui.theme.largeBodyBoldFont
++            horizontalAlignment: Text.AlignLeft
++        }
++
++        RowLayout {
++            Layout.fillWidth: true
++            spacing: 8
++            visible: staffCount >= 2
++
++            MU.StyledTextLabel {
++                text: "Parts:"
++                horizontalAlignment: Text.AlignLeft
++            }
++            MU.FlatButton {
++                Layout.fillWidth: true
++                Layout.minimumWidth: 120
++                text: staffALabel
++                onClicked: {
++                    if (staffCount < 2) return;
++                    var next = (staffA + 1) % staffCount;
++                    if (next === staffB) next = (next + 1) % staffCount;
++                    staffA = next;
++                    scanRangeOnly = false;
++                    analyzeScore();
++                }
++            }
++            MU.StyledTextLabel {
++                text: "vs"
++            }
++            MU.FlatButton {
++                Layout.fillWidth: true
++                Layout.minimumWidth: 120
++                text: staffBLabel
++                onClicked: {
++                    if (staffCount < 2) return;
++                    var next = (staffB + 1) % staffCount;
++                    if (next === staffA) next = (next + 1) % staffCount;
++                    staffB = next;
++                    scanRangeOnly = false;
++                    analyzeScore();
++                }
++            }
++        }
++
++        MU.StyledTextLabel {
++            Layout.fillWidth: true
++            text: statusMessage + (skippedPolyphonic > 0 ? (" (" + skippedPolyphonic + " polyphonic chords skipped)") : "")
++            wrapMode: Text.WordWrap
++            horizontalAlignment: Text.AlignLeft
++        }
++
++        Rectangle {
++            Layout.fillWidth: true
++            Layout.fillHeight: true
++            radius: 4
++            color: ui.theme.backgroundSecondaryColor
++            border.width: 1
++            border.color: ui.theme.strokeColor
++
++            MU.StyledListView {
++                id: resultsList
++                anchors.fill: parent
++                anchors.margins: 6
++                spacing: 4
++                model: findings
++                clip: true
++
++                delegate: Rectangle {
++                    width: resultsList.width
++                    height: 36
++                    radius: 4
++                    color: index === currentIndex
++                        ? Qt.rgba(ui.theme.accentColor.r, ui.theme.accentColor.g, ui.theme.accentColor.b, 0.22)
++                        : "transparent"
++
++                    Rectangle {
++                        visible: index === currentIndex
++                        width: 3
++                        anchors.top: parent.top
++                        anchors.bottom: parent.bottom
++                        anchors.left: parent.left
++                        radius: 2
++                        color: ui.theme.accentColor
++                    }
++
++                    MouseArea {
++                        anchors.fill: parent
++                        onClicked: selectFinding(index)
++                    }
++
++                    RowLayout {
++                        anchors.fill: parent
++                        anchors.leftMargin: 10
++                        anchors.rightMargin: 10
++                        spacing: 10
++
++                        MU.StyledTextLabel {
++                            text: (index + 1) + ". " + modelData.kind
++                            font: ui.theme.bodyBoldFont
++                            horizontalAlignment: Text.AlignLeft
++                        }
++                        MU.StyledTextLabel {
++                            text: modelData.location
++                            horizontalAlignment: Text.AlignLeft
++                        }
++                        Item { Layout.fillWidth: true }
++                        MU.StyledTextLabel {
++                            text: modelData.detail
++                            horizontalAlignment: Text.AlignRight
++                        }
++                    }
++                }
++            }
++        }
++
++        RowLayout {
++            Layout.fillWidth: true
++            spacing: 8
++
++            MU.FlatButton {
++                Layout.preferredWidth: 88
++                text: "Previous"
++                enabled: findings.length > 0
++                onClicked: stepFinding(-1)
++            }
++            MU.FlatButton {
++                Layout.preferredWidth: 88
++                text: "Next"
++                accentButton: findings.length > 0
++                enabled: findings.length > 0
++                onClicked: stepFinding(1)
++            }
++            Item { Layout.fillWidth: true }
++            MU.FlatButton {
++                Layout.preferredWidth: 84
++                text: "Rescan"
++                onClicked: {
++                    staffOptions = buildStaffList();
++                    detectInitialStaves();
++                    analyzeScore();
++                }
++            }
++            MU.FlatButton {
++                Layout.preferredWidth: 78
++                text: "Close"
++                onClicked: quit()
++            }
++        }
++    }
++}
+diff --git a/extensions/config.json b/extensions/config.json
+new file mode 100644
+--- /dev/null
++++ b/extensions/config.json
+@@ -0,0 +1,11 @@
++[
++  {
++    "uri": "musescore://extensions/v1/agent-native-find-parallels.qml",
++    "actions": [
++      {
++        "code": "main",
++        "exec_point": "manually"
++      }
++    ]
++  }
++]

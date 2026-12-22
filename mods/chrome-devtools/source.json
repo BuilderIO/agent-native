@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "chrome-devtools",
+  "name": "Chrome DevTools",
+  "kind": "electron-devtools-tab",
+  "license": {
+    "spdx": "BSD-3-Clause",
+    "note": "Reuses Chromium DevTools shipped with the Electron runtime; no external binary download or remote debugging port."
+  },
+  "isolation": {
+    "ephemeralSession": true,
+    "remoteDebuggingPort": false,
+    "loopbackOnly": true,
+    "preload": false
+  },
+  "mods": [
+    {
+      "id": "responsive-bar",
+      "name": "Responsive Viewport Bar"
+    },
+    {
+      "id": "quick-ports",
+      "name": "Quick Dev Server Presets"
+    }
+  ]
+}

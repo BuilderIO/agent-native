@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="96" height="96" viewBox="0 0 96 96">
+  <defs>
+    <clipPath id="clip0">
+      <rect width="96" height="96"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#clip0)">
+    <path d="M0 0L96 0L96 96L0 96L0 0Z" fill="#F6B176"/>
+    <g transform="translate(24, 24)">
+      <path d="M0 0L48 0L48 48L0 48L0 0Z" fill="#17639B"/>
+    </g>
+  </g>
+</svg>

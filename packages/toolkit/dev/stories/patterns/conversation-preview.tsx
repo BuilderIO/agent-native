@@ -24,7 +24,8 @@ import {
   RunTimeoutHistory,
 } from "../../../src/app/chat/chat/run-recovery.js";
 import { AgentSuggestionBar } from "../../../src/composer/AgentSuggestionBar.js";
-import { IconButton } from "../../../src/ui/base-ui/button.js";
+import type { TiptapComposerHandle } from "../../../src/composer/TiptapComposer.js";
+import { Button, IconButton } from "../../../src/ui/base-ui/button.js";
 import {
   Collapsible,
   CollapsiblePanel,
@@ -114,6 +115,7 @@ function ConversationCanvas({
   onSubmit: (text: string) => void;
 }) {
   const element = useRef<HTMLDivElement>(null);
+  const composer = useRef<TiptapComposerHandle>(null);
   const [model, setModel] = useState("claude-sonnet-4-6");
   const [showContext, setShowContext] = useState(scenario === "working");
   const [client] = useState(
@@ -178,33 +180,46 @@ function ConversationCanvas({
           className="h-full"
           title={conversationTitle}
           toolbar={
-            <Menu>
-              <MenuTrigger
-                render={
-                  <IconButton
-                    aria-label="Conversation actions"
-                    variant="ghost"
-                    color="gray"
-                  />
-                }
-              >
-                <IconDots aria-hidden />
-              </MenuTrigger>
-              <MenuPopup align="end">
-                <MenuItem onClick={onReset}>Start new conversation</MenuItem>
-                <MenuItem
-                  onClick={() => {
-                    element.current
-                      ?.querySelector(".agentkit-transcript")
-                      ?.scrollTo({ top: 0 });
-                  }}
+            <>
+              {scenario === "complete" && (
+                <Button
+                  variant="ghost"
+                  color="gray"
+                  size="sm"
+                  onClick={() => composer.current?.focus()}
                 >
-                  Go to first message
-                </MenuItem>
-              </MenuPopup>
-            </Menu>
+                  Reply
+                </Button>
+              )}
+              <Menu>
+                <MenuTrigger
+                  render={
+                    <IconButton
+                      aria-label="Conversation actions"
+                      variant="ghost"
+                      color="gray"
+                    />
+                  }
+                >
+                  <IconDots aria-hidden />
+                </MenuTrigger>
+                <MenuPopup align="end">
+                  <MenuItem onClick={onReset}>Start new conversation</MenuItem>
+                  <MenuItem
+                    onClick={() => {
+                      element.current
+                        ?.querySelector(".agentkit-transcript")
+                        ?.scrollTo({ top: 0 });
+                    }}
+                  >
+                    Go to first message
+                  </MenuItem>
+                </MenuPopup>
+              </Menu>
+            </>
           }
           composerProps={{
+            composerRef: composer,
             autoFocus: false,
             availableModels: modelGroups,
             selectedModel: model,

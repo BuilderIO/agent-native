@@ -129,7 +129,7 @@
   }
 
   .comment-peek-avatar + .comment-peek-avatar {
-    margin-inline-start: calc(var(--space-2) * -1);
+    margin-inline-start: calc(var(--space-1) * -1);
   }
 
   /* The first author sits on top, as on the pin. */

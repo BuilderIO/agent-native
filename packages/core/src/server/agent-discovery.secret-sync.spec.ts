@@ -3,10 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { discoverAgents } from "./agent-discovery.js";
 
 vi.mock("../resources/store.js", () => ({
-  resourceGet: vi.fn().mockResolvedValue(null),
   resourceListContentByOwnersAndPrefixes: vi.fn().mockResolvedValue([]),
-  resourceList: vi.fn().mockResolvedValue([]),
-  resourceListAccessible: vi.fn().mockResolvedValue([]),
   SHARED_OWNER: "__shared__",
   sharedResourceOwner: (orgId?: string | null) =>
     orgId ? `__organization__:${orgId}` : "__shared__",

@@ -12,7 +12,8 @@ import {
   CalloutText,
 } from "@agent-native/toolkit/ui/base-ui/callout";
 import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
-import { IconAlertTriangle, IconUsersGroup } from "@tabler/icons-react";
+import { ExclamationTriangleIcon } from "@radix-ui/react-icons";
+import { IconUsersGroup } from "@tabler/icons-react";
 
 import { cn } from "@/lib/utils";
 
@@ -102,7 +103,7 @@ export function OrganizationInvitations({
       {error ? (
         <Callout color="warning" role="alert">
           <CalloutIcon>
-            <IconAlertTriangle />
+            <ExclamationTriangleIcon />
           </CalloutIcon>
           <CalloutText>{error.message}</CalloutText>
         </Callout>

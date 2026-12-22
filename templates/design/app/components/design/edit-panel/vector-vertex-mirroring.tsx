@@ -46,7 +46,7 @@ export function VectorVertexMirroring({
   return (
     <div data-vector-vertex-mirroring>
       <PanelSection title={t("editPanel.labels.vector")}>
-        <div className="space-y-2 px-2 pb-2">
+        <div className="flex flex-col gap-2 px-2 pb-2">
           <InspectorGrid className="items-center">
             <ScrubStyleInput
               label="X"

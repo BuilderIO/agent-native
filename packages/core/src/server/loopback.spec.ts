@@ -26,6 +26,17 @@ function makeEvent(
   } as unknown as H3Event;
 }
 
+function markedWebRequestEvent(
+  url: string,
+  headers: Record<string, string> = {},
+): H3Event {
+  const req = new Request(url, { headers }) as Request & {
+    context?: Record<string, unknown>;
+  };
+  req.context = { clientAddress: "127.0.0.1", directLoopback: true };
+  return { req } as unknown as H3Event;
+}
+
 describe("isDirectLoopbackRequest", () => {
   beforeEach(() => {
     getRequestIPMock.mockReset().mockReturnValue("127.0.0.1");
@@ -75,6 +86,75 @@ describe("isDirectLoopbackRequest", () => {
     expect(isDirectLoopbackRequest(makeEvent({ host: "127.0.0.1:0" }))).toBe(
       false,
     );
+  });
+
+  it("accepts an in-process Web Request marked directLoopback on http://127.0.0.1", () => {
+    const req = new Request(
+      "http://127.0.0.1:3000/_agent-native/actions/get-chatgpt-subscription-status",
+    ) as Request & { context?: Record<string, unknown> };
+    req.context = { clientAddress: "127.0.0.1", directLoopback: true };
+    expect(isDirectLoopbackRequest({ req } as unknown as H3Event)).toBe(true);
+  });
+
+  it("rejects an in-process Web Request without directLoopback, with forwarded headers, or on non-127.0.0.1 origins", () => {
+    const withoutFlag = new Request(
+      "http://127.0.0.1:3000/_agent-native/actions/get-chatgpt-subscription-status",
+    ) as Request & { context?: Record<string, unknown> };
+    withoutFlag.context = { clientAddress: "127.0.0.1" };
+    expect(
+      isDirectLoopbackRequest({ req: withoutFlag } as unknown as H3Event),
+    ).toBe(false);
+
+    const localhostReq = new Request(
+      "http://localhost:3000/_agent-native/actions/get-chatgpt-subscription-status",
+    ) as Request & { context?: Record<string, unknown> };
+    localhostReq.context = { clientAddress: "127.0.0.1", directLoopback: true };
+    expect(
+      isDirectLoopbackRequest({ req: localhostReq } as unknown as H3Event),
+    ).toBe(false);
+
+    const forwardedReq = new Request(
+      "http://127.0.0.1:3000/_agent-native/actions/get-chatgpt-subscription-status",
+      { headers: { "x-forwarded-host": "evil.example.com" } },
+    ) as Request & { context?: Record<string, unknown> };
+    forwardedReq.context = { clientAddress: "127.0.0.1", directLoopback: true };
+    expect(
+      isDirectLoopbackRequest({ req: forwardedReq } as unknown as H3Event),
+    ).toBe(false);
+  });
+
+  it.each([
+    ["forwarded", "for=127.0.0.1"],
+    ["x-forwarded-for", "127.0.0.1"],
+    ["x-forwarded-host", "127.0.0.1:3000"],
+    ["x-forwarded-proto", "http"],
+  ])(
+    "rejects a marked in-process Web Request carrying loopback-only %s",
+    (header, value) => {
+      const event = markedWebRequestEvent(
+        "http://127.0.0.1:3000/_agent-native/actions/list-designs",
+        { [header]: value },
+      );
+      expect(isLoopbackRequest(event)).toBe(true);
+      expect(isDirectLoopbackRequest(event)).toBe(false);
+    },
+  );
+
+  it("rejects a marked in-process Web Request with another loopback Host or without a loopback peer", () => {
+    const url = "http://127.0.0.1:3000/_agent-native/actions/list-designs";
+    const otherHost = markedWebRequestEvent(url, { host: "127.0.0.1:3001" });
+    expect(isLoopbackRequest(otherHost)).toBe(true);
+    expect(isDirectLoopbackRequest(otherHost)).toBe(false);
+
+    getRequestIPMock.mockReturnValue("203.0.113.8");
+    expect(isDirectLoopbackRequest(markedWebRequestEvent(url))).toBe(false);
+  });
+
+  it.each([
+    "https://127.0.0.1:3000/_agent-native/actions/list-designs",
+    "https://127.0.0.1/_agent-native/actions/list-designs",
+  ])("accepts a marked in-process Web Request on %s", (url) => {
+    expect(isDirectLoopbackRequest(markedWebRequestEvent(url))).toBe(true);
   });
 
   it("requires Host to name the socket's actual local port", () => {

@@ -8,7 +8,7 @@ import {
 
 describe("OAuth token migrations", () => {
   it("adds the current token columns and backfills existing owners and revisions", async () => {
-    const db = await createTestPglite();
+    const db = await createTestPglite({ reuseEmptyBootstrap: true });
 
     for (const migration of OAUTH_TOKEN_MIGRATIONS) {
       if (typeof migration.sql !== "string") {

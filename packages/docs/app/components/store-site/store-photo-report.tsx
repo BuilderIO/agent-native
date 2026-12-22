@@ -1,0 +1,463 @@
+import {
+  IconCheck,
+  IconChevronDown,
+  IconCircleHalf2,
+  IconLink,
+  IconPlus,
+  IconQuestionMark,
+  IconX,
+} from "@tabler/icons-react";
+import { Fragment, useState, useEffect, useMemo } from "react";
+
+import {
+  Tooltip,
+  TooltipProvider,
+  TooltipContent,
+  TooltipTrigger,
+} from "../ui/tooltip";
+import { outsideApp, reviewFor } from "./guides";
+import { sharedEntry } from "./guides/comparisons";
+import { AdditionalFeatures } from "./store-additional-features";
+import { additionalFeatures } from "./store-additional-features-data";
+import { DataDate } from "./store-data-date";
+import { ExpandRows } from "./store-expand-rows";
+import { Grade } from "./store-grade";
+import { Highlights } from "./store-highlights";
+import {
+  evidenceNote,
+  evidenceUrl,
+  featureReport,
+  featureIntro,
+  labels,
+  reportCopy,
+  type Status,
+  type FeatureGrid,
+} from "./store-photo-report-data";
+
+const marks = {
+  verified: [
+    IconCheck,
+    "bg-emerald-400/15 text-emerald-400 light:text-emerald-800",
+  ],
+  mod: [IconPlus, "bg-lime-300/15 text-lime-300 light:text-lime-800"],
+  partial: [
+    IconCircleHalf2,
+    "bg-amber-400/15 text-amber-300 light:text-amber-800",
+  ],
+  missing: [IconX, "bg-white/5 text-[var(--b-text-secondary)]"],
+  unknown: [IconQuestionMark, "bg-white/5 text-[var(--b-text-secondary)]"],
+} as const;
+function Mark({ status }: { status: Status }) {
+  const [Glyph, style] = marks[status];
+  return (
+    <span
+      className={
+        "inline-flex size-5 shrink-0 items-center justify-center rounded-full " +
+        style
+      }
+    >
+      <Glyph size={14} stroke={2.3} aria-hidden />
+      <span className="sr-only">{labels[status]}</span>
+    </span>
+  );
+}
+const sourceLink =
+  "inline-flex items-center gap-1 text-sm text-[var(--b-text-primary)] underline underline-offset-4";
+import type { Comparison } from "./store-alternatives-data";
+import { EditorLabel } from "./store-editor-label";
+export function FeatureReport({
+  slug,
+  guide,
+  grid,
+  showIntro = true,
+  intro,
+  score,
+}: {
+  slug: string;
+  guide?: Comparison | undefined;
+  grid?: FeatureGrid | undefined;
+  showIntro?: boolean;
+  intro?: React.ReactNode;
+  score?: number | null;
+}) {
+  const report = useMemo(() => grid ?? featureReport(slug), [grid, slug]);
+  const [expanded, setExpanded] = useState<string[]>([]);
+  const [more, setMore] = useState(false);
+  const tracker = sharedEntry(additionalFeatures, slug);
+  const summary = featureIntro(slug);
+  // A two-column checklist is only comparable when both products line up.
+  const combined =
+    tracker &&
+    report?.apps.length === 2 &&
+    report.apps.includes(tracker.app) &&
+    report.apps.includes(tracker.reference)
+      ? tracker
+      : undefined;
+  const rows = useMemo<FeatureGrid["rows"]>(() => {
+    if (!report) return [];
+    if (!combined) return report.rows;
+    return report.rows.concat(
+      combined.rows.map((row, i) => ({
+        id: "extra-" + (i + 1),
+        name: row.feature,
+        note: row.note,
+        sources: report.apps.map((name) =>
+          name === combined.app ? row.url : row.originalUrl,
+        ),
+        values: report.apps.map(
+          (name): Status =>
+            name === combined.app
+              ? row.status
+              : row.originalUrl
+                ? "verified"
+                : "unknown",
+        ),
+      })),
+    );
+  }, [report, combined]);
+  useEffect(() => {
+    function reveal() {
+      const hash = location.hash;
+      const id = hash.slice("#matrix-".length);
+      if (
+        (hash === "#additional-features" && combined) ||
+        (hash.startsWith("#matrix-") && rows.some((row) => row.id === id))
+      ) {
+        setMore(true);
+        if (hash.startsWith("#matrix-")) setExpanded([id]);
+        requestAnimationFrame(() =>
+          document
+            .getElementById(hash.slice(1))
+            ?.scrollIntoView({ block: "start" }),
+        );
+      }
+    }
+    reveal();
+    window.addEventListener("hashchange", reveal);
+    return () => window.removeEventListener("hashchange", reveal);
+  }, [rows, combined]);
+  if (!report) return null;
+  const { apps } = report;
+  const all = expanded.length === rows.length;
+  // A combined checklist opens on every row that counts toward the grade.
+  const limit = combined ? report.rows.length : Math.min(7, report.rows.length);
+  const legend: Status[] = ["verified", "mod", "partial", "missing", "unknown"];
+  const sticky =
+    "sticky start-0 z-10 bg-[var(--b-bg-page)] text-left font-normal";
+  return (
+    <section
+      id="matrix"
+      className="min-w-0 max-w-full scroll-mt-32 border-t border-[var(--b-border-subtle)] pt-8"
+    >
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <h2
+          id="matrix-heading"
+          className="m-0 text-2xl font-medium tracking-tight"
+        >
+          {reportCopy.heading}
+        </h2>
+        <Grade value={score ?? null} />
+      </div>
+      {intro ??
+        (showIntro && summary && (
+          <div className="mt-3 mb-5 grid gap-3 lg:max-w-[75%] leading-relaxed text-[var(--b-text-secondary)]">
+            {summary.split("\n\n").map((paragraph) => (
+              <p key={paragraph} className="m-0">
+                <Highlights text={paragraph} />
+              </p>
+            ))}
+          </div>
+        ))}
+      <div className="flex flex-wrap items-center justify-between gap-x-5 gap-y-2 pb-3">
+        <ul className="m-0 flex flex-wrap gap-x-5 gap-y-2 p-0 text-sm text-[var(--b-text-secondary)]">
+          {legend
+            .filter((status) => rows.some((row) => row.values.includes(status)))
+            .map((status) => (
+              <li key={status} className="flex items-center gap-1.5">
+                <span aria-hidden>
+                  <Mark status={status} />
+                </span>
+                {labels[status]}
+              </li>
+            ))}
+        </ul>
+        <button
+          type="button"
+          className="min-h-11 cursor-pointer text-sm underline underline-offset-4"
+          aria-controls="feature-table"
+          aria-expanded={all}
+          onClick={() => {
+            setExpanded(all ? [] : rows.map((r) => r.id));
+            setMore(!all);
+          }}
+        >
+          {all ? "Show summary" : "See the full report"}
+        </button>
+      </div>
+      {apps.length > 3 && (
+        <p className="mb-2 text-xs text-[var(--b-text-secondary)] sm:hidden">
+          {article.scroll}
+        </p>
+      )}
+      <TooltipProvider delayDuration={180}>
+        <div
+          role="region"
+          aria-labelledby="matrix-heading"
+          tabIndex={0}
+          className="max-w-full overflow-x-auto overscroll-x-contain"
+        >
+          <table
+            id="feature-table"
+            aria-labelledby="matrix-heading"
+            className="w-full table-fixed border-separate border-spacing-0 text-sm"
+            style={
+              apps.length > 3
+                ? { minWidth: 120 + apps.length * 100 }
+                : slug === "photoshop"
+                  ? { minWidth: apps.length === 3 ? 320 : 274 }
+                  : undefined
+            }
+          >
+            <thead>
+              <tr>
+                <th
+                  scope="col"
+                  className={
+                    sticky +
+                    " py-3 text-[var(--b-text-secondary)] " +
+                    (apps.length > 3
+                      ? "w-[120px] md:w-[24%]"
+                      : apps.length === 3
+                        ? "w-[29%] md:w-[30%]"
+                        : "w-[40%] md:w-[30%]")
+                  }
+                >
+                  Feature
+                </th>
+                {apps.map((name, i) => {
+                  const app = guide?.apps.find(
+                    (a) => a.name === name || a.name === name + " Browser",
+                  );
+                  const pair = slug === "figma" || slug === "photoshop";
+                  const listed = app ?? outsideApp(name);
+                  const review = reviewFor(app?.id);
+                  const href =
+                    (review?.original === slug ? review.path : undefined) ??
+                    (pair && i === 2
+                      ? "/apps/store/" + name.toLowerCase() + "/"
+                      : listed && !pair && !grid
+                        ? "#option-" + listed.id
+                        : undefined);
+                  const label = <EditorLabel name={name} compact />;
+                  return (
+                    <th
+                      key={name}
+                      scope="col"
+                      className="px-0.5 py-3 text-center align-top text-[11px] font-medium sm:align-middle sm:text-sm md:text-base [&>a>span]:max-sm:flex-col [&>span]:max-sm:flex-col [&>*]:max-w-full"
+                    >
+                      {href ? (
+                        <a
+                          className="inline-flex underline-offset-4 hover:underline"
+                          href={href}
+                        >
+                          {label}
+                        </a>
+                      ) : (
+                        label
+                      )}
+                    </th>
+                  );
+                })}
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map((row, index) => {
+                const { id, name, values, note, sources, mod, tested } = row;
+                const hidden = !more && index >= limit;
+                const key = "matrix-" + id;
+                const open = expanded.includes(id);
+                const toggle = () =>
+                  setExpanded(
+                    open ? expanded.filter((x) => x !== id) : [...expanded, id],
+                  );
+                return (
+                  <Fragment key={id}>
+                    <tr
+                      id={key}
+                      hidden={hidden}
+                      className="scroll-mt-32 hover:bg-white/[0.035] target:bg-white/5"
+                    >
+                      <th
+                        scope="row"
+                        className={
+                          sticky +
+                          " border-t border-[var(--b-border-subtle)] p-0"
+                        }
+                      >
+                        <button
+                          type="button"
+                          aria-controls={key + "-notes"}
+                          aria-expanded={open}
+                          onClick={toggle}
+                          className="flex min-h-12 w-full cursor-pointer items-center gap-1 py-2 pe-1 text-left text-xs [overflow-wrap:anywhere] sm:gap-2 sm:pe-2 sm:text-sm md:text-base"
+                        >
+                          <IconChevronDown
+                            aria-hidden
+                            size={15}
+                            className={
+                              "shrink-0 text-[var(--b-text-secondary)] " +
+                              (open ? "rotate-180" : "")
+                            }
+                          />
+                          {name}
+                        </button>
+                      </th>
+                      {values.map((status, i) => (
+                        <td
+                          className="border-t border-[var(--b-border-subtle)] p-0 text-center"
+                          key={apps[i]}
+                        >
+                          {status === "mod" ? (
+                            <a
+                              href={sources[i]}
+                              className="inline-flex min-h-11 max-w-full flex-col items-center justify-center gap-1 py-1 text-xs [overflow-wrap:anywhere] text-lime-300 light:text-lime-800! sm:flex-row sm:text-sm hover:underline"
+                            >
+                              <Mark status={status} />
+                              {apps[i] === "Compositor" ? "Compare edits" : mod}
+                            </a>
+                          ) : (
+                            <Tooltip>
+                              <TooltipTrigger asChild>
+                                <button
+                                  type="button"
+                                  aria-label={
+                                    apps[i] +
+                                    " · " +
+                                    name +
+                                    " · " +
+                                    labels[status]
+                                  }
+                                  aria-controls={key + "-notes"}
+                                  aria-expanded={open}
+                                  onClick={toggle}
+                                  className="inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center"
+                                >
+                                  <Mark status={status} />
+                                </button>
+                              </TooltipTrigger>
+                              <TooltipContent className="max-w-xs">
+                                {note}
+                              </TooltipContent>
+                            </Tooltip>
+                          )}
+                        </td>
+                      ))}
+                    </tr>
+                    <tr id={key + "-notes"} hidden={hidden || !open}>
+                      <td
+                        colSpan={apps.length + 1}
+                        className="bg-white/[0.025] p-0"
+                      >
+                        <div className="sticky start-0 w-fit max-w-[min(85vw,70ch)] p-4">
+                          <p className="m-0 text-base leading-relaxed text-[var(--b-text-secondary)]">
+                            {note}
+                          </p>
+                          <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2">
+                            {sources.map(
+                              (url, i) =>
+                                url && (
+                                  <a
+                                    className={sourceLink}
+                                    key={apps[i]}
+                                    href={url}
+                                  >
+                                    {values[i] === "mod"
+                                      ? apps[i] === "Compositor"
+                                        ? "Compare edits"
+                                        : mod
+                                      : apps[i]}{" "}
+                                    ·{" "}
+                                    {id === "open-psd" &&
+                                    apps[i] === "Compositor"
+                                      ? "Decoder test"
+                                      : tested?.includes(i)
+                                        ? "Hands-on"
+                                        : values[i] === "mod"
+                                          ? "Mod"
+                                          : "Source"}
+                                  </a>
+                                ),
+                            )}
+                            <a className={sourceLink} href={"#" + key}>
+                              <IconLink size={14} aria-hidden />
+                              {reportCopy.permalink}
+                            </a>
+                          </div>
+                        </div>
+                      </td>
+                    </tr>
+                  </Fragment>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      </TooltipProvider>
+      <ExpandRows
+        expanded={more}
+        onToggle={() => {
+          setMore(!more);
+          if (more) setExpanded([]);
+        }}
+        count={rows.length}
+        limit={limit}
+        noun="features"
+        target="feature-table"
+      />
+      {combined && (
+        <p
+          id="additional-features"
+          className="mt-3 scroll-mt-36 text-sm text-[var(--b-text-secondary)]"
+        >
+          {article.counts[report.rows.length] ?? report.rows.length}{" "}
+          {article.core} {combined.rows.length} {article.extra}
+        </p>
+      )}
+      <div className="mt-4 flex flex-wrap items-baseline justify-between gap-3 text-sm text-[var(--b-text-secondary)]">
+        <p className="m-0">
+          {evidenceNote}{" "}
+          <a className={sourceLink} href={evidenceUrl + "#feature-checks"}>
+            {article.method}
+          </a>
+          {slug === "miro" && (
+            <>
+              {" "}
+              ·{" "}
+              <a
+                className={sourceLink}
+                href={evidenceUrl.replace(
+                  "/README.md",
+                  "/diagram-checks/README.md",
+                )}
+              >
+                {article.diagramTests}
+              </a>
+            </>
+          )}
+        </p>
+        <DataDate section="features" />
+      </div>
+      {!combined && <AdditionalFeatures slug={slug} apps={apps} />}
+    </section>
+  );
+}
+
+// Editorial content for the English comparison edition.
+const article = {
+  counts: { 9: "Nine" } as Record<number, string>,
+  core: "core features count toward the grade. The other",
+  extra: "are extras worth knowing before you switch.",
+  method: "How we verify features",
+  scroll: "Swipe across the table to see all the apps.",
+  diagramTests: "Diagram library tests",
+};

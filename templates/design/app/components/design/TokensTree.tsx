@@ -34,6 +34,7 @@ export type TokenSortKey = "stored" | "name" | "value" | "type";
 export type TokenSort = { by: TokenSortKey; direction: "asc" | "desc" };
 
 const TOKEN_NAME = /^[a-z0-9][a-z0-9-]*$/;
+const SECTION_GAP = 8;
 
 export function tokenDisplayName(cssVar: string): string {
   return cssVar.replace(/^--/, "");
@@ -321,7 +322,7 @@ export function TokensTree({
         <DesignFileTreeViewport>
           {(height) => (
             <LayerTree
-              className="[--layer-tree-surface:var(--surface-nav)] [&_.layer-tree-disclosure:empty]:hidden [&_.layer-tree-disclosure:empty+.layer-tree-icon]:ms-0"
+              className="[--layer-tree-row-height:var(--control-height-3)] [--layer-tree-surface:var(--surface-nav)] [&_.layer-tree-disclosure:empty]:hidden [&_.layer-tree-disclosure:empty+.layer-tree-icon]:ms-0"
               aria-label={t("designEditor.tokens.title")}
               viewportHeight={height}
               items={items}
@@ -329,8 +330,12 @@ export function TokensTree({
               handle={tree}
               selection={selection}
               onSelectionChange={setSelection}
+              rowGapBefore={(item, previous) =>
+                item.group && !previous.group ? SECTION_GAP : 0
+              }
               getRowProps={(item) => ({
                 "data-token-id": item.token?.cssVar,
+                "data-section": item.group ? "" : undefined,
                 className:
                   clipboard?.cut &&
                   clipboard.tokens.some((entry) => entry.cssVar === item.id)
@@ -411,10 +416,7 @@ export function TokensTree({
               }}
               getActionLabel={actionLabel}
               renderIcon={(item) => {
-                if (item.group) {
-                  const { Icon } = groupMeta(item.group);
-                  return <Icon aria-hidden />;
-                }
+                if (item.group) return null;
                 const token = item.token;
                 if (!token) return null;
                 if (isColor(token)) {

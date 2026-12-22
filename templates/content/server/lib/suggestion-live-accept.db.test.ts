@@ -1013,30 +1013,29 @@ describe("accepting a suggestion on a Page written through its live copy", () =>
       const quote = "closing paragraph";
       const at = text.indexOf(quote);
       const created = "2026-10-01T00:00:00.000Z";
-      await getDb()
-        .insert(schema.documentComments)
-        .values({
-          id: `comment-${documentId}`,
-          ownerEmail,
-          documentId,
-          threadId: `comment-${documentId}`,
-          content: "Look at this",
-          quotedText: quote,
-          anchorPrefix: text.slice(Math.max(0, at - 32), at),
-          anchorSuffix: text.slice(at + quote.length, at + quote.length + 32),
-          anchorStartOffset: at,
-          authorEmail: ownerEmail,
-          createdAt: created,
-          updatedAt: created,
-        });
+      const { seedDocumentComments } =
+        await import("./document-comment-mirror.test-fixture.js");
+      await seedDocumentComments({
+        id: `comment-${documentId}`,
+        ownerEmail,
+        documentId,
+        threadId: `comment-${documentId}`,
+        content: "Look at this",
+        quotedText: quote,
+        anchorPrefix: text.slice(Math.max(0, at - 32), at),
+        anchorSuffix: text.slice(at + quote.length, at + quote.length + 32),
+        anchorStartOffset: at,
+        authorEmail: ownerEmail,
+        createdAt: created,
+        updatedAt: created,
+      });
       const suggestion = await suggest(documentId, "sets the scene", "opens");
       await decide(suggestion, "accepted");
 
       const after = commentAnchorText((await stored(documentId)).content);
-      const [comment] = await getDb()
-        .select()
-        .from(schema.documentComments)
-        .where(eq(schema.documentComments.id, `comment-${documentId}`));
+      const { storedComment } =
+        await import("./document-comment-mirror.test-fixture.js");
+      const comment = await storedComment(`comment-${documentId}`);
       expect(comment).toMatchObject({
         quotedText: quote,
         anchorStartOffset: after.indexOf(quote),
@@ -1072,8 +1071,10 @@ describe("accepting a suggestion on a Page written through its live copy", () =>
         createdAt: now,
         updatedAt: now,
       };
-      await getDb().insert(schema.documentComments).values(comment);
       const { commentThreadDigest } = await import("./comment-ai.js");
+      const { seedDocumentComments } =
+        await import("./document-comment-mirror.test-fixture.js");
+      await seedDocumentComments(comment);
       const requestId = `ai-request-${documentId}`;
       await getDb()
         .insert(schema.commentAiRequests)
@@ -1101,12 +1102,12 @@ describe("accepting a suggestion on a Page written through its live copy", () =>
       await decide(suggestion, "accepted");
 
       const after = commentAnchorText((await stored(documentId)).content);
-      const [anchored] = await getDb()
-        .select()
-        .from(schema.documentComments)
-        .where(eq(schema.documentComments.id, comment.id));
-      expect(anchored!.quotedText).toBe("opens");
-      expect(anchored!.anchorStartOffset).toBe(after.indexOf("opens"));
+      const { storedComment } =
+        await import("./document-comment-mirror.test-fixture.js");
+      const anchored = await storedComment(comment.id);
+      // oracle-change: Content no longer keeps a copy in its old table to compare with the kit.
+      expect(anchored?.quotedText).toBe("opens");
+      expect(anchored?.anchorStartOffset).toBe(after.indexOf("opens"));
     },
   );
 });

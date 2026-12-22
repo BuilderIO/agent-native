@@ -183,7 +183,12 @@ function SelectableObject() {
 }
 
 export const KeyboardSelection: Story = {
-  render: () => <SelectableObject />,
+  render: () => (
+    <div className="flex flex-wrap items-center gap-4">
+      <SelectableObject />
+      <Sample caption="Keyboard focus" tone="component" focused selected />
+    </div>
+  ),
   play: async ({ canvas, userEvent }) => {
     const object = canvas.getByRole("button", { name: "Profile card" });
     await userEvent.tab();
@@ -199,7 +204,10 @@ export const NestedTones: Story = {
   render: () => (
     <SelectionSurface tone="instance" className="grid w-fit gap-3">
       <SelectionLabel>Instance</SelectionLabel>
-      <SelectionSurface tone="object">
+      <SelectionSurface
+        tone="object"
+        className="ms-4 border-s border-line pl-3"
+      >
         <SelectionLabel>Nested object</SelectionLabel>
       </SelectionSurface>
       <SelectionLabel>Instance sibling</SelectionLabel>

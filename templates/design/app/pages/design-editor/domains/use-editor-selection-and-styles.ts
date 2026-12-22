@@ -47,13 +47,11 @@ import type {
 } from "@/components/design/types";
 import { type RepromptDraftRequest } from "@/components/visual-editor";
 import { noteUserAction } from "@/lib/app-events";
-import type { UploadedFont } from "@/lib/font-upload";
 
 import {
   canonicalizeElementInfoFromProjection,
   type EffectiveCodeLayerState,
   resolveCodeLayerNodeFromElementInfo,
-  ensureUploadedFontFaceInHtml,
   type SelectedLayerTarget,
 } from "../code-layer-state";
 import {
@@ -1510,37 +1508,6 @@ export function useEditorSelectionAndStyles({
     ],
   );
 
-  const handleFontUploaded = useCallback(
-    async (font: UploadedFont) => {
-      if (!activeFile?.id || activeCanvasSourceType !== "inline") {
-        throw new Error(t("common.genericError"));
-      }
-      const currentContent = getFreshActiveContent();
-      const nextContent = ensureUploadedFontFaceInHtml(currentContent, font);
-      const result = applyFileContentUpdate(activeFile.id, nextContent, {
-        forcePreviewFullDocument: true,
-        refreshPreview: false,
-        recordHistory: false,
-      });
-      if (result.status !== "accepted") {
-        throw new Error(t("common.genericError"));
-      }
-      handleStyleChange(
-        "fontFamily",
-        `${JSON.stringify(font.family)}, sans-serif`,
-      );
-    },
-    [
-      activeCanvasSourceType,
-      activeFile?.id,
-      applyFileContentUpdate,
-      ensureUploadedFontFaceInHtml,
-      getFreshActiveContent,
-      handleStyleChange,
-      t,
-    ],
-  );
-
   const handleTextContentChange = useCallback(
     (
       selector: string,
@@ -1779,7 +1746,6 @@ export function useEditorSelectionAndStyles({
     handleToggleStrikethroughHotkey,
     handleStylesChange,
     commitStylesByTarget,
-    handleFontUploaded,
     handleTextContentChange,
     handleScreenGridGroupChange,
     handleFrameSelection,

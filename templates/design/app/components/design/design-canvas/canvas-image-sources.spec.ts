@@ -204,3 +204,57 @@ describe("canvas image token", () => {
     expect(sources.canvasImageBootstrapMarkup()).toContain("tok_new");
   });
 });
+
+describe("canvas image proxy on another origin", () => {
+  afterEach(() => {
+    vi.doUnmock("@agent-native/core/client/api-path");
+  });
+
+  async function loadWithApiPath(route: string) {
+    vi.doMock("@agent-native/core/client/api-path", () => ({
+      appApiPath: () => route,
+    }));
+    mocks.callAction.mockResolvedValue(available("tok_split"));
+    const sources = await load();
+    await flush();
+    return sources;
+  }
+
+  it("proxies through the API origin and reports it for restores", async () => {
+    const sources = await loadWithApiPath(
+      "https://design-api.example/api/canvas-image",
+    );
+    const out = sources.withCanvasRenderSources(`<img src="${PHOTO}">`);
+    expect(out).toContain(
+      `https://design-api.example/api/canvas-image?src=${encodeURIComponent(PHOTO)}`,
+    );
+    expect(out).toContain("&amp;t=tok_split");
+    expect(sources.canvasImageProxyOrigin()).toBe("https://design-api.example");
+    expect(sources.canvasImageBootstrapMarkup()).toContain(
+      'data-origin="https://design-api.example"',
+    );
+  });
+
+  it("keeps the page origin as the proxy origin when the route is relative", async () => {
+    const sources = await loadWithApiPath("/api/canvas-image");
+    expect(sources.canvasImageProxyOrigin()).toBe(window.location.origin);
+    expect(sources.withCanvasRenderSources(`<img src="${PHOTO}">`)).toContain(
+      `${window.location.origin}/api/canvas-image?src=`,
+    );
+  });
+
+  it("warns once and stays off when the API base is not http(s)", async () => {
+    const sources = await loadWithApiPath(
+      "ftp://design-api.example/api/canvas-image",
+    );
+    const html = `<img src="${PHOTO}">`;
+    expect(sources.withCanvasRenderSources(html)).toBe(html);
+    expect(sources.canvasImageProxyOrigin()).toBeUndefined();
+    const proxyWarnings = vi
+      .mocked(console.warn)
+      .mock.calls.filter(([message]) =>
+        String(message).startsWith("[canvas-image] proxy disabled"),
+      );
+    expect(proxyWarnings).toHaveLength(1);
+  });
+});

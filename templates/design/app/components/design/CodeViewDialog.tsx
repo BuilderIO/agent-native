@@ -1,6 +1,6 @@
 import { useActionQuery } from "@agent-native/core/client/hooks";
 import { useT } from "@agent-native/core/client/i18n";
-import { Button, IconButton } from "@agent-native/toolkit/ui/base-ui/button";
+import { Button } from "@agent-native/toolkit/ui/base-ui/button";
 import {
   Dialog,
   DialogBody,
@@ -10,34 +10,12 @@ import {
 } from "@agent-native/toolkit/ui/base-ui/dialog";
 import { Skeleton } from "@agent-native/toolkit/ui/base-ui/skeleton";
 import { Text } from "@agent-native/toolkit/ui/base-ui/text";
-import { IconCode } from "@tabler/icons-react";
 import { useState } from "react";
 
 interface CodeViewResult {
   files: { path: string; size: number }[];
   skipped: { path: string; reason: string }[];
   file?: { path: string; content: string | null };
-}
-
-export function CodeViewButton({ designId }: { designId: string }) {
-  const t = useT();
-  const [open, setOpen] = useState(false);
-  return (
-    <>
-      <IconButton
-        type="button"
-        size="sm"
-        variant="ghost"
-        color="gray"
-        aria-label={t("designEditor.code.menu")}
-        title={t("designEditor.code.menu")}
-        onClick={() => setOpen(true)}
-      >
-        <IconCode aria-hidden="true" />
-      </IconButton>
-      <CodeViewDialog designId={designId} open={open} onOpenChange={setOpen} />
-    </>
-  );
 }
 
 export function CodeViewDialog({

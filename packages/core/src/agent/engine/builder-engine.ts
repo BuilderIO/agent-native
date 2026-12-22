@@ -1,5 +1,10 @@
 import { isTransientDatabaseError } from "../../db/client.js";
 import {
+  AnStudioAccountError,
+  fetchWithAnStudioKey,
+  getAnStudioKey,
+} from "../../server/an-studio-account.js";
+import {
   AN_USER_ID_HEADER,
   type AnStudioChatIdentity,
 } from "../../server/an-studio-service-account.js";
@@ -20,9 +25,12 @@ import {
   type BuilderGatewayLane,
 } from "../../server/credential-provider.js";
 import {
+  getRequestContext,
   getRequestOrgId,
   getRequestRunContext,
   getRequestUserEmail,
+  runWithRequestContext,
+  type AnStudioRequestContext,
 } from "../../server/request-context.js";
 import { builderSubscriptionUpgradeUrl } from "../../shared/builder-link-tracking.js";
 import {
@@ -39,6 +47,7 @@ import {
   getCachedBuilderSupportedModels,
 } from "../builder-gateway-models.js";
 import { isInBackgroundFunctionRuntime } from "../durable-background.js";
+import { isShortRequestWallRuntime } from "../host-runtime.js";
 import { BUILDER_MODEL_CONFIG } from "../model-config.js";
 import { getBuilderGatewayRequestHeaders } from "./builder-gateway-headers.js";
 import {
@@ -248,6 +257,32 @@ class BuilderEngine implements AgentEngine {
     const creds =
       this.configuredCredentials ??
       (await resolveBuilderGatewayCredentialsDetailed());
+    let studio: AnStudioRequestContext | null = null;
+    if (this.anStudio) {
+      const owner = { email: this.anStudio.email, orgId: this.anStudio.orgId };
+      try {
+        studio = { owner, ...(await getAnStudioKey(owner)) };
+      } catch (error) {
+        if (
+          !(error instanceof AnStudioAccountError) ||
+          error.code !== "account_exists"
+        ) {
+          if (privateContent) {
+            yield builderPrivateStop(500);
+            return;
+          }
+          if (!(error instanceof AnStudioAccountError)) throw error;
+          yield gatewayErrorStop(
+            {
+              error: error.message,
+              errorCode: LLM_MISSING_CREDENTIALS_ERROR_CODE,
+            },
+            false,
+          );
+          return;
+        }
+      }
+    }
     const ownerEmail = this.anStudio?.email ?? getRequestUserEmail();
     // A personal automation run with no connection of its own uses its org's.
     const orgId =
@@ -263,7 +298,7 @@ class BuilderEngine implements AgentEngine {
         >["access"]
       | null = null;
     let hasStoredOAuth = false;
-    if (ownerEmail) {
+    if (ownerEmail && !studio) {
       let accessState: Awaited<
         ReturnType<typeof resolveBuilderOAuthRequestAccessState>
       >;
@@ -342,14 +377,17 @@ class BuilderEngine implements AgentEngine {
         return;
       }
     }
-    const authHeader = oauthAccess
-      ? `Bearer ${oauthAccess.accessToken}`
-      : !this.anStudio && !hasStoredOAuth && creds.privateKey
-        ? `Bearer ${creds.privateKey}`
-        : null;
-    const spaceId = creds.publicKey;
-    const builderUserId = oauthAccess ? undefined : creds.userId;
-    const creditsLane = oauthAccess ? false : isBuilderCreditsLane(creds);
+    const authHeader = studio
+      ? `Bearer ${studio.key.privateKey}`
+      : oauthAccess
+        ? `Bearer ${oauthAccess.accessToken}`
+        : !hasStoredOAuth && creds.privateKey
+          ? `Bearer ${creds.privateKey}`
+          : null;
+    const spaceId = studio ? studio.key.spaceId : creds.publicKey;
+    const builderUserId = studio || oauthAccess ? undefined : creds.userId;
+    const creditsLane =
+      oauthAccess || studio ? false : isBuilderCreditsLane(creds);
     if (!authHeader || (!oauthAccess && !spaceId)) {
       if (privateContent) {
         yield builderPrivateStop();
@@ -361,17 +399,6 @@ class BuilderEngine implements AgentEngine {
       // generic message while the workspace had Builder connected). The error
       // code stays missing_credentials because handlers and the visitor copy key
       // on it; what changes is the reason the reader sees.
-      if (this.anStudio) {
-        yield gatewayErrorStop(
-          {
-            error:
-              "The AN Studio service account is not connected to Builder. Reconnect its Builder account, then try again.",
-            errorCode: LLM_MISSING_CREDENTIALS_ERROR_CODE,
-          },
-          creditsLane,
-        );
-        return;
-      }
       if (!ownerEmail) {
         yield gatewayErrorStop(
           {
@@ -535,22 +562,27 @@ class BuilderEngine implements AgentEngine {
       opts.abortSignal,
       gatewayTimeoutMs,
     );
-    const requestGateway = (authorization: string) =>
-      fetch(gatewayUrl.toString(), {
+    const requestGateway = (authorization: string) => {
+      const init: RequestInit = {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
           Authorization: authorization,
           ...(spaceId && !oauthAccess ? { "x-builder-api-key": spaceId } : {}),
           ...getBuilderGatewayRequestHeaders(),
-          ...(this.anStudio
-            ? { [AN_USER_ID_HEADER]: this.anStudio.anUserId }
-            : {}),
+          ...(studio ? { [AN_USER_ID_HEADER]: studio.anUserId } : {}),
           ...(builderUserId ? { "x-builder-user-id": builderUserId } : {}),
         },
         body: payload,
         signal: gatewayAbort.signal,
-      });
+      };
+      return studio
+        ? (runWithRequestContext(
+            { ...getRequestContext(), anStudio: studio },
+            () => fetchWithAnStudioKey(gatewayUrl.toString(), init),
+          ) as Promise<Response>)
+        : fetch(gatewayUrl.toString(), init);
+    };
     const startGatewayRequest = (authorization: string) =>
       startModelDispatch(opts, () => {
         try {
@@ -721,7 +753,7 @@ class BuilderEngine implements AgentEngine {
           creditsLane,
           requestShape,
           privateContent,
-          recordLegacyCredentialFailure: !oauthAccess,
+          recordLegacyCredentialFailure: !oauthAccess && !studio,
           oauthScope: oauthAccess?.scope,
         });
         return;
@@ -796,7 +828,7 @@ class BuilderEngine implements AgentEngine {
         requestStartedAt: tStart,
         requestShape,
         privateContent,
-        recordLegacyCredentialFailure: !oauthAccess,
+        recordLegacyCredentialFailure: !oauthAccess && !studio,
         oauthScope: oauthAccess?.scope,
       });
     } finally {
@@ -1784,7 +1816,7 @@ function resolveMaxBuilderGatewayTimeoutMs(): number {
     return MAX_BACKGROUND_BUILDER_GATEWAY_TIMEOUT_MS;
   }
 
-  if (!isHostedBuilderRuntime()) {
+  if (!isShortRequestWallRuntime()) {
     return MAX_LOCAL_BUILDER_GATEWAY_TIMEOUT_MS;
   }
 
@@ -1797,30 +1829,6 @@ function resolveMaxBuilderGatewayTimeoutMs(): number {
     // ignore malformed override
   }
   return MAX_HOSTED_FOREGROUND_BUILDER_GATEWAY_TIMEOUT_MS;
-}
-
-function isHostedBuilderRuntime(): boolean {
-  if (
-    process.env.NETLIFY &&
-    process.env.NETLIFY !== "false" &&
-    process.env.NETLIFY_LOCAL !== "true"
-  ) {
-    return true;
-  }
-  if (
-    process.env.AWS_LAMBDA_FUNCTION_NAME &&
-    process.env.NETLIFY_LOCAL !== "true"
-  ) {
-    return true;
-  }
-  return Boolean(
-    process.env.CF_PAGES ||
-    process.env.VERCEL ||
-    process.env.VERCEL_ENV ||
-    process.env.RENDER ||
-    process.env.FLY_APP_NAME ||
-    process.env.K_SERVICE,
-  );
 }
 
 function getBuilderGatewayTimeoutMs(): number {

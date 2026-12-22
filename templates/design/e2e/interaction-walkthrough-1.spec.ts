@@ -204,7 +204,7 @@ test.describe("interaction: button component", () => {
     ).toEqual(await app.designRect("label"));
   });
 
-  test("inspector controls edit fill, stroke, corner radius, shadow, and padding", async ({
+  test("inspector controls edit fill, border, corner radius, shadow, and padding", async ({
     app,
   }) => {
     const id = await app.seed(FRAME_SCREEN);
@@ -222,8 +222,8 @@ test.describe("interaction: button component", () => {
     const color = fill.getByRole("textbox", { name: "Color" }).first();
     await color.fill("DEB0FB");
     await color.press("Enter");
-    await inspectorSection(page, /^Stroke$/i)
-      .getByRole("button", { name: "Add stroke" })
+    await inspectorSection(page, /^Border$/i)
+      .getByRole("button", { name: "Add border" })
       .last()
       .click();
     await setInspectorInput(
@@ -235,7 +235,8 @@ test.describe("interaction: button component", () => {
       .getByRole("button", { name: "Add effect" })
       .click();
     await page.getByRole("menuitem", { name: "Drop shadow" }).click();
-    const autoLayout = inspectorSection(page, /Auto layout/i);
+    // oracle-change: padding moved from the removed Auto layout section into the Layout section
+    const autoLayout = inspectorSection(page, /^Layout$/i);
     await setInspectorInput(autoLayout, "Left / Right", "32");
     await setInspectorInput(autoLayout, "Top / Bottom", "24");
     await app.settled();

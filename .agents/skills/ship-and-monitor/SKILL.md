@@ -29,6 +29,11 @@ deploy-preview checks; verify the Actions run and its built-in per-site smoke
 checks when beta deployment is in scope. Those checks do not require an extra
 independent app smoke for routine source changes.
 Never cancel, re-dispatch, or pin duplicate beta publisher runs; automatic/handoff runs coalesce pending runs, manual runs use run-specific groups, and publishes serialize.
+To rebuild only some beta sites, such as to pick up a changed Netlify build
+variable, dispatch it with comma-separated ids:
+`gh workflow run deploy-beta-sites-prebuilt.yml -f sites=design,analytics`.
+Blank `sites` publishes every site, an unknown id fails before any build, and
+`sites` cannot be combined with `handoff`.
 When beta verification is requested or warranted by the gate below, use the
 first successful publish whose source contains your merge. Do not wait for beta
 solely because the merge triggered a publish.

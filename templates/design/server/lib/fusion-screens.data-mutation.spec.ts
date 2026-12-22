@@ -108,6 +108,22 @@ beforeEach(() => {
 });
 
 describe("fusion screen designs.data mutation", () => {
+  it("titles screens with accented letters word by word", async () => {
+    const result = await upsertFusionScreens({
+      designId: "design-1",
+      previewUrl: "https://example.test",
+      paths: ["/über-uns", "/e\u0301lan"],
+      width: 800,
+      height: 600,
+      gap: 100,
+    });
+
+    expect(result.screens.map((screen) => screen.title)).toEqual([
+      "Über Uns",
+      "E\u0301lan",
+    ]);
+  });
+
   it("places URL screens against the latest board without dropping sibling keys", async () => {
     const result = await upsertFusionScreens({
       designId: "design-1",

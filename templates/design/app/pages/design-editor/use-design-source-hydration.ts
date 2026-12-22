@@ -59,7 +59,7 @@ export function useDesignSourceHydration(
       if (warmed) return warmed;
       const result = await callAction<SourceReadResult>(
         "get-design",
-        { id: designId, fileId },
+        { id: designId, fileId, includeDesignData: false },
         {
           method: "GET",
           signal,

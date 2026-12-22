@@ -17,11 +17,14 @@ const meta = {
   parameters: { layout: "padded", docs: { description: { component: guide } } },
   args: { defaultValue: "#0a6bd6", disabled: false },
   decorators: [
-    (Story) => (
-      <div className="w-72 rounded-control bg-surface-raised">
+    (Story, context) =>
+      context.name === "Formats" ? (
         <Story />
-      </div>
-    ),
+      ) : (
+        <div className="w-72 rounded-control bg-surface-raised">
+          <Story />
+        </div>
+      ),
   ],
 } satisfies Meta<typeof ColorPicker>;
 
@@ -48,7 +51,7 @@ export const Playground: Story = {
 
 /** The picker in a PaintPickerPopup, as the editor composes it. */
 export const InPopover: Story = {
-  decorators: [],
+  parameters: { docs: { story: { inline: false, height: "640px" } } },
   render: (args) => (
     <Popover defaultOpen>
       <PopoverTrigger render={<Button variant="surface" color="gray" />}>
@@ -63,7 +66,6 @@ export const InPopover: Story = {
 
 /** Each format's channel fields. */
 export const Formats: Story = {
-  decorators: [],
   render: (args) => (
     <div className="flex flex-wrap gap-4">
       {(["hex", "rgb", "hsl", "hsb", "p3", "oklch"] as const).map((format) => (

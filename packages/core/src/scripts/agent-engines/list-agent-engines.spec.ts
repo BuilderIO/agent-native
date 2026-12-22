@@ -1,6 +1,7 @@
 import { describe, expect, it, beforeEach, vi } from "vitest";
 
 describe("list-agent-engines", () => {
+  let prefetchAppSecrets: ReturnType<typeof vi.fn>;
   let readAppSecrets: ReturnType<typeof vi.fn>;
   let readAppSecret: ReturnType<typeof vi.fn>;
   let userSettings: Map<string, Record<string, unknown>>;
@@ -82,9 +83,11 @@ describe("list-agent-engines", () => {
       }),
       resolveDefaultAgentEngineAuthority: vi.fn(async () => defaultAuthority),
     }));
+    prefetchAppSecrets = vi.fn(async () => {});
     readAppSecrets = vi.fn().mockResolvedValue(new Map());
     readAppSecret = vi.fn().mockResolvedValue(null);
     vi.doMock("../../secrets/storage.js", () => ({
+      prefetchAppSecrets,
       readAppSecret: (...args: unknown[]) => readAppSecret(...args),
       readAppSecrets,
     }));
@@ -167,7 +170,7 @@ describe("list-agent-engines", () => {
     );
 
     expect(
-      readAppSecrets.mock.calls.some(
+      prefetchAppSecrets.mock.calls.some(
         ([args]) =>
           args.keys.includes("OPENAI_API_KEY") &&
           args.keys.includes("ANTHROPIC_API_KEY"),

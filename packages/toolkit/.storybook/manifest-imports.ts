@@ -8,7 +8,9 @@ import { standaloneImports, standalonePackage } from "./public-imports.js";
 
 const RECIPES = new Set([
   "patterns-editor-workspace",
+  "patterns-studio-inspector",
   "patterns-announcement",
+  "patterns-mention-menu",
   "components-menu-craft",
 ]);
 
@@ -184,7 +186,8 @@ export function withImportTags(
           const sources = storyModules(entry.path);
           const module = sources.get(entry.name);
           const cssInputs = module && inputsByModule.get(module);
-          const recipe = RECIPES.has(entry.id);
+          const copyable = entry.id === "patterns-editor-recipes";
+          const recipe = copyable || RECIPES.has(entry.id);
           const standalone =
             module &&
             standaloneImports(module).startsWith(standalonePackage.name + "/");
@@ -207,6 +210,17 @@ export function withImportTags(
             source.startsWith("."),
           );
           const stories = entry.stories.map((story) => {
+            if (copyable) {
+              const recipe = "recipes/" + story.id.split("--").at(-1) + ".tsx";
+              return {
+                ...story,
+                recipe,
+                snippet: fs.readFileSync(
+                  path.resolve(projectRoot, "../design-system-react", recipe),
+                  "utf8",
+                ),
+              };
+            }
             if (
               !recipe &&
               !fixtures.some(([name]) => story.snippet?.includes(name))

@@ -42,6 +42,8 @@ describe("document editor history", () => {
       redo: vi.fn(),
       undoMarker: vi.fn(),
       currentUndoMarker: vi.fn(),
+      historyPosition: vi.fn(),
+      currentHistoryPosition: vi.fn(),
       replaceWithAuthoritativeContent: vi.fn(() => true),
     };
 
@@ -68,6 +70,8 @@ describe("document editor history", () => {
       redo: vi.fn(),
       undoMarker: vi.fn(),
       currentUndoMarker: vi.fn(),
+      historyPosition: vi.fn(),
+      currentHistoryPosition: vi.fn(),
       replaceWithAuthoritativeContent: vi.fn(() => false),
     };
     expect(applyHistoryToDocumentBody(false, controller, restored)).toBe(false);
@@ -78,6 +82,18 @@ describe("document editor history", () => {
         content: restored.content,
         contentUpdatedAt: restored.updatedAt,
         contentRevision: restored.revision,
+      },
+    );
+    applyHistoryToDocumentBody(false, controller, {
+      ...restored,
+      collabContentRevision: restored.revision,
+    });
+    expect(controller.replaceWithAuthoritativeContent).toHaveBeenLastCalledWith(
+      {
+        content: restored.content,
+        contentUpdatedAt: restored.updatedAt,
+        contentRevision: restored.revision,
+        collabContentRevision: restored.revision,
       },
     );
   });

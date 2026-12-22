@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "photocraft-separate-texture",
+  "app": "photocraft",
+  "title": "Separate texture",
+  "description": "Move the radius slider until skin texture separates from skin tone, then retouch either layer independently.",
+  "summary": "Retouch skin texture and tone separately.",
+  "base": "3d66f4ef4448acd3ff969884df052d4b8cacf2f7",
+  "version": 1,
+  "defaultOn": false,
+  "icon": "assets/icon.svg",
+  "promoTile": "assets/preview-1.webp",
+  "screenshots": ["assets/preview-1.webp", "assets/preview-2.webp"],
+  "author": "Agent Native",
+  "kind": "source",
+  "metadata": {
+    "intent": "Add Separate texture beside Apply Image in PhotoCraft’s Image menu. On an 8-bit RGB pixel layer, use the native filter dialog to preview Tone or Texture while adjusting Radius. Apply creates a Frequency Separation group with Texture in Linear Light above a Gaussian-blurred Tone layer. Keep the original layer and make the whole change undoable in one step."
+  }
+}

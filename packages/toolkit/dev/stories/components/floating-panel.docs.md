@@ -2,8 +2,16 @@ Use a FloatingPanel for a bare panel that floats over content, such as a floatin
 
 ```tsx
 import { FloatingPanel } from "@agent-native/toolkit/ui/base-ui/floating-panel";
+import { type ReactNode } from "react";
 
-<FloatingPanel padding="1" className="absolute bottom-4 left-1/2">
-  <Toolbar>...</Toolbar>
-</FloatingPanel>;
+export function FloatingPanelExample({ tools }: { tools: ReactNode }) {
+  return (
+    <FloatingPanel
+      padding="1"
+      style={{ position: "absolute", bottom: "var(--space-4)", left: "50%" }}
+    >
+      {tools}
+    </FloatingPanel>
+  );
+}
 ```

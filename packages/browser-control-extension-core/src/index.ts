@@ -31,3 +31,4 @@ export type {
   NativeRequest,
   NativeResponse,
 } from "./protocol";
+export { LeaseBoundControl } from "./lease-bound-control";

@@ -1,4 +1,5 @@
 // @vitest-environment jsdom
+import { MinusIcon } from "@radix-ui/react-icons";
 import {
   act,
   cleanup,
@@ -6,6 +7,7 @@ import {
   render,
   screen,
 } from "@testing-library/react";
+import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { CheckboxGroup } from "./checkbox-group.js";
@@ -238,9 +240,10 @@ describe("Checkbox part", () => {
     render(<Checkbox aria-label="All" indeterminate />);
     const box = screen.getByRole("checkbox", { name: "All" });
     expect(box.getAttribute("aria-checked")).toBe("mixed");
+    const dash = renderToStaticMarkup(<MinusIcon />).match(/ d="([^"]+)"/)?.[1];
     expect(
-      box.querySelector(".checkbox-indicator .tabler-icon-minus"),
-    ).not.toBeNull();
+      box.querySelector(".checkbox-indicator svg path")?.getAttribute("d"),
+    ).toBe(dash);
   });
 
   it("holds the checked values of a group", () => {

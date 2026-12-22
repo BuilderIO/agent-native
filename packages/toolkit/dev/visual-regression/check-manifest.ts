@@ -5,6 +5,8 @@ import path from "node:path";
 import ts from "typescript";
 import { z } from "zod";
 
+import { guideUrl } from "../../.storybook/reference-markdown.ts";
+
 const output = process.argv[2];
 if (!output) throw new Error("Expected the static Storybook directory");
 function read(file: string): unknown {
@@ -136,6 +138,23 @@ assert(
   docs["introduction--docs"]?.content.includes(library.stylesheet),
   "Missing standalone CSS setup",
 );
+for (const entry of library.modules) {
+  const id = entry.path.slice(library.name.length + 1);
+  const page = guideUrl(id).split("/").at(-1);
+  assert(
+    page && Object.hasOwn(entries, page),
+    id + " has no matching Storybook page",
+  );
+  const markdown = readFileSync(
+    path.join(output, "components", id + ".md"),
+    "utf8",
+  );
+  assert(
+    markdown.includes(entry.path) && markdown.includes(library.version),
+    id + " is out of date",
+  );
+  checkGuide(id, markdown);
+}
 for (const [id, doc] of Object.entries(docs)) checkGuide(id, doc.content);
 for (const [id, entry] of Object.entries(components)) {
   checkGuide(id, entry.description);

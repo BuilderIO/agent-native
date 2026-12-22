@@ -8,7 +8,7 @@ import {
   MenuPopup,
   MenuTrigger,
 } from "@agent-native/toolkit/ui/base-ui/menu";
-import { IconChevronDown, IconResize, IconX } from "@tabler/icons-react";
+import { ChevronDownIcon, Cross2Icon, SizeIcon } from "@radix-ui/react-icons";
 import { useState } from "react";
 
 import type { ElementInfo } from "../types";
@@ -100,7 +100,7 @@ export function ScaleProperties({
             label={t("editPanel.scale.exit")}
             onClick={controls.onExit}
           >
-            <IconX className="size-3.5" />
+            <Cross2Icon className="size-3.5" />
           </SectionIconButton>
         }
       >
@@ -140,7 +140,7 @@ export function ScaleProperties({
               <ScrubStyleInput
                 label={factorLabel}
                 hideIcon={false}
-                icon={IconResize}
+                icon={SizeIcon}
                 ariaLabel={factorLabel}
                 value={String(roundFactor(factor))}
                 unit="x"
@@ -166,7 +166,7 @@ export function ScaleProperties({
                   />
                 }
               >
-                <IconChevronDown aria-hidden />
+                <ChevronDownIcon aria-hidden />
               </MenuTrigger>
               <MenuPopup size="sm" align="end">
                 {SCALE_PRESETS.map((preset) => (

@@ -33,27 +33,11 @@ async function openScreen(app: App) {
 }
 
 async function waitForTokenOption(page: Page, field: Locator, name: string) {
-  // oracle-change: the token list rows and chevron carry data-property-token-* attributes; the sizing menu keeps data-token-field-option
-  const chevron = field.locator(
-    "xpath=following-sibling::*//button[@data-property-token-chevron]",
-  );
-  const option = page.locator(
-    `[data-property-token-option="${name}"], [data-token-field-option="${name}"]`,
-  );
-  if (await chevron.count()) {
-    await chevron.click();
-    await expect(option).toBeVisible();
-    await chevron.click();
-  } else {
-    const axis = (await field.getAttribute("aria-label"))?.[0];
-    if (!axis) throw new Error("token field has no axis label");
-    await page
-      .getByRole("button", { name: new RegExp(`^${axis} sizing mode`) })
-      .click();
-    await expect(option).toBeVisible();
-    await page.keyboard.press("Escape");
-  }
-  await field.focus();
+  // oracle-change: clicking the field opens its token list; the chevron is decoration and there is no sizing mode button
+  await field.click();
+  await expect(
+    page.locator(`[data-property-token-option="${name}"]`),
+  ).toBeVisible();
 }
 
 test("W binds to a token from its list, keeps it through reload, and Detach keeps the value", async ({
@@ -71,7 +55,14 @@ test("W binds to a token from its list, keeps it through reload, and Detach keep
   const list = page.getByRole("listbox");
   await expect(list.getByRole("option").first()).toBeVisible();
   expect(
-    (await list.getByRole("option").allInnerTexts())
+    // oracle-change: the W list puts the sizing mode and min/max rows before the tokens, so only token rows are compared
+    (
+      await list
+        .locator(
+          '[role="option"]:not([data-property-token-option^="mode-"]):not([data-property-token-option^="constraints-"])',
+        )
+        .allInnerTexts()
+    )
       .slice(0, 3)
       .map((text) => text.replace(/\s+/g, " ").trim()),
   ).toEqual(["container-sm 640", "space-page 56", "space-14 56"]);

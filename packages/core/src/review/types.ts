@@ -134,6 +134,7 @@ export interface ReviewCommentPolicy {
    * Defaults to false.
    */
   agentDeleteApproval?: boolean;
+  invalidImages?: "omit" | "reject";
 }
 
 export interface ReviewAnchorKind {

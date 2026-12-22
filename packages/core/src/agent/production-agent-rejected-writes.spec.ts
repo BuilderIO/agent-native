@@ -1,4 +1,12 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import {
+  afterEach,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  onTestFinished,
+  vi,
+} from "vitest";
 import { z } from "zod";
 
 const currentTurnEvents = vi.hoisted(() =>
@@ -13,7 +21,11 @@ vi.mock("./run-store.js", () => ({
   getCurrentTurnEventsForThread: currentTurnEvents,
   insertRun: vi.fn(),
   updateRunHeartbeat: vi.fn(),
-  getRunAbortState: vi.fn(async () => ({ aborted: false, reason: null })),
+  getRunAbortState: vi.fn(async () => ({
+    aborted: false,
+    status: "running",
+    reason: null,
+  })),
   insertRunEvent: vi.fn(),
   updateRunStatusIfRunning: vi.fn(),
   markRunAborted: vi.fn(),
@@ -24,7 +36,7 @@ vi.mock("./run-store.js", () => ({
   setRunTerminalReason: vi.fn(),
 }));
 
-const { runAgentLoop, AGENT_INTERNAL_CONTINUE_PROMPT } =
+const { runAgentLoop, toolCallCacheKey, AGENT_INTERNAL_CONTINUE_PROMPT } =
   await import("./production-agent.js");
 import { actionArgumentsHash } from "../action-arguments-identity.js";
 import {
@@ -34,9 +46,11 @@ import {
   NoWriteError,
   noteExternalWrite,
 } from "../action.js";
+import { createFetchToolEntry } from "../extensions/fetch-tool.js";
 import { MCP_ACTION_RESULT_MARKER } from "../mcp-client/app-result.js";
 import { attachmentFailureToError } from "../private-blob/attachment-errors.js";
 import { deployedAction } from "../server/lazy-actions.harness.js";
+import { approvalKeyWithArguments } from "./approval-key.js";
 import type {
   AgentEngine,
   EngineEvent,
@@ -113,6 +127,7 @@ async function runCalls(
   actions: Record<string, ActionEntry>,
   calls: Array<{ name: string; input: Record<string, unknown> }>,
   resumed?: { threadId: string; history?: EngineMessage[] },
+  approveCalls = false,
 ): Promise<AgentChatEvent[]> {
   const events: AgentChatEvent[] = [];
   actions = Object.fromEntries(
@@ -131,6 +146,19 @@ async function runCalls(
       ...(resumed?.history ?? []),
     ],
     actions,
+    // A call on a slow CI runner has taken over a second, and a timed-out
+    // call fails these tests with a confusing missing-write assertion.
+    toolLimits: { timeoutMs: 4000 },
+    ...(approveCalls
+      ? {
+          approvedToolCalls: calls.map(({ name, input }) =>
+            approvalKeyWithArguments(
+              toolCallCacheKey(name, input),
+              actionArgumentsHash(input),
+            ),
+          ),
+        }
+      : {}),
     send: (event) => {
       events.push(event);
     },
@@ -174,6 +202,88 @@ function patchAction(written: string[]) {
 beforeEach(() => {
   vi.clearAllMocks();
   currentTurnEvents.mockResolvedValue([]);
+  // web-request with ${keys.NAME} placeholders needs a signed-in caller.
+  vi.stubEnv("AGENT_USER_EMAIL", "owner@example.com");
+  onTestFinished(() => vi.unstubAllEnvs());
+});
+
+describe("web-request write outcomes", () => {
+  const deniedUrl = "https://93.184.216.34/denied";
+  const allowedUrl = "https://1.1.1.1/allowed";
+  const request = (url: string) => ({
+    name: "web-request",
+    input: {
+      url,
+      method: "POST",
+      headers: '{"Authorization":"${keys.TEST_KEY}"}',
+      body: "{}",
+    },
+  });
+  const actions = () =>
+    createFetchToolEntry({
+      resolveKeys: async (text) => ({
+        resolved: text.replace("${keys.TEST_KEY}", "fake-value"),
+        usedKeys: text.includes("${keys.TEST_KEY}") ? ["TEST_KEY"] : [],
+      }),
+      validateUrl: async (url) => url.startsWith("https://1.1.1.1/"),
+    });
+
+  afterEach(() => vi.unstubAllGlobals());
+
+  it("allows a different POST after the initial key allowlist rejects before dispatch", async () => {
+    const fetchMock = vi.fn(
+      async (_url: string | URL | Request, _init?: RequestInit) =>
+        new Response("ok", { status: 200 }),
+    );
+    vi.stubGlobal("fetch", fetchMock);
+    const events = await runCalls(
+      actions(),
+      [request(deniedUrl), request(allowedUrl)],
+      undefined,
+      true,
+    );
+
+    const [rejected, sent] = toolDones(events);
+    expect(rejected.outcomeUnknown).toBeUndefined();
+    expect(rejected).toMatchObject({
+      isError: true,
+      errorCode: "web_request_url_blocked",
+      completedSideEffect: false,
+    });
+    expect(sent).toMatchObject({ completedSideEffect: true });
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(fetchMock.mock.calls[0]?.[0]).toBe(allowedUrl);
+    expectNoUnknownStop(events);
+  });
+
+  it("guards a different POST after a dispatched request has a blocked redirect", async () => {
+    const fetchMock = vi.fn(
+      async () =>
+        new Response(null, { status: 302, headers: { location: deniedUrl } }),
+    );
+    vi.stubGlobal("fetch", fetchMock);
+    const events = await runCalls(
+      actions(),
+      [request(allowedUrl), request("https://1.1.1.1/other")],
+      undefined,
+      true,
+    );
+
+    const [rejected, guarded] = toolDones(events);
+    expect(rejected).toMatchObject({
+      isError: true,
+      errorCode: "web_request_url_blocked",
+      outcomeUnknown: true,
+    });
+    expect(guarded.result).toContain(
+      "an earlier web-request call in this turn may have already applied",
+    );
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(guarded).toMatchObject({
+      isError: true,
+      completedSideEffect: false,
+    });
+  });
 });
 
 describeEachForm("a write rejected before it wrote", () => {

@@ -2480,7 +2480,10 @@ async function createTargetMcpUserCredentials(input: {
     ? (await getOrgDomain(input.orgId))?.trim().toLowerCase() || undefined
     : undefined;
   if ((input.firstPartyMcp || input.runtime) && input.orgId && !orgDomain) {
-    throw new Error("Workspace organization domain is unavailable.");
+    fail("Workspace organization domain is unavailable.", {
+      errorCode: "workspace_organization_domain_unavailable",
+      statusCode: 409,
+    });
   }
   const credentials: TargetMcpCredential[] = [];
   if (getGlobalA2ASecret()) {
@@ -3036,6 +3039,17 @@ async function createEmbedSessionForResolvedApp(input: {
         status: targetMcpErrorStatus(error),
         category: isRetryableTargetMcpError(error) ? "transient" : "permanent",
       });
+      if (
+        mcpToolCallWasNotSent(error) &&
+        error instanceof Error &&
+        error.message ===
+          'MCP server "target" does not expose tool "create_embed_session"'
+      ) {
+        throw new NoWriteError(
+          `App "${targetDetails.app}" does not offer embed sessions to Dispatch (${error.message}).`,
+          { errorCode: "embed_session_tool_unavailable", statusCode: 424 },
+        );
+      }
       throw error;
     }
   }

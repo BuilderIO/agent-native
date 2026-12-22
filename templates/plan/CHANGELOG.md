@@ -3,6 +3,12 @@
 All notable user-facing changes to Agent-Native Plan are documented here. Open it any
 time from the command menu (Cmd+K → "What's new").
 
+## 2026-12-22
+
+### Fixed
+
+- Plan source edits now keep the file header exactly as written.
+
 ## 2026-11-19
 
 ### Fixed

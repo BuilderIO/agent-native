@@ -3404,7 +3404,7 @@ describe("ApprovalAffordance", () => {
       ".agent-approval-card",
     ) as HTMLElement;
     const approvalCopy = Array.from(approvalCard.querySelectorAll("p")).find(
-      (p) => p.textContent === "Approve to run send-email?",
+      (p) => p.textContent === "Approve to run send email?",
     ) as HTMLParagraphElement;
     const actionButtons = Array.from(approvalCard.querySelectorAll("button"));
 

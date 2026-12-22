@@ -250,8 +250,6 @@ export function InteractSelectionToolbar({
                 labels={{
                   popup: t("editPanel.labels.font"),
                   mixed: "",
-                  search: t("root.commandSearch"),
-                  addFont: t("editPanel.fontPicker.uploadFont"),
                   catalogUnavailable: t(
                     "editPanel.fontPicker.catalogUnavailable",
                   ),

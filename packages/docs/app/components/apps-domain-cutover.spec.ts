@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import {
-  appsDomainUrl,
+  appsDomainCutoverPreviewQuery,
   isAppsDomainCutoverEnabled,
 } from "./apps-domain-cutover";
 
@@ -54,13 +54,16 @@ describe("apps domain cutover", () => {
     ).toBe(true);
   });
 
-  it("uses clean app routes for renamed tiles", () => {
-    expect(appsDomainUrl("dispatch")).toBe(
-      "https://apps.agent-native.com/slack",
-    );
-    expect(appsDomainUrl("clips")).toBe(
-      "https://apps.agent-native.com/meeting-notes",
-    );
-    expect(appsDomainUrl("slides")).toBe("https://apps.agent-native.com/decks");
+  it("carries only the explicit preview flag into desktop download links", () => {
+    expect(
+      appsDomainCutoverPreviewQuery(
+        new URLSearchParams("appsCutover=1&next=mail"),
+      ),
+    ).toBe("?appsCutover=1");
+    expect(
+      appsDomainCutoverPreviewQuery(
+        new URLSearchParams("appsCutover=0&next=mail"),
+      ),
+    ).toBe("");
   });
 });

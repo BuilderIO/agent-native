@@ -101,7 +101,7 @@ const deploymentRecord = {
   id: exampleDeploymentId,
   target: { environment: { name: "production", region: "us-west" } },
   reportUrl: `https://example.com/releases/${exampleDeploymentId}/checkout-report`,
-  checks: Array.from({ length: 30 }, (_, index) => `check-${index + 1}`),
+  checks: ["checkout", "refunds", "receipt"],
 };
 const structuredReply = message(
   "launch-record",
@@ -119,7 +119,7 @@ const structuredReply = message(
     "| id | Stable identifier for this deployment. |",
     "| `target.environment.region` | Region where the release runs. |",
     "| reportUrl | Link to the checkout report. |",
-    "| checks | The 30 checks included in the release gate. |",
+    "| checks | Checks included in the release gate. |",
   ].join("\n"),
 );
 const structuredRequest = message(

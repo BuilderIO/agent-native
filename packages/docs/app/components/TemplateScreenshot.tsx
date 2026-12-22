@@ -1,5 +1,4 @@
 import { BuilderImage } from "./builder-image";
-import type { TEMPLATE_SCREENSHOTS } from "./template-screenshots";
 
 type TemplateScreenshotProps = {
   alt: string;
@@ -7,7 +6,7 @@ type TemplateScreenshotProps = {
   frame?: boolean;
   scaleX?: number;
   sizes: string;
-  variants: (typeof TEMPLATE_SCREENSHOTS)[keyof typeof TEMPLATE_SCREENSHOTS];
+  variants: { dark: string; light: string };
 };
 
 export function TemplateScreenshot({

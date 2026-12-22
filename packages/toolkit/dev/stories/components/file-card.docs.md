@@ -12,23 +12,35 @@ import {
   FileCardTitle,
   FileCardSubtitle,
 } from "@agent-native/toolkit/ui/base-ui/file-card";
+import { useState } from "react";
 
-<FileCardGrid
-  aria-label="Files"
-  selectedIds={selected}
-  onSelectedIdsChange={setSelected}
-  onOpen={open}
->
-  <FileCard fileId="a">
-    <FileCardMedia>
-      <img src={thumbnail} alt="" />
-    </FileCardMedia>
-    <FileCardFooter>
-      <FileCardText>
-        <FileCardTitle>Landing page</FileCardTitle>
-        <FileCardSubtitle>Edited 6 minutes ago</FileCardSubtitle>
-      </FileCardText>
-    </FileCardFooter>
-  </FileCard>
-</FileCardGrid>;
+export function FileCardExample({
+  open,
+  thumbnail,
+}: {
+  open: (id: string) => void;
+  thumbnail: string;
+}) {
+  const [selected, setSelected] = useState(new Set<string>());
+  return (
+    <FileCardGrid
+      aria-label="Files"
+      selectedIds={selected}
+      onSelectedIdsChange={setSelected}
+      onOpen={open}
+    >
+      <FileCard fileId="a">
+        <FileCardMedia>
+          <img src={thumbnail} alt="" />
+        </FileCardMedia>
+        <FileCardFooter>
+          <FileCardText>
+            <FileCardTitle>Landing page</FileCardTitle>
+            <FileCardSubtitle>Edited 6 minutes ago</FileCardSubtitle>
+          </FileCardText>
+        </FileCardFooter>
+      </FileCard>
+    </FileCardGrid>
+  );
+}
 ```

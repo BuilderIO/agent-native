@@ -577,6 +577,11 @@ describe("script-loosened in package.json", () => {
 });
 
 describe("opt-out pragma", () => {
+  it("handles large Markdown tables without treating links as nested calls", () => {
+    const table = "| [Review](https://example.org) |\n".repeat(2000);
+    assert.equal(pragmasIn("reports.md", table).size, 0);
+  });
+
   it("suppresses a flag with a reason on the flagged line", () => {
     const source =
       'it.skip("upstream", () => {}); // oracle-change: upstream outage tracked in INC-42';
@@ -1465,6 +1470,47 @@ describe("snapshot-changed", () => {
       ),
       [],
     );
+  });
+});
+
+describe("assertion-weakened", () => {
+  const before = [
+    `import { expect as check, it } from "${VITEST}";`,
+    'it("keeps a malformed receipt unverified", () => {',
+    '  check(readReceipt()).toEqual({ verified: "unverified" });',
+    "});",
+  ].join("\n");
+  const exact = '  check(readReceipt()).toEqual({ verified: "unverified" });';
+  const presence = "  check(readReceipt()).toBeDefined();";
+  const diff = [
+    `diff --git a/${SPEC} b/${SPEC}`,
+    `--- a/${SPEC}`,
+    `+++ b/${SPEC}`,
+    "@@ -3 +3 @@",
+    `-${exact}`,
+    `+${presence}`,
+  ].join("\n");
+
+  it("flags a value assertion replaced by a presence check on the same result", () => {
+    const source = before.replace(exact, presence);
+    assert.deepEqual(
+      flagged({ [SPEC]: { source, added: [3] } }, diff, { [SPEC]: before }),
+      [`${SPEC}:3: assertion-weakened`],
+    );
+  });
+
+  it("allows an explained replacement and an added check on another value", () => {
+    for (const replacement of [
+      `${presence} // oracle-change: Function now returns an opaque receipt`,
+      "  check(otherReceipt()).toBeDefined();",
+      '  check(readReceipt()).toStrictEqual({ verified: "unverified" });',
+    ]) {
+      const source = before.replace(exact, replacement);
+      assert.deepEqual(
+        flagged({ [SPEC]: { source, added: [3] } }, diff, { [SPEC]: before }),
+        [],
+      );
+    }
   });
 });
 

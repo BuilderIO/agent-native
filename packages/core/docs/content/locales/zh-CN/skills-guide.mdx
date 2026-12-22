@@ -11,7 +11,7 @@ Skills 是为代理提供特定模式和工作流深度知识的 Markdown 文件
 
 Skills 位于 `.agents/skills/<name>/SKILL.md`，包含针对代理的详细指导。每项技能都专注于一个问题 - 如何存储数据、如何同步状态、如何将工作委托给代理聊天。
 
-每个技能的 frontmatter `name` 和 `description` 总是被注入到系统提示符的 skills 块中，以便代理知道 skills 存在什么。当代理确定技能与任务相关时，会按需加载完整的技能主体（也通过 `docs-search` 显示）。这就是为什么保持描述简短且特定于触发器很重要：描述是代理在决定是否加载其余部分之前读取的唯一内容。
+每个技能的 frontmatter `name` 和 `description` 被注入到系统提示符的 skills 块中，以便代理知道 skills 存在什么。设置了 [`disable-model-invocation: true`](#claude-code-settings) 的技能除外。当代理确定技能与任务相关时，会按需加载完整的技能主体（也通过 `docs-search` 显示）。这就是为什么保持描述简短且特定于触发器很重要：描述是代理在决定是否加载其余部分之前读取的唯一内容。
 
 <Diagram id="doc-block-htncku" title={"渐进式披露"} summary={"只有每个技能的名称+描述始终处于上下文中。当任务匹配时，全身会按需加载。"}>
 
@@ -141,6 +141,19 @@ Skills 位于 `.agents/skills/<name>/SKILL.md`，包含针对代理的详细指�
 - 该指导已存在于另一项技能中 - 请扩展它
 - 该指导是一次性的 - 将其放入 `AGENTS.md` 或代理内存中
 
+### 在设置中添加技能 {#adding-skills}
+
+在设置的技能页面点击 **添加技能**，会打开一个输入框，你手头有什么都可以放进去：
+
+- 指向仓库、文件夹或 `SKILL.md` 的 **GitHub 链接**。包含多个技能的仓库会列出这些技能，由你挑选要添加哪些。私有仓库通过你的 GitHub 连接读取；没有连接时，输入框会提示你连接。
+- **ZIP、文件夹或文件**：Claude 的 `.skill` 文件、从 ChatGPT 下载的技能、技能文件夹，或单个 `SKILL.md`。拖到输入框上或选择它。
+- **粘贴的文本**：带 frontmatter 的 `SKILL.md`，或带标题的 Markdown。
+- 对技能用途的 **描述**。智能体会编写这个技能。
+
+添加之前，输入框会显示找到的每个技能及其文件，并标记值得一读的行：隐藏字符、让智能体忽略其指令的文字，以及会访问互联网的脚本。标记只提醒，从不阻止添加。标记会保留在设置中的技能上，管理员之后也能看到。然后选择 **为我添加**，如果你是组织管理员，也可以选择 **为所有人添加**。
+
+每个技能都会把带来的所有文本文件保存在 `skills/<name>/` 下，所以智能体可以读取 `SKILL.md` 指向的文件。图片、字体和其他二进制文件会被跳过，并在框中列出。一次导入最多 300 个文件、10 MB。
+
 ## 技能格式 {#skill-format}
 
 每个技能都是一个 Markdown 文件，其 frontmatter 为 YAML：
@@ -207,6 +220,41 @@ scope: dev
 ```
 
 当 `scope` 不存在（或设置为无法识别的值）时，它默认为 `both`，因此每个现有技能都会在运行时加载 - 该字段完全向后兼容。 `scope: dev` 技能对于任何地方的运行时代理都是不可见的：它被排除在注入系统提示符的 skills 块和 `docs-search` 结果之外。
+
+### Claude Code 设置 {#claude-code-settings}
+
+为 Claude Code 编写的技能在这里的行为完全相同。以下 frontmatter 字段的含义与 [Claude Code 的技能](https://code.claude.com/docs/en/skills)中相同：
+
+```markdown
+---
+name: fix-issue
+description: Fix a GitHub issue end to end.
+when_to_use: When someone pastes an issue link or number and asks for a fix.
+argument-hint: "[issue-number] [branch]"
+arguments: issue branch
+disable-model-invocation: true
+model: opus
+effort: high
+disallowed-tools: send-email, delete-*
+---
+
+Fix issue $issue on branch $branch. Everything typed after the command: $ARGUMENTS
+```
+
+| 字段                       | 作用                                                                                                                                                                            |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `disable-model-invocation` | 设为 `true` 时，技能不会出现在代理的技能列表中，因此代理不会自行选用它；`/name` 仍然可以运行它。设置中显示为 **自动使用** 开关。                                                |
+| `when_to_use`              | 在代理的技能列表中追加在 `description` 之后。                                                                                                                                   |
+| `argument-hint`            | 在 `/` 菜单中显示在技能旁边。                                                                                                                                                   |
+| `arguments`                | `/name` 之后输入的参数的名称，可以写成以空格分隔的字符串或 YAML 列表，这样 `$issue` 会填入第一个参数。                                                                          |
+| `model`                    | 通过 `/name` 运行技能的那一轮所用的模型：模型 ID，或 `opus`、`sonnet`、`haiku` 等系列名，表示应用引擎提供的该系列最新模型。引擎不提供的模型会被忽略。`inherit` 保留聊天的模型。 |
+| `effort`                   | 该轮的推理强度：`low`、`medium`、`high`、`xhigh` 或 `max`，前提是模型支持。                                                                                                     |
+| `disallowed-tools`         | 该轮中从代理那里移除的操作，按名称或用 `*` 模式指定，可以写成以空格或逗号分隔的字符串或 YAML 列表。限制工具输入的规则（例如 `Bash(rm *)`）在这里不适用。                        |
+| `allowed-tools`            | 会被读取并保留，但暂不生效：从别处添加的技能，在添加者确认该列表之前不应跳过审批提示。                                                                                          |
+
+输入的参数会在代理读取之前填入技能正文。`$ARGUMENTS` 是输入的全部内容；`$ARGUMENTS[0]` 或 `$0` 是第一个参数，参数按空格拆分，引号内的词作为一个整体。没有对应参数的编号占位符保持原样，命名占位符则变为空。要在数字或已声明的名称前写出字面的美元符号，请使用 `\$`。技能没有占位符时，输入的文本仍会作为消息发给代理。
+
+布尔值可以写 `true`/`false`、`yes`/`no`、`on`/`off` 或 `1`/`0`。其他 Claude Code 字段，例如 `context`、`agent`、`hooks` 和 `paths`，会原样保留在文件中，暂不使用。
 
 ### 向您的编码代理公开仅限开发的技能 {#dev-only-skills}
 

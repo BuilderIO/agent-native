@@ -1,5 +1,6 @@
 import { useT } from "@agent-native/core/client/i18n";
 import type { ChatFirstAppItem } from "@agent-native/toolkit/app/chat/chat-first/types";
+import { AppStageBadge } from "@agent-native/toolkit/app/shared";
 import { IconPin, IconPinFilled, IconSettings } from "@tabler/icons-react";
 import { useState } from "react";
 import { Link } from "react-router";
@@ -139,6 +140,7 @@ function AppRow({
           color={app.color}
         />
         <span className="dispatch-side-row-title">{app.name}</span>
+        <AppStageBadge appId={app.id} />
       </button>
       {onTogglePinned ? (
         <ShellTooltip label={t(pinned ? "mvpShell.unpin" : "mvpShell.pin")}>

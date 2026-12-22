@@ -1,0 +1,325 @@
+diff --git a/src/tool-options.js b/src/tool-options.js
+index a909c98..d937a57 100644
+--- a/src/tool-options.js
++++ b/src/tool-options.js
+@@ -1,6 +1,6 @@
+ // @ts-check
+ /* global stroke_size:writable, airbrush_size:writable, brush_shape:writable, brush_size:writable, eraser_size:writable, magnification:writable, tool_transparent_mode:writable */
+-import { set_magnification } from "./functions.js";
++import { set_magnification, update_helper_layer } from "./functions.js";
+ import { $G, E, make_canvas } from "./helpers.js";
+ import { render_brush, replace_colors_with_swatch, stamp_brush_canvas } from "./image-manipulation.js";
+ import { get_theme } from "./theme.js";
+@@ -259,7 +259,50 @@ const $ChooseShapeStyle = () => {
+ 	return $chooser;
+ };
+ 
+-const $choose_brush = $Choose(
++const mirror_brush = {
++	horizontal: false,
++	vertical: false,
++};
++
++const draw_mirror_icon = (canvas, axis, is_active) => {
++	const ctx = canvas.ctx;
++	ctx.clearRect(0, 0, canvas.width, canvas.height);
++	const style = getComputedStyle(canvas);
++	const fg = (is_active ? style.getPropertyValue("--HilightText") : style.getPropertyValue("--WindowText")).trim() || (is_active ? "#ffffff" : "#000000");
++	const axis_color = (is_active ? style.getPropertyValue("--HilightText") : style.getPropertyValue("--ButtonShadow")).trim() || "#808080";
++	ctx.fillStyle = axis_color;
++	if (axis === "horizontal") {
++		for (let y = 1; y < 13; y += 2) {
++			ctx.fillRect(8, y, 1, 1);
++		}
++		ctx.fillStyle = fg;
++		// Left and right mirrored triangles
++		ctx.fillRect(6, 3, 1, 8);
++		ctx.fillRect(5, 4, 1, 6);
++		ctx.fillRect(4, 5, 1, 4);
++		ctx.fillRect(3, 6, 1, 2);
++		ctx.fillRect(10, 3, 1, 8);
++		ctx.fillRect(11, 4, 1, 6);
++		ctx.fillRect(12, 5, 1, 4);
++		ctx.fillRect(13, 6, 1, 2);
++	} else {
++		for (let x = 2; x < 15; x += 2) {
++			ctx.fillRect(x, 6, 1, 1);
++		}
++		ctx.fillStyle = fg;
++		// Top and bottom mirrored triangles
++		ctx.fillRect(5, 4, 7, 1);
++		ctx.fillRect(6, 3, 5, 1);
++		ctx.fillRect(7, 2, 3, 1);
++		ctx.fillRect(8, 1, 1, 1);
++		ctx.fillRect(5, 8, 7, 1);
++		ctx.fillRect(6, 9, 5, 1);
++		ctx.fillRect(7, 10, 3, 1);
++		ctx.fillRect(8, 11, 1, 1);
++	}
++};
++
++const $choose_brush_shapes = $Choose(
+ 	(() => {
+ 		const brush_shapes = ["circle", "square", "reverse_diagonal", "diagonal"];
+ 		const circular_brush_sizes = [7, 4, 1];
+@@ -292,7 +335,97 @@ const $choose_brush = $Choose(
+ 		brush_shape = shape;
+ 		brush_size = size;
+ 	}, ({ shape, size }) => brush_shape === shape && brush_size === size
+-).addClass("choose-brush");
++).addClass("choose-brush").css({
++	flex: "1 1 auto",
++	width: "100%",
++});
++
++const $choose_brush = $(E("div"))
++	.addClass("choose-brush-with-mirror")
++	.css({
++		display: "flex",
++		flexDirection: "column",
++		width: "100%",
++		height: "100%",
++		touchAction: "none",
++	});
++
++const $mirror_bar = $(E("div"))
++	.addClass("mirror-brush-options")
++	.attr("role", "group")
++	.attr("aria-label", "Mirror brush")
++	.css({
++		display: "flex",
++		flexDirection: "row",
++		justifyContent: "space-around",
++		alignItems: "center",
++		borderTop: "1px solid var(--ButtonShadow)",
++		paddingTop: "1px",
++		height: "16px",
++		flex: "0 0 auto",
++	});
++
++const mirror_buttons = [
++	{ axis: "horizontal", label: "Mirror brush: Horizontal" },
++	{ axis: "vertical", label: "Mirror brush: Vertical" },
++].map(({ axis, label }) => {
++	const $btn = $(E("div"))
++		.addClass("chooser-option mirror-brush-toggle")
++		.attr({
++			role: "button",
++			tabindex: "0",
++			"aria-label": label,
++			"aria-pressed": "false",
++			title: label,
++			"data-mirror-axis": axis,
++		})
++		.css({
++			display: "flex",
++			alignItems: "center",
++			justifyContent: "center",
++			width: "18px",
++			height: "14px",
++			cursor: "pointer",
++		});
++	const icon_canvas = make_canvas(17, 13);
++	$btn.append(icon_canvas);
++	const update_btn = () => {
++		const active = Boolean(mirror_brush[axis]);
++		const selected_color = getComputedStyle($choose_brush[0]).getPropertyValue("--Hilight");
++		$btn.attr("aria-pressed", active ? "true" : "false");
++		$btn.css("backgroundColor", active ? selected_color : "");
++		draw_mirror_icon(icon_canvas, axis, active);
++	};
++	const toggle = () => {
++		mirror_brush[axis] = !mirror_brush[axis];
++		$G.trigger("option-changed");
++		update_helper_layer();
++	};
++	$btn.on("pointerdown", (event) => {
++		event.preventDefault();
++		toggle();
++	});
++	$btn.on("keydown", (event) => {
++		if (event.key === " " || event.key === "Enter") {
++			event.preventDefault();
++			toggle();
++		}
++	});
++	$G.on("option-changed theme-load redraw-tool-options-because-webglcontextrestored", update_btn);
++	return { $btn, update_btn };
++});
++
++for (const { $btn } of mirror_buttons) {
++	$mirror_bar.append($btn);
++}
++
++$choose_brush.append($choose_brush_shapes, $mirror_bar);
++$choose_brush.on("update", () => {
++	$choose_brush_shapes.triggerHandler("update");
++	for (const { update_btn } of mirror_buttons) {
++		update_btn();
++	}
++});
+ 
+ const $choose_eraser_size = $Choose(
+ 	[4, 6, 8, 10],
+@@ -418,6 +551,7 @@ const $choose_transparent_mode = $Choose(
+ 
+ export {
+ 	$ChooseShapeStyle, $choose_airbrush_size, $choose_brush,
+-	$choose_eraser_size, $choose_magnification, $choose_stroke_size, $choose_transparent_mode
++	$choose_eraser_size, $choose_magnification, $choose_stroke_size, $choose_transparent_mode,
++	mirror_brush
+ };
+ 
+diff --git a/src/tools.js b/src/tools.js
+index 0a61be0..737dac0 100644
+--- a/src/tools.js
++++ b/src/tools.js
+@@ -7,7 +7,7 @@ import { OnCanvasTextBox } from "./OnCanvasTextBox.js";
+ import { deselect, get_tool_by_id, meld_selection_into_canvas, meld_textbox_into_canvas, set_magnification, show_error_message, undoable, update_helper_layer } from "./functions.js";
+ import { $G, E, get_icon_for_tool, get_icon_for_tools, get_rgba_from_color, make_canvas, make_css_cursor } from "./helpers.js";
+ import { bresenham_dense_line, bresenham_line, copy_contents_within_polygon, draw_bezier_curve, draw_ellipse, draw_fill, draw_line, draw_line_strip, draw_noncontiguous_fill, draw_polygon, draw_quadratic_curve, draw_rounded_rectangle, draw_selection_box, get_circumference_points_for_brush, replace_colors_with_swatch, stamp_brush_canvas, update_brush_for_drawing_lines } from "./image-manipulation.js";
+-import { $ChooseShapeStyle, $choose_airbrush_size, $choose_brush, $choose_eraser_size, $choose_magnification, $choose_stroke_size, $choose_transparent_mode } from "./tool-options.js";
++import { $ChooseShapeStyle, $choose_airbrush_size, $choose_brush, $choose_eraser_size, $choose_magnification, $choose_stroke_size, $choose_transparent_mode, mirror_brush } from "./tool-options.js";
+ 
+ // This is for linting stuff at the bottom.
+ // It has to be defined per file, so I'm defining it up top and immediately disabling it.
+@@ -1474,6 +1474,32 @@ tools.forEach((tool) => {
+ 		};
+ 	}
+ 	if (tool.get_brush) {
++		const get_mirror_axes = () => {
++			if (tool.id !== TOOL_BRUSH || (!mirror_brush.horizontal && !mirror_brush.vertical)) {
++				return [{ fx: false, fy: false }];
++			}
++			const axes = [{ fx: false, fy: false }];
++			if (mirror_brush.horizontal) {
++				axes.push({ fx: true, fy: false });
++			}
++			if (mirror_brush.vertical) {
++				axes.push({ fx: false, fy: true });
++			}
++			if (mirror_brush.horizontal && mirror_brush.vertical) {
++				axes.push({ fx: true, fy: true });
++			}
++			return axes;
++		};
++		const mirrored_shape = (shape, fx, fy) => {
++			if (fx !== fy) {
++				if (shape === "diagonal") { return "reverse_diagonal"; }
++				if (shape === "reverse_diagonal") { return "diagonal"; }
++			}
++			return shape;
++		};
++		const mirror_x = (x, fx) => (fx ? main_canvas.width - 1 - x : x);
++		const mirror_y = (y, fy) => (fy ? main_canvas.height - 1 - y : y);
++
+ 		// binary mask of the drawn area, either opaque white or transparent
+ 		tool.mask_canvas = null;
+ 
+@@ -1493,8 +1519,9 @@ tools.forEach((tool) => {
+ 			tool.init_mask_canvas();
+ 		};
+ 		tool.pointerup = () => {
++			const mirrored = tool.id === TOOL_BRUSH && (mirror_brush.horizontal || mirror_brush.vertical);
+ 			undoable({
+-				name: tool.name,
++				name: mirrored ? "Mirror Brush" : tool.name,
+ 				icon: get_icon_for_tool(tool),
+ 			}, () => {
+ 				tool.render_from_mask(main_ctx);
+@@ -1506,16 +1533,23 @@ tools.forEach((tool) => {
+ 
+ 		tool.paint = () => {
+ 			const brush = tool.get_brush();
+-			const circumference_points = get_circumference_points_for_brush(brush.shape, brush.size);
+ 			tool.mask_canvas.ctx.fillStyle = stroke_color;
+ 			const iterate_line = brush.size > 1 ? bresenham_dense_line : bresenham_line;
+-			iterate_line(pointer_previous.x, pointer_previous.y, pointer.x, pointer.y, (x, y) => {
+-				for (const point of circumference_points) {
+-					tool.mask_canvas.ctx.fillRect(x + point.x, y + point.y, 1, 1);
+-				}
+-			});
+-			stamp_brush_canvas(tool.mask_canvas.ctx, pointer_previous.x, pointer_previous.y, brush.shape, brush.size);
+-			stamp_brush_canvas(tool.mask_canvas.ctx, pointer.x, pointer.y, brush.shape, brush.size);
++			for (const { fx, fy } of get_mirror_axes()) {
++				const shape = mirrored_shape(brush.shape, fx, fy);
++				const circumference_points = get_circumference_points_for_brush(shape, brush.size);
++				const x0 = mirror_x(pointer_previous.x, fx);
++				const y0 = mirror_y(pointer_previous.y, fy);
++				const x1 = mirror_x(pointer.x, fx);
++				const y1 = mirror_y(pointer.y, fy);
++				iterate_line(x0, y0, x1, y1, (x, y) => {
++					for (const point of circumference_points) {
++						tool.mask_canvas.ctx.fillRect(x + point.x, y + point.y, 1, 1);
++					}
++				});
++				stamp_brush_canvas(tool.mask_canvas.ctx, x0, y0, shape, brush.size);
++				stamp_brush_canvas(tool.mask_canvas.ctx, x1, y1, shape, brush.size);
++			}
+ 		};
+ 
+ 		tool.cancel = () => {
+@@ -1559,25 +1593,59 @@ tools.forEach((tool) => {
+ 			}
+ 			// @TODO: perf: keep this canvas around too
+ 			const mask_fill_canvas = make_canvas(tool.mask_canvas);
+-			if (previewing && tool.dynamic_preview_cursor) {
++			if (previewing && tool.dynamic_preview_cursor && (pointer_active || pointer_over_canvas)) {
+ 				const brush = tool.get_brush();
+ 				// dynamic cursor preview:
+ 				// stamp just onto this temporary canvas so it's temporary
+-				stamp_brush_canvas(mask_fill_canvas.ctx, pointer.x, pointer.y, brush.shape, brush.size);
++				for (const { fx, fy } of get_mirror_axes()) {
++					const shape = mirrored_shape(brush.shape, fx, fy);
++					stamp_brush_canvas(mask_fill_canvas.ctx, mirror_x(pointer.x, fx), mirror_y(pointer.y, fy), shape, brush.size);
++				}
+ 			}
+ 			replace_colors_with_swatch(mask_fill_canvas.ctx, color, 0, 0);
+ 			ctx.drawImage(mask_fill_canvas, 0, 0);
+ 			return translucent;
+ 		};
+ 		tool.drawPreviewUnderGrid = (ctx, _x, _y, _grid_visible, scale, translate_x, translate_y) => {
+-			if (!pointer_active && !pointer_over_canvas) { return; }
++			const show_mirror_guides = tool.id === TOOL_BRUSH && (mirror_brush.horizontal || mirror_brush.vertical);
++			if (!pointer_active && !pointer_over_canvas && !show_mirror_guides) { return; }
+ 
+ 			ctx.scale(scale, scale);
+ 			ctx.translate(translate_x, translate_y);
+ 
+ 			tool.init_mask_canvas();
+ 
+-			const should_animate = tool.render_from_mask(ctx, true);
++			const should_animate = (pointer_active || pointer_over_canvas) ? tool.render_from_mask(ctx, true) : false;
++
++			if (show_mirror_guides) {
++				const line_width = 1 / scale;
++				const dash = 4 / scale;
++				const draw_axis = (x1, y1, x2, y2) => {
++					ctx.save();
++					ctx.lineWidth = line_width;
++					ctx.strokeStyle = "rgba(255, 255, 255, 0.85)";
++					ctx.setLineDash([]);
++					ctx.beginPath();
++					ctx.moveTo(x1, y1);
++					ctx.lineTo(x2, y2);
++					ctx.stroke();
++					ctx.strokeStyle = "rgba(0, 102, 204, 0.9)";
++					ctx.setLineDash([dash, dash]);
++					ctx.beginPath();
++					ctx.moveTo(x1, y1);
++					ctx.lineTo(x2, y2);
++					ctx.stroke();
++					ctx.restore();
++				};
++				if (mirror_brush.horizontal) {
++					const cx = main_canvas.width / 2;
++					draw_axis(cx, 0, cx, main_canvas.height);
++				}
++				if (mirror_brush.vertical) {
++					const cy = main_canvas.height / 2;
++					draw_axis(0, cy, main_canvas.width, cy);
++				}
++			}
+ 
+ 			if (should_animate) {
+ 				// animate for gradient

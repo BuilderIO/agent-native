@@ -7,6 +7,7 @@ import { agentConfig } from "./agent.js";
 import { analyticsConfig } from "./analytics.js";
 import { appConfig } from "./app.js";
 import { authConfig } from "./auth.js";
+import { cacheConfig } from "./cache.js";
 import { clipsConfig } from "./clips.js";
 import { decisionsConfig } from "./decisions.js";
 import { deployCacheConfig } from "./deploy-cache.js";
@@ -86,6 +87,7 @@ export const appConfigSchema = z.object({
   analytics: analyticsConfig.prefault({}),
   app: appConfig.prefault({}),
   auth: authConfig.prefault({}),
+  cache: cacheConfig.prefault({}),
   clips: clipsConfig.prefault({}),
   decisions: decisionsConfig.prefault({}),
   deployCache: deployCacheConfig.prefault({}),

@@ -49,6 +49,13 @@ export const FRAMEWORK_STORES: ReadonlyArray<
       ),
   ],
   [
+    "an_studio_spaces",
+    () =>
+      import("../server/an-studio-account.js").then(
+        (m) => m.anStudioSpacesStore,
+      ),
+  ],
+  [
     "app_resource_changes",
     () =>
       import("../resource-changes/store.js").then(
@@ -188,11 +195,21 @@ export const FRAMEWORK_STORES: ReadonlyArray<
     () => import("../extensions/store.js").then((m) => m.extensionsStore),
   ],
   [
+    "framework_cache",
+    () =>
+      import("../cache/postgres-driver.js").then((m) => m.frameworkCacheStore),
+  ],
+  [
     "identity_links",
     () =>
       import("../integrations/identity-links-store.js").then(
         (m) => m.identityLinksStore,
       ),
+  ],
+  [
+    "identity_rekeys",
+    () =>
+      import("../identity/rekey-ledger.js").then((m) => m.identityRekeysStore),
   ],
   [
     "identity_retired_emails",
@@ -205,6 +222,11 @@ export const FRAMEWORK_STORES: ReadonlyArray<
     "identity_sso",
     () =>
       import("../server/identity-sso-store.js").then((m) => m.identitySsoStore),
+  ],
+  [
+    "identity_subjects",
+    () =>
+      import("../identity/subjects.js").then((m) => m.identitySubjectsStore),
   ],
   [
     "integration_campaigns",

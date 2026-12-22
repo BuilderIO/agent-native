@@ -5,6 +5,10 @@ import { z } from "zod";
 import "../server/db/index.js";
 import { mutateDesignData } from "../server/lib/design-data-mutation.js";
 import { findTokenReferences } from "../server/lib/design-token-references.js";
+import {
+  readTokenStore,
+  writeTokenStore,
+} from "../shared/design-token-store.js";
 import { isSafeCssVarName } from "../shared/resolve-tweaks.js";
 
 function record(value: unknown): Record<string, unknown> {
@@ -25,7 +29,7 @@ export default defineAction({
     openWorldHint: false,
   },
   description:
-    "Delete a design token from the design's token data. When a design file still uses the token it refuses with errorCode token_in_use, naming the files, unless force is true; forcing leaves those references unresolved. Requires editor access.",
+    "Delete a design token from the design's token record. When a design file still uses the token it refuses with errorCode token_in_use, naming the files, unless force is true; forcing leaves those references unresolved. Requires editor access.",
   schema: z.object({
     designId: z.string().min(1).max(256),
     cssVar: z.string().startsWith("--").refine(isSafeCssVarName),
@@ -51,34 +55,38 @@ export default defineAction({
           ? (prev.tweaks as Record<string, unknown>[])
           : [];
         const tweak = tweaks.find((entry) => entry.cssVar === cssVar);
-        const selections = record(prev.tweakSelections);
-        const key = tweak ? String(tweak.id) : cssVar;
-        if (!(key in selections)) {
+        const store = readTokenStore(prev);
+        if (!tweak && !(cssVar in store.items)) {
           fail(`Token ${cssVar} not found`, {
             errorCode: "not_found",
             statusCode: 404,
           });
         }
-        return {
-          ...prev,
-          tweaks: tweak
-            ? tweaks.filter((entry) => entry !== tweak)
-            : prev.tweaks,
-          tweakSelections: without(selections, key),
-          tokenOrder: Array.isArray(prev.tokenOrder)
-            ? prev.tokenOrder.filter((name) => name !== cssVar)
-            : prev.tokenOrder,
-          tokenTypes: without(record(prev.tokenTypes), cssVar),
-          tokenImportSources: without(record(prev.tokenImportSources), cssVar),
-          tweaksAppliedAt: updatedAt,
-        };
+        return writeTokenStore(
+          {
+            ...prev,
+            tweaks: tweak
+              ? tweaks.filter((entry) => entry !== tweak)
+              : prev.tweaks,
+            tweakSelections: tweak
+              ? without(record(prev.tweakSelections), String(tweak.id))
+              : prev.tweakSelections,
+            tweaksAppliedAt: updatedAt,
+          },
+          {
+            ...store,
+            items: without(store.items, cssVar) as typeof store.items,
+            order: store.order.filter((name) => name !== cssVar),
+            baseline: without(store.baseline, cssVar) as typeof store.baseline,
+          },
+        );
       },
       isApplied: (data) => {
         const tweaks = Array.isArray(data.tweaks)
           ? (data.tweaks as Record<string, unknown>[])
           : [];
         return (
-          !(cssVar in record(data.tweakSelections)) &&
+          !(cssVar in readTokenStore(data).items) &&
           !tweaks.some((entry) => entry.cssVar === cssVar)
         );
       },

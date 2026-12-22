@@ -6,17 +6,18 @@ import { eq } from "drizzle-orm";
 import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
+
+const EDITOR_PROPERTY = /^--(?:an|agent-native)-/;
 import "../server/db/index.js";
+import { readTokenStore } from "../shared/design-token-store.js";
 import {
   groupDesignTokens,
   orderDesignTokens,
   guessTokenType,
-  readTokenTypes,
   type DesignToken,
 } from "../shared/design-token-types.js";
 import {
   isSafeCssTokenValue,
-  isDirectCssVarSelectionKey,
   resolveTweaksToCssVars,
 } from "../shared/resolve-tweaks.js";
 
@@ -25,7 +26,7 @@ export default defineAction({
     "Index the design tokens for a design as a friendly { name, cssVar, " +
     "value, type, source } list. Parses CSS custom properties from the " +
     "design's HTML :root block and " +
-    "the user's applied tweak selections. When multiple files declare the " +
+    "the design's token record and declared tweaks. When multiple files declare the " +
     "same cssVar, also returns `sources` (every contributing filename) and " +
     "`sourceValues` (per-file value) if those files disagree. Each token's " +
     "`type` is the one saved when it was created (apply-design-token-edit " +
@@ -111,6 +112,7 @@ export default defineAction({
       };
       extractCssVars(state, file.content);
       for (const [k, v] of Object.entries(state.cssCustomProperties)) {
+        if (EDITOR_PROPERTY.test(k)) continue;
         setRawToken(k, v, file.filename, { accumulate: true });
       }
     }
@@ -139,25 +141,21 @@ export default defineAction({
             string | number | boolean
           >)
         : {};
-    const tokenImportSources =
-      designData.tokenImportSources &&
-      typeof designData.tokenImportSources === "object" &&
-      !Array.isArray(designData.tokenImportSources)
-        ? (designData.tokenImportSources as Record<string, string>)
-        : {};
-    const tokenTypes = readTokenTypes(designData);
+    const tokenStore = readTokenStore(designData);
 
     type TweakDef = Parameters<typeof resolveTweaksToCssVars>[0][number];
     const resolvedOverrides = resolveTweaksToCssVars(
       tweaks as TweakDef[],
       tweakSelections,
     );
-    const tweakCssVars = new Set([
-      ...(tweaks.map((t) => t.cssVar).filter(Boolean) as string[]),
-      ...Object.keys(tweakSelections).filter(isDirectCssVarSelectionKey),
-    ]);
+    const tweakCssVars = new Set(
+      tweaks.map((t) => t.cssVar).filter(Boolean) as string[],
+    );
     for (const [cssVar, value] of Object.entries(resolvedOverrides)) {
-      setRawToken(cssVar, value, tokenImportSources[cssVar] ?? "Tweaks");
+      setRawToken(cssVar, value, "Tweaks");
+    }
+    for (const [cssVar, item] of Object.entries(tokenStore.items)) {
+      setRawToken(cssVar, item.value, item.source ?? "Current design");
     }
 
     const tokens: DesignToken[] = [];
@@ -169,7 +167,7 @@ export default defineAction({
         name: friendlyTokenName(cssVar),
         cssVar,
         value,
-        type: tokenTypes[cssVar] ?? guessTokenType(cssVar, value),
+        type: tokenStore.items[cssVar]?.type ?? guessTokenType(cssVar, value),
         source,
         ...(!compact && sources.length > 1 ? { sources } : {}),
         ...(!compact &&
@@ -181,9 +179,10 @@ export default defineAction({
       });
     }
 
-    const ordered = Array.isArray(designData.tokenOrder)
-      ? orderDesignTokens(tokens, designData.tokenOrder)
-      : tokens;
+    const ordered =
+      tokenStore.order.length > 0
+        ? orderDesignTokens(tokens, tokenStore.order)
+        : tokens;
     return {
       designId,
       tokenCount: tokens.length,

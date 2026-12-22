@@ -3,6 +3,28 @@
 All notable user-facing changes to Agent-Native Slides are documented here. Open it any
 time from the command menu (Cmd+K → "What's new").
 
+## 2026-12-22
+
+### Fixed
+
+- Slides now accepts numeric font weights when creating or updating a design system.
+- Slides now points out invalid design system fields when you save.
+
+## 2026-12-21
+
+### Fixed
+
+- Changing the words in a selected text box keeps the formatting applied to all its text.
+- Restoring a chat response brings back the slides saved at the end of that response.
+- When you preview animations in Slides, each object stays hidden until its turn.
+- Slides identifies files whose contents do not match their format and lets you choose a replacement without retrying the same file.
+
+## 2026-12-17
+
+### Improved
+
+- Inside Agent-Native Desktop, Slides leaves chat to the Desktop sidebar: the full-page chat, the Open chat pill and the open-agent-only toolbar button no longer appear.
+
 ## 2026-11-29
 
 ### Fixed
@@ -1457,30 +1479,5 @@ time from the command menu (Cmd+K → "What's new").
 
 - Comment load failures now show a retry action instead of saying there are no comments.
 - Deck and design system load failures now show a retry action instead of an empty collection.
-
-## 2026-07-10
-
-### Improved
-
-- Deck lists load much faster and no longer re-download slide content in the background
-
-## 2026-07-09
-
-### Fixed
-
-- Fixed the slide rail going permanently stale during a long agent run if the live-update connection dropped, so new slides now show up without needing a page reload
-
-## 2026-07-08
-
-### Improved
-
-- Settings are cleaner and searchable, with a consistent navigation that jumps straight to any setting.
-
-### Fixed
-
-- Deck generation now follows hydrated Builder design-system guidance before adding slides.
-- Dropping an image onto a slide and sending it to the agent works even when Builder.io storage isn't connected yet
-- Generated slide images now return hosted file-storage URLs instead of inline data URLs.
-- Undo works after the agent edits a slide, so you can reverse chat-driven changes from the toolbar
 
 For the full list of updates, see the [changelog folder](./changelog/).

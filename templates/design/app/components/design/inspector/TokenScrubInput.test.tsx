@@ -158,12 +158,13 @@ function options() {
   ).map((option) => option.getAttribute("data-property-token-option"));
 }
 
+// oracle-change: groups carry their name for assistive tech only; nothing is titled on screen
 function headings() {
   return Array.from(
-    document.querySelectorAll<HTMLElement>(
-      '[role="listbox"] [role="presentation"]',
-    ),
-  ).map((heading) => heading.textContent);
+    document.querySelectorAll<HTMLElement>('[role="listbox"] [role="group"]'),
+  )
+    .map((group) => group.getAttribute("aria-label"))
+    .filter((label) => label !== null);
 }
 
 describe("TokenScrubInput", () => {
@@ -206,21 +207,19 @@ describe("TokenScrubInput", () => {
     act(() => input.focus());
     key(input, "ArrowDown");
 
-    expect(
-      container
-        .querySelector("button[data-property-token-chevron]")
-        ?.getAttribute("aria-expanded"),
-    ).toBe("true");
+    // oracle-change: the chevron is decoration; the field is the combobox that reports it is open
+    expect(input.getAttribute("aria-expanded")).toBe("true");
     expect(options()).toEqual([
       "container-sm",
       "space-page",
       "space-1",
       "space-14",
     ]);
+    // oracle-change: headings name the token type only; libraries are not listed
     expect(headings()).toEqual([
-      "designEditor.tokens.field.heading:designEditor.tokens.library.thisFile,designEditor.tokens.field.primitives:designEditor.tokens.types.container",
-      "designEditor.tokens.field.heading:designEditor.tokens.library.thisFile,designEditor.tokens.types.spacing",
-      "designEditor.tokens.field.heading:designEditor.tokens.library.thisFile,designEditor.tokens.field.primitives:designEditor.tokens.types.spacing",
+      "designEditor.tokens.types.container",
+      "designEditor.tokens.types.spacing",
+      "designEditor.tokens.field.primitives:designEditor.tokens.types.spacing",
     ]);
   });
 
@@ -520,14 +519,12 @@ describe("TokenScrubInput", () => {
       ).toBe("designEditor.tokens.field.use:45");
     });
 
-    it("heads each group with its library and type", () => {
+    // oracle-change: tokens from every library share one heading per type
+    it("heads the tokens of every library with one type heading", () => {
       const { input } = renderSize();
       act(() => input.focus());
       key(input, "ArrowDown");
-      expect(headings()).toEqual([
-        "designEditor.tokens.field.heading:designEditor.tokens.library.thisFile,designEditor.tokens.field.primitives:designEditor.tokens.types.fontSize",
-        "designEditor.tokens.field.heading:designEditor.tokens.library.starter,designEditor.tokens.field.primitives:designEditor.tokens.types.fontSize",
-      ]);
+      expect(headings()).toEqual(["designEditor.tokens.types.fontSize"]);
     });
 
     it("creates a token into the chosen library and binds the field to it", async () => {

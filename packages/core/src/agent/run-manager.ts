@@ -13,6 +13,7 @@ import { recordAgentRun } from "../observability/metrics.js";
 import { parseServiceIdentityEmail } from "../org/service-identity.js";
 import { ServicePrincipalRefusedError } from "../org/service-principal-guard.js";
 import { captureError } from "../server/capture-error.js";
+import { shouldOmitChatEventFromHistory } from "../shared/private-snapshot.js";
 import { isNonProgressEventType } from "../shared/progress-events.js";
 import {
   EXECUTION_LEASE_LOST_ABORT_REASON,
@@ -39,6 +40,11 @@ import {
   withExecutionFence,
   type ExecutionFence,
 } from "./execution-fence.js";
+import {
+  isHostedRuntime,
+  isLongRunningHostedRuntime,
+  isShortRequestWallRuntime,
+} from "./host-runtime.js";
 import { LeaseRenewalDiagnostics } from "./lease-renewal-diagnostics.js";
 import {
   AGENT_RUN_NO_OUTPUT_ERROR_CODE,
@@ -224,6 +230,14 @@ const MAX_UNSETTLED_HEARTBEATS = 4;
 export const DEFAULT_HOSTED_RUN_SOFT_TIMEOUT_MS = 40_000;
 
 export const HOSTED_SOFT_TIMEOUT_CEILING_MS = 40_000;
+
+/**
+ * Foreground soft timeout on hosts that stream a response for as long as it
+ * runs (Cloud Run, Fly, Render). It is a checkpoint just under a 30-minute
+ * service request timeout, not a slice: Cloud Run's timeout caps the whole
+ * streamed request, so a run past it would die without a checkpoint.
+ */
+export const LONG_RUNNING_HOST_RUN_SOFT_TIMEOUT_MS = 25 * 60_000;
 
 export const DEFAULT_BACKGROUND_NO_PROGRESS_TIMEOUT_MS =
   RUN_NO_PROGRESS_HARD_TIMEOUT_MS;
@@ -515,42 +529,20 @@ export interface ResolveRunSoftTimeoutOptions {
   backgroundFunction?: boolean;
 }
 
-export function isHostedRuntime(): boolean {
-  if (process.env.NETLIFY_LOCAL === "true") return false;
-  if (process.env.NETLIFY === "false") return false;
-  if (process.env.SITE_ID) return true; // guard:allow-env-credential -- Netlify's read-only public site identifier is a runtime host marker, not a user credential.
-  if (
-    process.env.NETLIFY &&
-    process.env.NETLIFY !== "false" &&
-    process.env.NETLIFY_LOCAL !== "true"
-  ) {
-    return true;
-  }
-  if (
-    process.env.AWS_LAMBDA_FUNCTION_NAME &&
-    process.env.NETLIFY_LOCAL !== "true"
-  ) {
-    return true;
-  }
-  return Boolean(
-    process.env.CF_PAGES ||
-    process.env.VERCEL ||
-    process.env.VERCEL_ENV ||
-    process.env.RENDER ||
-    process.env.FLY_APP_NAME ||
-    process.env.K_SERVICE,
-  );
-}
+export { isHostedRuntime, isShortRequestWallRuntime };
 
 export function resolveRunSoftTimeoutMs(
   overrideMs?: number,
   options?: ResolveRunSoftTimeoutOptions,
 ): number {
   const hosted = isHostedRuntime();
+  const longRunningHost = isLongRunningHostedRuntime();
   const background = options?.backgroundFunction === true;
   const hostedForegroundCeilingMs =
     getAppConfig().agent.hostedRunSoftTimeoutCeilingMs ??
-    HOSTED_SOFT_TIMEOUT_CEILING_MS;
+    (longRunningHost
+      ? LONG_RUNNING_HOST_RUN_SOFT_TIMEOUT_MS
+      : HOSTED_SOFT_TIMEOUT_CEILING_MS);
   const ceiling = background
     ? BACKGROUND_SOFT_TIMEOUT_CEILING_MS
     : hostedForegroundCeilingMs;
@@ -565,9 +557,10 @@ export function resolveRunSoftTimeoutMs(
   if (background) {
     return hosted ? BACKGROUND_SOFT_TIMEOUT_CEILING_MS : 0;
   }
-  return options?.useHostedDefault && hosted
-    ? Math.min(DEFAULT_HOSTED_RUN_SOFT_TIMEOUT_MS, hostedForegroundCeilingMs)
-    : 0;
+  if (!options?.useHostedDefault || !hosted) return 0;
+  return longRunningHost
+    ? hostedForegroundCeilingMs
+    : Math.min(DEFAULT_HOSTED_RUN_SOFT_TIMEOUT_MS, hostedForegroundCeilingMs);
 }
 
 export function resolveCompletedRunRetentionMs(): number {
@@ -615,6 +608,8 @@ function isTerminalRunEvent(event: AgentChatEvent): boolean {
 
 interface PendingRunEventPublication {
   runEvent: RunEvent;
+  bumpsProgress: boolean;
+  progressCarried?: boolean;
   resolve: () => void;
   reject: (error: unknown) => void;
   settled: boolean;
@@ -628,6 +623,7 @@ interface PendingRunEventWrite {
 interface RunEventBatch {
   events: Array<{ seq: number; eventAt: number; eventData: string }>;
   pendingWrite: PendingRunEventWrite;
+  bumpsProgress: boolean;
 }
 
 function isBatchableRunEvent(event: AgentChatEvent): boolean {
@@ -1044,6 +1040,7 @@ export function startRun(
   threadToRun.set(threadId, runId);
 
   let privateTurn = false;
+  const privateReplyEventsForCompletion = new WeakMap<RunEvent, RunEvent>();
   const safeRunError = (error: unknown) =>
     privateTurn ? new Error("Private content omitted") : error;
 
@@ -1243,7 +1240,10 @@ export function startRun(
         }
         pendingEventWrites.shift();
         for (const publication of pending.publications) {
-          publishRunEvent(publication.runEvent);
+          publishRunEvent(publication.runEvent, {
+            bumpsProgress: publication.bumpsProgress,
+            carried: publication.progressCarried === true,
+          });
           if (publication.settled) continue;
           publication.settled = true;
           publication.resolve();
@@ -1339,6 +1339,7 @@ export function startRun(
     if (
       !progressWritePending ||
       progressWriteInFlight ||
+      openEventBatch ||
       run.status !== "running"
     ) {
       return;
@@ -1382,6 +1383,22 @@ export function startRun(
   const bumpProgressIfDue = () => {
     progressWritePending = true;
     scheduleProgressWrite();
+  };
+  const takeProgressBumpForFlush = (batchBumpsProgress: boolean): boolean => {
+    if (
+      (!batchBumpsProgress && !progressWritePending) ||
+      progressWriteInFlight ||
+      run.status !== "running" ||
+      Date.now() - lastProgressBumpAt < PROGRESS_BUMP_INTERVAL_MS
+    ) {
+      return false;
+    }
+    if (progressWriteTimer) clearTimeout(progressWriteTimer);
+    progressWriteTimer = null;
+    progressWritePending = false;
+    lastProgressBumpAt = Date.now();
+    progressWriteAttempts += 1;
+    return true;
   };
   const shouldBumpProgressForEvent = (event: AgentChatEvent): boolean => {
     if (event.type === "clear") {
@@ -1820,7 +1837,7 @@ export function startRun(
       !abort.signal.aborted &&
       !ownTerminalStatusEstablished
     ) {
-      status = await getRunStatus(runId);
+      status = state.status;
       if (status !== null && status !== "running") {
         const pendingStatusWrite = terminalStatusWrite;
         if (pendingStatusWrite) {
@@ -2107,7 +2124,10 @@ export function startRun(
     );
   };
 
-  const publishRunEvent = (runEvent: RunEvent) => {
+  const publishRunEvent = (
+    runEvent: RunEvent,
+    progress?: { bumpsProgress: boolean; carried: boolean },
+  ) => {
     const retainedEvent =
       runEvent.event.omitFromPersistedHistory === true
         ? {
@@ -2141,11 +2161,15 @@ export function startRun(
       }
     }
     trackInFlightWork(runEvent.event);
-    if (shouldBumpProgressForEvent(runEvent.event)) {
+    if (
+      progress
+        ? progress.bumpsProgress
+        : shouldBumpProgressForEvent(runEvent.event)
+    ) {
       lastRealProgressAt = Date.now();
       consecutiveEmptyModelCalls = 0;
       modelCallHadProgress = true;
-      bumpProgressIfDue();
+      if (!progress?.carried) bumpProgressIfDue();
     } else if (runEvent.event.type === "model_stream") {
       if (runEvent.event.status === "start") {
         modelCallHadProgress = false;
@@ -2159,6 +2183,7 @@ export function startRun(
   const queueRunEvent = (
     pendingWrite: PendingRunEventWrite,
     runEvent: RunEvent,
+    bumpsProgress: boolean,
   ): Promise<void> => {
     let resolve!: () => void;
     let reject!: (error: unknown) => void;
@@ -2168,6 +2193,7 @@ export function startRun(
     });
     const pendingPublication: PendingRunEventPublication = {
       runEvent,
+      bumpsProgress,
       resolve,
       reject,
       settled: false,
@@ -2195,10 +2221,29 @@ export function startRun(
       return publication;
     }
     if (privateTurn && runEvent.event.omitFromPersistedHistory !== true) {
-      runEvent = {
-        ...runEvent,
-        event: { ...runEvent.event, omitFromPersistedHistory: true },
-      };
+      if (shouldOmitChatEventFromHistory(runEvent.event, true)) {
+        runEvent = {
+          ...runEvent,
+          event: { ...runEvent.event, omitFromPersistedHistory: true },
+        };
+      } else if (runEvent.event.type === "text") {
+        runEvent = {
+          ...runEvent,
+          event: { type: "text", text: runEvent.event.text },
+        };
+        const omittedReply: AgentChatEvent = {
+          type: "text",
+          text: "",
+          omitFromPersistedHistory: true,
+        };
+        if (carriesAssistantText(runEvent.event)) {
+          retainedPrivateRepliesWithText.add(omittedReply);
+        }
+        privateReplyEventsForCompletion.set(runEvent, {
+          ...runEvent,
+          event: omittedReply,
+        });
+      }
     }
     const eventData = JSON.stringify(runEvent.event);
     const persistedEventData =
@@ -2206,6 +2251,7 @@ export function startRun(
         ? persistedRunEventData(eventData)
         : eventData;
     const eventAt = Date.now();
+    const bumpsProgress = shouldBumpProgressForEvent(runEvent.event);
     const retryOnce = async (write: () => Promise<void>) => {
       try {
         await write();
@@ -2231,16 +2277,34 @@ export function startRun(
       if (!openEventBatch) {
         const batch: RunEventBatch = {
           events: [],
+          bumpsProgress: false,
           pendingWrite: {
             publications: [],
             write: () => {
               if (openEventBatch === batch) openEventBatch = null;
               return (async () => {
-                await waitForRunInsert();
-                if (servicePrincipalStartRefused) return;
-                await retryOnce(() =>
-                  withWorkerFence(() => insertRunEvents(runId, batch.events)),
-                );
+                let bumpProgress = false;
+                try {
+                  await waitForRunInsert();
+                  if (servicePrincipalStartRefused) return;
+                  bumpProgress = takeProgressBumpForFlush(batch.bumpsProgress);
+                  await retryOnce(() =>
+                    withWorkerFence(() =>
+                      insertRunEvents(runId, batch.events, { bumpProgress }),
+                    ),
+                  );
+                  if (bumpProgress) {
+                    for (const publication of batch.pendingWrite.publications) {
+                      publication.progressCarried = true;
+                    }
+                    consecutiveProgressWriteFailures = 0;
+                  }
+                } catch (error) {
+                  if (bumpProgress) progressWritePending = true;
+                  throw error;
+                } finally {
+                  scheduleProgressWrite();
+                }
               })();
             },
           },
@@ -2253,7 +2317,12 @@ export function startRun(
         eventAt,
         eventData: persistedEventData,
       });
-      publication = queueRunEvent(openEventBatch.pendingWrite, runEvent);
+      if (bumpsProgress) openEventBatch.bumpsProgress = true;
+      publication = queueRunEvent(
+        openEventBatch.pendingWrite,
+        runEvent,
+        bumpsProgress,
+      );
     } else {
       // Anything emitted after this event must not persist before it.
       openEventBatch = null;
@@ -2265,7 +2334,7 @@ export function startRun(
           ),
       };
       pendingEventWrites.push(pendingWrite);
-      publication = queueRunEvent(pendingWrite, runEvent);
+      publication = queueRunEvent(pendingWrite, runEvent, bumpsProgress);
     }
 
     if (!options?.surfacePersistenceError) publication.catch(() => {});
@@ -2278,7 +2347,7 @@ export function startRun(
     if (run.status === "aborted" && abort.signal.aborted)
       return Promise.resolve();
     if (event.omitFromPersistedHistory === true) privateTurn = true;
-    const eventWithPrivacy = privateTurn
+    const eventWithPrivacy = shouldOmitChatEventFromHistory(event, privateTurn)
       ? { ...event, omitFromPersistedHistory: true as const }
       : event;
 
@@ -2387,6 +2456,9 @@ export function startRun(
         type: "error",
         error: errorMessage,
         ...(errorCode ? { errorCode } : {}),
+        ...(errorCode === RUN_BUDGET_EXHAUSTED_ERROR_CODE
+          ? { recoverable: true }
+          : {}),
         ...(details ? { details } : {}),
         ...(err instanceof EngineError && err.upgradeUrl
           ? { upgradeUrl: err.upgradeUrl }
@@ -2527,14 +2599,21 @@ export function startRun(
             terminalEventForcesErroredStatus(terminalEvent)
               ? "errored"
               : run.status;
+          const completionEvents = privateTurnForCompletion
+            ? run.events.map(
+                (event) => privateReplyEventsForCompletion.get(event) ?? event,
+              )
+            : run.events;
           const completionRun: ActiveRun =
-            terminalEventForCompletion || completionStatus !== run.status
+            terminalEventForCompletion ||
+            completionStatus !== run.status ||
+            completionEvents !== run.events
               ? {
                   ...run,
                   status: completionStatus,
                   events: completionEvent
-                    ? [...run.events, completionEvent]
-                    : run.events,
+                    ? [...completionEvents, completionEvent]
+                    : completionEvents,
                 }
               : run;
           if (!executionLeaseClaimFailed) {

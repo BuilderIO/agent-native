@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "hyperframes-narration",
+  "app": "hyperframes",
+  "title": "Replace narration",
+  "description": "Listen to a new take and update the audio and caption together.",
+  "summary": "Replace a caption and its audio together.",
+  "base": "929059f380980ee733dcf44edc1784ac25eabab1",
+  "version": 3,
+  "defaultOn": false,
+  "icon": "assets/icon.svg",
+  "promoTile": "assets/promo.png",
+  "screenshots": ["assets/preview-1.webp", "assets/preview-2.webp"],
+  "author": "Agent Native",
+  "kind": "source",
+  "metadata": {
+    "intent": "Add a Narration panel to Studio. Select a sentence to seek to its cue, listen to the original and audition a local audio file. Show the available time and label estimated word timings. Block takes that overlap the next cue, including after an outside edit. Apply the audio and caption together without overwriting other assets or moving neighboring clips. Test Undo and reopen on a sample project. Leave my actual project and the Studio server untouched."
+  }
+}

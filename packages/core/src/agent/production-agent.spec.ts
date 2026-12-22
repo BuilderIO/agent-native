@@ -13,7 +13,7 @@ import {
 } from "@agent-native/agentkit/protocol";
 import { mockEvent } from "h3";
 import sharp from "sharp";
-import { describe, expect, it, onTestFinished, vi } from "vitest";
+import { beforeEach, describe, expect, it, onTestFinished, vi } from "vitest";
 import { z } from "zod";
 
 import { actionArgumentsHash } from "../action-arguments-identity.js";
@@ -347,6 +347,7 @@ vi.mock("./run-manager.js", async () => {
 vi.mock("./run-store.js", async (importOriginal) => ({
   ...(await importOriginal<typeof import("./run-store.js")>()),
   insertRun: (...args: any[]) => mockInsertRun(...args),
+  publishPreparedBackgroundRun: vi.fn(async () => true),
 }));
 
 vi.mock("../server/self-dispatch.js", async (importOriginal) => ({
@@ -665,6 +666,7 @@ describe("private action history persistence", () => {
           yield {
             type: "assistant-content",
             parts: [
+              { type: "text", text: secret, omitFromPersistedHistory: true },
               {
                 type: "tool-call",
                 id: "public",
@@ -683,7 +685,7 @@ describe("private action history persistence", () => {
         } else {
           yield {
             type: "assistant-content",
-            parts: [{ type: "text", text: secret }],
+            parts: [{ type: "text", text: "Both reads finished." }],
           };
           yield { type: "stop", reason: "end_turn" };
         }
@@ -716,6 +718,10 @@ describe("private action history persistence", () => {
           }),
         ]),
       );
+      expect(events.filter((event) => event.type === "text")).toEqual([
+        { type: "text", text: secret, omitFromPersistedHistory: true },
+        { type: "text", text: "Both reads finished." },
+      ]);
       expect(
         JSON.stringify(
           events.map((event) =>
@@ -742,7 +748,7 @@ describe("private action history persistence", () => {
     }
   });
 
-  it("keeps a private result marked across an actual chunk continuation", async () => {
+  it("redacts private tool data and retains streamed prose across a chunk continuation", async () => {
     const { runAgentLoopDirectWithSoftTimeout } =
       await import("./run-loop-with-resume.js");
     const secret = "private-resume-sentinel";
@@ -770,6 +776,12 @@ describe("private action history persistence", () => {
       async *stream(options) {
         if (calls++ === 0) {
           yield {
+            type: "tool-input-start",
+            id: "private",
+            name: "private_read",
+          };
+          yield { type: "tool-input-delta", id: "private", text: secret };
+          yield {
             type: "assistant-content",
             parts: [
               {
@@ -783,10 +795,10 @@ describe("private action history persistence", () => {
           yield { type: "stop", reason: "tool_use" };
         } else {
           resumedInput = JSON.stringify(options.messages);
-          yield { type: "text-delta", text: `result: ${secret}` };
+          yield { type: "text-delta", text: "The read finished." };
           yield {
             type: "assistant-content",
-            parts: [{ type: "text", text: `result: ${secret}` }],
+            parts: [{ type: "text", text: "The read finished." }],
           };
           yield { type: "stop", reason: "end_turn" };
         }
@@ -828,12 +840,27 @@ describe("private action history persistence", () => {
     );
     expect(calls).toBe(2);
     expect(resumedInput).toContain(secret);
-    expect(events).toContainEqual(
-      expect.objectContaining({
-        type: "text",
-        text: `result: ${secret}`,
-        omitFromPersistedHistory: true,
-      }),
+    expect(events.filter((event) => event.type === "text")).toEqual([
+      { type: "text", text: "The read finished." },
+    ]);
+    expect(events).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          type: "tool_input_start",
+          id: "private",
+          omitFromPersistedHistory: true,
+        }),
+        expect.objectContaining({
+          type: "tool_input_delta",
+          id: "private",
+          omitFromPersistedHistory: true,
+        }),
+        expect.objectContaining({
+          type: "tool_done",
+          id: "private",
+          omitFromPersistedHistory: true,
+        }),
+      ]),
     );
     expect(
       JSON.stringify(
@@ -842,6 +869,61 @@ describe("private action history persistence", () => {
         ),
       ),
     ).not.toContain(secret);
+  });
+
+  it("keeps a private approval and its transcript notice out of history", async () => {
+    const tool = "request-private-approval";
+    const args = { value: "private-approval-input" };
+    const run = vi.fn(async () => "approved");
+    const events: AgentChatEvent[] = [];
+    await runAgentLoop({
+      engine: {
+        ...engineWithUncalledStream(),
+        async *stream() {
+          yield {
+            type: "assistant-content",
+            parts: [
+              { type: "tool-call", id: "approval", name: tool, input: args },
+            ],
+          };
+          yield { type: "stop", reason: "tool_use" };
+        },
+      },
+      model: "test-model",
+      systemPrompt: "system",
+      tools: [],
+      messages: [{ role: "user", content: [{ type: "text", text: "go" }] }],
+      actions: loadActionsFromStaticRegistry({
+        [tool]: {
+          default: defineAction({
+            description: "Request private approval",
+            parameters: { value: { type: "string" } },
+            persistInChatHistory: false,
+            needsApproval: true,
+            run,
+          }),
+        },
+      }),
+      send: (event) => events.push(event),
+      signal: new AbortController().signal,
+    });
+
+    expect(run).not.toHaveBeenCalled();
+    expect(events).toContainEqual(
+      expect.objectContaining({
+        type: "approval_required",
+        tool,
+        input: args,
+        omitFromPersistedHistory: true,
+      }),
+    );
+    expect(events.filter((event) => event.type === "text")).toEqual([
+      {
+        type: "text",
+        text: `Waiting for your approval to run ${tool}.`,
+        omitFromPersistedHistory: true,
+      },
+    ]);
   });
 
   it("keeps a private read and body-derived follow-up out of durable events and audits", async () => {
@@ -1995,7 +2077,7 @@ describe("buildUserContentWithAttachments", () => {
           .map((part) => part.text)
           .join("\n"),
       ).not.toContain("<chat-attachment-processing-error");
-      expect(findProvider).toHaveBeenCalledWith(url);
+      expect(findProvider).toHaveBeenCalledWith(url, expect.any(AbortSignal));
       expect(fetchMock).toHaveBeenCalledOnce();
     } finally {
       findProvider.mockRestore();
@@ -3209,7 +3291,7 @@ describe("buildUserContentWithAttachments", () => {
           ],
         },
       ]);
-      expect(findProvider).toHaveBeenCalledWith(url);
+      expect(findProvider).toHaveBeenCalledWith(url, expect.any(AbortSignal));
       expect(fetchMock).toHaveBeenCalledOnce();
       expect(JSON.stringify(history)).not.toContain(PNG_BASE64);
     } finally {
@@ -9582,6 +9664,8 @@ describe("createProductionAgentHandler", () => {
           userEmail: "alice@example.com",
           browserSessionId: "origin-session",
           requestOrigin: "http://127.0.0.1:8080",
+          timezone: "America/Los_Angeles",
+          locale: "de-DE",
           isLoopbackRequest: true,
           isDirectLoopbackRequest: true,
           run: {},
@@ -9608,6 +9692,8 @@ describe("createProductionAgentHandler", () => {
         JSON.parse(dispatchPayload)[AGENT_CHAT_REQUEST_CONTEXT_FIELD],
       ).toEqual({
         requestOrigin: "http://127.0.0.1:8080",
+        timezone: "America/Los_Angeles",
+        locale: "de-DE",
         isLoopbackRequest: false,
         isDirectLoopbackRequest: false,
       });
@@ -10081,7 +10167,7 @@ describe("createProductionAgentHandler", () => {
       );
       expect(queuedMessage).not.toHaveProperty("promotionClaim");
       const slotOptions = (mockTryClaimRunSlot.mock.calls[0] as any)[3];
-      expect(slotOptions.dispatchMode).toBe("background");
+      expect(slotOptions.dispatchMode).toBe("background-preparing");
       const dispatchPayload = JSON.parse(slotOptions.dispatchPayload);
       expect(dispatchPayload.queuedMessageId).toBe("queued-background-replay");
       expect(dispatchPayload).not.toHaveProperty("queuedMessageClaimId");
@@ -11260,6 +11346,8 @@ describe("createProductionAgentHandler", () => {
 
   it("adds MCP actions for authenticated requests and skips anonymous runs", async () => {
     const seenActionNames: string[][] = [];
+    const prewarmAdditionalActions = vi.fn();
+    const prepareRequest = vi.fn(() => ({}));
     const mcpToolName = `mcp__user_${hashEmail("alice@example.com")}_calendar__list`;
     const resolveAdditionalActions = vi.fn(async () => ({
       [mcpToolName]: actionEntry({}),
@@ -11286,6 +11374,8 @@ describe("createProductionAgentHandler", () => {
       engine,
       actions: {},
       resolveAdditionalActions,
+      prewarmAdditionalActions,
+      prepareRequest,
       resolveActionSurface: async ({ availableActionNames }) => {
         seenActionNames.push(availableActionNames);
         return { mode: "default" };
@@ -11312,6 +11402,13 @@ describe("createProductionAgentHandler", () => {
       internalContinuation: false,
     });
     expect(seenActionNames[0]).toContain(mcpToolName);
+    expect(prewarmAdditionalActions).toHaveBeenCalledExactlyOnceWith({
+      ownerEmail: "alice@example.com",
+      orgId: "acme",
+    });
+    expect(prewarmAdditionalActions.mock.invocationCallOrder[0]).toBeLessThan(
+      prepareRequest.mock.invocationCallOrder[0] ?? 0,
+    );
 
     await runWithRequestContext(
       {
@@ -11323,6 +11420,7 @@ describe("createProductionAgentHandler", () => {
     );
 
     expect(resolveAdditionalActions).toHaveBeenCalledOnce();
+    expect(prewarmAdditionalActions).toHaveBeenCalledOnce();
     expect(seenActionNames[1]).not.toContain(mcpToolName);
   });
 
@@ -13054,6 +13152,48 @@ describe("createProductionAgentHandler", () => {
         turnId: expect.any(String),
       }),
     );
+  });
+
+  it("returns a nonretryable conflict when run preparation rejects a terminal message ID", async () => {
+    const messageId = "queued-terminal";
+    const onRunPrepared = vi.fn(async () => {
+      throw new chatThreadStore.QueuedSubmissionAdmissionError(
+        "queued_message_id_terminal",
+        messageId,
+      );
+    });
+    const engine = engineWithUncalledStream();
+    const handler = createProductionAgentHandler({
+      systemPrompt: "Test",
+      engine,
+      onRunPrepared,
+    });
+    const event = mockEvent(
+      new Request("http://app.example.com/_agent-native/agent-chat", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          message: "Run the queued prompt",
+          queuedMessageId: messageId,
+        }),
+      }),
+    );
+
+    const result = await runWithRequestContext(
+      { userEmail: "owner@example.com", run: {} },
+      () => handler(event),
+    );
+
+    expect(onRunPrepared).toHaveBeenCalledWith(
+      expect.objectContaining({ queuedMessageId: messageId }),
+    );
+    expect(result).toEqual({
+      error: "This message ID is no longer available for submission",
+      code: "queued_message_id_terminal",
+      retryable: false,
+    });
+    expect(event.res.status).toBe(409);
+    expect(engine.stream).not.toHaveBeenCalled();
   });
 
   it("replays the accepted run when onRunPrepared finds an existing submission receipt", async () => {
@@ -15011,6 +15151,43 @@ describe("runAgentLoop", () => {
       restoreEnv();
     }
   });
+
+  it.each<[string, () => void]>([
+    ["Cloud Run", () => vi.stubEnv("K_SERVICE", "analytics-api")],
+    ["Fly", () => vi.stubEnv("FLY_APP_NAME", "analytics")],
+    ["Render", () => vi.stubEnv("RENDER", "true")],
+  ])(
+    "a hung FIRST model event has NO in-loop bound on a streaming host (%s)",
+    async (_host, markHost) => {
+      const restoreEnv = snapshotAndClearRuntimePredicateEnv();
+      markHost();
+      vi.useFakeTimers({ now: 1_000_000 });
+      const events: AgentChatEvent[] = [];
+      const controller = new AbortController();
+
+      try {
+        const run = runAgentLoop({
+          engine: abortableHangingEngine(),
+          model: "test-model",
+          systemPrompt: "system",
+          tools: [],
+          messages: [{ role: "user", content: [{ type: "text", text: "go" }] }],
+          actions: {},
+          send: (event) => events.push(event),
+          signal: controller.signal,
+        });
+        void run.catch(() => undefined);
+
+        await vi.advanceTimersByTimeAsync(10 * 60_000);
+        expect(events).toEqual([{ type: "model_stream", status: "start" }]);
+        controller.abort();
+        await run.catch(() => undefined);
+      } finally {
+        vi.useRealTimers();
+        restoreEnv();
+      }
+    },
+  );
 
   it("a gap AFTER the first event is NEVER bounded in-loop, even on hosted foreground", async () => {
     const restoreEnv = snapshotAndClearRuntimePredicateEnv();
@@ -18358,6 +18535,11 @@ describe("runAgentLoop", () => {
   });
 
   describe("provider-api-request POST retries", () => {
+    // provider-api-request sends with stored credentials, so it needs a caller.
+    beforeEach(() => {
+      vi.stubEnv("AGENT_USER_EMAIL", "owner@example.com");
+      return () => vi.unstubAllEnvs();
+    });
     const providerRequestAction = (
       executeRequest: (args: unknown) => Promise<unknown>,
     ): ActionEntry => ({
@@ -18718,26 +18900,42 @@ describe("runAgentLoop", () => {
     expect(resolveToolFailureLimit(7, 3)).toBe(7);
   });
 
-  it("quotes the last error's first line when the across-arguments breaker stops the turn", async () => {
-    const events = await runToolCallSequence(
-      [1, 2, 3].map((id) => ({
-        name: "edit-panel",
-        input: { id },
-      })),
-      {
-        "edit-panel": preExecutionCheckedWrite(async () =>
-          fail("panel width must be a number\nsecond line of detail"),
-        ),
-      },
-    );
+  it.each([false, true])(
+    "quotes the tool error live and respects history privacy (%s)",
+    async (privateAction) => {
+      const errorLine = "panel width must be a number";
+      const events = await runToolCallSequence(
+        [1, 2, 3].map((id) => ({
+          name: "edit-panel",
+          input: { id },
+        })),
+        {
+          "edit-panel": {
+            ...preExecutionCheckedWrite(async () =>
+              fail(`${errorLine}\nsecond line of detail`),
+            ),
+            persistInChatHistory: !privateAction,
+          },
+        },
+      );
 
-    const done = events.find((event) => event.type === "done");
-    expect(done).toMatchObject({ reason: "loop_breaker" });
-    const message = (done as { message?: string }).message ?? "";
-    expect(message).toContain("rejected 3 different attempts the same way");
-    expect(message).toContain("Last error: panel width must be a number");
-    expect(message).not.toContain("second line of detail");
-  });
+      const done = events.find((event) => event.type === "done");
+      expect(done).toMatchObject({ reason: "loop_breaker" });
+      const message = (done as { message?: string }).message ?? "";
+      expect(message).toContain("rejected 3 different attempts the same way");
+      expect(message).toContain(`Last error: ${errorLine}`);
+      expect(message).not.toContain("second line of detail");
+      const notice = events.find(
+        (event) => event.type === "text" && event.text.includes(errorLine),
+      );
+      expect(notice).toBeDefined();
+      expect(notice?.omitFromPersistedHistory).toBe(
+        privateAction ? true : undefined,
+      );
+      const persisted = runStore.persistedRunEventData(JSON.stringify(notice));
+      expect(persisted.includes(errorLine)).toBe(!privateAction);
+    },
+  );
 
   it.each([
     [

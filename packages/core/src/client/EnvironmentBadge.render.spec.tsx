@@ -7,6 +7,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const useSessionMock = vi.fn();
 const injectedAgentNativeConfigMock = vi.fn();
+const injectedAgentNativeAppIdMock = vi.fn();
 
 vi.mock("@agent-native/core/client/use-session", async () => ({
   ...(await import("./use-session.js")),
@@ -14,6 +15,7 @@ vi.mock("@agent-native/core/client/use-session", async () => ({
 }));
 vi.mock("@agent-native/core/client/app-config", () => ({
   injectedAgentNativeConfig: () => injectedAgentNativeConfigMock(),
+  injectedAgentNativeAppId: () => injectedAgentNativeAppIdMock(),
 }));
 
 import { EnvironmentBadge } from "../../../toolkit/src/app/shared/EnvironmentBadge.js";
@@ -30,6 +32,7 @@ describe("EnvironmentBadge render", () => {
     document.body.appendChild(container);
     root = createRoot(container);
     injectedAgentNativeConfigMock.mockReturnValue({});
+    injectedAgentNativeAppIdMock.mockReturnValue(null);
     originalLocation = window.location;
     originalUserAgent = window.navigator.userAgent;
     Object.defineProperty(window, "location", {
@@ -183,6 +186,46 @@ describe("EnvironmentBadge render", () => {
     act(() => root.render(<EnvironmentBadge />));
 
     expect(container.innerHTML).toBe("");
+  });
+
+  it.each(["clips.agent-native.com", "design.agent-native.com"])(
+    "shows signed-out visitors no label on beta app %s",
+    (hostname) => {
+      Object.defineProperty(window, "location", {
+        configurable: true,
+        value: { hostname, href: `https://${hostname}/`, replace: vi.fn() },
+      });
+      injectedAgentNativeAppIdMock.mockReturnValue(hostname.split(".")[0]);
+      useSessionMock.mockReturnValue({
+        session: null,
+        status: "unauthenticated",
+      });
+
+      act(() => root.render(<EnvironmentBadge />));
+
+      expect(container.innerHTML).toBe("");
+    },
+  );
+
+  it("labels apps on a shared workspace host that has no beta lane", () => {
+    Object.defineProperty(window, "location", {
+      configurable: true,
+      value: {
+        hostname: "apps.agent-native.com",
+        href: "https://apps.agent-native.com/dispatch",
+        replace: vi.fn(),
+      },
+    });
+    useSessionMock.mockReturnValue({
+      session: null,
+      status: "unauthenticated",
+    });
+
+    act(() => root.render(<EnvironmentBadge appId="dispatch" />));
+
+    expect(container.querySelector('[role="status"]')?.textContent).toBe(
+      "alpha",
+    );
   });
 
   it("opens development feedback for signed-out visitors", () => {

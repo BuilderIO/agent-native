@@ -116,11 +116,27 @@ export const Playground: Story = {
     ).toHaveValue("Components");
     await userEvent.keyboard("{Escape}");
     await waitFor(() => expect(opener).toHaveFocus());
+    await userEvent.click(opener);
+    await expect(
+      await page.findByRole("textbox", { name: "Folder name" }),
+    ).toHaveValue("Components");
   },
 };
 
 /** A drawer for each side: side panels carry a close button, the bottom drawer a handle. */
 export const Sides: Story = {
+  play: async ({ canvas, canvasElement, userEvent }) => {
+    await userEvent.click(
+      canvas.getByRole("button", { name: "Open right drawer" }),
+    );
+    await waitFor(() =>
+      expect(
+        within(canvasElement.ownerDocument.body).getByRole("dialog", {
+          name: "Rename folder",
+        }),
+      ).toBeVisible(),
+    );
+  },
   render: () => (
     <div className="flex flex-wrap items-center gap-3 p-4">
       {drawerProps.side.values.map((side) => (

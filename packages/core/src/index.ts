@@ -59,6 +59,8 @@ export {
   type ActionMcpAppPermissions,
   type ActionMcpAppResourceConfig,
   type ActionMcpAppResourceMeta,
+  type ActionMcpAppResultView,
+  type ActionMcpAppResultViewRead,
   REVERSIBLE_WRITE_INLINE_APPROVAL_KEY,
   createReversibleWriteApprovalPolicy,
   isReversibleWriteInlineApprovalAction,
@@ -76,6 +78,7 @@ export {
   MCP_APP_REQUEST_ORIGIN_CSP_SOURCE,
   type EmbedAppDisplay,
   type EmbedAppOptions,
+  type EmbedResultViewOptions,
 } from "./mcp/embed-app.js";
 export {
   embedRoute,

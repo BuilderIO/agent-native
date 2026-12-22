@@ -4,12 +4,8 @@ import {
   numberFieldProps,
 } from "@agent-native/design-system";
 import { NumberField as BaseNumberField } from "@base-ui/react/number-field";
-import {
-  IconArrowsHorizontal,
-  IconArrowsVertical,
-  IconMinus,
-  IconPlus,
-} from "@tabler/icons-react";
+import { MinusIcon, PlusIcon } from "@radix-ui/react-icons";
+import { IconArrowsHorizontal, IconArrowsVertical } from "@tabler/icons-react";
 import * as React from "react";
 import { flushSync } from "react-dom";
 
@@ -503,7 +499,7 @@ const NumberFieldDecrement = createStepper(
   "number-field-decrement",
   "NumberFieldDecrement",
   BaseNumberField.Decrement,
-  <IconMinus aria-hidden />,
+  <MinusIcon aria-hidden />,
 );
 
 /**
@@ -515,7 +511,7 @@ const NumberFieldIncrement = createStepper(
   "number-field-increment",
   "NumberFieldIncrement",
   BaseNumberField.Increment,
-  <IconPlus aria-hidden />,
+  <PlusIcon aria-hidden />,
 );
 
 export {

@@ -10,13 +10,25 @@ import {
   SelectionSurface,
 } from "@agent-native/toolkit/ui/base-ui/canvas-selection";
 
-<SelectionSurface tone="component" selected style={objectBounds}>
-  <SelectionOutline selected style={outlineBounds} />
-  <SelectionHandle kind="resize" aria-hidden style={cornerPosition} />
-  <SelectionLabel selected style={labelPosition}>
-    Profile card
-  </SelectionLabel>
-</SelectionSurface>;
+export function CanvasSelectionExample() {
+  const objectBounds = {
+    width: 180,
+    height: 96,
+    position: "relative" as const,
+  };
+  const outlineBounds = { inset: 0 };
+  const cornerPosition = { left: 0, top: 0 };
+  const labelPosition = { left: 0, bottom: "100%" };
+  return (
+    <SelectionSurface tone="component" selected style={objectBounds}>
+      <SelectionOutline selected style={outlineBounds} />
+      <SelectionHandle kind="resize" aria-hidden style={cornerPosition} />
+      <SelectionLabel selected style={labelPosition}>
+        Profile card
+      </SelectionLabel>
+    </SelectionSurface>
+  );
+}
 ```
 
 The editor supplies object bounds, hit targets, and gestures. Keep the chrome in the screen coordinate layer and map the zoomed artwork bounds into that layer. This keeps the outline and handles the same screen size as zoom changes. For a selectable object with simple button behavior, use `nativeButton`, an accessible name, and `aria-pressed` when selection toggles. Place independently interactive handles beside that button and give each its own accessible name and keyboard behavior.

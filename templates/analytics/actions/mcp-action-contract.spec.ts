@@ -6,6 +6,7 @@ import { createMCPServerForRequest } from "@agent-native/core/mcp";
 import {
   attachToolSearch,
   loadActionsFromStaticRegistry,
+  preloadedActionModuleSource,
 } from "@agent-native/core/server";
 import { describe, expect, it } from "vitest";
 
@@ -37,7 +38,14 @@ type ActionDefinition = {
 
 const actions: Record<string, ActionDefinition> = Object.fromEntries(
   Object.entries(actionsRegistry as Record<string, { default?: unknown }>)
-    .filter(([, mod]) => mod?.default && typeof mod.default === "object")
+    .map(([name, wrapped]) => [
+      name,
+      preloadedActionModuleSource(wrapped) as { default?: unknown },
+    ])
+    .filter(
+      (entry): entry is [string, { default: object }] =>
+        typeof entry[1]?.default === "object" && entry[1].default !== null,
+    )
     .map(([name, mod]) => [name, mod.default as ActionDefinition]),
 );
 
