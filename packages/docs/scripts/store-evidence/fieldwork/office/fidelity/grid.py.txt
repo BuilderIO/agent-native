@@ -1,0 +1,41 @@
+from zipfile import ZipFile,ZIP_DEFLATED
+import re,json
+from statistics import median
+base='fixtures/'
+def pack(src,dst,patch):
+ with ZipFile(base+src) as z,ZipFile('inputs/'+dst,'w',ZIP_DEFLATED) as o:
+  for k in z.namelist():o.writestr(k,patch[k] if k in patch else z.read(k))
+if __name__=='__main__':
+ z=ZipFile(base+'counts.xlsx')
+ key='xl/worksheets/sheet1.xml'
+ raw=z.read(key).decode()
+ cases=[
+ ('Volume','SUM(B@:E@)',sum),('Mean sales','AVERAGE(B@:E@)',lambda a:sum(a)/4),
+ ('Low stock','MIN(B@:E@)',min),('Peak load','MAX(B@:E@)',max),
+ ('Variance','C@-B@',lambda a:a[1]-a[0]),('Revenue','B@*C@',lambda a:a[0]*a[1]),
+ ('Unit cost','ROUND(C@/B@,2)',lambda a:int(a[1]*100/a[0]+.5)/100),
+ ('Over quota','IF(C@>150,1,0)',lambda a:int(a[1]>150)),
+ ('Readings','COUNT(B@:E@)',len),('Median wait','MEDIAN(B@:E@)',median),
+ ('Net flows','SUM(B@:C@)-SUM(D@:E@)',lambda a:sum(a[:2])-sum(a[2:])),
+ ('Distance','ABS(C@-B@)',lambda a:abs(a[1]-a[0])),
+ ('Accumulated','SUM($C$2:C@)',None),('Batch tail','MOD(C@,12)',lambda a:a[1]%12),
+ ('Floor rate','INT(C@/5)',lambda a:a[1]//5),('Area','POWER(C@,2)',lambda a:a[1]**2),
+ ('Above 100','COUNTIF(B@:E@,">100")',lambda a:sum(v>100 for v in a)),
+ ('Large orders','SUMIF(B@:E@,">100")',lambda a:sum(v for v in a if v>100)),
+ ('Margin','(C@-B@)*0.25',lambda a:(a[1]-a[0])/4),
+ ('Blended cost','ROUND(AVERAGE(B@:E@)*1.2,1)',lambda a:int(sum(a)*3+.5)/10)]
+ expected={}
+ for i,(title,formula,fn) in enumerate(cases,1):
+  name=f'X{i:02}.xlsx'; expected[name]={}
+  for edit in [0,1]:
+   xml=raw; cells={}; total=0
+   for r in range(2,10):
+    a=[(i*13+r*17+j*29)%109+20 for j in range(4)]
+    if edit and r==6:a[1]=158
+    total+=a[1];f=formula.replace('@',str(r));v=fn(a) if fn else total
+    for c,val in zip('BCDEF',a+[v]):
+     ref=c+str(r);cells[ref]=[f if c=='F' else '',val]
+     xml=re.sub('(<c r="'+ref+'"[^>]*>).*?</c>',lambda m:m[1]+(f'<f>{f}</f>' if c=='F' else '')+f'<v>{val}</v></c>',xml)
+   expected[name]['edited' if edit else 'source']=cells
+   if not edit:pack('counts.xlsx',name,{key:xml,'xl/sharedStrings.xml':z.read('xl/sharedStrings.xml').replace(b'Annual',title.encode())})
+ json.dump(expected,open('grid.json','w'))

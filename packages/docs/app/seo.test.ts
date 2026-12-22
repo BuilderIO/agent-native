@@ -58,8 +58,8 @@ describe("Agent-Native homepage metadata", () => {
   it("shares the product slogan and image across search and social cards", async () => {
     const { STORE_META } = await import("./components/store-site/store-meta");
     const meta = STORE_META.home;
-    // oracle-change(packages/docs/app/seo.test.ts): the homepage now leads with customizing open-source apps; the share image carries the hero line instead of the old slogan.
-    const slogan = "Your apps should adapt to you.";
+    // oracle-change(packages/docs/app/seo.test.ts): the static homepage card carries its slogan in accessible metadata instead of a generator query parameter.
+    const slogan = "Open-source apps you can make your own.";
     const title =
       "Agent-Native · Customize open-source apps with your AI agent";
     expect(meta).toContainEqual({ title });
@@ -73,7 +73,11 @@ describe("Agent-Native homepage metadata", () => {
     }
     const image = metaProperty(meta, "og:image");
     expect.assert(image);
-    expect(new URL(image).searchParams.get("title")).toBe(slogan);
+    expect(image).toBe("https://www.agent-native.com/agent-native-apps.png");
+    expect(metaProperty(meta, "og:image:alt")).toBe(slogan);
+    expect(metaProperty(meta, "og:image:width")).toBe("1200");
+    expect(metaProperty(meta, "og:image:height")).toBe("630");
+    expect(meta).toContainEqual({ name: "twitter:image:alt", content: slogan });
     expect(meta).toContainEqual({ name: "twitter:image", content: image });
     expect(metaProperty(withDefaultSocialImage([]), "og:image")).toBe(image);
   });

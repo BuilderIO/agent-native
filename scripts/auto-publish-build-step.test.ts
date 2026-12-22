@@ -23,7 +23,7 @@ test("snapshot publish jobs build once through the helper before publishing", ()
     assert.match(String(buildSteps[0].run).trim(), BUILD_COMMAND, jobName);
     const next = steps[steps.indexOf(buildSteps[0]) + 1];
     assert.match(
-      String(next?.name),
+      String(next.name),
       /^Publish .* sequentially$/,
       `${jobName} publishes immediately after the build`,
     );

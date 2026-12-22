@@ -30,6 +30,12 @@ const folder = () => join(stateHome(), "apps");
 export const registry = (root: string) =>
   join(folder(), hash(dirname(root) + "\n" + basename(root)) + ".json");
 
+const cargoFlags = ["--release", "--locked", "-p", "photocraft"];
+export const photoCraftCommands = {
+  launch: ["cargo", "run", ...cargoFlags],
+  setup: ["cargo", "build", ...cargoFlags],
+};
+
 export function setupArgs(runner: string) {
   return [
     runner,
@@ -70,14 +76,30 @@ function readApp(file: string, app: Installed) {
   );
   check(Array.isArray(app.launch), "Invalid app launch");
   const [runner, run, script] = app.launch;
+  if (
+    app.id === "photocraft" &&
+    (!runner || runner === "cargo") &&
+    origin(app.root)?.toLowerCase() === "storytold/photocraft"
+  ) {
+    check(
+      (!app.launch.length && Array.isArray(app.setup) && !app.setup.length) ||
+        (JSON.stringify(app.launch) ===
+          JSON.stringify(photoCraftCommands.launch) &&
+          JSON.stringify(app.setup) ===
+            JSON.stringify(photoCraftCommands.setup)),
+      "Invalid PhotoCraft command",
+    );
+    // Older installs predate support for launching Cargo apps.
+    return { ...app, ...photoCraftCommands };
+  }
   check(
     (app.launch.length === 0 ||
       (app.launch.length === 3 &&
         runner &&
-        ["npm", "yarn", "pnpm"].includes(runner) &&
+        ["npm", "yarn", "pnpm", "bun"].includes(runner) &&
         run === "run" &&
         script &&
-        ["start", "dev", "serve"].includes(script))) &&
+        ["start", "dev", "dev:desktop", "serve"].includes(script))) &&
       JSON.stringify(app.setup) ===
         JSON.stringify(runner ? setupArgs(runner) : []),
     "Invalid app launch or setup command",

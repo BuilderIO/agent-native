@@ -5,6 +5,7 @@ import { getDbExec } from "../db/client.js";
 import {
   AUTH_SIGNUP_DOMAIN_NOT_ALLOWED_CODE,
   AUTH_SIGNUP_INVITE_ONLY_CODE,
+  AUTH_SIGNUP_VERIFIED_EMAIL_REQUIRED_CODE,
 } from "../shared/auth-copy.js";
 import { hasAutoJoinDomainMatch } from "./auto-join-domain.js";
 import { askSignupPolicies, hasSignupPolicies } from "./signup-policies.js";
@@ -119,7 +120,9 @@ export async function enforceSignupAdmission(
       message: AUTH_SIGNUP_DOMAIN_NOT_ALLOWED_CODE,
     });
   if (!isDeploymentEmailAllowed(user))
-    throw new APIError("FORBIDDEN", { message: INVITE_ONLY_SIGNUP_CODE });
+    throw new APIError("FORBIDDEN", {
+      message: AUTH_SIGNUP_VERIFIED_EMAIL_REQUIRED_CODE,
+    });
   if (
     getAppConfig().access.scim.enabled &&
     typeof context?.path === "string" &&

@@ -1,28 +1,31 @@
 ---
-title: "واجهة سطر الأوامر للMods ومهارات الوكيل"
-description: "تمنحك واجهة سطر الأوامر للMods نسخة محلية من تطبيق مفتوح المصدر. أضف ميزة على فرع Git من الطرفية أو باستخدام وكيل برمجة."
+title: "Mod CLI"
+description: "استخدم سطر الأوامر لتنزيل تطبيق مفتوح المصدر وتطبيق تعديل وتشغيل نسختك الخاصة."
 ---
 
-# واجهة سطر الأوامر للMods ومهارات الوكيل
+# Mod CLI
 
-تمنحك واجهة سطر الأوامر للMods نسخة شخصية من تطبيق مفتوح المصدر. في هذا الدليل السريع ستضيف [Paste table](/apps/mods/excalidraw-paste-table/) إلى Excalidraw حتى تتمكن من لصق خلايا جدول البيانات على لوحة الرسم. يبقى التغيير على فرع Git منفصل.
+تشغّل [المهارات](/docs/skills/) واجهة سطر الأوامر هذه نيابةً عنك. استخدمها مباشرةً في البرامج النصية أو عندما تريد تنفيذ كل خطوة بنفسك.
 
 ## إعداد واجهة سطر الأوامر {#setup}
 
-لتثبيت هذا الإصدار من Excalidraw وتشغيله، استخدم أحدث إصدار من Node.js 22.x (‏22.18 أو أحدث ضمن سلسلة 22) وYarn Classic 1.22.22. اضبط اسمك وبريدك الإلكتروني في Git. قد يحذّر CLI 0.1.0 من أنه يتطلب Node 24، لكن التطبيق يتطلب Node 22 أو أقدم.
+Node.js ≥ 22.18 · Git · T3 Code (Node.js 26.14.0, pnpm 12.26.0) · OpenCode (Bun 1.4.4)
 
-شغّل `npx an-mod` أو استخدم الحزمة `npx @agent-native/mods`.
+```bash
+npx an-mod@latest t3-code simple-sidebar
+```
+
+استخدم `--plan` لمعاينة التغييرات و`--dir <parent>` لاختيار المجلد الأب و`--foreground` للانتظار حتى إغلاق التطبيق.
 
 ## تجربة Paste table {#paste-table}
 
-راجع [مصدر Excalidraw](https://github.com/excalidraw/excalidraw) قبل تشغيل نصوصه البرمجية.
+Excalidraw · Node.js 22.18+ (22.x) · Yarn Classic 1.22.22
 
-في `an-mod` 0.1.0، استخدم `find` للبحث وشغّل `add` من نسخة العمل المستهدفة. يفترض المثال استخدام مجلد التثبيت الافتراضي.
+راجع [مصدر Excalidraw](https://github.com/excalidraw/excalidraw) قبل تشغيل نصوصه البرمجية.
 
 ```bash
 npx an-mod install excalidraw
 npx an-mod find "paste table"
-cd ~/.agent-native/apps/excalidraw
 npx an-mod add excalidraw-paste-table --plan
 ```
 
@@ -33,29 +36,4 @@ npx an-mod add excalidraw-paste-table
 npx an-mod open excalidraw
 ```
 
-انسخ صفي خلايا والصقهما على لوحة الرسم واختر **Table**. حرر خلية للتحقق من عمل الجدول. للتراجع عن آخر تغيير شغل `npx an-mod rollback`.
-
-## إعداد مهارات الوكيل {#skills}
-
-شغّل هذا الأمر من مجلد المشروع لتثبيت المهارات الأربع.
-
-```bash
-npx skills add BuilderIO/agent-native --skill an-install an-mod-add an-mod-search an-mod-publish
-```
-
-إذا ظهر `skills install` في ناتج `npx an-mod --help`، يمكنك استخدام هذا الاختصار بدلًا من ذلك.
-
-```bash
-npx an-mod skills install
-```
-
-يتيح التثبيت استخدام المهارات. إذا كان الوكيل يدعم أوامر الشرطة المائلة، فجرّب كل مثال على حدة. وإلا فاطلب منه استخدام المهارة بالاسم. تخطَّ الخطوات التي أكملتها في الطرفية.
-
-| جرّب في المحادثة                                                   | ما يفعله الوكيل                                                          |
-| ------------------------------------------------------------------ | ------------------------------------------------------------------------ |
-| [`/an-install excalidraw`](/docs/mod-cli-install/)                 | يُعدّ نسخة قابلة للتعديل من Excalidraw ويعرض مسارها.                     |
-| [`/an-mod-search paste table`](/docs/mod-cli-stack/)               | يبحث عن Paste table ويتحقق من توفر رقعة للشيفرة المصدرية.                |
-| [`/an-mod-add excalidraw-paste-table`](/docs/mod-cli-stack/#stack) | يطبّق الرقعة على فرع منفصل ويعرض الفروق.                                 |
-| [`/an-mod-publish my-mod`](/docs/mod-cli-publish/)                 | يحزم التغييرات باسم `my-mod` ويعرض الوجهة. يتطلب الدفع إذنًا صريحًا منك. |
-
-تسرد [مرجعية واجهة سطر الأوامر](/docs/mod-cli-reference/) الأوامر والأعلام ورموز الخروج للنصوص البرمجية.
+انسخ صفي خلايا والصقهما على لوحة الرسم واختر **Table**. حرر خلية للتحقق من عمل الجدول. للتراجع عن آخر تغيير شغل `npx an-mod rollback --repo excalidraw`.

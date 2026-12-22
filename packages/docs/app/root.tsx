@@ -68,7 +68,6 @@ import {
   docsAlternateLinksForPath,
   docsMarkdownPathForPath,
 } from "./components/docs-seo";
-import { DocsSections } from "./components/store-site/desktop-guides";
 import { STORE_META } from "./components/store-site/store-meta";
 import {
   STORE_PREVIEW_INIT_SCRIPT,
@@ -84,6 +83,7 @@ import {
   AssistantReadyProvider,
   ShellSettledProvider,
 } from "./shell-ready";
+import { newStoreSeed, StoreSeedProvider } from "./store-seed";
 
 import tokensCss from "./components/website-redesign/tokens.css?url";
 import appCss from "./global.css?url";
@@ -152,7 +152,14 @@ export async function loader({ url }: LoaderFunctionArgs) {
     loadRootLocale(locale),
     STORE_SITE_ENABLED ? null : getGithubStarCount(),
   ]);
-  return { ...localeData, starCount };
+  const path = sitePathForLocale(
+    url.pathname,
+    DEFAULT_DOCS_LOCALE,
+  ).toLowerCase();
+  const storeSeed = ["/", "/apps/", "/apps/mods/"].includes(path)
+    ? newStoreSeed()
+    : null;
+  return { ...localeData, starCount, storeSeed };
 }
 
 export async function clientLoader({
@@ -165,6 +172,8 @@ export async function clientLoader({
       resolveLayoutLocale(new URL(request.url).pathname),
     )),
     starCount: null,
+    // Layout keeps the seed the document arrived with.
+    storeSeed: 0,
   };
 }
 
@@ -247,6 +256,7 @@ function fallbackRootLocaleData(pathname: string): RootLocaleData {
     preference: { locale },
     messages: null,
     starCount: null,
+    storeSeed: 0,
   };
 }
 
@@ -363,7 +373,6 @@ function DocsChrome({ children }: { children: React.ReactNode }) {
       )}
       <SnackbarProvider>
         <SiteHeader starCount={starCount} />
-        <DocsSections />
         {children}
         <Footer />
         <ConsentBanner privacyPolicyHref="/privacy" />
@@ -468,7 +477,11 @@ function ScrollManager() {
     const isInitialEffect = isInitialEffectRef.current;
     isInitialEffectRef.current = false;
 
-    if (hash) {
+    // A Store handoff is navigation state, not an anchor. Reset the shell
+    // scroll when Download was reached from the bottom of a listing.
+    const handoff =
+      /\/download\/?$/.test(pathname) && hash.startsWith("#store=");
+    if (hash && !handoff) {
       const id = decodeURIComponent(hash.slice(1));
       let raf = 0;
       const timers: number[] = [];
@@ -513,6 +526,7 @@ function ScrollManager() {
 
 export function Layout({ children }: { children: React.ReactNode }) {
   const localeData = useRootLocaleData();
+  const [storeSeed] = useState(() => localeData.storeSeed ?? newStoreSeed());
   const matches = useMatches() as unknown as Array<{ loaderData: unknown }>;
   const hasDocBlocks = matches.some((match) => {
     if (!match.loaderData || typeof match.loaderData !== "object") return false;
@@ -568,7 +582,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <Links />
       </head>
       <body className="font-sans antialiased" suppressHydrationWarning>
-        {children}
+        <StoreSeedProvider value={storeSeed}>{children}</StoreSeedProvider>
         <ScrollRestoration />
         <Scripts />
       </body>
@@ -577,6 +591,23 @@ export function Layout({ children }: { children: React.ReactNode }) {
 }
 
 export default function Root() {
+  const { pathname } = useLocation();
+  const site = useRef<typeof import("./lib/site-analytics") | undefined>(
+    undefined,
+  );
+  useEffect(() => {
+    if (
+      !import.meta.env.SSR &&
+      import.meta.env.PROD &&
+      import.meta.env.VITE_SITE_POSTHOG_TOKEN &&
+      location.origin === SITE_URL
+    ) {
+      void import("./lib/site-analytics").then((analytics) => {
+        site.current = analytics;
+        analytics.trackSitePage();
+      });
+    }
+  }, [pathname]);
   const [queryClient] = useState(
     () =>
       new QueryClient({
@@ -613,10 +644,10 @@ export default function Root() {
           sessionReplay: false,
           // Public pages: the slug is what its analytics report on.
           routeTemplates: false,
-          getDefaultProps: (_name, properties) => ({
-            ...properties,
-            app: "agent-native-docs",
-          }),
+          getDefaultProps: (name, properties) => {
+            if (name === "web_vitals") site.current?.reportVitals(properties);
+            return { ...properties, app: "agent-native-docs" };
+          },
         });
       },
     );

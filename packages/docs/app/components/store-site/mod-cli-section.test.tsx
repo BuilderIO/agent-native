@@ -49,7 +49,6 @@ function showSection(reduced = false) {
   );
 }
 
-// oracle-change(packages/docs/app/components/store-site/mod-cli-section.test.tsx): each terminal example now searches for the same mod as the skill.
 it("copies executable lines without shell prompts and separately copies the skill command", async () => {
   const clipboard = vi
     .mocked(copyText)
@@ -57,19 +56,23 @@ it("copies executable lines without shell prompts and separately copies the skil
     .mockResolvedValueOnce(false);
   showSection();
   expect(
-    screen.getByRole("heading", { name: "Use the CLI or agent skills" }),
+    screen.getByRole("heading", { name: "Mod an app with your agent" }),
   ).toBeDefined();
-  expect(screen.getByRole("link").getAttribute("href")).toBe("/docs/mod-cli/");
+  // oracle-change: the skills have their own docs page.
+  expect(screen.getByRole("link").getAttribute("href")).toBe("/docs/skills/");
+  expect(screen.getByRole("region").textContent).toContain(
+    "npx an-mod skills install",
+  );
   fireEvent.click(screen.getByRole("button", { name: "Copy code" }));
   await waitFor(() =>
     expect(screen.getByRole("status").textContent).toContain("Copied"),
   );
-  expect(clipboard).toHaveBeenCalledWith('npx an-mod search "paste table"');
+  expect(clipboard).toHaveBeenCalledWith("npx an-mod skills install");
   fireEvent.click(screen.getByRole("button", { name: "Copy prompt" }));
   await waitFor(() =>
     expect(screen.getByRole("status").textContent).toContain("Copy failed"),
   );
-  expect(clipboard).toHaveBeenLastCalledWith("/an-mod-search paste table");
+  expect(clipboard).toHaveBeenLastCalledWith("/an-mod t3-code simple-sidebar");
 });
 
 async function tick(ms = 9000) {
@@ -81,7 +84,7 @@ async function tick(ms = 9000) {
 const button = (name: string) => screen.getByRole("button", { name });
 const activeExample = () =>
   screen
-    .getByRole("heading", { name: "Terminal" })
+    .getByRole("heading", { name: "Agent Skills" })
     .closest(".mod-cli-example")
     ?.querySelector("code")?.textContent;
 
@@ -93,23 +96,23 @@ it("rotates only while visible and stops for hover, focus and copy", async () =>
   const section = screen.getByRole("region");
   fireEvent.mouseEnter(section);
   await tick();
-  expect(activeExample()).toContain('npx an-mod search "paste table"');
+  expect(activeExample()).toContain("/an-mod t3-code simple-sidebar");
   fireEvent.focus(button("Copy code"));
   fireEvent.mouseLeave(section);
   await tick();
-  expect(activeExample()).toContain('npx an-mod search "paste table"');
+  expect(activeExample()).toContain("/an-mod t3-code simple-sidebar");
   fireEvent.blur(button("Copy code"));
   await tick();
-  expect(activeExample()).toContain('npx an-mod search "vertical tabs"');
+  expect(activeExample()).toContain("/an-mod opencode opencode-diff-bookmarks");
   await tick(8000);
   fireEvent.click(button("Copy code"));
   await tick(2000);
-  expect(activeExample()).toContain('npx an-mod search "vertical tabs"');
-  expect(copyText).toHaveBeenLastCalledWith(
-    'npx an-mod search "vertical tabs"',
-  );
+  expect(activeExample()).toContain("/an-mod opencode opencode-diff-bookmarks");
+  expect(copyText).toHaveBeenLastCalledWith("npx an-mod skills install");
   await tick(7000);
-  expect(activeExample()).toContain('npx an-mod search "compare syntax"');
+  expect(activeExample()).toContain(
+    "/an-mod excalidraw excalidraw-paste-table",
+  );
 });
 
 it("keeps the quickstart still with reduced motion and exposes only copy buttons", async () => {
@@ -118,14 +121,14 @@ it("keeps the quickstart still with reduced motion and exposes only copy buttons
   showSection(true);
   await tick(20);
   await tick(27000);
-  expect(activeExample()).toContain('npx an-mod search "paste table"');
+  expect(activeExample()).toContain("/an-mod t3-code simple-sidebar");
   expect(screen.getAllByRole("button")).toEqual([
     button("Copy code"),
     button("Copy prompt"),
   ]);
 });
 
-it("pairs each catalog entry with a query for the installed skill", async () => {
+it("only suggests mods with a source patch for the requested app", async () => {
   vi.useFakeTimers();
   vi.mocked(copyText).mockResolvedValue(true);
   showSection();
@@ -138,25 +141,20 @@ it("pairs each catalog entry with a query for the installed skill", async () => 
       "utf8",
     ),
   );
-  for (const [repo, id, mod] of [
-    ["code-server", "code-server-vertical-tabs", "Vertical Tabs"],
-    ["zed", "zed-compare-syntax", "Compare syntax"],
-    ["ghostty", "ghostty-natural-language-terminal", "Suggest commands"],
-    ["opencode", "opencode-diff-bookmarks", "Diff bookmarks"],
-    ["excalidraw", "excalidraw-paste-table", "Paste table"],
+  for (const [repo, id] of [
+    ["opencode", "opencode-diff-bookmarks"],
+    ["excalidraw", "excalidraw-paste-table"],
+    ["t3", "simple-sidebar"],
   ] as const) {
     await tick();
-    expect(activeExample()).toContain(
-      `npx an-mod search "${mod.toLowerCase()}"`,
-    );
+    const skill = `/an-mod ${repo === "t3" ? "t3-code" : repo} ${id}`;
+    expect(activeExample()).toContain(skill);
     fireEvent.click(button("Copy code"));
+    expect(copyText).toHaveBeenLastCalledWith("npx an-mod skills install");
+    expect(vi.mocked(copyText).mock.lastCall?.[0]).not.toContain("--repo");
     const listing = catalog.mods.find((entry) => entry.id === id);
-    expect(listing).toMatchObject({ app: repo, title: mod });
-    const text = vi.mocked(copyText).mock.lastCall?.[0];
-    expect(text).toBe(`npx an-mod search "${mod.toLowerCase()}"`);
-    expect(text).not.toContain("--repo");
+    expect(listing).toMatchObject({ app: repo, source: { id } });
     fireEvent.click(button("Copy prompt"));
-    const skill = `/an-mod-search ${mod.toLowerCase()}`;
     expect(screen.getByText(skill).closest("[inert]")).toBeNull();
     expect(copyText).toHaveBeenLastCalledWith(skill);
   }

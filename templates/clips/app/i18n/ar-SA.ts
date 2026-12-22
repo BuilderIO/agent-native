@@ -1347,6 +1347,8 @@ const messages = {
     titleLabel: "العنوان",
     combining:
       "جارٍ الدمج باستخدام ffmpeg.wasm — {{progress}}%. قد تستغرق عمليات الدمج الكبيرة دقيقة.",
+    combiningWithoutProgress:
+      "جارٍ الدمج باستخدام ffmpeg.wasm. قد تستغرق عمليات الدمج الكبيرة دقيقة.",
     combine: "دمج",
   },
   inviteDialog: {
@@ -1624,6 +1626,7 @@ const messages = {
   spaceDialog: {
     deleteSpace: "حذف المساحة",
     renameSpace: "إعادة تسمية المساحة",
+    nameTaken: "توجد مساحة بهذا الاسم في هذه المؤسسة بالفعل.",
     deleteTitle: 'حذف "{{name}}"؟',
     deleteDescription:
       "سيؤدي ذلك إلى حذف المساحة وإزالتها من جميع التسجيلات. لا يمكن التراجع عن هذا الإجراء.",
@@ -2238,6 +2241,7 @@ const messages = {
     flowSavingHistory: "جارٍ الحفظ في السجل…",
     flowPasted: "تم اللصق",
     flowCopied: "تم النسخ إلى الحافظة",
+    flowAlsoOnClipboard: "ونُسخ أيضًا إلى الحافظة",
     flowPastedHistoryFailed: "تم اللصق، لكن لم يُحفظ في السجل",
     flowCopiedHistoryFailed: "تم النسخ، لكن لم يُحفظ في السجل",
     flowHistoryNotSaved: "لم يُحفظ الإملاء في السجل",

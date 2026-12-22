@@ -1,0 +1,54 @@
+app	28.1.0
+1layer.psd	open	101	55	1
+1layer.psd	export
+2layers.psd	open	101	55	2
+2layers.psd	export
+300dpi.psd	open	100	150	3
+300dpi.psd	unsupported bit depth for PNG
+adjustment-mask.psd	open	512	512	2
+adjustment-mask.psd	export
+adjustment_clipping.psd	open	200	200	7
+adjustment_clipping.psd	export
+artboard.psd	open	1154	1061	1
+artboard.psd	export
+blend-and-clipping.psd	open	512	512	13
+blend-and-clipping.psd	export
+brightnesscontrast_rgb.psd	open	200	200	7
+brightnesscontrast_rgb.psd	export
+clipping-mask.psd	open	360	200	2
+clipping-mask.psd	export
+curves_rgb.psd	open	200	200	7
+curves_rgb.psd	export
+exposure_rgb.psd	open	200	200	7
+exposure_rgb.psd	export
+huesaturation_rgb.psd	open	200	200	6
+huesaturation_rgb.psd	export
+invert_rgb.psd	open	200	200	2
+invert_rgb.psd	export
+levels_rgb.psd	open	200	200	7
+levels_rgb.psd	export
+masks.psd	open	640	1394	9
+masks.psd	export
+opacity-fill.psd	open	32	32	1
+opacity-fill.psd	export
+patterns.psd	open	256	256	13
+patterns.psd	export
+pen-text.psd	open	300	300	5
+pen-text.psd	unsupported bit depth for PNG
+placedLayer.psd	open	256	256	4
+placedLayer.psd	export
+semi-transparent-layers.psd	open	100	100	2
+semi-transparent-layers.psd	export
+smart-object-v8.psd	open	16	16	2
+smart-object-v8.psd	export
+stroke-center.psd	open	100	100	2
+stroke-center.psd	export
+text.psd	open	400	400	2
+text.psd	export
+threshold_rgb.psd	open	200	200	6
+threshold_rgb.psd	export
+transparentbg-gimp.psd	open	40	40	1
+transparentbg-gimp.psd	export
+vector-mask.psd	open	100	150	4
+vector-mask.psd	unsupported bit depth for PNG
+DONE

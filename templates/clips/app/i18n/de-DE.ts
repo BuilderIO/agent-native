@@ -1387,6 +1387,8 @@ const messages = {
     titleLabel: "Titel",
     combining:
       "Kombinieren mit ffmpeg.wasm — {{progress}} %. Große Zusammenfügungen können eine Minute dauern.",
+    combiningWithoutProgress:
+      "Kombinieren mit ffmpeg.wasm. Große Zusammenfügungen können eine Minute dauern.",
     combine: "Kombinieren",
   },
   inviteDialog: {
@@ -1670,6 +1672,8 @@ const messages = {
   spaceDialog: {
     deleteSpace: "Bereich löschen",
     renameSpace: "Bereich umbenennen",
+    nameTaken:
+      "In dieser Organisation gibt es bereits einen Bereich mit diesem Namen.",
     deleteTitle: "„{{name}}“ löschen?",
     deleteDescription:
       "Dadurch wird der Bereich gelöscht und aus allen Aufnahmen entfernt. Diese Aktion kann nicht rückgängig gemacht werden.",
@@ -2305,6 +2309,7 @@ const messages = {
     flowSavingHistory: "Wird im Verlauf gespeichert…",
     flowPasted: "Eingefügt",
     flowCopied: "In die Zwischenablage kopiert",
+    flowAlsoOnClipboard: "Auch in die Zwischenablage kopiert",
     flowPastedHistoryFailed: "Eingefügt, aber nicht im Verlauf gespeichert",
     flowCopiedHistoryFailed: "Kopiert, aber nicht im Verlauf gespeichert",
     flowHistoryNotSaved: "Diktat wurde nicht im Verlauf gespeichert",

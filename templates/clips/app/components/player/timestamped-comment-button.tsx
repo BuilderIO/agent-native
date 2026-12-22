@@ -1,5 +1,10 @@
 import { useActionMutation } from "@agent-native/core/client/hooks";
 import { useT } from "@agent-native/core/client/i18n";
+import {
+  ReviewCommentImageStrip,
+  useReviewCommentDraft,
+  type ReviewCommentImage,
+} from "@agent-native/toolkit/app/review";
 import { IconMessagePlus } from "@tabler/icons-react";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
@@ -9,7 +14,7 @@ import { isCommentKeyUsed, newCommentKey } from "@/lib/comment-key";
 import { cn } from "@/lib/utils";
 
 import { COMMENT_ACCESS_TOKEN_HEADER } from "../../../shared/comment-access";
-import { ClipCommentBox } from "./clip-comment-box";
+import { ClipCommentBox, type ClipImageDraft } from "./clip-comment-box";
 import { msToClock } from "./scrubber";
 
 interface TimestampedCommentButtonProps {
@@ -44,6 +49,7 @@ export function TimestampedCommentButton({
 type AddCommentVars = {
   recordingId: string;
   content: string;
+  attachments?: ReviewCommentImage[];
   videoTimestampMs: number;
   idempotencyKey: string;
 };
@@ -51,6 +57,8 @@ type AddCommentVars = {
 type FailedSend = { key: number; vars: AddCommentVars };
 
 interface TimestampedCommentBarProps {
+  currentUserEmail?: string | null | undefined;
+  orgId?: string | null | undefined;
   commentAccessToken?: string;
   getCommentAccessToken?:
     | ((refusedToken?: string | null) => Promise<string | null | undefined>)
@@ -66,7 +74,22 @@ interface TimestampedCommentBarProps {
   portalContainer?: HTMLElement | null | undefined;
 }
 
-export function TimestampedCommentBar({
+export function TimestampedCommentBar(props: TimestampedCommentBarProps) {
+  return (
+    <PlayerCommentDraft
+      key={JSON.stringify([
+        props.recordingId,
+        props.orgId,
+        props.currentUserEmail,
+      ])}
+      {...props}
+    />
+  );
+}
+
+function PlayerCommentDraft({
+  currentUserEmail,
+  orgId,
   commentAccessToken,
   getCommentAccessToken,
   recordingId,
@@ -79,13 +102,25 @@ export function TimestampedCommentBar({
   onDraftChange,
   portalContainer,
 }: TimestampedCommentBarProps) {
-  const [uncontrolledDraft, setUncontrolledDraft] = useState("");
-  const draft = controlledDraft ?? uncontrolledDraft;
-  const setDraft = onDraftChange ?? setUncontrolledDraft;
+  const playerDraft = useReviewCommentDraft(
+    {
+      resourceType: "recording",
+      resourceId: recordingId,
+      userEmail: currentUserEmail,
+      orgId,
+    },
+    "player",
+  );
+  const draft = controlledDraft ?? playerDraft.draft.text;
+  const setDraft = onDraftChange ?? playerDraft.setText;
   const draftRef = useRef(draft);
+  const { images } = playerDraft.draft;
+  const { setImages } = playerDraft;
+  const imagesRef = useRef(images);
   useEffect(() => {
     draftRef.current = draft;
-  }, [draft]);
+    imagesRef.current = images;
+  }, [draft, images]);
 
   const commentAccessTokenRef = useRef<string | null | undefined>(
     commentAccessToken,
@@ -126,18 +161,22 @@ export function TimestampedCommentBar({
 
   const submit = () => {
     const content = draft.trim();
-    if (!content || sendingRef.current) return;
+    if ((!content && !images.length) || sendingRef.current) return;
+    const stillCurrent = () =>
+      draftRef.current.trim() === content && imagesRef.current === images;
     sendingRef.current = true;
     setFailed(false);
     const unsent = unsentRef.current;
     const vars =
       unsent?.recordingId === recordingId &&
       unsent.content === content &&
+      (unsent.attachments ?? null) === (images.length ? images : null) &&
       unsent.videoTimestampMs === atMs
         ? unsent
         : {
             recordingId,
             content,
+            ...(images.length ? { attachments: images } : {}),
             videoTimestampMs: atMs,
             idempotencyKey: newCommentKey(),
           };
@@ -148,7 +187,8 @@ export function TimestampedCommentBar({
         onAdded?.();
         // The textarea stays editable while this sends, so newer text is
         // the next draft, not this posted one.
-        if (draftRef.current.trim() !== content) return;
+        if (!stillCurrent()) return;
+        setImages([]);
         setDraft("");
         onClose();
       },
@@ -158,12 +198,13 @@ export function TimestampedCommentBar({
         if (isCommentKeyUsed(error)) {
           if (unsentRef.current === vars) unsentRef.current = null;
           onAdded?.();
-          if (draftRef.current.trim() !== content) return;
+          if (!stillCurrent()) return;
+          setImages([]);
           setDraft("");
           onClose();
           return;
         }
-        if (draftRef.current.trim() === content) {
+        if (stillCurrent()) {
           setFailed(true);
           return;
         }
@@ -198,6 +239,14 @@ export function TimestampedCommentBar({
   if (!open) return null;
   const fields = (
     <TimestampedCommentFields
+      imageDraft={{
+        imageTarget: playerDraft.target,
+        images,
+        onImagesChange: (next) => {
+          setImages(next);
+          setFailed(false);
+        },
+      }}
       draft={draft}
       onDraftChange={(value) => {
         setDraft(value);
@@ -223,6 +272,7 @@ export function TimestampedCommentBar({
 }
 
 function TimestampedCommentFields({
+  imageDraft,
   draft,
   onDraftChange,
   failed,
@@ -236,6 +286,7 @@ function TimestampedCommentFields({
   onClose,
   className,
 }: {
+  imageDraft: ClipImageDraft;
   draft: string;
   onDraftChange: (value: string) => void;
   failed: boolean;
@@ -270,6 +321,9 @@ function TimestampedCommentFields({
           <ul className="mb-1 max-h-32 overflow-y-auto border-b border-border px-2 pb-1">
             {failedSends.map((failedSend) => (
               <li key={failedSend.key}>
+                <ReviewCommentImageStrip
+                  images={failedSend.vars.attachments ?? []}
+                />
                 <p className="truncate text-sm leading-5 text-foreground">
                   {failedSend.vars.content}
                 </p>
@@ -313,6 +367,7 @@ function TimestampedCommentFields({
           </ul>
         ) : null}
         <ClipCommentBox
+          imageDraft={imageDraft}
           autoFocus
           value={draft}
           onChange={onDraftChange}

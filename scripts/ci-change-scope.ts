@@ -116,6 +116,7 @@ const RELATED_SCRIPT_TESTS = new Map<string, string | readonly string[]>([
       "scripts/package-release-workflow.test.ts",
       "scripts/auto-publish-build-options.test.ts",
       "scripts/auto-publish-build-step.test.ts",
+      "scripts/nightly-publish-build.test.ts",
     ],
   ],
 ]);

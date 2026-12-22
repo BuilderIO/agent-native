@@ -1442,6 +1442,10 @@ export default {
     exportingToGoogleSheets: "Google Sheets में निर्यात किया जा रहा है...",
     googleSheetsExported: "Google Sheets में निर्यात किया गया",
     openGoogleSheet: "शीट खोलें",
+    googleSheetsConnectRequired:
+      "इस पैनल को निर्यात करने के लिए Google Sheets कनेक्ट करें।",
+    googleSheetsReconnectRequired:
+      "इस पैनल को निर्यात करने के लिए Google Sheets को फिर से कनेक्ट करें।",
     googleSheetsExportFailed:
       "Google Sheets में निर्यात नहीं किया जा सका: {{message}}",
     viewSql: "SQL देखें",

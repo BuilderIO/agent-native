@@ -99,6 +99,12 @@ describe("dispatch action registry", () => {
     ).toEqual([]);
   });
 
+  it("describes quota as a run failure taxonomy cause", () => {
+    expect(
+      dispatchActions["list-agent-run-failures"].tool.description,
+    ).toContain("authentication, and quota causes");
+  });
+
   it("exposes folder-backed agent pack actions", () => {
     expect(dispatchActions).toHaveProperty("import-agent-pack");
     expect(dispatchActions).toHaveProperty("list-agent-pack");

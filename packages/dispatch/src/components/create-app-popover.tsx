@@ -101,6 +101,32 @@ function isErrorFailureReason(reason: string | null): boolean {
   return !!reason && ERROR_FAILURE_REASONS.has(reason);
 }
 
+function countLabel(count: number, noun: string): string {
+  return `${count} ${noun}${count === 1 ? "" : "s"}`;
+}
+
+/** What a new app may use, for the button that opens the access step. */
+export function describeNewAppAccess({
+  vaultAccessMode,
+  keyCount,
+  resourceCount,
+}: {
+  vaultAccessMode: VaultAccessMode;
+  keyCount: number;
+  resourceCount: number;
+}): string {
+  const keys =
+    vaultAccessMode === "all-apps"
+      ? "All saved keys"
+      : keyCount > 0
+        ? countLabel(keyCount, "key")
+        : null;
+  const resources =
+    resourceCount > 0 ? countLabel(resourceCount, "resource pack") : null;
+  if (!keys && !resources) return "Choose keys and resources";
+  return [keys, resources].filter(Boolean).join(" and ");
+}
+
 export function CreateAppFlow({
   onClose,
   onCreated,
@@ -187,19 +213,11 @@ export function CreateAppFlow({
     () => resources.filter((r) => selectedResourceIds.includes(r.id)),
     [resources, selectedResourceIds],
   );
-  const selectedSecretLabel =
-    vaultAccessMode === "all-apps"
-      ? "all keys"
-      : selectedSecretIds.length === 0
-        ? "no keys"
-        : `${selectedSecretIds.length} key${selectedSecretIds.length === 1 ? "" : "s"}`;
-  const selectedResourceLabel =
-    selectedResourceIds.length === 0
-      ? "no resources"
-      : `${selectedResourceIds.length} resource${selectedResourceIds.length === 1 ? "" : "s"}`;
-  const selectedAccessLabel = [selectedSecretLabel, selectedResourceLabel].join(
-    " · ",
-  );
+  const selectedAccessLabel = describeNewAppAccess({
+    vaultAccessMode,
+    keyCount: selectedSecretIds.length,
+    resourceCount: selectedResourceIds.length,
+  });
 
   function toggleSecret(id: string) {
     setSelectedSecretIds((cur) =>
@@ -400,7 +418,7 @@ export function CreateAppFlow({
               {selectedAccessLabel}
             </span>
           </div>
-          <div className="max-h-[180px] space-y-2 overflow-y-auto rounded-md border border-border bg-card p-2">
+          <div className="space-y-2 rounded-md border border-border bg-card p-2">
             <div className="flex items-center gap-1.5 px-1 pb-1 text-[11px] font-medium text-muted-foreground">
               <IconKey size={12} />
               Dispatch keys
@@ -474,7 +492,7 @@ export function CreateAppFlow({
               })
             )}
           </div>
-          <div className="max-h-[180px] space-y-2 overflow-y-auto rounded-md border border-border bg-card p-2">
+          <div className="space-y-2 rounded-md border border-border bg-card p-2">
             <div className="flex items-center gap-1.5 px-1 pb-1 text-[11px] font-medium text-muted-foreground">
               <IconBook size={12} />
               Resource packs
@@ -688,7 +706,7 @@ export function CreateAppPopover({
       <PopoverContent
         align={align}
         sideOffset={10}
-        className="relative w-[calc(100vw-2rem)] rounded-xl p-3 shadow-xl sm:w-[460px]"
+        className="relative max-h-[var(--radix-popover-content-available-height)] w-[calc(100vw-2rem)] overflow-y-auto rounded-xl p-3 shadow-xl sm:w-[460px]"
       >
         <CreateAppPopoverBody
           onClose={() => setOpen(false)}

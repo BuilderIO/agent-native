@@ -6,7 +6,7 @@ import { featuredTiles, themedTiles } from "./store-palettes";
 describe("Store highlight palettes", () => {
   const featured = featuredTiles.map(({ theme }) => theme);
 
-  it("keeps both pages of Featured distinct from every Creative pair", () => {
+  it("keeps all pages of Featured distinct from every Creative pair", () => {
     const candidates = appsInGroup("creative").filter(
       (app) => eligibleApp(app) && !featuredApps.includes(app),
     );
@@ -33,6 +33,24 @@ describe("Store highlight palettes", () => {
       featuredTiles.find(({ item }) => item.id === "photocraft")?.theme,
     );
     expect(tiles[0]?.theme.family).not.toBe(tiles[1]?.theme.family);
+  });
+
+  it("distinguishes neighboring hues without changing the catalog order", () => {
+    const items = [
+      "hyperframes",
+      "calendar",
+      "mail",
+      "plannotator",
+      "t3",
+      "dbeaver",
+    ].map((id) => ({ id }));
+    const tiles = themedTiles(items);
+    expect(tiles.map(({ item }) => item)).toEqual(items);
+    for (let i = 1; i < tiles.length; i++)
+      expect(tiles[i]?.theme.tone).not.toBe(tiles[i - 1]?.theme.tone);
+    expect(
+      new Set(featured.map((theme) => theme.finish)).size,
+    ).toBeGreaterThanOrEqual(3);
   });
 
   it("separates neighboring rows of mods for the same app and keeps a partial row stable", () => {

@@ -1,13 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none">
-  <defs>
-    <linearGradient id="nc-broken-bg" x1="10" y1="2" x2="54" y2="62" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#8A4FD0"/>
-      <stop offset="1" stop-color="#4F2188"/>
-    </linearGradient>
-  </defs>
-  <rect x="1" y="1" width="62" height="62" rx="15" fill="url(#nc-broken-bg)"/>
-  <path d="M25 22h-6a10 10 0 0 0 0 20h6" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
-  <path d="M39 22h6a10 10 0 0 1 0 20h-6" stroke="#E8DAFA" stroke-width="5" stroke-linecap="round"/>
-  <path d="M27 14l4 8M37 50l-4-8" stroke="#F6B73C" stroke-width="4" stroke-linecap="round"/>
-  <circle cx="32" cy="32" r="4" fill="#F6B73C"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" stroke-linejoin="round" stroke-linecap="round">
+<defs><linearGradient id="bg" x1="0.16" y1="0" x2="0.87" y2="1"><stop offset="0.00" stop-color="#8574FF"/><stop offset="1.00" stop-color="#3523B3"/></linearGradient><linearGradient id="gl" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".26"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient><filter id="sh" x="-25%" y="-25%" width="150%" height="160%"><feDropShadow dx="0" dy="1.6" stdDeviation="1.6" flood-color="#0b0420" flood-opacity=".34"/></filter></defs>
+<rect width="64" height="64" rx="15" fill="url(#bg)"/><rect width="64" height="64" rx="15" fill="url(#gl)"/>
+
+<g filter="url(#sh)"><rect x="6" y="7" width="24" height="19" rx="4" fill="#fff"/><rect x="34" y="38" width="24" height="19" rx="4" fill="#fff"/></g>
+<rect x="10" y="12" width="11" height="3.200" rx="1.600" fill="#3523B3"/><rect x="10" y="18" width="16" height="2.600" rx="1.300" fill="#CFC8F8"/><rect x="38" y="43" width="11" height="3.200" rx="1.600" fill="#3523B3"/><rect x="38" y="49" width="16" height="2.600" rx="1.300" fill="#CFC8F8"/>
+<path d="M30 20C42 20 38 30 36 33" fill="none" stroke="#fff" stroke-width="3.400"/><path d="M30 43C20 43 24 34 27.500 31.500" fill="none" stroke="#fff" stroke-width="3.400" stroke-opacity=".5" stroke-dasharray="3 3.500"/>
+<g filter="url(#sh)"><circle cx="32" cy="32" r="8.500" fill="#FF4B6B" stroke="#fff" stroke-width="2.200"/></g><path d="M28.500 28.500l7 7M35.500 28.500l-7 7" stroke="#fff" stroke-width="2.800"/>
+<rect x=".6" y=".6" width="62.8" height="62.8" rx="14.5" fill="none" stroke="#fff" stroke-opacity=".24" stroke-width="1.2"/>
 </svg>

@@ -1,4 +1,5 @@
-export const MOD_CLI_ALIASES = ["an-mod", "an-mods"] as const;
+export const MOD_PACKAGE = "@agent-native/mod";
+export const MOD_COMMAND = "an-mod";
 
 export const NPM_PUBLISH_PACKAGE_NAMES = [
   "@agent-native/actions",
@@ -15,6 +16,6 @@ export const NPM_PUBLISH_PACKAGE_NAMES = [
   "@agent-native/scheduling",
   "@agent-native/skills",
   "@agent-native/toolkit",
-  "@agent-native/mods",
-  ...MOD_CLI_ALIASES,
+  MOD_PACKAGE,
+  MOD_COMMAND,
 ] as const;

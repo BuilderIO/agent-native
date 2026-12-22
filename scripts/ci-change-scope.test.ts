@@ -4602,6 +4602,7 @@ test("selects the release workflow test when the publish workflow changes", () =
   assert.deepEqual(scope.scriptTests, [
     "scripts/auto-publish-build-options.test.ts",
     "scripts/auto-publish-build-step.test.ts",
+    "scripts/nightly-publish-build.test.ts",
     "scripts/package-release-workflow.test.ts",
   ]);
 });
@@ -5021,13 +5022,15 @@ test(
         "scripts/design-e2e-regression-pins.test.ts",
         "scripts/guard-no-unbounded-table-reads.test.ts",
         "scripts/deploy-alerts-workflow.test.ts",
-        "scripts/package-release-workflow.test.ts",
-        "scripts/auto-publish-build-step.test.ts",
         "scripts/auto-publish-build-options.test.ts",
+        "scripts/auto-publish-build-step.test.ts",
+        "scripts/nightly-publish-build.test.ts",
+        "scripts/package-release-workflow.test.ts",
         "scripts/feedback-fix-proof.test.ts",
         "scripts/qa-deploy-paths-lib.ts",
         "scripts/design-e2e-regression-pins.ts",
         "scripts/design-e2e-spec-selection.ts",
+        ".github/workflows/auto-publish.yml",
         ".github/workflows/ci.yml",
         ".github/workflows/slides-authoring-nightly.yml",
         ".github/workflows/slides-authoring-image.yml",

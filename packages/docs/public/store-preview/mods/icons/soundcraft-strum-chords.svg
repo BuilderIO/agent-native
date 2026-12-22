@@ -1,12 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" stroke-linecap="round" stroke-linejoin="round">
   <defs>
-    <linearGradient id="soundcraft-strum-chords" x1="12" y1="2" x2="52" y2="62" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#EF7852"/>
-      <stop offset="1" stop-color="#B0274E"/>
-    </linearGradient>
+  <linearGradient id="bg" x1=".2" x2=".74" y2="1"><stop offset="0%" stop-color="#f7a862"/><stop offset="50%" stop-color="#f25865"/><stop offset="100%" stop-color="#762150"/></linearGradient>
+  <linearGradient id="gold" x2="0" y2="1"><stop offset="0%" stop-color="#fff9b3"/><stop offset="50%" stop-color="#ffd473"/><stop offset="100%" stop-color="#fb8c25"/></linearGradient>
   </defs>
-  <rect x="1" y="1" width="62" height="62" rx="15" fill="url(#soundcraft-strum-chords)"/>
-  <rect x="31" y="14" width="21" height="9" rx="3" fill="#FFF"/>
-  <rect x="22" y="28" width="30" height="9" rx="3" fill="#FFF"/>
-  <rect x="12" y="42" width="40" height="9" rx="3" fill="#FFF"/>
+  <rect x="0" y="0" width="64" height="64" rx="15" fill="url(#bg)"/>
+  <g transform="rotate(-12 32 32)">
+  <path fill="none" d="M10 15H53M10 26H53M10 37H53M10 48H53" stroke="#8b2445" stroke-width="2"/>
+  <rect x="9" y="47" width="26" height="8" rx="4" fill="#171b48" opacity=".22"/>
+  <rect x="9" y="44" width="26" height="8" rx="4" fill="url(#gold)"/>
+  <rect x="14" y="36" width="26" height="8" rx="4" fill="#171b48" opacity=".22"/>
+  <rect x="14" y="33" width="26" height="8" rx="4" fill="#ffb469"/>
+  <rect x="19" y="25" width="26" height="8" rx="4" fill="#171b48" opacity=".22"/>
+  <rect x="19" y="22" width="26" height="8" rx="4" fill="#ffe0ad"/>
+  <rect x="24" y="14" width="26" height="8" rx="4" fill="#171b48" opacity=".22"/>
+  <rect x="24" y="11" width="26" height="8" rx="4" fill="#fff"/></g>
+  <rect x="0.6" y="0.6" width="62.8" height="62.8" rx="14.5" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="1.2"/>
 </svg>

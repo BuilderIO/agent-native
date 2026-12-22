@@ -1,11 +1,16 @@
 import { openConsentSettings } from "@agent-native/core/client/consent";
-import { useT } from "@agent-native/core/client/i18n";
+import { useLocale, useT } from "@agent-native/core/client/i18n";
 import { FeedbackButton } from "@agent-native/toolkit/app/feedback";
 import { Link } from "react-router";
 
 import { ARTICLES_BASE, USE_CASES_BASE } from "../../../lib/site-content";
 import { firstPartyAppUrl } from "../deployment-links";
-import { useStorePath } from "../store-site/store-site-flag";
+import { benchmarkIndex } from "../store-site/benchmark-pages";
+import {
+  useStoreSite,
+  useStorePath,
+  useDesktopDownloadPath,
+} from "../store-site/store-site-flag";
 import { controlSurfaceClassName, ThemeIconButton } from "./ds/icon-button";
 import { LanguagePicker } from "./ds/language-picker";
 import { Logo } from "./ds/logo";
@@ -23,8 +28,11 @@ interface FooterColumn {
 }
 
 function footerColumns(
-  t: (key: string) => string,
+  t: (key: string, params?: Record<string, string>) => string,
   path: (path: string) => string,
+  download: string,
+  store: boolean,
+  english: boolean,
 ): FooterColumn[] {
   return [
     {
@@ -33,7 +41,7 @@ function footerColumns(
         { label: t("store.browseAll"), href: path("/apps") },
         { label: t("guides.mods"), href: path("/apps/mods") },
         { label: t("alternatives.hub"), href: path("/apps/alternatives") },
-        { label: t("homepage.footer.download"), href: path("/download") },
+        { label: t("homepage.footer.download"), href: download },
         { label: t("homepage.footer.docs"), href: path("/docs/desktop") },
       ],
     },
@@ -41,7 +49,10 @@ function footerColumns(
       title: t("homepage.footer.framework"),
       links: [
         { label: t("homepage.footer.overview"), href: path("/framework") },
-        { label: t("homepage.footer.docs"), href: path("/docs") },
+        {
+          label: t("homepage.footer.docs"),
+          href: path("/docs/getting-started"),
+        },
         {
           label: t("nav.whatIsAgentNative"),
           href: path("/docs/what-is-agent-native"),
@@ -54,6 +65,15 @@ function footerColumns(
       links: [
         { label: t("siteContent.articles"), href: path(ARTICLES_BASE) },
         { label: t("siteContent.useCases"), href: path(USE_CASES_BASE) },
+        ...(store && english
+          ? [{ label: benchmarkIndex.title, href: path(benchmarkIndex.path) }]
+          : []),
+        ...(store
+          ? ["Figma", "Photoshop", "Excel"].map((product) => ({
+              label: t("alternatives.linkTitle", { product }),
+              href: path("/apps/alternatives/" + product.toLowerCase()),
+            }))
+          : []),
       ],
     },
     {
@@ -108,7 +128,14 @@ function FooterNavLink({ label, href, external }: FooterLink) {
 export function Footer() {
   const t = useT();
   const storePath = useStorePath();
-  const columns = footerColumns(t, storePath);
+  const { locale } = useLocale();
+  const columns = footerColumns(
+    t,
+    storePath,
+    useDesktopDownloadPath(),
+    useStoreSite(),
+    locale === "en-US",
+  );
   const companyTitle = t("homepage.footer.company");
   const cookieSettingsLabel = t("consentBanner.cookieSettings"); // i18n-key-ignore: a core catalog key, translated with the banner
 
@@ -165,7 +192,7 @@ export function Footer() {
         <div className="flex items-center gap-[var(--spacing-6)]">
           <span className="font-[family-name:var(--b-font-mono)] text-[length:var(--b-t-label-2)] font-medium tracking-[0.04em] text-[var(--b-text-primary)]">
             {/* i18n-ignore: a year and the wordmark, nothing translatable */}©
-            2026 AGENT-NATIVE
+            {Math.max(2027, new Date().getUTCFullYear())} AGENT-NATIVE
           </span>
         </div>
 

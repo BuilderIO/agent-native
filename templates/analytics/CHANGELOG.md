@@ -3,11 +3,26 @@
 All notable user-facing changes to Agent-Native Analytics are documented here. Open it any
 time from the command menu (Cmd+K → "What's new") or from Settings.
 
+## 2026-12-21
+
+### Improved
+
+- Exporting a panel to Google Sheets without a Sheets connection now opens Data Sources so you can connect it.
+
 ## 2026-12-18
 
 ### Added
 
 - Chart panels now have a View data option that shows the rows behind the chart, with a Chart/Data toggle in full screen.
+
+### Improved
+
+- The first chat after a quiet spell starts faster and still sees your dbt metrics.
+
+### Fixed
+
+- Dashboard panels now show a clear timeout message when a BigQuery query runs too long.
+- Dashboard queries now recover a regional job location when BigQuery omits it from the response.
 
 ## 2026-12-17
 
@@ -32,6 +47,7 @@ time from the command menu (Cmd+K → "What's new") or from Settings.
 
 ### Improved
 
+- Analytics asks for confirmation before saving personal learnings inferred from a conversation
 - Export any dashboard panel, not just tables, to Google Sheets, with up to 100,000 rows per export.
 - On a dashboard with tabs, the filter bar now shows only the filters that the open tab's charts use.
 - Dashboard results now refresh after an hour instead of 24 hours, so panels pick up new warehouse data the same morning it lands.
@@ -54,6 +70,10 @@ time from the command menu (Cmd+K → "What's new") or from Settings.
 - Replay uploads wait before retrying when the server reports temporary trouble
 - Table panels keep their first column in view while you scroll sideways, so each row's name stays next to its numbers on a phone.
 
+### Fixed
+
+- Embedded Analytics dashboards open in sandboxed frames without an early cookie error.
+
 ## 2026-12-10
 
 ### Improved
@@ -65,8 +85,15 @@ time from the command menu (Cmd+K → "What's new") or from Settings.
 
 ### Fixed
 
+- Reconnect on a connected OAuth integration with an HTTP 401 now opens the authorization flow.
 - Breaking down a rolling dbt metric like weekly active builders for a period such as the 7 days ending a date no longer gets replaced with a date-range error.
 - The Analytics agent now sees every owner-defined dbt metric and the best matches from each data source, so questions like "how many weekly active builders do we have" answer from the dbt metric instead of similar dashboard charts.
+
+## 2026-12-09
+
+### Fixed
+
+- The Google sign-in button now shows a loading spinner while sign-in is starting.
 
 ## 2026-12-08
 
@@ -1264,34 +1291,5 @@ time from the command menu (Cmd+K → "What's new") or from Settings.
 - Plan mode can follow agent-readable context from shared URLs, and large Custom Blocks load focused excerpts without stalling.
 - Queued chat prompts no longer resend after Analytics navigates or remounts.
 - Scheduled dashboard emails load every panel reliably without database connection stalls
-
-## 2026-07-28
-
-### Improved
-
-- Analytics dashboard loading states now use a simpler standard placeholder.
-
-### Fixed
-
-- Analytics dashboards now load first-party charts reliably instead of timing out under concurrent load.
-- Analytics pages load reliably in workspaces with many saved dashboards.
-- Dashboard loading shimmer now flows smoothly in one direction instead of reversing.
-- Native Analytics data sources no longer show duplicate MCP setup callouts; missing sources now open a focused organization OAuth flow that returns to Ask, and connected HubSpot OAuth works across native questions and dashboards.
-
-## 2026-07-27
-
-### Added
-
-- Dashboard changes can be redone with Cmd+Shift+Z or from the dashboard actions menu.
-
-### Improved
-
-- Chart tooltips stay beside the cursor when they extend beyond a chart
-- Dashboard changes can be undone with Cmd+Z or from the dashboard actions menu, while full revision history remains available for restore.
-- Dashboard loading placeholders now use softer contrast and a smoother shimmer cycle.
-
-### Fixed
-
-- Chat no longer claims a data source is disconnected when it simply hadn't checked, which could make the agent refuse its own follow-up as a prompt injection.
 
 For the full list of updates, see the [changelog folder](./changelog/).

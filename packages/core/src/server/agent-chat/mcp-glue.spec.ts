@@ -56,6 +56,7 @@ import {
   _resetMcpManagerRegistryForTests,
   getMcpManagerForCurrentRequest,
   getMcpManagerForPrincipal,
+  prewarmMcpManagerForPrincipal,
   refreshMcpManagerForPrincipal,
   resolveBackgroundMcpToolSelection,
   setMcpToolAuthorizationResolver,
@@ -155,6 +156,23 @@ describe("principal-scoped MCP managers", () => {
         orgId: "acme",
       }),
     ).not.toBe(bob);
+  });
+
+  it("lets a request reuse the hydration a prewarm started", async () => {
+    let resolveConfig!: (config: unknown) => void;
+    mockedMcp.buildMergedConfig.mockImplementationOnce(
+      () => new Promise((resolve) => (resolveConfig = resolve)),
+    );
+    const principal = { userEmail: "alice@example.com", orgId: "acme" };
+
+    prewarmMcpManagerForPrincipal(principal);
+    expect(mockedMcp.buildMergedConfig).toHaveBeenCalledOnce();
+    const manager = getMcpManagerForPrincipal(principal);
+    resolveConfig({ source: "alice@example.com", servers: {} });
+
+    expect(await manager).toBe(mockedMcp.managers[0]);
+    expect(mockedMcp.managers).toHaveLength(1);
+    expect(mockedMcp.buildMergedConfig).toHaveBeenCalledOnce();
   });
 
   it("stops an invalidated manager after its pending hydration settles", async () => {

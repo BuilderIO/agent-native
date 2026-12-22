@@ -1,5 +1,9 @@
 import type { CapturedElement, SourceAnchor } from "./app-frames";
-import { nodeIdsAtAnchor, type PendingChange } from "./pending-changes";
+import {
+  isAnchored,
+  nodeIdsAtAnchor,
+  type PendingChange,
+} from "./pending-changes";
 
 export type LivePatchState = "queued" | "building" | "missed";
 
@@ -40,7 +44,12 @@ export function livePatchesFor({
 }): LivePatch[] {
   const patches: LivePatch[] = [];
   for (const change of changes) {
-    if (NON_CSS_PROPERTIES.has(change.property)) continue;
+    if (
+      !isAnchored(change) ||
+      change.inherited ||
+      NON_CSS_PROPERTIES.has(change.property)
+    )
+      continue;
     if (!framesOnPage.has(change.frameId)) continue;
     const elements = elementsByFrame[change.frameId] ?? {};
     const nodeIds =

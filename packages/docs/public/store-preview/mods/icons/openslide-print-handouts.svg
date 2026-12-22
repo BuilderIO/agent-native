@@ -1,13 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
-  <defs>
-    <linearGradient id="red" x1="0" y1="0" x2=".45" y2="1">
-      <stop stop-color="#ff8449"/>
-      <stop offset="1" stop-color="#df222b"/>
-    </linearGradient>
-  </defs>
-  <rect width="64" height="64" rx="15" fill="url(#red)"/>
-  <rect x="1" y="1" width="62" height="62" rx="14" stroke="white" stroke-opacity=".18" fill="none"/>
-  <rect x="12" y="8" width="40" height="48" rx="5" fill="white"/>
-  <path fill="#eb402a" d="M17 15h14v9H17z M17 28h14v9H17z M17 41h14v9H17z"/>
-  <path stroke="#d8472c" stroke-width="2.6" stroke-linecap="round" d="M36 17h10m-10 5h10m-10 8h10m-10 5h10m-10 8h10m-10 5h10"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" stroke-linejoin="round" stroke-linecap="round">
+<defs><linearGradient id="bg" x1="0.16" y1="0" x2="0.87" y2="1"><stop offset="0.00" stop-color="#7A86FF"/><stop offset="1.00" stop-color="#3B27C4"/></linearGradient><linearGradient id="gl" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".26"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient><filter id="sh" x="-25%" y="-25%" width="150%" height="160%"><feDropShadow dx="0" dy="1.6" stdDeviation="1.6" flood-color="#0b0420" flood-opacity=".34"/></filter></defs>
+<rect width="64" height="64" rx="15" fill="url(#bg)"/><rect width="64" height="64" rx="15" fill="url(#gl)"/>
+
+<g filter="url(#sh)"><rect x="15" y="6" width="34" height="40" rx="3.500" fill="#fff"/></g>
+<g fill="#C7CCF7"><rect x="19" y="10.500" width="12" height="7.500" rx="1.600"/><rect x="19" y="21" width="12" height="7.500" rx="1.600"/><rect x="19" y="31.500" width="12" height="7.500" rx="1.600"/></g>
+<g fill="#7A86FF"><rect x="21" y="12.500" width="5" height="1.800" rx=".9"/><rect x="21" y="23" width="5" height="1.800" rx=".9"/><rect x="21" y="33.500" width="5" height="1.800" rx=".9"/></g>
+<g stroke="#DDE0FA" stroke-width="1.800"><path d="M35 13h10M35 16.500h8M35 24h10M35 27.500h8M35 35h10M35 38.500h8"/></g>
+<g filter="url(#sh)"><rect x="6" y="40" width="52" height="17" rx="6.500" fill="#1C1B5E"/></g>
+<rect x="6" y="40" width="52" height="8" rx="4" fill="#fff" fill-opacity=".1"/><rect x="12" y="43.500" width="40" height="3.200" rx="1.600" fill="#08072E"/><circle cx="50" cy="52" r="1.800" fill="#52F2A5"/><rect x="12" y="51" width="12" height="2.200" rx="1.100" fill="#fff" fill-opacity=".3"/>
+<rect x=".6" y=".6" width="62.8" height="62.8" rx="14.5" fill="none" stroke="#fff" stroke-opacity=".24" stroke-width="1.2"/>
 </svg>

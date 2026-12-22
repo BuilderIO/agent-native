@@ -1,6 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
-  <rect width="64" height="64" rx="14" fill="#E3F5EE"/>
-  <g fill="none" stroke="#08785F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
-    <rect x="10" y="13" width="44" height="38" rx="5"/><path d="M10 26h44M10 38h44M28 26v25"/>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+  <linearGradient id="bg" x1=".2" x2=".74" y2="1"><stop offset="0%" stop-color="#4fe3d2"/><stop offset="50%" stop-color="#12988e"/><stop offset="100%" stop-color="#15568a"/></linearGradient>
+  <linearGradient id="paper" x2="0" y2="1"><stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#dfebff"/></linearGradient>
+  <linearGradient id="gold" x2="0" y2="1"><stop offset="0%" stop-color="#fff9b3"/><stop offset="50%" stop-color="#ffd473"/><stop offset="100%" stop-color="#fb8c25"/></linearGradient>
+  </defs>
+  <rect x="0" y="0" width="64" height="64" rx="15" fill="url(#bg)"/>
+  <rect x="12" y="13" width="40" height="46" rx="6" fill="#171b48" opacity=".22"/>
+  <rect x="12" y="10" width="40" height="46" rx="6" fill="#183b58"/>
+  <rect x="15" y="18" width="34" height="36" rx="6" fill="#171b48" opacity=".22"/>
+  <rect x="15" y="15" width="34" height="36" rx="6" fill="url(#paper)"/>
+  <rect x="21" y="7" width="22" height="10" rx="4" fill="url(#gold)"/>
+  <rect x="19" y="23" width="26" height="6" rx="1" fill="#279e92"/>
+  <path fill="none" d="M20 35H25M32 35H43M20 42H25M32 42H39" stroke="#70bdb3" stroke-width="3"/>
+  <rect x="0.6" y="0.6" width="62.8" height="62.8" rx="14.5" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="1.2"/>
 </svg>

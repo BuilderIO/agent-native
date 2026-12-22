@@ -3,7 +3,7 @@ import React, { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { CreateAppFlow } from "./create-app-popover";
+import { CreateAppFlow, describeNewAppAccess } from "./create-app-popover";
 
 const sendToAgentChatMock = vi.hoisted(() => vi.fn());
 const devState = vi.hoisted(() => ({ isDevMode: false }));
@@ -391,5 +391,41 @@ describe("CreateAppFlow", () => {
     expect(branchLink?.getAttribute("href")).toBe(
       "https://branch.example.test",
     );
+  });
+});
+
+describe("describeNewAppAccess", () => {
+  it("names what a new app may use in plain words", () => {
+    expect(
+      describeNewAppAccess({
+        vaultAccessMode: "all-apps",
+        keyCount: 0,
+        resourceCount: 0,
+      }),
+    ).toBe("All saved keys");
+    expect(
+      describeNewAppAccess({
+        vaultAccessMode: "all-apps",
+        keyCount: 0,
+        resourceCount: 1,
+      }),
+    ).toBe("All saved keys and 1 resource pack");
+    expect(
+      describeNewAppAccess({
+        vaultAccessMode: "manual",
+        keyCount: 2,
+        resourceCount: 3,
+      }),
+    ).toBe("2 keys and 3 resource packs");
+  });
+
+  it("asks for a choice instead of listing what is missing", () => {
+    expect(
+      describeNewAppAccess({
+        vaultAccessMode: "manual",
+        keyCount: 0,
+        resourceCount: 0,
+      }),
+    ).toBe("Choose keys and resources");
   });
 });

@@ -20,12 +20,13 @@ import {
 } from "react";
 import { Link } from "react-router";
 
+import { seededDraw, useStoreSeed } from "../../store-seed";
 import { CarouselIconButton } from "../website-redesign/ds/carousel-icon-button";
 import {
   selectHomeFilmOpeners,
   useHomeFilmSelection,
 } from "./home-film-selection";
-import { apps, type App } from "./store-content";
+import { apps, canPromote, type App } from "./store-content";
 import { AppIcon } from "./store-tiles";
 
 const POSTERS = "/videos/home/";
@@ -71,7 +72,7 @@ const PLAYER_APP_IDS: Record<PlayerKind, readonly string[]> = {
 };
 
 function resolvePlayerApps(ids: readonly string[]): App[] {
-  return ids.map((id) => {
+  return ids.filter(canPromote).map((id) => {
     const app = apps.find((entry) => entry.id === id);
     if (!app)
       throw new Error(`Homepage player app ${id} is missing from the Store`);
@@ -84,10 +85,14 @@ const PLAYER_APPS: Record<PlayerKind, App[]> = {
   mod: resolvePlayerApps(PLAYER_APP_IDS.mod),
 };
 
-const OPENERS =
-  typeof window === "undefined"
-    ? { change: 0, mod: 0 }
-    : selectHomeFilmOpeners(PLAYER_APPS, Math.random(), Math.random());
+function useOpener(kind: PlayerKind) {
+  const seed = useStoreSeed();
+  return selectHomeFilmOpeners(
+    PLAYER_APPS,
+    seededDraw(seed, "change film"),
+    seededDraw(seed, "mod film"),
+  )[kind];
+}
 
 export function playerAppsFor(kind: PlayerKind): readonly App[] {
   return PLAYER_APPS[kind];
@@ -147,13 +152,17 @@ function useScroller(
 ) {
   const [edges, setEdges] = useState({ start: false, end: false });
   const browsing = useRef(false);
+  const placed = useRef(false);
   const reveal = useCallback(
     (tab: Element) => {
       const el = ref.current;
       if (!el) return;
       browsing.current = false;
       const left = tabOffset(el, tab);
-      if (left) el.scrollBy({ left, behavior: reduce ? "instant" : "smooth" });
+      // The opening film's tab is put in view without sliding the strip.
+      const instant = reduce || !placed.current;
+      placed.current = true;
+      if (left) el.scrollBy({ left, behavior: instant ? "instant" : "smooth" });
     },
     [ref, reduce],
   );
@@ -408,7 +417,7 @@ export function AppPlayer({
   const inView = useInView(stage);
   const reduce = useReducedMotion();
   const { index, select, started } = useHomeFilmSelection(
-    OPENERS[kind],
+    useOpener(kind),
     inView,
   );
   const scroller = useScroller(row, index, reduce);

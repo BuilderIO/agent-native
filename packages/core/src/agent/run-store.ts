@@ -4352,7 +4352,12 @@ async function readUserStopCutoff(
           WHERE run_id = ? ORDER BY seq DESC LIMIT 1`,
     args: [runId],
   });
-  const data = (rows[0] as { event_data?: string } | undefined)?.event_data;
+  return userStopCutoffOf(
+    (rows[0] as { event_data?: string } | undefined)?.event_data,
+  );
+}
+
+function userStopCutoffOf(data: string | undefined): number | undefined {
   let last: { type?: unknown; reason?: unknown; shownThroughSeq?: unknown };
   try {
     last = data ? JSON.parse(data) : {};
@@ -4687,6 +4692,52 @@ export async function isTurnAborted(
 
 export async function isRunAborted(runId: string): Promise<boolean> {
   return (await getRunAbortState(runId)).aborted;
+}
+
+/** Whether this exact fence lost its lease to a durable abort of its own run. */
+export async function isExecutionLeaseRevokedByAbort(
+  fence: ExecutionFence,
+): Promise<boolean> {
+  await ensureRunTables();
+  const client = getDbExec();
+  const { rows } = await client.execute({
+    sql: `SELECT run.abort_reason,
+                 (SELECT event_data FROM agent_run_events
+                   WHERE run_id = run.id ORDER BY seq DESC LIMIT 1) AS event_data
+          FROM agent_runs AS run
+          JOIN agent_execution_leases AS lease
+            ON lease.thread_id = run.thread_id
+           AND lease.turn_id = COALESCE(run.turn_id, run.id)
+          WHERE run.id = ? AND run.thread_id = ?
+            AND COALESCE(run.turn_id, run.id) = ?
+            AND run.status = 'aborted'
+            AND run.terminal_reason = 'aborted:' || run.abort_reason
+            AND run.worker_generation = CAST(? AS BIGINT)
+            AND lease.owner_run_id = ? AND lease.generation = CAST(? AS BIGINT)
+            AND lease.lease_expires_at <= clock_timestamp()`,
+    args: [
+      fence.runId,
+      fence.threadId,
+      fence.turnId,
+      fence.generation,
+      fence.runId,
+      fence.generation,
+    ],
+  });
+  const row = rows[0] as
+    | { abort_reason?: string; event_data?: string }
+    | undefined;
+  if (!row?.abort_reason) return false;
+  const shownThroughSeq = userStopCutoffOf(row.event_data);
+  return (
+    row.event_data ===
+    JSON.stringify(
+      terminalEventForAbortReason(
+        row.abort_reason,
+        shownThroughSeq === undefined ? undefined : { shownThroughSeq },
+      ),
+    )
+  );
 }
 
 /**

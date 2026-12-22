@@ -1,8 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="15" fill="#271c10"/>
-  <path d="M16 44 26 22 46 20" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M16 44 36 42 46 20" fill="none" stroke="#f59e0b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="16" cy="44" r="6" fill="#fff"/>
-  <circle cx="36" cy="42" r="5" fill="#f59e0b"/>
-  <circle cx="46" cy="20" r="6" fill="#fbbf24"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" stroke-linejoin="round" stroke-linecap="round">
+  <defs><linearGradient id="g" x1=".16" x2=".87" y2="1"><stop stop-color="#4fb89c"/><stop offset=".58" stop-color="#1b5f5a"/><stop offset="1" stop-color="#0a2a38"/></linearGradient><linearGradient id="c" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#e8ecff"/></linearGradient><radialGradient id="h" cx=".25" cy=".1" r=".8"><stop stop-color="#fff" stop-opacity=".32"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+  <rect width="64" height="64" rx="15" fill="url(#g)"/><rect width="64" height="64" rx="15" fill="url(#h)"/>
+  <rect x=".6" y=".6" width="62.8" height="62.8" rx="14.5" fill="none" stroke="#fff" stroke-opacity=".24" stroke-width="1.2"/>
+  <rect x="6" y="10" width="52" height="48" rx="8" fill="#0a0f33" fill-opacity="0.2"/><rect x="6" y="8" width="52" height="48" rx="8" fill="url(#c)"/><g stroke="#cfdbe0" stroke-width="2"><path d="M15 20L30 14M15 20L18 43M30 14L48 22M18 43L34 48M34 48L49 41M30 14L34 30M34 30L18 43"/></g>
+<path d="M15 20L34 30L49 41" fill="none" stroke="#ff9a3d" stroke-width="7" stroke-opacity=".25"/><path d="M15 20L34 30L49 41" fill="none" stroke="#ff9a3d" stroke-width="3.400"/>
+<circle cx="30" cy="14" r="3" fill="#b8c7cf"/><circle cx="48" cy="22" r="3" fill="#b8c7cf"/><circle cx="18" cy="43" r="3" fill="#b8c7cf"/><circle cx="34" cy="48" r="3" fill="#b8c7cf"/><circle cx="34" cy="30" r="4" fill="#ff9a3d"/>
+<circle cx="15" cy="20" r="5.500" fill="#1b5f5a"/><circle cx="15" cy="20" r="2.200" fill="#fff"/><path d="M49 41m-1 6V35l9 3.500-9 3.500" fill="#ff4f6a" stroke="none" transform="translate(-2 -3)"/><path d="M47 33v14" stroke="#17224f" stroke-width="2"/>
 </svg>

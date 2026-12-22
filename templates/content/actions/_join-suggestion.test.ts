@@ -3,6 +3,29 @@ import { describe, expect, it } from "vitest";
 import { suggestJoinKey } from "./_join-suggestion";
 
 describe("suggestJoinKey", () => {
+  it("keeps the saved local key and shows a valid match after five ambiguous ones", () => {
+    const paths = ["/a", "/b", "/c", "/d", "/e", "/f"];
+    const fixedPrimary = {
+      keyField: "link",
+      normalizationFormula: "trim(lower(striphost({link})))",
+    };
+    const suggestion = suggestJoinKey({
+      primaryValues: paths.map((link) => ({ url: link, link })),
+      secondaryValues: [...paths, ...paths.slice(0, 5)].map((path) => ({
+        path,
+      })),
+      requireUnique: true,
+      fixedPrimary,
+    });
+    expect(suggestion?.primary).toEqual(fixedPrimary);
+    expect(suggestion?.sampleMatches).toHaveLength(5);
+    expect(
+      suggestion?.sampleMatches
+        .filter((match) => match.matched)
+        .map((match) => match.primaryRaw),
+    ).toEqual(["/f"]);
+  });
+
   it("picks the overlapping url-like field pair and proposes a formula", () => {
     const suggestion = suggestJoinKey({
       primaryValues: [
@@ -25,6 +48,25 @@ describe("suggestJoinKey", () => {
     const matched = suggestion!.sampleMatches.filter((m) => m.matched);
     expect(matched.length).toBe(2);
     expect(matched[0].normalized).toBe("/blog/foo");
+  });
+
+  it("does not promise a match for repeated or equivalent paths", () => {
+    const suggestion = suggestJoinKey({
+      primaryValues: [{ url: "/a" }, { url: "/b" }],
+      secondaryValues: [
+        { path: "/a" },
+        { path: "https://example.org/a" },
+        { path: "/b" },
+        { path: "/b" },
+      ],
+      requireUnique: true,
+    });
+    expect(suggestion?.sampleMatches).toHaveLength(2);
+    expect(
+      suggestion?.sampleMatches.every(
+        (sample) => sample.ambiguous && !sample.matched && !sample.secondaryRaw,
+      ),
+    ).toBe(true);
   });
 
   it("returns null when nothing overlaps", () => {

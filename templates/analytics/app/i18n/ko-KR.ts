@@ -1459,6 +1459,10 @@ export default {
     exportingToGoogleSheets: "Google Sheets로 내보내는 중...",
     googleSheetsExported: "Google Sheets로 내보냈습니다",
     openGoogleSheet: "시트 열기",
+    googleSheetsConnectRequired:
+      "이 패널을 내보내려면 Google Sheets를 연결하세요.",
+    googleSheetsReconnectRequired:
+      "이 패널을 내보내려면 Google Sheets를 다시 연결하세요.",
     googleSheetsExportFailed:
       "Google Sheets로 내보내지 못했습니다: {{message}}",
     viewSql: "SQL 보기",

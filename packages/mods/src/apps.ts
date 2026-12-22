@@ -22,6 +22,7 @@ import {
   type Installed,
   installed,
   opened,
+  photoCraftCommands,
   registry,
   repoId,
   setupArgs,
@@ -200,6 +201,35 @@ function openCommand(app: Installed) {
   );
 }
 
+export function launchCommands(root: string, repo: string) {
+  if (repo.toLowerCase() === "storytold/photocraft") return photoCraftCommands;
+  // Launch uses a separate worktree. Ignore local changes to scripts and lockfiles.
+  const files = git(root, ["ls-tree", "--name-only", "HEAD"]).split("\n");
+  const pkg = files.includes("package.json")
+    ? JSON.parse(git(root, ["show", "HEAD:package.json"]))
+    : {};
+  const runner =
+    files.includes("bun.lock") || files.includes("bun.lockb")
+      ? "bun"
+      : files.includes("yarn.lock")
+        ? "yarn"
+        : files.includes("pnpm-lock.yaml")
+          ? "pnpm"
+          : "npm";
+  // T3's start serves a prebuilt app. OpenCode's default dev script starts its terminal UI.
+  const scripts =
+    repo.toLowerCase() === "pingdotgg/t3code"
+      ? ["dev"]
+      : repo.toLowerCase() === "anomalyco/opencode"
+        ? ["dev:desktop"]
+        : ["start", "dev", "serve"];
+  const script = scripts.find((s) => typeof pkg.scripts?.[s] === "string");
+  return {
+    launch: script ? [runner, "run", script] : [],
+    setup: script ? setupArgs(runner) : [],
+  };
+}
+
 export async function install(
   input: string,
   data: Catalog | undefined,
@@ -251,25 +281,13 @@ export async function install(
   } finally {
     rmSync(stage, { recursive: true, force: true });
   }
-  const pkg = existsSync(join(root, "package.json"))
-    ? json(join(root, "package.json"))
-    : {};
-  const runner = existsSync(join(root, "yarn.lock"))
-    ? "yarn"
-    : existsSync(join(root, "pnpm-lock.yaml"))
-      ? "pnpm"
-      : "npm";
-  const script = ["start", "dev", "serve"].find(
-    (s) => typeof pkg.scripts?.[s] === "string",
-  );
   const app: Installed = {
     id,
     name: known?.name ?? id,
     root,
     base,
     recipe,
-    launch: script ? [runner, "run", script] : [],
-    setup: script ? setupArgs(runner) : [],
+    ...launchCommands(root, remote.repo),
   };
   save(registry(root), app);
   const prepare =
@@ -277,8 +295,8 @@ export async function install(
     known?.id === "excalidraw" &&
     known.repo === "excalidraw/excalidraw" &&
     app.setup.length > 0;
-  if (prepare)
-    command(root, runner, app.setup.slice(1), {
+  if (prepare && app.setup[0])
+    command(root, app.setup[0], app.setup.slice(1), {
       env: appEnvironment(app, root) ?? process.env,
     });
   return {
@@ -287,17 +305,72 @@ export async function install(
     shortcut: dock ? shortcut(app, "add") : undefined,
     next: prepare
       ? openCommand(app)
-      : script
+      : app.launch.length
         ? "cd " + shellQuote(root) + " && " + app.launch.join(" ")
         : "Inspect the project's README for launch instructions.",
   };
 }
-export async function openApp(app: Installed, foreground = false) {
-  const executable = app.launch[0];
-  check(executable, "No known launch command");
+// Cargo checks its cache on repeat launches. Wait for the actual binary rather
+// than counting a still-running compiler as a successful background launch.
+function buildPhotoCraft(cwd: string, env: NodeJS.ProcessEnv): string {
+  console.error(
+    "Building PhotoCraft. The first build can take several minutes.",
+  );
+  const build = spawnSync(
+    "cargo",
+    [
+      ...photoCraftCommands.setup.slice(1),
+      "--message-format=json-render-diagnostics",
+    ],
+    {
+      cwd,
+      env,
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", 2],
+      maxBuffer: 64 * 1024 * 1024,
+    },
+  );
+  if (build.error && "code" in build.error && build.error.code === "ENOENT")
+    throw new Failure(
+      1,
+      "PhotoCraft needs Rust and Cargo. Install them from https://rustup.rs and retry.",
+    );
+  if (build.error) throw build.error;
+  check(
+    build.status === 0,
+    "PhotoCraft failed to build. Check the Cargo diagnostics above.",
+    1,
+  );
+  for (const line of build.stdout.trimEnd().split("\n")) {
+    if (!line) continue;
+    const msg = JSON.parse(line);
+    if (
+      msg.reason === "compiler-artifact" &&
+      msg.target?.name === "photocraft" &&
+      msg.target.kind.includes("bin") &&
+      msg.executable &&
+      isAbsolute(msg.executable)
+    )
+      return msg.executable;
+  }
+  throw new Failure(1, "Cargo did not report a PhotoCraft executable.");
+}
+
+export async function openApp(
+  app: Installed,
+  foreground = false,
+  expectedCommit?: string,
+  managed = true,
+) {
+  check(app.launch.length, "No known launch command");
   const state = project(app.root).status();
+  check(
+    !expectedCommit || expectedCommit === state.commit,
+    "Mod stack changed before launch",
+    3,
+  );
   let cwd = app.root;
-  if (state.published) {
+  if (state.published || !managed) {
     const { common } = rootOf(cwd);
     cwd = join(common, "agent-native", "launch", state.commit);
     if (!existsSync(cwd)) {
@@ -312,35 +385,53 @@ export async function openApp(app: Installed, foreground = false) {
     );
   }
   const runtime = appEnvironment(app, cwd);
-  const env = runtime ?? process.env;
+  const env: NodeJS.ProcessEnv = runtime ?? { ...process.env };
+  delete env.ELECTRON_RUN_AS_NODE;
+  if (app.id === "t3")
+    env.T3CODE_HOME = join(rootOf(app.root).common, "agent-native", "t3-home");
   if (
-    (state.published || runtime) &&
+    app.setup[0] !== "cargo" &&
+    (state.published || !managed || runtime) &&
     app.setup[0] &&
     !existsSync(join(cwd, "node_modules"))
   )
     command(cwd, app.setup[0], app.setup.slice(1), { env });
-  const child = spawn(executable, app.launch.slice(1), {
+  const launch =
+    app.launch[0] === "cargo"
+      ? [buildPhotoCraft(cwd, env)]
+      : app.id === "t3" && app.launch[2] === "dev"
+        ? [...app.launch, "--browser"]
+        : app.launch;
+  const [executable, ...args] = launch;
+  check(executable, "No known launch command");
+  const child = spawn(executable, args, {
     cwd,
     env,
     detached: !foreground,
-    stdio: "ignore",
+    stdio: foreground ? ["ignore", 2, 2] : "ignore",
   });
   const exited = once(child, "exit").then(([code, signal]) => {
     if (code !== 0) throw new Error("App exited with " + (signal ?? code));
   });
-  // The package manager can spawn successfully and immediately reject the
-  // project. Give it a startup window before counting this as an open.
-  await Promise.race([exited, delay(2000, undefined, { ref: false })]);
-  if (!foreground) child.unref();
-  const lastOpenedAt = opened(app);
+  const markOpened = () => (managed ? opened(app) : undefined);
+  // A foreground launch has a definitive outcome, even after a slow startup.
   if (foreground) {
     await exited;
-    return { state: "closed", cwd, commit: state.commit, lastOpenedAt };
+    return {
+      state: "closed",
+      cwd,
+      commit: state.commit,
+      lastOpenedAt: markOpened(),
+    };
   }
+  // Background apps stay open. Allow their package manager to reject startup.
+  await Promise.race([exited, delay(2000, undefined, { ref: false })]);
+  child.unref();
+  const lastOpenedAt = markOpened();
   return {
     pid: child.pid,
     cwd,
-    launch: app.launch,
+    launch,
     state: "started",
     commit: state.commit,
     lastOpenedAt,

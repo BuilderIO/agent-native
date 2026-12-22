@@ -1738,6 +1738,7 @@ export default {
       copyOf: "{{route}}의 사본",
       made: "생성",
       differs: "라이브와 다른 점",
+      leftOut: "제외됨: 소스 위치 없음",
       frames_other: "프레임 {{count}}개",
     },
     buildChip: {

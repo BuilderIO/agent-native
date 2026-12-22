@@ -1,0 +1,34 @@
+---
+title: "Skills für Ihren Coding-Agenten"
+description: "Installieren Sie die Skills, damit Claude Code, Codex oder ein anderer Coding-Agent eine Open-Source-App herunterlädt, einen Mod hinzufügt und Ihre eigene Kopie startet."
+---
+
+# Skills für Ihren Coding-Agenten
+
+Die Skills bringen Ihrem Coding-Agenten bei, eine Open-Source-App herunterzuladen, sie mit einem Mod zu ändern und Ihre eigene Kopie zu starten. Sie fragen im Chat und der Agent erledigt die Schritte.
+
+## Richten Sie Agent Skills ein {#skills}
+
+Führen Sie den Befehl einmal im Projekt aus und wählen Sie Ihren Coding-Agenten.
+
+```bash
+npx an-mod skills install
+```
+
+Geben Sie im Chat einen dieser Befehle ein. Der Agent lädt die gewählte Version herunter, wendet den Mod in einem eigenen Git-Branch an und startet die App. Führen Sie nur Code aus, dem Sie vertrauen.
+
+```text
+/an-mod t3-code simple-sidebar
+/an-mod opencode opencode-diff-bookmarks
+```
+
+## Weitere Skills {#other-skills}
+
+| Im Chat ausprobieren                                               | Aktion des Agenten                                                                                             |
+| ------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------- |
+| [`/an-install excalidraw`](/docs/mod-cli-install/)                 | Richtet eine bearbeitbare Kopie von Excalidraw ein und zeigt ihren Pfad an.                                    |
+| [`/an-mod-search paste table`](/docs/mod-cli-stack/)               | Sucht nach Paste table und prüft, ob ein Quellcode-Patch vorliegt.                                             |
+| [`/an-mod-add excalidraw-paste-table`](/docs/mod-cli-stack/#stack) | Wendet den Patch auf einem eigenen Branch an und zeigt dir die Änderungen.                                     |
+| [`/an-mod-publish my-mod`](/docs/mod-cli-publish/)                 | Verpackt die Änderungen als `my-mod` und zeigt das Ziel an. Ein Push erfordert deine ausdrückliche Zustimmung. |
+
+Jeder Skill nutzt die [Mod CLI](/docs/mod-cli/). Sie können diese Befehle auch selbst ausführen.

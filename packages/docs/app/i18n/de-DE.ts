@@ -2,11 +2,31 @@ import enUS from "./en-US";
 
 const deDE = {
   alternatives: {
+    intro:
+      "Finde passende Werkzeuge, erfahre, was sich beim Wechsel ändert, und entdecke, welche Funktionen du mit Mods ergänzen kannst.",
+    linkTitle: "Alternativen zu {{product}}",
     hub: "Open-Source-Alternativen",
     title: "Open-Source-Alternativen zu {{product}}",
     workflow: "Funktionen",
     compare: "Vergleichen",
+    diagram: {
+      title: "tldraw und Excalidraw im Vergleich",
+      test: "Kompatibilität der Zwischenablage",
+      steps:
+        "Öffne eine der Dateien im passenden Editor und verschiebe das Feld „Triage“. Beide Pfeile sollten sich mitbewegen. Wir haben die drei Kästen aus Excalidraw in tldraw kopiert, beide Zeichnungen gespeichert und erneut geöffnet. Alle drei Beschriftungen blieben erhalten. Auch beim Verschieben um 130 px folgten beide Pfeile.",
+      colors: "Füllfarben",
+      fix: "Die blauen, violetten und grünen Flächen wurden in tldraw alle grau. Wir haben in Excalidraw nur die Füllfarben geändert und erneut kopiert. Diesmal blieben alle drei Farben unterscheidbar. Wenn Farben einen Status anzeigen, behalte auch die Beschriftungen bei.",
+      original: "Original in Excalidraw",
+      imported: "Nach dem Einfügen in tldraw",
+      retry: "Nach dem Wechsel der Farbpalette",
+      files: "Zweites Dateipaar herunterladen",
+      method:
+        "Lokal mit Excalidraw 0.18.1 und tldraw 5.7.0 getestet. Wir haben das Einfügen im Browser simuliert. Das Ergebnis kann je nach Version variieren.",
+      download: "{{file}} herunterladen",
+    },
     trials: {
+      tldraw:
+        "Mit Excalidraw könnt ihr schnell gemeinsam eine Idee skizzieren. Die Sitzung ist Ende-zu-Ende-verschlüsselt. Wenn du mehrere Diagramme auf einzelne Seiten in einer Datei verteilen möchtest, eignet sich tldraw besser.",
       "google-docs":
         "Prüfe eine Kopie in WordCraft mit aktivierter Änderungsverfolgung. Wenn ihr gleichzeitig am Dokument arbeitet, teste diese Funktion vor dem Wechsel.",
       outlook:
@@ -36,7 +56,7 @@ const deDE = {
       "google-sheets":
         "Teste Formeln und Filter. Diese Univer-Version kann Excel-Dateien weder importieren noch exportieren.",
       "vs-code":
-        "Öffne ein Testprojekt und suche deine wichtigsten Erweiterungen in Open VSX.",
+        "VS Code (OSS) vereint Git und Terminal in einem Fenster. Deine Erweiterungen kannst du auf Open VSX suchen. Auf einem Mac mit Apple-Chip bietet Lapce eine Vim-Steuerung und CodeEdit eine native Oberfläche in Swift.",
       warp: "Teile das Terminal und teste deine Tastenkürzel in beiden Bereichen.",
       "claude-code":
         "Verbinde einen Modellanbieter und prüfe den Diff einer kleinen Änderung.",
@@ -127,14 +147,33 @@ const deDE = {
       "Drücke ⌘S, wähle einen Ordner und bestätige mit Speichern. Nach einem Abbruch drücke erneut ⌘S. Schließe die Datei und prüfe deine Zeichnung über File → Open.",
   },
   store: {
-    cliTitle: "Nutze die CLI oder Agenten-Skills",
+    cliTitle: "Apps mit Ihrem Agenten anpassen",
     cliBody:
-      "Suche, installiere und aktualisiere Mods im Terminal oder lass deinen Coding-Agenten das für dich erledigen.",
-    cliSetup: "CLI und Agenten-Skills einrichten",
+      "Installieren Sie den Skill einmal. Bitten Sie dann Ihren Agenten, die App herunterzuladen, den Mod anzuwenden und Ihre Kopie zu starten.",
+    cliSetup: "Anleitung zu Skill und CLI lesen",
     cliTerminal: "Terminal",
     cliSkills: "Agenten-Skills",
+    fullComparison: "Vollständigen Vergleich lesen",
+    modsIntro:
+      "Mit Mods kannst du Funktionen hinzufügen oder das Aussehen und Verhalten der App ändern.",
     modsDescription:
       "Finde Mods nach App oder Aufgabe, sieh dir die Änderungen an und öffne die Mods in Agent-Native.",
+    modsWhat: {
+      heading: "Passe eine App an deine Arbeitsweise an",
+      intro:
+        "Mods geben einer App neue Funktionen oder ändern ihr Aussehen. Hol dir unten einen Mod oder sag deinem KI-Agenten, was du möchtest.",
+      all: "Alle",
+      title: "Mods ändern, wie eine App aussieht und funktioniert",
+      body: "Füge einen Mod hinzu, den jemand anderes erstellt hat, oder beschreibe die gewünschte Änderung und lass sie von deinem Agenten umsetzen. Du kannst einen Mod jederzeit entfernen oder deinen eigenen mit anderen teilen. Mods funktionieren mit vielen der kostenlosen Open-Source-Apps im Store.",
+      developers:
+        "Für Entwickler ist es wie ein Paketmanager für Änderungen am Quellcode einer App.",
+      guide: "So funktionieren Mods",
+      darkroomBefore:
+        "Ein Foto von einem Bergsee mit Menüs darüber und angedockten Bedienfeldern auf der rechten Seite.",
+      darkroomAfter:
+        "Dasselbe Foto füllt das Fenster aus. Ein Farbbedienfeld und die Werkzeuge schweben darüber.",
+      with: "{{app}} mit dem Mod {{mod}}",
+    },
     univerLimit:
       "Diese Version von Univer kann keine Excel-Dateien importieren oder exportieren.",
     modGuides: {
@@ -149,6 +188,8 @@ const deDE = {
         workflow:
           "Öffne das Menü neben einer Seite oder einem Bereich und wähle Export Markdown. Lege einen Zielordner für den neuen Ordner fest und prüfe in einem Texteditor Überschriften, Listen und Codeblöcke. Für den gesamten Arbeitsbereich beginnst du unter Settings in Manage data. Datenbanken und Anhänge bleiben in AppFlowy.",
         alt: "Der Befehl Export Markdown neben einem Veröffentlichungsplan mit Checkliste und Tabelle.",
+        detailAlt:
+          "Neben dem Markdown-Dateibaum zeigt Release plan.md die exportierte Checkliste, die Tabelle zur Einführung und einen Codeblock.",
         link: "AppFlowy-Nutzer zum Exportieren einer Notizsammlung",
       },
       "dbeaver-copy-mermaid": {
@@ -156,6 +197,8 @@ const deDE = {
         workflow:
           "Wähle verwandte Tabellen im Datenbanknavigator von DBeaver, klicke mit der rechten Maustaste und wähle Copy Mermaid. Vergleiche das Diagramm mit dem erzeugten Markdown vor dem Einfügen in deine README. Wenn sich eine Spalte ändert, kannst du das Diagramm als Text direkt neben dem Code bearbeiten.",
         alt: "Teams, Projekte und Meilensteine, verbunden über Fremdschlüssel, neben dem Mermaid-Quelltext.",
+        detailAlt:
+          "DBeaver zeigt das Diagramm für Kunden, Bestellungen und Belege neben dem Mermaid-Code und bestätigt das Kopieren in die Zwischenablage.",
         link: "Eine Bitte um Mermaid-Diagramme in DBeaver",
       },
       "excalidraw-highlight-words": {
@@ -170,6 +213,8 @@ const deDE = {
         workflow:
           "Kopiere einen Bereich mit Spaltenüberschriften, füge ihn auf die Leinwand ein und wähle Table. Doppelklicke eine Zelle und drücke Enter, um ihren Text zu bearbeiten. Du kannst das ganze Raster verschieben, wenn sich der Plan ändert, und später trotzdem einen einzelnen Meilenstein aktualisieren.",
         alt: "Ein Einfügedialog zeigt eine Projektübersicht mit getrennten Optionen für Text und Table.",
+        detailAlt:
+          "Auf der Excalidraw-Zeichenfläche zeigt die eingefügte Tabelle zum Mai-Release die Arbeitsbereiche, Verantwortlichen, Meilensteine und den jeweiligen Status.",
         link: "Die Bitte der Excalidraw-Community um bearbeitbare Tabellen",
       },
       "figcraft-compare-gaps": {
@@ -215,6 +260,8 @@ const deDE = {
         workflow:
           "Klicke mit der rechten Maustaste auf einen Audiobereich und wähle Strip silence. Prüfe die schraffierten Lücken vor dem Anwenden der Bearbeitung. Senke Threshold, um eine leise Silbe zu behalten, erhöhe Min gap für einen kurzen Atemzug und passe Fade an, um die Schnitte weicher zu gestalten. Die übrigen Phrasen bleiben mit den anderen Spuren im Takt.",
         alt: "Eine Gesangswellenform, geteilt in sechs Phrasen, mit Reglern für Threshold, Min gap und Fade.",
+        detailAlt:
+          "In openDAW liegen sechs einzelne Gesangsclips über durchgehenden Spuren für Begleitgesang, E-Piano, Bass und Schlagzeug.",
         link: "Wie Ableton-Nutzer Pausen aus aufgenommenen Clips schneiden",
       },
       "openpencil-merge-shades": {
@@ -222,6 +269,8 @@ const deDE = {
         workflow:
           "Wähle die Icon-Rahmen und wähle Edit → Merge shades. OpenPencil vergleicht sichtbare Vollflächen und Konturen und nutzt dann den häufigsten Farbton jeder Gruppe. Prüfe die Konturen vor den Hintergründen. War ein feiner Unterschied gewollt, mache das Zusammenführen in einem Schritt rückgängig.",
         alt: "Sechs ausgewählte Navigationsicons mit passenden kohlegrauen Hintergründen und weißen Konturen.",
+        detailAlt:
+          "Die sechs ausgewählten Symbolhintergründe in OpenPencil haben jetzt denselben Grauton (#404040).",
         link: "Eine Figma-Diskussion zum Bereinigen ähnlicher Farben",
       },
       "openpencil-remap-fonts": {
@@ -258,6 +307,8 @@ const deDE = {
         workflow:
           "Öffne Download und wähle Print handouts. Jede A4-Seite verbindet drei Folienminiaturen mit acht linierten Zeilen pro Folie. Speichere zuerst ein PDF, um kleine Diagrammbeschriftungen zu prüfen, und drucke dann Exemplare für den Raum. Eine kurze letzte Seite behält denselben Platz zum Schreiben.",
         alt: "Zwei Handout-Seiten mit Folienminiaturen links und liniertem Platz für Notizen rechts.",
+        detailAlt:
+          "Im Exportmenü von Open Slide ist über der Präsentation „Product Launch Brief“ der Befehl „Print handouts“ hervorgehoben.",
         link: "PowerPoint-Nutzer zum Freihalten von Platz für handschriftliche Notizen",
       },
       "pdfcraft-find-blanks": {
@@ -265,6 +316,8 @@ const deDE = {
         workflow:
           "Wähle Edit → Pages → Find blank pages. PDFCraft prüft den Scan lokal und markiert vermutete Leerseiten. Sieh dir die markierten Miniaturen nach blassen Unterschriften, Bleistiftspuren oder einem kurzen letzten Absatz an. Wähle Seiten ab, die du behalten musst, bevor du den Rest gemeinsam löschst.",
         alt: "Der Befehl Find blank pages im Menü mit den PDF-Seitenminiaturen.",
+        detailAlt:
+          "PDFCraft zeigt eine Musterbestellung neben einer leeren gescannten Seite. In der Miniaturansicht sind die Seiten 2, 4 und 6 ausgewählt.",
         link: "Wie Acrobat-Nutzer leere Seiten in Scans behandeln",
       },
       "photocraft-separate-texture": {
@@ -272,14 +325,32 @@ const deDE = {
         workflow:
           "Wähle eine sichtbare Pixelebene in einem 8-bit RGB-Foto und wähle Image → Separate texture. Erhöhe in der Tone-Vorschau Radius, bis feine Details verschwinden, größere Kanten aber scharf bleiben. Wechsle zu Texture, um die Details zu prüfen, wende dann die Trennung an und retuschiere beide Ebenen unabhängig.",
         alt: "Eine Nahaufnahme von Orangenschale mit der Tone-Vorschau und einem Trennungsradius von drei Pixeln.",
+        detailAlt:
+          "PhotoCraft zeigt das Zitrusfoto. Über dem ursprünglichen Hintergrund liegen die Ebenen „Texture“ und „Tone“ in der Gruppe „Frequency Separation“.",
         link: "Retuscheure im Gespräch über Frequenztrennung in Photoshop",
+      },
+      "excalidraw-tidy-diagram": {
+        task: "Ein unübersichtliches Flussdiagramm ordnen",
+        workflow:
+          "Wähle die Formen und Pfeile aus, klicke mit der rechten Maustaste auf eine Form und wähle Tidy diagram. Die Zweige stehen dann nebeneinander und die Pfeile bleiben verbunden. Gesperrte Formen bleiben an ihrem Platz. Mit Rückgängig stellst du die alte Anordnung wieder her.",
+        beforeAlt:
+          "Die Zweige sind unterschiedlich hoch angeordnet, Worker steht weit links.",
+        alt: "Cache und Auth stehen nebeneinander unter Request. Beide führen zu Queue und weiter zu Worker. Das gesperrte Feld bleibt rechts.",
+      },
+      "svgedit-merge-shades": {
+        task: "Ähnliche Füllfarben in einer SVG-Datei zusammenführen",
+        workflow:
+          "Wähle im SVG-Edit-Menü die Option Merge shades. Prüfe die Vorschau und entferne die Häkchen bei einfarbigen Füllungen, die getrennt bleiben sollen. Mit Merge übernimmst du die Auswahl, mit Esc brichst du ab. Einmal Rückgängig stellt alle Farbtöne wieder her.",
+        beforeAlt:
+          "Die Vorschau gruppiert vier blaue, zwei grüne und drei rote Formen.",
+        alt: "SVG-Edit meldet neun zusammengeführte Formen. Das orangefarbene und das dunkelblaue Rechteck behalten ihre Farben.",
       },
       "squoosh-limit-size": {
         task: "Ein JPEG auf 200 KB komprimieren",
         workflow:
-          "Wähle MozJPEG, gib 200 KB in Limit size ein und klicke auf Fit. Prüfe die resultierende Dateigröße und bewege die Trennlinie über feine Details wie Fell. Wirkt das Bild zu weich, verkleinere es zuerst und passe die Größe erneut an, bevor du herunterlädst.",
-        alt: "Squoosh vergleicht ein Foto von einem Roten Panda mit der komprimierten Fassung unter einem Ziel von 200 KB.",
-        link: "Photoshop-Nutzer zum Einhalten einer Upload-Grenze für JPEGs",
+          "Wähle MozJPEG, gib unter Limit size 200 KB ein und klicke auf Fit. Bei diesem Foto sank die Qualität von 75 auf 17 und die Dateigröße von 862.478 auf 198.558 Byte. Ziehe die Trennlinie über das Fell, um die Details zu prüfen. Ist die Datei selbst bei niedrigster Qualität zu groß, verkleinere die Bildmaße und versuche es erneut.",
+        beforeAlt: "Bei Qualität 75 überschreitet das JPEG 200 KB.",
+        alt: "Bei Qualität 17 bleibt dasselbe Foto unter 200 KB.",
       },
       "univer-compare-sheets": {
         task: "Zwei Fassungen einer Tabelle vergleichen",
@@ -293,6 +364,8 @@ const deDE = {
         workflow:
           "Wähle die Summe und wähle Formulas → Audit formulas. Lies die Zwischenwerte in der Seitenleiste, um zum ersten unerwarteten Ergebnis zu gelangen. Folge Precedents, um zu sehen, welche Zellen die Formel speisen, und prüfe dann Dependents, welche anderen Summen eine Korrektur betreffen würde.",
         alt: "Eine Umsatzprognose mit hervorgehobenen Zellen einer Berechnung neben Formel und Ergebnis.",
+        detailAlt:
+          "Univer führt die Formel für die Reserve in F9 auf die Projektzwischensummen und einen Satz von 7,5 % zurück. Das davon abhängige Gesamtbudget ist hervorgehoben.",
       },
       "univer-match-names": {
         task: "Firmennamen über zwei Listen abgleichen",
@@ -324,6 +397,8 @@ const deDE = {
         workflow:
           "Öffne eine Datei mit lokalen Änderungen und führe Compare syntax aus dem Task Runner von Zed aus oder drücke ⌥⇧⌘D. Prüfe die Änderungen gegen Git HEAD. Eine geänderte Berechnung fällt auf, selbst nachdem ein Formatter die ganze Datei umbrochen hat. Der Task nutzt Difftastic, wenn installiert.",
         alt: "Eine TypeScript-Datei über einem Syntaxvergleich, der den geänderten Ausdruck isoliert.",
+        detailAlt:
+          "Zed meldet für pricing.ts keine Syntaxänderungen, nachdem es 57 Zeilen mit reinen Formatierungsänderungen ausgeblendet hat.",
         link: "Zed-Nutzer bitten um Unterstützung für Difftastic",
       },
       "zed-open-workspace": {
@@ -345,6 +420,8 @@ const deDE = {
         workflow:
           "Öffne die Tabs-Ansicht in der Seitenleiste und tippe einen Teil eines Dateinamens in Filter open tabs. Die Ergebnisse bleiben nach Editor gruppiert, sodass du zwei Dateien namens index.ts anhand ihrer Gruppe unterscheiden kannst. Wähle den Eintrag, um zur Datei zurückzukehren.",
         alt: "Eine vertikale Liste offener TypeScript-Dateien, geteilt in zwei Editorgruppen neben der aktiven Datei.",
+        detailAlt:
+          "Die Seitenleiste „Tabs“ gruppiert sechs Dateien nach Editorbereich. orbit.ts und planets.ts sind nebeneinander geöffnet.",
       },
       "excalidraw-export-grid": {
         task: "Zeichnung mit Raster exportieren",
@@ -474,7 +551,7 @@ const deDE = {
       "svgedit-select-matching-paint":
         "Wähle entsperrte sichtbare Formen mit derselben Volltonfüllung oder Kontur aus, ohne Verläufe oder geerbte Stile zu verändern.",
       "svgedit-merge-shades":
-        "Zeige nahezu identische Volltonfüllungen aus der Palette in der Vorschau und fasse sie in einem Rückgängig-Schritt zusammen.",
+        "Vergleiche ähnliche Füllfarben, wähle die Farbtöne zum Zusammenführen und mache alle Änderungen auf einmal rückgängig.",
       "graphviz-trace-branch":
         "Klicke mit der rechten Maustaste auf einen gerenderten Knoten, um unerreichbare Knoten abzudunkeln, ohne deine DOT-Quelle umzuschreiben. Drücke Escape zum Zurücksetzen.",
       "graphviz-shortest-route":
@@ -612,28 +689,41 @@ const deDE = {
           "Geänderter Untertitel und neue Aufnahme mit der Option „Rückgängig“",
       },
     },
+    freeAlternative: "Kostenlose Open-Source-Alternative zu {{product}}",
+    excalidrawIntro:
+      "Skizziere ein Flussdiagramm auf einem gemeinsamen Whiteboard. Füge Tidy diagram hinzu, um verbundene Formen auszurichten, oder füge Zellen aus einer Tabellenkalkulation als bearbeitbare Tabelle ein.",
+    otherAlternatives: "Weitere Alternativen zu {{product}}",
+    openpencilIntro:
+      "Öffne eine .fig-Datei und bearbeite ihre Ebenen lokal. Passe OpenPencil in Agent-Native mit Mods an, die Schriftarten neu zuordnen oder Abstände zwischen Ebenen anzeigen.",
+    figcraftIntro:
+      "Erstelle aus deinen Bildschirmansichten einen klickbaren Prototyp. Passe FigCraft in Agent-Native mit Mods an, die zu kleine Touchflächen markieren oder prüfen, ob längere Beschriftungen Platz haben.",
+    photocraftIntro:
+      "Bearbeite Fotos mit Ebenen und Masken. Ergänze PhotoCraft in Agent-Native um eine verschiebbare Trennlinie, um deine Änderungen mit einer früheren Version zu vergleichen.",
     modDetail: {
-      alternativeTitle: "Alternative zu {{product}}",
+      about: "Mehr über {{app}}",
+      more: "Weitere Mods für {{app}}",
+      alternativeInfo:
+        "{{app}} ist eine Open-Source-Alternative zu {{product}}. Lade die App kostenlos herunter und passe sie mit Agent-Native an.",
+      appInfo:
+        "Lade {{app}} kostenlos herunter und passe die App mit Agent-Native an.",
+      get: "In Agent-Native holen",
+      selectMod: "Wähle im Eintrag für {{app}} unter Mods „{{name}}“.",
       narrationExample:
         "Die Nahaufnahme zeigt das separate Narration-Bedienfeld mit Beispieluntertiteln und simuliertem Ton.",
       before: "Vorher",
       after: "Nachher",
       figcraft:
-        "Wähle unter „View → Panels“ die Option „Classic UI“. Wähle links eine Ebene aus und passe rechts ihre Füllung an. Über dasselbe Menü wechselst du zurück, ohne dass sich auf der Arbeitsfläche etwas verschiebt.",
+        "Wähle unter „View → Panels“ die Option „Classic UI“. Wähle links eine Ebene aus und passe rechts ihre Füllung an. Über dasselbe Menü wechselst du zurück, ohne dass sich auf der Arbeitsfläche etwas verschiebt. Verbreitere bei kompakter Werkzeugleiste den Editor.",
       pdfcraft:
         "Vergleiche in OCR Verify den eingebetteten Text mit einem neuen Scan. Behalte die Rechnungsnummer, wähle den korrigierten Gesamtbetrag und übernimm die Änderungen.",
       hyperframes:
         "Wähle in „Narration“ einen Untertitel aus, bearbeite die Zeile und wähle eine Aufnahme. Hör dir beide Aufnahmen an und prüfe, ob die neue vor dem nächsten Einsatz endet. Übernimm die Änderung, um Text und Ton zusammen zu aktualisieren.",
-      alternative:
-        "{{app}}, eine kostenlose Open-Source-Alternative zu {{product}}",
       toolbarDiscussion:
         "Warum sich Figma-Nutzer eine Werkzeugleiste am oberen Rand wünschen",
-      customize:
-        "Klicke in Agent-Native einmal auf „Get“, um die Installation zu starten. Sag deinem Agenten anschließend, was du ändern möchtest.",
+      host: "Eine Mod für {{app}}",
     },
     storeName: "Store",
     discover: "Entdecken",
-    appsAndMods: "Apps und Mods",
     openInApp: "In der App öffnen",
     openInAgentNative: "In Agent-Native öffnen",
     seeAllMods: "Alle Mods ansehen",
@@ -689,6 +779,7 @@ const deDE = {
     pickerMod: "Zeige deinem Agenten das Seitenelement, das er ändern soll.",
     cornersMod: "Weniger abgerundete Schaltflächen und Felder.",
     scrollMod: "Scrollleisten leichter greifen.",
+    craftTagline: "Open-Source-Alternative zu {{product}}",
     summaries: {
       opendesign: "Hefte Feedback direkt an einen Prototyp.",
       pireel: "Bearbeite Videos und Untertitel auf deinem Mac.",
@@ -697,24 +788,27 @@ const deDE = {
       audacity: "Nimm mehrere Audiospuren offline auf und bearbeite sie.",
       "chrome-devtools": "Untersuche lokale Webseiten in Chromium.",
       codeedit: "Bearbeite Projekte in einem nativen Swift-Editor.",
-      compositor: "Ordne Bildebenen auf einer zoombaren Leinwand an.",
-      helio: "Schreibe MIDI-Spuren in der Pianorolle.",
+      compositor:
+        "Bearbeite Bilder in Ebenen mit einem kostenlosen Open-Source-Editor.",
+      helio: "Open-Source-Musiksequenzer mit exotischen Skalen.",
       immich: "Organisiere Fotos und Videos lokal unter Linux x64.",
-      lapce: "Bearbeite Code mit integrierten Vim-Befehlen.",
-      musescore: "Schreibe Partituren und höre einzelne Stimmen an.",
-      opendaw: "Arrangiere Clips und mische Spuren.",
-      rustyfiles: "Durchsuche Dateien in Listen oder Kacheln.",
+      lapce: "Bearbeite Code in einem schnellen, in Rust geschriebenen Editor.",
+      musescore: "Kostenlose Open-Source-Software zum Schreiben von Noten.",
+      opendaw:
+        "Mache Musik in einem kostenlosen Open-Source-Studio ohne Anmeldung.",
+      rustyfiles: "Ein schneller Dateimanager, geschrieben in Rust.",
       storybook: "Sieh dir Komponenten aus deinem lokalen Storybook an.",
       appflowy: "Plane Projekte mit Notizen und Datenbanken.",
-      dbeaver: "Frage Datenbanken ab und prüfe Tabellen.",
+      dbeaver: "Frage fast jede Datenbank mit einem kostenlosen Tool ab.",
       posthog: "Erkunde Dashboards aus deinem PostHog-Projekt.",
       plannotator: "Kommentiere Pläne und prüfe Änderungen.",
-      hyperframes: "Zeige mit HTML erstellte Animationen an.",
+      hyperframes: "Verwandle HTML und CSS in Video, lokal gerendert.",
       clips: "Nimm deinen Bildschirm auf und teile eine Anleitung.",
       design: "Erstelle Apps auf einer unendlichen Leinwand.",
       mail: "Lies und beantworte E-Mails in deinem Gmail-Postfach.",
       calendar: "Synchronisiere deinen bestehenden Google Kalender.",
-      "super-productivity": "Plane Aufgaben und erfasse deine Zeit.",
+      "super-productivity":
+        "Plane Aufgaben und erfasse Zeit offline, ohne Konto.",
       readest: "Lies E-Books, markiere Textstellen und mache Notizen.",
       marimo: "Untersuche Daten in einem reaktiven Python-Notebook.",
       drawdb: "Entwirf Datenbanktabellen und generiere SQL.",
@@ -744,7 +838,8 @@ const deDE = {
       stencilcraft: "Gestalte Schablonen für den Zuschnitt.",
       opencode: "Schreibe und bearbeite Code mit dem KI-Modell deiner Wahl.",
       t3: "Verwalte Programmieragenten und Projekte.",
-      excalidraw: "Skizziere Ideen auf einem gemeinsamen Whiteboard.",
+      excalidraw:
+        "Skizziere Diagramme auf einem Whiteboard im handgezeichneten Look.",
       mermaid: "Erzeuge Fluss- und Sequenzdiagramme aus Text.",
       squoosh: "Komprimiere Bilder und vergleiche die Qualität.",
       jsoncrack: "Erkunde JSON als interaktiven Graphen.",
@@ -755,33 +850,31 @@ const deDE = {
       memos: "Halte schnelle Notizen in einem privaten Notizbuch fest.",
       "open-webui":
         "Chatte mit KI-Modellen, die du verbindest, in einem privaten Arbeitsbereich.",
-      zen: "Surfe in Arbeitsbereichen mit vertikalen Tabs und geteilten Ansichten.",
+      zen: "Ein Firefox-basierter Browser mit Arbeitsbereichen und geteilten Ansichten.",
       syncthing: "Halte Ordner privat mit deinen anderen Geräten synchron.",
       openslide:
         "Erstelle interaktive Präsentationen in React und präsentiere direkt aus demselben Projekt.",
-      brave: "Blockiere Tracker und frage Leo zur Seite, die du gerade liest.",
-      univer:
-        "Erstelle Tabellen und frage deinen Agenten zu ausgewählten Zellen.",
+      brave:
+        "Blockiere Werbung und Tracker für schnelleres, privateres Surfen.",
+      univer: "Bearbeite Tabellen, die auf einer Open-Source-Engine laufen.",
       mailspring:
-        "Lies E-Mails mehrerer Konten in einem tastaturfreundlichen Posteingang.",
-      "code-server":
-        "Bearbeite ein lokales Projekt mit Open VSX-Erweiterungen und einem privaten Profil.",
-      zed: "Bearbeite Code in einem nativen, GPU-beschleunigten Editor mit isoliertem Profil.",
+        "Lies die Post mehrerer Konten in einem schnellen Posteingang.",
+      "code-server": "Führe VS Code in einem Browser-Tab aus.",
+      zed: "Ein leistungsstarker Open-Source-Code-Editor.",
       ghostty:
-        "Nutze ein schnelles, natives Terminal mit geteilten Ansichten und Tabs.",
+        "Ein schnelles, GPU-beschleunigtes Terminal mit nativer Oberfläche.",
       openclaw:
-        "Betreibe einen privaten lokalen Agenten-Arbeitsbereich mit Control UI.",
+        "Ein Open-Source-KI-Assistent, der auf deinem eigenen Computer läuft.",
       markmap: "Verwandle Markdown-Gliederungen in interaktive Mindmaps.",
       worldmonitor:
-        "Erkunde ein öffentliches Nachrichten-Dashboard. Einstellungen werden beim Schließen zurückgesetzt.",
+        "Verfolge weltweite Nachrichten und Ereignisse auf einer Live-Karte.",
       openpencil:
-        "Verwandle Figma-Dateien in bearbeitbare Layouts und exportiere React-Code.",
-      sculta:
-        "Modelliere 3D-Teile für Web und Druck und exportiere sie als .glb, .stl oder .step.",
+        "Gestalte Screens und .fig-Dateien auf einer lokalen Leinwand.",
+      sculta: "Modelliere 3D-Teile und exportiere als GLB, STL oder STEP.",
       comfyui: "Erstelle Bild-Workflows aus Knoten.",
       pixelorama: "Zeichne Pixel Art und animiere Sprites Bild für Bild.",
       opencut:
-        "Schneide Clips und ordne Video, Audio und Titel auf einer Zeitleiste an.",
+        "Schneide Videos auf einer Timeline, mit Dateien auf deinem Gerät.",
     },
   },
   siteContent: {
@@ -899,6 +992,7 @@ const deDE = {
   },
   docs: {
     navigateAria: "Docs navigieren",
+    pages: "Seiten",
     onThisPage: "Auf dieser Seite",
     copyMarkdown: "Dokument als Markdown kopieren",
     copiedMarkdown: "Markdown kopiert",
@@ -1458,6 +1552,8 @@ const deDE = {
     customizeOnline: "Online",
     customizeOnlineBadge: "Warteliste beitreten",
     customizeLocally: "Lokal",
+    newerAppNote:
+      "Die Desktop-App öffnet eine neuere Version von {{name}}, die von dieser Vorlage getrennt ist.",
     communityNew: "Neu",
     communityComingSoon: "Demnächst",
     communityGithubStars: "{{count}} GitHub-Sterne",
@@ -1749,7 +1845,7 @@ const deDE = {
           "Agent-Native Calendar ist ein kostenloser Open-Source-KI-Planungsassistent, der sich mit Google Calendar verbindet. Nutze einen KI-Agenten, um Termine zu verwalten und Besprechungstermine zu finden, oder teile Buchungslinks, damit andere Termine bei dir vereinbaren können.",
         question2: "Welche Kalender kann ich verbinden?",
         answer2:
-          "Verbinde mehrere Google-Konten, um ihre Termine gemeinsam anzuzeigen. Neue und aktualisierte Termine werden in den Hauptkalender des ausgewählten Kontos geschrieben. Du kannst außerdem schreibgeschützte ICS- oder Webcal-Feeds anzeigen; das sind keine zweiseitigen Outlook- oder Apple-Calendar-Integrationen. Freigegebene Google-Kalender sind schreibgeschützt und blockieren keine Buchungsverfügbarkeit.",
+          "Verbinde mehrere Google-Konten, um ihre Termine gemeinsam anzuzeigen. Neue und aktualisierte Termine werden in den Hauptkalender des ausgewählten Kontos geschrieben. Du kannst außerdem schreibgeschützte ICS- oder Webcal-Feeds anzeigen; das sind keine zweiseitigen Outlook- oder Apple-Calendar-Integrationen. Freigegebene Google-Kalender sind schreibgeschützt.",
         question3: "Was kann der KI-Agent mit meinem Kalender tun?",
         answer3:
           "Dein KI-Agent kann deinen Kalender prüfen, verfügbare Besprechungstermine finden und Termine erstellen oder verschieben. Wenn du ihn bittest, einen Termin zu finden, prüft er deine Verfügbarkeitsregeln und bestehenden Termine sowie – sofern zugänglich – die Verfügbarkeitsinformationen namentlich genannter Teilnehmer. Du wählst einen vorgeschlagenen Termin aus, bevor er das Meeting bucht.",
@@ -3071,13 +3167,58 @@ const deDE = {
     },
   },
   downloadPage: {
+    getApp: "{{app}} holen",
+    alreadyInstalled: "Hast du Agent-Native schon?",
+    makeMod: "Eigenen Mod erstellen",
+    pickModApp: "Öffne Mods und wähle „Mod erstellen“ für {{app}}.",
+    pickMod:
+      "Öffne Mods, wähle „Mod erstellen“ und dann eine unterstützte App.",
+    describeMod:
+      "Beschreibe deinem Agenten die Änderung und teste sie vor dem Speichern.",
+    openMods: "Mods öffnen",
+    setupApp: "{{app}} nach deinem Geschmack",
+    setupIntro:
+      "Füge neue Funktionen hinzu und passe {{app}} an deine Arbeitsweise an.",
+    getVia: "Über Agent-Native laden",
+    standard: "Lieber die Standardversion?",
+    downloadFrom: "Von {{host}} herunterladen",
+    openListing: "{{app}} im Store ansehen",
+    backHere: "Komm dann hierher zurück.",
+    chooseInstaller: "Installationsprogramm wählen",
+    openInstaller: "Agent-Native installieren",
+    continueApp: "Mit {{app}} fortfahren",
+    returnHere:
+      "Wähle im Store auf der Seite von {{app}} „Laden“, um die App zu installieren.",
+    openApp: "{{app}} in Agent-Native öffnen",
+    otherDownloads: "Weitere Downloads",
+    chooseMac:
+      "Öffne auf deinem Mac das Apple-Menü und wähle „Über diesen Mac“, um zu sehen, welchen Chip du hast.",
+    downloading: "Agent-Native wird heruntergeladen",
+    mobileTitle: "Am Computer fortfahren",
+    shareDesktop: "Downloadlink teilen",
+    emailTitle: "Agent-Native für den Desktop herunterladen",
+    emailHint:
+      "Gib deine E-Mail-Adresse ein, um einen Download-Link für deinen Computer zu erhalten.",
+    emailSend: "Link per E-Mail senden",
+    emailSent: "Den Download-Link findest du in deinem Posteingang.",
+    emailError: "Wir konnten den Link nicht senden. Versuche es später erneut.",
+    emailBusy: "Wird gesendet…",
+    emailLimit: "Zu viele Anfragen. Bitte versuche es später erneut.",
+    emailAddress: "E-Mail-Adresse",
+    afterInstall: "Nach der Installation",
+    findApp: "{{app}} im Store finden",
+    notAvailable: "Nicht verfügbar",
+    cached: "Gespeicherte Version {{version}}.",
     getNotified: "Benachrichtigen lassen",
     title: "Agent-Native herunterladen",
     body: "Verfügbar für Macs mit Apple Chip. Trag dich unten für Windows oder Linux ein, um zum Start eine E-Mail zu erhalten.",
     bodyWithIntel:
       "Verfügbar für Macs mit Apple Chip oder Intel. Trag dich unten für Windows oder Linux ein, um zum Start eine E-Mail zu erhalten.",
     bodyWithLinux:
-      "Verfügbar für Mac und Linux. Trag dich unten für Windows ein, um zum Start eine E-Mail zu erhalten.",
+      "Verfügbar für {{mac}} und Linux. Trag dich unten für Windows ein, um zum Start eine E-Mail zu erhalten.",
+    bodyAvailable: "Verfügbar für {{platforms}}.",
+    installWindows:
+      "Öffne die heruntergeladene .exe-Datei und folge den Anweisungen des Installationsprogramms.",
     installLinux:
       "Mach die heruntergeladene .AppImage-Datei mit chmod +x ausführbar und starte sie dann.",
     joined:
@@ -3107,6 +3248,10 @@ const deDE = {
         primaryIntel: "Für Intel herunterladen",
         gridPrimary: "Apple Silicon",
         gridAlternative: "Intel",
+      },
+      windows: {
+        primary: "Für Windows (x64) herunterladen",
+        primaryArm64: "Für Windows (arm64) herunterladen",
       },
       linux: {
         primary: "Für Linux (x64) herunterladen",
@@ -3420,7 +3565,10 @@ const deDE = {
     },
   },
   nav: {
-    modCli: "Mod-CLI und Skills",
+    mods: "Mods",
+    cli: "CLI",
+    legacyApps: "Alte Apps",
+    headlessApps: "Apps ohne Oberfläche",
     modStart: "Schnellstart",
     modInstall: "Apps klonen und starten",
     modStack: "Mods finden und kombinieren",

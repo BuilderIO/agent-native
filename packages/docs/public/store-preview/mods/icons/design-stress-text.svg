@@ -1,5 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke-linejoin="round" stroke-linecap="round">
-  <defs><linearGradient id="g" x2=".35" y2="1"><stop stop-color="#b174f8"/><stop offset="1" stop-color="#6e39c8"/></linearGradient></defs>
-  <rect width="64" height="64" rx="15" fill="url(#g)"/>
-  <g stroke="white" stroke-width="4"><path d="M20 21v-5h24v5m-12-5v24m-6 0h12M12 50h40m-35-5-5 5 5 5m30-10 5 5-5 5"/></g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" stroke-linejoin="round" stroke-linecap="round">
+  <defs><linearGradient id="g" x1=".16" x2=".87" y2="1"><stop stop-color="#c49bff"/><stop offset=".58" stop-color="#7040e3"/><stop offset="1" stop-color="#34188f"/></linearGradient><linearGradient id="c" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#e8ecff"/></linearGradient><radialGradient id="h" cx=".25" cy=".1" r=".8"><stop stop-color="#fff" stop-opacity=".32"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+  <rect width="64" height="64" rx="15" fill="url(#g)"/><rect width="64" height="64" rx="15" fill="url(#h)"/>
+  <rect x=".6" y=".6" width="62.8" height="62.8" rx="14.5" fill="none" stroke="#fff" stroke-opacity=".24" stroke-width="1.2"/>
+  <rect x="7" y="12" width="38" height="36" rx="7" fill="#0a0f33" fill-opacity="0.2"/><rect x="7" y="10" width="38" height="36" rx="7" fill="url(#c)"/><path fill-rule="evenodd" d="M14.5 38L23 14.5h3.4L35 38h-4.2l-1.8-5.2h-8.6L18.6 38zM22.7 29.4h5.1L25.3 22z" fill="#34188f"/>
+<rect x="22" y="43" width="36" height="14" rx="7" fill="#0a0f33" fill-opacity="0.3"/><rect x="22" y="41" width="36" height="14" rx="7" fill="#ff4f6a"/><path d="M52 43v10" stroke="#fff" stroke-width="2" stroke-dasharray="2 2.4"/>
+<rect x="27" y="46.6" width="18" height="2.8" rx="1.4" fill="#fff" fill-opacity="1"/><circle cx="48" cy="48" r="1.2" fill="#fff"/>
+<path d="M12 43h6M12 43l2-2M12 43l2 2" fill="none" stroke="#9a7ae6" stroke-width="1.8"/>
 </svg>

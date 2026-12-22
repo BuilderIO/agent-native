@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "solidcraft-compare-blanks",
+  "app": "solidcraft",
+  "title": "Compare blanks",
+  "description": "Compare rectangular billet and round bar stock, allowance, volume removed, and yield per solid.",
+  "summary": "Compare rectangular billet and round bar stock, allowance, volume removed, and yield per solid.",
+  "base": "dd93d97dabb9425838c3523bcd2a2a827ea37c09",
+  "version": 1,
+  "defaultOn": false,
+  "icon": "assets/icon.svg",
+  "promoTile": "assets/preview-1.webp",
+  "screenshots": ["assets/preview-1.webp", "assets/preview-2.webp"],
+  "author": "Agent Native",
+  "kind": "source",
+  "metadata": {
+    "intent": "Add a read-only Compare Blanks tool to the SolidCraft Inspect ribbon. Compare rectangular billet and round bar stock options per solid with configurable per-side allowance, axis choice (auto best yield or X/Y/Z), optional standard stock sizing, blank volume, volume removed, and material yield percentage in active design units, closing cleanly on Escape."
+  }
+}

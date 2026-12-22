@@ -1,28 +1,31 @@
 ---
-title: "Mod CLI와 Agent Skills"
-description: "Mod CLI는 오픈 소스 앱의 로컬 사본을 제공합니다. 터미널이나 코딩 에이전트로 Git 브랜치에서 기능을 추가합니다."
+title: "Mod CLI"
+description: "명령줄에서 오픈 소스 앱을 내려받고 모드를 적용한 뒤 나만의 사본을 실행합니다."
 ---
 
-# Mod CLI와 Agent Skills
+# Mod CLI
 
-Mod CLI는 오픈 소스 앱의 개인 사본을 제공합니다. 이 빠른 시작 가이드에서는 스프레드시트 셀을 캔버스에 붙여넣을 수 있도록 Excalidraw에 [Paste table](/apps/mods/excalidraw-paste-table/)을 추가합니다. 변경 사항은 별도 Git 브랜치에 저장됩니다.
+[스킬](/docs/skills/)이 이 CLI를 대신 실행합니다. 스크립트에서 사용하거나 각 단계를 직접 실행하고 싶을 때 바로 사용하세요.
 
 ## CLI 설정하기 {#setup}
 
-이 버전의 Excalidraw를 설치하고 실행하려면 최신 Node.js 22.x(22.18 이상)와 Yarn Classic 1.22.22를 사용하세요. Git에 이름과 이메일을 설정하세요. CLI 0.1.0은 Node 24가 필요하다는 경고를 표시할 수 있지만 이 앱에는 Node 22 이하가 필요합니다.
+Node.js ≥ 22.18 · Git · T3 Code (Node.js 26.14.0, pnpm 12.26.0) · OpenCode (Bun 1.4.4)
 
-`npx an-mod`를 실행하거나 `npx @agent-native/mods` 패키지를 사용하세요.
+```bash
+npx an-mod@latest t3-code simple-sidebar
+```
+
+`--plan`으로 변경 사항을 확인하고 `--dir <parent>`로 상위 폴더를 선택하세요. `--foreground`를 사용하면 앱이 종료될 때까지 기다립니다.
 
 ## Paste table 시도하기 {#paste-table}
 
-스크립트를 실행하기 전에 [Excalidraw 소스](https://github.com/excalidraw/excalidraw)를 검토하세요.
+Excalidraw · Node.js 22.18+ (22.x) · Yarn Classic 1.22.22
 
-`an-mod` 0.1.0에서는 `find`로 검색하고 대상 작업 폴더에서 `add`를 실행하세요. 예시에서는 기본 설치 폴더를 사용합니다.
+스크립트를 실행하기 전에 [Excalidraw 소스](https://github.com/excalidraw/excalidraw)를 검토하세요.
 
 ```bash
 npx an-mod install excalidraw
 npx an-mod find "paste table"
-cd ~/.agent-native/apps/excalidraw
 npx an-mod add excalidraw-paste-table --plan
 ```
 
@@ -33,29 +36,4 @@ npx an-mod add excalidraw-paste-table
 npx an-mod open excalidraw
 ```
 
-셀 두 행을 복사해 캔버스에 붙여넣고 **테이블**을 선택하세요. 셀을 편집해 테이블이 작동하는지 확인하세요. 마지막 변경을 되돌리려면 `npx an-mod rollback`를 실행합니다.
-
-## Agent Skills 설정하기 {#skills}
-
-프로젝트 폴더에서 다음 명령을 실행해 스킬 네 개를 모두 설치하세요.
-
-```bash
-npx skills add BuilderIO/agent-native --skill an-install an-mod-add an-mod-search an-mod-publish
-```
-
-`npx an-mod --help`에 `skills install`이 표시되면 다음 단축 명령을 대신 사용할 수 있습니다.
-
-```bash
-npx an-mod skills install
-```
-
-설치하면 스킬을 사용할 수 있습니다. 에이전트가 슬래시 명령을 지원하면 예시를 하나씩 실행하세요. 그렇지 않으면 스킬 이름을 지정해 사용을 요청하세요. 터미널에서 이미 마친 단계는 건너뛰세요.
-
-| 채팅 예시                                                          | 에이전트 동작                                                                                      |
-| ------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------- |
-| [`/an-install excalidraw`](/docs/mod-cli-install/)                 | 편집 가능한 Excalidraw 사본을 준비하고 경로를 표시합니다.                                          |
-| [`/an-mod-search paste table`](/docs/mod-cli-stack/)               | Paste table을 찾아 소스 패치가 있는지 확인합니다.                                                  |
-| [`/an-mod-add excalidraw-paste-table`](/docs/mod-cli-stack/#stack) | 별도의 브랜치에 패치를 적용하고 변경 사항을 표시합니다.                                            |
-| [`/an-mod-publish my-mod`](/docs/mod-cli-publish/)                 | 변경 사항을 `my-mod`로 패키징하고 게시할 위치를 보여줍니다. 푸시하려면 명시적인 허가가 필요합니다. |
-
-[CLI 참조](/docs/mod-cli-reference/)에는 스크립트용 명령, 플래그, 종료 코드가 나열되어 있습니다.
+셀 두 행을 복사해 캔버스에 붙여넣고 **테이블**을 선택하세요. 셀을 편집해 테이블이 작동하는지 확인하세요. 마지막 변경을 되돌리려면 `npx an-mod rollback --repo excalidraw`를 실행합니다.

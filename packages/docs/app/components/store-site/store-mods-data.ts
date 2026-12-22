@@ -1,4 +1,9 @@
-import { apps } from "./store-content";
+import {
+  type AppGroupId,
+  apps,
+  canPromote,
+  groupForApp,
+} from "./store-content";
 
 export const mods = [
   { id: "simple-sidebar", app: "t3", width: 960, height: 600 },
@@ -49,14 +54,14 @@ export const mods = [
     width: 2160,
     height: 1440,
   },
-  { id: "dbeaver-assistant", app: "dbeaver", width: 1600, height: 1034 },
+  { id: "dbeaver-assistant", app: "dbeaver", width: 1600, height: 1116 },
   { id: "excalidraw-slides", app: "excalidraw", width: 2560, height: 1600 },
   { id: "excalidraw-dark", app: "excalidraw", width: 2720, height: 1720 },
-  { id: "last-project", app: "t3", width: 1200, height: 750 },
+  { id: "last-project", app: "t3", width: 1280, height: 800 },
   { id: "opencode-review", app: "opencode", width: 960, height: 600 },
   { id: "photocraft-darkroom", app: "photocraft", width: 2408, height: 1708 },
   { id: "figcraft-original-tabs", app: "figcraft", width: 2920, height: 1800 },
-  { id: "appflowy-assistant", app: "appflowy" },
+  { id: "appflowy-assistant", app: "appflowy", width: 1680, height: 1268 },
   { id: "figcraft-agent-mentions", app: "figcraft", width: 1200, height: 800 },
   {
     id: "photocraft-agent-mentions",
@@ -77,9 +82,6 @@ export const mods = [
     height: 1000,
     openApp: true,
   },
-  { id: "brave-clean-toolbar", app: "brave", useAppIcon: true, openApp: true },
-  { id: "brave-compact-chrome", app: "brave", useAppIcon: true, openApp: true },
-  { id: "brave-vertical-tabs", app: "brave", useAppIcon: true, openApp: true },
   {
     id: "chrome-devtools-quick-ports",
     app: "chrome-devtools",
@@ -89,39 +91,21 @@ export const mods = [
   {
     id: "chrome-devtools-responsive-bar",
     app: "chrome-devtools",
-    width: 1280,
-    height: 800,
+    width: 2200,
+    height: 1116,
   },
   {
-    id: "codeedit-focused-defaults",
-    app: "codeedit",
-    width: 1280,
-    height: 800,
-    openApp: true,
-  },
-  {
-    id: "codeedit-minimal-chrome",
-    app: "codeedit",
-    useAppIcon: true,
-    openApp: true,
-  },
-  {
-    id: "codeedit-terminal-comfort",
-    app: "codeedit",
-    useAppIcon: true,
-    openApp: true,
-  },
-  {
-    id: "compositor-follow-system",
+    id: "compositor-compare-edits",
     app: "compositor",
-    useAppIcon: true,
+    width: 1180,
+    height: 840,
     openApp: true,
   },
   {
-    id: "compositor-navigator",
-    app: "compositor",
-    width: 1280,
-    height: 800,
+    id: "codeedit-review-changes",
+    app: "codeedit",
+    width: 1480,
+    height: 712,
     openApp: true,
   },
   { id: "dbeaver-copy-mermaid", app: "dbeaver", width: 1008, height: 630 },
@@ -168,8 +152,9 @@ export const mods = [
   { id: "figcraft-swatch-pinning", app: "figcraft", width: 1024, height: 640 },
   {
     id: "ghostty-assistant-handoff",
+    width: 1600,
+    height: 860,
     app: "ghostty",
-    useAppIcon: true,
     openApp: true,
   },
   {
@@ -177,12 +162,6 @@ export const mods = [
     app: "ghostty",
     width: 1792,
     height: 1120,
-    openApp: true,
-  },
-  {
-    id: "ghostty-macos-comfort",
-    app: "ghostty",
-    useAppIcon: true,
     openApp: true,
   },
   {
@@ -199,19 +178,25 @@ export const mods = [
     height: 1600,
     openApp: true,
   },
-  { id: "helio-custom-scale", app: "helio", useAppIcon: true, openApp: true },
   {
-    id: "lapce-focused-defaults",
-    app: "lapce",
-    useAppIcon: true,
+    id: "helio-arpeggio-patterns",
+    app: "helio",
+    width: 832,
+    height: 520,
     openApp: true,
   },
-  { id: "lapce-minimal-chrome", app: "lapce", useAppIcon: true, openApp: true },
   {
-    id: "lapce-modal-editing",
+    id: "helio-custom-scale",
+    app: "helio",
+    width: 1600,
+    height: 1000,
+    openApp: true,
+  },
+  {
+    id: "lapce-review-changes",
     app: "lapce",
-    width: 1280,
-    height: 800,
+    width: 1480,
+    height: 712,
     openApp: true,
   },
   {
@@ -305,19 +290,6 @@ export const mods = [
     height: 960,
   },
   {
-    id: "rustyfiles-adaptive-layout",
-    app: "rustyfiles",
-    width: 2176,
-    height: 1360,
-    openApp: true,
-  },
-  {
-    id: "rustyfiles-solid-surface",
-    app: "rustyfiles",
-    useAppIcon: true,
-    openApp: true,
-  },
-  {
     id: "squoosh-choose-background",
     app: "squoosh",
     width: 2880,
@@ -327,36 +299,34 @@ export const mods = [
   { id: "squoosh-limit-size", app: "squoosh", width: 2240, height: 1400 },
   { id: "squoosh-presets", app: "squoosh", width: 2240, height: 1480 },
   { id: "storybook-story-jump", app: "storybook", width: 1280, height: 800 },
-  { id: "storybook-viewport-bar", app: "storybook", width: 1280, height: 800 },
+  {
+    id: "rustyfiles-compare-folders",
+    app: "rustyfiles",
+    width: 820,
+    height: 330,
+    openApp: true,
+  },
+  { id: "storybook-viewport-bar", app: "storybook", width: 2200, height: 1116 },
   { id: "univer-agent-mentions", app: "univer", width: 2320, height: 1652 },
   { id: "univer-compare-sheets", app: "univer", width: 2240, height: 1400 },
   { id: "univer-formula-auditor", app: "univer", width: 2400, height: 1500 },
   { id: "univer-match-names", app: "univer", width: 1280, height: 800 },
   { id: "univer-split-rows", app: "univer", width: 2240, height: 1400 },
   { id: "univer-unpivot-columns", app: "univer", width: 1280, height: 800 },
-  { id: "zed-agent-tasks", app: "zed", openApp: true },
-  { id: "zed-compare-syntax", app: "zed", width: 1280, height: 800 },
   {
-    id: "zed-minimal-focus",
+    id: "zed-agent-tasks",
     app: "zed",
     width: 1600,
-    height: 1000,
+    height: 684,
     openApp: true,
   },
+  { id: "zed-compare-syntax", app: "zed", width: 1280, height: 800 },
   { id: "zed-open-workspace", app: "zed", width: 1440, height: 900 },
-  { id: "zed-quiet-defaults", app: "zed", useAppIcon: true, openApp: true },
   {
     id: "zen-agent-split-view",
     app: "zen",
     width: 1280,
     height: 800,
-    openApp: true,
-  },
-  {
-    id: "zen-arc-command-chrome",
-    app: "zen",
-    width: 1600,
-    height: 1000,
     openApp: true,
   },
   {
@@ -366,8 +336,6 @@ export const mods = [
     height: 860,
     openApp: true,
   },
-  { id: "zen-compact-sidebar", app: "zen", useAppIcon: true, openApp: true },
-  { id: "zen-dual-toolbar", app: "zen", useAppIcon: true, openApp: true },
   {
     id: "zen-link-scrolling",
     app: "zen",
@@ -375,7 +343,6 @@ export const mods = [
     height: 900,
     openApp: true,
   },
-  { id: "zen-right-sidebar", app: "zen", useAppIcon: true, openApp: true },
   {
     id: "zen-smart-history",
     app: "zen",
@@ -460,7 +427,7 @@ export const mods = [
     height: 480,
     openApp: true,
   },
-  { id: "appflowy-agent-mentions", app: "appflowy", width: 1600, height: 1000 },
+  { id: "appflowy-agent-mentions", app: "appflowy", width: 1680, height: 1200 },
   { id: "comfyui-compare-workflows", app: "comfyui", width: 1280, height: 800 },
   { id: "comfyui-trace-inputs", app: "comfyui", width: 1280, height: 800 },
   {
@@ -504,8 +471,8 @@ export const mods = [
   {
     id: "openpencil-export-sets",
     app: "openpencil",
-    width: 1600,
-    height: 1000,
+    width: 512,
+    height: 518,
   },
   {
     id: "super-productivity-quick-capture",
@@ -528,8 +495,8 @@ export const mods = [
     width: 1280,
     height: 800,
   },
-  { id: "immich-compare-details", app: "immich", width: 1280, height: 800 },
-  { id: "immich-rank-sharpness", app: "immich", width: 1280, height: 800 },
+  { id: "immich-compare-details", app: "immich", width: 1408, height: 880 },
+  { id: "immich-rank-sharpness", app: "immich", width: 1408, height: 880 },
   { id: "posthog-pin-baseline", app: "posthog", width: 1600, height: 1000 },
   { id: "univer-keep-latest", app: "univer", width: 1280, height: 800 },
   { id: "clips-copy-chapters", app: "clips", width: 1184, height: 740 },
@@ -761,14 +728,14 @@ export const mods = [
     width: 1920,
     height: 1200,
   },
-  { id: "opendesign-comments", app: "opendesign" },
+  { id: "opendesign-comments", app: "opendesign", width: 1440, height: 1440 },
   {
     id: "opendesign-check-tap-targets",
     app: "opendesign",
     width: 1312,
     height: 820,
   },
-  { id: "presenton-comments", app: "presenton" },
+  { id: "presenton-comments", app: "presenton", width: 1440, height: 1020 },
   { id: "presenton-flag-overflow", app: "presenton", width: 1344, height: 840 },
   { id: "pireel-import-captions", app: "pireel", width: 700, height: 438 },
   { id: "pireel-correct-all", app: "pireel", width: 706, height: 652 },
@@ -805,14 +772,17 @@ export type Mod = (typeof mods)[number];
 export type ModAppId = Mod["app"];
 
 export function modImage(mod: Mod) {
-  if (mod.id === "rustyfiles-adaptive-layout")
-    return "/store-preview/apps/rustyfiles-2.webp";
-  if (mod.id === "last-project") return "/store-preview/mods/last-project.svg";
+  if (mod.id === "helio-custom-scale") return "/store-preview/apps/helio.webp";
   if (mod.id === "squoosh-batch-compression")
     return "/store-preview/mods/squoosh-batch-compression-detail.webp";
+  if (
+    mod.id === "chrome-devtools-responsive-bar" ||
+    mod.id === "storybook-viewport-bar"
+  )
+    return "/store-preview/mods/" + mod.id + ".webp?v=7e0c4a20a2";
   return "width" in mod ? "/store-preview/mods/" + mod.id + ".webp" : undefined;
 }
-export const featuredMods = [
+export const illustratedMods = [
   "photocraft-darkroom",
   "pdfcraft-find-blanks",
   "zed-open-workspace",
@@ -928,17 +898,46 @@ export const featuredMods = [
   "vectorcraft-flag-fractional-edges",
   "wordcraft-check-acronyms",
   "wordcraft-find-repeats",
+  "rustyfiles-compare-folders",
+  "lapce-review-changes",
+  "helio-arpeggio-patterns",
+  "compositor-compare-edits",
+  "codeedit-review-changes",
+  "super-productivity-quick-capture",
+  "super-productivity-freshstart",
 ].flatMap((id) => mods.find((mod) => mod.id === id) ?? []);
 
-export const showcasePairs = [
-  ["figcraft-classic-tools", "excalidraw-code-window"],
-  ["squoosh-batch-compression", "zen-agent-split-view"],
-  ["zen-ask-my-tabs", "figcraft-compare-gaps"],
-  ["excalidraw-dark", "comfyui-trace-inputs"],
-  ["photocraft-darkroom", "pdfcraft-find-blanks"],
-  ["comfyui-compare-workflows", "chrome-devtools-responsive-bar"],
-  ["svgedit-select-matching-paint", "zen-tab-cleanup"],
-] as const satisfies readonly [Mod["id"], Mod["id"]][];
+export const featuredMods = illustratedMods.filter(
+  (mod) => canPromote(mod.app) && modImage(mod),
+);
+
+// Lead each shelf with a mod that makes sense without knowing the app's field.
+export const everydayMods = [
+  "excalidraw-tidy-diagram",
+  "figcraft-classic-tools",
+  "excalidraw-dark",
+  "simple-sidebar",
+  "browser-element-picker",
+  "zed-open-workspace",
+  "pireel-correct-all",
+  "opendaw-strip-silence",
+  "pireel-import-captions",
+  "univer-highlight-duplicates",
+  "pdfcraft-find-blanks",
+  "wordcraft-find-repeats",
+  "univer-compare-sheets",
+  "posthog-rotate-dashboards",
+  "posthog-pin-baseline",
+  "graphviz-shortest-route",
+  "zen-snooze-tabs",
+  "brave-ask-my-tabs",
+  "zen-tab-cleanup",
+  "mailcraft-split-inbox",
+  "mailcraft-check-audience",
+  "mailspring-smart-followups",
+  "super-productivity-quick-capture",
+  "super-productivity-freshstart",
+].flatMap((id) => mods.find((mod) => mod.id === id) ?? []);
 
 // Apps that have at least one mod, in catalog order.
 export const modAppIds = [...new Set(mods.map((mod) => mod.app))];
@@ -946,12 +945,11 @@ export const modAppIds = [...new Set(mods.map((mod) => mod.app))];
 export const modsForApp = (app: string) =>
   mods.filter((mod) => mod.app === app);
 
+const groups = new Map(apps.map((app) => [app.id, groupForApp(app)]));
+export const modsInGroup = (id: AppGroupId) =>
+  mods.filter((mod) => groups.get(mod.app) === id);
+
 export function modIcon(mod: Mod) {
-  if ("useAppIcon" in mod) {
-    const host = apps.find((app) => app.id === mod.app);
-    if (!host) throw new Error("Missing Store app for " + mod.id);
-    return "/store-preview/icons/" + host.icon;
-  }
   const id =
     mod.id === "figcraft-agent-mentions" ||
     mod.id === "photocraft-agent-mentions"
@@ -959,5 +957,6 @@ export function modIcon(mod: Mod) {
       : mod.id === "figcraft-original-tabs"
         ? "original-tabs"
         : mod.id;
-  return "/store-preview/mods/icons/" + id + ".svg";
+  // Bump the Desktop artwork revision when replacing icons at the same paths.
+  return `/store-preview/mods/icons/${id}.svg?v=7e0c4a20a2`;
 }

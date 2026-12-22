@@ -1,0 +1,224 @@
+{
+  "file": "out-text.psd",
+  "bytes": 3109136,
+  "sha256": "9fbb88a6cbcf23ea80d6b97e2db2dc6fa3f7cfe467f742ee797631217b9d5582",
+  "signature": "8BPS",
+  "version": 1,
+  "channels": 3,
+  "rows": 1260,
+  "cols": 1100,
+  "depth": 8,
+  "colorMode": "RGB",
+  "layerMaskInfoBytes": 2024278,
+  "layerCountSigned": 6,
+  "layers": [
+    {
+      "index": 0,
+      "start": 5868,
+      "name": "Spring / Paper",
+      "bounds": {
+        "top": 0,
+        "left": 0,
+        "bottom": 1260,
+        "right": 1100,
+        "w": 1100,
+        "h": 1260
+      },
+      "channelIds": [0, 1, 2],
+      "blendKey": "norm",
+      "hasMask": false,
+      "mask": null,
+      "extraKeys": [
+        {
+          "key": "luni",
+          "len": 32
+        },
+        {
+          "key": "lyid",
+          "len": 4
+        },
+        {
+          "key": "lspf",
+          "len": 4
+        },
+        {
+          "key": "iOpa",
+          "len": 4
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "start": 6068,
+      "name": "Spring / Sky",
+      "bounds": {
+        "top": 42,
+        "left": 42,
+        "bottom": 1218,
+        "right": 1058,
+        "w": 1016,
+        "h": 1176
+      },
+      "channelIds": [-1, 0, 1, 2],
+      "blendKey": "norm",
+      "hasMask": false,
+      "mask": null,
+      "extraKeys": [
+        {
+          "key": "luni",
+          "len": 28
+        },
+        {
+          "key": "lyid",
+          "len": 4
+        },
+        {
+          "key": "iOpa",
+          "len": 4
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "start": 6254,
+      "name": "Spring / Sun",
+      "bounds": {
+        "top": 421,
+        "left": 498,
+        "bottom": 849,
+        "right": 926,
+        "w": 428,
+        "h": 428
+      },
+      "channelIds": [-1, 0, 1, 2],
+      "blendKey": "norm",
+      "hasMask": false,
+      "mask": null,
+      "extraKeys": [
+        {
+          "key": "luni",
+          "len": 28
+        },
+        {
+          "key": "lyid",
+          "len": 4
+        },
+        {
+          "key": "iOpa",
+          "len": 4
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "start": 6440,
+      "name": "Spring / Coast",
+      "bounds": {
+        "top": 606,
+        "left": 42,
+        "bottom": 1218,
+        "right": 1058,
+        "w": 1016,
+        "h": 612
+      },
+      "channelIds": [-1, 0, 1, 2],
+      "blendKey": "norm",
+      "hasMask": false,
+      "mask": null,
+      "extraKeys": [
+        {
+          "key": "luni",
+          "len": 32
+        },
+        {
+          "key": "lyid",
+          "len": 4
+        },
+        {
+          "key": "iOpa",
+          "len": 4
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "start": 6630,
+      "name": "Spring / Title",
+      "bounds": {
+        "top": 164,
+        "left": 147,
+        "bottom": 1156,
+        "right": 958,
+        "w": 811,
+        "h": 992
+      },
+      "channelIds": [-1, 0, 1, 2],
+      "blendKey": "norm",
+      "hasMask": false,
+      "mask": null,
+      "extraKeys": [
+        {
+          "key": "luni",
+          "len": 32
+        },
+        {
+          "key": "lyid",
+          "len": 4
+        },
+        {
+          "key": "iOpa",
+          "len": 4
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "start": 6820,
+      "name": "HELLO",
+      "bounds": {
+        "top": 299,
+        "left": 460,
+        "bottom": 337,
+        "right": 614,
+        "w": 154,
+        "h": 38
+      },
+      "channelIds": [-1, 0, 1, 2],
+      "blendKey": "norm",
+      "hasMask": false,
+      "mask": null,
+      "extraKeys": [
+        {
+          "key": "luni",
+          "len": 16
+        },
+        {
+          "key": "lyid",
+          "len": 4
+        },
+        {
+          "key": "iOpa",
+          "len": 4
+        },
+        {
+          "key": "TySh",
+          "len": 4628,
+          "textHint": [
+            "TxLr",
+            "Txt TEXT",
+            "textGriddingenum",
+            "textGridding",
+            "None",
+            "Orntenum",
+            "Ornt",
+            "Hrzn",
+            "AntAenum",
+            "Annt"
+          ]
+        }
+      ]
+    }
+  ],
+  "layerInfoEnd": 2030122,
+  "parsedAt": 11626
+}

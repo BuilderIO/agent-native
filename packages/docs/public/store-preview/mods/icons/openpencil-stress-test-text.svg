@@ -1,5 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none">
-  <rect width="24" height="24" rx="5" fill="#006C51"/>
-  <path d="M6 5h12v4h-2V7.25h-2.75V15h-2.5V7.25H8V9H6z" fill="#fff"/>
-  <path d="M4 18h16m-13-3-3 3 3 3m10-6 3 3-3 3" stroke="#C2F7CE" stroke-width="1.8" stroke-linejoin="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+  <linearGradient id="bg" x1=".2" x2=".74" y2="1"><stop offset="0%" stop-color="#52d798"/><stop offset="50%" stop-color="#148a76"/><stop offset="100%" stop-color="#0b4561"/></linearGradient>
+  <linearGradient id="paper" x2="0" y2="1"><stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#dfebff"/></linearGradient>
+  </defs>
+  <rect x="0" y="0" width="64" height="64" rx="15" fill="url(#bg)"/>
+  <rect x="9" y="11" width="46" height="45" rx="6" fill="#171b48" opacity=".22"/>
+  <rect x="9" y="8" width="46" height="45" rx="6" fill="url(#paper)"/>
+  <g transform="translate(17 14) scale(1)">
+  <path fill="#154c61" d="M0 0H31V10H26V6H19V26H23V31H8V26H12V6H5V10H0Z"/></g>
+  <path fill="#ff745b" d="M5 24L15 31L5 38ZM59 24L49 31L59 38Z"/>
+  <rect x="19" y="48" width="26" height="7" rx="3" fill="#ffad5a"/>
+  <rect x="0.6" y="0.6" width="62.8" height="62.8" rx="14.5" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="1.2"/>
 </svg>
