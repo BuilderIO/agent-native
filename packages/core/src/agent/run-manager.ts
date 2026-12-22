@@ -1185,7 +1185,6 @@ export function startRun(
     try {
       return await isExecutionLeaseRevokedByAbort(fence);
     } catch (confirmationError) {
-      // Unconfirmed: report why, and let the caller surface the lost fence.
       captureError(safeRunError(confirmationError), {
         route: "/_agent-native/agent-chat",
         aiTraceId: runId,
