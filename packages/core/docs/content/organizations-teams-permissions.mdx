@@ -137,7 +137,7 @@ must require an explicit invite or organization-creation step.
 
 ### Organization domain lookup {#get-org-domain}
 
-`getOrgDomain()` reads the allowed email domain for an organization. It accepts
+`getOrgDomain(orgId)` reads the allowed email domain for an organization. It accepts
 an organization ID as a string and returns `Promise<string | null>`.
 
 ```ts

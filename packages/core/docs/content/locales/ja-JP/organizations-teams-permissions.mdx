@@ -9,7 +9,7 @@ description: 組織コンテキスト、チームとアプリのロール、リ�
 
 ## 組織ドメインの取得 {#get-org-domain}
 
-`getOrgDomain()` は組織に許可されたメールドメインを読み取ります。組織 ID を文字列で受け取り、`Promise<string | null>` を返します。
+`getOrgDomain(orgId)` は組織に許可されたメールドメインを読み取ります。組織 ID を文字列で受け取り、`Promise<string | null>` を返します。
 
 ```ts
 import { getOrgDomain } from "@agent-native/core/org";

@@ -9,7 +9,7 @@ description: 管理組織內容、團隊與應用程式角色以及資源存取�
 
 ## 查詢組織網域 {#get-org-domain}
 
-`getOrgDomain()` 讀取組織允許的電子郵件網域。它接受字串類型的組織 ID，並回傳 `Promise<string | null>`。
+`getOrgDomain(orgId)` 讀取組織允許的電子郵件網域。它接受字串類型的組織 ID，並回傳 `Promise<string | null>`。
 
 ```ts
 import { getOrgDomain } from "@agent-native/core/org";

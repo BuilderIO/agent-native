@@ -9,7 +9,7 @@ L’organisation définit les membres de l’équipe et la limite du tenant. L�
 
 ## Consulter le domaine de l’organisation {#get-org-domain}
 
-`getOrgDomain()` lit le domaine de messagerie autorisé d’une organisation. La fonction accepte un identifiant d’organisation sous forme de chaîne et renvoie `Promise<string | null>`.
+`getOrgDomain(orgId)` lit le domaine de messagerie autorisé d’une organisation. La fonction accepte un identifiant d’organisation sous forme de chaîne et renvoie `Promise<string | null>`.
 
 ```ts
 import { getOrgDomain } from "@agent-native/core/org";

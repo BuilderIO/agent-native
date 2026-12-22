@@ -9,7 +9,7 @@ Eine Organisation definiert Teammitgliedschaft und Mandantengrenze. Ein Workspac
 
 ## Organisationsdomain abfragen {#get-org-domain}
 
-`getOrgDomain()` liest die erlaubte E-Mail-Domain einer Organisation. Die Funktion erwartet eine Organisations-ID als Zeichenfolge und gibt `Promise<string | null>` zurück.
+`getOrgDomain(orgId)` liest die erlaubte E-Mail-Domain einer Organisation. Die Funktion erwartet eine Organisations-ID als Zeichenfolge und gibt `Promise<string | null>` zurück.
 
 ```ts
 import { getOrgDomain } from "@agent-native/core/org";

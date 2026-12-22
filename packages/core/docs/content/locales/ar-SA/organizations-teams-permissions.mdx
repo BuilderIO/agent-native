@@ -9,7 +9,7 @@ description: إدارة سياق المؤسسة وأدوار الفريق وال
 
 ## البحث عن نطاق المؤسسة {#get-org-domain}
 
-تقرأ `getOrgDomain()` نطاق البريد الإلكتروني المسموح للمؤسسة. تستقبل معرّف المؤسسة كسلسلة نصية وتعيد `Promise<string | null>`.
+تقرأ `getOrgDomain(orgId)` نطاق البريد الإلكتروني المسموح للمؤسسة. تستقبل معرّف المؤسسة كسلسلة نصية وتعيد `Promise<string | null>`.
 
 ```ts
 import { getOrgDomain } from "@agent-native/core/org";

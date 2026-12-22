@@ -9,7 +9,7 @@ La organización define la membresía del equipo y el límite del tenant. El esp
 
 ## Consultar el dominio de la organización {#get-org-domain}
 
-`getOrgDomain()` lee el dominio de correo permitido de una organización. Recibe un ID de organización como cadena y devuelve `Promise<string | null>`.
+`getOrgDomain(orgId)` lee el dominio de correo permitido de una organización. Recibe un ID de organización como cadena y devuelve `Promise<string | null>`.
 
 ```ts
 import { getOrgDomain } from "@agent-native/core/org";

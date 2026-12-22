@@ -9,7 +9,7 @@ description: 조직 컨텍스트, 팀 및 앱 역할, 리소스 액세스를 관
 
 ## 조직 도메인 조회 {#get-org-domain}
 
-`getOrgDomain()`은 조직의 허용된 이메일 도메인을 읽습니다. 조직 ID를 문자열로 받고 `Promise<string | null>`을 반환합니다.
+`getOrgDomain(orgId)`은 조직의 허용된 이메일 도메인을 읽습니다. 조직 ID를 문자열로 받고 `Promise<string | null>`을 반환합니다.
 
 ```ts
 import { getOrgDomain } from "@agent-native/core/org";

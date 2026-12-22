@@ -9,7 +9,7 @@ description: 管理组织上下文、团队和应用角色以及资源访问。
 
 ## 查询组织域名 {#get-org-domain}
 
-`getOrgDomain()` 读取组织允许的电子邮件域名。它接收字符串类型的组织 ID，并返回 `Promise<string | null>`。
+`getOrgDomain(orgId)` 读取组织允许的电子邮件域名。它接收字符串类型的组织 ID，并返回 `Promise<string | null>`。
 
 ```ts
 import { getOrgDomain } from "@agent-native/core/org";
