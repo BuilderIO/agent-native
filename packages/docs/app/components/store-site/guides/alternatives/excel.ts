@@ -468,12 +468,6 @@ export const excelAlternatives: AlternativesGuide = {
             source: "Hacker News, 2024",
             url: "https://news.ycombinator.com/item?id=42099219",
           },
-          {
-            kind: "good",
-            text: "Its grid rendering and formula engine let us stand on the shoulders of giants and move faster …",
-            source: "DEV Community, 2026, from a team building on Univer",
-            url: "https://dev.to/kingshuaishuai/how-quirekit-builds-ai-native-capabilities-so-models-truly-understand-excel-2fmd",
-          },
         ],
         questions: [
           {
