@@ -11,6 +11,7 @@ import { parseSkillFrontmatter } from "../../server/agent-chat/skill-frontmatter
 import {
   getAmbientUserEmail,
   getRequestOrgId,
+  getRequestRunContext,
   getRequestUserEmail,
 } from "../../server/request-context.js";
 import { parseArgs, fail } from "../utils.js";
@@ -115,6 +116,15 @@ async function writeResource(
 ): Promise<void> {
   await requireSkillLabAccess(resource, resourcePath, owner, orgId);
   const { content } = resource;
+  const recordRead = async () => {
+    const scope = limit.revisionScope;
+    if (scope && content && !range.offset && resourcePath.includes("skills/")) {
+      await getRequestRunContext()?.recordSkillUse?.(
+        scope === "shared" ? "organization" : scope,
+        resource.path,
+      );
+    }
+  };
   const revisionLine = limit.revisionScope
     ? resourceRevisionLine(resource, limit.revisionScope)
     : "";
@@ -135,6 +145,7 @@ async function writeResource(
     content.length <= maxResultChars
   ) {
     process.stdout.write(revisionLine + content);
+    await recordRead();
     return;
   }
   if (offset >= content.length) {
@@ -189,6 +200,7 @@ async function writeResource(
     }
   }
   process.stdout.write(revisionLine + header(end) + content.slice(offset, end));
+  await recordRead();
 }
 
 export default async function resourceReadScript(

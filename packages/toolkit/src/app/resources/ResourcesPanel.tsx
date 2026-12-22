@@ -2187,7 +2187,10 @@ export function ResourcesPanel({
                   <Tooltip>
                     <TooltipTrigger asChild>
                       <a
-                        href={resourceDownloadUrl(resourceQuery.data.id)}
+                        href={resourceDownloadUrl(
+                          resourceQuery.data.id,
+                          resourceFilter === "skills" ? "skill-zip" : undefined,
+                        )}
                         aria-label="Download resource"
                         className="flex h-6 w-6 items-center justify-center rounded-md text-muted-foreground hover:text-foreground hover:bg-accent/50"
                       >

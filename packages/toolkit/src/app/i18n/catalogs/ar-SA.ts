@@ -95,6 +95,9 @@ const messages: ToolkitAgentChatTranslation = {
   "approvals.askLabel": "اسأل قبل تشغيل {{action}}",
   "approval.alwaysAllow": "السماح دائمًا",
   "approval.alwaysAllowHint": "الموافقة على هذا الأمر المحدد والسماح به دائمًا",
+  "approval.skillRead": "السماح بالقراءة باستخدام {{tool}} لهذا التشغيل",
+  "approval.skillReadHint":
+    "يمكن للمهارة قراءة بيانات أخرى باستخدام هذه الأداة حتى ينتهي التشغيل.",
   "approval.alwaysAllowAction": "السماح بهذا الإجراء دائمًا",
   "approval.alwaysAllowActionHint": "الموافقة والسماح بهذا الإجراء دائمًا",
   "approval.approve": "موافقة",
@@ -3263,6 +3266,11 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsResources.skills.flagged_few": "{{count}} تنبيهات",
   "settingsResources.skills.flagged_many": "{{count}} تنبيهًا",
   "settingsResources.skills.flagged_other": "{{count}} تنبيهات",
+  "settingsResources.skills.yourUses": "استخداماتك خلال آخر 30 يومًا · {{uses}}",
+  "settingsResources.skills.orgUses":
+    "استخدامات المؤسسة خلال آخر 30 يومًا · {{uses}}",
+  "settingsResources.skills.toolRequest":
+    "تطلب هذه المهارة استخدام {{tools}} دون سؤالك. ستظل إعدادات الموافقة كما هي عند إضافتها.",
   "settingsResources.skills.flaggedHint":
     "عُلِّمت عند إضافتها. راجع هذه الأسطر قبل الاعتماد عليها.",
   "settingsResources.skills.offFor_zero": "متوقفة لدى {{off}} من {{count}} شخص",

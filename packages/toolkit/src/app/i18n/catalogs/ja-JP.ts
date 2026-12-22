@@ -96,6 +96,9 @@ const messages: ToolkitAgentChatTranslation = {
   "approval.alwaysAllow": "常に許可",
   "approval.alwaysAllowHint":
     "この完全に同じコマンドを承認し、今後も常に許可します",
+  "approval.skillRead": "今回の実行中は {{tool}} での読み取りを許可",
+  "approval.skillReadHint":
+    "実行が終わるまで、スキルはこのツールで他のデータも読み取れます。",
   "approval.alwaysAllowAction": "このアクションを常に許可",
   "approval.alwaysAllowActionHint": "承認してこのアクションを常に許可します",
   "approval.approve": "承認",
@@ -3113,6 +3116,11 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsResources.skills.import.connectGithub": "GitHub を接続",
   "settingsResources.skills.flagged_one": "警告 {{count}} 件",
   "settingsResources.skills.flagged_other": "警告 {{count}} 件",
+  "settingsResources.skills.yourUses":
+    "過去30日間のあなたの使用回数 · {{uses}}",
+  "settingsResources.skills.orgUses": "過去30日間の組織の使用回数 · {{uses}}",
+  "settingsResources.skills.toolRequest":
+    "このスキルは確認なしで {{tools}} を使うことを求めています。追加しても承認設定は変わりません。",
   "settingsResources.skills.flaggedHint":
     "追加時に警告が付きました。このスキルを使う前に、これらの行を確認してください。",
   "settingsResources.skills.offFor_other": "{{count}} 人中 {{off}} 人がオフ",

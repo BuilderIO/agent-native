@@ -4824,6 +4824,9 @@ function omitPersistedRunEventContent(event: Record<string, unknown>) {
         approvalKey:
           approvalKeyForPrivateHistory(event.askId) ??
           PRIVATE_APPROVAL_UNAVAILABLE,
+        ...(event.offerSkillRead === true
+          ? { offerSkillRead: true as const }
+          : {}),
         ...(event.allowPersistentApproval === false
           ? { allowPersistentApproval: false }
           : {}),

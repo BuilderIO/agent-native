@@ -40,6 +40,12 @@ function fileNode(
 }
 
 describe("resourceDownloadUrl", () => {
+  it("requests an archive only for a skill download", () => {
+    expect(resourceDownloadUrl("abc", "skill-zip")).toBe(
+      "/_agent-native/resources/abc?download=skill-zip",
+    );
+  });
+
   it("constructs an attachment URL without exposing the resource id as query syntax", () => {
     expect(resourceDownloadUrl("resource/with?query")).toBe(
       "/_agent-native/resources/resource%2Fwith%3Fquery?download=1",

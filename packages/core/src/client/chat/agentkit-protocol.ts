@@ -1074,6 +1074,12 @@ function runtimePartToProtocolPart(
           inputText: part.inputText,
           ...(approvalKey ? { approvalKey } : {}),
           ...(approvalKey && approvalAskId ? { approvalAskId } : {}),
+          ...(approvalAskId && part.approval?.offerSkillRead === true
+            ? { offerSkillRead: true }
+            : {}),
+          ...(approvalKey && part.approval?.allowPersistentApproval === false
+            ? { allowPersistentApproval: false }
+            : {}),
         },
       } satisfies DataPart;
     }
@@ -1171,6 +1177,13 @@ function protocolPartToRuntimePart(
             ? {
                 approval: {
                   approvalKey: data.approvalKey,
+                  ...(approvalKeyForPrivateHistory(data.approvalAskId) &&
+                  data.offerSkillRead === true
+                    ? { offerSkillRead: true as const }
+                    : {}),
+                  ...(data.allowPersistentApproval === false
+                    ? { allowPersistentApproval: false as const }
+                    : {}),
                   ...(typeof data.approvalAskId === "string" &&
                   data.approvalAskId.length > 0
                     ? { askId: data.approvalAskId }
@@ -3030,6 +3043,9 @@ export function createAgentKitProtocolAdapter(
                 ...(event.toolCallId ? { toolCallId: event.toolCallId } : {}),
                 ...(event.toolName ? { toolName: event.toolName } : {}),
                 ...(event.input === undefined ? {} : { input: event.input }),
+                ...(event.offerSkillRead === true
+                  ? { offerSkillRead: true as const }
+                  : {}),
                 ...(event.allowPersistentApproval === false
                   ? { allowPersistentApproval: false }
                   : {}),
@@ -4723,6 +4739,10 @@ export function createAgentKitProtocolAdapter(
           approval: {
             id: entry.interruptId,
             approved: decision === "approve",
+            ...(decision === "approve" &&
+            response.input?.approveSkillRead === true
+              ? { metadata: { approveSkillRead: true } }
+              : {}),
             message: serializeValue(approvalInput),
           },
           abortSignal: readers.signal,

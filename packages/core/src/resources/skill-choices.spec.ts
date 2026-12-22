@@ -73,6 +73,8 @@ const {
   applySkillChoices,
   isSkillOn,
   readSkillChoiceCounts,
+  readPersonalSkillUses,
+  skillUsageRecorder,
   readSkillChoices,
   readSkillReference,
   requiredSkillPaths,
@@ -485,6 +487,28 @@ describe("readSkillReference", () => {
 
   beforeEach(() => readSkill.mockClear());
 
+  it("reports only the visible skill actually selected for the run", async () => {
+    const selected = vi.fn();
+    await readSkillReference(
+      MINE,
+      requiring(OTHER, ORG),
+      readSkill,
+      asListed,
+      selected,
+    );
+    await readSkillReference(
+      MINE,
+      requiring(HIDDEN),
+      readSkill,
+      asListed,
+      selected,
+    );
+    expect(selected).toHaveBeenCalledTimes(1);
+    expect(selected).toHaveBeenCalledWith(
+      expect.objectContaining({ path: ORG }),
+    );
+  });
+
   it("reads a Required skill instead of a same-named one at another path", async () => {
     await expect(
       readSkillReference(MINE, requiring(OTHER, ORG), readSkill, asListed),
@@ -604,12 +628,109 @@ describe("readSkillReference", () => {
 });
 
 describe("readSkillChoiceCounts", () => {
+  it("counts a skill once per run and only in the relevant organization and app", async () => {
+    const record = skillUsageRecorder("ana@x.com", "org-1", {
+      threadId: "thread-1",
+      turnId: "turn-1",
+    });
+    const path = "skills/a/SKILL.md";
+    await Promise.all([
+      record("organization", path),
+      record("organization", path),
+    ]);
+    await record("workspace", path);
+    await record("personal", path);
+    await record("personal", "skills/a/ref/example.md");
+    await skillUsageRecorder("ana@x.com", "org-1", {
+      threadId: "thread-1",
+      turnId: "turn-2",
+    })("organization", path);
+    expect(await readPersonalSkillUses("ana@x.com", "org-1")).toEqual({
+      [`organization:${path}`]: 2,
+      [`workspace:${path}`]: 1,
+      [`personal:${path}`]: 1,
+    });
+    workspaceAppId = "calendar";
+    expect(await readPersonalSkillUses("ana@x.com", "org-1")).toEqual({
+      [`organization:${path}`]: 2,
+      [`personal:${path}`]: 1,
+    });
+    expect(await readPersonalSkillUses("ana@x.com", "org-2")).toEqual({
+      [`personal:${path}`]: 1,
+    });
+  });
+
+  it("counts resumed and overlapping turns once per skill across midnight", async () => {
+    const now = vi.spyOn(Date, "now");
+    const day = 86_400_000;
+    const record = (turnId: string, threadId = "thread-private") =>
+      skillUsageRecorder("ana@x.com", "org-1", { threadId, turnId });
+    try {
+      now.mockReturnValue(41 * day - 1);
+      await record("first")("personal", "skills/a.md");
+      await record("second")("personal", "skills/a.md");
+      now.mockReturnValue(41 * day);
+      await record("first")("personal", "skills/a.md");
+      await record("first")("personal", "skills/b.md");
+      await record("first", "other")("personal", "skills/a.md");
+      expect(await readPersonalSkillUses("ana@x.com", "org-1")).toEqual({
+        "personal:skills/a.md": 3,
+        "personal:skills/b.md": 1,
+      });
+      const saved = () => userSettings.get("ana@x.com:skill-uses-by-day");
+      expect(JSON.stringify(saved())).not.toContain("thread-private");
+      now.mockReturnValue(71 * day);
+      await record("third")("personal", "skills/a.md");
+      expect(Object.keys(saved()?.turns as object)).toHaveLength(1);
+    } finally {
+      now.mockRestore();
+    }
+  });
+  it("includes today and the previous 29 days", async () => {
+    const now = vi.spyOn(Date, "now");
+    const day = 86_400_000;
+    try {
+      for (const n of [1, 2, 31]) {
+        now.mockReturnValue(n * day);
+        await skillUsageRecorder("ana@x.com", null, {
+          threadId: "thread-1",
+          turnId: String(n),
+        })("personal", "skills/a.md");
+      }
+      expect(await readPersonalSkillUses("ana@x.com", null)).toEqual({
+        "personal:skills/a.md": 2,
+      });
+      now.mockReturnValue(61 * day);
+      expect(await readPersonalSkillUses("ana@x.com", null)).toEqual({});
+    } finally {
+      now.mockRestore();
+    }
+  });
+  it.each([0, 1, 4])(
+    "withholds counts before reading choices for %i members",
+    async (size) => {
+      mockExecute.mockResolvedValue({
+        rows: Array.from({ length: size }, (_, i) => ({
+          email: `member${i}@x.com`,
+        })),
+      });
+      expect(await readSkillChoiceCounts("org-1")).toEqual({
+        members: 0,
+        counts: {},
+      });
+      expect(mockResourceListOrganization).not.toHaveBeenCalled();
+      expect(mockResourceOwnersAtPaths).not.toHaveBeenCalled();
+    },
+  );
+
   it("counts each way people chose, never their personal skills", async () => {
     mockExecute.mockResolvedValue({
       rows: [
         { email: "ana@x.com" },
         { email: "bo@x.com" },
         { email: "cy@x.com" },
+        { email: "dee@x.com" },
+        { email: "eli@x.com" },
       ],
     });
     mockResourceListOrganization.mockResolvedValue([
@@ -641,17 +762,33 @@ describe("readSkillChoiceCounts", () => {
       "org-1/organization:context/private.md": { on: false, at: 2 },
     });
 
+    const record = skillUsageRecorder("ana@x.com", "org-1", {
+      threadId: "thread-1",
+      turnId: "turn-1",
+    });
+    await record("organization", "skills/a/SKILL.md");
+    await record("personal", "skills/a/SKILL.md");
+    await record("organization", "skills/gone/SKILL.md");
+    await skillUsageRecorder("bo@x.com", "org-1", {
+      threadId: "thread-1",
+      turnId: "turn-1",
+    })("organization", "skills/a/SKILL.md");
+    await skillUsageRecorder("ana@x.com", "org-2", {
+      threadId: "thread-1",
+      turnId: "turn-1",
+    })("organization", "skills/a/SKILL.md");
     const counts = await readSkillChoiceCounts("org-1");
 
     expect(mockResourceList).toHaveBeenCalledWith("__workspace__", "skills/", {
       orgId: "org-1",
     });
     expect(mockResourceOwnersAtPaths).toHaveBeenCalledWith(
-      ["ana@x.com", "bo@x.com", "cy@x.com"],
+      ["ana@x.com", "bo@x.com", "cy@x.com", "dee@x.com", "eli@x.com"],
       ["skills/a/SKILL.md", "skills/b/SKILL.md", "skills/c/SKILL.md"],
     );
     expect(counts).toEqual({
-      members: 3,
+      members: 5,
+      uses: { "organization:skills/a/SKILL.md": 2 },
       counts: {
         "organization:skills/a/SKILL.md": { off: 2, on: 0, ownVersions: 2 },
         "organization:skills/b/SKILL.md": { off: 0, on: 0, ownVersions: 1 },

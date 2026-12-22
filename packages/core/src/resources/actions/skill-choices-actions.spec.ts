@@ -17,6 +17,7 @@ vi.mock("../skill-choices.js", async (importOriginal) => {
     skillChoicesSchema: actual.skillChoicesSchema,
     skillChoiceCountsSchema: actual.skillChoiceCountsSchema,
     skillMarkFor: actual.skillMarkFor,
+    readPersonalSkillUses: async () => ({}),
     readSkillChoices: (...args: unknown[]) => mockReadSkillChoices(...args),
     readSkillChoiceCounts: (...args: unknown[]) =>
       mockReadSkillChoiceCounts(...args),
@@ -155,12 +156,14 @@ describe("skill choice actions", () => {
     });
     mockReadOrgMemberRole.mockResolvedValue("member");
     await expect(getSkillChoices.run({}, member)).resolves.toEqual({
+      uses: {},
       switches: { [`personal:${path}`]: { on: false, at: 1 } },
       marks: { [`organization:${path}`]: "required" },
       canMark: false,
     });
     mockReadOrgMemberRole.mockResolvedValue(null);
     await expect(getSkillChoices.run({}, member)).resolves.toEqual({
+      uses: {},
       switches: { [`personal:${path}`]: { on: false, at: 1 } },
       marks: {},
       canMark: false,

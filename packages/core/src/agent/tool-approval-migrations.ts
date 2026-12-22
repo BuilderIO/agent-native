@@ -86,3 +86,5 @@ ${AGENT_TOOL_APPROVAL_POLICY_INDEX_SQL}`,
     },
   },
 ];
+
+export const AGENT_TOOL_APPROVAL_SKILL_READ_COLUMN_SQL = `ALTER TABLE agent_tool_approvals ADD COLUMN IF NOT EXISTS skill_read_scope TEXT`;

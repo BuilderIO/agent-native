@@ -53,6 +53,7 @@ import {
   RESOURCE_CONTENT_RECORD,
   resourceContentRevision,
 } from "./revision.js";
+import { downloadSkill } from "./skill-download.js";
 import {
   resourceGet,
   resourceGetByPath,
@@ -511,17 +512,26 @@ export async function handleGetResource(event: any) {
 
   const query = getQuery(event);
   const wantsRaw = query.raw !== undefined;
-  const wantsDownload = query.download === "1";
+  const wantsDownload =
+    query.download === "1" || query.download === "skill-zip";
 
   if ((wantsRaw || wantsDownload) && typeof resource.content === "string") {
+    const archive =
+      query.download === "skill-zip" && isSkillPath(resource.path)
+        ? await downloadSkill(resource, email, orgId)
+        : null;
     const isText =
       resource.mimeType.startsWith("text/") ||
       resource.mimeType === "application/json";
-    const buf = isText
-      ? Buffer.from(resource.content, "utf-8")
-      : Buffer.from(resource.content, "base64");
+    const buf =
+      archive?.bytes ??
+      Buffer.from(resource.content, isText ? "utf8" : "base64");
 
-    setResponseHeader(event, "Content-Type", resource.mimeType);
+    setResponseHeader(
+      event,
+      "Content-Type",
+      archive ? "application/zip" : resource.mimeType,
+    );
     setResponseHeader(event, "Content-Length", String(buf.length));
     setResponseHeader(event, "Cache-Control", "private, no-store");
     setResponseHeader(event, "X-Content-Type-Options", "nosniff");
@@ -534,7 +544,7 @@ export async function handleGetResource(event: any) {
       setResponseHeader(
         event,
         "Content-Disposition",
-        resourceDownloadDisposition(resource.path),
+        resourceDownloadDisposition(archive?.filename ?? resource.path),
       );
     }
     return new Response(buf);

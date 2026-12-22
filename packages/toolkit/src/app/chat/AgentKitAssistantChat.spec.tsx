@@ -14455,6 +14455,39 @@ describe("AgentKitAssistantChat host behavior", () => {
     });
   });
 
+  it("keeps a skill read approval on the current run without saving a policy", async () => {
+    chatMocks.approvalRequest = {
+      id: "ask-read",
+      title: "Read page?",
+      kind: "approval",
+      metadata: {
+        toolName: "read-page",
+        approvalAskId: "ask-read",
+        offerSkillRead: true,
+      },
+    };
+    await mount(baseProps());
+    expect(chatMocks.approvalCardProps.alwaysAllowLabel).toBe(
+      "agentChat.approval.skillRead",
+    );
+    await act(async () => {
+      await chatMocks.approvalCardProps.onAlwaysAllow();
+    });
+    expect(chatMocks.callAction).not.toHaveBeenCalledWith(
+      "set-tool-approval-policy",
+      expect.anything(),
+    );
+    expect(chatMocks.control.resolveApproval).toHaveBeenCalledWith(
+      "run-1",
+      "ask-read",
+      {
+        decision: "approve",
+        optionIds: ["approve"],
+        input: { approveSkillRead: true },
+      },
+    );
+  });
+
   it("persists the shared approval policy before approving by default", async () => {
     chatMocks.approvalRequest = {
       id: "approval-default-policy",

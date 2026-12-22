@@ -207,6 +207,10 @@
     {
       "name": "arguments-hash",
       "checksum": null
+    },
+    {
+      "name": "skill-read-scope",
+      "checksum": null
     }
   ],
   "an_studio_spaces": [

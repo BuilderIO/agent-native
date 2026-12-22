@@ -89,6 +89,9 @@ const messages = {
   "approvals.askLabel": "Ask before {{action}} runs",
   "approval.alwaysAllow": "Always allow",
   "approval.alwaysAllowHint": "Approve and always allow this exact command",
+  "approval.skillRead": "Allow {{tool}} reads for this run",
+  "approval.skillReadHint":
+    "This skill can read other data with this tool until the run ends.",
   "approval.alwaysAllowAction": "Always allow this action",
   "approval.alwaysAllowActionHint": "Approve and always allow this action",
   "approval.approve": "Approve",
@@ -3112,6 +3115,12 @@ const messages = {
   "settingsResources.skills.import.connectGithub": "Connect GitHub",
   "settingsResources.skills.flagged_one": "{{count}} flag",
   "settingsResources.skills.flagged_other": "{{count}} flags",
+  "settingsResources.skills.yourUses":
+    "Your uses in the last 30 days · {{uses}}",
+  "settingsResources.skills.orgUses":
+    "Organization uses in the last 30 days · {{uses}}",
+  "settingsResources.skills.toolRequest":
+    "This skill asks to use {{tools}} without prompting. Adding it keeps your current approval settings.",
   "settingsResources.skills.flaggedHint":
     "Flagged when it was added. Check these lines before relying on it.",
   "settingsResources.skills.offFor_one": "Off for {{off}} of {{count}} person",

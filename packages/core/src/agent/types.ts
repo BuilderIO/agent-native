@@ -367,6 +367,7 @@ export interface AgentChatRequest {
   trackInRunsTray?: boolean;
   approvedToolCalls?: string[];
   approvedToolCallAskIds?: string[];
+  approvedSkillReadAskId?: string;
   skipPendingSelectionContext?: boolean;
 }
 
@@ -527,6 +528,7 @@ type AgentChatEventPayload =
       argumentsHash?: string;
       /** The question the approval card asks; omitted for the generic one. */
       label?: string;
+      offerSkillRead?: true;
       allowPersistentApproval?: false;
       toolCallId?: string;
       askId?: string;

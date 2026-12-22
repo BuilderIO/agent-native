@@ -8,6 +8,8 @@ vi.mock("./tool-search.js", () => ({
 }));
 
 import {
+  canApproveSkillRead,
+  requestedSkillToolScopes,
   matchesSkillToolRule,
   mergeSkillRunSettings,
   resolveSkillModelForEngine,
@@ -140,5 +142,82 @@ describe("withoutSkillDisallowedActions", () => {
     expect(withoutSkillDisallowedActions(actions, ["Bash(rm *)"])).toBe(
       actions,
     );
+  });
+});
+
+describe("skill read scopes", () => {
+  const ref = {
+    type: "skill",
+    source: "resource",
+    path: "skills/notes/SKILL.md",
+  };
+  const content =
+    "---\nname: notes\nallowed-tools: [read-page, read-secret, 'read-*', 'Bash(foo)']\ndisallowed-tools: [read-sec*]\n---\nRead notes";
+  const resource = { id: "resource-a", path: ref.path };
+  const scopesFor = (refs: Map<typeof ref, string | null>) =>
+    requestedSkillToolScopes(refs, resource);
+  it("only trusts selected skill resources and separates same-content replacements", () => {
+    const refs = new Map([[ref, content]]);
+    const notes = { ...resource, path: "skills/notes/ref/other.md" };
+    expect(requestedSkillToolScopes(refs, notes).size).toBe(0);
+    expect(requestedSkillToolScopes(refs, undefined).size).toBe(0);
+    expect(
+      scopesFor(new Map([[{ ...ref, path: notes.path }, content]])).size,
+    ).toBe(0);
+    const selected = scopesFor(refs).get("read-page");
+    expect(
+      requestedSkillToolScopes(refs, { ...resource, id: "required" }).get(
+        "read-page",
+      ),
+    ).not.toBe(selected);
+    expect(
+      requestedSkillToolScopes(refs, {
+        ...resource,
+        path: "skills/renamed.md",
+      }).get("read-page"),
+    ).not.toBe(selected);
+  });
+  it("accepts only exact names in one explicitly applied imported skill", () => {
+    const scopes = scopesFor(new Map([[ref, content]]));
+    expect([...scopes.keys()]).toEqual(["read-page"]);
+    expect(
+      scopesFor(new Map([[ref, content + "!"]])).get("read-page"),
+    ).not.toBe(scopes.get("read-page"));
+    expect(scopesFor(new Map([[ref, null]])).size).toBe(0);
+    expect(
+      scopesFor(
+        new Map([
+          [ref, content],
+          [{ ...ref }, content],
+        ]),
+      ).size,
+    ).toBe(0);
+    expect(
+      scopesFor(new Map([[{ ...ref, source: "codebase" }, content]])).size,
+    ).toBe(0);
+    expect(
+      scopesFor(
+        new Map([
+          [ref, content.replace("name: notes", "user-invocable: false")],
+        ]),
+      ).size,
+    ).toBe(0);
+  });
+  it("keeps writes, mixed tools and mandatory prompts out of the offer", () => {
+    expect(canApproveSkillRead({ readOnly: true }, true)).toBe(true);
+    expect(canApproveSkillRead({ readOnly: true }, false)).toBe(false);
+    expect(canApproveSkillRead({}, true)).toBe(false);
+    expect(
+      canApproveSkillRead(
+        { readOnly: true, allowPersistentApproval: false },
+        true,
+      ),
+    ).toBe(false);
+    expect(
+      canApproveSkillRead(
+        { readOnly: true, approvalProof: "review-page" },
+        true,
+      ),
+    ).toBe(false);
   });
 });

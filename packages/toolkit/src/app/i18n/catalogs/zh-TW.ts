@@ -91,6 +91,8 @@ const messages: ToolkitAgentChatTranslation = {
   "approvals.askLabel": "執行 {{action}} 前詢問",
   "approval.alwaysAllow": "一律允許",
   "approval.alwaysAllowHint": "核准並一律允許這個完全相同的命令",
+  "approval.skillRead": "本次執行允許使用 {{tool}} 讀取資料",
+  "approval.skillReadHint": "本次執行結束前，技能可以使用此工具讀取其他資料。",
   "approval.alwaysAllowAction": "一律允許此動作",
   "approval.alwaysAllowActionHint": "核准並一律允許此動作",
   "approval.approve": "核准",
@@ -2843,6 +2845,10 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsResources.skills.import.connectGithub": "連結 GitHub",
   "settingsResources.skills.flagged_one": "{{count}} 個標記",
   "settingsResources.skills.flagged_other": "{{count}} 個標記",
+  "settingsResources.skills.yourUses": "你過去 30 天的使用次數 · {{uses}}",
+  "settingsResources.skills.orgUses": "組織過去 30 天的使用次數 · {{uses}}",
+  "settingsResources.skills.toolRequest":
+    "此技能要求免確認即可使用 {{tools}}。新增後會保留你目前的核准設定。",
   "settingsResources.skills.flaggedHint":
     "新增時被標記。依賴這個技能前，請檢查這些行。",
   "settingsResources.skills.offFor_other": "{{count}} 人中有 {{off}} 人關閉",

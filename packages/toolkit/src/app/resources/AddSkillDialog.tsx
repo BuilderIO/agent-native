@@ -763,6 +763,13 @@ function SkillPreviewRow({
             {skill.description}
           </p>
         ) : null}
+        {skill.requestedTools?.length ? (
+          <p className="break-words text-xs text-muted-foreground">
+            {t("agentChat.settingsResources.skills.toolRequest", {
+              tools: skill.requestedTools.join(", "),
+            })}
+          </p>
+        ) : null}
         {skill.flags.length > 0 ? (
           <ul className="space-y-1" data-skill-flags>
             {skill.flags.map((flag) => (

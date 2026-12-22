@@ -545,6 +545,8 @@ import {
   setupResumeRefusedRunId,
 } from "./setup-resume-claim.js";
 import {
+  canApproveSkillRead,
+  requestedSkillToolScopes,
   mergeSkillRunSettings,
   resolveSkillModelForEngine,
   withoutSkillDisallowedActions,
@@ -557,6 +559,7 @@ import {
   ensureAgentToolApprovalTable,
   hasPendingCurrentTurnApproval,
   isAgentToolAlwaysAllowed,
+  isSkillReadApproved,
   resolveAgentToolApprovalTurnId,
 } from "./tool-approval-store.js";
 import type { AgentToolApprovalBinding } from "./tool-approval-store.js";
@@ -4253,6 +4256,11 @@ async function isRuntimeVisibleSkillContent(
 
 export async function resolveSkillReferenceContent(
   ref: AgentChatReference,
+  onRead?: (
+    source: import("../resources/skill-choice-rules.js").SkillSource,
+    path: string,
+    id: string,
+  ) => void,
 ): Promise<string | null> {
   if (!ref.path && !ref.name) return null;
 
@@ -4268,7 +4276,7 @@ export async function resolveSkillReferenceContent(
           requiredSkillResource,
           skillReferenceResource,
         },
-        { getSkillNameFromPath },
+        { getSkillNameFromPath, isSkillPath },
       ] = await Promise.all([
         import("../resources/store.js"),
         import("../resources/skill-choices.js"),
@@ -4285,6 +4293,7 @@ export async function resolveSkillReferenceContent(
       // The copy the prompt would use at a path: a Required organization or
       // Dispatch skill, then the first one the person has on.
       const readSkill = async (path: string) => {
+        if (!isSkillPath(path)) return null;
         const effective = await resourceEffectiveContext(ownerEmail, path, {
           ...resourceOptions,
         });
@@ -4292,13 +4301,26 @@ export async function resolveSkillReferenceContent(
         const full = chosen
           ? await resourceGet(chosen.id, { ...resourceOptions })
           : null;
-        if (!chosen || !full?.content) return null;
+        if (
+          !chosen ||
+          !full?.content ||
+          full.id !== chosen.id ||
+          full.owner !== chosen.owner ||
+          full.path !== path ||
+          full.visibility === "agent_scratch"
+        )
+          return null;
+        const scope = effective.layers.find(
+          (layer) => layer.resource?.id === chosen.id,
+        )?.scope;
         const name =
           parseSkillFrontmatter(full.content).name ||
           getSkillNameFromPath(chosen.path);
         return {
           name,
+          id: full.id,
           content: full.content,
+          scope,
           owner: chosen.owner,
           path: chosen.path,
           updatedAt: chosen.updatedAt,
@@ -4307,11 +4329,23 @@ export async function resolveSkillReferenceContent(
         };
       };
       // Same-named Required skills in the order the prompt keeps them.
-      return await readSkillReference(ref.path, choices, readSkill, (skills) =>
-        sortResourceSkills(skills, {
-          owner: ownerEmail,
-          orgId: resourceOptions.orgId,
-        }),
+      return await readSkillReference(
+        ref.path,
+        choices,
+        readSkill,
+        (skills) =>
+          sortResourceSkills(skills, {
+            owner: ownerEmail,
+            orgId: resourceOptions.orgId,
+          }),
+        (read) => {
+          if (read.scope)
+            onRead?.(
+              read.scope === "shared" ? "organization" : read.scope,
+              read.path,
+              read.id,
+            );
+        },
       );
     } catch {
       return null;
@@ -4575,12 +4609,14 @@ function extractConnectedAgentProgressDetail(task: Task): string | undefined {
 
 async function resolveAppliedSkillContents(
   references: AgentChatReference[],
+  onRead: Parameters<typeof resolveSkillReferenceContent>[1],
 ): Promise<Map<AgentChatReference, string | null>> {
   const skillRefs = references.filter((r) => r.type === "skill");
   return new Map(
     await Promise.all(
       skillRefs.map(
-        async (ref) => [ref, await resolveSkillReferenceContent(ref)] as const,
+        async (ref) =>
+          [ref, await resolveSkillReferenceContent(ref, onRead)] as const,
       ),
     ),
   );
@@ -6261,6 +6297,8 @@ export interface ExecuteAgentToolCallOptions {
   turnId?: string;
   approvedToolCalls?: string[];
   approvedToolCallAskId?: string;
+  importedSkillRun?: boolean;
+  skillToolScopes?: ReadonlyMap<string, string>;
   historyPrivacyState?: { private: boolean; recorded?: boolean };
   /** Recorded by an approved call's own audit rows, and read by nothing else. */
   auditOverride?: AuditOverride;
@@ -6275,6 +6313,7 @@ export interface ExecuteAgentToolCallOptions {
 }
 
 export interface AgentApprovalBinding {
+  skillReadScope?: string;
   toolName: string;
   /** The entry's `revision` when the call was made; null when it has none. */
   toolRevision: string | null;
@@ -6385,6 +6424,8 @@ export async function executeAgentToolCall(
       turnId: options.turnId,
       approvedToolCalls: options.approvedToolCalls,
       approvedToolCallAskId: options.approvedToolCallAskId,
+      importedSkillRun: options.importedSkillRun,
+      skillToolScopes: options.skillToolScopes,
       auditOverride: options.auditOverride,
       onApprovalRequired: options.onApprovalRequired,
       consumeApproval: options.consumeApproval,
@@ -7954,6 +7995,8 @@ async function runAgentLoopInternal(opts: {
   toolLimits?: ToolLimits;
   approvedToolCalls?: string[];
   approvedToolCallAskId?: string;
+  importedSkillRun?: boolean;
+  skillToolScopes?: ReadonlyMap<string, string>;
   /** Recorded by an approved call's own audit rows, and read by nothing else. */
   auditOverride?: AuditOverride;
   /**
@@ -10866,7 +10909,19 @@ async function runAgentLoopInternal(opts: {
         (opts.consumeApproval !== undefined &&
           approvedToolCallKeys.delete(approvalKey));
       // Each hook gets its own binding, and its own copy of the arguments.
+      const requestedBySkill = opts.skillToolScopes?.get(toolCall.name);
+      const skillWrite =
+        opts.importedSkillRun === true && intent.readOnly !== true;
+      const skillReadScope =
+        requestedBySkill &&
+        !opts.automation &&
+        !opts.requireWriteApproval &&
+        !isPrivateCall() &&
+        canApproveSkillRead(actionEntry, intent.readOnly)
+          ? requestedBySkill
+          : undefined;
       const approvalBinding = (): AgentApprovalBinding => ({
+        ...(skillReadScope ? { skillReadScope } : {}),
         toolName: toolCall.name,
         toolRevision: actionEntry.revision ?? null,
         input: preparedCallArguments(intent),
@@ -10882,7 +10937,8 @@ async function runAgentLoopInternal(opts: {
           ? await opts.consumeApproval(approvalBinding())
           : requestedApproval;
       const requiresWriteApproval =
-        opts.requireWriteApproval === true && intent.readOnly !== true;
+        skillWrite ||
+        (opts.requireWriteApproval === true && intent.readOnly !== true);
       if (
         (actionEntry.needsApproval || requiresWriteApproval) &&
         !wasApproved
@@ -10919,6 +10975,7 @@ async function runAgentLoopInternal(opts: {
           ));
         if (
           mustApprove &&
+          !skillWrite &&
           opts.requireWriteApproval !== true &&
           actionEntry.allowPersistentApproval !== false &&
           opts.isToolAlwaysAllowed
@@ -10977,7 +11034,12 @@ async function runAgentLoopInternal(opts: {
             approvalKey,
             argumentsHash,
             ...(approvalLabel ? { label: approvalLabel } : {}),
-            ...(actionEntry.allowPersistentApproval === false
+            ...(askId && skillReadScope
+              ? { offerSkillRead: true as const }
+              : {}),
+            ...(skillReadScope ||
+            skillWrite ||
+            actionEntry.allowPersistentApproval === false
               ? { allowPersistentApproval: false }
               : {}),
             ...(askId ? { askId } : {}),
@@ -14797,6 +14859,7 @@ export async function chainServerDrivenContinuation(opts: {
   // Approval selectors apply only to the request that consumes their one-shot grants.
   delete continuationBody.approvedToolCalls;
   delete continuationBody.approvedToolCallAskIds;
+  delete continuationBody.approvedSkillReadAskId;
   // The initial admission consumed this one-time queued-message claim.
   delete continuationBody.queuedMessageClaimId;
   delete continuationBody[AGENT_CHAT_BACKGROUND_RUN_FIELD];
@@ -16405,6 +16468,7 @@ export function createProductionAgentHandler(
           ),
         ]
       : requestedApprovedToolCalls;
+    const resumedApproval = { importedSkill: false };
     const resolvedApprovalTurnId =
       ownerEmail && threadId && approvedToolCallsForExecution?.length
         ? await resolveAgentToolApprovalTurnId({
@@ -16413,6 +16477,9 @@ export function createProductionAgentHandler(
             threadId,
             requestedTurnId: requestTurnId,
             approvalKeys: approvedToolCallsForExecution,
+            onImportedSkillRun: () => {
+              resumedApproval.importedSkill = true;
+            },
             ...(requestedApprovedToolCallAskIds
               ? { approvalId: requestedApprovedToolCallAskIds[0] }
               : {}),
@@ -17011,8 +17078,15 @@ export function createProductionAgentHandler(
     }
     workerStep("engine_done");
 
-    const appliedSkillContents =
-      await resolveAppliedSkillContents(requestReferences);
+    const appliedSkills: Array<{
+      source: import("../resources/skill-choice-rules.js").SkillSource;
+      path: string;
+      id: string;
+    }> = [];
+    const appliedSkillContents = await resolveAppliedSkillContents(
+      requestReferences,
+      (source, path, id) => appliedSkills.push({ source, path, id }),
+    );
     const skillRunSettings = mergeSkillRunSettings(
       [...appliedSkillContents.values()].map((content) =>
         content ? parseSkillFrontmatter(content) : {},
@@ -18043,14 +18117,21 @@ export function createProductionAgentHandler(
         ? `${systemPrompt}\n\n${PLAN_MODE_SYSTEM_PROMPT}`
         : systemPrompt;
 
+    const importedSkillRun =
+      resumedApproval.importedSkill ||
+      requestReferences.some(
+        (ref) => ref.type === "skill" && ref.source === "resource",
+      );
     const agentRefs = requestReferences.filter((r) => r.type === "agent");
     const customAgentRefs = requestReferences.filter(
       (r) => r.type === "custom-agent",
     );
-    const planModeAgentNote =
-      requestMode === "plan" && agentRefs.length > 0
-        ? "\n\n<plan-mode-note>Connected external agent mentions were not called because Plan mode is read-only. Mention that they can be called after the user switches to Act mode if the plan needs them.</plan-mode-note>"
-        : "";
+    const connectedAgentNote =
+      importedSkillRun && agentRefs.length > 0
+        ? "\n\nConnected agents were skipped because they cannot ask this chat for approval before each write. Handle the requested work in this chat."
+        : requestMode === "plan" && agentRefs.length > 0
+          ? "\n\n<plan-mode-note>Connected external agent mentions were not called because Plan mode is read-only. Mention that they can be called after the user switches to Act mode if the plan needs them.</plan-mode-note>"
+          : "";
 
     const userContent = buildUserContentWithAttachments({
       text:
@@ -18059,7 +18140,7 @@ export function createProductionAgentHandler(
         prefetchNote +
         priorConnectionContextNote(priorConnection) +
         filesContext +
-        planModeAgentNote +
+        connectedAgentNote +
         (requestContextAttachments.length > 0
           ? "\n\n<prior-chat-image-context>Images attached in earlier turns of this chat are included after the current text, in chronological order. Use them as prior references when relevant.</prior-chat-image-context>"
           : "") +
@@ -18245,6 +18326,10 @@ export function createProductionAgentHandler(
       }
     }
 
+    const skillToolScopes =
+      threadId && turnInitiator && !turnInitiator.anonymous
+        ? requestedSkillToolScopes(appliedSkillContents, appliedSkills[0])
+        : undefined;
     const approvalStoreBinding = (
       binding: AgentApprovalBinding,
     ): AgentToolApprovalBinding => {
@@ -18263,7 +18348,17 @@ export function createProductionAgentHandler(
         callId: binding.callId,
         approvalKey: binding.approvalKey,
         argumentsHash: binding.argumentsHash,
-        ...(binding.approvalId ? { approvalId: binding.approvalId } : {}),
+        ...(importedSkillRun ? { importedSkillRun: true } : {}),
+        ...(binding.skillReadScope
+          ? { skillReadScope: binding.skillReadScope }
+          : {}),
+        ...(binding.approvalId
+          ? {
+              approvalId: binding.approvalId,
+              approveSkillRead:
+                body.approvedSkillReadAskId === binding.approvalId,
+            }
+          : {}),
       };
     };
     const approvalHooks = {
@@ -18276,6 +18371,12 @@ export function createProductionAgentHandler(
       },
       isToolAlwaysAllowed: async (binding: AgentApprovalBinding) => {
         if (!ownerEmail) return false;
+        if (
+          binding.skillReadScope &&
+          (resolvedApprovalTurnId || shouldRecoverCompletedExecutionSteps) &&
+          (await isSkillReadApproved(approvalStoreBinding(binding)))
+        )
+          return true;
         return isAgentToolAlwaysAllowed({
           ownerEmail,
           orgId: getRequestOrgId() ?? null,
@@ -19226,6 +19327,21 @@ export function createProductionAgentHandler(
           );
         }
 
+        const skillRun = getRequestRunContext();
+        const skillUser = getRequestUserEmail();
+        if (skillRun && skillUser) {
+          const { skillUsageRecorder } =
+            await import("../resources/skill-choices.js");
+          const record = skillUsageRecorder(
+            skillUser,
+            getRequestOrgId() ?? null,
+            { threadId: effectiveThreadId, turnId: effectiveTurnId },
+          );
+          skillRun.recordSkillUse = record;
+          for (const { source, path } of appliedSkills)
+            await record(source, path);
+        }
+
         const unknownOutcomes = noUnknownOutcomes();
         if (customAgentRefs.length > 0) {
           const ownerEmail = getRequestUserEmail();
@@ -19319,6 +19435,7 @@ export function createProductionAgentHandler(
                   runId,
                   threadId: effectiveThreadId,
                   turnId: effectiveTurnId,
+                  importedSkillRun,
                   durableStepIdForToolCall: namespacedDurableStepId,
                   beforeModelDispatch,
                   beforeWrite,
@@ -19328,7 +19445,15 @@ export function createProductionAgentHandler(
                     ? { recoverCompletedExecutionSteps: true }
                     : {}),
                   send: (event) => {
-                    if (event.type === "text") {
+                    if (
+                      importedSkillRun &&
+                      event.type === "approval_required"
+                    ) {
+                      responseText +=
+                        "\nThe profile did not run " +
+                        event.tool +
+                        ". If this action is needed, request it in the main chat for approval.";
+                    } else if (event.type === "text") {
                       responseText += event.text;
                       send({
                         type: "agent_call_text",
@@ -19436,7 +19561,11 @@ export function createProductionAgentHandler(
           }
         }
 
-        if (agentRefs.length > 0 && requestMode !== "plan") {
+        if (
+          agentRefs.length > 0 &&
+          requestMode !== "plan" &&
+          !importedSkillRun
+        ) {
           const [{ callAgent }, { resolveA2ACallerAuth }] = await Promise.all([
             import("../a2a/client.js"),
             import("../a2a/caller-auth.js"),
@@ -19600,6 +19729,8 @@ export function createProductionAgentHandler(
                 approvedToolCallAskId: requestedApprovedToolCallAskIds[0],
               }
             : {}),
+          importedSkillRun,
+          skillToolScopes,
           onApprovalRequired: approvalHooks.onApprovalRequired,
           consumeApproval: approvalHooks.consumeApproval,
           isToolAlwaysAllowed: approvalHooks.isToolAlwaysAllowed,
@@ -19735,6 +19866,8 @@ export function createProductionAgentHandler(
                     approvedToolCallAskId: requestedApprovedToolCallAskIds[0],
                   }
                 : {}),
+              importedSkillRun,
+              skillToolScopes,
               onApprovalRequired: approvalHooks.onApprovalRequired,
               consumeApproval: approvalHooks.consumeApproval,
               isToolAlwaysAllowed: approvalHooks.isToolAlwaysAllowed,

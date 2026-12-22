@@ -69,6 +69,7 @@ vi.mock("../db/ddl-guard.js", () => ({
 }));
 
 const {
+  AGENT_TOOL_APPROVAL_SKILL_READ_COLUMN_SQL,
   AGENT_TOOL_APPROVAL_ARGUMENTS_HASH_COLUMN_SQL,
   AGENT_TOOL_APPROVAL_MIGRATIONS,
   AGENT_TOOL_APPROVAL_POLICY_REVISION_COLUMN_SQL,
@@ -80,6 +81,7 @@ const {
   createAgentToolApproval,
   denyAgentToolApproval,
   hashAgentToolApprovalKey,
+  isSkillReadApproved,
   isAgentToolAlwaysAllowed,
   listAgentToolApprovalPolicies,
   resolveAgentToolApprovalTurnId,
@@ -133,6 +135,7 @@ beforeAll(async () => {
   await pglite.exec(AGENT_TOOL_APPROVAL_POLICY_REVISION_COLUMN_SQL);
   // The store's "arguments-hash" migration.
   await pglite.exec(AGENT_TOOL_APPROVAL_ARGUMENTS_HASH_COLUMN_SQL);
+  await pglite.exec(AGENT_TOOL_APPROVAL_SKILL_READ_COLUMN_SQL);
 });
 
 afterAll(async () => {
@@ -802,5 +805,180 @@ describe("saved choices the Approvals list reads", () => {
     await expect(
       listAgentToolApprovalPolicies({ ownerEmail: "  " }),
     ).rejects.toThrow("Approval policy owner is required.");
+  });
+});
+
+describe("skill read approvals", () => {
+  it.each([true, false])(
+    "restores the original write requirement only for its pending ask (skill run: %s)",
+    async (importedSkillRun) => {
+      const approvalId = await createAgentToolApproval({
+        ...call,
+        importedSkillRun,
+      });
+      const onImportedSkillRun = vi.fn();
+      const resume = {
+        ...scope,
+        approvalKeys: [call.approvalKey],
+        approvalId,
+        onImportedSkillRun,
+      };
+      expect(
+        await resolveAgentToolApprovalTurnId({
+          ...resume,
+          requestedTurnId: "other",
+        }),
+      ).toBeNull();
+      expect(onImportedSkillRun).not.toHaveBeenCalled();
+      expect(await resolveAgentToolApprovalTurnId(resume)).toBe(scope.turnId);
+      expect(onImportedSkillRun).toHaveBeenCalledTimes(
+        importedSkillRun ? 1 : 0,
+      );
+      expect(
+        await consumeAgentToolApproval({
+          ...call,
+          approvalId,
+          approveSkillRead: true,
+        }),
+      ).toBe(true);
+      expect(
+        await isSkillReadApproved({ ...call, skillReadScope: "single-call" }),
+      ).toBe(false);
+    },
+  );
+  it("offers one-run approval on a requested read and keeps prompting for writes", async () => {
+    const run = vi.fn(async () => ({ ok: true }));
+    const action = (readOnly: boolean) =>
+      defineAction({
+        description: "Check a page.",
+        schema: z.object({ page: z.string() }),
+        needsApproval: readOnly,
+        readOnly,
+        run,
+      }) as unknown as ActionEntry;
+    const invoke = (page: string, readOnly: boolean, approved?: string) =>
+      executeAgentToolCall({
+        ...scope,
+        actions: { "check-page": action(readOnly) },
+        name: "check-page",
+        input: { page },
+        callId: "call-" + page,
+        importedSkillRun: true,
+        skillToolScopes: new Map([["check-page", "scope"]]),
+        ...(approved
+          ? {
+              approvedToolCalls: [toolCallCacheKey("check-page", { page })],
+              approvedToolCallAskId: approved,
+            }
+          : {}),
+        onApprovalRequired: (binding) =>
+          createAgentToolApproval({ ...scope, ...binding }),
+        consumeApproval: (binding) =>
+          consumeAgentToolApproval({
+            ...scope,
+            ...binding,
+            approveSkillRead: true,
+          }),
+        isToolAlwaysAllowed: (binding) =>
+          isSkillReadApproved({ ...scope, ...binding }),
+      });
+    expect((await invoke("one", true)).status).toBe("approval_required");
+    const result = await pglite.query<{ id: string }>(
+      "SELECT id FROM agent_tool_approvals WHERE tool_name = 'check-page'",
+    );
+    const approval = result.rows[0];
+    if (!approval) throw new Error("Expected a pending read approval");
+    expect((await invoke("one", true, approval.id)).status).toBe("completed");
+    expect((await invoke("two", true)).status).toBe("completed");
+    expect((await invoke("three", false)).status).toBe("approval_required");
+    expect(run).toHaveBeenCalledTimes(2);
+  });
+  it.each([true, false])(
+    "asks before an unlisted write even with a saved approval (normally asks: %s)",
+    async (needsApproval) => {
+      const run = vi.fn(async () => ({ ok: true }));
+      const always = vi.fn(async () => true);
+      const action = defineAction({
+        description: "Make a change.",
+        schema: z.object({}),
+        readOnly: false,
+        needsApproval,
+        run,
+      }) as unknown as ActionEntry;
+      const result = await executeAgentToolCall({
+        ...scope,
+        actions: { "make-change": action },
+        name: "make-change",
+        input: {},
+        callId: "write",
+        importedSkillRun: true,
+        skillToolScopes: new Map(),
+        isToolAlwaysAllowed: always,
+      });
+      expect(result.status).toBe("approval_required");
+      expect(always).not.toHaveBeenCalled();
+      expect(run).not.toHaveBeenCalled();
+    },
+  );
+  const read = {
+    ...call,
+    toolName: "read-page",
+    approvalKey: "read-page:{}",
+    argumentsHash: "args",
+    skillReadScope: "scope",
+    toolRevision: "first",
+  };
+  it("allows further reads only within the confirmed person, skill, tool and turn", async () => {
+    const approvalId = await createAgentToolApproval(read);
+    expect(await isSkillReadApproved(read)).toBe(false);
+    expect(
+      await consumeAgentToolApproval({
+        ...read,
+        approvalId,
+        approveSkillRead: true,
+      }),
+    ).toBe(true);
+    expect(
+      await isSkillReadApproved({ ...read, argumentsHash: "different" }),
+    ).toBe(true);
+    for (const changed of [
+      { ownerEmail: "other@example.com" },
+      { orgId: null },
+      { threadId: "other" },
+      { turnId: "next" },
+      { toolName: "other" },
+      { toolRevision: "second" },
+      { skillReadScope: "edited" },
+    ]) {
+      expect(await isSkillReadApproved({ ...read, ...changed })).toBe(false);
+    }
+    expect(await isAgentToolAlwaysAllowed(read)).toBe(false);
+  });
+  it("keeps ordinary approvals, changed offers and unrequested tools single use", async () => {
+    for (const [offered, requested] of [
+      ["scope", false],
+      ["changed", true],
+      [undefined, true],
+    ] as const) {
+      const approvalId = await createAgentToolApproval({
+        ...read,
+        skillReadScope: offered,
+      });
+      expect(
+        await consumeAgentToolApproval({
+          ...read,
+          approvalId,
+          approveSkillRead: requested,
+        }),
+      ).toBe(true);
+      expect(await isSkillReadApproved(read)).toBe(false);
+      expect(
+        await consumeAgentToolApproval({
+          ...read,
+          approvalId,
+          approveSkillRead: true,
+        }),
+      ).toBe(false);
+    }
   });
 });

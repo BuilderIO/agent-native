@@ -46,6 +46,7 @@ export interface SkillChoiceCount {
 
 export interface SkillChoiceCounts {
   members: number;
+  uses?: Record<string, number>;
   /** By `skillChoiceKey`; organization and Dispatch skills only. */
   counts: Record<string, SkillChoiceCount>;
 }

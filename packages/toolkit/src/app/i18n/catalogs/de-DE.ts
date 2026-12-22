@@ -96,6 +96,10 @@ const messages: ToolkitAgentChatTranslation = {
   "approval.alwaysAllow": "Immer erlauben",
   "approval.alwaysAllowHint":
     "Diesen exakten Befehl genehmigen und immer erlauben",
+  "approval.skillRead":
+    "Lesezugriffe mit {{tool}} für diesen Durchlauf erlauben",
+  "approval.skillReadHint":
+    "Dieser Skill kann bis zum Ende des Durchlaufs weitere Daten mit diesem Tool lesen.",
   "approval.alwaysAllowAction": "Diese Aktion immer erlauben",
   "approval.alwaysAllowActionHint":
     "Genehmigen und diese Aktion immer erlauben",
@@ -3261,6 +3265,12 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsResources.skills.import.connectGithub": "GitHub verbinden",
   "settingsResources.skills.flagged_one": "{{count}} Hinweis",
   "settingsResources.skills.flagged_other": "{{count}} Hinweise",
+  "settingsResources.skills.yourUses":
+    "Deine Nutzungen in den letzten 30 Tagen · {{uses}}",
+  "settingsResources.skills.orgUses":
+    "Nutzungen in der Organisation in den letzten 30 Tagen · {{uses}}",
+  "settingsResources.skills.toolRequest":
+    "Dieser Skill möchte {{tools}} ohne Rückfrage verwenden. Beim Hinzufügen bleiben deine Freigaben unverändert.",
   "settingsResources.skills.flaggedHint":
     "Beim Hinzufügen markiert. Prüfe diese Zeilen, bevor du dich auf den Skill verlässt.",
   "settingsResources.skills.offFor_one": "Aus für {{off}} von {{count}} Person",

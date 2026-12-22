@@ -97,6 +97,9 @@ const messages: ToolkitAgentChatTranslation = {
   "approvals.askLabel": "Preguntar antes de ejecutar {{action}}",
   "approval.alwaysAllow": "Permitir siempre",
   "approval.alwaysAllowHint": "Aprobar y permitir siempre este comando exacto",
+  "approval.skillRead": "Permitir lecturas con {{tool}} en esta ejecución",
+  "approval.skillReadHint":
+    "La habilidad podrá leer otros datos con esta herramienta hasta que termine la ejecución.",
   "approval.alwaysAllowAction": "Permitir siempre esta acción",
   "approval.alwaysAllowActionHint": "Aprobar y permitir siempre esta acción",
   "approval.approve": "Aprobar",
@@ -3290,6 +3293,12 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsResources.skills.flagged_one": "{{count}} aviso",
   "settingsResources.skills.flagged_many": "{{count}} avisos",
   "settingsResources.skills.flagged_other": "{{count}} avisos",
+  "settingsResources.skills.yourUses":
+    "Tus usos en los últimos 30 días · {{uses}}",
+  "settingsResources.skills.orgUses":
+    "Usos de la organización en los últimos 30 días · {{uses}}",
+  "settingsResources.skills.toolRequest":
+    "Esta habilidad solicita usar {{tools}} sin preguntar. Al añadirla, se mantienen tus ajustes de aprobación.",
   "settingsResources.skills.flaggedHint":
     "Marcada al añadirla. Revisa estas líneas antes de confiar en ella.",
   "settingsResources.skills.offFor_one":
