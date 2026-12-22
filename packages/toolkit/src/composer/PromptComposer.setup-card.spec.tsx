@@ -247,10 +247,13 @@ describe("PromptComposer with no AI connected", () => {
     });
 
     expect(fetchReadiness).toHaveBeenCalledOnce();
-    expect(
-      container.querySelector('[data-notice="provider-status-unavailable"]')
-        ?.textContent,
-    ).toContain("agentChat.setup.providerStatusUnavailable");
+    const readinessNotice = container.querySelector<HTMLElement>(
+      '[data-notice="provider-status-unavailable"]',
+    );
+    expect(readinessNotice).not.toBeNull();
+    expect(readinessNotice?.textContent).toContain(
+      "agentChat.setup.providerStatusUnavailable",
+    );
     expect(modelListNotice()).toBeNull();
   });
 
