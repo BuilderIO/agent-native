@@ -54,7 +54,7 @@ export const recommendations: Record<string, string> = {
   figma:
     "Choose FigCraft for a self-contained design where **button styles** should update without overwriting custom labels. Keep Figma if one library update needs to reach designers across many files.",
   photoshop:
-    "Keep reusable mockups in Photoshop if one Smart Object update needs to reach several designs. For simpler edits, try PhotoCraft on a copy. Photoshop **reopened all 26 PSDs** after we added a blank layer in PhotoCraft.",
+    "For a layered poster you deliver as a PNG, we’d try **PhotoCraft** first. For a series of graphics you revise yourself on a Mac, keep a **Compositor** project for each version. If a client needs to swap a logo across a set of mockups, keep the Smart Objects in **Photoshop**.",
   "google-photos":
     "Try Immich to browse an archive on **Linux x64** and run your own server for phone uploads. Keep Google Photos if you want automatic backup without maintaining a server.",
   miro: "Use Excalidraw to sketch a flow together or Mermaid to keep its source alongside your code. Keep Miro if your workshop ends with a **timed vote and automatic tally**.",

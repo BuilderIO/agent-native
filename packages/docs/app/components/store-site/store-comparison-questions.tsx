@@ -296,10 +296,10 @@ export const questions: Partial<Record<string, Question[]>> = {
       "#matrix",
     ],
     [
-      "Can I compare a 32-bit PSD with the original export?",
-      "**Three 32-bit files needed tone mapping** before we could compare them. We also set aside one artboard because its dimensions changed. That left 22 of the 26 files for our pixel comparison.",
-      "See which exports matched",
-      "#file-compatibility",
+      "Can I keep editing a Compositor headline in Photoshop?",
+      "**Save the .comp project for future revisions.** Compositor exports type as pixels in a PSD. If someone on your team needs to rewrite the headline in Photoshop, keep a Photoshop version with an editable text layer.",
+      "See the Compositor review",
+      "/apps/reviews/compositor/",
     ],
     [
       "Why does my PSD look different if all the layers are still there?",

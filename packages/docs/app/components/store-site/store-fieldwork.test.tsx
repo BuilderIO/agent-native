@@ -236,12 +236,22 @@ it.each([
 ])("shows only the timed pair in the $slug chart", ({ slug, apps, times }) => {
   const data = storeFieldwork("en-US", slug);
   assert.isDefined(data?.trial);
-  expect(trialNames(data)).toEqual(apps);
-  expect(matchedTasks(apps, data.trial).map((row) => row.values)).toEqual(
+  // oracle-change: Small-image shortcuts are a secondary diagnostic below the native large PSD trial.
+  const trial =
+    slug === "photoshop"
+      ? data.additionalTrials?.find((t) =>
+          t.runs.some((r) =>
+            r.tasks.some((task) => task.task === "Duplicate a layer"),
+          ),
+        )
+      : data.trial;
+  assert.isDefined(trial);
+  expect(trialNames({ trial })).toEqual(apps);
+  expect(matchedTasks(apps, trial).map((row) => row.values)).toEqual(
     times.map((row) => row.map((v) => expect.closeTo(v, 3))),
   );
-  expect(speedRatios(apps, data.trial)).toEqual([null, null]);
-  for (const run of data.trial.runs)
+  expect(speedRatios(apps, trial)).toEqual([null, null]);
+  for (const run of trial.runs)
     expect(run.tasks.map(({ ms }) => ms.length)).toEqual([6, 6]);
 });
 
@@ -860,3 +870,45 @@ it.each([
       expect(run.tasks.map((task) => task.ms.length)).toEqual(counts);
   },
 );
+
+it("uses the same PSD import and PNG write observations for all three native editors", () => {
+  const trial = storeFieldwork("en-US", "photoshop")?.trial;
+  assert.isDefined(trial);
+  const apps = trialNames({ trial });
+  expect(apps).toEqual(["Photoshop", "PhotoCraft", "Compositor"]);
+  const rows = matchedTasks(apps, trial);
+  expect(rows.map((row) => row.task)).toEqual([
+    "Open a 340 MB PSD",
+    "Write PNG after Save",
+  ]);
+  expect(rows.map((row) => row.values)).toEqual(
+    [
+      [378.908, 418.804, 1209.352],
+      [215.449, 400.59, 407.583],
+    ].map((r) => r.map((v) => expect.closeTo(v, 3))),
+  );
+  expect(speedRatios(apps, trial)).toEqual([null, null, null]);
+});
+
+it("keeps launch and the excluded saves separate from the three-editor study", () => {
+  const extra = storeFieldwork("en-US", "photoshop")?.additionalTrials ?? [];
+  const launch = extra.find(
+    (t) => t.runs[0]?.tasks[0]?.task === "Launch to Open dialog",
+  );
+  assert.isDefined(launch);
+  expect(launch.unranked).toBe(true);
+  expect(matchedTasks(["Photoshop", "PhotoCraft"], launch)[0]?.values).toEqual([
+    3898.734, 1000.68,
+  ]);
+  const save = extra.find(
+    (t) => t.runs[0]?.tasks[0]?.task === "Save a layered PSD",
+  );
+  assert.isDefined(save);
+  expect(save.runs[0]?.tasks[0]?.attempts).toBe(5);
+  expect(
+    matchedTasks(["Photoshop", "PhotoCraft"], save).map((r) => r.values),
+  ).toEqual([
+    [820.844, 755.542],
+    [129.212, 132.261],
+  ]);
+});

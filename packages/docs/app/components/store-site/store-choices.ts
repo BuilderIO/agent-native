@@ -21,8 +21,8 @@ const choices: Partial<Record<string, EditorChoice>> = {
       width: 1560,
       height: 1020,
     },
-    title: "PhotoCraft vs. Photoshop", // i18n-ignore: English editorial edition only.
-    lead: "PhotoCraft is a free, open-source alternative to Photoshop. It opened **all 26 PSDs**. Of 22 comparable exports, **12 matched exactly** and five more were within 8 levels per color channel. For an editable handoff, check fonts and Smart Objects before you switch.",
+    title: "Two free Photoshop alternatives for layered images", // i18n-ignore: English editorial edition only.
+    lead: "We’d start with **PhotoCraft** for masks and simple composites and **Compositor** for graphics you’ll revise on a Mac. The deciding question is who makes the next edit. Both can deliver a finished image. Send the same work back as a layered Photoshop file and the differences matter.",
     prompt:
       "When I export a JPEG, warn me if I’ve left a layer named Proof visible.",
     columns: ["PhotoCraft", "Photoshop"],

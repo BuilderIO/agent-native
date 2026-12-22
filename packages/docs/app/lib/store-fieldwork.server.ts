@@ -6004,55 +6004,188 @@ const reports: Partial<Record<string, Report>> = {
   },
   photoshop: {
     trial: {
-      timing: { kind: "diagnostic", apps: ["Photoshop", "Compositor"] },
-      metric: "Duplicating a layer and undoing the copy",
+      timing: {
+        kind: "diagnostic",
+        apps: ["Photoshop", "PhotoCraft", "Compositor"],
+      },
+      metric: "Opening a 340 MB PSD and writing a full-size PNG",
       scope:
-        "Photoshop updated the Layers panel sooner in all six rounds of both tasks. We measured only these two shortcuts on a small PNG. PhotoCraft was outside this comparison, so the results do not affect the grades.",
+        "Photoshop and PhotoCraft displayed the image in about four tenths of a second. Compositor took about 1.2 seconds and needed File → Import. All three wrote identical pixels, though Photoshop produced the smallest PNG and finished sooner after we clicked Save.",
       summary:
-        "We opened the same 512 × 512 image at 100% in both Mac apps. Command-J added a selected copy above the original. In a separate test, Command-Z removed the copy and selected the original again.",
+        "We used an uncompressed 4096 × 3072 PSD with eight full-size raster layers. One opaque layer hides the others. Compositor listed all eight by name. We verified every exported PNG against the original composite. The file tests throughput on simple artwork, with no editable type or effects.",
       method:
-        "December 21, 2026 · M4 Max · Photoshop 28.1.0 and Compositor 1.9.5 (91). We alternated the starting app after warmup and timed each shortcut through the second consecutive screenshot showing the expected layers and selection. Times include display and screen capture delays.",
-      source: "visual/layers.md",
+        "December 22, 2026 · M4 Max, 48 GB, macOS 27.2. Open ran from Return to two matching canvas captures with each app already running. PhotoCraft 0.24.6 went first at 33.3% zoom, then Photoshop 28.1.0 at 50% and Compositor 1.9.5 at 56.9%. For PNG we timed the last confirmation through the last file change, using Quick Export in Photoshop, Save As in PhotoCraft and Export in Compositor, in that order. Preparation before Save and compression settings can differ. Warm caches, fixed order, different zoom levels and scratch space warnings in the first two editors limit the comparison. We left these timings ungraded.",
+      source: "visual/large-psd.md",
       runs: [
         {
           app: "Photoshop",
           tasks: [
             {
-              task: "Duplicate the layer",
-              ms: [
-                53.765709, 50.522, 52.078084, 41.145916, 38.164625, 44.615833,
-              ],
+              task: "Open a 340 MB PSD",
+              ms: [447.897, 349.963, 368.251, 389.565],
             },
+            { task: "Write PNG after Save", ms: [220.074, 205.562, 215.449] },
+          ],
+        },
+        {
+          app: "PhotoCraft",
+          tasks: [
             {
-              task: "Undo the duplication",
-              ms: [
-                49.881417, 47.545417, 52.701292, 53.168708, 44.938666, 57.79325,
-              ],
+              task: "Open a 340 MB PSD",
+              ms: [477.861, 449.149, 364.988, 388.458],
             },
+            { task: "Write PNG after Save", ms: [397.569, 400.59, 406.569] },
           ],
         },
         {
           app: "Compositor",
           tasks: [
+            { task: "Open a 340 MB PSD", ms: [1588.869, 1187.592, 1209.352] },
             {
-              task: "Duplicate the layer",
-              ms: [
-                133.89375, 146.941291, 133.373416, 136.673125, 133.65075,
-                129.669375,
-              ],
-            },
-            {
-              task: "Undo the duplication",
-              ms: [
-                117.8255, 141.305375, 131.762042, 127.832041, 117.022959,
-                123.500416,
-              ],
+              task: "Write PNG after Save",
+              ms: [388.884, 407.583, 412.153],
+              attempts: 4,
             },
           ],
         },
       ],
       images: [],
     },
+    additionalTrials: [
+      {
+        timing: { kind: "diagnostic", apps: ["Photoshop", "PhotoCraft"] },
+        metric: "Saving a layered PSD and repeating a blur",
+        scope:
+          "PhotoCraft finished writing the layered copy about 65 ms sooner at the median. All eight layers matched the originals in every saved file. The two editors were too close to call on Gaussian blur.",
+        summary:
+          "Save As used the original 340 MB PSD. Photoshop’s Maximize Compatibility option was on. PhotoCraft used PSD Document. For the filter we used a flat 4096 × 3072 PNG of the same artwork. Repeating the filter avoids timing a preview the editor already drew.",
+        method:
+          "December 22, 2026 · M4 Max · Photoshop 28.1.0 and PhotoCraft 0.24.6. We measured from the last confirmation to the last observed file change, then checked stability for 1.8 seconds. Photoshop went first. We excluded two Photoshop saves with paging. Before every blur we undid the previous pass and checked the clean canvas. The repeat shortcut started the clock. Two matching captures of each editor’s own blurred reference stopped it. The filters may produce different pixels.",
+        source: "visual/large-psd.md#saving-a-layered-copy",
+        runs: [
+          {
+            app: "Photoshop",
+            tasks: [
+              {
+                task: "Save a layered PSD",
+                ms: [797.591, 820.844, 830.749],
+                attempts: 5,
+              },
+              {
+                task: "Repeat a 20 px Gaussian blur",
+                ms: [129.212, 133.128, 116.136],
+              },
+            ],
+          },
+          {
+            app: "PhotoCraft",
+            tasks: [
+              { task: "Save a layered PSD", ms: [575.836, 787.62, 755.542] },
+              {
+                task: "Repeat a 20 px Gaussian blur",
+                ms: [151.382, 130.274, 132.261],
+              },
+            ],
+          },
+        ],
+        images: [],
+      },
+      {
+        timing: {
+          kind: "diagnostic",
+          apps: ["Photoshop", "PhotoCraft", "Compositor"],
+        },
+        metric: "How soon could we open a file after launch?",
+        scope:
+          "PhotoCraft and Compositor reached the Open dialog in just over a second. Photoshop took about four seconds, including a low scratch space warning on every launch. We’d clear space and retest before treating that gap as typical.",
+        summary:
+          "Each app started from a fresh process with the system cache warm. Photoshop and PhotoCraft alternated first position in three pairs. Compositor ran afterward. Photoshop’s first run took almost 12 seconds. Its other two took under four.",
+        method:
+          "December 22, 2026 · M4 Max, 48 GB, macOS 27.2. We launched without a file, waited for the editor window, pressed Command-O and stopped when its Open panel appeared. We verified the panel 280 ms later. PhotoCraft 0.24.6 and Compositor 1.9.5 used private profiles. Photoshop 28.1.0 used its installed profile. The clock kept running while we automatically dismissed the scratch warning. First-time setup was excluded.",
+        source: "visual/large-psd.md#launching-the-editor",
+        runs: [
+          {
+            app: "Photoshop",
+            tasks: [
+              {
+                task: "Launch to Open dialog",
+                ms: [11663.751, 3466.683, 3898.734],
+              },
+            ],
+          },
+          {
+            app: "PhotoCraft",
+            tasks: [
+              {
+                task: "Launch to Open dialog",
+                ms: [1000.68, 1113.656, 967.602],
+              },
+            ],
+          },
+          {
+            app: "Compositor",
+            tasks: [
+              {
+                task: "Launch to Open dialog",
+                ms: [1292.458, 1048.071, 1193.09],
+              },
+            ],
+          },
+        ],
+        images: [],
+      },
+      {
+        timing: { kind: "diagnostic", apps: ["Photoshop", "Compositor"] },
+        metric: "Duplicating a layer and undoing the copy",
+        scope:
+          "Photoshop updated the Layers panel sooner in all six rounds of both tasks. We measured only these two shortcuts on a small PNG. These shortcuts say little about editing a large project.",
+        summary:
+          "We opened the same 512 × 512 image at 100% in both Mac apps. Command-J added a selected copy above the original. In a separate test, Command-Z removed the copy and selected the original again.",
+        method:
+          "December 21, 2026 · M4 Max · Photoshop 28.1.0 and Compositor 1.9.5 (91). We alternated the starting app after warmup and timed each shortcut through the second consecutive screenshot showing the expected layers and selection. Times include display and screen capture delays.",
+        source: "visual/layers.md",
+        runs: [
+          {
+            app: "Photoshop",
+            tasks: [
+              {
+                task: "Duplicate a layer",
+                ms: [
+                  53.765709, 50.522, 52.078084, 41.145916, 38.164625, 44.615833,
+                ],
+              },
+              {
+                task: "Undo the duplication",
+                ms: [
+                  49.881417, 47.545417, 52.701292, 53.168708, 44.938666,
+                  57.79325,
+                ],
+              },
+            ],
+          },
+          {
+            app: "Compositor",
+            tasks: [
+              {
+                task: "Duplicate a layer",
+                ms: [
+                  133.89375, 146.941291, 133.373416, 136.673125, 133.65075,
+                  129.669375,
+                ],
+              },
+              {
+                task: "Undo the duplication",
+                ms: [
+                  117.8255, 141.305375, 131.762042, 127.832041, 117.022959,
+                  123.500416,
+                ],
+              },
+            ],
+          },
+        ],
+        images: [],
+      },
+    ],
   },
   pixelmator: {
     grid: {

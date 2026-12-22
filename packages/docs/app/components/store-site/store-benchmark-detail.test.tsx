@@ -36,6 +36,7 @@ it("moves each old study and its Markdown mirror to its guide before content neg
         ? "#score-" + id
         : "",
   }));
+  studies.push({ segment: "photocraft", slug: "photoshop", hash: "" });
   studies.push({
     segment: "opencode-vs-t3-code",
     slug: "conductor",
@@ -44,8 +45,11 @@ it("moves each old study and its Markdown mirror to its guide before content neg
   for (const { segment, slug, hash } of studies) {
     for (const suffix of ["/", "", ".md"]) {
       const from = "/oss-benchmarks/" + segment + suffix;
-      const to =
-        "/apps/alternatives/" + slug + (suffix === ".md" ? ".md" : "/" + hash);
+      const to = ["compositor", "photocraft"].includes(segment)
+        ? "/apps/reviews/" + segment + (suffix === ".md" ? ".md" : "/")
+        : "/apps/alternatives/" +
+          slug +
+          (suffix === ".md" ? ".md" : "/" + hash);
       expect(nitro.routeRules[from]).toEqual({ redirect: { to, status: 301 } });
       const response = read(from);
       if (!(response instanceof Response))

@@ -70,6 +70,11 @@ import {
   labels,
 } from "../components/store-site/store-photo-report-data";
 import { recommendations } from "../components/store-site/store-recommendations";
+import {
+  reviewFor,
+  reviews,
+  reviewCopy,
+} from "../components/store-site/store-review-data";
 import { benchmarkFields } from "../components/store-site/store-scoring";
 import {
   comparisonTrial,
@@ -283,7 +288,8 @@ export function buildAlternativesPages(
       const reference = slug ? interfaceReferences[slug] : undefined;
       const desktop = slug && desktopSuites[slug];
       const tracker = slug ? additionalFeatures[slug] : undefined;
-      const comparison = choice ?? reading?.comparison;
+      const comparison =
+        slug === "photoshop" ? undefined : (choice ?? reading?.comparison);
       const capture = (label: string, src: string) =>
         link(label, new URL(src, url(path)).href);
       const finding = slug && compatibility[slug];
@@ -297,6 +303,16 @@ export function buildAlternativesPages(
           "",
           description,
           "",
+          ...(slug === "photoshop"
+            ? [
+                ...reviews.map(
+                  (review) =>
+                    link(review.name, url(review.path)) + " · " + review.reason,
+                ),
+                reviewCopy.keep,
+                "",
+              ]
+            : []),
           ...(slug
             ? [
                 "## Benchmark scores",
@@ -305,7 +321,15 @@ export function buildAlternativesPages(
                   const { score, values, project, compatibility } =
                     guideScore(row);
                   return [
-                    "### " + link(row.app, url("/apps/store/" + row.id + "/")),
+                    "### " +
+                      link(
+                        row.app,
+                        url(
+                          (slug === "photoshop"
+                            ? reviewFor(row.id)?.path
+                            : undefined) ?? "/apps/store/" + row.id + "/",
+                        ),
+                      ),
                     "",
                     ...[score, ...values].map((value, i) => {
                       const label =

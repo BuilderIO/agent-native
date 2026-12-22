@@ -16,6 +16,7 @@ const copy = {
   scored: "reports scored",
   weeks: "of 12 weeks active",
   tasks: "tasks measured",
+  median: "median",
   task: "task measured",
   missing: "No matched tests",
   unavailable: "Insufficient data",
@@ -33,9 +34,11 @@ const grades = {
 
 export function GuideScores({
   rows,
+  showName = false,
   fieldwork,
 }: {
   rows: RankingRows;
+  showName?: boolean;
   fieldwork?: Fieldwork | undefined;
 }) {
   return (
@@ -64,11 +67,17 @@ export function GuideScores({
         const hrefs = [
           "scoring",
           "matrix",
-          compatibility ? files : "scoring",
+          compatibility || (row.slug === "photoshop" && row.id === "compositor")
+            ? files
+            : "scoring",
           tasks || row.performance !== null ? "performance" : "scoring",
           "development",
           "reports",
         ];
+        const observation =
+          row.slug === "photoshop" && row.performance === null
+            ? row.reading
+            : undefined;
         const details = [
           measured === 4 && row.performance === null
             ? copy.excludes
@@ -80,12 +89,16 @@ export function GuideScores({
               compatibility.total +
               " · " +
               compatibility.label
-            : copy.untested,
-          tasks
-            ? tasks + " " + (tasks === 1 ? copy.task : copy.tasks)
-            : row.performance !== null
-              ? "2 " + copy.tasks
-              : copy.missing,
+            : row.slug === "photoshop" && row.id === "compositor"
+              ? "23/26 decoded"
+              : copy.untested,
+          observation
+            ? observation.task + " · " + copy.median
+            : tasks
+              ? tasks + " " + (tasks === 1 ? copy.task : copy.tasks)
+              : row.performance !== null
+                ? "2 " + copy.tasks
+                : copy.missing,
           project
             ? project.archived
               ? copy.archived
@@ -100,7 +113,7 @@ export function GuideScores({
             aria-label={row.app + " · " + copy.overall}
             className="scroll-mt-32 py-5"
           >
-            {rows.length > 1 && (
+            {(showName || rows.length > 1) && (
               <h2 className="mt-0 mb-3 text-lg font-medium">{row.app}</h2>
             )}
             <div className="grid gap-y-1 sm:grid-cols-3 sm:gap-5 xl:grid-cols-6">
@@ -141,7 +154,9 @@ export function GuideScores({
                         </>
                       ) : (
                         <span className="text-base leading-8 font-normal text-[var(--b-text-secondary)] sm:text-lg">
-                          {copy.unscored}
+                          {i === 3 && observation
+                            ? observation.time
+                            : copy.unscored}
                         </span>
                       )}
                     </span>

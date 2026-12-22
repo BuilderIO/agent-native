@@ -315,11 +315,11 @@ export const sampleFindings = {
   boards:
     "Miro, Excalidraw and Mermaid each restored the diagram’s original position in all six trials. Zooming in and back out restored the original size in all three editors.",
   photo:
-    "PhotoCraft and Photoshop both saved the inverted layer in the 145 MiB mountain photo. Their PNGs differed by at most two levels per color channel.",
+    "PhotoCraft’s web editor and Photoshop both saved the inverted layer in the 145 MiB mountain photo. Their PNGs differed by at most two levels per color channel.",
   poster:
-    "Both editors opened the five layers of the Riviera poster. The title is an image, so changing the wording means replacing the lettering.",
+    "PhotoCraft’s web editor and Photoshop opened the five layers of the Riviera poster. The title is an image, so changing the wording means replacing the lettering.",
   decoder:
-    "Compositor’s standalone PSD reader decoded 23 of 26 files. It rejected all three 32-bit files. We didn’t test display or editing in the app.",
+    "Compositor’s standalone PSD reader decoded 23 of 26 files. It rejected all three 32-bit files. That check stopped before displaying the files. We tested the Mac app separately with a 340 MB PSD.",
   figcraft:
     "The FigCraft browser editor couldn’t open the 85.7 MB Nuxt UI design kit.",
   pencil:

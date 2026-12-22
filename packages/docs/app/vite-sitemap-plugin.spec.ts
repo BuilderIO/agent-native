@@ -69,7 +69,12 @@ describe("docs agent web generation", () => {
     }
     for (const { id, slug, app, performance } of benchmarkRows()) {
       const path = "/apps/alternatives/" + slug + "/";
-      expect(index).toContain("(" + path + "#score-" + id + ")");
+      // oracle-change: Reviews are the one destination for the matching editorial and data.
+      const destination =
+        slug === "photoshop"
+          ? "/apps/reviews/" + id + "/"
+          : path + "#score-" + id;
+      expect(index).toContain("(" + destination + ")");
       const scores = byPath
         .get(path)
         ?.markdown?.split("### [" + app + "](")[1]
@@ -78,6 +83,11 @@ describe("docs agent web generation", () => {
       expect(scores?.includes("- Performance · Unscored")).toBe(
         performance === null,
       );
+    }
+    for (const editor of ["photocraft", "compositor"]) {
+      const review = byPath.get("/apps/reviews/" + editor + "/")?.markdown;
+      expect(review).toContain("Open a 340 MB PSD");
+      expect(review).toContain("- Overall · ");
     }
     const pilot = "/apps/alternatives/conductor/";
     expect(index).toContain("](" + pilot + "#opencode-vs-t3-code)");
@@ -520,7 +530,7 @@ describe("docs agent web generation", () => {
       );
       // oracle-change: The English Photoshop guide now compares both editors by name.
       expect(read("llms.txt")).toContain(
-        "[PhotoCraft vs. Photoshop](https://www.agent-native.com/apps/alternatives/photoshop/)",
+        "[Two free Photoshop alternatives for layered images](https://www.agent-native.com/apps/alternatives/photoshop/)",
       );
       expect(read("llms-full.txt")).toContain(
         "[PhotoCraft](https://www.agent-native.com/fr-fr/apps/store/photocraft/)",

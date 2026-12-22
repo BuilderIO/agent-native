@@ -343,11 +343,6 @@ export function FieldFeedback({
       >
         {copy.heading}
       </h2>
-      {hasSupport && (
-        <p className="my-4 lg:max-w-[75%] text-[var(--b-text-secondary)]">
-          {copy.context}
-        </p>
-      )}
       <div className="mt-5 grid gap-7 md:grid-cols-2">
         {feedback.map(({ name, href, sources, takeaway }) => (
           <article
@@ -363,16 +358,24 @@ export function FieldFeedback({
                 }
               />
             </h3>
-            <PooledBreakdown sources={sources} />
             <p className="leading-relaxed text-[var(--b-text-secondary)]">
               <Highlights text={takeaway} />
             </p>
-            <a href={href} className="text-sm underline underline-offset-4">
+            <PooledBreakdown sources={sources} />
+            <a
+              href={href}
+              className="mt-3 inline-block text-sm underline underline-offset-4"
+            >
               {copy.evidence}
             </a>
           </article>
         ))}
       </div>
+      {hasSupport && (
+        <p className="my-4 text-sm lg:max-w-[75%] text-[var(--b-text-secondary)]">
+          {copy.context}
+        </p>
+      )}
       <DataDate section="sentiment" />
     </section>
   );

@@ -1,0 +1,93 @@
+import { AgentNativeI18nProvider } from "@agent-native/core/client/i18n";
+import { renderToStaticMarkup } from "react-dom/server";
+import { MemoryRouter } from "react-router";
+import { assert, expect, it } from "vitest";
+
+import { docsI18nCatalog } from "../../i18n";
+import { buildReviewPages } from "../../lib/store-review.server";
+import { loader } from "../../routes/apps.reviews.$slug";
+import { matchedTasks } from "./store-fieldwork";
+import { StoreReview } from "./store-review";
+import { reviews } from "./store-review-data";
+
+it.each(reviews)(
+  "keeps $name scores, edition and evidence together",
+  (review) => {
+    const report = loader({
+      params: { slug: review.id },
+      request: new Request("https://www.agent-native.com" + review.path),
+    });
+    assert("score" in report);
+    expect(report.grid.apps).toEqual([review.name, "Photoshop"]);
+    expect(
+      report.grid.rows.every(
+        (row) => row.values.length === 2 && row.sources.length === 2,
+      ),
+    ).toBe(true);
+    expect(
+      report.trials.every((t) => t.runs.some((run) => run.app === review.name)),
+    ).toBe(true);
+    const html = renderToStaticMarkup(
+      <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
+        <MemoryRouter initialEntries={[review.path]}>
+          <StoreReview {...report} />
+        </MemoryRouter>
+      </AgentNativeI18nProvider>,
+    );
+    const anchors = [...html.matchAll(/ id="(score-[^"]+)"/g)].map((m) => m[1]);
+    expect(anchors).toEqual(["score-" + review.id]);
+    for (const id of [
+      "matrix",
+      "reports",
+      "development",
+      "scoring",
+      "prices",
+      "performance",
+      "file-compatibility",
+    ])
+      expect(html).toContain('id="' + id + '"');
+    expect(html).toContain('href="/download/#store=app/' + review.id + '"');
+    expect(html).toContain(review.headline);
+    expect(html).toContain(review.edition);
+    expect(html).toContain(review.speed);
+    for (const match of html.matchAll(/href="#([^"]+)"/g))
+      expect(html).toContain('id="' + match[1] + '"');
+    const csv = decodeURIComponent(
+      html.split("data:text/csv;charset=utf-8,")[1]?.split('"')[0] ?? "",
+    );
+    expect(csv).toContain(review.name);
+    expect(csv).not.toContain(
+      review.id === "photocraft" ? "Compositor" : "PhotoCraft",
+    );
+    expect(html).toContain("Mods let you add features");
+    const md = buildReviewPages().find((r) => r.path === review.path)?.markdown;
+    expect(md).toContain(review.result);
+    expect(md).not.toContain("undefined");
+    const photo = review.id === "photocraft";
+    expect(html.includes("Duplicate a layer")).toBe(!photo);
+    expect(html.includes("Save a layered PSD")).toBe(photo);
+    expect(html).not.toContain("Median read");
+    const trial = report.trials[0];
+    assert(trial);
+    expect(
+      matchedTasks(
+        trial.runs.map((run) => run.app),
+        trial,
+      )[0],
+    ).toEqual({
+      task: "Open a 340 MB PSD",
+      values: [
+        expect.closeTo(378.908, 3),
+        expect.closeTo(photo ? 418.804 : 1209.352, 3),
+      ],
+    });
+  },
+);
+it("does not route unknown apps to a default review", () => {
+  const result = loader({
+    params: { slug: "unknown" },
+    request: new Request("https://www.agent-native.com/apps/reviews/unknown/"),
+  });
+  assert("init" in result);
+  expect(result.init?.status).toBe(404);
+});

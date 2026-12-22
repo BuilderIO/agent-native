@@ -10,7 +10,7 @@ const studies: [string, string, string?][] = [
   ["figcraft", "figma", "figcraft"],
   ["openpencil", "figma", "openpencil"],
   ["photoshop", "photoshop"],
-  ["compositor", "photoshop", "compositor"],
+
   ["excalidraw", "miro", "excalidraw"],
   ["mermaid", "miro", "mermaid"],
   ["vs-code-oss", "vs-code", "code-server"],
@@ -40,4 +40,6 @@ for (const [segment, slug, app] of studies) {
     app ? "#score-" + app : "",
   );
 }
+moved("compositor", "/apps/reviews/compositor/");
+moved("photocraft", "/apps/reviews/photocraft/");
 moved("opencode-vs-t3-code", codingStudy.path, codingStudy.hash);

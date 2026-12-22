@@ -61,7 +61,7 @@ it.each([390, 1440])(
       [
         /^PhotoCraft · /,
         /^PhotoCraft, Adobe Photoshop, Score /,
-        "/apps/alternatives/photoshop/#score-photocraft",
+        "/apps/reviews/photocraft/",
       ],
       [
         /^FigCraft · /,
@@ -186,11 +186,11 @@ it("updates the ranking without inventing scores for apps with no weighted evide
   const readings: Record<string, { task: string; time: string }> = {
     wordcraft: { task: "Save the edited DOCX", time: "238.64 ms" },
     openpencil: { task: "Move the rectangle 10 units right", time: "55.22 ms" },
-    compositor: { task: "Duplicate the layer", time: "133.77 ms" },
+    photocraft: { task: "Open a 340 MB PSD", time: "418.8 ms" },
+    compositor: { task: "Open a 340 MB PSD", time: "1.21 s" },
   };
   const held = [
     "figcraft",
-    "photocraft",
     "excalidraw",
     "mermaid",
     "code-server",

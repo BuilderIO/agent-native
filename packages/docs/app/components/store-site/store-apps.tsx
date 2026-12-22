@@ -31,6 +31,7 @@ import { StoreActions } from "./store-open";
 import { tint } from "./store-palettes";
 import { StoreDisclaimer } from "./store-parts";
 import { Rail } from "./store-rail";
+import { reviewFor, reviewCopy } from "./store-review-data";
 import { matchesSearch, useModSearch } from "./store-search";
 import { scrollerOf, StoreSectionNav } from "./store-section-nav";
 import { useAppShelves } from "./store-shelf";
@@ -518,6 +519,7 @@ export function AppDetail({ app }: { app: App }) {
   const legacyUrl = !canOpenInDesktop && !template && app.url;
   const appMods = modsForApp(app.id);
   const guides = alternativesForApp(app.id);
+  const review = reviewFor(app.id);
   const comparisonGuide = guides.find(
     (guide) => guide.name === listing?.alternative,
   );
@@ -625,6 +627,15 @@ export function AppDetail({ app }: { app: App }) {
                 )}
               </div>
             </Shelf>
+          )}
+          {review && locale === "en-US" && (
+            <Link
+              to={review.path}
+              className="inline-flex items-center gap-2 self-start font-medium hover:underline underline-offset-4"
+            >
+              {reviewCopy.link}
+              <IconChevronRight size={16} aria-hidden />
+            </Link>
           )}
           <StoreMods appId={app.id} />
           {guides.length > 0 && (

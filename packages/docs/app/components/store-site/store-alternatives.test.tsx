@@ -70,7 +70,11 @@ it("keeps app links and visible switching advice in the generated guides", async
       image.includes('src="/store-preview/samples/lake-photocraft.webp"'),
     );
   expect(hero).toContain('loading="eager"');
-  expect(html).toContain('href="/apps/store/photocraft/"');
+  // oracle-change: A three-way comparison offers both reviews without a single-app hero.
+  expect(html).toContain('href="/apps/reviews/photocraft/"');
+  expect(html).toContain('href="/apps/reviews/compositor/"');
+  expect(html).toContain("Two free Photoshop alternatives");
+  expect(html).toContain("Opening a 340 MB PSD and writing a full-size PNG");
   // oracle-change: Installed visitors can open the app inside the Get dialog.
   expect(html).not.toContain('href="agentnative-app:');
   expect(html).toContain("layered PSD");
@@ -80,7 +84,7 @@ it("keeps app links and visible switching advice in the generated guides", async
   expect(html).toContain('id="matrix"');
   expect(html).toContain('id="matrix-psd-handoff"');
   expect(html).toContain("mod=photocraft-history-wipe");
-  expect(html).toContain("Unverified");
+  expect(html).toContain("Partial");
   expect(html).toContain("Toggle Last State");
   // oracle-change: We also opened Riviera in the official, unmodified web release.
   expect(html).toContain("standard web version of PhotoCraft");
@@ -90,20 +94,20 @@ it("keeps app links and visible switching advice in the generated guides", async
     "support confirmed in testing or from project and extension sources",
   );
   expect(html).toContain("Hands-on");
-  expect(html).toContain("Other alternatives to Adobe Photoshop");
+  expect(html).toContain("Other editors worth considering");
   expect(html).not.toContain("Compositor · Mods");
   expect(html).not.toContain("Work in layers to change one part");
   // oracle-change: Lead with the deliverable and a specific reason to keep Photoshop.
-  expect(html).toContain("keep the master in Photoshop");
+  expect(html).toContain("keep the Photoshop master");
   expect(html).not.toContain("Open source Adobe Photoshop alternative");
   // oracle-change: The actual migration test is now the lead, without generic FAQs.
   // oracle-change: The visible lead highlights key phrases while metadata stays plain.
   expect(page.description).not.toContain("**");
   expect(html.replace(/<\/?strong[^>]*>/g, "")).toContain(page.description);
   expect(html).not.toContain("How can I customize");
-  expect(html).toContain('href="/download/#store=app/photocraft"');
-  // oracle-change: One Get action opens the app-specific setup dialog.
-  expect(html.split('href="/download/#store=app/photocraft"')).toHaveLength(2);
+  expect(html.split('id="score-photocraft"')[0]).not.toContain(
+    'href="/download/#store=app/photocraft"',
+  );
   const pages = buildAlternativesPages(undefined);
   const markdown = pages.find(
     (p) => p.path === "/apps/alternatives/photoshop/",
@@ -111,7 +115,7 @@ it("keeps app links and visible switching advice in the generated guides", async
   for (const output of [html, markdown]) {
     expect(output).toContain("Photoshop updated the Layers panel sooner");
     expect(output).toContain("visual/layers.md");
-    expect(output).toContain("Duplicate the layer");
+    expect(output).toContain("Duplicate a layer");
     expect(output).toContain("Undo the duplication");
     expect(output).not.toContain("These tasks were timed separately.");
   }
@@ -187,9 +191,10 @@ it.each([
     expect(html.indexOf(page.decision.reference.label)).toBeGreaterThan(
       html.indexOf('id="interface"'),
     );
-    expect(html.indexOf('id="differences"')).toBeGreaterThan(
-      html.indexOf('id="matrix"'),
-    );
+    // oracle-change: The three-way comparison follows the matrix with pricing, then links to each review.
+    expect(
+      html.indexOf(slug === "photoshop" ? 'id="prices"' : 'id="differences"'),
+    ).toBeGreaterThan(html.indexOf('id="matrix"'));
     // oracle-change: show the month of the evidence refresh, keeping exact dates in the report.
     expect(html.indexOf("Last updated December 2026")).toBeGreaterThan(
       html.indexOf("</table>"),
@@ -197,13 +202,21 @@ it.each([
     expect(html).not.toContain("Try the sample PSD");
     // oracle-change: Download and deep link are handled in one setup dialog.
     expect(html).not.toContain('href="agentnative-app:');
-    expect(html).toContain('href="/download/#store=app/' + app + '"');
+    expect(html).toContain(
+      slug === "photoshop"
+        ? 'href="/apps/reviews/photocraft/"'
+        : 'href="/download/#store=app/' + app + '"',
+    );
     // oracle-change: Use the editor showing the same file readers can download.
     expect(html).toContain('src="' + page.shot.src);
     for (const content of [html, markdown]) {
       expect(content).toContain(source);
       expect(content).toContain(mod);
-      expect(content).toContain("/download/#store=app/" + app);
+      expect(content).toContain(
+        slug === "photoshop"
+          ? "/apps/reviews/photocraft/"
+          : "/download/#store=app/" + app,
+      );
     }
   },
 );
@@ -272,6 +285,21 @@ it.each([
     expect(html).toContain(
       "/apps/mods/?app=" + page.items[0]?.path.split("/").at(-2),
     );
+    if (slug === "photoshop") {
+      // oracle-change: The PSD handoff section replaces the old two-editor summary.
+      for (const content of [html, markdown]) {
+        assert.isDefined(content);
+        for (const term of [
+          "/apps/reviews/photocraft/",
+          "/apps/reviews/compositor/",
+          "keep the Photoshop master",
+          ...[...choice.voices, ...choice.sources].map(({ url }) => url),
+        ])
+          assert.include(content, term);
+        assert.notInclude(content, "Where they differ");
+      }
+      return;
+    }
     for (const [, left, right] of choice.rows) {
       for (const cell of [left, right]) {
         const parts = cell.split("**");
@@ -349,7 +377,7 @@ it("names guide destinations and keeps app badges off directory links", async ()
     expect(card).toContain("/store-preview/brands/" + guide.slug + ".png");
   }
   expect(html).toContain("FigCraft vs. Figma");
-  expect(html).toContain("PhotoCraft vs. Photoshop");
+  expect(html).toContain("Two free Photoshop alternatives");
 });
 
 it("lets readers compare Miro alternatives before offering either app", async () => {
@@ -533,16 +561,28 @@ it("gives every English comparison a table and sourced questions that start clos
     expect(html).not.toMatch(
       /What we tried|What people reported|At a glance|What did .*? keep in 20 /,
     );
-    const grades = html.match(/aria-label="Feature coverage grade"/g) ?? [];
-    expect(grades.length).toBeGreaterThanOrEqual(2);
-    expect(html.match(/href="#pricing"/g)).toHaveLength(grades.length);
-    // oracle-change: One disclosure serves every product. Named task times can appear on cards.
     const cards =
       html.split('aria-label="Feature grades"')[1]?.split("</section>")[0] ??
       "";
-    expect(cards.match(/<details/g)).toHaveLength(1);
-    expect(cards.match(/href="#customization"/g)).toHaveLength(grades.length);
+    const grades = html.match(/aria-label="Feature coverage grade"/g) ?? [];
+    // oracle-change: The Photoshop guide shows the three prices instead of competing letter grades.
+    const comparison = slug === "photoshop";
+    expect(html).toContain('id="prices"');
+    expect(grades.length).toBeGreaterThanOrEqual(comparison ? 0 : 2);
+    expect(html.match(/href="#pricing"/g) ?? []).toHaveLength(grades.length);
+    expect(cards.match(/<details/g) ?? []).toHaveLength(comparison ? 0 : 1);
+    expect(cards.match(/href="#customization"/g) ?? []).toHaveLength(
+      grades.length,
+    );
     expect(cards).not.toMatch(/href="#interface"|Median time|\d+ screenshots?/);
+    if (comparison) {
+      assert.lengthOf(grades, 0);
+      assert.include(html, "If you keep that plan for Lightroom");
+      assert.include(
+        html,
+        "https://www.adobe.com/products/photoshop/plans.html",
+      );
+    }
     for (const match of html.matchAll(/href="#([^"]+)"/g)) {
       expect(html).toContain('id="' + match[1] + '"');
     }

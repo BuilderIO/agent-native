@@ -73,15 +73,16 @@ export function PooledBreakdown({
 export function sentimentIndex(id: Id) {
   return { id, ...communityScore(communitySample(id).sources) };
 }
-export function CommunityReports({ app }: { app: string }) {
-  const ids = pairs[app];
+export function CommunityReports({ app, only }: { app: string; only?: Id }) {
+  const ids = only ? [only] : pairs[app];
   if (!ids) return null;
   return (
     <>
-      <p className="my-4 max-w-3xl text-[var(--b-text-secondary)]">
-        {article.selection}
-      </p>
-      <div className="grid gap-x-8 gap-y-5 md:grid-cols-2">
+      <div
+        className={
+          only ? "mt-4 max-w-3xl" : "mt-4 grid gap-x-8 gap-y-5 md:grid-cols-2"
+        }
+      >
         {ids.map((id) => {
           const { sources, name, praise, criticism } = communitySample(id);
           return (
@@ -91,14 +92,18 @@ export function CommunityReports({ app }: { app: string }) {
             >
               <h3 className="mt-0 mb-3 flex items-center justify-between gap-2 text-base font-medium">
                 <EditorLabel name={name} />
-                <Grade value={benchmarkFeedback(sources).score} />
+                {(only || app !== "photocraft") && (
+                  <Grade value={benchmarkFeedback(sources).score} />
+                )}
               </h3>
-              <PooledBreakdown sources={sources} />
               {sources.length > 0 && (
                 <p className="mt-3 mb-0 leading-relaxed text-[var(--b-text-secondary)]">
                   <Highlights text={praise + " " + criticism} />
                 </p>
               )}
+              <div className="mt-4">
+                <PooledBreakdown sources={sources} />
+              </div>
               {sources.length > 0 && (
                 <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-[var(--b-text-secondary)]">
                   {sources.map((s) => (
@@ -124,7 +129,12 @@ export function CommunityReports({ app }: { app: string }) {
           );
         })}
       </div>
-      <div className="mt-5 flex flex-wrap justify-between gap-3 text-sm text-[var(--b-text-secondary)]">
+      {!only && (
+        <p className="mt-5 max-w-3xl text-sm text-[var(--b-text-secondary)]">
+          {article.selection}
+        </p>
+      )}
+      <div className="mt-3 flex flex-wrap justify-between gap-3 text-sm text-[var(--b-text-secondary)]">
         <a
           href={directory + "README.md"}
           className="underline underline-offset-4"
@@ -143,6 +153,6 @@ const article = {
   single: " report",
   multiple: " reports",
   selection:
-    "These are selected experiences. A single discussion can shape the results, and support forums attract complaints. Follow each source to see what people tried and when.",
+    "The grade uses sources with at least 40 reports and excludes support threads. The counts include all the reports in our sample.",
   sources: "Methodology and sources",
 };

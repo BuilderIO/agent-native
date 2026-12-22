@@ -31,6 +31,7 @@ import {
   type Status,
   type FeatureGrid,
 } from "./store-photo-report-data";
+import { reviewFor } from "./store-review-data";
 
 const marks = {
   verified: [
@@ -244,11 +245,12 @@ export function FeatureReport({
                   );
                   const pair = slug === "figma" || slug === "photoshop";
                   const href =
-                    pair && i === 2
+                    reviewFor(app?.id)?.path ??
+                    (pair && i === 2
                       ? "/apps/store/" + name.toLowerCase() + "/"
                       : app && !pair && !grid
                         ? "#option-" + app.id
-                        : undefined;
+                        : undefined);
                   const label = <EditorLabel name={name} />;
                   return (
                     <th

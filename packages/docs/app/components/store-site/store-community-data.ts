@@ -23,8 +23,8 @@ const apps: Record<Id, [string, string, string, string]> = {
   compositor: [
     "Compositor",
     "icons/compositor.svg",
-    "We found **only GitHub issues**, which skew toward problems.",
-    "One person liked the speed but struggled with **keyboard shortcuts** on a non-English layout.",
+    "One user expected an edit to affect just the selection and saw the **whole layer change** instead.",
+    "Another liked the speed but struggled with shortcuts on a non-English keyboard. All eight reports came from GitHub issues, so they tell us little about how often these problems occur.",
   ],
   openpencil: [
     "OpenPencil",
@@ -35,8 +35,8 @@ const apps: Record<Id, [string, string, string, string]> = {
   photocraft: [
     "PhotoCraft",
     "icons/photocraft.png",
-    "**Familiar controls** made everyday edits easy.",
-    "Artists reported **brush lag and jagged strokes**.",
+    "People coming from Photoshop liked being able to **work with layers and masks** right away. Some kept PhotoCraft around for quick file conversions.",
+    "Drawing exposed a different side of the editor. Artists described **brush lag and jagged strokes**, and some users had trouble getting a clean cutout with Select Subject.",
   ],
   photoshop: [
     "Photoshop",

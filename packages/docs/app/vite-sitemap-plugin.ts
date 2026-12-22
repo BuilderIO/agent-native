@@ -58,11 +58,13 @@ import {
   buildStorePages,
   buildModPages,
 } from "./components/store-site/store-pages";
+import { reviewFor } from "./components/store-site/store-review-data";
 import enUS from "./i18n/en-US";
 import { LEGAL_POLICY_METADATA } from "./legal-policy-list";
 import { buildAlternativesPages } from "./lib/alternatives-pages.server";
 import { storeMessages } from "./lib/store-messages.server";
 import { benchmarkRows } from "./lib/store-report.server";
+import { buildReviewPages } from "./lib/store-review.server";
 
 export const SITE_URL = "https://www.agent-native.com";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -800,6 +802,7 @@ function titleFromSlug(slug: string): string {
 
 function benchmarkPages() {
   return [
+    ...buildReviewPages(),
     {
       ...benchmarkIndex,
       markdown: [
@@ -809,7 +812,7 @@ function benchmarkPages() {
         "",
         ...benchmarkRows().map(
           ({ app, original, slug, id }) =>
-            `- [${app} vs. ${original}](${alternativesPath}${slug}/#score-${id})`,
+            `- [${app} vs. ${original}](${(slug === "photoshop" ? reviewFor(id)?.path : undefined) ?? alternativesPath + slug + "/#score-" + id})`,
         ),
         "",
         `- [${benchmarkMethodology.title}](${benchmarkMethodology.path})`,

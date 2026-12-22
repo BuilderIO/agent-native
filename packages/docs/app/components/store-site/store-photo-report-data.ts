@@ -56,7 +56,7 @@ export type Report = {
 };
 export const featureIntros: Partial<Record<string, string>> = {
   photoshop:
-    "All three editors cover **layers, masks and curves**. Photoshop pulls ahead for **reusable Smart Objects and batch edits**. If you hand off layered files, check which parts stay editable after saving.",
+    "All three editors let you work with layers and masks. The difference shows up when you pass a file along. **Compositor drops adjustment layers from PSD exports**. PhotoCraft kept a Curves layer, though we left the curve at its default setting.",
   figma:
     "All three editors let you **reuse components**. For a clickable prototype you can send offline, choose FigCraft. For **live editing and a hosted team library**, choose Figma. The FigCraft and OpenPencil columns cover the Store editions.",
   miro: "For **live workshops**, Miro has the widest range of tools. Excalidraw is a good fit for **sketching together**, while Mermaid keeps **diagrams editable as text**.",
@@ -88,7 +88,7 @@ const reports: Partial<Record<string, Report>> = {
         "Layer masks",
         "verified",
         "verified",
-        "Both editors let you hide part of a layer without erasing it. PhotoCraft kept a blank mask when we reopened the PSD. We haven’t checked painted edges.",
+        "Both editors let you hide part of a layer without erasing it. PhotoCraft kept a blank mask when we reopened the PSD. In a separate Mac test, we could still paint on a mask after reopening a .pcraft project.",
         photo + "#L119-L125",
         adobe + "create-masks/layer-masks/edit-and-refine-layer-masks.html",
       ],
@@ -137,7 +137,7 @@ const reports: Partial<Record<string, Report>> = {
         "Text and masks in saved PSDs",
         "partial",
         "verified",
-        "After replacing a missing font, we could edit the new text layer in Photoshop. Both blank masks stayed linked and enabled. We didn’t test painted edges.",
+        "After replacing a missing font, we could edit the new text layer in Photoshop. Both blank masks stayed linked and enabled. We didn’t test painted edges in a PSD.",
         photoEditing,
         photoEditing + "#photoshop-handoff",
       ],
@@ -262,7 +262,10 @@ export type FeatureGrid = {
     tested?: number[];
   }[];
 };
-export function featureReport(slug: string): FeatureGrid | undefined {
+export function featureReport(
+  slug: string,
+  editor?: "photocraft" | "compositor",
+): FeatureGrid | undefined {
   const editing =
     slug === "photoshop"
       ? ["masks", "curves", "smart-filters", "history"]
@@ -283,7 +286,12 @@ export function featureReport(slug: string): FeatureGrid | undefined {
         id,
         name,
         values: [left, right, support],
-        note: note + " " + extra,
+        note:
+          editor === "photocraft"
+            ? note
+            : editor === "compositor"
+              ? extra
+              : note + " " + extra,
         sources:
           id === "open-psd"
             ? ["psd-import", "psd-import", "psd-import/compositor"].map((dir) =>

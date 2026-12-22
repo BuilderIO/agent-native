@@ -39,7 +39,7 @@ const guides = {
     mod: "photocraft-history-wipe",
     customize: "The editing interface",
     overview:
-      "Both editors put the canvas between a narrow toolbar and a stack of panels. Compare the same photo and layered poster in each workspace.",
+      "If you know Photoshop, you can get surprisingly far in PhotoCraft on muscle memory. Select a layer, click its mask thumbnail and paint in black to hide part of the image. Even the first snag feels familiar. You have to unlock the background before you can add the mask. Compositor makes a better case for itself when you’re arranging artwork and revising type. Its own project format keeps a headline editable, but a PSD export turns the letters into pixels.",
     summary: // i18n-ignore: English editorial edition only.
       "The biggest difference is **what you need to deliver**. For a finished JPEG, you can judge the result by eye. For a layered PSD, your client also needs to be able to change the headline, swap a photo and keep the effects intact.",
     example:

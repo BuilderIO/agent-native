@@ -1,0 +1,172 @@
+import { alternatives } from "../components/store-site/store-alternatives-data";
+import { guideScore } from "../components/store-site/store-benchmark-compatibility";
+import { communitySample } from "../components/store-site/store-community-data";
+import { prices } from "../components/store-site/store-comparison-sources";
+import {
+  labels,
+  evidenceUrl,
+  featureReport,
+} from "../components/store-site/store-photo-report-data";
+import {
+  reviewCopy,
+  reviews,
+  type Review,
+} from "../components/store-site/store-review-data";
+import { benchmarkFields } from "../components/store-site/store-scoring";
+import { guideScores } from "./store-report.server";
+
+function requiredCell<T>(cells: T[], index: number) {
+  const value = cells.at(index);
+  if (value === undefined) throw new Error("Incomplete review matrix");
+  return value;
+}
+export function reviewReport(review: Review) {
+  const guide = alternatives.find((g) => g.slug === "photoshop");
+  if (!guide) throw new Error("Missing Photoshop comparison");
+  const { rows, fieldwork } = guideScores(guide);
+  const grid = featureReport(guide.slug, review.id);
+  if (!grid) throw new Error("Missing feature grid");
+  const score = rows.find((row) => row.id === review.id);
+  if (!score) throw new Error("Missing score for " + review.id);
+  const indices = [review.name, "Photoshop"].map((name) =>
+    grid.apps.indexOf(name),
+  );
+  if (indices.includes(-1)) throw new Error("Missing editor for " + review.id);
+  const pair = {
+    apps: [review.name, "Photoshop"],
+    rows: grid.rows.map((row) => ({
+      ...row,
+      values: indices.map((i) => requiredCell(row.values, i)),
+      sources: indices.map((i) => requiredCell(row.sources, i)),
+      tested: indices.flatMap((i, index) =>
+        row.tested?.includes(i) ? [index] : [],
+      ),
+    })),
+  };
+  const shared = fieldwork?.trial;
+  if (!shared) throw new Error("Missing shared desktop study");
+  const trials = [
+    {
+      ...shared,
+      scope: review.speed,
+      runs: shared.runs.filter((run) => pair.apps.includes(run.app)),
+    },
+    ...(fieldwork.additionalTrials ?? [])
+      .filter((trial) => trial.runs.some((run) => run.app === review.name))
+      .map((trial) =>
+        trial.runs.length > 2
+          ? {
+              ...trial,
+              scope: review.launch,
+              runs: trial.runs.filter((run) => pair.apps.includes(run.app)),
+            }
+          : trial,
+      ),
+  ];
+  return { review, score, grid: pair, trials };
+}
+
+export function buildReviewPages() {
+  return reviews.map((review) => {
+    const { score: row, grid, trials } = reviewReport(review);
+    const { score, values, project } = guideScore(row);
+    const sample = communitySample(review.id);
+    const markdown = [
+      "# " + review.title,
+      review.description,
+      review.edition,
+      review.takeaway,
+      "## Benchmark scores against Photoshop",
+      ["Overall", ...benchmarkFields]
+        .map((field, i) => {
+          const value = [score, ...values][i];
+          return (
+            "- " +
+            field +
+            " · " +
+            (value == null ? "Unscored" : Number(value.toFixed(1)) + "/100")
+          );
+        })
+        .join("\n"),
+      reviewCopy.scope,
+      "## " + review.headline,
+      review.body,
+      "### " + review.check,
+      review.result,
+      review.snag,
+      "[" +
+        reviewCopy.proof +
+        "](" +
+        evidenceUrl.replace(
+          "README.md",
+          "fieldwork/visual/README.md#" + review.proof,
+        ) +
+        ")",
+      "## " + review.comparison,
+      review.tradeoff,
+      ...grid.rows.map(
+        (item) =>
+          "### " +
+          item.name +
+          "\n\n" +
+          grid.apps
+            .map(
+              (app, i) =>
+                "[" +
+                app +
+                " · " +
+                labels[requiredCell(item.values, i)] +
+                "](" +
+                item.sources[i] +
+                ")",
+            )
+            .join(" · ") +
+          "\n\n" +
+          item.note,
+      ),
+      review.id === "photocraft"
+        ? "In the web editor, 12 of 22 comparable exports matched Photoshop exactly. Another five differed by at most 8/255 per channel. Three 32-bit images and a different artboard crop were excluded. [See all 26 results](/store-preview/samples/psd/results.csv)"
+        : reviewCopy.caveat,
+      ...trials.flatMap((t) => [
+        "## " + t.metric,
+        t.scope,
+        t.summary,
+        ...t.runs.flatMap((r) =>
+          r.tasks.map(
+            (task) =>
+              r.app + " · " + task.task + " (ms) · " + task.ms.join(", "),
+          ),
+        ),
+        t.method,
+        "[Measurements](" + t.source + ")",
+      ]),
+      "## Pricing",
+      ...grid.apps.map(
+        (name) =>
+          "[" +
+          name +
+          " · " +
+          prices[name]?.label +
+          "](" +
+          prices[name]?.url +
+          ") " +
+          prices[name]?.note,
+      ),
+      "## " + reviewCopy.voice,
+      sample.praise + " " + sample.criticism,
+      review.feedback,
+      ...sample.sources.map((s) => "[" + s.label + "](" + s.href + ")"),
+      ...(project
+        ? ["## Development", project.active + " of 12 weeks with commits."]
+        : []),
+      "[" + reviewCopy.guide + "](/apps/alternatives/photoshop/)",
+      "[Get " + review.name + "](/apps/store/" + review.id + "/)",
+    ].join("\n\n");
+    return {
+      path: review.path,
+      title: review.title,
+      description: review.description,
+      markdown,
+    };
+  });
+}

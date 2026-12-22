@@ -24,6 +24,7 @@ import {
 import { modExample } from "./store-mod-examples";
 import { modName, modSummary } from "./store-mods-copy";
 import { mods, modsForApp, type Mod } from "./store-mods-data";
+import { reviewFor, reviewCopy } from "./store-review-data";
 import type { useStorePath } from "./store-site-flag";
 
 export function modsHubPage(
@@ -253,6 +254,7 @@ export function buildStorePages(storeFlag: string | undefined) {
   const pages = storeApps.map((app) => {
     const related = modsForApp(app.id);
     const listing = listingCopy(app.id);
+    const review = reviewFor(app.id);
     const { path, title, description } = storeAppPage(app);
     return {
       path,
@@ -263,6 +265,9 @@ export function buildStorePages(storeFlag: string | undefined) {
         "",
         description,
         "",
+        ...(review
+          ? ["[" + reviewCopy.link + "](" + review.path + ")", ""]
+          : []),
         ...(
           appDescriptions[app.id] ?? (listing ? [listing.overview] : [])
         ).flatMap((paragraph) => [paragraph, ""]),

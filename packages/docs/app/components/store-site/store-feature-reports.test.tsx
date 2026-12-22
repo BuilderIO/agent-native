@@ -497,7 +497,7 @@ it.each(["photoshop", "figma", "miro", "vs-code"])(
       fireEvent.click(summary);
       expect(item.open).toBe(true);
       expect(item.querySelector("a")?.getAttribute("href")).toMatch(
-        /^(#|https:\/\/)/,
+        /^(#|https:\/\/|\/apps\/reviews\/compositor\/$)/,
       );
     }
   },
@@ -680,6 +680,7 @@ it("changes the PSD tolerance while keeping the comparison mask and exclusions f
   const figure = view.container.querySelector("#psd-benchmark");
   ok(figure);
   expect(figure.textContent).toContain("17/22");
+  fireEvent.click(view.getByText("Change the color tolerance"));
   for (const [button, count] of [
     ["Exact", 12],
     ["1", 16],

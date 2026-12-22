@@ -224,7 +224,14 @@ export function guideScores(guide: Comparison) {
         slug: guide.slug,
         original: guide.name,
         performance: ratio ? 100 / ratio : null,
-        reading: ratio ? undefined : performanceReading(row.app, trial),
+        reading: ratio
+          ? undefined
+          : performanceReading(
+              row.app,
+              [trial, ...(fieldwork?.additionalTrials ?? [])].find((t) =>
+                t?.runs.some((run) => run.app === row.app),
+              ) ?? trial,
+            ),
         feedback: feedback.score,
         reports: feedback.total,
       },

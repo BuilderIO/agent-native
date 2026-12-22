@@ -76,8 +76,13 @@ import { themedTiles } from "./store-palettes";
 import { StoreDisclaimer } from "./store-parts";
 import { FeatureReport } from "./store-photo-report";
 import { featureReport } from "./store-photo-report-data";
-import { Customization, GroupQuickReview } from "./store-quick-review";
+import {
+  Customization,
+  GroupQuickReview,
+  EditorPrices,
+} from "./store-quick-review";
 import { recommendations } from "./store-recommendations";
+import { reviews, reviewCopy, reviewFor } from "./store-review-data";
 import { useStorePath } from "./store-site-flag";
 import {
   AppIcon,
@@ -1020,6 +1025,7 @@ function GuideInterfaces({
           const app = guide.apps.find(
             (item) => displayName(item.name) === name,
           );
+          const review = reviewFor(app?.id);
           return (
             <div
               key={name}
@@ -1040,7 +1046,13 @@ function GuideInterfaces({
                     className="size-6 object-contain"
                   />
                 )}
-                {name}
+                {review ? (
+                  <Link to={review.path} className="hover:underline">
+                    {name}
+                  </Link>
+                ) : (
+                  name
+                )}
               </h3>
               <InterfaceGallery slides={slides} />
               {decision?.reference.name === name && (
@@ -1103,7 +1115,9 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
       ? page.reading?.options[primary.id]
       : undefined;
   const subtitle =
-    page.locale === "en-US" && (single || compared)
+    page.locale === "en-US" &&
+    guide.slug !== "photoshop" &&
+    (single || compared)
       ? (guideSubtitles[guide.slug] ?? article.alternative + guide.name)
       : undefined;
   const report = guide.slug === "photoshop" && page.locale === "en-US";
@@ -1185,7 +1199,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
               text={page.choice?.lead ?? page.reading?.lead ?? page.description}
             />
           </p>
-          {(single || compared) && (
+          {!report && (single || compared) && (
             <div className="flex flex-wrap items-center gap-5 self-start">
               <StoreActions type="app" id={primary.id} />
               {page.locale === "en-US" && primary.source && (
@@ -1200,12 +1214,50 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
         <ComparisonHero
           key={guide.slug}
           slug={guide.slug}
-          apps={compared ? [primary] : apps}
+          apps={compared && !report ? [primary] : apps}
           page={page}
         />
       </div>
-      {scores.length > 0 && (
-        <GuideScores rows={scores} fieldwork={page.fieldwork} />
+      {report ? (
+        <div className="grid gap-6 border-t border-[var(--b-border-subtle)] pt-6 lg:grid-cols-3">
+          {reviews.map((review) => (
+            <section
+              key={review.id}
+              id={"score-" + review.id}
+              className="scroll-mt-32"
+            >
+              <h2 className="m-0 text-xl font-medium">
+                <Link
+                  className="inline-flex items-center gap-2 hover:underline"
+                  to={review.path}
+                >
+                  <EditorLabel name={review.name} />
+                  <IconArrowRight size={18} aria-hidden />
+                </Link>
+              </h2>
+              <p className="mt-2 mb-1 font-medium">{review.choice}</p>
+              <p className={body}>{review.reason}</p>
+              <Link to={review.path} className={link + " mt-3 underline!"}>
+                {reviewCopy.link}
+              </Link>
+            </section>
+          ))}
+          <section>
+            <h2 className="m-0 text-xl font-medium">{reviewCopy.original}</h2>
+            <p className={body + " mt-2"}>{reviewCopy.keep}</p>
+          </section>
+        </div>
+      ) : (
+        scores.length > 0 && (
+          <GuideScores
+            rows={
+              subtitle && scores.length > 1
+                ? scores.filter((row) => row.id === primary.id)
+                : scores
+            }
+            fieldwork={page.fieldwork}
+          />
+        )
       )}
       {page.locale === "en-US" && (
         <SectionNav
@@ -1228,12 +1280,16 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
           {...(page.fieldwork?.grid ? { grid: page.fieldwork.grid } : {})}
         />
       )}
-      {scoreGrid && (
-        <GroupQuickReview
-          group={scoreGrid}
-          guide={guide}
-          fieldwork={page.fieldwork}
-        />
+      {report && scoreGrid ? (
+        <EditorPrices names={scoreGrid.apps} />
+      ) : (
+        scoreGrid && (
+          <GroupQuickReview
+            group={scoreGrid}
+            guide={guide}
+            fieldwork={page.fieldwork}
+          />
+        )
       )}
       {desktop && scoreGrid && (
         <section className="border-t border-[var(--b-border-subtle)] pt-8">
@@ -1263,7 +1319,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
           </div>
         </section>
       )}
-      {page.choice && (
+      {!report && page.choice && (
         <Differences
           guide={guide}
           summary={decision?.summary}
@@ -1506,8 +1562,22 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
           <CodingComparison />
         </section>
       )}
+      {verdict && (
+        <section
+          id="recommendation"
+          className="scroll-mt-32 rounded-xl bg-[var(--b-bg-alternative)] p-5 sm:p-8"
+        >
+          <h2 className="mt-0 mb-3 text-2xl font-medium tracking-tight text-[var(--b-text-link)]">
+            {article.verdict}
+          </h2>
+          <p className="m-0 max-w-[72ch] text-pretty text-lg leading-relaxed text-[var(--b-text-highlight)] [&_strong]:font-semibold">
+            <Highlights text={verdict} />
+          </p>
+        </section>
+      )}
       {scoreGrid && (
         <Development
+          showGrade={!report}
           names={
             guide.path === codingStudy.path
               ? [...new Set([...scoreGrid.apps, "OpenCode"])]
@@ -1517,6 +1587,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
       )}
       {scoreGrid && (
         <Customization
+          showGrade={!report}
           names={scoreGrid.apps}
           modHosts={
             new Map(
@@ -1674,21 +1745,30 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
           <IconArrowUpRight size={16} aria-hidden />
         </a>
       )}
-      {verdict && (
-        <section
-          id="recommendation"
-          className="scroll-mt-32 rounded-xl bg-[var(--b-bg-alternative)] p-5 sm:p-8"
-        >
-          <h2 className="mt-0 mb-3 text-2xl font-medium tracking-tight text-[var(--b-text-link)]">
-            {article.verdict}
-          </h2>
-          <p className="m-0 max-w-[72ch] text-pretty text-lg leading-relaxed text-[var(--b-text-highlight)] [&_strong]:font-semibold">
-            <Highlights text={verdict} />
-          </p>
-        </section>
-      )}
       {page.locale === "en-US" && <ComparisonQuestions slug={guide.slug} />}
-      {compared && otherApps.length > 0 && (
+      {report && (
+        <Shelf title={reviewCopy.other}>
+          <p className={body}>{reviewCopy.outside}</p>
+          <ul className="m-0 list-none space-y-2 p-0">
+            {reviewCopy.choices.map(([name, url, fit]) => (
+              <li key={url}>
+                <a className="underline underline-offset-4" href={url}>
+                  {name}
+                </a>{" "}
+                {fit}
+              </li>
+            ))}
+          </ul>
+        </Shelf>
+      )}
+      {subtitle && scores.length > 1 && (
+        <GuideScores
+          rows={scores.filter((row) => row.id !== primary.id)}
+          fieldwork={page.fieldwork}
+          showName
+        />
+      )}
+      {!report && compared && otherApps.length > 0 && (
         <Shelf title={t("store.otherAlternatives", { product: guide.name })}>
           <div className={rowGrid}>
             {otherApps.map((app) => (
@@ -1703,9 +1783,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
                     {app.name}
                   </span>
                   <span className="block text-sm text-[var(--b-text-secondary)]">
-                    {report && app.id === "compositor"
-                      ? "Compare two saved edits with a draggable divider on a Mac."
-                      : t(`store.summaries.${app.id}`)}
+                    {t(`store.summaries.${app.id}`)}
                   </span>
                 </span>
                 <IconArrowRight size={16} className="shrink-0" aria-hidden />
