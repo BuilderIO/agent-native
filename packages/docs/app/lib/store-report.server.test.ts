@@ -98,11 +98,11 @@ it("counts each product sample once, while keeping issue-only feedback out of th
   // FilmCraft appears in three guides. MailCraft has only issue reports,
   // and the other communications alternatives have no qualifying sample.
   // oracle-change: After Effects adds 173 reports, including troubleshooting accounts in totals only.
-  // oracle-change: 809 more Mac reviews describe Final Cut Pro editing workflows.
+  // oracle-change: 1054 more Mac reviews describe Final Cut Pro editing workflows.
   // oracle-change: Ableton Live adds 74 verified desktop experiences across three sources.
   expect(
     categories.find((row) => row.name === "Audio and video"),
-  ).toMatchObject({ products: 15, reports: 1651 });
+  ).toMatchObject({ products: 15, reports: 1896 });
   expect(categories.find((row) => row.name === "Communication")).toMatchObject({
     // oracle-change: Gmail adds 240 firsthand reports from four sources.
     // oracle-change: Loom adds 79 firsthand reports to Communication.
@@ -126,11 +126,11 @@ it("counts each product sample once, while keeping issue-only feedback out of th
     // oracle-change: 90 additional Google Photos reports include 34 positive, 17 mixed and 39 negative experiences.
     // oracle-change: 37 Mac App Store and five Hacker News reports add eight positive, 22 mixed and 12 negative experiences with Pixelmator Pro.
     // oracle-change: 206 additional Lightroom desktop accounts include 36 positive, 59 mixed and 111 negative experiences.
-    // oracle-change: The new Final Cut Pro reviews include 145 positive, 166 mixed and 498 negative experiences.
-    reports: 7638,
-    positive: 2568,
-    mixed: 1808,
-    negative: 3262,
+    // oracle-change: The new Final Cut Pro reviews include 183 positive, 191 mixed and 680 negative experiences.
+    reports: 7883,
+    positive: 2606,
+    mixed: 1833,
+    negative: 3444,
   });
   for (const row of [overall, ...categories])
     expect(row.positive + row.mixed + row.negative).toBe(row.reports);
@@ -249,8 +249,8 @@ it("identifies eligible audio and video products and separates chart reports fro
   // oracle-change: Eight Sibelius reports and one Audition report count on the original side.
   // oracle-change: The Ableton Live sample grows from 19 to 93 reports.
   // oracle-change: 195 After Effects accounts replace the 22 original rows.
-  // oracle-change: Final Cut Pro adds 809 verified reviews across Mac storefronts.
-  expect(audio?.reports).toBe(1651);
+  // oracle-change: Final Cut Pro adds 1054 verified reviews across Mac storefronts.
+  expect(audio?.reports).toBe(1896);
   expect(audio?.alternativeFeedback).toMatchObject({
     products: 3,
     soleProduct: "",

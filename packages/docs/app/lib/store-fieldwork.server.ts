@@ -3356,7 +3356,7 @@ const reports: Partial<Record<string, Report>> = {
         sources: [
           {
             label: "Mac App Store",
-            counts: [156, 172, 503],
+            counts: [194, 197, 685],
           },
           {
             label: "Hacker News",
