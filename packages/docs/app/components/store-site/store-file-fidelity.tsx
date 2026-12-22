@@ -872,7 +872,7 @@ const article = {
   filesPassed: "files passed",
   csv: "Download all 26 results (CSV)",
   comparison:
-    "PhotoCraft opened all 26 files in our small PSD test set. Each isolates a feature such as a blend mode or a color adjustment. Three 32-bit files needed a different color conversion and one artboard came out at the wrong size.",
+    "PhotoCraft’s web version opened all 26 files in our small PSD test set. Each isolates a feature such as a blend mode or a color adjustment. Three 32-bit files needed a different color conversion and one artboard came out at the wrong size.",
   decoded: "Decoded",
   compositor:
     "Compositor’s PSD reader handled 23 of the same 26 files. It rejected the three 32-bit images. That tells us which files it could read, but the yellow nebula shows why we also look at what appears on the canvas.",
