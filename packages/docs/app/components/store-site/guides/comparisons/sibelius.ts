@@ -115,7 +115,7 @@ export const sibelius: GuideData = {
           "https://resources.avid.com/SupportFiles/Sibelius/2024.3/Sibelius_Reference.pdf#page=660",
           "https://www.agent-native.com/apps/store/musescore/",
         ],
-        mod: "musescore-check-page-turns",
+        mod: "Check page turns",
       },
       {
         id: "parallels",
@@ -126,7 +126,7 @@ export const sibelius: GuideData = {
           "https://resources.avid.com/SupportFiles/Sibelius/2024.3/Sibelius_Reference.pdf",
           "https://www.agent-native.com/apps/store/musescore/",
         ],
-        mod: "musescore-find-parallels",
+        mod: "Find parallels",
       },
     ],
   },

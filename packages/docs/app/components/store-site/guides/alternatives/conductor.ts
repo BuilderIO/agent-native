@@ -4,6 +4,8 @@ import type { AlternativesGuide } from "../types";
 export const conductorAlternatives: AlternativesGuide = {
   slug: "conductor",
   lead: "Conductor lets you run several coding agents at once on a Mac, each with its own copy of your project. T3 Code does the same on Mac, Windows and Linux, and its code is open. The apps are free, though Conductor’s cloud service needs a Pro plan. Choose by the computers you use and where you want the work to run.",
+  overview:
+    "Both keep your agents in a list on the left. **Conductor treats them like a small team**, with a workspace for each job. **T3 Code treats them like an inbox**: the conversations that need you come back to the top, and you can answer from your phone.",
   original: {
     intro:
       "Conductor is a Mac app for running a team of coding agents, from first request to merged pull request.",

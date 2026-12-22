@@ -5,7 +5,7 @@ export const tldrawAlternatives: AlternativesGuide = {
   slug: "tldraw",
   lead: "tldraw and Excalidraw look like twins. Both are free, both open straight to a blank canvas, and both make a rough idea look friendly. So what would you gain by moving?",
   overview:
-    "Mostly, freedom. **Excalidraw lets you draw with other people without anyone making an account**, and its code is open for any use. tldraw gives you separate pages for free, and signing in adds comments and a list of your boards.",
+    "**Excalidraw lets you draw with other people without anyone making an account**, and its code is open for any use. tldraw gives you separate pages for free, and signing in adds comments and a list of your boards.",
   original: {
     intro:
       "tldraw is a quick, polished whiteboard that’s also a toolkit for developers.",

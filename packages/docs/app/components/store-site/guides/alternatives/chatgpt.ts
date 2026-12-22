@@ -4,6 +4,8 @@ import type { AlternativesGuide } from "../types";
 export const chatgptAlternatives: AlternativesGuide = {
   slug: "chatgpt",
   lead: "ChatGPT is ready the moment you open it, and every word you type goes to OpenAI. Open WebUI gives you much the same chat window, except you choose the model and can keep the whole conversation on your own computer. The question is how much setup that freedom is worth to you.",
+  overview:
+    "Open WebUI looks so much like ChatGPT that **you won’t have to relearn the chat window**. What changes is the model list: you fill it yourself, and you’re the one who keeps it running.",
   original: {
     intro:
       "ChatGPT is OpenAI’s own assistant, and the only one here where a strong model, web search, voice and image making all work with no setup.",

@@ -52,7 +52,7 @@ export const warp: GuideData = {
         values: ["verified", "mod"],
         note: "Ghostty gets this from the Suggest commands mod, on Mac only.",
         sources: ["https://docs.warp.dev/", ""],
-        mod: "ghostty-natural-language-terminal",
+        mod: "Suggest commands",
       },
       {
         id: "windows",

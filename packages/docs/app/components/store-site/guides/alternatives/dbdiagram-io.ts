@@ -5,7 +5,7 @@ export const dbdiagramIoAlternatives: AlternativesGuide = {
   slug: "dbdiagram-io",
   lead: "You type a few lines, and a map of your database appears. That’s why people love dbdiagram.io. Can a free, open source app do the same trick?",
   overview:
-    "drawDB can. It reads the same text, draws as you type and also lets you build tables with the mouse. **What you give up is easy sharing.** dbdiagram.io is still the better home for a diagram that several people need to open.",
+    "drawDB reads the same text as dbdiagram.io, draws as you type and also lets you build tables with the mouse. **What you give up is easy sharing.** dbdiagram.io is still the better home for a diagram that several people need to open.",
   original: {
     intro:
       "dbdiagram.io is a web editor where you describe a database in short, readable text and it draws the diagram.",

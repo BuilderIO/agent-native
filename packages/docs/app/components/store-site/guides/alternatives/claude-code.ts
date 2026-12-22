@@ -4,6 +4,8 @@ import type { AlternativesGuide } from "../types";
 export const claudeCodeAlternatives: AlternativesGuide = {
   slug: "claude-code",
   lead: "Claude Code reads your project, edits the files and runs the commands, and you need a paid Claude plan or an API account to use it. OpenCode does the same job with almost any model, including free ones and the ones on your own machine. Switching is easier than you might expect. Whether you should depends on the models you like.",
+  overview:
+    "**OpenCode will feel familiar within minutes.** You ask in plain English, and either one reads your project, edits the files and runs the commands while you watch. What’s different is OpenCode’s list of models, because you choose which one does the work.",
   original: {
     intro:
       "Claude Code is Anthropic’s own coding agent, built around Claude models and included in every paid Claude plan.",
