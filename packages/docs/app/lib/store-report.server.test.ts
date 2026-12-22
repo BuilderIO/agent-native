@@ -238,8 +238,9 @@ it("keeps every review complete, with its pictures and Markdown edition", () => 
 });
 
 it("reviews an app from its guide's own feature list when the original has no comparison file", () => {
-  const review = reviews.find(({ id }) => id === "squoosh");
-  const guide = alternatives.find(({ slug }) => slug === "tinypng");
+  const review = reviews.find(({ id }) => id === "compositor");
+  // oracle-change: TinyPNG now has its own comparison file. Photoshop still has none.
+  const guide = alternatives.find(({ slug }) => slug === "photoshop");
   assert.isDefined(review);
   assert.isDefined(guide);
   expect(guideData(guide.slug)).toBeUndefined();

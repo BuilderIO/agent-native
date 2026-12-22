@@ -752,7 +752,8 @@ it.each(["tinypng", "lucidchart", "outlook"])(
     }
     const src = screenshots.at(0)?.match(/src="([^"]+)"/)?.[1];
     expect(html).toContain('href="' + src + '"');
-    expect(html.includes("199 kB")).toBe(slug === "tinypng");
+    // oracle-change: The checked TinyPNG guide replaced the old size-limit test, so its 199 kB result is gone.
+    expect(html).not.toContain("199 kB");
     expect(html.includes("sample inbox can’t send or receive mail")).toBe(
       slug === "outlook",
     );

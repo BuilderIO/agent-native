@@ -263,7 +263,7 @@ export const squoosh: AppGuide = {
     {
       name: "TinyPNG",
       love: "People love **big savings with no effort**, and results that still look good.",
-      miss: "Complaints are about **cookies**, text that turned see-through and what one person calls an “AI abomination”.",
+      miss: "Complaints are about **cookies**, text that turned see-through and the artwork on TinyPNG's homepage.",
       quotes: [
         {
           text: "Tinypng consistently creates better looking jpg and ping files than the Photoshop’s exporting algorithm- at the same filesize.",
@@ -282,7 +282,7 @@ export const squoosh: AppGuide = {
         },
         {
           text: "Tinypng lost its soul with this AI abomination :(",
-          source: "Bluesky, 2026",
+          source: "Bluesky, 2026, about TinyPNG's homepage",
           href: "https://bsky.app/profile/sahildave.com/post/3mqreaifxts2u",
         },
       ],
