@@ -1,6 +1,7 @@
 import {
   alternativesGuide,
   originalGuide,
+  reviews,
 } from "../components/store-site/guides";
 import { sharedEntry } from "../components/store-site/guides/comparisons";
 import { standardFor } from "../components/store-site/guides/formats";
@@ -15,6 +16,7 @@ import {
   communitySample,
   benchmarkFeedback,
 } from "../components/store-site/store-community-data";
+import { storeApps } from "../components/store-site/store-content";
 import { development } from "../components/store-site/store-development";
 import { speedRatios } from "../components/store-site/store-fieldwork";
 import { performanceReading } from "../components/store-site/store-performance-reading";
@@ -120,11 +122,72 @@ function readGuide(guide: Comparison, review?: AppGuide) {
     originalFeatures: features.at(original) ?? null,
   };
 }
+/** The benchmark page’s tabs, by the original a guide is about. */
 const groups = {
-  creative: ["photoshop", "figma"],
-  office: ["excel", "word", "powerpoint"],
-  editors: ["vs-code", "claude-code"],
-  data: ["miro", "datagrip", "google-chrome"],
+  creative: [
+    "ableton-live",
+    "after-effects",
+    "audition",
+    "autocad",
+    "capcut",
+    "figma",
+    "final-cut-pro",
+    "google-photos",
+    "illustrator",
+    "indesign",
+    "lightroom",
+    "midjourney",
+    "photoshop",
+    "pixelmator",
+    "premiere-pro",
+    "sibelius",
+    "solidworks",
+    "substance-3d-designer",
+    "substance-3d-painter",
+    "tinypng",
+  ],
+  office: [
+    "acrobat",
+    "apple-notes",
+    "dropbox",
+    "excel",
+    "finder",
+    "gmail",
+    "google-calendar",
+    "google-docs",
+    "google-sheets",
+    "loom",
+    "notion",
+    "onenote",
+    "outlook",
+    "pitch",
+    "powerpoint",
+    "superhuman",
+    "todoist",
+    "typora",
+    "word",
+  ],
+  editors: [
+    "claude-code",
+    "conductor",
+    "cursor",
+    "vs-code",
+    "warp",
+  ],
+  data: [
+    "amplitude",
+    "arc",
+    "chatgpt",
+    "datagrip",
+    "dbdiagram-io",
+    "google-chrome",
+    "lucidchart",
+    "manus",
+    "miro",
+    "omnigraffle",
+    "tableplus",
+    "tldraw",
+  ],
 };
 
 // Both editions use the same fieldwork snapshot for scores and observations.
@@ -195,14 +258,24 @@ export function guideScores(guide: Comparison, review?: AppGuide) {
   return { rows, fieldwork, grid, original, originalScores };
 }
 
+/**
+ * Every open source app we compare, once. An app on several pages has the
+ * grades from its review, or from the first guide that lists it.
+ */
 export function benchmarkRows() {
-  return alternatives.flatMap((guide) =>
-    guideScores(guide).rows.filter(
-      ({ category, id, outside }) =>
-        !outside &&
-        category !== "other" &&
-        id !== "univer" &&
-        id !== "openslide",
-    ),
-  );
+  const reviewed = reviews.flatMap((review) => {
+    const guide = alternatives.find(({ slug }) => slug === review.original);
+    if (!guide) throw new Error("Missing comparison: " + review.original);
+    return guideScores(guide, review).rows.filter(({ id }) => id === review.id);
+  });
+  const rows = new Map<string, (typeof reviewed)[number]>();
+  for (const row of [
+    ...reviewed,
+    ...alternatives.flatMap((guide) => guideScores(guide).rows),
+  ])
+    if (!rows.has(row.id)) rows.set(row.id, row);
+  return [...rows.values()].filter(({ id }) => {
+    const listed = storeApps.find((app) => app.id === id);
+    return !listed || listed.source;
+  });
 }

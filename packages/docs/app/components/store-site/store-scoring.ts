@@ -9,21 +9,6 @@ export type RankingRows = ReturnType<typeof benchmarkRows>;
 export type RankedApp = RankingRows[number] & {
   compatibility?: { passed: number; total: number; label: string } | undefined;
 };
-/**
- * While this is off, User feedback has its own grade beside Overall and doesn’t
- * count toward it. The other categories keep their weights relative to each
- * other.
- */
-export const feedbackCountsTowardOverall: boolean = false;
-
-/** One weight for each benchmark field that counts, adding up to 100. */
-export const overallWeights = (
-  countsFeedback = feedbackCountsTowardOverall,
-): number[] =>
-  countsFeedback
-    ? [40, 20, 20, 10, 10]
-    : [40, 20, 20, 10].map((weight) => weight / 0.9);
-export const defaults = overallWeights();
 export const benchmarkFields = [
   "Features",
   "Compatibility",
@@ -31,6 +16,26 @@ export const benchmarkFields = [
   "Development",
   "User feedback",
 ];
+const fieldWeights = [40, 20, 20, 10, 10];
+/**
+ * These have their own grades beside Overall and don’t count toward it yet.
+ * Take a name out of this list to count it again. The other categories keep
+ * their weights relative to each other.
+ */
+export const notCounted: readonly string[] = ["Performance", "User feedback"];
+
+/** One weight per field, adding up to 100. A field that doesn’t count has none. */
+export type Weights = readonly (number | undefined)[];
+export function overallWeights(left = notCounted): Weights {
+  const weights = benchmarkFields.map((field, i) =>
+    left.includes(field) ? undefined : (fieldWeights[i] ?? 0),
+  );
+  const sum = weights.reduce<number>((n, weight) => n + (weight ?? 0), 0);
+  return weights.map((weight) =>
+    weight === undefined ? undefined : (weight * 100) / sum,
+  );
+}
+export const defaults = overallWeights();
 export const notGraded = "Not yet graded";
 export const discontinued = "No longer available";
 type FeatureRow = {
@@ -102,31 +107,39 @@ export function comparesFiles(slug: string, hasResult = false) {
     : !noFiles.has(slug);
 }
 
-/** The one calculation behind every Overall, on guides, reviews and the ranking. */
+/**
+ * The one calculation behind every Overall, on guides, reviews and the ranking.
+ * A category that doesn’t apply shares its weight among the rest. While a
+ * grade is missing there’s an average of the others, but no Overall.
+ */
 function overallGrade(
   values: readonly (number | null)[],
-  weights: readonly number[],
+  weights: Weights,
   compares: boolean,
 ) {
-  // A field without a weight in the list doesn’t count. A weight of zero still
-  // does, so moving a slider can’t rank an app with a missing grade.
-  const complete = weights.every(
-    (_, i) => values[i] != null || (i === 1 && !compares),
+  // A weight of zero still counts, so moving a slider can’t complete an app.
+  const missing = benchmarkFields.filter(
+    (_, i) =>
+      weights[i] !== undefined && values[i] == null && (i !== 1 || compares),
   );
-  const sum = complete
-    ? weights.reduce((n, w, i) => n + (values[i] == null ? 0 : w), 0)
-    : 0;
-  const parts = values.map((v, i) =>
-    sum ? ((v ?? 0) * (weights[i] ?? 0)) / sum : 0,
+  const used = values.map((value, i) =>
+    value === null ? 0 : (weights[i] ?? 0),
   );
+  const sum = used.reduce((a, b) => a + b, 0);
+  const parts = values.map((value, i) =>
+    sum ? ((value ?? 0) * (used[i] ?? 0)) / sum : 0,
+  );
+  const average = sum ? parts.reduce((a, b) => a + b, 0) : null;
   return {
-    complete,
+    missing,
+    complete: missing.length === 0,
     parts,
-    score: sum ? parts.reduce((a, b) => a + b, 0) : null,
+    average,
+    score: missing.length ? null : average,
   };
 }
 
-export function fitScore(row: RankedApp, weights: readonly number[]) {
+export function fitScore(row: RankedApp, weights: Weights) {
   const project = development(row.app);
   const compares = comparesFiles(row.slug, Boolean(row.compatibility?.total));
   const compatibility = compares ? row.compatibility : undefined;
@@ -151,19 +164,30 @@ export function fitScore(row: RankedApp, weights: readonly number[]) {
   };
 }
 
-/** Only apps with an Overall are ranked. The rest follow by name. */
+/**
+ * Every app with a Features grade has a place, on the average of the grades it
+ * has. Equal scores share a rank. An app the weights leave nothing for goes
+ * last without one.
+ */
 export function rankApps(
   rows: readonly RankedApp[],
-  weights: readonly number[] = defaults,
+  weights: Weights = defaults,
 ) {
   const scored = rows
     .map((row) => fitScore(row, weights))
     .sort((a, b) => a.app.localeCompare(b.app, "en"));
+  const ranked = scored
+    .filter((row) => row.features !== null)
+    .sort((a, b) => (b.average ?? -1) - (a.average ?? -1));
+  const shown = ranked.map((row) => display(row.average));
   return {
-    ranked: scored
-      .filter((row) => row.score !== null)
-      .sort((a, b) => (b.score ?? 0) - (a.score ?? 0)),
-    unranked: scored.filter((row) => row.score === null),
+    ranked: ranked.map((row, i) => ({
+      ...row,
+      rank: row.average === null ? null : shown.indexOf(shown[i] ?? "") + 1,
+    })),
+    ungraded: scored
+      .filter((row) => row.features === null)
+      .map((row) => row.app),
   };
 }
 
@@ -198,7 +222,7 @@ export const gradeColumns = [
 
 export function originalValues(
   scores: OriginalScores | undefined,
-  weights: readonly number[] = defaults,
+  weights: Weights = defaults,
 ): ProductGrades {
   const gone = scores?.discontinued;
   const standard = scores?.standard;
