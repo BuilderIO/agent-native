@@ -226,9 +226,6 @@ export function buildReviewPages(
       ...samples.flatMap((sample) => [
         "### " + sample.name,
         feedbackMarkdown(sample),
-        ...sample.sources.map((s) =>
-          s.href ? "[" + s.label + "](" + s.href + ")" : s.label,
-        ),
         ...(sample.href ? ["[Reports](" + sample.href + ")"] : []),
       ]),
       review.feedback,

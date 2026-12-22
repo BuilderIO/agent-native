@@ -249,11 +249,8 @@ function pilotFeedback(names: readonly string[]): Feedback[] {
     const sample = communitySample(id);
     return [
       {
+        ...sample,
         name,
-        sources: sample.sources,
-        href: sample.href,
-        love: sample.love,
-        miss: sample.miss,
         period: "",
       },
     ];
@@ -537,23 +534,14 @@ export function buildAlternativesPages(
             ? [
                 "## User feedback",
                 "",
-                "These public discussions are a sample. Issue trackers tend to overrepresent problems.",
-                "",
-                ...feedback.flatMap(
-                  ({ name, href, period, sources, ...text }) => [
-                    "### " + link(name, href) + (period ? " · " + period : ""),
-                    "",
-                    feedbackMarkdown(text),
-                    "",
-                    ...sources.map(
-                      ({ label, counts: [positive, mixed, negative] }) => {
-                        const total = positive + mixed + negative;
-                        return `- ${label} · ${total} ${total === 1 ? "report" : "reports"} · ${positive} positive, ${mixed} mixed, ${negative} negative`;
-                      },
-                    ),
-                    "",
-                  ],
-                ),
+                ...feedback.flatMap((item) => [
+                  "### " +
+                    (item.href ? link(item.name, item.href) : item.name) +
+                    (item.period ? " · " + item.period : ""),
+                  "",
+                  feedbackMarkdown(item),
+                  "",
+                ]),
                 dataDate("sentiment"),
                 "",
               ]

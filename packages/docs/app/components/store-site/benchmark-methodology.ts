@@ -74,10 +74,13 @@ export const methodSections: MethodSection[] = [
       {
         topic: "User feedback · 10%",
         explanation:
-          "We require 40 firsthand reports per source for each product and exclude GitHub issues and troubleshooting posts from Super User, Adobe Community, Creative COW and Stack Exchange. Positive reports earn one point, mixed reports half and negative reports zero. We pool qualifying reports and round the average to a score out of 100. People with strong opinions may be overrepresented.",
+          "We require 40 firsthand reports per source for each product and exclude bug trackers and support forums. Positive reports earn one point, mixed reports half and negative reports zero. We pool qualifying reports and round the average to a score out of 100. People with strong opinions may be overrepresented.",
         sources: [
           ["How we found reports", evidence + "fieldwork/README.md"],
-          ["Source counts", evidence + "community/december/counts.json"],
+          [
+            "Source counts",
+            evidence + "community/december/feedback-counts.json",
+          ],
         ],
       },
       {
