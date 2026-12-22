@@ -105,7 +105,7 @@ export const gmailAlternatives: AlternativesGuide = {
         good: [
           "**You can describe the mail you’re sick of.** Say “cold sales pitches” in plain words and it shows you what it would archive. Say yes, and it keeps doing that. We built it to leave conversations with a real person alone. It judges by sender, subject and preview line, so check what it archives.",
           "**Any search can become a tab.** Search for your landlord or your biggest client, keep the search, and that mail has a place of its own.",
-          "**You can show someone an email without forwarding it.** Turn on sharing in settings, then send a link to the conversation, and they can comment on it. You can share an unsent draft too, but only for them to read.",
+          "**You can show someone an email without forwarding it.** Turn on sharing in settings, then send a link to the conversation, and they can comment on it. You can share an unsent draft too, but only for them to read. If it’s a reply, they’ll see the earlier messages as well.",
         ],
         bad: [
           "**It only works with Gmail.** You can add more than one Google account, but you see and search them one at a time. For everything in one list, use Gmail’s phone app.",

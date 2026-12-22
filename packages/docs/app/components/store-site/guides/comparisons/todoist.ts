@@ -33,13 +33,13 @@ export const todoist: GuideData = {
       {
         id: "plan-day",
         name: "See if your day will fit",
-        values: ["partial", "verified", "unknown"],
+        values: ["partial", "verified", "missing"],
         sources: [
           "https://www.todoist.com/help/articles/time-blocking-in-todoist-d6Pf1uTpc",
           "https://super-productivity.com/docs/explanation/planner-view/",
-          "",
+          "https://github.com/go-vikunja/vikunja/issues/46",
         ],
-        note: "Super Productivity adds up the hours planned for each day. Todoist Pro lets you give tasks a length and place them on a calendar.",
+        note: "Super Productivity adds up the hours planned for each day. Todoist Pro lets you give tasks a length and place them on a calendar. Vikunja has no time estimates for tasks.",
         tested: [1],
       },
       {
