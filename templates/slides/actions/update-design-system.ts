@@ -4,7 +4,10 @@ import { eq } from "drizzle-orm";
 import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
-import { validatedDesignSystemData } from "../shared/design-system-validation.js";
+import {
+  parseDesignSystemJson,
+  validatedDesignSystemData,
+} from "./_design-system-data.js";
 
 export default defineAction({
   description:
@@ -34,11 +37,7 @@ export default defineAction({
     const validatedData =
       data === undefined ? undefined : validatedDesignSystemData(data);
     if (assets !== undefined) {
-      try {
-        JSON.parse(assets);
-      } catch {
-        throw new Error("assets must be a valid JSON string");
-      }
+      parseDesignSystemJson("assets", assets);
     }
 
     await assertAccess("design-system", id, "editor");

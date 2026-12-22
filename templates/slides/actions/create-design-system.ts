@@ -9,7 +9,10 @@ import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
 import { assertDesignSystemWorkflowsEnabled } from "../server/lib/design-system-workflows.js";
-import { validatedDesignSystemData } from "../shared/design-system-validation.js";
+import {
+  parseDesignSystemJson,
+  validatedDesignSystemData,
+} from "./_design-system-data.js";
 
 export default defineAction({
   description:
@@ -42,11 +45,7 @@ export default defineAction({
     await assertDesignSystemWorkflowsEnabled();
     const validatedData = validatedDesignSystemData(data);
     if (assets) {
-      try {
-        JSON.parse(assets);
-      } catch {
-        throw new Error("assets must be a valid JSON string");
-      }
+      parseDesignSystemJson("assets", assets);
     }
 
     const db = getDb();
