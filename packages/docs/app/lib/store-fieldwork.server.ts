@@ -7573,10 +7573,10 @@ const reports: Partial<Record<string, Report>> = {
         {
           id: "pictures-over-5-mb-for-free",
           name: "Pictures over 5 MB for free",
-          values: ["missing", "verified"],
-          note: "TinyPNG's free website stops at 5 MB, and its paid plans go up to 75 MB or 150 MB. Its developer tools take larger files, with 500 free pictures a month. Squoosh sets no limit, but two people reported memory errors saving AVIF.",
+          values: ["partial", "verified"],
+          note: "TinyPNG's free website stops at 5 MB. Its developer tools take pictures up to 500 MB, with 500 free pictures a month. Squoosh sets no limit, but two people reported memory errors saving AVIF.",
           sources: [
-            "https://tinypng.com/pricing/web",
+            "https://tinypng.com/developers/reference",
             "https://github.com/GoogleChromeLabs/squoosh/issues/996",
           ],
           tested: [1],
