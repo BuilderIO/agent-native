@@ -17,7 +17,11 @@ import {
   guideData,
   sharedEntry,
 } from "../components/store-site/guides/comparisons";
-import { studyMarkdown } from "../components/store-site/guides/markdown";
+import {
+  pointsMarkdown,
+  studyMarkdown,
+} from "../components/store-site/guides/markdown";
+import type { AppReviewText } from "../components/store-site/guides/types";
 import { additionalFeatures } from "../components/store-site/store-additional-features-data";
 import { alternatives } from "../components/store-site/store-alternatives-data";
 import {
@@ -82,6 +86,7 @@ import { recommendationFor } from "../components/store-site/store-recommendation
 import { reviewCopy } from "../components/store-site/store-review-data";
 import {
   appValues,
+  featuresText,
   gradeCoverage,
   gradesMarkdown,
   originalValues,
@@ -103,8 +108,6 @@ const link = (label: string, href: string) => `[${label}](${href})`;
 const compatibility: Partial<Record<string, string>> = {
   photoshop:
     "PhotoCraft and Photoshop produced 12 pixel-perfect matches among 22 comparable PNG pairs. Five more came close. All 26 files reopened in Photoshop. On two designs we also confirmed that a teammate could reverse changes to existing layers and recover the original image.",
-  figma:
-    "FigCraft and OpenPencil both opened all 25 files in the command-line test. Only 21 had usable previews for visual comparison. Text on a curve appeared straight in FigCraft.",
 };
 
 function performance(slug: string, names: readonly string[], trial?: Trial) {
@@ -235,6 +238,23 @@ function performance(slug: string, names: readonly string[], trial?: Trial) {
   ];
 }
 
+/** An app's written review, in the order the page shows it. */
+function reviewMarkdown(review: AppReviewText) {
+  return [
+    review.intro,
+    ...pointsMarkdown(review, "####"),
+    ...(review.quotes ?? []).map(
+      ({ text, source, url }) => "> “" + text + "” " + link(source, url),
+    ),
+    ...review.questions.flatMap(({ q, a, sources }) => [
+      "#### " + q,
+      a,
+      sources.map(([label, url]) => link(label, url)).join(" · "),
+    ]),
+    ...(review.link ? [link(...review.link)] : []),
+  ].flatMap((part) => [part, ""]);
+}
+
 function pilotFeedback(names: readonly string[]): Feedback[] {
   return names.flatMap((name) => {
     const id = pilotIds[name];
@@ -317,16 +337,22 @@ export function buildAlternativesPages(
           "",
           ...(slug === "photoshop"
             ? [
-                ...reviews.map(
-                  (review) =>
-                    link(review.name, url(review.path)) + " · " + review.reason,
-                ),
+                ...reviews
+                  .filter(({ original }) => original === slug)
+                  .map(
+                    (review) =>
+                      link(review.name, url(review.path)) +
+                      " · " +
+                      review.reason,
+                  ),
                 "",
               ]
             : []),
           ...(slug
             ? [
                 "## Grades",
+                "",
+                featuresText(),
                 "",
                 ...(guide && report?.rows.length
                   ? [
@@ -416,6 +442,7 @@ export function buildAlternativesPages(
                   ...[text?.intro, text?.unique, text?.good, text?.bad].flatMap(
                     (line) => (line ? [line, ""] : []),
                   ),
+                  ...(text?.review ? reviewMarkdown(text.review) : []),
                 ];
               })
             : []),
@@ -458,7 +485,7 @@ export function buildAlternativesPages(
               "",
             ];
           }),
-          ...(slug
+          ...(slug && (items.length > 0 || fieldwork?.trial)
             ? [
                 "## Interface comparison",
                 "",
@@ -663,45 +690,33 @@ export function buildAlternativesPages(
                 "",
                 finding,
                 "",
-                ...(slug === "figma"
+                ...(slug === "photoshop"
                   ? [
-                      sampleFindings.figcraft,
-                      sampleFindings.pencil,
-                      sampleFindings.cli,
+                      sampleFindings.poster,
+                      sample("PhotoCraft", "riviera-editor.webp"),
+                      sample("Photoshop", "riviera-photoshop.webp"),
+                      sample("Compositor", "riviera-compositor.webp"),
+                      link("Poster results", evidence("photocraft")),
                       "",
-                      link("Figma import results", evidence("fig-import")),
-                      link("Preview comparisons", evidence("fig-files")),
+                      sampleFindings.photo,
+                      link(
+                        "Compare the PNG exports",
+                        evidence("psd-import/workflow"),
+                      ),
+                      "",
+                      "Three 32-bit files and one artboard with a different crop couldn’t be compared.",
+                      link(
+                        "Per-file data (CSV)",
+                        url("/store-preview/samples/psd/results.csv"),
+                      ),
+                      link("Reproduction instructions", evidence("psd-import")),
+                      link("PSD import results", evidence("psd-import")),
+                      link(
+                        "Reopening in Photoshop",
+                        evidence("psd-import/handoff"),
+                      ),
                     ]
-                  : slug === "photoshop"
-                    ? [
-                        sampleFindings.poster,
-                        sample("PhotoCraft", "riviera-editor.webp"),
-                        sample("Photoshop", "riviera-photoshop.webp"),
-                        sample("Compositor", "riviera-compositor.webp"),
-                        link("Poster results", evidence("photocraft")),
-                        "",
-                        sampleFindings.photo,
-                        link(
-                          "Compare the PNG exports",
-                          evidence("psd-import/workflow"),
-                        ),
-                        "",
-                        "Three 32-bit files and one artboard with a different crop couldn’t be compared.",
-                        link(
-                          "Per-file data (CSV)",
-                          url("/store-preview/samples/psd/results.csv"),
-                        ),
-                        link(
-                          "Reproduction instructions",
-                          evidence("psd-import"),
-                        ),
-                        link("PSD import results", evidence("psd-import")),
-                        link(
-                          "Reopening in Photoshop",
-                          evidence("psd-import/handoff"),
-                        ),
-                      ]
-                    : []),
+                  : []),
                 "",
               ]
             : []),

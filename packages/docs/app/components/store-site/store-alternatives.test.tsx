@@ -11,7 +11,11 @@ import { alternativesGuide } from "./guides";
 import { guideData } from "./guides/comparisons";
 import { alternativeGuide } from "./store-alternative-guides";
 import { StoreAlternatives } from "./store-alternatives";
-import { alternatives, alternativesForApp } from "./store-alternatives-data";
+import {
+  alternativeNames,
+  alternatives,
+  alternativesForApp,
+} from "./store-alternatives-data";
 import { feedbackMarkdown } from "./store-community-data";
 import { appScreenshots, storeApps } from "./store-content";
 import { hasGuideTimings } from "./store-fieldwork";
@@ -27,7 +31,8 @@ it("groups public listings by product and keeps their canonical paths", () => {
     const product = ["lapce", "codeedit"].includes(app.id)
       ? undefined
       : listingCopy(app.id)?.alternative;
-    const products = alternativesForApp(app.id).map((guide) => guide.name);
+    // oracle-change: The English Typora guide leaves out StackEdit, so this reads the names search uses.
+    const products = alternativeNames(app.id);
     expect(products).toEqual(expect.arrayContaining(product ? [product] : []));
     expect(products.length > 0).toBe(!!product);
   }
@@ -37,7 +42,7 @@ it("groups public listings by product and keeps their canonical paths", () => {
     alternatives.find((g) => g.slug === "google-docs")?.apps.map((a) => a.id),
   ).toEqual(["wordcraft"]);
   // oracle-change: Match the hub card to the editor featured by the guide.
-  expect(alternatives.find((g) => g.slug === "figma")?.apps[0].id).toBe(
+  expect(alternatives.find((g) => g.slug === "figma")?.apps[0]?.id).toBe(
     "figcraft",
   );
   expect(
@@ -45,16 +50,16 @@ it("groups public listings by product and keeps their canonical paths", () => {
       .find(({ slug }) => slug === "figma")
       ?.apps.map((app) => app.id),
   ).toEqual(expect.arrayContaining(["figcraft", "openpencil", "design"]));
-  expect(alternativesForApp("code-server")).toContainEqual(
+  expect(alternativesForApp("code-server", "en-US")).toContainEqual(
     expect.objectContaining({ path: "/apps/alternatives/vs-code/" }),
   );
   // oracle-change: FilmCraft remains available for CapCut workflows after OpenCut left Desktop browsing.
-  expect(alternativesForApp("opencut")).toEqual([]);
-  expect(alternativesForApp("filmcraft")).toContainEqual(
+  expect(alternativesForApp("opencut", "en-US")).toEqual([]);
+  expect(alternativesForApp("filmcraft", "en-US")).toContainEqual(
     expect.objectContaining({ path: "/apps/alternatives/capcut/" }),
   );
   for (const guide of alternatives) {
-    expect(appScreenshots(guide.apps[0]).length).toBeGreaterThan(0);
+    expect(appScreenshots(guide.cover).length).toBeGreaterThan(0);
   }
 });
 
@@ -216,8 +221,7 @@ it.each(["polypane", "chromatic", "fresco", "postman"])(
 );
 
 it.each([
-  // oracle-change: Prioritize translation readiness over toolbar placement.
-  ["figma", "figcraft", "Stress test text", "https://www.figma.com/pricing/"],
+  // oracle-change: The checked Figma guide has its own file. The test below covers its app, mods and prices.
   [
     "photoshop",
     "photocraft",
@@ -312,13 +316,45 @@ it("includes the editable drawing pairs in every translated edition and keeps th
     pages
       .filter((p) => p.markdown?.includes("fieldwork-ordered.pdf"))
       .map((p) => p.path),
-  ).toEqual(["/apps/alternatives/figma/"]);
+    // oracle-change: The checked Figma guide replaced that exercise, so no guide sends readers to the file.
+  ).toEqual([]);
+});
+
+it("leads the Figma guide with FigCraft, its mods and everyone’s price", async () => {
+  const path = "/apps/alternatives/figma/";
+  const page = await loader({
+    params: { slug: "figma" },
+    request: new Request(siteUrl + path),
+  });
+  if (!("title" in page)) throw new Error("Expected a comparison");
+  expect(page.items[0]?.path).toBe("/apps/store/figcraft/");
+  expect(
+    page.tasks.filter((t) => t.mod.app === "figcraft").map((t) => t.mod.id),
+  ).toEqual(modsForApp("figcraft").map((m) => m.id));
+  const html = renderToStaticMarkup(
+    <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
+      <MemoryRouter initialEntries={[path]}>
+        <StoreAlternatives page={page} />
+      </MemoryRouter>
+    </AgentNativeI18nProvider>,
+  );
+  const markdown = buildAlternativesPages(undefined).find(
+    (entry) => entry.path === path,
+  )?.markdown;
+  expect(html.indexOf('id="prices"')).toBeGreaterThan(
+    html.indexOf('id="matrix"'),
+  );
+  expect(html).toContain('href="/download/#store=app/figcraft"');
+  expect(markdown).toContain("/apps/store/figcraft/");
+  for (const content of [html, markdown])
+    expect(content).toContain("https://www.figma.com/pricing/");
+  for (const id of ["figcraft", "openpencil"])
+    expect(html).toContain('href="/apps/reviews/' + id + '/"');
 });
 
 it.each([
   "photoshop",
-  "figma",
-  // oracle-change: Acrobat, Word and Lightroom now bring their own checked page files, without the old exercise.
+  // oracle-change: Acrobat, Word, Lightroom and Figma now bring their own checked page files, without the old exercise.
   "illustrator",
   // oracle-change: The checked tldraw guide has no exercise, which is tested below.
 ])(
@@ -576,15 +612,24 @@ it.each(["capcut", "google-photos"])(
       html.indexOf('id="reports"'),
     );
     const perspective = page.reading?.perspective;
-    assert.isDefined(perspective);
     const markdown = buildAlternativesPages(undefined).find(
       (entry) => entry.path === path,
     )?.markdown;
     assert.isDefined(markdown);
-    expect(markdown).toContain(perspective.text);
-    assert.isDefined(perspective.source);
-    expect(html).toContain(perspective.source.url);
-    expect(markdown).toContain(perspective.source.url);
+    if (slug === "google-photos") {
+      // oracle-change: This guide brings its own recommendation and sources.
+      const guide = guideData(slug);
+      assert.isDefined(guide?.takeaway);
+      expect(markdown).toContain(guide.takeaway);
+      const url = "https://docs.immich.app/features/command-line-interface";
+      expect(html).toContain(url);
+      expect(markdown).toContain(url);
+    } else {
+      assert.isDefined(perspective?.source);
+      expect(markdown).toContain(perspective.text);
+      expect(html).toContain(perspective.source.url);
+      expect(markdown).toContain(perspective.source.url);
+    }
 
     expect(page.description).not.toContain("x64");
     expect(html).not.toContain("**");
@@ -595,7 +640,8 @@ it.each(["capcut", "google-photos"])(
     const heroSrc =
       slug === "capcut"
         ? "/store-preview/mods/filmcraft-zoom-clicks.webp"
-        : page.shot.src;
+        : // oracle-change: The opening picture now shows the same screen as Immich's own section.
+          alternativesGuide(slug)?.apps.immich.slides?.[0].src;
     const hero = html.indexOf('src="' + heroSrc);
     expect(firstAction).toBeLessThan(hero);
     expect(hero).toBeLessThan(table);
@@ -776,7 +822,8 @@ it.each(["tinypng", "lucidchart", "outlook"])(
     }
     const src = screenshots.at(0)?.match(/src="([^"]+)"/)?.[1];
     expect(html).toContain('href="' + src + '"');
-    expect(html.includes("199 kB")).toBe(slug === "tinypng");
+    // oracle-change: The checked TinyPNG guide replaced the old size-limit test, so its 199 kB result is gone.
+    expect(html).not.toContain("199 kB");
     expect(html.includes("sample inbox can’t send or receive mail")).toBe(
       slug === "outlook",
     );

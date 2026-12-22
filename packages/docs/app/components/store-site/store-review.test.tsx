@@ -15,9 +15,13 @@ import {
   reviewStudies,
 } from "./guides";
 import { highlightsFor } from "./guides/highlights";
+import { inlineMarkdown } from "./guides/markdown";
+import { InlineText } from "./guides/studies";
+import type { Inline } from "./guides/types";
 import { feedbackFor } from "./store-community-data";
 import { questionsFor } from "./store-comparison-questions";
 import { prices } from "./store-comparison-sources";
+import { storeApps } from "./store-content";
 import { dataDate } from "./store-data-date";
 import { matchedTasks } from "./store-fieldwork";
 import { Prices } from "./store-guide-parts";
@@ -64,7 +68,10 @@ it.each(reviews)(
       "file-compatibility",
     ])
       expect(html).toContain('id="' + id + '"');
-    expect(html).toContain('href="/download/#store=app/' + review.id + '"');
+    const listed = storeApps.some(({ id }) => id === review.id);
+    expect(html.includes('href="/download/#store=app/' + review.id + '"')).toBe(
+      listed,
+    );
     // oracle-change: A review can bring its own matched pair of windows.
     const windows = review.pairs?.windows.map(({ src }) => src) ?? [
       review.window.src,
@@ -267,8 +274,8 @@ it.each(reviews)(
     // oracle-change: Compositor ran two of the four graded tasks, so it has no
     // performance grade and therefore no overall grade.
     expect([overall, values[2]].map((v) => v?.toFixed(1))).toEqual(
-      // oracle-change: PhotoCraft now has a grade in every category.
-      photo ? ["77.7", "83.0"] : [undefined, undefined],
+      // oracle-change: User feedback no longer counts toward Overall, so the other weights grow in proportion.
+      photo ? ["78.8", "83.0"] : [undefined, undefined],
     );
     // The bars run in the trial’s order, not the review’s.
     const bars = html
@@ -322,7 +329,7 @@ it("rejects an editor with no price in both the table and review Markdown", () =
   }
 });
 
-it.each(reviews)(
+it.each(reviews.filter(({ id }) => storeApps.some((app) => app.id === id)))(
   "links to the $name review only from English listings",
   (review) => {
     expect(listingGuides(review.id, "en-US").readingPath).toBe(review.path);
@@ -344,4 +351,16 @@ it("shows quotes only for an app with both a good one and a bad one", () => {
   expect(highlightsFor("notecraft")).toEqual([]);
   expect(highlightsFor("rustyfiles")).toEqual([]);
   expect(highlightsFor("unknown")).toEqual([]);
+});
+
+it("separates two links in a row and leaves a sentence with links alone", () => {
+  const cursor = { text: "Cursor", href: "https://example.com/cursor" };
+  const zed = { text: "Zed", href: "https://example.com/zed" };
+  const text = (parts: Inline[]) =>
+    renderToStaticMarkup(<InlineText parts={parts} />).replace(/<[^>]+>/g, "");
+  expect(text([cursor, zed])).toBe("Cursor · Zed");
+  expect(text(["See ", cursor, " and ", zed, "."])).toBe("See Cursor and Zed.");
+  expect(inlineMarkdown([cursor, zed])).toBe(
+    "[Cursor](https://example.com/cursor) · [Zed](https://example.com/zed)",
+  );
 });

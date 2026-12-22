@@ -584,7 +584,7 @@ const reports: Partial<Record<string, Report>> = {
       summary:
         "All three movies from the HyperFrames command-line tool contained **96 frames**. We checked the title and color patches on every frame. In EffectCraft we checked a single still from each run.",
       method:
-        "December 19, 2026 · M2 Pro · HyperFrames CLI 0.10.42 used one worker at 24 fps. We decoded three four-second MP4s. In EffectCraft 0.26.0 we exported a PNG at one second and checked the same colors and title area. We didn’t test a full EffectCraft movie export. We didn’t run After Effects. Three runs per tested workflow on a shared Mac with uncontrolled background load. We didn’t compare speeds.",
+        "December 19, 2026 · M2 Pro · HyperFrames CLI 0.10.42 used one worker at 24 fps. We decoded three four-second MP4s. In EffectCraft 0.26.0’s web version we exported a PNG at one second and checked the same colors and title area. We didn’t test a full EffectCraft movie export. We didn’t run After Effects. Three runs per tested workflow on a shared Mac with uncontrolled background load. We didn’t compare speeds.",
       source: "media/README.md#titles-over-video",
       runs: [
         {
@@ -4651,7 +4651,7 @@ const reports: Partial<Record<string, Report>> = {
           name: "Trim recordings",
           id: "trim-recordings",
           values: ["verified", "verified"],
-          note: "Both trim unwanted footage. Loom also documents stitching multiple clips into one walkthrough.",
+          note: "Both let you trim a recording. Loom also documents stitching multiple clips into one walkthrough.",
           sources: [
             "https://www.loom.com/products/desktop-screen-recorder",
             "https://github.com/BuilderIO/agent-native/tree/main/templates/clips#features",
@@ -6935,7 +6935,7 @@ const reports: Partial<Record<string, Report>> = {
   },
   "substance-3d-designer": {
     grid: {
-      apps: ["Substance Designer", "MaterialCraft"],
+      apps: ["Substance 3D Designer", "MaterialCraft"],
       rows: [
         {
           name: "Publish SBSAR",
@@ -6961,7 +6961,7 @@ const reports: Partial<Record<string, Report>> = {
           name: "Adjust controls in the painting app",
           id: "exposed-controls",
           values: ["verified", "missing"],
-          note: "An artist can adjust the controls published from Designer in Substance Painter. Store TextureCraft can’t apply a MaterialCraft .mcmat file or change its sliders and colors.",
+          note: "An artist can adjust the controls published from Designer in Substance 3D Painter. Store TextureCraft can’t apply a MaterialCraft .mcmat file or change its sliders and colors.",
           sources: [
             "https://experienceleague.adobe.com/en/docs/substance-3d-designer/using/substance-graphs/manage-parameters/exposing-a-parameter",
             "https://github.com/storytold/texturecraft/blob/ba453860ff28cca2a571b95cebbe19753a8713e5/crates/engine/src/link_cmds/link_job.rs#L352-L357",
@@ -7035,7 +7035,7 @@ const reports: Partial<Record<string, Report>> = {
     },
     feedback: [
       {
-        name: "Substance Designer",
+        name: "Substance 3D Designer",
         period: "2016–2026",
         sources: [
           {
@@ -7055,13 +7055,13 @@ const reports: Partial<Record<string, Report>> = {
   },
   "substance-3d-painter": {
     grid: {
-      apps: ["Substance Painter", "TextureCraft"],
+      apps: ["Substance 3D Painter", "TextureCraft"],
       rows: [
         {
           name: "Open SPP projects",
           id: "open-spp-projects",
           values: ["verified", "missing"],
-          note: "TextureCraft cannot open existing Substance Painter (.spp) projects with their layer stacks yet. Export the texture set from Painter, then paint on the mesh here.",
+          note: "TextureCraft cannot open existing Substance 3D Painter (.spp) projects with their layer stacks yet. Export the texture set from Painter, then paint on the mesh here.",
           sources: [
             "https://experienceleague.adobe.com/en/docs/substance-3d-dev/painter-python/api/substancepainter-package/project",
             "https://github.com/storytold/texturecraft/blob/v0.7.3/docs/ui-parity.md",
@@ -7143,7 +7143,7 @@ const reports: Partial<Record<string, Report>> = {
     },
     feedback: [
       {
-        name: "Substance Painter",
+        name: "Substance 3D Painter",
         period: "2016–2026",
         sources: [
           {

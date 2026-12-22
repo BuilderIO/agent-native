@@ -22,7 +22,7 @@ export const searchDescriptions: Partial<Record<string, string>> = {
   autocad:
     "CADCraft suits 2D plans you share as DXF files. Keep AutoCAD if you work with DWG files, which the CADCraft version in our store can’t open or save.",
   capcut:
-    "FilmCraft suits interviews and screen recordings you cut on a computer. Keep CapCut for automatic captions and making videos on your phone.",
+    "Choose Concat for captioned shorts or Kdenlive for color work and subtitles. Keep CapCut for iPhone editing and its phone templates.",
   chatgpt:
     "Open WebUI suits people who want private chats or models from several companies. Keep ChatGPT if you want no setup, image making or a phone app.",
   "claude-code":
@@ -30,19 +30,19 @@ export const searchDescriptions: Partial<Record<string, string>> = {
   conductor:
     "T3 Code suits people who run several coding agents and use Windows, Linux or Android. Conductor suits Mac users who want agents running in the cloud.",
   cursor:
-    "Zed suits people who want to choose which AI suggests their code. Keep Cursor if your project uses different rules for different files.",
+    "Zed suits people who already use Claude Code or Codex, or want a free editor. Keep Cursor for its Tab autocomplete or its cloud agents.",
   datagrip:
     "DBeaver’s free edition suits queries, edits and CSV exports. Keep DataGrip to copy differences between tables, which DBeaver only does in paid editions.",
   "dbdiagram-io":
-    "drawDB suits drawing a database by hand on your own computer, with no account. Keep dbdiagram.io if you write DBML or your team reviews changes in it.",
+    "drawDB suits designing a database on your own, with no account. Keep dbdiagram.io to edit with colleagues or keep DBML files in VS Code.",
   dropbox:
     "Syncthing keeps your own computers in step, free and with no account. Keep Dropbox if you send people links or your devices are rarely on together.",
   excel:
-    "GridCraft suits budgets and charts in XLSX files. Univer Sheets suits lists and sums, but can’t open XLSX files. Keep Excel for macros and editing together.",
+    "LibreOffice Calc is the best free alternative to Excel. GridCraft looks most like it, and GenOffice adds AI. Keep Excel for files you send back and forth.",
   figma:
     "FigCraft suits one person designing screens and clickable prototypes. OpenPencil suits screens without prototypes. Keep Figma if your team edits together.",
   "final-cut-pro":
-    "FilmCraft suits videos you edit and finish yourself. Keep Final Cut Pro if another editor needs your project or you want automatic captions.",
+    "Choose Kdenlive for multicamera interviews or Shotcut for a single camera and captions. Keep Final Cut Pro for existing libraries. FilmCraft lists older XML versions.",
   finder:
     "RustyFiles suits moving files between two folders and pulling single files out of a ZIP. Its Mac version is a beta, so keep using Finder too.",
   gmail:
@@ -56,7 +56,7 @@ export const searchDescriptions: Partial<Record<string, string>> = {
   "google-photos":
     "Immich suits a private photo library on your own Linux computer. Keep Google Photos if you want your phone backed up without running a server.",
   "google-sheets":
-    "Univer Sheets suits a private budget on your own computer. Keep Google Sheets for editing together, seeing who changed what and working with Excel files.",
+    "GridCraft suits spreadsheets only you use. Univer Sheets suits developers building an app. Stay with Google Sheets if your team edits together.",
   illustrator:
     "VectorCraft suits logos and print PDFs. SVG-Edit suits simple SVG files in a browser. Keep Illustrator if someone else needs to edit your AI files.",
   indesign:
@@ -65,7 +65,7 @@ export const searchDescriptions: Partial<Record<string, string>> = {
     "LightCraft suits sorting and editing RAW photos on one computer. Keep Lightroom if you also edit on your phone or rely on a Classic catalog.",
   loom: "Agent-Native Clips suits people who want recordings, meetings and voice notes in one place. Keep Loom if you’d rather not connect storage to share a link.",
   lucidchart:
-    "Mermaid suits diagrams in your docs, drawDB suits databases and Graphviz suits networks. Keep Lucidchart if your team edits diagrams together.",
+    "Excalidraw suits quick sketches, Mermaid suits diagrams in your docs and drawDB suits databases. Keep Lucidchart for shared, formal diagrams or Visio files.",
   manus:
     "OpenClaw suits people happy to set up software and run small jobs on their own computer. Manus suits people who want finished reports with no setup.",
   midjourney:

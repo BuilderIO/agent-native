@@ -24,8 +24,9 @@ export function productText(page: AlternativesGuide, id: string) {
     : new Map(Object.entries(page.apps)).get(id);
 }
 
+/** An app that isn't in the Store, from the guide or the review that adds it. */
 export function outsideApp(name: string) {
-  return alternatives
+  return [...alternatives, ...reviews]
     .flatMap(({ outside = [] }) => outside)
     .find((app) => app.name === name);
 }

@@ -235,7 +235,7 @@ export function feedbackSummary({ sources, bugReports }: Reports) {
     counts: total >= enoughReports ? counts : undefined,
     text: total
       ? total + (total === 1 ? " report" : " reports")
-      : "Not enough reviews yet",
+      : "Still collecting reports",
     plus,
   };
 }

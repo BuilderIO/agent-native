@@ -3,16 +3,23 @@ import { cleanup, render, within } from "@testing-library/react";
 import { afterEach, assert, expect, it } from "vitest";
 
 import { benchmarkRows } from "../../lib/store-report.server";
+import { methodologyMarkdown } from "./benchmark-methodology";
+import { comparedFiles, standardFor } from "./guides/formats";
 import { alternatives } from "./store-alternatives-data";
 import { EvenIcon } from "./store-even-icon";
 import { guideScore } from "./store-file-results";
+import { gradePanels } from "./store-grade-preview";
 import { appGrades, GradeTable, originalGrades } from "./store-grade-table";
+import { featureReportMarkdown } from "./store-photo-report-data";
 import {
   appValues,
+  comparesFiles,
   defaults,
   featureScore,
   fitScore,
   gradeColumns,
+  featuresText,
+  gradesMarkdown,
   missingGrades,
   originalValues,
   overallWeights,
@@ -53,9 +60,11 @@ const cells = (view: ReturnType<typeof render>, name: string) => {
     .map((cell) => cell.textContent);
 };
 
-it("gives an overall grade only to a product graded in every category", () => {
+it("gives an overall grade only to a product graded in every category that counts", () => {
   expect(guideScore(full).score).not.toBeNull();
-  expect(guideScore({ ...full, feedback: null }).score).toBeNull();
+  // oracle-change: User feedback no longer counts toward Overall, so an app can have an overall grade without it.
+  expect(guideScore({ ...full, feedback: null }).score).not.toBeNull();
+  expect(guideScore({ ...full, performance: null }).score).toBeNull();
   const view = render(
     <GradeTable
       products={[
@@ -90,6 +99,27 @@ it("never lets a row we couldn’t check, or a list checked for one app, raise a
   // A 100 without the unknown row and B 87.5 with it missing.
   expect(featureScore([...yes(7), ...rows("unknown")], 0)).toBeNull();
 
+  // Source access is graded under Customization, so its row never counts, even
+  // as an unknown one.
+  const openSource: Row = {
+    id: "open-source",
+    values: ["missing"],
+    sources: ["source"],
+  };
+  const uncheckedSource: Row = {
+    ...openSource,
+    id: "source-code",
+    values: ["unknown"],
+  };
+  expect(featureScore([...yes(4), openSource], 0)).toBe(100);
+  expect(featureScore([...yes(4), uncheckedSource], 0)).toBe(100);
+  expect(featureScore([...yes(4), ...rows("missing"), openSource], 0)).toBe(80);
+  const page = (slug: string) => featureReportMarkdown(slug).join("\n");
+  for (const slug of ["notion", "vs-code"])
+    expect(page(slug)).toContain("The open source row isn’t counted here");
+  expect(page("amplitude")).toContain("The source code row isn’t counted here");
+  expect(page("photoshop")).not.toContain("isn’t counted here");
+
   // The extra list can lower a score, never raise it.
   const mixed = [...yes(3), ...rows("missing")];
   expect(featureScore(mixed, 0)).toBe(75);
@@ -101,14 +131,19 @@ it("says why user feedback has no grade", () => {
   const line = (feedbackGap: "few" | "checking" | "split", performance = 83) =>
     missingGrades(
       "PhotoCraft",
+      // This line only mentions feedback while it counts toward Overall.
       appValues(
-        guideScore({
-          ...full,
-          feedback: null,
-          feedbackGap,
-          performance: performance || null,
-        }),
+        fitScore(
+          guideScore({
+            ...full,
+            feedback: null,
+            feedbackGap,
+            performance: performance || null,
+          }),
+          overallWeights(true),
+        ),
       ),
+      true,
     );
   expect(line("few")).toBe(
     "No overall grade yet. PhotoCraft needs more user reports.",
@@ -153,7 +188,8 @@ it("keeps every grade column that applies to the page", () => {
     expect(cells(empty, name)[0]).toBe("Not yet graded");
   expect(
     empty.getByText(
-      "Performance, user feedback and overall grades are coming.",
+      // oracle-change: Some of these tests may never happen, so the note no longer promises a grade.
+      "Performance, user feedback and overall aren’t graded yet.",
     ),
   ).toBeTruthy();
   cleanup();
@@ -163,7 +199,8 @@ it("keeps every grade column that applies to the page", () => {
   expect(cells(weak, "Adobe Photoshop")[column]).toBe("D12");
   expect(cells(weak, "PhotoCraft")[column]).toBe("Not yet graded");
   expect(
-    weak.getByText("Performance and overall grades are coming."),
+    // oracle-change: Same new wording, for two names.
+    weak.getByText("Performance and overall aren’t graded yet."),
   ).toBeTruthy();
   cleanup();
   const web = render(
@@ -180,10 +217,77 @@ it("keeps every grade column that applies to the page", () => {
   expect(headers(web)).toContain("Overall");
 });
 
+it("gives the original an A for its own file format, without a number", () => {
+  const scores = {
+    features: 80,
+    performance: 90,
+    feedback: 60,
+    development: 100,
+    compares: true,
+  };
+  expect(originalValues(scores).overall).toBeNull();
+  const standard = standardFor("photoshop", "Adobe Photoshop");
+  expect(standard).toBe(
+    "PSD is Photoshop’s own format, so it’s the standard we compare the others with. We didn’t measure it.",
+  );
+  // It counts as 100, and the other grades are still needed.
+  const own = originalValues({ ...scores, standard }, overallWeights(true));
+  expect(own.overall).toBeCloseTo(32 + 20 + 18 + 10 + 6);
+  expect(
+    originalValues({ ...scores, standard, performance: null }).overall,
+  ).toBeNull();
+  expect(gradesMarkdown(own, Array(6).fill(true))).toContain(
+    "- Compatibility · A · Sets the standard. " + standard,
+  );
+
+  const product = originalGrades(
+    "Photoshop",
+    "Photoshop",
+    "",
+    { ...scores, standard },
+    "reports",
+  );
+  const view = render(
+    <GradeTable
+      products={[product]}
+      panels={(item) => gradePanels({ product: item, products: [product] })}
+    />,
+  );
+  const cell = cells(view, "Photoshop").at(
+    gradeColumns.indexOf("Compatibility"),
+  );
+  expect(cell).toContain("ASets the standard");
+  expect(cell).toContain(standard);
+  expect(cell).not.toContain("100");
+  cleanup();
+  // The guides’ table has no other panels, and still gives the reason.
+  const guide = render(<GradeTable products={[product]} />);
+  expect(
+    cells(guide, "Photoshop").at(gradeColumns.indexOf("Compatibility")),
+  ).toContain(standard);
+});
+
+it("records which files every guide compares", () => {
+  for (const { slug, name } of alternatives) {
+    const applies = comparesFiles(slug);
+    // Code editors compare extensions, and other guides have no files.
+    expect([slug, Boolean(comparedFiles[slug])]).toEqual([slug, applies]);
+    expect(applies || standardFor(slug, name) === undefined).toBe(true);
+  }
+  expect(standardFor("lightroom", "Adobe Lightroom")).toBeUndefined();
+  expect(standardFor("after-effects", "Adobe After Effects")).toContain(
+    "After Effects’ own format",
+  );
+  expect(standardFor("acrobat", "Adobe Acrobat")).toMatch(
+    /^Adobe created PDF, .* We didn’t measure it\.$/,
+  );
+});
+
 it("can leave user feedback out of the overall grade with one setting", () => {
   const on = overallWeights(true);
   const off = overallWeights(false);
-  expect(defaults).toEqual(on);
+  // oracle-change: User feedback no longer counts toward Overall, so the other weights grow in proportion.
+  expect(defaults).toEqual(off);
   const measured = guideScore(full);
   const silent = { ...measured, feedback: null };
   expect(fitScore(silent, on).score).toBeNull();
@@ -217,6 +321,32 @@ it("can leave user feedback out of the overall grade with one setting", () => {
   expect(rankingNote(rankApps([silent], on), true)).not.toContain("apart from");
   expect(weightsText(true)).toContain("user feedback for 10%");
   expect(weightsText(false)).toContain("doesn’t count toward the overall one");
+});
+
+it("shows user feedback beside the overall grade, not as a share of it", () => {
+  const product = appGrades(app, "PhotoCraft", full, undefined, "reports");
+  const panels = gradePanels({ product, products: [product] });
+  expect(panels.map(({ label }) => label)).toContain("User feedback");
+  const panel = panels.find(({ label }) => label === "Overall")?.panel;
+  const { container } = render(<>{panel}</>);
+  expect(container.textContent).toContain("Development11% of the grade");
+  expect(container.textContent).not.toContain("User feedback");
+  expect(weightsText()).toContain(
+    "User feedback has its own grade and doesn’t count toward the overall one.",
+  );
+  expect(methodologyMarkdown()).not.toMatch(/User feedback · \d+%/);
+});
+
+it("says why an app’s features grade can differ between pages", () => {
+  const why = ", so an app’s score can differ from page to page.";
+  expect(featuresText()).toBe(
+    "Each page scores the features people need when switching from that app" +
+      why,
+  );
+  expect(featuresText("Photoshop")).toBe(
+    "This page scores the features people need when switching from Photoshop" +
+      why,
+  );
 });
 
 it("gives no overall score without a measured performance score", () => {

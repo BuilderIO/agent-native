@@ -39,6 +39,11 @@
     "note": "Free, with no paid plans or upgrades in the app. AI features need an AI account.",
     "url": "https://www.agent-native.com/apps/store/calendar/"
   },
+  "Agent-Native Design": {
+    "label": "Free",
+    "note": "The app is open source. Our hosted version comes with free AI credits up to a daily limit, or you can use your own AI key.",
+    "url": "https://github.com/BuilderIO/agent-native/blob/main/templates/design/CHANGELOG.md"
+  },
   "Agent-Native Clips": {
     "label": "Free",
     "note": "The open-source recorder is free. Share links require connected storage, which may cost extra.",
@@ -244,6 +249,11 @@
     "note": "Free self-hosted edition. You supply the server, storage and backups.",
     "url": "https://github.com/immich-app/immich"
   },
+  "Kdenlive": {
+    "label": "Free",
+    "note": "The open-source video editor is free and has no paid version.",
+    "url": "https://kdenlive.org/"
+  },
   "Lapce": {
     "label": "Free",
     "note": "The desktop code editor is free under Apache 2.0.",
@@ -278,6 +288,11 @@
     "label": "Free",
     "note": "The open-source material editor runs locally without a subscription.",
     "url": "https://github.com/storytold/materialcraft"
+  },
+  "Material Maker": {
+    "label": "Free",
+    "note": "Free on itch.io and GitHub. The $14.99 Steam version is a way to support the project.",
+    "url": "https://rodzilla.itch.io/material-maker"
   },
   "Memos": {
     "label": "Free",
@@ -414,6 +429,11 @@
     "note": "The MIT-licensed desktop file manager is free.",
     "url": "https://github.com/gelenmedya/rustyfiles"
   },
+  "Shotcut": {
+    "label": "Free",
+    "note": "The open-source video editor is free.",
+    "url": "https://www.shotcut.org/"
+  },
   "SVG-Edit": {
     "label": "Free",
     "note": "Open-source SVG editor that runs in your browser.",
@@ -449,12 +469,12 @@
     "note": "The Apache 2.0 Markdown editor is free to self-host. Hosting may cost extra.",
     "url": "https://github.com/benweet/stackedit"
   },
-  "Substance Designer": {
+  "Substance 3D Designer": {
     "label": "$59.99/mo",
     "url": "https://www.adobe.com/products/substance3d/plans.html",
     "note": "The individual Substance 3D Collection includes both Painter and Designer."
   },
-  "Substance Painter": {
+  "Substance 3D Painter": {
     "label": "$59.99/mo",
     "url": "https://www.adobe.com/products/substance3d/plans.html",
     "note": "The individual Substance 3D Collection includes both Painter and Designer."
@@ -579,6 +599,16 @@
     "note": "The free cloud plan includes 10 GB, files up to 10 MB and three people. The community edition is free to run on your own server.",
     "url": "https://affine.pro/pricing"
   },
+  "MarkText": {
+    "label": "Free",
+    "note": "Free and open source under the MIT license.",
+    "url": "https://github.com/marktext/marktext"
+  },
+  "Zettlr": {
+    "label": "Free",
+    "note": "Free and open source under the GPL 3.0 license.",
+    "url": "https://github.com/Zettlr/Zettlr"
+  },
   "Vikunja": {
     "label": "Free",
     "note": "Free on your own server. Hosting by the Vikunja team starts at €4 a month.",
@@ -598,5 +628,10 @@
     "label": "Free",
     "note": "Free and open source. The AI assistant uses your own key or a model on your computer.",
     "url": "https://github.com/genspark-ai/genoffice"
+  },
+  "Concat": {
+    "label": "Free",
+    "note": "The open-source desktop editor is free. It’s an early release.",
+    "url": "https://github.com/jub0t/Concat"
   }
 }

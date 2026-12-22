@@ -11,7 +11,7 @@ import { Grade } from "./store-grade";
 import type { GradedProduct } from "./store-grade-table";
 import { Highlights } from "./store-highlights";
 import { reviewCopy } from "./store-review-data";
-import { weightsText } from "./store-scoring";
+import { featuresText, weightsText } from "./store-scoring";
 import { useStorePath } from "./store-site-flag";
 
 const copy = {
@@ -22,7 +22,7 @@ const copy = {
   credits: "Credits",
   license: "License",
   feedback:
-    "The grade needs at least 40 firsthand reports. The bar shows every firsthand report we read. We never score bug trackers, support forums or reviews of a phone app we don’t compare.",
+    "The grade needs at least 40 firsthand reports. The bar shows the reports we counted. We never score bug trackers, support forums or reviews of a phone app we don’t compare.",
 };
 
 const section =
@@ -390,7 +390,14 @@ export function Credits({ items }: { items: Credit[] }) {
   );
 }
 
-export function HowWeGrade({ children }: { children: ReactNode }) {
+export function HowWeGrade({
+  original,
+  children,
+}: {
+  /** The app a review compares with. */
+  original?: string;
+  children: ReactNode;
+}) {
   const path = useStorePath();
   const text = "m-0 max-w-[80ch] leading-relaxed";
   return (
@@ -407,6 +414,7 @@ export function HowWeGrade({ children }: { children: ReactNode }) {
         </summary>
         <div className="grid gap-4 pb-6 text-[var(--b-text-secondary)]">
           <p className={text}>{weightsText()}</p>
+          <p className={text}>{featuresText(original)}</p>
           <p className={text}>
             <Highlights
               text={`**User feedback.** ${feedbackMeaning} ${copy.feedback}`}

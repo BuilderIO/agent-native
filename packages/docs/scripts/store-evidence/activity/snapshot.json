@@ -82,6 +82,16 @@
       "mirror": false,
       "commits": [0, 0, 0, 352, 266, 165]
     },
+    "jub0t/Concat": {
+      "repo": "jub0t/Concat",
+      "branch": "main",
+      "oid": "08b59d72020972f5a4b31b2aa9c2ca268c5fdb25",
+      "created": "2026-08-25",
+      "last": "2026-12-18",
+      "archived": false,
+      "mirror": false,
+      "commits": [0, 0, 155, 606, 520, 514]
+    },
     "dbeaver/dbeaver": {
       "repo": "dbeaver/dbeaver",
       "branch": "devel",
@@ -232,6 +242,16 @@
       "mirror": false,
       "commits": [270, 262, 252, 217, 287, 364]
     },
+    "KDE/kdenlive": {
+      "repo": "KDE/kdenlive",
+      "branch": "master",
+      "oid": "5fdc1e75777b98531cd2bf1c6574d4961f49e851",
+      "created": "2015-09-18",
+      "last": "2026-12-22",
+      "archived": false,
+      "mirror": true,
+      "commits": [106, 102, 91, 101, 155, 333]
+    },
     "lapce/lapce": {
       "repo": "lapce/lapce",
       "branch": "master",
@@ -271,6 +291,16 @@
       "archived": false,
       "mirror": false,
       "commits": [0, 0, 0, 0, 1077, 4408]
+    },
+    "RodZill4/material-maker": {
+      "repo": "RodZill4/material-maker",
+      "branch": "master",
+      "oid": "8ab66fa760e241a125cfcacf54a204778d349f51",
+      "created": "2018-07-22",
+      "last": "2026-12-05",
+      "archived": false,
+      "mirror": false,
+      "commits": [72, 128, 16, 37, 118, 27]
     },
     "storytold/materialcraft": {
       "repo": "storytold/materialcraft",
@@ -421,6 +451,16 @@
       "archived": false,
       "mirror": false,
       "commits": [0, 0, 0, 0, 0, 1221]
+    },
+    "mltframework/shotcut": {
+      "repo": "mltframework/shotcut",
+      "branch": "master",
+      "oid": "0aa8d786f0e5e5b3f705603b0735385b9494a55a",
+      "created": "2012-04-23",
+      "last": "2026-12-21",
+      "archived": false,
+      "mirror": false,
+      "commits": [46, 41, 58, 53, 54, 46]
     },
     "tangency-labs/solidcraft": {
       "repo": "tangency-labs/solidcraft",

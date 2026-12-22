@@ -37,6 +37,10 @@
     "scope": "The Mac image editor by Robbie Tilton."
   },
   {
+    "name": "Concat",
+    "repo": "jub0t/Concat"
+  },
+  {
     "name": "DBeaver",
     "repo": "dbeaver/dbeaver",
     "scope": "Community Edition."
@@ -108,6 +112,10 @@
     "scope": "Shared repository for the server, web app and mobile apps."
   },
   {
+    "name": "Kdenlive",
+    "repo": "KDE/kdenlive"
+  },
+  {
     "name": "Lapce",
     "repo": "lapce/lapce"
   },
@@ -129,6 +137,10 @@
     "name": "MailCraft",
     "repo": "UCSLabs/mailcraft",
     "scope": "Upstream project includes more than the offline Store demo."
+  },
+  {
+    "name": "Material Maker",
+    "repo": "RodZill4/material-maker"
   },
   {
     "name": "MaterialCraft",
@@ -196,6 +208,10 @@
   {
     "name": "RustyFiles",
     "repo": "gelenmedya/rustyfiles"
+  },
+  {
+    "name": "Shotcut",
+    "repo": "mltframework/shotcut"
   },
   {
     "name": "SolidCraft",
