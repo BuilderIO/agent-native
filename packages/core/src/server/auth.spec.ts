@@ -7626,7 +7626,7 @@ describe("server/auth", () => {
       vi.doMock("../db/client.js", () => ({
         getEnclosingTransactionDbExec: () => undefined,
         getDbExec: () => ({
-          execute: vi.fn(async (query: any) => {
+          execute: vi.fn(async (query: string | { sql?: string }) => {
             const sql = typeof query === "string" ? query : query.sql;
             if (sql?.includes("SELECT email, created_at FROM sessions")) {
               legacyReads += 1;
@@ -7650,7 +7650,7 @@ describe("server/auth", () => {
       const app = createMockApp();
       await expect(autoMountAuth(app)).resolves.toBe(true);
       const sessionHandler = app.use.mock.calls.find(
-        (call: any[]) => call[0] === "/_agent-native/auth/session",
+        (call: unknown[]) => call[0] === "/_agent-native/auth/session",
       )?.[1];
       const event = createMockEvent({
         path: "/_agent-native/auth/session",
@@ -7683,7 +7683,7 @@ describe("server/auth", () => {
       vi.doMock("../db/client.js", () => ({
         getEnclosingTransactionDbExec: () => undefined,
         getDbExec: () => ({
-          execute: vi.fn(async (query: any) => {
+          execute: vi.fn(async (query: string | { sql?: string }) => {
             const sql = typeof query === "string" ? query : query.sql;
             if (sql?.includes("SELECT u.email, s.expires_at")) {
               activeReads += 1;
@@ -7713,7 +7713,7 @@ describe("server/auth", () => {
       const app = createMockApp();
       await expect(autoMountAuth(app)).resolves.toBe(true);
       const sessionHandler = app.use.mock.calls.find(
-        (call: any[]) => call[0] === "/_agent-native/auth/session",
+        (call: unknown[]) => call[0] === "/_agent-native/auth/session",
       )?.[1];
       const event = createMockEvent({
         path: "/_agent-native/auth/session",
@@ -7765,7 +7765,7 @@ describe("server/auth", () => {
       }));
       // One executor, like the real client: the ledger snapshot is memoized per executor.
       const dbExec = {
-        execute: vi.fn(async (query: any) => {
+        execute: vi.fn(async (query: string | { sql?: string }) => {
           const sql = typeof query === "string" ? query : query.sql;
           if (
             sql?.includes("SELECT store_id, name FROM _an_store_migrations")
@@ -7800,7 +7800,7 @@ describe("server/auth", () => {
       const app = createMockApp();
       await expect(autoMountAuth(app)).resolves.toBe(true);
       const sessionHandler = app.use.mock.calls.find(
-        (call: any[]) => call[0] === "/_agent-native/auth/session",
+        (call: unknown[]) => call[0] === "/_agent-native/auth/session",
       )?.[1];
       const event = createMockEvent({
         path: "/_agent-native/auth/session",
