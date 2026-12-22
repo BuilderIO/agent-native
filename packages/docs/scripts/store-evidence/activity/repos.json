@@ -1,18 +1,8 @@
 [
   {
-    "name": "Agent-Native Calendar",
-    "repo": "BuilderIO/agent-native",
-    "scope": "Whole Agent-Native repository, including work outside Calendar."
-  },
-  {
     "name": "Agent-Native Clips",
     "repo": "BuilderIO/agent-native",
     "scope": "Whole Agent-Native repository, including work outside Clips."
-  },
-  {
-    "name": "Agent-Native Mail",
-    "repo": "BuilderIO/agent-native",
-    "scope": "Whole Agent-Native repository, including work outside Mail."
   },
   {
     "name": "AppFlowy",
@@ -60,6 +50,10 @@
     "repo": "storytold/designcraft"
   },
   {
+    "name": "drawDB",
+    "repo": "drawdb-io/drawdb"
+  },
+  {
     "name": "EffectCraft",
     "repo": "storytold/effectcraft"
   },
@@ -75,6 +69,11 @@
   {
     "name": "FilmCraft",
     "repo": "storytold/filmcraft"
+  },
+  {
+    "name": "GenOffice Sheets",
+    "repo": "genspark-ai/genoffice",
+    "scope": "The whole GenOffice suite, not only Sheets."
   },
   {
     "name": "Ghostty",
@@ -106,6 +105,11 @@
   {
     "name": "Lapce",
     "repo": "lapce/lapce"
+  },
+  {
+    "name": "LibreOffice Calc",
+    "repo": "LibreOffice/core",
+    "scope": "The whole LibreOffice suite, not only Calc."
   },
   {
     "name": "LightCraft",
@@ -158,6 +162,10 @@
     "scope": "OpenCode by Anomaly. The older opencode-ai project is separate."
   },
   {
+    "name": "openDAW",
+    "repo": "andremichelle/openDAW"
+  },
+  {
     "name": "OpenPencil",
     "repo": "open-pencil/open-pencil",
     "scope": "The Figma-compatible design editor."
@@ -180,10 +188,6 @@
     "repo": "gelenmedya/rustyfiles"
   },
   {
-    "name": "SVG-Edit",
-    "repo": "SVG-Edit/svgedit"
-  },
-  {
     "name": "SolidCraft",
     "repo": "tangency-labs/solidcraft"
   },
@@ -204,6 +208,10 @@
     "repo": "super-productivity/super-productivity"
   },
   {
+    "name": "SVG-Edit",
+    "repo": "SVG-Edit/svgedit"
+  },
+  {
     "name": "Syncthing",
     "repo": "syncthing/syncthing",
     "scope": "Core synchronization service and browser UI."
@@ -218,9 +226,18 @@
     "repo": "storytold/texturecraft"
   },
   {
+    "name": "tldraw",
+    "repo": "tldraw/tldraw",
+    "scope": "Shared repository includes the tldraw.com app and SDK."
+  },
+  {
     "name": "Univer Sheets",
     "repo": "dream-num/univer",
     "scope": "Shared Univer repository for Sheets, Docs and Slides. Pro plugins are separate."
+  },
+  {
+    "name": "VectorCraft",
+    "repo": "storytold/vectorcraft"
   },
   {
     "name": "VS Code",
@@ -231,10 +248,6 @@
     "name": "VS Code (OSS)",
     "repo": "coder/code-server",
     "scope": "The Store ships code-server, a browser edition built on Code - OSS."
-  },
-  {
-    "name": "VectorCraft",
-    "repo": "storytold/vectorcraft"
   },
   {
     "name": "Warp",
@@ -253,18 +266,5 @@
     "name": "Zen",
     "repo": "zen-browser/desktop",
     "scope": "Zen Browser for desktop, built on Firefox."
-  },
-  {
-    "name": "drawDB",
-    "repo": "drawdb-io/drawdb"
-  },
-  {
-    "name": "openDAW",
-    "repo": "andremichelle/openDAW"
-  },
-  {
-    "name": "tldraw",
-    "repo": "tldraw/tldraw",
-    "scope": "Shared repository includes the tldraw.com app and SDK."
   }
 ]

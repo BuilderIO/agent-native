@@ -1,4 +1,4 @@
-import launches from "../../../scripts/store-evidence/editors/readable/trials.json";
+import { desktopEditors, editorLaunchNote } from "./store-performance-reading";
 import { evidenceUrl } from "./store-photo-report-data";
 
 const copy = {
@@ -7,24 +7,17 @@ const copy = {
     "In all eight rounds, Lapce, Zed and CodeEdit each showed the first lines before VS Code did. Even the closest gap was over half a second. Lapce and Zed were too close to call.",
   scale: "Median time to readable text · Lower is faster",
   method:
-    "All 32 launches displayed the expected text. We opened the same 1.8 MiB YAML file eight times per app on an M2 Pro after one warm-up each. Each band brackets the moment text appeared between screen captures. We didn’t time when typing became possible.",
+    "After one warm-up, we opened the same 1.8 MiB YAML file eight times per app on an M2 Pro. Each range runs from the last check with no window or a blank document to the first screenshot showing both YAML keys.",
   source: "See all 32 launches and first runs",
 };
 
-function middle(values: number[]) {
-  const sorted = [...values].sort((a, b) => a - b);
-  const lower = sorted.at(3);
-  const upper = sorted.at(4);
-  if (sorted.length !== 8 || lower === undefined || upper === undefined)
-    throw new Error("Expected eight measured launches");
-  return (lower + upper) / 2;
-}
-
-const rows = Object.entries(launches).map(([name, runs]) => ({
-  name,
-  low: Math.floor(middle(runs.map((r) => r.low))),
-  high: Math.ceil(middle(runs.map((r) => r.high))),
-}));
+const rows = desktopEditors
+  .map(({ name, low, high }) => ({
+    name,
+    low: Math.floor(low),
+    high: Math.ceil(high),
+  }))
+  .sort((a, b) => a.low - b.low);
 const end = Math.ceil(Math.max(...rows.map((r) => r.high)) / 100) * 100;
 
 export function EditorOpen() {
@@ -61,7 +54,7 @@ export function EditorOpen() {
           </div>
         ))}
         <p className="mt-3 text-sm leading-relaxed text-[var(--b-text-secondary)]">
-          {copy.method}
+          {copy.method} {editorLaunchNote}
         </p>
         <a
           className="text-sm underline underline-offset-4"

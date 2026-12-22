@@ -10,6 +10,7 @@ reddit = read("reddit/reports.json") + read("reddit/other.json")
 additional = read("additional.json")
 sites = {
     "youtube": ("YouTube", "https://www.youtube.com/watch?"),
+    "bluesky": ("Bluesky", "https://bsky.app/profile/"),
     "trustpilot": ("Trustpilot", "https://www.trustpilot.com/reviews/"),
     "osd": ("Open Source Design", "https://discourse.opensourcedesign.net/t/"),
     "github": ("GitHub", "https://github.com/robbietilton/Compositor/issues/"),
@@ -28,8 +29,8 @@ for app,name in names.items():
             elif row["url"].endswith("id=50234179"):
                 row.update(sentiment="positive", summary="Switched from Photoshop for daily work and found PhotoCraft faster for their tasks.")
     hn = [r for r in records if "sentiment" in r]
-    if app == "lapce":
-        hn.extend(read("lapce-followup.json"))
+    if app in ("lapce", "code-server"):
+        hn.extend(read(f"{app}-followup.json"))
         assert len({r["url"] for r in hn}) == len(hn)
         hn.sort(key=lambda row: row["date"], reverse=True)
     rd = [r for r in reddit if r["app"]==app]

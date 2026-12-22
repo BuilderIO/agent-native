@@ -152,8 +152,27 @@ const ptBR = {
     cliSetup: "Ver o guia da habilidade e da CLI",
     cliTerminal: "Terminal",
     cliSkills: "Habilidades do agente",
+    fullComparison: "Ler a comparação completa",
+    modsIntro:
+      "Com os mods, você pode adicionar recursos ou mudar a aparência e o funcionamento do app.",
     modsDescription:
       "Encontre mods por app ou tarefa, veja o que muda e abra os mods no Agent-Native.",
+    modsWhat: {
+      heading: "Faça um app funcionar do seu jeito",
+      intro:
+        "Os mods adicionam recursos a um app ou mudam a aparência dele. Escolha um abaixo ou diga ao seu agente de IA o que você quer.",
+      all: "Todos",
+      title: "Os mods mudam a aparência e o funcionamento de um app",
+      body: "Adicione um mod feito por outra pessoa ou descreva a mudança que você quer e peça ao seu agente para fazê-la. Você pode remover um mod quando quiser ou compartilhar o seu para que outros usem. Os mods funcionam com muitos dos apps gratuitos e de código aberto da Loja.",
+      developers:
+        "Para desenvolvedores, é como um gerenciador de pacotes para edições no código-fonte de um app.",
+      guide: "Como os mods funcionam",
+      darkroomBefore:
+        "Foto de um lago nas montanhas com menus acima e painéis encaixados à direita.",
+      darkroomAfter:
+        "A mesma foto preenche a janela, com um painel de cores e ferramentas flutuando sobre ela.",
+      with: "{{app}} com o mod {{mod}}",
+    },
     univerLimit:
       "Esta versão do Univer não importa nem exporta arquivos do Excel.",
     modGuides: {
@@ -701,7 +720,6 @@ const ptBR = {
     },
     storeName: "Loja",
     discover: "Descobrir",
-    appsAndMods: "Apps e mods",
     openInApp: "Abrir no aplicativo",
     openInAgentNative: "Abrir no Agent-Native",
     seeAllMods: "Ver todos os mods",
@@ -971,6 +989,7 @@ const ptBR = {
   },
   docs: {
     navigateAria: "Navegar pelos docs",
+    pages: "Páginas",
     onThisPage: "Nesta página",
     copyMarkdown: "Copiar doc como Markdown",
     copiedMarkdown: "Markdown copiado",
@@ -1526,6 +1545,8 @@ const ptBR = {
     customizeOnline: "Online",
     customizeOnlineBadge: "Entrar na lista de espera",
     customizeLocally: "Local",
+    newerAppNote:
+      "O app para desktop abre uma versão mais recente do {{name}}, separada deste modelo.",
     communityNew: "Novo",
     communityComingSoon: "Em breve",
     communityGithubStars: "{{count}} estrelas no GitHub",
@@ -1816,7 +1837,7 @@ const ptBR = {
           "O Agent-Native Calendar é um assistente de agendamento com IA gratuito e de código aberto que se conecta ao Google Calendar. Use um agente de IA para gerenciar eventos e encontrar horários, ou compartilhe links de reserva para que outras pessoas agendem com você.",
         question2: "Quais calendários posso conectar?",
         answer2:
-          "Conecte várias contas do Google para ver os eventos delas juntos. Eventos novos e atualizados são gravados no calendário principal da conta selecionada. Você também pode exibir feeds ICS ou webcal somente leitura; eles não são integrações bidirecionais com Outlook ou Apple Calendar. Calendários do Google compartilhados são somente visualização e não bloqueiam a disponibilidade de reserva.",
+          "Conecte várias contas do Google para ver os eventos delas juntos. Eventos novos e atualizados são gravados no calendário principal da conta selecionada. Você também pode exibir feeds ICS ou webcal somente leitura; eles não são integrações bidirecionais com Outlook ou Apple Calendar. Calendários do Google compartilhados são somente visualização.",
         question3: "O que o agente de IA pode fazer com meu calendário?",
         answer3:
           "Seu agente de IA pode verificar sua agenda, encontrar horários disponíveis e criar ou reagendar eventos. Quando você pede para ele encontrar um horário, ele verifica suas regras de disponibilidade e eventos existentes, além das informações de livre/ocupado dos convidados nomeados quando acessíveis. Você escolhe o horário sugerido antes que a reunião seja marcada.",
@@ -3136,13 +3157,20 @@ const ptBR = {
       "Abra Mods, escolha “Criar um mod” e selecione um aplicativo compatível.",
     describeMod: "Descreva a alteração ao seu agente e teste antes de salvar.",
     openMods: "Abrir Mods",
-    setupApp: "Configurar {{app}}",
+    setupApp: "{{app}} do seu jeito",
     setupIntro:
-      "O Agent-Native instala {{app}} e permite que você personalize o app.",
+      "Adicione recursos e adapte o {{app}} à sua forma de trabalhar.",
+    getVia: "Obter via Agent-Native",
+    standard: "Prefere a versão padrão?",
+    downloadFrom: "Baixar de {{host}}",
+    openListing: "Ver {{app}} na loja",
+    backHere: "Depois, volte aqui.",
     chooseInstaller: "Escolha um instalador",
     openInstaller: "Instalar o Agent-Native",
     continueApp: "Continuar com {{app}}",
-    returnHere: "Após a instalação, volte aqui para abrir {{app}} na loja.",
+    returnHere:
+      "Na página do {{app}} na loja, selecione “Obter” para instalar o app.",
+    openApp: "Abrir {{app}} no Agent-Native",
     otherDownloads: "Outros downloads",
     chooseMac:
       "Para ver qual é o chip do seu Mac, abra o menu Apple e escolha “Sobre Este Mac”.",
@@ -3518,7 +3546,10 @@ const ptBR = {
     },
   },
   nav: {
-    modCli: "CLI de mods e habilidades",
+    mods: "Mods",
+    cli: "CLI",
+    legacyApps: "Apps antigas",
+    headlessApps: "Apps sem interface",
     modStart: "Início rápido",
     modInstall: "Clonar e abrir apps",
     modStack: "Encontrar e combinar mods",

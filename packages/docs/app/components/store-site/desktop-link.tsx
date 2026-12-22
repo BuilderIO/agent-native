@@ -272,7 +272,7 @@ export function DesktopLinkDialog({
     <Dialog>
       <DialogTrigger
         className={buttonClassName({
-          variant: "cta",
+          variant: makeMod ? "secondary" : "cta",
           className: "max-w-full whitespace-normal! text-center",
         })}
       >

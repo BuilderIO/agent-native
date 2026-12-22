@@ -1,92 +1,127 @@
-import { expect, it } from "vitest";
+import { existsSync } from "node:fs";
 
+import { assert, expect, it } from "vitest";
+
+import {
+  alternativesGuide,
+  originalGuide,
+  reviews,
+} from "../components/store-site/guides";
+import { guideData } from "../components/store-site/guides/comparisons";
+import { alternatives } from "../components/store-site/store-alternatives-data";
 import {
   communitySample,
   pilotIds,
 } from "../components/store-site/store-community-data";
+import { matchedTasks } from "../components/store-site/store-fieldwork";
+import en from "../i18n/en-US";
+import {
+  buildAlternativesPages,
+  guideScore,
+} from "./alternatives-pages.server";
 import { storeFieldwork } from "./store-fieldwork.server";
-import { storeReport } from "./store-report.server";
+import { guideScores } from "./store-report.server";
+import { buildReviewPages } from "./store-review.server";
 
-const { overall, categories, comparisons } = storeReport();
+function countsFor(slug: string) {
+  const guide = alternatives.find((entry) => entry.slug === slug);
+  assert.isDefined(guide);
+  return guideScores(guide).rows;
+}
+
+function missingPictures(content: unknown) {
+  const paths = JSON.stringify(content).match(/\/store-preview\/[^"]+/g) ?? [];
+  return paths.filter((path) => !existsSync("public" + path));
+}
 
 it("counts each alternative separately and locates the original on either side of a grid", () => {
   // Figma is in the second column. Its nine supported rows give two sets
   // of nine checks, even when both alternatives support the same task.
-  expect(comparisons.find((item) => item.slug === "figma")).toMatchObject({
-    alternatives: ["FigCraft", "OpenPencil"],
-    supported: 12,
-    partial: 5,
-    missing: 1,
-    unknown: 0,
-  });
-  // Miro is in the first column. Excalidraw's layout mod is partial.
-  expect(comparisons.find((item) => item.slug === "miro")).toMatchObject({
-    alternatives: ["Excalidraw", "Mermaid Live Editor"],
-    supported: 7,
-    partial: 3,
-    missing: 4,
-    unknown: 0,
-  });
-});
-
-it("covers every guide once, including unverified cells and the four pilot matrices", () => {
-  expect(new Set(comparisons.map((row) => row.slug)).size).toBe(56);
-  expect(overall.guides).toBe(comparisons.length);
-  for (const field of ["supported", "partial", "missing", "unknown"] as const) {
-    expect(categories.reduce((n, row) => n + row[field], 0)).toBe(
-      overall[field],
-    );
-    expect(comparisons.reduce((n, row) => n + row[field], 0)).toBe(
-      overall[field],
-    );
-  }
-  expect(overall).toMatchObject({
-    // oracle-change: Quick Compare adds two mod comparisons. CodeEdit extensions are partial and Compositor lacks ATN playback and UXP panels.
-    supported: 345,
-    partial: 62,
-    // oracle-change: The local Store edition cannot connect to Plainspace for team assignments.
-    missing: 66,
-    unknown: 7,
-  });
-});
-
-it("counts each product sample once, while keeping issue-only feedback out of the two-sided summary", () => {
-  // oracle-change: New desktop audio reports replace iPad coverage in the Sibelius counts.
-  // FilmCraft appears in three guides. MailCraft has only issue reports,
-  // and the other communications alternatives have no qualifying sample.
+  // oracle-change: Each app has its own counts, and every row in the list counts.
+  expect(countsFor("figma")).toMatchObject([
+    { app: "FigCraft" },
+    { app: "OpenPencil" },
+  ]);
   expect(
-    categories.find((row) => row.name === "Audio and video"),
-  ).toMatchObject({ products: 15, reports: 582 });
-  expect(categories.find((row) => row.name === "Communication")).toMatchObject({
-    // oracle-change: Gmail, Superhuman and Outlook add 53 verified reports.
-    reports: 173,
-    alternativeFeedback: { products: 0, positive: 0, mixed: 0, negative: 0 },
-  });
-  expect(overall).toMatchObject({
-    products: 113,
-    // oracle-change: Add 253 verified reports and move 24 mobile-only reports outside desktop totals.
-    reports: 4595,
-    positive: 1687,
-    mixed: 890,
-    negative: 2018,
-  });
-  for (const row of [overall, ...categories])
-    expect(row.positive + row.mixed + row.negative).toBe(row.reports);
+    storeFieldwork("en-US", "autocad")?.grid?.rows.find(
+      (row) => row.id === "dwg-editing",
+    )?.values,
+  ).toEqual(["verified", "missing"]);
+  // oracle-change: The Store LightCraft picker excludes catalogs. EffectCraft can import a subset of After Effects projects.
+  expect(
+    storeFieldwork("en-US", "lightroom")?.grid?.rows.find(
+      (row) => row.id === "classic-catalog-migration",
+    )?.values,
+  ).toEqual(["verified", "missing"]);
+  expect(
+    storeFieldwork("en-US", "after-effects")?.grid?.rows.find(
+      (row) => row.id === "open-aep-projects",
+    )?.values,
+  ).toEqual(["verified", "missing", "partial"]);
+  // oracle-change: Studio stopped at browser setup on both attempts, so MP4 rendering remains unverified.
+  expect(
+    storeFieldwork("en-US", "after-effects")?.grid?.rows.find(
+      (row) => row.id === "mp4-rendering",
+    )?.values,
+  ).toEqual(["verified", "unknown", "verified"]);
+  // Miro is in the first column. Excalidraw's layout mod is partial.
+  expect(countsFor("miro")).toMatchObject([
+    { app: "Excalidraw" },
+    { app: "Mermaid Live Editor" },
+  ]);
 });
 
-it("uses the same warmed CSV workload and DBeaver baseline in both database guides", () => {
-  const { csvExports } = storeReport();
-  const first = csvExports.at(0),
-    second = csvExports.at(1);
-  if (!first || !second) throw new Error("Missing database guide");
-  expect(first.runs.find((r) => r.app === "DBeaver")).toEqual(
-    second.runs.find((r) => r.app === "DBeaver"),
+// oracle-change: The new TablePlus grid timings replace the CSV baseline in this guide only.
+it("scores only the two matched desktop queries for TablePlus", () => {
+  const trial = storeFieldwork("en-US", "tableplus")?.trial;
+  if (!trial) throw new Error("Missing query results");
+  const apps = ["TablePlus", "DBeaver"];
+  expect(matchedTasks(apps, trial)).toEqual([
+    {
+      task: "Group orders by region",
+      values: [expect.closeTo(92.477833, 5), expect.closeTo(119.0782915, 5)],
+    },
+    {
+      task: "Show the 20 largest purchases",
+      values: [expect.closeTo(88.757479, 5), expect.closeTo(96.0109795, 5)],
+    },
+  ]);
+  const [tablePlus, dbeaver] = apps.map(
+    (name) => trial.runs.find((run) => run.app === name)?.tasks,
   );
-  const runs = csvExports.flatMap((g) => g.runs);
-  expect(new Set(runs.map((r) => r.app))).toEqual(
-    new Set(["DataGrip", "DBeaver", "TablePlus"]),
-  );
-  for (const run of runs) {
+  if (!tablePlus || !dbeaver) throw new Error("Missing client");
+  for (const tasks of [tablePlus, dbeaver]) {
+    expect(tasks.map((t) => [t.ms.length, t.attempts])).toEqual([
+      [6, 7],
+      [6, 8],
+    ]);
+  }
+  expect(
+    tablePlus.map(
+      (t, i) =>
+        t.ms.filter((ms, j) => {
+          const other = dbeaver.at(i)?.ms.at(j);
+          if (other === undefined) throw new Error("Unpaired measurement");
+          return ms < other;
+        }).length,
+    ),
+  ).toEqual([6, 3]);
+});
+
+it("keeps the earlier DataGrip CSV export separate from query timings", () => {
+  const data = storeFieldwork("en-US", "datagrip");
+  assert.isDefined(data?.trial);
+  expect(
+    matchedTasks(["DataGrip", "DBeaver"], data.trial).map((r) => r.task),
+  ).toEqual(["Group orders by region", "Show the 20 largest purchases"]);
+  for (const run of data.trial.runs)
+    expect(run.tasks.map((t) => [t.ms.length, t.attempts])).toEqual([
+      [6, 6],
+      [6, 8],
+    ]);
+  const runs = data.additionalTrials?.[0]?.runs;
+  expect(runs?.map((r) => r.app)).toEqual(["DataGrip", "DBeaver"]);
+  for (const run of runs ?? []) {
     expect(run.tasks).toHaveLength(1);
     expect(run.tasks[0]?.task).toBe("Save a 20-row CSV after confirmation");
     expect(run.tasks[0]?.ms).toHaveLength(3);
@@ -96,34 +131,51 @@ it("uses the same warmed CSV workload and DBeaver baseline in both database guid
 it("keeps the local OpenClaw edition distinct from upstream automation and names the tested FilmCraft export", () => {
   expect(
     storeFieldwork("en-US", "manus")?.grid?.rows.find(
-      (r) => r.id === "scheduled-reports",
+      (r) => r.id === "schedules",
     )?.values,
-  ).toEqual(["verified", "missing"]);
+  ).toEqual(["verified", "verified"]);
+  // oracle-change: The checked guide scores the full app and says what the Store edition leaves out.
+  expect(guideData("manus")?.gridIntro).toContain(
+    "with schedules and chat apps turned off",
+  );
   expect(
     storeFieldwork("en-US", "capcut")?.grid?.rows.find(
       (r) => r.id === "h264-mp4-export",
     )?.values,
-  ).toEqual(["verified", "partial"]);
+  ).toEqual(["verified", "verified"]);
+  for (const [slug, id] of [
+    ["capcut", "automatic-captions"],
+    ["final-cut-pro", "automatic-captions"],
+    ["premiere-pro", "speech-transcription"],
+    ["audition", "recording-retakes"],
+  ] as const) {
+    const row = storeFieldwork("en-US", slug)?.grid?.rows.find(
+      (item) => item.id === id,
+    );
+    expect(row?.values.at(-1)).toBe("missing");
+  }
 });
 
 it("uses the same feedback counts, links and takeaways when a product has a dedicated study", () => {
   const names = new Set<string>();
-  for (const { slug } of comparisons) {
+  for (const { slug } of alternatives) {
     for (const sample of storeFieldwork("en-US", slug)?.feedback ?? []) {
       const id = pilotIds[sample.name];
       if (!id) continue;
-      const { sources, href, praise, criticism } = communitySample(id);
-      expect(sample).toMatchObject({
-        sources,
-        href,
-        takeaway: praise + " " + criticism,
-      });
+      const { sources, href, love, miss } = communitySample(id);
+      // oracle-change: A guide with its own file words its own takeaways and shares only the counts.
+      expect(sample).toMatchObject(
+        guideData(slug) ? { sources } : { sources, href, love, miss },
+      );
       names.add(sample.name);
     }
   }
   expect(names).toEqual(
     new Set([
       "Compositor",
+      // oracle-change: The checked VS Code guide names both editors as the shared counts do.
+      "VS Code",
+      "VS Code (OSS)",
       "Zed",
       "Mermaid Live Editor",
       "PhotoCraft",
@@ -132,61 +184,64 @@ it("uses the same feedback counts, links and takeaways when a product has a dedi
   );
 });
 
-it("identifies eligible audio and video products and separates chart reports from the broader collection", () => {
-  const audio = categories.find((c) => c.name === "Audio and video");
-  // oracle-change: Audacity and MuseScore join FilmCraft with sufficient firsthand feedback.
-  expect(audio?.reports).toBe(582);
-  expect(audio?.alternativeFeedback).toMatchObject({
-    products: 3,
-    soleProduct: "",
-    positive: 48,
-    mixed: 36,
-    negative: 50,
-  });
-  for (const row of [...categories, overall]) {
-    for (const side of [row.originalFeedback, row.alternativeFeedback]) {
-      expect(Boolean(side.soleProduct)).toBe(side.products === 1);
-    }
-  }
-});
-
-it("requires one alternative to cover the whole checklist and separates uncertain results", () => {
-  const { outcomes } = storeReport();
-  // oracle-change: The Todoist comparison now has a confirmed team assignment gap.
-  expect(outcomes).toEqual({ covered: 17, compromise: 39, unclear: 0 });
-  expect(
-    comparisons
-      .filter((c) => c.outcome === "unclear")
-      .map((c) => c.slug)
-      .sort(),
-  ).toEqual([]);
-  expect(comparisons.find((row) => row.slug === "todoist")?.outcome).toBe(
-    "compromise",
-  );
-  expect(comparisons.flatMap((c) => c.byApp)).toHaveLength(73);
-  for (const row of comparisons) {
-    expect(row.byApp.map((item) => item.app)).toEqual(row.alternatives);
-    for (const key of ["supported", "partial", "missing", "unknown"] as const)
-      expect(row.byApp.reduce((sum, item) => sum + item[key], 0)).toBe(
-        row[key],
-      );
-  }
-});
-
-it("splits the eligible feedback by forum without counting recurring products twice", () => {
-  // oracle-change: Both sides now qualify in the Audition and Amplitude comparisons.
-  expect(storeReport().pairedGuides).toBe(30);
-  expect(overall.forums).toEqual([
-    {
-      label: "Hacker News",
-      // oracle-change: Include qualifying desktop reports from the audio, productivity, communication, design and editor samples.
-      original: { positive: 878, total: 1917 },
-      alternative: { positive: 492, total: 955 },
-    },
-    {
-      label: "Reddit",
-      original: { positive: 71, total: 175 },
-      alternative: { positive: 106, total: 294 },
-    },
+it("counts missing recording and backup features against each alternative", () => {
+  // oracle-change: The covered and compromise totals described no page, so only the per-app counts remain.
+  expect(countsFor("google-photos")).toMatchObject([
+    { app: "Immich", supported: 1, missing: 5 },
   ]);
+  // oracle-change: Neither Store alternative covers Live’s microphone recording.
+  const live = storeFieldwork("en-US", "ableton-live")?.grid;
+  expect(live?.apps).toEqual(["Ableton Live", "openDAW", "Helio"]);
+  expect(
+    live?.rows.find((row) => row.id === "microphone-recording")?.values,
+  ).toEqual(["verified", "missing", "missing"]);
+  expect(
+    live?.rows.find((row) => row.id === "midi-performance-capture")?.values,
+  ).toEqual(["verified", "missing", "verified"]);
+});
+
+// oracle-change: Site-wide totals changed with every page. These checks catch a missing page, product, picture or Markdown edition instead.
+it("keeps every guide complete, with its products, pictures and Markdown edition", () => {
+  expect(alternatives.map(({ slug }) => slug).sort()).toEqual(
+    Object.keys(en.alternatives.trials).sort(),
+  );
+  const pages = buildAlternativesPages(undefined);
+  for (const guide of alternatives) {
+    const { rows, grid } = guideScores(guide);
+    const page = alternativesGuide(guide.slug);
+    const listed = [...guide.apps, ...(page?.outside ?? [])];
+    const absent = listed.filter(
+      ({ id }) => !rows.some((row) => row.id === id),
+    );
+    expect(absent.map(({ id }) => id)).toEqual(
+      guide.slug === "figma" ? ["design"] : [],
+    );
+    expect(rows).toHaveLength(grid.apps.length - 1);
+    for (const row of grid.rows) {
+      expect(row.values).toHaveLength(grid.apps.length);
+      expect(row.sources).toHaveLength(grid.apps.length);
+    }
+    expect(pages.some(({ path }) => path === guide.path)).toBe(true);
+    expect(
+      missingPictures([page, originalGuide(guide.slug), guideData(guide.slug)]),
+    ).toEqual([]);
+  }
+});
+
+it("keeps every review complete, with its pictures and Markdown edition", () => {
+  const pages = buildReviewPages(guideScore, "https://www.agent-native.com");
+  expect(pages.map(({ path }) => path)).toEqual(
+    reviews.map(({ path }) => path),
+  );
+  expect(missingPictures(reviews)).toEqual([]);
+});
+
+it("uses the same Graphviz Online sample for both diagram guides", () => {
+  const sample = (slug: string) =>
+    storeFieldwork("en-US", slug)?.feedback?.find(
+      (item) => item.name === "Graphviz Online",
+    );
+  const graphviz = sample("omnigraffle");
+  assert.isDefined(graphviz);
+  expect(sample("lucidchart")).toEqual(graphviz);
 });

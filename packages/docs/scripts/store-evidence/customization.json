@@ -35,9 +35,9 @@
     "url": "https://developer.adobe.com/lightroom-classic/"
   },
   "Agent-Native Calendar": {
-    "level": "source",
-    "note": "Edit the calendar source to change how guests choose available times on public booking pages.",
-    "url": "https://github.com/BuilderIO/agent-native/tree/main/templates/calendar"
+    "level": "extensions",
+    "note": "Add a mod, such as Focus Blocks or Conflict Preview, or have your agent make one.",
+    "url": "https://www.agent-native.com/apps/mods/?app=calendar"
   },
   "Agent-Native Clips": {
     "level": "source",
@@ -45,9 +45,9 @@
     "url": "https://github.com/BuilderIO/agent-native/tree/main/templates/clips"
   },
   "Agent-Native Mail": {
-    "level": "source",
-    "note": "Edit the Gmail client’s source to change inbox navigation or keyboard shortcuts.",
-    "url": "https://github.com/BuilderIO/agent-native/tree/main/templates/mail"
+    "level": "extensions",
+    "note": "Add a mod, such as Priority Inbox or Split Reading Pane, or have your agent make one.",
+    "url": "https://www.agent-native.com/apps/mods/?app=mail"
   },
   "Amplitude": {
     "level": "extensions",
@@ -66,7 +66,7 @@
   },
   "Arc": {
     "level": "extensions",
-    "note": "On Mac, write Boosts with CSS and JavaScript to change how individual websites look and behave.",
+    "note": "On Mac, Arc let you write Boosts with CSS and JavaScript to change how individual websites looked and behaved.",
     "url": "https://resources.arc.net/hc/en-us/articles/20498417809815-Arc-for-macOS-2022-Release-Notes"
   },
   "Audacity": {
@@ -563,5 +563,15 @@
     "level": "source",
     "note": "Modify the whiteboard interface in the tldraw.com client and test it locally with the sync service.",
     "url": "https://github.com/tldraw/tldraw/tree/main/apps/dotcom"
+  },
+  "AFFiNE": {
+    "level": "source",
+    "note": "Edit the MIT-licensed community edition to change how pages and whiteboards work, then host your own build.",
+    "url": "https://github.com/toeverything/AFFiNE"
+  },
+  "Vikunja": {
+    "level": "source",
+    "note": "Edit the web app or the server to change how tasks and projects behave, then host your own build.",
+    "url": "https://github.com/go-vikunja/vikunja"
   }
 }

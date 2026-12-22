@@ -43,3 +43,42 @@ In four fresh Chromium sessions on December 19 we selected SQLite in drawDB (ind
 The diagram displayed VARCHAR(100) and VARCHAR(200), but both became VARCHAR in the download. The declared lengths disappeared. Neither SQLite database enforced those lengths. This test says nothing about how a PostgreSQL export handles them.
 
 Run `cd fixtures && python3 verify.py.txt` to replay the [four rejected writes and the valid join](fixtures/verify.py.txt) in memory. The timed PostgreSQL import above was a different test.
+
+## Matched schema workflows
+
+On December 20, 2026 we ran [dbdiagram.io](https://dbdiagram.io/d) (index-BWfvpMi-.js) and [drawDB](https://www.drawdb.app/editor) (index-Ywcbst1n.js) in Chromium 159.0.8154.6 on a shared M4 Max. We excluded one warmup pair and alternated first app, starting with dbdiagram.io. All 24 measured operations passed. The grade covers the two hosted editors. The installed Store package was outside this study. The earlier measurements above used other workflows and do not contribute to the score.
+
+1. Prepare the PostgreSQL import dialog. Start the timer when supplying the [same two-table file](fixtures/library-base.sql). Include validation and clicking Submit or Import. Check for the author and book tables, columns and drawn connection.
+2. Select the current source in the editor. Time a simulated paste of the [expanded DBML](fixtures/library-expanded.dbml) through the appearance of five tables and their new columns. Verify five references after the edit.
+
+We polled at 10 ms intervals and waited two animation frames after detecting the expected diagram. Detection used canvas text and strokes in dbdiagram.io and SVG nodes and paths in drawDB. Separate checks after 350 ms confirmed the final state. The results include UI waits and automation, so they cannot isolate parser speed. The edit medians differed by less than one polling interval.
+
+| Task and app         | Times in milliseconds, in round order                |
+| -------------------- | ---------------------------------------------------- |
+| Import, dbdiagram.io | 1319.47, 1653.30, 1393.42, 1300.93, 1354.28, 1301.71 |
+| Import, drawDB       | 139.95, 137.79, 139.46, 137.67, 136.71, 131.21       |
+| Expand, dbdiagram.io | 557.56, 554.80, 555.47, 554.55, 555.70, 550.24       |
+| Expand, drawDB       | 551.91, 568.91, 549.94, 566.44, 558.76, 552.42       |
+
+## Canvas navigation
+
+On December 20, 2026, we opened [Lucidchart’s public example](https://lucid.app/lucidchart/b096281d-5545-42a5-a358-e5264b61d156/view?fromMarketing=true) and recreated its three entities, nine attributes and two relationships in [Mermaid Live Editor](https://mermaid.live/edit), [drawDB](https://www.drawdb.app/editor) and [Graphviz Online](https://dreampuf.github.io/GraphvizOnline/). Their layouts differed. The other builds used app.GEGLDFCl.js, index-Ywcbst1n.js and main.js starting with digest 632895d7 respectively. We used four loaded contexts in Chromium 159.0.8154.6 at 1440 × 900, Playwright 1.66.1 and a shared M4 Max running macOS 27.2. Lucidchart reported 17 setup errors in its anonymous viewer. No error occurred during navigation.
+
+To recreate the diagram, paste the [Mermaid source](fixtures/er-diagram.mmd) or [Graphviz DOT](fixtures/er-diagram.dot) into the corresponding editor, or import the [SQL schema](fixtures/er-diagram.sql) into drawDB. Follow the connections from User to Schedules to Schedule history. The SQL version adds two foreign key columns to represent those connections, so it has eleven columns for the nine attributes.
+
+The anonymous Lucidchart viewer opened page `0_0` at 88% zoom. We recorded script URLs but no document revision. The fit check compared each drawing with its own starting position. It did not establish that every shape fit inside the window. In the Lucidchart warm-up, the right edges of the Description and Status shapes reached the edge of the capture.
+
+The pan timer included pointer press, ten steps left, release and settling. We used the middle button in drawDB and the left button elsewhere. The same pointer travel moved drawDB by 108 pixels, Mermaid and Graphviz by 120, and Lucidchart by 148 to 152 with momentum. The fit timer included menu navigation in Lucidchart and drawDB. Mermaid and Graphviz had direct reset controls. Each diagram returned exactly to its initial position. Only fitting the diagram produced the same outcome in every app. The drag times below describe pointer gestures with different results. We keep them for reference and leave the guide without a speed grade.
+
+After one warmup we ran twelve rounds in six pairs with reversed order. We excluded all eight actions in a round if any action recorded a swap-in, a file pageout, at least 1,000 file page-ins, or failed a position or navigation check. Rounds 3, 4, 6, 8 and 10 survived. Only the first two retained rounds are in reverse order. With L for Lucidchart, M for Mermaid, D for drawDB and G for Graphviz, retained orders were DGML, LMGD, DLMG, GDLM and GDML.
+
+| App                 | Task                             | Milliseconds in round order            |
+| ------------------- | -------------------------------- | -------------------------------------- |
+| Lucidchart          | Move the pointer 120 pixels left | 338.23, 320.89, 334.96, 337.07, 322.25 |
+| Lucidchart          | Fit the diagram back into view   | 588.84, 591.33, 593.28, 589.69, 588.77 |
+| Mermaid Live Editor | Move the pointer 120 pixels left | 221.01, 221.33, 221.23, 222.9, 233.21  |
+| Mermaid Live Editor | Fit the diagram back into view   | 64.03, 67.52, 65.36, 67.26, 57.99      |
+| drawDB              | Move the pointer 120 pixels left | 239.74, 239.4, 238.75, 239.86, 251.94  |
+| drawDB              | Fit the diagram back into view   | 318.24, 317.33, 301.93, 317.85, 309.81 |
+| Graphviz Online     | Move the pointer 120 pixels left | 235.25, 223.75, 222.67, 223.86, 221.75 |
+| Graphviz Online     | Fit the diagram back into view   | 40.64, 48.17, 51.26, 49.83, 42.27      |

@@ -5,10 +5,13 @@ import { MemoryRouter } from "react-router";
 import { afterEach, expect, it, vi } from "vitest";
 
 import { docsI18nCatalog } from "../../i18n";
-import { benchmarkDetail } from "../../lib/store-benchmark-detail.server";
 import { benchmarkRows } from "../../lib/store-report.server";
-import { StoreBenchmarkDetail } from "./store-benchmark-detail";
+import { loader } from "../../routes/apps.alternatives.$slug";
+import { StoreAlternatives } from "./store-alternatives";
+import { alternatives } from "./store-alternatives-data";
+import { StoreBenchmarkMethodology } from "./store-benchmark-methodology";
 import { StoreBenchmarks } from "./store-benchmarks";
+import { openPencilSlides } from "./store-design-comparisons";
 
 afterEach(() => {
   cleanup();
@@ -23,7 +26,25 @@ function show(page: React.ReactElement) {
   );
 }
 
-// oracle-change: Both chart and ranking now link to full studies instead of expanding hash targets.
+async function showGuide(slug: string) {
+  const request = new Request(
+    "https://www.agent-native.com/apps/alternatives/" + slug + "/",
+  );
+  const page = await loader({ params: { slug }, request });
+  if (!("title" in page)) throw Error("Missing comparison: " + slug);
+  return show(<StoreAlternatives page={page} />);
+}
+
+it("rejects a Photoshop benchmark without a dedicated review", () => {
+  const row = benchmarkRows().find(({ id }) => id === "figcraft");
+  if (!row) throw new Error("Missing FigCraft fixture");
+  expect(() =>
+    show(<StoreBenchmarks rows={[{ ...row, slug: "photoshop" }]} />),
+  ).toThrow("Missing Photoshop review for figcraft");
+});
+
+// oracle-change: The chart now draws only apps with an overall score, so these examples have one.
+// oracle-change: Both chart and ranking link to the measured app within a single comparison guide.
 it.each([390, 1440])(
   "links each bar and row directly to its study at %ipx",
   (width) => {
@@ -42,18 +63,23 @@ it.each([390, 1440])(
     });
     for (const [bar, row, href] of [
       [
-        /^VS Code \(OSS\) · /,
-        /^VS Code \(OSS\), /,
-        "/oss-benchmarks/vs-code-oss/",
+        // oracle-change: The checked Claude Code guide has no timings, so OpenCode has only a row.
+        undefined,
+        /^OpenCode, /,
+        "/apps/alternatives/claude-code/#score-opencode",
       ],
       [
         /^PhotoCraft · /,
-        /^PhotoCraft, Adobe Photoshop, Score /,
-        "/oss-benchmarks/photoshop/",
+        /^PhotoCraft, Adobe Photoshop, Overall /,
+        "/apps/reviews/photocraft/",
       ],
-      [/^FigCraft · /, /^FigCraft, /, "/oss-benchmarks/figcraft/"],
+      [
+        /^DBeaver · /,
+        /^DBeaver, /,
+        "/apps/alternatives/datagrip/#score-dbeaver",
+      ],
     ] as const) {
-      for (const name of [bar, row]) {
+      for (const name of bar ? [bar, row] : [row]) {
         const link = view.getByRole("link", { name });
         expect(link.getAttribute("href")).toBe(href);
         expect(link.tabIndex).toBe(0);
@@ -68,46 +94,67 @@ it.each([390, 1440])(
   },
 );
 
-// oracle-change: Category filters narrow the chart and rows. The studies have their own pages.
-it("filters both rankings and links to the coding comparison and methodology", () => {
+it("links to every guide, including comparisons outside the ranked sample", () => {
+  const view = show(<StoreBenchmarks rows={benchmarkRows()} />);
+  const guides = view.getByRole("navigation", {
+    name: "All comparison guides",
+  });
+  for (const guide of alternatives)
+    expect(guides.querySelector(`a[href="${guide.path}"]`)?.textContent).toBe(
+      guide.name,
+    );
+});
+it("links from the methodology directly to each merged study and the evidence section", () => {
+  const view = show(<StoreBenchmarkMethodology />);
+  for (const [name, href] of [
+    // oracle-change: The recovery checks stand on their own now that the OpenCode section is gone.
+    [
+      "Recovery checks",
+      "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/coding-tools/controls/README.md",
+    ],
+    ["Photoshop study", "/apps/alternatives/photoshop/"],
+    ["File test criteria", "/oss-benchmarks/methodology/#evidence"],
+  ] as const)
+    expect(view.getByRole("link", { name }).getAttribute("href")).toBe(href);
+});
+
+it("filters both rankings and links to the methodology", () => {
   const view = show(<StoreBenchmarks rows={benchmarkRows()} />);
   expect(
     view.getByRole("link", { name: "How we score apps" }).getAttribute("href"),
   ).toBe("/oss-benchmarks/methodology/");
   fireEvent.click(view.getByRole("button", { name: "Coding tools" }));
+  // oracle-change: The OpenCode study is gone from the Conductor guide.
   expect(
-    view
-      .getByRole("link", { name: /OpenCode vs\. T3 Code/ })
-      .getAttribute("href"),
-  ).toBe("/oss-benchmarks/opencode-vs-t3-code/");
+    view.queryByRole("link", { name: /OpenCode vs\. T3 Code/ }),
+  ).toBeNull();
+  // oracle-change: An app without an overall score is in the table but not the chart.
   expect(view.getAllByRole("link", { name: /^VS Code \(OSS\)/ })).toHaveLength(
-    2,
+    1,
   );
+  // oracle-change: The checked VS Code guide leaves out the old timings, so Zed has no overall score and only a row.
+  expect(view.getAllByRole("link", { name: /^Zed/ })).toHaveLength(1);
   expect(view.queryByRole("link", { name: /^GridCraft/ })).toBeNull();
   fireEvent.click(view.getByRole("button", { name: "Office" }));
-  expect(view.getAllByRole("link", { name: /^GridCraft/ })).toHaveLength(2);
+  expect(view.getAllByRole("link", { name: /^GridCraft/ })).toHaveLength(1);
   expect(view.queryByRole("link", { name: /^VS Code \(OSS\)/ })).toBeNull();
   fireEvent.click(view.getByRole("button", { name: "Creative" }));
+  // oracle-change: PhotoCraft has a grade in every category, so it’s in the chart as well as the table.
   expect(view.getAllByRole("link", { name: /^PhotoCraft/ })).toHaveLength(2);
   expect(view.queryByRole("link", { name: /^GridCraft/ })).toBeNull();
 });
 
-it("opens the study on the layered photo and keeps the diagnostic and source data accessible", () => {
-  const detail = benchmarkDetail("photocraft");
-  if (!detail) throw Error("Missing PhotoCraft page");
-  const view = show(<StoreBenchmarkDetail detail={detail} />);
-  // oracle-change: Show the edited community artwork before synthetic fixtures.
+it("opens the study on the landscape and keeps the complete source data accessible", async () => {
+  const view = await showGuide("photoshop");
+  // oracle-change: Use the mountain image first and keep synthetic fixtures out of the gallery.
   expect(
-    view.container.querySelector("#psd-reeds")?.getAttribute("aria-pressed"),
+    view.container.querySelector("#psd-summit")?.getAttribute("aria-pressed"),
   ).toBe("true");
-  expect(
-    view.container.querySelector("#psd-blend-and-clipping")?.closest("details")
-      ?.open,
-  ).toBe(false);
+  expect(view.container.querySelector("#psd-blend-and-clipping")).toBeNull();
   expect(
     view.container.querySelector('a[href$="/psd/results.csv"]'),
   ).toBeTruthy();
-  expect(view.container.textContent).toContain("blank layer");
+  expect(view.container.textContent).toContain("26 sample files reopened");
   // oracle-change: The full Photoshop study owns the PSD sample captions.
   expect(
     Array.from(
@@ -124,14 +171,38 @@ it("opens the study on the layered photo and keeps the diagnostic and source dat
 
 it("updates the ranking without inventing scores for apps with no weighted evidence", () => {
   const rows = benchmarkRows();
-  // oracle-change: add Brave and OpenCode with repeated matched workloads.
-  expect(rows).toHaveLength(16);
-  // oracle-change: DBeaver now has 48 eligible Hacker News reports.
-  expect(rows.filter((r) => r.feedback !== null)).toHaveLength(7);
-  expect(rows.find((r) => r.app === "DBeaver")).toMatchObject({
-    reports: 48,
-    feedback: 64,
-  });
+  // oracle-change: Report counts come from the counts file, so check the rule instead of each number.
+  for (const { feedback, reports } of rows)
+    expect(feedback === null || reports >= 40).toBe(true);
+  expect(rows.filter((r) => r.feedback !== null).map((r) => r.app)).toEqual(
+    expect.arrayContaining(["DBeaver", "Brave", "OpenCode"]),
+  );
+  // oracle-change: The native Photoshop and Figma studies supply individual
+  // task readings for Compositor and Store OpenPencil, without a speed grade.
+  const readings: Record<string, { task: string; time: string }> = {
+    wordcraft: { task: "Save the edited DOCX", time: "238.64 ms" },
+    openpencil: { task: "Move the rectangle 10 units right", time: "55.22 ms" },
+  };
+  // oracle-change: PhotoCraft is graded on four tasks. Compositor ran two of them, so it has no grade.
+  expect(rows.find((r) => r.id === "photocraft")?.performance).toBeCloseTo(
+    83.035,
+    2,
+  );
+  expect(rows.find((r) => r.id === "compositor")?.performance).toBeNull();
+  const held = [
+    "figcraft",
+    "excalidraw",
+    "mermaid",
+    "code-server",
+    "gridcraft",
+    "deckcraft",
+    ...Object.keys(readings),
+  ];
+  for (const id of held) {
+    const row = rows.find((entry) => entry.id === id);
+    expect(row?.performance).toBeNull();
+    expect(row?.reading).toEqual(readings[id]);
+  }
   const view = show(<StoreBenchmarks rows={rows} />);
   const weights = () =>
     view
@@ -139,50 +210,91 @@ it("updates the ranking without inventing scores for apps with no weighted evide
       .map((slider) => (slider as HTMLInputElement).valueAsNumber);
   const score = (app: string) =>
     view
-      .getByRole("link", { name: new RegExp("^" + app + ", ") })
+      .getByRole("link", { name: (name) => name.startsWith(app + ", ") })
       .querySelector(":scope > span:nth-child(3)")?.textContent;
+  const order = view
+    .getAllByRole("link")
+    .map((item) => item.getAttribute("aria-label")?.split(", ")[0] ?? "");
+  const place = (app: string) => order.indexOf(app);
+  // oracle-change: Ranked apps come first and the rest follow by name, so the order doesn’t suggest a place.
+  expect(place("PhotoCraft")).toBeGreaterThan(-1);
+  expect(place("PhotoCraft")).toBeLessThan(place("Compositor"));
+  expect(place("Compositor")).toBeLessThan(place("GridCraft"));
+  expect(place("GridCraft")).toBeLessThan(place("OpenCode"));
   expect(weights()).toEqual([40, 20, 20, 10, 10]);
-  const gridScore = score("GridCraft");
-  // oracle-change: A grade precedes the smaller numeric score. Missing evidence remains ungraded.
-  expect(gridScore).toMatch(/^[A-D]\d/);
-  fireEvent.change(view.getByRole("slider", { name: "User sentiment" }), {
+  // oracle-change: Brave is no longer timed, so DBeaver, which has every grade, covers the weights.
+  const dbeaverScore = score("DBeaver");
+  // oracle-change: An app without a measured performance score has no overall score.
+  expect(dbeaverScore).toMatch(/^[A-D]\d/);
+  // oracle-change: PhotoCraft’s rechecked reports complete its grades.
+  expect(score("PhotoCraft")).toBe("B77.7");
+  expect(score("GridCraft")).toBe("Not yet graded");
+  fireEvent.change(view.getByRole("slider", { name: "User feedback" }), {
     target: { value: "100" },
   });
   expect(weights()).toEqual([0, 0, 0, 0, 100]);
-  const photo = rows.find((r) => r.app === "PhotoCraft");
-  if (!photo) throw Error("PhotoCraft missing");
-  expect(score("PhotoCraft")).toBe("C" + photo.feedback);
-  expect(score("GridCraft")).toBe("—");
+  const dbeaver = rows.find((r) => r.app === "DBeaver");
+  if (!dbeaver) throw Error("DBeaver missing");
+  expect(score("DBeaver")).toBe("C" + dbeaver.feedback);
+  expect(score("GridCraft")).toBe("Not yet graded");
   fireEvent.change(view.getByRole("slider", { name: "Compatibility" }), {
     target: { value: "100" },
   });
-  expect(score("FigCraft")).toBe("B81");
-  expect(score("Compositor")).toBe("—");
+  expect(score("FigCraft")).toBe("Not yet graded");
+  expect(score("Compositor")).toBe("Not yet graded");
   fireEvent.change(view.getByRole("slider", { name: "Performance" }), {
     target: { value: "100" },
   });
-  // oracle-change: All four frame export formats now contribute to the aggregate.
-  expect(score("FigCraft")).toBe("B78.8");
-  expect(score("GridCraft")).toBe("—");
-  expect(score("Brave")).toBe("A96");
+  // oracle-change: Performance-only weighting must leave every held study ungraded.
+  for (const row of rows.filter(({ id }) => held.includes(id))) {
+    expect(score(row.app)).toBe("Not yet graded");
+  }
+  // oracle-change: Compositor skipped two graded tasks, so it stays ungraded.
+  expect(score("Compositor")).toBe("Not yet graded");
+  expect(score("DBeaver")).toBe("A100");
   fireEvent.click(view.getByRole("button", { name: "Reset" }));
   expect(weights()).toEqual([40, 20, 20, 10, 10]);
-  expect(score("GridCraft")).toBe(gridScore);
+  expect(score("DBeaver")).toBe(dbeaverScore);
 });
 
-it("switches OpenPencil screenshots, captions and full-size links together", () => {
-  const detail = benchmarkDetail("openpencil");
-  if (detail?.kind !== "pair") throw Error("Missing OpenPencil report");
-  const slides = detail.images.at(1)?.slides ?? [];
+it("ranks only apps with every grade and lists the rest with the grades they have", () => {
+  const view = show(<StoreBenchmarks rows={benchmarkRows()} />);
+  const names = (heading: string) =>
+    [
+      ...(view
+        .getByRole("heading", { name: heading })
+        .parentElement?.querySelectorAll("a") ?? []),
+    ].map((row) => row.getAttribute("aria-label") ?? "");
+  const total = names("Rankings").length + names("Not ranked yet").length;
+  expect(total).toBe(benchmarkRows().length);
+  for (const label of names("Rankings"))
+    expect(label).not.toContain("Not yet graded");
+  for (const label of names("Not ranked yet")) {
+    expect(label).toContain("Overall Not yet graded");
+    expect(label).toMatch(/ · [\d.]+\/100/);
+  }
+  // Moving all the weight away from a missing grade ranks nobody new.
+  const unranked = names("Not ranked yet");
+  fireEvent.change(view.getByRole("slider", { name: "Features" }), {
+    target: { value: "100" },
+  });
+  expect(names("Not ranked yet")).toEqual(unranked);
+  // Nothing to rank still explains itself.
+  fireEvent.click(view.getByRole("button", { name: "Office" }));
+  expect(view.queryByRole("heading", { name: "Rankings" })).toBeNull();
+  expect(view.getByText(/^None of these apps has a grade in/)).toBeTruthy();
+  expect(names("Not ranked yet")).toHaveLength(3);
+});
+
+it("switches OpenPencil screenshots, captions and full-size links together", async () => {
+  const slides = openPencilSlides;
   const next = slides.at(1);
   if (!next) throw Error("Missing the second OpenPencil screenshot");
   expect(slides.length).toBeGreaterThanOrEqual(3);
-  const view = show(<StoreBenchmarkDetail detail={detail} />);
-  const gallery = view.container.querySelector(
-    "#interfaces figure:nth-of-type(2)",
-  );
-  if (!gallery) throw Error("Missing screenshot gallery");
+  const view = await showGuide("figma");
   const button = view.getByRole("button", { name: next.alt });
+  const gallery = button.closest("figure");
+  if (!gallery) throw Error("Missing screenshot gallery");
   expect(gallery.querySelector("a")?.getAttribute("href")).toBe(
     slides.at(0)?.src,
   );

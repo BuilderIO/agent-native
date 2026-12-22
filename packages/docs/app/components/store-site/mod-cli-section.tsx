@@ -19,7 +19,7 @@ import { useStorePath } from "./store-site-flag";
 
 import "./mod-cli-section.css";
 
-const install = "npx skills add BuilderIO/agent-native@an-mod";
+const install = "npx an-mod skills install";
 const examples = [
   { repo: "t3", id: "simple-sidebar" },
   { repo: "opencode", id: "opencode-diff-bookmarks" },
@@ -103,7 +103,7 @@ export function ModCliSection() {
             {t("store.cliBody")}
           </p>
           <Link
-            to={path("/docs/mod-cli")}
+            to={path("/docs/skills")}
             className="inline-flex items-center gap-2 text-[length:var(--b-t-paragraph-2)] font-medium text-[var(--b-text-primary)] underline-offset-4 hover:underline! focus-visible:underline!"
           >
             {t("store.cliSetup")}

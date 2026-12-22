@@ -1699,6 +1699,7 @@ export default {
       copyOf: "{{route}} 的副本",
       made: "创建于",
       differs: "与实时版本的差异",
+      leftOut: "已排除：没有源码位置",
       frames_other: "{{count}} 个画框",
     },
     buildChip: {

@@ -1778,6 +1778,7 @@ export default {
       copyOf: "Kopie von {{route}}",
       made: "Erstellt",
       differs: "Abweichungen von Live",
+      leftOut: "Nicht enthalten: kein Quellort",
       frames_one: "{{count}} Frame",
       frames_other: "{{count}} Frames",
     },

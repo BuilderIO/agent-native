@@ -16,12 +16,13 @@ import {
   alternatives,
   alternativesPath,
 } from "../components/store-site/store-alternatives-data";
+import { photoshopTitle } from "../components/store-site/store-choices";
 import { comparisonPage } from "../components/store-site/store-comparison";
 import { storeRequestEnabled } from "../components/store-site/store-site-flag";
 import { loadDocsMessages } from "../i18n";
 import { localeAlternates } from "../lib/site-content-seo";
-import { storeFieldwork } from "../lib/store-fieldwork.server";
-import { SITE_URL, withDefaultSocialImage } from "../seo";
+import { guideScores } from "../lib/store-report.server";
+import { SITE_URL, storeSocialImageMeta, withDefaultSocialImage } from "../seo";
 
 export async function loader({
   params,
@@ -35,9 +36,12 @@ export async function loader({
     return data(null, { status: 404 });
   const messages = await loadDocsMessages(locale);
   if (!messages) throw new Error("Missing catalog for " + locale);
+  const report = guide && locale === "en-US" ? guideScores(guide) : undefined;
   return {
     ...comparisonPage(locale, messages, guide),
-    fieldwork: storeFieldwork(locale, guide?.slug),
+    fieldwork: report?.fieldwork,
+    scores: report?.rows,
+    originalScores: report?.originalScores,
   };
 }
 
@@ -53,15 +57,6 @@ export const meta: MetaFunction<typeof loader> = ({
       ? comparisonTitles[params.slug]
       : undefined;
   const documentTitle = searchTitle ?? title + " | Agent-Native";
-  const image =
-    SITE_URL + "/store-preview/social/" + (params.slug ?? "index") + ".jpg";
-  const imageAlt = params.slug
-    ? items
-        .filter((item) => !item.image.startsWith("/store-preview/icons/"))
-        .slice(0, 3)
-        .map((item) => item.name)
-        .join(", ")
-    : "PhotoCraft, FigCraft, Excalidraw";
   const url = (path: string) => SITE_URL + sitePathForLocale(path, locale);
   const crumbs: [string, string][] = [
     [page.appsLabel, "/apps"],
@@ -95,41 +90,31 @@ export const meta: MetaFunction<typeof loader> = ({
       })),
     },
   ];
-  return withDefaultSocialImage(
-    [
-      { title: documentTitle },
-      { name: "description", content: description },
-      { name: "robots", content: "max-image-preview:large" },
-      { property: "og:title", content: title },
-      { property: "og:type", content: params.slug ? "article" : "website" },
-      { property: "og:locale", content: locale.replace("-", "_") },
-      ...DOCS_LOCALES.filter((other) => other !== locale).map((other) => ({
-        property: "og:locale:alternate",
-        content: other.replace("-", "_"),
-      })),
-      { property: "og:image", content: image },
-      { property: "og:image:secure_url", content: image },
-      { property: "og:image:type", content: "image/jpeg" },
-      { property: "og:image:width", content: "1200" },
-      { property: "og:image:height", content: "630" },
-      { property: "og:image:alt", content: imageAlt },
-      { name: "twitter:image", content: image },
-      { name: "twitter:image:alt", content: imageAlt },
-      { name: "twitter:title", content: title },
-      { name: "twitter:description", content: description },
-      {
-        tagName: "link",
-        rel: "alternate",
-        type: "text/markdown",
-        href: url(path).slice(0, -1) + ".md",
-      },
-      ...localeAlternates(path, DOCS_LOCALES),
-      {
-        "script:ld+json": { "@context": "https://schema.org", "@graph": graph },
-      },
-    ],
-    image,
-  );
+  return withDefaultSocialImage([
+    { title: documentTitle },
+    { name: "description", content: description },
+    { name: "robots", content: "max-image-preview:large" },
+    { property: "og:title", content: title },
+    { property: "og:type", content: params.slug ? "article" : "website" },
+    { property: "og:locale", content: locale.replace("-", "_") },
+    ...DOCS_LOCALES.filter((other) => other !== locale).map((other) => ({
+      property: "og:locale:alternate",
+      content: other.replace("-", "_"),
+    })),
+    ...storeSocialImageMeta(params.slug ?? "index", title),
+    { name: "twitter:title", content: title },
+    { name: "twitter:description", content: description },
+    {
+      tagName: "link",
+      rel: "alternate",
+      type: "text/markdown",
+      href: url(path).slice(0, -1) + ".md",
+    },
+    ...localeAlternates(path, DOCS_LOCALES),
+    {
+      "script:ld+json": { "@context": "https://schema.org", "@graph": graph },
+    },
+  ]);
 };
 
 export default function Alternatives() {
@@ -141,11 +126,11 @@ export default function Alternatives() {
 // English search titles name the task or limitation a reader can check on the page.
 // Keep clients, demos and products with separate usage costs distinct.
 const comparisonTitles: Record<string, string> = {
-  photoshop: "Free Photoshop alternatives: PhotoCraft’s 26-file PSD test",
+  photoshop: photoshopTitle + " | PhotoCraft vs. Compositor",
   lightroom: "LightCraft as a free Lightroom alternative for RAW photos",
   illustrator:
     "Free Illustrator alternatives for SVG, PDF and editable artwork",
-  word: "WordCraft as a free Microsoft Word alternative: 20 DOCX files",
+  word: "WordCraft as a free Microsoft Word alternative for DOCX files",
   acrobat: "A free Adobe Acrobat alternative for scans: PdfCraft OCR",
   excel: "Free Excel alternatives: XLSX files, formulas and VBA limits",
   autocad: "CADCraft as a free AutoCAD alternative for 2D drawings",

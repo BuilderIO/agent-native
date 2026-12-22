@@ -4,13 +4,19 @@ export const docsQuestions: Record<string, Question[]> = {
   sibelius: [
     [
       "Why does my part take an extra page in MuseScore?",
-      "**MuseScore uses its own defaults for any spacing settings missing from the MusicXML file.** MusicXML can include system and page breaks. Compare the first line that wraps differently with your Sibelius PDF before shrinking the whole part.",
+      "**Check the import settings before reopening the original MusicXML file.** In Preferences → Import → MusicXML, enable both Import layout and Import system and page breaks. Fonts and spacing can still shift a page turn. Compare the first line that wraps differently with the Sibelius PDF.",
       "MuseScore’s MusicXML import settings",
       "https://handbook.musescore.org/en_gb/file-management/working-with-musicxml-files",
     ],
     [
+      "Why does my B♭ clarinet part look a whole step higher after import?",
+      "**Check Concert pitch before transposing.** A written D for B♭ clarinet sounds like concert C. Toggle Concert pitch in MuseScore’s status bar. If that D becomes the expected C, the part is already correct. Transposing it again would change the music.",
+      "How MuseScore displays transposing instruments",
+      "https://handbook.musescore.org/en_gb/notation/pitch/transposition#working-with-transposing-instruments",
+    ],
+    [
       "Can I send the clarinet player just their part?",
-      "**Export the clarinet part as a PDF.** Open the part first to check the rests and page turns, then select it in the export dialog. The player can read the PDF without installing a notation editor.",
+      "**Open Parts from the full score.** Select the clarinet and choose Open selected. Check the rests and page turns in Page view, then export just the clarinet part as a PDF.",
       "Create, edit and export parts in MuseScore",
       "https://handbook.musescore.org/en_gb/basics/parts",
     ],
@@ -28,21 +34,21 @@ export const docsQuestions: Record<string, Question[]> = {
     ],
     [
       "Can I export every part as a separate PDF in one go?",
-      "**Choose Select all in File → Export and keep the separate-file option.** MuseScore defaults to PDF, so you can send each player just their part.",
+      "**Choose File → Export → PDF.** Select the instrument parts, clear the full score and choose Each part to a separate file. Open the PDFs to check page turns before sending them to the players.",
       "Export multiple parts in MuseScore",
-      "https://handbook.musescore.org/en_gb/basics/parts",
+      "https://handbook.musescore.org/en_gb/file-management/file-export",
     ],
   ],
   "final-cut-pro": [
     [
       "Can I finish a Final Cut project in FilmCraft?",
-      "**FilmCraft lists FCPXML versions 1.9 through 1.11.** It imports connected clips into lanes. Try moving an interview clip and watch whether its cutaway follows. Keep the original Final Cut library if you’ll need to send the timeline back.",
+      "**FilmCraft imports and exports FCPXML 1.9 through 1.11.** It imports connected clips into lanes. Try moving an interview clip and watch whether its cutaway follows. Keep the original Final Cut library if you’ll need to send the timeline back.",
       "What Final Cut transfers in XML",
       "https://support.apple.com/guide/final-cut-pro/use-xml-to-transfer-projects-verdbd66ae/mac",
     ],
     [
       "How do I keep captions editable when I move a video?",
-      "**Export a separate caption file for each language before you leave Final Cut.** Burned-in words are hard to correct later. If you trim the opening in another editor, check the timing of the first line and the last.",
+      "**Choose File → Export Closed Captions.** Under Roles, select the SRT language you want. Set Start Time to Relative to Timeline so the captions start counting from the beginning of the movie. Absolute keeps the project timecode, which can put the first caption an hour into a four-second movie. Turn off Include Formatting for plain text.",
       "Apple’s caption export options",
       "https://support.apple.com/guide/final-cut-pro/export-closed-captions-ver245c7581b/mac",
     ],
@@ -53,10 +59,10 @@ export const docsQuestions: Record<string, Question[]> = {
       "https://support.apple.com/guide/final-cut-pro/use-xml-to-transfer-projects-verdbd66ae/mac",
     ],
     [
-      "Can I export an MP4 from FilmCraft’s web editor?",
-      "**MP4 export failed in our test of FilmCraft 0.21.1 on the web.** The MOV played successfully. A contributor proposed a fix for browser exports, so try a short MP4 in your version before agreeing to deliver one.",
-      "Proposed fix for FilmCraft’s browser exports",
-      "https://github.com/storytold/filmcraft/pull/4636",
+      "Can I send an MP4 for review?",
+      "**Yes. In FilmCraft for Mac, choose H.264 and expand Captions.** Choose Burn Captions Into Video if the reviewer needs to see the words without loading a separate file. Play the exported MP4 to check it.",
+      "FilmCraft caption and export checks",
+      "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/media/README.md#filmcraft-0211",
     ],
     [
       "Can the next editor reopen my FilmCraft cut in Final Cut?",
@@ -68,7 +74,7 @@ export const docsQuestions: Record<string, Question[]> = {
   "apple-notes": [
     [
       "Which Apple Notes export should I use for notes I want to edit in Memos?",
-      "**Choose Markdown for editable text.** Save a PDF too if you want to preserve the layout for reference. Check for missing photos and attach them to the memo separately.",
+      "**Choose Markdown for editable text.** Open the exported file, copy the text and paste it into a new memo. Attach photos separately. The Memos importer expects a Memos ZIP and won’t open an Apple Notes export directly.",
       "Export notes on a Mac",
       "https://support.apple.com/guide/notes/import-export-and-print-notes-not201900c07/mac",
     ],
@@ -86,9 +92,15 @@ export const docsQuestions: Record<string, Question[]> = {
     ],
     [
       "How can I find recipes in Memos without recreating my folders?",
-      "**Add a tag like #dinner to each recipe.** Browse the tag for meal ideas or search for an ingredient in the text.",
-      "Tags and search in Memos",
-      "https://www.agent-native.com/apps/store/memos/",
+      "**Select #dinner in the sidebar on Home.** Use Quick Find to search for an ingredient within that tag. Type the ingredient into the memo itself so you can find it even when the recipe is a photo.",
+      "How Memos combines search terms and tags",
+      "https://github.com/usememos/memos/blob/26.11.3/web/src/hooks/useMemoFilters.ts#L60-L96",
+    ],
+    [
+      "How do I find the Apple note that contains a particular photo?",
+      "**Choose View → Show Attachments Browser in Notes on Mac.** Control-click the photo and choose Show in Note. Locked notes stay out of this browser even after you unlock them. If the photo is missing, look for the note by title.",
+      "Apple’s guide to finding attachments",
+      "https://support.apple.com/guide/notes/apd9953dabf9/mac",
     ],
     [
       "Can I let someone read a shared Apple note without giving them editing access?",
@@ -99,6 +111,12 @@ export const docsQuestions: Record<string, Question[]> = {
   ],
   "google-sheets": [
     [
+      "Why did Keep latest flag a row with a valid date?",
+      "**One bad date affects every row with that ID.** In our example, one Q3 date says “unconfirmed”, so even its dated quote goes to Review dates. Both Q2 quotes have the same latest date. Correct the dates in your source and run the mod again. The result sheets are snapshots.",
+      "How we checked the six quotes",
+      "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/office/keep-latest.md",
+    ],
+    [
       "Can I take a live price list offline and still get updates?",
       "**A pasted price is a snapshot.** If your quote uses IMPORTRANGE, Google Sheets fetches prices from another spreadsheet. Label the local copy with the date and refresh it from the source before sending a new quote.",
       "How IMPORTRANGE refreshes data",
@@ -106,7 +124,7 @@ export const docsQuestions: Record<string, Question[]> = {
     ],
     [
       "How can I try a different budget without changing the team’s sheet?",
-      "**Keep the shared sheet as the original.** Copy just the quantities and rates you want to vary into Univer Sheets, then calculate a separate total. When the team agrees, update the shared sheet so the decision appears in its version history.",
+      "**Keep the shared sheet as the original.** In a blank Univer sheet, paste the quantity into A2 and the unit price into B2. Enter =A2*B2 in C2 and change the quantity to check the total. When the team agrees, update the shared sheet so the decision appears in its version history.",
       "Google Sheets sharing and version history",
       "https://support.google.com/docs/answer/9331169?hl=en",
     ],
@@ -121,6 +139,12 @@ export const docsQuestions: Record<string, Question[]> = {
       "**Give them Commenter access to the Google sheet.** They can leave a question on the cell while you keep control of the figure.",
       "Google Sheets access levels",
       "https://support.google.com/docs/answer/9331169?hl=en",
+    ],
+    [
+      "Why did a blank month appear in my list?",
+      "**Clear the cell and run Unpivot columns again.** The optional Univer mod treats a space as a value, even when Skip blank values is on. A zero also stays in the list. Keep it when the month had no sales and leave the cell empty when the figure is unknown.",
+      "How Univer’s Unpivot columns mod checks for blanks",
+      "https://github.com/BuilderIO/agent-native/blob/b9c412b8fc27a7732cca5314ac5f607281feb174/mods/univer/univer-unpivot-columns/changes.patch#L767-L775",
     ],
     [
       "Can I return my Univer Sheets changes as an Excel workbook?",
@@ -155,6 +179,12 @@ export const docsQuestions: Record<string, Question[]> = {
       "https://www.agent-native.com/apps/store/openslide/",
     ],
     [
+      "Can I present an Open Slide deck offline?",
+      "**Choose Download → Export as HTML.** If you get a ZIP, extract it and keep the assets folder beside the HTML file. Rehearse offline on the presentation computer. Linked fonts and media may be missing, and a live React demo may behave differently.",
+      "How Open Slide packages HTML and assets",
+      "https://github.com/open-slide/open-slide/blob/94bd950352398dff9066ef6962dc7b26428fdf9b/packages/core/src/app/lib/export-html.ts#L13-L183",
+    ],
+    [
       "Why did my recorded demo turn into a thumbnail in PowerPoint?",
       "**Pitch exports recordings and uploaded videos as thumbnails.** Send the original Pitch link alongside the PPTX if the buyer needs to watch the demo.",
       "Pitch’s video export limits",
@@ -162,6 +192,18 @@ export const docsQuestions: Record<string, Question[]> = {
     ],
   ],
   onenote: [
+    [
+      "Can I share just one live OneNote page?",
+      "**A page link takes people to the page if they already have notebook access.** OneNote no longer offers live sharing for a single page. Sharing the notebook can expose other pages, even with view-only access.",
+      "Microsoft’s notebook sharing rules",
+      "https://support.microsoft.com/en-us/onenote/onenote-help-and-learning/how-to-share-a-onenote-notebook",
+    ],
+    [
+      "How do I send a single page from OneNote for Mac?",
+      "**Open the page and choose File → Save as PDF.** Review the saved file before sending it. Later changes stay in OneNote, so send a fresh PDF if the decision changes.",
+      "Save a OneNote page as a PDF on Mac",
+      "https://support.microsoft.com/en-us/onenote/onenote-for-mac-help-and-learning/export-notes-as-a-pdf-file-in-onenote-for-mac",
+    ],
     [
       "Why can’t I download my whole work notebook?",
       "**OneNote’s web export is for personal OneDrive notebooks.** It excludes notebooks stored in work or school OneDrive accounts and SharePoint. Check the notebook’s location before planning a bulk move.",
@@ -176,9 +218,21 @@ export const docsQuestions: Record<string, Question[]> = {
     ],
     [
       "Can I reopen a NoteCraft sketch tomorrow to keep drawing?",
-      "**Save a screenshot before you refresh or close NoteCraft.** Our new page disappeared on refresh. A screenshot preserves the image but loses the editable pen strokes, so use OneNote for a sketch you want to keep drawing.",
-      "NoteCraft’s limits on saving edits",
-      "https://www.agent-native.com/apps/store/notecraft/",
+      "**Draw in OneNote if you need editable strokes tomorrow.** In the NoteCraft browser editor, try File → Print → Save as PDF. We haven’t verified the PDF download in the Store edition. Open the file and check the text and pen marks together. If anything is missing, take a screenshot before closing the tab.",
+      "How NoteCraft prepares the PDF download",
+      "https://github.com/AlienTechSoftware/notecraft/blob/f3b267d4c2e13ea82058001ad140839b9d851b0e/crates/ui-egui/src/app.rs#L11911-L11958",
+    ],
+    [
+      "Which notes refer to a decision I changed?",
+      "**Right-click the decision page in NoteCraft and choose Show backlinks** with the optional mod enabled. Select a result to jump to the paragraph that links to your decision. Two paragraphs on one page can appear as two results.",
+      "How Show backlinks finds referring paragraphs",
+      "https://github.com/BuilderIO/agent-native/blob/b9c412b8fc27a7732cca5314ac5f607281feb174/mods/notecraft/notecraft-show-backlinks/changes.patch#L112-L164",
+    ],
+    [
+      "Does NoteCraft check links to websites?",
+      "**The optional Find broken links mod skips web addresses.** Open notebook search, choose the scope and click Find broken links. It flags missing local targets and links outside the notebook. Check web links separately.",
+      "Which links NoteCraft checks",
+      "https://github.com/BuilderIO/agent-native/blob/b9c412b8fc27a7732cca5314ac5f607281feb174/mods/notecraft/notecraft-find-broken-links/changes.patch#L129-L182",
     ],
     [
       "Why did OneNote make two copies of our meeting notes?",
@@ -194,6 +248,18 @@ export const docsQuestions: Record<string, Question[]> = {
     ],
   ],
   amplitude: [
+    [
+      "Why did a signup just before midnight drop out of my PostHog funnel?",
+      "**Check the report end date.** Someone who signs up at 11 pm and creates a workspace at 1 am finishes in two hours. A PostHog report ending at midnight misses that last step. Extend the report by a day for a 24-hour conversion window and filter the signup step to the original dates.",
+      "How PostHog applies the date range",
+      "https://posthog.com/docs/product-analytics/funnels",
+    ],
+    [
+      "Can I replay a visit from before I set up PostHog?",
+      "**Only visits you recorded are available.** Configure recording and masking on your site or app before the test. Check that a test recording reaches your PostHog Cloud project before relying on replay to investigate drop-offs.",
+      "Set up PostHog session replay",
+      "https://posthog.com/docs/session-replay/installation/web",
+    ],
     [
       "Why do the same events produce different signup rates?",
       "**Compare the number of people at each step.** If the first count differs, check how each tool identifies a visitor who signs in. If the counts diverge later, match the step order, filters and time allowed to finish.",
@@ -220,7 +286,7 @@ export const docsQuestions: Record<string, Question[]> = {
     ],
     [
       "Will my Amplitude events appear when I open PostHog?",
-      "**Opening PostHog won’t bring over your Amplitude history.** The Store app reads your PostHog Cloud project. Make sure it receives both signup and workspace creation events before comparing conversion rates.",
+      "**Opening PostHog won’t bring over your Amplitude history.** The Store app reads your PostHog Cloud project. Check that both projects receive signup, email verification and workspace creation events.",
       "PostHog account and project requirements",
       "https://www.agent-native.com/apps/store/posthog/",
     ],
@@ -228,7 +294,7 @@ export const docsQuestions: Record<string, Question[]> = {
   "dbdiagram-io": [
     [
       "Should I save DBML, SQL or an image before switching?",
-      "**Keep the DBML and export SQL for your database.** DBML preserves the source your team can revise in dbdiagram.io. Compare the foreign keys in the SQL with the diagram you rebuild. Use an image for visual review.",
+      "**Keep the DBML and export SQL for your database.** The Store keeps drawDB diagrams in your local profile. Before moving computers, export a diagram backup and check it on the new machine. Verify the foreign keys, notes and table positions. An image is useful for review.",
       "dbdiagram.io editing and export options",
       "https://docs.dbdiagram.io/basic-editing-experience/",
     ],
@@ -265,10 +331,22 @@ export const docsQuestions: Record<string, Question[]> = {
       "https://www.ableton.com/en/manual/managing-files-and-sets/",
     ],
     [
+      "How do I keep the notes editable when moving a Live Set?",
+      "**Keep the original .als file** for your instruments, effects and scenes. Export the parts you want to edit as MIDI files. In openDAW, choose Import MIDI File from a MIDI track’s menu and assign an instrument to hear the part.",
+      "How openDAW imports MIDI notes",
+      "https://github.com/andremichelle/openDAW/blob/8984bf5adf302d12e2da3a00200fc24e086d946e/packages/app/studio/src/ui/timeline/MidiImport.ts#L120-L136",
+    ],
+    [
       "Can I bring in the bass while the drums keep looping in openDAW?",
       "**openDAW can launch a group of clips together.** We haven’t verified whether you can bring in the bass independently. Rehearse that transition before moving your live set.",
       "How Session View launches clips",
       "https://www.ableton.com/en/manual/session-view/",
+    ],
+    [
+      "How can I export just the loop in openDAW?",
+      "**Set the loop boundaries, then choose Export → Mixdown → Loop Area.** Choose WAV and save the file. Entire song includes any empty bars before the music. For a reverb tail, leave room inside the loop or use Loop Area (two passes) to hear the first pass ring into the second. Only the second pass is saved.",
+      "How openDAW defines a mixdown section",
+      "https://github.com/andremichelle/openDAW/blob/8984bf5adf302d12e2da3a00200fc24e086d946e/packages/studio/core/src/MixdownSection.ts#L17-L48",
     ],
     [
       "Why is my exported vocal slightly late against the beat?",
@@ -297,6 +375,18 @@ export const docsQuestions: Record<string, Question[]> = {
       "https://manual.audacityteam.org/man/noise_reduction.html",
     ],
     [
+      "How do I separate two microphones recorded in one stereo file?",
+      "**In Audition’s Waveform Editor, choose Edit → Extract Channels to Mono Files.** Save the files ending in _L and _R separately. Import both at the same start time in your next editor so you can adjust each speaker’s level independently.",
+      "Adobe’s guide to extracting individual channels",
+      "https://helpx.adobe.com/audition/desktop/saving-and-exporting/saving-exporting-files1.html",
+    ],
+    [
+      "Why can I still hear the other microphone in my mono export?",
+      "**Exporting both microphones to mono mixes them together.** In a copy of your Audacity 4.0.2 project, open the stereo track’s … menu and choose Split stereo to center mono. For the left microphone, delete the lower track. Leave the upper track at 0 dB and export a mono WAV.",
+      "Audacity 4.0.2 track menu commands",
+      "https://github.com/audacity/audacity/blob/7472497768314bcd4c641ef6dc91e366d92b2fcc/src/trackedit/internal/trackedituiactions.cpp#L213-L293",
+    ],
+    [
       "What should I send a producer who wants to adjust the music later?",
       "**Keep voice and music on separate tracks.** Send the saved Audacity project to another Audacity user, or export separate audio files with a common start time for someone mixing elsewhere. A single stereo mix makes the balance much harder to change.",
       "Saving and sharing Audacity projects",
@@ -316,12 +406,30 @@ export const docsQuestions: Record<string, Question[]> = {
     ],
     [
       "Can I replace one spoken line without recording the music again?",
-      "**Keep the narration on its own SoundCraft track.** Replace the line there and leave the backing track in place.",
+      "**Keep the narration on its own SoundCraft track.** Record the replacement in Audacity and import it as a WAV. Line up the new sentence with the start of the old one and listen through the transition before removing the original.",
       "SoundCraft’s multitrack editor",
       "https://www.agent-native.com/apps/store/soundcraft/",
     ],
   ],
   "after-effects": [
+    [
+      "What should I ask for besides the .aep file?",
+      "**Ask for the footage and a reference movie.** In After Effects, choose File → Dependencies → Collect Files. Select For All Comps to gather the footage and proxies used by the compositions. Send the collected folder and check the report for required fonts and effects.",
+      "Adobe’s guide to collecting source files",
+      "https://helpx.adobe.com/after-effects/desktop/render-and-export/basics-of-rendering-and-exporting/basics-rendering-exporting.html",
+    ],
+    [
+      "Can I send an editable project back to After Effects?",
+      "**Keep your .ecproj working copy.** Choose File → Export → Adobe After Effects Project. Review any changes EffectCraft lists. Choose Cancel to go back or Export Anyway to accept those losses. Reopen the .aep in After Effects, inspect the layers and compare playback with the reference movie. We haven’t tested that round trip.",
+      "EffectCraft’s conversion warnings",
+      "https://github.com/storytold/effectcraft/blob/c9339144c4ed1c5fc58292273b1c2c81c6116b58/crates/ui-egui/src/panels/aep_losses.rs#L110-L150",
+    ],
+    [
+      "How do I export a title with a transparent background in EffectCraft?",
+      "**Hide the background layer** and choose Composition → Add to Render Queue. Expand the item. Reopen Output Module for each setting and choose QuickTime (ProRes), Apple ProRes 4444, RGB + Alpha and Straight (Unmatted). Set Output To and click Render. Check the edges over light and dark footage. H.264 MP4 won’t keep the transparency.",
+      "EffectCraft’s output and alpha settings",
+      "https://github.com/storytold/effectcraft/blob/c9339144c4ed1c5fc58292273b1c2c81c6116b58/crates/ui-egui/src/panels/render_queue.rs#L146-L180",
+    ],
     [
       "Can I reuse a chart animation every week without moving every bar?",
       "**Drive the bars and labels from the same data.** In HyperFrames you can calculate their positions in JavaScript. Give the chart one unusually long label and one very large value before you settle on a layout.",
@@ -330,7 +438,7 @@ export const docsQuestions: Record<string, Question[]> = {
     ],
     [
       "Can EffectCraft make a title follow a moving subject?",
-      "**Both EffectCraft and After Effects can apply tracked motion to a title layer.** Play the whole shot to check whether the title drifts. For an existing .aep project, stay in After Effects. EffectCraft uses its own .ecproj format.",
+      "**Both EffectCraft and After Effects can apply tracked motion to a title layer.** Play the whole shot to check whether the title drifts. Check the corners of the frame too, where the subject may briefly leave the shot.",
       "Adobe’s motion tracking guide",
       "https://helpx.adobe.com/after-effects/desktop/animate-in-after-effects/track-motion/tracking-stabilizing-motion-cs5.html",
     ],
@@ -348,21 +456,27 @@ export const docsQuestions: Record<string, Question[]> = {
     ],
     [
       "What should I send a client who wants to revise a HyperFrames animation?",
-      "**Send the HTML project and its assets along with the MP4.** The movie is useful for review. The project lets the next editor change the labels and render a new version.",
-      "HyperFrames projects and rendering",
-      "https://github.com/heygen-com/hyperframes",
+      "**Send the HTML project and its assets** so the next editor can change the labels. Include a review movie if you have one. Studio needs FFmpeg and a browser to render. On our Mac, the Store editor couldn’t download Chrome Headless Shell, so neither export produced a movie.",
+      "How HyperFrames Studio checks for FFmpeg",
+      "https://github.com/heygen-com/hyperframes/blob/929059f380980ee733dcf44edc1784ac25eabab1/packages/studio/src/components/renders/RenderQueue.tsx#L395-L405",
     ],
   ],
   notion: [
     [
       "Will my linked Notion databases still work after a CSV export?",
-      "**Relations become text URLs.** A task may still show a link to a project, but editing the project won’t update a rollup in your spreadsheet. Rebuild one relationship and compare its totals before moving the rest.",
+      "**Relations become text URLs.** A task can still point to its Notion project without updating the project total. If the CSV includes a calculated value, treat it as a snapshot until you rebuild the calculation and check it by changing a task.",
       "Notion’s explanation of exported relations",
       "https://www.notion.com/help/relations-and-rollups",
     ],
     [
+      "Why did a project ID lose its leading zeros?",
+      "**AppFlowy checks the first ten nonempty values to choose a column type.** If they all look numeric, 007 can appear as 7. Keep the original CSV. In a copy, add a prefix such as ID- to each project code before importing. Check the same codes in any related tables.",
+      "How AppFlowy detects numbers in CSV columns",
+      "https://github.com/AppFlowy-IO/AppFlowy-Collab/blob/4dfccefb9e4fd35240107b93fb4b5966295b452e/collab-database/src/template/csv.rs#L179-L221",
+    ],
+    [
       "Can I move a whole Notion wiki as Markdown?",
-      "**Include subpages when exporting and keep the resulting folders together.** Open an article several levels deep and follow its links. If an image or reference still points back to a private Notion page, your readers may need access there.",
+      "**Export as Markdown & CSV with Include subpages turned on.** Unzip the download and keep the original archive and asset folders. Local AppFlowy imports the extracted files and can’t open a Notion ZIP directly. Check images and follow links on a deeply nested page before giving up access to Notion.",
       "Notion’s page and workspace export options",
       "https://www.notion.com/help/export-your-content",
     ],
@@ -388,15 +502,21 @@ export const docsQuestions: Record<string, Question[]> = {
   excel: [
     [
       "Why did my monthly report button stop working after I saved a copy?",
-      "**An XLSX file can’t store VBA macros.** Return to the original XLSM workbook if the button runs a macro. Changing the copy’s filename back to XLSM won’t restore the missing code.",
-      "Excel formats that preserve macros",
-      "https://support.microsoft.com/en-us/excel/file-formats-that-are-supported-in-excel",
+      "**Return to the original XLSM workbook in Excel.** GridCraft’s Save As command in the Store downloads an XLSX copy without VBA. Changing the filename back to XLSM won’t restore the code behind the button.",
+      "How GridCraft writes macro-enabled workbooks",
+      "https://github.com/storytold/gridcraft/blob/fc9fd456b70041e7beced6d295085b83349c3ea3/crates/xlsx/src/write.rs#L413-L417",
     ],
     [
-      "Can I edit an XLSX workbook in Univer Sheets and send it back?",
-      "**The Store edition of Univer Sheets can’t open or save XLSX files.** You can paste in figures to sort them. Use GridCraft or Excel to edit the workbook itself.",
-      "What the Store edition of Univer Sheets includes",
-      "https://www.agent-native.com/apps/store/univer/",
+      "How can I include April when I refresh a monthly report?",
+      "**In Excel’s Power Query Editor, select the columns you want to keep, such as Rep.** Choose Unpivot Other Columns. Add April inside the source table and refresh the query. Check that April reaches that step and that any new column you want to keep, such as Region, is also selected as an ID.",
+      "How Power Query handles new columns on refresh",
+      "https://learn.microsoft.com/en-us/power-query/unpivot-column#unpivot-other-columns",
+    ],
+    [
+      "Why did the customer count change after I refreshed a PivotTable?",
+      "**Check whether Excel switched from Distinct Count to Count.** A GridCraft export can show one customer at first, then count two orders from that customer after a refresh in Excel. Test with two orders from one customer before sharing the report.",
+      "How GridCraft exports Distinct Count",
+      "https://github.com/storytold/gridcraft/blob/fc9fd456b70041e7beced6d295085b83349c3ea3/crates/xlsx/src/pivot.rs#L8-L15",
     ],
     [
       "Can I use CSV to move a workbook with multiple tabs?",
@@ -408,13 +528,13 @@ export const docsQuestions: Record<string, Question[]> = {
       "Can GridCraft send an old XLS file back in the same format?",
       "**GridCraft reads older XLS files with some limitations and saves the edited copy as XLSX.** If another system requires XLS, keep the original and use an editor that can write that format.",
       "GridCraft’s Excel 97–2003 file support",
-      "https://github.com/storytold/gridcraft/blob/894b418bf24f4366c83e35a964567c876cfe6df1/docs/file-format-parity.md?plain=1#L89",
+      "https://github.com/storytold/gridcraft/blob/fc9fd456b70041e7beced6d295085b83349c3ea3/docs/file-format-parity.md?plain=1#L97",
     ],
     [
       "Will a password still protect the copy I save in GridCraft?",
       "**Save As writes an unencrypted copy** of a supported password-encrypted workbook. Keep the original and protect the new file before sharing it.",
       "GridCraft’s encrypted workbook limits",
-      "https://github.com/storytold/gridcraft/blob/894b418bf24f4366c83e35a964567c876cfe6df1/docs/file-format-parity.md?plain=1#L94",
+      "https://github.com/storytold/gridcraft/blob/fc9fd456b70041e7beced6d295085b83349c3ea3/docs/file-format-parity.md?plain=1#L102",
     ],
   ],
   powerpoint: [
@@ -426,9 +546,9 @@ export const docsQuestions: Record<string, Question[]> = {
     ],
     [
       "Will a client be able to edit my DeckCraft chart in PowerPoint?",
-      "**Use PowerPoint if the client needs to update chart data.** We could edit DeckCraft’s exported chart data and titles in another tool. Before relying on that in PowerPoint, change a value there and check that the chart updates and the title still fits.",
-      "PowerPoint’s font embedding options",
-      "https://support.microsoft.com/en-us/office/fonts/benefits-of-embedding-custom-fonts",
+      "**Keep the original deck if your client needs the embedded Excel workbook.** Editing a chart in DeckCraft can remove that workbook when you save. We changed chart data in another tool. Before delivery, open a copy in PowerPoint, choose Edit Data and check that the spreadsheet opens.",
+      "DeckCraft’s tests for embedded workbooks",
+      "https://github.com/storytold/deckcraft/blob/99f845c691382f9d6e38d224cd19b617ac49096d/crates/pptx/tests/it/chart_embed.rs#L94-L144",
     ],
     [
       "What should I send when the client only needs to approve the slides?",
@@ -440,7 +560,7 @@ export const docsQuestions: Record<string, Question[]> = {
       "Can I shorten a DeckCraft presentation without deleting the extra slides?",
       "**Hide the slides you want to skip.** They stay in the deck for the longer version, so remove any confidential material before sending the file.",
       "DeckCraft’s hidden slides",
-      "https://github.com/storytold/deckcraft/blob/68caaba785661d03c61310ded8dc46e45423c0ad/docs/parity-checklist.md?plain=1#L87",
+      "https://github.com/storytold/deckcraft/blob/99f845c691382f9d6e38d224cd19b617ac49096d/docs/parity-checklist.md?plain=1#L85",
     ],
     [
       "Can I give the audience space to take notes beside each slide?",

@@ -1,15 +1,8 @@
-import { PooledBreakdown } from "./store-community";
-import {
-  benchmarkFeedback,
-  communityScore,
-  isSupportSource,
-} from "./store-community-data";
-import { DataDate } from "./store-data-date";
-import { EditorLabel } from "./store-editor-label";
+import { guideData } from "./guides/comparisons";
 import { TimingChart, TimingSection } from "./store-editor-timing";
-import { Grade } from "./store-grade";
 import { Highlights } from "./store-highlights";
 import {
+  geometricMean,
   studyRatio,
   validSeries,
   medianMs,
@@ -18,13 +11,13 @@ import {
 import type { FeatureGrid } from "./store-photo-report-data";
 
 export type Trial = {
+  unranked?: boolean;
+  /** Combine the task ratios with a geometric mean instead of the median. */
+  geometric?: boolean;
+  /** On an additional trial: its tasks count, and an app that skipped them isn’t graded. */
+  graded?: boolean;
   scope?: string;
   metric?: string;
-  local?: {
-    task: string;
-    scope: string;
-    runs: { app: string; ms: number[] }[];
-  };
   summary: string;
   method: string;
   source: string;
@@ -37,44 +30,104 @@ export type Trial = {
 export type Feedback = {
   name: string;
   period: string;
-  sources: { label: string; counts: [number, number, number] }[];
-  takeaway: string;
-  href: string;
+  sources: {
+    label: string;
+    counts: [number, number, number];
+    graded?: boolean;
+    /** Collected and labeled again under the final grade rule. */
+    rechecked?: boolean;
+  }[];
+  bugReports?: Record<string, number>;
+  love?: string;
+  miss?: string;
+  takeaway?: string;
+  quotes?: { text: string; source: string; href: string }[];
+  href?: string | undefined;
 };
 export type Fieldwork = {
   grid?: FeatureGrid;
   trial?: Trial;
+  additionalTrials?: Trial[];
   feedback?: Feedback[];
 };
+
+// File checks and screenshots can be available without any eligible measurements.
+export function hasGuideTimings(trial?: Trial) {
+  return Boolean(trial?.runs.length);
+}
+
+// A guide can use a separate feature matrix with more apps than the timed pair.
+export function trialNames(fieldwork?: Fieldwork) {
+  return (
+    fieldwork?.grid?.apps ?? fieldwork?.trial?.runs.map((run) => run.app) ?? []
+  );
+}
 
 type Measurement = Trial["runs"][number]["tasks"][number];
 
 export function matchedTasks(names: readonly string[], trial: Trial) {
-  if (names.length < 2) return [];
-  const tasks = names.map(
-    (name) => trial.runs.find((run) => run.app === name)?.tasks,
-  );
+  if (names.length < 2 || new Set(names).size !== names.length) return [];
+  const tasks = names.map((name) => {
+    const runs = trial.runs.filter((run) => run.app === name);
+    return runs.length === 1 ? runs[0]?.tasks : undefined;
+  });
   return (tasks[0] ?? []).flatMap(({ task }) => {
+    if (!task.trim()) return [];
     const values = tasks.flatMap((list) => {
-      const samples = list?.find(
-        (entry) => entry.task === task && validSeries(entry),
-      )?.ms;
-      return samples && samples.length >= 3 ? [medianMs(samples)] : [];
+      const matches = list?.filter(
+        (entry) => entry.task.trim() === task.trim(),
+      );
+      const entry = matches?.length === 1 ? matches[0] : undefined;
+      return entry && entry.ms.length >= 3 && validSeries(entry)
+        ? [medianMs(entry.ms)]
+        : [];
     });
     return values.length === names.length ? [{ task, values }] : [];
   });
 }
 
-export function speedRatios(names: readonly string[], trial?: Trial) {
-  const rows = trial ? matchedTasks(names, trial) : [];
-  return names.map((_, i) => {
-    if (rows.length < 2) return trial ? null : studyRatio(names[i] ?? "");
-    const ratios = rows.map(({ values }) => {
-      const time = values.at(i);
+/** Every task that counts toward a grade, with the apps that ran it. */
+export function gradedTasks(
+  names: readonly string[],
+  trial: Trial,
+  extras: readonly Trial[] = [],
+) {
+  return [
+    ...matchedTasks(names, trial).map((row) => ({ ...row, names })),
+    ...extras
+      .filter((extra) => extra.graded)
+      .flatMap((extra) => {
+        const apps = names.filter((name) =>
+          extra.runs.some((run) => run.app === name),
+        );
+        return matchedTasks(apps, extra).map((row) => ({
+          ...row,
+          names: apps,
+        }));
+      }),
+  ];
+}
+
+export function speedRatios(
+  names: readonly string[],
+  trial?: Trial,
+  slug?: string,
+  extras: readonly Trial[] = [],
+) {
+  if (!trial && slug === "vs-code" && !guideData(slug))
+    return names.map(studyRatio);
+  if (trial?.unranked) return names.map(() => null);
+  const rows = trial ? gradedTasks(names, trial, extras) : [];
+  return names.map((name) => {
+    const ratios = rows.flatMap(({ names: apps, values }) => {
+      if (!apps.includes(name)) return [];
+      const time = values.at(apps.indexOf(name));
       if (time === undefined) throw new Error("Missing matched time");
-      return time / Math.min(...values);
+      return [time / Math.min(...values)];
     });
-    return medianMs(ratios);
+    // Apps are compared on the same tasks, so one that skipped any stays ungraded.
+    if (ratios.length < Math.max(2, rows.length)) return null;
+    return trial?.geometric ? geometricMean(ratios) : medianMs(ratios);
   });
 }
 
@@ -113,16 +166,72 @@ function sampleCount({ ms, attempts }: Measurement) {
     : [ms.length, copy.of, attempts, copy.validated].join(" ");
 }
 
+export function MeasurementsDownload({
+  fieldwork,
+  slug,
+}: {
+  fieldwork: Fieldwork;
+  slug: string;
+}) {
+  const data = [fieldwork.trial, ...(fieldwork.additionalTrials ?? [])].flatMap(
+    (trial) =>
+      trial?.runs.flatMap((run) =>
+        run.tasks
+          .filter(validSeries)
+          .flatMap(({ task, ms }) =>
+            ms.map((time, i) => [
+              trial.metric ?? copy.timing,
+              run.app,
+              task,
+              i + 1,
+              time,
+            ]),
+          ),
+      ) ?? [],
+  );
+  if (!data.length) return null;
+  const csv = [["Study", "App", "Task", "Observation", "Milliseconds"], ...data]
+    .map((row) =>
+      row
+        .map((value) => '"' + String(value).replaceAll('"', '""') + '"')
+        .join(","),
+    )
+    .join("\r\n");
+  return (
+    <a
+      download={slug + "-measurements.csv"}
+      href={"data:text/csv;charset=utf-8," + encodeURIComponent(csv)}
+    >
+      {copy.download} {data.length} {copy.csv}
+    </a>
+  );
+}
+
 export function WorkflowTrial({
+  id = "performance",
   score,
   trial,
   names,
 }: {
+  id?: string;
   trial: Trial;
   score?: number | null;
   names: readonly string[];
 }) {
-  const local = trial.local;
+  if (!hasGuideTimings(trial))
+    return (
+      <div className="lg:max-w-[75%] leading-relaxed">
+        <p>
+          <Highlights text={trial.summary} />
+        </p>
+        <p className="text-sm text-[var(--b-text-secondary)]">
+          {trial.method}{" "}
+          <a className="underline underline-offset-4" href={trial.source}>
+            {copy.details}
+          </a>
+        </p>
+      </div>
+    );
   const rows = matchedTasks(names, trial);
   const samples = trial.runs.flatMap(({ app, tasks }) =>
     tasks.filter(validSeries).map((measurement) => ({ app, measurement })),
@@ -133,11 +242,12 @@ export function WorkflowTrial({
       !rows.some((row) => row.task === measurement.task),
   );
   const missing = missingTimings(names, trial);
+  const singleApp = trial.runs.length === 1;
   const scope = missing.length
     ? copy.missing +
       new Intl.ListFormat("en").format(missing) +
       "." +
-      (separate.length > 1 ? " " + copy.independent : "")
+      (!singleApp && separate.length > 1 ? " " + copy.independent : "")
     : copy.separate;
   const observations = separate.length > 0 && (
     <dl className="m-0">
@@ -147,14 +257,23 @@ export function WorkflowTrial({
           className="grid items-center gap-1 border-t border-[var(--b-border-subtle)] py-3 md:grid-cols-[1fr_auto] md:gap-4"
         >
           <dt>
-            <span className="block font-medium">{app}</span>
-            <span className="text-sm text-[var(--b-text-secondary)]">
+            {!singleApp && <span className="block font-medium">{app}</span>}
+            <span
+              className={
+                singleApp
+                  ? "font-medium"
+                  : "text-sm text-[var(--b-text-secondary)]"
+              }
+            >
               {labels[measurement.task] ?? measurement.task}
             </span>
           </dt>
           <dd className="m-0 flex flex-wrap items-baseline gap-x-3 tabular-nums md:flex-col md:items-end">
             <span>
-              {milliseconds.format(medianMs(measurement.ms))} {copy.median}
+              {milliseconds.format(
+                Number(medianMs(measurement.ms).toPrecision(15)),
+              )}{" "}
+              {copy.median}
             </span>
             <span className="text-sm text-[var(--b-text-secondary)]">
               {sampleCount(measurement)}
@@ -166,11 +285,12 @@ export function WorkflowTrial({
   );
   return (
     <TimingSection
+      id={id}
       score={score}
       heading={trial.metric ?? copy.timing}
       summary={
-        local
-          ? copy.local + " " + local.scope
+        singleApp
+          ? trial.summary
           : rows.length
             ? (trial.scope ?? copy.matched)
             : separate.length
@@ -180,14 +300,11 @@ export function WorkflowTrial({
       method={trial.source}
       more={
         <div className="text-sm leading-relaxed text-[var(--b-text-secondary)] lg:max-w-[75%]">
-          <p>
-            <Highlights text={trial.summary} />
-          </p>
-          {local?.runs.map((run) => (
-            <p key={run.app}>
-              {run.app} · {local.task} · {run.ms.join(" · ")} ms
+          {!singleApp && (
+            <p>
+              <Highlights text={trial.summary} />
             </p>
-          ))}
+          )}
           <p>{trial.method}</p>
           {samples.map(({ app, measurement }) => (
             <p key={app + measurement.task}>
@@ -201,36 +318,23 @@ export function WorkflowTrial({
         </div>
       }
     >
-      {local && (
-        <TimingChart
-          names={local.runs.map((run) => run.app)}
-          rows={[
-            {
-              task: local.task,
-              values: local.runs.map((run) => medianMs(run.ms)),
-            },
-          ]}
-        />
-      )}
       {rows.length > 0 && <TimingChart names={[...names]} rows={rows} />}
-      {(local || rows.length > 0) && separate.length > 0 && (
-        <p className="text-sm text-[var(--b-text-secondary)]">
-          {local ? copy.web : copy.extra}
-        </p>
+      {rows.length > 0 && separate.length > 0 && (
+        <p className="text-sm text-[var(--b-text-secondary)]">{copy.extra}</p>
       )}
       {observations}
+      {singleApp && missing.length > 0 && (
+        <p className="text-sm text-[var(--b-text-secondary)]">{scope}</p>
+      )}
     </TimingSection>
   );
 }
 
 const copy = {
-  heading: "User feedback", // i18n-ignore: English editorial edition only.
-  context:
-    "The totals include support requests. We exclude them from scores because support forums attract more complaints.",
   timing: "Performance comparison",
-  local:
-    "Five saves or exports per app on the same M4 Max. We timed the final action through file validation. **Office ran natively on Mac** and the Craft app ran locally in headless Chrome. Different automation and download steps affect the times.",
-  web: "Earlier web tests included different steps and machines. Compare each result only with a repeat of that task.",
+  details: "Test details",
+  download: "Download",
+  csv: "measurements (CSV)",
   matched:
     "These times cover only the steps shown. Small differences may reflect background activity.",
   extra: "These additional tasks lack matching runs across all apps.",
@@ -245,61 +349,4 @@ const copy = {
   median: "ms median",
   of: "of",
   validated: "attempts verified",
-  evidence: "Read the reports",
 };
-
-export function FieldFeedback({
-  feedback,
-  benchmark = false,
-}: {
-  feedback: Feedback[];
-  benchmark?: boolean;
-}) {
-  const hasSupport = feedback.some((item) =>
-    item.sources.some((source) => isSupportSource(source.label)),
-  );
-  return (
-    <section
-      id="reports"
-      className="scroll-mt-32 border-t border-[var(--b-border-subtle)] pt-8"
-    >
-      <h2
-        id="sentiment"
-        className="m-0 scroll-mt-32 text-2xl font-medium tracking-tight"
-      >
-        {copy.heading}
-      </h2>
-      {hasSupport && (
-        <p className="my-4 lg:max-w-[75%] text-[var(--b-text-secondary)]">
-          {copy.context}
-        </p>
-      )}
-      <div className="mt-5 grid gap-7 md:grid-cols-2">
-        {feedback.map(({ name, href, sources, takeaway }) => (
-          <article
-            key={name}
-            className="min-w-0 border-t border-[var(--b-border-subtle)] pt-4"
-          >
-            <h3 className="mt-0 mb-3 flex items-baseline justify-between gap-2 text-lg font-medium">
-              <EditorLabel name={name} />
-              <Grade
-                value={
-                  (benchmark ? benchmarkFeedback : communityScore)(sources)
-                    .score
-                }
-              />
-            </h3>
-            <PooledBreakdown sources={sources} />
-            <p className="leading-relaxed text-[var(--b-text-secondary)]">
-              <Highlights text={takeaway} />
-            </p>
-            <a href={href} className="text-sm underline underline-offset-4">
-              {copy.evidence}
-            </a>
-          </article>
-        ))}
-      </div>
-      <DataDate section="sentiment" />
-    </section>
-  );
-}

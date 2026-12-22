@@ -1,4 +1,7 @@
+import { benchmarkRedirects } from "../../lib/benchmark-redirects.ts";
+
 const MARKDOWN_REWRITE_PREFIX = "/__agent-native-markdown";
+const MODS_REDIRECT = /^\/(?:[a-z]{2}-[a-z]{2}\/)?mods\/?$/i;
 
 export function acceptsMarkdown(header: string | null): boolean {
   return (header ?? "").split(",").some((range) => {
@@ -26,6 +29,8 @@ export default function markdownNegotiation(request: Request): URL | undefined {
     !acceptsMarkdown(request.headers.get("accept")) ||
     url.pathname === MARKDOWN_REWRITE_PREFIX ||
     url.pathname.startsWith(`${MARKDOWN_REWRITE_PREFIX}/`) ||
+    benchmarkRedirects.has(url.pathname) ||
+    MODS_REDIRECT.test(url.pathname) ||
     isStaticAsset(url.pathname)
   ) {
     return undefined;
@@ -67,8 +72,6 @@ export const config = {
     "/:locale/templates",
     "/:locale/templates/",
     "/:locale/templates/*",
-    "/docs/getting-started",
-    "/:locale/docs/getting-started",
     "/docs/resources",
     "/docs/workspace",
     "/:locale/docs/workspace",

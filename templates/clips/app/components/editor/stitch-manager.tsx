@@ -56,7 +56,7 @@ export function StitchManager({
   const { session } = useSession();
   const [queue, setQueue] = useState<RecordingLite[]>([]);
   const [busy, setBusy] = useState(false);
-  const [progress, setProgress] = useState(0);
+  const [progress, setProgress] = useState<number | null>(0);
   const [title, setTitle] = useState(t("stitchManager.defaultTitle"));
   const [dragIndex, setDragIndex] = useState<number | null>(null);
   const [storageSetupOpen, setStorageSetupOpen] = useState(false);
@@ -332,9 +332,11 @@ export function StitchManager({
         {busy && (
           <div className="flex shrink-0 items-center gap-2 pt-3 text-xs text-muted-foreground">
             <IconLoader2 className="w-4 h-4 animate-spin" />
-            {t("stitchManager.combining", {
-              progress: Math.round(progress * 100),
-            })}
+            {progress === null
+              ? t("stitchManager.combiningWithoutProgress")
+              : t("stitchManager.combining", {
+                  progress: Math.round(progress * 100),
+                })}
           </div>
         )}
 

@@ -1388,6 +1388,8 @@ const messages = {
     titleLabel: "Título",
     combining:
       "Combinando con ffmpeg.wasm — {{progress}}%. Las uniones grandes pueden tardar un minuto.",
+    combiningWithoutProgress:
+      "Combinando con ffmpeg.wasm. Las uniones grandes pueden tardar un minuto.",
     combine: "Combinar",
   },
   inviteDialog: {
@@ -1670,6 +1672,7 @@ const messages = {
   spaceDialog: {
     deleteSpace: "Eliminar espacio",
     renameSpace: "Renombrar espacio",
+    nameTaken: "Ya existe un espacio con ese nombre en esta organización.",
     deleteTitle: "¿Eliminar «{{name}}»?",
     deleteDescription:
       "Esto eliminará el espacio y lo quitará de todas las grabaciones. Esta acción no se puede deshacer.",
@@ -2303,6 +2306,7 @@ const messages = {
     flowSavingHistory: "Guardando en el historial…",
     flowPasted: "Pegado",
     flowCopied: "Copiado al portapapeles",
+    flowAlsoOnClipboard: "También copiado al portapapeles",
     flowPastedHistoryFailed: "Pegado, pero no se guardó en el historial",
     flowCopiedHistoryFailed: "Copiado, pero no se guardó en el historial",
     flowHistoryNotSaved: "El dictado no se guardó en el historial",

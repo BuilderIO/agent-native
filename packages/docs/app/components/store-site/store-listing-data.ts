@@ -149,7 +149,7 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
   mail: {
     alternative: "Superhuman",
     overview:
-      "Agent-Native Mail is an open-source alternative to Superhuman for reading conversations, replying and following up. Messages that need attention come to the front, so a busy inbox gets easier to clear.",
+      "Agent-Native Mail is a free alternative to Superhuman for reading conversations, replying and following up. Messages that need attention come to the front, so a busy inbox gets easier to clear.",
     features: [
       "Read conversations with replies kept beside their history",
       "Bring messages that need attention to the front",
@@ -161,7 +161,7 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
   calendar: {
     alternative: "Google Calendar",
     overview:
-      "Agent-Native Calendar is an open-source alternative to Google Calendar for planning your week and sharing your availability. See how meetings fit together, then let guests pick a slot from your bookable hours.",
+      "Agent-Native Calendar is a free alternative to Google Calendar for planning your week and sharing your availability. See how meetings fit together, then let guests pick a slot from your bookable hours.",
     features: [
       "See your schedule and invitations in one place",
       "Find time that works with colleagues",
@@ -301,11 +301,11 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
   notecraft: {
     alternative: "Microsoft OneNote",
     overview:
-      "NoteCraft is a free, open-source alternative to Microsoft OneNote for keeping written notes, sketches and reference material together. Use this edition as a scratchpad. Edits last only until you close the tab.",
+      "NoteCraft is a free, open-source alternative to Microsoft OneNote for sketching beside your notes. Use it as a scratchpad. Save your work elsewhere before refreshing or closing the tab.",
     features: [
       "Keep notes, sketches and references on one page",
       "Place a diagram beside meeting notes",
-      "Edit as long as the tab stays open",
+      "Tag a paragraph or add a to-do",
     ],
   },
   wordcraft: {
@@ -810,9 +810,9 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
   soundcraft: {
     alternative: "Adobe Audition",
     overview:
-      "SoundCraft is a free, open-source alternative to Adobe Audition for recording and editing multitrack audio. Each voice and instrument stays on its own track, so you can revise one part without recording the rest again.",
+      "SoundCraft is a free, open-source alternative to Adobe Audition for mixing multitrack audio. Record your voice in another app, then import the take and balance it against the music on a separate track.",
     features: [
-      "Record a performance onto multiple tracks",
+      "Automate track volume as the mix plays",
       "Arrange recordings alongside software instruments",
       "Mix everything into a finished track",
       "Revise one part without re-recording the rest",

@@ -10,6 +10,12 @@ time from the command menu (Cmd+K → "What's new") or from Settings.
 - You can use the sidebar to leave an empty inbox, even when the Inbox Zero photo fills the window.
 - Inline images stored as Gmail attachments now appear inside the message.
 
+## 2026-12-14
+
+### Fixed
+
+- Owner matching errors no longer reveal unrelated organization email addresses
+
 ## 2026-12-09
 
 ### Fixed

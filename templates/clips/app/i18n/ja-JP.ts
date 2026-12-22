@@ -1356,6 +1356,8 @@ const messages = {
     titleLabel: "タイトル",
     combining:
       "ffmpeg.wasm で結合中 — {{progress}}%。大きな結合は 1 分ほどかかる場合があります。",
+    combiningWithoutProgress:
+      "ffmpeg.wasm で結合中。大きな結合は 1 分ほどかかる場合があります。",
     combine: "結合",
   },
   inviteDialog: {
@@ -1636,6 +1638,7 @@ const messages = {
   spaceDialog: {
     deleteSpace: "スペースを削除",
     renameSpace: "スペース名を変更",
+    nameTaken: "この組織には同じ名前のスペースがすでにあります。",
     deleteTitle: "「{{name}}」を削除しますか？",
     deleteDescription:
       "スペースを削除し、すべての録画から削除します。この操作は元に戻せません。",
@@ -2268,6 +2271,7 @@ const messages = {
     flowSavingHistory: "履歴に保存しています…",
     flowPasted: "貼り付けました",
     flowCopied: "クリップボードにコピーしました",
+    flowAlsoOnClipboard: "クリップボードにもコピーしました",
     flowPastedHistoryFailed: "貼り付けましたが、履歴に保存できませんでした",
     flowCopiedHistoryFailed: "コピーしましたが、履歴に保存できませんでした",
     flowHistoryNotSaved: "音声入力を履歴に保存できませんでした",

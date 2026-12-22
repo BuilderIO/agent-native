@@ -1,4 +1,3 @@
-import { TimingChart, TimingSection } from "./store-editor-timing";
 import { evidenceUrl } from "./store-photo-report-data";
 const results = [{ name: "Mermaid" }, { name: "Excalidraw" }];
 export function DiagramTiming() {
@@ -80,58 +79,7 @@ export function DiagramTiming() {
     </>
   );
 }
-export function DiagramPerformance({ app }: { app?: string } = {}) {
-  const names = app ? [app] : results.map((r) => r.name);
-  const rows = app
-    ? diagramActions.map((r) => ({
-        ...r,
-        values: r.values.filter(
-          (_, index) => index === (app === "Excalidraw" ? 1 : 0),
-        ),
-      }))
-    : diagramActions;
-  return (
-    <TimingSection
-      summary={
-        app
-          ? article.single
-          : "**Mermaid was faster at turning text into a diagram.** For repeat exports, **Excalidraw reused the layout** and took about a tenth of the time. We timed the two libraries in a browser. Miro’s hosted board wasn’t part of this test."
-      }
-      method={evidenceUrl + "#diagram-benchmark"}
-      more={
-        <>
-          <p className="text-sm text-[var(--b-text-secondary)]">
-            {article.diagramMethod}
-          </p>
-          <a
-            className="text-sm underline"
-            href="/store-preview/samples/diagram-export.json"
-            download
-          >
-            {article.rawDownload}
-          </a>
-        </>
-      }
-    >
-      <h3 className="my-3 text-lg font-medium">{article.svgTiming}</h3>
-      <TimingChart names={names} rows={rows} />
-    </TimingSection>
-  );
-}
-export const diagramActions = [
-  { task: "First export from text", values: [124.65, 189.1] },
-  { task: "Reopen and export", values: [107.0, 10.8] },
-  { task: "Recolor borders and export", values: [98.7, 10.5] },
-  {
-    task: "Export a larger diagram after warm-up",
-    values: [206.2, 290.55],
-  },
-];
-
-// Editorial content for the English comparison edition.
 const article = {
-  single:
-    "We timed SVG exports with the drawing library in a browser. We have no matched Miro measurement, so these times don’t contribute to the score.", // i18n-ignore: English benchmark edition.
   promptHeading: "AI generation comparison",
   diagramIntro:
     "We asked GPT Astra to draw a shop’s returns policy, then opened the same diagram in Mermaid and Excalidraw. Both show a decision the shop never asked for.",
@@ -141,8 +89,4 @@ const article = {
     ". You can change the diagram on the board and keep the code in sync. We haven’t tested this example in Miro.",
   sourceDownload: "Download Mermaid source",
   methodHeading: "How we compared the outputs",
-  diagramMethod:
-    "We ran each task 12 times in Chromium on an Apple M4 Max. The first export starts on a fresh page with the libraries loaded. The first three tasks use 127 shapes. The larger diagram uses 255 shapes and warmed libraries. Timing ends when the SVG is ready, before saving to disk.",
-  rawDownload: "Download diagrams and raw results",
-  svgTiming: "Time to export an SVG",
 };

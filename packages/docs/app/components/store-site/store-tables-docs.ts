@@ -31,12 +31,12 @@ export const docsTables: Record<string, NonNullable<Reading["comparison"]>> = {
       ],
       [
         "Send a review copy",
-        "Allow for MOV. The web version’s MP4 export failed in the cited test.",
+        "Choose H.264 for MP4, then burn in the captions if they should always appear.",
         "Choose MPEG-4 if the reviewer needs an MP4.",
       ],
       [
         "Import the cut into FilmCraft",
-        "FilmCraft reads connected clips into lanes and lists FCPXML 1.9 through 1.11.",
+        "Import FCPXML 1.9 through 1.11. Connected clips appear in lanes.",
         "Export FCPXML and keep the source media available.",
       ],
       [
@@ -56,8 +56,13 @@ export const docsTables: Record<string, NonNullable<Reading["comparison"]>> = {
       ],
       [
         "Find it again",
-        "Search for an ingredient or browse the tag.",
-        "Search your notes or browse tags.",
+        "Search for an ingredient you typed into the memo or browse #dinner.",
+        "Search typed notes and text in scanned documents. Add a keyword for an ordinary photo.",
+      ],
+      [
+        "Take a copy elsewhere",
+        "Choose Copy Content for the Markdown text and save the photo separately.",
+        "Export the note as Markdown for editing or as a PDF for reference.",
       ],
       [
         "Shop from your phone",
@@ -116,12 +121,12 @@ export const docsTables: Record<string, NonNullable<Reading["comparison"]>> = {
       ],
       [
         "Share a decision",
-        "Capture the sketch before refreshing or closing the tab.",
-        "Share the notebook and check that the page has synced.",
+        "Keep a PDF or screenshot of the sketch before closing the tab.",
+        "Send a page link to notebook members or a PDF to someone who only needs that page.",
       ],
       [
         "Revise the drawing tomorrow",
-        "Our new page disappeared on refresh. A screenshot preserves only the image.",
+        "Refreshing the 0.0.39 demo cleared our page. A screenshot keeps only the picture.",
         "Reopen the page and edit the ink.",
       ],
     ],
@@ -131,18 +136,18 @@ export const docsTables: Record<string, NonNullable<Reading["comparison"]>> = {
     rows: [
       [
         "Start a signup funnel",
-        "Send signup events to a PostHog Cloud project.",
-        "Select the events already arriving in your Amplitude project.",
+        "Send signup, email verification and workspace creation events to your PostHog Cloud project.",
+        "Use the same three test signups in both tools. All three verify their email within an hour. Two create workspaces that hour and the third takes 26 hours.",
       ],
       [
         "Locate the drop-off",
-        "Compare the count at each step, from signup to workspace creation.",
-        "Use the same ordered steps and check how many people entered the funnel.",
+        "Count unique people in order. Expect three signups, three email verifications and two workspaces in the example.",
+        "Match the people who signed up in the same period. Count each person once, even if they started anonymously.",
       ],
       [
-        "Count late signups",
-        "Use the same 24-hour window and check that the 26-hour finish drops out.",
-        "A 24-hour window excludes a signup finished 26 hours after it began.",
+        "Check the reporting dates",
+        "Include the full 24 hours after the last signup in the report. Restrict the first step to your original signup dates.",
+        "Select the signup dates and allow 24 hours to finish. The person who took 26 hours falls outside the window.",
       ],
     ],
   },
@@ -156,7 +161,7 @@ export const docsTables: Record<string, NonNullable<Reading["comparison"]>> = {
       ],
       [
         "Review a schema change",
-        "Share an export or use the hosted Team plan for live cursors.",
+        "Send an export for review. The Store edition has no live coediting.",
         "Edit DBML together if the host has a paid plan.",
       ],
       [
@@ -193,6 +198,12 @@ export const docsTables: Record<string, NonNullable<Reading["comparison"]>> = {
     columns: ["Audacity", "SoundCraft", "Adobe Audition"],
     rows: [
       [
+        "Keep only the left microphone",
+        "Choose Split stereo to center mono. Keep the upper track and export it in mono.",
+        "Choose Split into Mono and export the .L clip with Export Clips as Files.",
+        "Extract Channels to Mono Files and save the file ending in _L.",
+      ],
+      [
         "Find a distracting sound",
         "The optional Detect plosives mod marks pops to audition.",
         "Listen to the voice track on its own to locate the noise.",
@@ -201,7 +212,7 @@ export const docsTables: Record<string, NonNullable<Reading["comparison"]>> = {
       [
         "Repair a line",
         "Use built-in effects. This edition disables external plug-ins.",
-        "Replace the sentence on the narration track.",
+        "Import a new take and replace the sentence on the narration track.",
         "Select the affected frequencies for a targeted repair.",
       ],
       [
@@ -239,6 +250,12 @@ export const docsTables: Record<string, NonNullable<Reading["comparison"]>> = {
     columns: ["AppFlowy", "StackEdit", "Notion"],
     rows: [
       [
+        "Move a project",
+        "Choose + → Import beside a space or page. Import Markdown files as pages and CSV files as grids.",
+        "Open the Markdown files and check links to other pages.",
+        "Export the project as Markdown & CSV with subpages included.",
+      ],
+      [
         "Draft a project brief",
         "Write a private page on your Mac.",
         "Edit Markdown beside the formatted page.",
@@ -262,6 +279,12 @@ export const docsTables: Record<string, NonNullable<Reading["comparison"]>> = {
     columns: ["GridCraft", "Univer Sheets", "Microsoft Excel"],
     rows: [
       [
+        "Turn months into rows",
+        "With the optional Unpivot Columns mod, choose Data → Unpivot Columns and keep Rep as the ID.",
+        "The optional Unpivot columns mod creates a snapshot. Run it again when the source changes.",
+        "In Power Query, select Rep and choose Unpivot Other Columns to include future months on refresh.",
+      ],
+      [
         "Compare monthly costs",
         "Chart the cells and watch the bars change as you edit.",
         "Filter the list by month and compare the figures.",
@@ -270,12 +293,12 @@ export const docsTables: Record<string, NonNullable<Reading["comparison"]>> = {
       [
         "Return a workbook",
         "Check that the recipient can edit the chart’s source cells in Excel.",
-        "This edition can’t open or save Excel files.",
+        "Paste figures into Univer to sort them. This edition can’t open or save Excel files.",
         "Send the workbook with its source cells and chart together.",
       ],
       [
         "Keep a VBA report",
-        "GridCraft preserves VBA in XLSM files but can’t run it. Keep the original XLSM file.",
+        "GridCraft opens XLSM files but can’t run VBA. The Store downloads an XLSX copy without the macros.",
         "Copy the figures only. Univer can’t run the macro.",
         "Save as XLSM. Saving as XLSX removes the VBA code.",
       ],
@@ -298,8 +321,8 @@ export const docsTables: Record<string, NonNullable<Reading["comparison"]>> = {
       ],
       [
         "Hand off an editable deck",
-        "Our exported titles and chart data stayed editable in a separate tool.",
-        "Each slide becomes an image in the PPTX. Recipients can’t edit its text.",
+        "Titles and chart values stayed editable in a separate tool. Keep the original for the embedded Excel workbook.",
+        "Choose “Export as PPTX” for editable text. “Export as image PPTX” turns slides into pictures.",
         "Embed all characters in supported fonts if someone will edit the deck.",
       ],
     ],
@@ -307,6 +330,11 @@ export const docsTables: Record<string, NonNullable<Reading["comparison"]>> = {
   typora: {
     columns: ["StackEdit", "Typora"],
     rows: [
+      [
+        "Keep a copy outside the editor",
+        "Choose Import/export → Export as Markdown. Save the file outside the app.",
+        "Save the Markdown file in a folder you back up.",
+      ],
       [
         "Write a heading",
         "Keep the Markdown marks visible beside the formatted heading.",

@@ -36,8 +36,8 @@
   },
   "Agent-Native Calendar": {
     "label": "Free",
-    "note": "The open-source Calendar app connects to Google Calendar. Hosting and AI provider charges may apply.",
-    "url": "https://www.agent-native.com/docs/template-calendar/"
+    "note": "Free, with no paid plans or upgrades in the app. AI features need an AI account.",
+    "url": "https://www.agent-native.com/apps/store/calendar/"
   },
   "Agent-Native Clips": {
     "label": "Free",
@@ -46,8 +46,8 @@
   },
   "Agent-Native Mail": {
     "label": "Free",
-    "note": "Free open-source Gmail client. Your AI provider may charge separately for model usage.",
-    "url": "https://www.agent-native.com/apps/mail/"
+    "note": "Free, with no paid plans or upgrades in the app. AI features need an AI account.",
+    "url": "https://www.agent-native.com/apps/store/mail/"
   },
   "Amplitude": {
     "label": "Free tier",
@@ -66,8 +66,8 @@
   },
   "Arc": {
     "label": "Unavailable",
-    "note": "New accounts are closed. Arc shuts down on December 22, 2026.",
-    "url": "https://arc.net/farewell"
+    "note": "Arc for Mac and Windows stopped working on December 22, 2026.",
+    "url": "https://arc.net/"
   },
   "Audacity": {
     "label": "Free",
@@ -113,11 +113,6 @@
     "label": "Free",
     "note": "Local ComfyUI is free. Cloud GPUs, hosted models and paid APIs can cost extra.",
     "url": "https://github.com/Comfy-Org/ComfyUI"
-  },
-  "Compositor": {
-    "label": "Free",
-    "note": "MIT-licensed Mac editor. Build and run locally for free.",
-    "url": "https://github.com/robbietilton/Compositor"
   },
   "Conductor": {
     "label": "Free",
@@ -336,7 +331,7 @@
   },
   "NoteCraft": {
     "label": "Free",
-    "note": "Open-source desktop notebook. No subscription required for local use.",
+    "note": "Free and open source. No subscription is required to sketch or type notes.",
     "url": "https://github.com/AlienTechSoftware/notecraft"
   },
   "Notion": {
@@ -378,6 +373,11 @@
     "label": "Free",
     "note": "Open-source desktop app. The code is available under MIT or Apache 2.0.",
     "url": "https://github.com/storytold/pdfcraft#readme"
+  },
+  "Compositor": {
+    "label": "Free",
+    "note": "Open-source editor for Apple silicon Macs running macOS 26 or later.",
+    "url": "https://github.com/robbietilton/Compositor"
   },
   "PhotoCraft": {
     "label": "Free",
@@ -526,7 +526,7 @@
   },
   "Warp": {
     "label": "Free tier",
-    "note": "The Free plan includes the terminal with limited AI usage.",
+    "note": "The Free plan includes the terminal without AI use. Bring your own key, or pay from $20 a month.",
     "url": "https://www.warp.dev/pricing"
   },
   "WordCraft": {
@@ -563,5 +563,15 @@
     "label": "Free",
     "note": "The tldraw.com whiteboard is free. The SDK has separate licensing terms.",
     "url": "https://tldraw.dev/faq"
+  },
+  "AFFiNE": {
+    "label": "Free tier",
+    "note": "The free cloud plan includes 10 GB, files up to 10 MB and three people. The community edition is free to run on your own server.",
+    "url": "https://affine.pro/pricing"
+  },
+  "Vikunja": {
+    "label": "Free",
+    "note": "Free on your own server. Hosting by the Vikunja team starts at €4 a month.",
+    "url": "https://vikunja.io/pricing/"
   }
 }

@@ -1,8 +1,5 @@
 import galleries from "../../../scripts/store-evidence/editors/catalog/gallery-counts.json";
-import {
-  extensionMatches,
-  extensionResult,
-} from "./store-benchmark-compatibility";
+import { extensionMatches, extensionResult } from "./store-file-results";
 import { evidenceUrl } from "./store-photo-report-data";
 
 const copy = {
@@ -29,7 +26,10 @@ const measured = new Date(galleries.measuredAt).toLocaleDateString("en-US", {
 
 export function ExtensionCatalog() {
   return (
-    <section className="min-w-0 space-y-4 border-t border-[var(--b-border-subtle)] pt-7">
+    <section
+      id="extension-catalog"
+      className="min-w-0 space-y-4 border-t border-[var(--b-border-subtle)] pt-7"
+    >
       <h2 className="m-0 text-2xl font-medium tracking-tight">
         {copy.heading}
       </h2>

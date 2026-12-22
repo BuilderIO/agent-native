@@ -1914,6 +1914,7 @@ export default {
       copyOf: "{{route}} 的副本",
       made: "建立於",
       differs: "與即時版本的差異",
+      leftOut: "已排除：沒有原始碼位置",
       frames_other: "{{count}} 個畫框",
     },
     buildChip: {

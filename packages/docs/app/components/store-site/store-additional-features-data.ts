@@ -19,20 +19,28 @@ const gridcraft =
 const filmcraft =
   "https://github.com/storytold/filmcraft/blob/c4e987c11c3b06e9f2d337421b6697ce7bb081d0";
 const figcraft =
-  "https://github.com/storytold/figcraft/blob/bf48d7424e2212d749871d3e4986a29898c9f44f";
+  "https://github.com/storytold/figcraft/blob/7caa0f2a188a0ce83e7d50562dfff50d81705d20";
 const wordcraft =
   "https://github.com/storytold/wordcraft/blob/4e1536b6abb46ad0f30d668483cdb28e51ea4546";
 const deckcraft =
-  "https://github.com/storytold/deckcraft/blob/68caaba785661d03c61310ded8dc46e45423c0ad";
+  "https://github.com/storytold/deckcraft/blob/99f845c691382f9d6e38d224cd19b617ac49096d";
 export const additionalFeatures: Partial<Record<string, Tracker>> = {
   photoshop: {
     app: "PhotoCraft",
     reference: "Photoshop",
     rows: [
       {
-        feature: "Embedded Smart Objects",
+        feature: "Develop camera RAW",
         status: "verified",
-        note: "Save an embedded object in a PSD and keep its source editable.",
+        note: "PhotoCraft 0.24.6 developed all ten camera RAW files we tried in its command-line tool, including DNG, CR2, CR3, NEF and ARW. It had no color profile for one of the cameras, so try one of your own files first.",
+        url: "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/visual/camera-raw.md",
+        originalUrl:
+          "https://helpx.adobe.com/camera-raw/desktop/dng-and-file-formats/camera-raw-plug-supported-cameras.html",
+      },
+      {
+        feature: "Embedded Smart Objects",
+        status: "partial",
+        note: "Save an embedded object in a PSD and keep its source editable. Some warped objects go flat in PhotoCraft when you replace their contents.",
         url: photocraft + "/docs/scorecard.md?plain=1#L160",
         originalUrl:
           "https://helpx.adobe.com/photoshop/desktop/create-manage-layers/smart-objects/create-embedded-smart-objects.html",
@@ -694,16 +702,16 @@ export const additionalFeatures: Partial<Record<string, Tracker>> = {
       },
       {
         feature: "Video fills",
-        status: "partial",
-        note: "FigCraft plays H.264 video fills on desktop. The browser build leaves out the decoder.",
-        url: figcraft + "/docs/gaps.md?plain=1#L522-L526",
+        status: "missing",
+        note: "Video fills won’t play in the Store edition. The standalone desktop app can play H.264 fills.",
+        url: figcraft + "/docs/gaps.md?plain=1#L487-L491",
         originalUrl: "https://developers.figma.com/docs/plugins/api/Paint/",
       },
       {
         feature: "Spell check",
         status: "missing",
         note: "FigCraft doesn’t underline spelling errors or suggest corrections while you type.",
-        url: figcraft + "/docs/gaps.md?plain=1#L511-L513",
+        url: figcraft + "/docs/gaps.md?plain=1#L476-L478",
         originalUrl:
           "https://help.figma.com/hc/en-us/articles/27323589692055-Use-spell-check",
       },
@@ -909,7 +917,7 @@ export const additionalFeatures: Partial<Record<string, Tracker>> = {
         feature: "Hidden slides",
         status: "verified",
         note: "Skip a slide during the show while keeping it in the file.",
-        url: deckcraft + "/docs/parity-checklist.md?plain=1#L87",
+        url: deckcraft + "/docs/parity-checklist.md?plain=1#L85",
         originalUrl:
           "https://learn.microsoft.com/en-us/office365/servicedescriptions/office-online-service-description/powerpoint-online#create-and-manage-slides",
       },
@@ -917,7 +925,7 @@ export const additionalFeatures: Partial<Record<string, Tracker>> = {
         feature: "Slide sections",
         status: "verified",
         note: "Organize a long deck into named sections you can move or collapse.",
-        url: deckcraft + "/docs/parity-checklist.md?plain=1#L89",
+        url: deckcraft + "/docs/parity-checklist.md?plain=1#L87",
         originalUrl:
           "https://learn.microsoft.com/en-us/office365/servicedescriptions/office-online-service-description/powerpoint-online#navigation---slide-sorter",
       },
@@ -925,7 +933,7 @@ export const additionalFeatures: Partial<Record<string, Tracker>> = {
         feature: "Slide sorter",
         status: "verified",
         note: "Reorder slides in a grid of thumbnails.",
-        url: deckcraft + "/docs/parity-checklist.md?plain=1#L97",
+        url: deckcraft + "/docs/parity-checklist.md?plain=1#L95",
         originalUrl:
           "https://learn.microsoft.com/en-us/office365/servicedescriptions/office-online-service-description/powerpoint-online#navigation---slide-sorter",
       },
@@ -933,7 +941,7 @@ export const additionalFeatures: Partial<Record<string, Tracker>> = {
         feature: "Theme variants",
         status: "verified",
         note: "Switch between variations of the same presentation theme.",
-        url: deckcraft + "/docs/parity-checklist.md?plain=1#L109",
+        url: deckcraft + "/docs/parity-checklist.md?plain=1#L107",
         originalUrl:
           "https://learn.microsoft.com/en-us/office365/servicedescriptions/office-online-service-description/powerpoint-online#apply-themes-and-theme-variants",
       },
@@ -941,7 +949,7 @@ export const additionalFeatures: Partial<Record<string, Tracker>> = {
         feature: "Slide numbering",
         status: "verified",
         note: "Add slide numbers, dates and footer text across the deck.",
-        url: deckcraft + "/docs/parity-checklist.md?plain=1#L116",
+        url: deckcraft + "/docs/parity-checklist.md?plain=1#L114",
         originalUrl:
           "https://learn.microsoft.com/en-us/office365/servicedescriptions/office-online-service-description/powerpoint-online#headers-and-footers",
       },
@@ -949,7 +957,7 @@ export const additionalFeatures: Partial<Record<string, Tracker>> = {
         feature: "Object groups",
         status: "verified",
         note: "Group objects to move them together and ungroup them for individual edits.",
-        url: deckcraft + "/docs/parity-checklist.md?plain=1#L148",
+        url: deckcraft + "/docs/parity-checklist.md?plain=1#L146",
         originalUrl:
           "https://learn.microsoft.com/en-us/office365/servicedescriptions/office-online-service-description/powerpoint-online#arrange-objects",
       },
@@ -957,7 +965,7 @@ export const additionalFeatures: Partial<Record<string, Tracker>> = {
         feature: "Hyperlinks",
         status: "verified",
         note: "Link text to a website, another slide or an email address.",
-        url: deckcraft + "/docs/parity-checklist.md?plain=1#L174",
+        url: deckcraft + "/docs/parity-checklist.md?plain=1#L172",
         originalUrl:
           "https://learn.microsoft.com/en-us/office365/servicedescriptions/office-online-service-description/powerpoint-online#hyperlinks",
       },
@@ -965,7 +973,7 @@ export const additionalFeatures: Partial<Record<string, Tracker>> = {
         feature: "Editable tables",
         status: "verified",
         note: "Insert a table, merge cells and adjust borders or alignment.",
-        url: deckcraft + "/docs/parity-checklist.md?plain=1#L178-L184",
+        url: deckcraft + "/docs/parity-checklist.md?plain=1#L176-L182",
         originalUrl:
           "https://learn.microsoft.com/en-us/office365/servicedescriptions/office-online-service-description/powerpoint-online#table-creation-editing-and-formatting",
       },
@@ -973,15 +981,15 @@ export const additionalFeatures: Partial<Record<string, Tracker>> = {
         feature: "Object animations",
         status: "verified",
         note: "Animate an object’s entrance or exit and choose when playback starts.",
-        url: deckcraft + "/docs/parity-checklist.md?plain=1#L216-L218",
+        url: deckcraft + "/docs/parity-checklist.md?plain=1#L214-L216",
         originalUrl:
           "https://learn.microsoft.com/en-us/office365/servicedescriptions/office-online-service-description/powerpoint-online#apply-basic-transitions-and-animations",
       },
       {
         feature: "Speaker notes",
         status: "verified",
-        note: "Keep speaking cues with the slide they belong to.",
-        url: deckcraft + "/README.md?plain=1#L72-L74",
+        note: "DeckCraft can keep bold text, bullets and indentation in PPTX speaker notes.",
+        url: deckcraft + "/crates/pptx/tests/it/notes.rs#L67-L108",
         originalUrl:
           "https://learn.microsoft.com/en-us/office365/servicedescriptions/office-online-service-description/powerpoint-online#view-and-edit-slide-notes",
       },
@@ -989,7 +997,7 @@ export const additionalFeatures: Partial<Record<string, Tracker>> = {
         feature: "SmartArt diagrams",
         status: "partial",
         note: "Editing an imported outline redraws it with one of DeckCraft’s simpler layouts.",
-        url: deckcraft + "/docs/gaps.md?plain=1#L198-L209",
+        url: deckcraft + "/docs/gaps.md?plain=1#L197-L208",
         originalUrl:
           "https://learn.microsoft.com/en-us/office365/servicedescriptions/office-online-service-description/powerpoint-online#smartart",
       },
@@ -997,7 +1005,7 @@ export const additionalFeatures: Partial<Record<string, Tracker>> = {
         feature: "Media playback",
         status: "partial",
         note: "Slides can play audio and video, but DeckCraft can’t decode WMA or WMV files.",
-        url: deckcraft + "/docs/parity-checklist.md?plain=1#L204-L206",
+        url: deckcraft + "/docs/parity-checklist.md?plain=1#L202-L204",
         originalUrl:
           "https://learn.microsoft.com/en-us/office365/servicedescriptions/office-online-service-description/powerpoint-online#insert-online-video",
       },
@@ -1005,7 +1013,7 @@ export const additionalFeatures: Partial<Record<string, Tracker>> = {
         feature: "Password protection",
         status: "missing",
         note: "DeckCraft can’t require a password to open a presentation.",
-        url: deckcraft + "/docs/parity-checklist.md?plain=1#L82",
+        url: deckcraft + "/docs/parity-checklist.md?plain=1#L80",
         originalUrl:
           "https://support.microsoft.com/en-us/powerpoint/password-protection-for-presentations-in-powerpoint",
       },
@@ -1140,25 +1148,25 @@ export const additionalFeatures: Partial<Record<string, Tracker>> = {
     rows: [
       {
         feature: "Note tags",
-        status: "unknown",
-        note: "Desktop NoteCraft offers tags and to-do boxes. Tagging in the browser demo is unverified.",
-        url: "https://github.com/AlienTechSoftware/notecraft/blob/177875d02405db837267894db1394c5a5f65fcca/README.md?plain=1#L111",
+        status: "verified",
+        note: "You can tag a paragraph or mark it as a to-do during the session.",
+        url: "https://github.com/AlienTechSoftware/notecraft/blob/f3b267d4c2e13ea82058001ad140839b9d851b0e/crates/ui-egui/src/app.rs#L9279-L9298",
         originalUrl:
           "https://support.microsoft.com/en-us/onenote/onenote-help-and-learning/apply-a-tag-to-a-note-in-onenote",
       },
       {
         feature: "Spoken-word search",
-        status: "unknown",
-        note: "The desktop project documents transcript search. We couldn’t confirm it in the browser demo.",
-        url: "https://github.com/AlienTechSoftware/notecraft/blob/177875d02405db837267894db1394c5a5f65fcca/docs/gaps.md?plain=1#L629",
+        status: "partial",
+        note: "Search works on existing approved transcripts. Creating a transcript from a recording requires the desktop app.",
+        url: "https://github.com/AlienTechSoftware/notecraft/blob/f3b267d4c2e13ea82058001ad140839b9d851b0e/crates/ui-egui/src/app.rs#L13946-L13955",
         originalUrl:
           "https://support.microsoft.com/en-us/onenote/onenote-help-and-learning/search-notes-in-onenote",
       },
       {
         feature: "Voice dictation",
-        status: "unknown",
-        note: "Desktop dictation uses a local speech model. Dictation in the browser demo is unverified.",
-        url: "https://github.com/AlienTechSoftware/notecraft/blob/177875d02405db837267894db1394c5a5f65fcca/docs/gaps.md?plain=1#L113",
+        status: "missing",
+        note: "The Store build leaves out the microphone control for dictation.",
+        url: "https://github.com/AlienTechSoftware/notecraft/blob/f3b267d4c2e13ea82058001ad140839b9d851b0e/crates/ui-egui/src/app.rs#L7685-L7690",
         originalUrl:
           "https://support.microsoft.com/en-us/onenote/dictate-your-notes-in-onenote",
       },
@@ -1235,8 +1243,8 @@ export const additionalFeatures: Partial<Record<string, Tracker>> = {
       {
         feature: "3MF printing",
         status: "verified",
-        note: "Keep multiple bodies together as parts of one object for the slicer.",
-        url: "https://github.com/tangency-labs/solidcraft/blob/97d97b0cb535c328de0f4f559961b2e1be29ff61/docs/book/src/guide/files.md?plain=1#L211-L215",
+        note: "SolidCraft exports one object per body by default. Check the arrangement in your slicer before printing.",
+        url: "https://github.com/tangency-labs/solidcraft/blob/dd93d97dabb9425838c3523bcd2a2a827ea37c09/docs/book/src/guide/files.md?plain=1#L181-L196",
         originalUrl:
           "https://help.solidworks.com/2025/english/solidworks/sldworks/t_exporting_3D_print_files.htm",
       },

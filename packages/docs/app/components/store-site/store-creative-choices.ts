@@ -15,17 +15,17 @@ export const creativeChoices = {
     rows: [
       [
         "Sharing prototypes",
-        "Export a **clickable prototype in one HTML file**. The client can open it in a browser on the plane.",
+        "Send **one HTML file** for offline review. Clients can click between screens. Send a fresh copy after each revision.",
         "**Share a prototype link**. When you revise the design, the client can return to the same link.",
       ],
       [
         "Component libraries",
-        "**Link a local library file** or publish it on a FigCraft server you manage. Linked designs can check for updates and keep their overrides.",
+        "Update a button **within one file**. The Store edition can’t link a local library or publish updates to other files.",
         "Publish to **a team library hosted by Figma**. Other files can receive your button updates without a separate server. Publishing requires an eligible plan.",
       ],
       [
         "Live collaboration",
-        "Start a live session over a local network or a server. In FigCraft, **live editing is still in preview**.",
+        "In the Store edition, **edit on your own**. Take turns with one copy if a teammate needs to make changes.",
         "Reviewers can **comment without editing** the design. Grant view or edit access to the same file.",
       ],
       [
@@ -48,20 +48,20 @@ export const creativeChoices = {
     ],
     sources: [
       {
-        label: "FigCraft library files and server sharing", // i18n-ignore: English editorial edition only.
-        url: "https://github.com/storytold/figcraft/blob/7caa0f2a188a0ce83e7d50562dfff50d81705d20/docs/components-parity.md#libraries",
+        label: "How FigCraft libraries work in the browser", // i18n-ignore: English editorial edition only.
+        url: "https://github.com/storytold/figcraft/blob/7caa0f2a188a0ce83e7d50562dfff50d81705d20/docs/server.md?plain=1#L321-L324",
       },
       {
         label: "Figma plans and seat prices", // i18n-ignore: English editorial edition only.
         url: "https://www.figma.com/pricing/",
       },
       {
-        label: "FigCraft’s editor and offline prototype export", // i18n-ignore: English editorial edition only.
-        url: "https://github.com/storytold/figcraft#readme",
+        label: "What FigCraft includes in an offline prototype", // i18n-ignore: English editorial edition only.
+        url: "https://github.com/storytold/figcraft/blob/7caa0f2a188a0ce83e7d50562dfff50d81705d20/docs/prototyping-parity.md?plain=1#L108",
       },
       {
         label: "What survives a .fig conversion", // i18n-ignore: English editorial edition only.
-        url: "https://github.com/storytold/figcraft/blob/main/docs/file-format-parity.md",
+        url: "https://github.com/storytold/figcraft/blob/7caa0f2a188a0ce83e7d50562dfff50d81705d20/docs/file-format-parity.md",
       },
       {
         label: "Sharing files and prototypes in Figma", // i18n-ignore: English editorial edition only.
@@ -91,12 +91,12 @@ export const creativeChoices = {
       ],
       [
         "A client’s .ai file",
-        "**Opens PDF-compatible .ai files**. The project flags layer structure and live effects as possible losses when saving back.",
+        "**Open a copy of the whole document.** Check the Layers panel and try editing a word. A logo can look right even when the text has become paths.",
         "**Native .ai preserves Illustrator’s editing data**. Choose it when a collaborator needs to change an effect’s settings later.",
       ],
       [
         "A print handoff",
-        "**Export PDF/X** for a printer that accepts it. Ask which standard the shop needs before preparing the artwork.",
+        "**Ask the printer for a PDF/X preset.** Have the shop check a sample for fonts, color and transparency before sending the full job.",
         "**PDF/X-4 preserves live transparency**. For a PDF that must reopen in Illustrator, embedding Illustrator editing data increases file size.",
       ],
       [
@@ -145,8 +145,8 @@ export const creativeChoices = {
     rows: [
       [
         "Moving a Classic catalog",
-        "In LightCraft, choose **File → Import Lightroom Catalog** and open your .lrcat file. Choose “Create a new library” to keep the import separate. Ratings, flags and collections come over. Originals stay in place.",
-        "**Keep your Classic catalog** if you rely on Smart Collections. They become regular albums in LightCraft and stop updating automatically. LightCraft also can’t reproduce Adobe’s camera profiles or all of its mask settings.",
+        "**Import a few original photos** into the Store edition. To bring over a .lrcat catalog, use standalone LightCraft for desktop.",
+        "**Keep your Classic catalog** if you rely on Smart Collections. The standalone LightCraft importer turns them into ordinary albums that no longer update automatically.",
       ],
       [
         "Comparing two photos",
@@ -165,7 +165,7 @@ export const creativeChoices = {
       ],
       [
         "Retouching a portrait",
-        "**Brush a mask by hand** or install a separate model to select objects. Sky and Subject use built-in selection rules.",
+        "**Brush a mask by hand** to adjust a face. Check the edges around hair before applying the same adjustment to the next shot.",
         "Classic’s **People masks isolate individual features** such as hair. You can adjust one person in a group portrait.",
       ],
       [

@@ -1,3 +1,4 @@
+import { sharedEntry } from "./guides/comparisons";
 import type { FeatureGrid } from "./store-photo-report-data";
 const groups: Partial<Record<string, FeatureGrid>> = {
   miro: {
@@ -17,9 +18,9 @@ const groups: Partial<Record<string, FeatureGrid>> = {
       {
         name: "Live collaboration", // i18n-ignore: English editorial edition only.
         values: ["verified", "verified", "missing"],
-        note: "Miro and hosted Excalidraw support simultaneous edits. Self-hosted Excalidraw needs a separate collaboration server. A Mermaid Live Editor link opens a separate copy.",
+        note: "Miro and hosted Excalidraw support live editing. On a regular Miro Free board, visitors with a public link can only view. Visitor editing requires a paid or Education plan. A Mermaid Live Editor link opens a separate copy.",
         sources: [
-          "https://miro.com/whiteboard/",
+          "https://help.miro.com/hc/en-us/articles/360012524559-Collaboration-with-Visitors",
           "https://github.com/excalidraw/excalidraw",
           "https://github.com/mermaid-js/mermaid-live-editor",
         ],
@@ -123,52 +124,52 @@ const groups: Partial<Record<string, FeatureGrid>> = {
       },
       {
         name: "Debugging",
-        values: ["verified", "verified", "partial", "unknown", "verified"],
-        note: "VS Code includes JavaScript debugging. Open VSX lists a Python debugger. Lapce’s LLDB plugin requires a separate debugger executable. Zed ships debug adapters. We couldn’t confirm which debuggers ship in CodeEdit.",
+        values: ["verified", "verified", "partial", "missing", "verified"],
+        note: "VS Code includes JavaScript debugging. Open VSX lists a Python debugger. Lapce’s LLDB plugin needs a separate debugger executable. CodeEdit 0.3.6 shows task output in its Debug Console but lacks breakpoints and stepping. Zed ships debug adapters.",
         sources: [
           "https://code.visualstudio.com/docs/debugtest/debugging",
           "https://open-vsx.org/extension/ms-python/debugpy",
           "https://github.com/lapce/lapce-lldb",
-          "https://github.com/CodeEditApp/CodeEdit",
+          "https://github.com/CodeEditApp/CodeEdit/blob/05704cb7d2b19892ffcb9742b0ab3cc6116af165/CodeEdit/Features/UtilityArea/DebugUtility/UtilityAreaDebugView.swift#L46-L93",
           "https://zed.dev/docs/debugger",
         ],
         id: "debugging",
       },
       {
         name: "Live collaboration", // i18n-ignore: English editorial edition only.
-        values: ["verified", "verified", "unknown", "unknown", "verified"],
-        note: "Use Live Share in VS Code or CodeTogether in VS Code (OSS). Zed includes project sharing. We couldn’t confirm live co-editing in Lapce or CodeEdit.",
+        values: ["verified", "verified", "missing", "missing", "verified"],
+        note: "Use Live Share in VS Code or CodeTogether in VS Code (OSS). Zed includes project sharing. Lapce 0.4.6 and CodeEdit 0.3.6 lack live co-editing.",
         sources: [
           "https://learn.microsoft.com/en-us/visualstudio/liveshare/faq",
           "https://coder.com/docs/code-server/collaboration",
-          "",
-          "",
+          "https://github.com/lapce/lapce/issues/2259",
+          "https://github.com/CodeEditApp/CodeEdit/blob/05704cb7d2b19892ffcb9742b0ab3cc6116af165/CodeEdit/Features/Documents/WorkspaceDocument/WorkspaceDocument.swift#L133-L175",
           "https://zed.dev/docs/collaboration/overview",
         ],
         id: "live-collaboration",
       },
       {
         name: "AI assistance", // i18n-ignore: English editorial edition only.
-        values: ["verified", "verified", "unknown", "unknown", "verified"],
-        note: "We couldn’t confirm a built-in AI provider in Lapce. VS Code has Copilot, VS Code (OSS) offers Continue, and Zed has an agent panel. A provider account may be required.",
+        values: ["verified", "verified", "partial", "missing", "verified"],
+        note: "VS Code has Copilot, VS Code (OSS) offers Continue, and Zed has an agent panel. Lapce 0.4.6 supports inline suggestions through plugins. Its catalog lists an unofficial Copilot plugin without chat. We haven’t tested its current sign-in flow. CodeEdit 0.3.6 lacks an AI assistant.",
         sources: [
           "https://code.visualstudio.com/docs/setup/copilot/",
           "https://open-vsx.org/extension/Continue/continue",
-          "https://github.com/lapce/lapce/releases",
-          "",
+          "https://github.com/MinusGix/lapce-copilot",
+          "https://github.com/CodeEditApp/CodeEdit/issues/1182",
           "https://zed.dev/docs/ai/overview",
         ],
         id: "ai-assistance",
       },
       {
         name: "Vim controls", // i18n-ignore: English editorial edition only.
-        values: ["verified", "verified", "verified", "unknown", "verified"],
-        note: "Use VSCodeVim in either VS Code edition. Lapce and Zed include modal editing.",
+        values: ["verified", "verified", "verified", "missing", "verified"],
+        note: "Use VSCodeVim in either VS Code edition. Lapce and Zed include modal editing. CodeEdit 0.3.6 has no Vim mode.",
         sources: [
           "https://marketplace.visualstudio.com/items?itemName=vscodevim.vim",
           "https://open-vsx.org/extension/vscodevim/vim",
           "https://lapce.dev",
-          "",
+          "https://github.com/CodeEditApp/CodeEdit/issues/306",
           "https://zed.dev/docs/vim",
         ],
         id: "vim-controls",
@@ -201,13 +202,13 @@ const groups: Partial<Record<string, FeatureGrid>> = {
       },
       {
         name: "Remote development", // i18n-ignore: English editorial edition only.
-        values: ["verified", "verified", "verified", "unknown", "verified"],
-        note: "Use Remote SSH in VS Code. VS Code (OSS) can run on a remote host. Lapce and Zed support remote projects directly.",
+        values: ["verified", "verified", "verified", "missing", "verified"],
+        note: "Use Remote SSH in VS Code. VS Code (OSS) can run on a remote host. Lapce and Zed support remote projects directly. CodeEdit 0.3.6 opens local workspaces and lacks a remote development connection.",
         sources: [
           "https://code.visualstudio.com/docs/remote/ssh",
           "https://github.com/coder/code-server",
           "https://lapce.dev",
-          "",
+          "https://github.com/CodeEditApp/CodeEdit/issues/311",
           "https://zed.dev/docs/remote-development",
         ],
         id: "remote-development",
@@ -229,5 +230,5 @@ const groups: Partial<Record<string, FeatureGrid>> = {
   },
 };
 export function groupReport(slug: string) {
-  return groups[slug];
+  return sharedEntry(groups, slug);
 }

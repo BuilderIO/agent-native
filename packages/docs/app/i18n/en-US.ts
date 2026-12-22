@@ -155,8 +155,27 @@ const enUS = {
     cliSetup: "Read the skill and CLI guide",
     cliTerminal: "Terminal",
     cliSkills: "Agent Skills",
+    fullComparison: "Read the full comparison",
+    modsIntro:
+      "Mods let you add features or change how the app looks and works.",
     modsDescription:
       "Find mods by app or task, see what changes and open them in Agent-Native.",
+    modsWhat: {
+      heading: "Make an app work your way",
+      intro:
+        "Mods add features to an app or change how it looks. Get one below, or tell your AI agent what you want.",
+      all: "All",
+      title: "Mods change how an app looks and works",
+      body: "Add a mod someone else made, or describe a change and have your agent make it. Remove a mod any time, or share your own with others. Mods work with many of the free, open-source apps in the Store.",
+      developers:
+        "For developers, it’s like a package manager for edits to an app’s source code.",
+      guide: "How mods work",
+      darkroomBefore:
+        "A mountain lake photo with menus above it and panels docked on the right.",
+      darkroomAfter:
+        "The photo fills the window, with the color panel and tools floating over it.",
+      with: "{{app}} with the {{mod}} mod",
+    },
     univerLimit: "This edition of Univer cannot import or export Excel files.",
     modGuides: {
       "photocraft-darkroom": {
@@ -699,7 +718,6 @@ const enUS = {
     },
     storeName: "Store",
     discover: "Discover",
-    appsAndMods: "Apps and mods",
     openInApp: "Open in app",
     openInAgentNative: "Open in Agent-Native",
     seeAllMods: "See all mods",
@@ -952,6 +970,7 @@ const enUS = {
   },
   docs: {
     navigateAria: "Navigate docs",
+    pages: "Pages",
     onThisPage: "On this page",
     copyMarkdown: "Copy doc as Markdown",
     copiedMarkdown: "Copied Markdown",
@@ -1510,6 +1529,8 @@ const enUS = {
     customizeOnline: "Online",
     customizeOnlineBadge: "Join waitlist",
     customizeLocally: "Local",
+    newerAppNote:
+      "The desktop app opens a newer version of {{name}} that is separate from this template.",
     communityNew: "New",
     communityComingSoon: "Coming soon",
     communityGithubStars: "{{count}} GitHub stars",
@@ -1919,7 +1940,7 @@ const enUS = {
           "Agent-Native Calendar is a free and open-source AI scheduling assistant that connects to Google Calendar. Use an AI agent to manage events and find meeting times, or share booking links so people can schedule with you.",
         question2: "Which calendars can I connect?",
         answer2:
-          "Connect multiple Google accounts to view their events together. New and updated events are written to the selected account's primary calendar. You can also display read-only ICS or webcal feeds; these are not two-way Outlook or Apple Calendar integrations. Shared Google calendars are view-only and do not block booking availability.",
+          "Connect multiple Google accounts to view their events together. New and updated events are written to the selected account's primary calendar. You can also display read-only ICS or webcal feeds; these are not two-way Outlook or Apple Calendar integrations. Shared Google calendars are view-only.",
         question3: "What can the AI agent do with my calendar?",
         answer3:
           "Your AI agent can check your schedule, find available meeting times, and create or reschedule events. When you ask it to find a time, it checks your availability rules and existing events, plus named attendees' free/busy information when accessible. You choose a suggested time before it books the meeting.",
@@ -3098,13 +3119,18 @@ const enUS = {
     describeMod:
       "Describe the change to your agent. Try it before you keep it.",
     openMods: "Open Mods",
-    setupApp: "Set up {{app}}",
-    setupIntro: "Agent-Native installs {{app}} and lets you customize it.",
+    setupApp: "{{app}}, your way",
+    setupIntro: "Add new features and tailor {{app}} to how you work.",
+    getVia: "Get via Agent-Native",
+    standard: "Prefer the standard version?",
+    downloadFrom: "Download from {{host}}",
+    openListing: "Open {{app}}’s listing",
+    backHere: "Then come back here.",
     chooseInstaller: "Choose an installer",
     openInstaller: "Install Agent-Native",
     continueApp: "Continue with {{app}}",
-    returnHere:
-      "Once it’s installed, come back here to open {{app}} in the Store.",
+    returnHere: "Choose Get on the {{app}} Store page to install it.",
+    openApp: "Open {{app}} in Agent-Native",
     otherDownloads: "Other downloads",
     chooseMac:
       "On your Mac, open the Apple menu and choose About This Mac to check your chip.",
@@ -3475,7 +3501,10 @@ const enUS = {
     },
   },
   nav: {
-    modCli: "Mod CLI and skills",
+    mods: "Mods",
+    cli: "CLI",
+    legacyApps: "Legacy apps",
+    headlessApps: "Headless apps",
     modStart: "Quickstart",
     modInstall: "Clone and launch apps",
     modStack: "Find and stack mods",

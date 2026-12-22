@@ -11,7 +11,6 @@ afterEach(cleanup);
 
 // Serve the real sample file, not the thumbnail or a missing public asset.
 it.each([
-  ["acrobat", "PDF", "%PDF-"],
   // oracle-change: Readers now use a real DOCX to test tracked table edits.
   ["word", "DOCX", "PK\x03\x04"],
   ["photoshop", "PSD", "8BPS"],
@@ -26,6 +25,12 @@ it.each([
   expect(
     readFileSync(resolve("public", "." + image.getAttribute("src"))).length,
   ).toBeGreaterThan(0);
+});
+
+it("leaves the old exercise off a guide with its own page file", () => {
+  // oracle-change: The checked Acrobat guide replaced the scan exercise and its two practice PDFs.
+  const { container } = render(<StoreTrial slug="acrobat" />);
+  expect(container.innerHTML).toBe("");
 });
 
 it.each(["lightroom"])(

@@ -144,8 +144,27 @@ const koKR = {
     cliSetup: "스킬 및 CLI 가이드 보기",
     cliTerminal: "터미널",
     cliSkills: "에이전트 스킬",
+    fullComparison: "전체 비교 보기",
+    modsIntro:
+      "모드로 기능을 추가하거나 앱의 디자인과 작동 방식을 바꿀 수 있습니다.",
     modsDescription:
       "앱이나 작업별로 모드를 찾아 변경 사항을 확인하고 Agent-Native에서 여세요.",
+    modsWhat: {
+      heading: "앱을 내 방식대로 바꿔 보세요",
+      intro:
+        "모드는 앱에 기능을 더하거나 앱의 모습을 바꿉니다. 아래에서 모드를 받거나, 원하는 것을 AI 에이전트에게 말해 보세요.",
+      all: "전체",
+      title: "모드는 앱의 디자인과 작동 방식을 바꿉니다",
+      body: "다른 사람이 만든 모드를 추가하거나, 원하는 변경 사항을 설명해 에이전트에게 맡기세요. 모드는 언제든지 제거할 수 있고, 내가 만든 모드를 공유해 다른 사람이 쓰게 할 수도 있습니다. 모드는 스토어에 있는 여러 무료 오픈소스 앱에서 사용할 수 있습니다.",
+      developers:
+        "개발자에게는 앱 소스 코드 수정 사항을 위한 패키지 관리자와 비슷합니다.",
+      guide: "모드 작동 방식",
+      darkroomBefore:
+        "산속 호수 사진 위에 메뉴가 있고 오른쪽에 패널이 고정되어 있습니다.",
+      darkroomAfter:
+        "같은 사진이 창을 가득 채우고 색상 패널과 도구가 그 위에 떠 있습니다.",
+      with: "{{app}} + {{mod}} 모드",
+    },
     univerLimit:
       "이 버전의 Univer에서는 Excel 파일을 가져오거나 내보낼 수 없습니다.",
     modGuides: {
@@ -689,7 +708,6 @@ const koKR = {
     },
     storeName: "스토어",
     discover: "둘러보기",
-    appsAndMods: "앱과 모드",
     openInApp: "앱에서 열기",
     openInAgentNative: "Agent-Native에서 열기",
     seeAllMods: "모든 모드 보기",
@@ -938,6 +956,7 @@ const koKR = {
   },
   docs: {
     navigateAria: "문서 탐색",
+    pages: "페이지",
     onThisPage: "이 페이지",
     copyMarkdown: "문서를 Markdown으로 복사",
     copiedMarkdown: "Markdown 복사됨",
@@ -1494,6 +1513,8 @@ const koKR = {
     customizeOnline: "온라인",
     customizeOnlineBadge: "대기자 명단 등록",
     customizeLocally: "로컬",
+    newerAppNote:
+      "데스크톱 앱에서는 이 템플릿과 별개인 최신 버전의 {{name}}이(가) 열립니다.",
     communityNew: "새 앱",
     communityComingSoon: "곧 공개",
     communityGithubStars: "GitHub 별 {{count}}개",
@@ -1879,7 +1900,7 @@ const koKR = {
           "Agent-Native Calendar는 Google Calendar와 연결되는 무료 오픈 소스 AI 일정 관리 도구입니다. AI 에이전트로 일정을 관리하고 미팅 시간을 찾거나, 예약 링크를 공유해 다른 사람이 나와 일정을 잡게 할 수 있습니다.",
         question2: "어떤 캘린더를 연결할 수 있나요?",
         answer2:
-          "여러 Google 계정을 연결해 일정을 함께 볼 수 있습니다. 새로 만들거나 수정한 일정은 선택한 계정의 기본 캘린더에 기록됩니다. 읽기 전용 ICS나 webcal 피드도 표시할 수 있지만, 이는 Outlook이나 Apple 캘린더와의 양방향 연동이 아닙니다. 공유된 Google 캘린더는 보기 전용이며 예약 가능 시간을 차단하지 않습니다.",
+          "여러 Google 계정을 연결해 일정을 함께 볼 수 있습니다. 새로 만들거나 수정한 일정은 선택한 계정의 기본 캘린더에 기록됩니다. 읽기 전용 ICS나 webcal 피드도 표시할 수 있지만, 이는 Outlook이나 Apple 캘린더와의 양방향 연동이 아닙니다. 공유된 Google 캘린더는 보기 전용입니다.",
         question3: "AI 에이전트가 내 캘린더로 무엇을 할 수 있나요?",
         answer3:
           "AI 에이전트는 일정을 확인하고, 가능한 미팅 시간을 찾고, 일정을 만들거나 변경할 수 있습니다. 시간을 찾아 달라고 요청하면 가용성 규칙과 기존 일정을 확인하고, 접근 가능한 경우 지정한 참석자의 여유/바쁨 정보도 함께 확인합니다. 미팅이 예약되기 전에 제안된 시간을 직접 선택합니다.",
@@ -3072,13 +3093,18 @@ const koKR = {
     describeMod:
       "에이전트에게 원하는 변경 사항을 설명하고 저장하기 전에 테스트하세요.",
     openMods: "모드 열기",
-    setupApp: "{{app}} 설정",
-    setupIntro:
-      "Agent-Native에서 {{app}} 앱을 설치하고 원하는 대로 맞춤 설정할 수 있습니다.",
+    setupApp: "나만의 {{app}}",
+    setupIntro: "새 기능을 추가하고 작업 방식에 맞게 {{app}} 앱을 꾸며 보세요.",
+    getVia: "Agent-Native로 받기",
+    standard: "기본 버전을 원하시나요?",
+    downloadFrom: "{{host}}에서 다운로드",
+    openListing: "{{app}} 스토어 페이지 열기",
+    backHere: "그런 다음 여기로 돌아오세요.",
     chooseInstaller: "설치 프로그램 선택",
     openInstaller: "Agent-Native 설치",
     continueApp: "{{app}} 앱으로 계속하기",
-    returnHere: "설치가 끝나면 여기로 돌아와 스토어에서 {{app}} 앱을 여세요.",
+    returnHere: "스토어의 {{app}} 페이지에서 받기를 선택해 설치하세요.",
+    openApp: "Agent-Native에서 {{app}} 열기",
     otherDownloads: "기타 다운로드",
     chooseMac:
       "Mac에서 Apple 메뉴를 열고 ‘이 Mac에 관하여’를 선택하면 칩을 확인할 수 있습니다.",
@@ -3449,7 +3475,10 @@ const koKR = {
     },
   },
   nav: {
-    modCli: "모드 CLI 및 스킬",
+    mods: "모드",
+    cli: "CLI",
+    legacyApps: "이전 앱",
+    headlessApps: "화면 없는 앱",
     modStart: "빠른 시작",
     modInstall: "앱 복제 및 실행",
     modStack: "모드 찾기 및 조합",

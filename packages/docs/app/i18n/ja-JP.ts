@@ -144,8 +144,27 @@ const jaJP = {
     cliSetup: "スキルと CLI のガイドを読む",
     cliTerminal: "ターミナル",
     cliSkills: "エージェントスキル",
+    fullComparison: "詳しい比較を見る",
+    modsIntro:
+      "Mod を使うと、機能を追加したり、アプリの見た目や動作を変えたりできます。",
     modsDescription:
       "アプリや作業から Mod を探し、変更内容を確認して Agent-Native で開けます。",
+    modsWhat: {
+      heading: "アプリを自分好みに変えよう",
+      intro:
+        "Mod はアプリに機能を加えたり、見た目を変えたりします。下から選んで入手するか、変えたいことを AI エージェントに伝えてください。",
+      all: "すべて",
+      title: "Mod でアプリの見た目や動作を変えられます",
+      body: "ほかの人が作った Mod を追加することも、変えたい点を説明してエージェントに作ってもらうこともできます。Mod はいつでも削除でき、自分の Mod を共有してほかの人に使ってもらうこともできます。Mod は、ストアにある無料のオープンソースアプリの多くで使えます。",
+      developers:
+        "開発者向けに言えば、アプリのソースコードの変更を扱うパッケージマネージャーのようなものです。",
+      guide: "Mod の仕組み",
+      darkroomBefore:
+        "山の湖の写真。上にメニュー、右側に固定されたパネルが並んでいます。",
+      darkroomAfter:
+        "同じ写真がウィンドウ全体に広がり、カラーパネルとツールが上に浮かんでいます。",
+      with: "{{app}} + Mod「{{mod}}」",
+    },
     univerLimit:
       "このバージョンの Univer は Excel ファイルの読み込みと書き出しに対応していません。",
     modGuides: {
@@ -687,7 +706,6 @@ const jaJP = {
     },
     storeName: "ストア",
     discover: "見つける",
-    appsAndMods: "アプリと Mod",
     openInApp: "アプリで開く",
     openInAgentNative: "Agent-Native で開く",
     seeAllMods: "すべての Mod を見る",
@@ -947,6 +965,7 @@ const jaJP = {
   },
   docs: {
     navigateAria: "ドキュメントを移動",
+    pages: "ページ",
     onThisPage: "このページ",
     copyMarkdown: "ドキュメントをMarkdownとしてコピー",
     copiedMarkdown: "Markdownをコピーしました",
@@ -1503,6 +1522,8 @@ const jaJP = {
     customizeOnline: "オンライン",
     customizeOnlineBadge: "ウェイトリストに登録",
     customizeLocally: "ローカル",
+    newerAppNote:
+      "デスクトップアプリでは、このテンプレートとは別の新しいバージョンの {{name}} が開きます。",
     communityNew: "新着",
     communityComingSoon: "近日公開",
     communityGithubStars: "GitHub スター {{count}}",
@@ -1893,7 +1914,7 @@ const jaJP = {
           "Agent-Native Calendar は、Google Calendar と連携する無料のオープンソース AI スケジューリングアシスタントです。AI エージェントで予定を管理したり空き時間を探したりできるほか、予約リンクを共有して他の人に予約してもらうこともできます。",
         question2: "どのカレンダーを接続できますか？",
         answer2:
-          "複数の Google アカウントを接続して、それぞれの予定をまとめて表示できます。新規・更新された予定は、選択したアカウントのメインカレンダーに書き込まれます。読み取り専用の ICS や webcal フィードを表示することもできますが、これらは Outlook や Apple カレンダーとの双方向連携ではありません。共有された Google カレンダーは表示のみで、予約の空き状況をブロックすることはありません。",
+          "複数の Google アカウントを接続して、それぞれの予定をまとめて表示できます。新規・更新された予定は、選択したアカウントのメインカレンダーに書き込まれます。読み取り専用の ICS や webcal フィードを表示することもできますが、これらは Outlook や Apple カレンダーとの双方向連携ではありません。共有された Google カレンダーは表示のみです。",
         question3: "AI エージェントは私のカレンダーで何ができますか？",
         answer3:
           "AI エージェントは予定を確認し、空いている時間を見つけ、予定の作成や変更ができます。時間を探すよう依頼すると、あなたの空き状況ルールと既存の予定に加え、アクセス可能な場合は指定した参加者の空き/予定ありの情報も確認します。予約が確定する前に、提案された時間をあなたが選びます。",
@@ -3098,14 +3119,20 @@ const jaJP = {
     pickMod: "「Mod」を開き、「Mod を作成」から対応アプリを選びます。",
     describeMod: "変更内容をエージェントに伝え、保存する前に試してみましょう。",
     openMods: "Mod を開く",
-    setupApp: "{{app}} を設定",
+    setupApp: "{{app}} を自分好みに",
     setupIntro:
-      "Agent-Native で {{app}} をインストールし、好みに合わせてカスタマイズできます。",
+      "新しい機能を追加して、作業スタイルに合わせて {{app}} をカスタマイズできます。",
+    getVia: "Agent-Native で入手",
+    standard: "通常版をご希望ですか？",
+    downloadFrom: "{{host}} からダウンロード",
+    openListing: "{{app}} のストアページを開く",
+    backHere: "その後、ここに戻ってください。",
     chooseInstaller: "インストーラを選択",
     openInstaller: "Agent-Native をインストール",
     continueApp: "{{app}} で続ける",
     returnHere:
-      "インストールが完了したら、ここに戻ってストアで {{app}} を開いてください。",
+      "ストアの {{app}} のページで「入手」を選び、インストールします。",
+    openApp: "Agent-Native で {{app}} を開く",
     otherDownloads: "その他のダウンロード",
     chooseMac:
       "Mac の Apple メニューから「この Mac について」を選ぶと、チップを確認できます。",
@@ -3483,7 +3510,10 @@ const jaJP = {
     },
   },
   nav: {
-    modCli: "Mod CLI とスキル",
+    mods: "Mod",
+    cli: "CLI",
+    legacyApps: "旧アプリ",
+    headlessApps: "画面のないアプリ",
     modStart: "クイックスタート",
     modInstall: "アプリの複製と起動",
     modStack: "Mod の検索と組み合わせ",

@@ -11,22 +11,19 @@ const server=http.createServer((req,res)=>{
 await new Promise(r=>server.listen(0,'127.0.0.1',r));server.unref()
 const browser=await chromium.launch({executablePath:process.env.CHROME,args:['--enable-unsafe-swiftshader']})
 const p=await browser.newPage({viewport:{width:1600,height:960},acceptDownloads:true})
-const raw={app,id,browser:browser.version(),date:new Date(),ms:{}}
-const timed=async(key,fn)=>{const t=performance.now();try{return await fn()}finally{raw.ms[key]=performance.now()-t}}
+const raw={app,id,browser:browser.version(),date:new Date()}
 const snap=async(label)=>{await p.waitForTimeout(1100);await p.screenshot({path:prefix+label+'.png'})}
 try{
-await timed('ready',async()=>{
- await p.goto('http://127.0.0.1:'+server.address().port+'/index.html?webgl&nowebcodecs&nosw')
- await p.waitForFunction(()=>window.filmcraftLoad?.readyMs||window.effectcraftLoad?.readyMs||window.wasmBindings,null,{timeout:60000})
-})
+await p.goto('http://127.0.0.1:'+server.address().port+'/index.html?webgl&nowebcodecs&nosw')
+await p.waitForFunction(()=>window.filmcraftLoad?.readyMs||window.effectcraftLoad?.readyMs||window.wasmBindings,null,{timeout:60000})
 if(app.startsWith('effect')){
  const cmd=(c,args={})=>p.evaluate(([c,a])=>effectcraft.execute(c,a),[c,args])
- raw.file=await timed('stage',()=>p.evaluate(()=>effectcraft.addFile('/Palette.mp4')))
- raw.import=await timed('import',()=>cmd('file.import',{paths:[raw.file]}))
+ raw.file=await p.evaluate(()=>effectcraft.addFile('/Palette.mp4'))
+ raw.import=await cmd('file.import',{paths:[raw.file]})
  raw.comp=await cmd('comp.new',{name:'Spring / Color study',width:640,height:360,frameRate:24,duration:4})
  raw.layer=await cmd('layer.addItem',{item:'Palette.mp4'})
- raw.edit=await timed('title',()=>cmd('layer.newText',{text:'SPRING / 01',position:[320,318],size:24,fill:'#ffffff'}))
- raw.export=await timed('png',()=>cmd('comp.saveFrameAs',{path:'/Spring.png',time:1}))
+ raw.edit=await cmd('layer.newText',{text:'SPRING / 01',position:[320,318],size:24,fill:'#ffffff'})
+ raw.export=await cmd('comp.saveFrameAs',{path:'/Spring.png',time:1})
  const b=await p.evaluate(async()=>Array.from(await effectcraft.readFile('/Spring.png')))
  fs.writeFileSync(prefix+'-frame.png',Buffer.from(b))
  if(id==='1')await snap('comp')
@@ -40,29 +37,36 @@ if(app.startsWith('effect')){
  await snap('move')
  await p.mouse.click(94,12);await p.waitForTimeout(300);await p.mouse.click(134,328);await snap('bounce')
  const download=p.waitForEvent('download',{timeout:20000})
- await timed('bounce',async()=>{await p.mouse.click(722,486);await (await download).saveAs(prefix+'.wav')})
+ await p.mouse.click(722,486)
+ await (await download).saveAs(prefix+'.wav')
 
 }else{
- raw.import=await timed('import',()=>p.evaluate(()=>filmcraft.importUrl('/Palette.mp4')))
- raw.project=await timed('open',()=>p.evaluate(()=>filmcraft.openProject('/Palette-edited.fcproj')))
+ raw.import=await p.evaluate(()=>filmcraft.importUrl('/Palette.mp4'))
+ raw.project=await p.evaluate(()=>filmcraft.openProject('/Palette-edited.fcproj'))
  if(raw.import.errors.length||raw.project.missingMedia!==0)throw Error('media')
  const cmd=(c,args={})=>p.evaluate(([c,a])=>filmcraft.execute(c,a),[c,args])
- raw.edit=await timed('caption',()=>cmd('captions.setText',{caption:11,text:'Choose mint.'}))
+ raw.edit=await cmd('captions.setText',{caption:11,text:'Choose mint.'})
  await cmd('playhead.set',{frame:28})
  if(id==='1')await snap('edit')
  for(const [format,ext] of [['h264','mp4'],['mjpeg','mov']]){
  const path='/exports/Palette.'+ext
- try{raw[ext]=await timed(ext,async()=>{
- const {job}=await cmd('file.exportMedia',{format,path,burnCaptions:true,audio:false})
- for(let i=0;i<3000;i++){
- const j=(await cmd('jobs.list')).find(x=>x.id===job)
- if(j?.finished)return j
- await p.waitForTimeout(30)
- }
- throw Error('timeout')})
- if(raw[ext].result?.frames!==96)throw Error('frame count')
- const b=await p.evaluate(async path=>{const b=await filmcraft.readFile(path);let s='';for(let i=0;i<b.length;i+=8192)s+=String.fromCharCode(...b.subarray(i,i+8192));return btoa(s)},path)
- fs.writeFileSync(prefix+'.'+ext,Buffer.from(b,'base64'))
+ try{
+  const {job}=await cmd('file.exportMedia',{format,path,burnCaptions:true,audio:false})
+  for(let i=0;i<3000;i++){
+   const j=(await cmd('jobs.list')).find(x=>x.id===job)
+   if(j?.finished){
+    const {done,finished,id,label,offlineMedia,progress,result,status,total}=j
+    raw[ext]={done,finished,id,label,offlineMedia,progress,
+     result:result && {bytes:result.bytes,encoder:result.encoder,frames:result.frames,path:result.path},
+     status:status?.startsWith('Done in ')?'Done':status,total}
+    break
+   }
+   await p.waitForTimeout(30)
+  }
+  if(!raw[ext])throw Error('timeout')
+  if(raw[ext].result?.frames!==96)throw Error('frame count')
+  const b=await p.evaluate(async path=>{const b=await filmcraft.readFile(path);let s='';for(let i=0;i<b.length;i+=8192)s+=String.fromCharCode(...b.subarray(i,i+8192));return btoa(s)},path)
+  fs.writeFileSync(prefix+'.'+ext,Buffer.from(b,'base64'))
  }catch(e){raw[ext+'Error']=e.message.split('\n')[0]}
  }
 }

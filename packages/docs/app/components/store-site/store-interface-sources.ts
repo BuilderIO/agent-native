@@ -12,6 +12,14 @@ export const publisherScreens: Partial<
     }
   >
 > = {
+  "ableton-live": {
+    app: "Ableton Live",
+    src: "/store-preview/interfaces/ableton-live-12.4-session-view.png",
+    // Documentation only. Omit hero dimensions to keep the press image out of the decorative stack.
+    caption: // i18n-ignore: Credited English-edition interface caption.
+      "In Session View, the scene controls on the right launch a whole row of clips. Image from Ableton’s Live 12.4 press kit. Ableton AG has not authorized, sponsored or approved this independent guide. Ableton and Live are trademarks of Ableton AG.",
+    source: "https://www.ableton.com/en/press/",
+  },
   "vs-code": {
     app: "VS Code",
     src: "/store-preview/interfaces/devui-vs-code.png",
@@ -121,6 +129,18 @@ export const publisherScreens: Partial<
 export const webScreens: Partial<
   Record<string, { src: string; alt: string; caption: string }>
 > = {
+  "google-calendar": {
+    src: "/store-preview/interfaces/web-google-calendar.png",
+    alt: "Thanksgiving Day details over the November 2026 grid in Google Calendar’s public holiday calendar", // i18n-ignore: English guide screenshot.
+    caption: // i18n-ignore: English guide screenshot.
+      "Google’s public calendar opens holiday details over the month. The popover includes a link to copy the event to your own calendar.",
+  },
+  amplitude: {
+    src: "/store-preview/interfaces/web-amplitude.png",
+    alt: "Amplitude dashboard with five product categories and a table of average cart values", // i18n-ignore: English guide screenshot.
+    caption: // i18n-ignore: English guide screenshot.
+      "Digital content leads by purchases, while fashion has the highest average cart value in this sample.",
+  },
   capcut: {
     src: "/store-preview/interfaces/web-capcut.png",
     alt: "A mint-green title selected above a three-second text clip in CapCut", // i18n-ignore: English guide screenshot.
@@ -142,14 +162,36 @@ export const webScreens: Partial<
 };
 
 export const interfaceReferences: Partial<Record<string, string>> = {
+  acrobat:
+    "https://helpx.adobe.com/acrobat/desktop/get-started/learn-the-basics/workspace.html",
+  "after-effects":
+    "https://helpx.adobe.com/after-effects/desktop/get-started/get-familiar-with-the-interface/workspaces-panels-viewers.html",
+  "apple-notes":
+    "https://support.apple.com/guide/notes/view-your-notes-apd8b73d28be/mac",
+  arc: "https://start.arc.net/cure-tab-overload",
+  autocad:
+    "https://help.autodesk.com/view/ACD/2026/ENU/?guid=ACD_FOUNDATIONS_MAIN1",
+  conductor: "https://www.conductor.build/docs/first-workspace",
+  cursor: "https://cursor.com/changelog/3-0",
+  dropbox: "https://learn.dropbox.com/video-library/install-dropbox",
+  gmail:
+    "https://support.google.com/a/users/answer/9789873?co=GENIE.Platform%3DDesktop&hl=en",
+  loom: "https://support.atlassian.com/loom/docs/get-started-with-loom-for-macos",
+  omnigraffle:
+    "https://support.omnigroup.com/documentation/omnigraffle/mac/7.19/en/basic-concepts/",
+  superhuman:
+    "https://help.superhuman.com/hc/en-us/articles/46005636204941-Custom-Split-Inbox",
+  "google-calendar":
+    "https://calendar.google.com/calendar/embed?src=en.usa%23holiday%40group.v.calendar.google.com&ctz=America%2FLos_Angeles&hl=en&mode=MONTH&dates=20261101%2F20261201",
   capcut: "https://www.capcut.com/editor",
   tinypng: "https://tinypng.com/",
   manus: "https://manus.im/",
   "premiere-pro":
-    "https://helpx.adobe.com/premiere/desktop/edit-projects/edit-video-using-text-based-editing/overview-of-text-based-editing.html",
-  "final-cut-pro": "https://support.apple.com/guide/final-cut-pro/welcome/mac",
+    "https://helpx.adobe.com/premiere/desktop/get-started/customize-the-project-panel/customize-the-position-of-the-project-panel.html",
+  "final-cut-pro":
+    "https://support.apple.com/guide/final-cut-pro/final-cut-pro-interface-ver92bd100a/mac",
   audition:
-    "https://helpx.adobe.com/audition/desktop/workspace-and-setup/viewing-zooming-navigating-audio.html",
+    "https://helpx.adobe.com/audition/desktop/workspace-and-setup/viewing-zooming-navigating-audio.html#basic_components_of_the_editors",
   "ableton-live": "https://www.ableton.com/en/live-manual/12/first-steps/",
   sibelius: "https://www.avid.com/resource-center/sibelius-july-2025-release",
   illustrator:
@@ -165,6 +207,7 @@ export const interfaceReferences: Partial<Record<string, string>> = {
   "substance-3d-designer":
     "https://experienceleague.adobe.com/en/docs/substance-3d-designer/using/workspace/interface",
   "substance-3d-painter":
-    "https://store.steampowered.com/app/4329260/Substance_3D_Painter_2026/",
-  pixelmator: "https://support.apple.com/guide/pixelmator-pro/welcome/mac",
+    "https://experienceleague.adobe.com/en/docs/substance-3d-painter/using/home",
+  pixelmator:
+    "https://support.apple.com/guide/pixelmator-pro/pixelmator-pro-interface-pix96e754af4/4.4/mac/26",
 };

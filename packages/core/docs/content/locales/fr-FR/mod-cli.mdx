@@ -1,24 +1,11 @@
 ---
-title: "Mod CLI et compétences d'agent"
-description: "La Mod CLI vous donne une copie locale d'une application open source. Ajoutez une fonction sur une branche Git depuis votre terminal ou avec un agent de codage."
+title: "Mod CLI"
+description: "Utilisez la ligne de commande pour télécharger une application open source, appliquer un mod et lancer votre propre copie."
 ---
 
-# Mod CLI et compétences d'agent
+# Mod CLI
 
-## Configurer les compétences d'agent {#skills}
-
-Lancez cette commande une fois dans le projet et choisissez votre agent de programmation.
-
-```bash
-npx skills add BuilderIO/agent-native@an-mod
-```
-
-Saisissez une de ces commandes dans le chat. L’agent télécharge la version prévue, applique le mod sur une branche Git distincte et lance l’application. Exécutez uniquement du code de confiance.
-
-```text
-/an-mod t3-code simple-sidebar
-/an-mod opencode opencode-diff-bookmarks
-```
+Les [compétences](/docs/skills/) utilisent cette CLI pour vous. Utilisez-la directement dans des scripts ou pour exécuter chaque étape vous-même.
 
 ## Configurer la CLI {#setup}
 
@@ -50,16 +37,3 @@ npx an-mod open excalidraw
 ```
 
 Copiez deux lignes de cellules, collez-les sur le canevas et choisissez **Table**. Modifiez une cellule pour vérifier que le tableau fonctionne. Pour annuler le dernier changement, exécutez `npx an-mod rollback --repo excalidraw`.
-
-## Autres compétences
-
-```bash
-npx an-mod skills install
-```
-
-| À essayer dans le chat                                             | Action de l’agent                                                                                                         |
-| ------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------- |
-| [`/an-install excalidraw`](/docs/mod-cli-install/)                 | Prépare une copie modifiable d’Excalidraw et indique son chemin.                                                          |
-| [`/an-mod-search paste table`](/docs/mod-cli-stack/)               | Recherche Paste table et vérifie si le mod contient un correctif du code source.                                          |
-| [`/an-mod-add excalidraw-paste-table`](/docs/mod-cli-stack/#stack) | Applique le correctif sur une branche distincte et affiche les différences.                                               |
-| [`/an-mod-publish my-mod`](/docs/mod-cli-publish/)                 | Regroupe vos modifications sous le nom `my-mod` et affiche la destination. Tout envoi exige votre autorisation explicite. |

@@ -4,9 +4,9 @@ export const appsQuestions: Record<string, Question[]> = {
   outlook: [
     [
       "Can this edition of MailCraft read my live Outlook inbox?",
-      "**The Store edition of MailCraft only shows sample mail and appointments.** It works offline and can’t send or receive messages. The separate public beta lists Microsoft 365, Outlook.com and IMAP support. For a work inbox, check whether your organization allows the connection.",
+      "**The Store edition works offline.** You can explore a sample inbox, calendar, contacts and tasks. It can’t connect to a live mail provider. The separate native MailCraft app lists Microsoft 365, Outlook.com and IMAP support.",
       "MailCraft beta and account support",
-      "https://github.com/UCSLabs/mailcraft",
+      "https://github.com/UCSLabs/mailcraft/tree/v0.17.1#readme",
     ],
     [
       "Can I read an old Outlook archive without reconnecting the account?",
@@ -42,9 +42,9 @@ export const appsQuestions: Record<string, Question[]> = {
     ],
     [
       "Do I have to redo the subtitles when I move an edit?",
-      "**Bring an SRT file into FilmCraft as a caption track.** FilmCraft aligns cue times to frames, so check a line near the end for drift. Export a separate SRT too if viewers need to turn captions off.",
+      "**Keep the SRT file.** Open your sequence in FilmCraft and choose File → Import to add the captions. FilmCraft rounds each start and end time to a frame. Check the first and last captions against the audio, then choose File → Export → Captions… and select the track and SRT format.",
       "FilmCraft’s caption import and export guide",
-      "https://github.com/storytold/filmcraft/blob/v0.21.1/docs/captions.md",
+      "https://github.com/storytold/filmcraft/blob/b2853f13f27f3bafdaf96666f9c5f121bf98f7df/docs/captions.md",
     ],
     [
       "How do I send another Premiere editor the footage with my project?",
@@ -68,7 +68,7 @@ export const appsQuestions: Record<string, Question[]> = {
   chatgpt: [
     [
       "What do I need before I can start a chat in Open WebUI?",
-      "**Connect a model first.** For a local chat, download a model in Ollama and connect Open WebUI to it. For a hosted chat, enter your provider’s connection details.",
+      "**Create the local owner account on first launch.** The Store edition comes without a model. To get a reply, connect a model running in Ollama on your computer or enter a hosted provider’s connection details.",
       "Connect Open WebUI to Ollama",
       "https://docs.openwebui.com/getting-started/quick-start/connect-a-provider/starting-with-ollama/",
     ],
@@ -98,6 +98,12 @@ export const appsQuestions: Record<string, Question[]> = {
     ],
   ],
   omnigraffle: [
+    [
+      "Can I move a .graffle document into Graphviz Online?",
+      "**If you have the original .dot or .gv file, paste its text into Graphviz Online.** OmniGraffle can import some DOT diagrams, but Omni doesn’t list DOT as an export format. If you only have the .graffle file, use it as a reference and recreate each connection in DOT.",
+      "OmniGraffle’s import and export formats",
+      "https://www.omnigroup.com/omnigraffle/specs/",
+    ],
     [
       "Can I keep two boxes on the same row in Graphviz?",
       "**Give both nodes the same rank.** With the default top-to-bottom layout, adding { rank=same Editor Legal } puts Editor and Legal side by side. In a left-to-right chart, they’ll share a column.",
@@ -131,8 +137,14 @@ export const appsQuestions: Record<string, Question[]> = {
   ],
   "google-chrome": [
     [
+      "What if Brave doesn’t list my Chrome profile?",
+      "**Export a bookmarks HTML file from Chrome.** In Bookmark Manager, open the three-dot menu and choose Export bookmarks. In the Brave window opened from the Store, choose Bookmarks → Import Bookmarks and Settings and select the HTML file. This copies your bookmarks once.",
+      "Chrome’s bookmark export instructions",
+      "https://support.google.com/chrome/answer/96816?hl=en",
+    ],
+    [
       "Will my Chrome extensions work in Brave?",
-      "**Most desktop Chrome extensions work in Brave.** Visit the Chrome Web Store in Brave and choose Add to Brave. An extension can install successfully and still need a fresh sign-in or new site permissions, so test the ones you rely on.",
+      "**Check which extensions came over with your Chrome profile.** Brave can import enabled Chrome Web Store extensions. For any missing ones, open the Chrome Web Store in the same Brave window and check the requested permissions before installing.",
       "Installing extensions in Brave",
       "https://support.brave.app/hc/en-us/articles/360017909112-How-can-I-add-extensions-to-Brave",
     ],
@@ -144,7 +156,7 @@ export const appsQuestions: Record<string, Question[]> = {
     ],
     [
       "Can I bring over just my Chrome bookmarks?",
-      "**Choose Bookmarks → Import Bookmarks and Settings in Brave.** Select Chrome and leave only bookmarks checked. You can also import a bookmarks HTML file.",
+      "**Open Brave from the Store first.** It uses a separate profile. Choose Bookmarks → Import Bookmarks and Settings, select your Chrome profile and leave only bookmarks checked. Verify a nested folder in that Brave window.",
       "Brave’s bookmark import guide",
       "https://support.brave.app/hc/en-us/articles/360019782291-How-do-I-import-or-export-browsing-data",
     ],
@@ -163,28 +175,46 @@ export const appsQuestions: Record<string, Question[]> = {
   ],
   finder: [
     [
+      "Can two folders match even if a linked photo changed?",
+      "**Yes.** For symbolic links, the optional Compare folders mod checks the stored path. The same relative path can lead to different photos. Enable the mod, open it from the menu bar and drop in the two folders containing the originals. Extract ZIPs first. If the summary says some files could not be checked, verify those separately.",
+      "Compare folders in RustyFiles",
+      "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/finder/README.md#what-compare-folders-checks",
+    ],
+    [
       "Can I check a ZIP file in RustyFiles before unpacking it?",
-      "**Open the archive like a folder.** RustyFiles also browses 7z, RAR, tar and ISO files. To check a delivery, put the archive in one pane and your source folder in the other.",
-      "RustyFiles 1.3.0 archive support",
-      "https://github.com/gelenmedya/rustyfiles/tree/v1.3.0#readme",
+      "**Double-click the ZIP** and browse its folders. Select a file, press ⌘C, open the destination and press ⌘V. RustyFiles extracts the selection to temporary storage when you copy it.",
+      "How RustyFiles copies files from an archive",
+      "https://github.com/gelenmedya/rustyfiles/blob/e8df0b4388445d16aad6bc0143b88ce3465b6105/macos/Sources/RustyFiles/FileListController.swift#L1308-L1335",
     ],
     [
       "Where are the files in a Finder Smart Folder stored?",
-      "**A Smart Folder saves a search.** The files stay in their original folders, and the results change as files start or stop matching. Use each file’s original location to find it in RustyFiles.",
+      "**A Smart Folder saves a search.** The files stay in their original folders, and the results change as files start or stop matching. In RustyFiles, double-click the .savedSearch file to run the search again.",
       "How Smart Folders work on Mac",
       "https://support.apple.com/guide/mac-help/mchlp2804/mac",
     ],
     [
       "Can I preview files with the space bar in RustyFiles?",
-      "**Press Space for Quick Look on the Mac.** Select a file in either pane to preview it before you copy it.",
-      "RustyFiles for macOS",
-      "https://github.com/gelenmedya/rustyfiles/tree/v1.3.0#readme",
+      "**Select a file and press Space.** This works even inside a ZIP, where the side preview pane is unavailable.",
+      "Quick Look inside archives",
+      "https://github.com/gelenmedya/rustyfiles/blob/e8df0b4388445d16aad6bc0143b88ce3465b6105/macos/Sources/RustyFiles/FileListController.swift#L2646-L2671",
     ],
     [
-      "Can I rename a batch of photos in RustyFiles?",
-      "**Select the photos and use bulk rename.** Try a few copies first to check how the names sort alongside the rest of the shoot.",
-      "RustyFiles file operations",
-      "https://github.com/gelenmedya/rustyfiles/tree/v1.3.0#readme",
+      "Will RustyFiles see my Finder tags?",
+      "**Yes.** Select a file and press ⌘I to see its tags. Right-click the file and choose Tags to change them. If a custom name is missing from the menu, choose Edit tags, then New tag and enter the same name.",
+      "Custom tags in RustyFiles",
+      "https://github.com/gelenmedya/rustyfiles/blob/e8df0b4388445d16aad6bc0143b88ce3465b6105/macos/Sources/RustyFiles/Tags.swift#L155-L175",
+    ],
+    [
+      "How do I rename photos without losing the shot numbers?",
+      "**Replace just the prefix.** In RustyFiles, select IMG_002.jpg and IMG_003.jpg in one folder. Right-click and choose Bulk rename… → Find and replace. Enter IMG_ in Find and Trail- in Replace. Leave “Change the extension too” unchecked. Check that the preview shows Trail-002.jpg and Trail-003.jpg, then click Apply. If a name turns red, resolve the conflict first.",
+      "RustyFiles rename preview",
+      "https://github.com/gelenmedya/rustyfiles/blob/e8df0b4388445d16aad6bc0143b88ce3465b6105/macos/Sources/RustyFiles/BulkRename.swift#L196-L208",
+    ],
+    [
+      "How do I send only the two photos I picked?",
+      "**Select the two files together** and right-click the selection. In Finder, choose Compress to create Archive.zip. In RustyFiles, choose Compress to ZIP. If you don’t see it, check Other formats or Compress. Open the ZIP and check both filenames before sending it.",
+      "RustyFiles compression menu",
+      "https://github.com/gelenmedya/rustyfiles/blob/e8df0b4388445d16aad6bc0143b88ce3465b6105/macos/Sources/RustyFiles/FileListController.swift#L2151-L2168",
     ],
     [
       "How do I keep the destination visible while sorting downloads?",
@@ -196,9 +226,9 @@ export const appsQuestions: Record<string, Question[]> = {
   dropbox: [
     [
       "What happens if two people edit the same file offline?",
-      "**Syncthing keeps both versions.** When it finds conflicting edits, it adds “sync-conflict” to one filename. Compare the copies and combine the changes yourself before deleting either one.",
+      "**Search the shared folder for “sync-conflict”.** By default, Syncthing gives the older edit this label and keeps the newer edit under the original name. If someone deleted the file while you edited it, your changes may survive only in the conflict copy. These copies sync too. Save them outside the shared folder before merging the edits under the original name.",
       "How Syncthing handles conflicts",
-      "https://docs.syncthing.net/users/syncing.html",
+      "https://docs.syncthing.net/users/syncing.html#conflicting-changes",
     ],
     [
       "Can I send photos to a second computer without its edits syncing back?",
@@ -213,10 +243,16 @@ export const appsQuestions: Record<string, Question[]> = {
       "https://docs.syncthing.net/users/faq.html",
     ],
     [
-      "Can Syncthing recover a file I accidentally overwrote?",
-      "**Check the other device’s version history.** Syncthing can archive the old copy there if versioning was already on when it received the change. Local edits don’t trigger versioning on the device you edited.",
+      "Can I recover a file I deleted or overwrote in Syncthing?",
+      "**Check the other device first.** If it’s still offline, copy the file outside the shared folder before reconnecting. If it already received the change, expand the folder there and open the Versions list. Select a saved copy by date and choose Restore. Only the receiving device’s built-in versioning can save a copy this way, and it must have been on before the change.",
       "Syncthing file versioning",
       "https://docs.syncthing.net/users/versioning.html",
+    ],
+    [
+      "Where do I restore a file I deleted in the Dropbox desktop app?",
+      "**Open Deleted files on dropbox.com.** Select the file and choose Restore to return it to its original folder. Recovery depends on your plan’s time limit. A permanently deleted file cannot be restored this way.",
+      "Dropbox’s file recovery instructions",
+      "https://help.dropbox.com/delete-restore/recover-deleted-files-folders#restore-a-file-or-folder",
     ],
     [
       "Does pairing two devices share all my folders?",
@@ -228,9 +264,9 @@ export const appsQuestions: Record<string, Question[]> = {
   superhuman: [
     [
       "Can I search both Gmail inboxes at once in Agent-Native Mail?",
-      "**Search by sender across your connected Gmail accounts.** When you find the thread, check which address you’re replying from.",
-      "Mail’s account and search features",
-      "https://github.com/BuilderIO/agent-native/tree/main/templates/mail#features",
+      "**No.** Agent-Native Mail shows and searches one account at a time. Switch accounts and search again.",
+      "About Agent-Native Mail",
+      "/apps/store/mail/",
     ],
     [
       "Does Mail’s Unanswered questions mod replace Superhuman’s Remind Me?",
@@ -241,20 +277,20 @@ export const appsQuestions: Record<string, Question[]> = {
     [
       "Which shortcuts can I use to clear my inbox in Agent-Native Mail?",
       "**Use J and K to move between threads.** Press E to archive, R to reply or C to start a new message.",
-      "Mail’s keyboard shortcuts",
-      "https://github.com/BuilderIO/agent-native/tree/main/templates/mail#features",
+      "About Agent-Native Mail",
+      "/apps/store/mail/",
     ],
     [
       "Can I have a teammate check a reply before I send it?",
-      "**Queue the draft for review in Mail.** A teammate can check the wording through Slack before you send the message.",
-      "Mail’s draft review options",
-      "https://github.com/BuilderIO/agent-native/tree/main/templates/mail#features",
+      "**Share the draft by link.** Your teammate can comment before you send it.",
+      "About Agent-Native Mail",
+      "/apps/store/mail/",
     ],
     [
       "Can Mail sort newsletters for me as they arrive?",
-      "**Create an auto-triage rule in plain English.** For example, ask Mail to label messages from a particular newsletter and archive them so they skip the inbox.",
-      "Mail’s automatic sorting rules",
-      "https://github.com/BuilderIO/agent-native/tree/main/templates/mail#features",
+      "**Describe the mail in plain words.** Mail shows what matches, and archives it from then on once you approve.",
+      "About Agent-Native Mail",
+      "/apps/store/mail/",
     ],
   ],
   gmail: [
@@ -272,9 +308,9 @@ export const appsQuestions: Record<string, Question[]> = {
     ],
     [
       "Do I need a new email address to use Agent-Native Mail?",
-      "**Connect your existing Gmail account.** You can add a second Gmail account and search both inboxes together.",
-      "Mail’s Gmail connections",
-      "https://github.com/BuilderIO/agent-native/tree/main/templates/mail#features",
+      "**Keep your existing address.** Connect your Gmail account and send from it as usual.",
+      "About Agent-Native Mail",
+      "/apps/store/mail/",
     ],
     [
       "Where can I find a message I archived in Gmail?",
@@ -292,7 +328,7 @@ export const appsQuestions: Record<string, Question[]> = {
   loom: [
     [
       "What will I lose if I download a Loom video as an MP4?",
-      "**The MP4 keeps your trims but loses chapters, captions and calls to action.** Loom’s automatic cuts for filler words and silence also disappear. Save the captions separately and watch the download before replacing an embedded video.",
+      "**The MP4 keeps your trims but loses chapters, captions and calls to action.** Loom’s automatic cuts for filler words and silence also disappear. Keep a separate copy of the captions. In Clips, use Add transcript file on a recording you can edit. Check the timing against the downloaded video before replacing a shared link.",
       "What a Loom download includes",
       "https://support.atlassian.com/loom/docs/download-your-loom-video",
     ],
@@ -316,29 +352,35 @@ export const appsQuestions: Record<string, Question[]> = {
     ],
     [
       "Can I limit access to one walkthrough?",
-      "**Set permissions on that clip before sharing its link.** Check the link from an account outside the intended group before you share a private recording.",
-      "Clips sharing permissions",
-      "https://github.com/BuilderIO/agent-native/tree/main/templates/clips#features",
+      "**Open Share → General access** in Clips and limit viewing to invited people. Review who already has access, remove anyone who no longer needs it and invite the intended viewers. Check the sharing link before sending it.",
+      "How the Clips template handles sharing",
+      "https://github.com/BuilderIO/agent-native/blob/ba8ae9568069da3ef9a730ed445c408920cb4a9b/templates/clips/app/components/player/share-dialog.tsx#L216-L250",
+    ],
+    [
+      "Is a temporary Clips download link private?",
+      "**Anyone with the temporary file link can download the recording until it expires.** In the Clips template, owners can create these links even for private recordings. They expire after ten minutes by default. Send the ordinary restricted sharing link to viewers instead.",
+      "Clips download link settings",
+      "https://github.com/BuilderIO/agent-native/blob/ba8ae9568069da3ef9a730ed445c408920cb4a9b/templates/clips/actions/create-recording-download-link.ts#L28-L57",
     ],
   ],
   "google-calendar": [
     [
       "Should I subscribe to an ICS calendar or connect my Google account?",
-      "**Connect the account for a calendar you edit.** Agent-Native Calendar syncs with Google and also accepts read-only ICS subscriptions. Use the subscription for a schedule you only follow, such as a school calendar.",
-      "Calendar connections and subscriptions",
-      "https://github.com/BuilderIO/agent-native/tree/main/templates/calendar#features",
+      "**Connect the account for a calendar you edit.** To follow a school schedule, click + beside Other Calendars in Agent-Native Calendar, choose From URL, paste the school’s ICS feed link and click Add Calendar. Edit events at the source. Changes can take a few minutes to appear.",
+      "About Agent-Native Calendar",
+      "/apps/store/calendar/",
     ],
     [
       "Can I collect a project brief when someone books a call?",
       "**Add a custom field to your Agent-Native Calendar booking link.** Ask the person booking the call to paste a link to the brief so you can read it before the meeting.",
-      "Agent-Native Calendar booking links",
-      "https://github.com/BuilderIO/agent-native/tree/main/templates/calendar#features",
+      "About Agent-Native Calendar",
+      "/apps/store/calendar/",
     ],
     [
       "Can I see my work and personal schedules in the same week?",
       "**Connect both Google accounts to Agent-Native Calendar.** Overlay them in Week view to see where events overlap without moving them between accounts.",
-      "Calendar’s multi-account views",
-      "https://github.com/BuilderIO/agent-native/tree/main/templates/calendar#features",
+      "About Agent-Native Calendar",
+      "/apps/store/calendar/",
     ],
     [
       "Why can someone book time during an event on my second Google calendar?",
@@ -361,6 +403,24 @@ export const appsQuestions: Record<string, Question[]> = {
       "https://www.todoist.com/help/account-and-billing/security/import-or-export-a-project-as-a-csv-file-in-todoist-YC8YvN",
     ],
     [
+      "How do I schedule the same 20 minutes in Todoist?",
+      "**On Todoist Pro or Business, open Quick Add** and type “Edit proof tomorrow 13:00 for 20m #Studio”. Choose Studio from the suggestions. Check that the task starts at 1 pm and lasts 20 minutes.",
+      "How Todoist reads task durations",
+      "https://www.todoist.com/help/todoist/features/set-a-task-duration-L1kYkZv8d",
+    ],
+    [
+      "Why did Quick capture leave the time in my task title?",
+      "**Use “tomorrow 1pm 20m” in Quick capture.** The mod reads 1pm as the scheduled time and 20m as the estimate. If you paste Todoist’s “tomorrow 13:00 for 20m”, the words “13:00 for” stay in the title and the task has no start time. Set a deadline or reminder separately.",
+      "How Quick capture reads dates and estimates",
+      "https://github.com/BuilderIO/agent-native/blob/b9c412b8fc27a7732cca5314ac5f607281feb174/mods/super-productivity/super-productivity-quick-capture/changes.patch#L292-L344",
+    ],
+    [
+      "Why does Quick capture show Inbox instead of my project?",
+      "**Check that the name after # matches exactly one project.** If Studio is missing or two projects share that name, Quick capture leaves #Studio in the title and sends the task to Inbox. If you already saved it, choose Undo in the Task added notification and enter it again.",
+      "How Quick capture saves and removes a task",
+      "https://github.com/BuilderIO/agent-native/blob/b9c412b8fc27a7732cca5314ac5f607281feb174/mods/super-productivity/super-productivity-quick-capture/changes.patch#L215-L246",
+    ],
+    [
       "Can I move a work session without changing the deadline?",
       "**Super Productivity schedules work separately from the deadline.** If your proposal is due Friday, you can move Tuesday’s writing session to Wednesday without changing the due date.",
       "How scheduled tasks work",
@@ -374,9 +434,9 @@ export const appsQuestions: Record<string, Question[]> = {
     ],
     [
       "Will tasks I add on my laptop appear on my phone?",
-      "**Set up sync in Super Productivity first.** Tasks live on each device by default. You can sync through your own Dropbox account or a WebDAV server.",
-      "Super Productivity storage and sync",
-      "https://super-productivity.com/privacy/",
+      "**No. The Store edition keeps tasks on this device.** For automatic phone updates, use Todoist or set up a sync provider in the standalone Super Productivity app.",
+      "Sync options for standalone Super Productivity",
+      "https://super-productivity.com/docs/how-to/choose-sync-backend/",
     ],
     [
       "What happens if I miss a scheduled task in Super Productivity?",
@@ -388,7 +448,7 @@ export const appsQuestions: Record<string, Question[]> = {
   pixelmator: [
     [
       "Which file should I keep if I might go back to Pixelmator Pro?",
-      "**Keep the original PXD file.** That is where Pixelmator Pro preserves layers and formatting. Make a separate PSD for exchanging edits and a flat image as a reference for how the finished design should look.",
+      "**Keep the original PXD file.** That is where Pixelmator Pro preserves layers and formatting. In File → Export, choose Photoshop Document for the layered copy. Export a PNG as a visual reference. Check the PSD before relying on it.",
       "Apple’s guide to Pixelmator Pro files",
       "https://support.apple.com/guide/pixelmator-pro/open-a-document-pix3732b64d7/4.4/mac/26",
     ],
@@ -400,9 +460,9 @@ export const appsQuestions: Record<string, Question[]> = {
     ],
     [
       "How can I tell whether a portrait mask survived the move to PhotoCraft?",
-      "**Open a PSD copy and paint on the mask.** Switch between a light and a dark background to see whether you can still refine the edge around the hair.",
+      "**Open a PSD copy and paint on the mask.** Check the hair against light and dark backgrounds. Our Mac test used a mask created in PhotoCraft. It stayed editable in a .pcraft file, but that doesn’t establish how a PSD mask will import.",
       "PhotoCraft’s PSD and mask support",
-      "https://github.com/storytold/photocraft/blob/42e4304695ac98c5d41786dff32a767945268b72/docs/file-format-parity.md",
+      "https://github.com/storytold/photocraft/blob/3d66f4ef4448acd3ff969884df052d4b8cacf2f7/docs/file-format-parity.md",
     ],
     [
       "Can I still change the wording on a PDF flyer in Pixelmator Pro?",
@@ -414,10 +474,16 @@ export const appsQuestions: Record<string, Question[]> = {
       "Can I keep layers when saving a TIFF in PhotoCraft?",
       "**Leave Discard Layers off in TIFF Options.** Reopen the copy in the receiving editor and check that the portrait and background can still move independently.",
       "PhotoCraft’s layered TIFF options",
-      "https://github.com/storytold/photocraft/blob/42e4304695ac98c5d41786dff32a767945268b72/docs/file-format-parity.md",
+      "https://github.com/storytold/photocraft/blob/3d66f4ef4448acd3ff969884df052d4b8cacf2f7/docs/file-format-parity.md",
     ],
   ],
   datagrip: [
+    [
+      "Why does my CSV stop after the first page of results?",
+      "**“Use fetched rows” saves only the rows DBeaver has loaded.** For a read-only query, right-click the results and choose Export data → CSV → Query the database. This runs the query again, so the results can change. Leave both selection filters off and check the exported row count.",
+      "DBeaver’s export options",
+      "https://dbeaver.com/docs/dbeaver/Data-export/",
+    ],
     [
       "How do I keep the first query result visible when I run a second query?",
       "**Run the second statement in a new tab.** In DBeaver, right-click that statement and choose Execute → Execute SQL in new tab. Both result sets stay open, so you can compare a revised filter with the original.",
@@ -437,10 +503,10 @@ export const appsQuestions: Record<string, Question[]> = {
       "https://dbeaver.com/docs/dbeaver/Data-compare/",
     ],
     [
-      "Can I copy rows into a table in another database?",
-      "**Use DBeaver’s data transfer wizard.** Choose the destination table and check the column mapping. Try a small sample first, especially if an ID starts with zeros.",
-      "DBeaver data transfer",
-      "https://dbeaver.com/docs/dbeaver/Data-transfer/",
+      "Why does an order look deleted when it’s still in the database?",
+      "**Check for a partial results warning.** The Compare results mod compares only loaded rows. When we gave its comparison code just the first row of the second result, order 42 appeared removed. Load all rows in both tabs and compare again with id as the key.",
+      "How we checked the comparison",
+      "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/sql/compare-results.md",
     ],
     [
       "How do I export just a few rows from a query?",

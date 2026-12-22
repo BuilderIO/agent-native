@@ -31,12 +31,12 @@ export const appsTables: Record<string, NonNullable<Reading["comparison"]>> = {
       ],
       [
         "Deliver an MP4",
-        "Try a short export first. The web editor has had MP4 export failures.",
+        "Check an H.264 sample with the reviewer’s player.",
         "Choose H.264 in Export settings",
       ],
       [
         "Hand off an editable cut",
-        "Agree on a project format before starting",
+        "Try Final Cut Pro 7 XML and relink the media",
         "Collect the project and its media with Project Manager",
       ],
     ],
@@ -46,7 +46,7 @@ export const appsTables: Record<string, NonNullable<Reading["comparison"]>> = {
     rows: [
       [
         "Start a chat",
-        "Run a model locally or connect a provider",
+        "Create a local account, then connect a model",
         "Open a chat with a hosted model ready to use",
       ],
       [
@@ -110,9 +110,9 @@ export const appsTables: Record<string, NonNullable<Reading["comparison"]>> = {
         "Use Gallery view for large previews or List view for filenames",
       ],
       [
-        "Find related files",
-        "Follow the path bar between project folders",
-        "Use a tag to group files across folders",
+        "Reuse a saved search",
+        "Open a .savedSearch file to run it again locally",
+        "Create a Smart Folder or change its search criteria",
       ],
       [
         "Send a file nearby",
@@ -141,8 +141,8 @@ export const appsTables: Record<string, NonNullable<Reading["comparison"]>> = {
       ],
       [
         "Recover a deletion",
-        "Enable versioning in advance on the receiving device",
-        "Restore from Deleted files within your plan’s recovery window",
+        "Look in Versions on the receiving device if versioning was on",
+        "Open Deleted files on dropbox.com and choose Restore within your plan’s recovery window",
       ],
     ],
   },
@@ -151,12 +151,12 @@ export const appsTables: Record<string, NonNullable<Reading["comparison"]>> = {
     rows: [
       [
         "Choose an inbox",
-        "Turn views, labels and saved filters into tabs",
+        "Turn any search into a split",
         "Open a specific Split Inbox, such as Important",
       ],
       [
         "Separate newsletters",
-        "Give a newsletter label its own tab",
+        "Turn a search for newsletters into a split",
         "Give newsletters their own split",
       ],
       [
@@ -195,6 +195,11 @@ export const appsTables: Record<string, NonNullable<Reading["comparison"]>> = {
         "Record your screen with an optional camera overlay",
       ],
       [
+        "Move captions with a video",
+        "Choose Add transcript file to import SRT or WebVTT. Check overlapping lines.",
+        "Save captions separately. The MP4 download leaves them out.",
+      ],
+      [
         "Find a spoken phrase",
         "Search the transcript and jump to a match",
         "Search for the phrase in the Transcript panel",
@@ -226,7 +231,7 @@ export const appsTables: Record<string, NonNullable<Reading["comparison"]>> = {
       ],
       [
         "Avoid double bookings",
-        "Booking links check primary Google calendars by default",
+        "Choose which calendars block a booking",
         "Choose which calendars to check for booking conflicts",
       ],
     ],
@@ -242,11 +247,21 @@ export const appsTables: Record<string, NonNullable<Reading["comparison"]>> = {
       [
         "Budget time",
         "Run a task timer and compare elapsed time with your estimate",
-        "Schedule a start time and duration on supported plans",
+        "Set a task duration in Quick Add on Pro or Business.",
+      ],
+      [
+        "Choose a project while typing",
+        "In the optional Quick capture mod, type #Studio and check the project name before saving.",
+        "Type #Studio in Quick Add and choose the project from the suggestions.",
+      ],
+      [
+        "Keep a backup",
+        "Use Export Data to save a JSON file. Import from File replaces existing tasks and settings, so back up the destination first.",
+        "Export a project as CSV. Completed tasks are left out.",
       ],
       [
         "Continue on your phone",
-        "Tasks start out local. Set up sync between devices.",
+        "The Store edition keeps your plan on this device.",
         "Sign in to the same Todoist account on both devices",
       ],
     ],

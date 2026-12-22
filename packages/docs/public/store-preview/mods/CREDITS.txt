@@ -72,6 +72,11 @@ mailspring-smart-followups.webp
 mailspring-check-recipients.webp
   Captured in Mailspring with Check recipients and fictional mail.
 
+photocraft-darkroom-before.webp
+photocraft-darkroom-after.webp
+  The same photo and window size in PhotoCraft 0.24.6, without the mod and with Darkroom Layout applied.
+  Moraine Lake by Andrew Svk, https://unsplash.com/photos/00VPCxkLBbo
+
 Additional workflow images from the Agent-Native Desktop Store
 
 appflowy-export-markdown-detail.webp
@@ -142,3 +147,44 @@ https://github.com/lapce/lapce
 
 RustyFiles · Compare folders
 https://github.com/gelenmedya/rustyfiles
+
+Helio · Custom scale
+The scale picker in ../apps/helio.webp shows Studio Blues from the mod.
+See ../apps/CREDITS.txt for the original capture and license.
+
+opendesign-comments.webp
+OpenDesign 0.27.4 with Design feedback, https://github.com/nexu-io/open-design
+The patched BoardComposerPopover ran in isolation with a synthetic headline and a sample assistant. The comment was not sent.
+
+presenton-comments.webp
+Presenton 0.9.13-beta with Deck feedback, https://github.com/presenton/presenton
+The patched AskClaudeOnSlide popover ran in isolation with a sample assistant and synthetic slide text. The question was not sent.
+
+last-project.webp
+T3 Code, https://github.com/pingdotgg/t3code
+Captured in the patched web app after pressing Command-N in the synthetic
+trail-map project. The existing Route labels thread and new project draft
+are both visible. The session used a local replay provider.
+
+dbeaver-assistant.webp
+DBeaver Community 26.3.0, https://github.com/dbeaver/dbeaver
+The plugin’s AskDialog ran offscreen using the release’s SWT, JFace and
+DBeaver libraries. The selection and assistant were synthetic. Nothing was sent.
+
+openpencil-export-sets.webp
+OpenPencil 0.19.0-beta.1, https://github.com/open-pencil/open-pencil
+The patched Export inspector after toggling all four formats on a sample frame.
+
+appflowy-assistant.webp and appflowy-agent-mentions.webp
+AppFlowy 0.15.3, https://github.com/AppFlowy-IO/AppFlowy
+The patched Flutter dialog ran in isolation with sample selections and a
+local assistant list. The light example shows a selection question and
+the dark example shows a comment addressed to Claude. Nothing was sent.
+
+Zed · Ask from Zed and Ghostty · Assistant scrollback & screen handoff
+zed-agent-tasks.webp and ghostty-assistant-handoff.webp
+https://github.com/zed-industries/zed and https://github.com/ghostty-org/ghostty
+The installed handoff helpers ran in disposable profiles with a sample Zed
+selection and fictional route logs. Agent-Native’s Ghostty terminal rendered
+the shell output, including the generated task label, keybindings and saved
+fields inspected with jq. Neither example contacted an assistant.

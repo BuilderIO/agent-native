@@ -1,5 +1,7 @@
 import type en from "../../i18n/en-US";
 import type { DocsLocale } from "../docs-locale";
+import { alternativesGuide } from "./guides";
+import { guideData } from "./guides/comparisons";
 import { alternativeGuide } from "./store-alternative-guides";
 import {
   alternatives,
@@ -13,10 +15,13 @@ import { listingCopy, listingText } from "./store-listing-copy";
 import { isModIndexable, modDetail } from "./store-mod-details";
 import { modSummary } from "./store-mods-copy";
 import { featuredMods, modsForApp } from "./store-mods-data";
+import { modsHub, modsIntroId } from "./store-pages";
 
 // Shared copy for the English comparison guides and their Markdown editions.
 export const modGuide = {
-  intro: "Mods change how an app looks or works. Install one below or ",
+  name: "Mods",
+  about: { path: modsHub.path, hash: "#" + modsIntroId },
+  intro: " change how an app looks or works. Install one below or ",
   action: "make your own",
   end: " by describing the change you want.",
   path: "/docs/mods",
@@ -29,28 +34,11 @@ export function guideTitle(
   locale: string,
   fallback: string,
 ) {
-  if (locale === "en-US") {
-    if (guide.slug === "vs-code") return "Open-source alternatives to VS Code";
-    if (guide.slug === "capcut") return "FilmCraft vs. CapCut";
-    if (guide.slug === "arc") return "Moving from Arc to Zen Browser";
-    if (guide.slug === "google-photos") return "Immich vs Google Photos";
-    if (guide.slug === "onenote")
-      return "NoteCraft for quick sketches alongside OneNote";
-    if (guide.slug === "google-calendar")
-      return "Using Agent-Native Calendar with Google Calendar";
-    if (guide.slug === "gmail") return "Using Agent-Native Mail with Gmail";
-    if (guide.slug === "superhuman") return "Agent-Native Mail vs Superhuman";
-    if (guide.slug === "chatgpt") return "Open WebUI as a ChatGPT alternative";
-    if (guide.slug === "outlook")
-      return "Inside the MailCraft demo for Outlook users";
-    if (guide.slug === "amplitude") return "PostHog vs Amplitude";
-    if (guide.slug === "powerpoint")
-      return "DeckCraft and Open Slide, free PowerPoint alternatives";
-  }
-  return (
-    (locale === "en-US" ? editorChoice(guide.slug)?.title : undefined) ??
-    fallback
-  );
+  return locale === "en-US"
+    ? "Best free " +
+        guide.name.replace(/^(Adobe|Microsoft) /, "") +
+        " alternatives in 2027" // i18n-ignore: English editorial edition only.
+    : fallback;
 }
 
 export function comparisonPage(
@@ -60,10 +48,10 @@ export function comparisonPage(
 ) {
   const { alternatives: copy, store } = messages;
   const path = guide?.path ?? alternativesPath;
-  const decision =
-    locale === "en-US" && guide ? designComparison(guide.slug) : undefined;
-  const choice =
-    locale === "en-US" && guide ? editorChoice(guide.slug) : undefined;
+  const shared =
+    locale === "en-US" && !guideData(guide?.slug) ? guide?.slug : undefined;
+  const decision = shared ? designComparison(shared) : undefined;
+  const choice = shared ? editorChoice(shared) : undefined;
   const titleFor = (entry: Comparison, label: string) =>
     guideTitle(
       entry,
@@ -92,15 +80,16 @@ export function comparisonPage(
       "Missing switching advice for " + guide.slug + " in " + locale,
     );
   }
-  const reading =
-    locale === "en-US" && guide ? alternativeGuide(guide.slug) : undefined;
+  const reading = shared ? alternativeGuide(shared) : undefined;
+  const lead =
+    locale === "en-US" ? alternativesGuide(guide?.slug)?.lead : undefined;
   const trial = guide
     ? copy.trials[guide.slug as keyof typeof copy.trials]
     : copy.intro;
   const introduction =
-    guide?.slug === "excel" && !reading
+    guide?.slug === "excel" && !reading && !lead
       ? trial + " " + store.univerLimit
-      : (choice?.lead ?? reading?.lead ?? trial);
+      : (lead ?? choice?.lead ?? reading?.lead ?? trial);
   const guideCopy: Partial<Record<string, { task: string }>> = store.modGuides;
   const summaries: Partial<Record<string, string>> = store.modSummaries;
   const apps = guide

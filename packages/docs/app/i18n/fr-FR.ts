@@ -155,8 +155,28 @@ const frFR = {
     cliSetup: "Consulter le guide de la compétence et de la CLI",
     cliTerminal: "Terminal",
     cliSkills: "Compétences de l’agent",
+    fullComparison: "Lire le comparatif complet",
+    modsIntro:
+      "Les mods permettent d’ajouter des fonctionnalités ou de modifier l’apparence et le fonctionnement de l’application.",
     modsDescription:
       "Cherche des mods par application ou par tâche, découvre les changements et ouvre-les dans Agent-Native.",
+    modsWhat: {
+      heading: "Fais fonctionner une application à ta façon",
+      intro:
+        "Les mods ajoutent des fonctions à une application ou changent son apparence. Choisis-en un ci-dessous, ou dis à ton agent IA ce que tu veux.",
+      all: "Tous",
+      title:
+        "Les mods changent l’apparence et le fonctionnement d’une application",
+      body: "Ajoute un mod créé par quelqu’un d’autre, ou décris la modification voulue et demande à ton agent de la faire. Tu peux retirer un mod quand tu veux, ou partager le tien pour que d’autres l’utilisent. Les mods fonctionnent avec de nombreuses applications gratuites et open source de la Boutique.",
+      developers:
+        "Pour les développeurs, c’est comme un gestionnaire de paquets pour les modifications du code source d’une application.",
+      guide: "Comment fonctionnent les mods",
+      darkroomBefore:
+        "Une photo de lac de montagne, avec des menus au-dessus et des panneaux ancrés à droite.",
+      darkroomAfter:
+        "La même photo remplit la fenêtre, avec un panneau de couleurs et des outils flottants par-dessus.",
+      with: "{{app}} avec le mod {{mod}}",
+    },
     univerLimit:
       "Cette édition d’Univer ne permet pas d’importer ni d’exporter des fichiers Excel.",
     modGuides: {
@@ -709,7 +729,6 @@ const frFR = {
     },
     storeName: "Boutique",
     discover: "Découvrir",
-    appsAndMods: "Applications et mods",
     openInApp: "Ouvrir dans l’application",
     openInAgentNative: "Ouvrir dans Agent-Native",
     seeAllMods: "Voir tous les mods",
@@ -987,6 +1006,7 @@ const frFR = {
   },
   docs: {
     navigateAria: "Parcourir les docs",
+    pages: "Sommaire",
     onThisPage: "Sur cette page",
     copyMarkdown: "Copier le doc en Markdown",
     copiedMarkdown: "Markdown copié",
@@ -1545,6 +1565,8 @@ const frFR = {
     customizeOnline: "En ligne",
     customizeOnlineBadge: "Rejoindre la liste d'attente",
     customizeLocally: "Local",
+    newerAppNote:
+      "L’application de bureau ouvre une version plus récente de {{name}}, distincte de ce modèle.",
     communityNew: "Nouveau",
     communityComingSoon: "Bientôt disponible",
     communityGithubStars: "{{count}} étoiles GitHub",
@@ -1837,7 +1859,7 @@ const frFR = {
           "Agent-Native Calendar est un assistant de planification IA gratuit et open source qui se connecte à Google Calendar. Utilisez un agent IA pour gérer vos événements et trouver des créneaux, ou partagez des liens de réservation pour que d'autres puissent planifier avec vous.",
         question2: "Quels calendriers puis-je connecter ?",
         answer2:
-          "Connectez plusieurs comptes Google pour afficher leurs événements ensemble. Les événements nouveaux et modifiés sont écrits dans le calendrier principal du compte sélectionné. Vous pouvez aussi afficher des flux ICS ou webcal en lecture seule ; ce ne sont pas des intégrations bidirectionnelles avec Outlook ou Apple Calendar. Les calendriers Google partagés sont en lecture seule et ne bloquent pas la disponibilité de réservation.",
+          "Connectez plusieurs comptes Google pour afficher leurs événements ensemble. Les événements nouveaux et modifiés sont écrits dans le calendrier principal du compte sélectionné. Vous pouvez aussi afficher des flux ICS ou webcal en lecture seule ; ce ne sont pas des intégrations bidirectionnelles avec Outlook ou Apple Calendar. Les calendriers Google partagés sont en lecture seule.",
         question3: "Que peut faire l'agent IA avec mon calendrier ?",
         answer3:
           "Votre agent IA peut consulter votre emploi du temps, trouver des créneaux disponibles et créer ou reprogrammer des événements. Lorsque vous lui demandez de trouver un créneau, il vérifie vos règles de disponibilité et vos événements existants, ainsi que les informations libre/occupé des participants nommés lorsqu'elles sont accessibles. Vous choisissez le créneau suggéré avant qu'il ne réserve la réunion.",
@@ -3172,14 +3194,20 @@ const frFR = {
     describeMod:
       "Décrivez le changement à votre agent et essayez-le avant de le conserver.",
     openMods: "Ouvrir Mods",
-    setupApp: "Configurer {{app}}",
+    setupApp: "{{app}} à votre façon",
     setupIntro:
-      "Agent-Native installe {{app}} et vous permet de personnaliser l’application.",
+      "Ajoutez des fonctionnalités et adaptez {{app}} à votre façon de travailler.",
+    getVia: "Obtenir via Agent-Native",
+    standard: "Vous préférez la version standard ?",
+    downloadFrom: "Télécharger depuis {{host}}",
+    openListing: "Voir la fiche de {{app}}",
+    backHere: "Puis revenez ici.",
     chooseInstaller: "Choisissez un programme d’installation",
     openInstaller: "Installer Agent-Native",
     continueApp: "Continuer avec {{app}}",
     returnHere:
-      "Une fois l’installation terminée, revenez ici pour ouvrir {{app}} dans la boutique.",
+      "Sur la fiche de {{app}} dans la boutique, choisissez « Obtenir » pour installer l’application.",
+    openApp: "Ouvrir {{app}} dans Agent-Native",
     otherDownloads: "Autres téléchargements",
     chooseMac:
       "Pour identifier la puce de votre Mac, ouvrez le menu Pomme et choisissez « À propos de ce Mac ».",
@@ -3557,7 +3585,10 @@ const frFR = {
     },
   },
   nav: {
-    modCli: "CLI de mods et compétences",
+    mods: "Mods",
+    cli: "CLI",
+    legacyApps: "Anciennes apps",
+    headlessApps: "Applications sans interface",
     modStart: "Démarrage rapide",
     modInstall: "Cloner et lancer une app",
     modStack: "Trouver et combiner des mods",

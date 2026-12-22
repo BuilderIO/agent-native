@@ -7,7 +7,7 @@ import {
   IconQuestionMark,
   IconX,
 } from "@tabler/icons-react";
-import { Fragment, useState, useEffect } from "react";
+import { Fragment, useState, useEffect, useMemo } from "react";
 
 import {
   Tooltip,
@@ -15,15 +15,19 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "../ui/tooltip";
+import { outsideApp, reviewFor } from "./guides";
+import { sharedEntry } from "./guides/comparisons";
 import { AdditionalFeatures } from "./store-additional-features";
+import { additionalFeatures } from "./store-additional-features-data";
 import { DataDate } from "./store-data-date";
+import { ExpandRows } from "./store-expand-rows";
 import { Grade } from "./store-grade";
 import { Highlights } from "./store-highlights";
 import {
   evidenceNote,
   evidenceUrl,
   featureReport,
-  featureIntros,
+  featureIntro,
   labels,
   reportCopy,
   type Status,
@@ -43,7 +47,7 @@ const marks = {
   missing: [IconX, "bg-white/5 text-[var(--b-text-secondary)]"],
   unknown: [IconQuestionMark, "bg-white/5 text-[var(--b-text-secondary)]"],
 } as const;
-function Mark({ status }: { status: Status }) {
+export function Mark({ status }: { status: Status }) {
   const [Glyph, style] = marks[status];
   return (
     <span
@@ -66,32 +70,77 @@ export function FeatureReport({
   guide,
   grid,
   showIntro = true,
+  intro,
   score,
 }: {
   slug: string;
   guide?: Comparison | undefined;
   grid?: FeatureGrid | undefined;
   showIntro?: boolean;
+  intro?: React.ReactNode;
   score?: number | null;
 }) {
-  const report = grid ?? featureReport(slug);
+  const report = useMemo(() => grid ?? featureReport(slug), [grid, slug]);
   const [expanded, setExpanded] = useState<string[]>([]);
+  const [more, setMore] = useState(false);
+  const tracker = sharedEntry(additionalFeatures, slug);
+  const summary = featureIntro(slug);
+  // A two-column checklist is only comparable when both products line up.
+  const combined =
+    tracker &&
+    report?.apps.length === 2 &&
+    report.apps.includes(tracker.app) &&
+    report.apps.includes(tracker.reference)
+      ? tracker
+      : undefined;
+  const rows = useMemo<FeatureGrid["rows"]>(() => {
+    if (!report) return [];
+    if (!combined) return report.rows;
+    return report.rows.concat(
+      combined.rows.map((row, i) => ({
+        id: "extra-" + (i + 1),
+        name: row.feature,
+        note: row.note,
+        sources: report.apps.map((name) =>
+          name === combined.app ? row.url : row.originalUrl,
+        ),
+        values: report.apps.map(
+          (name): Status =>
+            name === combined.app
+              ? row.status
+              : row.originalUrl
+                ? "verified"
+                : "unknown",
+        ),
+      })),
+    );
+  }, [report, combined]);
   useEffect(() => {
     function reveal() {
-      const id = location.hash.slice("#matrix-".length);
+      const hash = location.hash;
+      const id = hash.slice("#matrix-".length);
       if (
-        location.hash.startsWith("#matrix-") &&
-        (grid ?? featureReport(slug))?.rows.some((row) => row.id === id)
-      )
-        setExpanded([id]);
+        (hash === "#additional-features" && combined) ||
+        (hash.startsWith("#matrix-") && rows.some((row) => row.id === id))
+      ) {
+        setMore(true);
+        if (hash.startsWith("#matrix-")) setExpanded([id]);
+        requestAnimationFrame(() =>
+          document
+            .getElementById(hash.slice(1))
+            ?.scrollIntoView({ block: "start" }),
+        );
+      }
     }
     reveal();
     window.addEventListener("hashchange", reveal);
     return () => window.removeEventListener("hashchange", reveal);
-  }, [slug, grid]);
+  }, [rows, combined]);
   if (!report) return null;
-  const { apps, rows } = report;
+  const { apps } = report;
   const all = expanded.length === rows.length;
+  // A combined checklist opens on every row that counts toward the grade.
+  const limit = combined ? report.rows.length : Math.min(7, report.rows.length);
   const legend: Status[] = ["verified", "mod", "partial", "missing", "unknown"];
   const sticky =
     "sticky start-0 z-10 bg-[var(--b-bg-page)] text-left font-normal";
@@ -109,11 +158,16 @@ export function FeatureReport({
         </h2>
         <Grade value={score ?? null} />
       </div>
-      {showIntro && featureIntros[slug] && (
-        <p className="mt-3 mb-5 lg:max-w-[75%] leading-relaxed text-[var(--b-text-secondary)]">
-          <Highlights text={featureIntros[slug]} />
-        </p>
-      )}
+      {intro ??
+        (showIntro && summary && (
+          <div className="mt-3 mb-5 grid gap-3 lg:max-w-[75%] leading-relaxed text-[var(--b-text-secondary)]">
+            {summary.split("\n\n").map((paragraph) => (
+              <p key={paragraph} className="m-0">
+                <Highlights text={paragraph} />
+              </p>
+            ))}
+          </div>
+        ))}
       <div className="flex flex-wrap items-center justify-between gap-x-5 gap-y-2 pb-3">
         <ul className="m-0 flex flex-wrap gap-x-5 gap-y-2 p-0 text-sm text-[var(--b-text-secondary)]">
           {legend
@@ -132,7 +186,10 @@ export function FeatureReport({
           className="min-h-11 cursor-pointer text-sm underline underline-offset-4"
           aria-controls="feature-table"
           aria-expanded={all}
-          onClick={() => setExpanded(all ? [] : rows.map((r) => r.id))}
+          onClick={() => {
+            setExpanded(all ? [] : rows.map((r) => r.id));
+            setMore(!all);
+          }}
         >
           {all ? "Show summary" : "See the full report"}
         </button>
@@ -156,7 +213,9 @@ export function FeatureReport({
             style={
               apps.length > 3
                 ? { minWidth: 120 + apps.length * 100 }
-                : undefined
+                : slug === "photoshop"
+                  ? { minWidth: apps.length === 3 ? 320 : 274 }
+                  : undefined
             }
           >
             <thead>
@@ -169,7 +228,7 @@ export function FeatureReport({
                     (apps.length > 3
                       ? "w-[120px] md:w-[24%]"
                       : apps.length === 3
-                        ? "w-[34%] md:w-[30%]"
+                        ? "w-[29%] md:w-[30%]"
                         : "w-[40%] md:w-[30%]")
                   }
                 >
@@ -180,18 +239,21 @@ export function FeatureReport({
                     (a) => a.name === name || a.name === name + " Browser",
                   );
                   const pair = slug === "figma" || slug === "photoshop";
+                  const listed = app ?? outsideApp(name);
+                  const review = reviewFor(app?.id);
                   const href =
-                    pair && i === 2
+                    (review?.original === slug ? review.path : undefined) ??
+                    (pair && i === 2
                       ? "/apps/store/" + name.toLowerCase() + "/"
-                      : app && !pair && !grid
-                        ? "#option-" + app.id
-                        : undefined;
-                  const label = <EditorLabel name={name} />;
+                      : listed && !pair && !grid
+                        ? "#option-" + listed.id
+                        : undefined);
+                  const label = <EditorLabel name={name} compact />;
                   return (
                     <th
                       key={name}
                       scope="col"
-                      className="px-0.5 py-3 text-center align-top text-xs font-medium [overflow-wrap:anywhere] sm:align-middle sm:text-sm md:text-base [&>a>span]:max-sm:flex-col [&>span]:max-sm:flex-col [&>*]:max-w-full"
+                      className="px-0.5 py-3 text-center align-top text-[11px] font-medium sm:align-middle sm:text-sm md:text-base [&>a>span]:max-sm:flex-col [&>span]:max-sm:flex-col [&>*]:max-w-full"
                     >
                       {href ? (
                         <a
@@ -209,7 +271,9 @@ export function FeatureReport({
               </tr>
             </thead>
             <tbody>
-              {rows.map(({ id, name, values, note, sources, mod, tested }) => {
+              {rows.map((row, index) => {
+                const { id, name, values, note, sources, mod, tested } = row;
+                const hidden = !more && index >= limit;
                 const key = "matrix-" + id;
                 const open = expanded.includes(id);
                 const toggle = () =>
@@ -220,6 +284,7 @@ export function FeatureReport({
                   <Fragment key={id}>
                     <tr
                       id={key}
+                      hidden={hidden}
                       className="scroll-mt-32 hover:bg-white/[0.035] target:bg-white/5"
                     >
                       <th
@@ -281,23 +346,25 @@ export function FeatureReport({
                                 </button>
                               </TooltipTrigger>
                               <TooltipContent className="max-w-xs">
-                                {note}
+                                {note || labels[status]}
                               </TooltipContent>
                             </Tooltip>
                           )}
                         </td>
                       ))}
                     </tr>
-                    <tr id={key + "-notes"} hidden={!open}>
+                    <tr id={key + "-notes"} hidden={hidden || !open}>
                       <td
                         colSpan={apps.length + 1}
                         className="bg-white/[0.025] p-0"
                       >
                         <div className="sticky start-0 w-fit max-w-[min(85vw,70ch)] p-4">
-                          <p className="m-0 text-base leading-relaxed text-[var(--b-text-secondary)]">
-                            {note}
-                          </p>
-                          <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2">
+                          {note && (
+                            <p className="mt-0 mb-3 text-base leading-relaxed text-[var(--b-text-secondary)]">
+                              {note}
+                            </p>
+                          )}
+                          <div className="flex flex-wrap gap-x-5 gap-y-2">
                             {sources.map(
                               (url, i) =>
                                 url && (
@@ -338,6 +405,26 @@ export function FeatureReport({
           </table>
         </div>
       </TooltipProvider>
+      <ExpandRows
+        expanded={more}
+        onToggle={() => {
+          setMore(!more);
+          if (more) setExpanded([]);
+        }}
+        count={rows.length}
+        limit={limit}
+        noun="features"
+        target="feature-table"
+      />
+      {combined && (
+        <p
+          id="additional-features"
+          className="mt-3 scroll-mt-36 text-sm text-[var(--b-text-secondary)]"
+        >
+          {article.counts[report.rows.length] ?? report.rows.length}{" "}
+          {article.core} {combined.rows.length} {article.extra}
+        </p>
+      )}
       <div className="mt-4 flex flex-wrap items-baseline justify-between gap-3 text-sm text-[var(--b-text-secondary)]">
         <p className="m-0">
           {evidenceNote}{" "}
@@ -362,13 +449,16 @@ export function FeatureReport({
         </p>
         <DataDate section="features" />
       </div>
-      <AdditionalFeatures slug={slug} apps={apps} />
+      {!combined && <AdditionalFeatures slug={slug} apps={apps} />}
     </section>
   );
 }
 
 // Editorial content for the English comparison edition.
 const article = {
+  counts: { 9: "Nine" } as Record<number, string>,
+  core: "core features count toward the grade. The other",
+  extra: "are extras worth knowing before you switch.",
   method: "How we verify features",
   scroll: "Swipe across the table to see all the apps.",
   diagramTests: "Diagram library tests",

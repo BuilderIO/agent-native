@@ -1487,6 +1487,10 @@ export default {
     exportingToGoogleSheets: "Google スプレッドシートにエクスポート中...",
     googleSheetsExported: "Google スプレッドシートにエクスポートしました",
     openGoogleSheet: "シートを開く",
+    googleSheetsConnectRequired:
+      "このパネルをエクスポートするには Google スプレッドシートを接続してください。",
+    googleSheetsReconnectRequired:
+      "このパネルをエクスポートするには Google スプレッドシートを再接続してください。",
     googleSheetsExportFailed:
       "Google スプレッドシートへのエクスポートに失敗しました: {{message}}",
     viewSql: "SQLを見る",

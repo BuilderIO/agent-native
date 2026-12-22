@@ -1,26 +1,32 @@
-import { data, useLoaderData, type LoaderFunctionArgs } from "react-router";
-
+import { withSsrHtmlContentType } from "@agent-native/core/shared";
 import {
-  benchmarkForSegment,
-  benchmarkMeta,
-} from "../components/store-site/benchmark-pages";
-import { StoreBenchmarkDetail } from "../components/store-site/store-benchmark-detail";
+  data,
+  redirect,
+  type LoaderFunctionArgs,
+  type MetaFunction,
+} from "react-router";
+
+import { benchmarkRedirects } from "../../lib/benchmark-redirects";
 import { storeRequestEnabled } from "../components/store-site/store-site-flag";
-import { benchmarkDetail } from "../lib/store-benchmark-detail.server";
 
 export function loader({
   params,
   request,
 }: Pick<LoaderFunctionArgs, "params" | "request">) {
-  const pair = benchmarkForSegment(params.app);
-  if (!pair || !storeRequestEnabled(request))
+  const target = benchmarkRedirects.get("/oss-benchmarks/" + params.app);
+  if (!target || !storeRequestEnabled(request))
     return data(null, { status: 404 });
-  return benchmarkDetail(pair.id) ?? data(null, { status: 404 });
+  const url = new URL(target, request.url);
+  return withSsrHtmlContentType(
+    redirect(url.pathname + new URL(request.url).search + url.hash, 301),
+    { varyByQuery: true },
+  );
 }
 
-export const meta = benchmarkMeta();
+export const meta: MetaFunction = () => [
+  { name: "robots", content: "noindex" },
+];
 
-export default function BenchmarkPage() {
-  const result = useLoaderData<typeof loader>();
-  return result ? <StoreBenchmarkDetail detail={result} /> : null;
+export default function MissingBenchmark() {
+  return <h1>404</h1>;
 }

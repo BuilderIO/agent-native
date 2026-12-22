@@ -3,6 +3,12 @@
 All notable user-facing changes to Design are documented here. Open it any time
 from the command menu (Cmd+K → "What's new") or from Settings.
 
+## 2026-12-21
+
+### Fixed
+
+- Large PNG and PDF exports fit the image size limit even when dimensions round up.
+
 ## 2026-12-18
 
 ### Fixed
@@ -17,6 +23,7 @@ from the command menu (Cmd+K → "What's new") or from Settings.
 
 ### Improved
 
+- Clicking a bound color token opens its picker.
 - Inside Agent-Native Desktop, the full-page Design chat sends you back to the design, and an empty design still offers its starter templates.
 - Long agent suggestions now wrap within the Design sidebar, with less empty space below the composer
 
@@ -56,11 +63,21 @@ from the command menu (Cmd+K → "What's new") or from Settings.
 - Refreshing a captured frame now offers keep my edits, replace with the new capture, or capture as a new frame, and edits that can't be carried over are reported to the agent.
 - Replacing a captured frame now asks before removing your edits.
 
+### Fixed
+
+- Design shows teammate-owned organization designs by default
+
 ## 2026-12-13
 
 ### Fixed
 
 - Opening a design shared with everyone in another organization you belong to now switches you to that organization so you can edit it.
+
+## 2026-12-12
+
+### Fixed
+
+- Fixed screen titles for routes with accented letters, such as "über-uns" showing as "üBer Uns"
 
 ## 2026-12-11
 
@@ -110,6 +127,10 @@ from the command menu (Cmd+K → "What's new") or from Settings.
 - Stroke is now Border and Outline for boxes: set each border side's width, style and color, and give an outline an offset. Vectors keep Stroke, with Start and End point as dropdowns for open paths.
 - The inspector is cleaner: Layout merges into one section with min and max rows, layout guides open a settings dialog, token fields and the font picker filter as you type, and dialogs open flush against the inspector.
 
+### Fixed
+
+- Design canvases reflect completed agent edits sooner
+
 ### Changed
 
 - Asking for access to a design now works the way it does in Content and Clips. A design link you can't open says whether you don't have access or the design doesn't exist, in the editor and in Present. Signed in, you can request access with an optional note, and the page opens the design once the owner approves; signed out, you sign in first and come back to the link. The owner gets a notification and an email, and approves from either or from the Share dialog, choosing the role to grant.
@@ -125,6 +146,8 @@ from the command menu (Cmd+K → "What's new") or from Settings.
 
 ### Improved
 
+- Design generations use raster models when a brief calls for imagery
+- Design uses raster imagery for photographic subjects instead of editable SVG generation
 - Interact's Screen panel opens on Responsive, lists Responsive, Desktop, Tablet and Mobile in one row, rotates tablets and phones, and themes the preview Light or Dark from the app's own default; the preview always fits, so the zoom menu is gone.
 - The color picker now opens on your design tokens when the app has them.
 - Drag tokens within a group or use the new menu commands and shortcuts to save their order.
@@ -2180,22 +2203,5 @@ from the command menu (Cmd+K → "What's new") or from Settings.
 - A closed pen path now takes the same fill and no stroke a drawn rectangle takes, instead of a black outline you had to hide.
 - Edit with AI now opens a focused editing prompt for selected elements in multi-screen view and reliably returns generated options without misclassifying an active request as superseded.
 - A greeting or question as the first message in a new design no longer ends with a false "couldn't confirm that a Design artifact was saved" reply.
-
-## 2026-09-01
-
-### Fixed
-
-- Frame labels now move smoothly into place after canvas zoom changes.
-- The Share button stays inside the editor's right panel. At the panel's default width the action row was wider than the panel, so Share was clipped at the window edge; Add to Context now collapses to an icon with a tooltip when the panel is narrow, and the whole row fits.
-
-## 2026-08-28
-
-### Added
-
-- Screens can carry a configurable 8px layout grid: set its size in the inspector and elements drawn, dragged, or resized inside the screen snap to it. Ctrl+G (Ctrl+Shift+4 on Windows) shows or hides the grid; holding Cmd while dragging bypasses it, and the agent reads the grid when creating layouts.
-
-### Fixed
-
-- X and Y are always whole numbers now. Drawing or dropping something while zoomed out used to commit a position like 192.1px, and the inspector showed the fraction back to you; every placement, drag, resize, and constraint change now lands on a whole pixel. The big nudge (Shift plus an arrow key) moved from 10px to 8px so it steps along the same grid, and board frames finally respect the nudge amounts you configure.
 
 For the full list of updates, see the [changelog folder](./changelog/).

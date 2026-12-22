@@ -7,27 +7,27 @@ export const relatedFeatures: Record<
     "open-psd": [
       "partial",
       "Compositor’s PSD reader decoded 23 of the 26 files. It rejected all three 32-bit files.",
-      "https://github.com/robbietilton/Compositor/blob/cabf6f4beb7b8f447ad19791139629da1f31a6fd/Compositor/IO/PSD/PSDReader.swift#L29-L49",
+      "https://github.com/robbietilton/Compositor/blob/e2b9831308bbfbaa5cd955f1e86c9e56e61139ba/Compositor/IO/PSD/PSDReader.swift#L29-L49",
     ],
     masks: [
       "verified",
       "Compositor imports layer masks and keeps their link settings.",
-      "https://github.com/robbietilton/Compositor/blob/cabf6f4beb7b8f447ad19791139629da1f31a6fd/Compositor/IO/PSD/PSDDocumentBuilder.swift#L113-L115",
+      "https://github.com/robbietilton/Compositor/blob/e2b9831308bbfbaa5cd955f1e86c9e56e61139ba/Compositor/IO/PSD/PSDDocumentBuilder.swift#L113-L115",
     ],
     curves: [
-      "verified",
-      "Compositor reads Curves adjustments as editable layers.",
-      "https://github.com/robbietilton/Compositor/blob/cabf6f4beb7b8f447ad19791139629da1f31a6fd/Compositor/IO/PSD/PSDReader.swift#L526-L558",
+      "partial",
+      "Compositor reads Curves adjustments but leaves adjustment layers out of a PSD export.",
+      "https://github.com/robbietilton/Compositor/blob/e2b9831308bbfbaa5cd955f1e86c9e56e61139ba/Compositor/IO/PSD/PSDWriter.swift#L4-L41",
     ],
     "smart-filters": [
       "missing",
       "Compositor turns imported Smart Objects into pixels.",
-      "https://github.com/robbietilton/Compositor/blob/cabf6f4beb7b8f447ad19791139629da1f31a6fd/Compositor/IO/PSD/PSDDocumentBuilder.swift#L42-L44",
+      "https://github.com/robbietilton/Compositor/blob/e2b9831308bbfbaa5cd955f1e86c9e56e61139ba/Compositor/IO/PSD/PSDDocumentBuilder.swift#L42-L44",
     ],
     history: [
       "partial",
       "Compositor keeps undo history for the current session.",
-      "https://github.com/robbietilton/Compositor/blob/cabf6f4beb7b8f447ad19791139629da1f31a6fd/Compositor/Document/DocumentHistory.swift#L86-L94",
+      "https://github.com/robbietilton/Compositor/blob/e2b9831308bbfbaa5cd955f1e86c9e56e61139ba/Compositor/Document/DocumentHistory.swift#L86-L94",
     ],
     divider: [
       "mod",
@@ -37,7 +37,7 @@ export const relatedFeatures: Record<
     "psd-handoff": [
       "partial",
       "Compositor keeps masks but converts text to pixels on PSD export.",
-      "https://github.com/robbietilton/Compositor/blob/cabf6f4beb7b8f447ad19791139629da1f31a6fd/Compositor/IO/PSD/PSDWriter.swift#L4-L8",
+      "https://github.com/robbietilton/Compositor/blob/e2b9831308bbfbaa5cd955f1e86c9e56e61139ba/Compositor/IO/PSD/PSDWriter.swift#L4-L8",
     ],
     actions: [
       "missing",
@@ -67,8 +67,8 @@ export const relatedFeatures: Record<
       "https://openpencil.dev/user-guide/components",
     ],
     libraries: [
-      "verified",
-      "OpenPencil can publish components and styles for other files.",
+      "partial",
+      "OpenPencil supports local libraries. The Store edition excludes hosted libraries, and we haven’t verified updates across local files.",
       "https://openpencil.dev/user-guide/component-libraries",
     ],
     prototypes: [
@@ -77,14 +77,14 @@ export const relatedFeatures: Record<
       "https://openpencil.dev/reference/figma-compatibility",
     ],
     collaboration: [
-      "verified",
-      "OpenPencil supports shared editing with live cursors.",
-      "https://openpencil.dev/user-guide/collaboration",
+      "missing",
+      "Store OpenPencil can’t connect to a collaboration room.",
+      "https://openpencil.dev/overview/privacy",
     ],
     inspection: [
       "partial",
-      "OpenPencil generates code for selected layers but offers only part of this workflow.",
-      "https://openpencil.dev/reference/figma-compatibility",
+      "In OpenPencil, inspect a selection and copy its code locally. The Store edition can’t create a hosted review link.",
+      "https://openpencil.dev/user-guide/specs",
     ],
     pdf: [
       "verified",

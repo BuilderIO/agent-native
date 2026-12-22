@@ -9,16 +9,22 @@ export const artsQuestions: Record<string, Question[]> = {
       "https://helpx.adobe.com/indesign/desktop/print/preflight/package-files-for-output.html",
     ],
     [
-      "Can I send a printer a PDF straight from DesignCraft?",
-      "**Ask the printer to check a sample first.** DesignCraft lists PDF/X-4 export. Confirm the shop’s bleed and color requirements and have it preflight the exported file before you send the full job.",
-      "DesignCraft’s export formats",
-      "https://github.com/storytold/designcraft#readme",
+      "How do I include bleed in a PDF for the printer?",
+      "Choose **File → Export PDF** and select the preset your printer requests. Under **Marks and Bleeds**, check **Include document bleed**. Bleed Marks only show where the bleed ends. Make sure the artwork extends past the trim edge, then ask the printer to preflight a sample.",
+      "DesignCraft’s bleed and PDF standard settings",
+      "https://github.com/storytold/designcraft/blob/d1cedf0989c950dabd1204e6e343b40510f42feb/crates/ui-egui/src/dialogs.rs#L1075-L1092",
     ],
     [
       "Can I send an edited INDD file back to an InDesign user?",
-      "**DesignCraft imports INDD but exports editable layouts as IDML.** Reopen the IDML in InDesign and check the page breaks against a PDF of the original. If the client requires INDD, keep InDesign for the handoff.",
-      "DesignCraft file formats",
-      "https://github.com/storytold/designcraft#readme",
+      "**DesignCraft can’t save back to INDD.** Send an editable IDML file instead. If the client needs INDD, reopen the IDML in InDesign, check the layout and save a new INDD file. Keep the original.",
+      "DesignCraft’s IDML export",
+      "https://github.com/storytold/designcraft/blob/d1cedf0989c950dabd1204e6e343b40510f42feb/crates/ui-egui/src/menus/export.rs#L78-L95",
+    ],
+    [
+      "Why can I see a photo in DesignCraft if its link is missing?",
+      "**The photo may be a preview.** The Store edition won’t automatically find artwork or fonts beside the document. Relink the original photos in DesignCraft and check the fonts before exporting. Keep the artwork with the IDML in case any images still depend on external files.",
+      "How DesignCraft loads linked files",
+      "https://github.com/storytold/designcraft/blob/d1cedf0989c950dabd1204e6e343b40510f42feb/crates/engine/src/cmd/interchange.rs#L182-L205",
     ],
     [
       "How do I keep a story flowing when I add a paragraph?",
@@ -36,13 +42,13 @@ export const artsQuestions: Record<string, Question[]> = {
   midjourney: [
     [
       "Can I rebuild a ComfyUI workflow from a finished image?",
-      "**Drag the original image onto the ComfyUI canvas.** If the file still contains the workflow, the nodes reappear. Some image services strip that information, so send the workflow JSON along with the image when sharing it.",
+      "**Open the workflow JSON or drop a PNG with embedded workflow data onto the canvas.** An ordinary Midjourney PNG can’t recreate the steps. A shared workflow may also need extra models or custom nodes.",
       "How ComfyUI stores workflows",
       "https://docs.comfy.org/basic-concepts/workflow",
     ],
     [
       "My Mac has no NVIDIA card. Can ComfyUI still run?",
-      "**ComfyUI runs on Apple silicon.** Check the model’s memory requirements before downloading it. Start with the image size in the example workflow.",
+      "**Yes. The Store edition runs on the CPU.** Open start-here-no-model.json under Workflows and run it offline to see a solid color inverted. For text-to-image generation, you’ll need to supply a compatible model.",
       "ComfyUI hardware requirements",
       "https://docs.comfy.org/installation/system_requirements",
     ],
@@ -74,13 +80,13 @@ export const artsQuestions: Record<string, Question[]> = {
     ],
     [
       "Can I get a photo under 200 KB without cropping it?",
-      "**Try the optional Limit size mod in Squoosh.** Choose MozJPEG, enter 200 KB and click Fit. Our example came down to 198,558 bytes. Zoom in to check fine detail before saving.",
+      "**Use the optional Limit size mod in Squoosh.** Choose MozJPEG, enter 200 and click Fit. Wait for it to finish. An early download gave us the previous file. If Fit warns that it can’t reach 200,000 bytes, resize the photo and try again. Check the saved file size and fine detail.",
       "See the photo before and after compression",
       "/apps/mods/squoosh-limit-size/",
     ],
     [
       "Can I compress several photos at once in Squoosh?",
-      "**Select the photos together** with the optional Compress multiple images mod in Agent-Native. Save the JPEGs individually or download one ZIP.",
+      "**Select the photos together** with the optional Compress multiple images mod in Agent-Native. Save the JPEGs individually or download one ZIP. Batch compression uses default JPEG settings. To meet a size limit, use Fit on each photo separately.",
       "Compress multiple images",
       "/apps/mods/squoosh-batch-compression/",
     ],
@@ -99,10 +105,22 @@ export const artsQuestions: Record<string, Question[]> = {
   ],
   autocad: [
     [
-      "Can CADCraft save the older DWG version my contractor asked for?",
-      "**CADCraft writes DWG versions from 2000 through 2018.** Set Default Save Format to the contractor’s version, then use Save As to make a separate copy.",
-      "CADCraft’s file version table",
-      "https://github.com/storytold/cadcraft#readme",
+      "How do I count just the four holes in AutoCAD for Mac?",
+      "**Right-click the drawing and choose Quick Select.** Set the object type to Circle and filter by Layer equal to DRILL. Apply the filter and check the count at the command prompt.",
+      "Autodesk’s steps for counting objects on Mac",
+      "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-MAC-GettingStarted/files/GUID-0A6F9BA1-3B59-445A-9D4C-1514ED9BB102.htm",
+    ],
+    [
+      "Why does Total paths include a layer I hid?",
+      "**An empty selection includes hidden layers in the active space.** Select just the objects you want before opening Tools → Total paths. Overlapping paths count separately, so check for duplicates before using the length in an estimate.",
+      "What the Total paths mod counts",
+      "https://github.com/BuilderIO/agent-native/blob/b9c412b8fc27a7732cca5314ac5f607281feb174/mods/cadcraft/cadcraft-total-paths/README.md",
+    ],
+    [
+      "Why can I select a DWG file but not open it?",
+      "**The Store edition can’t read or write DWG.** The file picker still lists it. Ask the sender to export a DXF copy, or keep the job in AutoCAD if the contractor needs DWG back.",
+      "DWG support in the web build",
+      "https://github.com/storytold/craft-libs/blob/8fa4db64a9bb943520259ea95331a303ba788f21/crates/dwg/src/lib.rs#L1690-L1720",
     ],
     [
       "Why does my floor plan measure correctly on screen but print at the wrong size?",
@@ -117,24 +135,36 @@ export const artsQuestions: Record<string, Question[]> = {
       "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-LT/files/GUID-7947385D-1A5D-4474-9AB9-FD5E46ADEF53.htm",
     ],
     [
-      "Is it safe to overwrite a 2018 DWG after opening it in CADCraft?",
-      "**Save a separate copy.** The project tested its 2018 reader only on generated files. Unsupported entities can disappear on save, so compare the copy in AutoCAD.",
-      "CADCraft’s DWG limitations",
-      "https://github.com/storytold/cadcraft#readme",
+      "Does changing Default Save Format convert an existing drawing?",
+      "**That setting applies to untitled drawings.** An existing drawing keeps its version when supported. Check the version of the saved copy before sending it to a contractor.",
+      "CADCraft’s save settings",
+      "https://github.com/storytold/cadcraft/blob/8c0f7658a3cadea9c9b303bd1cc80b5108328bc6/docs/file-format-parity.md#L71-L77",
     ],
     [
       "Can I return a DXF in Release 12 format?",
-      "**CADCraft reads R12 DXF but writes DXF versions from 2000 through 2018.** Check whether the shop can accept a newer version before editing.",
+      "**The oldest DXF you can save is 2000.** CADCraft can open ASCII R12, but binary R12 won’t load. Keep the source file because polyface meshes flatten into 3D polylines.",
       "CADCraft’s DXF version table",
-      "https://github.com/storytold/cadcraft#readme",
+      "https://github.com/storytold/cadcraft/blob/8c0f7658a3cadea9c9b303bd1cc80b5108328bc6/docs/file-format-parity.md#L80-L85",
     ],
   ],
   solidworks: [
     [
       "Can SolidCraft open a native SOLIDWORKS part or assembly?",
-      "**Plan on a STEP copy instead.** SolidCraft lists STEP import but does not list native SLDPRT or SLDASM import. Keep the SOLIDWORKS files if the next revision depends on the original sketches or assembly mates.",
-      "SolidCraft’s supported file formats",
-      "https://github.com/tangency-labs/solidcraft#readme",
+      "**Export a STEP copy from SOLIDWORKS.** SolidCraft can’t open SLDPRT or SLDASM files. An imported STEP assembly moves as one unit by default. To move the parts separately, choose Unlock Contents on the component menu and recreate the joints.",
+      "How SolidCraft imports STEP assemblies",
+      "https://github.com/tangency-labs/solidcraft/blob/dd93d97dabb9425838c3523bcd2a2a827ea37c09/docs/step-import.md#L34-L76",
+    ],
+    [
+      "Why is my STL the wrong size in the slicer?",
+      "**Import it in millimeters at 100% scale.** SolidCraft writes millimeter coordinates, but STL leaves the units unspecified. Check a known dimension before slicing. A one-inch feature should measure 25.4 mm. Higher mesh quality makes curves smoother without changing the scale.",
+      "How SolidCraft writes STL coordinates",
+      "https://github.com/tangency-labs/solidcraft/blob/dd93d97dabb9425838c3523bcd2a2a827ea37c09/crates/io/src/lib.rs#L1440-L1459",
+    ],
+    [
+      "Why are parts missing from a SolidCraft export?",
+      "**Read the export warning and check for skipped bodies.** STEP leaves out mesh bodies. If every body is a mesh, the export stops. When you export STL or 3MF, SolidCraft can save some bodies even if others fail. Reopen the file and compare the parts with the original design.",
+      "How SolidCraft handles mesh bodies in STEP exports",
+      "https://github.com/tangency-labs/solidcraft/blob/dd93d97dabb9425838c3523bcd2a2a827ea37c09/crates/io/src/lib.rs#L1739-L1772",
     ],
     [
       "What does a sheet-metal shop need from SolidCraft?",
@@ -163,6 +193,12 @@ export const artsQuestions: Record<string, Question[]> = {
   ],
   "substance-3d-painter": [
     [
+      "Why can’t I change a MaterialCraft slider in TextureCraft?",
+      "**Edit the original graph in MaterialCraft.** The Store edition of TextureCraft can show settings saved with a linked material, but changing them requires the MaterialCraft command-line tool. Ask for the editable project if you only received the .mcmat file.",
+      "How TextureCraft handles linked controls",
+      "https://github.com/storytold/texturecraft/blob/ba453860ff28cca2a571b95cebbe19753a8713e5/crates/ui-egui/src/fill_material_panel.rs#L124-L125",
+    ],
+    [
       "Can I keep editing a Substance Painter project in TextureCraft?",
       "**Keep the .spp project for layer edits.** Export the texture set from Painter and bring the mesh and maps into TextureCraft. The original Painter layer stack won’t transfer this way.",
       "TextureCraft’s supported files",
@@ -182,9 +218,9 @@ export const artsQuestions: Record<string, Question[]> = {
     ],
     [
       "Why does the entire case look metallic in my game engine?",
-      "**Check which channel the engine reads for metalness.** Compare it with the channel assigned to metallic areas in TextureCraft’s export template, then repack the maps if they differ.",
-      "TextureCraft export presets and channel packing",
-      "https://github.com/storytold/texturecraft#readme",
+      "**Check the metallic channel.** TextureCraft’s Unreal Engine (Packed) preset puts occlusion in red, roughness in green and metallic in blue. Unity’s metallic presets put metallic in red and smoothness in alpha. Keep the alpha channel. HDRP reads occlusion from green, while Standard and URP use a separate map.",
+      "TextureCraft’s Unreal and Unity export presets",
+      "https://github.com/storytold/texturecraft/blob/ba453860ff28cca2a571b95cebbe19753a8713e5/crates/formats/src/presets.rs#L101-L208",
     ],
     [
       "Will pen pressure work in TextureCraft on my Mac?",
@@ -202,15 +238,15 @@ export const artsQuestions: Record<string, Question[]> = {
     ],
     [
       "Why did my MaterialCraft graph lose its images on another computer?",
-      "**A standalone .sbs can depend on a nearby resources folder.** Send both together, or save a .mcraft package that bundles graph and resources. Open it from a different folder to catch missing images before the handoff.",
-      "How MaterialCraft packages a graph",
-      "https://github.com/storytold/materialcraft#readme",
+      "**Send the whole ZIP.** In File → Save as, choose SBS XML Package and click Download. For a project named Tile, look for Tile_sbs.zip. Extract it and keep the resources folder beside Tile.sbs. If both artists use MaterialCraft, choose MaterialCraft Project for a single .mcraft file.",
+      "MaterialCraft’s Save package options",
+      "https://github.com/storytold/materialcraft/blob/c913d46dd0d04061be13b885212dc366e6a89123/crates/ui-egui/src/web_files/package_save.rs#L71-L113",
     ],
     [
       "Can a painter adjust the wear after I send the material?",
-      "**Make wear a graph input**, then choose File → Send to TextureCraft. The .mcmat material keeps inputs such as sliders and colors editable on the painted mesh.",
-      "MaterialCraft’s TextureCraft integration",
-      "https://github.com/storytold/materialcraft#readme",
+      "**Send the .mcraft project so the painter can change wear in MaterialCraft.** In the Store edition, Send to TextureCraft can’t write to a shared library. File → Export material requests a download in .mcmat format, but Store TextureCraft can’t apply that file to the mesh.",
+      "Why Send to TextureCraft needs a shared folder",
+      "https://github.com/storytold/materialcraft/blob/c913d46dd0d04061be13b885212dc366e6a89123/crates/engine/src/material_cmds.rs#L91-L115",
     ],
     [
       "Will an existing SBS graph look the same in MaterialCraft?",
@@ -220,7 +256,7 @@ export const artsQuestions: Record<string, Question[]> = {
     ],
     [
       "Can I export a full set of texture maps from MaterialCraft in a browser?",
-      "**None of our three browser attempts produced a download.** The command-line tool exported a 16-bit PNG height map from a different template. Try exporting all the maps your project needs before committing to delivery.",
+      "**We saw no download during three browser attempts.** In a separate Mac test, the Atomic graph exported one 16-bit height PNG. Brightness Value was a number in that graph and produced no second image. We haven’t verified a full set of maps.",
       "MaterialCraft bitmap export results",
       "#matrix",
     ],
@@ -234,9 +270,15 @@ export const artsQuestions: Record<string, Question[]> = {
     ],
     [
       "Should a code reviewer get a separate workspace?",
-      "**Keep the reviewer in the same Conductor workspace** to comment on the current diff. Give a competing fix its own workspace so you can discard it independently.",
+      "**Keep the reviewer in the same Conductor workspace** to comment on the current diff. Give a competing fix its own workspace so you can compare the two diffs independently.",
       "Conductor’s guide to choosing a workspace",
       "https://www.conductor.build/docs/concepts/parallel-agents",
+    ],
+    [
+      "Does archiving a T3 Code thread delete my changes?",
+      "**Archiving hides the conversation and leaves the worktree in place.** You can undo the archive. If you delete the last thread linked to a worktree, T3 Code may also offer to remove that folder. Deleting the worktree can permanently erase unfinished edits. Commit changes you want to keep and copy important untracked files elsewhere first.",
+      "How T3 Code handles thread and worktree deletion",
+      "https://github.com/pingdotgg/t3code/blob/v0.1.16/apps/web/src/hooks/useThreadActions.ts#L641-L809",
     ],
     [
       "Do I need to install an agent before I use T3 Code?",
@@ -246,7 +288,7 @@ export const artsQuestions: Record<string, Question[]> = {
     ],
     [
       "Can I close my laptop while T3 Code works?",
-      "**The host needs to stay awake.** If you want to close your laptop, run T3 Code on an always-on computer or server and connect remotely.",
+      "**The host needs to stay awake.** The Store runs T3 Code on your Mac. For work that should continue with the lid closed, set up T3 Code separately on an always-on computer and connect remotely.",
       "T3 Code remote access",
       "https://github.com/pingdotgg/t3code/blob/main/docs/user/remote-access.md",
     ],
@@ -291,10 +333,16 @@ export const artsQuestions: Record<string, Question[]> = {
   ],
   warp: [
     [
-      "Can Ghostty jump back to the start of a long command’s output?",
-      "**Yes, with shell integration.** Bind Ghostty’s jump_to_prompt action to move back to the previous prompt, then select the lines you need.",
+      "Can I copy just one command’s output in Ghostty?",
+      "**Hold ⌘ and triple-click anywhere in the output, then press ⌘C.** With shell integration active, Ghostty selects the output of that command. On Mac, press ⌘⇧↑ to jump back to the previous prompt if the error has scrolled out of view.",
       "Ghostty shell integration",
       "https://ghostty.org/docs/features/shell-integration",
+    ],
+    [
+      "How do I find a failed test that scrolled out of view on Mac?",
+      "**Press ⌘F and type the test name.** In Ghostty, press Return to jump to the highlighted match in the terminal history. In Warp, Find searches the current pane. Leave the block filter off to search across commands.",
+      "How Ghostty navigates search results",
+      "https://github.com/ghostty-org/ghostty/blob/v1.4.0/macos/Sources/Ghostty/Surface%20View/SurfaceView.swift#L354-L382",
     ],
     [
       "Why do new Ghostty tabs open in my home folder?",
@@ -309,10 +357,10 @@ export const artsQuestions: Record<string, Question[]> = {
       "https://ghostty.org/docs/config/keybind/reference",
     ],
     [
-      "Can I copy a command and its output together in Warp?",
-      "**Copy the block.** Warp groups each command with its output, so you can grab a failed test even after a long build has scrolled past.",
-      "Warp terminal blocks",
-      "https://docs.warp.dev/terminal/blocks/",
+      "Can I copy the output of an earlier Warp command without the command itself?",
+      "**Right-click the failed command’s block and choose Copy output.** You’ll get the error along with any other output from that command. To include the command in a bug report, choose the option to copy both.",
+      "Warp’s block actions",
+      "https://docs.warp.dev/terminal/blocks/block-actions/",
     ],
     [
       "Can I ask about just the error I selected in Ghostty?",
@@ -387,9 +435,27 @@ export const artsQuestions: Record<string, Question[]> = {
   ],
   arc: [
     [
+      "Can I still use Arc or move to Dia?",
+      "**No, Arc for Mac and Windows stopped working on December 22, 2026.** You can no longer sign in, and it gets no more updates. You can still import your setup into Dia while Arc is installed on your computer. To move to Zen instead, keep Arc and its original profile until the import is done.",
+      "Arc’s shutdown notice",
+      "https://arc.net/",
+    ],
+    [
+      "Can I import Arc Data Export.md directly into Zen?",
+      "**Zen needs the local Arc profile for automatic import.** On Mac, go to Settings → General → Import Data, choose Arc, select a profile and choose Spaces and pinned tabs. If you only have the Markdown file, open it in a text editor and pin the links you want in each Zen workspace.",
+      "How Zen finds Arc profiles",
+      "https://github.com/zen-browser/desktop/blob/a9b6d24f890de22ec0ea6b547d278431a2c02ed1/src/zen/migration/ZenProfileMigrators.sys.mjs#L24-L154",
+    ],
+    [
+      "What comes back when I restore archived tabs in Zen?",
+      "**The optional Archive idle tabs mod reopens saved links.** Save unfinished work first. Two tabs showing different sections of the same page can appear under Duplicates. Review the selection before choosing Archive & Close. In Local Archive, choose Restore and check which account is active. If the original container fails to open, the mod retries without specifying a container.",
+      "See the simulated tab and container checks",
+      "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/dev/zen-archive.md",
+    ],
+    [
       "Does an Arc Markdown export include my Easels?",
-      "**Export your Easels separately.** On a Mac, download the Easels you created as a ZIP, unzip it and open index.html. If someone else owns a shared Easel, ask them for a copy.",
-      "Arc’s instructions for saving Easels",
+      "**No, Easels had their own export.** On a Mac, Arc saved the ones you created as a ZIP. Unzip it and open index.html to see them. Arc’s shutdown notice mentions only a list of links, so we can’t say whether Easels still export. If someone else owns a shared Easel, ask them for a copy.",
+      "Arc’s instructions for saving Easels, written before the shutdown",
       "https://resources.arc.net/hc/en-us/articles/25583851606039-How-Do-I-Export-My-Data-from-Arc",
     ],
     [
@@ -399,10 +465,10 @@ export const artsQuestions: Record<string, Question[]> = {
       "https://docs.zen-browser.app/user-manual/glance",
     ],
     [
-      "How do I save links from just one Arc folder?",
-      "**Right-click the folder and choose Copy All Links.** On a Mac, hold Option while the menu is open to copy Markdown links with their titles.",
-      "Arc’s folder export options",
-      "https://resources.arc.net/hc/en-us/articles/25583851606039-How-Do-I-Export-My-Data-from-Arc",
+      "Can I still get my tabs out of Arc?",
+      "**Yes, if Arc is still installed.** Its maker says the app opens to a signed-out screen where you can export your data as a list of links. Save the whole list, then keep the links you want. We haven’t tested this since the shutdown.",
+      "Exporting tabs after the shutdown",
+      "https://arc.net/",
     ],
     [
       "Can I stay signed in to two accounts on the same site in Zen?",
@@ -418,6 +484,12 @@ export const artsQuestions: Record<string, Question[]> = {
     ],
   ],
   lucidchart: [
+    [
+      "How do I bring a diagram back into view after panning?",
+      "**Choose Reset view in Mermaid Live Editor.** In Graphviz Online, click RESET between the zoom buttons at the bottom right. Both controls recenter the drawing without changing its connections. Check the outermost labels before taking a screenshot.",
+      "Mermaid Live Editor’s view controls",
+      "https://github.com/mermaid-js/mermaid-live-editor/blob/2353aa0322e1ad236aa287ac78e38d0f3c2b770d/src/lib/components/PanZoomToolbar.svelte#L48-L50",
+    ],
     [
       "Will links in my Lucidchart diagram still work after a Visio export?",
       "**Web links survive the export.** Visio won’t keep links to pages or layers, and Lucid lists document and email actions as unsupported too. Keep the Lucidchart original if readers click through several pages to follow a process.",

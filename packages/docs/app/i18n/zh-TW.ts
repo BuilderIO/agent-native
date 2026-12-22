@@ -113,8 +113,24 @@ const messages = {
     cliSetup: "查看技能與 CLI 指南",
     cliTerminal: "終端機",
     cliSkills: "代理技能",
+    fullComparison: "查看完整比較",
+    modsIntro: "你可以透過模組新增功能，或改變應用程式的外觀和操作方式。",
     modsDescription:
       "依應用程式或工作尋找模組，瞭解變更內容並在 Agent-Native 中開啟。",
+    modsWhat: {
+      heading: "讓應用程式照你的方式運作",
+      intro:
+        "模組可以為應用程式新增功能或改變外觀。在下方取得一個，或告訴你的 AI 代理程式你想要什麼。",
+      all: "全部",
+      title: "模組可以改變應用程式的外觀和操作方式",
+      body: "加入別人製作的模組，或描述你想要的變更，讓代理程式來完成。你可以隨時移除模組，也可以分享自己的模組供他人使用。商店中的許多免費開源應用程式都支援模組。",
+      developers:
+        "對開發者來說，它就像一個管理應用程式原始碼變更的套件管理工具。",
+      guide: "模組的運作方式",
+      darkroomBefore: "一張高山湖泊照片，上方是選單，右側是固定的面板。",
+      darkroomAfter: "同一張照片填滿視窗，色彩面板和工具浮在上方。",
+      with: "{{app}} + {{mod}} 模組",
+    },
     univerLimit: "此版本的 Univer 無法匯入或匯出 Excel 檔案。",
     modGuides: {
       "photocraft-darkroom": {
@@ -627,7 +643,6 @@ const messages = {
     },
     storeName: "商店",
     discover: "探索",
-    appsAndMods: "應用程式和模組",
     openInApp: "在應用程式中開啟",
     openInAgentNative: "在 Agent-Native 中開啟",
     seeAllMods: "查看所有模組",
@@ -874,6 +889,7 @@ const messages = {
   },
   docs: {
     navigateAria: "瀏覽檔案",
+    pages: "頁面",
     onThisPage: "本頁面內容",
     copyMarkdown: "將文件複製為 Markdown",
     copiedMarkdown: "已複製 Markdown",
@@ -1407,6 +1423,7 @@ const messages = {
     customizeOnline: "線上",
     customizeOnlineBadge: "加入等候名單",
     customizeLocally: "本機",
+    newerAppNote: "桌面應用程式會開啟較新版本的 {{name}}，與此範本各自獨立。",
     communityNew: "新應用程式",
     communityComingSoon: "即將推出",
     communityGithubStars: "{{count}} 個 GitHub 星星",
@@ -1781,7 +1798,7 @@ const messages = {
           "Agent-Native Calendar 是一款免費開放原始碼的 AI 排程助理，可連線至 Google Calendar。使用 AI 代理管理活動、尋找會議時間，或分享預約連結讓其他人可以與你預約。",
         question2: "我可以連線哪些行事曆？",
         answer2:
-          "連線多個 Google 帳戶，即可一起檢視它們的活動。新建與更新的活動會寫入所選帳戶的主要行事曆。你也可以顯示唯讀的 ICS 或 webcal 訂閱；這些並非與 Outlook 或 Apple 行事曆的雙向整合。共用的 Google 行事曆僅供檢視，不會阻擋預約的可用性。",
+          "連線多個 Google 帳戶，即可一起檢視它們的活動。新建與更新的活動會寫入所選帳戶的主要行事曆。你也可以顯示唯讀的 ICS 或 webcal 訂閱；這些並非與 Outlook 或 Apple 行事曆的雙向整合。共用的 Google 行事曆僅供檢視。",
         question3: "AI 代理能對我的行事曆做什麼？",
         answer3:
           "你的 AI 代理可以查看你的行程、尋找可用的會議時間，並建立或改期活動。當你請它尋找時間時，會檢查你的可用性規則與現有活動，在可存取的情況下還會檢查指定與會者的忙碌/空閒資訊。會議被預約前，由你選擇建議的時間。",
@@ -2958,12 +2975,18 @@ const messages = {
     pickMod: "開啟「模組」，點選「製作模組」，再選擇支援的應用程式。",
     describeMod: "向代理程式描述想做的變更，試用後再決定是否保留。",
     openMods: "開啟模組",
-    setupApp: "設定 {{app}}",
-    setupIntro: "Agent-Native 會安裝 {{app}}，你還可以依需求自訂這個 App。",
+    setupApp: "打造專屬的 {{app}}",
+    setupIntro: "新增功能，讓 {{app}} 更符合你的工作習慣。",
+    getVia: "透過 Agent-Native 取得",
+    standard: "偏好標準版嗎？",
+    downloadFrom: "從 {{host}} 下載",
+    openListing: "開啟 {{app}} 的商店頁面",
+    backHere: "然後回到這裡。",
     chooseInstaller: "選擇安裝程式",
     openInstaller: "安裝 Agent-Native",
     continueApp: "繼續使用 {{app}}",
-    returnHere: "安裝完成後，回到這裡即可在商店中開啟 {{app}}。",
+    returnHere: "在商店的 {{app}} 頁面選擇「取得」即可安裝。",
+    openApp: "在 Agent-Native 中開啟 {{app}}",
     otherDownloads: "其他下載選項",
     chooseMac:
       "在 Mac 上打開「蘋果」選單，選擇「關於這台 Mac」即可查看晶片型號。",
@@ -3324,7 +3347,10 @@ const messages = {
     },
   },
   nav: {
-    modCli: "模組 CLI 與技能",
+    mods: "模組",
+    cli: "CLI",
+    legacyApps: "舊版應用程式",
+    headlessApps: "無介面應用程式",
     modStart: "快速入門",
     modInstall: "複製並啟動應用程式",
     modStack: "尋找並疊加模組",

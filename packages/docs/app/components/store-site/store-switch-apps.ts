@@ -54,9 +54,9 @@ export const appsGuides: Partial<Record<string, Reading>> = {
       {
         title: "Check MP4 delivery first", // i18n-ignore: English editorial edition only.
         detail:
-          "Our test of FilmCraft’s web editor produced a playable MOV, but the MP4 export failed. Your build may behave differently. Export ten seconds with sound and captions and try the actual upload destination before you cut the full interview.",
-        label: "FilmCraft’s export formats and MP4 notes", // i18n-ignore: English editorial edition only.
-        url: "https://github.com/storytold/filmcraft/blob/main/crates/export/README.md",
+          "FilmCraft for Mac showed our caption in the preview even when the exported MP4 left it out. Play a short export with sound and captions at the actual upload destination before cutting the full interview.",
+        label: "FilmCraft caption and export checks", // i18n-ignore: English editorial edition only.
+        url: "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/media/README.md#filmcraft-0211",
       },
     ],
   },
@@ -108,7 +108,7 @@ export const appsGuides: Partial<Record<string, Reading>> = {
     ],
   },
   "google-chrome": {
-    lead: "Brave uses Chromium and blocks ads and trackers by default. You can keep most desktop extensions, but **Brave has its own sync system**. If you use Chrome on your phone too, plan to move both browsers together.",
+    lead: "Brave uses Chromium and blocks ads and trackers by default. You can keep most desktop extensions, but **Brave has its own sync system**. You can keep Chrome on your phone. To sync new bookmarks between devices with Brave, use Brave on both.",
     options: {
       brave: {
         fit: "Adjust privacy controls for one site at a time.",
@@ -118,9 +118,9 @@ export const appsGuides: Partial<Record<string, Reading>> = {
     },
     notes: [
       {
-        title: "Bring one Chrome profile across", // i18n-ignore: English editorial edition only.
+        title: "Import from one Chrome profile", // i18n-ignore: English editorial edition only.
         detail:
-          "In Brave’s settings, look for the option to import bookmarks and settings. Choose the Chrome profile you use most. Check a nested bookmark folder, then test your password manager on a familiar site. Chrome passwords may require a separate transfer, so keep your original profile available.",
+          "Open Brave from the Store. Choose Bookmarks → Import Bookmarks and Settings, then select the Chrome profile you use most. Check a nested bookmark folder, then test your password manager on a familiar site. Chrome passwords may require a separate transfer, so keep your original profile available.",
         label: "Brave’s import instructions", // i18n-ignore: English editorial edition only.
         url: "https://support.brave.app/hc/en-us/articles/360019782291-How-do-I-import-or-export-browsing-data",
       },
@@ -134,21 +134,21 @@ export const appsGuides: Partial<Record<string, Reading>> = {
     ],
   },
   finder: {
-    lead: "RustyFiles lets you **browse two folders side by side** and open a ZIP like a folder. That’s handy when you’re checking what went into a delivery. Keep Finder close if you organize projects with saved searches or share files with AirDrop.",
+    lead: "When a client sends a ZIP of photos and you need just one, RustyFiles lets you **open the archive in one pane** and your project folder in the other. Press Space to check the shot, then copy it across.",
     options: {
       rustyfiles: {
         fit: "Check two folders before handing off photos.",
         detail:
-          "Before you send a client a folder of photos, open Compare folders from the menu bar. Compare the delivery with your approved selects. Look for missing images and files that changed after approval, even if the names are identical.",
+          "Enable the **Compare folders** mod and open it from the menu bar. Drop in the approved folder and the delivery folder. It checks subfolders and catches edits even when the filename, size and date still match. If the delivery is a ZIP, extract it first.",
       },
     },
     notes: [
       {
         title: "Using RustyFiles alongside Finder", // i18n-ignore: English editorial edition only.
         detail:
-          "The Agent-Native edition requires an Apple silicon Mac running macOS 26 or later. This edition turns off automatic organization and Ferry, RustyFiles’ nearby sharing feature. Use Finder for AirDrop. You can still use Finder’s tags to group related files across different folders.",
-        label: "Apple’s Finder organization guide", // i18n-ignore: English editorial edition only.
-        url: "https://support.apple.com/guide/mac-help/organize-your-files-in-the-finder-mchle9f0a1b2/mac",
+          "The Store offers RustyFiles 1.3.0 for Apple silicon Macs running macOS 26 or later. The Mac app is in beta. Finder stays your default file manager. Use it for AirDrop and for creating Smart Folders.",
+        label: "RustyFiles in the Store", // i18n-ignore: English editorial edition only.
+        url: "https://github.com/BuilderIO/agent-native/blob/main/mods/rustyfiles/README.md",
       },
     ],
   },
@@ -179,7 +179,7 @@ export const appsGuides: Partial<Record<string, Reading>> = {
     ],
   },
   superhuman: {
-    lead: "If you use Superhuman’s Split Inbox for Gmail, **try Mail’s built-in tabs first**. You can turn labels and saved filters into tabs and archive with the keyboard. Keep Superhuman if you also need Microsoft 365 mail in the same app.",
+    lead: "If you use Superhuman’s Split Inbox for Gmail, **try Agent-Native Mail**. It turns any search into a tab. Keep Superhuman if you also need Microsoft 365 mail in the same app.",
     options: {
       mail: {
         fit: "Organize Gmail with tabs and keyboard shortcuts.",
@@ -191,14 +191,14 @@ export const appsGuides: Partial<Record<string, Reading>> = {
       {
         title: "Which messages should come first?", // i18n-ignore: English editorial edition only.
         detail:
-          "Turn on “Split inbox into tabs” in Mail. Find the same request, newsletter and receipt in both apps. Which tabs or splits contain each one? Archive the newsletter by keyboard in each app and check which message comes next. Try the Priority Inbox mod afterward if you want a different order. Our reader test checked the addresses on a sample invitation only.",
+          "Add a split in Mail for each kind of message you want apart. Find the same request, newsletter and receipt in both apps. Which tabs or splits contain each one? Archive the newsletter by keyboard in each app and check which message comes next. Try the Priority Inbox mod afterward if you want a different order.",
         label: "How Superhuman’s default splits work", // i18n-ignore: English editorial edition only.
         url: "https://help.superhuman.com/hc/en-us/articles/46005619081101-Default-Split-Inbox",
       },
     ],
   },
   gmail: {
-    lead: "Agent-Native Mail gives you another way to work through Gmail. You keep your Google account and address. If you’re looking to move your mailbox away from Google, changing the reading app alone won’t do that.",
+    lead: "Agent-Native Mail works on top of your Gmail account and keeps your address. It shows one account at a time.",
     options: {
       mail: {
         fit: "Keep the conversation beside your reply.",
@@ -217,7 +217,7 @@ export const appsGuides: Partial<Record<string, Reading>> = {
       {
         title: "Where does archived mail go?", // i18n-ignore: English editorial edition only.
         detail:
-          "Our sample invitation showed sender and recipient details. To check archiving with your account, archive a labeled thread in Mail. In Gmail, look for it in All Mail with the label intact and confirm it’s gone from Inbox.",
+          "To check archiving with your account, archive a labeled thread in Mail. In Gmail, look for it in All Mail with the label intact and confirm it’s gone from Inbox.",
         label: "How Gmail handles archived messages", // i18n-ignore: English editorial edition only.
         url: "https://support.google.com/mail/answer/6576?hl=en",
       },
@@ -243,7 +243,7 @@ export const appsGuides: Partial<Record<string, Reading>> = {
     ],
   },
   "google-calendar": {
-    lead: "Agent-Native Calendar connects to Google Calendar. You can try a different scheduling view while your team keeps using Google. If you only need a booking page, check the appointment schedules already available to your account.",
+    lead: "Agent-Native Calendar works on top of Google Calendar and adds booking links. Check which calendars block a booking before you share one.",
     options: {
       calendar: {
         fit: "Plan around a busy week.",
@@ -262,19 +262,20 @@ export const appsGuides: Partial<Record<string, Reading>> = {
       {
         title: "Can guests book over a personal event?", // i18n-ignore: English editorial edition only.
         detail:
-          "Google checks the calendars you select for conflicts. Agent-Native’s booking links check primary Google calendars by default. Before sharing either link, mark a slot busy on a secondary calendar, then open both links as a guest. If the slot still appears, guests could book over it. We tested search with sample events only.",
+          "Both let you choose the calendars that block a booking. Mark a slot busy, then open your link as a guest to check. If the slot still appears, guests could book over it.",
         label: "Google’s conflict settings", // i18n-ignore: English editorial edition only.
         url: "https://support.google.com/calendar/answer/16287054?hl=en",
       },
     ],
   },
   todoist: {
-    lead: "Super Productivity pairs a daily planner with a timer for each task. It’s a good place to find out why a morning of short tasks takes all day. Keep Todoist for recurring deadlines until you’ve checked the next date and reminder. Our trial covered adding tasks only.",
+    lead: "Super Productivity pairs a daily planner with a timer for each task. It’s a good place to find out why a morning of short tasks takes all day. If you plan on a laptop and check tasks on your phone, keep Todoist. The Store edition of Super Productivity saves tasks on this device. Our task-entry trial used Quick Add. The Quick capture example below requires a separate mod.",
     options: {
       "super-productivity": {
         fit: "Compare the time you planned with the time you spent.",
         detail:
-          "Give a task a 20-minute estimate and run its timer while you work. If it takes 35 minutes, make room for that extra time in tomorrow’s plan. Try the Reschedule overdue tasks mod on a missed work session and check that the final deadline stays put.",
+          "Enable the optional Quick capture mod. Open Quick capture in the header and enter the line below, replacing Studio with an existing one-word project name. Check the project, tomorrow’s date, 1 pm and 20 min before pressing Enter. Run the timer while you review the proof and compare the result with your estimate.",
+        example: "Edit proof tomorrow 1pm 20m #Studio",
       },
     },
     notes: [
@@ -286,26 +287,26 @@ export const appsGuides: Partial<Record<string, Reading>> = {
         url: "https://www.todoist.com/help/account-and-billing/security/import-or-export-a-project-as-a-csv-file-in-todoist-YC8YvN",
       },
       {
-        title: "Where will tomorrow’s plan be?", // i18n-ignore: English editorial edition only.
+        title: "How do I keep a backup?", // i18n-ignore: English editorial edition only.
         detail:
-          "Super Productivity stores tasks locally by default. If you normally plan on a laptop and check tasks on a phone, confirm your sync setup shows the same completed task on both devices before relying on it away from home.",
-        label: "Super Productivity’s storage and sync policy", // i18n-ignore: English editorial edition only.
-        url: "https://super-productivity.com/privacy/",
+          "In Super Productivity, open Backup & restore and choose Export Data. Check that the JSON file was saved. Import from File replaces the tasks and settings already on the destination, so back up that device first.",
+        label: "Super Productivity’s backup controls", // i18n-ignore: English editorial edition only.
+        url: "https://github.com/super-productivity/super-productivity/blob/6b023e11b87c2e5087950ac203eea941e4d79ade/src/app/imex/file-imex/file-imex.component.html#L40-L89",
       },
     ],
   },
   pixelmator: {
-    lead: "For a layered portrait, try reopening a copy in PhotoCraft and checking that the text and masks stay editable. Our JPEG resize test in LightCraft didn’t check layers. For a whole shoot of RAW files, start with LightCraft. If you mainly assemble finished images into a layout, try Compositor.",
+    lead: "Keep your original Pixelmator Pro project. Export a PSD copy and open that in PhotoCraft to check the text and masks. Our JPEG resize test in LightCraft didn’t check layers. For a whole shoot of RAW files, start with LightCraft. If you mainly assemble finished images into a layout, try Compositor.",
     options: {
       compositor: {
         fit: "Arrange finished images in layers.",
         detail:
-          "Place a portrait and a background on separate layers. Zoom in to line up the subject, then use the Navigator to check the full composition. Save a second layout and use the Compare edits mod to judge the crop.",
+          "Add a headline above a photo and save the .comp project. Reopen it, double-click the headline and change one word. Use Save As to keep both versions. Export a PNG from each and check that only the new word changed.",
       },
       photocraft: {
         fit: "Retouch a portrait and refine a mask.",
         detail:
-          "Put the cutout over white and then over black. Look around hair and glasses for a bright or dark outline. The Check fringes mod helps with this step. Save and reopen the project to make sure you can still paint on the mask.",
+          "Use Save As and choose PhotoCraft to keep a .pcraft project. Reopen it and paint on the mask again. If the canvas still shows transparent areas after you disable the mask, export a PNG to check the result. Reopening the saved project refreshed our view.",
       },
       lightcraft: {
         fit: "Develop a set of RAW photos.",
@@ -317,9 +318,9 @@ export const appsGuides: Partial<Record<string, Reading>> = {
       {
         title: "Will your layers survive the move?", // i18n-ignore: English editorial edition only.
         detail:
-          "Keep the original Pixelmator project. Export a PSD copy of a file with text, a mask and an adjustment. In the new editor, change a word and paint on the mask. A picture can look exactly right even when the layers you need have been flattened.",
-        label: "Krita’s explanation of PSD compatibility", // i18n-ignore: English editorial edition only.
-        url: "https://docs.krita.org/en/general_concepts/file_formats/file_psd.html",
+          "In Pixelmator Pro, choose File → Export and select Photoshop Document as the format. Save a separate PNG for comparison. In the receiving editor, change a word, paint on a mask and adjust an existing correction. Reopen the project and check all three edits.",
+        label: "Apple’s export instructions for Pixelmator Pro", // i18n-ignore: English editorial edition only.
+        url: "https://support.apple.com/guide/pixelmator-pro/export-photos-videos-and-documents-pixa7f02d291/mac",
       },
     ],
   },
@@ -329,7 +330,7 @@ export const appsGuides: Partial<Record<string, Reading>> = {
       dbeaver: {
         fit: "Check changes across two query results.",
         detail:
-          "Run each statement below separately in SQLite and keep the two result tabs open. With the Compare results mod, check that order 41 changed amount and order 42 stayed the same. Then try your usual query with a stable ID in every row.",
+          "Run the two SQLite queries in separate tabs. With the optional Compare results mod enabled, right-click the first grid, choose Compare results and select the second grid. Choose id as the key. We found one change for order 41, from 12 to 15. Choosing amount instead made the same edit look like a removal and an addition.",
         example:
           "SELECT 41 AS id, 12 AS amount UNION ALL SELECT 42, 8;\nSELECT 41 AS id, 15 AS amount UNION ALL SELECT 42, 8;",
       },

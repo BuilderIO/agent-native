@@ -1,10 +1,25 @@
+import { readFileSync } from "node:fs";
+
 import { expect, it } from "vitest";
 
 import { loader, meta } from "../../routes/apps.alternatives.$slug";
 import { canonicalPathForPath } from "../docs-seo";
+import {
+  benchmarkIndex,
+  benchmarkMethodology,
+  benchmarkMeta,
+} from "./benchmark-pages";
 import { alternatives } from "./store-alternatives-data";
 
 const site = "https://www.agent-native.com";
+
+function expectSocialCard(image: string) {
+  const path = new URL(image).pathname;
+  const bytes = readFileSync(
+    new URL("../../../public" + path, import.meta.url),
+  );
+  expect(bytes.readUInt16BE(0)).toBe(0xffd8);
+}
 
 it("shares the right large card without duplicating the root canonical or Open Graph tags", async () => {
   const titles = new Map<string, string>();
@@ -39,9 +54,17 @@ it("shares the right large card without duplicating the root canonical or Open G
     titles.set(pathname, String(documentTitle.title));
     expect(documentTitle.title).not.toContain("Features and user feedback");
     expect(page.title).not.toContain("and user feedback");
-    const image = site + "/store-preview/social/" + (slug ?? "index") + ".jpg";
+    const image =
+      site + "/store-preview/social/" + (slug ?? "index") + ".jpg?v=2";
+    expectSocialCard(image);
     const canonical = site + canonicalPathForPath(pathname);
     expect(canonical).toBe(site + pathname);
+    expect(head).toContainEqual({
+      tagName: "link",
+      rel: "alternate",
+      type: "text/markdown",
+      href: canonical.slice(0, -1) + ".md",
+    });
     expect(head.some((tag) => "rel" in tag && tag.rel === "canonical")).toBe(
       false,
     );
@@ -71,9 +94,8 @@ it("shares the right large card without duplicating the root canonical or Open G
       "og:image:type": "image/jpeg",
       "og:image:width": "1200",
       "og:image:height": "630",
-      "og:image:alt": expect.stringMatching(
-        slug ? /\S/ : /^PhotoCraft, FigCraft, Excalidraw$/,
-      ),
+      // oracle-change: The new cards lead with the guide title, including the alternatives index.
+      "og:image:alt": page.title,
       "twitter:card": "summary_large_image",
       "twitter:image": image,
       "twitter:image:alt": values.get("og:image:alt"),
@@ -97,17 +119,56 @@ it("shares the right large card without duplicating the root canonical or Open G
     "powerpoint",
     "figma",
     "capcut",
+    // oracle-change: Every English comparison now uses one title pattern.
+    "gmail",
+    "outlook",
+    "onenote",
   ]) {
     expect(titles.get("/apps/alternatives/" + slug + "/")).toMatch(
       /free .+ alternative/i,
     );
   }
-  for (const slug of ["gmail", "outlook", "onenote"]) {
-    expect(titles.get("/apps/alternatives/" + slug + "/")).not.toMatch(
-      /free .*alternative/i,
-    );
-  }
   expect(titles.get("/fr-fr/apps/alternatives/miro/")).toMatch(
     / \| Agent-Native$/,
   );
+});
+
+// oracle-change: Individual studies use the comparison guide cards verified above.
+it("shares distinct cards for the benchmark index and methodology", () => {
+  const images = new Set<string>();
+  for (const page of [benchmarkIndex, benchmarkMethodology]) {
+    const app = page.path.split("/")[2];
+    const meta = benchmarkMeta(page);
+    const tags = meta({
+      loaderData: true,
+      params: { app },
+      matches: [],
+      location: {
+        pathname: page.path,
+        search: "",
+        hash: "",
+        state: null,
+        key: "share",
+      },
+    });
+    const image =
+      site +
+      "/store-preview/social/benchmarks/" +
+      (app || "index") +
+      ".jpg?v=2";
+    expect(
+      tags?.filter((tag) => "property" in tag && tag.property === "og:image"),
+    ).toEqual([{ property: "og:image", content: image }]);
+    expect(tags).toEqual(
+      expect.arrayContaining([
+        { property: "og:image:type", content: "image/jpeg" },
+        { property: "og:image:alt", content: page.title },
+        { name: "twitter:image", content: image },
+        { name: "twitter:card", content: "summary_large_image" },
+      ]),
+    );
+    expectSocialCard(image);
+    images.add(image);
+  }
+  expect(images.size).toBe(2);
 });

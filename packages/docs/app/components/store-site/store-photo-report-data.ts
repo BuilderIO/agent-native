@@ -1,3 +1,4 @@
+import { guideData, sharedEntry } from "./guides/comparisons";
 import { dataDate } from "./store-data-date";
 import { groupReport } from "./store-group-report-data";
 import { relatedFeatures } from "./store-related-features";
@@ -20,6 +21,10 @@ const adjustments =
   "create-manage-layers/create-layer-compositions/non-destructive-editing-techniques.html";
 const fc =
   "https://github.com/storytold/figcraft/blob/7caa0f2a188a0ce83e7d50562dfff50d81705d20";
+const storeEditions = evidenceUrl.replace(
+  "/README.md",
+  "/figcraft/editing/README.md#store-editions",
+);
 const fig = fc + "/README.md";
 const figma = "https://help.figma.com/hc/en-us/articles/";
 const sharing = figma + "360040531773-Share-files-and-prototypes";
@@ -50,11 +55,11 @@ export type Report = {
 
   rows: readonly Feature[];
 };
-export const featureIntros: Partial<Record<string, string>> = {
+const featureIntros: Partial<Record<string, string>> = {
   photoshop:
-    "All three editors cover **layers, masks and curves**. Photoshop pulls ahead for **reusable Smart Objects and batch edits**. If you hand off layered files, check which parts stay editable after saving.",
+    "All three editors let you **blend layers, paint masks and adjust contrast**. The bigger differences show up on the next revision. PhotoCraft can send editable text back to Photoshop, while Compositor turns it into pixels and leaves adjustment layers out of the PSD. If you process a shoot with **Photoshop actions and plug-ins**, check those first. PhotoCraft can run some actions, but it can’t load your Photoshop plug-ins.",
   figma:
-    "FigCraft and Figma support **components and interactive prototypes**. OpenPencil is another option for editing .fig files. FigCraft lets you manage your own design files. Figma makes it easier to **share a library across a team**.",
+    "All three editors let you **reuse components**. For a clickable prototype you can send offline, choose FigCraft. For **live editing and a hosted team library**, choose Figma. The FigCraft and OpenPencil columns cover the Store editions.",
   miro: "For **live workshops**, Miro has the widest range of tools. Excalidraw is a good fit for **sketching together**, while Mermaid keeps **diagrams editable as text**.",
   "vs-code":
     "Every editor here has **Git tools and a terminal**. The bigger differences are in **extensions, debugging and remote work**. Check the tools you rely on before moving a project.",
@@ -75,7 +80,7 @@ const reports: Partial<Record<string, Report>> = {
         "Open a layered PSD",
         "verified",
         "verified",
-        "Photoshop and the standard web version of PhotoCraft opened all 26 PSDs. Of 22 comparable exports, 12 matched exactly and 17 stayed within 8 levels per channel. We excluded three 32-bit files and one artboard with different dimensions.",
+        "Layers can remain editable even when effects look different, especially patterns and color adjustments.",
         samples + "riviera.psd",
         psd,
       ],
@@ -84,7 +89,7 @@ const reports: Partial<Record<string, Report>> = {
         "Layer masks",
         "verified",
         "verified",
-        "Both editors let you hide part of a layer without erasing it. PhotoCraft kept a blank mask when we reopened the PSD. We haven’t checked painted edges.",
+        "Masks let you hide part of a layer without erasing it. In a saved PhotoCraft project you can keep refining the mask while the original image stays intact.",
         photo + "#L119-L125",
         adobe + "create-masks/layer-masks/edit-and-refine-layer-masks.html",
       ],
@@ -93,7 +98,7 @@ const reports: Partial<Record<string, Report>> = {
         "Curves adjustment layers",
         "verified",
         "verified",
-        "PhotoCraft reopened the Curves controls. Photoshop recognized the adjustment layer. We didn’t test custom points.",
+        "A Curves adjustment stayed separate from the image in both editors. We haven’t checked how precisely a custom curve carries over.",
         photo + "#L103-L105",
         adobe +
           "adjust-color/color-corrections/apply-color-adjustments-with-adjustments-panel.html",
@@ -103,7 +108,7 @@ const reports: Partial<Record<string, Report>> = {
         "Editable filters",
         "verified",
         "verified",
-        "We could still adjust Gaussian Blur on a Smart Object after reopening the PSD in PhotoCraft. Photoshop kept the blur enabled at the same radius. We didn’t adjust it there.",
+        "Gaussian Blur stayed adjustable in PhotoCraft. Photoshop recognized the Smart Filter with the same radius.",
         photo,
         adjustments,
       ],
@@ -133,7 +138,7 @@ const reports: Partial<Record<string, Report>> = {
         "Text and masks in saved PSDs",
         "partial",
         "verified",
-        "After replacing a missing font, we could edit the new text layer in Photoshop. Both blank masks stayed linked and enabled. We didn’t test painted edges.",
+        "Text stayed editable in Photoshop, even after replacing a missing font. Blank masks stayed linked and enabled. We haven’t checked whether fine painted edges survive a PSD handoff.",
         photoEditing,
         photoEditing + "#photoshop-handoff",
       ],
@@ -192,10 +197,10 @@ const reports: Partial<Record<string, Report>> = {
       [
         "libraries",
         "Shared libraries",
-        "partial",
+        "missing",
         "verified",
-        "FigCraft’s browser editor published a component but required the desktop app to link a local library. Figma hosts shared libraries on eligible plans.",
-        fc + "/docs/components-parity.md#libraries",
+        "Store FigCraft can’t link a local library or connect to a library server. Figma hosts team libraries on eligible plans.",
+        storeEditions,
         libraries,
       ],
       [
@@ -203,17 +208,17 @@ const reports: Partial<Record<string, Report>> = {
         "Interactive prototypes",
         "verified",
         "verified",
-        "FigCraft can export a standalone HTML prototype. Figma lets you share a link that follows your latest changes.",
-        fig,
+        "FigCraft’s offline HTML export keeps links between screens but drops overlays and transitions. Figma’s prototype link follows your latest changes.",
+        fc + "/docs/prototyping-parity.md?plain=1#L108",
         sharing,
       ],
       [
         "collaboration",
         "Live collaboration",
-        "partial",
+        "missing",
         "verified",
-        "FigCraft’s live sessions are in preview and need a local network or a server. Figma hosts the shared file.",
-        fig,
+        "Figma lets teammates edit the same file together. Store FigCraft can’t host or join a live session.",
+        storeEditions,
         sharing,
       ],
       [
@@ -252,17 +257,27 @@ export type FeatureGrid = {
     id: string;
     name: string;
     values: Status[];
-    note: string;
+    /** Left out when the marks say it all. */
+    note?: string | undefined;
     sources: string[];
     mod?: string;
     tested?: number[];
   }[];
 };
-export function featureReport(slug: string): FeatureGrid | undefined {
+export function featureIntro(slug: string) {
+  return guideData(slug)?.gridIntro ?? sharedEntry(featureIntros, slug);
+}
+
+export function featureReport(
+  slug: string,
+  editor?: string,
+): FeatureGrid | undefined {
+  const own = guideData(slug);
+  if (own) return own.grid;
   const editing =
     slug === "photoshop"
       ? ["masks", "curves", "smart-filters", "history"]
-      : ["layout", "components", "libraries", "inspection"];
+      : ["layout", "components", "inspection"];
   const pair = reports[slug];
   if (!pair) return groupReport(slug);
   return {
@@ -279,7 +294,12 @@ export function featureReport(slug: string): FeatureGrid | undefined {
         id,
         name,
         values: [left, right, support],
-        note: note + " " + extra,
+        note:
+          editor === "photocraft"
+            ? note
+            : editor === "compositor"
+              ? extra
+              : note + " " + extra,
         sources:
           id === "open-psd"
             ? ["psd-import", "psd-import", "psd-import/compositor"].map((dir) =>
@@ -324,10 +344,11 @@ export function featureReportMarkdown(
   report = featureReport(slug),
 ) {
   if (!report) return [];
+  const introduction = featureIntro(slug);
   return [
     "## " + reportCopy.heading,
     "",
-    ...(featureIntros[slug] ? [featureIntros[slug], ""] : []),
+    ...(introduction ? [introduction, ""] : []),
     evidenceNote,
     "",
     "[How we verify features](" + evidenceUrl + "#feature-checks)",
@@ -358,8 +379,7 @@ export function featureReportMarkdown(
           );
         }),
         "",
-        note,
-        "",
+        ...(note ? [note, ""] : []),
       ],
     ),
     reportCopy.date,

@@ -1,13 +1,7 @@
-import diagrams from "../../../public/store-preview/samples/diagram-export.json";
 import desktop from "../../../scripts/store-evidence/editors/edit/desktop.json";
-import oss from "../../../scripts/store-evidence/editors/edit/oss.json";
 import visible from "../../../scripts/store-evidence/editors/m2/medians.json";
 import launches from "../../../scripts/store-evidence/editors/readable/trials.json";
 import saves from "../../../scripts/store-evidence/editors/save/results.json";
-import exportsData from "../../../scripts/store-evidence/figexports/chart-input.json";
-import decoder from "../../../scripts/store-evidence/psd-import/compositor/results.json";
-import large from "../../../scripts/store-evidence/psd-import/large.json";
-import workflow from "../../../scripts/store-evidence/psd-import/workflow/summary.json";
 import type { Trial } from "./store-fieldwork";
 
 // Keep the measured component or mod in the label when it differs from the app.
@@ -22,14 +16,28 @@ const scopedRuns: Record<string, string> = {
   "Agent-Native Calendar": "Agent-Native Calendar · search component",
 };
 
+const milliseconds = new Intl.NumberFormat("en-US", {
+  maximumFractionDigits: 2,
+  useGrouping: false,
+});
+const seconds = new Intl.NumberFormat("en-US", {
+  minimumFractionDigits: 2,
+  maximumFractionDigits: 2,
+  useGrouping: false,
+});
+
+export function formatMilliseconds(ms: number) {
+  return milliseconds.format(Number(ms.toPrecision(15))) + " ms";
+}
+
+export function formatDuration(ms: number) {
+  return ms >= 1000
+    ? seconds.format(Number((ms / 1000).toPrecision(15))) + " s"
+    : formatMilliseconds(ms);
+}
+
 function reading(task: string, ms: number) {
-  return {
-    task,
-    time:
-      ms >= 1000
-        ? (ms / 1000).toFixed(2) + " s"
-        : Number(ms.toFixed(2)) + " ms",
-  };
+  return { task, time: formatDuration(ms) };
 }
 
 export function validSeries({
@@ -44,6 +52,15 @@ export function validSeries({
     ms.every((t) => Number.isFinite(t) && t > 0) &&
     (attempts === undefined ||
       (Number.isInteger(attempts) && attempts >= ms.length))
+  );
+}
+
+/** Combines task ratios so no single task decides the score. */
+export function geometricMean(ratios: readonly number[]) {
+  if (!ratios.length || ratios.some((ratio) => !(ratio > 0)))
+    throw new Error("Invalid task ratio");
+  return Math.exp(
+    ratios.reduce((sum, ratio) => sum + Math.log(ratio), 0) / ratios.length,
   );
 }
 
@@ -72,9 +89,6 @@ export function performanceReading(
 ): { task: string; time: string } | undefined {
   // An editor can appear in several guides with different tests.
   if (trial) {
-    const local = trial.local?.runs.find((run) => run.app === name);
-    if (trial.local && local && validSeries(local))
-      return median(trial.local.task, local.ms);
     const run =
       trial.runs.find((r) => r.app === name) ??
       trial.runs.find((r) => r.app === scopedRuns[name]);
@@ -92,116 +106,67 @@ export function performanceReading(
     return median(label, sample.ms);
   }
 
-  if (name === "Compositor")
-    return median(
-      "PSD decoder only",
-      decoder.results
-        .filter((file) => file.outcome === "ok")
-        .map((file) => file.median_ms),
-    );
-  if (name === "PhotoCraft" || name === "Photoshop") {
-    const edit =
-      name === "PhotoCraft" ? workflow.photocraft : workflow.photoshop;
-    return reading("Complete edit", edit.medianMs);
-  }
-  const svg = exportsData.series.find(
-    (r) => r.app === name && r.format === "SVG",
-  );
-  if (svg) return reading("SVG export", svg.medianMs);
-  const editors: Partial<Record<string, number>> = {
-    "VS Code": saves.medians.VS,
-    "VS Code (OSS)": saves.medians.OSS,
-    Zed: saves.medians.Zed,
-    CodeEdit: saves.medians.CodeEdit,
-    Lapce: saves.medians.Lapce,
-  };
-  const elapsed = editors[name];
-  if (typeof elapsed === "number") return reading("Edit and save", elapsed);
-  if (name === "Excalidraw" || name === "Mermaid Live Editor") {
-    const tool = name === "Excalidraw" ? name : "Mermaid";
-    const first = diagrams.tests.find((test) => test.mode === "first");
-    if (first)
-      return median(
-        "First SVG export from text",
-        first.runs
-          .filter((r) => r.tool === tool && r.valid && !r.warmup)
-          .map((r) => r.ms),
-      );
-  }
   return undefined;
 }
 
-function largeEditorTask({ medians }: typeof desktop | typeof oss) {
-  const row = medians.find((item) => item.MiB === 50);
+// Separate two-app study. Only the four-way launch and edit trials feed studyRatio.
+export const textNavigation = {
+  title: "Finding text and jumping to a line", // i18n-ignore: English research article.
+  summary: // i18n-ignore: English research article.
+    "We used the same 20,001-line text file in VS Code 1.106.2 and Zed 0.174.6 on an M2 Pro. Zed reached the search match first in three of four pairs. VS Code reached line 16,001 first in three of four. Only four of 24 pairs passed the resource checks. The times include paced typing and screen capture. We left this two-editor test out of the grade.",
+  names: ["VS Code", "Zed"],
+  rows: [
+    {
+      label: "Find a unique match", // i18n-ignore: English study task.
+      values: [
+        medianMs([272.901, 289.895, 272.88, 263.998]),
+        medianMs([273.187, 273.91, 261.506, 259.297]),
+      ],
+    },
+    {
+      label: "Go to line 16,001", // i18n-ignore: English study task.
+      values: [
+        medianMs([378.581, 387.676, 389.617, 394.699]),
+        medianMs([456.638, 385.137, 393.856, 431.501]),
+      ],
+    },
+  ],
+  source: "fieldwork/dev/README.md#plain-text-navigation",
+  link: "Plain-text trials",
+};
+
+export const editorLaunchNote =
+  "We score the upper end of each launch range. Holding edit times fixed, other times within those ranges could put Lapce or Zed at B instead of A and CodeEdit at C instead of D. VS Code stays at D."; // i18n-ignore: English research article.
+
+export const desktopEditors = (
+  ["VS Code", "Lapce", "CodeEdit", "Zed"] as const
+).map((name) => {
+  const key = name === "VS Code" ? "VS" : name;
+  const runs = launches[name];
+  if (runs.length !== 8) throw new Error("Expected eight measured launches");
+  return {
+    name,
+    edit: visible[key],
+    save: saves.medians[key],
+    low: medianMs(runs.map((run) => run.low)),
+    high: medianMs(runs.map((run) => run.high)),
+  };
+});
+
+export const extensionHeading = "VS Code extension commands"; // i18n-ignore: English research article.
+
+export function largeEditorTask() {
+  const row = desktop.medians.find((item) => item.MiB === 50);
   if (!row) throw new Error("Missing 50 MiB editor task");
   return row;
 }
 
-export const largeEditorTasks = [
-  largeEditorTask(desktop),
-  largeEditorTask(oss),
-] as const;
-
-// These studies predate the fieldwork format. Use only workloads with the same
-// endpoint for every member of the cohort. Each task has at least three runs.
+// Only the four desktop editors share the launch and visible edit tests.
 export function studyRatio(name: string) {
-  const exports = exportsData.series.filter((s) => s.app === name);
-  if (exports.length) {
-    const formats = ["SVG", "PDF", "PNG", "JPEG"];
-    const ratios = formats.map((format) => {
-      const group = exportsData.series.filter((s) => s.format === format);
-      const current = group.find((s) => s.app === name);
-      if (
-        !current ||
-        group.length !== 3 ||
-        group.some((s) => s.samplesMs.length < 3)
-      )
-        throw new Error("Incomplete frame exports for " + format);
-      return current.medianMs / Math.min(...group.map((s) => s.medianMs));
-    });
-    return medianMs(ratios);
-  }
-  if (name === "PhotoCraft" || name === "Photoshop") {
-    const times = name === "PhotoCraft" ? large.photocraft : large.photoshop;
-    // Opening and inversion have different redraw endpoints. Both export
-    // timers run from save confirmation to a local file on disk.
-    return medianMs(
-      (["pngMs", "jpegMs"] as const).map(
-        (key) =>
-          times[key] / Math.min(large.photocraft[key], large.photoshop[key]),
-      ),
-    );
-  }
-  if (name === "VS Code (OSS)") {
-    const [vs, server] = largeEditorTasks;
-    return medianMs([
-      ...(["openMs", "insertMs"] as const).map((key) => {
-        return server[key] / Math.min(vs[key], server[key]);
-      }),
-      visible.OSS / Math.min(visible.VS, visible.OSS),
-      saves.medians.OSS / Math.min(saves.medians.VS, saves.medians.OSS),
-    ]);
-  }
-  const editor = name === "VS Code" ? "VS" : name;
-  if (
-    editor === "VS" ||
-    editor === "Lapce" ||
-    editor === "CodeEdit" ||
-    editor === "Zed"
-  ) {
-    const first = Math.min(
-      visible.VS,
-      visible.Lapce,
-      visible.CodeEdit,
-      visible.Zed,
-    );
-    const upper = (runs: typeof launches.Zed) =>
-      medianMs(runs.map((r) => r.high));
-    const launch = upper(launches[editor === "VS" ? "VS Code" : editor]);
-    return medianMs([
-      visible[editor] / first,
-      launch / Math.min(...Object.values(launches).map(upper)),
-    ]);
-  }
-  return null;
+  const editor = desktopEditors.find((item) => item.name === name);
+  if (!editor) return null;
+  return medianMs([
+    editor.edit / Math.min(...desktopEditors.map((item) => item.edit)),
+    editor.high / Math.min(...desktopEditors.map((item) => item.high)),
+  ]);
 }

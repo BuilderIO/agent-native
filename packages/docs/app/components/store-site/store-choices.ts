@@ -12,6 +12,8 @@ export type EditorChoice = {
   sources: readonly { label: string; url: string }[];
 };
 
+export const photoshopTitle = "Best free Photoshop alternatives in 2027"; // i18n-ignore: English editorial edition only.
+
 const choices: Partial<Record<string, EditorChoice>> = {
   ...creativeChoices,
   ...documentChoices,
@@ -21,8 +23,8 @@ const choices: Partial<Record<string, EditorChoice>> = {
       width: 1560,
       height: 1020,
     },
-    title: "PhotoCraft vs. Photoshop", // i18n-ignore: English editorial edition only.
-    lead: "PhotoCraft is a free, open-source alternative to Photoshop. It opened **all 26 PSDs**. Of 22 comparable exports, **12 matched exactly** and five more were within 8 levels per color channel. For an editable handoff, check fonts and Smart Objects before you switch.",
+    title: photoshopTitle, // i18n-ignore: English editorial edition only.
+    lead: "What would you miss if you gave up Photoshop? We compared two free, open-source editors, **PhotoCraft** and **Compositor**, with **Adobe Photoshop** to see how they handle the work behind a finished image, from the first color correction to a last-minute client revision.",
     prompt:
       "When I export a JPEG, warn me if I’ve left a layer named Proof visible.",
     columns: ["PhotoCraft", "Photoshop"],
@@ -101,7 +103,7 @@ const choices: Partial<Record<string, EditorChoice>> = {
       ],
       [
         "Sharing the result",
-        "Start an **end-to-end encrypted session** on excalidraw.com. For a project README, export an SVG with the drawing embedded so you can edit it again.",
+        "Choose **Export to Link** for a fixed copy. Send a new link after revisions. Start a live session when everyone should edit together.",
         "**Share a read-only link** when you want people to explore a large board without moving objects. Keep a .tldr copy for a separate version.",
       ],
       [

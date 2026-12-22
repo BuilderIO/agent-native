@@ -101,7 +101,11 @@ import {
 } from "../credentials/index.js";
 import { getDbExec, isTransientDatabaseError } from "../db/client.js";
 import { retainRequestDbPoolScope } from "../db/request-pool-context.js";
-import { readDatabaseRequestTelemetry } from "../db/request-telemetry.js";
+import {
+  readDatabaseRequestTelemetry,
+  takeDatabaseCallSites,
+  trackDatabaseCallSites,
+} from "../db/request-telemetry.js";
 import { extensionIdFromPathname } from "../extensions/path.js";
 import {
   describeAttachmentBytesVerdict,
@@ -1477,6 +1481,7 @@ export interface ActionEntry {
   eagerInputStreaming?: boolean;
   /** See `emptyListsEraseNothing` in `defineAction`. */
   emptyListsEraseNothing?: boolean;
+  nullPaddingSafeEmptyFields?: readonly string[];
   publicAgent?: import("../action.js").PublicAgentActionConfig;
   readOnly?: boolean;
   userTurn?: import("../action.js").ActionUserTurn;
@@ -15189,6 +15194,7 @@ export function createProductionAgentHandler(
       ? snapshotAgentRunTrackingSource()
       : undefined;
     const setupT0 = Date.now();
+    trackDatabaseCallSites();
     const setupMarks: Record<string, number> = {};
     const setupDb: string[] = [];
     const setupMark = (k: string) => {
@@ -19027,8 +19033,14 @@ export function createProductionAgentHandler(
       firstRequestPayloadDetail;
     // Only slow setups are logged: the reported delay is seconds, and the
     // marks show which step owns it.
+    const setupCallSites = takeDatabaseCallSites(30);
     if (Date.now() - setupT0 >= 1_000) {
-      console.warn(`[agent-chat] slow run setup runId=${runId} ${setupDetail}`);
+      console.warn(
+        `[agent-chat] slow run setup runId=${runId} ${setupDetail}` +
+          (setupCallSites?.length
+            ? ` db_callers[${setupCallSites.join(" ")}]`
+            : ""),
+      );
     }
 
     const isSynchronousSelfChainContinuation =

@@ -10,9 +10,11 @@ On December 20, 2026, we ran tldraw 5.7.0 and Excalidraw 6917251 on an Apple M2 
 | Export control                                    |   91.4 |      118.1 |
 | Warm reload                                       |  260.7 |      148.1 |
 
-tldraw finished the whole export first in six of six pairs. The median paired lead was 192.6 ms. Excalidraw took less time after the final button appeared in every pair. Its export dialog already showed a preview. Timing just the final click would have reversed the result.
+tldraw finished the whole export first in six of six pairs. The median paired lead was 192.6 ms. Excalidraw took less time after the final button appeared in every pair. Its export dialog already showed a preview. Starting the timer when the final button became visible would have reversed the result.
 
-Excalidraw finished first in all six [warm reload pairs](reload.csv), with a median paired lead of 113.0 ms. Both editors restored all 96 rectangles offline with the exact same IDs and positions. The CSV includes two static controls per editor per pair. The median difference between the editors’ control averages was 1.35 ms in Excalidraw’s favor.
+Excalidraw finished first in all six [warm reload pairs](reload.csv), with a median paired lead of 113.0 ms. After reloading offline, each editor restored all 96 rectangles with the IDs and positions recorded in that editor before the reload. The CSV includes two static controls per editor per pair. The median difference between the editors’ control averages was 1.35 ms in Excalidraw’s favor.
+
+The CSVs preserve the timings and output dimensions. They omit the exported images and individual shape records, so the timing data alone can’t reproduce the visual and identity checks.
 
 ## Repeat the comparison
 
@@ -29,3 +31,13 @@ The PNGs differed in padding and stroke style. Excalidraw rendered about 5.5% mo
 We also timed drawing from the first rectangle shortcut through verifying all 96 positions in a captured frame. Replaying the inputs on a static screenshot took about 99% as long. The driver accounted for too much time to distinguish drawing speed. The [export CSV](paired.csv) retains those measurements and controls.
 
 The screenshots come from the [December 19 five-object check](../db/README.md) on an Apple M4 Max in Chromium 159. Both editors restored three labels and two arrows after a refresh. That check timed drawing and verified the reload afterward. Its timings are excluded here.
+
+## Diagram navigation
+
+We excluded this study from the [performance grade](../../README.md#reading-the-alternatives-scorecards). Miro showed a public template preview, and the fitted diagrams differed in size. We could verify the movement in each view but could not establish that all three editors rendered the same workload.
+
+On December 20, 2026, a shared M5 Pro ran [Miro’s public flowchart](https://miro.com/templates/simple-flowchart/) (118c4bfb8e9e63cb), [Excalidraw](https://excalidraw.com/) (6917251) and [Mermaid Live Editor](https://mermaid.live/edit) (13.0.0) in Chromium 156.0.8078.4. The [individual measurements](navigation.json) use milliseconds for times and pixels for widths.
+
+We moved the fitted diagram down 120 pixels and restored the view with Alt+1, Shift+1 or Reset view respectively. Six rounds covered every editor order after six excluded warmup actions. All 36 actions reached their final bounds exactly. The timer allowed a one-pixel tolerance for settling. Requiring exact edges changes Miro’s animated restore median from 107.11 to 123.8 ms. The other medians were unchanged.
+
+Separately, we timed a single zoom step in each direction from pointer press to stable rendered bounds, alternating forward and reverse editor order across six rounds. Miro increased width from 406 to 671 pixels, Excalidraw from 417 to 474 and Mermaid from 393 to 431. Zooming out restored the original sizes. Different scale changes and animations prevent a like-for-like comparison.

@@ -1,0 +1,87 @@
+{
+  "word": [
+    {
+      "app": "Microsoft Word",
+      "tasks": [
+        {
+          "task": "Save the edited DOCX",
+          "attempts": 10,
+          "ms": [555.228417, 561.822583, 559.133458, 491.2325]
+        },
+        {
+          "task": "Select all seven paragraphs",
+          "attempts": 12,
+          "ms": [307.429166, 302.900333, 295.725292, 289.631292]
+        },
+        {
+          "task": "Clear the selection",
+          "attempts": 12,
+          "ms": [297.194, 298.666041, 303.357916, 294.82575]
+        }
+      ]
+    },
+    {
+      "app": "WordCraft",
+      "tasks": [
+        {
+          "task": "Save the edited DOCX",
+          "attempts": 10,
+          "ms": [236.845542, 257.960125, 237.922209, 239.364042]
+        },
+        {
+          "task": "Select all seven paragraphs",
+          "attempts": 12,
+          "ms": [328.695541, 319.639209, 328.529125, 322.82675]
+        },
+        {
+          "task": "Clear the selection",
+          "attempts": 12,
+          "ms": [329.433541, 323.856792, 315.372667, 315.791875]
+        }
+      ]
+    }
+  ],
+  "docs": [
+    {
+      "app": "Google Docs",
+      "tasks": [
+        {
+          "task": "Jump to the last entry",
+          "attempts": 7,
+          "ms": [
+            647.989416, 615.783917, 507.454541, 639.440375, 634.194958,
+            502.134083
+          ]
+        },
+        {
+          "task": "Return to the title",
+          "attempts": 7,
+          "ms": [
+            619.877375, 619.6355, 619.466875, 474.683458, 630.1455, 624.824542
+          ]
+        }
+      ]
+    },
+    {
+      "app": "WordCraft",
+      "tasks": [
+        {
+          "task": "Jump to the last entry",
+          "attempts": 7,
+          "ms": [
+            317.454625, 326.865292, 327.461417, 326.329167, 326.780042,
+            324.357125
+          ]
+        },
+        {
+          "task": "Return to the title",
+          "attempts": 7,
+          "ms": [
+            318.030542, 313.971166, 318.946042, 321.962875, 322.702625,
+            321.320167
+          ]
+        }
+      ]
+    }
+  ]
+}

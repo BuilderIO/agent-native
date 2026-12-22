@@ -1932,4 +1932,66 @@ test("app and mod command checks its bundled target, installs, runs and reopens 
     "original\n",
   );
   assert.equal(run("fixture").commit, first.commit);
+
+  const clone = join(home, "my clone");
+  git(home, "clone", "-q", join(home, "fixture.git"), clone);
+  const select = ["--repo", clone];
+  assert.match(run("fixture", select, 2).error, /matching GitHub/);
+  git(
+    clone,
+    "remote",
+    "add",
+    "upstream",
+    "https://github.com/example/fixture.git",
+  );
+  assert.equal(run("fixture", [...select, "--plan"]).root, clone);
+  assert.equal(run("fixture", ["--plan"]).root, first.root);
+  const dirtyPackage = JSON.stringify({ scripts: { dev: "uncommitted" } });
+  writeFileSync(join(clone, "package.json"), dirtyPackage);
+  const custom = run("fixture", select);
+  assert.equal(custom.root, clone);
+  assert.equal(readFileSync(join(home, "ran"), "utf8"), custom.cwd);
+  assert.equal(readFileSync(join(custom.cwd, "item.txt"), "utf8"), "custom\n");
+  assert.equal(readFileSync(join(clone, "package.json"), "utf8"), dirtyPackage);
+  assert.equal(
+    run("fixture", ["--dir", join(home, ".agent-native/apps")]).root,
+    first.root,
+  );
+  assert.equal(run("fixture").cwd, custom.cwd);
+  git(clone, "remote", "remove", "upstream");
+  assert.match(run("fixture", [], 3).error, /Saved Fixture checkout/);
+  renameSync(clone, join(home, "moved"));
+  assert.match(run("fixture", ["--plan"], 3).error, /--repo/);
+});
+
+test("PhotoCraft waits for a successful Cargo build and opens the reported executable", (t) => {
+  if (process.platform === "win32") return t.skip("Uses a POSIX Cargo fixture");
+  const { home, env, call, repo, base } = setup(t);
+  git(home, "clone", "-q", "--bare", repo, "photocraft.git");
+  env.GIT_CONFIG_VALUE_0 = "https://github.com/storytold/";
+  const app = call(["install", "storytold/photocraft@" + base]);
+  const cargo = join(home, "cargo");
+  const binary = join(home, "PhotoCraft binary");
+  env.PATH = home + ":" + env.PATH;
+  writeFileSync(binary, '#!/bin/sh\npwd > "$HOME/ran"\n', { mode: 0o755 });
+  const artifact = JSON.stringify({
+    reason: "compiler-artifact",
+    target: { name: "photocraft", kind: ["bin"] },
+    executable: binary,
+  });
+  writeFileSync(
+    cargo,
+    `#!/bin/sh
+[ "$*" = "build --release --locked -p photocraft --message-format=json-render-diagnostics" ] || exit 2
+echo '${artifact}'
+exit "$BUILD_STATUS"
+`,
+    { mode: 0o755 },
+  );
+  env.BUILD_STATUS = "1";
+  assert.match(call(["open", "photocraft"], 1).error, /failed to build/);
+  assert.equal(existsSync(join(home, "ran")), false);
+  env.BUILD_STATUS = "0";
+  assert.equal(call(["open", "photocraft", "--foreground"]).state, "closed");
+  assert.equal(readFileSync(join(home, "ran"), "utf8").trim(), app.root);
 });

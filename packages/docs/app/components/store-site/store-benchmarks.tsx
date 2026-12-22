@@ -2,13 +2,10 @@ import { useState } from "react";
 import { Link } from "react-router";
 
 import { GridInner, PageSection } from "../website-redesign/page-grid";
-import {
-  benchmarkIndex,
-  benchmarkMethodology,
-  benchmarkPath,
-} from "./benchmark-pages";
-import { fileResult } from "./store-benchmark-compatibility";
+import { benchmarkIndex, benchmarkMethodology } from "./benchmark-pages";
+import { alternatives, alternativesPath } from "./store-alternatives-data";
 import { Ranking, type RankingRows } from "./store-benchmark-ranking";
+import { guideScore } from "./store-file-results";
 import { StoreDisclaimer } from "./store-parts";
 import { useStorePath } from "./store-site-flag";
 type CategoryId = "all" | "creative" | "editors" | "office" | "data";
@@ -19,7 +16,6 @@ const copy = {
   methodology: "How we score apps",
   resources: "Further reading",
   guides: "All comparison guides",
-  coding: "OpenCode vs. T3 Code",
   methods: "Test files and scoring criteria",
   filterCategoryGroup: "Filter benchmarks by category",
   catAll: "All",
@@ -36,6 +32,10 @@ const categoryOptions: { id: CategoryId; textKey: keyof typeof copy }[] = [
   { id: "data", textKey: "catData" },
 ];
 
+const guides = [...alternatives].sort((a, b) =>
+  a.name.localeCompare(b.name, "en"),
+);
+
 const pillBase =
   "cursor-pointer border-b-2 border-transparent py-2 text-sm font-medium text-[var(--b-text-secondary)] hover:text-[var(--b-text-primary)] aria-pressed:border-current aria-pressed:text-[var(--b-text-primary)]";
 
@@ -44,7 +44,7 @@ export function StoreBenchmarks({ rows }: { rows: RankingRows }) {
   const [category, setCategory] = useState<CategoryId>("all");
   const ranked = rows
     .filter((r) => category === "all" || category === r.category)
-    .map((row) => ({ ...row, compatibility: fileResult(row.app) }));
+    .map(guideScore);
   return (
     <div className="builder-brand-tokens font-[family-name:var(--b-font-sans)] text-[var(--b-text-primary)]">
       <PageSection gridLines="edges" className="overflow-clip!">
@@ -86,13 +86,30 @@ export function StoreBenchmarks({ rows }: { rows: RankingRows }) {
           <section className="border-t border-[var(--b-border-subtle)] pt-6">
             <h2 className="m-0 text-xl font-medium">{copy.resources}</h2>
             <nav className="mt-4 flex flex-wrap gap-x-6 gap-y-3 text-sm [&_a]:underline! [&_a]:underline-offset-4">
-              <Link to={path("/apps/alternatives/")}>{copy.guides}</Link>
               <Link to={path(benchmarkMethodology.path) + "#evidence"}>
                 {copy.methods}
               </Link>
-              {(category === "all" || category === "editors") && (
-                <Link to={path(benchmarkPath("t3-code"))}>{copy.coding}</Link>
-              )}
+            </nav>
+          </section>
+          <section className="border-t border-[var(--b-border-subtle)] pt-6">
+            <h2 className="m-0 text-xl font-medium">
+              <Link to={path(alternativesPath)} className="hover:underline">
+                {copy.guides}
+              </Link>
+            </h2>
+            <nav
+              aria-label={copy.guides}
+              className="mt-5 columns-2 gap-x-6 text-sm sm:columns-3 lg:columns-4"
+            >
+              {guides.map((guide) => (
+                <Link
+                  key={guide.slug}
+                  to={path(guide.path)}
+                  className="block break-inside-avoid py-2 [overflow-wrap:anywhere] hover:underline"
+                >
+                  {guide.name}
+                </Link>
+              ))}
             </nav>
           </section>
           <StoreDisclaimer />

@@ -1,3 +1,10 @@
+export const gradeColors: Record<string, string> = {
+  A: "text-emerald-300 light:text-emerald-800",
+  B: "text-emerald-300 light:text-emerald-800",
+  C: "text-amber-300 light:text-amber-800",
+  D: "text-rose-300 light:text-rose-800",
+};
+
 export const display = (v: number | null) =>
   v === null ? "—" : v.toFixed(1).replace(/\.0$/, "");
 
@@ -9,20 +16,13 @@ export function letterGrade(value: number) {
 export function Grade({
   value,
   large = false,
-  grade,
 }: {
   value: number | null;
   large?: boolean;
-  grade?: string | undefined;
 }) {
   if (value === null) return null;
-  const letter = grade ?? letterGrade(value);
-  const tone =
-    letter === "A" || letter === "B"
-      ? "text-emerald-300 light:text-emerald-800"
-      : letter === "C"
-        ? "text-amber-200 light:text-amber-800"
-        : "text-rose-300 light:text-rose-800";
+  const letter = letterGrade(value);
+  const tone = gradeColors[letter] ?? gradeColors.D;
   return (
     <span
       className={

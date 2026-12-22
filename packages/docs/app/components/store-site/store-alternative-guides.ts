@@ -45,7 +45,7 @@ const guides: Partial<Record<string, Reading>> = {
   ...appsGuides,
   ...artsGuides,
   arc: {
-    lead: "Zen can import Spaces and pinned tabs directly from an Arc profile on Mac or Windows. If all you have is Arc Data Export.md, you can rebuild your sidebar one Space at a time. Both routes work without mods.",
+    lead: "Zen can import Spaces and pinned tabs directly from an Arc profile on Mac or Windows. If all you have is Arc Data Export.md, you can rebuild your sidebar one Space at a time. Arc for Mac and Windows stopped working on December 22, 2026, so keep it installed until your tabs are safe.",
     options: {
       zen: {
         fit: "Bring your Arc Spaces into a Firefox-based browser with vertical tabs.",
@@ -57,21 +57,21 @@ const guides: Partial<Record<string, Reading>> = {
       {
         title: "Save a copy of your sidebar", // i18n-ignore: English editorial edition only.
         detail:
-          "Arc set December 22, 2026 as its shutdown date. If Arc still opens, go to Settings → Advanced → Export Data. Keep Arc Data Export.md private. On Mac, save your Easels separately under Window → View Library → Easels → Export All Easels. Arc can’t export Boosts.",
-        label: "Arc’s export instructions", // i18n-ignore: English editorial edition only.
-        url: "https://resources.arc.net/hc/en-us/articles/25583851606039-How-Do-I-Export-My-Data-from-Arc",
+          "Arc for Mac and Windows stopped working on December 22, 2026, and every Arc account was deactivated. Its maker says the app still opens to a signed-out screen where you can export your data as a list of links. Do that before you remove Arc, and keep the file private. We haven’t tested the export since the shutdown.",
+        label: "What Arc’s maker says still works", // i18n-ignore: English editorial edition only.
+        url: "https://arc.net/",
       },
       {
         title: "Import from the original computer", // i18n-ignore: English editorial edition only.
         detail:
-          "Search Zen’s settings for “Import Data” and choose Arc. Pick a profile if prompted, then select “Spaces and pinned tabs” to bring over your sidebar. Look for your Favorites in Zen’s Essentials. Check one folder against your saved links before removing Arc.",
+          "On Mac, open Settings → General → Import Data in Zen and choose Arc. Select a profile or All profiles, then choose Spaces and pinned tabs. Check Essentials for Favorites and look for overflow among the pins. Split views arrive as separate tabs. Compare nested folders with your saved links before removing Arc. We haven’t tested this import since Arc shut down.",
         label: "How Zen imports Arc profiles", // i18n-ignore: English editorial edition only.
         url: "https://github.com/zen-browser/desktop/blob/1.26b/src/zen/migration/ZenProfileMigrators.sys.mjs#L89-L96",
       },
       {
         title: "If you only have the Markdown file", // i18n-ignore: English editorial edition only.
         detail:
-          "The Markdown export is a list of links. Open Arc Data Export.md in a text editor. For each Space you want to keep, create a workspace in Zen’s sidebar. Open the links you use daily and pin those tabs. For a folder of reference links, open them together, select the tabs, right-click and choose “Bookmark Tabs…” to save them as a group.",
+          "Zen’s sidebar importer needs the local Arc profile. If you have only a list of links, open Arc Data Export.md in a text editor. For each Space you want to keep, create a workspace in Zen’s sidebar. Open the links you use daily and pin those tabs. For a folder of reference links, open them together, select the tabs, right-click and choose “Bookmark Tabs…” to save them as a group.",
         label: "Bookmark a group of tabs in Zen", // i18n-ignore: English editorial edition only.
         url: "https://docs.zen-browser.app/user-manual/bookmarks",
       },
@@ -90,7 +90,7 @@ const guides: Partial<Record<string, Reading>> = {
       "We’d pick **Immich for a private archive**. Phone uploads require your own server. For **hands-off backup**, we’d keep Google Photos.",
     perspective: {
       heading: "Sharing photos with family", // i18n-ignore: English editorial edition only.
-      text: "A private archive is useful even if everyone still shares pictures in Google Photos. When Robert Triggs wrote about his move to Immich, he still used Google Photos for quick edits and sharing. **Try one shared album first** and see whether everyone can contribute without asking you for help.", // i18n-ignore: English editorial edition only.
+      text: "A private archive is useful even if everyone still shares pictures in Google Photos. When Robert Triggs wrote about his move to Immich, he still used Google Photos for quick edits and sharing. **Try a small local album first.** Check dates, play a video and compare the album with the original.", // i18n-ignore: English editorial edition only.
       source: {
         label: "Robert Triggs on moving his library to Immich", // i18n-ignore: English editorial edition only.
         url: "https://www.androidauthority.com/google-photos-vs-immich-3628122/",
@@ -101,13 +101,18 @@ const guides: Partial<Record<string, Reading>> = {
       rows: [
         [
           "Photo storage",
-          "Your own computer or server",
+          "A private library on this Linux x64 computer",
           "Cloud storage tied to your Google account",
         ],
         [
           "Phone backup",
-          "Connect the Immich mobile app to your own server",
+          "Phone backup requires a separate Immich server that your phone can reach",
           "Turn on backup in the Google Photos app",
+        ],
+        [
+          "Move a Google Photos album",
+          "Extract the Takeout archives. Upload the media and recreate the album by hand. Keep the JSON files with the originals.",
+          "Use Google Takeout to export the photos and save every ZIP.",
         ],
         [
           "Maintenance",
@@ -125,10 +130,17 @@ const guides: Partial<Record<string, Reading>> = {
       immich: {
         fit: "Browse photos and videos stored on your computer.",
         detail:
-          "The local library in Agent-Native runs on Linux computers (x64). It’s a good place to browse a collection you already have. For new pictures to arrive automatically, connect the Immich phone app to your own server.",
+          "The Store library runs on Linux x64 with Docker. Upload copies of photos and videos to browse them locally. Keep the originals and a separate backup.",
       },
     },
     notes: [
+      {
+        title: "Which dates will carry over?", // i18n-ignore: English editorial edition only.
+        detail:
+          "A photo can contain its original capture time while Google saves additional details in a separate JSON file. Immich’s regular uploader won’t apply those JSON files. Check a few edited dates before moving the rest.",
+        label: "Google’s export instructions", // i18n-ignore: English editorial edition only.
+        url: "https://support.google.com/accounts/answer/3024190?hl=en",
+      },
       {
         title: "Already organized in folders?", // i18n-ignore: English editorial edition only.
         detail:
@@ -202,7 +214,7 @@ const guides: Partial<Record<string, Reading>> = {
     ],
   },
   capcut: {
-    lead: "FilmCraft is a free, open-source video editor with precise control over zooms. **Check your delivery format first.** Our screen recording exported as MOV, but all three H.264 MP4 attempts failed in the stock web build.",
+    lead: "FilmCraft is a free, open-source video editor with precise control over zooms. We changed a caption without disturbing the zooms in a screen recording. **CapCut can caption speech automatically** if you don’t already have a subtitle file.",
     takeaway:
       "Pick **FilmCraft for control over the timeline**. If you trim clips, add automatic captions and post from your phone, **CapCut keeps that workflow on your phone**.",
     perspective: {
@@ -260,9 +272,9 @@ const guides: Partial<Record<string, Reading>> = {
       {
         title: "Can you export for free?", // i18n-ignore: English editorial edition only.
         detail:
-          "Yes. We exported a MOV without paying or signing in. We saw no watermark on the MP4 we made with a modified build. If you need MP4, try a short export in your version before editing the full video.",
-        label: "FilmCraft source and license", // i18n-ignore: English editorial edition only.
-        url: "https://github.com/storytold/filmcraft",
+          "Yes. We exported MP4 and MOV files from FilmCraft 0.21.1 for Mac without signing in or paying. Our earlier test of the original web release produced MOV files but failed to export MP4. We haven’t tested the packaged Store download.",
+        label: "FilmCraft caption and export checks", // i18n-ignore: English editorial edition only.
+        url: "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/media/README.md#filmcraft-0211",
       },
     ],
   },
@@ -309,14 +321,14 @@ const tables: Partial<Record<string, Reading["comparison"]>> = {
       ],
       [
         "Starting point",
-        "Portrait and background layers",
-        "A layered PSD",
+        "An 8-bit RGB PSD. Check the conversion report for layers turned into pixels.",
+        "A layered PSD exported from Pixelmator Pro.",
         "A folder of RAW files",
       ],
       [
         "Check before switching",
-        "Can you move the elements separately?",
-        "Can you still paint on the mask?",
+        "Reopen the .comp file and double-click the text. Check the words on the canvas, since the layer name can be out of date.",
+        "Reopen the .pcraft file and paint another stroke on the mask. Disable the mask and check the exported PNG.",
         "Does the exported color match your reference?",
       ],
     ],

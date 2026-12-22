@@ -1,5 +1,50 @@
 # @agent-native/dispatch
 
+## 0.43.25
+
+### Patch Changes
+
+- cd65324: Classify explicit Builder credit-limit failures as `quota_exhausted` in model-call metrics and run-error telemetry.
+- 8919994: Retry the Dispatch workspace-app registry and the workspace apps gateway when a cold upstream answers 502/503/504 or drops the connection, so app previews stop failing with 503 while Dispatch boots. Server-rendered app entry routes now redirect to the app's configured `homePath` instead of `/home`, and a composer notice's dismiss button stays on the message's line.
+- 81c35f5: Report a target app that does not expose `create_embed_session` as a typed 424 `embed_session_tool_unavailable` error instead of an unhandled 500. Only the locally refused, never-sent call is mapped; other embed errors are unchanged.
+- eaa37d9: Launching an app from the chat-home Apps grid with no chat open now opens the app as the main surface instead of leaving the empty new-chat screen. With a chat already open, the app still opens beside it.
+- 2f1c6d6: Polish Dispatch identity, members and Usage surfaces:
+  - A sign-in through the identity authority replaces an email-derived placeholder name with the display name the authority sends, so profiles and member lists show "Dave Buster" instead of a raw email.
+  - Avatar initials share one helper that reads names by word ("Dave Buster" → "DB") and an email's local part without its `+tag` or domain.
+  - App roles can declare `orgAdminsHaveAccess`; Dispatch does, so an unassigned org owner or admin reads "Full access" instead of "Not assigned" in the members list, and the server policy comes from the same flag.
+  - The Dispatch sidebar Usage button opens Settings › Usage, the same page as the account menu. Credit amounts on the Admin › Metrics chart axis stay on one line ("0 credits", not "0credits").
+  - The Builder credit panel on Settings › Usage shows its skeleton only while the balance is loading, and a failed read shows Retry at once instead of a skeleton through three retries.
+  - New app describes access in plain words ("All saved keys", "2 keys and 1 resource pack") instead of "all keys · no resources", and its access step scrolls as one panel within the viewport instead of clipping resource cards.
+  - A Builder-managed Dispatch workspace's account menu no longer offers Create organization.
+
+- 7eb2f2c: Give workspace apps named Chat and Docs their standard distinct icons and colors in the Dispatch app switcher even when their app IDs are custom.
+- b96afaa: Keep loaded Community apps visible when a catalog refresh fails.
+- Release all public npm packages with a patch version bump.
+- Updated dependencies [8919994]
+- Updated dependencies [e8ad119]
+- Updated dependencies [2f1c6d6]
+- Updated dependencies [7940973]
+- Updated dependencies
+- Updated dependencies [e55c7e2]
+- Updated dependencies [46ccf5e]
+  - @agent-native/toolkit@0.246.0
+  - @agent-native/agentkit@0.246.0
+  - @agent-native/design-system@0.246.0
+
+## 0.43.24
+
+### Patch Changes
+
+- b0d61be: Return the images an app action produces, such as Clips recording frames, from Dispatch's `call_app_action` as real image blocks. They used to arrive as base64 text inside one text block, so Claude Desktop and other connector clients could not see the screen. The `an` skill now names `get-recording-frames` for looking at a recording.
+- ffe3767: Fix chat submissions rejected when an app was selected from the Dispatch mention picker.
+- Release all public npm packages with a patch version bump.
+- Updated dependencies [8ad294b]
+- Updated dependencies
+- Updated dependencies [2f3314a]
+  - @agent-native/agentkit@0.245.5
+  - @agent-native/design-system@0.245.5
+  - @agent-native/toolkit@0.245.5
+
 ## 0.43.23
 
 ### Patch Changes
@@ -1840,72 +1885,5 @@
 - Updated dependencies [116c315]
 - Updated dependencies
   - @agent-native/toolkit@0.20.3
-
-## 0.38.0
-
-### Minor Changes
-
-- 99e1584: Expose the opt-in labs flag for the Connect Apps surface.
-
-### Patch Changes
-
-- bd9b451: Infer a root home route for workspace apps that do not define a `/home` route, and keep local and autonomous app discovery aligned with the deployed registry.
-- Release all public npm packages with a patch version bump.
-- c9cb7de: Remove retired Macros app references from dispatch and toolkit surfaces.
-- Updated dependencies
-- Updated dependencies [c9cb7de]
-  - @agent-native/toolkit@0.20.2
-
-## 0.37.0
-
-### Minor Changes
-
-- 0d80d8d: Support multiple app roles per organization member, invitation role pre-assignment, and organization-admin-editable app permission mappings.
-
-  The additive migration drops only the prior unique index on `(org_id, app_id, LOWER(email))` and replaces it with one including `role`; it does not change or delete assignment rows.
-
-  The new array-based client fields are additive for this minor release: `role`, `myRole`, and the deprecated `useSetAppMemberRole` adapter remain available while callers migrate to `roles`, `myRoles`, and `useSetAppMemberRoles`.
-
-### Patch Changes
-
-- bd46fc2: Fix the "Import an agent" pickers offering files the import cannot read. The
-  "Choose folder" input never received `webkitdirectory`, because the effect that
-  set it ran before Radix mounted the tab panel and left the ref null, so the
-  button opened an unfiltered multi-file picker instead of a folder picker. The
-  attribute is now set declaratively. "Choose file" also accepted any file the
-  user selected past the `accept` hint and pasted the decoded bytes into the
-  definition field; it now rejects unsupported files. Both pickers and
-  `normalizeAgentPack` share one list of importable extensions, and skipped
-  folder files are summarized instead of listed one per line.
-- c509af1: Treat an agent pack response that is missing its `files` array as unreadable
-  instead of spreading it during render. The throw escaped to the router error
-  boundary and replaced the whole page with "Something went wrong", so the Agent
-  pack dialog could never report the failure. The dialog now stays open and says
-  the pack could not be read, and an empty pack is still distinct from an
-  unreadable one.
-- 09bcc96: Give a tool that stops on a missing integration something to click. `connectRequiredResult()` from `@agent-native/core/shared` is the shared shape a gated tool spreads into its own result, and chat renders a Connect control by matching that shape rather than by knowing the tool's name, so a newly gated tool gets the affordance without an allow-list entry.
-
-  Dispatch app creation was the reported case: every Builder authorization failure collapsed into the transient `builder-error` reason ("try again in a moment") even when the real cause was a disconnected Builder account, so the agent narrated a dead end and the `builder-not-connected` Connect control that the create-app popover and `NewWorkspaceAppFlow` already implement could never render. `startWorkspaceAppCreation` (and `remix-workspace-template` through it) now classifies a missing Builder connection as `builder-not-connected` with a connect action attached, and keeps an unreadable credential store as its own retryable `credential-store-unavailable` reason.
-
-  Because the renderer matches by shape, a card can arrive from an MCP server or a remote A2A agent, so the contract only accepts a root-relative path or an absolute http(s) URL as a connect target and drops anything else before it reaches an `href`.
-
-  A Builder API call that comes back 401 now raises a `builder_not_connected` contract error instead of a plain one, so a credential revoked upstream also reaches the Connect action rather than retry prose. A 403 stays an ordinary error, since Builder also returns it for a Space membership problem where reconnecting is the wrong advice.
-
-  The blocker card asks for a reconnect rather than showing a Connected badge, because Builder can revoke a credential upstream without that landing in the local connection status.
-
-- a57a72b: Bound Neon Drizzle transaction acquisition and keep hosted workspace registry authorization failures visible instead of silently falling back to an incomplete local app list.
-- Release all public npm packages with a patch version bump.
-- 1233458: Use beta Dispatch SSO for Google sign-in from immutable Netlify deploy previews.
-- 5b75762: Support passing validated file and URL attachments to Builder workspace app creation runs.
-- Updated dependencies [9f08f5d]
-- Updated dependencies [cd40555]
-- Updated dependencies [1f43d89]
-- Updated dependencies [25dc407]
-- Updated dependencies [e32e1d5]
-- Updated dependencies
-- Updated dependencies [657bba1]
-- Updated dependencies [25dc407]
-- Updated dependencies [6ba23d3]
-  - @agent-native/toolkit@0.20.1
 
 For the full list of releases, see the [changelog archive](./changelog/archive/CHANGELOG.md).

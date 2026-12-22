@@ -2,7 +2,7 @@
 export const documentChoices = {
   word: {
     title: "WordCraft vs Microsoft Word", // i18n-ignore: English editorial edition only.
-    lead: "WordCraft is a free, open-source alternative to Microsoft Word for writing reports and sending them as PDFs. If three people need to edit one live document, or a client needs every tracked change back in Word, keep that file in Word.",
+    lead: "Use WordCraft to write reports, review comments and send a finished PDF. If three people need to edit one live document, or a client needs every tracked change back in Word, keep that file in Word.",
     prompt:
       "Before I send a draft, list unresolved comments and jump to each one when I click it.",
     columns: ["WordCraft", "Microsoft Word"],
@@ -67,17 +67,17 @@ export const documentChoices = {
       ],
       [
         "Working with scans",
-        "Recognize text **adds a searchable layer** over the image. OCR Verify flags uncertain words for correction. The bundled models in 0.23.2 are limited to unaccented Latin letters.",
+        "Use **Searchable Image (Exact)** to search a scan while keeping its appearance. Check names and numbers yourself. The built-in engine can miss accents and doesn’t flag uncertain words.",
         "Open a scan in Edit. Acrobat recognizes the words so you can **edit the text on the page**. Check names and numbers against the original.",
       ],
       [
         "Removing private details",
-        "PdfCraft includes redaction and sanitizing tools. On a scan, **check both the image and searchable text** to make sure the detail is gone.",
+        "PdfCraft removes the words you mark but **can delete a photo behind them**. Its report doesn’t mention the missing photo, so compare each page with the original.",
         "Mark text or images for redaction, then **apply and save a separate copy**. Use sanitization to remove hidden information such as metadata.",
       ],
       [
         "Signing with a certificate",
-        "Basic digital signatures are supported. PdfCraft 0.23.2 **can’t use a timestamp server** or check online whether a certificate was revoked.",
+        "Fill & Sign places a visible signature on the page. PdfCraft 0.23.2 **can’t request a trusted timestamp**.",
         "**Configure a trusted timestamp server** if the recipient needs independent evidence of when you signed. Without one, Acrobat can use the computer’s clock.",
       ],
     ],
@@ -92,6 +92,10 @@ export const documentChoices = {
       {
         label: "PdfCraft 0.23.2 tools and limitations", // i18n-ignore: English editorial edition only.
         url: "https://github.com/storytold/pdfcraft/blob/1955e5635f37405e001a086eb00f06762d3296a7/README.md",
+      },
+      {
+        label: "What each OCR output saves", // i18n-ignore: English editorial edition only.
+        url: "https://github.com/storytold/pdfcraft/blob/1955e5635f37405e001a086eb00f06762d3296a7/crates/ui-egui/src/workflows/ocr_verify/screen.rs#L212-L216",
       },
       {
         label: "PdfCraft’s OCR and signature limitations", // i18n-ignore: English editorial edition only.

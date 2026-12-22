@@ -117,6 +117,7 @@ time from the command menu (Cmd+K → "What's new").
 
 ### Fixed
 
+- Owners can ask the agent to remove a stale local-folder workspace after unlinking it, deleting its cached pages and source metadata from Content without deleting files on disk.
 - Working copies an agent opens in Agent-Native Desktop now stay on that computer, show only their own files, and close with a notice when their folder is removed.
 
 ## 2026-12-01
