@@ -57,7 +57,7 @@ export const acrobat: OriginalGuide = {
       kind: "images",
       id: "redacting-a-page-with-a-photo",
       heading: "What disappears when you redact a page?",
-      body: "In our test, PdfCraft took a word off every page instead of just covering it. **But if the word sits on top of a photo, the whole photo goes too**, without a warning. Acrobat removed the same word and kept the photo, though it also took a little neighboring text on two other pages. Color scans are at risk in PdfCraft as well, because the page is one big picture. In both files the word was still in bookmark titles and in hidden picture descriptions. PdfCraft’s cleanup command didn’t clear those descriptions, and we had switched Acrobat’s cleanup off. Don’t rely on PdfCraft for anything truly sensitive.",
+      body: "In our test, PdfCraft took a word off every page instead of just covering it. **But if the word sits on top of a photo, the whole photo goes too**, without a warning. Acrobat removed the same word and kept the photo, though it also took a little neighboring text on two other pages. Color scans are at risk in PdfCraft as well, because the page is one big picture. With Acrobat’s hidden-information cleanup off, both files still had the word in bookmark titles and hidden picture descriptions, and PdfCraft’s cleanup command didn’t clear the descriptions either. With Acrobat’s cleanup on, as it normally is, the word was gone everywhere we looked. But 155 of the 200 pages became pictures with no selectable text, and we saw no warning first. Don’t rely on PdfCraft for anything truly sensitive.",
       images: [
         {
           label: "Original page",

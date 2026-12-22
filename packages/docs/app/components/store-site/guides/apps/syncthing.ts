@@ -7,6 +7,8 @@ export const syncthing: AppGuide = {
   path: "/apps/reviews/syncthing/",
   title: "Syncthing review 2027: Can it replace Dropbox?",
   description:
+    "Syncthing suits people who want their own devices kept in step, with no account and no storage bill. Keep Dropbox if you send clients links.",
+  intro:
     "What if your files could follow you everywhere without a subscription, an account or a stranger’s server? Syncthing does that well, as long as one of your devices stays awake. It asks more of you on the first day, and it won’t give you a link to send a client.",
   edition: "Tested December 2026 · Syncthing 2.2 · Mac",
   choice: "A free, open-source way to keep your own devices in step",
