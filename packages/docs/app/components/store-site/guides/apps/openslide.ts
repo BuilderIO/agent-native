@@ -7,7 +7,7 @@ export const openslide: AppGuide = {
   path: "/apps/reviews/openslide/",
   title: "Open Slide review: can AI build your slides in 2027?",
   description:
-    "Open Slide is a free slide maker where your own AI agent writes the deck and you adjust it by hand. How it compares with PowerPoint, and what happens when a colleague needs the file.",
+    "Open Slide suits people who use Claude Code or Codex and start decks from scratch. Keep PowerPoint if you work in other people’s decks or edit as a team.",
   edition: "Tested December 2026 · Open Slide 2.6.0 · Apple silicon Mac",
   choice: "A free slide maker built around your AI agent",
   reason:

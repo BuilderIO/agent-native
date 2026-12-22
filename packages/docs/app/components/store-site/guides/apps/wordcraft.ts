@@ -7,7 +7,7 @@ export const wordcraft: AppGuide = {
   path: "/apps/reviews/wordcraft/",
   title: "WordCraft review: Can it replace Microsoft Word or Google Docs?",
   description:
-    "WordCraft gives you Word’s familiar layout for free on Mac, Windows and Linux. Here’s how it handles real Word files, comments, tables and long documents, and who should wait.",
+    "WordCraft suits people who write ordinary documents on their own. Keep Microsoft Word if you run macros or if colleagues edit alongside you.",
   edition:
     "Reviewed December 2026 · WordCraft 0.21.0 on a Mac · With reports, contracts and published Word files",
   choice: "A free word processor that looks and works like Word",

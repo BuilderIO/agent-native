@@ -7,7 +7,7 @@ export const appflowy: AppGuide = {
   path: "/apps/reviews/appflowy/",
   title: "AppFlowy review: can you have Notion without the cloud?",
   description:
-    "AppFlowy is a free, open-source app that works much like Notion and keeps your pages on your own computer. See what moves across from Notion, and what goes wrong.",
+    "AppFlowy suits people who like how Notion works but want their notes on their own computer. Keep Notion if other people depend on your workspace.",
   edition:
     "Tested December 2026 · AppFlowy 0.15.3 on a Mac, without an account (also runs on Windows, Linux, iPhone, iPad, Android and in a browser)",
   choice: "A free, open-source workspace much like Notion",

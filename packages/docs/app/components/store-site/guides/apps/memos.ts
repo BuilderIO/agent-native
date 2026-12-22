@@ -7,7 +7,7 @@ export const memos: AppGuide = {
   path: "/apps/reviews/memos/",
   title: "Memos review: can a private feed replace Apple Notes in 2027?",
   description:
-    "Memos is a free stream of notes that lives on your own machine. See how it handles search, shared lists, long notes and getting everything back out.",
+    "Memos suits people who write many short notes and want them on their own machine. Keep Apple Notes if you scan paper, write by hand or share lists.",
   edition:
     "Tested December 2026 · Memos 26.11.3 · Any browser, from a computer or server you run",
   choice: "A free, open-source stream of quick notes",
@@ -67,7 +67,7 @@ export const memos: AppGuide = {
   takeaway:
     "**Switch to Memos if you write many short notes, want them on your own machine and don’t mind looking after it.** Stay with Apple Notes if you share lists with family, scan paper, write by hand or want notes on an iPhone with nothing to set up.",
   feedback:
-    "Memos has no overall grade yet, because its speed hasn’t been measured. There isn’t enough feedback in any one place to grade that either. Most of what we read comes from its public list of bug reports, where people go when something breaks.",
+    "Memos has no overall grade yet, because its speed hasn’t been measured. There isn’t enough feedback to grade that either. Most of what we read comes from its public list of bug reports, where people go when something breaks.",
   original: "apple-notes",
   studies: {},
   stories: [

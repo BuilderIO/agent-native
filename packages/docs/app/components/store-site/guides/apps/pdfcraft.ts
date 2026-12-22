@@ -7,7 +7,7 @@ export const pdfcraft: AppGuide = {
   path: "/apps/reviews/pdfcraft/",
   title: "PdfCraft review: can you cancel Acrobat in 2027?",
   description:
-    "PdfCraft is a free, open-source PDF editor that looks a lot like Adobe Acrobat. We edited, filled in, rearranged and redacted real PDFs to see what you’d give up by switching.",
+    "PdfCraft suits people who read, combine, rearrange and fill in PDFs. Keep Acrobat if you redact, rewrite PDFs or turn them into Word files.",
   edition: "Tested December 2026 · PdfCraft 0.23.2 · Apple silicon Mac",
   choice: "A free PDF editor that feels like Acrobat",
   reason:

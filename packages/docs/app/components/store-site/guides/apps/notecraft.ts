@@ -7,7 +7,7 @@ export const notecraft: AppGuide = {
   path: "/apps/reviews/notecraft/",
   title: "NoteCraft review: can it replace OneNote?",
   description:
-    "NoteCraft is a free, open-source app that looks like OneNote, opens OneNote notebooks and keeps your notes as ordinary files. See what works and what doesn’t yet.",
+    "NoteCraft suits people who like OneNote’s pages but want their notes on their own computer. Keep OneNote if you write by hand or need notes on your phone.",
   edition:
     "Tested December 2026 · NoteCraft 0.0.42 on a Mac (also runs on Windows and Linux, with an Android test version)",
   choice: "A free, open-source notebook much like OneNote",

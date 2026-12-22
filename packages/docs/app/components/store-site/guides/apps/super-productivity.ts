@@ -7,7 +7,7 @@ export const superProductivity: AppGuide = {
   path: "/apps/reviews/super-productivity/",
   title: "Super Productivity review: does Todoist know how long your day is?",
   description:
-    "Super Productivity is a free to-do list with a timer and a daily plan. See how it compares with Todoist for typing in tasks, planning a week and syncing.",
+    "Super Productivity suits people who overfill their days or track their time. Keep Todoist if you add most tasks from your phone or share lists.",
   edition:
     "Tested December 2026 · Super Productivity 20.4.0 in a browser (also runs on Mac, Windows, Linux, iPhone, iPad and Android)",
   choice: "A free, open-source to-do list with a timer",
