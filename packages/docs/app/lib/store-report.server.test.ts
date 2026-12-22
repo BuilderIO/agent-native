@@ -47,12 +47,12 @@ it("counts each alternative separately and locates the original on either side o
       (row) => row.id === "dwg-editing",
     )?.values,
   ).toEqual(["verified", "missing"]);
-  // oracle-change: The Store LightCraft picker excludes catalogs. EffectCraft can import a subset of After Effects projects.
+  // oracle-change: The checked Lightroom guide counts what each app leaves behind, and neither moves a whole catalog. EffectCraft can import a subset of After Effects projects.
   expect(
     storeFieldwork("en-US", "lightroom")?.grid?.rows.find(
-      (row) => row.id === "classic-catalog-migration",
+      (row) => row.id === "move-a-classic-catalog",
     )?.values,
-  ).toEqual(["verified", "missing"]);
+  ).toEqual(["partial", "partial"]);
   expect(
     storeFieldwork("en-US", "after-effects")?.grid?.rows.find(
       (row) => row.id === "open-aep-projects",

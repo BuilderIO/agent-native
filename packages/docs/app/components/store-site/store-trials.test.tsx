@@ -27,29 +27,12 @@ it.each([
   ).toBeGreaterThan(0);
 });
 
-it("leaves the old exercise off a guide with its own page file", () => {
+it.each([
   // oracle-change: The checked Acrobat guide replaced the scan exercise and its two practice PDFs.
-  const { container } = render(<StoreTrial slug="acrobat" />);
+  "acrobat",
+  // oracle-change: The checked Lightroom guide replaced the two-photo comparison.
+  "lightroom",
+])("leaves the old exercise off the %s guide", (slug) => {
+  const { container } = render(<StoreTrial slug={slug} />);
   expect(container.innerHTML).toBe("");
 });
-
-it.each(["lightroom"])(
-  "shows a concrete %s exercise with its own product capture",
-  (slug) => {
-    render(<StoreTrial slug={slug} />);
-    const src = screen.getByRole("img").getAttribute("src");
-    // oracle-change: The exercise now uses a guest capture and both original photos.
-    expect(src).toBe("/store-preview/samples/lightcraft-compare.png");
-    for (const frame of ["Upright shot", "Angled shot"]) {
-      const link = screen.getByRole("link", { name: new RegExp(frame) });
-      expect(link.hasAttribute("download")).toBe(true);
-      const file = readFileSync(
-        resolve("public", "." + link.getAttribute("href")),
-      );
-      expect(file.readUInt16BE(0)).toBe(0xffd8);
-    }
-    expect(readFileSync(resolve("public", "." + src)).length).toBeGreaterThan(
-      0,
-    );
-  },
-);

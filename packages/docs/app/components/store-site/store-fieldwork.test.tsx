@@ -473,7 +473,6 @@ it.each([
   // oracle-change: The checked Manus guide has no timing section at all, which is tested below.
   "google-photos",
   "capcut",
-  "lightroom",
   "tinypng",
 ])("keeps %s checks without publishing an ineligible timing", (slug) => {
   const data = storeFieldwork("en-US", slug);
@@ -499,6 +498,7 @@ it.each([
   "acrobat",
   "amplitude",
   "apple-notes",
+  "lightroom",
   "notion",
   "onenote",
   "pitch",
