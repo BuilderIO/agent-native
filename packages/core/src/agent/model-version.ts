@@ -28,6 +28,9 @@ const GROQ_MODEL_ALIASES: Record<string, string> = {
   "llama-3.1-8b-instant": "openai/gpt-oss-20b",
   "llama3-8b-8192": "openai/gpt-oss-20b",
 };
+const BUILDER_RETIRED_MODEL_ALIASES: Record<string, string> = {
+  "deepseek-v4-pro": BUILDER_MODEL_CONFIG.defaultModel,
+};
 const MODEL_ALIAS_TABLES: readonly Readonly<Record<string, string>>[] = [
   BUILDER_MODEL_ALIASES,
   OPENAI_MODEL_ALIASES,
@@ -39,6 +42,7 @@ const MODEL_ALIAS_TABLES: readonly Readonly<Record<string, string>>[] = [
 const PROVIDER_MODEL_ALIAS_TABLES: Readonly<
   Record<string, Readonly<Record<string, string>>>
 > = {
+  builder: BUILDER_RETIRED_MODEL_ALIASES,
   groq: GROQ_MODEL_ALIASES,
 };
 const MODEL_DISPLAY_NAMES: Record<string, string> = {
