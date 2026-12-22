@@ -3189,12 +3189,12 @@ export default function RecordRoute() {
   const openRecoveredCopy = useCallback(
     async (recordingId: string): Promise<boolean> => {
       const startSession = startSessionRef.current;
-      if (uiStateRef.current !== "idle") return false;
+      const canRecover = () =>
+        uiStateRef.current === "idle" &&
+        startSessionRef.current === startSession;
+      if (!canRecover()) return false;
       const status = await holdLocalCopy(recordingId);
-      if (
-        uiStateRef.current !== "idle" ||
-        startSessionRef.current !== startSession
-      ) {
+      if (!canRecover()) {
         if (ownsLocalCopy(recordingId)) releaseLocalCopy();
         return false;
       }
