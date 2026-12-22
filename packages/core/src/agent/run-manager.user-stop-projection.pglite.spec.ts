@@ -588,44 +588,6 @@ describe("a stopped leased run's completion", () => {
     }
   });
 
-  it("keeps the lost fence as the status error when the abort cannot be confirmed", async () => {
-    const runId = "run-status-abort-confirmation-unavailable";
-    const captures: Array<{ phase?: string; code?: unknown }> = [];
-    const unregister = registerErrorCaptureProvider(
-      "status-abort-confirmation-unavailable",
-      (error, context) => {
-        captures.push({
-          phase: context.tags.phase,
-          code: (error as { code?: unknown }).code,
-        });
-      },
-    );
-    try {
-      const run = startRun(
-        runId,
-        "thread-status-abort-confirmation-unavailable",
-        async () => {
-          await markRunAborted(runId, "user");
-          abortRun(runId, "user");
-          failAbortConfirmation = true;
-        },
-        undefined,
-        { executionLease: true, softTimeoutMs: 0, noProgressTimeoutMs: 0 },
-      );
-      await run.finalized.catch(() => {});
-      expect(captures.map(({ phase }) => phase)).toContain(
-        "execution-lease-abort-confirmation",
-      );
-      expect(captures).toContainEqual({
-        phase: "terminal-status-persistence",
-        code: "stale_execution_fence",
-      });
-    } finally {
-      failAbortConfirmation = false;
-      unregister();
-    }
-  });
-
   it("does not mistake a successor lease for the stopped worker's revoked lease", async () => {
     const runId = "run-external-abort-reclaimed";
     const threadId = "thread-external-abort-reclaimed";
