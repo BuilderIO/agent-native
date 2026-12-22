@@ -22,7 +22,7 @@ const rule = "border-t border-[var(--b-border-subtle)]";
 const sourceLink = "underline! underline-offset-4";
 
 /** One person's exact words with a link to the post. */
-export function Quote({ quote }: { quote: Omit<ReviewQuote, "kind"> }) {
+export function Quote({ quote }: { quote: ReviewQuote }) {
   return (
     <blockquote
       className={"m-0 border-0 p-0 leading-relaxed text-pretty " + muted}

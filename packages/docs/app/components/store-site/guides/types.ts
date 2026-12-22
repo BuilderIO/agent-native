@@ -185,17 +185,11 @@ export type ReviewQuote = {
   source: string;
   url: string;
 };
-type UnsortedQuote = Omit<ReviewQuote, "kind">;
 
 /** One app's written review on an alternatives page. */
 export type AppReviewText = Verdict & {
   /** The first one leads and the rest open below it. Leave out when nobody has said anything useful yet. */
   quotes?: ReviewQuote[];
-  /** Replaced by `quotes`. Goes away once the Excel guide has moved. */
-  quote?: UnsortedQuote;
-  more?: { like: UnsortedQuote[]; dislike: UnsortedQuote[] };
-  /** One short fact under the grades, such as when a new app first came out. */
-  note?: string;
   /** The original’s button. Other apps already have one. */
   link?: [label: string, url: string];
   /** Questions about this app only. */

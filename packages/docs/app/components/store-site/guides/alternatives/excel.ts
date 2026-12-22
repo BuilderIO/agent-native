@@ -161,7 +161,6 @@ export const excelAlternatives: AlternativesGuide = {
       review: {
         intro:
           "Open GridCraft and **your hands already know where to go**, because the tabs, ribbon and formula bar sit where Excel puts them. It’s only months old, though, so keep a backup of anything that matters.",
-        note: "New: first released October 2026",
         good: [
           "**It goes well past the basics.** PivotTables, Flash Fill and Forecast Sheet are all here.",
           "**Your files still open in Excel.** Excel opened the workbooks we saved without a repair message, and their formulas kept working. The exceptions people report are pictures placed inside cells and some PivotTables. Excel had to repair those workbooks or couldn’t open them, and one person lost every picture.",
@@ -391,7 +390,6 @@ export const excelAlternatives: AlternativesGuide = {
       review: {
         intro:
           "The ribbon in GenOffice Sheets is close to Excel’s, so **you won’t hunt for much**, and an AI agent sits beside the sheet. It’s only months old, so keep a backup.",
-        note: "New: first released August 2026",
         good: [
           "**Files that go back to Excel are its strong point.** Designed templates saved with its command-line tool, which works without opening the app, looked the same there afterwards, though Excel asked to repair one of the other workbooks we saved. We haven’t tested saving from its own window, so check your first few.",
           "**It leaves macros in the file.** It can’t run them, but its command-line tool kept them when we saved.",
