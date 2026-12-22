@@ -257,7 +257,7 @@ export function FeatureReport({
                     >
                       {href ? (
                         <a
-                          className="inline-flex underline-offset-4 hover:underline"
+                          className="inline-flex align-middle underline-offset-4 hover:underline"
                           href={href}
                         >
                           {label}
