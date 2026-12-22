@@ -284,6 +284,28 @@ describe("classifyAgentEvent", () => {
       ]);
     });
 
+    it("does not advance the cursor past a discarded message", () => {
+      const thread = settledLocally();
+      expect(
+        reduceAgentEvent(
+          thread,
+          event(3, {
+            type: "message.created",
+            message: { id: "late", role: "assistant", parts: [] },
+          }),
+        ),
+      ).toBe(thread);
+    });
+
+    it("rejects a matching terminal status after a missing event", () => {
+      expect(() =>
+        reduceAgentEvent(
+          settledLocally(),
+          event(4, { type: "run.status", status: "cancelled" }),
+        ),
+      ).toThrow(/must be contiguous; expected 3 after 2, received 4/u);
+    });
+
     it("still rejects a terminal follow-up after a missing event", () => {
       expect(() =>
         reduceAgentEvent(settledLocally(), event(4, { type: "run.cancelled" })),
