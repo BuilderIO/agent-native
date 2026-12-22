@@ -2676,79 +2676,84 @@ describe("Neon foreground statement budgets", () => {
     expect(client.release).toHaveBeenCalledWith(undefined);
   });
 
-  it("restores a transaction timeout when cancellation prevents statement dispatch", async () => {
-    vi.stubEnv("NETLIFY", "true");
-    const controller = new AbortController();
-    const query = vi.fn(async (sql: string) => {
-      if (sql.includes("current_setting('statement_timeout')")) {
-        controller.abort();
-        return {
-          rows: [{ previous: "0", previous_ms: "0" }],
-          rowCount: 1,
-        };
-      }
-      return { rows: [], rowCount: 0 };
-    });
-    const client = { query, release: vi.fn() };
-    const pool = {
-      connect: vi.fn(async () => client),
-      end: vi.fn(async () => {}),
-      on: vi.fn(),
-    };
-    const Pool = vi.fn(function MockPool() {
-      return pool;
-    });
-    vi.doMock("@neondatabase/serverless", () => ({
-      Pool,
-      neon: vi.fn(),
-      neonConfig: {},
-    }));
+  it.each([0, 300])(
+    "restores the timeout after cancellation during a %i ms setup",
+    async (setupMs) => {
+      vi.useFakeTimers({ toFake: ["Date"] });
+      vi.stubEnv("NETLIFY", "true");
+      const controller = new AbortController();
+      const query = vi.fn(async (sql: string) => {
+        if (sql.includes("current_setting('statement_timeout')")) {
+          vi.advanceTimersByTime(setupMs);
+          controller.abort();
+          return {
+            rows: [{ previous: "0", previous_ms: "0" }],
+            rowCount: 1,
+          };
+        }
+        return { rows: [], rowCount: 0 };
+      });
+      const client = { query, release: vi.fn() };
+      const pool = {
+        connect: vi.fn(async () => client),
+        end: vi.fn(async () => {}),
+        on: vi.fn(),
+      };
+      const Pool = vi.fn(function MockPool() {
+        return pool;
+      });
+      vi.doMock("@neondatabase/serverless", () => ({
+        Pool,
+        neon: vi.fn(),
+        neonConfig: {},
+      }));
 
-    const [{ createDbExec }, { actionExecutionStorage }] = await Promise.all([
-      import("./client.js"),
-      import("../action-frame.js"),
-    ]);
-    const exec = await createDbExec({
-      url: "postgresql://user:pass@ep-test.us-east-1.aws.neon.tech/db",
-    });
-    const frame: ActionExecutionFrame = {
-      key: {},
-      run: async () => undefined,
-      context: { caller: "tool", signal: controller.signal },
-      handlerEntered: true,
-      writeEntered: false,
-      changeEntered: false,
-      writeObserved: false,
-    };
+      const [{ createDbExec }, { actionExecutionStorage }] = await Promise.all([
+        import("./client.js"),
+        import("../action-frame.js"),
+      ]);
+      const exec = await createDbExec({
+        url: "postgresql://user:pass@ep-test.us-east-1.aws.neon.tech/db",
+      });
+      const frame: ActionExecutionFrame = {
+        key: {},
+        run: async () => undefined,
+        context: { caller: "tool", signal: controller.signal },
+        handlerEntered: true,
+        writeEntered: false,
+        changeEntered: false,
+        writeObserved: false,
+      };
 
-    await expect(
-      runInActionExecutionFrame(actionExecutionStorage, frame, () =>
-        transactionForTest(exec)((tx) =>
-          tx.execute({
-            sql: "UPDATE settings SET value = 1",
-            timeoutMs: 4_000,
-          }),
+      await expect(
+        runInActionExecutionFrame(actionExecutionStorage, frame, () =>
+          transactionForTest(exec)((tx) =>
+            tx.execute({
+              sql: "UPDATE settings SET value = 1",
+              timeoutMs: 4_000,
+            }),
+          ),
         ),
-      ),
-    ).rejects.toMatchObject({ name: "AbortError" });
+      ).rejects.toMatchObject({ name: "AbortError" });
 
-    const statements = query.mock.calls.map(([sql]) => sql);
-    expect(statements[0]).toBe(
-      "BEGIN; SET LOCAL idle_in_transaction_session_timeout = 30000",
-    );
-    expect(
-      statements.some((sql) => String(sql).startsWith("UPDATE settings")),
-    ).toBe(false);
-    expect(
-      statements.some((sql) =>
-        String(sql).startsWith(
-          "SELECT set_config('statement_timeout', $1, true)",
+      const statements = query.mock.calls.map(([sql]) => sql);
+      expect(statements[0]).toBe(
+        "BEGIN; SET LOCAL idle_in_transaction_session_timeout = 30000",
+      );
+      expect(
+        statements.some((sql) => String(sql).startsWith("UPDATE settings")),
+      ).toBe(false);
+      expect(
+        statements.some((sql) =>
+          String(sql).startsWith(
+            "SELECT set_config('statement_timeout', $1, true)",
+          ),
         ),
-      ),
-    ).toBe(true);
-    expect(statements.at(-1)).toBe("ROLLBACK");
-    expect(client.release).toHaveBeenCalledWith(undefined);
-  });
+      ).toBe(true);
+      expect(statements.at(-1)).toBe("ROLLBACK");
+      expect(client.release).toHaveBeenCalledWith(undefined);
+    },
+  );
 
   it("does not enter a postgres-js transaction callback after cancellation", async () => {
     let releaseBegin!: () => void;
