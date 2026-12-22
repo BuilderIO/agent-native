@@ -10,6 +10,7 @@ import {
   matchedTasks,
   speedRatios,
   trialNames,
+  type Trial,
   WorkflowTrial,
 } from "./store-fieldwork";
 
@@ -465,8 +466,14 @@ it("keeps additional tasks outside a matched comparison and withholds invalid me
 
 it("links untimed checks to their evidence without implying a speed result", () => {
   // oracle-change: Finder now has paired trials. The standalone ComfyUI check remains untimed.
-  const trial = storeFieldwork("en-US", "midjourney")?.trial;
-  assert.isDefined(trial);
+  // oracle-change: The Midjourney guide dropped this check, so its shape lives here.
+  const trial: Trial = {
+    summary: "ComfyUI **inverted and resized** three solid colors.",
+    method: "One untimed run per color.",
+    source: "https://github.com/BuilderIO/agent-native",
+    runs: [],
+    images: [],
+  };
   const view = render(
     <WorkflowTrial names={["Midjourney", "ComfyUI"]} trial={trial} />,
   );

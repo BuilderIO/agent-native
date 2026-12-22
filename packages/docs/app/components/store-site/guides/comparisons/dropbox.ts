@@ -76,7 +76,10 @@ export const dropbox: GuideData = {
         id: "no-storage-limit",
         name: "No storage limit",
         values: ["missing", "verified"],
-        sources: ["https://www.dropbox.com/plans", ""],
+        sources: [
+          "https://www.dropbox.com/plans",
+          "https://docs.syncthing.net/users/faq.html",
+        ],
         note: "",
       },
       {
@@ -84,7 +87,10 @@ export const dropbox: GuideData = {
         name: "Straight across your home or office network",
         values: ["partial", "verified"],
         note: "Dropbox: Not in the Mac version Dropbox recommends.",
-        sources: ["https://help.dropbox.com/sync/lan-sync-overview", ""],
+        sources: [
+          "https://help.dropbox.com/sync/lan-sync-overview",
+          "https://docs.syncthing.net/users/security.html",
+        ],
       },
       {
         id: "choose-what-each-computer-keeps",
