@@ -1,0 +1,98 @@
+diff --git a/packages/app/studio/src/ui/timeline/editors/notes/pitch/NoteAlternates.test.ts b/packages/app/studio/src/ui/timeline/editors/notes/pitch/NoteAlternates.test.ts
+new file mode 100644
+index 0000000..cadc737
+--- /dev/null
++++ b/packages/app/studio/src/ui/timeline/editors/notes/pitch/NoteAlternates.test.ts
+@@ -0,0 +1,33 @@
++import {describe, expect, it} from "vitest"
++import {NoteAlternates} from "./NoteAlternates"
++
++describe("Select alternates", () => {
++    const hats = Array.from({length: 8}, (_, index) => ({pitch: 42, index, isSelected: false}))
++    const kick = {pitch: 36, index: 0, isSelected: false}
++
++    it("counts from the start of the clicked pitch even with other drums on the same beat", () => {
++        const notes = [kick, ...hats.map(note => ({...note, isSelected: note.index === 4}))]
++        const pattern = NoteAlternates.from(notes)
++        expect(pattern.count).toBe(8)
++        expect(pattern.every(2)).toEqual([hats[1], hats[3], hats[5], hats[7]])
++        expect(pattern.every(3)).toEqual([hats[2], hats[5]])
++        expect(pattern.every(4)).toEqual([hats[3], hats[7]])
++    })
++
++    it("narrows a selection in time order and inverts within its pitch", () => {
++        const notes = hats.map(note => ({...note, isSelected: note.index % 2 === 1}))
++        const pattern = NoteAlternates.from([kick, ...notes])
++        expect(pattern.every(2)).toEqual([notes[3], notes[7]])
++        expect(pattern.invert()).toEqual([hats[0], hats[2], hats[4], hats[6]])
++    })
++
++    it("uses the whole clip with no selection and respects a mixed-pitch selection", () => {
++        expect(NoteAlternates.from(hats).every(4)).toEqual([hats[3], hats[7]])
++        const notes = [kick, ...hats].map((note, index) => ({...note, isSelected: index === 0 || index === 3}))
++        const pattern = NoteAlternates.from(notes)
++        expect(pattern.count).toBe(2)
++        expect(pattern.every(2)).toEqual([notes[3]])
++        expect(pattern.invert()).toEqual(notes.filter(note => !note.isSelected))
++        expect(NoteAlternates.from([]).count).toBe(0)
++    })
++})
+diff --git a/packages/app/studio/src/ui/timeline/editors/notes/pitch/NoteAlternates.ts b/packages/app/studio/src/ui/timeline/editors/notes/pitch/NoteAlternates.ts
+new file mode 100644
+index 0000000..adf7a1b
+--- /dev/null
++++ b/packages/app/studio/src/ui/timeline/editors/notes/pitch/NoteAlternates.ts
+@@ -0,0 +1,17 @@
++import type {UINoteEvent} from "../UINoteEvent"
++
++export namespace NoteAlternates {
++    export const from = <T extends Pick<UINoteEvent, "pitch" | "isSelected">>(notes: ReadonlyArray<T>) => {
++        // The event collection is in time order. Selection itself is ordered by address.
++        const selected = notes.filter(note => note.isSelected)
++        const lane = selected.length > 0 && selected.every(note => note.pitch === selected[0].pitch)
++            ? notes.filter(note => note.pitch === selected[0].pitch)
++            : notes
++        const pattern = selected.length > 1 ? selected : lane
++        return {
++            count: pattern.length,
++            every: (step: 2 | 3 | 4) => pattern.filter((_, index) => (index + 1) % step === 0),
++            invert: () => lane.filter(note => !note.isSelected)
++        }
++    }
++}
+diff --git a/packages/app/studio/src/ui/timeline/editors/notes/pitch/PitchMenu.ts b/packages/app/studio/src/ui/timeline/editors/notes/pitch/PitchMenu.ts
+index 6015ea3..3c3464a 100644
+--- a/packages/app/studio/src/ui/timeline/editors/notes/pitch/PitchMenu.ts
++++ b/packages/app/studio/src/ui/timeline/editors/notes/pitch/PitchMenu.ts
+@@ -1,6 +1,7 @@
+ import {Snapping} from "@/ui/timeline/Snapping.ts"
+ import {Editing, Func, MutableObservableValue, Procedure, Selection} from "@opendaw/lib-std"
+ import {NoteEventBoxAdapter, NoteEventFeatures} from "@opendaw/studio-adapters"
++import {NoteAlternates} from "./NoteAlternates.ts"
+ import {NoteGrouping} from "@/ui/timeline/editors/notes/NoteGrouping.ts"
+ import {EventCollection, Harmony, ppqn} from "@opendaw/lib-dsp"
+ import {NoteEditorShortcuts} from "@/ui/shortcuts/NoteEditorShortcuts"
+@@ -38,6 +39,23 @@ export const createPitchMenu = ({editing, snapping, selection, events, stepRecor
+                 copies.forEach(adapter => selection.select(adapter))
+             })
+         }),
++        MenuItem.default({label: "Select alternates", selectable: !events.isEmpty()})
++            .setRuntimeChildrenProcedure(parent => {
++                const pattern = NoteAlternates.from(events.asArray())
++                const replace = (notes: Array<NoteEventBoxAdapter>) => {
++                    selection.deselectAll()
++                    selection.select(...notes)
++                }
++                const every = (step: 2 | 3 | 4, label: string) =>
++                    MenuItem.default({label, selectable: pattern.count >= step})
++                        .setTriggerProcedure(() => replace(pattern.every(step)))
++                parent.addMenuItem(
++                    every(2, "Every 2nd"),
++                    every(3, "Every 3rd"),
++                    every(4, "Every 4th"),
++                    MenuItem.default({label: "Invert", separatorBefore: true})
++                        .setTriggerProcedure(() => replace(pattern.invert())))
++            }),
+         MenuItem.default({
+             label: "Step Recording",
+             checked: stepRecording.getValue(),

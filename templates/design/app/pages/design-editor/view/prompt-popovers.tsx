@@ -33,7 +33,6 @@ import {
   designVariantGenerationDirectives,
   designGenerationDirectives,
   designIntakeQuestionDirectives,
-  generationAttemptDirectives,
 } from "../generation-prompt-directives";
 import type { DesignData } from "../types";
 
@@ -155,14 +154,12 @@ export function renderPromptPopovers({
             setGenerationIssue(issue);
             throw new Error(issue);
           }
-          const generationAttemptId = crypto.randomUUID();
           const context = [
             `The user has design "${id}" (title: "${design.title}") open and wants to fill it with design files.`,
             `User request: "${prompt}"`,
             fileContext,
             "",
             ...generationDirectives,
-            ...generationAttemptDirectives(generationAttemptId),
             ...figmaReferenceDirectives(options.contextItems),
           ].join("\n");
           clearGenerationCompleteTimer();
@@ -187,7 +184,6 @@ export function renderPromptPopovers({
             attempt: 1,
             startedAt,
             outputBaselineFiles,
-            generationAttemptId,
           });
           setHasPendingGeneration(true);
           const runTabId = agentSubmit(prompt, context, {
@@ -206,7 +202,6 @@ export function renderPromptPopovers({
             attempt: 1,
             startedAt,
             outputBaselineFiles,
-            generationAttemptId,
           });
           handlePromptOpenChange(false);
         }}

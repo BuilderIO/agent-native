@@ -756,6 +756,8 @@ const messages: ToolkitAgentChatTranslation = {
     "मैंने लिखने की कार्रवाई दोहराने से पहले रोक दिया, क्योंकि पिछले प्रयास में बदलाव पहले ही सहेजे गए हो सकते हैं और मैं परिणाम की पुष्टि नहीं कर सका। फिर से कोशिश करने से पहले देखें कि क्या सहेजा गया था।",
   "errorMessages.runUnverified":
     "यह चैट एजेंट को ट्रैक नहीं कर पा रही है, जो शायद अभी भी चल रहा हो। उसकी प्रगति देखने के लिए पेज रीलोड करें।",
+  "errorMessages.credentialStoreLookupFailed":
+    "सहेजे गए आपके कनेक्शन पढ़े नहीं जा सके। समस्या बनी रहे तो कनेक्शन फिर से जोड़ें।",
   "errorMessages.runSignedOut":
     "आप साइन आउट हो चुके हैं, इसलिए यह चैट एजेंट को फ़ॉलो नहीं कर सकती। फिर से साइन इन करें, फिर रीलोड करें।",
   "errorMessages.malformedRequestAttachment":
@@ -779,6 +781,10 @@ const messages: ToolkitAgentChatTranslation = {
   "errorMessages.providerTransientRejection":
     "AI प्रदाता ने इस अनुरोध को अस्थायी रूप से अस्वीकार कर दिया। यह आमतौर पर एक मिनट के भीतर ठीक हो जाता है — फिर से प्रयास करें।",
   "errorMessages.startNewChat": "नई चैट शुरू करें",
+  "errorMessages.outOfCreditsUntil":
+    "{{time}} तक आपके क्रेडिट खत्म हो गए हैं। एजेंट को संदेश भेजने के लिए क्रेडिट चाहिए।",
+  "errorMessages.workspaceOutOfCreditsUntil":
+    "{{time}} तक आपके वर्कस्पेस के क्रेडिट खत्म हो गए हैं। जवाब देने के लिए एजेंट को क्रेडिट चाहिए।",
   "errorMessages.addCreditsInBuilder": "Builder में क्रेडिट जोड़ें",
   "feedback.inaccurate": "गलत जानकारी",
   "feedback.keyboardHint": "भेजने के लिए {{shortcut}} Enter",

@@ -86,11 +86,6 @@ interface TrackGenerationOptions {
   currentRunId?: string;
   currentTurnId?: string;
   resumingStoredRun?: boolean;
-  /**
-   * The run lives in the Desktop host's chat, which reports only running/idle
-   * for this tab; the app's own run endpoints have no record of it.
-   */
-  hostManaged?: boolean;
 }
 
 interface PreviousRunBaseline {
@@ -111,7 +106,6 @@ export function useAgentGenerating(options: UseAgentGeneratingOptions = {}) {
   const generationIdlePollCountRef = useRef(0);
   const generationRunObservedRef = useRef(false);
   const resumingStoredRunRef = useRef(false);
-  const hostManagedRef = useRef(false);
   const storedRunIdlePollCountRef = useRef(0);
   const startFailedPendingRef = useRef(false);
   const waitingForContinuationRef = useRef(false);
@@ -167,7 +161,6 @@ export function useAgentGenerating(options: UseAgentGeneratingOptions = {}) {
     generationIdlePollCountRef.current = 0;
     generationRunObservedRef.current = false;
     resumingStoredRunRef.current = false;
-    hostManagedRef.current = false;
     storedRunIdlePollCountRef.current = 0;
     startFailedPendingRef.current = false;
     waitingForContinuationRef.current = false;
@@ -757,11 +750,8 @@ export function useAgentGenerating(options: UseAgentGeneratingOptions = {}) {
       activeTabIdRef.current = tabId;
       setGenerating(true);
       generationIdlePollCountRef.current = 0;
-      generationRunObservedRef.current =
-        trackOptions.resumingStoredRun === true &&
-        trackOptions.hostManaged === true;
+      generationRunObservedRef.current = false;
       resumingStoredRunRef.current = trackOptions.resumingStoredRun === true;
-      hostManagedRef.current = trackOptions.hostManaged === true;
       storedRunIdlePollCountRef.current = 0;
       waitingForContinuationRef.current = false;
       startFailedPendingRef.current = false;
@@ -784,19 +774,14 @@ export function useAgentGenerating(options: UseAgentGeneratingOptions = {}) {
         trackOptions.ignorePreviousRun === true &&
         trackOptions.previousRunBaselineVerified !== true &&
         currentRunIdRef.current === null;
-      if (hostManagedRef.current && resumingStoredRunRef.current) {
-        startStatusResolutionTimeout(tabId);
-      } else {
-        startGenerationTimeout(tabId);
-      }
-      if (!hostManagedRef.current) startStatusPolling(tabId);
+      startGenerationTimeout(tabId);
+      startStatusPolling(tabId);
     },
     [
       clearHandoffTimeout,
       clearStatusResolutionTimeout,
       startGenerationTimeout,
       startStatusPolling,
-      startStatusResolutionTimeout,
     ],
   );
 
@@ -806,43 +791,6 @@ export function useAgentGenerating(options: UseAgentGeneratingOptions = {}) {
       if (typeof detail?.isRunning === "boolean") {
         const eventTabId =
           typeof detail.tabId === "string" ? detail.tabId : null;
-        if (
-          hostManagedRef.current &&
-          eventTabId !== null &&
-          eventTabId === activeTabIdRef.current
-        ) {
-          if (detail.isRunning) {
-            generationRunObservedRef.current = true;
-            resumingStoredRunRef.current = false;
-            clearStatusResolutionTimeout();
-            setGenerating(true);
-            startGenerationTimeout(eventTabId);
-            return;
-          }
-          if (!generationRunObservedRef.current) {
-            if (detail.reason === "start_failed") {
-              callbacksRef.current.onFailed?.(eventTabId);
-              reset();
-            }
-            return;
-          }
-          if (detail.reason === "submission_queued") return;
-          if (detail.reason === "stopped") {
-            callbacksRef.current.onStopped?.(eventTabId);
-          } else if (
-            detail.reason === "failed" ||
-            detail.reason === "run.failed" ||
-            detail.reason === "run.cancelled" ||
-            detail.reason === "start_failed"
-          ) {
-            callbacksRef.current.onFailed?.(eventTabId);
-          } else {
-            callbacksRef.current.onComplete?.(eventTabId);
-          }
-          reset();
-          return;
-        }
-        if (hostManagedRef.current) return;
         if (!activeTabIdRef.current && detail.isRunning) {
           if (eventTabId && callbacksRef.current.shouldAdoptRunningTab?.()) {
             activeTabIdRef.current = eventTabId;
@@ -980,7 +928,7 @@ export function useAgentGenerating(options: UseAgentGeneratingOptions = {}) {
         submit: options?.submit ?? true,
         newTab: options?.newTab ?? true,
       });
-      track(tabId, { hostManaged: getHostChat() === "desktop" });
+      if (getHostChat() !== "desktop") track(tabId);
       return tabId;
     },
     [track],

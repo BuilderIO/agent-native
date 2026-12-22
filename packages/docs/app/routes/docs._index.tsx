@@ -1,19 +1,14 @@
+import { withSsrHtmlContentType } from "@agent-native/core/shared";
 import {
+  redirect,
   useLoaderData,
-  useLocation,
   useParams,
   type ClientLoaderFunctionArgs,
   type LoaderFunctionArgs,
 } from "react-router";
 
-import {
-  gettingStartedIntro,
-  GettingStartedCloudContent,
-  gettingStartedTabFromSearch,
-  GettingStartedTabs,
-} from "../components/blocks/getting-started-paths";
+import { gettingStartedTabFromSearch } from "../components/blocks/getting-started-paths";
 import DocContent from "../components/DocContent";
-import DocDraftBanner from "../components/DocDraftBanner";
 import {
   hasLocalizedDoc,
   loadDocRespectingDraftVisibility,
@@ -22,6 +17,7 @@ import {
 } from "../components/docs-content";
 import {
   DEFAULT_DOCS_LOCALE,
+  DOCS_HOME_SLUG,
   docsLocaleFromSegment,
   docsPathForSlug,
 } from "../components/docs-locale";
@@ -30,20 +26,19 @@ import DocsLayout from "../components/DocsLayout";
 import DocTranslationBanner from "../components/DocTranslationBanner";
 import { withDefaultSocialImage, withDocsSocialImage } from "../seo";
 
-const GETTING_STARTED_SLUG = "getting-started";
-
 function routeLocale(params: LoaderFunctionArgs["params"]) {
   return docsLocaleFromSegment(params.locale) ?? DEFAULT_DOCS_LOCALE;
 }
 
-export async function loader({
-  params,
-}: LoaderFunctionArgs): Promise<DocEntry> {
-  const doc = await loadDocRespectingDraftVisibility(
-    GETTING_STARTED_SLUG,
-    routeLocale(params),
-  );
-  if (!doc) throw new Response("Not Found", { status: 404 });
+export async function loader({ params, url }: LoaderFunctionArgs) {
+  const locale = routeLocale(params);
+  if (gettingStartedTabFromSearch(url.search) === "cloud") {
+    return withSsrHtmlContentType(
+      redirect(`${docsPathForSlug("getting-started", locale)}?tab=cloud`, 301),
+    );
+  }
+  const doc = await loadDocRespectingDraftVisibility(DOCS_HOME_SLUG, locale);
+  if (!doc) throw new Error("The docs start page is missing.");
   return doc;
 }
 
@@ -62,57 +57,30 @@ export const meta = ({
   }
   return withDocsSocialImage(
     [
-      { title: `${doc.title} — Agent-Native` },
+      { title: doc.title },
       { name: "description", content: doc.description },
-      { property: "og:title", content: `${doc.title} — Agent-Native` },
+      { property: "og:title", content: doc.title },
       { property: "og:description", content: doc.description },
-      { property: "og:type", content: "article" },
+      { property: "og:type", content: "website" },
     ],
     doc.title,
   );
 };
 
-export default function DocsIndex() {
-  const currentDoc = useLoaderData<typeof loader>();
-  const location = useLocation();
-  const params = useParams();
-  const locale = routeLocale(params);
-  const isCloud = gettingStartedTabFromSearch(location.search) === "cloud";
-
-  const toc = isCloud
-    ? []
-    : currentDoc.headings.map((h) => ({
-        id: h.id,
-        label: h.label,
-        level: h.level,
-      }));
+export default function DocsHome() {
+  const doc = useLoaderData<typeof loader>();
+  const locale = routeLocale(useParams());
 
   return (
     <DocsLayout
-      toc={toc}
-      markdownUrl={docsMarkdownPathForDoc(currentDoc.slug, locale) ?? undefined}
+      markdownUrl={docsMarkdownPathForDoc(doc.slug, locale) ?? undefined}
     >
-      {currentDoc.draft && <DocDraftBanner />}
-      {isCloud ? (
-        <>
-          <DocContent
-            markdown={gettingStartedIntro(currentDoc.body)}
-            locale={locale}
-          />
-          <div className="docs-block">
-            <GettingStartedTabs activeTab="cloud" />
-          </div>
-          <GettingStartedCloudContent />
-        </>
-      ) : (
-        <DocContent markdown={currentDoc.body} locale={locale} />
+      <DocContent markdown={doc.body} locale={locale} />
+      {locale !== DEFAULT_DOCS_LOCALE && hasLocalizedDoc(locale, doc.slug) && (
+        <DocTranslationBanner
+          originalHref={docsPathForSlug(doc.slug, DEFAULT_DOCS_LOCALE)}
+        />
       )}
-      {locale !== DEFAULT_DOCS_LOCALE &&
-        hasLocalizedDoc(locale, currentDoc.slug) && (
-          <DocTranslationBanner
-            originalHref={docsPathForSlug(currentDoc.slug, DEFAULT_DOCS_LOCALE)}
-          />
-        )}
     </DocsLayout>
   );
 }

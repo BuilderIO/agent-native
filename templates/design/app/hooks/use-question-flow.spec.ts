@@ -19,14 +19,6 @@ describe("buildGenerationBriefContext", () => {
     expect(context).toContain("layout specification");
   });
 
-  it("carries the submission token into the follow-up generation turn", () => {
-    expect(
-      buildGenerationBriefContext({
-        generationAttemptId: "token-1234567890abcdef",
-      }),
-    ).toContain('generationAttemptId="token-1234567890abcdef"');
-  });
-
   it("keeps extracted text from uploaded specs", () => {
     const context = buildGenerationBriefContext({
       uploadedFileContext: "Extracted text:\nStep 1. Sign in screen",

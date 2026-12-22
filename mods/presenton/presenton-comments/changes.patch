@@ -1,0 +1,225 @@
+diff --git a/servers/nextjs/app/(presentation-generator)/presentation/components/AskClaudeOnSlide.tsx b/servers/nextjs/app/(presentation-generator)/presentation/components/AskClaudeOnSlide.tsx
+new file mode 100644
+index 0000000..881cc80
+--- /dev/null
++++ b/servers/nextjs/app/(presentation-generator)/presentation/components/AskClaudeOnSlide.tsx
+@@ -0,0 +1,195 @@
++"use client";
++
++import React, { useEffect, useRef, useState } from "react";
++import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
++import { editorBridge, type EditorAssistant } from "@/lib/agentNativeBridge";
++
++interface AskClaudeOnSlideProps {
++  presentationId: string;
++  slideId: string;
++  slideHtml?: string | null;
++}
++
++interface AskEntry {
++  readonly prompt: string;
++  readonly reply: string;
++}
++
++const STORE_PREFIX = "presenton-ask:";
++// The host rejects a dispatched prompt longer than this (see editorBridge mention validation).
++const MAX_PROMPT = 8000;
++
++function storeKey(presentationId: string, slideId: string): string {
++  return `${STORE_PREFIX}${presentationId}:${slideId}`;
++}
++
++// The question/answer thread for one deck+slide. Persisted in localStorage so it survives slide
++// navigation and page reload. Storage is the source of truth for writes, so a reply that lands
++// after the user moved to another slide is still saved to its own slide.
++function loadEntries(presentationId: string, slideId: string): AskEntry[] {
++  if (typeof window === "undefined" || !slideId) return [];
++  try {
++    const raw = window.localStorage.getItem(storeKey(presentationId, slideId));
++    const parsed = raw ? JSON.parse(raw) : [];
++    if (!Array.isArray(parsed)) return [];
++    return parsed
++      .filter(
++        (e): e is AskEntry =>
++          !!e && typeof e === "object" &&
++          typeof e.prompt === "string" && typeof e.reply === "string",
++      )
++      .map((e) => ({ prompt: e.prompt, reply: e.reply }));
++  } catch {
++    return [];
++  }
++}
++
++function saveEntries(presentationId: string, slideId: string, entries: AskEntry[]): void {
++  if (typeof window === "undefined" || !slideId) return;
++  try {
++    window.localStorage.setItem(storeKey(presentationId, slideId), JSON.stringify(entries));
++  } catch {
++    // Storage unavailable (an opaque origin or a full quota): the thread stays in memory for this
++    // session instead of persisting. The feature still works; it just won't survive a reload.
++  }
++}
++
++// Shown only when the launcher has connected a local agent. The user sees the exact slide text that
++// will be sent before pressing Ask; nothing leaves the frame until then, and the reply comes back
++// from the local agent on this same control. No LLM key is involved.
++export default function AskClaudeOnSlide({ presentationId, slideId, slideHtml }: AskClaudeOnSlideProps) {
++  const [assistants, setAssistants] = useState<readonly EditorAssistant[]>([]);
++  const [handle, setHandle] = useState<string | null>(null);
++  const [prompt, setPrompt] = useState("");
++  const [entries, setEntries] = useState<AskEntry[]>([]);
++  const [sending, setSending] = useState(false);
++  // The deck+slide currently on screen, so a late reply only updates the view when it still matches.
++  const currentKey = storeKey(presentationId, slideId);
++  const currentKeyRef = useRef(currentKey);
++  currentKeyRef.current = currentKey;
++  const aliveRef = useRef(true);
++  useEffect(() => () => {
++    aliveRef.current = false;
++  }, []);
++
++  useEffect(() => editorBridge.subscribeAssistants(setAssistants), []);
++  useEffect(() => {
++    if ((!handle || !assistants.some((a) => a.handle === handle)) && assistants[0]) {
++      setHandle(assistants[0].handle);
++    }
++  }, [assistants, handle]);
++
++  // Load this deck+slide's saved thread, and reload whenever the user navigates to another slide.
++  useEffect(() => {
++    setEntries(loadEntries(presentationId, slideId));
++  }, [presentationId, slideId]);
++
++  if (assistants.length === 0) return null;
++
++  // Host contract: source must match /^[a-zA-Z0-9._:-]{1,200}$/, so strip anything else and cap it.
++  const source = `presenton:${presentationId}:slide-${slideId}`
++    .replace(/[^a-zA-Z0-9._:-]/g, "-")
++    .slice(0, 200);
++  const context = (slideHtml ?? "")
++    .replace(/<[^>]+>/g, " ")
++    .replace(/\s+/g, " ")
++    .trim()
++    .slice(0, 600);
++
++  async function ask() {
++    const question = prompt.trim();
++    if (!handle || !question || sending || !slideId) return;
++    setSending(true);
++    setPrompt("");
++    const reqKey = storeKey(presentationId, slideId);
++    const asked = [...loadEntries(presentationId, slideId), { prompt: question, reply: "" }];
++    saveEntries(presentationId, slideId, asked);
++    if (aliveRef.current && currentKeyRef.current === reqKey) setEntries(asked);
++    // The dispatched prompt carries the slide context the user was shown, then the question, so the
++    // agent answers about this one slide rather than the whole deck. Capped to the host's limit.
++    const dispatched = (
++      `Slide ${slideId} of presentation ${presentationId}.\n\n` +
++      `Slide content:\n${context || "(empty slide)"}\n\n` +
++      `Question: ${question}`
++    ).slice(0, MAX_PROMPT);
++    try {
++      await editorBridge.sendMention({
++        handle,
++        source,
++        prompt: dispatched,
++        // The host sends the complete reply once (editorReply.watchEditorAnswer), so set the reply
++        // on the last entry rather than appending deltas. Written through storage so a reply that
++        // arrives after navigation is still saved to its own slide.
++        onReply: (text) => {
++          const stored = loadEntries(presentationId, slideId);
++          if (stored.length === 0) return;
++          const next = stored.map((entry, i) =>
++            i === stored.length - 1 ? { prompt: entry.prompt, reply: text } : entry,
++          );
++          saveEntries(presentationId, slideId, next);
++          if (aliveRef.current && currentKeyRef.current === reqKey) setEntries(next);
++        },
++      });
++    } finally {
++      if (aliveRef.current) setSending(false);
++    }
++  }
++
++  return (
++    <Popover>
++      <PopoverTrigger className="rounded px-2 py-1 text-xs font-medium text-[#5146D6] hover:bg-[#F0EEFF]">
++        Ask @Claude
++      </PopoverTrigger>
++      <PopoverContent className="w-80 space-y-2 p-3 text-sm">
++        {assistants.length > 1 && (
++          <select
++            className="w-full rounded border border-[#E6E4EC] px-2 py-1"
++            value={handle ?? ""}
++            onChange={(event) => setHandle(event.target.value)}
++          >
++            {assistants.map((assistant) => (
++              <option key={assistant.handle} value={assistant.handle}>
++                {assistant.name}
++              </option>
++            ))}
++          </select>
++        )}
++        {entries.length > 0 && (
++          <div className="max-h-48 space-y-2 overflow-auto">
++            {entries.map((entry, index) => (
++              <div key={index} className="space-y-1">
++                <div className="whitespace-pre-wrap rounded bg-[#F0EEFF] p-2 text-xs text-[#050505]">
++                  {entry.prompt}
++                </div>
++                {entry.reply && (
++                  <div className="whitespace-pre-wrap rounded bg-[#F7F6F9] p-2 text-xs text-[#050505]">
++                    {entry.reply}
++                  </div>
++                )}
++              </div>
++            ))}
++          </div>
++        )}
++        <div className="text-xs text-[#6B6B6B]">This slide&apos;s text will be sent:</div>
++        <pre className="max-h-24 overflow-auto whitespace-pre-wrap rounded bg-[#F7F6F9] p-2 text-xs text-[#050505]">
++          {context || "(empty slide)"}
++        </pre>
++        <textarea
++          className="w-full rounded border border-[#E6E4EC] p-2"
++          rows={3}
++          placeholder="Ask about only this slide..."
++          value={prompt}
++          onChange={(event) => setPrompt(event.target.value)}
++        />
++        <button
++          type="button"
++          onClick={ask}
++          disabled={sending || !prompt.trim() || !handle}
++          className="w-full rounded bg-[#5146D6] px-3 py-1.5 text-white disabled:opacity-50"
++        >
++          {sending ? "Asking..." : "Ask"}
++        </button>
++      </PopoverContent>
++    </Popover>
++  );
++}
+diff --git a/servers/nextjs/app/(presentation-generator)/presentation/components/SlideActionBar.tsx b/servers/nextjs/app/(presentation-generator)/presentation/components/SlideActionBar.tsx
+index 8c67f5d..ed660b1 100644
+--- a/servers/nextjs/app/(presentation-generator)/presentation/components/SlideActionBar.tsx
++++ b/servers/nextjs/app/(presentation-generator)/presentation/components/SlideActionBar.tsx
+@@ -40,6 +40,7 @@ import {
+   isTemplateV2Slide as isTemplateV2PresentationSlide,
+ } from "../../_shared/blank-slide";
+ import NewSlide from "./NewSlide";
++import AskClaudeOnSlide from "./AskClaudeOnSlide";
+ import { MAX_NUMBER_OF_SLIDES } from "@/utils/presentationLimits";
+ 
+ interface SlideActionBarProps {
+@@ -317,6 +318,11 @@ const SlideActionBar = ({
+         )}
+       >
+         <div className="pointer-events-auto hide-scrollbar flex h-10 max-w-[calc(100%_-_2rem)] items-center overflow-x-auto rounded-[8px] border border-[#E6E6EC] bg-white px-2 shadow-[0_2px_14px_rgba(17,24,39,0.12)]">
++          <AskClaudeOnSlide
++            presentationId={presentationId}
++            slideId={String(slide?.id ?? "")}
++            slideHtml={typeof slide?.html_content === "string" ? slide.html_content : null}
++          />
+           {!isSmartSlide && (
+             <>
+               <button

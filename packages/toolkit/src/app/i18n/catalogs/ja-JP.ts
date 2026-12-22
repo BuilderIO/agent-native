@@ -786,6 +786,8 @@ const messages: ToolkitAgentChatTranslation = {
     "以前の試行ですでに変更が保存された可能性があり、結果を確認できなかったため、書き込み操作を繰り返す前に停止しました。再試行する前に、何が保存されたか確認してください。",
   "errorMessages.runUnverified":
     "このチャットはエージェントを追跡できなくなりました。エージェントはまだ実行中の可能性があります。再読み込みして進捗を確認してください。",
+  "errorMessages.credentialStoreLookupFailed":
+    "保存された接続を読み取れませんでした。問題が続く場合は、接続を再設定してください。",
   "errorMessages.runSignedOut":
     "サインアウトしているため、このチャットはエージェントを追跡できません。もう一度サインインしてから再読み込みしてください。",
   "errorMessages.malformedRequestAttachment":
@@ -810,6 +812,10 @@ const messages: ToolkitAgentChatTranslation = {
   "errorMessages.providerTransientRejection":
     "AIプロバイダーがこのリクエストを一時的に拒否しました。通常は1分以内に解消するので、再試行してください。",
   "errorMessages.startNewChat": "新しいチャットを開始",
+  "errorMessages.outOfCreditsUntil":
+    "{{time}}までクレジットがありません。エージェントへのメッセージにはクレジットが必要です。",
+  "errorMessages.workspaceOutOfCreditsUntil":
+    "ワークスペースのクレジットは{{time}}までありません。エージェントが返信するにはクレジットが必要です。",
   "errorMessages.addCreditsInBuilder": "Builderでクレジットを追加",
   "feedback.inaccurate": "不正確",
   "feedback.keyboardHint": "{{shortcut}} Enter で送信",

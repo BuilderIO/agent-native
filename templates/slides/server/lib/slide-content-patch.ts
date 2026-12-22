@@ -10,6 +10,7 @@ import {
   type TargetedCandidate,
   type TargetedMatchesResult,
 } from "@agent-native/core/shared";
+import { parseFragment } from "parse5";
 import { z } from "zod";
 
 export type SlideContentEdit =
@@ -588,10 +589,55 @@ function applyObjectReplace(
   return {
     content:
       content.slice(0, target.innerStart) +
-      replacement +
+      replaceObjectContent(
+        content.slice(target.innerStart, target.innerEnd),
+        replacement,
+      ) +
       content.slice(target.innerEnd),
     summary: "replace:object",
   };
+}
+
+// The editor puts selection formatting on an inner span, even when the
+// selection covers the entire box. Keep that run for text-only edits.
+function replaceObjectContent(inner: string, replacement: string): string {
+  if (!replacement || !inner.includes("data-slide-inline-style"))
+    return replacement;
+  const source = inner.trim();
+  const { childNodes } = parseFragment(source, {
+    sourceCodeLocationInfo: true,
+  });
+  const span = childNodes.at(0);
+  if (
+    childNodes.length !== 1 ||
+    !span ||
+    !("tagName" in span) ||
+    span.tagName !== "span" ||
+    !span.attrs.some(
+      ({ name, value }) =>
+        name === "data-slide-inline-style" && value === "true",
+    ) ||
+    span.attrs.some(
+      ({ name }) => name !== "data-slide-inline-style" && name !== "style",
+    ) ||
+    span.childNodes.length !== 1 ||
+    span.childNodes.at(0)?.nodeName !== "#text" ||
+    !span.sourceCodeLocation?.startTag ||
+    !span.sourceCodeLocation.endTag
+  )
+    return replacement;
+
+  if (replacement.includes("<")) {
+    const nodes = parseFragment(replacement).childNodes;
+    if (nodes.length !== 1 || nodes.at(0)?.nodeName !== "#text")
+      return replacement;
+  }
+  const offset = inner.indexOf(source);
+  return (
+    inner.slice(0, offset + span.sourceCodeLocation.startTag.endOffset) +
+    replacement +
+    inner.slice(offset + span.sourceCodeLocation.endTag.startOffset)
+  );
 }
 
 function findObjectTargets(

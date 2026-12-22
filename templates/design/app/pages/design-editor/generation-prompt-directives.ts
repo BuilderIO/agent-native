@@ -293,16 +293,6 @@ export function designGenerationDirectives(
   ];
 }
 
-export function generationAttemptDirectives(
-  generationAttemptId: string | undefined,
-): string[] {
-  return generationAttemptId
-    ? [
-        `When you call \`generate-design\`, \`present-design-variants\`, or \`edit-design\` to save output, pass \`generationAttemptId="${generationAttemptId}"\` exactly as written.`,
-      ]
-    : [];
-}
-
 export function designTemplateRefinementDirectives(
   designId: string,
   templateId: string,

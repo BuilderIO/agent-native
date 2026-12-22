@@ -448,6 +448,8 @@ export default {
       "이 대시보드는 비어 있습니다. AI 어시스턴트에게 여기서 보고 싶은 차트와 데이터를 말하세요. 예를 들어 “지난 90일 동안 유입 경로별 가입을 보여줘”라고 하면 이 대시보드를 채워 줍니다.",
     editSqlQuery: "SQL 쿼리 편집",
     chartUnavailable: "차트를 사용할 수 없음",
+    invalidPanelSql:
+      "이 패널의 SQL은 선택한 데이터 소스에 유효하지 않습니다. 열 형식과 지원되는 함수를 확인하세요.",
     failedToDecodePanel: "패널을 디코딩하지 못했습니다",
     untitledAnalysis: "제목 없는 분석",
     untitledDashboard: "제목 없는 대시보드",
@@ -725,7 +727,7 @@ export default {
     uploadFile: "파일 업로드",
     googleSheetsExport: "Google Sheets 내보내기",
     googleSheetsExportDescription:
-      "공유 Google 연결을 통해 대시보드 보고서를 Google Sheets로 내보냅니다.",
+      "대시보드 보고서를 내 Google 드라이브의 Google Sheets로 내보냅니다.",
     connected: "연결됨",
     googleSheets: "Google Sheets",
     open: "열려 있는",
@@ -1424,6 +1426,10 @@ export default {
     promoteCustomBlockMessage:
       '사용자 지정 블록 "{{title}}"을 재사용 가능한 네이티브 Analytics 앱 코드로 승격합니다.',
     fullScreen: "전체 화면",
+    viewData: "데이터 보기",
+    panelViewLabel: "패널 보기",
+    chartView: "차트",
+    dataView: "데이터",
     refresh: "새로고침",
     refreshing: "새로고침 중...",
     updating: "업데이트 중",
@@ -1455,6 +1461,10 @@ export default {
     exportingToGoogleSheets: "Google Sheets로 내보내는 중...",
     googleSheetsExported: "Google Sheets로 내보냈습니다",
     openGoogleSheet: "시트 열기",
+    googleSheetsConnectRequired:
+      "이 패널을 내보내려면 Google Sheets를 연결하세요.",
+    googleSheetsReconnectRequired:
+      "이 패널을 내보내려면 Google Sheets를 다시 연결하세요.",
     googleSheetsExportFailed:
       "Google Sheets로 내보내지 못했습니다: {{message}}",
     viewSql: "SQL 보기",
@@ -2209,6 +2219,12 @@ export default {
   semanticLayer: {
     addDefinition: "정의 추가",
     adminOnlyNote: "조직 관리자만 정의를 변경할 수 있습니다.",
+    dbtEmpty: "아직 dbt 지표가 없습니다.",
+    dbtLoadFailed: "dbt 지표를 불러오지 못했습니다. 다시 시도하세요.",
+    dbtNotConnected:
+      "설정 › 통합에서 dbt Cloud를 연결하면 여기에 지표가 표시됩니다.",
+    dbtPartial: "일부 dbt 지표를 읽지 못했습니다.",
+    dbtSection: "dbt Semantic Layer",
     definitionsSection: "정의",
     edit: "편집",
     editNamed: "{{name}} 편집",

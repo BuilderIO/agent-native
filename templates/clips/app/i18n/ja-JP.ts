@@ -1291,6 +1291,9 @@ const messages = {
     clear: "フィルターをクリア",
   },
   libraryGrid: {
+    addToSpace: "スペースに追加",
+    addedToSpace: "スペースに{{count}}件追加しました",
+    addToSpaceFailed: "スペースに{{count}}件追加できませんでした",
     spaceRoot: "スペースのルート",
     libraryRoot: "ライブラリのルート",
     engagement: "エンゲージメント",
@@ -1353,6 +1356,8 @@ const messages = {
     titleLabel: "タイトル",
     combining:
       "ffmpeg.wasm で結合中 — {{progress}}%。大きな結合は 1 分ほどかかる場合があります。",
+    combiningWithoutProgress:
+      "ffmpeg.wasm で結合中。大きな結合は 1 分ほどかかる場合があります。",
     combine: "結合",
   },
   inviteDialog: {
@@ -1514,6 +1519,7 @@ const messages = {
     transcript: "文字起こし",
     comment: "コメント",
     titleOrDescription: "タイトルまたは説明",
+    meaning: "意味が近い",
     matchAt: "動画内の {{time}} に一致",
   },
   organizationSwitcher: {
@@ -1632,6 +1638,7 @@ const messages = {
   spaceDialog: {
     deleteSpace: "スペースを削除",
     renameSpace: "スペース名を変更",
+    nameTaken: "この組織には同じ名前のスペースがすでにあります。",
     deleteTitle: "「{{name}}」を削除しますか？",
     deleteDescription:
       "スペースを削除し、すべての録画から削除します。この操作は元に戻せません。",
@@ -1781,6 +1788,10 @@ const messages = {
     editLabel: "Edit clip title (ローカライズ済み)",
   },
   chapterList: {
+    intro: "はじめに",
+    copyChapters: "チャプターをコピー",
+    loopSelection: "選択範囲をループ再生",
+    stopLoop: "ループ再生を停止",
     add: "チャプターを追加",
     editLabel: "チャプターを編集",
     placeholder: "0:00 はじめに\n1:30 次のセクション",
@@ -2260,6 +2271,7 @@ const messages = {
     flowSavingHistory: "履歴に保存しています…",
     flowPasted: "貼り付けました",
     flowCopied: "クリップボードにコピーしました",
+    flowAlsoOnClipboard: "クリップボードにもコピーしました",
     flowPastedHistoryFailed: "貼り付けましたが、履歴に保存できませんでした",
     flowCopiedHistoryFailed: "コピーしましたが、履歴に保存できませんでした",
     flowHistoryNotSaved: "音声入力を履歴に保存できませんでした",

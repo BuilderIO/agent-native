@@ -454,6 +454,8 @@ export default {
       "このダッシュボードは空です。ここで見たいグラフやデータを AI アシスタントに伝えてください。たとえば「過去90日間の流入元別サインアップを表示」と依頼すると、このダッシュボードに追加されます。",
     editSqlQuery: "SQL クエリを編集",
     chartUnavailable: "グラフを表示できません",
+    invalidPanelSql:
+      "このパネルの SQL は選択したデータソースに対して無効です。列の型とサポートされている関数を確認してください。",
     failedToDecodePanel: "パネルをデコードできませんでした",
     untitledAnalysis: "無題の分析",
     untitledDashboard: "無題のダッシュボード",
@@ -742,7 +744,7 @@ export default {
     uploadFile: "ファイルをアップロードする",
     googleSheetsExport: "Google スプレッドシートへのエクスポート",
     googleSheetsExportDescription:
-      "共有 Google 接続を使用してダッシュボードレポートを Google スプレッドシートにエクスポートします。",
+      "ダッシュボードレポートを自分の Google ドライブの Google スプレッドシートにエクスポートします。",
     connected: "接続済み",
     googleSheets: "Google Sheets",
     open: "開ける",
@@ -1449,6 +1451,10 @@ export default {
     promoteCustomBlockMessage:
       "カスタムブロック「{{title}}」を再利用可能なネイティブ Analytics アプリコードに昇格します。",
     fullScreen: "全画面表示",
+    viewData: "データを表示",
+    panelViewLabel: "パネル表示",
+    chartView: "グラフ",
+    dataView: "データ",
     refresh: "更新",
     refreshing: "更新中...",
     updating: "更新中",
@@ -1483,6 +1489,10 @@ export default {
     exportingToGoogleSheets: "Google スプレッドシートにエクスポート中...",
     googleSheetsExported: "Google スプレッドシートにエクスポートしました",
     openGoogleSheet: "シートを開く",
+    googleSheetsConnectRequired:
+      "このパネルをエクスポートするには Google スプレッドシートを接続してください。",
+    googleSheetsReconnectRequired:
+      "このパネルをエクスポートするには Google スプレッドシートを再接続してください。",
     googleSheetsExportFailed:
       "Google スプレッドシートへのエクスポートに失敗しました: {{message}}",
     viewSql: "SQLを見る",
@@ -2263,6 +2273,13 @@ export default {
   semanticLayer: {
     addDefinition: "定義を追加",
     adminOnlyNote: "組織の管理者のみが定義を変更できます。",
+    dbtEmpty: "dbt のメトリクスはまだありません。",
+    dbtLoadFailed:
+      "dbt のメトリクスを読み込めませんでした。もう一度お試しください。",
+    dbtNotConnected:
+      "設定 › 連携 で dbt Cloud を接続すると、ここにメトリクスが表示されます。",
+    dbtPartial: "一部の dbt メトリクスを読み取れませんでした。",
+    dbtSection: "dbt Semantic Layer",
     definitionsSection: "定義",
     edit: "編集",
     editNamed: "{{name}} を編集",

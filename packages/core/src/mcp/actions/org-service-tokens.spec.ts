@@ -1,7 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { isActionExposedToExternalAgents } from "../../action.js";
-import { LocalDevCredentialRefusedError } from "../../server/local-dev-identity.js";
 
 const mintOrgServiceTokenMock = vi.fn();
 const { OrgServiceTokenAppUrlError } = vi.hoisted(() => ({
@@ -60,6 +59,7 @@ let requestContext: Record<string, unknown> | undefined;
 vi.mock("../../server/request-context.js", () => ({
   getRequestContext: () => requestContext,
   getRequestIsLoopback: () => requestContext?.isLoopbackRequest === true,
+  getRequestUserEmail: () => requestContext?.userEmail,
   getRequestRunContext: () => undefined,
 }));
 
@@ -190,19 +190,14 @@ describe("create-org-service-token", () => {
     expect(mintOrgServiceTokenMock).not.toHaveBeenCalled();
   });
 
-  it("leaves the local development identity check to the mint and writes no governance when it refuses", async () => {
-    mintOrgServiceTokenMock.mockRejectedValue(
-      new LocalDevCredentialRefusedError(),
-    );
+  it("refuses the local development identity off loopback before minting or writing governance", async () => {
     await expect(
       createAction.run({ name: "ci" }, CTX({ userEmail: "dev@local.test" })),
     ).rejects.toMatchObject({
-      name: "LocalDevCredentialRefusedError",
+      errorCode: "privileged_operation_refused",
       statusCode: 403,
     });
-    expect(mintOrgServiceTokenMock).toHaveBeenCalledWith(
-      expect.objectContaining({ createdBy: "dev@local.test" }),
-    );
+    expect(mintOrgServiceTokenMock).not.toHaveBeenCalled();
     expect(upsertPolicyMock).not.toHaveBeenCalled();
   });
 

@@ -25,9 +25,6 @@ vi.mock("@/pages/design-editor/generation-prompt-directives", () => ({
   designGenerationDirectives: vi.fn(() => []),
   designTemplateRefinementDirectives: vi.fn(() => []),
   formatUploadedFileContext: vi.fn(() => ""),
-  generationAttemptDirectives: vi.fn((generationAttemptId?: string) =>
-    generationAttemptId ? [`generationAttemptId=${generationAttemptId}`] : [],
-  ),
   imageAttachmentsFromUploadedFiles: vi.fn(() => []),
 }));
 
@@ -85,42 +82,6 @@ describe("runStartRetryGeneration output baseline", () => {
     for (const [, patch] of mocks.patchPendingGeneration.mock.calls) {
       expect(patch).toHaveProperty("outputBaselineFiles", []);
     }
-  });
-});
-
-describe("runStartRetryGeneration submission token", () => {
-  beforeEach(() => vi.clearAllMocks());
-
-  it("gives each retry its own token in the context and the pending record", async () => {
-    const args = createArgs();
-
-    await runStartRetryGeneration(args, promptState, 2, "manual");
-    await runStartRetryGeneration(args, promptState, 3, "manual");
-
-    const tokens = vi
-      .mocked(args.agentSubmit)
-      .mock.calls.map(
-        ([, context]) => /generationAttemptId=(\S+)/.exec(context)?.[1],
-      );
-    expect(tokens).toHaveLength(2);
-    expect(tokens[0]).toBeTruthy();
-    expect(tokens[1]).toBeTruthy();
-    expect(tokens[0]).not.toBe(tokens[1]);
-    const stored = mocks.patchPendingGeneration.mock.calls.map(
-      ([, patch]) => patch.generationAttemptId,
-    );
-    expect(stored).toEqual([tokens[0], tokens[0], tokens[1], tokens[1]]);
-  });
-
-  it("submits once when a duplicate retry arrives in the same tick", async () => {
-    const args = createArgs();
-
-    const first = runStartRetryGeneration(args, promptState, 2, "manual");
-    const second = runStartRetryGeneration(args, promptState, 2, "manual");
-    await Promise.all([first, second]);
-
-    expect(args.agentSubmit).toHaveBeenCalledTimes(1);
-    expect(args.retryInFlightRef.current).toBe(false);
   });
 });
 

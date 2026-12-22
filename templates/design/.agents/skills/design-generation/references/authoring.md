@@ -648,22 +648,30 @@ for elements entering, `ease-in` for elements leaving. Animate only
 
 ## Imagery
 
-Generate real images for anything a real product would photograph or
-illustrate: hero backgrounds, product shots, portraits/avatars, testimonial
-photos, marketing/editorial imagery. Don't generate images for utility UI —
-icons, data tables, form chrome, and dashboard widgets should stay as
-tokened SVG/CSS, not photos.
+Generate real raster images for content a real product would photograph or
+commission as art: hero backgrounds, product shots, portraits/avatars,
+testimonial photos, marketing/editorial imagery, and imagery the user asks for
+or the brief clearly calls for. Keep utility UI (icons, charts, data tables,
+form chrome, dashboard widgets, logos) and simple vector illustrations as
+tokened SVG/CSS. Do not force imagery onto every screen, and never replace
+requested imagery with SVG.
 
-- **Use the Assets generation tool** (`generate-asset`, or `insert-asset` once
-  an asset is chosen) instead of `<img>` placeholder URLs or colored-div
-  stand-ins — for raster generation, restyling, or editing existing
-  screenshots/photos. Always pass `callerAppId: "design"`. If no Assets MCP
-  tool is available, Assets is not connected for this organization: say so
-  (an org owner or admin can run `connect-assets-mcp`) and do not try to reach
-  another app. If the user attached an image, use its hosted chat-attachment
-  URL or call `upload-image` to create one before passing it to Assets. If no
-  image/upload provider is configured, say that specific setup is needed and
-  continue any non-image Design work separately.
+When using Design `generate-image` for raster imagery, choose a Nano Banana or
+OpenAI Image raster model. Arrow models return editable SVG and are for
+requests that explicitly call for editable vector art, not raster imagery.
+
+- **Use an image-generation tool** (Design `generate-image` or first-party
+  Assets MCP `generate-asset`) instead of `<img>` placeholder URLs or
+  colored-div stand-ins — for raster generation, restyling, or editing existing
+  screenshots/photos. Pass `callerAppId: "design"` to Assets. If neither tool
+  is directly callable, discover one with `tool-search`; only report image
+  generation unavailable if neither can be discovered. When Assets itself is
+  absent, still try Design `generate-image` if directly callable; otherwise
+  discover it with `tool-search`, and report image generation unavailable only
+  if neither generator can be discovered. When a user
+  attaches an image, use its hosted chat-attachment URL or `upload-image`
+  before passing it to Assets. If no image/upload provider is configured, say
+  what setup is needed and continue non-image work separately.
 - **Write image prompts as art direction, not a one-line label.** Specify
   subject, composition, lens/framing, lighting, and palette, and tie the
   palette/mood back to the design's own `:root` tokens so the image reads as
@@ -678,11 +686,13 @@ tokened SVG/CSS, not photos.
   Mismatched aspect ratios force ugly crops in the browser.
 - **Always write real `alt` text** describing the image's content — never
   leave `alt=""` on a meaningful (non-decorative) image.
-- **Placement is a two-step pass**: when the Assets picker returns a selected
-  asset, preserve its `assetId`, `runId`, and URLs verbatim; call `insert-asset`
-  to place the chosen image, then do one `edit-design` pass (using
-  `get-design-snapshot` first) to adjust surrounding layout/spacing if the
-  inserted figure doesn't sit flush with the rest of the design.
+- **Placement is a two-step pass**: after Design `generate-image` or Assets
+  `generate-asset` returns a successful URL, call `insert-asset` with that URL
+  to place it. When the Assets picker returns a selected asset, preserve its
+  `assetId`, `runId`, and URLs verbatim and call `insert-asset` to place it.
+  Then do one `edit-design` pass (using `get-design-snapshot` first) to adjust
+  surrounding layout/spacing if the inserted figure doesn't sit flush with the
+  rest of the design.
 - **Vector illustrations stay inline `<svg>`.** When `generate-design`,
   `present-design-variants`, or `edit-design` saves an `<svg>` with an edge of
   64px or more, each shape and `<text>` becomes its own layer, and each `<use>`

@@ -18,7 +18,6 @@ import {
   reconcileIntroducedIdsInHtml,
 } from "../shared/code-layer.js";
 import { parseDesignDataBlob } from "../shared/full-app.js";
-import { GENERATION_ATTEMPT_MARKER_KEY } from "../shared/generation-attempt-marker.js";
 import { isStandaloneHttpUrl } from "../shared/html-content.js";
 import {
   assertDesignHtmlEditIntegrity,
@@ -49,6 +48,10 @@ import {
 } from "../shared/source-workspace.js";
 import { getDb, schema } from "./db/index.js";
 import { failOnSourceInputError } from "./lib/fail-on-source-input-error.js";
+import {
+  recordFrameElementEdits,
+  recordFrameElementEditsRaw,
+} from "./lib/frame-element-edits.js";
 import {
   LegacyEmailFrameTypeNotStoredError,
   writeWithLegacyEmailFrameTypes,
@@ -596,7 +599,6 @@ async function writeInlineSourceFileContent(
     allowUrlBackedTransition?: boolean;
     /** Stored with the content, in the same transaction. */
     frameType?: StoredScreenFrameType;
-    generationAttemptId?: string;
   },
   storedLegacyEmailIds: LegacyEmailIds,
 ): Promise<{
@@ -999,32 +1001,26 @@ async function writeInlineSourceFileContent(
       }
 
       let frameTypeData: string | undefined;
-      if (requestedFrameType !== undefined || args.generationAttemptId) {
-        const currentData = await readDesignDataForUpdate(tx, args.designId);
-        let nextData = currentData;
+      if (requestedFrameType !== undefined) {
+        const designData = await readDesignDataForUpdate(tx, args.designId);
         if (
-          requestedFrameType !== undefined &&
-          storedScreenFrameType(currentData, args.file.id) !==
-            requestedFrameType
+          storedScreenFrameType(designData, args.file.id) !== requestedFrameType
         ) {
-          nextData = withScreenFrameTypeLayout(
-            currentData,
-            args.file.id,
-            requestedFrameType,
-            resolveScreenFrameType({
-              designData: currentData,
-              fileId: args.file.id,
-              content: current.content,
-            }),
+          // The type's layout commits with it, so a stored email type never
+          // sits on web geometry if a later layout pass fails.
+          frameTypeData = JSON.stringify(
+            withScreenFrameTypeLayout(
+              designData,
+              args.file.id,
+              requestedFrameType,
+              resolveScreenFrameType({
+                designData,
+                fileId: args.file.id,
+                content: current.content,
+              }),
+            ),
           );
         }
-        if (args.generationAttemptId) {
-          nextData = {
-            ...nextData,
-            [GENERATION_ATTEMPT_MARKER_KEY]: args.generationAttemptId,
-          };
-        }
-        if (nextData !== currentData) frameTypeData = JSON.stringify(nextData);
       }
       await tx
         .update(schema.designs)
@@ -1033,6 +1029,12 @@ async function writeInlineSourceFileContent(
           ...(frameTypeData === undefined ? {} : { data: frameTypeData }),
         })
         .where(eq(schema.designs.id, args.designId));
+      await recordFrameElementEdits(tx, {
+        designId: args.designId,
+        frameId: args.file.id,
+        before: currentFile.content,
+        after: authoritativeContent,
+      });
 
       return {
         content: authoritativeContent,
@@ -1348,6 +1350,12 @@ async function writeInlineSourceFilesBatchContent(
             }
           }
 
+          await recordFrameElementEditsRaw(tx, {
+            designId: args.designId,
+            frameId: item.fileId,
+            before: current.content,
+            after: item.content,
+          });
           await lease.persist(tx, item.content);
         }
 

@@ -35,7 +35,6 @@ import {
   reconcileIntroducedIdsInHtml,
 } from "../shared/code-layer.js";
 import { designOutputWriteReceipt } from "../shared/generation-output-receipt.js";
-import { isDesignGenerationAttemptId } from "../shared/generation-provenance.js";
 import {
   assertLockedLayersPreserved,
   LockedLayerEditError,
@@ -270,16 +269,6 @@ export default defineAction({
         .describe(
           "File to edit (e.g. 'index.html'). Defaults to index.html only when fileId is omitted.",
         ),
-      generationAttemptId: z
-        .string()
-        .refine(isDesignGenerationAttemptId, {
-          message:
-            "generationAttemptId must be 16-128 letters, digits, - or _.",
-        })
-        .optional()
-        .describe(
-          "The exact token for this UI-submitted generation, when supplied.",
-        ),
       targetNodeIds: z
         .array(z.string().min(1).max(256))
         .max(25)
@@ -361,7 +350,6 @@ export default defineAction({
       mode,
       replacementContent,
       targetNodeIds,
-      generationAttemptId,
     },
     context,
   ) => {
@@ -518,7 +506,6 @@ export default defineAction({
           file: workspaceFile,
           content: nextContent,
           expectedVersionHash: live.versionHash,
-          ...(generationAttemptId ? { generationAttemptId } : {}),
         });
       } catch (error) {
         if (

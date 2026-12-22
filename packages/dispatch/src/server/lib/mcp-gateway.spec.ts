@@ -4809,6 +4809,35 @@ describe("createGrantedDispatchMcpEmbedSession", () => {
     });
   });
 
+  it("reports a never-sent missing embed tool as a typed 424", async () => {
+    const mint = () =>
+      runWithRequestContext(
+        {
+          userEmail: "owner@example.test",
+          requestOrigin: "http://localhost:8092",
+        },
+        () =>
+          createWorkspaceSsoEmbedSession({
+            app: "analytics",
+            path: "/dashboards",
+          }),
+      );
+    const message =
+      'MCP server "target" does not expose tool "create_embed_session"';
+    mocks.managerCallTool.mockRejectedValueOnce(
+      Object.assign(new Error(message), { name: "NotSentFixture" }),
+    );
+
+    await expect(mint()).rejects.toMatchObject({
+      errorCode: "embed_session_tool_unavailable",
+      statusCode: 424,
+    });
+
+    const uncertainOutcome = new Error(message);
+    mocks.managerCallTool.mockRejectedValueOnce(uncertainOutcome);
+    await expect(mint()).rejects.toBe(uncertainOutcome);
+  });
+
   it("skips malformed granted app URLs when matching embed URLs", async () => {
     mocks.discoverAgents.mockResolvedValue([
       {

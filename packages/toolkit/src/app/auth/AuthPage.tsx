@@ -1,6 +1,7 @@
 import {
   captureAttribution,
   getAnalyticsAnonymousId,
+  getAnalyticsPageLoadId,
   getAnalyticsSessionId,
 } from "@agent-native/core/client/analytics";
 import { postAnalyticsBeacon } from "@agent-native/core/client/analytics-beacon";
@@ -23,7 +24,12 @@ import { openOAuthPopup } from "@agent-native/core/client/oauth-popup";
 import { navigateForSession } from "@agent-native/core/client/use-session";
 import { consentBannerMessagesForLocale } from "@agent-native/core/localization/privacy-choice-messages";
 import { normalizeLocaleCode } from "@agent-native/core/localization/shared";
-import { canonicalTrackingEvent } from "@agent-native/core/shared/analytics-events";
+import {
+  AGENT_SIGNALS_PAGEVIEW_PROPERTY,
+  AGENT_SIGNALS_VERSION,
+  PAGE_LOAD_PAGEVIEW_PROPERTY,
+  canonicalTrackingEvent,
+} from "@agent-native/core/shared/analytics-events";
 import { AUTH_SIGNUP_INVITE_ONLY_CODE } from "@agent-native/core/shared/auth-copy";
 import type {
   AuthLocaleOption,
@@ -787,6 +793,7 @@ export function AuthPage(props: AuthPageProps) {
   const [ssoBusy, setSsoBusy] = React.useState(false);
   const [copiedLocalMode, setCopiedLocalMode] = React.useState(false);
   const signupViewTrackedRef = React.useRef(false);
+  const pageviewTrackedRef = React.useRef(false);
   const pendingSignupPassword = React.useRef("");
   const oauthPollTimer = React.useRef<number | null>(null);
   const oauthPollInFlight = React.useRef(false);
@@ -1175,6 +1182,24 @@ export function AuthPage(props: AuthPageProps) {
     trackingApp,
     view,
   ]);
+
+  // This document never loads the app bundle that installs pageview tracking,
+  // so a browser signup that starts here has no pageview unless it sends one
+  // itself. The query string is left out: it can carry sign-in callback
+  // material.
+  React.useEffect(() => {
+    if (pageviewTrackedRef.current) return;
+    pageviewTrackedRef.current = true;
+    const { hostname, origin, pathname } = window.location;
+    trackAuth(trackingApp, "pageview", {
+      hostname,
+      path: pathname,
+      url: `${origin}${pathname}`,
+      navigation_type: "load",
+      [AGENT_SIGNALS_PAGEVIEW_PROPERTY]: AGENT_SIGNALS_VERSION,
+      [PAGE_LOAD_PAGEVIEW_PROPERTY]: getAnalyticsPageLoadId(),
+    });
+  }, [trackingApp]);
 
   const localDevAllowed = React.useMemo(
     () =>

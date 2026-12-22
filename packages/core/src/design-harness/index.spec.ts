@@ -17,6 +17,7 @@ describe("@agent-native/core/design-harness", () => {
       "guideIdSchema",
       "listStyles",
       "palettes",
+      "plannedExperimentDirection",
       "resolvedStyleSchema",
       "styleIdSchema",
       "styleOptionsSchema",

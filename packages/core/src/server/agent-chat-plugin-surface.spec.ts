@@ -406,7 +406,9 @@ describe("request-scoped action surface", () => {
     expect(route).toContain("...orgScope,");
     expect(route).toContain("const titleRequestContext = {");
     expect(route).toContain("requestOrigin: getForwardedRequestOrigin(event)");
-    expect(route).toContain("isLoopbackRequest: isLoopbackRequest(event)");
+    expect(route).toContain(
+      "isLoopbackRequest: isLocalDevLoopbackRequest(event)",
+    );
     expect(route).toContain(
       "isDirectLoopbackRequest: isDirectLoopbackRequest(event)",
     );
@@ -456,7 +458,7 @@ describe("request-scoped action surface", () => {
       "requestOrigin: getForwardedRequestOrigin(event)",
     );
     expect(queueMutation).toContain(
-      "isLoopbackRequest: isLoopbackRequest(event)",
+      "isLoopbackRequest: isLocalDevLoopbackRequest(event)",
     );
     expect(queueMutation).toContain(
       "isDirectLoopbackRequest: isDirectLoopbackRequest(event)",

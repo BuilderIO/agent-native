@@ -1,0 +1,292 @@
+import {
+  reviewFor,
+  reviewOriginal,
+  reviews,
+  reviewSections,
+} from "../components/store-site/guides";
+import { highlightsFor } from "../components/store-site/guides/highlights";
+import {
+  inlineMarkdown,
+  studyMarkdown,
+} from "../components/store-site/guides/markdown";
+import type { AppGuide } from "../components/store-site/guides/types";
+import { alternatives } from "../components/store-site/store-alternatives-data";
+import {
+  feedbackFor,
+  feedbackMarkdown,
+  feedbackMeaning,
+} from "../components/store-site/store-community-data";
+import { questionsFor } from "../components/store-site/store-comparison-questions";
+import { editorPrice } from "../components/store-site/store-comparison-sources";
+import { dataDate } from "../components/store-site/store-data-date";
+import { developmentMarkdown } from "../components/store-site/store-development";
+import { speedRatios } from "../components/store-site/store-fieldwork";
+import type { guideScore as scoreGuide } from "../components/store-site/store-file-results";
+import {
+  labels,
+  evidenceUrl,
+  featureReport,
+} from "../components/store-site/store-photo-report-data";
+import { reviewCopy } from "../components/store-site/store-review-data";
+import {
+  appValues,
+  gradeCoverage,
+  gradesMarkdown,
+  missingGrades,
+  originalValues,
+} from "../components/store-site/store-scoring";
+import { ownReports } from "./store-fieldwork.server";
+import { guideScores } from "./store-report.server";
+
+function requiredCell<T>(cells: T[], index: number) {
+  const value = cells.at(index);
+  if (value === undefined) throw new Error("Incomplete review matrix");
+  return value;
+}
+export function reviewReport(review: AppGuide) {
+  const guide = alternatives.find((g) => g.slug === review.original);
+  if (!guide) throw new Error("Missing comparison: " + review.original);
+  const { rows, fieldwork, originalScores } = guideScores(guide);
+  const grid = featureReport(guide.slug, review.id) ?? fieldwork?.grid;
+  if (!grid) throw new Error("Missing feature grid");
+  const score = rows.find((row) => row.id === review.id);
+  if (!score) throw new Error("Missing score for " + review.id);
+  const names = [review.name, reviewOriginal(review).name];
+  const indices = names.map((name) => grid.apps.indexOf(name));
+  if (indices.includes(-1)) throw new Error("Missing editor for " + review.id);
+  const pair = {
+    apps: names,
+    rows: grid.rows.map((row) => ({
+      ...row,
+      note: review.notes?.[row.id] ?? row.note,
+      values: indices.map((i) => requiredCell(row.values, i)),
+      sources: indices.map((i) => requiredCell(row.sources, i)),
+      tested: indices.flatMap((i, index) =>
+        row.tested?.includes(i) ? [index] : [],
+      ),
+    })),
+  };
+  const shared = fieldwork?.trial;
+  // Graded against every editor in the guide, so both pages show the same number.
+  const ratios = speedRatios(
+    grid.apps,
+    shared,
+    guide.slug,
+    fieldwork?.additionalTrials,
+  );
+  const speeds = Object.fromEntries(
+    names.map((name, i) => [
+      name,
+      requiredCell(ratios, requiredCell(indices, i)),
+    ]),
+  );
+  // Without performance text the page has no timing section, so Markdown skips it too.
+  const trials = review.performance
+    ? [
+        ...(shared
+          ? [
+              {
+                ...shared,
+                ...(review.speed && { scope: review.speed }),
+                runs: shared.runs.filter((run) => pair.apps.includes(run.app)),
+              },
+            ]
+          : []),
+        ...(fieldwork?.additionalTrials ?? [])
+          // Every app ran the launch test, which a review can leave out.
+          .filter(
+            (trial) =>
+              trial.runs.some((run) => run.app === review.name) &&
+              (trial.runs.length <= 2 || review.launch),
+          )
+          .map((trial) =>
+            trial.runs.length > 2
+              ? {
+                  ...trial,
+                  ...(review.launch && { scope: review.launch }),
+                  runs: trial.runs.filter((run) => pair.apps.includes(run.app)),
+                }
+              : trial,
+          ),
+      ]
+    : [];
+  const related = [
+    {
+      name: reviewOriginal(review).guideLink,
+      path: guide.path,
+      icon: reviewOriginal(review).icon,
+    },
+    ...guide.apps
+      .filter((app) => app.id !== review.id)
+      .map((app) => {
+        const other = reviewFor(app.id);
+        const icon = "/store-preview/icons/" + app.icon;
+        return other
+          ? { name: other.name + " review", path: other.path, icon }
+          : { name: app.name, path: "/apps/store/" + app.id + "/", icon };
+      }),
+  ];
+  return {
+    review,
+    score,
+    originalScores,
+    grid: pair,
+    trials,
+    feedback: [
+      ...(review.reports ?? []).map(ownReports),
+      ...(fieldwork?.feedback ?? []),
+    ],
+    speeds,
+    highlights: highlightsFor(review.id),
+    related,
+  };
+}
+
+export function buildReviewPages(
+  guideScore: typeof scoreGuide,
+  siteUrl: string,
+) {
+  return reviews.map((review) => {
+    const canonical = new URL(review.path, siteUrl);
+    const original = reviewOriginal(review);
+    const {
+      score: row,
+      grid,
+      trials,
+      feedback,
+      highlights,
+      related,
+      originalScores,
+    } = reviewReport(review);
+    const result = guideScore(row);
+    const { project } = result;
+    const grades = [appValues(result), originalValues(originalScores)] as const;
+    const coverage = gradeCoverage([...grades]);
+    const quotes = highlights.map(({ url: href, ...quote }) => ({
+      ...quote,
+      href,
+    }));
+    const samples = [review.name, original.name].flatMap((name) => {
+      const item = feedbackFor({ feedback }, name);
+      if (!item) return [];
+      if (!quotes.length) return [item];
+      return [{ ...item, quotes: name === review.name ? quotes : [] }];
+    });
+    const { verdict } = review;
+    const list = (points: string[]) =>
+      points.map((point) => "- " + point).join("\n");
+    const markdown = [
+      "# " + review.title,
+      verdict?.intro ?? review.intro ?? review.description,
+
+      "## Grades",
+      "### " + review.name,
+      gradesMarkdown(grades[0], coverage.shown).join("\n"),
+      "### " + original.name,
+      gradesMarkdown(grades[1], coverage.shown).join("\n"),
+      missingGrades(review.name, grades[0]),
+      ...(verdict
+        ? [
+            "## " + reviewCopy.good,
+            list(verdict.good),
+            "## " + reviewCopy.bad,
+            list(verdict.bad),
+          ]
+        : []),
+      "## " + review.headline,
+      review.body,
+
+      review.result,
+      review.snag,
+      ...(review.proof
+        ? [
+            "[" +
+              reviewCopy.proof +
+              "](" +
+              evidenceUrl.replace(
+                "README.md",
+                "fieldwork/visual/README.md#" + review.proof,
+              ) +
+              ")",
+          ]
+        : []),
+      "## " + review.comparison,
+      review.tradeoff,
+      ...grid.rows.map(
+        (item) =>
+          "### " +
+          item.name +
+          "\n\n" +
+          grid.apps
+            .map((app, i) => {
+              const text = app + " · " + labels[requiredCell(item.values, i)];
+              const source = item.sources[i];
+              return source ? `[${text}](${source})` : text;
+            })
+            .join(" · ") +
+          (item.note ? "\n\n" + item.note : ""),
+      ),
+      ...reviewSections(review).map(studyMarkdown),
+      "## " + review.compatibility.heading,
+      `${review.compatibility.body} [${review.compatibility.evidence.label}](${review.compatibility.evidence.href})`,
+      ...(trials.length ? ["## Performance", review.edition] : []),
+      ...trials.flatMap((t) => [
+        t.scope,
+        t.summary,
+        ...t.runs.flatMap((r) =>
+          r.tasks.map(
+            (task) =>
+              r.app + " · " + task.task + " (ms) · " + task.ms.join(", "),
+          ),
+        ),
+        t.method,
+        "[Measurements](" + t.source + ")",
+      ]),
+      ...(trials.length ? [dataDate("performance")] : []),
+      "## " + reviewCopy.cost,
+      ...grid.apps.map((name) => {
+        const price = editorPrice(name);
+        return `[${name} · ${price.label}](${price.url}) ${price.note}`;
+      }),
+      "## " + reviewCopy.voice,
+      feedbackMeaning,
+      ...samples.flatMap((sample) => [
+        "### " + sample.name,
+        feedbackMarkdown(sample),
+        ...(sample.href ? ["[Reports](" + sample.href + ")"] : []),
+      ]),
+      review.feedback,
+      ...(review.method ?? []).map(inlineMarkdown),
+      ...(project
+        ? [
+            "## Development",
+            review.activity,
+            developmentMarkdown([review.name, original.name]).join("\n"),
+          ]
+        : []),
+      "## Would we switch?",
+      review.takeaway,
+      "## Frequently asked questions",
+      ...(questionsFor(review.id) ?? []).flatMap(
+        ([question, answer, label, href]) => [
+          "### " + question,
+          answer,
+          `[${label}](${new URL(href, canonical).href})`,
+        ],
+      ),
+      "[Get " + review.name + "](/apps/store/" + review.id + "/)",
+      "## " + reviewCopy.related,
+      ...related.map(
+        ({ name, path }) => `- [${name}](${new URL(path, canonical).href})`,
+      ),
+    ]
+      .filter((part) => part !== undefined)
+      .join("\n\n");
+    return {
+      path: review.path,
+      title: review.title,
+      description: review.description,
+      markdown,
+    };
+  });
+}

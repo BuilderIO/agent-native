@@ -290,11 +290,9 @@ describe("present-design-variants", () => {
   });
 
   it("writes variants as overview screens and asks the user with chat buttons", async () => {
-    const generationAttemptId = "variant-token-1234567890abcdef";
     const result = await action.run({
       designId: "design_123",
       prompt: "Pick a calmer mobile direction",
-      generationAttemptId,
       variants: [
         {
           id: "pure-white",
@@ -339,7 +337,6 @@ describe("present-design-variants", () => {
       "file-a",
       expect.stringContaining("One"),
     );
-    expect(mocks.designData.lastGenerationAttemptId).toBe(generationAttemptId);
 
     expect(mocks.writeAppStateForCurrentTab).toHaveBeenCalledWith("navigate", {
       view: "editor",
@@ -845,18 +842,6 @@ describe("present-design-variants", () => {
     expect(action.schema.safeParse(withVariants(5)).success).toBe(true);
     expect(action.schema.safeParse(withVariants(1)).success).toBe(false);
     expect(action.schema.safeParse(withVariants(6)).success).toBe(false);
-    expect(
-      action.schema.safeParse({
-        ...withVariants(2),
-        generationAttemptId: "token-1234567890abcdef",
-      }).success,
-    ).toBe(true);
-    expect(
-      action.schema.safeParse({
-        ...withVariants(2),
-        generationAttemptId: "short",
-      }).success,
-    ).toBe(false);
   });
 
   it("can render compact variants from direction summaries without inline HTML", async () => {

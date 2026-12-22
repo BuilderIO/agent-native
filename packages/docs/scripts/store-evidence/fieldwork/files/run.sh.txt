@@ -1,0 +1,5 @@
+#!/bin/bash
+set -eu
+cd "$(dirname "$0")"
+export TMPDIR="$PWD/"
+exec sandbox-exec -f guard.sb "$(which node)" browsers.cjs

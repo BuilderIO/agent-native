@@ -40,9 +40,6 @@ vi.mock("@/pages/design-editor/generation-prompt-directives", () => ({
   designTemplateRefinementDirectives: vi.fn(() => []),
   designVariantGenerationDirectives: vi.fn(() => []),
   formatUploadedFileContext: mocks.formatUploadedFileContext,
-  generationAttemptDirectives: vi.fn((generationAttemptId?: string) =>
-    generationAttemptId ? [`generationAttemptId=${generationAttemptId}`] : [],
-  ),
   imageAttachmentsFromUploadedFiles: mocks.imageAttachmentsFromUploadedFiles,
   promptRequestsVariantExploration: vi.fn(() => false),
 }));
@@ -144,25 +141,6 @@ describe("runResumePendingGeneration", () => {
       );
     },
   );
-  it("carries the stored submission token into the resumed context without minting another", async () => {
-    mocks.readPendingGeneration.mockReturnValue({
-      prompt: "Create a departures board",
-      files: [],
-      skipQuestions: true,
-      generationAttemptId: "stored-token-1234567890",
-    });
-    const args = createArgs();
-
-    runResumePendingGeneration(args);
-
-    await vi.waitFor(() => expect(args.agentSubmit).toHaveBeenCalledOnce());
-    const context = vi.mocked(args.agentSubmit).mock.calls[0]?.[1];
-    expect(context).toContain("generationAttemptId=stored-token-1234567890");
-    expect(mocks.patchPendingGeneration).not.toHaveBeenCalledWith(
-      "design-1",
-      expect.objectContaining({ generationAttemptId: expect.anything() }),
-    );
-  });
   it("restores the pending tab without resetting the canonical run tracker", () => {
     mocks.readPendingGeneration.mockReturnValue({
       runTabId: "run-tab",

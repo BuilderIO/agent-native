@@ -219,6 +219,48 @@ describe("interact capture bridge", () => {
     await page.close();
   });
 
+  it("waits for a still-loading app to render before copying its page", async () => {
+    const page = await browser.newPage();
+    const frame = await openInteractFrame(page);
+    await waitForMessage(page, INTERACT_READY);
+    await frame.evaluate(() => {
+      document.body.innerHTML =
+        '<div role="status" aria-label="Loading application">Loading</div>';
+      setTimeout(() => {
+        document.body.innerHTML = "<main>Snow report</main>";
+      }, 400);
+    });
+    await post(page, {
+      type: INTERACT_CAPTURE,
+      requestId: 10,
+      mode: "visible",
+    });
+    const result = await waitForMessage(page, INTERACT_CAPTURE_RESULT);
+    expect(result).toMatchObject({ requestId: 10, ok: true });
+    expect(String(result.html)).toContain("Snow report");
+    expect(String(result.html)).not.toContain("Loading application");
+
+    await frame.evaluate(() => {
+      document.body.insertAdjacentHTML(
+        "beforeend",
+        '<div role="status" aria-label="Loading results">Loading</div>',
+      );
+      setTimeout(() => {
+        document.querySelector('[aria-label="Loading results"]')?.remove();
+      }, 3_000);
+    });
+    await post(page, { type: INTERACT_CAPTURE, requestId: 11, mode: "page" });
+    await page.waitForFunction(() =>
+      (window as unknown as { __messages: Message[] }).__messages.some(
+        (message) => message.requestId === 11,
+      ),
+    );
+    const loaded = await waitForMessage(page, INTERACT_CAPTURE_RESULT);
+    expect(loaded).toMatchObject({ requestId: 11, ok: true });
+    expect(String(loaded.html)).toContain("Loading results");
+    await page.close();
+  });
+
   it("leaves the app's empty toast region out of a copy", async () => {
     const page = await browser.newPage();
     const frame = await openInteractFrame(page);
@@ -375,7 +417,7 @@ describe("interact capture bridge", () => {
     {
       name: "an app shell whose columns scroll inside a 100vh page",
       body: `<style>body{margin:0}</style><div style="height:100vh;display:flex;overflow:hidden"><section style="overflow:auto;height:100%"><div style="height:7000px">Column</div></section></div>`,
-      documentHeight: 600,
+      documentHeight: 7000,
     },
     {
       name: "a page that clips its own overflow",

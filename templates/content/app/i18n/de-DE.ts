@@ -53,7 +53,7 @@ const database = {
     "Um eine Seite zu ändern, bearbeite ihre Datei auf GitHub.",
   githubModeReview: "Vor dem Zurückschreiben prüfen",
   githubModeReviewHelp:
-    "Seiten werden hier bearbeitet, und jeder Push wird mit diesen Änderungen zusammengeführt.",
+    "Seiten werden hier bearbeitet. Der GitHub-Bot von Content schlägt diese Änderungen in einem Pull Request vor, und jeder Push wird mit ihnen zusammengeführt.",
   githubModeBotNotInstalled:
     "Zum Bearbeiten hier braucht dieses Repository den GitHub-Bot von Content.",
   githubModeInstallBot: "Bot auf GitHub installieren",
@@ -217,7 +217,7 @@ const database = {
   sourceEditingGitHub:
     "Du kannst diese Seiten hier nicht bearbeiten. Bearbeite sie auf GitHub.",
   sourceEditingGitHubReview:
-    "Du kannst diese Seiten hier bearbeiten. Änderungen bleiben in Content, und jeder Push zu GitHub wird mit ihnen zusammengeführt.",
+    "Du kannst diese Seiten hier bearbeiten. Wenn der GitHub-Bot von Content auf diesem Repository installiert ist, schlägt er diese Änderungen in einem Pull Request vor. Jeder Push zu GitHub wird mit ihnen zusammengeführt.",
   sourceEditingNotion:
     "Du kannst die Details aus Notion hier nicht bearbeiten. Bearbeite sie in Notion.",
   sourceEditingBuilderDetails:
@@ -245,6 +245,8 @@ const database = {
   sourceMatchedOn: "Seiten werden über {{field}} zugeordnet.",
   sourceMatchedOnIgnoringCase:
     "Seiten werden über {{field}} zugeordnet, ohne Groß- und Kleinschreibung zu beachten.",
+  sourceAmbiguousMatch:
+    "Einige Zellen sind leer, weil mehrere Quellzeilen passen. Prüfe das Abgleichfeld auf Duplikate.",
   sourceMatchedOnCustom:
     "Seiten werden über {{field}} mit einer eigenen Regel zugeordnet.",
   sourceUnlinkKeepsPages:
@@ -873,7 +875,7 @@ const editor = {
     "Nur Ansicht. Diese Seite folgt einer Datei in GitHub und wird nach jedem Push aktualisiert.",
   githubSourceOpenFile: "In GitHub öffnen",
   githubSourceReview:
-    "Diese Seite folgt einer Datei in GitHub. Änderungen hier bleiben in Content, und jeder Push wird mit ihnen zusammengeführt.",
+    "Diese Seite folgt einer Datei in GitHub. Wenn der GitHub-Bot von Content auf dem Repository installiert ist, schlägt er Änderungen von hier in einem Pull Request vor. Jeder Push wird mit diesen Änderungen zusammengeführt.",
   githubSourceConflict:
     "Ein Push zu GitHub hat etwas geändert, das auch hier bearbeitet wurde. Deshalb hat diese Seite ihre Änderungen behalten und diese Version der Datei übersprungen.",
   githubSourceUseFile: "GitHub-Version verwenden",
@@ -888,6 +890,16 @@ const editor = {
   githubSourceTryAgain: "Erneut versuchen",
   githubSourceUseFileHeldAgain:
     "Die Seite wurde nach der Anfrage bearbeitet. Content hat diese Änderungen behalten und die GitHub-Version nicht übernommen.",
+  githubSourceReviewSends:
+    "Diese Seite folgt einer Datei in GitHub. Änderungen hier gehen in einen Pull Request, und jeder Push wird mit ihnen zusammengeführt.",
+  githubWriteBackInPullRequest: "In PR #{{number}}",
+  githubWriteBackWaiting: "Neue Änderungen warten",
+  githubWriteBackWaitingReason:
+    "Neue Änderungen an dieser Seite warten darauf, an GitHub gesendet zu werden.",
+  githubWriteBackRefused: "Neue Änderungen nicht gesendet",
+  githubWriteBackRefusedReason:
+    "Neue Änderungen an dieser Seite können nicht an GitHub gesendet werden.",
+  githubWriteBackLine: "Siehe Zeile {{line}} der Datei.",
   syncedPageBuilder: "Diese Seite stammt aus dem Modell {{name}} in Builder.",
   syncedPageBuilderReadOnly:
     "Änderungen hier werden nicht an Builder gesendet.",
@@ -1105,6 +1117,8 @@ const editor = {
     imageAdded: "Bild hinzugefügt",
     imagesAdded: "Bilder hinzugefügt",
     imageBroken: "Bild konnte nicht geladen werden",
+    audioBroken: "Audio konnte nicht geladen werden",
+    videoBroken: "Video konnte nicht geladen werden",
     imageCopied: "Bild kopiert.",
     imageDownloadStarted: "Bild-Download gestartet.",
     imageLinkHint: "Funktioniert mit jedem Bild aus dem Internet",
@@ -1639,10 +1653,12 @@ const rawLiterals = {
   publicDocument: {
     chat: "Chat",
     freeAndOpenSource: "Kostenlos und Open Source auf GitHub",
+    openToRead: "Öffne diese Seite in Content, um sie zu lesen.",
     pagePath: "Seitenpfad",
     privateDescription:
       "Bitte den Eigentümer, es mit deinem Konto oder Arbeitsbereich zu teilen, bevor du diesen Link öffnest.",
     privateTitle: "Dieses Dokument ist privat",
+    restInContent: "Das ist der Anfang der Seite. Der Rest steht in Content.",
     signIn: "Anmelden",
     signUp: "Registrieren",
     signUpFree: "Kostenlos registrieren",

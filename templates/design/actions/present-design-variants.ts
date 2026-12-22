@@ -28,9 +28,7 @@ import {
   type CanvasFramePlacement,
 } from "../shared/canvas-frames.js";
 import { getOverviewScreenFileIds } from "../shared/design-files.js";
-import { GENERATION_ATTEMPT_MARKER_KEY } from "../shared/generation-attempt-marker.js";
 import { designOutputWriteReceipt } from "../shared/generation-output-receipt.js";
-import { isDesignGenerationAttemptId } from "../shared/generation-provenance.js";
 import { assertDesignHtmlWellFormed } from "../shared/html-integrity.js";
 import { widthToPrefix } from "../shared/responsive-classes.js";
 import {
@@ -856,15 +854,6 @@ export default defineAction({
       .describe(
         "Set true to make every direction one fixed canvas with no responsive breakpoint frames. App surfaces get breakpoint frames otherwise; exact dimensions and static artwork such as ads have none either way. False or left out changes nothing.",
       ),
-    generationAttemptId: z
-      .string()
-      .refine(isDesignGenerationAttemptId, {
-        message: "generationAttemptId must be 16-128 letters, digits, - or _.",
-      })
-      .optional()
-      .describe(
-        "The exact token for this UI-submitted generation, when supplied.",
-      ),
     deleteSupersededSetIds: z
       .array(z.string())
       .optional()
@@ -907,7 +896,6 @@ export default defineAction({
       variants,
       deleteSupersededSetIds,
       fixedCanvas,
-      generationAttemptId,
     } = input;
     await assertAccess("design", designId, "editor");
     attempt.start({
@@ -977,7 +965,6 @@ export default defineAction({
         : { removedSetIds: [], removedFileIds: [] };
 
     const now = new Date().toISOString();
-    const markerAttemptId = generationAttemptId ?? attempt.id;
     const variantSetId = nanoid();
     let screenFileIds: string[] = [];
     const screenContents = new Map<string, string>();
@@ -1131,9 +1118,6 @@ export default defineAction({
           canvasFrames: mergedFrames.canvasFrames,
           screenMetadata: previousMetadata,
           designVariantSets: previousVariantSets,
-          ...(savedScreenCount > 0
-            ? { [GENERATION_ATTEMPT_MARKER_KEY]: markerAttemptId }
-            : {}),
           ...(!useResponsiveFrames ||
           classifyBreakpointSet(current.breakpointSet) !== "absent"
             ? {}
@@ -1162,8 +1146,6 @@ export default defineAction({
           : null;
         const persistedScreens = Array.isArray(set?.screens) ? set.screens : [];
         return (
-          (savedScreenCount === 0 ||
-            current[GENERATION_ATTEMPT_MARKER_KEY] === markerAttemptId) &&
           (!useResponsiveFrames || hasBreakpointSet(current.breakpointSet)) &&
           screens.every((screen) => {
             const frame = canvasFrames[screen.id];

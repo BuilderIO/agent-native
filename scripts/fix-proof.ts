@@ -125,6 +125,13 @@ if (trackedChanges()) couldNotRun("commit or set aside local changes first");
 
 const head = git("rev-parse", "HEAD").trim();
 const fix = fixFlag === -1 ? null : git("rev-parse", opts[fixFlag + 1]).trim();
+if (
+  fix &&
+  git("rev-list", "--parents", "-n", "1", fix).trim().split(" ").length !== 2
+)
+  couldNotRun(
+    `fix commit ${fix.slice(0, 9)} is a merge or a root commit; cite the single-parent commit that holds the fix`,
+  );
 // With --fix, only that commit's files go back, to their state before it.
 const base = fix
   ? git("rev-parse", `${fix}^`).trim()
