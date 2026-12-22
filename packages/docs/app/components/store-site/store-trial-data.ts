@@ -269,7 +269,7 @@ const trials = [
     height: 350,
     alt: "Distinct colors in our exported maps. Base color had 44, roughness 52, normal two and metallic and height one each. Only height was 16-bit.",
     instructions:
-      "Import the square tile into TextureCraft, paint a stripe and export the texture maps. Open the base color and height images side by side.",
+      "In TextureCraft for Mac, choose File → New Project and select the tile as the 3D mesh. Paint a stripe and export the texture maps. Open the base color and height images side by side.",
     check:
       "If you want a raised stripe, look for it in the height map. Our 16-bit height image held only one value, so it couldn’t give the stripe any relief.",
     samples: [["Download the UV tile (OBJ)", "tile.obj"]],
