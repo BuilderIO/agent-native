@@ -120,7 +120,8 @@ it("keeps app links and visible switching advice in the generated guides", async
   expect(html).toContain("Toggle Last State");
   // oracle-change: The feature summary keeps the version and method in the linked evidence.
   // oracle-change: The file count moved from the feature note to PSD compatibility.
-  expect(html).toContain("PhotoCraft opened all 26 files");
+  // oracle-change: The result now says the files ran in the web version.
+  expect(html).toContain("PhotoCraft’s web version opened all 26 files");
   expect(html).toContain("photocraft/editing/README.md");
   // oracle-change: One support mark accepts primary sources or direct results.
   expect(html).toContain(
@@ -153,11 +154,24 @@ it("keeps app links and visible switching advice in the generated guides", async
   const markdown = pages.find(
     (p) => p.path === "/apps/alternatives/photoshop/",
   )?.markdown;
+  // oracle-change: The page now shows each app's own good and bad points. The text version keeps the summaries.
+  const guide = alternativesGuide("photoshop");
+  const reviews = [
+    guide?.original.review,
+    ...Object.values(guide?.apps ?? {}).map(({ review }) => review),
+  ].filter((review) => review !== undefined);
+  expect(reviews).toHaveLength(3);
+  const words = html.replace(/<\/?strong[^>]*>/g, "");
+  for (const { good, bad } of reviews)
+    for (const point of [...good, ...bad])
+      expect(words).toContain(
+        renderToStaticMarkup(<>{point.replaceAll("**", "")}</>),
+      );
+  // oracle-change: Compositor has too few reports for a summary of what people love.
+  expect(markdown?.match(/Users love\b/g)).toHaveLength(2);
+  expect(markdown?.match(/Users miss\b/g)).toHaveLength(3);
   for (const output of [html, markdown]) {
     // oracle-change: Secondary suggestions name the original product in both formats.
-    // oracle-change: Compositor has too few reports for a summary of what people love.
-    expect(output?.match(/Users love\b/g)).toHaveLength(2);
-    expect(output?.match(/Users miss\b/g)).toHaveLength(3);
     expect(output).toContain("Other alternatives to Adobe Photoshop");
     expect(output).toContain("https://www.photopea.com/");
     // oracle-change: Individual times and sources stay in the expanded chart.
@@ -300,9 +314,8 @@ it("includes the editable drawing pairs in every language and keeps the PDF test
 it.each([
   "photoshop",
   "figma",
-  // oracle-change: Acrobat and Word now bring their own checked page files, without the old exercise.
+  // oracle-change: Acrobat, Word and Lightroom now bring their own checked page files, without the old exercise.
   "illustrator",
-  "lightroom",
   "tldraw",
 ])(
   "puts the decision and sources before the %s exercise on both surfaces",
