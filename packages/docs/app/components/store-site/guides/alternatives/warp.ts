@@ -4,8 +4,6 @@ import type { AlternativesGuide } from "../types";
 export const warpAlternatives: AlternativesGuide = {
   slug: "warp",
   lead: "Warp treats every command as a block you can copy, search and share, with an AI agent close by. Ghostty is a fast, native terminal that stays out of your way. Both are free and open source now, so the real question is how much you want your terminal to do for you.",
-  overview:
-    "**Blocks, the text box and shared links are the real losses.** If you mostly run short commands, you may not notice. If you spend your day reading long logs and passing results to other people, you will.",
   original: {
     intro:
       "Warp is a terminal rebuilt around blocks and a text editor, with a coding agent built in.",

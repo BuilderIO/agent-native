@@ -4,8 +4,6 @@ import type { AlternativesGuide } from "../types";
 export const manusAlternatives: AlternativesGuide = {
   slug: "manus",
   lead: "Manus takes a job, such as researching fifty suppliers, and comes back with a finished report while you do something else. OpenClaw can take on the same kind of job on your own computer, with the AI model you choose. The app is free, but you become the person who sets it up and keeps an eye on it.",
-  overview:
-    "**You lose the finished product more than the abilities.** Manus wraps research, slides, websites and hosting in one place. OpenClaw matches most of the underlying skills, and adds local models and a longer list of chat apps, but you put the pieces together.",
   original: {
     intro:
       "Manus is a hosted assistant that plans a job, works through it on its own cloud computer, and hands back something finished.",

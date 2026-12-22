@@ -43,7 +43,7 @@ export const vsCode: OriginalGuide = {
       kind: "images",
       id: "merge-conflicts",
       heading: "Merge conflicts",
-      body: "Visual Studio Code: Both versions on top, the result underneath. VS Code (OSS): The same merge editor as VS Code. Zed: Pick a side right in the file.",
+      body: "VS Code: Both versions on top, the result underneath. VS Code (OSS): The same merge editor as VS Code. Zed: Pick a side right in the file.",
       images: [
         {
           label: "VS Code",
@@ -67,7 +67,7 @@ export const vsCode: OriginalGuide = {
       kind: "images",
       id: "git",
       heading: "Git",
-      body: "Visual Studio Code: Old and new code, side by side. VS Code (OSS): The same view as VS Code. Zed: Changed files and the commit box sit beside your code.",
+      body: "VS Code: Old and new code, side by side. VS Code (OSS): The same view as VS Code. Zed: Changed files and the commit box sit beside your code.",
       images: [
         {
           label: "VS Code",
@@ -91,7 +91,7 @@ export const vsCode: OriginalGuide = {
       kind: "images",
       id: "debugging",
       heading: "Debugging",
-      body: "Visual Studio Code: The paused line is highlighted, with the call stack on the left. VS Code (OSS): The same debugger, in a browser. Zed: The paused line is highlighted, with the call stack underneath.",
+      body: "VS Code: The paused line is highlighted, with the call stack on the left. VS Code (OSS): The same debugger, in a browser. Zed: The paused line is highlighted, with the call stack underneath.",
       images: [
         {
           label: "VS Code",
@@ -115,7 +115,7 @@ export const vsCode: OriginalGuide = {
       kind: "images",
       id: "terminal",
       heading: "Terminal",
-      body: "Visual Studio Code: Along the bottom, under your code. VS Code (OSS): Runs on the machine that hosts it. Zed: Docked under the file you’re working on.",
+      body: "VS Code: Along the bottom, under your code. VS Code (OSS): Runs on the machine that hosts it. Zed: Docked under the file you’re working on.",
       images: [
         {
           label: "VS Code",
@@ -139,7 +139,7 @@ export const vsCode: OriginalGuide = {
       kind: "images",
       id: "finding-files",
       heading: "Finding files",
-      body: "Visual Studio Code: Type part of a name and jump straight there. VS Code (OSS): The same shortcut and the same list. Zed: Type part of a name here too.",
+      body: "VS Code: Type part of a name and jump straight there. VS Code (OSS): The same shortcut and the same list. Zed: Type part of a name here too.",
       images: [
         {
           label: "VS Code",
@@ -163,7 +163,7 @@ export const vsCode: OriginalGuide = {
       kind: "images",
       id: "side-by-side-files",
       heading: "Side-by-side files",
-      body: "Visual Studio Code: Split as often as you like. VS Code (OSS): Works the same way here. Zed: Each side keeps its own tabs.",
+      body: "VS Code: Split as often as you like. VS Code (OSS): Works the same way here. Zed: Each side keeps its own tabs.",
       images: [
         {
           label: "VS Code",

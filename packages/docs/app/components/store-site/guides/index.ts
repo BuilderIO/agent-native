@@ -1,3 +1,4 @@
+import { chatgptAlternatives } from "./alternatives/chatgpt";
 import { claudeCodeAlternatives } from "./alternatives/claude-code";
 import { conductorAlternatives } from "./alternatives/conductor";
 import { manusAlternatives } from "./alternatives/manus";
@@ -7,6 +8,7 @@ import { warpAlternatives } from "./alternatives/warp";
 import { compositor } from "./apps/compositor";
 import { openclaw } from "./apps/openclaw";
 import { photocraft } from "./apps/photocraft";
+import { chatgpt } from "./originals/chatgpt";
 import { claudeCode } from "./originals/claude-code";
 import { conductor } from "./originals/conductor";
 import { manus } from "./originals/manus";
@@ -24,6 +26,7 @@ import type {
 // Listed by hand: the sitemap plugin loads this in plain Node, where
 // import.meta.glob does not exist.
 const originals: OriginalGuide[] = [
+  chatgpt,
   claudeCode,
   conductor,
   manus,
@@ -36,6 +39,7 @@ const originals: OriginalGuide[] = [
 export const reviews: AppGuide[] = [photocraft, compositor, openclaw];
 
 const alternatives: AlternativesGuide[] = [
+  chatgptAlternatives,
   claudeCodeAlternatives,
   conductorAlternatives,
   manusAlternatives,
