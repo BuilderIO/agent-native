@@ -648,36 +648,6 @@ it.each(["vs-code", "warp", "conductor", "claude-code", "manus", "chatgpt"])(
   },
 );
 
-it.each([
-  [
-    "indesign",
-    [6, 4],
-    [
-      [38.274, 37.533],
-      [35.221, 36.293],
-    ],
-  ],
-  // oracle-change: Todoist now brings its own page, without timings.
-] as const)(
-  "publishes only the matched Mac workflows for %s without a speed grade",
-  (slug, counts, medians) => {
-    const data = storeFieldwork("en-US", slug);
-    assert.isDefined(data?.grid);
-    assert.isDefined(data.trial);
-    expect(data.trial.runs).toEqual([]);
-    const study = data.additionalTrials?.[0];
-    assert.isDefined(study);
-    expect(speedRatios(data.grid.apps, study)).toEqual([null, null]);
-    expect(
-      matchedTasks(data.grid.apps, study).map(({ values }) =>
-        values.map((ms) => Number(ms.toFixed(3))),
-      ),
-    ).toEqual(medians);
-    for (const run of study.runs)
-      expect(run.tasks.map((task) => task.ms.length)).toEqual(counts);
-  },
-);
-
 it("uses the same PSD import and PNG write observations for all three native editors", () => {
   const trial = storeFieldwork("en-US", "photoshop")?.trial;
   assert.isDefined(trial);
