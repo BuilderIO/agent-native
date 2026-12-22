@@ -38,7 +38,7 @@ The [command-line test](hyper.py.txt) supplied the browser path explicitly. All 
 Use an eight-second mono WAV at 48 kHz with a distinctive waveform. Drag it into the project, export a stereo WAV, then align the original and exported waveforms by cross-correlation. Measure the offset from the start of the output and listen for trailing silence.
 
 - **SoundCraft 0.21.0.** All 384,000 input samples aligned at offset 96,256, about 2.005 seconds into the stereo bounce. Correlation establishes that the recording is present. It does not establish a bit-perfect copy. Audacity 4.0.2 stalled at plug-in validation, so we could not run the same task there.
-- **openDAW Studio 0.5.2 (web).** We moved the clip one bar and used the download fallback to save a stereo floating-point WAV. The recording aligned at offset 96,000, two seconds into the file, with silence at the end. A bar’s duration depends on the project tempo and meter. We did not verify the Helio 3.18 MIDI workflow.
+- **openDAW Studio 0.5.2 (web).** We moved the clip one bar and used the download fallback to save a stereo floating-point WAV. The recording aligned at offset 96,000, two seconds into the file, with silence at the end. A bar’s duration depends on the project tempo and meter.
 
 Both offsets describe the position of the recording inside the file.
 
@@ -59,6 +59,8 @@ The drivers below reproduce the workflow steps. To adapt them, remove the final 
 - [Output checks](validate.py.txt) and [video verification](verify.py.txt) require the source WAV, score, rendered outputs and FFmpeg with ffprobe. Run `python3 validate.py` in a scratch copy containing those outputs to write a fresh validation file. The image checks expect the original colors and title positions. Adjust them for a different scene.
 
 ### What changed in the WAV?
+
+For changes to individual notes, see [the MIDI checks in openDAW and Helio](#editing-a-midi-note-in-opendaw-and-helio).
 
 We decoded the individual stereo channels with FFmpeg. Each app produced three identical files. Left and right matched in both exports. Both contained the full eight seconds of audio.
 
@@ -124,6 +126,37 @@ synthetic project.
 ### Standalone openDAW Studio web observations
 
 The [PCM24 records](pcm24.csv) retain the start position in seconds, center pan and run order. The first editor in each pair was openDAW Studio (od) or SoundCraft (sc). Only openDAW Studio has timing columns. Import ends at the first matching waveform screenshot, so the capture interval affects that reading. The export interval includes the bounce, the Save click and the local WAV download. Setup, import, screenshots and validation fall outside the export interval. These four-second trials are separate from the eight-second WAV trials above, where the mix timer stopped when Save appeared.
+
+## Editing a MIDI note in openDAW and Helio
+
+On December 22, 2026, we opened the same [four-bar MIDI file](harbor-theme.mid) in [openDAW Studio 0.5.2](https://github.com/andremichelle/openDAW/tree/8984bf5adf302d12e2da3a00200fc24e086d946e) and [Helio 3.18 for Mac](https://github.com/helio-fm/helio-sequencer) on an M4 Max Mac. We checked the saved notes without timing the edits or playing audio. We didn’t run Ableton Live.
+
+The file has one note per beat in 4/4 at 120 BPM. Each note lasts three quarters of a beat and has velocity 96. Find the highest note at bar three, beat three. Both apps identify it as MIDI key 72, but openDAW calls it C4 and Helio calls it C5.
+
+### How to repeat the edits
+
+- **openDAW.** Create a Nano instrument, right-click its track header and choose Import MIDI File. Double-click the note region and set the lower editor’s Snap control to 1/8. To export at each step, right-click the region in the upper timeline and choose Export to Midi-File.
+- **Helio.** Choose Open a project and select the MIDI file. Keep the initial zoom. Export with Command-E. Click the note again after each export. The highlight could remain after the piano roll lost keyboard focus.
+
+Export once before editing. Select the highest note and press Up once. Export, reselect the raised note and press Right once. Export again. In openDAW, save the local project and reopen it from Projects in a new tab in the same browser session. In Helio, quit and relaunch the app to restore the project. Export a fourth time in each editor.
+
+### What the files contained
+
+The source used 480 ticks per quarter note. The two editors used different resolutions. The table gives the start and end ticks for note 11 in each export.
+
+| Step            | MIDI key | openDAW at 96 ticks per beat | Helio at 960 ticks per beat |
+| --------------- | -------: | ---------------------------: | --------------------------: |
+| Before editing  |       72 |                    960–1,032 |                9,600–10,320 |
+| After Up        |       73 |                    960–1,032 |                9,600–10,320 |
+| After Right     |       73 |                  1,008–1,080 |               10,080–10,800 |
+| After reopening |       73 |                  1,008–1,080 |               10,080–10,800 |
+
+After accounting for resolution, all 16 pitches, start points, end points and channels agreed across editors at each step. Within each editor, the final two exports matched byte for byte. We decoded all four openDAW files again and compared the notes with the recorded Helio results.
+
+- **Velocity.** openDAW kept every velocity at 96. Helio lowered all 16 to 95 on the first export and kept them there.
+- **Song settings.** The openDAW region files contained only note events. They omitted the source tempo and time signature. Set those in the destination project before checking alignment. We didn’t reimport these files into another editor.
+
+We built the unmodified Studio source locally and ran it in headless Chromium 159.0.8154.6 with external requests blocked. With local file system access disabled in Chromium, Studio used its own file input and download fallback. We didn’t verify the native file picker. See also [the separate WAV export checks](#what-changed-in-the-wav).
 
 ## Undo and redo on a title clip
 

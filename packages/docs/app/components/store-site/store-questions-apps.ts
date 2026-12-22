@@ -466,7 +466,7 @@ export const appsQuestions: Record<string, Question[]> = {
     ],
     [
       "How can I tell whether a portrait mask survived the move to PhotoCraft?",
-      "**Open a PSD copy and paint on the mask.** Switch between a light and a dark background to see whether you can still refine the edge around the hair.",
+      "**Open a PSD copy and paint on the mask.** Check the hair against light and dark backgrounds. Our Mac test used a mask created in PhotoCraft. It stayed editable in a .pcraft file, but that doesn’t establish how a PSD mask will import.",
       "PhotoCraft’s PSD and mask support",
       "https://github.com/storytold/photocraft/blob/3d66f4ef4448acd3ff969884df052d4b8cacf2f7/docs/file-format-parity.md",
     ],

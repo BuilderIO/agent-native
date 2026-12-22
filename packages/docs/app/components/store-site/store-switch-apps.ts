@@ -301,12 +301,12 @@ export const appsGuides: Partial<Record<string, Reading>> = {
       compositor: {
         fit: "Arrange finished images in layers.",
         detail:
-          "Place a portrait and a background on separate layers. Zoom in to line up the subject, then use the Navigator to check the full composition. Save a second layout and use the Compare edits mod to judge the crop.",
+          "Add a headline above a photo and save the .comp project. Reopen it, double-click the headline and change one word. Use Save As to keep both versions. Export a PNG from each and check that only the new word changed.",
       },
       photocraft: {
         fit: "Retouch a portrait and refine a mask.",
         detail:
-          "Put the cutout over white and then over black. Look around hair and glasses for a bright or dark outline. The Check fringes mod helps with this step. Save and reopen the project to make sure you can still paint on the mask.",
+          "Use Save As and choose PhotoCraft to keep a .pcraft project. Reopen it and paint on the mask again. If the canvas still shows transparent areas after you disable the mask, export a PNG to check the result. Reopening the saved project refreshed our view.",
       },
       lightcraft: {
         fit: "Develop a set of RAW photos.",

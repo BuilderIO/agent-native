@@ -218,7 +218,7 @@ export const docsQuestions: Record<string, Question[]> = {
     ],
     [
       "Can I reopen a NoteCraft sketch tomorrow to keep drawing?",
-      "**Draw in OneNote if you need editable strokes tomorrow.** In NoteCraft, try File → Print → Save as PDF. We haven’t verified the PDF download in the Store edition. Open the file and check the text and pen marks together. If anything is missing, take a screenshot before closing the tab.",
+      "**Draw in OneNote if you need editable strokes tomorrow.** In the NoteCraft browser editor, try File → Print → Save as PDF. We haven’t verified the PDF download in the Store edition. Open the file and check the text and pen marks together. If anything is missing, take a screenshot before closing the tab.",
       "How NoteCraft prepares the PDF download",
       "https://github.com/AlienTechSoftware/notecraft/blob/f3b267d4c2e13ea82058001ad140839b9d851b0e/crates/ui-egui/src/app.rs#L11911-L11958",
     ],

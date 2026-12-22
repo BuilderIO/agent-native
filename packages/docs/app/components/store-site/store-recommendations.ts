@@ -100,7 +100,7 @@ export const recommendations: Record<string, string> = {
   "apple-notes":
     "Choose Memos for a private Markdown notebook on your Mac. Keep a separate copy of your attachments. Stay in Apple Notes if you **search inside scans** or share an iCloud checklist.",
   onenote:
-    "Keep **drawings you’ll edit again** in OneNote. Use NoteCraft for a quick sketch during a call. Save a screenshot before refreshing or closing the tab.",
+    "Keep **drawings you’ll edit again** in OneNote. For local text notes, NoteCraft for Mac kept our edits. If you sketch in the browser demo, take a screenshot before closing the tab.",
   typora:
     "Choose StackEdit if you like to check image paths beside the pictures they load. Stay with Typora if you want to **resize tables by dragging** and insert rows directly in the finished table.",
   "google-calendar":
