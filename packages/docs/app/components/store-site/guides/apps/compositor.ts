@@ -79,7 +79,7 @@ export const compositor: AppGuide = {
   takeaway:
     "**Compositor makes sense for Mac users who design their own graphics.** For a podcast cover or tour poster, you can keep one editable project and export a fresh image for each release. We’d steer clear of Compositor for client PSDs. Even when every layer was present, the color or lettering could change enough to spoil the design.",
   feedback:
-    "Compositor has no overall grade yet. We timed opening a PSD and writing a PNG, but not saving or blur, so we can’t grade its performance.",
+    "Compositor has no overall grade yet. We timed opening a PSD and writing a PNG, but not saving or blur, so we can’t grade its performance. It also needs more user reports.",
   method: [
     [
       "We used Compositor 2.1.1 for the sample PSDs, cutouts, object removal, the space photo, the city name and the Smart Object template. We turned off network access, update checks and access to coding agents’ folders in our copy. The timings, the poster we sent back to Photoshop, the project we saved and reopened, and the other pictures of the window come from version 1.9.5, without those limits. So do the pictures of the space photo and the city name, because 2.1.1 had the same problems.",
@@ -129,7 +129,7 @@ export const compositor: AppGuide = {
               src: "/store-preview/guides/compositor/cutout.webp",
               alt: "The same owl cut out in Compositor, with a patch of background left between the feathers of the left ear",
               width: 2000,
-              height: 1255,
+              height: 1250,
             },
           ],
         },
@@ -165,7 +165,7 @@ export const compositor: AppGuide = {
               src: "/store-preview/guides/compositor/remove-before.webp",
               alt: "An abandoned bus in the desert, outlined with the Lasso in Compositor",
               width: 2000,
-              height: 1255,
+              height: 1250,
             },
             {
               label: "Photoshop",
@@ -179,7 +179,7 @@ export const compositor: AppGuide = {
               src: "/store-preview/guides/compositor/remove-after.webp",
               alt: "The bus replaced with desert ground in Compositor, with a hill cut off sharply and two smudges in the sky",
               width: 2000,
-              height: 1255,
+              height: 1250,
             },
           ],
         },
