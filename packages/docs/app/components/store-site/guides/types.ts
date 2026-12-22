@@ -4,7 +4,13 @@
 /** Text with optional links. A plain string is text. */
 export type Inline = string | { text: string; href: string };
 
-export type GuideImage = { label: string; src: string; alt: string };
+export type GuideImage = {
+  label: string;
+  src: string;
+  alt: string;
+  width?: number;
+  height?: number;
+};
 
 /** One image per product from the same job. Use it for color, export or AI output. */
 export type ImageStudy = {
@@ -49,8 +55,8 @@ export type StoryStudy = {
   heading: string;
   blocks: (
     | { text: Inline[] }
-    // Three pictures share a row, four make two rows.
-    | { images: StoryImage[]; square?: boolean }
+    // Up to four pictures share a row. `wide` crops them shorter.
+    | { images: StoryImage[]; wide?: boolean }
   )[];
   credit?: Inline[];
 };

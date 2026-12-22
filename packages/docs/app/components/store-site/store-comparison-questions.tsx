@@ -313,6 +313,12 @@ export const questions: Partial<Record<string, Question[]>> = {
       "Compare the cutouts",
       "#cutouts",
     ],
+    [
+      "Can I swap the picture inside a Smart Object?",
+      "**Yes, for most layouts.** One swap updated every copy in our poster and kept the mask and blur. If the picture is bent into a shape, as in a flag or mug mockup, PhotoCraft can put the new one in flat with no warning. Keep Photoshop for those files.",
+      "See how the features compare",
+      "#matrix",
+    ],
   ],
   compositor: [
     [
