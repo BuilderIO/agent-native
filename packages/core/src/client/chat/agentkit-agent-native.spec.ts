@@ -3073,7 +3073,8 @@ describe("createAgentNativeAgentKitTransport", () => {
     [
       "a missing state on another error code",
       { code: "forbidden", state: "missing" },
-      { code: "forbidden" },
+      "forbidden",
+      expect.not.objectContaining({ state: expect.anything() }),
     ],
     [
       "a nested setup refusal",
@@ -3083,11 +3084,12 @@ describe("createAgentNativeAgentKitTransport", () => {
           state: "missing",
         },
       },
-      { code: "AGENT_CHAT_AI_SETUP_REQUIRED", state: "missing" },
+      "AGENT_CHAT_AI_SETUP_REQUIRED",
+      expect.objectContaining({ state: "missing" }),
     ],
   ])(
     "preserves only authoritative setup state from %s",
-    async (_shape, payload, expected) => {
+    async (_shape, payload, code, expectedState) => {
       const fetcher = vi.fn(
         async (input: string | URL | Request, init?: RequestInit) => {
           if (String(input).endsWith("/threads/parser-thread")) {
@@ -3113,10 +3115,8 @@ describe("createAgentNativeAgentKitTransport", () => {
           messages: [],
         },
       });
-      await expect(result).rejects.toMatchObject({ ...expected, status: 403 });
-      if (_shape === "a missing state on another error code") {
-        await expect(result).rejects.not.toHaveProperty("state");
-      }
+      await expect(result).rejects.toMatchObject({ code, status: 403 });
+      await expect(result).rejects.toEqual(expectedState);
       await transport.dispose();
     },
   );

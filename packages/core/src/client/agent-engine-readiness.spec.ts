@@ -307,7 +307,7 @@ describe("setup hint memory", () => {
       await ensureAgentEngineReadiness({ source });
     }
     firstUnavailable = true;
-    invalidateAgentEngineReadiness(sources[0]!);
+    invalidateAgentEngineReadiness(sources[0]);
     await expect(
       ensureAgentEngineReadiness({ source: sources[0] }),
     ).resolves.toBe("unavailable");
@@ -317,7 +317,7 @@ describe("setup hint memory", () => {
       ensureAgentEngineReadiness({ source: sources[128] }),
     ).resolves.toBe("missing");
     expect(getAgentEngineReadinessStoreCountForTests()).toBe(128);
-    invalidateAgentEngineReadiness(sources[0]!);
+    invalidateAgentEngineReadiness(sources[0]);
     await expect(
       ensureAgentEngineReadiness({ source: sources[0] }),
     ).resolves.toBe("unavailable");
