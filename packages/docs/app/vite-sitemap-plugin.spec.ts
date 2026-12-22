@@ -111,11 +111,10 @@ describe("docs agent web generation", () => {
       expect(review).toContain("- Overall · ");
     }
     const pilot = "/apps/alternatives/conductor/";
-    expect(index).toContain("](" + pilot + "#opencode-vs-t3-code)");
-    expect(byPath.get(pilot)?.markdown).toContain(
-      "coding-tools/controls/README.md",
-    );
-    expect(byPath.get(pilot)?.markdown).toContain("OpenCode");
+    // oracle-change: The checked Conductor guide has no OpenCode section.
+    expect(index).toContain("](" + pilot + ")");
+    expect(byPath.get(pilot)?.markdown).toContain("T3 Code");
+    expect(byPath.get(pilot)?.markdown).not.toContain("opencode-vs-t3-code");
   });
 
   it("connects the benchmark index to the Photoshop study and its data", () => {

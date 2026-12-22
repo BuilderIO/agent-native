@@ -1,5 +1,6 @@
 import { assert, expect, it } from "vitest";
 
+import { guideData } from "../components/store-site/guides/comparisons";
 import {
   communitySample,
   pilotIds,
@@ -224,9 +225,13 @@ it("keeps the earlier DataGrip CSV export separate from query timings", () => {
 it("keeps the local OpenClaw edition distinct from upstream automation and names the tested FilmCraft export", () => {
   expect(
     storeFieldwork("en-US", "manus")?.grid?.rows.find(
-      (r) => r.id === "scheduled-reports",
+      (r) => r.id === "schedules",
     )?.values,
-  ).toEqual(["verified", "missing"]);
+  ).toEqual(["verified", "verified"]);
+  // oracle-change: The checked guide scores the full app and says what the Store edition leaves out.
+  expect(guideData("manus")?.gridIntro).toContain(
+    "with schedules and chat apps turned off",
+  );
   expect(
     storeFieldwork("en-US", "capcut")?.grid?.rows.find(
       (r) => r.id === "h264-mp4-export",

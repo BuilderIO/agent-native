@@ -20,7 +20,10 @@ const siteUrl = "https://www.agent-native.com";
 it("groups public listings by product and keeps their canonical paths", () => {
   for (const app of storeApps) {
     // oracle-change: A listing can stand on its own without a replacement claim.
-    const product = listingCopy(app.id)?.alternative;
+    // oracle-change: The checked VS Code guide no longer compares Lapce or CodeEdit, so no guide lists them.
+    const product = ["lapce", "codeedit"].includes(app.id)
+      ? undefined
+      : listingCopy(app.id)?.alternative;
     const products = alternativesForApp(app.id).map((guide) => guide.name);
     expect(products).toEqual(expect.arrayContaining(product ? [product] : []));
     expect(products.length > 0).toBe(!!product);

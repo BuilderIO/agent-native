@@ -102,9 +102,10 @@ it("links to every guide, including comparisons outside the ranked sample", () =
 it("links from the methodology directly to each merged study and the evidence section", () => {
   const view = show(<StoreBenchmarkMethodology />);
   for (const [name, href] of [
+    // oracle-change: The recovery checks stand on their own now that the OpenCode section is gone.
     [
-      "OpenCode vs. T3 Code",
-      "/apps/alternatives/conductor/#opencode-vs-t3-code",
+      "Recovery checks",
+      "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/coding-tools/controls/README.md",
     ],
     ["Photoshop study", "/apps/alternatives/photoshop/"],
     ["File test criteria", "/oss-benchmarks/methodology/#evidence"],
@@ -112,17 +113,16 @@ it("links from the methodology directly to each merged study and the evidence se
     expect(view.getByRole("link", { name }).getAttribute("href")).toBe(href);
 });
 
-it("filters both rankings and links to the coding comparison and methodology", () => {
+it("filters both rankings and links to the methodology", () => {
   const view = show(<StoreBenchmarks rows={benchmarkRows()} />);
   expect(
     view.getByRole("link", { name: "How we score apps" }).getAttribute("href"),
   ).toBe("/oss-benchmarks/methodology/");
   fireEvent.click(view.getByRole("button", { name: "Coding tools" }));
+  // oracle-change: The OpenCode study is gone from the Conductor guide.
   expect(
-    view
-      .getByRole("link", { name: /OpenCode vs\. T3 Code/ })
-      .getAttribute("href"),
-  ).toBe("/apps/alternatives/conductor/#opencode-vs-t3-code");
+    view.queryByRole("link", { name: /OpenCode vs\. T3 Code/ }),
+  ).toBeNull();
   // oracle-change: An app without an overall score is in the table but not the chart.
   expect(view.getAllByRole("link", { name: /^VS Code \(OSS\)/ })).toHaveLength(
     1,
