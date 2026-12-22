@@ -338,7 +338,6 @@ packages/core/docs/content/locales/ko-KR/agent-surfaces.mdx|Native Chat UI
 packages/core/docs/content/locales/ko-KR/dispatch.mdx|"summarize last week's signups"
 packages/core/docs/content/locales/ko-KR/file-uploads.mdx|No provider
 packages/core/docs/content/locales/ko-KR/messaging.mdx|Microsoft Teams
-packages/core/docs/content/locales/ko-KR/onboarding.mdx|Hide setup
 packages/core/docs/content/locales/ko-KR/plan-plugin.mdx|OAuth in the browser
 packages/core/docs/content/locales/ko-KR/pr-visual-recap.mdx|Another literal.
 packages/core/docs/content/locales/ko-KR/pr-visual-recap.mdx|Fixes and improvements reach this repo automatically on each run.
