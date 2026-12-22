@@ -903,7 +903,6 @@ const sectionCopy = {
   unique: "What’s unique about ",
   good: "The good",
   bad: "The bad",
-  review: "See our {{app}} breakdown",
   full: "See our full {{app}} breakdown",
   further: "Further reading",
 };
@@ -1079,20 +1078,13 @@ function AppSections({
         const actions = (
           <>
             {app && apps.length > 1 && <StoreActions type="app" id={app.id} />}
-            {text?.review && found ? (
-              <Link to={found.path} className={link}>
+            {found && (
+              <Link to={found.path} className={outlined}>
                 {sectionCopy.full.replace("{{app}}", name)}
                 <IconArrowRight size={16} aria-hidden />
               </Link>
-            ) : (
-              review && (
-                <Link to={review.path} className={outlined}>
-                  {sectionCopy.review.replace("{{app}}", name)}
-                  <IconArrowRight size={16} aria-hidden />
-                </Link>
-              )
             )}
-            {item && !review && !text?.review && (
+            {item && !found && !text?.review && (
               <Link className={link} to={path(item.path)}>
                 {t("store.modDetail.about", { app: name })}
                 <IconArrowRight size={15} aria-hidden />
@@ -1412,6 +1404,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
       )}
       {page.locale === "en-US" && (
         <SectionNav
+          apps={products}
           sections={{
             interface: true,
             matrix: true,

@@ -1,3 +1,4 @@
+import { IconArrowDown } from "@tabler/icons-react";
 import type { ReactNode } from "react";
 
 import { options, prices } from "./store-comparison-sources";
@@ -227,9 +228,17 @@ function Row({
         className={"px-4 text-start font-medium " + first + above}
       >
         {href ? (
-          <a href={href} className={label}>
+          <a
+            href={href}
+            className={label + " group/app underline-offset-4 hover:underline"}
+          >
             {icon}
             {name}
+            <IconArrowDown
+              size={15}
+              aria-hidden
+              className="-ms-1.5 text-[var(--b-text-secondary)] group-hover/app:text-[var(--b-text-primary)]"
+            />
           </a>
         ) : (
           <span className={label}>
