@@ -79,7 +79,7 @@ export const compositor: AppGuide = {
   takeaway:
     "**Compositor makes sense for Mac users who design their own graphics.** For a podcast cover or tour poster, you can keep one editable project and export a fresh image for each release. We’d steer clear of Compositor for client PSDs. Even when every layer was present, the color or lettering could change enough to spoil the design.",
   feedback:
-    "Compositor has no overall grade yet. We timed opening a PSD and writing a PNG, but not saving or blur, so we can’t grade its performance. Its PSD reader decoded 23 of 26 files, but we haven’t compared all those images with Photoshop’s output. That leaves compatibility ungraded too. User feedback has no grade because we haven’t found any independent reports we can count, only bug reports and requests on GitHub.",
+    "Compositor has no overall grade yet. We timed opening a PSD and writing a PNG, but not saving or blur, so we can’t grade its performance. Its PSD reader decoded 23 of 26 files, but we haven’t compared all those images with Photoshop’s output. That leaves compatibility ungraded too.",
   original: "photoshop",
   performanceText: {
     scope:
