@@ -2456,6 +2456,9 @@ export function startRun(
         type: "error",
         error: errorMessage,
         ...(errorCode ? { errorCode } : {}),
+        ...(errorCode === RUN_BUDGET_EXHAUSTED_ERROR_CODE
+          ? { recoverable: true }
+          : {}),
         ...(details ? { details } : {}),
         ...(err instanceof EngineError && err.upgradeUrl
           ? { upgradeUrl: err.upgradeUrl }
