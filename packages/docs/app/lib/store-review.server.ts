@@ -27,8 +27,9 @@ import {
 } from "../components/store-site/store-photo-report-data";
 import { reviewCopy } from "../components/store-site/store-review-data";
 import {
-  benchmarkFields,
-  notGraded,
+  appValues,
+  gradesMarkdown,
+  originalValues,
 } from "../components/store-site/store-scoring";
 import { guideScores } from "./store-report.server";
 
@@ -141,8 +142,10 @@ export function buildReviewPages(
       trials,
       feedback = [],
       related,
+      originalScores,
     } = reviewReport(review);
-    const { score, values, project } = guideScore(row);
+    const result = guideScore(row);
+    const { project } = result;
     const samples = [review.name, original.name].flatMap((name) => {
       const item = feedbackFor({ feedback }, name);
       return item ? [item] : [];
@@ -152,17 +155,10 @@ export function buildReviewPages(
       review.intro ?? review.description,
 
       "## Grades",
-      ["Overall", ...benchmarkFields]
-        .map((field, i) => {
-          const value = [score, ...values][i];
-          return (
-            "- " +
-            field +
-            " · " +
-            (value == null ? notGraded : Number(value.toFixed(1)) + "/100")
-          );
-        })
-        .join("\n"),
+      "### " + review.name,
+      gradesMarkdown(appValues(result)).join("\n"),
+      "### " + original.name,
+      gradesMarkdown(originalValues(originalScores)).join("\n"),
       reviewCopy.scope,
       "## " + review.headline,
       review.body,

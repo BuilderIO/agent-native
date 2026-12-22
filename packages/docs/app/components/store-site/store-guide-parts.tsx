@@ -210,28 +210,31 @@ export function RelatedGuides({
         {title}
       </h2>
       <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {items.map((item) => (
-          <Link
-            key={item.path}
-            to={path(item.path)}
-            className="flex min-w-0 items-center gap-3 rounded-xl border border-[var(--b-border-subtle)] p-4 text-[var(--b-text-primary)] no-underline! hover:border-[var(--b-border-default)] hover:bg-[var(--b-bg-raised)]"
-          >
-            {item.icon}
-            <span className="min-w-0 flex-1">
-              <span className="block font-medium">{item.name}</span>
-              {item.detail && (
-                <span className="block text-sm text-[var(--b-text-secondary)]">
-                  {item.detail}
-                </span>
-              )}
-            </span>
-            <IconArrowRight
-              size={17}
-              className="shrink-0 text-[var(--b-text-secondary)] rtl:rotate-180"
-              aria-hidden
-            />
-          </Link>
-        ))}
+        {items.map((item) => {
+          const [page = "", hash] = item.path.split("#");
+          return (
+            <Link
+              key={item.path}
+              to={path(page) + (hash ? "#" + hash : "")}
+              className="flex min-w-0 items-center gap-3 rounded-xl border border-[var(--b-border-subtle)] p-4 text-[var(--b-text-primary)] no-underline! hover:border-[var(--b-border-default)] hover:bg-[var(--b-bg-raised)]"
+            >
+              {item.icon}
+              <span className="min-w-0 flex-1">
+                <span className="block font-medium">{item.name}</span>
+                {item.detail && (
+                  <span className="block text-sm text-[var(--b-text-secondary)]">
+                    {item.detail}
+                  </span>
+                )}
+              </span>
+              <IconArrowRight
+                size={17}
+                className="shrink-0 text-[var(--b-text-secondary)] rtl:rotate-180"
+                aria-hidden
+              />
+            </Link>
+          );
+        })}
       </div>
     </nav>
   );

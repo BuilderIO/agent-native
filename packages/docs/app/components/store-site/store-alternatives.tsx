@@ -56,12 +56,7 @@ import {
 } from "./store-fieldwork";
 import { DesignFidelity, PsdFidelity } from "./store-file-fidelity";
 import { Grade } from "./store-grade";
-import {
-  appGrades,
-  GradeTable,
-  originalGrades,
-  type OriginalScores,
-} from "./store-grade-table";
+import { appGrades, GradeTable, originalGrades } from "./store-grade-table";
 import { groupReport } from "./store-group-report-data";
 import {
   HowWeGrade,
@@ -92,7 +87,7 @@ import { FeatureReport } from "./store-photo-report";
 import { featureReport } from "./store-photo-report-data";
 import { recommendations } from "./store-recommendations";
 import { reviewCopy } from "./store-review-data";
-import { notGraded } from "./store-scoring";
+import { notGraded, type OriginalScores } from "./store-scoring";
 import { useStorePath } from "./store-site-flag";
 import {
   AppIcon,
