@@ -11,8 +11,7 @@ import {
 import type { AppGuide } from "../components/store-site/guides/types";
 import { alternatives } from "../components/store-site/store-alternatives-data";
 import {
-  communitySample,
-  pilotIds,
+  feedbackFor,
   feedbackMarkdown,
 } from "../components/store-site/store-community-data";
 import { questions } from "../components/store-site/store-comparison-questions";
@@ -27,7 +26,11 @@ import {
   featureReport,
 } from "../components/store-site/store-photo-report-data";
 import { reviewCopy } from "../components/store-site/store-review-data";
-import { benchmarkFields } from "../components/store-site/store-scoring";
+import {
+  appValues,
+  gradesMarkdown,
+  originalValues,
+} from "../components/store-site/store-scoring";
 import { guideScores } from "./store-report.server";
 
 function requiredCell<T>(cells: T[], index: number) {
@@ -38,7 +41,7 @@ function requiredCell<T>(cells: T[], index: number) {
 export function reviewReport(review: AppGuide) {
   const guide = alternatives.find((g) => g.slug === review.original);
   if (!guide) throw new Error("Missing comparison: " + review.original);
-  const { rows, fieldwork } = guideScores(guide);
+  const { rows, fieldwork, originalScores } = guideScores(guide);
   const grid = featureReport(guide.slug, review.id);
   if (!grid) throw new Error("Missing feature grid");
   const score = rows.find((row) => row.id === review.id);
@@ -99,17 +102,31 @@ export function reviewReport(review: AppGuide) {
       ),
   ];
   const related = [
-    { name: reviewOriginal(review).guideLink, path: guide.path },
+    {
+      name: reviewOriginal(review).guideLink,
+      path: guide.path,
+      icon: reviewOriginal(review).icon,
+    },
     ...guide.apps
       .filter((app) => app.id !== review.id)
       .map((app) => {
         const other = reviewFor(app.id);
+        const icon = "/store-preview/icons/" + app.icon;
         return other
-          ? { name: other.name + " review", path: other.path }
-          : { name: app.name, path: "/apps/store/" + app.id + "/" };
+          ? { name: other.name + " review", path: other.path, icon }
+          : { name: app.name, path: "/apps/store/" + app.id + "/", icon };
       }),
   ];
-  return { review, score, grid: pair, trials, speeds, related };
+  return {
+    review,
+    score,
+    originalScores,
+    grid: pair,
+    trials,
+    feedback: fieldwork?.feedback,
+    speeds,
+    related,
+  };
 }
 
 export function buildReviewPages(
@@ -119,28 +136,29 @@ export function buildReviewPages(
   return reviews.map((review) => {
     const canonical = new URL(review.path, siteUrl);
     const original = reviewOriginal(review);
-    const { score: row, grid, trials, related } = reviewReport(review);
-    const { score, values, project } = guideScore(row);
+    const {
+      score: row,
+      grid,
+      trials,
+      feedback = [],
+      related,
+      originalScores,
+    } = reviewReport(review);
+    const result = guideScore(row);
+    const { project } = result;
     const samples = [review.name, original.name].flatMap((name) => {
-      const id = pilotIds[name];
-      return id ? [communitySample(id)] : [];
+      const item = feedbackFor({ feedback }, name);
+      return item ? [item] : [];
     });
     const markdown = [
       "# " + review.title,
       review.intro ?? review.description,
 
-      "## Benchmark scores against " + original.name,
-      ["Overall", ...benchmarkFields]
-        .map((field, i) => {
-          const value = [score, ...values][i];
-          return (
-            "- " +
-            field +
-            " · " +
-            (value == null ? "Unscored" : Number(value.toFixed(1)) + "/100")
-          );
-        })
-        .join("\n"),
+      "## Grades",
+      "### " + review.name,
+      gradesMarkdown(appValues(result)).join("\n"),
+      "### " + original.name,
+      gradesMarkdown(originalValues(originalScores)).join("\n"),
       reviewCopy.scope,
       "## " + review.headline,
       review.body,
@@ -177,6 +195,9 @@ export function buildReviewPages(
           "\n\n" +
           item.note,
       ),
+      ...reviewSections(review).map(studyMarkdown),
+      "## " + review.compatibility.heading,
+      `${review.compatibility.body} [${review.compatibility.evidence.label}](${review.compatibility.evidence.href})`,
       "## Performance",
       review.edition,
       ...trials.flatMap((t) => [
@@ -192,10 +213,7 @@ export function buildReviewPages(
         "[Measurements](" + t.source + ")",
       ]),
       dataDate("performance"),
-      ...reviewSections(review).map(studyMarkdown),
-      "## " + review.compatibility.heading,
-      `${review.compatibility.body} [${review.compatibility.evidence.label}](${review.compatibility.evidence.href})`,
-      "## Pricing",
+      "## " + reviewCopy.cost,
       ...grid.apps.map((name) => {
         const price = editorPrice(name);
         return `[${name} · ${price.label}](${price.url}) ${price.note}`;
@@ -204,7 +222,10 @@ export function buildReviewPages(
       ...samples.flatMap((sample) => [
         "### " + sample.name,
         feedbackMarkdown(sample),
-        ...sample.sources.map((s) => "[" + s.label + "](" + s.href + ")"),
+        ...sample.sources.map((s) =>
+          s.href ? "[" + s.label + "](" + s.href + ")" : s.label,
+        ),
+        ...(sample.href ? ["[Reports](" + sample.href + ")"] : []),
       ]),
       review.feedback,
       ...(review.method ?? []).map(inlineMarkdown),

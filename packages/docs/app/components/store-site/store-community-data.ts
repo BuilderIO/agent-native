@@ -1,4 +1,5 @@
 import counts from "../../../scripts/store-evidence/community/december/counts.json";
+import type { Feedback, Fieldwork } from "./store-fieldwork";
 import { evidenceUrl } from "./store-photo-report-data";
 
 type Id = keyof typeof counts;
@@ -144,17 +145,46 @@ export function communitySample(id: Id) {
     };
   });
   const [name, icon, praise, criticism] = apps[id];
-  const topics = [
-    { label: "What users love", body: praise }, // i18n-ignore: English editorial edition only.
-    { label: "What users miss", body: criticism }, // i18n-ignore: English editorial edition only.
-  ].filter(({ body }) => body);
-  return { name, icon, praise, criticism, sources, href, topics };
+  return { name, icon, love: praise, miss: criticism, sources, href };
 }
 
-export function feedbackMarkdown(sample: ReturnType<typeof communitySample>) {
-  return sample.topics
-    .map(({ label, body }) => `**${label}**\n\n${body}`)
-    .join("\n\n");
+export const feedbackLabels = { love: "Users love", miss: "Users miss" };
+
+export function feedbackMarkdown({
+  love,
+  miss,
+  takeaway,
+  quotes = [],
+}: Pick<Feedback, "love" | "miss" | "takeaway" | "quotes">) {
+  const topics = [
+    [feedbackLabels.love, love],
+    [feedbackLabels.miss, miss],
+  ].flatMap(([label, body]) => (body ? [`**${label}**\n\n${body}`] : []));
+  return [
+    ...(topics.length ? topics : takeaway ? [takeaway] : []),
+    ...quotes.map(
+      ({ text, source, href }) => `> “${text}” [${source}](${href})`,
+    ),
+  ].join("\n\n");
+}
+
+export type Reports = Omit<Feedback, "period" | "sources" | "href"> & {
+  sources: (Feedback["sources"][number] & { href?: string })[];
+  href?: string;
+  note?: string | undefined;
+};
+
+export function feedbackFor(
+  fieldwork: Pick<Fieldwork, "feedback"> | undefined,
+  ...names: string[]
+): Reports | undefined {
+  const own = fieldwork?.feedback?.find(({ name }) => names.includes(name));
+  if (own) return own;
+  const name = names.find((entry) => pilotIds[entry]);
+  const id = name && pilotIds[name];
+  if (!id) return;
+  const { sources, love, miss } = communitySample(id);
+  return { name, sources, love, miss, note: communityNotes[id] };
 }
 
 export function isSupportSource(label: string) {

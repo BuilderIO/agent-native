@@ -13,8 +13,8 @@ import { questions } from "./store-comparison-questions";
 import { prices } from "./store-comparison-sources";
 import { dataDate } from "./store-data-date";
 import { matchedTasks } from "./store-fieldwork";
+import { Prices } from "./store-guide-parts";
 import { listingGuides } from "./store-pages";
-import { EditorPrices } from "./store-quick-review";
 import { StoreReview } from "./store-review";
 
 it.each(reviews)(
@@ -89,14 +89,21 @@ it.each(reviews)(
     expect(html.indexOf('id="recommendation"')).toBeGreaterThan(
       html.indexOf('id="reports"'),
     );
+    // oracle-change: Reviews and guides share one section order.
     const order = [
+      "interface",
       "matrix",
+      "file-compatibility",
       "performance",
+      "prices",
+      "reports",
       "development",
       "customization",
       "mods",
       "recommendation",
       "questions",
+      "related-guides",
+      "scoring",
     ];
     expect(
       [...html.matchAll(/ id="([^"]+)"/g)]
@@ -128,13 +135,13 @@ it.each(reviews)(
       (r) => r.path === review.path,
     )?.markdown;
     expect(md).toContain(review.result);
-    expect(md?.split("## Performance")[1]?.split("## Pricing")[0]).toContain(
-      dataDate("performance"),
-    );
-    const related = html.split('id="related-guides"')[1];
-    expect(html.indexOf('id="related-guides"')).toBeGreaterThan(
-      html.indexOf('id="scoring"'),
-    );
+    expect(md).toContain("### Photoshop\n\n- Overall · Not yet graded");
+    expect(
+      md?.split("## Performance")[1]?.split("## What does it cost?")[0],
+    ).toContain(dataDate("performance"));
+    const related = html
+      .split('id="related-guides"')[1]
+      ?.split('id="scoring"')[0];
     assert.isDefined(related);
     expect(related).toContain('href="/apps/alternatives/photoshop/"');
     for (const item of reviews) {
@@ -142,8 +149,9 @@ it.each(reviews)(
       expect(md?.includes(`](${siteUrl}${item.path})`)).toBe(item !== review);
     }
     for (const output of [html, md]) {
-      expect(output?.match(/What users love/g)).toHaveLength(2);
-      expect(output?.match(/What users miss/g)).toHaveLength(2);
+      // oracle-change: Both page types use the same two labels.
+      expect(output?.match(/Users love\b/g)).toHaveLength(2);
+      expect(output?.match(/Users miss\b/g)).toHaveLength(2);
     }
     const faq = questions[review.id];
     assert.isDefined(faq);
@@ -240,9 +248,7 @@ it("rejects an editor with no price in both the table and review Markdown", () =
   try {
     delete prices.Compositor;
     expect(() =>
-      renderToStaticMarkup(
-        <EditorPrices names={["Photoshop", "Compositor"]} />,
-      ),
+      renderToStaticMarkup(<Prices names={["Photoshop", "Compositor"]} />),
     ).toThrow("Missing price for Compositor");
     expect(() =>
       buildReviewPages(guideScore, "https://www.agent-native.com"),

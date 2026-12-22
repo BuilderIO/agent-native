@@ -17,12 +17,13 @@ import { evidenceUrl } from "../components/store-site/store-photo-report-data";
 function dedicatedFeedback(name: string): Feedback {
   const id = pilotIds[name];
   if (!id) throw new Error("Missing community sample for " + name);
-  const { sources, praise, criticism, href } = communitySample(id);
+  const { sources, love, miss, href } = communitySample(id);
   return {
     name,
     sources,
     period: "December 2026",
-    takeaway: praise + " " + criticism,
+    love,
+    miss,
     href,
   };
 }

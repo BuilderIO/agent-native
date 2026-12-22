@@ -251,11 +251,12 @@ it("uses the same feedback counts, links and takeaways when a product has a dedi
     for (const sample of storeFieldwork("en-US", slug)?.feedback ?? []) {
       const id = pilotIds[sample.name];
       if (!id) continue;
-      const { sources, href, praise, criticism } = communitySample(id);
+      const { sources, href, love, miss } = communitySample(id);
       expect(sample).toMatchObject({
         sources,
         href,
-        takeaway: praise + " " + criticism,
+        love,
+        miss,
       });
       names.add(sample.name);
     }

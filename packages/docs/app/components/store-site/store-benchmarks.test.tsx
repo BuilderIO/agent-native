@@ -43,6 +43,7 @@ it("rejects a Photoshop benchmark without a dedicated review", () => {
   ).toThrow("Missing Photoshop review for figcraft");
 });
 
+// oracle-change: The chart now draws only apps with an overall score, so these examples have one.
 // oracle-change: Both chart and ranking link to the measured app within a single comparison guide.
 it.each([390, 1440])(
   "links each bar and row directly to its study at %ipx",
@@ -61,20 +62,16 @@ it.each([390, 1440])(
       event.preventDefault();
     });
     for (const [bar, row, href] of [
-      [
-        /^VS Code \(OSS\) · /,
-        /^VS Code \(OSS\), /,
-        "/apps/alternatives/vs-code/#score-code-server",
-      ],
+      [/^Lapce · /, /^Lapce, /, "/apps/alternatives/vs-code/#score-lapce"],
       [
         /^PhotoCraft · /,
-        /^PhotoCraft, Adobe Photoshop, Score /,
+        /^PhotoCraft, Adobe Photoshop, Overall /,
         "/apps/reviews/photocraft/",
       ],
       [
-        /^FigCraft · /,
-        /^FigCraft, /,
-        "/apps/alternatives/figma/#score-figcraft",
+        /^DBeaver · /,
+        /^DBeaver, /,
+        "/apps/alternatives/datagrip/#score-dbeaver",
       ],
     ] as const) {
       for (const name of [bar, row]) {
@@ -126,12 +123,14 @@ it("filters both rankings and links to the coding comparison and methodology", (
       .getByRole("link", { name: /OpenCode vs\. T3 Code/ })
       .getAttribute("href"),
   ).toBe("/apps/alternatives/conductor/#opencode-vs-t3-code");
+  // oracle-change: An app without an overall score is in the table but not the chart.
   expect(view.getAllByRole("link", { name: /^VS Code \(OSS\)/ })).toHaveLength(
-    2,
+    1,
   );
+  expect(view.getAllByRole("link", { name: /^Zed/ })).toHaveLength(2);
   expect(view.queryByRole("link", { name: /^GridCraft/ })).toBeNull();
   fireEvent.click(view.getByRole("button", { name: "Office" }));
-  expect(view.getAllByRole("link", { name: /^GridCraft/ })).toHaveLength(2);
+  expect(view.getAllByRole("link", { name: /^GridCraft/ })).toHaveLength(1);
   expect(view.queryByRole("link", { name: /^VS Code \(OSS\)/ })).toBeNull();
   fireEvent.click(view.getByRole("button", { name: "Creative" }));
   expect(view.getAllByRole("link", { name: /^PhotoCraft/ })).toHaveLength(2);
@@ -222,36 +221,37 @@ it("updates the ranking without inventing scores for apps with no weighted evide
       .getByRole("link", { name: (name) => name.startsWith(app + ", ") })
       .querySelector(":scope > span:nth-child(3)")?.textContent;
   expect(weights()).toEqual([40, 20, 20, 10, 10]);
-  const gridScore = score("GridCraft");
-  // oracle-change: A grade precedes the smaller numeric score. Missing evidence remains ungraded.
-  expect(gridScore).toMatch(/^[A-D]\d/);
-  fireEvent.change(view.getByRole("slider", { name: "User sentiment" }), {
+  const photoScore = score("PhotoCraft");
+  // oracle-change: An app without a measured performance score has no overall score.
+  expect(photoScore).toMatch(/^[A-D]\d/);
+  expect(score("GridCraft")).toBe("Not yet graded");
+  fireEvent.change(view.getByRole("slider", { name: "User feedback" }), {
     target: { value: "100" },
   });
   expect(weights()).toEqual([0, 0, 0, 0, 100]);
   const photo = rows.find((r) => r.app === "PhotoCraft");
   if (!photo) throw Error("PhotoCraft missing");
   expect(score("PhotoCraft")).toBe("C" + photo.feedback);
-  expect(score("GridCraft")).toBe("—");
+  expect(score("GridCraft")).toBe("Not yet graded");
   fireEvent.change(view.getByRole("slider", { name: "Compatibility" }), {
     target: { value: "100" },
   });
-  expect(score("FigCraft")).toBe("B81");
-  expect(score("Compositor")).toBe("—");
+  expect(score("FigCraft")).toBe("Not yet graded");
+  expect(score("Compositor")).toBe("Not yet graded");
   fireEvent.change(view.getByRole("slider", { name: "Performance" }), {
     target: { value: "100" },
   });
   // oracle-change: Performance-only weighting must leave every held study ungraded.
   for (const row of rows.filter(({ id }) => held.includes(id))) {
-    expect(score(row.app)).toBe("—");
+    expect(score(row.app)).toBe("Not yet graded");
   }
   // oracle-change: Compositor skipped two graded tasks, so it stays ungraded.
-  expect(score("Compositor")).toBe("—");
+  expect(score("Compositor")).toBe("Not yet graded");
   expect(score("PhotoCraft")).toBe("B83");
   expect(score("Brave")).toBe("A96");
   fireEvent.click(view.getByRole("button", { name: "Reset" }));
   expect(weights()).toEqual([40, 20, 20, 10, 10]);
-  expect(score("GridCraft")).toBe(gridScore);
+  expect(score("PhotoCraft")).toBe(photoScore);
 });
 
 it("switches OpenPencil screenshots, captions and full-size links together", async () => {

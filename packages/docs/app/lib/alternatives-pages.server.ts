@@ -47,7 +47,6 @@ import {
   type Trial,
 } from "../components/store-site/store-fieldwork";
 import { compatibilityResults } from "../components/store-site/store-file-results";
-import { display, letterGrade } from "../components/store-site/store-grade";
 import {
   publisherScreens,
   webScreens,
@@ -75,7 +74,11 @@ import {
 } from "../components/store-site/store-photo-report-data";
 import { recommendations } from "../components/store-site/store-recommendations";
 import { reviewCopy } from "../components/store-site/store-review-data";
-import { benchmarkFields } from "../components/store-site/store-scoring";
+import {
+  appValues,
+  gradesMarkdown,
+  originalValues,
+} from "../components/store-site/store-scoring";
 import {
   comparisonTrial,
   drawings,
@@ -249,7 +252,8 @@ function pilotFeedback(names: readonly string[]): Feedback[] {
         name,
         sources: sample.sources,
         href: sample.href,
-        takeaway: feedbackMarkdown(sample),
+        love: sample.love,
+        miss: sample.miss,
         period: "",
       },
     ];
@@ -323,37 +327,19 @@ export function buildAlternativesPages(
             : []),
           ...(slug
             ? [
-                "## Benchmark scores",
+                "## Grades",
                 "",
                 ...(guide && report?.rows.length
                   ? [
                       "### " + guide.name,
                       "",
-                      ...(
-                        [
-                          [
-                            benchmarkFields[2],
-                            report.originalScores.performance,
-                          ],
-                          [benchmarkFields[4], report.originalScores.feedback],
-                        ] as const
-                      ).map(
-                        ([field, value]) =>
-                          "- " +
-                          field +
-                          " · " +
-                          (value === null
-                            ? "Unscored"
-                            : letterGrade(value) +
-                              " · " +
-                              display(value) +
-                              "/100"),
-                      ),
+                      ...gradesMarkdown(originalValues(report.originalScores)),
                       "",
                     ]
                   : []),
                 ...(report?.rows.flatMap((row) => {
-                  const { values, project, compatibility } = guideScore(row);
+                  const result = guideScore(row);
+                  const { compatibility } = result;
                   return [
                     "### " +
                       link(
@@ -365,19 +351,8 @@ export function buildAlternativesPages(
                         ),
                       ),
                     "",
-                    ...values.map((value, i) => {
-                      const grade =
-                        value === null
-                          ? "Unscored"
-                          : (i === 3 && project
-                              ? project.grade
-                              : letterGrade(value)) +
-                            " · " +
-                            display(value) +
-                            "/100";
-                      return "- " + benchmarkFields[i] + " · " + grade;
-                    }),
-                    "- Core features · " +
+                    ...gradesMarkdown(appValues(result)),
+                    "- Feature checks · " +
                       row.supported +
                       " supported, " +
                       row.partial +
@@ -397,11 +372,7 @@ export function buildAlternativesPages(
                         ]
                       : []),
                     ...(row.reports
-                      ? [
-                          "- User sentiment · " +
-                            row.reports +
-                            " scored reports",
-                        ]
+                      ? ["- Scored reports · " + row.reports]
                       : []),
                     "",
                   ];
@@ -413,6 +384,57 @@ export function buildAlternativesPages(
                   " · " +
                   link(benchmarkIndex.title, url(benchmarkIndex.path)),
                 "",
+              ]
+            : []),
+          ...(slug
+            ? [
+                items.length === 1 && items.at(0)
+                  ? "## " + items.at(0)?.name
+                  : "## Top alternatives",
+                "",
+              ]
+            : []),
+          ...items.flatMap((item) => {
+            const app = guide?.apps.find((entry) => entry.name === item.name);
+            const option = app && reading?.options[app.id];
+            return [
+              slug && items.length === 1
+                ? link("Learn more about " + item.name, url(item.path))
+                : (app ? (slug ? "### " : "## ") : "- ") +
+                  link(item.name, url(item.path)),
+              item.description,
+              ...(option
+                ? [
+                    option.detail,
+                    ...(option.example
+                      ? ["", "```", option.example, "```"]
+                      : []),
+                  ]
+                : choice
+                  ? []
+                  : (item.features?.map((feature) => "- " + feature) ?? [])),
+              ...(app
+                ? [
+                    "[" +
+                      (isLinuxOnly(app.id)
+                        ? messages[locale].downloadPage.platforms.linux.primary
+                        : store.modDetail.get) +
+                      " · " +
+                      item.name +
+                      "](" +
+                      url("/download") +
+                      storeDownloadHash({ type: "app", id: app.id }) +
+                      ")",
+                  ]
+                : []),
+              ...(item.source
+                ? ["[" + store.source + "](" + item.source + ")"]
+                : []),
+              "",
+            ];
+          }),
+          ...(slug
+            ? [
                 "## Interface comparison",
                 "",
                 ...(decision
@@ -474,51 +496,36 @@ export function buildAlternativesPages(
                           "",
                         ]),
                     ]),
+              ]
+            : []),
+          ...(feedback.length
+            ? [
+                "## User feedback",
+                "",
+                "These public discussions are a sample. Issue trackers tend to overrepresent problems.",
+                "",
+                ...feedback.flatMap(
+                  ({ name, href, period, sources, ...text }) => [
+                    "### " + link(name, href) + (period ? " · " + period : ""),
+                    "",
+                    feedbackMarkdown(text),
+                    "",
+                    ...sources.map(
+                      ({ label, counts: [positive, mixed, negative] }) => {
+                        const total = positive + mixed + negative;
+                        return `- ${label} · ${total} ${total === 1 ? "report" : "reports"} · ${positive} positive, ${mixed} mixed, ${negative} negative`;
+                      },
+                    ),
+                    "",
+                  ],
+                ),
+                dataDate("sentiment"),
+                "",
+              ]
+            : []),
+          ...(slug
+            ? [
                 ...featureReportMarkdown(slug, grid),
-                "### Price and customization",
-                "",
-                ...names.flatMap((name) => {
-                  const price =
-                      slug === "photoshop" ? editorPrice(name) : prices[name],
-                    custom = options[name];
-                  return price && custom
-                    ? [
-                        "- " +
-                          link(name + " · " + price.label, price.url) +
-                          " " +
-                          link(custom.note, custom.url),
-                      ]
-                    : [];
-                }),
-                "",
-                "### " + developmentTitle + " · " + through,
-                "",
-                ...names.flatMap((name) => {
-                  const project = development(name),
-                    line = activitySummary(name);
-                  return project && line
-                    ? ["- " + link(line, project.url)]
-                    : [];
-                }),
-                "",
-                developmentRule,
-                "",
-                ...(desktop
-                  ? [
-                      "### Other desktop suites to consider",
-                      "",
-                      "Separate checks outside the grades. GenOffice used a command-line edit, LibreOffice saved unedited files and ONLYOFFICE is documented only.",
-                      "",
-                      ...desktop.map(
-                        (item) =>
-                          "- " +
-                          link(item.name, item.url) +
-                          " " +
-                          link(item.note, item.source),
-                      ),
-                      "",
-                    ]
-                  : []),
                 ...(tracker && names.includes(tracker.app)
                   ? [
                       "### Additional features",
@@ -549,12 +556,6 @@ export function buildAlternativesPages(
                         ),
                         "",
                       ]),
-                    ]
-                  : []),
-                ...(choice
-                  ? [
-                      ...choice.sources.map((s) => "- " + link(s.label, s.url)),
-                      "",
                     ]
                   : []),
                 ...(reading?.perspective
@@ -592,37 +593,6 @@ export function buildAlternativesPages(
                       ...trial.samples.map(
                         ([label, file]) => "- " + sample(label, file),
                       ),
-                      "",
-                    ]
-                  : []),
-                ...(slug === "photoshop"
-                  ? [
-                      "## Performance",
-                      "",
-                      "The speed grades cover opening, PNG export, saving and blur. We combine the task ratios with a geometric mean. Compositor isn’t graded because we haven’t timed saving or blur in it. Photoshop wrote the PNG in about half the time of either alternative. PhotoCraft came close to Photoshop when opening the PSD.",
-                      "",
-                    ]
-                  : []),
-                ...performance(slug, trialNames(fieldwork), fieldwork?.trial),
-                ...(fieldwork?.additionalTrials ?? []).flatMap((t) =>
-                  performance(
-                    slug,
-                    t.runs.map((r) => r.app),
-                    t,
-                  ),
-                ),
-                ...(path === codingStudy.path
-                  ? [
-                      "## " + codingStudy.title,
-                      "",
-                      "Both clients preserved the existing files after a failed CSV edit and applied the same fix on retry. A script supplied the tool calls and the solution, so the test measures recovery and file preservation.",
-                      "",
-                      link(
-                        "Recovery trials",
-                        evidence("coding-tools/controls"),
-                      ),
-                      link("OpenCode", url("/apps/store/opencode/")),
-                      link("T3 Code", url("/apps/store/t3/")),
                       "",
                     ]
                   : []),
@@ -733,83 +703,97 @@ export function buildAlternativesPages(
                 "",
               ]
             : []),
-          ...(feedback.length || choice
+          ...(slug
             ? [
-                "## What users are saying",
-                "",
-                "These public discussions are a sample. Issue trackers tend to overrepresent problems.",
-                "",
-                ...feedback.flatMap(
-                  ({ name, href, period, takeaway, sources }) => [
-                    "### " + link(name, href) + (period ? " · " + period : ""),
-                    "",
-                    takeaway,
-                    "",
-                    ...sources.map(
-                      ({ label, counts: [positive, mixed, negative] }) => {
-                        const total = positive + mixed + negative;
-                        return `- ${label} · ${total} ${total === 1 ? "report" : "reports"} · ${positive} positive, ${mixed} mixed, ${negative} negative`;
-                      },
-                    ),
-                    "",
-                  ],
+                ...(slug === "photoshop"
+                  ? [
+                      "## Performance",
+                      "",
+                      "The speed grades cover opening, PNG export, saving and blur. We combine the task ratios with a geometric mean. Compositor isn’t graded because we haven’t timed saving or blur in it. Photoshop wrote the PNG in about half the time of either alternative. PhotoCraft came close to Photoshop when opening the PSD.",
+                      "",
+                    ]
+                  : []),
+                ...performance(slug, trialNames(fieldwork), fieldwork?.trial),
+                ...(fieldwork?.additionalTrials ?? []).flatMap((t) =>
+                  performance(
+                    slug,
+                    t.runs.map((r) => r.app),
+                    t,
+                  ),
                 ),
-                ...(choice?.voices.flatMap((v) => [
-                  link(v.label, v.url),
-                  v.body,
-                  "",
-                ]) ?? []),
-                dataDate("sentiment"),
-                "",
+                ...(path === codingStudy.path
+                  ? [
+                      "## " + codingStudy.title,
+                      "",
+                      "Both clients preserved the existing files after a failed CSV edit and applied the same fix on retry. A script supplied the tool calls and the solution, so the test measures recovery and file preservation.",
+                      "",
+                      link(
+                        "Recovery trials",
+                        evidence("coding-tools/controls"),
+                      ),
+                      link("OpenCode", url("/apps/store/opencode/")),
+                      link("T3 Code", url("/apps/store/t3/")),
+                      "",
+                    ]
+                  : []),
               ]
             : []),
           ...(slug
             ? [
-                items.length === 1 && items.at(0)
-                  ? "## " + items.at(0)?.name
-                  : "## Top alternatives",
+                "## Price",
+                "",
+                ...names.flatMap((name) => {
+                  const price =
+                    slug === "photoshop" ? editorPrice(name) : prices[name];
+                  return price
+                    ? [
+                        "- " +
+                          link(name + " · " + price.label, price.url) +
+                          " " +
+                          price.note,
+                      ]
+                    : [];
+                }),
+                "",
+                ...(desktop
+                  ? [
+                      "## Other desktop suites to consider",
+                      "",
+                      "Separate checks outside the grades. GenOffice used a command-line edit, LibreOffice saved unedited files and ONLYOFFICE is documented only.",
+                      "",
+                      ...desktop.map(
+                        (item) =>
+                          "- " +
+                          link(item.name, item.url) +
+                          " " +
+                          link(item.note, item.source),
+                      ),
+                      "",
+                    ]
+                  : []),
+                "## " + developmentTitle + " · " + through,
+                "",
+                ...names.flatMap((name) => {
+                  const project = development(name),
+                    line = activitySummary(name);
+                  return project && line
+                    ? ["- " + link(line, project.url)]
+                    : [];
+                }),
+                "",
+                developmentRule,
+                "",
+                "## Customization",
+                "",
+                ...names.flatMap((name) => {
+                  const custom = options[name];
+                  return custom
+                    ? ["- " + name + " · " + link(custom.note, custom.url)]
+                    : [];
+                }),
                 "",
               ]
             : []),
-          ...items.flatMap((item) => {
-            const app = guide?.apps.find((entry) => entry.name === item.name);
-            const option = app && reading?.options[app.id];
-            return [
-              slug && items.length === 1
-                ? link("Learn more about " + item.name, url(item.path))
-                : (app ? (slug ? "### " : "## ") : "- ") +
-                  link(item.name, url(item.path)),
-              item.description,
-              ...(option
-                ? [
-                    option.detail,
-                    ...(option.example
-                      ? ["", "```", option.example, "```"]
-                      : []),
-                  ]
-                : choice
-                  ? []
-                  : (item.features?.map((feature) => "- " + feature) ?? [])),
-              ...(app
-                ? [
-                    "[" +
-                      (isLinuxOnly(app.id)
-                        ? messages[locale].downloadPage.platforms.linux.primary
-                        : store.modDetail.get) +
-                      " · " +
-                      item.name +
-                      "](" +
-                      url("/download") +
-                      storeDownloadHash({ type: "app", id: app.id }) +
-                      ")",
-                  ]
-                : []),
-              ...(item.source
-                ? ["[" + store.source + "](" + item.source + ")"]
-                : []),
-              "",
-            ];
-          }),
           ...hosts.flatMap((host, i) => [
             ...(slug ? ["## Mods for " + host, ""] : []),
             ...(slug && i === 0
@@ -869,6 +853,18 @@ export function buildAlternativesPages(
                   "[" + label + "](" + new URL(href, url(path)).href + ")",
                   "",
                 ]),
+              ]
+            : []),
+          ...(choice
+            ? [
+                "## Further reading",
+                "",
+                ...choice.voices.flatMap((v) => [
+                  link(v.label, v.url),
+                  v.body,
+                  "",
+                ]),
+                ...choice.sources.map((s) => "- " + link(s.label, s.url)),
               ]
             : []),
           "",

@@ -12,8 +12,8 @@ import {
   type Trial,
 } from "./store-fieldwork";
 import { Grade } from "./store-grade";
-import { copy as scoreCopy } from "./store-guide-scores";
 import { Highlights } from "./store-highlights";
+import { notGraded } from "./store-scoring";
 
 // i18n-ignore: Only English reviews and the en-US Photoshop report render this chart.
 const copy = {
@@ -88,7 +88,7 @@ export function EditorPerformance({
               <span className="text-end tabular-nums">
                 {score === null ? (
                   <span className="text-xs text-[var(--b-text-secondary)] sm:whitespace-nowrap">
-                    {scoreCopy.unscored}
+                    {notGraded}
                   </span>
                 ) : (
                   <Grade value={score} />

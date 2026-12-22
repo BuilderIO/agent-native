@@ -4,131 +4,30 @@ import { afterEach, assert, it, expect } from "vitest";
 
 import { storeFieldwork } from "../../lib/store-fieldwork.server";
 import { alternatives } from "./store-alternatives-data";
+import { UserFeedback } from "./store-community";
 import { communityScore } from "./store-community-data";
 import {
-  FieldFeedback,
   matchedTasks,
   speedRatios,
   trialNames,
   WorkflowTrial,
 } from "./store-fieldwork";
-import { GroupQuickReview } from "./store-quick-review";
 afterEach(cleanup);
 it("withholds scores for issue-only samples", () => {
-  const guide = alternatives.find((x) => x.slug === "finder");
-  assert.isDefined(guide);
-  const f = storeFieldwork("en-US", guide.slug);
-  assert.isDefined(f);
-  assert.isDefined(f.grid);
-  assert.isDefined(f.feedback);
+  const feedback = storeFieldwork("en-US", "finder")?.feedback;
+  assert.isDefined(feedback);
+  const item = feedback.find((entry) =>
+    entry.sources.every((source) => source.label.startsWith("GitHub")),
+  );
+  assert.isDefined(item);
   const v = render(
-    <>
-      <GroupQuickReview guide={guide} group={f.grid} fieldwork={f} />
-      {f.feedback.map((item) => (
-        <FieldFeedback key={item.name} item={item} />
-      ))}
-    </>,
+    <UserFeedback id="reports" name={item.name} reports={item} />,
   );
-  // oracle-change: Sample sizes stay in the feedback section, with no numeric score for issue-only samples.
-  const reports = v
-    .getAllByRole("link", { name: /Sentiment/ })
-    .find((el) => el.textContent.includes("—"));
-  assert.isDefined(reports);
+  // oracle-change: The count stays with the feedback. Issue-only samples have no grade beside the heading.
   expect(v.getByText(/28 reports/)).toBeTruthy();
-  // oracle-change: feedback now sits inside each app's section, which supplies the heading.
-  expect(reports.getAttribute("href")).toBe("#reports");
-  expect(reports.textContent).not.toContain("/100");
-});
-
-it("separates support, elapsed time and sample size on the scorecard", () => {
-  const view = render(
-    <GroupQuickReview
-      group={{
-        apps: ["Alpha", "Beta", "Gamma"],
-        rows: [
-          {
-            id: "open",
-            name: "Open",
-            values: ["verified", "verified", "verified"],
-            note: "",
-            sources: [],
-          },
-          {
-            id: "save",
-            name: "Save",
-            values: ["unknown", "missing", "verified"],
-            note: "",
-            sources: [],
-          },
-          {
-            id: "edit",
-            name: "Edit",
-            values: ["partial", "mod", "verified"],
-            note: "",
-            sources: [],
-          },
-        ],
-      }}
-      fieldwork={{
-        trial: {
-          summary: "",
-          method: "",
-          images: [],
-          source: "",
-          runs: ["Alpha", "Beta", "Gamma"].map((app, i) => ({
-            app,
-            tasks: [
-              {
-                task: "Open a drawing",
-                ms: [400, 200, 300].map((t) => t * (i + 1)),
-              },
-            ],
-          })),
-        },
-        feedback: [
-          {
-            name: "Alpha",
-            period: "",
-            takeaway: "",
-            href: "",
-            // oracle-change: This positive control now needs 40 reports from the same source.
-            sources: [{ label: "Forum", counts: [30, 8, 2] }],
-          },
-          {
-            name: "Beta",
-            period: "",
-            takeaway: "",
-            href: "",
-            sources: [
-              { label: "GitHub Issues", counts: [0, 1, 16] },
-              { label: "Forum", counts: [3, 0, 0] },
-            ],
-          },
-        ],
-      }}
-    />,
+  expect(v.getByRole("heading", { level: 3 }).textContent).toBe(
+    "What people say about " + item.name,
   );
-  const [a, b, c] = view.getAllByRole("article").map((card) => within(card));
-  assert.isDefined(a);
-  assert.isDefined(b);
-  assert.isDefined(c);
-  // oracle-change: A single task cannot justify a speed grade.
-  expect(
-    [a, b, c].map(
-      (card) => card.getByLabelText("Feature coverage grade").textContent,
-    ),
-  ).toEqual(["B", "C", "A"]);
-  // oracle-change: An individual task belongs in the timing section, never in the grade slot.
-  for (const card of [a, b, c]) {
-    const performance = card.getByRole("link", { name: /Performance/ });
-    expect(performance.textContent).toBe("PerformanceView timings");
-    expect(performance.getAttribute("href")).toBe("#performance");
-  }
-  expect(
-    [a, b, c].map(
-      (card) => card.getByRole("link", { name: /Sentiment/ }).textContent,
-    ),
-  ).toEqual(["Sentiment85/100", "Sentiment—", "Sentiment—"]);
 });
 
 it("requires the same repeated task for every product in a speed comparison", () => {
