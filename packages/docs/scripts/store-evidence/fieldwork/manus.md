@@ -1,28 +1,52 @@
 # Manus · Community feedback
 
-A few users valued parallel research, PDF creation and less debugging. Trustpilot dominates this sample, where reviewers repeatedly described credits running out before tasks finished and difficulty resolving charges, cancellations or refunds.
+Each person counts once. App Store reviews cover the phone and tablet app. App Store links open the list of reviews, because single reviews have no address of their own.
 
-[How we selected reports](README.md#community-feedback)
+The live site also listed 17 Trustpilot reviews, all negative. Trustpilot blocked us from opening them to check, so they are not counted.
 
-| Date       | Source                                                                    | Assessment | Experience                                                                       |
-| ---------- | ------------------------------------------------------------------------- | ---------- | -------------------------------------------------------------------------------- |
-| 2026-12-16 | [Trustpilot](https://www.trustpilot.com/reviews/6b230216e0605015bac9c7e7) | Negative   | Disputed image charges and received only a partial refund.                       |
-| 2026-12-03 | [Trustpilot](https://www.trustpilot.com/reviews/6b117cec382fd649b463db09) | Negative   | An unfinished task exhausted the monthly allowance without a reliable estimate.  |
-| 2026-11-30 | [Trustpilot](https://www.trustpilot.com/reviews/6b0d20668e91b90c3aeb96dc) | Negative   | Discovered competing products after repeated assurances of originality.          |
-| 2026-11-27 | [Trustpilot](https://www.trustpilot.com/reviews/6b09a679f3bac46553e6fcd8) | Negative   | Reported losing unused annual fees after changing plans.                         |
-| 2026-11-26 | [Trustpilot](https://www.trustpilot.com/reviews/6b07f03a25e09899d3acd0d8) | Negative   | Reported four continued payments after attempted cancellation.                   |
-| 2026-11-21 | [Trustpilot](https://www.trustpilot.com/reviews/6b01c6b6692bcbb3745278d0) | Negative   | Animation work consumed credits without delivering requested media.              |
-| 2026-11-14 | [Trustpilot](https://www.trustpilot.com/reviews/6af893e62278e213190039be) | Negative   | Reported losing paid work and receiving a partial refund.                        |
-| 2026-11-10 | [Trustpilot](https://www.trustpilot.com/reviews/6af25fa7925711efd8947863) | Negative   | Could not restore paid access despite submitting receipts.                       |
-| 2026-11-08 | [Trustpilot](https://www.trustpilot.com/reviews/6aefce337b7ba218f14fdb2a) | Negative   | Found the free interface unintuitive during brief use.                           |
-| 2026-10-31 | [Trustpilot](https://www.trustpilot.com/reviews/6ae586d3c2cb33efd96c325a) | Negative   | Reported recurring charges while unable to sign in through Facebook.             |
-| 2026-10-22 | [Trustpilot](https://www.trustpilot.com/reviews/6ada33841b9cffd7b60007c0) | Negative   | Said promised daily credits never appeared despite support requests.             |
-| 2026-10-17 | [Trustpilot](https://www.trustpilot.com/reviews/6ad3a8f4f0cfae51db1f8da5) | Negative   | Repeated website repairs consumed credits without resolving failures.            |
-| 2026-10-14 | [Trustpilot](https://www.trustpilot.com/reviews/6acf522dde086c81d7fd084b) | Negative   | Reached TestFlight but could not resolve authentication issues through support.  |
-| 2026-10-08 | [Trustpilot](https://www.trustpilot.com/reviews/6ac7c3d28099c0b36abfcb04) | Negative   | Disputed five rapid transactions and reported a denied refund.                   |
-| 2026-10-08 | [Trustpilot](https://www.trustpilot.com/reviews/6ac725ea313658b2b0470a7d) | Negative   | Reported repeated errors and withdrawn renewal credits.                          |
-| 2026-10-06 | [Trustpilot](https://www.trustpilot.com/reviews/6ac4b9f2c1169f6a312b0397) | Negative   | Lost unused upgrade credits at renewal and found expiration unclear.             |
-| 2026-10-05 | [Trustpilot](https://www.trustpilot.com/reviews/6ac3375ccaaadb9e93213d63) | Negative   | Spent a day trying unsuccessfully to duplicate a business template.              |
-| 2026-08-11 | [Hacker News](https://news.ycombinator.com/item?id=49260310)              | Negative   | Found competing research tools more effective.                                   |
-| 2026-08-11 | [Hacker News](https://news.ycombinator.com/item?id=49264880)              | Mixed      | Liked parallel research and PDF generation but saw competing models catching up. |
-| 2026-03-09 | [Hacker News](https://news.ycombinator.com/item?id=47310985)              | Mixed      | Debugged less but guiding the app build still felt tiring.                       |
+| Date       | Source                                                                                          | Assessment | About                                            |
+| ---------- | ----------------------------------------------------------------------------------------------- | ---------- | ------------------------------------------------ |
+| 2026-12-18 | [Apple App Store (iPhone and iPad)](https://apps.apple.com/us/app/id6740909540?see-all=reviews) | Negative   | Hard to reach support                            |
+| 2026-12-17 | [Apple App Store (iPhone and iPad)](https://apps.apple.com/us/app/id6740909540?see-all=reviews) | Negative   | Costly credits                                   |
+| 2026-12-17 | [Apple App Store (iPhone and iPad)](https://apps.apple.com/us/app/id6740909540?see-all=reviews) | Negative   | Costly credits                                   |
+| 2026-12-13 | [Apple App Store (iPhone and iPad)](https://apps.apple.com/us/app/id6740909540?see-all=reviews) | Negative   | Costly credits                                   |
+| 2026-12-12 | [Apple App Store (iPhone and iPad)](https://apps.apple.com/us/app/id6740909540?see-all=reviews) | Mixed      | Video creation                                   |
+| 2026-12-06 | [Apple App Store (iPhone and iPad)](https://apps.apple.com/us/app/id6740909540?see-all=reviews) | Positive   | Easy for beginners                               |
+| 2026-12-06 | [Apple App Store (iPhone and iPad)](https://apps.apple.com/us/app/id6740909540?see-all=reviews) | Negative   | Credit billing problems                          |
+| 2026-11-20 | [Apple App Store (iPhone and iPad)](https://apps.apple.com/us/app/id6740909540?see-all=reviews) | Negative   | Credit billing problems                          |
+| 2026-11-18 | [Apple App Store (iPhone and iPad)](https://apps.apple.com/gb/app/id6740909540?see-all=reviews) | Negative   | Costly credits                                   |
+| 2026-11-16 | [Apple App Store (iPhone and iPad)](https://apps.apple.com/us/app/id6740909540?see-all=reviews) | Negative   | Credit billing problems                          |
+| 2026-11-14 | [Apple App Store (iPhone and iPad)](https://apps.apple.com/us/app/id6740909540?see-all=reviews) | Positive   | Building apps and games                          |
+| 2026-10-13 | [Apple App Store (iPhone and iPad)](https://apps.apple.com/gb/app/id6740909540?see-all=reviews) | Positive   | Autonomous task completion                       |
+| 2026-10-11 | [Apple App Store (iPhone and iPad)](https://apps.apple.com/gb/app/id6740909540?see-all=reviews) | Negative   | Slow or buggy app                                |
+| 2026-10-05 | [Apple App Store (iPhone and iPad)](https://apps.apple.com/gb/app/id6740909540?see-all=reviews) | Negative   | Projects lost on updates                         |
+| 2026-10-02 | [Apple App Store (iPhone and iPad)](https://apps.apple.com/gb/app/id6740909540?see-all=reviews) | Negative   | Costly credits                                   |
+| 2026-09-30 | [Apple App Store (iPhone and iPad)](https://apps.apple.com/gb/app/id6740909540?see-all=reviews) | Negative   | Costly credits                                   |
+| 2026-09-20 | [Apple App Store (iPhone and iPad)](https://apps.apple.com/gb/app/id6740909540?see-all=reviews) | Positive   | Learning and content ideas                       |
+| 2026-09-19 | [Apple App Store (iPhone and iPad)](https://apps.apple.com/gb/app/id6740909540?see-all=reviews) | Positive   | Building apps and games                          |
+| 2026-09-12 | [Apple App Store (iPhone and iPad)](https://apps.apple.com/gb/app/id6740909540?see-all=reviews) | Mixed      | Autonomous task completion                       |
+| 2026-09-11 | [Apple App Store (iPhone and iPad)](https://apps.apple.com/gb/app/id6740909540?see-all=reviews) | Negative   | Slow or buggy app                                |
+| 2026-08-19 | [Apple App Store (iPhone and iPad)](https://apps.apple.com/gb/app/id6740909540?see-all=reviews) | Positive   | Building apps and games                          |
+| 2026-08-11 | [Hacker News](https://news.ycombinator.com/item?id=49264880)                                    | Mixed      | Good research and parallel work, less needed now |
+| 2026-08-11 | [Hacker News](https://news.ycombinator.com/item?id=49260310)                                    | Negative   | Worse than similar tools                         |
+| 2026-08-09 | [Apple App Store (iPhone and iPad)](https://apps.apple.com/gb/app/id6740909540?see-all=reviews) | Positive   | Easy for beginners                               |
+| 2026-07-26 | [Apple App Store (iPhone and iPad)](https://apps.apple.com/gb/app/id6740909540?see-all=reviews) | Negative   | Misses instructions and makes errors             |
+| 2026-07-26 | [Apple App Store (iPhone and iPad)](https://apps.apple.com/gb/app/id6740909540?see-all=reviews) | Negative   | Misses instructions and makes errors             |
+| 2026-07-08 | [Apple App Store (iPhone and iPad)](https://apps.apple.com/gb/app/id6740909540?see-all=reviews) | Negative   | Costly credits                                   |
+| 2026-06-29 | [Apple App Store (iPhone and iPad)](https://apps.apple.com/gb/app/id6740909540?see-all=reviews) | Negative   | Slow or buggy app                                |
+| 2026-06-19 | [Apple App Store (iPhone and iPad)](https://apps.apple.com/gb/app/id6740909540?see-all=reviews) | Negative   | Costly credits                                   |
+| 2026-06-04 | [Bluesky](https://bsky.app/profile/humanconsequences.com/post/3mnhzuf3bts2z)                    | Negative   | Costly credits                                   |
+| 2026-05-28 | [Apple App Store (iPhone and iPad)](https://apps.apple.com/gb/app/id6740909540?see-all=reviews) | Negative   | Misses instructions and makes errors             |
+| 2026-05-25 | [Apple App Store (iPhone and iPad)](https://apps.apple.com/gb/app/id6740909540?see-all=reviews) | Negative   | No memory across threads                         |
+| 2026-05-24 | [Apple App Store (iPhone and iPad)](https://apps.apple.com/gb/app/id6740909540?see-all=reviews) | Negative   | Costly credits                                   |
+| 2026-05-20 | [Apple App Store (iPhone and iPad)](https://apps.apple.com/gb/app/id6740909540?see-all=reviews) | Negative   | Hard to reach support                            |
+| 2026-05-11 | [Hacker News](https://news.ycombinator.com/item?id=48094286)                                    | Positive   | Research reports and analysis                    |
+| 2026-03-09 | [Hacker News](https://news.ycombinator.com/item?id=47310985)                                    | Mixed      | Building a first web app                         |
+| 2025-09-26 | [Bluesky](https://bsky.app/profile/yvesleebarbie.bsky.social/post/3lzqcqwbcd22u)                | Negative   | Costly credits                                   |
+| 2025-09-19 | [Hacker News](https://news.ycombinator.com/item?id=45302092)                                    | Positive   | Autonomous task completion                       |
+| 2025-08-02 | [Bluesky](https://bsky.app/profile/pueblokc.2600.blue/post/3lvfxkp2d5k2n)                       | Positive   | Autonomous task completion                       |
+| 2025-07-05 | [Bluesky](https://bsky.app/profile/newtype00.bsky.social/post/3lt7p7oqtk22h)                    | Positive   | Learning and content ideas                       |
+| 2025-04-08 | [Bluesky](https://bsky.app/profile/dirtydevotee.bsky.social/post/3lmb7mdo66s2w)                 | Negative   | Costly credits                                   |
+| 2025-04-07 | [Bluesky](https://bsky.app/profile/rangaedu.bsky.social/post/3lm7n3bgtjc2l)                     | Positive   | Building apps and games                          |
+| 2025-04-07 | [Bluesky](https://bsky.app/profile/michielberk.com/post/3lmab3rcae22x)                          | Mixed      | Fast results                                     |
+| 2025-04-02 | [Bluesky](https://bsky.app/profile/yaro360.bsky.social/post/3lltzrwv7fs24)                      | Positive   | Fast results                                     |

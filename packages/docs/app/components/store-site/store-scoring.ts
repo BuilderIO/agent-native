@@ -44,6 +44,7 @@ const noFiles = new Set([
   "conductor",
   "datagrip",
   "google-chrome",
+  "manus",
   "tableplus",
   "warp",
 ]);

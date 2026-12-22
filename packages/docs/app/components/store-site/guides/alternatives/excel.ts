@@ -34,7 +34,7 @@ export const excelAlternatives: AlternativesGuide = {
         "**It goes where you go.** There’s an Excel for Windows, Mac, the web and your phone.",
       ],
       bad: [
-        "**Crashes and lost work are what people complain about most.** Some describe losing hours, so check that AutoSave or AutoRecover is on.",
+        "**Crashes and lost work come up often.** Some describe losing hours, so check that AutoSave or AutoRecover is on.",
         "**Most plans keep charging you.** Microsoft 365 Personal is $9.99 a month. The free web version leaves out the desktop app.",
         "**The Mac and phone versions let some people down.** They describe missing features and slower work than on Windows.",
       ],
@@ -163,7 +163,7 @@ export const excelAlternatives: AlternativesGuide = {
           "Open GridCraft and **your hands already know where to go**, because the tabs, ribbon and formula bar sit where Excel puts them. It’s only months old, though, so keep a backup of anything that matters.",
         good: [
           "**It goes well past the basics.** Flash Fill and Forecast Sheet are here, and so are PivotTables, with some limits.",
-          "**Your files still open in Excel.** Excel opened the workbooks we saved without a repair message, and their formulas kept working. People do report trouble with pictures placed inside cells: Excel had to repair those workbooks or couldn’t open them, and one person lost every picture. Some PivotTables also lose fields or disappear when GridCraft saves.",
+          "**Most files should still open in Excel.** Excel opened the workbooks we saved without a repair message, and their formulas kept working. People do report trouble with pictures placed inside cells: Excel had to repair those workbooks or couldn’t open them, and one person lost every picture. GridCraft’s own list of known problems says some PivotTables also break when it saves. People describe lost fields, or plain numbers that no longer update.",
           "**You can add what’s missing.** Pick a ready-made mod, or describe a change and have an agent build it.",
         ],
         bad: [
@@ -187,14 +187,14 @@ export const excelAlternatives: AlternativesGuide = {
           },
           {
             kind: "good",
-            text: "I sometimes read or output files that need to be opened by spreadsheets and Gridcraft and PDFcraft is now what I use.",
+            text: "I don't use office software as my primary thing, but I sometimes read or output files that need to be opened by spreadsheets and Gridcraft and PDFcraft is now what I use.",
             source: "Bluesky, 2026",
             url: "https://bsky.app/profile/apertum.ie/post/3n26ouydro22j",
           },
           {
             kind: "bad",
             text: "i can't save the file, i've tried save as then save it to my Desktop and still doesn't work at all",
-            source: "GitHub, 2026",
+            source: "GitHub, 2026, about a CSV file",
             url: "https://github.com/storytold/gridcraft/issues/5331",
           },
           {
@@ -231,7 +231,7 @@ export const excelAlternatives: AlternativesGuide = {
           },
           {
             q: "Will GridCraft keep the macros in my file?",
-            a: "Not if you save from the web version, which is the one in our Store. It saves .xlsx files, and those can’t hold macros. GridCraft’s command-line tool, which works without opening the app, kept them when we tried it. We haven’t tested saving from the desktop app, so keep the original.",
+            a: "Not if you save from the web version, which is the one in our Store. It saves .xlsx files, and those can’t hold macros. GridCraft’s command-line tool, which works without opening the app, kept them when we tried it. We haven’t tested whether the desktop app does, so keep the original.",
             sources: [
               [
                 "GridCraft’s file format notes",
@@ -465,6 +465,12 @@ export const excelAlternatives: AlternativesGuide = {
             text: "My experience with it has been that it's very powerful, but quite difficult to use due to the boilerplate involved, the lacking documentation, and the fact that it seems to be developed mainly for the Chinese market.",
             source: "Hacker News, 2024",
             url: "https://news.ycombinator.com/item?id=42099219",
+          },
+          {
+            kind: "good",
+            text: "Its grid rendering and formula engine let us stand on the shoulders of giants and move faster …",
+            source: "DEV Community, 2026, from a team building on Univer",
+            url: "https://dev.to/kingshuaishuai/how-quirekit-builds-ai-native-capabilities-so-models-truly-understand-excel-2fmd",
           },
         ],
         questions: [

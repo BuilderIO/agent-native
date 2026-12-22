@@ -125,7 +125,7 @@ export function Prices({
       <h2 className={heading}>{reviewCopy.cost}</h2>
       {plans && (
         <p className="m-0 max-w-[74ch] text-base leading-relaxed text-[var(--b-text-secondary)]">
-          {plans}
+          <Highlights text={plans} />
         </p>
       )}
       <dl className="m-0 max-w-3xl">

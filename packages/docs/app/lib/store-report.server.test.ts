@@ -131,9 +131,13 @@ it("keeps the earlier DataGrip CSV export separate from query timings", () => {
 it("keeps the local OpenClaw edition distinct from upstream automation and names the tested FilmCraft export", () => {
   expect(
     storeFieldwork("en-US", "manus")?.grid?.rows.find(
-      (r) => r.id === "scheduled-reports",
+      (r) => r.id === "schedules",
     )?.values,
-  ).toEqual(["verified", "missing"]);
+  ).toEqual(["verified", "verified"]);
+  // oracle-change: The checked guide scores the full app and says what the Store edition leaves out.
+  expect(guideData("manus")?.gridIntro).toContain(
+    "with schedules and chat apps turned off",
+  );
   expect(
     storeFieldwork("en-US", "capcut")?.grid?.rows.find(
       (r) => r.id === "h264-mp4-export",
@@ -159,18 +163,19 @@ it("uses the same feedback counts, links and takeaways when a product has a dedi
       const id = pilotIds[sample.name];
       if (!id) continue;
       const { sources, href, love, miss } = communitySample(id);
-      expect(sample).toMatchObject({
-        sources,
-        href,
-        love,
-        miss,
-      });
+      // oracle-change: A guide with its own file words its own takeaways and shares only the counts.
+      expect(sample).toMatchObject(
+        guideData(slug) ? { sources } : { sources, href, love, miss },
+      );
       names.add(sample.name);
     }
   }
   expect(names).toEqual(
     new Set([
       "Compositor",
+      // oracle-change: The checked VS Code guide names both editors as the shared counts do.
+      "VS Code",
+      "VS Code (OSS)",
       "Zed",
       "Mermaid Live Editor",
       "PhotoCraft",
