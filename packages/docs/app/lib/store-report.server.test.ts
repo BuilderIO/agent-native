@@ -21,7 +21,7 @@ import {
 } from "./alternatives-pages.server";
 import { storeFieldwork } from "./store-fieldwork.server";
 import { guideScores } from "./store-report.server";
-import { buildReviewPages } from "./store-review.server";
+import { buildReviewPages, reviewReport } from "./store-review.server";
 
 function countsFor(slug: string) {
   const guide = alternatives.find((entry) => entry.slug === slug);
@@ -234,6 +234,23 @@ it("keeps every review complete, with its pictures and Markdown edition", () => 
     reviews.map(({ path }) => path),
   );
   expect(missingPictures(reviews)).toEqual([]);
+});
+
+it("reviews an app from its guide's own feature list when the original has no comparison file", () => {
+  const review = reviews.find(({ id }) => id === "squoosh");
+  const guide = alternatives.find(({ slug }) => slug === "tinypng");
+  assert.isDefined(review);
+  assert.isDefined(guide);
+  expect(guideData(guide.slug)).toBeUndefined();
+  const { rows, grid } = guideScores(guide);
+  const report = reviewReport(review);
+  expect(report.grid.rows.map(({ id }) => id)).toEqual(
+    grid.rows.map(({ id }) => id),
+  );
+  const listed = rows.find(({ id }) => id === review.id);
+  assert.isDefined(listed);
+  expect(guideScore(report.score).values[0]).toBe(guideScore(listed).values[0]);
+  expect(report.trials).toEqual([]);
 });
 
 it("uses the same Graphviz Online sample for both diagram guides", () => {

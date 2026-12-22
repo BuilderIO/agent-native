@@ -389,34 +389,7 @@ it.each([
       },
     ],
   },
-  {
-    slug: "notion",
-    apps: ["Notion", "StackEdit"],
-    tasks: [
-      {
-        task: "Select to the end of the line",
-        values: [expect.closeTo(52.567, 3), expect.closeTo(43.322, 3)],
-      },
-      {
-        task: "Leave out the final period",
-        values: [expect.closeTo(39.588, 3), expect.closeTo(30.653, 3)],
-      },
-    ],
-  },
-  {
-    slug: "powerpoint",
-    apps: ["Microsoft PowerPoint", "Open Slide"],
-    tasks: [
-      {
-        task: "Click the first thumbnail from slide 3",
-        values: [expect.closeTo(81.471, 3), expect.closeTo(80.3, 3)],
-      },
-      {
-        task: "Press Down Arrow from slide 1 to slide 2",
-        values: [expect.closeTo(59.806, 3), expect.closeTo(50.087, 3)],
-      },
-    ],
-  },
+  // oracle-change: Notion now brings its own page, without the StackEdit typing test.
 ])(
   "keeps the $slug pair separate from the full grid and out of speed grades",
   ({ slug, apps, tasks }) => {
@@ -436,8 +409,6 @@ it.each([
 
 it.each([
   "excel",
-  "powerpoint",
-  "pitch",
   "autocad",
   "solidworks",
   "substance-3d-painter",
@@ -447,11 +418,8 @@ it.each([
   // oracle-change: The checked Manus guide has no timing section at all, which is tested below.
   "google-photos",
   "capcut",
-  "acrobat",
   "lightroom",
-  "onenote",
   "tinypng",
-  "notion",
 ])("keeps %s checks without publishing an ineligible timing", (slug) => {
   const data = storeFieldwork("en-US", slug);
   assert.isDefined(data?.grid);
@@ -468,6 +436,26 @@ it.each([
   expect(view.queryByRole("figure")).toBeNull();
   expect(view.container.textContent).not.toMatch(
     /ms median|lower is faster|attempts verified/i,
+  );
+});
+
+// oracle-change: These guides now bring their own checked page file, which has no timings.
+it.each([
+  "acrobat",
+  "amplitude",
+  "apple-notes",
+  "notion",
+  "onenote",
+  "pitch",
+  "powerpoint",
+  "todoist",
+])("publishes no timing or speed grade for %s", (slug) => {
+  const data = storeFieldwork("en-US", slug);
+  assert.isDefined(data?.grid);
+  expect(data.trial).toBeUndefined();
+  expect(data.additionalTrials).toBeUndefined();
+  expect(speedRatios(data.grid.apps, data.trial, slug)).toEqual(
+    data.grid.apps.map(() => null),
   );
 });
 
@@ -633,13 +621,6 @@ it("grades only the two shared database diagram tasks", () => {
 
 it.each([
   [
-    "amplitude",
-    [
-      [106.9, 45.9],
-      [66, 49.45],
-    ],
-  ],
-  [
     "google-sheets",
     [
       [13.65, 23.8],
@@ -756,14 +737,6 @@ it("matches the four terminal pairs without a speed grade", () => {
 
 it.each([
   [
-    "acrobat",
-    [6, 6],
-    [
-      [56.828, 76.573],
-      [58.474, 40.313],
-    ],
-  ],
-  [
     "indesign",
     [6, 4],
     [
@@ -771,14 +744,7 @@ it.each([
       [35.221, 36.293],
     ],
   ],
-  [
-    "todoist",
-    [6, 6],
-    [
-      [27.347, 30.991],
-      [35.014, 30.273],
-    ],
-  ],
+  // oracle-change: Todoist now brings its own page, without timings.
 ] as const)(
   "publishes only the matched Mac workflows for %s without a speed grade",
   (slug, counts, medians) => {

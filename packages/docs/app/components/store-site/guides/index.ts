@@ -1,20 +1,40 @@
+import { acrobatAlternatives } from "./alternatives/acrobat";
+import { amplitudeAlternatives } from "./alternatives/amplitude";
+import { appleNotesAlternatives } from "./alternatives/apple-notes";
 import { chatgptAlternatives } from "./alternatives/chatgpt";
 import { claudeCodeAlternatives } from "./alternatives/claude-code";
 import { conductorAlternatives } from "./alternatives/conductor";
 import { manusAlternatives } from "./alternatives/manus";
+import { notionAlternatives } from "./alternatives/notion";
+import { onenoteAlternatives } from "./alternatives/onenote";
 import { photoshopAlternatives } from "./alternatives/photoshop";
+import { pitchAlternatives } from "./alternatives/pitch";
+import { powerpointAlternatives } from "./alternatives/powerpoint";
+import { todoistAlternatives } from "./alternatives/todoist";
 import { vsCodeAlternatives } from "./alternatives/vs-code";
 import { warpAlternatives } from "./alternatives/warp";
+import { appflowy } from "./apps/appflowy";
 import { compositor } from "./apps/compositor";
+import { memos } from "./apps/memos";
+import { notecraft } from "./apps/notecraft";
 import { openclaw } from "./apps/openclaw";
 import { photocraft } from "./apps/photocraft";
 import { squoosh } from "./apps/squoosh";
+import { superProductivity } from "./apps/super-productivity";
+import { acrobat } from "./originals/acrobat";
+import { amplitude } from "./originals/amplitude";
+import { appleNotes } from "./originals/apple-notes";
 import { chatgpt } from "./originals/chatgpt";
 import { claudeCode } from "./originals/claude-code";
 import { conductor } from "./originals/conductor";
 import { manus } from "./originals/manus";
+import { notion } from "./originals/notion";
+import { onenote } from "./originals/onenote";
 import { photoshop } from "./originals/photoshop";
+import { pitch } from "./originals/pitch";
+import { powerpoint } from "./originals/powerpoint";
 import { tinypng } from "./originals/tinypng";
+import { todoist } from "./originals/todoist";
 import { vsCode } from "./originals/vs-code";
 import { warp } from "./originals/warp";
 import type {
@@ -28,25 +48,50 @@ import type {
 // Listed by hand: the sitemap plugin loads this in plain Node, where
 // import.meta.glob does not exist.
 const originals: OriginalGuide[] = [
+  acrobat,
+  amplitude,
+  appleNotes,
   chatgpt,
   claudeCode,
   conductor,
   manus,
+  notion,
+  onenote,
   photoshop,
+  pitch,
+  powerpoint,
   tinypng,
+  todoist,
   vsCode,
   warp,
 ];
 
 /** App reviews, in listing order. */
-export const reviews: AppGuide[] = [photocraft, compositor, openclaw, squoosh];
+export const reviews: AppGuide[] = [
+  photocraft,
+  compositor,
+  openclaw,
+  appflowy,
+  memos,
+  notecraft,
+  squoosh,
+  superProductivity,
+];
 
 const alternatives: AlternativesGuide[] = [
+  acrobatAlternatives,
+  amplitudeAlternatives,
+  appleNotesAlternatives,
   chatgptAlternatives,
   claudeCodeAlternatives,
   conductorAlternatives,
   manusAlternatives,
+  notionAlternatives,
+  onenoteAlternatives,
   photoshopAlternatives,
+  pitchAlternatives,
+  powerpointAlternatives,
+  todoistAlternatives,
   vsCodeAlternatives,
   warpAlternatives,
 ];

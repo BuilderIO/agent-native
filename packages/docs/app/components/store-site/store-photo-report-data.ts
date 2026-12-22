@@ -257,7 +257,8 @@ export type FeatureGrid = {
     id: string;
     name: string;
     values: Status[];
-    note: string;
+    /** Left out when the marks say it all. */
+    note?: string | undefined;
     sources: string[];
     mod?: string;
     tested?: number[];
@@ -378,8 +379,7 @@ export function featureReportMarkdown(
           );
         }),
         "",
-        note,
-        "",
+        ...(note ? [note, ""] : []),
       ],
     ),
     reportCopy.date,

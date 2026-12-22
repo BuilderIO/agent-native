@@ -490,8 +490,7 @@ jobs:
           (inputs.migration_only ||
           (inputs.target == 'production' &&
           steps.target.outputs.source_template == '@agent-native/docs' &&
-          inputs.deploy && inputs.deploy_mode == 'production' &&
-          inputs.caller != 'docs')) &&
+          inputs.deploy && inputs.deploy_mode == 'production')) &&
           !(inputs.target == 'production' &&
           steps.target.outputs.source_template == 'mail')
         run: pnpm install --frozen-lockfile
@@ -502,8 +501,7 @@ jobs:
           inputs.target == 'production' &&
           steps.target.outputs.source_template == '@agent-native/docs' &&
           (inputs.migration_only ||
-          (inputs.deploy && inputs.deploy_mode == 'production' &&
-          inputs.caller != 'docs'))
+          (inputs.deploy && inputs.deploy_mode == 'production'))
         uses: ./.docs-freshness-action/.github/actions/docs-source-freshness
         with:
           source-ref: ${{ steps.source.outputs.source_ref }}
@@ -512,12 +510,12 @@ jobs:
           netlify-auth-token: ${{ secrets.NETLIFY_AUTH_TOKEN }}
 
       - name: Run the release migration from the Netlify environment
+        id: release_migration
         if: >-
           (inputs.migration_only ||
           (inputs.target == 'production' &&
           steps.target.outputs.source_template == '@agent-native/docs' &&
-          inputs.deploy && inputs.deploy_mode == 'production' &&
-          inputs.caller != 'docs')) &&
+          inputs.deploy && inputs.deploy_mode == 'production')) &&
           !(inputs.target == 'production' &&
           steps.target.outputs.source_template == 'mail') &&
           (inputs.target != 'production' ||
@@ -555,6 +553,15 @@ jobs:
             fi
           done
           echo "::error::Release migration failed after 3 attempts."
+          exit 1
+
+      - name: Require a successful migration before building production docs
+        if: >-
+          inputs.target == 'production' && inputs.site == 'fw' &&
+          inputs.deploy && inputs.deploy_mode == 'production' &&
+          steps.release_migration.outcome != 'success'
+        run: |
+          echo "::error::The production docs migration did not run."
           exit 1
 
       - name: Build with the Netlify project configuration
