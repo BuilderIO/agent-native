@@ -60,7 +60,7 @@ export const openWebui: AppGuide = {
   takeaway:
     "**Switch to Open WebUI if you want private chats**, one shared assistant for a home or office, or the freedom to change models without changing apps. **Stay with ChatGPT if you want OpenAI’s best models with no setup**, or if you mostly use it on your phone. You don’t have to pick one. Open WebUI can hold the private conversations while ChatGPT takes the rest. OpenAI’s stronger models start at $20 a month there, and its most capable one needs the Pro plan, from $100.",
   feedback:
-    "User feedback for Open WebUI and ChatGPT comes from Hacker News, where most people are technical, so setup may feel harder to you than it did to them. Speed, compatibility and the overall grade aren’t in yet. The quality of the answers depends on the model you connect, so it isn’t part of any grade.",
+    "User feedback for Open WebUI comes from Hacker News and Bluesky. ChatGPT’s comes from Hacker News. Many of those people are technical, so setup may feel harder to you than it did to them. Speed, compatibility and the overall grade aren’t in yet. The quality of the answers depends on the model you connect, so it isn’t part of any grade.",
   original: "chatgpt",
   studies: {},
   stories: [

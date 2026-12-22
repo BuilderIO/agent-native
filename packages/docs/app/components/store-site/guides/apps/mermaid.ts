@@ -73,7 +73,7 @@ export const mermaid: AppGuide = {
   takeaway:
     "**Switch to Mermaid Live Editor for step-by-step diagrams, database pictures and small flowcharts that change often.** In two years you’ll still be able to update them, because each one is a few lines of text. **Stay with Lucidchart for large, formal diagrams you arrange by hand**, Visio files, and anything two people need to draw at once.",
   feedback:
-    "Few people review Mermaid Live Editor by name, so it has no grade here. Many more write about Mermaid, the language it uses, and we leave those out. We haven’t used Lucidchart ourselves, so what we say about it comes from its own pages and the people who use it. Some other grades are missing too, so there’s no overall grade.",
+    "Mermaid Live Editor’s user feedback isn’t graded yet. We leave out posts about Mermaid, the language it uses. We haven’t used Lucidchart ourselves, so what we say about it comes from its own pages and the people who use it. Some other grades are missing too, so there’s no overall grade.",
   original: "lucidchart",
   stories: [
     {
