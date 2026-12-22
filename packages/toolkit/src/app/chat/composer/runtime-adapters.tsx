@@ -31,13 +31,13 @@ import {
   isMcpIntegrationCatalogAvailable,
   useCreateMcpServer,
 } from "@agent-native/core/client/resources";
-import { buildSettingsRoute } from "@agent-native/core/navigation";
 import {
   allowsMcpIntegrationPersonalScope,
   getDefaultMcpIntegrations,
   mcpIntegrationHostnameMatches,
   supportsMcpIntegrationOrganizationScope,
 } from "@agent-native/core/client/resources/mcp-integration-catalog";
+import { buildSettingsRoute } from "@agent-native/core/navigation";
 import {
   FRAMEWORK_INTERNAL_ROUTE_PREFIX,
   matchesPathPrefix,
