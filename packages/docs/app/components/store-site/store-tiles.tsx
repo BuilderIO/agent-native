@@ -24,7 +24,13 @@ export function StoreScreenshot({
   return <img {...props} loading={hero ? "eager" : "lazy"} decoding="async" />;
 }
 
-export function AppIcon({ app, size }: { app: App; size: number }) {
+export function AppIcon({
+  app,
+  size,
+}: {
+  app: Pick<App, "id" | "icon">;
+  size: number;
+}) {
   return (
     <img
       loading="lazy"

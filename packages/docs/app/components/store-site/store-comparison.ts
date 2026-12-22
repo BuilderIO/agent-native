@@ -1,5 +1,6 @@
 import type en from "../../i18n/en-US";
 import type { DocsLocale } from "../docs-locale";
+import { alternativesGuide } from "./guides";
 import { alternativeGuide } from "./store-alternative-guides";
 import {
   alternatives,
@@ -86,7 +87,12 @@ export function comparisonPage(
   const introduction =
     guide?.slug === "excel" && !reading
       ? trial + " " + store.univerLimit
-      : (choice?.lead ?? reading?.lead ?? trial);
+      : ((locale === "en-US"
+          ? alternativesGuide(guide?.slug)?.lead
+          : undefined) ??
+        choice?.lead ??
+        reading?.lead ??
+        trial);
   const guideCopy: Partial<Record<string, { task: string }>> = store.modGuides;
   const summaries: Partial<Record<string, string>> = store.modSummaries;
   const apps = guide

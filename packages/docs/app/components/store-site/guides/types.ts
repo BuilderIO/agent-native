@@ -182,7 +182,16 @@ export type AlternativesGuide = {
   slug: string;
   lead?: string;
   overview?: string;
+  heroNote?: string;
   original: ProductSection;
-  /** Keyed by app id. */
   apps: Record<string, ProductSection>;
+  outside?: OutsideApp[];
+};
+
+export type OutsideApp = {
+  id: string;
+  name: string;
+  icon: string;
+  href: string;
+  action: string;
 };

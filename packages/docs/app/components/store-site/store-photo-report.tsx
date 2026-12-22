@@ -15,7 +15,7 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "../ui/tooltip";
-import { reviewFor } from "./guides";
+import { outsideApp, reviewFor } from "./guides";
 import { AdditionalFeatures } from "./store-additional-features";
 import { additionalFeatures } from "./store-additional-features-data";
 import { DataDate } from "./store-data-date";
@@ -233,13 +233,14 @@ export function FeatureReport({
                     (a) => a.name === name || a.name === name + " Browser",
                   );
                   const pair = slug === "figma" || slug === "photoshop";
+                  const listed = app ?? outsideApp(name);
                   const review = reviewFor(app?.id);
                   const href =
                     (review?.original === slug ? review.path : undefined) ??
                     (pair && i === 2
                       ? "/apps/store/" + name.toLowerCase() + "/"
-                      : app && !pair && !grid
-                        ? "#option-" + app.id
+                      : listed && !pair && !grid
+                        ? "#option-" + listed.id
                         : undefined);
                   const label = <EditorLabel name={name} compact />;
                   return (
