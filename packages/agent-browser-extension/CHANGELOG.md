@@ -1,5 +1,26 @@
 # @agent-native/agent-browser-extension
 
+## 0.1.387
+
+### Patch Changes
+
+- Updated dependencies [cd65324]
+- Updated dependencies [aa292a9]
+- Updated dependencies [542c1d6]
+- Updated dependencies [e20798a]
+- Updated dependencies [66e06d9]
+- Updated dependencies [8919994]
+- Updated dependencies [e8ad119]
+- Updated dependencies [6cabeda]
+- Updated dependencies [2f1c6d6]
+- Updated dependencies [be6e6cf]
+- Updated dependencies
+- Updated dependencies [e349e97]
+- Updated dependencies [f50ea26]
+- Updated dependencies [8fa618a]
+- Updated dependencies [5878065]
+  - @agent-native/core@0.246.0
+
 ## 0.1.386
 
 ### Patch Changes
@@ -2872,43 +2893,5 @@
 - Updated dependencies [280a620]
 - Updated dependencies [8f24597]
   - @agent-native/core@0.182.0
-
-## 0.1.287
-
-### Patch Changes
-
-- Updated dependencies [f47c171]
-- Updated dependencies [d9a1665]
-- Updated dependencies [7d1d04b]
-- Updated dependencies [f433634]
-- Updated dependencies [99e1584]
-- Updated dependencies [3ad9d88]
-- Updated dependencies [b6f79af]
-- Updated dependencies [326d4cf]
-- Updated dependencies [737735c]
-- Updated dependencies [bd9b451]
-- Updated dependencies [f33e146]
-- Updated dependencies [329857e]
-- Updated dependencies [097ff5c]
-- Updated dependencies [e4188ac]
-- Updated dependencies [c4e6de8]
-- Updated dependencies [99e1584]
-- Updated dependencies [a1c5cbf]
-- Updated dependencies
-- Updated dependencies [9c18df9]
-- Updated dependencies [9b3b448]
-- Updated dependencies [2663b3f]
-- Updated dependencies [99e1584]
-- Updated dependencies [273ea7c]
-- Updated dependencies [c238a61]
-- Updated dependencies [d5687c6]
-- Updated dependencies [c7c31f0]
-- Updated dependencies [b278bc7]
-- Updated dependencies [473ba31]
-- Updated dependencies [f644ac1]
-- Updated dependencies [02608a4]
-- Updated dependencies [d8cf2ae]
-- Updated dependencies [7e34269]
-  - @agent-native/core@0.181.0
 
 For the full list of releases, see the [changelog archive](./changelog/archive/CHANGELOG.md).
