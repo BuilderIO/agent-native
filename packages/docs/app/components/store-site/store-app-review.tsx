@@ -4,6 +4,7 @@ import { Fragment, useState, type ReactNode } from "react";
 import type { AppReviewText, ReviewQuote, Verdict } from "./guides/types";
 import { Highlights } from "./store-highlights";
 import { InterfaceGallery } from "./store-interface-gallery";
+import { QuestionColumns } from "./store-question-columns";
 
 // i18n-ignore: English comparison guides.
 const copy = {
@@ -97,37 +98,40 @@ function Points({
 function Questions({ items }: { items: AppReviewText["questions"] }) {
   return (
     <div className={"min-w-0 lg:col-span-2 " + rule}>
-      {items.map(({ q, a, sources }) => (
-        <details
-          key={q}
-          className="group border-b border-[var(--b-border-subtle)]"
-        >
-          <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 py-2 [&::-webkit-details-marker]:hidden">
-            {q}
-            <IconChevronRight
-              size={18}
-              aria-hidden
-              className={
-                "shrink-0 transition-transform group-open:rotate-90 " + muted
-              }
-            />
-          </summary>
-          <div className={body + " max-w-3xl pb-4"}>
-            <Highlights text={a} />
-            <p className="m-0 mt-1.5 text-sm">
-              {copy.sources[Math.min(sources.length, 2) - 1]}
-              {sources.map(([label, href], i) => (
-                <Fragment key={href}>
-                  {i > 0 && ", "}
-                  <a href={href} className={sourceLink}>
-                    {label}
-                  </a>
-                </Fragment>
-              ))}
-            </p>
-          </div>
-        </details>
-      ))}
+      <QuestionColumns
+        className="lg:grid-cols-[minmax(0,540px)_minmax(0,1fr)]"
+        items={items.map(({ q, a, sources }) => (
+          <details
+            key={q}
+            className="group border-b border-[var(--b-border-subtle)]"
+          >
+            <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 py-2 [&::-webkit-details-marker]:hidden">
+              {q}
+              <IconChevronRight
+                size={18}
+                aria-hidden
+                className={
+                  "shrink-0 transition-transform group-open:rotate-90 " + muted
+                }
+              />
+            </summary>
+            <div className={body + " max-w-3xl pb-4"}>
+              <Highlights text={a} />
+              <p className="m-0 mt-1.5 text-sm">
+                {copy.sources[Math.min(sources.length, 2) - 1]}
+                {sources.map(([label, href], i) => (
+                  <Fragment key={href}>
+                    {i > 0 && ", "}
+                    <a href={href} className={sourceLink}>
+                      {label}
+                    </a>
+                  </Fragment>
+                ))}
+              </p>
+            </div>
+          </details>
+        ))}
+      />
     </div>
   );
 }

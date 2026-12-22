@@ -4,6 +4,7 @@ import { afterEach, assert, expect, it } from "vitest";
 
 import { benchmarkRows } from "../../lib/store-report.server";
 import { alternatives } from "./store-alternatives-data";
+import { EvenIcon } from "./store-even-icon";
 import { guideScore } from "./store-file-results";
 import { appGrades, GradeTable, originalGrades } from "./store-grade-table";
 import {
@@ -225,4 +226,17 @@ it("gives no overall score without a measured performance score", () => {
     score: null,
     parts: [0, 0, 0, 0, 0],
   });
+});
+
+it("scales up icon files that leave space around the picture", () => {
+  const view = render(
+    <>
+      <EvenIcon src="/store-preview/brands/excel.png" size={28} />
+      <EvenIcon src="/store-preview/icons/gridcraft.png" size={28} />
+    </>,
+  );
+  const scales = [...view.container.querySelectorAll("img")].map(
+    (icon) => icon.style.scale,
+  );
+  expect(scales).toEqual(["1.25", ""]);
 });

@@ -14,6 +14,7 @@ import {
   reviewSections,
   reviewStudies,
 } from "./guides";
+import { highlightsFor } from "./guides/highlights";
 import { feedbackFor } from "./store-community-data";
 import { questionsFor } from "./store-comparison-questions";
 import { prices } from "./store-comparison-sources";
@@ -123,6 +124,10 @@ it.each(reviews)(
       `aria-label="Customize with mods · ${review.name}"`,
     );
     const mods = html.split('id="mods"')[1]?.split("</section>")[0];
+    // The app’s icon is on the picture, not beside the mod’s name.
+    assert.isDefined(mods);
+    for (const title of mods.split("<h3").slice(1))
+      expect(title.split("</h3>")[0]).not.toContain("src=");
     expect(mods).toContain(`href="/apps/mods/?app=${review.id}"`);
     // oracle-change: The review explains mods in its own words.
     expect(html).toContain("Mods change how an app looks or works.");
@@ -133,7 +138,11 @@ it.each(reviews)(
     for (const output of [html, md])
       for (const label of ["The good", "The bad"])
         expect(output?.includes(label)).toBe(Boolean(verdict));
-    const prose = html.replace(/<[^>]+>/g, "").replaceAll("&#x27;", "'");
+    const prose = html
+      .replace(/<[^>]+>/g, "")
+      .replaceAll("&#x27;", "'")
+      .replaceAll("&quot;", '"')
+      .replaceAll("&amp;", "&");
     const words = verdict
       ? [verdict.intro, ...verdict.good, ...verdict.bad]
       : [];
@@ -145,6 +154,18 @@ it.each(reviews)(
     expect(html.indexOf("The good")).toBeLessThan(
       html.indexOf('id="interface"'),
     );
+    const quotes = highlightsFor(review.id);
+    expect(prose.includes("user report highlight")).toBe(quotes.length > 0);
+    // One set of quotes or the other, never both.
+    expect(prose.split("In their words").length - 1).toBeLessThanOrEqual(
+      quotes.length ? 1 : 2,
+    );
+    expect(prose).not.toContain("**");
+    for (const { text, url } of quotes) {
+      expect(prose).toContain(text);
+      expect(html).toContain(`href="${url.replaceAll("&", "&amp;")}"`);
+      expect(md).toContain(`(${url})`);
+    }
     expect(md).toContain(review.result);
     expect(md).toContain("### " + original.name + "\n\n- ");
     expect(md?.includes("## Performance")).toBe(timed);
@@ -187,7 +208,8 @@ it.each(reviews)(
     expect(studies.map(({ id }) => id)).toEqual(Object.keys(review.studies));
     for (const study of studies) {
       const text = study.kind === "edit" ? study.result : study.body;
-      expect(html).toContain(text);
+      // oracle-change: Bold text is markup in the page, so check every part of it.
+      for (const part of text.split("**")) expect(html).toContain(part);
       expect(md).toContain(text);
       expect(study.images.length).toBeGreaterThan(1);
       expect(html).toContain(study.heading);
@@ -304,7 +326,16 @@ it.each(reviews)(
     for (const locale of DOCS_LOCALES.filter((id) => id !== "en-US")) {
       const links = listingGuides(review.id, locale);
       expect(links.review).toBeUndefined();
-      expect(links.readingPath).toBe(`/apps/alternatives/${review.original}/`);
+      // oracle-change: Open Slide's listing compares it with Pitch, while its review compares it with PowerPoint.
+      const original = review.id === "openslide" ? "pitch" : review.original;
+      expect(links.readingPath).toBe(`/apps/alternatives/${original}/`);
     }
   },
 );
+
+it("shows quotes only for an app with both a good one and a bad one", () => {
+  expect(highlightsFor("photocraft")).toHaveLength(6);
+  expect(highlightsFor("notecraft")).toEqual([]);
+  expect(highlightsFor("rustyfiles")).toEqual([]);
+  expect(highlightsFor("unknown")).toEqual([]);
+});
