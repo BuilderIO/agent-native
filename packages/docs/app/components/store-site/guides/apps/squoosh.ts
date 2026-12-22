@@ -263,7 +263,7 @@ export const squoosh: AppGuide = {
     {
       name: "TinyPNG",
       love: "People love **big savings with no effort**, and results that still look good.",
-      miss: "The complaints are about **the 5 MB limit**, lost colors and cookies.",
+      miss: "One person gave up on it over **the cookies on its site**.",
       quotes: [
         {
           text: "Tinypng consistently creates better looking jpg and ping files than the Photoshop’s exporting algorithm- at the same filesize.",
@@ -280,7 +280,7 @@ export const squoosh: AppGuide = {
     {
       name: "Squoosh",
       love: "People love **seeing the quality change before they save**, and how small the files come out.",
-      miss: "They miss **doing a whole folder at once**, and one feels the app has been abandoned.",
+      miss: "One person feels **the app has been abandoned**.",
       quotes: [
         {
           text: "I love squoosh! It’s been one of the few PWAs I have installed and actually use regularly.",
