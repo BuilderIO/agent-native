@@ -253,12 +253,6 @@ export const appleNotesAlternatives: AlternativesGuide = {
             source: "Bluesky, 2025",
             url: "https://bsky.app/profile/nickdjm.ca/post/3lkyqyjixms26",
           },
-          {
-            kind: "bad",
-            text: "…it also lacks basic quality of life features like formatting parts of a text in board mode, comments like miro, and scroll to zoom where you mouse is",
-            source: "Bluesky, 2026",
-            url: "https://bsky.app/profile/techdesign.rocks/post/3mevh7sx4pk2v",
-          },
         ],
         questions: [
           {
