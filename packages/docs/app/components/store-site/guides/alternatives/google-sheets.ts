@@ -1,7 +1,9 @@
 import type { AlternativesGuide } from "../types";
 
-const sample =
-  "https://docs.google.com/spreadsheets/d/1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgvE2upms/edit";
+const sample = {
+  text: "Google’s sample sheet",
+  href: "https://docs.google.com/spreadsheets/d/1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgvE2upms/edit",
+};
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const googleSheetsAlternatives: AlternativesGuide = {
@@ -20,7 +22,7 @@ export const googleSheetsAlternatives: AlternativesGuide = {
         alt: "Google’s sample class list open in Google Sheets",
         caption:
           "A sample sheet that Google shares with everyone. **It’s view-only, so Google Sheets hides most of its toolbar here.** You get the full set of tools in a sheet of your own.",
-        source: sample,
+        credit: sample,
       },
     ],
     review: {
@@ -114,7 +116,7 @@ export const googleSheetsAlternatives: AlternativesGuide = {
           alt: "The same class list open in GridCraft",
           caption:
             "The same class list, downloaded from Google Sheets as an Excel file and opened in GridCraft. **The rows, columns and frozen heading came across.** The headings are set to bold, but GridCraft’s web version shows them in regular weight.",
-          source: sample,
+          credit: sample,
         },
       ],
       review: {
@@ -205,7 +207,7 @@ export const googleSheetsAlternatives: AlternativesGuide = {
           alt: "The same class list rebuilt in Univer Sheets",
           caption:
             "The same class list in Univer Sheets. **The open-source version can’t open Excel files, so we put the data in with code.**",
-          source: sample,
+          credit: sample,
         },
       ],
       review: {
