@@ -65,7 +65,7 @@ it("serves every grade panel, highlight and answer in the page", async () => {
   const section = root.querySelector("#option-photocraft");
   const panels = [...(section?.querySelectorAll("[popover]") ?? [])];
   const names = [...(section?.querySelectorAll("a[aria-controls]") ?? [])].map(
-    (link) => link.querySelector(".sr-only")?.textContent?.trim(),
+    (link) => link.querySelector(".sr-only")?.textContent.trim(),
   );
   expect(names).toEqual(
     [
@@ -84,11 +84,12 @@ it("serves every grade panel, highlight and answer in the page", async () => {
   expect(section?.querySelector("details:not([open])")?.textContent).toMatch(
     /Source/,
   );
-  for (const link of root.querySelectorAll('[id^="option-"] a[href^="#"]'))
-    expect(
-      root.querySelector(`[id="${link.getAttribute("href")?.slice(1)}"]`),
-      link.getAttribute("href") ?? "",
-    ).toBeTruthy();
+  const targets = [
+    ...root.querySelectorAll('[id^="option-"] a[href^="#"]'),
+  ].map((link) => link.getAttribute("href")?.slice(1) ?? "");
+  expect(targets.filter((id) => !root.querySelector(`[id="${id}"]`))).toEqual(
+    [],
+  );
 });
 
 it("keeps closed highlights in the page and out of reach", () => {
@@ -110,9 +111,9 @@ it("keeps closed highlights in the page and out of reach", () => {
   fireEvent.click(button);
   expect(panel.hidden).toBe(false);
   const [liked, disliked] = within(panel).getAllByRole("heading");
-  expect(liked?.parentElement?.textContent).toContain("“b”");
-  expect(liked?.parentElement?.textContent).not.toContain("“c”");
-  expect(disliked?.parentElement?.textContent).toContain("“c”");
+  expect(liked.parentElement?.textContent).toContain("“b”");
+  expect(liked.parentElement?.textContent).not.toContain("“c”");
+  expect(disliked.parentElement?.textContent).toContain("“c”");
 });
 
 it("opens a grade panel on the first tap and follows the link on the second", () => {

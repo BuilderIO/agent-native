@@ -133,16 +133,18 @@ it.each(reviews)(
     for (const output of [html, md])
       for (const label of ["The good", "The bad"])
         expect(output?.includes(label)).toBe(Boolean(verdict));
-    if (verdict) {
-      const prose = html.replace(/<[^>]+>/g, "").replaceAll("&#x27;", "'");
-      for (const text of [verdict.intro, ...verdict.good, ...verdict.bad]) {
-        expect(prose).toContain(text.replaceAll("**", ""));
-        expect(md).toContain(text);
-      }
-      expect(html.indexOf("The good")).toBeLessThan(
-        html.indexOf('id="interface"'),
-      );
+    const prose = html.replace(/<[^>]+>/g, "").replaceAll("&#x27;", "'");
+    const words = verdict
+      ? [verdict.intro, ...verdict.good, ...verdict.bad]
+      : [];
+    for (const text of words) {
+      expect(prose).toContain(text.replaceAll("**", ""));
+      expect(md).toContain(text);
     }
+    // Without a verdict there’s no heading, so this holds for every review.
+    expect(html.indexOf("The good")).toBeLessThan(
+      html.indexOf('id="interface"'),
+    );
     expect(md).toContain(review.result);
     expect(md).toContain("### " + original.name + "\n\n- ");
     expect(md?.includes("## Performance")).toBe(timed);
