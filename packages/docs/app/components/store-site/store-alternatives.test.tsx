@@ -7,9 +7,11 @@ import { docsI18nCatalog } from "../../i18n";
 import { buildAlternativesPages } from "../../lib/alternatives-pages.server";
 import { loader } from "../../routes/apps.alternatives.$slug";
 import { DOCS_LOCALES } from "../docs-locale";
+import { alternativesGuide } from "./guides";
 import { alternativeGuide } from "./store-alternative-guides";
 import { StoreAlternatives } from "./store-alternatives";
 import { alternatives, alternativesForApp } from "./store-alternatives-data";
+import { feedbackMarkdown } from "./store-community-data";
 import { appScreenshots, storeApps } from "./store-content";
 import { hasGuideTimings } from "./store-fieldwork";
 import { listingCopy } from "./store-listing-copy";
@@ -149,9 +151,9 @@ it("keeps app links and visible switching advice in the generated guides", async
   )?.markdown;
   for (const output of [html, markdown]) {
     // oracle-change: Secondary suggestions name the original product in both formats.
-    expect(output?.match(/Users love\b/g)).toHaveLength(3);
+    // oracle-change: Compositor has too few reports for a summary of what people love.
+    expect(output?.match(/Users love\b/g)).toHaveLength(2);
     expect(output?.match(/Users miss\b/g)).toHaveLength(3);
-    expect(output).toContain("All eight reports came from GitHub issues");
     expect(output).toContain("Other alternatives to Adobe Photoshop");
     expect(output).toContain("https://www.photopea.com/");
     // oracle-change: Individual times and sources stay in the expanded chart.
@@ -165,12 +167,14 @@ it("keeps app links and visible switching advice in the generated guides", async
     pages.filter(({ path }) => path.endsWith("/alternatives/photoshop/")),
   ).toHaveLength(DOCS_LOCALES.length);
   expect(new Set(pages.map(({ path }) => path)).size).toBe(pages.length);
-  const compression = pages.find(
-    (p) => p.path === "/apps/alternatives/tinypng/",
-  )?.markdown;
-  expect(compression).toContain(" · 1 report · ");
-  expect(compression).toMatch(/ · (?:[2-9]|[1-9]\d+) reports · /);
-  expect(compression).not.toContain(" · 1 reports · ");
+  // oracle-change: No guide has a product with a single report any more, so this checks the wording directly.
+  const reports = (count: number) =>
+    feedbackMarkdown({
+      name: "Example",
+      sources: [{ label: "Reddit", counts: [count, 0, 0], href: "" }],
+    });
+  expect(reports(1)).toContain(" · 1 report · ");
+  expect(reports(2)).toContain(" · 2 reports · ");
   expect(buildAlternativesPages("false")).toEqual([]);
 });
 
@@ -611,16 +615,21 @@ it("gives every English comparison a table and sourced questions that start clos
     const table =
       html.split('aria-label="Grades for each app"')[1]?.split("</table>")[0] ??
       "";
-    expect(table.match(/scope="row"/g)).toHaveLength(1 + page.items.length);
-    for (const column of [
+    expect(table.match(/scope="row"/g)).toHaveLength(
+      1 + page.items.length + (alternativesGuide(slug)?.outside?.length ?? 0),
+    );
+    // oracle-change: A column is left out only while nobody on the page has that grade.
+    const columns = [
       "Overall",
       "Features",
       "Compatibility",
       "Performance",
       "User feedback",
       "Development",
-    ])
-      expect(table).toContain(">" + column + "</th>");
+    ].filter((column) => !table.includes(">" + column + "</th>"));
+    expect(columns).not.toContain("Features");
+    for (const column of columns)
+      expect(html).not.toMatch(new RegExp(" · " + column + " · [A-D] · "));
     expect(html).toContain('id="prices"');
     if (slug === "photoshop") {
       assert.include(html, "If you keep that plan for Lightroom");

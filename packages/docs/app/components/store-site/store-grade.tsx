@@ -16,14 +16,12 @@ export function letterGrade(value: number) {
 export function Grade({
   value,
   large = false,
-  grade,
 }: {
   value: number | null;
   large?: boolean;
-  grade?: string | undefined;
 }) {
   if (value === null) return null;
-  const letter = grade ?? letterGrade(value);
+  const letter = letterGrade(value);
   const tone = gradeColors[letter] ?? gradeColors.D;
   return (
     <span

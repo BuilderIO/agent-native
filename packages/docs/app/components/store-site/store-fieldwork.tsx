@@ -1,3 +1,4 @@
+import { guideData } from "./guides/comparisons";
 import { TimingChart, TimingSection } from "./store-editor-timing";
 import { Highlights } from "./store-highlights";
 import {
@@ -29,12 +30,17 @@ export type Trial = {
 export type Feedback = {
   name: string;
   period: string;
-  sources: { label: string; counts: [number, number, number] }[];
+  sources: {
+    label: string;
+    counts: [number, number, number];
+    graded?: boolean;
+  }[];
+  bugReports?: Record<string, number>;
   love?: string;
   miss?: string;
   takeaway?: string;
   quotes?: { text: string; source: string; href: string }[];
-  href: string;
+  href?: string | undefined;
 };
 export type Fieldwork = {
   grid?: FeatureGrid;
@@ -106,7 +112,8 @@ export function speedRatios(
   slug?: string,
   extras: readonly Trial[] = [],
 ) {
-  if (!trial && slug === "vs-code") return names.map(studyRatio);
+  if (!trial && slug === "vs-code" && !guideData(slug))
+    return names.map(studyRatio);
   if (trial?.unranked) return names.map(() => null);
   const rows = trial ? gradedTasks(names, trial, extras) : [];
   return names.map((name) => {

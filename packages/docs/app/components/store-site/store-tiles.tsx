@@ -38,7 +38,13 @@ export function smallerCopies(src: string, width: number) {
   return copies.join(", ");
 }
 
-export function AppIcon({ app, size }: { app: App; size: number }) {
+export function AppIcon({
+  app,
+  size,
+}: {
+  app: Pick<App, "id" | "icon">;
+  size: number;
+}) {
   return (
     <img
       loading="lazy"

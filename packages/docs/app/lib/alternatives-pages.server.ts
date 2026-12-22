@@ -1,5 +1,3 @@
-import { readFileSync } from "node:fs";
-
 import type { AgentWebPage } from "../../../core/src/agent-web/index";
 import { sitePathForLocale, type DocsLocale } from "../components/docs-locale";
 import {
@@ -8,20 +6,32 @@ import {
   benchmarkMethodology,
   codingStudy,
 } from "../components/store-site/benchmark-pages";
-import { reviews, originalGuide } from "../components/store-site/guides";
+import {
+  alternativesGuide,
+  inPageOrder,
+  originalGuide,
+  outsideApp,
+  productText,
+  reviews,
+} from "../components/store-site/guides";
+import {
+  guideData,
+  sharedEntry,
+} from "../components/store-site/guides/comparisons";
 import { studyMarkdown } from "../components/store-site/guides/markdown";
 import { additionalFeatures } from "../components/store-site/store-additional-features-data";
 import { alternatives } from "../components/store-site/store-alternatives-data";
 import {
   communitySample,
   feedbackMarkdown,
+  feedbackMeaning,
   pilotIds,
 } from "../components/store-site/store-community-data";
 import {
   modGuide,
   comparisonPage,
 } from "../components/store-site/store-comparison";
-import { questions } from "../components/store-site/store-comparison-questions";
+import { questionsFor } from "../components/store-site/store-comparison-questions";
 import {
   editorPrice,
   options,
@@ -32,11 +42,8 @@ import { isLinuxOnly } from "../components/store-site/store-content";
 import { dataDate } from "../components/store-site/store-data-date";
 import { storeDownloadHash } from "../components/store-site/store-destination";
 import {
-  activitySummary,
-  development,
-  developmentRule,
+  developmentMarkdown,
   developmentTitle,
-  through,
 } from "../components/store-site/store-development";
 import { sampleFindings } from "../components/store-site/store-editor-timing";
 import {
@@ -46,7 +53,7 @@ import {
   type Feedback,
   type Trial,
 } from "../components/store-site/store-fieldwork";
-import { compatibilityResults } from "../components/store-site/store-file-results";
+import { guideScore } from "../components/store-site/store-file-results";
 import {
   publisherScreens,
   webScreens,
@@ -72,10 +79,11 @@ import {
   evidenceUrl,
   labels,
 } from "../components/store-site/store-photo-report-data";
-import { recommendations } from "../components/store-site/store-recommendations";
+import { recommendationFor } from "../components/store-site/store-recommendations";
 import { reviewCopy } from "../components/store-site/store-review-data";
 import {
   appValues,
+  gradeCoverage,
   gradesMarkdown,
   originalValues,
 } from "../components/store-site/store-scoring";
@@ -87,27 +95,13 @@ import {
 import { storeMessages as messages } from "./store-messages.server";
 import { guideScores } from "./store-report.server";
 
-// The sitemap runs while Vite is loading its config, before ?raw imports are available.
-export const { guideScore } = compatibilityResults(
-  readFileSync(
-    new URL(
-      "../../scripts/store-evidence/fieldwork/office/fidelity/cases.csv",
-      import.meta.url,
-    ),
-    "utf8",
-  ),
-);
+export { guideScore };
 
 const evidence = (folder: string) =>
   evidenceUrl.replace("/README.md", "/" + folder + "/README.md");
 const link = (label: string, href: string) => `[${label}](${href})`;
 
 const compatibility: Partial<Record<string, string>> = {
-  excel:
-    "GridCraft kept all 160 formulas across 20 sample workbooks. Recalculation was checked only in GridCraft.",
-  word: "All 20 sample documents kept the text and structure checked. In one document, WordCraft showed boxes for 東京 even though the saved text was intact.",
-  powerpoint:
-    "All 40 remaining slide titles across 20 sample decks stayed editable. One link lost its color and one deck displayed boxes for 東京 while preserving the text.",
   photoshop:
     "PhotoCraft and Photoshop produced 12 pixel-perfect matches among 22 comparable PNG pairs. Five more came close. All 26 files reopened in Photoshop. On two designs we also confirmed that a teammate could reverse changes to existing layers and recover the original image.",
   figma:
@@ -249,11 +243,8 @@ function pilotFeedback(names: readonly string[]): Feedback[] {
     const sample = communitySample(id);
     return [
       {
+        ...sample,
         name,
-        sources: sample.sources,
-        href: sample.href,
-        love: sample.love,
-        miss: sample.miss,
         period: "",
       },
     ];
@@ -284,23 +275,32 @@ export function buildAlternativesPages(
       const report =
         locale === "en-US" && guide ? guideScores(guide) : undefined;
       const fieldwork = report?.fieldwork;
+      const results = (report?.rows ?? []).map((row) => ({
+        ...guideScore(row),
+        row,
+      }));
+      const coverage = gradeCoverage([
+        originalValues(report?.originalScores),
+        ...results.map(appValues),
+      ]);
       const slug = locale === "en-US" ? guide?.slug : undefined;
       const original = originalGuide(slug);
+      const words = slug ? alternativesGuide(slug) : undefined;
       const trial = slug ? comparisonTrial(slug) : undefined;
       const diagram = messages[locale].alternatives.diagram;
       const sample = (label: string, file: string) =>
         `[${label}](https://www.agent-native.com/store-preview/samples/${file})`;
-      const faq = slug ? questions[slug] : undefined;
+      const faq = slug ? questionsFor(slug) : undefined;
       const grid = fieldwork?.grid ?? (slug ? featureReport(slug) : undefined);
       const names = grid?.apps ?? [];
       const feedback = fieldwork?.feedback ?? pilotFeedback(names);
       const verdict =
-        reading?.takeaway ?? (slug ? recommendations[slug] : undefined);
-      const web = slug ? webScreens[slug] : undefined;
-      const publisher = slug ? publisherScreens[slug] : undefined;
-      const reference = slug ? interfaceReferences[slug] : undefined;
-      const desktop = slug && desktopSuites[slug];
-      const tracker = slug ? additionalFeatures[slug] : undefined;
+        reading?.takeaway ?? (slug ? recommendationFor(slug) : undefined);
+      const web = sharedEntry(webScreens, slug);
+      const publisher = sharedEntry(publisherScreens, slug);
+      const reference = sharedEntry(interfaceReferences, slug);
+      const desktop = sharedEntry(desktopSuites, slug);
+      const tracker = sharedEntry(additionalFeatures, slug);
       const comparison =
         slug === "photoshop" ? undefined : (choice ?? reading?.comparison);
       const capture = (label: string, src: string) =>
@@ -333,25 +333,28 @@ export function buildAlternativesPages(
                   ? [
                       "### " + guide.name,
                       "",
-                      ...gradesMarkdown(originalValues(report.originalScores)),
+                      ...gradesMarkdown(
+                        originalValues(report.originalScores),
+                        coverage.shown,
+                      ),
                       "",
                     ]
                   : []),
-                ...(report?.rows.flatMap((row) => {
-                  const result = guideScore(row);
+                ...results.flatMap(({ row, ...result }) => {
                   const { compatibility } = result;
                   return [
                     "### " +
                       link(
                         row.app,
-                        url(
-                          slug === "photoshop"
-                            ? benchmarkHref(row)
-                            : "/apps/store/" + row.id + "/",
-                        ),
+                        outsideApp(row.app)?.href ??
+                          url(
+                            slug === "photoshop"
+                              ? benchmarkHref(row)
+                              : "/apps/store/" + row.id + "/",
+                          ),
                       ),
                     "",
-                    ...gradesMarkdown(appValues(result)),
+                    ...gradesMarkdown(appValues(result), coverage.shown),
                     "- Feature checks · " +
                       row.supported +
                       " supported, " +
@@ -376,7 +379,8 @@ export function buildAlternativesPages(
                       : []),
                     "",
                   ];
-                }) ?? []),
+                }),
+                ...(coverage.note ? [coverage.note, ""] : []),
                 link(
                   benchmarkMethodology.title,
                   url(benchmarkMethodology.path),
@@ -394,7 +398,29 @@ export function buildAlternativesPages(
                 "",
               ]
             : []),
-          ...items.flatMap((item) => {
+          ...(slug && words
+            ? [
+                { id: "original", name: guide?.name ?? "", href: undefined },
+                ...inPageOrder(slug, [
+                  ...(guide?.apps ?? []).map(({ id, name }) => ({
+                    id,
+                    name,
+                    href: url("/apps/store/" + id + "/"),
+                  })),
+                  ...(words.outside ?? []),
+                ]),
+              ].flatMap(({ id, name, href }) => {
+                const text = productText(words, id);
+                return [
+                  "### " + (href ? link(name, href) : name),
+                  "",
+                  ...[text?.intro, text?.unique, text?.good, text?.bad].flatMap(
+                    (line) => (line ? [line, ""] : []),
+                  ),
+                ];
+              })
+            : []),
+          ...(words ? [] : items).flatMap((item) => {
             const app = guide?.apps.find((entry) => entry.name === item.name);
             const option = app && reading?.options[app.id];
             return [
@@ -502,23 +528,16 @@ export function buildAlternativesPages(
             ? [
                 "## User feedback",
                 "",
-                "These public discussions are a sample. Issue trackers tend to overrepresent problems.",
+                feedbackMeaning,
                 "",
-                ...feedback.flatMap(
-                  ({ name, href, period, sources, ...text }) => [
-                    "### " + link(name, href) + (period ? " · " + period : ""),
-                    "",
-                    feedbackMarkdown(text),
-                    "",
-                    ...sources.map(
-                      ({ label, counts: [positive, mixed, negative] }) => {
-                        const total = positive + mixed + negative;
-                        return `- ${label} · ${total} ${total === 1 ? "report" : "reports"} · ${positive} positive, ${mixed} mixed, ${negative} negative`;
-                      },
-                    ),
-                    "",
-                  ],
-                ),
+                ...feedback.flatMap((item) => [
+                  "### " +
+                    (item.href ? link(item.name, item.href) : item.name) +
+                    (item.period ? " · " + item.period : ""),
+                  "",
+                  feedbackMarkdown(item),
+                  "",
+                ]),
                 dataDate("sentiment"),
                 "",
               ]
@@ -670,12 +689,7 @@ export function buildAlternativesPages(
                           evidence("psd-import/handoff"),
                         ),
                       ]
-                    : [
-                        link(
-                          "Office file compatibility results and methodology",
-                          evidence("fieldwork/office/fidelity"),
-                        ),
-                      ]),
+                    : []),
                 "",
               ]
             : []),
@@ -687,7 +701,7 @@ export function buildAlternativesPages(
                 "",
               ]
             : []),
-          ...(slug === "miro"
+          ...(slug === "miro" && !guideData(slug)
             ? [
                 "## AI generation comparison",
                 "",
@@ -771,17 +785,9 @@ export function buildAlternativesPages(
                       "",
                     ]
                   : []),
-                "## " + developmentTitle + " · " + through,
+                "## " + developmentTitle,
                 "",
-                ...names.flatMap((name) => {
-                  const project = development(name),
-                    line = activitySummary(name);
-                  return project && line
-                    ? ["- " + link(line, project.url)]
-                    : [];
-                }),
-                "",
-                developmentRule,
+                ...developmentMarkdown(names),
                 "",
                 "## Customization",
                 "",
