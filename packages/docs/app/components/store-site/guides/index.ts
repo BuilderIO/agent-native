@@ -3,6 +3,7 @@ import { dropboxAlternatives } from "./alternatives/dropbox";
 import { finderAlternatives } from "./alternatives/finder";
 import { googleChromeAlternatives } from "./alternatives/google-chrome";
 import { photoshopAlternatives } from "./alternatives/photoshop";
+import { pixelmatorAlternatives } from "./alternatives/pixelmator";
 import { brave } from "./apps/brave";
 import { compositor } from "./apps/compositor";
 import { photocraft } from "./apps/photocraft";
@@ -14,6 +15,7 @@ import { dropbox } from "./originals/dropbox";
 import { finder } from "./originals/finder";
 import { googleChrome } from "./originals/google-chrome";
 import { photoshop } from "./originals/photoshop";
+import { pixelmator } from "./originals/pixelmator";
 import type {
   AlternativesGuide,
   AppGuide,
@@ -30,6 +32,7 @@ const originals: OriginalGuide[] = [
   finder,
   googleChrome,
   photoshop,
+  pixelmator,
 ];
 
 /** App reviews, in listing order. */
@@ -48,6 +51,7 @@ const alternatives: AlternativesGuide[] = [
   finderAlternatives,
   googleChromeAlternatives,
   photoshopAlternatives,
+  pixelmatorAlternatives,
 ];
 
 export function alternativesGuide(slug: string | undefined) {
