@@ -754,8 +754,8 @@ const shotSizes: Partial<Record<string, readonly Shot[]>> = {
     [1600, 1000],
   ],
   calendar: [
-    [1200, 750],
-    [1200, 750],
+    [1860, 1215, "briefs"],
+    [1860, 1215, "focus"],
   ],
   "chrome-devtools": [
     [1280, 800],
@@ -861,8 +861,8 @@ const shotSizes: Partial<Record<string, readonly Shot[]>> = {
     [1920, 1080],
   ],
   mail: [
-    [1200, 750],
-    [1200, 750],
+    [1440, 900, "priority"],
+    [1440, 900, "questions"],
   ],
   mailcraft: [
     [2880, 1800],
