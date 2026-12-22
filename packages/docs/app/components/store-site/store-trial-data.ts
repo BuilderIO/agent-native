@@ -1,3 +1,4 @@
+import { guideData } from "./guides/comparisons";
 export const drawings = [
   "bug-triage.excalidraw",
   "bug-triage.tldr",
@@ -318,6 +319,7 @@ const trials = [
   },
 ] as const;
 export function comparisonTrial(slug: string) {
+  if (guideData(slug)) return;
   const trial = trials.find((trial) => trial.slug === slug);
   return trial ? { caption: undefined, ...trial } : undefined;
 }

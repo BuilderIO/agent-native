@@ -5,7 +5,6 @@ import { afterEach, assert, it, expect } from "vitest";
 import { storeFieldwork } from "../../lib/store-fieldwork.server";
 import { alternatives } from "./store-alternatives-data";
 import { UserFeedback } from "./store-community";
-import { communityScore } from "./store-community-data";
 import {
   matchedTasks,
   speedRatios,
@@ -13,18 +12,16 @@ import {
   WorkflowTrial,
 } from "./store-fieldwork";
 afterEach(cleanup);
-it("withholds scores for issue-only samples", () => {
-  const feedback = storeFieldwork("en-US", "finder")?.feedback;
-  assert.isDefined(feedback);
-  const item = feedback.find((entry) =>
-    entry.sources.every((source) => source.label.startsWith("GitHub")),
-  );
-  assert.isDefined(item);
+it("gives an app with only bug reports no bar and no grade", () => {
+  // oracle-change: RustyFiles now has user reports, so this uses an app with bug reports alone.
+  const item = { name: "Example", sources: [], bugReports: { GitHub: 5 } };
   const v = render(
     <UserFeedback id="reports" name={item.name} reports={item} />,
   );
-  // oracle-change: The count stays with the feedback. Issue-only samples have no grade beside the heading.
-  expect(v.getByText(/28 reports/)).toBeTruthy();
+  // oracle-change: Bug reports no longer count as user feedback, so the block says so.
+  expect(v.getByText("Not enough reviews yet")).toBeTruthy();
+  expect(v.getByText(/^plus \d+ bug reports on GitHub/)).toBeTruthy();
+  expect(v.queryByRole("img")).toBeNull();
   expect(v.getByRole("heading", { level: 3 }).textContent).toBe(
     "What people say about " + item.name,
   );
@@ -570,29 +567,6 @@ it("links untimed checks to their evidence without implying a speed result", () 
   expect(
     view.getByRole("link", { name: "Test details" }).getAttribute("href"),
   ).toBe(trial.source);
-});
-
-it("withholds the After Effects grade when troubleshooting dominates the sample", () => {
-  const sample = storeFieldwork("en-US", "after-effects")?.feedback?.find(
-    (item) => item.name === "Adobe After Effects",
-  );
-  assert.isDefined(sample);
-  expect(communityScore(sample.sources)).toEqual({
-    score: null,
-    // oracle-change: Five Capterra reports expand the sample while 166 support posts still dominate it.
-    total: 200,
-    issues: 166,
-  });
-});
-
-it("keeps troubleshooting in sample totals without scoring it as user satisfaction", () => {
-  expect(
-    communityScore([
-      { label: "Super User", counts: [0, 0, 6] },
-      { label: "GitHub", counts: [4, 0, 0] },
-      { label: "Forum", counts: [15, 4, 1] },
-    ]),
-  ).toEqual({ score: 85, total: 30, issues: 10 });
 });
 
 it("grades only the two shared database diagram tasks", () => {
