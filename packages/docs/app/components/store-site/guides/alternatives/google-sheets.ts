@@ -29,12 +29,12 @@ export const googleSheetsAlternatives: AlternativesGuide = {
       good: [
         "**Working together is easy.** Everyone’s edits appear as they type, and you choose who can edit, comment or only view.",
         "**You can undo last week’s mistake.** Version history keeps earlier copies of the sheet, and you can bring one back.",
-        "**It’s free on almost any device.** All you need is a Google account. Your sheets count toward its 15 GB of free storage.",
+        "**It’s free on almost any device.** All you need is a Google account. Your sheets share its 15 GB of free storage with Gmail and Google Photos.",
       ],
       bad: [
         "**Big sheets can get slow.** It’s one of the most common complaints. Some people blame formulas that pull in data from other files.",
         "**Working offline takes some setup.** You need Chrome or Microsoft Edge and an extension from Google, and it won’t work in a private window.",
-        "**The AI costs extra, and people are split on it.** Gemini needs a paid plan. Some say it writes good formulas, and others say it gets things wrong.",
+        "**The AI costs extra, and people are split on it.** Gemini, Google’s AI, usually needs a paid plan. Some say it writes good formulas, and others say it gets things wrong.",
       ],
       quotes: [
         {
@@ -93,7 +93,7 @@ export const googleSheetsAlternatives: AlternativesGuide = {
         },
         {
           q: "Does Google use what’s in your spreadsheets?",
-          a: "Google says it doesn’t use what’s in Sheets for advertising, and doesn’t use your private content to train its AI models.",
+          a: "Not for ads, according to Google. It also says it doesn’t use your private content to train Gemini or its other main AI models. It does process your files to run the service, such as checking for viruses and letting you search them.",
           sources: [
             [
               "Google on privacy in Docs and Sheets",
@@ -107,7 +107,7 @@ export const googleSheetsAlternatives: AlternativesGuide = {
   apps: {
     gridcraft: {
       intro:
-        "A free, open-source desktop spreadsheet that **keeps your files on your own computer** and looks a lot like Excel.",
+        "A free, open-source spreadsheet that **keeps your files on your own computer** and looks a lot like Excel.",
       slides: [
         {
           src: "/store-preview/guides/google-sheets/class-data-gridcraft.webp",
@@ -119,16 +119,16 @@ export const googleSheetsAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "GridCraft feels like Excel, with tabs and a ribbon across the top, so expect to hunt for a few things at first. **Each spreadsheet is a file you keep**, not a page you visit. It’s only months old, so back up anything that matters.",
+          "GridCraft feels like Excel, with tabs and a ribbon across the top, so expect to hunt for a few things at first. **Each spreadsheet is a file you keep**, not a page you visit. It first came out in October 2026, so back up anything that matters.",
         good: [
           "**Your files stay with you.** They’re ordinary Excel files on your own computer, so you can copy them, back them up or open them in Excel.",
-          "**Everyday formulas carry on working.** In our test file, SUM and FILTER formulas updated as they should after the move.",
-          "**There’s plenty in it.** You get charts, Flash Fill, Forecast Sheet and PivotTables, with some limits, and you can add a mod or have an agent build what’s missing.",
+          "**Simple formulas carry on working.** In our test file, SUM and a FILTER with one condition updated as they should after the move.",
+          "**There’s plenty in it.** A PivotTable we made in its Mac app gave the right totals, and its documentation also lists charts and Flash Fill, which spots a pattern and fills in the rest. You can also add a mod, a small add-on that changes the app, or have an AI agent build what’s missing.",
         ],
         bad: [
-          "**Some Google formulas freeze, and nothing tells you.** We built a file the way Google Sheets exports one, then changed a number. QUERY, ARRAYFORMULA, IMPORTRANGE and SPLIT kept showing their old results.",
+          "**Some Google formulas freeze or give a wrong answer, with no warning.** We built a file the way Google Sheets exports one, then changed a number. QUERY, ARRAYFORMULA and SPLIT kept their old results. A FILTER with two conditions ignored the second and gave the wrong total.",
           "**Nobody can work in it with you.** There’s no live editing, so you’re back to sending copies around.",
-          "**There’s no version history.** You can undo while you work, but to go back to last week you need a copy you saved yourself.",
+          "**You have to save it yourself, and there’s no version history.** The AutoSave switch starts off, and it does nothing until you’ve saved the sheet as an Excel file. To go back to last week, you need a copy you kept.",
         ],
         quotes: [
           {
@@ -153,7 +153,7 @@ export const googleSheetsAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "What happens to QUERY and IMPORTRANGE formulas in GridCraft?",
-            a: "They show the last result Google saved and never change again. The same goes for any formula that uses a function only Google has. Before you rely on the file, rewrite those formulas, or paste their results as plain values so nobody mistakes them for live ones. We tested this with GridCraft’s command-line tool, which works without opening the app.",
+            a: "They show the last result Google saved and never change again. The same goes for any formula that uses a function only Google has. Before you rely on the file, rewrite those formulas, or paste their results as plain values so nobody mistakes them for live ones. Check FILTER and SORT too. GridCraft has both, but a FILTER with two conditions gave a wrong total, and sorting from high to low showed an error. We tested this with GridCraft’s command-line tool, which works without opening the app.",
             sources: [
               [
                 "GridCraft on files from Google Sheets",
@@ -213,7 +213,7 @@ export const googleSheetsAlternatives: AlternativesGuide = {
           "Univer Sheets is **mostly for developers building their own product**. The version in our Store runs as an app of its own: a clean spreadsheet with a short menu and one row of tools.",
         good: [
           "**You can shape it around your own product.** Write a plugin, add a mod or change the source.",
-          "**Everyday tools are built in.** Formulas, sorting, filtering and comments work from the start, and a free mod adds a simple PivotTable-style summary.",
+          "**Everyday tools are free.** The version in our Store comes with formulas, sorting, filtering and comments, and a free mod adds a simple PivotTable-style summary.",
         ],
         bad: [
           "**Working together costs money.** Live editing and version history are both in the paid version, which starts at $99 a month.",
@@ -226,12 +226,6 @@ export const googleSheetsAlternatives: AlternativesGuide = {
             text: "My experience with it has been that it's very powerful, but quite difficult to use due to the boilerplate involved, the lacking documentation, and the fact that it seems to be developed mainly for the Chinese market.",
             source: "Hacker News, 2024",
             url: "https://news.ycombinator.com/item?id=42099219",
-          },
-          {
-            kind: "good",
-            text: "Its grid rendering and formula engine let us stand on the shoulders of giants and move faster …",
-            source: "DEV Community, 2026, from a team building on Univer",
-            url: "https://dev.to/kingshuaishuai/how-quirekit-builds-ai-native-capabilities-so-models-truly-understand-excel-2fmd",
           },
         ],
         questions: [
