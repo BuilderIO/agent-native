@@ -13,10 +13,13 @@ import { listingCopy, listingText } from "./store-listing-copy";
 import { isModIndexable, modDetail } from "./store-mod-details";
 import { modSummary } from "./store-mods-copy";
 import { featuredMods, modsForApp } from "./store-mods-data";
+import { modsHub, modsIntroId } from "./store-pages";
 
 // Shared copy for the English comparison guides and their Markdown editions.
 export const modGuide = {
-  intro: "Mods change how an app looks or works. Install one below or ",
+  name: "Mods",
+  about: { path: modsHub.path, hash: "#" + modsIntroId },
+  intro: " change how an app looks or works. Install one below or ",
   action: "make your own",
   end: " by describing the change you want.",
   path: "/docs/mods",

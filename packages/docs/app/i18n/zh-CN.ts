@@ -118,6 +118,16 @@ const zhCN = {
     modsIntro: "你可以通过模组添加功能，或改变应用的外观和操作方式。",
     modsDescription:
       "按应用或任务查找模组，了解具体变化并在 Agent-Native 中打开。",
+    modsWhat: {
+      title: "模组可以改变应用的外观和操作方式",
+      body: "添加别人制作的模组，或描述你想要的改动，让智能体来完成。你可以随时移除模组，也可以分享自己的模组供他人使用。商店中的许多免费开源应用都支持模组。",
+      developers: "对开发者来说，它就像一个管理应用源代码改动的包管理器。",
+      guide: "模组的工作方式",
+      browse: "浏览模组",
+      darkroomBefore: "一张高山湖泊照片，上方是菜单，右侧是固定的面板。",
+      darkroomAfter: "同一张照片铺满窗口，颜色面板和工具悬浮在上方。",
+      with: "{{app}} + {{mod}} 模组",
+    },
     univerLimit: "此版本的 Univer 无法导入或导出 Excel 文件。",
     modGuides: {
       "photocraft-darkroom": {

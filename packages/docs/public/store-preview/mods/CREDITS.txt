@@ -72,6 +72,11 @@ mailspring-smart-followups.webp
 mailspring-check-recipients.webp
   Captured in Mailspring with Check recipients and fictional mail.
 
+photocraft-darkroom-before.webp
+photocraft-darkroom-after.webp
+  The same photo and window size in PhotoCraft 0.24.6, without the mod and with Darkroom Layout applied.
+  Moraine Lake by Andrew Svk, https://unsplash.com/photos/00VPCxkLBbo
+
 Additional workflow images from the Agent-Native Desktop Store
 
 appflowy-export-markdown-detail.webp

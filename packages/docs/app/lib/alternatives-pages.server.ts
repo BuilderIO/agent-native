@@ -790,7 +790,11 @@ export function buildAlternativesPages(
             ...(slug ? ["## Mods for " + host, ""] : []),
             ...(slug && i === 0
               ? [
-                  modGuide.intro +
+                  link(
+                    modGuide.name,
+                    url(modGuide.about.path) + modGuide.about.hash,
+                  ) +
+                    modGuide.intro +
                     link(modGuide.action, url(modGuide.path) + modGuide.hash) +
                     modGuide.end,
                   "",

@@ -158,6 +158,19 @@ const deDE = {
       "Mit Mods kannst du Funktionen hinzufügen oder das Aussehen und Verhalten der App ändern.",
     modsDescription:
       "Finde Mods nach App oder Aufgabe, sieh dir die Änderungen an und öffne die Mods in Agent-Native.",
+    modsWhat: {
+      title: "Mods ändern, wie eine App aussieht und funktioniert",
+      body: "Füge einen Mod hinzu, den jemand anderes erstellt hat, oder beschreibe die gewünschte Änderung und lass sie von deinem Agenten umsetzen. Du kannst einen Mod jederzeit entfernen oder deinen eigenen mit anderen teilen. Mods funktionieren mit vielen der kostenlosen Open-Source-Apps im Store.",
+      developers:
+        "Für Entwickler ist es wie ein Paketmanager für Änderungen am Quellcode einer App.",
+      guide: "So funktionieren Mods",
+      browse: "Mods ansehen",
+      darkroomBefore:
+        "Ein Foto von einem Bergsee mit Menüs darüber und angedockten Bedienfeldern auf der rechten Seite.",
+      darkroomAfter:
+        "Dasselbe Foto füllt das Fenster aus. Ein Farbbedienfeld und die Werkzeuge schweben darüber.",
+      with: "{{app}} mit dem Mod {{mod}}",
+    },
     univerLimit:
       "Diese Version von Univer kann keine Excel-Dateien importieren oder exportieren.",
     modGuides: {
