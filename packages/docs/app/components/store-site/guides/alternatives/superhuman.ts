@@ -112,7 +112,7 @@ export const superhumanAlternatives: AlternativesGuide = {
         bad: [
           "**It’s made for Gmail only.** If your work mail is on Microsoft 365, you can’t use it. As in Superhuman, you see one account at a time.",
           "**It lacks some things Superhuman has.** It can’t tell you when someone opened your mail. It also won’t draft replies before you open a message, which Superhuman does on its Business plan. There’s no phone app of its own, so on a phone you’d open it in the browser. On a computer, it runs in the browser or inside the Agent-Native desktop app.",
-          "**You’d be early.** We found no public reviews, and we haven’t tried it with a live mailbox. Run it for a week before you cancel Superhuman.",
+          "**We haven’t tried it with a live mailbox.** Run it for a week before you cancel Superhuman.",
         ],
         questions: [
           {
