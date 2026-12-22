@@ -6,6 +6,7 @@ import { claudeCodeAlternatives } from "./alternatives/claude-code";
 import { conductorAlternatives } from "./alternatives/conductor";
 import { gmailAlternatives } from "./alternatives/gmail";
 import { googleCalendarAlternatives } from "./alternatives/google-calendar";
+import { googleDocsAlternatives } from "./alternatives/google-docs";
 import { manusAlternatives } from "./alternatives/manus";
 import { notionAlternatives } from "./alternatives/notion";
 import { onenoteAlternatives } from "./alternatives/onenote";
@@ -15,6 +16,7 @@ import { powerpointAlternatives } from "./alternatives/powerpoint";
 import { todoistAlternatives } from "./alternatives/todoist";
 import { vsCodeAlternatives } from "./alternatives/vs-code";
 import { warpAlternatives } from "./alternatives/warp";
+import { wordAlternatives } from "./alternatives/word";
 import { appflowy } from "./apps/appflowy";
 import { compositor } from "./apps/compositor";
 import { deckcraft } from "./apps/deckcraft";
@@ -26,6 +28,7 @@ import { pdfcraft } from "./apps/pdfcraft";
 import { photocraft } from "./apps/photocraft";
 import { posthog } from "./apps/posthog";
 import { superProductivity } from "./apps/super-productivity";
+import { wordcraft } from "./apps/wordcraft";
 import { acrobat } from "./originals/acrobat";
 import { amplitude } from "./originals/amplitude";
 import { appleNotes } from "./originals/apple-notes";
@@ -34,6 +37,7 @@ import { claudeCode } from "./originals/claude-code";
 import { conductor } from "./originals/conductor";
 import { gmail } from "./originals/gmail";
 import { googleCalendar } from "./originals/google-calendar";
+import { googleDocs } from "./originals/google-docs";
 import { manus } from "./originals/manus";
 import { notion } from "./originals/notion";
 import { onenote } from "./originals/onenote";
@@ -43,6 +47,7 @@ import { powerpoint } from "./originals/powerpoint";
 import { todoist } from "./originals/todoist";
 import { vsCode } from "./originals/vs-code";
 import { warp } from "./originals/warp";
+import { word } from "./originals/word";
 import type {
   AlternativesGuide,
   AppGuide,
@@ -62,6 +67,7 @@ const originals: OriginalGuide[] = [
   conductor,
   gmail,
   googleCalendar,
+  googleDocs,
   manus,
   notion,
   onenote,
@@ -71,6 +77,7 @@ const originals: OriginalGuide[] = [
   todoist,
   vsCode,
   warp,
+  word,
 ];
 
 /** App reviews, in listing order. */
@@ -86,6 +93,7 @@ export const reviews: AppGuide[] = [
   openslide,
   pdfcraft,
   posthog,
+  wordcraft,
 ];
 
 const alternatives: AlternativesGuide[] = [
@@ -97,6 +105,7 @@ const alternatives: AlternativesGuide[] = [
   conductorAlternatives,
   gmailAlternatives,
   googleCalendarAlternatives,
+  googleDocsAlternatives,
   manusAlternatives,
   notionAlternatives,
   onenoteAlternatives,
@@ -106,6 +115,7 @@ const alternatives: AlternativesGuide[] = [
   todoistAlternatives,
   vsCodeAlternatives,
   warpAlternatives,
+  wordAlternatives,
 ];
 
 export function alternativesGuide(slug: string | undefined) {

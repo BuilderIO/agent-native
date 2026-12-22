@@ -57,7 +57,7 @@ export const googleDocs: OriginalGuide = {
       "for books, theses and other long documents of your own",
     ],
     [
-      "ONLYOFFICE",
+      "ONLYOFFICE Document Editor",
       "https://www.onlyoffice.com/desktop.aspx",
       "for everyday Word files, or live editing without Google or Microsoft",
     ],

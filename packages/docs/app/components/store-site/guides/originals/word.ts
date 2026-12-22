@@ -43,7 +43,7 @@ export const word: OriginalGuide = {
       "for books, theses and other long documents of your own",
     ],
     [
-      "ONLYOFFICE",
+      "ONLYOFFICE Document Editor",
       "https://www.onlyoffice.com/desktop.aspx",
       "for everyday Word files, or live editing without Google or Microsoft",
     ],
@@ -77,7 +77,7 @@ export const word: OriginalGuide = {
           alt: "The same page in LibreOffice Writer, with the text starting higher and a note at the bottom that Word puts on the next page",
         },
         {
-          label: "ONLYOFFICE",
+          label: "ONLYOFFICE Document Editor",
           src: "/store-preview/guides/word/word-file-onlyoffice.webp",
           alt: "The same page in ONLYOFFICE, with every line where Word puts it",
         },

@@ -633,10 +633,11 @@ it("keeps extra Word checks in the same expandable matrix without a differences 
     );
   expect(visible()).toHaveLength(7);
   const toggle = view.getByRole("button", {
-    name: "Show all 19 features · 12 more",
+    // oracle-change: The checked Word guide compares 24 features.
+    name: "Show all 24 features · 17 more",
   });
   fireEvent.click(toggle);
-  expect(visible()).toHaveLength(19);
+  expect(visible()).toHaveLength(24);
   expect(toggle.getAttribute("aria-expanded")).toBe("true");
   expect(
     visible().some((cell) =>

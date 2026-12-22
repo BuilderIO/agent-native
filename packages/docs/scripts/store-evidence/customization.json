@@ -579,7 +579,7 @@
     "note": "LibreOffice is open source. You can also install extensions from its site or write your own macros.",
     "url": "https://extensions.libreoffice.org/"
   },
-  "ONLYOFFICE": {
+  "ONLYOFFICE Document Editor": {
     "level": "source",
     "note": "ONLYOFFICE is open source, so you can change the code.",
     "url": "https://github.com/ONLYOFFICE/DesktopEditors"

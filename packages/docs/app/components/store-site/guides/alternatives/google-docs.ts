@@ -183,7 +183,7 @@ export const googleDocsAlternatives: AlternativesGuide = {
     },
     {
       id: "onlyoffice",
-      name: "ONLYOFFICE",
+      name: "ONLYOFFICE Document Editor",
       icon: "onlyoffice.png",
       href: "https://www.onlyoffice.com/desktop.aspx",
       action: "Visit ONLYOFFICE",

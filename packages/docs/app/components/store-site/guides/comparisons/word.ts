@@ -8,7 +8,7 @@ export const word: GuideData = {
       "Microsoft Word",
       "WordCraft",
       "LibreOffice Writer",
-      "ONLYOFFICE",
+      "ONLYOFFICE Document Editor",
       "GenOffice Docs",
     ],
     rows: [
@@ -336,7 +336,6 @@ export const word: GuideData = {
   feedback: [
     {
       name: "Microsoft Word",
-      href: "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/microsoft-word.md",
       love: "People value Word for **contracts with tracked edits**, for mail merge, and for seeing a co-editor’s changes as they happen.",
       miss: "Recent Mac reviews are mostly about **getting in, not writing**: subscriptions that aren’t recognized and work accounts that collide. Others struggle to place pictures or find a command.",
       quotes: [
@@ -354,7 +353,6 @@ export const word: GuideData = {
     },
     {
       name: "WordCraft",
-      href: "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/wordcraft.md",
       love: "Writers like how **quickly WordCraft starts** and how familiar its controls are. One person moved files to and from Word with the tables intact. Many of the Reddit reports come from the app’s own community.",
       miss: "Others report **crashes, comments that are hard to read** and shapes that look wrong when a file returns to Word. Microsoft 365 called one person’s first edited file corrupt.",
       quotes: [
@@ -377,7 +375,6 @@ export const word: GuideData = {
     },
     {
       name: "LibreOffice Writer",
-      href: "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/libreoffice-writer.md",
       love: "Long-time users praise LibreOffice Writer for **novels, dissertations and other long work**.",
       miss: "Others report **styles and alignment changing on the way to Word**. On the Mac, some report slow or jerky scrolling, and a few had trouble with the paid App Store edition. The download on LibreOffice’s own site is free.",
       quotes: [
@@ -399,8 +396,7 @@ export const word: GuideData = {
       ],
     },
     {
-      name: "ONLYOFFICE",
-      href: "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/onlyoffice.md",
+      name: "ONLYOFFICE Document Editor",
       love: "People often move to ONLYOFFICE from LibreOffice for **its look and its handling of Word files**.",
       miss: "One person left after **losing several days of work** a few years ago. Another found that character styles don’t work properly, and another couldn’t use Bengali text.",
       quotes: [
@@ -423,7 +419,6 @@ export const word: GuideData = {
     },
     {
       name: "GenOffice Docs",
-      href: "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/genoffice-docs.md",
       miss: "People have reported **misplaced letterheads and missing pictures** to GenOffice’s makers. The letterhead problem quoted here has since been fixed. The picture problem is fixed for .docx files, but drawings in older .doc files can still go missing.",
       quotes: [
         {

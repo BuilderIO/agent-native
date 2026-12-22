@@ -299,49 +299,13 @@ it.each([
   },
 );
 
-// oracle-change: The native WordCraft comparisons supersede the mixed-edition checks.
-it("keeps the two WordCraft studies separate and out of speed grades", () => {
-  const word = storeFieldwork("en-US", "word");
-  const docs = storeFieldwork("en-US", "google-docs");
-  assert.isDefined(word?.trial);
-  assert.isDefined(docs?.trial);
-  expect(word.additionalTrials).toEqual([docs.trial]);
-  expect(docs.additionalTrials).toBeUndefined();
-  for (const [study, count, results] of [
-    [
-      word,
-      4,
-      [
-        [557.18, 238.64],
-        [299.31, 325.68],
-        [297.93, 319.82],
-      ],
-    ],
-    [
-      docs,
-      6,
-      [
-        [624.99, 326.55],
-        [619.76, 320.13],
-      ],
-    ],
-  ] as const) {
-    assert.isDefined(study.grid);
-    assert.isDefined(study.trial);
-    const { apps } = study.grid;
-    expect(speedRatios(apps, study.trial)).toEqual([null, null]);
-    expect(study.trial).not.toHaveProperty("local");
-    expect(
-      matchedTasks(apps, study.trial).map(({ values }) =>
-        values.map((ms) => Number(ms.toFixed(2))),
-      ),
-    ).toEqual(results);
-    expect(study.trial.runs.map(({ app }) => app)).toEqual(apps);
-    for (const run of study.trial.runs) {
-      expect(run.tasks.map(({ ms }) => ms.length)).toEqual(
-        results.map(() => count),
-      );
-    }
+// oracle-change: The checked Word and Google Docs guides dropped the old WordCraft timings.
+it("publishes no WordCraft timings on the Word and Google Docs guides", () => {
+  for (const slug of ["word", "google-docs"]) {
+    const data = storeFieldwork("en-US", slug);
+    assert.isDefined(data?.grid);
+    expect(data.trial).toBeUndefined();
+    expect(data.additionalTrials).toBeUndefined();
   }
 });
 

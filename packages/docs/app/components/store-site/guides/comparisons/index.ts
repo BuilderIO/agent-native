@@ -6,6 +6,7 @@ import { claudeCode } from "./claude-code";
 import { conductor } from "./conductor";
 import { gmail } from "./gmail";
 import { googleCalendar } from "./google-calendar";
+import { googleDocs } from "./google-docs";
 import { manus } from "./manus";
 import { notion } from "./notion";
 import { onenote } from "./onenote";
@@ -15,6 +16,7 @@ import { todoist } from "./todoist";
 import type { GuideData } from "./types";
 import { vsCode } from "./vs-code";
 import { warp } from "./warp";
+import { word } from "./word";
 
 const pages: GuideData[] = [
   acrobat,
@@ -25,6 +27,7 @@ const pages: GuideData[] = [
   conductor,
   gmail,
   googleCalendar,
+  googleDocs,
   manus,
   notion,
   onenote,
@@ -33,6 +36,7 @@ const pages: GuideData[] = [
   todoist,
   vsCode,
   warp,
+  word,
 ];
 
 export function guideData(slug: string | undefined) {

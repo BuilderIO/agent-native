@@ -579,7 +579,7 @@
     "note": "Free and open source, with the full LibreOffice suite included.",
     "url": "https://www.libreoffice.org/download/download-libreoffice/"
   },
-  "ONLYOFFICE": {
+  "ONLYOFFICE Document Editor": {
     "label": "Free",
     "note": "The desktop editors are free and open source. Hosting live editing on your own server may cost extra.",
     "url": "https://www.onlyoffice.com/desktop.aspx"
