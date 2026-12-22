@@ -5,7 +5,6 @@ export const DECKS_HOME_READ_ONLY_TARGET = {
   write: "none",
   path: "/",
   steps: [
-    { goto: "/" },
     { expectVisible: 'role=heading[name="Any raw material will do"]' },
     { action: "list-folders", input: { limit: 500 }, method: "GET" },
     {

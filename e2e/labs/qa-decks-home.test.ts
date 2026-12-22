@@ -8,7 +8,8 @@ await test("decks home QA preset is read-only and checks folders and suggested t
   const target = DECKS_HOME_READ_ONLY_TARGET;
   assert.doesNotThrow(() => assertReadOnlyQaTarget(target));
   assert.equal(target.write, "none");
-  assert.deepEqual(target.steps[1], {
+  assert.equal(target.path, "/");
+  assert.deepEqual(target.steps[0], {
     expectVisible: 'role=heading[name="Any raw material will do"]',
   });
   assert.ok(
