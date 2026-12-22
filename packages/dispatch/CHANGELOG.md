@@ -1,5 +1,36 @@
 # @agent-native/dispatch
 
+## 0.43.25
+
+### Patch Changes
+
+- cd65324: Classify explicit Builder credit-limit failures as `quota_exhausted` in model-call metrics and run-error telemetry.
+- 8919994: Retry the Dispatch workspace-app registry and the workspace apps gateway when a cold upstream answers 502/503/504 or drops the connection, so app previews stop failing with 503 while Dispatch boots. Server-rendered app entry routes now redirect to the app's configured `homePath` instead of `/home`, and a composer notice's dismiss button stays on the message's line.
+- 81c35f5: Report a target app that does not expose `create_embed_session` as a typed 424 `embed_session_tool_unavailable` error instead of an unhandled 500. Only the locally refused, never-sent call is mapped; other embed errors are unchanged.
+- eaa37d9: Launching an app from the chat-home Apps grid with no chat open now opens the app as the main surface instead of leaving the empty new-chat screen. With a chat already open, the app still opens beside it.
+- 2f1c6d6: Polish Dispatch identity, members and Usage surfaces:
+  - A sign-in through the identity authority replaces an email-derived placeholder name with the display name the authority sends, so profiles and member lists show "Dave Buster" instead of a raw email.
+  - Avatar initials share one helper that reads names by word ("Dave Buster" → "DB") and an email's local part without its `+tag` or domain.
+  - App roles can declare `orgAdminsHaveAccess`; Dispatch does, so an unassigned org owner or admin reads "Full access" instead of "Not assigned" in the members list, and the server policy comes from the same flag.
+  - The Dispatch sidebar Usage button opens Settings › Usage, the same page as the account menu. Credit amounts on the Admin › Metrics chart axis stay on one line ("0 credits", not "0credits").
+  - The Builder credit panel on Settings › Usage shows its skeleton only while the balance is loading, and a failed read shows Retry at once instead of a skeleton through three retries.
+  - New app describes access in plain words ("All saved keys", "2 keys and 1 resource pack") instead of "all keys · no resources", and its access step scrolls as one panel within the viewport instead of clipping resource cards.
+  - A Builder-managed Dispatch workspace's account menu no longer offers Create organization.
+
+- 7eb2f2c: Give workspace apps named Chat and Docs their standard distinct icons and colors in the Dispatch app switcher even when their app IDs are custom.
+- b96afaa: Keep loaded Community apps visible when a catalog refresh fails.
+- Release all public npm packages with a patch version bump.
+- Updated dependencies [8919994]
+- Updated dependencies [e8ad119]
+- Updated dependencies [2f1c6d6]
+- Updated dependencies [7940973]
+- Updated dependencies
+- Updated dependencies [e55c7e2]
+- Updated dependencies [46ccf5e]
+  - @agent-native/toolkit@0.246.0
+  - @agent-native/agentkit@0.246.0
+  - @agent-native/design-system@0.246.0
+
 ## 0.43.24
 
 ### Patch Changes
@@ -1854,20 +1885,5 @@
 - Updated dependencies [116c315]
 - Updated dependencies
   - @agent-native/toolkit@0.20.3
-
-## 0.38.0
-
-### Minor Changes
-
-- 99e1584: Expose the opt-in labs flag for the Connect Apps surface.
-
-### Patch Changes
-
-- bd9b451: Infer a root home route for workspace apps that do not define a `/home` route, and keep local and autonomous app discovery aligned with the deployed registry.
-- Release all public npm packages with a patch version bump.
-- c9cb7de: Remove retired Macros app references from dispatch and toolkit surfaces.
-- Updated dependencies
-- Updated dependencies [c9cb7de]
-  - @agent-native/toolkit@0.20.2
 
 For the full list of releases, see the [changelog archive](./changelog/archive/CHANGELOG.md).

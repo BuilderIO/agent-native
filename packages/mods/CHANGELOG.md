@@ -1,5 +1,13 @@
 # @agent-native/mods
 
+## 0.2.2
+
+### Patch Changes
+
+- f47257e: Show real examples of comment controls in OpenDesign and Presenton, a new chat in T3 Code’s current project, the DBeaver SQL question dialog, AppFlowy mentions and export sets in OpenPencil.
+- Release all public npm packages with a patch version bump.
+- c5d253b: Choose a new install or remember a trusted existing clone when launching an app with a mod. PhotoCraft now builds and runs with Cargo.
+
 ## 0.2.1
 
 ### Patch Changes
