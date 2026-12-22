@@ -2,6 +2,7 @@ import { createHmac, randomUUID } from "node:crypto";
 import { mkdirSync, writeFileSync } from "node:fs";
 
 import {
+  requestFailure,
   verificationLinkFor,
   waitForVerificationEmail,
 } from "../signup/lib/mailosaur.ts";
@@ -57,32 +58,6 @@ function absorb(jar: Jar, res: Response) {
 function cookieHeader(jar: Jar): string {
   return [...jar].map(([k, v]) => `${k}=${v}`).join("; ");
 }
-function requestFailure(method: string, url: string, error: unknown): Error {
-  const endpoint = new URL(url);
-  const message =
-    error instanceof Error ? error.message.split("\n")[0] : "request failed";
-  const safeMessage = message
-    .replace(/https?:\/\/\S+/g, "[url]")
-    .replace(/[^\s@]+@[^\s@]+/g, "[email]")
-    .slice(0, 200);
-  const cause = error instanceof Error ? error.cause : undefined;
-  const code =
-    cause &&
-    typeof cause === "object" &&
-    "code" in cause &&
-    typeof cause.code === "string" &&
-    /^[A-Z0-9_]+$/.test(cause.code)
-      ? ` (${cause.code})`
-      : "";
-  const authPath = endpoint.pathname.match(
-    /^(\/[a-z0-9-]+\/_agent-native\/auth\/(?:ba\/sign-in\/email|ba\/sign-up\/email|session))$/,
-  )?.[1];
-  return new Error(
-    `QA request ${method} ${endpoint.host}${authPath ?? "/verification-link"} failed: ${safeMessage}${code}`,
-    { cause: error },
-  );
-}
-
 async function call(
   jar: Jar,
   method: string,
@@ -107,7 +82,11 @@ async function call(
     absorb(jar, res);
     return { status: res.status, text: await res.text() };
   } catch (error) {
-    throw requestFailure(method, url, error);
+    const { host: requestHost, pathname } = new URL(url);
+    throw requestFailure(
+      `QA request ${method} ${requestHost}${pathname}`,
+      error,
+    );
   }
 }
 
@@ -167,6 +146,13 @@ function landingForm(html: string, base: string) {
   return { action: new URL(unescapeHtml(form[1]), base).toString(), fields };
 }
 
+function linkFailure(method: string, url: string, error: unknown): Error {
+  return requestFailure(
+    `QA request ${method} ${new URL(url).host}/verification-link`,
+    error,
+  );
+}
+
 async function followLink(jar: Jar, link: string) {
   let url = link;
   let init: RequestInit = { method: "GET" };
@@ -188,7 +174,7 @@ async function followLink(jar: Jar, link: string) {
         signal: AbortSignal.timeout(45_000),
       });
     } catch (error) {
-      throw requestFailure(init.method ?? "GET", url, error);
+      throw linkFailure(init.method ?? "GET", url, error);
     }
     absorb(jar, res);
     const next = res.headers.get("location");
@@ -202,7 +188,7 @@ async function followLink(jar: Jar, link: string) {
       try {
         html = await res.text();
       } catch (error) {
-        throw requestFailure("GET", url, error);
+        throw linkFailure("GET", url, error);
       }
     }
     const form =
@@ -349,7 +335,7 @@ async function uiAction(jar: Jar, name: string, body: Record<string, unknown>) {
   });
 }
 
-async function seedAndReadBack(jar: Jar, slot: string) {
+export async function seedAndReadBack(jar: Jar, slot: string) {
   const name = `qa-tmp-probe-${slot}-${Date.now()}`;
   const created = await action(jar, "create-form", "POST", { name });
   if (created.status !== 200) fail("seed create-form", created);

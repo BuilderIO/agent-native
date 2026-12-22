@@ -1,5 +1,7 @@
 import {
   type MailosaurMessage,
+  redactFailureText,
+  safeFailureCause,
   verificationLinkFor,
 } from "../signup/lib/mailosaur.ts";
 
@@ -99,18 +101,6 @@ export class QaSignInError extends Error {
   }
 }
 
-function redactQaDiagnosticText(text: string) {
-  return text
-    .replace(/https?:\/\/\S+/g, "[url]")
-    .replace(/[^\s@]+@[^\s@]+/g, "[email]");
-}
-
-function safeQaEmailLinkCause(error: unknown) {
-  return redactQaDiagnosticText(
-    (error instanceof Error ? error.message : String(error)).split("\n")[0],
-  ).slice(0, 300);
-}
-
 type QaEmailLinkPageDetails = {
   title: string;
   text: string;
@@ -125,15 +115,15 @@ export function qaEmailLinkFailureDiagnostics(
 ) {
   const diagnostics = {
     stage,
-    cause: safeQaEmailLinkCause(error),
+    cause: safeFailureCause(error),
     url: qaEmailLinkFailurePath(pageUrl),
   };
   return isPreAuthSignInStage(stage) && pageDetails
     ? {
         ...diagnostics,
         ...pageDetails,
-        title: redactQaDiagnosticText(pageDetails.title),
-        text: redactQaDiagnosticText(pageDetails.text),
+        title: redactFailureText(pageDetails.title),
+        text: redactFailureText(pageDetails.text),
       }
     : diagnostics;
 }
@@ -177,7 +167,7 @@ export function formatQaSetupFailure(
   stage: QaEmailLinkFailureStage,
   error: unknown,
 ): string {
-  return `QA setup failed while trying to ${stage}: ${safeQaEmailLinkCause(error)}`;
+  return `QA setup failed while trying to ${stage}: ${safeFailureCause(error)}`;
 }
 
 export function qaEmailLinkFailurePath(pageUrl: string): string | null {

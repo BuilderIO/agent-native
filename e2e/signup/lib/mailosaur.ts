@@ -62,14 +62,18 @@ function authorizationHeader(): string {
   return `Basic ${Buffer.from(`${apiKey}:`).toString("base64")}`;
 }
 
-function requestFailure(url: string, error: unknown): Error {
-  const endpoint = new URL(url);
-  const message =
-    error instanceof Error ? error.message.split("\n")[0] : "request failed";
-  const safeMessage = message
+export function redactFailureText(text: string): string {
+  return text
     .replace(/https?:\/\/\S+/g, "[url]")
-    .replace(/[^\s@]+@[^\s@]+/g, "[email]")
-    .slice(0, 200);
+    .replace(/[^\s@]+@[^\s@]+/g, "[email]");
+}
+
+export function safeFailureCause(error: unknown): string {
+  const message = error instanceof Error ? error.message : String(error);
+  return redactFailureText(message.split("\n")[0]).slice(0, 300);
+}
+
+export function requestFailure(request: string, error: unknown): Error {
   const cause = error instanceof Error ? error.cause : undefined;
   const code =
     cause &&
@@ -79,14 +83,18 @@ function requestFailure(url: string, error: unknown): Error {
     /^[A-Z0-9_]+$/.test(cause.code)
       ? ` (${cause.code})`
       : "";
-  const requestPath = endpoint.pathname.replace(
+  return new Error(`${request} failed: ${safeFailureCause(error)}${code}`, {
+    cause: error,
+  });
+}
+
+function mailosaurFailure(url: string, error: unknown): Error {
+  const { host, pathname } = new URL(url);
+  const path = pathname.replace(
     /^\/api\/messages\/[^/]+$/,
     "/api/messages/:id",
   );
-  return new Error(
-    `Mailosaur request GET ${endpoint.host}${requestPath} failed: ${safeMessage}${code}`,
-    { cause: error },
-  );
+  return requestFailure(`Mailosaur request GET ${host}${path}`, error);
 }
 
 async function getJson<T>(url: string): Promise<T> {
@@ -100,7 +108,7 @@ async function getJson<T>(url: string): Promise<T> {
       signal: AbortSignal.timeout(15_000),
     });
   } catch (error) {
-    throw requestFailure(url, error);
+    throw mailosaurFailure(url, error);
   }
   if (!response.ok) {
     const message = `Mailosaur API returned HTTP ${response.status}.`;
@@ -113,7 +121,7 @@ async function getJson<T>(url: string): Promise<T> {
   try {
     text = await response.text();
   } catch (error) {
-    throw requestFailure(url, error);
+    throw mailosaurFailure(url, error);
   }
   try {
     return JSON.parse(text) as T;

@@ -4,7 +4,7 @@ import test from "node:test";
 process.env.MAILOSAUR_API_KEY = "fixture-key";
 process.env.MAILOSAUR_SERVER_ID = "fixture";
 process.env.QA_SLOTS = "1";
-const { prepareUser } = await import("./labs-qa-users.ts");
+const { prepareUser, seedAndReadBack } = await import("./labs-qa-users.ts");
 
 function stubLabs(options: {
   userExists: boolean;
@@ -164,6 +164,23 @@ await test("verification-mail transport failures identify the Mailosaur endpoint
       prepareUser("1", { readOnly: false }),
       /Mailosaur request GET mailosaur\.com\/api\/messages failed: fetch failed \(ECONNRESET\)/,
     );
+  } finally {
+    labs.restore();
+  }
+});
+
+await test("seed transport failures name the action that failed", async () => {
+  const labs = stubLabs({
+    userExists: true,
+    failPath: "/forms-2/_agent-native/actions/create-form",
+    fetchError: new TypeError("fetch failed"),
+  });
+  try {
+    const jar = await prepareUser("1", { readOnly: true });
+    await assert.rejects(seedAndReadBack(jar, "1"), {
+      message:
+        "QA request POST labs.agent-native.com/forms-2/_agent-native/actions/create-form failed: fetch failed",
+    });
   } finally {
     labs.restore();
   }
