@@ -7,7 +7,7 @@ export const relatedFeatures: Record<
     "open-psd": [
       "partial",
       "Compositor 2.1.1 opened 23 of our 26 sample files and turned down the three 32-bit ones. It skipped some color adjustments and showed others differently.",
-      "https://github.com/robbietilton/Compositor/blob/e2b9831308bbfbaa5cd955f1e86c9e56e61139ba/Compositor/IO/PSD/PSDReader.swift#L29-L49",
+      "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/psd-import/mac-apps/README.md",
     ],
     masks: [
       "verified",
@@ -41,12 +41,12 @@ export const relatedFeatures: Record<
     ],
     actions: [
       "missing",
-      "Compositor can’t play Photoshop action sets (.atn).",
+      "Compositor 2.1.1 can’t play Photoshop action sets (.atn).",
       "https://github.com/robbietilton/Compositor/blob/v2.1.1/README.md",
     ],
     plugins: [
       "missing",
-      "Compositor can’t run Photoshop UXP panels.",
+      "Compositor 2.1.1 can’t run Photoshop UXP panels.",
       "https://github.com/robbietilton/Compositor/blob/v2.1.1/README.md",
     ],
   },

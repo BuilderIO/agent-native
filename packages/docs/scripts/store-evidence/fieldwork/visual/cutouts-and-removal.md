@@ -18,17 +18,19 @@ We used a test copy of the app, signed separately and with its own settings fold
 
 The bus comes out a little different each way, with the same problem. Content-Aware Fill covers it with repeated rock and leaves a visible outline. Edit → Fill leaves a block of sky in the hillside. The review shows Content-Aware Fill. Running it again in the app on the same outline gave an identical picture.
 
+Edit → Content-Aware Fill opens in its own window, with brushes for the sampling area, fill settings and a preview pane.
+
 Our first box around the owl stopped two pixels short of the bottom edge, and PhotoCraft also cut away a strip of the wing. The review shows the box that reached past the edge.
 
 ## Compositor
 
 We repeated the owl, bus and star edits in Compositor 2.1.1 on the same Mac and day, with the same photos. Our test copy was signed separately, with network access, update checks and access to coding agents’ folders turned off.
 
-| Edit               | Steps in Compositor                                                                                       | What we saw                                                                                                                                         |
-| ------------------ | --------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Owl, Basic         | Filter → Remove Background with the default Basic setting                                                 | Nearly all of the background is gone. A patch stays between the feathers of the left ear. The outline is slightly jagged. The review shows this one |
-| Owl, Advanced      | The same command, set to Advanced                                                                         | A softer outline with the same patch. Photoshop keeps more of the wispy feathers than either                                                        |
-| Bus and its shadow | Polygonal Lasso along the same outline as in PhotoCraft, then Edit → Content-Aware Fill, default settings | Believable ground. The hill is cut off sharply, and there are two smudges in the sky. Much closer to Photoshop’s result than PhotoCraft’s is        |
-| Two stars          | Rectangular Marquee around each star, then Edit → Content-Aware Fill with the default settings            | Both stars are gone, with no visible mark                                                                                                           |
+| Edit               | Steps in Compositor                                                                                       | What we saw                                                                                                                                           |
+| ------------------ | --------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Owl, Basic         | Filter → Remove Background with the default Basic setting                                                 | Nearly all of the background is gone. A patch stays between the feathers of the left ear. The outline is slightly jagged. The review shows this one   |
+| Owl, Advanced      | The same command, set to Advanced                                                                         | A softer outline with the same patch. Photoshop keeps more of the wispy feathers than either                                                          |
+| Bus and its shadow | Polygonal Lasso along the same outline as in PhotoCraft, then Edit → Content-Aware Fill, default settings | Believable ground. The hill is cut off sharply, and a pale patch of sky has two smudges in it. Much closer to Photoshop’s result than PhotoCraft’s is |
+| Two stars          | Rectangular Marquee around each star, then Edit → Content-Aware Fill with the default settings            | Both stars are gone, with no visible mark                                                                                                             |
 
 We judged these by eye at full size, next to the Photoshop and PhotoCraft exports. They don’t count toward any grade.

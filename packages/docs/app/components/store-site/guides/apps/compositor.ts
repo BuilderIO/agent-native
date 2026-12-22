@@ -18,12 +18,12 @@ export const compositor: AppGuide = {
     ],
     bad: [
       "**Colors and letters can go wrong on the way in.** All 12 layers of a space photo arrived, but its green shadows turned mustard yellow. On a poster we changed the city to LYON, and both the screen and the exported picture showed LYO.",
-      "**Sending a PSD back loses the parts people edit.** Photoshop opened our returned poster, but the city name was now a picture, so fixing it meant setting the type again. Smart Objects don’t survive the trip in either. Swapping a logo across a set of mockups becomes a job you do by hand.",
+      "**Sending a PSD back loses the parts people edit.** Photoshop opened a poster we sent back from version 1.9.5, but the city name was now a picture, so fixing it meant setting the type again. Smart Objects don’t survive the trip in either. Swapping a logo across a set of mockups becomes a job you do by hand.",
       "**Your Mac may be too old for it.** Compositor needs Apple silicon and macOS 26 or later, and there’s no official version for Windows or Linux. If that rules you out, PhotoCraft is free and has a web version.",
     ],
   },
   edition:
-    "Tested December 2026 · Compositor 2.1.1, with timings from 1.9.5 · Apple silicon, macOS 26 or later",
+    "Tested December 2026 · Compositor 2.1.1, with timings and some earlier checks from 1.9.5 · Apple silicon, macOS 26 or later",
   launch:
     "Compositor 1.9.5 reached the Open dialog in 1.2 seconds. Photoshop took about four seconds, including a low scratch space warning on each launch. We’d retest with more free space before calling that gap typical.",
   speed:
@@ -82,7 +82,7 @@ export const compositor: AppGuide = {
     "Compositor has no overall grade yet. We timed opening a PSD and writing a PNG, but not saving or blur, so we can’t grade its performance. It also needs more user reports.",
   method: [
     [
-      "We used Compositor 2.1.1 for the sample PSDs, cutouts, object removal, the space photo, the city name and the Smart Object template. We turned off network access, update checks and access to coding agents’ folders in our copy. The timings, the poster we sent back to Photoshop, the project we saved and reopened, and the other pictures of the window come from version 1.9.5, without those limits. So do the pictures of the space photo and the city name, because 2.1.1 had the same problems.",
+      "We used Compositor 2.1.1 for the sample PSDs, cutouts, object removal, the space photo, the city name and the Smart Object template. Our copy ran offline, with update checks and access to ChatGPT’s and Claude’s settings turned off. The timings, the poster we sent back to Photoshop, the project we saved and reopened, and the other pictures of the window come from version 1.9.5, without those limits. So do the pictures of the space photo and the city name, because 2.1.1 had the same problems.",
     ],
     [
       "Compatibility counts 22 of our 26 small sample files. To pass, a file has to look right in Compositor, then open in Photoshop from a saved copy with our edit in place and still look right. We allow a difference of up to eight levels per color channel, on a scale of 0 to 255. The other four don’t count. Compositor turned down three 32-bit files, and one has an artboard.",
@@ -155,7 +155,7 @@ export const compositor: AppGuide = {
       blocks: [
         {
           text: [
-            "Small ones, yes. Two stars on a soft background disappeared cleanly. **Large objects need touching up.** We outlined this bus and ran Content-Aware Fill. Compositor put believable ground where the bus stood, but it cut the hill off sharply and left two smudges in the sky. Photoshop’s version is closer to finished.",
+            "Small ones, yes. Two bright stars against a soft nebula disappeared cleanly. **Large objects need touching up.** We outlined this bus and ran Content-Aware Fill. Compositor put believable ground where the bus stood, but it cut the hill off sharply and left a pale patch of sky with two smudges in it. Photoshop’s version is closer to finished.",
           ],
         },
         {
@@ -177,7 +177,7 @@ export const compositor: AppGuide = {
             {
               label: "Compositor",
               src: "/store-preview/guides/compositor/remove-after.webp",
-              alt: "The bus replaced with desert ground in Compositor, with a hill cut off sharply and two smudges in the sky",
+              alt: "The bus replaced with desert ground in Compositor, with a hill cut off sharply and a pale, smudged patch of sky",
               width: 2000,
               height: 1250,
             },
@@ -200,7 +200,7 @@ export const compositor: AppGuide = {
       blocks: [
         {
           text: [
-            "Compositor can connect to ChatGPT and Claude, so it has ",
+            "You can ask ChatGPT or Claude to edit your open project. Compositor can connect to ChatGPT and Claude, so it has ",
             {
               text: "permission to change ChatGPT’s settings folder and read some of Claude’s settings",
               href: "https://github.com/robbietilton/Compositor/blob/v2.1.1/Config/Compositor.entitlements",
@@ -210,7 +210,7 @@ export const compositor: AppGuide = {
               text: "Connect buttons in Settings",
               href: "https://github.com/robbietilton/Compositor/blob/v2.1.1/docs/mcp.md",
             },
-            ".",
+            ". We haven’t tried connecting either one.",
           ],
         },
       ],
@@ -226,7 +226,7 @@ export const compositor: AppGuide = {
       result:
         "We changed NICE to LYON on this travel poster. Compositor stored the full name, but the canvas and export both read LYO. Even the original NICE came through as NIC.",
       advice:
-        "Arial Bold was installed, and Photoshop showed all four letters on the same Mac. If this happens to you, drag the text box wider. That brought the N back, though we’d then have to center the name again.",
+        "Arial Bold was installed, and Photoshop showed all four letters on the same Mac. If this happens to you, drag the text box wider. That brought back the N in LYON, though the name then needed centering again.",
       evidence: {
         label: "Compare the type layers and exports",
         href: "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/visual/template-edits.md#type-on-the-riviera-poster",

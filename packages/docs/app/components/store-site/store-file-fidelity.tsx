@@ -291,21 +291,6 @@ const omegaNebula: FileView = {
   ],
 };
 export const psdExamples = [summit, omegaNebula];
-const comparedPsds = psds
-  .flatMap((file) => {
-    if (file.depth === 32 || file.id === "artboard") return [];
-    const { pixelCount, changedPixels, over8, over8Percent, maxDelta } = file;
-    if (
-      !pixelCount ||
-      ![changedPixels, over8, over8Percent, maxDelta].every(Number.isFinite)
-    ) {
-      throw new Error(`Incomplete PSD comparison: ${file.id}`);
-    }
-    return [
-      { ...file, pixelCount, changedPixels, over8, over8Percent, maxDelta },
-    ];
-  })
-  .sort((a, b) => a.maxDelta - b.maxDelta);
 
 const psdTolerance = 8;
 type MacResult = { maxDelta?: number; returned?: { maxDelta?: number } };
@@ -376,7 +361,9 @@ function PixelBenchmark() {
     </figure>
   );
 }
-const exactCount = comparedPsds.filter((row) => row.maxDelta === 0).length;
+const exactCount = countedPsds.filter(
+  ({ photocraft }) => passesPsd(photocraft) && peakDifference(photocraft) === 0,
+).length;
 const psdsByDifference = psds
   .map((row) => {
     const mac = macApps.find(({ id }) => id === row.id);
@@ -890,9 +877,9 @@ const article = {
   filesPassed: "files passed",
   csv: "Download all 26 results (CSV)",
   comparison:
-    "We opened the same 26 small PSDs in both Mac apps. Each isolates a feature such as a blend mode or a color adjustment. To pass, a file has to look right in the app, then open in Photoshop from a saved copy with our edit in place and still look right.",
+    "We opened the same 26 small PSDs in the PhotoCraft 0.24.6 and Compositor 2.1.1 Mac apps. Each isolates a feature such as a blend mode or a color adjustment. To pass, a file has to look right in the app, then open in Photoshop from a saved copy with our edit in place and still look right.",
   compositor:
-    "Compositor 2.1.1 opened 23 of the same 26 files and turned down the three 32-bit ones. Before importing most of them, it listed what it would change or leave out. Color adjustments caused most of its misses. It skipped Brightness/Contrast, Exposure, Invert and Threshold layers, and Curves made no visible difference.",
+    "Compositor opened 23 of the same 26 files and turned down the three 32-bit ones. Before importing most of them, it listed what it would change or leave out. Color adjustments caused most of its misses. It skipped Brightness/Contrast, Exposure, Invert and Threshold layers, and Curves made no visible difference.",
   psdMethod:
     "We compared the red, green and blue values of every pixel on a scale of 0 to 255. A difference of up to eight levels in each channel counted as small. The percentages below show how much of PhotoCraft’s picture exceeded that limit. The number under Pass or Fail is the largest difference we found, in the app or in Photoshop after saving. We didn’t save copies of files that already looked wrong in Compositor. We excluded three 32-bit files and one artboard with a different crop. These small compatibility samples are separate from the Mac performance tests and the artwork above.",
   psdFile: "Source PSD",
