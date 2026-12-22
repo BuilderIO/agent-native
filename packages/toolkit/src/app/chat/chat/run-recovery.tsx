@@ -1,4 +1,8 @@
-import { isCreditsLimitErrorCode } from "@agent-native/core/agent/engine/error-detail";
+import {
+  AN_STUDIO_LIMIT_ERROR_CODE,
+  isCreditsLimitErrorCode,
+  studioLimitKind,
+} from "@agent-native/core/agent/engine/error-detail";
 import {
   isProviderAuthenticationError,
   localizeKnownChatErrorText,
@@ -43,6 +47,7 @@ import {
   PopoverPopup,
   PopoverTrigger,
 } from "@agent-native/toolkit/ui/base-ui/popover";
+import { Spinner } from "@agent-native/toolkit/ui/base-ui/spinner";
 import { cn } from "@agent-native/toolkit/utils";
 import {
   IconCheck,
@@ -132,6 +137,9 @@ type BuilderConnectTelemetryAttempt = {
   statusAvailableAfterStart: boolean;
   terminalErrorCleared: boolean;
 };
+
+// The limit's server message ends with its reset time as an ISO timestamp.
+const ISO_TIMESTAMP = /\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?Z/;
 
 export type LoopLimitInfo = { maxIterations?: number };
 
@@ -454,8 +462,12 @@ export function BuilderConnectCta({
               <Button
                 type="button"
                 size="sm"
-                loading={connecting}
+                aria-busy={connecting || undefined}
                 onClick={(event) => {
+                  if (connecting) {
+                    event.preventDefault();
+                    return;
+                  }
                   trackSetupFunnelEvent(
                     "integration_method_clicked",
                     "builder",
@@ -470,11 +482,10 @@ export function BuilderConnectCta({
                 data-agent-builder-setup-slot="builder-button"
                 className="shrink-0"
               >
-                {connecting
-                  ? t("agentChat.common.waiting")
-                  : needsReconnect
-                    ? t("agentChat.setup.reconnectBuilder")
-                    : t("agentChat.setup.connectBuilder")}
+                {connecting ? <Spinner /> : null}
+                {needsReconnect
+                  ? t("agentChat.setup.reconnectBuilder")
+                  : t("agentChat.setup.connectBuilder")}
               </Button>
             </DeferredBuilderConnectPopover>
           )}
@@ -868,6 +879,7 @@ export function RunErrorRecoveryCard({
   onProviderConnected?: () => void;
 }) {
   const t = useT();
+  const { formatResetTime } = useFormatters();
   const peerBlocked = isPeerEndpointBlocked(info.errorCode, info.message);
   const formattedMessage = peerBlocked
     ? t("agentChat.recovery.peerEndpointBlockedHint")
@@ -1095,6 +1107,27 @@ export function RunErrorRecoveryCard({
       <IconX aria-hidden="true" />
     </IconButton>
   );
+
+  const studioLimit = studioLimitKind(info.message);
+  if (info.errorCode === AN_STUDIO_LIMIT_ERROR_CODE || studioLimit) {
+    // Retrying can't help before the reset, so this offers only dismiss.
+    const resetsAt = ISO_TIMESTAMP.exec(info.message)?.[0];
+    return (
+      <Callout color="gray" variant="surface" className="my-1 min-w-0">
+        <CalloutText>
+          {resetsAt
+            ? t(
+                studioLimit === "monthly"
+                  ? "agentChat.errorMessages.workspaceOutOfCreditsUntil"
+                  : "agentChat.errorMessages.outOfCreditsUntil",
+                { time: formatResetTime(resetsAt) },
+              )
+            : message}
+        </CalloutText>
+        <CalloutActions>{dismiss}</CalloutActions>
+      </Callout>
+    );
+  }
 
   if (isBuilderCreditsLimit) {
     const hideCommercial = commercialSurfacesHidden();

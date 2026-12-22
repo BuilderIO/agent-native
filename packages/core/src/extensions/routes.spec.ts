@@ -36,6 +36,7 @@ vi.mock("../server/h3-helpers.js", () => ({
 
 vi.mock("../server/request-context.js", () => ({
   getRequestOrgId: () => "org-1",
+  getRequestRunContext: () => undefined,
   runWithRequestContext: (_context: unknown, run: () => Promise<unknown>) =>
     run(),
 }));
@@ -245,6 +246,34 @@ describe("createExtensionsHandler proxy response size", () => {
     });
     expect(event.status).toBe(502);
     expect(fetchSpy).toHaveBeenCalledOnce();
+  });
+});
+
+describe("createExtensionsHandler proxy with saved keys", () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    mocks.getOrgContext.mockResolvedValue({ orgId: "org-1" });
+  });
+
+  it("refuses the shared AUTH_DISABLED identity before resolving a saved key", async () => {
+    mocks.getSession.mockResolvedValue({ email: "dev@local.test" });
+    mocks.readBody.mockResolvedValue({
+      url: "https://93.184.216.34/api",
+      method: "POST",
+      headers: { Authorization: "Bearer ${keys.API_TOKEN}" },
+    });
+    const fetchSpy = vi.spyOn(globalThis, "fetch");
+    const event = {
+      method: "POST",
+      url: new URL("http://app.test/proxy"),
+      status: 200,
+    };
+
+    await expect(
+      createExtensionsHandler()(event as never),
+    ).resolves.toMatchObject({ errorCode: "privileged_operation_refused" });
+    expect(event.status).toBe(403);
+    expect(fetchSpy).not.toHaveBeenCalled();
   });
 });
 

@@ -281,14 +281,14 @@ export default defineAction({
       draft.allDay = false;
     }
     if (draft.eventType === "outOfOffice") {
+      const autoDeclineMode =
+        args.autoDeclineMode ??
+        draft.outOfOfficeProperties?.autoDeclineMode ??
+        "declineNone";
       draft.outOfOfficeProperties = {
-        autoDeclineMode:
-          args.autoDeclineMode ??
-          draft.outOfOfficeProperties?.autoDeclineMode ??
-          "declineAllConflictingInvitations",
+        autoDeclineMode,
         declineMessage:
-          (args.autoDeclineMode ??
-            draft.outOfOfficeProperties?.autoDeclineMode) === "declineNone"
+          autoDeclineMode === "declineNone"
             ? undefined
             : (args.declineMessage ??
               draft.outOfOfficeProperties?.declineMessage ??

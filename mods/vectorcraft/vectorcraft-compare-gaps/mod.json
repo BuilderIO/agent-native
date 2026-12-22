@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "vectorcraft-compare-gaps",
+  "app": "vectorcraft",
+  "title": "Compare gaps",
+  "description": "Mark the one uneven gap in a row of selected shapes right on the canvas.",
+  "summary": "Mark the one uneven gap in a row of selected shapes right on the canvas.",
+  "base": "c390b247d77ec5ee50ac5e2bde6acb41c7fa8b9d",
+  "version": 1,
+  "defaultOn": false,
+  "icon": "assets/icon.svg",
+  "promoTile": "assets/preview-1.webp",
+  "screenshots": ["assets/preview-1.webp", "assets/preview-2.webp"],
+  "author": "Agent Native",
+  "kind": "source",
+  "metadata": {
+    "intent": "Add a Compare Gaps command to the VectorCraft Object > Align menu. With three or more objects selected, measure the gap between each neighbouring pair along the row or column they are spread on, and mark the single outlier gap on the canvas with a translucent band and a label giving its size and the typical size. Say so in the status bar when the gaps are even or fewer than three objects are selected. Keep it read-only: never change the document or the selection, clear the marks on Escape, a selection change or a document change, and draw nothing when it is off."
+  }
+}

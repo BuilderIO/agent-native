@@ -1,0 +1,320 @@
+diff --git a/crates/ui-egui/src/app.rs b/crates/ui-egui/src/app.rs
+index 845f591..3508cd6 100644
+--- a/crates/ui-egui/src/app.rs
++++ b/crates/ui-egui/src/app.rs
+@@ -313,12 +313,14 @@ impl SlideApp {
+             return;
+         }
+         self.sync_backstage();
++        crate::pacing::cancel(self, &ctx);
+         self.keyboard(&ctx);
+         self.sync_backstage();
+         ribbon::title_bar(self, ui);
+         if self.backstage.is_none() && self.session.active().is_some() {
+             ribbon::show(self, ui);
+             status::status_bar(self, ui);
++            crate::pacing::show(self, ui);
+         }
+         let now = ui.input(|i| i.time);
+         if self.tick_anim_preview(now) {
+diff --git a/crates/ui-egui/src/lib.rs b/crates/ui-egui/src/lib.rs
+index f866144..27b09b3 100644
+--- a/crates/ui-egui/src/lib.rs
++++ b/crates/ui-egui/src/lib.rs
+@@ -16,6 +16,7 @@ pub const UPDATE_APP: craft_update::app::App = craft_update::app::App {
+ };
+
+ pub mod backstage;
++mod pacing;
+ pub mod canvas;
+ pub mod capture;
+ pub mod control;
+diff --git a/crates/ui-egui/src/pacing.rs b/crates/ui-egui/src/pacing.rs
+new file mode 100644
+index 0000000..3c1831e
+--- /dev/null
++++ b/crates/ui-egui/src/pacing.rs
+@@ -0,0 +1,250 @@
++use egui::{RichText, Ui};
++use std::sync::Arc;
++
++const TITLE: &str = "Estimate pacing";
++const SLOT: &str = "craft_document_review";
++#[derive(Clone)]
++struct Report {
++    doc: u64,
++    rev: u64,
++    original: (deckcraft_engine::Selection, crate::ViewMode, bool),
++    rows: Arc<Vec<Row>>,
++    current: Option<usize>,
++}
++
++struct Row {
++    title: String,
++    detail: String,
++    target: usize,
++}
++
++fn excerpt(text: &str) -> String {
++    let line = text.split_whitespace().collect::<Vec<_>>().join(" ");
++    if line.chars().count() <= 48 { line } else { format!("{}…", line.chars().take(47).collect::<String>()) }
++}
++
++pub(crate) fn open(app: &mut crate::SlideApp, ui: &Ui) {
++    let Some(st) = app.session.active() else { return };
++    let (doc, rev) = (st.uid, st.revision);
++    let rows = scan(&st.doc);
++    let report = Report {
++        doc,
++        rev,
++        original: (st.selection.clone(), app.ui.view, app.ui.notes),
++        rows: Arc::new(rows),
++        current: None,
++    };
++    ui.data_mut(|m| {
++        m.insert_temp(egui::Id::unique(SLOT), TITLE);
++        m.insert_temp(egui::Id::unique(TITLE), report);
++    });
++    ui.ctx().request_repaint();
++}
++
++pub(crate) fn cancel(app: &mut crate::SlideApp, ctx: &egui::Context) {
++    if app.backstage.is_some() || !crate::framework::escape_pressed(ctx) {
++        return;
++    }
++    let slot = egui::Id::unique(SLOT);
++    let key = egui::Id::unique(TITLE);
++    if let Some(report) = ctx.data_mut(|m| {
++        if m.get_temp::<&str>(slot) != Some(TITLE) {
++            return None;
++        }
++        m.remove::<&str>(slot);
++        let report = m.get_temp::<Report>(key);
++        m.remove::<Report>(key);
++        report
++    }) {
++        ctx.input_mut(|i| i.consume_key(egui::Modifiers::NONE, egui::Key::Escape));
++        crate::framework::take_window_cancel(ctx);
++        if app.session.active().is_some_and(|st| (st.uid, st.revision) == (report.doc, report.rev)) {
++            restore(app, report);
++        }
++        ctx.request_repaint();
++    }
++}
++
++fn restore(app: &mut crate::SlideApp, report: Report) {
++    if report.current.is_some() {
++        let _ = app.session.select(|_, sel| *sel = report.original.0);
++        app.ui.view = report.original.1;
++        app.ui.notes = report.original.2;
++    }
++}
++
++pub(crate) fn show(app: &mut crate::SlideApp, ui: &mut Ui) {
++    let slot = egui::Id::unique(SLOT);
++    let key = egui::Id::unique(TITLE);
++    let Some(mut report) =
++        ui.data_mut(|m| (m.get_temp::<&str>(slot) == Some(TITLE)).then(|| m.get_temp::<Report>(key)).flatten())
++    else {
++        return;
++    };
++    let Some(st) = app.session.active() else { return };
++    let (doc, rev) = (st.uid, st.revision);
++    if (report.doc, report.rev) != (doc, rev) {
++        ui.data_mut(|m| {
++            m.remove::<Report>(key);
++            m.remove::<&str>(slot);
++        });
++        return;
++    }
++    let mut close = false;
++    let rows = &report.rows;
++    let count = rows.len();
++    let mut jump = None;
++    let t = crate::theme::Tokens::get(ui.ctx());
++    let (bg, text, muted, accent, selected, hover) =
++        (t.card, t.text, t.text_dim, t.accent.lerp_to_gamma(t.text, 0.3), t.selected, t.hover);
++    egui::Panel::right(TITLE)
++        .default_size(316.0)
++        .size_range(274.0..=410.0)
++        .frame(egui::Frame::NONE.fill(bg).inner_margin(egui::Margin::symmetric(16, 14)))
++        .show(ui, |ui| {
++            ui.horizontal(|ui| {
++                ui.label(RichText::new(TITLE).strong().size(17.0).color(text));
++                ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
++                    close |= ui
++                        .add(egui::Button::new(RichText::new("×").size(19.0).color(muted)).frame(false))
++                        .on_hover_text("Close (Esc)")
++                        .clicked();
++                });
++            });
++            ui.add_space(6.0);
++            ui.label(RichText::new("130 words per minute. Untimed slides get one minute.").size(13.0).color(muted));
++            ui.add_space(10.0);
++            if count == 0 {
++                ui.separator();
++                ui.label(RichText::new("All slides fit their speaking time.").color(text));
++                return;
++            }
++            ui.horizontal(|ui| {
++                let label = match report.current {
++                    Some(i) => format!("{} of {count}", i + 1),
++                    None => format!("{count} {}", if count == 1 { "slide over" } else { "slides over" }),
++                };
++                ui.label(RichText::new(label).strong().color(accent));
++                ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
++                    if ui.button("Next").clicked() {
++                        jump = Some(report.current.map_or(0, |i| (i + 1) % count));
++                    }
++                    if ui.button("Previous").clicked() {
++                        jump = Some(report.current.map_or(count - 1, |i| (i + count - 1) % count));
++                    }
++                });
++            });
++            ui.add_space(6.0);
++            ui.separator();
++            ui.add_space(4.0);
++            egui::ScrollArea::vertical().auto_shrink([false, false]).show(ui, |ui| {
++                for (i, row) in rows.iter().enumerate() {
++                    let active = jump.or(report.current) == Some(i);
++                    let frame = egui::Frame::NONE.inner_margin(10).corner_radius(6);
++                    let mut item = frame.begin(ui);
++                    let inner = &mut item.content_ui;
++                    inner.set_min_width(inner.available_width());
++                    inner.style_mut().interaction.selectable_labels = false;
++                    inner.label(RichText::new(&row.title).size(14.0).strong().color(if active {
++                        accent
++                    } else {
++                        text
++                    }));
++                    inner.add_space(2.0);
++                    inner.label(RichText::new(&row.detail).size(13.0).color(muted));
++                    let response = item
++                        .allocate_space(ui)
++                        .interact(egui::Sense::click())
++                        .on_hover_cursor(egui::CursorIcon::PointingHand);
++                    if response.clicked() {
++                        jump = Some(i);
++                    }
++                    item.frame.fill = if active {
++                        selected
++                    } else if response.hovered() {
++                        hover
++                    } else {
++                        egui::Color32::TRANSPARENT
++                    };
++                    item.paint(ui);
++                    if jump == Some(i) {
++                        response.scroll_to_me(None);
++                    }
++                    ui.add_space(2.0);
++                }
++            });
++        });
++    if close {
++        ui.data_mut(|m| {
++            m.remove::<Report>(key);
++            m.remove::<&str>(slot);
++        });
++        restore(app, report);
++    } else if let Some(i) = jump {
++        let target = &rows[i].target;
++        app.ui.view = crate::ViewMode::Normal;
++        app.ui.notes = true;
++        let _ = app.run("slide.go", serde_json::json!({"index":target}));
++        // Slide navigation also increments the session revision.
++        if let Some(st) = app.session.active() {
++            report.rev = st.revision;
++        }
++        report.current = Some(i);
++        ui.data_mut(|m| m.insert_temp(key, report));
++    }
++}
++
++fn budget(notes: &str, timing: Option<u32>) -> Option<(u64, u64, u64)> {
++    let words = notes.split_whitespace().filter(|s| s.chars().any(char::is_alphanumeric)).count() as u64;
++    let limit = u64::from(timing.unwrap_or(60_000));
++    let duration = (words * 60_000).div_ceil(130);
++    (duration > limit).then_some((words, duration, limit))
++}
++
++fn clock(ms: u64) -> String {
++    let seconds = ms.div_ceil(1000);
++    format!("{}:{:02}", seconds / 60, seconds % 60)
++}
++
++fn scan(pres: &deckcraft_model::Presentation) -> Vec<Row> {
++    pres.slides
++        .iter()
++        .enumerate()
++        .filter_map(|(index, slide)| {
++            if slide.hidden {
++                return None;
++            }
++            let timing = slide.transition.as_ref().and_then(|t| t.advance_after_ms);
++            let (words, ms, limit) = budget(&slide.notes_text(), timing)?;
++            let title = slide.title();
++            let name = if title.trim().is_empty() {
++                format!("Slide {}", index + 1)
++            } else {
++                format!("{}  ·  {}", index + 1, excerpt(&title))
++            };
++            Some(Row {
++                title: name,
++                detail: format!(
++                    "{words} words  ·  {} of {}  ·  +{}s",
++                    clock(ms),
++                    clock(limit),
++                    (ms - limit).div_ceil(1000)
++                ),
++                target: index,
++            })
++        })
++        .collect()
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++    #[test]
++    fn checks_saved_timing_then_fallback_without_rounding_down() {
++        assert_eq!(budget("one two three", Some(1000)), Some((3, 1385, 1000)));
++        assert!(budget(&"word ".repeat(130), None).is_none());
++        assert!(budget(&"word ".repeat(131), None).is_some());
++        assert!(budget("   \n... ", Some(0)).is_none());
++        assert_eq!(clock(59990), "1:00");
++    }
++}
+diff --git a/crates/ui-egui/src/ribbon/slide_show.rs b/crates/ui-egui/src/ribbon/slide_show.rs
+index 89c78c1..352dee4 100644
+--- a/crates/ui-egui/src/ribbon/slide_show.rs
++++ b/crates/ui-egui/src/ribbon/slide_show.rs
+@@ -31,6 +31,9 @@ pub(super) fn slide_show(app: &mut SlideApp, ui: &mut Ui) {
+                 s.rehearse = true;
+             }
+         }
++        if big_button(ui, Icon::Duration, "Estimate\npacing", true).clicked() {
++            crate::pacing::open(app, ui);
++        }
+         let r = big_button(ui, Icon::Record, "Record", false);
+         let _ = r.on_hover_text("Recording narration needs audio capture (coming soon)");
+     });
+diff --git a/crates/ui-egui/src/status.rs b/crates/ui-egui/src/status.rs
+index 2b25e65..8025546 100644
+--- a/crates/ui-egui/src/status.rs
++++ b/crates/ui-egui/src/status.rs
+@@ -252,8 +252,13 @@ pub fn notes_pane(app: &mut SlideApp, ui: &mut Ui) {
+                 });
+             }
+             let mut changed: Option<String> = None;
+-            if app.squiggles.notes_menu.is_some() {
++            {
+                 r.context_menu(|ui| {
++                    if ui.button("Estimate pacing").clicked() {
++                        crate::pacing::open(app, ui);
++                        ui.close();
++                    }
++                    if app.squiggles.notes_menu.is_some() { ui.separator(); }
+                     let Some(w) = app.squiggles.notes_menu.clone() else { return };
+                     let crate::squiggles::Tag::Notes { start: ls } = w.tag else { return };
+                     let chars: Vec<char> = buf.chars().collect();

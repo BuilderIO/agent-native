@@ -13,6 +13,7 @@ import {
 import { ClipboardIcon, MagnifyingGlassIcon } from "@radix-ui/react-icons";
 import { memo, type ReactElement } from "react";
 
+import { AppSetupProgressCard } from "@/components/design/AppSetupProgressCard";
 import {
   AssetLibraryPanel,
   DesignExtensionsPanel,
@@ -47,7 +48,7 @@ import type { EditorSourceAndSync } from "../domains/use-editor-source-and-sync"
 import {
   agentPanelAvailable,
   isLeftPanelTab,
-  LEFT_PANEL_TABS,
+  leftPanelTabs,
   type LeftPanelTab,
   showsLeftPanelTabs,
   visibleLeftPanel,
@@ -62,7 +63,6 @@ import {
   type DesignLeftPanel,
   SHOW_DESIGN_SECONDARY_LEFT_PANELS,
 } from "../types";
-import { WhatsNewPopover } from "./whats-new-popover";
 
 export const INITIAL_GENERATION_DISABLED_LEFT_PANELS = new Set<DesignLeftPanel>(
   ["file", "library"],
@@ -138,6 +138,7 @@ export function renderLeftSidebar({
     isVisualEditSurface,
     shellMode,
     mode,
+    hostChat,
   } = editorCore;
   const {
     designLeftPanel,
@@ -158,6 +159,7 @@ export function renderLeftSidebar({
         isVisualEditSurface,
         canChatWithAgent: canApplyPendingVisualEditsWithAgent,
       }),
+      hostChat,
     ) ?? "file";
   const tabsShown = showsLeftPanelTabs(mode);
   const panelProps = (panel: DesignLeftPanel) =>
@@ -210,6 +212,22 @@ export function renderLeftSidebar({
   const { applyingTemplateId, handleFirstRunTemplate } = editorSourceAndSync;
 
   const showFirstRunStart = designIsEmpty && chatMessageCount === 0;
+  const firstRunStart = showFirstRunStart ? (
+    <FirstRunStart
+      knownFiles={
+        designDataReady && design
+          ? shellMode
+            ? design.files
+            : sourceMetadata
+          : undefined
+      }
+      canEditDesign={canEditDesign}
+      applyingTemplateId={applyingTemplateId}
+      onPickTemplate={(templateId) => {
+        void handleFirstRunTemplate(templateId);
+      }}
+    />
+  ) : null;
   const chatGreetingKey =
     designDataReady && designIsEmpty
       ? "chat.emptyState"
@@ -223,8 +241,6 @@ export function renderLeftSidebar({
     file: t("designEditor.leftTabs.file"),
     library: t("designEditor.leftTabs.library"),
   };
-  const whatsNewLabel = t("designEditor.columnHead.whatsNew");
-  const whatsNewViewAllLabel = t("designEditor.columnHead.viewAllUpdates");
 
   return (
     <>
@@ -294,7 +310,7 @@ export function renderLeftSidebar({
                     aria-label={t("designEditor.leftTabs.label")}
                     className="w-full"
                   >
-                    {LEFT_PANEL_TABS.map((panel) => (
+                    {leftPanelTabs(hostChat).map((panel) => (
                       <SegmentedTabsTab
                         key={panel}
                         value={panel}
@@ -317,6 +333,11 @@ export function renderLeftSidebar({
                 activeLeftPanel === "file" ? "flex" : "hidden",
               )}
             >
+              {hostChat && firstRunStart ? (
+                <div data-design-first-run-start className="shrink-0">
+                  {firstRunStart}
+                </div>
+              ) : null}
               <div className="min-h-0 flex-1">
                 <LayersPanel
                   ref={layersPanelRef}
@@ -372,7 +393,7 @@ export function renderLeftSidebar({
                 activeLeftPanel === "agent" ? "flex" : "hidden",
               )}
             >
-              {hostEmbeddedEditor ? (
+              {hostChat ? null : hostEmbeddedEditor ? (
                 <div ref={attachHostChatSlot} className="min-h-0 flex-1" />
               ) : canApplyPendingVisualEditsWithAgent ? (
                 <MemoAgentChatSurface
@@ -381,6 +402,7 @@ export function renderLeftSidebar({
                   }
                   mode="panel"
                   className="min-h-0 min-w-0 flex-1 border-0 bg-transparent shadow-none"
+                  suggestionLayout="wrap"
                   chatOnly={true}
                   onCollapse={collapseLeftPanel}
                   showCollapseButton={false}
@@ -397,32 +419,18 @@ export function renderLeftSidebar({
                   browserTabId={browserTabId}
                   onComposerTextChange={handleComposerTextChange}
                   onMessageCountChange={setChatMessageCount}
-                  emptyStateFooter={
-                    showFirstRunStart ? (
-                      <FirstRunStart
-                        knownFiles={
-                          designDataReady && design
-                            ? shellMode
-                              ? design.files
-                              : sourceMetadata
-                            : undefined
-                        }
-                        canEditDesign={canEditDesign}
-                        applyingTemplateId={applyingTemplateId}
-                        onPickTemplate={(templateId) => {
-                          void handleFirstRunTemplate(templateId);
-                        }}
-                      />
-                    ) : null
-                  }
+                  emptyStateFooter={firstRunStart}
                   composerHeaderSlot={agentComposerHeader}
                   composerSlot={
-                    detectedFigmaComposerLink ? (
-                      <FigmaLinkComposerBubble
-                        link={detectedFigmaComposerLink}
-                        designId={id}
-                      />
-                    ) : null
+                    <>
+                      <AppSetupProgressCard />
+                      {detectedFigmaComposerLink ? (
+                        <FigmaLinkComposerBubble
+                          link={detectedFigmaComposerLink}
+                          designId={id}
+                        />
+                      ) : null}
+                    </>
                   }
                 />
               ) : isVisualEditSurface &&
@@ -528,16 +536,6 @@ export function renderLeftSidebar({
                 data-design-left-footer
                 className="flex h-[var(--design-section-height)] shrink-0 items-center gap-[var(--design-baseline-half)] px-[var(--design-baseline-unit)]"
               >
-                <WhatsNewPopover
-                  label={whatsNewLabel}
-                  viewAllLabel={whatsNewViewAllLabel}
-                />
-                <span
-                  aria-hidden="true"
-                  className="type-body-small text-fg-muted"
-                >
-                  ·
-                </span>
                 <DesignFeedbackButton variant="text" side="top" align="start" />
               </div>
             )}

@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "materialcraft-find-dead-ends",
+  "app": "materialcraft",
+  "title": "Find dead ends",
+  "description": "Jump to branches that never reach a material output.",
+  "summary": "Jump to branches that never reach a material output.",
+  "base": "c913d46dd0d04061be13b885212dc366e6a89123",
+  "version": 1,
+  "defaultOn": false,
+  "icon": "assets/icon.svg",
+  "promoTile": "assets/preview-1.webp",
+  "screenshots": ["assets/preview-1.webp", "assets/preview-2.webp"],
+  "author": "Steve Sewell",
+  "kind": "source",
+  "metadata": {
+    "intent": "Choose Tools > Find dead ends. The check walks back from every output and groups unused nodes into branches. Choose one to frame it in the graph. Annotations are ignored and nothing is deleted. Support Previous and Next, and restore the original selection and view on Escape without changing the document."
+  }
+}

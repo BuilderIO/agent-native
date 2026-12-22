@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "mailspring-check-recipients",
+  "app": "mailspring",
+  "title": "Check recipients",
+  "description": "Catch a reply headed to the whole group and switch to the sender before sending.",
+  "summary": "Catch a reply headed to the whole group and switch to the sender before sending.",
+  "base": "4de23b01338843c07615238d12de1931ff54680c",
+  "version": 1,
+  "defaultOn": false,
+  "icon": "assets/icon.svg",
+  "promoTile": "assets/preview-1.webp",
+  "screenshots": ["assets/preview-1.webp", "assets/preview-2.webp"],
+  "author": "Agent Native",
+  "kind": "extension",
+  "metadata": {
+    "packageName": "mailspring-check-recipients",
+    "packageVersion": "1.0.0",
+    "license": "GPL-3.0"
+  }
+}

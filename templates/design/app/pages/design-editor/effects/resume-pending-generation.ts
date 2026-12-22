@@ -138,7 +138,8 @@ export function runResumePendingGeneration({
       shouldExploreVariants ||
       hasReferenceImages ||
       attachmentOnly;
-    const shouldSkipQuestions = explicitSkip;
+    const shouldSkipQuestions =
+      explicitSkip || design.skipIntakeQuestions !== false;
     let generationDirectives: string[];
     try {
       generationDirectives = attachmentOnly
@@ -150,9 +151,18 @@ export function runResumePendingGeneration({
               images.length,
             )
           : shouldExploreVariants
-            ? designVariantGenerationDirectives(id, directivePrompt)
+            ? designVariantGenerationDirectives(
+                id,
+                directivePrompt,
+                pending.designOptions,
+              )
             : shouldSkipQuestions
-              ? designGenerationDirectives(id, images.length, directivePrompt)
+              ? designGenerationDirectives(
+                  id,
+                  images.length,
+                  directivePrompt,
+                  pending.designOptions,
+                )
               : designIntakeQuestionDirectives(
                   id,
                   images.length,

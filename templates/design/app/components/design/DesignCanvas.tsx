@@ -22,7 +22,10 @@ import { Button } from "@agent-native/toolkit/ui/base-ui/button";
 import { Card } from "@agent-native/toolkit/ui/base-ui/card";
 import { Spinner } from "@agent-native/toolkit/ui/base-ui/spinner";
 import { ReloadIcon } from "@radix-ui/react-icons";
-import { isLoopbackPreviewAllowed } from "@shared/builder-preview-url";
+import {
+  isBuilderPreviewUrl,
+  isLoopbackPreviewAllowed,
+} from "@shared/builder-preview-url";
 import { restoreCanvasImageUrlsInMessage } from "@shared/canvas-image-url";
 import {
   DEFAULT_CANVAS_MAX_ZOOM,
@@ -133,6 +136,7 @@ import { animateReviewReveal } from "./canvas-interactions/review-reveal";
 import { ANIMATION_PAUSE_BRIDGE_SCRIPT } from "./design-canvas/animation-pause";
 import {
   canvasImageBootstrapMarkup,
+  canvasImageProxyOrigin,
   withCanvasImageBootstrap,
   withCanvasRenderSources,
 } from "./design-canvas/canvas-image-sources";
@@ -521,6 +525,7 @@ const EDITOR_BRIDGE_VAR_NAMES = [
   "--canvas-accent-strong",
   "--canvas-accent-contrast",
   "--canvas-field-background",
+  "--canvas-field-border",
   "--canvas-field-foreground",
   "--canvas-component",
   "--canvas-component-hover",
@@ -538,6 +543,7 @@ const EDITOR_BRIDGE_VAR_NAMES = [
   "--canvas-instance-badge",
   "--canvas-variant-badge",
   "--canvas-selection-idle-label",
+  "--canvas-selection-label-ink",
   "--fill-brand",
   "--fill-brand-hover",
   "--fg-brand",
@@ -2775,7 +2781,8 @@ export function DesignCanvas({
   const referenceEligible = Boolean(
     externalPreviewUrl &&
     sourceType !== "localhost" &&
-    !usesLiveEditInjectedBridge,
+    !usesLiveEditInjectedBridge &&
+    !isBuilderPreviewUrl(externalPreviewUrl),
   );
   useEffect(() => {
     setReferenceCopyActive(false);
@@ -4137,7 +4144,7 @@ export function DesignCanvas({
           allowedOrigins: canvasBridgeAllowedOrigins,
         });
       if (trustedRuntimeVerificationFrame) {
-        restoreCanvasImageUrlsInMessage(e.data, window.location.origin);
+        restoreCanvasImageUrlsInMessage(e.data, canvasImageProxyOrigin());
         if (e.data?.type === "agent-native:runtime-layer-snapshot-error") {
           onRuntimeStructureInsertRejected?.(
             e.data.payload?.reason === "snapshot-too-large"
@@ -4199,7 +4206,7 @@ export function DesignCanvas({
       if (!trusted) {
         return;
       }
-      restoreCanvasImageUrlsInMessage(e.data, window.location.origin);
+      restoreCanvasImageUrlsInMessage(e.data, canvasImageProxyOrigin());
       // The live route ref, onRoutePathChange and every stored routePath compare
       // against this one key-free value; stripping the bridge key anywhere
       // later would make keyed frames drop pending style, text and rename replays.
@@ -5994,6 +6001,20 @@ export function DesignCanvas({
   selectedSelectorRef.current = selectedSelector;
   const selectedSelectorCandidatesRef = useRef(selectedSelectorCandidates);
   selectedSelectorCandidatesRef.current = selectedSelectorCandidates;
+
+  useEffect(() => {
+    const commitFrameLabelEdit = (event: PointerEvent) => {
+      const iframe = iframeRef.current;
+      if (!iframe || event.target === iframe) return;
+      iframe.contentWindow?.postMessage(
+        { type: "agent-native:commit-frame-label-edit" },
+        "*",
+      );
+    };
+    document.addEventListener("pointerdown", commitFrameLabelEdit, true);
+    return () =>
+      document.removeEventListener("pointerdown", commitFrameLabelEdit, true);
+  }, []);
 
   const replayIframeEditorState = useCallback(() => {
     const iframe = iframeRef.current;

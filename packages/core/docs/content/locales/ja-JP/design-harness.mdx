@@ -1,0 +1,53 @@
+---
+title: "Design Harness"
+description: "`@agent-native/core/design-harness` が提供するスタイルプリセット、計画スキーマ、ガイド、ページ内レンダリングチェック。"
+---
+
+# Design Harness
+
+`@agent-native/core/design-harness` は、Design アプリが画面を生成する際に使う計画と検証の部品をまとめたものです。63 種類のスタイルプリセット、ブリーフからスタイルを選ぶ関数、テーマ別ガイド、Diverge の方向性、ページ内レンダリングチェッカーが含まれます。HTML の画面を書くエージェントなら、どれでもインポートできます。エントリポイントは純粋なデータと関数のみで構成され、依存関係は `zod` だけなので、データベース、サーバー、アクションランタイムがなくても、あらゆる Node サービスやブラウザーバンドルで動作します。
+
+## スタイル
+
+`listStyles()` は、すべてのプリセットについて `{ id, name, composition }` を返します。`getStyle(id)` は、プリセットのデフォルト値と各ロールのオプションを返します。`getStyle(id, params)` は、スタイルを CSS カスタムプロパティに解決します。プリセットのデフォルト値をそのまま使う場合は `{}` を渡します。
+
+```ts
+import { getStyle, listStyles } from "@agent-native/core/design-harness";
+
+listStyles().length; // 63
+const style = getStyle("signal-board", { palette: "cobalt" });
+style.tokens["--color-primary"]; // palette, font, radius and shadow tokens
+style.imagery; // image direction for the selected imagery role
+```
+
+`params` では `palette`、`typography`、`corners`、`depth`、`imagery` を上書きできます。未知のスタイル ID、未知のキー、各ロールのオプション外の値はエラーになるため、外部の呼び出し元からの入力で任意の CSS を注入することはできません。
+
+## ブリーフからスタイルを選ぶ
+
+`chooseDesignStyle(visualIntent, guides)` は、`visualIntent`(`layout`、`tone`、任意の `colors`)を 1 つの解決済みスタイルに対応付けます。`visualIntent` がない場合は、ガイドがレイアウトを選びます。モデルには `visualIntent` を出力させ、プリセットの選択はこの関数に任せてください。
+
+## スキーマ
+
+計画とスタイルのスキーマは、ツールの入力スキーマまたは出力スキーマとして使えるようにエクスポートされています。`visualIntentSchema`、`guideIdSchema`、`styleIdSchema`、`styleParamsSchema`、`styleSummarySchema`、`styleOptionsSchema`、`resolvedStyleSchema`、`captureTarget`、`captureWidth`、`captureHeight`。
+
+## ガイドと Diverge
+
+`designGuides` は、`guideIdSchema` の各値を、`charts`、`mobile`、`interaction` など、そのテーマに関する短いガイダンスに対応付けます。テキストには製品固有のツール名は含まれません。ある項目に独自のツールを持つホスト(たとえば Design の `edit` と `multi-screen` のガイダンス)は、`designGuides` を展開し、それらの項目を置き換えることができます。
+
+`experimentDirection(planningStep?)` は、1 件の作成リクエストに対する Diverge の指示を返します。`planningStep` は任意のテキストで、ホストの計画呼び出しを指定し、`direction` と `outline` を埋める文の前に挿入されます。`plannedExperimentDirection()` は、計画呼び出し自体の結果向けに同じテキストを返しますが、`direction` と `outline` を埋める文は含みません。
+
+## レンダリングチェック
+
+`collectPageDiagnostics(targetNodeIds)` はレンダリング済みのページ内で実行され、切り取られたテキスト、水平方向およびコンテナのオーバーフロー、コントラストの低いテキスト、壊れた画像、サイズがゼロまたは画面外のテキスト、各ターゲットの境界を報告します。ターゲットは `data-agent-native-node-id` または `id` で解決されます。この関数自体を Playwright または Puppeteer の `page.evaluate` に渡すと、ページ内にシリアライズされます。
+
+```ts
+import { collectPageDiagnostics } from "@agent-native/core/design-harness";
+
+const diagnostics = await page.evaluate(collectPageDiagnostics, ["hero"]);
+```
+
+コントラストは、ページが実際に描画する色で測定されます。半透明の色、CSS の `opacity`、あらゆる CSS 色空間は、祖先要素のチェーンに沿って合成されます。背景画像やグラデーションが透けて見える、または色を解決できないためにコントラストを測定できないテキストは、合格扱いにはならず、`reason` が `background-image` または `unresolved-color` の項目として `unmeasuredContrastText` に記載されます。
+
+esbuild の `keepNames` で関数名を保持するバンドラー(たとえば `tsx`)は、シリアライズされたソースに `__name()` の呼び出しを挿入します。評価の前に、ページ内で `globalThis.__name ??= (fn) => fn` を定義してください。たとえば `page.addInitScript` を使います。
+
+`verificationTarget(fileId, width, height, breakpoints, fixed)` は、スクリーンショットの上限内に収まるキャプチャの幅と高さを提案します。キャンバスがその上限を超える場合は、`manualReview` のメモを返します。

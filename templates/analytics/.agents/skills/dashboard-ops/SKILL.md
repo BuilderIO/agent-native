@@ -34,7 +34,9 @@ action names and the user-facing constraints already in `AGENTS.md`.
   font files are passed to it.** Never drop that font wiring when touching
   chart rendering.
 - Non-chart panels (`section`, `metric`, `callout`, `table`, `heatmap`) render
-  as real email HTML, not images. `extension` panels cannot be rendered for
+  as real email HTML, not images. `scatter`, `radar`, `radial-bar`, `treemap`,
+  `sunburst`, `sankey` and `waterfall` panels have no report drawing: they
+  render as a table of their rows with a note naming the chart type. `extension` panels cannot be rendered for
   email at all and instead link out to the live dashboard.
 - A panel that fails to query renders a visible error card in its place and
   marks the whole run `degraded`; a degraded report is never sent or recorded

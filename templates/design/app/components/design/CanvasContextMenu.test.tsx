@@ -120,19 +120,22 @@ async function renderContextMenu(
   const container = document.createElement("div");
   document.body.append(container);
   const root = createRoot(container);
-  await act(async () => {
-    root.render(
-      <CanvasContextMenu {...props}>
-        <div>Canvas</div>
-      </CanvasContextMenu>,
-    );
-  });
+  const render = (disabled = props.disabled) =>
+    act(async () => {
+      root.render(
+        <CanvasContextMenu {...props} disabled={disabled ?? false}>
+          <div>Canvas</div>
+        </CanvasContextMenu>,
+      );
+    });
+  await render();
   const findButton = (label: string) =>
     Array.from(container.querySelectorAll("button")).find((button) =>
       button.textContent?.toLowerCase().includes(label.toLowerCase()),
     );
   return {
     container,
+    render,
     findButton,
     async cleanup() {
       await act(async () => root.unmount());
@@ -142,6 +145,22 @@ async function renderContextMenu(
 }
 
 describe("CanvasContextMenu imperative placement", () => {
+  it("can disable and re-enable the menu without remounting the canvas", async () => {
+    const view = await renderContextMenu({
+      selectedCount: 1,
+      onAction: vi.fn(),
+    });
+    try {
+      expect(view.findButton("Copy")).toBeDefined();
+      await view.render(true);
+      expect(view.findButton("Copy")).toBeUndefined();
+      await view.render(false);
+      expect(view.findButton("Copy")).toBeDefined();
+    } finally {
+      await view.cleanup();
+    }
+  });
+
   it("exposes editing and ordering for a target and clears them over empty canvas", async () => {
     const ref = React.createRef<CanvasContextMenuHandle>();
     const onAction = vi.fn();

@@ -1,11 +1,9 @@
 import { useT } from "@agent-native/core/client/i18n";
-import { buildSettingsRoute } from "@agent-native/core/navigation";
 import { DevDatabaseLink } from "@agent-native/toolkit/app/db-admin";
 import {
   AgentNativeIcon,
   EnvironmentBadge,
 } from "@agent-native/toolkit/app/shared";
-import { ButtonLink } from "@agent-native/toolkit/ui/base-ui/button";
 import { Inline, Stack } from "@agent-native/toolkit/ui/base-ui/layout";
 import {
   NavigationMenu,
@@ -25,6 +23,7 @@ import { HomeIcon, LayoutIcon } from "@radix-ui/react-icons";
 import type { CSSProperties } from "react";
 import { Link, useLocation } from "react-router";
 
+import { useAnStudioEnabled } from "../../lib/an-studio";
 import {
   DesignAccountMenu,
   DesignBuilderCreditNotice,
@@ -38,6 +37,7 @@ import { InviteMembersCard } from "./InviteMembersCard";
 export function Sidebar() {
   const location = useLocation();
   const t = useT();
+  const anStudioEnabled = useAnStudioEnabled();
 
   return (
     <ShellSidebar aria-label={t("navigation.brand")} leadingColumn="media">
@@ -96,20 +96,13 @@ export function Sidebar() {
         </NavigationMenu>
         <Stack gap={2} className="mt-auto">
           <InviteMembersCard />
-          <GettingStarted />
+          {anStudioEnabled && <GettingStarted />}
           <DesignBuilderCreditNotice showAtLimitOnly />
         </Stack>
       </SidebarContent>
       <SidebarFooter>
         <Stack gap={2} className="flex-1">
           <Inline wrap gap={0}>
-            <ButtonLink
-              variant="ghost"
-              color="gray"
-              render={<Link to={buildSettingsRoute("whats-new")} />}
-            >
-              {t("navigation.whatsNew")}
-            </ButtonLink>
             <DesignFeedbackButton variant="text" side="top" align="start" />
           </Inline>
           <DevDatabaseLink />

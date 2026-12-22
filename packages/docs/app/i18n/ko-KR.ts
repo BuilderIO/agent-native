@@ -1,6 +1,855 @@
 import type { PluralLocaleMessages } from "./en-US";
 
 const koKR = {
+  alternatives: {
+    intro:
+      "작업에 맞는 도구를 찾고, 전환할 때 달라지는 점과 모드로 추가할 수 있는 기능을 살펴보세요.",
+    linkTitle: "{{product}} 대안",
+    hub: "오픈 소스 대안",
+    title: "{{product}} 대체 오픈 소스 앱",
+    workflow: "주요 기능",
+    compare: "비교하기",
+    diagram: {
+      title: "tldraw와 Excalidraw 비교",
+      test: "클립보드 호환성",
+      steps:
+        "파일 하나를 해당 편집기에서 열고 ‘Triage’ 상자를 드래그해 보세요. 화살표 두 개가 함께 움직여야 합니다. Excalidraw에서 tldraw로 상자 세 개를 복사한 뒤 두 그림을 각각 저장하고 다시 열었습니다. 레이블 세 개가 모두 남아 있었고 상자를 130px 옮기자 두 화살표도 따라 움직였습니다.",
+      colors: "채우기 색상",
+      fix: "파란색, 보라색, 초록색으로 채운 상자가 tldraw에서는 모두 회색으로 바뀌었습니다. Excalidraw에서 채우기 색상만 바꾸고 다시 복사하자 이번에는 세 가지 색을 구분할 수 있었습니다. 색으로 상태를 나타낼 때는 레이블도 남겨 두세요.",
+      original: "Excalidraw 원본",
+      imported: "tldraw에 붙여넣은 후",
+      retry: "팔레트를 바꾼 후",
+      files: "두 번째 파일 쌍 다운로드",
+      method:
+        "로컬 환경에서 Excalidraw 0.18.1과 tldraw 5.7.0을 사용해 브라우저 붙여넣기를 시뮬레이션했습니다. 버전에 따라 결과가 다를 수 있습니다.",
+      download: "{{file}} 다운로드",
+    },
+    trials: {
+      tldraw:
+        "팀원과 함께 아이디어를 빠르게 스케치하려면 종단 간 암호화를 지원하는 Excalidraw의 실시간 공동 편집을 사용해 보세요. 한 파일에서 여러 다이어그램을 페이지별로 정리하려면 tldraw가 편리합니다.",
+      "google-docs":
+        "WordCraft에서 변경 내용 추적을 켜고 사본을 검토하세요. 팀에서 실시간 공동 편집을 사용한다면 전환 전에 해당 기능을 확인하세요.",
+      outlook:
+        "MailCraft는 오프라인 예시 받은편지함을 엽니다. 실제 계정 없이 메일 읽기와 정리를 체험하세요.",
+      figma:
+        "기존 Figma 파일을 OpenPencil에서 여세요. 공유 라이브러리를 옮기기 전에 FigCraft에서 화면 두 개를 연결해 클릭할 수 있는 프로토타입을 만드세요.",
+      "google-photos":
+        "Linux x64에서 앨범을 만들고 타임라인과 즐겨찾기를 확인하세요.",
+      finder: "사진 폴더에서 타일과 목록을 전환해 보세요.",
+      sibelius: "짧은 악보를 입력하고 재생과 기보를 확인하세요.",
+      superhuman: "키보드로 대화를 정리한 뒤 다시 찾아보세요.",
+      "apple-notes": "메모 세 개에 태그를 달고 본문에서 단어를 검색하세요.",
+      chatgpt: "내 모델을 연결하고 자주 쓰는 질문의 답변을 비교하세요.",
+      arc: "작업 공간 두 개를 열고 재시작 후 복원되는 탭을 확인하세요.",
+      dropbox:
+        "두 기기에서 테스트 폴더를 동기화한 뒤 한쪽을 오프라인으로 전환하세요.",
+      pitch: "React로 만든 대화형 슬라이드를 발표 화면에서 시험하세요.",
+      typora: "마크다운 표와 코드 블록을 편집하면서 미리보기를 확인하세요.",
+      "google-chrome":
+        "추적기 차단을 켠 상태에서 로그인과 결제 화면을 확인하세요.",
+      onenote:
+        "사본을 가져오세요. NoteCraft에서 편집한 내용은 탭을 닫으면 사라집니다.",
+      "google-sheets":
+        "수식과 필터를 시험하세요. 이 버전의 Univer는 Excel 파일을 가져오거나 내보낼 수 없습니다.",
+      "vs-code":
+        "VS Code (OSS)에서는 한 창에서 Git과 터미널을 함께 쓸 수 있습니다. 필요한 확장 프로그램은 Open VSX에서 찾아보세요. Apple Silicon을 탑재한 Mac에서는 Vim 명령어를 지원하는 Lapce나 Swift로 만든 네이티브 인터페이스를 갖춘 CodeEdit도 선택할 수 있습니다.",
+      warp: "터미널을 분할하고 양쪽에서 자주 쓰는 단축키를 시험하세요.",
+      "claude-code":
+        "모델 제공업체를 연결하고 작은 수정을 요청한 뒤 변경 사항을 검토하세요.",
+      manus: "채널이나 예약 작업을 켜기 전에 로컬 세션을 검토하세요.",
+      conductor:
+        "파일 하나를 수정하도록 요청하고 설명을 Git 변경 내역과 비교하세요.",
+      "dbdiagram-io":
+        "테이블 두 개를 연결하고 생성된 SQL에서 외래 키를 확인하세요.",
+      tableplus: "DBeaver에서 읽기 전용 쿼리를 실행하고 열 형식을 확인하세요.",
+      amplitude:
+        "PostHog Cloud 프로젝트를 연결하고 같은 기간의 퍼널을 비교하세요.",
+      omnigraffle: "DOT 그래프에 가지를 추가하고 자동 배치를 확인하세요.",
+      midjourney:
+        "예제 워크플로를 실행하고 필요한 모델 파일과 메모리를 확인하세요.",
+      "final-cut-pro":
+        "두 각도에서 촬영한 인터뷰를 편집하고 컷마다 대화가 맞는지 확인하세요.",
+      "ableton-live":
+        "비트와 멜로디를 겹치고 반복 지점에서 소리가 끊기는지 들어 보세요.",
+      photoshop:
+        "레이어가 있는 PSD 복사본에서 마스크를 편집한 뒤 다시 열어 경계와 혼합 결과를 비교하세요.",
+      illustrator:
+        "중첩 경로가 있는 로고로 인쇄 크기의 곡선과 16픽셀 아이콘을 확인하세요.",
+      notion:
+        "노트와 데이터베이스로 프로젝트를 재현하고 연결된 레코드와 팀 권한을 확인하세요.",
+      capcut:
+        "음악에 맞춰 세로 영상을 편집하고 휴대폰에서 구도와 음성 동기화를 확인하세요.",
+      gmail:
+        "기존 Gmail 계정을 유지하세요. 대화에 답장한 뒤 두 앱의 보낸편지함을 확인하세요.",
+      "google-calendar":
+        "기존 Google 계정으로 두 캘린더에서 다음 정기 회의 시간을 여러 시간대에 걸쳐 비교하세요.",
+      miro: "동료와 의사 결정 트리를 그리고 손그림과 텍스트로 편집하는 도표 중 무엇이 필요한지 확인하세요.",
+      "premiere-pro":
+        "대화와 음악이 있는 장면을 편집하고 컷마다 소리가 맞는지 확인하세요.",
+      pixelmator: "인물 사진에서 마스크 편집과 RAW 색상 조정을 비교하세요.",
+      lightroom: "역광 RAW 사진을 현상해 그림자 디테일과 피부색을 확인하세요.",
+      "after-effects":
+        "짧은 타이틀을 만들어 배경 영상 위에서 타이밍과 투명도를 확인하세요.",
+      indesign:
+        "여러 단에 걸친 제목을 배치하고 시험 인쇄물에서 줄 바꿈, 도련, 여백을 확인하세요.",
+      acrobat:
+        "PDF 복사본에서 두 페이지를 옮기고 링크, 텍스트 선택, 보호 설정을 확인하세요.",
+      powerpoint:
+        "사용자 글꼴과 차트가 있는 슬라이드를 만들고 발표 화면에서 줄 바꿈을 확인하세요.",
+      excel:
+        "수식이 있는 시트를 복사하고 입력값을 바꿔 합계, 날짜, 반올림을 비교하세요.",
+      word: "제목과 표가 있는 문서를 편집하고 다른 컴퓨터에서 페이지 나누기와 글꼴을 비교하세요.",
+      todoist:
+        "기한이 다른 작업 세 개를 계획하고 작업 시간을 기록한 뒤 내일로 넘어가는 항목을 확인하세요.",
+      loom: "짧은 사용법 영상을 녹화하고 작은 글씨, 마이크 음질, 링크 접근 권한을 확인하세요.",
+      cursor:
+        "테스트 프로젝트에서 작은 변경을 요청하고 차이점을 검토한 후 테스트를 실행하고 수락하세요.",
+      datagrip:
+        "샘플 데이터베이스에 읽기 전용으로 연결하고 쿼리 결과와 열 유형을 비교하세요.",
+      lucidchart:
+        "일대다 관계를 그린 뒤 편집 가능한 도표, SQL, 텍스트 소스 중 무엇이 필요한지 정하세요.",
+      tinypng:
+        "투명 로고와 사진을 압축해 용량을 비교하고 원래 크기에서 경계를 확인하세요.",
+      audition:
+        "배경음 위에 목소리를 녹음하고 헤드폰으로 소리 깨짐과 갑작스러운 전환을 확인하세요.",
+      autocad:
+        "치수가 있는 부품을 그리고 인쇄물에서 단위, 치수, 축척을 확인하세요.",
+      solidworks:
+        "구멍이 두 개인 브래킷을 모델링하고 치수를 변경해 구속 조건이 유지되는지 확인하세요.",
+      "substance-3d-painter":
+        "UV 경계에 걸쳐 칠한 뒤 여러 각도에서 확인하세요.",
+      "substance-3d-designer":
+        "반복 재질의 크기를 바꾸고 여러 조명에서 이음새를 확인하세요.",
+    },
+  },
+  guides: {
+    mods: "모드",
+    appTitle: "첫 데스크톱 앱 사용하기",
+    appIntro:
+      "Apple Silicon Mac에서 FigCraft를 사용해 보세요. AI 제공업체에 연결하지 않고도 그림을 그리고 저장할 수 있습니다.",
+    install: "Agent-Native 설치",
+    installBody:
+      "다운로드한 DMG를 열고 Agent-Native를 응용 프로그램 폴더로 드래그한 다음 실행하세요. 설정을 건너뛰려면 Set up later와 Start without an agent를 차례로 선택하세요.",
+    open: "FigCraft 열기",
+    openBody:
+      "App Store에서 FigCraft를 찾아 Get을 선택하세요. My Apps에서 열고 새 파일에 사각형을 그리세요.",
+    save: "저장 후 다시 열기",
+    saveBody:
+      "⌘S를 누르고 폴더를 선택한 다음 저장하세요. 취소했다면 ⌘S를 다시 누르세요. 파일을 닫고 File → Open으로 그림을 확인하세요.",
+  },
+  store: {
+    cliTitle: "에이전트로 앱 맞춤 설정하기",
+    cliBody:
+      "스킬을 한 번 설치한 후 에이전트에게 앱을 다운로드하고 모드를 적용해 내 사본을 실행해 달라고 요청하세요.",
+    cliSetup: "스킬 및 CLI 가이드 보기",
+    cliTerminal: "터미널",
+    cliSkills: "에이전트 스킬",
+    fullComparison: "전체 비교 보기",
+    modsIntro:
+      "모드로 기능을 추가하거나 앱의 디자인과 작동 방식을 바꿀 수 있습니다.",
+    modsDescription:
+      "앱이나 작업별로 모드를 찾아 변경 사항을 확인하고 Agent-Native에서 여세요.",
+    modsWhat: {
+      heading: "앱을 내 방식대로 바꿔 보세요",
+      intro:
+        "모드는 앱에 기능을 더하거나 앱의 모습을 바꿉니다. 아래에서 모드를 받거나, 원하는 것을 AI 에이전트에게 말해 보세요.",
+      all: "전체",
+      title: "모드는 앱의 디자인과 작동 방식을 바꿉니다",
+      body: "다른 사람이 만든 모드를 추가하거나, 원하는 변경 사항을 설명해 에이전트에게 맡기세요. 모드는 언제든지 제거할 수 있고, 내가 만든 모드를 공유해 다른 사람이 쓰게 할 수도 있습니다. 모드는 스토어에 있는 여러 무료 오픈소스 앱에서 사용할 수 있습니다.",
+      developers:
+        "개발자에게는 앱 소스 코드 수정 사항을 위한 패키지 관리자와 비슷합니다.",
+      guide: "모드 작동 방식",
+      darkroomBefore:
+        "산속 호수 사진 위에 메뉴가 있고 오른쪽에 패널이 고정되어 있습니다.",
+      darkroomAfter:
+        "같은 사진이 창을 가득 채우고 색상 패널과 도구가 그 위에 떠 있습니다.",
+      with: "{{app}} + {{mod}} 모드",
+    },
+    univerLimit:
+      "이 버전의 Univer에서는 Excel 파일을 가져오거나 내보낼 수 없습니다.",
+    modGuides: {
+      "photocraft-darkroom": {
+        task: "사진의 색상에 집중하기",
+        workflow:
+          "Darkroom Layout에서 사진 자체를 보며 색상 조정을 판단합니다. Color & Tone에서 범위를 선택하고 채도 슬라이더를 조금씩 움직입니다. 하늘뿐 아니라 산의 그림자도 살펴서 진한 파랑이 바위의 디테일을 뭉개지 않게 합니다.",
+        alt: "Layers 패널과 Color Adjustments 패널 사이에 PhotoCraft 캔버스를 채운 산호수 사진.",
+      },
+      "appflowy-export-markdown": {
+        task: "메모 폴더를 Markdown으로 내보내기",
+        workflow:
+          "페이지나 공간 옆 메뉴를 열고 Export Markdown을 선택합니다. 새 폴더의 대상을 선택한 뒤 텍스트 편집기에서 제목과 목록과 코드 블록을 확인합니다. 전체 워크스페이스라면 Settings 아래 Manage data에서 시작합니다. 데이터베이스와 첨부 파일은 AppFlowy에 남습니다.",
+        detailAlt:
+          "Markdown 파일 트리 옆에 열린 Release plan.md에 내보낸 체크리스트, 배포 일정표, 코드 블록이 표시됩니다.",
+        alt: "체크리스트와 표가 있는 릴리스 계획 옆 Export Markdown 명령.",
+        link: "메모 모음을 내보내는 방법에 대해 이야기하는 AppFlowy 사용자",
+      },
+      "dbeaver-copy-mermaid": {
+        task: "데이터베이스 다이어그램을 README에 복사하기",
+        workflow:
+          "DBeaver의 데이터베이스 탐색기에서 관련 테이블을 선택하고 마우스 오른쪽 버튼으로 Copy Mermaid를 선택합니다. 붙여넣기 전에 생성된 Markdown과 다이어그램을 비교합니다. 열이 변경되면 코드 옆에서 다이어그램을 텍스트로 편집할 수 있습니다.",
+        detailAlt:
+          "DBeaver에 고객, 주문, 영수증의 관계도와 Mermaid 코드가 나란히 표시되고 클립보드에 복사했다는 메시지가 보입니다.",
+        alt: "외래 키로 연결된 Teams와 projects와 milestones와 Mermaid 소스가 나란히 있는 화면.",
+        link: "DBeaver에 Mermaid 다이어그램을 요청하는 글",
+      },
+      "excalidraw-highlight-words": {
+        task: "단락의 일부 강조하기",
+        workflow:
+          "텍스트 상자를 두 번 클릭하고 표시할 단어만 선택합니다. Highlight 아래에서 색상을 선택합니다. 마감일이 변경되면 문장을 제자리에서 편집합니다. 강조 부분 안을 클릭하면 단락의 나머지를 움직이지 않고 색상을 변경할 수 있습니다.",
+        alt: "손글씨 단락 하나 안에서 노란색으로 강조된 금요일 정오.",
+        link: "단어 수준 강조를 원한 Excalidraw 사용자의 글",
+      },
+      "excalidraw-paste-table": {
+        task: "스프레드시트 셀을 표로 붙여넣기",
+        workflow:
+          "열 제목을 포함해 범위를 복사하고 캔버스에 붙여넣은 뒤 Table을 선택합니다. 셀을 두 번 클릭하고 Enter를 눌러 텍스트를 편집합니다. 계획이 변경되어도 전체 그리드를 이동할 수 있고 나중에 마일스톤 하나를 계속 업데이트할 수 있습니다.",
+        detailAlt:
+          "Excalidraw 캔버스에 붙여넣은 5월 릴리스 계획표에 업무 분야, 담당자, 주요 일정, 진행 상태가 나열되어 있습니다.",
+        alt: "Text와 Table 선택지가 분리되어 프로젝트 일정이 미리 보이는 붙여넣기 대화상자.",
+        link: "편집 가능한 표를 요청한 Excalidraw 커뮤니티의 요청",
+      },
+      "figcraft-compare-gaps": {
+        task: "카드 사이 간격 측정하기",
+        workflow:
+          "형제 레이어 줄이나 그 둘레 프레임을 선택하고 View → Compare gaps를 선택합니다. 인접한 카드 사이 거리를 읽습니다. 가운데 간격은 20픽셀이고 나머지는 16픽셀이어서 이 줄의 리듬이 어디서 깨지는지 정확히 알 수 있습니다.",
+        alt: "간격이 16픽셀과 20픽셀과 16픽셀인 대시보드 카드 네 장과 빨간색으로 표시된 가운데 거리.",
+      },
+      "figcraft-merge-shades": {
+        task: "비슷한 색상 통합하기",
+        workflow:
+          "정리할 프레임을 선택하고 Edit → Merge shades를 선택합니다. FigCraft가 비슷한 색상을 그룹화하고 각 그룹에서 가장 흔한 색상을 제안합니다. 디자인 시스템이 지정한 색상이 있으면 다른 견본을 선택하고 병합 전에 그룹을 검토합니다.",
+        alt: "Merge shades 패널에 비슷한 회색과 보라색과 녹색 견본 그룹이 보이는 금융 대시보드.",
+        link: "비슷한 색상을 다루는 방법에 대해 이야기하는 Figma 디자이너",
+      },
+      "figcraft-simulate-colorblindness": {
+        task: "차트 선을 여전히 구분할 수 있는지 확인하기",
+        workflow:
+          "View → Color vision을 열고 Deuteranopia를 선택합니다. 범례에서 두 선이 교차하는 지점까지 각 선을 따라갑니다. 추적을 놓치면 대시 스타일이나 직접 라벨을 시도합니다. 원래 팔레트를 확인하려면 Normal로 돌아갑니다.",
+        alt: "Color vision 메뉴가 열린 Deuteranopia 미리보기 아래의 교통 차트.",
+        beforeAlt:
+          "일반 모드에서 빨간색과 초록색 선이 보이는 원래 트래픽 차트.",
+        link: "Figma 디자이너가 사용하는 색각 도구",
+      },
+      "figcraft-stress-test-text": {
+        task: "번역 전에 버튼 라벨 테스트하기",
+        workflow:
+          "프레임을 선택하고 Text → Stress test text를 선택합니다. 약 35% 더 긴 임시 복사본이 원본 옆에 나타납니다. 두 결제 버튼을 비교하고 잘린 글자나 두 번째 줄이 있는지 살펴본 뒤 여유 공간을 결정합니다.",
+        alt: "더 길고 악센트가 있는 버전 옆에 버튼 텍스트가 맞지 않는 계획 카드.",
+        link: "언어별 레이아웃을 확인하는 방법을 이야기하는 디자인 팀",
+      },
+      "ghostty-toggle-tabs": {
+        task: "마지막으로 사용한 터미널 탭으로 돌아가기",
+        workflow:
+          "Agent-Native를 열고 macOS 손쉬운 사용 접근을 켠 뒤 Ghostty 창 하나에서 두 탭을 방문합니다. ⌘B를 누르면 로그 스트림이 실행 중이어도 이전 탭으로 돌아갑니다. 다시 누르면 셸로 돌아갑니다. ⌘9는 가장 오른쪽 탭을 계속 선택합니다.",
+        alt: "2번 탭의 로그를 열어 둔 채 9번 탭의 셸로 돌아온 상태.",
+        beforeAlt:
+          "한 Ghostty 창의 2번 탭에 실시간 로그가 표시되고 9번 탭에는 셸이 열려 있습니다.",
+        link: "마지막 사용 탭 단축키를 요청한 Ghostty 요청",
+      },
+      "opendaw-strip-silence": {
+        task: "보컬 구절 사이 무음 제거하기",
+        workflow:
+          "오디오 영역을 마우스 오른쪽 버튼으로 클릭하고 Strip silence를 선택합니다. 편집을 적용하기 전에 음영 처리된 간격을 확인합니다. Threshold를 낮추면 작은 발음을 유지하고 Min gap을 높이면 짧은 숨을 보존하고 Fade를 조정하면 절단을 부드럽게 할 수 있습니다. 남은 구절은 다른 트랙과 시간 관계가 맞습니다.",
+        detailAlt:
+          "openDAW에서 화음, 전자 피아노, 베이스, 드럼 트랙은 끊김 없이 이어지고 그 위에 메인 보컬 클립 6개가 따로 놓여 있습니다.",
+        alt: "임계값과 간격과 페이드 제어와 나란히 여섯 구절로 나뉜 보컬 파형.",
+        link: "녹음 클립에서 휴지를 잘라내는 방법을 이야기하는 Ableton 사용자",
+      },
+      "openpencil-merge-shades": {
+        task: "아이콘 집합 전체에서 색상 통일하기",
+        workflow:
+          "아이콘 프레임을 선택하고 Edit → Merge shades를 선택합니다. OpenPencil이 표시되는 단색 채우기와 윤곽선을 비교한 뒤 각 그룹에서 가장 자주 등장하는 색상을 사용합니다. 배경 대비 윤곽선을 확인합니다. 미세한 차이가 의도적이었다면 한 단계로 병합을 되돌릴 수 있습니다.",
+        detailAlt:
+          "OpenPencil에서 선택한 아이콘 6개의 배경이 모두 같은 회색(#404040)으로 채워졌습니다.",
+        alt: "차콜 배경과 흰색 윤곽선이 맞는 선택된 탐색 아이콘 여섯 개.",
+        link: "비슷한 색상 정리에 대한 Figma 논의",
+      },
+      "openpencil-remap-fonts": {
+        task: "글꼴 교체하고 없는 굵기 매핑하기",
+        workflow:
+          "Text → Remap fonts를 선택하고 범위를 선택 영역이나 전체 페이지로 설정합니다. 새 서체를 선택한 뒤 굵기 매핑을 확인합니다. Semibold가 없으면 해당 행에 Medium을 시도하고 제목에는 Bold를 유지합니다. 적용 전에 영향을 받는 레이어 수를 검토합니다.",
+        alt: "열두 개 레이어에 걸쳐 Semibold를 Medium에 매핑한 Inter에서 IBM Plex Sans로의 글꼴 매핑.",
+        link: "디자인 전체에서 글꼴을 교체하는 방법을 이야기하는 Figma 사용자",
+      },
+      "openpencil-simulate-colorblindness": {
+        task: "다른 색각으로 디자인 미리보기",
+        workflow:
+          "View → Color vision을 선택하고 같은 차트에서 Protanopia와 Tritanopia를 비교합니다. 온라인과 매장 시리즈를 여전히 구분할 수 있는지 확인합니다. Normal을 선택하면 보기가 복원됩니다. 미리보기는 문서의 채우기와 윤곽선을 그대로 둡니다.",
+        alt: "녹색맹을 시뮬레이션하면 월별 주문을 나타내는 두 선이 거의 같은 색으로 보입니다.",
+        beforeAlt:
+          "빨간색과 녹색 시리즈가 있는 월간 주문 차트 옆 Color vision 메뉴.",
+        link: "디자인 작업의 색각 미리보기에 대한 논의",
+      },
+      "openpencil-spacing-guides": {
+        task: "가격 플랜 전체에서 간격 확인하기",
+        workflow:
+          "가격 카드를 함께 선택하고 View → Compare gaps를 선택하거나 Alt+Shift+R을 누릅니다. 인접한 카드 사이 픽셀 거리를 읽습니다. 대부분이 일치하면 예외가 눈에 띕니다. 추천 플랜 양쪽 공간을 비교한 뒤 이동합니다.",
+        alt: "Pro 플랜이 강조되어 함께 선택된 가격 카드 네 장의 줄.",
+      },
+      "openpencil-stress-test-text": {
+        task: "번역된 레이아웃에서 넘치는 텍스트 찾기",
+        workflow:
+          "프레임 하나를 선택하고 Alt+Shift+T를 누릅니다. OpenPencil이 오른쪽에 악센트가 있고 더 긴 임시 복사본을 배치합니다. 체험 버튼을 확인한 뒤 기능 목록에서 추가 줄을 찾습니다. 더 긴 라벨이 확장을 시뮬레이션하므로 번역이 도착하기 전에 레이아웃을 테스트할 수 있습니다.",
+        alt: "오른쪽 가장자리에서 잘린 더 긴 체험 라벨을 보여주는 구독 카드 두 버전.",
+        link: "더 긴 번역을 디자인에서 테스트하는 방법을 이야기하는 팀",
+      },
+      "openslide-print-handouts": {
+        task: "페이지당 슬라이드 세 장과 메모를 인쇄하기",
+        workflow:
+          "Download를 열고 Print handouts를 선택합니다. 각 A4 페이지에 슬라이드 썸네일 세 장과 슬라이드당 줄 여덟 개가 짝을 이룹니다. 먼저 PDF로 저장해 작은 차트 라벨을 확인한 뒤 방에 배포할 인쇄본을 만듭니다. 짧은 마지막 페이지도 같은 필기 공간을 유지합니다.",
+        detailAlt:
+          "Open Slide에서 Product Launch Brief 슬라이드 위로 내보내기 메뉴가 열리고 Print handouts 항목이 강조되어 있습니다.",
+        alt: "왼쪽에 슬라이드 썸네일과 오른쪽에 필기 공간이 있는 배포 자료 페이지 두 장.",
+        link: "필기 공간을 남기는 방법에 대해 이야기하는 PowerPoint 사용자",
+      },
+      "pdfcraft-find-blanks": {
+        task: "양면 PDF 스캔에서 빈 뒷면 찾기",
+        workflow:
+          "Edit → Pages → Find blank pages를 선택합니다. PDFCraft가 스캔을 로컬에서 확인하고 빈 페이지로 보이는 것을 선택합니다. 선택된 썸네일에서 희미한 서명이나 연필 자국이나 짧은 마지막 단락이 있는지 살펴봅니다. 유지할 페이지는 선택 해제한 뒤 나머지를 함께 삭제합니다.",
+        detailAlt:
+          "PDFCraft에 구매 주문서 예시와 빈 스캔 페이지가 나란히 보이고, 썸네일 패널에서 2, 4, 6페이지가 선택되어 있습니다.",
+        alt: "PDF 페이지 썸네일 메뉴의 Find blank pages 명령.",
+        link: "스캔의 빈 페이지를 다루는 방법을 이야기하는 Acrobat 사용자",
+      },
+      "photocraft-separate-texture": {
+        task: "주파수 분리로 질감과 톤 분리하기",
+        workflow:
+          "8-bit RGB 사진에서 보이는 픽셀 레이어를 선택하고 Image → Separate texture를 선택합니다. Tone 미리보기에서 미세한 디테일이 사라지고 큰 경계는 선명하게 남을 때까지 Radius를 높입니다. Texture로 전환해 디테일을 확인한 뒤 적용하고 두 레이어를 독립적으로 수정합니다.",
+        detailAlt:
+          "PhotoCraft에 감귤류 사진이 보이고 원본 배경 위의 Frequency Separation 그룹에 Texture와 Tone 레이어가 있습니다.",
+        alt: "Tone 미리보기와 세 픽셀 분리 반경이 있는 오렌지 껍질 근접 촬영.",
+        link: "Photoshop에서 주파수 분리를 논의하는 리터처",
+      },
+      "excalidraw-tidy-diagram": {
+        task: "복잡하게 얽힌 순서도 정리하기",
+        workflow:
+          "도형과 화살표를 선택한 다음 도형을 마우스 오른쪽 버튼으로 클릭하고 Tidy diagram을 선택하세요. 화살표 연결을 유지하면서 두 갈래가 나란히 정렬됩니다. 잠긴 도형은 그대로 있습니다. 실행 취소로 원래 배치를 복원할 수 있습니다.",
+        beforeAlt: "두 갈래의 높이가 다르고 Worker가 왼쪽으로 치우쳐 있습니다.",
+        alt: "Request 아래에 Cache와 Auth가 나란히 있고 두 경로 모두 Queue를 거쳐 Worker로 이어집니다. 잠긴 상자는 오른쪽에 그대로 있습니다.",
+      },
+      "svgedit-merge-shades": {
+        task: "SVG에서 거의 같은 채우기 색상 통합하기",
+        workflow:
+          "SVG-Edit 메뉴에서 Merge shades를 선택하세요. 미리 보기에서 따로 유지하려는 단색 채우기의 체크를 해제하세요. Merge를 눌러 선택한 그룹을 적용하거나 Esc로 취소하세요. 실행 취소 한 번으로 모든 색상이 복원됩니다.",
+        beforeAlt:
+          "미리 보기에 파란 도형 4개, 초록 도형 2개, 빨간 도형 3개가 색상별로 묶여 있습니다.",
+        alt: "SVG-Edit에 도형 9개를 처리했다는 메시지가 보입니다. 주황색과 남색 직사각형은 원래 색을 유지합니다.",
+      },
+      "squoosh-limit-size": {
+        task: "200 KB 제한에 맞게 JPEG 압축하기",
+        workflow:
+          "MozJPEG를 선택하고 Limit size에 200 KB를 입력한 뒤 Fit을 클릭하세요. 이 사진의 품질은 75에서 17로, 파일 크기는 862,478바이트에서 198,558바이트로 줄었습니다. 구분선을 털 위로 드래그해 세부 묘사를 확인하세요. 품질을 최저로 낮춰도 한도를 초과하면 이미지 크기를 줄이고 다시 시도하세요.",
+        beforeAlt: "품질 75의 JPEG가 200 KB를 초과합니다.",
+        alt: "같은 사진이 품질 17에서 200 KB 미만입니다.",
+      },
+      "univer-compare-sheets": {
+        task: "스프레드시트 두 버전 비교하기",
+        workflow:
+          "원본 시트 탭을 마우스 오른쪽 버튼으로 클릭하고 Compare sheets를 선택한 뒤 수정된 시트를 선택합니다. 제품 코드 같은 안정적인 식별자로 행을 짝짓습니다. 비교 시트에서 변경된 가격과 추가되거나 제거된 항목을 따로 확인하면 재정렬된 견적도 검토하기 쉽습니다.",
+        alt: "이전 가격과 새 가격과 차이와 색상으로 구분된 추가 행과 제거 행을 보여주는 비교 시트.",
+        link: "수정된 견적을 비교하는 Excel 사용자",
+      },
+      "univer-formula-auditor": {
+        task: "수식을 입력값까지 거슬러 추적하기",
+        workflow:
+          "합계를 선택하고 Formulas → Audit formulas를 선택합니다. 사이드바의 중간값을 읽어 처음 예상과 다른 결과를 찾습니다. Precedents를 따라 수식에 연결되는 셀을 보고 Dependents에서 수정이 영향을 줄 다른 합계도 확인합니다.",
+        detailAlt:
+          "Univer에서 F9의 예비비 수식이 프로젝트별 소계와 7.5% 비율을 참조하는 모습이 보이고, F9을 참조하는 총예산 셀이 강조되어 있습니다.",
+        alt: "수식과 결과 옆에서 계산에 쓰인 셀이 강조된 판매 예측.",
+      },
+      "univer-match-names": {
+        task: "두 목록에서 회사명 맞추기",
+        workflow:
+          "첫 목록을 선택하고 마우스 오른쪽 버튼으로 Match names를 선택합니다. 두 번째 범위를 선택하고 첫 행에 제목이 있는지 확인합니다. 결과에 의존하기 전에 불확실한 쌍을 검토합니다. 철자 차이가 같은 회사를 가리킬 수도 있지만 비슷한 이름이 별도 계정일 수도 있습니다.",
+        alt: "새 시트에서 일치하는 이름, 검토할 후보, 일치하지 않는 이름을 구분합니다.",
+        beforeAlt:
+          "일치 점수와 검토가 필요한 쌍 수가 옆에 있는 청구와 CRM 계정.",
+        link: "일관되지 않은 이름을 맞추는 것에 대한 Excel 논의",
+      },
+      "univer-split-rows": {
+        task: "셀 하나의 목록을 별도 행으로 나누기",
+        workflow:
+          "게스트 목록 열을 선택하고 마우스 오른쪽 버튼으로 Split rows를 선택합니다. 쉼표와 세미콜론과 줄 바꿈이 이름을 분리합니다. Lee, Kim 같은 이름은 큰따옴표로 감싸면 함께 유지됩니다. 새 시트는 게스트마다 행사와 시간과 장소를 반복합니다.",
+        alt: "이름 옆에 행사 날짜와 시간과 장소가 반복되는 게스트 한 명당 한 행.",
+        link: "참석자 목록을 행으로 바꾸는 Excel 사용자",
+      },
+      "univer-unpivot-columns": {
+        task: "월별 열을 행으로 Unpivot하기",
+        workflow:
+          "판매 표를 선택하고 상황에 맞는 메뉴에서 Unpivot columns를 선택합니다. Customer와 Region을 식별자로 유지합니다. 새 열 두 개를 Date와 Sales로 이름 짓고 시트를 만들기 전에 미리보기를 확인합니다. 이제 각 월이 한 행이 되고 고객 정보가 붙어 있습니다.",
+        alt: "새 매출 시트에는 고객별로 매월 한 행씩 표시됩니다.",
+        beforeAlt:
+          "Customer와 Region과 Date와 Sales 필드 미리보기 옆 월별 판매 열.",
+        link: "월간 보고서를 행으로 바꾸는 것에 대한 Excel 논의",
+      },
+      "zed-compare-syntax": {
+        task: "서식 노이즈 없이 코드 차이 읽기",
+        workflow:
+          "로컬 편집이 있는 파일을 열고 Zed의 작업 실행기에서 Compare syntax를 실행하거나 ⌥⇧⌘D를 누릅니다. Git HEAD와 비교해 변경 사항을 검토합니다. 포매터가 파일 전체를 재배치해도 변경된 계산이 눈에 띕니다. 설치되어 있으면 이 작업은 Difftastic을 사용합니다.",
+        detailAlt:
+          "Zed에서 서식이 바뀐 57줄을 제외하니 pricing.ts의 구문에는 변경 사항이 없다고 표시됩니다.",
+        alt: "변경된 식을 분리하는 구문 비교 위에 있는 TypeScript 파일.",
+        link: "Difftastic 지원을 요청하는 Zed 사용자",
+      },
+      "zed-open-workspace": {
+        task: "VS Code 워크스페이스를 Zed에서 열기",
+        workflow:
+          "Zed 작업 실행기에서 Open workspace를 실행하거나 ⌥⇧⌘O를 누릅니다. .code-workspace 파일을 선택하면 로컬 폴더가 한 창에 열립니다. 사이드바에서 각 프로젝트 루트를 펼쳐 API와 공유 라이브러리와 웹 클라이언트가 모두 있는지 확인합니다.",
+        alt: "TypeScript 편집기 옆에 여러 로컬 폴더가 열린 Zed 프로젝트 트리.",
+        link: ".code-workspace 지원을 요청한 Zed 요청",
+      },
+      "zen-snooze-tabs": {
+        task: "브라우저 탭을 내일로 되돌리기",
+        workflow:
+          "다시 방문할 페이지에서 Snooze tabs를 엽니다. Tomorrow 9 AM을 선택하거나 사용자 지정 시간을 설정합니다. 탭은 기한이 될 때까지 워크스페이스에서 떠납니다. 더 빨리 필요하면 스누즈 목록에서 페이지를 찾아 Wake now를 선택합니다.",
+        alt: "내일과 다음 주와 사용자 지정 시간 선택지와 Wake now 동작이 있는 여행 기사.",
+        link: "탭 스누즈에 대한 Zen 사용자의 방식",
+      },
+      "code-server-vertical-tabs": {
+        task: "수직 탭 목록에서 열린 편집기 찾기",
+        workflow:
+          "사이드바의 Tabs 보기를 열고 Filter open tabs에 파일 이름 일부를 입력합니다. 결과는 편집기별로 그룹화되므로 index.ts라는 두 파일을 소속 그룹으로 구분할 수 있습니다. 항목을 선택하면 파일로 돌아갑니다.",
+        detailAlt:
+          "세로형 Tabs 사이드바에 파일 6개가 편집기 창별로 묶여 있고, orbit.ts와 planets.ts가 나란히 열려 있습니다.",
+        alt: "활성 파일 옆에 편집기 그룹 두 개로 나뉜 열린 TypeScript 파일의 수직 목록.",
+      },
+      "excalidraw-export-grid": {
+        task: "격자를 포함해 그림 내보내기",
+        workflow:
+          "Export image에서 Include grid를 켜세요. 미리 보기에서 격자를 기준으로 평면도를 확인하고 PNG 또는 SVG로 저장하세요. PNG를 문서에 바로 복사할 수도 있습니다. 배경과 다크 모드는 격자와 별도로 설정할 수 있습니다.",
+        alt: "격자가 켜진 평면도 내보내기 미리 보기.",
+        link: "Excalidraw 사용자가 격자 내보내기를 원하는 이유",
+      },
+    },
+    listing: {
+      opendesign: {
+        overview:
+          "로컬 버전의 OpenDesign에서 프로토타입을 검토하고 각 요소에 질문을 남길 수 있습니다.",
+        features: {
+          "0": "코드 검사",
+          "1": "요소에 댓글 고정",
+          "2": "디자인 템플릿 탐색",
+        },
+      },
+      pireel: {
+        overview:
+          "타임라인에서 클립을 자르고 정렬한 뒤 자막 스타일을 설정하고 MP4로 내보내세요. 이 버전은 클라우드 AI와 받아쓰기를 지원하지 않습니다.",
+        features: {
+          "0": "동영상 클립 가져오기",
+          "1": "자막 스타일 설정",
+          "2": "MP4로 내보내기",
+        },
+      },
+      presenton: {
+        overview:
+          "로컬 버전의 Presenton에서 직접 슬라이드를 만들거나 사용자가 설정한 모델로 생성할 수 있습니다.",
+        features: {
+          "0": "슬라이드 텍스트 편집",
+          "1": "레이아웃 변경",
+          "2": "개요 검토",
+        },
+      },
+    },
+    modNames: {
+      "drawdb-copy-join": "JOIN 복사",
+      "drawdb-find-unindexed-keys": "인덱스 없는 키 찾기",
+      "stackedit-paste-table": "표 붙여넣기",
+      "stackedit-check-anchors": "앵커 확인",
+      "mermaid-rename-node": "이름 변경 미리 보기",
+      "mermaid-number-edges": "간선 번호 표시",
+      "plannotator-check-overlaps": "겹침 확인",
+      "plannotator-check-anchors": "앵커 확인",
+      "open-webui-compare-answers": "답변 비교",
+      "open-webui-collect-code": "코드 모으기",
+      "svgedit-select-matching-paint": "일치하는 색상 선택",
+      "svgedit-merge-shades": "비슷한 색상 병합",
+      "graphviz-trace-branch": "분기 추적",
+      "graphviz-shortest-route": "최단 경로",
+      "jsoncrack-create-patch": "패치 만들기",
+      "jsoncrack-find-outliers": "이상치 찾기",
+      "dbeaver-compare-results": "결과 비교",
+      "figcraft-check-tap-zones": "터치 영역 확인",
+      "openpencil-preview-breakpoints": "중단점 미리보기",
+      "openslide-speaker-teleprompter": "발표자용 프롬프터",
+      "hyperframes-zoom-clicks": "클릭 위치 확대",
+      "pdfcraft-interleave-scans": "스캔 교차 병합",
+      "pdfcraft-split-spreads": "펼침면 분할",
+      "jspaint-mirror-brush": "미러 브러시",
+      "jspaint-tile-preview": "타일 미리보기",
+      "deckcraft-estimate-pacing": "발표 시간 예상",
+      "deckcraft-flag-overflow": "넘친 텍스트 표시",
+      "wordcraft-find-repeats": "중복 단락 찾기",
+      "wordcraft-check-acronyms": "약어 확인",
+      "designcraft-size-cover": "표지 크기 계산",
+      "designcraft-weigh-copies": "인쇄물 무게 계산",
+      "cadcraft-total-paths": "경로 길이 합산",
+      "cadcraft-group-circles": "원 그룹화",
+      "filmcraft-copy-chapters": "챕터 복사",
+      "filmcraft-zoom-clicks": "클릭 위치 확대",
+      "soundcraft-select-alternates": "한 음씩 건너뛰어 선택",
+      "soundcraft-strum-chords": "코드 스트럼",
+      "materialcraft-find-dead-ends": "막힌 분기 찾기",
+      "materialcraft-trace-impact": "영향 추적",
+      "effectcraft-find-gaps": "공백 찾기",
+      "effectcraft-find-busy-frames": "겹침 찾기",
+      "notecraft-show-backlinks": "백링크 보기",
+      "notecraft-find-broken-links": "깨진 링크 찾기",
+      "mailcraft-split-inbox": "받은편지함 나누기",
+      "mailcraft-check-audience": "수신자 확인",
+      "vectorcraft-compare-gaps": "간격 비교",
+      "vectorcraft-flag-fractional-edges": "소수 픽셀 가장자리 표시",
+      "lightcraft-focus-peaking": "초점 피킹",
+      "lightcraft-blink-compare": "깜박임 비교",
+      "solidcraft-check-bed-fit": "베드 크기 확인",
+      "solidcraft-compare-blanks": "소재 블랭크 비교",
+      "texturecraft-check-seams": "이음새 확인",
+      "texturecraft-budget-maps": "맵 메모리 예산",
+      "photocraft-check-fringes": "프린지 확인",
+      "posthog-rotate-dashboards": "대시보드 순환 표시",
+      "opendesign-comments": "디자인 피드백",
+      "opendesign-check-tap-targets": "터치 영역 확인",
+      "presenton-comments": "덱 피드백",
+      "presenton-flag-overflow": "넘친 텍스트 표시",
+      "pireel-import-captions": "자막 가져오기",
+      "pireel-correct-all": "찾기 및 바꾸기",
+      "musescore-find-parallels": "병행 5도/8도 찾기",
+      "musescore-check-page-turns": "페이지 넘김 확인",
+      "audacity-detect-plosives": "파열음 찾기",
+      "audacity-tame-sibilance": "치찰음 줄이기",
+    },
+    modSummaries: {
+      "drawdb-copy-join": "두 테이블 사이의 가장 짧은 SQL JOIN을 복사하세요.",
+      "drawdb-find-unindexed-keys":
+        "일치하는 인덱스가 없는 외래 키를 찾으세요.",
+      "stackedit-paste-table":
+        "스프레드시트의 셀 범위를 편집기에 붙여넣어 마크다운 표를 만드세요.",
+      "stackedit-check-anchors":
+        "미리 보기에서 제목 링크를 마우스 오른쪽 버튼으로 클릭해 끊어진 링크를 찾고 해당 마크다운으로 이동하세요.",
+      "mermaid-rename-node":
+        "노드 ID를 바꾸기 전에 변경될 모든 줄을 확인하세요.",
+      "mermaid-number-edges":
+        "linkStyle 번호를 확인하고 간선에서 해당 코드로 이동하세요.",
+      "plannotator-check-overlaps":
+        "피드백을 보내기 전에 같은 단어를 건드리는 수정 사이를 오갑니다.",
+      "plannotator-check-anchors":
+        "연결되지 않는 링크에서 Markdown의 해당 위치로 이동합니다.",
+      "open-webui-compare-answers":
+        "같은 질문에 대한 두 답변에서 어떤 단어나 줄이 달라졌는지 확인하세요.",
+      "open-webui-collect-code":
+        "답변의 모든 코드 블록을 순서대로 하나의 Markdown 파일로 다운로드하세요.",
+      "svgedit-select-matching-paint":
+        "그라데이션이나 상속된 스타일은 건드리지 않고 동일한 단색 채우기 또는 선이 있는 잠금 해제된 표시 도형을 선택합니다.",
+      "svgedit-merge-shades":
+        "비슷한 채우기 색상을 미리 보고 합칠 색상을 선택하세요. 모든 변경 사항을 한 번에 되돌릴 수 있습니다.",
+      "graphviz-trace-branch":
+        "렌더링된 노드를 마우스 오른쪽 버튼으로 클릭해 DOT 소스를 수정하지 않고 도달할 수 없는 노드를 흐리게 표시합니다. Escape 키로 해제합니다.",
+      "graphviz-shortest-route":
+        "시작 노드를 마우스 오른쪽 버튼으로 클릭하고 대상 노드를 선택해 가장 적은 방향 간선을 강조 표시합니다. Escape 키로 해제합니다.",
+      "jsoncrack-create-patch":
+        "Tools를 열어 붙여넣은 JSON에 대한 RFC 6902 JSON Patch 편집 목록을 생성하고 내보냅니다.",
+      "jsoncrack-find-outliers":
+        "배열을 마우스 오른쪽 버튼으로 클릭해 키가 누락되었거나 값 타입이 일치하지 않는 객체로 이동합니다. Escape 키로 해제합니다.",
+      "dbeaver-compare-results":
+        "열려 있는 두 SQL 결과에서 추가, 삭제, 변경된 셀을 찾습니다.",
+      "figcraft-check-tap-zones":
+        "Dev Mode에서 탭 대상 크기와 영역 겹침을 점검합니다.",
+      "openpencil-preview-breakpoints":
+        "같은 결제 화면을 휴대폰, 태블릿, 데스크톱 너비로 보고 버튼이 화면 밖으로 밀리는지 확인하세요.",
+      "openslide-speaker-teleprompter":
+        "다음 슬라이드와 경과 시간을 확인하면서 자동으로 스크롤되는 발표자 노트를 읽으세요.",
+      "hyperframes-zoom-clicks":
+        "녹화의 클릭 기록을 사용해 클릭한 컨트롤을 확대합니다.",
+      "pdfcraft-interleave-scans":
+        "앞면 묶음과 역순 뒷면 묶음을 올바른 페이지 순서의 PDF 하나로 합칩니다.",
+      "pdfcraft-split-spreads":
+        "이미지 하나에 책 두 페이지가 담긴 스캔을 순서대로 읽기 쉬운 개별 페이지로 나눕니다.",
+      "jspaint-mirror-brush":
+        "가로 또는 세로 브러시 미러링으로 대칭 모양을 한 번의 스트로크로 그립니다.",
+      "jspaint-tile-preview":
+        "가운데 타일을 그리면서 매끄러운 패턴을 실시간 3x3 그리드로 미리 봅니다.",
+      "deckcraft-estimate-pacing":
+        "발표자 노트를 읽는 데 설정한 시간보다 오래 걸리는 슬라이드를 찾습니다.",
+      "deckcraft-flag-overflow":
+        "자동 맞춤 후에도 글자가 테두리를 벗어나는 텍스트 상자로 이동합니다.",
+      "wordcraft-find-repeats": "문서에서 내용이 같은 단락 사이를 이동합니다.",
+      "wordcraft-check-acronyms":
+        "전체 명칭을 설명하기 전에 사용한 약어를 찾습니다.",
+      "designcraft-size-cover":
+        "무선 제본 책의 책등 너비, 접는 위치와 표지 전체 크기를 계산합니다.",
+      "designcraft-weigh-copies":
+        "한 부 또는 전체 인쇄 부수에 쓰이는 종이 무게를 추정합니다.",
+      "cadcraft-total-paths":
+        "레이어별 경로 길이를 더하고 절단 견적용 합계를 복사합니다.",
+      "cadcraft-group-circles":
+        "원의 지름을 비교하고 레이어별로 중심 좌표를 복사합니다.",
+      "filmcraft-copy-chapters":
+        "타임라인 마커를 YouTube 챕터로 미리 보고 타임스탬프를 복사하세요.",
+      "filmcraft-zoom-clicks":
+        "기록한 클릭을 동영상 클립에서 편집할 수 있는 줌 키프레임으로 변환하세요.",
+      "soundcraft-select-alternates":
+        "음높이별로 MIDI 노트를 하나씩 건너뛰며 선택해 벨로시티를 조절하세요.",
+      "soundcraft-strum-chords":
+        "MIDI 코드의 음을 낮은 음부터 높은 음으로 또는 그 반대로 한 번에 시차를 두고 연주하세요.",
+      "materialcraft-find-dead-ends":
+        "어떤 머티리얼 출력에도 연결되지 않는 분기로 이동합니다.",
+      "materialcraft-trace-impact":
+        "선택한 노드에서 영향을 받는 각 출력까지의 최단 경로를 표시합니다.",
+      "effectcraft-find-gaps":
+        "작업 영역에서 활성화된 시각 레이어가 없는 프레임으로 이동합니다.",
+      "effectcraft-find-busy-frames":
+        "표시되는 레이어가 가장 많은 구간으로 이동해 어떤 레이어가 겹치는지 확인합니다.",
+      "notecraft-show-backlinks":
+        "현재 페이지로 연결된 전자 필기장의 다른 페이지 단락을 엽니다.",
+      "notecraft-find-broken-links":
+        "검색에서 전자 필기장을 검사하여 새 페이지를 만들지 않고 해결되지 않은 로컬 링크 대상을 나열합니다.",
+      "mailcraft-split-inbox":
+        "받은편지함에서 메일링 리스트와 자동 알림을 직접 대화와 분리합니다.",
+      "mailcraft-check-audience":
+        "전체 회신 시 이전 답장 이후 추가된 수신자를 외부 및 유사 주소 검사와 함께 강조 표시합니다.",
+      "vectorcraft-compare-gaps":
+        "선택한 도형의 한 줄에서 간격이 고르지 않은 한 곳을 캔버스에 바로 표시합니다.",
+      "vectorcraft-flag-fractional-edges":
+        "내보내기 전에 내보내기 배율에서 정수 픽셀 사이에 걸치는 가장자리를 가진 도형을 나열합니다.",
+      "lightcraft-focus-peaking": "선명한 윤곽선을 강조해 초점을 확인하세요.",
+      "lightcraft-blink-compare":
+        "완전히 같은 이동 위치와 확대 비율로 두 사진을 번갈아 보여 주어 미세한 초점과 노출 차이가 눈에 띄게 합니다.",
+      "solidcraft-check-bed-fit":
+        "솔리드를 6가지 축 방향으로 프린터 출력 공간 및 가장자리 여유와 비교합니다.",
+      "solidcraft-compare-blanks":
+        "솔리드별 사각 빌릿과 환봉 소재의 가공 여유, 제거 부피, 재료 수율을 비교합니다.",
+      "texturecraft-check-seams":
+        "합성 채널의 반대쪽 가장자리를 인접 기울기와 비교해 가장 심한 타일 이음새를 표시합니다.",
+      "texturecraft-budget-maps":
+        "밉 레벨을 포함해 세트 및 채널별 전송 메모리를 전체 해상도와 절반 해상도 형식으로 비교합니다.",
+      "photocraft-check-fringes":
+        "선택 및 마스크에서 흰색과 어두운 매트 후광 프린지를 찾습니다.",
+      "posthog-rotate-dashboards":
+        "제품, 매출, 안정성 대시보드를 팀 공용 디스플레이 하나에 전체 화면으로 번갈아 표시합니다.",
+      "opendesign-comments": "OpenDesign 댓글에서 @Claude를 멘션합니다.",
+      "opendesign-check-tap-targets":
+        "현재 미리보기 크기에서 작은 버튼과 링크를 찾습니다.",
+      "presenton-comments": "@Claude에게 슬라이드 다듬기를 요청합니다.",
+      "presenton-flag-overflow": "텍스트가 잘린 슬라이드로 이동합니다.",
+      "pireel-import-captions":
+        "SRT 파일을 타임라인에서 편집할 수 있는 자막으로 가져옵니다.",
+      "pireel-correct-all":
+        "자막 시간을 유지하면서 이름이나 문구를 일괄 수정합니다.",
+      "musescore-find-parallels":
+        "기본 선택 기능으로 두 파트 사이의 병행 5도와 8도를 차례로 확인합니다.",
+      "musescore-check-page-turns":
+        "페이지를 넘기기에 쉼표가 부족한 파트 페이지 나누기 위치로 이동합니다.",
+      "audacity-detect-plosives":
+        "음성 녹음의 파열음과 퍽 소리에 라벨을 달아 하나씩 고칠 수 있습니다.",
+      "audacity-tame-sibilance":
+        "음성 녹음의 거슬리는 S, SH 소리를 부드럽게 합니다.",
+
+      "excalidraw-code-window":
+        "Excalidraw 스케치의 코드 조각에 구문 강조를 적용하세요.",
+      "super-productivity-focus3":
+        "오늘의 우선순위 세 가지를 고정하세요. 나머지를 접어도 긴급한 작업은 계속 표시됩니다.",
+      "squoosh-batch-compression":
+        "파일 크기를 비교하고 JPEG를 개별 파일로 저장하거나 ZIP 파일 하나로 묶어 저장하세요.",
+      "opencode-review":
+        "파일을 검토 완료로 표시하고 다음 변경 사항으로 이동하세요.",
+      "figcraft-classic-tools":
+        "도구를 상단에 고정하고 왼쪽에 레이어를, 오른쪽에 디자인 설정을 표시하세요.",
+      "photocraft-history-wipe":
+        "구분선을 드래그해 캔버스와 작업 내역에 고정한 버전을 비교하세요.",
+      "pdfcraft-compare-ocr":
+        "문서에 포함된 텍스트를 새로 스캔한 결과와 비교하고 바꿀 영역을 선택하세요.",
+      "hyperframes-linked-narration":
+        "새 녹음을 들어 보고 자막과 오디오를 한 번에 교체하세요.",
+    },
+    modImages: {
+      figcraft: {
+        before: "선택한 레이어 아래에 떠 있는 도구 모음",
+        after: "같은 레이어가 선택된 상태에서 상단에 고정된 도구 모음",
+      },
+      pdfcraft: {
+        before: "기존 청구서 번호 유지",
+        after: "수정한 합계를 교체 대상으로 선택",
+      },
+      hyperframes: {
+        before: "원래 자막과 비교할 새 녹음",
+        after: "업데이트된 자막과 녹음 및 실행 취소 버튼",
+      },
+    },
+    freeAlternative: "{{product}}의 무료 오픈 소스 대안",
+    excalidrawIntro:
+      "공유 화이트보드에 순서도를 그려 보세요. Tidy diagram을 추가해 연결된 도형을 정렬하거나 스프레드시트의 셀을 편집 가능한 표로 붙여넣을 수 있습니다.",
+    otherAlternatives: "{{product}}의 다른 대안",
+    openpencilIntro:
+      ".fig 파일을 열고 내 기기에서 레이어를 편집하세요. Agent-Native에서 OpenPencil에 모드를 추가해 글꼴을 다시 지정하거나 레이어 사이의 간격을 확인할 수 있습니다.",
+    figcraftIntro:
+      "여러 화면을 연결해 클릭할 수 있는 프로토타입을 만드세요. Agent-Native에서 FigCraft에 모드를 추가해 터치 영역이 너무 작은 곳을 찾거나 긴 레이블이 잘리지 않는지 확인할 수 있습니다.",
+    photocraftIntro:
+      "레이어와 마스크로 사진을 편집하세요. Agent-Native에서 PhotoCraft에 구분선을 추가하면 선을 드래그해 편집한 사진과 이전 버전을 비교할 수 있습니다.",
+    modDetail: {
+      about: "{{app}} 소개",
+      more: "{{app}}의 다른 모드",
+      alternativeInfo:
+        "{{app}}은(는) {{product}}을(를) 대체할 수 있는 오픈 소스 앱입니다. 무료로 다운로드하고 Agent-Native로 맞춤 설정하세요.",
+      appInfo:
+        "{{app}}을(를) 무료로 다운로드하고 Agent-Native로 맞춤 설정하세요.",
+      get: "Agent-Native에서 받기",
+      selectMod: "{{app}} 페이지의 모드에서 {{name}}을 선택하세요.",
+      narrationExample:
+        "확대 이미지는 예시 자막과 모의 오디오로 Narration 패널만 따로 보여 줍니다.",
+      before: "변경 전",
+      after: "변경 후",
+      figcraft:
+        "View → Panels에서 Classic UI를 선택하세요. 왼쪽에서 레이어를 선택한 다음 오른쪽에서 채우기 설정을 조정하세요. 같은 메뉴에서 이전 화면으로 돌아가도 캔버스의 요소는 그대로 유지됩니다. 도구 모음이 작게 표시되면 편집기 너비를 늘리세요.",
+      pdfcraft:
+        "OCR Verify에서 포함된 텍스트를 새 스캔 결과와 비교하세요. 청구서 번호는 유지하고 올바른 합계를 선택한 후 변경 사항을 적용하세요.",
+      hyperframes:
+        "Narration에서 자막을 선택하고 문구를 수정한 다음 녹음본을 선택하세요. 두 녹음본을 모두 들어 보고 새 녹음이 다음 큐 전에 끝나는지 확인하세요. 변경 사항을 적용하면 텍스트와 오디오가 함께 업데이트됩니다.",
+      toolbarDiscussion: "Figma 사용자가 상단 도구 모음을 요청한 이유",
+      host: "{{app}}용 모드",
+    },
+    storeName: "스토어",
+    discover: "둘러보기",
+    appsAndMods: "앱과 모드",
+    openInApp: "앱에서 열기",
+    openInAgentNative: "Agent-Native에서 열기",
+    seeAllMods: "모든 모드 보기",
+    trademarkNotice:
+      "모든 상표는 해당 소유자에게 있습니다. 목록 게재는 제휴나 보증을 의미하지 않습니다.",
+    seeAll: "모두 보기",
+    featured: "추천 앱",
+    creative: "창작 도구",
+    communication: "커뮤니케이션",
+    data: "데이터 및 다이어그램",
+    media: "오디오 및 동영상",
+    popularMods: "인기 모드",
+    searchMods: "모드 검색",
+    viewMod: "모드 보기",
+    overview: "개요",
+    sort: "정렬 기준",
+    category: "카테고리",
+    stars: "GitHub 스타",
+    name: "이름",
+    productivity: "생산성",
+    documents: "문서와 메모",
+    utilities: "브라우저 및 유틸리티",
+    develop: "개발 도구",
+    modsShelf: "무료 모드",
+    title: "AI 에이전트로 오픈 소스 앱을 맞춤 설정하세요.",
+    tagline:
+      "내 것으로 만들 수 있는 무료 오픈 소스 앱. AI 에이전트에게 바꿀 내용을 말하거나 커뮤니티 모드를 설치하세요. 사용 중인 Claude 또는 ChatGPT 요금제로 작동합니다.",
+    demo: "FigCraft에 모드 두 개를 설치하고 Claude에게 텍스트만 편집하는 도구를 요청합니다.",
+    browseAll: "모든 앱 보기",
+    mods: "무료 모드",
+    framework:
+      "Agent-Native 프레임워크로 사람과 에이전트가 같은 도구와 데이터를 사용해 함께 앱을 맞춤 설정합니다.",
+    download: "macOS용 다운로드",
+    apps: "앱",
+    intro: "무료 오픈 소스 앱을 둘러보세요.",
+    search: "앱 검색",
+    results: "검색 결과",
+    more: "다른 앱",
+    clear: "검색 지우기",
+    make: "프레임워크로 앱 만들기",
+    templates: "작동하는 템플릿으로 시작",
+    begin: "시작하기",
+    all: "모든 앱",
+    get: "Agent-Native 다운로드",
+    source: "소스 보기",
+    explore: "더 둘러보기",
+    open: "{{app}} 열기",
+    desktop: "데스크톱 미리보기",
+    web: "웹 앱",
+    project: "원본 프로젝트",
+    view: "앱 보기",
+    sidebarMod: "채팅을 고정하고 답장을 한눈에 확인하세요.",
+    pickerMod: "에이전트에게 바꿀 페이지 요소를 알려 주세요.",
+    cornersMod: "버튼과 입력란의 모서리를 각지게 만드세요.",
+    scrollMod: "스크롤 막대를 더 쉽게 잡으세요.",
+    craftTagline: "{{product}}의 오픈 소스 대안",
+    summaries: {
+      opendesign: "프로토타입에 직접 의견을 남기세요.",
+      pireel: "Mac에서 동영상과 자막을 편집하세요.",
+      presenton: "프레젠테이션을 만들고 편집하세요.",
+
+      audacity: "오프라인에서 여러 오디오 트랙을 녹음하고 편집하세요.",
+      "chrome-devtools": "Chromium에서 로컬 웹페이지를 검사하세요.",
+      codeedit: "Swift로 만든 네이티브 편집기에서 프로젝트를 편집하세요.",
+      compositor: "무료 오픈 소스 에디터에서 레이어로 이미지를 편집하세요.",
+      helio: "특이한 음계를 지원하는 오픈 소스 음악 시퀀서입니다.",
+      immich: "Linux x64에서 사진과 동영상을 로컬로 정리하세요.",
+      lapce: "Rust로 작성된 빠른 에디터에서 코드를 편집하세요.",
+      musescore: "악보를 작성하는 무료 오픈 소스 소프트웨어입니다.",
+      opendaw: "가입 없이 무료 오픈 소스 스튜디오에서 음악을 만드세요.",
+      rustyfiles: "Rust로 작성된 빠른 파일 관리자입니다.",
+      storybook: "로컬 Storybook에서 구성 요소를 미리 보세요.",
+      appflowy: "노트와 데이터베이스로 프로젝트를 계획하세요.",
+      dbeaver: "무료 도구 하나로 거의 모든 데이터베이스를 쿼리하세요.",
+      posthog: "PostHog 프로젝트의 대시보드를 살펴보세요.",
+      plannotator: "계획에 주석을 달고 변경 사항을 검토하세요.",
+      hyperframes: "HTML과 CSS를 로컬에서 렌더링해 영상으로 만드세요.",
+      clips: "화면을 녹화해 사용법을 공유하세요.",
+      design: "무한 캔버스에서 앱을 만드세요.",
+      mail: "기존 Gmail 받은편지함에서 메일을 읽고 답장하세요.",
+      calendar: "사용 중인 Google Calendar와 동기화하세요.",
+      "super-productivity":
+        "계정 없이 오프라인으로 할 일을 계획하고 시간을 기록하세요.",
+      readest: "전자책을 읽고 구절을 강조하거나 메모하세요.",
+      marimo: "반응형 Python 노트북에서 데이터를 살펴보세요.",
+      drawdb: "데이터베이스 테이블을 설계하고 SQL을 생성하세요.",
+      figcraft: "인터페이스와 인터랙티브 프로토타입 설계.",
+      photocraft: "사진과 마스크, PSD 레이어 편집.",
+      vectorcraft: "벡터 그리기와 경로 조정.",
+      filmcraft: "영상 편집과 색상 및 음향 조정.",
+      lightcraft: "RAW 사진 현상과 빛 및 색상 조정.",
+      pdfcraft: "PDF 읽기, 정리 및 보호.",
+      effectcraft: "모션 그래픽과 시각 효과 제작.",
+      designcraft: "인쇄용 페이지 구성.",
+      wordcraft: "문서 작성 및 서식 지정.",
+      soundcraft: "오디오 트랙 녹음 및 편집.",
+      deckcraft: "발표 자료 제작.",
+      cadcraft: "기술 도면 작성.",
+      gridcraft: "스프레드시트 데이터와 수식 관리.",
+      texturecraft: "3D 모델에 텍스처 그리기.",
+      materialcraft: "절차적 3D 재질 제작.",
+      solidcraft: "파라메트릭 3D 부품 설계.",
+      notecraft: "OneNote 가져오기. 탭을 닫으면 변경 사항이 사라집니다.",
+      mailcraft: "오프라인에서 예제 메일과 일정 및 연락처 탐색.",
+      artcraft: "AI로 이미지와 동영상 생성.",
+      anicraft: "2D 벡터 애니메이션 제작.",
+      fontcraft: "글꼴 비교 및 관리.",
+      loopcraft: "비트 제작과 편곡.",
+      stencilcraft: "절단용 도안 제작.",
+      opencode: "원하는 AI 모델로 코드를 작성하고 편집하세요.",
+      t3: "코딩 에이전트와 프로젝트 관리.",
+      excalidraw: "손으로 그린 듯한 화이트보드에서 다이어그램을 스케치하세요.",
+      mermaid: "텍스트로 순서도와 시퀀스 다이어그램 만들기.",
+      squoosh: "이미지 압축과 화질 비교.",
+      jsoncrack: "대화형 그래프로 JSON 탐색.",
+      stackedit: "실시간 미리보기로 Markdown 작성.",
+      svgedit: "아이콘 그리기와 SVG 편집.",
+      jspaint: "클래식 픽셀 브러시로 그리기.",
+      graphviz: "DOT 그래프 렌더링 및 내보내기.",
+      memos: "비공개 노트에 빠르게 메모하세요.",
+      "open-webui": "연결한 AI 모델과 비공개 워크스페이스에서 대화하세요.",
+      zen: "워크스페이스와 분할 보기를 갖춘 Firefox 기반 브라우저입니다.",
+      syncthing: "폴더를 다른 기기와 비공개로 동기화하세요.",
+      openslide: "React로 인터랙티브 덱을 만들고 같은 프로젝트에서 발표하세요.",
+      brave: "광고와 트래커를 차단해 더 빠르고 프라이빗하게 탐색하세요.",
+      univer: "오픈 소스 엔진으로 만든 스프레드시트를 편집하세요.",
+      mailspring: "여러 계정의 메일을 빠른 받은편지함 하나에서 읽으세요.",
+      "code-server": "브라우저 탭에서 VS Code를 실행하세요.",
+      zed: "고성능 오픈 소스 코드 에디터입니다.",
+      ghostty: "네이티브 인터페이스를 갖춘 빠른 GPU 가속 터미널입니다.",
+      openclaw: "내 컴퓨터에서 실행되는 오픈 소스 AI 어시스턴트입니다.",
+      markmap: "Markdown 개요를 인터랙티브 마인드맵으로 바꾸세요.",
+      worldmonitor: "전 세계 뉴스와 이벤트를 라이브 지도 하나로 추적하세요.",
+      openpencil: "로컬 캔버스에서 화면과 .fig 파일을 디자인하세요.",
+      sculta: "3D 부품을 모델링하고 GLB, STL 또는 STEP으로 내보내세요.",
+      comfyui: "노드로 이미지 워크플로를 만드세요.",
+      pixelorama:
+        "픽셀 아트를 그리고 스프라이트를 프레임 단위로 애니메이션하세요.",
+      opencut: "타임라인에서 영상을 편집하고 파일은 기기에 보관하세요.",
+    },
+  },
   siteContent: {
     recipeWhen: "언제",
     howOften: "빈도",
@@ -123,9 +972,10 @@ const koKR = {
     translationViewOriginal: "영어 원문 보기",
   },
   search: {
-    dialogLabel: "문서 검색",
-    placeholder: "문서 검색...",
-    empty: "입력해서 모든 문서를 검색하세요",
+    dialogLabel: "검색",
+    placeholder: "검색…",
+    empty: "앱, 모드 및 문서 검색",
+    loading: "문서 검색 중…",
     toggleChatSidebar: "채팅 사이드바 전환",
     loadError: "검색을 불러오지 못했습니다. 다시 시도해 주세요.",
     retry: "다시 시도",
@@ -575,11 +1425,12 @@ const koKR = {
       body: "에이전트와 UI가 동일한 기능을 공유합니다. 원하는 LLM을 사용해 어디에나 배포하세요.",
     },
     footer: {
-      tagline: "에이전틱 애플리케이션 프레임워크.",
+      tagline: "앱이 나에게 맞춰져야 합니다.",
       framework: "프레임워크",
-      ecosystem: "에코시스템",
+      resources: "리소스",
       community: "커뮤니티",
-      legal: "법적 고지",
+      company: "회사",
+      overview: "개요",
       docs: "문서",
       download: "다운로드",
       apps: "앱",
@@ -612,18 +1463,21 @@ const koKR = {
   },
   templatesPage: {
     launchApps: {
-      mail: { name: "메일", description: "이메일을 읽고 정리하고 답장하세요." },
+      mail: {
+        name: "메일",
+        description: "기존 Gmail 받은편지함에서 메일을 읽고 답장하세요.",
+      },
       calendar: {
         name: "캘린더",
-        description: "한 주를 계획하고 회의 일정을 잡으세요.",
+        description: "사용 중인 Google Calendar와 동기화하세요.",
       },
       content: {
         name: "문서",
-        description: "공유 문서를 작성하고 정리하세요.",
+        description: "Notion 워크스페이스의 페이지를 동기화하세요.",
       },
       "team-chat": {
         name: "팀 채팅",
-        description: "채널과 스레드에서 팀 대화를 이어가세요.",
+        description: "팀의 Slack 워크스페이스를 연결하세요.",
       },
       design: {
         name: "디자인",
@@ -659,6 +1513,8 @@ const koKR = {
     customizeOnline: "온라인",
     customizeOnlineBadge: "대기자 명단 등록",
     customizeLocally: "로컬",
+    newerAppNote:
+      "데스크톱 앱에서는 이 템플릿과 별개인 최신 버전의 {{name}}이(가) 열립니다.",
     communityNew: "새 앱",
     communityComingSoon: "곧 공개",
     communityGithubStars: "GitHub 별 {{count}}개",
@@ -1044,7 +1900,7 @@ const koKR = {
           "Agent-Native Calendar는 Google Calendar와 연결되는 무료 오픈 소스 AI 일정 관리 도구입니다. AI 에이전트로 일정을 관리하고 미팅 시간을 찾거나, 예약 링크를 공유해 다른 사람이 나와 일정을 잡게 할 수 있습니다.",
         question2: "어떤 캘린더를 연결할 수 있나요?",
         answer2:
-          "여러 Google 계정을 연결해 일정을 함께 볼 수 있습니다. 새로 만들거나 수정한 일정은 선택한 계정의 기본 캘린더에 기록됩니다. 읽기 전용 ICS나 webcal 피드도 표시할 수 있지만, 이는 Outlook이나 Apple 캘린더와의 양방향 연동이 아닙니다. 공유된 Google 캘린더는 보기 전용이며 예약 가능 시간을 차단하지 않습니다.",
+          "여러 Google 계정을 연결해 일정을 함께 볼 수 있습니다. 새로 만들거나 수정한 일정은 선택한 계정의 기본 캘린더에 기록됩니다. 읽기 전용 ICS나 webcal 피드도 표시할 수 있지만, 이는 Outlook이나 Apple 캘린더와의 양방향 연동이 아닙니다. 공유된 Google 캘린더는 보기 전용입니다.",
         question3: "AI 에이전트가 내 캘린더로 무엇을 할 수 있나요?",
         answer3:
           "AI 에이전트는 일정을 확인하고, 가능한 미팅 시간을 찾고, 일정을 만들거나 변경할 수 있습니다. 시간을 찾아 달라고 요청하면 가용성 규칙과 기존 일정을 확인하고, 접근 가능한 경우 지정한 참석자의 여유/바쁨 정보도 함께 확인합니다. 미팅이 예약되기 전에 제안된 시간을 직접 선택합니다.",
@@ -2229,11 +3085,62 @@ const koKR = {
     },
   },
   downloadPage: {
+    getApp: "{{app}} 받기",
+    alreadyInstalled: "이미 Agent-Native를 설치하셨나요?",
+    makeMod: "나만의 모드 만들기",
+    pickModApp: "모드를 열고 {{app}}에서 ‘모드 만들기’를 선택하세요.",
+    pickMod: "모드를 열고 ‘모드 만들기’를 선택한 다음 지원되는 앱을 고르세요.",
+    describeMod:
+      "에이전트에게 원하는 변경 사항을 설명하고 저장하기 전에 테스트하세요.",
+    openMods: "모드 열기",
+    setupApp: "나만의 {{app}}",
+    setupIntro: "새 기능을 추가하고 작업 방식에 맞게 {{app}} 앱을 꾸며 보세요.",
+    getVia: "Agent-Native로 받기",
+    standard: "기본 버전을 원하시나요?",
+    downloadFrom: "{{host}}에서 다운로드",
+    openListing: "{{app}} 스토어 페이지 열기",
+    backHere: "그런 다음 여기로 돌아오세요.",
+    chooseInstaller: "설치 프로그램 선택",
+    openInstaller: "Agent-Native 설치",
+    continueApp: "{{app}} 앱으로 계속하기",
+    returnHere: "스토어의 {{app}} 페이지에서 받기를 선택해 설치하세요.",
+    openApp: "Agent-Native에서 {{app}} 열기",
+    otherDownloads: "기타 다운로드",
+    chooseMac:
+      "Mac에서 Apple 메뉴를 열고 ‘이 Mac에 관하여’를 선택하면 칩을 확인할 수 있습니다.",
+    downloading: "Agent-Native 다운로드 중",
+    mobileTitle: "컴퓨터에서 계속하기",
+    shareDesktop: "다운로드 링크 공유",
+    emailTitle: "데스크톱용 Agent-Native 다운로드",
+    emailHint: "이메일 주소를 입력하면 컴퓨터용 다운로드 링크를 보내드립니다.",
+    emailSend: "이메일로 링크 받기",
+    emailSent: "받은편지함에서 다운로드 링크를 확인하세요.",
+    emailError: "링크를 보내지 못했습니다. 나중에 다시 시도해 주세요.",
+    emailBusy: "전송 중…",
+    emailLimit: "요청이 너무 많습니다. 잠시 후 다시 시도해 주세요.",
+    emailAddress: "이메일 주소",
+    afterInstall: "설치 후",
+    findApp: "스토어에서 {{app}} 찾기",
+    notAvailable: "사용 불가",
+    cached: "저장된 버전 {{version}}을 표시합니다.",
+    getNotified: "알림 받기",
     title: "Agent-Native 다운로드",
-    body: "회의, 디자인, 프레젠테이션, 데이터, 일정 관리, 이메일 등을 위한 에이전틱 앱을 하나의 데스크톱 앱에서 사용해 보세요.",
+    body: "Apple Silicon이 탑재된 Mac에서 사용할 수 있습니다. 아래에서 Windows 또는 Linux 대기자 명단에 등록하면 출시 시 이메일로 알려드립니다.",
+    bodyWithIntel:
+      "Apple Silicon 또는 Intel이 탑재된 Mac에서 사용할 수 있습니다. 아래에서 Windows 또는 Linux 대기자 명단에 등록하면 출시 시 이메일로 알려드립니다.",
+    bodyWithLinux:
+      "{{mac}}과 Linux에서 사용할 수 있습니다. 아래에서 Windows 대기자 명단에 등록하면 출시 시 이메일로 알려드립니다.",
+    bodyAvailable: "{{platforms}}에서 사용할 수 있습니다.",
+    installWindows:
+      "다운로드한 .exe 파일을 열고 설치 프로그램의 안내를 따르세요.",
+    installLinux:
+      "다운로드한 .AppImage 파일에 chmod +x로 실행 권한을 준 다음 실행하세요.",
+    joined: "대기자 명단에 등록되었습니다. 출시 시 이메일로 알려드립니다.",
     openDesktop: "Agent-Native 열기",
     downloadInstaller: "설치 프로그램 다운로드",
     downloadStarted: "다운로드가 시작되었습니다",
+    installMac:
+      "다운로드한 .dmg 파일을 열고 Agent-Native를 응용 프로그램 폴더로 드래그한 다음 그곳에서 실행하세요.",
     downloadAgain: "작동하지 않았나요? 다시 다운로드해 보세요",
     loadError: "최신 데스크톱 설치 프로그램을 불러올 수 없습니다.",
     mountError:
@@ -2251,8 +3158,19 @@ const koKR = {
     platforms: {
       mac: {
         primary: "Apple Silicon용 다운로드",
+        primaryIntel: "Intel용 다운로드",
         gridPrimary: "Apple Silicon",
         gridAlternative: "Intel",
+      },
+      windows: {
+        primary: "Windows (x64)용 다운로드",
+        primaryArm64: "Windows (arm64)용 다운로드",
+      },
+      linux: {
+        primary: "Linux (x64)용 다운로드",
+        primaryArm64: "Linux (arm64)용 다운로드",
+        gridPrimary: "x64",
+        gridAlternative: "arm64",
       },
     },
   },
@@ -2557,6 +3475,12 @@ const koKR = {
     },
   },
   nav: {
+    modCli: "모드 CLI 및 스킬",
+    modStart: "빠른 시작",
+    modInstall: "앱 복제 및 실행",
+    modStack: "모드 찾기 및 조합",
+    modPublish: "모드 만들기 및 게시",
+    modReference: "CLI 참조",
     overview: "개요",
     coreArchitecture: "핵심 아키텍처",
     dataAuthGovernance: "데이터, 인증, 거버넌스",
@@ -2816,6 +3740,56 @@ const koKR = {
     formsIntegrations: "앱 간 사용",
     docsComponents: "Docs Components",
     formsDevelopers: "개발자 가이드",
+  },
+  desktopHome: {
+    title: "앱이 나에게 {{word}}야 합니다.",
+    word: "맞춰져",
+    intro:
+      "무료 오픈 소스 앱을 설치하고, 나만의 AI 에이전트나 커뮤니티 모드로 바꿔 보세요.",
+    explore: "앱 둘러보기",
+    heroVideo: "스토어와 에이전트 채팅을 나란히 연 Agent-Native Desktop",
+    frictionTitle: "내 스타일로 바꾸고 최신 상태로 유지하세요.",
+    frictionBody:
+      "AI 에이전트가 코드를 수정할 수는 있어도, 설정과 빌드와 업데이트는 여전히 내 몫입니다.",
+    onYourOwn: "혼자 할 때",
+    withAgentNative: "Agent-Native와 함께",
+    routeStart: "오픈 소스 앱",
+    routeEnd: "나만의 앱",
+    clone: "클론",
+    setUp: "설정",
+    edit: "수정",
+    build: "빌드",
+    debug: "디버그",
+    rebuild: "다시 빌드",
+    update: "업데이트",
+    pick: "고르기",
+    prompt: "요청하기",
+    use: "사용하기",
+    appsTitle: "마음껏 맞춤 설정할 수 있는 무료 앱으로 가득한 스토어.",
+    appsBody:
+      "디자인을 스케치하고, 사진을 편집하고, 코드를 작성하거나 웹을 탐색하세요.",
+    subscriptionTitle: "기존 구독을 그대로 사용하세요",
+    subscriptionBody:
+      "ChatGPT 구독으로 Codex를, Claude 구독으로 Claude Code를 사용할 수 있습니다. Agent-Native는 Antigravity, Muse Code, Cursor, OpenCode 등도 지원합니다.",
+    changeTitle: "에이전트에게 변경을 요청하세요",
+    changeBody:
+      "원하는 내용을 일상적인 말로 설명하세요. 에이전트가 앱에서 바로 변경합니다.",
+    changeVideo: "채팅 요청에 따라 에이전트가 {{app}}을 바꾸는 모습",
+    modsTitle: "커뮤니티 모드를 설치하세요",
+    modsBody:
+      "모드는 누군가 만들어 공유한 변경 사항입니다. 클릭 한 번으로 받거나 직접 만든 모드를 공유하세요.",
+    browseMods: "모든 모드 보기",
+    modVideo: "{{app}}에 커뮤니티 모드를 설치하는 모습",
+    agentTitle: "모든 앱에서 하나의 에이전트",
+    agentBody:
+      "에이전트가 한 앱에서 읽고 다른 앱에서 작업합니다. 복사해서 붙여 넣을 필요가 없습니다.",
+    agentVideo: "하나의 에이전트가 한 앱에서 읽고 다른 앱에서 작업하는 모습",
+    pauseFilm: "애니메이션 일시정지",
+    playFilm: "애니메이션 재생",
+    endTitle: "모든 앱을 내 것으로",
+    endBody: "앱을 쓰는 방식은 사람마다 다르니까요.",
+    source: "Agent-Native Desktop은 {{link}}입니다.",
+    sourceLink: "무료 오픈 소스",
   },
 } satisfies PluralLocaleMessages;
 

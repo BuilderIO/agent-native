@@ -75,6 +75,14 @@ npx @agent-native/actions skill`,
 
 `init` names the change but doesn't print the code. Make it in the config file you already have, using your framework's page for the import and exact form (in Next.js, `const nextConfig: NextConfig = {…}` has to become `satisfies NextConfig`). Don't paste a whole config file from these docs over yours: starters keep adapters and options there that the examples leave out, and each framework's page says what to keep.
 
+Claude Code loads project skills from `.claude/skills/`, not `.agents/skills/`, so it won't load this one by itself. Copy it there, and copy it again after `skill --force`:
+
+```bash
+mkdir -p .claude/skills && cp -R .agents/skills/agent-native-actions .claude/skills/
+```
+
+Or name the skill in your prompt ("following the agent-native-actions skill in `.agents/skills`"), and Claude Code reads the file.
+
 ### If the CLI prints nothing {#cli-no-output}
 
 In `@agent-native/actions` 0.1.4, the `actions` command can exit 0 without doing anything when a package manager starts it through a link: `npx` and npm scripts (on macOS and Linux), and pnpm after a lockfile install (a fresh clone, CI, or a deploy). `init`, `--list`, `generate`, `mcp` and every action then print nothing, and scripts read the exit code as success. Calling the exported runner avoids it. Add this file:
@@ -215,7 +223,7 @@ The CLI runs actions in its own process. With an in-memory store, it sees its ow
 pnpm action list-todos --remote http://localhost:3000/api/agent-native/actions --token "$MY_APP_API_KEY"
 ```
 
-pnpm prints each script's command line before it runs, key included, so use `pnpm --silent action` in CI and shared terminals.
+pnpm prints each script's command line before it runs, key included, so use `pnpm --silent action` in CI and shared terminals. Spell it out: pnpm 12's short `-s` still prints the line.
 
 ### HTTP {#call-from-http}
 
@@ -242,6 +250,11 @@ When mounted on a web server, Streamable HTTP MCP is served at `/api/agent-nativ
 claude mcp add --transport http my-app http://localhost:3000/api/agent-native/mcp
 ```
 
+That works until an action checks sign-in. Then a call without a key gets `forbidden`, and that can come early: the skill `init` installs has your coding agent add `actions/context.ts` and an `authorize` check with the first action it writes. Claude Code then needs one of two things:
+
+- **A key**, for any server. Make one for your user (with your own sign-in, see [API keys for your own sign-in](/docs/actions-package-auth-migration#own-session-api-keys); with Better Auth, [API keys](/docs/actions-package-auth-migration#api-keys)) and add it as a header, as below.
+- **The dev user**, on your own machine only. Connect over `stdio` instead (below): it sends no request, so the dev-user branch in [step 4](#add-auth) runs it as `DEV_USER_ID` outside production. Don't let a header-less HTTP request through the same way: dev servers often listen on your network as well as `localhost`.
+
 Once the server requires auth (step 4), add the key as a header: `--header "Authorization: Bearer $MY_APP_API_KEY"`. Don't combine a literal key with `--scope project`, which writes it into `.mcp.json` in plain text. In `.mcp.json`, write `"Authorization": "Bearer ${MY_APP_API_KEY}"` and Claude Code fills it in from your environment. Without the header, Claude Code takes the 401 as a cue to sign in with OAuth, and its error suggests the URL is wrong; the fix is the header.
 
 For local CLI/MCP usage without a web server, connect over `stdio`. It loads your actions the way the CLI does, so the same path-alias rule applies, and with an in-memory store it won't see the dev server's data. If the CLI prints nothing for you, use `"command": "node", "args": ["scripts/actions-cli.mjs", "mcp"]` instead (see [If the CLI prints nothing](#cli-no-output)):
@@ -256,6 +269,8 @@ For local CLI/MCP usage without a web server, connect over `stdio`. It loads you
   }
 }
 ```
+
+Or add it to Claude Code from your project folder with `claude mcp add my-app -- npx @agent-native/actions mcp`. The server reads `.env` and `.env.local` from that folder, so a `DEV_USER_ID` there signs it in as the dev user (see [step 4](#add-auth)).
 
 ### Plain Node / TypeScript {#call-without-framework}
 
@@ -289,15 +304,21 @@ import {
 } from "@agent-native/actions";
 import { getSession } from "../lib/auth";
 
-export async function createContext({ caller, request }: ActionContextInput) {
-  if (caller === "cli") {
+export async function createContext({
+  caller,
+  request,
+  headers,
+}: ActionContextInput) {
+  // The CLI and the stdio MCP server run on your machine and send no request.
+  if (!request && (caller === "cli" || caller === "mcp")) {
     const devUserId =
       process.env.NODE_ENV !== "production"
         ? process.env.DEV_USER_ID
         : undefined;
     return { caller, user: devUserId ? { id: devUserId } : null };
   }
-  const session = request ? await getSession(request) : null;
+  // Browsers, Server Components and form actions send your session cookie.
+  const session = await getSession(headers);
   return { caller, user: session?.user ?? null };
 }
 
@@ -305,7 +326,7 @@ export type AppContext = Awaited<ReturnType<typeof createContext>>;
 export const defineAppAction = createActionBuilder<AppContext>();
 ```
 
-Then define every action with `defineAppAction` instead of `defineAction`, and give each one a check. An action left on plain `defineAction` makes the typed hooks lose their types.
+Then define every action with `defineAppAction` instead of `defineAction`, and give each one a check. An action left on plain `defineAction` makes the typed hooks lose their types, and it can fail the type check of `.generated/actions.ts` with `Property 'user' is missing in type 'DefaultActionContext'`. The usual one left over is `actions/hello.ts`, which `init` writes with `defineAction`: move it to `defineAppAction` or delete it. Don't make `user` optional to quiet the error.
 
 ```ts
 // actions/list-todos.ts
@@ -317,7 +338,9 @@ export default defineAppAction({
 });
 ```
 
-The check runs for every caller: HTTP, MCP, the CLI, Server Components and form actions. The local CLI and the stdio MCP server call actions with no request, so a check that reads cookies or headers turns them away; use `--remote` with `--token`, or let `caller === "cli"` through as a dev user as above.
+The check runs for every caller: HTTP, MCP, the CLI, Server Components and form actions. Server Components and form actions have no `request`, only `headers`, so read the session from `headers`. The local CLI and the stdio MCP server call actions with no request and no headers, so a check that reads cookies turns them away; use `--remote` with `--token`, or let them through as a dev user as above.
+
+To set the dev user, put `DEV_USER_ID=<a user id>` in `.env.local` (or `.env`). The CLI and `npx @agent-native/actions mcp` read both files from the folder they run in, and a value already set in your shell wins, so `DEV_USER_ID=<another id> pnpm action …` runs one command as someone else. The `NODE_ENV` check keeps the dev user out of production.
 
 Then require a key for MCP. Pass `authenticate` as the second argument of the route `init` wrote. In Next.js:
 
@@ -331,7 +354,8 @@ export const { GET, POST, PUT, PATCH, DELETE, OPTIONS } = createNextHandler(
   actions,
   {
     mcp: {
-      authenticate: async (request) => Boolean(await getSession(request)),
+      authenticate: async (request) =>
+        Boolean(await getSession(request.headers)),
     },
   },
 );
@@ -355,7 +379,7 @@ curl -s -o /dev/null -w "%{http_code}\n" -X POST -H "Content-Type: application/j
   https://your-app.example.com/api/agent-native/mcp
 ```
 
-For Claude Code and scripts, your auth needs to accept an API key in an `Authorization: Bearer` header as well as the browser's session. [Auth & Migration](/docs/actions-package-auth-migration) has recipes for Clerk, Better Auth and Supabase, including a Better Auth setup that does both.
+For Claude Code and scripts, your auth needs to accept an API key in an `Authorization: Bearer` header as well as the browser's session, and `authenticate` above accepts only a session. [Auth & Migration](/docs/actions-package-auth-migration) has recipes for Clerk, Better Auth and Supabase, a Better Auth setup that does both, and [API keys for your own sign-in](/docs/actions-package-auth-migration#own-session-api-keys) for an app with its own session.
 
 ## Next Steps
 

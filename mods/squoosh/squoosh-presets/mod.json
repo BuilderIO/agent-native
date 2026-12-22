@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "squoosh-presets",
+  "app": "squoosh",
+  "title": "Compression recipes",
+  "description": "Pick a recipe for web images, avatars or social posts, then fine-tune the quality.",
+  "summary": "Pick a recipe for web images, avatars or social posts, then fine-tune the quality.",
+  "base": "e8d35e0fb66eb16eff6fe8fc773eabcbb7128de3",
+  "version": 2,
+  "defaultOn": false,
+  "icon": "assets/icon.svg",
+  "promoTile": "assets/preview-1.webp",
+  "screenshots": ["assets/preview-1.webp", "assets/preview-2.webp"],
+  "author": "Agent Native",
+  "kind": "source",
+  "metadata": {
+    "intent": "Add a recipe selector to each Compress header. Apply format, quality and palette settings together, keep resize settings and show Custom after manual edits."
+  }
+}

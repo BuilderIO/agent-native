@@ -15,6 +15,14 @@ interface LaunchDarklyClient {
     context: LaunchDarklyContext,
     fallback: boolean,
   ): Promise<boolean>;
+  boolVariationDetail(
+    flagKey: string,
+    context: LaunchDarklyContext,
+    fallback: boolean,
+  ): Promise<{
+    value: boolean;
+    reason?: { kind: string; errorKind?: string };
+  }>;
   allFlagsState(
     context: LaunchDarklyContext,
   ):

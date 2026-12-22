@@ -1544,6 +1544,7 @@ export function ResourcesPanel({
   const updateResource = useUpdateResource();
   const deleteResource = useDeleteResource({
     trashSkill: trashRemovedSkills === true,
+    skillFolder: settingsGroups !== undefined,
   });
   const exportResourcePack = useExportResourcePack();
   const importResourcePack = useImportResourcePack();

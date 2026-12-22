@@ -27,7 +27,7 @@ import {
   setResponseStatus,
   getMethod,
 } from "h3";
-import type { EventHandler as H3EventHandler } from "h3";
+import type { H3Event, EventHandler as H3EventHandler } from "h3";
 
 import { parseA2AAgentActivityPart } from "../a2a/activity.js";
 import "../authorization/check-action.js";
@@ -101,6 +101,11 @@ import {
 } from "../credentials/index.js";
 import { getDbExec, isTransientDatabaseError } from "../db/client.js";
 import { retainRequestDbPoolScope } from "../db/request-pool-context.js";
+import {
+  readDatabaseRequestTelemetry,
+  takeDatabaseCallSites,
+  trackDatabaseCallSites,
+} from "../db/request-telemetry.js";
 import { extensionIdFromPathname } from "../extensions/path.js";
 import {
   describeAttachmentBytesVerdict,
@@ -189,6 +194,7 @@ import { finalizeClaimedAgentChatProcessRunFailure } from "../server/agent-chat/
 import {
   COMPACT_PROMPT_RESOURCES_TOTAL_MAX_CHARS,
   preloadJevContextWithStatus,
+  startPromptAppDiscovery,
   type JevPromptContextCandidate,
 } from "../server/agent-chat/prompt-resources.js";
 import {
@@ -262,6 +268,7 @@ import {
   stripInlineBytes,
   stripInlineDataUrls,
 } from "../shared/inline-bytes.js";
+import { shouldOmitChatEventFromHistory } from "../shared/private-snapshot.js";
 import {
   isGPTReasoningModel,
   isReasoningEffort,
@@ -413,7 +420,6 @@ import {
   buildRecentUserRequestContext,
   buildJevRequestContext,
   buildWorkspaceAppRequestContext,
-  preloadJevTools,
 } from "./jev-tool-prefetch.js";
 import {
   type AgentLoopSettings,
@@ -460,6 +466,10 @@ import {
 } from "./processors.js";
 import { applyUncheckedDefaultModelReplacement } from "./provider-model-selection.js";
 import {
+  readThreadAtTurnStart,
+  resolveEditableThreadAtTurnStart,
+} from "./run-context.js";
+import {
   IncompleteAgentRunError,
   incompleteAgentRunFailure,
   PRIVATE_HISTORY_UNRECOVERABLE_ERROR_CODE,
@@ -483,7 +493,7 @@ import {
   abortTurnDurably,
   getSlotHoldingRunId,
   tryClaimRunSlot,
-  isHostedRuntime,
+  isShortRequestWallRuntime,
   resolveRunSoftTimeoutMs,
   resolveRunToolTimeoutCeilingMs,
   carriesAssistantText,
@@ -1573,7 +1583,7 @@ function createHistoryPrivacySender(
         actions[actionName]?.persistInChatHistory === false);
     if (privateAction) privacyState.private = true;
     return send(
-      privacyState.private || privateAction
+      shouldOmitChatEventFromHistory(event, privacyState.private)
         ? { ...event, omitFromPersistedHistory: true }
         : event,
     );
@@ -1583,6 +1593,21 @@ function createHistoryPrivacySender(
     privacyState.private = true;
   };
   return sendWithPrivacy;
+}
+
+function assistantTextEvent(
+  text: string,
+  omitFromPersistedHistory: boolean,
+): AgentChatEvent {
+  return {
+    type: "text",
+    text,
+    ...(omitFromPersistedHistory ? { omitFromPersistedHistory: true } : {}),
+  };
+}
+
+function sendTurnNotice(send: HistoryPrivacySender, text: string) {
+  return send(assistantTextEvent(text, send.isPrivateTurn()));
 }
 
 function isPrivateContinuation(messages: EngineMessage[]): boolean {
@@ -2351,15 +2376,25 @@ export interface ProductionAgentOptions {
     requestedTurnId?: string;
     internalContinuation: boolean;
   }) => Record<string, ActionEntry> | Promise<Record<string, ActionEntry>>;
+  /**
+   * Start the slow part of `resolveAdditionalActions` (connecting MCP
+   * servers) before `prepareRequest`, so the two overlap.
+   */
+  prewarmAdditionalActions?: (details: {
+    ownerEmail: string;
+    orgId: string | null;
+  }) => void;
   systemPrompt: string | ((event: any) => string | Promise<string>);
-  apiKey?: string;
+  apiKey?: string | undefined;
   engine?:
     | AgentEngine
     | string
     | { name: string; config: Record<string, unknown> };
-  model?: string;
-  appId?: string;
-  hostedHarnessConfig?: AgentNativeHarnessSetting;
+  model?: string | undefined;
+  appId?: string | undefined;
+  /** Whether the prompt lists reachable workspace apps; discovery then starts with the run. */
+  workspaceAppDiscovery?: boolean;
+  hostedHarnessConfig?: AgentNativeHarnessSetting | undefined;
   reasoningEffort?: ReasoningEffort;
   providerOptions?: EngineMessage extends never ? never : any;
   onRunComplete?: (
@@ -2400,28 +2435,30 @@ export interface ProductionAgentOptions {
     retryContext: RefusedTurnRetryContext;
     failure: { code: string; message: string };
   }) => Promise<void>;
-  prepareRequest?: (details: {
-    event: any;
-    ownerEmail: string | null;
-    message: string;
-    displayMessage?: string;
-    attachments: AgentChatAttachment[];
-    structuredHistory?: AgentChatStructuredMessage[];
-    references: AgentChatReference[];
-    threadId?: string;
-    requestContext: string;
-    contextPrefetchDeadlineAt: number;
-    internalContinuation?: boolean;
-    dispatchToBackground: boolean;
-    isBackgroundWorker?: boolean;
-    mode: AgentExecutionMode;
-  }) => void | PreparedAgentRequest | Promise<void | PreparedAgentRequest>;
+  prepareRequest?:
+    | undefined
+    | ((details: {
+        event: unknown;
+        ownerEmail: string | null;
+        message: string;
+        displayMessage?: string;
+        attachments: AgentChatAttachment[];
+        structuredHistory?: AgentChatStructuredMessage[];
+        references: AgentChatReference[];
+        threadId?: string;
+        requestContext: string;
+        contextPrefetchDeadlineAt: number;
+        internalContinuation?: boolean;
+        dispatchToBackground: boolean;
+        isBackgroundWorker?: boolean;
+        mode: AgentExecutionMode;
+      }) => void | PreparedAgentRequest | Promise<void | PreparedAgentRequest>);
   resolveActionSurface?: (
     details: AgentActionSurfaceDetails,
   ) => AgentActionSurfaceResolution | Promise<AgentActionSurfaceResolution>;
-  runSoftTimeoutMs?: number;
-  runNoProgressTimeoutMs?: number;
-  durableBackgroundRuns?: boolean;
+  runSoftTimeoutMs?: number | undefined;
+  runNoProgressTimeoutMs?: number | undefined;
+  durableBackgroundRuns?: boolean | undefined;
   onRunStart?: (
     send: (event: AgentChatEvent) => void,
     threadId: string,
@@ -2438,8 +2475,10 @@ export interface ProductionAgentOptions {
     model: string,
     reasoningEffort: ReasoningEffort | undefined,
   ) => void;
-  resolveOwnerEmail?: (event: any) => string | Promise<string>;
-  finalResponseGuard?: AgentLoopFinalResponseGuard;
+  resolveOwnerEmail?:
+    | ((event: H3Event) => string | Promise<string>)
+    | undefined;
+  finalResponseGuard?: AgentLoopFinalResponseGuard | undefined;
   skipFilesContext?: boolean;
   jevContextCompact?: boolean;
   /**
@@ -2564,8 +2603,8 @@ const VISIBLE_RETRY_THRESHOLD_MS = 10_000;
 /**
  * FIX 2 (durable-background incident): tighter no-progress deadline for ONLY
  * the FIRST engine-stream event of a model call, and ONLY on the clamped
- * HOSTED foreground runtime — `isHostedRuntime()` (run-manager.ts, the same
- * predicate that selects the 40s soft budget) AND NOT proven to be running
+ * HOSTED foreground runtime — `isShortRequestWallRuntime()` (run-manager.ts,
+ * the same predicate that selects the 40s soft budget) AND NOT proven to be running
  * inside a Netlify background function (`isInBackgroundFunctionRuntime`). A
  * hung first model event previously rode the full
  * `MODEL_STREAM_NO_PROGRESS_TIMEOUT_MS` (90s) before the in-loop watchdog
@@ -2581,11 +2620,11 @@ const VISIBLE_RETRY_THRESHOLD_MS = 10_000;
  *
  * ORDERING INVARIANT (each bound must stay strictly smaller than the next —
  * do not change one without re-checking the others). This cap exists ONLY
- * where the 40s ceiling exists: off hosted runtimes (local dev, self-hosted
- * long-lived Node) `resolveRunSoftTimeoutMs` resolves to 0 (no soft-timeout
- * regime, no platform wall), a genuinely slow first token — large local
- * contexts, slow local providers — is legitimate, and the full 90s window
- * applies unchanged:
+ * where the 40s ceiling exists. Off hosted runtimes (local dev, self-hosted
+ * long-lived Node) and on streaming hosts (Cloud Run, Fly, Render) there is
+ * no ~40s platform wall, a genuinely slow first token — large contexts, slow
+ * providers, long extended thinking — is legitimate, and no first-event cap
+ * applies. Where it does apply:
  *   FOREGROUND_FIRST_MODEL_EVENT_TIMEOUT_MS (25s, here)
  * < HOSTED_SOFT_TIMEOUT_CEILING_MS           (40s, run-manager.ts)
  * < MODEL_STREAM_NO_PROGRESS_TIMEOUT_MS      (90s, above)
@@ -8834,7 +8873,7 @@ async function runAgentLoopInternal(opts: {
       stop.errorCode === "needs-approval" ||
       stop.errorCode === "awaiting-user-input"
     ) {
-      send({ type: "text", text: stop.transcriptMessage ?? stop.message });
+      void sendTurnNotice(send, stop.transcriptMessage ?? stop.message);
       return;
     }
     send({
@@ -8858,10 +8897,7 @@ async function runAgentLoopInternal(opts: {
         ? { type: "clear", allText: true }
         : { type: "clear" },
     );
-    await send({
-      type: "text",
-      text: `${keptDraft.prefix}\n\n${keptDraft.draft}`,
-    });
+    await sendTurnNotice(send, `${keptDraft.prefix}\n\n${keptDraft.draft}`);
     reportOutcome({
       state: "failed",
       code: failure.errorCode ?? "engine_error",
@@ -9148,7 +9184,7 @@ async function runAgentLoopInternal(opts: {
         let lastModelStreamProgressAt = Date.now();
         let hasReceivedFirstEngineEvent = false;
         const isClampedForegroundRuntimeForThisCall =
-          isHostedRuntime() && !isInBackgroundFunctionRuntime();
+          isShortRequestWallRuntime() && !isInBackgroundFunctionRuntime();
         const sendToolInputActivity = (
           toolName: string | undefined,
           toolInputId?: string,
@@ -9570,7 +9606,7 @@ async function runAgentLoopInternal(opts: {
     if (terminalStopReason === "refusal") {
       if (completingFollowUpSuggestions) break;
       if (streamedAssistantText) await send({ type: "clear" });
-      await send({ type: "text", text: MODEL_REFUSAL_MESSAGE });
+      await sendTurnNotice(send, MODEL_REFUSAL_MESSAGE);
       messages.push({
         role: "assistant",
         content: [{ type: "text", text: MODEL_REFUSAL_MESSAGE }],
@@ -9769,11 +9805,24 @@ async function runAgentLoopInternal(opts: {
       };
     });
 
-    if (loopBreakerCloseout && toolCallParts.length > 0) {
-      const finalText = collectTextParts(assistantContentForHistory);
-      if (!streamedAssistantText && finalText) {
-        send({ type: "text", text: finalText });
+    const flushUnstreamedAssistantText = () => {
+      if (streamedAssistantText) return;
+      const text = collectTextParts(assistantContent);
+      if (text) {
+        void send(
+          assistantTextEvent(
+            text,
+            assistantContent.some(
+              (part) =>
+                part.type === "text" && part.omitFromPersistedHistory === true,
+            ),
+          ),
+        );
       }
+    };
+
+    if (loopBreakerCloseout && toolCallParts.length > 0) {
+      flushUnstreamedAssistantText();
       loopBreakerStopped = true;
       break;
     }
@@ -9809,12 +9858,6 @@ async function runAgentLoopInternal(opts: {
         failFollowUpCompletion("invalid_or_missing");
       break;
     }
-
-    const flushUnstreamedAssistantText = () => {
-      if (streamedAssistantText) return;
-      const text = collectTextParts(assistantContentForHistory);
-      if (text) send({ type: "text", text });
-    };
 
     if (toolCallParts.length === 0) {
       await deferSteeredMessagesPastFinalResponse();
@@ -10060,15 +10103,14 @@ async function runAgentLoopInternal(opts: {
           ? finalGuardKeptDraft.current
           : undefined;
         finalGuardKeptDraft.current = undefined;
-        send({
-          type: "text",
-          text:
-            exhaustedDraftPrefix && finalResponseDraftText.trim()
-              ? `${exhaustedDraftPrefix}\n\n${finalResponseDraftText}`
-              : keptDraft
-                ? `${keptDraft.prefix}\n\n${keptDraft.draft}`
-                : (fallbackMessage ?? retryMessage),
-        });
+        void sendTurnNotice(
+          send,
+          exhaustedDraftPrefix && finalResponseDraftText.trim()
+            ? `${exhaustedDraftPrefix}\n\n${finalResponseDraftText}`
+            : keptDraft
+              ? `${keptDraft.prefix}\n\n${keptDraft.draft}`
+              : (fallbackMessage ?? retryMessage),
+        );
       } else {
         finalGuardKeptDraft.current = undefined;
         flushUnstreamedAssistantText();
@@ -10916,13 +10958,12 @@ async function runAgentLoopInternal(opts: {
           const waitingMessage = `Waiting for your approval to run ${toolCall.name}.`;
           if (!sentApprovalTranscriptTexts.has(waitingMessage)) {
             sentApprovalTranscriptTexts.add(waitingMessage);
-            await send({
-              type: "text",
-              text:
-                opts.hasVisibleTurnText?.() || attemptHasText()
-                  ? `\n\n${waitingMessage}`
-                  : waitingMessage,
-            });
+            await sendTurnNotice(
+              send,
+              opts.hasVisibleTurnText?.() || attemptHasText()
+                ? `\n\n${waitingMessage}`
+                : waitingMessage,
+            );
           }
           await send({
             type: "tool_start",
@@ -12796,7 +12837,7 @@ async function runAgentLoopInternal(opts: {
       const stop = requestedActionStop as TerminalActionStop;
       if (isLoopBreakerStop(stop)) {
         if (!hasActionStopTranscript())
-          await send({ type: "text", text: `${stop.message}\n\n` });
+          await sendTurnNotice(send, `${stop.message}\n\n`);
         loopBreakerCloseout = stop;
         messages.push({
           role: "user",
@@ -13327,10 +13368,10 @@ export async function runAgentLoopWithMainChatInternalContinuations(
               : { type: "clear" },
           );
           await send(keptGuardDraftRecordEvent(failure));
-          await send({
-            type: "text",
-            text: `${keptDraft.prefix}\n\n${keptDraft.draft}`,
-          });
+          await sendTurnNotice(
+            send,
+            `${keptDraft.prefix}\n\n${keptDraft.draft}`,
+          );
           if (!isSilentAfterKeptDraft(err)) throw err;
           await send({ type: "done" });
           try {
@@ -13424,14 +13465,14 @@ export async function runAgentLoopWithMainChatInternalContinuations(
       if (event.type !== "tool_done") continue;
       (event.isError === true ? failedTools : completedTools).push(event.tool);
     }
-    await send({
-      type: "text",
-      text: stoppedRunSummary({
+    await sendTurnNotice(
+      send,
+      stoppedRunSummary({
         completedTools,
         failedTools,
         reason: failure.message,
       }),
-    });
+    );
     throw new IncompleteAgentRunError(failure, usage);
   }
   return usage;
@@ -15153,9 +15194,17 @@ export function createProductionAgentHandler(
       ? snapshotAgentRunTrackingSource()
       : undefined;
     const setupT0 = Date.now();
+    trackDatabaseCallSites();
     const setupMarks: Record<string, number> = {};
+    const setupDb: string[] = [];
     const setupMark = (k: string) => {
       setupMarks[k] = Date.now() - setupT0;
+      const db = readDatabaseRequestTelemetry();
+      if (db) {
+        setupDb.push(
+          `${k}=q${db.queryCount}/${Math.round(db.operationWallMs)}ms`,
+        );
+      }
     };
     if (getMethod(event) !== "POST") {
       setResponseStatus(event, 405);
@@ -15676,13 +15725,10 @@ export function createProductionAgentHandler(
           retryable: true,
         };
       }
-      const { resolveThreadAccess } = await import("../chat-threads/store.js");
-      const historyOrgId = getRequestOrgId();
-      const accessibleThread = await resolveThreadAccess(
+      const accessibleThread = await resolveEditableThreadAtTurnStart(
         ownerEmail,
         threadId,
-        "editor",
-        historyOrgId ? { orgId: historyOrgId } : {},
+        getRequestOrgId(),
       );
       if (!accessibleThread) {
         setResponseStatus(event, 404);
@@ -15901,13 +15947,10 @@ export function createProductionAgentHandler(
         return null;
       }
 
-      const { resolveThreadAccess } = await import("../chat-threads/store.js");
-      const historyOrgId = getRequestOrgId();
-      const accessibleThread = await resolveThreadAccess(
+      const accessibleThread = await resolveEditableThreadAtTurnStart(
         ownerEmail,
         threadId,
-        "editor",
-        historyOrgId ? { orgId: historyOrgId } : {},
+        getRequestOrgId(),
       );
       if (!accessibleThread) {
         setResponseStatus(event, 404);
@@ -16601,6 +16644,23 @@ export function createProductionAgentHandler(
       },
     );
     let contextPrefetchDeadlineAt = Date.now() + 1_300;
+    const prefetchRunContext = ensureRequestRunContext();
+    if (prefetchRunContext) {
+      prefetchRunContext.contextPrefetchDeadlineAt = contextPrefetchDeadlineAt;
+    }
+    if (options.workspaceAppDiscovery) {
+      startPromptAppDiscovery(options.appId, ownerEmail ?? undefined);
+    }
+    if (
+      options.prewarmAdditionalActions &&
+      ownerEmail &&
+      getRequestContext()?.agentRunAnonymous !== true
+    ) {
+      options.prewarmAdditionalActions({
+        ownerEmail,
+        orgId: getRequestOrgId() ?? null,
+      });
+    }
     const preparedRequest = await options.prepareRequest?.({
       event,
       ownerEmail,
@@ -16619,6 +16679,7 @@ export function createProductionAgentHandler(
       isBackgroundWorker,
       mode: requestMode,
     });
+    setupMark("prepareReq");
     let jevPromptCandidates: JevPromptContextCandidate[] = [];
     let jevFallbackCandidateIds: string[] = [];
     const preparedReferenceStatus = readReportedContextStatus(preparedRequest);
@@ -16767,6 +16828,7 @@ export function createProductionAgentHandler(
                 : {}),
               availableActionNames: Object.keys(availableRequestActions),
             });
+      setupMark("actionSurface");
       const normalizedSurface = normalizeAgentActionSurfaceResolution(surface);
       shouldFilterInitialRequestTools =
         normalizedSurface.mode === "default" || !normalizedSurface.actionScope;
@@ -16941,6 +17003,7 @@ export function createProductionAgentHandler(
       appId: options.appId,
       credentialIdentity,
     });
+    setupMark("engine");
     if (isAnStudioChatEngine(engine) && ownerEmail) {
       await getAnStudioChatHooks()?.assertWithinLimits({
         email: ownerEmail,
@@ -16983,6 +17046,7 @@ export function createProductionAgentHandler(
     if (engine.name === "builder") {
       await ensureBuilderModelKnown(modelSelection.model);
     }
+    setupMark("model");
     const model = normalizeModelForEngine(engine, modelSelection.model);
     let effectiveModel = model;
     let modelSelectionSource: AgentModelSelectionSource | "experiment" =
@@ -17283,6 +17347,10 @@ export function createProductionAgentHandler(
         return dispatchResult.earlyResponse;
       }
       contextPrefetchDeadlineAt = Date.now() + 1_300;
+      if (prefetchRunContext) {
+        prefetchRunContext.contextPrefetchDeadlineAt =
+          contextPrefetchDeadlineAt;
+      }
     }
 
     attachmentHydrationBudget ??= createOwnedAttachmentHydrationBudget();
@@ -17860,7 +17928,7 @@ export function createProductionAgentHandler(
           options.initialToolNames,
         )
       : availableRequestTools;
-    const curatedRequestTools =
+    const requestTools =
       requestMode === "plan"
         ? preloadPlanModeEngineTools({
             request: requestMessage,
@@ -17878,41 +17946,26 @@ export function createProductionAgentHandler(
     const effectiveDispatchToBackground = backgroundDispatchAttempted
       ? false
       : dispatchToBackground;
-    const [requestTools, jevPreload] = await Promise.all([
-      preloadJevTools({
-        request: jevRequestContext,
-        skip: Boolean(internalContinuation || effectiveDispatchToBackground),
-        deadlineAt: contextPrefetchDeadlineAt,
-        apiKey: jevContextCredentials.apiKey,
-        personalApiKey: jevContextCredentials.personalApiKey,
-        directApiKey: jevContextCredentials.directApiKey,
-        builderAuth: jevContextCredentials.builderAuth,
-        registry: requestActions,
-        initialTools: curatedRequestTools,
-        availableTools: availableRequestTools,
-        readOnlyOnly: requestMode === "plan",
-      }),
-      preloadJevContextWithStatus({
-        request: jevRequestContext,
-        appRequest: workspaceAppRequest,
-        appId: options.appId,
-        selfAppId: options.appId,
-        workspaceAppsEnabled: Boolean(requestActions["call-agent"]),
-        owner: ownerEmail ?? undefined,
-        orgId: getRequestOrgId() ?? null,
-        apiKey: jevContextCredentials.apiKey,
-        personalApiKey: jevContextCredentials.personalApiKey,
-        directApiKey: jevContextCredentials.directApiKey,
-        builderAuth: jevContextCredentials.builderAuth,
-        compact: options.jevContextCompact,
-        maxChars: jevContextMaxChars,
-        contextPrefetchDeadlineAt,
-        dispatchToBackground: effectiveDispatchToBackground,
-        internalContinuation: Boolean(internalContinuation),
-        candidates: jevPromptCandidates,
-        fallbackCandidateIds: jevFallbackCandidateIds,
-      }),
-    ]);
+    const jevPreload = await preloadJevContextWithStatus({
+      request: jevRequestContext,
+      appRequest: workspaceAppRequest,
+      appId: options.appId,
+      selfAppId: options.appId,
+      workspaceAppsEnabled: Boolean(requestActions["call-agent"]),
+      owner: ownerEmail ?? undefined,
+      orgId: getRequestOrgId() ?? null,
+      apiKey: jevContextCredentials.apiKey,
+      personalApiKey: jevContextCredentials.personalApiKey,
+      directApiKey: jevContextCredentials.directApiKey,
+      builderAuth: jevContextCredentials.builderAuth,
+      compact: options.jevContextCompact,
+      maxChars: jevContextMaxChars,
+      contextPrefetchDeadlineAt,
+      dispatchToBackground: effectiveDispatchToBackground,
+      internalContinuation: Boolean(internalContinuation),
+      candidates: jevPromptCandidates,
+      fallbackCandidateIds: jevFallbackCandidateIds,
+    });
     const jevContext = jevPreload.context;
     if (jevContext) systemPrompt = `${systemPrompt}\n\n${jevContext}`;
     if (jevPreload.relevantAppsContext) {
@@ -18391,10 +18444,9 @@ export function createProductionAgentHandler(
       historyMessages.length === 0
     ) {
       try {
-        const { getThread } = await import("../chat-threads/store.js");
         const { recoverThreadHistoryForRequest } =
           await import("./thread-data-builder.js");
-        const threadData = (await getThread(threadId))?.threadData;
+        const threadData = (await readThreadAtTurnStart(threadId))?.threadData;
         const recovered = recoverThreadHistoryForRequest(
           threadData,
           backgroundDispatchAttempted
@@ -18976,12 +19028,19 @@ export function createProductionAgentHandler(
         .map(([k, v]) => `${k}=${v}`)
         .join(" ") +
       ` total=${Date.now() - setupT0}` +
+      (setupDb.length > 0 ? ` db[${setupDb.join(" ")}]` : "") +
       (backgroundRuntimeDetail ? ` ${backgroundRuntimeDetail}` : "") +
       firstRequestPayloadDetail;
     // Only slow setups are logged: the reported delay is seconds, and the
     // marks show which step owns it.
+    const setupCallSites = takeDatabaseCallSites(30);
     if (Date.now() - setupT0 >= 1_000) {
-      console.warn(`[agent-chat] slow run setup runId=${runId} ${setupDetail}`);
+      console.warn(
+        `[agent-chat] slow run setup runId=${runId} ${setupDetail}` +
+          (setupCallSites?.length
+            ? ` db_callers[${setupCallSites.join(" ")}]`
+            : ""),
+      );
     }
 
     const isSynchronousSelfChainContinuation =
@@ -19138,7 +19197,12 @@ export function createProductionAgentHandler(
           return;
         }
 
-        await setRunModel(runId, effectiveModel);
+        await setRunModel(runId, effectiveModel, {
+          stage: isBackgroundWorker
+            ? RUN_DIAG_STAGE.workerStarted
+            : RUN_DIAG_STAGE.setupTimings,
+          detail: setupDetail,
+        });
         await rawSend({
           type: "rich_event",
           event: {
@@ -19153,22 +19217,6 @@ export function createProductionAgentHandler(
           id: `agentkit:internal:${runId}:starting-agent`,
           label: "Starting agent",
         });
-
-        if (isBackgroundWorker) {
-          await recordRunDiagnostic(
-            runId,
-            RUN_DIAG_STAGE.workerStarted,
-            setupDetail,
-          ).catch(() => {});
-        } else {
-          void retainRequestDbPoolScope(
-            recordRunDiagnostic(
-              runId,
-              RUN_DIAG_STAGE.setupTimings,
-              setupDetail,
-            ).catch(() => {}),
-          ).catch(() => {});
-        }
 
         if (options.onRunStart) {
           await options.onRunStart(

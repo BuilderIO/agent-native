@@ -4,6 +4,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 
 import {
   acknowledgePendingTextInsert,
+  adoptPendingTextCapture,
   armPendingTextCapture,
   beginPendingTextDelivery,
   beginTextEditForOwner,
@@ -16,6 +17,7 @@ import {
   isPendingTextWriteInFlight,
   onPendingTextCaptureCancel,
   peekPendingTextCapture,
+  pendingTextCaptureSettled,
   registerPendingTextHostCommit,
   registerTextEditOwner,
   releasePendingTextCapture,
@@ -65,6 +67,71 @@ describe("pending text capture", () => {
       afterPointerGesture: true,
     });
     expect(takePendingTextCapture("board", "text-1")).toBe("Bee");
+  });
+
+  it("adopting a request-time capture preserves keystrokes typed before creation completes", () => {
+    const early = armPendingTextCapture({ owner: "board" });
+    type("Sta");
+
+    const adopted = adoptPendingTextCapture("board", "text-early");
+    expect(adopted).not.toBeNull();
+    if (!adopted) return;
+    adopted.bind("text-early");
+    beginTextEditForOwner("board", "text-early", {
+      afterPointerGesture: true,
+    });
+
+    const begun = vi.fn(() => true);
+    register("board", begun);
+
+    expect(begun).toHaveBeenCalledExactlyOnceWith("text-early", {
+      afterPointerGesture: true,
+    });
+    expect(takePendingTextCapture("board", "text-early")).toBe("Sta");
+    // The superseded early handle shares the adopted token only until the
+    // capture settles; cancelling it afterwards is a no-op for successors.
+    early.cancel();
+    const next = armPendingTextCapture({ owner: "board" });
+    next.bind("text-next");
+    type("B");
+    early.cancel();
+    expect(peekPendingTextCapture("board", "text-next")).toBe("B");
+  });
+
+  it("a cancel that settles before teardown registration still runs the teardown on registration", () => {
+    const capture = armPendingTextCapture({ owner: "board", atRequest: true });
+    capture.bind("text-early-empty");
+    window.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));
+
+    expect(pendingTextCaptureSettled("board", "text-early-empty")).toBe(
+      "canceled",
+    );
+    const teardown = vi.fn();
+    onPendingTextCaptureCancel("board", "text-early-empty", teardown, {
+      kind: "cleanup",
+    });
+    expect(teardown).toHaveBeenCalledExactlyOnceWith();
+  });
+
+  it("a settled commit is reported and no longer adoptable", () => {
+    const capture = armPendingTextCapture({ owner: "board", atRequest: true });
+    capture.bind("text-settled");
+    type("Sta");
+    releasePendingTextCapture("board", "text-settled");
+
+    expect(pendingTextCaptureSettled("board", "text-settled")).toBe("settled");
+    expect(adoptPendingTextCapture("board", "text-settled")).toBeNull();
+    expect(pendingTextCaptureSettled("board", "text-other")).toBeNull();
+  });
+
+  it("adopt returns null for a foreign owner or a mismatched node", () => {
+    const capture = armPendingTextCapture({ owner: "board" });
+    capture.bind("text-1");
+    type("A");
+
+    expect(adoptPendingTextCapture("screen", "text-1")).toBeNull();
+    expect(adoptPendingTextCapture("board", "text-other")).toBeNull();
+    expect(adoptPendingTextCapture("board", "text-1")).not.toBeNull();
   });
 
   it("routes synchronously to an already-mounted owner and never to a foreign one", () => {

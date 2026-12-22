@@ -1,0 +1,71 @@
+diff --git a/packages/desktop-client/src/components/manager/ServerURL.tsx b/packages/desktop-client/src/components/manager/ServerURL.tsx
+index 98f3298..0762408 100644
+--- a/packages/desktop-client/src/components/manager/ServerURL.tsx
++++ b/packages/desktop-client/src/components/manager/ServerURL.tsx
+@@ -5,5 +5,4 @@ import { Text } from '@actual-app/components/text';
+ import { View } from '@actual-app/components/view';
+
+-import { Link } from '#components/common/Link';
+ import { useServerURL } from '#components/ServerContext';
+
+@@ -33,7 +32,4 @@ export function ServerURL() {
+         )}
+       </Text>
+-      <Link variant="internal" to="/config-server" style={{ marginLeft: 15 }}>
+-        {url ? <Trans>Change</Trans> : <Trans>Set up sync</Trans>}
+-      </Link>
+     </View>
+   );
+diff --git a/packages/desktop-client/src/components/manager/WelcomeScreen.tsx b/packages/desktop-client/src/components/manager/WelcomeScreen.tsx
+index 31a1e42..7846ded 100644
+--- a/packages/desktop-client/src/components/manager/WelcomeScreen.tsx
++++ b/packages/desktop-client/src/components/manager/WelcomeScreen.tsx
+@@ -14,6 +14,4 @@ import { css, keyframes } from '@emotion/css';
+ import { createBudget } from '#budgetfiles/budgetfilesSlice';
+ import { Link } from '#components/common/Link';
+-import { useServerURL } from '#components/ServerContext';
+-import { useNavigate } from '#hooks/useNavigate';
+ import { useReducedMotion } from '#hooks/useReducedMotion';
+ import { pushModal } from '#modals/modalsSlice';
+@@ -37,6 +35,4 @@ function entrance(delay: number) {
+ export function WelcomeScreen() {
+   const dispatch = useDispatch();
+-  const navigate = useNavigate();
+-  const serverURL = useServerURL();
+   const { isNarrowWidth } = useResponsive();
+   const isReducedMotion = useReducedMotion();
+@@ -130,12 +126,4 @@ export function WelcomeScreen() {
+           <Trans>Try the demo</Trans>
+         </Button>
+-        {!serverURL && (
+-          <Button
+-            style={buttonStyle}
+-            onPress={() => navigate('/config-server')}
+-          >
+-            <Trans>Connect to a sync server</Trans>
+-          </Button>
+-        )}
+       </View>
+
+diff --git a/packages/desktop-client/src/news/fetchNewsFeed.ts b/packages/desktop-client/src/news/fetchNewsFeed.ts
+index e9f6fda..c091821 100644
+--- a/packages/desktop-client/src/news/fetchNewsFeed.ts
++++ b/packages/desktop-client/src/news/fetchNewsFeed.ts
+@@ -32,5 +32,5 @@ export async function getNewsFeedUrl(): Promise<string> {
+   }
+
+-  if (import.meta.env.REACT_APP_REVIEW_ID) {
++  if (import.meta.env.REACT_APP_REVIEW_ID || location.hostname === 'actual-budget.invalid') {
+     // `?url` makes Vite emit the file as a static asset and hand back its URL.
+     const { default: bundledUrl } = await import('../data/news.json?url');
+diff --git a/packages/desktop-client/src/util/versions.ts b/packages/desktop-client/src/util/versions.ts
+index 354d508..62301f3 100644
+--- a/packages/desktop-client/src/util/versions.ts
++++ b/packages/desktop-client/src/util/versions.ts
+@@ -57,5 +57,5 @@ export async function getLatestVersion(): Promise<string | 'unknown'> {
+   // The native mobile apps update through the app stores, so a newer GitHub
+   // release is nothing the user can act on. Skip the request entirely.
+-  if (Platform.isNativeMobileApp) {
++  if (Platform.isNativeMobileApp || location.hostname === 'actual-budget.invalid') {
+     return Promise.resolve('unknown');
+   }

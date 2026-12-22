@@ -1,3 +1,5 @@
+import { sendToAgentChatAndConfirm } from "@agent-native/core/client/agent-chat";
+import { useHostChat } from "@agent-native/core/client/host-chat";
 import { useT } from "@agent-native/core/client/i18n";
 import { preparePromptComposerAgentHandoff } from "@agent-native/toolkit/app/chat";
 import { useSendToAgentChat } from "@agent-native/toolkit/app/chat";
@@ -48,6 +50,7 @@ export function NewDashboardDialog({
   const contextMenuItems = useAnalyticsComposerMenuItems();
   const [open, setOpen] = useState(false);
   const { send, isGenerating } = useSendToAgentChat();
+  const desktopChat = useHostChat() === "desktop";
 
   async function handleSubmit(
     text: string,
@@ -62,6 +65,20 @@ export function NewDashboardDialog({
       options,
       t("composerSources.uploadFailed"),
     );
+    if (desktopChat) {
+      const result = await sendToAgentChatAndConfirm({
+        ...handoff,
+        message: trimmed,
+        context: DASHBOARD_CONTEXT,
+        submit: true,
+        openSidebar: true,
+      });
+      if (!result.delivered) {
+        throw new Error(result.reason ?? "host-unavailable");
+      }
+      setOpen(false);
+      return;
+    }
     send({
       ...handoff,
       references,

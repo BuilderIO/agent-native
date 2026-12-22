@@ -269,7 +269,7 @@ export default defineAction({
       "Google Calendar visibility: default, public, private, or confidential.",
     ),
     autoDeclineMode: autoDeclineModeInput.describe(
-      "For eventType=outOfOffice: decline all conflicting invitations, only new conflicts, or none. Defaults to all conflicts.",
+      "For eventType=outOfOffice: decline all conflicting invitations, only new conflicts, or none. Defaults to declineNone (no auto-decline). Only choose a decline mode after the user has seen the conflicting invitations and explicitly confirmed declining them.",
     ),
     declineMessage: z
       .string()
@@ -344,7 +344,9 @@ export default defineAction({
   needsApproval: ({ sendUpdates, attendees, eventType, autoDeclineMode }) =>
     ((normalizeAttendees(attendees)?.length ?? 0) > 0 &&
       sendUpdates !== "none") ||
-    (eventType === "outOfOffice" && autoDeclineMode !== "declineNone"),
+    (eventType === "outOfOffice" &&
+      autoDeclineMode !== undefined &&
+      autoDeclineMode !== "declineNone"),
   run: async (args, actionContext?: ActionRunContext) => {
     const email = getRequestUserEmail();
     if (!email) throw new Error("no authenticated user");

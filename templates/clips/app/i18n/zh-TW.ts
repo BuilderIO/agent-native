@@ -1211,6 +1211,9 @@ const messages = {
     clear: "清除篩選條件",
   },
   libraryGrid: {
+    addToSpace: "加入空間",
+    addedToSpace: "已將 {{count}} 個項目加入空間",
+    addToSpaceFailed: "無法將 {{count}} 個項目加入空間",
     spaceRoot: "空間根目錄",
     libraryRoot: "資料庫根目錄",
     engagement: "互動",
@@ -1269,6 +1272,8 @@ const messages = {
     titleLabel: "標題",
     combining:
       "正在用 ffmpeg.wasm 合併 — {{progress}}%。大型拼接可能需要一分鐘。",
+    combiningWithoutProgress:
+      "正在用 ffmpeg.wasm 合併。大型拼接可能需要一分鐘。",
     combine: "合併",
   },
   inviteDialog: {
@@ -1428,6 +1433,7 @@ const messages = {
     transcript: "轉錄",
     comment: "評論",
     titleOrDescription: "標題或描述",
+    meaning: "含義相關",
     matchAt: "影片中 {{time}} 處比對",
   },
   organizationSwitcher: {
@@ -1539,6 +1545,7 @@ const messages = {
   spaceDialog: {
     deleteSpace: "刪除空間",
     renameSpace: "重新命名空間",
+    nameTaken: "此組織中已存在同名空間。",
     deleteTitle: "要刪除「{{name}}」嗎？",
     deleteDescription: "這會刪除空間，並將其從所有錄影中移除。此操作無法復原。",
     renamed: "空間已重新命名",
@@ -1676,6 +1683,10 @@ const messages = {
     editLabel: "編輯剪輯標題",
   },
   chapterList: {
+    intro: "開場",
+    copyChapters: "複製章節",
+    loopSelection: "循環播放選取範圍",
+    stopLoop: "停止循環",
     add: "新增章節",
     editLabel: "編輯章節",
     placeholder: "0:00 簡介\n1:30 下一部分",
@@ -2114,6 +2125,7 @@ const messages = {
     flowSavingHistory: "正在儲存至歷史記錄…",
     flowPasted: "已貼上",
     flowCopied: "已複製到剪貼簿",
+    flowAlsoOnClipboard: "也已複製到剪貼簿",
     flowPastedHistoryFailed: "已貼上，但未儲存至歷史記錄",
     flowCopiedHistoryFailed: "已複製，但未儲存至歷史記錄",
     flowHistoryNotSaved: "聽寫未儲存至歷史記錄",

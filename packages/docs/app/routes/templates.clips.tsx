@@ -1,7 +1,8 @@
 import { useT } from "@agent-native/core/client/i18n";
-import { IconArrowUpRight } from "@tabler/icons-react";
+import { Link } from "react-router";
 
 import { firstPartyAppUrl } from "../components/deployment-links";
+import { useDesktopDownloadPath } from "../components/store-site/store-site-flag";
 import { TemplateHero } from "../components/template-landing";
 import { ClipsActOnFeedbackMock } from "../components/template-landing/ClipsActOnFeedbackMock";
 import { ClipsBriefOutputsMock } from "../components/template-landing/ClipsBriefOutputsMock";
@@ -141,6 +142,7 @@ const HERO_WRAPPER_CLASS =
 
 export default function ClipsTemplate() {
   const t = useT();
+  const downloadPath = useDesktopDownloadPath();
 
   return (
     <div className="builder-brand-tokens">
@@ -159,22 +161,20 @@ export default function ClipsTemplate() {
           }
           customizeTemplate={template}
           headingAction={
-            <a
-              href={firstPartyAppUrl("https://clips.agent-native.com")}
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              to={downloadPath}
               className="primary-button"
               style={{ gap: "4px" }}
               onClick={() => {
-                trackEvent("try live demo", {
+                trackEvent("desktop_download_clicked", {
+                  destination: "desktop_download",
                   template: template.slug,
                   location: "landing_page_hero",
                 });
               }}
             >
-              {t("templateLanding.clips.heroCta")}
-              <IconArrowUpRight size={16} />
-            </a>
+              {t("templatesPage.downloadDesktopApp")}
+            </Link>
           }
           description={<p>{t("templateLanding.clips.heroDescription")}</p>}
           descriptionPlacement="below-title"
@@ -371,18 +371,17 @@ export default function ClipsTemplate() {
           </p>
           <Button
             variant="cta"
-            href={firstPartyAppUrl("https://clips.agent-native.com")}
-            target="_blank"
-            rel="noopener noreferrer"
+            href={downloadPath}
             style={{ gap: "3px", fontSize: "12px", textTransform: "uppercase" }}
             onClick={() => {
-              trackEvent("try live demo", {
+              trackEvent("desktop_download_clicked", {
+                destination: "desktop_download",
                 template: template.slug,
                 location: "landing_page_final_cta",
               });
             }}
           >
-            {t("templateLanding.clips.finalCtaButton")}
+            {t("templatesPage.downloadDesktopApp")}
           </Button>
         </GridInner>
       </PageSection>

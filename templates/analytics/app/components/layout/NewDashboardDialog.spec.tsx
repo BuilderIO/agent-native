@@ -9,6 +9,17 @@ const clientMocks = vi.hoisted(() => ({
   send: vi.fn(),
   prompt: "Create a usage dashboard",
   files: [] as File[],
+  sendAndConfirm: vi.fn(),
+  hostChat: null as string | null,
+  submission: null as Promise<void> | void | null,
+}));
+
+vi.mock("@agent-native/core/client/host-chat", () => ({
+  useHostChat: () => clientMocks.hostChat,
+}));
+
+vi.mock("@agent-native/core/client/agent-chat", () => ({
+  sendToAgentChatAndConfirm: clientMocks.sendAndConfirm,
 }));
 
 vi.mock("@agent-native/toolkit/app/chat/composer/index", () => ({
@@ -22,7 +33,7 @@ vi.mock("@agent-native/toolkit/app/chat/composer/index", () => ({
       files: File[],
       references: [],
       options: object,
-    ) => void;
+    ) => Promise<void> | void;
     layoutVariant?: string;
     inlineTextAttachments?: boolean;
   }) => (
@@ -33,7 +44,14 @@ vi.mock("@agent-native/toolkit/app/chat/composer/index", () => ({
       <button
         type="button"
         data-testid="prompt-submit"
-        onClick={() => onSubmit(clientMocks.prompt, clientMocks.files, [], {})}
+        onClick={() => {
+          clientMocks.submission = onSubmit(
+            clientMocks.prompt,
+            clientMocks.files,
+            [],
+            {},
+          );
+        }}
       >
         submit
       </button>
@@ -84,6 +102,8 @@ describe("NewDashboardDialog", () => {
   });
 
   afterEach(() => {
+    clientMocks.hostChat = null;
+    clientMocks.submission = null;
     act(() => root.unmount());
     container.remove();
   });
@@ -159,5 +179,75 @@ describe("NewDashboardDialog", () => {
         .querySelector("[data-layout-variant]")
         ?.getAttribute("data-layout-variant"),
     ).toBe("compact");
+  });
+
+  it("hands the prompt to the Desktop main chat once and opens it", async () => {
+    clientMocks.hostChat = "desktop";
+    clientMocks.sendAndConfirm.mockResolvedValue({
+      tabId: "t",
+      delivered: true,
+    });
+    await act(async () => {
+      root.render(<NewDashboardDialog />);
+    });
+
+    await act(async () => {
+      container
+        .querySelector<HTMLButtonElement>("[data-testid=prompt-submit]")
+        ?.click();
+      await clientMocks.submission;
+    });
+
+    expect(clientMocks.send).not.toHaveBeenCalled();
+    expect(clientMocks.sendAndConfirm).toHaveBeenCalledTimes(1);
+    expect(clientMocks.sendAndConfirm).toHaveBeenCalledWith(
+      expect.objectContaining({
+        message: "Create a usage dashboard",
+        context: expect.stringMatching(
+          /^The user wants to create a new analytics dashboard\. /,
+        ),
+        submit: true,
+        openSidebar: true,
+      }),
+    );
+  });
+
+  it("keeps the typed prompt when Desktop does not take it", async () => {
+    clientMocks.hostChat = "desktop";
+    clientMocks.sendAndConfirm.mockResolvedValue({
+      tabId: "t",
+      delivered: false,
+      reason: "host-unavailable",
+    });
+    await act(async () => {
+      root.render(<NewDashboardDialog />);
+    });
+
+    let failure: unknown;
+    await act(async () => {
+      container
+        .querySelector<HTMLButtonElement>("[data-testid=prompt-submit]")
+        ?.click();
+      failure = await Promise.resolve(clientMocks.submission).catch(
+        (error: unknown) => error,
+      );
+    });
+
+    expect(failure).toBeInstanceOf(Error);
+    expect(clientMocks.send).not.toHaveBeenCalled();
+  });
+
+  it("keeps the MCP app on the existing send path", async () => {
+    clientMocks.hostChat = "mcp-app";
+    await act(async () => {
+      root.render(<NewDashboardDialog />);
+    });
+    await act(async () => {
+      container
+        .querySelector<HTMLButtonElement>("[data-testid=prompt-submit]")
+        ?.click();
+    });
+    expect(clientMocks.sendAndConfirm).not.toHaveBeenCalled();
+    expect(clientMocks.send).toHaveBeenCalledTimes(1);
   });
 });

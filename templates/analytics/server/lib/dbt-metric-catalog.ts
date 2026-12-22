@@ -11,6 +11,7 @@ import { executeProviderApiRequest } from "./provider-api.js";
 import { ANALYTICS_APP_ID } from "./provider-credentials.js";
 
 const CATALOG_TTL_MS = 10 * 60_000;
+const CATALOG_STALE_MS = 60 * 60_000;
 const CATALOG_FETCH_TIMEOUT_MS = 15_000;
 const CATALOG_PAGE_TIMEOUT_MS = 5_000;
 const MAX_CATALOG_PAGES = 10;
@@ -233,15 +234,26 @@ function connectionCatalog(
 ): Promise<FetchedCatalog> {
   const key = `${connectionId}:${environmentId}`;
   const cached = catalogCache.get(key);
-  if (cached && cached.expiresAt > Date.now()) {
+  const now = Date.now();
+  if (cached && cached.expiresAt > now) {
     return Promise.resolve(cached.catalog);
   }
+  // A recently expired catalog answers this chat while one refresh runs:
+  // otherwise the first chat after a quiet spell waits on the fetch and,
+  // past the prefetch budget, goes without metrics at all.
+  const stale =
+    cached && cached.expiresAt + CATALOG_STALE_MS > now
+      ? Promise.resolve(cached.catalog)
+      : null;
   const pending = pendingCatalogs.get(key);
-  if (pending) return pending;
+  if (pending) return stale ?? pending;
   const started = fetchMetricCatalog(connectionId, environmentId)
     .then((catalog) => {
       if (pendingCatalogs.get(key) !== started) return catalog;
-      if (catalog.status !== "failed") {
+      // A failed refresh retires the expired catalog, so the next chat
+      // reports the failure instead of an old catalog as current.
+      if (catalog.status === "failed") catalogCache.delete(key);
+      else {
         catalogCache.delete(key);
         if (catalogCache.size >= MAX_CACHED_CATALOGS) {
           const oldest = catalogCache.keys().next().value;
@@ -258,7 +270,7 @@ function connectionCatalog(
       if (pendingCatalogs.get(key) === started) pendingCatalogs.delete(key);
     });
   pendingCatalogs.set(key, started);
-  return started;
+  return stale ?? started;
 }
 
 async function lookupDbtMetricCatalog(
@@ -500,6 +512,52 @@ function liveEntry(
   };
 }
 
+const DBT_METRIC_DIRECTORY_LIMIT = 25;
+const DBT_METRIC_SUMMARY_CHARS = 220;
+
+export interface DbtMetricDirectoryEntry {
+  name: string;
+  type?: string;
+  summary?: string;
+}
+
+function metricSummary(description: string | undefined): string | undefined {
+  const paragraph = description
+    ?.split(/\n\s*\n/)[0]
+    ?.replace(/\s+/g, " ")
+    .trim();
+  if (!paragraph) return undefined;
+  return paragraph.length > DBT_METRIC_SUMMARY_CHARS
+    ? `${paragraph.slice(0, DBT_METRIC_SUMMARY_CHARS - 1)}…`
+    : paragraph;
+}
+
+export function dbtMetricDirectory(
+  lookup: DbtMetricLookup | undefined,
+): DbtMetricDirectoryEntry[] | null {
+  if (lookup?.status !== "loaded") return null;
+  const byName = new Map<string, DbtLiveMetric>();
+  for (const catalog of lookup.catalogs) {
+    if (catalog.status === "failed") continue;
+    for (const metric of catalog.metrics) {
+      if (!byName.has(metric.name)) byName.set(metric.name, metric);
+    }
+  }
+  if (byName.size === 0 || byName.size > DBT_METRIC_DIRECTORY_LIMIT) {
+    return null;
+  }
+  return [...byName.values()]
+    .sort((left, right) => left.name.localeCompare(right.name))
+    .map((metric) => {
+      const summary = metricSummary(metric.description);
+      return {
+        name: metric.name,
+        ...(metric.type ? { type: metric.type } : {}),
+        ...(summary ? { summary } : {}),
+      };
+    });
+}
+
 export function summarizeDbtMetricLookup(lookup: DbtMetricLookup): {
   status:
     | "not-connected"
@@ -516,6 +574,7 @@ export function summarizeDbtMetricLookup(lookup: DbtMetricLookup): {
       message?: string;
     }
   >;
+  metrics?: DbtMetricDirectoryEntry[];
   message?: string;
 } {
   if (lookup.status !== "loaded") {
@@ -527,6 +586,7 @@ export function summarizeDbtMetricLookup(lookup: DbtMetricLookup): {
       ...(lookup.status === "unavailable" ? { message: lookup.message } : {}),
     };
   }
+  const metrics = dbtMetricDirectory(lookup);
   return {
     status: dbtMetricLookupComplete(lookup) ? "available" : "partial",
     liveMetricCount: lookup.catalogs.reduce(
@@ -534,6 +594,7 @@ export function summarizeDbtMetricLookup(lookup: DbtMetricLookup): {
         count + (catalog.status === "failed" ? 0 : catalog.metrics.length),
       0,
     ),
+    ...(metrics ? { metrics } : {}),
     connections: lookup.catalogs.map((catalog) =>
       catalog.status === "failed"
         ? { ...catalog.connection, status: "failed", message: catalog.message }
