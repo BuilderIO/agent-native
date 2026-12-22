@@ -38,8 +38,8 @@ import {
   IconPlus,
 } from "@tabler/icons-react";
 import { useId, useMemo, useRef, useState, type FormEvent } from "react";
-import { toast } from "sonner";
 
+import { toast } from "../shared/toast.js";
 import { DialogErrorAlert, PendingLabel } from "./TeamPrimitives.js";
 
 interface DraftInvite {

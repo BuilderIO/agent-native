@@ -91,15 +91,14 @@ test("Select layer lists the exact visible unlocked hit stack and dismisses with
     0,
   );
 
-  const submenuItems = submenu
-    .getByRole("menuitem")
-    .filter({ has: page.locator("svg") });
+  const submenuItems = submenu.getByRole("menuitem");
   const labelsInOrder = await submenuItems.allTextContents();
   const orderedHits = labelsInOrder.filter((label) =>
     visibleLabels.includes(label.trim()),
   );
   expect(orderedHits).toEqual(visibleLabels);
 
+  await page.keyboard.press("Escape");
   await page.keyboard.press("Escape");
   await expect(page.getByText("Select layer", { exact: true })).toBeHidden();
   // The right-click selects the frontmost content layer.
@@ -162,13 +161,11 @@ test("Select layer on a non-active overview screen preserves exact screen and la
     .getByRole("tree", { name: "Layers" })
     .getByRole("treeitem", { selected: true });
   await expect(selectedRow).toHaveCount(1);
-  await expect(selectedRow.locator("[data-layer-row-button]")).toHaveAttribute(
+  await expect(selectedRow).toHaveAttribute(
     "data-layer-node-id",
     nestedChild.id,
   );
-  await expect(selectedRow.locator("[data-layer-row-name]")).toHaveText(
-    "Nested child",
-  );
+  await expect(selectedRow.locator("span[title]")).toHaveText("Nested child");
 
   await app.settled();
   expect(await app.savedHtml(designId, "index.html")).toBe(homeBaseline);

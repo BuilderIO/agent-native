@@ -9,6 +9,7 @@ import {
   readClientAppState,
   setClientAppState,
 } from "@agent-native/core/client/hooks";
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import { type CanvasFrameGeometryById } from "@shared/canvas-frames";
 import { getFrameGroupBounds } from "@shared/canvas-math";
 import type { FrameSizePreset } from "@shared/frame-size-presets";
@@ -23,7 +24,6 @@ import {
   useRef,
   useMemo,
 } from "react";
-import { toast } from "sonner";
 
 import {
   type EditorDragStateChange,
@@ -46,6 +46,7 @@ import {
   elementInfoFromCodeLayerNode,
   preferredCodeLayerSelector,
 } from "../code-layer-state";
+import { subscribeDesignOutputSync } from "../collab-sync";
 import type {
   DesignCanvasEmbeddedFrame,
   RuntimeLayerSnapshot,
@@ -59,6 +60,7 @@ import { runRecordPendingVisualStyleEdit } from "../commands/record-pending-visu
 import { runSendRuntimeLayerMoveSemanticHandoff } from "../commands/send-runtime-layer-move-semantic-handoff";
 import { getCreatedScreenNavigationPlan } from "../created-screen-navigation";
 import { designMetadataQueryKey } from "../design-query-key";
+import { OVERLAY_POPUP_SELECTOR } from "../dom-guards";
 import { shouldAcceptEditorDragStateEvent } from "../editor-drag-state";
 import { runtimeMultiplicityForElementProvenance } from "../editor-helpers";
 import { TAB_ID } from "../editor-session";
@@ -189,6 +191,7 @@ export function useEditorCanvasAndScreens({
     sourceLoader,
     createFileMutation,
     createFileAsync,
+    currentPageId,
     deleteFileMutation,
     updateDesignAsync,
     pendingLocalFileContentsSnapshot,
@@ -402,6 +405,7 @@ export function useEditorCanvasAndScreens({
       content: string;
       createdAt?: string | null;
       fileOrderIndex?: number;
+      pageId?: string | undefined;
       result?: Record<string, unknown> | null;
     }) => {
       if (!id) return;
@@ -419,6 +423,7 @@ export function useEditorCanvasAndScreens({
         id: args.fileId,
         filename: args.filename,
         fileType: args.fileType,
+        pageId: args.pageId ?? currentPageId ?? null,
         content: annotateScreenHtmlForPersist(args.content, args.fileType),
         createdAt: createdAt === undefined ? now : createdAt,
         updatedAt:
@@ -466,7 +471,7 @@ export function useEditorCanvasAndScreens({
         updatedAt: optimisticFile.updatedAt,
       });
     },
-    [id, queryClient, sourceLoader],
+    [currentPageId, id, queryClient, sourceLoader],
   );
 
   const focusCreatedScreen = useCallback(
@@ -539,16 +544,8 @@ export function useEditorCanvasAndScreens({
           duplicateRecoveryRef,
           displayedCanvasFrameGeometryById,
           files,
-          getCurrentScreenContentForDuplicate: (targetScreenId) => {
-            const sourceType = resolveOverviewScreenSourceType(
-              overviewScreens.find((screen) => screen.id === targetScreenId),
-              designSourceType,
-            );
-            if (sourceType !== "inline") {
-              return files.find((file) => file.id === targetScreenId)?.content;
-            }
-            return historySourceReaderRef.current(targetScreenId);
-          },
+          getCurrentScreenContentForDuplicate: (targetScreenId) =>
+            historySourceReaderRef.current(targetScreenId),
           focusCreatedScreen,
           id,
           liveFrameGeometryRef,
@@ -589,8 +586,9 @@ export function useEditorCanvasAndScreens({
 
   const pendingBlankScreenFilenamesRef = useRef<Set<string>>(new Set());
   const handleAddScreen = useCallback(
-    () =>
+    (pageId?: string) =>
       runAddScreen({
+        pageId,
         boardContentBounds,
         boardFileId,
         canEditDesign,
@@ -725,6 +723,12 @@ export function useEditorCanvasAndScreens({
     requestSource: TAB_ID,
     user: currentUser,
   });
+
+  useEffect(
+    () =>
+      subscribeDesignOutputSync(window, () => sourceLoader?.refreshVisible()),
+    [sourceLoader],
+  );
 
   useViewerPresence({
     designId: id ?? null,
@@ -994,7 +998,7 @@ export function useEditorCanvasAndScreens({
       if (target?.closest(".design-canvas-iframe-wrapper")) return;
       if (
         target?.closest(
-          "button, a, input, textarea, select, [role='menu'], [role='menuitem'], [role='dialog'], [data-radix-popper-content-wrapper]",
+          `button, a, input, textarea, select, [role='menuitem'], ${OVERLAY_POPUP_SELECTOR}`,
         )
       ) {
         return;
@@ -1357,9 +1361,11 @@ export function useEditorCanvasAndScreens({
           runtimeLayerSnapshotsById,
           selectedElement,
           onNoRenderedBox: () =>
-            toast.error(t("designEditor.patchProof.noRenderedBox"), {
+            toast.add({
+              type: "error",
+              title: t("designEditor.patchProof.noRenderedBox"),
               id: "design-no-rendered-box",
-              duration: 4000,
+              timeout: 4000,
             }),
           setPatchProof,
           setPendingVisualStyleEdits,

@@ -21,8 +21,8 @@ import { Label } from "@agent-native/toolkit/ui/label";
 import { Spinner } from "@agent-native/toolkit/ui/spinner";
 import { useEffect, useRef, useState, type ChangeEvent } from "react";
 
+import { personInitials } from "../../shared/person-initials.js";
 import { SettingsGroup, SettingsRow } from "../SettingsRow.js";
-import { profileInitials } from "./account-copy.js";
 import { useAvatarUpload, useEmailChange } from "./account-hooks.js";
 
 const key = (name: string) => `agentChat.settingsShell.account.${name}`;
@@ -94,7 +94,7 @@ function ProfilePhotoRow({
           <Avatar
             name={name}
             src={status === "removed" ? null : avatarUrl}
-            fallback={profileInitials(name)}
+            fallback={personInitials(name)}
             size="default"
             className="size-8 shrink-0 rounded-full border border-border bg-accent text-xs font-semibold text-muted-foreground"
           />

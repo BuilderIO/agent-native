@@ -1,5 +1,440 @@
 # @agent-native/toolkit
 
+## 0.245.5
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- 2f3314a: Show which file the composer rejected for an unsupported type in both the context menu and the paperclip picker.
+- Updated dependencies [8ad294b]
+- Updated dependencies
+  - @agent-native/agentkit@0.245.5
+  - @agent-native/design-system@0.245.5
+
+## 0.245.4
+
+### Patch Changes
+
+- 68571b1: Review resources can reject a comment or edit when an image fails validation. Readers can see Builder CDN images without configuring uploads. Public comments hide original filenames when they hide the author's identity. Apps can use `sanitizeReviewCommentMetadata` for comment lists and `normalizeReviewImageAttachment` to compare retries with stored images.
+
+  The toolkit exports `ReviewCommentAttachmentStrip` so players can display the same image links as a review comment.
+
+  `ReviewReactionBar` can show counts starting at one and accepts custom styles for its buttons.
+
+- b6f0277: A comment's text stays in place when the comment draws again, so words selected in it stay selected. `InlineMarkdown` no longer rebuilds its paragraphs, links, code and lists on every render.
+- Release all public npm packages with a patch version bump.
+- Updated dependencies
+  - @agent-native/agentkit@0.245.4
+  - @agent-native/design-system@0.245.4
+
+## 0.245.3
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- Updated dependencies
+  - @agent-native/agentkit@0.245.3
+  - @agent-native/design-system@0.245.3
+
+## 0.245.2
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- Updated dependencies
+  - @agent-native/agentkit@0.245.2
+  - @agent-native/design-system@0.245.2
+
+## 0.245.1
+
+### Patch Changes
+
+- 47608cd: Show a Studio credit limit in chat as its local reset time with nothing to retry, add `formatResetTime` to `useFormatters()`, and accept Design's waitlist use cases for more credits and apps.
+- Release all public npm packages with a patch version bump.
+- de183d8: Align the Design inspector's position and size controls to the Studio grid and reserve space for four-digit minimum and maximum values in compact panels.
+- Updated dependencies
+- Updated dependencies [de183d8]
+  - @agent-native/agentkit@0.245.1
+  - @agent-native/design-system@0.245.1
+
+## 0.245.0
+
+### Minor Changes
+
+- 0d06a35: Add the House app toolkit under `@agent-native/toolkit/app/house/*`: mods, custom views, demo mode, inline embeds, draft style, account navigation, weekday choice, schedule labels, taxonomy, change proposals, bot helpers, the mod store, the scoped House stylesheet, and the House settings sections.
+
+  Also add the drag gesture, fluid gesture physics, pointer-down prefetch and haptics hooks.
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- Updated dependencies [0d06a35]
+- Updated dependencies
+  - @agent-native/design-system@0.245.0
+  - @agent-native/agentkit@0.245.0
+
+## 0.244.0
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- ceb29db: Background checks that only watch for a change stop polling while the sync stream is connected. The navigate-command check now follows its app-state event instead of reading every 15 seconds, and a new `useSyncStreamConnected()` hook tells other loops when they can do the same. The multi-tab chat checks agent-team runs every 3 seconds only while a chat or sub-agent is running, and once a minute otherwise.
+- Updated dependencies
+  - @agent-native/agentkit@0.244.0
+  - @agent-native/design-system@0.244.0
+
+## 0.243.0
+
+### Minor Changes
+
+- c58e609: Dashboard table columns take `conditionalFormat`: a green-to-red `scale` across the column's range, or `rules` that tint matching cells positive, negative, or warning. Editors can set a scale from the column header menu.
+- 0c648b5: Dashboard tables draw `GROUP BY ROLLUP` subtotal rows: set `config.subtotalKey` to the column holding each row's `GROUPING()` level, and captures keep it.
+
+### Patch Changes
+
+- 05e6b13: The hosted sign-in page starts Google or ChatGPT sign-in straight away inside Agent-Native Desktop when opened with `?signin_provider=google|chatgpt`.
+- Release all public npm packages with a patch version bump.
+- 6723853: `@agent-native/toolkit/markdown-splice` now writes spaces a document changed within one line, such as the two spaces left where a word was deleted. It still keeps the file's own line wrapping, which was all it compared before, so a change of spacing alone no longer read as no change. Words added to a line stay on it, whatever the new text wraps at. When two blocks read alike, as a heading and a new title with the same words can, each block of the file pairs with the one the new text writes the same way, in files with CRLF line endings too.
+- 3838da5: Removing a skill in Settings → Skills now removes every file in its folder, not only its `SKILL.md`, and adding it again keeps its name instead of getting `-2`. Where the host moves removed skills to Trash, the whole folder moves and restores together. `useDeleteResource({ skillFolder: true })` and `DELETE /_agent-native/resources/:id?skillFolder=true` ask for this; a delete without them still deletes one file.
+- Updated dependencies
+  - @agent-native/agentkit@0.243.0
+  - @agent-native/design-system@0.243.0
+
+## 0.242.0
+
+### Minor Changes
+
+- c06cf4a: Dashboard panels can draw scatter, radar, radial bar, treemap, sunburst, Sankey and waterfall charts. Bar charts can lie horizontal, bar and area charts can stack to 100%, lines and areas can be linear or stepped, pies can be donuts, and line, area and bar charts can add a zoom slider and error bars.
+- 1ffe092: Apps can list their own connections on Settings › Integrations with `SettingsTabsPage`'s new `appIntegrations` prop. Each tile sits under Connected or Recommended and opens a page the app renders at `/settings/integrations/<id>`.
+
+### Patch Changes
+
+- 329a214: The composer shows a notice with a Cancel button while before-send checks run, and keeps the draft when cancelled.
+- bff0172: Use the centered minimal sign-in card across all hosted apps, standardize social provider labels to "Continue with Google" and "Continue with ChatGPT" with compact 8px spacing, move the subtle Terms/Privacy notice below the card, and enable automatic Builder signup on apps.agent-native.com.
+- 329a214: The composer now says "Building design changes" with a Cancel action while AN Studio builds pending edits, instead of "Waiting to send".
+- 936e9fd: A chat that talks to another server now checks that server before sending. Its message box used to check the page's own address, so the Clips desktop meeting panel always said "Couldn't confirm AI is ready." and never sent a question. When that check fails, the chat shows one warning instead of two.
+- 2756e5e: The shared icon picker clears its search and any save or upload error each time it opens, including when an app opens it through its `open` prop, as Content's column menu does.
+- d5fb1dc: A run's finished steps now stay on screen while a final-answer check withdraws the draft reply and the agent writes it again, instead of disappearing until the run ends.
+- a2ab717: Metric tiles accept a click handler that opens a drill-down, and `config.drilldown` is valid on metric panels.
+- Release all public npm packages with a patch version bump.
+- 0be3ef7: Settings → Skills has one Add skill box. It takes a GitHub link to a repo, folder or `SKILL.md` (read through the person's GitHub connection, or GitHub's public download), a ZIP, a Claude `.skill` file, a ChatGPT skill download, a folder, a `SKILL.md`, pasted text, or a description for the agent to write from. It previews each skill with its files and any lines worth a second look, then adds the picked skills for you, or for the whole organization when an admin chooses "Add for everyone". Each skill keeps every text file it came with. The box is served by a new `POST /_agent-native/resources/skills-import` route, and `useSkillImport()` calls it from the client.
+- fcddfd8: Keep a configured signup legal notice suffix when the sign-up terms line is combined with Builder's.
+- 34512ab: Adding a skill from a big GitHub repository no longer times out when the person has a GitHub connection. When a link covers more than 80 files, a public repository is read as one archive download instead of one request per file. When there's no usable archive (a private repository, one over the download cap, or an app without the ZIP reader), it still reads through the connection up to 120 files, and past that asks for a link to one skill's folder. When the connection can't open a repository, the Add skill box says so instead of asking to connect GitHub, and a timed-out import says it took too long, in every language, instead of showing an empty error.
+- d59e218: Keep sonner toasts from picking up the design system's `.toast` styles, which collapsed top-positioned toasts to their padding.
+- 02aff73: Show the first word of a streaming reply sooner when the next chunk stalls, while keeping later words at their usual pace.
+- 57cc356: Keep a dashboard table's first column in view while the table scrolls sideways.
+- ed2988f: A class change on any element no longer makes the browser restyle that element's whole subtree. The typography plugin's `not-prose` test is now a class selector, and the diagram rules that styled what sits inside a box or pill render with each diagram. A click on the text inside a block's button also stays with the button, so it no longer selects the whole block and focuses the editor.
+- Updated dependencies [e419d7f]
+- Updated dependencies
+- Updated dependencies [e419d7f]
+- Updated dependencies [e419d7f]
+  - @agent-native/design-system@0.242.0
+  - @agent-native/agentkit@0.242.0
+
+## 0.241.1
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- Updated dependencies
+  - @agent-native/agentkit@0.241.1
+  - @agent-native/design-system@0.241.1
+
+## 0.241.0
+
+### Minor Changes
+
+- 0f0a321: Add `@agent-native/toolkit/markdown-splice`, which writes an edited document back to its Markdown file so the file changes only where the document did. Unchanged blocks keep their original bytes in any formatting, a changed paragraph changes only the words that differ, frontmatter keys are edited in place with comments and quoting kept, and raw HTML, math and MDX syntax are never rewritten. A change it can't make exactly is refused with a reason instead of written loosely.
+- 49cb6a1: Add Sign in with ChatGPT (OpenAI OIDC) support via `OPENAI_CLIENT_ID` / `OPENAI_CLIENT_SECRET`, including Better Auth `genericOAuth` OIDC integration, localized sign-in button with `data-oai-siwc-button` attributes, and organization sign-in method reporting.
+
+### Patch Changes
+
+- 7b3baa8: The composer shows a "Waiting to send" notice with a Cancel button while before-send checks run, and keeps the draft when cancelled.
+- cb86b70: Halve the grid backdrop opacity on hosted login and sign-up pages in both themes, through a new `--grid-backdrop-opacity` input on the grid backdrop part.
+- 4ca645e: Chat tab strip now uses the shared pill tabs and shows only whole tabs (the rest move into an "Open chats" menu). Adds `TabsTabClose` and its pill styles for a close button inside the active tab. The chat switcher menu rows are plain menu items without an inline close button.
+- 7b3baa8: The composer now says "Building design changes" with a Cancel action while AN Studio builds pending edits, instead of "Waiting to send".
+- 9357270: Hide the composer plus menu's section titles visually and keep them as group labels for screen readers; separators now do the grouping.
+- 9357270: Reword the "Connect to your agent" pill to "Connect all your agents", set it in the strong label style, and show Claude, Cursor, Codex and Grok overlapped tightly, with Cursor and Grok inverted in dark mode like OpenAI.
+- d680a08: Show the Connect all your agents pill only on empty home composers, and remove it from MCP server settings.
+- dd6b083: The first page load keeps at most 4 of the app's own server requests in flight at once, with the page's own reads first, so a fresh serverless deploy wakes a few instances instead of one per request. Background reads (status checks, the runs tray, the model list, credit status and similar) are sent with `priority: "low"`, which `callAction` and `useActionQuery` now accept. The MCP connect identity is shared only while its request is in flight.
+- dd6b083: Send one request on first load for the model picker's engine list, the MCP connect identity and the Builder connection status, instead of one per mounted component.
+- 9357270: Let an app draw the "Connect to your agent" pill above the home title (`PromptHome` `connectPillAbove`) and limit it to home heroes (`ConnectToYourAgentScopeProvider`); both are opt-in and the default is unchanged.
+- 9357270: Presence avatars pick white or near-black initials, whichever has the higher contrast on the user's color.
+- 9357270: Draw tooltips dark in either theme, with an arrow pointing at their trigger. They fade in without overshoot and fade out quickly.
+- 760efbd: `SharedRichEditor` with an empty `value` and a live Y.Doc no longer clears text a peer wrote after the editor mounted when this tab later becomes the lead client or its awareness changes.
+- d77cee5: Use Radix icons for the shared design parts' controls (checkbox, menu, select, combobox, dialog, toast, layer tree, number field, color picker, layout and selection properties).
+
+  A select trigger takes a leading `icon`.
+
+- Release all public npm packages with a patch version bump.
+- 9357270: Draw success toasts in the neutral color; green is now opt-in with `color: "success"`.
+- e5f4ea0: Show plain-language tool approval questions and hide expandable tool arguments while an action is awaiting approval.
+- e376052: Use a localized headline for shared Agent-Native sign-in and show release badges only on app-branded sign-in pages.
+- 10fc029: Let the stacked `@` menu rows, a name over an email or description, grow to fit both lines instead of clipping the second at the one-line button height.
+- 1402ffa: Add an optional app scope for consumers running the shared template inventory tests.
+- 7d49bf4: Fix voice dictation delivering a duplicated sentence when the upload path falls back to the live speech preview transcript.
+- 9357270: Let the font weight picker group its options into sections and stop listing an empty tokens row.
+- Updated dependencies [cb86b70]
+- Updated dependencies [9357270]
+- Updated dependencies [9357270]
+- Updated dependencies [9357270]
+- Updated dependencies [4ca645e]
+- Updated dependencies [9357270]
+- Updated dependencies [9357270]
+- Updated dependencies [9357270]
+- Updated dependencies [9357270]
+- Updated dependencies [9357270]
+- Updated dependencies [9357270]
+- Updated dependencies [9357270]
+- Updated dependencies [9357270]
+- Updated dependencies
+- Updated dependencies [d77cee5]
+- Updated dependencies [9357270]
+  - @agent-native/design-system@0.241.0
+  - @agent-native/agentkit@0.241.0
+
+## 0.240.2
+
+### Patch Changes
+
+- 8381a40: A freshly created chat app passes typecheck again, the chat panel retries a failed model list before showing "Couldn't load models", and fresh installs no longer print a Vite warning about `style-to-js` on first start. The chat page now shows "Couldn't load models" with a retry instead of "Connect agent" when the model list can't be read, and a Builder.io connection made through the pop-up counts as connected. `/_agent-native/builder/status` reads each secret scope once instead of once per key, which cuts its database round trips from 36 to 16. The runtime config notice shows only in dev or to signed-in users, and the public `/ping` probe no longer reports weak secrets. With a custom `getSession`, the built-in login route returns 501 instead of a success that signs no one in. `create` run from npm now says to run `corepack enable` before `pnpm install`.
+- Release all public npm packages with a patch version bump.
+- b306e46: Use the monochrome Agent-Native mark in shared branding and application sidebars.
+- Updated dependencies
+  - @agent-native/agentkit@0.240.2
+  - @agent-native/design-system@0.240.2
+
+## 0.240.1
+
+### Patch Changes
+
+- 26dabb9: Link an existing Builder account into an Agent-Native Studio space on the next Builder connect instead of saving OAuth credentials.
+- 3c67906: Keep a Builder connect waiting for a pending Studio link instead of finishing on an older Builder connection.
+- 34a6dc7: Sync inline webview themes via `?colorScheme=dark|light` on frame 0 and same-window `agent-native-theme-update` messages without overwriting the user's saved theme preference.
+- Release all public npm packages with a patch version bump.
+- Updated dependencies
+  - @agent-native/agentkit@0.240.1
+  - @agent-native/design-system@0.240.1
+
+## 0.240.0
+
+### Minor Changes
+
+- cdd4309: Menu, select, combobox and autocomplete popups default to the solid accent highlight, and row highlights no longer fade. Token fields and the font picker are comboboxes: the whole field opens one list, typing in the field filters it, and the chevron is decoration. Token lists no longer have a search field of their own, and `searchLabel` and `search` labels are removed. `FontWeightPicker` is a select that lists weights, then tokens under a heading with Detach first; its `weights` and `close` labels are removed. `FontPicker` lists tokens under a heading instead of a tab and drops the unused `fonts`, `close`, `search`, `sources`, `allFonts`, `googleFonts` and `inThisDesign` labels and the `close`, `sources`, `addFont` and `search` icons. The tabbed `font-picker-shell` module is removed.
+
+### Patch Changes
+
+- 498421d: Let chat tabs in the agent sidebar grow to the panel width instead of truncating at a fixed cap (the full title stays available on hover), and stop showing the running indicator for a restored idle tab whose thread row has not loaded yet.
+- 49d6f5f: Label every app Alpha except Clips and Design, in app headers, sign-in pages and Dispatch app lists.
+- f9abd2d: Use translucent black elevation for the chat composer and related overlays in light and dark mode.
+- 498f623: A collapsed chat history rail section no longer keeps its rows in the keyboard tab order. The collapsed section now leaves the tab order and accessibility tree once its closing animation finishes, and the template sidebars mark the closed section inert right away, so keyboard and screen reader users cannot land on hidden chats (WCAG 2.4.3, 4.1.2).
+- Release all public npm packages with a patch version bump.
+- 768e8bd: Keep Settings interactive after confirming removal from a resource row menu.
+- Updated dependencies [cdd4309]
+- Updated dependencies
+- Updated dependencies [cdd4309]
+  - @agent-native/design-system@0.240.0
+  - @agent-native/agentkit@0.240.0
+
+## 0.239.0
+
+### Patch Changes
+
+- 4c80c18: Find editor controls by task or symbol with the optional discovery module. The installed manifest includes usage guidance and links to related modules, and the package ships a portable coding agent skill. Browse versioned Markdown guides and executable editor recipes. Use the optional an-design CLI and MCP server for setup, design references, validation and visual input checks.
+
+  Copy independently typechecked examples from every component guide. Updated editor demos show interaction states, and right-to-left controls keep their indicators aligned.
+
+- 9cddece: Adds `FontWeightPicker`, a Weights and Tokens picker that shares `FontPicker`'s header, and `FontPicker` lists Detach first on its Tokens tab when given `onDetach`.
+- Release all public npm packages with a patch version bump.
+- 9cddece: `PropertyTokenCombobox` opens with nothing highlighted, adds a search field, lists rows from the typed value (equal tokens, Use, and a create form), leading rows, a mixed-selection Detach row and tooltips on cut-off names, and `PropertyNumber`'s api gains `commitText`.
+- Updated dependencies [4c80c18]
+- Updated dependencies [9cddece]
+- Updated dependencies
+- Updated dependencies [9cddece]
+  - @agent-native/design-system@0.239.0
+  - @agent-native/agentkit@0.239.0
+
+## 0.238.0
+
+### Minor Changes
+
+- 156aafa: Add `defineDesignSystem({ agentKit: { controls: "base-ui" } })` to draw AgentKit's tooltips, icon buttons, dialogs, switches, skeletons, spinners and toasts with Base UI parts, mark the panel, chat and composer roots with `data-agentkit-controls`, and keep thread tab close buttons and the queue drag handle visible at rest. Add the `--agent-kit-panel-font-family`, `--agent-kit-composer-toolbar-control-gap-narrow` and `--agent-kit-composer-send-radius` hooks, which default to today's values.
+- 91210e2: Add composable canvas selection surfaces, outlines, handles, and labels for objects, components, instances, and variants. Share gradient tracks, stops, and endpoints between paint inspectors and free-angle canvas editing.
+
+  Keep the highlighted Autocomplete item stable when results reorder. Support hiding Base UI popovers and tooltips when their anchors are clipped.
+
+- 156aafa: Add ColorArea, ColorSlider and ColorPicker parts with a color model for Hex, RGB, HSL, HSB, Display P3 and OKLCH.
+- 4729740: Style Input and NumberField frames from Base UI state while keeping custom input rendering, refs and event handlers. Button and IconButton now expose loading separately from disabled in their className, style and render callbacks.
+- 4729740: Align the Design editor’s light and dark themes with the shared neutral and indigo palettes, including higher-contrast focus rings.
+
+  Share splitter keyboard handling through `getSplitPaneKeyAction` so custom separators can respect keyboard shortcuts and input methods while preserving their own resize steps.
+
+- 156aafa: Let `DesignFilePageList` rename a page in place (`renamingId`, `onRenameRequest` on double-click, `onRenameSubmit`, `onRenameCancel`) and open a context menu per page (`renderMenu`).
+- 156aafa: Close the shared-control gaps the Design inspector was working around. `PropertyNumber` reads typed text as math (`10+5`, and `+10`, `-5`, `*2`, `/2` against the previous value) through a new `expressions` prop, shows a `null` value as its placeholder, hands relative edits on a mixed value to `onRelativeEdit`, and takes `textValue`, `onTextCommit`, `onDraftChange`, `onKeyDown`, `inputProps`, `apiRef`, `steppers` and `bare`; its edits report `source` and `altKey` when `expressions` is set. `NumberField` takes `inputValue`, and `cancelActiveNumberFieldScrubs` cancels every scrub in progress. `Input` gains an unframed `ghost` variant. `AlignmentPicker` takes `mixed` and selects no cell. `SegmentedControl` takes a `null` value, `allowReselect` and `clearable`. `PopoverPopup` takes `padding` and `width`. A new `FloatingPanel` part draws a bare raised panel for floating bars.
+- 4729740: Use a single edit callback for paint previews, commits, and cancellation. Canceled paint previews no longer emit a commit. Layer trees now route keyboard and row moves through the host’s move policy. Selection inspectors accept localized labels and number formats and expose larger dimension preset targets.
+- 156aafa: File storage setup: `FileStorageSetupContent` is the connect-storage prompt without a popover around it, for a toast or any other surface. `FileStorageSetupPopover` renders it when the design system opts into Base UI AgentKit controls, with "Set up storage" (the new `onboarding.fileStorage.setUp` message) before the primary Connect Builder.io button. Every other app keeps the existing popover, button order and copy.
+- e3462f8: Apps embedded in a host chat (the Agent-Native desktop pane, or Claude and Codex as an MCP App) now have no chat of their own. `useHostChat()` / `getHostChat()` report the host; the shared sidebar, toggle button, and chat shortcuts render nothing; `PromptComposer` drops its model picker and AI connection gate because the host owns the model; and `sendToAgentChat` sends every prompt to the host with `submitToHostChat`, showing a visible error when the host does not take it.
+- 156aafa: Add ImagePanel and ShaderCatalog parts. PaintGradientStops takes a selected stop and a stop editor slot, adds a stop on a click of the bar and removes one on double-click or Delete, and Paint gains radial, angular and diamond gradient kinds with a gradient type select.
+- 156aafa: Let `LayerTree` hand selection, edits and drops to the host: `onItemSelect`, `onItemChange`, `onMove` with `canMove`, hover and context menu callbacks, controlled renaming, lazy and non-selectable rows, subtree toggling with Alt, and dragging across the visibility and lock toggles. `DesignFilePageList` pages accept a `title`.
+- 156aafa: Add `LayerTreeValue`: a layer row's trailing value that edits in place, in the tree's action slot, for lists such as design tokens.
+- 864c2f0: Add an opt-in policy for who may invite organization members. Apps keep owner/admin-only invitations by default; server code can set `access.memberInvitations` to `members` or `org-setting` (members invite until an admin turns on only-admins-can-invite through `PUT /_agent-native/org/invitation-policy`). The invitation route, batch invites, and the `invite-organization-member` action share one org-scoped authorizer; members can never grant admin or app roles, delegated peer-app identities cannot invite as members, a corrupt stored setting fails closed while `/org/me` still reports it so admins can reset it from the new Members toggle, and `OrgInfo.canInviteMembers` carries the resolved permission to `useOrgRole()` and the Members UI.
+
+  Add an optional `onAgentShareHandoff` callback to `ShareButton`, `AgentPanel`, and `AgentSidebar` so an app can receive the Send to menu's agent prompt instead of launching a native app.
+
+- 156aafa: Organization settings: wrap the page in `OrgGeneralPageActionsProvider` to put an app-owned action, such as creating another organization, in its header. Pages outside the provider are unchanged.
+- 156aafa: Add PaintPickerPopup, PaintPickerImagePane and GradientPane: the chrome of a color, gradient, image or shader picker, with a fixed height per pane, and a controlled gradient pane (type select, settings, add stop, ramp, stop rows). The color model also moves to the toolkit (`color-spaces`, `color-picker-model`), and ShaderCatalog's search takes the control height.
+- 156aafa: Add `PopoverHeader` (icon, truncating title with accessory, trailing actions) and `PopoverBody` to Popover.
+- 4729740: Add scoped editor styles, portable token exchange and explicit missing-token states. FontPicker now searches locally by default. Set `googleFonts` to enable remote previews and the shared catalog.
+- 156aafa: Add `PropertyTokenCombobox`, a token combobox over a `PropertyNumber`: type-to-filter, grouped tokens with headings, host-supplied preset rows, loading, error and empty states, keyboard navigation, bind and detach, and a mixed state.
+- 4729740: Evaluate numeric expressions before applying bounds and precision, and nudge mixed drafts in one edit. PropertyNumber now reports invalid expressions through an optional callback and preserves accessible hints alongside validation errors.
+- 156aafa: Toast: `toast.add({ content })` renders your own content in place of the title, description and actions, for a notice with its own controls.
+
+### Patch Changes
+
+- 30e742c: Chat thread links now write `?agentThread=<id>`, exported as `AGENT_THREAD_QUERY_PARAM`. Share links, failure reports and observability links use it. Legacy `?thread=` and `?threadId=` chat links still open their thread, unless the app lists that param in the new `appQueryParams` config: an app that uses `thread` for its own state (a Slack thread, a Mail conversation) sets `appQueryParams: ["thread"]` and keeps its param, without the agent sidebar opening or the param being removed when you switch chats. Chats with `threadUrlSync` keep their configured param and also accept `?agentThread=`.
+- 521bee0: Use matching insets for both ends of an input, including icons, swatches and units. Keep one focus ring around the entire paint field while editing color or opacity. Match sidebar search to the navigation rows and flatten its shortcut badge.
+
+  Restore neutral grays and the original blue accent in the default palette and Design themes, with darker secondary text on light surfaces.
+
+  Give high-contrast gray surface buttons a raised background and subtle shadow in both themes.
+
+- 156aafa: Add `fill` to Alignment Picker and Grid Size Picker. The matrix stretches to its container's width with cells that keep the control height, so it fits a column of an inspector.
+- eccbdcd: Add AN Studio support behind the `an-studio` LaunchDarkly flag, off by default. With the flag on, chat and Design's Fusion calls run on one Builder service account (`anStudioBuilderAccount`), and apps get Fusion project, draft-branch, merge, delete and abort helpers. Also adds `registerBeforeAgentTurnGate`, `grantResourceAccess` `actorMinRole`, `creditsBilled` on branch status, pinned-commit `createFusionBranch`, and the toolkit `VARIANTS` export.
+- 156aafa: AppShellSkeleton's first-paint home accepts an optional `frame` and `composerFallback`, so an app can paint its own sidebar and canvas around the loading home instead of the default sidebar and header. Apps that set neither look the same.
+- 156aafa: Toasts raised by shared Toolkit surfaces (sharing, review comments, settings, organization, integrations, chat history, canvas annotations, save conflicts and write failures) go through one `toast` facade that draws with the Base UI Toaster when the design system opts into `agentKit.controls: "base-ui"` and with Sonner otherwise. The facade covers message, success, error, info, warning, loading and dismiss, with ids, descriptions, durations and actions.
+- 015a56d: Give the question on an approval card the full width and keep its line breaks, so an action can list several items. Leave out the raw action name when the action writes its own question with `approvalLabel`.
+- 98823be: Settings has an Approvals page again, in the Agent group (`/settings/approvals`; old `/agent#approvals` links land there). The redesigned Settings had dropped the Agent page's Approvals tab, so the No approvals switch could not be reached. The page now also lists the actions the app's own agent can ask about before running, each with its plain name, what it does, and whether it asks. A switch on each row sets or undoes the same "Always allow" the approval card saves. Actions declared with `allowPersistentApproval: false` show as locked, and their switch stays on. No approvals no longer skips their approval, in the app's agent or over MCP, and the page says which actions it covers. A new `list-tool-approval-policies` action, callable only from the app's own signed-in page, backs the list.
+- 21437af: Add the per-user `ask-before-reversible-writes` setting, off by default. The reversible-write approval rule (`reversibleWriteNeedsApproval`, `createReversibleWriteApprovalPolicy`) now asks only when it is on and no-approvals mode is off, instead of when `no-approvals` was turned on and then off again. The Agent settings Approvals tab gets an "Ask before agents change rows" switch for it, shown only in apps with an action that uses the rule (reported by the agent-chat capabilities route as `x-agent-native-ask-before-row-changes`) or while the setting is on.
+- d30a932: Link automation creation cards directly to the accessible automation details.
+- 6396072: Badge takes a `size` of `xs` (16px) beside the default `sm` (20px), and the environment badge uses it.
+- b9fefec: Let a Builder.io connect button choose which side its chooser opens on, so a button near the right edge of a narrow screen keeps the chooser on screen.
+- 8af2e00: Builder no longer swaps a model id it doesn't list for an older model or the default; it still upgrades a retired id to its newer version, and the gateway rejects an unknown one itself. Model labels show such an id as it will run, and the "Builder fallback" label is removed (Builder no longer falls back): `getModelOptionLabel` and `getBuilderModelOptionLabel` drop their fallback-label argument, and `ResourceEditor` drops its `builderFallbackLabel` prop. Saving a Builder model (the app model default, saved model selections, `set-agent-engine` and `manage-agent-engine set-app-default`) now fails with "doesn't offer" when the gateway's list lacks it, and with "can't be read right now" (503) when that list can't be read, instead of judging it against the bundled list. Saved selections keep their Builder ids while the list can't be read. The `BUILDER_SUPPORTED_MODELS` export is removed: use `engine.supportedModels` for the live list, or `BUILDER_MODEL_CONFIG.supportedModels` for the bundled one.
+- 156aafa: Make a Button, Toggle or Toolbar button whose label is wider than the control ellipsize the label inside the control's padding, instead of the text running into the border. Text children are wrapped in a `.button-label` element, the control stops growing past its container, and labels that fit render unchanged.
+- 9f8c305: A `Dialog` or `AlertDialog` that mounts closed and has never been open no longer scans the page for open layers. Pages that mount many closed dialogs, such as a Content table with menus and pickers in every row, no longer freeze for a moment each time such a table appears.
+- 156aafa: ColorPicker now holds, edits and reports authored colors outside sRGB: Display P3 and OKLCH values keep their digits and are reported as CSS, with a note on the new color for where it falls back. Adds `opaque`, `beforeArea`, `areaOverlay`, `onCancel`, `onRestorePrevious`, `newUnresolved`, `previousUnresolved`, `onTooltipEscape` and `outputFormats`.
+- 861a448: Undo or redo while a ColorSlider drag is held now cancels the drag, like Escape, instead of reaching the editor's history.
+- 156aafa: `CommentPeek` no longer positions itself. Its owner places it with the same box as the pin's thread card, so the thread opens where the peek was, and the open peek is a click target that opens the thread.
+- 156aafa: Add `CommentPeek`, a preview card that opens out of a comment pin to show the thread's first comment, with author, time and a two-line body.
+- 7109f51: A comment pin now grows into its preview on hover instead of opening a second card beside it. The pin's own frame gets bigger, up and to the right from its square bottom-left corner, with the avatars riding the top of the frame and the first comment and reply count uncovered below them. `CommentPin` takes `peeking`, which keeps the pin as an invisible hit target over its open preview so it can still be clicked and dragged. In a pin's avatar stack, the first author now sits on top.
+- 2031cbc: Let final-response guards recover empty turns after tool results and show a single missing-response notice in chat.
+- 4aca7ce: The "Connect to your agent" pill is built from the design system's Button, Avatar and AvatarGroup instead of hand-styled markup.
+- 36f3c53: Add shared conversation and composer parts for AgentKit. Keep guided answers readable after submission, distinguish failed and skipped work, and wrap long structured answers on narrow screens.
+- a6a7286: Hide decorative command menu separators and search icons from assistive technology and suppress empty messages when application commands match.
+- bb0799b: DesignFilePageList now supports drag reordering with an insertion line, highlighted page drop targets, and keyboard shortcuts for focused pages.
+- 156aafa: Add `DialogSplit` (nav column plus scrolling pane under the dialog header) and `KbdList` (rows of an action and its shortcuts, with a muted "or" between alternatives).
+- 2a6115e: Let a chat host shape @ mentions without changing the default for other apps. `AgentChatHome` and the agent panel take `composerMentionItems`, `composerIncludeDefaultMentionSearch` and `composerMentionPopoverOptions` (host sections first, a row cap per section, move / tag / close key hints, a fixed width, `matchItems` to rank the host's items for a query, and `hideDefaultItem` to drop default-search items the host already lists); `renderMentionMedia` draws mention icons in the popover, composer chips and sent messages; and `userMessageMentionPlacement: "above"` moves a sent message's mentions into a chip row above its text, with `renderUserMessageMentions` to replace that row. Chat titles leave out app tags (`@[Name|app:<id>]`), or use the app names when a message is only tags. Dispatch uses these to tag apps with @: Apps is the first @ section, ranked by names starting with the query and then names holding its letters in order, tagged apps and the apps the reply used show as chips on the sent message, the first tagged app becomes the chat's icon, and the agent reads a tag as the user referring to that app.
+
+  The @ and / popovers pick their side once when they open, from their max height (above the composer when it fits, else below it), so results arriving while open no longer flip them across the composer. With a fixed `width`, the @ popover starts at the @ character, clamped to the viewport. Dispatch hides a Connected Agents row when the same app is already in the Apps list.
+
+- 9e998e5: Show notifications in a Notifications row in the Dispatch sidebar, and archive dismissed notifications through a new `archive-notification` action (also available to the agent) instead of deleting them. `NotificationsBell` now shows its text in the reader's language, which changes its English empty state to "No notifications yet." and its accessible name to "Notifications, N unread", and accepts `variant="sidebar"`, `collapsed` and `side`.
+- 4729740: Refine the standalone editor palette, field surfaces, layer selection and keyboard focus. Improve dark switch contrast and expand disclosure targets. Storybook opens on the standalone baseline and keeps the example document independent of the surrounding toolbar direction.
+- 6396072: The environment badge switcher is now a Base UI menu with the badge as its trigger, replacing the shadcn popover.
+- 156aafa: Draw the shared error screen on the Base UI parts when the app opts into Base UI controls: an Empty with Go home on the right, Send feedback beside it, the issue link on the left, and the stack only in development behind a collapsible Details with a Copy button. Apps on the default controls render as before.
+- 156aafa: Add a `FileCard` part set: a selectable grid of file cards with full-bleed media, a footer with title, subtitle and trailing avatars, click, range and keyboard selection, and a layout-matching skeleton.
+- 156aafa: Add `Table` `dividers="none"`, and `FileTable`, a selectable list view of files with the selection model of `FileCardGrid`, and the `TableFile` and `TableMedia` parts for a file's thumbnail-and-name cell.
+- 3b409d4: Make the copyable external-agent setup prompt available by default in chat and in MCP settings.
+- 85badcb: Match connector searches regardless of case and distinguish sign-in and signup mode tabs from their form submit buttons.
+- 156aafa: Style the paint editor's gradient bar: a ramp that shows the gradient with a color pin for each stop, and add the `--paint-editor-gradient` and `--paint-editor-stop-color` inputs.
+- 156aafa: Add a `GridBackdrop` part: a static, decorative pattern of faint dots or grid lines that fades toward the center, with `--grid-backdrop-size` and `--grid-backdrop-mask` inputs.
+- 63781fc: The Worked for timeline no longer shows the model's reasoning text while a run is active or for a run that called tools or took actions. It lists the actions instead. A completed run that only thought still shows its reasoning.
+- c85553a: Host chat helpers (`useHostChat`, `getHostChat`, `isEmbeddedInHostChat`, `submitToHostChat`, and the host chat events) now import from `@agent-native/core/client/host-chat` instead of `@agent-native/core/client/agent-chat`.
+- 156aafa: Draw `LayerTree` visibility and lock toggles as 24px ghost icon buttons with the 16px glyph, and group a `DesignFileSection`'s actions in one right-aligned column so they share the row toggles' right edge.
+- 156aafa: Add a `LoadingScreen` part: the brand mark breathing over an optional progress bar for a document that is still opening. It stays invisible for its first 200ms so a quick open shows no interstitial.
+- Release all public npm packages with a patch version bump.
+- 156aafa: A compact `size="sm"` menu popup that scrolls now fades its clipped top and bottom edges and sets `data-overflow-start` and `data-overflow-end`. Its height ceiling can be raised with `--menu-compact-max-height`.
+- 156aafa: Add a compact `size="sm"` to menu, context menu and menubar popups. It shares one definition with the compact select popup: 24px rows, the same padding, type size, leading column and separators. The default stays 32px.
+- 156aafa: Add `density="compact"` to `PageHeader`: a 40px bar for panels, with its actions on the same right edge as a section header.
+- 156aafa: Add `padding="1"` (4px) to Popover, `size="xs"` to Item (a 12px row with its own inline padding for popovers with 4px of padding), and `size="xs"` to ItemGroup (a muted 12px caption label inside the group).
+- 22fbd60: Point social sign-in setup to deployment environment variables instead of storing credentials that sign-in cannot read.
+- 156aafa: Dragging a property field's label scrubs from the live value and shows each step, even when the owner applies previews elsewhere and only updates its value on commit.
+- 72fa7bb: A `PropertyTokenCombobox` bound to a token marks its field with `data-bound` and shows the token's name in brand ink.
+- 36f3c53: Use Base UI controls throughout AgentKit chat and the composer. Keep earlier run failures compact and make recovery actions easier to find.
+- 1a1d7a4: Keep raw tool failure details out of collapsed chat activity summaries, expose the scratch file filter's pressed state, and offer a direct app creation entry from the empty workspace Apps view.
+- 36f3c53: Deliver full written answers for realtime voice requests for code, JSON, and tables in the current chat, with a brief spoken acknowledgment.
+- f248dca: Add a `keepTrailingBlankLine` option to `useCollabReconcile` and `applyDocSurgically`. Set it false when the editor shows a draft built from the incoming value, so another writer's text in the page's empty last line replaces that line instead of landing above it.
+- ecef7f0: `useCollabReconcile` recognises a value the editor already shows even when the editor's text differs from it only in ways applying it wouldn't change, such as the empty paragraph kept at the end. It used to schedule an apply of that value for the next tick, and anything typed in between was replaced by it. Now, when the text doesn't match, the hook parses the value and asks the surgical apply whether it would change the doc; if not, it records the value as applied and schedules nothing. It skips that parse while someone is typing.
+- 156aafa: ReviewAuthorAvatar accepts a 20px size.
+- 4729740: Join adjacent selections in layer trees and align compact percentage menus with their dimension fields.
+- 156aafa: Measure a number field scrub by pointer travel when the browser's reported movement disagrees with it, and let pointer events pass through tooltip popups so they never cover a neighboring control.
+- 156aafa: `normalizeScrubNumber` takes an opt-in `roundTies: "away"` that rounds ties as a person reads them: 1.005 commits as 1.01 at two decimals and negative values mirror positive ones. Without it rounding stays `Math.round`. The Base UI layout properties set it.
+- 156aafa: Segmented control drops its item hairlines and slides one selected thumb between items on a spring; adds spring easing tokens.
+- 156aafa: Add `size="lg"` (32px) to Avatar and a compact `size="sm"` to Item, a 40px row with no inline padding for lists inside popovers and dialogs.
+- efac2b4: Use the shared Design System sign-in form, grid backdrop, and loading screen for hosted sign-in, with light and dark palettes and the existing sign-in methods and translations.
+- 156aafa: Sidebar pattern: brand-only header, a `SidebarAccount` row under it for the signed-in account, and an opt-in `leadingColumn="media"` that puts the brand logo, Avatar and link icons on one centre axis with labels on one left edge. The Patterns/Sidebar stories and guide show the composition.
+
+  NavigationMenu: add `NavigationMenuText`, a named place on a link's row that is not clickable, with its one control in the trailing slot. A Badge rendered as a link or button now shows a pointer and a focus ring.
+
+- 156aafa: Add `SidebarSearch`, a 32px file search for the sidebar's account group, and media rows for the Autocomplete popup (`layout="media"` with `AutocompleteItemMedia`, `AutocompleteItemText`, `AutocompleteItemTitle`, `AutocompleteItemSubtitle` and `AutocompleteItemSkeleton`). Autocomplete inputs accept `size="lg"`.
+- e2b2b67: Sign-in, sign-up, magic-link and password-reset forms, and the sign-in tabs, now stay disabled until the page has loaded, so early clicks and typing are no longer dropped. Adds the exported `PreHydrationFieldset` for pages that render a form on the server.
+- 156aafa: Add a `SignInForm` pattern (email field, primary button, divider, Google button, footer) and a `useInlineSignIn` hook that signs a visitor in from the page they opened through the sign-in page's own magic-link and Google routes.
+
+  Add an `lg` size (32px) to Button, IconButton, ButtonLink and Input for page-level forms and actions.
+
+- 156aafa: Add a `ThreadRow` part set: a comment thread row with overlapping avatars, a meta line, a two-line preview, a replies line and an unread dot, plus its list.
+
+  Make `IconButton` at `size="lg"` square (32px) instead of 24px wide.
+  Add `--input-background` to Input, a fill override for a surface field.
+
+- 156aafa: `ToolHint` takes a `tone` (`outline` for a question put to the viewer, `accent` for a state the viewer is in) and a `ToolHintLead` slot for an initial or the accent dot.
+- 156aafa: Add a `ToolHint` part: the one bar a canvas shows while a tool is armed, with the tool's name, one line of instruction, the keys that finish or leave it, and an optional action.
+- 156aafa: Add an opt-in `density="compact"` to `GettingStartedCard` and a `text` variant to `FeedbackButton`. Defaults render as before.
+- 156aafa: DesignPropertySection: `titleLabel` names the section heading when its title is an action, so a section keeps its name while it is empty.
+- a367a63: `StreamingHtmlFrame` accepts `headMarkup`, app-owned markup placed in the frame's head ahead of the streaming script.
+- Updated dependencies [521bee0]
+- Updated dependencies [156aafa]
+- Updated dependencies [156aafa]
+- Updated dependencies [6396072]
+- Updated dependencies [156aafa]
+- Updated dependencies [91210e2]
+- Updated dependencies [156aafa]
+- Updated dependencies [156aafa]
+- Updated dependencies [156aafa]
+- Updated dependencies [7109f51]
+- Updated dependencies [36f3c53]
+- Updated dependencies [4729740]
+- Updated dependencies [156aafa]
+- Updated dependencies [bb0799b]
+- Updated dependencies [156aafa]
+- Updated dependencies [156aafa]
+- Updated dependencies [2a6115e]
+- Updated dependencies [4729740]
+- Updated dependencies [4729740]
+- Updated dependencies [156aafa]
+- Updated dependencies [156aafa]
+- Updated dependencies [156aafa]
+- Updated dependencies [156aafa]
+- Updated dependencies [156aafa]
+- Updated dependencies [4729740]
+- Updated dependencies [156aafa]
+- Updated dependencies [156aafa]
+- Updated dependencies [156aafa]
+- Updated dependencies [156aafa]
+- Updated dependencies
+- Updated dependencies [156aafa]
+- Updated dependencies [156aafa]
+- Updated dependencies [76b2b6b]
+- Updated dependencies [156aafa]
+- Updated dependencies [156aafa]
+- Updated dependencies [156aafa]
+- Updated dependencies [156aafa]
+- Updated dependencies [4729740]
+- Updated dependencies [4729740]
+- Updated dependencies [72fa7bb]
+- Updated dependencies [4729740]
+- Updated dependencies [156aafa]
+- Updated dependencies [156aafa]
+- Updated dependencies [156aafa]
+- Updated dependencies [efac2b4]
+- Updated dependencies [156aafa]
+- Updated dependencies [156aafa]
+- Updated dependencies [156aafa]
+- Updated dependencies [156aafa]
+- Updated dependencies [156aafa]
+- Updated dependencies [156aafa]
+- Updated dependencies [156aafa]
+  - @agent-native/design-system@0.238.0
+  - @agent-native/agentkit@0.238.0
+
 ## 0.237.2
 
 ### Patch Changes
@@ -1647,248 +2082,5 @@
 
 - Release all public npm packages with a patch version bump.
 - c9cb7de: Remove retired Macros app references from dispatch and toolkit surfaces.
-
-## 0.20.1
-
-### Patch Changes
-
-- 9f08f5d: Fix "Connect Builder.io" doing nothing when it is clicked before the first Builder status read lands. `BuilderConnectPopover` rendered an ordinary enabled-looking trigger for the whole duration of that read, then discarded any click that arrived during it — on a cold serverless instance that window is seconds long, which is exactly when a brand-new signup reaches the Connect AI step. The trigger now holds the intent, marks itself `aria-busy`, and opens the provisioning consent choice as soon as the capability resolves. It never replays the intent into `flow.start()`, because that reaches `window.open` and browsers only permit it inside the click that asked for it; when the resolved capability has no consent choice to show, the intent is released and the now-resolved trigger answers the next click synchronously.
-
-  `useBuilderConnectFlow` also exposes `statusReadSettledCount`, which increments whenever a status read settles regardless of outcome. `statusResolved` alone cannot bound a caller waiting on a read: a second failure leaves it `false` with no observable change, so a queued click keyed on it would wait forever. `retry()` now returns whether a read actually started, so a caller cannot wait on a disabled flow that will never read. The composer runtime adapter contract (`ComposerBuilderConnectFlow`) declares `retry` alongside it, so a non-core runtime can supply it and get the same behavior in `TiptapComposer`.
-
-- cd40555: Give the sidebar chat rail's "more chats" control a disclosure chevron that
-  flips with its state instead of the `IconDots` glyph the chat rows above it
-  already use for their overflow menus. Hosts are free to pass the same label for
-  both disclosure states — Brain, Assets, Factory, Plan, and Dispatch all pass a
-  plain "Chats" — so the glyph was the only part of the control that could report
-  state, and it never moved. Pressing it did expand the rail, but the button
-  looked like a menu trigger that had silently failed.
-- 1f43d89: Let apps opt into persistent sidebar scroll controls and edge cues.
-- 25dc407: Unmount dismissed tooltips immediately so an exiting tooltip cannot consume Escape before the overlay beneath it handles the key.
-- e32e1d5: Show on filter and sort triggers when the list they control is narrowed, via the new `FilterTriggerIndicator` primitive.
-- Release all public npm packages with a patch version bump.
-- 657bba1: Reserve a minimum gap between a menu item's label and its shortcut hint in `ContextMenuShortcut`, `DropdownMenuShortcut`, and `MenubarShortcut`. Previously the shortcut relied solely on an auto margin to push itself to the right edge, which collapses to zero when the menu's width is sized to fit its own widest row (e.g. "Send backward ⌘↓" in the Slides layer-order context menu), crowding the label and shortcut together.
-- 25dc407: Improve visual numeric fields with parentheses, powers, opt-in per-target mixed-value math, and Option-drag scrubbing. Keep shared fields focused after Enter by default, with opt-in canvas focus return for Design inspector fields. Add optional text-value commits for unit-aware fields and an opt-in searchable font-family picker.
-- 6ba23d3: Show a tooltip on every icon in the collapsed app sidebar rail. Sidebar link components now forward refs and unknown props, so the tooltip triggers around nav links, nav groups, and the brand mark actually attach, and the compact org switcher uses the shared tooltip instead of a native `title`.
-
-## 0.20.0
-
-### Minor Changes
-
-- 210c7d0: Introduce AgentKit as one public package with subpath exports for the protocol,
-  headless client, HTTP transport, transport conformance, and React runtime
-  (`@agent-native/agentkit`, `/protocol`, `/http`, `/conformance`, `/react`, and
-  `/react/*`), where the root and `/http` entries stay React-free; a
-  versioned, provider-neutral protocol; validated messages, runs, capabilities,
-  approvals, activities, smart objects, uploads, actions, participants, tasks,
-  custom content, and durable thread snapshots; and typed compatibility,
-  cancellation, and error semantics. Add the headless client, resumable HTTP and
-  SSE adapters, executable transport conformance, and composable React provider,
-  hooks, slots, registries, semantic UI, safe streamed Markdown, run recovery,
-  host-aware copy confirmation, capability-gated feedback and forking with
-  visible mutation state, and durable queued-message promotion.
-  Add typed, replay-safe contextual connection requests with host-controlled
-  setup, retry, decline, and resumable-run handling.
-  Choice prompts now offer a focused custom response by default, preserve that
-  answer separately from predefined option ids across transports, and let hosts
-  disable the affordance for deliberately constrained workflows.
-  Completed activity groups now collapse to a duration-aware “Worked for…” row
-  while preserving their expandable action history.
-  Execution segments now settle at the first visible assistant output rather than
-  the terminal run event, so response streaming time is not counted as working
-  time and hidden reasoning does not prematurely end the work phase.
-  Active execution segments now expose a duration-aware “Working for…” spine and
-  cluster consecutive equivalent default tool activity without discarding trace
-  detail or overriding host renderers.
-  The entire chat frame now owns transcript scrolling while the inner transcript
-  retains its constrained reading measure, so wheel input works from either gutter.
-  Activity traces now share a protocol-level semantic taxonomy, render distinct
-  icons for searches, reads, edits, commands, checks, MCP calls, connections,
-  navigation, delegation, and approvals, and give the run-level work spine its own
-  identity instead of presenting every operation as a generic tool.
-  Run startup now becomes active before the first streamed event arrives, keeping
-  rapid follow-ups in the durable queue instead of launching overlapping runs.
-  Transcript following ignores queue-only state churn, follows queue-driven
-  viewport resizing, distinguishes programmatic scrolls from deliberate history
-  navigation, and avoids redundant scroll writes during sustained streamed
-  output.
-  Chat shells can now preserve accepted AgentKit runs across thread navigation,
-  observe typed per-thread lifecycle state in surrounding chrome, show background
-  activity in rails, and surface a newly submitted conversation before durable
-  history catches up.
-  Host chrome now distinguishes active execution from the pre-response working
-  phase, so progress indicators settle when visible assistant output begins while
-  queueing and cancellation remain active through the terminal event.
-  Core and AgentKit now share one animation-frame-paced streaming primitive with
-  adaptive backlog draining, incremental grapheme segmentation, reduced-motion
-  support, background-tab catch-up, and stable memoized Markdown blocks, avoiding
-  chunk dumps and whole-response reparsing during long answers.
-- 210c7d0: Add shared composer and clipboard primitives for a composable PromptBar, agent-authored next
-  actions, a recessed message queue, contextual tool and slash discovery, voice
-  controls, compact assistant actions, stable focus, accessible multiline input,
-  and semantic elevation that remains correct across light and dark surfaces.
-
-### Patch Changes
-
-- 743039f: Clear a submitted prompt composer's persisted localStorage draft even when the host closes or unmounts the composer before the submit promise resolves, so an abandoned draft no longer resurfaces on the next mount. Also guard against a late-resolving submit from an unmounted composer clearing a newer draft that a fresh instance persisted under the same scope in the meantime.
-- bd3e96e: Show a connection label instead of an unavailable model in the composer.
-- b83d472: Clarify the difference between live voice chat and message dictation.
-- 875f793: Fix three reported Content defects at their shared boundaries.
-
-  `findConnectedMcpServersForProvider()` (new, from `@agent-native/core/mcp-client`)
-  resolves the remote MCP servers a user or org has saved for one catalog
-  provider, so an app-level status action can stop answering "not connected" for a
-  provider that Settings shows connected. Any app that keeps its own provider
-  credential registry alongside the MCP catalog had the same latent conflation.
-  The provider host table moved to `@agent-native/core/shared/mcp-provider-hosts`
-  so a server path can match provider URLs without importing the inlined logo data
-  from the client catalog.
-
-  `TaskListPasteNormalization` (new, from `@agent-native/toolkit/editor`) rewrites
-  foreign checkbox-list HTML into the canonical `data-type="taskList"` shape
-  before the schema parses it, so pasting a checklist from Notion or GitHub keeps
-  its checkboxes instead of degrading to plain bullets. It is registered
-  automatically whenever the shared editor factory's `tasks` feature is on.
-
-  The shared block drag handle no longer opens its menu in the top-left corner of
-  the window. `getBoundingClientRect()` answers an all-zero rect rather than null
-  for a hidden, detached, or unlaid-out element, so the previous null-check never
-  fired for the case that actually happens and the zero rect clamped the menu to
-  the viewport padding. The menu now walks grip, block, and editor candidates and
-  declines to open when none of them is laid out.
-
-- 97564cd: Add reusable AppSidebar in toolkit and core, support top-left configurable alpha badges, and update app layouts to match the new sidebar design.
-- 64e6346: Keep collaborative editors from briefly reverting edits received from another editor while SQL catches up, or indefinitely postponing accepted external content during presence updates.
-
-  Advance the edit baseline when peer-delivered content already matches an accepted snapshot, preventing false conflicts on subsequent edits.
-
-  Preserve subsequent local edits when an accepted replacement arrives through live sync before its saved revision, without treating identical shared changes as conflicts.
-
-  Receive collab-backed canonical revisions through fresh Yjs sync receipts instead of inserting the same accepted text again from SQL. Preserve local edits and the confirmed merge base across delayed or failed delivery.
-
-- 64e6346: Keep local rich-text changes from being rolled back while a controlled editor toolbar returns focus to the document.
-- a30a54d: Undo and redo hotkeys now work right after committing a value in a numeric scrub field, which keeps focus after Enter.
-- 587297c: Use GPT-Live as the default realtime voice transport with delegated app tools.
-- Release all public npm packages with a patch version bump.
-- 7a9238c: Support `.eml` chat attachments and present upload errors in a compact, dismissible banner.
-- ccad889: Add an `unstyled` mode to `SharedRichEditor` so hosts can edit text in place without the shared prose typography or wrapper box.
-
-## 0.19.7
-
-### Patch Changes
-
-- 35eb1e6: Align dropdown submenu trigger icon spacing with menu items (`gap-2`).
-- 4676e71: Show popular OpenRouter models in the chat picker and preserve custom selections.
-- Release all public npm packages with a patch version bump.
-
-## 0.19.6
-
-### Patch Changes
-
-- e8b291e: Use the shared mouse-reactive wave animation as the branded auth background across all templates.
-- 4915b82: Style Tiptap collaboration carets and labels so remote presence indicators stay compact and non-disruptive.
-- Release all public npm packages with a patch version bump.
-- 3bde94f: Reduce avatar border and presence-ring weight across shared app surfaces.
-
-## 0.19.5
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-- 58d9dc3: Allow callers to keep the AI presence avatar display-only.
-
-## 0.19.4
-
-### Patch Changes
-
-- e29fee8: Add a shared hook for browser-persisted sidebar collapse preferences.
-- cef8c06: Route Clips' shadcn UI primitives through the shared Toolkit while preserving its intentional line-tab variant.
-- Release all public npm packages with a patch version bump.
-- 73c36ce: Preserve non-overlapping local edits when a newer authoritative rich-document revision arrives, and report overlapping changes without replacing the local draft.
-
-## 0.19.3
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-- 760d108: Add an opt-in DataGrid edge affordance that reveals horizontally scrollable content without replacing the native scroll surface.
-
-## 0.19.2
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-- 0566ce9: Expose resolved composer model selections so hosts can preserve them during attachment and recovery flows.
-
-## 0.19.1
-
-### Patch Changes
-
-- e74593d: Keep the auth marketing learn-more action in a dedicated top-right layout row.
-- Release all public npm packages with a patch version bump.
-
-## 0.19.0
-
-### Minor Changes
-
-- a1869cc: Render the shared authentication surface with hydratable React and reuse its marketing composition for SSR app entry pages.
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-- 349ce5c: Persist Agent-Native prompt drafts synchronously and keep prompt surfaces isolated across refreshes.
-- 353f95a: Split template marketing home routes from authenticated app entries and add the shared browser auth handoff.
-- f0fb6c5: Use the cube spinner for shared loading indicators and the worded loader for full-page states across apps.
-- 03711a6: Keep app launch loaders animated across remounts, randomize their labels, and smoothly resize the centered label.
-
-## 0.18.0
-
-### Minor Changes
-
-- 163dd55: Add a shared font family picker for design and editor toolbars.
-
-### Patch Changes
-
-- 844fa10: Show the AI initials in collaborator presence avatars and expose the editing status on hover.
-- 4af2889: Use the cube loader for app shells and agent activity, with long-running hints delayed to five minutes.
-- Release all public npm packages with a patch version bump.
-- dcc9f89: Remove the separate AI editing pill so the agent presence circle carries the status tooltip.
-- 5b7a8ea: Replace flashing skeleton pulses with a smooth whole-surface loading shine.
-
-## 0.17.6
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-
-## 0.17.5
-
-### Patch Changes
-
-- ac1ecfc: Keep slash-prefixed prompts when no command handler is available.
-- Release all public npm packages with a patch version bump.
-- 5a12f71: Use opaque white and soft-gray checkerboards for transparency.
-- d2b314b: Keep uploaded files and pasted text visible in chat history without importing new-deck references.
-- 5c96078: Use soft-gray checkerboards for transparency in shared visual color controls.
-
-## 0.17.4
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-
-## 0.17.3
-
-### Patch Changes
-
-- db91905: Standardize Agent-Native product naming while preserving compatibility aliases for existing releases and profiles.
-- Release all public npm packages with a patch version bump.
-
-## 0.17.2
-
-### Patch Changes
-
-- 65a3b88: Keep shared feedback controls clear of the environment badge and editor chrome.
-- Release all public npm packages with a patch version bump.
 
 For the full list of releases, see the [changelog archive](./changelog/archive/CHANGELOG.md).

@@ -719,16 +719,20 @@ async function waitForLiveEditor(filename: string) {
   );
 }
 async function selectScreenRow(name: string) {
-  // A deep selection expands its screen's whole subtree, burying the other
-  // screens' rows. One page call: the button disables itself as rows collapse.
-  await page.evaluate(() =>
-    document
-      .querySelector<HTMLButtonElement>(
-        '[data-layers-panel-action="collapse"]:not(:disabled)',
-      )
-      ?.click(),
-  );
-  await tree.getByRole("button", { name, exact: true }).click();
+  await page.locator('[data-layers-panel-action="filter"]').click();
+  const collapse = page.getByRole("menuitem", { name: "Collapse all" });
+  await collapse.waitFor({ state: "visible" });
+  if (await collapse.isEnabled()) await collapse.click();
+  else await page.keyboard.press("Escape");
+  const row = tree.getByRole("treeitem", { name, exact: true });
+  const extent = await tree.evaluate((el) => el.scrollHeight);
+  for (let top = 0; top <= extent && (await row.count()) === 0; top += 200) {
+    await tree.evaluate((el, next) => {
+      el.scrollTop = next;
+    }, top);
+    await page.waitForTimeout(50);
+  }
+  await row.click();
 }
 async function focusScreen(name: string) {
   await page.keyboard.press("Escape");
@@ -824,7 +828,7 @@ async function runSession() {
       !(await step("select", async () => {
         const modifier = process.platform === "darwin" ? "Meta" : "Control";
         const details = page.getByRole("button", {
-          name: "Typography details",
+          name: "Formatting",
         });
         for (let attempt = 0; attempt < 2; attempt += 1) {
           await page.keyboard.press("Escape");
@@ -928,6 +932,7 @@ async function runSession() {
         .getByRole("button", { name: "Open color picker" })
         .first()
         .click();
+      await page.getByRole("tab", { name: "Custom" }).click();
       // The picker opens in the notation its color was written in, and the
       // board's Tailwind v4 palette is OKLCH, so Hex is a mode to choose.
       const modeSelect = page.getByRole("combobox", { name: "Color model" });
@@ -1006,7 +1011,7 @@ async function runSession() {
         );
         await page.keyboard.up("ControlOrMeta");
         const selectedRows = tree.locator(
-          '[role="treeitem"][aria-selected="true"] [data-layer-row-button]',
+          '[role="treeitem"][aria-selected="true"] .layer-tree-label',
         );
         const selectedInsideScreen = async () =>
           (await selectedRows.count()) > 0 &&

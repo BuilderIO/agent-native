@@ -103,9 +103,14 @@ vi.mock("@agent-native/core/client/write-failure", () => ({
   reportWriteFailure: mocks.reportWriteFailure,
 }));
 
-vi.mock("sonner", () => ({
-  toast: { error: mocks.toastError, info: mocks.toastInfo },
-}));
+vi.mock("@agent-native/toolkit/ui/base-ui/toast", async () => {
+  const { sonnerShapedToast } =
+    await import("@/test-support/sonner-shaped-toast");
+  const recorded = (() => ({
+    toast: { error: mocks.toastError, info: mocks.toastInfo },
+  }))();
+  return { toast: sonnerShapedToast(recorded.toast) };
+});
 
 vi.mock("@/lib/agent-chat", () => ({
   isDesignHostChatEmbed: () => mocks.hostChatEmbed,

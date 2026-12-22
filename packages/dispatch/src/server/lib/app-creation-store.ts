@@ -18,6 +18,7 @@ import { getAppConfig } from "@agent-native/core/app-config";
 import { getDbExec } from "@agent-native/core/db";
 import { and, eq, inArray } from "@agent-native/core/db/schema";
 import {
+  checkWorkspaceAppAccessFromRows,
   getOrgA2ASecret,
   getOrgDomain,
   isWorkspaceAppAccessAllowed,
@@ -100,6 +101,16 @@ const WORKSPACE_APPS_ENV_KEY = "AGENT_NATIVE_WORKSPACE_APPS_JSON";
 const WORKSPACE_APPS_MANIFEST_FILE = "workspace-apps.json";
 const WORKSPACE_APPS_GATEWAY_PATH = "/_workspace/apps";
 const WORKSPACE_APPS_GATEWAY_TIMEOUT_MS = 2_500;
+// A cold gateway misses the first deadline or answers with a gateway error
+// while it boots; one more attempt usually reaches the warm instance.
+const WORKSPACE_APPS_GATEWAY_RETRY_DELAY_MS = 500;
+const TRANSIENT_WORKSPACE_GATEWAY_ERROR_CODES = new Set([
+  "workspace_gateway_timeout",
+  "workspace_gateway_unavailable",
+  "workspace_gateway_http_502",
+  "workspace_gateway_http_503",
+  "workspace_gateway_http_504",
+]);
 const MAX_PENDING_APPS = 50;
 const PENDING_WORKSPACE_APP_TTL_MS = 30 * 24 * 60 * 60 * 1_000;
 const AGENT_CARD_PATH = "/.well-known/agent-card.json";
@@ -1671,7 +1682,10 @@ function appRecordTimestamp(value: string | null | undefined): number {
 
 async function ensureWorkspaceAppRecords(
   apps: WorkspaceAppSummary[],
-  options: { persist?: boolean } = {},
+  options: {
+    persist?: boolean;
+    recordOrgIds?: Map<string, string | null>;
+  } = {},
 ): Promise<WorkspaceAppSummary[]> {
   const readyApps = apps.filter(
     (app) => app.status !== "pending" && !app.isDispatch,
@@ -1849,6 +1863,10 @@ async function ensureWorkspaceAppRecords(
     return apps;
   }
 
+  for (const [id, record] of records) {
+    options.recordOrgIds?.set(id, record.orgId);
+  }
+
   return apps.map((app) => {
     const record = records.get(app.id);
     const owner = record?.ownerEmail.trim() || null;
@@ -1865,6 +1883,7 @@ async function ensureWorkspaceAppRecords(
 
 async function filterWorkspaceAppsByAccess(
   apps: WorkspaceAppSummary[],
+  recordOrgIds: ReadonlyMap<string, string | null>,
 ): Promise<WorkspaceAppSummary[]> {
   let userEmail: string;
   try {
@@ -1876,9 +1895,18 @@ async function filterWorkspaceAppsByAccess(
     return [];
   }
   const orgId = currentOrgId() ?? undefined;
+  const hasOtherOrgRecord = (app: WorkspaceAppSummary) => {
+    const recordOrgId = recordOrgIds.get(app.id);
+    return !!recordOrgId && recordOrgId !== orgId;
+  };
   const visibleIds = new Set<string>();
   const candidates: WorkspaceAppSummary[] = [];
+  const otherOrgApps: WorkspaceAppSummary[] = [];
   for (const app of apps) {
+    if (hasOtherOrgRecord(app)) {
+      otherOrgApps.push(app);
+      continue;
+    }
     if (app.orgEnabled === false) {
       if (app.owner?.trim().toLowerCase() === userEmail.toLowerCase()) {
         visibleIds.add(app.id);
@@ -1925,7 +1953,32 @@ async function filterWorkspaceAppsByAccess(
     }
   }
 
-  return apps.filter((app) => visibleIds.has(app.id));
+  const admittedFromRows = await Promise.all(
+    otherOrgApps.map(async (app) => {
+      try {
+        return (await checkWorkspaceAppAccessFromRows(app.id, {
+          email: userEmail,
+          ...(orgId ? { orgId } : {}),
+        }))
+          ? app.id
+          : null;
+      } catch (error) {
+        console.warn("[dispatch] workspace app row access check failed", error);
+        return null;
+      }
+    }),
+  );
+  for (const id of admittedFromRows) {
+    if (id) visibleIds.add(id);
+  }
+
+  return apps
+    .filter((app) => visibleIds.has(app.id))
+    .map((app) =>
+      hasOtherOrgRecord(app)
+        ? { ...app, orgEnabled: true, owner: null, createdBy: null }
+        : app,
+    );
 }
 
 async function filterOrganizationVisibleWorkspaceApps(
@@ -2072,6 +2125,24 @@ function readWorkspaceAppsFromEnv(): WorkspaceAppSummary[] | null {
 }
 
 async function readWorkspaceAppsFromGateway(): Promise<WorkspaceAppDiscovery | null> {
+  try {
+    return await readWorkspaceAppsFromGatewayOnce();
+  } catch (error) {
+    if (
+      !(error instanceof ActionContractError) ||
+      error instanceof WorkspaceAppsGatewayAuthorizationError ||
+      !TRANSIENT_WORKSPACE_GATEWAY_ERROR_CODES.has(error.errorCode)
+    ) {
+      throw error;
+    }
+    await new Promise((resolve) =>
+      setTimeout(resolve, WORKSPACE_APPS_GATEWAY_RETRY_DELAY_MS),
+    );
+    return readWorkspaceAppsFromGatewayOnce();
+  }
+}
+
+async function readWorkspaceAppsFromGatewayOnce(): Promise<WorkspaceAppDiscovery | null> {
   const configuredBase = getAppConfig().workspace.gatewayUrl?.trim();
   if (!configuredBase) return null;
   const baseUrl = workspaceGatewayBaseUrl();
@@ -2617,8 +2688,10 @@ async function listWorkspaceAppsWithPrincipal(
     { persist = true }: FinalizeWorkspaceAppsOptions = {},
   ) => {
     const annotated = await applyArchivedAndPending(apps);
+    const recordOrgIds = new Map<string, string | null>();
     const recorded = await ensureWorkspaceAppRecords(annotated, {
       persist: persist && currentOrgId() !== null,
+      recordOrgIds,
     });
     const listed = options.includeArchived
       ? recorded
@@ -2630,7 +2703,7 @@ async function listWorkspaceAppsWithPrincipal(
             candidates,
             requireWorkspaceAppOrgId(),
           )
-        : await filterWorkspaceAppsByAccess(candidates);
+        : await filterWorkspaceAppsByAccess(candidates, recordOrgIds);
     return maybeIncludeAgentCards(visible, options);
   };
   let gatewayDenial: WorkspaceAppsGatewayAuthorizationError | null = null;

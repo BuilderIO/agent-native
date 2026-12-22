@@ -603,6 +603,7 @@ function drawnColumns(
       add(column.key);
       add(column.linkKey);
     }
+    add(config.subtotalKey);
     return all.filter((column) => read.has(column));
   }
   if (chartPanel.chartType === "metric") {
@@ -729,6 +730,7 @@ function namedColumns(chart: AnalyticsCaptureChartConfig): Set<string> {
       // A metric's comparison reads these when its settings name none.
       chart.comparison?.previousKey ?? "previous_value",
       chart.comparison?.periodKey ?? "period",
+      chart.subtotalKey,
       ...(chart.columns ?? []).flatMap((column) => [
         column.key,
         column.linkKey,

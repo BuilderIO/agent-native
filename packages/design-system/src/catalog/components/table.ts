@@ -7,6 +7,11 @@ export const tableProps = {
     "The table's column layout algorithm.",
     "auto",
   ),
+  dividers: enumProp(
+    ["row", "none"],
+    "`row` draws a hairline under every row; `none` draws none, and a hovered or selected row is a tint with rounded corners.",
+    "row",
+  ),
 } as const;
 
 export const tableRowProps = {

@@ -2,9 +2,11 @@ import {
   RemoteSelectionRings,
   RecentEditHighlights,
 } from "@agent-native/toolkit/collab-ui";
+import type { AppFramePreview } from "@shared/live-patch";
 
 import { getInteractFrameCornerClass } from "@/components/design/interact-frame-corners";
 import { shouldRenderOverviewReviewCanvas } from "@/components/design/multi-screen/board-surface-html";
+import type { AppFrameLabel } from "@/components/design/multi-screen/types";
 import { MultiScreenCanvas } from "@/components/design/MultiScreenCanvas";
 import { ReviewCanvasPins } from "@/components/visual-editor";
 
@@ -33,6 +35,19 @@ import type { EditorToolsAndVectors } from "../domains/use-editor-tools-and-vect
 import { findInteractDevicePreset } from "../responsive-interact";
 import { findDesignFileByScreenTarget } from "../screen-command-utils";
 import type { DesignData } from "../types";
+
+function withAppFramePreview(
+  labels: Record<string, AppFrameLabel> | undefined,
+  preview: Readonly<Partial<Record<string, AppFramePreview>>>,
+): Record<string, AppFrameLabel> | undefined {
+  if (!labels) return labels;
+  return Object.fromEntries(
+    Object.entries(labels).map(([id, label]) => [
+      id,
+      { ...label, ...(preview[id] ? { preview: preview[id] } : {}) },
+    ]),
+  );
+}
 
 export function renderOverviewCanvas({
   editorCore,
@@ -66,7 +81,9 @@ export function renderOverviewCanvas({
   chromeInsetLeft,
   chromeInsetRight,
   selectedPenPathNodeId,
+  appFramePreview,
 }: {
+  appFramePreview: Readonly<Record<string, AppFramePreview>>;
   editorCore: EditorCore;
   editorHistory: EditorHistory;
   editorGenerationAndAccess: EditorGenerationAndAccess;
@@ -317,6 +334,13 @@ export function renderOverviewCanvas({
         exportPreviewScreenId={exportPreviewScreenId}
         hiddenScreenIds={hiddenLayerIds}
         lockedScreenIds={lockedLayerIds}
+        appFrameLabels={withAppFramePreview(
+          editorModes.appFrameLabels,
+          appFramePreview,
+        )}
+        liveBuilding={editorModes.liveBuilding}
+        liveFrameId={editorModes.appScreenId}
+        onEditLiveFrame={editorModes.editLiveFrame}
         pixelGridEnabled={pixelGrid}
         snapToPixelGrid={snapToPixelGrid}
         showRulers={rulers}

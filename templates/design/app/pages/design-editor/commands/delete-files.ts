@@ -1,9 +1,9 @@
 import { useActionMutation } from "@agent-native/core/client/hooks";
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import type { CanvasFrameGeometryById } from "@shared/canvas-frames";
 import { pruneDesignVariantSets } from "@shared/deleted-file-metadata";
 import type { QueryClient } from "@tanstack/react-query";
 import type { Dispatch, RefObject, SetStateAction } from "react";
-import { toast } from "sonner";
 
 import type { ElementInfo } from "@/components/design/types";
 import type { ClipboardContentLineage } from "@/lib/clipboard-content-lineage";
@@ -396,7 +396,7 @@ export async function runDeleteFiles(
       ];
     } else {
       clearPendingHistory?.();
-      toast.error(t("common.genericError"));
+      toast.add({ type: "error", title: t("common.genericError") });
     }
   }
 
@@ -425,11 +425,13 @@ export async function runDeleteFiles(
       queryKey: ["action", "get-design"],
     });
     if (rejected) {
-      toast.error(
-        rejected.reason instanceof Error
-          ? rejected.reason.message
-          : t("common.genericError"),
-      );
+      toast.add({
+        type: "error",
+        title:
+          rejected.reason instanceof Error
+            ? rejected.reason.message
+            : t("common.genericError"),
+      });
     }
     if (recordDeletionHistory) clearPendingHistory?.();
   }

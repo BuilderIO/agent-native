@@ -1,10 +1,11 @@
 import { openCommandMenu } from "@agent-native/toolkit/app/shared";
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import { isBoardFile } from "@shared/board-file";
+import { JUST_THIS_ONE_ATTRIBUTE } from "@shared/code-layer";
 import type { MotionPrototypeTransitionDecodeResult } from "@shared/motion-prototype-transition";
 import { isRunningAppSourceType } from "@shared/source-mode";
 import { visualEditPreviewForViewer } from "@shared/visual-edit-preview";
 import { useState, useEffect, useCallback } from "react";
-import { toast } from "sonner";
 
 import type { IframeHotkeyPayload } from "@/components/design/design-canvas/iframe-events";
 import { recordDesignPerformance } from "@/components/design/design-trace";
@@ -242,6 +243,7 @@ export function useEditorScreenRendering({
     canEditLiveScreen,
     designFusionUrl,
     fusionAppStarting,
+    fusionRunReloadNonce,
   } = editorLiveEditsAndPresence;
   const {
     hoveredCanvasSelectorCandidates,
@@ -297,6 +299,8 @@ export function useEditorScreenRendering({
     previewColorScheme,
     screenReloadNonces,
     handleModeChange,
+    appScreenId,
+    editLiveFrame,
   } = editorModes;
   const { exportPreviewScreenId } = editorExportAndHandoff;
   const {
@@ -378,6 +382,10 @@ export function useEditorScreenRendering({
         breakpointWidthPx?: number;
       } = {},
     ) => {
+      if (intent && screenId === appScreenId) {
+        editLiveFrame();
+        return;
+      }
       const currentSelection = selectedElementRef.current;
       const supersededEcho = intent
         ? false
@@ -397,7 +405,7 @@ export function useEditorScreenRendering({
       }
       handleScreenElementSelect(screenId, info, intent, options);
     },
-    [handleScreenElementSelect],
+    [handleScreenElementSelect, appScreenId, editLiveFrame],
   );
 
   const handleIframeHotkey = useCallback((payload: IframeHotkeyPayload) => {
@@ -525,12 +533,13 @@ export function useEditorScreenRendering({
         codeLayerSourceForScreen(screenId),
       );
       if (patch.status !== "applied") {
-        toast.error(
-          codeLayerPatchMessage(
+        toast.add({
+          type: "error",
+          title: codeLayerPatchMessage(
             patch.status === "failed" ? patch.reason : null,
             t("designEditor.patchProof.selectorMissing"),
           ),
-        );
+        });
         return false;
       }
       if (patch.content === content) return true;
@@ -564,6 +573,7 @@ export function useEditorScreenRendering({
       const STRIP_ATTRS = [
         "data-agent-native-node-id",
         "data-code-layer-id",
+        JUST_THIS_ONE_ATTRIBUTE,
       ] as const;
       for (const attr of STRIP_ATTRS) {
         doc.querySelectorAll(`[${attr}]`).forEach((el) => {
@@ -910,7 +920,9 @@ export function useEditorScreenRendering({
             screenSnapshotOnly ? undefined : handleLiveRoutePathChange
           }
           previewColorScheme={screenIsActive ? previewColorScheme : null}
-          previewReloadNonce={screenReloadNonces[screen.id] ?? 0}
+          previewReloadNonce={
+            (screenReloadNonces[screen.id] ?? 0) + fusionRunReloadNonce
+          }
           onPreviewThemeStatus={handlePreviewThemeStatus}
           onPrototypeNavigate={
             mode === "interact" && screenIsActive
@@ -951,6 +963,7 @@ export function useEditorScreenRendering({
           onBootStart={renderOptions?.onBootStart}
           onBootReady={renderOptions?.onBootReady}
           onRuntimeReload={renderOptions?.onRuntimeReload}
+          onReviewPanToReveal={renderOptions?.onReviewPanToReveal}
           onExternalContentSnapshot={
             screenSnapshotOnly
               ? undefined
@@ -1064,6 +1077,10 @@ export function useEditorScreenRendering({
             });
           }}
           onElementMarqueeSelect={(infos, intent) => {
+            if (intent && screen.id === appScreenId) {
+              editLiveFrame();
+              return;
+            }
             activateResponsiveScope();
             handleScreenElementMarqueeSelect(screen.id, infos, intent);
           }}
@@ -1215,6 +1232,7 @@ export function useEditorScreenRendering({
       getRuntimeVerificationSnapshotCallback,
       designFusionUrl,
       fusionAppStarting,
+      fusionRunReloadNonce,
       handleComponentSourceJump,
       inScreenGradientEditTarget,
       handleInScreenGradientEditChange,
@@ -1257,6 +1275,8 @@ export function useEditorScreenRendering({
       hiddenLayerIds,
       handleIframeElementSelect,
       handleScreenElementMarqueeSelect,
+      appScreenId,
+      editLiveFrame,
       handleScreenElementHover,
       handleEditorDragStateChange,
       handleScreenElementClear,

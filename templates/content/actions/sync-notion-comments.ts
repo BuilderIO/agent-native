@@ -3,10 +3,16 @@ import {
   fail,
   isOutsideAgentCall,
 } from "@agent-native/core/action";
-import { and, eq, isNull } from "drizzle-orm";
 import { z } from "zod";
 
-import { getDb, schema } from "../server/db/index.js";
+import { getDb } from "../server/db/index.js";
+import {
+  addDocumentComment,
+  type NewDocumentComment,
+  prepareDocumentComments,
+  readDocumentCommentRows,
+  saveDocumentComments,
+} from "../server/lib/document-comment-store.js";
 import { assertAgentsMayCommentOnPageId } from "./_document-agent-lock.js";
 import { getNotionDocumentOwner } from "./_notion-action-utils.js";
 
@@ -48,31 +54,25 @@ export default defineAction({
     const notionPageId = syncLink.remotePageId;
     const accessToken = connection.accessToken;
     const db = getDb();
-    const ownerEmail = owner;
 
     const notionComments = await listNotionComments(notionPageId, accessToken);
     // Notion can take a while; a person may have set Can view meanwhile.
     await assertAgentsMayCommentOnPageId(documentId, ctx);
     let pulled = 0;
+    await prepareDocumentComments(documentId);
+    const addPulled = async (comment: NewDocumentComment) => {
+      if (!(await db.transaction((tx) => addDocumentComment(tx, comment))))
+        fail("A comment from Notion could not be saved", { statusCode: 409 });
+    };
 
     const existingByNotionId = new Map<
       string,
       { id: string; threadId: string; parentId: string | null }
     >();
-    const existingRows = await db
-      .select({
-        id: schema.documentComments.id,
-        threadId: schema.documentComments.threadId,
-        parentId: schema.documentComments.parentId,
-        notionCommentId: schema.documentComments.notionCommentId,
-      })
-      .from(schema.documentComments)
-      .where(
-        and(
-          eq(schema.documentComments.documentId, documentId),
-          eq(schema.documentComments.ownerEmail, ownerEmail),
-        ),
-      );
+    const existingRows = await readDocumentCommentRows(db, {
+      documentId,
+      pageOwner: owner,
+    });
     for (const row of existingRows) {
       if (row.notionCommentId) {
         existingByNotionId.set(row.notionCommentId, {
@@ -109,9 +109,8 @@ export default defineAction({
       if (existingByNotionId.has(nc.id)) continue;
 
       const id = Math.random().toString(36).slice(2, 14);
-      await db.insert(schema.documentComments).values({
+      await addPulled({
         id,
-        ownerEmail,
         documentId,
         threadId: id,
         parentId: null,
@@ -136,9 +135,8 @@ export default defineAction({
       const root = threadRootByDiscussionId.get(nc.discussion_id!);
       if (!root) {
         const id = Math.random().toString(36).slice(2, 14);
-        await db.insert(schema.documentComments).values({
+        await addPulled({
           id,
-          ownerEmail,
           documentId,
           threadId: id,
           parentId: null,
@@ -153,9 +151,8 @@ export default defineAction({
       }
 
       const id = Math.random().toString(36).slice(2, 14);
-      await db.insert(schema.documentComments).values({
+      await addPulled({
         id,
-        ownerEmail,
         documentId,
         threadId: root.threadId,
         parentId: root.id,
@@ -168,25 +165,14 @@ export default defineAction({
       pulled++;
     }
 
-    const unsortedLocalComments = await db
-      .select({
-        id: schema.documentComments.id,
-        content: schema.documentComments.content,
-        threadId: schema.documentComments.threadId,
-        parentId: schema.documentComments.parentId,
-      })
-      .from(schema.documentComments)
-      .where(
-        and(
-          eq(schema.documentComments.documentId, documentId),
-          eq(schema.documentComments.ownerEmail, ownerEmail),
-          isNull(schema.documentComments.notionCommentId),
-          eq(schema.documentComments.resolved, 0),
-          // Notion has one body; a thread in another Blocks field tab (its
-          // replies carry the same field) stays in Content.
-          isNull(schema.documentComments.fieldId),
-        ),
-      );
+    const comments = await readDocumentCommentRows(db, {
+      documentId,
+      pageOwner: owner,
+    });
+    const pageBodyComments = comments.filter(({ fieldId }) => fieldId === null);
+    const unsortedLocalComments = pageBodyComments.filter(
+      ({ notionCommentId, resolved }) => notionCommentId === null && !resolved,
+    );
     const localComments = [
       ...unsortedLocalComments.filter((c) => c.parentId === null),
       ...unsortedLocalComments.filter((c) => c.parentId !== null),
@@ -203,20 +189,12 @@ export default defineAction({
         if (rootDiscussionIdByThreadId.has(lc.threadId)) {
           discussionId = rootDiscussionIdByThreadId.get(lc.threadId) ?? null;
         } else {
-          const [root] = await db
-            .select({
-              notionDiscussionId: schema.documentComments.notionDiscussionId,
-            })
-            .from(schema.documentComments)
-            .where(
-              and(
-                eq(schema.documentComments.documentId, documentId),
-                eq(schema.documentComments.ownerEmail, ownerEmail),
-                eq(schema.documentComments.threadId, lc.threadId),
-                isNull(schema.documentComments.parentId),
-              ),
-            )
-            .limit(1);
+          const thread = await readDocumentCommentRows(db, {
+            documentId,
+            threadId: lc.threadId,
+            pageOwner: owner,
+          });
+          const root = thread.find(({ parentId }) => parentId === null);
           discussionId = root?.notionDiscussionId ?? null;
           rootDiscussionIdByThreadId.set(lc.threadId, discussionId);
         }
@@ -229,18 +207,22 @@ export default defineAction({
         discussionId,
       );
       if (created) {
-        await db
-          .update(schema.documentComments)
-          .set({
-            notionCommentId: created.id,
-            notionDiscussionId: created.discussionId,
-          })
-          .where(
-            and(
-              eq(schema.documentComments.id, lc.id),
-              eq(schema.documentComments.ownerEmail, ownerEmail),
-            ),
+        await db.transaction(async (tx) => {
+          const sent = await readDocumentCommentRows(
+            tx,
+            { documentId, ids: [lc.id], pageOwner: owner },
+            "wait",
           );
+          await saveDocumentComments(
+            tx,
+            documentId,
+            sent.map((comment) => ({
+              ...comment,
+              notionCommentId: created.id,
+              notionDiscussionId: created.discussionId,
+            })),
+          );
+        });
         if (!isReply) {
           rootDiscussionIdByThreadId.set(lc.threadId, created.discussionId);
         }

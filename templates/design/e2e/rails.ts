@@ -9,7 +9,12 @@ import { parse } from "parse5";
 import { NATIVE_RENDER_CONTEXT_LEDGER_KEY } from "../shared/native-local-export";
 import { e2eBaseURL } from "./base-url";
 import { isEditorUrl, waitForEditorBoot } from "./editor-boot";
-import { appPath, gotoEditor, postUiAction } from "./helpers";
+import {
+  appPath,
+  ERROR_TOAST_SELECTOR,
+  gotoEditor,
+  postUiAction,
+} from "./helpers";
 
 const NODE_ID = "data-agent-native-node-id";
 const SAVE_REQUEST =
@@ -182,7 +187,7 @@ export class App {
         });
       }
     });
-    await page.addInitScript(() => {
+    await page.addInitScript((selector: string) => {
       const seen: string[] = [];
       const scriptedSandboxes: string[] = [];
       const recorder = window as unknown as {
@@ -192,9 +197,7 @@ export class App {
       recorder.__e2eErrorToasts = seen;
       recorder.__e2eScriptedSandboxes = scriptedSandboxes;
       new MutationObserver(() => {
-        for (const toast of document.querySelectorAll(
-          '[data-sonner-toast][data-type="error"]',
-        )) {
+        for (const toast of document.querySelectorAll(selector)) {
           const text = (toast.textContent ?? "").trim();
           if (text && !seen.includes(text)) seen.push(text);
         }
@@ -216,7 +219,7 @@ export class App {
         attributes: true,
         attributeFilter: ["sandbox", "srcdoc"],
       });
-    });
+    }, ERROR_TOAST_SELECTOR);
   }
 
   /** A failure the test expects; anything else fails the test at teardown. */

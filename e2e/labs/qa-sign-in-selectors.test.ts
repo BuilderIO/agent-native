@@ -5,7 +5,7 @@ import test from "node:test";
 
 import { parse } from "yaml";
 
-import { qaAuthMode } from "./qa-sign-in-selectors.ts";
+import { needsPersonAnnotation, qaAuthMode } from "./qa-sign-in-selectors.ts";
 
 type AuthInput = { inputs: { auth: { default: string } } };
 type Job = {
@@ -35,6 +35,19 @@ await test("the default QA sign-in never requests a magic link", () => {
   }
   assert.equal(qaAuthMode("qa-email-link").requestsMagicLink, true);
   assert.throws(() => qaAuthMode("runner-session"), /Unsupported/);
+});
+
+await test("a refused magic-link request is annotated as needing a person, and anything else is not", () => {
+  assert.equal(
+    needsPersonAnnotation(400),
+    "::error::needs-person:provider-refusal Labs answered 400 to the magic-link request",
+  );
+  assert.match(
+    needsPersonAnnotation(503) ?? "",
+    /^::error::needs-person:provider-refusal .* 503 /,
+  );
+  assert.equal(needsPersonAnnotation(200), null);
+  assert.equal(needsPersonAnnotation(302), null);
 });
 
 await test("live verify defaults to password sign-in and never runs on a schedule", () => {

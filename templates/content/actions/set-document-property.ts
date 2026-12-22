@@ -1,7 +1,11 @@
 import { ActionContractError } from "@agent-native/core";
 import { defineAction, type ActionRunContext } from "@agent-native/core/action";
 import type { DbExec } from "@agent-native/core/db";
-import { assertAccess, currentAccess } from "@agent-native/core/sharing";
+import {
+  assertAccess,
+  currentAccess,
+  ROLE_RANK,
+} from "@agent-native/core/sharing";
 import { and, eq, isNull, ne } from "drizzle-orm";
 import { z } from "zod";
 
@@ -34,6 +38,8 @@ import {
 } from "../server/live-copy/write.js";
 import {
   blocksStorageTarget,
+  isBlockedByProperty,
+  isBlockingProperty,
   isBlocksPropertyType,
   isComputedPropertyType,
   normalizePropertyValue,
@@ -89,8 +95,51 @@ import {
   nanoid,
   normalizedValueJson,
 } from "./_property-utils.js";
-import { validateRelationWrite } from "./_relation-values.js";
+import {
+  planBlockingWrite,
+  validateRelationWrite,
+} from "./_relation-values.js";
 import { lockDocumentRows } from "./_row-lock-order.js";
+
+type PropertyDefinitionRow =
+  typeof schema.documentPropertyDefinitions.$inferSelect;
+
+async function blockedByDefinitionOf(
+  db: ReturnType<typeof getDb>,
+  databaseId: string,
+): Promise<PropertyDefinitionRow> {
+  const definitions: PropertyDefinitionRow[] = await db
+    .select()
+    .from(schema.documentPropertyDefinitions)
+    .where(eq(schema.documentPropertyDefinitions.databaseId, databaseId));
+  const blockedBy = definitions.find((definition) =>
+    isBlockedByProperty({
+      type: definition.type,
+      options: parsePropertyOptions(definition.optionsJson),
+    }),
+  );
+  if (!blockedBy) {
+    throw new ActionContractError(
+      "This collection has no Blocked by column, so Blocking has nothing to change. Turn on Dependencies first.",
+      { errorCode: "DEPENDENCY_BLOCKED_BY_MISSING", statusCode: 400 },
+    );
+  }
+  return blockedBy;
+}
+
+async function assertDependencyRowEditable(documentId: string) {
+  const rowAccess = await resolveContentDocumentAccess(documentId);
+  if (!rowAccess || ROLE_RANK[rowAccess.role] < ROLE_RANK.editor) {
+    throw new ActionContractError(
+      "You can't edit one of the rows this would change.",
+      {
+        errorCode: "DEPENDENCY_ROW_NOT_EDITABLE",
+        details: { documentId },
+        statusCode: 403,
+      },
+    );
+  }
+}
 
 function assertPageRevision(
   baseRevision: string,
@@ -332,7 +381,7 @@ export default defineAction({
       .nonnegative()
       .optional()
       .describe(
-        "Write only if the property's generation still equals this one, from propertyGenerations on get-document or get-content-database. A mismatch writes nothing and fails with PROPERTY_GENERATION_CONFLICT. Not for Blocks fields.",
+        "Write only if the property's generation still equals this one, from propertyGenerations on get-document or get-content-database. A mismatch writes nothing and fails with PROPERTY_GENERATION_CONFLICT. Not for Blocks fields or a Blocking column.",
       ),
   }),
   changeResource: (input) => documentChangeResource(input.documentId),
@@ -666,10 +715,43 @@ export default defineAction({
       return blocksResult(content);
     }
 
+    const dependencyColumn = {
+      type,
+      options: parsePropertyOptions(definition.optionsJson),
+    };
+    const writesBlocking =
+      type === "relation" && isBlockingProperty(dependencyColumn);
+    if (type === "relation" && isBlockedByProperty(dependencyColumn)) {
+      await assertDependencyRowEditable(documentId);
+    }
+    const checkedBlockingRows = new Set<string>();
+    if (writesBlocking && expectedGeneration !== undefined) {
+      throw new ActionContractError(
+        "Blocking is worked out from other rows' Blocked by, so it has no generation to guard. Guard Blocked by on those rows instead.",
+        {
+          errorCode: "PROPERTY_GENERATION_UNSUPPORTED",
+          details: { propertyId },
+          statusCode: 400,
+        },
+      );
+    }
+    if (writesBlocking) {
+      const changes = await planBlockingWrite(db, {
+        databaseId: database.id,
+        blockedByDefinition: await blockedByDefinitionOf(db, database.id),
+        documentId,
+        nextValue: value,
+      });
+      for (const change of changes) {
+        await assertDependencyRowEditable(change.documentId);
+        checkedBlockingRows.add(change.documentId);
+      }
+    }
+
     let valueJson = normalizedValueJson(type, value);
     let webhookEvents = 0;
     let ruleRuns = 0;
-    let generation = 0;
+    let generation: number | undefined = 0;
     let changeId: number | null = null;
     await db.transaction(async (tx) => {
       await lockContentDatabaseMutation(
@@ -754,6 +836,117 @@ export default defineAction({
           documentId,
           { [propertyId]: expectedGeneration },
         );
+      }
+      if (
+        writesBlocking &&
+        isBlockingProperty({
+          type: lockedType,
+          options: parsePropertyOptions(lockedDefinition.optionsJson),
+        })
+      ) {
+        const lockedDb = tx as unknown as ReturnType<typeof getDb>;
+        const blockedByDefinition = await blockedByDefinitionOf(
+          lockedDb,
+          database.id,
+        );
+        const changes = await planBlockingWrite(tx, {
+          databaseId: database.id,
+          blockedByDefinition,
+          documentId,
+          nextValue: value,
+        });
+        if (
+          changes.some((change) => !checkedBlockingRows.has(change.documentId))
+        ) {
+          throw new ActionContractError(
+            "Blocked by changed on another row while this was saving. Read the row again and retry.",
+            { errorCode: "DEPENDENCY_CHANGED", statusCode: 409 },
+          );
+        }
+        if (
+          keysAFreezeRule(
+            await columnRuleDefinitions(lockedDb, database.id),
+            blockedByDefinition.id,
+          )
+        ) {
+          await lockDocumentRows(
+            lockedDb,
+            changes.map((change) => change.documentId),
+          );
+        }
+        const rows = [];
+        for (const change of changes) {
+          await assertPropertyWritableByRowMutation(
+            lockedDb,
+            database.id,
+            blockedByDefinition,
+            { value: change.ids },
+          );
+          const nextValueJson = serializePropertyValue(change.ids);
+          const existing = firstRow(
+            await tx
+              .select({
+                id: schema.documentPropertyValues.id,
+                valueJson: schema.documentPropertyValues.valueJson,
+              })
+              .from(schema.documentPropertyValues)
+              .where(
+                and(
+                  eq(
+                    schema.documentPropertyValues.documentId,
+                    change.documentId,
+                  ),
+                  eq(
+                    schema.documentPropertyValues.propertyId,
+                    blockedByDefinition.id,
+                  ),
+                ),
+              ),
+          );
+          if (existing) {
+            await tx
+              .update(schema.documentPropertyValues)
+              .set({ valueJson: nextValueJson, updatedAt: now })
+              .where(eq(schema.documentPropertyValues.id, existing.id));
+          } else {
+            await tx.insert(schema.documentPropertyValues).values({
+              id: nanoid(),
+              ownerEmail: database.ownerEmail,
+              documentId: change.documentId,
+              propertyId: blockedByDefinition.id,
+              valueJson: nextValueJson,
+              createdAt: now,
+              updatedAt: now,
+            });
+          }
+          rows.push({
+            documentId: change.documentId,
+            changes: [
+              {
+                definition: blockedByDefinition,
+                oldValueJson: existing?.valueJson,
+                newValueJson: nextValueJson,
+              },
+            ],
+          });
+        }
+        if (rows.length > 0) {
+          const propertyChanges = {
+            databaseId: database.id,
+            rows,
+            actor: contentChangeActor(ctx),
+          };
+          webhookEvents = await enqueuePropertyChangeWebhooks(
+            lockedDb,
+            propertyChanges,
+          );
+          ruleRuns = await enqueuePropertyChangeRuleRuns(
+            lockedDb,
+            propertyChanges,
+          );
+        }
+        generation = undefined;
+        return;
       }
       if (lockedType === "relation") {
         const [stored] = await tx

@@ -30,6 +30,7 @@ import {
 } from "./credential-provider.js";
 import {
   getRequestBuilderStorageCredentialOrgId,
+  getRequestContext,
   getRequestOrgId,
   getRequestUserEmail,
 } from "./request-context.js";
@@ -252,6 +253,15 @@ export async function resolveBuilderRequestAuthorization(
     forceRefresh?: boolean;
   } = {},
 ): Promise<BuilderRequestAuthorization | null> {
+  const studioKey = getRequestContext()?.anStudio?.key;
+  if (studioKey) {
+    return {
+      token: studioKey.privateKey,
+      authorization: `Bearer ${studioKey.privateKey}`,
+      source: "legacy",
+      legacyPublicKey: studioKey.spaceId,
+    };
+  }
   const ownerEmail = getRequestUserEmail();
   const { orgId, storageOnly } = getBuilderCredentialScope();
 

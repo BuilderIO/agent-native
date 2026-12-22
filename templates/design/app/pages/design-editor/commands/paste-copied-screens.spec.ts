@@ -5,7 +5,12 @@ import { MutationObserver, QueryClient } from "@tanstack/react-query";
 import type { RefObject } from "react";
 import { describe, expect, it, vi } from "vitest";
 
-vi.mock("sonner", () => ({ toast: { error: vi.fn() } }));
+vi.mock("@agent-native/toolkit/ui/base-ui/toast", async () => {
+  const { sonnerShapedToast } =
+    await import("@/test-support/sonner-shaped-toast");
+  const recorded = (() => ({ toast: { error: vi.fn() } }))();
+  return { toast: sonnerShapedToast(recorded.toast) };
+});
 
 import type { VisibleCanvasRect } from "@/components/design/multi-screen/types";
 import type { DesignClipboardScreenEntry } from "@/lib/design-import";

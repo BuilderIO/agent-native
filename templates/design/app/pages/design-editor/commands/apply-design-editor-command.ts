@@ -23,6 +23,12 @@ import {
   clampZoom,
   shouldDeferOverviewZoomCommand,
 } from "@/pages/design-editor/overview-camera";
+import {
+  canRotateInteractDevice,
+  isInteractFormat,
+  rotateInteractDevice,
+  type InteractFormat,
+} from "@/pages/design-editor/responsive-interact";
 import { findDesignFileByScreenTarget } from "@/pages/design-editor/screen-command-utils";
 import {
   getDesignToolActivationState,
@@ -51,6 +57,7 @@ export interface ApplyDesignEditorCommandArgs {
     SetStateAction<{ width: number; height: number }>
   >;
   setInteractTheme: Dispatch<SetStateAction<InteractThemeMode>>;
+  setInteractFormat?: Dispatch<SetStateAction<InteractFormat>>;
   setMode: Dispatch<SetStateAction<EditorMode>>;
   setPinMode: Dispatch<SetStateAction<boolean>>;
   setOverviewSelectedScreenIds: Dispatch<SetStateAction<string[]>>;
@@ -74,6 +81,7 @@ export interface ApplyDesignEditorCommandArgs {
   ) => void;
   /** False frames the named screen without selecting it. Defaults to true. */
   selectTargetScreen?: boolean;
+  requestLiveFrameCopy?: () => void;
 }
 
 export function runApplyDesignEditorCommand(
@@ -89,6 +97,7 @@ export function runApplyDesignEditorCommand(
     setInteractDeviceName,
     setInteractDeviceSize,
     setInteractTheme,
+    setInteractFormat,
     setMode,
     setOverviewSelectedScreenIds,
     setPinMode,
@@ -104,6 +113,7 @@ export function runApplyDesignEditorCommand(
     viewModeRef,
     requestCameraFit,
     selectTargetScreen = true,
+    requestLiveFrameCopy,
   }: ApplyDesignEditorCommandArgs,
   command: DesignEditorCommand | Record<string, unknown>,
 ) {
@@ -145,6 +155,9 @@ export function runApplyDesignEditorCommand(
         : requestedEditorView;
 
   const targetView = editorView ?? viewModeRef.current;
+  if (commandRecord.copyLiveFrame === true && canEditDesign) {
+    requestLiveFrameCopy?.();
+  }
 
   const leftPanel =
     normalizeDesignLeftPanel(command.leftPanel) ??
@@ -172,7 +185,6 @@ export function runApplyDesignEditorCommand(
     const nextTool = effectiveCommandTool ?? fallback;
     const activation = getDesignToolActivationState(nextTool);
     setActiveTool(nextTool);
-    if (nextTool === "comment") setActiveLeftPanel("threads");
     setMode(activation.mode);
     setPinMode(activation.pinMode);
   };
@@ -309,12 +321,21 @@ export function runApplyDesignEditorCommand(
 
   // An explicit device wins over the one derived from the screen above.
   if (requestedInteractDevice) {
-    setInteractDeviceName(requestedInteractDevice.name);
-    setInteractDeviceSize({
-      width: requestedInteractDevice.width,
-      height: requestedInteractDevice.height,
-    });
+    const landscape =
+      commandRecord.interactOrientation === "landscape" &&
+      canRotateInteractDevice(requestedInteractDevice.category);
+    const device = landscape
+      ? rotateInteractDevice(requestedInteractDevice)
+      : requestedInteractDevice;
+    setInteractDeviceName(device.name);
+    setInteractDeviceSize({ width: device.width, height: device.height });
   }
+  const requestedInteractFormat = isInteractFormat(commandRecord.interactFormat)
+    ? commandRecord.interactFormat
+    : requestedInteractDevice
+      ? "fixed"
+      : null;
+  if (requestedInteractFormat) setInteractFormat?.(requestedInteractFormat);
 
   return true;
 }

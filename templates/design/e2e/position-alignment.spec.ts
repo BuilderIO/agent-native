@@ -245,7 +245,7 @@ function alignButton(page: Page, label: string) {
 async function selectLayer(page: Page, layerName: string) {
   const tree = page.getByRole("tree", { name: "Layers" });
   const row = tree
-    .getByRole("button", { name: layerName, exact: true })
+    .getByRole("treeitem", { name: layerName, exact: true })
     .first();
   for (let attempt = 0; attempt < 6; attempt += 1) {
     if (await row.isVisible().catch(() => false)) break;
@@ -769,7 +769,7 @@ test("Auto Layout matrix centers both axes and persists after reload", async ({
   await openEditPanel(page, designId);
   await selectLayer(page, "Layout frame");
 
-  const center = page.getByRole("button", {
+  const center = page.getByRole("radio", {
     name: "middle center",
     exact: true,
   });

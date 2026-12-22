@@ -2930,9 +2930,14 @@ describe("AgentChat lifecycle", () => {
       await act(async () => {
         vi.advanceTimersByTime(1_000);
       });
-      expect(
-        work?.querySelector(".agentkit-activities-summary")?.textContent,
-      ).toBe("Reviewing results");
+      const summary = work?.querySelector<HTMLElement>(
+        ".agentkit-activities-summary",
+      );
+      expect(summary?.textContent).toBe("Working");
+      expect(work?.textContent.match(/Reviewing results/g)).toHaveLength(1);
+      await act(async () => summary?.click());
+      expect(work?.dataset.open).toBe("false");
+      expect(summary?.textContent).toBe("Reviewing results");
     } finally {
       vi.useRealTimers();
     }

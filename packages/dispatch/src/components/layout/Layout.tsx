@@ -31,6 +31,7 @@ import {
 import { appBasePath, appPath } from "@agent-native/core/client/api-path";
 import {
   readClientAppState,
+  setClientAppState,
   writeClientAppState,
 } from "@agent-native/core/client/application-state";
 import { getBrowserTabId } from "@agent-native/core/client/browser-tab-id";
@@ -59,6 +60,7 @@ import {
   ownDraftRows,
   useOwnershipChatHistory,
 } from "@agent-native/toolkit/app/chat/ownership-history";
+import { DESKTOP_DOWNLOAD_URL } from "@agent-native/toolkit/app/desktop-download";
 import { FeedbackButton } from "@agent-native/toolkit/app/feedback";
 import { NotificationsBell } from "@agent-native/toolkit/app/notifications";
 import {
@@ -86,8 +88,6 @@ import {
   IconLayoutSidebarLeftExpand,
   IconSettings,
   IconShield,
-  IconPlugConnected,
-  IconClock,
   IconWorld,
   IconDeviceDesktop,
 } from "@tabler/icons-react";
@@ -99,6 +99,7 @@ import {
   useState,
   useContext,
   useCallback,
+  type ComponentProps,
   type ComponentType,
   type CSSProperties,
   type ReactNode,
@@ -124,6 +125,12 @@ import {
   resolveDispatchChatFirstAppTarget,
   visibleChatFirstSurfaceTabId,
 } from "../../lib/chat-first-pane";
+import {
+  readChatHistoryIncludesExternal,
+  useChatHistoryIncludesExternal,
+  writeChatHistoryIncludesExternal,
+} from "../../lib/chat-history-source";
+import { isPublicDispatchHost } from "../../lib/dispatch-host";
 import { getDispatchRunThreadContext } from "../../lib/dispatch-run-thread.js";
 import {
   chatFirstExternalApps,
@@ -160,6 +167,7 @@ import {
   parsePersistedChatFirstPane,
 } from "../../shared/chat-first-pane";
 import { AppIcon } from "../app-icon";
+import { useBuilderWorkspaceUrl } from "../build-in-builder";
 import {
   AgentChatSurface,
   ChatFirstAgentsPane,
@@ -323,7 +331,6 @@ const CHAT_FIRST_PANE_READ_TIMEOUT_MS = 450;
 const NO_CHAT_FIRST_APPS: ChatFirstAppItem[] = [];
 const NO_CHAT_APP_MARKS: ReadonlyMap<string, string> = new Map();
 const SIDEBAR_COLLAPSE_KEY = "dispatch.sidebar.collapsed";
-const CHAT_HISTORY_SOURCE_KEY = "dispatch.chat-history.source";
 export const CHAT_FIRST_SURFACE_PANEL_TOGGLE_CLASS_NAME =
   "absolute right-3 top-2 z-20";
 
@@ -600,16 +607,6 @@ function threadSourceIcon(platform: string | undefined): ReactNode {
   return <IconWorld size={13} aria-hidden="true" />;
 }
 
-function readChatHistoryIncludesExternal(): boolean {
-  if (typeof window === "undefined") return false;
-  try {
-    return localStorage.getItem(CHAT_HISTORY_SOURCE_KEY) === "all";
-  } catch {
-    // coercion-ok: localStorage is optional browser persistence.
-    return false;
-  }
-}
-
 function DispatchChatsSection({
   onNavigate,
 }: {
@@ -697,12 +694,7 @@ function DispatchChatsSection({
 
   useEffect(() => {
     if (!historyPreferenceReady) return;
-    try {
-      localStorage.setItem(
-        CHAT_HISTORY_SOURCE_KEY,
-        includeExternal ? "all" : "local",
-      );
-    } catch {} // coercion-ok: localStorage is optional browser persistence.
+    writeChatHistoryIncludesExternal(includeExternal);
   }, [historyPreferenceReady, includeExternal]);
 
   function openThread(threadId: string, options?: { isNew?: boolean }) {
@@ -825,6 +817,7 @@ function DispatchChatFirstNav({
   onNewChat,
   onOpenApp,
   onRefreshApps,
+  utilityLinks,
 }: {
   brandName: ReactNode;
   brandIcon?: ReactNode;
@@ -842,19 +835,11 @@ function DispatchChatFirstNav({
   onNewChat?: (() => void) | undefined;
   onOpenApp?: ((app: ChatFirstAppItem) => void) | undefined;
   onRefreshApps?: (() => void) | undefined;
+  utilityLinks?: readonly AccountMenuUtilityLink[] | undefined;
 }) {
   const location = useLocation();
   const localPathname = localDispatchPath(location.pathname);
-  const [includeExternal, setIncludeExternal] = useState(false);
-  useEffect(() => {
-    setIncludeExternal(readChatHistoryIncludesExternal());
-  }, []);
-  const changeIncludeExternal = (next: boolean) => {
-    setIncludeExternal(next);
-    try {
-      localStorage.setItem(CHAT_HISTORY_SOURCE_KEY, next ? "all" : "local");
-    } catch {} // coercion-ok: localStorage is optional browser persistence.
-  };
+  const includeExternal = useChatHistoryIncludesExternal();
   const chats = useSidebarChats({
     routeThreadId: threadIdFromPath(localPathname),
     onNewChatRoute: localPathname === "/chat",
@@ -863,28 +848,6 @@ function DispatchChatFirstNav({
     onNavigate,
   });
   const appMarks = useChatAppMarks();
-  const t = useT();
-  const chatFirstCopy = useMemo(() => createDispatchChatFirstCopy(t), [t]);
-  const footerLinks = [
-    {
-      id: "integrations",
-      label: chatFirstCopy("integrations"),
-      to: dispatchNavLinkTarget("/admin/integrations"),
-      icon: <IconPlugConnected aria-hidden="true" />,
-    },
-    {
-      id: "scheduled",
-      label: chatFirstCopy("scheduled"),
-      to: dispatchNavLinkTarget("/admin/automations"),
-      icon: <IconClock aria-hidden="true" />,
-    },
-    {
-      id: "admin",
-      label: t("dispatch.nav.admin", { defaultValue: "Admin" }),
-      to: dispatchNavLinkTarget("/admin"),
-      icon: <IconShield aria-hidden="true" />,
-    },
-  ];
   return (
     <DispatchSidebar
       brandName={brandName}
@@ -925,10 +888,6 @@ function DispatchChatFirstNav({
       onTogglePinned={onTogglePinned}
       onRefreshApps={() => onRefreshApps?.()}
       navTarget={dispatchNavLinkTarget}
-      includeExternal={includeExternal}
-      onIncludeExternalChange={changeIncludeExternal}
-      footerLinks={footerLinks}
-      allAppsLabel={chatFirstCopy("allApps")}
       notifications={
         <NotificationsBell
           pollMs={30_000}
@@ -937,13 +896,38 @@ function DispatchChatFirstNav({
         />
       }
       account={
-        <OrgSwitcher
+        <DispatchOrgSwitcher
           compact
-          reserveSpace
-          currentAppId="dispatch"
+          utilityLinks={utilityLinks}
           className="dispatch-side-account"
         />
       }
+    />
+  );
+}
+
+/**
+ * A Builder-managed workspace's organization is managed in Builder, so its
+ * account menu offers no second organization to create.
+ */
+function DispatchOrgSwitcher({
+  compact,
+  className,
+  utilityLinks,
+}: {
+  compact: boolean;
+  className: string;
+  utilityLinks: ComponentProps<typeof OrgSwitcher>["utilityLinks"] | undefined;
+}) {
+  const builderWorkspaceUrl = useBuilderWorkspaceUrl();
+  return (
+    <OrgSwitcher
+      compact={compact}
+      reserveSpace
+      currentAppId="dispatch"
+      className={className}
+      hideCreateOrganization={Boolean(builderWorkspaceUrl)}
+      {...(utilityLinks ? { utilityLinks } : {})}
     />
   );
 }
@@ -969,6 +953,28 @@ export function NavContent({
   onChatFirstAppOpen,
   onChatFirstAppsRetry,
 }: DispatchNavContentProps) {
+  const t = useT();
+  const links = extensions?.utilityLinks ?? [];
+  const showDownload =
+    typeof window !== "undefined" &&
+    window.self === window.top &&
+    !chatFirstEmbedded &&
+    !isElectronEmbeddedSearch(window.location.search) &&
+    new URLSearchParams(window.location.search).get("embedded") !== "1" &&
+    !isPublicDispatchHost() &&
+    !links.some((link) => link.href === DESKTOP_DOWNLOAD_URL);
+  const utilityLinks = showDownload
+    ? [
+        ...links,
+        {
+          id: "download-desktop",
+          label: t("agentPanel.downloadDesktop"),
+          href: DESKTOP_DOWNLOAD_URL,
+          external: true,
+          icon: <IconDeviceDesktop />,
+        },
+      ]
+    : links;
   if (chatFirstMode) {
     return (
       <DispatchChatFirstNav
@@ -988,13 +994,14 @@ export function NavContent({
         onNewChat={onChatFirstNewChat}
         onOpenApp={onChatFirstAppOpen}
         onRefreshApps={onChatFirstAppsRetry}
+        utilityLinks={utilityLinks}
       />
     );
   }
   return (
     <DispatchStandardNav
       onNavigate={onNavigate}
-      extensions={extensions}
+      extensions={{ ...extensions, utilityLinks }}
       brandName={brandName}
       brandIcon={brandIcon}
       collapsed={collapsed}
@@ -1208,10 +1215,8 @@ function DispatchStandardNav({
           collapsible={false}
           feedback={feedbackButton}
           orgSwitcher={
-            <OrgSwitcher
+            <DispatchOrgSwitcher
               compact={collapsed}
-              reserveSpace
-              currentAppId="dispatch"
               utilityLinks={extensions?.utilityLinks}
               className={cn(
                 "!bg-transparent !text-foreground hover:!bg-accent/60 hover:!text-foreground",
@@ -1786,7 +1791,7 @@ function DispatchLayout({
   const persistChatFirstPane = useCallback(
     (pane: DispatchChatFirstPane | null) => {
       setChatFirstPane(pane);
-      void writeClientAppState(CHAT_FIRST_PANE_STATE_KEY, pane).catch(() => {
+      void setClientAppState(CHAT_FIRST_PANE_STATE_KEY, pane).catch(() => {
         setChatFirstNotice(
           "The app pane opened locally, but its focus could not be synced.",
         );
@@ -1892,7 +1897,12 @@ function DispatchLayout({
           );
           if (resolution.status !== "ready") return false;
           setChatColumnHidden(false);
-          openChatFirstPane(resolution.target, "side", false, true);
+          openChatFirstPane(
+            resolution.target,
+            chatFirstHasActiveChat ? "side" : "main",
+            false,
+            true,
+          );
           return true;
         }
       : null;

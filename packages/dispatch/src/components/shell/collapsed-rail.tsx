@@ -15,15 +15,16 @@ import {
   useRef,
   useState,
   type ReactNode,
+  type Ref,
 } from "react";
 import { Link } from "react-router";
 
 import type { AppGroup } from "../../lib/app-groups";
 import { AppMark } from "../app-mark";
-import type { SidebarFooterLink } from "./dispatch-sidebar";
 import { ShellTooltip } from "./shell-tooltip";
 
 export interface CollapsedRailProps {
+  rootRef?: Ref<HTMLDivElement>;
   groups: readonly AppGroup<ChatFirstAppItem>[];
   /** Labels a pinned app with the group it comes from. */
   homeGroupLabel: (app: ChatFirstAppItem) => string;
@@ -36,13 +37,13 @@ export interface CollapsedRailProps {
   onSearch: () => void;
   onShowChats: () => void;
   onOpenApp: (app: ChatFirstAppItem) => void;
-  footerLinks: readonly SidebarFooterLink[];
   notifications?: ReactNode;
   account?: ReactNode;
 }
 
 /** The 56px rail the sidebar folds into. */
 export function CollapsedRail({
+  rootRef,
   groups,
   homeGroupLabel,
   activeAppId,
@@ -54,7 +55,6 @@ export function CollapsedRail({
   onSearch,
   onShowChats,
   onOpenApp,
-  footerLinks,
   notifications,
   account,
 }: CollapsedRailProps) {
@@ -77,7 +77,11 @@ export function CollapsedRail({
 
   const shown = groups.filter((group) => group.apps.length > 0);
   return (
-    <div className="dispatch-shell dispatch-rail" data-dispatch-rail>
+    <div
+      ref={rootRef}
+      className="dispatch-shell dispatch-rail"
+      data-dispatch-rail
+    >
       <div className="dispatch-rail-top">
         <RailButton label={t("mvpShell.expandSidebar")} onClick={onExpand}>
           <IconLayoutSidebarLeftExpand
@@ -152,11 +156,6 @@ export function CollapsedRail({
         <RailLink label={t("mvpShell.usage")} to={usageHref}>
           <IconChartBar aria-hidden="true" />
         </RailLink>
-        {footerLinks.map((link) => (
-          <RailLink key={link.id} label={link.label} to={link.to}>
-            {link.icon}
-          </RailLink>
-        ))}
         {notifications}
         {account}
       </div>

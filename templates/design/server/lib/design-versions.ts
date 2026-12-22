@@ -8,6 +8,7 @@ import { writeAppState } from "@agent-native/core/application-state";
 import {
   AGENT_CLIENT_ID,
   applyText,
+  CollabWriteBusyError,
   hasCollabState,
   loadAwarenessRowsStrict,
   seedFromText,
@@ -52,6 +53,7 @@ import {
   withSourceFileWriteLock,
 } from "../source-workspace.js";
 import { withServerOwnedTweakSelectionsRevisionJson } from "./design-data-mutation.js";
+import { recordFrameElementEdits } from "./frame-element-edits.js";
 import {
   firstRow,
   visualEditCapabilityDesignScope,
@@ -1819,6 +1821,18 @@ interface RestoreFile {
   content: string;
 }
 
+async function writeRestoredText(fileId: string, text: string): Promise<void> {
+  try {
+    await applyText(fileId, text, "content", "restore");
+  } catch (error) {
+    if (!(error instanceof CollabWriteBusyError)) throw error;
+    await new Promise((resolve) =>
+      setTimeout(resolve, 250 + Math.random() * 500),
+    );
+    await applyText(fileId, text, "content", "restore");
+  }
+}
+
 export async function restoreDesignVersion(args: {
   designId: string;
   versionId: string;
@@ -2022,6 +2036,12 @@ export async function restoreDesignVersion(args: {
                   "A design file changed while history was being restored. Refresh and try again.",
                 );
               }
+              await recordFrameElementEdits(tx, {
+                designId: args.designId,
+                frameId: id,
+                before: existing.content,
+                after: restored.content,
+              });
               if (affected === undefined) {
                 const confirmed = firstRow(
                   await tx
@@ -2059,6 +2079,12 @@ export async function restoreDesignVersion(args: {
                 contentOperationResultHash: null,
                 createdAt: targetFile.createdAt ?? updatedAt,
                 updatedAt,
+              });
+              await recordFrameElementEdits(tx, {
+                designId: args.designId,
+                frameId: restored.id,
+                before: "",
+                after: restored.content,
               });
             }
           }
@@ -2122,28 +2148,26 @@ export async function restoreDesignVersion(args: {
     );
 
     const pending: string[] = [];
-    await Promise.all([
-      ...result.restore.files.map(async (file) => {
-        try {
-          if (await hasCollabState(file.id)) {
-            await applyText(file.id, file.content, "content", "restore");
-          } else {
-            await seedFromText(file.id, file.content);
-          }
-        } catch {
-          pending.push(file.id);
+    for (const file of result.restore.files) {
+      try {
+        if (await hasCollabState(file.id)) {
+          await writeRestoredText(file.id, file.content);
+        } else {
+          await seedFromText(file.id, file.content);
         }
-      }),
-      ...result.restore.deletedFileIds.map(async (fileId) => {
-        try {
-          if (await hasCollabState(fileId)) {
-            await applyText(fileId, "", "content", "restore");
-          }
-        } catch {
-          pending.push(fileId);
+      } catch {
+        pending.push(file.id);
+      }
+    }
+    for (const fileId of result.restore.deletedFileIds) {
+      try {
+        if (await hasCollabState(fileId)) {
+          await writeRestoredText(fileId, "");
         }
-      }),
-    ]);
+      } catch {
+        pending.push(fileId);
+      }
+    }
 
     if (pending.length > 0) {
       throw new DesignVersionRestoreConflictError(

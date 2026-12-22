@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "openslide-loop-slides",
+  "app": "openslide",
+  "title": "Loop slides",
+  "description": "Let a product demo repeat on a booth screen while the opening slides play only once.",
+  "summary": "Let a product demo repeat on a booth screen while the opening slides play only once.",
+  "base": "94bd950352398dff9066ef6962dc7b26428fdf9b",
+  "version": 1,
+  "defaultOn": false,
+  "icon": "assets/icon.svg",
+  "promoTile": "assets/preview-1.webp",
+  "screenshots": ["assets/preview-1.webp", "assets/preview-2.webp"],
+  "author": "Agent Native",
+  "kind": "source",
+  "metadata": {
+    "intent": "Add Loop slides to Present options. Advance through slides and builds automatically, returning to the chosen slide after the last one. Remember the start slide and interval locally for each deck."
+  }
+}

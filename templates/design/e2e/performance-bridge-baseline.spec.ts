@@ -354,8 +354,8 @@ async function scrollThroughWindowedLayerTree(
   page: Page,
 ): Promise<LayerTreeRow[]> {
   return page.getByRole("tree", { name: "Layers" }).evaluate(async (tree) => {
-    const container = tree.parentElement;
-    if (!container) throw new Error("the Layers tree has no scroll container");
+    // oracle-change: the windowed layer tree element is itself the scroll container
+    const container = tree;
     const rowsByTop = new Map<number, LayerTreeRow>();
     const nextFrame = () =>
       new Promise((resolve) => requestAnimationFrame(resolve));
@@ -368,13 +368,16 @@ async function scrollThroughWindowedLayerTree(
       for (const row of tree.querySelectorAll<HTMLElement>(
         '[role="treeitem"]',
       )) {
-        rowsByTop.set(Math.round(row.getBoundingClientRect().top - treeTop), {
-          id:
-            row.querySelector<HTMLElement>("[data-layer-node-id]")?.dataset
-              .layerNodeId ?? "",
-          level: Number(row.getAttribute("aria-level")),
-          selected: row.getAttribute("aria-selected") === "true",
-        });
+        rowsByTop.set(
+          Math.round(
+            row.getBoundingClientRect().top - treeTop + container.scrollTop,
+          ),
+          {
+            id: row.dataset.layerNodeId ?? "",
+            level: Number(row.getAttribute("aria-level")),
+            selected: row.getAttribute("aria-selected") === "true",
+          },
+        );
       }
       if (top + container.clientHeight >= container.scrollHeight) break;
     }

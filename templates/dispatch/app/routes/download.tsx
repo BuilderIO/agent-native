@@ -99,7 +99,7 @@ async function fetchRelease(): Promise<DesktopRelease> {
 export default function DownloadPage() {
   const t = useT();
   const [detected, setDetected] = useState<PlatformId | null>(null);
-  const [started, setStarted] = useState(false);
+  const [startedAssetName, setStartedAssetName] = useState<string | null>(null);
   const {
     data: release,
     isError,
@@ -151,6 +151,23 @@ export default function DownloadPage() {
     : [];
   const alternative =
     primaryAssets.find((a) => a.url !== primary?.asset.url) ?? null;
+  const startedAsset =
+    primaryAssets.find((a) => a.name === startedAssetName) ?? null;
+  // Browsers do not reliably report Mac CPU architecture, so a Mac visitor
+  // gets an explicit button per Mac installer in the release instead of
+  // whichever asset happens to sort first.
+  const primaryButtons =
+    primary?.variant.id === "mac"
+      ? primaryAssets.map((asset) => ({
+          asset,
+          platformLabel:
+            asset.kind === "mac-universal"
+              ? primary.variant.label
+              : assetLabel(asset),
+        }))
+      : primary
+        ? [{ asset: primary.asset, platformLabel: primary.variant.label }]
+        : [];
 
   return (
     <div className="min-h-screen bg-background text-foreground">
@@ -192,27 +209,31 @@ export default function DownloadPage() {
 
             <div className="mt-10 flex flex-col items-center gap-3">
               {primary ? (
-                <Button asChild size="lg" className="h-10 min-w-[252px] gap-2">
-                  <a
-                    href={downloadHref(primary.asset)}
-                    download={primary.asset.name}
-                    onClick={() => setStarted(true)}
+                primaryButtons.map(({ asset, platformLabel }) => (
+                  <Button
+                    key={asset.name}
+                    asChild
+                    size="lg"
+                    className="h-10 min-w-[252px] gap-2"
                   >
-                    {started ? (
-                      <IconCheck className="size-5" />
-                    ) : (
-                      <IconDownload className="size-5" />
-                    )}
-                    {started
-                      ? t("desktopDownload.downloadStarted")
-                      : t("desktopDownload.downloadFor", {
-                          platform:
-                            primary.asset.kind === "mac-arm64"
-                              ? t("desktopDownload.appleSilicon")
-                              : primary.variant.label,
-                        })}
-                  </a>
-                </Button>
+                    <a
+                      href={downloadHref(asset)}
+                      download={asset.name}
+                      onClick={() => setStartedAssetName(asset.name)}
+                    >
+                      {startedAssetName === asset.name ? (
+                        <IconCheck className="size-5" />
+                      ) : (
+                        <IconDownload className="size-5" />
+                      )}
+                      {startedAssetName === asset.name
+                        ? t("desktopDownload.downloadStarted")
+                        : t("desktopDownload.downloadFor", {
+                            platform: platformLabel,
+                          })}
+                    </a>
+                  </Button>
+                ))
               ) : isError ? (
                 <div className="flex flex-col items-center gap-3">
                   <p role="alert" className="text-sm text-muted-foreground">
@@ -226,7 +247,7 @@ export default function DownloadPage() {
                 <Skeleton className="h-10 w-[252px] rounded-md" />
               )}
 
-              {primary && alternative ? (
+              {primary?.variant.id !== "mac" && primary && alternative ? (
                 <a
                   href={downloadHref(alternative)}
                   download={alternative.name}
@@ -236,11 +257,11 @@ export default function DownloadPage() {
                 </a>
               ) : null}
 
-              {started && primary ? (
+              {startedAsset ? (
                 <p aria-live="polite" className="text-xs text-muted-foreground">
                   <a
-                    href={downloadHref(primary.asset)}
-                    download={primary.asset.name}
+                    href={downloadHref(startedAsset)}
+                    download={startedAsset.name}
                     className="underline underline-offset-2 hover:text-foreground"
                   >
                     {t("desktopDownload.downloadAgain")}

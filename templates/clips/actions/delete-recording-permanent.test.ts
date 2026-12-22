@@ -4,7 +4,15 @@ import { writeAppState } from "@agent-native/core/application-state";
 import { PGlite } from "@electric-sql/pglite";
 import { getTableConfig, type PgTable } from "drizzle-orm/pg-core";
 import { drizzle } from "drizzle-orm/pglite";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import {
+  afterEach,
+  beforeAll,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  vi,
+} from "vitest";
 
 import * as schema from "../server/db/schema.js";
 import { recordingMediaCleanupMigration } from "../server/lib/recording-media-cleanup-schema.js";
@@ -206,8 +214,15 @@ beforeEach(async () => {
   mocks.adjust.mockResolvedValue({ ok: true });
   mocks.allowance.mockResolvedValue({ status: "consumed" });
   mocks.release.mockResolvedValue({ ok: true });
-  client = new PGlite();
+  client = new PGlite({ loadDataDir: schemaDump });
   db = drizzle(client, { schema });
+  await insertRecording();
+});
+
+let schemaDump: Blob;
+
+beforeAll(async () => {
+  client = new PGlite();
   const tables = [
     schema.recordings,
     schema.recordingAgentFrames,
@@ -238,8 +253,9 @@ beforeEach(async () => {
   await buildRecordingMediaReferenceIndexes((statement) =>
     client.query(statement),
   );
-  await insertRecording();
-});
+  schemaDump = (await client.dumpDataDir("none")) as Blob;
+  await client.close();
+}, 60_000);
 afterEach(async () => {
   await client.close();
 });

@@ -1,7 +1,7 @@
 import {
   buttonProps,
   COLORS,
-  CONTROL_SIZES,
+  BAR_SIZES,
   VARIANTS,
 } from "@agent-native/design-system";
 import type { Meta, StoryObj } from "@storybook/react-vite";
@@ -34,7 +34,7 @@ export const Playground: Story = {};
 export const Sizes: Story = {
   render: (args) => (
     <div className="flex items-center gap-3">
-      {CONTROL_SIZES.map((size) => (
+      {BAR_SIZES.map((size) => (
         <Button key={size} {...args} size={size}>
           Size {size}
         </Button>
@@ -92,11 +92,50 @@ export const WithIcons: Story = {
   ),
 };
 
+/** A label wider than its button ellipsizes inside the button's padding, on both sides, while the icon keeps its size. */
+export const LongLabel: Story = {
+  render: (args) => (
+    <div className="flex w-64 flex-col gap-3">
+      <Button {...args} variant="outline" color="gray">
+        Export Onboarding hero banner with a very long descriptive layer name
+      </Button>
+      <Button {...args} variant="outline" color="gray">
+        <IconBookmark aria-hidden /> Save Onboarding hero banner with a very
+        long descriptive layer name
+      </Button>
+      <Button {...args} variant="outline" color="gray">
+        Export
+      </Button>
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const [long, withIcon, short] = Array.from(
+      canvasElement.querySelectorAll<HTMLElement>("button"),
+    );
+    for (const button of [long, withIcon]) {
+      const label = button.querySelector<HTMLElement>(".button-label");
+      const style = getComputedStyle(button);
+      await expect(style.paddingLeft).toBe(style.paddingRight);
+      await expect(button.getBoundingClientRect().width).toBeLessThanOrEqual(
+        256,
+      );
+      await expect(label?.scrollWidth).toBeGreaterThan(label?.clientWidth ?? 0);
+      await expect(getComputedStyle(label as HTMLElement).textOverflow).toBe(
+        "ellipsis",
+      );
+    }
+    const icon = withIcon.querySelector("svg")?.getBoundingClientRect();
+    await expect(icon?.width).toBeGreaterThan(0);
+    const fits = short.querySelector<HTMLElement>(".button-label");
+    await expect(fits?.scrollWidth).toBe(fits?.clientWidth);
+  },
+};
+
 /** Loading keeps the label for assistive technology and the button's width. */
 export const Loading: Story = {
   render: (args) => (
     <div className="flex items-center gap-3">
-      {CONTROL_SIZES.map((size) => (
+      {BAR_SIZES.map((size) => (
         <Button key={size} {...args} size={size} loading>
           Saving
         </Button>

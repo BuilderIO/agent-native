@@ -30,8 +30,8 @@ export function CodeAgentIndicator({
       role="status"
       aria-live="polite"
       className={cn(
-        "flex items-center gap-2 border-b border-border px-3 py-1.5 text-xs text-muted-foreground",
-        isWorking ? "bg-accent/30" : "bg-accent/15",
+        "flex items-center gap-2 border-b border-line px-3 py-1.5 text-xs text-fg-muted",
+        isWorking ? "bg-fill-selected/30" : "bg-fill-selected/15",
       )}
     >
       <span
@@ -39,8 +39,8 @@ export function CodeAgentIndicator({
         className={cn(
           "size-1.5 shrink-0 rounded-full",
           isWorking
-            ? "animate-pulse bg-muted-foreground motion-reduce:animate-none"
-            : "bg-[hsl(var(--agent-kit-positive))]",
+            ? "animate-pulse bg-fg-muted motion-reduce:animate-none"
+            : "bg-status-success",
         )}
       />
       <span>

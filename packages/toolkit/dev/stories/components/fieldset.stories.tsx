@@ -15,18 +15,24 @@ export default meta;
 /** Fields grouped under one legend. */
 export const States: StoryObj = {
   render: () => (
-    <div className="w-80">
-      <Fieldset>
-        <FieldsetLegend>Billing address</FieldsetLegend>
-        <Field>
-          <FieldLabel>Street</FieldLabel>
-          <Input defaultValue="12 Marylebone Road" />
-        </Field>
-        <Field>
-          <FieldLabel>City</FieldLabel>
-          <Input defaultValue="London" />
-        </Field>
-      </Fieldset>
+    <div className="flex flex-wrap gap-6">
+      {["Billing address", "Shipping address"].map((legend, index) => (
+        <Fieldset
+          key={legend}
+          disabled={index === 1}
+          className="w-60 max-w-full"
+        >
+          <FieldsetLegend>{legend}</FieldsetLegend>
+          <Field>
+            <FieldLabel>Street</FieldLabel>
+            <Input defaultValue="12 Marylebone Road" />
+          </Field>
+          <Field>
+            <FieldLabel>City</FieldLabel>
+            <Input defaultValue="London" />
+          </Field>
+        </Fieldset>
+      ))}
     </div>
   ),
 };

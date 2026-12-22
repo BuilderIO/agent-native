@@ -5,6 +5,7 @@ import {
   docsLocaleFromSegment,
   type DocsLocale,
 } from "./docs-locale";
+import { GUIDE_COPY, GUIDE_DOCS } from "./store-site/desktop-guide-copy";
 
 export type NavItem = {
   id: string;
@@ -13,7 +14,13 @@ export type NavItem = {
   draft?: boolean;
   children?: NavItem[];
 };
-export type NavSection = { id: string; title: string; items: NavItem[] };
+export type NavSection = {
+  id: string;
+  title: string;
+  items: NavItem[];
+  /** Always expanded, rendered as a plain label instead of an accordion. */
+  open?: boolean;
+};
 
 type Translate = (key: string) => string;
 
@@ -53,6 +60,29 @@ const NAV_SECTION_CONFIG: NavSectionConfig[] = [
         slug: "what-is-agent-native",
       },
       { id: "key-concepts", labelKey: "keyConcepts", slug: "key-concepts" },
+    ],
+  },
+  {
+    id: "mod-cli",
+    titleKey: "modCli",
+    items: [
+      { id: "mod-cli", labelKey: "modStart", slug: "mod-cli" },
+      {
+        id: "mod-cli-install",
+        labelKey: "modInstall",
+        slug: "mod-cli-install",
+      },
+      { id: "mod-cli-stack", labelKey: "modStack", slug: "mod-cli-stack" },
+      {
+        id: "mod-cli-publish",
+        labelKey: "modPublish",
+        slug: "mod-cli-publish",
+      },
+      {
+        id: "mod-cli-reference",
+        labelKey: "modReference",
+        slug: "mod-cli-reference",
+      },
     ],
   },
   {
@@ -148,6 +178,11 @@ const NAV_SECTION_CONFIG: NavSectionConfig[] = [
             id: "database-supabase",
             labelKey: "databaseSupabase",
             slug: "supabase",
+          },
+          {
+            id: "database-prisma-postgres",
+            labelKey: "databasePrismaPostgres",
+            slug: "prisma-postgres",
           },
           {
             id: "database-aws-rds",
@@ -1292,9 +1327,10 @@ export function getDocsNavSections(
   t: Translate = enMessage,
 ): NavSection[] {
   const docsLocale = docsLocaleFromSegment(locale) ?? DEFAULT_DOCS_LOCALE;
-  return NAV_SECTION_CONFIG_IN_DISPLAY_ORDER.map((section) => ({
+  return NAV_SECTION_CONFIG_IN_DISPLAY_ORDER.map((section, index) => ({
     id: section.id,
     title: navLabel(t, section.titleKey),
+    ...(index === 0 ? { open: true } : {}),
     items: section.items
       .map((item) => toNavItem(item, docsLocale, t))
       .filter((item): item is NavItem => item !== null),
@@ -1316,6 +1352,85 @@ export function getDocsNavItems(
   return getDocsNavSections(locale, t)
     .flatMap((section) => flattenItems(section.items))
     .filter((item): item is NavItem & { to: string } => item.to !== undefined);
+}
+
+const TEMPLATE_GUIDE_IDS = [
+  "cloneable-saas",
+  "creating-templates",
+  "syncing-template-changes",
+  "pure-agent-apps",
+];
+
+export function getStoreDocsNavSections(
+  locale: unknown = DEFAULT_DOCS_LOCALE,
+  t: Translate = enMessage,
+): NavSection[] {
+  const docsLocale = docsLocaleFromSegment(locale) ?? DEFAULT_DOCS_LOCALE;
+  const base = getDocsNavSections(docsLocale, t);
+  const apps = base.find((section) => section.id === "apps");
+  const modCli = base.find((section) => section.id === "mod-cli");
+  const sectionsWithoutApps = base.filter(
+    (section) => section !== apps && section !== modCli,
+  );
+  const overview = sectionsWithoutApps.at(0);
+  const others = sectionsWithoutApps.slice(1);
+  const isTemplateGuide = (item: NavItem) =>
+    TEMPLATE_GUIDE_IDS.includes(item.id);
+  const templateItems = (apps?.items ?? [])
+    .filter(isTemplateGuide)
+    .map((item) =>
+      item.id === "pure-agent-apps"
+        ? { ...item, label: GUIDE_COPY.headlessApps }
+        : item,
+    );
+  const legacyApps = (apps?.items ?? []).filter(
+    (item) => !isTemplateGuide(item),
+  );
+  const sections = [...others];
+  const coreIndex = sections.findIndex(
+    (section) => section.id === "core-architecture",
+  );
+  sections.splice(coreIndex + 1, 0, {
+    id: "templates",
+    title: navLabel(t, "templatesOverview"),
+    items: templateItems,
+  });
+  return [
+    {
+      id: "store-apps",
+      title: t("store.appsAndMods"),
+      items: [
+        {
+          id: "desktop-guide",
+          label: GUIDE_DOCS.app.nav,
+          to: docsPathForSlug("desktop", docsLocale),
+        },
+        {
+          id: "mods-guide",
+          label: GUIDE_DOCS.mods.nav,
+          to: docsPathForSlug("mods", docsLocale),
+        },
+      ],
+    },
+    ...(modCli ? [modCli] : []),
+    {
+      id: "store-framework",
+      title: t("homepage.footer.framework"),
+      items: [
+        ...(overview?.items ?? []),
+        ...sections.map((section) => ({
+          id: `framework-${section.id}`,
+          label: section.title,
+          children: section.items,
+        })),
+        {
+          id: "legacy-apps",
+          label: GUIDE_COPY.legacyApps,
+          children: legacyApps,
+        },
+      ],
+    },
+  ];
 }
 
 export const NAV_SECTIONS: NavSection[] = getDocsNavSections();

@@ -64,9 +64,9 @@ describe("generic inline SVG fill edits", () => {
 
     expect(result.result.status).toBe("applied");
     expect(result.content).toMatch(
-      /<path(?![^>]*fill="#f97316")[^>]*style="[^\"]*fill: #3b82f6/,
+      /<path(?![^>]*fill="#f97316")[^>]*style="[^"]*fill: #3b82f6/,
     );
-    expect(result.content).not.toMatch(/<svg[^>]*style="[^\"]*fill: #3b82f6/);
+    expect(result.content).not.toMatch(/<svg[^>]*style="[^"]*fill: #3b82f6/);
   });
 
   it("routes a marked pasted SVG fill through a group with one drawable shape", () => {
@@ -80,9 +80,9 @@ describe("generic inline SVG fill edits", () => {
 
     expect(result.result.status).toBe("applied");
     expect(result.content).toMatch(
-      /<path(?![^>]*fill="#f97316")[^>]*style="[^\"]*fill: #3b82f6/,
+      /<path(?![^>]*fill="#f97316")[^>]*style="[^"]*fill: #3b82f6/,
     );
-    expect(result.content).not.toMatch(/<svg[^>]*style="[^\"]*fill: #3b82f6/);
+    expect(result.content).not.toMatch(/<svg[^>]*style="[^"]*fill: #3b82f6/);
   });
 
   it("refuses fill and stroke edits on use elements", () => {

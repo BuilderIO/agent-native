@@ -1,18 +1,13 @@
-import type { ReactNode } from "react";
-
-import { Button } from "@/components/ui/button";
+import { Badge } from "@agent-native/toolkit/ui/base-ui/badge";
+import { IconButton } from "@agent-native/toolkit/ui/base-ui/button";
 import {
   Tooltip,
-  TooltipContent,
+  TooltipPopup,
   TooltipTrigger,
-} from "@/components/ui/tooltip";
+} from "@agent-native/toolkit/ui/base-ui/tooltip";
+import type { ReactNode } from "react";
 
-// Figma's `Editor/Select`: 24px tall, 6px radius, 8px left and 4px right
-// padding around a 12/16 label and a chevron.
-export const TOP_BAR_SELECT_TRIGGER_CLASS =
-  "h-6 w-auto min-w-0 gap-1 rounded-md border-border py-0 pl-2 pr-1 text-xs font-normal text-foreground shadow-none";
-export const TOP_BAR_ICON_BUTTON_CLASS =
-  "size-6 shrink-0 cursor-pointer rounded-md text-muted-foreground hover:text-foreground disabled:opacity-35";
+export const TOP_BAR_ICON_BUTTON_CLASS = "shrink-0";
 
 /**
  * Figma's `Editor/Status dot`: 6px, fully round, in the app's positive color
@@ -21,10 +16,12 @@ export const TOP_BAR_ICON_BUTTON_CLASS =
  */
 export function TopBarStatusDot() {
   return (
-    <span
+    <Badge
+      dot
+      color="success"
       aria-hidden="true"
       data-design-status-dot
-      className="size-1.5 shrink-0 rounded-full bg-emerald-500"
+      className="shrink-0"
     />
   );
 }
@@ -32,7 +29,7 @@ export function TopBarStatusDot() {
 /** A screen by its name alone, as the Interact screen picker reads it. */
 export function TopBarScreenLabel({ title }: { title: string }) {
   return (
-    <span data-design-screen-title className="min-w-0 truncate font-medium">
+    <span data-design-screen-title className="type-label min-w-0 truncate">
       {title}
     </span>
   );
@@ -54,7 +51,7 @@ export function TopBarRouteLabel({
       <TopBarScreenLabel title={title} />
       <span
         data-design-route-path
-        className="min-w-0 truncate font-normal text-muted-foreground"
+        className="type-body min-w-0 truncate text-fg-muted"
       >
         {route}
       </span>
@@ -76,20 +73,22 @@ export function TopBarIconAction({
 }) {
   return (
     <Tooltip>
-      <TooltipTrigger asChild>
-        <Button
-          type="button"
-          variant="ghost"
-          size="icon"
-          disabled={disabled}
-          onClick={onClick}
-          aria-label={label}
-          className={TOP_BAR_ICON_BUTTON_CLASS}
-        >
-          {children}
-        </Button>
+      <TooltipTrigger
+        render={
+          <IconButton
+            type="button"
+            variant="ghost"
+            disabled={disabled}
+            onClick={onClick}
+            aria-label={label}
+            className={TOP_BAR_ICON_BUTTON_CLASS}
+            color="gray"
+          />
+        }
+      >
+        {children}
       </TooltipTrigger>
-      <TooltipContent side="bottom">{label}</TooltipContent>
+      <TooltipPopup side="bottom">{label}</TooltipPopup>
     </Tooltip>
   );
 }

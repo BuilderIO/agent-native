@@ -34,7 +34,8 @@ vi.mock("@agent-native/core/server", () => ({
     mocks.contexts.push(ctx);
     return fn();
   },
-  testIdentitySql: (column: string) => `is_test_identity(${column})`,
+  testIdentitySql: (column: string, dialect: string) =>
+    `is_test_identity(${column}, ${dialect})`,
 }));
 
 vi.mock("../../db/index.js", async () => {
@@ -2075,6 +2076,33 @@ describe("content collection", () => {
         bytes: 400,
       },
       {
+        name: "row limit after unpacking",
+        result: {
+          rows: [
+            {
+              kind: "article",
+              handle: "post-a1",
+              days: Array(200_000).fill("2026-10-13 1 0 0").join(","),
+            },
+          ],
+        },
+        bytes: 400,
+      },
+      {
+        name: "unreadable packed day",
+        result: {
+          rows: [
+            {
+              data_through: "2026-10-13",
+              kind: "article",
+              handle: "post-a1",
+              days: "2026-10-13 1 0",
+            },
+          ],
+        },
+        bytes: 400,
+      },
+      {
         name: "invalid signup count",
         result: {
           rows: [
@@ -2324,6 +2352,393 @@ describe("content collection", () => {
       ]);
     });
 
+    it("counts new visitors and each source signup once by app, and reads every blog pageview only once its table is set", () => {
+      const tables = {
+        signupEventsTable: "example-project.analytics.events",
+        firstPageviewsTable: "example-project.staging.first_pageviews",
+        signupSource: "example-app",
+        signupsSince: "2026-05-18",
+      };
+      const now = new Date("2026-10-19T07:00:00Z");
+
+      const { sql, signupsFrom, countsFrom } = buildSignupsQuery(tables, now);
+      expect(signupsFrom).toBe("2026-07-21");
+      expect(countsFrom).toBe("2026-08-20");
+      expect(sql).toContain(
+        "MAX(IF(JSON_VALUE(data, '$.signupSource') = 'example-app', JSON_VALUE(data, '$.agentNativeApp'), NULL)) AS app",
+      );
+      expect(sql).toContain(
+        "LAG(day) OVER (PARTITION BY user_id ORDER BY day) AS previous_day",
+      );
+      expect(sql).toContain(
+        "WHERE day >= DATE '2026-08-20' AND (previous_day IS NULL OR previous_day < DATE_SUB(day, INTERVAL 30 DAY))",
+      );
+      expect(sql).toContain(
+        "ARRAY_AGG(NULLIF(TRIM(s.app), '') IGNORE NULLS ORDER BY s.signup_at LIMIT 1)[SAFE_OFFSET(0)] AS app",
+      );
+      expect(sql).toContain(
+        "MAX(DATE(signup_at))) FROM signups WHERE signup_at < TIMESTAMP(DATE_ADD(DATE '2026-10-18', INTERVAL 1 DAY))) AS signups_through",
+      );
+      expect(
+        buildSignupsQuery({ ...tables, signupsSince: "2026-10-01" }, now)
+          .countsFrom,
+      ).toBe("2026-10-01");
+      expect(sql).toContain("COUNTIF(NOT has_visitor) AS no_visitor");
+      expect(sql).toContain(
+        "FROM visits WHERE handle IS NOT NULL AND COALESCE(visitor_id, '') != ''",
+      );
+      expect(sql).toContain("COUNT(DISTINCT visitor_id) AS new_visitors");
+      expect(sql).toContain(
+        "STRING_AGG(FORMAT('%s %d %d %d', v.day, v.new_visitors, COALESCE(c.signups, 0), COALESCE(c.source_signups, 0)), ',') AS days\n  FROM visitors v LEFT JOIN counts c ON c.handle = v.handle AND c.day = v.day\n  GROUP BY v.handle",
+      );
+      expect(sql).not.toContain("read_before");
+
+      const withReads = buildSignupsQuery(
+        {
+          ...tables,
+          blogPageviewsTable: "example-project.staging.all_pageviews",
+        },
+        now,
+      );
+      expect(withReads.sql).toContain(
+        "FROM `example-project.staging.all_pageviews`",
+      );
+      expect(withReads.sql).toContain(
+        "LOWER(REGEXP_EXTRACT(url, r'/blog/([^/?#]+)')) AS handle",
+      );
+      expect(withReads.sql).toContain(
+        "created_date >= TIMESTAMP(DATE_SUB(DATE '2026-07-21', INTERVAL 30 DAY))",
+      );
+      expect(withReads.sql).toContain(
+        "WHERE r.handle IS NOT NULL AND r.created_date < p.signup_at\n    AND r.created_date >= TIMESTAMP_SUB(p.signup_at, INTERVAL 30 DAY)",
+      );
+      expect(withReads.sql).toContain("AS reads_through");
+      expect(withReads.sql).toContain(
+        "STRING_AGG(FORMAT('%s %d %d', day, signups, source_signups), ',')",
+      );
+    });
+
+    it("writes new visitors per article, and every source signup by app from signupsSince through the newest signup", async () => {
+      await onlySteps({ builderBlog: true, signups: true }, [], {
+        ...WAREHOUSE,
+        signupsSince: "2026-10-12",
+        maxBytesBilled: 1_000,
+      });
+      feed(article("a1", { publishDate: "2026-10-10T00:00:00.000Z" }));
+      mocks.dryRunQuerySchema.mockResolvedValue({
+        error: null,
+        totalBytesProcessed: 900,
+      });
+      const through = {
+        data_through: "2026-10-13",
+        signups_through: "2026-10-14",
+      };
+      mocks.runQuery.mockResolvedValueOnce({
+        rows: [
+          {
+            ...through,
+            kind: "article",
+            handle: "post-a1",
+            day: null,
+            days: "2026-10-11 5 2 1,2026-10-13 3 0 0",
+          },
+          {
+            ...through,
+            kind: "app",
+            handle: null,
+            day: "2026-10-12",
+            app: "mail",
+            signups: 3,
+            no_visitor: 1,
+          },
+          {
+            ...through,
+            kind: "app",
+            handle: null,
+            day: "2026-10-14",
+            app: null,
+            signups: 2,
+            no_visitor: 2,
+          },
+        ],
+        totalRows: 3,
+        schema: [],
+        bytesProcessed: 400,
+      });
+
+      await collectContentForAllTenants({
+        now: new Date("2026-10-15T07:00:00Z"),
+      });
+
+      const values = async (metric: string) =>
+        (await snapshots(metric)).map((row) => [
+          row.external_id,
+          row.metric_date,
+          row.value,
+        ]);
+      expect(await values("new_visitors_first_touch")).toEqual([
+        ["a1", "2026-10-10", 0],
+        ["a1", "2026-10-11", 5],
+        ["a1", "2026-10-12", 0],
+        ["a1", "2026-10-13", 3],
+      ]);
+      expect(await values("signups_first_touch")).toEqual([
+        ["a1", "2026-10-10", 0],
+        ["a1", "2026-10-11", 2],
+        ["a1", "2026-10-12", 0],
+        ["a1", "2026-10-13", 0],
+      ]);
+      expect(await values("signups_first_touch_source")).toEqual([
+        ["a1", "2026-10-10", 0],
+        ["a1", "2026-10-11", 1],
+        ["a1", "2026-10-12", 0],
+        ["a1", "2026-10-13", 0],
+      ]);
+      expect(await values("source_signups_all")).toEqual([
+        ["app:", "2026-10-12", 0],
+        ["app:", "2026-10-13", 0],
+        ["app:", "2026-10-14", 2],
+        ["app:mail", "2026-10-12", 3],
+        ["app:mail", "2026-10-13", 0],
+        ["app:mail", "2026-10-14", 0],
+      ]);
+      expect(await values("source_signups_no_visitor")).toEqual([
+        ["app:", "2026-10-12", 0],
+        ["app:", "2026-10-13", 0],
+        ["app:", "2026-10-14", 2],
+        ["app:mail", "2026-10-12", 1],
+        ["app:mail", "2026-10-13", 0],
+        ["app:mail", "2026-10-14", 0],
+      ]);
+      expect(
+        await rows(
+          "SELECT external_id, title FROM analytics_content_items WHERE source = 'signups' ORDER BY external_id",
+        ),
+      ).toEqual([
+        { external_id: "app:", title: null },
+        { external_id: "app:mail", title: "mail" },
+      ]);
+      expect(await snapshots("signups_influenced")).toEqual([]);
+
+      mocks.runQuery.mockResolvedValueOnce({
+        rows: [
+          {
+            ...through,
+            kind: "article",
+            handle: "post-a1",
+            day: null,
+            days: "2026-10-13 3 0 0",
+          },
+          {
+            ...through,
+            kind: "app",
+            handle: null,
+            day: "2026-10-12",
+            app: "calendar",
+            signups: 3,
+            no_visitor: 1,
+          },
+        ],
+        totalRows: 2,
+        schema: [],
+        bytesProcessed: 400,
+      });
+      await collectContentForAllTenants({
+        now: new Date("2026-10-16T07:00:00Z"),
+      });
+      expect(
+        (await values("source_signups_all")).filter(
+          ([, day]) => day === "2026-10-12",
+        ),
+      ).toEqual([
+        ["app:", "2026-10-12", 0],
+        ["app:calendar", "2026-10-12", 3],
+        ["app:mail", "2026-10-12", 0],
+      ]);
+    });
+
+    it("writes app counts only from 30 days into the window, and keeps older days as written", async () => {
+      await onlySteps({ builderBlog: true, signups: true }, [], {
+        ...WAREHOUSE,
+        signupsSince: "2026-01-01",
+        maxBytesBilled: 1_000,
+      });
+      feed(article("a1", { publishDate: "2026-10-10T00:00:00.000Z" }));
+      mocks.dryRunQuerySchema.mockResolvedValue({
+        error: null,
+        totalBytesProcessed: 900,
+      });
+      const visit = (through: string) => ({
+        data_through: through,
+        signups_through: through,
+        kind: "article",
+        handle: "post-a1",
+        day: null,
+        days: `${through} 1 0 0`,
+      });
+      mocks.runQuery.mockResolvedValueOnce({
+        rows: [
+          visit("2026-10-14"),
+          {
+            data_through: "2026-10-14",
+            signups_through: "2026-10-14",
+            kind: "app",
+            handle: null,
+            day: "2026-08-20",
+            app: "mail",
+            signups: 3,
+            no_visitor: 0,
+          },
+        ],
+        totalRows: 2,
+        schema: [],
+        bytesProcessed: 400,
+      });
+      await collectContentForAllTenants({
+        now: new Date("2026-10-15T07:00:00Z"),
+      });
+
+      mocks.runQuery.mockResolvedValueOnce({
+        rows: [visit("2026-10-19")],
+        totalRows: 1,
+        schema: [],
+        bytesProcessed: 400,
+      });
+      await collectContentForAllTenants({
+        now: new Date("2026-10-20T07:00:00Z"),
+      });
+
+      expect(
+        (await snapshots("source_signups_all"))
+          .filter((row) =>
+            ["2026-08-15", "2026-08-16", "2026-08-20", "2026-08-21"].includes(
+              String(row.metric_date),
+            ),
+          )
+          .map((row) => [row.external_id, row.metric_date, row.value]),
+      ).toEqual([
+        ["app:", "2026-08-16", 0],
+        ["app:", "2026-08-20", 0],
+        ["app:", "2026-08-21", 0],
+        ["app:mail", "2026-08-16", 0],
+        ["app:mail", "2026-08-20", 3],
+        ["app:mail", "2026-08-21", 0],
+      ]);
+    });
+
+    it("counts signups influenced per article and once across articles, on the signup day", async () => {
+      await onlySteps({ builderBlog: true, signups: true }, [], {
+        ...WAREHOUSE,
+        signupsSince: "2026-10-10",
+        blogPageviewsTable: "example-project.staging.all_pageviews",
+        maxBytesBilled: 1_000,
+      });
+      feed(
+        article("a1", { publishDate: "2026-10-10T00:00:00.000Z" }),
+        article("a2", { publishDate: "2026-10-13T00:00:00.000Z" }),
+      );
+      mocks.dryRunQuerySchema.mockResolvedValueOnce({
+        error: null,
+        totalBytesProcessed: 900,
+      });
+      const through = {
+        data_through: "2026-10-14",
+        signups_through: "2026-10-14",
+        reads_through: "2026-10-13",
+      };
+      mocks.runQuery.mockResolvedValueOnce({
+        rows: [
+          {
+            ...through,
+            kind: "article",
+            handle: "post-a1",
+            day: null,
+            days: "2026-10-13 1 0 0",
+          },
+          {
+            ...through,
+            kind: "read",
+            handle: "post-a1",
+            day: null,
+            days: "2026-10-11 1 0,2026-10-12 1 1",
+          },
+          {
+            ...through,
+            kind: "read",
+            handle: "post-a2",
+            day: null,
+            days: "2026-10-13 1 0",
+          },
+          {
+            ...through,
+            kind: "read_any",
+            handle: null,
+            day: "2026-10-11",
+            signups: 1,
+            source_signups: 0,
+          },
+          {
+            ...through,
+            kind: "read_any",
+            handle: null,
+            day: "2026-10-12",
+            signups: 1,
+            source_signups: 1,
+          },
+          {
+            ...through,
+            kind: "read_any",
+            handle: null,
+            day: "2026-10-13",
+            signups: 1,
+            source_signups: 0,
+          },
+        ],
+        totalRows: 6,
+        schema: [],
+        bytesProcessed: 400,
+      });
+
+      await collectContentForAllTenants({
+        now: new Date("2026-10-15T07:00:00Z"),
+      });
+
+      const [sql] = mocks.runQuery.mock.calls[0] as [string];
+      expect(sql).toContain("`example-project.staging.all_pageviews`");
+      const values = async (metric: string) =>
+        (await snapshots(metric)).map((row) => [
+          row.external_id,
+          row.metric_date,
+          row.value,
+        ]);
+      expect(await values("signups_influenced")).toEqual([
+        ["a1", "2026-10-10", 0],
+        ["a1", "2026-10-11", 1],
+        ["a1", "2026-10-12", 1],
+        ["a1", "2026-10-13", 0],
+        ["a2", "2026-10-13", 1],
+      ]);
+      expect(await values("signups_influenced_source")).toEqual([
+        ["a1", "2026-10-10", 0],
+        ["a1", "2026-10-11", 0],
+        ["a1", "2026-10-12", 1],
+        ["a1", "2026-10-13", 0],
+        ["a2", "2026-10-13", 0],
+      ]);
+      expect(await values("signups_influenced_any_article")).toEqual([
+        ["all-articles", "2026-10-10", 0],
+        ["all-articles", "2026-10-11", 1],
+        ["all-articles", "2026-10-12", 1],
+        ["all-articles", "2026-10-13", 1],
+      ]);
+      expect(await values("signups_influenced_any_article_source")).toEqual([
+        ["all-articles", "2026-10-10", 0],
+        ["all-articles", "2026-10-11", 0],
+        ["all-articles", "2026-10-12", 1],
+        ["all-articles", "2026-10-13", 0],
+      ]);
+    });
+
     it("matches URL-encoded warehouse handles to collected article URLs", async () => {
       await onlySteps({ builderBlog: true, signups: true }, [], {
         ...WAREHOUSE,
@@ -2461,7 +2876,7 @@ describe("content collection", () => {
       expect(sql).toContain(
         "event_date BETWEEN DATE '2026-07-17' AND DATE '2026-10-14'",
       );
-      expect(sql).toContain("AND NOT is_test_identity(user_id)");
+      expect(sql).toContain("AND NOT is_test_identity(user_id, bigquery)");
       expect(sql).toContain(
         "QUALIFY ROW_NUMBER() OVER (PARTITION BY id ORDER BY received_at DESC) = 1",
       );

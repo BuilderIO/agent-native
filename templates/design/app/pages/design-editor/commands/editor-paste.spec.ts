@@ -29,14 +29,19 @@ vi.mock("@shared/figma-clipboard-decode", () => ({
 vi.spyOn(console, "error").mockImplementation(() => {});
 const toastError = vi.fn();
 const toastInfo = vi.fn();
-vi.mock("sonner", () => ({
-  toast: {
-    error: (...args: unknown[]) => toastError(...args),
-    info: (...args: unknown[]) => toastInfo(...args),
-    loading: () => "progress",
-    dismiss: () => {},
-  },
-}));
+vi.mock("@agent-native/toolkit/ui/base-ui/toast", async () => {
+  const { sonnerShapedToast } =
+    await import("@/test-support/sonner-shaped-toast");
+  const recorded = (() => ({
+    toast: {
+      error: (...args: unknown[]) => toastError(...args),
+      info: (...args: unknown[]) => toastInfo(...args),
+      loading: () => "progress",
+      dismiss: () => {},
+    },
+  }))();
+  return { toast: sonnerShapedToast(recorded.toast) };
+});
 
 import { getDesignClipboardTrustToken } from "@/lib/design-clipboard";
 import { serializeDesignClipboardPayload } from "@/lib/design-import";

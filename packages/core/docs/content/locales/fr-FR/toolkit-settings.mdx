@@ -170,6 +170,12 @@ Les lignes propres à l’application suivent la même règle : chaque contrôle
 
 Les propriétaires et les administrateurs utilisent d'abord les clés de fournisseur et la connexion Builder.io de l'organisation, avec les leurs en secours ; les membres utilisent d'abord les leurs. Lors de l'enregistrement d'une clé, les propriétaires et les administrateurs l'enregistrent par défaut pour l'organisation et peuvent choisir **Personnel** ; les membres l'enregistrent à titre personnel.
 
+### Connecter Builder.io depuis votre propre écran {#builder-connect-flow}
+
+`useBuilderStatus` et `useBuilderConnectFlow`, importés depuis `@agent-native/toolkit/app/settings`, permettent à une application d'afficher un bouton de connexion à Builder.io sur son propre écran. `useBuilderStatus` indique si une connexion est configurée ; `useBuilderConnectFlow` renvoie `start()`, qui ouvre la fenêtre de connexion.
+
+Appelez `start()` sans `scope`, sauf si vous avez besoin d'une connexion précise. Le serveur choisit alors selon le rôle, conformément au tableau ci-dessus : les propriétaires et les administrateurs se connectent pour l'organisation, les membres se connectent à titre personnel. Passer `scope: "personal"` en tant que propriétaire ou administrateur est refusé. Dans une application où chaque utilisateur possède une organisation d'une seule personne, chaque utilisateur est propriétaire ; omettez donc `scope`, et la connexion de chaque utilisateur devient celle de son organisation.
+
 ## Normes UX {#ux-standard}
 
 - Les paramètres durables restent dans Paramètres. La barre latérale de l’agent renvoie vers une page au lieu d’afficher les paramètres directement.

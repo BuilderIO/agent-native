@@ -30,9 +30,9 @@ import {
 import { Spinner } from "@agent-native/toolkit/ui/spinner";
 import { IconAlertCircle } from "@tabler/icons-react";
 import { useRef, useState } from "react";
-import { toast } from "sonner";
 
 import { ReadOnlySettingValue } from "../settings/app-group/ReadOnlySettingValue.js";
+import { toast } from "../shared/toast.js";
 
 /** One skill row's place in the skill choices. */
 export interface SkillRowChoice {

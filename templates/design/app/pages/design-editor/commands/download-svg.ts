@@ -1,6 +1,6 @@
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import { normalizeDesignSourceType } from "@shared/source-mode";
 import type { Dispatch, RefObject, SetStateAction } from "react";
-import { toast } from "sonner";
 
 import type { ExportSettingsValue } from "@/components/design/inspector";
 import type { ElementInfo } from "@/components/design/types";
@@ -151,7 +151,7 @@ export async function runDownloadSvg(
   settings?: Partial<ExportSettingsValue>,
 ) {
   if (pngExportingRef.current) {
-    toast.error(t("designEditor.toasts.exportBusy"));
+    toast.add({ type: "error", title: t("designEditor.toasts.exportBusy") });
     return;
   }
   pngExportingRef.current = true;
@@ -174,7 +174,10 @@ export async function runDownloadSvg(
         status: "failed",
         errorType: "no_preview",
       });
-      toast.error(t("designEditor.toasts.openScreenSvg"));
+      toast.add({
+        type: "error",
+        title: t("designEditor.toasts.openScreenSvg"),
+      });
       return;
     }
     if (iframe.kind === "timeout") {
@@ -183,7 +186,10 @@ export async function runDownloadSvg(
         status: "failed",
         errorType: "export_error",
       });
-      toast.error(t("designEditor.toasts.svgExportError"));
+      toast.add({
+        type: "error",
+        title: t("designEditor.toasts.svgExportError"),
+      });
       return;
     }
     if (iframe.kind === "unreadable") {
@@ -192,7 +198,10 @@ export async function runDownloadSvg(
         status: "failed",
         errorType: "export_error",
       });
-      toast.error(t("designEditor.toasts.svgExportError"));
+      toast.add({
+        type: "error",
+        title: t("designEditor.toasts.svgExportError"),
+      });
       return;
     }
     const { iframe: previewIframe, doc } = iframe;
@@ -277,7 +286,10 @@ export async function runDownloadSvg(
       new Blob([svg], { type: "image/svg+xml;charset=utf-8" }),
       fallbackExportName("svg", settings?.suffix),
     );
-    toast.success(t("designEditor.toasts.svgDownloaded"));
+    toast.add({
+      type: "success",
+      title: t("designEditor.toasts.svgDownloaded"),
+    });
     trackBrowserDesignExported("svg", {
       ...exportTracking,
       status: "completed",
@@ -289,11 +301,13 @@ export async function runDownloadSvg(
       errorType: browserDesignExportErrorType(error),
     });
     console.error("SVG export failed:", error);
-    toast.error(
-      error instanceof Error
-        ? error.message
-        : t("designEditor.toasts.svgExportError"),
-    );
+    toast.add({
+      type: "error",
+      title:
+        error instanceof Error
+          ? error.message
+          : t("designEditor.toasts.svgExportError"),
+    });
   } finally {
     try {
       if (preparedScreenLease) releaseScreenFromExport?.(preparedScreenLease);

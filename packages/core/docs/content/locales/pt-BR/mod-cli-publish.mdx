@@ -1,0 +1,63 @@
+---
+title: "Crie e publique mods"
+description: "A habilidade an-mod-publish transforma um diff pequeno do Git em um pacote de fonte. Revise o patch localmente antes de compartilhar um link fixado por commit."
+---
+
+# Crie e publique mods
+
+Um mod de fonte é uma pasta com três arquivos. A habilidade `an-mod-publish` pode prepará-los para revisão e mostrar exatamente para onde eles iriam antes de você autorizar um push.
+
+## Capture uma mudança {#capture}
+
+Suponha que você alterou um rótulo de menu no Excalidraw. No checkout com suas edições, inspecione o diff em relação ao commit a partir do qual você começou. A [CLI](/docs/mod-cli/) inclui edições rastreadas e exclui arquivos não rastreados e a pasta `.agent-native`.
+
+```bash
+npx an-mod diff --base HEAD
+npx an-mod init clear-menu-label --base HEAD
+```
+
+Confira se o diff contém somente a mudança desejada. A CLI escreve `.agent-native/mods/clear-menu-label/` e se recusa a sobrescrever um pacote existente.
+
+## Complete o pacote {#package}
+
+- **mod.json** contém a identidade, a versão, o alvo e a intenção. Mantenha o `schemaVersion: 2` gerado, um `id` estável em minúsculas, o slug `app` e o commit base completo. Preencha `title`, `summary`, `description` e `author`. Aumente o inteiro positivo `version` a cada atualização.
+- **README.md** explica o que muda, como experimentar e o que verificar após a remoção.
+- **changes.patch** contém adições e edições de texto comuns do Git. Mantenha cada caminho dentro da pasta de destino. Exclusões, links simbólicos e mudanças de metadados do Git são recusadas.
+
+Por exemplo, estes campos em `mod.json` descrevem uma mudança em um rótulo de menu em inglês. Substitua o arquivo e o texto pelos que você realmente alterou.
+
+```json
+{
+  "target": { "repo": "excalidraw/excalidraw", "subdir": "." },
+  "metadata": {
+    "intent": "Clarify the menu item for exporting an image",
+    "checks": [
+      {
+        "file": "packages/excalidraw/locales/en.json",
+        "includes": "Export image"
+      }
+    ]
+  }
+}
+```
+
+As verificações procuram texto literal. Se você não tiver verificações de arquivo, mantenha `metadata.checks` como uma matriz vazia. Valide a pasta e depois teste [aplicar e remover o mod](/docs/mod-cli-stack/) em um checkout limpo separado.
+
+```bash
+npx an-mod validate .agent-native/mods/clear-menu-label
+```
+
+## Compartilhe um link fixado {#share}
+
+Substitua `owner/repo` por um repositório existente do GitHub que você controla. A visualização mostra o destino, o digest e a lista de arquivos.
+
+```bash
+npx an-mod publish .agent-native/mods/clear-menu-label \
+  --to owner/repo/mods/clear-menu-label --dry-run
+```
+
+Confira a visibilidade do repositório e leia os três arquivos em busca de dados privados. Quando tiver permissão para fazer push, repita o comando sem `--dry-run`. A CLI faz push de uma branch de revisão e retorna uma referência no formato `owner/repo/mods/clear-menu-label@commit`.
+
+Um colega pode passar essa referência para `npx an-mod add` com `--plan`. Faça o merge da branch de revisão antes de publicar uma versão superior no mesmo caminho. O envio para a loja é uma etapa separada.
+
+Seu mod pode ser compartilhado assim que estiver no GitHub. Enquanto isso, qualquer pessoa pode instalar seu mod agora mesmo, direto da sua URL do GitHub, com `npx an-mod add <your-github-url>`. O resultado de `publish` inclui a `url` fixada para compartilhar. Veja [Instale qualquer mod a partir de uma URL do GitHub](/docs/mod-cli-stack/#github).

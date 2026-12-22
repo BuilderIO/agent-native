@@ -1,56 +1,73 @@
+import { Button } from "@agent-native/toolkit/ui/base-ui/button";
+import {
+  Menu,
+  MenuItem,
+  MenuPopup,
+  MenuRadioGroup,
+  MenuRadioItem,
+  MenuSeparator,
+  MenuTrigger,
+} from "@agent-native/toolkit/ui/base-ui/menu";
 import { ChevronDownIcon } from "@radix-ui/react-icons";
 
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuRadioGroup,
-  DropdownMenuRadioItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-
 import type { EditorCore } from "../domains/use-editor-core";
-import type { EditorLayerModels } from "../domains/use-editor-layer-models";
-import type { EditorModes } from "../domains/use-editor-modes";
+import type { EditorGenerationAndAccess } from "../domains/use-editor-generation-and-access";
 
 export function renderMinimalPageSwitcher({
   editorCore,
-  editorModes,
-  editorLayerModels,
+  editorGenerationAndAccess,
 }: {
   editorCore: EditorCore;
-  editorModes: EditorModes;
-  editorLayerModels: EditorLayerModels;
+  editorGenerationAndAccess: EditorGenerationAndAccess;
 }) {
-  const { t, activeFileId } = editorCore;
-  const { handleSidebarScreenSelect } = editorModes;
-  const { layerPanelFiles } = editorLayerModels;
-  const activePage = layerPanelFiles.find((file) => file.id === activeFileId);
+  const { t } = editorCore;
+  const {
+    layersPanelPages,
+    currentPageId,
+    selectPage,
+    handleAddPage,
+    canEditDesign,
+  } = editorGenerationAndAccess;
+  const activePage = layersPanelPages.find((page) => page.id === currentPageId);
   if (!activePage) return null;
   return (
-    <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        <button
-          type="button"
-          data-design-minimal-page-switcher
-          aria-label={t("designEditor.columnHead.switchPage")}
-          className="flex max-w-full cursor-pointer items-center gap-0.5 rounded px-1 text-xs text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-        >
-          <span className="truncate">{activePage.name}</span>
-          <ChevronDownIcon className="size-3 shrink-0" />
-        </button>
-      </DropdownMenuTrigger>
-      <DropdownMenuContent align="start" className="max-h-80 min-w-40">
-        <DropdownMenuRadioGroup
+    <Menu>
+      <MenuTrigger
+        render={
+          <Button
+            type="button"
+            variant="ghost"
+            color="gray"
+            size="sm"
+            data-design-minimal-page-switcher
+            aria-label={t("designEditor.columnHead.switchPage")}
+            className="max-w-full"
+          />
+        }
+      >
+        <span className="truncate">{activePage.name}</span>
+        <ChevronDownIcon />
+      </MenuTrigger>
+      <MenuPopup size="sm" align="start">
+        <MenuRadioGroup
           value={activePage.id}
-          onValueChange={(pageId) => handleSidebarScreenSelect(pageId)}
+          onValueChange={(pageId) => selectPage(pageId)}
         >
-          {layerPanelFiles.map((page) => (
-            <DropdownMenuRadioItem key={page.id} value={page.id}>
+          {layersPanelPages.map((page) => (
+            <MenuRadioItem key={page.id} value={page.id} indicator="check">
               <span className="truncate">{page.name}</span>
-            </DropdownMenuRadioItem>
+            </MenuRadioItem>
           ))}
-        </DropdownMenuRadioGroup>
-      </DropdownMenuContent>
-    </DropdownMenu>
+        </MenuRadioGroup>
+        {canEditDesign ? (
+          <>
+            <MenuSeparator />
+            <MenuItem onClick={() => void handleAddPage()}>
+              {t("designEditor.columnHead.newPage")}
+            </MenuItem>
+          </>
+        ) : null}
+      </MenuPopup>
+    </Menu>
   );
 }

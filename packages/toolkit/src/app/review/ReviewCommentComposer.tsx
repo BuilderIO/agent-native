@@ -29,8 +29,8 @@ import {
   type ReactNode,
   type TextareaHTMLAttributes,
 } from "react";
-import { toast } from "sonner";
 
+import { toast } from "../shared/toast.js";
 import { isComposingKey, isCommentSendKey } from "./comment-send-key.js";
 import {
   ReviewCommentImageStrip,

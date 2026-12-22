@@ -356,6 +356,7 @@ export const CORE_ACTION_GROUPS: Record<string, FrameworkToolGroup> = {
   "list-resource-suggestions": "review",
   "get-resource-suggestion": "review",
   "decide-resource-suggestion": "review",
+  "reopen-resource-suggestion": "review",
 };
 
 interface FrameworkGrouped {

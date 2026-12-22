@@ -9,6 +9,8 @@ import Index from "./Index";
 
 const mocks = vi.hoisted(() => ({
   createDesign: vi.fn(),
+  callAction: vi.fn(async (..._args: unknown[]): Promise<unknown> => ({})),
+  anStudio: false,
   createFromTemplate: vi.fn(),
   generateTitle: vi.fn(),
   navigate: vi.fn(),
@@ -58,6 +60,9 @@ const mocks = vi.hoisted(() => ({
   trackDesignRelay: vi.fn(),
 }));
 
+vi.mock("../lib/an-studio", () => ({
+  useAnStudioFlag: () => ({ value: mocks.anStudio, status: "ready" }),
+}));
 vi.mock("@/lib/design-relay-tracking", () => ({
   trackDesignRelay: (...args: unknown[]) => mocks.trackDesignRelay(...args),
   runWhenTabVisible: (callback: () => void) => (callback(), () => {}),
@@ -138,7 +143,7 @@ vi.mock("@agent-native/core/client/org", async (importOriginal) => ({
 
 vi.mock("@agent-native/core/client/hooks", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@agent-native/core/client/hooks")>()),
-  callAction: async () => ({}),
+  callAction: (...args: unknown[]) => mocks.callAction(...args),
   actionErrorMessage: (error: unknown) =>
     error instanceof Error ? error.message : undefined,
   useActionQuery: (
@@ -249,7 +254,10 @@ vi.mock("@agent-native/core/client/hooks", async (importOriginal) => ({
 
 vi.mock("@agent-native/core/client/i18n", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@agent-native/core/client/i18n")>()),
-  useFormatters: () => ({ formatDate: (value: string) => value }),
+  useFormatters: () => ({
+    formatDate: (value: string) => value,
+    formatResetTime: (value: string) => value,
+  }),
   useT: () => (key: string) => {
     if (key === "home.untitledDesign") return "Untitled Design";
     if (key === "home.starterDashboardPrompt") return mocks.starterPrompt;
@@ -259,7 +267,7 @@ vi.mock("@agent-native/core/client/i18n", async (importOriginal) => ({
     if (key === "home.searchNoResultsDescription") {
       return "Try a different search.";
     }
-    if (key === "promptDialog.skipPrompt") return "Skip prompt";
+    if (key === "promptDialog.goToCanvas") return "Go to canvas";
     if (key === "home.failedToCreateDesign") {
       return "Failed to create design";
     }
@@ -303,9 +311,14 @@ vi.mock("@agent-native/core/client/write-failure", () => ({
   reportWriteFailure: (...args: unknown[]) => mocks.reportWriteFailure(...args),
 }));
 
-vi.mock("sonner", () => ({
-  toast: { error: (...args: unknown[]) => mocks.toastError(...args) },
-}));
+vi.mock("@agent-native/toolkit/ui/base-ui/toast", async () => {
+  const { sonnerShapedToast } =
+    await import("@/test-support/sonner-shaped-toast");
+  const recorded = (() => ({
+    toast: { error: (...args: unknown[]) => mocks.toastError(...args) },
+  }))();
+  return { toast: sonnerShapedToast(recorded.toast) };
+});
 
 vi.mock("@/components/editor/PromptDialog", () => ({
   preloadPromptComposer: vi.fn(),
@@ -405,6 +418,8 @@ beforeEach(async () => {
   mocks.promptProps = null;
   mocks.setComposerText.mockReset();
   mocks.fullAppBuilding = false;
+  mocks.anStudio = false;
+  mocks.callAction.mockImplementation(async () => ({}));
   mocks.suggestionSession = {
     authUserId: "viewer-a",
     userId: "viewer-a",
@@ -430,12 +445,6 @@ beforeEach(async () => {
   });
 });
 
-async function completeFirstRun() {
-  await act(async () => {
-    window.dispatchEvent(new Event("agent-native:first-run-completed"));
-  });
-}
-
 afterEach(async () => {
   await act(async () => {
     root.unmount();
@@ -452,9 +461,9 @@ it("offers the reference sources and creates designs with no system link", async
   expect(
     mocks.promptProps?.contextMenuItems.map((item: { id: string }) => item.id),
   ).toEqual([
+    "import-file",
     "figma-reference",
     "design-reference",
-    "content-reference",
     "website-reference",
   ]);
   await act(async () => mocks.promptProps?.onSubmit("New design", [], {}));
@@ -482,130 +491,42 @@ describe("Index skip to editor", () => {
     });
   });
 
-  it("writes typed home search into the URL so the view can be shared and restored", async () => {
+  it("lists every accessible design on a fresh profile", async () => {
+    await act(async () => root.unmount());
+    mocks.listParams = null;
+    mocks.ownCount = 1;
+    mocks.ownedCount = 1;
+    root = createRoot(container);
+
+    await act(async () => root.render(<Index />));
+
+    expect(mocks.listParams).toMatchObject({ createdBy: "all" });
+  });
+
+  it("keeps an explicitly saved Mine filter", async () => {
+    await act(async () => root.unmount());
+    window.localStorage.setItem("design:design-filter", "mine");
+    mocks.listParams = null;
+    mocks.ownCount = 1;
+    mocks.ownedCount = 1;
+    root = createRoot(container);
+
+    await act(async () => root.render(<Index />));
+
+    expect(mocks.listParams).toMatchObject({ createdBy: "me" });
+  });
+
+  // oracle-change(templates/design/app/pages/Index.skip-to-editor.test.tsx): the library row's search moved to the sidebar, so the home page no longer renders or writes a search input.
+  it("leaves file search to the sidebar", async () => {
     await act(async () => root.unmount());
     mocks.ownCount = 1;
     mocks.ownedCount = 1;
     root = createRoot(container);
     await act(async () => root.render(<Index />));
-    const input = container.querySelector<HTMLInputElement>(
-      "input[data-home-search]",
-    );
-    if (!input) throw new Error("home search input not rendered");
-
-    await act(async () => {
-      const valueSetter = Object.getOwnPropertyDescriptor(
-        HTMLInputElement.prototype,
-        "value",
-      )?.set;
-      valueSetter?.call(input, "checkout");
-      input.dispatchEvent(new Event("input", { bubbles: true }));
-    });
-
-    const written = mocks.setSearchParams.mock.calls
-      .map((call) => call[0])
-      .filter(
-        (value): value is URLSearchParams => value instanceof URLSearchParams,
-      );
-    expect(written.map((params) => params.get("search"))).toContain("checkout");
-    expect(mocks.listParams).toMatchObject({
-      createdBy: "me",
-      search: "checkout",
-    });
-
-    await act(async () => root.unmount());
-    mocks.queryString = written[written.length - 1]?.toString() ?? "";
-    root = createRoot(container);
-    await act(async () => root.render(<Index />));
-
-    expect(mocks.listParams).toMatchObject({
-      createdBy: "me",
-      search: "checkout",
-    });
-  });
-
-  it("keeps home suggestions enabled before and after connection", async () => {
-    mocks.agentEngine = { state: "missing", missing: true, canChat: false };
-    await act(async () => root.render(<Index />));
-
-    let bar = container.querySelector<HTMLElement>(
-      '[data-agent-suggestion-bar="true"]',
-    );
+    expect(container.querySelector("input[data-home-search]")).toBeNull();
     expect(
-      bar?.querySelectorAll('[data-agent-suggestion-chip="true"]'),
-    ).toHaveLength(3);
-    expect(
-      [...(bar?.querySelectorAll<HTMLButtonElement>("button") ?? [])].every(
-        (button) => !button.disabled,
-      ),
-    ).toBe(true);
-    expect(container.textContent).toContain("Connect AI");
-
-    mocks.agentEngine = { state: "configured", missing: false, canChat: true };
-    await act(async () => root.render(<Index />));
-    bar = container.querySelector<HTMLElement>(
-      '[data-agent-suggestion-bar="true"]',
-    );
-    expect(
-      [...(bar?.querySelectorAll<HTMLButtonElement>("button") ?? [])].every(
-        (button) => !button.disabled,
-      ),
-    ).toBe(true);
-    const actionsRow = container.querySelector("[data-home-prompt-actions]");
-    const skipButton = container.querySelector(
-      '[data-testid="design-home-skip-prompt"]',
-    );
-    expect(actionsRow).toBeTruthy();
-    expect(skipButton?.closest("[data-home-prompt-actions]")).toBe(actionsRow);
-  });
-
-  it("keeps the suggestion row beside a selected template", async () => {
-    mocks.agentEngine = { state: "missing", missing: true, canChat: false };
-    await act(async () => root.render(<Index />));
-    await act(async () =>
-      mocks.promptProps?.onTemplateChange("saved-template"),
-    );
-
-    expect(mocks.promptProps?.selectedTemplateId).toBe("saved-template");
-    expect(
-      container.querySelector("[data-home-prompt-actions]"),
-    ).not.toBeNull();
-    expect(
-      container.querySelector('[data-agent-suggestion-bar="true"]'),
-    ).not.toBeNull();
-  });
-
-  it("explains an unaccepted quick start without replacing the draft or creating a design", async () => {
-    mocks.submitWithText.mockResolvedValueOnce(false);
-    const suggestion = container.querySelector<HTMLButtonElement>(
-      '[data-agent-suggestion-position="1"]',
-    );
-    await act(async () => suggestion?.click());
-    expect(mocks.toastError).toHaveBeenCalledWith("homeContext.notReady");
-    expect(mocks.promptProps?.initialText).toBeUndefined();
-    expect(mocks.createDesign).not.toHaveBeenCalled();
-    expect(mocks.writePendingGeneration).not.toHaveBeenCalled();
-  });
-  it("submits the localized quick start through the current composer without replacing its draft or selections", async () => {
-    mocks.submitWithText.mockResolvedValue(true);
-    await completeFirstRun();
-    await act(async () =>
-      mocks.promptProps?.onTemplateChange("saved-template"),
-    );
-    const suggestion = container.querySelector<HTMLButtonElement>(
-      '[data-agent-suggestion-position="1"]',
-    );
-    await act(async () => suggestion?.click());
-    expect(mocks.submitWithText).toHaveBeenCalledWith(
-      expect.stringMatching(/^home\.suggestions\.design\./),
-    );
-    expect(mocks.promptProps?.initialText).toBeUndefined();
-    expect(mocks.promptProps?.selectedTemplateId).toBe("saved-template");
-    await act(async () => suggestion?.click());
-    expect(mocks.submitWithText).toHaveBeenCalledTimes(2);
-    expect(mocks.createDesign).not.toHaveBeenCalled();
-    expect(mocks.createFromTemplate).not.toHaveBeenCalled();
-    expect(mocks.writePendingGeneration).not.toHaveBeenCalled();
+      container.querySelector('input[aria-label="home.searchPlaceholder"]'),
+    ).toBeNull();
   });
 
   it("persists one empty shell before navigating without starting generation", async () => {
@@ -624,24 +545,13 @@ describe("Index skip to editor", () => {
       }),
     );
 
-    expect(mocks.promptProps?.skipLabel).toBe("Skip prompt");
-    expect(mocks.promptProps?.showInlineSkip).toBe(false);
-    const skipButton = container.querySelector<HTMLButtonElement>(
-      '[data-testid="design-home-skip-prompt"]',
-    );
-    const actionsRow = skipButton?.closest("[data-home-prompt-actions]");
-    expect(actionsRow).toBeTruthy();
-    expect(skipButton).toBeTruthy();
-    expect(
-      actionsRow?.querySelector('[data-agent-suggestion-bar="true"]'),
-    ).not.toBeNull();
-    expect(
-      actionsRow?.querySelectorAll('[data-agent-suggestion-chip="true"]'),
-    ).toHaveLength(3);
-    expect(actionsRow?.className).toContain("justify-between");
-    expect(skipButton?.className).toContain("font-normal");
+    // oracle-change: Go to canvas became the New file button in the home library.
+    const newFile = [
+      ...container.querySelectorAll<HTMLButtonElement>("button"),
+    ].find((button) => button.textContent === "home.newFile");
+    expect(newFile).toBeTruthy();
     await act(async () => {
-      skipButton?.click();
+      newFile?.click();
       await Promise.resolve();
     });
 
@@ -733,7 +643,8 @@ describe("Index skip to editor", () => {
       showModelSelector: true,
       modelStatusChecksEnabled: true,
     });
-    expect(mocks.promptProps?.onBeforeSubmit).toBeUndefined();
+    // oracle-change: the home page's own hook only checks Studio limits; provider admission stays with the shared composer.
+    await expect(mocks.promptProps?.onBeforeSubmit()).resolves.toBe(true);
     expect(mocks.promptProps?.composerComponent).toBeDefined();
     expect(
       mocks.requireAgentEngineConfiguredForDispatch,
@@ -773,7 +684,7 @@ describe("Index skip to editor", () => {
       showModelSelector: true,
       modelStatusChecksEnabled: true,
     });
-    expect(mocks.promptProps?.onBeforeSubmit).toBeUndefined();
+    await expect(mocks.promptProps?.onBeforeSubmit()).resolves.toBe(true);
     expect(container.textContent).not.toContain("Connect AI");
     expect(container.querySelector("[data-testid='ai-setup-card']")).toBeNull();
   });
@@ -794,7 +705,8 @@ describe("Index skip to editor", () => {
       showModelSelector: true,
       modelStatusChecksEnabled: true,
     });
-    expect(mocks.promptProps?.onBeforeSubmit).toBeUndefined();
+    // oracle-change: the home page's own hook only checks Studio limits; provider admission stays with the shared composer.
+    await expect(mocks.promptProps?.onBeforeSubmit()).resolves.toBe(true);
     expect(
       mocks.requireAgentEngineConfiguredForDispatch,
     ).not.toHaveBeenCalled();
@@ -808,187 +720,14 @@ describe("Index skip to editor", () => {
     expect(container.textContent).not.toContain(
       "agentChat.setup.providerStatusUnavailable",
     );
-    expect(container.querySelector('[role="status"]')).toBeNull();
+    // oracle-change: the connect pill keeps an always-mounted sr-only status region, so only visible status notices count.
+    expect(container.querySelector('[role="status"]:not(.sr-only)')).toBeNull();
     expect(
       [...container.querySelectorAll("button")].some(
         (button) => button.textContent?.trim() === "agentChat.common.retry",
       ),
     ).toBe(false);
   });
-
-  it("renders three suggestions while the profile role is still loading", async () => {
-    await act(async () => root.render(null));
-    mocks.suggestionProfileFetching = true;
-    mocks.suggestionRole = null;
-    await act(async () => root.render(<Index />));
-
-    const bar = container.querySelector<HTMLElement>(
-      '[aria-label="home.suggestedPrompts"]',
-    );
-    expect(bar).not.toBeNull();
-    expect(bar?.getAttribute("aria-busy")).toBeNull();
-    expect(
-      bar?.querySelectorAll('[data-agent-suggestion-placeholder="true"]'),
-    ).toHaveLength(0);
-    expect(
-      bar?.querySelectorAll('[data-agent-suggestion-chip="true"]'),
-    ).toHaveLength(3);
-    expect(bar?.textContent).toContain("home.suggestionLabels.general.");
-  });
-
-  it("adopts the profile role for returning users and refreshes it after onboarding", async () => {
-    await act(async () => root.render(null));
-    mocks.suggestionProfileFetching = true;
-    mocks.suggestionRole = null;
-    await act(async () => root.render(<Index />));
-    expect(
-      container.querySelector('[aria-label="home.suggestedPrompts"]')
-        ?.textContent,
-    ).toContain("home.suggestionLabels.general.");
-
-    mocks.suggestionProfileFetching = false;
-    mocks.suggestionRole = "marketing";
-    await act(async () => root.render(<Index />));
-    const bar = container.querySelector<HTMLElement>(
-      '[aria-label="home.suggestedPrompts"]',
-    );
-    expect(bar?.textContent).toContain("home.suggestionLabels.marketing.");
-    expect(bar?.textContent).not.toContain("home.suggestionLabels.general.");
-
-    mocks.refetch.mockClear();
-    await act(async () => {
-      window.dispatchEvent(new Event("agent-native:first-run-completed"));
-    });
-    const completedBar = container.querySelector<HTMLElement>(
-      '[aria-label="home.suggestedPrompts"]',
-    );
-    expect(completedBar?.textContent).toContain(
-      "home.suggestionLabels.marketing.",
-    );
-    expect(completedBar?.textContent).not.toContain(
-      "home.suggestionLabels.general.",
-    );
-    expect(mocks.refetch).toHaveBeenCalled();
-  });
-
-  it("keeps suggestions available before AI setup and after connection", async () => {
-    mocks.agentEngine = { state: "missing", missing: true, canChat: false };
-    await act(async () => root.render(<Index />));
-
-    let bar = container.querySelector<HTMLElement>(
-      '[aria-label="home.suggestedPrompts"]',
-    );
-    expect(
-      bar?.querySelectorAll('[data-agent-suggestion-chip="true"]'),
-    ).toHaveLength(3);
-    expect(
-      [...(bar?.querySelectorAll<HTMLButtonElement>("button") ?? [])].every(
-        (button) => !button.disabled,
-      ),
-    ).toBe(true);
-
-    mocks.agentEngine = { state: "configured", missing: false, canChat: true };
-    await act(async () => root.render(<Index />));
-    bar = container.querySelector<HTMLElement>(
-      '[aria-label="home.suggestedPrompts"]',
-    );
-    expect(
-      [...(bar?.querySelectorAll<HTMLButtonElement>("button") ?? [])].every(
-        (button) => !button.disabled,
-      ),
-    ).toBe(true);
-  });
-
-  it("prefills and tracks a suggestion before AI setup", async () => {
-    mocks.agentEngine = { state: "missing", missing: true, canChat: false };
-    await act(async () => root.render(<Index />));
-    await completeFirstRun();
-    const suggestion = container.querySelector<HTMLButtonElement>(
-      '[data-agent-suggestion-position="1"]',
-    );
-    const label = suggestion?.textContent ?? "";
-
-    await act(async () => suggestion?.click());
-
-    const prompt = mocks.promptProps?.initialText;
-    expect(prompt).toMatch(/^home\.suggestions\.design\./);
-    expect(prompt).not.toBe(label);
-    expect(mocks.setComposerText).toHaveBeenCalledWith(prompt);
-    expect(mocks.focusComposer).toHaveBeenCalled();
-    expect(mocks.homeSuggestionEvent).toHaveBeenCalledWith(
-      "home_suggestion_clicked",
-      expect.objectContaining({
-        app_id: "design",
-        role: "design",
-        suggestion_id: expect.any(String),
-        position: 1,
-      }),
-    );
-
-    const editedPrompt = `${prompt} with a mobile version`;
-    await act(async () => {
-      mocks.promptProps?.onPromptTextChange?.(editedPrompt);
-      await mocks.promptProps?.onSubmit(editedPrompt, [], {});
-    });
-    const submitEvent = mocks.trackDesignRelay.mock.calls.find(
-      ([name]) => name === "design_prompt_submitted",
-    );
-    expect(submitEvent?.[1]).toMatchObject({ prompt_source: "composer" });
-  });
-
-  it("uses general prompts when the profile cannot be read", async () => {
-    await act(async () => root.render(null));
-    mocks.suggestionProfileError = true;
-    await act(async () => root.render(<Index />));
-    expect(
-      container.querySelector('[aria-label="home.suggestedPrompts"]')
-        ?.textContent,
-    ).toContain("home.suggestionLabels.general.");
-  });
-
-  it.each([
-    { state: "missing", missing: true, ready: false },
-    { state: "unknown", missing: false, ready: false },
-    { state: "unavailable", missing: false, ready: false },
-    { state: "configured", missing: false, ready: true },
-    { state: "configured", missing: true, ready: false },
-  ])(
-    "shows the suggestion slot only when chat is ready for $state (missing=$missing)",
-    async ({ state, missing, ready }) => {
-      await act(async () => root.render(null));
-      mocks.agentEngine = { state, missing, canChat: ready };
-      await act(async () => root.render(<Index />));
-      expect(mocks.promptProps?.disabled).not.toBe(true);
-      expect(mocks.promptProps).toMatchObject({
-        requireAgentEngine: true,
-        showMissingApiKeySetup: false,
-        showModelSelector: true,
-        modelStatusChecksEnabled: true,
-      });
-      expect(mocks.promptProps?.onBeforeSubmit).toBeUndefined();
-      expect(
-        mocks.requireAgentEngineConfiguredForDispatch,
-      ).not.toHaveBeenCalled();
-      expect(container.textContent).not.toContain(
-        "agentChat.setup.checkingProvider",
-      );
-      expect(container.textContent).not.toContain("Checking AI connection");
-      const suggestionBar = container.querySelector<HTMLElement>(
-        '[aria-label="home.suggestedPrompts"]',
-      );
-      expect(Boolean(suggestionBar)).toBe(true);
-      expect(suggestionBar?.getAttribute("aria-busy") ?? null).toBeNull();
-      expect(
-        suggestionBar?.querySelectorAll('[data-agent-suggestion-chip="true"]'),
-      ).toHaveLength(3);
-      expect(
-        [
-          ...(suggestionBar?.querySelectorAll<HTMLButtonElement>("button") ??
-            []),
-        ].every((button) => !button.disabled),
-      ).toBe(true);
-    },
-  );
 
   it("does not navigate on failure and allows a successful retry", async () => {
     mocks.createDesign
@@ -1120,54 +859,54 @@ describe("Design home heading", () => {
   });
 });
 
+describe("Design home greeting", () => {
+  it("greets the signed-in user by first name", async () => {
+    mocks.suggestionSession = {
+      ...mocks.suggestionSession,
+      name: "Ada Lovelace",
+    } as typeof mocks.suggestionSession;
+    await act(async () => root.render(<Index />));
+    expect(
+      container.querySelector(".agent-prompt-home-hero h2")?.textContent,
+    ).toBe("home.designGreeting");
+  });
+
+  it("keeps the neutral heading when the name is an email address", async () => {
+    mocks.suggestionSession = {
+      ...mocks.suggestionSession,
+      name: "viewer-a@example.test",
+    } as typeof mocks.suggestionSession;
+    await act(async () => root.render(<Index />));
+    expect(
+      container.querySelector(".agent-prompt-home-hero h2")?.textContent,
+    ).toMatch(/^home\.design(?:Next|SomethingNew|Today|NextApp)PromptTitle$/);
+  });
+});
+
 describe("Index search empty state", () => {
   it("distinguishes no search matches from a first-time empty state", async () => {
     expect(container.textContent).toContain("Starter template");
     mocks.ownCount = 1;
+    mocks.queryString = "search=no+matching+design";
     await act(async () => root.render(<Index />));
 
-    const searchInput = container.querySelector<HTMLInputElement>(
-      'input[aria-label="home.searchPlaceholder"]',
-    );
-    expect(searchInput).not.toBeNull();
-
-    await act(async () => {
-      if (!searchInput) throw new Error("Search input not found");
-      Object.getOwnPropertyDescriptor(
-        HTMLInputElement.prototype,
-        "value",
-      )?.set?.call(searchInput, "no matching design");
-      searchInput.dispatchEvent(new Event("input", { bubbles: true }));
-    });
     expect(container.textContent).toContain("No designs match your search");
     expect(container.textContent).toContain("Try a different search.");
     expect(container.textContent).not.toContain("home.createFirstDesign");
     expect(container.textContent).not.toContain("home.pickStartingPoint");
-    expect(container.textContent).toContain("home.suggestionLabels.design.");
   });
 
   it("keeps searched shared designs visible when the user owns no designs", async () => {
     mocks.ownCount = 1;
+    mocks.queryString = "search=shared+design";
     await act(async () => root.render(<Index />));
 
-    const searchInput = container.querySelector<HTMLInputElement>(
-      'input[aria-label="home.searchPlaceholder"]',
-    );
-    expect(searchInput).not.toBeNull();
-    await act(async () => {
-      if (!searchInput) throw new Error("Search input not found");
-      Object.getOwnPropertyDescriptor(
-        HTMLInputElement.prototype,
-        "value",
-      )?.set?.call(searchInput, "shared design");
-      searchInput.dispatchEvent(new Event("input", { bubbles: true }));
-    });
     expect(container.textContent).toContain("home.recent");
     const tabs = container.querySelectorAll<HTMLElement>('[role="tab"]');
     expect(tabs).toHaveLength(2);
     await act(async () =>
       tabs[0]?.dispatchEvent(
-        new MouseEvent("mousedown", {
+        new MouseEvent("click", {
           bubbles: true,
           button: 0,
           ctrlKey: false,
@@ -1260,7 +999,7 @@ describe("home library", () => {
 
     await act(async () =>
       templates.dispatchEvent(
-        new MouseEvent("mousedown", {
+        new MouseEvent("click", {
           bubbles: true,
           button: 0,
           ctrlKey: false,
@@ -1269,7 +1008,7 @@ describe("home library", () => {
     );
     await act(async () =>
       recent.dispatchEvent(
-        new MouseEvent("mousedown", {
+        new MouseEvent("click", {
           bubbles: true,
           button: 0,
           ctrlKey: false,
@@ -1295,12 +1034,6 @@ describe("home library", () => {
   it("does not server-render the home library", () => {
     expect(renderToString(<Index />)).not.toContain(
       "agent-prompt-home-library",
-    );
-  });
-
-  it("renders ready suggestions before effects snapshot them", () => {
-    expect(renderToString(<Index />)).toContain(
-      'aria-label="home.suggestedPrompts"',
     );
   });
 
@@ -1351,7 +1084,7 @@ describe("home library", () => {
     if (!templates) throw new Error("Missing Templates tab");
     await act(async () =>
       templates.dispatchEvent(
-        new MouseEvent("mousedown", {
+        new MouseEvent("click", {
           bubbles: true,
           button: 0,
           ctrlKey: false,
@@ -1384,7 +1117,7 @@ describe("home library", () => {
     if (!templates) throw new Error("Missing Templates tab");
     await act(async () =>
       templates.dispatchEvent(
-        new MouseEvent("mousedown", {
+        new MouseEvent("click", {
           bubbles: true,
           button: 0,
           ctrlKey: false,
@@ -1418,7 +1151,7 @@ describe("home library", () => {
     if (!templates) throw new Error("Missing Templates tab");
     await act(async () =>
       templates.dispatchEvent(
-        new MouseEvent("mousedown", {
+        new MouseEvent("click", {
           bubbles: true,
           button: 0,
           ctrlKey: false,
@@ -1657,33 +1390,6 @@ describe("home funnel tracking", () => {
     expect(promptEvents()).toHaveLength(0);
   });
 
-  it("records a home suggestion click and submits it with its own source", async () => {
-    mocks.createDesign.mockResolvedValue(undefined);
-    await completeFirstRun();
-    mocks.submitWithText.mockImplementationOnce(async (text: string) => {
-      await mocks.promptProps?.onSubmit(text, [], {});
-      return true;
-    });
-    const suggestion = container.querySelector<HTMLButtonElement>(
-      '[data-agent-suggestion-position="1"]',
-    );
-    await act(async () => suggestion?.click());
-    expect(promptEvents()).toHaveLength(1);
-    expect(promptEvents()[0][1]).toMatchObject({
-      prompt_source: "home_suggestion",
-      output_id: "design-1",
-    });
-    expect(mocks.homeSuggestionEvent).toHaveBeenCalledWith(
-      "home_suggestion_clicked",
-      expect.objectContaining({
-        app_id: "design",
-        role: "design",
-        suggestion_id: expect.stringMatching(/^design-suggestion-/),
-        position: 1,
-      }),
-    );
-  });
-
   it("records a template prompt with the copied design id", async () => {
     await act(async () => {
       mocks.promptProps?.onTemplateChange("saved-template");
@@ -1725,5 +1431,31 @@ describe("home funnel tracking", () => {
     });
     expect(mocks.navigate).toHaveBeenCalledWith("/design/design-1");
     mocks.trackDesignRelay.mockReset();
+  });
+});
+
+describe("home app limits", () => {
+  it("explains a reached limit before creating anything, keeping the prompt", async () => {
+    mocks.anStudio = true;
+    mocks.callAction.mockImplementation(async (name: unknown) =>
+      name === "check-app-limits"
+        ? {
+            limit: { kind: "daily", resetsAt: "2026-12-17T00:00:00.000Z" },
+            onWaitlist: false,
+          }
+        : {},
+    );
+    await act(async () => root.render(<Index />));
+
+    let proceed: unknown;
+    await act(async () => {
+      proceed = await mocks.promptProps?.onBeforeSubmit();
+    });
+
+    expect(proceed).toBe(false);
+    expect(mocks.createDesign).not.toHaveBeenCalled();
+    expect(mocks.toastError).not.toHaveBeenCalled();
+    expect(document.body.textContent).toContain("anStudioLimit.daily");
+    expect(document.body.textContent).toContain("anStudioLimit.joinWaitlist");
   });
 });

@@ -187,9 +187,9 @@ describe("ContextUsagePanelView", () => {
       swatch: row
         .querySelector("[data-context-usage-swatch]")
         ?.className.match(/bg-[\w-]+/)?.[0],
-      cells: Array.from(row.querySelectorAll("td"))
-        .slice(1)
-        .map((cell) => cell.textContent),
+      cells: Array.from(row.querySelectorAll("td")).map(
+        (cell) => cell.textContent,
+      ),
     }));
     expect(rows).toEqual([
       { kind: "System", swatch: "bg-a", cells: ["System", "80k", "8.0%"] },

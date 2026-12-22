@@ -114,8 +114,8 @@ export function GeneratingDesignPreview({
                 : "pending"
         }
         label={t("designEditor.generating")}
-        className="[--agent-native-generating-accent:var(--design-editor-accent-color)]"
-        surfaceClassName="rounded-md bg-[var(--design-editor-panel-bg)]"
+        className="[--agent-native-generating-accent:var(--fill-brand)]"
+        surfaceClassName="rounded-control bg-surface-app"
         surfaceStyle={{ aspectRatio: `${width} / ${height}` }}
       >
         {html && scale > 0 ? (

@@ -283,6 +283,7 @@ it("stores the original URL of an image the canvas showed resized", () => {
   const resized =
     toCanvasImageUrl(photo, {
       origin: "https://design.example.com",
+      pageOrigin: "https://design.example.com",
       route: "/api/canvas-image",
       auth: { subject: "subj_-1", exp: 1893456000, token: "tok_-1" },
     }) ?? "";
@@ -317,6 +318,7 @@ it("reports restored image URLs as a change when the clean content is already ca
   const resized =
     toCanvasImageUrl(photo, {
       origin: "https://design.example.com",
+      pageOrigin: "https://design.example.com",
       route: "/api/canvas-image",
       auth: { subject: "subj_-1", exp: 1893456000, token: "tok_-1" },
     }) ?? "";

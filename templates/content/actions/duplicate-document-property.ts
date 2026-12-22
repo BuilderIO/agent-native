@@ -6,6 +6,7 @@ import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
 import {
+  dependencyRole,
   isBlocksPropertyType,
   isSubItemsParentProperty,
   parsePropertyOptions,
@@ -116,6 +117,10 @@ export default defineAction({
           const optionsJson = isBlocks
             ? serializePropertyOptions({ blocks: { primary: false } })
             : isSubItemsParentProperty({
+                  type: lockedDefinition.type,
+                  options: lockedOptions,
+                }) ||
+                dependencyRole({
                   type: lockedDefinition.type,
                   options: lockedOptions,
                 })

@@ -68,9 +68,6 @@ function watchPage(page: Page, baseURL: string) {
   const consoleErrors: string[] = [];
   const failedResponses: string[] = [];
   const requestFailures: string[] = [];
-  // A query the app cancels and refetches while sign-in settles aborts its first
-  // request; only an abort that nothing later retried is a failure.
-  const unretriedAborts = new Map<string, string>();
   const appOrigin = new URL(baseURL).origin;
   page.on("console", (message) => {
     const text = message.text();
@@ -82,7 +79,6 @@ function watchPage(page: Page, baseURL: string) {
   page.on("response", (response) => {
     const { origin, pathname } = new URL(response.url());
     if (origin !== appOrigin) return;
-    if (response.ok()) unretriedAborts.delete(response.url());
     // Vite can invalidate one lazy dependency while optimizing a cold dev server.
     if (
       response.status() >= 400 &&
@@ -104,20 +100,10 @@ function watchPage(page: Page, baseURL: string) {
       ) {
         return;
       }
-      if (errorText === "net::ERR_ABORTED") {
-        unretriedAborts.set(request.url(), `${pathname} ${errorText}`);
-        return;
-      }
       requestFailures.push(`${pathname} ${errorText}`);
     }
   });
-  return {
-    consoleErrors,
-    failedResponses,
-    get requestFailures() {
-      return [...requestFailures, ...unretriedAborts.values()];
-    },
-  };
+  return { consoleErrors, failedResponses, requestFailures };
 }
 
 // Coverage is limited to payload privacy and auth continuity.
@@ -204,6 +190,7 @@ test("pre-auth recording stays anonymous through signup and masks abandonment", 
     await page.screenshot({
       path: screenshotPath,
       fullPage: true,
+      caret: "initial",
     });
 
     await page.keyboard.press("Tab");
@@ -262,9 +249,7 @@ test("pre-auth recording stays anonymous through signup and masks abandonment", 
     ).not.toContain(password);
     expect(browserDiagnostics.consoleErrors).toEqual([]);
     expect(browserDiagnostics.failedResponses).toEqual([]);
-    await expect
-      .poll(() => browserDiagnostics.requestFailures, { timeout: 15_000 })
-      .toEqual([]);
+    expect(browserDiagnostics.requestFailures).toEqual([]);
   } finally {
     await context.close();
   }

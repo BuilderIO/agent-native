@@ -21,6 +21,10 @@ export type {
   ReviewableResourceRegistration,
 } from "./types.js";
 export {
+  normalizeReviewImageAttachment,
+  sanitizeReviewCommentMetadata,
+} from "./attachments.js";
+export {
   ReviewAnchorError,
   ReviewCommentEmptyError,
   ReviewCommentLinkConflictError,
@@ -40,7 +44,10 @@ export {
 export { extractReviewMentions, normalizeReviewMentions } from "./mentions.js";
 export {
   notifyReviewComment,
+  REVIEW_COMMENT_NOTIFICATION_MODES,
   REVIEW_NOTIFICATION_PREFS_KEY,
+  parseReviewCommentNotificationMode,
+  type ReviewCommentNotificationMode,
   type ReviewNotificationResult,
 } from "./notifications.js";
 export {

@@ -1,0 +1,58 @@
+/*
+ * Part: grid-backdrop
+ *
+ *   <div class="grid-backdrop" data-pattern="dots|grid" aria-hidden></div>
+ *
+ * A decorative, static pattern behind a page: faint dots or square lines on a
+ * regular grid, strongest where `--grid-backdrop-mask` is opaque. It fills
+ * its positioned container, sits behind its siblings and takes no pointer
+ * events. `--grid-backdrop-opacity` (default 1) fades the whole pattern.
+ */
+
+@layer components {
+  .grid-backdrop {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: var(--grid-backdrop-opacity, 1);
+    background-position: center;
+    background-size: var(--grid-backdrop-size, var(--space-5))
+      var(--grid-backdrop-size, var(--space-5));
+    mask-composite: intersect;
+    mask-image: var(
+      --grid-backdrop-mask,
+      radial-gradient(
+        ellipse 60% calc(var(--grid-backdrop-extent, 100%) * 0.55) at 50%
+          calc(var(--grid-backdrop-extent, 100%) * 0.4),
+        transparent,
+        var(--fg-default)
+      ),
+      linear-gradient(
+        to bottom,
+        var(--fg-default) calc(var(--grid-backdrop-extent, 100%) * 0.5),
+        transparent var(--grid-backdrop-extent, 100%)
+      )
+    );
+  }
+
+  .grid-backdrop[data-pattern="dots"] {
+    background-image: radial-gradient(
+      circle at center,
+      var(--line-default) 1px,
+      transparent 1.5px
+    );
+  }
+
+  .grid-backdrop[data-pattern="grid"] {
+    background-image:
+      linear-gradient(to right, var(--line-subtle) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--line-subtle) 1px, transparent 1px);
+  }
+
+  @media (forced-colors: active) {
+    .grid-backdrop {
+      display: none;
+    }
+  }
+}

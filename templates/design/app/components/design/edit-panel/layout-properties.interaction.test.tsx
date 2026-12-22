@@ -1,26 +1,52 @@
 // @vitest-environment happy-dom
 // oracle-change: Motion timeline removed from Design; its specs and assertions are deleted with the feature
 
-import { act } from "react";
+import { act, cloneElement, type ReactElement, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
 import { describe, expect, it, vi } from "vitest";
 
-vi.mock("@agent-native/core/client/i18n", () => ({
-  useT: () => (key: string) => key,
-}));
+// oracle-change(templates/design/app/components/design/edit-panel/layout-properties.interaction.test.tsx): the flow controls read their labels from the English flowSettings catalog; every other key stays its own label
+vi.mock("@agent-native/core/client/i18n", async () => {
+  const { default: en } = await import("../../../i18n/en-US");
+  const flowSettings = en.editPanel.flowSettings as Record<string, string>;
+  return {
+    useT: () => (key: string) =>
+      key.startsWith("editPanel.flowSettings.")
+        ? (flowSettings[key.slice("editPanel.flowSettings.".length)] ?? key)
+        : key,
+  };
+});
 
-vi.mock("@/components/ui/tooltip", () => ({
-  Tooltip: ({ children }: { children?: unknown }) => children as never,
-  TooltipTrigger: ({ children }: { children?: unknown }) => children as never,
-  TooltipContent: ({ children }: { children?: unknown }) => children as never,
-  TooltipProvider: ({ children }: { children?: unknown }) => children as never,
+vi.mock("@agent-native/toolkit/ui/base-ui/tooltip", () => ({
+  Tooltip: ({ children }: { children?: ReactNode }) => children,
+  TooltipTrigger: ({
+    render,
+    children,
+  }: {
+    render?: ReactElement;
+    children?: ReactNode;
+  }) => (render ? cloneElement(render, undefined, children) : children),
+  TooltipPopup: ({ children }: { children?: ReactNode }) => (
+    <span data-tooltip>{children}</span>
+  ),
+  TooltipProvider: ({ children }: { children?: ReactNode }) => children,
 }));
 
 import type { ElementInfo } from "../types";
-import {
-  LayoutContextProperties,
-  LayoutGuideProperties,
-} from "./layout-properties";
+import { isContainerElement } from "./element-classification";
+import { LayoutGuideProperties } from "./layout-guide-properties";
+import { LayoutContextProperties } from "./layout-properties";
+import { LayoutSection } from "./layout-section";
+
+function InspectorLayout(
+  props: React.ComponentProps<typeof LayoutContextProperties>,
+) {
+  return isContainerElement(props.element) ? (
+    <LayoutContextProperties {...props} />
+  ) : (
+    <LayoutSection {...props} selectionCount={1} />
+  );
+}
 
 describe("LayoutContextProperties interactions", () => {
   it.each([
@@ -158,7 +184,8 @@ describe("LayoutContextProperties interactions", () => {
 
     await act(async () => {
       root.render(
-        <LayoutContextProperties
+        <LayoutSection
+          selectionCount={1}
           element={element}
           onStyleChange={vi.fn()}
           onStylesChange={onStylesChange}
@@ -168,7 +195,7 @@ describe("LayoutContextProperties interactions", () => {
     });
 
     const resize = container.querySelector<HTMLButtonElement>(
-      'button[aria-label="Resize to fit"]',
+      'button[aria-label="editPanel.labels.resizeToFit"]',
     );
     expect(resize).not.toBeNull();
     await act(async () => resize?.click());
@@ -251,7 +278,7 @@ describe("LayoutContextProperties interactions", () => {
     container.remove();
   });
 
-  it("disables the Columns field for an unknown-sizing axis, enables it once inline-authored", async () => {
+  it("disables the grid size picker for an unknown-sizing axis, enables it once inline-authored", async () => {
     const renderGrid = async (inlineStyles: Record<string, string>) => {
       const container = document.createElement("div");
       document.body.append(container);
@@ -283,14 +310,9 @@ describe("LayoutContextProperties interactions", () => {
         );
       });
 
-      const settingsButton = container.querySelector<HTMLButtonElement>(
-        'button[aria-label="Grid settings"]',
-      );
-      await act(async () => settingsButton?.click());
-      const columnsInput = document.querySelector<HTMLInputElement>(
-        'input[aria-label="Columns"]',
-      );
-      const disabled = columnsInput?.disabled;
+      const disabled = container.querySelector<HTMLButtonElement>(
+        "button.grid-size-picker",
+      )?.disabled;
 
       await act(async () => root.unmount());
       container.remove();
@@ -298,12 +320,16 @@ describe("LayoutContextProperties interactions", () => {
     };
 
     expect(await renderGrid({})).toBe(true);
+    // oracle-change(templates/design/app/components/design/edit-panel/layout-properties.interaction.test.tsx): the size picker sets columns and rows together, so it needs both axes authored
     expect(
-      await renderGrid({ gridTemplateColumns: "repeat(2, minmax(0, 1fr))" }),
+      await renderGrid({
+        gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
+        gridTemplateRows: "repeat(1, max-content)",
+      }),
     ).toBe(false);
   });
 
-  it("disables the Columns field for a known non-uniform inline template", async () => {
+  it("disables the grid size picker for a known non-uniform inline template", async () => {
     const container = document.createElement("div");
     document.body.append(container);
     const root = createRoot(container);
@@ -341,12 +367,13 @@ describe("LayoutContextProperties interactions", () => {
     );
     await act(async () => settingsButton?.click());
 
-    const columnsInput = document.querySelector<HTMLInputElement>(
-      'input[aria-label="Columns"]',
-    );
-    expect(columnsInput?.disabled).toBe(true);
+    // oracle-change: the Columns count field moved into the grid size picker; the settings popover keeps the Columns sizing select
+    expect(
+      container.querySelector<HTMLButtonElement>("button.grid-size-picker")
+        ?.disabled,
+    ).toBe(true);
     const columnSizingButton = document.querySelector<HTMLButtonElement>(
-      'button[aria-label="Column sizing"]',
+      'button[aria-label="Columns"]',
     );
     expect(columnSizingButton?.disabled).toBe(false);
 
@@ -354,7 +381,7 @@ describe("LayoutContextProperties interactions", () => {
     container.remove();
   });
 
-  it("disables Columns and Column sizing for a mixed multi-selection axis, shows the Mixed placeholder", async () => {
+  it("disables the grid size picker and Columns sizing for a mixed multi-selection axis", async () => {
     const container = document.createElement("div");
     document.body.append(container);
     const root = createRoot(container);
@@ -388,25 +415,19 @@ describe("LayoutContextProperties interactions", () => {
       );
     });
 
-    const cellButtons = Array.from(
-      container.querySelectorAll<HTMLButtonElement>('button[aria-label*="×"]'),
+    const sizePicker = container.querySelector<HTMLButtonElement>(
+      "button.grid-size-picker",
     );
-    expect(cellButtons.length).toBeGreaterThan(0);
-    expect(cellButtons.every((button) => button.disabled)).toBe(true);
+    expect(sizePicker).not.toBeNull();
+    expect(sizePicker?.disabled).toBe(true);
 
     const settingsButton = container.querySelector<HTMLButtonElement>(
       'button[aria-label="Grid settings"]',
     );
     await act(async () => settingsButton?.click());
 
-    const columnsInput = document.querySelector<HTMLInputElement>(
-      'input[aria-label="Columns"]',
-    );
-    expect(columnsInput?.disabled).toBe(true);
-    expect(columnsInput?.value).toBe("Mixed");
-
     const columnSizingButton = document.querySelector<HTMLButtonElement>(
-      'button[aria-label="Column sizing"]',
+      'button[aria-label="Columns"]',
     );
     expect(columnSizingButton?.disabled).toBe(true);
 
@@ -459,11 +480,13 @@ describe("LayoutContextProperties interactions", () => {
     );
     expect(settingsButton).not.toBeNull();
     await act(async () => settingsButton?.click());
-    const columnsInput = document.querySelector<HTMLInputElement>(
-      'input[aria-label="Columns"]',
-    );
-    expect(columnsInput?.disabled).toBe(false);
-    expect(columnsInput?.value).toBe("2");
+    expect(
+      document.querySelector<HTMLButtonElement>('button[aria-label="Columns"]')
+        ?.disabled,
+    ).toBe(false);
+    expect(
+      container.querySelector(".grid-size-picker-label")?.textContent,
+    ).toContain("2");
 
     await act(async () => root.unmount());
     container.remove();
@@ -713,14 +736,19 @@ describe("LayoutContextProperties interactions", () => {
 
       await act(async () => {
         root.render(
-          <LayoutContextProperties
+          <LayoutSection
             element={element}
             onStyleChange={onStyleChange}
             onStylesChange={onStylesChange}
+            selectionCount={1}
           />,
         );
       });
 
+      const marginFields = container.querySelectorAll(
+        'input[aria-label="editPanel.labels.marginLeft"]',
+      );
+      expect(marginFields).toHaveLength(1);
       const leftMargin = container.querySelector<HTMLInputElement>(
         'input[aria-label="editPanel.labels.marginLeft"]',
       );
@@ -774,7 +802,7 @@ describe("LayoutContextProperties interactions", () => {
 
     await act(async () => {
       root.render(
-        <LayoutContextProperties
+        <InspectorLayout
           element={element}
           onStyleChange={vi.fn()}
           onStylesChange={onStylesChange}
@@ -837,7 +865,7 @@ describe("LayoutContextProperties interactions", () => {
 
     await act(async () => {
       root.render(
-        <LayoutContextProperties element={element} onStyleChange={vi.fn()} />,
+        <InspectorLayout element={element} onStyleChange={vi.fn()} />,
       );
     });
 
@@ -880,12 +908,21 @@ describe("LayoutContextProperties interactions", () => {
 
     await act(async () => {
       root.render(
-        <LayoutContextProperties element={element} onStyleChange={vi.fn()} />,
+        <InspectorLayout element={element} onStyleChange={vi.fn()} />,
       );
     });
 
-    const section = container.querySelector("section.design-sidebar-section");
-    const heading = section?.querySelector(".design-sidebar-section-title");
+    // oracle-change: Position now comes first, so find the Layout section by its title
+    const section = [
+      ...container.querySelectorAll(
+        "section.design-property-inspector-section",
+      ),
+    ].find(
+      (candidate) =>
+        candidate.querySelector(".inspector-section-header h3")?.textContent ===
+        "editPanel.sections.layout",
+    );
+    const heading = section?.querySelector(".inspector-section-header h3");
     expect(heading?.textContent).toBe("editPanel.sections.layout");
     expect(heading?.closest("button")).toBeNull();
     // oracle-change: ENG-14616 drops the visible Width/Height labels; the W and H fields keep their names.
@@ -932,23 +969,102 @@ describe("LayoutContextProperties interactions", () => {
 
     await act(async () => {
       root.render(
-        <LayoutGuideProperties element={element} onStyleChange={vi.fn()} />,
+        <LayoutGuideProperties element={element} onStylesChange={vi.fn()} />,
       );
     });
 
-    const section = container.querySelector("section.design-sidebar-section");
-    const heading = section?.querySelector(".design-sidebar-section-title");
-    expect(heading?.textContent).toBe("Layout guide");
+    const section = container.querySelector(
+      "section.design-property-inspector-section",
+    );
+    const heading = section?.querySelector(".inspector-section-header h3");
+    expect(heading?.textContent).toBe("editPanel.labels.layoutGuide");
     expect(heading?.closest("button")).toBeNull();
     expect(section?.textContent).not.toContain("No layout guides");
     expect(
-      section?.querySelector('button[aria-label="Add layout guide"]'),
+      section?.querySelector(
+        'button[aria-label="editPanel.labels.addLayoutGuide"]',
+      ),
     ).not.toBeNull();
-    expect(
-      section?.querySelector(".design-sidebar-section-content"),
-    ).toBeNull();
+    expect(section?.querySelector(".inspector-content")).toBeNull();
 
     await act(async () => root.unmount());
     container.remove();
   });
+
+  it.each([
+    { direction: "row", cross: "height" },
+    { direction: "column", cross: "width" },
+  ])(
+    "distributes and stretches a $direction flow on a double click",
+    async ({ direction, cross }) => {
+      const container = document.createElement("div");
+      document.body.append(container);
+      const root = createRoot(container);
+      const onApplyLayoutFlow = vi.fn().mockReturnValue("applied");
+      const child = (nodeId: string, position: string) => ({
+        nodeId,
+        tagName: "div",
+        position,
+        display: "block",
+        flexGrow: "0",
+        alignSelf: "auto",
+        justifySelf: "auto",
+        float: "none",
+        rect: { x: 0, y: 0, width: 10, height: 10 },
+      });
+      const element = {
+        tagName: "div",
+        classes: [],
+        computedStyles: {
+          display: "flex",
+          flexDirection: direction,
+          width: "200px",
+          height: "100px",
+        },
+        boundingRect: { x: 0, y: 0, width: 200, height: 100 },
+        isFlexChild: false,
+        isFlexContainer: true,
+        childElementCount: 3,
+        childLayouts: {
+          complete: true,
+          looseText: false,
+          children: [
+            child("a", "static"),
+            child("b", "static"),
+            child("c", "absolute"),
+          ],
+        },
+        sourceId: "row",
+      } as ElementInfo;
+
+      await act(async () => {
+        root.render(
+          <LayoutContextProperties
+            element={element}
+            onStyleChange={vi.fn()}
+            onApplyLayoutFlow={onApplyLayoutFlow}
+          />,
+        );
+      });
+      const cell = container.querySelector<HTMLElement>(
+        '[role="radio"][aria-label="middle left"]',
+      );
+      await act(async () => {
+        cell?.dispatchEvent(
+          new MouseEvent("dblclick", { bubbles: true, clientX: 0, clientY: 0 }),
+        );
+      });
+      expect(onApplyLayoutFlow).toHaveBeenCalledExactlyOnceWith(
+        "row",
+        { justifyContent: "space-between", alignItems: "stretch" },
+        new Map([
+          ["a", { alignSelf: "stretch", [cross]: "auto" }],
+          ["b", { alignSelf: "stretch", [cross]: "auto" }],
+        ]),
+      );
+
+      await act(async () => root.unmount());
+      container.remove();
+    },
+  );
 });

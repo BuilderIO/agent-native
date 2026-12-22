@@ -19,6 +19,7 @@ import {
   contentDatabaseFilterTree,
   type ContentDatabaseFilterGroup,
 } from "@shared/database-query";
+import { isBlockingProperty } from "@shared/properties";
 import { useMemo, useState } from "react";
 
 import {
@@ -68,9 +69,9 @@ export function contentFilterFields(
       type: "text",
       operators: contentDatabaseFilterOperatorsForType("text"),
     },
-    ...properties.map((property) =>
-      contentFilterField(property, choices(property)),
-    ),
+    ...properties
+      .filter((property) => !isBlockingProperty(property.definition))
+      .map((property) => contentFilterField(property, choices(property))),
   ];
 }
 

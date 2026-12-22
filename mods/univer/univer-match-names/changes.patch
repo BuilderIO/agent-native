@@ -1,0 +1,1295 @@
+diff --git a/examples/src/mods/match-names.ts b/examples/src/mods/match-names.ts
+new file mode 100644
+index 0000000..2f6e213
+--- /dev/null
++++ b/examples/src/mods/match-names.ts
+@@ -0,0 +1,12 @@
++import type { FUniver } from '@univerjs/core/facade';
++import { registerMatchNames } from '../sheets/match-names/MatchNamesSidebar';
++
++document.addEventListener(
++    'univer-ready',
++    () => {
++        const { univerAPI: api } = window as typeof window & { univerAPI?: FUniver };
++        if (!api) return;
++        registerMatchNames(api);
++    },
++    { once: true }
++);
+diff --git a/examples/src/sheets/match-names/MatchNamesSidebar.tsx b/examples/src/sheets/match-names/MatchNamesSidebar.tsx
+new file mode 100644
+index 0000000..c50c295
+--- /dev/null
++++ b/examples/src/sheets/match-names/MatchNamesSidebar.tsx
+@@ -0,0 +1,385 @@
++import type { IDisposable, IRange } from '@univerjs/core';
++import type { FUniver } from '@univerjs/core/facade';
++import { Button, Checkbox, Input, MessageType, Select } from '@univerjs/design';
++import { SelectRangeIcon } from '@univerjs/icons';
++import { useEffect, useMemo, useState } from 'react';
++import { matchNamesLabels } from './labels';
++import {
++    buildMatchWorksheet,
++    extractCellText,
++    formatRangeRef,
++    looksLikeHeaderCell,
++    matchNameLists,
++    parseRangeRef,
++    uniqueMatchSheetName,
++} from './matchNames';
++
++type Book = NonNullable<ReturnType<FUniver['getActiveWorkbook']>>;
++
++interface MatchFooterState {
++    canCreate: boolean;
++    onCreate: () => void;
++    onCancel: () => void;
++}
++
++const footerListeners = new Set<() => void>();
++let footerState: MatchFooterState = {
++    canCreate: false,
++    onCreate: () => undefined,
++    onCancel: () => undefined,
++};
++
++function publishFooter(next: MatchFooterState) {
++    footerState = next;
++    footerListeners.forEach((fn) => fn());
++}
++
++function MatchNamesSidebarFooter() {
++    const text = matchNamesLabels();
++    const [, setTick] = useState(0);
++    useEffect(() => {
++        const onUpdate = () => setTick((n) => n + 1);
++        footerListeners.add(onUpdate);
++        return () => {
++            footerListeners.delete(onUpdate);
++        };
++    }, []);
++    return (
++        <div className="univer-flex univer-justify-end univer-gap-2 univer-border-0 univer-border-t univer-border-solid univer-border-gray-200 univer-pt-2.5 dark:univer-border-gray-700">
++            <Button size="small" onClick={footerState.onCancel}>
++                {text.cancel}
++            </Button>
++            <Button size="small" variant="primary" disabled={!footerState.canCreate} onClick={footerState.onCreate}>
++                {text.createButton}
++            </Button>
++        </div>
++    );
++}
++
++function readColumnStrings(book: Book, refText: string, fallbackSheetName: string, skipHeader: boolean): string[] | null {
++    const parsed = parseRangeRef(refText, fallbackSheetName);
++    if (!parsed) return null;
++    const sheet = book.getSheetByName(parsed.sheetName);
++    if (!sheet) return null;
++    const cellData = sheet.getSheet().getSnapshot().cellData ?? {};
++    const maxRow = Math.min(parsed.range.endRow, sheet.getMaxRows() - 1);
++    const col = parsed.range.startColumn;
++    const startRow = skipHeader && maxRow > parsed.range.startRow ? parsed.range.startRow + 1 : parsed.range.startRow;
++    const values: string[] = [];
++    for (let r = startRow; r <= maxRow; r++) {
++        const text = extractCellText(cellData[r]?.[col] ?? null).trim();
++        if (text) values.push(text);
++    }
++    return values;
++}
++
++function expandSingleCellColumn(book: Book, sheetName: string, range: IRange): IRange {
++    if (range.startRow !== range.endRow || range.startColumn !== range.endColumn) return range;
++    const sheet = book.getSheetByName(sheetName);
++    if (!sheet) return range;
++    const cellData = sheet.getSheet().getSnapshot().cellData ?? {};
++    const col = range.startColumn;
++    let top = range.startRow;
++    let bottom = range.endRow;
++    while (top > 0 && extractCellText(cellData[top - 1]?.[col] ?? null).trim()) top--;
++    while (bottom + 1 < sheet.getMaxRows() && bottom - top < 2000 && extractCellText(cellData[bottom + 1]?.[col] ?? null).trim()) {
++        bottom++;
++    }
++    return { startRow: top, endRow: bottom, startColumn: col, endColumn: col };
++}
++
++export function MatchNamesSidebar({ api, close }: { api: FUniver; close: () => void }) {
++    const text = matchNamesLabels();
++    const initial = useMemo(() => {
++        const book = api.getActiveWorkbook();
++        const sheet = book?.getActiveSheet();
++        if (!book || !sheet) return null;
++        const activeName = sheet.getSheetName();
++        const activeRange = sheet.getActiveRange()?.getRange() ?? { startRow: 0, endRow: 0, startColumn: 0, endColumn: 0 };
++        const expanded = expandSingleCellColumn(book, activeName, activeRange);
++        const firstRef = formatRangeRef(activeName, expanded);
++        const raw = readColumnStrings(book, firstRef, activeName, false) ?? [];
++        const hasHeader = raw.length >= 2 && looksLikeHeaderCell(raw[0]!, raw[1]);
++        return { book, activeName, firstRef, hasHeader };
++    }, [api]);
++
++    const [firstRef, setFirstRef] = useState(initial?.firstRef ?? '');
++    const [secondRef, setSecondRef] = useState('');
++    const [hasHeader, setHasHeader] = useState(initial?.hasHeader ?? true);
++    const [strictness, setStrictness] = useState('0.75');
++    const [error, setError] = useState<string | null>(null);
++
++    const threshold = Number(strictness) || 0.75;
++
++    const preview = useMemo(() => {
++        const book = api.getActiveWorkbook();
++        const activeName = book?.getActiveSheet()?.getSheetName() ?? '';
++        if (!book || !firstRef.trim() || !secondRef.trim()) return null;
++        const p1 = parseRangeRef(firstRef, activeName);
++        const p2 = parseRangeRef(secondRef, activeName);
++        if (!p1 || !p2) return null;
++        const list1 = readColumnStrings(book, firstRef, activeName, hasHeader);
++        const list2 = readColumnStrings(book, secondRef, activeName, hasHeader);
++        if (!list1?.length || !list2?.length) return null;
++        return matchNameLists(list1, list2, { threshold });
++    }, [api, firstRef, secondRef, hasHeader, threshold]);
++
++    async function openNativeRangePicker(target: 'first' | 'second') {
++        const book = api.getActiveWorkbook();
++        const sheet = book?.getActiveSheet();
++        if (!book || !sheet) return;
++        setError(null);
++        const currentText = target === 'first' ? firstRef : secondRef;
++        const parsed = parseRangeRef(currentText, sheet.getSheetName());
++        const unitId = book.getId();
++        const picked = await api.showRangeSelectorDialog({
++            unitId,
++            subUnitId: sheet.getSheetId(),
++            initialValue: parsed
++                ? [{ unitId, sheetName: parsed.sheetName, range: parsed.range }]
++                : [],
++            maxRangeCount: 1,
++            supportAcrossSheet: true,
++            callback: () => undefined,
++        });
++        const chosen = picked[0];
++        if (!chosen) return;
++        const chosenSheet = chosen.sheetName || sheet.getSheetName();
++        const formatted = formatRangeRef(chosenSheet, chosen.range);
++        if (target === 'first') setFirstRef(formatted);
++        else setSecondRef(formatted);
++    }
++
++    function handleCreate() {
++        const book = api.getActiveWorkbook();
++        const activeSheet = book?.getActiveSheet();
++        if (!book || !activeSheet) return;
++        const activeName = activeSheet.getSheetName();
++
++        if (!firstRef.trim()) {
++            setError(text.needFirst);
++            return;
++        }
++        if (!secondRef.trim()) {
++            setError(text.needSecond);
++            return;
++        }
++        const p1 = parseRangeRef(firstRef, activeName);
++        const p2 = parseRangeRef(secondRef, activeName);
++        if (!p1 || !p2) {
++            setError(text.invalidRange);
++            return;
++        }
++        if (
++            p1.sheetName === p2.sheetName &&
++            p1.range.startColumn === p2.range.startColumn &&
++            p1.range.startRow === p2.range.startRow &&
++            p1.range.endRow === p2.range.endRow
++        ) {
++            setError(text.sameRange);
++            return;
++        }
++        const list1 = readColumnStrings(book, firstRef, activeName, hasHeader);
++        const list2 = readColumnStrings(book, secondRef, activeName, hasHeader);
++        if (!list1?.length) {
++            setError(text.needFirst);
++            return;
++        }
++        if (!list2?.length) {
++            setError(text.needSecond);
++            return;
++        }
++
++        const result = matchNameLists(list1, list2, { threshold });
++        const existingNames = book.getSheets().map((s) => s.getSheetName());
++        const name = uniqueMatchSheetName(existingNames, text.sheetName);
++        const ws = buildMatchWorksheet(result, name, text);
++        book.insertSheet(name, { sheet: ws });
++        api.showMessage({
++            type: MessageType.Success,
++            content: text.createdToast(name, result.matchedCount, result.reviewCount),
++            duration: 4500,
++        });
++        close();
++    }
++
++    useEffect(() => {
++        publishFooter({
++            canCreate: Boolean(firstRef.trim() && secondRef.trim()),
++            onCreate: handleCreate,
++            onCancel: close,
++        });
++    });
++
++    return (
++        <div
++            className="univer-flex univer-flex-col univer-gap-2.5 univer-text-sm univer-text-gray-900 dark:univer-text-gray-100"
++            onKeyDown={(e) => e.stopPropagation()}
++        >
++            <div className="univer-flex univer-flex-col univer-gap-1">
++                <label htmlFor="univer-match-first-list" className="univer-text-xs univer-font-medium univer-text-gray-700 dark:univer-text-gray-300">
++                    {text.firstList}
++                </label>
++                <div className="univer-flex univer-items-center univer-gap-1.5">
++                    <Input
++                        id="univer-match-first-list"
++                        size="small"
++                        aria-label={text.firstList}
++                        value={firstRef}
++                        onChange={(v) => {
++                            setError(null);
++                            setFirstRef(v);
++                        }}
++                    />
++                    <Button
++                        size="small"
++                        aria-label={`${text.pickRange} (${text.firstList})`}
++                        title={text.pickRange}
++                        onClick={() => void openNativeRangePicker('first')}
++                    >
++                        <SelectRangeIcon />
++                    </Button>
++                </div>
++            </div>
++
++            <div className="univer-flex univer-flex-col univer-gap-1">
++                <label htmlFor="univer-match-second-list" className="univer-text-xs univer-font-medium univer-text-gray-700 dark:univer-text-gray-300">
++                    {text.secondList}
++                </label>
++                <div className="univer-flex univer-items-center univer-gap-1.5">
++                    <Input
++                        id="univer-match-second-list"
++                        size="small"
++                        aria-label={text.secondList}
++                        placeholder={text.pickPlaceholder}
++                        value={secondRef}
++                        onChange={(v) => {
++                            setError(null);
++                            setSecondRef(v);
++                        }}
++                    />
++                    <Button
++                        size="small"
++                        aria-label={`${text.pickRange} (${text.secondList})`}
++                        title={text.pickRange}
++                        onClick={() => void openNativeRangePicker('second')}
++                    >
++                        <SelectRangeIcon />
++                    </Button>
++                </div>
++            </div>
++
++            <div className="univer-flex univer-items-center univer-justify-between univer-gap-2">
++                <Checkbox
++                    checked={hasHeader}
++                    onChange={(checked) => {
++                        setError(null);
++                        setHasHeader(Boolean(checked));
++                    }}
++                >
++                    <span className="univer-text-xs univer-text-gray-800 dark:univer-text-gray-200">{text.firstRowHeader}</span>
++                </Checkbox>
++                <Select
++                    size="small"
++                    aria-label={text.strictness}
++                    value={strictness}
++                    onChange={(v) => setStrictness(v)}
++                    options={[
++                        { label: text.strictHigh, value: '0.85' },
++                        { label: text.strictBalanced, value: '0.75' },
++                        { label: text.strictBroad, value: '0.65' },
++                    ]}
++                />
++            </div>
++
++            {preview && (
++                <div className="univer-flex univer-flex-col univer-gap-1.5">
++                    <div className="univer-rounded-md univer-bg-gray-50 univer-px-2.5 univer-py-1.5 univer-text-xs univer-font-medium univer-text-gray-700 dark:univer-bg-gray-800 dark:univer-text-gray-200">
++                        {text.summary(preview.matchedCount, preview.reviewCount, preview.unmatchedCount)}
++                    </div>
++                    <div className="univer-max-h-44 univer-overflow-y-auto univer-rounded-md univer-border univer-border-solid univer-border-gray-200 dark:univer-border-gray-700">
++                        {preview.rows.slice(0, 6).map((row, idx) => (
++                            <div
++                                key={`${row.source}-${idx}`}
++                                className="univer-flex univer-flex-col univer-gap-0.5 univer-border-b univer-border-solid univer-border-gray-100 univer-px-2.5 univer-py-1.5 univer-text-xs last:univer-border-b-0 dark:univer-border-gray-800"
++                            >
++                                <div className="univer-flex univer-items-center univer-justify-between univer-gap-2">
++                                    <span className="univer-truncate univer-font-medium">{row.source}</span>
++                                    <span
++                                        className={
++                                            row.status === 'matched'
++                                                ? 'univer-shrink-0 univer-font-medium univer-text-green-700 dark:univer-text-green-400'
++                                                : row.status === 'review'
++                                                    ? 'univer-shrink-0 univer-font-medium univer-text-amber-700 dark:univer-text-amber-400'
++                                                    : 'univer-shrink-0 univer-text-gray-500'
++                                        }
++                                    >
++                                        {row.status === 'matched'
++                                            ? `${Math.round(row.confidence * 100)}%`
++                                            : row.status === 'review'
++                                                ? text.needsReview
++                                                : text.unmatched}
++                                    </span>
++                                </div>
++                                <div className="univer-truncate univer-text-gray-600 dark:univer-text-gray-400">
++                                    {row.status === 'matched'
++                                        ? row.matched
++                                        : row.status === 'review'
++                                            ? row.candidates.map((c) => `${c.name} (${Math.round(c.score * 100)}%)`).join(', ')
++                                            : '—'}
++                                </div>
++                            </div>
++                        ))}
++                    </div>
++                </div>
++            )}
++
++            {error && (
++                <div
++                    role="alert"
++                    className="univer-rounded-md univer-bg-red-50 univer-px-3 univer-py-2 univer-text-xs univer-text-red-700 dark:univer-bg-red-950 dark:univer-text-red-200"
++                >
++                    {error}
++                </div>
++            )}
++        </div>
++    );
++}
++
++let activeSidebar: IDisposable | null = null;
++let openCounter = 0;
++
++export function registerMatchNames(api: FUniver) {
++    const text = matchNamesLabels();
++    const componentKey = 'UniverMatchNamesPanel';
++    const footerKey = 'UniverMatchNamesFooter';
++    const close = () => {
++        activeSidebar?.dispose();
++        activeSidebar = null;
++    };
++
++    api.registerComponent(componentKey, () => <MatchNamesSidebar api={api} close={close} />);
++    api.registerComponent(footerKey, () => <MatchNamesSidebarFooter />);
++
++    const open = () => {
++        openCounter += 1;
++        activeSidebar = api.openSidebar({
++            id: 'univer-match-names-sidebar',
++            width: 360,
++            header: { title: text.title },
++            children: { key: `match-names-${openCounter}`, label: componentKey },
++            footer: { key: `match-names-footer-${openCounter}`, label: footerKey },
++            onClose: () => {
++                activeSidebar = null;
++            },
++        });
++    };
++
++    api.createMenu({
++        id: 'univer-match-names',
++        title: text.menuTitle,
++        icon: 'LinkIcon',
++        order: 91,
++        action: open,
++    }).appendTo(['contextMenu.mainArea', 'contextMenu.data']);
++}
+diff --git a/examples/src/sheets/match-names/__tests__/matchNames.spec.ts b/examples/src/sheets/match-names/__tests__/matchNames.spec.ts
+new file mode 100644
+index 0000000..bf1235b
+--- /dev/null
++++ b/examples/src/sheets/match-names/__tests__/matchNames.spec.ts
+@@ -0,0 +1,87 @@
++import { describe, expect, it } from 'vitest';
++import { matchNamesLabels } from '../labels';
++import {
++    buildMatchWorksheet,
++    matchNameLists,
++    normalizeCompanyName,
++    parseRangeRef,
++    scoreNamePair,
++    uniqueMatchSheetName,
++} from '../matchNames';
++
++describe('match names', () => {
++    it('normalizes punctuation, case, ampersands, and corporate suffixes', () => {
++        expect(normalizeCompanyName('Acme, Inc.')).toBe('acme');
++        expect(normalizeCompanyName('ACME Incorporated')).toBe('acme');
++        expect(normalizeCompanyName('The Beacon & Co., LLC')).toBe('beacon');
++        expect(scoreNamePair('Acme, Inc.', 'ACME Incorporated')).toBe(1);
++    });
++
++    it('pairs fuzzy matches cleanly and flags ambiguous ties for review without auto-picking', () => {
++        const source = [
++            'Acme, Inc.',
++            'Northstar Health, LLC',
++            'Apex Logistics',
++            'Zephyr Quantum Labs',
++        ];
++        const target = [
++            'ACME Incorporated',
++            'Northstar Healthcare',
++            'Apex Logistics East',
++            'Apex Logistics West',
++            'Blue Ridge Timber',
++        ];
++
++        const result = matchNameLists(source, target);
++        expect(result.matchedCount).toBe(2);
++        expect(result.reviewCount).toBe(1);
++        expect(result.unmatchedCount).toBe(1);
++
++        expect(result.rows[0]).toMatchObject({
++            source: 'Acme, Inc.',
++            matched: 'ACME Incorporated',
++            confidence: 1,
++            status: 'matched',
++        });
++        expect(result.rows[1]).toMatchObject({
++            source: 'Northstar Health, LLC',
++            matched: 'Northstar Healthcare',
++            status: 'matched',
++        });
++        expect(result.rows[1]!.confidence).toBeGreaterThanOrEqual(0.75);
++
++        expect(result.rows[2]).toMatchObject({
++            source: 'Apex Logistics',
++            matched: '',
++            status: 'review',
++        });
++        expect(result.rows[2]!.candidates.map((c) => c.name)).toEqual([
++            'Apex Logistics East',
++            'Apex Logistics West',
++        ]);
++
++        expect(result.rows[3]).toMatchObject({
++            source: 'Zephyr Quantum Labs',
++            matched: '',
++            status: 'unmatched',
++        });
++
++        const ws = buildMatchWorksheet(result, 'Matched Names', matchNamesLabels());
++        expect(ws.freeze).toEqual({ xSplit: 0, ySplit: 1, startRow: 1, startColumn: 0 });
++        expect(ws.cellData?.[1]?.[1]).toMatchObject({ v: 'ACME Incorporated' });
++        expect(ws.cellData?.[3]?.[1]).toMatchObject({ v: '' });
++    });
++
++    it('parses cross-sheet range references and generates unique sheet names', () => {
++        expect(parseRangeRef("'CRM Accounts'!B2:B15", 'Sheet1')).toEqual({
++            sheetName: 'CRM Accounts',
++            range: { startRow: 1, endRow: 14, startColumn: 1, endColumn: 1 },
++        });
++        expect(parseRangeRef('E1:E8', 'Billing')).toEqual({
++            sheetName: 'Billing',
++            range: { startRow: 0, endRow: 7, startColumn: 4, endColumn: 4 },
++        });
++        expect(parseRangeRef('not a range', 'Billing')).toBeNull();
++        expect(uniqueMatchSheetName(['Matched Names'], 'Matched Names')).toBe('Matched Names 2');
++    });
++});
+diff --git a/examples/src/sheets/match-names/labels.ts b/examples/src/sheets/match-names/labels.ts
+new file mode 100644
+index 0000000..7275eb3
+--- /dev/null
++++ b/examples/src/sheets/match-names/labels.ts
+@@ -0,0 +1,329 @@
++const translations = {
++    en: {
++        menuTitle: 'Match names',
++        title: 'Match names',
++        firstList: 'First list',
++        secondList: 'Second list',
++        pickRange: 'Pick range',
++        pickPlaceholder: 'Pick a range or enter Sheet2!A1:A20',
++        firstRowHeader: 'First row is a header',
++        strictness: 'Match strictness',
++        strictHigh: 'Strict (85%)',
++        strictBalanced: 'Balanced (75%)',
++        strictBroad: 'Broad (65%)',
++        matched: 'Matched',
++        needsReview: 'Needs review',
++        unmatched: 'Unmatched',
++        colSource: 'Source name',
++        colMatched: 'Matched name',
++        colConfidence: 'Confidence',
++        colStatus: 'Status',
++        colCandidates: 'Candidates to review',
++        summary: (matched: number, review: number, unmatched: number) =>
++            `${matched} matched · ${review} needs review · ${unmatched} unmatched`,
++        createButton: 'Create match sheet',
++        cancel: 'Cancel',
++        needFirst: 'Select a range with names for the first list.',
++        needSecond: 'Pick a range for the second list.',
++        sameRange: 'Choose two different ranges to compare.',
++        invalidRange: 'Enter a valid range such as A1:A20 or Sheet2!A1:A20.',
++        sheetName: 'Matched Names',
++        createdToast: (name: string, matched: number, review: number) =>
++            `Created "${name}" (${matched} matched, ${review} for review). Source lists unchanged.`,
++    },
++    de: {
++        menuTitle: 'Namen abgleichen',
++        title: 'Namen abgleichen',
++        firstList: 'Erste Liste',
++        secondList: 'Zweite Liste',
++        pickRange: 'Bereich wählen',
++        pickPlaceholder: 'Bereich wählen oder Blatt2!A1:A20 eingeben',
++        firstRowHeader: 'Erste Zeile ist Kopfzeile',
++        strictness: 'Genauigkeit',
++        strictHigh: 'Streng (85 %)',
++        strictBalanced: 'Ausgewogen (75 %)',
++        strictBroad: 'Großzügig (65 %)',
++        matched: 'Zugeordnet',
++        needsReview: 'Prüfen',
++        unmatched: 'Ohne Treffer',
++        colSource: 'Quellname',
++        colMatched: 'Zugeordneter Name',
++        colConfidence: 'Ähnlichkeit',
++        colStatus: 'Status',
++        colCandidates: 'Kandidaten zur Prüfung',
++        summary: (matched: number, review: number, unmatched: number) =>
++            `${matched} zugeordnet · ${review} prüfen · ${unmatched} offen`,
++        createButton: 'Abgleichblatt erstellen',
++        cancel: 'Abbrechen',
++        needFirst: 'Wählen Sie einen Bereich mit Namen für die erste Liste.',
++        needSecond: 'Wählen Sie einen Bereich für die zweite Liste.',
++        sameRange: 'Wählen Sie zwei unterschiedliche Bereiche.',
++        invalidRange: 'Geben Sie einen gültigen Bereich ein, z. B. A1:A20.',
++        sheetName: 'Zugeordnete Namen',
++        createdToast: (name: string, matched: number, review: number) =>
++            `„${name}“ erstellt (${matched} zugeordnet, ${review} zur Prüfung). Quelllisten unverändert.`,
++    },
++    es: {
++        menuTitle: 'Emparejar nombres',
++        title: 'Emparejar nombres',
++        firstList: 'Primera lista',
++        secondList: 'Segunda lista',
++        pickRange: 'Elegir rango',
++        pickPlaceholder: 'Elige un rango o escribe Hoja2!A1:A20',
++        firstRowHeader: 'La primera fila es encabezado',
++        strictness: 'Precisión',
++        strictHigh: 'Estricta (85%)',
++        strictBalanced: 'Equilibrada (75%)',
++        strictBroad: 'Amplia (65%)',
++        matched: 'Emparejado',
++        needsReview: 'Revisar',
++        unmatched: 'Sin coincidencia',
++        colSource: 'Nombre origen',
++        colMatched: 'Nombre emparejado',
++        colConfidence: 'Confianza',
++        colStatus: 'Estado',
++        colCandidates: 'Candidatos para revisar',
++        summary: (matched: number, review: number, unmatched: number) =>
++            `${matched} emparejados · ${review} para revisar · ${unmatched} sin coincidencia`,
++        createButton: 'Crear hoja de cruces',
++        cancel: 'Cancelar',
++        needFirst: 'Selecciona un rango con nombres para la primera lista.',
++        needSecond: 'Elige un rango para la segunda lista.',
++        sameRange: 'Elige dos rangos distintos para comparar.',
++        invalidRange: 'Introduce un rango válido como A1:A20 o Hoja2!A1:A20.',
++        sheetName: 'Nombres emparejados',
++        createdToast: (name: string, matched: number, review: number) =>
++            `Se creó "${name}" (${matched} emparejados, ${review} para revisar). Listas originales intactas.`,
++    },
++    fr: {
++        menuTitle: 'Associer les noms',
++        title: 'Associer les noms',
++        firstList: 'Première liste',
++        secondList: 'Seconde liste',
++        pickRange: 'Choisir une plage',
++        pickPlaceholder: 'Choisissez une plage ou saisissez Feuille2!A1:A20',
++        firstRowHeader: 'Première ligne en en-tête',
++        strictness: 'Précision',
++        strictHigh: 'Stricte (85 %)',
++        strictBalanced: 'Équilibrée (75 %)',
++        strictBroad: 'Large (65 %)',
++        matched: 'Associé',
++        needsReview: 'À vérifier',
++        unmatched: 'Sans correspondance',
++        colSource: 'Nom source',
++        colMatched: 'Nom associé',
++        colConfidence: 'Confiance',
++        colStatus: 'Statut',
++        colCandidates: 'Candidats à vérifier',
++        summary: (matched: number, review: number, unmatched: number) =>
++            `${matched} associés · ${review} à vérifier · ${unmatched} sans correspondance`,
++        createButton: 'Créer la feuille',
++        cancel: 'Annuler',
++        needFirst: 'Sélectionnez une plage de noms pour la première liste.',
++        needSecond: 'Choisissez une plage pour la seconde liste.',
++        sameRange: 'Choisissez deux plages différentes à comparer.',
++        invalidRange: 'Saisissez une plage valide telle que A1:A20.',
++        sheetName: 'Noms associés',
++        createdToast: (name: string, matched: number, review: number) =>
++            `« ${name} » créée (${matched} associés, ${review} à vérifier). Listes sources intactes.`,
++    },
++    ja: {
++        menuTitle: '名前を照合',
++        title: '名前を照合',
++        firstList: '1つ目のリスト',
++        secondList: '2つ目のリスト',
++        pickRange: '範囲を選択',
++        pickPlaceholder: '範囲を選択するか Sheet2!A1:A20 を入力',
++        firstRowHeader: '先頭行を見出しとして扱う',
++        strictness: '一致の厳しさ',
++        strictHigh: '厳密 (85%)',
++        strictBalanced: 'バランス (75%)',
++        strictBroad: '広め (65%)',
++        matched: '一致',
++        needsReview: '要確認',
++        unmatched: '一致なし',
++        colSource: '元の名前',
++        colMatched: '一致した名前',
++        colConfidence: '一致度',
++        colStatus: '状態',
++        colCandidates: '確認候補',
++        summary: (matched: number, review: number, unmatched: number) =>
++            `一致 ${matched} 件・要確認 ${review} 件・一致なし ${unmatched} 件`,
++        createButton: '照合シートを作成',
++        cancel: 'キャンセル',
++        needFirst: '1つ目のリストの名前範囲を選択してください。',
++        needSecond: '2つ目のリストの範囲を選択してください。',
++        sameRange: '比較する2つの異なる範囲を選択してください。',
++        invalidRange: 'A1:A20 や Sheet2!A1:A20 のような有効な範囲を入力してください。',
++        sheetName: '照合結果',
++        createdToast: (name: string, matched: number, review: number) =>
++            `「${name}」を作成しました（一致 ${matched}、要確認 ${review}）。元のリストは変更されていません。`,
++    },
++    ko: {
++        menuTitle: '이름 매칭',
++        title: '이름 매칭',
++        firstList: '첫 번째 목록',
++        secondList: '두 번째 목록',
++        pickRange: '범위 선택',
++        pickPlaceholder: '범위를 선택하거나 Sheet2!A1:A20 입력',
++        firstRowHeader: '첫 행을 머리글로 사용',
++        strictness: '일치 기준',
++        strictHigh: '엄격 (85%)',
++        strictBalanced: '균형 (75%)',
++        strictBroad: '넓게 (65%)',
++        matched: '일치',
++        needsReview: '검토 필요',
++        unmatched: '일치 없음',
++        colSource: '원본 이름',
++        colMatched: '매칭된 이름',
++        colConfidence: '유사도',
++        colStatus: '상태',
++        colCandidates: '검토 후보',
++        summary: (matched: number, review: number, unmatched: number) =>
++            `일치 ${matched}건 · 검토 필요 ${review}건 · 없음 ${unmatched}건`,
++        createButton: '매칭 시트 만들기',
++        cancel: '취소',
++        needFirst: '첫 번째 목록의 이름 범위를 선택하세요.',
++        needSecond: '두 번째 목록의 범위를 선택하세요.',
++        sameRange: '서로 다른 두 범위를 선택하세요.',
++        invalidRange: 'A1:A20 또는 Sheet2!A1:A20 같은 올바른 범위를 입력하세요.',
++        sheetName: '이름 매칭',
++        createdToast: (name: string, matched: number, review: number) =>
++            `"${name}" 시트를 만들었습니다(일치 ${matched}, 검토 ${review}). 원본은 유지됩니다.`,
++    },
++    pt: {
++        menuTitle: 'Combinar nomes',
++        title: 'Combinar nomes',
++        firstList: 'Primeira lista',
++        secondList: 'Segunda lista',
++        pickRange: 'Selecionar intervalo',
++        pickPlaceholder: 'Selecione um intervalo ou digite Planilha2!A1:A20',
++        firstRowHeader: 'Primeira linha é cabeçalho',
++        strictness: 'Rigor',
++        strictHigh: 'Alto (85%)',
++        strictBalanced: 'Equilibrado (75%)',
++        strictBroad: 'Amplo (65%)',
++        matched: 'Combinado',
++        needsReview: 'Revisar',
++        unmatched: 'Sem par',
++        colSource: 'Nome original',
++        colMatched: 'Nome combinado',
++        colConfidence: 'Confiança',
++        colStatus: 'Status',
++        colCandidates: 'Candidatos para revisão',
++        summary: (matched: number, review: number, unmatched: number) =>
++            `${matched} combinados · ${review} para revisar · ${unmatched} sem par`,
++        createButton: 'Criar planilha',
++        cancel: 'Cancelar',
++        needFirst: 'Selecione um intervalo com nomes para a primeira lista.',
++        needSecond: 'Escolha um intervalo para a segunda lista.',
++        sameRange: 'Escolha dois intervalos diferentes para comparar.',
++        invalidRange: 'Digite um intervalo válido como A1:A20.',
++        sheetName: 'Nomes combinados',
++        createdToast: (name: string, matched: number, review: number) =>
++            `"${name}" criada (${matched} combinados, ${review} para revisar). Listas originais intactas.`,
++    },
++    ru: {
++        menuTitle: 'Сопоставить названия',
++        title: 'Сопоставить названия',
++        firstList: 'Первый список',
++        secondList: 'Второй список',
++        pickRange: 'Выбрать диапазон',
++        pickPlaceholder: 'Выберите диапазон или введите Лист2!A1:A20',
++        firstRowHeader: 'Первая строка — заголовок',
++        strictness: 'Точность',
++        strictHigh: 'Строгая (85%)',
++        strictBalanced: 'Сбалансированная (75%)',
++        strictBroad: 'Широкая (65%)',
++        matched: 'Совпало',
++        needsReview: 'Проверить',
++        unmatched: 'Нет пары',
++        colSource: 'Исходное название',
++        colMatched: 'Найденное название',
++        colConfidence: 'Сходство',
++        colStatus: 'Статус',
++        colCandidates: 'Варианты на проверку',
++        summary: (matched: number, review: number, unmatched: number) =>
++            `Совпало: ${matched} · Проверить: ${review} · Нет пары: ${unmatched}`,
++        createButton: 'Создать лист',
++        cancel: 'Отмена',
++        needFirst: 'Выберите диапазон названий для первого списка.',
++        needSecond: 'Выберите диапазон для второго списка.',
++        sameRange: 'Выберите два разных диапазона для сравнения.',
++        invalidRange: 'Введите корректный диапазон, например A1:A20.',
++        sheetName: 'Сопоставление',
++        createdToast: (name: string, matched: number, review: number) =>
++            `Создан лист «${name}» (совпало: ${matched}, на проверку: ${review}). Исходные списки не изменены.`,
++    },
++    sv: {
++        menuTitle: 'Matcha namn',
++        title: 'Matcha namn',
++        firstList: 'Första listan',
++        secondList: 'Andra listan',
++        pickRange: 'Välj område',
++        pickPlaceholder: 'Välj ett område eller skriv Blad2!A1:A20',
++        firstRowHeader: 'Första raden är rubrik',
++        strictness: 'Noggrannhet',
++        strictHigh: 'Strikt (85 %)',
++        strictBalanced: 'Balanserad (75 %)',
++        strictBroad: 'Bred (65 %)',
++        matched: 'Matchad',
++        needsReview: 'Granska',
++        unmatched: 'Ingen träff',
++        colSource: 'Källnamn',
++        colMatched: 'Matchat namn',
++        colConfidence: 'Träffsäkerhet',
++        colStatus: 'Status',
++        colCandidates: 'Kandidater att granska',
++        summary: (matched: number, review: number, unmatched: number) =>
++            `${matched} matchade · ${review} att granska · ${unmatched} utan träff`,
++        createButton: 'Skapa matchningsblad',
++        cancel: 'Avbryt',
++        needFirst: 'Välj ett område med namn för den första listan.',
++        needSecond: 'Välj ett område för den andra listan.',
++        sameRange: 'Välj två olika områden att jämföra.',
++        invalidRange: 'Ange ett giltigt område som A1:A20.',
++        sheetName: 'Matchade namn',
++        createdToast: (name: string, matched: number, review: number) =>
++            `Skapade "${name}" (${matched} matchade, ${review} att granska). Källistorna är oförändrade.`,
++    },
++    zh: {
++        menuTitle: '匹配名称',
++        title: '匹配名称',
++        firstList: '第一个列表',
++        secondList: '第二个列表',
++        pickRange: '选择区域',
++        pickPlaceholder: '选择区域或输入 Sheet2!A1:A20',
++        firstRowHeader: '首行为表头',
++        strictness: '匹配严格度',
++        strictHigh: '严格 (85%)',
++        strictBalanced: '均衡 (75%)',
++        strictBroad: '宽松 (65%)',
++        matched: '已匹配',
++        needsReview: '需复核',
++        unmatched: '未匹配',
++        colSource: '原始名称',
++        colMatched: '匹配名称',
++        colConfidence: '相似度',
++        colStatus: '状态',
++        colCandidates: '待复核候选',
++        summary: (matched: number, review: number, unmatched: number) =>
++            `已匹配 ${matched} 条 · 需复核 ${review} 条 · 未匹配 ${unmatched} 条`,
++        createButton: '创建匹配工作表',
++        cancel: '取消',
++        needFirst: '请为第一个列表选择包含名称的区域。',
++        needSecond: '请为第二个列表选择区域。',
++        sameRange: '请选择两个不同的区域进行对比。',
++        invalidRange: '请输入有效的区域，例如 A1:A20 或 Sheet2!A1:A20。',
++        sheetName: '名称匹配结果',
++        createdToast: (name: string, matched: number, review: number) =>
++            `已创建“${name}”（已匹配 ${matched} 条，需复核 ${review} 条），原列表未改动。`,
++    },
++} as const;
++
++export type MatchNamesLabels = (typeof translations)[keyof typeof translations];
++
++export function matchNamesLabels(): MatchNamesLabels {
++    const language = (typeof navigator === 'undefined' ? 'en' : navigator.language).slice(0, 2) as keyof typeof translations;
++    return translations[language] ?? translations.en;
++}
+diff --git a/examples/src/sheets/match-names/matchNames.ts b/examples/src/sheets/match-names/matchNames.ts
+new file mode 100644
+index 0000000..47eebc6
+--- /dev/null
++++ b/examples/src/sheets/match-names/matchNames.ts
+@@ -0,0 +1,452 @@
++import type { ICellData, IObjectMatrixPrimitiveType, IRange, IStyleData, IWorksheetData, Nullable } from '@univerjs/core';
++import type { MatchNamesLabels } from './labels';
++
++export type MatchStatus = 'matched' | 'review' | 'unmatched';
++
++export interface CandidateMatch {
++    name: string;
++    score: number;
++}
++
++export interface MatchRow {
++    source: string;
++    matched: string;
++    confidence: number;
++    status: MatchStatus;
++    candidates: CandidateMatch[];
++}
++
++export interface MatchSummary {
++    rows: MatchRow[];
++    matchedCount: number;
++    reviewCount: number;
++    unmatchedCount: number;
++}
++
++export interface ParsedRangeRef {
++    sheetName: string;
++    range: IRange;
++}
++
++export interface MatchOptions {
++    threshold?: number;
++    tieMargin?: number;
++}
++
++const LEGAL_SUFFIXES = new Set([
++    'inc',
++    'incorporated',
++    'corp',
++    'corporation',
++    'co',
++    'company',
++    'llc',
++    'llp',
++    'lp',
++    'ltd',
++    'limited',
++    'plc',
++    'gmbh',
++    'ag',
++    'sa',
++    'sarl',
++    'bv',
++    'nv',
++    'pty',
++    'pllc',
++    'pc',
++    'holdings',
++    'holding',
++    'group',
++]);
++
++const HEADER_HINT_RE = /^(?:name|company|company name|customer|customer name|account|account name|client|vendor|supplier|organization|org|partner|entity|lead|contact)$/i;
++
++const HEADER_STYLE: IStyleData = {
++    bl: 1,
++    bg: { rgb: '#eef2ff' },
++    cl: { rgb: '#1e293b' },
++    bd: {
++        b: { s: 1, cl: { rgb: '#cbd5e1' } },
++    },
++};
++
++const STATUS_STYLES: Record<MatchStatus, IStyleData> = {
++    matched: { bg: { rgb: '#ecfdf5' }, cl: { rgb: '#047857' }, bl: 1 },
++    review: { bg: { rgb: '#fffbeb' }, cl: { rgb: '#b45309' }, bl: 1 },
++    unmatched: { bg: { rgb: '#f8fafc' }, cl: { rgb: '#64748b' } },
++};
++
++const DATA_CELL_STYLE: IStyleData = {
++    bg: { rgb: '#ffffff' },
++    cl: { rgb: '#0f172a' },
++};
++
++const PERCENT_STYLE: IStyleData = {
++    ...DATA_CELL_STYLE,
++    n: { pattern: '0%' },
++};
++
++export function normalizeCompanyName(raw: string): string {
++    const folded = raw
++        .normalize('NFKD')
++        .replace(/[\u0300-\u036f]/g, '')
++        .toLowerCase()
++        .replace(/&/g, ' and ')
++        .replace(/[^a-z0-9\s]/g, ' ')
++        .replace(/\s+/g, ' ')
++        .trim();
++    if (!folded) return '';
++
++    const tokens = folded.split(' ');
++    if (tokens.length > 1 && tokens[0] === 'the') {
++        tokens.shift();
++    }
++    while (tokens.length > 1 && LEGAL_SUFFIXES.has(tokens[tokens.length - 1]!)) {
++        tokens.pop();
++        if (tokens.length > 1 && tokens[tokens.length - 1] === 'and') {
++            tokens.pop();
++        }
++    }
++    return tokens.join(' ');
++}
++
++function levenshtein(a: string, b: string): number {
++    if (a === b) return 0;
++    if (a.length === 0) return b.length;
++    if (b.length === 0) return a.length;
++    let prev = new Array<number>(b.length + 1);
++    let curr = new Array<number>(b.length + 1);
++    for (let j = 0; j <= b.length; j++) prev[j] = j;
++    for (let i = 1; i <= a.length; i++) {
++        curr[0] = i;
++        const ca = a.charCodeAt(i - 1);
++        for (let j = 1; j <= b.length; j++) {
++            const cost = ca === b.charCodeAt(j - 1) ? 0 : 1;
++            curr[j] = Math.min(prev[j]! + 1, curr[j - 1]! + 1, prev[j - 1]! + cost);
++        }
++        [prev, curr] = [curr, prev];
++    }
++    return prev[b.length]!;
++}
++
++function jaroWinkler(a: string, b: string): number {
++    if (a === b) return 1;
++    if (!a.length || !b.length) return 0;
++    const matchWindow = Math.max(0, Math.floor(Math.max(a.length, b.length) / 2) - 1);
++    const aMatched = new Array<boolean>(a.length).fill(false);
++    const bMatched = new Array<boolean>(b.length).fill(false);
++
++    let matches = 0;
++    for (let i = 0; i < a.length; i++) {
++        const start = Math.max(0, i - matchWindow);
++        const end = Math.min(b.length - 1, i + matchWindow);
++        for (let j = start; j <= end; j++) {
++            if (bMatched[j] || a[i] !== b[j]) continue;
++            aMatched[i] = true;
++            bMatched[j] = true;
++            matches++;
++            break;
++        }
++    }
++    if (matches === 0) return 0;
++
++    let transpositions = 0;
++    let k = 0;
++    for (let i = 0; i < a.length; i++) {
++        if (!aMatched[i]) continue;
++        while (!bMatched[k]) k++;
++        if (a[i] !== b[k]) transpositions++;
++        k++;
++    }
++    const jaro = (matches / a.length + matches / b.length + (matches - transpositions / 2) / matches) / 3;
++    let prefix = 0;
++    const maxPrefix = Math.min(4, a.length, b.length);
++    while (prefix < maxPrefix && a[prefix] === b[prefix]) prefix++;
++    return jaro + prefix * 0.1 * (1 - jaro);
++}
++
++function tokenSimilarity(aTokens: readonly string[], bTokens: readonly string[]): number {
++    if (aTokens.length === 0 || bTokens.length === 0) return 0;
++    const scorePair = (x: string, y: string): number => {
++        if (x === y) return 1;
++        const maxLen = Math.max(x.length, y.length);
++        if (x.length >= 4 && y.length >= 4 && (x.startsWith(y) || y.startsWith(x))) {
++            return Math.min(x.length, y.length) / maxLen * 0.92;
++        }
++        const edit = 1 - levenshtein(x, y) / maxLen;
++        return edit >= 0.72 ? edit * 0.9 : 0;
++    };
++
++    const bestAvg = (from: readonly string[], to: readonly string[]) => {
++        let sum = 0;
++        for (const token of from) {
++            let best = 0;
++            for (const other of to) {
++                const s = scorePair(token, other);
++                if (s > best) best = s;
++            }
++            sum += best;
++        }
++        return sum / from.length;
++    };
++
++    const ab = bestAvg(aTokens, bTokens);
++    const ba = bestAvg(bTokens, aTokens);
++    if (ab + ba === 0) return 0;
++    return (2 * ab * ba) / (ab + ba);
++}
++
++export function scoreNamePair(aRaw: string, bRaw: string): number {
++    const a = normalizeCompanyName(aRaw);
++    const b = normalizeCompanyName(bRaw);
++    if (!a || !b) return 0;
++    if (a === b) return 1;
++
++    const aTokens = a.split(' ');
++    const bTokens = b.split(' ');
++    const tok = tokenSimilarity(aTokens, bTokens);
++    const edit = 1 - levenshtein(a, b) / Math.max(a.length, b.length);
++    const jw = jaroWinkler(a, b);
++
++    // Weighted blend favors shared core tokens while rewarding close character alignment.
++    const raw = tok * 0.52 + jw * 0.28 + edit * 0.2;
++    return Math.round(Math.max(0, Math.min(0.99, raw)) * 100) / 100;
++}
++
++export function matchNameLists(
++    sourceNames: readonly string[],
++    targetNames: readonly string[],
++    options: MatchOptions = {}
++): MatchSummary {
++    const threshold = options.threshold ?? 0.75;
++    const tieMargin = options.tieMargin ?? 0.06;
++    const reviewFloor = Math.max(0.5, threshold - 0.15);
++
++    // Keep distinct non-empty target strings in original order.
++    const uniqueTargets: string[] = [];
++    const seenExact = new Set<string>();
++    for (const raw of targetNames) {
++        const trimmed = raw.trim();
++        if (!trimmed || seenExact.has(trimmed)) continue;
++        seenExact.add(trimmed);
++        uniqueTargets.push(trimmed);
++    }
++
++    const rows: MatchRow[] = [];
++    let matchedCount = 0;
++    let reviewCount = 0;
++    let unmatchedCount = 0;
++
++    for (const rawSource of sourceNames) {
++        const source = rawSource.trim();
++        if (!source) continue;
++
++        const scored: CandidateMatch[] = uniqueTargets
++            .map((name) => ({ name, score: scoreNamePair(source, name) }))
++            .filter((item) => item.score >= reviewFloor)
++            .sort((a, b) => b.score - a.score || a.name.localeCompare(b.name));
++
++        const top = scored[0];
++        const second = scored[1];
++
++        if (!top) {
++            rows.push({ source, matched: '', confidence: 0, status: 'unmatched', candidates: [] });
++            unmatchedCount++;
++            continue;
++        }
++
++        const isCloseTie =
++            !!second &&
++            second.score >= reviewFloor &&
++            (top.score - second.score <= tieMargin || (top.score === 1 && second.score === 1));
++
++        if (top.score >= threshold && !isCloseTie) {
++            rows.push({
++                source,
++                matched: top.name,
++                confidence: top.score,
++                status: 'matched',
++                candidates: [],
++            });
++            matchedCount++;
++        } else {
++            const topCandidates = scored
++                .filter((item) => top.score - item.score <= Math.max(tieMargin + 0.04, 0.1))
++                .slice(0, 3);
++            rows.push({
++                source,
++                matched: '',
++                confidence: top.score,
++                status: 'review',
++                candidates: topCandidates,
++            });
++            reviewCount++;
++        }
++    }
++
++    return { rows, matchedCount, reviewCount, unmatchedCount };
++}
++
++export function looksLikeHeaderCell(firstValue: string, secondValue?: string): boolean {
++    const clean = firstValue.trim();
++    if (!clean) return false;
++    if (HEADER_HINT_RE.test(clean)) return true;
++    if (secondValue && /\b(?:inc|llc|ltd|corp|co\.?|gmbh)\b/i.test(secondValue) && !/\b(?:inc|llc|ltd|corp|co\.?|gmbh)\b/i.test(clean)) {
++        return clean.split(/\s+/).length <= 3;
++    }
++    return false;
++}
++
++function columnLetters(col: number): string {
++    let n = col + 1;
++    let out = '';
++    while (n > 0) {
++        const rem = (n - 1) % 26;
++        out = String.fromCharCode(65 + rem) + out;
++        n = Math.floor((n - 1) / 26);
++    }
++    return out;
++}
++
++function lettersToColumn(letters: string): number {
++    let col = 0;
++    const upper = letters.toUpperCase();
++    for (let i = 0; i < upper.length; i++) {
++        col = col * 26 + (upper.charCodeAt(i) - 64);
++    }
++    return col - 1;
++}
++
++export function formatRangeRef(sheetName: string, range: IRange): string {
++    const start = `${columnLetters(range.startColumn)}${range.startRow + 1}`;
++    const end = `${columnLetters(range.endColumn)}${range.endRow + 1}`;
++    const coords = start === end ? start : `${start}:${end}`;
++    if (!sheetName) return coords;
++    const escaped = /[\s'!]/.test(sheetName) ? `'${sheetName.replace(/'/g, "''")}'` : sheetName;
++    return `${escaped}!${coords}`;
++}
++
++export function parseRangeRef(input: string, fallbackSheetName: string): ParsedRangeRef | null {
++    const trimmed = input.trim();
++    if (!trimmed) return null;
++
++    let sheetName = fallbackSheetName;
++    let body = trimmed;
++
++    const bangIndex = trimmed.lastIndexOf('!');
++    if (bangIndex !== -1) {
++        const rawSheet = trimmed.slice(0, bangIndex).trim();
++        body = trimmed.slice(bangIndex + 1).trim();
++        if (rawSheet.startsWith("'") && rawSheet.endsWith("'") && rawSheet.length >= 2) {
++            sheetName = rawSheet.slice(1, -1).replace(/''/g, "'");
++        } else {
++            sheetName = rawSheet;
++        }
++    }
++
++    const match = /^\$?([A-Za-z]{1,3})\$?(\d+)(?::\$?([A-Za-z]{1,3})\$?(\d+))?$/.exec(body);
++    if (!match) return null;
++
++    const c1 = lettersToColumn(match[1]!);
++    const r1 = Number(match[2]!) - 1;
++    const c2 = match[3] ? lettersToColumn(match[3]) : c1;
++    const r2 = match[4] ? Number(match[4]) - 1 : r1;
++    if (r1 < 0 || r2 < 0 || c1 < 0 || c2 < 0) return null;
++
++    return {
++        sheetName,
++        range: {
++            startRow: Math.min(r1, r2),
++            endRow: Math.max(r1, r2),
++            startColumn: Math.min(c1, c2),
++            endColumn: Math.max(c1, c2),
++        },
++    };
++}
++
++export function extractCellText(cell: Nullable<ICellData>): string {
++    if (!cell) return '';
++    if (cell.v !== undefined && cell.v !== null && cell.v !== '') return String(cell.v);
++    const stream = cell.p?.body?.dataStream;
++    if (typeof stream === 'string') return stream.replace(/[\r\n]+$/g, '');
++    return '';
++}
++
++export function uniqueMatchSheetName(existingNames: readonly string[], baseName: string): string {
++    const taken = new Set(existingNames.map((n) => n.toLowerCase()));
++    const clean = baseName.replace(/[:\\/?*[\]]/g, ' ').trim().slice(0, 31).trim();
++    if (!taken.has(clean.toLowerCase())) return clean;
++    for (let n = 2; n < 999; n++) {
++        const suffix = ` ${n}`;
++        const candidate = `${clean.slice(0, 31 - suffix.length).trim()}${suffix}`;
++        if (!taken.has(candidate.toLowerCase())) return candidate;
++    }
++    return clean;
++}
++
++export function buildMatchWorksheet(
++    summary: MatchSummary,
++    sheetName: string,
++    labels: Pick<MatchNamesLabels, 'colSource' | 'colMatched' | 'colConfidence' | 'colStatus' | 'colCandidates' | 'matched' | 'needsReview' | 'unmatched'>
++): Partial<IWorksheetData> {
++    const headers = [
++        labels.colSource,
++        labels.colMatched,
++        labels.colConfidence,
++        labels.colStatus,
++        labels.colCandidates,
++    ];
++    const maxLengths = headers.map((h) => h.length);
++    const cellData: IObjectMatrixPrimitiveType<ICellData> = { 0: {} };
++    headers.forEach((h, c) => {
++        cellData[0]![c] = { v: h, s: HEADER_STYLE };
++    });
++
++    const statusLabel = (status: MatchStatus) =>
++        status === 'matched' ? labels.matched : status === 'review' ? labels.needsReview : labels.unmatched;
++
++    summary.rows.forEach((row, index) => {
++        const r = index + 1;
++        const candidatesText = row.candidates
++            .map((c) => `${c.name} (${Math.round(c.score * 100)}%)`)
++            .join(', ');
++        const statusText = statusLabel(row.status);
++        const cells: Record<number, ICellData> = {
++            0: { v: row.source, s: DATA_CELL_STYLE },
++            1: { v: row.matched, s: DATA_CELL_STYLE },
++            2: row.confidence > 0 ? { v: row.confidence, s: PERCENT_STYLE } : { v: '', s: DATA_CELL_STYLE },
++            3: { v: statusText, s: STATUS_STYLES[row.status] },
++            4: { v: candidatesText, s: DATA_CELL_STYLE },
++        };
++        cellData[r] = cells;
++
++        const lens = [row.source.length, row.matched.length, 10, statusText.length + 2, candidatesText.length];
++        lens.forEach((len, c) => {
++            if (len > maxLengths[c]!) maxLengths[c] = len;
++        });
++    });
++
++    const columnData: Record<number, { w: number }> = {
++        0: { w: Math.min(260, Math.max(150, maxLengths[0]! * 8 + 28)) },
++        1: { w: Math.min(260, Math.max(150, maxLengths[1]! * 8 + 28)) },
++        2: { w: 108 },
++        3: { w: Math.min(160, Math.max(116, maxLengths[3]! * 8 + 28)) },
++        4: { w: Math.min(380, Math.max(200, maxLengths[4]! * 7 + 28)) },
++    };
++
++    return {
++        name: sheetName,
++        rowCount: Math.max(summary.rows.length + 30, 50),
++        columnCount: 12,
++        defaultStyle: DATA_CELL_STYLE,
++        freeze: {
++            xSplit: 0,
++            ySplit: 1,
++            startRow: 1,
++            startColumn: 0,
++        },
++        cellData,
++        columnData,
++    };
++}

@@ -6,7 +6,7 @@ const mocks = vi.hoisted(() => ({
   listEvents: vi.fn(),
   recordCalendarFetchError: vi.fn(),
   recordCalendarFetchSuccess: vi.fn(),
-  resolveCalendarAccessToken: vi.fn(),
+  resolveCalendarAccess: vi.fn(),
   writeAppState: vi.fn(),
 }));
 
@@ -53,7 +53,7 @@ vi.mock("../server/db/index.js", () => ({
 vi.mock("../server/lib/calendar-event-meetings.js", () => ({
   recordCalendarFetchError: mocks.recordCalendarFetchError,
   recordCalendarFetchSuccess: mocks.recordCalendarFetchSuccess,
-  resolveCalendarAccessToken: mocks.resolveCalendarAccessToken,
+  resolveCalendarAccess: mocks.resolveCalendarAccess,
   shouldMarkNeedsReauth: vi.fn(() => false),
 }));
 
@@ -77,15 +77,17 @@ describe("sync-calendars calendar status writes", () => {
     mocks.listEvents.mockReset();
     mocks.recordCalendarFetchError.mockReset();
     mocks.recordCalendarFetchSuccess.mockReset();
-    mocks.resolveCalendarAccessToken.mockReset();
+    mocks.resolveCalendarAccess.mockReset();
     mocks.writeAppState.mockReset();
   });
 
-  it("marks a null token as an explicit reauthentication failure", async () => {
-    mocks.resolveCalendarAccessToken.mockResolvedValue(null);
+  it("records why a calendar has no token as a reauthentication failure", async () => {
+    const reason =
+      "Clips' saved Google refresh token for this account is missing.";
+    mocks.resolveCalendarAccess.mockResolvedValue({ ok: false, reason });
     mocks.recordCalendarFetchError.mockResolvedValue({
       accountId: calendarAccount.id,
-      error: "Token refresh failed",
+      error: reason,
       needsReauth: true,
     });
 
@@ -93,14 +95,17 @@ describe("sync-calendars calendar status writes", () => {
 
     expect(mocks.recordCalendarFetchError).toHaveBeenCalledWith(
       calendarAccount,
-      expect.objectContaining({ message: "Token refresh failed" }),
+      expect.objectContaining({ message: reason }),
       { needsReauth: true },
     );
     expect(mocks.recordCalendarFetchSuccess).not.toHaveBeenCalled();
   });
 
   it("uses the guarded shared helper after a successful sweep", async () => {
-    mocks.resolveCalendarAccessToken.mockResolvedValue("access-token");
+    mocks.resolveCalendarAccess.mockResolvedValue({
+      ok: true,
+      accessToken: "access-token",
+    });
     mocks.listEvents.mockResolvedValue({ items: [] });
     mocks.recordCalendarFetchSuccess.mockResolvedValue(undefined);
 

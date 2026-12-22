@@ -53,7 +53,9 @@ const REALTIME_VOICE_MAX_TOOL_SCHEMA_BYTES = 32_000;
 const REALTIME_VOICE_MAX_SESSION_BYTES = 64_000;
 const REALTIME_VOICE_TOOL_UPDATE_TIMEOUT_MS = 5_000;
 const REALTIME_VOICE_LIVE_CLOSE_DRAIN_TIMEOUT_MS = 2_000;
+const WRITE_CHAT_RESPONSE = "write-chat-response";
 const REALTIME_VOICE_PRIORITY_TOOL_NAMES = [
+  WRITE_CHAT_RESPONSE,
   "navigate",
   "set-url-path",
   "set-search-params",
@@ -146,6 +148,7 @@ export interface RealtimeVoiceToolResult {
   callId: string;
   status: "completed" | "failed" | "approval_required";
   output: string;
+  writtenResponse?: string;
   approvalKey?: string;
   approvalId?: string;
   expandedTools?: RealtimeVoiceFunctionTool[];
@@ -576,10 +579,12 @@ export interface CompletedRealtimeVoiceTranscript {
   role: "user" | "assistant";
   text: string;
   providerId?: string;
+  format?: "markdown";
 }
 
 export interface RealtimeVoiceTranscriptSequencer {
   handle: (event: RealtimeServerEvent) => void;
+  reserveWrittenResponse: (callId: string) => (markdown?: string) => void;
   flush: () => void;
   reset: (options?: { preserveQueuedTranscripts?: boolean }) => void;
 }
@@ -621,10 +626,23 @@ export function createRealtimeVoiceTranscriptSequencer(
   const receivedTranscriptIds = new Set<string>();
   const streamingText = new Map<string, string>();
   const streamedText = new Map<string, string>();
+  const liveUserFragments = new Map<
+    string,
+    { startMs: number; endMs: number }
+  >();
   let liveGrouper: TranscriptGrouper | undefined;
 
   const liveTranscript = (segment: TranscriptSegment) => {
-    const text = segment.text.trim();
+    const spoken = segment.text
+      .trim()
+      .replace(/([a-zA-Z0-9]) +([,.!?])(?=\s|$)/g, "$1$2");
+    const text =
+      segment.speaker === "assistant"
+        ? spoken.replace(
+            /([a-z]{2}[.!?])(?=[A-Z][a-z]+(?:\s|[.!?:]|$))/g,
+            "$1 ",
+          )
+        : spoken;
     if (!text) return undefined;
     return stream
       ? { role: segment.speaker, text, providerId: segment.id }
@@ -640,11 +658,35 @@ export function createRealtimeVoiceTranscriptSequencer(
       if (grouper !== liveGrouper) return;
       onLiveTurn?.(segment);
       const transcript = liveTranscript(segment);
-      if (stream && transcript) stream(transcript);
+      if (!transcript) return;
+      if (segment.speaker === "user") {
+        const fragments = [...liveUserFragments].filter(
+          ([, { startMs, endMs }]) =>
+            startMs >= segment.startMs && endMs <= segment.endMs,
+        );
+        reserve(segment.id, transcript.role, fragments[0]?.[0]);
+        for (const [id] of fragments) {
+          liveUserFragments.delete(id);
+          skip(id);
+        }
+      } else {
+        const earlier = [...liveUserFragments].find(
+          ([, { startMs }]) => segment.startMs < startMs,
+        );
+        reserve(segment.id, transcript.role, earlier?.[0]);
+      }
+      streamingText.set(segment.id, transcript.text);
+      drain();
+      emitStreams();
     });
     grouper.on("segment.closed", ({ segment }) => {
+      if (grouper !== liveGrouper) return;
       const transcript = liveTranscript(segment);
-      if (grouper === liveGrouper && transcript) publish(transcript);
+      if (!transcript) return;
+      reserve(segment.id, transcript.role);
+      items.set(segment.id, { status: "completed", transcript });
+      drain();
+      emitStreams();
     });
     liveGrouper = grouper;
     return grouper;
@@ -656,6 +698,9 @@ export function createRealtimeVoiceTranscriptSequencer(
     if (!keepText) liveGrouper = undefined;
     grouper.close();
     liveGrouper = undefined;
+    for (const id of liveUserFragments.keys()) skip(id);
+    liveUserFragments.clear();
+    if (keepText) drain();
   };
 
   // A turn appears once every earlier turn has appeared, so a fast reply
@@ -677,6 +722,9 @@ export function createRealtimeVoiceTranscriptSequencer(
         role,
         text,
         providerId: entry.transcript?.providerId ?? id,
+        ...(entry.transcript?.format
+          ? { format: entry.transcript.format }
+          : {}),
       });
     }
   };
@@ -684,6 +732,7 @@ export function createRealtimeVoiceTranscriptSequencer(
   const reserve = (
     id: string,
     role?: CompletedRealtimeVoiceTranscript["role"],
+    beforeId?: string,
   ) => {
     if (settledItemIds.has(id)) return;
     const existing = items.get(id);
@@ -691,7 +740,9 @@ export function createRealtimeVoiceTranscriptSequencer(
       existing.role ??= role;
       return;
     }
-    order.push(id);
+    const index = beforeId ? order.indexOf(beforeId) : -1;
+    if (index < 0) order.push(id);
+    else order.splice(index, 0, id);
     items.set(id, { status: "pending", role });
   };
 
@@ -714,8 +765,8 @@ export function createRealtimeVoiceTranscriptSequencer(
   const skip = (id: unknown) => {
     if (typeof id !== "string" || !id) return;
     reserve(id);
-    const entry = items.get(id)!;
-    if (entry.status === "pending") entry.status = "skipped";
+    const entry = items.get(id);
+    if (entry?.status === "pending") entry.status = "skipped";
   };
 
   return {
@@ -738,6 +789,13 @@ export function createRealtimeVoiceTranscriptSequencer(
           throw new Error(
             "GPT-Live sent a transcript delta without an id, text, or timing.",
           );
+        }
+        if (type === "session.input_transcript.delta" && delta.trim()) {
+          const id = `live-user:${event_id}`;
+          if (!items.has(id) && !settledItemIds.has(id)) {
+            reserve(id);
+            liveUserFragments.set(id, { startMs: start_ms, endMs: end_ms });
+          }
         }
         openLiveGrouper().push({ type, event_id, delta, start_ms, end_ms });
         return;
@@ -841,6 +899,29 @@ export function createRealtimeVoiceTranscriptSequencer(
       drain();
       emitStreams();
     },
+    reserveWrittenResponse(callId) {
+      const id = `written:${callId}`;
+      reserve(id, "assistant");
+      const entry = items.get(id);
+      return (markdown) => {
+        if (!entry || items.get(id) !== entry || entry.status !== "pending") {
+          return;
+        }
+        if (markdown) {
+          entry.status = "completed";
+          entry.transcript = {
+            providerId: id,
+            role: "assistant",
+            text: markdown,
+            format: "markdown",
+          };
+        } else {
+          entry.status = "skipped";
+        }
+        drain();
+        emitStreams();
+      };
+    },
     flush() {
       closeLiveGrouper(true);
       if (!stream) return;
@@ -864,6 +945,9 @@ export function createRealtimeVoiceTranscriptSequencer(
             role,
             text,
             providerId: entry?.transcript?.providerId ?? id,
+            ...(entry?.transcript?.format
+              ? { format: entry.transcript.format }
+              : {}),
           });
         }
       }
@@ -2413,6 +2497,7 @@ function useRealtimeVoiceModeController(
         threadId,
         role: transcript.role,
         text: transcript.text,
+        ...(transcript.format ? { format: transcript.format } : {}),
         createdAt,
         status,
       });
@@ -2452,9 +2537,29 @@ function useRealtimeVoiceModeController(
     ) => {
       if (handledCallsRef.current.has(call.callId)) return;
       handledCallsRef.current.add(call.callId);
+      const writing = call.name === WRITE_CHAT_RESPONSE;
+      if (writing && !transcriptThreadIdRef.current) {
+        toolManifestCoordinator.enqueue({
+          callId: call.callId,
+          status: "failed",
+          output:
+            "There is no chat thread for this voice session. No answer was added.",
+        });
+        return;
+      }
+      const finishWrittenResponse = writing
+        ? transcriptSequencer.reserveWrittenResponse(call.callId)
+        : undefined;
       const transportGeneration = transportGenerationRef.current;
       const transportChannel = channelRef.current;
       const toolAbortController = new AbortController();
+      if (finishWrittenResponse) {
+        toolAbortController.signal.addEventListener(
+          "abort",
+          () => finishWrittenResponse(),
+          { once: true },
+        );
+      }
       toolAbortControllersRef.current.add(toolAbortController);
       transition("working");
       trackRunningTool(call.callId, call.name);
@@ -2465,16 +2570,18 @@ function useRealtimeVoiceModeController(
         status: "running",
         startedAt: new Date().toISOString(),
       };
-      const workSegment = openRealtimeVoiceWorkSegment(
-        workSegmentRef,
-        transcriptThreadIdRef.current,
-        call.callId,
-        delegationId,
-      );
+      const workSegment = writing
+        ? null
+        : openRealtimeVoiceWorkSegment(
+            workSegmentRef,
+            transcriptThreadIdRef.current,
+            call.callId,
+            delegationId,
+          );
       let result: RealtimeVoiceToolResult;
       try {
         const args = parseFunctionArguments(call.argumentsText);
-        workCall.input = args;
+        if (!writing) workCall.input = args;
         if (workSegment) {
           workSegment.calls.push(workCall);
           publishRealtimeVoiceWorkSegment(workSegment);
@@ -2489,6 +2596,19 @@ function useRealtimeVoiceModeController(
           signal: toolAbortController.signal,
           resolvePath: resolvePathRef.current,
         });
+        if (
+          writing &&
+          result.status === "completed" &&
+          (typeof result.writtenResponse !== "string" ||
+            !result.writtenResponse.trim())
+        ) {
+          result = {
+            callId: call.callId,
+            status: "failed",
+            output:
+              "The tool returned no written answer. Nothing was added to the chat.",
+          };
+        }
       } catch (toolError) {
         result = {
           callId: call.callId,
@@ -2534,10 +2654,15 @@ function useRealtimeVoiceModeController(
       );
       if (
         transportGeneration !== transportGenerationRef.current ||
-        channelRef.current !== transportChannel
+        channelRef.current !== transportChannel ||
+        toolAbortController.signal.aborted
       ) {
+        finishWrittenResponse?.();
         return;
       }
+      finishWrittenResponse?.(
+        result.status === "completed" ? result.writtenResponse : undefined,
+      );
       if (result.capability) capabilityRef.current = result.capability;
       if (approvalId && workCall.input) {
         pendingApprovalsRef.current.set(call.callId, {
@@ -2557,6 +2682,7 @@ function useRealtimeVoiceModeController(
       syncApprovals,
       toolManifestCoordinator,
       trackRunningTool,
+      transcriptSequencer,
       transition,
       turnMetrics,
     ],

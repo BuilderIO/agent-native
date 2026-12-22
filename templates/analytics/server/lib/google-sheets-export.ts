@@ -6,10 +6,10 @@ export interface GoogleSheetExportInput {
   panelId: string;
   panelTitle: string;
   source: string;
+  chartType: string | null;
   rows: Record<string, unknown>[];
   schema: { name: string; type: string }[];
-  truncated?: boolean;
-  bytesProcessed?: number;
+  bytesProcessed?: number | undefined;
 }
 
 export interface GoogleSheetExportResult {
@@ -22,11 +22,10 @@ export interface GoogleSheetExportResult {
     panelId: string;
     panelTitle: string;
     source: string;
-    chartType: "table";
+    chartType: string | null;
     sheetTitle: string;
     columns: string[];
     columnCount: number;
-    truncated: boolean;
     bytesProcessed: number | null;
     provider: "google_sheets";
     updatedCells: number | null;
@@ -96,6 +95,30 @@ function sheetColumnCount(
   return Object.keys(rows[0] ?? {});
 }
 
+// Google advises keeping each Sheets request near 2 MB.
+const MAX_WRITE_BYTES = 2_000_000;
+
+type SheetRow = (string | number | boolean)[];
+
+function writeBatches(values: SheetRow[]): SheetRow[][] {
+  const batches: SheetRow[][] = [];
+  let batch: SheetRow[] = [];
+  let bytes = 0;
+  for (const row of values) {
+    // UTF-8 bytes, plus the comma that joins it to the previous row.
+    const rowBytes = Buffer.byteLength(JSON.stringify(row)) + 1;
+    if (batch.length > 0 && bytes + rowBytes > MAX_WRITE_BYTES) {
+      batches.push(batch);
+      batch = [];
+      bytes = 0;
+    }
+    batch.push(row);
+    bytes += rowBytes;
+  }
+  if (batch.length > 0) batches.push(batch);
+  return batches;
+}
+
 export async function exportDashboardPanelToGoogleSheet(
   input: GoogleSheetExportInput,
 ): Promise<GoogleSheetExportResult> {
@@ -111,7 +134,21 @@ export async function exportDashboardPanelToGoogleSheet(
     query: {
       fields: "spreadsheetId,spreadsheetUrl,properties.title,sheets.properties",
     },
-    body: { properties: { title: sheetTitle } },
+    body: {
+      properties: { title: sheetTitle },
+      // A new sheet is 1000 x 26; a write past its edge fails, so size the
+      // grid to the export up front.
+      sheets: [
+        {
+          properties: {
+            gridProperties: {
+              rowCount: input.rows.length + 1,
+              columnCount: Math.max(columns.length, 1),
+            },
+          },
+        },
+      ],
+    },
   });
   const createResponse = providerResponse(
     createResult,
@@ -132,38 +169,51 @@ export async function exportDashboardPanelToGoogleSheet(
       ? firstProperties.title
       : "Sheet1";
   let updatedCells: number | null = null;
+  const spreadsheetUrl =
+    typeof created.spreadsheetUrl === "string" && created.spreadsheetUrl
+      ? created.spreadsheetUrl
+      : `https://docs.google.com/spreadsheets/d/${encodeURIComponent(spreadsheetId)}/edit`;
 
   if (columns.length > 0) {
-    const values = [
+    const values: SheetRow[] = [
       columns,
       ...input.rows.map((row) =>
         columns.map((column) => sheetCell(row[column])),
       ),
     ];
-    const updateResult = await executeProviderApiRequest({
-      provider: "google_sheets",
-      method: "PUT",
-      path: `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(spreadsheetId)}/values/${encodeURIComponent(`${quoteSheetTitle(actualSheetTitle)}!A1`)}`,
-      query: { valueInputOption: "RAW" },
-      body: {
-        range: `${quoteSheetTitle(actualSheetTitle)}!A1`,
-        majorDimension: "ROWS",
-        values,
-      },
-    });
-    const updateResponse = providerResponse(
-      updateResult,
-      "Google Sheet values update",
-    );
-    const updated = asRecord(updateResponse.json);
-    updatedCells =
-      typeof updated.updatedCells === "number" ? updated.updatedCells : null;
+    let startRow = 1;
+    let totalCells = 0;
+    let countedEveryBatch = true;
+    for (const batch of writeBatches(values)) {
+      const range = `${quoteSheetTitle(actualSheetTitle)}!A${startRow}`;
+      let updateResponse: ProviderResponse;
+      try {
+        const updateResult = await executeProviderApiRequest({
+          provider: "google_sheets",
+          method: "PUT",
+          path: `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(spreadsheetId)}/values/${encodeURIComponent(range)}`,
+          query: { valueInputOption: "RAW" },
+          body: { range, majorDimension: "ROWS", values: batch },
+        });
+        updateResponse = providerResponse(
+          updateResult,
+          `Google Sheet values update at row ${startRow}`,
+        );
+      } catch (error) {
+        throw new Error(
+          `${error instanceof Error ? error.message : String(error)} The incomplete sheet stays at ${spreadsheetUrl}; delete it before retrying.`,
+        );
+      }
+      const updated = asRecord(updateResponse.json);
+      if (typeof updated.updatedCells === "number") {
+        totalCells += updated.updatedCells;
+      } else {
+        countedEveryBatch = false;
+      }
+      startRow += batch.length;
+    }
+    updatedCells = countedEveryBatch ? totalCells : null;
   }
-
-  const spreadsheetUrl =
-    typeof created.spreadsheetUrl === "string" && created.spreadsheetUrl
-      ? created.spreadsheetUrl
-      : `https://docs.google.com/spreadsheets/d/${encodeURIComponent(spreadsheetId)}/edit`;
 
   return {
     spreadsheetUrl,
@@ -175,11 +225,10 @@ export async function exportDashboardPanelToGoogleSheet(
       panelId: input.panelId,
       panelTitle: input.panelTitle,
       source: input.source,
-      chartType: "table",
+      chartType: input.chartType,
       sheetTitle: actualSheetTitle,
       columns,
       columnCount: columns.length,
-      truncated: input.truncated === true,
       bytesProcessed: input.bytesProcessed ?? null,
       provider: "google_sheets",
       updatedCells,

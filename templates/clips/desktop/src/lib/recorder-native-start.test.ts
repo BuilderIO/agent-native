@@ -241,6 +241,7 @@ function nativeStartInfo(args: unknown) {
 let getUserMedia: ReturnType<typeof vi.fn>;
 let fetchMock: ReturnType<typeof vi.fn>;
 let trashRecordingStatus = 200;
+let createStorageMode: string | undefined;
 const localStorageValues = new Map<string, string>();
 
 function calls(command: string) {
@@ -332,6 +333,7 @@ beforeEach(() => {
               result: {
                 id: requestBody.id ?? `recording-${++nextRecordingId}`,
                 uploadMode: "streaming",
+                storageMode: createStorageMode,
               },
             }
           : isFinalChunk
@@ -367,6 +369,7 @@ afterEach(() => {
   emitStopChunk = false;
   rejectMediaRecorderStop = false;
   trashRecordingStatus = 200;
+  createStorageMode = undefined;
 });
 
 describe("recorder session event", () => {
@@ -1103,6 +1106,23 @@ describe("native recording startup", () => {
       richTracks: true,
     });
     await handle.cancel();
+  });
+
+  it("sizes each take for the storage its own create response names", async () => {
+    for (const mode of ["own", "hosted"]) {
+      createStorageMode = mode;
+      const pending = startRecording(params);
+      await vi.advanceTimersByTimeAsync(3_600);
+      const handle = await pending;
+      await handle.cancel();
+    }
+
+    expect(
+      calls("native_fullscreen_recording_warm").map(([, args]) => args),
+    ).toMatchObject([{ ownStorage: true }, { ownStorage: false }]);
+    expect(
+      calls("native_fullscreen_recording_begin").map(([, args]) => args),
+    ).toMatchObject([{ ownStorage: true }, { ownStorage: false }]);
   });
 
   it("names the bubble's camera to native begin for its rich recording track", async () => {

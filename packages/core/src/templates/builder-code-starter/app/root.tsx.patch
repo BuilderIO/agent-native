@@ -1,7 +1,7 @@
 ===================================================================
 --- a/app/root.tsx
 +++ b/app/root.tsx
-@@ -4,73 +4,48 @@
+@@ -4,73 +4,51 @@
  import { getLocaleInitScript, useT } from "@agent-native/core/client/i18n";
  import { getThemeInitScript } from "@agent-native/core/client/theme";
  import { useDbSync } from "@agent-native/core/client/use-db-sync";
@@ -35,12 +35,14 @@
 -  skeletonLayoutForPath,
 -  threadIdFromPath,
 -} from "@/lib/chat-paths";
++import { i18nCatalog } from "@/i18n";
 +import { APP_NAME, APP_TITLE } from "@/lib/app-config";
  import { TAB_ID } from "@/lib/tab-id";
  
 -import { i18nCatalog } from "./i18n";
 -
  import stylesheet from "./global.css?url";
++import tokensStylesheet from "./tokens/tokens.css?url";
  
  configureTracking({
    getDefaultProps: (_name, properties) => ({
@@ -52,6 +54,7 @@
  
  export const links: LinksFunction = () => [
    { rel: "stylesheet", href: stylesheet },
++  { rel: "stylesheet", href: tokensStylesheet },
  ];
  
  const THEME_INIT_SCRIPT = getThemeInitScript();
@@ -81,7 +84,7 @@
          <meta name="mobile-web-app-capable" content="yes" />
          <meta
            name="apple-mobile-web-app-status-bar-style"
-@@ -100,97 +75,19 @@
+@@ -100,97 +78,19 @@
    });
    return null;
  }
@@ -171,7 +174,7 @@
 -        skeletonLayout={skeletonLayoutForPath(pathname)}
 -        i18n={{ catalog: i18nCatalog }}
 -      >
-+      <AppProviders queryClient={queryClient}>
++      <AppProviders queryClient={queryClient} i18n={{ catalog: i18nCatalog }}>
          <DbSyncSetup />
 -        <AppContent />
 +        <AppLayout>

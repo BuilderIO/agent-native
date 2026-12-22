@@ -77,6 +77,12 @@ export function resolveDeployEnvironment(): string {
   );
 }
 
+export function isDeployPreview(): boolean {
+  const deployContext =
+    process.env.AGENT_NATIVE_BUILD_DEPLOY_CONTEXT || process.env.CONTEXT;
+  return deployContext === "deploy-preview";
+}
+
 export type DeployPlatform =
   | "netlify"
   | "vercel"

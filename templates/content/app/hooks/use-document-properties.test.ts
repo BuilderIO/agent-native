@@ -515,6 +515,55 @@ describe("useUpdateDatabaseItems optimistic edits", () => {
     }
   });
 
+  it("rereads every row after a Blocked by edit, because another row's Blocking changes with it", async () => {
+    const { queryClient, cell } = useBulkEditSetup();
+    const queryFn = vi.fn(async () => queryClient.getQueryData(databaseKey));
+    const unsubscribe = new QueryObserver(queryClient, {
+      queryKey: databaseKey,
+      queryFn,
+      staleTime: Infinity,
+    }).subscribe(() => {});
+    const turnEdit = {
+      documentId: "row-3",
+      databaseId: "database-1",
+      propertyId: "turn",
+      value: "sarah",
+    };
+    const blockedByEdit = {
+      documentId: "row-3",
+      databaseId: "database-1",
+      propertyId: "blocked-by",
+      value: ["row-1"],
+    };
+    const blockedBy = {
+      definition: {
+        id: "blocked-by",
+        type: "relation",
+        options: {
+          relation: { databaseId: "database-1", dependency: "blocked_by" },
+        },
+      },
+      value: ["row-1"],
+    };
+
+    try {
+      const turnContext = await cell.onMutate(turnEdit);
+      cell.onSuccess({ properties: [turn("sarah")] }, turnEdit, turnContext);
+      cell.onSettled();
+      await Promise.resolve();
+      expect(queryClient.getQueryState(databaseKey)?.isInvalidated).toBe(false);
+      expect(queryFn).not.toHaveBeenCalled();
+
+      const context = await cell.onMutate(blockedByEdit);
+      cell.onSuccess({ properties: [blockedBy] }, blockedByEdit, context);
+      cell.onSettled();
+      await vi.waitFor(() => expect(queryFn).toHaveBeenCalledTimes(1));
+    } finally {
+      unsubscribe();
+      queryClient.clear();
+    }
+  });
+
   it("rereads a filtered view whose first read started before the last write saved", async () => {
     const { queryClient, bulk } = useBulkEditSetup();
     const filteredKey = [
@@ -1010,6 +1059,93 @@ describe("useConfigureDocumentProperty", () => {
       },
       undefined,
     );
+  });
+
+  describe("after a property is added", () => {
+    const key = [
+      "action",
+      "get-content-database",
+      { documentId: "database-page-1" },
+    ];
+
+    function useCollectionConfigureSetup() {
+      const queryClient = new QueryClient();
+      queryClient.setQueryData(key, {
+        database: { id: "database-1" },
+        mutationContract: {
+          target: {
+            spaceId: "space-1",
+            databaseId: "database-1",
+            databaseDocumentId: "database-page-1",
+          },
+          schemaRevision: "S0",
+        },
+        configurationRevision: "C0",
+        properties: [],
+        items: [],
+      });
+      useQueryClient.mockReturnValue(queryClient);
+      useActionMutation.mockReturnValue({ mutateAsync: vi.fn() });
+      useConfigureDocumentProperty("database-page-1", "database-1");
+      const options = useActionMutation.mock.lastCall?.[1] as
+        | { onSuccess: (data: unknown) => void }
+        | undefined;
+      if (!options) throw new Error("The hook made no mutation.");
+      return { queryClient, onSuccess: options.onSuccess };
+    }
+
+    function definition(id: string, type: string) {
+      return {
+        id,
+        databaseId: "database-1",
+        name: id,
+        description: "",
+        type,
+        visibility: "always_show",
+        systemRole: null,
+        position: 0,
+        options: {},
+      };
+    }
+
+    it("reads the collection again after a Blocks property, whose save returns no schema revision", () => {
+      const { queryClient, onSuccess } = useCollectionConfigureSetup();
+
+      onSuccess({
+        documentId: "database-page-1",
+        databaseId: "database-1",
+        propertyId: "notes",
+        properties: [
+          {
+            definition: definition("notes", "blocks"),
+            value: null,
+            editable: true,
+          },
+        ],
+      });
+
+      expect(queryClient.getQueryState(key)?.isInvalidated).toBe(true);
+      expect(queryClient.getQueryData(key)).toMatchObject({
+        properties: [{ definition: { id: "notes" } }],
+      });
+    });
+
+    it("takes a Text property's new schema revision from its receipt without reading again", () => {
+      const { queryClient, onSuccess } = useCollectionConfigureSetup();
+
+      onSuccess({
+        value: definition("status", "text"),
+        receipt: {
+          revisions: { schemaAfter: "S1", configurationAfter: "C1" },
+        },
+      });
+
+      expect(queryClient.getQueryState(key)?.isInvalidated).toBe(false);
+      expect(queryClient.getQueryData(key)).toMatchObject({
+        mutationContract: { schemaRevision: "S1" },
+        properties: [{ definition: { id: "status" } }],
+      });
+    });
   });
 
   it("sends an ordinary option removal as a guarded remove edit", async () => {

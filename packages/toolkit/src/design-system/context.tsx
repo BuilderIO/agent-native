@@ -18,6 +18,10 @@ export function useDesignSystem(): DesignSystemDefinition | undefined {
   return useContext(DesignSystemContext).definition;
 }
 
+export function useAgentKitControls(): "base-ui" | undefined {
+  return useContext(DesignSystemContext).definition?.agentKit?.controls;
+}
+
 export function useDesignSystemComponent<
   Name extends DesignSystemComponentName,
 >(name: Name): DesignSystemComponents[Name] | undefined {

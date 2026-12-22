@@ -1,0 +1,184 @@
+diff --git a/excalidraw-app/useHandleAppTheme.ts b/excalidraw-app/useHandleAppTheme.ts
+index e319611..c7564a6 100644
+--- a/excalidraw-app/useHandleAppTheme.ts
++++ b/excalidraw-app/useHandleAppTheme.ts
+@@ -10,6 +10,9 @@ const getDarkThemeMediaQuery = (): MediaQueryList | undefined =>
+ 
+ export const useHandleAppTheme = () => {
+   const [appTheme, setAppTheme] = useState<Theme | "system">(() => {
++    if (window.parent !== window) {
++      return "system";
++    }
+     return (
+       (localStorage.getItem(STORAGE_KEYS.LOCAL_STORAGE_THEME) as
+         | Theme
+@@ -54,7 +57,9 @@ export const useHandleAppTheme = () => {
+   }, [appTheme, editorTheme, setAppTheme]);
+ 
+   useLayoutEffect(() => {
+-    localStorage.setItem(STORAGE_KEYS.LOCAL_STORAGE_THEME, appTheme);
++    if (window.parent === window) {
++      localStorage.setItem(STORAGE_KEYS.LOCAL_STORAGE_THEME, appTheme);
++    }
+ 
+     if (appTheme === "system") {
+       setEditorTheme(
+diff --git a/packages/excalidraw/components/ColorPicker/ColorInput.tsx b/packages/excalidraw/components/ColorPicker/ColorInput.tsx
+index 837c887..53e67e2 100644
+--- a/packages/excalidraw/components/ColorPicker/ColorInput.tsx
++++ b/packages/excalidraw/components/ColorPicker/ColorInput.tsx
+@@ -10,6 +10,8 @@ import clsx from "clsx";
+ import { t } from "../../i18n";
+ import { useDevice } from "../App";
+ import { getShortcutKey } from "../../utils";
++import { useUIAppState } from "../../context/ui-appState";
++import { fromDisplayedColor, toDisplayedColor } from "../../darkModeColor";
+ 
+ interface ColorInputProps {
+   color: string;
+@@ -25,14 +27,22 @@ export const ColorInput = ({
+   colorPickerType,
+ }: ColorInputProps) => {
+   const device = useDevice();
+-  const [innerValue, setInnerValue] = useState(color);
++  const { theme } = useUIAppState();
++  const [innerValue, setInnerValue] = useState(() =>
++    toDisplayedColor(color, theme),
++  );
+   const [activeSection, setActiveColorPickerSection] = useAtom(
+     activeColorPickerSectionAtom,
+   );
+ 
+   useEffect(() => {
+-    setInnerValue(color);
+-  }, [color]);
++    // keep what is being typed when it already maps to the stored color
++    setInnerValue((value) =>
++      fromDisplayedColor(getColor(value) || "", theme) === color
++        ? value
++        : toDisplayedColor(color, theme),
++    );
++  }, [color, theme]);
+ 
+   const changeColor = useCallback(
+     (inputValue: string) => {
+@@ -40,11 +50,11 @@ export const ColorInput = ({
+       const color = getColor(value);
+ 
+       if (color) {
+-        onChange(color);
++        onChange(fromDisplayedColor(color, theme));
+       }
+       setInnerValue(value);
+     },
+-    [onChange],
++    [onChange, theme],
+   );
+ 
+   const inputRef = useRef<HTMLInputElement>(null);
+@@ -78,7 +88,7 @@ export const ColorInput = ({
+         }}
+         value={(innerValue || "").replace(/^#/, "")}
+         onBlur={() => {
+-          setInnerValue(color);
++          setInnerValue(toDisplayedColor(color, theme));
+         }}
+         tabIndex={-1}
+         onFocus={() => setActiveColorPickerSection("hex")}
+diff --git a/packages/excalidraw/constants.ts b/packages/excalidraw/constants.ts
+index 616ced1..4e35684 100644
+--- a/packages/excalidraw/constants.ts
++++ b/packages/excalidraw/constants.ts
+@@ -269,7 +269,7 @@ export const IDLE_THRESHOLD = 60_000;
+ export const ACTIVE_THRESHOLD = 3_000;
+ 
+ // duplicates --theme-filter, should be removed soon
+-export const THEME_FILTER = "invert(93%) hue-rotate(180deg)";
++export const THEME_FILTER = "invert(100%) hue-rotate(180deg)";
+ 
+ export const URL_QUERY_KEYS = {
+   addLibrary: "addLibrary",
+diff --git a/packages/excalidraw/css/styles.scss b/packages/excalidraw/css/styles.scss
+index 6f1d9cd..deb0adb 100644
+--- a/packages/excalidraw/css/styles.scss
++++ b/packages/excalidraw/css/styles.scss
+@@ -119,9 +119,7 @@ body.excalidraw-cursor-resize * {
+   }
+ 
+   &.theme--dark {
+-    // The percentage is inspired by
+-    // https://material.io/design/color/dark-theme.html#properties, which
+-    // recommends surface color of #121212, 93% yields #111111 for #FFF
++    // 100% keeps white a crisp black instead of the muddy gray 93% yields
+ 
+     canvas {
+       filter: var(--theme-filter);
+diff --git a/packages/excalidraw/css/theme.scss b/packages/excalidraw/css/theme.scss
+index fd6a8da..569eed8 100644
+--- a/packages/excalidraw/css/theme.scss
++++ b/packages/excalidraw/css/theme.scss
+@@ -170,7 +170,7 @@
+   }
+ 
+   &.theme--dark {
+-    --theme-filter: invert(93%) hue-rotate(180deg);
++    --theme-filter: invert(100%) hue-rotate(180deg);
+     --button-destructive-bg-color: #5a0000;
+     --button-destructive-color: #{$oc-red-3};
+ 
+diff --git a/packages/excalidraw/darkModeColor.ts b/packages/excalidraw/darkModeColor.ts
+new file mode 100644
+index 0000000..31c05de
+--- /dev/null
++++ b/packages/excalidraw/darkModeColor.ts
+@@ -0,0 +1,37 @@
++import { THEME } from "./constants";
++
++import type { Theme } from "./element/types";
++
++// `invert(100%) hue-rotate(180deg)` (THEME_FILTER) on an sRGB color c is
++// 1 - M * c, where M is the CSS hue-rotate matrix at 180deg. The same math
++// maps a stored (light mode) hex to the color the dark canvas shows, and, as
++// it is its own inverse, a shown hex back to the color to store.
++const HUE_ROTATE_180 = [
++  [-0.574, 1.43, 0.144],
++  [0.426, 0.43, 0.144],
++  [0.426, 1.43, -0.856],
++];
++
++const HEX_RE = /^#([0-9a-f]{6})$/i;
++
++export const applyThemeFilterToHex = (hex: string): string => {
++  const match = HEX_RE.exec(hex);
++  if (!match) {
++    return hex;
++  }
++  const n = parseInt(match[1], 16);
++  const rgb = [(n >> 16) & 255, (n >> 8) & 255, n & 255];
++  const out = HUE_ROTATE_180.map((row) => {
++    const v = 255 - (row[0] * rgb[0] + row[1] * rgb[1] + row[2] * rgb[2]);
++    return Math.max(0, Math.min(255, Math.round(v)));
++  });
++  return `#${out.map((v) => v.toString(16).padStart(2, "0")).join("")}`;
++};
++
++/** stored hex -> hex shown in the color picker */
++export const toDisplayedColor = (color: string, theme: Theme): string =>
++  theme === THEME.DARK ? applyThemeFilterToHex(color) : color;
++
++/** hex typed in the color picker -> hex to store */
++export const fromDisplayedColor = (color: string, theme: Theme): string =>
++  theme === THEME.DARK ? applyThemeFilterToHex(color) : color;
+diff --git a/packages/excalidraw/renderer/renderElement.ts b/packages/excalidraw/renderer/renderElement.ts
+index 55c9a6f..f19d861 100644
+--- a/packages/excalidraw/renderer/renderElement.ts
++++ b/packages/excalidraw/renderer/renderElement.ts
+@@ -71,7 +71,7 @@ import { getLineHeightInPx } from "../element/textMeasurements";
+ // color scheme (it's still not quite there and the colors look slightly
+ // desatured, alas...)
+ export const IMAGE_INVERT_FILTER =
+-  "invert(100%) hue-rotate(180deg) saturate(1.25)";
++  "invert(100%) hue-rotate(180deg)";
+ 
+ const defaultAppState = getDefaultAppState();
+ 

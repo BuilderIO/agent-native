@@ -1,9 +1,9 @@
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import type { CanvasFrameGeometryById } from "@shared/canvas-frames";
 import { getFrameGroupBounds, getRotatedFrameAABB } from "@shared/canvas-math";
 import type { CodeLayerNode, CodeLayerSource } from "@shared/code-layer";
 import { buildCodeLayerProjection } from "@shared/code-layer";
 import type { RefObject } from "react";
-import { toast } from "sonner";
 
 import { trace } from "@/components/design/design-trace";
 import { getInitialFrameGeometry } from "@/components/design/multi-screen/frame-geometry";
@@ -99,7 +99,11 @@ export function toastLayoutMoveRefusal(
 ) {
   const key = REFUSAL_TOASTS[refusal];
   if (!key) return;
-  toast.error(codeLayerPatchMessage(message, t(key), t), { duration: 4000 });
+  toast.add({
+    type: "error",
+    title: codeLayerPatchMessage(message, t(key), t),
+    timeout: 4000,
+  });
 }
 
 export function selectedElementLayerIds(

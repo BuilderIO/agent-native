@@ -8,6 +8,10 @@ import {
   listReviewCommentReactors,
   moveMirroredReviewAnchors,
   queryReviewComments,
+  redactPublicReviewCommentIdentity,
+  sanitizeReviewCommentMetadata,
+  shouldRedactReviewIdentity,
+  type ReviewResourceAccess,
   type ReviewComment,
   type ReviewCommentPosition,
   type ReviewMention,
@@ -24,6 +28,7 @@ import {
   type CommentMention,
 } from "../../shared/comment-mentions.js";
 import type { getDb } from "../db/index.js";
+import { listedCommentAttachments } from "./recording-comment-attachments.js";
 
 export const RECORDING_REVIEW_RESOURCE = "recording";
 export const VIDEO_TIME_ANCHOR = "video-time";
@@ -193,6 +198,7 @@ export interface RecordingCommentRow {
   authorEmail: string;
   authorName: string | null;
   content: string;
+  attachments: ReturnType<typeof listedCommentAttachments>;
   mentions: CommentMention[];
   videoTimestampMs: number;
   emojiReactionsJson: string;
@@ -212,37 +218,68 @@ export function byVideoTime(
   );
 }
 
+type RecordingCommentViewer = Pick<
+  ReviewResourceAccess,
+  "role" | "visibility"
+> & {
+  userEmail?: string | null;
+};
+
+export async function recordingCommentImages(
+  comment: ReviewComment,
+  viewer?: RecordingCommentViewer,
+) {
+  const metadata = await sanitizeReviewCommentMetadata(comment.metadata);
+  if (!Array.isArray(metadata?.attachments)) return [];
+  const redact =
+    !viewer ||
+    shouldRedactReviewIdentity({ userEmail: viewer.userEmail ?? null }, viewer);
+  const images = redact
+    ? redactPublicReviewCommentIdentity({ ...comment, metadata }).metadata
+    : metadata;
+  return listedCommentAttachments(images?.attachments);
+}
+
 export async function toRecordingCommentRows(
   comments: readonly ReviewComment[],
+  viewer?: RecordingCommentViewer,
 ): Promise<RecordingCommentRow[]> {
   const reactors = await listReviewCommentReactors(
     comments.map((comment) => comment.id),
   );
-  return comments
-    .map((comment) => ({
-      id: comment.id,
-      recordingId: comment.resourceId,
-      threadId: comment.threadId,
-      parentId:
-        comment.parentCommentId ??
-        (comment.threadId === comment.id ? null : comment.threadId),
-      authorEmail: comment.authorEmail ?? "",
-      authorName: comment.authorName,
-      content: comment.body,
-      mentions: clipsMentions(comment.mentions),
-      videoTimestampMs: commentVideoTimestampMs(comment.anchor),
-      emojiReactionsJson: JSON.stringify(reactors[comment.id] ?? {}),
-      resolved: comment.status === "resolved",
-      createdAt: comment.createdAt,
-      updatedAt: comment.updatedAt,
-    }))
-    .sort(byVideoTime);
+  const rows = await Promise.all(
+    comments.map(async (comment) => {
+      return {
+        id: comment.id,
+        recordingId: comment.resourceId,
+        threadId: comment.threadId,
+        parentId:
+          comment.parentCommentId ??
+          (comment.threadId === comment.id ? null : comment.threadId),
+        authorEmail: comment.authorEmail ?? "",
+        authorName: comment.authorName,
+        content: comment.body,
+        attachments: await recordingCommentImages(comment, viewer),
+        mentions: clipsMentions(comment.mentions),
+        videoTimestampMs: commentVideoTimestampMs(comment.anchor),
+        emojiReactionsJson: JSON.stringify(reactors[comment.id] ?? {}),
+        resolved: comment.status === "resolved",
+        createdAt: comment.createdAt,
+        updatedAt: comment.updatedAt,
+      };
+    }),
+  );
+  return rows.sort(byVideoTime);
 }
 
 export async function listRecordingComments(
   recordingId: string,
+  viewer?: RecordingCommentViewer,
 ): Promise<RecordingCommentRow[]> {
-  return toRecordingCommentRows(await recordingKitComments(recordingId));
+  return toRecordingCommentRows(
+    await recordingKitComments(recordingId),
+    viewer,
+  );
 }
 
 export function commentClientOperationId(

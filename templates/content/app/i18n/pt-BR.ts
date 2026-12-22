@@ -17,17 +17,48 @@ const database = {
   failedToTurnOnSubItems: "Não foi possível ativar os subitens",
   searchForAParent: "Buscar um item pai",
   removeParent: "Remover item pai",
+  dependencies: "Dependências",
+  dependenciesBlockedByColumnName: "Bloqueado por",
+  dependenciesBlockingColumnName: "Bloqueando",
+  dependencyLoop:
+    "Uma linha não pode ser bloqueada por ela mesma nem por uma linha que ela já bloqueia, diretamente ou por meio de outras linhas.",
+  dependencyRowNotEditable:
+    "Você não pode editar uma dessas linhas, então o “Bloqueado por” dela não pode mudar.",
+  dependencyChanged: "Essas linhas mudaram enquanto salvávamos. Tente de novo.",
+  failedToTurnOnDependencies: "Não foi possível ativar as dependências",
+  turnOffDependenciesQuestion: "Desativar as dependências?",
+  turnOffDependenciesDescription:
+    "Isso exclui as colunas “Bloqueado por” e “Bloqueando” e todos os vínculos nelas. Não dá para desfazer.",
+  turnOff: "Desativar",
+  failedToTurnOffDependencies: "Não foi possível desativar as dependências",
+  searchForABlocker: "Buscar uma linha que bloqueia estas",
+  clearBlockedBy: "Limpar “Bloqueado por”",
   fitToWidth: "Ajustar à largura",
   githubLinkTitle: "Vincular uma pasta do GitHub",
   githubNewCollectionTitle: "Nova coleção a partir de uma pasta do GitHub",
   githubLinkDescription:
-    "Os documentos da pasta aparecem aqui como páginas somente leitura e se atualizam sozinhos quando os arquivos mudam no GitHub.",
+    "Os documentos da pasta aparecem aqui como páginas e se atualizam sozinhos quando os arquivos mudam no GitHub.",
   githubNewCollectionDescription:
-    "O Content cria uma coleção com o nome da pasta. Os documentos da pasta aparecem lá como páginas somente leitura e se atualizam sozinhos quando os arquivos mudam no GitHub.",
+    "O Content cria uma coleção com o nome da pasta. Os documentos da pasta aparecem lá como páginas e se atualizam sozinhos quando os arquivos mudam no GitHub.",
   githubLinkUrlLabel: "Link da pasta do GitHub",
   githubLinkUrlHelp:
     "No GitHub, abra a pasta e copie o endereço do seu navegador.",
   githubLinkCheck: "Verificar pasta",
+  githubModeHeading: "Edição",
+  githubModeViewOnly: "Somente leitura",
+  githubModeViewOnlyHelp:
+    "Para mudar uma página, edite o arquivo dela no GitHub.",
+  githubModeReview: "Revisar antes de enviar as alterações",
+  githubModeReviewHelp:
+    "As páginas são editadas aqui. O bot do GitHub do Content propõe essas edições em um pull request, e cada push é mesclado com elas.",
+  githubModeBotNotInstalled:
+    "Para editar aqui, este repositório precisa do bot do GitHub do Content.",
+  githubModeInstallBot: "Instalar o bot no GitHub",
+  githubModeCheckAgain: "Verificar de novo",
+  githubModeBotSuspended:
+    "O bot do GitHub do Content está suspenso neste repositório. Quem gerencia o repositório pode reativá-lo nas configurações do GitHub.",
+  githubModeBotUnreachable:
+    "Não foi possível verificar o bot do GitHub do Content neste repositório.",
   githubLinkReading: "Lendo a pasta no GitHub…",
   githubConnectChecking: "Verificando sua conexão com o GitHub…",
   githubConnectPrompt:
@@ -181,6 +212,8 @@ const database = {
     "Carregando o conteúdo das páginas: {{done}} de {{total}}",
   sourceEditingGitHub:
     "Você não pode editar estas páginas aqui. Edite no GitHub.",
+  sourceEditingGitHubReview:
+    "Você pode editar estas páginas aqui. Se o bot do GitHub do Content estiver instalado neste repositório, ele propõe essas edições em um pull request. Cada push para o GitHub é mesclado com elas.",
   sourceEditingNotion:
     "Você não pode editar aqui os detalhes do Notion. Edite no Notion.",
   sourceEditingBuilderDetails:
@@ -207,6 +240,8 @@ const database = {
   sourceMatchedOn: "As páginas são combinadas por {{field}}.",
   sourceMatchedOnIgnoringCase:
     "As páginas são combinadas por {{field}}, ignorando maiúsculas.",
+  sourceAmbiguousMatch:
+    "Algumas células estão vazias porque várias linhas de origem correspondem. Verifique se há duplicatas no campo de correspondência.",
   sourceMatchedOnCustom:
     "As páginas são combinadas por {{field}} com uma regra própria.",
   sourceUnlinkKeepsPages:
@@ -829,6 +864,32 @@ const editor = {
   githubSourceReadOnly:
     "Somente visualização. Esta página acompanha um arquivo no GitHub e é atualizada após cada push.",
   githubSourceOpenFile: "Abrir no GitHub",
+  githubSourceReview:
+    "Esta página acompanha um arquivo no GitHub. Se o bot do GitHub do Content estiver instalado no repositório, ele propõe as edições feitas aqui em um pull request. Cada push é mesclado com essas edições.",
+  githubSourceConflict:
+    "Um push para o GitHub mudou algo que também foi editado aqui, então esta página manteve as edições e pulou essa versão do arquivo.",
+  githubSourceUseFile: "Usar a versão do GitHub",
+  githubSourceUseFileConfirmTitle: "Usar a versão do GitHub desta página?",
+  githubSourceUseFileConfirmBody:
+    "O texto, o título e as colunas da página passam a ser os do arquivo. O texto e o título anteriores ficam no histórico; os valores anteriores das colunas, não.",
+  githubSourceTakingFile: "Usando a versão do GitHub…",
+  githubSourceUseFileFailed:
+    "Não foi possível usar a versão do GitHub. Tente de novo.",
+  githubSourceUseFileQueued:
+    "O Content vai usar a versão do GitHub na próxima sincronização, a menos que alguém edite a página antes.",
+  githubSourceTryAgain: "Tentar novamente",
+  githubSourceUseFileHeldAgain:
+    "A página foi editada depois do seu pedido, então o Content manteve essas edições e não usou a versão do GitHub.",
+  githubSourceReviewSends:
+    "Esta página acompanha um arquivo no GitHub. As edições feitas aqui vão para um pull request, e cada push é mesclado com elas.",
+  githubWriteBackInPullRequest: "No PR #{{number}}",
+  githubWriteBackWaiting: "Novas edições aguardando",
+  githubWriteBackWaitingReason:
+    "As novas edições desta página estão aguardando envio ao GitHub.",
+  githubWriteBackRefused: "Novas edições não enviadas",
+  githubWriteBackRefusedReason:
+    "As novas edições desta página não podem ser enviadas ao GitHub.",
+  githubWriteBackLine: "Veja a linha {{line}} do arquivo.",
   syncedPageBuilder: "Esta página vem do modelo {{name}} no Builder.",
   syncedPageBuilderReadOnly:
     "As edições feitas aqui não são enviadas ao Builder.",
@@ -1040,6 +1101,8 @@ const editor = {
     imageAdded: "Imagem adicionada",
     imagesAdded: "Imagens adicionadas",
     imageBroken: "Não foi possível carregar a imagem",
+    audioBroken: "Não foi possível carregar o áudio",
+    videoBroken: "Não foi possível carregar o vídeo",
     imageCopied: "Imagem copiada.",
     imageDownloadStarted: "O download da imagem foi iniciado.",
     imageLinkHint: "Funciona com qualquer imagem da web",
@@ -1567,10 +1630,12 @@ const rawLiterals = {
   publicDocument: {
     chat: "Chat",
     freeAndOpenSource: "Gratuito e de código aberto no GitHub",
+    openToRead: "Abra esta página no Content para lê-la.",
     pagePath: "Caminho da página",
     privateDescription:
       "Peça ao proprietário para compartilhá-lo com sua conta ou espaço de trabalho antes de abrir este link.",
     privateTitle: "Este documento é privado",
+    restInContent: "Este é o começo da página. O restante está no Content.",
     signIn: "Entrar",
     signUp: "Criar conta",
     signUpFree: "Crie sua conta grátis",
@@ -1632,6 +1697,14 @@ const comments = {
   suggestionRemoveText: "Remover “{{text}}”",
   suggestionAddParagraph: "Adicionar parágrafo “{{text}}”",
   suggestionRemoveParagraph: "Remover parágrafo “{{text}}”",
+  suggestionFormat: "Formatar “{{text}}”: {{formats}}",
+  suggestionRemoveFormat: "Remover formatação de “{{text}}”: {{formats}}",
+  suggestionAddLineBreak: "Adicionar quebra de linha depois de “{{text}}”",
+  suggestionRemoveLineBreak: "Remover a quebra de linha depois de “{{text}}”",
+  suggestionAddParagraphBreak:
+    "Adicionar quebra de parágrafo depois de “{{text}}”",
+  suggestionRemoveParagraphBreak:
+    "Remover a quebra de parágrafo depois de “{{text}}”",
   suggestionDetails: "Detalhes da sugestão",
   proposalEditCount_one: "{{count}} edição",
   proposalEditCount_many: "{{count}} edições",
@@ -1744,6 +1817,14 @@ const exactEnglish = {
     suggestionRejectFailed: "Não foi possível rejeitar a sugestão",
     proposalAcceptFailed: "Não foi possível aceitar as sugestões",
     proposalRejectFailed: "Não foi possível rejeitar as sugestões",
+    suggestionUndoAcceptFailed:
+      "Não foi possível desfazer a aceitação desta sugestão",
+    suggestionUndoAcceptEdited:
+      "O texto foi editado depois que você a aceitou, então ela continua aceita. Edite o texto de volta você mesmo.",
+    suggestionUndoAcceptDecidedAgain:
+      "Ela foi reaberta ou aceita de novo desde então, por isso continua como está.",
+    suggestionRedoAcceptChanged:
+      "Ela mudou depois que a aceitação foi desfeita, por isso continua como está.",
     suggestionDecisionReverted:
       "Ela voltou a ficar pendente. Tudo o que você digitou depois foi mantido.",
     proposalDecisionReverted:
@@ -2123,6 +2204,12 @@ const overrides = {
     labSubItems: "Subitens",
     labSubItemsDescription:
       "Aninha as linhas de uma coleção sob uma linha pai nas visualizações de Tabela e Lista e mostra os subitens de cada linha na página dela.",
+    labDependencies: "Dependências",
+    labDependenciesDescription:
+      "Dá a uma coleção as colunas “Bloqueado por” e “Bloqueando”, para que uma linha possa dizer por quais linhas ela espera.",
+    labSaveCheck: "Verificação do salvamento",
+    labSaveCheckDescription:
+      "Compara o que o Content salva enquanto você escreve com o que a nova forma de salvar salvaria. Suas páginas são salvas normalmente, e os resultados nunca incluem o que você escreve.",
     labSlashAdvancedCode: "Blocos de código avançados",
     labSlashAdvancedCodeDescription:
       "Adiciona blocos de código e abas de código ao menu de comandos.",
@@ -2297,6 +2384,7 @@ const overrides = {
     t3NewThread: "Nova conversa",
     t3PickedThread: "Conversa escolhida",
     t3LastAnsweredHere: "Respondeu por último nesta página",
+    t3AnsweringThisDiscussion: "Respondendo nesta discussão",
     t3OtherThreads: "Conversas recentes",
     t3NoThreads: "Nenhuma conversa corresponde.",
     t3ThreadsLoadFailed:

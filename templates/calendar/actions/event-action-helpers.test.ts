@@ -188,6 +188,20 @@ describe("buildStatusEventFields", () => {
       eventType: "outOfOffice",
       transparency: "opaque",
       outOfOfficeProperties: {
+        autoDeclineMode: "declineNone",
+        declineMessage: undefined,
+      },
+    });
+  });
+
+  it("preserves an explicit decline-all mode and its default message", () => {
+    expect(
+      buildStatusEventFields({
+        eventType: "outOfOffice",
+        autoDeclineMode: "declineAllConflictingInvitations",
+      }),
+    ).toMatchObject({
+      outOfOfficeProperties: {
         autoDeclineMode: "declineAllConflictingInvitations",
         declineMessage: "Declined because I am out of office",
       },

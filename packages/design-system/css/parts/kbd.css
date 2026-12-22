@@ -84,4 +84,50 @@
     outline: var(--focus-ring-width) solid var(--line-focus);
     outline-offset: var(--focus-ring-offset);
   }
+
+  /* ---- list: a name with its shortcut, one row each ---- */
+
+  .kbd-list {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .kbd-list-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    box-sizing: border-box;
+    min-block-size: var(--control-height-4);
+    font-size: var(--control-font-size);
+    line-height: var(--control-line-height);
+    color: var(--fg-default);
+  }
+
+  .kbd-list-label {
+    min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* Alternatives for one action: "A or B", the connector muted. */
+  .kbd-list-keys {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: var(--space-1);
+    white-space: nowrap;
+  }
+
+  .kbd-list-or {
+    color: var(--fg-muted);
+  }
+
+  .kbd-list-keys > .kbd {
+    font-size: 1em;
+  }
 }
