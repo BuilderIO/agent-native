@@ -63,7 +63,7 @@ function placeReached(ids: string[]) {
 }
 
 /** How many icons the pile shows, and how far apart they sit. */
-const pile = { most: 3, step: 11 };
+const pile = { most: 3, step: 12 };
 
 /**
  * A small pile of the page's app icons. While one app is being read, only its
@@ -75,7 +75,7 @@ function AppIcons({ apps, reading }: { apps: ListedApp[]; reading: number }) {
   const middle = ((pile.most - 1) * pile.step) / 2;
   const first = middle - ((shown - 1) * pile.step) / 2;
   return (
-    <span aria-hidden className="relative h-5 w-10 shrink-0">
+    <span aria-hidden className="relative h-5 w-[42px] shrink-0">
       {apps.map(({ name, icon }, i) => {
         const alone = reading >= 0;
         const visible = alone ? i === reading : i < shown;
@@ -85,7 +85,7 @@ function AppIcons({ apps, reading }: { apps: ListedApp[]; reading: number }) {
         return (
           <span
             key={name}
-            className="absolute top-px left-0 rounded-[22%] bg-[var(--b-bg-page)] ring-2 ring-[var(--b-bg-page)] transition-[transform,opacity] delay-75 duration-200 ease-out motion-reduce:transition-none [&>img]:size-[18px]!"
+            className="absolute top-px left-0 rounded-[22%] bg-[var(--b-bg-page)] ring-1 ring-[var(--b-bg-page)] transition-[transform,opacity] delay-75 duration-200 ease-out motion-reduce:transition-none [&>img]:size-[18px]!"
             style={{
               transform: `translate(${x}px, ${y}px)`,
               opacity: visible ? 1 : 0,
