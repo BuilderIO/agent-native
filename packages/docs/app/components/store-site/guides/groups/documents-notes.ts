@@ -13,6 +13,7 @@ import { appflowy } from "../apps/appflowy";
 import { deckcraft } from "../apps/deckcraft";
 import { memos } from "../apps/memos";
 import { notecraft } from "../apps/notecraft";
+import { onlyoffice } from "../apps/onlyoffice";
 import { openslide } from "../apps/openslide";
 import { pdfcraft } from "../apps/pdfcraft";
 import { posthog } from "../apps/posthog";
@@ -64,6 +65,7 @@ export const documentsNotes: GuideGroup = {
     superProductivity,
     stackedit,
     deckcraft,
+    onlyoffice,
     openslide,
     pdfcraft,
     posthog,

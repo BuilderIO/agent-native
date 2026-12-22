@@ -104,7 +104,8 @@ it.each(reviews)(
       "reports",
       "development",
       "customization",
-      "mods",
+      // oracle-change: Mods are for apps in the Store.
+      ...(listed ? ["mods"] : []),
       "recommendation",
       "questions",
       "related-guides",
@@ -126,18 +127,27 @@ it.each(reviews)(
       .split('id="customization"')[1]
       ?.split("</section>")[0];
     assert.isDefined(customization);
-    expect(customization.match(/href="#mods"/g)).toHaveLength(1);
-    expect(customization).toContain(
-      `aria-label="Customize with mods · ${review.name}"`,
+    // oracle-change: Mods are for apps in the Store, so other reviews never mention them.
+    expect(customization.match(/href="#mods"/g) ?? []).toHaveLength(
+      listed ? 1 : 0,
     );
+    expect(
+      customization.includes(
+        `aria-label="Customize with mods · ${review.name}"`,
+      ),
+    ).toBe(listed);
     const mods = html.split('id="mods"')[1]?.split("</section>")[0];
     // The app’s icon is on the picture, not beside the mod’s name.
-    assert.isDefined(mods);
-    for (const title of mods.split("<h3").slice(1))
+    expect(Boolean(mods)).toBe(listed);
+    for (const title of mods?.split("<h3").slice(1) ?? [])
       expect(title.split("</h3>")[0]).not.toContain("src=");
-    expect(mods).toContain(`href="/apps/mods/?app=${review.id}"`);
+    expect(mods?.includes(`href="/apps/mods/?app=${review.id}"`) ?? false).toBe(
+      listed,
+    );
     // oracle-change: The review explains mods in its own words.
-    expect(html).toContain("Mods change how an app looks or works.");
+    expect(html.includes("Mods change how an app looks or works.")).toBe(
+      listed,
+    );
     const md = buildReviewPages(guideScore, siteUrl).find(
       (r) => r.path === review.path,
     )?.markdown;
@@ -149,8 +159,9 @@ it.each(reviews)(
       .replace(/<[^>]+>/g, "")
       .replaceAll("&#x27;", "'")
       .replaceAll("&quot;", '"')
-      // oracle-change: A WordCraft quote contains “>”, which the page escapes.
+      // oracle-change: WordCraft's quote has arrows in it, which the page escapes.
       .replaceAll("&gt;", ">")
+      .replaceAll("&lt;", "<")
       .replaceAll("&amp;", "&");
     const words = verdict
       ? [verdict.intro, ...verdict.good, ...verdict.bad]
