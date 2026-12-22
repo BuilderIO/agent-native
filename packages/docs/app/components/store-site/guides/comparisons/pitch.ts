@@ -152,8 +152,8 @@ export const pitch: GuideData = {
     },
     {
       name: "Open Slide",
-      love: "Developers praise **Open Slide’s PDF export** and the idea behind it. Praise is thin so far, and it comes with bug reports attached.",
-      miss: "People report **animations lost on the way to PowerPoint**, and tables that are hard to edit there. Every report comes from Open Slide’s public issue list, where people go when something breaks.",
+      love: "Developers praise **Open Slide’s PDF export** and the idea behind it.",
+      miss: "People report **animations lost on the way to PowerPoint**, and tables that are hard to edit there. The reports we read come from Open Slide’s public issue list, where people go when something breaks.",
       quotes: [
         {
           text: "Hello, thanks for this great slide framework.",

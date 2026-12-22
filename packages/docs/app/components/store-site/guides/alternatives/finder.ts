@@ -53,6 +53,78 @@ export const finderAlternatives: AlternativesGuide = {
         height: 344,
       },
     ],
+    review: {
+      intro:
+        "Finder is the window you get when you click the smiling face in the Dock. It’s calm, it’s everywhere on your Mac, and it does most things once you know the trick. Learning the tricks is the hard part, because some only appear while you hold down the Option key.",
+      good: [
+        "**You can look without opening.** Press Space on a photo, a PDF or a video, and it appears in front of you. Press it again and it’s gone.",
+        "**Columns show you how you got there.** Each folder opens to the right of the last one, so you never lose your place in a deep project.",
+        "**It behaves like the rest of your Mac.** The shortcuts you know from other apps work here too, and AirDrop, iCloud and color tags are built in.",
+      ],
+      bad: [
+        "**Search can miss what you know is there.** One Mac user of more than 15 years says finding a file still seems to need magic words.",
+        "**Simple things hide.** One longtime Mac user is still waiting to right-click a folder and make a new one inside it. Moving a file by keyboard means copying it, then pressing Option-Command-V.",
+        "**Moving things around means juggling.** Seeing two folders side by side takes two windows, and you line them up yourself.",
+      ],
+      quotes: [
+        {
+          kind: "good",
+          text: "On the other hand Finder does have Miller columns, which to me is the best way to manage and explore files.",
+          source: "Hacker News, 2025",
+          url: "https://news.ycombinator.com/item?id=46040004",
+        },
+        {
+          kind: "good",
+          text: "Whenever I have to sort through a lot of files on Linux or Windows, I get a better experience by exporting a SMB share and sorting on a Mac.",
+          source: "Hacker News, 2026",
+          url: "https://news.ycombinator.com/item?id=49602708",
+        },
+        {
+          kind: "bad",
+          text: "I’ve been a Mac user for more than 15 years, but searching for a file using Finder still is something that seems to require some magic incantations.",
+          source: "Bluesky, 2026",
+          url: "https://bsky.app/profile/peterfriese.dev/post/3mey6khgzxk2i",
+        },
+        {
+          kind: "bad",
+          text: "Until the day when I can right-click on a folder and create a folder inside that folder, I'll consider the Finder inferior to the Windows 98 explorer.",
+          source: "Hacker News, 2025",
+          url: "https://news.ycombinator.com/item?id=45260959",
+        },
+      ],
+      questions: [
+        {
+          q: "Can Finder search only the folder you’re in?",
+          a: "Yes. Open Finder’s settings, choose Advanced, and change what happens when you search to the current folder. From then on it starts there, not with your whole Mac.",
+          sources: [
+            [
+              "Apple on Finder settings",
+              "https://support.apple.com/guide/mac-help/change-finder-settings-on-mac-mchlp2803/mac",
+            ],
+          ],
+        },
+        {
+          q: "Can Finder show where a file is?",
+          a: "Yes. Press Option-Command-P and a path appears along the bottom of the window, from your disk down to the folder you’re in.",
+          sources: [
+            [
+              "Apple’s list of Mac shortcuts",
+              "https://support.apple.com/102650",
+            ],
+          ],
+        },
+        {
+          q: "Can Finder merge two folders with the same name?",
+          a: "Yes, but it’s easy to miss. Hold Option while you drag one folder to where the other one is, and choose Merge. If you don’t see Merge, stop, because Replace overwrites the folder that’s already there with the one you dragged.",
+          sources: [
+            [
+              "Apple on organizing files in folders",
+              "https://support.apple.com/guide/mac-help/mh26885/mac",
+            ],
+          ],
+        },
+      ],
+    },
   },
   apps: {
     rustyfiles: {
@@ -88,6 +160,66 @@ export const finderAlternatives: AlternativesGuide = {
           caption: "RustyFiles, the same NASA photographs",
         },
       ],
+      review: {
+        intro:
+          "RustyFiles is for the days when Finder feels like working through a keyhole. Two folders sit next to each other, files go from one to the other, and a ZIP opens as if it were just another folder. It’s also only weeks old on the Mac, and now and then you can tell.",
+        good: [
+          "**A big sorting job stays in one window.** Keep the messy folder on one side and the tidy one on the other, and drag across.",
+          "**You see new names before they’re real.** Rename a whole batch and you can read the full list first, with any clashes in red.",
+          "**It shows where your space went.** The biggest folders come first, and you can keep opening them until you find the culprit.",
+        ],
+        bad: [
+          "**It can leave files out without a word.** On a Mac, the ZIPs it makes skip linked files, and programs inside may not run afterward. Use Finder to zip anything you’re handing over.",
+          "**The Mac version is a first beta.** One person couldn’t drag files at all on their Mac, and another couldn’t in the tile view, though dragging worked on ours.",
+          "**Your fingers have to relearn a key.** Return opens a file here. In Finder it renames one.",
+        ],
+        quotes: [
+          {
+            kind: "good",
+            text: "I didn’t expect to get excited about a file manager, but I absolutely love rustyfiles!",
+            source: "Bluesky, 2026",
+            url: "https://bsky.app/profile/musicvano.bsky.social/post/3n44fwbylo22h",
+          },
+          {
+            kind: "bad",
+            text: "On the light theme with the default glass material I genuinely cannot tell which file is selected.",
+            source: "GitHub, 2026",
+            url: "https://github.com/gelenmedya/rustyfiles/issues/4830",
+          },
+          {
+            kind: "bad",
+            text: "Try to copy(move) a file(bunch of files) to an folder(folder in different tab, folder in finder) via drag'n'drop and it didn't work at all.",
+            source: "GitHub, 2026",
+            url: "https://github.com/gelenmedya/rustyfiles/issues/4706",
+          },
+        ],
+        questions: [
+          {
+            q: "Does RustyFiles update itself?",
+            a: "It depends on where you got it. The version from its own site does. The one from our Store doesn’t check for updates by itself, so look in the Store for a newer one.",
+            sources: [
+              [
+                "RustyFiles’s own guide",
+                "https://github.com/gelenmedya/rustyfiles#readme",
+              ],
+              [
+                "Our notes on the Store version",
+                "https://github.com/BuilderIO/agent-native/tree/main/mods/rustyfiles",
+              ],
+            ],
+          },
+          {
+            q: "Can you undo a batch rename?",
+            a: "Yes. One undo puts all the old names back. It works on one folder at a time, and it won’t start while two files would end up with the same name.",
+            sources: [
+              [
+                "The rename code",
+                "https://github.com/gelenmedya/rustyfiles/blob/v1.3.3/macos/Sources/RustyFiles/BulkRename.swift",
+              ],
+            ],
+          },
+        ],
+      },
     },
   },
 };

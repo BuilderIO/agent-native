@@ -41,7 +41,14 @@ import { isModNameMatch, matchesSearch, useModSearch } from "./store-search";
 import { highlightMod } from "./store-section-nav";
 import { useModShelf, useModShelves } from "./store-shelf";
 import { useStorePath } from "./store-site-flag";
-import { AppIcon, FeatureCard, promoGrid, rowGrid, Shelf } from "./store-tiles";
+import {
+  AppIcon,
+  CornerBadge,
+  FeatureCard,
+  promoGrid,
+  rowGrid,
+  Shelf,
+} from "./store-tiles";
 
 const t3 = apps.find((app) => app.id === "t3");
 
@@ -642,18 +649,22 @@ export function ReviewMods({ appId }: { appId: string }) {
             id={"mod-" + mod.id}
             className="grid min-w-0 scroll-mt-32 items-center gap-4 sm:grid-cols-2 sm:gap-6"
           >
-            <img
-              loading="lazy"
-              decoding="async"
-              width={570}
-              height={400}
-              src={modImage(mod) ?? modIcon(mod)}
-              alt=""
-              className="aspect-[285/200] w-full rounded-[10px] border border-solid border-[var(--b-border-default)] object-cover object-left-top"
-            />
+            <div className="relative">
+              <img
+                loading="lazy"
+                decoding="async"
+                width={570}
+                height={400}
+                src={modImage(mod) ?? modIcon(mod)}
+                alt=""
+                className="aspect-[285/200] w-full rounded-[10px] border border-solid border-[var(--b-border-default)] object-cover object-left-top"
+              />
+              <CornerBadge>
+                <AppBadge app={mod.app} size={36} />
+              </CornerBadge>
+            </div>
             <div className="min-w-0">
-              <h3 className="m-0 flex items-center gap-2 text-[17px] font-medium">
-                <AppBadge app={mod.app} size={20} />
+              <h3 className="m-0 text-[17px] font-medium">
                 {copy.name(mod.id)}
               </h3>
               <p className="mt-2 mb-3.5 text-[15px] leading-normal text-[var(--b-text-secondary)]">

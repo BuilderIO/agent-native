@@ -304,4 +304,20 @@ export const syncthing: AppGuide = {
       ],
     },
   ],
+  verdict: {
+    intro:
+      "Syncthing keeps the same folder on all the computers you choose, with no subscription and no account. The first hour takes patience. After that you’ll rarely think about it, as long as one of your devices stays on.",
+    good: [
+      "**You carry on working as you do now.** It’s a normal folder in Finder or File Explorer, and your files stay ordinary files. If you’re leaving Dropbox, there’s nothing to convert. On a Mac, Syncthing can sit in the menu bar and start when you log in.",
+      "**No company stores your files.** They’re encrypted on the way from one device to another, and each device has to approve the other first. It’s free, with no storage limit beyond the size of your own drives.",
+      "**A closed laptop catches up.** The changes you missed arrive when you open it, as long as another device that has them is on. If the same file changed in two places in the meantime, Syncthing keeps both versions. It doesn’t tell you, though, so you have to spot the extra file and combine them yourself.",
+      "**You can protect the other copies from a slip.** Set a folder to receive only on your office computer, and nothing changed in that copy reaches anyone else. It still takes edits and deletions from the others, so don’t treat it as an archive.",
+    ],
+    bad: [
+      "**A change waits if no other device is awake.** With two computers that both sleep, it moves only when they’re on at the same time. Leave one on, or add a third that never sleeps, and most of the waiting goes away. If you’d have to buy one, count that cost. Dropbox’s servers do this job for you.",
+      "**You can’t send anyone a link.** A folder only goes to devices you’ve paired. There’s no website with your files on it either, so you can’t reach them from a borrowed computer.",
+      "**It won’t save you from mistakes until you ask it to.** Delete a file on one computer and it soon goes from the others. Turn on file versioning for each folder, on every device, and the other devices keep a copy you can restore. You still need a separate backup, and Syncthing’s makers say so too.",
+      "**Setup leans on you, and phones lean on other people.** Every device has a long ID, and both sides must accept each other. Windows has no official installer. The Android and iPhone apps come from other developers, and iPhones limit what they do in the background. We didn’t try the phone apps.",
+    ],
+  },
 };

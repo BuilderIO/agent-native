@@ -13,6 +13,7 @@ import { StoreAlternatives } from "./store-alternatives";
 import { AppReview } from "./store-app-review";
 import { development } from "./store-development";
 import { GradeLink } from "./store-grade-preview";
+import { QuestionColumns } from "./store-question-columns";
 
 const quote = (kind: ReviewQuote["kind"], text: string): ReviewQuote => ({
   kind,
@@ -166,4 +167,23 @@ it("opens a grade panel on the first tap and follows the link on the second", ()
   tap();
   fireEvent.keyDown(document, { key: "Escape" });
   expect(link.getAttribute("aria-expanded")).toBe("false");
+});
+
+it.each([
+  [1, [1]],
+  [2, [1, 1]],
+  [3, [2, 1]],
+  [4, [2, 2]],
+])("keeps the order of %i questions in columns", (count, columns) => {
+  const items = Array.from({ length: count }, (_, i) => (
+    <details key={i}>{i}</details>
+  ));
+  const { container } = render(<QuestionColumns items={items} className="" />);
+  const stacks = new Set(
+    [...container.querySelectorAll("details")].map(
+      (item) => item.parentElement,
+    ),
+  );
+  expect([...stacks].map((stack) => stack?.children.length)).toEqual(columns);
+  expect(container.textContent).toBe("0123".slice(0, count));
 });
