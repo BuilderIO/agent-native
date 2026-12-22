@@ -252,10 +252,8 @@ const reports: Partial<Record<string, Report>> = {
         name: "openDAW",
         period: "2025–2026",
         sources: [
-          {
-            label: "GitHub",
-            counts: [0, 1, 21],
-          },
+          { label: "GitHub", counts: [0, 1, 21] },
+          { label: "KVR Audio Forum", counts: [0, 1, 0] },
         ],
         takeaway:
           "One Linux user enjoyed **arranging sample loops**. GitHub issues overrepresent breakage, with recurring reports of **audio dropouts**, monitoring going silent and instrument settings or timing changing when projects are exported or reopened.",
@@ -263,12 +261,10 @@ const reports: Partial<Record<string, Report>> = {
       },
       {
         name: "Helio",
-        period: "2024–2026",
+        period: "2017–2026",
         sources: [
-          {
-            label: "GitHub",
-            counts: [0, 3, 21],
-          },
+          { label: "GitHub", counts: [0, 3, 21] },
+          { label: "Hacker News", counts: [0, 1, 1] },
         ],
         takeaway:
           "Users appreciate **note-editing shortcuts** but want finer control over selection, rests and triplets. GitHub issues overrepresent failures, with recurring reports of **plugin scans** stalling, overlooking SoundFonts or needing to run again after restart.",
@@ -1437,16 +1433,16 @@ const reports: Partial<Record<string, Report>> = {
     feedback: [
       {
         name: "Adobe Audition",
-        period: "2008–2026",
+        period: "2006–2026",
         sources: [
-          {
-            label: "Creative COW",
-            counts: [0, 1, 13],
-          },
-          {
-            label: "Hacker News",
-            counts: [12, 5, 3],
-          },
+          { label: "Creative COW", counts: [0, 1, 13] },
+          { label: "Hacker News", counts: [12, 5, 3] },
+          { label: "Personal blog", counts: [1, 0, 0] },
+          { label: "DV Info Net", counts: [2, 0, 0] },
+          { label: "Sound on Sound", counts: [0, 2, 1] },
+          { label: "The Gear Page", counts: [1, 1, 0] },
+          { label: "Straight Dope", counts: [2, 1, 0] },
+          { label: "HomeRecording.com", counts: [0, 1, 0] },
         ],
         takeaway:
           "Editors used **multitrack controls** to clean up speech and keep music on the beat. One musician built a vocal line by moving individual syllables, a painstaking job in an older version of Audition. Others had trouble separating voices or playing exported audio.",
@@ -3555,7 +3551,7 @@ const reports: Partial<Record<string, Report>> = {
           name: "Combined inbox",
           id: "combined-inbox",
           values: ["verified", "verified"],
-          note: "Gmail’s mobile app offers All inboxes. Agent-Native Mail combines multiple Gmail accounts in its desktop inbox.",
+          note: "Gmail’s mobile app offers All inboxes. The open-source Mail template combines multiple Gmail accounts in one inbox.",
           sources: [
             "https://support.google.com/mail/answer/6078445?hl=en",
             "https://github.com/BuilderIO/agent-native/tree/main/templates/mail#features",
@@ -3615,28 +3611,11 @@ const reports: Partial<Record<string, Report>> = {
     },
     trial: {
       summary:
-        "We gave Agent-Native Mail three messages from the same sender across two simulated inboxes. It returned **two conversations** and kept the unread message with the right account. If an invitation shows only a first name, expand the header to check both addresses.",
+        "We gave the open-source Mail template three messages from the same sender across two simulated inboxes. It returned **two conversations** and kept the unread message with the right account. If an invitation shows only a first name, expand the header to check both addresses.",
       method:
         "December 19–20, 2026 · We tested the search action with simulated mailbox responses and checked a sample invitation in the reader separately. No live Gmail accounts were connected.",
       source: "comms/mail-search.md",
-      runs: [
-        {
-          app: "Agent-Native Mail · reader component",
-          tasks: [
-            {
-              task: "Expand invitation details on Dec 20",
-              ms: [61.921, 62.438, 51.468, 66.116, 62.201, 61.281],
-            },
-            {
-              task: "Reveal sender and recipient on Dec 19",
-              ms: [
-                71.66491700000006, 77.42620799999986, 85.82458299999962,
-                51.48924999999963, 58.499665999999706,
-              ],
-            },
-          ],
-        },
-      ],
+      runs: [],
       images: [
         {
           app: "Agent-Native Mail",
@@ -3716,7 +3695,7 @@ const reports: Partial<Record<string, Report>> = {
           name: "Co-hosts",
           id: "co-hosts",
           values: ["verified", "verified"],
-          note: "Agent-Native Calendar checks a required co-host’s busy times. For both sets of working hours to apply, add each other to your calendar views and save your hours. In Google, include the co-host’s calendar in conflict checks.",
+          note: "The Calendar template checks a required co-host’s busy times. For both sets of working hours to apply, add each other to your calendar views and save your hours. In Google, include the co-host’s calendar in conflict checks.",
           sources: [
             "https://support.google.com/calendar/answer/16287054?hl=en",
             "https://github.com/BuilderIO/agent-native/blob/6283471f7acc1e9df827384fc233993a8a7dc1fc/templates/calendar/server/lib/booking-host-availability.ts#L57-L105",
@@ -3736,7 +3715,7 @@ const reports: Partial<Record<string, Report>> = {
           name: "Calendar subscriptions",
           id: "calendar-subscriptions",
           values: ["verified", "verified"],
-          note: "Agent-Native Calendar shows subscribed ICS events as read-only. A subscription alone won’t block bookings. To reserve the time, mark it Busy on your connected primary Google calendar.",
+          note: "The Calendar template shows subscribed ICS events as read-only. A subscription alone won’t block bookings. To reserve the time, mark it Busy on your connected primary Google calendar.",
           sources: [
             "https://support.google.com/calendar/answer/37100?hl=en",
             "https://github.com/BuilderIO/agent-native/blob/c1660ce0f86150cbca547f63f038046b572691e9/templates/calendar/server/handlers/bookings.ts#L709-L906",
@@ -3745,71 +3724,12 @@ const reports: Partial<Record<string, Report>> = {
       ],
     },
     trial: {
-      scope:
-        "We compared Google’s public calendar embed with an Agent-Native Calendar month view seeded with the same nine U.S. holidays. Six pairs passed for each task.",
-      metric: "Calendar navigation speed",
       summary:
-        "Agent-Native Calendar found **two, four, then two** shared half-hour starts on March 8, 15 and 29, 2027. Los Angeles and London change their clocks on different Sundays.",
+        "The open-source Calendar template found **two, four, then two** shared half-hour starts on March 8, 15 and 29, 2027. Los Angeles and London change their clocks on different Sundays.",
       method:
         "December 20, 2026 · We checked the scheduling code offline with two hosts and simulated calendars. On March 15, one meeting and ten minutes of padding on each side left one opening. We didn’t publish a booking page or test Google’s live scheduler.",
       source: "comms/meeting-times.md",
-      runs: [
-        {
-          app: "Google Calendar",
-          tasks: [
-            {
-              task: "Go to December and back",
-              ms: [588.974, 107.188, 118.823, 108.004, 108.477, 103.742],
-              attempts: 11,
-            },
-            {
-              task: "Open and close Thanksgiving Day",
-              ms: [1133.402, 1125.371, 1129.749, 1123.406, 1131.375, 1129.685],
-              attempts: 9,
-            },
-          ],
-        },
-        {
-          app: "Agent-Native Calendar",
-          tasks: [
-            {
-              task: "Go to December and back",
-              ms: [183.859, 171.4, 182.11, 179.091, 173.395, 186.094],
-              attempts: 11,
-            },
-            {
-              task: "Open and close Thanksgiving Day",
-              ms: [193.521, 190.199, 180.424, 192.17, 198.725, 184.265],
-              attempts: 9,
-            },
-          ],
-        },
-        {
-          app: "Agent-Native Calendar · search component",
-          tasks: [
-            {
-              task: "Search for design on Dec 20",
-              ms: [351.61, 341.89, 348.021, 350.191, 350.744, 344.293],
-            },
-            {
-              task: "Find the design review on Dec 19",
-              ms: [
-                367.0241670000005, 329.7138330000007, 334.5383329999995,
-                328.98145899999963, 336.68316699999923,
-              ],
-            },
-          ],
-        },
-        {
-          app: "Agent-Native Calendar · week view component",
-          tasks: [
-            {
-              task: "Open event details in the week view",
-              ms: [108.107, 88.642, 87.028, 87.86, 106.658, 73.122],
-            },
-          ],
-        },
-      ],
+      runs: [],
       images: [
         {
           app: "Agent-Native Calendar",
@@ -5197,58 +5117,12 @@ const reports: Partial<Record<string, Report>> = {
       ],
     },
     trial: {
-      metric: "Video playback speed",
-      scope:
-        "Both players streamed the same one-minute video. **Loom reached the 30-second mark sooner in all six pairs.** The playback start times overlapped.",
       summary:
-        "Clips kept **both captions and all four timestamps** when we supplied matching SRT and WebVTT files. When the captions overlapped, the first ended as soon as the second began.",
+        "The Clips template kept **both captions and all four timestamps** when we supplied matching SRT and WebVTT files. When the captions overlapped, the first ended as soon as the second began.",
       method:
         "December 19–20, 2026 · Eight offline checks covered the Clips import parser with a four-second video duration. In a separate export check, all ten SRT downloads matched our five-caption file byte for byte. We supplied the text and didn’t test speech recognition.",
       source: "comms/caption-import.md",
-      runs: [
-        {
-          app: "Loom",
-          tasks: [
-            {
-              task: "Start playback",
-              ms: [257.18, 218.3, 212.29, 229.34, 230.82, 257.75],
-              attempts: 8,
-            },
-            {
-              task: "Seek to 30 seconds",
-              ms: [236.24, 173.9, 192.21, 192.24, 159.31, 158.87],
-              attempts: 8,
-            },
-          ],
-        },
-        {
-          app: "Agent-Native Clips",
-          tasks: [
-            {
-              task: "Start playback",
-              ms: [213.51, 229.34, 229.62, 211.83, 230.68, 212.42],
-              attempts: 8,
-            },
-            {
-              task: "Seek to 30 seconds",
-              ms: [309.07, 223.13, 224.61, 198.4, 191.28, 190.16],
-              attempts: 8,
-            },
-          ],
-        },
-        {
-          app: "Agent-Native Clips · transcript component",
-          tasks: [
-            {
-              task: "Download and read captions",
-              ms: [
-                74.66012499999943, 25.142040999999153, 26.137040999999954,
-                27.952499999999418, 36.593666999999186,
-              ],
-            },
-          ],
-        },
-      ],
+      runs: [],
       images: [
         {
           app: "Agent-Native Clips",
@@ -6420,23 +6294,9 @@ const reports: Partial<Record<string, Report>> = {
       summary:
         "MailCraft **opened the message and found it by subject** in all six runs. We couldn’t run the same tasks in Outlook.",
       method:
-        "December 20, 2026 · In MailCraft 0.17.1 we checked the displayed message and the single matching subject among 13 offline examples. The screenshots show a separate check of the roadmap message.",
+        "December 20, 2026 · We checked the message body and the single matching subject among 13 offline examples in the MailCraft 0.17.1 web demo. The screenshots show a separate check of the roadmap message.",
       source: "comms/README.md",
-      runs: [
-        {
-          app: "MailCraft",
-          tasks: [
-            {
-              task: "Open a sample message",
-              ms: [14.8, 19.2, 17.6, 12.1, 12.5, 13],
-            },
-            {
-              task: "Search by subject",
-              ms: [155, 148, 143.7, 148.9, 150.9, 148.9],
-            },
-          ],
-        },
-      ],
+      runs: [],
       images: [
         {
           app: "MailCraft",
@@ -7899,7 +7759,7 @@ const reports: Partial<Record<string, Report>> = {
           name: "Gmail accounts",
           id: "gmail-accounts",
           values: ["verified", "verified"],
-          note: "Both connect to multiple Gmail accounts. Agent-Native Mail brings those inboxes into one view.",
+          note: "Both connect to multiple Gmail accounts. The open-source Mail template brings those inboxes into one view.",
           sources: [
             "https://help.superhuman.com/hc/en-us/articles/46005777934733-Managing-Accounts",
             "https://github.com/BuilderIO/agent-native/tree/main/templates/mail#features",
@@ -7919,7 +7779,7 @@ const reports: Partial<Record<string, Report>> = {
           name: "Custom inbox splits",
           id: "custom-inbox-splits",
           values: ["verified", "verified"],
-          note: "Superhuman turns a search into a separate inbox. In Mail, turn on Split inbox into tabs. One conversation can match more than one tab, so adding the counts can overstate the size of your inbox.",
+          note: "Superhuman turns a search into a separate inbox. In the Mail template, turn on Split inbox into tabs. One conversation can match more than one tab, so adding the counts can overstate the size of your inbox.",
           sources: [
             "https://help.superhuman.com/hc/en-us/articles/46005636204941-Custom-Split-Inbox",
             "https://github.com/BuilderIO/agent-native/blob/6283471f7acc1e9df827384fc233993a8a7dc1fc/templates/mail/server/lib/inbox-tabs-server.ts#L133-L165",
@@ -7949,7 +7809,7 @@ const reports: Partial<Record<string, Report>> = {
           name: "Open tracking",
           id: "open-tracking",
           values: ["verified", "verified"],
-          note: "Superhuman shows recent opens in a feed. Agent-Native Mail leaves tracking off by default. Before sending, go to Settings → Tracking and enable Track email opens or Track link clicks. Counts appear below the sent message once there’s activity.",
+          note: "Superhuman shows recent opens in a feed. The Mail template leaves tracking off by default. Before sending, go to Settings → Tracking and enable Track email opens or Track link clicks. Counts appear below the sent message once there’s activity.",
           sources: [
             "https://help.superhuman.com/hc/en-us/articles/46005603745293-Read-Statuses-and-Recent-Opens-Feed",
             "https://github.com/BuilderIO/agent-native/blob/8053be697a781990d965b99998e1e2a1ed086ac8/templates/mail/app/pages/SettingsPage.tsx#L1319-L1359",
@@ -7959,7 +7819,7 @@ const reports: Partial<Record<string, Report>> = {
           name: "Inbox search",
           id: "inbox-search",
           values: ["verified", "verified"],
-          note: "Superhuman’s Ask AI searches mail on Business and Enterprise plans. Agent-Native Mail can run one search across connected inboxes.",
+          note: "Superhuman’s Ask AI searches mail on Business and Enterprise plans. The Mail template can run one search across connected inboxes.",
           sources: [
             "https://help.superhuman.com/hc/en-us/articles/46005676610829-Ask-AI",
             "https://github.com/BuilderIO/agent-native/tree/main/templates/mail#features",
@@ -7969,28 +7829,11 @@ const reports: Partial<Record<string, Report>> = {
     },
     trial: {
       summary:
-        "Mail showed **one invoice in two tabs**. The Clients label and the Billing filter both matched. All counted the conversation once.",
+        "The open-source Mail template showed **one invoice in two tabs**. The Clients label and the Billing filter both matched. All counted the conversation once.",
       method:
         "December 20, 2026 · Nine offline checks used seven invented messages and Mail’s local inbox rules. We kept a draft, an archived message and a trashed message out of the inbox. We didn’t connect Gmail or test Superhuman.",
       source: "comms/inbox-tabs.md",
-      runs: [
-        {
-          app: "Agent-Native Mail · reader component",
-          tasks: [
-            {
-              task: "Expand invitation details on Dec 20",
-              ms: [61.921, 62.438, 51.468, 66.116, 62.201, 61.281],
-            },
-            {
-              task: "Reveal sender and recipient on Dec 19",
-              ms: [
-                71.66491700000006, 77.42620799999986, 85.82458299999962,
-                51.48924999999963, 58.499665999999706,
-              ],
-            },
-          ],
-        },
-      ],
+      runs: [],
       images: [
         {
           app: "Agent-Native Mail",

@@ -264,13 +264,13 @@ export const appsQuestions: Record<string, Question[]> = {
   superhuman: [
     [
       "Does an open count mean someone read my email?",
-      "**An open means the tracking image was requested.** Image blocking can hide a read, and automated requests can count as opens or clicks. Check the totals below the sent message. Ask for a reply if you need confirmation.",
+      "**An open in the Mail template means the tracking image was requested.** Image blocking can hide a read, and automated requests can count as opens or clicks. Check the totals below the sent message. Ask for a reply if you need confirmation.",
       "How Agent-Native Mail records opens and clicks",
       "https://github.com/BuilderIO/agent-native/blob/8053be697a781990d965b99998e1e2a1ed086ac8/templates/mail/server/lib/email-tracking.ts#L84-L118",
     ],
     [
       "Can I search both Gmail inboxes at once in Agent-Native Mail?",
-      "**Yes.** Leave both inboxes checked under Accounts. Type the sender’s address in the search bar and press Enter. Before replying, check which address you’re sending from.",
+      "**Yes, in the open-source Mail template.** Leave both inboxes checked under Accounts. Type the sender’s address in the search bar and press Enter. Before replying, check which address you’re sending from.",
       "How Mail submits a search",
       "https://github.com/BuilderIO/agent-native/blob/ba8ae9568069da3ef9a730ed445c408920cb4a9b/templates/mail/app/components/layout/SearchBar.tsx#L284-L297",
     ],
@@ -314,7 +314,7 @@ export const appsQuestions: Record<string, Question[]> = {
     ],
     [
       "Do I need a new email address to use Agent-Native Mail?",
-      "**Keep your existing address.** Connect both Gmail accounts and leave both checked under Accounts. Type at least three characters in the search bar and press Enter without picking a suggestion. In a separate test with simulated inboxes, asking the agent to search both returned an error when one was unavailable. Asking it to search just the working account succeeded.",
+      "**Keep your existing address.** In the Mail template, connect both Gmail accounts and leave both checked under Accounts. Type at least three characters in the search bar and press Enter without picking a suggestion. In a separate test with simulated inboxes, asking the agent to search both returned an error when one was unavailable. Asking it to search just the working account succeeded.",
       "How the Mail search action handles errors",
       "https://github.com/BuilderIO/agent-native/blob/ba8ae9568069da3ef9a730ed445c408920cb4a9b/templates/mail/actions/search-emails.ts#L259-L283",
     ],
