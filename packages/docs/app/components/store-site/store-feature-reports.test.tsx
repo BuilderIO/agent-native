@@ -45,7 +45,7 @@ it.each(["vs-code", "miro"])(
     expect(view.getByRole("region").className).toContain("overflow-x-auto");
     const first = report.rows.at(0);
     ok(first);
-    const row = view.getByText(first.note).closest("tr");
+    const row = view.getByText(first.note ?? first.name).closest("tr");
     ok(row);
     expect(row.hidden).toBe(true);
     fireEvent.click(view.getByText("See the full report"));

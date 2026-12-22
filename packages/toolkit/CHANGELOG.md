@@ -1,5 +1,28 @@
 # @agent-native/toolkit
 
+## 0.246.0
+
+### Patch Changes
+
+- 8919994: Retry the Dispatch workspace-app registry and the workspace apps gateway when a cold upstream answers 502/503/504 or drops the connection, so app previews stop failing with 503 while Dispatch boots. Server-rendered app entry routes now redirect to the app's configured `homePath` instead of `/home`, and a composer notice's dismiss button stays on the message's line.
+- e8ad119: Chat now explains when saved connections cannot be read instead of showing a generic internal server error.
+- 2f1c6d6: Polish Dispatch identity, members and Usage surfaces:
+  - A sign-in through the identity authority replaces an email-derived placeholder name with the display name the authority sends, so profiles and member lists show "Dave Buster" instead of a raw email.
+  - Avatar initials share one helper that reads names by word ("Dave Buster" → "DB") and an email's local part without its `+tag` or domain.
+  - App roles can declare `orgAdminsHaveAccess`; Dispatch does, so an unassigned org owner or admin reads "Full access" instead of "Not assigned" in the members list, and the server policy comes from the same flag.
+  - The Dispatch sidebar Usage button opens Settings › Usage, the same page as the account menu. Credit amounts on the Admin › Metrics chart axis stay on one line ("0 credits", not "0credits").
+  - The Builder credit panel on Settings › Usage shows its skeleton only while the balance is loading, and a failed read shows Retry at once instead of a skeleton through three retries.
+  - New app describes access in plain words ("All saved keys", "2 keys and 1 resource pack") instead of "all keys · no resources", and its access step scrolls as one panel within the viewport instead of clipping resource cards.
+  - A Builder-managed Dispatch workspace's account menu no longer offers Create organization.
+
+- 7940973: Reconnect on a connected OAuth integration with an HTTP 401 now starts the authorization flow.
+- Release all public npm packages with a patch version bump.
+- e55c7e2: Keep dictated text from duplicating when the composer is edited during recording.
+- 46ccf5e: Preserve stale chat threads explicitly requested by the route while cleaning up implicitly restored stale tabs.
+- Updated dependencies
+  - @agent-native/agentkit@0.246.0
+  - @agent-native/design-system@0.246.0
+
 ## 0.245.5
 
 ### Patch Changes
@@ -2075,12 +2098,5 @@
 - b35949b: Distinguish acknowledged editor saves from external revisions during concurrent document reconciliation.
 - 116c315: Keep embedded Design editor agent chat aligned with the shared sidebar and use concise OpenAI model labels.
 - Release all public npm packages with a patch version bump.
-
-## 0.20.2
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-- c9cb7de: Remove retired Macros app references from dispatch and toolkit surfaces.
 
 For the full list of releases, see the [changelog archive](./changelog/archive/CHANGELOG.md).
