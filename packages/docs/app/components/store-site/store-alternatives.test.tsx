@@ -202,8 +202,7 @@ it.each(["polypane", "chromatic", "fresco", "postman"])(
 );
 
 it.each([
-  // oracle-change: Prioritize translation readiness over toolbar placement.
-  ["figma", "figcraft", "Stress test text", "https://www.figma.com/pricing/"],
+  // oracle-change: The checked Figma guide has its own file. The test below covers its app, mods and prices.
   [
     "photoshop",
     "photocraft",
@@ -294,13 +293,45 @@ it("includes the editable drawing pairs in every language and keeps the PDF test
     pages
       .filter((p) => p.markdown?.includes("fieldwork-ordered.pdf"))
       .map((p) => p.path),
-  ).toEqual(["/apps/alternatives/figma/"]);
+    // oracle-change: The checked Figma guide replaced that exercise, so no guide sends readers to the file.
+  ).toEqual([]);
+});
+
+it("leads the Figma guide with FigCraft, its mods and everyone’s price", async () => {
+  const path = "/apps/alternatives/figma/";
+  const page = await loader({
+    params: { slug: "figma" },
+    request: new Request(siteUrl + path),
+  });
+  if (!("title" in page)) throw new Error("Expected a comparison");
+  expect(page.items[0]?.path).toBe("/apps/store/figcraft/");
+  expect(
+    page.tasks.filter((t) => t.mod.app === "figcraft").map((t) => t.mod.id),
+  ).toEqual(modsForApp("figcraft").map((m) => m.id));
+  const html = renderToStaticMarkup(
+    <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
+      <MemoryRouter initialEntries={[path]}>
+        <StoreAlternatives page={page} />
+      </MemoryRouter>
+    </AgentNativeI18nProvider>,
+  );
+  const markdown = buildAlternativesPages(undefined).find(
+    (entry) => entry.path === path,
+  )?.markdown;
+  expect(html.indexOf('id="prices"')).toBeGreaterThan(
+    html.indexOf('id="matrix"'),
+  );
+  expect(html).toContain('href="/download/#store=app/figcraft"');
+  expect(markdown).toContain("/apps/store/figcraft/");
+  for (const content of [html, markdown])
+    expect(content).toContain("https://www.figma.com/pricing/");
+  for (const id of ["figcraft", "openpencil"])
+    expect(html).toContain('href="/apps/reviews/' + id + '/"');
 });
 
 it.each([
   "photoshop",
-  "figma",
-  // oracle-change: Acrobat now brings its own checked page file, without the old exercise.
+  // oracle-change: Acrobat and Figma now bring their own checked page files, without the old exercise.
   "illustrator",
   "word",
   "lightroom",

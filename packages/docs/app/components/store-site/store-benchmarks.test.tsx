@@ -7,11 +7,11 @@ import { afterEach, expect, it, vi } from "vitest";
 import { docsI18nCatalog } from "../../i18n";
 import { benchmarkRows } from "../../lib/store-report.server";
 import { loader } from "../../routes/apps.alternatives.$slug";
+import { alternativesGuide } from "./guides";
 import { StoreAlternatives } from "./store-alternatives";
 import { alternatives } from "./store-alternatives-data";
 import { StoreBenchmarkMethodology } from "./store-benchmark-methodology";
 import { StoreBenchmarks } from "./store-benchmarks";
-import { openPencilSlides } from "./store-design-comparisons";
 
 afterEach(() => {
   cleanup();
@@ -36,11 +36,12 @@ async function showGuide(slug: string) {
 }
 
 it("rejects a Photoshop benchmark without a dedicated review", () => {
-  const row = benchmarkRows().find(({ id }) => id === "figcraft");
-  if (!row) throw new Error("Missing FigCraft fixture");
+  // oracle-change: FigCraft has its own review now. Agent-Native Design doesn’t.
+  const row = benchmarkRows().find(({ id }) => id === "design");
+  if (!row) throw new Error("Missing Agent-Native Design fixture");
   expect(() =>
     show(<StoreBenchmarks rows={[{ ...row, slug: "photoshop" }]} />),
-  ).toThrow("Missing Photoshop review for figcraft");
+  ).toThrow("Missing Photoshop review for design");
 });
 
 // oracle-change: The chart now draws only apps with an overall score, so these examples have one.
@@ -177,11 +178,9 @@ it("updates the ranking without inventing scores for apps with no weighted evide
   expect(rows.filter((r) => r.feedback !== null).map((r) => r.app)).toEqual(
     expect.arrayContaining(["DBeaver", "Brave", "OpenCode"]),
   );
-  // oracle-change: The native Photoshop and Figma studies supply individual
-  // task readings for Compositor and Store OpenPencil, without a speed grade.
+  // oracle-change: The checked Figma guide has no timings, so OpenPencil has neither a reading nor a speed grade.
   const readings: Record<string, { task: string; time: string }> = {
     wordcraft: { task: "Save the edited DOCX", time: "238.64 ms" },
-    openpencil: { task: "Move the rectangle 10 units right", time: "55.22 ms" },
   };
   // oracle-change: PhotoCraft is graded on four tasks. Compositor ran two of them, so it has no grade.
   expect(rows.find((r) => r.id === "photocraft")?.performance).toBeCloseTo(
@@ -196,6 +195,7 @@ it("updates the ranking without inventing scores for apps with no weighted evide
     "code-server",
     "gridcraft",
     "deckcraft",
+    "openpencil",
     ...Object.keys(readings),
   ];
   for (const id of held) {
@@ -289,10 +289,11 @@ it("ranks only apps with every grade and lists the rest with the grades they hav
   expect(names("Not ranked yet")).toHaveLength(3);
 });
 
-it("switches OpenPencil screenshots, captions and full-size links together", async () => {
-  const slides = openPencilSlides;
+it("switches FigCraft screenshots, captions and full-size links together", async () => {
+  // oracle-change: The checked Figma guide brings its own pictures. FigCraft’s gallery is the one with three or more.
+  const slides = alternativesGuide("figma")?.apps.figcraft?.slides ?? [];
   const next = slides.at(1);
-  if (!next) throw Error("Missing the second OpenPencil screenshot");
+  if (!next) throw Error("Missing the second FigCraft screenshot");
   expect(slides.length).toBeGreaterThanOrEqual(3);
   const view = await showGuide("figma");
   const button = view.getByRole("button", { name: next.alt });

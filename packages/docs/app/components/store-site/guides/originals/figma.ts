@@ -118,7 +118,7 @@ export const figma: OriginalGuide = {
       kind: "images",
       id: "auto-layout",
       heading: "Do the controls feel familiar?",
-      body: "**If you know Figma’s auto layout panel, you already know FigCraft’s and OpenPencil’s.** Direction, size, gap and padding are all there. Figma labels each group of settings, while FigCraft and OpenPencil leave more of it to icons. The two free apps are shown in their web versions.",
+      body: "**If you know Figma’s auto layout panel, you already know FigCraft’s and OpenPencil’s.** Direction, size, gap and padding are all there. Figma labels each group of settings, while FigCraft and OpenPencil leave more of it to icons. FigCraft is shown in its web version, and OpenPencil in its Mac app.",
       images: [
         {
           label: "Figma",
@@ -137,8 +137,8 @@ export const figma: OriginalGuide = {
         {
           label: "OpenPencil",
           src: img + "closeup-auto-layout-openpencil.webp",
-          width: 254,
-          height: 390,
+          width: 574,
+          height: 724,
           alt: "OpenPencil’s auto layout panel with flow, size, direction, gap and padding",
         },
       ],

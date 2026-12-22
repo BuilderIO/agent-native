@@ -90,7 +90,7 @@ export const figma: GuideData = {
         id: "ai",
         name: "Built-in AI assistant",
         values: ["verified", "verified", "verified", "verified"],
-        note: "Figma’s AI has a credit limit, and so does the AI included with Agent-Native Design. FigCraft’s desktop app has an Agent tab, and OpenPencil has a chat beside the canvas. Both let you connect your own AI account. FigCraft also works with AI models that run on your computer, and OpenPencil sells credits. FigCraft’s browser version and Store edition leave the Agent tab out. We haven’t tried these assistants. Agent-Native Design’s agent works in the same window.",
+        note: "Figma’s AI has a credit limit, and so does the AI included with Agent-Native Design. FigCraft’s desktop app has an Agent tab, and OpenPencil has a chat beside the canvas. FigCraft connects to your own AI account, OpenPencil takes a key from an AI service, and both work with a model on your computer. OpenPencil’s cloud plans also include AI credits. FigCraft’s browser version and Store edition leave the Agent tab out. We haven’t tried these assistants. Agent-Native Design’s agent works in the same window.",
         sources: [
           pricing,
           figcraft + "docs/harness.md",

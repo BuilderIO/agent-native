@@ -27,12 +27,12 @@ export const openpencil: AppGuide = {
     ],
     bad: [
       "**Clients can’t click through your design.** There’s no way to link one screen to the next yet. Its makers say menus and switches can work in a preview, and that you can present slides, but neither walks someone through an app. FigCraft and Figma can both play a prototype.",
-      "**Check how a design looks before you rely on it.** Only 8 of the 21 designs we put through the command-line tool looked right. Most of the trouble was in files from 2022 or earlier, and in newer ones that came out with stripes. A food app showed blank spaces where its photos should be, in the web version too. The photos were still in the file. FigCraft showed them, so try your older files there.",
+      "**Check how a design looks before you rely on it.** Only 8 of the 21 designs we put through the command-line tool looked right. Most of the trouble was in files from 2022 or earlier, and in newer ones that came out with stripes. We tested 0.18.0, and its makers say the 0.19.0 beta fixes the stripes. A food app showed blank spaces where its photos should be, in the web version too. The photos were still in the file. FigCraft showed them, so try your older files there.",
       "**It’s missing tools you’d want for a design system.** You can’t search and replace text across a design or create new text and color styles. Two big kits didn’t open in the command-line tool. One was a government design system, and the other ran out of memory until we raised the limit. If you work with shared Figma libraries, those don’t connect either.",
     ],
   },
   edition:
-    "Tested December 2026 · OpenPencil 0.18.0, command-line tool and web version, with one Mac app picture",
+    "Tested December 2026 · OpenPencil 0.18.0, command-line tool and web version, with a few Mac app pictures",
   choice:
     "A free, open-source design app for Mac, Windows, Linux and the browser",
   reason:
@@ -45,17 +45,13 @@ export const openpencil: AppGuide = {
   },
   slides: [
     {
-      src: img + "column-guides-off-openpencil.webp",
-      width: 1600,
-      height: 960,
-      alt: "A green cover page for an Italian website kit, exported from OpenPencil",
+      src: img + "component-openpencil.webp",
+      width: 2880,
+      height: 1800,
+      alt: "A digital wallet web page open in OpenPencil, with its header selected and the header’s options on the right",
       caption:
-        "A cover exported with OpenPencil’s command-line tools, after switching off the layout guide that prints stripes over it.",
-      credit: {
-        text: "Comuni component library by Designers Italia",
-        href: "https://github.com/italia/design-comuni-ui-kit",
-        license: "CC BY 4.0",
-      },
+        "The wallet design in OpenPencil’s Mac app, with its header selected. The pink bands are the design’s own column guides. The yellow bar says five font faces are missing or were swapped for others.",
+      credit: { ...wallet, license: "CC BY 4.0" },
     },
   ],
   headline: "How does OpenPencil feel next to Figma?",
@@ -108,10 +104,10 @@ export const openpencil: AppGuide = {
     "People who like OpenPencil talk about bringing Figma work over intact. They miss clickable prototypes, and one found it laggy.",
   method: [
     [
-      "We tried OpenPencil 0.18.0 in three ways. We tried opening 21 public Figma files with its command-line tool, saved copies of the 19 that opened and exported the pictures we compared. The panel close-ups and the food app check come from its web version. The large window picture is its Mac app. We haven’t repeated the file checks there.",
+      "We tried OpenPencil 0.18.0 in three ways. We tried opening 21 public Figma files with its command-line tool, saved copies of the 19 that opened and exported the pictures we compared. The code panel close-up and the food app check come from its web version. The large window pictures and the auto layout close-up are its Mac app. We haven’t repeated the file checks there.",
     ],
     [
-      "In each of those 19 we tried to change one line of text, then saved a new Figma file and opened that copy in OpenPencil again. All 19 had the same number of layers, text layers and component copies as before. In 8, the part we compared also looked right. The most common problems were stripes over the design, and missing photos and colors in older files. It refused one text change because the font was missing. An 86 MB kit ran out of memory until we raised the limit. We opened one saved copy in Figma itself and compared two screens.",
+      "In each of those 19 we tried to change one line of text, then saved a new Figma file and opened that copy in OpenPencil again. All 19 had the same number of layers, text layers and component copies as before. In 8, the part we compared also looked right. The most common problems were stripes over the design, and blank photo areas and missing colors in older files. OpenPencil’s makers say the 0.19.0 beta fixes the stripes, which we haven’t checked. Version 0.18.0 refused one text change because the font was missing. An 86 MB kit ran out of memory until we raised the limit. We opened one saved copy in Figma itself and compared two screens.",
     ],
     [
       "The AI chat, live rooms, libraries and version history come from ",
@@ -153,7 +149,7 @@ export const openpencil: AppGuide = {
     },
     "auto-layout": {
       heading: "Will you need to learn new controls?",
-      body: "No. OpenPencil labels fewer of the settings than Figma does, but **the ideas are the same.** This is its web version.",
+      body: "No. OpenPencil labels fewer of the settings than Figma does, but **the ideas are the same.** This is its Mac app.",
       images: [
         {
           label: "Figma",
@@ -165,8 +161,8 @@ export const openpencil: AppGuide = {
         {
           label: "OpenPencil",
           src: img + "closeup-auto-layout-openpencil.webp",
-          width: 254,
-          height: 390,
+          width: 574,
+          height: 724,
           alt: "OpenPencil’s auto layout panel with flow, size, direction, gap and padding",
         },
       ],
@@ -177,7 +173,7 @@ export const openpencil: AppGuide = {
       kind: "images",
       id: "stripes",
       heading: "Why are there stripes in your export?",
-      body: "They’re the design’s layout columns. OpenPencil 0.18.0 can print them over a picture, as its command-line tool did here. **Switch off the layout guide on each frame before you export, and the stripes go away.** We did that with OpenPencil’s scripting tool. Its makers say version 0.19.0, now in beta, leaves the columns out by itself. Our Store has that beta.",
+      body: "They’re the design’s layout columns. We tested OpenPencil 0.18.0, and its command-line tool printed them over this picture. **Switch off the layout guide on each frame before you export, and the stripes go away.** We did that with OpenPencil’s scripting tool. Its makers say the 0.19.0 beta fixes this. Our Store has that beta, but we haven’t checked the fix.",
       images: [
         {
           label: "Guide on",
@@ -234,7 +230,7 @@ export const openpencil: AppGuide = {
     ],
     [
       "Do I have to pay for the AI in OpenPencil?",
-      "**It depends what you already have.** The app is free. You can connect an AI account of your own, a coding assistant or a model on your computer. The desktop app can use your ChatGPT plan, and OpenPencil’s cloud plans include credits. We haven’t tried the chat, and you can ignore it and just design.",
+      "**It depends what you already have.** The app is free. You can connect a key from an AI service or a model on your computer. The desktop app can also use your ChatGPT plan or a coding assistant. OpenPencil’s cloud plans include credits. We haven’t tried the chat, and you can ignore it and just design.",
       "OpenPencil on AI services",
       op + "user-guide/models-and-providers",
     ],

@@ -41,6 +41,8 @@ it("counts each alternative separately and locates the original on either side o
   expect(countsFor("figma")).toMatchObject([
     { app: "FigCraft" },
     { app: "OpenPencil" },
+    // oracle-change: The checked Figma guide compares Agent-Native Design too.
+    { app: "Agent-Native Design" },
   ]);
   expect(
     storeFieldwork("en-US", "autocad")?.grid?.rows.find(
@@ -180,6 +182,10 @@ it("uses the same feedback counts, links and takeaways when a product has a dedi
       "Mermaid Live Editor",
       "PhotoCraft",
       "Excalidraw",
+      // oracle-change: The checked Figma guide shows the shared counts for all three.
+      "Figma",
+      "FigCraft",
+      "OpenPencil",
     ]),
   );
 });
@@ -213,9 +219,8 @@ it("keeps every guide complete, with its products, pictures and Markdown edition
     const absent = listed.filter(
       ({ id }) => !rows.some((row) => row.id === id),
     );
-    expect(absent.map(({ id }) => id)).toEqual(
-      guide.slug === "figma" ? ["design"] : [],
-    );
+    // oracle-change: Agent-Native Design is graded in the Figma guide now, so no guide leaves an app out.
+    expect(absent).toEqual([]);
     expect(rows).toHaveLength(grid.apps.length - 1);
     for (const row of grid.rows) {
       expect(row.values).toHaveLength(grid.apps.length);

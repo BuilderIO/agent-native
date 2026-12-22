@@ -269,15 +269,15 @@ export const figmaAlternatives: AlternativesGuide = {
           },
         },
         {
-          src: img + "column-guides-off-openpencil.webp",
-          width: 1600,
-          height: 960,
-          alt: "A green cover page for an Italian website kit, exported from OpenPencil",
+          src: img + "component-openpencil.webp",
+          width: 2880,
+          height: 1800,
+          alt: "A digital wallet web page open in OpenPencil, with its header selected and the header’s options on the right",
           caption:
-            "A cover exported with OpenPencil’s command-line tools, after switching off the layout guide that prints stripes over it.",
+            "The wallet design in OpenPencil’s Mac app, with its header selected. The pink bands are the design’s own column guides. The yellow bar says five font faces are missing or were swapped for others.",
           credit: {
-            text: "Comuni component library by Designers Italia",
-            href: "https://github.com/italia/design-comuni-ui-kit",
+            text: "IT-Wallet by Designers Italia",
+            href: wallet,
             license: "CC BY 4.0",
           },
         },
@@ -328,7 +328,7 @@ export const figmaAlternatives: AlternativesGuide = {
           },
           {
             q: "Can I get rid of the stripes in my OpenPencil export?",
-            a: "Yes. They’re the layout columns, which Figma leaves out of a saved picture. Switch off the layout guide on each frame, then export again. OpenPencil’s makers say version 0.19.0, now in beta, leaves them out by itself.",
+            a: "Yes. They’re the layout columns, which Figma leaves out of a saved picture. Switch off the layout guide on each frame, then export again. We tested 0.18.0. OpenPencil’s makers say the 0.19.0 beta fixes this, which we haven’t checked.",
             sources: [
               [
                 "The report about stripes",
@@ -342,7 +342,7 @@ export const figmaAlternatives: AlternativesGuide = {
           },
           {
             q: "Do I have to pay for the AI in OpenPencil?",
-            a: "It depends what you already have. The app is free, and you can connect your ChatGPT plan, another AI account or a model on your computer. OpenPencil’s cloud plans include credits. You can ignore the chat and just design.",
+            a: "It depends what you already have. The app is free, and you can connect a key from an AI service or a model on your computer. The desktop app can also use your ChatGPT plan or a coding assistant. OpenPencil’s cloud plans include credits. You can ignore the chat and just design.",
             sources: [
               [
                 "OpenPencil on AI services",
@@ -418,7 +418,7 @@ export const figmaAlternatives: AlternativesGuide = {
   },
   compatibility: {
     heading: "Can you send the design back to someone on Figma?",
-    body: "**From OpenPencil, probably. From FigCraft, not reliably.** If someone needs a Figma file back, use OpenPencil and check the copy before you send it. If you work in FigCraft, save in its own format and keep the original.\n\nWe put 21 public Figma files through both apps’ command-line tools. In each one that opened, we tried to change a line of text, then saved a new Figma file. OpenPencil refused one of those changes because the font was missing. Every copy OpenPencil saved kept its layers, text and components when we opened it there again. Most of FigCraft’s lost some.\n\nOut of 21 files, FigCraft opened **20**, showed **15** properly and still had the same number of layers, text layers and component copies after saving in **6**. OpenPencil opened **19**, showed **8** properly and kept those counts in **19**. Matching counts don’t prove a design looks the same. Neither has a grade yet, because the saved copies still have to be opened in Figma. We’ve done that with one from each app. OpenPencil’s looked like the original on the two screens we compared, and FigCraft’s was nearly empty.\n\nOpening is the other way round. **FigCraft shows older files properly**, while OpenPencil often shows blank photos, missing icons or the wrong colors. OpenPencil 0.18.0 can also print layout columns over a design as stripes. Its makers say the 0.19.0 beta fixes that. We haven’t tested files in Agent-Native Design, which can’t save Figma files.",
+    body: "**From OpenPencil, probably. From FigCraft, not reliably.** If someone needs a Figma file back, use OpenPencil and check the copy before you send it. If you work in FigCraft, save in its own format and keep the original.\n\nWe put 21 public Figma files through both apps’ command-line tools. In each one that opened, we tried to change a line of text, then saved a new Figma file. OpenPencil refused one of those changes because the font was missing. Every copy OpenPencil saved kept its layers, text and components when we opened it there again. Most of FigCraft’s lost some.\n\nOut of 21 files, FigCraft opened **20**, showed **15** properly and still had the same number of layers, text layers and component copies after saving in **6**. OpenPencil opened **19**, showed **8** properly and kept those counts in **19**. Matching counts don’t prove a design looks the same. Neither has a grade yet, because the saved copies still have to be opened in Figma. We’ve done that with one from each app. OpenPencil’s looked like the original on the two screens we compared, and FigCraft’s was nearly empty.\n\nOpening is the other way round. **FigCraft shows older files properly**, while OpenPencil often shows blank photos, missing icons or the wrong colors. OpenPencil can also show layout columns as stripes in the pictures you export. We tested 0.18.0, and its makers say the 0.19.0 beta fixes that. We haven’t checked the beta. We haven’t tested files in Agent-Native Design, which can’t save Figma files.",
     evidence: {
       label: "OpenPencil’s note on Figma files",
       href: "https://openpencil.dev/reference/file-format",
@@ -428,11 +428,6 @@ export const figmaAlternatives: AlternativesGuide = {
     {
       text: "IT-Wallet by Designers Italia",
       href: wallet,
-      license: "CC BY 4.0",
-    },
-    {
-      text: "Comuni component library by Designers Italia",
-      href: "https://github.com/italia/design-comuni-ui-kit",
       license: "CC BY 4.0",
     },
     {

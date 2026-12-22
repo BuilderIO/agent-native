@@ -110,14 +110,7 @@ it("keeps sources and feature cells aligned with the products in each English gu
 
 // oracle-change: The sync, file command and terminal tests moved whole to store-fieldwork-browsers-files and store-fieldwork-code-ai-data.
 it.each([
-  {
-    slug: "figma",
-    apps: ["Figma", "OpenPencil"],
-    times: [
-      [53.874, 55.219],
-      [57.334, 50.205],
-    ],
-  },
+  // oracle-change: The checked Figma guide has no timings. The next test keeps them off the page.
   {
     slug: "photoshop",
     apps: ["Photoshop", "Compositor"],
@@ -146,6 +139,13 @@ it.each([
   expect(speedRatios(apps, trial)).toEqual([null, null]);
   for (const run of trial.runs)
     expect(run.tasks.map(({ ms }) => ms.length)).toEqual([6, 6]);
+});
+
+it("shows no speed chart in the Figma guide", () => {
+  const data = storeFieldwork("en-US", "figma");
+  assert.isDefined(data?.grid);
+  expect(data.trial).toBeUndefined();
+  expect(data.additionalTrials ?? []).toEqual([]);
 });
 
 it("keeps the long report timings ungraded after the disk filter changed", () => {

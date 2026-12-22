@@ -513,33 +513,26 @@ it("distinguishes the tested button handoff from full design system support", as
   const { featureReport } = await import("./store-photo-report-data");
   const rows = featureReport("figma")?.rows;
   ok(rows);
-  for (const id of ["layout", "components", "inspection", "fig"]) {
+  // oracle-change: The checked Figma guide words its own rows and adds Agent-Native Design. The same limits still have to hold.
+  for (const [id, values] of [
+    ["auto-layout", ["verified", "verified", "verified", "verified"]],
+    ["components", ["verified", "verified", "verified", "unknown"]],
+    ["handoff", ["verified", "partial", "partial", "partial"]],
+    ["open-figma", ["verified", "partial", "partial", "partial"]],
+    ["save-figma", ["verified", "partial", "partial", "missing"]],
+    ["libraries", ["verified", "partial", "partial", "missing"]],
+    ["live-editing", ["verified", "partial", "verified", "verified"]],
+  ] as const) {
     const row = rows.find((item) => item.id === id);
     ok(row);
-    // oracle-change: Both importers ran the corpus and Figma opened the exported button set.
-    expect(row.tested).toEqual(id === "fig" ? [0, 1, 2] : [0]);
-    expect(row.sources[0]).toContain(
-      id === "fig" ? "/fig-files/README.md" : "/figcraft/editing/README.md",
-    );
+    expect(row.values).toEqual(values);
+    expect(row.sources.every((url) => url.startsWith("https://"))).toBe(true);
   }
-  expect(rows.find((item) => item.id === "fig")?.sources[1]).toContain(
-    "/storefront/figma/README.md",
-  );
-  expect(rows.find((item) => item.id === "fig")?.values[0]).toBe("partial");
-  // oracle-change: The single-file button test can't establish team access in either Store edition.
-  for (const id of ["libraries", "collaboration"]) {
-    const row = rows.find((item) => item.id === id);
-    ok(row);
-    expect(row.tested).toEqual([]);
-    expect(row.sources[0]).toContain(
-      "/figcraft/editing/README.md#store-editions",
+  // Neither Store edition includes the team features, so the rows have to say so.
+  for (const id of ["libraries", "live-editing"])
+    expect(rows.find((item) => item.id === id)?.note).toContain(
+      "The Store editions",
     );
-    expect(row.values).toEqual([
-      "missing",
-      "verified",
-      id === "libraries" ? "partial" : "missing",
-    ]);
-  }
   // oracle-change: The checked VS Code guide compares VS Code (OSS) and Zed, and no longer Lapce or CodeEdit.
   const editors = guideData("vs-code")?.grid;
   ok(editors);
@@ -598,7 +591,8 @@ it.each(["photoshop", "figma", "miro", "vs-code"])(
       fireEvent.click(summary);
       expect(item.open).toBe(true);
       expect(item.querySelector("a")?.getAttribute("href")).toMatch(
-        /^(#|https:\/\/|\/apps\/reviews\/(?:compositor|photocraft)\/(?:#template-test)?$)/,
+        // oracle-change: The Figma guide’s first answer links to FigCraft in the Store.
+        /^(#|https:\/\/|\/apps\/store\/figcraft\/$|\/apps\/reviews\/(?:compositor|photocraft)\/(?:#template-test)?$)/,
       );
     }
   },
