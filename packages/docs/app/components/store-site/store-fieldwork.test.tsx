@@ -10,6 +10,7 @@ import {
   matchedTasks,
   speedRatios,
   trialNames,
+  type Trial,
   WorkflowTrial,
 } from "./store-fieldwork";
 

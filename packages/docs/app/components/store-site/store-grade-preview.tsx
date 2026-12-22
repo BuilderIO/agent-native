@@ -69,6 +69,7 @@ const go: Partial<Record<string, string>> = {
 const fileTests: Partial<Record<string, string>> = {
   photoshop:
     "{{passed}} of {{total}} sample PSDs looked the same or very close.",
+  figma: "{{passed}} of {{total}} sample .fig previews looked almost the same.",
   "vs-code": "{{passed}} of {{total}} extensions we looked for were available.",
 };
 const feedbackColors = ["bg-emerald-300", "bg-amber-200", "bg-rose-300"];
