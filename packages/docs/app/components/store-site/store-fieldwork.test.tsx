@@ -362,20 +362,6 @@ it.each([
       },
     ],
   },
-  {
-    slug: "powerpoint",
-    apps: ["Microsoft PowerPoint", "Open Slide"],
-    tasks: [
-      {
-        task: "Click the first thumbnail from slide 3",
-        values: [expect.closeTo(81.471, 3), expect.closeTo(80.3, 3)],
-      },
-      {
-        task: "Press Down Arrow from slide 1 to slide 2",
-        values: [expect.closeTo(59.806, 3), expect.closeTo(50.087, 3)],
-      },
-    ],
-  },
 ])(
   "keeps the $slug pair separate from the full grid and out of speed grades",
   ({ slug, apps, tasks }) => {
@@ -395,8 +381,6 @@ it.each([
 
 it.each([
   "excel",
-  "powerpoint",
-  "pitch",
   "autocad",
   "solidworks",
   "substance-3d-painter",
@@ -406,7 +390,6 @@ it.each([
   "manus",
   "google-photos",
   "capcut",
-  "acrobat",
   "lightroom",
   "onenote",
   "tinypng",
@@ -429,6 +412,20 @@ it.each([
     /ms median|lower is faster|attempts verified/i,
   );
 });
+
+// oracle-change: These four guides now bring their own checked page file, which has no timings.
+it.each(["acrobat", "amplitude", "pitch", "powerpoint"])(
+  "publishes no timing or speed grade for %s",
+  (slug) => {
+    const data = storeFieldwork("en-US", slug);
+    assert.isDefined(data?.grid);
+    expect(data.trial).toBeUndefined();
+    expect(data.additionalTrials).toBeUndefined();
+    expect(speedRatios(data.grid.apps, data.trial, slug)).toEqual(
+      data.grid.apps.map(() => null),
+    );
+  },
+);
 
 it("compares the two warm photo views without ranking local and hosted libraries", () => {
   const data = storeFieldwork("en-US", "google-photos");
@@ -592,13 +589,6 @@ it("grades only the two shared database diagram tasks", () => {
 
 it.each([
   [
-    "amplitude",
-    [
-      [106.9, 45.9],
-      [66, 49.45],
-    ],
-  ],
-  [
     "google-sheets",
     [
       [13.65, 23.8],
@@ -704,14 +694,6 @@ it("keeps the four terminal pairs separate from Ghostty’s launch diagnostic", 
 });
 
 it.each([
-  [
-    "acrobat",
-    [6, 6],
-    [
-      [56.828, 76.573],
-      [58.474, 40.313],
-    ],
-  ],
   [
     "indesign",
     [6, 4],

@@ -9,26 +9,38 @@ export const powerpoint: OriginalGuide = {
     src: "/store-preview/guides/powerpoint/galaxy-powerpoint.webp",
     width: 2000,
     height: 1250,
-    alt: "A NASA slide open in Microsoft’s free web viewer for PowerPoint",
+    alt: "A NASA galaxy slide open in PowerPoint for Mac, with the ribbon on top and thumbnails on the left",
   },
   slides: [
     {
       src: "/store-preview/guides/powerpoint/galaxy-powerpoint.webp",
-      alt: "A galaxy slide from a NASA talk in Microsoft’s free web viewer for PowerPoint.",
+      alt: "A galaxy slide from a NASA talk in PowerPoint for Mac, with the ribbon on top, thumbnails on the left and notes below.",
       caption:
-        "The NASA slide in Microsoft’s free web viewer, which shows PowerPoint decks but can’t edit them. Used with permission from Microsoft.",
+        "PowerPoint keeps the ribbon on top, slide thumbnails on the left and your notes under the slide. Used with permission from Microsoft.",
     },
     {
       src: "/store-preview/guides/powerpoint/cover-powerpoint.webp",
-      alt: "The cover of the NASA talk in Microsoft’s free web viewer for PowerPoint.",
+      alt: "The cover of the NASA talk in PowerPoint for Mac.",
       caption:
-        "The deck’s cover in Microsoft’s free web viewer. PowerPoint’s own editor adds the ribbon and slide list. Used with permission from Microsoft.",
+        "PowerPoint shows the deck’s cover with its picture and speaker notes in place. Used with permission from Microsoft.",
     },
     {
-      src: "/store-preview/guides/powerpoint/notes-powerpoint.webp",
-      alt: "A NASA slide in Microsoft’s free web viewer for PowerPoint with speaker notes below it.",
+      src: "/store-preview/guides/powerpoint/edit-powerpoint.webp",
+      alt: "The title of the galaxy slide selected in PowerPoint for Mac, with its font shown in the ribbon.",
       caption:
-        "Microsoft’s free web viewer can show a PowerPoint deck’s speaker notes under the slide. Used with permission from Microsoft.",
+        "PowerPoint shows the font and size of whatever you click in the ribbon above it. Used with permission from Microsoft.",
+    },
+    {
+      src: "/store-preview/guides/powerpoint/sorter-powerpoint.webp",
+      alt: "All 31 slides of the NASA deck as a grid in PowerPoint for Mac.",
+      caption:
+        "PowerPoint’s slide sorter puts the whole deck in one grid. Used with permission from Microsoft.",
+    },
+    {
+      src: "/store-preview/guides/powerpoint/transitions-powerpoint.webp",
+      alt: "The Transitions tab in PowerPoint for Mac with Fade chosen for the galaxy slide.",
+      caption:
+        "PowerPoint’s Transitions tab shows each effect as a small picture. Used with permission from Microsoft.",
     },
   ],
   plans:
@@ -56,7 +68,7 @@ export const powerpoint: OriginalGuide = {
       kind: "images",
       id: "opening-powerpoint-decks",
       heading: "What happens to a PowerPoint deck in DeckCraft?",
-      body: "Slides, pictures, tables and notes arrive in DeckCraft in the right order. **The two things to check are charts and fonts.** Charts keep their numbers but can lose custom fills and label styling. If a deck uses a font you don’t have, DeckCraft picks a stand-in and text can spill out of its box, so install the font first.",
+      body: "Slides, pictures, tables and notes arrive in DeckCraft in the right order. **The two things to check are charts and fonts.** Charts keep their numbers, but DeckCraft can show them without custom fills and label styling. If a deck uses a font you don’t have, DeckCraft picks a stand-in and text can spill out of its box, so install the font first.",
       images: [
         {
           label: "PowerPoint, photo slide",

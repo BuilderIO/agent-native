@@ -39,7 +39,7 @@ export const acrobat: OriginalGuide = {
       kind: "images",
       id: "redacting-a-page-with-a-photo",
       heading: "What disappears when you redact a page?",
-      body: "In our test, a word redacted in PdfCraft was gone from the page and from the file. **But if it sits on top of a photo, the whole photo goes too**, without a warning. Color scans are at risk as well, because the page is one big picture. People have also reported leftovers in unusual files, so don’t rely on PdfCraft for anything truly sensitive.",
+      body: "In our test, a word redacted in PdfCraft was gone from the page and from the file. **But if it sits on top of a photo, the whole photo goes too**, without a warning. Acrobat removed the same word and kept the photo, though it also took a little neighboring text on two other pages. Color scans are at risk in PdfCraft as well, because the page is one big picture. People have also reported leftovers in unusual files, so don’t rely on PdfCraft for anything truly sensitive.",
       images: [
         {
           label: "Original page",

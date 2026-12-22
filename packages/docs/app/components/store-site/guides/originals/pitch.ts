@@ -16,7 +16,7 @@ export const pitch: OriginalGuide = {
       src: "/store-preview/guides/pitch/editor-pitch.webp",
       alt: "Pitch’s editor with its Brinix sample deck.",
       caption:
-        "Pitch keeps slides on the left and a few controls around the page. This is Pitch’s own press picture, with its sample deck.",
+        "Pitch keeps slides on the left and a few controls around the page. The sample deck is Pitch’s own.",
       source: "https://pitch.com/press",
     },
   ],

@@ -293,7 +293,7 @@ it("includes the editable drawing pairs in every language and keeps the PDF test
 it.each([
   "photoshop",
   "figma",
-  "acrobat",
+  // oracle-change: Acrobat now brings its own checked page file, without the old exercise.
   "illustrator",
   "word",
   "lightroom",

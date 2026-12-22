@@ -10,13 +10,13 @@ export const pitchAlternatives: AlternativesGuide = {
     unique:
       "**You can see whether someone opened your deck and which slides held their attention.** Detailed tracking comes with the Team plan and above.",
     good: "Live editing and slide statuses suit a group rushing toward a deadline. It imports PowerPoint files, and the free plan allows unlimited presentations for up to five people. **You can build decks from Claude or ChatGPT here too**, even on the free plan, without using Pitch’s own AI credits. There’s a desktop app.",
-    bad: "Your decks live in Pitch’s service. **PowerPoint export, custom fonts and video uploads need a paid plan**, and animations are lost on the way to PowerPoint. Version history starts at Team. Imported decks have to be widescreen.",
+    bad: "Your decks live in Pitch’s service. **PowerPoint export, custom fonts and video uploads need a paid plan**, and animations are lost on the way to PowerPoint. Version history starts at Team. Imported PowerPoint decks have to be widescreen, and parts can go missing. **Our NASA deck arrived without the main picture on its cover.**",
     slides: [
       {
         src: "/store-preview/guides/pitch/editor-pitch.webp",
         alt: "Pitch’s editor with its Brinix sample deck.",
         caption:
-          "Pitch keeps slides on the left and a few controls around the page. This is Pitch’s own press picture, with its sample deck.",
+          "Pitch keeps slides on the left and a few controls around the page. The sample deck is Pitch’s own.",
         source: "https://pitch.com/press",
       },
     ],

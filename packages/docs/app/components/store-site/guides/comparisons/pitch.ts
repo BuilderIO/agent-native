@@ -30,11 +30,12 @@ export const pitch: GuideData = {
         id: "powerpoint-import",
         name: "Open PowerPoint files",
         values: ["partial", "missing"],
-        note: "Pitch imports widescreen PPTX files only. Open Slide decks are built from scratch.",
+        note: "Pitch imports widescreen PPTX files only, and parts can go missing. Open Slide decks are built from scratch.",
         sources: [
           "https://help.pitch.com/en/articles/4615453-import-a-presentation",
           "https://github.com/open-slide/open-slide#readme",
         ],
+        tested: [0],
       },
       {
         id: "pdf-export",
@@ -207,5 +208,5 @@ export const pitch: GuideData = {
   takeaway:
     "**Stay with Pitch** if a deck is a sales tool for you. Knowing that a client reread the pricing slide is worth the subscription, and nothing in Open Slide replaces it. Stay, too, if several people edit at once.\n\n**Choose Open Slide** if you make decks mostly on your own, use Claude Code or Codex already and want the deck as files you keep. It’s a good fit for conference talks and product demos you can publish as a page.\n\n**If you mainly want to stop paying,** try Pitch’s free plan first. If PowerPoint files matter most, read our PowerPoint alternatives instead.",
   method:
-    "We copied 14 slides of a public NASA presentation into Open Slide 2.6.0 with a script, edited them by hand, presented them and read through the exported PowerPoint file without opening it in PowerPoint. Pitch’s features, limits and prices come from its help center and pricing page. We haven’t yet put the same NASA deck through Pitch, so its picture shows a sample deck supplied by Pitch. We also haven’t judged slides an AI agent writes, in either app.\n\nUser comments about Pitch come from Trustpilot, Capterra, TrustRadius, Hacker News, Bluesky, the Figma Forum and the App Store. Our counts leave out bug trackers, the App Store reviews of Pitch’s phone app and the Figma Forum. Performance is ungraded because the demanding jobs haven’t been timed.",
+    "We copied 14 slides of a public NASA presentation into Open Slide 2.6.0 with a script, edited them by hand, presented them and opened the exported file in PowerPoint for Mac. We also imported the original PowerPoint deck into Pitch for Mac 2.158.0 and looked at its cover and one photo slide. The Pitch picture on this page shows a sample deck supplied by Pitch. Pitch’s features, limits and prices come from its help center and pricing page. We haven’t judged slides an AI agent writes, in either app.\n\nUser comments about Pitch come from Trustpilot, Capterra, TrustRadius, Hacker News, Bluesky, the Figma Forum and the App Store. Our counts leave out bug trackers, the App Store reviews of Pitch’s phone app and the Figma Forum. Performance is ungraded because the demanding jobs haven’t been timed.",
 };

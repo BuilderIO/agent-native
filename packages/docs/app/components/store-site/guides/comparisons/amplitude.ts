@@ -10,7 +10,7 @@ export const amplitude: GuideData = {
         id: "user-paths",
         name: "User paths",
         values: ["verified", "partial"],
-        note: "Amplitude calls this Journeys. PostHog’s free plan has basic paths, and customizing them needs the paid plan.",
+        note: "Amplitude calls this Journeys. PostHog’s free plan has basic paths. Choosing where a path ends, grouping similar pages or following more than five steps needs the paid plan.",
         sources: [
           "https://amplitude.com/docs/analytics/charts/journeys/journeys-understand-paths",
           "https://posthog.com/product-analytics/pricing",

@@ -30,12 +30,12 @@ export const acrobat: GuideData = {
         id: "permanent-redaction",
         name: "Permanent redaction",
         values: ["verified", "partial"],
-        note: "PdfCraft removed the word in our test, but it can delete a photo behind it, and people report leftovers in unusual files. Avoid it for scans, photos and anything truly sensitive.",
+        note: "PdfCraft removed the word in our test, but it can delete a photo behind it, and people report leftovers in unusual files. Avoid it for scans, photos and anything truly sensitive. Acrobat kept the photo.",
         sources: [
           "https://helpx.adobe.com/acrobat/desktop/protect-documents/redact-pdfs/redacting-sanitizing.html",
           "https://github.com/storytold/pdfcraft/issues/283",
         ],
-        tested: [1],
+        tested: [0, 1],
       },
       {
         id: "ocr-corrections",
@@ -243,5 +243,5 @@ export const acrobat: GuideData = {
   takeaway:
     "**Stay with Acrobat** if you sign documents that need trusted timestamps, fill in official forms that demand it, rewrite text inside PDFs or turn them into Word files. It’s also the safer choice when an odd file simply has to open. **Don’t use PdfCraft to redact scans, pages with photos or anything truly sensitive.**\n\n**Choose PdfCraft** if your PDF work is reading, commenting, combining, rearranging and filling in ordinary forms. **That’s most people’s PDF work.** PdfCraft is still alpha, so install it, print something, use it for your next few documents, and cancel Acrobat only once nothing has sent you back.",
   method:
-    "We opened 40 public PDFs in PdfCraft 0.23.2, 1,802 pages in all, and compared sample pages with a second PDF reader. They include a NASA picture book, US tax and immigration forms, a map, a research paper, an Arabic character chart and 30 presentations saved as PDF. We rotated and deleted pages in 35 of them, filled in three forms, combined two files and redacted one word throughout the NASA book, then reopened the results in other software. We also replaced a word throughout one page in five files, and had PdfCraft read ten English pages we’d turned into scan-like pictures. We haven’t yet run the same jobs in Acrobat, including the redaction, so its picture shows a sample document and its features come from Adobe’s help pages.\n\nUser comments come from Hacker News, Bluesky and GitHub. Counts leave out bug trackers, where people go when something is wrong. Performance is ungraded because the demanding jobs haven’t been timed.",
+    "We opened 40 public PDFs in PdfCraft 0.23.2, 1,802 pages in all, and compared sample pages with a second PDF reader. They include a NASA picture book, US tax and immigration forms, a map, a research paper, an Arabic character chart and 30 presentations saved as PDF. We rotated and deleted pages in 35 of them, filled in three forms, combined two files and redacted one word throughout the NASA book, then reopened the results in other software. We also replaced a word throughout one page in five files, and had PdfCraft read ten English pages we’d turned into scan-like pictures. In Acrobat Pro we opened the same NASA book and repeated the redaction. We haven’t run the other jobs there, so the rest of its features come from Adobe’s help pages. The Acrobat picture shows a sample document.\n\nUser comments come from Hacker News, Bluesky and GitHub. Counts leave out bug trackers, where people go when something is wrong. Performance is ungraded because the demanding jobs haven’t been timed.",
 };

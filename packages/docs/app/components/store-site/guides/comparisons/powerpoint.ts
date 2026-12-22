@@ -9,14 +9,14 @@ export const powerpoint: GuideData = {
       {
         id: "editable-pptx-files",
         name: "Edit PowerPoint files",
-        values: ["verified", "verified", "partial"],
+        values: ["verified", "verified", "missing"],
         note: "DeckCraft opens and saves PPTX. Open Slide can’t open one. It exports a PPTX with editable text and no animations.",
         sources: [
           "https://support.microsoft.com/en-us/powerpoint/file-formats-that-are-supported-in-powerpoint",
           "https://github.com/storytold/deckcraft#readme",
           "https://github.com/open-slide/open-slide/blob/main/packages/core/CHANGELOG.md",
         ],
-        tested: [1, 2],
+        tested: [0, 1],
       },
       {
         id: "live-editing",
@@ -33,7 +33,7 @@ export const powerpoint: GuideData = {
         id: "macro-decks",
         name: "Open decks with macros",
         values: ["verified", "missing", "missing"],
-        note: "DeckCraft can’t open PPTM files at all. Save a copy as PPTX in PowerPoint first, without the macros.",
+        note: "DeckCraft doesn’t support PPTM files. Save a copy as PPTX in PowerPoint first, without the macros.",
         sources: [
           "https://support.microsoft.com/en-us/powerpoint/file-formats-that-are-supported-in-powerpoint",
           "https://github.com/storytold/deckcraft/issues/523",
@@ -255,5 +255,5 @@ export const powerpoint: GuideData = {
   takeaway:
     "**Stay with PowerPoint** if several people edit the same deck, or if you depend on macros or video. If you only present now and then, try the free web version before paying.\n\n**Choose DeckCraft** if you want to stop paying and keep your existing decks. It suits people who write their own slides and present from their own computer. Keep the originals while you get used to it.\n\n**Choose Open Slide** if you start most decks from scratch, already use an AI coding agent and care more about design than about PowerPoint files.",
   method:
-    "We used one NASA presentation in every app, then compared 26 openly shared PowerPoint decks, 836 slides in all, as drawn by Microsoft’s web version and by DeckCraft 0.20.0. Every deck opened with the right number of slides, and the text matched on 94% of them. Decks came from NASA and public GitHub projects, including lectures, conference talks and Chinese-language slides. The Mac we used lacked some of their fonts. For saving, we compared the contents of 30 decks before and after. Words matched in 29, notes in all 30, and all 1,474 animations were still there, though in six decks some had changed inside. We haven’t yet reopened those files in desktop PowerPoint. For Open Slide we copied 14 slides of the NASA deck in with a script. We haven’t judged slides an AI agent writes.\n\nUser comments come from the Mac App Store, Hacker News, Bluesky, Reddit and GitHub. Counts leave out bug trackers, where people go when something is wrong. Prices were checked on each maker’s site. Performance is ungraded because the demanding jobs haven’t been timed.",
+    "We used one NASA presentation in every app, then compared 26 openly shared PowerPoint decks, 836 slides in all, as drawn by Microsoft’s web version and by DeckCraft 0.20.0. Every deck opened with the right number of slides, and the text matched on 94% of them. Decks came from NASA and public GitHub projects, including lectures, conference talks and Chinese-language slides. The Mac we used lacked some of their fonts. For saving, we compared the contents of 30 decks before and after. Words matched in 29, notes in all 30, and all 1,474 animations were still there, though in six decks some had changed inside. We then opened four of the saved decks, and Open Slide’s export, in PowerPoint 16.118 for Mac, and looked closely at a few slides in three of them. For Open Slide we copied 14 slides of the NASA deck in with a script. We haven’t judged slides an AI agent writes.\n\nUser comments come from the Mac App Store, Hacker News, Bluesky, Reddit and GitHub. Counts leave out bug trackers, where people go when something is wrong. Prices were checked on each maker’s site. Performance is ungraded because the demanding jobs haven’t been timed.",
 };
