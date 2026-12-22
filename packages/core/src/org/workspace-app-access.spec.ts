@@ -2040,12 +2040,8 @@ describe("isWorkspaceAppAccessAllowed", () => {
       vi.stubEnv("AGENT_NATIVE_ORG_DIRECTORY_URL", origin);
     }
 
-    /**
-     * Runs the retry backoff on fake timers until the check answers. Real
-     * time passes between steps so a slow cold start cannot use up the steps
-     * before the backoff timer exists, and fake time only moves while a timer
-     * is waiting.
-     */
+    // Fake time must advance only while a timer exists: stepping it before
+    // the first fetch starts burns the registry's abort budget.
     async function settleWithRetries<T>(run: () => Promise<T>): Promise<T> {
       const realSetTimeout = globalThis.setTimeout;
       vi.useFakeTimers();
