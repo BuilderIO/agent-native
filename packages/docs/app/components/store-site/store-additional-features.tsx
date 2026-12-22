@@ -1,22 +1,8 @@
 import { IconChevronDown } from "@tabler/icons-react";
 
+import { sharedEntry } from "./guides/comparisons";
 import { additionalFeatures } from "./store-additional-features-data";
 import { labels } from "./store-photo-report-data";
-
-export function pairedFeatures(slug: string, apps: readonly string[]) {
-  const tracker = additionalFeatures[slug];
-  if (
-    !tracker ||
-    apps.length !== 2 ||
-    !apps.includes(tracker.app) ||
-    !apps.includes(tracker.reference)
-  )
-    return [];
-  return tracker.rows.filter(
-    ({ status, url, originalUrl }) =>
-      status !== "unknown" && url && originalUrl,
-  );
-}
 
 export function AdditionalFeatures({
   slug,
@@ -25,7 +11,7 @@ export function AdditionalFeatures({
   slug: string;
   apps: readonly string[];
 }) {
-  const tracker = additionalFeatures[slug];
+  const tracker = sharedEntry(additionalFeatures, slug);
   if (!tracker || !apps.includes(tracker.app)) return null;
   const { app, reference, rows } = tracker;
   return (
@@ -45,8 +31,7 @@ export function AdditionalFeatures({
         />
       </summary>
       <p className="mb-4 max-w-prose leading-relaxed text-[var(--b-text-secondary)]">
-        {app} {copy.scope} {reference}.{" "}
-        {pairedFeatures(slug, apps).length > 0 ? copy.method : copy.unscored}
+        {app} {copy.scope} {reference}. {copy.method}
       </p>
       <ul className="m-0 list-none p-0">
         {rows.map(({ feature, status, note, url, originalUrl }) => (
@@ -84,8 +69,6 @@ const copy = {
   heading: "Additional features", // i18n-ignore: English editorial edition only.
   scope:
     "support comes from its published documentation and code. Feature names link to",
-  unscored:
-    "The checklist doesn’t cover every app with verified evidence. Grades use core features only.",
   method:
-    "Both grades use 75% core and 25% additional features. The linked original features set the baseline. Select a status to check the alternative’s support. We skip unverified rows for both apps.",
+    "The Features grade counts every row in the main list, and these extra features don’t change it. A row we couldn’t check is left out of that app’s grade. Select a status to check the alternative’s support.",
 };

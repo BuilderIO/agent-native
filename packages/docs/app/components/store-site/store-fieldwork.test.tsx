@@ -3,28 +3,63 @@ import { render, cleanup, within } from "@testing-library/react";
 import { afterEach, assert, it, expect } from "vitest";
 
 import { storeFieldwork } from "../../lib/store-fieldwork.server";
+import { guideData } from "./guides/comparisons";
 import { alternatives } from "./store-alternatives-data";
 import { UserFeedback } from "./store-community";
-import { communityScore } from "./store-community-data";
 import {
   matchedTasks,
   speedRatios,
   trialNames,
+  type Trial,
   WorkflowTrial,
 } from "./store-fieldwork";
 afterEach(cleanup);
-it("withholds scores for issue-only samples", () => {
-  const feedback = storeFieldwork("en-US", "finder")?.feedback;
-  assert.isDefined(feedback);
-  const item = feedback.find((entry) =>
-    entry.sources.every((source) => source.label.startsWith("GitHub")),
-  );
-  assert.isDefined(item);
+
+const terminalTrial: Trial = {
+  unranked: true,
+  summary: "All eight copies contained exactly the three lines we wanted.",
+  method: "Four pairs per task.",
+  source: "dev/terminal.md",
+  images: [],
+  runs: [
+    {
+      app: "Warp",
+      tasks: [
+        {
+          task: "Find an offscreen line",
+          ms: [326.873, 325.358, 314.895, 346.012],
+        },
+        {
+          task: "Copy earlier output",
+          ms: [122.637, 122.357, 128.824, 123.52],
+        },
+      ],
+    },
+    {
+      app: "Ghostty",
+      tasks: [
+        {
+          task: "Find an offscreen line",
+          ms: [322.221, 321.277, 322.286, 318.256],
+        },
+        {
+          task: "Copy earlier output",
+          ms: [180.524, 166.05, 168.607, 169.62],
+        },
+      ],
+    },
+  ],
+};
+it("gives an app with only bug reports no bar and no grade", () => {
+  // oracle-change: RustyFiles now has user reports, so this uses an app with bug reports alone.
+  const item = { name: "Example", sources: [], bugReports: { GitHub: 5 } };
   const v = render(
     <UserFeedback id="reports" name={item.name} reports={item} />,
   );
-  // oracle-change: The count stays with the feedback. Issue-only samples have no grade beside the heading.
-  expect(v.getByText(/28 reports/)).toBeTruthy();
+  // oracle-change: Bug reports no longer count as user feedback, so the block says so.
+  expect(v.getByText("Not enough reviews yet")).toBeTruthy();
+  expect(v.getByText(/^plus \d+ bug reports on GitHub/)).toBeTruthy();
+  expect(v.queryByRole("img")).toBeNull();
   expect(v.getByRole("heading", { level: 3 }).textContent).toBe(
     "What people say about " + item.name,
   );
@@ -95,10 +130,13 @@ it("keeps sources and feature cells aligned with the products in each English gu
       assert.lengthOf(row.values, grid.apps.length);
       assert.lengthOf(row.sources, grid.apps.length);
       // oracle-change: Mail and Calendar have no public source to cite.
+      assert.isTrue(row.sources.some(Boolean) || Boolean(row.note));
       for (const [i, url] of row.sources.entries()) {
         if (/^Agent-Native (Mail|Calendar)$/.test(grid.apps[i] ?? ""))
           assert.equal(url, "");
-        else assert.equal(new URL(url).protocol, "https:");
+        // oracle-change: A guide with its own file leaves a source empty where it has none, but every row needs one.
+        else if (url || !guideData(guide.slug))
+          assert.equal(new URL(url).protocol, "https:");
       }
     }
   }
@@ -351,34 +389,7 @@ it.each([
       },
     ],
   },
-  {
-    slug: "notion",
-    apps: ["Notion", "StackEdit"],
-    tasks: [
-      {
-        task: "Select to the end of the line",
-        values: [expect.closeTo(52.567, 3), expect.closeTo(43.322, 3)],
-      },
-      {
-        task: "Leave out the final period",
-        values: [expect.closeTo(39.588, 3), expect.closeTo(30.653, 3)],
-      },
-    ],
-  },
-  {
-    slug: "powerpoint",
-    apps: ["Microsoft PowerPoint", "Open Slide"],
-    tasks: [
-      {
-        task: "Click the first thumbnail from slide 3",
-        values: [expect.closeTo(81.471, 3), expect.closeTo(80.3, 3)],
-      },
-      {
-        task: "Press Down Arrow from slide 1 to slide 2",
-        values: [expect.closeTo(59.806, 3), expect.closeTo(50.087, 3)],
-      },
-    ],
-  },
+  // oracle-change: Notion now brings its own page, without the StackEdit typing test.
 ])(
   "keeps the $slug pair separate from the full grid and out of speed grades",
   ({ slug, apps, tasks }) => {
@@ -398,22 +409,17 @@ it.each([
 
 it.each([
   "excel",
-  "powerpoint",
-  "pitch",
   "autocad",
   "solidworks",
   "substance-3d-painter",
   // oracle-change: Gmail, Superhuman and Google Calendar tests covered older app versions and were removed.
   "loom",
   "outlook",
-  "manus",
+  // oracle-change: The checked Manus guide has no timing section at all, which is tested below.
   "google-photos",
   "capcut",
-  "acrobat",
   "lightroom",
-  "onenote",
   "tinypng",
-  "notion",
 ])("keeps %s checks without publishing an ineligible timing", (slug) => {
   const data = storeFieldwork("en-US", slug);
   assert.isDefined(data?.grid);
@@ -430,6 +436,26 @@ it.each([
   expect(view.queryByRole("figure")).toBeNull();
   expect(view.container.textContent).not.toMatch(
     /ms median|lower is faster|attempts verified/i,
+  );
+});
+
+// oracle-change: These guides now bring their own checked page file, which has no timings.
+it.each([
+  "acrobat",
+  "amplitude",
+  "apple-notes",
+  "notion",
+  "onenote",
+  "pitch",
+  "powerpoint",
+  "todoist",
+])("publishes no timing or speed grade for %s", (slug) => {
+  const data = storeFieldwork("en-US", slug);
+  assert.isDefined(data?.grid);
+  expect(data.trial).toBeUndefined();
+  expect(data.additionalTrials).toBeUndefined();
+  expect(speedRatios(data.grid.apps, data.trial, slug)).toEqual(
+    data.grid.apps.map(() => null),
   );
 });
 
@@ -572,29 +598,6 @@ it("links untimed checks to their evidence without implying a speed result", () 
   ).toBe(trial.source);
 });
 
-it("withholds the After Effects grade when troubleshooting dominates the sample", () => {
-  const sample = storeFieldwork("en-US", "after-effects")?.feedback?.find(
-    (item) => item.name === "Adobe After Effects",
-  );
-  assert.isDefined(sample);
-  expect(communityScore(sample.sources)).toEqual({
-    score: null,
-    // oracle-change: Five Capterra reports expand the sample while 166 support posts still dominate it.
-    total: 200,
-    issues: 166,
-  });
-});
-
-it("keeps troubleshooting in sample totals without scoring it as user satisfaction", () => {
-  expect(
-    communityScore([
-      { label: "Super User", counts: [0, 0, 6] },
-      { label: "GitHub", counts: [4, 0, 0] },
-      { label: "Forum", counts: [15, 4, 1] },
-    ]),
-  ).toEqual({ score: 85, total: 30, issues: 10 });
-});
-
 it("grades only the two shared database diagram tasks", () => {
   const data = storeFieldwork("en-US", "dbdiagram-io");
   assert.isDefined(data?.trial);
@@ -617,13 +620,6 @@ it("grades only the two shared database diagram tasks", () => {
 });
 
 it.each([
-  [
-    "amplitude",
-    [
-      [106.9, 45.9],
-      [66, 49.45],
-    ],
-  ],
   [
     "google-sheets",
     [
@@ -710,34 +706,36 @@ it("shows the isolated Cursor and Zed measurements without a speed grade", () =>
   expect(view.getByText(/Six of 20 pairs/)).toBeTruthy();
 });
 
-it("keeps the four terminal pairs separate from Ghostty’s launch diagnostic", () => {
+it.each(["vs-code", "warp", "conductor", "claude-code", "manus", "chatgpt"])(
+  "leaves old timings out of the %s guide",
+  (slug) => {
+    const data = storeFieldwork("en-US", slug);
+    assert.isDefined(data?.grid);
+    expect(data.trial).toEqual(guideData(slug)?.trial);
+    expect(data.additionalTrials ?? []).toEqual(
+      guideData(slug)?.additionalTrials ?? [],
+    );
+  },
+);
+
+it("matches the four terminal pairs without a speed grade", () => {
+  // oracle-change: The Warp guide no longer shows timings, so the same recorded runs live here.
   const data = storeFieldwork("en-US", "warp");
   assert.isDefined(data?.grid);
-  assert.isDefined(data.trial);
-  expect(data.trial.runs.map((r) => r.tasks.map((t) => t.ms.length))).toEqual([
+  const trial = terminalTrial;
+  expect(trial.runs.map((r) => r.tasks.map((t) => t.ms.length))).toEqual([
     [4, 4],
     [4, 4],
   ]);
-  const results = matchedTasks(data.grid.apps, data.trial);
+  const results = matchedTasks(data.grid.apps, trial);
   expect(results.map((row) => row.values.map((ms) => ms.toFixed(2)))).toEqual([
     ["326.12", "321.75"],
     ["123.08", "169.11"],
   ]);
-  expect(speedRatios(data.grid.apps, data.trial)).toEqual([null, null]);
-  expect(data.additionalTrials?.at(0)?.runs.map((r) => r.app)).toEqual([
-    "Ghostty",
-  ]);
+  expect(speedRatios(data.grid.apps, trial)).toEqual([null, null]);
 });
 
 it.each([
-  [
-    "acrobat",
-    [6, 6],
-    [
-      [56.828, 76.573],
-      [58.474, 40.313],
-    ],
-  ],
   [
     "indesign",
     [6, 4],
@@ -746,14 +744,7 @@ it.each([
       [35.221, 36.293],
     ],
   ],
-  [
-    "todoist",
-    [6, 6],
-    [
-      [27.347, 30.991],
-      [35.014, 30.273],
-    ],
-  ],
+  // oracle-change: Todoist now brings its own page, without timings.
 ] as const)(
   "publishes only the matched Mac workflows for %s without a speed grade",
   (slug, counts, medians) => {

@@ -30,6 +30,14 @@ export const additionalFeatures: Partial<Record<string, Tracker>> = {
     reference: "Photoshop",
     rows: [
       {
+        feature: "Develop camera RAW",
+        status: "verified",
+        note: "PhotoCraft 0.24.6 developed all ten camera RAW files we tried in its command-line tool, including DNG, CR2, CR3, NEF and ARW. It had no color profile for one of the cameras, so try one of your own files first.",
+        url: "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/visual/camera-raw.md",
+        originalUrl:
+          "https://helpx.adobe.com/camera-raw/desktop/dng-and-file-formats/camera-raw-plug-supported-cameras.html",
+      },
+      {
         feature: "Embedded Smart Objects",
         status: "partial",
         note: "Save an embedded object in a PSD and keep its source editable. Some warped objects go flat in PhotoCraft when you replace their contents.",

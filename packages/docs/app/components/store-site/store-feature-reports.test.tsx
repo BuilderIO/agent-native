@@ -5,13 +5,13 @@ import { readFileSync } from "node:fs";
 import { fireEvent, render, cleanup, within } from "@testing-library/react";
 import { it, expect, afterEach } from "vitest";
 
-import counts from "../../../scripts/store-evidence/community/december/counts.json";
 import readable from "../../../scripts/store-evidence/editors/readable/trials.json";
 import saves from "../../../scripts/store-evidence/editors/save/results.json";
 import designImports from "../../../scripts/store-evidence/fig-import/results.json";
 import designExports from "../../../scripts/store-evidence/figexports/chart-input.json";
+import { guideData } from "./guides/comparisons";
 import { alternatives } from "./store-alternatives-data";
-import { feedbackFor } from "./store-community-data";
+import { feedbackFor, pilotIds } from "./store-community-data";
 import { TimingChart, BoardSamples } from "./store-editor-timing";
 import { groupReport } from "./store-group-report-data";
 import { FeatureReport } from "./store-photo-report";
@@ -20,7 +20,8 @@ afterEach(cleanup);
 it.each(["vs-code", "miro"])(
   "keeps the %s comparison aligned with its sources",
   (slug) => {
-    const report = groupReport(slug);
+    // oracle-change: The VS Code guide now keeps its table in its own file.
+    const report = guideData(slug)?.grid ?? groupReport(slug);
     const guide = alternatives.find((x) => x.slug === slug);
     ok(report);
     ok(guide);
@@ -46,7 +47,7 @@ it.each(["vs-code", "miro"])(
     expect(view.getByRole("region").className).toContain("overflow-x-auto");
     const first = report.rows.at(0);
     ok(first);
-    const row = view.getByText(first.note).closest("tr");
+    const row = view.getByText(first.note ?? first.name).closest("tr");
     ok(row);
     expect(row.hidden).toBe(true);
     fireEvent.click(view.getByText("See the full report"));
@@ -131,129 +132,80 @@ async function showFeedback(...names: string[]) {
     </>,
   );
 }
-const samples = {
-  PhotoCraft: "photocraft",
-  Photoshop: "photoshop",
-  Compositor: "compositor",
-  FigCraft: "figcraft",
-  Figma: "figma",
-  OpenPencil: "openpencil",
-  Miro: "miro",
-  Excalidraw: "excalidraw",
-  "Mermaid Live Editor": "mermaid",
-  "VS Code": "vscode",
-  "VS Code (OSS)": "code-server",
-  Lapce: "lapce",
-  CodeEdit: "codeedit",
-  Zed: "zed",
-} as const;
-const anchors: Record<string, string> = {
-  hn: "hacker-news",
-  reddit: "reddit",
-  github: "github",
-  trustpilot: "trustpilot",
-  youtube: "youtube",
-  bluesky: "bluesky",
-  osd: "open-source-design",
-};
-it.each(Object.entries(samples))(
-  "pools %s reports and links to each contributing source",
-  async (name, id) => {
+const totalFor = (name: string) =>
+  feedbackFor(undefined, name)
+    ?.sources.flatMap(({ counts }) => counts)
+    .reduce((a, b) => a + b, 0) ?? 0;
+const products = Object.keys(pilotIds);
+// oracle-change: One bar and one count replace the three counts and per-source links.
+it.each(products.filter((name) => totalFor(name) >= 20))(
+  "shows one bar and one count for %s",
+  async (name) => {
     const { container: card } = await showFeedback(name);
-    // oracle-change: One block holds the count bar, what users love and what they miss.
-    const headings = within(card)
-      .queryAllByRole("heading", { level: 4 })
-      .map((heading) => heading.textContent);
-    expect(headings).toEqual(
-      name === "CodeEdit" ? [] : ["Users love", "Users miss"],
+    expect(within(card).getByRole("img").getAttribute("aria-label")).toMatch(
+      /^\d+ positive, \d+ mixed, \d+ negative$/,
     );
-    {
-      const sources = counts[id];
-      const links = Array.from(card.querySelectorAll("a"), (link) =>
-        link.href.split("/community/december/").at(-1),
-      );
-      expect(links).toEqual(
-        Object.keys(sources).map((key) => id + ".md#" + anchors[key]),
-      );
-      // oracle-change: The chart covers the same sources as the grade: 40 or more
-      // reports and no support threads. With none, it shows every report.
-      const graded = Object.entries<number[]>(sources).filter(
-        ([key, n]) => key !== "github" && n.reduce((a, b) => a + b, 0) >= 40,
-      );
-      const values = graded.length
-        ? graded.map(([, n]) => n)
-        : Object.values<number[]>(sources);
-      const total = values.flat().reduce((a, b) => a + b, 0);
-      expect(
-        within(card).getByText(
-          total ? total + " reports" : "No firsthand reports",
-        ),
-      ).toBeTruthy();
-      if (!total) return;
-      for (const [i, label] of ["Positive", "Mixed", "Negative"].entries()) {
-        const count = values.reduce((sum, source) => sum + (source[i] ?? 0), 0);
-        expect(within(card).getByText(count + " " + label)).toBeTruthy();
-      }
-    }
+    expect(within(card).getByText(totalFor(name) + " reports")).toBeTruthy();
+    for (const { label } of feedbackFor(undefined, name)?.sources ?? [])
+      expect(card.textContent).toContain(label);
   },
 );
-it("checks figcraft community evidence", async () => {
-  const view = await showFeedback("FigCraft");
+it.each(products.filter((name) => totalFor(name) < 20))(
+  "shows no bar for %s",
+  async (name) => {
+    const { container: card } = await showFeedback(name);
+    expect(within(card).queryByRole("img")).toBeNull();
+    expect(
+      within(card).getByText(/^(\d+ reports?|Not enough reviews yet)$/),
+    ).toBeTruthy();
+  },
+);
+
+it("counts bug reports and support posts apart from user feedback", async () => {
+  const { currentReports, feedbackSummary, benchmarkFeedback } =
+    await import("./store-community-data");
+  const reports = currentReports({
+    name: "Example",
+    sources: [
+      { label: "GitHub Issues", counts: [0, 0, 40] },
+      { label: "Adobe Community", counts: [0, 1, 0] },
+      { label: "Hacker News", counts: [20, 10, 10] },
+      { label: "Bluesky", counts: [0, 0, 3] },
+    ],
+    bugReports: { Reddit: 66 },
+  });
+  expect(feedbackSummary(reports)).toEqual({
+    counts: [20, 10, 13],
+    text: "43 reports",
+    plus: "plus 66 reports from app makers’ own communities on Reddit, 40 bug reports on GitHub and 1 support post on Adobe Community, which we don’t score",
+  });
+  expect(benchmarkFeedback(reports.sources)).toEqual({ total: 40, score: 63 });
   expect(
-    view.getByRole("link", {
-      name: /FigCraft · Reddit · 15 Positive, 5 Mixed, 5 Negative/,
-    }),
-  ).toBeTruthy();
-  expect(
-    view
-      .getByRole("link", {
-        name: /FigCraft · YouTube · 1 Positive, 4 Mixed, 0 Negative/,
-      })
-      .getAttribute("href"),
-  ).toContain("figcraft.md#youtube");
-  expect(
-    view
-      .getByRole("link", {
-        name: /FigCraft · Bluesky · 1 Positive, 0 Mixed, 0 Negative/,
-      })
-      .getAttribute("href"),
-  ).toContain("figcraft.md#bluesky");
+    benchmarkFeedback([
+      { label: "Hacker News", counts: [40, 0, 0], graded: false },
+    ]).score,
+  ).toBeNull();
 });
 
-it("checks vs-code community evidence", async () => {
-  const view = await showFeedback("CodeEdit", "Zed");
-  expect(view.getByText("No firsthand reports")).toBeTruthy();
-  expect(
-    view.getByRole("link", {
-      name: /Zed · Reddit · 12 Positive, 17 Mixed, 20 Negative/,
-    }),
-  ).toBeTruthy();
+it("names phone app reviews for what they are and holds unchecked letters", async () => {
+  const { currentReports, feedbackSummary, benchmarkFeedback } =
+    await import("./store-community-data");
+  const reports = (name: string) => currentReports({ name, sources: [] });
+  expect(feedbackSummary(reports("Google Sheets")).plus).toBe(
+    "plus 57 App Store reviews of the iPhone and iPad app, which we don’t score",
+  );
+  expect(benchmarkFeedback(reports("Google Sheets").sources).score).toBe(48);
+  const held = reports("Photoshop");
+  expect(benchmarkFeedback(held.sources).score).toBeNull();
+  expect(feedbackSummary(held).counts).toBeDefined();
 });
 
-it("checks photocraft community evidence", async () => {
-  const view = await showFeedback("PhotoCraft", "Photoshop");
-  expect(
-    view.getByRole("link", {
-      name: /PhotoCraft · Reddit · 30 Positive, 19 Mixed, 28 Negative/,
-    }),
-  ).toBeTruthy();
-  // oracle-change: Reviews link the method once, below the last product.
+it("links the feedback method once, below the last product", async () => {
   const { FeedbackMethod } = await import("./store-community");
   const method = render(<FeedbackMethod />);
   expect(
     method.getByText("Methodology and sources").getAttribute("href"),
   ).toContain("/community/december/README.md");
-  expect(view.queryByText(/66 of (?:the )?77 Reddit reports/)).toBeNull();
-  expect(
-    view.getByRole("link", {
-      name: /PhotoCraft · Hacker News · 17 Positive, 3 Mixed, 8 Negative/,
-    }),
-  ).toBeTruthy();
-  expect(
-    view.getByRole("link", {
-      name: /Photoshop · Reddit · 25 Positive, 3 Mixed, 13 Negative/,
-    }),
-  ).toBeTruthy();
 });
 
 it("keeps two-editor text navigation out of other editor comparisons", async () => {
@@ -468,31 +420,18 @@ it("distinguishes the tested button handoff from full design system support", as
       id === "libraries" ? "partial" : "missing",
     ]);
   }
-  const editors = groupReport("vs-code");
+  // oracle-change: The checked VS Code guide compares VS Code (OSS) and Zed, and no longer Lapce or CodeEdit.
+  const editors = guideData("vs-code")?.grid;
   ok(editors);
-
-  const lapce = editors.apps.indexOf("Lapce");
-  expect(
-    editors.rows.find((row) => row.id === "debugging")?.values[lapce],
-  ).toBe("partial");
-  // oracle-change: Lapce supports inline completions via a catalog plugin. CodeEdit’s debug console only shows task output.
-  expect(
-    editors.rows.find((row) => row.id === "ai-assistance")?.values[lapce],
-  ).toBe("partial");
-  const codeEdit = editors.apps.indexOf("CodeEdit");
-  for (const id of [
-    "debugging",
-    "live-collaboration",
-    "ai-assistance",
-    "vim-controls",
-    "remote-development",
-  ])
-    expect(editors.rows.find((row) => row.id === id)?.values[codeEdit]).toBe(
-      "missing",
-    );
-  expect(
-    editors.rows.find((row) => row.id === "live-collaboration")?.values[lapce],
-  ).toBe("missing");
+  expect(editors.apps).toEqual(["VS Code", "VS Code (OSS)", "Zed"]);
+  for (const [id, values] of [
+    ["vscode-extensions", ["verified", "partial", "missing"]],
+    ["panels", ["verified", "verified", "missing"]],
+    ["notebooks", ["verified", "verified", "partial"]],
+    ["merge", ["verified", "verified", "partial"]],
+    ["browser", ["verified", "verified", "missing"]],
+  ] as const)
+    expect(editors.rows.find((row) => row.id === id)?.values).toEqual(values);
   expect(
     groupReport("miro")?.rows.find((row) => row.id === "sticky-notes")
       ?.values[1],
@@ -575,16 +514,6 @@ it("keeps both importers and their pixel differences visible for each design", a
     view.getByRole("button", { name: "Shield" }).getAttribute("aria-pressed"),
   ).toBe("true");
 });
-it("leaves small samples unscored and gives mixed reports half weight", async () => {
-  const { sentimentIndex } = await import("./store-community");
-  expect(sentimentIndex("openpencil").score).toBeNull();
-  expect(sentimentIndex("compositor").score).toBeNull();
-  // oracle-change: FigCraft has 25 Reddit, five YouTube and one Bluesky report. The editorial review stays separate.
-  expect(sentimentIndex("figcraft")).toMatchObject({ total: 31, score: 69 });
-  expect(sentimentIndex("openpencil").total).toBe(2);
-  expect(sentimentIndex("figma")).toMatchObject({ total: 133, score: 36 });
-});
-
 it.each(["lightroom", "illustrator", "tldraw"])(
   "starts %s switching questions closed",
   async (slug) => {
@@ -615,53 +544,15 @@ it("keeps launch uncertainty visible and excludes the four warm-ups", async () =
   );
 });
 
-it("links the tested Office files and distinguishes saved content from visible text", async () => {
-  const { OfficeFiles } = await import("./store-office-files");
-  const view = render(<OfficeFiles />);
-  const rows = readFileSync(
-    "scripts/store-evidence/fieldwork/office/fidelity/cases.csv",
-    "utf8",
-  )
-    .trim()
-    .split(/\r?\n/)
-    .slice(1);
-  expect(rows).toHaveLength(60);
-  for (const ext of ["xlsx", "docx", "pptx"]) {
-    const cases = rows.filter((r) => r.includes("." + ext + ","));
-    expect(cases).toHaveLength(20);
-    expect(cases.every((r) => r.includes(",pass,pass,pass,"))).toBe(true);
-    const href = view
-      .getByRole("link", {
-        name: "Originals · 20 " + ext.toUpperCase() + " files",
-      })
-      .getAttribute("href");
-    expect(href).toBe("/store-preview/samples/office/" + ext + ".zip");
-    const exportsPath = "/store-preview/samples/office/" + ext + "-exports.zip";
-    expect(
-      view
-        .getByRole("link", {
-          name: "Edited exports · 20 " + ext.toUpperCase() + " files",
-        })
-        .getAttribute("href"),
-    ).toBe(exportsPath);
-    expect(
-      readFileSync("public" + exportsPath)
-        .subarray(0, 2)
-        .toString(),
-    ).toBe("PK");
-    expect(
-      readFileSync("public" + href)
-        .subarray(0, 2)
-        .toString(),
-    ).toBe("PK");
-  }
-  expect(view.getAllByAltText(/boxes instead of 東京/)).toHaveLength(2);
-  expect(view.getByText("586")).toBeTruthy();
-  view.rerender(<OfficeFiles slug="excel" />);
-  expect(view.getByRole("img").getAttribute("alt")).toContain("X13");
-  view.rerender(<OfficeFiles slug="word" />);
-  expect(view.getByRole("img").getAttribute("alt")).toContain("W10");
-  expect(view.queryByText("586")).toBeNull();
+// oracle-change: The Word, Excel and PowerPoint file checks used made-up files, so those pages no longer show them or a grade from them.
+it("gives the Office apps no Compatibility grade without tests on real files", async () => {
+  const { fileResult } = await import("./store-file-results");
+  expect(["WordCraft", "GridCraft", "DeckCraft"].filter(fileResult)).toEqual(
+    [],
+  );
+  expect(
+    ["PhotoCraft", "FigCraft", "VS Code (OSS)"].filter(fileResult),
+  ).toHaveLength(3);
 });
 
 it("keeps the readable-text claim within every paired observation interval", () => {

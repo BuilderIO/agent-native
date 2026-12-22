@@ -4,7 +4,7 @@ import path from "path";
 import { fileURLToPath } from "url";
 
 import { loadConfigFromFile } from "vite";
-import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { assert, afterAll, beforeAll, describe, expect, it } from "vitest";
 
 import {
   ARTICLES_BASE,
@@ -27,6 +27,7 @@ import { modSummary } from "./components/store-site/store-mods-copy";
 import { mods } from "./components/store-site/store-mods-data";
 import { buildStorePages } from "./components/store-site/store-pages";
 import enUS from "./i18n/en-US";
+import { guideScore } from "./lib/alternatives-pages.server";
 import { storeMessages } from "./lib/store-messages.server";
 import { benchmarkRows } from "./lib/store-report.server";
 import {
@@ -84,7 +85,8 @@ describe("docs agent web generation", () => {
         "](" + SITE_URL + "/oss-benchmarks/methodology/)",
       );
     }
-    for (const { id, slug, app, performance } of benchmarkRows()) {
+    for (const row of benchmarkRows()) {
+      const { id, slug, app, performance } = row;
       const path = "/apps/alternatives/" + slug + "/";
       // oracle-change: Reviews are the one destination for the matching editorial and data.
       const destination =
@@ -96,26 +98,26 @@ describe("docs agent web generation", () => {
         .get(path)
         ?.markdown?.split("### [" + app + "](")[1]
         ?.split("### ")[0];
-      // oracle-change: Every product has an Overall line. Only PhotoCraft has a grade in every category.
-      expect(scores?.includes("- Overall · Not yet graded")).toBe(
-        app !== "PhotoCraft",
+      assert.isDefined(scores);
+      // oracle-change: A line is left out while no product on the page has that grade.
+      expect(/- Overall · [A-D] · /.test(scores)).toBe(
+        guideScore(row).score !== null,
       );
-      expect(scores).toContain("- Performance · ");
-      expect(scores?.includes("- Performance · Not yet graded")).toBe(
-        performance === null,
+      expect(/- Performance · [A-D] · /.test(scores)).toBe(
+        performance !== null,
       );
     }
     for (const editor of ["photocraft", "compositor"]) {
       const review = byPath.get("/apps/reviews/" + editor + "/")?.markdown;
       expect(review).toContain("Open a 340 MB PSD");
-      expect(review).toContain("- Overall · ");
+      // oracle-change: Neither review has an overall grade, so it says what is missing.
+      expect(review).toContain("No overall grade yet. ");
     }
     const pilot = "/apps/alternatives/conductor/";
-    expect(index).toContain("](" + pilot + "#opencode-vs-t3-code)");
-    expect(byPath.get(pilot)?.markdown).toContain(
-      "coding-tools/controls/README.md",
-    );
-    expect(byPath.get(pilot)?.markdown).toContain("OpenCode");
+    // oracle-change: The checked Conductor guide has no OpenCode section.
+    expect(index).toContain("](" + pilot + ")");
+    expect(byPath.get(pilot)?.markdown).toContain("T3 Code");
+    expect(byPath.get(pilot)?.markdown).not.toContain("opencode-vs-t3-code");
   });
 
   it("connects the benchmark index to the Photoshop study and its data", () => {

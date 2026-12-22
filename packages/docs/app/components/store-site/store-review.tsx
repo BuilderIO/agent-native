@@ -4,18 +4,18 @@ import type { reviewReport } from "../../lib/store-review.server";
 import { GridInner, PageSection } from "../website-redesign/page-grid";
 import { reviewOriginal, reviewSections } from "./guides";
 import { GuideStudies, InlineText } from "./guides/studies";
-import { guideScore } from "./store-benchmark-compatibility";
 import { FeedbackMethod, UserFeedback } from "./store-community";
 import { feedbackFor } from "./store-community-data";
 import { ComparisonQuestions } from "./store-comparison-questions";
 import { storeApps } from "./store-content";
 import { Customization } from "./store-customization";
 import { development } from "./store-development";
-import { Development, MonthlyChanges } from "./store-development-chart";
+import { Development } from "./store-development-chart";
 import { EditorLabel } from "./store-editor-label";
 import { EditorPerformance } from "./store-editor-performance";
 import { EditorWindows } from "./store-editor-windows";
 import { PsdFidelity } from "./store-file-fidelity";
+import { guideScore } from "./store-file-results";
 import { appGrades, GradeTable, originalGrades } from "./store-grade-table";
 import {
   HowWeGrade,
@@ -32,6 +32,7 @@ import { StoreDisclaimer } from "./store-parts";
 import { FeatureReport } from "./store-photo-report";
 import { evidenceUrl } from "./store-photo-report-data";
 import { reviewCopy as copy } from "./store-review-data";
+import { appValues, missingGrades } from "./store-scoring";
 import { AppIcon } from "./store-tiles";
 
 const text =
@@ -52,7 +53,7 @@ export function StoreReview({
   originalScores,
   grid,
   trials,
-  feedback = [],
+  feedback,
   speeds,
   related,
 }: ReturnType<typeof reviewReport>) {
@@ -71,19 +72,25 @@ export function StoreReview({
     return item ? [{ ...product, item }] : [];
   });
   const windows = pairs?.windows ?? [review.window, original.window];
+  const timings =
+    trial && original.performance && review.performance
+      ? {
+          trial,
+          text: { ...original.performance, ...review.performanceText },
+          summary: review.performance,
+        }
+      : undefined;
   const editors = [
     {
       name: app.name,
       icon: "/store-preview/icons/" + app.icon,
       shot: windows[0],
-      alt: windows[0].alt,
       slides: pairs ? [pairs.slides[0]] : review.slides,
     },
     {
       name: original.name,
       icon: original.icon,
       shot: windows[1],
-      alt: windows[1].alt,
       slides: pairs
         ? [pairs.slides[1]]
         : [...original.slides].sort(
@@ -119,9 +126,14 @@ export function StoreReview({
                 )}
               </div>
             </div>
-            <EditorWindows windows={editors} />
+            <EditorWindows
+              windows={editors.flatMap(({ name, icon, shot }) =>
+                shot ? [{ name, icon, shot, alt: shot.alt }] : [],
+              )}
+            />
           </header>
           <GradeTable
+            note={missingGrades(review.name, appValues(guideScore(score)))}
             products={[
               appGrades(
                 app,
@@ -144,7 +156,7 @@ export function StoreReview({
               interface: true,
               matrix: true,
               "file-compatibility": true,
-              performance: Boolean(trial),
+              performance: Boolean(timings),
               prices: true,
               reports: reports.length > 0,
               development: Boolean(development(review.name)),
@@ -194,19 +206,19 @@ export function StoreReview({
           ) : (
             <section id="file-compatibility" className={section}>
               <h2 className={heading}>{compatibility.heading}</h2>
-              <p className={text}>{compatibility.body}</p>
+              <p className={text}>
+                <Highlights text={compatibility.body} />
+              </p>
               <a className={link} href={compatibility.evidence.href}>
                 {compatibility.evidence.label}
               </a>
             </section>
           )}
-          {trial && (
+          {timings && (
             <EditorPerformance
-              trial={trial}
+              {...timings}
               extras={extras}
               slug={review.id}
-              text={{ ...original.performance, ...review.performanceText }}
-              summary={review.performance}
               speeds={speeds}
             />
           )}
@@ -220,11 +232,10 @@ export function StoreReview({
               <FeedbackMethod />
             </section>
           )}
-          {review.activity ? (
-            <MonthlyChanges name={review.name} note={review.activity} />
-          ) : (
-            <Development names={[review.name]} />
-          )}
+          <Development
+            names={[review.name, original.name]}
+            note={review.activity}
+          />
           <Customization
             names={grid.apps}
             modLinks={
@@ -258,7 +269,7 @@ export function StoreReview({
           />
           <HowWeGrade>
             <p className={text}>{review.edition}</p>
-            <p className={text}>{review.feedback}</p>
+            {review.feedback && <p className={text}>{review.feedback}</p>}
             {review.method?.map((parts, i) => (
               <p
                 key={i}
@@ -267,15 +278,17 @@ export function StoreReview({
                 <InlineText parts={parts} />
               </p>
             ))}
-            <a
-              className={link}
-              href={evidenceUrl.replace(
-                "README.md",
-                "fieldwork/visual/README.md#" + review.proof,
-              )}
-            >
-              {copy.proof}
-            </a>
+            {review.proof && (
+              <a
+                className={link}
+                href={evidenceUrl.replace(
+                  "README.md",
+                  "fieldwork/visual/README.md#" + review.proof,
+                )}
+              >
+                {copy.proof}
+              </a>
+            )}
           </HowWeGrade>
         </GridInner>
       </PageSection>

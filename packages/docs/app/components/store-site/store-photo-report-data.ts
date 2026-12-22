@@ -1,3 +1,4 @@
+import { guideData, sharedEntry } from "./guides/comparisons";
 import { dataDate } from "./store-data-date";
 import { groupReport } from "./store-group-report-data";
 import { relatedFeatures } from "./store-related-features";
@@ -54,7 +55,7 @@ export type Report = {
 
   rows: readonly Feature[];
 };
-export const featureIntros: Partial<Record<string, string>> = {
+const featureIntros: Partial<Record<string, string>> = {
   photoshop:
     "All three editors let you **blend layers, paint masks and adjust contrast**. The bigger differences show up on the next revision. PhotoCraft can send editable text back to Photoshop, while Compositor turns it into pixels and leaves adjustment layers out of the PSD. If you process a shoot with **Photoshop actions and plug-ins**, check those first. PhotoCraft can run some actions, but it can’t load your Photoshop plug-ins.",
   figma:
@@ -256,16 +257,23 @@ export type FeatureGrid = {
     id: string;
     name: string;
     values: Status[];
-    note: string;
+    /** Left out when the marks say it all. */
+    note?: string | undefined;
     sources: string[];
     mod?: string;
     tested?: number[];
   }[];
 };
+export function featureIntro(slug: string) {
+  return guideData(slug)?.gridIntro ?? sharedEntry(featureIntros, slug);
+}
+
 export function featureReport(
   slug: string,
   editor?: string,
 ): FeatureGrid | undefined {
+  const own = guideData(slug);
+  if (own) return own.grid;
   const editing =
     slug === "photoshop"
       ? ["masks", "curves", "smart-filters", "history"]
@@ -336,10 +344,11 @@ export function featureReportMarkdown(
   report = featureReport(slug),
 ) {
   if (!report) return [];
+  const introduction = featureIntro(slug);
   return [
     "## " + reportCopy.heading,
     "",
-    ...(featureIntros[slug] ? [featureIntros[slug], ""] : []),
+    ...(introduction ? [introduction, ""] : []),
     evidenceNote,
     "",
     "[How we verify features](" + evidenceUrl + "#feature-checks)",
@@ -370,8 +379,7 @@ export function featureReportMarkdown(
           );
         }),
         "",
-        note,
-        "",
+        ...(note ? [note, ""] : []),
       ],
     ),
     reportCopy.date,

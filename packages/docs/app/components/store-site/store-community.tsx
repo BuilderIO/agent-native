@@ -1,74 +1,44 @@
-import counts from "../../../scripts/store-evidence/community/december/counts.json";
+import { Fragment } from "react";
+
 import {
-  communitySample,
-  communityScore,
   benchmarkFeedback,
-  benchmarkSources,
   directory,
   feedbackLabels,
-  isSupportSource,
+  feedbackSummary,
   type Reports,
 } from "./store-community-data";
 import { DataDate } from "./store-data-date";
 import { Grade } from "./store-grade";
 import { Highlights } from "./store-highlights";
 
-type Id = keyof typeof counts;
 const colors = ["bg-emerald-300", "bg-amber-200", "bg-rose-300"];
-const labels = ["Positive", "Mixed", "Negative"];
-type FeedbackSource = {
-  label: string;
-  counts: readonly number[];
-};
-export function PooledBreakdown({
-  sources,
-}: {
-  sources: readonly FeedbackSource[];
-}) {
-  const pooled = labels.map((_, i) =>
-    sources.reduce((sum, s) => sum + (s.counts[i] ?? 0), 0),
-  );
-  const total = pooled.reduce((a, b) => a + b, 0);
-  if (!total)
-    return (
-      <span className="text-sm text-[var(--b-text-secondary)]">
-        {article.empty}
-      </span>
-    );
-  const issuesOnly = sources.every(
-    (s) => s.label === "GitHub" || s.label === "GitHub Issues",
-  );
+const labels = ["positive", "mixed", "negative"];
+
+function FeedbackBar({ reports }: { reports: Reports }) {
+  const { counts, text, plus } = feedbackSummary(reports);
   return (
-    <div className="space-y-2.5">
-      <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1 text-sm tabular-nums">
-        <span>{total + (total === 1 ? article.single : article.multiple)}</span>
-        {pooled.map((n, i) => (
-          <span
-            key={i}
-            className="inline-flex items-center gap-1.5 text-[var(--b-text-secondary)]"
+    <div className="text-sm">
+      <div className="flex items-center gap-3">
+        {counts && (
+          <div
+            role="img"
+            aria-label={counts.map((n, i) => n + " " + labels[i]).join(", ")}
+            className="flex h-2.5 min-w-0 flex-1 gap-px overflow-hidden rounded-sm"
           >
-            <span aria-hidden className={"size-2 rounded-sm " + colors[i]} />
-            {n + " " + labels[i]}
-          </span>
-        ))}
+            {counts.map((n, i) =>
+              n ? (
+                <span key={i} className={colors[i]} style={{ flex: n }} />
+              ) : null,
+            )}
+          </div>
+        )}
+        <span className="shrink-0 tabular-nums">{text}</span>
       </div>
-      {total >= 5 && !issuesOnly && (
-        <div
-          aria-hidden
-          className="flex gap-px h-2.5 overflow-hidden rounded-sm"
-        >
-          {pooled.map((n, i) =>
-            n ? (
-              <span key={i} className={colors[i]} style={{ flex: n }} />
-            ) : null,
-          )}
-        </div>
+      {plus && (
+        <p className="mt-2 mb-0 text-[var(--b-text-secondary)]">{plus}</p>
       )}
     </div>
   );
-}
-export function sentimentIndex(id: Id) {
-  return { id, ...communityScore(communitySample(id).sources) };
 }
 
 export function UserFeedback({
@@ -86,8 +56,6 @@ export function UserFeedback({
   const Label = Heading === "h3" ? "h4" : "h5";
   const label = "mt-0 mb-1.5 text-base font-medium";
   const body = "m-0 leading-relaxed text-[var(--b-text-secondary)]";
-  const graded = benchmarkSources(sources);
-  const linked = sources.filter((source) => source.href);
   const topics = [
     [feedbackLabels.love, love],
     [feedbackLabels.miss, miss],
@@ -107,33 +75,23 @@ export function UserFeedback({
           {article.people + name}
           <Grade value={benchmarkFeedback(sources).score} />
         </Heading>
-        <PooledBreakdown sources={graded.length ? graded : sources} />
-        {graded.length > 0 && graded.length !== sources.length && (
+        <FeedbackBar reports={reports} />
+        {sources.length > 0 && (
           <p className="mt-2 mb-0 text-sm text-[var(--b-text-secondary)]">
-            {article.inGrade} {graded.map((source) => source.label).join(", ")}
-            {reports.note && ". " + reports.note}
-          </p>
-        )}
-        {linked.length > 0 && (
-          <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-[var(--b-text-secondary)]">
-            {linked.map((source) => (
-              <a
-                key={source.label}
-                href={source.href}
-                className="inline-flex items-center gap-1.5 py-1 underline underline-offset-4 hover:text-[var(--b-text-primary)]"
-                aria-label={[
-                  name,
-                  source.label,
-                  source.counts.map((n, i) => n + " " + labels[i]).join(", "),
-                ].join(" · ")}
-              >
-                {source.label}
-                <span className="tabular-nums">
-                  {"(" + source.counts.reduce((a, b) => a + b, 0) + ")"}
-                </span>
-              </a>
+            {article.from}
+            {sources.map(({ label, href }, i) => (
+              <Fragment key={label}>
+                {i > 0 && ", "}
+                {href ? (
+                  <a href={href} className="underline underline-offset-4">
+                    {label}
+                  </a>
+                ) : (
+                  label
+                )}
+              </Fragment>
             ))}
-          </div>
+          </p>
         )}
         {href && (
           <a
@@ -142,11 +100,6 @@ export function UserFeedback({
           >
             {article.evidence}
           </a>
-        )}
-        {sources.some((source) => isSupportSource(source.label)) && (
-          <p className="mt-3 mb-0 text-sm text-[var(--b-text-secondary)]">
-            {article.support}
-          </p>
         )}
       </div>
       <div className="grid min-w-0 content-start gap-4">
@@ -176,7 +129,7 @@ export function UserFeedback({
                 “{quote.text}”{" "}
                 <a
                   href={quote.href}
-                  className="whitespace-nowrap text-[var(--b-text-primary)] underline underline-offset-4"
+                  className="inline-block max-w-full text-[var(--b-text-primary)] underline underline-offset-4"
                 >
                   {quote.source}
                 </a>
@@ -206,12 +159,7 @@ export function FeedbackMethod() {
 const article = {
   people: "What people say about ",
   quotes: "In their words",
-  inGrade: "Grade and chart based on", // i18n-ignore: English editorial edition only.
-  empty: "No firsthand reports",
-  single: " report",
-  multiple: " reports",
+  from: "From ",
   sources: "Methodology and sources",
   evidence: "Read the reports",
-  support:
-    "The totals include support requests. We exclude them from grades because support forums attract more complaints.",
 };

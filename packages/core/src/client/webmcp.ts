@@ -66,6 +66,7 @@ export class AgentNativeWebMcpUnsupportedError extends Error {
 }
 
 interface NativeModelContext {
+  readonly __isWebMCPPolyfill?: boolean;
   registerTool(
     tool: NativeContextTool,
     options?: NativeRegisterToolOptions,
@@ -85,6 +86,11 @@ interface NativeModelContext {
 }
 
 interface NativeContextDocument extends Document {
+  readonly defaultView:
+    | (Document["defaultView"] & {
+        ModelContext?: { prototype?: NativeModelContext };
+      })
+    | null;
   modelContext?: NativeModelContext;
 }
 
@@ -645,12 +651,18 @@ export function createAgentNativeWebMcpClient(
     }
     jsonLength(input, `WebMCP tool "${tool.name}" input`, limits.maxInputChars);
     const { context, tool: nativeTool } = binding;
-    const usesCodexPageAdapter =
-      typeof context.codexExecuteTool === "function" ||
-      typeof context.codexGetTools === "function";
+    const nativeMethod = getDocument(options.document)?.defaultView
+      ?.ModelContext?.prototype?.executeTool;
+    const usesLegacyChrome =
+      context.executeTool === nativeMethod &&
+      nativeMethod.length === 2 &&
+      typeof context.codexExecuteTool !== "function" &&
+      typeof context.codexGetTools !== "function";
     const result = await context.executeTool(
       nativeTool,
-      usesCodexPageAdapter ? input : JSON.stringify(input),
+      context.__isWebMCPPolyfill === true || usesLegacyChrome
+        ? JSON.stringify(input)
+        : input,
       executionOptions,
     );
     return normalizeToolResult(
