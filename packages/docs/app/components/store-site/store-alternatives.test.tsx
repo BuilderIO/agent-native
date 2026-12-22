@@ -511,7 +511,7 @@ it("shows Google Docs above its alternatives heading", async () => {
 });
 
 it.each(["capcut", "google-photos"])(
-  "offers Get in the introduction only for a single app on %s",
+  "offers Get in the introduction and in the section of a single app on %s",
   async (slug) => {
     const path = "/apps/alternatives/" + slug + "/";
     const page = await loader({
@@ -568,9 +568,10 @@ it.each(["capcut", "google-photos"])(
     expect(html.slice(hero, table).includes("optional Zoom clicks mod")).toBe(
       slug === "capcut",
     );
+    // oracle-change: A single app has Get in its own section too, like every other app.
     expect(
       html.split("/download/#store=app/" + app.toLowerCase()),
-    ).toHaveLength(2);
+    ).toHaveLength(3);
   },
 );
 
@@ -638,6 +639,15 @@ it("gives every English comparison a table and sourced questions that start clos
     expect(columns.filter((column) => column !== "Compatibility")).toEqual([]);
     for (const column of columns)
       expect(html).not.toMatch(new RegExp(" · " + column + " · [A-D] · "));
+    // Each Store app's own section can get it, even when the page has only one.
+    const group = alternatives.find((guide) => guide.slug === slug);
+    for (const { id, name } of group?.apps ?? []) {
+      const section = html
+        .split(`id="option-${id}"`)[1]
+        ?.split('id="option-')[0]
+        ?.split('id="matrix"')[0];
+      expect(section).toContain("Get " + name);
+    }
     expect(html).toContain('id="prices"');
     if (slug === "photoshop") {
       assert.include(html, "If you keep that plan for Lightroom");

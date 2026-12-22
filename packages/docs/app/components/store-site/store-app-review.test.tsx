@@ -7,7 +7,7 @@ import { expect, it, onTestFinished, vi } from "vitest";
 
 import { docsI18nCatalog } from "../../i18n";
 import { loader } from "../../routes/apps.alternatives.$slug";
-import { alternativesGuide } from "./guides";
+import { alternativesGuide, reviewFor } from "./guides";
 import type { AppReviewText, ReviewQuote } from "./guides/types";
 import { StoreAlternatives } from "./store-alternatives";
 import { AppReview } from "./store-app-review";
@@ -67,20 +67,20 @@ it("serves every grade panel, highlight and answer in the page", async () => {
   const names = [...(section?.querySelectorAll("a[aria-controls]") ?? [])].map(
     (link) => link.querySelector(".sr-only")?.textContent.trim(),
   );
-  expect(names).toEqual(
-    [
-      "Overall",
-      "Features",
-      "Compatibility",
-      "Performance",
-      "Development",
-      "User feedback",
-    ].map((label) => "PhotoCraft " + label),
-  );
-  expect(panels).toHaveLength(6);
+  // oracle-change: A section shows only the grades the app has. The table at the top lists what's missing.
+  expect(names).toContain("PhotoCraft Features");
+  expect(section?.textContent).not.toContain("Not yet graded");
+  expect(root.querySelector("table")?.textContent).toContain("Not yet graded");
+  expect(panels).toHaveLength(names.length);
   const commits = development("PhotoCraft")?.changes?.commits.at(-1);
-  expect(panels[4]?.textContent).toContain(commits?.toLocaleString("en-US"));
-  expect(panels[5]?.textContent).toMatch(/\d+ reports/);
+  expect(
+    panels[names.indexOf("PhotoCraft Development")]?.textContent,
+  ).toContain(commits?.toLocaleString("en-US"));
+  expect(
+    [...(section?.querySelectorAll("a") ?? [])].find((link) =>
+      link.textContent.startsWith("See our full PhotoCraft breakdown"),
+    )?.pathname,
+  ).toBe(reviewFor("photocraft")?.path);
   expect(section?.querySelector("details:not([open])")?.textContent).toMatch(
     /Source/,
   );
@@ -96,26 +96,49 @@ it("keeps closed highlights in the page and out of reach", () => {
   const html = renderToStaticMarkup(
     review([quote("bad", "a"), quote("good", "b"), quote("bad", "c")]),
   );
-  expect(html).toContain("2 more user report highlights");
+  // oracle-change: Every app leads with a quote from each side, so one fewer is behind the button.
+  expect(html).toContain("1 more user report highlight<");
   expect(
     renderToStaticMarkup(review([quote("good", "a"), quote("bad", "b")])),
-  ).toContain("1 more user report highlight<");
+  ).not.toContain("more user report");
   expect(renderToStaticMarkup(review([]))).not.toContain("In their words");
 
-  render(review([quote("bad", "a"), quote("good", "b"), quote("bad", "c")]));
-  const button = screen.getByRole("button", { name: /2 more/ });
+  render(
+    <AppReview
+      text={text([
+        quote("good", "a"),
+        quote("good", "b"),
+        quote("bad", "c"),
+        quote("bad", "d"),
+      ])}
+      slides={[]}
+      grades={<a href="#reports-app">User feedback</a>}
+      feedbackId="reports-app"
+      actions={null}
+    />,
+  );
   const panel = document.getElementById("reports-app-more");
-  if (!panel) throw new Error("Missing highlights");
+  const lead = document.getElementById("reports-app");
+  if (!panel || !lead) throw new Error("Missing quotes");
+  expect(lead.textContent).toContain("“a”");
+  expect(lead.textContent).toContain("“c”");
   expect(panel.hidden).toBe(true);
-  expect(panel.textContent).toContain("“b”");
+  const button = screen.getByRole("button", { name: /2 more/ });
   fireEvent.click(button);
+  expect(panel.hidden).toBe(false);
+  fireEvent.click(button);
+  expect(panel.hidden).toBe(true);
+  // The User feedback grade goes to the quotes and opens the rest.
+  const link = screen.getByRole("link", { name: "User feedback" });
+  onTestFinished(() => window.history.replaceState(null, "", "/"));
+  fireEvent.click(link);
   expect(panel.hidden).toBe(false);
   const headings = within(panel).getAllByRole("heading");
   const liked = headings.at(0)?.parentElement;
   const disliked = headings.at(1)?.parentElement;
   expect(liked?.textContent).toContain("“b”");
-  expect(liked?.textContent).not.toContain("“c”");
-  expect(disliked?.textContent).toContain("“c”");
+  expect(liked?.textContent).not.toContain("“d”");
+  expect(disliked?.textContent).toContain("“d”");
 });
 
 it("opens a grade panel on the first tap and follows the link on the second", () => {
