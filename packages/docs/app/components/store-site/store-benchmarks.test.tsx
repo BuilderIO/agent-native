@@ -207,7 +207,8 @@ it("updates the ranking without inventing scores for apps with no weighted evide
   const weights = () =>
     view
       .getAllByRole("slider")
-      .map((slider) => (slider as HTMLInputElement).valueAsNumber);
+      // The page shows whole percentages.
+      .map((slider) => Math.round((slider as HTMLInputElement).valueAsNumber));
   const score = (app: string) =>
     view
       .getByRole("link", { name: (name) => name.startsWith(app + ", ") })
