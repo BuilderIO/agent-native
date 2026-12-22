@@ -6,8 +6,6 @@ export const excelAlternatives: AlternativesGuide = {
   lead: "Excel is the spreadsheet everyone knows, and for most people the desktop app means another subscription. We compared it with **GridCraft**, **LibreOffice Calc**, **GenOffice Sheets** and **Univer Sheets** to find out which free one could take over the workbook you open every week.",
   overview:
     "**LibreOffice Calc is the best free alternative.** It covers the most of what Excel does, and no other free app here did better in our file test. GridCraft looks and works the most like Excel. Don’t pick either one if you send workbooks back and forth with people on Excel, because Excel asked to repair some of Calc’s copies and both apps changed how others looked. GenOffice Sheets puts an AI agent beside your spreadsheet. Univer Sheets is for people building a spreadsheet into something else.",
-  heroNote:
-    "Univer Sheets can’t open the file, so we rebuilt its planner with code.",
   original: {
     intro:
       "The original, from Microsoft: **the spreadsheet every other one gets measured against**, and still the only one here with everything on our list.",
@@ -488,7 +486,7 @@ export const excelAlternatives: AlternativesGuide = {
     table: {
       columns: [
         "Opens in Excel, edit kept",
-        "Copy looks right",
+        "Copy looks right in Excel",
         "Looks right in the app too",
         "How we saved it",
       ],
