@@ -2509,6 +2509,16 @@ describe("queryFirstPartyAnalytics", () => {
     expect(backendMocks.get).not.toHaveBeenCalled();
   });
 
+  it("normalizes lexer failures before backend resolution", async () => {
+    await expect(
+      queryFirstPartyAnalyticsWithBackend("SELECT 'unterminated", {
+        userEmail: "alice@example.com",
+        orgId: "org_123",
+      }),
+    ).rejects.toMatchObject({ code: "invalid_query" });
+    expect(backendMocks.get).not.toHaveBeenCalled();
+  });
+
   it("reports which backend served each query", async () => {
     backendMocks.get.mockResolvedValueOnce({ sink: "bigquery", table: null });
 

@@ -90,10 +90,7 @@ export default defineAction({
         error instanceof FirstPartyAnalyticsValidationError
       ) {
         if (error.code !== "invalid_query") {
-          fail(error.message, {
-            errorCode: "panel_sql_rejected",
-            statusCode: 422,
-          });
+          return { error: "panel_sql_rejected", message: error.message };
         }
         fail("Panel SQL is invalid for the selected data source.", {
           errorCode: "invalid_panel_sql",

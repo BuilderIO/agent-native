@@ -43,10 +43,6 @@ describe("query-dashboard-panel rejected first-party SQL", () => {
 
     await expect(
       queryDashboardPanel.run({ source: "first-party", query: "SELECT 1" }),
-    ).rejects.toMatchObject({
-      errorCode: "panel_sql_rejected",
-      statusCode: 422,
-      message,
-    });
+    ).resolves.toEqual({ error: "panel_sql_rejected", message });
   });
 });

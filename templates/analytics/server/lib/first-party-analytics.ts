@@ -1,4 +1,5 @@
 import {
+  AgentSqlSyntaxError,
   lexAgentSql,
   readAgentSqlQuery,
   readAgentPostgresStatement,
@@ -1070,7 +1071,18 @@ export async function recordAnalyticsEvents(
 }
 
 function validateFirstPartyAnalyticsSqlShape(sql: string): AgentSqlQuery {
-  const tokens = lexAgentSql(sql, { dialect: "postgres" });
+  let tokens: ReturnType<typeof lexAgentSql>;
+  try {
+    tokens = lexAgentSql(sql, { dialect: "postgres" });
+    assertNoSessionRecordingFilterTables(sql);
+  } catch (error) {
+    if (error instanceof FirstPartyAnalyticsValidationError) throw error;
+    if (!(error instanceof AgentSqlSyntaxError)) throw error;
+    throw new FirstPartyAnalyticsValidationError(
+      "invalid_query",
+      error.message || "First-party Analytics query validation failed",
+    );
+  }
   if (
     tokens[0]?.kind !== "word" ||
     !["select", "with"].includes(tokens[0].value)
@@ -1131,16 +1143,14 @@ function validateFirstPartyAnalyticsSqlShape(sql: string): AgentSqlQuery {
       "First-party analytics queries cannot read session replay chunks",
     );
   }
-  assertNoSessionRecordingFilterTables(sql);
   let query: AgentSqlQuery;
   try {
     query = readAgentSqlQuery(sql, { dialect: "postgres" });
   } catch (error) {
+    if (!(error instanceof AgentSqlSyntaxError)) throw error;
     throw new FirstPartyAnalyticsValidationError(
       "invalid_query",
-      error instanceof Error
-        ? error.message
-        : "First-party Analytics query validation failed",
+      error.message || "First-party Analytics query validation failed",
     );
   }
   for (const cte of query.ctes) {

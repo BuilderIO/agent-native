@@ -1,5 +1,6 @@
 // @vitest-environment happy-dom
 
+import { SqlQueryRefusalError } from "@shared/sql-query-contract";
 import { act, type ReactNode } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -161,10 +162,10 @@ describe("SqlChart refresh feedback", () => {
 
   it("shows why a panel's SQL was rejected", async () => {
     mocks.query.data = { rows: [] };
-    mocks.query.error = Object.assign(
-      new Error("Add a start date on event_date."),
-      { errorCode: "panel_sql_rejected" },
-    );
+    mocks.query.error = new SqlQueryRefusalError({
+      error: "panel_sql_rejected",
+      message: "Add a start date on event_date.",
+    });
 
     await act(async () => {
       root.render(<SqlChart panel={metricPanel} />);

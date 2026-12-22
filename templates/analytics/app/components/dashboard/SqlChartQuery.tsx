@@ -46,6 +46,7 @@ import {
   type ChartType,
   type TableColumnConfig,
 } from "@agent-native/toolkit/dashboard/sql-dashboard-types";
+import { SqlQueryRefusalError } from "@shared/sql-query-contract";
 import { IconRefresh } from "@tabler/icons-react";
 import {
   useContext,
@@ -328,6 +329,12 @@ function SqlChartContent({
       error.errorCode === "invalid_panel_sql"
     ) {
       return t("common.invalidPanelSql");
+    }
+    if (
+      error instanceof SqlQueryRefusalError &&
+      error.code === "panel_sql_rejected"
+    ) {
+      return error.message;
     }
     return formatSqlChartError(error);
   };
