@@ -119,14 +119,13 @@ it("shares the right large card without duplicating the root canonical or Open G
     "powerpoint",
     "figma",
     "capcut",
+    // oracle-change: Every English comparison now uses one title pattern.
+    "gmail",
+    "outlook",
+    "onenote",
   ]) {
     expect(titles.get("/apps/alternatives/" + slug + "/")).toMatch(
       /free .+ alternative/i,
-    );
-  }
-  for (const slug of ["gmail", "outlook", "onenote"]) {
-    expect(titles.get("/apps/alternatives/" + slug + "/")).not.toMatch(
-      /free .*alternative/i,
     );
   }
   expect(titles.get("/fr-fr/apps/alternatives/miro/")).toMatch(

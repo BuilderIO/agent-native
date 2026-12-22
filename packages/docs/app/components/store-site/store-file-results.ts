@@ -93,7 +93,9 @@ export function compatibilityResults(cases: string) {
     ].includes(row.slug)
       ? fileResult(row.app)
       : undefined;
-    return fitScore({ ...row, compatibility }, defaults);
+    const result = fitScore({ ...row, compatibility }, defaults);
+    // An overall grade needs measured performance.
+    return row.performance == null ? { ...result, score: null } : result;
   }
   return { fileResult, officeCases, guideScore };
 }

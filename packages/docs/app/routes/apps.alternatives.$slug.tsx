@@ -41,6 +41,7 @@ export async function loader({
     ...comparisonPage(locale, messages, guide),
     fieldwork: report?.fieldwork,
     scores: report?.rows,
+    originalScores: report?.originalScores,
   };
 }
 

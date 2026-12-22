@@ -1,6 +1,15 @@
+import {
+  reviewFor,
+  reviewOriginal,
+  reviews,
+  reviewStudies,
+} from "../components/store-site/guides";
+import { studyMarkdown } from "../components/store-site/guides/markdown";
+import type { AppGuide } from "../components/store-site/guides/types";
 import { alternatives } from "../components/store-site/store-alternatives-data";
 import {
   communitySample,
+  pilotIds,
   feedbackMarkdown,
 } from "../components/store-site/store-community-data";
 import { questions } from "../components/store-site/store-comparison-questions";
@@ -12,17 +21,8 @@ import {
   evidenceUrl,
   featureReport,
 } from "../components/store-site/store-photo-report-data";
-import {
-  reviewCopy,
-  reviewFor,
-  reviews,
-  type Review,
-} from "../components/store-site/store-review-data";
+import { reviewCopy } from "../components/store-site/store-review-data";
 import { benchmarkFields } from "../components/store-site/store-scoring";
-import {
-  templateMarkdown,
-  colorMarkdown,
-} from "../components/store-site/store-template-study-data";
 import { guideScores } from "./store-report.server";
 
 function requiredCell<T>(cells: T[], index: number) {
@@ -30,20 +30,19 @@ function requiredCell<T>(cells: T[], index: number) {
   if (value === undefined) throw new Error("Incomplete review matrix");
   return value;
 }
-export function reviewReport(review: Review) {
-  const guide = alternatives.find((g) => g.slug === "photoshop");
-  if (!guide) throw new Error("Missing Photoshop comparison");
+export function reviewReport(review: AppGuide) {
+  const guide = alternatives.find((g) => g.slug === review.original);
+  if (!guide) throw new Error("Missing comparison: " + review.original);
   const { rows, fieldwork } = guideScores(guide);
   const grid = featureReport(guide.slug, review.id);
   if (!grid) throw new Error("Missing feature grid");
   const score = rows.find((row) => row.id === review.id);
   if (!score) throw new Error("Missing score for " + review.id);
-  const indices = [review.name, "Photoshop"].map((name) =>
-    grid.apps.indexOf(name),
-  );
+  const names = [review.name, reviewOriginal(review).name];
+  const indices = names.map((name) => grid.apps.indexOf(name));
   if (indices.includes(-1)) throw new Error("Missing editor for " + review.id);
   const pair = {
-    apps: [review.name, "Photoshop"],
+    apps: names,
     rows: grid.rows.map((row) => ({
       ...row,
       values: indices.map((i) => requiredCell(row.values, i)),
@@ -54,14 +53,17 @@ export function reviewReport(review: Review) {
     })),
   };
   const shared = fieldwork?.trial;
-  if (!shared) throw new Error("Missing shared desktop study");
   const trials = [
-    {
-      ...shared,
-      scope: review.speed,
-      runs: shared.runs.filter((run) => pair.apps.includes(run.app)),
-    },
-    ...(fieldwork.additionalTrials ?? [])
+    ...(shared
+      ? [
+          {
+            ...shared,
+            scope: review.speed,
+            runs: shared.runs.filter((run) => pair.apps.includes(run.app)),
+          },
+        ]
+      : []),
+    ...(fieldwork?.additionalTrials ?? [])
       .filter((trial) => trial.runs.some((run) => run.app === review.name))
       .map((trial) =>
         trial.runs.length > 2
@@ -74,7 +76,7 @@ export function reviewReport(review: Review) {
       ),
   ];
   const related = [
-    { name: reviewCopy.guide, path: guide.path },
+    { name: reviewOriginal(review).guideLink, path: guide.path },
     ...guide.apps
       .filter((app) => app.id !== review.id)
       .map((app) => {
@@ -93,14 +95,18 @@ export function buildReviewPages(
 ) {
   return reviews.map((review) => {
     const canonical = new URL(review.path, siteUrl);
+    const original = reviewOriginal(review);
     const { score: row, grid, trials, related } = reviewReport(review);
     const { score, values, project } = guideScore(row);
-    const samples = [communitySample(review.id), communitySample("photoshop")];
+    const samples = [review.name, original.name].flatMap((name) => {
+      const id = pilotIds[name];
+      return id ? [communitySample(id)] : [];
+    });
     const markdown = [
       "# " + review.title,
       review.description,
 
-      "## Benchmark scores against Photoshop",
+      "## Benchmark scores against " + original.name,
       ["Overall", ...benchmarkFields]
         .map((field, i) => {
           const value = [score, ...values][i];
@@ -163,13 +169,10 @@ export function buildReviewPages(
         "[Measurements](" + t.source + ")",
       ]),
       dataDate("performance"),
-      colorMarkdown(review.id),
-      templateMarkdown(review.id),
-      "## " +
-        (review.id === "photocraft" ? "PSD compatibility" : reviewCopy.reader),
-      review.id === "photocraft"
-        ? "PhotoCraft opened 26 sample PSDs. Of 22 comparable exports, 12 matched Photoshop exactly and five had only small color differences. Three 32-bit images and a different artboard crop were excluded. [See all 26 results](/store-preview/samples/psd/results.csv)"
-        : reviewCopy.caveat,
+      ...reviewStudies(review).map(studyMarkdown),
+      "## " + review.compatibility.heading,
+      `${review.compatibility.body} [${review.compatibility.evidence.label}](${review.compatibility.evidence.href})`,
+      ...(review.stories ?? []).map(studyMarkdown),
       "## Pricing",
       ...grid.apps.map((name) => {
         const price = editorPrice(name);

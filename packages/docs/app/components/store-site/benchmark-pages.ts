@@ -5,8 +5,8 @@ import {
   storeSocialImageMeta,
   withDefaultSocialImage,
 } from "../../seo";
+import { reviewFor } from "./guides";
 import { alternativesPath } from "./store-alternatives-data";
-import { reviewFor } from "./store-review-data";
 
 // English research pages share their metadata with the sitemap and Markdown exports.
 export const benchmarkIndex = {
