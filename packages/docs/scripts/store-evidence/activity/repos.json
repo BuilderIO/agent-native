@@ -71,6 +71,11 @@
     "repo": "storytold/filmcraft"
   },
   {
+    "name": "GenOffice Docs",
+    "repo": "genspark-ai/genoffice",
+    "scope": "The whole GenOffice suite, not only Docs."
+  },
+  {
     "name": "GenOffice Sheets",
     "repo": "genspark-ai/genoffice",
     "scope": "The whole GenOffice suite, not only Sheets."
@@ -110,6 +115,11 @@
     "name": "LibreOffice Calc",
     "repo": "LibreOffice/core",
     "scope": "The whole LibreOffice suite, not only Calc."
+  },
+  {
+    "name": "LibreOffice Writer",
+    "repo": "LibreOffice/core",
+    "scope": "The whole LibreOffice suite, not only Writer."
   },
   {
     "name": "LightCraft",

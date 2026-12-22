@@ -34,6 +34,11 @@
     "counted": 12,
     "released": 9
   },
+  "AFFiNE": {
+    "source": "https://github.com/toeverything/AFFiNE/tags",
+    "counted": 12,
+    "released": 7
+  },
   "Agent-Native Calendar": {
     "source": "https://github.com/BuilderIO/agent-native/tree/main/templates/calendar/changelog",
     "first": "2026-03-14",
@@ -215,6 +220,12 @@
     "counted": 12,
     "released": 11
   },
+  "GenOffice Docs": {
+    "source": "https://github.com/genspark-ai/genoffice/releases",
+    "first": "2026-08-02",
+    "counted": 3,
+    "released": 3
+  },
   "GenOffice Sheets": {
     "source": "https://github.com/genspark-ai/genoffice/releases",
     "first": "2026-08-02",
@@ -289,6 +300,11 @@
     "released": 9
   },
   "LibreOffice Calc": {
+    "source": "https://blog.documentfoundation.org/blog/category/announcements/",
+    "counted": 12,
+    "released": 11
+  },
+  "LibreOffice Writer": {
     "source": "https://blog.documentfoundation.org/blog/category/announcements/",
     "counted": 12,
     "released": 11
@@ -454,8 +470,7 @@
   "Photoshop": {
     "source": "https://community.adobe.com/announcements-710",
     "counted": 12,
-    "released": 9,
-    "unknown": 3
+    "released": 11
   },
   "Pitch": {
     "source": "https://pitch.com/whats-new",
