@@ -7,14 +7,13 @@ import {
   fireEvent,
   render,
   screen,
+  within,
 } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { docsI18nCatalog } from "../i18n";
-import { getDocsNavSections } from "./docsNavItems";
 import MobileDocsNav from "./MobileDocsNav";
-import { DocsSections } from "./store-site/desktop-guides";
 
 afterEach(() => {
   cleanup();
@@ -47,176 +46,71 @@ function renderMobileNav(pathname: string) {
   );
 }
 
-function openNav() {
-  fireEvent.click(screen.getByRole("button", { name: "Navigate docs" }));
+function pagesButton() {
+  return screen.getByRole("button", { name: "Pages" });
 }
 
+// oracle-change: Every section uses the same three links and one Pages menu.
 describe("MobileDocsNav", () => {
-  it("marks the Mod CLI tab on a nested guide and opens the CLI group", () => {
-    render(
-      <MemoryRouter initialEntries={["/docs/mod-cli-reference/"]}>
-        <AgentNativeI18nProvider
-          catalog={docsI18nCatalog}
-          initialLocale="en-US"
-        >
-          <DocsSections />
-          <MobileDocsNav />
-        </AgentNativeI18nProvider>
-      </MemoryRouter>,
+  it.each([
+    ["/docs/mods/", "Apps"],
+    ["/docs/mod-cli-reference/", "Skills"],
+    ["/docs/docker/", "Framework"],
+  ])("shows the same controls at %s with %s selected", (pathname, title) => {
+    renderMobileNav(pathname);
+    expect(screen.getAllByRole("link").map((link) => link.textContent)).toEqual(
+      ["Apps", "Skills", "Framework"],
     );
+    expect(screen.getByRole("link", { current: true }).textContent).toBe(title);
+    expect(screen.getAllByRole("button")).toEqual([pagesButton()]);
+
+    fireEvent.click(pagesButton());
+    const menu = screen.getByRole("navigation", { name: title });
     expect(
-      screen
-        .getByRole("link", { name: "Mod CLI and skills", current: "page" })
-        .getAttribute("href"),
-    ).toBe("/docs/mod-cli/");
-    openNav();
-    expect(
-      screen
-        .getByRole("button", { name: "Mod CLI and skills" })
-        .getAttribute("aria-expanded"),
-    ).toBe("true");
-    expect(
-      screen
-        .getByRole("link", { name: "Create and publish mods" })
-        .getAttribute("href"),
-    ).toBe("/docs/mod-cli-publish/");
+      within(menu).getByRole("link", { current: "page" }).getAttribute("href"),
+    ).toBe(pathname);
   });
 
-  it("keeps sections and nested groups collapsed until opened", () => {
-    const sections = getDocsNavSections("en-US");
-    const section = sections.find(
-      (candidate, index) =>
-        index > 0 &&
-        candidate.items.some((item) => !item.to && item.children?.length),
-    );
-    const group = section?.items.find(
-      (item) => !item.to && item.children?.length,
-    );
-
-    if (!section || !group) {
-      throw new Error("Expected a collapsible section and group in docs nav");
-    }
-
+  it("offers only the three sections on the docs start page", () => {
     renderMobileNav("/docs/");
-    openNav();
-
-    const sectionTrigger = screen.getByRole("button", {
-      name: section.title,
-    });
-    expect(sectionTrigger.getAttribute("aria-expanded")).toBe("false");
-
-    fireEvent.click(sectionTrigger);
-    expect(sectionTrigger.getAttribute("aria-expanded")).toBe("true");
-
-    const groupTrigger = screen.getByRole("button", { name: group.label });
-    expect(groupTrigger.getAttribute("aria-expanded")).toBe("false");
-
-    fireEvent.click(groupTrigger);
-    expect(groupTrigger.getAttribute("aria-expanded")).toBe("true");
+    expect(screen.getAllByRole("link")).toHaveLength(3);
+    expect(screen.queryByRole("button")).toBeNull();
   });
 
-  it("opens the active section and group for the current doc", () => {
-    const sections = getDocsNavSections("en-US");
-    const section = sections.find(
-      (candidate, index) =>
-        index > 0 &&
-        candidate.items.some((item) =>
-          item.children?.some((child) => child.to),
-        ),
-    );
-    const group = section?.items.find(
-      (item) => !item.to && item.children?.some((child) => child.to),
-    );
-    const child = group?.children?.find((item) => item.to);
-
-    if (!section || !group || !child?.to) {
-      throw new Error("Expected an active child route in a collapsible group");
-    }
-
-    renderMobileNav(child.to);
-    openNav();
-
-    expect(
-      screen
-        .getByRole("button", { name: section.title })
-        .getAttribute("aria-expanded"),
-    ).toBe("true");
-    expect(
-      screen
-        .getByRole("button", { name: group.label })
-        .getAttribute("aria-expanded"),
-    ).toBe("true");
-  });
-  it("keeps the active parent indicators after opening another group", () => {
-    const deployment = getDocsNavSections("en-US").find(
-      (section) => section.id === "deployment",
-    );
-    const hosting = deployment?.items.find(
-      (item) => item.id === "deployment-providers",
-    );
-    const databases = deployment?.items.find(
-      (item) => item.id === "database-providers",
-    );
-    if (!deployment || !hosting || !databases) {
-      throw new Error("Expected deployment navigation groups");
-    }
-
+  it("opens the current group and lets you open another", () => {
     renderMobileNav("/docs/docker/");
-    openNav();
-    const sectionButton = screen.getByRole("button", {
-      name: deployment.title,
+    fireEvent.click(pagesButton());
+    const deployment = screen.getByRole("button", { name: "Deployment" });
+    const hosting = screen.getByRole("button", { name: "Hosting Providers" });
+    const databases = screen.getByRole("button", {
+      name: "Database providers",
     });
-    const hostingButton = screen.getByRole("button", { name: hosting.label });
-    const otherButton = screen.getByRole("button", { name: databases.label });
+    expect(deployment.getAttribute("aria-expanded")).toBe("true");
+    expect(hosting.getAttribute("aria-expanded")).toBe("true");
+    expect(databases.getAttribute("aria-expanded")).toBe("false");
 
-    expect(sectionButton.getAttribute("data-active-descendant")).toBe("true");
-    expect(hostingButton.getAttribute("data-active-descendant")).toBe("true");
-    expect(otherButton.hasAttribute("data-active-descendant")).toBe(false);
-
-    fireEvent.click(otherButton);
-    expect(hostingButton.getAttribute("aria-expanded")).toBe("false");
-    expect(hostingButton.getAttribute("data-active-descendant")).toBe("true");
-    fireEvent.click(sectionButton);
-    expect(sectionButton.getAttribute("aria-expanded")).toBe("false");
-    expect(sectionButton.getAttribute("data-active-descendant")).toBe("true");
+    fireEvent.click(databases);
+    expect(databases.getAttribute("aria-expanded")).toBe("true");
+    expect(hosting.getAttribute("aria-expanded")).toBe("false");
+    expect(hosting.getAttribute("data-active-descendant")).toBe("true");
   });
 
-  it("marks both sections for a page listed twice", () => {
-    const sections = getDocsNavSections("en-US");
-    const integrations = sections.find(
-      (section) => section.id === "integrations",
-    );
-    const toolkit = sections.find((section) => section.id === "toolkits");
-    const toolkitGroup = toolkit?.items.find((item) =>
-      item.children?.some((child) => child.to === "/docs/notifications/"),
-    );
-    if (!integrations || !toolkit || !toolkitGroup) {
-      throw new Error("Expected two navigation placements for Notifications");
-    }
+  it("closes after choosing a page, on Escape and on an outside press", () => {
+    renderMobileNav("/docs/desktop/");
+    const expanded = () => pagesButton().getAttribute("aria-expanded");
 
-    renderMobileNav("/docs/notifications/");
-    openNav();
-    expect(
-      screen
-        .getByRole("button", { name: integrations.title })
-        .getAttribute("data-active-descendant"),
-    ).toBe("true");
-    expect(
-      screen
-        .getByRole("button", { name: toolkit.title })
-        .getAttribute("data-active-descendant"),
-    ).toBe("true");
-    const toolkitButton = screen.getByRole("button", {
-      name: toolkit.title,
-    });
-    if (toolkitButton.getAttribute("aria-expanded") !== "true") {
-      fireEvent.click(toolkitButton);
-    }
-    expect(
-      screen
-        .getByRole("button", { name: toolkitGroup.label })
-        .getAttribute("data-active-descendant"),
-    ).toBe("true");
+    fireEvent.click(pagesButton());
+    fireEvent.click(screen.getByRole("link", { name: "Mods" }));
+    expect(expanded()).toBe("false");
+
+    fireEvent.click(pagesButton());
+    fireEvent.keyDown(document, { key: "Escape" });
+    expect(expanded()).toBe("false");
+    expect(document.activeElement).toBe(pagesButton());
+
+    fireEvent.click(pagesButton());
+    fireEvent.pointerDown(document.body);
+    expect(expanded()).toBe("false");
   });
 
   it("closes the docs dropdown when the viewport switches to desktop", () => {
@@ -233,10 +127,9 @@ describe("MobileDocsNav", () => {
       vi.fn(() => query),
     );
 
-    renderMobileNav("/docs/");
-    openNav();
-
-    const trigger = screen.getByRole("button", { name: "Navigate docs" });
+    renderMobileNav("/docs/desktop/");
+    const trigger = pagesButton();
+    fireEvent.click(trigger);
     expect(trigger.getAttribute("aria-expanded")).toBe("true");
 
     act(() => {

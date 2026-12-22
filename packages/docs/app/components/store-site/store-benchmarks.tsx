@@ -5,7 +5,7 @@ import { GridInner, PageSection } from "../website-redesign/page-grid";
 import { benchmarkIndex, benchmarkMethodology } from "./benchmark-pages";
 import { alternatives, alternativesPath } from "./store-alternatives-data";
 import { Ranking, type RankingRows } from "./store-benchmark-ranking";
-import { fileResult } from "./store-file-results";
+import { guideScore } from "./store-file-results";
 import { StoreDisclaimer } from "./store-parts";
 import { useStorePath } from "./store-site-flag";
 type CategoryId = "all" | "creative" | "editors" | "office" | "data";
@@ -44,7 +44,7 @@ export function StoreBenchmarks({ rows }: { rows: RankingRows }) {
   const [category, setCategory] = useState<CategoryId>("all");
   const ranked = rows
     .filter((r) => category === "all" || category === r.category)
-    .map((row) => ({ ...row, compatibility: fileResult(row.app) }));
+    .map(guideScore);
   return (
     <div className="builder-brand-tokens font-[family-name:var(--b-font-sans)] text-[var(--b-text-primary)]">
       <PageSection gridLines="edges" className="overflow-clip!">

@@ -49,7 +49,7 @@ npx an-mod@latest opencode opencode-diff-bookmarks
 | `shortcut add <app>`    | `~/Applications`에 macOS 실행기를 만듭니다.                                                                                                                                                           |
 | `shortcut remove <app>` | 실행기를 제거하고 소스 체크아웃은 유지합니다.                                                                                                                                                         |
 | `search`, `find`        | ID, 제목, 요약, 앱을 검색합니다. 여러 단어 쿼리는 따옴표로 감싸세요.                                                                                                                                  |
-| `skills install`        | [에이전트 스킬](/docs/mod-cli/#skills) 다섯 개를 설치합니다. `--agent <name>`, `--global`, `--yes`, `--json --yes`                                                                                    |
+| `skills install`        | [에이전트 스킬](/docs/skills/#skills) 다섯 개를 설치합니다. `--agent <name>`, `--global`, `--yes`, `--json --yes`                                                                                     |
 | `info <ref>`            | ID나 소스 ID로 스토어 항목을 확인합니다.                                                                                                                                                              |
 
 검색은 실시간 인덱스를 시도한 뒤 검증된 캐시, 그다음 번들 카탈로그를 시도합니다. 캐시되지 않은 소스 파일을 가져오려면 여전히 연결이 필요합니다.
@@ -94,7 +94,7 @@ npx an-mod updates disable
 
 검토 브랜치는 `.agent-native/mods.lock.json`을 추적합니다. 이 파일은 업스트림 커밋, 저장소, 소스 트리, 순서가 정해진 베이스 패치, 각 mod의 영수증을 기록합니다. 영수증에는 ID, 소스, 다이제스트, 의도, 검사, 복구가 필요했는지가 포함됩니다. 패치와 함께 파일을 검토하세요.
 
-`--desktop-base`를 설치 시 요청하지 않는 한 CLI는 일반 업스트림에서 시작합니다. 이 옵션은 카탈로그의 순서가 정해진 베이스 패치를 적용합니다. Agent-Native Desktop 프로필은 건드리지 않습니다. 호스트 전용 항목에는 [Desktop](/docs/mods/)을 사용하세요. 소스 변경은 [고정 Git 참조](/docs/mod-cli-publish/#share)를 공유하거나 Git에서 브랜치를 검토하세요.
+`--desktop-base`를 설치 시 요청하지 않는 한 CLI는 일반 업스트림에서 시작합니다. 이 옵션은 카탈로그의 순서가 정해진 베이스 패치를 적용합니다. Agent-Native Desktop 프로필은 건드리지 않습니다. 호스트 전용 항목에는 [Desktop](/apps/mods/)을 사용하세요. 소스 변경은 [고정 Git 참조](/docs/mod-cli-publish/#share)를 공유하거나 Git에서 브랜치를 검토하세요.
 
 ## 종료 코드 {#exit-codes}
 

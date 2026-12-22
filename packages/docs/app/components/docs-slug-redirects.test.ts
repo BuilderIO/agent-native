@@ -104,6 +104,19 @@ describe("resolveFragmentRedirect", () => {
     }
   });
 
+  it("sends section links that used to live at /docs/ to Getting Started", () => {
+    expect(resolveFragmentRedirect("index", "#connect-an-llm")).toBe(
+      "/docs/getting-started#connect-an-llm",
+    );
+  });
+
+  it("sends the skill sections of the CLI page to the Skills page", () => {
+    expect(resolveFragmentRedirect("mod-cli", "#skills")).toBe(
+      "/docs/skills#skills",
+    );
+    expect(resolveFragmentRedirect("mod-cli", "#setup")).toBeUndefined();
+  });
+
   it("leaves the deployment page's own section anchors alone", () => {
     expect(
       resolveFragmentRedirect("deployment", "#whats-next"),

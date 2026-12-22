@@ -34,6 +34,7 @@ import {
 import { loadSiteContentFromDisk } from "../lib/site-content-node";
 import { communityApps } from "./components/community-apps";
 import {
+  DOCS_HOME_SLUG,
   DOCS_LOCALES,
   docsLocaleFromSegment,
   docsMarkdownPathForSlug,
@@ -58,6 +59,13 @@ import {
   buildStorePages,
   buildModPages,
 } from "./components/store-site/store-pages";
+import {
+  appValues,
+  gradeColumns,
+  gradesMarkdown,
+  rankApps,
+  rankingNote,
+} from "./components/store-site/store-scoring";
 import enUS from "./i18n/en-US";
 import { LEGAL_POLICY_METADATA } from "./legal-policy-list";
 import {
@@ -252,6 +260,7 @@ export function buildPrerenderPaths(): string[] {
     .filter(
       (page) =>
         !draftSlugs.has(page.docSlug) &&
+        page.docSlug !== DOCS_HOME_SLUG &&
         page.docSlug !== "getting-started" &&
         !isRedirectedDocsPath(page.path) &&
         !isRequestRenderedAppPath(page.path) &&
@@ -808,6 +817,25 @@ function titleFromSlug(slug: string): string {
 }
 
 function benchmarkPages() {
+  const result = rankApps(benchmarkRows().map(guideScore));
+  const note = rankingNote(result);
+  const list = (title: string, rows: typeof result.ranked) =>
+    rows.length
+      ? [
+          "## " + title,
+          "",
+          ...rows.map((row) =>
+            [
+              `- [${row.app} vs. ${row.original}](${benchmarkHref(row)})`,
+              ...gradesMarkdown(
+                appValues(row),
+                gradeColumns.map(() => true),
+              ).map((line) => line.slice(2)),
+            ].join("; "),
+          ),
+          "",
+        ]
+      : [];
   return [
     ...buildReviewPages(guideScore, SITE_URL),
     {
@@ -817,10 +845,9 @@ function benchmarkPages() {
         "",
         benchmarkIndex.description,
         "",
-        ...benchmarkRows().map(
-          (row) => `- [${row.app} vs. ${row.original}](${benchmarkHref(row)})`,
-        ),
-        "",
+        ...(note ? [note, ""] : []),
+        ...list("Rankings", result.ranked),
+        ...list("Not ranked yet", result.unranked),
         `- [${benchmarkMethodology.title}](${benchmarkMethodology.path})`,
         "",
         `## [All comparison guides](${alternativesPath})`,

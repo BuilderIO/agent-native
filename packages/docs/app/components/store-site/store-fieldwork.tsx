@@ -34,6 +34,8 @@ export type Feedback = {
     label: string;
     counts: [number, number, number];
     graded?: boolean;
+    /** Collected and labeled again under the final grade rule. */
+    rechecked?: boolean;
   }[];
   bugReports?: Record<string, number>;
   love?: string;

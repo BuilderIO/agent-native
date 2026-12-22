@@ -32,11 +32,26 @@ it("scores the known months that had a release", () => {
 
 it("grades originals and alternatives by the same rule, under either name", () => {
   expect(required("Adobe Photoshop")).toEqual(required("Photoshop"));
-  expect(required("Photoshop").score).toBeNull();
+  // oracle-change: Adobe dates its December 2025 and March 2026 releases, so only October has none and Photoshop has a grade.
+  expect(required("Photoshop").score).toBeCloseTo(91.7, 1);
+  expect(required("Adobe Acrobat").score).toBeNull();
   expect(required("Adobe InDesign").score).toBeCloseTo(83.3, 1);
   expect(required("Adobe Illustrator").score).toBe(75);
   expect(required("SVG-Edit").score).toBe(25);
   expect(releaseSummary(required("Excalidraw"))).toContain("not yet graded");
+  // One rule for every product: name the months that count.
+  expect(releaseSummary(required("GridCraft"))).toBe(
+    "a public release in every full month since October 2026",
+  );
+  expect(releaseSummary(required("OpenPencil"))).toBe(
+    "public releases in 7 of 9 full months since March 2026",
+  );
+  expect(releaseSummary(required("LibreOffice Calc"))).toBe(
+    "public releases in 11 of the last 12 months",
+  );
+  expect(releaseSummary(required("Notion"))).toBe(
+    "a public release in all 11 months we could check, out of the last 12",
+  );
 });
 
 it("marks only products with less than a year of releases as new", () => {
@@ -77,7 +92,7 @@ it("draws public projects on one scale and leaves out private code", () => {
   expect(
     view.getByRole("link", { name: "Microsoft Excel" }).closest("li")
       ?.textContent,
-  ).toBe("Microsoft Excel: public releases in 12 of 12 months");
+  ).toBe("Microsoft Excel: a public release in each of the last 12 months");
 });
 
 it("shows the evidence straight away when there is nothing to chart", () => {
@@ -91,7 +106,9 @@ it("shows the evidence straight away when there is nothing to chart", () => {
 
 it("puts the grades and the charts in Markdown", () => {
   const text = developmentMarkdown(["Microsoft Excel", "GridCraft"]).join("\n");
-  expect(text).toContain("A (100) · public releases in 12 of 12 months");
+  expect(text).toContain(
+    "A (100) · a public release in each of the last 12 months",
+  );
   expect(text).toContain("New: first released October 2026");
   expect(text).toMatch(/\[GridCraft\]\(https:\/\/github\.com\S+\): Jun 0/);
 });

@@ -47,7 +47,7 @@ const marks = {
   missing: [IconX, "bg-white/5 text-[var(--b-text-secondary)]"],
   unknown: [IconQuestionMark, "bg-white/5 text-[var(--b-text-secondary)]"],
 } as const;
-function Mark({ status }: { status: Status }) {
+export function Mark({ status }: { status: Status }) {
   const [Glyph, style] = marks[status];
   return (
     <span
@@ -346,7 +346,7 @@ export function FeatureReport({
                                 </button>
                               </TooltipTrigger>
                               <TooltipContent className="max-w-xs">
-                                {note}
+                                {note || labels[status]}
                               </TooltipContent>
                             </Tooltip>
                           )}
@@ -359,10 +359,12 @@ export function FeatureReport({
                         className="bg-white/[0.025] p-0"
                       >
                         <div className="sticky start-0 w-fit max-w-[min(85vw,70ch)] p-4">
-                          <p className="m-0 text-base leading-relaxed text-[var(--b-text-secondary)]">
-                            {note}
-                          </p>
-                          <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2">
+                          {note && (
+                            <p className="mt-0 mb-3 text-base leading-relaxed text-[var(--b-text-secondary)]">
+                              {note}
+                            </p>
+                          )}
+                          <div className="flex flex-wrap gap-x-5 gap-y-2">
                             {sources.map(
                               (url, i) =>
                                 url && (

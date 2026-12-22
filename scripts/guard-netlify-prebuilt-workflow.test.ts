@@ -3005,7 +3005,6 @@ describe("production Netlify site concurrency guard", () => {
       );
     };
     needsSourceFreshness("pause-netlify-builds");
-    needsSourceFreshness("migrate");
     needsSourceFreshness("deploy");
 
     assert(freshness);
@@ -3096,12 +3095,10 @@ describe("production Netlify site concurrency guard", () => {
       String(pauseMutation.if),
       /steps\.docs_post_queue_freshness\.outputs\.current == 'true'/,
     );
-    for (const jobName of ["migrate", "deploy"]) {
-      assert.match(
-        String(jobs[jobName]!.if),
-        /needs\.pause-netlify-builds\.outputs\.freshness_current == 'true'/,
-      );
-    }
+    assert.match(
+      String(jobs.deploy.if),
+      /needs\.pause-netlify-builds\.outputs\.freshness_current == 'true'/,
+    );
 
     const workflow = readWorkflow(
       ".github/workflows/deploy-netlify-prebuilt.yml",
@@ -3239,7 +3236,7 @@ describe("production Netlify site concurrency guard", () => {
     assert.doesNotMatch(String(releaseMigration.run), /pnpm install/);
     assert.match(
       String(preMigrationFreshness.if),
-      /inputs\.target == 'production'[\s\S]*inputs\.migration_only \|\|[\s\S]*inputs\.deploy && inputs\.deploy_mode == 'production' &&\s*inputs\.caller != 'docs'/,
+      /inputs\.target == 'production'[\s\S]*inputs\.migration_only \|\|[\s\S]*inputs\.deploy && inputs\.deploy_mode == 'production'/,
     );
     assert.match(
       String(releaseMigration.if),
@@ -3251,13 +3248,33 @@ describe("production Netlify site concurrency guard", () => {
     );
     assert.match(
       String(releaseMigration.if),
-      /inputs\.deploy && inputs\.deploy_mode == 'production' &&\s*inputs\.caller != 'docs'/,
+      /inputs\.deploy && inputs\.deploy_mode == 'production'/,
     );
-    assert(
-      steps.indexOf(releaseMigration) < steps.indexOf(netlifyBuild),
-      "docs production migration must run before the Netlify build",
+    // oracle-change: the docs caller uses the same in-job migration as fleet publishes.
+    for (const step of [
+      installMigrationDependencies,
+      preMigrationFreshness,
+      releaseMigration,
+    ]) {
+      assert.doesNotMatch(String(step.if), /inputs\.caller/);
+    }
+    const requiredMigration = steps.at(steps.indexOf(netlifyBuild) - 1);
+    assert(requiredMigration);
+    assert.equal(releaseMigration.id, "release_migration");
+    assert.equal(
+      steps.indexOf(releaseMigration) + 1,
+      steps.indexOf(requiredMigration),
     );
+    assert.match(
+      String(requiredMigration.if),
+      /steps\.release_migration\.outcome != 'success'/,
+    );
+    assert.match(String(requiredMigration.run), /exit 1/);
     const netlifyBuildEnv = netlifyBuild.env as Workflow;
+    assert.equal(
+      netlifyBuildEnv.AGENT_NATIVE_DOCS_WORKSPACE_SHA,
+      "${{ inputs.target == 'production' && inputs.site == 'fw' && steps.release_migration.outcome == 'success' && steps.source.outputs.source_ref || '' }}",
+    );
     assert.match(
       String(netlifyBuildEnv.SKIP_BUILD_MIGRATIONS),
       /inputs\.target == 'production'[\s\S]*source_template == 'mail'[\s\S]*source_template == '@agent-native\/docs'/,
@@ -4663,16 +4680,20 @@ describe("production Netlify site concurrency guard", () => {
     assert.deepEqual(deploy?.needs, [
       "docs-source-freshness",
       "pause-netlify-builds",
-      "migrate",
-    ]);
-    assert.deepEqual(jobs.migrate.needs, [
-      "docs-source-freshness",
-      "pause-netlify-builds",
     ]);
     assert.deepEqual(ownership.needs, ["docs-source-freshness"]);
     assert.match(String(deploy?.if), /always\(\)/);
-    assert.match(String(deploy?.if), /needs\.migrate\.result == 'success'/);
-    assert.equal((jobs.migrate.with as Workflow).migration_only, true);
+    assert.equal(
+      deploy.uses,
+      "./.github/workflows/deploy-netlify-prebuilt.yml",
+    );
+    const inputs = deploy.with as Workflow;
+    assert.equal(inputs.target, "production");
+    assert.equal(inputs.site, "fw");
+    assert.equal(inputs.deploy, true);
+    assert.equal(inputs.deploy_mode, "production");
+    assert.equal(inputs.migration_only, false);
+    assert.equal(inputs.skip_build_migrations, true);
     const steps = (ownership?.steps as Array<Workflow>).filter(Boolean);
     const sourceCheckout = steps.find((step) => {
       const withValues = step.with as Workflow | undefined;
@@ -4726,11 +4747,7 @@ describe("production Netlify site concurrency guard", () => {
       "${{ steps.pause.outputs.cutover_acquired }}",
     );
     const restore = jobs["restore-netlify-builds"];
-    assert.deepEqual(restore?.needs, [
-      "pause-netlify-builds",
-      "migrate",
-      "deploy",
-    ]);
+    assert.deepEqual(restore.needs, ["pause-netlify-builds", "deploy"]);
     assert.match(String(restore?.if), /always\(\)/);
     assert.match(String(restore?.if), /!cancelled\(\)/);
     assert.equal(
@@ -4758,7 +4775,6 @@ describe("production Netlify site concurrency guard", () => {
     assert.deepEqual(report.needs, [
       "docs-source-freshness",
       "pause-netlify-builds",
-      "migrate",
       "deploy",
       "restore-netlify-builds",
     ]);
@@ -4850,7 +4866,6 @@ describe("production Netlify site concurrency guard", () => {
     const published = {
       "docs-source-freshness": result("success"),
       "pause-netlify-builds": result("success"),
-      migrate: result("success"),
       deploy: result("success"),
       "restore-netlify-builds": result("success"),
     };
@@ -4858,7 +4873,6 @@ describe("production Netlify site concurrency guard", () => {
     const handedOver = {
       ...published,
       "pause-netlify-builds": result("skipped"),
-      migrate: result("skipped"),
       deploy: result("skipped"),
     };
     const publishedRun = (id: number): EarlierRun => ({
@@ -4956,16 +4970,17 @@ describe("production Netlify site concurrency guard", () => {
         ([id, job]) => [id, String(job.name)],
       ),
     );
-    for (const id of [
-      "docs-source-freshness",
-      "pause-netlify-builds",
-      "migrate",
-      "deploy",
+    for (const name of [
+      jobNames["docs-source-freshness"],
+      jobNames["pause-netlify-builds"],
+      "Migrate docs production schema / production fw prebuilt deploy",
+      jobNames.deploy,
     ]) {
+      assert(name);
       const stepFailed: EarlierRun = {
         id: 99,
         conclusion: "failure",
-        jobs: [{ name: jobNames[id]!, conclusion: "failure" }],
+        jobs: [{ name, conclusion: "failure" }],
       };
       assert.match(
         (await decide(published, [stepFailed])).text,
