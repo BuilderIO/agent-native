@@ -9,6 +9,16 @@ On December 19, 2026 Pacific time, four upstream apps ran outside Agent-Native o
 
 Only Memos includes navigation. The other apps used locally replayed web assets with unmatched requests blocked. The selected images show run one except for Super Productivity, which shows a separate replay after dismissing the hint.
 
+## Reopening two pages in NoteCraft for Mac
+
+On December 22, 2026, we ran [NoteCraft 0.0.41](https://github.com/AlienTechSoftware/notecraft/releases/tag/v0.0.41), build 2492, on an M4 Max Mac with network access blocked. This was a separate, untimed check. The Store uses version 0.0.34. We haven’t repeated the browser reload check there.
+
+1. Create a local notebook. Save **Harbor survey** with the text **Amber buoy** and **Dock plan** with **Cobalt cleat**. Use the default HTML format.
+2. Quit and reopen the editor. It restored Dock plan. We switched to Harbor survey and back twice. Both pages kept their titles and bodies. Dock plan displayed a Noto Sans fallback warning, but the text was readable.
+3. From Dock plan, search all pages for **buoy**. From Harbor survey, search for **cleat**. Each search returned one page and highlighted the matching word when we opened it. Neither word appeared in a title.
+
+After we quit again, both HTML files still matched the originals byte for byte. We didn’t test drawing persistence, sync or OneNote for Mac.
+
 ## Replay
 
 Use a disposable copy of this proof directory on Apple silicon with Node 26.13.0, npm, sqlite3, curl, tar and port 18475 free. The commands overwrite the copied observations. The web manifests pin original responses by SHA-256. Upstream assets and binaries are excluded. If URLs change, exact replay requires the original matching files in assets/ named by their manifest IDs. The restore step rejects changed content. The synthetic database seed generates a disposable account identifier for replay.

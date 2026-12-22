@@ -327,8 +327,8 @@ const tables: Partial<Record<string, Reading["comparison"]>> = {
       ],
       [
         "Check before switching",
-        "Reopen the .comp file. Can you still change a word?",
-        "Reopen the .pcraft file. Can you still paint on the mask?",
+        "Reopen the .comp file and double-click the text. Check the words on the canvas, since the layer name can be out of date.",
+        "Reopen the .pcraft file and paint another stroke on the mask. Disable the mask and check the exported PNG.",
         "Does the exported color match your reference?",
       ],
     ],

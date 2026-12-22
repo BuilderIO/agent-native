@@ -222,16 +222,33 @@ const reports: Partial<Record<string, Report>> = {
     },
     trial: {
       summary:
-        "openDAW kept all eight seconds of music and added **245 ms of silence** at the end. For a four-bar loop at 120 BPM in 4/4, trim to the music before repeating it.",
+        "openDAW and Helio **kept both MIDI edits** after we reopened each project. We raised one note a semitone and moved it half a beat later. The other 15 notes kept their pitch and position.",
       method:
-        "December 19–20, 2026 · In three openDAW 0.5.2 exports, the clip began two seconds in. Each WAV had 11,744 silent frames after the clip at 48 kHz. A separate four-second test added 151 ms, so check your own end point. We couldn’t verify Helio’s MIDI workflow and didn’t run Ableton Live.",
-      source: "media/README.md#what-changed-in-the-wav",
+        "December 19–22, 2026 · openDAW Studio 0.5.2 kept all 16 velocities at 96 but left tempo and meter out of the region export. Helio 3.18 for Mac exported every velocity at 95. A separate openDAW WAV test added 245 ms of silence after eight seconds of music. We didn’t run Ableton Live.",
+      source: "media/README.md#editing-a-midi-note-in-opendaw-and-helio",
       runs: [],
       images: [
         {
           app: "openDAW",
           src: "/store-preview/workflows/media-opendaw.webp",
           caption: "The waveform in openDAW starts one bar into the project.",
+        },
+        {
+          app: "openDAW",
+          src: "/store-preview/workflows/opendaw-midi-reopen.webp",
+          caption:
+            "After reopening, the selected note in openDAW’s lower editor sits halfway between beats three and four of bar three.",
+        },
+        {
+          app: "Helio",
+          src: "/store-preview/workflows/helio-mac-pitch.webp",
+          caption: "The selected note in bar three moved from C5 to C-sharp 5.",
+        },
+        {
+          app: "Helio",
+          src: "/store-preview/workflows/helio-mac-position.webp",
+          caption:
+            "The same note starts half a beat later and keeps its original length.",
         },
       ],
     },
@@ -5597,10 +5614,10 @@ const reports: Partial<Record<string, Report>> = {
           name: "Keep edits after closing",
           id: "keep-edits-after-closing",
           values: ["verified", "missing"],
-          note: "OneNote saves as you work. In standalone NoteCraft, reloading clears your pages even if the browser remembers your settings.",
+          note: "OneNote saves as you work. In a NoteCraft browser session without file storage, closing the tab loses your pages. The separate Mac app kept both local pages we saved.",
           sources: [
             "https://support.microsoft.com/en-us/onenote/onenote-help-and-learning/basic-tasks-in-onenote-on-windows",
-            "https://www.agent-native.com/apps/store/notecraft/",
+            "https://github.com/BuilderIO/agent-native/blob/b9c412b8fc27a7732cca5314ac5f607281feb174/mods/notecraft/001-web-build.patch#L718-L730",
           ],
         },
         {
@@ -5627,7 +5644,7 @@ const reports: Partial<Record<string, Report>> = {
           name: "Pen sketches",
           id: "pen-sketches",
           values: ["verified", "verified"],
-          note: "NoteCraft works for trying out a drawing. Capture it before refreshing or closing the tab.",
+          note: "In the browser demo, capture your drawing before refreshing or closing the tab.",
           sources: [
             "https://support.microsoft.com/en-us/onenote/onenote-help-and-learning/basic-tasks-in-onenote-on-windows",
             "https://www.agent-native.com/apps/store/notecraft/",
@@ -5657,9 +5674,9 @@ const reports: Partial<Record<string, Report>> = {
     },
     trial: {
       summary:
-        "Refreshing the NoteCraft 0.0.39 demo **erased a newly titled page**. The Store ships 0.0.34. We haven’t run that reload check in the Store version.",
+        "NoteCraft 0.0.41 for Mac **kept both local pages** after we quit and reopened it. Searching for a word in each page’s text found the right page. Reloading the 0.0.39 browser demo erased a new page.",
       method:
-        "December 19, 2026 · We created a page titled “Harbor survey” in the NoteCraft 0.0.39 demo. The title appeared in all five checks. Reloading cleared the demo.",
+        "December 19–22, 2026 · Both Mac files stayed byte-for-byte identical through two round trips between pages and two searches. The demo showed the title in all five checks before reload. We haven’t repeated the reload test in the Store edition, 0.0.34.",
       source: "notes/README.md#harbor-survey",
       runs: [],
       images: [
@@ -5667,7 +5684,13 @@ const reports: Partial<Record<string, Report>> = {
           app: "NoteCraft",
           src: "/store-preview/workflows/notes-note.webp",
           caption:
-            "The new page title appears in the page list and above the empty note body.",
+            "The 0.0.39 browser demo shows the new page title before reloading.",
+        },
+        {
+          app: "NoteCraft",
+          src: "/store-preview/workflows/notecraft-mac-search.webp",
+          caption:
+            "After relaunch, NoteCraft for Mac found buoy in the body of Harbor survey.",
         },
       ],
     },
@@ -6123,9 +6146,9 @@ const reports: Partial<Record<string, Report>> = {
     },
     trial: {
       summary:
-        "LightCraft **preserved the star rating in a smaller JPEG**. PhotoCraft exported two layered files after a horizontal flip. Undo restored **every original pixel** in both files.",
+        "We could still **edit the headline in Compositor** and **paint on the mask in PhotoCraft** after reopening both projects. When we disabled the mask, the canvas still showed transparent stripes. The PNG matched the original, and reopening the saved project refreshed the canvas.",
       method:
-        "December 19–20, 2026 · We resized a 3,900 × 3,900 photo at JPEG quality 90 in LightCraft 0.22.0 and checked two PSDs after flipping and undoing in PhotoCraft 0.24.6. A separate poster kept all five layers after we inverted the title and saved it in the demo editor.",
+        "December 19–22, 2026 · We reopened native projects in Compositor 1.9.5 and PhotoCraft 0.24.6 for Mac. We compared the PNGs after changing one word and painting a second stroke. In a separate browser check, LightCraft 0.22.0 kept the star rating in a smaller JPEG. We didn’t run Pixelmator Pro.",
       source: "visual/README.md",
       runs: [],
       images: [

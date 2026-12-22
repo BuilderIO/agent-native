@@ -106,12 +106,12 @@ export const docsGuides: Partial<Record<string, Reading>> = {
     ],
   },
   onenote: {
-    lead: "Keep the meeting notes in OneNote. Use NoteCraft to sketch beside a paragraph during a call. Before closing the tab, copy any new text back to OneNote and attach a copy of the sketch.",
+    lead: "Use OneNote for a shared notebook. NoteCraft for Mac kept our local text pages after we quit. If you’re sketching in the browser demo, save a copy before closing the tab.",
     options: {
       notecraft: {
         fit: "Sketch beside a paragraph during a call.",
         detail:
-          "In NoteCraft, try File → Print → Save as PDF. Open the saved file and check that the text and pen marks appear together. If the download fails or anything is missing, take a screenshot before closing the tab. Draw directly in OneNote if you need to edit the strokes later.",
+          "In the NoteCraft browser editor, try File → Print → Save as PDF. Open the saved file and check that the text and pen marks appear together. If the download fails or anything is missing, take a screenshot before closing the tab. Draw directly in OneNote if you need to edit the strokes later.",
       },
     },
     notes: [
@@ -180,7 +180,7 @@ export const docsGuides: Partial<Record<string, Reading>> = {
       helio: {
         fit: "Write melodies against a scale on an Apple silicon Mac.",
         detail:
-          "Import the bass part as a MIDI file. Set the scale, change a note in the piano roll and save a .helio project. Keep the vocal recording in your audio editor.",
+          "Import a MIDI file and select a note in the piano roll. Press Up to raise it one semitone. Press Right to move it later. At our starting zoom, one press moved it half a beat. Check the exported velocities before replacing your original.",
       },
     },
     notes: [
