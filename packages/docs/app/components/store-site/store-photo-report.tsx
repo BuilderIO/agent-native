@@ -24,10 +24,10 @@ import { ExpandRows } from "./store-expand-rows";
 import { Grade } from "./store-grade";
 import { Highlights } from "./store-highlights";
 import {
-  evidenceNote,
   evidenceUrl,
   featureReport,
   featureIntro,
+  featuresNote,
   labels,
   reportCopy,
   type Status,
@@ -427,7 +427,7 @@ export function FeatureReport({
       )}
       <div className="mt-4 flex flex-wrap items-baseline justify-between gap-3 text-sm text-[var(--b-text-secondary)]">
         <p className="m-0">
-          {evidenceNote}{" "}
+          {featuresNote(report.rows)}{" "}
           <a className={sourceLink} href={evidenceUrl + "#feature-checks"}>
             {article.method}
           </a>

@@ -2,8 +2,16 @@ import { reviewCopy } from "../store-review-data";
 import type { Inline, StoryStudy, Study, Verdict } from "./types";
 
 const link = (text: string, href: string) => "[" + text + "](" + href + ")";
+/** Puts a dot between two links in a row, so their names don't run together. */
+export const separateLinks = (parts: Inline[]) =>
+  parts.flatMap((part, i): Inline[] =>
+    typeof part === "object" && typeof parts[i - 1] === "object"
+      ? [" · ", part]
+      : [part],
+  );
+
 export const inlineMarkdown = (parts: Inline[]) =>
-  parts
+  separateLinks(parts)
     .map((part) =>
       typeof part === "string" ? part : link(part.text, part.href),
     )

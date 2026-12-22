@@ -3,7 +3,7 @@ import { guideData } from "./guides/comparisons";
 import type { FeedbackGap } from "./store-community-data";
 import { development } from "./store-development";
 import { display, letterGrade } from "./store-grade";
-import type { Status } from "./store-photo-report-data";
+import { countsTowardFeatures, type Status } from "./store-photo-report-data";
 
 export type RankingRows = ReturnType<typeof benchmarkRows>;
 export type RankedApp = RankingRows[number] & {
@@ -33,6 +33,7 @@ export const benchmarkFields = [
 export const notGraded = "Not yet graded";
 export const discontinued = "No longer available";
 type FeatureRow = {
+  id?: string;
   values: readonly Status[];
   sources: readonly string[];
   tested?: readonly number[];
@@ -59,18 +60,21 @@ function cautiousShare(statuses: readonly Status[]) {
 }
 /**
  * The Features grade. A row we couldn’t check can’t raise it, and neither can
- * the extra features we checked for one app only.
+ * the extra features we checked for one app only. Source access is part of
+ * Customization, so its row isn’t counted here as well.
  */
 export function featureScore(
   rows: readonly FeatureRow[],
   index: number,
   extra: readonly Status[] = [],
 ) {
-  const shared = rows.map(({ values, sources, tested }): Status => {
-    const status = values.at(index) ?? "unknown";
-    const backed = sources.at(index) || tested?.includes(index);
-    return status === "verified" && !backed ? "unknown" : status;
-  });
+  const shared = rows
+    .filter(countsTowardFeatures)
+    .map(({ values, sources, tested }): Status => {
+      const status = values.at(index) ?? "unknown";
+      const backed = sources.at(index) || tested?.includes(index);
+      return status === "verified" && !backed ? "unknown" : status;
+    });
   const score = cautiousShare(shared);
   const longer = cautiousShare([...shared, ...extra]);
   return score === null || longer === null ? null : Math.min(score, longer);
@@ -282,7 +286,7 @@ export function gradeCoverage(
     note: list
       ? list.charAt(0).toUpperCase() +
         list.slice(1) +
-        (names.length > 1 ? " grades are coming." : " grade is coming.")
+        (names.length > 1 ? " aren’t graded yet." : " isn’t graded yet.")
       : products.some((product) => product.overall === null)
         ? `An app gets an overall grade once it has a grade in ${everyCategory(countsFeedback)}.`
         : undefined,
