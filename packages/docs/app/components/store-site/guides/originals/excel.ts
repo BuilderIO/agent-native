@@ -23,18 +23,7 @@ export const excel: OriginalGuide = {
   ],
   plans:
     "Microsoft 365 Personal costs $9.99 a month, or $99.99 a year. Office Home 2024 is $179.99 once. Excel on the web is free with a Microsoft account. Checked December 2026.",
-  choices: [
-    [
-      "LibreOffice Calc",
-      "https://www.libreoffice.org/discover/calc/",
-      "for a full free office suite that can run some Excel macros",
-    ],
-    [
-      "GenOffice Sheets",
-      "https://github.com/genspark-ai/genoffice",
-      "for a free suite with an AI agent beside every document",
-    ],
-  ],
+  choices: [],
   guideLink: "Compare Excel alternatives",
   studies: [],
 };
