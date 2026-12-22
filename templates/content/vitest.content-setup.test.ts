@@ -27,3 +27,15 @@ describe("suite-level fetch mocks", () => {
     expect(fetchMock).toHaveBeenCalledOnce();
   });
 });
+
+test("returns empty review data and missing collaboration snapshots for fixture reads", async () => {
+  const response = await fetch(
+    "/_agent-native/actions/list-review-comments?documentId=fixture",
+  );
+  expect(await response.json()).toMatchObject({
+    comments: [],
+    summary: { openCount: 0 },
+  });
+  const state = await fetch("/_agent-native/collab/fixture/state");
+  expect(state.status).toBe(404);
+});
