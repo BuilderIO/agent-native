@@ -5965,6 +5965,7 @@ describe("mountActionRoutes", () => {
     expect(allowHeaders).toContain("x-agent-native-embed-target");
     expect(allowHeaders).toContain("x-request-source");
     expect(allowHeaders).toContain("x-user-timezone");
+    expect(allowHeaders).toContain("x-user-locale");
     expect(allowHeaders).toContain("x-agent-native-session-id");
     expect(allowHeaders.split(",")).toContain("x-content-save-origin");
     expect(getOwnerFromEvent).not.toHaveBeenCalled();
@@ -8215,7 +8216,11 @@ describe("action boundary error classification", () => {
       "padded-call-test",
       provider,
     );
-    const run = vi.fn(async () => ({ ok: true }));
+    const run = vi.fn(
+      async (_args: { id: string; title?: string; label?: string }) => ({
+        ok: true,
+      }),
+    );
     mockCountActionFailure.mockClear();
     try {
       mountActionRoutes(
@@ -8237,14 +8242,13 @@ describe("action boundary error classification", () => {
           }) as any,
         },
       );
-      // `title: null` is padding, but `label: ""` could be a real clear.
       const event = {
         _method: "POST",
         req: { json: async () => ({ id: "a", title: null, label: "" }) },
       };
       const result = await mounted[0].handler(event);
 
-      expect((event as any)._status).toBe(400);
+      expect((event as typeof event & { _status?: number })._status).toBe(400);
       expect(result).toEqual({
         error: expect.stringContaining(
           "Retry the native tool with sparse JSON",

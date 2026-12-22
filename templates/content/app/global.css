@@ -3588,6 +3588,84 @@ button.discussion-subject-quote:hover {
   text-decoration: none;
 }
 
+/* A suggestion that rewrites code reads as a line diff: the lines it changes
+   are struck through where they stand, and the lines it writes follow them as
+   one block, each whole. Inside a changed line, the part that differs is
+   tinted. */
+.content-editor .suggestion-code-removed {
+  color: hsl(var(--muted-foreground));
+  text-decoration: line-through;
+  text-decoration-color: hsl(var(--muted-foreground) / 0.8);
+}
+.content-editor .suggestion-code-removed * {
+  color: inherit;
+}
+.content-editor .suggestion-code-removed-change {
+  background: hsl(var(--destructive) / 0.18);
+  text-decoration: line-through;
+  text-decoration-color: hsl(var(--destructive));
+}
+/* The block spans the code block's padding, so its edge bar sits where the
+   code block starts, and it widens with long lines that scroll. */
+.content-editor .suggestion-code-lines[data-suggestion-widget] {
+  display: block;
+  box-sizing: border-box;
+  width: max-content;
+  min-width: calc(100% + 2.2em);
+  margin-inline: -1.1em;
+  padding-inline: 1.1em;
+  background: hsl(var(--suggestion) / 0.12);
+  box-shadow: inset 2px 0 hsl(var(--suggestion) / 0.55);
+  color: hsl(var(--suggestion));
+  /* ProseMirror sets white-space: normal on uneditable nodes; code keeps its
+     spaces and the block's wrapping. */
+  white-space: inherit;
+}
+.content-editor
+  .content-code-block[data-wrap="true"]
+  .suggestion-code-lines[data-suggestion-widget] {
+  width: auto;
+}
+.content-editor .suggestion-code-line {
+  display: block;
+}
+/* When the new lines end the code block, ProseMirror's caret helpers after
+   them would open an empty line under the diff. */
+.content-editor
+  .suggestion-code-lines[data-suggestion-widget]
+  + img.ProseMirror-separator,
+.content-editor
+  .suggestion-code-lines[data-suggestion-widget]
+  + img.ProseMirror-separator
+  + br.ProseMirror-trailingBreak,
+.content-editor
+  .suggestion-code-lines[data-suggestion-widget]
+  + br.ProseMirror-trailingBreak {
+  display: none !important;
+}
+.content-editor .suggestion-code-added-change {
+  border-radius: 0.2em;
+  background: hsl(var(--suggestion) / 0.22);
+}
+.content-editor
+  .suggestion-code-lines.suggestion-highlight--active[data-suggestion-widget] {
+  background: hsl(var(--suggestion) / 0.16);
+  box-shadow: inset 3px 0 hsl(var(--suggestion));
+  text-decoration: none;
+}
+.content-editor .suggestion-code-removed.suggestion-highlight--active {
+  background: none;
+  box-shadow: none;
+  color: hsl(var(--foreground));
+  text-decoration: line-through;
+  text-decoration-color: hsl(var(--foreground) / 0.7);
+  text-decoration-thickness: auto;
+}
+.content-editor .suggestion-code-removed-change.suggestion-highlight--active {
+  background: hsl(var(--destructive) / 0.25);
+  text-decoration-color: hsl(var(--destructive));
+}
+
 /* Comment composer. Rests as a filled single-line field; expands into a
    bordered box with a toolbar once focused or filled. */
 [data-comment-composer] .comment-composer-area {

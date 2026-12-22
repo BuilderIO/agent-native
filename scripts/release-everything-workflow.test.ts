@@ -426,7 +426,8 @@ describe("release everything workflow", () => {
     assert(fanoutStart >= 0 && fanoutEnd > fanoutStart);
     const fanout = source.slice(fanoutStart, fanoutEnd);
     // oracle-change: removed legacy desktop-app release workflow assertions after deleting packages/desktop-app
-    assert.equal((fanout.match(/dispatchAndWait\(/g) ?? []).length, 1);
+    // oracle-change: the site fleet now dispatches on main at merge, so the per-outcome site ref assertions are gone
+    assert.match(fanout, /\bproductionFleet,/);
     assert.equal((fanout.match(/publishStagedBuild\(/g) ?? []).length, 1);
     assert.doesNotMatch(fanout, /docs/i);
 
@@ -746,18 +747,15 @@ describe("release everything workflow", () => {
     );
     assert.match(
       source,
-      /const workflowRef = coreVersionChanged \? packageRef : "main"/,
-    );
-    assert.match(
-      source,
       /stageDesktopBuild\(\s*"clips-desktop-release\.yml",\s*`clips-v\$\{clipsVersion\}`,\s*clipsVersion,/,
     );
-    const lastStageAt = source.indexOf("const clipsStage = stageDesktopBuild(");
-    assert(
-      lastStageAt >= 0 &&
-        lastStageAt <
-          source.indexOf("await waitForStablePackagePublish(releaseSha"),
+    const npmWaitAt = source.indexOf(
+      "await waitForStablePackagePublish(releaseSha",
     );
+    const lastStageAt = source.indexOf("const clipsStage = stageDesktopBuild(");
+    assert(lastStageAt >= 0 && lastStageAt < npmWaitAt);
+    const fleetAt = source.indexOf("const productionFleet = dispatchAndWait(");
+    assert(fleetAt >= 0 && fleetAt < npmWaitAt);
     assert.doesNotMatch(
       source,
       /desktopAlreadyPublished|clipsAlreadyPublished/,
@@ -1103,7 +1101,6 @@ return removeSupersededReservations;`,
       (freshnessActionSteps[0].with as Workflow).script,
     );
     const docsSourceFreshness = docsJobs["docs-source-freshness"] as Workflow;
-    const migrateDocs = docsJobs.migrate as Workflow;
     const deployDocs = docsJobs.deploy as Workflow;
     const pauseDocsBuilds = docsJobs["pause-netlify-builds"] as Workflow;
     const restoreDocsBuilds = docsJobs["restore-netlify-builds"] as Workflow;
@@ -1145,16 +1142,13 @@ return removeSupersededReservations;`,
     assert.equal(docsSourceFreshness.needs, undefined);
     assert.equal(docsSourceFreshness.if, undefined);
     assert.deepEqual(pauseDocsBuilds.needs, ["docs-source-freshness"]);
-    assert.deepEqual(migrateDocs.needs, [
-      "docs-source-freshness",
-      "pause-netlify-builds",
-    ]);
+    // oracle-change: the reusable production job now migrates and builds under one site lock.
+    assert.equal(docsJobs.migrate, undefined);
     assert.deepEqual(deployDocs.needs, [
       "docs-source-freshness",
       "pause-netlify-builds",
-      "migrate",
     ]);
-    for (const docsJob of [pauseDocsBuilds, migrateDocs, deployDocs]) {
+    for (const docsJob of [pauseDocsBuilds, deployDocs]) {
       assert.match(
         String(docsJob.if),
         /needs\.docs-source-freshness\.result == 'success'/,
@@ -1165,16 +1159,11 @@ return removeSupersededReservations;`,
       );
     }
     assert.match(
-      String(migrateDocs.if),
-      /always\(\).*needs\.pause-netlify-builds\.result == 'success'/,
-    );
-    assert.match(
       String(deployDocs.if),
-      /always\(\).*needs\.pause-netlify-builds\.result == 'success'.*needs\.migrate\.result == 'success'/,
+      /always\(\).*needs\.pause-netlify-builds\.result == 'success'/,
     );
     assert.deepEqual(restoreDocsBuilds.needs, [
       "pause-netlify-builds",
-      "migrate",
       "deploy",
     ]);
     assert.match(String(restoreDocsBuilds.if), /!cancelled\(\)/);
@@ -1727,18 +1716,16 @@ return waitForReleaseMerge;`,
       "releaseSha",
       "packageRef",
       "coreVersionChanged",
-      "workflowRef",
       "downstreamNotificationFailureUrl",
       "downstreamNotificationRecoveryUrl",
       "downstreamNotificationRecoveryError",
       `${source.slice(stablePublishStart, stablePublishEnd)}
 ${source.slice(publicationStart, publicationEnd)}
-return { publicationError, publicationStatusUnknownError, publicationUnavailable, siteWorkflowRef, downstreamNotificationFailureUrl, downstreamNotificationRecoveryUrl, downstreamNotificationRecoveryError };`,
+return { publicationError, publicationStatusUnknownError, publicationUnavailable, downstreamNotificationFailureUrl, downstreamNotificationRecoveryUrl, downstreamNotificationRecoveryError };`,
     ) as (...args: unknown[]) => Promise<{
       publicationError: Error | null;
       publicationStatusUnknownError?: Error | null;
       publicationUnavailable?: Error | null;
-      siteWorkflowRef: string;
       downstreamNotificationFailureUrl?: string;
       downstreamNotificationRecoveryUrl?: string;
       downstreamNotificationRecoveryError?: Error;
@@ -1771,14 +1758,12 @@ return { publicationError, publicationStatusUnknownError, publicationUnavailable
       mergeSha,
       "@agent-native/core@1.2.3",
       true,
-      "@agent-native/core@1.2.3",
       undefined,
       undefined,
       undefined,
     );
 
     assert.equal(result.publicationError, null);
-    assert.equal(result.siteWorkflowRef, "@agent-native/core@1.2.3");
     assert.match(
       result.downstreamNotificationRecoveryError?.message ?? "",
       /notification API unavailable/,
@@ -1812,7 +1797,6 @@ return { publicationError, publicationStatusUnknownError, publicationUnavailable
       mergeSha,
       "@agent-native/core@1.2.3",
       true,
-      "@agent-native/core@1.2.3",
       undefined,
       undefined,
       undefined,
@@ -1826,7 +1810,6 @@ return { publicationError, publicationStatusUnknownError, publicationUnavailable
       unknownResult.publicationUnavailable,
       unknownResult.publicationStatusUnknownError,
     );
-    assert.equal(unknownResult.siteWorkflowRef, "main");
     assert.match(unknownErrors[0] ?? "", /publication status is unknown/);
 
     const publishStart = source.indexOf(
@@ -1842,10 +1825,9 @@ return { publicationError, publicationStatusUnknownError, publicationUnavailable
     const releaseDownstream = new AsyncFunction(
       "publicationUnavailable",
       "releaseSha",
-      "siteWorkflowRef",
-      "productionSites",
       "dispatchAndWait",
       "clipsStage",
+      "productionFleet",
       `${source.slice(publishStart, publishEnd)}
 ${source.slice(downstreamStart, downstreamEnd)}
 return downstream;`,
@@ -1865,20 +1847,18 @@ return downstream;`,
       });
     const releaseWith = async (publication: {
       publicationUnavailable?: Error | null;
-      siteWorkflowRef: string;
     }) => {
       const dispatches: { workflow: string; ref: string; mode?: unknown }[] =
         [];
       const downstream = (await releaseDownstream(
         publication.publicationUnavailable,
         mergeSha,
-        publication.siteWorkflowRef,
-        ["design"],
         async (workflow: string, ref: string, inputs: Workflow) => {
           dispatches.push({ workflow, ref, mode: inputs.mode });
           return { run: { id: dispatches.length }, error: null };
         },
         stagedBuild("clips-desktop-release.yml", "clips-v1.2.3"),
+        Promise.resolve({ run: { id: 99 }, error: null }),
       )) as PromiseSettledResult<Workflow>[];
       return { dispatches, downstream };
     };
@@ -1886,31 +1866,31 @@ return downstream;`,
     const published = await releaseWith(result);
     assert.deepEqual(published.dispatches, [
       {
-        workflow: "deploy-production-sites-prebuilt.yml",
-        ref: "@agent-native/core@1.2.3",
-        mode: undefined,
-      },
-      {
         workflow: "clips-desktop-release.yml",
         ref: "clips-v1.2.3",
         mode: "publish",
       },
     ]);
-    assert.equal(published.downstream[0].status, "fulfilled");
+    assert.deepEqual(
+      published.downstream.map((result) => result.status),
+      ["fulfilled", "fulfilled"],
+    );
 
     const unverified = await releaseWith(unknownResult);
-    assert.deepEqual(unverified.dispatches, [
-      {
-        workflow: "deploy-production-sites-prebuilt.yml",
-        ref: "main",
-        mode: undefined,
-      },
-    ]);
+    assert.deepEqual(unverified.dispatches, []);
     assert.deepEqual(
-      unverified.downstream
-        .slice(0, 1)
-        .map((result) => result.status === "fulfilled" && result.value.skipped),
-      [true],
+      unverified.downstream.map(
+        (result) => result.status === "fulfilled" && result.value,
+      ),
+      [
+        {
+          stageRun: { id: 10, url: "https://example.test/clips-v1.2.3" },
+          run: null,
+          error: null,
+          skipped: true,
+        },
+        { run: { id: 99 }, error: null },
+      ],
     );
   });
 
@@ -2512,15 +2492,12 @@ ${slice("function neverStartedFailures", "function requireSingleJob")}; return w
     );
     assert.match(
       source,
-      /const siteWorkflowRef = publicationUnavailable \? "main" : workflowRef/,
+      /const productionFleet = dispatchAndWait\(\s*"deploy-production-sites-prebuilt\.yml",\s*"main",\s*\{\s*sites: productionSites\.join\(","\),\s*source_ref: releaseSha,/,
     );
+    assert.match(source, /productionFleet\.catch\(\(\) => \{\}\);/);
     assert.match(
       source,
-      /dispatchAndWait\(\s*"deploy-production-sites-prebuilt\.yml",\s*siteWorkflowRef,\s*\{\s*sites: productionSites\.join\(","\),\s*source_ref: releaseSha,/,
-    );
-    assert.match(
-      source,
-      /publishStagedBuild\(clipsStage\),\s*dispatchAndWait\(\s*"deploy-production-sites-prebuilt\.yml"/,
+      /publishStagedBuild\(clipsStage\),\s*productionFleet,\s*\]\)/,
     );
     assert.match(
       source,

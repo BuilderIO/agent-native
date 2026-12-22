@@ -22,10 +22,10 @@ import { Input, InputSlot } from "@agent-native/toolkit/ui/base-ui/input";
 import { Separator } from "@agent-native/toolkit/ui/base-ui/separator";
 import { Text } from "@agent-native/toolkit/ui/base-ui/text";
 import {
-  IconChevronLeft,
-  IconChevronRight,
-  IconSearch,
-} from "@tabler/icons-react";
+  ChevronLeftIcon,
+  ChevronRightIcon,
+  MagnifyingGlassIcon,
+} from "@radix-ui/react-icons";
 import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router";
@@ -186,7 +186,7 @@ export function DesignLibraryPage({ archived }: { archived: boolean }) {
             className="w-full"
           >
             <InputSlot>
-              <IconSearch aria-hidden />
+              <MagnifyingGlassIcon aria-hidden />
             </InputSlot>
           </Input>
         </div>
@@ -253,7 +253,7 @@ export function DesignLibraryPage({ archived }: { archived: boolean }) {
               onClick={() => setPage(page - 1)}
               disabled={page <= 1 || isFetching}
             >
-              <IconChevronLeft />
+              <ChevronLeftIcon />
               {t("home.paginationPrevious")}
             </Button>
             <Text
@@ -272,7 +272,7 @@ export function DesignLibraryPage({ archived }: { archived: boolean }) {
               disabled={page >= totalPages || isFetching}
             >
               {t("home.paginationNext")}
-              <IconChevronRight />
+              <ChevronRightIcon />
             </Button>
           </div>
         </nav>

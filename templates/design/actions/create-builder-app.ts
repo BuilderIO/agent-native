@@ -52,8 +52,8 @@ export default defineAction({
     "workspace with no branch project ID fails with " +
     "`builder_project_not_configured`. If the design already has a " +
     "fusion app, returns the existing linkage instead of creating a second " +
-    "branch. The branch container may still be booting after this call — " +
-    "call sync-builder-app to poll for the preview URL.",
+    "branch. The branch container may still be booting after this call; " +
+    "the open canvas keeps checking it and adds the preview once it is up.",
   schema: z.object({
     designId: z.string().describe("Design project ID to back with a full app."),
     prompt: z
@@ -207,8 +207,8 @@ export default defineAction({
       editorUrl: result.url,
       message:
         `Started building "${design.title}" as a full app on branch ` +
-        `"${result.branchName}". Call sync-builder-app to poll for the ` +
-        `preview URL once the container finishes booting.`,
+        `"${result.branchName}". The canvas shows the app once it boots; ` +
+        `tell the user and end the turn instead of polling.`,
     };
   },
 });

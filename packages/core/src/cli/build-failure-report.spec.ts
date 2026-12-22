@@ -141,7 +141,6 @@ describe("buildStepFailureReport", () => {
   });
 
   it("never carries the output's paths or secret values", () => {
-    // Unique markers, so a checkout path in the stack cannot collide with them.
     const leaks = [
       "/home/fx7q-user/fx7q-project/.fx7q-env",
       "https://fx7q-host.invalid/hook?token=fx7q_token_1",
@@ -362,9 +361,6 @@ describe("settleBuildStep", () => {
 describe.skipIf(process.platform === "win32")(
   "settleBuildStep with a real process tree",
   () => {
-    // The grandchild inherits the parent's stdout and stderr, so their pipes
-    // stay open after the parent exits. Its own timer is only a backstop in case
-    // this process dies before the cleanup below runs.
     const PARENT_SCRIPT = `
       const { spawn } = require("node:child_process");
       const grandchild = spawn(
@@ -380,15 +376,11 @@ describe.skipIf(process.platform === "win32")(
     it("stops waiting for close while a grandchild holds the output pipes", async () => {
       const child = spawn(process.execPath, ["-e", PARENT_SCRIPT], {
         stdio: ["ignore", "pipe", "pipe"],
-        // Own session and process group, so cleanup can kill the whole tree
-        // even if the grandchild pid was never parsed.
         detached: true,
       });
       let grandchildPid: number | undefined;
       let closed = false;
       let noPid: () => void = () => {};
-      // Settles undefined if the pipes close or the spawn fails without a pid,
-      // so a missing pid fails at once instead of waiting out the test timeout.
       const pidGone = new Promise<undefined>((resolve) => {
         noPid = () => resolve(undefined);
       });
@@ -439,12 +431,8 @@ describe.skipIf(process.platform === "win32")(
           throw new Error("the parent never reported a grandchild pid");
         }
         expect(pid).toBeGreaterThan(0);
-        // `close` waits for every holder of the pipes, so the grandchild is
-        // what kept it from firing.
         expect(closed).toBe(false);
       } finally {
-        // A detached child leads its own group (pgid === pid). Never signal a
-        // group unless the pid is a real, distinct child pid.
         if (
           child.pid !== undefined &&
           child.pid > 1 &&
@@ -452,15 +440,29 @@ describe.skipIf(process.platform === "win32")(
         ) {
           try {
             process.kill(-child.pid, "SIGKILL");
-          } catch {
-            // Group already gone.
+          } catch (error) {
+            if (
+              !(
+                error instanceof Error &&
+                "code" in error &&
+                error.code === "ESRCH"
+              )
+            )
+              throw error;
           }
         }
         if (grandchildPid !== undefined) {
           try {
             process.kill(grandchildPid, "SIGKILL");
-          } catch {
-            // Already gone.
+          } catch (error) {
+            if (
+              !(
+                error instanceof Error &&
+                "code" in error &&
+                error.code === "ESRCH"
+              )
+            )
+              throw error;
           }
         }
         child.kill("SIGKILL");

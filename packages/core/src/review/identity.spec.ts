@@ -1,8 +1,68 @@
 import { describe, expect, it } from "vitest";
 
-import { reviewActorKindFromContext, reviewReactionActor } from "./identity.js";
+import {
+  redactPublicReviewCommentIdentity,
+  reviewActorKindFromContext,
+  reviewReactionActor,
+} from "./identity.js";
+import type { ReviewComment } from "./types.js";
 
 const EMAIL = "person@example.com";
+
+describe("redactPublicReviewCommentIdentity", () => {
+  it("hides every filename on a public copy while keeping the original images intact", () => {
+    const images = [
+      {
+        url: "https://cdn.builder.io/first",
+        name: `Notes for ${EMAIL}.png`,
+        contentType: "image/png",
+        provider: "builder",
+      },
+      {
+        url: "https://cdn.builder.io/second",
+        name: "Private project.jpg",
+        contentType: "image/jpeg",
+        provider: "builder",
+      },
+    ];
+    const comment: ReviewComment = {
+      id: "comment",
+      resourceType: "recording",
+      resourceId: "clip",
+      threadId: "discussion",
+      parentCommentId: null,
+      targetId: null,
+      kind: "comment",
+      status: "open",
+      anchor: null,
+      body: "Compare these frames",
+      authorEmail: EMAIL,
+      authorName: "Reviewer",
+      createdBy: "human",
+      resolutionTarget: null,
+      mentions: [],
+      ownerEmail: EMAIL,
+      orgId: null,
+      visibility: "public",
+      resolvedBy: null,
+      resolvedAt: null,
+      consumedAt: null,
+      deletedBy: null,
+      deletedAt: null,
+      createdAt: "2026-12-15T00:00:00Z",
+      updatedAt: "2026-12-15T00:00:00Z",
+      metadata: { attachments: structuredClone(images), position: 12 },
+    };
+
+    const copy = redactPublicReviewCommentIdentity(comment);
+
+    expect(copy.metadata).toEqual({
+      attachments: images.map((image) => ({ ...image, name: "image" })),
+      position: 12,
+    });
+    expect(comment.metadata?.attachments).toEqual(images);
+  });
+});
 
 describe("reviewActorKindFromContext", () => {
   it("counts the agent and its tools as the agent", () => {

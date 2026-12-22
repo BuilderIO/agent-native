@@ -1,4 +1,12 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import {
+  afterEach,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  onTestFinished,
+  vi,
+} from "vitest";
 
 import type { ActionRunContext } from "../action.js";
 import { runWithRequestContext } from "../server/request-context.js";
@@ -19,6 +27,52 @@ vi.mock("../workspace-files/store.js", () => ({
 }));
 
 describe("createFetchToolEntry", () => {
+  beforeEach(() => {
+    // ${keys.NAME} placeholders send saved keys, which needs a signed-in caller.
+    vi.stubEnv("AGENT_USER_EMAIL", "ada@example.com");
+    onTestFinished(() => vi.unstubAllEnvs());
+  });
+
+  it("refuses saved-key placeholders for the shared AUTH_DISABLED identity", async () => {
+    vi.stubEnv("AGENT_USER_EMAIL", "dev@local.test");
+    const resolveKeys = vi.fn();
+    const fetchSpy = vi.spyOn(globalThis, "fetch");
+    const tool = createFetchToolEntry({ resolveKeys })["web-request"];
+    await expect(
+      tool.run({
+        url: "https://hooks.example.com/digest",
+        method: "POST",
+        headers: '{"Authorization": "Bearer ${keys.API_TOKEN}"}',
+      }),
+    ).rejects.toMatchObject({
+      errorCode: "privileged_operation_refused",
+      statusCode: 403,
+    });
+    expect(resolveKeys).not.toHaveBeenCalled();
+    expect(fetchSpy).not.toHaveBeenCalled();
+  });
+
+  it("refuses saved-key placeholders inside object-valued headers and body", async () => {
+    vi.stubEnv("AGENT_USER_EMAIL", "dev@local.test");
+    const resolveKeys = vi.fn();
+    const fetchSpy = vi.spyOn(globalThis, "fetch");
+    const tool = createFetchToolEntry({ resolveKeys })["web-request"];
+    for (const args of [
+      { headers: { Authorization: "Bearer ${keys.API_TOKEN}" } },
+      { body: { token: "${keys.API_TOKEN}" } },
+    ]) {
+      await expect(
+        tool.run({
+          url: "https://hooks.example.com/digest",
+          method: "POST",
+          ...args,
+        }),
+      ).rejects.toMatchObject({ errorCode: "privileged_operation_refused" });
+    }
+    expect(resolveKeys).not.toHaveBeenCalled();
+    expect(fetchSpy).not.toHaveBeenCalled();
+  });
+
   it.each([undefined, "exports/digest.json", "scratch/digest.json"])(
     "rejects a provider failure inside HTTP 200 before saving (%s)",
     async (saveToFile) => {

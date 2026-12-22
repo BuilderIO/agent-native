@@ -99,11 +99,12 @@ le même résultat quel que soit l'ordre.
 ### 2. Contenu canonique SQL (source de vérité durable)
 
 L'état Yjs est conservé dans une table `_collab_docs` en tant que binaire codé en base64.
-La table est gérée par le framework et indépendante du fournisseur (utilisation de PGlite et Postgres
-schémas identiques). Chaque ligne comporte une colonne de version à concurrence optimiste
-pour empêcher les courses d'écriture simultanées. Le compactage de Tombstone s'effectue de manière opportuniste
-Lorsque le blob stocké dépasse 4 fois l'état fraîchement codé – pas de tâche en arrière-plan
-obligatoire.
+La table est gérée par le framework et utilise PostgreSQL. Chaque ligne comporte
+une colonne de version. Les modifications côté serveur verrouillent la ligne, la
+chargent, appliquent leur changement et enregistrent une copie fraîchement
+encodée du document entier avant de valider : les écritures simultanées passent
+donc à tour de rôle, et l'état stocké n'a jamais besoin d'une tâche de
+compactage distincte.
 
 ### 3. Réconciliation contrôlée par `updatedAt` (propagation de modification par agent)
 
@@ -602,8 +603,7 @@ plug-in :
 | Fréquence de récupération du vecteur d'état | Lors de la reconnexion, de l'espacement du tampon en anneau ou tous les 15 cycles d'interrogation |
 | Retour en cas d'erreur                      | Exponentielle avec gigue, plafond ~15 s                                                           |
 | Charge utile maximale (écritures)           | 2 Mo par défaut, configurable via `maxPayloadBytes`                                               |
-| Seuil de compactage                         | Blob stocké > 4 fois un nouvel encodage déclenche un compactage de pierre tombale                 |
-| Lectures de base de données par écriture    | 1 (version CAS lue dans `persistMergedState` uniquement)                                          |
+| Travail en base de données par écriture     | Une transaction : verrouiller la ligne, la charger, l'enregistrer                                 |
 
 ## Passerelle de synchronisation temps réel hébergée {#hosted-gateway}
 
@@ -899,11 +899,21 @@ Propriétés clés :
   L'instantané du client principal peut écraser les modifications apportées par l'humain en cours de vol. Modifications dans
   différentes régions fusionnent correctement via le CRDT. Fusion granulaire côté serveur
   (voir ci-dessus) évite cela pour les documents structurés.
-- **Verrous en écriture en cours sur sans serveur** — La carte `_writeLocks` est
-  processus local. Requêtes simultanées atterrissant sur différents sans serveur
-  les appels sont sérialisés au niveau de la couche SQL CAS (concurrence optimiste)
-  que le verrouillage en mémoire. Ceci est sûr mais implique des scénarios à haut débit sur
-  Le mode sans serveur peut voir davantage de tentatives CAS.
+- **Verrous d'écriture en processus en mode sans serveur** — La carte
+  `_writeLocks` est locale au processus : les modifications serveur issues
+  d'invocations sans serveur différentes passent donc à tour de rôle sur la
+  ligne du document en base de données. `applyText`, `applyJson`,
+  `applyPatchOps`, `searchAndReplace` et `applyUpdate` verrouillent chacune la
+  ligne (`SELECT … FOR UPDATE`), la chargent, appliquent leur
+  modification et l'enregistrent avant de valider ; les lectures n'attendent
+  jamais. Une modification attend au plus cinq secondes une autre modification
+  du même document, puis lève `CollabWriteBusyError` sans rien enregistrer ;
+  réessayez-la peu après (les routes HTTP de collaboration répondent 503). Ces
+  modifications refusent de s'exécuter dans une transaction de base de données
+  de l'appelant et lèvent `CollabWriteInTransactionError` ; appelez-les après la
+  validation de la transaction. L'amorçage, l'adoption d'instantanés et
+  `withPreparedYDocMutation` conservent leurs propres enregistrements vérifiés
+  par version.
 - **La sensibilisation est par processus** — Le magasin de sensibilisation en mémoire est
   processus local. Les déploiements sans serveur/multi-processus connaissent une prise de conscience partielle
   état par appel. Les clients reçoivent toujours des instantanés de sensibilisation complets sur chaque

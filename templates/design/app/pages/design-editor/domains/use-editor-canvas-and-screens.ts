@@ -46,6 +46,7 @@ import {
   elementInfoFromCodeLayerNode,
   preferredCodeLayerSelector,
 } from "../code-layer-state";
+import { subscribeDesignOutputSync } from "../collab-sync";
 import type {
   DesignCanvasEmbeddedFrame,
   RuntimeLayerSnapshot,
@@ -543,16 +544,8 @@ export function useEditorCanvasAndScreens({
           duplicateRecoveryRef,
           displayedCanvasFrameGeometryById,
           files,
-          getCurrentScreenContentForDuplicate: (targetScreenId) => {
-            const sourceType = resolveOverviewScreenSourceType(
-              overviewScreens.find((screen) => screen.id === targetScreenId),
-              designSourceType,
-            );
-            if (sourceType !== "inline") {
-              return files.find((file) => file.id === targetScreenId)?.content;
-            }
-            return historySourceReaderRef.current(targetScreenId);
-          },
+          getCurrentScreenContentForDuplicate: (targetScreenId) =>
+            historySourceReaderRef.current(targetScreenId),
           focusCreatedScreen,
           id,
           liveFrameGeometryRef,
@@ -730,6 +723,12 @@ export function useEditorCanvasAndScreens({
     requestSource: TAB_ID,
     user: currentUser,
   });
+
+  useEffect(
+    () =>
+      subscribeDesignOutputSync(window, () => sourceLoader?.refreshVisible()),
+    [sourceLoader],
+  );
 
   useViewerPresence({
     designId: id ?? null,

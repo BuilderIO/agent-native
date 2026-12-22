@@ -1,20 +1,18 @@
 import { useT } from "@agent-native/core/client/i18n";
-import { IconButton } from "@agent-native/toolkit/ui/base-ui/button";
 import { InspectorSelectPopup } from "@agent-native/toolkit/ui/base-ui/inspector";
-import {
-  Menu,
-  MenuItem,
-  MenuPopup,
-  MenuTrigger,
-} from "@agent-native/toolkit/ui/base-ui/menu";
 import {
   Select,
   SelectItem,
+  SelectPopup,
   SelectTrigger,
   SelectValue,
 } from "@agent-native/toolkit/ui/base-ui/select";
-import { ColumnsIcon, GridIcon, RowsIcon } from "@radix-ui/react-icons";
-import { IconChevronDown, IconPlus } from "@tabler/icons-react";
+import {
+  ColumnsIcon,
+  GridIcon,
+  PlusIcon,
+  RowsIcon,
+} from "@radix-ui/react-icons";
 
 import { InspectorControlField } from "../inspector/InspectorControlPopover";
 import type { ElementInfo } from "../types";
@@ -84,7 +82,7 @@ export function LayoutGuideProperties({
           label={t("editPanel.labels.addLayoutGuide")}
           onClick={() => write([...guides, DEFAULT_LAYOUT_GUIDE])}
         >
-          <IconPlus />
+          <PlusIcon />
         </SectionIconButton>
       }
     >
@@ -124,6 +122,9 @@ function LayoutGuideRow({
           { count: guide.count },
         );
   const auto = t("editPanel.labels.layoutGuideAuto");
+  const kindOptions = (Object.keys(KIND_LABEL_KEYS) as LayoutGuideKind[]).map(
+    (value) => ({ value, label: t(KIND_LABEL_KEYS[value]) }),
+  );
   const alignmentOptions = (
     Object.keys(ALIGNMENT_LABEL_KEYS) as LayoutGuideAlignment[]
   ).map((value) => ({ value, label: t(ALIGNMENT_LABEL_KEYS[value]) }));
@@ -158,29 +159,26 @@ function LayoutGuideRow({
       onToggleVisibility={() => onChange({ visible: !guide.visible })}
       onRemove={onRemove}
       popoverTitle={kindLabel}
-      titleAccessory={
-        <Menu>
-          <MenuTrigger
-            render={
-              <IconButton
-                type="button"
-                variant="ghost"
-                color="gray"
-                size="sm"
-                aria-label={t("editPanel.labels.layoutGuideChangeType")}
-              />
-            }
-          >
-            <IconChevronDown />
-          </MenuTrigger>
-          <MenuPopup size="sm" align="start">
-            {(Object.keys(KIND_LABEL_KEYS) as LayoutGuideKind[]).map((kind) => (
-              <MenuItem key={kind} onClick={() => onChange({ kind })}>
-                {t(KIND_LABEL_KEYS[kind])}
-              </MenuItem>
+      titleControl={
+        <Select
+          value={guide.kind}
+          items={kindOptions}
+          aria-label={t("editPanel.labels.layoutGuideChangeType")}
+          onValueChange={(next) =>
+            next && onChange({ kind: next as LayoutGuideKind })
+          }
+        >
+          <SelectTrigger icon={<Icon />}>
+            <SelectValue />
+          </SelectTrigger>
+          <SelectPopup>
+            {kindOptions.map((option) => (
+              <SelectItem key={option.value} value={option.value}>
+                {option.label}
+              </SelectItem>
             ))}
-          </MenuPopup>
-        </Menu>
+          </SelectPopup>
+        </Select>
       }
     >
       {guide.kind === "grid" ? (

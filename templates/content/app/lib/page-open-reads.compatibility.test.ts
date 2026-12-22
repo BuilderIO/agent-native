@@ -67,6 +67,7 @@ describe("the head script's page read against Content's action routes", () => {
         appId: "content",
         clientCompatibilityVersion: CONTENT_COMPATIBILITY,
         getOwnerFromEvent: async () => "owner@example.com",
+        resolveOrgId: async () => "org-1",
       },
     );
     const response = await h3.fetch(

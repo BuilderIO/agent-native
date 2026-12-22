@@ -1299,7 +1299,12 @@ async function executeJob(
     runningMeta.lastRunAdvanceSchedule = options.advanceSchedule !== false;
   }
   runningMeta.lastStatus = "running";
-  runningMeta.lastError = undefined;
+  if (
+    !isPausedByFramework(meta) ||
+    meta.pausedReason !== "write_tool_outcome_unknown"
+  ) {
+    delete runningMeta.lastError;
+  }
   let markerWritten: boolean;
   if (!historyId && !remoteHostId) {
     await ensureResourcesTable();
@@ -1581,11 +1586,26 @@ export async function runJobNow(
   const resource = await resourceGetByPath(owner, path);
   if (!resource) throw new Error(`Automation "${name}" not found.`);
   const { meta, body } = parseJobFrontmatter(resource.content);
+  const { historyId } = options;
+  if (
+    isPausedByFramework(meta) &&
+    meta.pausedReason === "write_tool_outcome_unknown"
+  ) {
+    const error =
+      "The automation is paused because a previous write may have applied. Review the earlier write and explicitly resume the automation before running it again.";
+    if (historyId) {
+      await finishAutomationRun(historyId, "skipped", error, undefined, {
+        requirePersisted: true,
+      });
+    }
+    return { status: "skipped", error };
+  }
+
   if (!body.trim())
     throw new Error(`Automation "${name}" has no instructions.`);
   return executeJob(resource, meta, body, deps, new Date(), {
     advanceSchedule: false,
-    historyId: options.historyId,
+    historyId,
     manual: true,
   });
 }
@@ -1680,7 +1700,6 @@ type ExecutionOutcome = Pick<
 interface ExecutionFailure {
   failure: AutomationFailure;
   recordedError?: string;
-  /** A manual run records its cause but never pauses the automation. */
   countTowardPause: boolean;
   eventId?: string;
   pauseImmediately?: boolean;
@@ -1723,7 +1742,12 @@ async function recordExecutionOutcome(
   let extra: JobFrontmatterPatch = {};
   let resumed = false;
   let pausedAfter: number | undefined;
-  if (failed) {
+  const safetyPause =
+    isPausedByFramework(current.meta) &&
+    current.meta.pausedReason === "write_tool_outcome_unknown";
+  if (safetyPause) {
+    extra = { lastStatus: "paused", lastError: current.meta.lastError };
+  } else if (failed) {
     const transition = failed.pauseImmediately
       ? pauseNow(
           {
@@ -1749,8 +1773,6 @@ async function recordExecutionOutcome(
       );
     }
   } else if (outcome.lastStatus === "success") {
-    // A successful run proves the cause is gone: an automation the framework
-    // paused (this can only be a manual run) resumes with a clean slate.
     resumed = isPausedByFramework(current.meta);
     extra = resumed
       ? { ...CLEAR_FAILURE_STATE, enabled: true }

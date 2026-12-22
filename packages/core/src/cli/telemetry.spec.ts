@@ -532,7 +532,6 @@ describe("CLI telemetry", () => {
       const cli = await newRun();
       const { buildStepFailureReport } =
         await import("./build-failure-report.js");
-      // Unmistakably synthetic markers; none may reach the sent payload.
       const leaks = [
         "/home/zq9k-fake-user/zq9k-fake-project/.zq9k-fake-env",
         "https://zq9k-fake-host.invalid/hook?token=zq9k_fake_token_1",

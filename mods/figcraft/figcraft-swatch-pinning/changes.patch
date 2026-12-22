@@ -1,0 +1,291 @@
+diff --git a/apps/figcraft-web/src/web.rs b/apps/figcraft-web/src/web.rs
+index 0a71e8b..b6b486c 100644
+--- a/apps/figcraft-web/src/web.rs
++++ b/apps/figcraft-web/src/web.rs
+@@ -726,6 +726,21 @@ impl Services for WebServices {
+     fn ask_for_local_fonts(&mut self) {
+         crate::local_fonts::ask(self.ctx.clone());
+     }
++    fn load_pinned_swatches(&self) -> Vec<String> {
++        const KEY: &str = "figcraft.pinnedSwatches";
++        local_storage()
++            .and_then(|s| s.get_item(KEY).ok().flatten())
++            .and_then(|raw| serde_json::from_str::<Vec<String>>(&raw).ok())
++            .unwrap_or_default()
++    }
++    fn save_pinned_swatches(&mut self, swatches: &[String]) {
++        const KEY: &str = "figcraft.pinnedSwatches";
++        if let Ok(raw) = serde_json::to_string(swatches)
++            && let Some(Err(e)) = local_storage().map(|s| s.set_item(KEY, &raw))
++        {
++            log::warn!("couldn't keep pinned swatches: {e:?}");
++        }
++    }
+ }
+ 
+ /// The file picked in the browser's file picker (`accept`: the extensions it offers), with its
+diff --git a/crates/ui-egui/src/services.rs b/crates/ui-egui/src/services.rs
+index be09129..faf17ed 100644
+--- a/crates/ui-egui/src/services.rs
++++ b/crates/ui-egui/src/services.rs
+@@ -136,6 +136,12 @@ pub trait Services {
+     /// Ask for them (the browser asks the person): they join the font list by name, each read when
+     /// text uses it.
+     fn ask_for_local_fonts(&mut self) {}
++    /// Pinned colour swatches saved across reloads as hex strings.
++    fn load_pinned_swatches(&self) -> Vec<String> {
++        Vec::new()
++    }
++    /// Persist the user's pinned colour swatches across reloads.
++    fn save_pinned_swatches(&mut self, _swatches: &[String]) {}
+ }
+ 
+ /// How handing a document's own file over went ([`Services::deliver_document`]).
+diff --git a/crates/ui-egui/src/widgets.rs b/crates/ui-egui/src/widgets.rs
+index 3f5d02a..4e03da0 100644
+--- a/crates/ui-egui/src/widgets.rs
++++ b/crates/ui-egui/src/widgets.rs
+@@ -13,6 +13,7 @@ pub mod colorpicker;
+ pub mod field_math;
+ pub mod field_wheel;
+ pub mod font_preview;
++pub mod pinned_swatches;
+ pub mod style_picker;
+ 
+ pub const ROW_H: f32 = 32.0;
+diff --git a/crates/ui-egui/src/widgets/colorpicker.rs b/crates/ui-egui/src/widgets/colorpicker.rs
+index 1603ec8..fd9337f 100644
+--- a/crates/ui-egui/src/widgets/colorpicker.rs
++++ b/crates/ui-egui/src/widgets/colorpicker.rs
+@@ -1302,36 +1302,21 @@ pub fn show(app: &mut FigApp, ctx: &egui::Context) {
+                 contrast_row(app, ui, id, at, &t);
+             }
+         }
+-        // Colours used on this page.
+-        let doc_colors = page_colors(app, ui);
+-        if !doc_colors.is_empty() {
+-            ui.horizontal(|ui| {
+-                ui.add_space(16.0);
+-                widgets::label(ui, tr("On this page"), t.text_secondary);
+-            });
+-            // Inset on both sides: `add_space` would only indent the first row of a wrap.
+-            inset(ui, |ui| {
+-                for c in &doc_colors {
+-                    if widgets::swatch(ui, &Paint::solid(*c), 14.0).on_hover_text(c.to_hex()).clicked() {
+-                        set_color(app, &target, &mut paint, *c, sel_stop_id, ui);
+-                    }
+-                }
+-            });
+-        }
+-        // Recent colours.
+-        let recent = app.session.recent_colors.clone();
+-        if !recent.is_empty() {
+-            ui.horizontal(|ui| {
+-                ui.add_space(16.0);
+-                widgets::label(ui, tr("Recent"), t.text_secondary);
+-            });
+-            inset(ui, |ui| {
+-                for c in recent.iter().take(14) {
+-                    if widgets::swatch(ui, &Paint::solid(*c), 14.0).clicked() {
+-                        set_color(app, &target, &mut paint, *c, sel_stop_id, ui);
+-                    }
+-                }
+-            });
++        let active_swatch = match &paint.kind {
++            PaintKind::Solid { color } => Some(color.with_alpha(paint.opacity)),
++            PaintKind::Gradient(g) => {
++                let sel: usize = ui.data(|d| d.get_temp(sel_stop_id)).unwrap_or(0);
++                g.stops.get(sel).map(|s| s.color)
++            }
++            PaintKind::Image(_) | PaintKind::Pattern(_) => None,
++        };
++        let page = page_colors(app, ui);
++        let mut picked = None;
++        inset(ui, |ui| {
++            picked = super::pinned_swatches::grid(app, ui, active_swatch, &page, &t);
++        });
++        if let Some(c) = picked {
++            set_color(app, &target, &mut paint, c, sel_stop_id, ui);
+         }
+         ui.add_space(12.0);
+     });
+diff --git a/crates/ui-egui/src/widgets/pinned_swatches.rs b/crates/ui-egui/src/widgets/pinned_swatches.rs
+new file mode 100644
+index 0000000..97bfae4
+--- /dev/null
++++ b/crates/ui-egui/src/widgets/pinned_swatches.rs
+@@ -0,0 +1,174 @@
++//! Pinned colour swatches in the colour picker: pin favourite brand or UI colours once, reuse
++//! them across layers, pages and files, and keep them in browser local storage across reloads.
++
++use egui::{CornerRadius, Id, Stroke, StrokeKind, Ui, vec2};
++use figcraft_color::{Color, Paint};
++
++use crate::FigApp;
++use crate::a11y::Tip;
++use crate::i18n::tr;
++use crate::theme::Tokens;
++use crate::widgets;
++
++/// Maximum number of pinned swatches kept in the colour picker.
++pub const MAX_PINNED_SWATCHES: usize = 24;
++
++fn cache_id() -> Id {
++    Id::unique("figcraft_pinned_swatches")
++}
++
++/// Parse persisted hex strings into deduplicated valid colours, capped at [`MAX_PINNED_SWATCHES`].
++pub fn parse_pinned(raw: &[String]) -> Vec<Color> {
++    let mut out: Vec<Color> = Vec::new();
++    for item in raw {
++        let Some(c) = Color::from_hex(item.trim()) else { continue };
++        let rgba = c.to_rgba8();
++        if out.iter().any(|existing| existing.to_rgba8() == rgba) {
++            continue;
++        }
++        out.push(c);
++        if out.len() >= MAX_PINNED_SWATCHES {
++            break;
++        }
++    }
++    out
++}
++
++/// Serialize colours to normalized hex strings (`#RRGGBB` when opaque, `#RRGGBBAA` when translucent).
++pub fn encode_pinned(colors: &[Color]) -> Vec<String> {
++    colors.iter().map(|c| c.to_css_hex()).collect()
++}
++
++/// True when `colors` already contains `c` (compared at 8-bit channel resolution).
++pub fn contains_color(colors: &[Color], c: Color) -> bool {
++    let target = c.to_rgba8();
++    colors.iter().any(|existing| existing.to_rgba8() == target)
++}
++
++/// Pin `c` at the front of `colors` (deduplicated by 8-bit RGBA and capped).
++pub fn add_pinned(colors: &mut Vec<Color>, c: Color) {
++    let target = c.to_rgba8();
++    colors.retain(|existing| existing.to_rgba8() != target);
++    colors.insert(0, c);
++    colors.truncate(MAX_PINNED_SWATCHES);
++}
++
++/// Remove `c` from `colors` (matched by 8-bit RGBA).
++pub fn remove_pinned(colors: &mut Vec<Color>, c: Color) {
++    let target = c.to_rgba8();
++    colors.retain(|existing| existing.to_rgba8() != target);
++}
++
++fn palette(pins: &[Color], active: Option<Color>, page: &[Color], recent: &[Color]) -> Vec<Color> {
++    let mut colors = pins.to_vec();
++    for c in active.into_iter().chain(page.iter().copied()).chain(recent.iter().take(14).copied()) {
++        if !contains_color(&colors, c) {
++            colors.push(c);
++        }
++    }
++    colors
++}
++
++pub(super) fn grid(app: &mut FigApp, ui: &mut Ui, active: Option<Color>, page: &[Color], t: &Tokens) -> Option<Color> {
++    let id = cache_id();
++    let mut pins = ui.ctx().data(|d| d.get_temp::<Vec<Color>>(id)).unwrap_or_else(|| {
++        let saved = parse_pinned(&app.services.load_pinned_swatches());
++        ui.ctx().data_mut(|d| d.insert_temp(id, saved.clone()));
++        saved
++    });
++    let mut picked = None;
++    let mut changed = false;
++    ui.spacing_mut().item_spacing = vec2(6.0, 6.0);
++    for c in palette(&pins, active, page, &app.session.recent_colors) {
++        let pinned = contains_color(&pins, c);
++        let hex = c.to_css_hex();
++        let action = if pinned { tr("Unpin swatch") } else { tr("Pin swatch") };
++        let resp = widgets::swatch_named(ui, &Paint::solid(c), 16.0, &hex)
++            .tip(format!("{hex} · {action} (right-click)"));
++        if pinned {
++            ui.painter().rect_stroke(resp.rect.expand(1.5), CornerRadius::same(4), Stroke::new(1.0, t.accent), StrokeKind::Outside);
++        }
++        crate::right::context_popup(&resp).show(|ui| {
++            if crate::right::menu_item(ui, action, "") {
++                if pinned {
++                    remove_pinned(&mut pins, c);
++                } else {
++                    add_pinned(&mut pins, c);
++                }
++                changed = true;
++                ui.close();
++            }
++        });
++        if resp.clicked() {
++            if pinned && ui.input(|i| i.modifiers.shift) {
++                add_pinned(&mut pins, c);
++                changed = true;
++            } else {
++                picked = Some(c);
++            }
++        }
++    }
++    if changed {
++        app.services.save_pinned_swatches(&encode_pinned(&pins));
++        ui.ctx().data_mut(|d| d.insert_temp(id, pins));
++    }
++    picked
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    #[test]
++    fn pins_lead_the_grid_without_repeating_active_page_or_recent_colors() {
++        let a = Color::from_hex("#123456").unwrap();
++        let b = Color::from_hex("#12345680").unwrap();
++        let c = Color::from_hex("#654321").unwrap();
++        assert_eq!(encode_pinned(&palette(&[c], Some(a), &[a, b, c], &[b, c])), vec!["#654321", "#123456", "#12345680"]);
++        assert!(palette(&[], None, &[], &[]).is_empty());
++    }
++
++    #[test]
++    fn pin_deduplicates_caps_reorders_and_unpins() {
++        let mut list = Vec::new();
++        let teal = Color::from_hex("#02da96").unwrap();
++        let indigo = Color::from_hex("#6366f1").unwrap();
++        let coral = Color::from_hex("#f43f5e").unwrap();
++
++        add_pinned(&mut list, teal);
++        add_pinned(&mut list, indigo);
++        add_pinned(&mut list, coral);
++        assert_eq!(encode_pinned(&list), vec!["#F43F5E", "#6366F1", "#02DA96"]);
++
++        // Re-pinning an existing colour moves it to the front without duplicating.
++        add_pinned(&mut list, teal);
++        assert_eq!(encode_pinned(&list), vec!["#02DA96", "#F43F5E", "#6366F1"]);
++        assert!(contains_color(&list, teal));
++
++        // Unpin removes only the matching swatch.
++        remove_pinned(&mut list, indigo);
++        assert_eq!(encode_pinned(&list), vec!["#02DA96", "#F43F5E"]);
++        assert!(!contains_color(&list, indigo));
++
++        // Cap at MAX_PINNED_SWATCHES.
++        for i in 0..40u8 {
++            add_pinned(&mut list, Color::from_rgba8(i * 5, 100, 200, 255));
++        }
++        assert_eq!(list.len(), MAX_PINNED_SWATCHES);
++    }
++
++    #[test]
++    fn parse_pinned_sanitizes_corrupt_entries_and_preserves_alpha() {
++        let raw = vec![
++            "#02da96".into(),
++            "not-a-color".into(),
++            "  #6366F180  ".into(),
++            "#02DA96".into(),
++            "".into(),
++        ];
++        let parsed = parse_pinned(&raw);
++        assert_eq!(parsed.len(), 2);
++        assert_eq!(parsed[0].to_rgba8(), [0x02, 0xda, 0x96, 0xff]);
++        assert_eq!(parsed[1].to_rgba8(), [0x63, 0x66, 0xf1, 0x80]);
++    }
++}

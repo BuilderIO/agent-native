@@ -1,0 +1,26 @@
+{
+  "pdfcraft": {
+    "version": "0.23.2",
+    "url": "https://github.com/storytold/pdfcraft/releases/download/v0.23.2/pdfcraft-web-0.23.2.zip",
+    "sha256": "b5e754838b000e4ad1633cfe9f73b268a3a1dc905ffcfbfdbadd530c9358dedb",
+    "matchTheme": true
+  },
+  "wordcraft": {
+    "version": "0.21.0",
+    "url": "https://github.com/storytold/wordcraft/releases/download/v0.21.0/wordcraft-web-0.21.0.zip",
+    "sha256": "56bb1f196094694004d5439115df44375d40f852d810f1506e2b443fa4451b3f",
+    "matchTheme": true
+  },
+  "deckcraft": {
+    "version": "0.20.0",
+    "url": "https://github.com/storytold/deckcraft/releases/download/v0.20.0/deckcraft-web-0.20.0.zip",
+    "sha256": "43df09982a8472b7abf3519b9018c049f3b5024e77f7983ed7fd9644860e0551",
+    "matchTheme": true
+  },
+  "gridcraft": {
+    "version": "0.20.0",
+    "url": "https://github.com/storytold/gridcraft/releases/download/v0.20.0/gridcraft-web-0.20.0.zip",
+    "sha256": "0ae1cc078775c692fcdb1f034367024d56f41cd143d9e47086f1b63796f07e4e",
+    "matchTheme": true
+  }
+}

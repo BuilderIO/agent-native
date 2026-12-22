@@ -1,0 +1,19 @@
+import ctypes as c, time,sys,os
+cg=c.CDLL('/System/Library/Frameworks/CoreGraphics.framework/CoreGraphics')
+p=c.c_void_p
+make=cg.CGEventCreateKeyboardEvent;make.restype=p;make.argtypes=[p,c.c_uint16,c.c_bool]
+pid=int(open("pid").read()) if os.path.exists("pid") else None
+def key(k,flags=0,s=None):
+ for down in (True,False):
+  e=p(make(None,k,down))
+  cg.CGEventSetFlags(e,flags)
+  if s:cg.CGEventKeyboardSetUnicodeString(e,len(s),s.encode('utf-16-le'))
+  cg.CGEventPostToPid(pid,e);cg.CFRelease(e)
+def send(*args):
+ for a in args:
+  if a.startswith(':'):
+   for char in a[1:]: key(0,0,char);time.sleep(.009)
+  elif a.startswith('w'):time.sleep(float(a[1:]))
+  else:key(int(a.lstrip('cs')), (1048576 if 'c' in a else 0)|(131072 if 's' in a else 0))
+  time.sleep(.09)
+if __name__=='__main__':send(*sys.argv[1:])

@@ -502,6 +502,7 @@ const messages = {
     inviteMembers: "सदस्यों को आमंत्रित करें",
     appRolesOptional: "ऐप भूमिकाएँ",
     noAppRolesFound: "कोई भूमिका नहीं मिली",
+    appAccessFromOrgRole: "पूर्ण एक्सेस",
     notAssigned: "असाइन नहीं किया गया",
     appPermissions: "ऐप अनुमतियाँ",
     applications: "ऐप्लिकेशन",

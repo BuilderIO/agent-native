@@ -2,6 +2,7 @@ import { createHmac, randomUUID } from "node:crypto";
 import { mkdirSync, writeFileSync } from "node:fs";
 
 import {
+  requestFailure,
   verificationLinkFor,
   waitForVerificationEmail,
 } from "../signup/lib/mailosaur.ts";
@@ -64,21 +65,29 @@ async function call(
   body?: unknown,
   extraHeaders: Record<string, string> = {},
 ): Promise<{ status: number; text: string }> {
-  const res = await fetch(url, {
-    method,
-    redirect: "manual",
-    headers: {
-      Accept: "application/json",
-      Origin: origin,
-      ...(body === undefined ? {} : { "Content-Type": "application/json" }),
-      ...(jar.size ? { Cookie: cookieHeader(jar) } : {}),
-      ...extraHeaders,
-    },
-    body: body === undefined ? undefined : JSON.stringify(body),
-    signal: AbortSignal.timeout(45_000),
-  });
-  absorb(jar, res);
-  return { status: res.status, text: await res.text() };
+  try {
+    const res = await fetch(url, {
+      method,
+      redirect: "manual",
+      headers: {
+        Accept: "application/json",
+        Origin: origin,
+        ...(body === undefined ? {} : { "Content-Type": "application/json" }),
+        ...(jar.size ? { Cookie: cookieHeader(jar) } : {}),
+        ...extraHeaders,
+      },
+      body: body === undefined ? undefined : JSON.stringify(body),
+      signal: AbortSignal.timeout(45_000),
+    });
+    absorb(jar, res);
+    return { status: res.status, text: await res.text() };
+  } catch (error) {
+    const { host: requestHost, pathname } = new URL(url);
+    throw requestFailure(
+      `QA request ${method} ${requestHost}${pathname}`,
+      error,
+    );
+  }
 }
 
 const authBase = `${origin}/${probeApp}/_agent-native/auth`;
@@ -95,11 +104,23 @@ async function sessionEmail(jar: Jar): Promise<string | undefined> {
   return (JSON.parse(r.text) as { email?: string }).email?.toLowerCase();
 }
 
-async function signIn(jar: Jar, email: string, password: string) {
+async function signInOnce(jar: Jar, email: string, password: string) {
   const r = await call(jar, "POST", ba("/sign-in/email"), { email, password });
   if (r.status >= 500) fail("sign-in", r);
   const ok = r.status === 200 && (await sessionEmail(jar)) === email;
   return { ok, r };
+}
+
+async function signIn(jar: Jar, email: string, password: string) {
+  try {
+    return await signInOnce(jar, email, password);
+  } catch (err) {
+    const cause = err instanceof Error ? err.cause : undefined;
+    if (!(cause instanceof TypeError) || cause.message !== "fetch failed") {
+      throw err;
+    }
+    return signInOnce(jar, email, password);
+  }
 }
 
 function unescapeHtml(value: string): string {
@@ -125,24 +146,36 @@ function landingForm(html: string, base: string) {
   return { action: new URL(unescapeHtml(form[1]), base).toString(), fields };
 }
 
+function linkFailure(method: string, url: string, error: unknown): Error {
+  return requestFailure(
+    `QA request ${method} ${new URL(url).host}/verification-link`,
+    error,
+  );
+}
+
 async function followLink(jar: Jar, link: string) {
   let url = link;
   let init: RequestInit = { method: "GET" };
   for (let i = 0; i < 6; i++) {
-    const res = await fetch(url, {
-      ...init,
-      redirect: "manual",
-      headers: {
-        ...(init.method === "POST"
-          ? {
-              "Content-Type": "application/x-www-form-urlencoded",
-              Origin: origin,
-            }
-          : {}),
-        ...(jar.size ? { Cookie: cookieHeader(jar) } : {}),
-      },
-      signal: AbortSignal.timeout(45_000),
-    });
+    let res: Response;
+    try {
+      res = await fetch(url, {
+        ...init,
+        redirect: "manual",
+        headers: {
+          ...(init.method === "POST"
+            ? {
+                "Content-Type": "application/x-www-form-urlencoded",
+                Origin: origin,
+              }
+            : {}),
+          ...(jar.size ? { Cookie: cookieHeader(jar) } : {}),
+        },
+        signal: AbortSignal.timeout(45_000),
+      });
+    } catch (error) {
+      throw linkFailure(init.method ?? "GET", url, error);
+    }
     absorb(jar, res);
     const next = res.headers.get("location");
     if (res.status >= 300 && res.status < 400 && next) {
@@ -150,9 +183,17 @@ async function followLink(jar: Jar, link: string) {
       init = { method: "GET" };
       continue;
     }
+    let html = "";
+    if (init.method === "GET" && res.status === 200) {
+      try {
+        html = await res.text();
+      } catch (error) {
+        throw linkFailure("GET", url, error);
+      }
+    }
     const form =
       init.method === "GET" && res.status === 200
-        ? landingForm(await res.text(), url)
+        ? landingForm(html, url)
         : undefined;
     if (!form) return res.status;
     url = form.action;
@@ -294,7 +335,7 @@ async function uiAction(jar: Jar, name: string, body: Record<string, unknown>) {
   });
 }
 
-async function seedAndReadBack(jar: Jar, slot: string) {
+export async function seedAndReadBack(jar: Jar, slot: string) {
   const name = `qa-tmp-probe-${slot}-${Date.now()}`;
   const created = await action(jar, "create-form", "POST", { name });
   if (created.status !== 200) fail("seed create-form", created);

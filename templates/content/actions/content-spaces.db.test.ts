@@ -443,7 +443,11 @@ describe("Content space provisioning", () => {
           spaceId: provisioned.personalSpaceId,
         }),
       ),
-    ).rejects.toThrow("Only user-created workspaces can be deleted");
+    ).rejects.toMatchObject({
+      message: "Personal and organization workspaces cannot be deleted.",
+      errorCode: "CONTENT_SPACE_NOT_DELETABLE",
+      statusCode: 409,
+    });
 
     const workspace = await runWithRequestContext(
       { userEmail: WORKSPACE_OWNER },
@@ -991,6 +995,81 @@ describe("Content space provisioning", () => {
       },
       () =>
         expect(listContentOrganizationMemberships(OWNER)).resolves.toEqual([]),
+    );
+  });
+
+  it("treats a chat channel's account as a plain member only under a verified grant", async () => {
+    const channel = "integration@slack";
+    const orgId = "org-content-channel-member";
+    const otherOrgId = "org-content-channel-member-other";
+    await addOrganization(orgId, "Channel Member Org");
+    await addOrganization(otherOrgId, "Other Channel Member Org");
+    await addMember("channel-member-org-owner", orgId, OWNER, "owner");
+    await runWithRequestContext({ userEmail: OWNER }, () =>
+      provisionContentSpaces(getDb(), OWNER),
+    );
+    const now = new Date().toISOString();
+    await getDb()
+      .insert(schema.documents)
+      .values([
+        {
+          id: "channel-org-page",
+          ownerEmail: OWNER,
+          orgId,
+          spaceId: organizationContentSpaceId(orgId),
+          title: "Workspace page",
+          visibility: "org",
+          createdAt: now,
+          updatedAt: now,
+        },
+        {
+          id: "channel-private-page",
+          ownerEmail: OWNER,
+          orgId,
+          spaceId: organizationContentSpaceId(orgId),
+          title: "Private page",
+          visibility: "private",
+          createdAt: now,
+          updatedAt: now,
+        },
+      ]);
+    const grant = {
+      userEmail: channel,
+      orgId,
+      requesterEmail: MEMBER,
+    };
+
+    await runWithRequestContext({ userEmail: channel, orgId }, async () => {
+      await expect(
+        getContentOrganizationMembership(orgId, channel),
+      ).resolves.toBeNull();
+      await expect(
+        getDocumentAction.run({ id: "channel-org-page" }),
+      ).rejects.toBeTruthy();
+    });
+
+    await runWithRequestContext(
+      { userEmail: channel, orgId, verifiedChannelMember: grant },
+      async () => {
+        await expect(
+          getContentOrganizationMembership(orgId, channel),
+        ).resolves.toMatchObject({ role: "member", createdBy: OWNER });
+        await expect(
+          getContentOrganizationMembership(otherOrgId, channel),
+        ).resolves.toBeNull();
+        await expect(
+          listContentOrganizationMemberships(channel),
+        ).resolves.toMatchObject([{ orgId, role: "member" }]);
+        await expect(
+          resolveContentSpaceAccess(organizationContentSpaceId(orgId)),
+        ).resolves.toMatchObject({ role: "viewer" });
+        await expect(
+          getDocumentAction.run({ id: "channel-org-page" }),
+        ).resolves.toMatchObject({ id: "channel-org-page" });
+        await expect(
+          getDocumentAction.run({ id: "channel-private-page" }),
+        ).rejects.toBeTruthy();
+      },
     );
   });
 

@@ -13,6 +13,7 @@ import type { DatabaseToolsMode } from "../../scripts/db/tool-mode.js";
 import { dbExecToolParameters } from "../../scripts/db/tool-schemas.js";
 import { serializeCliArgs } from "../../scripts/parse-args.js";
 import { captureCliOutput } from "../cli-capture.js";
+import { guardPrivilegedRun } from "../privileged-operation.js";
 import {
   getAmbientUserEmail,
   getRequestOrgId,
@@ -930,17 +931,21 @@ export async function createAgentEngineScriptEntries(
         },
         // The context carries the caller the owner/admin check audits; the
         // check itself lives in the action so HTTP and agent calls share it.
-        run: (args, context) =>
-          mod.run(
-            {
-              ...args,
-              appId:
-                typeof args.appId === "string" && args.appId.trim()
-                  ? args.appId
-                  : (appId ?? ""),
-            },
-            context,
-          ),
+        run: guardPrivilegedRun(
+          (args, context) =>
+            mod.run(
+              {
+                ...args,
+                appId:
+                  typeof args.appId === "string" && args.appId.trim()
+                    ? args.appId
+                    : (appId ?? ""),
+              },
+              context,
+            ),
+          (args) =>
+            args?.action !== "list" && args?.action !== "get-app-default",
+        ),
       },
     });
   } catch {

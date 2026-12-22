@@ -13,6 +13,8 @@ import {
 import { isStandaloneHttpUrl } from "@shared/html-content";
 import { assertDesignHtmlEditIntegrity } from "@shared/html-integrity";
 
+import { canvasImageProxyOrigin } from "@/components/design/design-canvas/canvas-image-sources";
+
 import { isKnownCanonical, rememberCanonical } from "./canonical-verdicts";
 
 export interface CanonicalSourceContentResult {
@@ -131,7 +133,9 @@ export function prepareCanonicalSourceContent(
   }
   const restored = restoreCanvasImageUrls(
     content,
-    typeof location === "undefined" ? undefined : location.origin,
+    typeof location === "undefined"
+      ? undefined
+      : (canvasImageProxyOrigin() ?? location.origin),
   );
   const restoredImageUrls = restored !== content;
   content = migrateOverflowingFixedTextHeightsInHtml(restored);

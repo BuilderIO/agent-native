@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="312" viewBox="0 0 560 312" role="img" aria-labelledby="title">
+  <title id="title">Project 007 has five hours and project 7 has two hours</title>
+  <rect width="560" height="312" fill="#15212e"/>
+  <g font-family="system-ui,sans-serif" font-size="23" fill="#f1f5f9">
+    <path d="M26 60H534 M26 116H534 M26 172H534 M26 228H534" stroke="#394654"/>
+    <g fill="#b7c5d4" font-size="20" font-weight="600">
+      <text x="30" y="39">Task</text>
+      <text x="297" y="39">Project ID</text>
+      <text x="530" y="39" text-anchor="end">Hours</text>
+    </g>
+    <text x="30" y="96">Write copy</text>
+    <text x="298" y="96" font-family="monospace" fill="#78ebd2">007</text>
+    <text x="530" y="96" text-anchor="end">3</text>
+    <text x="30" y="152">Proof, revise</text>
+    <text x="298" y="152" font-family="monospace" fill="#ffd38b">7</text>
+    <text x="530" y="152" text-anchor="end">2</text>
+    <text x="30" y="208">Check fonts</text>
+    <text x="298" y="208" font-family="monospace" fill="#78ebd2">007</text>
+    <text x="530" y="208" text-anchor="end">2</text>
+    <rect x="26" y="244" width="245" height="50" rx="8" fill="#193b40"/>
+    <rect x="289" y="244" width="245" height="50" rx="8" fill="#3b3129"/>
+    <g font-weight="600" text-anchor="middle" font-size="21">
+      <text x="148" y="277" fill="#78ebd2">007 · 5 hours</text>
+      <text x="411" y="277" fill="#ffd38b">7 · 2 hours</text>
+    </g>
+  </g>
+</svg>

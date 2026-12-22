@@ -204,7 +204,7 @@ test.describe("interaction: button component", () => {
     ).toEqual(await app.designRect("label"));
   });
 
-  test("inspector controls edit fill, stroke, corner radius, shadow, and padding", async ({
+  test("inspector controls edit fill, border, corner radius, shadow, and padding", async ({
     app,
   }) => {
     const id = await app.seed(FRAME_SCREEN);
@@ -222,8 +222,8 @@ test.describe("interaction: button component", () => {
     const color = fill.getByRole("textbox", { name: "Color" }).first();
     await color.fill("DEB0FB");
     await color.press("Enter");
-    await inspectorSection(page, /^Stroke$/i)
-      .getByRole("button", { name: "Add stroke" })
+    await inspectorSection(page, /^Border$/i)
+      .getByRole("button", { name: "Add border" })
       .last()
       .click();
     await setInspectorInput(

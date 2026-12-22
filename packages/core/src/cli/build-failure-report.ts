@@ -9,22 +9,15 @@ export interface BuildStepFailureInput {
   label: string;
   exitCode: number;
   signal: string | null;
-  /**
-   * True when no `close` was observed within the drain window after exit, so
-   * `output` may be a partial tail.
-   */
   outputDrainTimedOut: boolean;
   template?: string;
-  /** The last 8,192 characters of each stream; read here, never sent. */
   output: { stdout: string; stderr: string };
 }
 
 const MAX_OUTPUT_TAIL = 8192;
 const OUTPUT_DRAIN_MS = 1000;
-// Every CSI sequence, not just colours: an erase-line can sit inside "error TS".
 const ANSI_RE = /\u001b\[[0-?]*[ -/]*[@-~]/g;
 
-// First match wins. Labels are fixed text; nothing from the output is copied.
 const OUTPUT_CLASSES: ReadonlyArray<
   readonly [label: BuildOutputClassLabel, test: RegExp]
 > = [
@@ -45,20 +38,10 @@ const OUTPUT_CLASSES: ReadonlyArray<
 ];
 const TS_CODE_RE = /\berror (TS\d{4,5})\b/;
 
-/** Appends a chunk of step output, keeping only the last 8,192 characters. */
 export function appendOutputTail(tail: string, chunk: Buffer | string): string {
   return (tail + chunk.toString()).slice(-MAX_OUTPUT_TAIL);
 }
 
-/**
- * Settles a build step exactly once. Termination follows `exit`, because
- * `close` waits for every holder of the stdio pipes and a descendant that
- * inherited them can delay it forever. A failure then waits for `close` so
- * buffered output is complete, but no longer than `drainMs`. A spawn `error`
- * before `exit` settles the helper, so a later `exit` is ignored. An `error`
- * after `exit` is not a spawn failure and must not mask the exit code, so it
- * is ignored.
- */
 export function settleBuildStep(
   child: EventEmitter,
   handlers: {
@@ -89,7 +72,6 @@ export function settleBuildStep(
   child.on("exit", (code: number | null, signal: string | null) => {
     if (settled || exited) return;
     exited = true;
-    // Neither a code nor a signal is not a success.
     const exitCode = code ?? 1;
     if (exitCode === 0) {
       if (settle()) handlers.onSuccess();
@@ -105,11 +87,6 @@ export function settleBuildStep(
   });
 }
 
-/**
- * A fixed label for what the step's output shows, and a TypeScript diagnostic
- * code when one is there. Empty when nothing is recognised. This describes the
- * output; it does not say what made the step fail.
- */
 export function classifyBuildOutput(output: {
   stdout: string;
   stderr: string;
@@ -127,8 +104,7 @@ export function classifyBuildOutput(output: {
  * The error and context for a build step that exited non-zero. The message
  * names only the step: the template is a tag, so one failing step is one issue
  * instead of one per template. The step's output stays on the machine, because
- * build logs hold paths, project names and secrets; only a label from a fixed
- * list, and a TypeScript diagnostic code, are read from it.
+ * build logs hold paths, project names and secrets.
  */
 export function buildStepFailureReport(input: BuildStepFailureInput): {
   error: Error;

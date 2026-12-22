@@ -32,8 +32,10 @@ export {
 export {
   discardSandboxExecutionOutput,
   getSandboxExecutionForOwner,
+  getSandboxExecutionInternal,
   type SandboxExecutionRow,
   type SandboxExecutionStatus,
+  type SandboxOrgSharedReadPolicy,
 } from "./executions-store.js";
 
 const BUILT_IN_ADAPTERS: Record<string, () => SandboxAdapter> = {

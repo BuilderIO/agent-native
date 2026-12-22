@@ -14,6 +14,8 @@ export default defineAction({
   http: { method: "GET" },
   readOnly: true,
   requiresAuth: true,
+  // It hands the caller the connection's Google access token.
+  privileged: true,
   agentTool: false,
   toolCallable: false,
   run: async ({ connectionId }) => {

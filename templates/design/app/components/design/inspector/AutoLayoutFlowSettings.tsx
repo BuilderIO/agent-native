@@ -24,10 +24,7 @@ import {
   TooltipPopup,
   TooltipTrigger,
 } from "@agent-native/toolkit/ui/base-ui/tooltip";
-import {
-  IconAdjustmentsHorizontal,
-  IconArrowBackUp,
-} from "@tabler/icons-react";
+import { MixerHorizontalIcon, ResetIcon } from "@radix-ui/react-icons";
 import { useState } from "react";
 
 import { MIXED_VALUE } from "../edit-panel/selection-helpers";
@@ -237,7 +234,7 @@ function SettingsPopover({
             />
           }
         >
-          <IconAdjustmentsHorizontal />
+          <MixerHorizontalIcon />
         </TooltipTrigger>
         <TooltipPopup>{title}</TooltipPopup>
       </Tooltip>
@@ -302,7 +299,7 @@ export function GridFlowMenu({
             />
           }
         >
-          <IconArrowBackUp />
+          <ResetIcon />
         </TooltipTrigger>
         <TooltipPopup>{title}</TooltipPopup>
       </Tooltip>

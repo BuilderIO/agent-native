@@ -89,7 +89,6 @@ export const CLI_EXCEPTION_EXTRA: ReadonlySet<string> = new Set([
   "outputDrainTimedOut",
 ]);
 
-/** The only `outputClass` values that may be sent; the classifier labels come from here. */
 export const BUILD_OUTPUT_CLASS_LABELS = [
   "native-crash-message",
   "out-of-memory",
@@ -106,7 +105,6 @@ const BUILD_OUTPUT_CLASS_SET: ReadonlySet<unknown> = new Set(
   BUILD_OUTPUT_CLASS_LABELS,
 );
 const TS_CODE_VALUE_RE = /^TS\d{4,5}$/;
-// Plain-looking text is not enough for these: only the exact shape is sent.
 const FIELD_VALUE_CHECKS: Readonly<
   Record<string, (value: unknown) => boolean>
 > = {

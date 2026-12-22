@@ -273,7 +273,7 @@ const THREE = `return await Promise.all(["a", "b", "c"].map((key) =>
   api.setOwner({ key, owner: "Grace" }).then(() => "ok", (e) => e.code)));`;
 
 beforeAll(async () => {
-  pglite = await createTestPglite();
+  pglite = await createTestPglite({ reuseEmptyBootstrap: true });
   await ensureScriptLedgerTables();
   await ensureScriptApprovalTables();
 });

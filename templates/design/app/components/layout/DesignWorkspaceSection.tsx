@@ -15,11 +15,11 @@ import { Separator } from "@agent-native/toolkit/ui/base-ui/separator";
 import { Skeleton } from "@agent-native/toolkit/ui/base-ui/skeleton";
 import { Text } from "@agent-native/toolkit/ui/base-ui/text";
 import {
-  IconArchive,
-  IconLayoutGrid,
-  IconSettings,
-  IconUsers,
-} from "@tabler/icons-react";
+  ArchiveIcon,
+  FileIcon,
+  GearIcon,
+  PersonIcon,
+} from "@radix-ui/react-icons";
 import { Link, useLocation } from "react-router";
 
 interface TierLimit {
@@ -71,19 +71,19 @@ export function DesignWorkspaceSection() {
   const items = [
     {
       route: "/files",
-      icon: <IconLayoutGrid />,
+      icon: <FileIcon />,
       label: t("navigation.files"),
       active: location.pathname.startsWith("/files"),
     },
     {
       route: "/archive",
-      icon: <IconArchive />,
+      icon: <ArchiveIcon />,
       label: t("navigation.archive"),
       active: location.pathname.startsWith("/archive"),
     },
     {
       route: buildSettingsRoute("org"),
-      icon: <IconSettings />,
+      icon: <GearIcon />,
       label: t("navigation.settings"),
       active: location.pathname.startsWith("/settings"),
     },
@@ -102,7 +102,7 @@ export function DesignWorkspaceSection() {
                 resolveImageUrl={(image) =>
                   workspacePrivateIconUrl(org.orgId ?? "", image)
                 }
-                fallback={<IconUsers />}
+                fallback={<PersonIcon />}
               />
             }
             trailing={<WorkspacePlanBadge />}

@@ -15,6 +15,7 @@ import {
   CONTENT_DEPENDENCIES,
   CONTENT_LABS,
   CONTENT_RULES,
+  CONTENT_SAVE_CHECK,
   CONTENT_SLASH_ADVANCED_CODE,
   CONTENT_SLASH_DEVELOPER_DOCS,
   CONTENT_SLASH_LAYOUTS,
@@ -106,7 +107,14 @@ export default function SettingsRoute() {
                               "settings.labDependenciesDescription",
                             ),
                           }
-                        : {}),
+                        : lab.key === CONTENT_SAVE_CHECK.key
+                          ? {
+                              displayName: t("settings.labSaveCheck"),
+                              description: t(
+                                "settings.labSaveCheckDescription",
+                              ),
+                            }
+                          : {}),
       })),
     [t],
   );

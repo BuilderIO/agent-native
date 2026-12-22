@@ -4,6 +4,7 @@ import { defineAction } from "../../action.js";
 import { callMcpTool } from "../../mcp-client/app-api.js";
 
 export default defineAction({
+  privileged: true,
   description:
     "Call an MCP tool visible to the authenticated app request by server id and original tool name. Server credentials and tokens are never exposed.",
   agentTool: false,

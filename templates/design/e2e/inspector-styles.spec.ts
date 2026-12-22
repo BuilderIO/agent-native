@@ -453,8 +453,14 @@ test("typography edits update size and spacing inputs", async ({ app }) => {
     .click();
   const details = page.getByRole("dialog", { name: "Formatting" });
   await expect(details).toBeVisible();
+  // oracle-change: text resizing moved from the Formatting dialog to the Layout section
+  await expect(details.getByRole("button", { name: "Auto width" })).toHaveCount(
+    0,
+  );
   await expect(
-    details.getByRole("button", { name: "Auto width" }),
+    page
+      .getByRole("group", { name: "Resizing" })
+      .getByRole("button", { name: "Auto width" }),
   ).toBeVisible();
   await page.keyboard.press("Escape");
 
@@ -501,11 +507,11 @@ test("one undo restores the text box after choosing Auto width", async ({
   const id = await openInspector(app);
   const original = await savedStyle(app, id, "heading");
   await select(app, "heading");
-  // oracle-change: the typography settings trigger is named Formatting
-  await inspectorSection(page, "Typography")
-    .getByRole("button", { name: "Formatting", exact: true })
+  // oracle-change: text resizing moved from the Formatting dialog to the Layout section
+  await page
+    .getByRole("group", { name: "Resizing" })
+    .getByRole("button", { name: "Auto width", exact: true })
     .click();
-  await page.getByRole("button", { name: "Auto width", exact: true }).click();
   await app.settled();
   expect(await savedStyle(app, id, "heading")).toMatchObject({
     width: "max-content",

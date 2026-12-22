@@ -793,7 +793,10 @@ function chatTabStatusFromAgentTeamStatus(
 
 const STALE_THREAD_THRESHOLD_MS = 12 * 60 * 60 * 1000;
 const DEFAULT_AGENT_TEAM_POLL_MS = 3000;
+// Sub-agents are only spawned by a running chat, so an idle tab checks rarely.
+const IDLE_AGENT_TEAM_POLL_MS = 60_000;
 const DEFAULT_THREAD_URL_PARAM = "thread";
+const MODEL_CATALOG_RETRY_DELAYS_MS = [250, 1_000] as const;
 const THREAD_URL_CHANGED_EVENT = "agent-chat:url-thread-changed";
 
 // A duplicated id in `openTabIds` makes two tab-bar entries share one
@@ -1020,7 +1023,7 @@ export type MultiTabAssistantChatProps = Omit<
   composerAutoFocus?: boolean;
   /** @deprecated Scope context is now rendered in the composer. */
   showScopeBadge?: boolean;
-  /** Cadence for hydrating agent-team sub-agent tab status. Default: 3000. */
+  /** Cadence for hydrating agent-team sub-agent tab status while a chat or sub-agent runs. Default: 3000. */
   agentTeamPollMs?: number;
   /** Reports the exact model engine selected for the active thread. */
   onActiveModelEngineChange?: (engine: ModelEngineConfig | null) => void;
@@ -1283,6 +1286,10 @@ export function MultiTabAssistantChat({
     writeThreadUrl,
   ]);
 
+  const requestedThreadId = threadUrlSyncEnabled
+    ? urlThreadId
+    : activeDeepLinkedThreadId;
+
   const {
     threads,
     activeThreadId,
@@ -1305,8 +1312,8 @@ export function MultiTabAssistantChat({
     restoreActiveThread,
     browserTabId,
     routeThreadId: threadUrlSyncEnabled
-      ? urlThreadId
-      : (activeDeepLinkedThreadId ?? undefined),
+      ? requestedThreadId
+      : (requestedThreadId ?? undefined),
     isolateHistoryByScope,
     collapseEdits: collapseHistoryEdits,
   });
@@ -1830,7 +1837,23 @@ export function MultiTabAssistantChat({
     );
     setModelListLoading(true);
     setDiscoveredModelsError(false);
-    loadChatModelCatalog()
+    const loadCatalogWithRetry = async () => {
+      for (let attempt = 0; ; attempt++) {
+        const catalog = await loadChatModelCatalog();
+        if (
+          catalog.state === "available" ||
+          attempt >= MODEL_CATALOG_RETRY_DELAYS_MS.length
+        ) {
+          return catalog;
+        }
+        if (isCurrentRequest()) setModelListLoading(false);
+        await new Promise((resolve) =>
+          setTimeout(resolve, MODEL_CATALOG_RETRY_DELAYS_MS[attempt]),
+        );
+        if (!isCurrentRequest()) return catalog;
+      }
+    };
+    loadCatalogWithRetry()
       .then((catalog) => {
         if (!isCurrentRequest()) return;
         if (catalog.state !== "available") {
@@ -2156,13 +2179,11 @@ export function MultiTabAssistantChat({
     const threadIds = new Set(threads.map((t) => t.id));
     const threadMap = new Map(threads.map((t) => [t.id, t]));
 
-    // Hide tabs that have had no activity for more than 12 hours. Stale tabs
-    // are removed from the sidebar on load but remain accessible via history.
     const now = Date.now();
     const isStale = (id: string) => {
       if (id === urlThreadIdRef.current) return false;
       const thread = threadMap.get(id);
-      return thread
+      return thread && !(id === activeThreadId && id === requestedThreadId)
         ? now - thread.updatedAt > STALE_THREAD_THRESHOLD_MS
         : false;
     };
@@ -2180,11 +2201,9 @@ export function MultiTabAssistantChat({
     }
 
     setOpenTabIds((prev) => {
-      // Filter out tabs that no longer exist, sub-agent tabs, or stale tabs (>12h inactive)
       const valid = prev.filter(
         (id) => threadIds.has(id) && !parentMap[id] && !isStale(id),
       );
-      // Ensure active thread is included (only if it's not a sub-agent and not stale)
       if (
         !parentMap[activeThreadId] &&
         !valid.includes(activeThreadId) &&
@@ -2195,7 +2214,6 @@ export function MultiTabAssistantChat({
       return valid;
     });
 
-    // If active thread is stale, start fresh
     if (!parentMap[activeThreadId] && isStale(activeThreadId)) {
       void createThread().then((id) => {
         if (id) writeThreadUrl(null);
@@ -2208,6 +2226,7 @@ export function MultiTabAssistantChat({
     switchThread,
     createThread,
     writeThreadUrl,
+    requestedThreadId,
   ]);
 
   // Ensure active thread is always in open tabs.
@@ -2223,6 +2242,7 @@ export function MultiTabAssistantChat({
     const activeThread = threads.find((thread) => thread.id === activeThreadId);
     if (
       activeThread &&
+      activeThreadId !== requestedThreadId &&
       activeThreadId !== urlThreadIdRef.current &&
       Date.now() - activeThread.updatedAt > STALE_THREAD_THRESHOLD_MS
     ) {
@@ -2232,7 +2252,7 @@ export function MultiTabAssistantChat({
     setOpenTabIds((prev) =>
       prev.includes(activeThreadId) ? prev : [...prev, activeThreadId],
     );
-  }, [activeThreadId, openTabIds, parentMap, threads]);
+  }, [activeThreadId, openTabIds, parentMap, threads, requestedThreadId]);
 
   // Ensure at least one tab is always open — auto-create if sidebar is empty.
   // Skipped when an active thread already exists (e.g. the hook generated an
@@ -2288,7 +2308,17 @@ export function MultiTabAssistantChat({
     }
   }, [isLoading, openTabIds, activeThreadId, createThread, writeThreadUrl]);
 
-  usePollLoop(
+  const agentTeamActive =
+    runningThreads.size > 0 ||
+    Object.values(subAgentStatuses).some(isActiveAgentTeamStatus);
+  const agentTeamActiveRef = useRef(agentTeamActive);
+  agentTeamActiveRef.current = agentTeamActive;
+  const agentTeamPollInterval = useCallback(
+    () =>
+      agentTeamActiveRef.current ? agentTeamPollMs : IDLE_AGENT_TEAM_POLL_MS,
+    [agentTeamPollMs],
+  );
+  const agentTeamPoll = usePollLoop(
     async (signal) => {
       const runsUrl = `${apiUrl.replace(/\/$/, "")}/runs/list?goalId=agent-team`;
       try {
@@ -2380,8 +2410,19 @@ export function MultiTabAssistantChat({
         // Best effort: task cards and manual history still work if this poll fails.
       }
     },
-    { intervalMs: agentTeamPollMs, pauseWhenHidden: true },
+    {
+      intervalMs: agentTeamPollInterval,
+      // The idle interval would otherwise stretch the timeout to four minutes,
+      // holding back the first fast poll after a chat starts.
+      timeoutMs: Math.max(10_000, agentTeamPollMs * 4),
+      pauseWhenHidden: true,
+    },
   );
+  const pollAgentTeamNow = useRef(agentTeamPoll.pollNow);
+  pollAgentTeamNow.current = agentTeamPoll.pollNow;
+  useEffect(() => {
+    if (agentTeamActive) pollAgentTeamNow.current();
+  }, [agentTeamActive]);
 
   // Focus the composer when the user switches tabs.
   useEffect(() => {
@@ -3920,7 +3961,13 @@ export function MultiTabAssistantChat({
             : (newChatTitle ?? translate("agentChat.tabs.newChat"))),
         status:
           chatTabStatusFromAgentTeamStatus(subAgentStatuses[id]) ??
-          ("running" as const),
+          (parentMap[id]
+            ? ("running" as const)
+            : runningThreads.has(id)
+              ? ("running" as const)
+              : (messageCounts[id] ?? 0) > 0
+                ? ("completed" as const)
+                : ("idle" as const)),
         parentThreadId: parentMap[id],
         subAgentName: subAgentNames[id],
       });
@@ -4015,6 +4062,7 @@ export function MultiTabAssistantChat({
                               aria-selected={isActive}
                               tabIndex={isActive ? 0 : -1}
                               aria-keyshortcuts="Delete Backspace"
+                              title={tab.label}
                               onClick={() => switchThread(tab.id)}
                               onKeyDown={(event) =>
                                 closeAgentPanelTabOnKey(event, () =>
@@ -4123,6 +4171,7 @@ export function MultiTabAssistantChat({
                                 aria-selected={isActive}
                                 tabIndex={isActive ? 0 : -1}
                                 aria-keyshortcuts="Delete Backspace"
+                                title={tab.subAgentName || tab.label}
                                 onClick={() => switchThread(tab.id)}
                                 onKeyDown={(event) =>
                                   closeAgentPanelTabOnKey(event, () =>

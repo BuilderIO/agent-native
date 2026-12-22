@@ -851,7 +851,7 @@ async function builderOAuthLaneUsable(
   }
 }
 
-async function hasUsableBuilderConnection(
+export async function hasUsableBuilderConnection(
   identity?: BuilderCredentialLookupIdentity,
 ): Promise<boolean> {
   const oauthLane = await builderOAuthLaneUsable(identity);
@@ -925,6 +925,25 @@ async function chatGPTSubscriptionUsableForRequest(
   const email = identityUserEmail(identity);
   if (!email) return false;
   return hasChatGPTSubscriptionCredential(email);
+}
+
+export async function getChatGPTSubscriptionFallback(
+  identity?: BuilderCredentialLookupIdentity,
+): Promise<AgentEngineEntry | null> {
+  const context = getRequestContext();
+  if (context?.orgScope !== "personal" || context.isSyntheticTraffic === true) {
+    return null;
+  }
+  const entry = _registry.get(CHATGPT_SUBSCRIPTION_ENGINE_NAME);
+  const ownerEmail = getRequestUserEmail()?.trim();
+  if (
+    !entry ||
+    !ownerEmail ||
+    (identity && identityUserEmail(identity) !== ownerEmail)
+  ) {
+    return null;
+  }
+  return (await chatGPTSubscriptionUsableForRequest(identity)) ? entry : null;
 }
 
 /**
@@ -1611,14 +1630,16 @@ export async function resolveEngine(
     );
   }
 
-  const anthropicEntry = _registry.get("anthropic");
-  if (!anthropicEntry) {
+  const fallback =
+    (!apiKey && (await getChatGPTSubscriptionFallback(credentialIdentity))) ||
+    _registry.get("anthropic");
+  if (!fallback) {
     throw new Error(
       "[agent-engine] Default Anthropic engine is not registered. Did builtin.ts fail to load?",
     );
   }
   return await createEngineForEntry(
-    anthropicEntry,
+    fallback,
     apiKey,
     undefined,
     "automatic",

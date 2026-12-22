@@ -1017,10 +1017,11 @@ function indexOverLimitMath(input: string): Set<number> {
 }
 
 function parseInline(input: string, depth = 0): PMNode[] {
+  const hasInlineSyntax = /[\\$`<*~_[]/.test(input);
+  if (!hasInlineSyntax) return input ? [textNode(input, [])] : [];
   if (depth > MAX_INLINE_DEPTH) {
-    // Without a character that opens a construct, text reads as itself.
-    if (/[\\$`<*~_[]/.test(input)) reportLoss("dropped-formatting", input);
-    return input ? [textNode(input, [])] : [];
+    reportLoss("dropped-formatting", input);
+    return [textNode(input, [])];
   }
   const out: PMNode[] = [];
   let buf = "";
@@ -2362,8 +2363,8 @@ function lastBacktickRuns(value: string): Map<number, number> {
 }
 
 export function splitGfmPipeRow(line: string): string[] | null {
+  if (!line.includes("|")) return null;
   const value = line.trim();
-  if (!value) return null;
 
   const cells: string[] = [];
   let cell = "";

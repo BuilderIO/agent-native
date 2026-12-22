@@ -9,7 +9,6 @@ import {
 import { eq } from "drizzle-orm";
 
 import { getDb, schema } from "../db/index.js";
-import { markAnStudioOwnerNew } from "../lib/an-studio.js";
 
 export default function registerAnStudioOffboardPlugin() {
   registerOffboardPrepareHook(async ({ email, transferTo, orgId }) => {
@@ -32,7 +31,6 @@ export default function registerAnStudioOffboardPlugin() {
           errorCode: error.code,
         });
       }
-      await markAnStudioOwnerNew(transferTo);
     }
     await removeAnStudioMember({ email, orgId });
   });
