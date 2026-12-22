@@ -6,15 +6,17 @@ const configured = () => Response.json({ chatEligible: true });
 const unreadable = () => new Response("Unavailable", { status: 503 });
 
 let answer: () => Response;
+let statusChecks = 0;
 let readiness: typeof import("./agent-engine-readiness.js");
 let sessions: typeof import("./session-identity.js");
 
 beforeEach(async () => {
   vi.resetModules();
-  vi.stubGlobal(
-    "fetch",
-    vi.fn(async () => answer()),
-  );
+  statusChecks = 0;
+  vi.stubGlobal("fetch", async () => {
+    statusChecks += 1;
+    return answer();
+  });
   readiness = await import("./agent-engine-readiness.js");
   sessions = await import("./session-identity.js");
 });
@@ -66,12 +68,12 @@ it("probes mounted composers again as soon as the session changes", async () => 
   await readiness.ensureAgentEngineReadiness();
 
   answer = configured;
-  const probes = vi.mocked(fetch).mock.calls.length;
+  const probes = statusChecks;
   signIn("b");
   expect(readiness.getAgentEngineReadiness()).toBe("unknown");
   await vi.waitFor(() =>
     expect(readiness.getAgentEngineReadiness()).toBe("configured"),
   );
-  expect(vi.mocked(fetch).mock.calls.length).toBe(probes + 1);
+  expect(statusChecks).toBe(probes + 1);
   unsubscribe();
 });

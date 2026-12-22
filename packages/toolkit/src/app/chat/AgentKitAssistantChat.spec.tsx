@@ -9503,10 +9503,8 @@ describe("AgentKitAssistantChat host behavior", () => {
         ref.current?.implementPlan();
         await vi.waitFor(() => expect(startRun).toHaveBeenCalledOnce());
       });
-      if (!late) {
-        await refuse();
-        expect(chatMocks.composerProps.setupCardVisible).toBe(true);
-      }
+      if (!late) await refuse();
+      expect(chatMocks.composerProps.setupCardVisible).toBe(!late);
 
       const firstSession = chatMocks.session;
       chatMocks.readiness = {
