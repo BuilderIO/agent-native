@@ -5,7 +5,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 import * as pty from "node-pty";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, beforeAll, describe, expect, it } from "vitest";
 
 const repoRoot = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
@@ -91,6 +91,15 @@ afterEach(() => {
 });
 
 describe("agent-native create TUI", () => {
+  beforeAll(async () => {
+    const cwd = temporaryDirectory();
+    const cli = startTty(["create"], cwd);
+    await cli.waitFor("Esc cancel", 0, 120_000);
+    cli.child.kill();
+    await cli.exited;
+    fs.rmSync(cwd, { recursive: true, force: true });
+  }, 120_000);
+
   it("keeps live redraws in an interactive TTY when CI is set", async () => {
     const cwd = temporaryDirectory();
     const cli = startTty(["create"], cwd, 84, { CI: "true" });

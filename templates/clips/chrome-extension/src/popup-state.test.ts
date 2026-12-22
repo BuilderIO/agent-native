@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import {
+  agentCaptureLine,
   classifyAuthProbe,
   popupStartAuthDecision,
   recordFirstUrl,
@@ -61,6 +62,7 @@ describe("record first without storage", () => {
     includeDeveloperLogs: false,
     videoDeviceId: "",
     audioDeviceId: "",
+    captureQuality: "normal" as const,
   };
 
   it("opens the Clips recorder preset to the popup's screen choice", () => {
@@ -133,5 +135,50 @@ describe("popup start auth recheck", () => {
     expect(popupStartAuthDecision("signed-out")).toBe("sign-in");
     expect(popupStartAuthDecision("unavailable")).toBe("retry");
     expect(popupStartAuthDecision("checking")).toBe("retry");
+  });
+});
+
+// oracle-change: the popup's Arm button and Normal/Motion menu are gone; arming moved to the toolbar icon's right-click menu, and the popup only shows a status line
+describe("popup agent capture line", () => {
+  it("stays out of the popup until a surface is armed", () => {
+    expect(agentCaptureLine(false, false, null)).toEqual({
+      hidden: true,
+      message: "",
+      isError: false,
+      disarmHidden: true,
+    });
+  });
+
+  it("says a surface is armed and offers Disarm", () => {
+    expect(agentCaptureLine(true, false, null)).toEqual({
+      hidden: false,
+      message: "Armed for one agent capture.",
+      isError: false,
+      disarmHidden: false,
+    });
+  });
+
+  it("keeps Disarm reachable while the agent take records", () => {
+    expect(agentCaptureLine(true, true, null)).toEqual({
+      hidden: false,
+      message: "Agent capture is recording.",
+      isError: false,
+      disarmHidden: false,
+    });
+  });
+
+  it("shows why the last arm from the toolbar menu failed", () => {
+    expect(
+      agentCaptureLine(false, false, "Couldn't arm agent capture: Sign in."),
+    ).toEqual({
+      hidden: false,
+      message: "Couldn't arm agent capture: Sign in.",
+      isError: true,
+      disarmHidden: true,
+    });
+  });
+
+  it("prefers the armed state over an older error", () => {
+    expect(agentCaptureLine(true, false, "old error").isError).toBe(false);
   });
 });

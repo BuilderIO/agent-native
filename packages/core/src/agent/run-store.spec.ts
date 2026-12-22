@@ -196,6 +196,23 @@ const mockDb: any = {
         rowsAffected: 0,
       };
     }
+    if (
+      /WITH inserted AS \(\s*INSERT INTO agent_turn_initiators/i.test(rawSql)
+    ) {
+      if (turnInitiatorRows.length === 0 && priorTurnRunRows.length === 0) {
+        turnInitiatorRows = [
+          {
+            principal_email: args[2],
+            auth_user_id: args[3],
+            org_id: args[4],
+            org_scope: args[5],
+            is_anonymous: args[6],
+            first_run_id: args[7],
+          },
+        ];
+      }
+      return { rows: turnInitiatorRows.slice(0, 1), rowsAffected: 0 };
+    }
     if (/FROM agent_runs r\s+JOIN agent_turn_initiators/i.test(rawSql)) {
       return { rows: turnInitiatorByRunRows, rowsAffected: 0 };
     }
@@ -218,21 +235,6 @@ const mockDb: any = {
             row.terminal_reason !== "aborted:duplicate_submission"),
       );
       return { rows, rowsAffected: 0 };
-    }
-    if (/INSERT INTO agent_turn_initiators/i.test(rawSql)) {
-      if (turnInitiatorRows.length === 0) {
-        turnInitiatorRows = [
-          {
-            principal_email: args[2],
-            auth_user_id: args[3],
-            org_id: args[4],
-            org_scope: args[5],
-            is_anonymous: args[6],
-            first_run_id: args[7],
-          },
-        ];
-      }
-      return { rows: [], rowsAffected: 1 };
     }
     if (
       /SELECT id FROM agent_runs\s*WHERE thread_id/i.test(rawSql) &&
@@ -355,6 +357,7 @@ mockTxDb.execute = mockDb.execute;
 const mockCaptureError = vi.fn();
 
 vi.mock("../db/client.js", () => ({
+  getEnclosingTransactionDbExec: () => undefined,
   getDbExec: () => mockDb,
   getScopedDbExec: () => undefined,
   getScopedTransactionDbExec: () => undefined,
@@ -413,6 +416,7 @@ const {
   getCurrentTurnEventsForThread,
   getCurrentTurnRunIdsForThread,
   __resetNoRunningRunsProbeForTests,
+  hasRunningRuns,
   describeStaleReap,
   staleWindowMsForRow,
   BACKGROUND_PROCESSING_RUN_STALE_MS,
@@ -516,6 +520,14 @@ describe("run store", () => {
       () => reconcileTerminalRunFromEvents(runId),
     );
   }
+
+  it("re-probes for running runs when a caller asks for a fresh answer", async () => {
+    await expect(hasRunningRuns()).resolves.toBe(false);
+    staleSelectRows = [{ id: "run-started-since" }];
+
+    await expect(hasRunningRuns()).resolves.toBe(false);
+    await expect(hasRunningRuns({ fresh: true })).resolves.toBe(true);
+  });
 
   it("does not mark replayed provider auth failures recoverable", () => {
     const resolved = resolveErroredRunTerminalEvent({
@@ -649,7 +661,7 @@ describe("run store", () => {
     expect(terminalEventForAbortReason("execution_lease_lost")).toEqual({
       type: "error",
       error:
-        "The agent run was stopped before it finished because the server lost track of it. Everything it produced so far is kept.",
+        "The agent run stopped because the server lost track of it. Unsaved output may be missing.",
       errorCode: "aborted_execution_lease_lost",
       recoverable: false,
     });
@@ -1923,6 +1935,11 @@ describe("run store", () => {
       false,
       "run-first",
       expect.any(Number),
+      "thread-bound",
+      "turn-bound",
+      "run-first",
+      "thread-bound",
+      "turn-bound",
     ]);
   });
 

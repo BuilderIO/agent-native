@@ -1,3 +1,4 @@
+import { mergeMovedTextLeaf } from "@shared/code-layer";
 import DiffMatchPatch from "diff-match-patch";
 
 const { DIFF_DELETE, DIFF_EQUAL } = DiffMatchPatch;
@@ -46,6 +47,21 @@ function hunksFromBase(
   return hunks;
 }
 
+interface MergeInput {
+  base: string;
+  mine: string;
+  theirs: string;
+  keepBothInsertionsAtSamePoint?: boolean;
+  refuseContainedInsertions?: boolean;
+}
+
+export function threeWayMergeContent(input: MergeInput): string | null {
+  return (
+    mergeByPosition(input) ??
+    mergeMovedTextLeaf(input.base, input.mine, input.theirs)
+  );
+}
+
 /**
  * Merges two independent edits of `base`. Both edits are expressed as hunks in
  * base coordinates and applied together only when no two hunks overlap or
@@ -61,19 +77,13 @@ function hunksFromBase(
  * when one insertion contains the other: a copy replayed after it already
  * landed reads as theirs holding mine, and keeping both would write it twice.
  */
-export function threeWayMergeContent({
+function mergeByPosition({
   base,
   mine,
   theirs,
   keepBothInsertionsAtSamePoint = false,
   refuseContainedInsertions = false,
-}: {
-  base: string;
-  mine: string;
-  theirs: string;
-  keepBothInsertionsAtSamePoint?: boolean;
-  refuseContainedInsertions?: boolean;
-}): string | null {
+}: MergeInput): string | null {
   if (theirs === mine) return theirs;
   if (theirs === base) return mine;
   if (mine === base) return theirs;

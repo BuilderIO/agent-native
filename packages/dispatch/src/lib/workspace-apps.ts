@@ -8,6 +8,7 @@ import {
   resolveEnvironmentTargets,
   withBuilderUtmTrackingParams,
 } from "@agent-native/core/shared";
+import { resolveWorkspaceLink } from "@agent-native/core/shared/workspace-links";
 
 import { workspaceAppRoute } from "../shared/workspace-app-route";
 import {
@@ -63,6 +64,7 @@ export function workspaceAppSourceFromConnected(
 }
 
 interface WorkspaceAppHrefSource {
+  id?: string;
   path?: string | null;
   url?: string | null;
   workspaceSso?: boolean;
@@ -339,25 +341,18 @@ export function workspaceAppIdFromRoute(pathname: string): string | null {
   }
 }
 
-// A mounted app's registry `url` is the Dispatch page that hosts it
-// (`<dispatch>/apps/<id>`). Read from that same Dispatch, it is the page doing
-// the framing, so framing it again nests Dispatch inside itself.
-export function isWorkspaceAppHostPageUrl(
-  app: Pick<WorkspaceAppSummary, "id" | "url">,
+export function isSameOriginWorkspaceApp(
+  app: Pick<WorkspaceAppSummary, "url">,
   dispatchOrigin: string | undefined,
 ): boolean {
   const rawUrl = app.url?.trim();
   if (!rawUrl || !dispatchOrigin) return false;
-  let url: URL;
   try {
-    url = new URL(rawUrl);
+    return new URL(rawUrl).origin === dispatchOrigin;
   } catch {
-    // coercion-ok: a URL that does not parse is not Dispatch's page for the app.
+    // coercion-ok: a URL that does not parse cannot share Dispatch's origin.
     return false;
   }
-  if (url.origin !== dispatchOrigin) return false;
-  const pathname = url.pathname.replace(/\/+$/, "").toLowerCase();
-  return pathname.endsWith(workspaceAppRoute(app.id.trim()).toLowerCase());
 }
 
 export function workspaceAppHref(app: WorkspaceAppSummary): string | null {
@@ -375,6 +370,8 @@ export function workspaceAppHref(app: WorkspaceAppSummary): string | null {
 }
 
 export function workspaceAppTargetPath(app: {
+  id?: string;
+  path?: string | null;
   homePath?: string | null;
   url?: string | null;
 }): string {
@@ -423,75 +420,56 @@ export function workspaceAppDirectHref(
   app: WorkspaceAppHrefSource,
   targetPath: string,
 ): string | null {
-  const target = targetPath.trim();
-  if (!target || !target.startsWith("/") || target.startsWith("//")) {
-    return null;
-  }
-
-  let targetUrl: URL;
-  try {
-    targetUrl = new URL(target, "https://agent-native.invalid");
-  } catch {
-    // coercion-ok: invalid relative target input has no safe href.
-    return null;
-  }
-  const targetPathname = targetUrl.pathname || "/";
-
-  let absoluteBase: URL | null = null;
-  const rawUrl = app.url?.trim();
-  if (rawUrl) {
-    try {
-      const parsedBase = new URL(rawUrl);
-      if (parsedBase.protocol === "http:" || parsedBase.protocol === "https:") {
-        absoluteBase = parsedBase;
-      }
-      // coercion-ok: invalid app URLs use the mounted path fallback below.
-    } catch {
-      absoluteBase = null;
-    }
-  }
-
-  const mountedPath = app.path?.trim();
-  const basePath = absoluteBase
-    ? absoluteBase.pathname
-    : mountedPath
-      ? `/${mountedPath.replace(/^[/\\]+/, "").split(/[?#]/, 1)[0]}`
-      : null;
-  if (!basePath) return null;
-
-  const normalizedBasePath = basePath.replace(/\/+$/, "") || "/";
-  const targetIsMountedPath =
-    normalizedBasePath !== "/" &&
-    (targetPathname === normalizedBasePath ||
-      targetPathname.startsWith(`${normalizedBasePath}/`));
-  const resolvedPath = targetIsMountedPath
-    ? targetPathname
-    : normalizedBasePath === "/"
-      ? targetPathname
-      : targetPathname === "/"
-        ? normalizedBasePath
-        : `${normalizedBasePath}/${targetPathname.replace(/^\/+/, "")}`;
-
-  if (absoluteBase) {
-    absoluteBase.pathname = resolvedPath;
-    if (target.includes("?")) absoluteBase.search = targetUrl.search;
-    if (target.includes("#")) absoluteBase.hash = targetUrl.hash;
-    return absoluteBase.toString();
-  }
-
-  return `${resolvedPath}${targetUrl.search}${targetUrl.hash}`;
+  const id = app.id?.trim() || "app";
+  const resolved = resolveWorkspaceLink(
+    {
+      apps: [{ id, path: app.path ?? null, url: app.url ?? null }],
+      fallbackOrigin: "same-origin",
+    },
+    { kind: "app-path", appId: id, path: targetPath.trim() },
+  );
+  return resolved.ok ? resolved.url : null;
 }
 
 export function isPendingBuilderHref(app: WorkspaceAppSummary): boolean {
   return app.status === "pending" && !!app.builderUrl;
 }
 
-export function shouldOpenWorkspaceAppInTopWindow(): boolean {
+export function isInIframe(): boolean {
   if (typeof window === "undefined") return false;
-  return isInBuilderFrame() || getClientSurface() !== "web";
+  try {
+    return window.self !== window.top;
+  } catch {
+    // coercion-ok: cross-origin access error on window.top proves this window is framed.
+    return true;
+  }
 }
 
-export function navigateToWorkspaceApp(href: string): boolean {
+export function isEmbeddedInExternalHost(): boolean {
+  if (typeof window === "undefined") return false;
+  if (isInBuilderFrame() || getClientSurface() !== "web" || isInIframe()) {
+    return true;
+  }
+  const search = window.location.search;
+  return new URLSearchParams(search).get("electron") === "1";
+}
+
+export function shouldOpenWorkspaceAppInTopWindow(): boolean {
+  return isEmbeddedInExternalHost();
+}
+
+export interface NavigateToWorkspaceAppOptions {
+  /**
+   * Replace this window's history entry instead of pushing one. A host's top
+   * window never held Dispatch's entry, so it is still pushed there.
+   */
+  replace?: boolean;
+}
+
+export function navigateToWorkspaceApp(
+  href: string,
+  options: NavigateToWorkspaceAppOptions = {},
+): boolean {
   if (typeof window === "undefined") return false;
 
   try {
@@ -499,9 +477,15 @@ export function navigateToWorkspaceApp(href: string): boolean {
     if (targetUrl.protocol !== "http:" && targetUrl.protocol !== "https:") {
       return false;
     }
-    const targetWindow =
-      shouldOpenWorkspaceAppInTopWindow() && window.top ? window.top : window;
-    targetWindow.location.href = targetUrl.href;
+    const useTopWindow =
+      (isInBuilderFrame() || getClientSurface() !== "web") &&
+      Boolean(window.top);
+    const targetWindow = useTopWindow && window.top ? window.top : window;
+    if (options.replace && targetWindow === window) {
+      window.location.replace(targetUrl.href);
+    } else {
+      targetWindow.location.href = targetUrl.href;
+    }
     return true;
   } catch {
     // coercion-ok: a blocked top-window assignment is an expected fallback signal.

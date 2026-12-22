@@ -197,7 +197,11 @@ vi.mock("../db/client.js", async () => {
               ? 1
               : row.client_sequence + 1
             : incomingSequence
-          : row.client_sequence;
+          : row.client_sequence_raw === 0 &&
+              incomingRawSequence === 0 &&
+              incomingSequence > row.client_sequence
+            ? incomingSequence
+            : row.client_sequence;
         row.client_sequence_raw = sameActor
           ? sequence > MAX_AWARENESS_CLIENT_SEQUENCE
             ? sequence
@@ -264,14 +268,14 @@ vi.mock("../db/client.js", async () => {
           }
         } else if (clientSequence > 0) {
           applies =
-            !previous.cleared &&
-            (previous.client_sequence_raw > 0 ||
+            previous.client_sequence_raw > 0 ||
             previous.client_sequence > MAX_AWARENESS_CLIENT_SEQUENCE
-              ? clientSequence <= MAX_AWARENESS_CLIENT_SEQUENCE_ADVANCE
+              ? !previous.cleared &&
+                clientSequence <= MAX_AWARENESS_CLIENT_SEQUENCE_ADVANCE
               : clientSequence > previous.client_sequence &&
                 clientSequence <=
                   previous.client_sequence +
-                    MAX_AWARENESS_CLIENT_SEQUENCE_ADVANCE);
+                    MAX_AWARENESS_CLIENT_SEQUENCE_ADVANCE;
         } else {
           applies =
             previous.client_sequence_raw === 0 &&
@@ -548,6 +552,7 @@ vi.mock("../db/client.js", async () => {
     },
   };
   return {
+    getEnclosingTransactionDbExec: () => undefined,
     getDbExec: () => {
       if (!dbAvailable.value) throw new Error("db not configured");
       return exec;
@@ -739,7 +744,7 @@ describe("awareness-store", () => {
       "_collab_awareness_anonymous_expiry_idx",
     ]);
 
-    const pglite = await createTestPglite();
+    const pglite = await createTestPglite({ reuseEmptyBootstrap: true });
     try {
       await pglite.exec(`
         CREATE TABLE _collab_awareness (
@@ -928,7 +933,7 @@ describe("awareness-store", () => {
       actor_email: "owner@example.com",
     });
 
-    const pglite = await createTestPglite();
+    const pglite = await createTestPglite({ reuseEmptyBootstrap: true });
     try {
       await pglite.exec(`
         CREATE TABLE _collab_awareness (

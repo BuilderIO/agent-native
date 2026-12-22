@@ -126,6 +126,13 @@ description: "defineAction() 的结构:schema、run,以及 HTTP 配置,还有如
             "为 true（或谓词返回 true）时，在该 action 自身写入之后的失败是模型可以纠正并重试的已知失败，而不会在当前回合剩余时间里阻塞该工具。仅当 action 在任意错误后都可安全重跑时再设置。在任何写入之前的拒绝不需要这个选项。见下文的可安全重试的写入。",
         },
         {
+          name: "automatic",
+          type: "boolean | ((input) => boolean)",
+          optional: true,
+          description:
+            '标记应用在没有用户操作时自行进行的写入：加载时、挂载时、定时器触发，或实验与用量记录。它的 action_started、action_completed 和 action_failed 事件中 action_kind 为 "automatic" 而不是 "write"，因此产品使用统计会将其排除。传入谓词时，只标记它返回 true 的调用。它只影响分析：不要为了让写入不被统计而设置 readOnly。',
+        },
+        {
           name: "agentTool",
           type: "boolean",
           optional: true,
@@ -400,9 +407,9 @@ if (!email) {
 }
 ```
 
-浏览器收到 `{ error, errorCode, details }`。`useActionQuery()`、`useActionMutation()` 和 `callAction()` 都会把它暴露为带有 `status`、`errorCode`、`details` 和 `actionMessage` 的 `Error`。
+浏览器收到 `{ error, errorCode, details }`。`useActionQuery()`、`useActionMutation()` 和 `callAction()` 都会把它暴露为带有 `status`、`errorCode` 和 `details` 的 `Error`。请使用下文介绍的 `actionErrorMessage()` 显示其消息。
 
-`error.message` 会保留 `Action <name> failed:` 前缀，它适合出现在控制台，放进 toast 里则读起来别扭。`actionErrorMessage()` 只返回 action 写下的文本，若无人撰写则返回 `undefined`：
+`error.message` 会保留 `Action <name> failed:` 前缀，它适合出现在控制台，放进 toast 里则读起来别扭。`actionErrorMessage()` 按以下顺序选择消息。可信、类型化且调用方可读的 4xx 拒绝（例如 `fail()`）会返回其自身的消息。没有时，返回应用已知的目录文案。否则返回你传入的 fallback，未传入时返回 `undefined`：
 
 ```tsx
 import {
@@ -416,7 +423,7 @@ const reply = useActionMutation("reply-to-email", {
 });
 ```
 
-网络中断、代理返回的 HTML 错误页以及单纯的状态行都没有撰写消息，因此它们返回 `undefined`，而不是一段 UI 会误显示的字符串。请始终搭配你自己的文案使用。
+意外的服务器故障（`action_execution_failed`）、5xx 响应、网络中断、验证错误、代理返回的 HTML 或 JSON 错误以及单纯的状态行，都不会把服务器或代理的文本当作 action 编写的消息暴露出来。框架为 agent（`transaction_conflict`、`save_conflict`、`approval_required`、`ui_capability_required`）或请求验证（`invalid_action_request_body`、`mcp_widget_query_too_large`）编写的消息，同样不算 action 编写的文本。请始终搭配你自己的文案使用。
 
 ### 每种抛出产生什么 {#failure-shapes}
 

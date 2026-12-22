@@ -19,6 +19,7 @@ export {
   useUpdateResourceSuggestion,
   useDecideResourceSuggestion,
   useDecideResourceSuggestionProposal,
+  useReopenResourceSuggestion,
   type ConsumeReviewFeedbackInput,
   type CreateReviewCommentInput,
   type DeleteReviewCommentInput,
@@ -43,5 +44,6 @@ export {
   type UpdateResourceSuggestionInput,
   type DecideResourceSuggestionInput,
   type DecideResourceSuggestionProposalInput,
+  type ReopenResourceSuggestionInput,
   type ResourceSuggestionProposalResult,
 } from "./use-review.js";

@@ -714,7 +714,7 @@ export default {
     uploadFile: "फ़ाइल अपलोड करें",
     googleSheetsExport: "Google Sheets निर्यात",
     googleSheetsExportDescription:
-      "साझा Google कनेक्शन के माध्यम से डैशबोर्ड रिपोर्ट को Google Sheets में निर्यात करें।",
+      "डैशबोर्ड रिपोर्ट को अपने Google Drive में Google Sheets के रूप में निर्यात करें।",
     connected: "कनेक्टेड",
     googleSheets: "Google Sheets",
     open: "खुला",
@@ -938,6 +938,13 @@ export default {
     chartTypeFunnel: "फ़नल",
     chartTypeHeatmap: "हीटमैप",
     chartTypeCallout: "कॉलआउट",
+    chartTypeScatter: "स्कैटर",
+    chartTypeRadar: "रडार",
+    chartTypeRadialBar: "रेडियल बार",
+    chartTypeTreemap: "ट्रीमैप",
+    chartTypeSunburst: "सनबर्स्ट",
+    chartTypeSankey: "सैंकी",
+    chartTypeWaterfall: "वॉटरफ़ॉल",
     chartTypeSection: "अनुभाग",
     chartTypeExtension: "कस्टम विज़ुअलाइज़ेशन",
     failedToSavePanel: "पैनल सहेजने में विफल",
@@ -1339,6 +1346,10 @@ export default {
     collapseDescription: "विवरण संक्षिप्त करें",
     expandDescription: "विवरण का विस्तार करें",
     drilldownChartPoints: "चार्ट के बिंदु",
+    drilldownMetricAggregateOnly:
+      "इस टाइल में कोई रिकॉर्ड क्वेरी नहीं है, इसलिए यहाँ टाइल की अपनी क्वेरी का नतीजा दिखाया गया है।",
+    chartCsvIncomplete:
+      "अधूरा निर्यात: क्वेरी ने अपनी पंक्तियों का केवल एक हिस्सा लौटाया।",
     drilldownPreviousPage: "चार्ट बिंदुओं का पिछला पृष्ठ",
     drilldownNextPage: "चार्ट बिंदुओं का अगला पृष्ठ",
     drilldownPageRange: "कुल {{total}} में से {{start}}–{{end}} दिखाए जा रहे हैं",
@@ -1396,6 +1407,10 @@ export default {
     promoteCustomBlockMessage:
       'कस्टम ब्लॉक "{{title}}" को पुन: उपयोग योग्य नेटिव Analytics ऐप कोड में प्रमोट करें।',
     fullScreen: "पूर्ण स्क्रीन",
+    viewData: "डेटा देखें",
+    panelViewLabel: "पैनल दृश्य",
+    chartView: "चार्ट",
+    dataView: "डेटा",
     refresh: "रीफ़्रेश करें",
     refreshing: "रीफ़्रेश हो रहा है...",
     updating: "अपडेट हो रहा है",
@@ -1427,6 +1442,10 @@ export default {
     exportingToGoogleSheets: "Google Sheets में निर्यात किया जा रहा है...",
     googleSheetsExported: "Google Sheets में निर्यात किया गया",
     openGoogleSheet: "शीट खोलें",
+    googleSheetsConnectRequired:
+      "इस पैनल को निर्यात करने के लिए Google Sheets कनेक्ट करें।",
+    googleSheetsReconnectRequired:
+      "इस पैनल को निर्यात करने के लिए Google Sheets को फिर से कनेक्ट करें।",
     googleSheetsExportFailed:
       "Google Sheets में निर्यात नहीं किया जा सका: {{message}}",
     viewSql: "SQL देखें",
@@ -2099,6 +2118,10 @@ export default {
     flagsUnavailable: "फ़ीचर फ़्लैग उपलब्ध नहीं हैं",
     flagsUnreachable:
       "वर्कस्पेस डायरेक्टरी तक नहीं पहुँचा जा सका। कनेक्शन उपलब्ध होने पर फिर कोशिश करें।",
+    verifiedFlagChangeOrg:
+      "{{time}} पर सत्यापित: {{app}} में {{flag}} इस संगठन के लिए {{availability}} पर सेट है।",
+    verifiedFlagChangeGlobal:
+      "{{time}} पर सत्यापित: {{app}} में {{flag}} सभी संगठनों के लिए {{availability}} पर सेट है।",
     flagsEmpty: "किसी वर्कस्पेस ऐप ने फ़्लैग की सूचना नहीं दी",
     flagsEmptyDetail: "कनेक्टेड ऐप तैयार होने पर पंजीकृत फ़्लैग यहाँ दिखाई देंगे।",
     flagsNotReady: "यह ऐप {{status}} है; इसकी फ़्लैग स्थिति को बंद नहीं माना जाता।",
@@ -2166,6 +2189,12 @@ export default {
   semanticLayer: {
     addDefinition: "परिभाषा जोड़ें",
     adminOnlyNote: "केवल संगठन के एडमिन परिभाषाएँ बदल सकते हैं।",
+    dbtEmpty: "अभी कोई dbt मेट्रिक नहीं है।",
+    dbtLoadFailed: "dbt मेट्रिक्स लोड नहीं हो सके। फिर से कोशिश करें।",
+    dbtNotConnected:
+      "यहाँ इसके मेट्रिक्स देखने के लिए सेटिंग्स › इंटीग्रेशन में dbt Cloud कनेक्ट करें।",
+    dbtPartial: "कुछ dbt मेट्रिक्स पढ़े नहीं जा सके।",
+    dbtSection: "dbt Semantic Layer",
     definitionsSection: "परिभाषाएँ",
     edit: "संपादित करें",
     editNamed: "{{name}} संपादित करें",
@@ -2215,12 +2244,7 @@ export default {
     scheduleFailed: "शेड्यूल सहेजा नहीं जा सका।",
     saving: "सहेजा जा रहा है…",
     saveSchedule: "शेड्यूल सहेजें",
-    dbtRepository: "dbt रिपॉज़िटरी",
-    repository: "रिपॉज़िटरी",
-    repositoryReadFailed: "रिपॉज़िटरी लोड नहीं हो सकी।",
     notSet: "सेट नहीं है",
-    saveRepository: "रिपॉज़िटरी सहेजें",
-    repositoryFailed: "रिपॉज़िटरी सहेजी नहीं जा सकी।",
     runRunning: "चल रहा है",
     runSucceeded: "सफल",
     runFailed: "विफल",
@@ -2232,6 +2256,15 @@ export default {
     noRuns: "अभी तक कोई इंडेक्स बिल्ड नहीं चला है।",
     dictionary: "डिक्शनरी",
     dbtStatus: "स्थिति",
+    dbtMcp: "dbt MCP",
+    dbtMcpEndpoint: "एंडपॉइंट",
+    dbtMcpAvailable: "एजेंट के लिए उपलब्ध",
+    dbtMcpUnavailable: "उपलब्ध नहीं",
+    dbtMcpNeedsConnection: "एक काम करने वाला Semantic Layer कनेक्शन चाहिए।",
+    dbtMcpUnsupportedHost:
+      "Semantic Layer URL किसी dbt Cloud खाता होस्ट का नाम नहीं देता।",
+    dbtMcpSeveralConnections:
+      "Analytics को कई dbt कनेक्शन दिए गए हैं, इसलिए एजेंट तय नहीं कर सकता कि किस खाते का MCP इस्तेमाल करे। केवल एक रखें।",
     dbtEnvironmentId: "एनवायरनमेंट ID",
     dbtEnvironmentPlaceholder: "उदाहरण: 123456",
     dbtSemanticLayerUrl: "Semantic Layer बेस URL",
@@ -2241,11 +2274,20 @@ export default {
     dbtDisabled: "बंद है",
     dbtAdminOnly: "इस कनेक्शन को केवल संगठन के एडमिन बदल सकते हैं।",
     dbtReadFailed: "dbt कनेक्शन लोड नहीं हो सका।",
+    dbtConnectionRestricted:
+      "Analytics का एक dbt कनेक्शन अन्य लोगों तक सीमित है, इसलिए आप इसे यहाँ देख या बदल नहीं सकते। कोई एडमिन वर्कस्पेस की कनेक्शन सेटिंग्स में इसकी पहुँच बदल सकता है।",
     dbtSeveralConnections:
       "Analytics को कई dbt कनेक्शन की अनुमति है, इसलिए यह पैनल उनमें से किसी एक को संपादित नहीं कर सकता। सेटिंग्स → इंटीग्रेशन में अतिरिक्त कनेक्शन हटाकर केवल एक रखें।",
     dbtSave: "कनेक्शन सहेजें",
     dbtChecking: "जाँच हो रही है",
     dbtSaveFailed: "dbt कनेक्शन सहेजा नहीं जा सका।",
+    dbtDisconnect: "डिस्कनेक्ट करें",
+    dbtDisconnectTitle: "dbt Cloud डिस्कनेक्ट करें?",
+    dbtDisconnectDescription:
+      "Analytics इस dbt खाते का उपयोग बंद कर देता है, और संगठन का dbt टोकन हटा दिया जाता है, जब तक कि किसी दूसरे ऐप का dbt कनेक्शन अभी भी उसका उपयोग न कर रहा हो। किसी दूसरे dbt खाते का उपयोग करने के लिए, बाद में उसे फिर से सेट अप करें।",
+    dbtDisconnectFailed: "dbt Cloud डिस्कनेक्ट नहीं हो सका।",
+    dbtTokenCleanupFailed:
+      "dbt Cloud डिस्कनेक्ट हो गया है, लेकिन उसका सहेजा गया टोकन हटाया नहीं जा सका। इसे हटाने के लिए फिर से डिस्कनेक्ट करें।",
   },
   dataNotes: {
     since: "{{date}} से",
@@ -2257,6 +2299,15 @@ export default {
     addedBy: "{{email}} ने जोड़ा",
     more: "+{{count}} और",
     flagLabel: "डेटा नोट्स",
+  },
+  citedIn: {
+    menu: "यहाँ उद्धृत",
+    menuTooltip: "इस डैशबोर्ड के चार्ट वाले Content पेज",
+    empty:
+      "अभी तक ऐसा कोई Content पेज नहीं है जिसे आप खोल सकें और जिसमें इस डैशबोर्ड के चार्ट हों",
+    unavailable: "Content से संपर्क नहीं हो सका। एक मिनट में फिर से कोशिश करें।",
+    untitledPage: "शीर्षकहीन",
+    more: "Content ने केवल हाल ही में संपादित पेज जाँचे हैं, इसलिए और पेज हो सकते हैं।",
   },
   annotations: {
     menu: "एनोटेशन",

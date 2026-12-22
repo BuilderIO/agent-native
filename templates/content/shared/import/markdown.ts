@@ -33,6 +33,10 @@ import {
   type PMNode,
 } from "../nfm";
 import { legacyMarkdownToNfm } from "../notion-markdown";
+import {
+  pendingWikiLinksAsWikiText,
+  pendingWikiTarget,
+} from "../wiki-link-href";
 import { isExpiringFileUrl } from "./expiring-links";
 import {
   afterHiddenToken,
@@ -43,13 +47,26 @@ import {
   type HtmlToken,
 } from "./html-fragment";
 import { describeDataUrl, ImportNoteBag } from "./notes";
-import { classifyImportReference, type ImportReference } from "./paths";
+import {
+  classifyImportReference,
+  type ImportReference,
+  isMarkdownFilePath,
+} from "./paths";
 import type {
   ImportFrontmatter,
   ImportedPage,
   ImportNoteKind,
   MarkdownDialect,
 } from "./types";
+import {
+  pendingWikiLink,
+  standInWikiLinks,
+  visibleWikiText,
+  type WikiLink,
+  wikiLinkText,
+  type WikiStandIns,
+  type WrittenWikiLink,
+} from "./wiki-links";
 
 /**
  * Prefix for image sources and link targets that wait on an upload or on the
@@ -64,7 +81,8 @@ function newReferencePrefix(): string {
 
 export type ImportReferenceSlot =
   | { role: "asset"; reference: ImportReference; written: string }
-  | { role: "link"; reference: ImportReference; written: string };
+  | { role: "link"; reference: ImportReference; written: string }
+  | { role: "wiki"; link: WikiLink; written: string };
 
 export interface MarkdownImportDraft {
   sourceName: string;
@@ -89,6 +107,41 @@ export interface MarkdownImportDraft {
   coverage:
     | { kind: "markdown"; visible: string[]; accounted: string[] }
     | { kind: "nfm"; source: string; accounted: string[] };
+  /**
+   * Which part of the file made each block of `doc`, so an edit to the page can
+   * be written back to the lines it came from. Only when the input asked for
+   * it, and null when the file wasn't read as plain Markdown or lost lines
+   * before it was read.
+   */
+  sourceMap: MarkdownSourceMap | null;
+}
+
+/** One top-level stretch of the body and the number of `doc` blocks it made. */
+export interface MarkdownSourceSpan {
+  /** Offsets into {@link MarkdownSourceMap.body}. */
+  start: number;
+  end: number;
+  /** A link definition, footnote, or HTML comment makes none. */
+  blocks: number;
+  /**
+   * It marks a footnote the file defines. The page shows the marker as text
+   * like `[1]`, so a rewrite would lose the footnote.
+   */
+  footnoteMarker: boolean;
+}
+
+export interface MarkdownSourceMap {
+  /**
+   * The body the spans index: the file after its frontmatter, without a byte
+   * order mark, with every line ending read as `\n`.
+   */
+  body: string;
+  /** In file order. The blocks they made come first in `doc`, in this order. */
+  spans: MarkdownSourceSpan[];
+  /** The first block a span made became the title, so it isn't in `doc`. */
+  titleTaken: boolean;
+  /** Blocks at the end of `doc` no span made: footnotes gathered there. */
+  trailingBlocks: number;
 }
 
 const FRONTMATTER_RE =
@@ -290,15 +343,16 @@ export interface ParseMarkdownImportInput {
   tablePadding: TablePaddingBudget;
   fallbackTitle?: string;
   asideCallouts?: boolean;
+  /** Fill in the draft's `sourceMap`, for writing page edits back to the file. */
+  sourceMap?: boolean;
   notes?: ReadonlyArray<{ kind: ImportNoteKind; sample?: string }>;
 }
 
 export function parseMarkdownImport(
   input: ParseMarkdownImportInput,
 ): MarkdownImportDraft {
-  const exported = splitMarkdownExportManifest(
-    input.text.replace(/^﻿/, "").replace(/\r\n?/g, "\n"),
-  );
+  const normalized = input.text.replace(/^﻿/, "").replace(/\r\n?/g, "\n");
+  const exported = splitMarkdownExportManifest(normalized);
   const text = exported.body;
   const notes = new ImportNoteBag();
   for (const note of input.notes ?? []) notes.add(note.kind, note.sample);
@@ -319,6 +373,7 @@ export function parseMarkdownImport(
   let blocks: PMNode[];
   let slots: ImportReferenceSlot[];
   let coverage: MarkdownImportDraft["coverage"];
+  let sourceMap: MarkdownSourceMap | null = null;
   if (dialect === "nfm") {
     const converted = convertNfm(
       input.sourcePath,
@@ -329,11 +384,16 @@ export function parseMarkdownImport(
     );
     blocks = converted.blocks;
     slots = converted.slots;
-    coverage = { kind: "nfm", source: body, accounted: converted.dropped };
+    coverage = {
+      kind: "nfm",
+      source: visibleWikiText(body),
+      accounted: converted.dropped.map(visibleWikiText),
+    };
   } else {
+    const source = dropDeepContainerLines(body, notes);
     const converter = new MarkdownConverter(
       input.sourcePath,
-      dropDeepContainerLines(body, notes),
+      source,
       notes,
       referencePrefix,
       input.tablePadding,
@@ -341,6 +401,21 @@ export function parseMarkdownImport(
     );
     blocks = converter.convert();
     slots = converter.slots;
+    // Offsets hold only for the file as written: an export's manifest and
+    // dropped lines both change the text the converter read.
+    if (
+      input.sourceMap &&
+      converter.spans &&
+      source === body &&
+      exported.body === normalized
+    ) {
+      sourceMap = {
+        body,
+        spans: converter.spans,
+        titleTaken: false,
+        trailingBlocks: converter.trailingBlocks,
+      };
+    }
     coverage = {
       kind: "markdown",
       visible: converter.visibleText(),
@@ -355,6 +430,7 @@ export function parseMarkdownImport(
     notes,
     bodyOwnsOpeningHeading(body, bodyField),
   );
+  if (sourceMap) sourceMap.titleTaken = title.heading !== null;
   return {
     sourceName: input.sourcePath,
     dialect,
@@ -375,6 +451,7 @@ export function parseMarkdownImport(
     slots,
     notes,
     coverage,
+    sourceMap,
   };
 }
 
@@ -572,8 +649,10 @@ function bodyOwnsOpeningHeading(
 ): boolean {
   if (!bodyField) return false;
   const opening = firstContentLine(body);
+  const stored = firstContentLine(bodyField.markdown);
   return (
-    /^#\s/.test(opening) && opening === firstContentLine(bodyField.markdown)
+    /^#\s/.test(opening) &&
+    (opening === stored || opening === pendingWikiLinksAsWikiText(stored))
   );
 }
 
@@ -591,7 +670,14 @@ function olderExportBodyField(
   let found: ExportManifestField | undefined;
   for (const field of fields) {
     const markdown = field.markdown.trim();
-    if (field.primary !== null || !markdown || !end.endsWith(markdown))
+    if (
+      field.primary !== null ||
+      !markdown ||
+      !(
+        end.endsWith(markdown) ||
+        end.endsWith(pendingWikiLinksAsWikiText(markdown))
+      )
+    )
       continue;
     if (!found || markdown.length > found.markdown.trim().length) found = field;
   }
@@ -739,8 +825,15 @@ class MarkdownConverter {
   >();
   private readonly footnotes = new Map<string, FootnoteDefinition>();
   private readonly footnoteNumbers = new Map<string, number>();
+  /** Where each top-level block came from; null when a node had no position. */
+  spans: MarkdownSourceSpan[] | null = null;
+  /** Footnote blocks `convert` put after the spans' blocks. */
+  trailingBlocks = 0;
   private depth = 0;
   private root: Root | null = null;
+  private wiki: WikiStandIns | null = null;
+  private linkTextDepth = 0;
+  private cellDepth = 0;
 
   constructor(
     private readonly sourcePath: string,
@@ -752,7 +845,13 @@ class MarkdownConverter {
   ) {}
 
   convert(): PMNode[] {
-    const root = parseMarkdown(this.source, this.notes);
+    this.wiki = standInWikiLinks(this.source);
+    const root = parseMarkdown(
+      this.wiki?.text ?? this.source,
+      this.notes,
+      this.source,
+    );
+    if (this.wiki) restoreWikiStandIns(root, this.wiki);
     this.root = root;
     walk(root, (node) => {
       if (node.type === "definition") {
@@ -770,15 +869,39 @@ class MarkdownConverter {
     });
     this.numberFootnotes(root);
 
-    const blocks = this.blocks(root.children);
+    const spans: SpanRecord[] = [];
+    const blocks = this.blocks(root.children, spans);
     const footnotes = this.footnoteSection();
     if (blocks[blocks.length - 1]?.type === "horizontalRule") footnotes.shift();
+    this.spans = sourceSpans(root.children, spans, (node) =>
+      this.marksFootnote(node),
+    );
+    this.trailingBlocks = footnotes.length;
     return [...blocks, ...footnotes];
   }
 
   /** Every string in the source a reader would see once it renders. */
   visibleText(): string[] {
-    return this.root ? visibleTextOf(this.root) : [];
+    return this.root ? this.visibleTextOf(this.root) : [];
+  }
+
+  private visibleTextOf(node: Nodes): string[] {
+    const texts = visibleTextOf(node);
+    const wiki = this.wiki;
+    return wiki ? texts.map((text) => wiki.visible(text)) : texts;
+  }
+
+  private marksFootnote(node: Nodes): boolean {
+    let found = false;
+    walk(node, (child) => {
+      if (
+        child.type === "footnoteReference" &&
+        this.footnoteNumbers.has(normalizeIdentifier(child.identifier))
+      ) {
+        found = true;
+      }
+    });
+    return found;
   }
 
   private numberFootnotes(root: Root) {
@@ -831,7 +954,11 @@ class MarkdownConverter {
     ];
   }
 
-  private blocks(source: readonly RootContent[]): PMNode[] {
+  /** `spans`, when given, gets the source nodes and block count of each step. */
+  private blocks(
+    source: readonly RootContent[],
+    spans?: SpanRecord[],
+  ): PMNode[] {
     // Every later pass over the page recurses per level, so blocks nested
     // past this are reported instead of overflowing the stack.
     if (this.depth >= MAX_BLOCK_NESTING) {
@@ -839,40 +966,60 @@ class MarkdownConverter {
     }
     this.depth += 1;
     try {
-      return this.blocksAtDepth(source);
+      return this.blocksAtDepth(source, spans);
     } finally {
       this.depth -= 1;
     }
   }
 
-  private blocksAtDepth(source: readonly RootContent[]): PMNode[] {
+  private blocksAtDepth(
+    source: readonly RootContent[],
+    spans?: SpanRecord[],
+  ): PMNode[] {
     const out: PMNode[] = [];
     const nodes = [...source];
-    for (let index = 0; index < nodes.length; index++) {
-      const node = nodes[index];
-      if (node.type === "html" && /^\s*<details\b/i.test(node.value)) {
-        const toggle = this.details(nodes, index);
-        out.push(toggle.node);
-        index = toggle.end;
-        // Text after `</details>` in the same HTML block is read as a block of
-        // its own, which may open another toggle.
-        if (toggle.after.trim()) {
-          nodes[index] = { type: "html", value: toggle.after };
-          index--;
-        }
-        continue;
-      }
-      if (this.asideCallouts && ASIDE_OPEN_RE.test(htmlSource(node) ?? "")) {
-        const callout = this.aside(nodes, index);
-        if (callout) {
-          out.push(callout.node);
-          index = callout.end;
-          continue;
-        }
-      }
-      pushAll(out, this.block(node));
+    let index = 0;
+    while (index < nodes.length) {
+      const made = out.length;
+      const step = this.blockStep(nodes, index, out);
+      if (spans) recordSpan(spans, index, step.last, out.length - made);
+      index = step.next;
     }
     return out;
+  }
+
+  /**
+   * Converts the node at `index`, with any later ones that close it, into
+   * `out`. `last` is the last node it read; `next` is the node to read next,
+   * which is `last` again when text after a toggle's end is left in it.
+   */
+  private blockStep(
+    nodes: RootContent[],
+    index: number,
+    out: PMNode[],
+  ): { last: number; next: number } {
+    const node = itemAt(nodes, index);
+    if (!node) return { last: index, next: index + 1 };
+    if (node.type === "html" && /^\s*<details\b/i.test(node.value)) {
+      const toggle = this.details(nodes, index);
+      out.push(toggle.node);
+      // Text after `</details>` in the same HTML block is read as a block of
+      // its own, which may open another toggle.
+      if (toggle.after.trim()) {
+        nodes[toggle.end] = { type: "html", value: toggle.after };
+        return { last: toggle.end, next: toggle.end };
+      }
+      return { last: toggle.end, next: toggle.end + 1 };
+    }
+    if (this.asideCallouts && ASIDE_OPEN_RE.test(htmlSource(node) ?? "")) {
+      const callout = this.aside(nodes, index);
+      if (callout) {
+        out.push(callout.node);
+        return { last: callout.end, next: callout.end + 1 };
+      }
+    }
+    pushAll(out, this.block(node));
+    return { last: index, next: index + 1 };
   }
 
   private block(node: RootContent): PMNode[] {
@@ -1056,7 +1203,10 @@ class MarkdownConverter {
 
   /** Stored tables hold no images, so an image in a cell keeps its alt text. */
   private cellBlocks(cell: TableCell): PMNode[] {
-    return this.paragraphs(this.inline(cell.children, [])).flatMap((block) => {
+    this.cellDepth += 1;
+    const inline = this.inline(cell.children, []);
+    this.cellDepth -= 1;
+    return this.paragraphs(inline).flatMap((block) => {
       if (block.type !== "image") return [block];
       this.notes.add("unsupported-markdown", this.sourceSlice(cell));
       const alt = String(block.attrs?.alt ?? "");
@@ -1217,12 +1367,19 @@ class MarkdownConverter {
 
     for (const node of nodes) {
       if (html.hidden && node.type !== "html") {
-        pushAll(this.accounted, visibleTextOf(node));
+        pushAll(this.accounted, this.visibleTextOf(node));
         continue;
       }
       switch (node.type) {
         case "text":
-          out.push(textNode(joinSoftBreaks(node.value), active()));
+          pushAll(
+            out,
+            this.text(
+              joinSoftBreaks(node.value),
+              active(),
+              html.stack.some((entry) => entry.name === "a"),
+            ),
+          );
           break;
         case "emphasis":
           pushAll(out, this.inline(node.children, [...active(), ITALIC]));
@@ -1559,7 +1716,9 @@ class MarkdownConverter {
     children: (marks: PMMark[]) => InlinePiece[],
   ): InlinePiece[] {
     const mark = this.linkMark(url, title);
+    this.linkTextDepth += 1;
     const pieces = children(mark ? [...marks, mark] : [...marks]);
+    this.linkTextDepth -= 1;
     if (
       mark &&
       pieces.length > 0 &&
@@ -1614,6 +1773,49 @@ class MarkdownConverter {
     return { type: "image", attrs: { src, alt: label } };
   }
 
+  private text(
+    value: string,
+    marks: readonly PMMark[],
+    inAnchor: boolean,
+  ): InlinePiece[] {
+    const wiki = this.wiki;
+    if (!wiki) return [textNode(value, marks)];
+    if (
+      inAnchor ||
+      this.linkTextDepth > 0 ||
+      marks.some((mark) => mark.type === "link" || mark.type === "code")
+    ) {
+      return [textNode(wiki.restore(value), marks)];
+    }
+    return wiki
+      .pieces(value)
+      .map((piece) =>
+        typeof piece === "string"
+          ? textNode(piece, marks)
+          : this.wikiLink(piece, marks),
+      );
+  }
+
+  private wikiLink(
+    { link, written }: WrittenWikiLink,
+    marks: readonly PMMark[],
+  ): InlinePiece {
+    if (link.image && this.cellDepth === 0) {
+      return {
+        block: {
+          type: "image",
+          attrs: {
+            src: this.slot({ role: "wiki", link, written }),
+            alt: link.label ?? "",
+          },
+        },
+      };
+    }
+    return wikiLinkTextNode({ link, written }, marks, (slot) =>
+      this.slot(slot),
+    );
+  }
+
   private slot(slot: ImportReferenceSlot): string {
     this.slots.push(slot);
     return `${this.referencePrefix}${this.slots.length - 1}`;
@@ -1638,6 +1840,10 @@ function importedLinkHref(
   notes: ImportNoteBag,
   slot: (value: ImportReferenceSlot) => string,
 ): string | null {
+  const pending = pendingWikiTarget(written);
+  if (pending && !written.includes("?") && !isMarkdownFilePath(pending.name)) {
+    return slot({ role: "wiki", link: pendingWikiLink(pending), written });
+  }
   const reference = classifyImportReference(sourcePath, written);
   switch (reference.kind) {
     case "remote":
@@ -1731,7 +1937,7 @@ function convertNfm(
   storedForm: boolean,
 ): { blocks: PMNode[]; slots: ImportReferenceSlot[]; dropped: string[] } {
   const dropped: string[] = [];
-  const doc = nfmToDoc(
+  const { text, wiki } = withWikiStandIns(
     dropDeepNfmLines(
       // The legacy passes reread other tools' indentation, which would change
       // what a Content export's own Markdown means.
@@ -1742,12 +1948,14 @@ function convertNfm(
       dropped,
     ),
   );
+  const doc = nfmToDoc(text);
   const slots: ImportReferenceSlot[] = [];
   const slot = (value: ImportReferenceSlot) => {
     slots.push(value);
     return `${referencePrefix}${slots.length - 1}`;
   };
   const visit = (node: PMNode) => {
+    if (wiki) restoreWikiText(node, wiki);
     if (
       (node.type === "image" ||
         node.type === "video" ||
@@ -1801,13 +2009,151 @@ function convertNfm(
     for (const child of node.content ?? []) visit(child);
   };
   for (const block of doc.content) visit(block);
+  const content = wiki
+    ? withWikiLinks(doc.content, wiki, slot, "doc")
+    : doc.content;
   const blocks =
-    doc.content.length === 1 &&
-    doc.content[0].type === "paragraph" &&
-    !doc.content[0].content?.length
+    content.length === 1 &&
+    content.every(
+      (block) => block.type === "paragraph" && !block.content?.length,
+    )
       ? []
-      : doc.content;
+      : content;
   return { blocks, slots, dropped };
+}
+
+function withWikiStandIns(nfm: string): {
+  text: string;
+  wiki: WikiStandIns | null;
+} {
+  const wiki = standInWikiLinks(nfm);
+  return { text: wiki?.text ?? nfm, wiki };
+}
+
+function restoreWikiText(node: PMNode, wiki: WikiStandIns) {
+  if (
+    node.type === "text" &&
+    node.marks?.some((mark) => mark.type === "code" || mark.type === "link")
+  ) {
+    node.text = wiki.restore(node.text ?? "");
+  }
+  const restore = (value: unknown): unknown => {
+    if (typeof value === "string") return wiki.restore(value);
+    if (Array.isArray(value)) return value.map(restore);
+    if (value && typeof value === "object") {
+      return Object.fromEntries(
+        Object.entries(value).map(([key, entry]) => [key, restore(entry)]),
+      );
+    }
+    return value;
+  };
+  const restoreAttrs = (attrs: Record<string, unknown>) =>
+    Object.fromEntries(
+      Object.entries(attrs).map(([key, value]) => [
+        key,
+        key === "attrsJson" && typeof value === "string"
+          ? JSON.stringify(restore(JSON.parse(value)))
+          : restore(value),
+      ]),
+    );
+  if (node.attrs) node.attrs = restoreAttrs(node.attrs);
+  if (node.marks) {
+    node.marks = node.marks.map((mark) =>
+      mark.attrs ? { ...mark, attrs: restoreAttrs(mark.attrs) } : mark,
+    );
+  }
+}
+
+function wikiImageBlock(
+  block: PMNode,
+  wiki: WikiStandIns,
+  slot: (value: ImportReferenceSlot) => string,
+): PMNode | null {
+  const only = onlyItem(block.content ?? []);
+  if (
+    block.type !== "paragraph" ||
+    only?.type !== "text" ||
+    only.marks?.length
+  ) {
+    return null;
+  }
+  const piece = onlyItem(wiki.pieces(only.text ?? ""));
+  if (typeof piece !== "object" || !piece.link.image) return null;
+  return {
+    type: "image",
+    attrs: {
+      src: slot({ role: "wiki", ...piece }),
+      alt: piece.link.label ?? "",
+    },
+  };
+}
+
+function onlyItem<T>(items: readonly T[]): T | undefined {
+  return items.length === 1 ? items[0] : undefined;
+}
+
+const WIKI_IMAGE_PARENTS = new Set([
+  "doc",
+  "notionCallout",
+  "notionColumn",
+  "notionSyncedBlock",
+  "notionToggle",
+]);
+const WIKI_IMAGE_AFTER_FIRST_PARENTS = new Set([
+  "blockquote",
+  "listItem",
+  "taskItem",
+]);
+
+function withWikiLinks(
+  nodes: PMNode[],
+  wiki: WikiStandIns,
+  slot: (value: ImportReferenceSlot) => string,
+  parent: string,
+): PMNode[] {
+  return nodes.flatMap((node, index) => {
+    if (node.type !== "text") {
+      const image =
+        WIKI_IMAGE_PARENTS.has(parent) ||
+        (index > 0 && WIKI_IMAGE_AFTER_FIRST_PARENTS.has(parent))
+          ? wikiImageBlock(node, wiki, slot)
+          : null;
+      if (image) return [image];
+      if (node.content) {
+        node.content = withWikiLinks(node.content, wiki, slot, node.type);
+      }
+      return [node];
+    }
+    const text = node.text ?? "";
+    const marks = node.marks ?? [];
+    if (
+      parent === "codeBlock" ||
+      marks.some((mark) => mark.type === "code" || mark.type === "link")
+    ) {
+      return [{ ...node, text: wiki.restore(text) }];
+    }
+    return wiki
+      .pieces(text)
+      .map((piece) =>
+        typeof piece === "string"
+          ? { ...node, text: piece }
+          : wikiLinkTextNode(piece, marks, slot),
+      );
+  });
+}
+
+function wikiLinkTextNode(
+  { link, written }: WrittenWikiLink,
+  marks: readonly PMMark[],
+  slot: (value: ImportReferenceSlot) => string,
+): PMNode {
+  const href = link.name
+    ? slot({ role: "wiki", link, written })
+    : `#${encodeURIComponent(link.heading ?? "")}`;
+  return textNode(wikiLinkText(link), [
+    ...marks,
+    { type: "link", attrs: { href } },
+  ]);
 }
 
 const TOO_DEEP_NFM_INDENT = "\t".repeat(MAX_BLOCK_NESTING + 1);
@@ -1985,7 +2331,11 @@ function withoutInlineDelimiters(this: Processor) {
  * paragraphs, headings, and table cells that hold the most are first replaced
  * with stand-ins the parser reads as text, then restored in the parsed text.
  */
-function parseMarkdown(source: string, notes: ImportNoteBag): Root {
+function parseMarkdown(
+  source: string,
+  notes: ImportNoteBag,
+  original = source,
+): Root {
   if (delimiterCostUpperBound(source) <= INLINE_DELIMITER_BUDGET) {
     return markdownParser().parse(source) as Root;
   }
@@ -2021,7 +2371,7 @@ function parseMarkdown(source: string, notes: ImportNoteBag): Root {
     ranges.push(block);
     notes.add(
       "unsupported-markdown",
-      source.slice(block.start, Math.min(block.end, block.start + 200)),
+      original.slice(block.start, Math.min(block.end, block.start + 200)),
     );
   }
   if (!ranges.length) return markdownParser().parse(source) as Root;
@@ -2087,6 +2437,21 @@ function delimiterCostUpperBound(source: string): number {
     }
   }
   return cost + count * count;
+}
+
+function restoreWikiStandIns(root: Root, wiki: WikiStandIns) {
+  walk(root, (node) => {
+    if (node.type !== "text" && "value" in node) {
+      node.value = wiki.restore(node.value);
+    }
+    if ("url" in node) node.url = wiki.restore(node.url);
+    if ("title" in node && node.title) node.title = wiki.restore(node.title);
+    if ("alt" in node && node.alt) node.alt = wiki.restore(node.alt);
+    if ("label" in node && node.label) node.label = wiki.restore(node.label);
+    if ("identifier" in node) node.identifier = wiki.restore(node.identifier);
+    if ("lang" in node && node.lang) node.lang = wiki.restore(node.lang);
+    if ("meta" in node && node.meta) node.meta = wiki.restore(node.meta);
+  });
 }
 
 /** The text a reader sees in a parsed node and its descendants. */
@@ -2190,6 +2555,53 @@ function takeLeadingEmoji(blocks: PMNode[]): string | null {
   if (content.length) blocks[0] = { ...first, content };
   else blocks.shift();
   return icon;
+}
+
+/** Top-level nodes `first` through `last` made `blocks` blocks. */
+interface SpanRecord {
+  first: number;
+  last: number;
+  blocks: number;
+}
+
+function itemAt<T>(items: readonly T[], index: number): T | undefined {
+  return items[index];
+}
+
+/** A step that reads a node an earlier one read joins that one's span. */
+function recordSpan(
+  spans: SpanRecord[],
+  first: number,
+  last: number,
+  blocks: number,
+) {
+  const previous = itemAt(spans, spans.length - 1);
+  if (previous && first <= previous.last) {
+    previous.last = Math.max(previous.last, last);
+    previous.blocks += blocks;
+  } else {
+    spans.push({ first, last, blocks });
+  }
+}
+
+function sourceSpans(
+  nodes: readonly RootContent[],
+  records: readonly SpanRecord[],
+  marksFootnote: (node: RootContent) => boolean,
+): MarkdownSourceSpan[] | null {
+  const spans: MarkdownSourceSpan[] = [];
+  for (const record of records) {
+    const start = itemAt(nodes, record.first)?.position?.start.offset;
+    const end = itemAt(nodes, record.last)?.position?.end.offset;
+    if (typeof start !== "number" || typeof end !== "number") return null;
+    let footnoteMarker = false;
+    for (let index = record.first; index <= record.last; index++) {
+      const node = itemAt(nodes, index);
+      if (record.blocks && node && marksFootnote(node)) footnoteMarker = true;
+    }
+    spans.push({ start, end, blocks: record.blocks, footnoteMarker });
+  }
+  return spans;
 }
 
 function htmlSource(node: RootContent | undefined): string | null {

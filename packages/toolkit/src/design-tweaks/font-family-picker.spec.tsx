@@ -266,8 +266,9 @@ describe("VisualFontFamilyPicker searchable", () => {
     await loadLate(true);
     expect(animate).not.toHaveBeenCalled();
     await loadLate(false);
+    // oracle-change: fade starts at 0.65 so the label stays AA-contrast mid-fade
     expect(animate).toHaveBeenCalledWith(
-      [{ opacity: 0.35 }, { opacity: 1 }],
+      [{ opacity: 0.65 }, { opacity: 1 }],
       expect.objectContaining({ duration: 120 }),
     );
     Reflect.deleteProperty(HTMLElement.prototype, "animate");

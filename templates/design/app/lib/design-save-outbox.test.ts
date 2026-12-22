@@ -1083,6 +1083,30 @@ describe("design save outbox", () => {
     expect(await storage.list("design-1", "user-1")).toHaveLength(1);
   });
 
+  it("reads a conflict from the shared client's wrapped failure", () => {
+    const wrapped = Object.assign(
+      new Error("Something went wrong. Try again."),
+      {
+        name: "ActionError",
+        code: "request_failed",
+        status: 409,
+        cause: new Error(
+          "Action update-file failed: File changed since it was read. Re-read the file and retry.",
+        ),
+      },
+    );
+    expect(isConflictSaveError(wrapped)).toBe(true);
+    expect(
+      isConflictSaveError(
+        Object.assign(new Error("Something went wrong. Try again."), {
+          name: "ActionError",
+          code: "request_failed",
+          status: 500,
+        }),
+      ),
+    ).toBe(false);
+  });
+
   it("never reads a typed non-conflict error by its wording", () => {
     for (const errorCode of [
       "design_data_conflict",
@@ -1347,4 +1371,76 @@ describe("which queued saves are stuck", () => {
       ),
     ).toEqual([]);
   });
+});
+
+describe("reconcileRejectedRestoreClaimOutboxEntryResult at board scale", () => {
+  it("reconciles a dense board's claims without scanning the rejected list per claim", () => {
+    const count = 3000;
+    const claims = Array.from({ length: count }, (_, i) => ({
+      targetFileId: `screen-${i}`,
+    }));
+    const dataOperations = claims.map((claim, i) => ({
+      op: "set",
+      path: ["screenMetadata", claim.targetFileId, "connectionId"],
+      value: `connection-${i}`,
+    }));
+    const entry = {
+      payload: { restoreClaims: claims, dataOperations },
+      updatedAt: 1,
+    } as unknown as Parameters<
+      typeof reconcileRejectedRestoreClaimOutboxEntryResult
+    >[0];
+    const rejected = claims.slice(0, count / 2).map((c) => c.targetFileId);
+
+    const includes = vi.spyOn(Array.prototype, "includes");
+    let result: ReturnType<
+      typeof reconcileRejectedRestoreClaimOutboxEntryResult
+    >;
+    let largestScan = 0;
+    try {
+      result = reconcileRejectedRestoreClaimOutboxEntryResult(entry, rejected);
+      for (const ctx of includes.mock.contexts) {
+        largestScan = Math.max(largestScan, (ctx as unknown[]).length);
+      }
+    } finally {
+      includes.mockRestore();
+    }
+
+    expect(largestScan).toBeLessThan(100);
+    expect(result).toMatchObject({ kind: "updated" });
+    if (result?.kind !== "updated") throw new Error("expected an update");
+    expect(result.entry.payload.restoreClaims).toEqual(claims.slice(count / 2));
+  });
+});
+
+it("binds legacy file entries to the current owner and keeps an existing binding on replay", async () => {
+  const storage = new MemoryOutboxStorage();
+  const legacy = fileEntry(1);
+  await storage.putLatest(legacy);
+  const invokeAction = vi
+    .fn()
+    .mockRejectedValue(
+      Object.assign(new Error("Account changed"), { status: 412 }),
+    );
+  const drain = () =>
+    drainDesignSaveOutbox({
+      designId: legacy.designId,
+      actorScope: legacy.actorScope,
+      storage,
+      invokeAction,
+      expectedActorEmail: "owner@example.test",
+    });
+  expect((await drain()).failed).toHaveLength(1);
+  expect(invokeAction).toHaveBeenLastCalledWith("update-file", {
+    ...legacy.payload,
+    expectedActorEmail: "owner@example.test",
+  });
+  const bound = fileEntry(2);
+  bound.payload.expectedActorEmail = null;
+  await storage.putLatest(bound);
+  expect((await drain()).failed).toHaveLength(1);
+  expect(invokeAction).toHaveBeenLastCalledWith("update-file", bound.payload);
+  expect(await storage.list(legacy.designId, legacy.actorScope)).toEqual([
+    bound,
+  ]);
 });

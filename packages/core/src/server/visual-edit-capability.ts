@@ -10,7 +10,6 @@ export const VISUAL_EDIT_CAPABILITY_ACTIONS: Readonly<
   Record<string, "designId" | "id" | "file">
 > = Object.freeze({
   "acknowledge-visual-edit-pending": "designId",
-  "add-breakpoint": "designId",
   "add-localhost-screens": "designId",
   "apply-tweaks": "designId",
   "clear-edits": "designId",
@@ -30,11 +29,9 @@ export const VISUAL_EDIT_CAPABILITY_ACTIONS: Readonly<
   "publish-visual-edit-pending": "designId",
   "read-local-file": "designId",
   "refresh-localhost-preview-token": "designId",
-  "remove-breakpoint": "designId",
   // The action loads the file and rejects one outside the capability design.
   "rename-screen": "file",
   "request-localhost-write-consent": "designId",
-  "update-breakpoint": "designId",
   "update-design": "id",
   // The action loads the file and rejects one outside the capability design.
   "update-file": "file",

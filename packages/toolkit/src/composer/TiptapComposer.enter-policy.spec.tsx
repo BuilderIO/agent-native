@@ -18,7 +18,7 @@ vi.mock("./useRealtimeVoiceMode.js", () => ({
   useRealtimeVoiceModeOptional: () => null,
 }));
 
-import { TooltipProvider } from "../ui/tooltip.js";
+import { TooltipProvider } from "../ui/base-ui/tooltip.js";
 import { PromptComposer, type PromptComposerProps } from "./PromptComposer.js";
 import {
   ComposerEnterKeyContext,

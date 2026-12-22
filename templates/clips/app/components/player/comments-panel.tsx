@@ -3,43 +3,38 @@ import {
   useAvatarUrl,
 } from "@agent-native/core/client/hooks";
 import { useFormatters, useT } from "@agent-native/core/client/i18n";
-import { CommentBody } from "@agent-native/toolkit/app/review";
+import { reportWriteFailure } from "@agent-native/core/client/write-failure";
+import type { ReviewMention } from "@agent-native/core/review/types";
 import {
-  IconArrowUp,
+  CommentBody,
+  MAX_REVIEW_COMMENT_IMAGES,
+  ReviewCommentAttachmentStrip,
+  ReviewCommentMenu,
+  ReviewReactionBar,
+  reviewCommentEditAttachments,
+  reviewCommentHiddenAttachments,
+  reviewCommentImages,
+  useReviewCommentDraft,
+  type ReviewCommentImage,
+} from "@agent-native/toolkit/app/review";
+import {
+  IconArrowBackUp,
+  IconCircleCheck,
   IconMessageCircle,
-  IconMoodSmile,
   IconCornerDownRight,
-  IconDots,
 } from "@tabler/icons-react";
 import { useQueryClient } from "@tanstack/react-query";
-import {
-  type ReactNode,
-  type Ref,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-} from "react";
+import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
 import {
   Empty,
   EmptyHeader,
   EmptyMedia,
   EmptyTitle,
 } from "@/components/ui/empty";
-import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from "@/components/ui/popover";
+import { isCommentKeyUsed, newCommentKey } from "@/lib/comment-key";
 import { cn } from "@/lib/utils";
 
 import { COMMENT_ACCESS_TOKEN_HEADER } from "../../../shared/comment-access";
@@ -49,23 +44,30 @@ import {
   type CommentMention,
   type CommentMentionDisplay,
 } from "../../../shared/comment-mentions";
-import { useMentionMembers } from "../../hooks/use-mention-members";
 import {
-  CommentComposer as CommentTextComposer,
-  type MentionEntry,
-} from "./comment-composer";
+  useMentionMembers,
+  type MentionMember,
+} from "../../hooks/use-mention-members";
+import {
+  ClipCommentBox,
+  type ClipImageDraft,
+  clipCommentMentions,
+  clipReviewMentions,
+} from "./clip-comment-box";
 import { CommentSubmissionWidget } from "./comment-feed";
 import { REACTION_EMOJIS } from "./reaction-emojis";
 import { msToClock } from "./scrubber";
 
 function makeTempId() {
-  if (
-    typeof crypto !== "undefined" &&
-    typeof crypto.randomUUID === "function"
-  ) {
-    return `temp_${crypto.randomUUID()}`;
-  }
-  return `temp_${Math.random().toString(36).slice(2)}${Date.now().toString(36)}`;
+  return `temp_${newCommentKey()}`;
+}
+
+function resendIdentity(vars: object) {
+  return JSON.stringify({
+    ...vars,
+    idempotencyKey: undefined,
+    authorName: undefined,
+  });
 }
 
 type CommentsLens = {
@@ -103,17 +105,19 @@ type EditState = {
 
 type SentDraft = {
   value: string;
-  mentions: MentionEntry[];
-  atMs: number;
+  images: ReviewCommentImage[];
+  restore: () => void;
   replyTo: Comment | null;
 };
 
 type AddCommentVars = {
   content: string;
+  attachments?: ReviewCommentImage[];
   videoTimestampMs?: number | undefined;
   threadId?: string | undefined;
   parentId?: string | undefined;
   mentions?: unknown;
+  idempotencyKey?: string | undefined;
 };
 
 type FailedSend = {
@@ -135,12 +139,17 @@ export interface Comment {
   authorEmail: string;
   authorName: string | null;
   content: string;
+  attachments?: ReviewCommentImage[];
   mentions?: CommentMentionDisplay[];
   videoTimestampMs: number;
   emojiReactionsJson: string;
   resolved?: boolean;
   createdAt: string;
   updatedAt: string;
+}
+
+function commentMedia(comment: Pick<Comment, "attachments">) {
+  return { metadata: { attachments: comment.attachments ?? [] } };
 }
 
 const MAX_COMMENT_REPLY_DEPTH = 2;
@@ -172,20 +181,23 @@ function buildCommentThread(comments: Comment[]): CommentThreadNode | null {
   return root;
 }
 
-export function collectCommentSubtreeIds(comments: Comment[], rootId: string) {
-  const ids = new Set([rootId]);
-  let frontier = [rootId];
-  while (frontier.length > 0) {
-    const nextIds = comments
-      .filter(
-        (comment) => comment.parentId && frontier.includes(comment.parentId),
-      )
-      .map((comment) => comment.id)
-      .filter((id) => !ids.has(id));
-    nextIds.forEach((id) => ids.add(id));
-    frontier = nextIds;
-  }
-  return ids;
+export function commentIdsDeletedWith(comments: Comment[], id: string) {
+  const target = comments.find((comment) => comment.id === id);
+  if (!target) return new Set<string>();
+  return new Set(
+    target.parentId
+      ? [target.id]
+      : comments
+          .filter((comment) => comment.threadId === target.threadId)
+          .map((comment) => comment.id),
+  );
+}
+
+function markThreadResolved(threadId: string | undefined, resolved: boolean) {
+  return (list: Comment[]) =>
+    list.map((comment) =>
+      comment.threadId === threadId ? { ...comment, resolved } : comment,
+    );
 }
 
 function updateReactionUsers(
@@ -201,6 +213,7 @@ function updateReactionUsers(
 
 export interface CommentsPanelProps {
   recordingId: string;
+  orgId?: string | null | undefined;
   commentAccessToken?: string;
   getCommentAccessToken?: (
     refusedToken?: string | null,
@@ -217,6 +230,7 @@ export interface CommentsPanelProps {
    * owner reviewing history with comments off may delete without commenting.
    */
   canDeleteOwnComments?: boolean;
+  canReopenAnyThread?: boolean;
   onSeek: (ms: number) => void;
   queryKey: readonly unknown[];
   selectComments?: CommentsLens["selectComments"];
@@ -226,6 +240,19 @@ export interface CommentsPanelProps {
 }
 
 export function CommentsPanel(props: CommentsPanelProps) {
+  return (
+    <RecordingComments
+      key={JSON.stringify([
+        props.recordingId,
+        props.orgId,
+        props.currentUserEmail,
+      ])}
+      {...props}
+    />
+  );
+}
+
+function RecordingComments(props: CommentsPanelProps) {
   const {
     recordingId,
     comments,
@@ -236,6 +263,7 @@ export function CommentsPanel(props: CommentsPanelProps) {
     enableComments,
     canComment,
     canDeleteOwnComments = canComment,
+    canReopenAnyThread = false,
     onSeek,
     onUnauthenticated,
     queryKey,
@@ -266,12 +294,35 @@ export function CommentsPanel(props: CommentsPanelProps) {
     isSharePresentation || isInlinePresentation;
   const t = useT();
   const formatters = useFormatters();
-  const [draft, setDraft] = useState("");
+  const scope = {
+    resourceType: "recording",
+    resourceId: recordingId,
+    userEmail: currentUserEmail,
+    orgId: props.orgId,
+  };
+  const newDraft = useReviewCommentDraft(scope, "new");
+  const {
+    text: draft,
+    mentions: draftMentions,
+    images: draftImages,
+    context,
+  } = newDraft.draft;
   // A comment belongs to the frame on screen when typing starts, not when it
   // is sent.
-  const [draftAtMs, setDraftAtMs] = useState<number | null>(null);
-  const [replyDraft, setReplyDraft] = useState("");
+  const draftAtMs =
+    typeof context === "number" && Number.isSafeInteger(context) && context >= 0
+      ? context
+      : null;
   const [replyTo, setReplyTo] = useState<Comment | null>(null);
+  const reply = useReviewCommentDraft(
+    scope,
+    replyTo ? `reply:${replyTo.id}` : null,
+  );
+  const {
+    text: replyDraft,
+    mentions: replyMentions,
+    images: replyImages,
+  } = reply.draft;
   const [visibleComments, setVisibleComments] = useState(comments);
   const visibleCommentsRef = useRef(visibleComments);
   const reactionStatesRef = useRef(new Map<string, ReactionState>());
@@ -279,34 +330,63 @@ export function CommentsPanel(props: CommentsPanelProps) {
   const editStatesRef = useRef(new Map<string, EditState>());
   const editSequenceRef = useRef(0);
   const successfulDeletionIdsRef = useRef(new Set<string>());
-  const [draftMentions, setDraftMentions] = useState<MentionEntry[]>([]);
-  const [replyMentions, setReplyMentions] = useState<MentionEntry[]>([]);
-  const [editingId, setEditingId] = useState<string | null>(null);
-  const [editDraft, setEditDraft] = useState("");
-  const [editMentions, setEditMentions] = useState<MentionEntry[]>([]);
+  const [openedEdit, setOpenedEdit] = useState<Comment | null>(null);
+  const [replyFocusRequest, setReplyFocusRequest] = useState(0);
+  const editingId = openedEdit?.id;
+  const originalImages = useMemo(
+    () => (openedEdit ? reviewCommentImages(commentMedia(openedEdit)) : []),
+    [openedEdit],
+  );
+  const edit = useReviewCommentDraft(
+    scope,
+    editingId ? `edit:${editingId}` : null,
+    {
+      text: openedEdit?.content ?? "",
+      mentions: clipReviewMentions(openedEdit?.mentions),
+      images: originalImages,
+    },
+  );
+  const {
+    text: editDraft,
+    mentions: editMentions,
+    images: editImages,
+  } = edit.draft;
+  const sentEdits = useRef(
+    new Map<string, { vars: object; restore: () => void }>(),
+  );
   // Composers clear on send, so a failed add needs what was sent to put back.
   const sentDraftsRef = useRef(new WeakMap<object, SentDraft>());
+  const resendKeysRef = useRef(
+    new Map<"comment" | "reply", { vars: string; key: string }>(),
+  );
   const composerDraftsRef = useRef({
     comment: draft,
     reply: replyDraft,
+    draftImages,
+    replyImages,
     replyTo,
   });
   useEffect(() => {
-    composerDraftsRef.current = { comment: draft, reply: replyDraft, replyTo };
-  }, [draft, replyDraft, replyTo]);
+    composerDraftsRef.current = {
+      comment: draft,
+      reply: replyDraft,
+      replyTo,
+      draftImages,
+      replyImages,
+    };
+  }, [draft, replyDraft, replyTo, draftImages, replyImages]);
   const [sendFailed, setSendFailed] = useState<"comment" | "reply" | null>(
     null,
   );
   const [failedSends, setFailedSends] = useState<FailedSend[]>([]);
   const clearSendFailed = (composer: "comment" | "reply") =>
     setSendFailed((failed) => (failed === composer ? null : failed));
-  const replyComposerRef = useRef<HTMLTextAreaElement>(null);
   const { data: mentionMembers = [] } = useMentionMembers(
     recordingId,
     isSignedIn,
   );
   const selectedEditMentions = useMemo(
-    () => mentionsForCommentText(editDraft, editMentions),
+    () => commentMentions(editDraft, editMentions),
     [editDraft, editMentions],
   );
 
@@ -411,6 +491,7 @@ export function CommentsPanel(props: CommentsPanelProps) {
     data?: {
       id?: string;
       content?: string;
+      attachments?: ReviewCommentImage[];
       mentions?: CommentMentionDisplay[];
       updatedAt?: string;
     },
@@ -421,10 +502,13 @@ export function CommentsPanel(props: CommentsPanelProps) {
     if (!state) return;
 
     const token = ctx.operationToken;
-    if (succeeded && data?.content && data.updatedAt) {
+    if (succeeded && data?.content !== undefined && data.updatedAt) {
       const serverComment: Comment = {
         ...state.confirmed,
         content: data.content,
+        ...(data.attachments !== undefined
+          ? { attachments: data.attachments }
+          : {}),
         ...(data.mentions !== undefined ? { mentions: data.mentions } : {}),
         updatedAt: data.updatedAt,
       };
@@ -453,6 +537,8 @@ export function CommentsPanel(props: CommentsPanelProps) {
           ? {
               ...comment,
               ...projection,
+              attachments: projection.attachments ?? [],
+              mentions: projection.mentions ?? [],
               emojiReactionsJson: comment.emojiReactionsJson,
             }
           : comment,
@@ -494,6 +580,7 @@ export function CommentsPanel(props: CommentsPanelProps) {
       authorEmail: currentUserEmail ?? "",
       authorName: currentUserName ?? null,
       content: vars.content,
+      ...(vars.attachments ? { attachments: vars.attachments } : {}),
       mentions: displayCommentMentions(vars.mentions),
       videoTimestampMs: vars.videoTimestampMs ?? 0,
       emojiReactionsJson: "{}",
@@ -511,27 +598,32 @@ export function CommentsPanel(props: CommentsPanelProps) {
     const live = composerDraftsRef.current;
     const replyingElsewhere =
       sent.replyTo && live.replyTo && live.replyTo.id !== sent.replyTo.id;
-    if (live[composer].trim() || replyingElsewhere) {
+    const liveImages = sent.replyTo ? live.replyImages : live.draftImages;
+    if (live[composer].trim() || liveImages.length || replyingElsewhere) {
       const failed = { comment: optimisticComment(vars), vars };
       setFailedSends((list) => [...list, failed]);
       return;
     }
     setSendFailed(composer);
     live[composer] = sent.value;
+    if (vars.idempotencyKey) {
+      resendKeysRef.current.set(composer, {
+        vars: resendIdentity(vars),
+        key: vars.idempotencyKey,
+      });
+    }
+    sent.restore();
     if (sent.replyTo) {
       setReplyTo(sent.replyTo);
-      setReplyDraft(sent.value);
-      setReplyMentions(sent.mentions);
+      live.replyImages = sent.images;
     } else {
-      setDraft(sent.value);
-      setDraftAtMs(sent.atMs);
-      setDraftMentions(sent.mentions);
+      live.draftImages = sent.images;
     }
   };
 
   const addComment = useActionMutation("add-comment", {
     headers: commentHeaders,
-    errorNotification: "shared",
+    errorNotification: "caller",
     onMutate: async (vars: any) => {
       const optimistic = optimisticComment(vars);
       const tempId = optimistic.id;
@@ -547,7 +639,13 @@ export function CommentsPanel(props: CommentsPanelProps) {
       );
       return context;
     },
-    onError: (_err, vars, ctx) => {
+    onError: (err, vars, ctx) => {
+      if (isCommentKeyUsed(err)) {
+        rollbackComments(ctx as CommentsMutationContext | undefined);
+        void queryClient.invalidateQueries({ queryKey });
+        return;
+      }
+      reportWriteFailure(err);
       refuseCommentAccess();
       rollbackComments(ctx as CommentsMutationContext | undefined);
       restoreSentDraft(vars);
@@ -555,11 +653,13 @@ export function CommentsPanel(props: CommentsPanelProps) {
     onSuccess: (data: any, _vars, ctx: any) => {
       if (!ctx?.tempId || !data?.id) return;
       patchComments((list) =>
-        list.map((c) =>
-          c.id === ctx.tempId
-            ? { ...c, id: data.id, threadId: data.threadId ?? c.threadId }
-            : c,
-        ),
+        list.some((c) => c.id === data.id)
+          ? list.filter((c) => c.id !== ctx.tempId)
+          : list.map((c) =>
+              c.id === ctx.tempId
+                ? { ...c, id: data.id, threadId: data.threadId ?? c.threadId }
+                : c,
+            ),
       );
     },
   });
@@ -653,10 +753,7 @@ export function CommentsPanel(props: CommentsPanelProps) {
     errorNotification: "shared",
     onMutate: async (vars: any) => {
       const current = visibleCommentsRef.current;
-      const target = current.find((comment) => comment.id === vars.id);
-      const removedIds = target
-        ? collectCommentSubtreeIds(current, target.id)
-        : new Set<string>();
+      const removedIds = commentIdsDeletedWith(current, vars.id);
       const removed = current.filter((comment) => removedIds.has(comment.id));
       const withoutRemoved = (list: Comment[]) =>
         list.filter((comment) => !removedIds.has(comment.id));
@@ -714,6 +811,7 @@ export function CommentsPanel(props: CommentsPanelProps) {
         state.pending.set(operationToken, {
           ...current,
           content: vars.content,
+          ...(vars.attachments ? { attachments: vars.attachments } : {}),
           ...(vars.mentions === undefined
             ? {}
             : { mentions: displayCommentMentions(vars.mentions) }),
@@ -733,6 +831,9 @@ export function CommentsPanel(props: CommentsPanelProps) {
                 ? {
                     ...comment,
                     content: vars.content,
+                    ...(vars.attachments
+                      ? { attachments: vars.attachments }
+                      : {}),
                     ...(vars.mentions === undefined
                       ? {}
                       : { mentions: displayCommentMentions(vars.mentions) }),
@@ -748,14 +849,49 @@ export function CommentsPanel(props: CommentsPanelProps) {
     onError: (_err, vars: any, ctx: any) => {
       refuseCommentAccess();
       reconcileEditMutation(ctx, undefined, false);
-      setEditingId(vars.id);
-      setEditDraft(vars.content);
-      setEditMentions(vars.mentions ?? []);
+      const sent = sentEdits.current.get(vars.id);
+      if (sent && sent.vars === vars) sent.restore();
     },
     onSuccess: (data: any, _vars: any, ctx: any) => {
       reconcileEditMutation(ctx, data, true);
     },
+    onSettled: (_data, _error, vars: { id: string }) => {
+      if (sentEdits.current.get(vars.id)?.vars === vars)
+        sentEdits.current.delete(vars.id);
+    },
   });
+
+  const threadOf = (commentId: string) =>
+    visibleCommentsRef.current.find((comment) => comment.id === commentId)
+      ?.threadId;
+
+  const changeResolution = useActionMutation<
+    undefined,
+    { id: string; resolved: boolean }
+  >("resolve-comment", {
+    headers: commentHeaders,
+    errorNotification: "shared",
+    onMutate: async (vars) => {
+      const threadId = threadOf(vars.id);
+      await prepareCommentWrite(
+        () => patchComments(markThreadResolved(threadId, vars.resolved)),
+        () => patchComments(markThreadResolved(threadId, !vars.resolved)),
+      );
+    },
+    onError: (_err, vars) => {
+      refuseCommentAccess();
+      patchComments(markThreadResolved(threadOf(vars.id), !vars.resolved));
+      void queryClient.invalidateQueries({ queryKey });
+    },
+  });
+
+  const mayChangeResolution = (root: Comment) =>
+    canComment &&
+    isSignedIn &&
+    !root.id.startsWith("temp_") &&
+    (canReopenAnyThread ||
+      root.authorEmail.trim().toLowerCase() ===
+        currentUserEmail.trim().toLowerCase());
 
   // Failed sends stay out of the query cache, so a refetch cannot drop them.
   const threads = useMemo(() => {
@@ -792,14 +928,16 @@ export function CommentsPanel(props: CommentsPanelProps) {
   function submitDraft(value: string, target: Comment | null) {
     if (!canComment) return;
     const text = value.trim();
-    if (!text) return;
+    const images = target ? replyImages : draftImages;
+    if (!text && !images.length) return;
     if (!isSignedIn && onUnauthenticated) {
       onUnauthenticated("comment");
       return;
     }
-    const vars = target
+    const unkeyed = target
       ? {
           recordingId,
+          ...(images.length ? { attachments: images } : {}),
           content: text,
           videoTimestampMs: target.videoTimestampMs,
           threadId: target.threadId,
@@ -809,28 +947,30 @@ export function CommentsPanel(props: CommentsPanelProps) {
         }
       : {
           recordingId,
+          ...(images.length ? { attachments: images } : {}),
           content: text,
           videoTimestampMs: draftAtMs ?? getCurrentMs?.() ?? currentMs,
           ...mentionArgs(value, draftMentions),
           ...(currentUserName ? { authorName: currentUserName } : {}),
         };
+    const composer = target ? "reply" : "comment";
+    const resend = resendKeysRef.current.get(composer);
+    resendKeysRef.current.delete(composer);
+    const vars = {
+      ...unkeyed,
+      idempotencyKey:
+        resend?.vars === resendIdentity(unkeyed) ? resend.key : newCommentKey(),
+    };
+    const activeDraft = target ? reply : newDraft;
     sentDraftsRef.current.set(vars, {
       value,
-      mentions: target ? replyMentions : draftMentions,
-      atMs: vars.videoTimestampMs,
+      images,
+      restore: () => activeDraft.update(activeDraft.draft),
       replyTo: target,
     });
-    if (target) {
-      setReplyDraft("");
-      setReplyMentions([]);
-      setReplyTo(null);
-      clearSendFailed("reply");
-    } else {
-      setDraft("");
-      setDraftAtMs(null);
-      setDraftMentions([]);
-      clearSendFailed("comment");
-    }
+    activeDraft.clear();
+    if (target) setReplyTo(null);
+    clearSendFailed(composer);
     addComment.mutate(vars);
   }
 
@@ -855,43 +995,78 @@ export function CommentsPanel(props: CommentsPanelProps) {
       return;
     }
     setReplyTo(comment);
-    setReplyMentions([]);
-    setTimeout(() => replyComposerRef.current?.focus(), 0);
+    if (replyTo?.id !== comment.id) clearSendFailed("reply");
+    setReplyFocusRequest((request) => request + 1);
   }
 
   function startEditing(comment: Comment) {
     if (!canComment) return;
-    setEditingId(comment.id);
-    setEditDraft(comment.content);
-    setEditMentions([]);
+    sentEdits.current.delete(comment.id);
+    setOpenedEdit(comment);
   }
 
   function cancelEditing() {
-    setEditingId(null);
-    setEditDraft("");
-    setEditMentions([]);
+    edit.clear();
+    setOpenedEdit(null);
   }
+
+  const imagesChanged =
+    originalImages.length !== editImages.length ||
+    originalImages.some((image, index) => image.url !== editImages[index]?.url);
 
   function submitEdit(comment: Comment) {
     if (!canComment) return;
     const content = editDraft.trim();
-    if (!content) return;
-    if (content === comment.content && selectedEditMentions.length === 0) {
+    if (!content && !editImages.length) return;
+    if (
+      !imagesChanged &&
+      content === comment.content &&
+      selectedEditMentions.length === 0
+    ) {
       cancelEditing();
       return;
     }
     cancelEditing();
-    updateComment.mutate({
+    const vars = {
       id: comment.id,
       content,
-      ...mentionArgs(editDraft, selectedEditMentions),
+      ...(imagesChanged
+        ? {
+            attachments: reviewCommentEditAttachments(
+              commentMedia(openedEdit ?? comment),
+              commentMedia(comment),
+              editImages,
+            ),
+          }
+        : {}),
+      ...mentionArgs(editDraft, editMentions),
+    };
+    sentEdits.current.set(comment.id, {
+      vars,
+      restore: () => {
+        const current = visibleCommentsRef.current.find(
+          (item) => item.id === comment.id,
+        );
+        if (!current || current.content !== comment.content) return;
+        edit.update(edit.draft);
+        setOpenedEdit((active) => active ?? current);
+      },
     });
+    updateComment.mutate(vars);
   }
 
-  function changeDraft(value: string) {
-    if (!value.trim()) setDraftAtMs(null);
-    else if (draftAtMs === null) setDraftAtMs(getCurrentMs?.() ?? currentMs);
-    setDraft(value);
+  function changeDraft(
+    change: { text: string } | { images: ReviewCommentImage[] },
+  ) {
+    const hasContent =
+      ("text" in change ? change.text : draft).trim() ||
+      ("images" in change ? change.images : draftImages).length;
+    newDraft.update({
+      ...change,
+      context: hasContent
+        ? (draftAtMs ?? getCurrentMs?.() ?? currentMs)
+        : undefined,
+    });
     clearSendFailed("comment");
   }
 
@@ -910,6 +1085,15 @@ export function CommentsPanel(props: CommentsPanelProps) {
   const composer = (
     <>
       <CommentComposer
+        imageDraft={
+          isSignedIn && canComment
+            ? {
+                images: draftImages,
+                imageTarget: newDraft.target,
+                onImagesChange: (images) => changeDraft({ images }),
+              }
+            : undefined
+        }
         draft={draft}
         currentMs={draftAtMs ?? currentMs}
         currentUserEmail={currentUserEmail}
@@ -919,10 +1103,9 @@ export function CommentsPanel(props: CommentsPanelProps) {
         isInlinePresentation={isInlinePresentation}
         enableComments={enableComments}
         canComment={canComment}
-        onDraftChange={changeDraft}
-        onMentionAdd={(mention) =>
-          setDraftMentions((current) => upsertMention(current, mention))
-        }
+        onDraftChange={(text) => changeDraft({ text })}
+        mentions={draftMentions}
+        onMentionsChange={newDraft.setMentions}
         members={mentionMembers}
         onSubmit={() => submitDraft(draft, null)}
         onUnauthenticated={onUnauthenticated}
@@ -934,6 +1117,7 @@ export function CommentsPanel(props: CommentsPanelProps) {
   const renderCommentNode = (
     node: CommentThreadNode,
     depth: number,
+    threadResolved: boolean,
     ancestors = new Set<string>(),
   ): ReactNode => {
     if (ancestors.has(node.comment.id)) return null;
@@ -958,11 +1142,26 @@ export function CommentsPanel(props: CommentsPanelProps) {
           onReply={() => openReply(node.comment)}
           onDelete={(id) => remove.mutate({ id })}
           isEditing={canComment && editingId === node.comment.id}
-          editDraft={editDraft}
-          onEditDraftChange={setEditDraft}
-          onEditMentionAdd={(mention) =>
-            setEditMentions((current) => upsertMention(current, mention))
+          editImageDraft={
+            editingId === node.comment.id
+              ? {
+                  images: editImages,
+                  imageTarget: edit.target,
+                  onImagesChange: edit.setImages,
+                  maxImages: Math.max(
+                    0,
+                    MAX_REVIEW_COMMENT_IMAGES -
+                      reviewCommentHiddenAttachments(commentMedia(node.comment))
+                        .length,
+                  ),
+                }
+              : undefined
           }
+          imagesChanged={imagesChanged}
+          editDraft={editDraft}
+          onEditDraftChange={edit.setText}
+          editMentions={editMentions}
+          onEditMentionsChange={edit.setMentions}
           hasSelectedEditMentions={selectedEditMentions.length > 0}
           members={mentionMembers}
           onStartEdit={() => startEditing(node.comment)}
@@ -972,7 +1171,21 @@ export function CommentsPanel(props: CommentsPanelProps) {
             reactToComment.mutate({ commentId, emoji })
           }
           onUnauthenticated={onUnauthenticated}
-          canReply={replyAllowed}
+          canReply={replyAllowed && !threadResolved}
+          threadResolved={depth === 0 && threadResolved}
+          onChangeResolution={
+            depth === 0 && mayChangeResolution(node.comment)
+              ? () =>
+                  changeResolution.mutate({
+                    id: node.comment.id,
+                    resolved: !threadResolved,
+                  })
+              : undefined
+          }
+          resolving={
+            changeResolution.isPending &&
+            changeResolution.variables.id === node.comment.id
+          }
           isReply={depth > 0}
           sendFailure={
             failedSend
@@ -985,24 +1198,33 @@ export function CommentsPanel(props: CommentsPanelProps) {
               : undefined
           }
         />
-        {canComment && replyAllowed && replyTo?.id === node.comment.id ? (
+        {canComment &&
+        replyAllowed &&
+        !threadResolved &&
+        replyTo?.id === node.comment.id ? (
           <div className="ps-8">
             <InlineReplyComposer
+              key={replyFocusRequest}
+              imageDraft={{
+                images: replyImages,
+                imageTarget: reply.target,
+                onImagesChange: (images) => {
+                  reply.setImages(images);
+                  clearSendFailed("reply");
+                },
+              }}
               draft={replyDraft}
-              textareaRef={replyComposerRef}
               currentUserEmail={currentUserEmail}
               currentUserName={currentUserName}
               onDraftChange={(value) => {
-                setReplyDraft(value);
+                reply.setText(value);
                 clearSendFailed("reply");
               }}
-              onMentionAdd={(mention) =>
-                setReplyMentions((current) => upsertMention(current, mention))
-              }
+              mentions={replyMentions}
+              onMentionsChange={reply.setMentions}
               members={mentionMembers}
               onCancel={() => {
-                setReplyDraft("");
-                setReplyMentions([]);
+                reply.clear();
                 setReplyTo(null);
                 clearSendFailed("reply");
               }}
@@ -1019,7 +1241,12 @@ export function CommentsPanel(props: CommentsPanelProps) {
             )}
           >
             {node.children.map((child) =>
-              renderCommentNode(child, childDepth, nextAncestors),
+              renderCommentNode(
+                child,
+                childDepth,
+                threadResolved,
+                nextAncestors,
+              ),
             )}
           </ul>
         ) : null}
@@ -1048,7 +1275,9 @@ export function CommentsPanel(props: CommentsPanelProps) {
               isInlinePresentation && "gap-0 pb-16",
             )}
           >
-            {threadRoots.map((root) => renderCommentNode(root, 0))}
+            {threadRoots.map((root) =>
+              renderCommentNode(root, 0, Boolean(root.comment.resolved)),
+            )}
           </ul>
         )}
       </div>
@@ -1120,6 +1349,7 @@ function EmptyCommentsState({
 }
 
 function CommentComposer({
+  imageDraft,
   draft,
   currentMs,
   currentUserEmail,
@@ -1130,11 +1360,13 @@ function CommentComposer({
   enableComments,
   canComment,
   onDraftChange,
-  onMentionAdd,
+  mentions,
+  onMentionsChange,
   members,
   onSubmit,
   onUnauthenticated,
 }: {
+  imageDraft?: ClipImageDraft | undefined;
   draft: string;
   currentMs: number;
   currentUserEmail?: string | undefined;
@@ -1145,8 +1377,9 @@ function CommentComposer({
   enableComments: boolean;
   canComment: boolean;
   onDraftChange: (value: string) => void;
-  onMentionAdd: (mention: MentionEntry) => void;
-  members: { email: string; name: string | null }[];
+  mentions: readonly ReviewMention[];
+  onMentionsChange: (mentions: ReviewMention[]) => void;
+  members: readonly MentionMember[];
   onSubmit: () => void;
   onUnauthenticated?: ((intent: "comment" | "react") => void) | undefined;
 }) {
@@ -1178,118 +1411,79 @@ function CommentComposer({
   if (isInlinePresentation) {
     return (
       <CommentSubmissionWidget
+        imageDraft={imageDraft}
         draft={draft}
         onDraftChange={onDraftChange}
-        onMentionAdd={onMentionAdd}
+        mentions={mentions}
+        onMentionsChange={onMentionsChange}
         members={members}
         onSubmit={onSubmit}
       />
     );
   }
 
-  return (
-    <div
-      className={cn(isConversationPresentation ? "space-y-2" : "space-y-2 p-3")}
-    >
-      {!isConversationPresentation ? (
+  const box = (
+    <ClipCommentBox
+      imageDraft={imageDraft}
+      value={draft}
+      onChange={onDraftChange}
+      mentions={mentions}
+      onMentionsChange={onMentionsChange}
+      members={members}
+      onSubmit={onSubmit}
+      placeholder={t("commentsPanel.leaveComment")}
+      commentLabel={t("commentsPanel.commentButton")}
+      className="flex-1"
+    />
+  );
+
+  if (!isConversationPresentation) {
+    return (
+      <div className="space-y-2 p-3">
         <div className="px-1 text-[11px] text-muted-foreground">
           {t("commentsPanel.commentAt")}{" "}
           <span className="font-mono">{msToClock(currentMs)}</span>
         </div>
-      ) : null}
-      <div
-        className={cn(
-          "flex gap-2",
-          isConversationPresentation ? "items-center" : "items-start",
-          isConversationPresentation &&
-            !isInlinePresentation &&
-            "rounded-xl bg-muted/60 p-2",
-        )}
-      >
-        {isConversationPresentation ? (
-          <Avatar className="size-7 shrink-0">
-            {avatarUrl ? (
-              <AvatarImage
-                src={avatarUrl}
-                alt={
-                  currentUserName ||
-                  currentUserEmail ||
-                  t("recordingInsights.anonymous")
-                }
-              />
-            ) : null}
-            <AvatarFallback className="bg-primary/15 text-xs text-primary">
-              {initials(
-                currentUserName ||
-                  currentUserEmail ||
-                  t("recordingInsights.anonymous"),
-              )}
-            </AvatarFallback>
-          </Avatar>
-        ) : null}
-        <div
-          className={cn(
-            "flex min-w-0 flex-1 gap-1",
-            isConversationPresentation &&
-              "items-end bg-muted/60 transition-colors duration-150",
-            isConversationPresentation &&
-              "rounded-xl p-1.5 ps-3 ring-1 ring-transparent transition-[background-color,box-shadow] focus-within:bg-background focus-within:ring-ring",
-          )}
-        >
-          <CommentTextComposer
-            value={draft}
-            aria-label={t("commentsPanel.leaveComment")}
-            onChange={onDraftChange}
-            onMentionAdd={onMentionAdd}
-            members={members}
-            onSubmit={onSubmit}
-            placeholder={t("commentsPanel.leaveComment")}
-            rows={2}
-            className={cn(
-              "resize-none bg-transparent text-base leading-5 sm:text-sm",
-              isConversationPresentation
-                ? "min-h-8 flex-1 border-0 px-0 py-1 shadow-none focus-visible:ring-0 focus-visible:ring-offset-0"
-                : "min-h-[60px]",
-            )}
-          />
-          <Button
-            type="button"
-            aria-label={t("commentsPanel.commentButton")}
-            data-comment-submit
-            onClick={onSubmit}
-            disabled={!draft.trim()}
-            size="icon"
-            className={cn(
-              "shrink-0 rounded-full",
-              isConversationPresentation && "size-7",
-            )}
-          >
-            <IconArrowUp className="size-4" />
-          </Button>
-        </div>
+        {box}
       </div>
+    );
+  }
+
+  const displayName =
+    currentUserName || currentUserEmail || t("recordingInsights.anonymous");
+  return (
+    <div className="flex items-start gap-2">
+      <Avatar className="mt-1.5 size-7 shrink-0">
+        {avatarUrl ? <AvatarImage src={avatarUrl} alt={displayName} /> : null}
+        <AvatarFallback className="bg-primary/15 text-xs text-primary">
+          {initials(displayName)}
+        </AvatarFallback>
+      </Avatar>
+      {box}
     </div>
   );
 }
 
 function InlineReplyComposer({
+  imageDraft,
   draft,
-  textareaRef,
   currentUserEmail,
   currentUserName,
   onDraftChange,
-  onMentionAdd,
+  mentions,
+  onMentionsChange,
   members,
   onCancel,
   onSubmit,
 }: {
+  imageDraft: ClipImageDraft;
   draft: string;
-  textareaRef: Ref<HTMLTextAreaElement>;
   currentUserEmail?: string;
   currentUserName?: string;
   onDraftChange: (value: string) => void;
-  onMentionAdd: (mention: MentionEntry) => void;
-  members: { email: string; name: string | null }[];
+  mentions: readonly ReviewMention[];
+  onMentionsChange: (mentions: ReviewMention[]) => void;
+  members: readonly MentionMember[];
   onCancel: () => void;
   onSubmit: () => void;
 }) {
@@ -1299,90 +1493,82 @@ function InlineReplyComposer({
     currentUserName || currentUserEmail || t("recordingInsights.anonymous");
 
   return (
-    <div className="flex items-center gap-2.5">
-      <Avatar className="size-6 shrink-0">
+    <div className="flex items-start gap-2.5">
+      <Avatar className="mt-2 size-6 shrink-0">
         {avatarUrl ? <AvatarImage src={avatarUrl} alt={displayName} /> : null}
         <AvatarFallback className="bg-primary/15 text-[10px] text-primary">
           {initials(displayName)}
         </AvatarFallback>
       </Avatar>
-      <div className="flex min-w-0 flex-1 items-end gap-1 rounded-[16px] border border-transparent bg-muted/60 p-[3px] ps-[9px] transition-colors duration-150 focus-within:border-ring">
-        <CommentTextComposer
-          ref={textareaRef}
-          autoFocus
-          value={draft}
-          aria-label={t("commentsPanel.writeReply")}
-          onChange={onDraftChange}
-          onMentionAdd={onMentionAdd}
-          members={members}
-          onSubmit={onSubmit}
-          placeholder={t("commentsPanel.writeReply")}
-          rows={1}
-          className="min-h-6 resize-none border-0 bg-transparent px-0 py-0.5 text-sm leading-5 shadow-none focus-visible:ring-0 focus-visible:ring-offset-0"
-          onEscape={onCancel}
-        />
-        <Button
-          size="icon"
-          onClick={onSubmit}
-          disabled={!draft.trim()}
-          aria-label={t("commentsPanel.writeReply")}
-          className="size-[22px] rounded-full"
-        >
-          <IconArrowUp className="size-3" />
-        </Button>
-      </div>
+      <ClipCommentBox
+        imageDraft={imageDraft}
+        variant="reply"
+        autoFocus
+        value={draft}
+        onChange={onDraftChange}
+        mentions={mentions}
+        onMentionsChange={onMentionsChange}
+        members={members}
+        onSubmit={onSubmit}
+        placeholder={t("commentsPanel.writeReply")}
+        commentLabel={t("commentsPanel.reply")}
+        onEscape={onCancel}
+        className="flex-1"
+      />
     </div>
   );
 }
 
 function InlineEditComposer({
+  imageDraft,
+  imagesChanged,
   draft,
   originalContent,
   onDraftChange,
-  onMentionAdd,
+  mentions,
+  onMentionsChange,
   hasSelectedMentions,
   members,
   onCancel,
   onSubmit,
 }: {
+  imageDraft?: ClipImageDraft | undefined;
+  imagesChanged: boolean;
   draft: string;
   originalContent: string;
   onDraftChange: (value: string) => void;
-  onMentionAdd: (mention: MentionEntry) => void;
+  mentions: readonly ReviewMention[];
+  onMentionsChange: (mentions: ReviewMention[]) => void;
   hasSelectedMentions: boolean;
-  members: { email: string; name: string | null }[];
+  members: readonly MentionMember[];
   onCancel: () => void;
   onSubmit: () => void;
 }) {
   const t = useT();
-  const normalizedDraft = draft.trim();
 
   return (
-    <div className="mt-2 rounded-lg p-2">
-      <CommentTextComposer
+    <div className="mt-2 grid gap-1">
+      <ClipCommentBox
+        imageDraft={imageDraft}
         autoFocus
         value={draft}
         onChange={onDraftChange}
-        onMentionAdd={onMentionAdd}
+        mentions={mentions}
+        onMentionsChange={onMentionsChange}
         members={members}
         onSubmit={onSubmit}
-        aria-label={t("commentsPanel.editComment")}
-        className="min-h-16 resize-none border-0 bg-background text-sm"
+        placeholder={t("commentsPanel.editComment")}
+        commentLabel={t("common.save")}
+        submitDisabled={
+          draft.trim() === originalContent.trim() &&
+          !hasSelectedMentions &&
+          !imagesChanged
+        }
         onEscape={onCancel}
       />
-      <div className="mt-2 flex justify-end gap-2">
-        <Button variant="ghost" size="sm" onClick={onCancel}>
+      <div className="flex justify-end">
+        <Button type="button" variant="ghost" size="sm" onClick={onCancel}>
           {t("common.cancel")}
-        </Button>
-        <Button
-          size="sm"
-          onClick={onSubmit}
-          disabled={
-            !normalizedDraft ||
-            (normalizedDraft === originalContent.trim() && !hasSelectedMentions)
-          }
-        >
-          {t("common.save")}
         </Button>
       </div>
     </div>
@@ -1390,6 +1576,8 @@ function InlineEditComposer({
 }
 
 function CommentCard({
+  editImageDraft,
+  imagesChanged,
   comment,
   formatRelativeTime,
   currentUserEmail,
@@ -1401,7 +1589,8 @@ function CommentCard({
   onReply,
   onDelete,
   onEditDraftChange,
-  onEditMentionAdd,
+  editMentions,
+  onEditMentionsChange,
   hasSelectedEditMentions,
   members,
   onStartEdit,
@@ -1410,10 +1599,15 @@ function CommentCard({
   onReact,
   onUnauthenticated,
   canReply = true,
+  threadResolved = false,
+  onChangeResolution,
+  resolving,
   isReply,
   sendFailure,
 }: {
   comment: Comment;
+  editImageDraft?: ClipImageDraft | undefined;
+  imagesChanged: boolean;
   formatRelativeTime: ReturnType<typeof useFormatters>["formatRelativeTime"];
   currentUserEmail?: string;
   canComment: boolean;
@@ -1424,52 +1618,30 @@ function CommentCard({
   onReply: () => void;
   onDelete: (id: string) => void;
   onEditDraftChange: (value: string) => void;
-  onEditMentionAdd: (mention: MentionEntry) => void;
+  editMentions: readonly ReviewMention[];
+  onEditMentionsChange: (mentions: ReviewMention[]) => void;
   hasSelectedEditMentions: boolean;
-  members: { email: string; name: string | null }[];
+  members: readonly MentionMember[];
   onStartEdit: () => void;
   onCancelEdit: () => void;
   onSaveEdit: () => void;
   onReact: (commentId: string, emoji: string) => void;
   onUnauthenticated?: (intent: "comment" | "react") => void;
   canReply?: boolean;
+  threadResolved?: boolean;
+  onChangeResolution?: (() => void) | undefined;
+  resolving: boolean;
   isReply?: boolean;
   sendFailure?: { onRetry?: (() => void) | undefined; onDelete: () => void };
 }) {
   const t = useT();
-  const [localJson, setLocalJson] = useState<string | null>(null);
-  useEffect(() => {
-    setLocalJson(null);
-  }, [comment.emojiReactionsJson]);
-
-  const reactions = parseReactions(localJson ?? comment.emojiReactionsJson);
+  const reactions = parseReactions(comment.emojiReactionsJson);
   const isOwner =
     !!currentUserEmail &&
     comment.authorEmail.trim().toLowerCase() ===
       currentUserEmail.trim().toLowerCase();
   const canParticipate =
     canComment || (!currentUserEmail && Boolean(onUnauthenticated));
-
-  function toggleEmoji(emoji: string) {
-    if (!currentUserEmail) return reactions;
-    const reactingUsers = Array.isArray(reactions[emoji])
-      ? reactions[emoji]
-      : [];
-    const userAlreadyReacted = reactingUsers.includes(currentUserEmail);
-
-    const updatedReactingUsers = userAlreadyReacted
-      ? reactingUsers.filter((email) => email !== currentUserEmail)
-      : [...reactingUsers, currentUserEmail];
-
-    const updatedReactions: Record<string, string[]> = { ...reactions };
-    if (updatedReactingUsers.length === 0) {
-      delete updatedReactions[emoji];
-    } else {
-      updatedReactions[emoji] = updatedReactingUsers;
-    }
-
-    return updatedReactions;
-  }
 
   const avatarUrl = useAvatarUrl(comment.authorEmail);
   const commentAuthor =
@@ -1493,6 +1665,12 @@ function CommentCard({
           <span className="text-xs leading-4 text-muted-foreground">
             {relativeTime(comment.createdAt, formatRelativeTime)}
           </span>
+          {threadResolved ? (
+            <span className="inline-flex shrink-0 items-center gap-1 text-xs leading-4 text-muted-foreground">
+              <IconCircleCheck className="size-3" />
+              {t("commentsPanel.resolved")}
+            </span>
+          ) : null}
           {!isReply ? (
             <button
               type="button"
@@ -1505,10 +1683,13 @@ function CommentCard({
         </div>
         {isEditing ? (
           <InlineEditComposer
+            imageDraft={editImageDraft}
+            imagesChanged={imagesChanged}
             draft={editDraft}
             originalContent={comment.content}
             onDraftChange={onEditDraftChange}
-            onMentionAdd={onEditMentionAdd}
+            mentions={editMentions}
+            onMentionsChange={onEditMentionsChange}
             hasSelectedMentions={hasSelectedEditMentions}
             members={members}
             onCancel={onCancelEdit}
@@ -1522,6 +1703,7 @@ function CommentCard({
               className="mt-0.5 text-sm leading-5 text-foreground [overflow-wrap:anywhere]"
               linkClassName="text-link underline-offset-2 hover:underline"
             />
+            <ReviewCommentAttachmentStrip comment={commentMedia(comment)} />
 
             {sendFailure ? (
               <div className="mt-1 flex min-h-7 items-center gap-0.5 text-xs">
@@ -1567,115 +1749,67 @@ function CommentCard({
                   </Button>
                 ) : null}
 
-                {canParticipate ? (
-                  <Popover>
-                    <PopoverTrigger asChild>
-                      <Button
-                        type="button"
-                        variant="ghost"
-                        size="icon"
-                        aria-label={t("commentsPanel.react")}
-                        title={t("commentsPanel.react")}
-                        className="size-7 rounded-md text-foreground hover:bg-accent hover:text-accent-foreground"
-                      >
-                        <IconMoodSmile className="size-4" />
-                      </Button>
-                    </PopoverTrigger>
-                    <PopoverContent
-                      side="top"
-                      align="start"
-                      className="w-auto p-1"
-                    >
-                      <div className="flex gap-0.5">
-                        {REACTION_EMOJIS.map((e) => (
-                          <button
-                            key={e}
-                            onClick={() => {
-                              if (!currentUserEmail) {
-                                onUnauthenticated?.("react");
-                                return;
-                              }
-                              setLocalJson(JSON.stringify(toggleEmoji(e)));
-                              onReact(comment.id, e);
-                            }}
-                            aria-label={`${t("commentsPanel.react")} ${e}`}
-                            className="flex size-8 items-center justify-center rounded text-lg hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                          >
-                            {e}
-                          </button>
-                        ))}
-                      </div>
-                    </PopoverContent>
-                  </Popover>
+                {onChangeResolution ? (
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="sm"
+                    onClick={onChangeResolution}
+                    disabled={resolving}
+                    className="h-7 gap-1.5 rounded-md px-2 text-xs font-medium text-foreground hover:bg-accent hover:text-accent-foreground"
+                  >
+                    {threadResolved ? (
+                      <IconArrowBackUp className="size-3" />
+                    ) : (
+                      <IconCircleCheck className="size-3" />
+                    )}
+                    {threadResolved
+                      ? t("commentsPanel.unresolve")
+                      : t("commentsPanel.resolve")}
+                  </Button>
                 ) : null}
 
-                {Object.entries(reactions).map(([emoji, users]) => {
-                  const mine =
-                    !!currentUserEmail && users.includes(currentUserEmail);
-                  return canParticipate ? (
-                    <Button
-                      key={emoji}
-                      type="button"
-                      variant="secondary"
-                      size="sm"
-                      onClick={() => {
-                        if (!currentUserEmail) {
-                          onUnauthenticated?.("react");
-                          return;
-                        }
-                        setLocalJson(JSON.stringify(toggleEmoji(emoji)));
-                        onReact(comment.id, emoji);
-                      }}
-                      aria-pressed={mine}
-                      title={t("commentsPanel.react")}
-                      className={cn(
-                        "h-7 min-w-7 shrink-0 gap-1 rounded-md px-1.5 text-xs font-normal",
-                        mine && "text-primary",
-                      )}
-                    >
-                      {emoji} {users.length}
-                    </Button>
-                  ) : (
-                    <span
-                      key={emoji}
-                      className="flex h-7 shrink-0 items-center gap-1 rounded-md px-1.5 text-xs"
-                    >
-                      {emoji} {users.length}
-                    </span>
-                  );
-                })}
+                <ReviewReactionBar
+                  reactions={Object.entries(reactions).map(
+                    ([reaction, users]) => ({
+                      reaction,
+                      count: users.length,
+                      reactedByMe:
+                        !!currentUserEmail && users.includes(currentUserEmail),
+                    }),
+                  )}
+                  choices={REACTION_EMOJIS}
+                  canReact={canParticipate}
+                  showSingleCount
+                  className="flex-nowrap"
+                  addButtonClassName="text-foreground hover:bg-accent hover:text-accent-foreground"
+                  chipClassName="h-7 min-w-7 shrink-0 px-1.5 font-normal aria-pressed:text-primary"
+                  addReactionLabel={t("commentsPanel.react")}
+                  reactionLabel={({ emoji, count }) =>
+                    `${t("commentsPanel.react")} ${emoji} (${count})`
+                  }
+                  onReact={(emoji) => {
+                    if (!currentUserEmail) {
+                      onUnauthenticated?.("react");
+                      return;
+                    }
+                    onReact(comment.id, emoji);
+                  }}
+                />
 
                 {isOwner && (canComment || canDelete) ? (
-                  <DropdownMenu>
-                    <DropdownMenuTrigger asChild>
-                      <Button
-                        type="button"
-                        variant="ghost"
-                        size="icon"
-                        aria-label={t("commentsPanel.moreActions", {
-                          author: commentAuthor,
-                        })}
-                        className="pointer-events-none ms-auto size-7 rounded-md text-muted-foreground opacity-0 transition-opacity group-hover/comment:pointer-events-auto group-hover/comment:opacity-100 group-focus-within/comment:pointer-events-auto group-focus-within/comment:opacity-100 focus-visible:pointer-events-auto focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring hover:bg-accent hover:text-accent-foreground"
-                      >
-                        <IconDots className="size-3.5" />
-                      </Button>
-                    </DropdownMenuTrigger>
-                    <DropdownMenuContent align="end">
-                      {canComment ? (
-                        <DropdownMenuItem onSelect={onStartEdit}>
-                          {t("commentsPanel.editComment")}
-                        </DropdownMenuItem>
-                      ) : null}
-                      {canDelete ? (
-                        <DropdownMenuItem
-                          className="text-destructive focus:text-destructive"
-                          onSelect={() => onDelete(comment.id)}
-                        >
-                          {t("commentsPanel.delete")}
-                        </DropdownMenuItem>
-                      ) : null}
-                    </DropdownMenuContent>
-                  </DropdownMenu>
+                  <ReviewCommentMenu
+                    onEdit={canComment ? onStartEdit : undefined}
+                    onDelete={
+                      canDelete ? () => onDelete(comment.id) : undefined
+                    }
+                    moreActionsLabel={t("commentsPanel.moreActions", {
+                      author: commentAuthor,
+                    })}
+                    editLabel={t("commentsPanel.editComment")}
+                    deleteLabel={t("commentsPanel.delete")}
+                    className="pointer-events-none ms-auto size-7 rounded-md text-muted-foreground opacity-0 transition-opacity [@media(hover:none)]:opacity-100 [@media(hover:none)]:pointer-events-auto group-hover/comment:pointer-events-auto group-hover/comment:opacity-100 group-focus-within/comment:pointer-events-auto group-focus-within/comment:opacity-100 focus-visible:pointer-events-auto focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring hover:bg-accent hover:text-accent-foreground"
+                  />
                 ) : null}
               </div>
             )}
@@ -1694,22 +1828,18 @@ function parseReactions(raw: string): Record<string, string[]> {
   return {};
 }
 
-function upsertMention(
-  current: MentionEntry[],
-  mention: MentionEntry,
-): MentionEntry[] {
-  return current.some(
-    (entry) => entry.email.toLowerCase() === mention.email.toLowerCase(),
-  )
-    ? current
-    : [...current, mention];
+function commentMentions(
+  text: string,
+  mentions: readonly ReviewMention[],
+): CommentMention[] {
+  return mentionsForCommentText(text, clipCommentMentions(text, mentions));
 }
 
 function mentionArgs(
   text: string,
-  mentions: readonly CommentMention[],
+  mentions: readonly ReviewMention[],
 ): { mentions?: CommentMention[] } {
-  const present = mentionsForCommentText(text, mentions);
+  const present = commentMentions(text, mentions);
   return present.length > 0 ? { mentions: present } : {};
 }
 

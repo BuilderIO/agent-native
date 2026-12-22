@@ -29,6 +29,8 @@ export default createToolkitAuthPlugin({
     "/api/_agent-native-background/content-trash-purge-worker",
     "/api/pages/public",
     "/p",
+    "/form",
+    "/view",
     "/_agent-native/agent-chat",
     "/_agent-native/agent-engine/status",
     "/_agent-native/builder/callback",

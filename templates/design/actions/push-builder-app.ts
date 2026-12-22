@@ -1,10 +1,15 @@
-import { defineAction, fail } from "@agent-native/core/action";
+import {
+  defineAction,
+  fail,
+  isOutsideAgentCall,
+} from "@agent-native/core/action";
 import { pushFusionBranch } from "@agent-native/core/server";
 import { assertAccess } from "@agent-native/core/sharing";
 import { z } from "zod";
 
 import { schema } from "../server/db/index.js";
 import { isFullAppBuildingEnabled } from "../server/lib/full-app-lab.js";
+import { withOwnerBuilderAccess } from "../server/lib/owner-access.js";
 import "../server/db/index.js";
 import { readFusionApp } from "../shared/full-app.js";
 
@@ -26,6 +31,8 @@ export default defineAction({
   schema: z.object({
     designId: z.string().describe("Design project ID backed by a fusion app."),
   }),
+  needsApproval: (_args, ctx) => isOutsideAgentCall(ctx),
+  mcpTool: "search",
   run: async ({ designId }, ctx) => {
     if (!(await isFullAppBuildingEnabled(ctx))) {
       fail("Full app building is not enabled", {
@@ -44,10 +51,12 @@ export default defineAction({
       });
     }
 
-    const record = await pushFusionBranch({
-      projectId: fusionApp.projectId,
-      branchName: fusionApp.branchName,
-    });
+    const record = await withOwnerBuilderAccess(designId, () =>
+      pushFusionBranch({
+        projectId: fusionApp.projectId,
+        branchName: fusionApp.branchName,
+      }),
+    );
 
     const detail =
       asString(record.message) ??

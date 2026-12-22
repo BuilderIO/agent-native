@@ -90,6 +90,7 @@ export default defineAction({
     destructiveHint: false,
     openWorldHint: true,
   },
+  mcpTool: "search",
   run: async (args, ctx) => {
     const actionCtx = ctx as ReviewResourceContext | undefined;
     const access = await assertReviewCommentAccess(
@@ -97,7 +98,11 @@ export default defineAction({
       args.resourceId,
       actionCtx,
     );
-    const metadata = await sanitizeReviewCommentMetadata(args.metadata);
+    const policy = reviewCommentPolicy(args.resourceType);
+    const metadata = await sanitizeReviewCommentMetadata(
+      args.metadata,
+      policy.invalidImages,
+    );
     assertReviewCommentHasContent(args.body, metadata);
     const mentions = normalizeReviewMentions([
       ...normalizeReviewMentions(args.mentions),
@@ -105,9 +110,7 @@ export default defineAction({
     ]);
     const resolutionTarget =
       args.resolutionTarget ??
-      (mentions.length > 0
-        ? "human"
-        : reviewCommentPolicy(args.resourceType).unmentionedRoute);
+      (mentions.length > 0 ? "human" : policy.unmentionedRoute);
 
     assertPersonReviewAnchorKind(args.anchorKind);
     const input = {

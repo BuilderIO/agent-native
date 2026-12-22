@@ -11,7 +11,6 @@ import {
   loadActionsFromStaticRegistry,
   searchToolRegistry,
 } from "@agent-native/core/server";
-import { generateActionRegistryForProject } from "@agent-native/core/vite";
 import { describe, expect, it, vi } from "vitest";
 
 import { DASHBOARD_MUTATION_EXAMPLES } from "../../actions/dashboard-mutation-api";
@@ -66,7 +65,8 @@ vi.mock("@agent-native/core/server", async (importOriginal) => {
  * in-app catalog; each carries one clause, and the protocol itself lives in the
  * MCP instructions, which no in-app turn pays for.
  */
-const BASELINE_BUDGET_TOKENS = 19_080;
+// oracle-change: save-memory and delete-memory join the first-request tools so "remember this" works on the first turn
+const BASELINE_BUDGET_TOKENS = 19_460;
 
 /** An estimate: real tokenizers differ by model, and JSON runs 3 to 3.5. */
 const CHARS_PER_TOKEN = 3.5;
@@ -121,7 +121,6 @@ const projectRoot = path.resolve(
   "../..",
 );
 
-generateActionRegistryForProject(projectRoot);
 const { default: actionsRegistry } = await import(
   `${pathToFileURL(path.join(projectRoot, ".generated/actions-registry.ts")).href}?cacheBust=${Date.now()}`
 );

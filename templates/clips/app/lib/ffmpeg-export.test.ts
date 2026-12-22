@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 
 let lastExecArgs: string[] = [];
 let ffmpegExitCode = 0;
+let ffmpegProgressValues = [0.42];
 let readFileCount = 0;
 let deletedFiles: string[] = [];
 let deleteFileFailure: Error | null = null;
@@ -25,7 +26,9 @@ class FakeFfmpeg {
   async exec(args: string[]): Promise<number> {
     lastExecArgs = args;
     this.handlers.get("log")?.({ message: "frame=12 fps=30" });
-    this.handlers.get("progress")?.({ progress: 0.42 });
+    for (const progress of ffmpegProgressValues) {
+      this.handlers.get("progress")?.({ progress });
+    }
     return ffmpegExitCode;
   }
 
@@ -50,6 +53,7 @@ import {
   exportConcat,
   exportMp4,
   resetFfmpegInstance,
+  withTimeout,
   type ExportProgress,
 } from "./ffmpeg-export";
 
@@ -58,6 +62,7 @@ const originalWindow = (globalThis as { window?: unknown }).window;
 afterEach(() => {
   lastExecArgs = [];
   ffmpegExitCode = 0;
+  ffmpegProgressValues = [0.42];
   readFileCount = 0;
   deletedFiles = [];
   deleteFileFailure = null;
@@ -81,6 +86,28 @@ afterEach(() => {
 });
 
 describe("exportConcat", () => {
+  it("rejects stalled media work and runs timeout cleanup", async () => {
+    vi.useFakeTimers();
+    const onTimeout = vi.fn();
+    const result = withTimeout(
+      new Promise<never>(() => {}),
+      25,
+      "Loading recording timed out",
+      onTimeout,
+    );
+    const outcome = result.then(
+      () => null,
+      (error: Error) => error,
+    );
+
+    await vi.advanceTimersByTimeAsync(25);
+    expect(await outcome).toMatchObject({
+      message: "Loading recording timed out",
+    });
+    expect(onTimeout).toHaveBeenCalledOnce();
+    vi.useRealTimers();
+  });
+
   it("normalizes differently sized recordings before concatenating", async () => {
     Object.defineProperty(globalThis, "window", {
       configurable: true,
@@ -112,6 +139,54 @@ describe("exportConcat", () => {
       "[1:v]scale=1920:1080:force_original_aspect_ratio=decrease,pad=1920:1080:(ow-iw)/2:(oh-ih)/2",
     );
     expect(result).toMatchObject({ width: 1920, height: 1080 });
+  });
+
+  it("keeps variable-frame-rate timestamps instead of duplicating frames", async () => {
+    Object.defineProperty(globalThis, "window", {
+      configurable: true,
+      value: {},
+    });
+
+    await exportConcat([
+      { url: "/one.webm", width: 1280, height: 720 },
+      { url: "/two.webm", width: 1280, height: 720 },
+    ]);
+
+    const flag = lastExecArgs.indexOf("-fps_mode");
+    expect(flag).toBeGreaterThan(-1);
+    expect(lastExecArgs[flag + 1]).toBe("vfr");
+    expect(flag).toBeGreaterThan(lastExecArgs.indexOf("-filter_complex"));
+    expect(flag).toBeLessThan(lastExecArgs.indexOf("stitched.mp4"));
+    expect(lastExecArgs).not.toContain("-r");
+  });
+
+  it("reports invalid progress ratios as unavailable", async () => {
+    Object.defineProperty(globalThis, "window", {
+      configurable: true,
+      value: {},
+    });
+    ffmpegProgressValues = [
+      -0.42,
+      Number.NaN,
+      Number.POSITIVE_INFINITY,
+      1.7,
+      0.6,
+    ];
+    const updates: ExportProgress[] = [];
+
+    await exportConcat(
+      [
+        { url: "/one.webm", width: 1280, height: 720 },
+        { url: "/two.webm", width: 1280, height: 720 },
+      ],
+      (progress) => updates.push(progress),
+    );
+
+    expect(
+      updates
+        .filter((progress) => progress.stage === "encoding")
+        .map((progress) => progress.progress),
+    ).toEqual([null, null, null, null, 0.6]);
   });
 
   it("uses supplied dimensions for fragmented MP4 sources", async () => {
@@ -162,8 +237,16 @@ describe("exportMp4 progress", () => {
     );
 
     expect(updates.some((progress) => progress.message)).toBe(true);
-    expect(updates.every((progress) => progress.progress >= 0)).toBe(true);
-    expect(updates.every((progress) => progress.progress <= 1)).toBe(true);
+    expect(
+      updates.every(
+        (progress) => progress.progress !== null && progress.progress >= 0,
+      ),
+    ).toBe(true);
+    expect(
+      updates.every(
+        (progress) => progress.progress !== null && progress.progress <= 1,
+      ),
+    ).toBe(true);
     expect(updates.find((progress) => progress.message)?.progress).toBe(0);
   });
 

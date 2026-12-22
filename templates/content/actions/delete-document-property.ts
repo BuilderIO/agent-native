@@ -1,11 +1,13 @@
-import { defineAction } from "@agent-native/core/action";
+import { defineAction, isOutsideAgentCall } from "@agent-native/core/action";
 import { writeAppState } from "@agent-native/core/application-state";
 import { assertAccess } from "@agent-native/core/sharing";
 import { and, eq, inArray } from "drizzle-orm";
 import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
+import { clearAnalyticsChartCitations } from "../server/lib/analytics-chart-citations.js";
 import { lockLegacyBodyWrites } from "../server/lib/document-body-revision.js";
+import { clearPageLinks } from "../server/lib/page-links.js";
 import { withoutDeletedDatabaseProperty } from "../shared/database-table-columns.js";
 import {
   isBlocksPropertyType,
@@ -24,6 +26,7 @@ import {
 import { lockContentDatabaseMutation } from "./_content-database-mutation-lock.js";
 import { lockDatabaseMemberships } from "./_database-membership-lock.js";
 import { lockPagesAndAssertAgentsMayEditText } from "./_document-agent-lock.js";
+import { assertLocalFolderAllowsPagesEdit } from "./_document-source.js";
 import {
   listPropertiesForDocument,
   parseDatabaseViewConfig,
@@ -45,6 +48,8 @@ export default defineAction({
       ),
     propertyId: z.string().describe("Property definition ID to delete"),
   }),
+  needsApproval: (_args, ctx) => isOutsideAgentCall(ctx),
+  mcpTool: "search",
   run: async ({ documentId, databaseId, propertyId }, ctx) => {
     const access = await assertAccess("document", documentId, "editor");
     const document = access.resource;
@@ -224,6 +229,10 @@ export default defineAction({
             )
             .map((item) => item.documentId);
           if (documentsWithoutSurvivingPrimary.length > 0) {
+            await assertLocalFolderAllowsPagesEdit(
+              tx as unknown as ReturnType<typeof getDb>,
+              documentsWithoutSurvivingPrimary,
+            );
             const legacy = await lockLegacyBodyWrites(
               tx,
               documentsWithoutSurvivingPrimary,
@@ -244,6 +253,14 @@ export default defineAction({
               .where(
                 inArray(schema.documents.id, documentsWithoutSurvivingPrimary),
               );
+            await clearAnalyticsChartCitations(
+              tx as unknown as ReturnType<typeof getDb>,
+              documentsWithoutSurvivingPrimary,
+            );
+            await clearPageLinks(
+              tx as unknown as ReturnType<typeof getDb>,
+              documentsWithoutSurvivingPrimary,
+            );
           }
         }
       }

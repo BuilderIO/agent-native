@@ -1,13 +1,18 @@
-// oracle-change: Annotate and the Draw tool were removed from Design, so their assertions are gone
-import { toast } from "sonner";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { commentModeReturnOptions } from "@/pages/design-editor/tool-state";
 import type { DesignFile } from "@/pages/design-editor/types";
+// oracle-change: Annotate and the Draw tool were removed from Design, so their assertions are gone
+import { recordedToast as toast } from "@/test-support/sonner-shaped-toast";
 
 import { runModeChange } from "./mode-change";
 
-vi.mock("sonner", () => ({ toast: { error: vi.fn() } }));
+vi.mock("@agent-native/toolkit/ui/base-ui/toast", async () => {
+  const { sonnerShapedToast } =
+    await import("@/test-support/sonner-shaped-toast");
+  const recorded = (() => ({ toast: { error: vi.fn() } }))();
+  return { toast: sonnerShapedToast(recorded.toast) };
+});
 
 beforeEach(() => vi.mocked(toast.error).mockClear());
 

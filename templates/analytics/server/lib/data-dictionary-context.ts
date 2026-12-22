@@ -44,7 +44,9 @@ function renderEntry(
 
   if (trustLabel === "unreviewed/human") {
     lines.push(
-      "  - trust: human-authored but not marked approved; use with light verification when stakes are high",
+      entry.sourceKind === "dbt"
+        ? "  - trust: defined in the dbt project but not marked approved in Analytics; use with light verification when stakes are high"
+        : "  - trust: human-authored but not marked approved; use with light verification when stakes are high",
     );
   }
   if (trustLabel === "ai-suggestion") {

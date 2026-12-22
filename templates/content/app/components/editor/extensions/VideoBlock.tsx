@@ -23,6 +23,7 @@ import { NodeViewWrapper, type NodeViewProps } from "@tiptap/react";
 import {
   type ChangeEvent,
   type PointerEvent as ReactPointerEvent,
+  useContext,
   useEffect,
   useRef,
   useState,
@@ -63,15 +64,24 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
+import {
+  isSelfContainedMediaSrc,
+  useWorkingCopyEditor,
+} from "@/lib/working-copies";
 
+import { useChatMedia } from "../chat-media";
 import {
   deleteNodeFromMenu,
   EDITOR_NON_EDIT_META,
 } from "../editor-transaction-meta";
+import { useFormMediaSrc } from "../form-canvas/form-media-links";
 import { uploadVideoFile, videoUploadErrorMessage } from "../image-upload";
+import { MediaDownloadsContext } from "../media-downloads";
 import { useEditorEditable } from "../useEditorEditable";
+import { BrokenMedia } from "./BrokenMedia";
 import { VideoLinkForm } from "./VideoLinkForm";
 import type { ContentVideoOptions } from "./VideoNode";
+import { WorkingCopyMediaPlaceholder } from "./WorkingCopyMediaPlaceholder";
 
 type VideoSourceTab = "upload" | "link";
 type ResizeDirection = "left" | "right";
@@ -175,6 +185,7 @@ export function VideoBlock({
   getPos,
 }: NodeViewProps) {
   const t = useT();
+  const downloads = useContext(MediaDownloadsContext);
   const fileUploadStatus = useFileUploadStatus();
   const fileStorageConfigured =
     fileUploadStatus.isSuccess && fileUploadStatus.data?.configured === true;
@@ -195,11 +206,27 @@ export function VideoBlock({
   const deleteNode = () => deleteNodeFromMenu({ editor, getPos, node });
   const isEditable =
     useEditorEditable(editor) && (options.canMutateMedia?.() ?? true);
-  const src = node.attrs.src as string;
+  const linkedSrc = useFormMediaSrc(node.attrs.src as string);
+  const chatMedia = useChatMedia();
+  // A page shown in a chat loads only what its media rules allow, and shows a
+  // placeholder for video they refuse or that fails to load.
+  const src =
+    chatMedia && linkedSrc ? (chatMedia.src(linkedSrc) ?? "") : linkedSrc;
+  const [chatLoadFailed, setChatLoadFailed] = useState<string | null>(null);
+  const chatBroken =
+    !!chatMedia && !!linkedSrc && (!src || chatLoadFailed === src);
   const sourcePanelOpen = node.attrs.sourcePanelOpen === true;
   const sourceTab: VideoSourceTab =
     node.attrs.sourceTab === "link" ? "link" : "upload";
-  const poster = (node.attrs.poster as string) || "";
+  const workingCopyEditor = useWorkingCopyEditor();
+  const localMediaHidden =
+    workingCopyEditor && Boolean(src) && !isSelfContainedMediaSrc(src);
+  const storedPoster = (node.attrs.poster as string) || "";
+  const poster = chatMedia
+    ? storedPoster && (chatMedia.src(storedPoster) ?? "")
+    : workingCopyEditor && !isSelfContainedMediaSrc(storedPoster)
+      ? ""
+      : storedPoster;
   const isUploading = Boolean(node.attrs.uploadId);
   // While Clips in pages is on, an uploaded video is always saved as a Clip.
   const clipsEnabled = useFeatureFlag(CLIP_EMBED_FLAG.key);
@@ -513,7 +540,7 @@ export function VideoBlock({
   async function handleVideoFilePicked(event: ChangeEvent<HTMLInputElement>) {
     const file = event.currentTarget.files?.[0];
     event.currentTarget.value = "";
-    if (!file || !canMutateMediaNow()) return;
+    if (!file || !canMutateMediaNow() || options.refuseUpload?.()) return;
     if (uploadsGoToClips) {
       void clipUpload.start(file);
       return;
@@ -540,6 +567,7 @@ export function VideoBlock({
 
   function requestVideoFilePicker() {
     if (!isEditable || isUploading || clipUpload.busy) return;
+    if (options.refuseUpload?.()) return;
     if (!uploadsGoToClips && !fileStorageConfigured) {
       setStorageSetupOpen(true);
       return;
@@ -664,6 +692,10 @@ export function VideoBlock({
     />
   );
 
+  if (localMediaHidden) {
+    return <WorkingCopyMediaPlaceholder icon={<IconVideo size={20} />} />;
+  }
+
   if (clipUpload.held && isEditable) {
     return (
       <NodeViewWrapper className="media-block-wrapper" data-drag-handle>
@@ -674,6 +706,12 @@ export function VideoBlock({
           onDiscard={clipUpload.discard}
         />
       </NodeViewWrapper>
+    );
+  }
+
+  if (chatBroken) {
+    return (
+      <BrokenMedia icon={IconVideo} label={t("editor.media.videoBroken")} />
     );
   }
 
@@ -740,6 +778,7 @@ export function VideoBlock({
           controls
           preload="metadata"
           draggable={false}
+          onError={chatMedia ? () => setChatLoadFailed(src) : undefined}
           onDoubleClick={(event) => {
             event.preventDefault();
             event.stopPropagation();
@@ -993,20 +1032,24 @@ export function VideoBlock({
                 className="media-lightbox__toolbar"
                 aria-label={t("editor.media.videoView")}
               >
-                <button
-                  type="button"
-                  className="media-lightbox__toolbar-btn"
-                  aria-label={t("editor.media.downloadVideo")}
-                  onClick={() =>
-                    void downloadVideo(src, {
-                      started: t("editor.media.videoDownloadStarted"),
-                      opened: t("editor.media.openedVideoInNewTab"),
-                    })
-                  }
-                >
-                  <IconDownload size={17} />
-                </button>
-                <span className="media-lightbox__separator" aria-hidden />
+                {downloads ? (
+                  <>
+                    <button
+                      type="button"
+                      className="media-lightbox__toolbar-btn"
+                      aria-label={t("editor.media.downloadVideo")}
+                      onClick={() =>
+                        void downloadVideo(src, {
+                          started: t("editor.media.videoDownloadStarted"),
+                          opened: t("editor.media.openedVideoInNewTab"),
+                        })
+                      }
+                    >
+                      <IconDownload size={17} />
+                    </button>
+                    <span className="media-lightbox__separator" aria-hidden />
+                  </>
+                ) : null}
                 <button
                   type="button"
                   className="media-lightbox__toolbar-btn"

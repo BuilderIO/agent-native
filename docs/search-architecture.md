@@ -48,6 +48,18 @@ namespaced tables; this layer adds its own fixed tables.
   the change feed, and hybrid search in Content's `search-documents`, which
   fuses word and meaning matches. Organizations can turn it off (see
   [Meaning lane](#meaning-lane)).
+- **Clips:** registers three kinds of item in
+  `templates/clips/server/db/search.ts`, with change capture as migrations
+  114 to 120: recordings (title and description), transcripts (filed under
+  their recording's id, with no title, so renaming a recording doesn't embed
+  its transcript again, and whole: `semanticChunkLimit` 160, about three hours
+  of talk), and meetings (title, AI summary and the owner's notes).
+  `search-recordings` and `search-meetings` read them as Content does, with
+  hybrid search, and fall back to their old scans while the index builds. They
+  keep their own access rules and check each meaning match against them; the
+  index only proposes candidates. Comments, attendees and dictations are
+  still scanned. A meaning match opens a recording at its start, since the
+  index doesn't say where in a transcript it matched.
 - **Not built yet:** the `searchResources` library call, `createSearchAction`,
   the per-app `search` action, cursors, chunks and passage snippets, audience
   tokens, `ts_rank_cd` ordering, the `search_vocabulary` table and typo
@@ -423,10 +435,13 @@ Matching, for each term:
   `SearchTermTooLongError`, and the app answers that search with its
   fallback.
 
-Ranking uses the tiers the browser lane uses: exact title 5, title prefix 4,
-title word prefixes 3, title substrings 2, title or summary 1. Ties go to how
-many query groups the title and then the summary cover, and then to whether
-the body contains the whole query as a phrase. The app adds `updatedAt` and ID.
+Ranking uses the tiers the browser lane uses: exact title 6, title completion
+5, title prefix 4, title word prefixes 3, title substrings 2, and title or
+summary 1. A completion is a title that is the query with its last word
+finished and nothing after it, so "task prio" completes "Task Priorities" and
+only starts "Task Priorities board". Ties go to how many query groups the title
+and then the summary cover, and then to whether the body contains the whole
+query as a phrase. The app adds `updatedAt` and ID.
 
 Content's parser moved to core, at `@agent-native/core/search-query`; Content
 re-exports it. Its operators keep their meaning: phrases, `-term`, uppercase
@@ -507,14 +522,51 @@ OpenAI's `text-embedding-3-small`.
   organization. Other owners' pages carry on, since members of one
   organization can use different credentials; owners sharing credentials
   each meet the limit with one refused call.
+  Indexing treats a 401 or 403 as a refusal of the credentials themselves,
+  which each of those pages would meet, so they wait an hour the same way
+  instead of each being retried every few minutes. The pages in the refused
+  call wait two hours with an attempt counted, so they are then retried one
+  at a time, after the others: if a refusal were about one page's content,
+  the others would still be indexed, and that page retried every two hours.
+  With a `documentBudget`, the hour holds indexing with those credentials on
+  every server, so each retry of such a page would also hold the others back
+  for an hour.
   Pages embedded before time runs out are completed; changes left stay
   claimed until their lease expires, so an outage can't hold claims past
   their lease. An app adds the consumer with
   `semanticSearchMigration()`, which asks for a backfill: the next drain
   queues every page, so boot doesn't wait on a write for each one. Adding
   another later embeds every page again.
+- **Room for searches.** A family can set `documentBudget`: how many indexing
+  calls its credentials may make in a window, and the account the provider
+  counts them against. Builder's text model allows 20 calls a minute per key,
+  each up to 32 chunks, and its multimodal model two, out of the three a
+  minute its gateway allowed a free space in testing. Each is keyed by a
+  hash of the key rather than the key, and counted apart, since they reach
+  different providers. Every drain on every server takes each call
+  from that budget, through the shared provider budgets in
+  `provider-api/provider-budget.ts`, so indexing stays below the provider's
+  rate limit and searches have room. That's headroom, not a promise: the
+  budget counts fixed windows, and the provider's own limit and window aren't
+  known. When the budget is spent, the pages left wait for the next window
+  with no attempt counted, and a drain out of time takes no call from it. A
+  429 for indexing holds back indexing with those credentials on every server
+  for its wait, instead of each drain meeting it. A search refused for its
+  rate limit answers by words and holds back indexing for at least two
+  minutes, so the next searches get the provider. Searches never wait on the
+  budget themselves. If the budget can't be read, indexing goes on without
+  it. The budget's capacity and window are part of its key, so a release that
+  changes them starts counting afresh.
 - **Chunks.** About 1,200 characters each, cut at sentence ends and led by the
-  title and summary (cut to 400 characters), with at most 12 per page. A page
+  title and summary (cut to 400 characters), with at most 12 per page. A
+  registration with long text, such as call transcripts, raises that with
+  `semanticChunkLimit` (at most 200, about three hours of talk). A page with
+  more chunks than one call carries is embedded in several calls, sent
+  together and taken from the provider's budget together, so it gets them all
+  or waits whole. A model is held to what it sends in eight calls and one
+  window of its budget, never fewer than 12 chunks: one that takes a single
+  input a call embeds 12 as before. Searches on such a registration read 200
+  chunk matches instead of 100, so a few long pages can't fill them. A page
   scores as its best chunk. A resource whose `load` returns `semantic: false`,
   such as a trashed or hidden Content page, stays in the word index but isn't
   embedded, and its vectors are deleted; restoring it embeds it again.
@@ -552,7 +604,11 @@ OpenAI's `text-embedding-3-small`.
   minutes; a check that fails isn't remembered, so the next drain or search
   checks again.
 - **Provider.** Pages embed with the organization's embedding family, Builder's
-  gateway by default. A page with no organization, such as one in a personal
+  gateway by default. The lane embeds text alone, so it asks for Builder's
+  text model (`builder-text-embedding`, OpenAI's `text-embedding-3-small` at
+  1,024 dimensions) rather than the multimodal one callers with images keep
+  (`builder-multimodal-embedding`, voyage-multimodal-3.5); other providers'
+  families are the same for both. A page with no organization, such as one in a personal
   space, embeds as its owner, whose credentials resolve to their active
   organization (else their first), so that organization's provider embeds it.
   With no provider, the row records `no-provider` and keeps any vectors it
@@ -593,10 +649,13 @@ OpenAI's `text-embedding-3-small`.
   ids in order, `off`, or `unavailable` with a reason: `no-provider`,
   `no-vector-store` or `error`.
 - **The similarity floor.** Each model scores on its own scale, so each family
-  sets its own floor, from an eval run. Builder's model and
-  voyage-multimodal-3.5 use 0.30. On the question-search eval corpus, every
-  judged page scored 0.326 or more, and no off-topic question scored above
-  0.250. Gemini and Cohere have none yet and keep every match.
+  sets its own floor, from an eval run over the question-search eval's 116
+  invented pages, 56 judged searches and 12 off-topic questions. Builder's
+  multimodal model and voyage-multimodal-3.5 use 0.30: every judged page
+  scored 0.326 or more, and no off-topic question scored above 0.250.
+  Builder's text model uses 0.22: every judged page scored 0.248 or more (the
+  typo "roadmpa"; the next lowest was 0.302), and no off-topic question scored
+  above 0.192. Gemini and Cohere have none yet and keep every match.
 
 ### Hybrid search in Content
 

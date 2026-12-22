@@ -10,10 +10,12 @@ import { runWithRequestContext } from "../server/request-context.js";
 import type { ActionEntry } from "./production-agent.js";
 import {
   attachToolSearch,
+  closestToolMatches,
   createToolSearchEntry,
   extractToolSearchResultNames,
   filterActionsForAgentDiscovery,
   isTargetedToolSearch,
+  namesUnservedTools,
   readLoadedToolNames,
   searchToolRegistry,
   searchToolRegistryForRequest,
@@ -220,6 +222,62 @@ describe("tool-search", () => {
     );
   });
 
+  it("keeps callable names within the chat fallback limit and fills remaining slots by task", async () => {
+    const result = await searchToolRegistryForRequest(
+      {
+        "read-item": action("Open one item"),
+        "list-projects": action("List projects"),
+        archive: action("Archive older projects"),
+      },
+      {
+        task: "list projects",
+        names: [" READ-item ", "read-item"],
+        limit: 2,
+      },
+      {},
+      { caller: "tool" },
+    );
+    expect(result).toMatchObject({
+      ranking: "bm25",
+      status: "unavailable",
+      recommendations: [{ name: "read-item" }, { name: "list-projects" }],
+    });
+    expect(extractToolSearchResultNames(result)).toEqual([
+      "list-projects",
+      "read-item",
+    ]);
+    expect(result.message).not.toContain("ignores");
+  });
+
+  it("skips ambiguous and ineligible names before applying the chat fallback limit", async () => {
+    const result = await searchToolRegistryForRequest(
+      {
+        find: action("Look up an item"),
+        Find: action("Look up a folder"),
+        hidden: {
+          ...action("Hidden"),
+          agentDiscoveryAvailable: async () => false,
+        },
+        blocked: { ...action("Blocked"), allowInPlanMode: false },
+        edit: { ...action("Edit"), readOnly: false },
+        inspect: action("Inspect an item"),
+        list: action("List projects"),
+      },
+      {
+        task: "projects",
+        names: ["find", "hidden", "blocked", "edit", "missing", "inspect"],
+        readOnlyOnly: true,
+        limit: 1,
+      },
+      { taskRank: async () => ({ status: "failed", ids: [] }) },
+      { caller: "tool" },
+    );
+    expect(result.recommendations?.map((item) => item.name)).toEqual([
+      "inspect",
+    ]);
+    expect(extractToolSearchResultNames(result)).toEqual(["inspect"]);
+  });
+
   it("reports when task mode cannot load explicit names in the same call", async () => {
     const result = await searchToolRegistryForRequest(
       { one: action("one") },
@@ -311,6 +369,60 @@ describe("tool-search", () => {
     vi.unstubAllEnvs();
   });
 
+  it("loads exactly the named tools when the whole query is known action names", () => {
+    const registry = {
+      "list-projects": action("List projects"),
+      "get-project": action("Get one project by id"),
+      "list-project-members": action("List project members"),
+      "archive-project": action("Archive a project"),
+    };
+    for (const query of [
+      "list-projects, get-project",
+      "list-projects get-project",
+      "LIST-PROJECTS,get-project",
+    ]) {
+      const result = searchToolRegistry(registry, { query });
+      expect(result.results.map((r) => r.name).sort()).toEqual([
+        "get-project",
+        "list-projects",
+      ]);
+    }
+    const viaQueries = searchToolRegistry(registry, {
+      queries: ["list-projects", "get-project"],
+    });
+    expect(viaQueries.results.map((r) => r.name).sort()).toEqual([
+      "get-project",
+      "list-projects",
+    ]);
+  });
+
+  it("falls back to fuzzy search when any word is not a known action name", () => {
+    const registry = {
+      "list-projects": action("List projects"),
+      "get-project": action("Get one project by id"),
+      "archive-project": action("Archive a project"),
+    };
+    const result = searchToolRegistry(registry, {
+      query: "list-projects, project",
+    });
+    expect(result.results.map((r) => r.name)).toContain("archive-project");
+  });
+
+  it("still applies the read-only filter to an exact-name query", () => {
+    const registry = {
+      "list-projects": action("List projects"),
+      "delete-project": {
+        ...action("Delete a project"),
+        readOnly: false,
+      } as ActionEntry,
+    };
+    const result = searchToolRegistry(registry, {
+      query: "list-projects, delete-project",
+      readOnlyOnly: true,
+    });
+    expect(result.results.map((r) => r.name)).toEqual(["list-projects"]);
+  });
+
   it("searches action names, descriptions, and parameter metadata", () => {
     const registry = {
       "send-email": action(
@@ -391,6 +503,34 @@ describe("tool-search", () => {
       enabled.results.map((result: { name: string }) => result.name),
     ).toEqual(["list-context-packs", "read-context-source"]);
     expect(available).toHaveBeenCalledOnce();
+  });
+
+  it("hides ranking metadata from agent task searches but keeps it for MCP", async () => {
+    const registry = {
+      "manage-builder-connection": action("Manage the Builder connection"),
+      "list-events": action("List calendar events"),
+    };
+    const toolSearch = createToolSearchEntry(() => registry, {
+      taskRank: async () => ({ status: "unavailable", ids: [] }),
+    });
+    const args = { task: "How can i connect to builder internal" };
+
+    const agent = await toolSearch.run(args, { caller: "tool" });
+    for (const key of ["ranking", "status", "recommendations"]) {
+      expect(agent).not.toHaveProperty(key);
+    }
+    expect(
+      agent.results.map((result: { name: string }) => result.name),
+    ).toEqual(["manage-builder-connection"]);
+
+    const mcp = await toolSearch.run(args, { caller: "mcp" });
+    expect(mcp).toMatchObject({
+      ranking: "bm25",
+      status: "unavailable",
+      recommendations: [{ name: "manage-builder-connection" }],
+    });
+    const { ranking, status, recommendations, ...discovery } = mcp;
+    expect(discovery).toEqual(agent);
   });
 
   it("filters gated actions from request tools and rebinds tool-search", async () => {
@@ -1601,5 +1741,124 @@ describe("tool-search zero-hit fallback", () => {
 
     expect(result.suggestions).toBeUndefined();
     expect(result.message).not.toContain("No tool matched");
+  });
+});
+
+describe("closestToolMatches", () => {
+  const registry = (): Record<string, ActionEntry> => ({
+    "send-report-now": action("Email a saved report to its subscribers now."),
+    "list-reports": action("List the saved reports."),
+    "archive-report": action("Archive a saved report."),
+    "list-events": action("List calendar events"),
+  });
+  const names = (matches: Array<{ name: string }>) =>
+    matches.map((match) => match.name);
+
+  it("ranks a query's matches best first, up to the limit", () => {
+    const matches = closestToolMatches(
+      registry(),
+      { query: "email report subscribers" },
+      2,
+    );
+    expect(matches).toHaveLength(2);
+    expect(matches[0]).toEqual({
+      name: "send-report-now",
+      description: "Email a saved report to its subscribers now.",
+    });
+    expect(names(matches)).not.toContain("list-events");
+  });
+
+  it("ranks every query and the task, keeping each tool once at its best score", () => {
+    const matches = closestToolMatches(
+      registry(),
+      {
+        queries: ["archive report", "calendar events"],
+        task: "  email the subscribers  ",
+      },
+      10,
+    );
+    expect(names(matches)).toEqual(
+      expect.arrayContaining([
+        "archive-report",
+        "list-events",
+        "send-report-now",
+      ]),
+    );
+    expect(new Set(names(matches)).size).toBe(matches.length);
+  });
+
+  it("puts a tool asked for by name first, whatever its case", () => {
+    const matches = closestToolMatches(
+      registry(),
+      { names: ["List-Reports"], query: "email report subscribers" },
+      3,
+    );
+    expect(names(matches)[0]).toBe("list-reports");
+  });
+
+  it("names nothing for a menu search or a blank task", () => {
+    expect(closestToolMatches(registry(), {}, 3)).toEqual([]);
+    expect(closestToolMatches(registry(), { task: "   " }, 3)).toEqual([]);
+  });
+
+  it("leaves out tool-search, tools hidden from every agent and other servers' tools", () => {
+    const matches = closestToolMatches(
+      {
+        ...registry(),
+        [TOOL_SEARCH_ACTION_NAME]: action("Find a report tool by email"),
+        "export-report-pdf": {
+          ...action("Email a report as a PDF"),
+          uiOnly: true,
+        },
+        mcp__mailer__send_report: action("Email a report to subscribers"),
+      },
+      { query: "email report" },
+      10,
+    );
+    expect(names(matches)).toContain("send-report-now");
+    expect(names(matches)).not.toContain(TOOL_SEARCH_ACTION_NAME);
+    expect(names(matches)).not.toContain("export-report-pdf");
+    expect(names(matches)).not.toContain("mcp__mailer__send_report");
+  });
+
+  it("describes each tool in one short line", () => {
+    const [match] = closestToolMatches(
+      {
+        "send-report-now": action(
+          `Email a saved report
+
+  to its subscribers ${"now ".repeat(60)}`,
+        ),
+      },
+      { query: "email report" },
+      1,
+    );
+    expect(match.description).toMatch(
+      /^Email a saved report to its subscribers now/,
+    );
+    expect(match.description).not.toMatch(/\s{2}|\n/);
+    expect(match.description.length).toBeLessThanOrEqual(120);
+    expect(match.description.endsWith("…")).toBe(true);
+  });
+});
+
+describe("namesUnservedTools", () => {
+  it("is true for a targeted search", () => {
+    expect(namesUnservedTools({ query: "email report" })).toBe(true);
+    expect(namesUnservedTools({ names: ["send-report-now"] })).toBe(true);
+    expect(namesUnservedTools({ task: "send the report now" })).toBe(true);
+  });
+
+  it("is false for a menu search or one for read-only tools", () => {
+    expect(namesUnservedTools({})).toBe(false);
+    expect(namesUnservedTools({ query: "email", readOnlyOnly: true })).toBe(
+      false,
+    );
+    expect(namesUnservedTools({ query: "email", readOnlyOnly: "yes" })).toBe(
+      false,
+    );
+    expect(namesUnservedTools({ query: "email", readOnlyOnly: false })).toBe(
+      true,
+    );
   });
 });

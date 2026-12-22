@@ -1,9 +1,6 @@
-import {
-  getScreenContentCullState,
-  isFrameWithinOverscannedViewport,
-  type OverscannedViewportBounds,
-  type ScreenCullTier,
-} from "./culling";
+import { getRotatedFrameAABB } from "@shared/canvas-math";
+
+import type { OverscannedViewportBounds, ScreenCullTier } from "./culling";
 import type { FrameGeometry } from "./types";
 
 const SUPPRESSED_MARKER_ATTRIBUTE = "screenPaintSuppressed";
@@ -25,10 +22,9 @@ export function collectScreenPaintTargets(
   if (!surface) return [];
   const targets: ScreenPaintTarget[] = [];
   surface
-    .querySelectorAll<HTMLElement>("[data-screen-content]")
+    .querySelectorAll<HTMLElement>("[data-screen-shell]")
     .forEach((element) => {
-      const screenId = element.closest<HTMLElement>("[data-screen-shell]")
-        ?.dataset.frameId;
+      const screenId = element.dataset.frameId;
       if (screenId) targets.push({ element, screenId });
     });
   return targets;
@@ -43,16 +39,23 @@ export function observeScreenPaintTargets(
   const containsScreenPaintTarget = (node: Node) => {
     if (!(node instanceof Element)) return false;
     return (
-      node.matches("[data-screen-content]") ||
-      node.querySelector("[data-screen-content]") !== null
+      node.matches("[data-screen-shell]") ||
+      node.querySelector("[data-screen-shell]") !== null
     );
   };
   const observer = new MutationObserver((records) => {
     let targetsMayHaveChanged = false;
     for (const record of records) {
       if (record.type === "attributes") {
-        targetsMayHaveChanged = true;
-        break;
+        if (
+          record.attributeName === "data-screen-shell" ||
+          (record.target instanceof Element &&
+            record.target.hasAttribute("data-screen-shell"))
+        ) {
+          targetsMayHaveChanged = true;
+          break;
+        }
+        continue;
       }
       for (const node of record.addedNodes) {
         if (containsScreenPaintTarget(node)) {
@@ -77,49 +80,90 @@ export function observeScreenPaintTargets(
   onChange(collectScreenPaintTargets(surface));
   observer.observe(surface, {
     attributes: true,
-    attributeFilter: [
-      "data-frame-id",
-      "data-screen-content",
-      "data-screen-shell",
-    ],
+    attributeFilter: ["data-frame-id", "data-screen-shell"],
     childList: true,
     subtree: true,
   });
   return () => observer.disconnect();
 }
 
-export function resolveSuppressedScreenIds(
-  candidates: readonly ScreenPaintCandidate[],
-  liveViewport: OverscannedViewportBounds | null,
-): Set<string> {
-  const suppressed = new Set<string>();
-  if (!liveViewport) return suppressed;
-  for (const candidate of candidates) {
-    if (!getScreenContentCullState(candidate.tier).isHidden) continue;
-    if (isFrameWithinOverscannedViewport(candidate.geometry, liveViewport)) {
-      continue;
-    }
-    suppressed.add(candidate.id);
-  }
-  return suppressed;
+function outsetViewport(
+  viewport: OverscannedViewportBounds,
+  outset: number,
+): OverscannedViewportBounds {
+  if (outset === 0) return viewport;
+  return {
+    left: viewport.left - outset,
+    top: viewport.top - outset,
+    right: viewport.right + outset,
+    bottom: viewport.bottom + outset,
+  };
 }
 
-export function applyScreenPaintSuppression(
-  targets: readonly ScreenPaintTarget[],
-  suppressedScreenIds: ReadonlySet<string>,
-  options?: { relaxOnly?: boolean },
-): void {
-  for (const { element, screenId } of targets) {
-    const suppress = suppressedScreenIds.has(screenId);
-    const applied = element.dataset[SUPPRESSED_MARKER_ATTRIBUTE] === "true";
-    if (applied === suppress) continue;
-    if (options?.relaxOnly && suppress) continue;
-    if (suppress) {
-      element.style.setProperty("visibility", "hidden");
-      element.dataset[SUPPRESSED_MARKER_ATTRIBUTE] = "true";
-    } else {
-      element.style.removeProperty("visibility");
-      delete element.dataset[SUPPRESSED_MARKER_ATTRIBUTE];
+export function bindScreenPaintTargets(targets: readonly ScreenPaintTarget[]) {
+  let previousCandidates: readonly ScreenPaintCandidate[] | undefined;
+  const bindings = targets.map<
+    ScreenPaintTarget & {
+      suppressed: boolean;
+      bounds: OverscannedViewportBounds | undefined;
+      culled: boolean;
     }
-  }
+  >(({ element, screenId }) => ({
+    element,
+    screenId,
+    suppressed: element.dataset[SUPPRESSED_MARKER_ATTRIBUTE] === "true",
+    bounds: undefined,
+    culled: false,
+  }));
+
+  return function updateScreenPaintSuppression(
+    candidates: readonly ScreenPaintCandidate[],
+    liveViewport: OverscannedViewportBounds | null,
+    nearbyViewport: OverscannedViewportBounds | null = liveViewport,
+    shellOutset = 0,
+    deferCullHide = false,
+  ) {
+    // Camera ticks reuse the same world-space bounds and never read from the
+    // DOM. A new target snapshot picks up markers on existing wrappers.
+    if (candidates !== previousCandidates) {
+      previousCandidates = candidates;
+      const candidatesById = new Map(candidates.map((c) => [c.id, c]));
+      for (const binding of bindings) {
+        const candidate = candidatesById.get(binding.screenId);
+        binding.bounds =
+          candidate && candidate.tier !== "visible"
+            ? getRotatedFrameAABB(candidate.geometry)
+            : undefined;
+        binding.culled = candidate?.tier === "culled";
+      }
+    }
+
+    const live = liveViewport && outsetViewport(liveViewport, shellOutset);
+    const nearby = nearbyViewport
+      ? outsetViewport(nearbyViewport, shellOutset)
+      : live;
+    for (const binding of bindings) {
+      const { element, bounds, culled } = binding;
+      const viewport = culled ? live : nearby;
+      const suppress = Boolean(
+        live &&
+        viewport &&
+        bounds &&
+        !(
+          bounds.right >= viewport.left &&
+          bounds.left <= viewport.right &&
+          bounds.bottom >= viewport.top &&
+          bounds.top <= viewport.bottom
+        ),
+      );
+      if (binding.suppressed === suppress) continue;
+      if (suppress && culled && deferCullHide) continue;
+      binding.suppressed = suppress;
+      if (suppress) {
+        element.dataset[SUPPRESSED_MARKER_ATTRIBUTE] = "true";
+      } else {
+        delete element.dataset[SUPPRESSED_MARKER_ATTRIBUTE];
+      }
+    }
+  };
 }

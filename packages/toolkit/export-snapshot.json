@@ -15,6 +15,7 @@
       "dist/app/agent-page/index.d.ts",
       "dist/app/agent-page/index.js"
     ],
+    "./app/house": ["dist/app/house/index.d.ts", "dist/app/house/index.js"],
     "./app/*.css": ["dist/app/*.css"],
     "./app/*": ["dist/app/*.d.ts", "dist/app/*.js"],
     "./app-shell": ["dist/app-shell/index.d.ts", "dist/app-shell/index.js"],
@@ -94,6 +95,10 @@
       "dist/markdown-block-split.d.ts",
       "dist/markdown-block-split.js"
     ],
+    "./markdown-splice": [
+      "dist/markdown-splice/index.d.ts",
+      "dist/markdown-splice/index.js"
+    ],
     "./agent-native.eject.json": ["agent-native.eject.json"],
     "./migration-manifest.json": ["migration-manifest.json"],
     "./styles.css": ["dist/styles.css"],
@@ -128,6 +133,10 @@
     "./app/feedback": [
       "dist/app/feedback/index.d.ts",
       "dist/app/feedback/index.js"
+    ],
+    "./app/filters": [
+      "dist/app/filters/index.d.ts",
+      "dist/app/filters/index.js"
     ],
     "./app/integrations": [
       "dist/app/integrations/index.d.ts",

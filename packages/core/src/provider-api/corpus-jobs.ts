@@ -303,6 +303,7 @@ export function createProviderCorpusJobAction(
     schema: ProviderCorpusJobSchema,
     http: false,
     grounding: true,
+    mcpTool: false,
     run: async (args) => runProviderCorpusJobAction(args, options),
   });
 }

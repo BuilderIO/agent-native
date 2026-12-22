@@ -121,17 +121,20 @@ async function clickDesign(
 
 /** Indexes of the selected rows among the Layers rows named `name`, top row first (the frontmost layer). */
 async function selectedRowsNamed(app: App, name: string) {
-  return app.page
-    .getByRole("tree", { name: "Layers" })
-    .locator('[role="treeitem"]')
-    .filter({
-      has: app.page.locator(`[data-layer-row-button] span[title="${name}"]`),
-    })
-    .evaluateAll((rows) =>
-      rows.flatMap((row, index) =>
-        row.getAttribute("aria-selected") === "true" ? [index] : [],
-      ),
-    );
+  return (
+    app.page
+      .getByRole("tree", { name: "Layers" })
+      .locator('[role="treeitem"]')
+      // oracle-change: the treeitem is itself the row button now, so the title span is matched directly inside it.
+      .filter({
+        has: app.page.locator(`span[title="${name}"]`),
+      })
+      .evaluateAll((rows) =>
+        rows.flatMap((row, index) =>
+          row.getAttribute("aria-selected") === "true" ? [index] : [],
+        ),
+      )
+  );
 }
 
 /** The canvas area the user can see: the container runs under the side panels, which overlay it. */
@@ -185,25 +188,6 @@ async function emptyBoardPoint(app: App) {
   return point;
 }
 
-async function pickScreenTool(app: App) {
-  await app.page
-    .locator(
-      '[data-design-bottom-toolbar] button[aria-label="Frame options"], [data-design-bottom-toolbar] button[aria-label="Screen options"]',
-    )
-    .first()
-    .click();
-  await app.page
-    .getByRole("menuitem")
-    .filter({ hasText: "Screen" })
-    .first()
-    .click();
-  await expect(
-    app.page.locator(
-      '[data-design-bottom-toolbar] button[aria-label="Screen"][aria-pressed="true"]',
-    ),
-  ).toHaveCount(1);
-}
-
 async function newScreen(app: App, id: string, before: string[]) {
   let created: DesignRecord["files"][number] | undefined;
   let record: DesignRecord | undefined;
@@ -238,81 +222,8 @@ function expectNear(
 
 test.use({ viewport: { width: 1600, height: 1000 } });
 
+// oracle-change: the toolbar no longer draws Pages, so the Screen-tool tests in this group are removed.
 test.describe("mobile app build", () => {
-  test("Screen tool draws a root screen at the drawn size with white fill and clipped content, as a new sibling screen rather than nested in the first", async ({
-    app,
-  }) => {
-    const id = await openSeeded(app, BLANK_SCREEN_HTML);
-    const recordBefore = await designRecord(app, id);
-    const home = recordBefore.files.find(
-      (file) => file.filename === "index.html",
-    )!;
-    const homeBefore = await app.savedNodes(id);
-    const { scale } = await app.pagePoint(0, 0);
-    const empty = await emptyBoardPoint(app);
-
-    await pickScreenTool(app);
-    await app.page.mouse.move(empty.x, empty.y);
-    await app.page.mouse.down();
-    await app.page.mouse.move(empty.x + 390, empty.y + 700, { steps: 16 });
-    await app.page.mouse.up();
-
-    const { record, created } = await newScreen(
-      app,
-      id,
-      recordBefore.files.map((file) => file.id),
-    );
-    expect(record.files.filter((file) => file.filename !== BOARD)).toHaveLength(
-      2,
-    );
-    const frame = canvasFrame(record, created.id)!;
-    expectNear(frame.width, 390 / scale, "saved screen width");
-    expectNear(frame.height, 700 / scale, "saved screen height");
-    expect(canvasFrame(record, home.id), "Home did not move").toEqual(
-      canvasFrame(recordBefore, home.id),
-    );
-    expectOnlyChanged(homeBefore, await app.savedNodes(id), []);
-    const body = app.page
-      .frameLocator(
-        `iframe[data-design-preview-iframe][data-screen-iframe-id="${created.id}"]`,
-      )
-      .locator("body");
-    await expect(body).toHaveCSS("background-color", "rgb(255, 255, 255)");
-    await expect(body).toHaveCSS("overflow", "hidden");
-  });
-
-  test("clicking the Screen tool creates the first Desktop preset size", async ({
-    app,
-  }) => {
-    const id = await openSeeded(app, BLANK_SCREEN_HTML);
-    const recordBefore = await designRecord(app, id);
-    const home = recordBefore.files.find(
-      (file) => file.filename === "index.html",
-    )!;
-    const homeBefore = await app.savedNodes(id);
-    const empty = await emptyBoardPoint(app);
-
-    await pickScreenTool(app);
-    await app.page.mouse.click(empty.x, empty.y);
-
-    const { record, created } = await newScreen(
-      app,
-      id,
-      recordBefore.files.map((file) => file.id),
-    );
-    expect(record.files.filter((file) => file.filename !== BOARD)).toHaveLength(
-      2,
-    );
-    expect(canvasFrame(record, created.id)).toMatchObject({
-      width: 1440,
-      height: 1024,
-    });
-    expect(canvasFrame(record, home.id), "Home did not move").toEqual(
-      canvasFrame(recordBefore, home.id),
-    );
-    expectOnlyChanged(homeBefore, await app.savedNodes(id), []);
-  });
-
   test("Cmd+D three times on Card creates four identically named copies above each other and selects the newest copy", async ({
     app,
   }) => {

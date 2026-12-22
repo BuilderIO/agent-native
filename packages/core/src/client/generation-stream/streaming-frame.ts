@@ -251,12 +251,13 @@ export function buildStreamingFrameDocument(
      * `isStreamingFrameReadyMessage`.
      */
     token?: string | undefined;
+    headMarkup?: string | undefined;
   } = {},
 ): string {
   const base = options.baseHref
     ? `<base href="${escapeAttribute(options.baseHref)}">`
     : "";
-  return `<!doctype html><html><head><meta charset="utf-8">${base}<style>${STREAMED_IN_CSS}</style><script>${frameScript(options.token ?? "")}</script></head><body></body></html>`;
+  return `<!doctype html><html><head><meta charset="utf-8">${base}<style>${STREAMED_IN_CSS}</style>${options.headMarkup ?? ""}<script>${frameScript(options.token ?? "")}</script></head><body></body></html>`;
 }
 
 /**

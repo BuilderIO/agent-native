@@ -23,11 +23,17 @@ import {
 } from "../server/source-workspace.js";
 import {
   ApplyEditConflictError,
+  applyEditsInOrder,
   applyOneEdit,
+  findWhitespaceFlexibleMatches,
   type ApplyEditsResult,
   type DesignEdit,
 } from "../shared/apply-edits.js";
 import { promoteAuthoredSvgArtworkInHtml } from "../shared/authored-svg-layers.js";
+import {
+  buildCodeLayerProjection,
+  reconcileIntroducedIdsInHtml,
+} from "../shared/code-layer.js";
 import { designOutputWriteReceipt } from "../shared/generation-output-receipt.js";
 import {
   assertLockedLayersPreserved,
@@ -88,27 +94,51 @@ function stripStableNodeIdAttributes(value: string): {
 function findUniqueStableIdAgnosticSpan(
   content: string,
   search: string,
+  editIndex: number,
 ): { start: number; end: number } | null {
   const strippedContent = stripStableNodeIdAttributes(content);
-  const strippedSearch = stripStableNodeIdAttributes(search).content;
+  const searchProjection = stripStableNodeIdAttributes(search);
+  const strippedSearch = searchProjection.content;
   if (!strippedSearch) return null;
 
-  let count = 0;
-  let onlyIndex = -1;
-  let index = strippedContent.content.indexOf(strippedSearch);
-  while (index !== -1) {
-    count += 1;
-    onlyIndex = index;
-    if (count > 1) return null;
-    index = strippedContent.content.indexOf(strippedSearch, index + 1);
+  const firstExact = strippedContent.content.indexOf(strippedSearch);
+  if (firstExact === -1) return null;
+  if (strippedContent.content.indexOf(strippedSearch, firstExact + 1) !== -1) {
+    throw new ApplyEditConflictError(
+      `Edit ${editIndex + 1}: "search" matched multiple places (exact) — add more surrounding context so it matches exactly one location.`,
+      "ambiguous",
+    );
   }
-  if (count !== 1) return null;
-
-  const lastMatched = onlyIndex + strippedSearch.length - 1;
-  return {
-    start: strippedContent.indexMap[onlyIndex] ?? 0,
-    end: (strippedContent.indexMap[lastMatched] ?? content.length - 1) + 1,
-  };
+  const matches = findWhitespaceFlexibleMatches(
+    strippedContent.content,
+    strippedSearch,
+  );
+  if (matches.length > 1) {
+    throw new ApplyEditConflictError(
+      `Edit ${editIndex + 1}: "search" matched ${matches.length} places (whitespace-insensitive) — add more surrounding context so it matches exactly one location.`,
+      "ambiguous",
+    );
+  }
+  const start = firstExact;
+  const end = start + strippedSearch.length;
+  const originalStart = strippedContent.indexMap[start] ?? 0;
+  const originalEnd =
+    (strippedContent.indexMap[end - 1] ?? content.length - 1) + 1;
+  const previousEnd =
+    start === 0 ? 0 : (strippedContent.indexMap[start - 1] ?? -1) + 1;
+  const nextStart = strippedContent.indexMap[end] ?? content.length;
+  if (
+    originalStart !== previousEnd ||
+    originalEnd !== nextStart ||
+    searchProjection.indexMap[0] !== 0 ||
+    searchProjection.indexMap[strippedSearch.length - 1] !== search.length - 1
+  ) {
+    throw new ApplyEditConflictError(
+      `Edit ${editIndex + 1}: "search" matched at a stable-ID boundary that could belong to several places. Read the current file (get-design-snapshot) and include the complete element in the search.`,
+      "ambiguous",
+    );
+  }
+  return { start: originalStart, end: originalEnd };
 }
 
 function applyOneEditWithStableIdFallback(
@@ -120,20 +150,13 @@ function applyOneEditWithStableIdFallback(
     return applyOneEdit(content, edit, index);
   } catch (error) {
     if (!(error instanceof ApplyEditConflictError)) throw error;
-    const span = findUniqueStableIdAgnosticSpan(content, edit.search);
-    if (span) {
-      return `${content.slice(0, span.start)}${edit.replace}${content.slice(span.end)}`;
+    if (error.kind === "not_found") {
+      const span = findUniqueStableIdAgnosticSpan(content, edit.search, index);
+      if (span) {
+        return `${content.slice(0, span.start)}${edit.replace}${content.slice(span.end)}`;
+      }
     }
-    throw new DesignEditSearchConflictError(
-      error instanceof Error ? error.message : String(error),
-    );
-  }
-}
-
-class DesignEditSearchConflictError extends Error {
-  constructor(message: string) {
-    super(message);
-    this.name = "DesignEditSearchConflictError";
+    throw error;
   }
 }
 
@@ -145,16 +168,15 @@ export function applySearchReplaceEdits(
   content: string,
   edits: DesignEdit[],
 ): ApplyEditsResult {
-  let next = content;
   try {
-    edits.forEach((edit, index) => {
-      next = applyOneEditWithStableIdFallback(next, edit, index);
-    });
+    return applyEditsInOrder(content, edits, applyOneEditWithStableIdFallback);
   } catch (error) {
-    if (!(error instanceof DesignEditSearchConflictError)) throw error;
-    throw new NoWriteError(error.message, designEditConflictOptions());
+    if (!(error instanceof ApplyEditConflictError)) throw error;
+    throw new NoWriteError(
+      `${error.message} None of the edits in this batch were saved to the file. Re-read the current file with get-design-snapshot, then retry all intended edits in the rejected batch with enough context to uniquely identify each match. Use one pass or smaller sequential batches when appropriate.`,
+      designEditConflictOptions(),
+    );
   }
-  return { content: next, applied: edits.length };
 }
 
 export function preCheckpointNoWriteError(error: unknown): NoWriteError {
@@ -165,6 +187,43 @@ export function preCheckpointNoWriteError(error: unknown): NoWriteError {
       ? { errorCode: error.errorCode, statusCode: error.statusCode }
       : undefined,
   );
+}
+
+function scopeConflict(): never {
+  throw new ActionContractError(
+    "The edit changed source outside the requested layers, or their IDs were missing, duplicated, nested or reordered. Read get-design-snapshot again and edit only the named HTML subtrees. Keep their IDs.",
+    { errorCode: "design_edit_out_of_scope", statusCode: 409 },
+  );
+}
+
+function outsideTargets(html: string, targets: Set<string>) {
+  const parts: string[] = [];
+  const found = new Set<string>();
+  let cursor = 0;
+  for (const node of buildCodeLayerProjection(html).nodes) {
+    const stamped = node.dataAttributes["data-agent-native-node-id"];
+    const id = stamped || node.attributes.id;
+    if (typeof id !== "string" || !targets.has(id)) continue;
+    const span = node.source;
+    if (!span || found.has(id) || span.start < cursor) scopeConflict();
+    found.add(id);
+    parts.push(html.slice(cursor, span.start), stamped ? "stamp" : "id", id);
+    cursor = span.end;
+  }
+  if (found.size !== targets.size) scopeConflict();
+  parts.push(html.slice(cursor));
+  return parts;
+}
+
+function assertEditScope(
+  before: string,
+  after: string,
+  targetNodeIds: string[],
+) {
+  const targets = new Set(targetNodeIds);
+  const previous = outsideTargets(before, targets);
+  const next = outsideTargets(after, targets);
+  if (previous.some((part, index) => part !== next[index])) scopeConflict();
 }
 
 export default defineAction({
@@ -209,6 +268,13 @@ export default defineAction({
         .optional()
         .describe(
           "File to edit (e.g. 'index.html'). Defaults to index.html only when fileId is omitted.",
+        ),
+      targetNodeIds: z
+        .array(z.string().min(1).max(256))
+        .max(25)
+        .optional()
+        .describe(
+          "For scoped HTML repairs, list up to 25 non-overlapping data-agent-native-node-id values (HTML id for unstamped elements). Preserves these IDs and all source outside their subtrees. Omit for an unscoped edit.",
         ),
       mode: z
         .enum(["search-replace", "replace-file"])
@@ -276,7 +342,15 @@ export default defineAction({
         ? "replace-file"
         : "search-replace")) === "replace-file",
   run: async (
-    { designId, fileId, filename, edits, mode, replacementContent },
+    {
+      designId,
+      fileId,
+      filename,
+      edits,
+      mode,
+      replacementContent,
+      targetNodeIds,
+    },
     context,
   ) => {
     await assertAccess("design", designId, "editor");
@@ -386,6 +460,17 @@ export default defineAction({
           previousHtml: base,
         }).content;
       }
+      if (targetNodeIds?.length) {
+        try {
+          if (file.fileType !== "html") scopeConflict();
+          // Check the same ID reconciliation the writer applies to copied layers.
+          nextContent = reconcileIntroducedIdsInHtml(base, nextContent).content;
+          assertEditScope(base, nextContent, targetNodeIds);
+        } catch (error) {
+          if (checkpointed) throw error;
+          throw preCheckpointNoWriteError(error);
+        }
+      }
       changed = nextContent !== base;
 
       if (!changed) break;
@@ -456,6 +541,9 @@ export default defineAction({
       editsApplied: applied,
       changed,
       _receipt: designOutputWriteReceipt(designId, changed ? 1 : 0),
+      ...(targetNodeIds?.length
+        ? { scope: { targetNodeIds, outsideSourcePreserved: true as const } }
+        : {}),
       bytesBefore: base.length,
       bytesAfter: nextContent.length,
     };

@@ -75,7 +75,7 @@ describe("horizontal bar value-label colors", () => {
     },
     {
       name: "default series color",
-      expected: "hsl(var(--chart-1, var(--primary)))",
+      expected: "var(--fill-brand)",
     },
   ] satisfies Array<{
     name: string;
@@ -97,9 +97,9 @@ describe("horizontal bar value-label colors", () => {
   it("keeps axis and category labels on their existing tones", () => {
     const markup = renderHorizontalBar("rgb(86, 119, 164)");
 
-    expect(fillForText(markup, "beta")).toBe("hsl(var(--muted-foreground))");
-    expect(fillForText(markup, "2")).toBe("hsl(var(--muted-foreground))");
-    expect(fillForText(markup, "Value")).toBe("hsl(var(--foreground))");
-    expect(fillForText(markup, "Category")).toBe("hsl(var(--foreground))");
+    expect(fillForText(markup, "beta")).toBe("var(--fg-muted)");
+    expect(fillForText(markup, "2")).toBe("var(--fg-muted)");
+    expect(fillForText(markup, "Value")).toBe("var(--fg-default)");
+    expect(fillForText(markup, "Category")).toBe("var(--fg-default)");
   });
 });

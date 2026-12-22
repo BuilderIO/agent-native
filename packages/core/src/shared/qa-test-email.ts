@@ -1,4 +1,13 @@
 const AUTOZ_QA_EMAIL_PATTERN = /\+autoz[^@\s]*@/i;
+const NUMBERED_QA_EMAIL_PATTERN =
+  /^qa-fleet-[0-9]+@[a-z0-9][a-z0-9-]{1,62}[.]mailosaur[.]net$/;
+const ECMA_TRIM_CODE_POINTS = [
+  9, 10, 11, 12, 13, 32, 160, 5760, 8192, 8193, 8194, 8195, 8196, 8197, 8198,
+  8199, 8200, 8201, 8202, 8232, 8233, 8239, 8287, 12288, 65279,
+];
+const ECMA_TRIM_SQL = ECMA_TRIM_CODE_POINTS.map(
+  (codePoint) => `chr(${codePoint})`,
+).join(" || ");
 
 /**
  * The convention every QA harness account follows, including the beta E2E
@@ -62,6 +71,7 @@ export function isTestIdentityEmail(
   if (email.indexOf("@") < 1) return false;
   const extras = normalizedExtras(extraEmails);
   return (
+    NUMBERED_QA_EMAIL_PATTERN.test(email) ||
     LOCAL_PART_MARKERS.some((marker) => email.includes(marker)) ||
     LOCAL_PART_PREFIXES.some((prefix) => email.startsWith(prefix)) ||
     PREFIXED_DOMAINS.some(
@@ -89,12 +99,43 @@ function sqlLiteral(value: string): string {
 
 /**
  * `isTestIdentityEmail` as one boolean SQL expression over `column`, using
- * only functions PostgreSQL and BigQuery share. `column` is trusted SQL from
+ * the selected SQL dialect. `column` is trusted SQL from
  * the caller; every literal is checked.
  */
 export function testIdentityEmailSql(
   column: string,
   extraEmails: readonly string[] = [],
+  dialect: "postgres" | "bigquery" = "postgres",
+): string {
+  return compileTestIdentityEmailSql(column, extraEmails, dialect);
+}
+
+export function legacyStoredTestIdentityEmailSql(column: string): string {
+  return compileTestIdentityEmailSql(column, [], "legacy");
+}
+
+function numberedQaEmailSql(email: string): string {
+  const normalized = `trim(${email}, ${ECMA_TRIM_SQL})`;
+  const localPart = `split_part(${normalized}, '@', 1)`;
+  const host = `split_part(${normalized}, '@', 2)`;
+  const tenant = `split_part(${host}, '.', 1)`;
+  const slot = `substr(${localPart}, 10)`;
+  return `(${[
+    `left(${localPart}, 9) = 'qa-fleet-'`,
+    `${slot} <> ''`,
+    `trim(${slot}, '0123456789') = ''`,
+    `substr(${tenant}, 2, 1) <> ''`,
+    `substr(${tenant}, 64, 1) = ''`,
+    `left(${tenant}, 1) <> '-'`,
+    `trim(${tenant}, 'abcdefghijklmnopqrstuvwxyz0123456789-') = ''`,
+    `${normalized} = (${localPart} || '@' || ${tenant} || '.mailosaur.net')`,
+  ].join(" AND ")})`;
+}
+
+function compileTestIdentityEmailSql(
+  column: string,
+  extraEmails: readonly string[],
+  dialect: "postgres" | "bigquery" | "legacy",
 ): string {
   const email = `lower(trim(coalesce(${column}, '')))`;
   const startsWith = (prefix: string) =>
@@ -103,6 +144,13 @@ export function testIdentityEmailSql(
     `right(${email}, ${suffix.length}) = ${sqlLiteral(suffix)}`;
   const extras = normalizedExtras(extraEmails);
   const clauses = [
+    ...(dialect === "bigquery"
+      ? [
+          `regexp_contains(trim(lower(coalesce(${column}, '')), ${ECMA_TRIM_SQL}), '${NUMBERED_QA_EMAIL_PATTERN.source}')`,
+        ]
+      : dialect === "postgres"
+        ? [numberedQaEmailSql(email)]
+        : []),
     ...LOCAL_PART_MARKERS.map(
       (marker) => `strpos(${email}, ${sqlLiteral(marker)}) > 0`,
     ),

@@ -63,20 +63,23 @@ the merged `✅` close-out after an in-review reply, which gets no second reply.
   human owner:", "Open - no question:"), and any mention of this workflow.
   Never report your own progress ("unreproduced", "not traced yet",
   "remains open"); say what happens next instead.
-- **Clear on what happens next:** "I'll ..." when this workflow acts. When it
-  needs a person, never name one and never say "the team", "product", "the
-  framework team", "the owner", or "someone": say only what's known ("I
-  couldn't reproduce this yet", "logged for a product decision"), add 🎫, and
-  record it as needing a person with the reason. Never @-mention anyone.
+- **Clear on what happens next:** "I'll ..." when this workflow acts. On
+  GitHub, never post a holding comment ("a maintainer will weigh in"); if a
+  human decision is next, post nothing and route it to `needs-person`. In
+  Slack, never name a person or say "the team", "product", "the owner", or
+  "someone": say only what's known ("I couldn't reproduce this yet"), add 🎫,
+  and record it as needing a person with the reason. Never @-mention anyone.
 - **Not a to-do list for them:** look things up yourself first (the
-  message's time and author, their account and recent activity, logs, the
-  linked page or screenshot). Ask only when nothing else can unblock it, and
-  then ask one small thing, in this one reply. Never send a list of
-  questions, never ask them to test, retry, re-record, pull, reinstall, or
-  gather logs, and never come back later asking for something you could have
-  asked the first time. If it needs access you don't have (credentials, admin
-  rights, account changes), say it's logged for someone with access and add
-  🎫; never hand it to the reporter.
+  message's time and author, their account, logs, the linked page or
+  screenshot). Ask only when nothing else can unblock it, then ask one direct
+  question for the exact detail ("Could you share the error output?") so the
+  reporter knows we are waiting. Never post passive "X is needed" notes, send
+  a list of questions, ask them to test, retry, re-record, or gather logs,
+  promise a turnaround ("within 2 business days") unless a human committed to
+  it, or come back later with a question you could have asked first. If it
+  needs access you don't have (credentials, admin rights, account changes),
+  say it's logged for someone with access and add 🎫; never hand it to the
+  reporter.
 - **Plain, not preachy:** don't explain how the product works unless they
   asked, don't tell them what they should do, and skip apologies, hedging,
   "actually", "just", "simply", and "Great catch!!".
@@ -85,16 +88,11 @@ the merged `✅` close-out after an in-review reply, which gets no second reply.
   on the strength of a local check.
 - **Once:** never post the same reply twice, and never follow up with one
   that adds nothing new.
+- **QA report value grade (`#qa-agent-native`):** append `(Report value: <1-5>/5 — <reason>)` per `references/slack-reaction-replies.md`.
 - Link the PR on the word "fix" (`<url|fix>`), never by number.
-- End with the bold line `**This was sent from a bot**` on its own line,
-  once.
+- End with `**This was sent from a bot**` on its own line, once.
 
-Don't reply at all to jokes, venting, banter, a message meant for a specific
-teammate, or a thread a person is already handling. Once a person says they
-have it, or asks the bot to stop, post nothing more in that thread. Before posting, reread the reply as the reporter: would they get it
-in five seconds, know what happens next, and feel we did the legwork? Check
-the draft before sending, not after: the first version is the one that
-notifies them, so editing it afterwards doesn't undo it.
+Don't reply to jokes, banter, messages for a specific teammate, or threads a person is already handling; once a person takes over or asks the bot to stop, post nothing more. Reread drafts as the reporter before sending (edits don't undo notifications).
 
 Good (each is the first line; the footer goes on the line below it):
 
@@ -286,7 +284,17 @@ do not claim new roots.
 
 ## 3. Fix as many as you can
 
-- Group related reports so one cause gets one fix. Give each independent
+- Group related reports so one cause gets one fix. With more than a handful
+  open, one quick planner pass (a subagent is fine) groups symptoms by root
+  cause or component, cites the source file, and makes a few work packages: one
+  PR each, every symptom an acceptance check. Skip it for top-priority items
+  and obvious single bugs; a grouping aid, not a gate.
+- Before starting a package, glance at open PRs touching the same files
+  (`gh pr list --state open --json number,title,files --limit 1000`; at
+  exactly 1000, call the list partial). Advisory, never a gate: coordinate by
+  file and keep going. Pushing to another PR still
+  needs the exact-PR authorization above.
+- Give each independent
   group a fresh subagent on your own model and effort, with disjoint files,
   or fix it in the main thread. Never hand a finished helper a new job; start
   a fresh one. The main thread plans, reviews diffs, and integrates.
@@ -309,8 +317,9 @@ do not claim new roots.
   never count. For a purely visual fix, before and after screenshots are
   evidence, not automated proof: before merging, a human must open both and
   confirm they show the reported change. Put the evidence under the report in
-  the PR's `Reports` section. A test-only change (test files, optional
-  `.changeset/`) needs only `fix-proof: test-only`.
+  the PR's `Reports` section. A test-only or docs-only change (tests, docs
+  pages, optional `.changeset/`) needs only `fix-proof: test-only` or
+  `docs-only`.
 <!-- framework-repo-only:start -->
   Commit the fix and its check, then run
   `node scripts/fix-proof.ts --fix <that commit> -- <the check>` from the

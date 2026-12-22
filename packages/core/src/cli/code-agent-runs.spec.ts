@@ -17,6 +17,7 @@ import {
 import {
   appendCodeAgentTranscriptEvent,
   addCodeAgentCommandToAllowlist,
+  codeAgentCommandAllowlistPath,
   codeAgentRunArtifactsDir,
   codeAgentRunTranscriptPath,
   createCodeAgentRunRecord,
@@ -491,6 +492,163 @@ describe("Code Agent run store durability", () => {
     );
   });
 });
+
+describe("unwritable run store", () => {
+  it.each(["EACCES", "EPERM", "EROFS"])(
+    "wraps a %s failure from a run record write and keeps the cause",
+    (code) => {
+      const root = useTempCodeAgentsHome();
+      const runsDir = path.join(root, "runs");
+      const cause = fsError(code, "mkdir", runsDir);
+      const mkdir = vi.spyOn(fs, "mkdirSync").mockImplementationOnce(() => {
+        throw cause;
+      });
+
+      const failure = catchError(() =>
+        createCodeAgentRunRecord({ goalId: "task", title: "x", cwd: "/repo" }),
+      );
+      mkdir.mockRestore();
+
+      expect(failure).toMatchObject({
+        name: "CodeAgentStoreUnwritableError",
+        code,
+        directory: runsDir,
+        envVar: "AGENT_NATIVE_CODE_AGENTS_HOME",
+      });
+      expect((failure as Error).cause).toBe(cause);
+      const { message } = failure as Error;
+      expect(message).toContain(runsDir);
+      expect(message).toContain(cause.message);
+      expect(message).toContain("AGENT_NATIVE_CODE_AGENTS_HOME");
+    },
+  );
+
+  it("wraps permission failures from transcript writes", () => {
+    const root = useTempCodeAgentsHome();
+    const directory = path.dirname(codeAgentRunTranscriptPath("task"));
+    const cause = fsError("EACCES", "mkdir", directory);
+    const mkdir = vi.spyOn(fs, "mkdirSync").mockImplementationOnce(() => {
+      throw cause;
+    });
+
+    const failure = catchError(() =>
+      appendCodeAgentTranscriptEvent({
+        runId: "task",
+        kind: "status",
+        message: "Denied",
+      }),
+    );
+    mkdir.mockRestore();
+
+    expect(failure).toMatchObject({
+      name: "CodeAgentStoreUnwritableError",
+      code: "EACCES",
+      directory,
+      envVar: "AGENT_NATIVE_CODE_AGENTS_HOME",
+    });
+    expect((failure as Error).cause).toBe(cause);
+  });
+
+  it("wraps permission failures from allowlist writes", () => {
+    const root = useTempCodeAgentsHome();
+    const directory = path.dirname(codeAgentCommandAllowlistPath());
+    const cause = fsError("EACCES", "mkdir", directory);
+    const mkdir = vi.spyOn(fs, "mkdirSync").mockImplementationOnce(() => {
+      throw cause;
+    });
+
+    const failure = catchError(() =>
+      addCodeAgentCommandToAllowlist("git status"),
+    );
+    mkdir.mockRestore();
+
+    expect(failure).toMatchObject({
+      name: "CodeAgentStoreUnwritableError",
+      code: "EACCES",
+      directory: root,
+      envVar: "AGENT_NATIVE_CODE_AGENTS_HOME",
+    });
+    expect((failure as Error).cause).toBe(cause);
+  });
+
+  it("does not misreport a non-Error throw as an unwritable store", () => {
+    useTempCodeAgentsHome();
+    for (const thrown of [null, undefined, "denied", 42]) {
+      const mkdir = vi.spyOn(fs, "mkdirSync").mockImplementationOnce(() => {
+        raise(thrown);
+      });
+      const failure = catchError(() =>
+        createCodeAgentRunRecord({ goalId: "task", title: "x", cwd: "/repo" }),
+      );
+      mkdir.mockRestore();
+      expect(failure).toBe(thrown);
+    }
+  });
+
+  it("wraps permission failures from run record updates too", () => {
+    const root = useTempCodeAgentsHome();
+    const run = createCodeAgentRunRecord({
+      goalId: "task",
+      title: "Update denied",
+      cwd: "/repo",
+    });
+    const cause = fsError("EACCES", "open", path.join(root, "runs", "x.lock"));
+    const mkdir = vi.spyOn(fs, "mkdirSync").mockImplementationOnce(() => {
+      throw cause;
+    });
+
+    const failure = catchError(() =>
+      updateCodeAgentRunRecord(run.id, { title: "Replacement" }),
+    );
+    mkdir.mockRestore();
+
+    expect(failure).toMatchObject({
+      name: "CodeAgentStoreUnwritableError",
+      code: "EACCES",
+      directory: path.join(root, "runs"),
+    });
+    expect((failure as Error).cause).toBe(cause);
+  });
+
+  it.each(["ENOENT", "ENOSPC"])(
+    "does not wrap an unrelated %s failure",
+    (code) => {
+      const root = useTempCodeAgentsHome();
+      const original = fsError(code, "mkdir", path.join(root, "runs"));
+      const mkdir = vi.spyOn(fs, "mkdirSync").mockImplementationOnce(() => {
+        throw original;
+      });
+
+      const failure = catchError(() =>
+        createCodeAgentRunRecord({ goalId: "task", title: "x", cwd: "/repo" }),
+      );
+      mkdir.mockRestore();
+
+      expect(failure).toBe(original);
+    },
+  );
+});
+
+function fsError(code: string, syscall: string, filePath: string): Error {
+  return Object.assign(new Error(`${code}: ${syscall} '${filePath}'`), {
+    code,
+    syscall,
+    path: filePath,
+  });
+}
+
+function raise(value: unknown): never {
+  throw value;
+}
+
+function catchError(action: () => unknown): unknown {
+  try {
+    action();
+  } catch (error) {
+    return error;
+  }
+  throw new Error("Expected the action to throw.");
+}
 
 function useTempCodeAgentsHome(): string {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "code-agent-runs-"));

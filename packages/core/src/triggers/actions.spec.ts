@@ -9,6 +9,7 @@ const mocks = vi.hoisted(() => ({
   getUserSetting: vi.fn(),
   listAccessibleAutomationDefinitions: vi.fn(),
   queueAutomationRunNow: vi.fn(),
+  authorizeAutomationRunNow: vi.fn(),
   refreshEventSubscriptions: vi.fn(),
   updateAutomation: vi.fn(),
 }));
@@ -22,6 +23,7 @@ vi.mock("../automations/service.js", () => ({
 }));
 vi.mock("../jobs/run-now.js", () => ({
   queueAutomationRunNow: mocks.queueAutomationRunNow,
+  authorizeAutomationRunNow: mocks.authorizeAutomationRunNow,
 }));
 vi.mock("../settings/user-settings.js", async (importOriginal) => ({
   ...(await importOriginal<typeof import("../settings/user-settings.js")>()),
@@ -123,6 +125,7 @@ function tool() {
 }
 
 describe("manage-automations tool", () => {
+  afterEach(() => vi.unstubAllEnvs());
   beforeEach(() => {
     vi.clearAllMocks();
     mocks.getUserSetting.mockResolvedValue(null);
@@ -161,6 +164,58 @@ describe("manage-automations tool", () => {
       userEmail: owner,
       orgId: "org-1",
     });
+  });
+
+  it("returns a record link in the creation result and its chat card", async () => {
+    vi.stubEnv("APP_BASE_PATH", "/workspace");
+    vi.stubEnv("VITE_APP_BASE_PATH", "");
+    try {
+      const entry = tool();
+      const args = {
+        action: "define",
+        name: "digest",
+        trigger_type: "manual",
+        body: "Build it.",
+      };
+      const result = await entry.run(args);
+      expect(JSON.parse(result)).not.toHaveProperty("urlPath");
+      expect(JSON.parse(result)).not.toHaveProperty("replyGuidance");
+      expect(JSON.parse(result)).toMatchObject({
+        resourceId: "resource-1",
+        change: {
+          verb: "created",
+          title: "digest",
+          url: "/settings/automations?automationId=resource-1",
+        },
+      });
+      expect(entry.chatUI?.when?.(args, result)).toBe(true);
+      expect(entry.chatUI?.projectResult?.(args, result)).toMatchObject({
+        change: { url: "/settings/automations?automationId=resource-1" },
+      });
+    } finally {
+      vi.unstubAllEnvs();
+    }
+  });
+
+  it("encodes the automation id as a query value", async () => {
+    mocks.defineAutomation.mockResolvedValueOnce({
+      ...definition,
+      resourceId: "id&next=//evil.example/path",
+    });
+    const result = JSON.parse(
+      await tool().run({
+        action: "define",
+        name: "digest",
+        trigger_type: "manual",
+        body: "Build it.",
+      }),
+    );
+    const url = new URL(result.change.url, "https://app.example");
+    expect(url.origin).toBe("https://app.example");
+    expect(url.searchParams.get("automationId")).toBe(
+      "id&next=//evil.example/path",
+    );
+    expect(url.searchParams.has("next")).toBe(false);
   });
 
   it("forwards complete sharing and external acknowledgement on define/update", async () => {
@@ -628,5 +683,109 @@ describe("MCP automation approval", () => {
       expect.objectContaining({ caller: "mcp" }),
       expect.not.objectContaining({ mcpManaged: false }),
     );
+  });
+});
+
+it("serves manage-automations to outside agents unlisted, through tool search", () => {
+  expect(tool().mcpTool).toBe("search");
+});
+
+describe("manage-automations approval for paired-computer targets", () => {
+  const frontend = { caller: "frontend", userEmail: owner } as ActionRunContext;
+  const gate = async (
+    args: Record<string, unknown>,
+    ctx: ActionRunContext = frontend,
+  ) => {
+    const needsApproval = tool().needsApproval;
+    if (typeof needsApproval !== "function") throw new Error("no gate");
+    return needsApproval(args, ctx);
+  };
+
+  beforeEach(() => {
+    mocks.authorizeAutomationRunNow.mockReset();
+  });
+
+  it("asks when define or update sets a host, engine or workspace", async () => {
+    for (const field of [
+      "execution_host_id",
+      "execution_engine",
+      "execution_cwd",
+    ]) {
+      expect(await gate({ action: "define", [field]: "x" })).toBe(true);
+      expect(await gate({ action: "update", [field]: "x" })).toBe(true);
+    }
+  });
+
+  it("does not ask for define or update without an execution target", async () => {
+    expect(await gate({ action: "define", name: "digest" })).toBe(false);
+    mocks.authorizeAutomationRunNow.mockResolvedValueOnce({
+      resource: { content: "---\nschedule: ''\n---\n\nGo." },
+    });
+    expect(
+      await gate({ action: "update", name: "digest", execution_host_id: null }),
+    ).toBe(false);
+    expect(await gate({ action: "list" })).toBe(false);
+  });
+
+  it("asks for run-now only when the automation has a host", async () => {
+    mocks.authorizeAutomationRunNow.mockResolvedValueOnce({
+      resource: {
+        content: "---\nschedule: ''\nexecutionHostId: host-1\n---\n\nGo.",
+      },
+    });
+    expect(await gate({ action: "run-now", resource_id: "r1" })).toBe(true);
+    mocks.authorizeAutomationRunNow.mockResolvedValueOnce({
+      resource: { content: "---\nschedule: ''\n---\n\nGo." },
+    });
+    expect(await gate({ action: "run-now", resource_id: "r1" })).toBe(false);
+  });
+
+  it("asks for run-now when the target cannot be read", async () => {
+    mocks.authorizeAutomationRunNow.mockRejectedValueOnce(new Error("boom"));
+    expect(await gate({ action: "run-now", resource_id: "r1" })).toBe(true);
+  });
+
+  it("asks for update of a host-bound automation even without host fields", async () => {
+    mocks.authorizeAutomationRunNow.mockResolvedValueOnce({
+      resource: {
+        content: "---\nschedule: ''\nexecutionHostId: host-1\n---\n\nGo.",
+      },
+    });
+    expect(
+      await gate({ action: "update", resource_id: "r1", instructions: "New." }),
+    ).toBe(true);
+  });
+
+  it("does not ask for update of a non-host automation with only instructions", async () => {
+    mocks.authorizeAutomationRunNow.mockResolvedValueOnce({
+      resource: { content: "---\nschedule: ''\n---\n\nGo." },
+    });
+    expect(
+      await gate({ action: "update", resource_id: "r1", instructions: "New." }),
+    ).toBe(false);
+  });
+
+  it("looks up an update target by name, not path", async () => {
+    mocks.authorizeAutomationRunNow.mockResolvedValueOnce({
+      resource: { content: "---\nschedule: ''\n---\n\nGo." },
+    });
+    await gate({
+      action: "update",
+      name: "nightly",
+      path: "jobs/other.md",
+      instructions: "New.",
+    });
+    expect(mocks.authorizeAutomationRunNow).toHaveBeenLastCalledWith(
+      expect.objectContaining({ name: "nightly" }),
+    );
+    expect(mocks.authorizeAutomationRunNow).toHaveBeenLastCalledWith(
+      expect.not.objectContaining({ path: expect.anything() }),
+    );
+  });
+
+  it("keeps asking outside callers and disables persistent approval", async () => {
+    expect(await gate({ action: "delete" }, { caller: "mcp" })).toBe(true);
+    expect(await gate({ action: "list" }, { caller: "mcp" })).toBe(false);
+    expect(tool().allowPersistentApproval).toBe(false);
   });
 });

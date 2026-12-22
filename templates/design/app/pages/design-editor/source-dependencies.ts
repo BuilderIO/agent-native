@@ -21,17 +21,18 @@ export function createSourceDependencyIndex(
   };
 }
 
-function sourceReferences(content: string): string[] {
+export function sourceReferences(content: string): string[] {
   const references: string[] = [];
   const html =
-    /<(?:link|script|img|source|use)\b[^>]*?\b(?:href|src)\s*=\s*(["'])(.*?)\1/gi;
+    /<(?:link|script|img|source|use)\b[^>]*?\b(?:href|src)\s*=\s*(?:"(?<double>[^"\n\r\u2028\u2029]*)"|'(?<single>[^'\n\r\u2028\u2029]*)')/gi;
   const imports =
     /(?:\bfrom\s*|\bimport\s*(?:\(\s*)?|@import\s*(?:url\(\s*)?)(["'])(.*?)\1/g;
-  for (const pattern of [html, imports]) {
-    for (const match of content.matchAll(pattern)) {
-      const value = match.slice(2, 3).shift();
-      if (value !== undefined) references.push(value);
-    }
+  for (const match of content.matchAll(html)) {
+    references.push(match.groups?.double ?? match.groups?.single ?? "");
+  }
+  for (const match of content.matchAll(imports)) {
+    const value = match.slice(2, 3).shift();
+    if (value !== undefined) references.push(value);
   }
   return references;
 }

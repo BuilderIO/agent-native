@@ -16,6 +16,10 @@ export async function loader({ request }: LoaderFunctionArgs) {
   };
 }
 
+export function clientLoader() {
+  return { threadPreview: null };
+}
+
 export function meta({
   data,
 }: {

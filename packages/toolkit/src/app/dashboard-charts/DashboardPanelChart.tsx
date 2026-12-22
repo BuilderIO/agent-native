@@ -2,15 +2,22 @@ import { useT } from "@agent-native/core/client/i18n";
 import { useMemo, type ReactNode } from "react";
 
 import {
+  isStackedConfig,
   limitChartRows,
   planPanelRender,
   resolveSeriesColors,
 } from "../../dashboard/panel-render-contract.js";
-import type {
-  ChartType,
-  SqlPanel,
+import {
+  isExtendedChartType,
+  type ChartType,
+  type SqlPanel,
 } from "../../dashboard/sql-dashboard-types.js";
 import { DashboardPanelDescription } from "./DashboardPanelDescription.js";
+import {
+  ExtendedChartRenderer,
+  HorizontalBarRenderer,
+  SkippedRowsNote,
+} from "./extended-chart-renderers.js";
 import {
   BarRenderer,
   CalloutRenderer,
@@ -166,14 +173,46 @@ export function DashboardPanelChart({
         </p>
       </div>
     );
-    // A funnel or heatmap with rows that draws nothing keeps the warning that
-    // says why; a result with no rows to plot is a bare "No data".
-    return plan.rows.length === 0 ? noData : withConfigWarning(noData);
+    // A funnel, heatmap or reshaped chart with rows that draws nothing keeps
+    // the warning that says why; a result with no rows to plot is a bare
+    // "No data".
+    return plan.rows.length === 0
+      ? noData
+      : withConfigWarning(
+          <>
+            {noData}
+            <SkippedRowsNote skipped={plan.extended?.skipped ?? []} />
+          </>,
+        );
+  }
+
+  if (isExtendedChartType(chartType)) {
+    return withConfigWarning(
+      withPointLimit(
+        <ExtendedChartRenderer
+          chartType={chartType}
+          rows={chartRows}
+          xKey={xKey}
+          yKeys={yKeys}
+          extended={plan.extended}
+          colors={colors}
+          seriesColors={seriesColors}
+          panel={panel}
+          onDatumClick={onDatumClick}
+        />,
+      ),
+    );
   }
 
   switch (chartType) {
     case "metric":
-      return withConfigWarning(<MetricRenderer rows={rows} panel={panel} />);
+      return withConfigWarning(
+        <MetricRenderer
+          rows={rows}
+          panel={panel}
+          onDatumClick={onDatumClick}
+        />,
+      );
     case "table":
       return withConfigWarning(<TableRenderer rows={rows} panel={panel} />);
     case "pie":
@@ -190,6 +229,22 @@ export function DashboardPanelChart({
         ),
       );
     case "bar":
+      if (panel.config?.orientation === "horizontal") {
+        return withConfigWarning(
+          withPointLimit(
+            <HorizontalBarRenderer
+              rows={chartRows}
+              xKey={xKey}
+              yKeys={yKeys}
+              colors={seriesColors}
+              yFormatter={yFormatter}
+              stacked={isStackedConfig(panel.config, chartType)}
+              panel={panel}
+              onDatumClick={onDatumClick}
+            />,
+          ),
+        );
+      }
       return withConfigWarning(
         withPointLimit(
           <BarRenderer
@@ -198,7 +253,7 @@ export function DashboardPanelChart({
             yKeys={yKeys}
             colors={seriesColors}
             yFormatter={yFormatter}
-            stacked={panel.config?.stacked === true}
+            stacked={isStackedConfig(panel.config, chartType)}
             panel={panel}
             onDatumClick={onDatumClick}
           />,
@@ -214,6 +269,7 @@ export function DashboardPanelChart({
             colors={seriesColors}
             yFormatter={yFormatter}
             barKeys={panel.config?.barKeys ?? []}
+            stacked={panel.config?.stacked === true}
             panel={panel}
             onDatumClick={onDatumClick}
           />,
@@ -257,7 +313,7 @@ export function DashboardPanelChart({
             colors={seriesColors}
             yFormatter={yFormatter}
             chartType={chartType}
-            stacked={panel.config?.stacked === true}
+            stacked={isStackedConfig(panel.config, chartType)}
             panel={panel}
             onDatumClick={onDatumClick}
             todayKey={asOfDate ? sqlChartLocalDateKey(asOfDate) : undefined}

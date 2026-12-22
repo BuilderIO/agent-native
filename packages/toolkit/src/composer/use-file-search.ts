@@ -4,7 +4,7 @@ import { useComposerRuntimeAdapters } from "./runtime-adapters.js";
 import type { FileResult } from "./types.js";
 
 export function useFileSearch(query: string, enabled: boolean) {
-  const { resolvePath = (path) => path } = useComposerRuntimeAdapters();
+  const { resolvePath } = useComposerRuntimeAdapters();
   const [files, setFiles] = useState<FileResult[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const requestIdRef = useRef(0);

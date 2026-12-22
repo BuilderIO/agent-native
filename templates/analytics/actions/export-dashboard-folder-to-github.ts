@@ -1,4 +1,4 @@
-import { defineAction } from "@agent-native/core/action";
+import { defineAction, isOutsideAgentCall } from "@agent-native/core/action";
 import { z } from "zod";
 
 import {
@@ -21,6 +21,8 @@ export default defineAction({
     folderId: z.string().min(1).describe("Dashboard folder ID"),
   }),
   http: { method: "POST" },
+  mcpTool: "search",
+  needsApproval: (_args, ctx) => isOutsideAgentCall(ctx),
   run: async ({ folderId }) =>
     exportFolderSync(folderId, syncCallerFromRequest()),
 });

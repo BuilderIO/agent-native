@@ -259,7 +259,7 @@ describe("AgentSuggestionBar overflow", () => {
     const styles = readFileSync(
       path.resolve(
         path.dirname(fileURLToPath(import.meta.url)),
-        "../app/agentkit/react/styles.css",
+        "../app/agentkit/react/chat.css",
       ),
       "utf8",
     ).replace(/\r\n/g, "\n");

@@ -1,5 +1,5 @@
 import { injectDocumentMarkup } from "@agent-native/core/shared";
-import { sourceContentHash } from "@shared/source-workspace";
+import { uncachedSourceContentHash } from "@shared/source-workspace";
 
 import { attachNativePreviewViewportPublisher } from "../bridge/native-preview-viewport-transport";
 import { installNativeWorkerBroker } from "../bridge/native-worker-broker";
@@ -53,12 +53,20 @@ export function prepareNativePreviewSurface({
   initialPixelRatio?: number;
   animationEpochMs?: number;
 }): NativePreviewSurfaceDocument {
-  const revision = sourceContentHash(html);
-  let runtimeHtml = injectDocumentMarkup(
-    withNativeShaderRuntime(html, alwaysRuntime),
-    `<meta data-agent-native-preview-revision="${revision}">`,
-    { target: "head" },
-  );
+  const revision = uncachedSourceContentHash(html);
+  const marker = `<meta data-agent-native-preview-revision="${revision}">`;
+  const markedHead = injectDocumentMarkup(html, marker, {
+    target: "head",
+    onlyIfTargetExists: true,
+  });
+  let runtimeHtml =
+    markedHead !== html
+      ? withNativeShaderRuntime(markedHead, alwaysRuntime)
+      : injectDocumentMarkup(
+          withNativeShaderRuntime(html, alwaysRuntime),
+          marker,
+          { target: "head" },
+        );
   const runtimeAttributes: string[] = [];
   if (initialPixelRatio !== undefined) {
     if (!Number.isFinite(initialPixelRatio) || initialPixelRatio <= 0)
@@ -114,20 +122,36 @@ export function prepareNativePreviewSurface({
   return { html: publicAsset.html, profile, publicAsset, publicWorker };
 }
 
+type NativePreviewSurfaceConnection =
+  | NativePreviewSurfaceDocument
+  | NativePreviewSurfaceProfile
+  | null;
+
+export function nativePreviewSurfaceConnection(
+  prepared: NativePreviewSurfaceDocument | null,
+): NativePreviewSurfaceConnection {
+  if (prepared?.publicWorker || prepared?.publicAsset?.urls.length)
+    return prepared;
+  return prepared?.profile ?? null;
+}
+
 export function connectNativePreviewSurface(
   frame: HTMLIFrameElement,
-  prepared: NativePreviewSurfaceDocument | null,
+  connection: NativePreviewSurfaceConnection,
 ): () => void {
+  const prepared = typeof connection === "string" ? null : connection;
+  const profile =
+    typeof connection === "string" ? connection : prepared?.profile;
   const host = frame.ownerDocument.defaultView;
   if (host) installNativeWorkerBroker(host);
   const cleanups = [attachNativePreviewViewportPublisher(frame)];
   const sendProfile = () => {
-    if (!prepared) return;
+    if (!profile) return;
     frame.contentWindow?.postMessage(
       {
         type: "native-shader-overview-preview-mode",
         schemaVersion: 1,
-        compact: prepared.profile === "thumbnail",
+        compact: profile === "thumbnail",
       },
       "*",
     );

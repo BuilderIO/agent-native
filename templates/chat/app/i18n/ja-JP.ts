@@ -2,6 +2,7 @@ const messages = {
   composerSources: {
     reference: "会話を参照…",
     group: "会話",
+    people: "メンバー",
     authentication: "参照を追加するにはログインしてください。",
     invalid: "送信する前に有効な参照を選択してください。",
     unavailable:

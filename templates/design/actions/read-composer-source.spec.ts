@@ -178,11 +178,12 @@ describe("Design composer references", () => {
     mocks.snapshot.mockResolvedValue({
       title: "Example",
       updatedAt: "2026-09-25",
-      files: Array.from({ length: 5 }, (_, i) => ({
+      files: Array.from({ length: 4 }, (_, i) => ({
         id: `f${i}`,
         filename: `screen-${i}.html`,
         content: "x".repeat(5000),
       })),
+      totalFileCount: 5,
     });
     const result = await action.run(input);
     expect(mocks.snapshot).toHaveBeenCalledWith(
