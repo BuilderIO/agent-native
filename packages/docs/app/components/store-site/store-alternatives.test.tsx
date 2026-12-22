@@ -583,7 +583,8 @@ it.each(["capcut", "google-photos"])(
     const heroSrc =
       slug === "capcut"
         ? "/store-preview/mods/filmcraft-zoom-clicks.webp"
-        : page.shot.src;
+        : // oracle-change: The opening picture now shows the same screen as Immich's own section.
+          alternativesGuide(slug)?.apps.immich.slides?.[0].src;
     const hero = html.indexOf('src="' + heroSrc);
     expect(firstAction).toBeLessThan(hero);
     expect(hero).toBeLessThan(table);
