@@ -1478,23 +1478,28 @@ describe("chat thread store", () => {
     expect(row!.title).toBe("My renamed thread");
   });
 
+  function storedThread(): ChatThreadRow {
+    if (!row) throw new Error("Expected a stored thread");
+    return row;
+  }
+
   it("does not reorder a thread when saving an unchanged snapshot", async () => {
     const repository = {
       headId: userMessage.id,
       messages: [{ message: userMessage, parentId: null }],
     };
-    row!.thread_data = JSON.stringify(repository);
-    const updatedAt = row!.updated_at;
+    storedThread().thread_data = JSON.stringify(repository);
+    const updatedAt = storedThread().updated_at;
 
     await updateThreadData(
       "thread-1",
       JSON.stringify(repository),
-      row!.title,
-      row!.preview,
-      row!.message_count,
+      storedThread().title,
+      storedThread().preview,
+      storedThread().message_count,
     );
 
-    expect(row!.updated_at).toBe(updatedAt);
+    expect(storedThread().updated_at).toBe(updatedAt);
     expect(
       executeMock.mock.calls.some(([query]) =>
         /UPDATE chat_threads SET thread_data/i.test(
@@ -1510,15 +1515,16 @@ describe("chat thread store", () => {
       headId: userMessage.id,
       messages: [{ message: userMessage, parentId: null }],
     };
-    row!.thread_data = JSON.stringify(repository);
-    row!.updated_at = 100;
-    const execute = executeMock.getMockImplementation()!;
+    storedThread().thread_data = JSON.stringify(repository);
+    storedThread().updated_at = 100;
+    const execute = executeMock.getMockImplementation();
+    if (!execute) throw new Error("Expected a database executor");
     let raced = false;
-    executeMock.mockImplementation(async (query: any) => {
+    executeMock.mockImplementation(async (query: { sql: string }) => {
       if (!raced && /SELECT 1 FROM chat_threads/.test(query.sql)) {
         raced = true;
         row = {
-          ...row!,
+          ...storedThread(),
           thread_data: JSON.stringify({
             ...repository,
             concurrentMetadata: true,
@@ -1531,21 +1537,21 @@ describe("chat thread store", () => {
     await updateThreadData(
       "thread-1",
       JSON.stringify(repository),
-      row!.title,
-      row!.preview,
-      row!.message_count,
+      storedThread().title,
+      storedThread().preview,
+      storedThread().message_count,
     );
 
-    expect(JSON.parse(row!.thread_data)).toMatchObject({
+    expect(JSON.parse(storedThread().thread_data)).toMatchObject({
       concurrentMetadata: true,
     });
-    expect(row!.updated_at).toBe(100);
+    expect(storedThread().updated_at).toBe(100);
   });
 
   it("keeps thread metadata updates out of conversation ordering", async () => {
     const repository = { messages: [{ message: userMessage, parentId: null }] };
-    row!.thread_data = JSON.stringify(repository);
-    row!.updated_at = 100;
+    storedThread().thread_data = JSON.stringify(repository);
+    storedThread().updated_at = 100;
 
     await updateThreadData(
       "thread-1",
@@ -1555,10 +1561,10 @@ describe("chat thread store", () => {
       1,
     );
 
-    expect(row!.thread_data).toContain('"engineMeta"');
-    expect(row!.title).toBe("Updated title");
-    expect(row!.preview).toBe("Updated preview");
-    expect(row!.updated_at).toBe(100);
+    expect(storedThread().thread_data).toContain('"engineMeta"');
+    expect(storedThread().title).toBe("Updated title");
+    expect(storedThread().preview).toBe("Updated preview");
+    expect(storedThread().updated_at).toBe(100);
   });
 
   it.each([
@@ -1639,28 +1645,28 @@ describe("chat thread store", () => {
   ])(
     "advances conversation ordering when %s changes",
     async (_, current, incoming) => {
-      row!.thread_data = JSON.stringify(current);
-      row!.updated_at = 100;
+      storedThread().thread_data = JSON.stringify(current);
+      storedThread().updated_at = 100;
 
       await updateThreadData(
         "thread-1",
         JSON.stringify(incoming),
-        row!.title,
-        row!.preview,
-        row!.message_count,
+        storedThread().title,
+        storedThread().preview,
+        storedThread().message_count,
       );
 
-      expect(row!.updated_at).toBeGreaterThan(100);
+      expect(storedThread().updated_at).toBeGreaterThan(100);
     },
   );
 
   it("remerges a concurrent metadata-only save without changing ordering", async () => {
     const current = { messages: [{ message: userMessage, parentId: null }] };
-    row!.thread_data = JSON.stringify(current);
-    row!.updated_at = 100;
+    storedThread().thread_data = JSON.stringify(current);
+    storedThread().updated_at = 100;
     conflictOnce = () => {
       row = {
-        ...row!,
+        ...storedThread(),
         thread_data: JSON.stringify({ ...current, concurrentMetadata: true }),
       };
     };
@@ -1668,16 +1674,16 @@ describe("chat thread store", () => {
     await updateThreadData(
       "thread-1",
       JSON.stringify({ ...current, clientMetadata: true }),
-      row!.title,
-      row!.preview,
-      row!.message_count,
+      storedThread().title,
+      storedThread().preview,
+      storedThread().message_count,
     );
 
-    expect(JSON.parse(row!.thread_data)).toMatchObject({
+    expect(JSON.parse(storedThread().thread_data)).toMatchObject({
       concurrentMetadata: true,
       clientMetadata: true,
     });
-    expect(row!.updated_at).toBe(100);
+    expect(storedThread().updated_at).toBe(100);
   });
 
   it("runs update hooks for unchanged conversation data", async () => {
@@ -1685,23 +1691,23 @@ describe("chat thread store", () => {
       headId: userMessage.id,
       messages: [{ message: userMessage, parentId: null }],
     };
-    row!.thread_data = JSON.stringify(repository);
-    row!.updated_at = 100;
+    storedThread().thread_data = JSON.stringify(repository);
+    storedThread().updated_at = 100;
     const beforeUpdate = vi.fn(async () => true);
     const afterUpdate = vi.fn(async () => {});
 
     await updateThreadData(
       "thread-1",
       JSON.stringify(repository),
-      row!.title,
-      row!.preview,
-      row!.message_count,
+      storedThread().title,
+      storedThread().preview,
+      storedThread().message_count,
       { beforeUpdate, afterUpdate },
     );
 
     expect(beforeUpdate).toHaveBeenCalledOnce();
     expect(afterUpdate).toHaveBeenCalledOnce();
-    expect(row!.updated_at).toBe(100);
+    expect(storedThread().updated_at).toBe(100);
   });
 
   it("reports when the thread disappeared before a save", async () => {
@@ -1788,7 +1794,7 @@ describe("chat thread store", () => {
         operation: "upsert",
       },
     ]);
-    expect(row!.updated_at).toBe(2);
+    expect(storedThread().updated_at).toBe(2);
   });
 
   it("counts AgentKit-only messages when saving thread history", async () => {

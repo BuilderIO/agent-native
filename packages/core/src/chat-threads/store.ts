@@ -1636,7 +1636,8 @@ async function getThreadRecord(
 }
 
 export async function getThread(id: string): Promise<ChatThread | null> {
-  return (await getThreadRecord(id))?.thread ?? null;
+  const record = await getThreadRecord(id);
+  return record === null ? null : record.thread;
 }
 
 /**
@@ -2895,11 +2896,9 @@ export async function updateThreadData(
         if (currentUnchanged.rows.length > 0) return true;
         lastConflict = true;
       } else {
-        let beforeUpdateRejected = false;
         const write = async (tx: DbExec) => {
           if (options.beforeUpdate && !(await options.beforeUpdate(tx))) {
-            beforeUpdateRejected = true;
-            return { rows: [], rowsAffected: 0 };
+            return null;
           }
           const result = await tx.execute({
             sql: `UPDATE chat_threads SET thread_data = ?, title = ?, preview = ?, message_count = COALESCE(?, message_count), updated_at = ? WHERE id = ? AND updated_at = ? AND LOWER(owner_email) = LOWER(?) AND thread_data = ? AND title = ? AND preview = ? AND message_count = ?`,
@@ -2937,7 +2936,7 @@ export async function updateThreadData(
                   })()
               : await withFencedExecutionWrite(write, { threadId: id });
 
-        if (beforeUpdateRejected) return false;
+        if (result === null) return false;
 
         if (result.rowsAffected > 0) {
           for (const conflict of annotationConflicts) {
