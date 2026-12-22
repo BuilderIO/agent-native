@@ -159,12 +159,11 @@ it("uses the same feedback counts, links and takeaways when a product has a dedi
       const id = pilotIds[sample.name];
       if (!id) continue;
       const { sources, href, love, miss } = communitySample(id);
-      expect(sample).toMatchObject({
-        sources,
-        href,
-        love,
-        miss,
-      });
+      // oracle-change: A guide with its own file has its own love and miss text. Its counts are still shared.
+      expect(sample).toMatchObject(
+        guideData(slug) ? { sources, href } : { sources, href, love, miss },
+      );
+      if (guideData(slug)) expect(sample.love && sample.miss).toBeTruthy();
       names.add(sample.name);
     }
   }

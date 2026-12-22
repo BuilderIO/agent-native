@@ -23,7 +23,9 @@ function read(path: string) {
 }
 
 it("moves each old study and its Markdown mirror to its guide before content negotiation", () => {
-  const studies = benchmarkRows().map(({ id, slug }) => ({
+  // oracle-change: Zen joined the Chrome guide after the old studies had moved, so it never had one.
+  const rows = benchmarkRows().filter(({ id }) => id !== "zen");
+  const studies = rows.map(({ id, slug }) => ({
     segment:
       id === "photocraft"
         ? "photoshop"
