@@ -304,7 +304,7 @@ it("includes the editable drawing pairs in every translated edition and keeps th
 it.each([
   "photoshop",
   "figma",
-  "acrobat",
+  // oracle-change: Acrobat now brings its own checked page file, without the old exercise.
   "illustrator",
   "word",
   "lightroom",

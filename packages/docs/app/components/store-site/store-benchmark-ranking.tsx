@@ -28,6 +28,8 @@ const text = {
   cli: "Scripted CLI speed",
   overall: "Overall",
   leaderboard: "Rankings",
+  order:
+    "Apps with an overall grade come first. The rest are in order of performance, then by name.",
   original: "Compared with",
   app: "App",
 };
@@ -69,7 +71,10 @@ export function Ranking({
   const sorted = rows
     .map((row) => fitScore(row, weights))
     .sort(
-      (a, b) => (b.score ?? -1) - (a.score ?? -1) || (a.app < b.app ? -1 : 1),
+      (a, b) =>
+        (b.score ?? -1) - (a.score ?? -1) ||
+        (b.performance ?? -1) - (a.performance ?? -1) ||
+        (a.app < b.app ? -1 : 1),
     );
   const items = sorted.map((r) => {
     const icon = storeApps.find((app) => app.id === r.id);
@@ -190,6 +195,9 @@ export function Ranking({
         <h2 className="m-0 text-2xl font-medium tracking-tight">
           {text.leaderboard}
         </h2>
+        {items.some((r) => r.score === null) && (
+          <p className={fine + " mt-2 mb-0 leading-relaxed"}>{text.order}</p>
+        )}
         <div className="mt-5 grid grid-cols-[1fr_1fr_6rem] items-center gap-2 text-sm lg:grid-cols-[1.45fr_1.3fr_6rem_repeat(5,1fr)]">
           {[text.app, text.original, text.overall, ...text.fields].map(
             (field, i) => (
