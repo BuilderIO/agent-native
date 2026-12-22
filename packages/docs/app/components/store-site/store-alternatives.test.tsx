@@ -314,8 +314,7 @@ it("includes the editable drawing pairs in every language and keeps the PDF test
 it.each([
   "photoshop",
   "figma",
-  // oracle-change: Acrobat, Word and Lightroom now bring their own checked page files, without the old exercise.
-  "illustrator",
+  // oracle-change: Acrobat, Word, Lightroom and Illustrator now bring their own checked page files, without the old exercise.
   "tldraw",
 ])(
   "puts the decision and sources before the %s exercise on both surfaces",
