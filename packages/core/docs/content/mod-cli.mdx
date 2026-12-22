@@ -1,29 +1,13 @@
 ---
-title: "Mod apps with your agent"
-description: "Install the an-mod skill to download an open-source app, apply a mod and run your own copy. Use the CLI directly for scripts and custom checkouts."
+title: "Mod CLI"
+description: "Use the command line to download an open-source app, apply a mod and run your own copy."
 ---
 
-# Mod apps with your agent
+# Mod CLI
 
-## Install the skills {#skills}
+The [skills](/docs/skills/) run this CLI for you. Use it directly in scripts or when you want to run each step yourself.
 
-Run this once in your project and choose your coding agent.
-
-```bash
-npx an-mod skills install
-```
-
-In your agent, ask for a personal copy of T3 Code with pinned chats that stay in place.
-
-```text
-/an-mod t3-code simple-sidebar
-```
-
-For OpenCode, try `/an-mod opencode opencode-diff-bookmarks` to pin files and hunks in the review panel. If your agent uses natural language, ask it to use the `an-mod` skill with the same two IDs.
-
-Your agent checks the source and tools, downloads a pinned checkout, applies the mod on a separate Git branch and launches the result. It can help resolve conflicts and check the feature. The first run installs dependencies and runs upstream code. Choose apps you trust.
-
-## Run the CLI directly {#setup}
+## Set up the CLI {#setup}
 
 Use Node.js 22.18 or later and Git with your author name and email configured. Each app has its own requirements. This T3 Code revision uses Node.js 26.14.0 and pnpm 12.26.0. OpenCode uses Bun 1.4.4.
 
@@ -46,14 +30,5 @@ npx an-mod open excalidraw
 ```
 
 Copy two rows of cells, paste them onto the canvas and choose **Table**. Edit a cell to check that the table works.
-
-## Other skills
-
-| Try in chat                                                        | What the agent does                                                                                       |
-| ------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------- |
-| [`/an-install excalidraw`](/docs/mod-cli-install/)                 | Sets up an editable copy of Excalidraw and reports its path.                                              |
-| [`/an-mod-search paste table`](/docs/mod-cli-stack/)               | Finds Paste table and checks whether it includes a source patch.                                          |
-| [`/an-mod-add excalidraw-paste-table`](/docs/mod-cli-stack/#stack) | Applies the patch on a separate branch and shows you the diff.                                            |
-| [`/an-mod-publish my-mod`](/docs/mod-cli-publish/)                 | Packages your changes as `my-mod` and previews the destination. A push requires your explicit permission. |
 
 The [CLI reference](/docs/mod-cli-reference/) lists the commands, flags and exit codes for scripts.

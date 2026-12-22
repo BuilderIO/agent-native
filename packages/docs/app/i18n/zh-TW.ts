@@ -643,7 +643,6 @@ const messages = {
     },
     storeName: "商店",
     discover: "探索",
-    appsAndMods: "應用程式和模組",
     openInApp: "在應用程式中開啟",
     openInAgentNative: "在 Agent-Native 中開啟",
     seeAllMods: "查看所有模組",
@@ -888,6 +887,7 @@ const messages = {
   },
   docs: {
     navigateAria: "瀏覽檔案",
+    pages: "頁面",
     onThisPage: "本頁面內容",
     copyMarkdown: "將文件複製為 Markdown",
     copiedMarkdown: "已複製 Markdown",
@@ -3349,7 +3349,10 @@ const messages = {
     },
   },
   nav: {
-    modCli: "模組 CLI 與技能",
+    mods: "模組",
+    cli: "CLI",
+    legacyApps: "舊版應用程式",
+    headlessApps: "無介面應用程式",
     modStart: "快速入門",
     modInstall: "複製並啟動應用程式",
     modStack: "尋找並疊加模組",

@@ -35,7 +35,7 @@ it("sends the server page with ways to Apps, Mods and the start section", () => 
       "/apps",
       "/apps/mods",
       "#start",
-      "/docs",
+      "/docs/getting-started",
       "/docs/deploy-an-app",
     ]),
   );

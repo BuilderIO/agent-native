@@ -2,8 +2,8 @@ import { useLocale, useT } from "@agent-native/core/client/i18n";
 import { useMemo } from "react";
 import { Link, useLocation } from "react-router";
 
-import { comparableDocsPath } from "./docs-locale";
-import { getDocsNavItems } from "./docsNavItems";
+import { flattenDocsNavItems, getDocsNavSections } from "./docsNavItems";
+import { getActiveDocsNavSection, isDocsNavItemActive } from "./docsNavState";
 
 function ArrowLeft() {
   return (
@@ -44,16 +44,16 @@ function ArrowRight() {
 }
 
 export default function DocsPrevNext() {
-  const location = useLocation();
+  const { pathname } = useLocation();
   const { locale } = useLocale();
   const t = useT();
-  const navItems = useMemo(() => getDocsNavItems(locale, t), [locale, t]);
-  const currentPath = location.pathname;
+  const sections = useMemo(() => getDocsNavSections(locale, t), [locale, t]);
+  const navItems = flattenDocsNavItems(
+    getActiveDocsNavSection(sections, pathname)?.items ?? [],
+  );
 
-  const norm = comparableDocsPath(currentPath.replace(/\/+$/, "") || "/");
-
-  const currentIndex = navItems.findIndex(
-    (item) => norm === comparableDocsPath(item.to),
+  const currentIndex = navItems.findIndex((item) =>
+    isDocsNavItemActive(item.to, pathname),
   );
 
   if (currentIndex === -1) return null;

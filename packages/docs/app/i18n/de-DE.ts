@@ -724,7 +724,6 @@ const deDE = {
     },
     storeName: "Store",
     discover: "Entdecken",
-    appsAndMods: "Apps und Mods",
     openInApp: "In der App öffnen",
     openInAgentNative: "In Agent-Native öffnen",
     seeAllMods: "Alle Mods ansehen",
@@ -991,6 +990,7 @@ const deDE = {
   },
   docs: {
     navigateAria: "Docs navigieren",
+    pages: "Seiten",
     onThisPage: "Auf dieser Seite",
     copyMarkdown: "Dokument als Markdown kopieren",
     copiedMarkdown: "Markdown kopiert",
@@ -3572,7 +3572,10 @@ const deDE = {
     },
   },
   nav: {
-    modCli: "Mod-CLI und Skills",
+    mods: "Mods",
+    cli: "CLI",
+    legacyApps: "Alte Apps",
+    headlessApps: "Apps ohne Oberfläche",
     modStart: "Schnellstart",
     modInstall: "Apps klonen und starten",
     modStack: "Mods finden und kombinieren",

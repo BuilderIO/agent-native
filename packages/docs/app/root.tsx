@@ -68,7 +68,6 @@ import {
   docsAlternateLinksForPath,
   docsMarkdownPathForPath,
 } from "./components/docs-seo";
-import { DocsSections } from "./components/store-site/desktop-guides";
 import { STORE_META } from "./components/store-site/store-meta";
 import {
   STORE_PREVIEW_INIT_SCRIPT,
@@ -153,7 +152,14 @@ export async function loader({ url }: LoaderFunctionArgs) {
     loadRootLocale(locale),
     STORE_SITE_ENABLED ? null : getGithubStarCount(),
   ]);
-  return { ...localeData, starCount, storeSeed: newStoreSeed() };
+  const path = sitePathForLocale(
+    url.pathname,
+    DEFAULT_DOCS_LOCALE,
+  ).toLowerCase();
+  const storeSeed = ["/", "/apps/", "/apps/mods/"].includes(path)
+    ? newStoreSeed()
+    : null;
+  return { ...localeData, starCount, storeSeed };
 }
 
 export async function clientLoader({
@@ -367,7 +373,6 @@ function DocsChrome({ children }: { children: React.ReactNode }) {
       )}
       <SnackbarProvider>
         <SiteHeader starCount={starCount} />
-        <DocsSections />
         {children}
         <Footer />
         <ConsentBanner privacyPolicyHref="/privacy" />
@@ -521,7 +526,7 @@ function ScrollManager() {
 
 export function Layout({ children }: { children: React.ReactNode }) {
   const localeData = useRootLocaleData();
-  const [storeSeed] = useState(localeData.storeSeed);
+  const [storeSeed] = useState(() => localeData.storeSeed ?? newStoreSeed());
   const matches = useMatches() as unknown as Array<{ loaderData: unknown }>;
   const hasDocBlocks = matches.some((match) => {
     if (!match.loaderData || typeof match.loaderData !== "object") return false;

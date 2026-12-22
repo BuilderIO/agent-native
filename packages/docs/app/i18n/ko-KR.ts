@@ -708,7 +708,6 @@ const koKR = {
     },
     storeName: "스토어",
     discover: "둘러보기",
-    appsAndMods: "앱과 모드",
     openInApp: "앱에서 열기",
     openInAgentNative: "Agent-Native에서 열기",
     seeAllMods: "모든 모드 보기",
@@ -955,6 +954,7 @@ const koKR = {
   },
   docs: {
     navigateAria: "문서 탐색",
+    pages: "페이지",
     onThisPage: "이 페이지",
     copyMarkdown: "문서를 Markdown으로 복사",
     copiedMarkdown: "Markdown 복사됨",
@@ -3480,7 +3480,10 @@ const koKR = {
     },
   },
   nav: {
-    modCli: "모드 CLI 및 스킬",
+    mods: "모드",
+    cli: "CLI",
+    legacyApps: "이전 앱",
+    headlessApps: "화면 없는 앱",
     modStart: "빠른 시작",
     modInstall: "앱 복제 및 실행",
     modStack: "모드 찾기 및 조합",

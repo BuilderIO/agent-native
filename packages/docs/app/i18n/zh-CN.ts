@@ -639,7 +639,6 @@ const zhCN = {
     },
     storeName: "商店",
     discover: "发现",
-    appsAndMods: "应用和模组",
     openInApp: "在应用中打开",
     openInAgentNative: "在 Agent-Native 中打开",
     seeAllMods: "查看所有模组",
@@ -884,6 +883,7 @@ const zhCN = {
   },
   docs: {
     navigateAria: "浏览文档",
+    pages: "页面",
     onThisPage: "本页内容",
     copyMarkdown: "将文档复制为 Markdown",
     copiedMarkdown: "已复制 Markdown",
@@ -3343,7 +3343,10 @@ const zhCN = {
     },
   },
   nav: {
-    modCli: "模组 CLI 和技能",
+    mods: "模组",
+    cli: "CLI",
+    legacyApps: "旧版应用",
+    headlessApps: "无界面应用",
     modStart: "快速入门",
     modInstall: "克隆并启动应用",
     modStack: "查找并叠加模组",

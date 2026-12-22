@@ -685,7 +685,6 @@ const hiIN = {
     },
     storeName: "स्टोर",
     discover: "खोजें",
-    appsAndMods: "ऐप और मॉड",
     openInApp: "ऐप में खोलें",
     openInAgentNative: "Agent-Native में खोलें",
     seeAllMods: "सभी मॉड देखें",
@@ -934,6 +933,7 @@ const hiIN = {
   },
   docs: {
     navigateAria: "दस्तावेज़ नेविगेट करें",
+    pages: "पेज",
     onThisPage: "इस पेज पर",
     copyMarkdown: "डॉक को Markdown के रूप में कॉपी करें",
     copiedMarkdown: "Markdown कॉपी हो गया",
@@ -3457,7 +3457,10 @@ const hiIN = {
     },
   },
   nav: {
-    modCli: "मॉड CLI और स्किल",
+    mods: "मॉड",
+    cli: "CLI",
+    legacyApps: "पुराने ऐप",
+    headlessApps: "बिना इंटरफ़ेस वाले ऐप",
     modStart: "त्वरित शुरुआत",
     modInstall: "ऐप क्लोन करें और चलाएँ",
     modStack: "मॉड खोजें और जोड़ें",

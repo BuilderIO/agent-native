@@ -8,7 +8,7 @@ import { useState } from "react";
 import { Link } from "react-router";
 
 import { GridInner, PageSection } from "../website-redesign/page-grid";
-import { benchmarkIndex, codingStudy } from "./benchmark-pages";
+import { benchmarkIndex } from "./benchmark-pages";
 import {
   alternativesGuide,
   inPageOrder,
@@ -24,7 +24,6 @@ import {
 } from "./store-alternatives-data";
 import type { RankingRows } from "./store-benchmark-ranking";
 import { editorChoice } from "./store-choices";
-import { CodingComparison } from "./store-coding-comparison";
 import { UserFeedback } from "./store-community";
 import { feedbackFor } from "./store-community-data";
 import { modGuide, guideTitle, type comparisonPage } from "./store-comparison";
@@ -43,7 +42,6 @@ import { development } from "./store-development";
 import { Development } from "./store-development-chart";
 import { DiagramTiming } from "./store-diagram-timing";
 import { DiagramTrial } from "./store-diagram-trial";
-import { EditorLabel } from "./store-editor-label";
 import { EditorPerformance } from "./store-editor-performance";
 import {
   BoardSamples,
@@ -1478,17 +1476,6 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
         </>
       )}
       {group && guide.slug === "miro" && <DiagramTiming />}
-      {page.locale === "en-US" && guide.path === codingStudy.path && (
-        <section
-          id={codingStudy.hash.slice(1)}
-          className="min-w-0 scroll-mt-32 space-y-4 border-t border-[var(--b-border-subtle)] pt-8"
-        >
-          <h2 className="m-0 text-2xl font-medium tracking-tight">
-            {codingStudy.title}
-          </h2>
-          <CodingComparison />
-        </section>
-      )}
       {page.locale !== "en-US" &&
         !group &&
         !page.choice &&
@@ -1554,15 +1541,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
           </div>
         </section>
       )}
-      {scoreGrid && (
-        <Development
-          names={
-            guide.path === codingStudy.path
-              ? [...new Set([...scoreGrid.apps, "OpenCode"])]
-              : scoreGrid.apps
-          }
-        />
-      )}
+      {scoreGrid && <Development names={scoreGrid.apps} />}
       {scoreGrid && (
         <Customization
           names={scoreGrid.apps}
@@ -1751,23 +1730,12 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
       {related.length > 0 && (
         <RelatedGuides
           title={english ? reviewCopy.related : t("store.explore")}
-          items={[
-            ...(english && guide.slug === "claude-code"
-              ? [
-                  {
-                    name: ["T3 Code", "OpenCode"].join(" vs. "),
-                    path: codingStudy.path + codingStudy.hash,
-                    icon: <AppIcon app={primary} size={29} />,
-                  },
-                ]
-              : []),
-            ...related.map((entry) => ({
-              name: titleFor(entry),
-              path: entry.path,
-              icon: <GuideIcon guide={entry} />,
-              detail: entry.apps.map((app) => app.name).join(", "),
-            })),
-          ]}
+          items={related.map((entry) => ({
+            name: titleFor(entry),
+            path: entry.path,
+            icon: <GuideIcon guide={entry} />,
+            detail: entry.apps.map((app) => app.name).join(", "),
+          }))}
         />
       )}
       {scores.length > 0 && (
@@ -1784,13 +1752,6 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
                 {t("downloadPage.findApp", { app: app.name })}
               </Link>
             ))}
-            {guide.path === codingStudy.path && (
-              <Link to={path("/apps/alternatives/claude-code/")}>
-                <EditorLabel name="Claude Code" />
-                {" vs. "}
-                <EditorLabel name="OpenCode" />
-              </Link>
-            )}
           </nav>
           {english &&
             guideData(guide.slug)

@@ -696,7 +696,6 @@ const arSA = {
     },
     storeName: "المتجر",
     discover: "اكتشف",
-    appsAndMods: "التطبيقات والتعديلات",
     openInApp: "فتح في التطبيق",
     openInAgentNative: "فتح في Agent-Native",
     seeAllMods: "عرض كل التعديلات",
@@ -955,6 +954,7 @@ const arSA = {
   },
   docs: {
     navigateAria: "تصفح الوثائق",
+    pages: "الصفحات",
     onThisPage: "في هذه الصفحة",
     copyMarkdown: "نسخ المستند كـ Markdown",
     copiedMarkdown: "تم نسخ Markdown",
@@ -3472,7 +3472,10 @@ const arSA = {
     },
   },
   nav: {
-    modCli: "واجهة التعديلات والمهارات",
+    mods: "التعديلات",
+    cli: "CLI",
+    legacyApps: "التطبيقات القديمة",
+    headlessApps: "تطبيقات بلا واجهة",
     modStart: "البدء السريع",
     modInstall: "استنساخ التطبيقات وتشغيلها",
     modStack: "البحث عن التعديلات ودمجها",
