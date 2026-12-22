@@ -109,7 +109,6 @@ export const gmail: GuideData = {
   feedback: [
     {
       name: "Gmail",
-      href: "https://news.ycombinator.com/item?id=43565325",
       love: "**Labels, categories and a simple web page to work in.** Some people still call Gmail’s spam filter the best they’ve used.",
       miss: "**A calmer inbox.** People find Gmail’s layout confusing, say search has got worse and are tired of AI prompts and ads they can’t remove.",
       quotes: [
@@ -163,4 +162,5 @@ export const gmail: GuideData = {
       "https://support.google.com/mail/answer/6078445?hl=en",
     ],
   ],
+  method: "Gmail’s 86 SiteJabber reviews are from 2007 to 2022.",
 };

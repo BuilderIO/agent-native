@@ -142,7 +142,6 @@ export const googleCalendar: GuideData = {
   feedback: [
     {
       name: "Google Calendar",
-      href: "https://news.ycombinator.com/item?id=43647404",
       love: "**Everyday scheduling that just works.** People like sharing Google Calendar with family and coworkers, its reminders and its color coding.",
       miss: "**Events they can trust.** People report Google Calendar events that move or disappear, options that were taken away and views that are hard to read.",
       quotes: [

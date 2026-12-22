@@ -78,9 +78,13 @@ export const deckcraft: AppGuide = {
       ],
       credit: [
         "Text: Caliptra workshop, CHIPS Alliance, Apache-2.0",
+        " · ",
         "Chart: ICS course, nesfit, GPL-3.0",
+        " · ",
         "PowerPoint: Used with permission from Microsoft.",
+        " · ",
         "DeckCraft shows a copy of each deck shortened to eight slides.",
+        " · ",
         {
           text: "The report about equations",
           href: "https://github.com/storytold/deckcraft/issues/2274",
@@ -111,27 +115,34 @@ export const deckcraft: AppGuide = {
           text: "“Expanding Our View”, NASA and STScI",
           href: "https://svs.gsfc.nasa.gov/14175",
         },
+        " · ",
         "PowerPoint: Used with permission from Microsoft.",
+        " · ",
         {
           text: "Crash with a Touch Bar",
           href: "https://github.com/storytold/deckcraft/issues/2586",
         },
+        " · ",
         {
           text: "Video on Linux",
           href: "https://github.com/storytold/deckcraft/issues/3010",
         },
+        " · ",
         {
           text: "Notes in a shared screen",
           href: "https://github.com/storytold/deckcraft/issues/2377",
         },
+        " · ",
         {
           text: "Space bar",
           href: "https://github.com/storytold/deckcraft/issues/2871",
         },
+        " · ",
         {
           text: "Animation effects",
           href: "https://github.com/storytold/deckcraft/blob/v0.20.0/docs/animation-parity.md",
         },
+        " · ",
         {
           text: "Videos and presenter view",
           href: "https://github.com/storytold/deckcraft/blob/v0.20.0/docs/slideshow-parity.md",
@@ -161,11 +172,14 @@ export const deckcraft: AppGuide = {
           text: "“Expanding Our View”, NASA and STScI",
           href: "https://svs.gsfc.nasa.gov/14175",
         },
+        " · ",
         "PowerPoint: Used with permission from Microsoft.",
+        " · ",
         {
           text: "A font that isn’t recognized",
           href: "https://github.com/storytold/deckcraft/issues/2479",
         },
+        " · ",
         {
           text: "Missing font styles",
           href: "https://github.com/storytold/deckcraft/issues/2897",
@@ -194,15 +208,19 @@ export const deckcraft: AppGuide = {
           text: "“Expanding Our View”, NASA and STScI",
           href: "https://svs.gsfc.nasa.gov/14175",
         },
+        " · ",
         "PowerPoint: Used with permission from Microsoft.",
+        " · ",
         {
           text: "The Paste button",
           href: "https://github.com/storytold/deckcraft/issues/2128",
         },
+        " · ",
         {
           text: "Pasting pictures",
           href: "https://github.com/storytold/deckcraft/issues/763",
         },
+        " · ",
         {
           text: "Copying between windows",
           href: "https://github.com/storytold/deckcraft/issues/2316",

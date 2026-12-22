@@ -1,26 +1,38 @@
 import { acrobat } from "./acrobat";
 import { amplitude } from "./amplitude";
 import { appleNotes } from "./apple-notes";
+import { chatgpt } from "./chatgpt";
+import { claudeCode } from "./claude-code";
+import { conductor } from "./conductor";
 import { gmail } from "./gmail";
 import { googleCalendar } from "./google-calendar";
+import { manus } from "./manus";
 import { notion } from "./notion";
 import { onenote } from "./onenote";
 import { pitch } from "./pitch";
 import { powerpoint } from "./powerpoint";
 import { todoist } from "./todoist";
 import type { GuideData } from "./types";
+import { vsCode } from "./vs-code";
+import { warp } from "./warp";
 
 const pages: GuideData[] = [
   acrobat,
   amplitude,
   appleNotes,
+  chatgpt,
+  claudeCode,
+  conductor,
   gmail,
   googleCalendar,
+  manus,
   notion,
   onenote,
   pitch,
   powerpoint,
   todoist,
+  vsCode,
+  warp,
 ];
 
 export function guideData(slug: string | undefined) {
