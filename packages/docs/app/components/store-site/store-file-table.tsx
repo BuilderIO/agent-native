@@ -9,10 +9,13 @@ const muted = "text-[var(--b-text-secondary)] ";
 export function FileTable({ columns, graded, rows, caption }: FileResults) {
   const look = (i: number) =>
     i === graded
-      ? "sm:bg-[var(--b-bg-raised)] font-semibold text-[var(--b-text-primary)] "
+      ? "bg-white/8 font-semibold text-[var(--b-text-primary)] light:bg-black/5 max-sm:-mx-2 max-sm:rounded-md max-sm:px-2 max-sm:py-1 "
       : muted;
   return (
     <figure className="m-0 grid gap-3">
+      {caption && (
+        <figcaption className={"text-sm " + muted}>{caption}</figcaption>
+      )}
       <div className="overflow-hidden rounded-xl border border-[var(--b-border-subtle)]">
         <table className="my-0 w-full border-separate border-spacing-0 text-start text-sm tabular-nums max-sm:block">
           <thead className="max-sm:hidden">
@@ -73,9 +76,6 @@ export function FileTable({ columns, graded, rows, caption }: FileResults) {
           </tbody>
         </table>
       </div>
-      {caption && (
-        <figcaption className={"text-sm " + muted}>{caption}</figcaption>
-      )}
     </figure>
   );
 }
