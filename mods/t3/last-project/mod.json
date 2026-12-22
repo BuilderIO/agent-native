@@ -10,12 +10,11 @@
   "defaultOn": false,
   "icon": "assets/icon.svg",
   "promoTile": "assets/promo.svg",
-  "screenshots": ["assets/preview-1.svg"],
+  "screenshots": ["assets/preview-1.webp"],
   "author": "Agent Native",
   "kind": "source",
   "metadata": {
     "intent": "Press ⌘N to start a chat in your current or last project. If no project is available, choose one.",
-    "illustration": true,
     "checks": [
       {
         "file": "apps/web/src/shortcuts/chatRouteCommands.ts",

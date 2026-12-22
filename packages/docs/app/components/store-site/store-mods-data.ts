@@ -49,14 +49,14 @@ export const mods = [
     width: 2160,
     height: 1440,
   },
-  { id: "dbeaver-assistant", app: "dbeaver", width: 1600, height: 1034 },
+  { id: "dbeaver-assistant", app: "dbeaver", width: 1600, height: 1116 },
   { id: "excalidraw-slides", app: "excalidraw", width: 2560, height: 1600 },
   { id: "excalidraw-dark", app: "excalidraw", width: 2720, height: 1720 },
-  { id: "last-project", app: "t3", width: 1200, height: 750 },
+  { id: "last-project", app: "t3", width: 1280, height: 800 },
   { id: "opencode-review", app: "opencode", width: 960, height: 600 },
   { id: "photocraft-darkroom", app: "photocraft", width: 2408, height: 1708 },
   { id: "figcraft-original-tabs", app: "figcraft", width: 2920, height: 1800 },
-  { id: "appflowy-assistant", app: "appflowy" },
+  { id: "appflowy-assistant", app: "appflowy", width: 1680, height: 1268 },
   { id: "figcraft-agent-mentions", app: "figcraft", width: 1200, height: 800 },
   {
     id: "photocraft-agent-mentions",
@@ -147,6 +147,8 @@ export const mods = [
   { id: "figcraft-swatch-pinning", app: "figcraft", width: 1024, height: 640 },
   {
     id: "ghostty-assistant-handoff",
+    width: 1600,
+    height: 860,
     app: "ghostty",
     openApp: true,
   },
@@ -178,7 +180,13 @@ export const mods = [
     height: 520,
     openApp: true,
   },
-  { id: "helio-custom-scale", app: "helio", openApp: true },
+  {
+    id: "helio-custom-scale",
+    app: "helio",
+    width: 1600,
+    height: 1000,
+    openApp: true,
+  },
   {
     id: "lapce-review-changes",
     app: "lapce",
@@ -300,7 +308,13 @@ export const mods = [
   { id: "univer-match-names", app: "univer", width: 1280, height: 800 },
   { id: "univer-split-rows", app: "univer", width: 2240, height: 1400 },
   { id: "univer-unpivot-columns", app: "univer", width: 1280, height: 800 },
-  { id: "zed-agent-tasks", app: "zed", openApp: true },
+  {
+    id: "zed-agent-tasks",
+    app: "zed",
+    width: 1600,
+    height: 684,
+    openApp: true,
+  },
   { id: "zed-compare-syntax", app: "zed", width: 1280, height: 800 },
   { id: "zed-open-workspace", app: "zed", width: 1440, height: 900 },
   {
@@ -408,7 +422,7 @@ export const mods = [
     height: 480,
     openApp: true,
   },
-  { id: "appflowy-agent-mentions", app: "appflowy", width: 1600, height: 1000 },
+  { id: "appflowy-agent-mentions", app: "appflowy", width: 1680, height: 1200 },
   { id: "comfyui-compare-workflows", app: "comfyui", width: 1280, height: 800 },
   { id: "comfyui-trace-inputs", app: "comfyui", width: 1280, height: 800 },
   {
@@ -452,8 +466,8 @@ export const mods = [
   {
     id: "openpencil-export-sets",
     app: "openpencil",
-    width: 1600,
-    height: 1000,
+    width: 512,
+    height: 518,
   },
   {
     id: "super-productivity-quick-capture",
@@ -709,14 +723,14 @@ export const mods = [
     width: 1920,
     height: 1200,
   },
-  { id: "opendesign-comments", app: "opendesign" },
+  { id: "opendesign-comments", app: "opendesign", width: 1440, height: 1440 },
   {
     id: "opendesign-check-tap-targets",
     app: "opendesign",
     width: 1312,
     height: 820,
   },
-  { id: "presenton-comments", app: "presenton" },
+  { id: "presenton-comments", app: "presenton", width: 1440, height: 1020 },
   { id: "presenton-flag-overflow", app: "presenton", width: 1344, height: 840 },
   { id: "pireel-import-captions", app: "pireel", width: 700, height: 438 },
   { id: "pireel-correct-all", app: "pireel", width: 706, height: 652 },
@@ -753,7 +767,7 @@ export type Mod = (typeof mods)[number];
 export type ModAppId = Mod["app"];
 
 export function modImage(mod: Mod) {
-  if (mod.id === "last-project") return "/store-preview/mods/last-project.svg";
+  if (mod.id === "helio-custom-scale") return "/store-preview/apps/helio.webp";
   if (mod.id === "squoosh-batch-compression")
     return "/store-preview/mods/squoosh-batch-compression-detail.webp";
   if (

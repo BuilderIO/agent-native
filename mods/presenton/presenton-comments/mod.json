@@ -9,12 +9,11 @@
   "version": 1,
   "defaultOn": false,
   "icon": "assets/icon.svg",
-  "promoTile": "assets/icon.svg",
-  "screenshots": ["assets/icon.svg"],
+  "promoTile": "assets/preview-1.webp",
+  "screenshots": ["assets/preview-1.webp"],
   "author": "Agent Native",
   "kind": "source",
   "metadata": {
-    "intent": "Let me tag @Claude in a comment on a slide. Only share the selected slide and the posted comment, and put the reply on the same thread.",
-    "illustration": true
+    "intent": "Let me tag @Claude in a comment on a slide. Only share the selected slide and the posted comment, and put the reply on the same thread."
   }
 }
