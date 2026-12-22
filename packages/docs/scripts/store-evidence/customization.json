@@ -249,6 +249,11 @@
     "note": "Modify the web gallery or change how the self-hosted server processes uploaded photos.",
     "url": "https://github.com/immich-app/immich"
   },
+  "Kdenlive": {
+    "level": "source",
+    "note": "Kdenlive’s code is public, so you can change it and build your own copy.",
+    "url": "https://invent.kde.org/multimedia/kdenlive"
+  },
   "Lapce": {
     "level": "source",
     "note": "Edit the Rust source to change how the code editor draws text or handles commands.",
@@ -418,6 +423,11 @@
     "level": "source",
     "note": "Edit the file manager’s source to customize folder navigation or file previews.",
     "url": "https://github.com/gelenmedya/rustyfiles"
+  },
+  "Shotcut": {
+    "level": "source",
+    "note": "Shotcut’s code is public, so you can change it and build your own copy.",
+    "url": "https://github.com/mltframework/shotcut"
   },
   "SVG-Edit": {
     "level": "source",

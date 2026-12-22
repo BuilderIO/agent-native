@@ -249,6 +249,11 @@
     "note": "Free self-hosted edition. You supply the server, storage and backups.",
     "url": "https://github.com/immich-app/immich"
   },
+  "Kdenlive": {
+    "label": "Free",
+    "note": "The open-source video editor is free and has no paid version.",
+    "url": "https://kdenlive.org/"
+  },
   "Lapce": {
     "label": "Free",
     "note": "The desktop code editor is free under Apache 2.0.",
@@ -423,6 +428,11 @@
     "label": "Free",
     "note": "The MIT-licensed desktop file manager is free.",
     "url": "https://github.com/gelenmedya/rustyfiles"
+  },
+  "Shotcut": {
+    "label": "Free",
+    "note": "The open-source video editor is free.",
+    "url": "https://www.shotcut.org/"
   },
   "SVG-Edit": {
     "label": "Free",
