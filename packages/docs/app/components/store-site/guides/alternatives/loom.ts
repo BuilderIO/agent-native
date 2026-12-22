@@ -143,6 +143,10 @@ export const loomAlternatives: AlternativesGuide = {
             a: "Check each one first. Clips saves a copy only if Loom makes the video file available. Otherwise it plays the video from Loom, so you’d need to keep the original there. We haven’t tried it, so open every video in Clips and play it before you cancel.",
             sources: [
               [
+                "How Clips imports from Loom",
+                "https://github.com/BuilderIO/agent-native/blob/main/templates/clips/.agents/skills/recording/SKILL.md#loom-and-youtube-import",
+              ],
+              [
                 "Clips documentation",
                 "https://www.agent-native.com/docs/template-clips-features",
               ],

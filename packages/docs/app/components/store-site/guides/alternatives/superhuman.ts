@@ -117,7 +117,7 @@ export const superhumanAlternatives: AlternativesGuide = {
         intro:
           "Agent-Native’s privacy policy says its Mail app connects to Gmail and can search and open your mail, send messages, change labels and archive conversations. There’s an older Mail app too, and the policy doesn’t say which one it means. We’ve only read about it and haven’t used it, so we can’t say whether it’s as quick as Superhuman.",
         good: [
-          "**You can try it beside Superhuman.** Both connect to Gmail, so you don’t have to choose on day one. Archive one message in Agent-Native Mail first, and check that it leaves your inbox in Superhuman too.",
+          "**You can try it beside Superhuman.** Both are made for Gmail accounts, so you don’t have to choose on day one. Archive one message in Agent-Native Mail first, and check that it leaves your inbox in Superhuman too.",
           "**You can disconnect it.** Remove its access in your Google Account and it can’t read your mail any more.",
         ],
         bad: [

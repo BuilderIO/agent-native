@@ -185,19 +185,19 @@ export const superhuman: GuideData = {
   questions: [
     [
       "Does Agent-Native Mail work with Outlook?",
-      "**Not as far as we can tell.** Our own pages only describe Agent-Native Mail for Gmail. Superhuman works with Gmail and Microsoft 365.",
+      "**We haven’t confirmed that it does.** Our own pages only describe Agent-Native Mail for Gmail. Superhuman works with Gmail and Microsoft 365.",
       "Accounts Superhuman supports",
       "https://help.superhuman.com/hc/en-us/articles/46005777934733-Managing-Accounts",
     ],
     [
       "Will my Superhuman splits come with me?",
-      "**Don’t count on it.** We found no way to bring them across, so plan to set them up again. Start with the two you use most. Let pending reminders and scheduled messages finish in Superhuman before you cancel.",
+      "**Don’t count on it.** We haven’t confirmed that they can come across, so plan to set them up again. Start with the two you use most. Let pending reminders and scheduled messages finish in Superhuman before you cancel.",
       "Try Agent-Native Mail",
       "https://mail.agent-native.com",
     ],
     [
       "What can Agent-Native Mail do with my mail?",
-      "**With your permission, it can read your messages and attachments, send mail you write, and change labels and Gmail settings.** Our privacy policy says that information isn’t sold, used for ads or used to train general AI models. You can take the access away in your Google Account.",
+      "**Our privacy policy says our Mail app can read your messages and attachments, send mail you write, and change labels and Gmail settings, with your permission.** It doesn’t say which version it means. It says that information isn’t sold, used for ads or used to train general AI models. You can take the access away in your Google Account.",
       "How Agent-Native handles Google data",
       "https://www.agent-native.com/privacy",
     ],
@@ -209,7 +209,7 @@ export const superhuman: GuideData = {
     ],
     [
       "Should I keep Superhuman for read receipts?",
-      "**Yes, if you depend on them.** We haven’t confirmed that Agent-Native Mail can track opens. Treat any read receipt as a hint, because blocked images can hide an open and automatic scans can fake one.",
+      "**Yes, if you depend on them.** We haven’t confirmed that Agent-Native Mail can track opens. Treat any read receipt as a hint, because the person you wrote to can block the tracking behind it.",
       "What Superhuman’s plans include",
       "https://superhuman.com/plans/mail",
     ],
