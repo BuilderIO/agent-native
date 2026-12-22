@@ -39,13 +39,6 @@ export const immich: AppGuide = {
       caption:
         "Immich puts your newest photos first, with the years down the side. Photos: NASA.",
     },
-    {
-      src: "/store-preview/guides/google-photos/home-google-photos.webp",
-      alt: "The Google Photos home screen on a phone, with memories above recent photos",
-      caption:
-        "Google Photos has the same idea, with memories at the top. This is Google's own picture.",
-      source: "https://www.google.com/photos/about/",
-    },
   ],
   headline: "How does Immich compare with Google Photos on screen?",
   body: "On screen, the layout is close. Photos run by date, and albums, favorites, the map and sharing are down the side. **The unfamiliar part is behind the scenes.** Someone has to set up the server, add an account for each person and keep an eye on the drive. This review is about that full version. The Immich in our Store is a smaller one, for browsing copies of your photos on one Linux computer.",

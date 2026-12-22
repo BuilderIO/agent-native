@@ -46,30 +46,10 @@ export const designcraft: AppGuide = {
       },
     },
     {
-      src: "/store-preview/guides/indesign/pages-indesign.webp",
-      alt: "The same booklet spread in InDesign, with a line under the heading and the full component list",
-      caption:
-        "The same pages in InDesign, with the line under the heading and every item in place.",
-      credit: {
-        text: "Booklet: Connected Interaction Kit, TU Delft",
-        href: "https://github.com/id-studiolab/Connected-Interaction-Kit",
-      },
-    },
-    {
       src: "/store-preview/guides/indesign/text-designcraft.webp",
       alt: "A paragraph selected in DesignCraft, with its style, font and size on the right",
       caption:
         "Select some text in DesignCraft and its style, font and spacing appear on the right, much as in InDesign. The pink shadows aren't in InDesign's PDF of this page.",
-      credit: {
-        text: "Booklet: Connected Interaction Kit, TU Delft",
-        href: "https://github.com/id-studiolab/Connected-Interaction-Kit",
-      },
-    },
-    {
-      src: "/store-preview/guides/indesign/text-indesign.webp",
-      alt: "A paragraph selected in InDesign, with its style, font and size on the right",
-      caption:
-        "Selected text in InDesign, with the same kinds of settings on the right.",
       credit: {
         text: "Booklet: Connected Interaction Kit, TU Delft",
         href: "https://github.com/id-studiolab/Connected-Interaction-Kit",
@@ -319,6 +299,11 @@ export const designcraft: AppGuide = {
           text: "DesignCraft is also a portable app. It works fine, behaves really good.",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=50004632",
+        },
+        {
+          text: "When inserting images and text the app starts to freeze and moving boxes are literally impossible.",
+          source: "GitHub, 2026",
+          href: "https://github.com/storytold/designcraft/issues/2855",
         },
       ],
     },
