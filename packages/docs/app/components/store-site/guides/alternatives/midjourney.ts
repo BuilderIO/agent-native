@@ -74,4 +74,6 @@ export const midjourneyAlternatives: AlternativesGuide = {
       ],
     },
   },
+  overview:
+    "In Midjourney you write a sentence and pick from the results. In ComfyUI you can see each step, from the first picture or sentence to the finished file. **That's more to learn, and it's also why you can fix exactly one thing.**",
 };
