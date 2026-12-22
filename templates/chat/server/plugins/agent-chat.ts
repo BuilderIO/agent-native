@@ -7,6 +7,7 @@ import {
 import actionsRegistry from "../../.generated/actions-registry.js";
 import {
   searchConversationReferences,
+  searchPeopleReferences,
   validateConversationReferences,
 } from "../lib/composer-references.js";
 
@@ -24,6 +25,10 @@ export default createAgentChatPlugin({
     chats: {
       label: "composerSources.group",
       search: searchConversationReferences,
+    },
+    people: {
+      label: "composerSources.people",
+      search: searchPeopleReferences,
     },
   },
   prepareRequest: async ({ references }) => {

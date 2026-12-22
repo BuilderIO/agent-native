@@ -1565,6 +1565,8 @@ const frFR = {
     customizeOnline: "En ligne",
     customizeOnlineBadge: "Rejoindre la liste d'attente",
     customizeLocally: "Local",
+    newerAppNote:
+      "L’application de bureau ouvre une version plus récente de {{name}}, distincte de ce modèle.",
     communityNew: "Nouveau",
     communityComingSoon: "Bientôt disponible",
     communityGithubStars: "{{count}} étoiles GitHub",
@@ -1857,7 +1859,7 @@ const frFR = {
           "Agent-Native Calendar est un assistant de planification IA gratuit et open source qui se connecte à Google Calendar. Utilisez un agent IA pour gérer vos événements et trouver des créneaux, ou partagez des liens de réservation pour que d'autres puissent planifier avec vous.",
         question2: "Quels calendriers puis-je connecter ?",
         answer2:
-          "Connectez plusieurs comptes Google pour afficher leurs événements ensemble. Les événements nouveaux et modifiés sont écrits dans le calendrier principal du compte sélectionné. Vous pouvez aussi afficher des flux ICS ou webcal en lecture seule ; ce ne sont pas des intégrations bidirectionnelles avec Outlook ou Apple Calendar. Les calendriers Google partagés sont en lecture seule et ne bloquent pas la disponibilité de réservation.",
+          "Connectez plusieurs comptes Google pour afficher leurs événements ensemble. Les événements nouveaux et modifiés sont écrits dans le calendrier principal du compte sélectionné. Vous pouvez aussi afficher des flux ICS ou webcal en lecture seule ; ce ne sont pas des intégrations bidirectionnelles avec Outlook ou Apple Calendar. Les calendriers Google partagés sont en lecture seule.",
         question3: "Que peut faire l'agent IA avec mon calendrier ?",
         answer3:
           "Votre agent IA peut consulter votre emploi du temps, trouver des créneaux disponibles et créer ou reprogrammer des événements. Lorsque vous lui demandez de trouver un créneau, il vérifie vos règles de disponibilité et vos événements existants, ainsi que les informations libre/occupé des participants nommés lorsqu'elles sont accessibles. Vous choisissez le créneau suggéré avant qu'il ne réserve la réunion.",

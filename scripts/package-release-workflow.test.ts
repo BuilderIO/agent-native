@@ -3179,38 +3179,34 @@ esac
       ]);
     });
 
-    it("moves dependencies first and holds back everything that needs a package that did not move", async () => {
+    it("moves no tag at all when any package failed to publish or become fetchable", async () => {
       const core = publishPackage("core");
       const toolkit = publishPackage("toolkit", {
-        dependencies: { "@agent-native/design-system": "^1.0.0" },
         peerDependencies: { "@agent-native/core": ">=1.0.0-0" },
       });
-      const dispatchPackage = publishPackage("dispatch", {
-        dependencies: { "@agent-native/toolkit": "^1.0.0" },
-      });
-      const otel = publishPackage("otel", {
-        peerDependencies: { "@agent-native/core": ">=1.0.0-0" },
-      });
+      const skills = publishPackage("skills");
       const moves: string[] = [];
+      const errors: string[] = [];
+      const originalError = console.error;
+      console.error = (...args) => errors.push(args.join(" "));
+      try {
+        const result = await promoteDistTags(
+          [toolkit, skills],
+          new Set([core.name]),
+          async (pkg) => {
+            moves.push(pkg.name);
+          },
+        );
 
-      const result = await promoteDistTags(
-        [core, toolkit, dispatchPackage, otel],
-        new Set(["@agent-native/design-system"]),
-        async (pkg) => {
-          moves.push(pkg.name);
-        },
-      );
-
-      assert.deepEqual(moves, ["@agent-native/core", "@agent-native/otel"]);
-      assert.deepEqual(result.moved, [core, otel]);
-      assert.deepEqual(
-        result.failures.map(({ pkg }) => pkg.name),
-        ["@agent-native/toolkit", "@agent-native/dispatch"],
-      );
-      assert.match(
-        String(result.failures[0]?.error),
-        /needs @agent-native\/design-system/,
-      );
+        // oracle-change: Any publish failure now holds every stable tag, including unrelated packages.
+        assert.deepEqual(moves, []);
+        assert.deepEqual(result, { moved: [], failures: [] });
+        assert.deepEqual(errors, [
+          "Holding all latest dist-tags because @agent-native/core failed to publish or become fetchable; leaving @agent-native/toolkit, @agent-native/skills staged for a retry",
+        ]);
+      } finally {
+        console.error = originalError;
+      }
     });
 
     it("holds back the dependents of a package whose own tag move fails", async () => {

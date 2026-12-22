@@ -1513,6 +1513,8 @@ const koKR = {
     customizeOnline: "온라인",
     customizeOnlineBadge: "대기자 명단 등록",
     customizeLocally: "로컬",
+    newerAppNote:
+      "데스크톱 앱에서는 이 템플릿과 별개인 최신 버전의 {{name}}이(가) 열립니다.",
     communityNew: "새 앱",
     communityComingSoon: "곧 공개",
     communityGithubStars: "GitHub 별 {{count}}개",
@@ -1898,7 +1900,7 @@ const koKR = {
           "Agent-Native Calendar는 Google Calendar와 연결되는 무료 오픈 소스 AI 일정 관리 도구입니다. AI 에이전트로 일정을 관리하고 미팅 시간을 찾거나, 예약 링크를 공유해 다른 사람이 나와 일정을 잡게 할 수 있습니다.",
         question2: "어떤 캘린더를 연결할 수 있나요?",
         answer2:
-          "여러 Google 계정을 연결해 일정을 함께 볼 수 있습니다. 새로 만들거나 수정한 일정은 선택한 계정의 기본 캘린더에 기록됩니다. 읽기 전용 ICS나 webcal 피드도 표시할 수 있지만, 이는 Outlook이나 Apple 캘린더와의 양방향 연동이 아닙니다. 공유된 Google 캘린더는 보기 전용이며 예약 가능 시간을 차단하지 않습니다.",
+          "여러 Google 계정을 연결해 일정을 함께 볼 수 있습니다. 새로 만들거나 수정한 일정은 선택한 계정의 기본 캘린더에 기록됩니다. 읽기 전용 ICS나 webcal 피드도 표시할 수 있지만, 이는 Outlook이나 Apple 캘린더와의 양방향 연동이 아닙니다. 공유된 Google 캘린더는 보기 전용입니다.",
         question3: "AI 에이전트가 내 캘린더로 무엇을 할 수 있나요?",
         answer3:
           "AI 에이전트는 일정을 확인하고, 가능한 미팅 시간을 찾고, 일정을 만들거나 변경할 수 있습니다. 시간을 찾아 달라고 요청하면 가용성 규칙과 기존 일정을 확인하고, 접근 가능한 경우 지정한 참석자의 여유/바쁨 정보도 함께 확인합니다. 미팅이 예약되기 전에 제안된 시간을 직접 선택합니다.",

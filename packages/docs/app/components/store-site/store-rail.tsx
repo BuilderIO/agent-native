@@ -9,6 +9,8 @@ import {
   type ReactNode,
 } from "react";
 
+import { prefersReducedMotion } from "./store-section-nav";
+
 const control =
   "absolute top-1/2 z-10 grid max-sm:hidden size-9 -translate-y-1/2 cursor-pointer place-items-center rounded-full border border-solid border-[var(--b-border-default)] bg-[var(--b-bg-page)] text-[var(--b-text-primary)] shadow-sm hover:bg-[var(--b-bg-raised)] aria-disabled:pointer-events-none aria-disabled:opacity-0 aria-disabled:focus-visible:opacity-60";
 
@@ -83,6 +85,7 @@ export function Rail({
         direction *
         (style.direction === "rtl" ? -1 : 1) *
         (node.clientWidth + parseFloat(style.columnGap)),
+      behavior: prefersReducedMotion() ? "auto" : "smooth",
     });
   };
   const rotates = !!hero && count > 1;
@@ -97,14 +100,14 @@ export function Rail({
       if (
         !node?.clientWidth ||
         document.hidden ||
-        window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+        prefersReducedMotion() ||
         node.closest("section")?.matches(":hover, :focus-within")
       )
         return;
       const { top, bottom } = node.getBoundingClientRect();
       if (bottom <= 0 || top >= window.innerHeight) return;
       if (Math.abs(node.scrollLeft) + node.clientWidth >= node.scrollWidth - 1)
-        node.scrollTo({ left: 0 });
+        node.scrollTo({ left: 0, behavior: "smooth" });
       else advance.current(1);
     }, 6000);
     return () => window.clearInterval(timer);
@@ -141,7 +144,7 @@ export function Rail({
       )}
       <ul
         ref={rail}
-        className={`m-0 grid grid-flow-col ${hero ? "auto-cols-[100%]" : count > 1 ? "auto-cols-[88%] sm:auto-cols-[calc((100%-1rem)/2)]" : "auto-cols-[100%] sm:auto-cols-[calc((100%-1rem)/2)]"} list-none snap-x snap-mandatory gap-x-4 overflow-x-auto overscroll-x-contain p-0 py-1 motion-safe:scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${layout}`}
+        className={`m-0 grid grid-flow-col ${hero ? "auto-cols-[100%]" : count > 1 ? "auto-cols-[88%] sm:auto-cols-[calc((100%-1rem)/2)]" : "auto-cols-[100%] sm:auto-cols-[calc((100%-1rem)/2)]"} list-none snap-x snap-mandatory gap-x-4 overflow-x-auto overscroll-x-contain p-0 py-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${layout}`}
       >
         {/* Snap targets belong to slots. Otherwise the browser follows the
             first server-rendered item when the visit order takes over. */}

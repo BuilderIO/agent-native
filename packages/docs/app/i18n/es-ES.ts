@@ -1552,6 +1552,8 @@ const esES = {
     customizeOnline: "En línea",
     customizeOnlineBadge: "Unirse a la lista de espera",
     customizeLocally: "Local",
+    newerAppNote:
+      "La aplicación de escritorio abre una versión más reciente de {{name}}, independiente de esta plantilla.",
     communityNew: "Nueva",
     communityComingSoon: "Próximamente",
     communityGithubStars: "{{count}} estrellas en GitHub",
@@ -1844,7 +1846,7 @@ const esES = {
           "Agent-Native Calendar es un asistente de programación con IA gratuito y de código abierto que se conecta a Google Calendar. Usa un agente de IA para gestionar eventos y encontrar horarios, o comparte enlaces de reserva para que otros puedan programar contigo.",
         question2: "¿Qué calendarios puedo conectar?",
         answer2:
-          "Conecta varias cuentas de Google para ver sus eventos juntos. Los eventos nuevos y actualizados se escriben en el calendario principal de la cuenta seleccionada. También puedes mostrar feeds ICS o webcal de solo lectura; no son integraciones bidireccionales con Outlook ni Apple Calendar. Los calendarios de Google compartidos son de solo visualización y no bloquean la disponibilidad de reserva.",
+          "Conecta varias cuentas de Google para ver sus eventos juntos. Los eventos nuevos y actualizados se escriben en el calendario principal de la cuenta seleccionada. También puedes mostrar feeds ICS o webcal de solo lectura; no son integraciones bidireccionales con Outlook ni Apple Calendar. Los calendarios de Google compartidos son de solo visualización.",
         question3: "¿Qué puede hacer el agente de IA con mi calendario?",
         answer3:
           "Tu agente de IA puede consultar tu agenda, encontrar horarios disponibles y crear o reprogramar eventos. Cuando le pides que encuentre un horario, comprueba tus reglas de disponibilidad y los eventos existentes, además de la información de libre/ocupado de los asistentes indicados cuando es accesible. Tú eliges el horario sugerido antes de que se reserve la reunión.",
