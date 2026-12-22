@@ -1,6 +1,5 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 
-import { guideScore } from "./store-benchmark-compatibility";
 import { feedbackSummary, type Reports } from "./store-community-data";
 import {
   activityPeriod,
@@ -11,6 +10,7 @@ import {
 } from "./store-development";
 import { ChangesLine, chartPeak, hasChanges } from "./store-development-chart";
 import { matchedTasks, type Trial } from "./store-fieldwork";
+import { guideScore } from "./store-file-results";
 import { Grade } from "./store-grade";
 import type { GradedProduct } from "./store-grade-table";
 import { formatDuration } from "./store-performance-reading";

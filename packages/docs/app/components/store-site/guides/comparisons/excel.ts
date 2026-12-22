@@ -54,7 +54,7 @@ export const excel: GuideData = {
         id: "pivottables",
         name: "PivotTables",
         values: ["verified", "verified", "verified", "verified", "mod"],
-        note: "A PivotTable sums up a long list by group. GridCraft’s covers the basics but has no calculated items, and a Distinct Count turns into a plain Count if you refresh it in Excel. Univer Sheets can make a one-time summary with the Quick pivot mod.",
+        note: "A PivotTable sums up a long list by group. GridCraft’s covers the basics but has no calculated items, and a Distinct Count turns into a plain Count if you refresh it in Excel. People also report PivotTables that Excel couldn’t open after GridCraft saved them. Univer Sheets can make a one-time summary with the Quick pivot mod.",
         sources: [
           "https://support.microsoft.com/en-us/excel/get-started/create-a-pivottable-to-analyze-worksheet-data",
           "https://github.com/storytold/gridcraft/blob/v0.20.0/docs/target-app-parity.md",
@@ -93,7 +93,7 @@ export const excel: GuideData = {
         id: "sorting-and-filtering",
         name: "Sorting and filtering",
         values: ["verified", "verified", "verified", "verified", "verified"],
-        note: "Every app sorts a column and filters a table down to the rows you want.",
+        note: "Every app sorts a column and filters a table down to the rows you want. In GridCraft, clear the filter before you delete rows. People report that it deletes the hidden ones too.",
         sources: [
           "https://support.microsoft.com/en-us/excel/get-started/filter-data-in-a-range-or-table-in-excel",
           "https://github.com/storytold/gridcraft/blob/v0.20.0/docs/target-app-parity.md",

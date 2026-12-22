@@ -23,7 +23,6 @@ import {
   type Comparison,
 } from "./store-alternatives-data";
 import { AppReview } from "./store-app-review";
-import { guideScore } from "./store-benchmark-compatibility";
 import type { RankingRows } from "./store-benchmark-ranking";
 import { editorChoice } from "./store-choices";
 import { CodingComparison } from "./store-coding-comparison";
@@ -62,6 +61,7 @@ import {
   MeasurementsDownload,
 } from "./store-fieldwork";
 import { DesignFidelity, PsdFidelity } from "./store-file-fidelity";
+import { guideScore } from "./store-file-results";
 import { Grade } from "./store-grade";
 import { PreviewGrades } from "./store-grade-preview";
 import {
@@ -91,7 +91,6 @@ import { modDetail } from "./store-mod-details";
 import { ModRows } from "./store-mods";
 import { modImage } from "./store-mods-data";
 import { modName } from "./store-mods-text";
-import { OfficeFiles } from "./store-office-files";
 import { MakeModAction, StoreActions } from "./store-open";
 import { modHref, modsHub } from "./store-pages";
 import { themedTiles } from "./store-palettes";
@@ -1290,7 +1289,6 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
   const single = apps.length === 1;
   const original = originalGuide(guide.slug);
   const scores = page.scores ?? [];
-  const office = ["word", "powerpoint"].includes(guide.slug);
   const additional = page.fieldwork?.additionalTrials ?? [];
   const extra = additional.at(0);
   const hasPrimary = hasGuideTimings(page.fieldwork?.trial);
@@ -1303,13 +1301,11 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
   const group = page.locale === "en-US" && groupReport(guide.slug);
   const desktopEditors = Boolean(group && guide.slug === "vs-code");
   const english = page.locale === "en-US";
-  const files = office
-    ? "office-files"
-    : decision
-      ? "file-compatibility"
-      : desktopEditors
-        ? "extension-catalog"
-        : undefined;
+  const files = decision
+    ? "file-compatibility"
+    : desktopEditors
+      ? "extension-catalog"
+      : undefined;
   const products = [
     originalGrades(
       guide.name,
@@ -1462,7 +1458,6 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
 
       {decision && guide.slug === "figma" && <DesignSamples />}
       {group && guide.slug === "miro" && <BoardSamples />}
-      {english && office && <OfficeFiles slug={guide.slug} />}
       {page.locale === "en-US" && !decision && comparisonTrial(guide.slug) && (
         <details className="group scroll-mt-32" id="sample-files">
           <summary className="flex cursor-pointer list-none items-center gap-2 [&::-webkit-details-marker]:hidden">

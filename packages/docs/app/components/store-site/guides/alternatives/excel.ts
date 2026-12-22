@@ -164,12 +164,13 @@ export const excelAlternatives: AlternativesGuide = {
         note: "New: first released October 2026",
         good: [
           "**It goes well past the basics.** PivotTables, Flash Fill and Forecast Sheet are all here.",
-          "**Your files still open in Excel.** Excel opened the workbooks we saved without a repair message, and their formulas kept working. Pictures placed inside cells are the exception. Several people say Excel had to repair those workbooks or couldn’t open them, and one lost every picture.",
+          "**Your files still open in Excel.** Excel opened the workbooks we saved without a repair message, and their formulas kept working. The exceptions people report are pictures placed inside cells and some PivotTables. Excel had to repair those workbooks or couldn’t open them, and one person lost every picture.",
           "**You can add what’s missing.** Pick a ready-made mod, or describe a change and have an agent build it.",
         ],
         bad: [
           "**It can change a workbook someone designed.** Some charts come out differently, custom table colors can disappear for good, and some cells can turn black in Excel.",
-          "**Some people have had trouble saving.** The clearest reports are about CSV files, where GridCraft can keep asking you to save. One person also lost work when it closed without asking. Use XLSX files where you can, and keep a backup. In GridCraft’s own Mac app, people say Save As can leave out XLSX or close the app. The version in our Store does save XLSX.",
+          "**Some reported bugs can cost you work.** Deleting rows while a filter is on also deletes the hidden ones, so clear the filter first. One person lost work when GridCraft closed without asking to save.",
+          "**Saving can be awkward.** People say it keeps asking them to save CSV files. In GridCraft’s own Mac app, Save As can also leave out XLSX or close the app. The version in our Store does save XLSX.",
           "**There are no Excel macros, Power Query or live co-editing.** If your team works in one file together, this isn’t the app for it.",
         ],
         quotes: [
@@ -213,7 +214,7 @@ export const excelAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Will my own fonts show up in GridCraft?",
-            a: "Maybe not yet. People on Windows and Linux say the font list shows only a short set of common fonts, however many they’ve installed. If your workbook uses a company font, try a copy first.",
+            a: "Maybe not yet. People on Windows, Mac and Linux say the font list shows only a short set of common fonts, however many they’ve installed. If your workbook uses a company font, try a copy first.",
             sources: [
               [
                 "The Windows report",
@@ -222,6 +223,10 @@ export const excelAlternatives: AlternativesGuide = {
               [
                 "The Linux report",
                 "https://github.com/storytold/gridcraft/issues/5077",
+              ],
+              [
+                "GridCraft’s known problems",
+                "https://github.com/storytold/gridcraft/issues/4903",
               ],
             ],
           },

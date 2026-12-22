@@ -20,7 +20,7 @@ import { editorPrice } from "../components/store-site/store-comparison-sources";
 import { dataDate } from "../components/store-site/store-data-date";
 import { developmentMarkdown } from "../components/store-site/store-development";
 import { speedRatios } from "../components/store-site/store-fieldwork";
-import type { compatibilityResults } from "../components/store-site/store-file-results";
+import type { guideScore as scoreGuide } from "../components/store-site/store-file-results";
 import {
   labels,
   evidenceUrl,
@@ -137,7 +137,7 @@ export function reviewReport(review: AppGuide) {
 }
 
 export function buildReviewPages(
-  guideScore: ReturnType<typeof compatibilityResults>["guideScore"],
+  guideScore: typeof scoreGuide,
   siteUrl: string,
 ) {
   return reviews.map((review) => {

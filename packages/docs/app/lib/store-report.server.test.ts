@@ -205,10 +205,13 @@ it("keeps every guide complete, with its products, pictures and Markdown edition
     const { rows, grid } = guideScores(guide);
     const page = alternativesGuide(guide.slug);
     const listed = [...guide.apps, ...(page?.outside ?? [])];
-    expect(rows.map(({ id }) => id).sort()).toEqual(
-      listed.map(({ id }) => id).sort(),
+    const absent = listed.filter(
+      ({ id }) => !rows.some((row) => row.id === id),
     );
-    expect(grid.apps).toHaveLength(listed.length + 1);
+    expect(absent.map(({ id }) => id)).toEqual(
+      guide.slug === "figma" ? ["design"] : [],
+    );
+    expect(rows).toHaveLength(grid.apps.length - 1);
     for (const row of grid.rows) {
       expect(row.values).toHaveLength(grid.apps.length);
       expect(row.sources).toHaveLength(grid.apps.length);

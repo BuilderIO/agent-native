@@ -37,7 +37,6 @@ export function chartPeak(items: readonly Charted[]) {
   return Math.max(1, ...items.flatMap(({ changes }) => changes.commits));
 }
 
-/** Months run left to right. Pass the same `peak` to charts shown together. */
 export function ChangesLine({ item, peak }: { item: Charted; peak: number }) {
   const { commits } = item.changes;
   const points = commits.map((count, i) =>
@@ -72,7 +71,6 @@ export function ChangesLine({ item, peak }: { item: Charted; peak: number }) {
   );
 }
 
-/** A small chart for each product with public code, and how each was graded. */
 export function Development({
   names,
   note,
