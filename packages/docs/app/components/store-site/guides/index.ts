@@ -1,16 +1,22 @@
+import { chatgptAlternatives } from "./alternatives/chatgpt";
 import { claudeCodeAlternatives } from "./alternatives/claude-code";
 import { conductorAlternatives } from "./alternatives/conductor";
+import { datagripAlternatives } from "./alternatives/datagrip";
 import { manusAlternatives } from "./alternatives/manus";
 import { photoshopAlternatives } from "./alternatives/photoshop";
+import { tableplusAlternatives } from "./alternatives/tableplus";
 import { vsCodeAlternatives } from "./alternatives/vs-code";
 import { warpAlternatives } from "./alternatives/warp";
 import { compositor } from "./apps/compositor";
 import { openclaw } from "./apps/openclaw";
 import { photocraft } from "./apps/photocraft";
+import { chatgpt } from "./originals/chatgpt";
 import { claudeCode } from "./originals/claude-code";
 import { conductor } from "./originals/conductor";
+import { datagrip } from "./originals/datagrip";
 import { manus } from "./originals/manus";
 import { photoshop } from "./originals/photoshop";
+import { tableplus } from "./originals/tableplus";
 import { vsCode } from "./originals/vs-code";
 import { warp } from "./originals/warp";
 import type {
@@ -24,10 +30,13 @@ import type {
 // Listed by hand: the sitemap plugin loads this in plain Node, where
 // import.meta.glob does not exist.
 const originals: OriginalGuide[] = [
+  chatgpt,
   claudeCode,
   conductor,
+  datagrip,
   manus,
   photoshop,
+  tableplus,
   vsCode,
   warp,
 ];
@@ -36,10 +45,13 @@ const originals: OriginalGuide[] = [
 export const reviews: AppGuide[] = [photocraft, compositor, openclaw];
 
 const alternatives: AlternativesGuide[] = [
+  chatgptAlternatives,
   claudeCodeAlternatives,
   conductorAlternatives,
+  datagripAlternatives,
   manusAlternatives,
   photoshopAlternatives,
+  tableplusAlternatives,
   vsCodeAlternatives,
   warpAlternatives,
 ];
