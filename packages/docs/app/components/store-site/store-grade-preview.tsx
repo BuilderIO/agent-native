@@ -295,11 +295,9 @@ function DevelopmentPanel({
       ({ name, listed }) => development(name) ?? development(listed) ?? [],
     )
     .filter(hasChanges);
-  const since = newSince(item);
   return (
     <>
       <p className={title}>{about(releaseLine(item), product)}</p>
-      {since && <p className={line}>{since}</p>}
       {charted && (
         <>
           <div className="mt-3">

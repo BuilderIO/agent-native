@@ -96,7 +96,7 @@ function Points({
 
 function Questions({ items }: { items: AppReviewText["questions"] }) {
   return (
-    <div className={"min-w-0 lg:mt-5 " + rule}>
+    <div className={"min-w-0 lg:col-span-2 " + rule}>
       {items.map(({ q, a, sources }) => (
         <details
           key={q}
@@ -133,8 +133,9 @@ function Questions({ items }: { items: AppReviewText["questions"] }) {
 }
 
 /**
- * One app as a short review: a picture, its grades and a quote beside the words,
- * with questions about this app under the bad points. On a phone the button is last.
+ * One app as a short review: a picture, its grades and a quote beside the words.
+ * The questions go under both columns, so either one can run long. On a phone
+ * the button is last.
  */
 export function AppReview({
   text,
@@ -174,11 +175,8 @@ export function AppReview({
       )}
       <div className="contents lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:block">
         <VerdictText verdict={text} />
-        <div className="order-last grid min-w-0 gap-6">
-          {text.questions.length > 0 && <Questions items={text.questions} />}
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
-            {actions}
-          </div>
+        <div className="order-last flex min-w-0 flex-wrap items-center gap-x-5 gap-y-3 lg:mt-6">
+          {actions}
         </div>
       </div>
       <div
@@ -232,6 +230,7 @@ export function AppReview({
           ))}
         </div>
       )}
+      {text.questions.length > 0 && <Questions items={text.questions} />}
     </div>
   );
 }
