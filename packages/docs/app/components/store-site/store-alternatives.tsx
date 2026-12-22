@@ -257,9 +257,7 @@ const canFeature = ({ apps, cover }: Comparison) =>
 function Hub({ page }: { page: Page }) {
   const path = useStorePath();
   const t = useT();
-  const featured = alternatives
-    .filter(canFeature)
-    .slice(0, 2);
+  const featured = alternatives.filter(canFeature).slice(0, 2);
 
   return (
     <>
@@ -276,8 +274,7 @@ function Hub({ page }: { page: Page }) {
       {appGroups.map((group) => {
         const list = alternatives.filter(
           (guide) =>
-            !featured.includes(guide) &&
-            groupForApp(guide.cover) === group.id,
+            !featured.includes(guide) && groupForApp(guide.cover) === group.id,
         );
         // Keep short shelves compact and avoid featuring the same editor twice.
         const cards: Comparison[] = [];
@@ -1044,8 +1041,9 @@ function AppSections({
         const item = app && page.items.at(i);
         if (app && !item)
           throw new Error("Missing comparison item for " + app.id);
-        const found = english ? reviewFor(app?.id) : undefined;
+        const found = english ? reviewFor(id) : undefined;
         const review = found?.original === guide.slug ? found : undefined;
+        const about = review?.path ?? (item && path(item.path));
         const reports = feedbackFor(page.fieldwork, name, displayName(name));
         const option = app && page.reading?.options[app.id];
         const graded = grades.find((entry) => entry.id === id);
@@ -1140,9 +1138,9 @@ function AppSections({
             className="scroll-mt-32 border-t border-[var(--b-border-subtle)] pt-8"
           >
             <h3 className="m-0 text-2xl font-medium tracking-tight">
-              {item ? (
+              {about ? (
                 <Link
-                  to={review?.path ?? path(item.path)}
+                  to={about}
                   className="inline-flex items-center gap-3 underline-offset-4 hover:underline"
                 >
                   {label}

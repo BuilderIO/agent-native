@@ -31,6 +31,7 @@ function featureCounts() {
 }
 /** The guide's rows with a review's app added, so the original scores the same on both pages. */
 export function reviewGrid(guide: Comparison, review: AppGuide) {
+  if (review.table) return review.table;
   const grid = featureReport(guide.slug, review.id);
   const { features } = review;
   if (!grid || !features) return grid;
@@ -54,8 +55,9 @@ export function reviewGrid(guide: Comparison, review: AppGuide) {
 
 function readGuide(guide: Comparison, review?: AppGuide) {
   const { slug, name } = guide;
-  const shared = storeFieldwork("en-US", slug);
-  const own = review?.features && reviewGrid(guide, review);
+  // A review with its own table came out first, so it takes nothing from the guide.
+  const shared = review?.table ? undefined : storeFieldwork("en-US", slug);
+  const own = (review?.features || review?.table) && reviewGrid(guide, review);
   const fieldwork = own
     ? {
         ...shared,
@@ -143,9 +145,10 @@ export function guideScores(guide: Comparison, review?: AppGuide) {
   const rows = byApp.flatMap((row) => {
     const index = products.findIndex((p) => p.product === row.app);
     const ratio = ratios[index];
-    const app = [...guide.apps, ...(review?.features ? [review] : [])].find(
-      (a) => a.name === row.app || a.name === row.app + " Browser",
-    );
+    const app = [
+      ...guide.apps,
+      ...(review?.features || review?.table ? [review] : []),
+    ].find((a) => a.name === row.app || a.name === row.app + " Browser");
     const outside = alternativesGuide(guide.slug)?.outside?.find(
       ({ name }) => name === row.app,
     );
