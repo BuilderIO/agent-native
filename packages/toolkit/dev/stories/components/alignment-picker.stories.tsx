@@ -172,3 +172,24 @@ export const RightToLeft: Story = {
     await expect(group.getByRole("radio", { name: "Top right" })).toBeChecked();
   },
 };
+
+/** A mixed picker selects no cell while still shaping its grid from `value`; picking a cell ends the mix. */
+export const Mixed: Story = {
+  render: (args) => (
+    <Labelled
+      {...args}
+      mixed
+      defaultValue={{ justify: "center", align: "center" }}
+      label="Mixed"
+    />
+  ),
+};
+
+/** `fill` stretches the matrix to its container's width: cells grow and keep the control height, so it fits a column of an inspector. */
+export const Fill: Story = {
+  render: (args) => (
+    <div style={{ width: 108 }}>
+      <Labelled {...args} fill label="Fill" />
+    </div>
+  ),
+};

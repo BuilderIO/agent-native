@@ -350,4 +350,33 @@ describe("AlignmentPicker keyboard", () => {
       true,
     );
   });
+
+  it("selects no cell while mixed, and picks one from there", () => {
+    const onValueChange = vi.fn();
+    render(
+      <Example
+        mixed
+        value={{ justify: "center", align: "center" }}
+        onValueChange={onValueChange}
+      />,
+    );
+    const radios = screen.getAllByRole("radio");
+    expect(
+      radios.some((radio) => radio.getAttribute("aria-checked") === "true"),
+    ).toBe(false);
+    expect(radios.filter((radio) => radio.tabIndex === 0)).toHaveLength(1);
+    expect(screen.getByRole("radiogroup").hasAttribute("data-mixed")).toBe(
+      true,
+    );
+    fireEvent.click(screen.getByRole("radio", { name: "Center" }));
+    expect(onValueChange).toHaveBeenCalledWith({
+      justify: "center",
+      align: "center",
+    });
+  });
+
+  it("writes data-fill when it fills its container", () => {
+    render(<Example fill />);
+    expect(screen.getByRole("radiogroup").hasAttribute("data-fill")).toBe(true);
+  });
 });

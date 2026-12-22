@@ -1,9 +1,17 @@
 import { type LocaleCode } from "@agent-native/core/client/i18n";
 
 import { chatFirstPageTranslations } from "./chat-first-pages";
+import {
+  desktopDownloadEnglish,
+  desktopDownloadMessages,
+} from "./desktop-download-i18n";
 import zhTW from "./i18n/zh-TW";
+import { mvpHomeMessages } from "./mvp-home";
+import { mvpMentionsMessages } from "./mvp-mentions";
+import { mvpShellMessages } from "./mvp-shell";
 
 const enUS = {
+  desktopDownload: desktopDownloadEnglish,
   root: {
     builderWorkspaceNotice: "Builder team apps are in the Builder workspace.",
     openBuilderWorkspace: "Open Builder workspace",
@@ -612,6 +620,9 @@ const enUS = {
       chatFirstAgentChatSession: "Agent chat session",
     },
   },
+  mvpShell: mvpShellMessages["en-US"],
+  mvpHome: mvpHomeMessages["en-US"],
+  mvpMentions: mvpMentionsMessages["en-US"],
 };
 
 type Messages = typeof enUS;
@@ -1219,12 +1230,23 @@ const appProfilePageTranslations: Record<
   },
 };
 
+function messagesFor<M>(
+  byLocale: Readonly<Record<string, M>>,
+  locale: LocaleCode,
+): M | undefined {
+  return byLocale[locale];
+}
+
 function mergeMessages(
   overrides: PartialMessages,
   localizedIntegrations: Partial<Messages["integrations"]> = {},
   locale: LocaleCode = "en-US",
 ): Messages {
   return {
+    desktopDownload: {
+      ...enUS.desktopDownload,
+      ...desktopDownloadMessages(locale),
+    },
     root: { ...enUS.root, ...overrides.root },
     routeTitles: { ...enUS.routeTitles, ...overrides.routeTitles },
     settings: { ...enUS.settings, ...overrides.settings },
@@ -1296,6 +1318,12 @@ function mergeMessages(
         )?.pages,
         ...appProfilePageTranslations[locale],
       },
+    },
+    mvpShell: { ...enUS.mvpShell, ...messagesFor(mvpShellMessages, locale) },
+    mvpHome: { ...enUS.mvpHome, ...messagesFor(mvpHomeMessages, locale) },
+    mvpMentions: {
+      ...enUS.mvpMentions,
+      ...messagesFor(mvpMentionsMessages, locale),
     },
   };
 }

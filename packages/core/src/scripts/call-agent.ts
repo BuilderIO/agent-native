@@ -633,6 +633,17 @@ function ordinaryPeerAuthFailure(
   agentName: string,
   statusCode: 401 | 403,
 ): { message: string; errorCode: string } {
+  if (getIntegrationRequestContext()?.principalType === "service") {
+    return {
+      message:
+        `Error: The ${agentName} agent refused this request (HTTP ${statusCode}). ` +
+        "It ran as the workspace's shared integration account, not as the person who asked, " +
+        `so ${agentName} may not let it see what they can see. ` +
+        `Tell the user plainly that you can't reach this in ${agentName} from here, and why. ` +
+        "Don't ask them to reconnect anything.",
+      errorCode: "a2a_auth_rejected",
+    };
+  }
   return {
     message:
       `Error: The ${agentName} agent rejected the caller's A2A authentication (HTTP ${statusCode}). ` +

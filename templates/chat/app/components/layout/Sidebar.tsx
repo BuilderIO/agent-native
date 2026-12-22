@@ -11,7 +11,10 @@ import {
   useOwnershipChatHistory,
 } from "@agent-native/toolkit/app/chat/ownership-history";
 import { OrgSwitcher } from "@agent-native/toolkit/app/org";
-import { openCommandMenu } from "@agent-native/toolkit/app/shared";
+import {
+  EnvironmentBadge,
+  openCommandMenu,
+} from "@agent-native/toolkit/app/shared";
 import { AgentNativeIcon } from "@agent-native/toolkit/app/shared/AgentNativeIcon";
 import {
   IconEdit,
@@ -386,7 +389,7 @@ export function Sidebar({
           <>
             <Link
               to="/"
-              className="flex min-w-0 flex-1 items-center gap-3 rounded outline-none focus-visible:ring-2 focus-visible:ring-sidebar-ring"
+              className="flex min-w-0 items-center gap-3 rounded outline-none focus-visible:ring-2 focus-visible:ring-sidebar-ring"
             >
               <AgentNativeIcon
                 aria-hidden="true"
@@ -396,6 +399,7 @@ export function Sidebar({
                 {APP_TITLE}
               </span>
             </Link>
+            <EnvironmentBadge placement="inline" appId="chat" />
           </>
         )}
       </div>

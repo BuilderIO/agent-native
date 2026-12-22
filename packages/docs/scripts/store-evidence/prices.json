@@ -1,0 +1,567 @@
+{
+  "Ableton Live": {
+    "label": "$99 once",
+    "note": "Live 12 Intro, regular one-time price. Ableton listed a temporary $79 offer when checked.",
+    "url": "https://www.ableton.com/en/shop/live/"
+  },
+  "Adobe Acrobat": {
+    "label": "$19.99/mo",
+    "note": "Acrobat Pro for individuals includes scanned-text editing and redaction. Annual commitment, billed monthly.",
+    "url": "https://www.adobe.com/acrobat/plans.html?country=US"
+  },
+  "Adobe After Effects": {
+    "label": "$22.99/mo",
+    "note": "After Effects single-app plan for individuals, billed monthly with an annual commitment.",
+    "url": "https://www.adobe.com/products/aftereffects/plans.html?country=US"
+  },
+  "Adobe Audition": {
+    "label": "$22.99/mo",
+    "note": "Audition single-app plan, annual commitment billed monthly.",
+    "url": "https://www.adobe.com/products/audition.html"
+  },
+  "Adobe Illustrator": {
+    "label": "$22.99/mo",
+    "note": "Illustrator single-app plan for individuals, billed monthly with an annual commitment.",
+    "url": "https://www.adobe.com/products/illustrator.html"
+  },
+  "Adobe InDesign": {
+    "label": "$22.99/mo",
+    "note": "InDesign single-app plan for individuals, billed monthly with an annual commitment.",
+    "url": "https://www.adobe.com/products/indesign.html"
+  },
+  "Adobe Lightroom": {
+    "label": "$11.99/mo",
+    "note": "Lightroom includes desktop, mobile, web and Lightroom Classic. Annual commitment, billed monthly.",
+    "url": "https://www.adobe.com/products/photoshop-lightroom/plans.html"
+  },
+  "Agent-Native Calendar": {
+    "label": "Free",
+    "note": "Free, with no paid plans or upgrades in the app. AI features need an AI account.",
+    "url": "https://www.agent-native.com/apps/store/calendar/"
+  },
+  "Agent-Native Clips": {
+    "label": "Free",
+    "note": "The open-source recorder is free. Share links require connected storage, which may cost extra.",
+    "url": "https://www.agent-native.com/use-cases/bug-reports-with-console-logs/"
+  },
+  "Agent-Native Mail": {
+    "label": "Free",
+    "note": "Free, with no paid plans or upgrades in the app. AI features need an AI account.",
+    "url": "https://www.agent-native.com/apps/store/mail/"
+  },
+  "Amplitude": {
+    "label": "Free tier",
+    "note": "The Free plan includes product analytics for up to 2 million events per month.",
+    "url": "https://amplitude.com/pricing"
+  },
+  "AppFlowy": {
+    "label": "Free",
+    "note": "The open-source desktop app runs locally. Optional cloud upgrades or server hosting may cost extra.",
+    "url": "https://github.com/AppFlowy-IO/AppFlowy"
+  },
+  "Apple Notes": {
+    "label": "Included with Mac",
+    "note": "Notes comes with macOS. Extra iCloud storage is optional.",
+    "url": "https://support.apple.com/guide/mac-help/mchl110b00b7/mac"
+  },
+  "Arc": {
+    "label": "Unavailable",
+    "note": "Arc for Mac and Windows stopped working on December 22, 2026.",
+    "url": "https://arc.net/"
+  },
+  "Audacity": {
+    "label": "Free",
+    "note": "The open-source desktop editor and recorder are free.",
+    "url": "https://www.audacityteam.org/"
+  },
+  "AutoCAD": {
+    "label": "$2,095/yr",
+    "note": "Full AutoCAD costs $2,095 per year. Autodesk rounds the monthly equivalent to $175. Month-to-month billing costs $260.",
+    "url": "https://www.autodesk.com/products/autocad/buy"
+  },
+  "Brave": {
+    "label": "Free",
+    "note": "Brave Browser is free. Optional premium services cost extra.",
+    "url": "https://brave.com/download/"
+  },
+  "CADCraft": {
+    "label": "Free",
+    "note": "Open-source desktop app. The code is available under MIT or Apache 2.0.",
+    "url": "https://github.com/storytold/cadcraft#readme"
+  },
+  "CapCut": {
+    "label": "Free tier",
+    "note": "The desktop editor is free to start. Pro features require a paid plan.",
+    "url": "https://www.capcut.com/tools/desktop-video-editor"
+  },
+  "ChatGPT": {
+    "label": "Free tier",
+    "note": "ChatGPT Free includes limited access to models and tools.",
+    "url": "https://chatgpt.com/pricing/"
+  },
+  "Claude Code": {
+    "label": "$20/mo",
+    "note": "Claude Pro includes Claude Code at $20 monthly or $200 prepaid annually. API usage is billed separately.",
+    "url": "https://claude.com/pricing"
+  },
+  "CodeEdit": {
+    "label": "Free",
+    "note": "Free, open-source macOS editor.",
+    "url": "https://www.codeedit.app/"
+  },
+  "ComfyUI": {
+    "label": "Free",
+    "note": "Local ComfyUI is free. Cloud GPUs, hosted models and paid APIs can cost extra.",
+    "url": "https://github.com/Comfy-Org/ComfyUI"
+  },
+  "Conductor": {
+    "label": "Free",
+    "note": "The Mac app is free. Agent subscriptions or API usage are billed separately.",
+    "url": "https://www.conductor.build/docs/reference/harnesses"
+  },
+  "Cursor": {
+    "label": "Free tier",
+    "note": "The Free plan limits Agent, Chat and Tab usage. Cursor’s former Hobby plan is now a legacy plan.",
+    "url": "https://prod.cursor.com/help/account-and-billing/pricing"
+  },
+  "DBeaver": {
+    "label": "Free",
+    "note": "DBeaver Community is the free, open-source desktop edition.",
+    "url": "https://dbeaver.io/"
+  },
+  "DataGrip": {
+    "label": "Free for non-commercial use",
+    "note": "JetBrains offers a free non-commercial license. Commercial work requires a paid subscription.",
+    "url": "https://www.jetbrains.com/datagrip/"
+  },
+  "DeckCraft": {
+    "label": "Free",
+    "note": "The open-source presentation editor is free to run locally.",
+    "url": "https://github.com/storytold/deckcraft"
+  },
+  "DesignCraft": {
+    "label": "Free",
+    "note": "Free open-source page layout editor under the MIT or Apache 2.0 license.",
+    "url": "https://github.com/storytold/designcraft"
+  },
+  "Dropbox": {
+    "label": "Free tier",
+    "note": "Dropbox Basic includes 2 GB of storage for free.",
+    "url": "https://www.dropbox.com/basic"
+  },
+  "EffectCraft": {
+    "label": "Free",
+    "note": "The open-source motion graphics and compositing editor is free to run locally.",
+    "url": "https://github.com/storytold/effectcraft"
+  },
+  "Excalidraw": {
+    "label": "Free",
+    "note": "The MIT-licensed whiteboard is free to self-host. Hosting may cost extra.",
+    "url": "https://github.com/excalidraw/excalidraw"
+  },
+  "FigCraft": {
+    "label": "Free",
+    "note": "Open-source interface editor. Run locally without a subscription.",
+    "url": "https://github.com/storytold/figcraft"
+  },
+  "Figma": {
+    "label": "Free tier",
+    "note": "Starter includes the design editor with limits on shared team files.",
+    "url": "https://www.figma.com/pricing/"
+  },
+  "FilmCraft": {
+    "label": "Free",
+    "note": "The open-source video editor is free to run locally.",
+    "url": "https://github.com/storytold/filmcraft"
+  },
+  "Final Cut Pro": {
+    "label": "$12.99/mo",
+    "note": "Apple Creator Studio includes Final Cut Pro for Mac at $12.99 monthly or $129 annually.",
+    "url": "https://www.apple.com/apple-creator-studio/"
+  },
+  "Finder": {
+    "label": "Included with Mac",
+    "note": "The file manager comes with macOS.",
+    "url": "https://support.apple.com/guide/mac-help/mchlp2605/mac"
+  },
+  "Ghostty": {
+    "label": "Free",
+    "note": "The desktop terminal is free under the MIT license.",
+    "url": "https://github.com/ghostty-org/ghostty"
+  },
+  "Gmail": {
+    "label": "Free",
+    "note": "Personal Gmail is free with a Google Account. Paid Google Workspace plans add business features.",
+    "url": "https://workspace.google.com/products/gmail/"
+  },
+  "Google Calendar": {
+    "label": "Free",
+    "note": "Personal Google Calendar is free with a Google Account. Paid Google Workspace plans add business features.",
+    "url": "https://workspace.google.com/products/calendar/"
+  },
+  "Google Chrome": {
+    "label": "Free",
+    "note": "Google offers the Chrome browser at no charge.",
+    "url": "https://support.google.com/chrome/answer/16738344"
+  },
+  "Google Docs": {
+    "label": "Free",
+    "note": "Personal Google Docs is free with a Google Account. Paid Google Workspace plans add business features.",
+    "url": "https://workspace.google.com/products/docs/"
+  },
+  "Google Photos": {
+    "label": "Free tier",
+    "note": "A Google Account includes 15 GB shared across Photos, Drive and Gmail.",
+    "url": "https://one.google.com/about/plans"
+  },
+  "Google Sheets": {
+    "label": "Free",
+    "note": "Personal Google Sheets is free with a Google Account. Paid Google Workspace plans add business features.",
+    "url": "https://workspace.google.com/products/sheets/"
+  },
+  "Graphviz Online": {
+    "label": "Free",
+    "note": "The BSD-licensed DOT editor is free to self-host. Hosting may cost extra.",
+    "url": "https://github.com/dreampuf/GraphvizOnline"
+  },
+  "GridCraft": {
+    "label": "Free",
+    "note": "Open-source spreadsheet editor. No subscription required for local use.",
+    "url": "https://github.com/storytold/gridcraft"
+  },
+  "Helio": {
+    "label": "Free",
+    "note": "The GPL-licensed desktop music sequencer is free.",
+    "url": "https://github.com/helio-fm/helio-sequencer"
+  },
+  "HyperFrames": {
+    "label": "Free",
+    "note": "Local editing and rendering are free. Paid AI agents or generation services cost extra.",
+    "url": "https://github.com/heygen-com/hyperframes"
+  },
+  "Immich": {
+    "label": "Free",
+    "note": "Free self-hosted edition. You supply the server, storage and backups.",
+    "url": "https://github.com/immich-app/immich"
+  },
+  "Lapce": {
+    "label": "Free",
+    "note": "The desktop code editor is free under Apache 2.0.",
+    "url": "https://github.com/lapce/lapce"
+  },
+  "LightCraft": {
+    "label": "Free",
+    "note": "Open-source photo editor. Local editing requires no subscription.",
+    "url": "https://github.com/storytold/lightcraft"
+  },
+  "Loom": {
+    "label": "Free tier",
+    "note": "Starter includes up to 25 videos per person and 5 minutes per recording.",
+    "url": "https://www.loom.com/pricing"
+  },
+  "Lucidchart": {
+    "label": "Free tier",
+    "note": "The Free plan allows three editable documents with up to 60 shapes each.",
+    "url": "https://lucid.co/lucidchart/trial"
+  },
+  "MailCraft": {
+    "label": "Free",
+    "note": "The guide covers the free offline demo with sample mail. It cannot connect to a live inbox.",
+    "url": "https://github.com/UCSLabs/mailcraft"
+  },
+  "Manus": {
+    "label": "Free tier",
+    "note": "Manus Free includes limited credits for cloud tasks. Higher usage may require a paid plan.",
+    "url": "https://help.manus.im/en/articles/11711111-what-is-the-current-membership-pricing-for-manus"
+  },
+  "MaterialCraft": {
+    "label": "Free",
+    "note": "The open-source material editor runs locally without a subscription.",
+    "url": "https://github.com/storytold/materialcraft"
+  },
+  "Memos": {
+    "label": "Free",
+    "note": "The self-hosted edition is free. Renting a server costs extra.",
+    "url": "https://github.com/usememos/memos"
+  },
+  "Mermaid Live Editor": {
+    "label": "Free",
+    "note": "MIT-licensed editor. Self-hosting may incur server costs.",
+    "url": "https://github.com/mermaid-js/mermaid-live-editor"
+  },
+  "Microsoft Excel": {
+    "label": "$9.99/mo",
+    "note": "Microsoft 365 Personal, regular monthly price for desktop Excel. Excel for the web is free.",
+    "url": "https://www.microsoft.com/en-us/microsoft-365/buy/compare-all-microsoft-365-products"
+  },
+  "Microsoft OneNote": {
+    "label": "Free",
+    "note": "OneNote for the web is free with a Microsoft account.",
+    "url": "https://www.onenote.com/download"
+  },
+  "Microsoft Outlook": {
+    "label": "Free tier",
+    "note": "Outlook for Mac is free for personal use. Microsoft offers paid ad-free email.",
+    "url": "https://www.microsoft.com/en-us/microsoft-365/outlook/outlook-for-mac"
+  },
+  "Microsoft PowerPoint": {
+    "label": "$9.99/mo",
+    "note": "Microsoft 365 Personal includes desktop PowerPoint for $9.99 monthly or $99.99 annually. PowerPoint for the web is free.",
+    "url": "https://www.microsoft.com/en-us/microsoft-365/powerpoint"
+  },
+  "Microsoft Word": {
+    "label": "$9.99/mo",
+    "note": "Microsoft 365 Personal includes desktop Word at the regular monthly rate. Word for the web is free with a Microsoft account.",
+    "url": "https://www.microsoft.com/en-us/microsoft-365/p/office-365-personal/cfq7ttc0k5bf"
+  },
+  "Midjourney": {
+    "label": "$10/mo",
+    "note": "Basic costs $10 monthly or $96 prepaid annually ($8/month).",
+    "url": "https://docs.midjourney.com/hc/en-us/articles/27870484040333-Comparing-Midjourney-Plans"
+  },
+  "Miro": {
+    "label": "Free tier",
+    "note": "The Free plan includes three editable boards.",
+    "url": "https://miro.com/pricing/?country=US"
+  },
+  "MuseScore Studio": {
+    "label": "Free",
+    "note": "The desktop notation editor is free under GPLv3. No score subscription is required.",
+    "url": "https://github.com/musescore/MuseScore"
+  },
+  "NoteCraft": {
+    "label": "Free",
+    "note": "Free and open source. No subscription is required to sketch or type notes.",
+    "url": "https://github.com/AlienTechSoftware/notecraft"
+  },
+  "Notion": {
+    "label": "Free tier",
+    "note": "Notion Free includes unlimited pages and blocks for individuals. Team and file upload limits apply.",
+    "url": "https://www.notion.com/pricing"
+  },
+  "OmniGraffle": {
+    "label": "$129.99/yr",
+    "note": "Annual subscription includes Pro on Mac, iPhone and iPad. A standalone Mac 7 Standard license costs $149.99 once.",
+    "url": "https://www.omnigroup.com/omnigraffle/buy/"
+  },
+  "Open Slide": {
+    "label": "Free",
+    "note": "MIT-licensed slide editor. Hosting published decks or using paid AI agents may cost extra.",
+    "url": "https://github.com/open-slide/open-slide"
+  },
+  "Open WebUI": {
+    "label": "Free",
+    "note": "Free to self-host. Hosting and paid model APIs may cost extra.",
+    "url": "https://docs.openwebui.com/alternatives/"
+  },
+  "OpenClaw": {
+    "label": "Free",
+    "note": "Self-hosted OpenClaw has no subscription fee. Hosted models and rented servers may cost extra.",
+    "url": "https://openclaw.ai/"
+  },
+  "OpenCode": {
+    "label": "Free",
+    "note": "The open-source coding agent is free. Model costs depend on the provider you choose.",
+    "url": "https://github.com/anomalyco/opencode"
+  },
+  "OpenPencil": {
+    "label": "Free",
+    "note": "Free open-source editor. Optional AI uses your own provider, which may charge for model usage.",
+    "url": "https://github.com/open-pencil/open-pencil"
+  },
+  "PdfCraft": {
+    "label": "Free",
+    "note": "Open-source desktop app. The code is available under MIT or Apache 2.0.",
+    "url": "https://github.com/storytold/pdfcraft#readme"
+  },
+  "Compositor": {
+    "label": "Free",
+    "note": "Open-source editor for Apple silicon Macs running macOS 26 or later.",
+    "url": "https://github.com/robbietilton/Compositor"
+  },
+  "PhotoCraft": {
+    "label": "Free",
+    "note": "Open-source desktop app. The code is available under MIT or Apache 2.0.",
+    "url": "https://github.com/storytold/photocraft#readme"
+  },
+  "Photoshop": {
+    "label": "$19.99/mo",
+    "note": "Photography includes desktop Photoshop and Lightroom. Annual commitment, billed monthly. Photoshop alone is $22.99/mo on the same terms.",
+    "url": "https://www.adobe.com/products/photoshop/plans.html"
+  },
+  "Pitch": {
+    "label": "Free tier",
+    "note": "The Free plan supports up to five members.",
+    "url": "https://pitch.com/pricing"
+  },
+  "Pixelmator Pro": {
+    "label": "$49.99 once",
+    "note": "Standalone Mac App Store purchase. Apple Creator Studio also includes Pixelmator Pro by subscription.",
+    "url": "https://apps.apple.com/us/app/pixelmator-pro/id1289583905?mt=12"
+  },
+  "PostHog": {
+    "label": "Free tier",
+    "note": "Product Analytics includes 1 million events per month. Paid usage is metered beyond that allowance.",
+    "url": "https://posthog.com/pricing"
+  },
+  "Premiere Pro": {
+    "label": "$22.99/mo",
+    "note": "Adobe Premiere single-app plan, annual commitment billed monthly.",
+    "url": "https://www.adobe.com/products/premiere/plans.html"
+  },
+  "RustyFiles": {
+    "label": "Free",
+    "note": "The MIT-licensed desktop file manager is free.",
+    "url": "https://github.com/gelenmedya/rustyfiles"
+  },
+  "SVG-Edit": {
+    "label": "Free",
+    "note": "Open-source SVG editor that runs in your browser.",
+    "url": "https://github.com/SVG-Edit/svgedit"
+  },
+  "Sibelius": {
+    "label": "Free tier",
+    "note": "Sibelius First supports scores with up to four staves. Larger scores require a paid edition to edit.",
+    "url": "https://www.avid.com/sibelius/comparison"
+  },
+  "SolidCraft": {
+    "label": "Free",
+    "note": "Open-source CAD application. No license fee for local use.",
+    "url": "https://github.com/tangency-labs/solidcraft"
+  },
+  "SolidWorks": {
+    "label": "$2,820/yr",
+    "note": "SOLIDWORKS Design Standard, annual US commercial license for one user, excluding local taxes.",
+    "url": "https://www.solidworks.com/how-to-buy/solidworks-design-plans-pricing"
+  },
+  "SoundCraft": {
+    "label": "Free",
+    "note": "The open-source multitrack audio editor is free to run locally.",
+    "url": "https://github.com/storytold/soundcraft"
+  },
+  "Squoosh": {
+    "label": "Free",
+    "note": "The open-source browser app compresses images locally.",
+    "url": "https://github.com/GoogleChromeLabs/squoosh"
+  },
+  "StackEdit": {
+    "label": "Free",
+    "note": "The Apache 2.0 Markdown editor is free to self-host. Hosting may cost extra.",
+    "url": "https://github.com/benweet/stackedit"
+  },
+  "Substance Designer": {
+    "label": "$59.99/mo",
+    "url": "https://www.adobe.com/products/substance3d/plans.html",
+    "note": "The individual Substance 3D Collection includes both Painter and Designer."
+  },
+  "Substance Painter": {
+    "label": "$59.99/mo",
+    "url": "https://www.adobe.com/products/substance3d/plans.html",
+    "note": "The individual Substance 3D Collection includes both Painter and Designer."
+  },
+  "Super Productivity": {
+    "label": "Free",
+    "note": "Task management, time tracking and focus mode are free without an account.",
+    "url": "https://super-productivity.com/"
+  },
+  "Superhuman": {
+    "label": "$25/mo",
+    "note": "Superhuman Mail Starter costs $25 per member per month, billed annually.",
+    "url": "https://superhuman.com/plans/mail"
+  },
+  "Syncthing": {
+    "label": "Free",
+    "note": "Open-source file sync uses your own devices and storage.",
+    "url": "https://github.com/syncthing/syncthing"
+  },
+  "T3 Code": {
+    "label": "Free",
+    "note": "The MIT-licensed client is free. Connected coding agents may require a subscription or paid API usage.",
+    "url": "https://github.com/pingdotgg/t3code"
+  },
+  "TablePlus": {
+    "label": "Free tier",
+    "note": "The free version allows two tabs and two windows at a time. A single-device license costs $99 once and includes one year of updates.",
+    "url": "https://tableplus.com/pricing"
+  },
+  "TextureCraft": {
+    "label": "Free",
+    "note": "Free open-source 3D texture painting editor under the MIT or Apache 2.0 license.",
+    "url": "https://github.com/storytold/texturecraft"
+  },
+  "TinyPNG": {
+    "label": "Free tier",
+    "note": "Free web optimizer allows 20 images per batch, up to 5 MB each.",
+    "url": "https://tinypng.com/"
+  },
+  "Todoist": {
+    "label": "Free tier",
+    "note": "Beginner is the free personal task plan.",
+    "url": "https://www.todoist.com/pricing"
+  },
+  "Typora": {
+    "label": "$14.99 once",
+    "note": "One license covers up to three devices. US price excludes tax.",
+    "url": "https://typora.io/store/"
+  },
+  "Univer Sheets": {
+    "label": "Free",
+    "note": "The Apache-licensed spreadsheet core is free. Pro features are separate.",
+    "url": "https://github.com/dream-num/univer"
+  },
+  "VS Code": {
+    "label": "Free",
+    "note": "Visual Studio Code is free. Optional AI usage beyond Copilot Free may cost extra.",
+    "url": "https://code.visualstudio.com/download"
+  },
+  "VS Code (OSS)": {
+    "label": "Free",
+    "note": "The guide uses Code OSS through MIT-licensed code-server. A rented server or paid AI model costs extra.",
+    "url": "https://github.com/coder/code-server/blob/main/LICENSE"
+  },
+  "VectorCraft": {
+    "label": "Free",
+    "note": "Free open-source vector graphics editor under the MIT or Apache 2.0 license.",
+    "url": "https://github.com/storytold/vectorcraft"
+  },
+  "Warp": {
+    "label": "Free tier",
+    "note": "The Free plan includes the terminal without AI use. Bring your own key, or pay from $20 a month.",
+    "url": "https://www.warp.dev/pricing"
+  },
+  "WordCraft": {
+    "label": "Free",
+    "note": "Open-source desktop app. The code is available under MIT or Apache 2.0.",
+    "url": "https://github.com/storytold/wordcraft#readme"
+  },
+  "Zed": {
+    "label": "Free tier",
+    "note": "Personal is free. AI usage through a paid model provider is billed separately.",
+    "url": "https://zed.dev/pricing"
+  },
+  "Zen": {
+    "label": "Free",
+    "note": "Zen Browser is free and open source.",
+    "url": "https://zen-browser.app/"
+  },
+  "dbdiagram.io": {
+    "label": "Free tier",
+    "note": "The Free plan includes public diagrams. Private diagrams require a paid plan.",
+    "url": "https://dbdiagram.io/pricing"
+  },
+  "drawDB": {
+    "label": "Free",
+    "note": "Free open-source database diagram editor. If you self-host, you supply the hosting.",
+    "url": "https://github.com/drawdb-io/drawdb"
+  },
+  "openDAW": {
+    "label": "Free",
+    "note": "AGPL-licensed web studio. Running your own server may cost extra.",
+    "url": "https://github.com/andremichelle/openDAW"
+  },
+  "tldraw": {
+    "label": "Free",
+    "note": "The tldraw.com whiteboard is free. The SDK has separate licensing terms.",
+    "url": "https://tldraw.dev/faq"
+  }
+}

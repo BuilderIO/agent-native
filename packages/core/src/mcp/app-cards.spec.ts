@@ -105,6 +105,15 @@ describe("MCP Apps cards for each caller", () => {
     expect(isMcpAppsInlineEnabled(undefined)).toBe(false);
   });
 
+  it("excludes org-member delegated user tokens even when they carry the source issue time", () => {
+    expect(
+      isMcpAppsInlineEnabled({
+        ...person("member@example.com", "org_1"),
+        identityAssurance: "org-member",
+      }),
+    ).toBe(false);
+  });
+
   it("ignores the retired env vars", () => {
     process.env.AGENT_NATIVE_MCP_APPS_INLINE = "0";
     process.env.AGENT_NATIVE_MCP_APPS_INLINE_ALLOW_EMAILS = "bob@example.com";

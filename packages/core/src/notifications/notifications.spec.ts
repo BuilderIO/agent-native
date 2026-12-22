@@ -828,6 +828,23 @@ describe("notification action entries", () => {
       limit: 20,
     });
   });
+
+  it("lists notification ids so the agent can archive one", async () => {
+    const tool = createNotificationToolEntries(() => "boni@local")[
+      "manage-notifications"
+    ];
+    mockListNotifications.mockResolvedValue([
+      {
+        id: "n-7",
+        severity: "warning",
+        title: "Usage alert reached",
+        createdAt: "2026-11-30T00:00:00Z",
+        readAt: null,
+      },
+    ]);
+
+    await expect(tool.run({ action: "list" })).resolves.toContain("n-7");
+  });
 });
 
 type NotificationChannel = {

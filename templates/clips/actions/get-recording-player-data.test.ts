@@ -262,6 +262,12 @@ vi.mock("../shared/transcript-status.js", () => ({
 import { normalizeTranscriptSegments } from "../shared/transcript-segments.js";
 import action from "./get-recording-player-data";
 
+it("reads without opening an app view in chat", () => {
+  expect((action as { mcpApp?: unknown }).mcpApp).toEqual({
+    compactCatalog: true,
+  });
+});
+
 describe("get-recording-player-data direct public access", () => {
   beforeEach(() => {
     vi.clearAllMocks();
@@ -987,10 +993,15 @@ describe("get-recording-player-data for agents reading a YouTube clip", () => {
     });
   });
 
-  it("keeps the browser player's payload unchanged", async () => {
+  it("keeps image-only comments in the browser player without agent context", async () => {
+    const attachments = [
+      { url: "https://cdn.builder.io/api/v1/image/clip", name: "Frame" },
+    ];
+    mockComments.mockResolvedValue([{ ...comment, content: "", attachments }]);
     const result = await action.run({ recordingId: "rec-yt" });
 
     expect(result).not.toHaveProperty("media");
+    expect(result.comments[0]).toMatchObject({ content: "", attachments });
     expect(result.comments[0]).not.toHaveProperty("transcriptContext");
   });
 });

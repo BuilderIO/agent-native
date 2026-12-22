@@ -119,6 +119,15 @@ vi.mock("../resources/store.js", () => ({
     };
   },
   resourceGet: (...args: any[]) => mocks.resourceGet(...args),
+  resourceGetMany: (ids: string[], options?: unknown) =>
+    Promise.all(ids.map((id) => mocks.resourceGet(id, options))),
+  resourceGetManySettled: (ids: string[], options?: unknown) =>
+    Promise.allSettled(ids.map((id) => mocks.resourceGet(id, options))),
+  withResourceReadSnapshot: (
+    _owners: unknown,
+    _paths: unknown,
+    read: () => Promise<unknown>,
+  ) => read(),
   resourcePut: (...args: any[]) => mocks.resourcePut(...args),
 }));
 
@@ -2959,6 +2968,35 @@ describe("loadResourcesForPrompt", () => {
     );
   });
 
+  it("drops only what the chat left out, and never the workspace's instructions", async () => {
+    const loadLeavingOut = (items: string[]) =>
+      runWithRequestContext(
+        {
+          userEmail: "user@example.test",
+          run: { contextLeaveOut: new Set(items) },
+        },
+        () => loadResourcesForPrompt("user@example.test", false),
+      );
+
+    const everything = await loadLeavingOut([]);
+    expect(everything).toContain("# Personal Instructions");
+    expect(everything).toContain("# Personal Guardrails");
+    expect(everything).toContain('name="memory/MEMORY.md"');
+
+    const withoutInstructions = await loadLeavingOut(["personal-instructions"]);
+    expect(withoutInstructions).not.toContain("# Personal Instructions");
+    expect(withoutInstructions).not.toContain("# Personal Guardrails");
+    expect(withoutInstructions).toContain("# Workspace Instructions");
+    expect(withoutInstructions).toContain('name="memory/MEMORY.md"');
+
+    const withoutMemory = await loadLeavingOut(["memory"]);
+    expect(withoutMemory).not.toContain('name="memory/MEMORY.md"');
+    expect(withoutMemory).toContain("# Personal Instructions");
+
+    const withoutWorkspace = await loadLeavingOut(["workspace-instructions"]);
+    expect(withoutWorkspace).toContain("# Workspace Instructions");
+  });
+
   it("does not load personal memory for the shared owner", async () => {
     mocks.resourceGetByPath.mockImplementation(
       async (_owner: string, resourcePath: string) =>
@@ -3138,9 +3176,11 @@ describe("loadResourcesForPrompt", () => {
     expect(mocks.resourcePut).not.toHaveBeenCalled();
     expect(mocks.discoverAgents).toHaveBeenCalledWith("analytics", {
       includePersonalAgents: true,
+      onPhase: expect.any(Function),
     });
     expect(mocks.discoverAgents).toHaveBeenCalledWith("mail", {
       includePersonalAgents: true,
+      onPhase: expect.any(Function),
     });
 
     expect(mocks.resourceGetByPath).toHaveBeenCalledWith(

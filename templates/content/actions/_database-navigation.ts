@@ -2,7 +2,10 @@ import { createHash } from "node:crypto";
 
 import { fail } from "@agent-native/core/action";
 import { alias } from "@agent-native/core/db/schema";
-import { getRequestTimezone } from "@agent-native/core/server/request-context";
+import {
+  getRequestTimezone,
+  getRequestUserEmail,
+} from "@agent-native/core/server/request-context";
 import { accessFilter, type AccessContext } from "@agent-native/core/sharing";
 import {
   and,
@@ -48,6 +51,7 @@ import {
   contentDatabaseFilterIsRelative,
   contentDatabaseFilterToday,
   contentDatabaseFilterTree,
+  contentDatabasePersonFilterValues,
   reduceContentDatabaseFilterTree,
   type ContentDatabaseDateComparisonFilter,
   type ContentDatabaseDateFilterBound,
@@ -461,9 +465,10 @@ function storedValuePredicate(
   ) {
     return storedDateFilterSql(filter, today, timeZone);
   }
-  const selected = selectedFilterValues(filter.value).map((value) =>
-    value.toLowerCase(),
-  );
+  const selected =
+    type === "person"
+      ? contentDatabasePersonFilterValues(filter.value, getRequestUserEmail())
+      : selectedFilterValues(filter.value).map((value) => value.toLowerCase());
   const discrete =
     type === "select" ||
     type === "status" ||

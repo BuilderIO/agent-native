@@ -1,4 +1,788 @@
 const messages = {
+  alternatives: {
+    intro:
+      "尋找適合工作的工具，了解轉換工具後有哪些變化，以及能透過模組新增哪些功能。",
+    linkTitle: "{{product}} 的替代方案",
+    hub: "開放原始碼替代方案",
+    title: "{{product}} 的開放原始碼替代方案",
+    workflow: "主要功能",
+    compare: "比較",
+    diagram: {
+      title: "tldraw 與 Excalidraw 比較",
+      test: "剪貼簿相容性",
+      steps:
+        "用對應的編輯器開啟任一檔案，拖曳「Triage」方框，兩支箭頭應該會跟著移動。我們將三個方框從 Excalidraw 複製到 tldraw，分別儲存兩張圖後重新開啟。三個標籤都保留下來，方框移動 130 像素時，兩支箭頭也跟著移動。",
+      colors: "填滿色彩",
+      fix: "原本的藍色、紫色和綠色填滿色彩在 tldraw 中都變成了灰色。我們只在 Excalidraw 中更改填滿色彩，然後重新複製。這次仍能分辨三種顏色。如果用顏色表示狀態，建議同時保留文字標籤。",
+      original: "Excalidraw 原圖",
+      imported: "貼到 tldraw 後",
+      retry: "更換調色盤後",
+      files: "下載第二組檔案",
+      method:
+        "在本機使用 Excalidraw 0.18.1 和 tldraw 5.7.0 測試，模擬瀏覽器的貼上操作。結果可能因版本而異。",
+      download: "下載 {{file}}",
+    },
+    trials: {
+      tldraw:
+        "想和同事一起快速畫出構想，可以用 Excalidraw，它支援端對端加密的即時協作。若要在同一個檔案裡分頁整理多張圖，tldraw 更方便。",
+      "google-docs":
+        "在 WordCraft 中開啟副本，使用追蹤修訂功能審閱文件。如果團隊需要即時共同編輯，請先確認這項功能再轉移。",
+      outlook:
+        "MailCraft 會開啟離線範例收件匣。無須使用真實帳號即可試讀和整理郵件。",
+      figma:
+        "用 OpenPencil 開啟現有的 Figma 檔案。轉移共用元件庫前，先在 FigCraft 中連結兩個畫面，製作可點擊的原型。",
+      "google-photos": "在 Linux x64 上建立相簿，檢查時間軸和喜好項目。",
+      finder: "開啟相片資料夾，切換磚塊與清單檢視。",
+      sibelius: "輸入一段簡短的樂譜，檢查播放與記譜效果。",
+      superhuman: "用鍵盤封存一則對話，再搜尋看看。",
+      "apple-notes": "替三則筆記加標籤，再用內文中的詞搜尋。",
+      chatgpt: "先連接自己的模型，再比較常用提示詞的回覆。",
+      arc: "開啟兩個工作區，重新啟動後檢查還原了哪些分頁。",
+      dropbox: "在兩部裝置間同步測試資料夾，再讓一部離線。",
+      pitch: "用 React 製作一張互動投影片，在簡報螢幕上試播。",
+      typora: "編輯 Markdown 表格和程式碼區塊，檢查即時預覽。",
+      "google-chrome": "啟用追蹤器封鎖後，檢查登入與結帳流程。",
+      onenote: "請匯入副本。關閉分頁後，NoteCraft 的編輯內容會遺失。",
+      "google-sheets":
+        "測試公式與篩選器。此版 Univer 無法匯入或匯出 Excel 檔案。",
+      "vs-code":
+        "VS Code (OSS) 讓你在同一個視窗中使用 Git 和終端機。你可以在 Open VSX 上尋找需要的擴充功能。在搭載 Apple 晶片的 Mac 上，還可以選擇支援 Vim 操作的 Lapce，或採用 Swift 原生介面的 CodeEdit。",
+      warp: "分割終端機，在兩個窗格測試常用快捷鍵。",
+      "claude-code": "連接模型供應商，要求做一項小修改並檢查差異。",
+      manus: "啟用頻道或排程工作前，先檢查本機工作階段。",
+      conductor: "請代理程式編輯一個檔案，比對說明與 Git 差異。",
+      "dbdiagram-io": "關聯兩張資料表，檢查產生的 SQL 中的外部索引鍵。",
+      tableplus: "在 DBeaver 執行唯讀查詢並檢查欄位類型。",
+      amplitude: "連接自己的 PostHog Cloud 專案，比較相同期間的漏斗資料。",
+      omnigraffle: "替 DOT 圖新增分支，檢查自動排版。",
+      midjourney: "執行入門工作流程，再檢查影像生成需要的模型檔與記憶體。",
+      "final-cut-pro": "剪輯雙機位訪談，檢查切換鏡頭時的對白同步。",
+      "ableton-live": "疊加節拍和旋律，聽聽循環銜接處是否有空隙。",
+      photoshop:
+        "編輯分層 PSD 副本的遮色片，重新開啟檔案並比較邊緣與混合效果。",
+      illustrator: "試用含巢狀路徑的標誌，檢查印刷尺寸下的曲線和 16 像素圖示。",
+      notion: "用筆記和資料庫重建一個專案，檢查關聯記錄和團隊權限。",
+      capcut: "配合音樂剪輯直式短片，在手機上檢查構圖和影音同步。",
+      gmail: "保留 Gmail 帳號，回覆一封郵件，查看兩個用戶端的寄件備份。",
+      "google-calendar":
+        "保留 Google 帳號，跨時區比對兩個日曆中下次週期性會議的時間。",
+      miro: "和同事畫一棵決策樹，評估需要手繪還是能用文字編輯的圖表。",
+      "premiere-pro": "剪輯含對話和配樂的場景，逐一檢查剪接點的影音同步。",
+      pixelmator: "用一張人像比較遮色片編輯和原始相片調色。",
+      lightroom: "處理一張逆光 RAW 相片，檢查陰影細節和膚色。",
+      "after-effects": "重做一段片頭，在背景影片上檢查節奏和透明度。",
+      indesign: "為跨頁版面加入跨欄標題，列印檢查換行、出血和邊界。",
+      acrobat: "在 PDF 副本中移動兩頁，檢查連結、文字選取和保護設定。",
+      powerpoint: "重做一張含自訂字型和圖表的投影片，在簡報螢幕上檢查換行。",
+      excel: "複製含公式的工作表，修改輸入值並比較總計、日期和四捨五入結果。",
+      word: "排版含標題和表格的文件，在另一台電腦上比較分頁和字型。",
+      todoist: "安排三個期限不同的工作，記錄工時並查看哪些工作延續到明天。",
+      loom: "錄製簡短教學，檢查小字、麥克風音質和連結存取權限。",
+      cursor: "在測試專案中要求小幅修改，檢查差異並執行測試後再接受。",
+      datagrip: "以唯讀方式連線至範例資料庫，比較查詢結果和欄位類型。",
+      lucidchart: "畫出一對多關聯，確定需要可編輯的圖表、SQL 還是文字原始碼。",
+      tinypng: "壓縮透明標誌和相片，比較檔案大小並按原尺寸檢查邊緣。",
+      audition: "搭配背景音錄製人聲，戴耳機檢查削波和突兀的轉場。",
+      autocad: "繪製標註尺寸的零件，列印後檢查單位、尺寸和比例。",
+      solidworks: "為有兩個孔的支架建模，改變一個尺寸並檢查約束是否仍有效。",
+      "substance-3d-painter":
+        "跨 UV 接縫繪製，從多個角度檢查效果後再為整個模型繪製紋理。",
+      "substance-3d-designer":
+        "建立可平鋪材質，調整縮放比例，在不同光照下檢查接縫。",
+    },
+  },
+  guides: {
+    mods: "模組",
+    appTitle: "使用你的第一個桌面應用程式",
+    appIntro:
+      "在配備 Apple 晶片的 Mac 上試用 FigCraft。不必連接 AI 服務商就能繪圖並儲存。",
+    install: "安裝 Agent-Native",
+    installBody:
+      "打開下載的 DMG，將 Agent-Native 拖到「應用程式」並從那裡啟動。依序選擇 Set up later 和 Start without an agent 可略過設定。",
+    open: "打開 FigCraft",
+    openBody:
+      "在 App Store 找到 FigCraft，選擇 Get。從 My Apps 打開它，建立檔案並畫一個矩形。",
+    save: "儲存並重新開啟",
+    saveBody:
+      "按 ⌘S，選擇檔案夾並確認儲存。若取消，請再按 ⌘S。關閉檔案，透過 File → Open 查看剛才的圖形。",
+  },
+  store: {
+    cliTitle: "讓代理程式幫你改造應用程式",
+    cliBody:
+      "安裝一次技能，然後請程式設計代理程式下載應用程式、套用模組並啟動你的副本。",
+    cliSetup: "查看技能與 CLI 指南",
+    cliTerminal: "終端機",
+    cliSkills: "代理技能",
+    fullComparison: "查看完整比較",
+    modsIntro: "你可以透過模組新增功能，或改變應用程式的外觀和操作方式。",
+    modsDescription:
+      "依應用程式或工作尋找模組，瞭解變更內容並在 Agent-Native 中開啟。",
+    modsWhat: {
+      heading: "讓應用程式照你的方式運作",
+      intro:
+        "模組可以為應用程式新增功能或改變外觀。在下方取得一個，或告訴你的 AI 代理程式你想要什麼。",
+      all: "全部",
+      title: "模組可以改變應用程式的外觀和操作方式",
+      body: "加入別人製作的模組，或描述你想要的變更，讓代理程式來完成。你可以隨時移除模組，也可以分享自己的模組供他人使用。商店中的許多免費開源應用程式都支援模組。",
+      developers:
+        "對開發者來說，它就像一個管理應用程式原始碼變更的套件管理工具。",
+      guide: "模組的運作方式",
+      darkroomBefore: "一張高山湖泊照片，上方是選單，右側是固定的面板。",
+      darkroomAfter: "同一張照片填滿視窗，色彩面板和工具浮在上方。",
+      with: "{{app}} + {{mod}} 模組",
+    },
+    univerLimit: "此版本的 Univer 無法匯入或匯出 Excel 檔案。",
+    modGuides: {
+      "photocraft-darkroom": {
+        task: "專注照片的色彩",
+        workflow:
+          "在 Darkroom Layout 中直接看照片本身來判斷色彩調整。在 Color & Tone 中選擇範圍，然後小步移動飽和度滑桿。除了天空也要看山影，避免加深的藍色衝掉岩石的細節。",
+        alt: "山湖照片佔據 PhotoCraft 畫布，介於 Layers 面板和 Color Adjustments 面板之間。",
+      },
+      "appflowy-export-markdown": {
+        task: "把筆記資料夾匯出為 Markdown",
+        workflow:
+          "打開頁面或空間旁的選單，選擇 Export Markdown。選好新資料夾的位置，然後在文字編輯器中打開一個檔案，檢查標題和清單和程式碼區塊。整個工作區請在 Settings 的 Manage data 中開始。資料庫與附件會保留在 AppFlowy 中。",
+        detailAlt:
+          "Markdown 檔案樹旁開啟了 Release plan.md，顯示匯出的檢查清單、發布計畫表和程式碼區塊。",
+        alt: "發佈計畫旁帶清單和表格的 Export Markdown 指令。",
+        link: "談論匯出筆記集合的 AppFlowy 使用者",
+      },
+      "dbeaver-copy-mermaid": {
+        task: "把資料庫圖複製到 README",
+        workflow:
+          "在 DBeaver 的資料庫導覽器中選擇相關表格，右鍵選擇 Copy Mermaid。貼到 README 前，把圖和產生的 Markdown 對照看。欄位變更時可以在程式碼旁把圖當文字編輯。",
+        detailAlt:
+          "DBeaver 並排顯示客戶、訂單和收據的關聯圖與 Mermaid 程式碼，並提示已複製到剪貼簿。",
+        alt: "Teams 和 projects 和 milestones 由外鍵連接，旁邊是 Mermaid 原始碼。",
+        link: "請求在 DBeaver 中支援 Mermaid 圖",
+      },
+      "excalidraw-highlight-words": {
+        task: "突出段落中的部分文字",
+        workflow:
+          "雙擊文字框，只選想標記的詞。在 Highlight 下選擇顏色。截止時間改了就地修改句子。點擊高亮內部可以在不移動段落其餘內容的情況下改色。",
+        alt: "手寫段落中一段黃色高亮的星期五中午。",
+        link: "想要詞級高亮的 Excalidraw 使用者",
+      },
+      "excalidraw-paste-table": {
+        task: "把試算表儲存格貼為表格",
+        workflow:
+          "複製帶欄位標題的範圍，貼到畫布上並選擇 Table。雙擊儲存格按 Enter 編輯文字。計畫變化時可以移動整個網格，之後仍可更新單一里程碑。",
+        detailAlt:
+          "貼到 Excalidraw 畫布上的五月發布計畫表列出了各項工作、負責人、里程碑和進度。",
+        alt: "貼上對話框預覽專案進度表，並分開提供 Text 和 Table 選項。",
+        link: "請求可編輯表格的 Excalidraw 社群",
+      },
+      "figcraft-compare-gaps": {
+        task: "測量卡片之間的間隙",
+        workflow:
+          "選擇一行同級圖層或其外層框架，選擇 View → Compare gaps。讀取相鄰卡片之間的距離。中間間隙是 20 像素，其他是 16 像素，所以能準確看出這一行節奏在哪裡斷了。",
+        alt: "四張儀表板卡片，間隙分別為 16 像素和 20 像素和 16 像素，紅色標出中間距離。",
+      },
+      "figcraft-merge-shades": {
+        task: "合併幾乎相同的顏色",
+        workflow:
+          "選擇要整理的框架，選擇 Edit → Merge shades。FigCraft 會把相似顏色分組，並為每組推薦最常用色。設計系統有指定色就選別的色票，合併前先檢查分組。",
+        alt: "帶有相似灰色和紫色和綠色色票分組的 Merge shades 面板旁的財務儀表板。",
+        link: "談論如何處理幾乎相同顏色的 Figma 設計師",
+      },
+      "figcraft-simulate-colorblindness": {
+        task: "檢查圖表線條是否仍可區分",
+        workflow:
+          "打開 View → Color vision 並選擇 Deuteranopia。從圖例開始沿每條線看到兩線交叉處。如果跟丟了，試試虛線描邊或直接標籤。切回 Normal 檢查原始配色。",
+        alt: "Color vision 選單打開時 Deuteranopia 預覽下的交通圖表。",
+        beforeAlt: "一般模式下的原始流量圖，紅線與綠線清楚可辨。",
+        link: "Figma 設計師使用的色覺工具",
+      },
+      "figcraft-stress-test-text": {
+        task: "翻譯前測試按鈕標籤",
+        workflow:
+          "選擇一個框架，選擇 Text → Stress test text。旁邊會出現約長 35% 的臨時副本。對比兩個結帳按鈕，檢查是否有截斷文字或第二行，再決定留多少空間。",
+        alt: "計畫卡片旁是更長的重音版本，按鈕文字已放不下。",
+        link: "談論如何跨語言檢查版式的設計團隊",
+      },
+      "ghostty-toggle-tabs": {
+        task: "跳回上一個活動終端分頁",
+        workflow:
+          "打開 Agent-Native 並啟用 macOS 輔助功能存取，在一個 Ghostty 視窗中訪問兩個分頁。按 ⌘B 回到上一個分頁，即使記錄串流正在執行。再按一次回到你的 shell。⌘9 仍會選擇最右邊的分頁。",
+        alt: "已切回第 9 個分頁的 shell，第 2 個分頁的記錄仍保持開啟。",
+        beforeAlt:
+          "同一個 Ghostty 視窗的第 2 個分頁顯示即時記錄，第 9 個分頁則開啟了 shell。",
+        link: "請求上一個活動分頁快捷鍵的 Ghostty 請求",
+      },
+      "opendaw-strip-silence": {
+        task: "去掉演唱短語之間的靜默",
+        workflow:
+          "右鍵音訊區域，選擇 Strip silence。套用編輯前先看陰影間隙。調低 Threshold 保留輕聲，調高 Min gap 保留短呼吸，調整 Fade 柔化切口。保留的短語仍與其他軌道對齊。",
+        detailAlt:
+          "openDAW 中，六段獨立的主唱音訊下方是連續的和聲、電鋼琴、貝斯和鼓聲音軌。",
+        alt: "六個短語的演唱波形旁有閾值和間隙和淡化控制。",
+        link: "談論從錄音片段剪掉停頓的 Ableton 使用者",
+      },
+      "openpencil-merge-shades": {
+        task: "在整套圖示中統一顏色",
+        workflow:
+          "選擇圖示框架，選擇 Edit → Merge shades。OpenPencil 會比較可見的純色填充和描邊，用每組最常見的顏色。檢查描邊與背景的對比。若細微差別是有意保留的，一步就能復原合併。",
+        detailAlt:
+          "OpenPencil 中選取的六個圖示背景都已填滿相同的灰色（#404040）。",
+        alt: "六個選中的導覽圖示，炭灰色背景配白色描邊一致。",
+        link: "關於整理相似顏色的 Figma 討論",
+      },
+      "openpencil-remap-fonts": {
+        task: "替換字型並對應缺少的字重",
+        workflow:
+          "選擇 Text → Remap fonts，把範圍設為所選內容或整頁。選擇新字型，然後檢查字重對應。若沒有 Semibold，該行可試 Medium，標題保持 Bold。套用前確認受影響的圖層數。",
+        alt: "從 Inter 到 IBM Plex Sans 的字型對應，Semibold 對應為 Medium，涉及十二個圖層。",
+        link: "談論在整個設計中替換字型的 Figma 使用者",
+      },
+      "openpencil-simulate-colorblindness": {
+        task: "用不同色覺預覽設計",
+        workflow:
+          "選擇 View → Color vision，在同一圖表上比較 Protanopia 與 Tritanopia。檢查線上與店內兩組數據是否仍能分清。選擇 Normal 恢復視圖。預覽不會改動文件的填充和描邊。",
+        alt: "模擬綠色盲時，表示每月訂單量的兩條線顏色幾乎相同。",
+        beforeAlt: "月度訂單圖表旁的 Color vision 選單，帶紅色和綠色系列。",
+        link: "設計工作中色覺預覽的討論",
+      },
+      "openpencil-spacing-guides": {
+        task: "檢查定價方案的間距",
+        workflow:
+          "把定價卡片一起選中，選擇 View → Compare gaps，或按 Alt+Shift+R。讀取相鄰卡片之間的像素距離。大多數一致時例外會很顯眼。移動前比較特價方案兩邊的間距。",
+        alt: "四張定價卡片選在一起，其中 Pro 方案被突出顯示。",
+      },
+      "openpencil-stress-test-text": {
+        task: "查找翻譯版式中溢出的文字",
+        workflow:
+          "選擇一個框架，按 Alt+Shift+T。OpenPencil 會在右側放一個帶重音的更長臨時副本。檢查試用按鈕，再掃一遍功能清單有沒有多餘行。更長的標籤模擬了膨脹，所以翻譯到來前就能測試版式。",
+        alt: "訂閱卡片的兩個版本，顯示更長的試用標籤在右邊緣被截斷。",
+        link: "談論在設計中測試更長譯文的團隊",
+      },
+      "openslide-print-handouts": {
+        task: "每頁三張投影片帶筆記列印",
+        workflow:
+          "打開 Download 並選擇 Print handouts。每張 A4 頁面把三張投影片縮圖和每張投影片八條橫線配在一起。先存 PDF 檢查小號圖表標籤，再印給會場用的份數。較短的最後一頁也留出同樣筆記空間。",
+        detailAlt:
+          "Open Slide 在 Product Launch Brief 投影片上方展開匯出選單，並醒目標示 Print handouts 選項。",
+        alt: "兩頁講義，左邊是投影片縮圖，右邊是手寫筆記留白。",
+        link: "談論留手寫筆記空間的 PowerPoint 使用者",
+      },
+      "pdfcraft-find-blanks": {
+        task: "在雙面 PDF 掃描中找出空白背面",
+        workflow:
+          "選擇 Edit → Pages → Find blank pages。PDFCraft 會在本地檢查掃描並選中疑似空白頁。查看選中的縮圖裡有無淡簽名或鉛筆痕或一小段結尾文字。取消選中要保留的頁，再一起刪除其餘頁面。",
+        detailAlt:
+          "PDFCraft 並排顯示採購單範例和空白掃描頁，縮圖面板中選取了第 2、4、6 頁。",
+        alt: "PDF 頁面縮圖選單中的 Find blank pages 指令。",
+        link: "談論如何處理掃描空白頁的 Acrobat 使用者",
+      },
+      "photocraft-separate-texture": {
+        task: "用頻率分離分開質感與色調",
+        workflow:
+          "在 8-bit RGB 照片中選擇一個可見像素圖層，選擇 Image → Separate texture。在 Tone 預覽中提高 Radius，直到細部消失但大邊緣仍清晰。切到 Texture 檢查細節，然後套用並分別修飾兩個圖層。",
+        detailAlt:
+          "PhotoCraft 顯示一張柑橘照片，原始背景上方的 Frequency Separation 群組中包含 Texture 和 Tone 兩個圖層。",
+        alt: "橘子皮特寫，帶 Tone 預覽和三像素分離半徑。",
+        link: "討論 Photoshop 頻率分離的修圖師",
+      },
+      "excalidraw-tidy-diagram": {
+        task: "整理雜亂的流程圖",
+        workflow:
+          "選取圖形與箭頭，在其中一個圖形上按右鍵，選擇 Tidy diagram。兩個分支會並排對齊，箭頭仍連著原來的圖形。鎖定的圖形不會移動。按復原即可還原原本的配置。",
+        beforeAlt: "兩個分支的高度不一致，Worker 偏向左側。",
+        alt: "Cache 和 Auth 並排位於 Request 下方，兩條路徑都經過 Queue 到達 Worker。鎖定的方框仍在右側。",
+      },
+      "svgedit-merge-shades": {
+        task: "合併 SVG 中幾乎相同的填色",
+        workflow:
+          "在 SVG-Edit 選單中選擇 Merge shades。查看預覽，取消勾選想分開保留的純色填色。按一下 Merge 套用勾選的群組，或按 Esc 取消。復原一次即可還原所有原色。",
+        beforeAlt: "預覽將四個藍色圖形、兩個綠色圖形和三個紅色圖形分別歸組。",
+        alt: "SVG-Edit 顯示已處理九個圖形。橘色和深藍色矩形保留了原色。",
+      },
+      "squoosh-limit-size": {
+        task: "把 JPEG 壓縮到 200 KB 限制內",
+        workflow:
+          "選擇 MozJPEG，在 Limit size 中輸入 200 KB，按一下 Fit。這張照片的品質從 75 降到 17，檔案大小從 862,478 位元組降到 198,558 位元組。拖曳分隔線以檢查毛髮細節。如果最低品質仍超出限制，請縮小圖片尺寸再試一次。",
+        beforeAlt: "品質為 75 的 JPEG 超過 200 KB 限制。",
+        alt: "同一張照片在品質為 17 時小於 200 KB。",
+      },
+      "univer-compare-sheets": {
+        task: "比較試算表的兩個版本",
+        workflow:
+          "右鍵原工作表分頁，選擇 Compare sheets 並選擇修訂版工作表。用產品程式這類穩定識別碼配對列。在對比表中把價格變化與新增或刪除項分開看，重排的報價也更好審查。",
+        alt: "對比表顯示新舊價格和差值，以及用顏色標出的新增和刪除列。",
+        link: "比較修訂估價的 Excel 使用者",
+      },
+      "univer-formula-auditor": {
+        task: "沿公式追溯到輸入",
+        workflow:
+          "選擇總計，選擇 Formulas → Audit formulas。在側欄讀中間值，找出第一個意外結果。跟隨 Precedents 看哪些儲存格餵入公式，再看 Dependents 看修正會影響哪些其他總計。",
+        detailAlt:
+          "Univer 顯示 F9 中的預備金公式參照了各專案小計和 7.5% 的費率，並醒目標示參照 F9 的總預算儲存格。",
+        alt: "銷售預測中，計算用到的儲存格在公式和結果旁高亮。",
+      },
+      "univer-match-names": {
+        task: "在兩個名單中匹配公司名稱",
+        workflow:
+          "選擇第一個名單，右鍵選擇 Match names。選擇第二個範圍並檢查首行是否含標題。依賴結果前先複核不確定的配對。拼寫差異可能指同一公司，相似名稱也可能是不同帳戶。",
+        alt: "新工作表區分了已配對、需要複查和未配對的名稱。",
+        beforeAlt: "帳單與 CRM 帳戶旁有匹配分數和需要複核的配對數。",
+        link: "談論匹配不一致名稱的 Excel 討論",
+      },
+      "univer-split-rows": {
+        task: "把一個儲存格中的清單拆成列",
+        workflow:
+          "選擇訪客清單欄，右鍵選擇 Split rows。逗號和分號和換行會把名字分開。用雙引號包住 Lee, Kim 這類名字就能保持在一起。新工作表為每位訪客重複活動和時間和房間。",
+        alt: "每位訪客一列，名字旁重複活動日期和時間和房間。",
+        link: "把參會清單變成列的 Excel 使用者",
+      },
+      "univer-unpivot-columns": {
+        task: "把月度欄位 Unpivot 成列",
+        workflow:
+          "選擇銷售表，在上下文選單中選擇 Unpivot columns。保留 Customer 和 Region 作識別碼。把兩個新欄命名為 Date 和 Sales，建立工作表前先看預覽。現在每個月份都有自己一列，客戶仍附在旁邊。",
+        alt: "新的銷售工作表中，每位客戶每月各占一列。",
+        beforeAlt:
+          "月度銷售欄位旁是 Customer 和 Region 和 Date 和 Sales 欄位的預覽。",
+        link: "談論把月度報表變成列的 Excel 討論",
+      },
+      "zed-compare-syntax": {
+        task: "避開格式噪音看程式碼差異",
+        workflow:
+          "打開有本地改動的檔案，在 Zed 的工作執行器中執行 Compare syntax，或按 ⌥⇧⌘D。對照 Git HEAD 查看變更。格式化重排了整個檔案，改動的計算仍然顯眼。安裝了 Difftastic 時該工作會使用它。",
+        detailAlt: "排除 57 行格式變更後，Zed 顯示 pricing.ts 的語法沒有變動。",
+        alt: "TypeScript 檔案上方是語法對比，隔離了改動的運算式。",
+        link: "請求支援 Difftastic 的 Zed 使用者",
+      },
+      "zed-open-workspace": {
+        task: "在 Zed 中打開 VS Code 工作區",
+        workflow:
+          "在 Zed 工作執行器中執行 Open workspace，或按 ⌥⇧⌘O。選擇一個 .code-workspace 檔案，在一個視窗打開其本地資料夾。在側欄展開每個專案根目錄，確認 API 和共享函式庫和網頁用戶端都在。",
+        alt: "Zed 專案樹中多個本地資料夾在 TypeScript 編輯器旁打開。",
+        link: "請求支援 .code-workspace 的 Zed 請求",
+      },
+      "zen-snooze-tabs": {
+        task: "把瀏覽器分頁帶到明天再看",
+        workflow:
+          "在想再訪的頁面打開 Snooze tabs。選擇 Tomorrow 9 AM 或設定自訂時間。分頁會離開工作區直到到期。若需要提前，在已延期清單中找到該頁面並選擇 Wake now。",
+        alt: "旅行文章，帶明天和下週和自訂時間和 Wake now 操作的選擇。",
+        link: "一位 Zen 使用者延期分頁的做法",
+      },
+      "code-server-vertical-tabs": {
+        task: "在垂直分頁清單中找已開啟的編輯器",
+        workflow:
+          "打開側欄的 Tabs 視圖，在 Filter open tabs 中輸入檔案名稱的一部分。結果仍按編輯器分組，所以兩個 index.ts 檔案可按所屬分組區分。選擇條目回到檔案。",
+        detailAlt:
+          "直向的 Tabs 側邊欄依編輯器窗格將六個檔案分組，orbit.ts 和 planets.ts 並排開啟。",
+        alt: "垂直清單中開啟的 TypeScript 檔案分成兩個編輯器組，位於活動檔案旁。",
+      },
+      "excalidraw-export-grid": {
+        task: "匯出圖畫時保留格線",
+        workflow:
+          "開啟 Export image 並勾選 Include grid。對照預覽中的格線檢查平面圖，然後另存為 PNG 或 SVG。你也可以直接將 PNG 複製到文件中。背景與深色模式可分別設定。",
+        alt: "匯出預覽中的平面圖已啟用格線。",
+        link: "為什麼 Excalidraw 使用者希望匯出時保留格線",
+      },
+    },
+    listing: {
+      opendesign: {
+        overview: "在本機版 OpenDesign 中檢閱原型，針對個別元素提出問題。",
+        features: {
+          "0": "檢查程式碼",
+          "1": "將留言釘選到元素上",
+          "2": "瀏覽設計範本",
+        },
+      },
+      pireel: {
+        overview:
+          "在時間軸上修剪和排列片段，設定字幕樣式並匯出 MP4。此版本不提供雲端 AI 或轉錄功能。",
+        features: {
+          "0": "匯入影片片段",
+          "1": "設定字幕樣式",
+          "2": "匯出 MP4 檔案",
+        },
+      },
+      presenton: {
+        overview:
+          "在本機版 Presenton 中手動製作投影片，或使用自行設定的模型產生投影片。",
+        features: {
+          "0": "編輯投影片文字",
+          "1": "變更版面配置",
+          "2": "檢閱大綱",
+        },
+      },
+    },
+    modNames: {
+      "drawdb-copy-join": "複製 JOIN",
+      "drawdb-find-unindexed-keys": "查找未建索引的鍵",
+      "stackedit-paste-table": "貼上表格",
+      "stackedit-check-anchors": "檢查錨點",
+      "mermaid-rename-node": "預覽重命名",
+      "mermaid-number-edges": "為邊編號",
+      "plannotator-check-overlaps": "檢查重疊",
+      "plannotator-check-anchors": "檢查錨點",
+      "open-webui-compare-answers": "比較回答",
+      "open-webui-collect-code": "收集程式碼",
+      "svgedit-select-matching-paint": "選擇相同填色",
+      "svgedit-merge-shades": "合併相近色",
+      "graphviz-trace-branch": "追蹤分支",
+      "graphviz-shortest-route": "最短路徑",
+      "jsoncrack-create-patch": "創建補丁",
+      "jsoncrack-find-outliers": "查找異常項",
+      "dbeaver-compare-results": "比較結果",
+      "figcraft-check-tap-zones": "檢查點按區域",
+      "openpencil-preview-breakpoints": "預覽斷點",
+      "openslide-speaker-teleprompter": "演講提詞器",
+      "hyperframes-zoom-clicks": "點選縮放",
+      "pdfcraft-interleave-scans": "交錯合併掃描件",
+      "pdfcraft-split-spreads": "拆分跨頁",
+      "jspaint-mirror-brush": "鏡像畫筆",
+      "jspaint-tile-preview": "平鋪預覽",
+      "deckcraft-estimate-pacing": "估算講解時間",
+      "deckcraft-flag-overflow": "標記溢出",
+      "wordcraft-find-repeats": "查找重復段落",
+      "wordcraft-check-acronyms": "檢查縮寫",
+      "designcraft-size-cover": "計算封面尺寸",
+      "designcraft-weigh-copies": "估算印刷重量",
+      "cadcraft-total-paths": "匯總路徑長度",
+      "cadcraft-group-circles": "分組圓形",
+      "filmcraft-copy-chapters": "複製章節",
+      "filmcraft-zoom-clicks": "點選縮放",
+      "soundcraft-select-alternates": "隔一個音符選擇一次",
+      "soundcraft-strum-chords": "和弦掃弦",
+      "materialcraft-find-dead-ends": "查找斷路",
+      "materialcraft-trace-impact": "追蹤影響",
+      "effectcraft-find-gaps": "查找空缺",
+      "effectcraft-find-busy-frames": "查找重疊高峰",
+      "notecraft-show-backlinks": "顯示反向連結",
+      "notecraft-find-broken-links": "查找失效連結",
+      "mailcraft-split-inbox": "分欄收件箱",
+      "mailcraft-check-audience": "檢查收件人",
+      "vectorcraft-compare-gaps": "比較間距",
+      "vectorcraft-flag-fractional-edges": "標記小數像素邊緣",
+      "lightcraft-focus-peaking": "對焦峰值",
+      "lightcraft-blink-compare": "閃爍對比",
+      "solidcraft-check-bed-fit": "檢查列印平台",
+      "solidcraft-compare-blanks": "比較毛坯",
+      "texturecraft-check-seams": "檢查接縫",
+      "texturecraft-budget-maps": "貼圖記憶體預算",
+      "photocraft-check-fringes": "檢查雜邊",
+      "posthog-rotate-dashboards": "輪播儀錶盤",
+      "opendesign-comments": "設計反饋",
+      "opendesign-check-tap-targets": "檢查點按區域",
+      "presenton-comments": "簡報反饋",
+      "presenton-flag-overflow": "標記溢出",
+      "pireel-import-captions": "匯入字幕",
+      "pireel-correct-all": "查找和替換",
+      "musescore-find-parallels": "查找平行五八度",
+      "musescore-check-page-turns": "檢查翻頁位置",
+      "audacity-detect-plosives": "檢測爆破音",
+      "audacity-tame-sibilance": "抑制齒音",
+    },
+    modSummaries: {
+      "drawdb-copy-join": "複製兩個表之間最短的 SQL JOIN。",
+      "drawdb-find-unindexed-keys": "查找沒有匹配索引的外鍵。",
+      "stackedit-paste-table":
+        "將電子錶格中的單元格區域貼上到編輯器中，生成 Markdown 表格。",
+      "stackedit-check-anchors":
+        "在預覽中右鍵點選標題連結，查找失效連結並跳轉到對應的 Markdown 程式碼。",
+      "mermaid-rename-node": "重命名節點 ID 前，查看所有受影響的行。",
+      "mermaid-number-edges": "查看 linkStyle 編號，並從邊跳轉到對應程式碼。",
+      "plannotator-check-overlaps":
+        "發送反饋前，在涉及相同文字的修改之間跳轉。",
+      "plannotator-check-anchors": "從無效連結直接跳到它在 Markdown 中的位置。",
+      "open-webui-compare-answers":
+        "查看同一問題的兩個回答中哪些詞或行發生了變化。",
+      "open-webui-collect-code":
+        "將回答中的所有程式碼塊按順序下載為一個 Markdown 檔案。",
+      "svgedit-select-matching-paint":
+        "選中具有相同純色填充或描邊的未鎖定可見圖形，不觸及漸變或繼承樣式。",
+      "svgedit-merge-shades":
+        "預覽相近的填色，選擇要合併的色調，所有變更都能一次復原。",
+      "graphviz-trace-branch":
+        "右鍵點選任意已渲染節點即可調暗不可達節點，無需改寫 DOT 源碼。按 Escape 鍵清除。",
+      "graphviz-shortest-route":
+        "右鍵點選起始節點並選擇目標節點，即可醒目標示兩者間最少的有向邊路徑。按 Escape 鍵清除。",
+      "jsoncrack-create-patch":
+        "打開 Tools，針對貼上的 JSON 生成並匯出 RFC 6902 JSON Patch 編輯列表。",
+      "jsoncrack-find-outliers":
+        "右鍵點選陣列即可跳轉到缺少鍵或值類型不一致的物件。按 Escape 鍵清除。",
+      "dbeaver-compare-results":
+        "找出兩個已打開的 SQL 結果中新增、刪除和更改的單元格。",
+      "figcraft-check-tap-zones": "在 Dev Mode 中檢查點選目標尺寸和熱區重疊。",
+      "openpencil-preview-breakpoints":
+        "以手機、平板和桌面寬度查看同一結賬頁面，提前發現因換行而移出螢幕的按鈕。",
+      "openslide-speaker-teleprompter":
+        "閱讀自動滾動的演講者備注，同時查看下一張投影片和已用時間。",
+      "hyperframes-zoom-clicks": "使用錄屏的點選日誌放大被點選的控件。",
+      "pdfcraft-interleave-scans":
+        "將一疊正面掃描頁和一疊倒序背面掃描頁合併為一份頁序正確的 PDF。",
+      "pdfcraft-split-spreads":
+        "將每張圖像包含兩頁書頁的掃描件按閱讀順序拆分為可單獨閱讀的單頁。",
+      "jspaint-mirror-brush": "通過水平或垂直鏡像畫筆，一筆畫出對稱圖形。",
+      "jspaint-tile-preview":
+        "在繪制中心圖塊的同時，在實時 3x3 網格中預覽無縫圖案。",
+      "deckcraft-estimate-pacing":
+        "找出朗讀演講者備注所需時間超過設定時長的投影片。",
+      "deckcraft-flag-overflow": "跳轉到自動調整後文字仍超出邊框的文字框。",
+      "wordcraft-find-repeats": "在文檔中內容相同的段落之間跳轉。",
+      "wordcraft-check-acronyms": "找出在寫明全稱之前就已使用的縮寫。",
+      "designcraft-size-cover":
+        "計算膠裝書的書脊寬度、折線位置和完整封面尺寸。",
+      "designcraft-weigh-copies": "估算單本或整批印刷品的紙張重量。",
+      "cadcraft-total-paths": "按圖層匯總路徑長度，複製總數用於估算切割成本。",
+      "cadcraft-group-circles": "比較圓的直徑，並按圖層複製圓心坐標。",
+      "filmcraft-copy-chapters":
+        "將時間線標記預覽為 YouTube 章節並複製時間戳。",
+      "filmcraft-zoom-clicks":
+        "將錄制的點選轉換為影片片段上可編輯的縮放關鍵幀。",
+      "soundcraft-select-alternates":
+        "按音高選中每隔一次的 MIDI 音符，以便調整力度。",
+      "soundcraft-strum-chords":
+        "一次性將 MIDI 和弦的音符從低到高或從高到低依次錯開。",
+      "materialcraft-find-dead-ends": "跳轉到未連接任何材質輸出的分支。",
+      "materialcraft-trace-impact":
+        "查看從所選節點到受其影響的各個輸出的最短路徑。",
+      "effectcraft-find-gaps": "跳轉到工作區內沒有啓用任何視覺圖層的幀。",
+      "effectcraft-find-busy-frames":
+        "跳轉到可見圖層最多的區間，查看哪些圖層相互重疊。",
+      "notecraft-show-backlinks":
+        "打開筆記本中其他頁面里連結到當前頁面的引用段落。",
+      "notecraft-find-broken-links":
+        "從搜索中掃描筆記本並列出無法解析的本地連結目標，且不創建新頁面。",
+      "mailcraft-split-inbox":
+        "在收件箱中將郵件列表和自動通知與直接對話清晰分開。",
+      "mailcraft-check-audience":
+        "在全部回復時醒目標示顯示自上次回復以來新增的收件人，並同時呈現外部和仿冒地址檢查結果。",
+      "vectorcraft-compare-gaps":
+        "直接在畫布上標出一排選中形狀中那一處不均勻的間距。",
+      "vectorcraft-flag-fractional-edges":
+        "匯出前，按你的匯出比例列出邊緣落在整像素之間的形狀。",
+      "lightcraft-focus-peaking": "醒目標示清晰的邊緣，檢查對焦效果。",
+      "lightcraft-blink-compare":
+        "在完全相同的平移和縮放下來回切換兩張照片，讓細微的對焦和曝光差異一目瞭然。",
+      "solidcraft-check-bed-fit":
+        "按六個軸向檢查實體與列印機成型空間和邊緣餘量的匹配情況。",
+      "solidcraft-compare-blanks":
+        "按實體比較矩形方料與圓棒毛坯的餘量、去除體積與材料利用率。",
+      "texturecraft-check-seams":
+        "將合成通道的對邊與鄰近像素梯度對比，並標出最明顯的平鋪接縫。",
+      "texturecraft-budget-maps":
+        "按貼圖集和通道估算含多級漸遠紋理的顯存佔用，並對比全分辨率與半分辨率格式。",
+      "photocraft-check-fringes": "在選擇並遮住中識別淺色和深色底色光暈雜邊。",
+      "posthog-rotate-dashboards":
+        "在團隊共用的一塊螢幕上全屏輪播產品、收入和可靠性儀錶盤。",
+      "opendesign-comments": "在 OpenDesign 評論中提及 @Claude。",
+      "opendesign-check-tap-targets": "在當前預覽尺寸下查找過小的按鈕和連結。",
+      "presenton-comments": "讓 @Claude 優化單頁投影片。",
+      "presenton-flag-overflow": "跳轉到文字被裁切的投影片。",
+      "pireel-import-captions": "將 SRT 檔案匯入時間線，生成可編輯的字幕。",
+      "pireel-correct-all": "批量更正字幕中的名稱或短語，保留原有時間。",
+      "musescore-find-parallels":
+        "使用原生選中狀態逐步定位兩個聲部之間的平行五度與平行八度。",
+      "musescore-check-page-turns": "跳轉到休止時間不足以翻頁的分譜分頁處。",
+      "audacity-detect-plosives":
+        "為語音錄音中的爆破音和砰聲添加標記，方便逐個修復。",
+      "audacity-tame-sibilance": "柔化語音錄音中刺耳的 S 和 SH 聲。",
+
+      "excalidraw-code-window":
+        "為 Excalidraw 草圖中的程式碼片段加上語法醒目提示。",
+      "super-productivity-focus3":
+        "釘選今天的三項要務。摺疊其他工作後，緊急工作仍會顯示。",
+      "squoosh-batch-compression":
+        "比較檔案大小，逐一儲存 JPEG 圖片，或將所有圖片打包成一個 ZIP 檔。",
+      "opencode-review": "將檔案標示為已檢閱，然後跳至下一處差異。",
+      "figcraft-classic-tools":
+        "將工具固定在頂端，左側顯示圖層，右側顯示設計選項。",
+      "photocraft-history-wipe":
+        "拖曳分隔線，比較目前的畫布與釘選在歷史記錄中的版本。",
+      "pdfcraft-compare-ocr": "比對內嵌文字與新的掃描結果，選擇要取代的區域。",
+      "hyperframes-linked-narration": "試聽新錄音，一次替換字幕和對應的音訊。",
+    },
+    modImages: {
+      figcraft: {
+        before: "所選圖層下方的浮動工具列",
+        after: "選取相同圖層，工具列固定在頂端",
+      },
+      pdfcraft: {
+        before: "保留原始發票號碼",
+        after: "已選取以修正後的總額取代",
+      },
+      hyperframes: {
+        before: "準備好與原字幕比對的新錄音",
+        after: "更新後的字幕和錄音，以及復原按鈕",
+      },
+    },
+    freeAlternative: "{{product}} 的免費開放原始碼替代方案",
+    excalidrawIntro:
+      "在共用白板上繪製流程圖。加入 Tidy diagram 來對齊相連的圖形，或將試算表中的儲存格貼上為可編輯的表格。",
+    otherAlternatives: "{{product}} 的其他替代方案",
+    openpencilIntro:
+      "開啟 .fig 檔案，在本機編輯圖層。在 Agent-Native 中為 OpenPencil 加入模組，即可重新對應字型或查看圖層間距。",
+    figcraftIntro:
+      "將設計好的畫面串連成可點選的原型。在 Agent-Native 中為 FigCraft 加入模組，即可標示過小的觸控區域，或測試較長的標籤能否完整顯示。",
+    photocraftIntro:
+      "使用圖層和遮色片編輯相片。透過 Agent-Native 為 PhotoCraft 加入可拖曳的分隔線，拖曳分隔線就能比對編輯後的相片和先前的版本。",
+    modDetail: {
+      about: "關於 {{app}}",
+      more: "更多 {{app}} 模組",
+      alternativeInfo:
+        "{{app}} 是 {{product}} 的開放原始碼替代方案。你可以免費下載，並透過 Agent-Native 自訂功能。",
+      appInfo: "免費下載 {{app}}，並透過 Agent-Native 自訂功能。",
+      get: "在 Agent-Native 中取得",
+      selectMod: "在 {{app}} 頁面的模組清單中選取「{{name}}」。",
+      narrationExample:
+        "特寫圖單獨呈現 Narration 面板，使用範例字幕和模擬音訊。",
+      before: "修改前",
+      after: "修改後",
+      figcraft:
+        "在「View → Panels」中選擇「Classic UI」。在左側選取圖層，再到右側調整填色。從同一個選單切回原本的介面時，畫布上的所有元素都會留在原位。 如果工具列顯示為精簡模式，請加寬編輯器。",
+      pdfcraft:
+        "在 OCR Verify 中比較內嵌文字和新掃描結果。保留發票號碼，選取修正後的總額，然後套用變更。",
+      hyperframes:
+        "在「Narration」中選取一則字幕，編輯該行文字，再選擇一段錄音。試聽兩段錄音，確認新錄音能在下一個提示點前播完。套用變更即可同時更新文字和音訊。",
+      toolbarDiscussion: "為什麼 Figma 使用者希望將工具列移到頂端",
+      host: "{{app}} 的模組",
+    },
+    storeName: "商店",
+    discover: "探索",
+    appsAndMods: "應用程式和模組",
+    openInApp: "在應用程式中開啟",
+    openInAgentNative: "在 Agent-Native 中開啟",
+    seeAllMods: "查看所有模組",
+    trademarkNotice:
+      "所有商標均屬其各自所有者所有。收錄並不表示存在關聯或獲得認可。",
+    seeAll: "查看全部",
+    featured: "精選應用程式",
+    creative: "創作工具",
+    communication: "溝通協作",
+    data: "資料與圖表",
+    media: "音訊與影片",
+    popularMods: "熱門模組",
+    searchMods: "搜尋模組",
+    viewMod: "查看模組",
+    overview: "概覽",
+    sort: "排序方式",
+    category: "分類",
+    stars: "GitHub 星號",
+    name: "名稱",
+    productivity: "生產力",
+    documents: "文件和筆記",
+    utilities: "瀏覽器與公用程式",
+    develop: "開發工具",
+    modsShelf: "免費模組",
+    title: "用你的 AI 代理自訂開源應用程式。",
+    tagline:
+      "免費開源應用程式，打造成你自己的樣子。告訴你的 AI 代理要改什麼，或安裝社群模組。可搭配你現有的 Claude 或 ChatGPT 方案。",
+    demo: "安裝兩個 FigCraft 模組，再請 Claude 加入只編輯文字的工具。",
+    browseAll: "瀏覽所有應用程式",
+    mods: "免費模組",
+    framework:
+      "透過 Agent-Native 框架，讓人與代理共用工具和資料，一起自訂應用程式。",
+    download: "下載 macOS 版",
+    apps: "應用程式",
+    intro: "探索免費開源應用程式。",
+    search: "搜尋應用程式",
+    results: "結果",
+    more: "更多應用程式",
+    clear: "清除搜尋",
+    make: "用框架建置應用程式",
+    templates: "從可執行的範本開始",
+    begin: "快速入門",
+    all: "所有應用程式",
+    get: "下載 Agent-Native",
+    source: "檢視原始碼",
+    explore: "探索更多",
+    open: "開啟 {{app}}",
+    desktop: "桌面預覽版",
+    web: "網頁應用程式",
+    project: "原始碼專案",
+    view: "查看應用程式",
+    sidebarMod: "釘選聊天，一眼看見回覆。",
+    pickerMod: "指出要讓代理程式修改的頁面元素。",
+    cornersMod: "減少按鈕和輸入欄的圓角。",
+    scrollMod: "讓捲軸更容易拖曳。",
+    craftTagline: "{{product}} 的開放原始碼替代方案",
+    summaries: {
+      opendesign: "直接在原型上標註意見。",
+      pireel: "在 Mac 上編輯影片和字幕。",
+      presenton: "建立及編輯簡報。",
+
+      audacity: "離線錄製及編輯多軌音訊。",
+      "chrome-devtools": "在 Chromium 中檢查本機網頁。",
+      codeedit: "使用 Swift 原生編輯器編輯專案。",
+      compositor: "使用免費的開源編輯器以圖層編輯影像。",
+      helio: "支援特殊音階的開源音樂音序器。",
+      immich: "在 Linux x64 上於本機整理相片和影片。",
+      lapce: "在以 Rust 撰寫的快速編輯器中編輯程式碼。",
+      musescore: "免費、開源的樂譜編寫軟體。",
+      opendaw: "在免費的開源工作室中創作音樂，無須註冊。",
+      rustyfiles: "一款以 Rust 撰寫的快速檔案管理員。",
+      storybook: "預覽本機 Storybook 的元件。",
+      appflowy: "用筆記和資料庫規劃專案。",
+      dbeaver: "用一款免費工具查詢幾乎任何資料庫。",
+      posthog: "瀏覽 PostHog 專案的儀表板。",
+      plannotator: "註解計畫並審查變更。",
+      hyperframes: "將 HTML 與 CSS 轉成影片，在本機算圖。",
+      clips: "錄製螢幕並分享教學。",
+      design: "在無限畫布上建構應用程式。",
+      mail: "在原有的 Gmail 收件匣中閱讀及回覆郵件。",
+      calendar: "與現有的 Google 日曆同步。",
+      "super-productivity": "離線規劃任務並記錄時間，無須帳號。",
+      readest: "閱讀電子書、標記段落並做筆記。",
+      marimo: "在響應式 Python 筆記本中探索資料。",
+      drawdb: "設計資料庫表格並產生 SQL。",
+      figcraft: "設計介面和互動原型。",
+      photocraft: "編輯相片、遮色片和 PSD 圖層。",
+      vectorcraft: "繪製向量圖並調整路徑。",
+      filmcraft: "剪輯影片並調整顏色和聲音。",
+      lightcraft: "處理 RAW 相片並調整光線和色彩。",
+      pdfcraft: "閱讀、整理和保護 PDF。",
+      effectcraft: "製作動態圖形和視覺特效。",
+      designcraft: "為印刷出版排版。",
+      wordcraft: "撰寫文件並設定格式。",
+      soundcraft: "錄製和編輯音軌。",
+      deckcraft: "製作簡報。",
+      cadcraft: "繪製技術圖。",
+      gridcraft: "用試算表管理資料和公式。",
+      texturecraft: "在 3D 模型上繪製紋理。",
+      materialcraft: "建立程序化 3D 材質。",
+      solidcraft: "建立參數化 3D 零件。",
+      notecraft: "匯入 OneNote 檔案。關閉分頁後變更會遺失。",
+      mailcraft: "離線瀏覽範例收件匣、行事曆和聯絡人。",
+      artcraft: "用 AI 產生圖片和影片。",
+      anicraft: "製作二維向量動畫。",
+      fontcraft: "比較和管理字型。",
+      loopcraft: "編排節拍和歌曲。",
+      stencilcraft: "設計切割範本。",
+      opencode: "用你選擇的 AI 模型撰寫與編輯程式碼。",
+      t3: "管理程式設計代理和專案。",
+      excalidraw: "在白板上繪製手繪風格的圖表。",
+      mermaid: "將文字轉換成流程圖和循序圖。",
+      squoosh: "壓縮圖片並比較畫質。",
+      jsoncrack: "以互動圖形式檢視 JSON。",
+      stackedit: "撰寫 Markdown 並即時預覽。",
+      svgedit: "繪製圖示並編輯 SVG。",
+      jspaint: "用經典像素筆刷繪圖。",
+      graphviz: "算繪 DOT 圖並匯出圖表。",
+      memos: "在私密筆記本中快速記錄。",
+      "open-webui": "在私密工作區中與你連接的 AI 模型聊天。",
+      zen: "以 Firefox 為基礎的瀏覽器，具備工作區與分割檢視。",
+      syncthing: "私密地讓資料夾與其他裝置保持同步。",
+      openslide: "用 React 建構互動式簡報，並在同一個專案中進行簡報。",
+      brave: "封鎖廣告與追蹤器，瀏覽更快、更私密。",
+      univer: "編輯建立在開源引擎上的試算表。",
+      mailspring: "在一個快速的收件匣中閱讀多個帳號的郵件。",
+      "code-server": "在瀏覽器分頁中執行 VS Code。",
+      zed: "一款高效能的開源程式碼編輯器。",
+      ghostty: "一款快速、支援 GPU 加速且具原生介面的終端機。",
+      openclaw: "一款在你自己電腦上執行的開源 AI 助理。",
+      markmap: "將 Markdown 大綱轉換為互動式心智圖。",
+      worldmonitor: "在一張即時地圖上追蹤全球新聞與事件。",
+      openpencil: "在本機畫布上設計畫面與 .fig 檔案。",
+      sculta: "建立 3D 零件模型並匯出 GLB、STL 或 STEP。",
+      comfyui: "用節點建構影像工作流程。",
+      pixelorama: "繪製像素畫，並逐格製作精靈動畫。",
+      opencut: "在時間軸上剪輯影片，檔案保留在你的裝置上。",
+    },
+  },
   siteContent: {
     recipeWhen: "何時使用",
     howOften: "使用頻率",
@@ -69,6 +853,7 @@ const messages = {
   header: {
     docs: "檔案",
     templates: "應用程式",
+    download: "下載",
     skills: "技能",
     searchAria: "搜尋檔案",
     searchPlaceholder: "搜尋檔案...",
@@ -118,9 +903,10 @@ const messages = {
     translationViewOriginal: "查看英文原文",
   },
   search: {
-    dialogLabel: "搜尋檔案",
-    placeholder: "搜尋檔案...",
-    empty: "輸入內容以搜尋所有檔案",
+    dialogLabel: "搜尋",
+    placeholder: "搜尋…",
+    empty: "搜尋應用程式、模組和文件",
+    loading: "正在搜尋文件…",
     toggleChatSidebar: "切換聊天側邊欄",
     loadError: "搜尋無法載入。請再試一次。",
     retry: "再試一次",
@@ -564,11 +1350,12 @@ const messages = {
       body: "Agent 和 UI 共享相同的能力。使用你自己的 LLM，並隨處部署。",
     },
     footer: {
-      tagline: "面向 agentic 應用的框架。",
+      tagline: "你的應用程式應該適應你。",
       framework: "框架",
-      ecosystem: "生態系",
+      resources: "資源",
       community: "社群",
-      legal: "法律",
+      company: "公司",
+      overview: "概覽",
       docs: "文件",
       download: "下載",
       apps: "應用",
@@ -598,10 +1385,26 @@ const messages = {
     },
   },
   templatesPage: {
+    launchApps: {
+      mail: {
+        name: "郵件",
+        description: "在原有的 Gmail 收件匣中閱讀及回覆郵件。",
+      },
+      calendar: { name: "行事曆", description: "與現有的 Google 日曆同步。" },
+      content: { name: "文件", description: "同步 Notion 工作區中的頁面。" },
+      "team-chat": {
+        name: "團隊聊天",
+        description: "連結團隊現有的 Slack 工作區。",
+      },
+      design: { name: "設計", description: "將點子做成互動式原型。" },
+      clips: { name: "螢幕錄影", description: "錄製螢幕並分享操作示範。" },
+    },
     title: "您擁有的開放原始碼、Agent-Native 應用程式",
     eyebrow: "從一個可執行的 app 開始，讓 agent 繼續改進它。",
     body: "你可以自訂一切。",
     firstPartyTitle: "Agent-Native 官方應用程式",
+    downloadDesktopApp: "下載桌面應用程式",
+    legacyApps: "舊版應用程式",
     community: "想要空白應用？從框架指南開始從零建置。",
     createYourOwn: "從零開始",
     communityTitle: "社群應用程式",
@@ -620,6 +1423,7 @@ const messages = {
     customizeOnline: "線上",
     customizeOnlineBadge: "加入等候名單",
     customizeLocally: "本機",
+    newerAppNote: "桌面應用程式會開啟較新版本的 {{name}}，與此範本各自獨立。",
     communityNew: "新應用程式",
     communityComingSoon: "即將推出",
     communityGithubStars: "{{count}} 個 GitHub 星星",
@@ -994,7 +1798,7 @@ const messages = {
           "Agent-Native Calendar 是一款免費開放原始碼的 AI 排程助理，可連線至 Google Calendar。使用 AI 代理管理活動、尋找會議時間，或分享預約連結讓其他人可以與你預約。",
         question2: "我可以連線哪些行事曆？",
         answer2:
-          "連線多個 Google 帳戶，即可一起檢視它們的活動。新建與更新的活動會寫入所選帳戶的主要行事曆。你也可以顯示唯讀的 ICS 或 webcal 訂閱；這些並非與 Outlook 或 Apple 行事曆的雙向整合。共用的 Google 行事曆僅供檢視，不會阻擋預約的可用性。",
+          "連線多個 Google 帳戶，即可一起檢視它們的活動。新建與更新的活動會寫入所選帳戶的主要行事曆。你也可以顯示唯讀的 ICS 或 webcal 訂閱；這些並非與 Outlook 或 Apple 行事曆的雙向整合。共用的 Google 行事曆僅供檢視。",
         question3: "AI 代理能對我的行事曆做什麼？",
         answer3:
           "你的 AI 代理可以查看你的行程、尋找可用的會議時間，並建立或改期活動。當你請它尋找時間時，會檢查你的可用性規則與現有活動，在可存取的情況下還會檢查指定與會者的忙碌/空閒資訊。會議被預約前，由你選擇建議的時間。",
@@ -2164,11 +2968,59 @@ const messages = {
     },
   },
   downloadPage: {
+    getApp: "取得 {{app}}",
+    alreadyInstalled: "已安裝 Agent-Native？",
+    makeMod: "製作自己的模組",
+    pickModApp: "開啟「模組」，為 {{app}} 選擇「製作模組」。",
+    pickMod: "開啟「模組」，點選「製作模組」，再選擇支援的應用程式。",
+    describeMod: "向代理程式描述想做的變更，試用後再決定是否保留。",
+    openMods: "開啟模組",
+    setupApp: "打造專屬的 {{app}}",
+    setupIntro: "新增功能，讓 {{app}} 更符合你的工作習慣。",
+    getVia: "透過 Agent-Native 取得",
+    standard: "偏好標準版嗎？",
+    downloadFrom: "從 {{host}} 下載",
+    openListing: "開啟 {{app}} 的商店頁面",
+    backHere: "然後回到這裡。",
+    chooseInstaller: "選擇安裝程式",
+    openInstaller: "安裝 Agent-Native",
+    continueApp: "繼續使用 {{app}}",
+    returnHere: "在商店的 {{app}} 頁面選擇「取得」即可安裝。",
+    openApp: "在 Agent-Native 中開啟 {{app}}",
+    otherDownloads: "其他下載選項",
+    chooseMac:
+      "在 Mac 上打開「蘋果」選單，選擇「關於這台 Mac」即可查看晶片型號。",
+    downloading: "正在下載 Agent-Native",
+    mobileTitle: "在電腦上繼續",
+    shareDesktop: "分享下載連結",
+    emailTitle: "取得 Agent-Native 桌面版",
+    emailHint: "輸入電子郵件地址，即可收到電腦版下載連結。",
+    emailSend: "以電子郵件接收連結",
+    emailSent: "請到收件匣查看下載連結。",
+    emailError: "無法傳送連結。請稍後再試。",
+    emailBusy: "傳送中…",
+    emailLimit: "要求過於頻繁。請稍後再試。",
+    emailAddress: "電子郵件地址",
+    afterInstall: "安裝後",
+    findApp: "在商店中尋找 {{app}}",
+    notAvailable: "無法使用",
+    cached: "正在顯示已儲存的版本 {{version}}。",
+    getNotified: "接收通知",
     title: "下載 Agent-Native",
-    body: "試用適用於會議、設計、簡報、資料、排程、郵件等場景的智能體應用程式，全部整合在一個桌面應用程式中。",
+    body: "目前支援搭載 Apple 晶片的 Mac。加入下方的 Windows 或 Linux 候補名單，版本推出時我們會以電子郵件通知你。",
+    bodyWithIntel:
+      "目前支援搭載 Apple 晶片或 Intel 晶片的 Mac。加入下方的 Windows 或 Linux 候補名單，版本推出時我們會以電子郵件通知你。",
+    bodyWithLinux:
+      "目前支援 {{mac}} 和 Linux。加入下方的 Windows 候補名單，版本推出時我們會以電子郵件通知你。",
+    bodyAvailable: "適用於 {{platforms}}。",
+    installWindows: "開啟下載的 .exe 檔案，依照安裝程式的指示操作。",
+    installLinux: "使用 chmod +x 讓下載的 .AppImage 檔案可執行，然後執行它。",
+    joined: "已加入候補名單。版本推出時我們會以電子郵件通知你。",
     openDesktop: "開啟 Agent-Native",
     downloadInstaller: "下載安裝程式",
     downloadStarted: "已開始下載",
+    installMac:
+      "打開下載的 .dmg 檔案，將 Agent-Native 拖到「應用程式」檔案夾，再從該處開啟。",
     downloadAgain: "沒有成功？再試一次下載",
     loadError: "無法載入最新桌面安裝程式。",
     mountError:
@@ -2182,28 +3034,23 @@ const messages = {
     runFromSource: "自行建置",
     runFromSourceBody:
       "透過命令列建立一個 Agent-Native 應用程式，並在 macOS、Windows 或 Linux 上本機執行。",
+    comingSoon: "即將推出",
     platforms: {
       mac: {
         primary: "下載 Apple Silicon 版本",
-        alternative: "Intel Mac 版本",
+        primaryIntel: "下載 Intel 版本",
         gridPrimary: "Apple Silicon",
         gridAlternative: "Intel",
       },
       windows: {
-        primary: "下載 Windows 版本",
-        alternative: "ARM64",
-        gridPrimary: "x64 安裝程式",
-        gridAlternative: "Arm64 安裝程式",
-        note: "Windows 10 或更高版本。",
+        primary: "下載 Windows (x64) 版本",
+        primaryArm64: "下載 Windows (arm64) 版本",
       },
       linux: {
-        primary: "下載 Linux 封存包",
-        appImage: "下載 AppImage",
-        deb: "下載 .deb",
-        gridPrimary: "x86_64",
-        gridAppImage: "通用",
-        gridDeb: "Debian / Ubuntu",
-        note: "封存包無需 FUSE 即可使用。某些發行版上的 AppImage 可能需要 FUSE 2。",
+        primary: "下載 Linux (x64) 版本",
+        primaryArm64: "下載 Linux (arm64) 版本",
+        gridPrimary: "x64",
+        gridAlternative: "arm64",
       },
     },
   },
@@ -2500,6 +3347,12 @@ const messages = {
     },
   },
   nav: {
+    modCli: "模組 CLI 與技能",
+    modStart: "快速入門",
+    modInstall: "複製並啟動應用程式",
+    modStack: "尋找並疊加模組",
+    modPublish: "建立並發布模組",
+    modReference: "CLI 參考",
     overview: "概覽",
     coreArchitecture: "核心架構",
     dataAuthGovernance: "資料、認證與治理",
@@ -2587,6 +3440,7 @@ const messages = {
     databaseProviders: "資料庫提供者",
     databaseNeon: "Neon Postgres",
     databaseSupabase: "Supabase Postgres",
+    databasePrismaPostgres: "Prisma Postgres",
     databaseAwsRds: "Amazon RDS for PostgreSQL",
     databaseCloudSql: "Cloud SQL for PostgreSQL",
     databaseAzurePostgres: "Azure Database for PostgreSQL",
@@ -2594,6 +3448,7 @@ const messages = {
     internationalization: "國際化",
     localFileMode: "本機檔案模式",
     fileUploads: "檔案上傳",
+    stagedUploads: "分階段上傳",
     deployment: "部署",
     deploymentOverview: "總覽",
     deploymentProviders: "託管服務提供者",
@@ -2757,6 +3612,51 @@ const messages = {
     formsIntegrations: "跨應用使用",
     docsComponents: "Docs Components",
     formsDevelopers: "開發者指南",
+  },
+  desktopHome: {
+    title: "你的應用程式應該{{word}}你。",
+    word: "適應",
+    intro: "安裝免費的開源應用程式，再用你自己的 AI 代理或社群模組修改它們。",
+    explore: "探索應用程式",
+    heroVideo: "Agent-Native Desktop 中，應用程式商店與代理對話並排開啟",
+    frictionTitle: "打造專屬應用程式，隨時保持最新。",
+    frictionBody: "AI 代理可以改程式碼，但設定、建置和更新仍然要你自己來。",
+    onYourOwn: "靠你自己",
+    withAgentNative: "使用 Agent-Native",
+    routeStart: "開源應用程式",
+    routeEnd: "你的自訂應用程式",
+    clone: "複製",
+    setUp: "設定",
+    edit: "編輯",
+    build: "建置",
+    debug: "除錯",
+    rebuild: "重新建置",
+    update: "更新",
+    pick: "挑選",
+    prompt: "提出需求",
+    use: "使用",
+    appsTitle: "整間商店的免費應用程式，都能隨心自訂。",
+    appsBody: "繪製設計草圖、編輯相片、撰寫程式碼或瀏覽網頁。",
+    subscriptionTitle: "使用你現有的訂閱",
+    subscriptionBody:
+      "透過 ChatGPT 訂閱使用 Codex，或透過 Claude 訂閱使用 Claude Code。Agent-Native 也支援 Antigravity、Muse Code、Cursor、OpenCode 等。",
+    changeTitle: "請代理幫你修改",
+    changeBody: "用自己的話描述需求，代理就會直接在應用程式中完成修改。",
+    changeVideo: "代理依照對話請求修改 {{app}}",
+    modsTitle: "安裝社群模組",
+    modsBody: "模組是別人做好並分享出來的修改。一鍵取得，也可以分享你自己的。",
+    browseMods: "瀏覽所有模組",
+    modVideo: "在 {{app}} 中安裝社群模組",
+    agentTitle: "一個代理，串連你的所有應用程式",
+    agentBody:
+      "你的代理可以從一個應用程式讀取內容，再到另一個應用程式中操作。不必複製貼上。",
+    agentVideo: "一個代理從一個應用程式讀取內容，並在另一個應用程式中操作",
+    pauseFilm: "暫停動畫",
+    playFilm: "播放動畫",
+    endTitle: "讓每個應用程式都屬於你",
+    endBody: "因為沒有兩個人使用應用程式的方式完全相同。",
+    source: "Agent-Native Desktop {{link}}。",
+    sourceLink: "免費且開源",
   },
 };
 

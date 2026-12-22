@@ -8,6 +8,7 @@ import {
   strokeHiddenByColor,
   strokeIsVisible,
   strokeShowPatch,
+  textStrokeAddPatch,
 } from "./position-helpers";
 
 describe("resolveRestoredStrokeStyle", () => {
@@ -138,5 +139,13 @@ describe("insideStrokeBoxSizing", () => {
     expect(
       insideStrokeBoxSizing({ boxSizing: "content-box", paddingLeft: "16px" }),
     ).toEqual({});
+  });
+});
+
+describe("textStrokeAddPatch", () => {
+  it("never writes the Mixed selection placeholder as a color", () => {
+    expect(textStrokeAddPatch("Mixed")["-webkit-text-stroke-color"]).toBe(
+      "#000000",
+    );
   });
 });

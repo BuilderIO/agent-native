@@ -108,6 +108,22 @@ describe("first-party BigQuery execution metadata", () => {
     },
   );
 
+  it("marks a result that filled the row LIMIT as truncated", async () => {
+    runQuery.mockResolvedValue({
+      rows: Array.from({ length: 5000 }, (_, n) => ({ n })),
+      schema: [{ name: "n", type: "INTEGER" }],
+      truncated: false,
+    });
+    await expect(
+      queryFirstPartyAnalyticsInBigQuery("SELECT n", [], {
+        projectId: "example-project",
+        datasetId: "analytics",
+        tableId: "example_events",
+        fullyQualified: "example-project.analytics.example_events",
+      }),
+    ).resolves.toMatchObject({ truncated: true });
+  });
+
   it("passes a resumable query's deadline to runQuery", async () => {
     runQuery.mockResolvedValue({ rows: [], schema: [] });
     const deadline = new AbortController();

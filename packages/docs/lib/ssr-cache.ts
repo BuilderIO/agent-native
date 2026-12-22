@@ -22,10 +22,48 @@ export const COMMUNITY_APP_SSR_CACHE_HEADERS = {
 
 export function applyDocsSsrCacheKeyHeaders(
   headers: Headers,
-  options: { varyByQuery?: boolean; varyByLegacyRecovery?: boolean } = {},
+  options: {
+    pathname?: string;
+    varyByQuery?: boolean;
+    varyByLegacyRecovery?: boolean;
+  } = {},
 ): void {
   if (options.varyByQuery) {
     headers.set("netlify-vary", resolveSsrNetlifyQueryVary(true));
+    return;
+  }
+  // Both the public 404 and preview HTML need the same set of cache keys,
+  // regardless of which URL reaches a cold edge first.
+  if (
+    options.pathname &&
+    /^\/(?:[a-z]{2}-[a-z]{2}\/)?(?:framework|docs\/(?:desktop|mods)|apps\/(?:store|mods)\/[^/]+)$/i.test(
+      normalizeDocsCachePathname(options.pathname),
+    )
+  ) {
+    if (headers.get("netlify-vary")?.trim().toLowerCase() !== "query") {
+      const vary = resolveSsrNetlifyQueryVary(
+        false,
+        options.varyByLegacyRecovery,
+      );
+      headers.set("netlify-vary", `${vary}|preview`);
+    }
+    return;
+  }
+  if (
+    options.pathname &&
+    /^\/(?:[a-z]{2}-[a-z]{2}\/)?apps(?:\/mods)?$/i.test(
+      normalizeDocsCachePathname(options.pathname),
+    ) &&
+    headers.get("netlify-vary")?.trim().toLowerCase() !== "query"
+  ) {
+    const vary = resolveSsrNetlifyQueryVary(
+      false,
+      options.varyByLegacyRecovery,
+    );
+    headers.set(
+      "netlify-vary",
+      `${vary}|preview|appsCutover|tab|app|mod|category|q`,
+    );
     return;
   }
   if (options.varyByLegacyRecovery) {
@@ -50,6 +88,7 @@ export function isMutableCommunityAppPath(pathname: string): boolean {
   return (
     appsPath[0] === "apps" &&
     (appsPath.length === 1 ||
+      (appsPath[1] === "mods" && appsPath.length === 2) ||
       (appsPath[1] === "community" && appsPath.length >= 3))
   );
 }

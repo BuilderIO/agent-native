@@ -168,6 +168,7 @@ export function createGitHubRepoFilesAction(
       "List, search, read, create/update, and delete GitHub repository files through the configured GitHub connector or GITHUB_TOKEN. Uses GitHub REST APIs directly; it does not clone repositories or use a filesystem sandbox.",
     schema: GitHubRepoFilesActionSchema,
     http: false,
+    mcpTool: false,
     planMode: {
       effect: (args) =>
         args.operation === "list" ||

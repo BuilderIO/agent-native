@@ -84,7 +84,7 @@ export function wireChatStarterContract(
   $2
     realtime: isPrivateChatRoute(pathname)
       ? { reason: "Keep chat threads and navigation current across tabs." }
-      : undefined,`,
+      : false,`,
     ),
   );
 }

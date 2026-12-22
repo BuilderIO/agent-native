@@ -1,11 +1,11 @@
 // @vitest-environment happy-dom
 
+import { Toolbar } from "@agent-native/toolkit/ui/base-ui/toolbar";
+import { TooltipProvider } from "@agent-native/toolkit/ui/base-ui/tooltip";
 import type { InteractPreviewTheme } from "@shared/preview-color-scheme";
 import { act, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-
-import { TooltipProvider } from "@/components/ui/tooltip";
 
 import { renderInteractBrowserControls } from "./responsive-interact-toolbar";
 
@@ -37,7 +37,11 @@ async function mount(node: ReactNode) {
   document.body.appendChild(host);
   const root = createRoot(host);
   await act(async () => {
-    root.render(<TooltipProvider>{node}</TooltipProvider>);
+    root.render(
+      <TooltipProvider>
+        <Toolbar>{node}</Toolbar>
+      </TooltipProvider>,
+    );
   });
   unmounts.push(() =>
     act(async () => root.unmount()).then(() => host.remove()),
@@ -63,6 +67,7 @@ function makeArgs() {
     interactPreviewTheme: {
       scheme: "light",
       displayMode: "light",
+      shownScheme: "light",
       pickerVisible: true,
       darkAvailable: true,
     } as InteractPreviewTheme,
@@ -73,6 +78,7 @@ function makeArgs() {
     interactFormat: "responsive",
     setInteractFormat: vi.fn(),
     handleInteractDeviceChange: vi.fn(),
+    handleInteractRotate: vi.fn(),
     handleInteractFixedSizeChange: vi.fn(),
   };
   return {
@@ -130,6 +136,7 @@ describe("renderInteractBrowserControls", () => {
     args.editorModes.interactPreviewTheme = {
       scheme: null,
       displayMode: "light",
+      shownScheme: "light",
       pickerVisible: false,
       darkAvailable: false,
     };
@@ -158,7 +165,7 @@ describe("renderInteractBrowserControls", () => {
     expect(args.editorModes.handleScreenReload).toHaveBeenCalledTimes(1);
   });
 
-  it("reads the pane's rendered size on the device button, not the device's, and wires Format", async () => {
+  it("reads the pane's rendered size on the device button, not the device's, and wires the device kinds", async () => {
     const args = makeArgs();
     const host = await mount(renderInteractBrowserControls(asArgs(args)));
     const device = host.querySelector("[data-design-interact-device]");
@@ -166,17 +173,12 @@ describe("renderInteractBrowserControls", () => {
       "designEditor.responsiveInteract.deviceSize|1104|848",
     );
     await click(device);
-    const fixed = Array.from(
-      document.querySelectorAll<HTMLElement>(
-        "[data-design-interact-format] button",
-      ),
-    ).find(
-      (item) =>
-        item.textContent === "designEditor.responsiveInteract.formatFixed",
+    const desktop = document.querySelector(
+      "[data-design-interact-device-kind] [aria-label='designEditor.responsiveInteract.deviceDesktop']",
     );
-    await click(fixed ?? null);
+    await click(desktop);
     expect(
-      args.editorActiveScreenAndGeometry.setInteractFormat,
-    ).toHaveBeenCalledExactlyOnceWith("fixed");
+      args.editorActiveScreenAndGeometry.handleInteractDeviceChange,
+    ).toHaveBeenCalledExactlyOnceWith('MacBook Air 13"');
   });
 });

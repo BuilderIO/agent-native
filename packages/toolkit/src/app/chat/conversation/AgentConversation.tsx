@@ -15,7 +15,7 @@ import React from "react";
 import ReactMarkdown, { defaultUrlTransform } from "react-markdown";
 import remarkGfm from "remark-gfm";
 
-import { Skeleton } from "../../../ui/skeleton.js";
+import { Skeleton } from "../../agentkit/react/controls.js";
 import { loadCodeHighlighter } from "../../code-highlighter.js";
 import { ActionChatUiSurface } from "../chat/action-chat-ui-surface.js";
 import { NewTabLinkIndicator } from "../chat/new-tab-link-indicator.js";
@@ -29,20 +29,13 @@ import {
   resolveBuiltinFallbackToolRenderer,
   isBuiltinDataWidgetActionRenderer,
 } from "../chat/widgets/builtin-tool-renderers.js";
-import {
-  MessageScroller,
-  MessageScrollerButton,
-  MessageScrollerContent,
-  MessageScrollerItem,
-  MessageScrollerProvider,
-  MessageScrollerViewport,
-} from "../components/ui/message-scroller.js";
 import { HighlightedCodeBlock as SharedHighlightedCodeBlock } from "../HighlightedCodeBlock.js";
 import { McpAppRenderer } from "../mcp-apps/McpAppRenderer.js";
 import {
   SESSION_REPLAY_BLOCK_PROPS,
   SESSION_REPLAY_MASK_PROPS,
 } from "../session-replay-privacy.js";
+import { MessageScroller } from "./MessageScroller.js";
 import type {
   AgentConversationAttachment,
   AgentConversationArtifact,
@@ -83,42 +76,27 @@ export function AgentConversation({
           <span {...SESSION_REPLAY_MASK_PROPS}>{error}</span>
         </div>
       )}
-      <MessageScrollerProvider autoScroll>
-        <MessageScroller className="agent-conversation__scroller">
-          <MessageScrollerViewport
-            className={cn("agent-conversation__timeline", timelineClassName)}
-          >
-            <MessageScrollerContent>
-              {loading && messages.length === 0 ? (
-                <MessageScrollerItem>
-                  <ConversationLoading
-                    label={t("agentChat.conversation.loading")}
-                  />
-                </MessageScrollerItem>
-              ) : messages.length === 0 ? (
-                <MessageScrollerItem>
-                  <ConversationEmpty
-                    icon={<IconClock size={18} />}
-                    title={emptyTitle ?? t("agentChat.conversation.empty")}
-                    description={emptyDescription}
-                  />
-                </MessageScrollerItem>
-              ) : (
-                messages.map((message) => (
-                  <MessageScrollerItem
-                    key={message.id}
-                    messageId={message.id}
-                    scrollAnchor={message.role === "user"}
-                  >
-                    <AgentConversationMessageView message={message} />
-                  </MessageScrollerItem>
-                ))
-              )}
-            </MessageScrollerContent>
-          </MessageScrollerViewport>
-          <MessageScrollerButton />
-        </MessageScroller>
-      </MessageScrollerProvider>
+      <MessageScroller {...(timelineClassName ? { timelineClassName } : {})}>
+        {loading && messages.length === 0 ? (
+          <ConversationLoading label={t("agentChat.conversation.loading")} />
+        ) : messages.length === 0 ? (
+          <ConversationEmpty
+            icon={<IconClock size={18} />}
+            title={emptyTitle ?? t("agentChat.conversation.empty")}
+            {...(emptyDescription ? { description: emptyDescription } : {})}
+          />
+        ) : (
+          messages.map((message) => (
+            <div
+              key={message.id}
+              data-message-id={message.id}
+              data-scroll-anchor={message.role === "user" ? "" : undefined}
+            >
+              <AgentConversationMessageView message={message} />
+            </div>
+          ))
+        )}
+      </MessageScroller>
       {composer}
     </section>
   );

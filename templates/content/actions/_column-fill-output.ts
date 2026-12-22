@@ -15,6 +15,7 @@ export const columnFillOutput = z.object({
   propertyId: z.string(),
   instruction: z.string(),
   rewrite: z.boolean(),
+  ruleId: z.string().nullable(),
   status: z.enum(["running", "stopping", "stopped", "done"]),
   total: z.number(),
   settled: z.number(),

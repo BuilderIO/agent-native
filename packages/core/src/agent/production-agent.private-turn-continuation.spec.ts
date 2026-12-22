@@ -121,6 +121,7 @@ describe("private turn continuation paths", () => {
           return;
         }
         if (streamCall === 2) {
+          yield { type: "text-delta", text: "The draft is ready. " };
           yield {
             type: "tool-input-start",
             id: "readback-call-interrupted",
@@ -130,13 +131,11 @@ describe("private turn continuation paths", () => {
         }
         yield {
           type: "text-delta",
-          text: `Saved draft: ${PRIVATE_DRAFT_CANARY}`,
+          text: "Saved the draft.",
         };
         yield {
           type: "assistant-content",
-          parts: [
-            { type: "text", text: `Saved draft: ${PRIVATE_DRAFT_CANARY}` },
-          ],
+          parts: [{ type: "text", text: "Saved the draft." }],
         };
         yield { type: "stop", reason: "end_turn" };
       },
@@ -165,13 +164,19 @@ describe("private turn continuation paths", () => {
     expect(ledger.rawEvents.some((event) => event.type === "error")).toBe(
       false,
     );
-    expect(ledger.rawEvents).toContainEqual(
+    expect(messages.flatMap((message) => message.content)).toContainEqual(
       expect.objectContaining({
         type: "text",
-        text: `Saved draft: ${PRIVATE_DRAFT_CANARY}`,
+        text: expect.stringContaining(
+          "<interrupted-assistant-prefix>\nThe draft is ready.",
+        ),
         omitFromPersistedHistory: true,
       }),
     );
+    expect(ledger.rawEvents).toContainEqual({
+      type: "text",
+      text: "Saved the draft.",
+    });
     expect(JSON.stringify(ledger.persistedEvents)).not.toContain(
       PRIVATE_DRAFT_CANARY,
     );
@@ -250,13 +255,10 @@ describe("private turn continuation paths", () => {
     expect(ledger.rawEvents.some((event) => event.type === "error")).toBe(
       false,
     );
-    expect(ledger.rawEvents).toContainEqual(
-      expect.objectContaining({
-        type: "text",
-        text: "Draft saved and confirmed.",
-        omitFromPersistedHistory: true,
-      }),
-    );
+    expect(ledger.rawEvents).toContainEqual({
+      type: "text",
+      text: "Draft saved and confirmed.",
+    });
     expect(JSON.stringify(ledger.persistedEvents)).not.toContain(
       PRIVATE_DRAFT_CANARY,
     );
@@ -306,13 +308,11 @@ describe("private turn continuation paths", () => {
         }
         yield {
           type: "text-delta",
-          text: `Chunk resumed: ${PRIVATE_DRAFT_CANARY}`,
+          text: "Resumed and confirmed the draft.",
         };
         yield {
           type: "assistant-content",
-          parts: [
-            { type: "text", text: `Chunk resumed: ${PRIVATE_DRAFT_CANARY}` },
-          ],
+          parts: [{ type: "text", text: "Resumed and confirmed the draft." }],
         };
         yield { type: "stop", reason: "end_turn" };
       },
@@ -368,13 +368,10 @@ describe("private turn continuation paths", () => {
     expect(ledger.rawEvents.some((event) => event.type === "error")).toBe(
       false,
     );
-    expect(ledger.rawEvents).toContainEqual(
-      expect.objectContaining({
-        type: "text",
-        text: `Chunk resumed: ${PRIVATE_DRAFT_CANARY}`,
-        omitFromPersistedHistory: true,
-      }),
-    );
+    expect(ledger.rawEvents).toContainEqual({
+      type: "text",
+      text: "Resumed and confirmed the draft.",
+    });
     expect(JSON.stringify(ledger.persistedEvents)).not.toContain(
       PRIVATE_DRAFT_CANARY,
     );
@@ -532,16 +529,11 @@ describe("private turn continuation paths", () => {
         }
         yield {
           type: "text-delta",
-          text: `Read back draft: ${PRIVATE_READBACK_CANARY}`,
+          text: "Verified the saved draft.",
         };
         yield {
           type: "assistant-content",
-          parts: [
-            {
-              type: "text",
-              text: `Read back draft: ${PRIVATE_READBACK_CANARY}`,
-            },
-          ],
+          parts: [{ type: "text", text: "Verified the saved draft." }],
         };
         yield { type: "stop", reason: "end_turn" };
       },
@@ -587,13 +579,10 @@ describe("private turn continuation paths", () => {
     expect(ledger.rawEvents.some((event) => event.type === "error")).toBe(
       false,
     );
-    expect(ledger.rawEvents).toContainEqual(
-      expect.objectContaining({
-        type: "text",
-        text: `Read back draft: ${PRIVATE_READBACK_CANARY}`,
-        omitFromPersistedHistory: true,
-      }),
-    );
+    expect(ledger.rawEvents).toContainEqual({
+      type: "text",
+      text: "Verified the saved draft.",
+    });
     expect(JSON.stringify(ledger.persistedEvents)).not.toContain(
       PRIVATE_READBACK_CANARY,
     );
@@ -863,13 +852,11 @@ describe("private turn continuation paths", () => {
         }
         yield {
           type: "text-delta",
-          text: `Confirmed: ${PRIVATE_READBACK_CANARY}`,
+          text: "Confirmed the saved draft.",
         };
         yield {
           type: "assistant-content",
-          parts: [
-            { type: "text", text: `Confirmed: ${PRIVATE_READBACK_CANARY}` },
-          ],
+          parts: [{ type: "text", text: "Confirmed the saved draft." }],
         };
         yield { type: "stop", reason: "end_turn" };
       },
@@ -910,17 +897,13 @@ describe("private turn continuation paths", () => {
     expect(getDraft).toHaveBeenCalledTimes(1);
     expect(setRunErrorSpy).not.toHaveBeenCalled();
     expect(run2LiveEvents.some((event) => event.type === "error")).toBe(false);
-    expect(run2LiveEvents).toContainEqual(
-      expect.objectContaining({
-        type: "text",
-        text: `Confirmed: ${PRIVATE_READBACK_CANARY}`,
-        omitFromPersistedHistory: true,
-      }),
-    );
+    const finalReply = { type: "text", text: "Confirmed the saved draft." };
+    expect(run2LiveEvents).toContainEqual(finalReply);
     const persistedAfterRun2 = await runStore.getCurrentTurnEventsForThread(
       threadId,
       turnId,
     );
+    expect(persistedAfterRun2).toContainEqual(finalReply);
     expect(JSON.stringify(persistedAfterRun2)).not.toContain(
       PRIVATE_READBACK_CANARY,
     );

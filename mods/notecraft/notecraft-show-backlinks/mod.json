@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "notecraft-show-backlinks",
+  "app": "notecraft",
+  "title": "Show backlinks",
+  "description": "Open referring paragraphs from other pages in your notebooks that link to the current page.",
+  "summary": "Open referring paragraphs from other pages in your notebooks that link to the current page.",
+  "base": "f3b267d4c2e13ea82058001ad140839b9d851b0e",
+  "version": 1,
+  "defaultOn": false,
+  "icon": "assets/icon.svg",
+  "promoTile": "assets/preview-1.webp",
+  "screenshots": ["assets/preview-1.webp", "assets/preview-2.webp"],
+  "author": "Agent Native",
+  "kind": "source",
+  "metadata": {
+    "intent": "Add a Show backlinks command to NoteCraft's page and paragraph link menus that scans open notebooks using NoteCraft's forward link resolution (ignoring external URLs and self-links), lists every referring paragraph in a native right-side panel with section trails and snippets, jumps directly to the referring page and block on click, and closes cleanly with Close or Esc."
+  }
+}

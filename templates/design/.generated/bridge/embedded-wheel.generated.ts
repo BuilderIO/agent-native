@@ -31,6 +31,7 @@ export const embeddedWheelBridgeScript: string = `"use strict";
     var wheelSeq = 0;
     var hostAnswersWheels = false;
     var pendingAnimationCheck = null;
+    var awaitingParsedDocument = false;
     var refreshFrozenAnimations = false;
     var frozenAnimationTargets = /* @__PURE__ */ new Set();
     var frozenAnimationSlots = /* @__PURE__ */ new Set();
@@ -140,7 +141,17 @@ export const embeddedWheelBridgeScript: string = `"use strict";
     function checkAnimationsAfterLayout(refreshFrozen) {
       if (!editingSafetyEnabled) return;
       refreshFrozenAnimations || (refreshFrozenAnimations = refreshFrozen);
-      if (pendingAnimationCheck) return;
+      if (pendingAnimationCheck || awaitingParsedDocument) return;
+      if (document.readyState === "loading") {
+        awaitingParsedDocument = true;
+        document.addEventListener("readystatechange", function parsed() {
+          if (document.readyState === "loading") return;
+          document.removeEventListener("readystatechange", parsed);
+          awaitingParsedDocument = false;
+          checkAnimationsAfterLayout(false);
+        });
+        return;
+      }
       if (typeof ResizeObserver === "undefined") {
         refreshFrozenAnimations = false;
         syncEditingSafetyStyle();
@@ -158,12 +169,15 @@ export const embeddedWheelBridgeScript: string = `"use strict";
       });
       pendingAnimationCheck.observe(document.documentElement);
     }
-    if (document.readyState === "loading") {
-      syncEditingSafetyStyle(false);
-      checkAnimationsAfterLayout(true);
-    } else {
-      syncEditingSafetyStyle();
+    function refreshEditingSafety() {
+      if (document.readyState === "loading") {
+        syncEditingSafetyStyle(false);
+        checkAnimationsAfterLayout(true);
+      } else {
+        syncEditingSafetyStyle();
+      }
     }
+    refreshEditingSafety();
     function inlineAnimationDeclarations(value) {
       return (value || "").split(";").filter(function(declaration) {
         return /^\\s*(?:--[\\w-]+|(?:-webkit-)?animation(?:-[\\w-]+)?)\\s*:/.test(
@@ -598,7 +612,7 @@ export const embeddedWheelBridgeScript: string = `"use strict";
           }
           if (nextEditingSafetyEnabled !== editingSafetyEnabled) {
             editingSafetyEnabled = nextEditingSafetyEnabled;
-            syncEditingSafetyStyle();
+            refreshEditingSafety();
           }
         }
       }

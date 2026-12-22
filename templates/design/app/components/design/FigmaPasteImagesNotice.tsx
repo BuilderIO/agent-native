@@ -1,39 +1,27 @@
-/**
- * Shown after a clipboard paste whose IMAGE fills could not be resolved. A
- * Figma clipboard carries image hashes, never bytes, so the fix is an image the
- * user already has, the original `.fig`, or a connected token. Collapsed it is
- * one line of state; the choices and the opt-out live behind the expand,
- * because most pastes are geometry work where the missing photos do not matter
- * yet.
- *
- * The expand is a popover rather than in-place content: a toast sits at the
- * bottom of the viewport and Sonner measures a custom toast once, so growing
- * this element pushed the choices off the bottom of the screen.
- */
-
 import {
   actionErrorMessage,
   callAction,
 } from "@agent-native/core/client/hooks";
 import { useT } from "@agent-native/core/client/i18n";
+import { IconButton } from "@agent-native/toolkit/ui/base-ui/button";
 import {
-  IconBellOff,
-  IconChevronDown,
-  IconPhotoOff,
-  IconPhotoUp,
-  IconPlugConnected,
-  IconUpload,
-  IconX,
-} from "@tabler/icons-react";
+  Callout,
+  CalloutActions,
+  CalloutIcon,
+  CalloutText,
+} from "@agent-native/toolkit/ui/base-ui/callout";
+import {
+  Menu,
+  MenuItem,
+  MenuPopup,
+  MenuSeparator,
+  MenuTrigger,
+} from "@agent-native/toolkit/ui/base-ui/menu";
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
+import { ChevronDownIcon, Cross2Icon } from "@radix-ui/react-icons";
+import { IconPhotoOff } from "@tabler/icons-react";
 import { useMemo, useRef, useState } from "react";
-import { toast } from "sonner";
 
-import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from "@/components/ui/popover";
-import { Separator } from "@/components/ui/separator";
 import {
   hydrateImagesFromFig,
   MAX_FIG_UPLOAD_MB,
@@ -43,7 +31,6 @@ import {
   listMissingFigmaImages,
   type MissingFigmaImage,
 } from "@/lib/figma-missing-images";
-import { cn } from "@/lib/utils";
 
 interface FigmaPasteImagesNoticeProps {
   count: number;
@@ -128,7 +115,10 @@ export function FigmaPasteImagesNotice({
     uploadTargetRef.current = null;
     if (!file || !target) return;
     if (!isImageFile(file)) {
-      toast.error(t("designEditor.import.figmaPasteUploadImageInvalid"));
+      toast.add({
+        type: "error",
+        title: t("designEditor.import.figmaPasteUploadImageInvalid"),
+      });
       return;
     }
     await fillImage(target, file);
@@ -140,9 +130,11 @@ export function FigmaPasteImagesNotice({
   ) {
     const { hash } = target.image;
     setBusy(true);
-    const loadingToastId = toast.loading(
-      t("designEditor.toasts.imageUploading"),
-    );
+    const loadingToastId = toast.add({
+      type: "loading",
+      title: t("designEditor.toasts.imageUploading"),
+      timeout: 0,
+    });
     let wroteAny = false;
     try {
       const partial = partialFillsRef.current.get(hash);
@@ -180,17 +172,22 @@ export function FigmaPasteImagesNotice({
       }
       partialFillsRef.current.delete(hash);
       setFilled((current) => new Set(current).add(hash));
-      toast.success(t("designEditor.import.figmaPasteUploadImageSuccess"));
+      toast.add({
+        type: "success",
+        title: t("designEditor.import.figmaPasteUploadImageSuccess"),
+      });
       if (target.othersMissing <= 0) onClose();
     } catch (error) {
-      toast.error(t("designEditor.import.figmaPasteUploadImageError"), {
+      toast.add({
+        type: "error",
+        title: t("designEditor.import.figmaPasteUploadImageError"),
         description:
           actionErrorMessage(error) ??
           (error instanceof Error ? error.message : t("common.genericError")),
       });
     } finally {
       if (wroteAny) onHydrated();
-      toast.dismiss(loadingToastId);
+      toast.close(loadingToastId);
       setBusy(false);
     }
   }
@@ -201,14 +198,15 @@ export function FigmaPasteImagesNotice({
     if (!file) return;
     const validationError = validateFigUploadFile(file);
     if (validationError) {
-      toast.error(
-        t(
+      toast.add({
+        type: "error",
+        title: t(
           validationError === "too-large"
             ? "designEditor.import.errors.figFileTooLarge"
             : "designEditor.import.figmaHydrationInvalidFig",
           { max: MAX_FIG_UPLOAD_MB },
         ),
-      );
+      });
       return;
     }
     setBusy(true);
@@ -220,20 +218,24 @@ export function FigmaPasteImagesNotice({
         fallbackErrorMessage: t("designEditor.import.figmaHydrationFigError"),
       });
       if (result.error) {
-        toast.error(result.error);
+        toast.add({ type: "error", title: result.error });
         return;
       }
       const resolved = result.totalResolved ?? 0;
       onHydrated();
       onClose();
-      toast.success(t("designEditor.import.figmaHydrationSuccess"), {
+      toast.add({
+        type: "success",
+        title: t("designEditor.import.figmaHydrationSuccess"),
         description: t(
           "designEditor.import.figmaHydrationFigSuccessDescription",
           { count: resolved, plural: resolved === 1 ? "" : "s" },
         ),
       });
     } catch (error) {
-      toast.error(t("designEditor.import.figmaHydrationFigError"), {
+      toast.add({
+        type: "error",
+        title: t("designEditor.import.figmaHydrationFigError"),
         description:
           error instanceof Error ? error.message : t("common.genericError"),
       });
@@ -242,14 +244,8 @@ export function FigmaPasteImagesNotice({
     }
   }
 
-  const rowClass =
-    "flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left text-xs text-foreground transition-[background-color,opacity] hover:bg-accent focus-visible:bg-accent focus-visible:outline-none disabled:opacity-50";
-
   return (
-    <div
-      ref={setNoticeEl}
-      className="w-full rounded-lg border border-border bg-popover p-1.5 text-popover-foreground shadow-lg"
-    >
+    <Callout ref={setNoticeEl} variant="surface" color="gray">
       <input
         ref={figInputRef}
         type="file"
@@ -264,116 +260,90 @@ export function FigmaPasteImagesNotice({
         className="hidden"
         onChange={(event) => void handleImageSelected(event)}
       />
-      <div className="flex items-center gap-2 px-1">
-        <IconPhotoOff className="size-4 shrink-0 text-muted-foreground" />
-        <span className="min-w-0 flex-1 truncate text-xs">
-          {t("designEditor.import.figmaPasteImagesNeedToken", {
-            count: remaining,
-            plural: remaining === 1 ? "" : "s",
-          })}
-        </span>
-        <Popover open={expanded} onOpenChange={setExpanded}>
-          <PopoverTrigger
-            aria-label={t("designEditor.import.figmaHydrationDialogTitle")}
-            className="grid size-6 shrink-0 place-items-center rounded-md text-muted-foreground transition-[background-color,color] hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+      <CalloutIcon>
+        <IconPhotoOff />
+      </CalloutIcon>
+      <CalloutText className="min-w-0 flex-1 truncate">
+        {t("designEditor.import.figmaPasteImagesNeedToken", {
+          count: remaining,
+          plural: remaining === 1 ? "" : "s",
+        })}
+      </CalloutText>
+      <CalloutActions>
+        <Menu open={expanded} onOpenChange={setExpanded}>
+          <MenuTrigger
+            render={
+              <IconButton
+                variant="ghost"
+                color="gray"
+                aria-label={t("designEditor.import.figmaHydrationDialogTitle")}
+              />
+            }
           >
-            <IconChevronDown
-              className={cn(
-                "size-3.5 transition-transform duration-200 ease-[var(--ease-collapse)]",
-                expanded && "rotate-180",
-              )}
-            />
-          </PopoverTrigger>
-          <PopoverContent
-            container={noticeEl}
-            side="top"
-            align="end"
-            sideOffset={8}
-            className="w-56 origin-[--radix-popover-content-transform-origin] p-1"
-          >
+            <ChevronDownIcon />
+          </MenuTrigger>
+          <MenuPopup size="sm" container={noticeEl} side="top" align="end">
             {missingImages.length === 1 ? (
-              <button
-                type="button"
-                className={rowClass}
+              <MenuItem
                 disabled={busy}
                 onClick={() => chooseImage(missingImages[0]!)}
               >
-                <IconPhotoUp className="size-3.5 shrink-0 text-muted-foreground" />
                 {t("designEditor.import.figmaPasteUploadImage")}
-              </button>
+              </MenuItem>
             ) : missingImages.length > 1 ? (
               <>
-                <div className="max-h-48 overflow-y-auto">
-                  {missingImages.map((image, index) => (
-                    <button
-                      key={image.hash}
-                      type="button"
-                      className={rowClass}
-                      disabled={busy}
-                      onClick={() => chooseImage(image)}
-                    >
-                      <IconPhotoUp className="size-3.5 shrink-0 text-muted-foreground" />
-                      <span className="min-w-0 truncate">
-                        {t("designEditor.import.figmaPasteUploadImageFor", {
-                          name:
-                            image.layerName ??
-                            t(
-                              "designEditor.import.figmaPasteImageFallbackName",
-                              {
-                                index: index + 1,
-                              },
-                            ),
-                        })}
-                      </span>
-                    </button>
-                  ))}
-                </div>
-                <Separator className="my-1" />
+                {missingImages.map((image, index) => (
+                  <MenuItem
+                    key={image.hash}
+                    disabled={busy}
+                    onClick={() => chooseImage(image)}
+                  >
+                    {t("designEditor.import.figmaPasteUploadImageFor", {
+                      name:
+                        image.layerName ??
+                        t("designEditor.import.figmaPasteImageFallbackName", {
+                          index: index + 1,
+                        }),
+                    })}
+                  </MenuItem>
+                ))}
+                <MenuSeparator />
               </>
             ) : null}
-            <button
-              type="button"
-              className={rowClass}
+            <MenuItem
               disabled={busy}
               onClick={() => figInputRef.current?.click()}
             >
-              <IconUpload className="size-3.5 shrink-0 text-muted-foreground" />
-              {t("designEditor.import.figmaHydrationChooseFig")}
-            </button>
-            <button
-              type="button"
-              className={rowClass}
+              {t("designEditor.import.figmaHydrationChooseFig")}…
+            </MenuItem>
+            <MenuItem
               disabled={busy}
               onClick={() => {
                 onClose();
                 onConnect();
               }}
             >
-              <IconPlugConnected className="size-3.5 shrink-0 text-muted-foreground" />
-              {t("designEditor.import.figmaHydrationConnectAndLoad")}
-            </button>
-            <button
-              type="button"
-              className={cn(rowClass, "text-muted-foreground")}
+              {t("designEditor.import.figmaHydrationConnectAndLoad")}…
+            </MenuItem>
+            <MenuItem
               onClick={() => {
                 onDismissForever();
                 onClose();
               }}
             >
-              <IconBellOff className="size-3.5 shrink-0" />
               {t("designEditor.import.figmaPasteImagesDontShowAgain")}
-            </button>
-          </PopoverContent>
-        </Popover>
-        <button
-          type="button"
+            </MenuItem>
+          </MenuPopup>
+        </Menu>
+        <IconButton
+          variant="ghost"
+          color="gray"
           aria-label={t("home.cancel")}
           onClick={onClose}
-          className="grid size-6 shrink-0 place-items-center rounded-md text-muted-foreground transition-[background-color,color] hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
         >
-          <IconX className="size-3.5" />
-        </button>
-      </div>
-    </div>
+          <Cross2Icon />
+        </IconButton>
+      </CalloutActions>
+    </Callout>
   );
 }

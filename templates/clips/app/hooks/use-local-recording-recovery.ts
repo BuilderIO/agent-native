@@ -254,6 +254,7 @@ export function offerLocalRecording(options: {
       id: RECOVERY_TOAST_ID,
       duration: Infinity,
       closeButton: true,
+      position: "bottom-center",
       cancel: {
         label: recoveryMessage("recordRoute.remindTomorrow"),
         onClick: () => {

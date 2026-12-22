@@ -17,6 +17,7 @@ import { cn } from "@/lib/utils";
 import {
   DOCUMENT_EDITOR_PAGE_TITLE_SIZE_CLASS_NAME,
   DOCUMENT_EDITOR_TITLE_CLASS_NAME,
+  documentEditorBodyClassName,
 } from "./document-editor-layout";
 import {
   adoptOwnConfirmedBases,
@@ -2923,13 +2924,27 @@ describe("document editor layout", () => {
   it("keeps prose titles on the reading column", () => {
     expect(documentEditorTitleRegionClassName(false)).toContain("max-w-3xl");
     expect(documentEditorTitleRegionClassName(false)).toContain("pb-8");
+    expect(documentEditorTitleRegionClassName(false)).toContain("pt-3");
+    expect(documentEditorTitleRegionClassName(false)).toContain("sm:pt-14");
+  });
+
+  it("widens only a Full width page's title and text", () => {
+    expect(documentEditorTitleRegionClassName(false, "page", true)).toContain(
+      "max-w-none",
+    );
+    expect(
+      documentEditorTitleRegionClassName(false, "page", true),
+    ).not.toContain("max-w-3xl");
+    expect(documentEditorBodyClassName("page", true)).toContain("max-w-none");
+    expect(documentEditorBodyClassName("page")).toContain("max-w-3xl");
+    expect(documentEditorBodyClassName("preview", true)).toContain("max-w-3xl");
   });
 
   // oracle-change: removed an absence test for the collection starter button that #7138 deleted; nothing renders it and no string for it remains.
 
   it("gives database pages a wider database surface", () => {
     expect(documentEditorTitleRegionClassName(true)).toContain("max-w-none");
-    expect(documentEditorTitleRegionClassName(true)).toContain("pt-14");
+    expect(documentEditorTitleRegionClassName(true)).toContain("pt-3");
     expect(documentEditorTitleRegionClassName(true)).toContain("sm:pt-7");
     expect(documentEditorTitleRegionClassName(true)).toContain("pb-2");
     expect(documentEditorDatabaseRegionClassName()).toContain("max-w-none");

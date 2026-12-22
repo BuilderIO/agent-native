@@ -1,9 +1,13 @@
 import assert from "node:assert/strict";
 import { rmSync } from "node:fs";
+import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-import { runWithRequestContext } from "@agent-native/core/server";
+import {
+  loadActionsFromStaticRegistry,
+  runWithRequestContext,
+} from "@agent-native/core/server";
 import { eq, inArray } from "drizzle-orm";
 import {
   afterAll,
@@ -14,6 +18,17 @@ import {
   it,
   vi,
 } from "vitest";
+
+import { createMCPServerForRequest } from "../../../packages/core/src/mcp/build-server.js";
+import type { ImportContentResult } from "../shared/import/api.js";
+
+const requireFromCore = createRequire(
+  new URL("../../../packages/core/package.json", import.meta.url),
+);
+const [{ Client }, { InMemoryTransport }] = await Promise.all([
+  import(requireFromCore.resolve("@modelcontextprotocol/client")),
+  import(requireFromCore.resolve("@modelcontextprotocol/server")),
+]);
 
 const writeAppStateMock = vi.hoisted(() => vi.fn(async () => undefined));
 const listContentOrganizationMembershipsMock = vi.hoisted(() =>
@@ -141,6 +156,19 @@ vi.mock("@agent-native/core/extensions/url-safety", async (importOriginal) => ({
   ...(await importOriginal()),
   ssrfSafeFetch: signedFiles.fetch,
 }));
+const recordChangeSpy = vi.hoisted(() => vi.fn());
+vi.mock("@agent-native/core/server", async (importOriginal) => {
+  const original =
+    await importOriginal<typeof import("@agent-native/core/server")>();
+  recordChangeSpy.mockImplementation(original.recordChange);
+  return { ...original, recordChange: recordChangeSpy };
+});
+vi.mock("@agent-native/creative-context/server", async (importOriginal) => ({
+  ...(await importOriginal<
+    typeof import("@agent-native/creative-context/server")
+  >()),
+  getGenerationCreativeContext: vi.fn(async () => null),
+}));
 
 const TEST_DB_PATH = join(
   tmpdir(),
@@ -174,11 +202,17 @@ let undoContentImport: typeof import("./undo-content-import.js").default;
 let listDocumentHistory: typeof import("./list-document-history.js").default;
 let deleteDocumentRecursive: typeof import("./delete-document.js").deleteDocumentRecursive;
 let personalContentSpaceId: typeof import("./_content-spaces.js").personalContentSpaceId;
+let updateDocument: typeof import("./update-document.js").default;
+let editDocument: typeof import("./edit-document.js").default;
+let setPageNames: typeof import("./set-page-names.js").default;
 
 beforeAll(async () => {
   process.env.DATABASE_URL = `pglite:${TEST_DB_PATH}`;
   ({ getDb, schema } = await import("../server/db/index.js"));
   createDocument = (await import("./create-document.js")).default;
+  updateDocument = (await import("./update-document.js")).default;
+  editDocument = (await import("./edit-document.js")).default;
+  setPageNames = (await import("./set-page-names.js")).default;
   importContent = (await import("./import-content.js")).default;
   undoContentImport = (await import("./undo-content-import.js")).default;
   listDocumentHistory = (await import("./list-document-history.js")).default;
@@ -1733,5 +1767,314 @@ describe("wiki links", () => {
         .from(schema.pageNames)
         .where(eq(schema.pageNames.documentId, roadmapId)),
     ).toEqual([]);
+  });
+
+  const PERSON = { caller: "frontend" as const, userEmail: OWNER };
+  const AGENT = { caller: "tool" as const, userEmail: OWNER };
+
+  async function bodyOf(id: string) {
+    const [page] = await getDb()
+      .select({ content: schema.documents.content })
+      .from(schema.documents)
+      .where(eq(schema.documents.id, id));
+    return page.content;
+  }
+
+  async function importOne(name: string, text: string) {
+    const applied = await asOwner(() =>
+      importContent.run(
+        { files: [{ name, text }], parentId: PARENT_ID, dryRun: false },
+        PERSON,
+      ),
+    );
+    const id = applied.pages[0]?.id;
+    assert(id);
+    return id;
+  }
+
+  it("WL-6: greyed links connect when their page is created, renamed into the name, imported or named", async () => {
+    const waitingId = await importOne(
+      "Waiting.md",
+      "[[Arrives later]], [[Renamed in]], [[Imported note]] and [[Alias name#Goals]].\n",
+    );
+    expect(await bodyOf(waitingId)).toContain(
+      "[Arrives later](/wiki/Arrives%20later)",
+    );
+
+    recordChangeSpy.mockClear();
+    const created = await asOwner(() =>
+      createDocument.run(
+        { title: "Arrives later", parentId: PARENT_ID },
+        PERSON,
+      ),
+    );
+    expect(await bodyOf(waitingId)).toContain(
+      `[Arrives later](/page/${created.id})`,
+    );
+    expect(recordChangeSpy).toHaveBeenCalledWith(
+      expect.objectContaining({
+        source: "action",
+        key: "edit-document",
+        resourceType: "document",
+        resourceId: waitingId,
+      }),
+    );
+
+    const draft = await asOwner(() =>
+      createDocument.run({ title: "Draft", parentId: PARENT_ID }, PERSON),
+    );
+    await asOwner(() =>
+      updateDocument.run({ id: draft.id, title: "Renamed in" }, PERSON),
+    );
+    expect(await bodyOf(waitingId)).toContain(
+      `[Renamed in](/page/${draft.id})`,
+    );
+
+    const importedId = await importOne("Imported note.md", "Arrived.\n");
+    expect(await bodyOf(waitingId)).toContain(
+      `[Imported note](/page/${importedId})`,
+    );
+
+    const named = await asOwner(() =>
+      createDocument.run({ title: "Plans", parentId: PARENT_ID }, PERSON),
+    );
+    expect(
+      await asOwner(() =>
+        setPageNames.run({ id: named.id, names: ["Alias name"] }, PERSON),
+      ),
+    ).toEqual({
+      names: ["Alias name"],
+      connected: { pages: 1, links: 1 },
+    });
+    const connected = await bodyOf(waitingId);
+    expect(connected).toContain(`(/page/${named.id}#Goals)`);
+    expect(connected).not.toContain("/wiki/");
+  });
+
+  it("WL-6: a link stays greyed while two pages answer to its name, agents can't edit its page, or a file feeds it", async () => {
+    const waitingId = await importOne(
+      "Still waiting.md",
+      "[[Twin page]], [[Locked out]] and [[Locked anyway]]\n",
+    );
+    await asOwner(() =>
+      createDocument.run({ title: "Twin page", parentId: PARENT_ID }),
+    );
+    await asOwner(() =>
+      createDocument.run({ title: "Twin page", parentId: PARENT_ID }, PERSON),
+    );
+    expect(await bodyOf(waitingId)).toContain("[Twin page](/wiki/Twin%20page)");
+
+    await getDb()
+      .update(schema.documents)
+      .set({ agentTextLocked: 1 })
+      .where(eq(schema.documents.id, waitingId));
+    await asOwner(() =>
+      createDocument.run({ title: "Locked out", parentId: PARENT_ID }, AGENT),
+    );
+    expect(await bodyOf(waitingId)).toContain(
+      "[Locked out](/wiki/Locked%20out)",
+    );
+    await asOwner(() =>
+      createDocument.run(
+        { title: "Locked anyway", parentId: PARENT_ID },
+        PERSON,
+      ),
+    );
+    expect(await bodyOf(waitingId)).toContain(
+      "[Locked anyway](/wiki/Locked%20anyway)",
+    );
+
+    const syncedId = await importOne("Synced copy.md", "[[Synced target]]\n");
+    await getDb()
+      .update(schema.documents)
+      .set({
+        sourceMode: "local-files",
+        sourceKind: "file",
+        sourcePath: "Synced copy.md",
+      })
+      .where(eq(schema.documents.id, syncedId));
+    await asOwner(() =>
+      createDocument.run(
+        { title: "Synced target", parentId: PARENT_ID },
+        PERSON,
+      ),
+    );
+    expect(await bodyOf(syncedId)).toContain(
+      "[Synced target](/wiki/Synced%20target)",
+    );
+  });
+
+  it("WL-9: an agent's Markdown gets wiki-link handling when it asks, with the names it gives", async () => {
+    const target = await asOwner(() =>
+      createDocument.run({ title: "Known target", parentId: PARENT_ID }, AGENT),
+    );
+    const page = await asOwner(() =>
+      createDocument.run(
+        {
+          title: "Agent page",
+          parentId: PARENT_ID,
+          content:
+            "See [[Known target]], [[Nowhere yet]] and `[[Known target]]`.",
+          wikiLinks: true,
+          names: ["agent-page-file", "Agent alias"],
+        },
+        AGENT,
+      ),
+    );
+    expect(await bodyOf(page.id)).toBe(
+      `See [Known target](/page/${target.id}), [Nowhere yet](/wiki/Nowhere%20yet) and \`[[Known target]]\`.`,
+    );
+    expect(
+      (
+        await getDb()
+          .select({ name: schema.pageNames.name })
+          .from(schema.pageNames)
+          .where(eq(schema.pageNames.documentId, page.id))
+      )
+        .map((row) => row.name)
+        .sort(),
+    ).toEqual(["Agent alias", "agent-page-file"]);
+
+    const plain = await asOwner(() =>
+      createDocument.run(
+        {
+          title: "Plain",
+          parentId: PARENT_ID,
+          content: "Leave [[Known target]] alone.",
+        },
+        AGENT,
+      ),
+    );
+    expect(await bodyOf(plain.id)).toBe("Leave [[Known target]] alone.");
+
+    const edit = {
+      id: page.id,
+      baseRevision: page.revision,
+      idempotencyKey: "wiki-links-edit",
+      find: "See ",
+      replace: "Also [[agent-page-file]] and [[Nowhere yet]]. See ",
+      wikiLinks: true,
+    };
+    await asOwner(() => editDocument.run(edit, AGENT));
+    expect(await bodyOf(page.id)).toContain(
+      `Also [agent-page-file](/page/${page.id}) and [Nowhere yet](/wiki/Nowhere%20yet). See`,
+    );
+
+    await asOwner(() =>
+      createDocument.run({ title: "Nowhere yet", parentId: PARENT_ID }, AGENT),
+    );
+    expect(await bodyOf(page.id)).not.toContain("/wiki/");
+    await expect(
+      asOwner(() => editDocument.run(edit, AGENT)),
+    ).resolves.toMatchObject({
+      receipt: { idempotency: { result: "replayed" } },
+    });
+  });
+});
+
+describe("import-content over MCP", () => {
+  async function connectOwner() {
+    const actions = loadActionsFromStaticRegistry({
+      "import-content": await import("./import-content.js"),
+    });
+    const server = await createMCPServerForRequest(
+      {
+        name: "Content",
+        appId: "content",
+        description: "Agent-Native Content",
+        version: "1.0.0-test",
+        actions,
+        productionActions: actions,
+        builtinCrossAppTools: false,
+        externalAgents: { writes: "allowlisted" },
+      },
+      {
+        userEmail: OWNER,
+        orgId: null,
+        orgDomain: undefined,
+        oauthScopes: ["mcp:read", "mcp:write"],
+      },
+      {
+        origin: "http://content.test",
+        transport: "http",
+        inlineMcpApps: false,
+      },
+    );
+    const [clientTransport, serverTransport] =
+      InMemoryTransport.createLinkedPair();
+    const client = new Client({
+      name: "import-content-test",
+      version: "1.0.0",
+    });
+    await Promise.all([
+      client.connect(clientTransport),
+      server.connect(serverTransport),
+    ]);
+    return {
+      client,
+      close: () => Promise.all([client.close(), server.close()]),
+    };
+  }
+
+  it("returns each page's notes, the skipped files and the import ID that undo takes", async () => {
+    const { client, close } = await connectOwner();
+    try {
+      const { tools } = await client.listTools();
+      expect(
+        tools.find((tool: { name: string }) => tool.name === "import-content")
+          ?.outputSchema,
+      ).toMatchObject({ type: "object" });
+
+      const files = [
+        { name: "notes.md", text: "# Notes\n\nSee [the FAQ](./faq.md).\n" },
+        { name: "notes.docx" },
+      ];
+      const call = async (dryRun: boolean) => {
+        const result = await client.callTool({
+          name: "import-content",
+          arguments: { files, parentId: PARENT_ID, dryRun },
+        });
+        expect(result).not.toMatchObject({ isError: true });
+        return result.structuredContent as unknown as ImportContentResult;
+      };
+      const expectReport = (report: ImportContentResult) => {
+        expect(report.importId).toMatch(/^import-/);
+        expect(report.pages).toHaveLength(1);
+        expect(report.pages[0].notes).toEqual(
+          expect.arrayContaining([
+            expect.objectContaining({
+              kind: "link-target-not-imported",
+              samples: ["faq.md"],
+            }),
+          ]),
+        );
+        expect(report.pages[0].coverage).toMatchObject({
+          sourceCharacters: expect.any(Number),
+        });
+        expect(report.skipped).toEqual([
+          { name: "notes.docx", reason: "unsupported-format", format: "docx" },
+        ]);
+      };
+
+      const preview = await call(true);
+      expectReport(preview);
+      expect(preview.pages[0].id).toBeNull();
+      expect(await importedChildren()).toEqual([]);
+
+      const applied = await call(false);
+      expectReport(applied);
+      const pageId = applied.pages[0].id;
+      expect(pageId).toEqual(expect.any(String));
+      expect((await importedChildren()).map((page) => page.id)).toEqual([
+        pageId,
+      ]);
+
+      const undone = await asOwner(() =>
+        undoContentImport.run({ importId: applied.importId }),
+      );
+      expect(undone.trashedIds).toEqual([pageId]);
+    } finally {
+      await close();
+    }
   });
 });

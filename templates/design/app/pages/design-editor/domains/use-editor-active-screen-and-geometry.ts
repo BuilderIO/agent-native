@@ -2,6 +2,7 @@ import {
   useActionMutation,
   tryCallActionKeepalive,
 } from "@agent-native/core/client/hooks";
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import {
   isBoardFile,
   normalizePoisonedBoardNestedCoords,
@@ -27,7 +28,6 @@ import {
   useMemo,
   type SetStateAction,
 } from "react";
-import { toast } from "sonner";
 
 import { trace } from "@/components/design/design-trace";
 import type { DesignMigrationResult } from "@/components/design/editor/MakeRealDialog";
@@ -111,6 +111,7 @@ import {
   DEFAULT_INTERACT_FORMAT,
   findInteractDevicePreset,
   resolveInteractFixedSize,
+  rotateInteractDevice,
   type InteractFormat,
 } from "../responsive-interact";
 import { classifyDesignSaveFailure } from "../save-failure";
@@ -373,6 +374,7 @@ export function useEditorActiveScreenAndGeometry({
   } = editorFilesAndSaving;
 
   const [screenZoom, setScreenZoom] = useState(FOCUSED_SCREEN_ZOOM);
+  const [liveFrameCopyRequested, setLiveFrameCopyRequested] = useState(false);
   const [cameraCommand, setCameraCommand] = useState<{
     fitBounds: FrameBounds;
     canvasZoom?: number;
@@ -474,7 +476,7 @@ export function useEditorActiveScreenAndGeometry({
     const normalized = normalizePoisonedBoardNestedCoords(boardFileContent);
     if (!normalized.changed) return;
     warnIfPoisonedBoardCoordsNormalized(boardFileId, normalized);
-    queueFileContentSave(boardFileId, normalized.html, {
+    void queueFileContentSave(boardFileId, normalized.html, {
       expectedVersionHash: sourceContentHash(boardFileContent),
     });
   }, [boardFileContent, boardFileId, canEditDesign, queueFileContentSave]);
@@ -1131,7 +1133,10 @@ export function useEditorActiveScreenAndGeometry({
         options,
       );
       if (!committed) {
-        toast.error(t("designEditor.patchProof.selectorMissing"));
+        toast.add({
+          type: "error",
+          title: t("designEditor.patchProof.selectorMissing"),
+        });
       }
       return committed;
     },
@@ -1611,6 +1616,7 @@ export function useEditorActiveScreenAndGeometry({
           setInteractDeviceName,
           setInteractDeviceSize,
           setInteractTheme,
+          setInteractFormat,
           setMode,
           setOverviewSelectedScreenIds,
           setOverviewInteractScreenId,
@@ -1661,6 +1667,7 @@ export function useEditorActiveScreenAndGeometry({
                 });
               },
           selectTargetScreen: !widgetEmbed,
+          requestLiveFrameCopy: () => setLiveFrameCopyRequested(true),
         },
         command,
       ),
@@ -1680,10 +1687,9 @@ export function useEditorActiveScreenAndGeometry({
 
   // Resolve the design-level source type + capability map so the inspector can
   // gate the real-app affordances (jump-to-source, prop write-back).
-  const activeCanvasSourceType = resolveOverviewScreenSourceType(
-    activeOverviewScreen,
-    designSourceType,
-  );
+  const activeCanvasSourceType = activeOverviewScreen
+    ? resolveOverviewScreenSourceType(activeOverviewScreen, designSourceType)
+    : "inline";
 
   const handleZoomIn = useCallback(() => {
     trace("tool", "zoom-in", {});
@@ -1695,11 +1701,20 @@ export function useEditorActiveScreenAndGeometry({
   }, [setZoom]);
   const handleInteractDeviceChange = useCallback((name: string) => {
     setInteractDeviceName(name);
+    setInteractFormat("fixed");
     const preset = findInteractDevicePreset(name);
     if (preset) {
       setInteractDeviceSize({ width: preset.width, height: preset.height });
     }
   }, []);
+  const handleInteractRotate = useCallback(() => {
+    const next = rotateInteractDevice({
+      name: interactDeviceName,
+      ...interactDeviceSize,
+    });
+    setInteractDeviceName(next.name);
+    setInteractDeviceSize({ width: next.width, height: next.height });
+  }, [interactDeviceName, interactDeviceSize]);
   const handleInteractFixedSizeChange = useCallback(
     (size: { width?: number; height?: number }) => {
       const next = resolveInteractFixedSize(interactDeviceSize, size);
@@ -1799,10 +1814,13 @@ export function useEditorActiveScreenAndGeometry({
     overviewZoom,
     setZoom,
     applyDesignEditorCommand,
+    liveFrameCopyRequested,
+    setLiveFrameCopyRequested,
     activeCanvasSourceType,
     handleZoomIn,
     handleZoomOut,
     handleInteractDeviceChange,
+    handleInteractRotate,
     handleInteractFixedSizeChange,
     handleCycleFile,
   };

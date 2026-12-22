@@ -170,6 +170,50 @@ describe("applyDocSurgically", () => {
     }
   });
 
+  it("lets the new doc fill the closing empty line when told not to keep it", () => {
+    const editor = makeEditor("Alpha\n\nBeta");
+    try {
+      editor.commands.insertContentAt(editor.state.doc.content.size, {
+        type: "paragraph",
+      });
+      expect(editor.state.doc.childCount).toBe(3);
+
+      const target = parse(editor, "Alpha\n\nBeta\n\ntyped by tab B");
+      expect(
+        applyDocSurgically(editor, target, { keepTrailingBlankLine: false }),
+      ).toBe("applied");
+      expect(editor.state.doc.eq(target)).toBe(true);
+    } finally {
+      editor.destroy();
+    }
+  });
+
+  it("still keeps the line to type on after a closing block that is not a paragraph", () => {
+    const editor = makeEditor("Alpha\n\n```\ncode\n```");
+    try {
+      if (editor.state.doc.lastChild?.type.name !== "paragraph") {
+        editor.commands.insertContentAt(editor.state.doc.content.size, {
+          type: "paragraph",
+        });
+      }
+      const childCountBefore = editor.state.doc.childCount;
+
+      const target = parse(editor, "Alpha CHANGED\n\n```\ncode\n```");
+      expect(target.lastChild?.type.name).toBe("codeBlock");
+      expect(
+        applyDocSurgically(editor, target, { keepTrailingBlankLine: false }),
+      ).toBe("applied");
+
+      const doc = editor.state.doc;
+      expect(doc.childCount).toBe(childCountBefore);
+      expect(doc.lastChild?.type.name).toBe("paragraph");
+      expect(doc.lastChild?.content.size).toBe(0);
+      expect(doc.firstChild?.textContent).toBe("Alpha CHANGED");
+    } finally {
+      editor.destroy();
+    }
+  });
+
   it("converges across a sequence of inserts, deletes, and rewrites", () => {
     const editor = makeEditor("Alpha\n\nBravo\n\nCharlie");
     const steps = [

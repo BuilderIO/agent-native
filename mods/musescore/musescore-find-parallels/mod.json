@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "musescore-find-parallels",
+  "app": "musescore",
+  "title": "Find parallels",
+  "summary": "Step through parallel 5ths and octaves between two parts using native selection.",
+  "description": "Analyze two selected monophonic parts at shared note attacks to spot parallel 5ths, parallel octaves and parallel unisons without writing colors or text into your score. Open Plugins > Find parallels to step through each suspect pair with Previous and Next using MuseScore's native note selection. Turn it off anytime to remove the QML plugin cleanly.",
+  "base": "9d6f24d9cdf7293a1c6e9c5486e8f281ea18c91bf6794c48bc20ded255e63207",
+  "version": 1,
+  "defaultOn": false,
+  "icon": "assets/icon.svg",
+  "promoTile": "assets/preview-1.webp",
+  "screenshots": ["assets/preview-1.webp", "assets/preview-2.webp"],
+  "author": "Agent Native",
+  "kind": "preset",
+  "metadata": {
+    "musescoreVersion": "4.7.8",
+    "nativeExternalAppId": "musescore",
+    "nativeExternalModId": "find-parallels",
+    "menuPath": "Plugins > Find parallels"
+  }
+}

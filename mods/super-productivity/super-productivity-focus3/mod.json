@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "super-productivity-focus3",
+  "app": "super-productivity",
+  "title": "Today three",
+  "description": "Pin up to three tasks in Today and fold the rest away without hiding urgent work.",
+  "summary": "Pin up to three tasks in Today and fold the rest away without hiding urgent work.",
+  "base": "6b023e11b87c2e5087950ac203eea941e4d79ade",
+  "version": 2,
+  "defaultOn": false,
+  "icon": "assets/icon.svg",
+  "promoTile": "assets/preview-1.webp",
+  "screenshots": ["assets/preview-1.webp", "assets/preview-2.webp"],
+  "author": "Agent Native",
+  "kind": "source",
+  "metadata": {
+    "intent": "Pin up to three tasks from their rows in Today. Keep urgent and due deadlines visible when other tasks are folded. Remember picks for the day, including completed tasks, and restore the normal list when the last pin is removed."
+  }
+}

@@ -95,6 +95,10 @@ vi.mock("@agent-native/core/client/i18n", () => ({ useT: () => fixture.t }));
 vi.mock("@agent-native/core/client/feature-flags", () => ({
   useFeatureFlag: () => false,
 }));
+vi.mock("@agent-native/core/client/labs", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@agent-native/core/client/labs")>()),
+  useLab: () => false,
+}));
 vi.mock("@agent-native/core/client/collab", async (importOriginal) => ({
   ...(await importOriginal<
     typeof import("@agent-native/core/client/collab")
@@ -123,6 +127,7 @@ vi.mock("@agent-native/core/client/review", () => ({
   useCreateResourceSuggestionProposal: () => fixture.mutation,
   useDecideResourceSuggestion: () => fixture.mutation,
   useDecideResourceSuggestionProposal: () => fixture.mutation,
+  useReopenResourceSuggestion: () => fixture.mutation,
   useUpdateResourceSuggestion: () => fixture.mutation,
 }));
 vi.mock("@/hooks/use-documents", async (importOriginal) => ({
@@ -1569,6 +1574,30 @@ describe("the comment margin", () => {
       "translateX(-40px)",
     );
     expect(observed.filter((element) => element === lane)).toHaveLength(1);
+  });
+
+  it("keeps collection tables beside the text while it holds comments", async () => {
+    vi.stubGlobal(
+      "ResizeObserver",
+      class {
+        observe() {}
+        unobserve() {}
+        disconnect() {}
+      },
+    );
+    vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockReturnValue(
+      DOMRect.fromRect({ width: 1600, height: 900 }),
+    );
+    await render(surface("page", "page"));
+
+    present(
+      container.querySelector<HTMLElement>("aside[data-comments-flow-lane]"),
+    );
+    expect(
+      present(
+        container.querySelector<HTMLElement>("[data-content-page-body]"),
+      ).hasAttribute("data-review-margin"),
+    ).toBe(true);
   });
 });
 

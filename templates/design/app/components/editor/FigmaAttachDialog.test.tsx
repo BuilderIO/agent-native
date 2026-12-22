@@ -96,9 +96,17 @@ const checkbox = (label: string) => {
   const target = [...document.querySelectorAll("label")].find(
     (element) => element.textContent === label,
   );
-  const box = target && document.getElementById(target.htmlFor);
+  const box = target?.querySelector('[role="checkbox"]');
   if (!box) throw new Error(`no checkbox for ${label}`);
   return box;
+};
+const toggle = (label: string) => {
+  const target = [...document.querySelectorAll("label")].find(
+    (element) => element.textContent === label,
+  );
+  const input = target?.querySelector("input");
+  if (!input) throw new Error(`no checkbox input for ${label}`);
+  return act(async () => (input as HTMLElement).click());
 };
 const click = (element: Element) =>
   act(async () => (element as HTMLElement).click());
@@ -174,7 +182,7 @@ describe("FigmaAttachDialog link picker", () => {
     await click(showFrames);
 
     expect(loadPage).toHaveBeenCalledOnce();
-    await click(checkbox("OG"));
+    await toggle("OG");
     await click(addButton());
     expect(attached).toEqual([[frame("1:2", "Launch", "OG")]]);
   });
@@ -188,7 +196,7 @@ describe("FigmaAttachDialog link picker", () => {
     });
     await typeLink(FILE);
 
-    await click(checkbox("Launch"));
+    await toggle("Launch");
     expect(checkbox("Launch").getAttribute("aria-checked")).toBe("true");
     // Archive is collapsed; open it and pick its frame on its own.
     const archiveTrigger = [
@@ -198,7 +206,7 @@ describe("FigmaAttachDialog link picker", () => {
     ].find((_, index) => index === 1);
     if (!archiveTrigger) throw new Error("no archive trigger");
     await click(archiveTrigger);
-    await click(checkbox("Old"));
+    await toggle("Old");
     await click(addButton());
 
     expect(attached).toEqual([
@@ -221,7 +229,7 @@ describe("FigmaAttachDialog link picker", () => {
     expect(document.body.textContent).not.toContain(
       "homeContext.figmaPageFrameCap",
     );
-    await click(checkbox("Launch"));
+    await toggle("Launch");
     expect(document.body.textContent).toContain(
       "homeContext.figmaPageFrameCap",
     );
@@ -242,7 +250,7 @@ describe("FigmaAttachDialog link picker", () => {
     await typeLink(`${FILE}?node-id=1-1`);
 
     expect(checkbox("Launch").getAttribute("aria-checked")).toBe("true");
-    await click(checkbox("Promo"));
+    await toggle("Promo");
     expect(checkbox("Launch").getAttribute("aria-checked")).toBe("mixed");
     await click(addButton());
 

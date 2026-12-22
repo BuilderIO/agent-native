@@ -3,6 +3,7 @@ import { appPath } from "@agent-native/core/client/api-path";
 import { type CollabUser } from "@agent-native/core/client/collab";
 import { useActionQuery } from "@agent-native/core/client/hooks";
 import { useT } from "@agent-native/core/client/i18n";
+import { useLabState } from "@agent-native/core/client/labs";
 import {
   openMcpAppHostLink,
   useIsMcpAppWidgetEmbed,
@@ -34,6 +35,7 @@ import type {
   DocumentSourceInfo,
 } from "@shared/api";
 import { isCollectionFormPage } from "@shared/form-page-schemas";
+import { CONTENT_RULES } from "@shared/labs";
 import {
   IconArrowBarDown,
   IconArrowBarUp,
@@ -171,6 +173,7 @@ import { cn } from "@/lib/utils";
 
 import { type AgentLevel, AgentLevelNote, useAgentLevel } from "./AgentLevel";
 import { AutoSyncToggle } from "./AutoSyncToggle";
+import { ContentRulesDialog } from "./database/ContentRulesDialog";
 import {
   DatabaseExportDialog,
   type DatabaseExportContext,
@@ -180,7 +183,10 @@ import {
   leaveEscapeToPagePanel,
 } from "./document-page-panel-state";
 import { DocumentPanelTabs } from "./DocumentPanelTabs";
+import { MenuSwitchItem } from "./MenuSwitchItem";
 import { usePreviewControls } from "./preview-controls";
+import { printExportHtml } from "./print-export-html";
+import { usePageFullWidth } from "./use-page-full-width";
 import {
   VersionHistoryPanel,
   type HistoryRestoreApplyResult,
@@ -206,41 +212,6 @@ function downloadExportFile(result: ExportDocumentResult) {
   link.click();
   link.remove();
   URL.revokeObjectURL(url);
-}
-
-function printExportHtml(result: ExportDocumentResult) {
-  const iframe = window.document.createElement("iframe");
-  iframe.setAttribute("aria-hidden", "true");
-  iframe.style.position = "fixed";
-  iframe.style.right = "0";
-  iframe.style.bottom = "0";
-  iframe.style.width = "0";
-  iframe.style.height = "0";
-  iframe.style.border = "0";
-  window.document.body.appendChild(iframe);
-
-  const frameWindow = iframe.contentWindow;
-  const frameDocument = frameWindow?.document;
-  if (!frameWindow || !frameDocument) {
-    iframe.remove();
-    throw new Error("Could not open the print preview.");
-  }
-
-  const cleanup = () => {
-    setTimeout(() => iframe.remove(), 500);
-  };
-
-  frameWindow.addEventListener("afterprint", cleanup, { once: true });
-  frameDocument.open();
-  frameDocument.write(result.content);
-  frameDocument.close();
-
-  window.setTimeout(() => {
-    frameWindow.focus();
-    frameWindow.print();
-  }, 100);
-
-  window.setTimeout(cleanup, 60_000);
 }
 
 function NotionIcon({ className }: { className?: string }) {
@@ -903,6 +874,7 @@ interface DocumentToolbarProps {
   onDelete?: () => Promise<void>;
   isFavorite?: boolean;
   onToggleFavorite?: (isFavorite: boolean) => void;
+  fullWidth?: boolean;
   utilityPanel: DocumentPagePanelTab | null;
   pageChecksCount?: ReactNode;
   checksToLookAt?: number;
@@ -1079,6 +1051,7 @@ export function DocumentToolbar({
   onDelete,
   isFavorite = false,
   onToggleFavorite,
+  fullWidth,
   utilityPanel,
   pageChecksCount,
   checksToLookAt = 0,
@@ -1360,6 +1333,7 @@ export function DocumentToolbar({
   const [shareInitialTab, setShareInitialTab] = useState("share");
   const shareActionRef = useRef<ShareButtonActionHandle>(null);
   const agentLevel = useAgentLevel(documentId, savedAgentLevel);
+  const setPageFullWidth = usePageFullWidth(documentId, fullWidth === true);
   const [autoSync, setAutoSync] = useLocalStorage(
     `notion-auto-sync:${documentId}`,
     false,
@@ -1418,6 +1392,10 @@ export function DocumentToolbar({
   >(null);
   const [historyOpen, setHistoryOpen] = useState(false);
   const [databaseExportOpen, setDatabaseExportOpen] = useState(false);
+  const [rulesOpen, setRulesOpen] = useState(false);
+  const rulesLab = useLabState(CONTENT_RULES);
+  const showRules =
+    Boolean(databaseExportContext) && canEdit && !readOnly && rulesLab.enabled;
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [debouncedQuery, setDebouncedQuery] = useState("");
@@ -1434,6 +1412,7 @@ export function DocumentToolbar({
   const pageActionsTriggerClosingRef = useRef(false);
   const pageActionsEscapedRef = useRef(false);
   const pageActionsOpenRef = useRef(false);
+  const notionOpenedByKeyboardRef = useRef(false);
 
   useEffect(
     () => () => {
@@ -1893,7 +1872,7 @@ export function DocumentToolbar({
         })) as ExportDocumentResult;
 
         if (result.print) {
-          printExportHtml(result);
+          await printExportHtml(result.content);
           toast.success(t("editor.toolbar.printDialogOpened"), {
             description: t("editor.toolbar.printDialogOpenedDescription"),
           });
@@ -2421,17 +2400,17 @@ export function DocumentToolbar({
                 pageActionsEscapedRef.current = false;
               }}
             >
-              {floating ? (
+              {floating && previewControls?.rowMenu ? (
                 <>
-                  {previewControls?.rowMenu ? (
-                    <>
-                      <DropdownMenuGroup>
-                        {previewControls.rowMenu}
-                      </DropdownMenuGroup>
-                      <DropdownMenuSeparator />
-                    </>
-                  ) : null}
                   <DropdownMenuGroup>
+                    {previewControls.rowMenu}
+                  </DropdownMenuGroup>
+                  <DropdownMenuSeparator />
+                </>
+              ) : null}
+              <DropdownMenuGroup>
+                {floating ? (
+                  <>
                     {panelTabs
                       .filter(
                         (tab) =>
@@ -2473,12 +2452,9 @@ export function DocumentToolbar({
                         {t("editor.toolbar.copyPageLink")}
                       </DropdownMenuItem>
                     ) : null}
-                  </DropdownMenuGroup>
-                  <DropdownMenuSeparator />
-                </>
-              ) : shareInMenu ? (
-                <>
-                  <DropdownMenuGroup>
+                  </>
+                ) : shareInMenu ? (
+                  <>
                     {shareFormTarget ? (
                       <DropdownMenuItem onSelect={() => setShareFormOpen(true)}>
                         {t("formShare.shareForm")}
@@ -2504,12 +2480,9 @@ export function DocumentToolbar({
                         {t("editor.toolbar.createShareableCopy")}
                       </DropdownMenuItem>
                     ) : null}
-                  </DropdownMenuGroup>
-                  <DropdownMenuSeparator />
-                </>
-              ) : null}
-              {!readOnly && (canSuggest || suggesting) ? (
-                <>
+                  </>
+                ) : null}
+                {!readOnly && (canSuggest || suggesting) ? (
                   <DropdownMenuItem
                     onSelect={() => {
                       onSuggestingChange?.(!suggesting);
@@ -2532,20 +2505,16 @@ export function DocumentToolbar({
                         : "editor.toolbar.suggestEdits",
                     )}
                   </DropdownMenuItem>
-                  <DropdownMenuSeparator />
-                </>
-              ) : null}
-              <DropdownMenuGroup>
-                <DropdownMenuItem disabled={!canUndo} onSelect={onUndo}>
-                  {t("editor.toolbar.undo")}
-                </DropdownMenuItem>
-                <DropdownMenuItem disabled={!canRedo} onSelect={onRedo}>
-                  {t("editor.toolbar.redo")}
-                </DropdownMenuItem>
-              </DropdownMenuGroup>
-              <DropdownMenuSeparator />
-              {!readOnly && onToggleFavorite ? (
-                <>
+                ) : null}
+                {fullWidth !== undefined ? (
+                  <MenuSwitchItem
+                    checked={fullWidth}
+                    onToggle={() => void setPageFullWidth(!fullWidth)}
+                  >
+                    {t("editor.toolbar.fullWidth")}
+                  </MenuSwitchItem>
+                ) : null}
+                {!readOnly && onToggleFavorite ? (
                   <DropdownMenuItem
                     onSelect={() => onToggleFavorite(!isFavorite)}
                   >
@@ -2553,104 +2522,118 @@ export function DocumentToolbar({
                       ? t("editor.toolbar.unpin")
                       : t("editor.toolbar.pin")}
                   </DropdownMenuItem>
-                  <DropdownMenuSeparator />
-                </>
+                ) : null}
+                {!isLocalFileDocument ? (
+                  <DropdownMenuItem onSelect={openHistory}>
+                    {t("editor.toolbar.versionHistory")}
+                  </DropdownMenuItem>
+                ) : null}
+              </DropdownMenuGroup>
+              {canEdit || isLocalFileDocument ? (
+                <DropdownMenuSeparator />
               ) : null}
-              {isLocalFileDocument ? (
-                <DropdownMenuGroup>
-                  <DropdownMenuLabel className="text-muted-foreground">
-                    {t("editor.toolbar.localFile")}
-                  </DropdownMenuLabel>
-                  <DropdownMenuItem disabled className="min-w-0">
-                    <span className="truncate">{source?.path}</span>
-                  </DropdownMenuItem>
-                  <DropdownMenuItem
-                    disabled={!canEdit || revealLocalSource.isPending}
-                    onSelect={() => void handleRevealLocalPath()}
-                  >
-                    {t("editor.toolbar.revealInFinder")}
-                  </DropdownMenuItem>
-                  <DropdownMenuItem
-                    onSelect={() => void handleCopyLocalRelativePath()}
-                  >
-                    {t("editor.toolbar.copyRelativePath")}
-                  </DropdownMenuItem>
-                  <DropdownMenuItem
-                    disabled={!canEdit}
-                    onSelect={() => void handleCopyLocalAbsolutePath()}
-                  >
-                    {t("editor.toolbar.copyAbsolutePath")}
-                  </DropdownMenuItem>
-                </DropdownMenuGroup>
-              ) : null}
-              {!isLocalFileDocument ? (
-                <>
-                  <DropdownMenuGroup>
-                    <DropdownMenuItem onSelect={openHistory}>
-                      {t("editor.toolbar.versionHistory")}
-                    </DropdownMenuItem>
-                  </DropdownMenuGroup>
-                  <DropdownMenuSeparator />
-                  {databaseExportContext ? (
-                    <DropdownMenuItem
-                      onSelect={() => setDatabaseExportOpen(true)}
-                    >
-                      {t("editor.toolbar.export")}
-                    </DropdownMenuItem>
-                  ) : (
-                    <DropdownMenuSub>
-                      <DropdownMenuSubTrigger
-                        disabled={exportDocument.isPending}
-                      >
-                        {exportDocument.isPending ? (
-                          <IconLoader2 className="me-2 h-4 w-4 animate-spin" />
-                        ) : null}
-                        {t("editor.toolbar.export")}
-                      </DropdownMenuSubTrigger>
-                      <DropdownMenuSubContent className="w-44">
-                        <DropdownMenuItem
-                          disabled={exportDocument.isPending}
-                          onSelect={() => void handleExport("pdf")}
-                        >
-                          PDF
-                        </DropdownMenuItem>
-                        <DropdownMenuItem
-                          disabled={exportDocument.isPending}
-                          onSelect={() => void handleExport("markdown")}
-                        >
-                          Markdown
-                        </DropdownMenuItem>
-                        <DropdownMenuItem
-                          disabled={exportDocument.isPending}
-                          onSelect={() => void handleExport("html")}
-                        >
-                          HTML
-                        </DropdownMenuItem>
-                      </DropdownMenuSubContent>
-                    </DropdownMenuSub>
-                  )}
-                  {onImport ? (
-                    <DropdownMenuItem onSelect={onImport}>
-                      {t("contentImport.menuItem")}
-                    </DropdownMenuItem>
-                  ) : null}
-                </>
-              ) : null}
-              <DropdownMenuSeparator />
               <DropdownMenuGroup>
+                {isLocalFileDocument ? (
+                  <>
+                    <DropdownMenuLabel className="text-muted-foreground">
+                      {t("editor.toolbar.localFile")}
+                    </DropdownMenuLabel>
+                    <DropdownMenuItem disabled className="min-w-0">
+                      <span className="truncate">{source.path}</span>
+                    </DropdownMenuItem>
+                    <DropdownMenuItem
+                      disabled={!canEdit || revealLocalSource.isPending}
+                      onSelect={() => void handleRevealLocalPath()}
+                    >
+                      {t("editor.toolbar.revealInFinder")}
+                    </DropdownMenuItem>
+                    <DropdownMenuItem
+                      onSelect={() => void handleCopyLocalRelativePath()}
+                    >
+                      {t("editor.toolbar.copyRelativePath")}
+                    </DropdownMenuItem>
+                    <DropdownMenuItem
+                      disabled={!canEdit}
+                      onSelect={() => void handleCopyLocalAbsolutePath()}
+                    >
+                      {t("editor.toolbar.copyAbsolutePath")}
+                    </DropdownMenuItem>
+                  </>
+                ) : (
+                  <>
+                    {showRules ? (
+                      <DropdownMenuItem onSelect={() => setRulesOpen(true)}>
+                        {t("contentRules.menuItem")}
+                      </DropdownMenuItem>
+                    ) : null}
+                    {databaseExportContext ? (
+                      <DropdownMenuItem
+                        onSelect={() => setDatabaseExportOpen(true)}
+                      >
+                        {t("editor.toolbar.export")}
+                      </DropdownMenuItem>
+                    ) : (
+                      <DropdownMenuSub>
+                        <DropdownMenuSubTrigger
+                          disabled={exportDocument.isPending}
+                        >
+                          {exportDocument.isPending ? (
+                            <IconLoader2 className="me-2 h-4 w-4 animate-spin" />
+                          ) : null}
+                          {t("editor.toolbar.export")}
+                        </DropdownMenuSubTrigger>
+                        <DropdownMenuSubContent className="w-44">
+                          <DropdownMenuItem
+                            disabled={exportDocument.isPending}
+                            onSelect={() => void handleExport("pdf")}
+                          >
+                            PDF
+                          </DropdownMenuItem>
+                          <DropdownMenuItem
+                            disabled={exportDocument.isPending}
+                            onSelect={() => void handleExport("markdown")}
+                          >
+                            Markdown
+                          </DropdownMenuItem>
+                          <DropdownMenuItem
+                            disabled={exportDocument.isPending}
+                            onSelect={() => void handleExport("html")}
+                          >
+                            HTML
+                          </DropdownMenuItem>
+                        </DropdownMenuSubContent>
+                      </DropdownMenuSub>
+                    )}
+                    {onImport ? (
+                      <DropdownMenuItem onSelect={onImport}>
+                        {t("contentImport.menuItem")}
+                      </DropdownMenuItem>
+                    ) : null}
+                  </>
+                )}
                 {canEdit && !isLocalFileDocument ? (
                   <Popover
                     open={open && !notionStatusPending}
                     onOpenChange={setOpen}
                   >
                     <PopoverTrigger asChild>
-                      <button
-                        type="button"
+                      <DropdownMenuItem
                         disabled={notionStatusPending}
                         aria-busy={notionStatusChecking || undefined}
-                        className="flex min-h-7 w-full items-center gap-2 rounded-[8px] px-2 py-1 text-sm leading-5 text-foreground outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:bg-accent focus-visible:text-accent-foreground disabled:pointer-events-none disabled:opacity-50"
+                        onKeyDown={(event) => {
+                          notionOpenedByKeyboardRef.current =
+                            !open &&
+                            (event.key === "Enter" || event.key === " ");
+                        }}
+                        onSelect={(event) => event.preventDefault()}
+                        onPointerMove={(event) => {
+                          if (open) event.preventDefault();
+                        }}
+                        onPointerLeave={(event) => {
+                          if (open) event.preventDefault();
+                        }}
                       >
-                        <span className="min-w-0 flex-1 truncate text-start">
+                        <span className="min-w-0 flex-1 truncate">
                           {isLinked || notionStatusPending
                             ? t("editor.toolbar.notionSync")
                             : isConnected
@@ -2658,19 +2641,13 @@ export function DocumentToolbar({
                               : t("editor.toolbar.connectNotion")}
                         </span>
                         {notionStatusChecking ? (
-                          <IconLoader2
-                            size={14}
-                            className="shrink-0 animate-spin text-muted-foreground"
-                          />
+                          <IconLoader2 className="size-3.5 animate-spin text-muted-foreground" />
                         ) : hasConflict ? (
-                          <IconAlertTriangle
-                            size={16}
-                            className="shrink-0 text-destructive"
-                          />
+                          <IconAlertTriangle className="size-4 text-destructive" />
                         ) : isLinked && autoSync ? (
                           <span className="size-2 shrink-0 rounded-full bg-primary" />
                         ) : null}
-                      </button>
+                      </DropdownMenuItem>
                     </PopoverTrigger>
 
                     <PopoverContent
@@ -2678,7 +2655,12 @@ export function DocumentToolbar({
                       align="start"
                       sideOffset={8}
                       className="w-80 p-0"
-                      onOpenAutoFocus={(e) => e.preventDefault()}
+                      onOpenAutoFocus={(event) => {
+                        if (!notionOpenedByKeyboardRef.current) {
+                          event.preventDefault();
+                        }
+                        notionOpenedByKeyboardRef.current = false;
+                      }}
                     >
                       {!isConnected ? (
                         <div className="p-4">
@@ -2968,6 +2950,21 @@ export function DocumentToolbar({
                   </DropdownMenuItem>
                 ) : null}
               </DropdownMenuGroup>
+              <DropdownMenuSeparator />
+              <DropdownMenuGroup>
+                <DropdownMenuItem
+                  disabled={!canUndo}
+                  onSelect={() => onUndo?.()}
+                >
+                  {t("editor.toolbar.undo")}
+                </DropdownMenuItem>
+                <DropdownMenuItem
+                  disabled={!canRedo}
+                  onSelect={() => onRedo?.()}
+                >
+                  {t("editor.toolbar.redo")}
+                </DropdownMenuItem>
+              </DropdownMenuGroup>
               {canDelete && onDelete ? (
                 <>
                   <DropdownMenuSeparator />
@@ -3019,6 +3016,13 @@ export function DocumentToolbar({
             open={databaseExportOpen}
             onOpenChange={setDatabaseExportOpen}
           />
+          {showRules ? (
+            <ContentRulesDialog
+              documentId={documentId}
+              open={rulesOpen}
+              onOpenChange={setRulesOpen}
+            />
+          ) : null}
         </>
       )}
     </>

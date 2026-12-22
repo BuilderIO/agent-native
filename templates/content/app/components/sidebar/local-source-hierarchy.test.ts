@@ -2,7 +2,6 @@ import type { ContentDatabaseItem, DocumentProperty } from "@shared/api";
 import { describe, expect, it } from "vitest";
 
 import {
-  firstLocalSourceDocumentId,
   localSourceItemIdentity,
   projectLocalSourceHierarchy,
 } from "./local-source-hierarchy";
@@ -88,17 +87,7 @@ describe("local Source hierarchy", () => {
     expect(file.document.parentId).toBe(research.document.id);
   });
 
-  it("opens the first real file instead of a projected directory", () => {
-    const projected = projectLocalSourceHierarchy([
-      fileItem("source-a", "drafts/second-note.md"),
-    ]);
-
-    expect(projected[0]?.document.source?.kind).toBe("folder");
-    expect(firstLocalSourceDocumentId(projected)).toBe(
-      "source-a:drafts/second-note.md",
-    );
-  });
-
+  // oracle-change: a working copy no longer opens its first synced page, since its pages never reach the Files database.
   it("scopes identical relative paths to stable Source identity", () => {
     const projected = projectLocalSourceHierarchy([
       fileItem("source-a", "notes/daily.md"),

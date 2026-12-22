@@ -1181,6 +1181,14 @@ describe("validateFirstPartyAnalyticsSql", () => {
     ).not.toThrow();
   });
 
+  it("allows GROUP BY ROLLUP with GROUPING levels for table subtotals", () => {
+    expect(() =>
+      validateFirstPartyAnalyticsSql(
+        "SELECT app, event_name, SUM(event_count) AS events, GROUPING(app) + GROUPING(event_name) AS subtotal_level FROM analytics_event_daily_rollups GROUP BY ROLLUP(app, event_name) ORDER BY app NULLS LAST, subtotal_level, event_name",
+      ),
+    ).not.toThrow();
+  });
+
   it("rejects unapproved SQL functions that can escape tenant scoping", () => {
     for (const sql of [
       "SELECT Σ.sum(event_count) FROM analytics_event_daily_rollups",
@@ -1364,6 +1372,62 @@ describe("normalizeAnalyticsTimestamp", () => {
 });
 
 describe("scopedAnalyticsSql", () => {
+  it("widens legacy saved filters for qualified and unqualified identity columns", async () => {
+    const storedPredicate = [
+      "(strpos(lower(trim(coalesce(stored_email, ''))), '@') > 1 AND (strpos(lower(trim(coalesce(stored_email, ''))), '+autoz') > 0",
+      "strpos(lower(trim(coalesce(stored_email, ''))), '+qa-test-bot-') > 0",
+      "left(lower(trim(coalesce(stored_email, ''))), 12) = 'qa-test-bot-'",
+      "left(lower(trim(coalesce(stored_email, ''))), 13) = 'an-e2e-probe-'",
+      "(left(lower(trim(coalesce(stored_email, ''))), 4) = 'e2e-' AND right(lower(trim(coalesce(stored_email, ''))), 12) = '@example.com')",
+      "(left(lower(trim(coalesce(stored_email, ''))), 4) = 'e2e-' AND right(lower(trim(coalesce(stored_email, ''))), 12) = '@example.net')",
+      "(left(lower(trim(coalesce(stored_email, ''))), 4) = 'e2e-' AND right(lower(trim(coalesce(stored_email, ''))), 12) = '@example.org')",
+      "right(lower(trim(coalesce(stored_email, ''))), 5) = '@test'",
+      "right(lower(trim(coalesce(stored_email, ''))), 5) = '.test'",
+      "right(lower(trim(coalesce(stored_email, ''))), 8) = '@invalid'",
+      "right(lower(trim(coalesce(stored_email, ''))), 8) = '.invalid'",
+      "right(lower(trim(coalesce(stored_email, ''))), 10) = '@localhost'",
+      "right(lower(trim(coalesce(stored_email, ''))), 10) = '.localhost'",
+      "right(lower(trim(coalesce(stored_email, ''))), 8) = '@example'",
+      "right(lower(trim(coalesce(stored_email, ''))), 8) = '.example'))",
+    ].join(" OR ");
+    const client = await PGlite.create("memory://");
+    vi.stubEnv("AGENT_NATIVE_TEST_IDENTITY_EMAILS", "configured@example.org");
+    resetAppConfigForTests();
+    try {
+      await client.query(
+        "CREATE TABLE analytics_events (org_id text, owner_email text, event_date text, timestamp text, user_id text)",
+      );
+      await client.query(
+        "INSERT INTO analytics_events SELECT NULL, 'owner@example.org', '2026-07-01', '2026-07-01T00:00:00Z', email FROM unnest($1::text[]) AS fixture(email)",
+        [
+          [
+            "configured@example.org",
+            "qa-fleet-02@fixture-host.mailosaur.net",
+            "qa+autoz@example.org",
+            "ordinary@fixture-host.mailosaur.net",
+          ],
+        ],
+      );
+      for (const column of ["user_id", "event.user_id"]) {
+        const sql = `SELECT user_id FROM analytics_events AS event WHERE NOT ${storedPredicate.replace(/stored_email/g, column)}`;
+        const scoped = scopedAnalyticsSql(
+          sql,
+          { userEmail: "owner@example.org", orgId: null },
+          "2026-07-01",
+          { includeTestIdentities: true },
+        );
+        const { rows } = await client.query(scoped.sql, scoped.args);
+        expect(rows).toEqual([
+          { user_id: "ordinary@fixture-host.mailosaur.net" },
+        ]);
+      }
+    } finally {
+      vi.unstubAllEnvs();
+      resetAppConfigForTests();
+      await client.close();
+    }
+  });
+
   it.each([{ orgId: null }, { orgId: "org_123" }])(
     "keeps a string the dialects read differently out of the scoped source ($orgId)",
     async ({ orgId }) => {
@@ -2489,9 +2553,41 @@ describe("queryFirstPartyAnalytics", () => {
       backfillCompleted: true,
     });
 
-    await queryFirstPartyAnalytics(
-      "SELECT SAFE_DIVIDE(COUNT(*), 2) AS count FROM analytics_events",
-      { userEmail: "alice@example.com", orgId: "org_123" },
+    const sql = `
+      SELECT COUNT(*) AS requests
+      FROM analytics_events
+      WHERE event_name = 'http.response'
+        AND (
+          '{{timeRange}}' IN ('', 'all')
+          OR ('{{timeRange}}' = '1h' AND received_at >= TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 1 HOUR))
+          OR ('{{timeRange}}' = '6h' AND received_at >= TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 6 HOUR))
+          OR ('{{timeRange}}' = '24h' AND received_at >= TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 24 HOUR))
+          OR ('{{timeRange}}' = '7d' AND received_at >= TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 7 DAY))
+          OR ('{{timeRange}}' = '30d' AND received_at >= TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 30 DAY))
+        )
+        AND (
+          '{{appFilter}}' IN ('', 'all')
+          OR LOWER(COALESCE(NULLIF(app, ''), NULLIF(JSON_VALUE(properties, '$."app"'), ''), NULLIF(template, ''), 'unknown')) = LOWER('{{appFilter}}')
+        )
+        AND COALESCE(
+          NULLIF(JSON_VALUE(properties, '$."status_class"'), ''),
+          CASE
+            WHEN SAFE_CAST(JSON_VALUE(properties, '$."status_code"') AS INT64) IS NOT NULL
+              THEN CONCAT(CAST(DIV(SAFE_CAST(JSON_VALUE(properties, '$."status_code"') AS INT64), 100) AS STRING), 'xx')
+            ELSE 'unknown'
+          END
+        ) = '5xx'
+    `;
+
+    await queryFirstPartyAnalytics(sql, {
+      userEmail: "alice@example.com",
+      orgId: "org_123",
+    });
+    expect(backendMocks.query).toHaveBeenCalledWith(
+      expect.stringContaining("DIV(SAFE_CAST(JSON_VALUE(properties"),
+      expect.any(Array),
+      expect.any(Object),
+      expect.any(Object),
     );
 
     expect(backendMocks.query).toHaveBeenCalledTimes(1);

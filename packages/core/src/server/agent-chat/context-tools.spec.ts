@@ -121,6 +121,7 @@ describe("ask-question", () => {
           options: options(["Starter", "Main", "Dessert"]),
           allowMultiple: true,
         },
+        { question: "What name should appear on the booking?", options: [] },
       ]),
     });
 
@@ -133,6 +134,7 @@ describe("ask-question", () => {
       "q1",
       "q2",
       "q3",
+      "q4",
     ]);
     expect(payload.questions[1]).toMatchObject({
       question: "How many guests?",
@@ -145,6 +147,25 @@ describe("ask-question", () => {
       ],
     });
     expect(payload.questions[2]).toMatchObject({ multiSelect: true });
+    expect(payload.questions[3]).toMatchObject({
+      type: "freeform",
+      options: [],
+      allowOther: true,
+    });
+  });
+
+  it("rejects unusable choices instead of switching to freeform", async () => {
+    for (const input of [
+      { options: "[]", allowFreeText: "false" },
+      { options: "[]", allowMultiple: "true" },
+      { options: [{ label: " " }] },
+      { options: "bad json" },
+    ]) {
+      await expect(
+        askQuestion.run({ question: "Which one?", ...input }),
+      ).rejects.toThrow(/option/i);
+    }
+    expect(writeAppState).not.toHaveBeenCalled();
   });
 
   it("still asks one question from question and options", async () => {

@@ -12,6 +12,34 @@ const COMMENT_SCREEN = `<!doctype html><html><head><meta charset="utf-8"></head>
   <p class="plain-copy" style="margin:24px 0 0;font-size:20px">Plain copy</p>
 </body></html>`;
 
+test("keyboard placement moves the comment target and restores focus after cancellation", async ({
+  app,
+}) => {
+  const { page } = app;
+  await app.open(await app.seed(COMMENT_SCREEN));
+  await app.zoomToFit();
+  const comment = page.locator(
+    '[data-design-bottom-toolbar] button[aria-label="Comment"]',
+  );
+  await comment.press("Enter");
+  // oracle-change: Comment arms pinning without opening Threads, so there is no panel to dismiss.
+  const plane = page.locator("[data-review-click-plane]:focus");
+  await expect(plane).toHaveCount(1);
+  await page.keyboard.press("Shift+ArrowRight");
+  await page.keyboard.press("ArrowUp");
+  await expect(plane).toHaveText("60%, 49%");
+  await page.keyboard.press("Enter");
+  const draft = page.getByRole("textbox", { name: "Leave feedback…" });
+  await expect(draft).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(draft).toBeHidden();
+  await expect(plane).toHaveText("60%, 49%");
+  await page.keyboard.press("Escape");
+  await expect(comment).toBeFocused();
+  await expect(comment).toHaveAttribute("aria-pressed", "false");
+  expect(await app.selectedLayers()).toEqual([]);
+});
+
 test("comment mode keeps pan, hover and popover focus off the design below", async ({
   app,
 }) => {

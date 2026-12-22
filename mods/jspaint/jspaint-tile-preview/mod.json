@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "jspaint-tile-preview",
+  "app": "jspaint",
+  "title": "Tile preview",
+  "description": "Preview seamless patterns in a live 3x3 grid while painting the center tile.",
+  "summary": "Preview seamless patterns in a live 3x3 grid while painting the center tile.",
+  "base": "bd7ae78e33405b1b0632a9c6e6aeb5afc96575fa",
+  "version": 1,
+  "defaultOn": false,
+  "icon": "assets/icon.svg",
+  "promoTile": "assets/preview-1.webp",
+  "screenshots": ["assets/preview-1.webp", "assets/preview-2.webp"],
+  "author": "Agent Native",
+  "kind": "source",
+  "metadata": {
+    "intent": "Add a Tile Preview toggle under JS Paint's View menu without adding idle chrome. Repeat the live bitmap in a 3x3 grid around the editable center tile to reveal seams as you paint, keep the saved bitmap size and pixels untouched, and restore the layout and zoom cleanly on Escape or toggle off."
+  }
+}

@@ -1,6 +1,12 @@
 import { describe, expect, it } from "vitest";
 
 import {
+  createReversibleWriteApprovalPolicy,
+  reversibleWriteNeedsApproval,
+} from "../approval/reversible-write-policy.js";
+import {
+  agentChatCapabilities,
+  ASK_BEFORE_ROW_CHANGES_CAPABILITY_ID,
   capabilitiesRouteMatches,
   capabilitiesRouteRequestPath,
   matchesCapabilitiesRoutePath,
@@ -153,5 +159,48 @@ describe("capabilitiesRouteMatches with a stripped mount remainder", () => {
     expect(capabilitiesRouteMatches({ path: "/extra" }, capabilitiesPath)).toBe(
       false,
     );
+  });
+});
+
+describe("agentChatCapabilities", () => {
+  const deadlines = "x-agent-native-submission-deadlines";
+
+  it("reports row-change approvals only when an action uses the reversible-write rule", () => {
+    expect(
+      agentChatCapabilities({
+        "list-rows": {},
+        "delete-row": { needsApproval: async () => true },
+      }),
+    ).toEqual({ [deadlines]: true });
+
+    expect(
+      agentChatCapabilities({
+        "list-rows": {},
+        "update-row": { needsApproval: reversibleWriteNeedsApproval },
+      }),
+    ).toEqual({
+      [deadlines]: true,
+      [ASK_BEFORE_ROW_CHANGES_CAPABILITY_ID]: true,
+    });
+
+    expect(
+      agentChatCapabilities({
+        "update-row": { needsApproval: createReversibleWriteApprovalPolicy() },
+      }),
+    ).toEqual({
+      [deadlines]: true,
+      [ASK_BEFORE_ROW_CHANGES_CAPABILITY_ID]: true,
+    });
+  });
+
+  it("ignores the rule on an action that always waits for the user's own turn", () => {
+    expect(
+      agentChatCapabilities({
+        "update-row": {
+          needsApproval: reversibleWriteNeedsApproval,
+          userTurn: "approval",
+        },
+      }),
+    ).toEqual({ [deadlines]: true });
   });
 });

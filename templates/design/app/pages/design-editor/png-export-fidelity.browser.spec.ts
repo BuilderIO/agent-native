@@ -44,7 +44,18 @@ beforeAll(async () => {
             { filter: /^@agent-native\/core\/client\/hooks$/ },
             () => ({ path: "transport", namespace: "fixture" }),
           );
-          build.onLoad({ filter: /.*/, namespace: "fixture" }, () => ({
+          build.onResolve(
+            { filter: /^@agent-native\/core\/client\/staged-upload$/ },
+            () => ({ path: "staged-upload", namespace: "fixture" }),
+          );
+          build.onLoad(
+            { filter: /^staged-upload$/, namespace: "fixture" },
+            () => ({
+              contents: `export async function getTransportCeilingBytes() { return null; }
+            export async function stageUpload() { throw new Error("fixture exports never stage"); }`,
+            }),
+          );
+          build.onLoad({ filter: /^transport$/, namespace: "fixture" }, () => ({
             contents: `export async function callActionBlob(name,args) {
               const response = await fetch('/render', {method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(args)});
               if (!response.ok) throw new Error(await response.text());
@@ -64,6 +75,9 @@ beforeAll(async () => {
           JSON.parse(Buffer.concat(chunks).toString()),
           { caller: "frontend" },
         );
+        if (!(result instanceof Response)) {
+          throw new Error("Expected a streamed PNG, not a download link.");
+        }
         response.writeHead(result.status, { "content-type": "image/png" });
         response.end(Buffer.from(await result.arrayBuffer()));
       } else if (request.url === "/exporter.js") {

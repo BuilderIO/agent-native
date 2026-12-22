@@ -37,6 +37,9 @@ vi.mock("@agent-native/toolkit/app/agentkit/react/components", () => ({
 vi.mock("@agent-native/toolkit/app/agentkit/react/context", () => ({
   useAgentKitControl: () => ({ uploadFiles: state.uploadFiles }),
 }));
+vi.mock("@agent-native/toolkit/app/chat", () => ({
+  ConnectToYourAgentPill: () => null,
+}));
 vi.mock("@agent-native/toolkit/app/chat/agentkit-chat/composer", () => ({
   CoreComposerRuntimeProvider: ({
     children,

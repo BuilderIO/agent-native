@@ -160,7 +160,7 @@ export function createCaptureHostRunner(options: Options) {
   let credential: { id: string; secret: string } | null = null;
   let timer: ReturnType<typeof setTimeout> | null = null;
   let deadline: ReturnType<typeof setTimeout> | null = null;
-  let running = false;
+  let activeTick: Promise<void> | null = null;
   let accepting = false;
   let startup: Promise<OwnedCapture> | null = null;
   let startupTask: Promise<void> | null = null;
@@ -567,8 +567,12 @@ export function createCaptureHostRunner(options: Options) {
     );
   }
   async function tick() {
-    if (!credential || !accepting || running) return;
-    running = true;
+    if (!credential || !accepting || activeTick) return;
+    let finishTick!: () => void;
+    const tickFinished = new Promise<void>((resolve) => {
+      finishTick = resolve;
+    });
+    activeTick = tickFinished;
     try {
       await flush().catch(() => undefined);
       const pollStartedAt = performance.now();
@@ -661,7 +665,8 @@ export function createCaptureHostRunner(options: Options) {
     } catch (cause) {
       error(cause);
     } finally {
-      running = false;
+      activeTick = null;
+      finishTick();
       if (hostArmed() && stillAccepting())
         timer = setTimeout(() => {
           void tick();
@@ -707,6 +712,7 @@ export function createCaptureHostRunner(options: Options) {
       accepting = false;
       if (timer) clearTimeout(timer);
       endStartup("disarmed");
+      if (activeTick) await activeTick;
       if (startup) {
         let cancelWait: ReturnType<typeof setTimeout> | undefined;
         try {

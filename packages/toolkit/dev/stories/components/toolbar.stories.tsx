@@ -6,6 +6,8 @@ import {
   IconLink,
   IconUnderline,
 } from "@tabler/icons-react";
+import { useState } from "react";
+import { expect } from "storybook/test";
 
 import { Toggle } from "../../../src/ui/base-ui/toggle.js";
 import {
@@ -32,34 +34,88 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-function Format(props: ToolbarProps) {
+const styles = [
+  ["Bold", IconBold],
+  ["Italic", IconItalic],
+  ["Underline", IconUnderline],
+] as const;
+
+function Format({ preview, ...props }: ToolbarProps & { preview?: boolean }) {
+  const [marks, setMarks] = useState(["Bold"]);
   return (
-    <Toolbar aria-label="Format" {...props}>
-      <ToolbarGroup aria-label="Style">
+    <div className="grid justify-items-start gap-3">
+      <Toolbar aria-label="Format" {...props}>
+        <ToolbarGroup aria-label="Style">
+          {styles.map(([label, Icon]) => (
+            <ToolbarButton
+              key={label}
+              render={
+                <Toggle
+                  color="gray"
+                  aria-label={label}
+                  pressed={marks.includes(label)}
+                  onPressedChange={(pressed) =>
+                    setMarks((current) =>
+                      pressed
+                        ? [...current, label]
+                        : current.filter((mark) => mark !== label),
+                    )
+                  }
+                />
+              }
+            >
+              <Icon />
+            </ToolbarButton>
+          ))}
+        </ToolbarGroup>
+        <ToolbarSeparator />
+        {!preview && (
+          <ToolbarButton aria-label="Insert link">
+            <IconLink />
+          </ToolbarButton>
+        )}
         <ToolbarButton
-          render={<Toggle color="gray" aria-label="Bold" defaultPressed />}
+          disabled={!preview || !marks.length}
+          onClick={() => setMarks([])}
         >
-          <IconBold />
+          Clear formatting
         </ToolbarButton>
-        <ToolbarButton render={<Toggle color="gray" aria-label="Italic" />}>
-          <IconItalic />
-        </ToolbarButton>
-        <ToolbarButton render={<Toggle color="gray" aria-label="Underline" />}>
-          <IconUnderline />
-        </ToolbarButton>
-      </ToolbarGroup>
-      <ToolbarSeparator />
-      <ToolbarButton aria-label="Insert link">
-        <IconLink />
-      </ToolbarButton>
-      <ToolbarButton disabled>Clear formatting</ToolbarButton>
-    </Toolbar>
+      </Toolbar>
+      {preview && (
+        <p className="rounded-card border border-line px-4 py-3 text-sm">
+          Explore{" "}
+          <mark
+            className="bg-fill-brand-subtle text-fg"
+            style={{
+              fontWeight: marks.includes("Bold") ? "bold" : "normal",
+              fontStyle: marks.includes("Italic") ? "italic" : "normal",
+              textDecoration: marks.includes("Underline")
+                ? "underline"
+                : "none",
+            }}
+          >
+            Paper Studies
+          </mark>{" "}
+          at the gallery.
+        </p>
+      )}
+    </div>
   );
 }
 
 /** The toolbar with the size from the controls. */
 export const Playground: Story = {
-  render: (args) => <Format {...args} />,
+  render: (args) => <Format {...args} preview />,
+  play: async ({ canvas, userEvent }) => {
+    const selection = canvas.getByText("Paper Studies");
+    const clear = canvas.getByRole("button", { name: "Clear formatting" });
+    await userEvent.click(canvas.getByRole("button", { name: "Italic" }));
+    await expect(selection).toHaveStyle({ fontStyle: "italic" });
+    await userEvent.click(clear);
+    await expect(selection).toHaveStyle({ fontStyle: "normal" });
+    await userEvent.click(canvas.getByRole("button", { name: "Bold" }));
+    await expect(selection).toHaveStyle({ fontWeight: "700" });
+  },
 };
 
 /** md and sm: every button and toggle in it takes the 24 or 20px height. */

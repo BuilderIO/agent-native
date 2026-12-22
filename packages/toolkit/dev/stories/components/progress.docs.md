@@ -9,10 +9,14 @@ import {
   ProgressValue,
 } from "@agent-native/toolkit/ui/base-ui/progress";
 
-<Progress value={40}>
-  <ProgressLabel>Uploading recording</ProgressLabel>
-  <ProgressValue />
-</Progress>;
+export function Example() {
+  return (
+    <Progress value={40}>
+      <ProgressLabel>Uploading recording</ProgressLabel>
+      <ProgressValue />
+    </Progress>
+  );
+}
 ```
 
 Set `min` and `max` for a custom range. A frame counter running from −24 to 72 is 25% complete at frame zero. [Frame progress example](?path=/story/components-progress--signed-range)

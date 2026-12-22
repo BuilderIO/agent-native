@@ -10,7 +10,10 @@ import {
 } from "@agent-native/toolkit/dashboard/row-breakdown";
 import { z } from "zod";
 
-import { BigQueryMaximumBytesBilledError } from "../server/lib/bigquery";
+import {
+  BigQueryMaximumBytesBilledError,
+  BigQueryQueryTimeoutError,
+} from "../server/lib/bigquery";
 import { withBigQueryUsageAttribution } from "../server/lib/bigquery-usage";
 import {
   DASHBOARD_PANEL_SOURCES,
@@ -101,6 +104,12 @@ export default defineAction({
         fail("Panel SQL is invalid for the selected data source.", {
           errorCode: "invalid_panel_sql",
           statusCode: 422,
+        });
+      }
+      if (error instanceof BigQueryQueryTimeoutError) {
+        fail(error.message, {
+          errorCode: "query_timed_out",
+          statusCode: 504,
         });
       }
       throw error;

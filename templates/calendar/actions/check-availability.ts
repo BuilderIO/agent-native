@@ -1,10 +1,10 @@
 import { defineAction } from "@agent-native/core/action";
-import type { ActionRunContext } from "@agent-native/core/action";
 import {
   ACTION_CHAT_UI_RECORD_CHANGE_RENDERER,
   normalizeActionChangeResult,
 } from "@agent-native/core/action-ui";
 import type { LocaleCode } from "@agent-native/core/localization";
+import { resolveUserLocale } from "@agent-native/core/localization/user-locale";
 import {
   getRequestTimezone,
   getRequestUserEmail,
@@ -21,10 +21,7 @@ import {
   resolveFindTimeRange,
 } from "../server/lib/find-time.js";
 import type { FindTimeBusyBlock } from "../shared/api.js";
-import {
-  calendarTimeChoiceChange,
-  resolveCalendarActionLocale,
-} from "./action-chat-ui.js";
+import { calendarTimeChoiceChange } from "./action-chat-ui.js";
 import { listCalendarEvents } from "./list-events.js";
 
 function formatSlotTime(
@@ -79,16 +76,13 @@ export default defineAction({
     when: (_args, result) => projectTimeChoice(result) !== null,
     projectResult: (_args, result) => projectTimeChoice(result),
   },
-  run: async (args, actionContext?: ActionRunContext) => {
+  run: async (args) => {
     if (!args.date) throw new Error("date is required (YYYY-MM-DD format)");
 
     const dateStr = args.date;
     const ownerEmail = getRequestUserEmail();
     if (!ownerEmail) throw new Error("no authenticated user");
-    const locale = await resolveCalendarActionLocale(
-      ownerEmail,
-      actionContext?.requestHeaders,
-    );
+    const locale = await resolveUserLocale(ownerEmail);
 
     const requestTimezone = normalizeTimezone(getRequestTimezone());
     const stored =

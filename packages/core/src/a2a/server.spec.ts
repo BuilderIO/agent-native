@@ -1146,6 +1146,73 @@ describe("mountA2A auth", () => {
     );
   });
 
+  it.each([
+    [true, { requesterEmail: "alice@builder.io", orgId: "org-builder" }],
+    [false, undefined],
+  ] as const)(
+    "grants a chat channel's account member access only for a current member (member: %s)",
+    async (isMember, expected) => {
+      process.env.A2A_SECRET = "shared-global-secret";
+      resolveA2AOrganizationMetadataByDomainMock.mockResolvedValue({
+        orgId: "org-builder",
+        orgDomain: "builder.io",
+      });
+      isOrgMemberForA2AMock.mockResolvedValueOnce(isMember);
+      const token = await new jose.SignJWT({
+        sub: "integration@slack",
+        org_domain: "builder.io",
+        channel_requester: "alice@builder.io",
+      })
+        .setProtectedHeader({ alg: "HS256" })
+        .setIssuedAt()
+        .setExpirationTime("15m")
+        .sign(new TextEncoder().encode("shared-global-secret"));
+      const handler = await mountedA2AHandler(config);
+      const event = postEvent({ authorization: `Bearer ${token}` });
+
+      const response = await handler(event);
+
+      expect(response).toEqual({ jsonrpc: "2.0", id: 1, result: { ok: true } });
+      expect(event.context.__a2aVerifiedEmail).toBe("integration@slack");
+      expect(event.context.__a2aVerifiedOrgId).toBe("org-builder");
+      expect(event.context.__a2aChannelMember).toEqual(expected);
+      expect(isOrgMemberForA2AMock).toHaveBeenCalledWith(
+        "org-builder",
+        "alice@builder.io",
+        event,
+      );
+    },
+  );
+
+  it("fails closed when the channel requester's membership can't be read", async () => {
+    process.env.A2A_SECRET = "shared-global-secret";
+    resolveA2AOrganizationMetadataByDomainMock.mockResolvedValue({
+      orgId: "org-builder",
+      orgDomain: "builder.io",
+    });
+    isOrgMemberForA2AMock.mockRejectedValueOnce(new Error("db down"));
+    const error = vi.spyOn(console, "error").mockImplementation(() => {});
+    const token = await new jose.SignJWT({
+      sub: "integration@slack",
+      org_domain: "builder.io",
+      channel_requester: "alice@builder.io",
+    })
+      .setProtectedHeader({ alg: "HS256" })
+      .setIssuedAt()
+      .setExpirationTime("15m")
+      .sign(new TextEncoder().encode("shared-global-secret"));
+    const handler = await mountedA2AHandler(config);
+    const event = postEvent({ authorization: `Bearer ${token}` });
+
+    const response = await handler(event);
+    error.mockRestore();
+
+    expect(event._status).toBe(503);
+    expect(response).toMatchObject({ error: { code: -32003 } });
+    expect(event.context.__a2aChannelMember).toBeUndefined();
+    expect(handleJsonRpcH3Mock).not.toHaveBeenCalled();
+  });
+
   it("downgrades a user JWT when the deployment and organization secrets collide", async () => {
     process.env.A2A_SECRET = "same-secret";
     resolveA2AOrganizationCredentialsByDomainMock.mockResolvedValueOnce({
@@ -1830,6 +1897,216 @@ describe("mountA2A auth", () => {
       },
     });
     expect(handleJsonRpcH3Mock).not.toHaveBeenCalled();
+  });
+
+  describe("refused token warning", () => {
+    const sign = (
+      options: {
+        secret?: string;
+        audience?: string;
+        claims?: jose.JWTPayload;
+      } = {},
+    ) =>
+      new jose.SignJWT({
+        sub: "member@example.test",
+        org_domain: "example.test",
+        org_id: "org-sender",
+        ...options.claims,
+      })
+        .setProtectedHeader({ alg: "HS256" })
+        .setIssuer("https://workspace.example.test/dispatch")
+        .setAudience(options.audience ?? "https://content.example.test")
+        .setIssuedAt()
+        .setExpirationTime("15m")
+        .sign(new TextEncoder().encode(options.secret ?? "receiver-secret"));
+    const expectRefused = async (
+      handler: Awaited<ReturnType<typeof mountedA2AHandler>>,
+      token: string,
+    ) => {
+      const event = postEvent({ authorization: `Bearer ${token}` });
+      const response = await handler(event);
+      expect(event._status).toBe(401);
+      expect(response).toEqual({
+        jsonrpc: "2.0",
+        id: null,
+        error: { code: -32001, message: "Invalid or expired A2A token" },
+      });
+    };
+    let warn: ReturnType<typeof vi.spyOn>;
+
+    beforeEach(() => {
+      process.env.A2A_SECRET = "receiver-secret";
+      process.env.APP_URL = "https://content.example.test";
+      delete process.env.APP_BASE_PATH;
+      delete process.env.VITE_APP_BASE_PATH;
+      resolveA2AOrganizationCredentialsByDomainMock.mockResolvedValue(null);
+      warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    });
+    afterEach(() => {
+      warn.mockRestore();
+    });
+
+    it("logs a token signed with another secret once, without the token, secrets or email", async () => {
+      const handler = await mountedA2AHandler(config);
+      const token = await sign({ secret: "sender-secret" });
+
+      await expectRefused(handler, token);
+      await expectRefused(handler, token);
+
+      expect(warn.mock.calls).toEqual([
+        [
+          "[a2a] refused bearer token",
+          {
+            cause: "signature",
+            expectedAudience: "https://content.example.test",
+            iss: "https://workspace.example.test/dispatch",
+            aud: "https://content.example.test",
+            typ: undefined,
+            orgDomain: "example.test",
+            hasOrgDomain: true,
+            hasOrgId: true,
+            hasSub: true,
+          },
+        ],
+      ]);
+      const logged = JSON.stringify(warn.mock.calls);
+      expect(logged).not.toContain(token);
+      expect(logged).not.toContain("sender-secret");
+      expect(logged).not.toContain("receiver-secret");
+      expect(logged).not.toContain("member@example.test");
+    });
+
+    it("logs both audiences when the token was minted for another address", async () => {
+      const handler = await mountedA2AHandler(config);
+
+      await expectRefused(
+        handler,
+        await sign({ audience: "https://other.example.test" }),
+      );
+
+      expect(warn.mock.calls).toEqual([
+        [
+          "[a2a] refused bearer token",
+          expect.objectContaining({
+            cause: "audience",
+            expectedAudience: "https://content.example.test",
+            aud: "https://other.example.test",
+          }),
+        ],
+      ]);
+    });
+
+    it("logs each distinct cause", async () => {
+      const handler = await mountedA2AHandler(config);
+
+      await expectRefused(handler, await sign({ secret: "sender-secret" }));
+      await expectRefused(handler, await sign());
+      await expectRefused(handler, "not-a-token");
+
+      expect(warn.mock.calls).toEqual([
+        [expect.any(String), expect.objectContaining({ cause: "signature" })],
+        [expect.any(String), expect.objectContaining({ cause: "org-binding" })],
+        [
+          expect.any(String),
+          {
+            cause: "malformed",
+            expectedAudience: "https://content.example.test",
+          },
+        ],
+      ]);
+    });
+
+    it("checks a custom mounted route against its own audience", async () => {
+      const handler = await mountedA2AHandler(config, "/rpc");
+
+      await expectRefused(
+        handler,
+        await sign({ audience: "https://content.example.test/rpc" }),
+      );
+
+      expect(warn.mock.calls).toEqual([
+        [
+          "[a2a] refused bearer token",
+          expect.objectContaining({
+            cause: "org-binding",
+            expectedAudience: "https://content.example.test/rpc",
+          }),
+        ],
+      ]);
+    });
+
+    it("strips email addresses and cuts long values from the claims it logs", async () => {
+      const handler = await mountedA2AHandler(config);
+
+      await expectRefused(
+        handler,
+        await sign({
+          secret: "sender-secret",
+          claims: { typ: "member@example.test", org_domain: "x".repeat(5_000) },
+        }),
+      );
+
+      expect(warn.mock.calls).toEqual([
+        [
+          "[a2a] refused bearer token",
+          expect.objectContaining({
+            typ: "[redacted]",
+            orgDomain: "x".repeat(200),
+          }),
+        ],
+      ]);
+    });
+
+    it("answers the same 401 when the diagnosis itself fails", async () => {
+      let verifierFinished = false;
+      resolveA2AOrganizationCredentialsByDomainMock.mockImplementation(
+        async () => {
+          verifierFinished = true;
+          return null;
+        },
+      );
+      vi.doMock("../server/credential-provider.js", async (importActual) => {
+        const actual =
+          await importActual<
+            typeof import("../server/credential-provider.js")
+          >();
+        return {
+          ...actual,
+          readDeployCredentialEnv: (key: string) => {
+            if (verifierFinished) throw new TypeError("receiver-secret");
+            return actual.readDeployCredentialEnv(key);
+          },
+        };
+      });
+      try {
+        const handler = await mountedA2AHandler(config);
+        await expectRefused(handler, await sign({ secret: "sender-secret" }));
+      } finally {
+        vi.doUnmock("../server/credential-provider.js");
+      }
+
+      expect(warn.mock.calls).toEqual([
+        [
+          "[a2a] could not diagnose a refused bearer token",
+          { error: "TypeError" },
+        ],
+      ]);
+    });
+
+    it("stays quiet for a token it accepts", async () => {
+      resolveA2AOrganizationMetadataByDomainMock.mockResolvedValue({
+        orgId: "org-sender",
+        orgDomain: "example.test",
+      });
+      const handler = await mountedA2AHandler(config);
+
+      const event = postEvent({ authorization: `Bearer ${await sign()}` });
+      await handler(event);
+
+      expect(event._status).toBeUndefined();
+      expect(handleJsonRpcH3Mock).toHaveBeenCalledOnce();
+      expect(warn).not.toHaveBeenCalled();
+    });
   });
 
   it("treats hosted Netlify runtime as production for missing A2A auth", async () => {
@@ -2575,6 +2852,45 @@ describe("verifyA2AToken (exported)", () => {
       orgDomain: "builder.io",
       orgId: "org-builder",
     });
+    expect(isOrgMemberForA2AMock).not.toHaveBeenCalled();
+  });
+
+  it("reads the channel requester only for a chat channel's shared account", async () => {
+    process.env.A2A_SECRET = "shared-global-secret";
+    resolveA2AOrganizationMetadataByDomainMock.mockResolvedValue({
+      orgId: "org-builder",
+      orgDomain: "builder.io",
+    });
+    const { verifyA2AToken } = await import("./server.js");
+    const channelToken = await signToken("shared-global-secret", {
+      sub: "integration@slack",
+      org_domain: "builder.io",
+      channel_requester: " Alice@Builder.io ",
+    });
+    const personToken = await signToken("shared-global-secret", {
+      sub: "bob@builder.io",
+      org_domain: "builder.io",
+      channel_requester: "alice@builder.io",
+    });
+    const unboundToken = await signToken("shared-global-secret", {
+      sub: "integration@slack",
+      channel_requester: "alice@builder.io",
+    });
+
+    await expect(verifyA2AToken(channelToken)).resolves.toEqual({
+      email: "integration@slack",
+      orgDomain: "builder.io",
+      orgId: "org-builder",
+      channelRequester: "alice@builder.io",
+    });
+    await expect(verifyA2AToken(personToken)).resolves.toEqual({
+      email: "bob@builder.io",
+      orgDomain: "builder.io",
+      orgId: "org-builder",
+    });
+    await expect(verifyA2AToken(unboundToken)).resolves.not.toHaveProperty(
+      "channelRequester",
+    );
     expect(isOrgMemberForA2AMock).not.toHaveBeenCalled();
   });
 

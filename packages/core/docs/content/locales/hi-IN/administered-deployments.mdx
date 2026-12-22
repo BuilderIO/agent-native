@@ -27,6 +27,38 @@ AUTH_REQUIRE_EMAIL_VERIFICATION=1
 
 प्रारंभिक सेटअप और recovery के लिए एक verified bootstrap-admin address उपलब्ध रखें।
 
+## आपका app तय करे कि कौन sign up कर सकता है
+
+`AUTH_SIGNUP=app` के साथ आपका अपना code तय करता है कि account किसे मिले, जैसे वह व्यक्ति जिसने पहले ही भुगतान किया हो। Server plugin में एक signup policy register करें:
+
+```ts filename="server/plugins/signup.ts"
+import { registerSignupAdmission } from "@agent-native/core/org";
+import { defineNitroPlugin } from "@agent-native/core/server";
+
+import { hasPaid } from "../lib/customers.js";
+
+export default defineNitroPlugin(() => {
+  registerSignupAdmission({
+    id: "customers",
+    async admit({ email, hasPendingInvitation }) {
+      const admitted = hasPendingInvitation || (await hasPaid(email));
+      return { status: admitted ? "admitted" : "refused" };
+    },
+  });
+});
+```
+
+नीचे दिए अपवादों को छोड़कर, account तभी बनता है जब कोई policy `admitted` लौटाए। `undefined` लौटाने का मतलब है कि उसकी कोई राय नहीं। Error आना या पाँच सेकंड में जवाब न मिलना इनकार माना जाता है। कई policies हों तो एक का इनकार काफ़ी है।
+
+- **बिना पुष्टि के पते:** password signup में `emailVerified` का मान `false` होता है, क्योंकि policy व्यक्ति के पता confirm करने से पहले चलती है। Enterprise SSO और किसी दूसरे app से sign in करने पर भी यह `false` होता है। `AUTH_REQUIRE_EMAIL_VERIFICATION=1` रखें ताकि पता confirm होने तक password वाला account इस्तेमाल न हो सके।
+- **Invitations:** इस mode में सिर्फ़ invitation से किसी को प्रवेश नहीं मिलता। उदाहरण की तरह `hasPendingInvitation` जाँचें।
+- **किनके बारे में नहीं पूछा जाता:** `AUTH_BOOTSTRAP_ADMINS` के पते और SCIM से बने accounts। `AUTH_ALLOWED_EMAIL_DOMAINS` अब भी पहले लागू होता है।
+- **Side effects:** एक ही signup में policy से एक से ज़्यादा बार पूछा जा सकता है, इसलिए उसे कोई data नहीं बदलना चाहिए।
+- **मना किए गए व्यक्ति को क्या दिखता है:** यह message कि workspace केवल invitation से खुलता है। अगर password signup में email verify करना ज़रूरी है, तो उसे inbox देखने को कहा जाता है, ताकि page यह न बताए कि किन पतों के accounts हैं।
+- **Local development:** अपने आप बनने वाला `dev@local.test` account भी policy से होकर गुज़रता है।
+
+`open` या `invited` के साथ registered policy ऐसे व्यक्ति को मना कर सकती है जिसे वह setting अनुमति देती। वह ऐसे व्यक्ति को अनुमति नहीं दे सकती जिसे वह setting मना करती।
+
 ## कंपनी की keys और roles
 
 प्रशासित deployment में, organization का owner या admin provider setup से company की LLM key को organization के लिए सहेजता है और सदस्यों को company providers पर रखने के लिए **व्यक्तिगत API keys प्रतिबंधित करें** (`manage-provider-key-policy`) चालू करता है। यह प्रतिबंध सदस्यों को अपनी personal provider keys सहेजने या उपयोग करने से रोकता है; उनकी सहेजी हुई keys बनी रहती हैं और setting बंद होने पर फिर काम करती हैं। Owners और admins fallback के रूप में personal key रख सकते हैं।

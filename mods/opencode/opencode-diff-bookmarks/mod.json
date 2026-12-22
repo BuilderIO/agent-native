@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "opencode-diff-bookmarks",
+  "app": "opencode",
+  "title": "Diff bookmarks",
+  "description": "Pin diff hunks to revisit and track reviewed files across your workspace.",
+  "summary": "Pin diff hunks to revisit and track reviewed files across your workspace.",
+  "base": "d98c6c183c72d0f9aa66108721b2a27c04936df2",
+  "version": 1,
+  "defaultOn": false,
+  "icon": "assets/icon.svg",
+  "promoTile": "assets/preview-1.webp",
+  "screenshots": ["assets/preview-1.webp", "assets/preview-2.webp"],
+  "author": "Agent Native",
+  "kind": "source",
+  "metadata": {
+    "intent": "In OpenCode's review panel, let me bookmark changed files or specific diff hunks and track reviewed progress (3/7 reviewed) in the native toolbar. Show a slim hairline jump rail only when bookmarks exist (zero idle pixels when empty), support B to bookmark, M to mark reviewed and advance, Alt+[ / Alt+] to cycle bookmarks, and persist state locally per workspace."
+  }
+}

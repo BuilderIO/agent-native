@@ -1,4 +1,4 @@
-import { defineAction } from "@agent-native/core/action";
+import { defineAction, isOutsideAgentCall } from "@agent-native/core/action";
 import { writeAppState } from "@agent-native/core/application-state";
 import { assertAccess } from "@agent-native/core/sharing";
 import { and, eq, inArray } from "drizzle-orm";
@@ -48,6 +48,8 @@ export default defineAction({
       ),
     propertyId: z.string().describe("Property definition ID to delete"),
   }),
+  needsApproval: (_args, ctx) => isOutsideAgentCall(ctx),
+  mcpTool: "search",
   run: async ({ documentId, databaseId, propertyId }, ctx) => {
     const access = await assertAccess("document", documentId, "editor");
     const document = access.resource;

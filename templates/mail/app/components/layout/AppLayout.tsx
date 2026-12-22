@@ -1552,7 +1552,7 @@ function AppLayoutInner({ children }: AppLayoutProps) {
           onNewLabel={() => setNewLabelOpen(true)}
           mobileOpen={mobileSidebarOpen}
           onMobileOpenChange={setMobileSidebarOpen}
-          className="row-span-2"
+          className="row-span-2 z-20"
         />
         {/* Top nav bar */}
         <header className="col-start-2 relative z-20 flex h-12 shrink-0 items-center gap-1 overflow-x-auto overflow-y-hidden overscroll-x-contain border-b border-border/50 bg-card px-2 inbox-zero-header hide-scrollbar">

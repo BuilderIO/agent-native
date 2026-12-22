@@ -1,4 +1,4 @@
-import { appPath } from "./helpers";
+import { appPath, expectToolArmed } from "./helpers";
 import {
   childrenOf,
   expect,
@@ -25,13 +25,6 @@ const SWAP_SCREEN = `<!doctype html><html><head><meta charset="utf-8"></head>
 const RECTANGLE_SCREEN = `<!doctype html><html><head><meta charset="utf-8"></head>
 <body data-agent-native-node-id="page" style="margin:0;background:#ffffff">
   <div data-agent-native-node-id="shape" data-agent-native-layer-name="Shape" data-an-primitive="rectangle" style="position:absolute;left:120px;top:120px;width:160px;height:100px;background:#d9d9d9"></div>
-</body></html>`;
-
-const NAMED_FRAME_SCREEN = `<!doctype html><html><head><meta charset="utf-8"></head>
-<body data-agent-native-node-id="page" style="margin:0;background:#ffffff">
-  <div data-agent-native-node-id="group" data-agent-native-layer-name="Group" data-an-primitive="frame" style="position:absolute;left:120px;top:120px;display:flex;padding:12px 16px;background:#6366f1">
-    <span data-agent-native-node-id="save-label" data-agent-native-layer-name="Save" style="color:#ffffff;font:600 16px system-ui">Save</span>
-  </div>
 </body></html>`;
 
 const BUTTON_AND_ICON_SCREEN = `<!doctype html><html><head><meta charset="utf-8"></head>
@@ -123,9 +116,8 @@ async function drawWithTool(
   box: { x: number; y: number; width: number; height: number },
 ) {
   await app.page.keyboard.press(tool.key);
-  await expect(
-    app.page.getByRole("button", { name: tool.name, exact: true }),
-  ).toHaveAttribute("aria-pressed", "true");
+  // oracle-change: the armed-tool check moved into expectToolArmed, which no longer asserts a shape in the Frame button.
+  await expectToolArmed(app.page, tool.name);
   await drag(
     app,
     await app.pagePoint(box.x, box.y),
@@ -347,39 +339,7 @@ test.describe("interaction: in-screen button component", () => {
     });
   });
 
-  test("renaming a layer to a slash-delimited name (button/default/unsaved) saves and shows the full name", async ({
-    app,
-  }) => {
-    const id = await seedSized(app, NAMED_FRAME_SCREEN, 800, 600);
-    const group = await app.designRect("group");
-    const padding = await app.pagePoint(
-      group.x + 6,
-      group.y + group.height / 2,
-    );
-    await app.page.mouse.click(padding.x, padding.y);
-    await expect.poll(() => app.selectedLayers()).toEqual(["Group"]);
-    const before = await app.savedNodes(id);
-
-    const layers = app.page.getByRole("tree", { name: "Layers" });
-    await layers.getByRole("button", { name: "Group", exact: true }).dblclick();
-    const input = layers.locator('input[aria-label="Rename layer"]');
-    await input.fill("button/default/unsaved");
-    await input.press("Enter");
-
-    await expect(
-      layers.getByRole("button", {
-        name: "button/default/unsaved",
-        exact: true,
-      }),
-    ).toBeVisible();
-    await app.settled();
-    const after = await app.savedNodes(id);
-    expect(after.get("group")?.attrs["data-agent-native-layer-name"]).toBe(
-      "button/default/unsaved",
-    );
-    expectOnlyChanged(before, after, ["group"]);
-  });
-
+  // oracle-change: removed "renaming a layer to a slash-delimited name (button/default/u", owned by interaction-layers-panel "rename via double-click commits on Enter and cancels on Escape"; the app has no slash-specific naming path
   test("Alt-dragging an icon onto an auto-layout button's left edge inserts a copy as its first flow child, and one undo removes it", async ({
     app,
   }) => {

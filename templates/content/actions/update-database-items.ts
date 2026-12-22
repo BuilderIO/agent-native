@@ -1,4 +1,4 @@
-import { defineAction } from "@agent-native/core/action";
+import { ActionContractError, defineAction } from "@agent-native/core/action";
 import { assertAccess } from "@agent-native/core/sharing";
 import { eq } from "drizzle-orm";
 import { z } from "zod";
@@ -90,6 +90,9 @@ export default defineAction({
             documentId: row.document.id,
             success: false,
             error: error instanceof Error ? error.message : String(error),
+            ...(error instanceof ActionContractError
+              ? { errorCode: error.errorCode }
+              : {}),
           };
         }
       },

@@ -3,11 +3,8 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { getDesktopContentFiles } from "./desktop-content-files";
 import {
-  consumeLiveLocalFolderActivation,
-  pendingLiveLocalFolderActivation,
+  liveLocalFolderSourceId,
   rememberLiveLocalFolderSource,
-  requestLiveLocalFolderActivation,
-  subscribeLiveLocalFolderActivation,
   syncLiveLocalFolder,
 } from "./local-folder-live-sync";
 
@@ -62,7 +59,6 @@ describe("live local-folder source recovery", () => {
       contentSource: { sourceId: "source-1", databaseId: "database-1" },
     };
     const associateSource = vi.fn().mockResolvedValue({ ok: true, folder });
-    const getFolder = vi.fn().mockResolvedValue({ ok: true, folder });
     const readFiles = vi.fn().mockResolvedValue({
       ok: true,
       folder,
@@ -72,15 +68,18 @@ describe("live local-folder source recovery", () => {
     });
     vi.mocked(getDesktopContentFiles).mockReturnValue({
       associateSource,
-      getFolder,
       readFiles,
     } as never);
     vi.mocked(callAction).mockResolvedValue({ updated: ["note.md"] } as never);
 
-    const result = await syncLiveLocalFolder("folder-1");
+    const result = await syncLiveLocalFolder(folder);
 
     expect(result.synced).toBe(true);
-    expect(getFolder).toHaveBeenCalledWith({ folderId: "folder-1" });
+    expect(associateSource).toHaveBeenCalledWith({
+      folderId: "folder-1",
+      sourceId: "source-1",
+      databaseId: "database-1",
+    });
     expect(readFiles).toHaveBeenCalledWith({ folderId: "folder-1" });
     expect(callAction).toHaveBeenCalledWith("sync-local-folder-source", {
       sourceId: "source-1",
@@ -91,22 +90,30 @@ describe("live local-folder source recovery", () => {
     });
   });
 
-  it("delivers and consumes an explicit working-copy activation", () => {
-    const target = new EventTarget();
-    vi.stubGlobal(
-      "window",
-      Object.assign(target, { localStorage: localStorageStub() }),
-    );
-    const activated = vi.fn();
-    const unsubscribe = subscribeLiveLocalFolderActivation(activated);
+  it("never connects or syncs a temporary working copy, and forgets an earlier release's source for it", async () => {
+    const readFiles = vi.fn();
+    const associateSource = vi.fn().mockResolvedValue({
+      ok: true,
+      folder: { id: "working-copy-1", name: "Fix Content sync" },
+    });
+    vi.mocked(getDesktopContentFiles).mockReturnValue({
+      associateSource,
+      readFiles,
+    } as never);
+    const workingCopy = {
+      id: "working-copy-1",
+      name: "Fix Content sync",
+      kind: "temporary" as const,
+      repository: { localId: "repo-1", branch: "codex/content-local-sync" },
+      contentSource: { sourceId: "legacy-source", databaseId: "database-1" },
+    };
+    await rememberLiveLocalFolderSource(workingCopy, "legacy-source");
 
-    requestLiveLocalFolderActivation("working-copy-1");
+    const result = await syncLiveLocalFolder(workingCopy);
 
-    expect(activated).toHaveBeenCalledWith("working-copy-1");
-    expect(pendingLiveLocalFolderActivation()).toBe("working-copy-1");
-    consumeLiveLocalFolderActivation("working-copy-1");
-    expect(pendingLiveLocalFolderActivation()).toBeNull();
-
-    unsubscribe();
+    expect(result).toEqual({ synced: false, reason: "temporary" });
+    expect(callAction).not.toHaveBeenCalled();
+    expect(readFiles).not.toHaveBeenCalled();
+    expect(liveLocalFolderSourceId("working-copy-1")).toBeUndefined();
   });
 });

@@ -4,11 +4,15 @@ import { useLocation, useNavigate, useParams } from "react-router";
 import { WorkspaceAppHost } from "../../components/workspace-app-host";
 import {
   navigateToWorkspaceApp,
+  type NavigateToWorkspaceAppOptions,
   workspaceAppInitialPathFromSplat,
 } from "../../lib/workspace-apps";
 
-export function navigateWorkspaceAppFromRoute(href: string): boolean {
-  return navigateToWorkspaceApp(href);
+export function navigateWorkspaceAppFromRoute(
+  href: string,
+  options?: NavigateToWorkspaceAppOptions,
+): boolean {
+  return navigateToWorkspaceApp(href, options);
 }
 
 export function meta() {

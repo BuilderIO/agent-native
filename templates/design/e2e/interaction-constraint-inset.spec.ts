@@ -63,12 +63,8 @@ test("right and bottom constraints retain a 12px inset for a Layers selection", 
   const before = await app.savedNodes(designId);
   await selectChildFromLayers(page);
 
-  const constraints = page.getByRole("button", {
-    name: "Constraints",
-    exact: true,
-  });
-  await expect(constraints).toBeVisible();
-  await constraints.click();
+  // oracle-change: the Constraints controls are always shown inline as a group, so there is no toggle to click.
+  await expect(page.getByRole("group", { name: "Constraints" })).toBeVisible();
   await page.getByRole("combobox", { name: "Horizontal" }).click();
   await page.getByRole("option", { name: "Right", exact: true }).click();
   await page.getByRole("combobox", { name: "Vertical" }).click();
@@ -99,7 +95,7 @@ test("right and bottom constraints retain a 12px inset for a Layers selection", 
     page.getByRole("button", { name: "Move", exact: true }),
   ).toBeVisible();
   await selectChildFromLayers(page);
-  await page.getByRole("button", { name: "Constraints", exact: true }).click();
+  await expect(page.getByRole("group", { name: "Constraints" })).toBeVisible();
   await expect(page.getByRole("combobox", { name: "Horizontal" })).toHaveText(
     "Right",
   );

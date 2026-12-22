@@ -759,7 +759,7 @@ export default {
     uploadFile: "Datei hochladen",
     googleSheetsExport: "Google-Sheets-Export",
     googleSheetsExportDescription:
-      "Exportieren Sie Dashboard-Berichte über eine gemeinsame Google-Verbindung nach Google Sheets.",
+      "Exportieren Sie Dashboard-Berichte nach Google Sheets in Ihrem eigenen Google Drive.",
     connected: "Verbunden",
     googleSheets: "Google Sheets",
     open: "Offen",
@@ -992,6 +992,13 @@ export default {
     chartTypeFunnel: "Trichter",
     chartTypeHeatmap: "Heatmap",
     chartTypeCallout: "Hinweis",
+    chartTypeScatter: "Streudiagramm",
+    chartTypeRadar: "Netzdiagramm",
+    chartTypeRadialBar: "Radialbalken",
+    chartTypeTreemap: "Treemap",
+    chartTypeSunburst: "Sunburst",
+    chartTypeSankey: "Sankey",
+    chartTypeWaterfall: "Wasserfall",
     chartTypeSection: "Abschnitt",
     chartTypeExtension: "Benutzerdefinierte Visualisierung",
     failedToSavePanel: "Das Panel konnte nicht gespeichert werden",
@@ -1413,6 +1420,10 @@ export default {
     collapseDescription: "Beschreibung einklappen",
     expandDescription: "Beschreibung erweitern",
     drilldownChartPoints: "Diagrammpunkte",
+    drilldownMetricAggregateOnly:
+      "Diese Kachel hat keine Datensatzabfrage, daher wird hier das Ergebnis ihrer eigenen Abfrage angezeigt.",
+    chartCsvIncomplete:
+      "Unvollständiger Export: Die Abfrage hat nur einen Teil ihrer Zeilen zurückgegeben.",
     drilldownPreviousPage: "Vorherige Seite der Diagrammpunkte",
     drilldownNextPage: "Nächste Seite der Diagrammpunkte",
     drilldownPageRange: "{{start}}–{{end}} von {{total}} werden angezeigt",
@@ -1471,6 +1482,10 @@ export default {
     promoteCustomBlockMessage:
       "Den benutzerdefinierten Block „{{title}}“ in wiederverwendbaren nativen Analytics-App-Code überführen.",
     fullScreen: "Vollbild",
+    viewData: "Daten anzeigen",
+    panelViewLabel: "Panelansicht",
+    chartView: "Diagramm",
+    dataView: "Daten",
     refresh: "Aktualisieren",
     refreshing: "Wird aktualisiert...",
     updating: "Wird aktualisiert",
@@ -1505,6 +1520,10 @@ export default {
     exportingToGoogleSheets: "Export nach Google Sheets...",
     googleSheetsExported: "Nach Google Sheets exportiert",
     openGoogleSheet: "Tabelle öffnen",
+    googleSheetsConnectRequired:
+      "Verbinde Google Sheets, um dieses Panel zu exportieren.",
+    googleSheetsReconnectRequired:
+      "Verbinde Google Sheets erneut, um dieses Panel zu exportieren.",
     googleSheetsExportFailed:
       "Export nach Google Sheets fehlgeschlagen: {{message}}",
     viewSql: "SQL anzeigen",
@@ -2290,6 +2309,13 @@ export default {
     addDefinition: "Definition hinzufügen",
     adminOnlyNote:
       "Nur Organisationsadministratoren können Definitionen ändern.",
+    dbtEmpty: "Noch keine dbt-Metriken.",
+    dbtLoadFailed:
+      "dbt-Metriken konnten nicht geladen werden. Versuche es erneut.",
+    dbtNotConnected:
+      "Verbinde dbt Cloud unter Einstellungen › Integrationen, um seine Metriken hier aufzulisten.",
+    dbtPartial: "Einige dbt-Metriken konnten nicht gelesen werden.",
+    dbtSection: "dbt Semantic Layer",
     definitionsSection: "Definitionen",
     edit: "Bearbeiten",
     editNamed: "{{name}} bearbeiten",
@@ -2340,12 +2366,7 @@ export default {
     scheduleFailed: "Der Zeitplan konnte nicht gespeichert werden.",
     saving: "Wird gespeichert…",
     saveSchedule: "Zeitplan speichern",
-    dbtRepository: "dbt-Repository",
-    repository: "Repository",
-    repositoryReadFailed: "Das Repository konnte nicht geladen werden.",
     notSet: "Nicht festgelegt",
-    saveRepository: "Repository speichern",
-    repositoryFailed: "Das Repository konnte nicht gespeichert werden.",
     runRunning: "Läuft",
     runSucceeded: "Erfolgreich",
     runFailed: "Fehlgeschlagen",
@@ -2357,6 +2378,16 @@ export default {
     noRuns: "Es wurden noch keine Indexerstellungen ausgeführt.",
     dictionary: "Datenwörterbuch",
     dbtStatus: "Zustand",
+    dbtMcp: "dbt MCP",
+    dbtMcpEndpoint: "Endpunkt",
+    dbtMcpAvailable: "Für den Agenten verfügbar",
+    dbtMcpUnavailable: "Nicht verfügbar",
+    dbtMcpNeedsConnection:
+      "Erfordert eine funktionierende Semantic-Layer-Verbindung.",
+    dbtMcpUnsupportedHost:
+      "Die Semantic-Layer-URL nennt keinen dbt-Cloud-Kontohost.",
+    dbtMcpSeveralConnections:
+      "Analytics hat mehrere dbt-Verbindungen, daher weiß der Agent nicht, welchen Konto-MCP er nutzen soll. Behalte nur eine.",
     dbtEnvironmentId: "Umgebungs-ID",
     dbtEnvironmentPlaceholder: "Beispiel: 123456",
     dbtSemanticLayerUrl: "Basis-URL der Semantic Layer",
@@ -2367,11 +2398,20 @@ export default {
     dbtAdminOnly:
       "Nur Organisationsadministratoren können diese Verbindung ändern.",
     dbtReadFailed: "Die dbt-Verbindung konnte nicht geladen werden.",
+    dbtConnectionRestricted:
+      "Analytics hat eine dbt-Verbindung, die auf andere Personen beschränkt ist, daher können Sie sie hier weder sehen noch ändern. Ein Admin kann ihren Zugriff in den Verbindungseinstellungen des Workspace ändern.",
     dbtSeveralConnections:
       "Mehrere dbt-Verbindungen sind für Analytics freigegeben, daher kann dieses Panel keine davon bearbeiten. Entfernen Sie die zusätzlichen Verbindungen unter Einstellungen → Integrationen, um eine zu behalten.",
     dbtSave: "Verbindung speichern",
     dbtChecking: "Wird geprüft",
     dbtSaveFailed: "Die dbt-Verbindung konnte nicht gespeichert werden.",
+    dbtDisconnect: "Trennen",
+    dbtDisconnectTitle: "dbt Cloud trennen?",
+    dbtDisconnectDescription:
+      "Analytics verwendet dieses dbt-Konto nicht mehr, und das dbt-Token der Organisation wird entfernt, sofern es keine dbt-Verbindung einer anderen App noch verwendet. Um ein anderes dbt-Konto zu verwenden, richte es danach neu ein.",
+    dbtDisconnectFailed: "dbt Cloud konnte nicht getrennt werden.",
+    dbtTokenCleanupFailed:
+      "dbt Cloud ist getrennt, aber das gespeicherte Token konnte nicht entfernt werden. Trennen Sie erneut, um es zu entfernen.",
   },
   dataNotes: {
     since: "Seit {{date}}",

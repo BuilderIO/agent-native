@@ -14,6 +14,7 @@ export default defineAction({
     id: z.string().describe("The explorer config ID to delete"),
   }),
   http: { method: "DELETE" },
+  mcpTool: false,
   run: async (args) => {
     const scope = resolveRequestScope();
     await deleteScopedSettingRecord(scope, `${KEY_PREFIX}${args.id}`);

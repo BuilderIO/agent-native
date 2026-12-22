@@ -1,6 +1,6 @@
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import type { CodeLayerNode, CodeLayerTreeNode } from "@shared/code-layer";
 import type { Dispatch, RefObject, SetStateAction } from "react";
-import { toast } from "sonner";
 
 import { sendToDesignAgentChat } from "@/lib/agent-chat";
 import { elementInfoFromCodeLayerNode } from "@/pages/design-editor/code-layer-state";
@@ -83,14 +83,15 @@ export function runSendRuntimeLayerMoveSemanticHandoff(
   const subjectAnchor = sourceAnchorForOwner(subjectOwner, "subject");
   const targetAnchor = sourceAnchorForOwner(targetOwner, "target");
   if (!subjectAnchor || !targetAnchor) {
-    toast.error(
-      reactSourceAnchorUnavailableReason([
+    toast.add({
+      type: "error",
+      title: reactSourceAnchorUnavailableReason([
         elementInfoFromCodeLayerNode(subjectOwner.node),
         elementInfoFromCodeLayerNode(targetOwner.node),
       ])
         ? t("designEditor.toasts.reactSourceAnchorsUnavailable")
         : t("designEditor.toasts.reactSourceAnchorsLoading"),
-    );
+    });
     return true;
   }
 
@@ -103,7 +104,7 @@ export function runSendRuntimeLayerMoveSemanticHandoff(
     targetScreenId: targetOwner.fileId,
   });
   if (!handoff.ok) {
-    toast.error(handoff.rejection.reason);
+    toast.add({ type: "error", title: handoff.rejection.reason });
     return true;
   }
 

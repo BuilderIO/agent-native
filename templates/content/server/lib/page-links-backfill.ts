@@ -14,7 +14,7 @@ import { pageLinkTargets, writePageLinks } from "./page-links.js";
 
 export const PAGE_LINKS_BACKFILL_SWEEP_ID = "content-page-links-backfill";
 
-export const PAGE_LINKS_BACKFILL_STATE_KEY = "content-page-links-backfill-v1";
+export const PAGE_LINKS_BACKFILL_STATE_KEY = "content-page-links-backfill-v2";
 
 const SCAN_BATCH = 100;
 

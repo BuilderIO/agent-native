@@ -1,0 +1,139 @@
+diff --git a/crates/ui-egui/src/menus.rs b/crates/ui-egui/src/menus.rs
+index a365fb6..9ad79a5 100644
+--- a/crates/ui-egui/src/menus.rs
++++ b/crates/ui-egui/src/menus.rs
+@@ -22,5 +22,8 @@ macro_rules! uic {
+ }
+ 
++mod chapters;
++
+ pub const UI_COMMANDS: &[UiCommand] = &[
++    uic!("markers.copyChapters", "Copy chapters…", ["Markers"], None),
+     uic!("window.dockAction", "Docking Action", [], None),
+     uic!("window.dockPanel", "Dock Panel", [], None),
+@@ -247,4 +250,8 @@ fn export_preview_command<'a>(app: &FilmcraftApp, id: &'a str, params: &Value) -
+ /// Execute a UI or engine command by id.
+ pub fn invoke_command(app: &mut FilmcraftApp, ctx: &egui::Context, id: &str, mut params: Value) -> Result<Value, String> {
++    if id == "markers.copyChapters" {
++        chapters::open(ctx);
++        return Ok(Value::Null);
++    }
+     app.ui.script.sync_project(&app.session.project_instance);
+     if let Some(command) = export_preview_command(app, id, &params) {
+@@ -1409,4 +1416,5 @@ pub fn menu_bar(app: &mut FilmcraftApp, ui: &mut egui::Ui) {
+         let _ = invoke(app, &ctx, &id, json!({}));
+     }
++    chapters::show(app, &ctx);
+ }
+ 
+diff --git a/crates/ui-egui/src/menus/chapters.rs b/crates/ui-egui/src/menus/chapters.rs
+new file mode 100644
+index 0000000..c5ff36c
+--- /dev/null
++++ b/crates/ui-egui/src/menus/chapters.rs
+@@ -0,0 +1,105 @@
++use crate::FilmcraftApp;
++use filmcraft_time::{TICKS_PER_SECOND, Tick};
++
++fn stamp(s: i64) -> String {
++    if s >= 3600 { format!("{}:{:02}:{:02}", s / 3600, s / 60 % 60, s % 60) } else { format!("{:02}:{:02}", s / 60, s % 60) }
++}
++
++fn preview<'a>(markers: impl Iterator<Item = (Tick, &'a str, &'a str)>, end: Tick) -> (Vec<(String, String)>, Option<&'static str>) {
++    let mut rows: Vec<_> = markers.collect();
++    rows.sort_by_key(|r| r.0);
++    let warning = if rows.is_empty() {
++        Some("Add markers to the active timeline first.")
++    } else if rows[0].0 < Tick(0) || rows.last().is_some_and(|m| m.0 >= end) {
++        Some("Move markers inside the sequence first.")
++    } else if rows[0].0.0 / TICKS_PER_SECOND != 0 || rows.len() < 3 {
++        Some("YouTube needs at least three chapters starting at 00:00.")
++    } else if rows.iter().enumerate().any(|(i, m)| rows.get(i + 1).map_or(end, |r| r.0).0 / TICKS_PER_SECOND - m.0.0 / TICKS_PER_SECOND < 10) {
++        Some("Each YouTube chapter needs at least 10 seconds.")
++    } else {
++        None
++    };
++    let lines = rows
++        .into_iter()
++        .enumerate()
++        .map(|(i, (time, name, note))| {
++            let text = if name.trim().is_empty() { note } else { name };
++            let title = text.split_whitespace().collect::<Vec<_>>().join(" ");
++            (stamp(time.0.max(0) / TICKS_PER_SECOND), if title.is_empty() { format!("Chapter {}", i + 1) } else { title })
++        })
++        .collect();
++    (lines, warning)
++}
++
++fn key() -> egui::Id {
++    egui::Id::unique("markers.copyChapters")
++}
++pub(super) fn open(ctx: &egui::Context) {
++    ctx.data_mut(|d| d.insert_temp(key(), true));
++}
++pub(super) fn show(app: &mut FilmcraftApp, ctx: &egui::Context) {
++    if !ctx.data_mut(|d| d.get_temp::<bool>(key()).unwrap_or(false)) {
++        return;
++    }
++    if crate::framework::take_window_cancel(ctx) || crate::framework::escape_arrived(ctx) {
++        ctx.data_mut(|d| d.remove::<bool>(key()));
++        return;
++    }
++    let (lines, warning) = match app.session.active_sequence() {
++        Some(seq) => preview(seq.markers.iter().map(|m| (m.start, m.name.as_str(), m.comment.as_str())), seq.duration()),
++        None => (Vec::new(), Some("Open a sequence first.")),
++    };
++    let modal = egui::Modal::new(key()).frame(egui::Frame::popup(&ctx.global_style()).inner_margin(18)).show(ctx, |ui| {
++        ui.set_width(380.0);
++        ui.heading("Copy chapters");
++        ui.weak(format!("YouTube timestamps  ·  {} timeline markers", lines.len()));
++        ui.add_space(10.0);
++        egui::ScrollArea::vertical().max_height(280.0).show(ui, |ui| {
++            egui::Frame::group(ui.style()).inner_margin(12).show(ui, |ui| {
++                ui.set_min_width(ui.available_width());
++                for (i, (time, title)) in lines.iter().enumerate() {
++                    if i > 0 {
++                        ui.add_space(5.0);
++                    }
++                    ui.horizontal(|ui| {
++                        ui.label(egui::RichText::new(time).monospace().color(ui.visuals().hyperlink_color));
++                        ui.add_space(8.0);
++                        ui.add(egui::Label::new(title).wrap());
++                    });
++                }
++            });
++        });
++        ui.add_space(10.0);
++        if let Some(msg) = warning {
++            ui.label(msg);
++        }
++        ui.horizontal(|ui| {
++            let copy =
++                ui.add_enabled(warning.is_none(), egui::Button::new("Copy timestamps").fill(ui.visuals().selection.bg_fill).min_size(egui::vec2(112., 28.)));
++            app.auto.add("markers.chapters.copy", copy.rect, "Copy timestamps");
++            if copy.clicked() {
++                ctx.copy_text(lines.iter().map(|(t, s)| format!("{t} {s}")).collect::<Vec<_>>().join("\n"));
++                app.ui.status = format!("Copied {} chapters", lines.len());
++                ui.close();
++            }
++            if ui.add(egui::Button::new("Cancel").min_size(egui::vec2(72., 28.))).clicked() {
++                ui.close();
++            }
++        });
++    });
++    if modal.should_close() {
++        ctx.data_mut(|d| d.remove::<bool>(key()));
++    }
++}
++
++#[test]
++fn chapters_sort_and_validate_rounded_starts_and_last_duration() {
++    let sec = |n| Tick(n * TICKS_PER_SECOND);
++    let input = [(sec(3661), "", ""), (sec(12), "", "First\n steps"), (Tick(0), " Intro ", "")];
++    let (rows, warning) = preview(input.into_iter(), sec(3671));
++    assert_eq!(warning, None);
++    assert_eq!(rows, [("00:00".into(), "Intro".into()), ("00:12".into(), "First steps".into()), ("1:01:01".into(), "Chapter 3".into())]);
++    assert!(preview(input.into_iter(), sec(3670)).1.is_some());
++    assert!(preview(input[..2].iter().copied(), sec(4000)).1.is_some());
++    assert!(preview([(Tick(0), "a", ""); 3].into_iter(), sec(60)).1.is_some());
++}

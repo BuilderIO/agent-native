@@ -22,10 +22,10 @@ export function AgentActivityObject({
   className,
 }: AgentActivityObjectProps) {
   const classes = cn(
-    "min-w-0 truncate text-right text-muted-foreground/70",
+    "min-w-0 truncate text-right text-fg-muted/70",
     object.mono && "font-mono",
     (object.href || object.onOpen) &&
-      "underline decoration-border underline-offset-2 transition-colors hover:text-foreground focus-visible:text-foreground focus-visible:outline-none",
+      "underline decoration-border underline-offset-2 transition-colors hover:text-fg focus-visible:text-fg focus-visible:outline-none",
     className,
   );
   const title = object.title ?? object.label;

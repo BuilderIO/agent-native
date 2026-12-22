@@ -1,0 +1,43 @@
+{
+  "name": "@agent-native/mod",
+  "version": "0.2.2",
+  "description": "Find and apply source mods on a separate Git branch",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/BuilderIO/agent-native",
+    "directory": "packages/mods"
+  },
+  "bin": {
+    "agent-native-mod": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "skills"
+  ],
+  "type": "module",
+  "exports": {
+    ".": "./dist/index.js",
+    "./cli": "./dist/cli.js"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "scripts": {
+    "build": "tsc6 && node scripts/snapshot.ts",
+    "prepack": "pnpm run build",
+    "typecheck": "tsc6 --noEmit",
+    "test": "node --test tests/*.test.mjs",
+    "catalog": "tsx scripts/catalog.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^25.9.2",
+    "gt-i18n": "2.0.0-samsara.15",
+    "tsx": "^4.21.0",
+    "typescript": "catalog:"
+  },
+  "engines": {
+    "node": ">=22.18.0"
+  }
+}

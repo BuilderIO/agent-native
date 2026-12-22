@@ -3,7 +3,7 @@ import type {
   BrowserKey,
   BrowserModifier,
   NativeRequest,
-} from "./protocol";
+} from "./protocol.ts";
 
 export class ProtocolValidationError extends Error {
   readonly code = "INVALID_COMMAND";

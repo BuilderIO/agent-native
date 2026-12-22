@@ -1,7 +1,7 @@
 import { callAction } from "@agent-native/core/client/hooks";
 import { writeClipboardText } from "@agent-native/toolkit/clipboard";
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import type { Dispatch, RefObject, SetStateAction } from "react";
-import { toast } from "sonner";
 
 import { sendDesignSourceHandoffAndConfirm } from "@/lib/agent-chat";
 import { actionErrorDetail } from "@/pages/design-editor/action-error";
@@ -203,13 +203,18 @@ export async function runApplyPendingVisualStylesWithAgent({
       );
       if (!delivery.delivered) {
         if (await writeClipboardText(pendingVisualStylePrompt)) {
-          toast.success(t("designEditor.pendingVisualStyles.copiedToast"), {
+          toast.add({
+            type: "success",
+            title: t("designEditor.pendingVisualStyles.copiedToast"),
             description: t(
               "designEditor.pendingVisualStyles.copiedToastDescription",
             ),
           });
         } else {
-          toast.error(t("designEditor.toasts.clipboardBlocked"));
+          toast.add({
+            type: "error",
+            title: t("designEditor.toasts.clipboardBlocked"),
+          });
         }
         return;
       }
@@ -226,16 +231,22 @@ export async function runApplyPendingVisualStylesWithAgent({
           stagedSourceHandoffRef.current = "idle";
           stagedHandoffStartedRef.current = undefined;
           setApplyingViaHost(false);
-          toast.error(
-            t("designEditor.pendingVisualStyles.agentHandoffFailedToast"),
-          );
+          toast.add({
+            type: "error",
+            title: t(
+              "designEditor.pendingVisualStyles.agentHandoffFailedToast",
+            ),
+          });
         }, HOST_TURN_START_TIMEOUT_MS);
       }
       if (!delivery.awaitingHostTurn && includedVisualEditIds.length > 0) {
         finalizeWithoutStructureVerification();
       }
       if (delivery.target === "local") setActiveLeftPanel("agent");
-      toast.success(t("designEditor.pendingVisualStyles.sentToast"));
+      toast.add({
+        type: "success",
+        title: t("designEditor.pendingVisualStyles.sentToast"),
+      });
       return;
     }
 
@@ -264,7 +275,10 @@ export async function runApplyPendingVisualStylesWithAgent({
       const paths = pendingStructureEditSourcePaths(edit);
       if (!connectionId || !paths) {
         cancelPendingStructureVerification("conflict");
-        toast.error(t("designEditor.toasts.reactSourceAnchorsLoading"));
+        toast.add({
+          type: "error",
+          title: t("designEditor.toasts.reactSourceAnchorsLoading"),
+        });
         return;
       }
       for (const path of paths) {
@@ -281,7 +295,10 @@ export async function runApplyPendingVisualStylesWithAgent({
       console.error("[DesignEditor] pending structure verification conflict", {
         failure: lastRuntimeFailure,
       });
-      toast.error(t("designEditor.pendingVisualStyles.conflictToast"));
+      toast.add({
+        type: "error",
+        title: t("designEditor.pendingVisualStyles.conflictToast"),
+      });
     };
     const sourceReadDeadline = Symbol("source-read-deadline");
     const readWithHardDeadline = async <T>(read: Promise<T>) => {
@@ -347,9 +364,10 @@ export async function runApplyPendingVisualStylesWithAgent({
       }
       if (!delivery.delivered) {
         cancelPendingStructureVerification();
-        toast.error(
-          t("designEditor.pendingVisualStyles.agentHandoffFailedToast"),
-        );
+        toast.add({
+          type: "error",
+          title: t("designEditor.pendingVisualStyles.agentHandoffFailedToast"),
+        });
         return;
       }
 
@@ -358,7 +376,10 @@ export async function runApplyPendingVisualStylesWithAgent({
       );
       setPendingStructureVerificationStatus("awaiting-source");
       if (delivery.target === "local") setActiveLeftPanel("agent");
-      toast.success(t("designEditor.pendingVisualStyles.sentToast"));
+      toast.add({
+        type: "success",
+        title: t("designEditor.pendingVisualStyles.sentToast"),
+      });
 
       let nextSourcePollAt = 0;
       let verificationRuntimeMounted = false;
@@ -422,7 +443,10 @@ export async function runApplyPendingVisualStylesWithAgent({
             if (includedVisualEditIds.length > 0) {
               finalizeWithoutStructureVerification();
             }
-            toast.success(t("designEditor.pendingVisualStyles.verifiedToast"));
+            toast.add({
+              type: "success",
+              title: t("designEditor.pendingVisualStyles.verifiedToast"),
+            });
             return;
           }
         }
@@ -498,10 +522,11 @@ export async function runApplyPendingVisualStylesWithAgent({
         error,
       );
       cancelPendingStructureVerification("conflict");
-      toast.error(
-        t("designEditor.pendingVisualStyles.sourceCheckFailedToast"),
-        { description: actionErrorDetail(error) },
-      );
+      toast.add({
+        type: "error",
+        title: t("designEditor.pendingVisualStyles.sourceCheckFailedToast"),
+        description: actionErrorDetail(error),
+      });
     }
   } finally {
     pendingAgentHandoffBusyRef.current = false;

@@ -21,7 +21,7 @@ export function createNotificationToolEntries(
           '• action="send" — Send a notification to the user. Persisted to the in-app inbox so the bell + toast surface shows it. Registered channels (webhook, Slack, etc.) also run.',
           "  Required: severity, title. Optional: body, metadataJson, channels.",
           "",
-          '• action="list" — List recent notifications for the current user. Useful when the user asks about prior alerts.',
+          '• action="list" — List recent notifications for the current user, with their ids (archive one with archive-notification). Useful when the user asks about prior alerts.',
           "  Optional: unreadOnly (boolean), limit (number, default 20, max 200).",
         ].join("\n"),
         parameters: {
@@ -135,7 +135,7 @@ export function createNotificationToolEntries(
             const unreadCount = await countUnread(owner);
             const lines = rows.map(
               (n) =>
-                `[${n.readAt ? " " : "•"}] (${n.severity}) ${n.title}${n.body ? ` — ${n.body}` : ""} · ${n.createdAt}`,
+                `[${n.readAt ? " " : "•"}] ${n.id} (${n.severity}) ${n.title}${n.body ? ` — ${n.body}` : ""} · ${n.createdAt}`,
             );
             return `${unreadCount} unread\n\n${lines.join("\n")}`;
           }

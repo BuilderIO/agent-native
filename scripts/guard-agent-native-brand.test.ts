@@ -3,6 +3,20 @@ import { describe, expect, it } from "vitest";
 import { findBrandViolations } from "./guard-agent-native-brand.js";
 
 describe("agent-native brand guard", () => {
+  it("preserves upstream patches and attribution but still checks mod descriptions", () => {
+    const spaced = ["Agent", "Native"].join(" ");
+    expect(
+      findBrandViolations([
+        { path: "mods/app/example/changes.patch", text: "+" + spaced },
+        {
+          path: "mods/app/example/mod.json",
+          text: `"author": "${spaced}",\n"description": "${spaced}"`,
+        },
+        { path: "mods/README.md", text: spaced },
+      ]),
+    ).toEqual(["mods/app/example/mod.json:2", "mods/README.md:1"]);
+  });
+
   it("rejects spaced and incorrectly cased brand copy", () => {
     const spaced = ["Agent", "Native"].join(" ");
     const wrongTitleCase = ["Agent", "native"].join("-");
@@ -34,6 +48,22 @@ describe("agent-native brand guard", () => {
         },
       ]),
     ).toEqual([]);
+  });
+
+  it("rejects colored brand SVG paint and allows monochrome paint", () => {
+    expect(
+      findBrandViolations([
+        {
+          path: "public/agent-native-icon-light.svg",
+          text: '<path fill="#11aaFF" />',
+        },
+        {
+          path: "public/agent-native-logo-dark.svg",
+          text: '<path fill="#eee" /><path fill="currentColor" />',
+        },
+        { path: "public/illustration.svg", text: '<path fill="#11aaFF" />' },
+      ]),
+    ).toEqual(["public/agent-native-icon-light.svg:1"]);
   });
 
   it("allows reviewed non-brand fixture exceptions", () => {

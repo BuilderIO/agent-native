@@ -22,7 +22,7 @@ vi.mock("../server/lib/dashboard-panel-source-resolver", () => ({
 
 const { default: queryDashboardPanel } =
   await import("./query-dashboard-panel");
-const { BigQueryMaximumBytesBilledError } =
+const { BigQueryMaximumBytesBilledError, BigQueryQueryTimeoutError } =
   await import("../server/lib/bigquery");
 const { newBigQueryJobUsage } = await import("../server/lib/bigquery-usage");
 
@@ -290,5 +290,21 @@ describe("query-dashboard-panel", () => {
     expect(
       mocks.resolveAnalyticsPanelSource.mock.calls[0][0],
     ).not.toHaveProperty("maxBytesBilled");
+  });
+
+  it("returns a retryable 504 when BigQuery times out", async () => {
+    mocks.getCredentialContext.mockReturnValue({ userEmail: "a@example.com" });
+    mocks.normalizeDashboardPanelQuery.mockReturnValue("SELECT 1");
+    mocks.resolveAnalyticsPanelSource.mockRejectedValue(
+      new BigQueryQueryTimeoutError(),
+    );
+
+    await expect(
+      queryDashboardPanel.run({ source: "bigquery", query: "SELECT 1" }),
+    ).rejects.toMatchObject({
+      errorCode: "query_timed_out",
+      message: "BigQuery query timed out",
+      statusCode: 504,
+    });
   });
 });

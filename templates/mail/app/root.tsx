@@ -572,7 +572,7 @@ function AppContent() {
     setCacheOwner(owner);
   }, [owner]);
 
-  if (owner !== cacheOwner) return null;
+  if (status === "loading" || owner !== cacheOwner) return null;
 
   return (
     <>

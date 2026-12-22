@@ -619,6 +619,23 @@ describe("design connect CLI", () => {
     expect(resolveAppUrl()).toBe("https://design.example.com");
   });
 
+  it("titles routes with accented letters word by word", () => {
+    const root = tmpDir();
+    const routes = path.join(root, "app", "routes");
+    fs.mkdirSync(routes, { recursive: true });
+    fs.writeFileSync(path.join(routes, "über-uns.tsx"), "export default null;");
+    fs.writeFileSync(
+      path.join(routes, "e\u0301lan.tsx"),
+      "export default null;",
+    );
+
+    expect(
+      discoverDesignRoutes(root)
+        .map((route) => route.title)
+        .sort(),
+    ).toEqual(["E\u0301lan", "Über Uns"]);
+  });
+
   it("discovers React Router route files without AST parsing", () => {
     const root = tmpDir();
     const routes = path.join(root, "app", "routes");
@@ -4564,6 +4581,10 @@ describe("design connect bridge endpoints", () => {
 
       // Vite watches the root through symlinks (macOS /var → /private/var).
       const watchedStylesheetPath = fs.realpathSync(stylesheetPath);
+      const nextStylesheet = ":root { --bridge-hmr-probe: after ; }";
+      expect(nextStylesheet.length).toBe(
+        (await fsPromises.readFile(stylesheetPath, "utf8")).length,
+      );
       const stylesheetChange = new Promise<void>((resolve, reject) => {
         const timeout = setTimeout(
           () => reject(new Error("Vite did not observe the stylesheet edit")),
@@ -4577,10 +4598,12 @@ describe("design connect bridge endpoints", () => {
         };
         vite.watcher.on("change", onChange);
       });
-      await fsPromises.writeFile(
-        stylesheetPath,
-        ":root { --bridge-hmr-probe: after; }",
-      );
+      const file = await fsPromises.open(stylesheetPath, "r+");
+      try {
+        await file.write(nextStylesheet, 0);
+      } finally {
+        await file.close();
+      }
       await stylesheetChange;
       try {
         await page.waitForFunction(
@@ -4605,6 +4628,7 @@ describe("design connect bridge endpoints", () => {
         }));
         throw new Error(
           `${String(error)}\n${JSON.stringify(state)}\n${diagnostics.join("\n")}`,
+          { cause: error },
         );
       }
 
