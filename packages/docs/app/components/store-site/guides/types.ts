@@ -166,6 +166,22 @@ export type AppGuide = {
   studies: Record<string, StudyText>;
 };
 
+/** One app's written review on an alternatives page. `**bold**` marks the scannable part. */
+export type AppReviewText = {
+  /** What the app is like to use. */
+  intro: string;
+  good: string[];
+  bad: string[];
+  /** The first one shows. The rest are spares. */
+  quotes: { text: string; source: string; url: string }[];
+  /** Questions about this app only. */
+  questions: {
+    q: string;
+    a: string;
+    sources: [label: string, url: string][];
+  }[];
+};
+
 /** One product's part of an alternatives page. Leave out what isn't known. */
 export type ProductSection = {
   /** One sentence: what it is and what makes it different. */
@@ -175,6 +191,8 @@ export type ProductSection = {
   bad?: string;
   /** Replaces the gallery from the app’s review or listing. */
   slides?: GuideSlide[];
+  /** Replaces `unique`, `good` and `bad`, and draws the review layout. */
+  review?: AppReviewText;
 };
 
 /** The words on one alternatives page. */
