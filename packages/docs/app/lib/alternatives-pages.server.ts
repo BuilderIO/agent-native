@@ -17,7 +17,10 @@ import {
   guideData,
   sharedEntry,
 } from "../components/store-site/guides/comparisons";
-import { studyMarkdown } from "../components/store-site/guides/markdown";
+import {
+  fileTableMarkdown,
+  studyMarkdown,
+} from "../components/store-site/guides/markdown";
 import { additionalFeatures } from "../components/store-site/store-additional-features-data";
 import { alternatives } from "../components/store-site/store-alternatives-data";
 import {
@@ -648,6 +651,9 @@ export function buildAlternativesPages(
             ? [
                 "## " + words.compatibility.heading,
                 "",
+                ...(words.compatibility.table
+                  ? [fileTableMarkdown(words.compatibility.table), ""]
+                  : []),
                 words.compatibility.body,
                 "",
                 link(
