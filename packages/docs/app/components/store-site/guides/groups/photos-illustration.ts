@@ -7,6 +7,7 @@ import { tinypngAlternatives } from "../alternatives/tinypng";
 import { compositor } from "../apps/compositor";
 import { designcraft } from "../apps/designcraft";
 import { immich } from "../apps/immich";
+import { lightcraft } from "../apps/lightcraft";
 import { photocraft } from "../apps/photocraft";
 import { squoosh } from "../apps/squoosh";
 import { svgedit } from "../apps/svgedit";
@@ -38,6 +39,7 @@ export const photosIllustration: GuideGroup = {
     compositor,
     designcraft,
     immich,
+    lightcraft,
     squoosh,
     svgedit,
     vectorcraft,
