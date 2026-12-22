@@ -128,16 +128,14 @@ describe("buildPromptComposerSubmission", () => {
       expect(result.text).not.toContain("Pasted notes");
     });
 
-    it("uses the sentinel before an inlined pasted-text attachment", async () => {
+    it("keeps default-inline pasted text as the request", async () => {
       const result = await buildPromptComposerSubmission({
         text: "",
         attachments: attachmentOf(pastedFile()),
       });
-      expect(result.text.startsWith(`${ATTACHMENT_ONLY_MESSAGE}\n\n`)).toBe(
-        true,
-      );
-      expect(result.text).toContain('<uploaded-text-file name="pasted-text-');
-      expect(result.text).toContain("Pasted notes");
+      expect(result.text).toBe("Pasted notes");
+      expect(result.text).not.toContain(ATTACHMENT_ONLY_MESSAGE);
+      expect(result.text).not.toContain("<uploaded-text-file");
       expect(result.files).toEqual([]);
     });
 
@@ -149,6 +147,19 @@ describe("buildPromptComposerSubmission", () => {
       expect(result).toEqual({ text: "Review\n\nPasted notes", files: [] });
     });
   });
+  it("keeps default-inline uploaded text free of the attachment-only sentinel", async () => {
+    const file = new File(["Build a pricing page"], "brief.txt", {
+      type: "text/plain",
+    });
+    const result = await buildPromptComposerSubmission({
+      text: "",
+      attachments: [{ file, name: file.name, id: "brief", type: "document" }],
+    });
+
+    expect(result.text).not.toContain(ATTACHMENT_ONLY_MESSAGE);
+    expect(result.text).toContain("Build a pricing page");
+  });
+
   it("uses the attachment-only sentinel for non-inlineable uploaded files", async () => {
     const file = new File(["%PDF-1.7"], "brief.pdf", {
       type: "application/pdf",
@@ -175,7 +186,7 @@ describe("buildPromptComposerSubmission", () => {
     expect(result).toEqual({ text: ATTACHMENT_ONLY_MESSAGE, files: [file] });
   });
 
-  it("prefixes inline uploaded text with the attachment-only sentinel", async () => {
+  it("keeps inline uploaded text without an attachment-only sentinel", async () => {
     const file = new File(["Build a pricing page"], "prompt.txt", {
       type: "text/plain",
     });
@@ -184,7 +195,8 @@ describe("buildPromptComposerSubmission", () => {
       attachments: [{ file, name: file.name, id: "prompt", type: "document" }],
     });
 
-    expect(result.text.startsWith(`${ATTACHMENT_ONLY_MESSAGE}\n\n`)).toBe(true);
+    expect(result.text).not.toContain(ATTACHMENT_ONLY_MESSAGE);
+    expect(result.text).toContain("<uploaded-text-file");
     expect(result.text).toContain("Build a pricing page");
     expect(result.files).toEqual([file]);
   });
