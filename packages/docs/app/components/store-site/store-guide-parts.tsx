@@ -4,6 +4,7 @@ import { Link } from "react-router";
 
 import { benchmarkIndex, benchmarkMethodology } from "./benchmark-pages";
 import { reviews } from "./guides";
+import type { Compatibility, Credit } from "./guides/types";
 import { feedbackMeaning } from "./store-community-data";
 import { editorPrice } from "./store-comparison-sources";
 import { Highlights } from "./store-highlights";
@@ -13,6 +14,8 @@ import { useStorePath } from "./store-site-flag";
 const copy = {
   nav: "On this page",
   method: "Sources and grading",
+  credits: "Credits",
+  license: "License",
   weights:
     "Features count for 40%, file or extension compatibility for 20%, performance for 20%, development for 10% and user feedback for 10%. An app gets an overall grade once it has a grade in every category. A score of 90 earns an A, 75 a B and 50 a C.",
   feedback:
@@ -161,6 +164,61 @@ export function Prices({
           );
         })}
       </dl>
+    </section>
+  );
+}
+
+export function FileCompatibility({
+  heading: title,
+  body,
+  evidence,
+}: Omit<Compatibility, "samples">) {
+  return (
+    <section id="file-compatibility" className={"grid gap-4 " + section}>
+      <h2 className={heading}>{title}</h2>
+      {body.split("\n\n").map((paragraph) => (
+        <p
+          key={paragraph}
+          className="m-0 max-w-[72ch] text-base leading-relaxed text-[var(--b-text-secondary)]"
+        >
+          <Highlights text={paragraph} />
+        </p>
+      ))}
+      <a
+        className="w-fit text-sm font-medium underline! underline-offset-4"
+        href={evidence.href}
+      >
+        {evidence.label}
+      </a>
+    </section>
+  );
+}
+
+export function CreditLine({ text, href, license }: Credit) {
+  return (
+    <>
+      {href ? <a href={href}>{text}</a> : text}
+      {license && (
+        <>
+          {" · "}
+          <a href={license}>{copy.license}</a>
+        </>
+      )}
+    </>
+  );
+}
+
+export function Credits({ items }: { items: Credit[] }) {
+  return (
+    <section id="credits" className={"grid gap-4 " + section}>
+      <h2 className={heading}>{copy.credits}</h2>
+      <ul className="m-0 list-none space-y-2 p-0 text-sm text-[var(--b-text-secondary)] [&_a]:underline! [&_a]:underline-offset-4">
+        {items.map((item) => (
+          <li key={item.text}>
+            <CreditLine {...item} />
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

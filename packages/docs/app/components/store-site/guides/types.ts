@@ -102,12 +102,13 @@ export type GuideWindow = {
   alt: string;
 };
 
-/** A close-up. `source` credits an image we didn’t capture. */
+/** A close-up. `source` links to the publisher’s own image. Use `credit` for anyone else’s. */
 export type GuideSlide = {
   src: string;
   alt: string;
   caption: string;
   source?: string;
+  credit?: Credit;
   /** Pixel size, for close-ups that aren’t 8:5. */
   width?: number;
   height?: number;
@@ -121,6 +122,9 @@ export type Compatibility = {
   /** Adds the interactive results for the PSD sample set. */
   samples?: "psd";
 };
+
+/** A file, song or photo whose license asks for credit. */
+export type Credit = { text: string; href?: string; license?: string };
 
 export type AppGuide = {
   id: string;
@@ -195,6 +199,10 @@ export type AlternativesGuide = {
   original: ProductSection;
   apps: Record<string, ProductSection>;
   outside?: OutsideApp[];
+  /** What happens to people's existing files. A blank line starts a new paragraph. */
+  compatibility?: Omit<Compatibility, "samples">;
+  /** Footage, music and photos shown on the page. */
+  credits?: Credit[];
 };
 
 export type OutsideApp = {
