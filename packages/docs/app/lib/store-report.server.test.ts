@@ -100,9 +100,10 @@ it("counts each product sample once, while keeping issue-only feedback out of th
   // oracle-change: After Effects adds 173 reports, including troubleshooting accounts in totals only.
   // oracle-change: 1054 more Mac reviews describe Final Cut Pro editing workflows.
   // oracle-change: Ableton Live adds 74 verified desktop experiences across three sources.
+  // oracle-change: 24 more Sibelius desktop accounts cover notation and arranging.
   expect(
     categories.find((row) => row.name === "Audio and video"),
-  ).toMatchObject({ products: 15, reports: 1896 });
+  ).toMatchObject({ products: 15, reports: 1920 });
   expect(categories.find((row) => row.name === "Communication")).toMatchObject({
     // oracle-change: Gmail adds 240 firsthand reports from four sources.
     // oracle-change: Loom adds 79 firsthand reports to Communication.
@@ -133,10 +134,11 @@ it("counts each product sample once, while keeping issue-only feedback out of th
     // oracle-change: OneNote and Outlook for Mac add 304 positive, 263 mixed and 1425 negative reviews.
     // oracle-change: Outlook and Super Productivity add 33 positive, 17 mixed and 351 negative reports.
     // oracle-change: 797 Outlook reports and six Memos reports add 54 positive, 28 mixed and 721 negative experiences.
-    reports: 11079,
-    positive: 2997,
-    mixed: 2141,
-    negative: 5941,
+    // oracle-change: Conductor, T3 Code and Sibelius add 19 positive, 25 mixed and 7 negative reports.
+    reports: 11130,
+    positive: 3016,
+    mixed: 2166,
+    negative: 5948,
   });
   for (const row of [overall, ...categories])
     expect(row.positive + row.mixed + row.negative).toBe(row.reports);
@@ -256,7 +258,8 @@ it("identifies eligible audio and video products and separates chart reports fro
   // oracle-change: The Ableton Live sample grows from 19 to 93 reports.
   // oracle-change: 195 After Effects accounts replace the 22 original rows.
   // oracle-change: Final Cut Pro adds 1054 verified reviews across Mac storefronts.
-  expect(audio?.reports).toBe(1896);
+  // oracle-change: The Sibelius sample adds 24 desktop reports and keeps iPad reviews separate.
+  expect(audio?.reports).toBe(1920);
   expect(audio?.alternativeFeedback).toMatchObject({
     products: 3,
     soleProduct: "",
@@ -344,13 +347,15 @@ it("splits the eligible feedback by forum without counting recurring products tw
       // oracle-change: 31 of the 79 additional Google Photos reports on Hacker News were positive.
       // oracle-change: Four of five additional Pixelmator Pro accounts on Hacker News were positive.
       // oracle-change: Three of five new Hacker News reports about Lightroom were positive.
-      original: { positive: 1311, total: 3104 },
+      // oracle-change: Two Conductor reports on Hacker News include one positive.
+      original: { positive: 1312, total: 3106 },
       // oracle-change: One new StackEdit report counts once across the Notion and Typora guides.
       // oracle-change: 156 additional Ghostty Hacker News reports count on the alternative side, including 61 positive.
       // oracle-change: Seven new Squoosh comments include six positive.
       // oracle-change: 110 new Immich accounts on Hacker News include 65 positive.
       // oracle-change: Super Productivity brings three existing Hacker News reports into the split, including two positive.
-      alternative: { positive: 671, total: 1317 },
+      // oracle-change: Ten T3 Code reports on Hacker News include six positive.
+      alternative: { positive: 677, total: 1327 },
     },
     {
       label: "Reddit",

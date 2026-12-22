@@ -2243,7 +2243,11 @@ const reports: Partial<Record<string, Report>> = {
       {
         name: "Conductor",
         period: "2025–2026",
-        sources: [{ label: "Hacker News", counts: [21, 6, 11] }],
+        sources: [
+          { label: "Hacker News", counts: [22, 7, 11] },
+          { label: "Personal blog", counts: [3, 1, 1] },
+          { label: "Substack", counts: [0, 1, 0] },
+        ],
         takeaway:
           "Developers used Conductor to give each agent its own worktree and copy local settings into each workspace. Some had trouble with Docker ports or with changes that spanned several repositories.",
         href: "conductor.md",
@@ -2251,7 +2255,11 @@ const reports: Partial<Record<string, Report>> = {
       {
         name: "T3 Code",
         period: "2026",
-        sources: [{ label: "Hacker News", counts: [20, 2, 3] }],
+        sources: [
+          { label: "Hacker News", counts: [26, 4, 5] },
+          { label: "Personal blog", counts: [5, 3, 0] },
+          { label: "note.com", counts: [0, 1, 0] },
+        ],
         takeaway:
           "Developers liked switching providers mid-conversation and snoozing threads to keep track of parallel work. Some missed desktop features or found the layout too rigid.",
         href: "t3-code.md",
@@ -7467,12 +7475,13 @@ const reports: Partial<Record<string, Report>> = {
     feedback: [
       {
         name: "Sibelius",
-        period: "2013–2024",
+        period: "2002–2024",
         sources: [
-          {
-            label: "Hacker News",
-            counts: [3, 7, 12],
-          },
+          { label: "Hacker News", counts: [3, 7, 12] },
+          { label: "Personal blog", counts: [0, 4, 0] },
+          { label: "Audiofanzine", counts: [3, 12, 3] },
+          { label: "ArtsJournal", counts: [0, 0, 1] },
+          { label: "Piano World", counts: [1, 0, 0] },
         ],
         takeaway:
           "Musicians liked **entering notes with a keypad or MIDI keyboard** and extracting individual parts from an orchestral score. Some had trouble editing across measures or moving scores between apps with MusicXML.",
