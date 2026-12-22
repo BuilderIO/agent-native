@@ -1,0 +1,63 @@
+---
+title: "모드로 앱 맞춤 설정하기"
+description: "모드는 앱의 모양이나 작동 방식을 바꿉니다. FigCraft에서 다른 도구 모음을 써 보거나 변경을 취소하거나 원하는 모드를 설명해 보세요."
+---
+
+# 모드로 앱 맞춤 설정하기 {#customize-an-app-with-mods}
+
+모드는 앱의 모양이나 작동 방식을 바꿉니다. 예를 들어 **Classic UI**는 FigCraft의 그리기 도구를 창 아래쪽에서 위쪽으로 옮깁니다.
+
+## 모드 작동 방식 {#how-mods-work}
+
+로그인하지 않아도 [무료 모드를 둘러볼 수 있습니다](/apps/mods/). 모드를 추가하거나 만들려면 AI 계정을 연결하세요. 이미 구독 중인 ChatGPT(Plus, Pro 또는 Team)나 Claude(Pro, Max 또는 Team)를 사용할 수 있습니다. 다른 제공자는 사용량에 따라 요금을 부과할 수 있습니다. FigCraft에는 Agent-Native 계정이 필요하지 않습니다.
+
+## 모드 기능 확인하기 {#read-the-code-first}
+
+모드 이름을 클릭하면 무엇이 바뀌고 어디에서 기능을 찾을 수 있는지 알 수 있습니다. **View code**가 있으면 변경 사항을 한 줄씩 볼 수 있습니다. 이 단계는 건너뛰어도 됩니다. 신뢰할 수 있는 모드만 설치하세요.
+
+## 모드 설치하기 {#install-a-mod}
+
+1. [FigCraft를 내려받고](/docs/desktop#local-apps-from-the-store) 작업 중인 내용을 모두 저장하세요.
+2. Agent-Native에서 **Store → Mods**를 선택하세요. **Search mods**에 **Classic UI**를 입력하세요.
+3. 결과에 **for FigCraft**라고 표시되는지 확인한 다음 **Get**을 클릭하세요.
+4. **AI에 연결하여 모드 추가**가 나타나면 **ChatGPT** 또는 **Claude**를 선택하고 로그인하세요. 다른 옵션을 보려면 **제공자 더 보기**를 선택하세요. 연결되면 설치가 계속됩니다.
+5. **Get**이 **Manage**로 바뀌면 **My Apps → FigCraft**를 여세요. 위쪽에 도구 모음이 있는지 확인하세요.
+
+![Mods 탭의 FigCraft용 Classic UI. 옆에는 Get이 있고 위에는 Make a mod와 Manage installed mods가 있습니다.](/screenshots/docs/mods-classic-ui.webp)
+
+설치 중에도 계속 작업할 수 있습니다. 취소하려면 회전하는 원 위에 포인터를 올리고 사각형이 나타나면 클릭하세요.
+
+## 모드 관리하기 {#manage-your-mods}
+
+**Classic UI**를 사용할 때는 FigCraft 왼쪽 위의 나선형 아이콘을 클릭하고 **View → Panels → Classic UI**를 선택해 두 배치 사이를 전환하세요. 모드는 설치된 상태로 남습니다.
+
+설치한 모드를 관리하려면 **Store → Mods → Manage installed mods**를 선택하세요. **Mods**에서 모드 이름 옆의 **Manage**를 클릭하세요.
+
+- **잠시 끄기.** **Pause**가 있으면 선택하세요. **재개**를 선택하면 다시 켜집니다. **Pause**가 없으면 모드를 제거한 다음 나중에 **Get**을 다시 클릭하세요.
+- **모드 하나 제거하기.** **Uninstall mod**를 선택하고 확인을 요청하면 승인하세요.
+- **앱의 마지막 변경 취소하기.** **Undo last change**가 있으면 선택하세요. 여러 모드를 함께 추가했다면 버튼에 **Undo 2 mods**처럼 개수가 표시됩니다. 클릭하면 함께 추가한 모드가 모두 제거됩니다.
+
+## 나만의 모드 만들기 {#make-your-own-mod}
+
+1. **Store → Mods → Make a mod**를 선택한 다음 **FigCraft**를 선택하세요. 앱을 선택하라는 메시지가 없으면 이미 FigCraft가 선택된 것입니다.
+2. 요청이 있으면 AI를 연결하세요. 채팅에 변경할 내용 한 가지를 적어 보내세요. 예를 들어 “확대 비율 옆에 캔버스 배율을 100%로 되돌리는 버튼을 추가해 줘. 다른 컨트롤은 그대로 둬.”라고 요청하세요.
+3. 채팅의 AI 에이전트가 변경 사항을 자동으로 적용할 수 있습니다. 요청이 있으면 **변경 사항 검토**를 선택한 다음 내용이 맞으면 **Apply**를 선택하세요. **Build preview**가 보이면 클릭해서 변경 사항을 시험한 다음 **유지** 또는 **취소**를 선택하세요.
+4. 화면에 FigCraft가 보이지 않으면 **My Apps**에서 여세요. 확대하고 새 버튼을 눌러 보세요. 배율이 초기화되지 않으면 같은 채팅에서 에이전트에게 어떤 일이 있었는지 알려 주세요.
+
+유지한 변경 사항을 취소하려면 먼저 그림을 저장하세요. FigCraft 탭 오른쪽 위에서 점 세 개로 된 **App options** 메뉴를 열고 **History**를 선택하세요. 이전 버전 위에 포인터를 올리고 **Restore**를 클릭하세요. 앱이 해당 버전으로 돌아가므로 그 이후의 변경 사항도 모두 취소됩니다.
+
+## 모드 공유하기 {#share-a-mod}
+
+**App options → History**에서 현재 변경 사항 옆에 **Publish mod**가 보이면 클릭해 에이전트가 소개 페이지를 준비하도록 하세요. **Review mod listing**을 선택하고 글과 스크린샷에 비공개 정보가 있는지 확인하세요. 공개하지 않으려면 **Submit for review**를 누르기 전에 멈추세요.
+
+## 문제가 생기면 {#if-something-goes-wrong}
+
+- **AI 설정을 닫았습니다.** 요청이 취소됩니다. **Get** 또는 **Make a mod**를 다시 클릭하고 연결을 마치세요.
+- **모드가 보이지 않습니다.** **View progress**가 있으면 확인하세요. 시계는 다른 변경 사항이 먼저 처리된다는 뜻입니다. 설치 후 모드 페이지에서 새 기능의 위치를 확인하세요. 모든 모드가 사라진 것 같으면 **App options**를 열고 **Back to my version**이 보이면 선택하세요.
+- **저장하지 않은 작업 때문에 다시 로드할 수 없습니다.** 파일을 저장한 다음 **다시 열기**를 선택하세요. 버튼이 없으면 앱 탭을 닫고 **My Apps**에서 다시 여세요.
+- **모드를 추가한 뒤 앱이 열리지 않습니다.** 스토어 모드라면 **Store → Mods → Manage installed mods**를 선택한 다음 **Manage → Uninstall mod**를 선택하세요. 직접 변경했다면 **App options → History**를 선택해 이전 버전으로 복원하세요. 그런 다음 **My Apps**에서 앱을 여세요.
+
+## 다음 단계 {#next-steps}
+
+- 스토어에서 [모든 모드를 둘러보세요](/apps/mods/).
+- [데스크톱 앱 시작하기](/docs/desktop)를 참고해 Mac에 Agent-Native를 설치하세요.

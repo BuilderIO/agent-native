@@ -1,0 +1,63 @@
+---
+title: "用模组自定义应用"
+description: "模组可以改变应用的外观或工作方式。你可以在 FigCraft 中试用另一种工具栏布局、撤销更改，或描述自己想要的模组。"
+---
+
+# 用模组自定义应用 {#customize-an-app-with-mods}
+
+模组可以改变应用的外观或工作方式。例如，**Classic UI** 会把 FigCraft 的绘图工具从窗口底部移到顶部。
+
+## 模组的工作方式 {#how-mods-work}
+
+无需登录即可[浏览免费模组](/apps/mods/)。要添加或制作模组，请连接 AI 账号。你可以使用已有的 ChatGPT（Plus、Pro 或 Team）或 Claude（Pro、Max 或 Team）订阅。其他提供商可能按用量收费。使用 FigCraft 无需 Agent-Native 账号。
+
+## 查看模组的作用 {#read-the-code-first}
+
+点击模组名称，了解它会改动什么以及在哪里找到相应功能。如果有 **View code**，你可以逐行查看更改，也可以跳过这一步。只安装你信任的模组。
+
+## 安装模组 {#install-a-mod}
+
+1. [获取 FigCraft](/docs/desktop#local-apps-from-the-store)，保存所有正在编辑的内容。
+2. 在 Agent-Native 中选择 **Store → 模组**。在 **Search mods** 中输入 **Classic UI**。
+3. 确认结果中显示 **for FigCraft**，然后点击 **Get**。
+4. 如果出现 **连接 AI 以添加模组**，选择 **ChatGPT** 或 **Claude** 并登录。要查看其他选项，选择 **更多提供方**。连接后会继续安装。
+5. 当 **Get** 变为 **Manage** 时，打开 **My Apps → FigCraft**。看看窗口顶部是否有工具栏。
+
+![模组标签页中的 FigCraft 模组 Classic UI，旁边是 Get，上方是 Make a mod 和管理已安装的模组。](/screenshots/docs/mods-classic-ui.webp)
+
+安装期间你可以继续工作。要取消安装，请将指针移到旋转的圆圈上，如果出现方块，点击它。
+
+## 管理模组 {#manage-your-mods}
+
+使用 **Classic UI** 时，点击 FigCraft 左上角的螺旋图标，选择 **View → Panels → Classic UI** 即可在两种布局之间切换。模组仍会保留。
+
+要管理已安装的模组，选择 **Store → 模组 → 管理已安装的模组**。在 **模组** 下点击模组名称旁的 **Manage**。
+
+- **暂时停用。** 如果有 **暂停**，选择它。选择 **继续** 可重新启用。如果没有 **暂停**，移除模组，稍后再次点击 **Get**。
+- **移除单个模组。** 选择 **Uninstall mod**，按提示确认。
+- **撤销对应用的最后一次更改。** 如果有 **Undo last change**，选择它。如果一次添加了多个模组，按钮会显示数量，例如 **Undo 2 mods**。点击后会移除这批模组。
+
+## 制作自己的模组 {#make-your-own-mod}
+
+1. 选择 **Store → 模组 → Make a mod**，然后选择 **FigCraft**。如果没有提示你选择应用，说明已选中 FigCraft。
+2. 按提示连接 AI。在聊天中描述一项更改并发送。例如，“在缩放比例旁添加一个按钮，点击后将画布缩放比例重置为 100%。其他控件保持不变。”
+3. 聊天中的 AI 智能体可能会自动应用更改。如果出现提示，选择 **查看更改**，确认无误后再选择 **Apply**。如果看到 **Build preview**，点击它试用更改，再选择 **保留** 或 **放弃**。
+4. 如果屏幕上没有显示 FigCraft，从 **My Apps** 打开它。放大画布，试试新按钮。如果缩放比例没有重置，在同一聊天中告诉智能体发生了什么。
+
+要撤销已保留的更改，请先保存绘图。在 FigCraft 标签页右上角打开三点菜单 **App options**，选择 **History**。将指针移到较早的版本上，点击 **Restore**。应用会恢复到该版本，之后的所有更改也会一并撤销。
+
+## 分享模组 {#share-a-mod}
+
+如果在 **App options → History** 中看到当前更改旁有 **Publish mod**，点击它，让智能体准备模组介绍页。选择 **Review mod listing**，检查文字和截图中是否含有隐私信息。如果不想公开模组，请在点击 **Submit for review** 前停下。
+
+## 遇到问题时 {#if-something-goes-wrong}
+
+- **你关闭了 AI 设置。** 这会取消请求。再次点击 **Get** 或 **Make a mod**，完成连接。
+- **看不到模组。** 如果有 **View progress**，请查看进度。时钟图标表示另一项更改会先执行。安装后，查看模组页面，了解在哪里找到新功能。如果所有模组似乎都不见了，打开 **App options**，如果看到 **Back to my version**，请选择它。
+- **有未保存的内容，无法重新加载。** 保存文件，然后选择 **重新打开**。如果没有这个按钮，关闭应用标签页，再从 **My Apps** 重新打开应用。
+- **添加模组后应用打不开。** 如果模组来自商店，选择 **Store → 模组 → 管理已安装的模组**，再选择 **Manage → Uninstall mod**。如果是你自己做的更改，选择 **App options → History**，恢复到较早的版本。然后从 **My Apps** 打开应用。
+
+## 后续步骤 {#next-steps}
+
+- 在商店中[浏览所有模组](/apps/mods/)。
+- 参阅[桌面应用入门](/docs/desktop)，在 Mac 上安装 Agent-Native。

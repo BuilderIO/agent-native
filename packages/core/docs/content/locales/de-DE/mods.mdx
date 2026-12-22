@@ -1,0 +1,63 @@
+---
+title: "Eine App mit Mods anpassen"
+description: "Ein Mod ändert das Aussehen oder die Funktionsweise einer App. Probieren Sie in FigCraft eine andere Werkzeugleiste aus, machen Sie die Änderung rückgängig oder beschreiben Sie Ihren eigenen Mod."
+---
+
+# Eine App mit Mods anpassen {#customize-an-app-with-mods}
+
+Ein Mod ändert das Aussehen oder die Funktionsweise einer App. **Classic UI** verschiebt zum Beispiel die Zeichenwerkzeuge von FigCraft vom unteren an den oberen Fensterrand.
+
+## So funktionieren Mods {#how-mods-work}
+
+Sie können [kostenlose Mods durchstöbern](/apps/mods/), ohne sich anzumelden. Um einen Mod hinzuzufügen oder zu erstellen, verbinden Sie ein KI-Konto. Sie können ein vorhandenes Abo für ChatGPT (Plus, Pro oder Team) oder Claude (Pro, Max oder Team) nutzen. Andere Anbieter rechnen unter Umständen nach Nutzung ab. Für FigCraft brauchen Sie kein Agent-Native-Konto.
+
+## Prüfen, was ein Mod bewirkt {#read-the-code-first}
+
+Klicken Sie auf den Namen eines Mods, um zu sehen, was er ändert und wo Sie die Funktion finden. Falls verfügbar, zeigt **View code** die Änderungen Zeile für Zeile an. Diesen Schritt können Sie überspringen. Installieren Sie nur Mods, denen Sie vertrauen.
+
+## Einen Mod installieren {#install-a-mod}
+
+1. [Laden Sie FigCraft herunter](/docs/desktop#local-apps-from-the-store) und speichern Sie alle offenen Arbeiten.
+2. Wählen Sie in Agent-Native **Store → Mods**. Geben Sie **Classic UI** in **Search mods** ein.
+3. Prüfen Sie, ob beim Treffer **for FigCraft** steht, und klicken Sie auf **Get**.
+4. Wenn **Zum Hinzufügen von Mods KI verbinden** erscheint, wählen Sie **ChatGPT** oder **Claude** und melden sich an. Unter **Weitere Anbieter** finden Sie weitere Optionen. Sobald die Verbindung steht, wird die Installation fortgesetzt.
+5. Sobald aus **Get** die Schaltfläche **Manage** wird, öffnen Sie **My Apps → FigCraft**. Suchen Sie die Werkzeugleiste am oberen Fensterrand.
+
+![Classic UI für FigCraft im Tab Mods, daneben Get und darüber Make a mod und Installierte Mods verwalten.](/screenshots/docs/mods-classic-ui.webp)
+
+Sie können während der Installation weiterarbeiten. Zum Abbrechen bewegen Sie den Mauszeiger über den rotierenden Kreis und klicken auf das Quadrat, falls es erscheint.
+
+## Mods verwalten {#manage-your-mods}
+
+Um mit **Classic UI** zwischen den beiden Anordnungen zu wechseln, klicken Sie oben links in FigCraft auf das Spiralsymbol und wählen **View → Panels → Classic UI**. Der Mod bleibt installiert.
+
+Um einen installierten Mod zu verwalten, wählen Sie **Store → Mods → Installierte Mods verwalten**. Klicken Sie unter **Mods** neben dem Namen des Mods auf **Manage**.
+
+- **Vorübergehend deaktivieren.** Wählen Sie **Pausieren**, falls verfügbar. Mit **Fortsetzen** aktivieren Sie den Mod wieder. Fehlt **Pausieren**, entfernen Sie den Mod und klicken Sie später erneut auf **Get**.
+- **Einen einzelnen Mod entfernen.** Wählen Sie **Uninstall mod** und bestätigen Sie die Auswahl, falls Sie dazu aufgefordert werden.
+- **Die letzte Änderung an der App rückgängig machen.** Wählen Sie **Undo last change**, falls verfügbar. Wenn mehrere Mods gleichzeitig hinzugefügt wurden, zeigt die Schaltfläche die Anzahl an, etwa **Undo 2 mods**, und entfernt alle diese Mods.
+
+## Einen eigenen Mod erstellen {#make-your-own-mod}
+
+1. Wählen Sie **Store → Mods → Make a mod** und dann **FigCraft**. Wenn Sie keine App auswählen müssen, ist FigCraft bereits ausgewählt.
+2. Verbinden Sie bei Aufforderung eine KI. Beschreiben Sie im Chat eine einzelne Änderung und senden Sie die Nachricht. Zum Beispiel „Füge neben der Zoomstufe eine Schaltfläche ein, die den Zoom der Zeichenfläche auf 100 % zurücksetzt. Lass die übrigen Bedienelemente unverändert.“
+3. Der KI-Agent im Chat kann die Änderung automatisch anwenden. Wählen Sie bei Aufforderung **Änderungen prüfen** und dann **Apply**, wenn alles stimmt. Falls **Build preview** erscheint, klicken Sie darauf, um die Änderung auszuprobieren. Wählen Sie anschließend **Behalten** oder **Verwerfen**.
+4. Falls FigCraft nicht zu sehen ist, öffnen Sie es über **My Apps**. Zoomen Sie hinein und testen Sie die neue Schaltfläche. Wenn sie den Zoom nicht zurücksetzt, beschreiben Sie dem Agenten im selben Chat, was passiert ist.
+
+Um eine beibehaltene Änderung rückgängig zu machen, speichern Sie zuerst Ihre Zeichnung. Öffnen Sie im FigCraft-Tab oben rechts das Dreipunktmenü **App options** und wählen Sie **History**. Bewegen Sie den Mauszeiger über eine frühere Version und klicken Sie auf **Restore**. Die App kehrt zu dieser Version zurück. Dabei werden auch alle späteren Änderungen rückgängig gemacht.
+
+## Einen Mod teilen {#share-a-mod}
+
+Falls unter **App options → History** neben der aktuellen Änderung **Publish mod** erscheint, klicken Sie darauf, damit Ihr Agent einen Eintrag vorbereitet. Wählen Sie **Review mod listing** und prüfen Sie Text und Screenshots auf private Angaben. Soll der Mod privat bleiben, hören Sie vor **Submit for review** auf.
+
+## Bei Problemen {#if-something-goes-wrong}
+
+- **Sie haben die KI-Einrichtung geschlossen.** Damit brechen Sie die Anfrage ab. Klicken Sie erneut auf **Get** oder **Make a mod** und schließen Sie die Einrichtung ab.
+- **Der Mod erscheint nicht.** Prüfen Sie **View progress**, falls verfügbar. Eine Uhr bedeutet, dass eine andere Änderung Vorrang hat. Auf der Seite des Mods erfahren Sie nach der Installation, wo Sie die neue Funktion finden. Falls alle Mods zu fehlen scheinen, öffnen Sie **App options** und wählen Sie **Back to my version**, falls verfügbar.
+- **Ungespeicherte Arbeit verhindert das Neuladen.** Speichern Sie Ihre Dateien und wählen Sie **Wieder öffnen**. Fehlt die Schaltfläche, schließen Sie den Tab der App und öffnen Sie die App erneut über **My Apps**.
+- **Die App öffnet sich nach dem Hinzufügen eines Mods nicht mehr.** Bei einem Mod aus dem Store wählen Sie **Store → Mods → Installierte Mods verwalten** und dann **Manage → Uninstall mod**. Bei einer eigenen Änderung wählen Sie **App options → History** und stellen eine frühere Version wieder her. Öffnen Sie die App anschließend über **My Apps**.
+
+## Nächste Schritte {#next-steps}
+
+- [Durchstöbern Sie alle Mods](/apps/mods/) im Store.
+- Unter [Erste Schritte mit Desktop-Apps](/docs/desktop) erfahren Sie, wie Sie Agent-Native auf Ihrem Mac installieren.
