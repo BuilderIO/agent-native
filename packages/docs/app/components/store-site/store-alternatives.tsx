@@ -1564,19 +1564,6 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
           <CodingComparison />
         </section>
       )}
-      {verdict && (
-        <section
-          id="recommendation"
-          className="scroll-mt-32 rounded-xl bg-[var(--b-bg-alternative)] p-5 sm:p-8"
-        >
-          <h2 className="mt-0 mb-3 text-2xl font-medium tracking-tight text-[var(--b-text-link)]">
-            {article.verdict}
-          </h2>
-          <p className="m-0 max-w-[72ch] text-pretty text-lg leading-relaxed text-[var(--b-text-highlight)] [&_strong]:font-semibold">
-            <Highlights text={verdict} />
-          </p>
-        </section>
-      )}
       {scoreGrid && (
         <Development
           showGrade={!report}
@@ -1746,6 +1733,19 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
           {page.reading.perspective.source.label}
           <IconArrowUpRight size={16} aria-hidden />
         </a>
+      )}
+      {verdict && (
+        <section
+          id="recommendation"
+          className="scroll-mt-32 rounded-xl bg-[var(--b-bg-alternative)] p-5 sm:p-8"
+        >
+          <h2 className="mt-0 mb-3 text-2xl font-medium tracking-tight text-[var(--b-text-link)]">
+            {article.verdict}
+          </h2>
+          <p className="m-0 max-w-[72ch] text-pretty text-lg leading-relaxed text-[var(--b-text-highlight)] [&_strong]:font-semibold">
+            <Highlights text={verdict} />
+          </p>
+        </section>
       )}
       {page.locale === "en-US" && <ComparisonQuestions slug={guide.slug} />}
       {report && (

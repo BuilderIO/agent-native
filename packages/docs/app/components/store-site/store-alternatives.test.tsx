@@ -592,6 +592,9 @@ it("gives every English comparison a table and sourced questions that start clos
       "interface",
       "matrix",
       "reports",
+      "development",
+      "customization",
+      ...(html.includes('id="editor-mods"') ? ["editor-mods"] : []),
       "recommendation",
       "questions",
     ];
