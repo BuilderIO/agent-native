@@ -1108,11 +1108,12 @@ export function appsInGroup(id: AppGroupId) {
   return appsById(appGroups.find((g) => g.id === id)?.ids ?? []);
 }
 export const storeApps = appGroups.flatMap((g) => appsInGroup(g.id));
-export function groupForApp(app: App) {
-  return (
-    appGroups.find((group) => group.ids.some((id) => id === app.id))?.id ??
-    "creative"
+export function groupForApp(app: App): AppGroupId {
+  const listed = appGroups.find((group) =>
+    group.ids.some((id) => id === app.id),
   );
+  if (listed) return listed.id;
+  return app.category === "Communication" ? "communication" : "creative";
 }
 const compactOnly = new Set([
   "musescore",

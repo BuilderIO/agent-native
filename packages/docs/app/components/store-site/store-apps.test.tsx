@@ -1,6 +1,12 @@
 // @vitest-environment jsdom
 
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import {
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+  within,
+} from "@testing-library/react";
 import { renderToString } from "react-dom/server";
 import { Link, MemoryRouter, Route, Routes, useNavigate } from "react-router";
 import { afterEach, expect, it, onTestFinished, vi } from "vitest";
@@ -9,6 +15,7 @@ import frFR from "../../i18n/fr-FR";
 import { ShellSettledProvider } from "../../shell-ready";
 import { AppDetail, StoreApps } from "./store-apps";
 import {
+  appGroups,
   apps,
   featuredApps,
   firstPartyNames,
@@ -17,6 +24,7 @@ import {
   storeApps,
 } from "./store-content";
 import { STORE_META, storeAppsMeta } from "./store-meta";
+import { modsInGroup } from "./store-mods-data";
 import { Rail } from "./store-rail";
 import { FeaturedApps } from "./store-tiles";
 
@@ -363,10 +371,10 @@ it("opens Desktop collection and search links, then clears them across tabs", ()
   expect(container.querySelector('[href*="/store/mail/"]')).toBeNull();
   fireEvent.click(screen.getByRole("tab", { name: "guides.mods" }));
   expect((screen.getByRole("searchbox") as HTMLInputElement).value).toBe("");
-  // oracle-change: the default Mods page now leads with the FigCraft showcase pair.
+  // oracle-change: the default Mods page now leads with the Creative tools shelf.
   expect(
     container.querySelector("#store-tabpanel a")?.getAttribute("href"),
-  ).toBe("/fr-fr/apps/mods/figcraft-classic-tools/");
+  ).toBe("/fr-fr/apps/mods/?category=creative");
   fireEvent.change(screen.getByRole("searchbox"), {
     target: { value: "excalidraw-slides" },
   });
@@ -677,7 +685,8 @@ it("resolves an incoming search without offering a Desktop action", () => {
     screen.queryByRole("link", { name: "store.openInAgentNative" }),
   ).toBeNull();
   expect(screen.queryByRole("link", { name: "header.download" })).toBeNull();
-  expect(screen.getByText("T3 Code")).toBeTruthy();
+  // oracle-change: matching mods now name T3 Code too, so look for the app row.
+  expect(screen.getByRole("link", { name: /^T3 Code/ })).toBeTruthy();
   expect(screen.queryByText("FigCraft")).toBeNull();
 });
 
@@ -762,19 +771,54 @@ it("keeps Discover highlight colors when opening Apps and Mods", () => {
   fireEvent.click(screen.getByRole("tab", { name: "store.apps" }));
   expect(cards()).toEqual(discover.slice(featuredApps.length, -2));
   fireEvent.click(screen.getByRole("tab", { name: "guides.mods" }));
-  // oracle-change: the default Mods page intersperses seven showcase pairs,
-  // each pair keeping distinct highlight colors, including the Discover pair.
+  // oracle-change: the default Mods page has one pair per category, each with distinct highlight colors.
   const modPageCards = cards();
-  expect(modPageCards).toHaveLength(14);
-  expect(new Set(modPageCards.map((card) => card.href)).size).toBe(14);
+  expect(modPageCards).toHaveLength(2 * appGroups.length);
+  expect(new Set(modPageCards.map((card) => card.href)).size).toBe(
+    modPageCards.length,
+  );
   for (let index = 0; index < modPageCards.length; index += 2) {
     expect(modPageCards[index]?.gradient).not.toBe(
       modPageCards[index + 1]?.gradient,
     );
   }
-  expect(modPageCards.map((card) => card.href)).toEqual(
-    expect.arrayContaining(modCards.map((card) => card.href)),
+});
+
+it("opens a category of mods in full and returns to the same place", () => {
+  const { container } = render(
+    <MemoryRouter initialEntries={["/apps/mods/"]}>
+      <StoreApps />
+    </MemoryRouter>,
   );
+  container.style.overflowY = "auto";
+  Object.defineProperty(container, "scrollHeight", { value: 1800 });
+  onTestFinished(() => {
+    Reflect.deleteProperty(HTMLElement.prototype, "scrollIntoView");
+  });
+  HTMLElement.prototype.scrollIntoView = vi.fn();
+  mockRailScrolling();
+  const shelf = () => screen.getByRole("region", { name: "store.data" });
+  const rail = shelf().querySelector("ul");
+  if (!rail) throw new Error("Missing mods rail");
+  rail.scrollLeft = 420;
+  container.scrollTop = 850;
+  fireEvent.click(within(shelf()).getByRole("link", { name: "store.seeAll" }));
+  expect(document.activeElement).toBe(shelf().querySelector("h2"));
+  expect(shelf().querySelector("ul")).toBeNull();
+  expect(
+    container.querySelectorAll('#store-tabpanel [id^="mod-"]'),
+  ).toHaveLength(modsInGroup("data").length);
+  container.scrollTop = 0;
+  fireEvent.click(screen.getByRole("button", { name: "guides.mods" }));
+  expect(container.scrollTop).toBe(850);
+  expect(shelf().querySelector("ul")?.scrollLeft).toBe(420);
+  expect(document.activeElement).toBe(
+    within(shelf()).getByRole("link", { name: "store.seeAll" }),
+  );
+  fireEvent.change(screen.getByRole("searchbox"), {
+    target: { value: "sidebar" },
+  });
+  expect(container.querySelector("#store-tabpanel ul")).toBeNull();
 });
 
 it("keeps each horizontal snap target in its slot when the visit order replaces the server order", () => {

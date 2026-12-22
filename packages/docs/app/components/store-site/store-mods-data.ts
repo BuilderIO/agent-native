@@ -1,4 +1,9 @@
-import { canPromote } from "./store-content";
+import {
+  type AppGroupId,
+  apps,
+  canPromote,
+  groupForApp,
+} from "./store-content";
 
 export const mods = [
   { id: "simple-sidebar", app: "t3", width: 960, height: 600 },
@@ -898,27 +903,23 @@ export const illustratedMods = [
   "helio-arpeggio-patterns",
   "compositor-compare-edits",
   "codeedit-review-changes",
+  "super-productivity-quick-capture",
+  "super-productivity-freshstart",
 ].flatMap((id) => mods.find((mod) => mod.id === id) ?? []);
 
 export const featuredMods = illustratedMods.filter(
   (mod) => canPromote(mod.app) && modImage(mod),
 );
 
-export const showcasePairs = [
-  ["figcraft-classic-tools", "excalidraw-code-window"],
-  ["squoosh-batch-compression", "zen-agent-split-view"],
-  ["zen-ask-my-tabs", "figcraft-compare-gaps"],
-  ["excalidraw-dark", "comfyui-trace-inputs"],
-  ["photocraft-darkroom", "pdfcraft-find-blanks"],
-  ["comfyui-compare-workflows", "chrome-devtools-responsive-bar"],
-  ["svgedit-select-matching-paint", "zen-tab-cleanup"],
-] as const satisfies readonly [Mod["id"], Mod["id"]][];
-
 // Apps that have at least one mod, in catalog order.
 export const modAppIds = [...new Set(mods.map((mod) => mod.app))];
 
 export const modsForApp = (app: string) =>
   mods.filter((mod) => mod.app === app);
+
+const groups = new Map(apps.map((app) => [app.id, groupForApp(app)]));
+export const modsInGroup = (id: AppGroupId) =>
+  mods.filter((mod) => groups.get(mod.app) === id);
 
 export function modIcon(mod: Mod) {
   const id =

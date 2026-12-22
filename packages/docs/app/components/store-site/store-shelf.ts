@@ -9,9 +9,17 @@ import {
   homeRows,
   storeApps,
   type App,
+  type AppGroupId,
 } from "./store-content";
-import { mods, type Mod } from "./store-mods-data";
-import { featuredTiles, themedTiles } from "./store-palettes";
+import {
+  featuredMods,
+  modAppIds,
+  mods,
+  modsInGroup,
+  type Mod,
+} from "./store-mods-data";
+import { modName } from "./store-mods-text";
+import { featuredTiles, themedTiles, type TileTheme } from "./store-palettes";
 
 // Keep the same ranking across filters, tabs and Back within a document.
 // SSR and the first hydration render both use the curated order.
@@ -54,6 +62,14 @@ export function useFeaturedShelf() {
   return useShellSettled() ? visit : curated;
 }
 
+function alike(a: App | Mod, b: App | Mod) {
+  return (
+    "app" in a &&
+    "app" in b &&
+    (a.app === b.app || modName(a.id) === modName(b.id))
+  );
+}
+
 function shelfItems<T extends App | Mod>(
   mounted: boolean,
   items: readonly T[],
@@ -70,10 +86,12 @@ function shelfItems<T extends App | Mod>(
       ? [...list].sort((a, b) => score(a) - score(b))
       : list;
   }
-  const picks = order(candidates.filter((item) => items.includes(item))).slice(
-    0,
-    2,
-  );
+  const ranked = order(candidates.filter((item) => items.includes(item)));
+  const lead = ranked.at(0);
+  const partner =
+    lead &&
+    (ranked.slice(1).find((item) => !alike(lead, item)) ?? ranked.at(1));
+  const picks = [lead, partner].filter((item) => item !== undefined);
   const rows = (shuffleRows ? order(items) : items).filter(
     (item) => !picks.includes(item),
   );
@@ -86,6 +104,31 @@ export function useModShelf(
   shuffleRows = false,
 ) {
   return shelfItems(useShellSettled(), items, candidates, shuffleRows);
+}
+
+export function useModShelves(
+  previous: readonly TileTheme[] = [],
+  category?: AppGroupId,
+) {
+  const mounted = useShellSettled();
+  let above = previous;
+  const shelves = appGroups.map(({ id }) => {
+    const group = modsInGroup(id);
+    const { picks, rows } = shelfItems(
+      mounted,
+      category
+        ? [...group].sort(
+            (a, b) => modAppIds.indexOf(a.app) - modAppIds.indexOf(b.app),
+          )
+        : group,
+      featuredMods,
+      !category,
+    );
+    const tiles = themedTiles(picks, above);
+    if (tiles.length) above = tiles.map((tile) => tile.theme);
+    return { id, tiles, rows };
+  });
+  return category ? shelves.filter(({ id }) => id === category) : shelves;
 }
 
 export function useAppShelves(discover: boolean) {
