@@ -2,9 +2,7 @@ import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 
 import { feedbackSummary, type Reports } from "./store-community-data";
 import {
-  activityPeriod,
   development,
-  months,
   newSince,
   releaseSummary,
   type ProductDevelopment,
@@ -301,7 +299,7 @@ function DevelopmentPanel({
       {charted && (
         <>
           <div className="mt-3">
-            <ChangesLine item={charted} peak={chartPeak(charts)} />
+            <ChangesLine item={charted} peak={chartPeak(charts)} alone />
           </div>
           <ol
             aria-hidden
@@ -311,16 +309,16 @@ function DevelopmentPanel({
             }
           >
             {charted.changes.commits.map((count, i) => (
-              <li key={months[i]} className="text-center">
+              <li key={charted.changes.labels[i]} className="text-center">
                 <span className="block text-[var(--b-text-primary)]">
                   {count.toLocaleString("en-US")}
                 </span>
-                {shortMonth(months[i] ?? "")}
+                {charted.changes.labels[i]}
               </li>
             ))}
           </ol>
           <p className={line + " mt-2"}>
-            {copy.changes.replace("{{period}}", activityPeriod)}
+            {copy.changes.replace("{{period}}", charted.changes.period)}
             {charted.changes.scope ? charted.changes.scope + " " : ""}
             {charts.length > 1 && copy.scale}
           </p>
@@ -336,11 +334,6 @@ function releaseLine(item: ProductDevelopment) {
   if (!item.releases) return copy.noReleases;
   return first && !counted ? copy.noMonth : copy.tooFewMonths;
 }
-const shortMonth = (month: string) =>
-  new Date(month + "-01T00:00:00Z").toLocaleDateString("en-US", {
-    month: "short",
-    timeZone: "UTC",
-  });
 
 /** Medians for the tasks this app and the original both ran. */
 function PerformancePanel({

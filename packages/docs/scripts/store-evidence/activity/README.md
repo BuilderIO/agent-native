@@ -18,6 +18,6 @@ We divide the months that had a public release by the full calendar months since
 The small charts show changes to each project's public code. They don't affect the grade. Products without public code have no chart.
 
 - [Project mapping](repos.json) identifies the upstream repository and any shared scope. We count the whole default branch, including merges, bots, docs and other packages. We skip mirrors.
-- [Snapshot](snapshot.json) has the branch, its latest commit and one commit count for each complete UTC month from June through November 2026. Commit dates can differ from push dates, and history can change after collection. A zero may predate the project.
+- [Snapshot](snapshot.json) has the branch, its latest commit, the date its repository was created and one commit count for each complete UTC month from June through November 2026. Commit dates can differ from push dates, and history can change after collection. A chart starts in the month its repository was created, or at its first counted change if that came earlier. Zeros after that are months without changes.
 
 To add a project, list it in `repos.json` and run `node collect.mjs 2026-12-20` here with an authenticated GitHub CLI. The argument is the first **excluded** UTC date. The same date only fetches projects that are missing. A new date fetches all of them, and writes the snapshot only after every repository has responded.
