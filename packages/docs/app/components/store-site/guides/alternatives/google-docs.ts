@@ -9,6 +9,43 @@ export const googleDocsAlternatives: AlternativesGuide = {
   original: {
     intro:
       "Google Docs is a free word processor in the browser, made for several people working on the same page.",
+    slides: [
+      {
+        src: "/store-preview/guides/google-docs/editor-google-docs.webp",
+        alt: "A Google Docs page beside the choice between Pages and Pageless",
+        caption:
+          "Google Docs keeps a single toolbar above the page and can drop page breaks altogether. Illustration by Google.",
+        source: "https://workspace.google.com/products/docs/",
+      },
+      {
+        src: "/store-preview/guides/google-docs/working-together-google-docs.webp",
+        alt: "Two named cursors in one Google Docs document during a video call",
+        caption:
+          "Google Docs shows each person’s cursor in the text, and some paid plans add video calls beside it. Illustration by Google.",
+        source: "https://workspace.google.com/products/docs/",
+      },
+      {
+        src: "/store-preview/guides/google-docs/assign-comment-google-docs.webp",
+        alt: "A comment in Google Docs assigned to a teammate",
+        caption:
+          "In Google Docs, a comment can become a task for someone. Illustration by Google.",
+        source: "https://workspace.google.com/products/docs/",
+      },
+      {
+        src: "/store-preview/guides/google-docs/version-history-google-docs.webp",
+        alt: "Earlier versions of a Google Docs document listed by author",
+        caption:
+          "Google Docs lists earlier versions by author and lets you restore one. Illustration by Google.",
+        source: "https://workspace.google.com/products/docs/",
+      },
+      {
+        src: "/store-preview/guides/google-docs/sharing-google-docs.webp",
+        alt: "The sharing window in Google Docs with viewer, commenter and editor roles",
+        caption:
+          "Google Docs lets you decide who can view, comment or edit. Illustration by Google.",
+        source: "https://workspace.google.com/products/docs/",
+      },
+    ],
     review: {
       intro:
         "Google Docs is a blank page in a browser tab. You share a link, and your co-author’s cursor appears in the text beside yours. There’s nothing to save and nothing to send. The people who use it praise how simple that is, and mostly grumble when a document gets long or formal.",

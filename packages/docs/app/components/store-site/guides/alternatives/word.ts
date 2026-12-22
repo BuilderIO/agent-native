@@ -9,6 +9,32 @@ export const wordAlternatives: AlternativesGuide = {
   original: {
     intro:
       "Microsoft Word is the word processor the other four have to work with, and the safest choice when many people edit the same file.",
+    slides: [
+      {
+        src: "/store-preview/guides/word/editor-microsoft-word.webp",
+        alt: "Microsoft Word for Mac checking spelling and grammar in an article about coffee",
+        caption:
+          "Microsoft Word checks spelling and grammar in a panel beside the page. Picture by Microsoft.",
+        source:
+          "https://apps.apple.com/us/app/microsoft-word/id462054704?mt=12",
+      },
+      {
+        src: "/store-preview/guides/word/comments-microsoft-word.webp",
+        alt: "Comments from two people beside an article in Microsoft Word for Mac",
+        caption:
+          "Microsoft Word shows comments beside the text and a co-editor’s place in it. Picture by Microsoft.",
+        source:
+          "https://apps.apple.com/us/app/microsoft-word/id462054704?mt=12",
+      },
+      {
+        src: "/store-preview/guides/word/table-microsoft-word.webp",
+        alt: "Table styles open above a table of coffee drinks in Microsoft Word for Mac",
+        caption:
+          "Microsoft Word previews dozens of table styles. Picture by Microsoft.",
+        source:
+          "https://apps.apple.com/us/app/microsoft-word/id462054704?mt=12",
+      },
+    ],
     review: {
       intro:
         "Word gives you a sheet of paper on the screen and a wide band of buttons above it. Whatever you’ve been asked to produce, from a one-page letter to a 200-page report, there’s a command for it somewhere. Finding that command is often the hard part.",
