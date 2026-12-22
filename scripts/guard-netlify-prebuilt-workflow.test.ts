@@ -4750,6 +4750,10 @@ describe("production Netlify site concurrency guard", () => {
       "agent-native-production-site-fw",
     );
     assert.equal((restore?.concurrency as Workflow)?.queue, "max");
+    assert.match(
+      String(restore.if),
+      /needs\.pause-netlify-builds\.result != 'skipped'/,
+    );
     const restoreStep = (restore?.steps as Array<Workflow>).find(
       (step) => step.name === "Restore the prior docs build setting",
     );
@@ -4771,7 +4775,7 @@ describe("production Netlify site concurrency guard", () => {
     ]);
     assert.equal(
       report.if,
-      "${{ !cancelled() && github.event_name == 'push' }}",
+      "${{ !cancelled() && github.event_name == 'push' && (needs.docs-source-freshness.result == 'failure' || needs.pause-netlify-builds.result != 'skipped') }}",
     );
     const [change, post] = report.steps as Workflow[];
     const script = String((change!.with as Workflow).script);
