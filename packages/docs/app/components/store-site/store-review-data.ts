@@ -71,8 +71,8 @@ export function reviewFor(id: string | undefined) {
   return reviews.find((review) => review.id === id);
 }
 export const reviewCopy = {
-  related: "Related guides",
-  link: "Read the review and benchmarks",
+  related: "Related guides", // i18n-ignore: English editorial reviews and their Markdown mirrors only.
+  link: "Read the review and benchmarks", // i18n-ignore: Only English listings and comparisons link to the reviews.
   guide: "Compare free Photoshop alternatives",
   original: "When to keep Photoshop",
   keep: "If a designer needs to replace a Smart Object or run your action set, keep the Photoshop master. This matters for Curves in Compositor too. Its PSD writer leaves out adjustment layers.",

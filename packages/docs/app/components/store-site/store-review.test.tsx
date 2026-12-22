@@ -7,8 +7,11 @@ import { docsI18nCatalog } from "../../i18n";
 import { guideScore } from "../../lib/alternatives-pages.server";
 import { buildReviewPages } from "../../lib/store-review.server";
 import { loader } from "../../routes/apps.reviews.$slug";
+import { DOCS_LOCALES } from "../docs-locale";
 import { questions } from "./store-comparison-questions";
+import { prices } from "./store-comparison-sources";
 import { matchedTasks } from "./store-fieldwork";
+import { listingGuides } from "./store-pages";
 import { StoreReview } from "./store-review";
 import { reviews } from "./store-review-data";
 import { colorStudies, templateStudies } from "./store-template-study-data";
@@ -190,3 +193,28 @@ it("does not route unknown apps to a default review", () => {
   assert("init" in result);
   expect(result.init?.status).toBe(404);
 });
+
+it("stops generating review Markdown when a compared editor has no price", () => {
+  const price = prices.Compositor;
+  assert.isDefined(price);
+  try {
+    delete prices.Compositor;
+    expect(() =>
+      buildReviewPages(guideScore, "https://www.agent-native.com"),
+    ).toThrow("Missing price for Compositor");
+  } finally {
+    prices.Compositor = price;
+  }
+});
+
+it.each(reviews)(
+  "links to the $name review only from English listings",
+  (review) => {
+    expect(listingGuides(review.id, "en-US").readingPath).toBe(review.path);
+    for (const locale of DOCS_LOCALES.filter((id) => id !== "en-US")) {
+      const links = listingGuides(review.id, locale);
+      expect(links.review).toBeUndefined();
+      expect(links.readingPath).toBe("/apps/alternatives/photoshop/");
+    }
+  },
+);

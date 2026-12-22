@@ -169,17 +169,11 @@ export function buildReviewPages(
         "[Measurements](" + t.source + ")",
       ]),
       "## Pricing",
-      ...grid.apps.map(
-        (name) =>
-          "[" +
-          name +
-          " · " +
-          prices[name]?.label +
-          "](" +
-          prices[name]?.url +
-          ") " +
-          prices[name]?.note,
-      ),
+      ...grid.apps.map((name) => {
+        const price = prices[name];
+        if (!price) throw new Error("Missing price for " + name);
+        return `[${name} · ${price.label}](${price.url}) ${price.note}`;
+      }),
       "## " + reviewCopy.voice,
       ...samples.flatMap((sample) => [
         "### " + sample.name,
