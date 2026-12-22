@@ -8,7 +8,7 @@ import type { AppGroupId } from "./store-content";
 import { scrollerOf } from "./store-section-nav";
 
 export const storeMuted =
-  "m-0 text-[15px] leading-[1.45] text-[var(--b-text-secondary)]";
+  "m-0 text-pretty text-[15px] leading-[1.45] text-[var(--b-text-secondary)]";
 export const storePanel =
   "flex flex-col gap-6 px-[var(--b-hero-px)] py-[var(--spacing-12)]";
 export const shelfLink =
