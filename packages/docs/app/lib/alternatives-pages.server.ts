@@ -1,5 +1,3 @@
-import { readFileSync } from "node:fs";
-
 import type { AgentWebPage } from "../../../core/src/agent-web/index";
 import { sitePathForLocale, type DocsLocale } from "../components/docs-locale";
 import {
@@ -55,7 +53,7 @@ import {
   type Feedback,
   type Trial,
 } from "../components/store-site/store-fieldwork";
-import { compatibilityResults } from "../components/store-site/store-file-results";
+import { guideScore } from "../components/store-site/store-file-results";
 import {
   publisherScreens,
   webScreens,
@@ -97,27 +95,13 @@ import {
 import { storeMessages as messages } from "./store-messages.server";
 import { guideScores } from "./store-report.server";
 
-// The sitemap runs while Vite is loading its config, before ?raw imports are available.
-export const { guideScore } = compatibilityResults(
-  readFileSync(
-    new URL(
-      "../../scripts/store-evidence/fieldwork/office/fidelity/cases.csv",
-      import.meta.url,
-    ),
-    "utf8",
-  ),
-);
+export { guideScore };
 
 const evidence = (folder: string) =>
   evidenceUrl.replace("/README.md", "/" + folder + "/README.md");
 const link = (label: string, href: string) => `[${label}](${href})`;
 
 const compatibility: Partial<Record<string, string>> = {
-  excel:
-    "GridCraft kept all 160 formulas across 20 sample workbooks. Recalculation was checked only in GridCraft.",
-  word: "All 20 sample documents kept the text and structure checked. In one document, WordCraft showed boxes for 東京 even though the saved text was intact.",
-  powerpoint:
-    "All 40 remaining slide titles across 20 sample decks stayed editable. One link lost its color and one deck displayed boxes for 東京 while preserving the text.",
   photoshop:
     "PhotoCraft and Photoshop produced 12 pixel-perfect matches among 22 comparable PNG pairs. Five more came close. All 26 files reopened in Photoshop. On two designs we also confirmed that a teammate could reverse changes to existing layers and recover the original image.",
   figma:
@@ -705,12 +689,7 @@ export function buildAlternativesPages(
                           evidence("psd-import/handoff"),
                         ),
                       ]
-                    : [
-                        link(
-                          "Office file compatibility results and methodology",
-                          evidence("fieldwork/office/fidelity"),
-                        ),
-                      ]),
+                    : []),
                 "",
               ]
             : []),

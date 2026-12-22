@@ -1,9 +1,9 @@
 import type { ReactNode } from "react";
 
-import { guideScore } from "./store-benchmark-compatibility";
 import { options, prices } from "./store-comparison-sources";
 import type { App } from "./store-content";
 import type { Fieldwork } from "./store-fieldwork";
+import { guideScore } from "./store-file-results";
 import { Grade } from "./store-grade";
 import { validSeries } from "./store-performance-reading";
 import {
@@ -122,7 +122,7 @@ function filesAnchor({ slug }: RankingRows[number]) {
   if (slug === "vs-code") return "extension-catalog";
   return ["figma", "photoshop"].includes(slug)
     ? "file-compatibility"
-    : "office-files";
+    : "scoring";
 }
 
 const cell =

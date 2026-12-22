@@ -140,8 +140,7 @@ function triple(counts: number[], name: string) {
   return counts;
 }
 
-// Letters waiting for a check of the labels. Counts, bars and quotes still show.
-const heldGrades = new Set<string>([
+const lettersAwaitingLabelCheck = new Set<string>([
   "AppFlowy",
   "Photoshop",
   "Adobe Illustrator",
@@ -172,7 +171,9 @@ export function currentReports<T extends Reports>(item: T, name = item.name) {
         (source): Source => ({
           ...source,
           counts: triple(source.counts, name),
-          ...(heldGrades.has(name) && { graded: false as const }),
+          ...(lettersAwaitingLabelCheck.has(name) && {
+            graded: false as const,
+          }),
         }),
       ),
       href: undefined,

@@ -56,11 +56,7 @@ export type StoryStudy = {
   kind: "story";
   id: string;
   heading: string;
-  blocks: (
-    | { text: Inline[] }
-    // Up to four pictures share a row. `wide` crops them shorter.
-    | { images: StoryImage[]; wide?: boolean }
-  )[];
+  blocks: ({ text: Inline[] } | { images: StoryImage[]; wide?: boolean })[];
   credit?: Inline[];
 };
 
