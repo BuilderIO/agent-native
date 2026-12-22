@@ -32,7 +32,9 @@ it("scores the known months that had a release", () => {
 
 it("grades originals and alternatives by the same rule, under either name", () => {
   expect(required("Adobe Photoshop")).toEqual(required("Photoshop"));
-  expect(required("Photoshop").score).toBeNull();
+  // oracle-change: Adobe dates its December 2025 and March 2026 releases, so only October has none and Photoshop has a grade.
+  expect(required("Photoshop").score).toBeCloseTo(91.7, 1);
+  expect(required("Adobe Acrobat").score).toBeNull();
   expect(required("Adobe InDesign").score).toBeCloseTo(83.3, 1);
   expect(required("Adobe Illustrator").score).toBe(75);
   expect(required("SVG-Edit").score).toBe(25);
