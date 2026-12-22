@@ -33,7 +33,16 @@ export const zed: AppGuide = {
     height: 1100,
     alt: "Zed with one TypeScript file open, changed lines marked beside the line numbers, and the project’s folders on the right",
   },
-  slides: [],
+  slides: [
+    {
+      src: "/store-preview/guides/zed-review/c-zed-main.webp",
+      alt: "Zed with one TypeScript file open, changed lines marked beside the line numbers, and the project’s folders on the right",
+      caption:
+        "Zed keeps the code in front and puts the project’s folders on the right.",
+      width: 1760,
+      height: 1100,
+    },
+  ],
   originalLead: "/store-preview/guides/zed-review/c-vs-main.webp",
   headline: "What is Zed like next to VS Code and Cursor?",
   body: "Zed looks familiar: files down the side, tabs along the top, a terminal when you want one. What’s different is what comes in the box. **Debugging, Git, Vim controls, AI agents and working together live are all part of Zed**, where VS Code adds some of them with extensions. Cursor, now called Grok Build, started from VS Code’s code, though its newer agents window leaves that layout behind.",

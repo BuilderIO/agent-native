@@ -34,7 +34,16 @@ export const codeServer: AppGuide = {
     height: 1100,
     alt: "VS Code (OSS) with a project’s files on the left and a TypeScript file open on the right",
   },
-  slides: [],
+  slides: [
+    {
+      src: "/store-preview/guides/code-server-review/c-oss-main.webp",
+      alt: "VS Code (OSS) with a project’s files on the left and a TypeScript file open on the right",
+      caption:
+        "The same file in VS Code (OSS). The files, tabs and menus are where you left them.",
+      width: 1760,
+      height: 1100,
+    },
+  ],
   originalLead: "/store-preview/guides/code-server-review/c-vs-main.webp",
   headline: "What is VS Code (OSS) like next to VS Code?",
   body: "At first you may not notice a difference. The file list, search, Git panel, debugger, terminal and settings are where you’d expect. **What changes is where it runs.** VS Code is an app on the computer in front of you. VS Code (OSS) is a small server, called code-server, that you open in a browser. It can run on your own computer, a spare one at home, or one you rent. From our Store, it opens a project on the computer you’re using.",
