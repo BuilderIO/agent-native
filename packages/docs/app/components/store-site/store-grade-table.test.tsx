@@ -9,6 +9,7 @@ import { alternatives } from "./store-alternatives-data";
 import { guideScore } from "./store-file-results";
 import { gradePanels } from "./store-grade-preview";
 import { appGrades, GradeTable, originalGrades } from "./store-grade-table";
+import { featureReportMarkdown } from "./store-photo-report-data";
 import {
   appValues,
   comparesFiles,
@@ -97,6 +98,27 @@ it("never lets a row we couldn’t check, or a list checked for one app, raise a
   // A 100 without the unknown row and B 87.5 with it missing.
   expect(featureScore([...yes(7), ...rows("unknown")], 0)).toBeNull();
 
+  // Source access is graded under Customization, so its row never counts, even
+  // as an unknown one.
+  const openSource: Row = {
+    id: "open-source",
+    values: ["missing"],
+    sources: ["source"],
+  };
+  const uncheckedSource: Row = {
+    ...openSource,
+    id: "source-code",
+    values: ["unknown"],
+  };
+  expect(featureScore([...yes(4), openSource], 0)).toBe(100);
+  expect(featureScore([...yes(4), uncheckedSource], 0)).toBe(100);
+  expect(featureScore([...yes(4), ...rows("missing"), openSource], 0)).toBe(80);
+  const page = (slug: string) => featureReportMarkdown(slug).join("\n");
+  for (const slug of ["notion", "vs-code"])
+    expect(page(slug)).toContain("The open source row isn’t counted here");
+  expect(page("amplitude")).toContain("The source code row isn’t counted here");
+  expect(page("photoshop")).not.toContain("isn’t counted here");
+
   // The extra list can lower a score, never raise it.
   const mixed = [...yes(3), ...rows("missing")];
   expect(featureScore(mixed, 0)).toBe(75);
@@ -165,7 +187,8 @@ it("keeps every grade column that applies to the page", () => {
     expect(cells(empty, name)[0]).toBe("Not yet graded");
   expect(
     empty.getByText(
-      "Performance, user feedback and overall grades are coming.",
+      // oracle-change: Some of these tests may never happen, so the note no longer promises a grade.
+      "Performance, user feedback and overall aren’t graded yet.",
     ),
   ).toBeTruthy();
   cleanup();
@@ -175,7 +198,8 @@ it("keeps every grade column that applies to the page", () => {
   expect(cells(weak, "Adobe Photoshop")[column]).toBe("D12");
   expect(cells(weak, "PhotoCraft")[column]).toBe("Not yet graded");
   expect(
-    weak.getByText("Performance and overall grades are coming."),
+    // oracle-change: Same new wording, for two names.
+    weak.getByText("Performance and overall aren’t graded yet."),
   ).toBeTruthy();
   cleanup();
   const web = render(

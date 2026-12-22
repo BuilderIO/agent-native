@@ -2,6 +2,7 @@ import { Fragment } from "react";
 
 import { Highlights } from "../store-highlights";
 import { ImageRow } from "../store-image-row";
+import { separateLinks } from "./markdown";
 import type { EditStudy, ImageStudy, Inline, StoryStudy, Study } from "./types";
 
 const heading = "m-0 text-2xl font-medium tracking-tight";
@@ -9,7 +10,7 @@ const paragraph =
   "m-0 max-w-[72ch] leading-relaxed text-[var(--b-text-secondary)]";
 
 export function InlineText({ parts }: { parts: Inline[] }) {
-  return parts.map((part, i) => (
+  return separateLinks(parts).map((part, i) => (
     <Fragment key={i}>
       {typeof part === "string" ? (
         <Highlights text={part} />

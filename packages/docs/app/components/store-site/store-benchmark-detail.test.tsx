@@ -143,7 +143,8 @@ it("resolves every ranking to a unique score and the evidence in the shared guid
   expect(code).not.toMatch(
     /aria-label="[^"]+ · (Overall|Performance) · [A-D] · /,
   );
-  expect(code).toContain("Performance and overall grades are coming.");
+  // oracle-change: No speed test is planned for these editors, so the note no longer promises one.
+  expect(code).toContain("Performance and overall aren’t graded yet.");
   // oracle-change: The OpenCode study is gone, so related guides link to the Conductor guide itself.
   expect(pages.get("claude-code")).toContain(
     'href="/apps/alternatives/conductor/"',
