@@ -155,48 +155,6 @@ export function FileGallery({ files }: { files: FileView[] }) {
   );
 }
 
-function MatchBar({
-  editor,
-  name,
-  labels,
-  counts,
-}: {
-  editor: string;
-  name: string;
-  labels: string[];
-  counts: number[];
-}) {
-  const total = counts.reduce((sum, count) => sum + count, 0);
-  const colors = ["bg-emerald-400", "bg-amber-300", "bg-rose-400"];
-  return (
-    <figure className="m-0 min-w-0">
-      <figcaption className="mb-2 text-sm">
-        <EditorLabel name={editor} label={name} />
-      </figcaption>
-      <div
-        aria-hidden
-        className="flex h-2.5 gap-0.5 overflow-hidden rounded-sm"
-      >
-        {counts.map((count, i) => (
-          <span
-            key={labels[i]}
-            className={colors[i]}
-            style={{ width: (100 * count) / total + "%" }}
-          />
-        ))}
-      </div>
-      <div className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-sm text-[var(--b-text-secondary)]">
-        {labels.map((label, i) => (
-          <span key={label} className="inline-flex items-center gap-1.5">
-            <span aria-hidden className={"size-2 rounded-sm " + colors[i]} />
-            <span className="text-[var(--b-text-primary)]">{counts[i]}</span>
-            {label}
-          </span>
-        ))}
-      </div>
-    </figure>
-  );
-}
 export function FileDetails({
   summary,
   children,
