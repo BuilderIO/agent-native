@@ -105,7 +105,6 @@ export type BuildOutputClassLabel = (typeof BUILD_OUTPUT_CLASS_LABELS)[number];
 const BUILD_OUTPUT_CLASS_SET: ReadonlySet<unknown> = new Set(
   BUILD_OUTPUT_CLASS_LABELS,
 );
-// Plain-looking text passes SAFE_STRING_RE, so these fields need their exact shape.
 const FIELD_VALUE_CHECKS: Readonly<
   Record<string, (value: unknown) => boolean>
 > = {

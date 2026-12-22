@@ -504,13 +504,14 @@ function runBuildStep(
       },
       onSuccess: resolve,
       onFailure: (exitCode, signal, outputDrainTimedOut) => {
+        const template = inferFirstPartyTemplate(process.cwd());
         const report = buildStepFailureReport({
           label: opts.label,
           exitCode,
           signal,
           outputDrainTimedOut,
           output,
-          template: inferFirstPartyTemplate(process.cwd()),
+          ...(template ? { template } : {}),
         });
         const err = report.error;
         captureCliException(err, {

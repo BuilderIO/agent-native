@@ -21,10 +21,8 @@ export interface BuildStepFailureInput {
 
 const MAX_OUTPUT_TAIL = 8192;
 const OUTPUT_DRAIN_MS = 1000;
-// Every CSI sequence, not just colours: an erase-line can sit inside "error TS".
 const ANSI_RE = /\u001b\[[0-?]*[ -/]*[@-~]/g;
 
-// First match wins. Labels are fixed text; nothing from the output is copied.
 const OUTPUT_CLASSES: ReadonlyArray<
   readonly [label: BuildOutputClassLabel, test: RegExp]
 > = [
