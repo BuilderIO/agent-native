@@ -1246,6 +1246,7 @@ function PromptComposerInner({
     composerModelListUnavailable &&
     (!setupCardVisible ||
       (hideProviderStatusNotice && engineState === "unavailable"));
+  const showModelListNotice = modelListNotice && !sendCheckFailed;
   const showEngineNotice =
     modelListNotice ||
     (!setupCardVisible &&
@@ -1388,7 +1389,7 @@ function PromptComposerInner({
           <ComposerNotice
             role={sendCheckFailed ? "alert" : undefined}
             noticeId={
-              modelListNotice
+              showModelListNotice
                 ? "model-list-unavailable"
                 : "provider-status-unavailable"
             }
@@ -1406,7 +1407,7 @@ function PromptComposerInner({
             dismissLabel={t("agentChat.common.dismiss")}
           >
             {t(
-              modelListNotice
+              showModelListNotice
                 ? "agentChat.setup.modelListUnavailable"
                 : "agentChat.setup.providerStatusUnavailable",
             )}

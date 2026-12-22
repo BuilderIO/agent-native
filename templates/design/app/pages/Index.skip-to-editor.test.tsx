@@ -733,9 +733,7 @@ describe("Index skip to editor", () => {
     });
 
     expect(shouldClose).toBe(false);
-    expect(mocks.toastError).toHaveBeenCalledWith(
-      "agentChat.setup.providerStatusUnavailable",
-    );
+    expect(mocks.toastError).not.toHaveBeenCalled();
     expect(container.querySelector("[data-testid='ai-setup-card']")).toBeNull();
     expect(mocks.promptProps).toMatchObject({
       requireAgentEngine: true,

@@ -218,7 +218,7 @@ describe("PromptComposer with no AI connected", () => {
     expect(composerRef.current).not.toBeNull();
 
     await act(async () => {
-      expect(await composerRef.current!.submitWithText("Retry later")).toBe(
+      expect(await composerRef.current?.submitWithText("Retry later")).toBe(
         false,
       );
     });
@@ -227,6 +227,32 @@ describe("PromptComposer with no AI connected", () => {
     expect(
       container.querySelector('[data-notice="provider-status-unavailable"]'),
     ).toBeNull();
+  });
+
+  it("keeps readiness copy when a blocked send coincides with a failed model list", async () => {
+    const composerRef = createRef<TiptapComposerHandle>();
+    const fetchReadiness = vi.fn(async () => "unavailable" as const);
+    await render({
+      readiness: "unavailable",
+      configured: true,
+      catalogFailed: true,
+      modelStatusChecksEnabled: true,
+      composerRef,
+      fetchAgentEngineConfiguredState: fetchReadiness,
+    });
+
+    await act(async () => {
+      expect(await composerRef.current!.submitWithText("Try again")).toBe(
+        false,
+      );
+    });
+
+    expect(fetchReadiness).toHaveBeenCalledOnce();
+    expect(
+      container.querySelector('[data-notice="provider-status-unavailable"]')
+        ?.textContent,
+    ).toContain("agentChat.setup.providerStatusUnavailable");
+    expect(modelListNotice()).toBeNull();
   });
 
   it("keeps the prompt editable before connecting when the host owns the card", async () => {

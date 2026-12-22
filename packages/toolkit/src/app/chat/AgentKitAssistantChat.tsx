@@ -1507,6 +1507,7 @@ interface AgentKitSurfaceContextValue {
   canChat: boolean;
   setupMissing: boolean;
   setupStatusHint: boolean;
+  hostSetupCardFallback: boolean;
   readinessUnavailable: boolean;
   setupStatusUnavailable: boolean;
   /** Only the server's readiness answer, never the model list's early guess. */
@@ -4708,10 +4709,8 @@ const AgentKitAssistantChatBody = forwardRef<
         setDeferredProviderSubmissionFailureId(null);
         setPendingProviderSubmissionVersion((version) => version + 1);
       } catch (error) {
-        if (active) {
-          rememberServerSetupRefusal(error);
-          dispatchSetupRequiredEvent(error, props.tabId, threadId);
-        }
+        rememberServerSetupRefusal(error);
+        dispatchSetupRequiredEvent(error, props.tabId, threadId);
         if (isSubmissionExpiredError(error)) {
           const submissions = await updateDeferredProviderSubmissions(
             threadId,
@@ -5230,6 +5229,10 @@ const AgentKitAssistantChatBody = forwardRef<
     () => groupAdjacentTimeouts(thread.runs, thread.messages),
     [thread.runs, thread.messages],
   );
+  const hostSetupCardFallback =
+    props.setupCardOwner === "host" &&
+    serverConfirmedSetupMissing &&
+    !readiness.setupHint;
   const surfaceContext: AgentKitSurfaceContextValue = {
     props,
     timeoutGroups,
@@ -5238,6 +5241,7 @@ const AgentKitAssistantChatBody = forwardRef<
     canChat,
     setupMissing,
     setupStatusHint,
+    hostSetupCardFallback,
     readinessUnavailable,
     setupStatusUnavailable,
     setupConfirmedMissing,
@@ -6036,6 +6040,7 @@ function AgentKitComposerSurface({
   canChat,
   setupMissing,
   setupStatusHint,
+  hostSetupCardFallback,
   readinessUnavailable,
   setupStatusUnavailable,
   providerStatus,
@@ -6081,6 +6086,7 @@ function AgentKitComposerSurface({
   canChat: boolean;
   setupMissing: boolean;
   setupStatusHint: boolean;
+  hostSetupCardFallback: boolean;
   readinessUnavailable: boolean;
   setupStatusUnavailable: boolean;
   providerStatus: AgentEngineConfiguredState;
@@ -6416,8 +6422,9 @@ function AgentKitComposerSurface({
     suggestions.length > 0;
   const showSetupCard =
     (setupMissing || setupStatusHint) &&
-    props.showMissingApiKeySetup !== false &&
-    props.setupCardOwner !== "host";
+    ((props.showMissingApiKeySetup !== false &&
+      props.setupCardOwner !== "host") ||
+      hostSetupCardFallback);
   const setupCardVisible = composerShowsSetupCard({
     setupMissing,
     setupStatusHint,

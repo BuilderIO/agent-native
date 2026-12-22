@@ -1283,11 +1283,6 @@ export default function Index() {
         }
         if (error.state === "missing" || agentEngine.setupHint) {
           setSetupCardBouncePulse((pulse) => pulse + 1);
-        } else {
-          toast.add({
-            type: "error",
-            title: t("agentChat.setup.providerStatusUnavailable"),
-          });
         }
         return false;
       }
