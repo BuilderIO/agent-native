@@ -79,7 +79,7 @@ export const powerpoint: GuideData = {
         id: "hidden-slides",
         name: "Skip or hide slides",
         values: ["verified", "verified", "mod"],
-        note: "The Skip slides mod gives Open Slide a short version of a talk. It’s for the Agent-Native Store version.",
+        note: "Open Slide can’t do this itself. The Skip slides mod adds it, but only in the version of Open Slide from the Agent-Native Store. That’s why it counts as half in the features grade.",
         sources: [
           "https://support.microsoft.com/en-us/powerpoint/hide-or-show-a-slide",
           "https://github.com/storytold/deckcraft/blob/99f845c691382f9d6e38d224cd19b617ac49096d/docs/parity-checklist.md?plain=1#L85",
@@ -91,7 +91,7 @@ export const powerpoint: GuideData = {
         id: "print-handouts",
         name: "Print handouts",
         values: ["verified", "partial", "mod"],
-        note: "DeckCraft prints through a PDF. Choose handouts, then pick your printer in the PDF viewer that opens. The Print handouts mod adds a page with room for notes to Open Slide’s Agent-Native Store version.",
+        note: "DeckCraft prints through a PDF. Choose handouts, then pick your printer in the PDF viewer that opens. Open Slide can’t do this itself. The Print handouts mod adds a page with room for notes, but only in the version from the Agent-Native Store. That’s why Open Slide counts as half in the features grade.",
         sources: [
           "https://support.microsoft.com/en-us/powerpoint/training/print-your-powerpoint-slides-handouts-or-notes",
           "https://github.com/storytold/deckcraft/issues/607",

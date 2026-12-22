@@ -61,7 +61,7 @@ export const pitch: GuideData = {
         id: "skip-slides",
         name: "Skip a slide without deleting it",
         values: ["verified", "mod"],
-        note: "Pitch has this built in. The Skip slides mod adds it to the version of Open Slide from the Agent-Native Store.",
+        note: "Pitch has this built in. Open Slide can’t do this itself. The Skip slides mod adds it, but only in the version from the Agent-Native Store. That’s why it counts as half in the features grade.",
         sources: [
           "https://help.pitch.com/en/articles/4914907-skip-a-slide",
           "https://github.com/open-slide/open-slide/issues/716",

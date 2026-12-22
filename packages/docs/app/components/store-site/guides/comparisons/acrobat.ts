@@ -124,21 +124,23 @@ export const acrobat: GuideData = {
         id: "sign-documents",
         name: "Sign a document",
         values: ["verified", "verified"],
-        note: "PdfCraft can add a drawn signature or sign with a certificate.",
+        note: "PdfCraft can add a signature or sign with a certificate. Our test certificate signature was intact in another program, but other people’s PDF readers don’t trust a certificate you make yourself.",
         sources: [
           "https://helpx.adobe.com/reader/desktop/sign-pdfs.html",
           "https://github.com/storytold/pdfcraft/blob/v0.23.2/README.md",
         ],
+        tested: [1],
       },
       {
         id: "review-comments",
         name: "Comments and markup",
         values: ["verified", "verified"],
-        note: "Both let reviewers mark up a draft.",
+        note: "Both let reviewers mark up a draft. A note and a highlight added in PdfCraft showed up in another PDF reader.",
         sources: [
           "https://helpx.adobe.com/acrobat/desktop/share-and-review-documents/review-documents/add-comments.html",
           "https://github.com/storytold/pdfcraft#readme",
         ],
+        tested: [1],
       },
       {
         id: "searchable-scans",
@@ -243,5 +245,5 @@ export const acrobat: GuideData = {
   takeaway:
     "**Stay with Acrobat** if you sign documents that need trusted timestamps, fill in official forms that demand it, rewrite text inside PDFs or turn them into Word files. It’s also the safer choice when an odd file simply has to open. **Don’t use PdfCraft to redact scans, pages with photos or anything truly sensitive.**\n\n**Choose PdfCraft** if your PDF work is reading, commenting, combining, rearranging and filling in ordinary forms. **That’s most people’s PDF work.** PdfCraft is still alpha, so install it, print something, use it for your next few documents, and cancel Acrobat only once nothing has sent you back.",
   method:
-    "We opened 40 public PDFs in PdfCraft 0.23.2, 1,802 pages in all, and compared sample pages with a second PDF reader. They include a NASA picture book, US tax and immigration forms, a map, a research paper, an Arabic character chart and 30 presentations saved as PDF. We rotated and deleted pages in 35 of them, filled in three forms, combined two files and redacted one word throughout the NASA book, then reopened the results in other software. We also replaced a word on five pages in four files, and tried a signed file that PdfCraft wouldn’t change. PdfCraft also read ten English pages we’d turned into clean, scan-like pictures, and got about 95 of every 100 words right. In Acrobat Pro we opened the same NASA book and repeated the redaction with its hidden-information cleanup switched off. We haven’t run the other jobs there, so the rest of its features come from Adobe’s help pages.\n\nUser comments come from Hacker News, Bluesky and GitHub. Counts leave out bug trackers, where people go when something is wrong. Performance is ungraded because the demanding jobs haven’t been timed.",
+    "We opened 40 public PDFs in PdfCraft 0.23.2, 1,802 pages in all, and compared sample pages with a second PDF reader. They include a NASA picture book, US tax and immigration forms, a map, a research paper, an Arabic character chart and 30 presentations saved as PDF. We rotated and deleted pages in 35 of them, filled in three forms, combined two files, split the NASA book into ten and redacted one word throughout it, then reopened the results in other software. We also added comments and signed files, once with a test certificate. We also replaced a word on five pages in four files, and tried a signed file that PdfCraft wouldn’t change. PdfCraft also read ten English pages we’d turned into clean, scan-like pictures, and got about 95 of every 100 words right. Most of these jobs ran through PdfCraft’s command-line tool, not by clicking in its window. In Acrobat Pro we opened the same NASA book and repeated the redaction with its hidden-information cleanup switched off. We haven’t run the other jobs there, so the rest of its features come from Adobe’s help pages.\n\nUser comments come from Hacker News, Bluesky and GitHub. Counts leave out bug trackers, where people go when something is wrong. Performance is ungraded because the demanding jobs haven’t been timed.",
 };
