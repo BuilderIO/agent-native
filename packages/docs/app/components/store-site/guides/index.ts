@@ -2,9 +2,11 @@ import { arcAlternatives } from "./alternatives/arc";
 import { dropboxAlternatives } from "./alternatives/dropbox";
 import { finderAlternatives } from "./alternatives/finder";
 import { googleChromeAlternatives } from "./alternatives/google-chrome";
+import { midjourneyAlternatives } from "./alternatives/midjourney";
 import { photoshopAlternatives } from "./alternatives/photoshop";
 import { pixelmatorAlternatives } from "./alternatives/pixelmator";
 import { brave } from "./apps/brave";
+import { comfyui } from "./apps/comfyui";
 import { compositor } from "./apps/compositor";
 import { photocraft } from "./apps/photocraft";
 import { rustyfiles } from "./apps/rustyfiles";
@@ -14,6 +16,7 @@ import { arc } from "./originals/arc";
 import { dropbox } from "./originals/dropbox";
 import { finder } from "./originals/finder";
 import { googleChrome } from "./originals/google-chrome";
+import { midjourney } from "./originals/midjourney";
 import { photoshop } from "./originals/photoshop";
 import { pixelmator } from "./originals/pixelmator";
 import type {
@@ -31,6 +34,7 @@ const originals: OriginalGuide[] = [
   dropbox,
   finder,
   googleChrome,
+  midjourney,
   photoshop,
   pixelmator,
 ];
@@ -40,6 +44,7 @@ export const reviews: AppGuide[] = [
   photocraft,
   compositor,
   brave,
+  comfyui,
   rustyfiles,
   syncthing,
   zen,
@@ -50,6 +55,7 @@ const alternatives: AlternativesGuide[] = [
   dropboxAlternatives,
   finderAlternatives,
   googleChromeAlternatives,
+  midjourneyAlternatives,
   photoshopAlternatives,
   pixelmatorAlternatives,
 ];
