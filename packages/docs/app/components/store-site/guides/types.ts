@@ -77,6 +77,8 @@ export type OriginalGuide = {
   icon: string;
   window?: GuideWindow;
   slides: GuideSlide[];
+  /** Nobody can run it any more, so its grades read "No longer available". */
+  discontinued?: boolean;
   /** What the original costs and what its plan includes. */
   plans: string;
   /** Good options outside this Store: name, link, who it suits. */
@@ -100,12 +102,13 @@ export type GuideWindow = {
   alt: string;
 };
 
-/** A close-up. `source` credits an image we didn’t capture. */
+/** A close-up. `source` links to the publisher’s own image. Use `credit` for anyone else’s. */
 export type GuideSlide = {
   src: string;
   alt: string;
   caption: string;
   source?: string;
+  credit?: Credit;
   /** Pixel size, for close-ups that aren’t 8:5. */
   width?: number;
   height?: number;
@@ -119,6 +122,9 @@ export type Compatibility = {
   /** Adds the interactive results for the PSD sample set. */
   samples?: "psd";
 };
+
+/** A file, song or photo whose license asks for credit. */
+export type Credit = { text: string; href?: string; license?: string };
 
 export type AppGuide = {
   id: string;
@@ -167,10 +173,12 @@ export type AppGuide = {
   /** Replaces parts of the original’s performance notes. */
   performanceText?: Partial<PerformanceText>;
   compatibility: Compatibility;
-  /** Worked examples of single features, shown after the image comparisons. */
-  stories?: StoryStudy[];
+  /** This review’s own examples, shown after the shared image comparisons. */
+  stories?: (ImageStudy | StoryStudy)[];
   questions?: Question[];
   reports?: GuideFeedback[];
+  /** Feature notes that differ from the alternatives page, keyed by row id. */
+  notes?: Record<string, string>;
   /** Keyed by the original’s study id. */
   studies: Record<string, StudyText>;
 };
@@ -222,6 +230,10 @@ export type AlternativesGuide = {
   original: ProductSection;
   apps: Record<string, ProductSection>;
   outside?: OutsideApp[];
+  /** What happens to people's existing files. A blank line starts a new paragraph. */
+  compatibility?: Omit<Compatibility, "samples">;
+  /** Footage, music and photos shown on the page. */
+  credits?: Credit[];
 };
 
 export type OutsideApp = {

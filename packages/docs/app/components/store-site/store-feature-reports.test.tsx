@@ -47,7 +47,7 @@ it.each(["vs-code", "miro"])(
     expect(view.getByRole("region").className).toContain("overflow-x-auto");
     const first = report.rows.at(0);
     ok(first);
-    const row = view.getByText(first.note).closest("tr");
+    const row = view.getByText(first.note ?? first.name).closest("tr");
     ok(row);
     expect(row.hidden).toBe(true);
     fireEvent.click(view.getByText("See the full report"));
@@ -229,10 +229,26 @@ it("names phone app reviews for what they are and holds unchecked letters", asyn
   expect(feedbackSummary(reports("Google Sheets")).plus).toBe(
     "plus 57 App Store reviews of the iPhone and iPad app, which we don’t score",
   );
-  expect(benchmarkFeedback(reports("Google Sheets").sources).score).toBe(48);
-  const held = reports("Photoshop");
-  expect(benchmarkFeedback(held.sources).score).toBeNull();
+  // oracle-change: Google Sheets has been rechecked and has new counts.
+  expect(benchmarkFeedback(reports("Google Sheets").sources).score).toBeCloseTo(
+    49.2,
+    1,
+  );
+  // oracle-change: Photoshop has been rechecked. Todoist hasn’t.
+  const held = reports("Todoist");
+  expect(benchmarkFeedback(held.sources)).toMatchObject({
+    score: null,
+    gap: "checking",
+  });
   expect(feedbackSummary(held).counts).toBeDefined();
+  // Every report about GenOffice Docs is a bug report, so nothing is left to count.
+  const none = reports("GenOffice Docs");
+  expect(benchmarkFeedback(none.sources)).toEqual({
+    total: 0,
+    score: null,
+    gap: "few",
+  });
+  expect(feedbackSummary(none).plus).toContain("46 bug reports on GitHub");
 });
 
 it("links the feedback method once, below the last product", async () => {

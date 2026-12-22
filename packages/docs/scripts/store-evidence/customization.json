@@ -573,5 +573,15 @@
     "level": "source",
     "note": "GenOffice is open source, so you can change the code.",
     "url": "https://github.com/genspark-ai/genoffice"
+  },
+  "AFFiNE": {
+    "level": "source",
+    "note": "Edit the MIT-licensed community edition to change how pages and whiteboards work, then host your own build.",
+    "url": "https://github.com/toeverything/AFFiNE"
+  },
+  "Vikunja": {
+    "level": "source",
+    "note": "Edit the web app or the server to change how tasks and projects behave, then host your own build.",
+    "url": "https://github.com/go-vikunja/vikunja"
   }
 }

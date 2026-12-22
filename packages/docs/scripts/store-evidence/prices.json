@@ -573,5 +573,15 @@
     "label": "Free",
     "note": "Free and open source. The AI agent uses your own key or a Genspark account.",
     "url": "https://github.com/genspark-ai/genoffice"
+  },
+  "AFFiNE": {
+    "label": "Free tier",
+    "note": "The free cloud plan includes 10 GB, files up to 10 MB and three people. The community edition is free to run on your own server.",
+    "url": "https://affine.pro/pricing"
+  },
+  "Vikunja": {
+    "label": "Free",
+    "note": "Free on your own server. Hosting by the Vikunja team starts at €4 a month.",
+    "url": "https://vikunja.io/pricing/"
   }
 }
