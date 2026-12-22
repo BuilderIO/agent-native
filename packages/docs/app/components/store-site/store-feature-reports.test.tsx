@@ -56,10 +56,31 @@ it.each(["vs-code", "miro"])(
     expect(row.hidden).toBe(true);
   },
 );
+// oracle-change: The checked Miro guide has its own grid, so this names the mod on one of its rows.
 it("links the Miro report to Tidy diagram", () => {
   const guide = alternatives.find((x) => x.slug === "miro");
   ok(guide);
-  const view = render(<FeatureReport slug="miro" guide={guide} />);
+  const grid = guideData("miro")?.grid;
+  const row = grid?.rows.at(0);
+  ok(grid);
+  ok(row);
+  const view = render(
+    <FeatureReport
+      slug="miro"
+      guide={guide}
+      grid={{
+        ...grid,
+        rows: [
+          {
+            ...row,
+            mod: "Tidy diagram",
+            values: ["missing", "mod", "missing"],
+            sources: ["", "/apps/mods/excalidraw-tidy-diagram/", ""],
+          },
+        ],
+      }}
+    />,
+  );
   expect(
     view.getByRole("link", { name: /Tidy diagram/ }).getAttribute("href"),
   ).toBe("/apps/mods/excalidraw-tidy-diagram/");
@@ -561,10 +582,11 @@ it("distinguishes the tested button handoff from full design system support", as
     ["browser", ["verified", "verified", "missing"]],
   ] as const)
     expect(editors.rows.find((row) => row.id === id)?.values).toEqual(values);
+  // oracle-change: Excalidraw now has its own sticky note tool, and the checked Miro guide counts it.
   expect(
-    groupReport("miro")?.rows.find((row) => row.id === "sticky-notes")
+    guideData("miro")?.grid.rows.find((row) => row.id === "sticky-notes")
       ?.values[1],
-  ).toBe("partial");
+  ).toBe("verified");
 });
 
 it("separates PhotoCraft reopening checks from Photoshop handoff", async () => {
@@ -598,7 +620,8 @@ it.each(["photoshop", "figma", "miro", "vs-code"])(
     const view = render(<ComparisonQuestions slug={slug} />);
     const answers = view.container.querySelectorAll("details");
     // oracle-change: The Figma guide also explains offline prototype export.
-    expect(answers.length).toBe(slug === "figma" ? 6 : 5);
+    // oracle-change: The checked Miro guide answers seven questions.
+    expect(answers.length).toBe({ figma: 6, miro: 7 }[slug] ?? 5);
     for (const item of answers) {
       expect(item.open).toBe(false);
       const summary = item.querySelector("summary");

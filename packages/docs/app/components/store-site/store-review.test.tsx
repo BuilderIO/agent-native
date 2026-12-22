@@ -326,9 +326,12 @@ it.each(reviews)(
     for (const locale of DOCS_LOCALES.filter((id) => id !== "en-US")) {
       const links = listingGuides(review.id, locale);
       expect(links.review).toBeUndefined();
-      // oracle-change: Open Slide's listing compares it with Pitch, while its review compares it with PowerPoint.
-      const original = review.id === "openslide" ? "pitch" : review.original;
-      expect(links.readingPath).toBe(`/apps/alternatives/${original}/`);
+      // oracle-change: These listings lead with a different guide from the one their review uses.
+      const guide =
+        { dbeaver: "tableplus", zed: "cursor", openslide: "pitch" }[
+          review.id
+        ] ?? review.original;
+      expect(links.readingPath).toBe(`/apps/alternatives/${guide}/`);
     }
   },
 );
