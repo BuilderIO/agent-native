@@ -722,7 +722,7 @@ it("gives neighboring highlights on Apps and Mods clearly different colors", () 
   }
   const first = highlights.slice(featuredApps.length, featuredApps.length + 2);
   expect(
-    new Set([highlights[0], ...first].map((card) => card?.gradient)).size,
+    new Set([highlights[0], ...first].map((card) => card.gradient)).size,
   ).toBe(3);
   expect(
     highlights.filter((card) => card.href?.includes("/apps/mods/")),

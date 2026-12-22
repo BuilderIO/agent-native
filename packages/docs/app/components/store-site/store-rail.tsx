@@ -91,16 +91,13 @@ export function Rail({
     advance.current = move;
   });
   useEffect(() => {
-    if (
-      !rotates ||
-      window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
-    )
-      return;
+    if (!rotates) return;
     const timer = window.setInterval(() => {
       const node = rail.current;
       if (
         !node?.clientWidth ||
         document.hidden ||
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
         node.closest("section")?.matches(":hover, :focus-within")
       )
         return;

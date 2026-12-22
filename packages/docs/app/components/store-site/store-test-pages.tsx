@@ -16,7 +16,12 @@ function AppsRoute() {
 
 function BrowserBack() {
   const navigate = useNavigate();
-  return <button onClick={() => void navigate(-1)}>Browser back</button>;
+  return (
+    <button onClick={() => void navigate(-1)}>
+      {/* i18n-ignore */}
+      Browser back
+    </button>
+  );
 }
 
 // Tests only: the Apps and Mods routes, so links between the pages navigate.
