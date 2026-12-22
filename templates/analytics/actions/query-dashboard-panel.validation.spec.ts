@@ -25,16 +25,15 @@ const { FirstPartyAnalyticsValidationError } =
   await import("../server/lib/first-party-analytics-errors.js");
 
 describe("query-dashboard-panel first-party SQL validation", () => {
-  it("returns a typed panel error for unsupported SQL functions", async () => {
+  it("hides the parser's own wording when the SQL cannot be read", async () => {
     const context = { userEmail: "alice@example.com", orgId: "org-1" };
-    const query =
-      "SELECT APPROX_QUANTILES(event_count, 100) FROM analytics_event_daily_rollups";
+    const query = "SELECT FROM analytics_event_daily_rollups WHERE";
     mocks.getCredentialContext.mockReturnValue(context);
     mocks.normalizeDashboardPanelQuery.mockReturnValue(query);
     mocks.resolveAnalyticsPanelSource.mockRejectedValue(
       new FirstPartyAnalyticsValidationError(
-        "unsupported_function",
-        "First-party analytics queries cannot call unapproved SQL function approx_quantiles",
+        "invalid_query",
+        "Unexpected token at position 7",
       ),
     );
 

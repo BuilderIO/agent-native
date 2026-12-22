@@ -154,12 +154,15 @@ calling the count complete.
 
 Example pageviews query for a local calendar day:
 
-`timestamp` is text, so compare explicit `timestamptz` values:
+`timestamp` is text, so compare explicit `timestamptz` values. The casts keep the
+range exact but cannot limit the scan, so also bound `event_date` (UTC) to the
+days the range touches:
 
 ```sql
 SELECT COUNT(*) AS pageviews
 FROM analytics_events
 WHERE event_name = 'pageview'
+  AND event_date BETWEEN '<start-utc-date>' AND '<end-utc-date>'
   AND timestamp::timestamptz >= '<start-utc>'::timestamptz
   AND timestamp::timestamptz < '<end-utc>'::timestamptz
 ```

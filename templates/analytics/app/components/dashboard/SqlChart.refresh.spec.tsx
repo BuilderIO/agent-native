@@ -159,6 +159,22 @@ describe("SqlChart refresh feedback", () => {
     );
   });
 
+  it("shows why a panel's SQL was rejected", async () => {
+    mocks.query.data = { rows: [] };
+    mocks.query.error = Object.assign(
+      new Error("Add a start date on event_date."),
+      { errorCode: "panel_sql_rejected" },
+    );
+
+    await act(async () => {
+      root.render(<SqlChart panel={metricPanel} />);
+    });
+
+    expect(container.querySelector('[role="alert"] p')?.textContent).toBe(
+      "Add a start date on event_date.",
+    );
+  });
+
   it("keeps the last rows visible with a compact notice while the same query refreshes", async () => {
     await act(async () => {
       root.render(<SqlChart panel={metricPanel} />);
