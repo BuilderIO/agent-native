@@ -60,6 +60,7 @@ async function render({
   modelStatusChecksEnabled,
   setupCardVisible,
   composerRef,
+  fetchAgentEngineConfiguredState,
   onModelConnectionRequiredChange,
 }: {
   readiness: ComposerAgentEngineState;
@@ -72,6 +73,7 @@ async function render({
   modelStatusChecksEnabled?: boolean;
   setupCardVisible?: boolean;
   composerRef?: Ref<TiptapComposerHandle>;
+  fetchAgentEngineConfiguredState?: () => Promise<"unavailable">;
   onModelConnectionRequiredChange?: (required: boolean) => void;
 }) {
   await act(async () => {
@@ -84,6 +86,9 @@ async function render({
               setupHint,
               state: readiness,
             }),
+            ...(fetchAgentEngineConfiguredState
+              ? { fetchAgentEngineConfiguredState }
+              : {}),
             BuilderSetupCard: SetupCard,
           },
         }}
@@ -198,15 +203,19 @@ describe("PromptComposer with no AI connected", () => {
 
   it("does not repeat an unavailable readiness notice after a blocked send", async () => {
     const composerRef = createRef<TiptapComposerHandle>();
+    const fetchReadiness = vi.fn(async () => "unavailable" as const);
     await render({
       readiness: "unavailable",
-      configured: false,
+      configured: true,
       showMissingApiKeySetup: false,
       setupCardVisible: true,
       hideProviderStatusNotice: true,
       modelStatusChecksEnabled: true,
       composerRef,
+      fetchAgentEngineConfiguredState: fetchReadiness,
     });
+    expect(editor()?.getAttribute("contenteditable")).toBe("true");
+    expect(composerRef.current).not.toBeNull();
 
     await act(async () => {
       expect(await composerRef.current!.submitWithText("Retry later")).toBe(
@@ -214,6 +223,7 @@ describe("PromptComposer with no AI connected", () => {
       );
     });
 
+    expect(fetchReadiness).toHaveBeenCalledOnce();
     expect(
       container.querySelector('[data-notice="provider-status-unavailable"]'),
     ).toBeNull();
