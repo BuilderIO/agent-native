@@ -43,7 +43,7 @@ export const word: OriginalGuide = {
       kind: "images",
       id: "word-file-layout",
       heading: "Will your Word files look the same?",
-      body: "All four free apps open ordinary Word files with the words, pictures and tables in place. The differences are in the layout. WordCraft, ONLYOFFICE and GenOffice Docs usually keep the same number of pages as Word, and WordCraft most often keeps each line in place. GenOffice Docs can go badly wrong on formal documents with special first pages. LibreOffice Writer keeps the content but adds or drops a page more often. This page shifts more than most in LibreOffice Writer: the text starts higher than Word’s, so the note under the last heading fits too. Of these four, a separate benchmark scores ONLYOFFICE highest and WordCraft second. When you save, tracked changes, comments and footnotes normally stay in the file, though ONLYOFFICE misplaced a hidden comment in two documents. We haven’t yet reopened the saved files in Word, so send your colleague one test document before you rely on any of them.",
+      body: "All four free apps open ordinary Word files with the words, pictures and tables in place. Most differences are in the layout. We ran each app’s command-line tool on published Word files and compared the pages with the PDFs their authors had made in Word. WordCraft and ONLYOFFICE kept the page count in 18 of 22 files, GenOffice Docs in 18 of the 21 it finished, and LibreOffice Writer in 15 of 22. We left out an Arabic and a Chinese file, because we couldn’t match their fonts. WordCraft most often kept each line in place. GenOffice Docs can go badly wrong on formal documents with special first pages. This page shifts more than most in LibreOffice Writer: its first line moves back to the page before, so the note under the last heading fits too. Of these four, a separate benchmark scores ONLYOFFICE highest and WordCraft second. When you save, tracked changes, comments and footnotes normally stay in the file, though in two documents ONLYOFFICE kept a hidden comment but lost its link to the page. In another, it dropped spaces from the picture captions, so words ran together. We haven’t yet reopened the saved files in Word, so send your colleague one test document before you rely on any of them.",
       images: [
         {
           label: "Microsoft Word",
@@ -58,7 +58,7 @@ export const word: OriginalGuide = {
         {
           label: "LibreOffice Writer",
           src: "/store-preview/guides/word/word-file-libreoffice-writer.webp",
-          alt: "The same page in LibreOffice Writer, with the text starting higher and a note at the bottom that Word puts on the next page",
+          alt: "The same page in LibreOffice Writer, with its first line gone to the page before and a note at the bottom that Word puts on the next page",
         },
         {
           label: "ONLYOFFICE Document Editor",
