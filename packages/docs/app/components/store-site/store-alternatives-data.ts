@@ -146,3 +146,10 @@ export function alternativesForApp(id: string, locale: string) {
     guideApps(guide, locale).some((app) => app.id === id),
   );
 }
+
+/** Product names that find an app in search, whether or not a guide lists it. */
+export function alternativeNames(id: string) {
+  return alternatives
+    .filter(({ apps, cover }) => [cover, ...apps].some((app) => app.id === id))
+    .map(({ name }) => name);
+}

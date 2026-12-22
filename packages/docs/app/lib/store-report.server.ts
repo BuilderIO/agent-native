@@ -3,6 +3,7 @@ import {
   originalGuide,
 } from "../components/store-site/guides";
 import { sharedEntry } from "../components/store-site/guides/comparisons";
+import type { AppGuide } from "../components/store-site/guides/types";
 import { additionalFeatures } from "../components/store-site/store-additional-features-data";
 import {
   alternatives,
@@ -21,16 +22,26 @@ import {
   comparesFiles,
   featureScore,
 } from "../components/store-site/store-scoring";
-import { storeFieldwork } from "./store-fieldwork.server";
+import { ownReports, storeFieldwork } from "./store-fieldwork.server";
 
 // Products in the original four guides have a dedicated collection. The same
 // products can also appear in fieldwork samples, with overlapping accounts.
 function featureCounts() {
   return { supported: 0, partial: 0, missing: 0, unknown: 0 };
 }
-function readGuide(guide: Comparison) {
+function readGuide(guide: Comparison, review?: AppGuide) {
   const { slug, name } = guide;
-  const fieldwork = storeFieldwork("en-US", slug);
+  const shared = storeFieldwork("en-US", slug);
+  const fieldwork = review?.grid
+    ? {
+        ...shared,
+        grid: review.grid,
+        feedback: [
+          ...(review.reports ?? []).map(ownReports),
+          ...(shared?.feedback ?? []),
+        ],
+      }
+    : shared;
   const grid = fieldwork?.grid ?? featureReport(slug);
   if (!grid) throw new Error("Missing comparison grid: " + slug);
   const originalName =
@@ -90,13 +101,14 @@ const groups = {
 };
 
 // Both editions use the same fieldwork snapshot for scores and observations.
-export function guideScores(guide: Comparison) {
+// A review with its own table is graded on that table.
+export function guideScores(guide: Comparison, review?: AppGuide) {
   const category =
     Object.entries(groups).find(([, slugs]) =>
       slugs.includes(guide.slug),
     )?.[0] ?? "other";
   const { byApp, products, fieldwork, grid, original, originalFeatures } =
-    readGuide(guide);
+    readGuide(guide, review);
   const trial = fieldwork?.trial;
   const ratios = speedRatios(
     grid.apps,
@@ -107,7 +119,7 @@ export function guideScores(guide: Comparison) {
   const rows = byApp.flatMap((row) => {
     const index = products.findIndex((p) => p.product === row.app);
     const ratio = ratios[index];
-    const app = guide.apps.find(
+    const app = [...guide.apps, ...(review?.grid ? [review] : [])].find(
       (a) => a.name === row.app || a.name === row.app + " Browser",
     );
     const outside = alternativesGuide(guide.slug)?.outside?.find(

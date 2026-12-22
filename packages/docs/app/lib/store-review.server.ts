@@ -45,8 +45,8 @@ function requiredCell<T>(cells: T[], index: number) {
 export function reviewReport(review: AppGuide) {
   const guide = alternatives.find((g) => g.slug === review.original);
   if (!guide) throw new Error("Missing comparison: " + review.original);
-  const { rows, fieldwork, originalScores } = guideScores(guide);
-  const grid = featureReport(guide.slug, review.id);
+  const { rows, fieldwork, originalScores } = guideScores(guide, review);
+  const grid = review.grid ?? featureReport(guide.slug, review.id);
   if (!grid) throw new Error("Missing feature grid");
   const score = rows.find((row) => row.id === review.id);
   if (!score) throw new Error("Missing score for " + review.id);
@@ -129,7 +129,7 @@ export function reviewReport(review: AppGuide) {
     grid: pair,
     trials,
     feedback: [
-      ...(review.reports ?? []).map(ownReports),
+      ...(review.grid ? [] : (review.reports ?? []).map(ownReports)),
       ...(fieldwork?.feedback ?? []),
     ],
     speeds,

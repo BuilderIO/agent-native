@@ -1,4 +1,5 @@
 import type { Question } from "../store-comparison-questions";
+import type { FeatureGrid } from "../store-photo-report-data";
 import type { GuideData, GuideFeedback } from "./comparisons/types";
 
 // The shape of every comparison guide. Owners fill these in, the two templates
@@ -168,6 +169,8 @@ export type AppGuide = {
   activity?: string;
   /** The original this review leads with. */
   original: string;
+  /** This review's own feature table, for an app the original's guide leaves out. */
+  grid?: FeatureGrid;
   /** Performance in one or two sentences. */
   performance?: string;
   /** Replaces parts of the original’s performance notes. */

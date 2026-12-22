@@ -18,6 +18,7 @@ import {
   sharedEntry,
 } from "../components/store-site/guides/comparisons";
 import { studyMarkdown } from "../components/store-site/guides/markdown";
+import type { AppReviewText } from "../components/store-site/guides/types";
 import { additionalFeatures } from "../components/store-site/store-additional-features-data";
 import { alternatives } from "../components/store-site/store-alternatives-data";
 import {
@@ -235,6 +236,42 @@ function performance(slug: string, names: readonly string[], trial?: Trial) {
   ];
 }
 
+/** An app's written review, in the order the page shows it. */
+function reviewMarkdown({
+  intro,
+  good,
+  bad,
+  quotes = [],
+  link: button,
+  questions,
+}: AppReviewText) {
+  const points = (heading: string, lines: string[]) => [
+    "#### " + heading,
+    "",
+    ...lines.map((line) => "- " + line),
+    "",
+  ];
+  return [
+    intro,
+    "",
+    ...points(reviewCopy.good, good),
+    ...points(reviewCopy.bad, bad),
+    ...quotes.flatMap(({ text, source, url }) => [
+      "> “" + text + "” " + link(source, url),
+      "",
+    ]),
+    ...questions.flatMap(({ q, a, sources }) => [
+      "#### " + q,
+      "",
+      a,
+      "",
+      sources.map(([label, url]) => link(label, url)).join(" · "),
+      "",
+    ]),
+    ...(button ? [link(...button), ""] : []),
+  ];
+}
+
 function pilotFeedback(names: readonly string[]): Feedback[] {
   return names.flatMap((name) => {
     const id = pilotIds[name];
@@ -416,6 +453,7 @@ export function buildAlternativesPages(
                   ...[text?.intro, text?.unique, text?.good, text?.bad].flatMap(
                     (line) => (line ? [line, ""] : []),
                   ),
+                  ...(text?.review ? reviewMarkdown(text.review) : []),
                 ];
               })
             : []),
@@ -458,7 +496,7 @@ export function buildAlternativesPages(
               "",
             ];
           }),
-          ...(slug
+          ...(slug && (items.length > 0 || fieldwork?.trial)
             ? [
                 "## Interface comparison",
                 "",
