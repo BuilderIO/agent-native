@@ -227,8 +227,8 @@ describe("getDesktopDownloadManifest", () => {
     const complete = await getDesktopDownloadManifest();
     const intel = complete.assets.filter((asset) => asset.kind === "mac-x64");
     expect(intel).toHaveLength(1);
-    expect(intel[0].url).toBe("https://example.com/v1.3.0-x64.dmg");
-    expect(intel[0].version).toBeUndefined();
+    expect(intel[0]?.url).toBe("https://example.com/v1.3.0-x64.dmg");
+    expect(intel[0]?.version).toBeUndefined();
   });
 
   it("does not walk older release pages after finding a desktop release", async () => {

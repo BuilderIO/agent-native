@@ -65,7 +65,6 @@ export interface DesktopDownloadManifest {
     url: string;
     size: number;
     kind: DesktopAssetKind;
-    /** Set when the installer comes from an older release than the manifest. */
     version?: string;
   }[];
 }
@@ -258,8 +257,6 @@ async function buildManifest(
     size: asset.size,
     kind: classifyDesktopAsset(asset.name),
   });
-  // Releases go public for Apple silicon first and get their Intel installer
-  // later, or never when that build fails. Offer the newest one until then.
   const olderIntel =
     intel && !hasIntelInstaller(latest)
       ? intel.assets

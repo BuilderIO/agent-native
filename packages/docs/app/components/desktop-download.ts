@@ -198,7 +198,6 @@ export interface DownloadOption {
   installHelpKey: string;
 }
 
-/** Names the version only when an installer is older than the current release. */
 export function withInstallerVersion(label: string, option: DownloadOption) {
   return option.asset.version ? `${label} (${option.asset.version})` : label;
 }
