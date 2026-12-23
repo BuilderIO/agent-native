@@ -52,7 +52,7 @@ export const searchDescriptions: Partial<Record<string, string>> = {
   "google-chrome":
     "Brave suits people who want ads blocked and most of their extensions kept. Zen suits people with a lot of tabs. Keep Chrome if you rely on Google sync.",
   "google-docs":
-    "LibreOffice Writer suits long solo drafts, WordCraft feels like Word and ONLYOFFICE adds live editing. Keep Google Docs if your team writes together daily.",
+    "LibreOffice Writer suits solo drafts, WordCraft feels like Word and ONLYOFFICE adds live editing online. Keep Google Docs if your team writes together daily.",
   "google-photos":
     "Immich suits a private photo library on your own Linux computer. Keep Google Photos if you want your phone backed up without running a server.",
   "google-sheets":
@@ -78,7 +78,7 @@ export const searchDescriptions: Partial<Record<string, string>> = {
   onenote:
     "NoteCraft’s desktop app keeps notes on your computer. AFFiNE suits a fresh start and sketching. Keep OneNote if you write by hand or share notebooks.",
   outlook:
-    "MailCraft suits people who miss classic Outlook or need to open an old .pst file. Keep Outlook while trying it, or stay if work won’t approve MailCraft.",
+    "Try MailCraft’s desktop app for classic Outlook layout or old .pst files. Keep Outlook while trying it, or stay if work won’t approve MailCraft.",
   photoshop:
     "PhotoCraft suits most people leaving Photoshop. Compositor is a simpler editor for newer Macs. Keep Photoshop for plug-ins, actions and Smart Object mockups.",
   pitch:
