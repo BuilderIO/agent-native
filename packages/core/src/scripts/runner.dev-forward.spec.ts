@@ -142,6 +142,49 @@ describe("tryForwardToDevServer", () => {
     expect(exit).toHaveBeenCalledWith(1);
   });
 
+  it.each([0, 1, 255])(
+    "exits with the forwarded server exit code %i",
+    async (exitCode) => {
+      mockReadDevActionDiscoveryFile.mockReturnValue(liveDiscovery());
+      mockIsProcessAlive.mockReturnValue(true);
+      fetchMock.mockResolvedValue({
+        status: 200,
+        json: async () => ({ ok: true, result: "done", exitCode }),
+      });
+      const exit = mockExit();
+      vi.spyOn(console, "log").mockImplementation(() => {});
+
+      await expect(tryForwardToDevServer("do-thing", [])).rejects.toThrow(
+        `process.exit(${exitCode})`,
+      );
+      expect(exit).toHaveBeenCalledWith(exitCode);
+    },
+  );
+
+  it.each([-1, 256, 1.5, true])(
+    "rejects an out-of-range or non-integer exit code %j",
+    async (exitCode) => {
+      mockReadDevActionDiscoveryFile.mockReturnValue(liveDiscovery());
+      mockIsProcessAlive.mockReturnValue(true);
+      fetchMock.mockResolvedValue({
+        status: 200,
+        json: async () => ({ ok: true, result: "done", exitCode }),
+      });
+      const exit = mockExit();
+      vi.spyOn(console, "log").mockImplementation(() => {});
+      const errorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
+
+      await expect(tryForwardToDevServer("do-thing", [])).rejects.toThrow(
+        "process.exit(1)",
+      );
+      expect(errorSpy).toHaveBeenCalledWith(
+        'Action "do-thing" failed:',
+        "Invalid exit code from dev server.",
+      );
+      expect(exit).toHaveBeenCalledWith(1);
+    },
+  );
+
   it("refuses an invalid exit code from the dev server instead of reporting success", async () => {
     mockReadDevActionDiscoveryFile.mockReturnValue(liveDiscovery());
     mockIsProcessAlive.mockReturnValue(true);

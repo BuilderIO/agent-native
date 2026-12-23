@@ -488,11 +488,7 @@ export function mountDevActionForwardRoute(
       return runWithRequestContext(context, async () => {
         try {
           if (!entry) {
-            if (!dbScript) {
-              setResponseStatus(event, 404);
-              return { ok: false, error: `Action "${name}" not found.` };
-            }
-            const { load, args } = dbScript;
+            const { load, args } = dbScript!;
             const outcome = await queueForwardedDbScript(async () => {
               const previousExitCode = process.exitCode;
               process.exitCode = undefined;
