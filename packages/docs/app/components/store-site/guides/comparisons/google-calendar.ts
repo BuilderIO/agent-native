@@ -171,7 +171,7 @@ export const googleCalendar: GuideData = {
   questions: [
     [
       "Will my Google Calendar events move?",
-      "**No.** Agent-Native Calendar is made to work with the events in your Google account, so there’s nothing to import. With your permission it can also add, move and delete them.",
+      "**They don’t need to.** Agent-Native Calendar works with the events already in your Google account. With your permission it can also add, move and delete them. To bring in events from a file, open Settings, then Import & export, and choose an .ics or .csv file. You can export a calendar as an .ics file from the same place.",
       "How Agent-Native handles Google data",
       "https://www.agent-native.com/privacy",
     ],
@@ -203,5 +203,5 @@ export const googleCalendar: GuideData = {
   takeaway:
     "**Stay with Google Calendar if clients book you, you charge for appointments or you plan from your phone.** Try Agent-Native Calendar if its mods interest you and you have a Google account with nothing important in it.",
   method:
-    "Google Calendar’s answers come from Google’s help pages. We used the web version of Agent-Native Calendar on December 22 and 23, 2026, with one test account. We made the bookings ourselves. The Focus Blocks mod comes from our published picture. Where the table says a feature is missing, we looked for it and didn’t find it. Anything we couldn’t confirm is marked unknown, and too much is unknown to grade its features yet. Our month view of Google Calendar is a public holiday calendar, opened without an account, so some buttons are missing. We make Agent-Native Calendar.\n\nA Gemini model helped sort the user reviews on this page. Its maker, Google, also makes Google Calendar.\n\nGoogle Calendar is a trademark of Google LLC. This guide isn’t endorsed by or affiliated with Google in any way.",
+    "Google Calendar’s answers come from Google’s help pages. We used the web version of Agent-Native Calendar on December 22 and 23, 2026. We made the bookings ourselves. The Focus Blocks mod comes from our published picture. Where the table says a feature is missing, we looked for it and didn’t find it. Anything we couldn’t confirm is marked unknown, and too much is unknown to grade its features yet. Our month view of Google Calendar is a public holiday calendar, opened without an account, so some buttons are missing. We make Agent-Native Calendar.\n\nA Gemini model helped sort the user reviews on this page. Its maker, Google, also makes Google Calendar.\n\nGoogle Calendar is a trademark of Google LLC. This guide isn’t endorsed by or affiliated with Google in any way.",
 };

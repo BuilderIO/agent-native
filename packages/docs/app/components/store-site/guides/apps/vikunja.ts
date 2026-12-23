@@ -20,9 +20,9 @@ export const vikunja: AppGuide = {
       "**One typed line can set up a whole task.** Vikunja understood a label, a priority and “every 2 weeks” on one line, and a label and “next monday at 10:00” on another. Its guide says you can name a person on the same line too.",
     ],
     bad: [
-      "**Someone has to run it.** Your own server means a computer that’s always on, regular updates and backups. If you’d rather not, Vikunja hosts it for €4 a month for one person, or €10 for a household of up to five.",
+      "**Someone has to run it.** If you host Vikunja yourself, you handle updates and backups and keep the server online when people need it. If you’d rather not, Vikunja hosts it for €4 a month for one person, or €10 for a household of up to five.",
       "**The phone apps aren’t ready.** Android has a test version, and the iPhone app isn’t out yet. If your to-do list lives on your phone, stay with Todoist.",
-      "**Check your dates.** Vikunja’s guide says it can’t repeat a task on, say, the first Tuesday of the month. When we imported a CSV file, a task due “every Friday” arrived with no date at all.",
+      "**Check your dates.** Vikunja’s guide says it can’t repeat a task on, say, the first Tuesday of the month. In a CSV file we wrote in Todoist’s format, a task due “every Friday” arrived without a date.",
     ],
   },
   edition: "Tested December 2026 · Vikunja 2.9.1 · In a browser on a Mac",
@@ -59,7 +59,7 @@ export const vikunja: AppGuide = {
     "Vikunja gives you unlimited projects, a timeline and tasks on your own server. You give up Todoist’s finished phone apps and its smarter repeating dates, and someone has to run the server or pay for hosting.",
   compatibility: {
     heading: "Can I move my Todoist tasks to Vikunja?",
-    body: "It depends on how you move them. **On Vikunja’s paid hosting, you connect your Todoist account, and Vikunja says it brings over your projects, tasks, labels and due dates.** On your own server, that only works if the server can be reached from the internet and someone registers it with Todoist. The other way is to save each Todoist project as a CSV file, a simple spreadsheet, and import that. Tasks you’ve already finished aren’t in it. Check the preview before you accept it. We tried it with a file of two tasks we typed in Todoist’s layout. Vikunja took the task names for descriptions and left out the dates, so we set those columns by hand. The preview also showed both ordinary tasks as urgent, so we left the priority column out. In the end both names and one date arrived. The label stayed in the task’s name, and the task due “every Friday” had no date or repeat. Check all of that before you delete anything in Todoist.",
+    body: "**Vikunja’s guide says its Todoist importer brings over projects, tasks, labels and due dates.** On your own server, the person running it has to turn on the importer and register it with Todoist. You can also import a project as a CSV file. Check the columns before you accept the preview. In a two-task file we wrote in Todoist’s format, Vikunja mistook task names for descriptions and marked both tasks urgent. We mapped the names and dates by hand and skipped the priority column. Both names came through, but the label stayed in the task name and “every Friday” lost both its date and its repeat. Keep the original project until you’ve checked your dates and labels.",
     evidence: {
       label: "Vikunja on switching from Todoist",
       href: "https://vikunja.io/compare/todoist",
@@ -152,7 +152,7 @@ export const vikunja: AppGuide = {
       kind: "images",
       id: "running-vikunja",
       heading: "How hard is it to run Vikunja yourself?",
-      body: "It takes some know-how, and it doesn’t end after setup. This is where Vikunja asks the most. **You need a computer that’s always on, and someone to update it and keep backups.** Updates matter: version 2.9.0 in December 2026 fixed 26 security problems, one of which let anyone signed in open other people’s share links. If people you don’t fully trust use your server, its maker says to delete those links and make new ones after updating, because any that leaked still work. Backups have two parts, the database and the attached files, and Vikunja’s guide explains both. If you’d rather not run it, Vikunja will host it from €4 a month, after a 14-day trial that asks for a payment method.",
+      body: "**If your household relies on Vikunja, someone needs to keep the server online and up to date.** Vikunja’s guide says to back up both the database and the attached files. If you’d rather leave that work to its maker, the hosted Family plan costs €10 a month for up to five people.",
       images: [],
       credit: [
         {
@@ -162,10 +162,6 @@ export const vikunja: AppGuide = {
         {
           text: "What to back up",
           href: "https://vikunja.io/docs/what-to-backup/",
-        },
-        {
-          text: "What version 2.9.0 fixed",
-          href: "https://vikunja.io/changelog/vikunja-2.9.0-was-released/",
         },
         {
           text: "Vikunja’s prices",
@@ -183,13 +179,13 @@ export const vikunja: AppGuide = {
     ],
     [
       "Is Vikunja still being updated?",
-      "Yes. Version 2.9.1 came out on December 18, 2026, and there were new versions in nine months of that year. If you run it yourself, install each one, because they often fix security problems.",
+      "Yes. Vikunja published releases in eight of the 12 months from December 2025 through November 2026. We used version 2.9.1 in December 2026.",
       "Vikunja’s releases",
       "https://github.com/go-vikunja/vikunja/releases",
     ],
     [
       "Does Vikunja have an iPhone app?",
-      "Its maker’s own app isn’t out yet, but they say it’s coming soon. For now, open Vikunja in your phone’s browser, or show its tasks in Apple’s Reminders app, though that link is at an early stage.",
+      "Vikunja’s own iPhone app isn’t out yet. Its mobile guide suggests opening Vikunja in your phone’s browser.",
       "Vikunja on phones",
       "https://vikunja.io/help/mobile",
     ],
@@ -209,7 +205,8 @@ export const vikunja: AppGuide = {
   reports: [
     {
       name: "Vikunja",
-      love: "**People like that Vikunja is theirs to run.** One household that shares its lists there no longer runs out of milk.",
+      love: "**Sharing a shopping list.** One person who runs Vikunja at home says their household no longer runs out of milk.",
+      miss: "**Keyboard controls.** One person running Vikunja locally wished they could do more from the keyboard.",
       quotes: [
         {
           text: "Finally I found vikunja, put it on my home cluster, and it's been a game changer. We never run out of milk due to a lack of communication",
@@ -220,6 +217,11 @@ export const vikunja: AppGuide = {
           text: "I tried just about every task management app out there, and Vikunja was the only one that ticked all the boxes for me.",
           source: "Hacker News, 2025",
           href: "https://news.ycombinator.com/item?id=45801077",
+        },
+        {
+          text: "I've also been using Vikunja locally for myself, but the UX really isn't the best and it isn't keyboard-driven which is a bit of a shame.",
+          source: "Hacker News, 2025",
+          href: "https://news.ycombinator.com/item?id=44158301",
         },
       ],
     },
@@ -238,7 +240,7 @@ export const vikunja: AppGuide = {
       "Todoist’s free plan takes five people in a personal project and up to 250 in each of five team projects. On Vikunja’s hosting, sharing with other accounts needs the Family or Organization plan.",
     assign: "",
     "same-everywhere": "On an iPhone, you open Vikunja in the browser for now.",
-    widget: "Vikunja’s is in its Android test version.",
+    widget: "Vikunja’s Android test version includes a home screen widget.",
     repeating:
       "We typed “every 2 weeks” and Vikunja set the repeat. Its guide says monthly tasks repeat on the same date, and rules like the first Tuesday of the month aren’t supported yet.",
     subtasks:

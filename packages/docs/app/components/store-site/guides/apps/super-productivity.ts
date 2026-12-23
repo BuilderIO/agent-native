@@ -36,11 +36,11 @@ export const superProductivity: AppGuide = {
       "**It shows when you’ve promised too much.** The planner puts your days side by side, each with the hours you’ve planned and the hours you have. A day that’s over its limit turns red. Only tasks with an estimate count, so the plan is as good as your guesses.",
       "**One line can set up a whole task.** Type “Dust the frames @every friday 20m” and you get a weekly task with a 20-minute estimate. You do need the @ in front of the date. Todoist understands “every friday” without it.",
       "**Nothing costs extra.** There’s no paid version, no ads and no account. You can also choose the reminder time for each task. On Todoist’s free plan, one setting decides how far ahead timed tasks remind you, and a separate reminder for one task takes Pro.",
-      "**There’s an importer made for Todoist.** It brings projects, tasks, labels and due dates, and most repeating tasks written in English keep repeating. Sections, reminders and finished tasks stay behind. Check a project or two before you cancel Todoist.",
+      "**There’s an importer made for Todoist.** The guide says it brings projects, tasks, labels and due dates, and most repeating tasks written in English keep repeating. Sections, reminders and finished tasks stay behind. Check a project or two before you cancel Todoist.",
     ],
     bad: [
-      "**Your phone won’t match until you set it up.** You pick a sync service and connect it on each device. Its own service is free and encrypted, but still a test version, so its guide suggests Dropbox or Nextcloud if you’d rather wait. One person reported that their phone and computer fell out of sync.",
-      "**The iPhone app needs care.** A reminder you set on another device arrives only after you open the app. Save a backup file now and then.",
+      "**The Store edition keeps tasks on one computer.** To see the same list on your phone, get Super Productivity from its maker and set up syncing on each device.",
+      "**An iPhone reminder can arrive too late.** Super Productivity’s guide says you need to open the app on your phone before it picks up a reminder set on another device.",
       "**It isn’t for shared projects.** The team feature is a test version that relies on a separate service. If you plan work with other people, stay with Todoist.",
       "**There’s more to learn.** Estimates, timers and totals put more on screen than a plain list does, and some of it needs explaining. Give it a week before you decide.",
     ],
@@ -52,10 +52,10 @@ export const superProductivity: AppGuide = {
   snag: "Super Productivity puts more on screen, and some of it needs explaining.",
   comparison: "Features",
   tradeoff:
-    "Super Productivity adds a timer, a daily plan and free reminders. You give up Todoist’s effortless syncing and shared projects.",
+    "Super Productivity adds a timer, a daily plan and free reminders. Todoist syncs when you sign in and lets you assign tasks to other people.",
   compatibility: {
     heading: "Can you bring your Todoist tasks into Super Productivity?",
-    body: "Yes. The importer connects to your account with a key you copy from Todoist’s settings. Treat that key like a password. The importer can’t read CSV files. **Projects, tasks, labels and due dates come across, and most repeating tasks written in English keep repeating.** Sections, reminders, attached files, finished tasks and labels on subtasks stay behind. Priorities come across only if you choose how. Super Productivity shows you what it found before adding anything. We haven’t moved a real account, so check a project or two before you cancel Todoist.",
+    body: "Super Productivity’s guide says the importer connects to your account with a key you copy from Todoist’s settings. Treat that key like a password. The importer can’t read CSV files. **Projects, tasks, labels and due dates come across, and most repeating tasks written in English keep repeating.** Sections, reminders, attached files, finished tasks and labels on subtasks stay behind. Priorities come across only if you choose how. Super Productivity shows you what it found before adding anything. We haven’t moved a real account, so check a project or two before you cancel Todoist.",
     evidence: {
       label: "What Super Productivity imports from Todoist",
       href: "https://super-productivity.com/docs/how-to/import-from-todoist/",
@@ -108,8 +108,8 @@ export const superProductivity: AppGuide = {
     {
       kind: "images",
       id: "typing-tasks-in-super-productivity",
-      heading: "Can you add tasks as fast as in Todoist?",
-      body: "Nearly, once you learn one habit. **Put an @ in front of the date.** In Super Productivity, “@every friday 20m” makes a weekly task with a 20-minute estimate. Leave out the @ and the date is just part of the name. Todoist needs no symbol at all.",
+      heading: "How do you type a repeating task?",
+      body: "**Put an @ in front of the date.** In Super Productivity, “@every friday 20m” makes a weekly task with a 20-minute estimate. Leave out the @ and the date is just part of the name. Todoist needs no symbol at all.",
       images: [
         {
           label: "Super Productivity, typing a task",
@@ -133,7 +133,7 @@ export const superProductivity: AppGuide = {
       kind: "images",
       id: "syncing-super-productivity",
       heading: "Will your Super Productivity tasks be on your phone?",
-      body: "This is where Super Productivity struggles. It has phone apps, but **you choose a sync service and set it up on each device**. Super Productivity suggests its own free one, which is still a test version. Dropbox and Nextcloud are the steadier choices. Todoist does all this when you sign in. One person reported that their phone and computer fell out of sync. On an iPhone, a reminder set on your computer arrives only after you open the app. It needs iOS 16 or later. Keep a backup.",
+      body: "**The Store edition doesn’t sync.** If you want the same tasks on your phone and computer, use the apps from Super Productivity’s site. Its guide lists Dropbox, Nextcloud and SuperSync, which is still in testing. Set up the same service on each device. One person reported that their phone and computer fell out of sync. Todoist syncs when you sign in.",
       images: [
         {
           label: "Super Productivity sync choices",
@@ -148,7 +148,7 @@ export const superProductivity: AppGuide = {
         },
         " · ",
         {
-          text: "Another person’s report about phone and computer drifting apart",
+          text: "One person’s report about phone and computer drifting apart",
           href: "https://github.com/super-productivity/super-productivity/issues/4795",
         },
       ],
@@ -189,6 +189,8 @@ export const superProductivity: AppGuide = {
   notes: {
     "time-tracking":
       "Todoist needs the Toggl Track browser extension and an account for this, and it works only in Todoist’s web app. Toggl says you don’t need one of its paid plans.",
+    "plan-day":
+      "Super Productivity adds up your estimates for each day. Todoist Pro lets you give tasks a length and place them on a calendar.",
     "focus-timer":
       "Todoist’s 2day add-on starts 25-minute focus sessions from a task and reminds you to take breaks. In Super Productivity, turn on Focus mode in the settings first.",
     calendar:

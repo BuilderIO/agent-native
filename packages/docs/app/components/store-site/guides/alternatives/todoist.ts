@@ -3,9 +3,9 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const todoistAlternatives: AlternativesGuide = {
   slug: "todoist",
-  lead: "Todoist is very good at one small thing: you type “call the framer every other Tuesday” and it understands. Look around if the free plan runs out of projects, or if a to-do list starts to feel like one more subscription.",
+  lead: "Type “call the framer every other Tuesday” and Todoist turns it into a repeating task. Can **Super Productivity** help you fit that call into a busy day, or would you rather share the project with someone in **Vikunja**?",
   overview:
-    "Super Productivity adds a timer and a plan for each day, and keeps your tasks on your own devices. Vikunja is the one to pick if you share projects with other people. **Both can bring your Todoist tasks across. Neither is as easy to live with on a phone.**",
+    "Super Productivity adds a timer and a plan for each day, and keeps your tasks on your own devices. Vikunja is the one to pick if you share projects with other people. Both offer Todoist importers. **Stay with Todoist if you add tasks on your phone and expect them to be waiting on your computer.**",
   original: {
     intro:
       "Todoist is a to-do list that turns a typed sentence into a task with a date.",
@@ -115,10 +115,10 @@ export const todoistAlternatives: AlternativesGuide = {
         good: [
           "**It warns you when a day is too full.** The planner adds up your estimates for each day and turns red once they go past your working hours, so you can move something before the day starts.",
           "**You get all of it for free, with no account.** Repeating tasks, reminders, the timer and focus sessions aren’t held back for a paid plan. There isn’t one.",
-          "**Your Todoist projects can come with you.** Its importer brings in open tasks, subtasks, labels and due dates. You choose which projects to take, and it never changes what’s already in Super Productivity. The importer needs a key from Todoist’s settings and can’t read CSV files.",
+          "**Your Todoist projects can come with you.** Its guide says the importer brings in open tasks, subtasks, labels and due dates. You choose which projects to take, and it never changes what’s already in Super Productivity. The importer needs a key from Todoist’s settings and can’t read CSV files.",
         ],
         bad: [
-          "**Syncing is your job.** You connect each device yourself, through Dropbox, Nextcloud or its own service, which is still a test version.",
+          "**The Store edition doesn’t sync.** To use the same list on your phone and computer, get the apps from Super Productivity’s site and connect each device to a sync service.",
           "**Moving in flattens some of your order.** Projects that sat inside other projects end up side by side, and subtasks lose their labels.",
           "**The iPhone app needs you to open it.** A reminder you set on your computer only reaches the iPhone once you’ve opened the app there.",
         ],
@@ -203,9 +203,9 @@ export const todoistAlternatives: AlternativesGuide = {
         intro:
           "Vikunja is closer to a small project board than a pocket to-do list. You open a project in your browser and look at the same tasks as a list, cards, a table or bars on a timeline. It runs on a server, either yours or one its makers look after for a monthly fee.",
         good: [
-          "**You can share a project with someone who has no account.** Send them a link, or invite people properly and hand tasks to them.",
+          "**You can share a project by link.** Guests don’t need an account. To assign tasks to teammates on Vikunja’s hosted service, choose a Family or Organization plan.",
           "**You can still type tasks the way you talk.** Vikunja reads “every 2 weeks” and “next Monday at 10:00” from the task’s name and fills in the details.",
-          "**The free version has no caps.** On your own server, projects, tasks and people are unlimited. A few extras, such as a built-in timer, need a paid add-on that’s still in private testing.",
+          "**You can run it on your own server for free.** On your own server, projects, tasks and people are unlimited. A few extras, such as a built-in timer, need a paid add-on that’s still in private testing.",
         ],
         bad: [
           "**Someone has to keep the server going.** Updates and backups are yours to handle. If you’d rather not, hosting starts at €4 a month for one person and €10 for a household of up to five.",
@@ -242,7 +242,7 @@ export const todoistAlternatives: AlternativesGuide = {
           },
           {
             q: "Will Vikunja remind me when something is due?",
-            a: "Yes, inside Vikunja and by email if you turn that on. You can set as many reminders as you like on a task, such as two days before and again an hour before.",
+            a: "Yes, inside Vikunja and by email if you turn that on and your server can send mail. You can set as many reminders as you like on a task, such as two days before and again an hour before.",
             sources: [
               [
                 "Vikunja’s guide",
