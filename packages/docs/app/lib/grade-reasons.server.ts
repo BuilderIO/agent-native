@@ -1980,9 +1980,8 @@ export const gradeReasons: Partial<
   "alternatives/substance-3d-designer": {
     "Material Maker": {
       Performance: {
-        sentence:
-          "We didn't have a working copy of Substance 3D Designer to time how quickly each app builds the same material.",
-        status: "Can't test yet",
+        sentence: "We haven’t timed these apps on the same material.",
+        status: "Not tested",
       },
       "User feedback": {
         sentence:
@@ -1991,15 +1990,19 @@ export const gradeReasons: Partial<
       },
     },
     MaterialCraft: {
+      Compatibility: {
+        sentence:
+          "We haven’t finished checking how Designer projects hold up after an edit in MaterialCraft.",
+        status: "Not tested",
+      },
       Development: {
         sentence:
           "MaterialCraft first came out in November 2026, so we have fewer than six full months of releases to check.",
         status: "New",
       },
       Performance: {
-        sentence:
-          "We didn't have a working copy of Substance 3D Designer to time how quickly each app builds the same material.",
-        status: "Can't test yet",
+        sentence: "We haven’t timed these apps on the same material.",
+        status: "Not tested",
       },
       "User feedback": {
         sentence:
@@ -2009,9 +2012,8 @@ export const gradeReasons: Partial<
     },
     "Substance 3D Designer": {
       Performance: {
-        sentence:
-          "We didn't have a working copy of Substance 3D Designer to time how quickly each app builds the same material.",
-        status: "Can't test yet",
+        sentence: "We haven’t timed these apps on the same material.",
+        status: "Not tested",
       },
       "User feedback": {
         sentence:
@@ -2022,6 +2024,11 @@ export const gradeReasons: Partial<
   },
   "alternatives/substance-3d-painter": {
     ArmorPaint: {
+      Compatibility: {
+        sentence:
+          "We didn't try opening Substance 3D Painter projects in ArmorPaint.",
+        status: "Not tested",
+      },
       Performance: {
         sentence:
           "We didn't have a working copy of Substance 3D Painter to time how quickly each app creates the same textures.",
@@ -2058,6 +2065,11 @@ export const gradeReasons: Partial<
       },
     },
     TextureCraft: {
+      Compatibility: {
+        sentence:
+          "Its makers’ own file list leaves out Painter projects, but we haven’t finished checking that in the app.",
+        status: "Not tested",
+      },
       Development: {
         sentence:
           "TextureCraft first came out in October 2026, so we have fewer than six full months of releases to check.",
@@ -3370,15 +3382,19 @@ export const gradeReasons: Partial<
   },
   "reviews/materialcraft": {
     MaterialCraft: {
+      Compatibility: {
+        sentence:
+          "We haven’t finished checking how Designer projects hold up after an edit in MaterialCraft.",
+        status: "Not tested",
+      },
       Development: {
         sentence:
           "MaterialCraft first came out in November 2026, so we have fewer than six full months of releases to check.",
         status: "New",
       },
       Performance: {
-        sentence:
-          "We didn't have a working copy of Substance 3D Designer to time how quickly each app builds the same material.",
-        status: "Can't test yet",
+        sentence: "We haven’t timed these apps on the same material.",
+        status: "Not tested",
       },
       "User feedback": {
         sentence:
@@ -3388,9 +3404,8 @@ export const gradeReasons: Partial<
     },
     "Substance 3D Designer": {
       Performance: {
-        sentence:
-          "We didn't have a working copy of Substance 3D Designer to time how quickly each app builds the same material.",
-        status: "Can't test yet",
+        sentence: "We haven’t timed these apps on the same material.",
+        status: "Not tested",
       },
       "User feedback": {
         sentence:
@@ -4174,6 +4189,11 @@ export const gradeReasons: Partial<
       },
     },
     TextureCraft: {
+      Compatibility: {
+        sentence:
+          "Its makers’ own file list leaves out Painter projects, but we haven’t finished checking that in the app.",
+        status: "Not tested",
+      },
       Development: {
         sentence:
           "TextureCraft first came out in October 2026, so we have fewer than six full months of releases to check.",

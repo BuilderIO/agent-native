@@ -58,5 +58,25 @@
     "instead": {
       "Open Slide": "No way to open PowerPoint files"
     }
+  },
+  "substance-3d-painter": {
+    "label": "Substance 3D Painter projects (.spp)",
+    "total": 1,
+    "passed": {
+      "Material Maker": 0
+    },
+    "instead": {
+      "Material Maker": "Can’t open Substance 3D Painter projects"
+    }
+  },
+  "substance-3d-designer": {
+    "label": "Substance 3D Designer projects (.sbs)",
+    "total": 1,
+    "passed": {
+      "Material Maker": 0
+    },
+    "instead": {
+      "Material Maker": "Can’t open Substance 3D Designer projects"
+    }
   }
 }
