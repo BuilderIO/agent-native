@@ -290,7 +290,7 @@ export const mermaid: AppGuide = {
     ],
     [
       "Can I open my Lucidchart diagrams in Mermaid?",
-      "**Not directly.** Lucidchart’s export menu doesn’t offer Mermaid. Lucid says you can connect an AI assistant, such as Claude or ChatGPT, and have it turn a diagram into Mermaid text to paste in. Any Lucid plan can connect one, even the free one, though on Team and Enterprise an admin has to allow it first. We haven’t tried it, and a later Lucid post says it doesn’t export to Mermaid yet, so start with one diagram. If it doesn’t work for you, flowcharts are quick to retype, because you list the steps and skip the arranging.",
+      "**Not directly.** Lucidchart’s export menu doesn’t offer Mermaid. Lucid says you can connect an AI assistant, such as Claude or ChatGPT, and have it turn a diagram into Mermaid text to paste in. Any Lucid plan can connect one, even the free one, though on Team and Enterprise an admin has to allow it first. A later Lucid post says Lucidchart can’t export to Mermaid yet, but doesn’t mention the AI option. We haven’t tried it, so start with one diagram. If it doesn’t work for you, flowcharts are quick to retype, because you list the steps and skip the arranging.",
       "Lucid on turning diagrams into Mermaid text",
       "https://community.lucid.co/community-news-and-announcements-9/new-capabilities-for-the-lucid-mcp-server-generate-mermaid-diagrams-timelines-and-more-14121",
     ],
