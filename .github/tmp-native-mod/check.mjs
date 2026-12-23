@@ -181,7 +181,12 @@ async function inspect(stage, app) {
     JSON.parse(read(join(extension, "commands.json"))),
     stage === "stock" ? [] : [commands[mod]],
   );
-  assert.deepEqual(read(join(extension, "shell.txt")).split(/\r?\n/), [
+  // VS Code's bash integration marks each command inside the redirected output.
+  const shell = read(join(extension, "shell.txt")).replace(
+    /\x1b\][^\x07]*\x07/g,
+    "",
+  );
+  assert.deepEqual(shell.split(/\r?\n/), [
     home,
     run("git", "config", "--global", "user.name"),
   ]);
