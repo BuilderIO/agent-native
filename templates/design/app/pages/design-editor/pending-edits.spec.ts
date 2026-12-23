@@ -12,6 +12,7 @@ import {
   formatPendingVisualStylePrompt,
   formatVisualEditClipboardPrompt,
   classifyVisualEditHandoffClosure,
+  confirmedVisualEditHandoffServerRevision,
   mergePendingLiveNonStyleEdit,
   nextPendingLiveEditTimestamp,
   pendingLiveLayerNameUndoRevertValue,
@@ -677,6 +678,45 @@ describe("classifyVisualEditHandoffClosure", () => {
         ...handoff,
       }),
     ).toBe("applied");
+  });
+
+  it("drops a confirmed server revision as soon as a newer publication queues", () => {
+    const confirmed = {
+      designId: "design-1",
+      publicationRevision: 4,
+      serverRevision: 81,
+    };
+    const published = updateVisualEditHandoffPublication(null, {
+      status: "queued",
+      designId: "design-1",
+      publicationRevision: 4,
+    });
+    const requeued = updateVisualEditHandoffPublication(published, {
+      status: "queued",
+      designId: "design-1",
+      publicationRevision: 5,
+    });
+
+    expect(
+      confirmedVisualEditHandoffServerRevision(
+        "design-1",
+        published,
+        confirmed,
+      ),
+    ).toBe(81);
+    expect(
+      confirmedVisualEditHandoffServerRevision("design-1", requeued, confirmed),
+    ).toBeNull();
+    expect(
+      confirmedVisualEditHandoffServerRevision(
+        "design-2",
+        published,
+        confirmed,
+      ),
+    ).toBeNull();
+    expect(
+      confirmedVisualEditHandoffServerRevision("design-1", null, confirmed),
+    ).toBeNull();
   });
 });
 

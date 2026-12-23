@@ -727,7 +727,9 @@ function SharePanel(
     ) : null;
   const footer = (
     <ShareFooter
+      key={`${props.resourceType}:${props.resourceId}`}
       {...props}
+      hideSendTo={props.hideSendTo || (isLoading && !props.linkOnly)}
       agentReadable={
         !props.linkOnly &&
         !props.basicSharingOnly &&
@@ -840,16 +842,22 @@ function SharePanel(
     </div>
   ) : isLoading ? (
     <div className="flex flex-col gap-4" aria-busy="true">
-      <Skeleton className="h-9 w-full" />
+      <div className="flex flex-wrap items-start gap-1.5">
+        <Skeleton className="h-9 min-w-0 flex-[1_1_20rem]" />
+        <Skeleton className="ms-auto h-9 w-16 shrink-0" />
+      </div>
       <div className="flex flex-col gap-1.5">
         <div className={SHARE_SECTION_LABEL}>{peopleAccessLabel}</div>
-        <ShareRowSkeleton />
-        <ShareRowSkeleton />
+        <div className="flex flex-col gap-0.5">
+          <ShareRowSkeleton />
+          <ShareRowSkeleton />
+        </div>
       </div>
       <div className="flex flex-col gap-1.5">
         <div className={SHARE_SECTION_LABEL}>{generalAccessLabel}</div>
         <ShareRowSkeleton />
       </div>
+      {footer}
     </div>
   ) : (
     <div className="flex flex-col gap-4">
@@ -1616,7 +1624,14 @@ export function SharePeopleList({
       displayName(data.ownerEmail, knownMembers, t)
     : "";
   return (
-    <ul className="m-0 flex list-none flex-col gap-0.5 p-0">
+    // Match the two loading rows (h-10 each plus gap-0.5) so the footer
+    // stays under the pointer even when only the owner has access.
+    <ul
+      className={cn(
+        "m-0 flex list-none flex-col gap-0.5 p-0",
+        canManage && "min-h-20.5",
+      )}
+    >
       {data?.ownerEmail ? (
         <SharePrincipalRow
           avatar={

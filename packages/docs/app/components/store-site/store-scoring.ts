@@ -24,6 +24,8 @@ export type FileResult = {
   total: number;
   label: string;
   /** What the count leaves out. Always shown with it. */
+  detail?: string | undefined;
+  /** What the files are. Shown under every table that has the grade. */
   note?: string | undefined;
   /** Shown in place of the count, when there was nothing to count. */
   instead?: string | undefined;
@@ -308,6 +310,8 @@ export type OriginalScores = {
   feedback: number | null;
   development: number | null;
   compares: boolean;
+  /** The original’s own file count, when it earns no letter. */
+  fileNote?: string | undefined;
   /** Why the original gets an A for files in its own format. */
   standard?: string | undefined;
   discontinued?: boolean | undefined;
@@ -357,6 +361,12 @@ export const gradeColumns: (keyof GradeReasons)[] = [
   "Development",
 ];
 
+/** Which edition the Features grade is for, when an app is sold in more than one. */
+const editionNotes: Partial<Record<string, string>> = {
+  "Pixelmator Pro":
+    "We graded version 5.0 of Pixelmator Pro, which comes with Apple’s subscription. We haven’t run the $49.99 one-time app, so it may lack some of these features.", // i18n-ignore: English comparison guides.
+};
+
 function explain(
   product: ProductGrades,
   reasons: GradeReasons = {},
@@ -378,6 +388,13 @@ function explain(
         releaseGradeNotes[product.name]
       )
         return { ...cell, sourceNote: releaseGradeNotes[product.name] };
+      if (
+        grade === "Features" &&
+        cell.value != null &&
+        product.name &&
+        editionNotes[product.name]
+      )
+        return { ...cell, note: editionNotes[product.name] };
       return grade && cell.value == null
         ? { ...cell, reason: missingReason(grade, cell, product, reasons) }
         : cell;
@@ -416,7 +433,12 @@ export function originalValues(
       pending: gone ? undefined : pendingFor(result),
       cells: [
         { value: values[0], gone },
-        { value: files, applies: scores?.compares ?? true, standard },
+        {
+          value: files,
+          applies: scores?.compares ?? true,
+          standard,
+          note: scores?.fileNote,
+        },
         {
           value: scores?.performance,
           range: scores?.performanceRange,
@@ -452,7 +474,11 @@ export function appValues(
         : { waiting: ["Features"], hold: "features" },
       cells: [
         { value: features },
-        { value: files, applies: result?.compares ?? true },
+        {
+          value: files,
+          applies: result?.compares ?? true,
+          note: result?.compatibility?.note,
+        },
         {
           value: speed,
           range: result?.performanceRange,
@@ -641,11 +667,42 @@ function gradeReasons(products: ProductGrades[]) {
   }));
 }
 
+/**
+ * What the files behind these letters are, or an app’s count without a letter.
+ * Apps with the same note share a line. The original’s own count shows only when
+ * no alternative has a note, because their counts already name it.
+ */
+export function fileNotes(products: ProductGrades[]) {
+  const apps = products.filter(({ original }) => !original);
+  const lead = products.find(({ original }) => original);
+  const own = lead?.cells.at(1);
+  if (
+    lead?.name &&
+    own?.value == null &&
+    own?.note &&
+    !apps.some(({ cells }) => cells.at(1)?.note)
+  )
+    return [lead.name + ": " + own.note];
+  const notes = new Map<string, string[]>();
+  for (const { name, cells } of apps) {
+    const { note } = cells.at(1) ?? {};
+    if (!note || !name) continue;
+    notes.set(note, [...(notes.get(note) ?? []), name]);
+  }
+  return [...notes].map(([note, names]) =>
+    apps.length > 1
+      ? listed(names) + ": " + note.charAt(0).toLowerCase() + note.slice(1)
+      : note,
+  );
+}
+
 export function gradeNotesMarkdown({
+  files,
   reasons,
   note,
 }: ReturnType<typeof gradeCoverage>) {
   return [
+    ...files,
     ...reasons.map(({ label, sentence }) => `**${label}:** ${sentence}`),
     note,
   ]
@@ -696,7 +753,9 @@ export function gradeCoverage(products: ProductGrades[], left = notCounted) {
       ? `Only ${lead} has ${alone.length > 1 ? "" : "a "}${listed(lower(alone))} ${alone.length > 1 ? "grades" : "grade"}.`
       : undefined,
     ...products.flatMap(({ cells }) =>
-      cells.flatMap(({ value, note }) => (value != null && note ? [note] : [])),
+      cells.flatMap(({ value, note }, i) =>
+        i !== 1 && value != null && note ? [note] : [],
+      ),
     ),
     shown[0]
       ? notCountedText(
@@ -718,6 +777,7 @@ export function gradeCoverage(products: ProductGrades[], left = notCounted) {
   ];
   return {
     shown,
+    files: fileNotes(products),
     reasons: gradeReasons(products),
     note: notes.filter(Boolean).join(" ") || undefined,
   };

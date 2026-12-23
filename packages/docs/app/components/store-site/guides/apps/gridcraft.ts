@@ -260,6 +260,12 @@ export const gridcraft: AppGuide = {
     "Reports about GridCraft from Hacker News and Linux app store reviews count as user feedback. Bug reports and its makers’ own Reddit community don’t, because each leans one way.",
   method: [
     [
+      "Excel sets the standard for its own files, so we didn't measure its A for compatibility.",
+    ],
+    [
+      "We couldn’t verify a full year of dated releases for Excel, so we removed its Development grade.",
+    ],
+    [
       "We removed GridCraft’s earlier file grade because only 18 of the 20 workbooks count now. We’ve also left out GridCraft’s file counts because we need to run its test again. GridCraft has no overall score until a new count is in. We also wait six full months before grading development, so GridCraft is still too new for that grade. In a separate test, someone else ran ",
       {
         text: "a collection of 663 workbooks",
@@ -291,6 +297,12 @@ export const gridcraft: AppGuide = {
       "Both apps calculate everyday formulas. XLOOKUP found the same price in GridCraft’s Mac app and Excel.",
   },
   questions: [
+    [
+      "Does GridCraft turn codes into dates?",
+      "**Sometimes.** A script typed three codes into GridCraft’s web version, 0.20.0. It turned 1-2 into a date, kept MAR1 as text and dropped the zeros from 00123. Starting with an apostrophe kept 1-2 and 00123 as typed. When we opened a CSV file with the same codes, GridCraft changed 1-2 and 00123 again.",
+      "Compare how spreadsheet apps handle codes",
+      "/apps/alternatives/excel/",
+    ],
     [
       "Is GridCraft really free?",
       "**Yes, for work as well as home.** GridCraft is open source, with no subscription for the spreadsheet itself. Its makers sell optional AI credits from $8 a month, billed yearly. Excel costs $9.99 a month with Microsoft 365 Personal, or nothing if the web version is enough for you.",

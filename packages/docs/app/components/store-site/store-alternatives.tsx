@@ -92,7 +92,7 @@ import {
 } from "./store-interface-sources";
 import { screenshotAlt } from "./store-listing-copy";
 import { modDetail } from "./store-mod-details";
-import { ModRows } from "./store-mods";
+import { ModPreview, ModPreviewLink, ModRows } from "./store-mods";
 import { modImage } from "./store-mods-data";
 import { modName } from "./store-mods-text";
 import { MakeModAction, StoreActions } from "./store-open";
@@ -649,15 +649,6 @@ function heroImage(
         height: 1674,
       },
       alt: "DBeaver showing a SQL query and the order count and total sales for each region",
-    };
-  if (app.id === "drawdb" && slug === "dbdiagram-io")
-    return {
-      shot: {
-        src: "/store-preview/workflows/db-drawdb.webp",
-        width: 1440,
-        height: 900,
-      },
-      alt: "drawDB linking each book to its author through the author ID column",
     };
   if (app.id === "mailcraft")
     return {
@@ -1683,22 +1674,25 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
             {promos.length > 0 && (
               <div className="grid gap-6 lg:grid-cols-2 lg:gap-8">
                 {promos.map(({ mod, summary }) => (
-                  <Link
+                  <ModPreviewLink
+                    mod={mod}
+                    label={modName(mod.id)}
                     key={mod.id}
-                    id={"mod-" + mod.id}
                     to={modHref(path, mod)}
                     className="group flex min-w-0 scroll-mt-36 items-center gap-4 rounded-xl text-[var(--b-text-primary)] no-underline! sm:gap-6"
                   >
-                    <span className="relative w-[42%] shrink-0 sm:w-[48%]">
-                      <StoreScreenshot
-                        hero={false}
-                        src={modImage(mod)}
-                        {...("width" in mod
-                          ? { width: mod.width, height: mod.height }
-                          : {})}
-                        className="block w-full rounded-lg border border-[var(--b-border-subtle)]"
-                        alt=""
-                      />
+                    <span className="relative w-[42%] shrink-0 rounded-lg sm:w-[48%]">
+                      <ModPreview mod={mod}>
+                        <StoreScreenshot
+                          hero={false}
+                          src={modImage(mod)}
+                          {...("width" in mod
+                            ? { width: mod.width, height: mod.height }
+                            : {})}
+                          className="block w-full rounded-lg border border-[var(--b-border-subtle)]"
+                          alt=""
+                        />
+                      </ModPreview>
                       <span className="absolute -bottom-1 start-1 rounded-lg bg-[var(--b-bg-page)] p-0.5 shadow-sm">
                         <EvenIcon src={appIcon(app)} size={28} />
                       </span>
@@ -1714,7 +1708,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
                         {t("store.viewMod")}
                       </span>
                     </span>
-                  </Link>
+                  </ModPreviewLink>
                 ))}
               </div>
             )}
@@ -1802,8 +1796,8 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
             ))}
           </nav>
           {english &&
-            guideData(guide.slug)
-              ?.method?.split("\n\n")
+            (guideData(guide.slug)?.method ?? page.originalScores?.standard)
+              ?.split("\n\n")
               .map((paragraph) => (
                 <p key={paragraph} className="m-0 max-w-[80ch] leading-relaxed">
                   <Highlights text={paragraph} />

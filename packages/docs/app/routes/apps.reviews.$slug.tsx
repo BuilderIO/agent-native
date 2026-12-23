@@ -6,11 +6,17 @@ import {
 } from "react-router";
 
 import { reviewFor } from "../components/store-site/guides";
+import { makerWindows } from "../components/store-site/guides/maker-windows";
 import { StoreReview } from "../components/store-site/store-review";
 import { storeRequestEnabled } from "../components/store-site/store-site-flag";
 import { socialCard } from "../lib/social-card.server";
 import { reviewReport } from "../lib/store-review.server";
-import { SITE_URL, storeSocialImageMeta, withDefaultSocialImage } from "../seo";
+import {
+  DEFAULT_SOCIAL_IMAGE,
+  SITE_URL,
+  storeSocialImageMeta,
+  withDefaultSocialImage,
+} from "../seo";
 
 export function loader({
   params,
@@ -26,6 +32,7 @@ export const meta: MetaFunction<typeof loader> = ({ loaderData }) => {
   if (!loaderData) return [{ name: "robots", content: "noindex" }];
   const { title, description, path, window, name } = loaderData.review;
   const url = SITE_URL + path;
+  const useDefault = window && makerWindows.has(window.src);
   return withDefaultSocialImage([
     { title },
     { name: "description", content: description },
@@ -47,7 +54,9 @@ export const meta: MetaFunction<typeof loader> = ({ loaderData }) => {
         headline: title,
         description,
         url,
-        ...(window && { image: SITE_URL + window.src }),
+        ...(window && {
+          image: useDefault ? DEFAULT_SOCIAL_IMAGE : SITE_URL + window.src,
+        }),
         about: { "@type": "SoftwareApplication", name },
       },
     },

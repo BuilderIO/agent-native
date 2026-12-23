@@ -11,6 +11,7 @@ import { meta } from "../../routes/apps.reviews.$slug";
 import { DEFAULT_SOCIAL_IMAGE, SITE_URL } from "../../seo";
 import type { DocsLocale } from "../docs-locale";
 import { alternativesGuide, originalGuide, reviewFor, reviews } from "./guides";
+import { makerWindows } from "./guides/maker-windows";
 import type { AppGuide } from "./guides/types";
 import { StoreAlternatives } from "./store-alternatives";
 import { alternatives } from "./store-alternatives-data";
@@ -176,6 +177,16 @@ it("never borrows a picture for an app whose review has none", async () => {
   const after = await guide(original);
   expect(image(after)).toContain("/icons/");
   expect(heading(after.html)).not.toContain(slide.src);
+});
+
+it("keeps maker windows out of sharing tags and article images", () => {
+  for (const review of published) {
+    if (!review.window || !makerWindows.has(review.window.src)) continue;
+    const tags = head(review);
+    expect(tags.content("og:image")).toEqual([DEFAULT_SOCIAL_IMAGE]);
+    expect(tags.data).toContain('"image":"' + DEFAULT_SOCIAL_IMAGE + '"');
+    expect(tags.data).not.toContain(review.window.src);
+  }
 });
 
 it("borrows no Store screenshot on a translated guide either", async () => {

@@ -77,15 +77,17 @@ it("keeps app links and visible switching advice in the generated guides", async
       </MemoryRouter>
     </AgentNativeI18nProvider>,
   );
-  // oracle-change: Both editors now show the same alpine lake photo.
+  // oracle-change: Both Mac apps show the same Bug Nebula edit.
   const hero = html
     .split(">")
     .find((image) =>
-      image.includes('src="/store-preview/samples/lake-photocraft.webp"'),
+      image.includes(
+        'src="/store-preview/guides/photocraft/photocraft-color-off.webp"',
+      ),
     );
   expect(hero).toContain('loading="eager"');
   expect(html).toContain("lake-compositor.webp");
-  expect(html).toContain("lake-photoshop-window.webp");
+  expect(html).toContain("photoshop-color-off.webp");
   // oracle-change: A three-way comparison offers both reviews without a single-app hero.
   expect(html).toContain('href="/apps/reviews/photocraft/"');
   expect(html).toContain('href="/apps/reviews/compositor/"');
@@ -130,7 +132,9 @@ it("keeps app links and visible switching advice in the generated guides", async
   // oracle-change: The files now run in both Mac apps, so the grade names each app's count.
   expect(html).toContain("PhotoCraft passed 17 of the 22 files");
   expect(html).toContain("Compositor passed nine");
-  expect(html).toContain("photocraft/editing/README.md");
+  // oracle-change: Feature notes link to the Mac app checks, not the browser study.
+  expect(html).toContain("fieldwork/visual/README.md");
+  expect(html).not.toContain("photocraft/editing/README.md");
   // oracle-change: One support mark accepts primary sources or direct results.
   expect(html).toContain(
     "support confirmed in testing or from project and extension sources",
@@ -531,7 +535,9 @@ it("lets readers compare Miro alternatives before offering either app", async ()
     // oracle-change: The verdict is now a question, also named in the page navigation.
     const verdict = content.lastIndexOf("Would we switch?");
     expect(content.indexOf("Feature comparison")).toBeLessThan(verdict);
-    expect(content).toContain("https://help.miro.com/");
+    // oracle-change: The guide cites Miro’s pricing page for plan limits.
+    expect(content).toContain("https://miro.com/pricing/");
+    expect(content).not.toContain("https://help.miro.com/");
     for (const app of ["excalidraw", "mermaid"]) {
       // oracle-change: The Markdown edition of a guide with its own file links each app's Store page.
       const get =
@@ -562,15 +568,14 @@ it("lets readers compare Miro alternatives before offering either app", async ()
   expect(decodeHtml(intro)).not.toContain(words);
   expect(decodeHtml(html)).toContain(words);
   expect(intro).not.toContain("agentnative-app:");
-  // oracle-change: Both editors now appear before any install action.
-  // oracle-change: The checked guide introduces each app with its own first picture.
-  for (const { slides } of Object.values(
-    alternativesGuide("miro")?.apps ?? {},
-  )) {
-    const first = slides?.at(0)?.src;
-    assert.isDefined(first);
-    expect(html).toContain(first);
-  }
+  // oracle-change: Only Mermaid has pictures in this guide.
+  const apps:
+    | Partial<NonNullable<ReturnType<typeof alternativesGuide>>["apps"]>
+    | undefined = alternativesGuide("miro")?.apps;
+  expect(apps?.excalidraw?.slides).toEqual([]);
+  const first = apps?.mermaid?.slides?.at(0)?.src;
+  assert.isDefined(first);
+  expect(html).toContain(first);
 });
 
 it("shows Google Docs above its alternatives heading", async () => {
@@ -855,10 +860,13 @@ it.each(["tinypng", "lucidchart", "miro", "outlook"])(
       html.matchAll(/<[i]mg\s[^>]*loading="eager"[^>]*>/g),
       (match) => match[0],
     );
-    // oracle-change: Miro and Lucidchart now open with screenshots of their alternatives only.
+    // oracle-change: Only Mermaid has an opening picture on the Miro and Lucidchart guides.
     // oracle-change: Neither TinyPNG nor Squoosh has a cleared opening picture.
-    const count = { tinypng: 0, lucidchart: 3, miro: 2, outlook: 2 }[slug];
+    const count = { tinypng: 0, lucidchart: 1, miro: 1, outlook: 2 }[slug];
     expect(screenshots).toHaveLength(count ?? 0);
+    expect(Boolean(screenshots[0]?.includes("/mermaid-review/"))).toBe(
+      slug === "miro" || slug === "lucidchart",
+    );
     for (const screenshot of screenshots) {
       const alt = screenshot.match(/alt="([^"]+)"/)?.[1];
       expect(alt).toBeTruthy();
@@ -906,4 +914,29 @@ it("shows the same query in both apps in the DataGrip guide and Markdown", async
   )?.markdown;
   expect(markdown).toContain("/guides/datagrip/query-datagrip.webp");
   expect(markdown).toContain("/guides/datagrip/query-dbeaver.webp");
+});
+
+it("says which edition of Pixelmator Pro has the grade", async () => {
+  const path = "/apps/alternatives/pixelmator/";
+  const page = await loader({
+    params: { slug: "pixelmator" },
+    request: new Request(siteUrl + path),
+  });
+  if (!("title" in page)) throw new Error("Missing Pixelmator Pro guide");
+  const html = decodeHtml(
+    renderToStaticMarkup(
+      <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
+        <MemoryRouter initialEntries={[path]}>
+          <StoreAlternatives page={page} />
+        </MemoryRouter>
+      </AgentNativeI18nProvider>,
+    ),
+  );
+  const markdown = buildAlternativesPages("true").find(
+    (item) => item.path === path,
+  )?.markdown;
+  const edition = "We graded version 5.0 of Pixelmator Pro";
+  expect(originalValues(page.originalScores).cells[0]?.value).not.toBeNull();
+  expect(html.split('id="option-original"')[0]).toContain(edition);
+  expect(markdown).toContain(edition);
 });

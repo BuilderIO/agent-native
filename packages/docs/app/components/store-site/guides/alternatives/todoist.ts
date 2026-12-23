@@ -155,19 +155,40 @@ export const todoistAlternatives: AlternativesGuide = {
     vikunja: {
       intro:
         "Vikunja is a free task app for one person or a whole team, which you can run on your own server.",
-      slides: [],
+      slides: [
+        {
+          src: "/store-preview/guides/todoist/board-vikunja.webp",
+          alt: "Vikunja with the exhibition tasks as cards on a board",
+          caption: "Vikunja, the exhibition tasks on a board.",
+        },
+        {
+          src: "/store-preview/guides/todoist/list-vikunja.webp",
+          alt: "Vikunja with the exhibition tasks as a list",
+          caption: "Vikunja, the same tasks as a list.",
+        },
+        {
+          src: "/store-preview/guides/todoist/timeline-vikunja.webp",
+          alt: "Vikunja with ten exhibition tasks as bars on a timeline from December 21 to 30",
+          caption: "Vikunja, the same tasks on a timeline.",
+        },
+        {
+          src: "/store-preview/guides/todoist/table-vikunja.webp",
+          alt: "Vikunja with the exhibition tasks in a table",
+          caption: "Vikunja, the same tasks in a table.",
+        },
+      ],
       review: {
         intro:
           "Vikunja is closer to a small project board than a pocket to-do list. You open a project in your browser and look at the same tasks as a list, cards, a table or bars on a timeline. It runs on a server, either yours or one its makers look after for a monthly fee.",
         good: [
           "**You can share a project by link.** Guests don’t need an account. To assign tasks to teammates on Vikunja’s hosted service, choose a Family or Organization plan.",
-          "**You can still type tasks the way you talk.** Vikunja’s guide explains how to add a date as you type a task.",
+          "**You can still type tasks the way you talk.** We typed “every 2 weeks” in one task and “next monday at 10:00” in another. Vikunja set the repeat on the first and the date and time on the second, and picked up the labels and the one priority we typed.",
           "**You can run it on your own server for free.** On your own server, projects, tasks and people are unlimited. A few extras, such as a built-in timer, need a paid add-on that’s still in private testing.",
         ],
         bad: [
           "**Someone has to keep the server going.** Updates and backups are yours to handle. If you’d rather not, hosting starts at €4 a month for one person and €10 for a household of up to five.",
           "**It isn’t ready for your phone yet.** The Android app is a test version and the iPhone one is still to come. Until then you’d use it in the phone’s browser.",
-          "**Repeating tasks are simpler than Todoist’s.** It can repeat every two weeks or on the 15th of each month. “Every two weeks on Tuesday” and “the first Tuesday of the month” don’t work yet.",
+          "**Repeating tasks are simpler than Todoist’s.** It can repeat every two weeks or on the 15th of each month. “Every two weeks on Tuesday” and “the first Tuesday of the month” don’t work yet. When we typed “every 2 weeks”, Vikunja also set today as the due date.",
         ],
         quotes: [
           {
@@ -186,7 +207,7 @@ export const todoistAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Can Vikunja import my Todoist account?",
-            a: "Yes, but on your own server the Todoist option starts switched off. Whoever runs the server has to turn it on using a key from Todoist’s developer site. Vikunja’s guide also lists CSV imports.",
+            a: "Yes, but on your own server the Todoist option starts switched off. Whoever runs the server has to turn it on using a key from Todoist’s developer site. Vikunja’s guide also lists CSV imports. In a two-row CSV we made in Todoist’s layout, Vikunja’s own column choices would have given two untitled tasks without dates, so check the columns before importing. After we set the title and due date columns by hand, both names and the plain date arrived, a label written as @Rooms stayed in the title, and “every Friday” arrived with no date, no repeat and no warning.",
             sources: [
               ["Vikunja’s guide", "https://vikunja.io/docs/config-options/"],
               ["Vikunja’s guide", "https://vikunja.io/help/import-and-export/"],

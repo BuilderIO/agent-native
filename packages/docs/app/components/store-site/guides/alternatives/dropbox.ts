@@ -3,20 +3,20 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const dropboxAlternatives: AlternativesGuide = {
   slug: "dropbox",
-  lead: "Dropbox makes files feel like they’re simply everywhere. You pay for that every month, and a company keeps the copies. What if your own computers could keep each other up to date?",
+  lead: "Save a photo to Dropbox and you can open it on a borrowed computer or send a client a link. If all you need is the same folder on your own laptop and desktop, could **Syncthing** do that for free?",
   overview:
-    "Syncthing does exactly that, for free, with no account. **But it moves files between your devices. It doesn’t keep them somewhere for you.** That one difference decides whether you can leave.",
+    "**Where will your photos be when your laptop is off?** Dropbox keeps an online copy after you upload them. Syncthing’s documentation says your devices exchange files with each other. For a photo to be available elsewhere, another device needs to get a copy before you shut down.",
   original: {
     intro:
-      "An online folder that shows up on all your devices and can be shared with anyone.",
-    good: "**Your files are there even when your computer isn’t.** You can open them on a borrowed laptop, send a client a link that needs no account, or bring back something you deleted last week. Files can stay online until you open them, which saves space on a small drive.",
-    bad: "**You keep paying to keep your space.** The free plan stops at 2 GB and three devices, so a photo library soon needs a subscription. Your files also sit on Dropbox’s servers.",
+      "Dropbox keeps a copy online so you can reach your files even when your computers are off.",
+    good: "**A client can open a link without an account.** Dropbox also lets you keep large files online until you need them, leaving space on your drive.",
+    bad: "**Space on the free plan is limited.** Dropbox Basic includes 2 GB. A larger photo library may need a paid plan.",
     slides: [
       {
         src: "/store-preview/guides/dropbox/dropbox-files.webp",
         alt: "A Dropbox folder in a web browser, with a team folder, a photo of a pink hibiscus and a PDF",
         caption:
-          "Dropbox on the web shows a preview of each file. Picture by Dropbox, with profile photos covered",
+          "Dropbox on the web shows the photo and PDF side by side. Picture by Dropbox, with profile photos covered.",
         source:
           "https://learn.dropbox.com/video-library/add-dropbox-to-file-explorer",
         width: 1920,
@@ -26,7 +26,7 @@ export const dropboxAlternatives: AlternativesGuide = {
         src: "/store-preview/guides/dropbox/dropbox-online-only.webp",
         alt: "Dropbox on a Mac, moving a folder online to free up space",
         caption:
-          "Dropbox on a Mac, moving a folder online to free up space. Picture by Dropbox",
+          "Choose Make online-only in Dropbox on a Mac to free up space on your drive. Picture by Dropbox.",
         source:
           "https://learn.dropbox.com/video-library/make-dropbox-files-available-offline",
         width: 1269,
@@ -35,34 +35,35 @@ export const dropboxAlternatives: AlternativesGuide = {
       {
         src: "/store-preview/guides/dropbox/dropbox-menu.webp",
         alt: "Dropbox, sharing from a right-click",
-        caption: "Dropbox, sharing from a right-click. Illustration by Dropbox",
+        caption:
+          "Copy Dropbox Link lets you share a file from its right-click menu. Illustration by Dropbox.",
         source: "https://www.dropbox.com/desktop",
       },
       {
         src: "/store-preview/guides/dropbox/dropbox-restore.webp",
         alt: "Dropbox, bringing back a deleted file",
         caption:
-          "Dropbox, bringing back a deleted file. Illustration by Dropbox",
+          "The Restore button in Dropbox’s Deleted Files list. Illustration by Dropbox.",
         source: "https://www.dropbox.com/features/sync",
       },
     ],
     review: {
       intro:
-        "Dropbox is a folder on your computer that’s also a website. Save something there and it turns up on your other laptop, on your phone and in any browser you sign in to. There isn’t much more to learn, which is why people who like it stay for years.",
+        "You can work in a folder on your computer and open the same files on the web. Dropbox’s help pages explain how to share them, save space and recover from mistakes.",
       good: [
-        "**Anyone can open what you send.** They don’t need an account to look at a shared file. You can also ask for files, and a client can upload them to you without signing up.",
-        "**It forgives mistakes.** Deleted files and earlier versions wait for at least 30 days, on the free plan too. You don’t have to turn anything on.",
-        "**People trust it to work.** Longtime customers describe years without losing a file. Linux users are grateful to have a maintained app at all.",
+        "**Clients can open a link without signing up.** Dropbox says a view-only link lets them read a file without changing your copy.",
+        "**You get a second chance after a deletion.** Dropbox says even the free Basic plan lets you restore a deleted file for 30 days.",
+        "**You can free up space on a small drive.** Dropbox’s Make online-only option leaves the folder in Finder so you can open it later with an internet connection.",
       ],
       bad: [
-        "**The free plan runs out quickly.** You get 2 GB, and signing in to the app on a fourth device means signing out of another.",
-        "**It’s no longer just a folder.** One person left over constant messages about new features and business sharing tools. Others call the app bloated.",
-        "**Folders with a huge number of small files are a struggle.** One person’s laptop worked for 24 hours to sync a folder with more than 100,000 of them.",
+        "**A photo library can outgrow the free plan.** Dropbox lists 2 GB for Basic. Plus raises that to 2 TB for a monthly or yearly fee.",
+        "**The app can interrupt you.** One Windows user left over repeated messages about new features and business sharing tools.",
+        "**Lots of small files can slow a transfer.** One Dropbox user said a folder with more than 100,000 files took a full day to sync.",
       ],
       quotes: [
         {
           kind: "good",
-          text: "Dropbox has been solid — super low latency sync and I’ve never lost data.",
+          text: "super low latency sync and I’ve never lost data.",
           source: "Hacker News, 2025",
           url: "https://news.ycombinator.com/item?id=44867767",
         },
@@ -85,20 +86,21 @@ export const dropboxAlternatives: AlternativesGuide = {
           url: "https://news.ycombinator.com/item?id=35583438",
         },
       ],
+      link: ["Visit Dropbox", "https://www.dropbox.com/"],
       questions: [
         {
-          q: "Can Dropbox staff see your files?",
-          a: "Yes, in rare cases. Dropbox says a small number of people can open files when the law requires it, to keep the service working, or to enforce its terms. If you’re on a work account, your admin can open your files too.",
+          q: "Can I get a deleted file back on the free plan?",
+          a: "Yes. Dropbox says Basic keeps deleted files for 30 days. Open Deleted files on the web, select the file and choose Restore.",
           sources: [
             [
-              "Dropbox on who can see your files",
-              "https://help.dropbox.com/security/file-access",
+              "Dropbox on restoring deleted files",
+              "https://help.dropbox.com/delete-restore/recover-deleted-files-folders",
             ],
           ],
         },
         {
           q: "Can two people edit the same file in Dropbox?",
-          a: "It depends on the file. Two people can work together in Dropbox Paper or Microsoft Office Online. With an ordinary file, the second save becomes a “conflicted copy”, and you compare the two yourself.",
+          a: "Dropbox says that if two people edit separate copies before they sync, you can end up with a “conflicted copy”. Compare the two files and bring the edits together by hand.",
           sources: [
             [
               "Dropbox on conflicted copies",
@@ -108,11 +110,11 @@ export const dropboxAlternatives: AlternativesGuide = {
         },
         {
           q: "Can you open Dropbox files without internet?",
-          a: "Yes, if you marked them to stay on that device first. Files set to online-only save space, but they need a connection to open.",
+          a: "Yes, if you have a local copy. Before you travel, choose Make available offline for the folders you’ll need and wait for them to download.",
           sources: [
             [
-              "Dropbox on saving drive space",
-              "https://help.dropbox.com/sync/make-files-online-only",
+              "Dropbox on offline access",
+              "https://help.dropbox.com/sync/access-files-offline",
             ],
           ],
         },
@@ -122,49 +124,21 @@ export const dropboxAlternatives: AlternativesGuide = {
   apps: {
     syncthing: {
       intro:
-        "A free, open source app that keeps folders the same across your own devices, with no company in the middle.",
-      good: "**There’s no storage bill and no storage limit except your own drives.** Your files go straight from one device to another, encrypted on the way. You choose which devices get each folder, and one can be set to receive changes without sending any back.",
-      bad: "**Two devices have to be on at the same time.** Close the laptop before your desktop wakes up and nothing moves. There’s no website to log in to and no link to send a client. Setup asks more of you too: you pair devices with long codes in a browser window, and Windows has no official installer.",
-      slides: [
-        {
-          src: "/store-preview/guides/dropbox/syncthing-overview.webp",
-          alt: "Syncthing, three shared folders and two other devices, all up to date",
-          caption:
-            "Syncthing, three shared folders and two other devices, all up to date",
-        },
-        {
-          src: "/store-preview/guides/dropbox/syncthing-folder.webp",
-          alt: "Syncthing, the details of one folder",
-          caption: "Syncthing, the details of one folder",
-        },
-        {
-          src: "/store-preview/guides/dropbox/syncthing-sharing.webp",
-          alt: "Syncthing, choosing which devices get a folder",
-          caption: "Syncthing, choosing which devices get a folder",
-        },
-        {
-          src: "/store-preview/guides/dropbox/syncthing-versions.webp",
-          alt: "Syncthing, bringing back an earlier file",
-          caption: "Syncthing, bringing back an earlier file",
-        },
-        {
-          src: "/store-preview/guides/dropbox/syncthing-ignore.webp",
-          alt: "Syncthing, keeping files out of a folder",
-          caption: "Syncthing, keeping files out of a folder",
-        },
-      ],
+        "Syncthing is a free, open-source app that keeps folders in sync on devices you choose.",
+      good: "**Your drives set the storage limit.** You choose which devices get each folder, and you can set one to receive changes without sending any back.",
+      bad: "**Two devices have to be online together to sync.** If you close your laptop too soon, the changes wait. Syncthing has no download link to send a client.",
       review: {
         intro:
-          "Syncthing has no account to create and no website holding your files. You pick a folder, pair two of your devices, and the folder stays the same on both. Once that’s done there’s little to look at, and you work in Finder or File Explorer as usual.",
+          "We used a script to pair two copies of Syncthing 2.2.0 on one Mac and share three folders. We called the two copies Studio and Laptop. Studio appears as “Studio Mac” in the pictures. A blank test JPEG and its caption matched on both copies. We added a draft to a receive-only folder on Laptop. Eleven seconds after the draft was added, it was absent from Studio.",
         good: [
-          "**Nobody else holds your files.** They travel encrypted, straight from one of your devices to another. If a direct route isn’t possible, a volunteer’s server passes them along without being able to read them.",
-          "**You’ll never be asked to buy more space.** The limit is the size of your own drives, and there’s no paid plan.",
-          "**It can run for years without trouble.** One person has kept their passwords matched across a Linux desktop, a MacBook and an Android phone for about ten years, with a home server that’s always on.",
+          "**Your files stay on your devices.** Syncthing says it encrypts transfers, even when a relay has to pass the data along.",
+          "**There’s no storage subscription.** Your drives set the limit. Share a photo library with your desktop and leave it off your laptop if space is tight.",
+          "**A home server can keep a copy handy.** One person described syncing a password database across Linux, Mac and Android for about ten years with a home server running.",
         ],
         bad: [
-          "**Two devices have to be awake together.** Close your laptop too soon and today’s work stays on it. A small computer that never sleeps fixes this.",
-          "**It only shares with people who run it too.** There’s no link to send a client, so you’ll need another service for that.",
-          "**Your phone is the weak spot.** The Android and iPhone apps come from other developers, and an iPhone may not catch up until you open the app.",
+          "**With two computers, both need to be online together.** As one user explains, a home server that stays on can help if you rarely have both computers running at once.",
+          "**Sharing takes more than sending a link.** Syncthing’s guide says the other person needs a compatible app and a device you’ve paired with yours.",
+          "**You have to set up file recovery.** Turn on versioning for each folder on the receiving device before you need it. A deletion on that device won’t go into its own version history.",
         ],
         quotes: [
           {
@@ -194,26 +168,19 @@ export const dropboxAlternatives: AlternativesGuide = {
         ],
         questions: [
           {
-            q: "Is Syncthing hard to set up?",
-            a: "It depends on your computer. On a Mac there’s an official app that sits in the menu bar. Windows has no official installer, so you either set it up by hand or pick a community version. Either way, each device has a long ID, and both have to accept each other before anything syncs.",
+            q: "How do I connect two computers?",
+            a: "Syncthing gives each computer an ID. Add the laptop’s ID on the desktop and the desktop’s ID on the laptop. Share a folder from one computer and accept it on the other.",
             sources: [
               [
-                "Syncthing for Mac",
-                "https://github.com/syncthing/syncthing-macos",
+                "Syncthing’s setup guide",
+                "https://docs.syncthing.net/intro/getting-started.html",
               ],
-              [
-                "Syncthing on starting automatically",
-                "https://docs.syncthing.net/users/autostart.html",
-              ],
-              [
-                "Why pairing takes two steps",
-                "https://docs.syncthing.net/users/faq.html",
-              ],
+              ["Syncthing’s FAQ", "https://docs.syncthing.net/users/faq.html"],
             ],
           },
           {
             q: "Can Syncthing replace your backup?",
-            a: "No, and its own makers say so. A deleted or damaged file is copied to your other devices like any other change. Keep a separate backup, and turn on file versioning as well.",
+            a: "No. Syncthing’s FAQ warns that a deletion can spread to the other devices. Turn on file versioning to recover earlier copies and keep a separate backup.",
             sources: [
               [
                 "Syncthing’s FAQ on backups",
@@ -227,19 +194,15 @@ export const dropboxAlternatives: AlternativesGuide = {
           },
           {
             q: "Can you keep big folders off your laptop?",
-            a: "Yes. Share only the folders that laptop needs, or list what to skip in a small text file called .stignore. Each device has its own list. Syncthing won’t download the files you skip. Unlike Dropbox, it won’t show them as online-only files either. Synctrain is a separate app that works with Syncthing. Its developer says the Mac version lets you choose which files to keep and stream others on demand. We haven’t tried it.",
+            a: "Yes. Share only the folders you need on that laptop. Syncthing also documents how to skip files within a shared folder by listing them in a .stignore file on that laptop. If you want to see a file in Finder and download it when you open it, Dropbox offers that option.",
             sources: [
               [
                 "Syncthing on ignoring files",
                 "https://docs.syncthing.net/users/ignoring.html",
               ],
               [
-                "Syncthing’s list of community apps",
-                "https://docs.syncthing.net/users/contrib.html",
-              ],
-              [
-                "Synctrain’s developer on the Mac app",
-                "https://forum.syncthing.net/t/syncthing-native-app-for-macos-synctrain-ios-based/22885",
+                "Dropbox on online-only files",
+                "https://help.dropbox.com/sync/make-files-online-only",
               ],
             ],
           },

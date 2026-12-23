@@ -20,7 +20,7 @@ const questions: Partial<Record<string, Question[]>> = {
   word: [
     [
       "Can I send a WordCraft document to someone who uses Word?",
-      "**Save a DOCX for editing and a PDF for reference.** Your recipient can compare the two if a missing font moves a heading or changes where a page ends.",
+      "**Send a test copy first.** WordCraft saves .docx files, but we haven’t finished testing them in Word. If your reader only needs a PDF, try the Mac app. In our test, it exported a short document to PDF. In the web edition, exporting to PDF did nothing, though saving as .docx worked.",
       "WordCraft’s supported formats",
       "https://github.com/storytold/wordcraft/blob/261c6192c03d90fe6de6ca2ccd4beae37f865159/README.md",
     ],
@@ -298,19 +298,19 @@ const questions: Partial<Record<string, Question[]>> = {
     ],
     [
       "Can I change a mask after reopening a project?",
-      "**Yes.** The mask stays separate from the photograph, so you can paint hidden parts back in. If the canvas looks out of date, reopen the project to refresh it.",
+      "**Yes.** In PhotoCraft’s Mac app, we reopened a saved project and painted on the same mask again. If the canvas looks out of date, reopen the project to refresh it.",
       "See how the editors compare",
       "#interface",
     ],
     [
       "Can PhotoCraft remove a background?",
-      "**Yes, with some cleanup.** One click often leaves background behind. Drawing a box around the subject works better, though fine hair and feathers still need a hand-painted mask.",
+      "In PhotoCraft’s Mac app, one click left much of the background around our owl. Drawing a box helped, but we still had to clean up the edges.",
       "Compare the cutouts",
       "#cutouts",
     ],
     [
       "Can I swap the picture inside a Smart Object?",
-      "**Yes, for most layouts.** In a layered poster we tried, one swap updated both copies and kept the mask and blur. If the picture is bent into a shape, such as a waving flag, PhotoCraft can put the new one in flat with no warning. Keep Photoshop for those files.",
+      "**Yes, in the layered poster we tried.** In PhotoCraft’s Mac app, one swap updated both copies and kept the mask and blur. If the picture is bent into a shape, such as a waving flag, PhotoCraft can put the new one in flat with no warning. Keep Photoshop for those files.",
       "See how the features compare",
       "#matrix",
     ],
@@ -344,8 +344,8 @@ const questions: Partial<Record<string, Question[]>> = {
   photoshop: [
     [
       "Can I send a PhotoCraft PSD back to someone using Photoshop?",
-      "**Yes, for the revisions we tried.** Photoshop could still change the glow in a photo and restore an effects group in a second design. If your client needs to replace a photo inside a Smart Object, try that separately before committing to the switch.",
-      "See the before and after",
+      "**Yes, for the revision we tried.** In PhotoCraft’s Mac app, we changed the city name on a poster and saved a PSD. Photoshop could still edit the text. If your client needs to replace a photo inside a Smart Object, try that separately before committing to the switch.",
+      "See the travel poster",
       "/apps/reviews/photocraft/#template-test",
     ],
     [

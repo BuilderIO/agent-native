@@ -35,7 +35,7 @@ export const stackedit: AppGuide = {
   headline: "How does StackEdit feel next to Typora?",
   body: "Typora’s guide shows how formatting replaces Markdown symbols as you type on a single page. StackEdit gives you two. **You write on the left and see the finished page on the right**, and the two scroll together. If you like seeing exactly what you typed, StackEdit makes mistakes easy to spot. If symbols distract you, Typora is calmer.",
   result: "StackEdit opens in a browser tab, ready to type.",
-  snag: "A picture stored beside one Markdown file was missing in all four places where it belonged.",
+  snag: "If you import a Markdown file, pictures stored beside it don’t come with it.",
   comparison: "Features",
   tradeoff:
     "StackEdit lets you write for free in a browser with a preview beside your text. Typora’s guides show how to edit tables directly and keep pictures beside the files in your own folders.",
@@ -49,7 +49,7 @@ export const stackedit: AppGuide = {
   },
   method: [
     [
-      "A script put Markdown files through the version hosted at stackedit.io in December 2026, in an automated browser with no visible window, on a Mac. We don’t know which version number the site was running. The script added words to a heading in each file, exported it as Markdown and imported it again. We repeated three exports by hand in a Chrome window on a Mac, signed out. All three matched the scripted copies byte for byte. We’re checking the files again because our earlier checks left out problems that appeared in Typora too.",
+      "A script put Markdown files through the version hosted at stackedit.io in December 2026, in an automated browser with no visible window, on a Mac. We don’t know which version number the site was running. The script added words to a heading in each file, exported it as Markdown and imported it again. We repeated three exports by hand in a Chrome window on a Mac, signed out. All three matched the scripted copies byte for byte. We’re checking StackEdit’s files again because our earlier checks left out problems that appeared in Typora too, so StackEdit has no count yet. For Typora’s count, we edited 20 public files from open-source projects but left out two, because they’re Chinese and Arabic translations of another one, an introduction to Vue. One of the 18 we counted is only a short footnote sample. In Typora 1.14.18’s free trial on a Mac, we opened each file, changed its first heading, saved it and opened it again. We counted visible faults such as missing or wrong text, tables, links and code. We didn’t count things like differences in fonts, colors or spacing, pictures that weren’t supplied with the file or couldn’t load online, picture settings such as {width=200px}, or website-specific marks such as ::: boxes, which GitHub also shows as plain text. AI models judged our screenshots. We settled how to treat those pictures, settings and marks after the first round, then had other AI models judge the affected file again without seeing the earlier results.",
     ],
     [
       "On December 23 we checked two files again in StackEdit’s reading view in a Chrome window on a Mac, signed out. For the feature table we used StackEdit’s public code, website and issue tracker. We didn’t verify whether the site runs that exact code.",
@@ -75,7 +75,7 @@ export const stackedit: AppGuide = {
       blocks: [
         {
           text: [
-            "**Check the reading view before you share a page.** In one file, a picture of a fish was missing in four places. Some picture settings appeared as text, and the lines of a diagram inside a comment ran together. In another file, all four Mermaid diagrams appeared as code.",
+            "**Check the reading view before you share a page.** StackEdit imports one Markdown file at a time, without the pictures stored beside it. A picture of a fish in one of our files didn’t show for that reason. In another file, all four Mermaid diagrams appeared as code.",
           ],
         },
       ],

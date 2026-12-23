@@ -9,7 +9,7 @@ export const searchDescriptions: Partial<Record<string, string>> = {
   "ableton-live":
     "openDAW suits arranging audio and MIDI in a browser. Helio suits writing melodies. Keep Ableton Live if you build a performance from several takes.",
   acrobat:
-    "PdfCraft suits reading, commenting, combining and filling in PDFs. Keep Acrobat to redact anything sensitive, rewrite text or turn a PDF into a Word file.",
+    "PdfCraft suits reading, commenting, combining and filling in PDFs. Keep Acrobat if you need trusted timestamps. Don’t use PdfCraft for sensitive redactions.",
   "after-effects":
     "EffectCraft suits titles you animate by hand. HyperFrames suits charts made with code and a command line. Keep After Effects if clients revise your AEP files.",
   amplitude:
@@ -104,7 +104,7 @@ export const searchDescriptions: Partial<Record<string, string>> = {
   tinypng:
     "Squoosh suits photos that have to stay on your device. TinyPNG is easier when you have a whole batch of images to shrink.",
   tldraw:
-    "Excalidraw suits quick diagrams with labeled arrows and private live sketching. Keep tldraw for boards with several pages or guests who should only look.",
+    "Start a shared sketch without accounts in Excalidraw. Keep tldraw for boards with several pages, comments and view-only links.",
   todoist:
     "Super Productivity suits people who track their time. Vikunja suits shared projects on your own server. Keep Todoist if you add most tasks from your phone.",
   typora:

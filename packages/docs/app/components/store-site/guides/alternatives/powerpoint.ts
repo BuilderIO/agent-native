@@ -3,12 +3,12 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const powerpointAlternatives: AlternativesGuide = {
   slug: "powerpoint",
-  lead: "Most of us learned to present in PowerPoint, and most of the decks we get sent were made there. So the real question isn’t whether another app can make slides. It’s whether DeckCraft or Open Slide can take over the decks you already have, and whether your colleagues would notice.",
+  lead: "Is your next presentation a new talk or an update to last year’s slides? We compared **DeckCraft** and **Open Slide** with **PowerPoint** to see how much work each would save you.",
   overview:
-    "PowerPoint for Mac and DeckCraft put the slide list on the left, the tools across the top and your notes below. DeckCraft opens and saves PowerPoint’s PPTX files. **Open Slide puts the formatting controls beside the slide in your browser, but you can’t bring an existing PPTX file into it.**",
+    "**DeckCraft opens and saves PPTX files.** Its Mac app puts the tabs, thumbnails and speaker notes where PowerPoint users expect them. Open Slide suits a new talk, especially if you already use Claude Code or Codex.",
   original: {
     intro:
-      "PowerPoint is the presentation app whose file format everyone else has to read, with the deepest set of slide tools of the three.",
+      "PowerPoint is Microsoft’s presentation app for writing, arranging and presenting slides.",
     slides: [
       {
         src: "/store-preview/guides/powerpoint/galaxy-powerpoint.webp",
@@ -45,14 +45,12 @@ export const powerpointAlternatives: AlternativesGuide = {
       intro:
         "You’ve probably used PowerPoint already: slides down the left, a ribbon of buttons on top and your notes underneath. Almost anything you want to do to a slide is in there somewhere. Finding it can mean checking the ribbon, a side panel and the right-click menu.",
       good: [
-        "**It’s a drawing tool as well as a slide tool.** People use PowerPoint for technical diagrams, lab figures and even floor plans, because shapes and arrows are easy to lay out.",
-        "**It can record the talk for you.** You can narrate over your slides, pause between steps and save a video. It can also show live subtitles while you speak.",
-        "**It can do more than show slides.** With macros, one person built a working simulation of a device, buttons and all, that dealers could run without installing anything extra.",
+        "**You can sketch a diagram right on the slide.** One PowerPoint user says they use it to draw business and technical diagrams quickly.",
+        "**You can see the whole talk at once.** Slide Sorter puts the slides in a grid, so it’s easy to spot a section that runs long.",
       ],
       bad: [
-        "**It interrupts you.** Design suggestions pop up while you work, in the free web version and in the desktop app if you subscribe to Microsoft 365. You can switch them off.",
-        "**Copilot’s slides are hit and miss.** One person prefers them to slides made with Claude. Another got bullets out of line and content running off the slide.",
-        "**The free web version runs out at awkward moments.** One person couldn’t crop a video or change a title on the master slide, and had to ask a colleague with the desktop app.",
+        "**Some settings take hunting.** One user describes looking in three or four places for options like the space around text in a table.",
+        "**Check slides made by Copilot.** One user found misaligned bullets and parts of the slide running off the screen.",
       ],
       quotes: [
         {
@@ -80,12 +78,12 @@ export const powerpointAlternatives: AlternativesGuide = {
       ],
       questions: [
         {
-          q: "Can I turn off the design suggestions in PowerPoint?",
-          a: "**Yes, in PowerPoint’s settings.** Look for the option to show design ideas automatically and clear it. If you bought Office once instead of subscribing, the desktop app doesn’t show them at all.",
+          q: "How can I see all my slides at once in PowerPoint for Mac?",
+          a: "**Use Slide Sorter.** It puts the whole deck in a grid so you can check the order without paging through the talk.",
           sources: [
             [
-              "Microsoft on Designer",
-              "https://support.microsoft.com/en-us/powerpoint/create-professional-slide-layouts-with-designer",
+              "Our screenshot of Slide Sorter in PowerPoint for Mac",
+              "/store-preview/guides/powerpoint/sorter-powerpoint.webp",
             ],
           ],
         },
@@ -130,16 +128,14 @@ export const powerpointAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "Open a deck in DeckCraft and you could take it for PowerPoint. The tabs have the same names, thumbnails run down the left and notes sit under the slide. The differences show up in styled charts, missing fonts, printing and the live show.",
+          "The pictures here show DeckCraft for Mac. Get installs the web edition, which can’t use the fonts installed on your computer. That matters if you have to match a company template.",
         good: [
-          "**Your old decks come across in good shape.** Pictures, tables and speaker notes arrive in the right order. A deck built on photos and plain text is the easy case.",
-          "**You can restyle a long deck without visiting every slide.** Replace Fonts swaps a font everywhere, master slides included, and the slide sorter lets you check the result at a glance.",
-          "**It can work without you.** DeckCraft comes with a command-line tool and a connection for AI agents, so a script can turn a folder of decks into PDFs.",
+          "**The controls feel familiar.** In DeckCraft for Mac, click a heading to edit it right on the slide. Your notes sit underneath.",
+          "**It’s easy to rethink the order.** On the Mac, open the slide sorter and drag a slide to its new spot.",
         ],
         bad: [
           "**The show itself is the risky part.** People have reported video that won’t start, a space bar that stops moving the slides on, and private notes visible in a shared screen. Practice on the computer you’ll use.",
-          "**Charts can lose their polish.** The numbers stay right, but custom fills and label styles may not. If you edit a chart, the Excel sheet behind it can be missing from the saved file.",
-          "**It’s an early version, and it says so.** Its makers put it at about 55% ready for real work. Keep your original file until someone has opened your copy in PowerPoint.",
+          "**Check your company template.** If it needs a particular font, install it and use the desktop app.",
         ],
         quotes: [
           {
@@ -148,12 +144,6 @@ export const powerpointAlternatives: AlternativesGuide = {
             source:
               "Hacker News, 2026, comparing DeckCraft with LibreOffice and OnlyOffice",
             url: "https://news.ycombinator.com/item?id=50820435",
-          },
-          {
-            kind: "good",
-            text: "Just get a nice document going -> print -> pdf. Very easy. Works very well for wordcraft and deckcraft.",
-            source: "Hacker News, 2026, on making PDFs",
-            url: "https://news.ycombinator.com/item?id=50052553",
           },
           {
             kind: "bad",
@@ -171,7 +161,7 @@ export const powerpointAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Will my PowerPoint decks look the same in DeckCraft?",
-            a: "**Yes, mostly, if you have the fonts they use.** Without them, DeckCraft picks a stand-in and text can spill out of its box. Look closely at styled charts and math equations.",
+            a: "**Check the fonts first.** The web edition can’t use your computer’s fonts. If a heading no longer fits, try the desktop app with the original font installed.",
             sources: [
               [
                 "A bug report about a lecturer’s slides",
@@ -185,7 +175,7 @@ export const powerpointAlternatives: AlternativesGuide = {
           },
           {
             q: "Will my PowerPoint animations play in DeckCraft?",
-            a: "**It depends on the effect.** The common ones will. DeckCraft plays 64 of PowerPoint’s roughly 190 effects. Click through any slide that builds up in steps before the day.",
+            a: "**It depends on the effect.** DeckCraft’s documentation lists 64 animation effects. Click through any slide that builds up in steps before the day.",
             sources: [
               [
                 "DeckCraft on what’s missing",
@@ -218,55 +208,20 @@ export const powerpointAlternatives: AlternativesGuide = {
     },
     openslide: {
       intro:
-        "Open Slide is a free slide maker where an AI agent writes each slide as code and you refine it in the browser.",
-      slides: [
-        {
-          src: "/store-preview/guides/powerpoint/cover-openslide.webp",
-          alt: "The NASA cover slide open in Open Slide, with page thumbnails on the left and the Format panel on the right.",
-          caption:
-            "Open Slide keeps the pages, the slide and one formatting panel in view.",
-        },
-        {
-          src: "/store-preview/guides/powerpoint/galaxy-openslide.webp",
-          alt: "A galaxy slide with a white title in the Open Slide editor.",
-          caption:
-            "Open Slide shows each slide at full size while you retype or move things on it.",
-        },
-        {
-          src: "/store-preview/guides/powerpoint/edit-openslide.webp",
-          alt: "The galaxy slide in Open Slide with one word of the title selected and its font settings open.",
-          caption:
-            "Open Slide lets you click a word and retype or resize it. Installed from a terminal, it also takes comments for your agent.",
-        },
-        {
-          src: "/store-preview/guides/powerpoint/overview-openslide.webp",
-          alt: "All the slides of the NASA deck in a grid in Open Slide.",
-          caption: "Open Slide’s overview shows the whole deck at once.",
-        },
-        {
-          src: "/store-preview/guides/powerpoint/presenter-openslide.webp",
-          alt: "Open Slide presenter view with the current slide, the next slide, notes and a timer.",
-          caption:
-            "Open Slide’s presenter view puts the next slide, your notes and a timer in front of you.",
-        },
-        {
-          src: "/store-preview/guides/powerpoint/export-openslide.webp",
-          alt: "The download menu in Open Slide with web page, PDF and PowerPoint choices.",
-          caption: "Open Slide exports a web page, a PDF or a PowerPoint file.",
-        },
-      ],
+        "Open Slide is a free browser editor. Its terminal version works with an AI agent that writes slides as code.",
+      slides: [],
       review: {
         intro:
-          "Using Open Slide is closer to briefing a designer than drawing slides. You tell your AI agent what the talk is about, watch the pages appear in your browser, then point at whatever isn’t right. Small fixes you can make by hand.",
+          "The Store edition opens with a sample deck. For the AI agent, install Open Slide from a terminal.",
         good: [
-          "**You point at the problem and say what’s wrong.** Click a heading or drag across an area and leave a note. Your agent works through all the notes in one go.",
-          "**Presenting feels calm.** You see the current slide, the next one, your notes and a running clock.",
+          "**You can ask for several edits at once.** Open Slide’s documentation says that in the terminal version you can pin notes to slides and have your agent work through them together.",
+          "**Keep your notes in view.** Open Slide’s 2.6.0 source code shows how the presenter window displays speaker notes.",
           "**A finished deck can be a web page.** Put it on any web host and send a link, so nobody needs PowerPoint to see it.",
         ],
         bad: [
-          "**You can’t bring in your PowerPoint decks.** You’d have to rebuild them, so it suits your next talk and not your archive.",
-          "**Colleagues get a stiff PowerPoint file.** They can fix a typo, but line breaks are fixed, tables aren’t real tables and animations are gone. Text can also overlap in Google Slides.",
-          "**Check every page yourself.** Your agent can only look at its own slides if it has a browser tool. Without one, text can run past the edge and nobody notices until you present.",
+          "**Keep your old decks handy.** We found no PowerPoint importer in Open Slide’s 2.6.0 source code. We dropped one PowerPoint file on Home and into an open deck. Chrome downloaded an identical copy each time. No slides were added.",
+          "**Leave time for edits after export.** Two users report lost animations, and another says tables are hard to edit.",
+          "**Check every page yourself.** In the terminal version, your agent needs a browser tool to check its slides. Without one, text can run past the edge and nobody notices until you present.",
         ],
         quotes: [
           {
@@ -285,7 +240,7 @@ export const powerpointAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Do I have to pay for AI to use Open Slide?",
-            a: "**It depends on your agent.** Open Slide itself is free. It uses the Claude Code or Codex login you already have, so there’s no separate key to set up. Without an agent you can still edit a deck by hand.",
+            a: "**It depends on your agent.** Open Slide itself is free. The terminal version uses your Claude Code or Codex login, so there’s no separate key to set up. Without an agent you can still edit a deck by hand.",
             sources: [
               [
                 "Open Slide’s documentation",
@@ -295,7 +250,7 @@ export const powerpointAlternatives: AlternativesGuide = {
           },
           {
             q: "Can Open Slide make portrait or 4:3 slides?",
-            a: "**No.** Every slide is widescreen, 1920 by 1080. People have asked for other shapes, and the request is still open.",
+            a: "**No.** Every slide is widescreen, 1920 by 1080. There have been requests for other slide shapes.",
             sources: [
               [
                 "Open Slide issue 404",
@@ -309,7 +264,7 @@ export const powerpointAlternatives: AlternativesGuide = {
           },
           {
             q: "Can I present from Open Slide on a video call?",
-            a: "**Yes, but rehearse the call.** If the shared tab drops out of full screen, the show ends and your presenter window stops controlling the slides.",
+            a: "**Yes, but rehearse the call.** One presenter reports that if the shared tab drops out of full screen, the show ends and your presenter window stops controlling the slides.",
             sources: [
               [
                 "Open Slide issue 661",

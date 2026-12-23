@@ -11,6 +11,7 @@ import { alternativesGuide } from "./guides";
 import { StoreAlternatives } from "./store-alternatives";
 import { alternatives } from "./store-alternatives-data";
 import { StoreBenchmarkMethodology } from "./store-benchmark-methodology";
+import { Ranking } from "./store-benchmark-ranking";
 import { StoreBenchmarks } from "./store-benchmarks";
 import { development } from "./store-development";
 import { guideScore } from "./store-file-results";
@@ -136,14 +137,14 @@ it("counts only the apps with a score at the chosen weights", () => {
     fireEvent.change(view.getByRole("slider", { name: "Compatibility" }), {
       target: { value: "100" },
     });
-  // oracle-change: Four Excel apps and three Markdown apps have no file count, so they’re on hold.
-  expect(text()).toContain("Showing 12 of 60 ranked apps");
+  // oracle-change: VS Code (OSS) has no Features grade, and three video apps and drawDB are on hold now, leaving 56 ranked apps apart from the eleven on hold for file grades.
+  expect(text()).toContain("Showing 12 of 56 ranked apps");
   compatibility();
   const scored = chart(view).length;
   expect(scored).toBeLessThan(12);
-  // oracle-change: The same seven apps.
+  // oracle-change: Changing weights still uses the same 56 ranked apps.
   expect(text()).toContain(
-    `${scored} of 60 apps have a score with these weights.`,
+    `${scored} of 56 apps have a score with these weights.`,
   );
   fireEvent.click(view.getByRole("button", { name: "Coding tools" }));
   expect(chart(view)).toEqual([]);
@@ -176,23 +177,69 @@ it("shows only the grades that count for an app on hold", () => {
     row.testing ? { ...row, feedback: 75 } : row,
   );
   expect(rows.filter((row) => row.testing && row.feedback === 75)).toHaveLength(
-    // oracle-change: MuseScore Studio, four Excel apps and three Markdown apps are waiting for a file count.
-    8,
+    // oracle-change: MuseScore Studio, four Excel apps, StackEdit, Zettlr, three video apps and drawDB are on hold because of their files.
+    11,
   );
   const { testing } = rankApps(rows.map(guideScore));
-  // oracle-change: The same eight apps.
+  // oracle-change: The same eleven apps.
   expect(testing.map(({ app }) => app).sort()).toEqual([
+    "EffectCraft",
+    "FilmCraft",
     "GenOffice Sheets",
     "GridCraft",
+    "Kdenlive",
     "LibreOffice Calc",
-    "MarkText",
     "MuseScore Studio",
     "StackEdit",
     "Univer Sheets",
     "Zettlr",
+    "drawDB",
   ]);
   for (const { values } of testing)
     expect([values[1], values[2], values[4]]).toEqual([null, null, null]);
+});
+
+it("shows a written Not graded file status without changing the overall hold", () => {
+  const rows = benchmarkRows()
+    .filter(({ app }) =>
+      ["GridCraft", "FilmCraft", "MuseScore Studio"].includes(app),
+    )
+    .map((row) => ({
+      ...row,
+      testing: row.app !== "FilmCraft",
+      reasons:
+        row.app === "MuseScore Studio"
+          ? {}
+          : {
+              Compatibility: {
+                status: "Not graded" as const,
+                sentence: "We checked too few files for a grade.",
+              },
+            },
+    }));
+  const view = show(
+    <Ranking rows={rows} notes={[]}>
+      {null}
+    </Ranking>,
+  );
+  const column = view
+    .getAllByRole("columnheader")
+    .findIndex((header) => header.textContent === "Compatibility");
+  const file = (name: string) =>
+    view
+      .getByRole("rowheader", {
+        name: (label) => label.startsWith(name + " Compared with"),
+      })
+      .closest("tr")
+      ?.cells.item(column)?.textContent;
+  expect(file("GridCraft")).toBe("Not graded");
+  expect(file("FilmCraft")).toBe("Not graded");
+  expect(file("MuseScore Studio")).toBe("In progress");
+  expect(ranking(view).find(({ app }) => app === "GridCraft")).toEqual({
+    rank: "—",
+    app: "GridCraft",
+    score: "Waiting for a file grade",
+  });
 });
 
 it("links to every guide, including comparisons outside the ranked sample", () => {
@@ -249,10 +296,14 @@ it("filters the ranking and the chart, and links to the methodology", () => {
     view.getByRole("link", { name: "How we score apps" }).getAttribute("href"),
   ).toBe("/oss-benchmarks/methodology/");
   const all = ranking(view).map(({ app }) => app);
+  // oracle-change: With 16 of 28 features unconfirmed, VS Code (OSS) cannot enter the ranking.
+  expect(all).not.toContain("VS Code (OSS)");
   const seen: string[] = [];
   for (const [tab, includes, excludes] of [
-    ["Coding tools", "VS Code (OSS)", "GridCraft"],
-    ["Office", "GridCraft", "VS Code (OSS)"],
+    // oracle-change: Zed still has a Features grade and appears under Coding tools.
+    ["Coding tools", "Zed", "GridCraft"],
+    // oracle-change: Use the same ranked editor to check that Office excludes coding tools.
+    ["Office", "GridCraft", "Zed"],
     ["Creative", "PhotoCraft", "GridCraft"],
     ["Data, diagrams & web", "DBeaver", "PhotoCraft"],
   ] as const) {
@@ -336,7 +387,8 @@ it("ranks every open source app once, with unfinished scores marked", () => {
   }
   // oracle-change: The note counts missing file grades among ranked apps only.
   const compared = result.ranked.filter((row) => row.compares);
-  const missing = compared.filter((row) => !row.compatibility).length;
+  // oracle-change: A count without a letter isn’t a grade, so its app still counts as missing one.
+  const missing = compared.filter((row) => row.values[1] == null).length;
   expect(text).toContain(
     `${missing} of the ${compared.length} ranked apps that need a file test don't have a grade for it yet. Their scores say “so far” and could change.`,
   );
@@ -346,8 +398,12 @@ it("ranks every open source app once, with unfinished scores marked", () => {
   );
   expect(
     view.getAllByText("Not tested").length +
-      view.getAllByText("Can't test yet").length,
-  ).toBe(missing);
+      view.getAllByText("Can't test yet").length +
+      view.queryAllByText("Not graded").length,
+    // oracle-change: An app on hold can show a count without a letter too.
+  ).toBe(
+    missing + result.testing.filter((row) => row.compatibility?.note).length,
+  );
   const one = rows.filter(({ id }) =>
     ["photocraft", "solidcraft"].includes(id),
   );
@@ -378,16 +434,22 @@ it("shows the age of the SiteJabber reviews beside Gmail’s feedback grade", as
   expect(note.closest("td")?.textContent).toContain("C");
 });
 
-it("opens the study on the landscape and keeps the complete source data accessible", async () => {
+it("shows the Omega Nebula study and keeps the complete source data accessible", async () => {
   const view = await showGuide("photoshop");
-  // oracle-change: Use the mountain image first and keep synthetic fixtures out of the gallery.
-  expect(
-    view.container.querySelector("#psd-summit")?.getAttribute("aria-pressed"),
-  ).toBe("true");
+  // oracle-change: The nebula is the only gallery sample, checked in PhotoCraft's Mac app. Keep synthetic fixtures out.
+  const nebula = view.container.querySelector("#psd-m17");
+  expect(nebula?.getAttribute("aria-pressed")).toBe("true");
+  expect(nebula?.closest("[role=group]")?.hasAttribute("hidden")).toBe(true);
+  expect(view.container.querySelector("#psd-summit")).toBeNull();
+  expect(view.container.textContent).not.toContain("Mountain landscape");
   expect(view.container.querySelector("#psd-blend-and-clipping")).toBeNull();
+  // oracle-change: The guide links only to the Mac app results. The CSV also holds an older web test.
+  expect(
+    view.container.querySelector('a[href$="/psd-import/mac-apps/README.md"]'),
+  ).toBeTruthy();
   expect(
     view.container.querySelector('a[href$="/psd/results.csv"]'),
-  ).toBeTruthy();
+  ).toBeNull();
   // oracle-change: The files were saved again from PhotoCraft's Mac app.
   expect(view.container.textContent).toContain(
     "All 26 files we saved in PhotoCraft reopened in Photoshop",
@@ -420,12 +482,13 @@ it("updates the ranking without inventing scores for apps with no weighted evide
   expect(rows.filter((r) => r.feedback !== null).map((r) => r.app)).toEqual(
     expect.arrayContaining(["Immich", "Brave", "OpenCode"]),
   );
-  // oracle-change: The Excel timings are the first to meet the published standard, so only the apps in them have a speed grade.
+  // oracle-change: The Excel timings and the VS Code and Zed timings meet the published standard, so only the apps in them have a speed grade.
   expect(
     rows.flatMap(({ app, performance }) =>
       performance === null ? [] : [[app, performance.toFixed(1)]],
     ),
   ).toEqual([
+    ["Zed", "89.7"],
     ["GridCraft", "34.3"],
     ["LibreOffice Calc", "75.7"],
   ]);
@@ -464,8 +527,8 @@ it("updates the ranking without inventing scores for apps with no weighted evide
   // oracle-change: The Excel and Markdown file grades are gone, so PdfCraft’s 35 of 35 checks the value.
   expect(value("PdfCraft")).toBeCloseTo(100, 0);
   // oracle-change: With all the weight on a grade it doesn’t have, an app goes last without a rank or a score.
-  // oracle-change: Compositor has a file grade now, so FilmCraft stands in for it.
-  for (const app of ["FigCraft", "FilmCraft", "Brave"])
+  // oracle-change: FilmCraft is on hold now, so VectorCraft stands in for it.
+  for (const app of ["FigCraft", "VectorCraft", "Brave"])
     expect(find(app)).toEqual({ rank: "—", app, score: "No score" });
   // oracle-change: GridCraft is on hold until it has a new file count.
   expect(find("GridCraft")).toEqual({
@@ -484,13 +547,13 @@ it("updates the ranking without inventing scores for apps with no weighted evide
   expect(find("PhotoCraft")?.score).toBe("C73.9");
 });
 
-it("switches FigCraft screenshots, captions and full-size links together", async () => {
-  // oracle-change: The checked Figma guide brings its own pictures. FigCraft’s gallery is the one with three or more.
-  const slides = alternativesGuide("figma")?.apps.figcraft?.slides ?? [];
+it("switches AppFlowy screenshots, captions and full-size links together", async () => {
+  // oracle-change: The Figma guide has no FigCraft gallery now. AppFlowy’s gallery on the Notion guide has three or more pictures.
+  const slides = alternativesGuide("notion")?.apps.appflowy?.slides ?? [];
   const next = slides.at(1);
-  if (!next) throw Error("Missing the second FigCraft screenshot");
+  if (!next) throw Error("Missing the second AppFlowy screenshot");
   expect(slides.length).toBeGreaterThanOrEqual(3);
-  const view = await showGuide("figma");
+  const view = await showGuide("notion");
   const button = view.getByRole("button", { name: next.alt });
   const gallery = button.closest("figure");
   if (!gallery) throw Error("Missing screenshot gallery");

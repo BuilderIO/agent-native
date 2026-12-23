@@ -11,21 +11,21 @@ export const graphviz: AppGuide = {
   edition: "December 2026 · Graphviz Online in a browser",
   choice: "A free, open-source page that arranges a map of connections for you",
   reason:
-    "Graphviz Online is for untangling. **You list what connects to what, and it decides where everything goes.** OmniGraffle costs money because you can take over from there and finish the drawing by hand.",
+    "**List the connections and Graphviz Online arranges them for you.** Choose OmniGraffle if you need to move a label or route a line by hand.",
   verdict: {
     intro:
-      "Graphviz Online helps when you know what connects to what, but not how to draw it. You type the connections, one to a line, and it finds a place for everything. The page is bare, with a text box, a drawing and a short menu. **You can’t drag anything in the drawing**, so you save effort but give up control.",
+      "Type the routes between airports into Graphviz Online and the same list can give you a circle of cities or a network of connecting flights. **You never have to line up the cities.** The tradeoff comes when a line crosses a label and you can’t drag it clear.",
     good: [
       "**One list gives you several pictures.** Type in some airline routes, and one menu turns them into a circle of cities, then a loose network. The circle makes each city’s routes easier to follow, and the network pulls neighbors together.",
       "**Your list can come from somewhere else.** If the names are already in a spreadsheet, you add arrows, quotation marks and a line above and below the list. One researcher has a statistics program write the text.",
-      "**The page’s address holds the whole map.** Copy it, and whoever opens it gets the same map, ready to change, with no account. Leave the Share button alone if the map is private, because it sends everything through two outside services.",
-      "**It’s free, and the engine is a good one.** OmniGraffle uses the same engine for its automatic layout, and buying that app for the Mac costs at least $149.99.",
+      "**A link carries an editable copy.** Anyone with the page address can open the diagram and change their copy without an account. Keep that address private if the diagram is sensitive.",
+      "**Automatic layout is free.** OmniGraffle’s maker says it uses Graphviz for automatic layout too. The Mac app adds tools for finishing the drawing by hand.",
     ],
     bad: [
-      "**A shape or label in the wrong place is hard to move.** Some layouts let you type a position for a shape, but you’ll be guessing at numbers. People have asked to drag things instead, and you still can’t.",
-      "**Flowcharts aren’t its strength.** We drew a plan with 13 steps. You could read it, but some lines took long loops and one ran through a heading. For steps people must follow, try Excalidraw.",
-      "**Nothing is saved for you.** The plain page always opens with its own example, so bookmark your map’s address or keep the text in a file.",
-      "**A very large map may not appear.** A few people have seen that happen. Installing Graphviz on your own computer might not help either, so try part of your list first.",
+      "**You can’t drag a label out of the way.** Graphviz documents a way to pin shapes in some layouts, but you have to type their coordinates.",
+      "**Flowcharts can be hard to follow.** In our flight delay plan, one line crossed a heading and others took long detours.",
+      "**Save a picture before you go offline.** The editor wouldn’t reload without a connection. It offers PNG and SVG, with no PDF option. Keep the DOT text for later edits.",
+      "**Try part of a large map first.** One person reported in 2022 that a large diagram failed in the web editor.",
     ],
   },
   window: {
@@ -61,26 +61,45 @@ export const graphviz: AppGuide = {
     },
   ],
   headline: "How does Graphviz Online feel after OmniGraffle?",
-  body: "Graphviz Online is plain. There’s a dark text box on the left, a drawing on the right and a short menu above it. **“London connects to Rome” is one short line**, written in a small language called DOT. OmniGraffle’s maker describes tools, guides and panels for every detail. We haven’t used it ourselves. In Graphviz Online, colors and fonts take some reading, and there are no buttons to help. Drag the divider to give the map more room, or hide the text altogether.",
+  body: "Graphviz Online has a text box on the left, a drawing on the right and a short menu above it. **Type “London -> Rome” inside a directed DOT graph and the editor draws an arrow between the cities.** To change colors or fonts you edit the text too. Drag the divider to give the map more room, or hide the text altogether.",
   result:
     "Add a city to a Graphviz Online map by typing one line, and it finds a place for it.",
-  snag: "Graphviz Online won’t let you drag shapes or labels. If one label lands badly, you change the text and hope.",
+  snag: "Graphviz Online won’t let you drag a shape or label. Try another layout if a line crosses a heading.",
   comparison: "Features",
   tradeoff:
-    "The two apps overlap in one place, automatic arranging. **Everything you’d do by hand in OmniGraffle is missing from Graphviz Online**: dragging, measuring, layers and several canvases in a file. What you get instead is a free page that opens on any computer.",
+    "**Automatic layout gets you further with a route map than with a floor plan.** Graphviz Online can group connected cities. OmniGraffle’s documentation also shows rulers, layers and several canvases in one file, useful when the exact position of a wall or a door matters.",
   compatibility: {
-    heading: "Can OmniGraffle open what you make in Graphviz Online?",
-    body: "Maybe. **OmniGraffle’s maker says it opens DOT files, though it understands only part of the language.** Our one attempt, without an Omni account, failed, and we can’t say why. Try a small map first, and check any groups, which the maker’s list doesn’t mention. If it works for you, you can arrange a big map here for free and polish it there. You can’t come back the same way, because OmniGraffle doesn’t list DOT among the formats it saves. For everyone else, save a PNG or SVG.",
+    heading: "Can I move a diagram between Graphviz Online and OmniGraffle?",
+    body: "**Keep your DOT file if you want to make changes in Graphviz Online.** OmniGraffle’s Mac guide lists support for part of DOT. Our file didn’t open when we tried without an Omni account. We couldn’t tell why, so try a small diagram first. OmniGraffle doesn’t list DOT as an export format. If someone only needs to see the diagram, send a PNG or SVG.",
     evidence: {
       label: "Which parts of DOT OmniGraffle understands",
       href: "https://support.omnigroup.com/documentation/omnigraffle/mac/7.19/en/opening-and-importing-files-in-omnigraffle/",
     },
   },
   takeaway:
-    "**Use Graphviz Online for maps of connections**, especially when the list already sits in a spreadsheet or a script. It’s free, and it does the part you’d enjoy least. **Stay with OmniGraffle for floor plans, wireframes and any drawing where you care about each line.** For everyday flowcharts, pick something else, such as Excalidraw. The page’s code hasn’t changed since March 2026, but your text opens in any Graphviz tool, so you won’t be stranded.",
+    "**Use Graphviz Online when you already have a list of connections** in a spreadsheet or a script. Keep the DOT text alongside the picture so you can update it. **Stay with OmniGraffle for floor plans, wireframes and diagrams where every line needs to sit in a particular place.**",
   feedback:
-    "Graphviz Online’s user feedback isn’t graded yet. OmniGraffle’s user feedback comes from Hacker News. We haven’t used OmniGraffle ourselves, so what we say about it comes from its own pages and the people who use it. Some other grades are missing too, so Graphviz Online’s overall score says “so far”.",
+    "We used Graphviz Online in a browser. An OmniGraffle trial required an account, so our comparison of its editing tools comes from the maker’s documentation and user reports. Graphviz Online’s user feedback isn’t graded yet. OmniGraffle’s user feedback comes from Hacker News.",
+  method: [
+    [
+      "OmniGraffle sets the standard for its own files, so we didn't measure its A for compatibility.",
+    ],
+  ],
   original: "omnigraffle",
+  notes: {
+    "from-text":
+      "Graphviz Online reads DOT. OmniGraffle opens DOT files but understands only part of the language.",
+    canvases: "OmniGraffle lets you keep several canvases in one file.",
+    "shape-sets": "OmniGraffle has free shape sets made by other people.",
+    png: "Both editors can save a PNG.",
+    pdf: "OmniGraffle can save a PDF. Graphviz Online can’t.",
+    present: "Presenting step by step requires OmniGraffle Pro.",
+    automate:
+      "OmniGraffle’s scripts need Pro. Graphviz Online has no scripts of its own, but a program can write a DOT file.",
+    offline:
+      "Graphviz Online won’t reload without a connection. Graphviz itself, a separate free program, reads the same text.",
+    "open-source": "Graphviz Online uses the BSD license.",
+  },
   stories: [
     {
       kind: "story",
@@ -89,7 +108,7 @@ export const graphviz: AppGuide = {
       blocks: [
         {
           text: [
-            "Yes, and it’s a pleasure to watch. **Change one menu and the same list becomes a circle or a loose network.** Add one setting to the text and it can also spread everything out so nothing overlaps. The circle makes each city’s routes easier to follow, and the network pulls neighbors together.",
+            "Yes. **Choose circo to put the cities in a circle or fdp to group connected cities together.** Both use the same list of routes.",
           ],
         },
         {
@@ -122,7 +141,7 @@ export const graphviz: AppGuide = {
         },
         {
           text: [
-            "**Falls short:** It isn’t a real map. Cities land where the links pull them, not where they are in the world.",
+            "**Falls short:** Seven layouts showed all 51 routes in our example. The patchwork layout drew 18 boxes for the airports and left out every link. Pick another layout if you need to follow a route.",
           ],
         },
       ],
@@ -142,7 +161,7 @@ export const graphviz: AppGuide = {
       blocks: [
         {
           text: [
-            "It can draw one, but this isn’t where it’s happiest. **A dozen steps come out readable, but some lines take long loops and one can run through a heading.** A process people must follow deserves better.",
+            "**Check each path before you share a flowchart.** In our flight delay plan, one line crossed the Operations heading. If readers need to follow a decision from one team to the next, a hand-drawn layout can be clearer.",
           ],
         },
         {
@@ -161,13 +180,6 @@ export const graphviz: AppGuide = {
               width: 1154,
               height: 720,
             },
-            {
-              label: "Excalidraw",
-              src: "/store-preview/guides/graphviz-review/board-excalidraw.webp",
-              alt: "The same late flight plan laid out by hand in Excalidraw, in three colored rows",
-              width: 2880,
-              height: 1800,
-            },
           ],
         },
         {
@@ -177,14 +189,14 @@ export const graphviz: AppGuide = {
         },
         {
           text: [
-            "**Falls short:** You can’t pull one line out of the way, as you can in Excalidraw, or as OmniGraffle’s maker describes.",
+            "**Falls short:** You can’t drag a line away from a heading. Try another layout or change the DOT text.",
           ],
         },
       ],
       credit: [
-        "Sources: ",
+        "OmniGraffle: ",
         {
-          text: "OmniGraffle image courtesy of the Omni Group",
+          text: "Image courtesy of the Omni Group",
           href: "https://www.omnigroup.com/omnigraffle",
         },
         ".",
@@ -197,7 +209,7 @@ export const graphviz: AppGuide = {
       blocks: [
         {
           text: [
-            "Not in any comfortable way. **You can type a position for some layouts, or ask for things to sit side by side**, but you’ll be guessing at numbers. OmniGraffle’s own pages and pictures show rulers, guides, units and scale next to its automatic layout. If you care where each thing sits, that’s the reason to pay for it.",
+            "**You can’t drag shapes into place.** Graphviz’s documentation shows how to pin a shape by typing coordinates in some layouts. OmniGraffle’s own pictures show rulers, guides, units and scale next to its automatic layout.",
           ],
         },
         {
@@ -213,12 +225,12 @@ export const graphviz: AppGuide = {
         },
       ],
       credit: [
-        "Sources: ",
+        "OmniGraffle: ",
         {
-          text: "OmniGraffle image courtesy of the Omni Group",
+          text: "Image courtesy of the Omni Group",
           href: "https://www.omnigroup.com/omnigraffle",
         },
-        ", ",
+        ". Source: ",
         {
           text: "How to pin a position in Graphviz",
           href: "https://graphviz.org/docs/attrs/pin/",
@@ -233,7 +245,7 @@ export const graphviz: AppGuide = {
       blocks: [
         {
           text: [
-            "Yes, without an account. **Your whole map is stored in the page’s address**, so copy the address and whoever opens it gets the same map, ready to change. The Share button makes a shorter link, but it sends your map through two outside services to do that. Skip it for anything private.",
+            "**Copy the page address to give someone an editable copy.** It holds the DOT text and your choice of layout. The code behind Share sends the diagram through two outside services to shorten the link. For sensitive work, keep the text in a file and share it only with the intended readers.",
           ],
         },
         {
@@ -254,7 +266,7 @@ export const graphviz: AppGuide = {
         },
         {
           text: [
-            "**Falls short:** Nothing else is saved. Bookmark the address or keep the text in a file, because the plain page always opens with its own example.",
+            "**Falls short:** The plain home page opens with a sample. Bookmark your diagram or save the DOT text so you can find it again.",
           ],
         },
       ],
@@ -283,7 +295,7 @@ export const graphviz: AppGuide = {
     ],
     [
       "Is DOT hard to learn?",
-      "**The basics take a few minutes**: name two things and put an arrow between them. Styling takes longer. An AI assistant can write a first version for you to edit.",
+      "**Start with two names and an arrow.** Paste digraph { London -> Rome } into Graphviz Online to draw your first connection. Colors and fonts take a little more DOT syntax.",
       "Examples to copy",
       "https://graphviz.org/gallery/",
     ],
@@ -301,22 +313,22 @@ export const graphviz: AppGuide = {
     ],
     [
       "What if my map is huge?",
-      "**Try part of it first.** A few people have seen very large maps fail in the browser version. You can also install Graphviz on your own computer, which reads the same text, but one reply to this report says a map that was too big failed there too.",
-      "One of those reports",
+      "**Try part of it first.** One person reported in 2022 that a large diagram failed in the web editor.",
+      "The report from 2022",
       "https://github.com/dreampuf/GraphvizOnline/issues/30",
     ],
     [
-      "Is Graphviz Online still maintained?",
-      "**The page is quiet, and the engine isn’t.** The page’s code last changed in March 2026. Graphviz itself is a separate project that people still improve every week, but this page carries its own copy, so those changes don’t reach it by themselves.",
-      "Recent changes to Graphviz",
-      "https://gitlab.com/graphviz/graphviz/-/commits/main",
+      "Does Graphviz Online always use the latest Graphviz?",
+      "**The web editor includes its own copy of Graphviz.** A new version of the drawing engine won’t change the site until the editor updates its copy. Check the layout again if you switch between the web editor and an installed version.",
+      "The drawing engine included with Graphviz Online",
+      "https://github.com/dreampuf/GraphvizOnline/blob/master/viz-global.js",
     ],
   ],
   reports: [
     {
       name: "OmniGraffle",
-      love: "**Control and polish.** Owners reach for OmniGraffle when a diagram has to look exactly right, and some still miss it years after leaving the Mac.",
-      miss: "**Sharing with people who don’t have a Mac.** The price, paid upgrades and slow pace of change come up too.",
+      love: "**Control and polish.** One user calls it a favorite for arranging diagrams by hand. Another misses it after leaving the Mac.",
+      miss: "**Sharing with people who don’t have a Mac.**",
       quotes: [
         {
           text: "Legitimately, the only tool that I miss from OSX is OmniGraffle for making diagrams.",
@@ -343,7 +355,7 @@ export const graphviz: AppGuide = {
     {
       name: "Graphviz Online",
       love: "**Quick answers.** Paste in a list and see the picture, without thinking about where anything goes.",
-      miss: "**A friendlier way to edit.** Some people want to drag things into place. A few very large maps have failed to draw.",
+      miss: "**Support for large diagrams.** One person reported in 2022 that a large diagram failed in the web editor.",
       quotes: [
         {
           text: "For those working with DOT I've always found it great to be able to copy-paste it right onto a webpage and see the results.",

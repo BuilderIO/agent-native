@@ -117,8 +117,7 @@ Readest (AGPL-3.0), Meditations by Marcus Aurelius, public-domain work
 https://web.readest.com/
 https://github.com/readest/readest/blob/29ef99a38f244b461dc8e11a14b14b5e37572e8c/apps/readest-app/src-tauri/icons/icon.png
 
-drawDB (AGPL-3.0), upstream example schema
-https://github.com/drawdb-io/drawdb/blob/19e1dc4fb8baf5972f5023f0f3b7f57a1b73d0f9/drawdb.png
+drawDB (AGPL-3.0)
 https://github.com/drawdb-io/drawdb/blob/19e1dc4fb8baf5972f5023f0f3b7f57a1b73d0f9/src/assets/icon-dark.png
 
 Sculta (GPL-3.0-or-later), original flange example in the hosted workbench at https://sculta.org/
@@ -134,7 +133,11 @@ The logo identifies the listed software. No endorsement or trademark license is 
 Agent-Native runs the OpenCode 2.5.1 release, source pinned at
 https://github.com/anomalyco/opencode/tree/d98c6c183c72d0f9aa66108721b2a27c04936df2
 
-Code OSS powered by coder/code-server (MIT). The code brackets icon is original Agent-Native artwork.
+Code OSS powered by coder/code-server (MIT).
+The VS Code (OSS) icon is Microsoft's Visual Studio Code logo, recolored white on black by Agent-Native.
+Source: BuilderIO/agent-native-desktop, apps/web/src/components/launcher/icons/hosted/code-server.svg at 6053c30aea22.
+Microsoft retains the rights to the logo. The MIT license for the source code does not cover the logo.
+https://code.visualstudio.com/brand
 Unofficial local edition; not affiliated with Microsoft Corporation or Coder Technologies, Inc.
 Agent-Native runs the pinned coder/code-server v4.150.0 release with Open VSX extensions.
 
@@ -144,7 +147,7 @@ T3 guest and mod captures use a disposable workspace at base 38bf07b48706.
 Excalidraw shows an original diagram rendered with @excalidraw/excalidraw 0.17.6.
 HyperFrames Studio 0.10.42 shows local video projects.
 OpenCode shows its stock web interface in a disposable profile with no accounts. The conversation is a scripted example imported into an invented project; no model produced it, and the review is that project's real uncommitted git changes.
-Mermaid Live, Graphviz Online, StackEdit and SVG-Edit show editor examples.
+Mermaid Live and the first Graphviz Online picture show examples we made ourselves (our own test pictures, Dec 23, 2026). The second Graphviz Online picture is also our own test picture. Its airports and routes come from Postgres Professional's Airlines demo database (MIT License), https://github.com/postgrespro/demodb. drawDB shows an example schema we made ourselves (our own test picture, Dec 23, 2026). StackEdit and SVG-Edit show editor examples.
 ArtCraft shows a torus in an empty hosted project. FontCraft shows local type samples.
 JS Paint includes an original poster. JSON Crack includes a fruit diagram.
 T3 https://github.com/pingdotgg/t3code
@@ -2117,17 +2120,6 @@ https://docs.syncthing.net/_images/gs5.png
 Ghostty (command palette and background image)
 https://ghostty.org/images/1-2-0/palette-macos.png
 https://ghostty.org/images/1-2-0/background-image.png
-
-Code OSS (code-server 4.151.0, captured for the Agent-Native review)
-https://www.agent-native.com/apps/reviews/code-server/
-First picture: sample based on Agent-Native packages/scheduling/src/core/round-robin.ts (MIT).
-Copyright (c) 2026 Builder.io, Inc.
-https://github.com/BuilderIO/agent-native/blob/main/LICENSE
-Second picture: Express lib/view.js (MIT).
-Copyright (c) 2009-2014 TJ Holowaychuk <tj@vision-media.ca>
-Copyright (c) 2013-2014 Roman Shtylman <shtylman+expressjs@gmail.com>
-Copyright (c) 2014-2015 Douglas Christopher Wilson <doug@somethingdoug.com>
-https://github.com/expressjs/express/blob/master/LICENSE
 
 ComfyUI (workflow tutorials)
 https://mintcdn.com/dripart/Y1vvksJIVhyGxEpl/images/tutorial/gettingstarted/result.png

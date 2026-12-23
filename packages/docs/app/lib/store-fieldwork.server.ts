@@ -232,23 +232,12 @@ const reports: Partial<Record<string, Report>> = {
     },
     trial: {
       summary:
-        "openDAW and Helio **kept both MIDI edits** after we reopened each project. We raised one note a semitone and moved it half a beat later. The other 15 notes kept their pitch and position.",
+        "Helio **kept both MIDI edits** after we reopened the project. We raised one note a semitone and moved it half a beat later. The other 15 notes kept their pitch and position.",
       method:
-        "December 19–22, 2026 · openDAW Studio 0.5.2 kept all 16 velocities at 96 but left tempo and meter out of the region export. Helio 3.18 for Mac exported every velocity at 95. A separate openDAW WAV test added 245 ms of silence after eight seconds of music. We didn’t run Ableton Live.",
-      source: "media/README.md#editing-a-midi-note-in-opendaw-and-helio",
+        "December 22, 2026 · Helio 3.18 for Mac changed all 16 velocities from 96 to 95 on the first export. We didn’t run Ableton Live.",
+      source: "media/README.md#editing-a-midi-note-in-helio",
       runs: [],
       images: [
-        {
-          app: "openDAW",
-          src: "/store-preview/workflows/media-opendaw.webp",
-          caption: "The waveform in openDAW starts one bar into the project.",
-        },
-        {
-          app: "openDAW",
-          src: "/store-preview/workflows/opendaw-midi-reopen.webp",
-          caption:
-            "After reopening, the selected note in openDAW’s lower editor sits halfway between beats three and four of bar three.",
-        },
         {
           app: "Helio",
           src: "/store-preview/workflows/helio-mac-pitch.webp",
@@ -2551,66 +2540,6 @@ const reports: Partial<Record<string, Report>> = {
         },
       ],
     },
-    trial: {
-      timing: { kind: "web-first", apps: ["dbdiagram.io", "drawDB"] },
-      summary:
-        "In the web versions, drawDB **imported the PostgreSQL file sooner in all six pairs**.",
-      method:
-        "December 20, 2026 · Shared M4 Max · Chromium 159. We alternated which editor went first across six pairs. Import included file selection and each editor’s confirmation step. Timers ended after the expected diagram appeared plus two animation frames.",
-      scope:
-        "We ran six pairs in the hosted web editors on the same Mac. Import includes validation and confirmation. We checked the diagram every 10 milliseconds. We didn’t time the installed Store package. Speed isn’t graded, because a grade takes at least three jobs and we timed fewer.",
-      source: "db/README.md#matched-schema-workflows",
-      runs: [
-        {
-          app: "dbdiagram.io",
-          tasks: [
-            {
-              task: "Import a two-table PostgreSQL file",
-              ms: [1319.47, 1653.3, 1393.42, 1300.93, 1354.28, 1301.71],
-            },
-            {
-              task: "Expand the diagram to five tables",
-              ms: [557.56, 554.8, 555.47, 554.55, 555.7, 550.24],
-            },
-            {
-              task: "Paste a DBML schema",
-              ms: [528, 530, 525],
-            },
-          ],
-        },
-        {
-          app: "drawDB",
-          tasks: [
-            {
-              task: "Import a two-table PostgreSQL file",
-              ms: [139.95, 137.79, 139.46, 137.67, 136.71, 131.21],
-            },
-            {
-              task: "Expand the diagram to five tables",
-              ms: [551.91, 568.91, 549.94, 566.44, 558.76, 552.42],
-            },
-            {
-              task: "Import a PostgreSQL schema",
-              ms: [114, 138, 135],
-            },
-          ],
-        },
-      ],
-      images: [
-        {
-          app: "dbdiagram.io",
-          src: "/store-preview/workflows/db-dbdiagram.webp",
-          caption:
-            "In dbdiagram.io, the last line of DBML connects each book to its author.",
-        },
-        {
-          app: "drawDB",
-          src: "/store-preview/workflows/db-drawdb.webp",
-          caption:
-            "The diagram shows VARCHAR(100) and VARCHAR(200). Both became plain VARCHAR in all four SQLite exports.",
-        },
-      ],
-    },
     feedback: [
       {
         name: "dbdiagram.io",
@@ -2730,14 +2659,7 @@ const reports: Partial<Record<string, Report>> = {
           ],
         },
       ],
-      images: [
-        {
-          app: "Syncthing",
-          src: "/store-preview/workflows/files-syncthing.webp",
-          caption:
-            "Syncthing marks the shared Survey records folder as up to date on our local test device.",
-        },
-      ],
+      images: [],
     },
     feedback: [
       {
@@ -3194,7 +3116,7 @@ const reports: Partial<Record<string, Report>> = {
           values: ["verified", "verified"],
           note: "RustyFiles reads and changes Finder tags on your files. It keeps its own list of tag names and colors for the menu and sidebar.",
           sources: [
-            "https://support.apple.com/guide/mac-help/organize-your-files-in-the-finder-mchle9f0a1b2/mac",
+            "https://support.apple.com/guide/mac-help/tag-files-and-folders-mchlp15236/mac",
             "https://github.com/gelenmedya/rustyfiles/blob/e8df0b4388445d16aad6bc0143b88ce3465b6105/macos/Sources/RustyFiles/ContextMenus.swift#L157-L178",
           ],
         },
@@ -3636,12 +3558,13 @@ const reports: Partial<Record<string, Report>> = {
         {
           name: "PDF export",
           id: "pdf-export",
-          values: ["verified", "verified"],
-          note: "Both can produce a PDF for readers who only need the finished report.",
+          values: ["verified", "partial"],
+          note: "In WordCraft, we tried File → Export → PDF. In our test, WordCraft’s Mac app exported a short document to PDF. In the web edition, exporting to PDF did nothing, though saving as .docx worked.",
           sources: [
             "https://support.google.com/a/users/answer/9299931?hl=en",
-            "https://github.com/storytold/wordcraft#readme",
+            "",
           ],
+          tested: [1],
         },
       ],
     },
@@ -4941,7 +4864,7 @@ const reports: Partial<Record<string, Report>> = {
       summary:
         "ComfyUI saved **three 960 × 540 PNGs**. Red turned cyan, green turned magenta and blue turned yellow. Every pixel matched the expected color.",
       method:
-        "December 19, 2026 · M4 Max, macOS 27.2 · We used four built-in nodes in ComfyUI 0.49.0 on CPU to create, invert, resize and save solid colors. This checks pixel accuracy without an image model. We left speed ungraded because Midjourney’s terms prohibit the automated input we use for timing.",
+        "December 19, 2026 · M4 Max, macOS 27.2 · We used four built-in nodes in ComfyUI 0.49.0 on CPU to create, invert, resize and save solid colors. This checks pixel accuracy without an image model. We don't have a paid Midjourney plan, so we couldn't compare their speed.",
       source: "dev/README.md",
       runs: [],
       images: [
@@ -5918,11 +5841,11 @@ const reports: Partial<Record<string, Report>> = {
           name: "Develop camera RAW",
           id: "develop-camera-raw",
           values: ["verified", "verified", "partial", "verified"],
-          note: "PhotoCraft develops most camera RAW files, including DNG, CR2, NEF and ARW. Canon CR3 files open from their embedded preview only, so sensor detail is not available for those.",
+          note: "PhotoCraft’s web edition, which is the one Get installs, opened a Canon CR2 photo, brightened it and saved it as a PSD. Its RAW preview stayed blank, so we couldn’t see the change until we opened the photo in the editor. We tried one photo. The command-line tool in its Mac app developed all ten camera RAW files we tried, including DNG, CR2, CR3, NEF and ARW. It lacked a color profile for one of the cameras.",
           sources: [
             "https://support.apple.com/guide/pixelmator-pro/open-a-document-pix3732b64d7/mac",
             "https://github.com/robbietilton/Compositor#readme",
-            "https://github.com/storytold/photocraft/blob/v0.24.6/docs/gaps.md",
+            "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/visual/camera-raw-web.md",
             "https://github.com/storytold/lightcraft#readme",
           ],
         },
@@ -8115,12 +8038,13 @@ const reports: Partial<Record<string, Report>> = {
         {
           name: "PDF export",
           id: "pdf-export",
-          values: ["verified", "verified"],
-          note: "Either editor can produce a fixed copy once the wording is final.",
+          values: ["verified", "partial"],
+          note: "In WordCraft, we tried File → Export → PDF. In our test, WordCraft’s Mac app exported a short document to PDF. In the web edition, exporting to PDF did nothing, though saving as .docx worked.",
           sources: [
             "https://support.microsoft.com/en-us/word/word-features-comparison-word-for-the-web-vs-desktop",
-            "https://github.com/storytold/wordcraft#readme",
+            "",
           ],
+          tested: [1],
         },
       ],
     },

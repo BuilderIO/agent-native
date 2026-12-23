@@ -26,6 +26,7 @@ import { storeApps } from "../components/store-site/store-content";
 import { dataDate } from "../components/store-site/store-data-date";
 import { developmentMarkdown } from "../components/store-site/store-development";
 import { withoutQuickTasks } from "../components/store-site/store-fieldwork";
+import { psdNote } from "../components/store-site/store-file-fidelity";
 import type { guideScore as scoreGuide } from "../components/store-site/store-file-results";
 import {
   labels,
@@ -258,6 +259,7 @@ export function buildReviewPages(
         ? [fileTableMarkdown(review.compatibility.table)]
         : []),
       `${review.compatibility.body} [${review.compatibility.evidence.label}](${review.compatibility.evidence.href})`,
+      ...(review.compatibility.samples ? [psdNote] : []),
       ...(trials.length ? ["## Performance", review.edition] : []),
       ...trials.flatMap((t) => [
         t.scope,

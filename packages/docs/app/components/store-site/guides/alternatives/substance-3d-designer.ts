@@ -81,7 +81,9 @@ export const substance3dDesignerAlternatives: AlternativesGuide = {
       review: {
         intro:
           "Material Maker is built on the same idea as Designer. You drop in a pattern, connect it to a color or a noise, and watch the result on a model. It’s built with the Godot game engine. One person found it easier and more enjoyable than Designer.",
-        good: [],
+        good: [
+          "**See the pattern on a model as you work.** Material Maker shows the flat image alongside it, so you can spot a repeat that looks odd around a corner.",
+        ],
         bad: [
           "**Painter won’t get your sliders.** Material Maker doesn’t make the SBSAR files Designer hands over, so whoever paints with your material gets finished images.",
           "**Its painting is basic.** You can paint on a model, but a fan says it’s not a full painting app. Plan on a second app for detailed work.",
@@ -131,20 +133,20 @@ export const substance3dDesignerAlternatives: AlternativesGuide = {
     materialcraft: {
       intro:
         "A free app laid out like Designer, with a large library and a lot still being finished.",
-      good: "**It can rebuild a Designer project from its SBS file.** More than half of the shared materials we opened gave usable images. The window is laid out like Designer’s too.",
-      bad: "**Detailed materials can stop with an error.** A bark and a stone floor did, and some wood planks were still running after seven minutes. Colors from a Designer project can also come out pale until you change one export setting.",
+      good: "**Build a tile from simple shapes.** Get installs the web edition. We made the glazed tile below with MaterialCraft’s command-line tool on a Mac.",
+      bad: "**Check fine detail at the size you need.** Dirt 4 gave us an error at 1024 pixels with MaterialCraft’s Mac command-line tool. Try a smaller pattern before committing to a large surface.",
       slides: [
         {
           src: "/store-preview/guides/substance-3d-designer/tile-graph-materialcraft.webp",
           alt: "A glazed green tile in MaterialCraft, with its connected blocks at the top, the tile on a rounded cube and one of its images below",
           caption:
-            "A glazed tile in MaterialCraft 0.5.0, with its connected blocks at the top.",
+            "A glazed tile in MaterialCraft 0.5.0 on Mac, with its connected blocks at the top.",
         },
         {
           src: "/store-preview/guides/substance-3d-designer/tile-render-materialcraft.webp",
           alt: "A glazed green tile material on a preview ball, rendered in MaterialCraft",
           caption:
-            "A glazed tile built from connected blocks in MaterialCraft.",
+            "A glazed tile rendered with MaterialCraft’s command-line tool on a Mac.",
         },
       ],
       review: {
@@ -152,13 +154,12 @@ export const substance3dDesignerAlternatives: AlternativesGuide = {
           "MaterialCraft puts things where Designer users expect them: a library on the left, connected blocks in the middle and the model beside them. It’s only weeks old. You’ll recognize how it works long before you can rely on it.",
         good: [
           "**Your habits carry over.** Its documentation describes the same way of working: search for a block with the space bar, connect it, and adjust it in a panel on the right.",
-          "**Most of its library works.** At a common texture size, 163 of its 180 ready-made patterns, noises and materials worked for us.",
+          "**Most of its library works.** With the Mac command-line tool, 163 of 180 patterns, noises and materials worked at 1024 pixels.",
           "**An AI agent can build a material for you.** The makers say an agent can use every command in the app, so you can describe a surface and then change the blocks yourself.",
         ],
         bad: [
-          "**Bought SBS files are still hit and miss.** In version 0.5, one owner’s test material worked at 512 pixels, though too bright, and failed at 1024.",
-          "**Some ready-made noises break at larger sizes.** Dirt 4, for example, shows an error above 512 pixels, and most game textures are larger than that.",
-          "**Its future shape isn’t settled.** The makers have already replaced the whole library once. The materials pictured on its project page came from the old one.",
+          "**Some ready-made noises break at larger sizes.** A pattern that looks right in a small preview can fail when you increase the resolution.",
+          "**The project page shows an earlier library.** Check the current list before counting on a particular material.",
         ],
         quotes: [
           {
@@ -171,7 +172,7 @@ export const substance3dDesignerAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Is a bright pink block in MaterialCraft my mistake?",
-            a: "**No, it means the block failed.** Some noises hit a built-in limit. Dirt 4 works at 512 pixels and fails at 1024, so try a smaller size or a different noise.",
+            a: "**No, it means the block failed.** Some noises hit a built-in limit. One user reported that Dirt 4 worked at 512 pixels and failed at 1024. Try a smaller size or a different noise.",
             sources: [
               [
                 "MaterialCraft issue 409",
@@ -212,7 +213,7 @@ export const substance3dDesignerAlternatives: AlternativesGuide = {
   ],
   compatibility: {
     heading: "Can I bring my Designer projects?",
-    body: "**Open a copy, and trust your eyes more than the file name.** A material can open and still look different. MaterialCraft gave us usable images from five of the eight shared SBS projects we tried. Two stopped with an error and one didn’t finish. Its makers don’t promise that a project survives the trip there and back, so don’t delete the original. Material Maker doesn’t list SBS projects among the files it opens, so you’d rebuild them.\n\nA published SBSAR is different. It holds the sliders, not the steps, so ask for the SBS project if you need to change how a material was built.",
+    body: "**Keep the original SBS project and its resources folder together.** MaterialCraft lists SBS import. Try a copy before you give up Designer. Material Maker doesn’t list SBS projects among the files it opens, so you’d rebuild them.\n\nA published SBSAR is different. It holds the sliders, not the steps, so ask for the SBS project if you need to change how a material was built.",
     evidence: {
       label: "Adobe on SBSAR files",
       href: "https://experienceleague.adobe.com/en/docs/substance-3d-designer/using/substance-graphs/publishing-substance-3d-asset-files-sbsar",

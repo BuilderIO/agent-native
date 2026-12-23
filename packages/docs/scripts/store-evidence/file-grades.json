@@ -1,4 +1,35 @@
 {
+  "after-effects": {
+    "label": "Projects that opened correctly",
+    "total": 20,
+    "passed": {},
+    "counts": {
+      "EffectCraft": "0 of 20 projects opened correctly. We made the projects ourselves."
+    }
+  },
+  "audition": {
+    "label": "Edited recordings that opened correctly in Audition",
+    "total": 20,
+    "note": "Graded on 20 five-second recordings from one published collection. They don’t show how longer or multitrack projects open.",
+    "passed": {
+      "Audacity": 20,
+      "SoundCraft": 20
+    },
+    "notes": {
+      "Audacity": "Audacity’s copies had very faint noise added outside the part we edited, too small to see in Audition’s normal view.",
+      "SoundCraft": "SoundCraft saves 16-bit recordings as 24-bit files, so the copies are larger."
+    }
+  },
+  "typora": {
+    "label": "Markdown files that passed",
+    "total": 18,
+    "passed": {},
+    "counts": {
+      "MarkText": "8 of 18 Markdown files from open-source projects passed. An app needs 20 different files for a letter, so we show only the count. Typora itself got 7 of these 18 right.",
+      "Zettlr": "3 of 18 Markdown files from open-source projects passed. An app needs 20 different files for a letter, so we show only the count. Typora itself got 7 of these 18 right.",
+      "Typora": "7 of 18 Markdown files from open-source projects displayed correctly in its free trial on a Mac and kept our heading edit. We didn’t give Typora a letter because this test is for the apps you’d switch to."
+    }
+  },
   "premiere-pro": {
     "label": "Projects from other editors",
     "total": 7,
@@ -24,6 +55,65 @@
     "total": 35,
     "passed": {
       "PdfCraft": 35
+    },
+    "note": "Graded on 35 documents published by other people. Eight were already PDFs, and we saved the other 27 as PDFs from their published presentations."
+  },
+  "tldraw": {
+    "label": "Boards that stayed editable",
+    "total": 20,
+    "passed": {
+      "Excalidraw": 0
+    },
+    "instead": {
+      "Excalidraw": "Can’t open tldraw files"
+    }
+  },
+  "powerpoint": {
+    "label": "PowerPoint files",
+    "total": 1,
+    "passed": {
+      "Open Slide": 0
+    },
+    "instead": {
+      "Open Slide": "No way to open PowerPoint files"
+    }
+  },
+  "pitch": {
+    "label": "PowerPoint files",
+    "total": 1,
+    "passed": {
+      "Open Slide": 0
+    },
+    "instead": {
+      "Open Slide": "No way to open PowerPoint files"
+    }
+  },
+  "substance-3d-painter": {
+    "label": "Substance 3D Painter projects (.spp)",
+    "total": 1,
+    "passed": {
+      "Material Maker": 0
+    },
+    "instead": {
+      "Material Maker": "Can’t open Substance 3D Painter projects"
+    }
+  },
+  "substance-3d-designer": {
+    "label": "Substance 3D Designer projects (.sbs)",
+    "total": 1,
+    "passed": {
+      "Material Maker": 0
+    },
+    "instead": {
+      "Material Maker": "Can’t open Substance 3D Designer projects"
+    }
+  },
+  "google-sheets": {
+    "label": "Spreadsheets that kept the edit and looked right back in Google Sheets",
+    "total": 20,
+    "passed": {},
+    "counts": {
+      "GridCraft": "13 of 20 spreadsheets came through an edit in the web version with everything in place. In the other seven, GridCraft showed the words “Axis Title” on a chart but didn’t save them into the file. We made the spreadsheets ourselves."
     }
   }
 }

@@ -16,16 +16,4 @@ export const graphvizHighlights: ReviewQuote[] = [
     source: "Hacker News, 2021",
     url: "https://news.ycombinator.com/item?id=26111454",
   },
-  {
-    kind: "bad",
-    text: "I really wish Graphviz had some smarter automatic layout algorithms.",
-    source: "Hacker News, 2021",
-    url: "https://news.ycombinator.com/item?id=28197158",
-  },
-  {
-    kind: "bad",
-    text: "I have been using graphviz/dot but it's just so damn frustrating.",
-    source: "Hacker News, 2024",
-    url: "https://news.ycombinator.com/item?id=41447112",
-  },
 ];

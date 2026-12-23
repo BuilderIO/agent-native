@@ -67,7 +67,7 @@ export const univer: AppGuide = {
       blocks: [
         {
           text: [
-            "Univer Sheets includes a formula engine. Check Univer’s list of supported formulas for the ones your workbook needs.",
+            "A script typed nine formulas into a made-up list of 24 sales, including XLOOKUP and FILTER. **Every answer was right.** On a sample furniture quote, it changed six chairs to eight and the total updated. Check Univer’s list of supported formulas for the others your workbook needs.",
           ],
         },
       ],
@@ -117,7 +117,13 @@ export const univer: AppGuide = {
     "We leave bug reports out of the user feedback grade for every app.",
   method: [
     [
-      "We checked Univer’s feature list, prices and documentation for the open-source edition and the paid tools. The Quick pivot details come from the mod’s notes, the phone problem from a public bug report and the way our Store version saves from its listing. Univer’s maker says the free edition can’t import or export Excel files, but we haven’t confirmed that in the app. We took down its earlier file count, so it has no overall score until a new one is in.",
+      "Excel sets the standard for its own files, so we didn't measure its A for compatibility.",
+    ],
+    [
+      "We couldn’t verify a full year of dated releases for Excel, so we removed its Development grade.",
+    ],
+    [
+      "We checked Univer’s feature list, prices and documentation for the open-source edition and the paid tools. The Quick pivot details come from the mod’s notes, the phone problem from a public bug report and the way our Store version saves from its listing. A script used the free version of Univer Sheets, 1.6.3, in a browser. On a made-up list of 24 sales, it typed nine formulas, sorted the list and deleted filtered rows. It opened a comment and typed a draft, but didn’t post it. It also changed one number in a sample quote on a web page we made. We didn’t test the paid version, large sheets or the version in our Store. Univer’s maker says the free edition can’t import or export Excel files, but we haven’t confirmed that in the app. We took down its earlier file count, so it has no overall score until a new one is in.",
     ],
     [
       "Univer Sheets’ features grade went from a D to a C because we now give half a point for features its maker sells in the paid commercial version. The free version didn’t change.",
@@ -138,9 +144,10 @@ export const univer: AppGuide = {
       "Univer Sheets has charts only in its commercial version.",
     "opens-and-saves-excel-files":
       "Univer lists Excel import and export as paid features.",
-    "sorting-and-filtering": "Both apps include sorting and filters.",
+    "sorting-and-filtering":
+      "Both apps include sorting and filters. In Univer Sheets, sorting a list of 24 sales kept each row together, and deleting filtered rows left the hidden ones alone.",
     "cell-formulas":
-      "Univer Sheets includes a formula engine. Check its list of supported functions before moving a workbook.",
+      "Nine formulas we tried in Univer Sheets gave the right answers. Check its list of supported functions before moving a workbook.",
   },
   questions: [
     [

@@ -12,7 +12,7 @@ import {
 
 type MailPage = Parameters<typeof assertMailConnected>[0];
 type MailLocator = ReturnType<MailPage["locator"]>;
-type MailState = "connected" | "disconnected" | "unreadable";
+type MailState = "connected" | "disconnected" | "unreadable" | "closed";
 
 function mailPage(state: MailState) {
   let waits = 0;
@@ -26,6 +26,7 @@ function mailPage(state: MailState) {
     },
     async waitFor() {
       waits++;
+      if (state === "closed") throw new Error("Target page closed");
       if (state === "unreadable") {
         const error = new Error("wait timed out");
         error.name = "TimeoutError";
@@ -82,6 +83,35 @@ await test("the runner stops disconnected inbox reads and clicks before using a 
     assert.equal(page.waits(), 1);
     assert.equal(page.clicks(), 0);
   }
+});
+
+await test("optional Mail rows distinguish a disconnected mailbox from an absent target", async () => {
+  const conditionalRuntime = {
+    ...runtime,
+    target: { app: "mail-2", write: "app-state" },
+  };
+  const run = (page: ReturnType<typeof mailPage>, ifVisible: string) =>
+    runStep(
+      page as unknown as Page,
+      { ifVisible, then: [{ click: "Inbox" }] },
+      conditionalRuntime,
+    );
+  const row = '[data-mail-row-index="0"]';
+  for (const condition of [row, "text=QA conversation 1"]) {
+    const page = mailPage("disconnected");
+    await assert.rejects(
+      run(page, condition),
+      /QA precondition: Mail-2 shows "Gmail is not connected"/,
+    );
+    assert.equal(page.clicks(), 0);
+  }
+  for (const state of ["unreadable", "connected"] as const) {
+    const page = mailPage(state);
+    await run(page, row);
+    assert.equal(page.clicks(), state === "connected" ? 1 : 0);
+    assert.equal(page.waits(), 1);
+  }
+  await assert.rejects(run(mailPage("closed"), row), /Target page closed/);
 });
 
 await test("the runner clicks a visible row once for a connected mailbox", async () => {
@@ -166,6 +196,10 @@ await test("checks mandatory conversations and row values but allows an explicit
   );
   assert.equal(mailContentTarget({ expectValue: row }, "mail-2"), row);
   assert.equal(mailContentTarget({ expectAttr: row }, "mail-2"), row);
+  assert.equal(
+    mailContentTarget({ ifVisible: "text=Connect Gmail" }, "mail-2"),
+    null,
+  );
   assert.equal(
     mailContentTarget(
       { expectVisible: row + ", text=Gmail is not connected" },

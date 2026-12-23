@@ -4,6 +4,7 @@ import type { GradeValue, ProductGrades } from "./store-scoring";
 export type GradeReason = {
   status:
     | "Not tested"
+    | "Not graded"
     | "Can't test yet"
     | "Doesn't apply"
     | "Too few reports"
@@ -34,6 +35,8 @@ export function missingReason(
 ): GradeReason | undefined {
   if (cell.value != null) return;
   if (grade === "User feedback" && cell.gap === "split") return;
+  // The table already shows this count in the open, so it isn’t repeated here.
+  if (grade === "Compatibility" && cell.note) return { status: "Not graded" };
   if (reasons[grade]) return reasons[grade];
   if (cell.gone) return { status: "No longer available" };
   if (cell.applies === false) return { status: "Doesn't apply" };

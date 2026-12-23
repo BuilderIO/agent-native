@@ -537,8 +537,15 @@ function OverallPanel({
   const reason = pending && (
     <p className={line}>{pendingText(pending, product.name)}</p>
   );
-  if (overall === null)
-    return reason ?? <p className={line}>{about(copy.gone, product)}</p>;
+  if (overall === null) {
+    // The same sentence as under the table, so the two can’t disagree.
+    const explanation = product.overallReason?.sentence?.replaceAll("'", "’");
+    return explanation ? (
+      <p className={line}>{explanation}</p>
+    ) : (
+      (reason ?? <p className={line}>{about(copy.gone, product)}</p>)
+    );
+  }
   const counted = grades.filter(({ label }) => weightOf[label] !== undefined);
   const weights = counted.map(({ label, value }) =>
     value === null ? 0 : (weightOf[label] ?? 0),
@@ -645,11 +652,13 @@ export function gradePanels({
                   .replace("{{passed}}", String(compatibility.passed))
                   .replace("{{total}}", String(compatibility.total)),
                 tested && copy.tested.replace("{{format}}", tested),
-                compatibility.note,
+                compatibility.detail,
               ]
                 .filter(Boolean)
                 .join(" ")
             : (files?.standard ??
+              compatibility?.note ??
+              files?.note ??
               about(product.id ? copy.noFiles : copy.reference, product))}
       </p>
     ),

@@ -3,16 +3,16 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const pixelmatorAlternatives: AlternativesGuide = {
   slug: "pixelmator",
-  lead: "Pixelmator Pro is a Mac photo editor you can still buy once, instead of paying every month. But its newest tools come with a monthly subscription of their own. Compositor keeps things simple and Mac-only for free, and PhotoCraft feels much closer to Photoshop itself. **What would you give up by moving to one of them?**",
+  lead: "You can buy Pixelmator Pro for Mac outright or get it with Apple Creator Studio. Can **Compositor** or **PhotoCraft** take over for free and keep your work editable?",
   overview:
-    "If the Pixelmator Pro you own still does the job, you don't need to go anywhere. Look at Compositor for posters, covers and touch-ups on a recent Mac. Look at PhotoCraft if you trade Photoshop files or also work on Windows or Linux. **Neither one opens Pixelmator Pro's own files**, so keep a PSD copy of anything you may want to edit later.",
+    "**Keep your original Pixelmator Pro files.** Neither free editor lists PXD support. If you already have a Photoshop copy, open it in the free app and check the type and colors before you switch. Try Compositor for posters on a recent Mac or PhotoCraft if you also work on Windows or Linux.",
   original: {
     intro:
-      "Pixelmator Pro is Apple's photo and graphics editor for the Mac, and you can still buy it without a subscription.",
+      "Apple sells Pixelmator Pro for Mac on its own and also includes it in Apple Creator Studio.",
     unique:
-      "Photo editing, vector drawing, ready-made templates and light video work all live in one Mac app. **Few editors at this price cover so much.**",
-    good: "Apple's guide covers tools for cutting out a background, enlarging a small photo and removing an object, though a large object still needed cleanup when we tried it in the subscription version. **One person happily moved to it from Photoshop and Illustrator.**",
-    bad: "**Paying once no longer gets you everything.** The $49.99 Mac app is separate from the one in Apple Creator Studio, which costs $12.99 a month or $129 a year. Warp, the newest AI image tools and the iPad app come only with the subscription. One person also wishes its column of small icons had more labels.",
+      "**You can start a poster from a template.** In the subscription app we could select a title and see the font, size and spacing beside the poster.",
+    good: "The subscription app kept most of the fine feathers when we cut out an owl. Removing a bus left a second pile of rocks. **You can still buy the Mac app outright.**",
+    bad: "**The tools sit behind small icons without labels.** The $49.99 Mac app is separate from the one in Apple Creator Studio, which costs $12.99 a month or $129 a year. Apple Creator Studio includes the Warp tool.",
     slides: [
       {
         src: "/store-preview/guides/pixelmator/layers-pixelmator-5.webp",
@@ -50,22 +50,22 @@ export const pixelmatorAlternatives: AlternativesGuide = {
         src: "/store-preview/guides/pixelmator/templates-pixelmator.webp",
         alt: "The template browser in Pixelmator Pro with posters and social media posts",
         caption:
-          "Pixelmator Pro starts you off with posters, social posts and product mockups. **Neither free app has a gallery like this.** Picture: Apple.",
+          "Pixelmator Pro's template browser includes posters and social posts.",
         source:
           "https://apps.apple.com/us/app/pixelmator-pro/id1289583905?mt=12",
       },
     ],
     review: {
       intro:
-        "Pixelmator Pro looks like it came with your Mac. You pick a tool from a strip of icons and its settings open beside the picture.",
+        "Pixelmator Pro looks like it came with your Mac. You pick a tool from a strip of icons and its settings open beside the picture. That leaves the rest of the window for your work.",
       good: [
-        "**It has tools for the fiddly jobs.** On our photo of an owl, Remove Background in the subscription version kept most of the fine feathers. The subscription version also came closest of the three apps at removing a bus from a photo, though the result still needed cleanup. Apple's guide covers enlarging a small photo too.",
-        "**One app covers a lot.** Apple lists photo fixes, logo drawing, poster templates and short clips, all in the same program.",
-        "**You can still pay once.** The $49.99 Mac app has no monthly fee.",
+        "**It has tools for the fiddly jobs.** On our photo of an owl, Remove Background in the subscription version kept most of the fine feathers. The subscription version also came closest of the three apps at removing a bus from a photo, though the result still needed cleanup. In the subscription version, Super Resolution made a small photo three times as wide and tall, with crisper branches but smoother rock.",
+        "**You can start with a template.** The browser includes designs for posters and social posts.",
+        "**You can still pay once.** The $49.99 Mac app has no monthly fee, so you can keep editing without a subscription.",
       ],
       bad: [
-        "**The newest tools cost extra.** Warp, Generate Fill and the iPad app come only with Apple Creator Studio, at $12.99 a month or $129 a year.",
-        "**Tools can be hard to find.** They sit in a column of small icons, and one person wishes they had more labels.",
+        "**The version we tested has a recurring fee.** Apple Creator Studio includes the Warp tool. The plan costs $12.99 a month or $129 a year.",
+        "**Tools can be hard to find.** The icons have no labels, so you may have to hunt for a tool you rarely use.",
         "**It stays with Apple.** There's no Windows version, so a shared project can leave a coworker out.",
       ],
       quotes: [
@@ -86,7 +86,7 @@ export const pixelmatorAlternatives: AlternativesGuide = {
       questions: [
         {
           q: "Is the $49.99 Pixelmator Pro still getting updates?",
-          a: "**Yes, though less often than the subscription version.** The one-time app reached version 3.8 in April 2026. The subscription app has had three more updates since then.",
+          a: "**Yes.** Apple released version 3.8 of the one-time Mac app in April 2026. The subscription app reached version 5.0 in November.",
           sources: [
             [
               "Pixelmator Pro on the Mac App Store",
@@ -99,26 +99,12 @@ export const pixelmatorAlternatives: AlternativesGuide = {
           ],
         },
         {
-          q: "What happens to my projects if I cancel the subscription?",
-          a: "**You keep your files.** The subscription app stops working when the paid period ends. Apple says you can pick your projects up again if you resubscribe or buy the one-time Mac app. It doesn't say what happens to features the one-time version lacks, so export copies before you cancel.",
+          q: "Can Pixelmator Pro open a layered Photoshop file?",
+          a: "**It opened our seven-layer poster.** In the subscription app, we could select the title, mask and Curves adjustment separately. We didn’t edit the poster or save a copy to try in Photoshop.",
           sources: [
             [
-              "Apple on the two versions",
-              "https://support.apple.com/en-us/125029",
-            ],
-          ],
-        },
-        {
-          q: "Can Pixelmator Pro open and save Photoshop files?",
-          a: "**Yes, with layers.** The subscription version opened a layered Photoshop poster with its text, mask and color curve as separate layers. Apple doesn't say whether text stays editable in the PSD it saves, so check a copy before you send one to someone.",
-          sources: [
-            [
-              "Pixelmator Pro on the Mac App Store",
-              "https://apps.apple.com/us/app/pixelmator-pro/id1289583905?mt=12",
-            ],
-            [
-              "Apple’s list of supported formats",
-              "https://support.apple.com/guide/pixelmator-pro/supported-media-formats-a7veyq8q24zq/mac",
+              "Our poster in Pixelmator Pro",
+              "https://www.agent-native.com/store-preview/guides/pixelmator/layers-pixelmator-5.webp",
             ],
           ],
         },
@@ -144,13 +130,13 @@ export const pixelmatorAlternatives: AlternativesGuide = {
           src: "/store-preview/samples/riviera-compositor.webp",
           alt: "A Riviera travel poster in Compositor with five layers",
           caption:
-            "A layered poster in Compositor. You can move the sun without touching the hills.",
+            "The sun and hills have separate layers in Compositor’s Riviera poster.",
         },
         {
           src: "/store-preview/samples/compositor-portrait.webp",
           alt: "A dark studio portrait in Compositor with Levels and Curves above the photo in the layer list",
           caption:
-            "Levels and Curves sit above the photo in Compositor, so you can change your mind later. Picture: Compositor.",
+            "Levels and Curves sit above the portrait in Compositor. Image from Compositor.",
           source: "https://github.com/robbietilton/Compositor#readme",
           width: 2000,
           height: 1191,
@@ -161,13 +147,13 @@ export const pixelmatorAlternatives: AlternativesGuide = {
           "Compositor gives you a big canvas, a short column of tools and a layer list. If you liked Pixelmator Pro because it left you alone with the picture, start here.",
         good: [
           "**There's little to learn.** The options above the canvas change with the tool, so you aren't digging through panels.",
-          "**You can bend a layer for free.** Its maker includes Warp, while Pixelmator Pro keeps it for subscribers.",
+          "**You can bend a layer for free.** Compositor’s guide lists Warp.",
           "**RAW photos have their own controls.** Its maker says you can adjust light and color before the photo goes into your design.",
         ],
         bad: [
           "**It needs a recent Mac.** Compositor runs only on Apple silicon with macOS 26 or later.",
           "**Photoshop files need checking.** In our tests, a word lost its last letter until we widened its text box, and a photo of a nebula turned yellow.",
-          "**Logo work is limited.** You get rectangles, ellipses and lines, but no pen tool for drawing your own shapes.",
+          "**Logo work is limited.** Compositor’s guide lists rectangles, ellipses and lines, but no pen tool for drawing your own shapes.",
         ],
         quotes: [
           {
@@ -229,46 +215,38 @@ export const pixelmatorAlternatives: AlternativesGuide = {
       intro:
         "PhotoCraft is a free editor for Mac, Windows and Linux, laid out so a Photoshop user can sit down and start.",
       unique:
-        "PhotoCraft **opens and saves layered Photoshop files** with their text and most adjustments still editable. That makes it the better choice when files go back and forth with other people.",
-      good: "Its documentation covers some professional jobs that Pixelmator Pro handles less directly, such as editing in CMYK for print and running recorded steps over a folder of images. **It also lists a pen tool for logos and a version for older Intel Macs.**",
-      bad: "**Its makers call it early alpha, so save often and keep copies.** In our test, its one-click cutout left most of the background attached. There's also no AI enlarging. If you never learned Photoshop, all those panels can feel like more than you asked for.",
+        "In **PhotoCraft’s Mac app**, we changed the city name on a poster and saved a PSD. The text was still editable in Photoshop.",
+      good: "PhotoCraft’s documentation describes how to edit in CMYK for print and run recorded steps over a folder of images. **It also lists a pen tool for logos and a version for older Intel Macs.**",
+      bad: "**Its makers call it early alpha, so save often and keep copies.** In the Mac app, one click left much of the background around an owl. There's also no AI enlarging. If you never learned Photoshop, all those panels can feel like more than you asked for.",
       slides: [
         {
-          src: "/store-preview/samples/lake-photocraft.webp",
-          alt: "The same alpine lake photo open in PhotoCraft with color, properties and layers panels",
+          src: "/store-preview/guides/photocraft/photocraft-color-off.webp",
+          alt: "The Bug Nebula in turquoise in PhotoCraft, with adjustment settings and a long list of layers on the right",
           caption:
-            "The same photo in PhotoCraft. More panels stay open, which is familiar from Photoshop and busier than Pixelmator Pro.",
-          width: 1560,
-          height: 1020,
-        },
-        {
-          src: "/store-preview/samples/riviera-editor.webp",
-          alt: "The Riviera poster in PhotoCraft with its layers listed",
-          caption:
-            "The poster in PhotoCraft, with every layer named and separate.",
+            "A layered photo of the Bug Nebula in PhotoCraft’s Mac app. The settings for the selected layer sit above the list.",
           width: 2000,
-          height: 1660,
+          height: 1250,
         },
         {
-          src: "/store-preview/samples/curves-photocraft.webp",
-          alt: "A sunset over the sea in PhotoCraft with the Curves graph open",
+          src: "/store-preview/guides/photocraft/photocraft-cutout-box.webp",
+          alt: "The owl in PhotoCraft after drawing a box around it, with background left behind the head and between the ears",
           caption:
-            "Curves gets a tall graph in PhotoCraft, though it leaves less room for the layer list.",
-          width: 1560,
-          height: 1020,
+            "We drew a box around the owl in PhotoCraft’s Mac app. Some background stayed behind its head and between its ear tufts.",
+          width: 2000,
+          height: 1250,
         },
       ],
       review: {
         intro:
-          "PhotoCraft looks and works a lot like Photoshop, with tools on the left and panels on the right. It asks more of you than Pixelmator Pro and gives you more to work with.",
+          "PhotoCraft looks and works a lot like Photoshop, with tools on the left and panels on the right. We tested the Mac app. Get installs the web edition, also version 0.24.6.",
         good: [
-          "**Photoshop files stay editable.** Text and most adjustments survive when you open a PSD and save it again.",
+          "**You can send editable type back to Photoshop.** We changed a city name in PhotoCraft’s Mac app. Photoshop could still edit the text in the saved PSD.",
           "**It does more for print and repeat work.** Its documentation covers editing in CMYK, and recording a set of steps to run over a folder. Some Photoshop actions won't load fully.",
           "**It runs almost anywhere.** There are versions for Windows, Linux and both Intel and Apple silicon Macs.",
         ],
         bad: [
           "**It's early software.** Its makers call it early alpha, so save often and keep a copy of anything important.",
-          "**Cutouts need cleanup.** In our test on a photo of an owl, one click left most of the background attached. Drawing a box around the owl still left some behind its head and between its ear tufts.",
+          "**Cutouts need cleanup.** In PhotoCraft’s Mac app, one click left much of the background around an owl. Drawing a box around the owl still left some behind its head and between its ear tufts.",
           "**It can feel crowded.** If you never learned Photoshop, all those panels are a lot to take in.",
         ],
         quotes: [
@@ -291,25 +269,25 @@ export const pixelmatorAlternatives: AlternativesGuide = {
             ],
           },
           {
-            q: "Can PhotoCraft enlarge a small photo the way Pixelmator Pro does?",
-            a: "**No.** You can resize a photo, but there's no AI tool that adds detail like Super Resolution in Pixelmator Pro.",
+            q: "Can PhotoCraft enlarge a small photo with AI?",
+            a: "**No.** You can resize a photo, but there's no AI tool that adds detail.",
             sources: [
               [
                 "PhotoCraft’s list of gaps",
                 "https://github.com/storytold/photocraft/blob/e843793ed899253194a5a771b2064d0d8d70d59e/docs/gaps.md",
               ],
-              [
-                "Apple on enlarging photos",
-                "https://support.apple.com/guide/pixelmator-pro/automatically-increase-image-resolution-pix1d6f0eac3/mac",
-              ],
             ],
           },
           {
             q: "Can PhotoCraft open RAW photos from my camera?",
-            a: "**Likely, yes, but try a file from your camera first.** PhotoCraft’s Mac command-line tool developed every RAW sample we tried, including Canon CR3, though it lacked a color profile for one camera.",
+            a: "**Partly.** PhotoCraft’s web edition, which is the one Get installs, opened a Canon CR2 photo, brightened it and saved it as a PSD. The RAW preview stayed blank, so we couldn’t see the change until we opened the photo in the editor. We tried one photo, so test one from your camera first. The command-line tool inside PhotoCraft’s Mac app developed all ten RAW files we tried, including Canon CR3. It lacked a color profile for one camera.",
             sources: [
               [
-                "Our RAW photo test",
+                "Our RAW test in the web edition",
+                "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/visual/camera-raw-web.md",
+              ],
+              [
+                "Our RAW tests with the command-line tool",
                 "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/visual/camera-raw.md",
               ],
             ],
@@ -320,7 +298,7 @@ export const pixelmatorAlternatives: AlternativesGuide = {
   },
   credits: [
     {
-      text: "Bug Nebula in the Deep Sky poster: ESA/NASA & Albert Zijlstra, CC BY 4.0, cropped and adjusted",
+      text: "Bug Nebula, on its own and in the Deep Sky poster: ESA/NASA & Albert Zijlstra, CC BY 4.0, cropped and adjusted",
       href: "https://esahubble.org/images/heic0407a/",
       license: "https://creativecommons.org/licenses/by/4.0/",
     },
