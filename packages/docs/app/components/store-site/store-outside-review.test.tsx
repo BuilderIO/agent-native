@@ -94,7 +94,7 @@ it("gives the only app with pictures the full width", () => {
   const app = reviewFor("stackedit");
   assert.isDefined(app);
   const section = (review: AppGuide) =>
-    render(review).split('id="interface"')[1]?.split("</section>")[0];
+    render(review).split('id="interface"').at(1)?.split("</section>").at(0);
   const alone = section({ ...app, slides: [] });
   expect(alone?.match(/<figure/g)).toHaveLength(1);
   expect(alone).not.toContain("md:grid-cols-2");
