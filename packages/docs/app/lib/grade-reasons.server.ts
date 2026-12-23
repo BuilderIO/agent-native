@@ -2432,9 +2432,8 @@ export const gradeReasons: Partial<
         status: "Not tested",
       },
       Performance: {
-        sentence:
-          "We couldn't verify the same editing controls in each app, or tell when each had finished updating a long contents page.",
-        status: "Can't test yet",
+        sentence: "We haven’t finished timing these apps yet.",
+        status: "Not tested",
       },
       "User feedback": {
         sentence:
@@ -2454,9 +2453,8 @@ export const gradeReasons: Partial<
         status: "Not tested",
       },
       Performance: {
-        sentence:
-          "We couldn't verify the same editing controls in each app, or tell when each had finished updating a long contents page.",
-        status: "Can't test yet",
+        sentence: "We haven’t finished timing these apps yet.",
+        status: "Not tested",
       },
     },
     "Microsoft Word": {
@@ -2475,9 +2473,8 @@ export const gradeReasons: Partial<
         status: "Can't test yet",
       },
       Performance: {
-        sentence:
-          "We couldn't verify the same editing controls in each app, or tell when each had finished updating a long contents page.",
-        status: "Can't test yet",
+        sentence: "We haven’t finished timing these apps yet.",
+        status: "Not tested",
       },
     },
     "ONLYOFFICE Document Editor": {
@@ -2492,9 +2489,8 @@ export const gradeReasons: Partial<
         status: "Not tested",
       },
       Performance: {
-        sentence:
-          "We couldn't verify the same editing controls in each app, or tell when each had finished updating a long contents page.",
-        status: "Can't test yet",
+        sentence: "We haven’t finished timing these apps yet.",
+        status: "Not tested",
       },
       "User feedback": {
         sentence:
@@ -2519,9 +2515,8 @@ export const gradeReasons: Partial<
         status: "Not tested",
       },
       Performance: {
-        sentence:
-          "We couldn't verify the same editing controls in each app, or tell when each had finished updating a long contents page.",
-        status: "Can't test yet",
+        sentence: "We haven’t finished timing these apps yet.",
+        status: "Not tested",
       },
       "User feedback": {
         sentence:
@@ -3777,9 +3772,8 @@ export const gradeReasons: Partial<
         status: "Can't test yet",
       },
       Performance: {
-        sentence:
-          "We couldn't verify the same editing controls in each app, or tell when each had finished updating a long contents page.",
-        status: "Can't test yet",
+        sentence: "We haven’t finished timing these apps yet.",
+        status: "Not tested",
       },
     },
     "ONLYOFFICE Document Editor": {
@@ -3794,9 +3788,8 @@ export const gradeReasons: Partial<
         status: "Not tested",
       },
       Performance: {
-        sentence:
-          "We couldn't verify the same editing controls in each app, or tell when each had finished updating a long contents page.",
-        status: "Can't test yet",
+        sentence: "We haven’t finished timing these apps yet.",
+        status: "Not tested",
       },
       "User feedback": {
         sentence:
@@ -4487,9 +4480,8 @@ export const gradeReasons: Partial<
         status: "Can't test yet",
       },
       Performance: {
-        sentence:
-          "We couldn't verify the same editing controls in each app, or tell when each had finished updating a long contents page.",
-        status: "Can't test yet",
+        sentence: "We haven’t finished timing these apps yet.",
+        status: "Not tested",
       },
     },
     WordCraft: {
@@ -4509,9 +4501,8 @@ export const gradeReasons: Partial<
         status: "Not tested",
       },
       Performance: {
-        sentence:
-          "We couldn't verify the same editing controls in each app, or tell when each had finished updating a long contents page.",
-        status: "Can't test yet",
+        sentence: "We haven’t finished timing these apps yet.",
+        status: "Not tested",
       },
       "User feedback": {
         sentence:
