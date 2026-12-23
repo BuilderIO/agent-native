@@ -265,7 +265,8 @@ it.each(reviews)(
     // The review and the alternatives page read the same grade.
     const { score: overall, values } = guideScore(report.score);
     // oracle-change: Performance no longer counts toward Overall, so the other weights grow in proportion.
-    expect(overall?.toFixed(1)).toBe(photo ? "77.6" : "48.2");
+    // oracle-change: Both apps have fewer than six months, so only Features and Compatibility count.
+    expect(overall?.toFixed(1)).toBe(photo ? "73.9" : "39.6");
     // oracle-change: No photo editor has a speed grade, so neither review shows a time.
     expect(values[2]).toBeNull();
     expect(md).not.toContain("- Performance · ");

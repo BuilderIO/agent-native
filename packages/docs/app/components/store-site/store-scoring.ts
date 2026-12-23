@@ -1,7 +1,7 @@
 import type { guideScores } from "../../lib/store-report.server";
 import { guideData } from "./guides/comparisons";
 import type { FeedbackCount, FeedbackGap } from "./store-community-data";
-import { development } from "./store-development";
+import { development, releaseGradeNotes } from "./store-development";
 import {
   borderline,
   gradeStatusLabel,
@@ -146,9 +146,9 @@ type Hold = "own" | "testing" | "features";
 /**
  * The one rule behind every Overall, on guides, reviews and the ranking. The
  * score is a weighted average of the grades an app has. It’s complete, and gets
- * a letter, once every grade that applies and counts is in. Until then it’s “so
- * far”, or held back. A category that doesn’t apply shares its weight among the
- * rest.
+ * a letter, once all counted grades are in and there are at least two. Until
+ * then it’s “so far”, or held back. A category that doesn’t apply shares its
+ * weight among the rest.
  */
 function overallGrade(
   values: readonly (number | null)[],
@@ -170,8 +170,11 @@ function overallGrade(
 ) {
   // A weight of zero still counts, so moving a slider can’t complete an app.
   const missing = benchmarkFields.filter(
-    (_, i) =>
-      weights[i] !== undefined && values[i] == null && (i !== 1 || compares),
+    (field, i) =>
+      field !== "Development" &&
+      weights[i] !== undefined &&
+      values[i] == null &&
+      (i !== 1 || compares),
   );
   const used = values.map((value, i) =>
     value === null ? 0 : (weights[i] ?? 0),
@@ -180,10 +183,13 @@ function overallGrade(
   const parts = values.map((value, i) =>
     sum ? ((value ?? 0) * (used[i] ?? 0)) / sum : 0,
   );
-  const complete = missing.length === 0;
+  const counted = values.filter(
+    (value, i) => value != null && weights[i] !== undefined,
+  ).length;
+  const complete = missing.length === 0 && counted >= 2;
   const hold: Hold | undefined = complete
     ? undefined
-    : own
+    : own && missing.length > 0
       ? "own"
       : testing && missing.includes("Compatibility")
         ? "testing"
@@ -361,6 +367,13 @@ function explain(
     ),
     cells: product.cells.map((cell, i) => {
       const grade = gradeColumns[i + 1];
+      if (
+        grade === "Development" &&
+        cell.value != null &&
+        product.name &&
+        releaseGradeNotes[product.name]
+      )
+        return { ...cell, sourceNote: releaseGradeNotes[product.name] };
       return grade && cell.value == null
         ? { ...cell, reason: missingReason(grade, cell, product, reasons) }
         : cell;
@@ -451,10 +464,6 @@ const capital = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 const lower = (names: readonly string[]) =>
   names.map((name) => name.toLowerCase());
 
-const everyCategory = (left: readonly string[]) =>
-  "every category that applies" +
-  (left.length ? ", apart from " + listed(lower(left)) : "");
-
 /** Says which of these categories Overall leaves out for now. */
 export function notCountedText(names: readonly string[], left = notCounted) {
   const apart = names.filter((name) => left.includes(name));
@@ -481,7 +490,7 @@ export function weightsText(left = notCounted) {
     left.includes("Performance")
       ? "We’re still testing speed, and too few apps have a grade to count it."
       : undefined,
-    `An app needs a features grade to get a score, and a grade in ${everyCategory(left)} to get a letter. Until then its score says “so far”. We hold back the score of an app we make until every grade is in, and of an app whose file test could still change it a lot. A score of 90 earns an A, 75 a B and 50 a C. Anything lower is a D.`,
+    `An app needs a features grade to get a score. When we can’t grade development, the other grades share its weight in the same proportions. A score says “so far” until we have at least two grades and every category that counts has a grade. We hold back the score of an app we make until every counted grade is in, and of an app whose file test could still change it a lot. A score of 90 earns an A, 75 a B and 50 a C. Anything lower is a D.`,
   ]
     .filter(Boolean)
     .join(" ");
@@ -510,7 +519,7 @@ export function unrankedNote({ ungraded, own }: ReturnType<typeof rankApps>) {
       ? `Not ranked yet: ${listed(ungraded)}. We haven’t checked enough of ${ungraded.length > 1 ? "their" : "its"} features.`
       : undefined,
     own.length
-      ? `We make ${ourNames(own)}, so we rank ${own.length > 1 ? "them" : "it"} only once every grade is in.`
+      ? `We make ${ourNames(own)}, so we rank ${own.length > 1 ? "them" : "it"} only once every counted grade is in.`
       : undefined,
   ]
     .filter(Boolean)
@@ -539,7 +548,7 @@ export function waitingFor(
 /** Why these apps have no score, by what’s holding it back. */
 const holdNotes: Record<Hold, (names: readonly string[]) => string> = {
   own: (names) =>
-    `We make ${ourNames(names)}, so ${names.length > 1 ? "they get scores" : "it gets a score"} only once every grade is in.`,
+    `We make ${ourNames(names)}, so ${names.length > 1 ? "they get scores" : "it gets a score"} only once every counted grade is in.`,
   testing: (names) =>
     names.length > 1
       ? `The file tests for ${listed(names)} could still change their scores a lot, so they have no overall score yet.`
@@ -550,6 +559,8 @@ const holdNotes: Record<Hold, (names: readonly string[]) => string> = {
 
 /** Says what an unfinished score leaves out, or why there isn’t one. */
 export function pendingText({ waiting, why, hold }: Pending, name: string) {
+  if (!hold && !waiting.length)
+    return "Only one grade counts so far. An overall letter needs at least two.";
   return hold
     ? holdNotes[hold]([name])
     : waitingFor(waiting, why) +
