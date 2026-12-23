@@ -23,6 +23,7 @@ const DOCUMENT = {
 function render(
   options: {
     title?: string;
+    fullWidth?: boolean;
     reader?: Partial<PublicReaderContext>;
     basePath?: string;
     signedIn?: boolean;
@@ -30,7 +31,11 @@ function render(
 ) {
   return renderToStaticMarkup(
     createElement(PublicReader, {
-      document: { ...DOCUMENT, title: options.title ?? DOCUMENT.title },
+      document: {
+        ...DOCUMENT,
+        title: options.title ?? DOCUMENT.title,
+        fullWidth: options.fullWidth ?? false,
+      },
       reader: {
         icon: null,
         ancestors: [],
@@ -53,6 +58,13 @@ function hrefs(html: string) {
 }
 
 describe("public reader", () => {
+  it("keeps the reading width unless the page is set to Full width", () => {
+    expect(render()).toContain("max-w-3xl");
+    const wide = render({ fullWidth: true });
+    expect(wide).toContain("max-w-none");
+    expect(wide).not.toContain("max-w-3xl");
+  });
+
   it("offers a signed-out reader sign-in and sign-up that come back to the page", () => {
     const html = render();
     const { signIn, signUp } = publicReaderSignInHrefs("doc-1", "");

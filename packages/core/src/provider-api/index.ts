@@ -3,6 +3,7 @@ import { createHash } from "node:crypto";
 import { AgentConnectionRequiredError, fail } from "../action.js";
 import {
   getWorkspaceConnectionProvider,
+  isOwnerBoundOAuthProvider,
   type WorkspaceConnectionTemplateUse,
 } from "../connections/catalog.js";
 import {
@@ -41,6 +42,7 @@ import {
 } from "../oauth-tokens/index.js";
 import { resolveSecret } from "../server/credential-provider.js";
 import { resolveGoogleProviderCredentialCandidates } from "../server/google-oauth-credentials.js";
+import { verificationAccessToken } from "../server/google-verification.js";
 import { getCredentialContext } from "../server/request-context.js";
 import { mergeDefinitionsById } from "../shared/merge-by-id.js";
 import { parseRetryAfterMs } from "../shared/retry-after.js";
@@ -76,6 +78,7 @@ import {
   type ProviderQuotaExhaustedDetail,
 } from "./quota-governor.js";
 
+export { dbtCloudHosts, type DbtCloudHosts } from "./dbt-cloud.js";
 export {
   registerProviderCallGate,
   listProviderCallGates,
@@ -443,7 +446,8 @@ export type ProviderApiAuthKind =
 export interface ProviderApiConfig {
   id: ProviderApiId;
   label: string;
-  defaultBaseUrl: string;
+  /** Absent when every request takes its URL from the connection. */
+  defaultBaseUrl?: string;
   requiresConnectionId?: boolean;
   requiresWorkspaceConnection?: boolean;
   baseUrlCredentialKey?: string;
@@ -941,7 +945,6 @@ const PROVIDER_CONFIGS: Record<ProviderApiId, ProviderApiConfig> = {
   dbt: {
     id: "dbt",
     label: "dbt Semantic Layer",
-    defaultBaseUrl: "https://wg204.semantic-layer.us1.dbt.com/api/graphql",
     baseUrlConnectionConfigKey: "semanticLayerBaseUrl",
     baseUrlMustMatchAllowedHost: true,
     requiresConnectionId: true,
@@ -1664,8 +1667,15 @@ const PROVIDER_CONFIGS: Record<ProviderApiId, ProviderApiConfig> = {
     credentialKeys: ["NOTION_API_KEY"],
     docsUrls: ["https://developers.notion.com/reference/intro"],
     defaultHeaders: { "Notion-Version": "2026-03-11" },
-    templateUses: ["analytics", "brain", "content", "dispatch"],
-    examples: [{ label: "Search", method: "POST", path: "/search", body: {} }],
+    templateUses: ["analytics", "brain", "content", "dispatch", "slides"],
+    examples: [
+      { label: "Search", method: "POST", path: "/search", body: {} },
+      {
+        label: "Read page markdown",
+        method: "GET",
+        path: "/pages/{page_id}/markdown",
+      },
+    ],
     notes: [
       "The name GET /users/me returns is the label whoever minted the token typed into Notion, so it often names an unrelated product or team. Call it the Notion-side integration label and never restate it as the workspace, app, or product the user is currently in.",
     ],
@@ -1881,20 +1891,22 @@ const PROVIDER_CONFIGS: Record<ProviderApiId, ProviderApiConfig> = {
   },
   twitter: {
     id: "twitter",
-    label: "Twitter/X",
-    defaultBaseUrl: "https://api.x.com/2",
+    label: "Twitter/X via TwitterAPI.io",
+    defaultBaseUrl: "https://api.twitterapi.io",
     auth: {
-      type: "bearer",
-      keys: ["TWITTER_BEARER_TOKEN"],
+      type: "api-key-header",
+      key: "TWITTER_BEARER_TOKEN",
+      header: "X-API-Key",
     },
     credentialKeys: ["TWITTER_BEARER_TOKEN"],
-    docsUrls: ["https://docs.x.com/x-api/introduction"],
+    docsUrls: ["https://docs.twitterapi.io/"],
     templateUses: ["analytics"],
     examples: [
       {
         label: "Look up a user",
         method: "GET",
-        path: "/users/by/username/{username}",
+        path: "/twitter/user/info",
+        query: { userName: "<username>" },
       },
     ],
   },
@@ -2024,7 +2036,7 @@ export function listProviderApiCatalog(
   return configs.map((config) => ({
     id: config.id,
     label: config.label,
-    defaultBaseUrl: config.defaultBaseUrl,
+    defaultBaseUrl: config.defaultBaseUrl ?? null,
     requiresConnectionId: config.requiresConnectionId ?? false,
     baseUrlCredentialKey: config.baseUrlCredentialKey ?? null,
     auth: describeAuth(config.auth),
@@ -2901,6 +2913,49 @@ export async function resolveProviderApiOAuthAccessToken(
     connectionId: credential.connectionId ?? null,
     connectionLabel: credential.connectionLabel ?? null,
   };
+}
+
+/**
+ * The token a `bearer` provider sends, for a caller that sets its own
+ * Authorization header, such as an MCP server behind the same connection.
+ */
+export async function resolveProviderApiBearerToken(
+  runtime: ProviderApiRuntime,
+  args: { provider: ProviderApiId; connectionId?: string | null },
+): Promise<string> {
+  const options = providerApiRuntimeOptions.get(runtime);
+  if (!options) {
+    throw new Error(
+      "resolveProviderApiBearerToken needs a runtime from createProviderApiRuntime.",
+    );
+  }
+  await assertProviderAllowedAsync(args.provider, options);
+  const config = getProviderApiConfig(args.provider, options.providerOverrides);
+  if (config.auth.type !== "bearer") {
+    throw new Error(
+      `Provider API ${args.provider} does not use a bearer token.`,
+    );
+  }
+  if (config.requiresConnectionId && !args.connectionId?.trim()) {
+    throw new Error(
+      `${config.label} Provider API requests require a workspace connectionId.`,
+    );
+  }
+  const ctx = requireRuntimeCredentialContext(
+    options,
+    config.credentialKeys[0] ?? config.id,
+  );
+  const credential = await resolveAnyCredential({
+    provider: config.id,
+    workspaceProvider: config.auth.workspaceProvider,
+    keys: config.auth.keys,
+    ctx,
+    runtime: options,
+    ...(args.connectionId !== undefined
+      ? { connectionId: args.connectionId }
+      : {}),
+  });
+  return credential.value;
 }
 
 const GITHUB_REPO_FILES_DEFAULT_MAX = 1_000;
@@ -4246,6 +4301,9 @@ async function resolveBaseUrl(
       typeof configured === "string" && configured.trim()
         ? configured.trim()
         : config.defaultBaseUrl;
+    if (!value) {
+      throw new Error(`${config.label} connection has no URL configured.`);
+    }
     let url: URL;
     try {
       url = new URL(value);
@@ -4272,7 +4330,12 @@ async function resolveBaseUrl(
       owner: workspaceConnectionEndpointOwner(resolved.connection),
     };
   }
-  if (!config.baseUrlCredentialKey) return { url: config.defaultBaseUrl };
+  if (!config.baseUrlCredentialKey) {
+    if (!config.defaultBaseUrl) {
+      throw new Error(`${config.label} has no base URL configured.`);
+    }
+    return { url: config.defaultBaseUrl };
+  }
   const auth = config.auth;
   const workspaceProvider =
     "workspaceProvider" in auth ? auth.workspaceProvider : undefined;
@@ -4284,7 +4347,11 @@ async function resolveBaseUrl(
     args,
     workspaceProvider,
   });
-  const url = (configured?.value || config.defaultBaseUrl).replace(/\/+$/, "");
+  const configuredUrl = configured?.value || config.defaultBaseUrl;
+  if (!configuredUrl) {
+    throw new Error(`${config.label} has no base URL configured.`);
+  }
+  const url = configuredUrl.replace(/\/+$/, "");
   if (
     !isValidProviderApiBaseUrlForConfig(config, url) ||
     (config.id === "sigma" && !normalizeSigmaDirectApiBaseUrl(url))
@@ -5581,15 +5648,30 @@ async function resolveOAuthBearerToken(options: {
     Boolean(options.auth.workspaceProvider);
   let token: string;
   try {
-    token = await getValidOAuthAccessToken({
-      oauthProvider: options.auth.oauthProvider,
-      accountId: account.accountId,
-      ownerEmail,
-      tokens,
-      requiredScopes: options.requiredScopes,
-      preserveTokensOnPermanentFailure: preserveSharedGoogleGrant,
-      salesforceLoginUrl: options.salesforceLoginUrl,
-    });
+    const verification = preserveSharedGoogleGrant
+      ? verificationAccessToken(
+          options.auth.workspaceProvider,
+          options.ctx.userEmail,
+          ownerEmail,
+          account.accountId,
+          options.requiredScopes,
+        )
+      : undefined;
+    token =
+      verification ??
+      (await getValidOAuthAccessToken({
+        oauthProvider: options.auth.oauthProvider,
+        accountId: account.accountId,
+        ownerEmail,
+        tokens,
+        ...(options.requiredScopes
+          ? { requiredScopes: options.requiredScopes }
+          : {}),
+        preserveTokensOnPermanentFailure: preserveSharedGoogleGrant,
+        ...(options.salesforceLoginUrl !== undefined
+          ? { salesforceLoginUrl: options.salesforceLoginUrl }
+          : {}),
+      }));
   } catch (error) {
     if (error instanceof PersonalOAuthReauthorizationError) {
       return throwWorkspaceConnectionRequired({
@@ -5708,7 +5790,7 @@ async function resolveOptionalConnectionBoundOAuthBearerToken(options: {
       provider: options.workspaceProvider,
       connectionId: requestedConnectionId,
       accountId: requestedAccountId,
-      ...(options.workspaceProvider === "bigquery"
+      ...(isOwnerBoundOAuthProvider(options.workspaceProvider)
         ? { connectionOwnerEmail: options.ctx.userEmail }
         : {}),
       requireConnected: true,
@@ -7411,7 +7493,7 @@ export function providerApiResponseOutcomeForUrl(
 ): Pick<ProviderApiHttpResponse, "ok" | "statusText"> {
   const target = new URL(url);
   const config = Object.values(PROVIDER_CONFIGS).find((candidate) => {
-    if (!candidate.bodyOkField) return false;
+    if (!candidate.bodyOkField || !candidate.defaultBaseUrl) return false;
     const base = new URL(candidate.defaultBaseUrl);
     const path = base.pathname.replace(/\/$/, "");
     return (

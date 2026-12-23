@@ -18,7 +18,7 @@ import {
   readAddedPaths,
   readChangedPaths,
   readDeletedPaths,
-  readSameDirectoryPureDesignSpecRenames,
+  readDiffMetadata,
 } from "./ci-change-scope.ts";
 
 test("filters only exact same-directory Design spec renames from diagnostics", () => {
@@ -46,6 +46,9 @@ test("filters only exact same-directory Design spec renames from diagnostics", (
     const sourceContent = 'test("original title", () => {});\n';
     const helperPath = "templates/design/e2e/helper.ts";
     mkdirSync(join(repoPath, "templates/design/e2e"), { recursive: true });
+    const stylePath = "packages/toolkit/src/styles.css";
+    mkdirSync(join(repoPath, "packages/toolkit/src"), { recursive: true });
+    writeFileSync(join(repoPath, stylePath), ".toolbar { gap: 4px }");
     writeFileSync(sourceFile, sourceContent);
     writeFileSync(join(repoPath, helperPath), "export const fixture = true;\n");
     runGit("add", "--all");
@@ -61,11 +64,10 @@ test("filters only exact same-directory Design spec renames from diagnostics", (
     };
     const scopeFor = (headSha: string) => {
       const changedPaths = readChangedPaths(baseSha, headSha, repoPath);
-      const pureRenames = readSameDirectoryPureDesignSpecRenames(
-        baseSha,
-        headSha,
-        repoPath,
-      );
+      const {
+        sameDirectoryPureDesignSpecRenames: pureRenames,
+        regularEditsWithChangesetsOnly,
+      } = readDiffMetadata(baseSha, headSha, repoPath);
       const deletedPaths = readDeletedPaths(baseSha, headSha, repoPath);
       return {
         changedPaths,
@@ -76,9 +78,52 @@ test("filters only exact same-directory Design spec renames from diagnostics", (
           pureRenames,
           repoPath,
           deletedPaths,
+          [],
+          { regularEditsWithChangesetsOnly },
         ),
       };
     };
+
+    const styled = commitFromBase(
+      "update shared CSS and add a changeset",
+      () => {
+        writeFileSync(join(repoPath, stylePath), ".toolbar { gap: 8px }");
+        mkdirSync(join(repoPath, ".changeset"));
+        writeFileSync(
+          join(repoPath, ".changeset/spacing.md"),
+          "Update spacing",
+        );
+      },
+    );
+    assert.ok(scopeFor(styled).scope.visualTestCandidate);
+    for (const [label, change] of [
+      [
+        "rename source to CSS",
+        () => runGit("mv", helperPath, "packages/toolkit/src/new.css"),
+      ],
+      [
+        "add CSS",
+        () =>
+          writeFileSync(
+            join(repoPath, "packages/toolkit/src/new.css"),
+            ".toolbar {}",
+          ),
+      ],
+      ["delete CSS", () => runGit("rm", stylePath)],
+      [
+        "replace CSS with symlink",
+        () => {
+          rmSync(join(repoPath, stylePath));
+          symlinkSync("other.css", join(repoPath, stylePath));
+        },
+      ],
+    ] as const) {
+      assert.deepEqual(
+        scopeFor(commitFromBase(label, change)).scope.visualTestCandidate,
+        false,
+        label,
+      );
+    }
 
     const pureRenamePath = "templates/design/e2e/renamed.spec.ts";
     const pureRenameHead = commitFromBase("rename Design spec", () => {
@@ -533,7 +578,7 @@ test("proves changelog-only Typecheck scope using both sides of the complete Git
   }
 });
 
-test("Build requires Typecheck success for proven changelog-only scope", () => {
+test("Build checks scoped results and requires editor evidence without manual approval", () => {
   const workflow = readFileSync(
     new URL("../.github/workflows/ci.yml", import.meta.url),
     "utf8",
@@ -545,6 +590,7 @@ test("Build requires Typecheck success for proven changelog-only scope", () => {
   const script = run[1].replace(/^ {10}/gm, "");
   const skipped = {
     CHANGE_SCOPE_RESULT: "success",
+    CHANGE_SCOPE_TESTS_RESULT: "success",
     DOCS_ONLY: "false",
     DOCS_BUILD_RESULT: "skipped",
     BUILD_REQUIRED: "false",
@@ -554,6 +600,8 @@ test("Build requires Typecheck success for proven changelog-only scope", () => {
     TYPECHECK_RESULT: "skipped",
     GUARDS_REQUIRED: "false",
     GUARDS_RESULT: "skipped",
+    EDITOR_REVIEW_REQUIRED: "false",
+    EDITOR_REVIEW_CHANGES: "",
   };
   const runGate = (overrides: Record<string, string>, expected: number) => {
     const result = spawnSync("bash", ["-c", script], {
@@ -563,6 +611,12 @@ test("Build requires Typecheck success for proven changelog-only scope", () => {
     assert.equal(result.status, expected, result.stderr + result.stdout);
   };
 
+  // oracle-change: visual differences are advisory. A selected run must still report completed checks and an uploaded artifact.
+  runGate({ EDITOR_REVIEW_REQUIRED: "" }, 1);
+  runGate({ EDITOR_REVIEW_REQUIRED: "true" }, 1);
+  runGate({ EDITOR_REVIEW_REQUIRED: "true", EDITOR_REVIEW_CHANGES: "bad" }, 1);
+  runGate({ EDITOR_REVIEW_REQUIRED: "true", EDITOR_REVIEW_CHANGES: "0" }, 0);
+  runGate({ EDITOR_REVIEW_REQUIRED: "true", EDITOR_REVIEW_CHANGES: "14" }, 0);
   runGate({ CHANGELOG_ONLY: "true", TYPECHECK_RESULT: "success" }, 0);
   runGate({ CHANGELOG_ONLY: "true", TYPECHECK_RESULT: "skipped" }, 1);
   runGate({ CHANGELOG_ONLY: "true", TYPECHECK_RESULT: "failure" }, 1);

@@ -88,7 +88,7 @@ export const DEPLOY_DOC_CONTRACTS: Record<
         'npx netlify env:set BETTER_AUTH_SECRET "$BETTER_AUTH_SECRET"',
         "pnpm migrate:production",
         "NITRO_PRESET=netlify pnpm build",
-        "npx netlify deploy --prod --dir=dist --functions=.netlify/functions-internal",
+        "npx netlify deploy --prod --no-build --dir=dist --functions=.netlify/functions-internal",
       ],
     },
   ],
@@ -466,4 +466,15 @@ export function secretsInUrl(value: string): string[] {
   } catch {
     return [value];
   }
+}
+
+export const OUTPUT_TAIL_CHARS = 4_000;
+
+/** The bounded end of a child's output, ready to append to an error message. */
+export function formatOutputTail(
+  output: string,
+  secrets: Iterable<string> = [],
+): string {
+  const tail = redactSecrets(output, secrets).trim().slice(-OUTPUT_TAIL_CHARS);
+  return tail ? `\n${tail}` : "";
 }

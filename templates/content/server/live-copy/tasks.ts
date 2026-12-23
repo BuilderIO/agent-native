@@ -39,6 +39,7 @@ import {
   applySuggestionEdit,
   type ApplySuggestionInput,
 } from "./apply-suggestion-edit.js";
+import { buildEditorBody } from "./build-body.js";
 import {
   CONTENT_ANCHOR_TEXT_TASK,
   CONTENT_BLOCK_IDS_TASK,
@@ -97,23 +98,17 @@ function parseLossRefusal(losses: NfmParseLoss[]): LiveCopyTaskRefusal {
  * and the page would lose that part on its next commit.
  */
 function buildBody(markdown: string): PMNode | LiveCopyTaskRefusal {
-  // What the parser dropped is in neither serialization compared below.
-  const { doc: parsed, losses } = parseNfmWithLosses(markdown);
-  if (losses.length > 0) return parseLossRefusal(losses);
-  let root: PMNode;
-  try {
-    root = schema().nodeFromJSON(parsed);
-    root.check();
-  } catch (error) {
-    return refused(
-      "unrepresentable",
-      error instanceof Error ? error.message : undefined,
-    );
+  const built = buildEditorBody(markdown, schema());
+  switch (built.kind) {
+    case "built":
+      return built.root;
+    case "parse_losses":
+      return parseLossRefusal(built.losses);
+    case "unrepresentable":
+      return refused("unrepresentable", built.detail);
+    case "schema_drops":
+      return refused("lossy", "the page schema drops part of this body");
   }
-  if (docToNfm(root.toJSON()) !== docToNfm(parsed)) {
-    return refused("lossy", "the page schema drops part of this body");
-  }
-  return root;
 }
 
 function replaceBodyInput(

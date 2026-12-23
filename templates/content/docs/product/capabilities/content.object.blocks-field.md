@@ -32,7 +32,7 @@ evidence:
     "actions/content-database-block-actions.db.test.ts",
   ]
 superseded_by: null
-last_reviewed: "2026-09-23"
+last_reviewed: "2026-12-01"
 ---
 
 # Blocks fields
@@ -73,7 +73,7 @@ Given a Page with two Blocks fields, when an authorized editor restores one fiel
 
 ## Current evidence
 
-Primary and additional collection Blocks properties retain distinct field identities, ordered Block identities, and independent monotonic revisions around their existing Markdown stores. Shared actions can list and mutate one exact collection Blocks field with field-level compare-and-swap, sibling preservation, stable IDs, durable retry receipts, and verified read-back. The Page body fences delayed recovery upserts after a confirmed editor generation and preserves another tab's lineage. The September 23 hosted beta two-tab run still lost later independent edits from one tab and opened version-choice recovery, so those foundations did not prove Page-body convergence. An early local pass of the current save-session repair preserved all markers through three alternating edits per tab, ten more alternating cycles, and an independent browser/MCP edit with replay receipt; full R01–R08 and repaired beta proof remain pending. Export reports each field and its identity status without changing plain NFM. Comment/Discussion owners, attributable history, arbitrary restore, and the full real-interface matrix remain incomplete, so this is `in_progress`.
+Primary and additional collection Blocks properties retain distinct field identities, ordered Block identities, and independent monotonic revisions around their existing Markdown stores. Shared actions can list and mutate one exact collection Blocks field with field-level compare-and-swap, sibling preservation, stable IDs, durable retry receipts, and verified read-back. The Page body fences delayed recovery upserts after a confirmed editor generation and preserves another tab's lineage. The September 23 hosted beta two-tab run still lost later independent edits from one tab and opened version-choice recovery, so those foundations did not prove Page-body convergence. An early local pass of the current save-session repair preserved all markers through three alternating edits per tab, ten more alternating cycles, and an independent browser/MCP edit with replay receipt; full R01–R08 and repaired beta proof remain pending. Export reports each field and its identity status without changing plain NFM. Since October, a Page with several Blocks fields shows them as tabs. People can comment on text, suggest edits, and Ask AI in any tab, hosted agents read, write, and count every Blocks field, agents can add Blocks fields, and images in Blocks fields stay private to their page. Attributable history per field, arbitrary restore, and the full real-interface matrix remain incomplete, so this is `in_progress`.
 
 ## Proof plan
 

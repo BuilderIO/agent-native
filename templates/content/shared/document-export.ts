@@ -13,6 +13,7 @@ import {
   NFM_EXPORT_STYLES,
   startsNfmExportBlock,
 } from "./nfm-export-html.js";
+import { pendingWikiLinksAsWikiText } from "./wiki-link-href.js";
 
 export type DocumentExportFormat = "pdf" | "markdown" | "html";
 
@@ -768,11 +769,11 @@ export function buildDocumentExport(
   const title = normalizeTitle(input.title);
   const filename = exportFilename(title, input.format);
   const body = linkCardsAsPlainLinks(input.content ?? "");
-  const markdown = markdownWithTitle(title, body);
   const isHtmlLike = input.format === "html" || input.format === "pdf";
   const manifest = input.blocksFields?.length
     ? serializeBlocksFieldsManifest(input.blocksFields)
     : null;
+  const markdown = markdownWithTitle(title, pendingWikiLinksAsWikiText(body));
   let content = isHtmlLike
     ? buildHtmlDocument({
         title,

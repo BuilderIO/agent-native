@@ -1,7 +1,35 @@
 import { describe, expect, it } from "vitest";
+import { vi } from "vitest";
 import * as Y from "yjs";
 
-import { writeCollabText } from "./collab-sync";
+import { subscribeDesignOutputSync, writeCollabText } from "./collab-sync";
+
+describe("subscribeDesignOutputSync", () => {
+  it("refreshes visible sources for successful Design output actions only", async () => {
+    const refreshVisibleSource = vi.fn();
+    const target = new EventTarget();
+    const unsubscribe = subscribeDesignOutputSync(target, refreshVisibleSource);
+
+    target.dispatchEvent(
+      new CustomEvent("agent-native:tool-done", {
+        detail: { tool: "apply-visual-edit", completedSideEffect: true },
+      }),
+    );
+    target.dispatchEvent(
+      new CustomEvent("agent-native:tool-done", {
+        detail: { tool: "apply-visual-edit", completedSideEffect: false },
+      }),
+    );
+    target.dispatchEvent(
+      new CustomEvent("agent-native:tool-done", {
+        detail: { tool: "generate-image", completedSideEffect: true },
+      }),
+    );
+
+    expect(refreshVisibleSource).toHaveBeenCalledOnce();
+    unsubscribe();
+  });
+});
 
 describe("writeCollabText", () => {
   const html = `<main>${Array.from({ length: 200 }, (_, i) => `<div id="n${i}">row ${i}</div>`).join("")}</main>`;
@@ -35,6 +63,15 @@ describe("writeCollabText", () => {
     const ytext = doc.getText("content");
     ytext.insert(0, html);
     expect(writeCollabText(doc, ytext, html, "local")).toBe(false);
+  });
+
+  it("stores original image URLs instead of signed proxy URLs", () => {
+    const doc = new Y.Doc();
+    const ytext = doc.getText("content");
+    const photo = "https://images.example.com/photo.jpg";
+    const proxied = `/api/canvas-image?src=${encodeURIComponent(photo)}&amp;w=2048&amp;u=a&amp;exp=1&amp;t=b`;
+    writeCollabText(doc, ytext, `<img src="${proxied}">`, "local");
+    expect(ytext.toString()).toBe(`<img src="${photo}">`);
   });
 
   it("merges concurrent deletions instead of duplicating the document", () => {

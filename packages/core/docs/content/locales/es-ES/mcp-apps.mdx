@@ -153,6 +153,77 @@ Mantenga el constructor `link` existente incluso cuando agregue `mcpApp`. Los cl
 
 Dentro de esas rutas `embedApp()`, `sendToAgentChat()` admite integración. Las indicaciones enviadas automáticamente se transmiten al host MCP como `ui/update-model-context` más `ui/message`, por lo que un botón en la aplicación integrada puede continuar intencionalmente la conversación Claude/ChatGPT desde el estado de la aplicación seleccionada. El contexto oculto se envía como contexto modelo; el giro visible del usuario sigue siendo solo el mensaje de la aplicación, lo que evita el aterrador consentimiento del host en torno a las rutas internas de los archivos de estado de la aplicación. `submit: false` mantiene el comportamiento de precompletación/revisión local.
 
+### Vistas que no necesitan inicio de sesión {#result-views}
+
+Una vista de `embedApp()` inicia la sesión de la persona cada vez que se abre. Eso falla cuando un chat antiguo vuelve en un host que ya no puede llamar a la herramienta. Cuando la persona solo necesita ver una cosa que la herramienta creó o leyó, usa `embedApp({ source: "result" })`: la vista dibuja la propia respuesta de la herramienta con el componente React de tu aplicación y nunca inicia sesión.
+
+|                  | `embedApp()`                          | `embedApp({ source: "result" })`                     |
+| ---------------- | ------------------------------------- | ---------------------------------------------------- |
+| Muestra          | La ruta completa de la aplicación     | Una parte de la aplicación, con su propia altura     |
+| La persona puede | Trabajar en la aplicación             | Leerla y abrir el elemento en su navegador           |
+| Datos            | Los carga la ruta con sesión iniciada | La respuesta de la herramienta, guardada con el chat |
+| Inicio de sesión | Una sesión de integración por vista   | Ninguno                                              |
+
+Declárala en la acción y conserva su `link`: el único botón de la vista lo abre.
+
+```ts filename="actions/create-page.ts"
+import { defineAction, embedApp } from "@agent-native/core";
+
+import { pageViewSchema } from "../shared/page-view.js";
+
+export default defineAction({
+  // ...description, schema, run, link...
+  mcpApp: {
+    resource: embedApp({
+      source: "result",
+      title: "Page",
+      openLabel: "Open in Notes",
+      route: "/view/page",
+      height: 560,
+      data: ({ result }) => pageViewSchema.parse(result),
+      read: {
+        tool: "get-page",
+        args: { id: ["input.id", "result.id", "link.pageId"] },
+      },
+    }),
+  },
+});
+```
+
+Después añade la ruta pública, que dibuja la respuesta y no carga datos propios:
+
+```tsx filename="app/routes/view.page.tsx"
+import { McpResultView } from "@agent-native/core/client/mcp-result-view";
+import { pageViewSchema } from "@shared/page-view";
+
+const parsePage = (data: unknown) =>
+  pageViewSchema.safeParse(data).data ?? null;
+
+export default function PageView() {
+  return (
+    <McpResultView
+      parse={parsePage}
+      openButton={Button}
+      empty={<p>Open the page to read it.</p>}
+    >
+      {({ data, truncated }) => (
+        <>
+          <PageReader page={data} />
+          {truncated ? <p>The rest is in Notes.</p> : null}
+        </>
+      )}
+    </McpResultView>
+  );
+}
+```
+
+- **Haz pública la ruta.** Añade `/view` a los `publicPaths` de tu plugin de autenticación y renderiza la ruta sin la estructura de la aplicación. Abierta por sí sola, muestra `empty`. Su loader no debe devolver los datos de ningún elemento, ni siquiera cuando la cadena de consulta o una cookie indique uno. Cualquier sitio puede enmarcar una página pública, así que `parse` debe devolver `null` ante una forma que no conozca. La ruta no debe redirigir a otro origen: la vista solo carga páginas de la propia aplicación.
+- **El modelo no lee nada más.** Lo que devuelve `data` viaja en el `_meta` del resultado, que los hosts entregan a la vista. El texto y el contenido estructurado de la herramienta quedan igual que sin la vista. El host guarda el resultado con el chat, así que envía solo lo que la vista dibuja.
+- **Las respuestas largas se recortan.** La vista recibe como máximo 100.000 caracteres de JSON. A partir de ahí, el texto largo conserva su inicio, las listas conservan sus primeros elementos y `truncated` es `true`, para que tu componente pueda decir que el resto está en la aplicación.
+- **Algunos hosts descartan `_meta`.** Claude Desktop solo entrega a la vista el texto del resultado. `read` nombra una acción con `readOnly: true` que la vista puede llamar entonces a través del host; cada argumento enumera, en orden, los lugares donde buscar su valor. `parse` también debe aceptar el resultado de esa acción. Sin `read`, o cuando la llamada falla, la vista muestra `empty` y el botón. La acción de lectura no debe escribir en ninguna llamada y debe estar disponible para agentes externos; de lo contrario, el servidor MCP de la aplicación responde a cada solicitud con un error.
+- **Indica los hosts de tus imágenes.** Claude monta la página en su propio entorno aislado, así que pasa como `resourceDomains` los hosts desde los que se cargan tus imágenes.
+- **El directorio de aplicaciones de ChatGPT es distinto.** Una acción publicada allí conserva la vista de `embedApp()`.
+
 ## Puente de aplicación MCP de primera clase {#mcp-app-bridge}
 
 MCP Las inserciones de aplicaciones son inserciones de ruta, no miniproductos separados. `embedApp()` comienza desde el objetivo `link` de la acción, crea una sesión de inserción de corta duración e inicia esa ruta de aplicación firmada. Los hosts de aplicaciones MCP estándar pueden navegar por el marco de la aplicación MCP cuando el host puede hidratar la ruta directamente.

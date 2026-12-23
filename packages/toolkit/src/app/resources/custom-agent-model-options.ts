@@ -13,7 +13,6 @@ export interface CustomAgentModelOption {
 
 export interface CustomAgentModelOptionLabels {
   defaultModel: string;
-  builderFallback: string;
 }
 
 export type CustomAgentModelEngineLoadState =

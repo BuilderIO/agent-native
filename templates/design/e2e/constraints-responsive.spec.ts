@@ -31,10 +31,11 @@ const EXPECTED_AFTER_RESIZE = {
   "auto-absolute": { left: 150, top: 90, width: 120, height: 60 },
 };
 
+// oracle-change: a Layers row is now a treeitem, not a button; it selects the same layer.
 async function selectLayer(app: App, name: string) {
   await app.page
     .getByRole("tree", { name: "Layers" })
-    .getByRole("button", { name, exact: true })
+    .getByRole("treeitem", { name, exact: true })
     .click();
   await expect.poll(() => app.selectedLayers()).toEqual([name]);
 }
@@ -44,11 +45,17 @@ async function chooseConstraint(
   axis: "Horizontal" | "Vertical",
   option: string,
 ) {
-  const trigger = app.page.getByRole("button", { name: "Constraints" });
-  if ((await trigger.getAttribute("aria-pressed")) !== "true")
-    await trigger.click();
+  // oracle-change: the Constraints controls are always shown inline, so there is no toggle to open first.
+  await expect(
+    app.page.getByRole("group", { name: "Constraints" }),
+  ).toBeVisible();
   await app.page.getByRole("combobox", { name: axis }).click();
   await app.page.getByRole("option", { name: option, exact: true }).click();
+  // oracle-change: the next axis menu must not open while this one is still closing, so wait for the chosen value to show.
+  await expect(app.page.getByRole("combobox", { name: axis })).toHaveText(
+    option,
+  );
+  await expect(app.page.getByRole("option")).toHaveCount(0);
 }
 
 async function resizeTo(app: App, width: number, height: number) {

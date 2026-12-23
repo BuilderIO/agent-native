@@ -67,6 +67,14 @@ export const agentConfig = z.object({
     .meta({
       doc: "App-specific settings for the reusable question-intake experiment. Only new users created while enabled receive an assignment.",
     }),
+  builderGatewayBaseUrl: z
+    .string()
+    .url()
+    .optional()
+    .meta({
+      env: ["BUILDER_GATEWAY_BASE_URL"],
+      doc: "Base URL of the Builder.io LLM gateway. Unset uses https://api.builder.io/agent-native/gateway/v1.",
+    }),
   builtInEngines: z
     .array(z.string().min(1))
     .min(1)
@@ -156,7 +164,7 @@ export const agentConfig = z.object({
     .optional()
     .meta({
       env: ["AGENT_HOSTED_RUN_SOFT_TIMEOUT_CEILING_MS"],
-      doc: "Longest foreground run soft timeout on a hosted runtime, in milliseconds, and the default there when runSoftTimeoutMs is unset. Unset keeps 40000. Raise it on hosts that allow long requests, such as Google Cloud Run.",
+      doc: "Longest foreground run soft timeout on a hosted runtime, in milliseconds, and the default there when runSoftTimeoutMs is unset. Unset keeps 40000 on Netlify, AWS Lambda, Vercel, and Cloudflare Pages, and 1500000 on Cloud Run, Fly, and Render, which stream long requests. Keep it below the host's own request timeout: Cloud Run defaults to 300 seconds, so raise the service timeout to at least 1800 or set this below it.",
     }),
   maxAutoContinuesPerTurn: z
     .number()

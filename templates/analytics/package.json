@@ -54,7 +54,7 @@
     "react-dom": "catalog:",
     "react-router": "^8.1.0",
     "sql-formatter": "15.7.3",
-    "zod": "^4.3.6"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@hookform/resolvers": "^5.2.2",

@@ -2,15 +2,57 @@ import { commentAttributionMessagesByLocale } from "../../shared/comment-attribu
 import { buildMessagesForLocale } from "../i18n-data";
 
 const database = {
+  subItems: "子项",
+  subItemsParentColumnName: "父项",
+  addSubItem: "添加子项",
+  newSubItemTitle: "新子项标题",
+  openSubItemsOf: "展开 {{title}} 的子项",
+  closeSubItemsOf: "收起 {{title}} 的子项",
+  subItemsContextRow: "因有子项匹配而显示",
+  failedToAddSubItem: "无法添加子项",
+  subItemAddedAtTopLevel: "已添加该行，但未能将其设为子项",
+  subItemLoop: "行不能嵌套在自身或其子项之下。",
+  subItemOneParent: "一行只能有一个父项。",
+  failedToTurnOnSubItems: "无法开启子项",
+  searchForAParent: "搜索父项",
+  removeParent: "移除父项",
+  dependencies: "依赖关系",
+  dependenciesBlockedByColumnName: "受阻于",
+  dependenciesBlockingColumnName: "阻止",
+  dependencyLoop:
+    "行不能受阻于自身，也不能受阻于它已直接或通过其他行阻止的行。",
+  dependencyRowNotEditable: "你无法编辑其中一行，因此无法更改它的“受阻于”。",
+  dependencyChanged: "保存时这些行已更改。请重试。",
+  failedToTurnOnDependencies: "无法开启依赖关系",
+  turnOffDependenciesQuestion: "要关闭依赖关系吗？",
+  turnOffDependenciesDescription:
+    "这会删除“受阻于”和“阻止”列及其中的所有链接，且无法撤销。",
+  turnOff: "关闭",
+  failedToTurnOffDependencies: "无法关闭依赖关系",
+  searchForABlocker: "搜索阻止这些行的行",
+  clearBlockedBy: "清空“受阻于”",
   githubLinkTitle: "关联 GitHub 文件夹",
   githubNewCollectionTitle: "从 GitHub 文件夹新建集合",
   githubLinkDescription:
-    "文件夹中的文档会以只读页面显示在这里，GitHub 上的文件有改动时会自动更新。",
+    "文件夹中的文档会以页面显示在这里，GitHub 上的文件有改动时会自动更新。",
   githubNewCollectionDescription:
-    "Content 会新建一个以文件夹命名的集合。文件夹中的文档会以只读页面显示在那里，GitHub 上的文件有改动时会自动更新。",
+    "Content 会新建一个以文件夹命名的集合。文件夹中的文档会以页面显示在那里，GitHub 上的文件有改动时会自动更新。",
   githubLinkUrlLabel: "GitHub 文件夹链接",
   githubLinkUrlHelp: "在 GitHub 上打开该文件夹，然后复制浏览器中的地址。",
   githubLinkCheck: "检查文件夹",
+  githubModeHeading: "编辑",
+  githubModeViewOnly: "仅查看",
+  githubModeViewOnlyHelp: "要修改页面，请在 GitHub 上编辑对应文件。",
+  githubModeReview: "写回前审阅",
+  githubModeReviewHelp:
+    "页面在这里编辑。Content 的 GitHub 机器人会在拉取请求中提议这些编辑，每次推送都会与它们合并。",
+  githubModeBotNotInstalled:
+    "要在这里编辑，此仓库需要安装 Content 的 GitHub 机器人。",
+  githubModeInstallBot: "在 GitHub 上安装机器人",
+  githubModeCheckAgain: "重新检查",
+  githubModeBotSuspended:
+    "Content 的 GitHub 机器人在此仓库中已被暂停。管理此仓库的人可以在 GitHub 设置中重新启用它。",
+  githubModeBotUnreachable: "无法检查此仓库中 Content 的 GitHub 机器人。",
   githubLinkReading: "正在读取 GitHub 上的文件夹…",
   githubConnectChecking: "正在检查你的 GitHub 连接…",
   githubConnectPrompt: "连接你的 GitHub 账户，Content 才能读取你的文件夹。",
@@ -151,6 +193,8 @@ const database = {
   sourceNoDetailsChosen: "尚未选择详细信息。",
   sourceLoadingPageContent: "正在加载页面内容：{{done}}/{{total}}",
   sourceEditingGitHub: "无法在这里编辑这些页面。请在 GitHub 中编辑。",
+  sourceEditingGitHubReview:
+    "可以在这里编辑这些页面。如果此仓库安装了 Content 的 GitHub 机器人，它会在拉取请求中提议这些编辑。每次推送到 GitHub 都会与这些编辑合并。",
   sourceEditingNotion: "无法在这里编辑 Notion 的详细信息。请在 Notion 中编辑。",
   sourceEditingBuilderDetails:
     "无法在这里编辑 Builder 的详细信息。请在 Builder 中编辑。",
@@ -172,6 +216,8 @@ const database = {
   sourceBuilderPublishConfirmBody: "审阅后从这里发送的编辑会立即更改线上网站。",
   sourceMatchedOn: "页面按 {{field}} 匹配。",
   sourceMatchedOnIgnoringCase: "页面按 {{field}} 匹配，忽略大小写。",
+  sourceAmbiguousMatch:
+    "由于多行源数据匹配，部分单元格为空。请检查匹配字段中是否有重复值。",
   sourceMatchedOnCustom: "页面按自定义规则以 {{field}} 匹配。",
   sourceUnlinkKeepsPages: "这些页面会保留在这里，并变为你可以编辑的页面。",
   sourceUnlinkKeepsDetailPages: "这些页面会保留在这里，你仍然可以编辑。",
@@ -367,6 +413,8 @@ const database = {
   checksOnly: "仅检查",
   pushed: "已推送",
   ready: "就绪",
+  openFullScreen: "全屏打开",
+  closeFullScreen: "退出全屏",
   openAsFullPage: "作为完整页面打开",
   pick: "并选择",
   addAStatusSelectMultiSelectOrCheckboxPropertyToGroup:
@@ -682,6 +730,12 @@ const databaseExactEnglish = {
 };
 
 const localFiles = {
+  localWorkingCopies: "本地工作副本",
+  workingCopyAdded: "{{time}}添加",
+  workingCopyUnavailable: "工作副本已不可用",
+  workingCopyMediaUnavailable: "无法向工作副本页面添加图片和媒体。",
+  workingCopyLocalMediaHidden: "工作副本中不显示本地媒体。",
+  workingCopyBlockHidden: "工作副本中不显示此块。",
   interruptedPicker:
     "上次文件夹选择器未能完成，因此已在此浏览器配置文件中停用。请使用 Agent-Native Desktop、Chrome、Edge 或其他 Chromium 浏览器。",
   unsupportedElectron:
@@ -734,6 +788,29 @@ const editor = {
   githubSourceReadOnly:
     "仅查看。此页面跟随 GitHub 中的文件，每次推送后都会更新。",
   githubSourceOpenFile: "在 GitHub 中打开",
+  githubSourceReview:
+    "此页面跟随 GitHub 中的一个文件。如果仓库安装了 Content 的 GitHub 机器人，它会在拉取请求中提议在这里所做的编辑。每次推送都会与这些编辑合并。",
+  githubSourceConflict:
+    "一次推送到 GitHub 的更改与这里的编辑冲突，所以此页面保留了自己的编辑，跳过了该版本的文件。",
+  githubSourceUseFile: "使用 GitHub 版本",
+  githubSourceUseFileConfirmTitle: "为此页面使用 GitHub 版本？",
+  githubSourceUseFileConfirmBody:
+    "页面的文本、标题和列会变成文件中的内容。之前的文本和标题会保留在历史记录中，之前的列值不会。",
+  githubSourceTakingFile: "正在使用 GitHub 版本…",
+  githubSourceUseFileFailed: "无法使用 GitHub 版本。请重试。",
+  githubSourceUseFileQueued:
+    "下次同步时将使用 GitHub 版本，除非在此之前有人编辑了页面。",
+  githubSourceTryAgain: "重试",
+  githubSourceUseFileHeldAgain:
+    "你提出请求后页面又被编辑过，因此保留了这些编辑，没有使用 GitHub 版本。",
+  githubSourceReviewSends:
+    "此页面跟随 GitHub 中的一个文件。在这里的编辑会进入拉取请求，每次推送都会与它们合并。",
+  githubWriteBackInPullRequest: "在 PR #{{number}} 中",
+  githubWriteBackWaiting: "新编辑等待中",
+  githubWriteBackWaitingReason: "此页面的新编辑正在等待发送到 GitHub。",
+  githubWriteBackRefused: "新编辑未发送",
+  githubWriteBackRefusedReason: "此页面的新编辑无法发送到 GitHub。",
+  githubWriteBackLine: "请查看文件的第 {{line}} 行。",
   syncedPageBuilder: "此页面来自 Builder 中的 {{name}} 模型。",
   syncedPageBuilderReadOnly: "在这里所做的编辑不会发送到 Builder。",
   syncedPageBuilderStageOnly:
@@ -743,6 +820,8 @@ const editor = {
     "此页面上的部分详细信息来自 Notion 中的 {{name}} 数据库，在这里仅供查看。",
   syncedPageSourceUnreadable: "无法确认此页面的来源。",
   syncedPageCheckAgain: "重试",
+  localFileMissing:
+    "文件已不可用。它已在磁盘上被移动或删除，因此无法编辑此页面。",
   textColor: "文本颜色",
   resizeColumns: "调整列宽",
   backgroundColor: "背景颜色",
@@ -922,6 +1001,8 @@ const editor = {
     imageAdded: "图片已添加",
     imagesAdded: "图片已添加",
     imageBroken: "图片无法加载",
+    audioBroken: "音频无法加载",
+    videoBroken: "视频无法加载",
     imageCopied: "图像已复制。",
     imageDownloadStarted: "图像下载开始。",
     imageLinkHint: "适用于网络上的任何图像",
@@ -1177,6 +1258,12 @@ const editor = {
     collapsibleBlockDescription: "可折叠块",
     database: "集合",
     databaseDescription: "在此页面中插入内联集合",
+    linkedView: "集合的链接视图",
+    linkedViewDescription: "在此处显示现有集合，并带有自己的标签页",
+    linkedViewSearch: "搜索集合…",
+    linkedViewLoading: "正在加载集合…",
+    linkedViewLoadFailed: "无法加载集合",
+    linkedViewEmpty: "未找到集合",
     collectionInline: "集合 — 内联",
     collectionInlineDescription: "在此页面中添加集合",
     collectionFullPage: "集合 — 整页",
@@ -1281,6 +1368,8 @@ const editor = {
     orgLinkCanView: "您组织中知道该链接的任何人都可以查看",
     pin: "固定",
     unpin: "取消固定",
+    fullWidth: "全宽",
+    fullWidthUpdateFailed: "无法更改页面宽度。",
     printDialogOpened: "打印对话框打开",
     printDialogOpenedDescription: "选择另存为 PDF 以完成导出。",
     pulledFromNotion: "从概念中拉出来。",
@@ -1539,9 +1628,11 @@ const rawLiterals = {
   publicDocument: {
     chat: "聊天",
     freeAndOpenSource: "在 GitHub 上免费开源",
+    openToRead: "在 Content 中打开此页面即可阅读。",
     pagePath: "页面路径",
     privateDescription: "打开此链接前，请让所有者将其共享给你的账户或工作区。",
     privateTitle: "此文档为私密文档",
+    restInContent: "这是页面的开头部分，其余内容在 Content 中。",
     signIn: "登录",
     signUp: "注册",
     signUpFree: "免费注册",
@@ -1593,6 +1684,12 @@ const comments = {
   suggestionRemoveText: "删除“{{text}}”",
   suggestionAddParagraph: "添加段落“{{text}}”",
   suggestionRemoveParagraph: "删除段落“{{text}}”",
+  suggestionFormat: "设置“{{text}}”的格式：{{formats}}",
+  suggestionRemoveFormat: "清除“{{text}}”的格式：{{formats}}",
+  suggestionAddLineBreak: "在“{{text}}”后添加换行",
+  suggestionRemoveLineBreak: "删除“{{text}}”后的换行",
+  suggestionAddParagraphBreak: "在“{{text}}”后另起一段",
+  suggestionRemoveParagraphBreak: "将“{{text}}”与下一段合并",
   suggestionDetails: "建议详情",
   proposalEditCount_other: "{{count}} 项编辑",
   acceptRemaining: "接受其余编辑",
@@ -1649,6 +1746,7 @@ const reference = {
 const sidebarPinned = {
   recent: "最近访问",
   customizeSidebar: "自定义侧边栏",
+  sections: "侧边栏分区",
   noRecentVisits: "暂无最近访问记录",
   noPinnedItems: "暂无已固定项目",
   showMore: "显示更多",
@@ -1700,6 +1798,12 @@ const exactEnglish = {
     suggestionRejectFailed: "无法拒绝此建议",
     proposalAcceptFailed: "无法接受这些建议",
     proposalRejectFailed: "无法拒绝这些建议",
+    suggestionUndoAcceptFailed: "无法撤销接受此建议",
+    suggestionUndoAcceptEdited:
+      "接受后其文字已被编辑，因此仍保持已接受。请自行改回文字。",
+    suggestionUndoAcceptDecidedAgain:
+      "此后它已被重新打开或再次接受，因此保持现状。",
+    suggestionRedoAcceptChanged: "撤销接受后它已被更改，因此保持现状。",
     suggestionDecisionReverted: "它已恢复为待处理。之后输入的内容都已保留。",
     proposalDecisionReverted: "它们已恢复为待处理。之后输入的内容都已保留。",
     suggestionAmendmentFailed: "无法保存建议",
@@ -1828,6 +1932,26 @@ const history = {
   historyGroupGitHub: "从 GitHub 同步",
   historyGroupOperation: "操作",
   historyGroupRestore: "恢复",
+  historyGroupNamed: "命名版本",
+  historyAllChanges: "所有更改",
+  historyCompareIdentical: "此版本与当前页面相同。",
+  historyCompareLabel: "从此版本到当前页面的更改",
+  historyCompareLoadError: "无法与当前页面比较。",
+  historyCompareTitle: "标题",
+  historyCompareWithCurrent: "与当前版本比较",
+  historyNameCurrentVersion: "命名当前版本",
+  historyNameVersion: "命名此版本",
+  historyNamedVersions: "已命名的版本",
+  historyPreview: "预览",
+  historyRemoveVersionName: "移除名称",
+  historyRenameVersion: "重命名",
+  historySaveVersionName: "保存名称",
+  historyVersionNameFailed: "无法命名此版本。",
+  historyVersionNameLabel: "版本名称",
+  historyVersionNameRemoved: "已移除名称。",
+  historyVersionNameTaken: "此页面的另一个版本已命名为“{{name}}”。",
+  historyVersionNamed: "已保存为“{{name}}”。",
+  historyViewMode: "显示",
   historyGroupUndo: "撤销",
   historyGroupAgentUndo: "代理撤销",
   historyViewChanges: "查看更改",
@@ -2020,6 +2144,17 @@ const overrides = {
     labCreativeContext: "创意上下文",
     labCreativeContextDescription:
       "在 Content 中连接并复用受管控的参考上下文。",
+    labRules: "规则",
+    labRulesDescription: "在添加行或其他列发生变化时，自动设置集合中的某一列。",
+    labSubItems: "子项",
+    labSubItemsDescription:
+      "在表格和列表视图中将集合的行嵌套在父行之下，并在每一行的页面上列出其子项。",
+    labDependencies: "依赖关系",
+    labDependenciesDescription:
+      "为集合添加“受阻于”和“阻止”列，让每一行都能标明它在等待哪些行。",
+    labSaveCheck: "页面保存检查",
+    labSaveCheckDescription:
+      "比较您输入时 Content 保存的内容与新保存方式会保存的内容。页面照常保存，结果中绝不包含您写的内容。",
     labSlashAdvancedCode: "高级代码块",
     labSlashAdvancedCodeDescription: "在斜杠菜单中添加代码和代码标签页块。",
     labSlashLayouts: "布局块",
@@ -2045,6 +2180,9 @@ const overrides = {
     pageMissing: "此页面不存在",
     pageInTrash: "此页面在回收站中",
     pageInTrashAskOwner: "请让所有者恢复它。",
+    pageInTrashFileDeleted:
+      "它的文件已被删除或移出文件夹，因此此页面已移到回收站。恢复它不会重新创建文件。",
+    localFileGone: "文件已不可用",
     openTrash: "打开回收站",
     goToMyPages: "前往我的页面",
     noPageDescription: "从侧边栏选择页面，或创建新页面开始。",
@@ -2173,6 +2311,7 @@ const overrides = {
     t3NewThread: "新对话",
     t3PickedThread: "已选对话",
     t3LastAnsweredHere: "上次在此页面回复的对话",
+    t3AnsweringThisDiscussion: "正在回复此讨论的对话",
     t3OtherThreads: "最近的对话",
     t3NoThreads: "没有匹配的对话。",
     t3ThreadsLoadFailed: "无法连接 T3 Code 来列出对话。",

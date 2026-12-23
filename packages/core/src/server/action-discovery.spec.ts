@@ -1067,6 +1067,19 @@ describe("action discovery", () => {
     expect(registry["list-review-comments"].readOnly).toBe(true);
   });
 
+  it("merges the Leave out actions, which only the person can call", async () => {
+    const registry: Parameters<typeof mergeCoreSharingActions>[0] = {};
+    await mergeCoreSharingActions(registry);
+
+    expect(registry["context-leave-out-list"]).toMatchObject({
+      readOnly: true,
+      toolCallable: false,
+    });
+    expect(registry["context-leave-out-set"]).toMatchObject({
+      toolCallable: false,
+    });
+  });
+
   it("classifies every merged core action as grouped or explicitly always-on", async () => {
     const registry: Record<string, any> = {};
     await mergeCoreSharingActions(registry);

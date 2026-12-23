@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="350" viewBox="0 0 560 350" font-family="system-ui, sans-serif" font-size="22" fill="#16383b">
+  <title>TextureCraft · Five PNGs from one painted tile</title>
+  <desc>Only the height map was 16-bit. Height and metallic each contained a single color.</desc>
+  <rect width="560" height="350" rx="18" fill="#f3f8f6"/>
+  <path d="M0 18Q0 0 18 0H542Q560 0 560 18V62H0Z" fill="#173d40"/>
+  <g font-weight="600" fill="white">
+    <text x="24" y="40">Map</text>
+    <text x="316" y="40" text-anchor="end">Depth</text>
+    <text x="534" y="40" text-anchor="end">Distinct colors</text>
+  </g>
+  <path d="M22 89H538" stroke="#c9d8d5"/>
+  <text x="24" y="120">Base color</text>
+  <text x="316" y="120" text-anchor="end">8-bit</text>
+  <text x="534" y="120" font-weight="600" fill="#006554" text-anchor="end">44</text>
+  <path d="M22 137H538" stroke="#c9d8d5"/>
+  <text x="24" y="168">Roughness</text>
+  <text x="316" y="168" text-anchor="end">8-bit</text>
+  <text x="534" y="168" font-weight="600" fill="#006554" text-anchor="end">52</text>
+  <path d="M22 185H538" stroke="#c9d8d5"/>
+  <text x="24" y="216">Normal</text>
+  <text x="316" y="216" text-anchor="end">8-bit</text>
+  <text x="534" y="216" font-weight="600" fill="#006554" text-anchor="end">2</text>
+  <path d="M22 233H538" stroke="#c9d8d5"/>
+  <text x="24" y="264">Metallic</text>
+  <text x="316" y="264" text-anchor="end">8-bit</text>
+  <text x="534" y="264" font-weight="600" fill="#944601" text-anchor="end">1</text>
+  <path d="M22 281H538" stroke="#c9d8d5"/>
+  <text x="24" y="312">Height</text>
+  <text x="316" y="312" text-anchor="end">16-bit</text>
+  <text x="534" y="312" font-weight="600" fill="#944601" text-anchor="end">1</text>
+</svg>

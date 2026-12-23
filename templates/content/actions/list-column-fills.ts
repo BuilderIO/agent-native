@@ -6,7 +6,7 @@ import { columnFillOutput } from "./_column-fill-output.js";
 
 export default defineAction({
   description:
-    "List the current user's latest column fill for each column of a collection, with each cell's progress.",
+    "List the current user's latest column fill for each column of a collection, and the fills their rules started in the last day (ruleId set), with each cell's progress.",
   readOnly: true,
   http: { method: "GET" },
   mcpTool: false,

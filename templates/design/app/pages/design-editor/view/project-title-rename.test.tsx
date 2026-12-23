@@ -1,10 +1,9 @@
 // @vitest-environment jsdom
+import { TooltipProvider } from "@agent-native/toolkit/ui/base-ui/tooltip";
 import { act } from "react";
 import { createRoot } from "react-dom/client";
 import { MemoryRouter } from "react-router";
 import { expect, it, vi } from "vitest";
-
-import { TooltipProvider } from "@/components/ui/tooltip";
 
 import { renderProjectTitleControl } from "./project-title-control";
 
@@ -45,7 +44,7 @@ it("focuses the original-sized rename input without opening a tooltip", async ()
     await act(async () => {
       root.render(
         <MemoryRouter>
-          <TooltipProvider delayDuration={0}>{control}</TooltipProvider>
+          <TooltipProvider delay={0}>{control}</TooltipProvider>
         </MemoryRouter>,
       );
     });
@@ -53,11 +52,11 @@ it("focuses the original-sized rename input without opening a tooltip", async ()
     if (!input) throw new Error("Missing rename input");
     expect(document.activeElement).toBe(input);
     expect(input.value).toBe(title);
-    expect(input.className).toContain("h-7");
-    expect(input.className).toContain("px-1");
-    expect(input.className).toContain("py-0");
-    expect(input.className).toContain("text-[13px]");
-    expect(input.className).toContain("font-medium");
+    // oracle-change: the Base UI Input owns its size, and the rename input now takes the default 24px control size to match the title button
+    expect(input.closest('[data-size="sm"]')).toBeNull();
+    expect(input.getAttribute("aria-label")).toBe(
+      "designEditor.fileMenu.rename",
+    );
     expect(document.body.querySelector('[role="tooltip"]')).toBeNull();
   } finally {
     await act(async () => root.unmount());

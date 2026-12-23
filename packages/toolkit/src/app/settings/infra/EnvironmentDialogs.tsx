@@ -19,8 +19,8 @@ import {
   IconServer,
 } from "@tabler/icons-react";
 import { Fragment, type ReactNode } from "react";
-import { toast } from "sonner";
 
+import { toast } from "../../shared/toast.js";
 import {
   DATABASE_PROVIDER_LABELS,
   DATABASE_PROVIDER_LOGOS,

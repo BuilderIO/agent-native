@@ -1,4 +1,7 @@
 @layer components {
+  .design-property-inspector-presets {
+    --menu-min-width: calc(var(--control-height-4) * 3);
+  }
   .design-property-inspector {
     --_field-inset: var(--inspector-inset-start, var(--space-4));
     --_action-inset: var(--inspector-inset-end, var(--space-2));
@@ -20,6 +23,9 @@
     min-block-size: var(--design-selection-height, var(--control-height-4));
     box-shadow: inset 0 -1px var(--line-subtle);
   }
+  .design-property-inspector-selection:has(+ .inspector-section) {
+    box-shadow: none;
+  }
   .design-property-inspector-locked {
     margin: 0;
     padding: 0;
@@ -35,8 +41,14 @@
   ) {
     padding-block-end: 0;
   }
-  .design-property-inspector-section h3 {
+  .design-property-inspector-section > .inspector-section-header h3 {
     margin: 0;
+    font-weight: var(--font-weight-semibold);
+  }
+  /* An empty section's title is a button that adds its first row; its padding
+     must not move the label off the column the populated title sits on. */
+  .design-property-inspector-section h3 > .button {
+    margin-inline-start: calc(-1 * var(--space-2));
   }
   .design-property-inspector-property-actions,
   .design-property-inspector-instance-heading,
@@ -84,8 +96,9 @@
     width: 100%;
   }
   .design-property-inspector-instance > .select-trigger {
-    margin-block-start: var(--space-5);
+    margin-block-start: var(--space-2);
   }
+  .design-property-inspector .inspector-grid,
   .design-property-inspector-section > .inspector-content {
     grid-template-columns: var(--_property-tracks);
     gap: var(--_field-gap);
@@ -104,9 +117,17 @@
     margin-inline-end: var(--_field-end-offset);
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+  .design-property-inspector-section
+    > .inspector-content
+    > .design-property-inspector-triplet {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
   .design-property-inspector-position-pair
     > .design-property-inspector-transform {
     margin-inline-end: calc(-1 * var(--_field-end-offset));
+  }
+  .design-property-inspector .design-property-inspector-triplet {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
   .design-property-inspector .inspector-grid > button:nth-child(3),
   .design-property-inspector .inspector-grid > .col-span-2 + button {
@@ -146,32 +167,48 @@
     grid-auto-flow: column;
     grid-auto-columns: minmax(var(--_action-track), max-content);
     justify-items: center;
-    gap: 0;
+    gap: var(--space-1);
   }
-  .design-property-inspector-layout
-    .input-slot[data-side="right"]:has(> .icon-button) {
-    padding-inline-start: 0;
+  /* A field's value starts on the same column for text and icon prefixes.
+     Only the decorative menu indicator can yield its space to a narrow value. */
+  .design-property-inspector .inspector-grid .number-field-scrub-area {
+    min-inline-size: var(--size-3);
+    padding-inline: var(--space-1);
+    justify-content: center;
   }
-  .design-property-inspector-layout
-    .number-field-scrub-area:has(
-      + .input-slot[data-side="right"] > .icon-button
+  .design-property-inspector
+    .inspector-grid
+    .number-field
+    > .input-slot[data-side="right"]:has(
+      > [data-property-token-chevron],
+      > .icon-button
     ) {
-    padding-inline-end: var(--control-gap);
+    inline-size: var(--size-3);
+    padding-inline: 0;
+    justify-content: center;
   }
   .design-property-inspector-layout
-    .inspector-field:has(.input-slot > .icon-button) {
-    container: inspector-dimension / inline-size;
+    .input-slot[data-side="right"]
+    > .icon-button {
+    width: var(--control-height-3);
+    height: var(--control-height-3);
   }
-  @container inspector-dimension (max-width: 5rem) {
-    .design-property-inspector-layout
-      .number-field-scrub-area:has(
-        + .input-slot[data-side="right"] > .icon-button
-      ) {
-      padding-inline: var(--space-1) calc(var(--space-1) / 2);
-    }
-    .design-property-inspector-layout
-      .input-slot[data-side="right"]:has(> .icon-button) {
-      padding-inline-end: 0;
+  .design-property-inspector-constraint {
+    container: inspector-constraint / inline-size;
+    min-inline-size: 0;
+  }
+  .design-property-inspector
+    .inspector-grid
+    .design-property-inspector-constraint
+    .number-field-scrub-area {
+    inline-size: calc(var(--size-5) + var(--space-1));
+    padding-inline: 0;
+    white-space: nowrap;
+  }
+  /* 44px label, 36px for four digits, 24px indicator. */
+  @container inspector-constraint (width < 104px) {
+    .input-slot[data-side="right"]:has(> [data-property-token-chevron]) {
+      display: none;
     }
   }
   .design-property-inspector-transform {
@@ -196,30 +233,5 @@
     color: var(--fg-default);
     font-family: var(--font-family-mono);
     font-size: var(--font-size-1);
-  }
-  .design-property-inspector-responsive-rule {
-    display: grid;
-    grid-template-columns:
-      minmax(0, var(--inspector-rule-width, 11rem))
-      var(--_action-track);
-    gap: var(--space-1) var(--_field-gap);
-    align-items: center;
-  }
-  .design-property-inspector-responsive-rule:last-child {
-    padding-block-end: var(--space-3);
-  }
-  .design-property-inspector-responsive-rule > button.icon-button {
-    justify-self: center;
-  }
-  .design-property-inspector-responsive-rule .select-trigger {
-    grid-column: 1;
-    width: 100%;
-  }
-  .design-property-inspector-responsive-rule code {
-    grid-column: 1/-1;
-    color: var(--fg-muted);
-    font-family: var(--font-family-mono);
-    font-size: var(--font-size-1);
-    line-height: var(--line-height-1);
   }
 }

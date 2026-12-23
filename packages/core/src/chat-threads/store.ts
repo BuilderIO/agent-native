@@ -51,6 +51,7 @@ import { defineStore } from "../db/store-registry.js";
 import { fromMigrationEntries } from "../db/versioned-store-migrations.js";
 import { widenIntColumnsToBigInt } from "../db/widen-columns.js";
 import { getRequestOrgId } from "../server/request-context.js";
+import { AGENT_THREAD_QUERY_PARAM } from "../shared/agent-sidebar-url.js";
 import {
   assertNoInlineImageBytes,
   stripInlineBytes,
@@ -1469,7 +1470,7 @@ export function registerChatThreadsShareable(): void {
     displayName: "Chat",
     titleColumn: "title",
     getResourcePath: (thread) =>
-      `/?thread=${encodeURIComponent(String(thread.id ?? ""))}`,
+      `/?${AGENT_THREAD_QUERY_PARAM}=${encodeURIComponent(String(thread.id ?? ""))}`,
     getDb: () => getChatThreadsDb(),
     assertSharingChange: async ({ resource, change }) => {
       if (change.kind === "visibility" && change.visibility === "private")
@@ -1517,10 +1518,14 @@ export async function resolveThreadAccess(
   threadId: string | null | undefined,
   minRole: ShareRole | "owner" = "viewer",
   ctx: Omit<AccessContext, "userEmail"> = {},
+  alreadyReadThread?: ChatThread,
 ): Promise<ChatThread | null> {
   if (!userEmail || !threadId) return null;
   if (!(await hasThreadAccess(userEmail, threadId, minRole, ctx))) return null;
-  const thread = await getThread(threadId);
+  const thread =
+    alreadyReadThread?.id === threadId
+      ? alreadyReadThread
+      : await getThread(threadId);
   if (!thread) return null;
   if (
     normalizeAccessEmail(thread.ownerEmail) === normalizeAccessEmail(userEmail)
@@ -1613,7 +1618,9 @@ export async function resolveThreadsAccess(
   return threads;
 }
 
-export async function getThread(id: string): Promise<ChatThread | null> {
+async function getThreadRecord(
+  id: string,
+): Promise<{ thread: ChatThread; storedMessageCount: number } | null> {
   await ensureTable();
   const client = getDbExec();
   // guard:allow-unscoped — internal lookup; request handlers validate owner/share access before returning or mutating data
@@ -1622,7 +1629,15 @@ export async function getThread(id: string): Promise<ChatThread | null> {
     args: [id],
   });
   if (rows.length === 0) return null;
-  return rowToThread(rows[0]);
+  return {
+    thread: rowToThread(rows[0]),
+    storedMessageCount: Number(rows[0].message_count),
+  };
+}
+
+export async function getThread(id: string): Promise<ChatThread | null> {
+  const record = await getThreadRecord(id);
+  return record === null ? null : record.thread;
 }
 
 /**
@@ -2610,6 +2625,53 @@ function parseThreadData(value: string): any {
   }
 }
 
+function threadConversationSignature(
+  threadData: Record<string, unknown>,
+): string {
+  const agentKit =
+    threadData.agentKit &&
+    typeof threadData.agentKit === "object" &&
+    !Array.isArray(threadData.agentKit)
+      ? (threadData.agentKit as Record<string, unknown>)
+      : {};
+  const runs = Array.isArray(agentKit.runs)
+    ? agentKit.runs.map((value) => {
+        const run =
+          value && typeof value === "object" && !Array.isArray(value)
+            ? (value as Record<string, unknown>)
+            : {};
+        return {
+          id: run.id,
+          status: run.status,
+          lastSequence: run.lastSequence,
+          startedAt: run.startedAt,
+          completedAt: run.completedAt,
+          activeMessageId: run.activeMessageId,
+        };
+      })
+    : [];
+
+  return JSON.stringify(
+    {
+      headId: typeof threadData.headId === "string" ? threadData.headId : null,
+      messages: Array.isArray(threadData.messages) ? threadData.messages : [],
+      agentKit: {
+        messages: Array.isArray(agentKit.messages) ? agentKit.messages : [],
+        toolCalls: Array.isArray(agentKit.toolCalls) ? agentKit.toolCalls : [],
+        runs,
+      },
+    },
+    (_key, value) =>
+      value && typeof value === "object" && !Array.isArray(value)
+        ? Object.fromEntries(
+            Object.entries(value).sort(([left], [right]) =>
+              left < right ? -1 : left > right ? 1 : 0,
+            ),
+          )
+        : value,
+  );
+}
+
 /**
  * Replace a thread's data through the same compare-and-set write `renameThread`
  * uses, without the client-save merge.
@@ -2714,8 +2776,9 @@ export async function updateThreadData(
 
   for (let attempt = 0; attempt < maxAttempts; attempt++) {
     try {
-      const current = await getThread(id);
-      if (!current) return false;
+      const currentRecord = await getThreadRecord(id);
+      if (!currentRecord) return false;
+      const { thread: current, storedMessageCount } = currentRecord;
 
       const safeCurrentThreadData = stripInlineBytes(
         parseThreadData(current.threadData),
@@ -2759,11 +2822,18 @@ export async function updateThreadData(
       // Client snapshots can predate their upload URL, so inline bytes become a
       // visible placeholder rather than failing the save; legacy rows are
       // scrubbed on their next write.
-      nextThreadData = JSON.stringify(stripInlineBytes(merged, "placeholder"));
+      const persistedMerged = stripInlineBytes(merged, "placeholder");
+      nextThreadData = JSON.stringify(persistedMerged);
       assertPersistableThreadData(nextThreadData, "thread_data");
       nextMessageCount = countThreadMessages(merged, messageCount);
 
-      const nextUpdatedAt = Math.max(Date.now(), current.updatedAt + 1);
+      const conversationChanged =
+        threadConversationSignature(
+          normalizeThreadRepository(safeCurrentThreadData),
+        ) !== threadConversationSignature(persistedMerged);
+      const nextUpdatedAt = conversationChanged
+        ? Math.max(Date.now(), current.updatedAt + 1)
+        : current.updatedAt;
       // Completion persistence can race the separate generated-title save.
       // Keep a title already committed by that save when this caller only has
       // its stale empty snapshot.
@@ -2793,56 +2863,91 @@ export async function updateThreadData(
           : typeof transformed === "object" && transformed.preview !== undefined
             ? transformed.preview
             : preview;
-      let beforeUpdateRejected = false;
-      const write = async (tx: DbExec) => {
-        if (options.beforeUpdate && !(await options.beforeUpdate(tx))) {
-          beforeUpdateRejected = true;
-          return { rows: [], rowsAffected: 0 };
-        }
-        const result = await tx.execute({
-          sql: `UPDATE chat_threads SET thread_data = ?, title = ?, preview = ?, message_count = COALESCE(?, message_count), updated_at = ? WHERE id = ? AND updated_at = ? AND LOWER(owner_email) = LOWER(?)`,
-          args: [
-            nextThreadData,
-            nextTitle,
-            nextPreview,
-            options.preserveCurrentMetadata ? null : nextMessageCount,
-            nextUpdatedAt,
-            id,
-            current.updatedAt,
-            current.ownerEmail,
-          ],
-        });
-        if (result.rowsAffected > 0) await options.afterUpdate?.(tx);
-        return result;
-      };
       const fence = currentExecutionFence();
-      const result = options.transaction
-        ? await withDbExec(options.transaction, () =>
-            withFencedExecutionWrite(write, { threadId: id }),
-          )
-        : fence
-          ? await withFencedExecutionWrite(write, { threadId: id })
-          : options.beforeUpdate || options.afterUpdate
-            ? client.transaction
-              ? await client.transaction(write)
-              : (() => {
-                  throw new Error(
-                    "Atomic thread-data callbacks require transaction support",
-                  );
-                })()
-            : await withFencedExecutionWrite(write, { threadId: id });
+      const unchangedSnapshot =
+        nextThreadData === current.threadData &&
+        nextTitle === current.title &&
+        nextPreview === current.preview &&
+        (options.preserveCurrentMetadata ||
+          nextMessageCount === storedMessageCount) &&
+        !options.beforeUpdate &&
+        !options.afterUpdate &&
+        annotationConflicts.length === 0;
 
-      if (beforeUpdateRejected) return false;
+      if (unchangedSnapshot) {
+        const confirmUnchanged = (tx: DbExec) =>
+          tx.execute({
+            sql: `SELECT 1 FROM chat_threads WHERE id = ? AND updated_at = ? AND LOWER(owner_email) = LOWER(?) AND thread_data = ? AND title = ? AND preview = ? AND message_count = ?`,
+            args: [
+              id,
+              current.updatedAt,
+              current.ownerEmail,
+              current.threadData,
+              current.title,
+              current.preview,
+              storedMessageCount,
+            ],
+          });
+        const currentUnchanged = options.transaction
+          ? await withDbExec(options.transaction, () =>
+              withFencedExecutionWrite(confirmUnchanged, { threadId: id }),
+            )
+          : await withFencedExecutionWrite(confirmUnchanged, { threadId: id });
+        if (currentUnchanged.rows.length > 0) return true;
+        lastConflict = true;
+      } else {
+        const write = async (tx: DbExec) => {
+          if (options.beforeUpdate && !(await options.beforeUpdate(tx))) {
+            return null;
+          }
+          const result = await tx.execute({
+            sql: `UPDATE chat_threads SET thread_data = ?, title = ?, preview = ?, message_count = COALESCE(?, message_count), updated_at = ? WHERE id = ? AND updated_at = ? AND LOWER(owner_email) = LOWER(?) AND thread_data = ? AND title = ? AND preview = ? AND message_count = ?`,
+            args: [
+              nextThreadData,
+              nextTitle,
+              nextPreview,
+              options.preserveCurrentMetadata ? null : nextMessageCount,
+              nextUpdatedAt,
+              id,
+              current.updatedAt,
+              current.ownerEmail,
+              current.threadData,
+              current.title,
+              current.preview,
+              storedMessageCount,
+            ],
+          });
+          if (result.rowsAffected > 0) await options.afterUpdate?.(tx);
+          return result;
+        };
+        const result = options.transaction
+          ? await withDbExec(options.transaction, () =>
+              withFencedExecutionWrite(write, { threadId: id }),
+            )
+          : fence
+            ? await withFencedExecutionWrite(write, { threadId: id })
+            : options.beforeUpdate || options.afterUpdate
+              ? client.transaction
+                ? await client.transaction(write)
+                : (() => {
+                    throw new Error(
+                      "Atomic thread-data callbacks require transaction support",
+                    );
+                  })()
+              : await withFencedExecutionWrite(write, { threadId: id });
 
-      if (result.rowsAffected > 0) {
-        for (const conflict of annotationConflicts) {
-          options.onAnnotationConflict?.(conflict);
+        if (result === null) return false;
+
+        if (result.rowsAffected > 0) {
+          for (const conflict of annotationConflicts) {
+            options.onAnnotationConflict?.(conflict);
+          }
+          emitChatThreadChange(id);
+          return true;
         }
-        emitChatThreadChange(id);
-        return true;
-      }
 
-      lastConflict = true;
+        lastConflict = true;
+      }
     } catch (error) {
       if (options.transaction) throw error;
       if (error instanceof QueuedSubmissionAdmissionError) throw error;
@@ -3272,7 +3377,6 @@ export async function hasPendingQueuedSubmissionReceipt(
   tx: DbExec,
   threadId: string,
 ): Promise<boolean> {
-  await ensureTable();
   const { rows } = await tx.execute({
     sql: `SELECT message_id, payload_json FROM agent_chat_submission_inbox
           WHERE thread_id = ? AND state = 'queued'
@@ -3388,6 +3492,7 @@ export async function markQueuedSubmissionSubmitted(
     actor: QueuedSubmissionActor;
     message?: QueuedMessage;
     hashInput?: AgentSubmissionPayload;
+    messageIsQueueProjection?: boolean;
   },
 ): Promise<void> {
   const { threadId, messageId, runId } = input;
@@ -3395,7 +3500,7 @@ export async function markQueuedSubmissionSubmitted(
   const existing = await readQueuedSubmissionReceipt(tx, threadId, messageId);
   const payloadHash = input.hashInput
     ? hashQueuedSubmissionPayload(threadId, input.hashInput)
-    : input.message
+    : input.message && !input.messageIsQueueProjection
       ? hashQueuedSubmissionPayload(threadId, input.message)
       : undefined;
   if (existing) {

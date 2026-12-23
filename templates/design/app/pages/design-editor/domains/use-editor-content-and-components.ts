@@ -1,5 +1,6 @@
 import { useActionQuery, callAction } from "@agent-native/core/client/hooks";
 import { reportWriteFailure } from "@agent-native/core/client/write-failure";
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import {
   buildCodeLayerProjection,
   type CodeLayerProjection,
@@ -15,7 +16,6 @@ import { sourcePositionPrecision } from "@shared/source-mode";
 import { sourceContentHash } from "@shared/source-workspace";
 import { useState, useCallback, useRef, useMemo } from "react";
 import { flushSync } from "react-dom";
-import { toast } from "sonner";
 
 import { inspectCodeDataForElement } from "@/components/design/edit-panel/inspect-code-source";
 import { type InspectCodeData } from "@/components/design/EditPanel";
@@ -25,6 +25,7 @@ import {
   waitForShaderWriteToSettle,
   type ShaderSourceTransform,
 } from "@/components/design/shader-source-coordination";
+import { noteUserAction } from "@/lib/app-events";
 import {
   acknowledgeClipboardContentMutation,
   type ClipboardContentMutationPublication,
@@ -52,7 +53,10 @@ import {
   type LinkedComponentActionResult,
   type LinkedComponentMutationQueueArgs,
 } from "../commands/linked-component-mutation";
-import { resolveLinkedComponentSelection } from "../commands/linked-component-structure";
+import {
+  linkedComponentSelectionContent,
+  resolveLinkedComponentSelection,
+} from "../commands/linked-component-structure";
 import { runOverviewPrimitiveReparent } from "../commands/overview-primitive-reparent";
 import { runShaderSourceEdit } from "../commands/shader-source-edit";
 import { runtimeMultiplicityForElementProvenance } from "../editor-helpers";
@@ -126,6 +130,8 @@ export function useEditorContentAndComponents({
   } = editorCore;
   const {
     setActiveLeftPanel,
+    uiHidden,
+    setUiHidden,
     setMinimalUi,
     setSelectedLayerIdsState,
     invalidateRenderedElementInfo,
@@ -201,7 +207,6 @@ export function useEditorContentAndComponents({
     replacePreviewContent,
   } = editorLiveEditsAndPresence;
   const requestLocalhostWriteRef = useRef<RequestLocalhostWrite | null>(null);
-  const [uiHidden, setUiHidden] = useState(false);
   const contentHistorySelectionAfterRef =
     useRef<ContentHistorySelectionAfterMap>(new WeakMap());
   const suppressContentHistoryRef = useRef(false);
@@ -218,7 +223,9 @@ export function useEditorContentAndComponents({
       ) {
         return true;
       }
-      toast.info(t("visualEditor.saving"), {
+      toast.add({
+        color: "info",
+        title: t("visualEditor.saving"),
         id: `design-source-linked-edit-pending:${fileId}`,
       });
       return false;
@@ -400,7 +407,10 @@ export function useEditorContentAndComponents({
           "authored-jsx-literal" &&
         !selectedComponentLocalSource
       ) {
-        toast.error(t("designEditor.toasts.componentCreateFailed"));
+        toast.add({
+          type: "error",
+          title: t("designEditor.toasts.componentCreateFailed"),
+        });
         return;
       }
       const current = linkedComponentMutationQueueRef.current;
@@ -457,11 +467,17 @@ export function useEditorContentAndComponents({
               );
             }
             if (!outcome.historyRecorded) {
-              toast.error(t("designEditor.toasts.componentCreateFailed"));
+              toast.add({
+                type: "error",
+                title: t("designEditor.toasts.componentCreateFailed"),
+              });
               return;
             }
             if (outcome.hostSync === "accepted") {
-              toast.success(t("designEditor.toasts.componentCreated"));
+              toast.add({
+                type: "success",
+                title: t("designEditor.toasts.componentCreated"),
+              });
             }
           })
           .catch((error: unknown) => {
@@ -668,7 +684,12 @@ export function useEditorContentAndComponents({
             ),
         },
       );
-      if (result.status === "accepted") invalidateRenderedElementInfo();
+      if (result.status === "accepted") {
+        invalidateRenderedElementInfo();
+        if (options.persist !== false && !options.previewOnly) {
+          noteUserAction({ kind: "edit", frameId: activeFile.id });
+        }
+      }
       return result;
     },
     [
@@ -761,7 +782,12 @@ export function useEditorContentAndComponents({
             ),
         },
       );
-      if (result.status === "accepted") invalidateRenderedElementInfo();
+      if (result.status === "accepted") {
+        invalidateRenderedElementInfo();
+        if (options.persist !== false && !options.previewOnly) {
+          noteUserAction({ kind: "edit", frameId: fileId });
+        }
+      }
       return result;
     },
     [
@@ -937,9 +963,11 @@ export function useEditorContentAndComponents({
             queryKey: ["action", "get-design"],
           }),
         reportFailure: (message) =>
-          toast.error(message, {
+          toast.add({
+            type: "error",
+            title: message,
             id: `linked-component:${id}`,
-            duration: 4000,
+            timeout: 4000,
           }),
       }
     : null;
@@ -1051,11 +1079,12 @@ export function useEditorContentAndComponents({
       ) {
         throw new Error(t("common.genericError"));
       }
-      const content =
-        file && file.sourceState !== "error"
-          ? getScreenContent(selection.fileId)
-          : hydratedContent;
-      if (content === undefined) throw new Error(t("common.genericError"));
+      const currentContent = getScreenContent(selection.fileId);
+      const content = linkedComponentSelectionContent({
+        sourceState: file?.sourceState,
+        currentContent,
+        hydratedContent,
+      });
       const { snapshot, nodes } = resolveLinkedComponentSelection({
         ...selection,
         content,
@@ -1096,7 +1125,10 @@ export function useEditorContentAndComponents({
           state.content,
         );
       } catch {
-        toast.error(t("designEditor.componentInstances.resolveMainFailed"));
+        toast.add({
+          type: "error",
+          title: t("designEditor.componentInstances.resolveMainFailed"),
+        });
       } finally {
         releaseSource?.();
       }
@@ -1104,15 +1136,11 @@ export function useEditorContentAndComponents({
     [applyLinkedComponentSelection, sourceLoader, t],
   );
 
-  const handleOpenLibraryComponent = selectLinkedComponentNode;
-  const [libraryComponentsOpen, setLibraryComponentsOpen] = useState(false);
-  const { data: componentLibrary, isLoading: libraryComponentsLoading } =
-    useActionQuery(
-      "list-design-components",
-      { designId: id ?? "" },
-      { enabled: Boolean(id) && libraryComponentsOpen },
-    );
-  const libraryComponents = componentLibrary?.components;
+  const handleSelectComponentFromLibrary = useCallback(
+    (target: { fileId: string; nodeId: string }) =>
+      selectLinkedComponentNode(target),
+    [selectLinkedComponentNode],
+  );
 
   const handleGoToMainComponentMenuAction = useCallback(() => {
     if (!id || !selectedInstanceActionNodeId) return;
@@ -1131,29 +1159,38 @@ export function useEditorContentAndComponents({
           main?: { fileId: string; nodeId: string };
         }) => {
           if (result.ctaRequired) {
-            toast.error(
-              result.ctaMessage ??
+            toast.add({
+              type: "error",
+              title:
+                result.ctaMessage ??
                 t("designEditor.componentInstances.goToMainUnavailable"),
-            );
+            });
             return;
           }
           if (result.isMain) {
-            toast(
-              result.note ??
+            toast.add({
+              title:
+                result.note ??
                 t("designEditor.componentInstances.onlyKnownInstance"),
-            );
+            });
             return;
           }
           // The action's navigation request only moves the camera; the
           // selection has to be applied here.
           if (!result.main) {
-            toast.error(t("designEditor.componentInstances.resolveMainFailed"));
+            toast.add({
+              type: "error",
+              title: t("designEditor.componentInstances.resolveMainFailed"),
+            });
             return;
           }
           await selectLinkedComponentNode(result.main);
         },
         onError: () =>
-          toast.error(t("designEditor.componentInstances.resolveMainFailed")),
+          toast.add({
+            type: "error",
+            title: t("designEditor.componentInstances.resolveMainFailed"),
+          }),
       },
     );
   }, [
@@ -1277,11 +1314,8 @@ export function useEditorContentAndComponents({
     handleComponentPropApplied,
     handleShaderSourceApplied,
     handleShaderSourceEdit,
+    handleSelectComponentFromLibrary,
     handleGoToMainComponentMenuAction,
-    handleOpenLibraryComponent,
-    libraryComponents,
-    libraryComponentsLoading,
-    setLibraryComponentsOpen,
     handleDetachInstanceMenuAction,
     handleSwapInstanceMenuAction,
     handleToggleMinimalUi,

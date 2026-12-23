@@ -1,3 +1,5 @@
+import { AGENT_THREAD_QUERY_PARAM } from "./agent-sidebar-url.js";
+
 /**
  * One failure, described well enough that whoever meets it in analytics, Slack
  * or GitHub can open the exact thread, run or route without asking the reporter
@@ -15,7 +17,7 @@ export interface FailureContext {
   requestId?: string;
   /** `org` when the work ran under an organization, never an email address. */
   userScope?: "org" | "personal";
-  /** `https://<app host>/?thread=<chat_threads.id>`, the canonical deep link. */
+  /** `https://<app host>/?agentThread=<chat_threads.id>`, the canonical deep link. */
   threadUrl?: string;
   release?: string;
   environment?: string;
@@ -26,11 +28,8 @@ export interface FailureContext {
 
 const MAX_VALUE_CHARS = 300;
 
-/** The query parameter `?thread=` that opens a chat thread (`chat-thread-url.ts`). */
-const CHAT_THREAD_QUERY_PARAM = "thread";
-
 export function chatThreadUrl(appBaseUrl: string, threadId: string): string {
-  return `${appBaseUrl.replace(/\/+$/, "")}/?${CHAT_THREAD_QUERY_PARAM}=${encodeURIComponent(threadId)}`;
+  return `${appBaseUrl.replace(/\/+$/, "")}/?${AGENT_THREAD_QUERY_PARAM}=${encodeURIComponent(threadId)}`;
 }
 
 /** Drops empty keys so a packet never carries `undefined` or blank strings. */

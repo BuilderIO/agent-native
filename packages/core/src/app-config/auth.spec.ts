@@ -66,3 +66,19 @@ describe("Builder preview local development configuration", () => {
     ).toBe(true);
   });
 });
+
+describe("email verification skip configuration", () => {
+  it.each([
+    [undefined, undefined],
+    ["", false],
+    ["0", false],
+    [" FALSE ", false],
+    ["1", true],
+    ["custom", true],
+  ])("preserves the legacy skip alias %s", (value, expected) => {
+    const config = readEnvConfigLayer(schema, {
+      AUTH_SKIP_EMAIL_VERIFICATION: value,
+    });
+    expect(schema.parse(config).auth.skipEmailVerification).toBe(expected);
+  });
+});

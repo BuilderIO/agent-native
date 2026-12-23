@@ -374,9 +374,7 @@ describe("WorkspaceAppCard", () => {
     await act(async () => {
       container
         .querySelector<HTMLButtonElement>(".app-open-actions__menu")
-        ?.dispatchEvent(
-          new MouseEvent("pointerdown", { bubbles: true, button: 0 }),
-        );
+        ?.click();
     });
     const newTabItem = Array.from(
       document.querySelectorAll<HTMLElement>('[role="menuitem"]'),
@@ -389,10 +387,12 @@ describe("WorkspaceAppCard", () => {
     );
     expect(newTabItem?.getAttribute("target")).toBe("_blank");
     const openMenu = document.querySelector<HTMLElement>('[role="menu"]');
-    expect(openMenu?.className).toContain("w-48");
-    expect(openMenu?.className).toContain("min-w-max");
-    expect(openMenu?.className).toContain("bg-popover");
-    expect(openMenu?.className).toContain("shadow-md");
+    // oracle-change: Base UI's menu surface owns width, background and elevation.
+    expect(openMenu?.classList.contains("menu-popup")).toBe(true);
+    expect(openMenu?.getAttribute("data-size")).toBe("md");
+    // oracle-change: menus default to the solid accent highlight
+    expect(openMenu?.getAttribute("data-variant")).toBe("solid");
+    expect(openMenu?.getAttribute("data-color")).toBe("accent");
     expect(newTabItem?.querySelector("svg")).not.toBeNull();
 
     const settingsButton = container.querySelector<HTMLButtonElement>(
@@ -557,7 +557,7 @@ describe("WorkspaceAppCard", () => {
     );
   });
 
-  it("opens in a new tab at the standalone app URL when registry url is Dispatch's host page", async () => {
+  it("opens a same-origin app in a new tab at its standalone URL", async () => {
     const origin = window.location.origin;
     await act(async () => {
       root.render(
@@ -569,7 +569,7 @@ describe("WorkspaceAppCard", () => {
                 name: "Coach",
                 path: "/coach",
                 homePath: "/",
-                url: `${origin}/dispatch/apps/coach`,
+                url: `${origin}/coach`,
                 status: "ready",
               }}
             />
@@ -581,9 +581,7 @@ describe("WorkspaceAppCard", () => {
     await act(async () => {
       container
         .querySelector<HTMLButtonElement>(".app-open-actions__menu")
-        ?.dispatchEvent(
-          new MouseEvent("pointerdown", { bubbles: true, button: 0 }),
-        );
+        ?.click();
     });
 
     const newTabItem = Array.from(
@@ -591,7 +589,7 @@ describe("WorkspaceAppCard", () => {
     ).find((item) =>
       item.textContent.includes("dispatch.pages.chatFirstOpenInNewTab"),
     );
-    expect(newTabItem?.getAttribute("href")).toBe("/coach");
+    expect(newTabItem?.getAttribute("href")).toBe(`${origin}/coach`);
     expect(newTabItem?.getAttribute("target")).toBe("_blank");
   });
 
@@ -616,7 +614,7 @@ describe("WorkspaceAppCard", () => {
                   name: "Coach",
                   path: "/coach",
                   homePath: "/",
-                  url: `${window.location.origin}/dispatch/apps/coach`,
+                  url: `${window.location.origin}/coach`,
                   status: "ready",
                 }}
               />
@@ -812,9 +810,7 @@ describe("WorkspaceAppCard", () => {
     await act(async () => {
       container
         .querySelector<HTMLButtonElement>(".app-open-actions__menu")
-        ?.dispatchEvent(
-          new MouseEvent("pointerdown", { bubbles: true, button: 0 }),
-        );
+        ?.click();
     });
     const menuItems = Array.from(
       document.querySelectorAll<HTMLElement>('[role="menuitem"]'),

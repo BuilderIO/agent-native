@@ -1,18 +1,12 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => {
-  let sourceDesign: Record<string, unknown> | null = null;
   let sourceFiles: Array<Record<string, unknown>> = [];
 
   const insertValues = vi.fn().mockResolvedValue(undefined);
   const insert = vi.fn(() => ({ values: insertValues }));
 
-  const fileSelectChain = { from: vi.fn(), where: vi.fn() };
-  fileSelectChain.from.mockReturnValue(fileSelectChain);
-  fileSelectChain.where.mockImplementation(() => Promise.resolve(sourceFiles));
-
   const db = {
-    select: vi.fn(() => fileSelectChain),
     insert,
     transaction: vi.fn(async (callback: (tx: unknown) => Promise<void>) => {
       await callback(db);
@@ -23,13 +17,11 @@ const mocks = vi.hoisted(() => {
     db,
     insert,
     insertValues,
-    setSourceDesign: (design: Record<string, unknown> | null) => {
-      sourceDesign = design;
-    },
+    sourcePages: [] as Array<{ id: string; name: string; position: number }>,
+    readDesignFilesInEditorOrder: vi.fn(async () => sourceFiles),
     setSourceFiles: (files: Array<Record<string, unknown>>) => {
       sourceFiles = files;
     },
-    getSourceDesign: () => sourceDesign,
     resolveAccess: vi.fn(),
     getRequestUserEmail: vi.fn(() => "user@example.com"),
     getRequestOrgId: vi.fn(() => null),
@@ -56,8 +48,17 @@ vi.mock("../server/db/index.js", () => ({
   getDb: () => mocks.db,
   schema: {
     designFiles: { designId: "designFiles.designId" },
+    designPages: {},
     designs: {},
   },
+}));
+
+vi.mock("../server/lib/design-pages.js", () => ({
+  readDesignPages: async () => mocks.sourcePages,
+}));
+
+vi.mock("../server/lib/design-file-order.js", () => ({
+  readDesignFilesInEditorOrder: mocks.readDesignFilesInEditorOrder,
 }));
 
 const track = vi.hoisted(() => vi.fn());
@@ -100,6 +101,47 @@ describe("duplicate-design: fresh ids + node-id annotation", () => {
     mocks.resolveAccess.mockReset();
     mocks.getRequestUserEmail.mockReturnValue("user@example.com");
     mocks.getRequestOrgId.mockReturnValue(null);
+    mocks.sourcePages = [];
+  });
+
+  it("copies pages, keeps each file on its page, and renames a page's board", async () => {
+    mocks.sourcePages = [
+      { id: "pg-1", name: "Home", position: 0 },
+      { id: "pg-2", name: "Docs", position: 1 },
+    ];
+    setSource({ id: "design-src", title: "Original" }, []);
+    mocks.setSourceFiles([
+      {
+        id: "f1",
+        filename: "index.html",
+        fileType: "html",
+        content: "<p>a</p>",
+        pageId: null,
+      },
+      {
+        id: "f2",
+        filename: "__board__-pg-2.html",
+        fileType: "html",
+        content: "<p>b</p>",
+        pageId: "pg-2",
+      },
+    ]);
+
+    await action.run({ id: "design-src" });
+
+    const [, pageCall, fileCall] = mocks.insertValues.mock.calls;
+    const pages = pageCall[0] as Array<{
+      id: string;
+      name: string;
+    }>;
+    const files = fileCall[0] as Array<{
+      filename: string;
+      pageId: string | null;
+    }>;
+    expect(pages.map((page) => page.name)).toEqual(["Home", "Docs"]);
+    expect(files[0]?.pageId).toBeNull();
+    expect(files[1]?.pageId).toBe(pages[1]?.id);
+    expect(files[1]?.filename).toBe(`__board__-${pages[1]?.id}.html`);
   });
 
   it("assigns a fresh design id and fresh per-file ids, distinct from the source", async () => {
@@ -178,6 +220,29 @@ describe("duplicate-design: fresh ids + node-id annotation", () => {
       }>
     )[0]!.id;
     expect(firstFileId).not.toBe(secondFileId);
+  });
+
+  it("writes distinct creation timestamps that keep the copied screens in editor order", async () => {
+    const filenames = ["overview.html", "details.html", "checkout.html"];
+    setSource(
+      { id: "design-src", title: "Original" },
+      filenames.map((filename) => ({
+        id: `id-${filename}`,
+        filename,
+        fileType: "html",
+        content: "<main>Screen</main>",
+      })),
+    );
+
+    await action.run({ id: "design-src" });
+
+    const copiedFiles = mocks.insertValues.mock.calls[1]?.[0] as
+      | Array<{ filename: string; createdAt: string }>
+      | undefined;
+    expect(copiedFiles?.map(({ filename }) => filename)).toEqual(filenames);
+    const timestamps = copiedFiles?.map(({ createdAt }) => createdAt);
+    expect(new Set(timestamps).size).toBe(filenames.length);
+    expect(timestamps).toEqual([...(timestamps ?? [])].sort());
   });
 });
 

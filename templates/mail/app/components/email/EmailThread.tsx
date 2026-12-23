@@ -471,6 +471,12 @@ export function EmailThread({
   const focusedRef = useRef<HTMLDivElement>(null);
   const scrollContainerRef = useRef<HTMLDivElement>(null);
 
+  const { open: summaryOpen, toggle: toggleSummaryPanel } = summaryPanel;
+  const toggleSummary = useCallback(() => {
+    if (!summaryOpen) scrollContainerRef.current?.scrollTo({ top: 0 });
+    toggleSummaryPanel();
+  }, [summaryOpen, toggleSummaryPanel]);
+
   const scrolledForRef = useRef<string | undefined>(undefined);
   const lastMessageRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -1217,7 +1223,7 @@ export function EmailThread({
         key: "u",
         handler: () => email && setCurrentEmailReadState(!email.isRead),
       },
-      { key: "i", handler: summaryPanel.toggle },
+      { key: "i", handler: toggleSummary },
     ],
     !!threadId,
   );
@@ -1506,7 +1512,7 @@ export function EmailThread({
                 >
                   <button
                     type="button"
-                    onClick={summaryPanel.toggle}
+                    onClick={toggleSummary}
                     aria-pressed={summaryPanel.open}
                     aria-label={t("mail.summary.summarize")}
                     className={cn(
@@ -2337,6 +2343,7 @@ export const ExpandedMessageCard = forwardRef<
         {email.bodyHtml ? (
           <HtmlEmailBody
             html={email.bodyHtml}
+            messageId={attachmentNamesOnly ? undefined : email.id}
             senderEmail={email.from.email}
             searchTerm={searchTerm}
             activeLocalIdx={activeLocalIdx}
@@ -3076,7 +3083,10 @@ function isSafeEmailUrl(value: string, kind: "link" | "image"): boolean {
   }
 }
 
-function sanitizeEmailHtml(html: string): SanitizedEmailHtml {
+function sanitizeEmailHtml(
+  html: string,
+  messageId?: string,
+): SanitizedEmailHtml {
   const parser = new DOMParser();
   const doc = parser.parseFromString(html, "text/html");
 
@@ -3107,6 +3117,20 @@ function sanitizeEmailHtml(html: string): SanitizedEmailHtml {
         continue;
       }
       if (name === "src" && !isSafeEmailUrl(attr.value, "image")) {
+        // Gmail's CID resolver emits a relative attachment URL. Only restore
+        // that exact image route for this message, under the app's API base.
+        const attachment =
+          /^\/api\/attachments\?messageId=([^&]+)&id=[\w-]+(?:%3D){0,2}&mimeType=image%2F(?:png|jpeg|gif|webp)$/.exec(
+            attr.value,
+          );
+        if (
+          el.tagName === "IMG" &&
+          messageId &&
+          attachment?.[1] === encodeURIComponent(messageId)
+        ) {
+          el.setAttribute("src", appApiPath(attr.value));
+          continue;
+        }
         el.removeAttribute(attr.name);
         continue;
       }
@@ -3160,11 +3184,13 @@ function parsedEmailFrameDocument(iframe: HTMLIFrameElement | null) {
 
 export function HtmlEmailBody({
   html,
+  messageId,
   senderEmail,
   searchTerm,
   activeLocalIdx,
 }: {
   html: string;
+  messageId?: string;
   senderEmail?: string;
   searchTerm?: string;
   activeLocalIdx?: number | null;
@@ -3179,7 +3205,10 @@ export function HtmlEmailBody({
   } | null>(null);
   const { resolvedTheme } = useTheme();
   const isDark = getResolvedTheme(resolvedTheme) === "dark";
-  const sanitizedHtml = useMemo(() => sanitizeEmailHtml(html), [html]);
+  const sanitizedHtml = useMemo(
+    () => sanitizeEmailHtml(html, messageId),
+    [html, messageId],
+  );
   const hasDesignedBg = useMemo(() => emailHasDesignedBackground(html), [html]);
   const IFRAME_BG = hasDesignedBg || !isDark ? IFRAME_BG_LIGHT : IFRAME_BG_DARK;
   const { data: settings } = useSettings();

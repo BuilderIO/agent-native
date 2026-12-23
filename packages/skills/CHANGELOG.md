@@ -1,5 +1,459 @@
 # @agent-native/skills
 
+## 0.4.36
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- Updated dependencies [cd65324]
+- Updated dependencies [aa292a9]
+- Updated dependencies [542c1d6]
+- Updated dependencies [e20798a]
+- Updated dependencies [66e06d9]
+- Updated dependencies [8919994]
+- Updated dependencies [e8ad119]
+- Updated dependencies [6cabeda]
+- Updated dependencies [2f1c6d6]
+- Updated dependencies [be6e6cf]
+- Updated dependencies
+- Updated dependencies [e349e97]
+- Updated dependencies [f50ea26]
+- Updated dependencies [8fa618a]
+- Updated dependencies [5878065]
+  - @agent-native/core@0.246.0
+
+## 0.4.35
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- Updated dependencies [d85fb30]
+- Updated dependencies [7cbb6cd]
+- Updated dependencies [7892df1]
+- Updated dependencies [b0d61be]
+- Updated dependencies [3555885]
+- Updated dependencies
+- Updated dependencies [f0ee6fa]
+  - @agent-native/core@0.245.5
+
+## 0.4.34
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- Updated dependencies [68571b1]
+- Updated dependencies
+- Updated dependencies [b9c412b]
+  - @agent-native/core@0.245.4
+
+## 0.4.33
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- Updated dependencies [b52909b]
+- Updated dependencies
+- Updated dependencies [bad0af8]
+- Updated dependencies [12e71ac]
+  - @agent-native/core@0.245.3
+
+## 0.4.32
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- Updated dependencies [188c14a]
+- Updated dependencies
+- Updated dependencies [6501dae]
+- Updated dependencies [959b279]
+- Updated dependencies [d165909]
+  - @agent-native/core@0.245.2
+
+## 0.4.31
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- Updated dependencies [c1356b5]
+- Updated dependencies [85ff08f]
+- Updated dependencies [d266c60]
+- Updated dependencies [47608cd]
+- Updated dependencies [0d484a6]
+- Updated dependencies
+- Updated dependencies [b490b21]
+- Updated dependencies [14a5555]
+- Updated dependencies [3e47690]
+- Updated dependencies [91a654e]
+- Updated dependencies [762d9dd]
+- Updated dependencies [cb94d01]
+- Updated dependencies [4df60d9]
+- Updated dependencies [0741425]
+  - @agent-native/core@0.245.1
+
+## 0.4.30
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- Updated dependencies [0d06a35]
+- Updated dependencies [6b4ca36]
+- Updated dependencies [aec0df7]
+- Updated dependencies [73329d5]
+- Updated dependencies [0c827c3]
+- Updated dependencies
+- Updated dependencies [a75ec57]
+- Updated dependencies [ed408ca]
+- Updated dependencies [d39d31f]
+  - @agent-native/core@0.245.0
+
+## 0.4.29
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- Updated dependencies [4fe0bd3]
+- Updated dependencies [0ff5867]
+- Updated dependencies [b242a62]
+- Updated dependencies [aff6897]
+- Updated dependencies
+- Updated dependencies [45ea8d9]
+- Updated dependencies [ceb29db]
+- Updated dependencies [d16d1ed]
+- Updated dependencies [19df2ca]
+- Updated dependencies [9cbe168]
+- Updated dependencies [ddb82d0]
+  - @agent-native/core@0.244.0
+
+## 0.4.28
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- Updated dependencies [cb91dda]
+- Updated dependencies [0bd09e7]
+- Updated dependencies [24ddf7f]
+- Updated dependencies [d036b1b]
+- Updated dependencies [c58e609]
+- Updated dependencies [6bfde0b]
+- Updated dependencies [9c5b5f8]
+- Updated dependencies [912f56a]
+- Updated dependencies [dcf1a9c]
+- Updated dependencies [a7ee769]
+- Updated dependencies [e3b4f8f]
+- Updated dependencies
+- Updated dependencies [41360c9]
+- Updated dependencies [b692ee9]
+- Updated dependencies [ac856ca]
+- Updated dependencies [3838da5]
+- Updated dependencies [2018843]
+- Updated dependencies [0c648b5]
+  - @agent-native/core@0.243.0
+
+## 0.4.27
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- Updated dependencies [329a214]
+- Updated dependencies [8cc923b]
+- Updated dependencies [3c2fe26]
+- Updated dependencies [ec67f0a]
+- Updated dependencies [bff0172]
+- Updated dependencies [a7ae2ae]
+- Updated dependencies [245a84f]
+- Updated dependencies [1a82c23]
+- Updated dependencies [a3653aa]
+- Updated dependencies [c4a6d3b]
+- Updated dependencies [1ffe092]
+- Updated dependencies [d10145f]
+- Updated dependencies [d10145f]
+- Updated dependencies [d10145f]
+- Updated dependencies [4737f0b]
+- Updated dependencies [caafdd2]
+- Updated dependencies
+- Updated dependencies [937663b]
+- Updated dependencies [0be3ef7]
+- Updated dependencies [fb8275b]
+- Updated dependencies [97f51df]
+- Updated dependencies [9e1bec2]
+- Updated dependencies [34512ab]
+- Updated dependencies [a7ad303]
+- Updated dependencies [6882dc7]
+- Updated dependencies [f198525]
+- Updated dependencies [2ab02e8]
+- Updated dependencies [d10145f]
+  - @agent-native/core@0.242.0
+
+## 0.4.26
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- Updated dependencies [dd5a301]
+- Updated dependencies [8b2f71f]
+- Updated dependencies [644f813]
+- Updated dependencies
+- Updated dependencies [dc2167b]
+  - @agent-native/core@0.241.1
+
+## 0.4.25
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- Updated dependencies [f495559]
+- Updated dependencies [9318164]
+- Updated dependencies [7b3baa8]
+- Updated dependencies [4465cdf]
+- Updated dependencies [f9b2812]
+- Updated dependencies [a6ee298]
+- Updated dependencies [e17272c]
+- Updated dependencies [a6e63e2]
+- Updated dependencies [edcf7e9]
+- Updated dependencies [9ba9819]
+- Updated dependencies [ee07bd2]
+- Updated dependencies [29c10bd]
+- Updated dependencies [9357270]
+- Updated dependencies [48cccb9]
+- Updated dependencies [34a7abf]
+- Updated dependencies [dd6b083]
+- Updated dependencies [dd6b083]
+- Updated dependencies [9409071]
+- Updated dependencies [c1d3378]
+- Updated dependencies [dd6b083]
+- Updated dependencies [511c0ce]
+- Updated dependencies [90d8b97]
+- Updated dependencies [dd6b083]
+- Updated dependencies [159ef6f]
+- Updated dependencies
+- Updated dependencies [9e3e5cd]
+- Updated dependencies [aab0871]
+- Updated dependencies [f394559]
+- Updated dependencies [a6e63e2]
+- Updated dependencies [a6e63e2]
+- Updated dependencies [e5f4ea0]
+- Updated dependencies [a6e63e2]
+- Updated dependencies [a6e63e2]
+- Updated dependencies [5bce311]
+- Updated dependencies [3e8de9c]
+- Updated dependencies [6ed3020]
+- Updated dependencies [79a72aa]
+- Updated dependencies [a6e63e2]
+- Updated dependencies [a6e63e2]
+- Updated dependencies [e376052]
+- Updated dependencies [49cb6a1]
+- Updated dependencies [a707390]
+- Updated dependencies [9cff999]
+- Updated dependencies [1402ffa]
+- Updated dependencies [4a109a8]
+  - @agent-native/core@0.241.0
+
+## 0.4.24
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- Updated dependencies [a364b69]
+- Updated dependencies [8381a40]
+- Updated dependencies
+- Updated dependencies [b306e46]
+- Updated dependencies [f07263f]
+- Updated dependencies [a364b69]
+  - @agent-native/core@0.240.2
+
+## 0.4.23
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- Updated dependencies [3c74129]
+- Updated dependencies [26dabb9]
+- Updated dependencies [3c67906]
+- Updated dependencies [b70c9f1]
+- Updated dependencies [4ff11c6]
+- Updated dependencies [828f040]
+- Updated dependencies [34a6dc7]
+- Updated dependencies [baf3edf]
+- Updated dependencies [f6cf18c]
+- Updated dependencies
+- Updated dependencies [53e1566]
+- Updated dependencies [52cc010]
+- Updated dependencies [60a1384]
+- Updated dependencies [c7dc7fc]
+- Updated dependencies [93187b8]
+- Updated dependencies [ba0c098]
+- Updated dependencies [266dc83]
+- Updated dependencies [266dc83]
+  - @agent-native/core@0.240.1
+
+## 0.4.22
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- Updated dependencies [49d6f5f]
+- Updated dependencies [32df8de]
+- Updated dependencies [95e8e27]
+- Updated dependencies [66c08f3]
+- Updated dependencies [339a394]
+- Updated dependencies [01221ae]
+- Updated dependencies
+- Updated dependencies [cbf9c0f]
+- Updated dependencies [9db99da]
+  - @agent-native/core@0.240.0
+
+## 0.4.21
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- Updated dependencies [2a3b0ac]
+- Updated dependencies [07f8a63]
+- Updated dependencies [415eb9b]
+- Updated dependencies [1acc077]
+- Updated dependencies [4dd6229]
+- Updated dependencies
+- Updated dependencies [6bd3faa]
+- Updated dependencies [d5fe041]
+- Updated dependencies [cd0d30d]
+- Updated dependencies [21a0abf]
+  - @agent-native/core@0.239.0
+
+## 0.4.20
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- Updated dependencies [30e742c]
+- Updated dependencies [325cb85]
+- Updated dependencies [eccbdcd]
+- Updated dependencies [eccbdcd]
+- Updated dependencies [8c49562]
+- Updated dependencies [015a56d]
+- Updated dependencies [98823be]
+- Updated dependencies [10d67c2]
+- Updated dependencies [f753496]
+- Updated dependencies [21437af]
+- Updated dependencies [d30a932]
+- Updated dependencies [d3fcb88]
+- Updated dependencies [aedd9d6]
+- Updated dependencies [eccbdcd]
+- Updated dependencies [00769e3]
+- Updated dependencies [300ad8c]
+- Updated dependencies [8af2e00]
+- Updated dependencies [d097ade]
+- Updated dependencies [a1b174e]
+- Updated dependencies [2031cbc]
+- Updated dependencies [97fc66d]
+- Updated dependencies [36f3c53]
+- Updated dependencies [688da8e]
+- Updated dependencies [1682692]
+- Updated dependencies [20de625]
+- Updated dependencies [91210e2]
+- Updated dependencies [51dfa57]
+- Updated dependencies [2f92d73]
+- Updated dependencies [667d870]
+- Updated dependencies [2a6115e]
+- Updated dependencies [9e998e5]
+- Updated dependencies [e3b2378]
+- Updated dependencies [69684d7]
+- Updated dependencies [a657409]
+- Updated dependencies [6c862d4]
+- Updated dependencies [156aafa]
+- Updated dependencies [3b409d4]
+- Updated dependencies [85badcb]
+- Updated dependencies [35b211e]
+- Updated dependencies [8f23bdc]
+- Updated dependencies [36f3c53]
+- Updated dependencies [e3462f8]
+- Updated dependencies [c85553a]
+- Updated dependencies [57f0414]
+- Updated dependencies [8a8ed63]
+- Updated dependencies [605687b]
+- Updated dependencies
+- Updated dependencies [92d46f0]
+- Updated dependencies [5f5cc73]
+- Updated dependencies [21437af]
+- Updated dependencies [864c2f0]
+- Updated dependencies [7030ba8]
+- Updated dependencies [6acd1d8]
+- Updated dependencies [22fbd60]
+- Updated dependencies [36f3c53]
+- Updated dependencies [5bb9d2d]
+- Updated dependencies [9d557c2]
+- Updated dependencies [05fe9f3]
+- Updated dependencies [36f3c53]
+- Updated dependencies [791f295]
+- Updated dependencies [017d137]
+- Updated dependencies [953719d]
+- Updated dependencies [fdaa4e8]
+- Updated dependencies [6ca6d76]
+- Updated dependencies [156aafa]
+- Updated dependencies [156aafa]
+- Updated dependencies [605687b]
+- Updated dependencies [833a4f9]
+- Updated dependencies [efac2b4]
+- Updated dependencies [48133d4]
+- Updated dependencies [0685a1f]
+- Updated dependencies [0fe6442]
+- Updated dependencies [9e48499]
+- Updated dependencies [5912421]
+- Updated dependencies [a367a63]
+- Updated dependencies [1ae12c3]
+- Updated dependencies [f62e6bf]
+- Updated dependencies [605687b]
+  - @agent-native/core@0.238.0
+
+## 0.4.19
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- Updated dependencies [533f6ed]
+- Updated dependencies [c003319]
+- Updated dependencies
+- Updated dependencies [2452408]
+  - @agent-native/core@0.237.2
+
+## 0.4.18
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- Updated dependencies [c8cc164]
+- Updated dependencies [b3da817]
+- Updated dependencies
+- Updated dependencies [7ec3179]
+  - @agent-native/core@0.237.1
+
+## 0.4.17
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- Updated dependencies [b2684e1]
+- Updated dependencies [42d4504]
+- Updated dependencies [496f077]
+- Updated dependencies [2583c3a]
+- Updated dependencies [79faf9a]
+- Updated dependencies [c770674]
+- Updated dependencies [8fc9b6b]
+- Updated dependencies [b2684e1]
+- Updated dependencies [69e2298]
+- Updated dependencies [6ad3f7a]
+- Updated dependencies [839a2ee]
+- Updated dependencies [28f803a]
+- Updated dependencies [7d14c2a]
+- Updated dependencies
+- Updated dependencies [75904e1]
+- Updated dependencies [91eea85]
+- Updated dependencies [82fa8bb]
+- Updated dependencies [4465d33]
+- Updated dependencies [f5f7949]
+- Updated dependencies [25d183c]
+- Updated dependencies [28528c9]
+  - @agent-native/core@0.237.0
+
 ## 0.4.16
 
 ### Patch Changes
@@ -2560,661 +3014,5 @@
 - Updated dependencies [280a620]
 - Updated dependencies [8f24597]
   - @agent-native/core@0.182.0
-
-## 0.2.727
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-- Updated dependencies [f47c171]
-- Updated dependencies [d9a1665]
-- Updated dependencies [7d1d04b]
-- Updated dependencies [f433634]
-- Updated dependencies [99e1584]
-- Updated dependencies [3ad9d88]
-- Updated dependencies [b6f79af]
-- Updated dependencies [326d4cf]
-- Updated dependencies [737735c]
-- Updated dependencies [bd9b451]
-- Updated dependencies [f33e146]
-- Updated dependencies [329857e]
-- Updated dependencies [097ff5c]
-- Updated dependencies [e4188ac]
-- Updated dependencies [c4e6de8]
-- Updated dependencies [99e1584]
-- Updated dependencies [a1c5cbf]
-- Updated dependencies
-- Updated dependencies [9c18df9]
-- Updated dependencies [9b3b448]
-- Updated dependencies [2663b3f]
-- Updated dependencies [99e1584]
-- Updated dependencies [273ea7c]
-- Updated dependencies [c238a61]
-- Updated dependencies [d5687c6]
-- Updated dependencies [c7c31f0]
-- Updated dependencies [b278bc7]
-- Updated dependencies [473ba31]
-- Updated dependencies [f644ac1]
-- Updated dependencies [02608a4]
-- Updated dependencies [d8cf2ae]
-- Updated dependencies [7e34269]
-  - @agent-native/core@0.181.0
-
-## 0.2.726
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-- Updated dependencies [25dc407]
-- Updated dependencies [993c0ec]
-- Updated dependencies [0d80d8d]
-- Updated dependencies [9f08f5d]
-- Updated dependencies [d837fda]
-- Updated dependencies [f25256e]
-- Updated dependencies [e315691]
-- Updated dependencies [7823ad0]
-- Updated dependencies [7823ad0]
-- Updated dependencies [b11c437]
-- Updated dependencies [1a6739c]
-- Updated dependencies [1bcd993]
-- Updated dependencies [8ff0e18]
-- Updated dependencies [25dc407]
-- Updated dependencies [8115012]
-- Updated dependencies [8115012]
-- Updated dependencies [5b75762]
-- Updated dependencies [09bcc96]
-- Updated dependencies [08324bc]
-- Updated dependencies [0932c87]
-- Updated dependencies [24ed917]
-- Updated dependencies [54fcc27]
-- Updated dependencies [e32e1d5]
-- Updated dependencies [e16d172]
-- Updated dependencies [cd5cc80]
-- Updated dependencies [0e42cd0]
-- Updated dependencies [629b2cb]
-- Updated dependencies [0ab0047]
-- Updated dependencies [a57a72b]
-- Updated dependencies [0d80d8d]
-- Updated dependencies [d7881ca]
-- Updated dependencies [533fa38]
-- Updated dependencies [acd9245]
-- Updated dependencies [a5beff9]
-- Updated dependencies [3ae3a81]
-- Updated dependencies
-- Updated dependencies [ebc94a0]
-- Updated dependencies [ebb9680]
-- Updated dependencies [a228418]
-- Updated dependencies [14372c1]
-- Updated dependencies [25dc407]
-- Updated dependencies [aa7d7cb]
-- Updated dependencies [0d80d8d]
-- Updated dependencies [25dc407]
-- Updated dependencies [25dc407]
-- Updated dependencies [25dc407]
-- Updated dependencies [8115012]
-- Updated dependencies [6ba23d3]
-- Updated dependencies [1233458]
-- Updated dependencies [15cfe9d]
-- Updated dependencies [883a8b0]
-- Updated dependencies [5b75762]
-  - @agent-native/core@0.180.0
-
-## 0.2.725
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-- Updated dependencies [210c7d0]
-- Updated dependencies [210c7d0]
-- Updated dependencies [210c7d0]
-- Updated dependencies [210c7d0]
-- Updated dependencies [32e7cf9]
-- Updated dependencies [00c536f]
-- Updated dependencies [8d144b8]
-- Updated dependencies [8f4591e]
-- Updated dependencies [62b3489]
-- Updated dependencies [32e7cf9]
-- Updated dependencies [32e7cf9]
-- Updated dependencies [ecffde0]
-- Updated dependencies [06b904e]
-- Updated dependencies [bd3e96e]
-- Updated dependencies [64e6346]
-- Updated dependencies [8d657e0]
-- Updated dependencies [29e7423]
-- Updated dependencies [c7688dd]
-- Updated dependencies [50c4f9e]
-- Updated dependencies [5c40943]
-- Updated dependencies [333f6db]
-- Updated dependencies [bd3e96e]
-- Updated dependencies [b83d472]
-- Updated dependencies [74ed644]
-- Updated dependencies [875f793]
-- Updated dependencies [876ff38]
-- Updated dependencies [97564cd]
-- Updated dependencies [71e22e1]
-- Updated dependencies [5a4f3e2]
-- Updated dependencies [e55a78b]
-- Updated dependencies [022289f]
-- Updated dependencies [d8bc438]
-- Updated dependencies [53c4bf9]
-- Updated dependencies [316c901]
-- Updated dependencies [a7a45a8]
-- Updated dependencies [c5a90f2]
-- Updated dependencies [210c7d0]
-- Updated dependencies [4515fe2]
-- Updated dependencies [64e6346]
-- Updated dependencies [048bbe1]
-- Updated dependencies [64e6346]
-- Updated dependencies [b9bda76]
-- Updated dependencies [458f2c3]
-- Updated dependencies [587297c]
-- Updated dependencies [f17362f]
-- Updated dependencies
-- Updated dependencies [27c0d16]
-- Updated dependencies [4b12f1c]
-- Updated dependencies [4515fe2]
-- Updated dependencies [c45df09]
-- Updated dependencies [64e6346]
-- Updated dependencies [94e99a0]
-- Updated dependencies [b4cc6fe]
-- Updated dependencies [bd3e96e]
-- Updated dependencies [210c7d0]
-- Updated dependencies [210c7d0]
-- Updated dependencies [7a9238c]
-- Updated dependencies [32e7cf9]
-- Updated dependencies [8e38a3a]
-- Updated dependencies [9c01acd]
-- Updated dependencies [c124091]
-- Updated dependencies [64e6346]
-- Updated dependencies [d3df729]
-- Updated dependencies [1f2682d]
-- Updated dependencies [26d7ae8]
-- Updated dependencies [64e6346]
-- Updated dependencies [64e6346]
-- Updated dependencies [5c40943]
-- Updated dependencies [2f1c3f6]
-- Updated dependencies [64e6346]
-- Updated dependencies [210c7d0]
-- Updated dependencies [bd3e96e]
-  - @agent-native/core@0.179.0
-
-## 0.2.724
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-- Updated dependencies [35eb1e6]
-- Updated dependencies [1f6d412]
-- Updated dependencies [2a2f929]
-- Updated dependencies [2b9e4aa]
-- Updated dependencies [e5364ac]
-- Updated dependencies [4676e71]
-- Updated dependencies [b7c56a1]
-- Updated dependencies
-- Updated dependencies [7eebc21]
-- Updated dependencies [6a0f973]
-- Updated dependencies [facb1ed]
-- Updated dependencies [63f77f0]
-- Updated dependencies [0fcdb36]
-- Updated dependencies [63bc52e]
-- Updated dependencies [b3262c3]
-- Updated dependencies [b7c56a1]
-- Updated dependencies [0dc7290]
-- Updated dependencies [d986fe3]
-- Updated dependencies [facb1ed]
-- Updated dependencies [35eb1e6]
-  - @agent-native/core@0.178.1
-
-## 0.2.723
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-- Updated dependencies [e8b291e]
-- Updated dependencies [632665b]
-- Updated dependencies [8acd379]
-- Updated dependencies [b21d29c]
-- Updated dependencies [92297ec]
-- Updated dependencies [e57a58a]
-- Updated dependencies [0a64d41]
-- Updated dependencies [09ec5c0]
-- Updated dependencies [094cc5b]
-- Updated dependencies [b6bd189]
-- Updated dependencies [840cb6c]
-- Updated dependencies [8fafe18]
-- Updated dependencies [804113d]
-- Updated dependencies [d7408c3]
-- Updated dependencies [4822dad]
-- Updated dependencies [554c771]
-- Updated dependencies [4822dad]
-- Updated dependencies [4822dad]
-- Updated dependencies [5c1b5e0]
-- Updated dependencies [d26705c]
-- Updated dependencies [74c9585]
-- Updated dependencies
-- Updated dependencies [999dc70]
-- Updated dependencies [6e02aa4]
-- Updated dependencies [8f0c972]
-- Updated dependencies [e57a58a]
-- Updated dependencies [bc67356]
-- Updated dependencies [9b801b6]
-- Updated dependencies [dffb4b8]
-- Updated dependencies [de384ae]
-- Updated dependencies [4822dad]
-- Updated dependencies [d1d8495]
-- Updated dependencies [e89b114]
-- Updated dependencies [de384ae]
-- Updated dependencies [46391ca]
-- Updated dependencies [6b397ca]
-- Updated dependencies [be49675]
-- Updated dependencies [d3386d0]
-  - @agent-native/core@0.178.0
-
-## 0.2.722
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-- Updated dependencies [48a4eca]
-- Updated dependencies [48a4eca]
-- Updated dependencies [5c0e4c7]
-- Updated dependencies
-- Updated dependencies [7a24645]
-- Updated dependencies [050fad2]
-- Updated dependencies [a6fb3c6]
-- Updated dependencies [d891beb]
-- Updated dependencies [c050912]
-- Updated dependencies [e5e6962]
-  - @agent-native/core@0.177.1
-
-## 0.2.721
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-- Updated dependencies [92c5992]
-- Updated dependencies [b804f4a]
-- Updated dependencies [6c84a09]
-- Updated dependencies [464c3fc]
-- Updated dependencies [cef8c06]
-- Updated dependencies [52944fb]
-- Updated dependencies [cef8c06]
-- Updated dependencies [4ca5522]
-- Updated dependencies [cef8c06]
-- Updated dependencies [71ebb30]
-- Updated dependencies [2ab0a5e]
-- Updated dependencies [98a61a0]
-- Updated dependencies [cb3a95f]
-- Updated dependencies [8199216]
-- Updated dependencies [2815f2a]
-- Updated dependencies [324b27e]
-- Updated dependencies [9e6f642]
-- Updated dependencies [aa4f7b6]
-- Updated dependencies [bea5bbd]
-- Updated dependencies [7b19c49]
-- Updated dependencies [a22a313]
-- Updated dependencies [30b1941]
-- Updated dependencies [cef8c06]
-- Updated dependencies [f11c6be]
-- Updated dependencies [42f5fc3]
-- Updated dependencies [85582cb]
-- Updated dependencies
-- Updated dependencies [bb13ba4]
-- Updated dependencies [cef8c06]
-- Updated dependencies [cc2a915]
-- Updated dependencies [a7634e2]
-- Updated dependencies [434fbb2]
-- Updated dependencies [1852196]
-- Updated dependencies [0d68c54]
-- Updated dependencies [4c25e85]
-- Updated dependencies [df9cfb2]
-- Updated dependencies [2ab0a5e]
-- Updated dependencies [056e5f2]
-- Updated dependencies [58d613a]
-- Updated dependencies [859a891]
-- Updated dependencies [b542ff2]
-- Updated dependencies [9e54b12]
-- Updated dependencies [96cb0c5]
-- Updated dependencies [801aedd]
-- Updated dependencies [cef8c06]
-- Updated dependencies [29bfdbc]
-- Updated dependencies [4c0dd7a]
-- Updated dependencies [c5b58a7]
-- Updated dependencies [947a973]
-- Updated dependencies [47ceaf2]
-  - @agent-native/core@0.177.0
-
-## 0.2.720
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-- Updated dependencies [345fcd7]
-- Updated dependencies [1670de6]
-- Updated dependencies [d729669]
-- Updated dependencies [938400f]
-- Updated dependencies [f082ec8]
-- Updated dependencies [3e53f82]
-- Updated dependencies [7dccc22]
-- Updated dependencies [345dc58]
-- Updated dependencies [8d2e8d8]
-- Updated dependencies [2b25c01]
-- Updated dependencies [1670de6]
-- Updated dependencies [1027d81]
-- Updated dependencies [1466345]
-- Updated dependencies [acf64f9]
-- Updated dependencies [9528d62]
-- Updated dependencies [ea85886]
-- Updated dependencies [9c3eded]
-- Updated dependencies [765f263]
-- Updated dependencies [0a1317c]
-- Updated dependencies [f44279a]
-- Updated dependencies [3d73d24]
-- Updated dependencies [1670de6]
-- Updated dependencies [1670de6]
-- Updated dependencies [4fa738a]
-- Updated dependencies [1670de6]
-- Updated dependencies [d5506c1]
-- Updated dependencies
-- Updated dependencies [1670de6]
-- Updated dependencies [ba865ef]
-- Updated dependencies [8ff5fe7]
-- Updated dependencies [41c7ebb]
-- Updated dependencies [eb59867]
-- Updated dependencies [d5506c1]
-- Updated dependencies [1670de6]
-- Updated dependencies [e3900a6]
-- Updated dependencies [9755eb0]
-- Updated dependencies [341c6d5]
-- Updated dependencies [eb59867]
-- Updated dependencies [647ebfb]
-- Updated dependencies [cc0a806]
-- Updated dependencies [cf8a596]
-- Updated dependencies [4071795]
-- Updated dependencies [f44279a]
-  - @agent-native/core@0.176.5
-
-## 0.2.719
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-- Updated dependencies [24c0a3e]
-- Updated dependencies [afea78a]
-- Updated dependencies [56404c7]
-- Updated dependencies [afea78a]
-- Updated dependencies [3e4a129]
-- Updated dependencies [9a1011e]
-- Updated dependencies [9de6cb9]
-- Updated dependencies [63dfbc8]
-- Updated dependencies [c9ed8ff]
-- Updated dependencies [3275e6f]
-- Updated dependencies [1cd665a]
-- Updated dependencies [8b060aa]
-- Updated dependencies [6d5f99a]
-- Updated dependencies [79861ce]
-- Updated dependencies [ea7c5f3]
-- Updated dependencies [0566ce9]
-- Updated dependencies [485642e]
-- Updated dependencies
-- Updated dependencies [9c047e3]
-- Updated dependencies [ee3a826]
-- Updated dependencies [5404eca]
-- Updated dependencies [a5686be]
-- Updated dependencies [5eeee8d]
-- Updated dependencies [1aad450]
-- Updated dependencies [8b393d4]
-- Updated dependencies [08aa90d]
-- Updated dependencies [d75ca12]
-- Updated dependencies [c9aa273]
-- Updated dependencies [b9fd516]
-- Updated dependencies [65abfdd]
-  - @agent-native/core@0.176.4
-
-## 0.2.718
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-- Updated dependencies [453cb52]
-- Updated dependencies [b734fd1]
-- Updated dependencies [4d86bff]
-- Updated dependencies [aa826fc]
-- Updated dependencies [f83b944]
-- Updated dependencies [ab2d987]
-- Updated dependencies [17740f6]
-- Updated dependencies [e32b034]
-- Updated dependencies [8a151f8]
-- Updated dependencies [2b38c4d]
-- Updated dependencies [1fc5184]
-- Updated dependencies [ad860e5]
-- Updated dependencies [bbbac69]
-- Updated dependencies [dc10e35]
-- Updated dependencies [4b83a0d]
-- Updated dependencies
-- Updated dependencies [b67ffff]
-- Updated dependencies [2e531c9]
-- Updated dependencies [aa826fc]
-- Updated dependencies [b302bcf]
-- Updated dependencies [4deb8a1]
-- Updated dependencies [067307e]
-- Updated dependencies [4deb8a1]
-- Updated dependencies [d8cd1c4]
-- Updated dependencies [1355b35]
-  - @agent-native/core@0.176.3
-
-## 0.2.717
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-- Updated dependencies [d7d12c0]
-- Updated dependencies [84c74f9]
-- Updated dependencies [ab839c1]
-- Updated dependencies [657658c]
-- Updated dependencies [215308c]
-- Updated dependencies [3de12aa]
-- Updated dependencies [1350263]
-- Updated dependencies [b7e1cc9]
-- Updated dependencies [443ce1a]
-- Updated dependencies [46abef1]
-- Updated dependencies [790f15a]
-- Updated dependencies [e2a65ed]
-- Updated dependencies [d0d8721]
-- Updated dependencies [7c26a81]
-- Updated dependencies [6be8173]
-- Updated dependencies [383e1f6]
-- Updated dependencies [7836ff8]
-- Updated dependencies [2e03d60]
-- Updated dependencies [d142c4f]
-- Updated dependencies [43f0da1]
-- Updated dependencies [1350263]
-- Updated dependencies [3de12aa]
-- Updated dependencies [7d8e14d]
-- Updated dependencies [b0c24e4]
-- Updated dependencies [b0c24e4]
-- Updated dependencies [77ab9e9]
-- Updated dependencies [28fd3ea]
-- Updated dependencies
-- Updated dependencies [9902c3b]
-- Updated dependencies [ae94b70]
-- Updated dependencies [786418b]
-- Updated dependencies [0b8d452]
-- Updated dependencies [349ce5c]
-- Updated dependencies [01d2112]
-- Updated dependencies [353f95a]
-- Updated dependencies [99609ee]
-- Updated dependencies [b953ef6]
-- Updated dependencies [a1869cc]
-- Updated dependencies [7c1565b]
-- Updated dependencies [b7e1cc9]
-- Updated dependencies [ed97046]
-- Updated dependencies [f0fb6c5]
-- Updated dependencies [050fffb]
-- Updated dependencies [6d0d1d7]
-- Updated dependencies [03711a6]
-- Updated dependencies [8c198b8]
-- Updated dependencies [75253cc]
-- Updated dependencies [a120516]
-- Updated dependencies [07452a5]
-- Updated dependencies [d0d8721]
-- Updated dependencies [56beef0]
-- Updated dependencies [ff39391]
-  - @agent-native/core@0.176.2
-
-## 0.2.716
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-- Updated dependencies [e977e59]
-- Updated dependencies [0a07d1a]
-- Updated dependencies [4af2889]
-- Updated dependencies [a1b4ae8]
-- Updated dependencies [8fe0f75]
-- Updated dependencies [6675922]
-- Updated dependencies [0fee765]
-- Updated dependencies [1f8e13c]
-- Updated dependencies
-- Updated dependencies [c2b2ca7]
-- Updated dependencies [5820376]
-- Updated dependencies [c2b2ca7]
-- Updated dependencies [8edbd88]
-- Updated dependencies [3feb9ce]
-- Updated dependencies [8239ce1]
-- Updated dependencies [c2b2ca7]
-- Updated dependencies [ea6123a]
-- Updated dependencies [ef5d097]
-- Updated dependencies [5b7a8ea]
-- Updated dependencies [48b09d5]
-  - @agent-native/core@1.0.0
-
-## 0.2.715
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-- Updated dependencies [6621544]
-- Updated dependencies
-  - @agent-native/core@0.176.1
-
-## 0.2.714
-
-### Patch Changes
-
-- 4776e61: Reduce CI lint warnings across publishable packages.
-- Release all public npm packages with a patch version bump.
-- Updated dependencies [3d10cb0]
-- Updated dependencies [2ee0e37]
-- Updated dependencies [e37c195]
-- Updated dependencies [a29c7ef]
-- Updated dependencies [55b7b6f]
-- Updated dependencies [5203369]
-- Updated dependencies [ca7360e]
-- Updated dependencies [f445b44]
-- Updated dependencies [04b27f9]
-- Updated dependencies [46e4ada]
-- Updated dependencies [841c741]
-- Updated dependencies [841c741]
-- Updated dependencies [841c741]
-- Updated dependencies [841c741]
-- Updated dependencies [841c741]
-- Updated dependencies [841c741]
-- Updated dependencies [7379c91]
-- Updated dependencies [0705e7f]
-- Updated dependencies [9f31e60]
-- Updated dependencies [5f9ca21]
-- Updated dependencies [0d69102]
-- Updated dependencies [7abab10]
-- Updated dependencies [6e59cdd]
-- Updated dependencies [313909c]
-- Updated dependencies [56f7bab]
-- Updated dependencies [f445b44]
-- Updated dependencies
-- Updated dependencies [b8bc6bf]
-- Updated dependencies [5c66e51]
-- Updated dependencies [292a1ac]
-- Updated dependencies [387de2d]
-- Updated dependencies [4776e61]
-- Updated dependencies [d2b314b]
-- Updated dependencies [a3d0e47]
-- Updated dependencies [2dc4b25]
-- Updated dependencies [d5ddd8c]
-- Updated dependencies [4f7f661]
-- Updated dependencies [510eb32]
-- Updated dependencies [7d89861]
-- Updated dependencies [0a0956d]
-- Updated dependencies [709f807]
-- Updated dependencies [e714047]
-  - @agent-native/core@0.176.0
-
-## 0.2.713
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-- Updated dependencies [330eedf]
-- Updated dependencies [c4f89b2]
-- Updated dependencies [37d360e]
-- Updated dependencies [3b19335]
-- Updated dependencies
-- Updated dependencies [24348cb]
-- Updated dependencies [bda7ef3]
-  - @agent-native/core@0.175.5
-
-## 0.2.712
-
-### Patch Changes
-
-- db91905: Standardize Agent-Native product naming while preserving compatibility aliases for existing releases and profiles.
-- Release all public npm packages with a patch version bump.
-- Updated dependencies [20be465]
-- Updated dependencies [9426034]
-- Updated dependencies
-- Updated dependencies [db91905]
-- Updated dependencies [5ef18e1]
-- Updated dependencies [557e694]
-- Updated dependencies [318819b]
-  - @agent-native/core@0.175.4
-
-## 0.2.711
-
-### Patch Changes
-
-- Updated dependencies [c30393d]
-  - @agent-native/core@0.175.3
-
-## 0.2.710
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-- Updated dependencies [96d0181]
-- Updated dependencies [462f53c]
-- Updated dependencies
-- Updated dependencies [84ab540]
-  - @agent-native/core@0.175.2
-
-## 0.2.709
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-- Updated dependencies [5a045bf]
-- Updated dependencies
-  - @agent-native/core@0.175.1
-
-## 0.2.708
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-- Updated dependencies [73ff8c5]
-- Updated dependencies [da836e2]
-- Updated dependencies
-- Updated dependencies [de5ba2d]
-- Updated dependencies [cf473dc]
-- Updated dependencies [6c71a21]
-  - @agent-native/core@0.175.0
 
 For the full list of releases, see the [changelog archive](./changelog/archive/CHANGELOG.md).

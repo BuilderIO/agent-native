@@ -7,6 +7,28 @@ description: Gérer le contexte de l’organisation, les rôles d’équipe et d
 
 L’organisation définit les membres de l’équipe et la limite du tenant. L’espace de travail regroupe les applications et la configuration de déploiement sans remplacer l’organisation. Le serveur doit vérifier les permissions. Masquer un bouton ne constitue pas un contrôle d’accès.
 
+## Consulter le domaine de l’organisation {#get-org-domain}
+
+`getOrgDomain(orgId)` lit le domaine de messagerie autorisé d’une organisation. La fonction accepte un identifiant d’organisation sous forme de chaîne et renvoie `Promise<string | null>`.
+
+```ts
+import { getOrgDomain } from "@agent-native/core/org";
+
+const domain = await getOrgDomain("org_123");
+```
+
+Pour une opération déjà autorisée qui utilise le contexte d’une action, gérez l’absence d’organisation active avant de consulter son domaine :
+
+```ts
+import { getOrgDomain } from "@agent-native/core/org";
+
+async function getActiveOrgDomain(ctx: { orgId?: string | null }) {
+  return ctx.orgId ? await getOrgDomain(ctx.orgId) : null;
+}
+```
+
+Le résultat est `null` si l’organisation n’existe pas ou si `allowed_domain` est vide. Un domaine non vide est renvoyé sans modification. Une erreur de base de données rejette la promesse. Cette consultation ne vérifie ni l’authentification, ni l’appartenance, ni les rôles. Le résultat ne prouve pas une autorisation. L’appelant doit autoriser l’opération séparément.
+
 ## Trois portées de rôle
 
 - Les rôles d’organisation `owner`, `admin` et `member` contrôlent l’administration de l’équipe. Les propriétaires et les administrateurs gèrent l’adhésion automatique par domaine e-mail ; seul le propriétaire gère le secret A2A partagé entre les applications.
@@ -52,3 +74,7 @@ Une organisation peut définir des groupes réutilisables composés de ses membr
 Un groupe est une liste d’accès, pas une équipe imbriquée. Il n’a pas de rôles d’organisation ou d’application propres, de périmètre de données séparé, ni de paramètres, consignes, contexte, compétences, mémoire ou vue de travail d’équipe spécifiques. Le partage d’une ressource avec un groupe accorde le même rôle sur cette ressource à chacun de ses membres actuels. L’accès exige toujours que la personne appartienne à l’organisation de la ressource.
 
 Voir [Partage et confidentialité → Partage avec des groupes](/docs/sharing#group-grants) et [Connexions d’espace de travail](/docs/workspace-connections).
+
+### Qui peut inviter des membres
+
+Par défaut, seuls les propriétaires et les administrateurs peuvent inviter. Une application l'active depuis le code serveur, jamais depuis une requête : `defineAppConfig({ access: { memberInvitations: "org-setting" } })`. `"members"` permet à tous les membres d'inviter ; `"org-setting"` leur permet d'inviter jusqu'à ce qu'un propriétaire ou un administrateur active « seuls les administrateurs peuvent inviter » pour l'organisation (`PUT /_agent-native/org/invitation-policy` avec `{ "onlyAdminsCanInvite": true }`). La route d'invitation, les invitations par lot et l'action `invite-organization-member` utilisent cette même politique, exigent toujours une appartenance réelle à l'organisation active et réservent les invitations d'administrateur au propriétaire. La réponse de l'organisation contient `canInviteMembers`, que `useOrgRole()` renvoie pour que l'interface corresponde au serveur. L'invitation d'un membre reste une simple adhésion : seuls les propriétaires et les administrateurs peuvent y joindre des rôles d'application.

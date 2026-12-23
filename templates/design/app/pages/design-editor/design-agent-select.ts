@@ -4,8 +4,11 @@ import {
   useAgentSelectableSource,
   type AgentSelectable,
 } from "@agent-native/toolkit/app/agent-select";
+import type { SourceAnchor } from "@shared/app-frames";
+import { restoreCanvasImageUrls } from "@shared/canvas-image-url";
 import { useEffect, useMemo, useRef } from "react";
 
+import { canvasImageProxyOrigin } from "@/components/design/design-canvas/canvas-image-sources";
 import { nodeRepromptSubtreeExcerpt } from "@/lib/node-reprompt";
 
 const NODE_ID_ATTRIBUTE = "data-agent-native-node-id";
@@ -145,7 +148,9 @@ export function designElementSelectable(
     title: label,
     getContext: () => {
       const outerHtmlExcerpt = stripInlineBytes(
-        nodeRepromptSubtreeExcerpt(element.outerHTML),
+        nodeRepromptSubtreeExcerpt(
+          restoreCanvasImageUrls(element.outerHTML, canvasImageProxyOrigin()),
+        ),
         "placeholder",
       );
       return [
@@ -166,6 +171,41 @@ export function designElementSelectable(
         .join("\n");
     },
     getElement: () => findDesignLayer(frame, screen.id, nodeId),
+  };
+}
+
+export function liveElementSelectable({
+  screenId,
+  route,
+  tag,
+  label,
+  layerId,
+  sourceAnchor,
+}: {
+  screenId: string;
+  route: string | null;
+  tag: string;
+  label: string;
+  layerId: string;
+  sourceAnchor: SourceAnchor | null;
+}): AgentSelectable {
+  const title = excerpt(label, TITLE_LIMIT);
+  return {
+    kind: "element",
+    id: `${screenId}/${layerId}`,
+    title,
+    getContext: () =>
+      [
+        `Selected live app element: ${title}`,
+        `fileId: ${screenId}`,
+        `targetNodeId: ${layerId}`,
+        `Tag: ${tag}`,
+        `Route: ${route ?? "unknown"}`,
+        sourceAnchor
+          ? `Code location: ${sourceAnchor.file}:${sourceAnchor.line}`
+          : "Code location: unavailable",
+      ].join("\n"),
+    getElement: () => designScreenElement(screenId),
   };
 }
 

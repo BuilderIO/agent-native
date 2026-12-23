@@ -1,5 +1,6 @@
 import {
   BlockRegistry,
+  type BlockReadProps,
   type BlockRenderContext,
   type NestedBlock,
 } from "@agent-native/core/blocks/server";
@@ -19,6 +20,7 @@ import { analyticsChartBlock } from "@/components/editor/analytics-chart/Analyti
 import { clipEmbedBlock } from "@/components/editor/clip-embed/ClipEmbedBlock";
 import { designScreenBlock } from "@/components/editor/design-screen/DesignScreenBlock";
 import { formQuestionBlock } from "@/components/editor/form-canvas/FormQuestionBlock";
+import { contentFormBlock } from "@/components/editor/form-inline/ContentFormBlock";
 import { uploadImageFile } from "@/components/editor/image-upload";
 import { linkCardBlock } from "@/components/editor/link-card/LinkCardBlock";
 import {
@@ -34,6 +36,7 @@ import {
   ContentBlockMarkdownEditor,
 } from "./ContentBlockMarkdown";
 import { inlineDatabaseBlock } from "./InlineDatabaseBlock";
+import { linkedCollectionBlock } from "./LinkedCollectionBlock";
 import { sourceComponentBlock } from "./SourceComponentBlock";
 
 export const contentBlockRegistry = new BlockRegistry();
@@ -54,11 +57,61 @@ for (const block of builderDocsBlocks) {
 }
 contentBlockRegistry.register(sourceComponentBlock);
 contentBlockRegistry.register(inlineDatabaseBlock);
+contentBlockRegistry.register(linkedCollectionBlock);
 contentBlockRegistry.register(clipEmbedBlock);
 contentBlockRegistry.register(analyticsChartBlock);
 contentBlockRegistry.register(linkCardBlock);
 contentBlockRegistry.register(designScreenBlock);
 contentBlockRegistry.register(formQuestionBlock);
+contentBlockRegistry.register(contentFormBlock);
+
+const WORKING_COPY_BLOCK_TYPES = new Set([
+  "checklist",
+  "table-block",
+  "code",
+  "code-tabs",
+  "tabs",
+  "columns",
+  "callout",
+  "mermaid",
+  "api-endpoint",
+  "openapi-spec",
+  "data-model",
+  "diff",
+  "file-tree",
+  "json-explorer",
+  "annotated-code",
+  "builder-text",
+  "builder-code-block",
+  "builder-code-snippets-v2",
+  "builder-tabbed-content",
+  "builder-symbol",
+  "builder-raw-block",
+]);
+
+function WorkingCopyHiddenBlock({
+  blockId,
+}: Pick<BlockReadProps<unknown>, "blockId">) {
+  const t = useT();
+  return (
+    <section
+      data-block-id={blockId}
+      data-working-copy-block-hidden
+      className="an-block rounded-md border border-dashed bg-muted/20 px-3 py-3 text-sm text-muted-foreground"
+    >
+      {t("localFiles.workingCopyBlockHidden")}
+    </section>
+  );
+}
+
+export const workingCopyBlockRegistry = new BlockRegistry();
+for (const spec of contentBlockRegistry.list()) {
+  workingCopyBlockRegistry.register(
+    WORKING_COPY_BLOCK_TYPES.has(spec.type)
+      ? spec
+      : { ...spec, Read: WorkingCopyHiddenBlock, Edit: WorkingCopyHiddenBlock },
+  );
+}
 
 type ContentBlockRenderContext = BlockRenderContext & {
   documentId?: string | null;
@@ -70,6 +123,7 @@ export function createContentBlockRenderContext(options?: {
   canEdit?: boolean;
   /** Keep images a block uploads private to its page, as the body's are. */
   privateImageUploads?: boolean;
+  workingCopy?: boolean;
 }): BlockRenderContext {
   const documentId = options?.documentId;
   const privateImageTarget =
@@ -86,10 +140,14 @@ export function createContentBlockRenderContext(options?: {
         editable={editable}
       />
     ),
-    uploadFile: async (file: File) => {
-      const url = await uploadImageFile(file, privateImageTarget);
-      return { url };
-    },
+    ...(options?.workingCopy
+      ? {}
+      : {
+          uploadFile: async (file: File) => {
+            const url = await uploadImageFile(file, privateImageTarget);
+            return { url };
+          },
+        }),
     renderEditSurface: ({
       title,
       trigger,
@@ -154,8 +212,11 @@ export function createContentBlockRenderContext(options?: {
       );
     },
   };
+  const registry = options?.workingCopy
+    ? workingCopyBlockRegistry
+    : contentBlockRegistry;
   ctx.renderBlock = ({ block, editing = false, onChange }) =>
-    renderNestedContentBlock(block, ctx, editing, onChange);
+    renderNestedContentBlock(registry, block, ctx, editing, onChange);
   return ctx;
 }
 
@@ -310,6 +371,7 @@ function fencedBlockData(value: unknown): string {
 }
 
 function renderNestedContentBlock(
+  registry: BlockRegistry,
   block: NestedBlock,
   ctx: BlockRenderContext,
   editing: boolean,
@@ -341,7 +403,7 @@ function renderNestedContentBlock(
     );
   }
 
-  const spec = contentBlockRegistry.get(block.type);
+  const spec = registry.get(block.type);
   if (!spec) return null;
   return (
     <BlockView

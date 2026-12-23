@@ -1,0 +1,2544 @@
+{
+  "Ableton Live": {
+    "rechecked": true,
+    "labeledFromSummary": 10,
+    "sources": [
+      {
+        "label": "Hacker News",
+        "counts": [13, 2, 7]
+      },
+      {
+        "label": "Bluesky",
+        "counts": [14, 1, 5]
+      },
+      {
+        "label": "KVR Audio Forum",
+        "counts": [2, 4, 4]
+      }
+    ]
+  },
+  "Adobe Acrobat": {
+    "rechecked": true,
+    "sources": [
+      {
+        "label": "Hacker News",
+        "counts": [4, 1, 39]
+      },
+      {
+        "label": "Bluesky",
+        "counts": [0, 0, 24]
+      }
+    ],
+    "bugReports": {
+      "Apple App Store (iPhone and iPad)": 39
+    }
+  },
+  "Adobe After Effects": {
+    "rechecked": true,
+    "labeledFromSummary": 4,
+    "sources": [
+      {
+        "label": "Hacker News",
+        "counts": [16, 3, 13]
+      },
+      {
+        "label": "Bluesky",
+        "counts": [6, 1, 20]
+      },
+      {
+        "label": "Capterra",
+        "counts": [1, 1, 2]
+      }
+    ],
+    "bugReports": {
+      "Adobe Community": 81,
+      "Creative COW": 64,
+      "Video Production Stack Exchange": 15,
+      "Graphic Design Stack Exchange": 6
+    }
+  },
+  "Adobe Audition": {
+    "rechecked": true,
+    "labeledFromSummary": 17,
+    "sources": [
+      {
+        "label": "Bluesky",
+        "counts": [27, 2, 27]
+      },
+      {
+        "label": "Hacker News",
+        "counts": [8, 0, 0]
+      },
+      {
+        "label": "Capterra",
+        "counts": [2, 3, 2]
+      },
+      {
+        "label": "Straight Dope",
+        "counts": [2, 1, 0]
+      },
+      {
+        "label": "Sound on Sound",
+        "counts": [0, 1, 2]
+      },
+      {
+        "label": "The Gear Page",
+        "counts": [1, 1, 0]
+      },
+      {
+        "label": "HomeRecording.com",
+        "counts": [0, 0, 1]
+      },
+      {
+        "label": "DV Info Net",
+        "counts": [1, 0, 0]
+      }
+    ],
+    "bugReports": {
+      "Creative COW": 14
+    }
+  },
+  "Adobe Illustrator": {
+    "rechecked": true,
+    "sources": [
+      {
+        "label": "Hacker News",
+        "counts": [10, 2, 25]
+      },
+      {
+        "label": "Bluesky",
+        "counts": [12, 2, 23]
+      }
+    ]
+  },
+  "Adobe InDesign": {
+    "rechecked": true,
+    "sources": [
+      {
+        "label": "Hacker News",
+        "counts": [19, 0, 21]
+      },
+      {
+        "label": "Bluesky",
+        "counts": [4, 0, 22]
+      }
+    ]
+  },
+  "Adobe Lightroom": {
+    "rechecked": true,
+    "labeledFromSummary": 1,
+    "sources": [
+      {
+        "label": "Hacker News",
+        "counts": [24, 2, 27]
+      },
+      {
+        "label": "Apple App Store (Mac)",
+        "counts": [25, 1, 14]
+      },
+      {
+        "label": "Bluesky",
+        "counts": [6, 1, 7]
+      },
+      {
+        "label": "Personal blog",
+        "counts": [0, 0, 1]
+      }
+    ],
+    "bugReports": {
+      "Apple App Store (iPhone and iPad)": 53,
+      "Reddit": 2
+    }
+  },
+  "Agent-Native Clips": {
+    "sources": [],
+    "bugReports": {
+      "GitHub": 1
+    }
+  },
+  "Amplitude": {
+    "sources": [
+      {
+        "label": "Hacker News",
+        "counts": [19, 4, 8]
+      },
+      {
+        "label": "TrustRadius",
+        "counts": [11, 7, 1]
+      },
+      {
+        "label": "Bluesky",
+        "counts": [4, 0, 0]
+      }
+    ],
+    "bugReports": {
+      "GitHub": 12,
+      "Metabase Community": 2
+    }
+  },
+  "AppFlowy": {
+    "rechecked": true,
+    "labeledFromSummary": 5,
+    "sources": [
+      {
+        "label": "Linux app store reviews",
+        "counts": [12, 5, 11]
+      },
+      {
+        "label": "Apple App Store (iPhone and iPad)",
+        "counts": [15, 1, 5]
+      },
+      {
+        "label": "Bluesky",
+        "counts": [9, 0, 9]
+      },
+      {
+        "label": "Hacker News",
+        "counts": [2, 2, 3]
+      },
+      {
+        "label": "AlternativeTo",
+        "counts": [1, 0, 2]
+      },
+      {
+        "label": "Personal blog",
+        "counts": [0, 1, 0]
+      },
+      {
+        "label": "Medium",
+        "counts": [1, 0, 0]
+      }
+    ],
+    "bugReports": {
+      "GitHub": 61
+    }
+  },
+  "Apple Notes": {
+    "rechecked": true,
+    "sources": [
+      {
+        "label": "Hacker News",
+        "counts": [38, 4, 30]
+      },
+      {
+        "label": "Apple App Store (iPhone and iPad)",
+        "counts": [27, 2, 10]
+      },
+      {
+        "label": "Bluesky",
+        "counts": [16, 1, 7]
+      }
+    ]
+  },
+  "Arc": {
+    "rechecked": true,
+    "sources": [
+      {
+        "label": "Hacker News",
+        "counts": [36, 10, 22]
+      },
+      {
+        "label": "Bluesky",
+        "counts": [34, 4, 5]
+      }
+    ]
+  },
+  "Audacity": {
+    "rechecked": true,
+    "sources": [
+      {
+        "label": "Hacker News",
+        "counts": [11, 5, 17]
+      },
+      {
+        "label": "Bluesky",
+        "counts": [12, 1, 10]
+      }
+    ],
+    "bugReports": {
+      "GitHub": 63
+    }
+  },
+  "AutoCAD": {
+    "rechecked": true,
+    "labeledFromSummary": 14,
+    "sources": [
+      {
+        "label": "Hacker News",
+        "counts": [9, 1, 24]
+      },
+      {
+        "label": "Bluesky",
+        "counts": [5, 0, 11]
+      },
+      {
+        "label": "Capterra",
+        "counts": [2, 5, 6]
+      },
+      {
+        "label": "Reddit",
+        "counts": [0, 0, 1]
+      }
+    ],
+    "bugReports": {
+      "Apple App Store (iPhone and iPad)": 53
+    }
+  },
+  "Brave Browser": {
+    "sources": [
+      {
+        "label": "Hacker News",
+        "counts": [37, 14, 17]
+      }
+    ]
+  },
+  "CADCraft": {
+    "sources": [
+      {
+        "label": "Hacker News",
+        "counts": [0, 1, 0]
+      },
+      {
+        "label": "Korben",
+        "counts": [0, 1, 0]
+      },
+      {
+        "label": "Lemmy",
+        "counts": [1, 0, 0]
+      },
+      {
+        "label": "Linux app store reviews",
+        "counts": [0, 1, 0]
+      },
+      {
+        "label": "SourceForge",
+        "counts": [0, 0, 1]
+      },
+      {
+        "label": "ComputerBase",
+        "counts": [0, 1, 0]
+      },
+      {
+        "label": "note.com",
+        "counts": [0, 1, 0]
+      }
+    ],
+    "bugReports": {
+      "GitHub": 45,
+      "Reddit": 3
+    }
+  },
+  "CapCut": {
+    "sources": [
+      {
+        "label": "Apple App Store (iPhone and iPad)",
+        "counts": [3, 44, 12]
+      },
+      {
+        "label": "Reddit",
+        "counts": [10, 9, 22]
+      },
+      {
+        "label": "Hacker News",
+        "counts": [5, 1, 0]
+      }
+    ]
+  },
+  "ChatGPT": {
+    "sources": [
+      {
+        "label": "Hacker News",
+        "counts": [20, 11, 23]
+      }
+    ]
+  },
+  "Claude Code": {
+    "rechecked": true,
+    "sources": [
+      {
+        "label": "Hacker News",
+        "counts": [22, 4, 13]
+      },
+      {
+        "label": "Bluesky",
+        "counts": [11, 2, 5]
+      }
+    ]
+  },
+  "CodeEdit": {
+    "sources": [
+      {
+        "label": "Michael Tsai Blog",
+        "counts": [0, 2, 1]
+      },
+      {
+        "label": "Bluesky",
+        "counts": [1, 0, 0]
+      },
+      {
+        "label": "OSXDaily",
+        "counts": [0, 0, 1]
+      },
+      {
+        "label": "Chris Chinchilla",
+        "counts": [0, 1, 0]
+      },
+      {
+        "label": "Rokoucha",
+        "counts": [0, 0, 1]
+      }
+    ],
+    "bugReports": {
+      "GitHub": 32
+    }
+  },
+  "ComfyUI": {
+    "rechecked": true,
+    "sources": [
+      {
+        "label": "Hacker News",
+        "counts": [27, 3, 10]
+      },
+      {
+        "label": "Bluesky",
+        "counts": [7, 0, 0]
+      }
+    ]
+  },
+  "Compositor": {
+    "sources": [
+      {
+        "label": "OSXDaily",
+        "counts": [1, 1, 2]
+      },
+      {
+        "label": "ProVideo Coalition",
+        "counts": [1, 0, 0]
+      }
+    ],
+    "bugReports": {
+      "GitHub": 28
+    }
+  },
+  "Concat": {
+    "sources": [
+      {
+        "label": "Terry L's Blog",
+        "counts": [0, 1, 0]
+      },
+      {
+        "label": "KOCPC",
+        "counts": [1, 0, 0]
+      },
+      {
+        "label": "Bluesky",
+        "counts": [0, 1, 0]
+      }
+    ],
+    "bugReports": {
+      "GitHub": 60
+    }
+  },
+  "Conductor": {
+    "rechecked": true,
+    "labeledFromSummary": 4,
+    "sources": [
+      {
+        "label": "Hacker News",
+        "counts": [10, 2, 2]
+      },
+      {
+        "label": "Bluesky",
+        "counts": [5, 0, 0]
+      },
+      {
+        "label": "Personal blog",
+        "counts": [1, 0, 2]
+      },
+      {
+        "label": "Julian Astrada blog",
+        "counts": [1, 0, 0]
+      },
+      {
+        "label": "Substack",
+        "counts": [0, 1, 0]
+      }
+    ]
+  },
+  "Cursor": {
+    "rechecked": true,
+    "sources": [
+      {
+        "label": "Hacker News",
+        "counts": [32, 8, 20]
+      },
+      {
+        "label": "Bluesky",
+        "counts": [14, 0, 1]
+      }
+    ]
+  },
+  "DataGrip": {
+    "rechecked": true,
+    "sources": [
+      {
+        "label": "Hacker News",
+        "counts": [62, 10, 19]
+      },
+      {
+        "label": "Bluesky",
+        "counts": [15, 0, 7]
+      }
+    ]
+  },
+  "dbdiagram.io": {
+    "sources": [
+      {
+        "label": "Hacker News",
+        "counts": [7, 0, 5]
+      },
+      {
+        "label": "Bluesky",
+        "counts": [3, 0, 0]
+      },
+      {
+        "label": "DEV Community",
+        "counts": [1, 0, 0]
+      }
+    ],
+    "bugReports": {
+      "dbdiagram Community": 30
+    }
+  },
+  "DBeaver": {
+    "sources": [
+      {
+        "label": "Hacker News",
+        "counts": [26, 9, 13]
+      }
+    ]
+  },
+  "DeckCraft": {
+    "sources": [
+      {
+        "label": "Hacker News",
+        "counts": [2, 0, 0]
+      },
+      {
+        "label": "Bluesky",
+        "counts": [1, 0, 1]
+      },
+      {
+        "label": "XDA Developers",
+        "counts": [1, 0, 0]
+      },
+      {
+        "label": "MakeUseOf",
+        "counts": [0, 1, 0]
+      },
+      {
+        "label": "How-To Geek",
+        "counts": [0, 1, 0]
+      },
+      {
+        "label": "Lemmy",
+        "counts": [0, 0, 1]
+      },
+      {
+        "label": "Korben",
+        "counts": [1, 0, 0]
+      },
+      {
+        "label": "Reddit",
+        "counts": [1, 0, 0]
+      }
+    ],
+    "bugReports": {
+      "GitHub": 82
+    }
+  },
+  "DesignCraft": {
+    "sources": [
+      {
+        "label": "Hacker News",
+        "counts": [2, 0, 0]
+      },
+      {
+        "label": "Bluesky",
+        "counts": [1, 0, 0]
+      },
+      {
+        "label": "robmcminn.uk",
+        "counts": [0, 1, 0]
+      },
+      {
+        "label": "Mastodon",
+        "counts": [1, 0, 0]
+      },
+      {
+        "label": "Linux app store reviews",
+        "counts": [1, 0, 0]
+      },
+      {
+        "label": "Korben",
+        "counts": [1, 0, 0]
+      },
+      {
+        "label": "tech.hatada.jp",
+        "counts": [1, 0, 0]
+      }
+    ],
+    "bugReports": {
+      "GitHub": 41
+    }
+  },
+  "drawDB": {
+    "sources": [
+      {
+        "label": "Hacker News",
+        "counts": [0, 4, 5]
+      },
+      {
+        "label": "Bluesky",
+        "counts": [1, 0, 0]
+      },
+      {
+        "label": "V2EX",
+        "counts": [0, 0, 1]
+      },
+      {
+        "label": "note.com",
+        "counts": [1, 0, 0]
+      },
+      {
+        "label": "Hatena Blog",
+        "counts": [1, 0, 0]
+      },
+      {
+        "label": "LaCulturaDelDato (Substack)",
+        "counts": [1, 0, 0]
+      },
+      {
+        "label": "avonture.be",
+        "counts": [1, 0, 0]
+      },
+      {
+        "label": "Huluohu",
+        "counts": [0, 1, 0]
+      }
+    ],
+    "bugReports": {
+      "GitHub": 62
+    }
+  },
+  "Dropbox": {
+    "rechecked": true,
+    "labeledFromSummary": 3,
+    "sources": [
+      {
+        "label": "Hacker News",
+        "counts": [10, 2, 23]
+      },
+      {
+        "label": "Bluesky",
+        "counts": [9, 1, 21]
+      },
+      {
+        "label": "MacRumors Forums",
+        "counts": [1, 0, 1]
+      },
+      {
+        "label": "DEV Community",
+        "counts": [1, 0, 0]
+      }
+    ]
+  },
+  "EffectCraft": {
+    "sources": [
+      {
+        "label": "Bluesky",
+        "counts": [1, 0, 0]
+      },
+      {
+        "label": "Hashnode",
+        "counts": [0, 0, 1]
+      },
+      {
+        "label": "Mastodon",
+        "counts": [0, 1, 0]
+      },
+      {
+        "label": "XDA Developers",
+        "counts": [0, 1, 0]
+      }
+    ],
+    "bugReports": {
+      "GitHub": 62
+    }
+  },
+  "Excalidraw": {
+    "rechecked": true,
+    "labeledFromSummary": 3,
+    "sources": [
+      {
+        "label": "Hacker News",
+        "counts": [59, 0, 11]
+      },
+      {
+        "label": "Bluesky",
+        "counts": [28, 1, 5]
+      },
+      {
+        "label": "Reddit",
+        "counts": [1, 1, 1]
+      }
+    ]
+  },
+  "FigCraft": {
+    "sources": [
+      {
+        "label": "Bluesky",
+        "counts": [3, 1, 1]
+      },
+      {
+        "label": "YouTube",
+        "counts": [1, 4, 0]
+      },
+      {
+        "label": "Reddit",
+        "counts": [1, 1, 0]
+      },
+      {
+        "label": "XDA Developers",
+        "counts": [1, 0, 0]
+      },
+      {
+        "label": "Guillaume Ojardias",
+        "counts": [0, 1, 0]
+      },
+      {
+        "label": "John's Blog",
+        "counts": [1, 0, 0]
+      }
+    ],
+    "bugReports": {
+      "GitHub": 41,
+      "Reddit": 23
+    }
+  },
+  "Figma": {
+    "rechecked": true,
+    "labeledFromSummary": 73,
+    "sources": [
+      {
+        "label": "Trustpilot",
+        "counts": [4, 8, 35]
+      },
+      {
+        "label": "Bluesky",
+        "counts": [15, 2, 13]
+      },
+      {
+        "label": "Hacker News",
+        "counts": [13, 3, 14]
+      },
+      {
+        "label": "Reddit",
+        "counts": [5, 2, 19]
+      }
+    ],
+    "bugReports": {
+      "Apple App Store (iPhone and iPad)": 57
+    }
+  },
+  "FilmCraft": {
+    "sources": [
+      {
+        "label": "Reddit",
+        "counts": [4, 0, 6]
+      },
+      {
+        "label": "Hacker News",
+        "counts": [3, 0, 1]
+      },
+      {
+        "label": "Bluesky",
+        "counts": [2, 1, 0]
+      },
+      {
+        "label": "ProVideo Coalition",
+        "counts": [0, 1, 0]
+      },
+      {
+        "label": "Techloy",
+        "counts": [0, 1, 0]
+      },
+      {
+        "label": "TechRadar",
+        "counts": [0, 1, 0]
+      },
+      {
+        "label": "XDA Developers",
+        "counts": [0, 1, 0]
+      }
+    ],
+    "bugReports": {
+      "Reddit": 30
+    }
+  },
+  "Final Cut Pro": {
+    "rechecked": true,
+    "sources": [
+      {
+        "label": "Apple App Store (Mac)",
+        "counts": [24, 1, 15]
+      },
+      {
+        "label": "Hacker News",
+        "counts": [15, 2, 4]
+      },
+      {
+        "label": "Bluesky",
+        "counts": [10, 1, 9]
+      }
+    ]
+  },
+  "Finder": {
+    "sources": [
+      {
+        "label": "Hacker News",
+        "counts": [20, 3, 61]
+      },
+      {
+        "label": "Bluesky",
+        "counts": [10, 1, 24]
+      }
+    ]
+  },
+  "GenOffice Docs": {
+    "sources": [],
+    "bugReports": {
+      "GitHub": 46
+    }
+  },
+  "GenOffice Sheets": {
+    "sources": [
+      {
+        "label": "blog.zhheo.com",
+        "counts": [1, 0, 0]
+      }
+    ],
+    "bugReports": {
+      "GitHub": 48
+    }
+  },
+  "Ghostty": {
+    "rechecked": true,
+    "labeledFromSummary": 33,
+    "sources": [
+      {
+        "label": "Hacker News",
+        "counts": [23, 1, 5]
+      },
+      {
+        "label": "Bluesky",
+        "counts": [17, 3, 5]
+      },
+      {
+        "label": "Personal blog",
+        "counts": [15, 2, 0]
+      },
+      {
+        "label": "Lobsters",
+        "counts": [9, 0, 7]
+      }
+    ]
+  },
+  "Gmail": {
+    "rechecked": true,
+    "labeledFromSummary": 11,
+    "sources": [
+      {
+        "label": "SiteJabber",
+        "counts": [53, 10, 23]
+      },
+      {
+        "label": "Bluesky",
+        "counts": [6, 0, 40]
+      },
+      {
+        "label": "Hacker News",
+        "counts": [10, 2, 27]
+      },
+      {
+        "label": "SoftwareSuggest",
+        "counts": [17, 1, 0]
+      },
+      {
+        "label": "Product Hunt",
+        "counts": [6, 5, 0]
+      }
+    ],
+    "bugReports": {
+      "Apple App Store (iPhone and iPad)": 52
+    }
+  },
+  "Google Calendar": {
+    "rechecked": true,
+    "sources": [
+      {
+        "label": "Hacker News",
+        "counts": [13, 2, 23]
+      },
+      {
+        "label": "Bluesky",
+        "counts": [8, 0, 17]
+      }
+    ],
+    "bugReports": {
+      "Apple App Store (iPhone and iPad)": 53
+    }
+  },
+  "Google Chrome": {
+    "rechecked": true,
+    "sources": [
+      {
+        "label": "Hacker News",
+        "counts": [10, 0, 33]
+      },
+      {
+        "label": "Bluesky",
+        "counts": [6, 0, 35]
+      }
+    ]
+  },
+  "Google Docs": {
+    "rechecked": true,
+    "sources": [
+      {
+        "label": "Hacker News",
+        "counts": [13, 1, 14]
+      },
+      {
+        "label": "Bluesky",
+        "counts": [4, 0, 21]
+      }
+    ]
+  },
+  "Google Photos": {
+    "rechecked": true,
+    "labeledFromSummary": 7,
+    "sources": [
+      {
+        "label": "Hacker News",
+        "counts": [27, 3, 28]
+      },
+      {
+        "label": "Bluesky",
+        "counts": [3, 0, 14]
+      },
+      {
+        "label": "Lemmy",
+        "counts": [0, 0, 5]
+      },
+      {
+        "label": "DEV Community",
+        "counts": [0, 0, 1]
+      },
+      {
+        "label": "Personal blog",
+        "counts": [0, 0, 1]
+      }
+    ]
+  },
+  "Google Sheets": {
+    "rechecked": true,
+    "sources": [
+      {
+        "label": "Hacker News",
+        "counts": [24, 2, 18]
+      },
+      {
+        "label": "Bluesky",
+        "counts": [7, 1, 14]
+      }
+    ],
+    "bugReports": {
+      "Apple App Store (iPhone and iPad)": 57
+    }
+  },
+  "Graphviz Online": {
+    "sources": [
+      {
+        "label": "Hacker News",
+        "counts": [5, 0, 1]
+      },
+      {
+        "label": "Qiita",
+        "counts": [3, 0, 0]
+      },
+      {
+        "label": "Bluesky",
+        "counts": [1, 0, 0]
+      },
+      {
+        "label": "Interactive Fiction Community Forum",
+        "counts": [0, 1, 0]
+      },
+      {
+        "label": "Hatena Blog",
+        "counts": [0, 1, 0]
+      },
+      {
+        "label": "Personal blog",
+        "counts": [1, 0, 0]
+      }
+    ],
+    "bugReports": {
+      "GitHub": 20
+    }
+  },
+  "GridCraft": {
+    "sources": [
+      {
+        "label": "Reddit",
+        "counts": [1, 1, 3]
+      },
+      {
+        "label": "Hacker News",
+        "counts": [3, 1, 0]
+      },
+      {
+        "label": "Bluesky",
+        "counts": [4, 0, 0]
+      },
+      {
+        "label": "Linux app store reviews",
+        "counts": [2, 0, 1]
+      },
+      {
+        "label": "Mastodon",
+        "counts": [2, 0, 0]
+      },
+      {
+        "label": "Lemmy",
+        "counts": [0, 1, 0]
+      },
+      {
+        "label": "jamin labs",
+        "counts": [0, 0, 1]
+      },
+      {
+        "label": "How-To Geek",
+        "counts": [0, 1, 0]
+      },
+      {
+        "label": "tech.hatada.jp",
+        "counts": [0, 1, 0]
+      },
+      {
+        "label": "Korben",
+        "counts": [1, 0, 0]
+      },
+      {
+        "label": "MakeUseOf",
+        "counts": [0, 1, 0]
+      }
+    ],
+    "bugReports": {
+      "GitHub": 84,
+      "Reddit": 22
+    }
+  },
+  "Helio": {
+    "sources": [
+      {
+        "label": "Hacker News",
+        "counts": [3, 4, 4]
+      },
+      {
+        "label": "Linux app store reviews",
+        "counts": [1, 1, 1]
+      },
+      {
+        "label": "Apple App Store (iPhone and iPad)",
+        "counts": [0, 1, 1]
+      },
+      {
+        "label": "KVR Audio",
+        "counts": [0, 0, 1]
+      },
+      {
+        "label": "Linux Audio Users",
+        "counts": [0, 0, 1]
+      }
+    ],
+    "bugReports": {
+      "GitHub": 72
+    }
+  },
+  "HyperFrames": {
+    "sources": [
+      {
+        "label": "Bluesky",
+        "counts": [7, 1, 0]
+      },
+      {
+        "label": "Hacker News",
+        "counts": [3, 1, 1]
+      },
+      {
+        "label": "khangdinh.wordpress.com",
+        "counts": [0, 1, 0]
+      },
+      {
+        "label": "The Homelab Bench",
+        "counts": [0, 1, 0]
+      },
+      {
+        "label": "Indie Core Dev",
+        "counts": [0, 1, 0]
+      },
+      {
+        "label": "RepoSquare",
+        "counts": [0, 1, 0]
+      },
+      {
+        "label": "Trilogy AI",
+        "counts": [1, 0, 0]
+      },
+      {
+        "label": "blog.terenceluk.com",
+        "counts": [0, 1, 0]
+      },
+      {
+        "label": "BitDoze",
+        "counts": [0, 1, 0]
+      }
+    ],
+    "bugReports": {
+      "GitHub": 60
+    }
+  },
+  "Immich": {
+    "rechecked": true,
+    "labeledFromSummary": 37,
+    "sources": [
+      {
+        "label": "Hacker News",
+        "counts": [45, 4, 16]
+      },
+      {
+        "label": "Bluesky",
+        "counts": [25, 0, 4]
+      },
+      {
+        "label": "Lemmy",
+        "counts": [15, 8, 1]
+      },
+      {
+        "label": "Personal blog",
+        "counts": [8, 5, 0]
+      }
+    ]
+  },
+  "Kdenlive": {
+    "rechecked": true,
+    "sources": [
+      {
+        "label": "Hacker News",
+        "counts": [50, 6, 16]
+      },
+      {
+        "label": "Linux app store reviews",
+        "counts": [19, 2, 18]
+      },
+      {
+        "label": "Bluesky",
+        "counts": [18, 3, 8]
+      }
+    ]
+  },
+  "Lapce": {
+    "sources": [
+      {
+        "label": "Hacker News",
+        "counts": [10, 14, 24]
+      },
+      {
+        "label": "Reddit",
+        "counts": [0, 7, 4]
+      },
+      {
+        "label": "Bluesky",
+        "counts": [2, 0, 5]
+      }
+    ],
+    "bugReports": {
+      "GitHub": 49,
+      "Reddit": 3
+    }
+  },
+  "LibreOffice Calc": {
+    "rechecked": true,
+    "sources": [
+      {
+        "label": "Hacker News",
+        "counts": [46, 10, 30]
+      },
+      {
+        "label": "Bluesky",
+        "counts": [18, 2, 14]
+      }
+    ]
+  },
+  "LibreOffice Writer": {
+    "rechecked": true,
+    "sources": [
+      {
+        "label": "Hacker News",
+        "counts": [32, 4, 16]
+      },
+      {
+        "label": "Bluesky",
+        "counts": [18, 4, 15]
+      },
+      {
+        "label": "Apple App Store (Mac)",
+        "counts": [12, 3, 18]
+      }
+    ]
+  },
+  "LightCraft": {
+    "sources": [
+      {
+        "label": "Bluesky",
+        "counts": [8, 2, 5]
+      },
+      {
+        "label": "Hacker News",
+        "counts": [1, 2, 5]
+      },
+      {
+        "label": "Reddit",
+        "counts": [1, 1, 0]
+      }
+    ],
+    "bugReports": {
+      "GitHub": 59,
+      "Reddit": 5
+    }
+  },
+  "Loom": {
+    "sources": [
+      {
+        "label": "Hacker News",
+        "counts": [45, 9, 21]
+      },
+      {
+        "label": "G2 via Capterra",
+        "counts": [4, 37, 0]
+      },
+      {
+        "label": "Bluesky",
+        "counts": [4, 0, 5]
+      },
+      {
+        "label": "Personal blog",
+        "counts": [1, 1, 0]
+      }
+    ],
+    "bugReports": {
+      "Apple App Store (iPhone and iPad)": 50
+    }
+  },
+  "Lucidchart": {
+    "sources": [
+      {
+        "label": "Hacker News",
+        "counts": [33, 12, 14]
+      },
+      {
+        "label": "Bluesky",
+        "counts": [4, 0, 1]
+      }
+    ],
+    "bugReports": {
+      "Apple App Store (iPhone and iPad)": 58
+    }
+  },
+  "MailCraft": {
+    "sources": [
+      {
+        "label": "Bluesky",
+        "counts": [2, 0, 0]
+      },
+      {
+        "label": "Hacker News",
+        "counts": [1, 0, 0]
+      },
+      {
+        "label": "Mastodon",
+        "counts": [1, 0, 0]
+      }
+    ],
+    "bugReports": {
+      "GitHub": 66
+    }
+  },
+  "Manus": {
+    "sources": [
+      {
+        "label": "Apple App Store (iPhone and iPad)",
+        "counts": [7, 2, 22]
+      },
+      {
+        "label": "Trustpilot",
+        "counts": [0, 0, 17]
+      },
+      {
+        "label": "Bluesky",
+        "counts": [5, 1, 3]
+      },
+      {
+        "label": "Hacker News",
+        "counts": [2, 2, 1]
+      },
+      {
+        "label": "TechCrunch",
+        "counts": [0, 0, 1]
+      }
+    ],
+    "bugReports": {
+      "n8n Community": 2,
+      "OpenAI Developer Community": 1
+    }
+  },
+  "MaterialCraft": {
+    "sources": [],
+    "bugReports": {
+      "GitHub": 9
+    }
+  },
+  "Memos": {
+    "rechecked": true,
+    "labeledFromSummary": 4,
+    "sources": [
+      {
+        "label": "Bluesky",
+        "counts": [12, 0, 0]
+      },
+      {
+        "label": "Hacker News",
+        "counts": [7, 0, 1]
+      },
+      {
+        "label": "Lemmy",
+        "counts": [2, 1, 0]
+      },
+      {
+        "label": "avonture.be",
+        "counts": [1, 0, 0]
+      }
+    ],
+    "bugReports": {
+      "GitHub": 60
+    }
+  },
+  "Mermaid Live Editor": {
+    "sources": [
+      {
+        "label": "Bluesky",
+        "counts": [9, 0, 1]
+      },
+      {
+        "label": "Hacker News",
+        "counts": [5, 1, 1]
+      },
+      {
+        "label": "Daniel Oaks blog",
+        "counts": [1, 0, 0]
+      }
+    ],
+    "bugReports": {
+      "GitHub": 60
+    }
+  },
+  "Microsoft Excel": {
+    "rechecked": true,
+    "sources": [
+      {
+        "label": "Hacker News",
+        "counts": [24, 3, 17]
+      },
+      {
+        "label": "Apple App Store (Mac)",
+        "counts": [6, 1, 31]
+      },
+      {
+        "label": "Bluesky",
+        "counts": [4, 1, 4]
+      }
+    ],
+    "bugReports": {
+      "Apple App Store (iPhone and iPad)": 47,
+      "Super User": 41
+    }
+  },
+  "Microsoft OneNote": {
+    "sources": [
+      {
+        "label": "Apple App Store (Mac)",
+        "counts": [292, 216, 949]
+      },
+      {
+        "label": "Hacker News",
+        "counts": [46, 16, 32]
+      },
+      {
+        "label": "Apple App Store (iPhone and iPad)",
+        "counts": [21, 0, 37]
+      },
+      {
+        "label": "Bluesky",
+        "counts": [24, 2, 16]
+      }
+    ]
+  },
+  "Microsoft Outlook": {
+    "rechecked": true,
+    "sources": [
+      {
+        "label": "Hacker News",
+        "counts": [8, 2, 49]
+      },
+      {
+        "label": "Bluesky",
+        "counts": [6, 1, 50]
+      },
+      {
+        "label": "Apple App Store (Mac)",
+        "counts": [9, 3, 27]
+      }
+    ],
+    "bugReports": {
+      "Apple App Store (iPhone and iPad)": 45
+    }
+  },
+  "Microsoft PowerPoint": {
+    "sources": [
+      {
+        "label": "Hacker News",
+        "counts": [36, 5, 42]
+      },
+      {
+        "label": "Apple App Store (Mac)",
+        "counts": [8, 4, 60]
+      },
+      {
+        "label": "Bluesky",
+        "counts": [11, 0, 18]
+      },
+      {
+        "label": "Trustpilot",
+        "counts": [1, 0, 0]
+      }
+    ],
+    "bugReports": {
+      "Apple App Store (iPhone and iPad)": 51,
+      "Super User": 44
+    }
+  },
+  "Microsoft Word": {
+    "rechecked": true,
+    "sources": [
+      {
+        "label": "Bluesky",
+        "counts": [2, 0, 44]
+      },
+      {
+        "label": "Apple App Store (Mac)",
+        "counts": [7, 1, 30]
+      },
+      {
+        "label": "Hacker News",
+        "counts": [8, 2, 13]
+      }
+    ],
+    "bugReports": {
+      "Super User": 47
+    }
+  },
+  "Midjourney": {
+    "rechecked": true,
+    "sources": [
+      {
+        "label": "Hacker News",
+        "counts": [30, 6, 16]
+      },
+      {
+        "label": "Bluesky",
+        "counts": [7, 0, 1]
+      }
+    ]
+  },
+  "Miro": {
+    "rechecked": true,
+    "labeledFromSummary": 8,
+    "sources": [
+      {
+        "label": "Bluesky",
+        "counts": [15, 2, 8]
+      },
+      {
+        "label": "Hacker News",
+        "counts": [7, 1, 7]
+      },
+      {
+        "label": "Reddit",
+        "counts": [4, 3, 1]
+      }
+    ]
+  },
+  "MuseScore Studio": {
+    "rechecked": true,
+    "sources": [
+      {
+        "label": "Hacker News",
+        "counts": [16, 2, 12]
+      },
+      {
+        "label": "Bluesky",
+        "counts": [10, 2, 13]
+      }
+    ],
+    "bugReports": {
+      "GitHub": 60
+    }
+  },
+  "NoteCraft": {
+    "sources": [
+      {
+        "label": "XDA Developers",
+        "counts": [0, 1, 0]
+      }
+    ],
+    "bugReports": {
+      "GitHub": 28
+    }
+  },
+  "Notion": {
+    "rechecked": true,
+    "labeledFromSummary": 23,
+    "sources": [
+      {
+        "label": "Hacker News",
+        "counts": [10, 5, 29]
+      },
+      {
+        "label": "Apple App Store (iPhone and iPad)",
+        "counts": [11, 6, 22]
+      },
+      {
+        "label": "Bluesky",
+        "counts": [14, 4, 15]
+      },
+      {
+        "label": "Product Hunt",
+        "counts": [2, 9, 1]
+      },
+      {
+        "label": "SoftwareSuggest",
+        "counts": [8, 2, 1]
+      }
+    ]
+  },
+  "OmniGraffle": {
+    "sources": [
+      {
+        "label": "Apple App Store (Mac)",
+        "counts": [30, 15, 47]
+      },
+      {
+        "label": "Hacker News",
+        "counts": [46, 10, 20]
+      },
+      {
+        "label": "Bluesky",
+        "counts": [7, 0, 4]
+      },
+      {
+        "label": "Capterra",
+        "counts": [1, 2, 0]
+      },
+      {
+        "label": "Personal blog",
+        "counts": [1, 2, 0]
+      },
+      {
+        "label": "TrustRadius",
+        "counts": [0, 1, 0]
+      }
+    ],
+    "bugReports": {
+      "Apple App Store (iPhone and iPad)": 51
+    }
+  },
+  "ONLYOFFICE Document Editor": {
+    "rechecked": true,
+    "sources": [
+      {
+        "label": "Hacker News",
+        "counts": [41, 3, 9]
+      },
+      {
+        "label": "Bluesky",
+        "counts": [14, 1, 5]
+      }
+    ],
+    "bugReports": {
+      "Apple App Store (iPhone and iPad)": 20
+    }
+  },
+  "ONLYOFFICE Spreadsheet Editor": {
+    "sources": [
+      {
+        "label": "Hacker News",
+        "counts": [6, 1, 4]
+      },
+      {
+        "label": "Bluesky",
+        "counts": [6, 3, 1]
+      }
+    ],
+    "bugReports": {
+      "GitHub": 25,
+      "Apple App Store (iPhone and iPad)": 16
+    }
+  },
+  "Open Slide": {
+    "sources": [
+      {
+        "label": "Qiita",
+        "counts": [0, 1, 0]
+      }
+    ],
+    "bugReports": {
+      "GitHub": 54
+    }
+  },
+  "Open WebUI": {
+    "rechecked": true,
+    "sources": [
+      {
+        "label": "Hacker News",
+        "counts": [33, 2, 7]
+      },
+      {
+        "label": "Bluesky",
+        "counts": [9, 0, 2]
+      }
+    ]
+  },
+  "OpenClaw": {
+    "rechecked": true,
+    "sources": [
+      {
+        "label": "Hacker News",
+        "counts": [5, 1, 20]
+      },
+      {
+        "label": "Bluesky",
+        "counts": [5, 2, 7]
+      }
+    ],
+    "bugReports": {
+      "GitHub": 50
+    }
+  },
+  "OpenCode": {
+    "rechecked": true,
+    "sources": [
+      {
+        "label": "Hacker News",
+        "counts": [30, 1, 22]
+      },
+      {
+        "label": "Bluesky",
+        "counts": [14, 1, 9]
+      }
+    ]
+  },
+  "openDAW": {
+    "sources": [
+      {
+        "label": "Hacker News",
+        "counts": [0, 1, 4]
+      },
+      {
+        "label": "Bluesky",
+        "counts": [1, 0, 0]
+      },
+      {
+        "label": "Lemmy",
+        "counts": [0, 1, 0]
+      },
+      {
+        "label": "KVR Audio",
+        "counts": [0, 0, 1]
+      },
+      {
+        "label": "Tever Labs",
+        "counts": [1, 0, 0]
+      }
+    ],
+    "bugReports": {
+      "GitHub": 35
+    }
+  },
+  "OpenPencil": {
+    "sources": [
+      {
+        "label": "Hacker News",
+        "counts": [1, 0, 0]
+      },
+      {
+        "label": "XDA Developers",
+        "counts": [1, 0, 0]
+      },
+      {
+        "label": "Open Source Design",
+        "counts": [0, 0, 1]
+      }
+    ],
+    "bugReports": {
+      "GitHub": 55
+    }
+  },
+  "PdfCraft": {
+    "sources": [
+      {
+        "label": "Hacker News",
+        "counts": [5, 0, 1]
+      },
+      {
+        "label": "Bluesky",
+        "counts": [6, 0, 0]
+      },
+      {
+        "label": "Lemmy",
+        "counts": [3, 0, 0]
+      },
+      {
+        "label": "Linux app store reviews",
+        "counts": [1, 0, 1]
+      },
+      {
+        "label": "Mastodon",
+        "counts": [1, 0, 0]
+      },
+      {
+        "label": "XDA Developers",
+        "counts": [1, 0, 0]
+      },
+      {
+        "label": "How-To Geek",
+        "counts": [0, 1, 0]
+      },
+      {
+        "label": "Android Police",
+        "counts": [0, 1, 0]
+      },
+      {
+        "label": "MakeUseOf",
+        "counts": [0, 1, 0]
+      },
+      {
+        "label": "Slashdot",
+        "counts": [0, 1, 0]
+      },
+      {
+        "label": "Korben",
+        "counts": [1, 0, 0]
+      }
+    ],
+    "bugReports": {
+      "GitHub": 72
+    }
+  },
+  "PhotoCraft": {
+    "rechecked": true,
+    "labeledFromSummary": 11,
+    "sources": [
+      {
+        "label": "Hacker News",
+        "counts": [21, 3, 12]
+      },
+      {
+        "label": "Bluesky",
+        "counts": [12, 2, 2]
+      },
+      {
+        "label": "Reddit",
+        "counts": [6, 2, 3]
+      }
+    ],
+    "bugReports": {
+      "Reddit": 66,
+      "GitHub": 53
+    }
+  },
+  "Photoshop": {
+    "rechecked": true,
+    "labeledFromSummary": 32,
+    "sources": [
+      {
+        "label": "Reddit",
+        "counts": [18, 1, 13]
+      },
+      {
+        "label": "Hacker News",
+        "counts": [9, 3, 17]
+      },
+      {
+        "label": "Bluesky",
+        "counts": [9, 1, 7]
+      }
+    ],
+    "bugReports": {
+      "Apple App Store (iPhone and iPad)": 43,
+      "Reddit": 3
+    }
+  },
+  "Pitch": {
+    "rechecked": true,
+    "labeledFromSummary": 17,
+    "sources": [
+      {
+        "label": "Trustpilot",
+        "counts": [2, 1, 7]
+      },
+      {
+        "label": "Capterra",
+        "counts": [0, 2, 2]
+      },
+      {
+        "label": "Bluesky",
+        "counts": [2, 0, 2]
+      },
+      {
+        "label": "TrustRadius",
+        "counts": [1, 2, 0]
+      },
+      {
+        "label": "Hacker News",
+        "counts": [1, 0, 1]
+      }
+    ],
+    "bugReports": {
+      "Apple App Store (iPhone and iPad)": 19,
+      "Figma Forum": 1
+    }
+  },
+  "Pixelmator Pro": {
+    "sources": [
+      {
+        "label": "Apple App Store (Mac)",
+        "counts": [39, 22, 29]
+      },
+      {
+        "label": "Hacker News",
+        "counts": [43, 10, 12]
+      },
+      {
+        "label": "Bluesky",
+        "counts": [30, 0, 11]
+      }
+    ]
+  },
+  "PostHog": {
+    "sources": [
+      {
+        "label": "Hacker News",
+        "counts": [25, 12, 14]
+      },
+      {
+        "label": "Bluesky",
+        "counts": [18, 1, 4]
+      }
+    ],
+    "bugReports": {
+      "GitHub": 32
+    }
+  },
+  "Premiere Pro": {
+    "sources": [
+      {
+        "label": "Hacker News",
+        "counts": [14, 9, 20]
+      }
+    ],
+    "bugReports": {
+      "Creative COW": 17
+    }
+  },
+  "RustyFiles": {
+    "sources": [
+      {
+        "label": "Deskmodder.de",
+        "counts": [2, 2, 0]
+      },
+      {
+        "label": "Bluesky",
+        "counts": [3, 0, 0]
+      },
+      {
+        "label": "ElevenForum",
+        "counts": [1, 0, 1]
+      },
+      {
+        "label": "How-To Geek",
+        "counts": [1, 0, 0]
+      },
+      {
+        "label": "Qiita",
+        "counts": [1, 0, 0]
+      },
+      {
+        "label": "flenov.info",
+        "counts": [1, 0, 0]
+      },
+      {
+        "label": "SourceForge",
+        "counts": [1, 0, 0]
+      }
+    ],
+    "bugReports": {
+      "GitHub": 85
+    }
+  },
+  "Shotcut": {
+    "rechecked": true,
+    "sources": [
+      {
+        "label": "Linux app store reviews",
+        "counts": [19, 0, 20]
+      },
+      {
+        "label": "Bluesky",
+        "counts": [22, 2, 15]
+      },
+      {
+        "label": "Hacker News",
+        "counts": [18, 2, 15]
+      }
+    ]
+  },
+  "Sibelius": {
+    "sources": [
+      {
+        "label": "Hacker News",
+        "counts": [4, 6, 14]
+      },
+      {
+        "label": "Audiofanzine",
+        "counts": [3, 12, 3]
+      },
+      {
+        "label": "Bluesky",
+        "counts": [2, 1, 9]
+      },
+      {
+        "label": "Personal blog",
+        "counts": [0, 4, 0]
+      },
+      {
+        "label": "Steve Aho Music (blog)",
+        "counts": [0, 0, 1]
+      },
+      {
+        "label": "Conrad Askland (blog)",
+        "counts": [1, 0, 0]
+      },
+      {
+        "label": "Alora Fane (Substack)",
+        "counts": [0, 0, 1]
+      },
+      {
+        "label": "ArtsJournal",
+        "counts": [0, 0, 1]
+      },
+      {
+        "label": "Piano World",
+        "counts": [1, 0, 0]
+      }
+    ],
+    "bugReports": {
+      "Apple App Store (iPhone and iPad)": 59,
+      "Steinberg Forums": 7
+    }
+  },
+  "SolidCraft": {
+    "rechecked": true,
+    "sources": [
+      {
+        "label": "Hacker News",
+        "counts": [31, 1, 3]
+      },
+      {
+        "label": "Bluesky",
+        "counts": [17, 2, 0]
+      }
+    ],
+    "bugReports": {
+      "GitHub": 43
+    }
+  },
+  "SolidWorks": {
+    "rechecked": true,
+    "labeledFromSummary": 23,
+    "sources": [
+      {
+        "label": "Hacker News",
+        "counts": [25, 8, 20]
+      },
+      {
+        "label": "Bluesky",
+        "counts": [7, 0, 18]
+      },
+      {
+        "label": "Capterra",
+        "counts": [1, 12, 9]
+      },
+      {
+        "label": "TrustRadius",
+        "counts": [0, 1, 0]
+      }
+    ]
+  },
+  "SoundCraft": {
+    "sources": [
+      {
+        "label": "Hacker News",
+        "counts": [0, 0, 1]
+      },
+      {
+        "label": "Bluesky",
+        "counts": [0, 0, 1]
+      },
+      {
+        "label": "VDSS Studio",
+        "counts": [0, 1, 0]
+      },
+      {
+        "label": "Korben",
+        "counts": [0, 1, 0]
+      }
+    ],
+    "bugReports": {
+      "GitHub": 49
+    }
+  },
+  "Squoosh": {
+    "sources": [
+      {
+        "label": "Hacker News",
+        "counts": [29, 3, 5]
+      },
+      {
+        "label": "Bluesky",
+        "counts": [5, 0, 0]
+      },
+      {
+        "label": "DEV Community",
+        "counts": [0, 1, 0]
+      },
+      {
+        "label": "Simsim Coding",
+        "counts": [1, 0, 0]
+      },
+      {
+        "label": "note.com",
+        "counts": [0, 1, 0]
+      },
+      {
+        "label": "Living a Better Life",
+        "counts": [0, 1, 0]
+      },
+      {
+        "label": "Daifuku Diary",
+        "counts": [1, 0, 0]
+      },
+      {
+        "label": "FC2 Blog",
+        "counts": [1, 0, 0]
+      }
+    ],
+    "bugReports": {
+      "GitHub": 49
+    }
+  },
+  "StackEdit": {
+    "sources": [
+      {
+        "label": "Hacker News",
+        "counts": [28, 4, 5]
+      },
+      {
+        "label": "Bluesky",
+        "counts": [2, 0, 1]
+      },
+      {
+        "label": "DEV Community",
+        "counts": [1, 0, 0]
+      },
+      {
+        "label": "Bear Blog",
+        "counts": [1, 0, 0]
+      }
+    ],
+    "bugReports": {
+      "GitHub": 50
+    }
+  },
+  "Substance Designer": {
+    "sources": [
+      {
+        "label": "Bluesky",
+        "counts": [20, 5, 14]
+      },
+      {
+        "label": "Steam",
+        "counts": [11, 3, 6]
+      },
+      {
+        "label": "Blender Artists",
+        "counts": [3, 0, 2]
+      },
+      {
+        "label": "Hacker News",
+        "counts": [1, 1, 0]
+      }
+    ]
+  },
+  "Substance Painter": {
+    "rechecked": true,
+    "labeledFromSummary": 36,
+    "sources": [
+      {
+        "label": "Bluesky",
+        "counts": [24, 3, 53]
+      },
+      {
+        "label": "Steam",
+        "counts": [10, 8, 18]
+      },
+      {
+        "label": "Hacker News",
+        "counts": [8, 0, 1]
+      }
+    ]
+  },
+  "Super Productivity": {
+    "sources": [
+      {
+        "label": "Apple App Store",
+        "counts": [30, 6, 6]
+      },
+      {
+        "label": "Lemmy",
+        "counts": [4, 2, 3]
+      },
+      {
+        "label": "Bluesky",
+        "counts": [4, 0, 2]
+      },
+      {
+        "label": "Hacker News",
+        "counts": [3, 1, 0]
+      },
+      {
+        "label": "AlternativeTo",
+        "counts": [1, 0, 0]
+      }
+    ],
+    "bugReports": {
+      "GitHub": 58
+    }
+  },
+  "Superhuman": {
+    "rechecked": true,
+    "sources": [
+      {
+        "label": "Hacker News",
+        "counts": [11, 4, 9]
+      },
+      {
+        "label": "Bluesky",
+        "counts": [4, 0, 1]
+      }
+    ],
+    "bugReports": {
+      "Apple App Store (iPhone and iPad)": 59
+    }
+  },
+  "SVG-Edit": {
+    "sources": [
+      {
+        "label": "Hacker News",
+        "counts": [3, 0, 4]
+      },
+      {
+        "label": "LightBurn Software Forum",
+        "counts": [0, 1, 1]
+      },
+      {
+        "label": "SitePoint",
+        "counts": [0, 1, 0]
+      },
+      {
+        "label": "MediaWiki",
+        "counts": [0, 1, 0]
+      }
+    ],
+    "bugReports": {
+      "GitHub": 57
+    }
+  },
+  "Syncthing": {
+    "rechecked": true,
+    "sources": [
+      {
+        "label": "Hacker News",
+        "counts": [44, 2, 8]
+      },
+      {
+        "label": "Bluesky",
+        "counts": [28, 0, 8]
+      }
+    ]
+  },
+  "T3 Code": {
+    "rechecked": true,
+    "labeledFromSummary": 4,
+    "sources": [
+      {
+        "label": "Hacker News",
+        "counts": [38, 0, 5]
+      },
+      {
+        "label": "Bluesky",
+        "counts": [12, 0, 7]
+      },
+      {
+        "label": "Personal blog",
+        "counts": [1, 1, 1]
+      },
+      {
+        "label": "note.com",
+        "counts": [0, 1, 0]
+      }
+    ],
+    "bugReports": {
+      "GitHub": 46
+    }
+  },
+  "TablePlus": {
+    "rechecked": true,
+    "sources": [
+      {
+        "label": "Hacker News",
+        "counts": [34, 5, 8]
+      },
+      {
+        "label": "Bluesky",
+        "counts": [7, 1, 6]
+      }
+    ]
+  },
+  "TextureCraft": {
+    "sources": [],
+    "bugReports": {
+      "GitHub": 27,
+      "Reddit": 1
+    }
+  },
+  "TinyPNG": {
+    "sources": [
+      {
+        "label": "Hacker News",
+        "counts": [14, 5, 5]
+      },
+      {
+        "label": "Bluesky",
+        "counts": [5, 0, 3]
+      },
+      {
+        "label": "DEV Community",
+        "counts": [1, 0, 0]
+      },
+      {
+        "label": "Karada Cafe",
+        "counts": [1, 0, 0]
+      },
+      {
+        "label": "Negi-note",
+        "counts": [0, 1, 0]
+      },
+      {
+        "label": "MSWhite Blog",
+        "counts": [1, 0, 0]
+      },
+      {
+        "label": "Kanakugi",
+        "counts": [1, 0, 0]
+      },
+      {
+        "label": "Heeya's Daily Life",
+        "counts": [0, 1, 0]
+      },
+      {
+        "label": "Netexl Blog",
+        "counts": [1, 0, 0]
+      }
+    ],
+    "bugReports": {
+      "WordPress.org": 12
+    }
+  },
+  "tldraw": {
+    "rechecked": true,
+    "sources": [
+      {
+        "label": "Hacker News",
+        "counts": [21, 7, 8]
+      },
+      {
+        "label": "Bluesky",
+        "counts": [5, 2, 2]
+      }
+    ],
+    "bugReports": {
+      "GitHub": 5
+    }
+  },
+  "Todoist": {
+    "sources": [
+      {
+        "label": "Hacker News",
+        "counts": [53, 7, 14]
+      },
+      {
+        "label": "Apple App Store (iPhone and iPad)",
+        "counts": [26, 0, 19]
+      },
+      {
+        "label": "Bluesky",
+        "counts": [30, 2, 8]
+      },
+      {
+        "label": "Apple App Store (Mac)",
+        "counts": [6, 0, 5]
+      }
+    ]
+  },
+  "Typora": {
+    "rechecked": true,
+    "sources": [
+      {
+        "label": "Hacker News",
+        "counts": [44, 1, 8]
+      },
+      {
+        "label": "Bluesky",
+        "counts": [19, 2, 6]
+      }
+    ]
+  },
+  "Univer Sheets": {
+    "sources": [
+      {
+        "label": "Hacker News",
+        "counts": [0, 2, 2]
+      },
+      {
+        "label": "DEV Community",
+        "counts": [1, 1, 0]
+      }
+    ],
+    "bugReports": {
+      "GitHub": 67
+    }
+  },
+  "VectorCraft": {
+    "sources": [
+      {
+        "label": "Bluesky",
+        "counts": [8, 1, 1]
+      },
+      {
+        "label": "Hacker News",
+        "counts": [4, 0, 0]
+      },
+      {
+        "label": "Linux app store reviews",
+        "counts": [3, 1, 0]
+      },
+      {
+        "label": "Korben",
+        "counts": [1, 0, 0]
+      },
+      {
+        "label": "XDA Developers",
+        "counts": [1, 0, 0]
+      },
+      {
+        "label": "Signs101",
+        "counts": [0, 0, 1]
+      },
+      {
+        "label": "Jeremy Mura",
+        "counts": [0, 1, 0]
+      },
+      {
+        "label": "MacRumors Forums",
+        "counts": [0, 1, 0]
+      },
+      {
+        "label": "C2Bio",
+        "counts": [1, 0, 0]
+      },
+      {
+        "label": "VectorStyler Forum",
+        "counts": [1, 0, 0]
+      }
+    ],
+    "bugReports": {
+      "GitHub": 55
+    }
+  },
+  "VS Code": {
+    "rechecked": true,
+    "labeledFromSummary": 14,
+    "sources": [
+      {
+        "label": "Hacker News",
+        "counts": [11, 1, 21]
+      },
+      {
+        "label": "Bluesky",
+        "counts": [12, 1, 11]
+      },
+      {
+        "label": "Reddit",
+        "counts": [7, 0, 7]
+      }
+    ],
+    "bugReports": {
+      "GitHub": 46,
+      "Reddit": 24
+    }
+  },
+  "VS Code (OSS)": {
+    "rechecked": true,
+    "labeledFromSummary": 25,
+    "sources": [
+      {
+        "label": "Hacker News",
+        "counts": [28, 2, 4]
+      },
+      {
+        "label": "Reddit",
+        "counts": [10, 3, 12]
+      }
+    ],
+    "bugReports": {
+      "GitHub": 43,
+      "Reddit": 1
+    }
+  },
+  "Warp": {
+    "rechecked": true,
+    "labeledFromSummary": 21,
+    "sources": [
+      {
+        "label": "Hacker News",
+        "counts": [39, 9, 27]
+      },
+      {
+        "label": "Bluesky",
+        "counts": [29, 3, 11]
+      },
+      {
+        "label": "Personal blog",
+        "counts": [3, 3, 0]
+      },
+      {
+        "label": "Lobsters",
+        "counts": [1, 1, 3]
+      },
+      {
+        "label": "Atomic Object",
+        "counts": [2, 1, 1]
+      },
+      {
+        "label": "Zenn",
+        "counts": [3, 0, 0]
+      },
+      {
+        "label": "DEV Community",
+        "counts": [1, 1, 0]
+      },
+      {
+        "label": "Substack",
+        "counts": [1, 0, 0]
+      }
+    ]
+  },
+  "WordCraft": {
+    "sources": [
+      {
+        "label": "Reddit",
+        "counts": [8, 6, 3]
+      },
+      {
+        "label": "Hacker News",
+        "counts": [5, 3, 1]
+      }
+    ],
+    "bugReports": {
+      "GitHub": 42,
+      "Reddit": 28
+    }
+  },
+  "Zed": {
+    "rechecked": true,
+    "sources": [
+      {
+        "label": "Hacker News",
+        "counts": [39, 7, 22]
+      },
+      {
+        "label": "Bluesky",
+        "counts": [31, 1, 7]
+      }
+    ],
+    "bugReports": {
+      "Reddit": 49,
+      "GitHub": 44
+    }
+  },
+  "Zen Browser": {
+    "rechecked": true,
+    "sources": [
+      {
+        "label": "Hacker News",
+        "counts": [33, 2, 18]
+      },
+      {
+        "label": "Bluesky",
+        "counts": [22, 2, 7]
+      }
+    ]
+  }
+}

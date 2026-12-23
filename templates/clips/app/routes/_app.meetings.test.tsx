@@ -1,4 +1,6 @@
-import React from "react";
+// @vitest-environment happy-dom
+import React, { act } from "react";
+import { createRoot } from "react-dom/client";
 import { renderToStaticMarkup } from "react-dom/server";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -180,6 +182,10 @@ vi.mock("@/components/meetings/meeting-history-row", () => ({
   }) => <div data-meeting-id={meeting.id}>{meeting.title}</div>,
   MeetingHistoryRowSkeleton: () => <div>history-skeleton</div>,
 }));
+vi.mock("@/components/meetings/meeting-notes-setup-card", () => ({
+  isNotesSetupError: () => false,
+  MeetingNotesSetupCard: () => null,
+}));
 vi.mock("@/components/meetings/quick-ask-sidebar", () => ({
   QuickAskSidebar: () => null,
 }));
@@ -303,5 +309,54 @@ describe("Clips meetings routes", () => {
     const html = renderToStaticMarkup(<MeetingsIndexRoute />);
     expect(html).not.toContain("redirect:/library");
     expect(html).toContain("Q3 Launch Retro");
+  });
+
+  it("focuses Meetings search with the displayed shortcut and leaves Cmd+K and typing alone", () => {
+    vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
+    const container = document.createElement("div");
+    const draft = document.createElement("textarea");
+    draft.value = "Unrelated draft";
+    document.body.append(container, draft);
+    const root = createRoot(container);
+    function press(key: string, modifiers: KeyboardEventInit = {}) {
+      const event = new KeyboardEvent("keydown", {
+        bubbles: true,
+        cancelable: true,
+        key,
+        ...modifiers,
+      });
+      act(() => {
+        document.activeElement?.dispatchEvent(event);
+      });
+      return event.defaultPrevented;
+    }
+    try {
+      act(() => root.render(<MeetingsIndexRoute />));
+      const input = container.querySelector('input[type="search"]');
+      expect(input).not.toBeNull();
+      expect(press("k", { metaKey: true })).toBe(false);
+      expect(press("k", { ctrlKey: true })).toBe(false);
+      expect(document.activeElement).not.toBe(input);
+      expect(press("/")).toBe(true);
+      expect(document.activeElement).toBe(input);
+      expect(container.querySelector("header kbd")?.textContent).toBe("/");
+      expect(press("/")).toBe(false);
+      press("Escape");
+      expect(document.activeElement).not.toBe(input);
+      draft.focus();
+      expect(press("/")).toBe(false);
+      expect(document.activeElement).toBe(draft);
+      draft.blur();
+      expect(press("/", { shiftKey: true })).toBe(true);
+      expect(document.activeElement).toBe(input);
+      expect(draft.value).toBe("Unrelated draft");
+      act(() => root.render(<MeetingDetailRoute />));
+      expect(press("/")).toBe(false);
+    } finally {
+      act(() => root.unmount());
+      container.remove();
+      draft.remove();
+      vi.unstubAllGlobals();
+    }
   });
 });

@@ -35,12 +35,11 @@
     "drizzle-orm": "^0.45.3",
     "h3": "catalog:",
     "isbot": "^5",
-    "node-pty": "^1.1.0",
     "react": "catalog:",
     "react-dom": "catalog:",
     "react-router": "^8.1.0",
     "use-sync-external-store": "^1.6.0",
-    "zod": "^4.4.3",
+    "zod": "^4.6.7",
     "zustand": "^5.0.15"
   },
   "devDependencies": {
@@ -100,6 +99,9 @@
     "vaul": "^1.1.2",
     "vite": "catalog:",
     "vitest": "catalog:"
+  },
+  "optionalDependencies": {
+    "node-pty": "^1.1.0"
   },
   "engines": {
     "node": ">=22.22.0"

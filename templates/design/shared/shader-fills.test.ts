@@ -124,6 +124,17 @@ describe("saved GLSL runtime", () => {
     expect(replaceForeignShaderRuntime(DOC)).toBe(DOC);
   });
 
+  it("verifies the native runtime in a deeply nested document", () => {
+    const content =
+      "<body>" + "<div>".repeat(12_000) + "</div>".repeat(12_000) + "</body>";
+    const withRuntime = ensureNativeShaderRuntime(content);
+
+    expect(ensureNativeShaderRuntime(withRuntime)).toBe(withRuntime);
+    expect(stripGeneratedShaderRuntimes(withRuntime)).toBe(
+      content.replace("</body>", "\n</body>"),
+    );
+  });
+
   it.each([
     ["native", ensureNativeShaderRuntime],
     ["legacy", ensureShaderRuntime],

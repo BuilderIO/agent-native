@@ -1,0 +1,720 @@
+diff --git a/servers/nextjs/app/(presentation-generator)/components/PresentationRender.tsx b/servers/nextjs/app/(presentation-generator)/components/PresentationRender.tsx
+index a9a4254..de9c3b8 100644
+--- a/servers/nextjs/app/(presentation-generator)/components/PresentationRender.tsx
++++ b/servers/nextjs/app/(presentation-generator)/components/PresentationRender.tsx
+@@ -111,6 +111,7 @@ const SlideScale = ({
+       >
+         <div
+           className="absolute top-0 left-0"
++          data-presenton-slide-frame=""
+           style={{
+             width: BASE_WIDTH,
+             height: BASE_HEIGHT,
+diff --git a/servers/nextjs/app/(presentation-generator)/components/SmartHtmlSlide.tsx b/servers/nextjs/app/(presentation-generator)/components/SmartHtmlSlide.tsx
+index f053efe..1264176 100644
+--- a/servers/nextjs/app/(presentation-generator)/components/SmartHtmlSlide.tsx
++++ b/servers/nextjs/app/(presentation-generator)/components/SmartHtmlSlide.tsx
+@@ -39,6 +39,13 @@ const SANITIZE_CONFIG: DOMPurifyConfig = {
+   ALLOW_DATA_ATTR: true,
+ };
+ 
++export function sanitizeSlidePreview(html: string) {
++  const template = document.createElement("template");
++  template.innerHTML = html;
++  applySmartSlideIconColors(template.content, window.location.href);
++  return DOMPurify.sanitize(template.innerHTML, SANITIZE_CONFIG);
++}
++
+ function fontAssets(fonts: unknown) {
+   const css = localFontOptionsFromUnknown(fonts)
+     .map(renderLocalFontFaceCss)
+@@ -114,10 +121,7 @@ function LinuxInPageSmartHtmlSlide({
+   const [loadedHtml, setLoadedHtml] = useState<string | null>(null);
+ 
+   useEffect(() => {
+-    const template = document.createElement("template");
+-    template.innerHTML = html;
+-    applySmartSlideIconColors(template.content, window.location.href);
+-    setSanitizedHtml(DOMPurify.sanitize(template.innerHTML, SANITIZE_CONFIG));
++    setSanitizedHtml(sanitizeSlidePreview(html));
+   }, [html]);
+ 
+   useSlideFontAssets(fonts, executeScripts);
+diff --git a/servers/nextjs/app/(presentation-generator)/presentation/components/FlagOverflow.tsx b/servers/nextjs/app/(presentation-generator)/presentation/components/FlagOverflow.tsx
+new file mode 100644
+index 0000000..85f02f8
+--- /dev/null
++++ b/servers/nextjs/app/(presentation-generator)/presentation/components/FlagOverflow.tsx
+@@ -0,0 +1,393 @@
++"use client";
++
++import React, { useCallback, useEffect, useRef, useState } from "react";
++import { createPortal, flushSync } from "react-dom";
++import { createRoot } from "react-dom/client";
++import { Crop } from "lucide-react";
++import { useSelector } from "react-redux";
++
++import { sanitizeSlidePreview } from "../../components/SmartHtmlSlide";
++import ToolTip from "@/components/ToolTip";
++import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
++import { useTailwindRuntimeReady } from "@/components/runtime/TailwindBrowserRuntime";
++import {
++  localFontOptionsFromUnknown,
++  renderLocalFontFaceCss,
++} from "@/components/slide-editor/text/local-fonts";
++import type { RootState } from "@/store/store";
++import {
++  shouldRenderTemplateV2HtmlPreview,
++  TemplateV2HtmlSlidePreview,
++} from "../../components/TemplateV2HtmlSlidePreview";
++import {
++  findClippedText,
++  SLIDE_HEIGHT,
++  SLIDE_WIDTH,
++  type ClippedBlock,
++  type Side,
++  type SlideBox,
++} from "./clippedText";
++
++interface SlideResult {
++  readonly slideIndex: number;
++  readonly side: Side;
++  readonly text: string;
++  readonly more: number;
++  readonly boxes: readonly SlideBox[];
++}
++
++const SETTLE_LIMIT_MS = 3000;
++const FRAME_SELECTOR = "[data-presenton-slide-frame]";
++
++function nextFrame(): Promise<void> {
++  return new Promise((resolve) => {
++    const timer = window.setTimeout(resolve, 100);
++    window.requestAnimationFrame(() => {
++      window.clearTimeout(timer);
++      resolve();
++    });
++  });
++}
++
++function within<T>(work: Promise<T>, ms: number): Promise<T | void> {
++  return Promise.race([work, new Promise<void>((resolve) => window.setTimeout(resolve, ms))]);
++}
++
++function imagesSettled(host: HTMLElement): Promise<unknown> {
++  return Promise.all(
++    Array.from(host.querySelectorAll("img")).map((image) =>
++      image.complete
++        ? null
++        : new Promise<void>((resolve) => {
++            image.addEventListener("load", () => resolve(), { once: true });
++            image.addEventListener("error", () => resolve(), { once: true });
++          }),
++    ),
++  );
++}
++
++// Fonts start loading only after the text is laid out, and the Tailwind runtime compiles its
++// classes a frame after the markup lands, so wait for both before reading any line box.
++async function settle(host: HTMLElement): Promise<void> {
++  host.getBoundingClientRect();
++  await nextFrame();
++  await nextFrame();
++  const fonts = document.fonts;
++  const limit = Date.now() + SETTLE_LIMIT_MS;
++  while (fonts && fonts.status === "loading" && Date.now() < limit) {
++    await within(fonts.ready, limit - Date.now());
++    await nextFrame();
++  }
++  await within(imagesSettled(host), SETTLE_LIMIT_MS);
++  await nextFrame();
++}
++
++function signature(blocks: readonly ClippedBlock[]): string {
++  return blocks
++    .map((block) => `${block.text}|${block.side}|${block.hidden}|${Math.round(block.box.left)}|${Math.round(block.box.top)}`)
++    .join(";");
++}
++
++// Measure until two reads in a row agree, so a late class compile or font swap cannot slip through.
++async function measureStable(host: HTMLElement): Promise<ClippedBlock[]> {
++  let previous = findClippedText(host);
++  for (let attempt = 0; attempt < 8; attempt += 1) {
++    await new Promise<void>((resolve) => window.setTimeout(resolve, 40));
++    await nextFrame();
++    const next = findClippedText(host);
++    if (signature(next) === signature(previous)) return next;
++    previous = next;
++  }
++  return previous;
++}
++
++async function checkSlide(
++  slide: Record<string, unknown>,
++  fonts: unknown,
++  presentationVersion: unknown,
++): Promise<ClippedBlock[] | null> {
++  const host = document.createElement("div");
++  host.setAttribute("aria-hidden", "true");
++  host.inert = true;
++  Object.assign(host.style, {
++    position: "fixed",
++    left: "-20000px",
++    top: "0",
++    width: `${SLIDE_WIDTH}px`,
++    height: `${SLIDE_HEIGHT}px`,
++    pointerEvents: "none",
++  });
++  document.body.appendChild(host);
++  const fontCss = localFontOptionsFromUnknown(fonts).map(renderLocalFontFaceCss).join("");
++  const fontStyle = document.createElement("style");
++  fontStyle.dataset.flagOverflowFonts = "true";
++  fontStyle.textContent = fontCss;
++  if (fontCss) document.head.appendChild(fontStyle);
++  const root = createRoot(host);
++  try {
++    const html = typeof slide.html_content === "string" ? slide.html_content.trim() : "";
++    if (html) {
++      flushSync(() =>
++        root.render(
++          <div
++            data-tailwind-runtime-scope
++            dir="ltr"
++            className="relative"
++            style={{ width: SLIDE_WIDTH, height: SLIDE_HEIGHT }}
++            dangerouslySetInnerHTML={{ __html: sanitizeSlidePreview(html) }}
++          />,
++        ),
++      );
++    } else if (shouldRenderTemplateV2HtmlPreview(slide, presentationVersion)) {
++      flushSync(() => root.render(<TemplateV2HtmlSlidePreview slide={slide} fonts={fonts} fixedSize />));
++    } else {
++      return null;
++    }
++    await settle(host);
++    return await measureStable(host);
++  } finally {
++    root.unmount();
++    host.remove();
++    fontStyle.remove();
++  }
++}
++
++const SIDE_LABEL: Record<Side, string> = {
++  top: "top",
++  right: "right edge",
++  bottom: "bottom",
++  left: "left edge",
++};
++
++function SlideOutline({ slideIndex, boxes }: { slideIndex: number; boxes: readonly SlideBox[] }) {
++  const [frame, setFrame] = useState<{ element: HTMLElement; scale: number } | null>(null);
++
++  useEffect(() => {
++    const read = () => {
++      const element = document.querySelector<HTMLElement>(`#slide-${slideIndex} ${FRAME_SELECTOR}`);
++      const scale = element ? element.getBoundingClientRect().width / SLIDE_WIDTH : 0;
++      setFrame((current) =>
++        current?.element === element && Math.abs(current.scale - scale) < 0.001
++          ? current
++          : element && scale > 0
++            ? { element, scale }
++            : null,
++      );
++    };
++    read();
++    const timer = window.setInterval(read, 120);
++    return () => window.clearInterval(timer);
++  }, [slideIndex]);
++
++  if (!frame) return null;
++  const stroke = 2 / frame.scale;
++  return createPortal(
++    <>
++      {boxes.map((box, index) => (
++        <div
++          key={index}
++          data-flag-overflow-outline=""
++          aria-hidden="true"
++          className="pointer-events-none absolute z-[60] bg-[#5141e5]/10"
++          style={{
++            left: box.left,
++            top: box.top,
++            width: box.width,
++            height: box.height,
++            borderRadius: 4 / frame.scale,
++            boxShadow: `inset 0 0 0 ${stroke}px #5141e5`,
++          }}
++        />
++      ))}
++    </>,
++    frame.element,
++  );
++}
++
++export default function FlagOverflow({
++  currentSlide = 0,
++  disabled = false,
++  onSlideSelect,
++}: {
++  currentSlide?: number;
++  disabled?: boolean;
++  onSlideSelect?: (index: number) => void;
++}) {
++  const presentationData = useSelector((state: RootState) => state.presentationGeneration.presentationData);
++  const tailwindReady = useTailwindRuntimeReady();
++  const [open, setOpen] = useState(false);
++  const [results, setResults] = useState<readonly SlideResult[] | null>(null);
++  const [skipped, setSkipped] = useState(0);
++  const [progress, setProgress] = useState({ done: 0, total: 0 });
++  const [active, setActive] = useState(0);
++  const startSlide = useRef(currentSlide);
++  const restoreOnClose = useRef(false);
++  const escaped = useRef(false);
++  const runId = useRef(0);
++  const slides = presentationData?.slides as Record<string, unknown>[] | undefined;
++  const slideCount = slides?.length ?? 0;
++
++  const select = useCallback(
++    (list: readonly SlideResult[], index: number) => {
++      const next = (index + list.length) % list.length;
++      setActive(next);
++      onSlideSelect?.(list[next].slideIndex);
++    },
++    [onSlideSelect],
++  );
++
++  useEffect(() => {
++    if (!open || !tailwindReady || !slides?.length || !presentationData) return;
++    const id = (runId.current += 1);
++    setResults(null);
++    setSkipped(0);
++    setProgress({ done: 0, total: slides.length });
++    void (async () => {
++      const found: SlideResult[] = [];
++      // flushSync below must not run inside this effect's commit phase.
++      await nextFrame();
++      for (let index = 0; index < slides.length; index += 1) {
++        if (id !== runId.current) return;
++        const blocks = await checkSlide(slides[index], presentationData.fonts, presentationData.version).catch(() => null);
++        if (id !== runId.current) return;
++        if (blocks === null) setSkipped((count) => count + 1);
++        else if (blocks.length) {
++          found.push({
++            slideIndex: index,
++            side: blocks[0].side,
++            text: blocks[0].text,
++            more: blocks.length - 1,
++            boxes: blocks.map((block) => block.box),
++          });
++        }
++        setProgress({ done: index + 1, total: slides.length });
++      }
++      setResults(found);
++      setActive(0);
++      if (found.length) onSlideSelect?.(found[0].slideIndex);
++    })();
++    return () => {
++      runId.current += 1;
++    };
++    // The deck is checked as it was when the panel opened; reopen it to check again.
++    // eslint-disable-next-line react-hooks/exhaustive-deps
++  }, [open, tailwindReady]);
++
++  const handleOpenChange = (next: boolean) => {
++    if (next) {
++      startSlide.current = currentSlide;
++      restoreOnClose.current = false;
++    } else {
++      runId.current += 1;
++      setResults(null);
++      if (restoreOnClose.current) onSlideSelect?.(startSlide.current);
++      restoreOnClose.current = false;
++    }
++    setOpen(next);
++  };
++
++  const current = results?.[active];
++  const checking = open && results === null;
++
++  return (
++    <Popover open={open} onOpenChange={handleOpenChange}>
++      <ToolTip content="Flag overflow">
++        <PopoverTrigger asChild>
++          <button
++            type="button"
++            aria-label="Flag overflow"
++            disabled={disabled || slideCount === 0}
++            className="cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 group"
++          >
++            <Crop className="w-3.5 h-3.5 text-[#101323] group-hover:text-[#5141e5] duration-300" />
++          </button>
++        </PopoverTrigger>
++      </ToolTip>
++      <PopoverContent
++        align="end"
++        sideOffset={22}
++        className="w-[300px] rounded-[18px] p-0 font-syne"
++        onEscapeKeyDown={(event) => {
++          restoreOnClose.current = true;
++          escaped.current = true;
++          event.stopPropagation();
++        }}
++        // Escape puts the deck back as it was, so leave no focus ring or tooltip on the button.
++        onCloseAutoFocus={(event) => {
++          if (escaped.current) event.preventDefault();
++          escaped.current = false;
++        }}
++      >
++        <div className="p-5">
++          <p className="text-sm font-medium text-[#19001F]">Flag overflow</p>
++          <div className="my-[18px] h-[1px] bg-[#E8E8E8]" />
++          <div
++            role="status"
++            aria-live="polite"
++            className="flex items-center justify-between text-xs text-[#101323]/60"
++          >
++            {checking ? (
++              <span>
++                Checking slide {Math.min(progress.done + 1, progress.total)} of {progress.total}
++              </span>
++            ) : results && results.length === 0 ? (
++              <span>{skipped === slideCount ? "No slides checked" : "No clipped text found"}</span>
++            ) : results ? (
++              <>
++                <span>
++                  {active + 1} of {results.length}
++                </span>
++                <span className="flex items-center gap-3 text-[#101323]">
++                  <button
++                    type="button"
++                    className="hover:text-[#5141e5]"
++                    onClick={() => select(results, active - 1)}
++                  >
++                    Previous
++                  </button>
++                  <button
++                    type="button"
++                    className="hover:text-[#5141e5]"
++                    onClick={() => select(results, active + 1)}
++                  >
++                    Next
++                  </button>
++                </span>
++              </>
++            ) : null}
++          </div>
++          {results && skipped > 0 && (
++            <p className="mt-2 text-xs text-[#101323]/60">
++              Couldn’t check {skipped} of {slideCount} slides. Review those layouts manually.
++            </p>
++          )}
++          {results && results.length > 0 ? (
++            <ul className="mt-3 -mx-2 max-h-[260px] space-y-0.5 overflow-y-auto">
++              {results.map((result, index) => (
++                <li key={result.slideIndex}>
++                  <button
++                    type="button"
++                    onClick={() => select(results, index)}
++                    aria-current={index === active ? "true" : undefined}
++                    className={`w-full rounded-lg px-2 py-2 text-start text-xs transition-colors hover:bg-[#F6F6F9] ${
++                      index === active ? "bg-[#F6F6F9]" : ""
++                    }`}
++                  >
++                    <span className="block font-medium text-[#101323]">
++                      Slide {result.slideIndex + 1} · Cut off at {SIDE_LABEL[result.side]}
++                    </span>
++                    <span className="mt-0.5 block truncate text-[#101323]/60">
++                      {result.text}
++                      {result.more > 0 ? ` (+${result.more} more)` : ""}
++                    </span>
++                  </button>
++                </li>
++              ))}
++            </ul>
++          ) : null}
++        </div>
++      </PopoverContent>
++      {open && current ? <SlideOutline slideIndex={current.slideIndex} boxes={current.boxes} /> : null}
++    </Popover>
++  );
++}
+diff --git a/servers/nextjs/app/(presentation-generator)/presentation/components/PresentationHeader.tsx b/servers/nextjs/app/(presentation-generator)/presentation/components/PresentationHeader.tsx
+index b6d58cb..ab337fe 100644
+--- a/servers/nextjs/app/(presentation-generator)/presentation/components/PresentationHeader.tsx
++++ b/servers/nextjs/app/(presentation-generator)/presentation/components/PresentationHeader.tsx
+@@ -56,6 +56,7 @@ import { KeyboardShortcutsDialog } from "./KeyboardShortcutsDialog";
+ import { sanitizeAnalyticsError } from "@/utils/analytics";
+ import { v4 as uuidv4 } from "uuid";
+ import StreamingGenerationMetrics from "./StreamingGenerationMetrics";
++import FlagOverflow from "./FlagOverflow";
+ import { PresentationGenerationApi } from "../../services/api/presentation-generation";
+ 
+ const MAX_EXPORT_TITLE_LENGTH = 40;
+@@ -99,12 +100,13 @@ const PresentationHeader = ({
+   isPresentationSaving,
+   currentSlide,
+   generationMode = "standard",
+-
++  onSlideSelect,
+ }: {
+   presentation_id: string;
+   isPresentationSaving: boolean;
+   currentSlide?: number;
+   generationMode?: "standard" | "smart";
++  onSlideSelect?: (index: number) => void;
+ }) => {
+   const t = useTranslations("editor");
+   const [open, setOpen] = useState(false);
+@@ -730,6 +732,12 @@ const PresentationHeader = ({
+                 <Play className="w-3.5 h-3.5 text-[#101323] group-hover:text-[#5141e5] duration-300" />
+               </button>
+             </ToolTip>
++            <Separator orientation="vertical" className="h-4" />
++            <FlagOverflow
++              currentSlide={currentSlide}
++              disabled={isStreaming === true}
++              onSlideSelect={onSlideSelect}
++            />
+           </div>
+ 
+         {generationMode === "standard" && (
+diff --git a/servers/nextjs/app/(presentation-generator)/presentation/components/PresentationPage.tsx b/servers/nextjs/app/(presentation-generator)/presentation/components/PresentationPage.tsx
+index 3ea9bbb..36a1d55 100644
+--- a/servers/nextjs/app/(presentation-generator)/presentation/components/PresentationPage.tsx
++++ b/servers/nextjs/app/(presentation-generator)/presentation/components/PresentationPage.tsx
+@@ -827,6 +827,7 @@ const PresentationPage: React.FC<PresentationPageProps> = ({
+           presentation_id={presentation_id}
+           isPresentationSaving={isSaving}
+           currentSlide={selectedSlide}
++          onSlideSelect={handleEditorSlideNavigation}
+           generationMode={isSmartPresentation ? "smart" : "standard"}
+         />
+         <div className="flex flex-1 min-h-0 gap-3 overflow-hidden xl:gap-5 2xl:gap-6">
+diff --git a/servers/nextjs/app/(presentation-generator)/presentation/components/clippedText.ts b/servers/nextjs/app/(presentation-generator)/presentation/components/clippedText.ts
+new file mode 100644
+index 0000000..fe25787
+--- /dev/null
++++ b/servers/nextjs/app/(presentation-generator)/presentation/components/clippedText.ts
+@@ -0,0 +1,221 @@
++// Flag overflow: finds text that the 1280x720 slide frame (or an overflow-hidden box) cuts off.
++//
++// Read-only. Every slide is built into an off-screen, unscaled host, measured from its laid-out
++// text lines, and removed again. Rects are in slide pixels, so they map onto the live slide with
++// one scale factor whether the editor draws that slide with HTML or on canvas.
++
++export const SLIDE_WIDTH = 1280;
++export const SLIDE_HEIGHT = 720;
++
++export type Side = "top" | "right" | "bottom" | "left";
++
++export interface SlideBox {
++  readonly left: number;
++  readonly top: number;
++  readonly width: number;
++  readonly height: number;
++}
++
++export interface ClippedBlock {
++  readonly text: string;
++  readonly side: Side;
++  readonly hidden: number;
++  readonly box: SlideBox;
++}
++
++interface Edges {
++  readonly left: number;
++  readonly top: number;
++  readonly right: number;
++  readonly bottom: number;
++}
++
++interface ClipEdges extends Edges {
++  readonly x: boolean;
++  readonly y: boolean;
++}
++
++// Hidden extents under this many px are rounding noise, not cut-off text.
++const TOLERANCE = 2;
++// Range rects cover the font's full ascent and descent; the ink sits inside that by about this
++// share of the font size on each side, so a tight line-height never reads as clipped glyphs.
++const INK_INSET = 0.12;
++const MIN_MARK = 6;
++const SKIPPED_TAGS = new Set(["SCRIPT", "STYLE", "NOSCRIPT", "SVG", "CANVAS", "TEXTAREA", "OPTION"]);
++
++function frameEdges(): ClipEdges {
++  return { left: 0, top: 0, right: SLIDE_WIDTH, bottom: SLIDE_HEIGHT, x: true, y: true };
++}
++
++function isClippingOverflow(value: string): boolean {
++  return value === "hidden" || value === "clip" || value === "scroll" || value === "auto";
++}
++
++function isIntentionalTruncation(style: CSSStyleDeclaration): boolean {
++  const clamp = (style as CSSStyleDeclaration & { webkitLineClamp?: string }).webkitLineClamp;
++  return style.textOverflow === "ellipsis" || (clamp !== undefined && clamp !== "none" && clamp !== "");
++}
++
++function isInline(display: string): boolean {
++  return display === "inline" || display === "contents" || display === "ruby";
++}
++
++function blockOf(node: Node, host: HTMLElement): HTMLElement | null {
++  let element = node.parentElement;
++  while (element && element !== host) {
++    if (!isInline(getComputedStyle(element).display)) return element;
++    element = element.parentElement;
++  }
++  return element === host ? host : null;
++}
++
++function isHiddenInSlide(element: HTMLElement, host: HTMLElement): boolean {
++  for (let current: HTMLElement | null = element; current && current !== host; current = current.parentElement) {
++    if (SKIPPED_TAGS.has(current.tagName.toUpperCase())) return true;
++    const style = getComputedStyle(current);
++    if (style.display === "none" || style.visibility === "hidden" || Number(style.opacity) === 0) return true;
++  }
++  return false;
++}
++
++function clipEdgesOf(element: HTMLElement, origin: DOMRect): ClipEdges | null {
++  const style = getComputedStyle(element);
++  const x = isClippingOverflow(style.overflowX);
++  const y = isClippingOverflow(style.overflowY);
++  if (!x && !y) return null;
++  if (isIntentionalTruncation(style)) return null;
++  const box = element.getBoundingClientRect();
++  return {
++    left: box.left - origin.left,
++    top: box.top - origin.top,
++    right: box.right - origin.left,
++    bottom: box.bottom - origin.top,
++    x,
++    y,
++  };
++}
++
++function inkLines(node: Text, origin: DOMRect, fontSize: number): Edges[] {
++  const range = document.createRange();
++  range.selectNodeContents(node);
++  const inset = fontSize * INK_INSET;
++  const lines: Edges[] = [];
++  for (const rect of Array.from(range.getClientRects())) {
++    if (rect.width < 0.5 || rect.height < 0.5) continue;
++    const top = rect.top - origin.top + inset;
++    const bottom = rect.bottom - origin.top - inset;
++    if (bottom <= top) continue;
++    lines.push({ left: rect.left - origin.left, top, right: rect.right - origin.left, bottom });
++  }
++  range.detach();
++  return lines;
++}
++
++interface Cut {
++  readonly side: Side;
++  readonly hidden: number;
++}
++
++function worstCut(line: Edges, clip: ClipEdges): Cut | null {
++  const cuts: Cut[] = [];
++  if (clip.x) {
++    cuts.push({ side: "left", hidden: clip.left - line.left });
++    cuts.push({ side: "right", hidden: line.right - clip.right });
++  }
++  if (clip.y) {
++    cuts.push({ side: "top", hidden: clip.top - line.top });
++    cuts.push({ side: "bottom", hidden: line.bottom - clip.bottom });
++  }
++  let worst: Cut | null = null;
++  for (const cut of cuts) {
++    if (cut.hidden > TOLERANCE && (!worst || cut.hidden > worst.hidden)) worst = cut;
++  }
++  return worst;
++}
++
++function markFor(lines: readonly Edges[], clip: ClipEdges, side: Side): SlideBox {
++  const left = Math.min(...lines.map((line) => line.left));
++  const top = Math.min(...lines.map((line) => line.top));
++  const right = Math.max(...lines.map((line) => line.right));
++  const bottom = Math.max(...lines.map((line) => line.bottom));
++  const padding = 4;
++  let l = Math.max(left - padding, clip.left);
++  let t = Math.max(top - padding, clip.top);
++  let r = Math.min(right + padding, clip.right);
++  const descent = Math.max(...lines.map((line) => line.bottom - line.top)) * 0.15;
++  let b = Math.min(bottom + descent + padding, clip.bottom);
++  // Content that sits wholly past the edge still gets a marker on that edge.
++  if (r - l < MIN_MARK) {
++    if (side === "left") {
++      l = clip.left;
++      r = clip.left + MIN_MARK;
++    } else if (side === "right") {
++      r = clip.right;
++      l = clip.right - MIN_MARK;
++    } else {
++      r = Math.max(r, l + MIN_MARK);
++    }
++  }
++  if (b - t < MIN_MARK) {
++    if (side === "top") {
++      t = clip.top;
++      b = clip.top + MIN_MARK;
++    } else if (side === "bottom") {
++      b = clip.bottom;
++      t = clip.bottom - MIN_MARK;
++    } else {
++      b = Math.max(b, t + MIN_MARK);
++    }
++  }
++  return { left: l, top: t, width: r - l, height: b - t };
++}
++
++function excerpt(element: HTMLElement): string {
++  const text = (element.textContent ?? "").replace(/\s+/g, " ").trim();
++  return text.length > 72 ? `${text.slice(0, 71)}…` : text;
++}
++
++/**
++ * Text blocks in `host` whose laid-out lines fall outside the slide frame or outside an
++ * overflow-hidden ancestor. `host` must sit unscaled at 1280x720. Decorative bleed (images, shapes,
++ * charts) is never reported: only text counts. Text clamped on purpose with an ellipsis or
++ * line-clamp is left alone.
++ */
++export function findClippedText(host: HTMLElement): ClippedBlock[] {
++  const origin = host.getBoundingClientRect();
++  const lines = new Map<HTMLElement, Edges[]>();
++  const walker = document.createTreeWalker(host, NodeFilter.SHOW_TEXT);
++  for (let node = walker.nextNode(); node; node = walker.nextNode()) {
++    if (!node.nodeValue?.trim()) continue;
++    const block = blockOf(node, host);
++    if (!block || isHiddenInSlide(node.parentElement as HTMLElement, host)) continue;
++    const fontSize = Number.parseFloat(getComputedStyle(node.parentElement as HTMLElement).fontSize) || 16;
++    const found = inkLines(node as Text, origin, fontSize);
++    if (!found.length) continue;
++    lines.set(block, [...(lines.get(block) ?? []), ...found]);
++  }
++
++  const clipped: ClippedBlock[] = [];
++  for (const [block, blockLines] of lines) {
++    const clips: ClipEdges[] = [frameEdges()];
++    for (let el: HTMLElement | null = block; el && el !== host; el = el.parentElement) {
++      const edges = clipEdgesOf(el, origin);
++      if (edges) clips.push(edges);
++    }
++    let worst: { cut: Cut; clip: ClipEdges } | null = null;
++    for (const clip of clips) {
++      for (const line of blockLines) {
++        const cut = worstCut(line, clip);
++        if (cut && (!worst || cut.hidden > worst.cut.hidden)) worst = { cut, clip };
++      }
++    }
++    if (!worst) continue;
++    clipped.push({
++      text: excerpt(block),
++      side: worst.cut.side,
++      hidden: Math.round(worst.cut.hidden),
++      box: markFor(blockLines, worst.clip, worst.cut.side),
++    });
++  }
++  return clipped.sort((a, b) => b.hidden - a.hidden);
++}

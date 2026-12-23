@@ -1,0 +1,66 @@
+---
+title: "Clone e abra aplicativos"
+description: "A CLI pode baixar uma cópia editável de um aplicativo, manter várias cópias em pastas diferentes e criar um lançador para macOS."
+---
+
+# Clone e abra aplicativos {#clone-and-launch-apps}
+
+A [habilidade `an-install`](/docs/skills/) e a [CLI](/docs/mod-cli/#setup) podem preparar uma cópia editável de um aplicativo. Você pode examinar o código antes de executá-lo.
+
+## Escolha uma fonte {#source}
+
+Um ID do catálogo seleciona um commit específico do Git. Use `--no-setup` para adiar a instalação das dependências. Se você seguiu o [guia de início rápido](/docs/mod-cli/#paste-table), pule o primeiro comando.
+
+```bash
+npx an-mod@latest install excalidraw --no-setup
+```
+
+Isso cria `~/.agent-native/apps/excalidraw`. Para colocar uma segunda cópia em `~/Projects/apps/excalidraw`, acrescente `--dir`. Você também pode informar `owner/repo@ref` do GitHub no lugar de um ID do catálogo. A parte opcional `@ref` seleciona uma branch, tag ou commit.
+
+```bash
+npx an-mod@latest install excalidraw/excalidraw@a2ec2889babf7d2295469c6d90ebe77fae57df84 --dir ~/Projects/apps
+npx an-mod@latest list --apps
+```
+
+`--dir` indica a pasta que **contém** o aplicativo. Repita a opção nos comandos seguintes ou defina `AGENT_NATIVE_APPS_DIR` como o caminho dessa pasta. Já tem um clone? [Use `--repo` no lugar dessa opção](/docs/mod-cli-stack/#target).
+
+## Confira o comando de inicialização {#launch}
+
+O resultado da instalação mostra a pasta (`root`), o commit (`base`), o comando para instalar dependências (`setup`) e o comando para iniciar o aplicativo (`launch`). Leia o README e os scripts do projeto antes de executar os comandos.
+
+Por padrão, `install` só instala dependências para o Excalidraw do catálogo. Nos dois exemplos acima, `open` instala as dependências que faltam. Para outros aplicativos com `prepared: false`, confira os requisitos do projeto e execute o comando `setup` em `root` se ele aparecer no resultado.
+
+O Excalidraw usa o Node.js 22.x e o Yarn Classic 1.22.22. No macOS e no Linux (arm64 ou x64), a CLI pode obter os dois pelo npm. Nos demais sistemas, inclua no PATH o Node.js da série 22.x a partir da versão 22.18 e o Yarn 1.22.22. Escolha uma das cópias para abrir.
+
+```bash
+npx an-mod@latest open excalidraw --dir ~/.agent-native/apps --foreground
+```
+
+```bash
+npx an-mod@latest open excalidraw --dir ~/Projects/apps --foreground
+```
+
+`--foreground` mostra a saída do aplicativo e permite pará-lo com **Ctrl+C**. Sem essa opção, o aplicativo roda em segundo plano e `open` retorna um ID de processo. A CLI não tem um comando `stop`, então use `--foreground` para poder parar o aplicativo com facilidade. Confira se ele carrega.
+
+Depois que você adiciona um mod, `open` executa o resultado em outra pasta, sem suas alterações ainda não incluídas em um commit. [Não faça commits em uma cópia com mods](/docs/mod-cli-stack/#commits).
+
+## Mantenha um lançador no Dock {#dock}
+
+No macOS, adicione `--dock` a `install` ou crie um lançador para uma cópia existente.
+
+```bash
+npx an-mod@latest shortcut add excalidraw --dir ~/.agent-native/apps
+```
+
+No Finder, abra `~/Applications` e arraste **Excalidraw Custom.app** para o Dock. Para desfazer, arraste o ícone para fora do Dock e remova o lançador. O checkout fica onde está.
+
+```bash
+npx an-mod@latest shortcut remove excalidraw --dir ~/.agent-native/apps
+```
+
+## Se algo der errado {#if-something-goes-wrong}
+
+- `command not found: yarn` A sugestão em `next` após o uso de `--no-setup` pode pressupor que o Yarn já esteja instalado. Use o [comando `open` do Excalidraw](#launch) acima para que a CLI selecione o Yarn para você.
+- `Destination already exists` Escolha outro `--dir`. A CLI não sobrescreve a pasta.
+- `Excalidraw needs Node 22.x and Yarn Classic 1.22.22.` Verifique o acesso ao npm ou disponibilize as ferramentas conforme descrito acima. Se `list --apps` já mostrar a cópia, tente `open` novamente.
+- `No known launch command` Siga o README do projeto. Para a maioria dos aplicativos, a CLI procura no pacote um script chamado `start`, `dev` ou `serve`, nessa ordem.

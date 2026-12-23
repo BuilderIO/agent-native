@@ -91,6 +91,7 @@ const LEGACY_AGENT_RESOURCE_TABS = new Set([
 ]);
 
 const LEGACY_AGENT_SETTINGS_TABS = new Set([
+  "approvals",
   "llm",
   "app-models",
   "limits",

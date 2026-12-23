@@ -40,6 +40,7 @@ export default defineAction({
     documentId: z.string().optional().describe("Collection row document ID"),
     position: z.coerce.number().int().describe("New zero-based row position"),
   }),
+  mcpTool: "search",
   run: async ({ databaseId, itemId, documentId, position }, context) => {
     if (!itemId && !documentId) {
       throw new Error("Either itemId or documentId is required.");

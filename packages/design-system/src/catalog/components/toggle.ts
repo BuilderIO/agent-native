@@ -10,7 +10,10 @@ import {
 /** Not in Radix Themes: an Icon Button that stays filled while pressed. */
 export const toggleProps = {
   size: sizeProp(CONTROL_SIZES, "md"),
-  variant: variantProp(["ghost", "soft", "surface", "outline"], "ghost"),
+  variant: variantProp(
+    ["ghost", "soft", "surface", "outline", "solid"],
+    "ghost",
+  ),
   color: colorProp,
   highContrast: highContrastProp,
   radius: radiusProp,

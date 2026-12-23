@@ -412,9 +412,9 @@ if (!email) {
 }
 ```
 
-Le navigateur reçoit `{ error, errorCode, details }`. `useActionQuery()`, `useActionMutation()` et `callAction()` l’exposent comme une `Error` portant `status`, `errorCode`, `details` et `actionMessage`.
+Le navigateur reçoit `{ error, errorCode, details }`. `useActionQuery()`, `useActionMutation()` et `callAction()` l’exposent comme une `Error` portant `status`, `errorCode` et `details`. Affichez son message avec `actionErrorMessage()`, décrit ci-dessous.
 
-`error.message` conserve un préfixe `Action <name> failed:`, qui a sa place dans une console et se lit mal dans un toast. `actionErrorMessage()` ne renvoie que le texte écrit par l’action, ou `undefined` si personne n’en a rédigé un :
+`error.message` conserve un préfixe `Action <name> failed:`, qui a sa place dans une console et se lit mal dans un toast. `actionErrorMessage()` choisit le message dans cet ordre. Un refus 4xx de confiance, typé et lisible par l’appelant (par exemple `fail()`) renvoie son message. À défaut, le texte connu du catalogue de l’application est renvoyé. Sinon, la fonction renvoie le repli que vous passez, ou `undefined` si vous n’en passez pas:
 
 ```tsx
 import {
@@ -428,7 +428,7 @@ const reply = useActionMutation("reply-to-email", {
 });
 ```
 
-Une coupure réseau, une page d’erreur HTML d’un proxy et une simple ligne de statut ne rédigent aucun message. Elles renvoient donc `undefined` plutôt qu’une chaîne qu’une UI afficherait par erreur. Associez toujours cette fonction à vos propres textes.
+Une défaillance inattendue du serveur (`action_execution_failed`), une réponse 5xx, une coupure réseau, une erreur de validation, une erreur HTML ou JSON d’un proxy et une simple ligne de statut n’exposent jamais de texte du serveur ou du proxy comme message rédigé par l’action. Les messages que le framework rédige pour l’agent (`transaction_conflict`, `save_conflict`, `approval_required`, `ui_capability_required`) ou pour la validation de la requête (`invalid_action_request_body`, `mcp_widget_query_too_large`) ne sont pas non plus du texte rédigé par l’action. Associez toujours cette fonction à vos propres textes.
 
 ### Ce que produit chaque levée {#failure-shapes}
 

@@ -244,7 +244,7 @@ const messages = {
     newFolder: "새 폴더",
     noSpaces: "팀의 Clips를 한곳에 모아 보세요",
     noSpacesAdminCta: "조직 관리자에게 첫 스페이스를 만들어 달라고 요청하세요.",
-    desktopCta: "데스크톱 앱 받기",
+    desktopCta: "Agent-Native 데스크톱 앱",
     desktopTitle: "Clips 데스크톱 앱을 받으세요.",
     desktopBody: "메뉴 막대, 전역 단축키, 자동 업데이트로 녹화하세요.",
     expandSidebar: "사이드바 펼치기",
@@ -372,6 +372,17 @@ const messages = {
     noAccess: "이 클립에 액세스할 수 없을 수도 있습니다.",
     backToLibrary: "라이브러리로 돌아가기",
     sharedWithYou: "나에게 공유됨",
+    motionCaptureRequested: "모션 캡처 요청됨",
+    captureTrackReported: "트랙 보고: {{fps}}fps",
+    captureRateMeasured: "측정됨: {{fps}}fps",
+    captureRateUnverified: "프레임 속도 미검증",
+    captureMarkers: "캡처 마커",
+    captureMarkerActionIntent: "동작 의도",
+    captureMarkerObservedEndpoint: "관찰된 결과",
+    captureMarkerNote: "메모",
+    captureMarkerUnmapped: "매핑되지 않음",
+    captureMarkerUncertainty: "±{{milliseconds}} ms",
+    seekToCaptureMarker: "{{timestamp}} 지점의 {{label}}로 이동",
     storageStillDisconnected: "저장소가 아직 연결되지 않았습니다.",
     finishBuilderOrS3:
       "Builder.io 스토리지를 사용하거나 S3 호환 스토리지를 구성한 다음 다시 시도하세요.",
@@ -507,45 +518,13 @@ const messages = {
     passwordProtected: "이 클립은 비밀번호로 보호되어 있습니다",
     linkExpired: "링크가 만료되었습니다",
     linkExpiredMessage: "작성자는 이 공유 링크에 만료를 설정했습니다.",
-    privateClip: "비공개 클립",
-    privateClipMessage:
-      "이 클립은 비공개입니다. 액세스를 요청하면 소유자에게 알림이 전송됩니다.",
-    privateClipSignedOutMessage:
-      "이 클립은 비공개입니다. 로그인하거나 이메일을 입력해 액세스를 요청하세요.",
-    requestAccess: "액세스 요청",
-    requestAccessDialogTitle: "액세스 요청",
-    requestAccessDialogDescription:
-      "이 클립을 공유할 때 소유자가 나를 확인할 방법을 선택하세요.",
-    requestAccessSignIn: "로그인 또는 가입",
-    requestAccessOr: "또는",
-    requestAccessEmailLabel: "이메일 주소",
-    requestAccessEmailPlaceholder: "you@example.com",
-    requestAccessEmailHint:
-      "액세스가 허용되면 이 이메일로 로그인해 클립을 볼 수 있습니다.",
-    requestAccessWithEmail: "이메일로 요청",
-    requestAccessEmailRequired: "유효한 이메일 주소를 입력하세요.",
-    requestingAccess: "액세스 요청 중...",
-    accessRequested: "액세스 요청됨",
-    accessRequestSent: "클립 소유자에게 알림을 보냈습니다.",
-    accessRequestSentWithEmail:
-      "소유자에게 이 클립을 {{email}} 님과 공유해 달라고 요청했습니다.",
-    accessRequestFailed: "액세스를 요청하지 못했습니다. 다시 시도하세요.",
-    accessApprovalTitle: "액세스 권한이 부여되었습니다",
-    accessApprovalAlreadyTitle: "이미 액세스 권한이 있습니다",
-    accessApprovalMessage: "이제 {{email}} 님이 이 클립을 볼 수 있습니다.",
-    accessApprovalAlreadyMessage:
-      "{{email}} 님은 이미 이 클립에 액세스할 수 있습니다.",
-    accessApprovalErrorTitle: "액세스 권한을 부여하지 못했습니다",
-    accessApprovalInvalid: "이 액세스 요청은 유효하지 않거나 만료되었습니다.",
-    accessApprovalSignInTitle: "액세스 권한을 부여하려면 로그인하세요",
-    accessApprovalSignInMessage:
-      "이 요청을 승인하려면 클립 소유자 또는 관리자로 로그인하세요.",
-    accessApprovalOpenClip: "클립 열기",
-    accessApprovalSignIn: "로그인",
-    accessApprovalLoading: "액세스 권한을 부여하는 중...",
     clipUnavailable: "클립을 사용할 수 없음",
-    clipUnavailableMessage:
-      "이 녹음 파일은 공개되지 않았거나 링크가 유효하지 않습니다. 귀하의 클립인 경우 로그인하여 액세스 권한을 확인하세요.",
+    clipUnavailableMessage: "지금은 이 클립을 표시할 수 없습니다.",
+    clipNoAccess: "이 클립에 대한 액세스 권한이 없습니다",
+    clipMissing: "이 클립은 존재하지 않습니다",
+    clipInTrash: "이 클립은 휴지통에 있습니다",
+    clipInTrashAskOwner: "소유자에게 복원을 요청하세요.",
+    goToLibrary: "내 라이브러리로 이동",
     signIn: "로그인",
     somethingWentWrong: "문제가 발생했습니다.",
     pleaseTryAgain: "다시 시도해 주세요.",
@@ -651,6 +630,11 @@ const messages = {
       "스크립트에서 삭제하고 요약, 작업 항목, 클립 설명을 다시 만듭니다. 설명을 직접 작성한 경우에도 다시 만들어집니다. 자동 생성 제목도 다시 만들어지지만 직접 선택한 제목은 유지됩니다. 챕터도 삭제됩니다.",
     couldNotRemoveEarlierAudio: "시작 전 오디오를 삭제할 수 없습니다",
     generateNotesFailed: "요약을 생성할 수 없습니다. 다시 시도해 보세요.",
+    notesSetupTitle: "요약을 생성하려면 Builder.io를 연결하세요",
+    notesSetupDescription:
+      "Clips는 Builder.io로 전사본에서 요약과 작업 항목을 작성합니다. 무료 크레딧이 포함되어 있습니다.",
+    notesBuilderFailed:
+      "Builder.io가 연결되어 있지만 요약을 반환하지 않았습니다. 다시 시도해 보세요.",
     attendee_one: "{{count}} 참석자",
     attendee_other: "{{count}} 참석자",
     joinCall: "통화에 참여",
@@ -953,35 +937,10 @@ const messages = {
     saved: "저장됨",
   },
   downloadRoute: {
-    pageTitle: "Clips Desktop 다운로드",
-    description:
-      "시스템 트레이에서 화면을 녹화하세요. macOS, Windows 및 Linux용 자동 업데이트 데스크톱 앱입니다.",
-    macSublabel: "범용(Apple Silicon + Intel)",
-    windowsSublabel: "64비트 MSI 설치 프로그램",
+    pageTitle: "Agent-Native 데스크톱 앱 다운로드",
     downloadFor: "{{platform}}용 다운로드",
-    downloadStarted: "다운로드가 시작되었습니다",
-    downloadAgain: "작동하지 않았나요? 다시 다운로드",
-    alsoFor: "{{platform}}에도 사용 가능",
     backToLibrary: "라이브러리로 돌아가기",
-    clipsDesktop: "Clips 다운로드",
-    stable: "안정 버전",
-    nightly: "Nightly",
-    allPlatforms: "모든 플랫폼",
-    releaseChannel: "릴리스 채널",
-    switchToNightly: "Nightly 빌드로 전환",
-    switchToStable: "안정 버전 빌드로 전환",
-    retry: "다시 시도",
-    mountError:
-      "Clips가 이 워크스페이스에서 경로를 찾지 못했습니다. 워크스페이스 관리자에게 앱 마운트 구성을 확인해 달라고 요청하세요.",
-    heroDescription:
-      "화면, 카메라, 화면 + 카메라용 메뉴 막대 레코더입니다. 원클릭 시작, 드래그 가능한 카메라 버블, 중지 시 즉시 공유 링크.",
-    versionReleased: "버전 {{version}} — {{date}} 출시",
-    version: "버전 {{version}}",
-    manifestError: "릴리스 매니페스트를 로드할 수 없습니다. 다시 시도하세요.",
-    loadingRelease: "최신 릴리스 로드 중…",
     chromeTitle: "브라우저 로그용 Chrome 확장자",
-    chromeDescription:
-      "실행하는 탭에서 녹화와 수정된 콘솔, 가져오기/XHR 진단을 원할 때 확장 프로그램을 사용하세요. 데스크톱 앱은 여전히 ​​가장 부드러운 일상 녹음기입니다.",
     installChrome: "Chrome 확장 프로그램 설치",
     chromePending: "Chrome Web Store URL 보류 중",
   },
@@ -1312,6 +1271,9 @@ const messages = {
     clear: "필터 지우기",
   },
   libraryGrid: {
+    addToSpace: "스페이스에 추가",
+    addedToSpace: "스페이스에 {{count}}개 추가됨",
+    addToSpaceFailed: "스페이스에 {{count}}개를 추가하지 못했습니다",
     spaceRoot: "스페이스 루트",
     libraryRoot: "라이브러리 루트",
     engagement: "참여",
@@ -1360,8 +1322,6 @@ const messages = {
     title: "녹화 이어붙이기",
     pickAtLeastTwo: "이어붙일 녹화를 2개 이상 선택하세요",
     videoUrlMissing: "하나 이상의 녹화에 준비된 동영상 URL이 아직 없습니다",
-    connectStorage:
-      "녹화를 이어 붙이기 전에 Builder.io 스토리지(무료 티어 스토리지 및 AI) 또는 S3 호환 스토리지를 사용하세요.",
     created: "이어붙인 녹화가 생성됨",
     timeout:
       "녹화 결합 시간이 초과되었습니다. 더 짧은 녹화를 사용하거나 다시 시도하세요.",
@@ -1373,6 +1333,11 @@ const messages = {
     titleLabel: "제목",
     combining:
       "ffmpeg.wasm으로 결합 중 — {{progress}}%. 큰 이어붙이기는 1분 정도 걸릴 수 있습니다.",
+    redactionsPending:
+      "{{title}}에 보류 중인 가리기 처리가 있습니다. 결합하기 전에 적용하거나 취소하세요.",
+    uploading: "업로드 중 — {{progress}}%.",
+    combiningWithoutProgress:
+      "ffmpeg.wasm으로 결합 중입니다. 큰 이어붙이기는 1분 정도 걸릴 수 있습니다.",
     combine: "결합",
   },
   inviteDialog: {
@@ -1429,6 +1394,21 @@ const messages = {
     unresolve: "다시 열기",
     delete: "삭제",
     moreActions: "{{author}}님의 댓글에 대한 추가 작업",
+    addEmoji: "이모지 추가",
+    mention: "사람 멘션",
+    noMatchingMembers: "일치하는 조직 멤버가 없습니다.",
+    format: {
+      toolbar: "서식",
+      bold: "굵게",
+      italic: "기울임꼴",
+      strike: "취소선",
+      code: "코드",
+      link: "링크",
+      linkField: "링크 주소",
+      linkPlaceholder: "링크 붙여넣기",
+      applyLink: "링크 적용",
+      removeLink: "링크 제거",
+    },
   },
   shareMeeting: {
     pageTitle: "회의 노트 · Clips",
@@ -1520,6 +1500,7 @@ const messages = {
     transcript: "전사",
     comment: "댓글",
     titleOrDescription: "제목 또는 설명",
+    meaning: "의미가 비슷함",
     matchAt: "동영상 내 {{time}}에서 일치",
   },
   organizationSwitcher: {
@@ -1637,6 +1618,7 @@ const messages = {
   spaceDialog: {
     deleteSpace: "스페이스 삭제",
     renameSpace: "스페이스 이름 변경",
+    nameTaken: "이 조직에 같은 이름의 스페이스가 이미 있습니다.",
     deleteTitle: "“{{name}}”을(를) 삭제할까요?",
     deleteDescription:
       "스페이스가 삭제되고 모든 녹화에서 제거됩니다. 이 작업은 취소할 수 없습니다.",
@@ -1774,8 +1756,7 @@ const messages = {
     chromeDescription: "Chrome 확장 프로그램으로 브라우저 탭을 캡처하세요.",
     chromePendingDescription:
       "Browser logs option is ready, pending the Chrome Web Store URL. (현지화됨)",
-    desktopTitle: "Desktop app (현지화됨)",
-    desktopDescription: "전역 단축키와 시스템 오디오로 녹화하세요.",
+    desktopTitle: "Agent-Native 데스크톱 앱",
     openDesktopApp: "Open desktop app (현지화됨)",
   },
   editableTitle: {
@@ -1787,6 +1768,10 @@ const messages = {
     editLabel: "Edit clip title (현지화됨)",
   },
   chapterList: {
+    intro: "소개",
+    copyChapters: "챕터 복사",
+    loopSelection: "선택 구간 반복",
+    stopLoop: "반복 중지",
     add: "챕터 추가",
     editLabel: "챕터 편집",
     placeholder: "0:00 소개\n1:30 다음 섹션",
@@ -1920,6 +1905,7 @@ const messages = {
       "Fix camera access or switch to Screen mode before recording. (현지화됨)",
     captureSource: "Capture source (현지화됨)",
     selectedSurface: "{{surface}} selected (현지화됨)",
+    captureFrameRate: "캡처 프레임 속도",
     change: "Change (현지화됨)",
     audioAndCamera: "Audio & camera (현지화됨)",
     audio: "Audio (현지화됨)",
@@ -2254,6 +2240,7 @@ const messages = {
     flowSavingHistory: "기록에 저장하는 중…",
     flowPasted: "붙여넣음",
     flowCopied: "클립보드에 복사됨",
+    flowAlsoOnClipboard: "클립보드에도 복사했습니다",
     flowPastedHistoryFailed: "붙여넣었지만 기록에 저장되지 않았습니다",
     flowCopiedHistoryFailed: "복사했지만 기록에 저장되지 않았습니다",
     flowHistoryNotSaved: "받아쓰기가 기록에 저장되지 않았습니다",

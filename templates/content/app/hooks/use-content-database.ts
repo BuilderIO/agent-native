@@ -516,7 +516,7 @@ export function applyDocumentPropertyValueToDatabaseResponse<
     relationTargets?: DocumentPropertyRelationTarget[];
   },
 ): T | undefined {
-  if (!current) return current;
+  if (!current || !Array.isArray(current.items)) return current;
   const databaseProperty =
     "properties" in current
       ? current.properties.find(
@@ -648,18 +648,55 @@ function canSeedContentDatabaseRead(
 export function readCachedContentDatabaseResponse(
   queryClient: Pick<QueryClient, "getQueryData" | "getQueriesData">,
   documentId: string,
+  limit?: number,
 ) {
   const exact = queryClient.getQueryData<ContentDatabaseResponse>(
     contentDatabaseQueryKey(documentId),
   );
-  if (canSeedContentDatabaseRead(exact)) return exact;
+  const seed = canSeedContentDatabaseRead(exact)
+    ? exact
+    : largestContentDatabaseRead(
+        queryClient.getQueriesData<ContentDatabaseResponse>(
+          contentDatabaseQueryFilter(documentId),
+        ),
+      );
+  return seed && limit !== undefined
+    ? firstContentDatabaseRows(seed, limit)
+    : seed;
+}
 
-  const cached = queryClient
-    .getQueriesData<ContentDatabaseResponse>(
-      contentDatabaseQueryFilter(documentId),
-    )
-    .find(([, data]) => canSeedContentDatabaseRead(data));
-  return cached?.[1];
+function largestContentDatabaseRead(
+  reads: ReadonlyArray<readonly [unknown, ContentDatabaseResponse | undefined]>,
+) {
+  let largest: ContentDatabaseResponse | undefined;
+  for (const [, data] of reads) {
+    if (
+      canSeedContentDatabaseRead(data) &&
+      (!largest || data.items.length > largest.items.length)
+    ) {
+      largest = data;
+    }
+  }
+  return largest;
+}
+
+function firstContentDatabaseRows(
+  response: ContentDatabaseResponse,
+  limit: number,
+): ContentDatabaseResponse {
+  if (response.items.length <= limit) return response;
+  const totalItems = response.pagination?.totalItems ?? response.items.length;
+  return {
+    ...response,
+    items: response.items.slice(0, limit),
+    pagination: {
+      offset: 0,
+      limit,
+      totalItems,
+      returnedItems: limit,
+      hasMore: totalItems > limit,
+    },
+  };
 }
 
 export function clearDeletedContentDatabaseFromCache(
@@ -903,7 +940,7 @@ export function useContentDatabase(
         }),
       initialData: () =>
         documentId
-          ? readCachedContentDatabaseResponse(queryClient, documentId)
+          ? readCachedContentDatabaseResponse(queryClient, documentId, limit)
           : undefined,
       initialDataUpdatedAt: 0,
       refetchOnMount: openingRead === "fresh" ? false : options?.refetchOnMount,

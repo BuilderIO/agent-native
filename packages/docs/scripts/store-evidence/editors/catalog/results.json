@@ -1,0 +1,112 @@
+{
+  "date": "2026-12-20T17:48:45.051Z",
+  "repos": [
+    {
+      "repo": "microsoft/vscode",
+      "sha": "281d13b6dbb0010824c5a15b782d9f71639e9008",
+      "recommendations": [
+        "oxc.oxc-vscode",
+        "github.vscode-pull-request-github",
+        "ms-vscode.vscode-github-issue-notebooks",
+        "ms-vscode.extension-test-runner",
+        "typescriptteam.native-preview",
+        "ms-vscode.ts-customized-language-service",
+        "connor4312.esbuild-problem-matchers"
+      ]
+    },
+    {
+      "repo": "microsoft/TypeScript",
+      "sha": "fa381208a351c8293d38ea796aed80374e92b87a",
+      "recommendations": ["dprint.dprint", "golang.go"]
+    },
+    {
+      "repo": "vuejs/core",
+      "sha": "f6d7e14af7f5c581dff512dc510a6b3be4de25fa",
+      "recommendations": ["vitest.explorer"]
+    }
+  ],
+  "results": [
+    {
+      "id": "oxc.oxc-vscode",
+      "marketplace": 200,
+      "title": "Oxc - Visual Studio Marketplace",
+      "openVSX": 200,
+      "namespace": "oxc",
+      "name": "oxc-vscode",
+      "version": "1.64.2"
+    },
+    {
+      "id": "github.vscode-pull-request-github",
+      "marketplace": 200,
+      "title": "GitHub Pull Requests - Visual Studio Marketplace",
+      "openVSX": 200,
+      "namespace": "GitHub",
+      "name": "vscode-pull-request-github",
+      "version": "0.174.0"
+    },
+    {
+      "id": "ms-vscode.vscode-github-issue-notebooks",
+      "marketplace": 200,
+      "title": "GitHub Issue Notebooks - Visual Studio Marketplace",
+      "openVSX": 200,
+      "namespace": "ms-vscode",
+      "name": "vscode-github-issue-notebooks",
+      "version": "0.0.134"
+    },
+    {
+      "id": "ms-vscode.extension-test-runner",
+      "marketplace": 200,
+      "title": "Extension Test Runner - Visual Studio Marketplace",
+      "openVSX": 404,
+      "error": "Extension not found: ms-vscode.extension-test-runner"
+    },
+    {
+      "id": "typescriptteam.native-preview",
+      "marketplace": 200,
+      "title": "TypeScript 7 - Visual Studio Marketplace",
+      "openVSX": 404,
+      "error": "Extension not found: typescriptteam.native-preview"
+    },
+    {
+      "id": "ms-vscode.ts-customized-language-service",
+      "marketplace": 200,
+      "title": "TS/JS VS Code Customized Language Service - Visual Studio Marketplace",
+      "openVSX": 404,
+      "error": "Extension not found: ms-vscode.ts-customized-language-service"
+    },
+    {
+      "id": "connor4312.esbuild-problem-matchers",
+      "marketplace": 200,
+      "title": "esbuild Problem Matchers - Visual Studio Marketplace",
+      "openVSX": 404,
+      "error": "Extension not found: connor4312.esbuild-problem-matchers"
+    },
+    {
+      "id": "dprint.dprint",
+      "marketplace": 200,
+      "title": "dprint - Code Formatter - Visual Studio Marketplace",
+      "openVSX": 200,
+      "namespace": "dprint",
+      "name": "dprint",
+      "version": "0.19.1"
+    },
+    {
+      "id": "golang.go",
+      "marketplace": 200,
+      "title": "Go - Visual Studio Marketplace",
+      "openVSX": 200,
+      "namespace": "golang",
+      "name": "Go",
+      "version": "0.60.0"
+    },
+    {
+      "id": "vitest.explorer",
+      "marketplace": 200,
+      "title": "Vitest - Visual Studio Marketplace",
+      "openVSX": 200,
+      "namespace": "vitest",
+      "name": "explorer",
+      "version": "1.52.2"
+    }
+  ]
+}

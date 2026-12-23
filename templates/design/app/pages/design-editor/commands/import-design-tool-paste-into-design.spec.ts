@@ -3,6 +3,14 @@
 // oracle-change(templates/design/app/pages/design-editor/commands/import-figma-clipboard-into-design.spec.ts): Figma copies decode in the browser and share this command with Paper and Wonder, so the server-result and Figma access-failure cases no longer exist; image notice, warnings, screen focus and board/in-canvas placement are asserted here.
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
+const rememberRoute = vi.hoisted(() => vi.fn());
+vi.mock("@agent-native/core/client/route-chunk-recovery", () => ({
+  rememberRouteChunkRecoveryNavigation: rememberRoute,
+}));
+vi.mock("@agent-native/core/client/api-path", () => ({
+  appPath: (path: string) => `/apps/design${path}`,
+}));
+
 const callAction = vi.fn();
 vi.mock("@agent-native/core/client/hooks", () => ({
   callAction: (...args: unknown[]) => callAction(...args),
@@ -11,14 +19,19 @@ const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
 const logged = vi.spyOn(console, "error").mockImplementation(() => {});
 const toastError = vi.fn();
 const toastWarning = vi.fn();
-vi.mock("sonner", () => ({
-  toast: {
-    error: (...args: unknown[]) => toastError(...args),
-    warning: (...args: unknown[]) => toastWarning(...args),
-    loading: () => "progress",
-    dismiss: () => {},
-  },
-}));
+vi.mock("@agent-native/toolkit/ui/base-ui/toast", async () => {
+  const { sonnerShapedToast } =
+    await import("@/test-support/sonner-shaped-toast");
+  const recorded = (() => ({
+    toast: {
+      error: (...args: unknown[]) => toastError(...args),
+      warning: (...args: unknown[]) => toastWarning(...args),
+      loading: () => "progress",
+      dismiss: () => {},
+    },
+  }))();
+  return { toast: sonnerShapedToast(recorded.toast) };
+});
 
 import type { FigmaPasteScene } from "@shared/figma-paste-plan";
 
@@ -110,6 +123,7 @@ function setup(
 }
 
 beforeEach(() => {
+  rememberRoute.mockClear();
   callAction.mockReset();
   toastError.mockClear();
   warn.mockClear();
@@ -412,6 +426,10 @@ describe("a design-tool paste with no screen to land in", () => {
     expect(navigate).toHaveBeenCalledWith(
       "/design/design-1?editorView=overview&screen=f1",
     );
+    expect(rememberRoute).toHaveBeenCalledWith(
+      "/apps/design/design/design-1?editorView=overview&screen=f1",
+    );
+    expect(rememberRoute).toHaveBeenCalledBefore(navigate);
   });
 
   it("sends a server-safe filename and keeps the real title", async () => {

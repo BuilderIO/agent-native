@@ -2,6 +2,7 @@ import { type AvatarOwnProps, avatarProps } from "@agent-native/design-system";
 import { Avatar as BaseAvatar } from "@base-ui/react/avatar";
 import * as React from "react";
 
+import { cn } from "../../utils.js";
 import { partClassName } from "./part-class.js";
 import { splitProps } from "./props.js";
 
@@ -64,4 +65,25 @@ const AvatarFallback = React.forwardRef<HTMLSpanElement, AvatarFallbackProps>(
 );
 AvatarFallback.displayName = "AvatarFallback";
 
-export { Avatar, AvatarImage, AvatarFallback };
+export type AvatarGroupProps = React.ComponentPropsWithRef<"div">;
+
+/**
+ * Avatars that overlap, each ringed in the surface they sit on (set
+ * `--avatar-group-ring` when that is not the app surface). Name the group with
+ * `aria-label`.
+ *
+ * @import import { AvatarGroup } from "@agent-native/toolkit/ui/base-ui/avatar";
+ */
+const AvatarGroup = React.forwardRef<HTMLDivElement, AvatarGroupProps>(
+  ({ className, ...props }, ref) => (
+    <div
+      ref={ref}
+      role="group"
+      className={cn("avatar-group", className)}
+      {...props}
+    />
+  ),
+);
+AvatarGroup.displayName = "AvatarGroup";
+
+export { Avatar, AvatarImage, AvatarFallback, AvatarGroup };

@@ -119,6 +119,7 @@ const messages = {
         "Use Builder.io's managed storage (free) or configure your own S3-compatible object storage.",
       reconnectBuilder: "Sign in to Builder.io again",
       custom: "Use custom keys",
+      setUp: "Set up storage",
       customDescription:
         "Configure an S3-compatible bucket with a stable public URL.",
     },
@@ -1439,6 +1440,7 @@ const messages = {
     applicationAccessDisabled: "Disabled",
     appRolesOptional: "App roles",
     noAppRolesFound: "No roles found.",
+    appAccessFromOrgRole: "Full access",
     notAssigned: "Not assigned",
     resetToDefaults: "Reset to defaults",
     createTitle: "Create your organization",

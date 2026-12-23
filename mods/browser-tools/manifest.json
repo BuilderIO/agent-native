@@ -1,0 +1,59 @@
+{
+  "manifest_version": 3,
+  "name": "Agent-Native for Zen",
+  "version": "1.0.0",
+  "description": "Search tabs, compare selected pages, customize sites and open Agent-Native beside your work.",
+  "icons": {
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "zen-tools@agent-native.com",
+      "strict_min_version": "142.0",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+    }
+  },
+  "action": {
+    "default_title": "Browser Command Center",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png"
+    }
+  },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Alt+Shift+Space"
+      },
+      "description": "Open Browser Command Center"
+    }
+  },
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "tabs",
+    "alarms",
+    "sessions"
+  ],
+  "optional_permissions": ["history"],
+  "optional_host_permissions": ["https://*/*", "http://*/*"],
+  "background": {
+    "scripts": [
+      "enabled-mods.js",
+      "background.js",
+      "snooze.js",
+      "link-scrolling.js"
+    ]
+  },
+  "sidebar_action": {
+    "default_title": "Agent-Native",
+    "default_panel": "panel.html",
+    "open_at_install": false
+  }
+}

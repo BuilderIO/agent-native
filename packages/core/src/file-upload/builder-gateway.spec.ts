@@ -34,14 +34,14 @@ const WAITS: Record<BuilderGatewayStep, number[]> = {
   complete: [500, 1_500, 4_500],
 };
 const RETRIED: Record<BuilderGatewayStep, number[]> = {
-  signed_url: [502, 503, 504],
+  signed_url: [500, 502, 503, 504],
   session_start: [408, 429, 500, 502, 503, 504],
-  complete: [409, 502, 503, 504],
+  complete: [409, 500, 502, 503, 504],
 };
 const NOT_RETRIED: Record<BuilderGatewayStep, number[]> = {
-  signed_url: [400, 401, 403, 404, 409, 429, 500],
+  signed_url: [400, 401, 403, 404, 409, 429],
   session_start: [400, 401, 403, 404, 409],
-  complete: [400, 401, 403, 404, 429, 500],
+  complete: [400, 401, 403, 404, 429],
 };
 const GOOGLE_PAGE =
   "<!DOCTYPE html><html lang=en><title>Error 502 (Server Error)!!1</title><p>That's an error.</p></html>";
@@ -470,7 +470,9 @@ describe("builderGatewayRequest", () => {
         reply(500, { body: '{"message":"Failed to complete upload"}' }),
       );
 
-      const { error } = await start("complete");
+      const outcome = start("complete");
+      for (const wait of WAITS.complete) await advance(wait);
+      const { error } = await outcome;
 
       expect(error?.message).toBe(
         'Builder.io upload complete failed (500): {"message":"Failed to complete upload"}',

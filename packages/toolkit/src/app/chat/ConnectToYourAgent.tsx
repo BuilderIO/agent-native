@@ -1,34 +1,66 @@
+import { appBasePath } from "@agent-native/core/client/api-path";
 import { useT } from "@agent-native/core/client/i18n";
-import { useLab } from "@agent-native/core/client/labs/use-lab";
 import { useMcpConnectIdentity } from "@agent-native/core/client/mcp-connect-identity";
-import { CONNECT_TO_YOUR_AGENT_LAB } from "@agent-native/core/labs/core-labs";
+import { mcpIntegrationLogo } from "@agent-native/core/client/resources/mcp-integration-logos";
 import { buildConnectAgentPrompt } from "@agent-native/core/shared/mcp-connect-content";
 import { writeClipboardText } from "@agent-native/toolkit/clipboard";
-import { DropdownMenuItem } from "@agent-native/toolkit/ui/dropdown-menu";
+import {
+  Avatar,
+  AvatarFallback,
+  AvatarGroup,
+} from "@agent-native/toolkit/ui/base-ui/avatar";
+import { Button } from "@agent-native/toolkit/ui/base-ui/button";
+import { MenuItem } from "@agent-native/toolkit/ui/base-ui/menu";
+import { Text } from "@agent-native/toolkit/ui/base-ui/text";
 import { cn } from "@agent-native/toolkit/utils";
 import { IconCheck, IconCopy, IconPlugConnected } from "@tabler/icons-react";
 import {
   Component,
+  createContext,
   type ReactNode,
   useCallback,
+  useContext,
   useEffect,
   useRef,
   useState,
 } from "react";
-import { toast } from "sonner";
 
+import { toast } from "../agentkit/react/controls.js";
 import { McpHostMark } from "../resources/McpAccessSettings.js";
 import { useExternalAgentHost } from "./external-agent-host.js";
 
-const PILL_HOST_LOGOS = ["claude", "chatgpt", "cursor"] as const;
+const PILL_DISC_SHADOW =
+  "shadow-[0_0_5px_color-mix(in_srgb,black_30%,transparent)]";
+
+const PILL_HOSTS = [
+  { id: "claude", kind: "glyph", markClassName: "size-3" },
+  { id: "cursor", kind: "avatar" },
+  { id: "codex", kind: "glyph", markClassName: "size-[1.1rem]" },
+  { id: "grok", kind: "avatar" },
+] as const;
 const COPIED_RESET_MS = 2200;
 
 export type ConnectToYourAgentPillVariant = "hero" | "sidebar-empty";
+
+/** Where the pill may appear: in every chat, or only on a home hero. */
+export type ConnectToYourAgentScope = "everywhere" | "hero-only";
+
+const ConnectToYourAgentScopeContext =
+  createContext<ConnectToYourAgentScope>("everywhere");
+
+export const ConnectToYourAgentScopeProvider =
+  ConnectToYourAgentScopeContext.Provider;
 export type ConnectToYourAgentCopyStatus = "idle" | "copied" | "error";
 
 function currentBrowserPath(): string {
   if (typeof window === "undefined") return "/";
-  return `${window.location.pathname}${window.location.search}` || "/";
+  const { pathname, search } = window.location;
+  const basePath = appBasePath();
+  const path =
+    pathname === basePath || pathname.startsWith(`${basePath}/`)
+      ? pathname.slice(basePath.length) || "/"
+      : pathname;
+  return `${path}${search}`;
 }
 
 function fallbackAppName(): string {
@@ -38,17 +70,16 @@ function fallbackAppName(): string {
 
 function fallbackAppUrl(): string {
   if (typeof window === "undefined") return "";
-  return window.location.origin;
+  return `${window.location.origin}${appBasePath()}`;
 }
 
 export function useConnectToYourAgentEnabled(): boolean {
-  const externalHost = useExternalAgentHost();
-  const labEnabled = useLab(CONNECT_TO_YOUR_AGENT_LAB);
-  return externalHost === null && labEnabled;
+  return useExternalAgentHost() === null;
 }
 
 export function useCopyConnectAgentPrompt(options?: {
   notifyToast?: boolean;
+  currentPath?: string;
 }): {
   status: ConnectToYourAgentCopyStatus;
   copyPrompt: () => Promise<boolean>;
@@ -76,7 +107,7 @@ export function useCopyConnectAgentPrompt(options?: {
     const prompt = buildConnectAgentPrompt({
       appName: identityData?.appName || fallbackAppName(),
       appUrl,
-      currentPath: currentBrowserPath(),
+      currentPath: options?.currentPath ?? currentBrowserPath(),
     });
     const copied = await writeClipboardText(prompt);
     if (timerRef.current !== null) {
@@ -98,25 +129,62 @@ export function useCopyConnectAgentPrompt(options?: {
       timerRef.current = null;
     }, COPIED_RESET_MS);
     return copied;
-  }, [identityData?.appName, identityData?.appUrl, options?.notifyToast, t]);
+  }, [
+    identityData?.appName,
+    identityData?.appUrl,
+    options?.currentPath,
+    options?.notifyToast,
+    t,
+  ]);
 
   return { status, copyPrompt };
 }
 
 export interface ConnectToYourAgentPillProps {
   variant?: ConnectToYourAgentPillVariant;
+  currentPath?: string;
   className?: string;
+}
+
+function PillAvatarArt({ id }: { id: string }) {
+  if (id === "cursor") {
+    return (
+      <>
+        <img
+          src={mcpIntegrationLogo("cursor-avatar-dark")}
+          alt=""
+          className="size-full object-cover dark:hidden"
+        />
+        <img
+          src={mcpIntegrationLogo("cursor-avatar-light")}
+          alt=""
+          className="hidden size-full object-cover dark:block"
+        />
+      </>
+    );
+  }
+  return (
+    <img
+      src={mcpIntegrationLogo(id)}
+      alt=""
+      className="size-full scale-125 object-cover dark:invert"
+    />
+  );
 }
 
 function ConnectToYourAgentPillInner({
   variant = "hero",
+  currentPath,
   className,
 }: ConnectToYourAgentPillProps) {
   const enabled = useConnectToYourAgentEnabled();
+  const scope = useContext(ConnectToYourAgentScopeContext);
   const t = useT();
-  const { status, copyPrompt } = useCopyConnectAgentPrompt();
+  const { status, copyPrompt } = useCopyConnectAgentPrompt(
+    currentPath === undefined ? undefined : { currentPath },
+  );
 
-  if (!enabled) return null;
+  if (!enabled || (scope === "hero-only" && variant !== "hero")) return null;
 
   const label =
     status === "copied"
@@ -129,57 +197,78 @@ function ConnectToYourAgentPillInner({
     <div
       className={cn(
         "flex justify-center",
-        variant === "hero" ? "mt-3.5" : "mt-1",
+        variant === "hero" ? "mt-3" : "mt-1",
         className,
       )}
       data-connect-to-your-agent-pill={variant}
     >
-      <button
-        type="button"
+      <Button
+        variant="outline"
+        color="gray"
+        highContrast
+        size="lg"
+        className="gap-2 shadow-[inset_0_0_0_1px_var(--line-default)]"
+        radius="full"
         onClick={() => {
           void copyPrompt();
         }}
         aria-label={t("agentChat.connectAgent.pillAriaLabel")}
         data-copy-status={status}
-        className={cn(
-          "group inline-flex h-8 max-w-full cursor-pointer items-center gap-2 rounded-full border border-border/70 bg-card/70 ps-1.5 pe-3 text-xs font-medium text-foreground/90 shadow-xs backdrop-blur-sm transition-all duration-150",
-          "hover:border-border hover:bg-accent/60 hover:text-foreground",
-          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50",
-          "active:scale-[0.985]",
-        )}
       >
-        <span
-          className="flex shrink-0 items-center -space-x-1.5 rtl:space-x-reverse"
+        <AvatarGroup
           aria-hidden="true"
+          className="[--avatar-group-overlap:calc(var(--space-2)*-1)] [--avatar-group-ring:transparent]"
         >
-          {PILL_HOST_LOGOS.map((hostId) => (
-            <span
-              key={hostId}
-              className="flex size-5 items-center justify-center rounded-full border border-border/60 bg-background ring-1 ring-card"
-            >
-              <McpHostMark id={hostId} className="size-3" />
-            </span>
+          {PILL_HOSTS.map((host) => (
+            <Avatar key={host.id}>
+              {host.kind === "glyph" ? (
+                <AvatarFallback
+                  // guard:allow-raw-color — the host marks are drawn for a white disc in either theme
+                  style={{ backgroundColor: "#ffffff" }}
+                  className={PILL_DISC_SHADOW}
+                >
+                  <McpHostMark
+                    id={host.id}
+                    className={host.markClassName}
+                    onWhite
+                  />
+                </AvatarFallback>
+              ) : (
+                <AvatarFallback
+                  className={`overflow-hidden ${PILL_DISC_SHADOW}`}
+                >
+                  <PillAvatarArt id={host.id} />
+                </AvatarFallback>
+              )}
+            </Avatar>
           ))}
-        </span>
-        <span className="truncate tracking-[-0.01em]" aria-live="polite">
-          {label}
+        </AvatarGroup>
+        <span className="grid">
+          <Text
+            as="span"
+            textStyle="label-large-strong"
+            className="button-label invisible col-start-1 row-start-1"
+            aria-hidden="true"
+          >
+            {t("agentChat.connectAgent.pillLabel")}
+          </Text>
+          <Text
+            as="span"
+            textStyle="label-large-strong"
+            className="button-label col-start-1 row-start-1"
+          >
+            {label}
+          </Text>
         </span>
         {status === "copied" ? (
-          <IconCheck
-            size={13}
-            stroke={2}
-            className="shrink-0 text-foreground"
-            aria-hidden="true"
-          />
+          <IconCheck aria-hidden="true" />
         ) : (
-          <IconCopy
-            size={13}
-            stroke={1.75}
-            className="shrink-0 text-muted-foreground transition-colors group-hover:text-foreground"
-            aria-hidden="true"
-          />
+          <IconCopy aria-hidden="true" />
         )}
-      </button>
+      </Button>
+      <span role="status" className="sr-only">
+        {status === "idle" ? "" : label}
+      </span>
     </div>
   );
 }
@@ -221,20 +310,20 @@ function ConnectToYourAgentMenuItemInner() {
   if (!enabled) return null;
 
   return (
-    <DropdownMenuItem
+    <MenuItem
       data-connect-to-your-agent-menu-item=""
-      onSelect={() => {
+      onClick={() => {
         void copyPrompt();
       }}
     >
       <IconPlugConnected
         size={14}
         stroke={1.75}
-        className="shrink-0 text-muted-foreground"
+        className="shrink-0 text-fg-muted"
         aria-hidden="true"
       />
       <span>{t("agentChat.connectAgent.menuItem")}</span>
-    </DropdownMenuItem>
+    </MenuItem>
   );
 }
 

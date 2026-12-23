@@ -46,6 +46,7 @@ import {
 } from "../shared/form-question-block.js";
 import { appendNfmBlocks } from "../shared/nfm.js";
 import {
+  isBlockingProperty,
   isComputedPropertyType,
   isDocumentPropertyDateValue,
   isPrimaryBlocksField,
@@ -71,6 +72,7 @@ import {
 } from "./_content-form-questions.js";
 import {
   configureContentForm,
+  ensureContentFormResponseColumnLocked,
   loadEditableContentForm,
 } from "./_content-forms.js";
 import { lockDatabaseMemberships } from "./_database-membership-lock.js";
@@ -107,7 +109,11 @@ const OPTION_COLORS: DocumentPropertyOptionColor[] = [
 function isAskable(definition: DefinitionRow) {
   return (
     !definition.systemRole &&
-    !isComputedPropertyType(definition.type as DocumentPropertyType)
+    !isComputedPropertyType(definition.type as DocumentPropertyType) &&
+    !isBlockingProperty({
+      type: definition.type,
+      options: parsePropertyOptions(definition.optionsJson),
+    })
   );
 }
 
@@ -472,6 +478,7 @@ function seedPageContent(
           type: definition.type as DocumentPropertyType,
           systemRole:
             definition.systemRole as DocumentPropertySystemRole | null,
+          options: parsePropertyOptions(definition.optionsJson),
         },
       })),
   )
@@ -615,7 +622,7 @@ export async function createContentFormPage(
 ): Promise<{ documentId: string; created: boolean; form: ContentFormPage }> {
   const { database, view } = await loadEditableContentForm(input);
   const form = { databaseId: database.id, viewId: view.id };
-  return withPositionLock(
+  const attached = await withPositionLock(
     `contentFormPage:${database.id}:${view.id}`,
     async () => {
       const actor = editContext(ctx).userEmail ?? null;
@@ -623,9 +630,9 @@ export async function createContentFormPage(
         ? formPageDocumentId(form, actor, input.idempotencyKey)
         : null;
       const definitions = await collectionDefinitions(getDb(), database);
-      const attached = await attachedFormPage(database, form);
-      if (attached) {
-        if (keyedPageId && keyedPageId !== attached.id) {
+      const existing = await attachedFormPage(database, form);
+      if (existing) {
+        if (keyedPageId && keyedPageId !== existing.id) {
           await discardUnusedSeedPage(
             database,
             keyedPageId,
@@ -637,9 +644,9 @@ export async function createContentFormPage(
           );
         }
         return {
-          documentId: attached.id,
+          documentId: existing.id,
           created: false,
-          form: await readBackFormPage(form, attached.id),
+          form: await readBackFormPage(form, existing.id),
         };
       }
       const pageDocumentId =
@@ -691,6 +698,20 @@ export async function createContentFormPage(
       };
     },
   );
+  await ensureContentFormResponseColumn(database);
+  return attached;
+}
+
+export async function ensureContentFormResponseColumn(
+  database: ContentDatabaseRow,
+): Promise<{ id: string; name: string }> {
+  const ensured = await getDb().transaction(async (transaction) => {
+    const tx = transaction as unknown as ContentDb;
+    await lockContentDatabaseMutation(tx, database.id);
+    return ensureContentFormResponseColumnLocked(tx, database);
+  });
+  if (ensured.added) await writeAppState("refresh-signal", { ts: Date.now() });
+  return { id: ensured.id, name: ensured.name };
 }
 
 function questionError(

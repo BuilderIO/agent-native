@@ -1,6 +1,6 @@
-import { callAction } from "@agent-native/core/client/hooks";
+import { actionErrorCode, callAction } from "@agent-native/core/client/hooks";
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import type { Dispatch, RefObject, SetStateAction } from "react";
-import { toast } from "sonner";
 
 import { sanitizeLocalhostSourceSnapshotHtml } from "@/components/design/design-canvas/external-preview";
 import type { LocalhostWriteConsentPayload } from "@/components/design/LocalhostWriteConsentDialog";
@@ -11,10 +11,16 @@ import {
 } from "@/pages/design-editor/editor-constants";
 import { resolveLocalhostSourceWriteContent } from "@/pages/design-editor/editor-state";
 
+import type {
+  LiveScreenSnapshot,
+  LocalhostSourceRevision,
+} from "../command-types";
+
 export interface ApplyToSourceArgs {
   activeLocalhostConnectionId: string;
   activeLocalhostRelPath: string | undefined;
-  activeLocalhostSourceSnapshotHtml: string | undefined;
+  snapshot: LiveScreenSnapshot | undefined;
+  onWritten: (previous: LocalhostSourceRevision, versionHash: string) => void;
   canEditDesign: boolean;
   id: string | undefined;
   latestActiveContentRef: RefObject<string | null>;
@@ -31,7 +37,8 @@ export interface ApplyToSourceArgs {
 export function runApplyToSource({
   activeLocalhostConnectionId,
   activeLocalhostRelPath,
-  activeLocalhostSourceSnapshotHtml,
+  snapshot,
+  onWritten,
   canEditDesign,
   id,
   latestActiveContentRef,
@@ -42,11 +49,11 @@ export function runApplyToSource({
 }: ApplyToSourceArgs) {
   if (!id || !canEditDesign) return;
   if (!activeLocalhostConnectionId) {
-    toast.error(NO_LOCALHOST_CONNECTION_MESSAGE);
+    toast.add({ type: "error", title: NO_LOCALHOST_CONNECTION_MESSAGE });
     return;
   }
   if (!activeLocalhostRelPath) {
-    toast.error(NO_LOCALHOST_WRITE_PATH_MESSAGE);
+    toast.add({ type: "error", title: NO_LOCALHOST_WRITE_PATH_MESSAGE });
     return;
   }
   const relPath = activeLocalhostRelPath;
@@ -55,10 +62,10 @@ export function runApplyToSource({
   const rawContent = resolveLocalhostSourceWriteContent({
     extension: ext,
     persistedContent: latestActiveContentRef.current,
-    liveSnapshotHtml: activeLocalhostSourceSnapshotHtml,
+    liveSnapshotHtml: snapshot?.html,
   });
   if (!rawContent) {
-    toast.error(NO_LOCALHOST_WRITE_CONTENT_MESSAGE);
+    toast.add({ type: "error", title: NO_LOCALHOST_WRITE_CONTENT_MESSAGE });
     return;
   }
   const content =
@@ -68,44 +75,74 @@ export function runApplyToSource({
         )
       : rawContent;
 
+  const revision = snapshot?.sourceRevision;
+  if (
+    !revision ||
+    revision.designId !== id ||
+    revision.connectionId !== connectionId ||
+    revision.path !== relPath ||
+    !/^[a-f0-9]{64}$/i.test(revision.versionHash)
+  ) {
+    toast.add({
+      type: "error",
+      title: snapshot?.sourceReadError
+        ? t("designEditor.applyToSourceError", {
+            message: snapshot.sourceReadError,
+          })
+        : t("designEditor.applyToSourceConflict", { path: relPath }),
+    });
+    return;
+  }
+
   requestLocalhostWrite({
     files: [relPath],
     onGranted: () => {
       void (async () => {
         setApplyToSourcePending(true);
         try {
-          const readResult = (await callAction(
-            "read-local-file",
-            {
-              designId: id,
-              connectionId,
-              path: relPath,
-            },
-            { method: "GET" },
-          )) as { versionHash?: string } | undefined;
-          const expectedVersionHash = readResult?.versionHash;
-          if (!expectedVersionHash) {
-            throw new Error(
-              `Could not verify the current version of ${relPath}; no source was written.`,
-            );
-          }
-
-          await callAction("write-local-file", {
+          const result = await callAction<{
+            designId: string;
+            relPath: string;
+            written: boolean;
+            versionHash?: string;
+          }>("write-local-file", {
             designId: id,
             connectionId,
             relPath,
             content,
-            expectedVersionHash,
+            expectedVersionHash: revision.versionHash,
+            requireExpectedVersionHash: true,
           });
-          toast.success(t("designEditor.appliedToSource", { path: relPath }));
+          if (
+            result.written !== true ||
+            result.designId !== id ||
+            result.relPath !== relPath ||
+            !result.versionHash ||
+            !/^[a-f0-9]{64}$/i.test(result.versionHash)
+          ) {
+            toast.add({
+              type: "error",
+              title: t("designEditor.applyToSourceConflict", { path: relPath }),
+            });
+            return;
+          }
+          onWritten(revision, result.versionHash);
+          toast.add({
+            type: "success",
+            title: t("designEditor.appliedToSource", { path: relPath }),
+          });
         } catch (err) {
           const message = err instanceof Error ? err.message : String(err);
-          if (message.includes("version conflict")) {
-            toast.error(
-              t("designEditor.applyToSourceConflict", { path: relPath }),
-            );
+          if (actionErrorCode(err) === "local_file_version_conflict") {
+            toast.add({
+              type: "error",
+              title: t("designEditor.applyToSourceConflict", { path: relPath }),
+            });
           } else {
-            toast.error(t("designEditor.applyToSourceError", { message }));
+            toast.add({
+              type: "error",
+              title: t("designEditor.applyToSourceError", { message }),
+            });
           }
         } finally {
           setApplyToSourcePending(false);

@@ -1,18 +1,57 @@
+import { useActionMutation } from "@agent-native/core/client/hooks";
 import { useT } from "@agent-native/core/client/i18n";
 import type {
   ContentDatabaseResponse,
   ContentDatabaseSource,
   Document,
 } from "@shared/api";
+import { useQueryClient } from "@tanstack/react-query";
 import { useState, type ReactNode } from "react";
+import { toast } from "sonner";
 
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 import {
   isContentDatabaseUnavailable,
   useContentDatabaseById,
   useContentDatabaseRowSourceOverlays,
 } from "@/hooks/use-content-database";
+import { documentQueryFilter } from "@/lib/document-query";
 
 import { builderSourceWriteMode } from "./database/builder-source-progress";
+import { dbText } from "./database/text";
+import { GitHubWriteBackNote } from "./GitHubWriteBackNote";
+
+type GitHubWriteBack = NonNullable<
+  NonNullable<Document["source"]>["githubWriteBack"]
+>;
+
+function SyncedPageLink({
+  href,
+  children,
+}: {
+  href: string;
+  children: ReactNode;
+}) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noreferrer"
+      className="underline underline-offset-2 hover:text-foreground"
+    >
+      {children}
+    </a>
+  );
+}
 
 function SyncedPageLine({
   provider,
@@ -33,14 +72,7 @@ function SyncedPageLine({
       {link ? (
         <>
           {" "}
-          <a
-            href={link.href}
-            target="_blank"
-            rel="noreferrer"
-            className="underline underline-offset-2 hover:text-foreground"
-          >
-            {link.label}
-          </a>
+          <SyncedPageLink href={link.href}>{link.label}</SyncedPageLink>
         </>
       ) : null}
     </div>
@@ -59,6 +91,116 @@ function UnreadableSourceLine({ retry }: { retry: () => void }) {
       >
         {t("editor.syncedPageCheckAgain")}
       </button>
+    </SyncedPageLine>
+  );
+}
+
+function GitHubWriteBackStatus({
+  writeBack: { pullRequest, note },
+  linkFollows,
+}: {
+  writeBack: GitHubWriteBack;
+  linkFollows: boolean;
+}) {
+  const t = useT();
+  return (
+    <>
+      {pullRequest ? (
+        <>
+          {" "}
+          <SyncedPageLink href={pullRequest.url}>
+            <span className="whitespace-nowrap">
+              {t("editor.githubWriteBackInPullRequest", {
+                number: pullRequest.number,
+              })}
+            </span>
+          </SyncedPageLink>
+          {note || linkFollows ? <span aria-hidden="true"> ·</span> : null}
+        </>
+      ) : null}
+      {note ? (
+        <>
+          {" "}
+          <GitHubWriteBackNote note={note} />
+        </>
+      ) : null}
+    </>
+  );
+}
+
+function GitHubConflictLine({
+  documentId,
+  takingFile,
+  canEdit,
+  writeBackStatus,
+  link,
+}: {
+  documentId: string;
+  takingFile: boolean;
+  canEdit: boolean;
+  writeBackStatus: ReactNode;
+  link: { href: string; label: string } | null;
+}) {
+  const t = useT();
+  const queryClient = useQueryClient();
+  const [confirming, setConfirming] = useState(false);
+  const resolve = useActionMutation<
+    { pageStatus: "synced" | "taking-file" | "conflicted" | "not-linked" },
+    { documentId: string }
+  >("resolve-github-sync-conflict", {
+    onSuccess: (result) => {
+      if (result.pageStatus === "conflicted") {
+        toast(t("editor.githubSourceUseFileHeldAgain"));
+      } else if (result.pageStatus === "taking-file") {
+        toast(t("editor.githubSourceUseFileQueued"));
+      }
+    },
+    onSettled: () =>
+      queryClient.invalidateQueries(documentQueryFilter(documentId)),
+    onError: () => {
+      toast.error(t("editor.githubSourceUseFileFailed"));
+    },
+  });
+  const taking = takingFile || resolve.isPending;
+  return (
+    <SyncedPageLine provider="github" link={link}>
+      {taking
+        ? t("editor.githubSourceTakingFile")
+        : t("editor.githubSourceConflict")}
+      {canEdit && !resolve.isPending ? (
+        <>
+          {" "}
+          <button
+            type="button"
+            className="underline underline-offset-2 hover:text-foreground"
+            onClick={() => setConfirming(true)}
+          >
+            {takingFile
+              ? t("editor.githubSourceTryAgain")
+              : t("editor.githubSourceUseFile")}
+          </button>
+          {writeBackStatus || link ? <span aria-hidden="true"> ·</span> : null}
+        </>
+      ) : null}
+      {writeBackStatus}
+      <AlertDialog open={confirming} onOpenChange={setConfirming}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>
+              {t("editor.githubSourceUseFileConfirmTitle")}
+            </AlertDialogTitle>
+            <AlertDialogDescription>
+              {t("editor.githubSourceUseFileConfirmBody")}
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>{dbText("cancel")}</AlertDialogCancel>
+            <AlertDialogAction onClick={() => resolve.mutate({ documentId })}>
+              {t("editor.githubSourceUseFile")}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </SyncedPageLine>
   );
 }
@@ -128,19 +270,37 @@ export function SyncedPageBanner({ document }: { document: Document }) {
   );
 
   if (document.source?.mode === "github") {
+    const fileLink = document.source.url
+      ? { href: document.source.url, label: t("editor.githubSourceOpenFile") }
+      : null;
+    const review = document.source.writeMode === "review";
+    const writeBack = document.source.githubWriteBack;
+    const writeBackStatus =
+      writeBack?.pullRequest || writeBack?.note ? (
+        <GitHubWriteBackStatus
+          writeBack={writeBack}
+          linkFollows={fileLink !== null}
+        />
+      ) : null;
+    if (review && document.source.syncState) {
+      return (
+        <GitHubConflictLine
+          documentId={document.id}
+          takingFile={document.source.syncState === "taking-file"}
+          canEdit={document.canEdit === true}
+          writeBackStatus={writeBackStatus}
+          link={fileLink}
+        />
+      );
+    }
     return (
-      <SyncedPageLine
-        provider="github"
-        link={
-          document.source.url
-            ? {
-                href: document.source.url,
-                label: t("editor.githubSourceOpenFile"),
-              }
-            : null
-        }
-      >
-        {t("editor.githubSourceReadOnly")}
+      <SyncedPageLine provider="github" link={fileLink}>
+        {!review
+          ? t("editor.githubSourceReadOnly")
+          : writeBackStatus
+            ? t("editor.githubSourceReviewSends")
+            : t("editor.githubSourceReview")}
+        {writeBackStatus}
       </SyncedPageLine>
     );
   }

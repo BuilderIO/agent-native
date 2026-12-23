@@ -143,14 +143,16 @@ export default defineAction({
           prompt: result.prompt,
         };
       case "app-id-taken": {
-        const app = (
-          await listWorkspaceApps({ includeAgentCards: false })
-        ).find(
+        const apps = await listWorkspaceApps({ includeAgentCards: false });
+        const app = apps.find(
           (item) =>
             item.id === result.appId && !item.archived && !item.isDispatch,
         );
-        const url = safeAppUrl(app?.url);
-        if (!app || !url) return unavailable();
+        if (!app) return unavailable();
+        const url = safeAppUrl(
+          app.status === "pending" ? app.builderUrl : app.url,
+        );
+        if (!url) return unavailable();
         if (result.conflict === "registered" && app.status === "ready") {
           return {
             suggestionId,

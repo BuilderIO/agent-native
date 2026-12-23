@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "id": "helio",
+  "name": "Helio",
+  "license": {
+    "spdx": "GPL-3.0-only",
+    "url": "https://github.com/helio-fm/helio-sequencer/blob/3fd7a39bd60282003ffaed900eb648ac3fcdb710/LICENSE"
+  },
+  "upstream": {
+    "repository": "https://github.com/helio-fm/helio-sequencer",
+    "tag": "3.18",
+    "commit": "3fd7a39bd60282003ffaed900eb648ac3fcdb710",
+    "macosDmg": {
+      "url": "https://ci.helio.fm/helio-3.18.dmg",
+      "sha256": "b84ffd9b5015e8eca193e76799c49eb86ee8f4bb8c0ea3ff63f50b9a6e96bb61",
+      "bytes": 6707343,
+      "bundleName": "Helio.app",
+      "bundleId": "fm.helio",
+      "shortVersion": "3.18",
+      "executableName": "Helio",
+      "teamId": "EQL633LLC8",
+      "checksumSource": "https://formulae.brew.sh/api/cask/helio.json",
+      "teamSource": "https://github.com/helio-fm/helio-sequencer/blob/3fd7a39bd60282003ffaed900eb648ac3fcdb710/Projects/macOS/Helio.xcodeproj/project.pbxproj"
+    }
+  },
+  "storeMods": [
+    {
+      "id": "custom-scale",
+      "defaultEnabled": false,
+      "resource": "Documents/Helio/scales.json"
+    },
+    {
+      "id": "arpeggio-patterns",
+      "defaultEnabled": false,
+      "resource": "Documents/Helio/arpeggiators.json"
+    }
+  ]
+}

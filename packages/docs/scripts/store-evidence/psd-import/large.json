@@ -1,0 +1,20 @@
+{
+  "photoshop": {
+    "openMs": 386.9,
+    "invertMs": 8.8,
+    "pngMs": 894.7,
+    "jpegMs": 414.1
+  },
+  "photocraft": {
+    "openMs": 3335.4,
+    "invertMs": 264.8,
+    "pngMs": 2865.4,
+    "jpegMs": 1968.7
+  },
+  "width": 3600,
+  "height": 2400,
+  "layers": 11,
+  "bytes": 151774769,
+  "measuredRuns": 5,
+  "warmup": 1
+}

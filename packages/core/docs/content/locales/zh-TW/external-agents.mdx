@@ -99,11 +99,7 @@ search: "Claude Anthropic ChatGPT OpenAI Claude 程式碼 Codex 游標 Claude Co
 https://<your-app>.agent-native.com/mcp
 ```
 
-在應用程式中開啟 **Settings → Connections → Integrations**，然後搜尋您熟悉的主機名稱：
-Claude、Claude Cowork、Claude Code、Anthropic、ChatGPT、OpenAI、Codex、Grok
-或 xAI。唯一的外部主機結果會開啟 **Settings → MCP server**，並選取最符合的指南。
-複製 **MCP server URL** 並貼到 AI 主機。URL 是已部署應用程式的基礎 URL 加上
-`/mcp`。
+在應用程式中開啟 **Settings → MCP server** 並選擇用戶端。複製 **MCP server URL** 並貼到用戶端。該 URL 由應用程式的基礎網址和 `/mcp` 組成。
 
 對於工作區或跨應用程式工作，請使用 Dispatch：
 
@@ -149,12 +145,13 @@ MCP URL、可用時的 A2A 代理卡片，以及與完整連線頁面相同的�
 
 ### Claude 和 ChatGPT OAuth {#oauth}
 
-Claude / Claude Desktop：**新增至 Claude** 會開啟 **Customize → Connectors**，
-且 **Add custom connector** 對話方塊中已填入應用程式名稱和 MCP URL。選取 **Add**，
-使用您的 Agent-Native 帳戶登入，核准 MCP 權限範圍，然後在聊天中啟用連接器。
-Claude Code 使用相同的 URL：執行
-`claude mcp add --transport http --scope user <server-name> <mcp-url>`，
-讓伺服器在所有專案中都可使用，然後執行 `/mcp` 並選取 **Authenticate**。
+Claude 和 Claude Desktop：**新增至 Claude** 會開啟 **Customize → Connectors**。如果表單空白，請新增自訂連接器，輸入應用程式名稱和 MCP URL。登入 Agent-Native，授權存取，然後在對話中啟用連接器。
+
+Claude Code：執行下列指令，接著在同一終端機執行 `claude mcp get <server-name>` 檢查註冊。開啟新的 Claude Code 工作階段，執行 `/mcp` 並選擇 **Authenticate**。
+
+```bash
+claude mcp add --transport http --scope user <server-name> <mcp-url>
+```
 
 ChatGPT：自訂 MCP 應用程式需要受支援的 ChatGPT web 工作區。如果你有存取權，請開啟
 **Settings → Apps → Advanced settings**，在需要時啟用開發人員模式，選擇 **Create app**，
@@ -286,7 +283,7 @@ npx @agent-native/core@latest connect https://mail.agent-native.com
 
 OAuth 擁有者繫結更新要求每個現有的 OAuth 連線[重新連線一次](/docs/external-agents#reconnect)。更新上線後，舊 OAuth 存取權杖會遭拒。未繫結擁有者的舊重新整理權杖會傳回 `invalid_grant`，尚未使用的舊授權碼必須重新開始同意流程。新簽發的存取權杖使用設定的有效期限，並在每次請求時檢查成員資格。此次切換不會變更舊 A2A 格式的 `mcp-connect` 認證或跨應用程式 A2A 權杖。使用舊 OAuth 格式 Connect 權杖的連線也必須重新連線。
 
-連線後，驗證應長期持續 - 存取權杖預設持續 30 天（在伺服器上使用 `MCP_OAUTH_ACCESS_TOKEN_TTL` 覆蓋，例如 `7d` 或 `12h`），且重新整理授權沒有固定有效期，因此隨機 401 應該很少見。當發生這種情況時，請使用輕量級重新連線指令而不是重新安裝：
+連線後，驗證應長期持續 - 存取權杖預設持續 365 天（在伺服器上使用 `MCP_OAUTH_ACCESS_TOKEN_TTL` 覆蓋，例如 `7d` 或 `12h`），且重新整理授權沒有固定有效期，因此隨機 401 應該很少見。當發生這種情況時，請使用輕量級重新連線指令而不是重新安裝：
 
 ```bash
 npx -y @agent-native/core@latest reconnect https://plan.agent-native.com --client codex

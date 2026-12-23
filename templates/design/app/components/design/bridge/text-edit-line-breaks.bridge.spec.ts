@@ -45,7 +45,11 @@ function reparsedParagraphs(page: Page) {
       document.body.outerHTML,
       "text/html",
     );
-    return Array.from(doc.body.children).map((el) => ({
+    return Array.from(
+      doc.body.querySelectorAll(
+        ":scope > :not([data-agent-native-edit-overlay])",
+      ),
+    ).map((el) => ({
       tag: el.tagName,
       html: el.innerHTML,
     }));

@@ -93,6 +93,12 @@ Kbd and Blockquote are under `Typography/`. A layout of components (Sidebar,
 Settings) is a pattern under `Patterns/`; it adds layout CSS, never restyles a
 component.
 
+Nested rounded surfaces are concentric: an inner radius is the outer radius
+less the padding between them (`max(outer - padding, 0)`), derived from the
+tokens so it holds at any radius, padding or corner scale. A compact popup's
+row highlight is `--shape-popup` less its 4px padding (10px popup, 6px row);
+never hand-pick the inner radius.
+
 Props are Radix Themes': `variant` (solid, soft, surface, outline, ghost),
 `color` (accent, gray, danger, warning, success, info), `size` (sm or md on
 the controls that need a dense size, md the standard; every other part has
@@ -135,7 +141,8 @@ row style checks), `references/app-shell.md` (shell model, frames, shell
 behaviour hooks and snapshot checks), `references/parts.md` (part anatomy and CSS contract),
 `references/tokens.md` (tiers, names, presets, generation),
 `references/themes.md` (app themes), `references/translating.md` (mapping an
-existing screen onto parts).
+existing screen onto parts), `references/reskinning.md` (the choices to get
+right when moving an app onto the parts).
 
 ## Asking Storybook
 
@@ -164,3 +171,7 @@ path.
 Migration status (per app, the files still on an older source for each
 component), Foundations (the tokens, live under the toolbar), Components and
 Patterns. A component's docs page lists its props from the catalog.
+
+## Spring motion tokens
+
+`--ease-spring-snappy` (damped spring, ratio 0.75, 2.8% overshoot) and `--ease-spring-gentle` (ratio 0.9, under 0.2%) are `linear()` easings; pair each with `--duration-spring-snappy` / `--duration-spring-gentle` (500ms). Segmented control's sliding thumb uses snappy. Tabs underline, switch thumb and popover open may adopt them later.

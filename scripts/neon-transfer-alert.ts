@@ -1,6 +1,8 @@
 import { readFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
 
+import { postSlackMessage } from "./lib/post-slack.ts";
+
 const API_BASE = "https://console.neon.tech/api/v2";
 const ORG_ID = process.env.NEON_ORG_ID?.trim() ?? "";
 const API_KEY = process.env.NEON_API_KEY?.trim();
@@ -466,10 +468,6 @@ async function postSlack(
   alerts: TransferAlert[],
   incompleteBaselines: string[],
 ): Promise<void> {
-  if (!SLACK_TOKEN || !SLACK_CHANNEL)
-    throw new Error(
-      "QA_SLACK_BOT_TOKEN and SLACK_CHANNEL are required to post live alerts.",
-    );
   const warning = incompleteBaselines.length
     ? `\n\nMedian checks could not be completed for: ${incompleteBaselines.join(", ")}. Missing history was not treated as zero.`
     : "";
@@ -486,27 +484,7 @@ async function postSlack(
       ? `\n\nShowing the top ${shown.length} of ${alerts.length} flagged projects by transfer.${runUrl}`
       : "";
   const body = `Neon public network transfer alerts (${alerts.length} total)\n\n\`\`\`\n${formatAlertTable(shown)}\n\`\`\`${total}${warning}`;
-  const response = await fetch("https://slack.com/api/chat.postMessage", {
-    method: "POST",
-    headers: {
-      "content-type": "application/json; charset=utf-8",
-      authorization: `Bearer ${SLACK_TOKEN}`,
-    },
-    body: JSON.stringify({
-      channel: SLACK_CHANNEL,
-      text: body,
-      unfurl_links: false,
-      unfurl_media: false,
-    }),
-    signal: AbortSignal.timeout(15_000),
-  });
-  if (!response.ok)
-    throw new Error(`Slack chat.postMessage returned HTTP ${response.status}.`);
-  const result = (await response.json()) as { ok?: boolean; error?: string };
-  if (!result.ok)
-    throw new Error(
-      `Slack chat.postMessage failed: ${result.error ?? "no error returned"}.`,
-    );
+  await postSlackMessage(body);
 }
 
 async function run(): Promise<void> {

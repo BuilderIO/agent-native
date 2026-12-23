@@ -230,6 +230,44 @@ export async function foldReapedRunIntoThread(
             tailReplyTurnId !== run.turnId;
           if (!ownsPrompt && !isRefusedNewerTurn && !tailIsOtherTurnReply) {
             rejectedDisposition = "retry";
+            if (
+              last?.role === "user" &&
+              typeof unstartedTurnId === "string" &&
+              unstartedTurnId.length > 0
+            ) {
+              const custom = last.metadata?.custom;
+              const { rows: pending } = await tx.execute({
+                sql: `SELECT 1 FROM agent_runs
+                      WHERE thread_id = ? AND COALESCE(turn_id, id) = ?
+                        AND status = 'running'
+                      UNION ALL
+                      SELECT 1 FROM agent_chat_submission_inbox
+                      WHERE thread_id = ? AND state = 'queued'
+                        AND message_id IN (?, ?, ?, ?)
+                      LIMIT 1`,
+                args: [
+                  run.threadId,
+                  unstartedTurnId,
+                  run.threadId,
+                  last.id,
+                  typeof custom?.agentNativeQueuedMessageId === "string"
+                    ? custom.agentNativeQueuedMessageId
+                    : null,
+                  typeof custom?.agentKitMessageId === "string"
+                    ? custom.agentKitMessageId
+                    : null,
+                  unstartedTurnId.startsWith("queued-")
+                    ? unstartedTurnId.slice("queued-".length)
+                    : null,
+                ],
+              });
+              if (pending.length === 0) {
+                rejectedDisposition = "superseded";
+                console.warn(
+                  `[agent-chat] dropping stopped run ${runId}: tail prompt for turn ${unstartedTurnId} cannot start in thread ${run.threadId} (turn ${run.turnId})`,
+                );
+              }
+            }
           }
           if (!ownsPrompt && !isRefusedNewerTurn && tailIsOtherTurnReply) {
             console.warn(

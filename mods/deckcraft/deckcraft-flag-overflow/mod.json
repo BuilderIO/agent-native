@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "deckcraft-flag-overflow",
+  "app": "deckcraft",
+  "title": "Flag overflow",
+  "description": "Jump to text boxes that still spill past their edges after auto-fit.",
+  "summary": "Jump to text boxes that still spill past their edges after auto-fit.",
+  "base": "99f845c691382f9d6e38d224cd19b617ac49096d",
+  "version": 2,
+  "defaultOn": false,
+  "icon": "assets/icon.svg",
+  "promoTile": "assets/preview-1.webp",
+  "screenshots": ["assets/preview-1.webp", "assets/preview-2.webp"],
+  "author": "Steve Sewell",
+  "kind": "source",
+  "metadata": {
+    "intent": "Open Slide Sorter > Flag overflow. Choose a result to select the text box on its slide. The check uses the laid-out lines and the actual text frame after auto-fit. Support Previous and Next, and restore the original selection on Escape without changing the document."
+  }
+}

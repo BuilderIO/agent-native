@@ -1,34 +1,24 @@
 import { configureTracking } from "@agent-native/core/client/analytics";
 import { appPath } from "@agent-native/core/client/api-path";
-import {
-  createAgentNativeQueryClient,
-  getBrowserTabId,
-  useDbSync,
-} from "@agent-native/core/client/hooks";
+import { createAgentNativeQueryClient } from "@agent-native/core/client/create-query-client";
 import { getEmbedAuthToken } from "@agent-native/core/client/host";
 import {
   getLocaleInitScript,
   type LocaleCode,
   type LocaleMessages,
   type LocalizationPreference,
-  useT,
 } from "@agent-native/core/client/i18n";
-import { getThemeInitScript } from "@agent-native/core/client/ui";
+import { getThemeInitScript } from "@agent-native/core/client/theme";
 import { resolveLocaleFromRequest } from "@agent-native/core/server";
 import { AppProviders } from "@agent-native/toolkit/app/providers";
-import { useCommandMenuShortcut } from "@agent-native/toolkit/app/shared";
-import { CommandMenu } from "@agent-native/toolkit/app/shared";
-import { IconHierarchy2, IconSun, IconMoon } from "@tabler/icons-react";
-import { useQueryClient } from "@tanstack/react-query";
-import { useTheme } from "next-themes";
-import { useCallback, useEffect, useState } from "react";
+import { AppShellSkeleton } from "@agent-native/toolkit/app/shared";
+import { lazy, Suspense, useState } from "react";
 import {
   Links,
   Meta,
   Outlet,
   Scripts,
   ScrollRestoration,
-  useNavigate,
   useLoaderData,
   useLocation,
   useRouteLoaderData,
@@ -42,7 +32,6 @@ import { Toaster } from "sonner";
 
 import { AppToolkitProvider } from "@/components/ui/toolkit-provider";
 
-import changelog from "../CHANGELOG.md?raw";
 import {
   BUILDER_SIGNUP_EXPERIMENT_ID,
   BUILDER_SIGNUP_HOSTED_HOSTS,
@@ -152,53 +141,6 @@ export function Layout({ children }: { children: React.ReactNode }) {
   );
 }
 
-const TAB_ID = getBrowserTabId();
-
-function DbSyncSetup() {
-  const qc = useQueryClient();
-  useDbSync({
-    queryClient: qc,
-    queryKeys: [
-      "events",
-      "bookings",
-      "booking-links",
-      "availability",
-      "settings",
-      "google-status",
-      "env-status",
-      "integration-status",
-      "integration-data",
-      "zoom-status",
-      "apollo-status",
-      "apollo-person",
-      "available-slots",
-      "available-days",
-      "public-settings",
-      "public-availability",
-      "public-booking-link",
-    ],
-    ignoreSource: TAB_ID,
-  });
-  return null;
-}
-
-function ThemeToggleItem() {
-  const { resolvedTheme, setTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
-  const t = useT();
-  const isDark = mounted && resolvedTheme === "dark";
-  return (
-    <CommandMenu.Item
-      onSelect={() => setTheme(isDark ? "light" : "dark")}
-      keywords={["theme", "dark", "light", "mode"]}
-    >
-      {isDark ? <IconSun size={16} /> : <IconMoon size={16} />}
-      {t("root.toggleTheme")}
-    </CommandMenu.Item>
-  );
-}
-
 function isPublicBookingPath(pathname: string): boolean {
   const p = pathname.replace(/\/+$/, "") || "/";
   return (
@@ -215,56 +157,11 @@ function isAgentNativeDesktop(): boolean {
   );
 }
 
-function PrivateAppContent() {
-  const [cmdkOpen, setCmdkOpen] = useState(false);
-  const navigate = useNavigate();
-  const location = useLocation();
-  const t = useT();
-  useCommandMenuShortcut(useCallback(() => setCmdkOpen(true), []));
-  return (
-    <>
-      <DbSyncSetup />
-      <CommandMenu
-        open={cmdkOpen}
-        onOpenChange={setCmdkOpen}
-        changelog={changelog}
-        changelogKey="calendar"
-      >
-        <CommandMenu.Group heading={t("root.commandActions")}>
-          {location.pathname === "/home" ? (
-            <CommandMenu.Item onSelect={() => navigate("/booking-links")}>
-              {t("navigation.bookingLinks")}
-            </CommandMenu.Item>
-          ) : null}
-          {location.pathname.startsWith("/booking-links") ||
-          location.pathname.startsWith("/settings") ? (
-            <CommandMenu.Item onSelect={() => navigate("/home")}>
-              {t("navigation.calendar")}
-            </CommandMenu.Item>
-          ) : null}
-          <CommandMenu.Item
-            onSelect={() => navigate("/settings/agent")}
-            keywords={[
-              "agent",
-              "context",
-              "files",
-              "connections",
-              "jobs",
-              "access",
-            ]}
-          >
-            <IconHierarchy2 size={16} />
-            {t("settings.openAgentSettings")}
-          </CommandMenu.Item>
-        </CommandMenu.Group>
-        <CommandMenu.Group heading={t("root.commandAppearance")}>
-          <ThemeToggleItem />
-        </CommandMenu.Group>
-      </CommandMenu>
-      <Outlet />
-    </>
-  );
-}
+const LazyPrivateAppContent = lazy(() =>
+  import("./PrivateAppContent.js").then((module) => ({
+    default: module.PrivateAppContent,
+  })),
+);
 
 /**
  * Bypass requires an actual embed credential, not just the `embedded=1`
@@ -314,7 +211,13 @@ export default function Root() {
           persistPreference: !isPublicPath,
         }}
       >
-        <PrivateAppContent />
+        {isPublicPath ? (
+          <Outlet />
+        ) : (
+          <Suspense fallback={<AppShellSkeleton layout="calendar" />}>
+            <LazyPrivateAppContent />
+          </Suspense>
+        )}
       </AppProviders>
     </AppToolkitProvider>
   );

@@ -43,7 +43,7 @@ function errorMessage(error: unknown): string {
 
 type FrameRecording = Pick<
   PublicAgentRecording,
-  "id" | "ownerEmail" | "storageMode" | "videoUrl" | "editsJson"
+  "id" | "ownerEmail" | "orgId" | "storageMode" | "videoUrl" | "editsJson"
 >;
 
 /**
@@ -186,6 +186,8 @@ async function readStoredFrame(
     const response = await fetchRecordingMediaResponse(row.storageUrl, {
       recordingId: recording.id,
       storageMode: recording.storageMode,
+      ownerEmail: recording.ownerEmail,
+      orgId: recording.orgId,
     });
     const bytes = new Uint8Array(await response.arrayBuffer());
     if (bytes.byteLength === 0) {
@@ -387,6 +389,7 @@ export async function recommendedAgentFrames(
   const { agentSegments } = await loadAgentTranscript(
     recording.id,
     sourceDurationMs,
+    recording.editsJson,
   );
   const seen = new Set<number>();
   const frames: AgentFrameSuggestion[] = [];

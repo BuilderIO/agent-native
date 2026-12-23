@@ -49,12 +49,7 @@ import {
   syncLocalControlResources,
   type LocalControlResourceFiles,
 } from "@/lib/local-control-resources";
-import {
-  connectTemporaryLocalFolder,
-  rememberLiveLocalFolderSource,
-  requestLiveLocalFolderActivation,
-  syncLiveLocalFolder,
-} from "@/lib/local-folder-live-sync";
+import { rememberLiveLocalFolderSource } from "@/lib/local-folder-live-sync";
 import {
   hasInterruptedNativeFolderPickerAttempt,
   isUserCancelledFolderPickerError,
@@ -62,10 +57,16 @@ import {
 } from "@/lib/local-folder-picker-safety";
 import { isUnsafeNativeFolderPickerHost } from "@/lib/local-folder-picker-support";
 import {
+  isLocalMarkdownPath,
+  LOCAL_FOLDER_IGNORED_DIRECTORIES,
+  readLocalFolderMarkdown,
+} from "@/lib/local-folder-read";
+import {
   localFolderSyncTreeTargets,
   refreshFilesAfterLocalFolderDisconnect,
 } from "@/lib/local-folder-sync-refresh";
 import { cn } from "@/lib/utils";
+import { WORKING_COPY_ROUTE, openWorkingCopyPage } from "@/lib/working-copies";
 
 type PermissionState = "granted" | "denied" | "prompt";
 type LocalWritable = {
@@ -183,14 +184,6 @@ type BusyState =
   | `push:${string}`
   | `remove:${string}`;
 
-const IGNORED_DIRECTORIES = new Set([
-  ".git",
-  ".next",
-  ".turbo",
-  "build",
-  "dist",
-  "node_modules",
-]);
 const LOCAL_FILES_DB_NAME = "content-local-files";
 const LOCAL_FILES_DB_VERSION = 1;
 const LOCAL_FILES_STORE_NAME = "handles";
@@ -522,10 +515,6 @@ async function persistSourceDirectories(directories: SelectedDirectory[]) {
   }
 }
 
-function isMarkdownPath(path: string) {
-  return /\.(md|mdx)$/i.test(path);
-}
-
 async function ensureReadWritePermission(handle: LocalDirectoryHandle) {
   const descriptor = { mode: "readwrite" as const };
   if ((await handle.queryPermission?.(descriptor)) === "granted") return true;
@@ -580,42 +569,6 @@ async function chooseDirectory(
   };
 }
 
-async function sourceReadRoot(handle: LocalDirectoryHandle): Promise<{
-  handle: LocalDirectoryHandle;
-  prefix: string;
-}> {
-  if (handle.name === CONTENT_SOURCE_ROOT) {
-    return { handle, prefix: `${CONTENT_SOURCE_ROOT}/` };
-  }
-  try {
-    const contentHandle = await handle.getDirectoryHandle(CONTENT_SOURCE_ROOT);
-    return { handle: contentHandle, prefix: `${CONTENT_SOURCE_ROOT}/` };
-  } catch {
-    return { handle, prefix: "" };
-  }
-}
-
-async function collectMarkdownFiles(
-  handle: LocalDirectoryHandle,
-  prefix = "",
-): Promise<Record<string, string>> {
-  const files: Record<string, string> = {};
-  for await (const entry of handle.values()) {
-    const path = `${prefix}${entry.name}`;
-    if (entry.kind === "directory") {
-      if (IGNORED_DIRECTORIES.has(entry.name)) continue;
-      Object.assign(files, await collectMarkdownFiles(entry, `${path}/`));
-      continue;
-    }
-
-    if (!isMarkdownPath(path)) continue;
-    const file = await entry.getFile();
-    if (file.size > 2 * 1024 * 1024) continue;
-    files[path] = await file.text();
-  }
-  return files;
-}
-
 async function writeFile(
   root: LocalDirectoryHandle,
   filePath: string,
@@ -660,12 +613,12 @@ async function removeStaleMarkdownFiles(
   for await (const entry of handle.values()) {
     const path = `${prefix}${entry.name}`;
     if (entry.kind === "directory") {
-      if (IGNORED_DIRECTORIES.has(entry.name)) continue;
+      if (LOCAL_FOLDER_IGNORED_DIRECTORIES.has(entry.name)) continue;
       await removeStaleMarkdownFiles(entry, `${path}/`, expectedPaths);
       continue;
     }
 
-    if (isMarkdownPath(path) && !expectedPaths.has(path)) {
+    if (isLocalMarkdownPath(path) && !expectedPaths.has(path)) {
       await handle.removeEntry(entry.name);
     }
   }
@@ -679,6 +632,7 @@ async function readSourceFilesFromDirectory(
 ): Promise<{
   directory: SelectedDirectory;
   files: Record<string, string>;
+  skippedPaths: string[];
   controlResources?: LocalControlResourceFiles;
 }> {
   if (directory.kind === "desktop") {
@@ -691,6 +645,7 @@ async function readSourceFilesFromDirectory(
     return {
       directory: desktopDirectoryFromFolder(result.folder),
       files: result.sources ?? {},
+      skippedPaths: result.skipped ?? [],
       controlResources: includeControlResources
         ? result.controlResources
         : undefined,
@@ -701,10 +656,9 @@ async function readSourceFilesFromDirectory(
   if (!(await ensureReadWritePermission(handle))) {
     throw new Error("Folder permission was not granted.");
   }
-  const root = await sourceReadRoot(handle);
   return {
     directory,
-    files: await collectMarkdownFiles(root.handle, root.prefix),
+    ...(await readLocalFolderMarkdown(handle)),
     controlResources: includeControlResources
       ? await collectLocalControlResourceFiles(handle)
       : undefined,
@@ -772,7 +726,6 @@ export default function LocalFilesRoute() {
   const [restoringDirectory, setRestoringDirectory] = useState(false);
   const supported = useMemo(supportsLocalFolderSync, []);
   const manifestBootstrapRef = useRef<string | null>(null);
-  const workingCopyBootstrapRef = useRef<string | null>(null);
   const documentSourceDirectories = useMemo(
     () =>
       directories.length === 0
@@ -860,56 +813,9 @@ export default function LocalFilesRoute() {
 
   useEffect(() => {
     if (!workingCopyId) return;
-    if (workingCopyBootstrapRef.current === workingCopyId) return;
-    workingCopyBootstrapRef.current = workingCopyId;
-    const desktopFiles = getDesktopContentFiles();
-    if (!desktopFiles) return;
-    setBusy("choose");
-    void desktopFiles
-      .getFolder({ folderId: workingCopyId })
-      .then(async (folderResult) => {
-        if (!folderResult.ok || folderResult.folder.kind !== "temporary") {
-          throw new Error(
-            folderResult.ok
-              ? t("localFiles.chooseAnotherFolder")
-              : folderResult.error,
-          );
-        }
-        const sourceId = await connectTemporaryLocalFolder(folderResult.folder);
-        if (!sourceId) throw new Error(t("localFiles.chooseAnotherFolder"));
-        const outcome = await syncLiveLocalFolder(workingCopyId);
-        if (!outcome.synced) {
-          throw new Error(t("localFiles.chooseAnotherFolder"));
-        }
-        const result = outcome.result as ImportContentSourceResult;
-        const firstDocument = [
-          ...result.created,
-          ...result.updated,
-          ...result.unchanged,
-        ][0];
-        if (!firstDocument)
-          throw new Error(t("localFiles.chooseAnotherFolder"));
-        requestLiveLocalFolderActivation(workingCopyId);
-        await Promise.all([
-          queryClient.invalidateQueries({
-            queryKey: ["action", "list-documents"],
-          }),
-          queryClient.invalidateQueries({
-            queryKey: ["action", "get-content-database"],
-          }),
-        ]);
-        void navigate(`/page/${firstDocument.id}`, { replace: true });
-      })
-      .catch((err) => {
-        workingCopyBootstrapRef.current = null;
-        setStatus({
-          kind: "error",
-          title: t("localFiles.pullFailed"),
-          detail: err instanceof Error ? err.message : t("localFiles.tryAgain"),
-        });
-      })
-      .finally(() => setBusy(null));
-  }, [navigate, queryClient, t, workingCopyId]);
+    openWorkingCopyPage(workingCopyId, null);
+    void navigate(WORKING_COPY_ROUTE, { replace: true });
+  }, [navigate, workingCopyId]);
 
   useEffect(() => {
     if (!supported) return;
@@ -924,13 +830,15 @@ export default function LocalFilesRoute() {
           result.folders && result.folders.length > 0
             ? result.folders
             : [result.folder]
-        ).reduce<SelectedDirectory[]>(
-          (items, folder) => [
-            ...items,
-            desktopDirectoryFromFolder(folder, items),
-          ],
-          [],
-        );
+        )
+          .filter((folder) => folder.kind !== "temporary")
+          .reduce<SelectedDirectory[]>(
+            (items, folder) => [
+              ...items,
+              desktopDirectoryFromFolder(folder, items),
+            ],
+            [],
+          );
         setDirectories(restoredDirectories);
         setStatus({
           kind: "success",
@@ -1039,6 +947,7 @@ export default function LocalFilesRoute() {
     const {
       directory: refreshedDirectory,
       files,
+      skippedPaths,
       controlResources,
     } = await readSourceFilesFromDirectory(selected, {
       includeControlResources,
@@ -1106,6 +1015,7 @@ export default function LocalFilesRoute() {
       {
         sourceId: connection.sourceId,
         files,
+        skippedPaths,
         dryRun,
       } as never,
     );
@@ -1247,7 +1157,10 @@ export default function LocalFilesRoute() {
       } else {
         const current = await readSourceFilesFromDirectory(directory);
         const files = mergeContentSourceFiles(current.files, bundle.files);
-        const expectedPaths = new Set(Object.keys(files));
+        const expectedPaths = new Set([
+          ...Object.keys(files),
+          ...current.skippedPaths,
+        ]);
         await Promise.all(
           Object.entries(files).map(([path, content]) =>
             writeFile(directory.handle, path, content),

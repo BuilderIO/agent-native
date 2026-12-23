@@ -11,6 +11,7 @@ export default defineAction({
   description:
     "Provision and reconcile the signed-in user's personal and organization Content spaces.",
   schema: z.object({}),
+  mcpTool: false,
   run: async () => {
     const userEmail = getRequestUserEmail();
     if (!userEmail) throw new Error("no authenticated user");

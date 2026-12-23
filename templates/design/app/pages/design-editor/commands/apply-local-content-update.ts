@@ -1,7 +1,7 @@
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import { sourceContentHash } from "@shared/source-workspace";
 import type { QueryClient } from "@tanstack/react-query";
 import type { Dispatch, RefObject, SetStateAction } from "react";
-import { toast } from "sonner";
 import * as Y from "yjs";
 
 import { trace } from "@/components/design/design-trace";
@@ -161,7 +161,9 @@ export function runApplyLocalContentUpdate(
   )
     return { status: "refused" };
   if (isShaderWriteInFlight(activeFile.id) && !options.shaderWriteCompletion) {
-    toast.error(t("designEditor.toasts.saveConflict"), {
+    toast.add({
+      type: "error",
+      title: t("designEditor.toasts.saveConflict"),
       id: `design-source-shader-conflict:${activeFile.id}`,
     });
     return { status: "refused" };
@@ -181,7 +183,9 @@ export function runApplyLocalContentUpdate(
       fileType: activeFile.fileType,
     });
   } catch (error) {
-    toast.error(designSaveErrorMessage(error) ?? t("common.genericError"), {
+    toast.add({
+      type: "error",
+      title: designSaveErrorMessage(error) ?? t("common.genericError"),
       id: `design-source-integrity:${activeFile.id}`,
     });
     return { status: "refused" };

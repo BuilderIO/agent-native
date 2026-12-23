@@ -990,7 +990,7 @@ describe("reversible-write policy over MCP", () => {
     runs = 0;
   });
 
-  it("runs without approval at the default setting (no-approvals unset) and when no-approvals is on", async () => {
+  it("runs without approval at the default setting, when no-approvals is on, and after no-approvals is turned off again", async () => {
     getSettingMock.mockResolvedValue(null);
     const defaultResult = await rpc(await seed(), {
       name: "save-draft",
@@ -1007,10 +1007,20 @@ describe("reversible-write policy over MCP", () => {
     });
     expect(seen(onResult)).toEqual({ granted: true, interactive: true });
     expect(runs).toBe(2);
+
+    getSettingMock.mockResolvedValue({ enabled: false });
+    const offAgainResult = await rpc(await seed(), {
+      name: "save-draft",
+      actions: reversibleActions,
+    });
+    expect(seen(offAgainResult)).toEqual({ granted: true, interactive: true });
+    expect(runs).toBe(3);
   });
 
-  it("asks inline in an MCP form when approvals are explicitly on, and never emits a review-page link", async () => {
-    getSettingMock.mockResolvedValue({ enabled: false });
+  it("asks inline in an MCP form when ask-before-reversible-writes is on, and never emits a review-page link", async () => {
+    getSettingMock.mockImplementation(async (key: string) =>
+      key.endsWith(":ask-before-reversible-writes") ? { enabled: true } : null,
+    );
 
     const noFormResult = await rpc(await seed(), {
       name: "save-draft",

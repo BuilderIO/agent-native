@@ -23,6 +23,15 @@ const insertA2AContinuationMock = vi.hoisted(() => vi.fn());
 const getA2AContinuationsMock = vi.hoisted(() => vi.fn());
 const dispatchA2AContinuationMock = vi.hoisted(() => vi.fn());
 const bumpRunProgressMock = vi.hoisted(() => vi.fn(async () => {}));
+const insertRunEventsMock = vi.hoisted(() =>
+  vi.fn(
+    async (
+      _runId: string,
+      _events: unknown[],
+      _options?: { bumpProgress?: boolean },
+    ) => {},
+  ),
+);
 const integrationRequestContextMock = vi.hoisted(() => vi.fn());
 const getOrgDomainMock = vi.hoisted(() => vi.fn(async () => "builder.io"));
 const getOrgA2ASecretMock = vi.hoisted(() => vi.fn(async () => "org-secret"));
@@ -107,7 +116,7 @@ vi.mock("../agent/run-store.js", async (importOriginal) => ({
   ...(await importOriginal<typeof import("../agent/run-store.js")>()),
   insertRun: vi.fn(() => Promise.resolve()),
   insertRunEvent: vi.fn(() => Promise.resolve()),
-  insertRunEvents: vi.fn(() => Promise.resolve()),
+  insertRunEvents: insertRunEventsMock,
   updateRunStatus: vi.fn(() => Promise.resolve()),
   updateRunStatusIfRunning: vi.fn(() => Promise.resolve(true)),
   getRunStatus: vi.fn(() => Promise.resolve("running")),
@@ -116,7 +125,9 @@ vi.mock("../agent/run-store.js", async (importOriginal) => ({
   ),
   markRunAborted: vi.fn(() => Promise.resolve()),
   isRunAborted: vi.fn(() => Promise.resolve(false)),
-  getRunAbortState: vi.fn(() => Promise.resolve({ aborted: false })),
+  getRunAbortState: vi.fn(() =>
+    Promise.resolve({ aborted: false, status: "running" }),
+  ),
   getRunEventsSince: vi.fn(() => Promise.resolve([])),
   getRunById: vi.fn(() => Promise.resolve(null)),
   getRunByThread: vi.fn(() => Promise.resolve(null)),
@@ -365,6 +376,53 @@ describe("call-agent action", () => {
       errorCode: "a2a_auth_rejected",
       message: expect.stringContaining("HTTP 401"),
     });
+  });
+
+  it("says a refused shared integration account can't reach it, without reconnect advice", async () => {
+    integrationRequestContextMock.mockReturnValue({
+      ...slackIntegrationContext,
+      principalType: "service",
+    });
+    callAgentMock.mockRejectedValueOnce(
+      new RemoteAgentCredentialRejectedError({ status: 403 }),
+    );
+    const { run } = await import("./call-agent.js");
+
+    const failure = await run({
+      agent: "slides",
+      message: "summarize this page",
+    }).catch((error: unknown) => error);
+
+    expect(failure).toMatchObject({
+      errorCode: "a2a_auth_rejected",
+      message: expect.stringContaining("HTTP 403"),
+    });
+    const message = failure instanceof Error ? failure.message : "";
+    expect(message).toContain("shared integration account");
+    expect(message).toContain("can't reach this in Slides from here");
+    expect(message).toContain("Don't ask them to reconnect anything.");
+    expect(message).not.toContain("A2A authentication configuration");
+  });
+
+  it("keeps the peer auth diagnosis when the caller acts as the person", async () => {
+    integrationRequestContextMock.mockReturnValue({
+      ...slackIntegrationContext,
+      principalType: "user",
+    });
+    callAgentMock.mockRejectedValueOnce(
+      new RemoteAgentCredentialRejectedError({ status: 403 }),
+    );
+    const { run } = await import("./call-agent.js");
+
+    const failure = await run({
+      agent: "slides",
+      message: "summarize this page",
+    }).catch((error: unknown) => error);
+
+    expect(failure).toMatchObject({ errorCode: "a2a_auth_rejected" });
+    const message = failure instanceof Error ? failure.message : "";
+    expect(message).toContain("A2A authentication configuration");
+    expect(message).not.toContain("shared integration account");
   });
 
   it("explains a missing workspace domain when it causes peer auth rejection", async () => {
@@ -2182,19 +2240,29 @@ describe("call-agent action", () => {
         );
         managedRun.subscribers.add(() => {});
 
+        const progressWritten = () =>
+          bumpRunProgressMock.mock.calls.length > 0 ||
+          insertRunEventsMock.mock.calls.some(
+            ([, , options]) => options?.bumpProgress === true,
+          );
+        const clearProgressWrites = () => {
+          bumpRunProgressMock.mockClear();
+          insertRunEventsMock.mockClear();
+        };
+
         while (!onUpdate) await vi.advanceTimersByTimeAsync(1);
-        bumpRunProgressMock.mockClear();
+        clearProgressWrites();
 
         await vi.advanceTimersByTimeAsync(30_000);
         onUpdate!({ id: "remote-task", status: { state: "working" } });
         await vi.advanceTimersByTimeAsync(1);
-        expect(bumpRunProgressMock).toHaveBeenCalled();
-        bumpRunProgressMock.mockClear();
+        expect(progressWritten()).toBe(true);
+        clearProgressWrites();
 
         await vi.advanceTimersByTimeAsync(30_000);
         onUpdate!({ id: "remote-task", status: { state: "working" } });
         await vi.advanceTimersByTimeAsync(2_000);
-        expect(bumpRunProgressMock).toHaveBeenCalled();
+        expect(progressWritten()).toBe(true);
 
         resolveCall!("final");
         await vi.advanceTimersByTimeAsync(2_000);

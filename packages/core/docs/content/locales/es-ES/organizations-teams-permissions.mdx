@@ -7,6 +7,28 @@ description: Administra el contexto de organización, los roles de equipo y apli
 
 La organización define la membresía del equipo y el límite del tenant. El espacio de trabajo agrupa aplicaciones y configuración de despliegue, pero no reemplaza a la organización. El servidor debe comprobar los permisos. Ocultar un botón no es control de acceso.
 
+## Consultar el dominio de la organización {#get-org-domain}
+
+`getOrgDomain(orgId)` lee el dominio de correo permitido de una organización. Recibe un ID de organización como cadena y devuelve `Promise<string | null>`.
+
+```ts
+import { getOrgDomain } from "@agent-native/core/org";
+
+const domain = await getOrgDomain("org_123");
+```
+
+En una operación ya autorizada que usa el contexto de una acción, trata la ausencia de una organización activa antes de consultar su dominio:
+
+```ts
+import { getOrgDomain } from "@agent-native/core/org";
+
+async function getActiveOrgDomain(ctx: { orgId?: string | null }) {
+  return ctx.orgId ? await getOrgDomain(ctx.orgId) : null;
+}
+```
+
+El resultado es `null` si la organización no existe o si `allowed_domain` está vacío. Un dominio no vacío se devuelve sin cambios. Un fallo de base de datos rechaza la promesa. Esta consulta no comprueba la autenticación, la pertenencia ni los roles. El resultado no demuestra autorización. Quien llama debe autorizar por separado.
+
 ## Tres ámbitos de roles
 
 - Los roles `owner`, `admin` y `member` de la organización controlan la administración del equipo. Los propietarios y administradores gestionan la unión automática por dominio de correo; solo el propietario gestiona el secreto A2A compartido entre apps.
@@ -52,3 +74,7 @@ Las organizaciones pueden tener grupos reutilizables formados por sus miembros a
 Un grupo es una lista de acceso, no un equipo secundario. No tiene roles propios de organización o aplicación, un límite de datos separado ni configuración, instrucciones, contexto, habilidades, memoria o una vista de trabajo propia del equipo. Al compartir un recurso con un grupo, todos sus miembros actuales reciben el mismo rol para ese recurso. El acceso sigue requiriendo que la persona pertenezca a la organización del recurso.
 
 Consulta [Compartir y privacidad → Concesiones a grupos](/docs/sharing#group-grants) y [Conexiones del espacio de trabajo](/docs/workspace-connections) para más detalles.
+
+### Quién puede invitar a miembros
+
+De forma predeterminada solo los propietarios y administradores pueden invitar. Una app lo activa desde código de servidor, nunca desde una solicitud: `defineAppConfig({ access: { memberInvitations: "org-setting" } })`. `"members"` permite invitar a todos los miembros; `"org-setting"` permite invitar a los miembros hasta que un propietario o administrador active «solo los administradores pueden invitar» para la organización (`PUT /_agent-native/org/invitation-policy` con `{ "onlyAdminsCanInvite": true }`). La ruta de invitaciones, las invitaciones por lotes y la acción `invite-organization-member` usan esta misma política, siguen exigiendo ser miembro real de la organización activa y mantienen las invitaciones de administrador solo para el propietario. La respuesta de la organización incluye `canInviteMembers`, que `useOrgRole()` devuelve para que la interfaz coincida con el servidor. La invitación de un miembro sigue siendo una membresía simple: solo los propietarios y administradores pueden adjuntar roles de app.

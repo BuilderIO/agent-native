@@ -24,11 +24,12 @@ const trackHtmlExportFailures = withDesignExportFailureTracking<{ id: string }>(
 export default defineAction({
   description:
     "Export a design project as a standalone HTML file with Tailwind CSS and Alpine.js included via CDN. " +
-    "Bundles all HTML, CSS, and JSX files into a single self-contained page. " +
+    "Bundles HTML, CSS, and default-exported React JSX components into a single page. Components can import React and its JSX runtime. " +
     "Returns the HTML string and suggested filename.",
   schema: z.object({
     id: z.string().describe("Design ID to export"),
   }),
+  mcpTool: "search",
   run: trackHtmlExportFailures(async ({ id }, ctx, facts) => {
     const access = await resolveAccess("design", id);
     if (!access) throw new Error(`Design not found: ${id}`);
@@ -41,9 +42,15 @@ export default defineAction({
     const exportFiles = files.filter((file) => !isBoardFile(file.filename));
     facts.fileCount = exportFiles.length;
 
+    const hasJsx = exportFiles.some((file) => file.fileType === "jsx");
+    const filesForHtml = hasJsx
+      ? (
+          await import("../server/lib/standalone-jsx-export.js")
+        ).prepareStandaloneJsxFiles(exportFiles)
+      : exportFiles;
     const html = buildStandaloneHtml({
       title: row.title,
-      files: exportFiles,
+      files: filesForHtml,
       screenLayout: "stacked",
       tweakCssVars: savedTweakCssVars(row.data),
     });

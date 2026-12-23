@@ -7,6 +7,28 @@ description: संगठन संदर्भ, टीम और ऐप भू�
 
 संगठन team membership और tenant boundary तय करता है। Workspace apps और deployment config को समूहित करता है, लेकिन संगठन का विकल्प नहीं है। Server को permissions जाँचनी चाहिए। UI में button छिपाना authorization नहीं है।
 
+## संगठन का डोमेन देखना {#get-org-domain}
+
+`getOrgDomain(orgId)` संगठन का अनुमत ईमेल डोमेन पढ़ता है। यह संगठन ID को स्ट्रिंग के रूप में लेता है और `Promise<string | null>` लौटाता है।
+
+```ts
+import { getOrgDomain } from "@agent-native/core/org";
+
+const domain = await getOrgDomain("org_123");
+```
+
+किसी पहले से अधिकृत ऑपरेशन में action के context का उपयोग करते समय, डोमेन देखने से पहले सक्रिय संगठन के न होने को संभालें:
+
+```ts
+import { getOrgDomain } from "@agent-native/core/org";
+
+async function getActiveOrgDomain(ctx: { orgId?: string | null }) {
+  return ctx.orgId ? await getOrgDomain(ctx.orgId) : null;
+}
+```
+
+यदि संगठन मौजूद नहीं है या `allowed_domain` खाली है, तो परिणाम `null` होता है। गैर-रिक्त डोमेन बिना बदलाव के लौटता है। डेटाबेस विफलता पर promise reject होता है। यह जाँच authentication, सदस्यता या roles की जाँच नहीं करती। परिणाम authorization का प्रमाण नहीं है। कॉलर को अलग से authorization करना होगा।
+
 ## भूमिकाओं के तीन दायरे
 
 - संगठन के `owner`, `admin` और `member` roles टीम प्रबंधन नियंत्रित करते हैं। मालिक और एडमिन ईमेल डोमेन से अपने-आप जुड़ना मैनेज करते हैं; ऐप्स के बीच साझा A2A secret सिर्फ़ मालिक मैनेज करता है।
@@ -52,3 +74,7 @@ Forms मौजूदा बिना भूमिका असाइन कि�
 समूह एक एक्सेस सूची है, अलग टीम नहीं। उसके अपने संगठन या ऐप रोल, अलग डेटा सीमा, या टीम-विशिष्ट सेटिंग, निर्देश, संदर्भ, कौशल, मेमोरी या काम देखने की जगह नहीं होती। समूह के साथ साझा किए गए संसाधन का वही रोल उसके सभी मौजूदा सदस्यों पर लागू होता है। पहुँच के लिए व्यक्ति का उस संसाधन के संगठन का सदस्य होना अब भी ज़रूरी है।
 
 विवरण के लिए [Sharing & Privacy → Group grants](/docs/sharing#group-grants) और [Workspace Connections](/docs/workspace-connections) देखें.
+
+### सदस्यों को कौन आमंत्रित कर सकता है
+
+डिफ़ॉल्ट रूप से केवल स्वामी और एडमिन आमंत्रित कर सकते हैं। ऐप इसे अनुरोध से नहीं, सर्वर कोड से चुनता है: `defineAppConfig({ access: { memberInvitations: "org-setting" } })`। `"members"` हर सदस्य को आमंत्रित करने देता है; `"org-setting"` सदस्यों को तब तक आमंत्रित करने देता है जब तक कोई स्वामी या एडमिन संगठन के लिए "केवल एडमिन आमंत्रित कर सकते हैं" चालू नहीं कर देता (`PUT /_agent-native/org/invitation-policy` बॉडी `{ "onlyAdminsCanInvite": true }`)। आमंत्रण रूट, बैच आमंत्रण और `invite-organization-member` एक्शन सभी इसी एक नीति का उपयोग करते हैं, सक्रिय संगठन की वास्तविक सदस्यता अब भी आवश्यक है, और एडमिन आमंत्रण केवल स्वामी तक सीमित रहते हैं। संगठन प्रतिक्रिया में हल किया हुआ `canInviteMembers` होता है, जिसे `useOrgRole()` लौटाता है ताकि UI सर्वर से मेल खाए। किसी सदस्य का आमंत्रण सामान्य सदस्यता ही रहता है: केवल स्वामी और एडमिन ऐप भूमिकाएँ जोड़ सकते हैं।

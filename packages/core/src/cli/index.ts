@@ -25,7 +25,11 @@ import {
   reportAtExit,
   startDevReadyReport,
 } from "./activation-telemetry.js";
-import { buildStepFailureReport } from "./build-failure-report.js";
+import {
+  appendOutputTail,
+  buildStepFailureReport,
+  settleBuildStep,
+} from "./build-failure-report.js";
 import { resolveDeployPostBuildInvocation } from "./deploy-build.js";
 import {
   cliSpawnOptions,
@@ -42,6 +46,7 @@ import {
   setCliSentryVersion,
 } from "./sentry-telemetry.js";
 import {
+  classifyCliImportError,
   shouldTrackCliRun,
   telemetryCommandName,
 } from "./telemetry-routing.js";
@@ -191,6 +196,7 @@ process.on("unhandledRejection", (reason: any) => {
 
 function handleScaffoldImportError(err: any): void {
   const msg = err?.message ?? String(err);
+  const classification = classifyCliImportError(err);
   const looksLikeCorruptCache =
     err?.code === "ERR_MODULE_NOT_FOUND" ||
     err?.code === "MODULE_NOT_FOUND" ||
@@ -198,17 +204,19 @@ function handleScaffoldImportError(err: any): void {
     /Cannot find module|tarball|integrity|EINTEGRITY|corrupt|truncated/i.test(
       msg,
     );
-  if (looksLikeCorruptCache) {
+  if (classification.kind === "run-store") {
+    console.error(`\n  ${msg}\n`);
+  } else if (looksLikeCorruptCache) {
     console.error(
       `\n  Failed to load the scaffolder. This usually means an earlier\n  \`npx\` run was interrupted and left a corrupt cache.\n\n  Clear the npx cache and try again:\n    rm -rf ~/.npm/_npx\n    npx @agent-native/core@latest create\n\n  Original error: ${msg}\n`,
     );
   } else {
     console.error(`\n  Failed to load the scaffolder: ${msg}\n`);
   }
-  trackCli("cli.scaffold.import_error", { error: err });
+  trackCli(classification.event, { error: err });
   captureCliException(err, {
     handled: false,
-    tags: { source: "scaffold-import" },
+    tags: { source: classification.source },
   });
   reportToSentryAndExit(1, err);
 }
@@ -448,6 +456,14 @@ function inferFirstPartyTemplate(cwd: string): string | undefined {
 
 // What `build` was doing when it ended, for its finished event.
 let buildStep = "doctor";
+let buildStdoutClosed = false;
+
+function tolerateClosedBuildStdout(): void {
+  process.stdout.on("error", (err: NodeJS.ErrnoException) => {
+    if (err.code !== "EPIPE") throw err;
+    buildStdoutClosed = true;
+  });
+}
 
 function runBuildStep(
   cmd: string,
@@ -461,51 +477,54 @@ function runBuildStep(
       env: opts.env ?? process.env,
     });
 
+    const output = { stdout: "", stderr: "" };
     child.stdout?.on("data", (chunk: Buffer) => {
-      process.stdout.write(chunk);
+      output.stdout = appendOutputTail(output.stdout, chunk);
+      if (!buildStdoutClosed) process.stdout.write(chunk);
     });
     child.stderr?.on("data", (chunk: Buffer) => {
+      output.stderr = appendOutputTail(output.stderr, chunk);
       process.stderr.write(chunk);
     });
 
-    child.on("error", (err) => {
-      const template = inferFirstPartyTemplate(process.cwd());
-      const tags = {
-        source: "build-step",
-        buildStep: opts.label,
-        ...(template ? { template } : {}),
-      };
-      captureCliException(err, {
-        handled: false,
-        tags,
-        extra: { stage: "spawn" },
-      });
-      reportToSentryAndExit(1, err, { tags, extra: { stage: "spawn" } });
-    });
-
-    child.on("exit", (code, signal) => {
-      const exitCode = code ?? (signal ? 1 : 0);
-      if (exitCode === 0) {
-        resolve();
-        return;
-      }
-      const report = buildStepFailureReport({
-        label: opts.label,
-        exitCode,
-        signal: signal ?? null,
-        template: inferFirstPartyTemplate(process.cwd()),
-      });
-      const err = report.error;
-      captureCliException(err, {
-        handled: false,
-        tags: report.tags,
-        extra: report.extra,
-      });
-      reportToSentryAndExit(exitCode, err, {
-        fingerprint: report.fingerprint,
-        tags: report.tags,
-        extra: report.extra,
-      });
+    settleBuildStep(child, {
+      onError: (err) => {
+        const template = inferFirstPartyTemplate(process.cwd());
+        const tags = {
+          source: "build-step",
+          buildStep: opts.label,
+          ...(template ? { template } : {}),
+        };
+        captureCliException(err, {
+          handled: false,
+          tags,
+          extra: { stage: "spawn" },
+        });
+        reportToSentryAndExit(1, err, { tags, extra: { stage: "spawn" } });
+      },
+      onSuccess: resolve,
+      onFailure: (exitCode, signal, outputDrainTimedOut) => {
+        const template = inferFirstPartyTemplate(process.cwd());
+        const report = buildStepFailureReport({
+          label: opts.label,
+          exitCode,
+          signal,
+          outputDrainTimedOut,
+          ...(template ? { template } : {}),
+          output,
+        });
+        const err = report.error;
+        captureCliException(err, {
+          handled: false,
+          tags: report.tags,
+          extra: report.extra,
+        });
+        reportToSentryAndExit(exitCode, err, {
+          fingerprint: report.fingerprint,
+          tags: report.tags,
+          extra: report.extra,
+        });
+      },
     });
   });
 }
@@ -593,6 +612,7 @@ switch (command) {
         }),
       );
     }
+    tolerateClosedBuildStdout();
     (async () => {
       try {
         const { runDoctorBuildHook } = await import("./doctor.js");
@@ -1106,6 +1126,16 @@ switch (command) {
     break;
   }
 
+  case "builder-import": {
+    import("./builder-import.js")
+      .then((m) => m.runBuilderImport(args))
+      .catch((err) => {
+        console.error("Builder import failed:", err?.message ?? err);
+        process.exit(1);
+      });
+    break;
+  }
+
   case "amplify-stream": {
     import("./amplify-stream.js")
       .then((m) => m.runAmplifyStream(args))
@@ -1304,6 +1334,14 @@ Usage:
   agent-native netlify-deploy   Zip workspace functions deterministically and
                                 run 'netlify deploy', so unchanged functions
                                 are not re-uploaded
+  agent-native builder-import [dir]
+                                ZIP an app (git-ignored files and .env left
+                                out) and create a Builder project from it.
+                                Signs in to Builder in the browser, or uses
+                                BUILDER_PERSONAL_ACCESS_TOKEN with --space
+                                <id>. --as-is skips the port to the
+                                agent-native starter (no Publish); --dry-run
+                                lists what would be sent.
   agent-native amplify-stream   Build a Nitro streaming Lambda and connect it
                                 to an AWS Amplify branch
   agent-native setup-agents     Create symlinks for all agent tools

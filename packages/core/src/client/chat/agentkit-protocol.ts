@@ -1064,6 +1064,10 @@ function runtimePartToProtocolPart(
         : privateMessage || part.omitFromPersistedHistory === true
           ? undefined
           : part.approval?.approvalKey;
+      const approvalLabel =
+        privateMessage || part.omitFromPersistedHistory === true
+          ? undefined
+          : part.approval?.label;
       return {
         type: "data",
         mediaType: AGENT_TOOL_CALL_HISTORY_MEDIA_TYPE,
@@ -1074,6 +1078,7 @@ function runtimePartToProtocolPart(
           inputText: part.inputText,
           ...(approvalKey ? { approvalKey } : {}),
           ...(approvalKey && approvalAskId ? { approvalAskId } : {}),
+          ...(approvalKey && approvalLabel ? { approvalLabel } : {}),
         },
       } satisfies DataPart;
     }
@@ -1174,6 +1179,10 @@ function protocolPartToRuntimePart(
                   ...(typeof data.approvalAskId === "string" &&
                   data.approvalAskId.length > 0
                     ? { askId: data.approvalAskId }
+                    : {}),
+                  ...(typeof data.approvalLabel === "string" &&
+                  data.approvalLabel.length > 0
+                    ? { label: data.approvalLabel }
                     : {}),
                 },
               }
@@ -3034,6 +3043,7 @@ export function createAgentKitProtocolAdapter(
                   ? { allowPersistentApproval: false }
                   : {}),
                 ...(event.askId ? { approvalAskId: event.askId } : {}),
+                ...(event.actionQuestion ? { actionQuestion: true } : {}),
               },
             } satisfies AgentApprovalRequest,
           },

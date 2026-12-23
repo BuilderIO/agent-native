@@ -783,6 +783,7 @@ describe("a question added to a form's page", () => {
   it("brings in a column the collection has, after the question it names", async () => {
     const ids = await seedStudy();
     const made = await makePage(ids);
+    const columns = await columnsOf(ids);
     const added = await as(OWNER, () =>
       addQuestion.run({
         databaseId: ids.databaseId,
@@ -798,7 +799,7 @@ describe("a question added to a form's page", () => {
       (await pageOf(made.documentId)).content,
     ).map((block) => block.propertyId);
     expect(order).toEqual(["name", ids.notesId, ids.emailId, ids.armId]);
-    expect(await columnsOf(ids)).toHaveLength(5);
+    expect(await columnsOf(ids)).toHaveLength(columns.length);
     await expect(
       as(OWNER, () =>
         addQuestion.run({

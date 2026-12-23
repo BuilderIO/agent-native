@@ -2,16 +2,25 @@ import type { CollabUser } from "@agent-native/core/client/collab";
 import { actionErrorMessage } from "@agent-native/core/client/hooks";
 import { useFormatters, useT } from "@agent-native/core/client/i18n";
 import type { Document } from "@shared/api";
-import type {
-  DocumentHistoryCheckpoint,
-  DocumentHistoryCheckpointDetail,
-  DocumentHistoryGroup,
+import { builderBodyLineDiff } from "@shared/builder-body-diff";
+import {
+  DOCUMENT_VERSION_NAME_MAX_LENGTH,
+  DOCUMENT_VERSION_NAME_TAKEN,
+  type DocumentHistoryCheckpoint,
+  type DocumentHistoryCheckpointDetail,
+  type DocumentHistoryGroup,
+  type DocumentVersionComparison,
+  NAME_DOCUMENT_VERSION_OPERATION,
 } from "@shared/document-history";
 import { IMPORT_CONTENT_OPERATION } from "@shared/import/types";
 import {
   IconAlertCircle,
   IconArrowBackUp,
   IconArrowLeft,
+  IconBookmark,
+  IconBookmarkEdit,
+  IconBookmarkOff,
+  IconBookmarkPlus,
   IconChevronDown,
   IconChevronRight,
   IconFileDiff,
@@ -19,7 +28,7 @@ import {
   IconRefresh,
   IconRotate,
 } from "@tabler/icons-react";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
@@ -36,6 +45,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Separator } from "@/components/ui/separator";
 import {
@@ -47,15 +57,25 @@ import {
 } from "@/components/ui/sheet";
 import { Skeleton } from "@/components/ui/skeleton";
 import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
+import {
   useDocumentHistoryChanges,
   useDocumentHistoryCheckpoint,
   useDocumentHistoryCheckpoints,
   useDocumentHistoryPage,
+  type NamedDocumentVersion,
+  useDocumentVersionComparison,
+  useNameDocumentVersion,
+  useNamedDocumentVersions,
   useRestoreDocumentVersion,
   useUndoDocumentChange,
   type DocumentUndoResult,
 } from "@/hooks/use-document-versions";
 
+import { BodyLineDiffView } from "./BodyLineDiffView";
 import { setHistoryApplicationState } from "./history-application-state";
 import { historyChangeSpans } from "./history-change-diff";
 import { DiffValue } from "./RecoveryComparison";
@@ -72,6 +92,7 @@ interface VersionHistoryPanelProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   canRestore?: boolean;
+  canNameVersions?: boolean;
   restoreReady?: boolean;
   activeUsers?: CollabUser[];
   prepareRestore?: () => Promise<string>;
@@ -85,6 +106,15 @@ interface PendingRestore {
   checkpoint: DocumentHistoryCheckpointDetail;
   expectedUpdatedAt: string;
 }
+
+type SelectedVersion = Pick<
+  DocumentHistoryCheckpoint,
+  "id" | "title" | "createdAt" | "name"
+>;
+
+type DetailView = "preview" | "compare";
+
+type NamingTarget = "current" | "checkpoint";
 
 interface UndoKeptBack {
   outcome: DocumentUndoResult["outcome"];
@@ -104,8 +134,23 @@ function mergeRefreshedFirstPage<T extends { id: string }>(
 }
 
 function appendPage<T extends { id: string }>(loaded: T[], page: T[]): T[] {
+  const incoming = new Map(page.map((item) => [item.id, item]));
   const loadedIds = new Set(loaded.map((item) => item.id));
-  return [...loaded, ...page.filter((item) => !loadedIds.has(item.id))];
+  return [
+    ...loaded.map((item) => incoming.get(item.id) ?? item),
+    ...page.filter((item) => !loadedIds.has(item.id)),
+  ];
+}
+
+type VersionNames = ReadonlyMap<string, string | null>;
+
+function withVersionName<T extends { id: string; name: string | null }>(
+  item: T,
+  versionNames: VersionNames,
+): T {
+  return versionNames.has(item.id)
+    ? { ...item, name: versionNames.get(item.id) ?? null }
+    : item;
 }
 
 export function VersionHistoryPanel({
@@ -113,6 +158,7 @@ export function VersionHistoryPanel({
   open,
   onOpenChange,
   canRestore = true,
+  canNameVersions = canRestore,
   restoreReady = true,
   prepareRestore,
   restoreUnavailableReason,
@@ -138,6 +184,9 @@ export function VersionHistoryPanel({
   const restoreButtonRef = useRef<HTMLButtonElement>(null);
   const cancelButtonRef = useRef<HTMLButtonElement>(null);
   const backButtonRef = useRef<HTMLButtonElement>(null);
+  const nameCurrentButtonRef = useRef<HTMLButtonElement>(null);
+  const nameCheckpointButtonRef = useRef<HTMLButtonElement>(null);
+  const focusAfterNamingRef = useRef<NamingTarget | null>(null);
   const t = useT();
   const formatters = useFormatters();
   const [cursor, setCursor] = useState<string | null>(null);
@@ -146,7 +195,13 @@ export function VersionHistoryPanel({
     () => new Set(),
   );
   const [selectedCheckpoint, setSelectedCheckpoint] =
-    useState<DocumentHistoryCheckpoint | null>(null);
+    useState<SelectedVersion | null>(null);
+  const [detailView, setDetailView] = useState<DetailView>("preview");
+  const [namingTarget, setNamingTarget] = useState<NamingTarget | null>(null);
+  const [nameError, setNameError] = useState<string | null>(null);
+  const [versionNames, setVersionNames] = useState<VersionNames>(
+    () => new Map(),
+  );
   const [selectedChangeGroup, setSelectedChangeGroup] =
     useState<DocumentHistoryGroup | null>(null);
   const [undoKey, setUndoKey] = useState("");
@@ -170,7 +225,13 @@ export function VersionHistoryPanel({
     open ? documentId : null,
     selectedCheckpoint?.id ?? null,
   );
+  const namedVersions = useNamedDocumentVersions(open ? documentId : null);
+  const comparison = useDocumentVersionComparison(
+    open && detailView === "compare" ? documentId : null,
+    selectedCheckpoint?.id ?? null,
+  );
   const restoreVersion = useRestoreDocumentVersion(documentId);
+  const nameVersion = useNameDocumentVersion();
   const historyChanges = useDocumentHistoryChanges(
     open ? documentId : null,
     selectedChangeGroup?.id ?? null,
@@ -186,6 +247,10 @@ export function VersionHistoryPanel({
     setGroups([]);
     setExpandedGroupIds(new Set());
     setSelectedCheckpoint(null);
+    setDetailView("preview");
+    setNamingTarget(null);
+    setNameError(null);
+    setVersionNames(new Map());
     setSelectedChangeGroup(null);
     setUndoKeptBack(null);
     setPendingRestore(null);
@@ -227,6 +292,7 @@ export function VersionHistoryPanel({
     () => Array.from(expandedGroupIds),
     [expandedGroupIds],
   );
+  const selectedCheckpointView = selectedCheckpoint ? detailView : null;
   useEffect(() => {
     void setHistoryApplicationState(
       historyStateKey,
@@ -236,6 +302,7 @@ export function VersionHistoryPanel({
             open: true,
             expandedGroupIds: expandedGroupIdList,
             selectedCheckpointId: selectedCheckpoint?.id ?? null,
+            selectedCheckpointView,
             selectedChangesGroupId: selectedChangeGroup?.id ?? null,
           }
         : null,
@@ -248,6 +315,7 @@ export function VersionHistoryPanel({
     historyStateKey,
     open,
     selectedCheckpoint?.id,
+    selectedCheckpointView,
     selectedChangeGroup?.id,
   ]);
   useEffect(
@@ -260,15 +328,52 @@ export function VersionHistoryPanel({
     [historyStateKey],
   );
 
-  const selectCheckpoint = (checkpoint: DocumentHistoryCheckpoint | null) => {
+  const detail = checkpointDetail.data?.checkpoint;
+  const detailId = detail?.id;
+  const detailName = detail?.name;
+  useEffect(() => {
+    if (!detailId || detailName === undefined) return;
+    setSelectedCheckpoint((current) =>
+      current && current.id === detailId && current.name !== detailName
+        ? { ...current, name: detailName }
+        : current,
+    );
+  }, [detailId, detailName]);
+
+  const selectedName = selectedCheckpoint?.name ?? null;
+  useEffect(() => {
+    const target = focusAfterNamingRef.current;
+    if (namingTarget || !target) return;
+    focusAfterNamingRef.current = null;
+    (target === "current"
+      ? nameCurrentButtonRef
+      : nameCheckpointButtonRef
+    ).current?.focus();
+  }, [namingTarget, selectedName]);
+
+  const selectCheckpoint = (checkpoint: SelectedVersion | null) => {
     operationContextRef.current.generation += 1;
     setIsPreparingRestore(false);
-    setSelectedCheckpoint(checkpoint);
+    setDetailView("preview");
+    setNamingTarget(null);
+    setNameError(null);
+    setSelectedCheckpoint(
+      checkpoint
+        ? {
+            id: checkpoint.id,
+            title: checkpoint.title,
+            createdAt: checkpoint.createdAt,
+            name: checkpoint.name,
+          }
+        : null,
+    );
   };
 
   const selectChangeGroup = (group: DocumentHistoryGroup | null) => {
     operationContextRef.current.generation += 1;
     setIsPreparingRestore(false);
+    setNamingTarget(null);
+    setNameError(null);
     setUndoKeptBack(null);
     setUndoSettled(false);
     setUndoKey(group ? globalThis.crypto.randomUUID() : "");
@@ -286,12 +391,67 @@ export function VersionHistoryPanel({
       operationContextRef.current.open = false;
       setIsPreparingRestore(false);
       setSelectedCheckpoint(null);
+      setNamingTarget(null);
+      setNameError(null);
+      setVersionNames(new Map());
       setSelectedChangeGroup(null);
       setUndoKeptBack(null);
       setUndoSettled(false);
       setPendingRestore(null);
     }
     onOpenChange(nextOpen);
+  };
+
+  const openNaming = (target: NamingTarget) => {
+    setNameError(null);
+    setNamingTarget(target);
+  };
+
+  const closeNaming = () => {
+    focusAfterNamingRef.current = namingTarget;
+    setNameError(null);
+    setNamingTarget(null);
+  };
+
+  const saveVersionName = async (target: NamingTarget, name: string) => {
+    if (target === "checkpoint" && !selectedCheckpoint) return;
+    const generation = operationContextRef.current.generation;
+    setNameError(null);
+    let checkpoint: DocumentHistoryCheckpoint;
+    try {
+      ({ checkpoint } = await nameVersion.mutateAsync({
+        documentId,
+        ...(target === "checkpoint" && selectedCheckpoint
+          ? { versionId: selectedCheckpoint.id }
+          : {}),
+        name,
+      }));
+    } catch (error) {
+      if (operationContextRef.current.generation !== generation) return;
+      setNameError(
+        (error as { errorCode?: unknown } | null)?.errorCode ===
+          DOCUMENT_VERSION_NAME_TAKEN
+          ? t("editor.historyVersionNameTaken", { name: name.trim() })
+          : (actionErrorMessage(error) ?? t("editor.historyVersionNameFailed")),
+      );
+      return;
+    }
+    if (operationContextRef.current.generation !== generation) return;
+    focusAfterNamingRef.current = target;
+    setNamingTarget(null);
+    setVersionNames((current) =>
+      new Map(current).set(checkpoint.id, checkpoint.name),
+    );
+    setSelectedCheckpoint((current) =>
+      current && current.id === checkpoint.id
+        ? { ...current, name: checkpoint.name }
+        : current,
+    );
+    toast.success(
+      checkpoint.name
+        ? t("editor.historyVersionNamed", { name: checkpoint.name })
+        : t("editor.historyVersionNameRemoved"),
+    );
   };
 
   const handleRestoreClick = async (
@@ -426,8 +586,8 @@ export function VersionHistoryPanel({
     onOpenChange(false);
   };
 
-  const detail = checkpointDetail.data?.checkpoint;
   const showRestore = canRestore;
+  const namedVersionList = namedVersions.data?.versions ?? [];
   const restoreDisabled =
     !restoreReady ||
     restoreApplyFailed ||
@@ -454,7 +614,15 @@ export function VersionHistoryPanel({
   return (
     <>
       <Sheet open={open} onOpenChange={handleClose}>
-        <SheetContent side="right" className="w-[92vw] max-w-[430px] p-0">
+        <SheetContent
+          side="right"
+          className="w-[92vw] max-w-[430px] p-0"
+          onEscapeKeyDown={(event) => {
+            if (!namingTarget) return;
+            event.preventDefault();
+            if (!nameVersion.isPending) closeNaming();
+          }}
+        >
           <SheetHeader className="px-4 pt-4 pb-0">
             <SheetTitle className="text-sm font-medium">
               {selectedCheckpoint || selectedChangeGroup ? (
@@ -481,20 +649,135 @@ export function VersionHistoryPanel({
           {selectedCheckpoint ? (
             <div className="flex h-[calc(100%-60px)] flex-col">
               <div className="border-b border-border px-4 py-3">
-                <p className="truncate text-xs font-medium">
-                  {detail?.title ||
-                    selectedCheckpoint.title ||
-                    t("sidebar.untitled")}
-                </p>
-                <p className="mt-0.5 text-[10px] text-muted-foreground">
-                  {formatHistoryDate(
-                    detail?.createdAt ?? selectedCheckpoint.createdAt,
-                    formatters.formatDate,
-                  )}
-                </p>
+                {namingTarget === "checkpoint" ? (
+                  <VersionNameForm
+                    initialName={selectedName ?? ""}
+                    pending={nameVersion.isPending}
+                    error={nameError}
+                    onCancel={closeNaming}
+                    onSubmit={(name) =>
+                      void saveVersionName("checkpoint", name)
+                    }
+                  />
+                ) : (
+                  <div className="flex items-start gap-2">
+                    <div className="min-w-0 flex-1">
+                      {selectedName ? (
+                        <p className="flex items-center gap-1.5 text-xs font-medium">
+                          <IconBookmark className="size-3.5 shrink-0 text-muted-foreground" />
+                          <span className="truncate">{selectedName}</span>
+                        </p>
+                      ) : null}
+                      <p
+                        className={
+                          selectedName
+                            ? "mt-0.5 truncate text-[11px] text-muted-foreground"
+                            : "truncate text-xs font-medium"
+                        }
+                      >
+                        {detail?.title ||
+                          selectedCheckpoint.title ||
+                          t("sidebar.untitled")}
+                      </p>
+                      <p className="mt-0.5 text-[10px] text-muted-foreground">
+                        {formatHistoryDate(
+                          detail?.createdAt ?? selectedCheckpoint.createdAt,
+                          formatters.formatDate,
+                        )}
+                      </p>
+                    </div>
+                    {canNameVersions ? (
+                      <div className="flex shrink-0 items-center gap-0.5">
+                        <Button
+                          ref={nameCheckpointButtonRef}
+                          type="button"
+                          variant="ghost"
+                          size="sm"
+                          className="h-7 px-2 text-xs"
+                          disabled={nameVersion.isPending}
+                          onClick={() => openNaming("checkpoint")}
+                        >
+                          {selectedName ? (
+                            <IconBookmarkEdit className="size-3.5" />
+                          ) : (
+                            <IconBookmarkPlus className="size-3.5" />
+                          )}
+                          {selectedName
+                            ? t("editor.historyRenameVersion")
+                            : t("editor.historyNameVersion")}
+                        </Button>
+                        {selectedName ? (
+                          <Tooltip>
+                            <TooltipTrigger asChild>
+                              <Button
+                                type="button"
+                                variant="ghost"
+                                size="icon"
+                                className="size-7"
+                                aria-label={t(
+                                  "editor.historyRemoveVersionName",
+                                )}
+                                disabled={nameVersion.isPending}
+                                onClick={() =>
+                                  void saveVersionName("checkpoint", "")
+                                }
+                              >
+                                {nameVersion.isPending ? (
+                                  <IconLoader2 className="size-3.5 animate-spin" />
+                                ) : (
+                                  <IconBookmarkOff className="size-3.5" />
+                                )}
+                              </Button>
+                            </TooltipTrigger>
+                            <TooltipContent>
+                              {t("editor.historyRemoveVersionName")}
+                            </TooltipContent>
+                          </Tooltip>
+                        ) : null}
+                      </div>
+                    ) : null}
+                  </div>
+                )}
+                {nameError && !namingTarget ? (
+                  <p role="alert" className="mt-2 text-xs text-destructive">
+                    {nameError}
+                  </p>
+                ) : null}
+              </div>
+              <div
+                role="group"
+                aria-label={t("editor.historyViewMode")}
+                className="flex gap-1 border-b border-border px-3 py-2"
+              >
+                {(["preview", "compare"] as const).map((view) => (
+                  <Button
+                    key={view}
+                    type="button"
+                    variant={detailView === view ? "secondary" : "ghost"}
+                    size="sm"
+                    className="h-7 px-2 text-xs"
+                    aria-pressed={detailView === view}
+                    onClick={() => setDetailView(view)}
+                  >
+                    {view === "preview"
+                      ? t("editor.historyPreview")
+                      : t("editor.historyCompareWithCurrent")}
+                  </Button>
+                ))}
               </div>
               <ScrollArea className="flex-1">
-                {checkpointDetail.isLoading ? (
+                {detailView === "compare" ? (
+                  comparison.isLoading ? (
+                    <HistoryPreviewSkeleton />
+                  ) : comparison.error ? (
+                    <HistoryError
+                      message={t("editor.historyCompareLoadError")}
+                      retry={() => void comparison.refetch()}
+                    />
+                  ) : comparison.data ? (
+                    <VersionComparisonView comparison={comparison.data} />
+                  ) : null
+                ) : checkpointDetail.isLoading ? (
                   <HistoryPreviewSkeleton />
                 ) : checkpointDetail.error ? (
                   <HistoryError
@@ -673,10 +956,35 @@ export function VersionHistoryPanel({
             className={
               selectedCheckpoint || selectedChangeGroup
                 ? "hidden"
-                : "h-[calc(100%-60px)]"
+                : "flex h-[calc(100%-60px)] flex-col"
             }
           >
-            <ScrollArea className="h-full">
+            {canNameVersions ? (
+              <div className="border-b border-border px-3 py-2">
+                {namingTarget === "current" ? (
+                  <VersionNameForm
+                    initialName=""
+                    pending={nameVersion.isPending}
+                    error={nameError}
+                    onCancel={closeNaming}
+                    onSubmit={(name) => void saveVersionName("current", name)}
+                  />
+                ) : (
+                  <Button
+                    ref={nameCurrentButtonRef}
+                    type="button"
+                    variant="ghost"
+                    size="sm"
+                    className="h-8 w-full justify-start px-2 text-xs"
+                    onClick={() => openNaming("current")}
+                  >
+                    <IconBookmarkPlus className="size-3.5" />
+                    {t("editor.historyNameCurrentVersion")}
+                  </Button>
+                )}
+              </div>
+            ) : null}
+            <ScrollArea className="min-h-0 flex-1">
               {firstHistoryPage.isPlaceholderData ||
               (historyIsFetching && groups.length > 0) ? (
                 <div className="flex items-center gap-1.5 border-b border-border px-4 py-2 text-xs text-muted-foreground">
@@ -706,6 +1014,24 @@ export function VersionHistoryPanel({
                   </Button>
                 </div>
               ) : null}
+              {namedVersionList.length > 0 ? (
+                <NamedVersionList
+                  versions={namedVersionList}
+                  onSelect={selectCheckpoint}
+                  formatDate={formatters.formatDate}
+                />
+              ) : namedVersions.error ? (
+                <HistoryError
+                  compact
+                  message={t("editor.historyLoadError")}
+                  retry={() => void namedVersions.refetch()}
+                />
+              ) : null}
+              {namedVersionList.length > 0 && groups.length > 0 ? (
+                <h3 className="px-4 pt-3 text-[11px] font-medium text-muted-foreground">
+                  {t("editor.historyAllChanges")}
+                </h3>
+              ) : null}
               {firstHistoryPage.isLoading && groups.length === 0 ? (
                 <HistoryListSkeleton />
               ) : firstHistoryPage.error && groups.length === 0 ? (
@@ -734,6 +1060,7 @@ export function VersionHistoryPanel({
                         })
                       }
                       onSelectCheckpoint={selectCheckpoint}
+                      versionNames={versionNames}
                       onViewChanges={
                         group.kind === "legacy"
                           ? undefined
@@ -832,6 +1159,7 @@ function HistoryGroupRow({
   open,
   onOpenChange,
   onSelectCheckpoint,
+  versionNames,
   onViewChanges,
   formatDate,
 }: {
@@ -840,6 +1168,7 @@ function HistoryGroupRow({
   open: boolean;
   onOpenChange: (open: boolean) => void;
   onSelectCheckpoint: (checkpoint: DocumentHistoryCheckpoint) => void;
+  versionNames: VersionNames;
   onViewChanges?: () => void;
   formatDate: ReturnType<typeof useFormatters>["formatDate"];
 }) {
@@ -944,25 +1273,38 @@ function HistoryGroupRow({
                 </Button>
               </div>
             ) : null}
-            {loadedCheckpoints.map((checkpoint) => (
-              <button
-                type="button"
-                key={checkpoint.id}
-                className="flex w-full items-center gap-2 rounded-md px-2 py-2 text-start hover:bg-accent"
-                onClick={() => onSelectCheckpoint(checkpoint)}
-              >
-                <span className="min-w-0 flex-1 truncate text-xs">
-                  {checkpoint.title || t("sidebar.untitled")}
-                </span>
-                <span className="shrink-0 text-[10px] text-muted-foreground">
-                  {t(
-                    `editor.historyCheckpoint${capitalize(
-                      checkpoint.checkpointKind,
-                    )}`,
-                  )}
-                </span>
-              </button>
-            ))}
+            {loadedCheckpoints
+              .map((checkpoint) => withVersionName(checkpoint, versionNames))
+              .map((checkpoint) => (
+                <button
+                  type="button"
+                  key={checkpoint.id}
+                  className="flex w-full items-center gap-2 rounded-md px-2 py-2 text-start hover:bg-accent"
+                  onClick={() => onSelectCheckpoint(checkpoint)}
+                >
+                  {checkpoint.name ? (
+                    <IconBookmark className="size-3.5 shrink-0 text-muted-foreground" />
+                  ) : null}
+                  <span
+                    className={
+                      checkpoint.name
+                        ? "min-w-0 flex-1 truncate text-xs font-medium"
+                        : "min-w-0 flex-1 truncate text-xs"
+                    }
+                  >
+                    {checkpoint.name ||
+                      checkpoint.title ||
+                      t("sidebar.untitled")}
+                  </span>
+                  <span className="shrink-0 text-[10px] text-muted-foreground">
+                    {t(
+                      `editor.historyCheckpoint${capitalize(
+                        checkpoint.checkpointKind,
+                      )}`,
+                    )}
+                  </span>
+                </button>
+              ))}
             {currentCheckpointPage.data?.hasMore ? (
               <Button
                 type="button"
@@ -986,6 +1328,164 @@ function HistoryGroupRow({
         )}
       </CollapsibleContent>
     </Collapsible>
+  );
+}
+
+function NamedVersionList({
+  versions,
+  onSelect,
+  formatDate,
+}: {
+  versions: NamedDocumentVersion[];
+  onSelect: (version: NamedDocumentVersion) => void;
+  formatDate: ReturnType<typeof useFormatters>["formatDate"];
+}) {
+  const t = useT();
+  const headingId = useId();
+  return (
+    <section aria-labelledby={headingId} className="px-1.5 pt-1.5">
+      <h3
+        id={headingId}
+        className="px-2.5 pt-1.5 pb-1 text-[11px] font-medium text-muted-foreground"
+      >
+        {t("editor.historyNamedVersions")}
+      </h3>
+      {versions.map((version) => (
+        <button
+          type="button"
+          key={version.id}
+          className="flex w-full items-start gap-2 rounded-md px-2.5 py-2 text-start hover:bg-accent"
+          onClick={() => onSelect(version)}
+        >
+          <IconBookmark className="mt-0.5 size-3.5 shrink-0 text-muted-foreground" />
+          <span className="min-w-0 flex-1">
+            <span className="block truncate text-xs font-medium">
+              {version.name}
+            </span>
+            <span className="mt-0.5 block truncate text-[10px] text-muted-foreground">
+              {version.namedBy ? `${version.namedBy} · ` : ""}
+              {formatHistoryDate(version.createdAt, formatDate)}
+            </span>
+          </span>
+        </button>
+      ))}
+    </section>
+  );
+}
+
+function VersionNameForm({
+  initialName,
+  pending,
+  error,
+  onSubmit,
+  onCancel,
+}: {
+  initialName: string;
+  pending: boolean;
+  error: string | null;
+  onSubmit: (name: string) => void;
+  onCancel: () => void;
+}) {
+  const t = useT();
+  const errorId = useId();
+  const inputRef = useRef<HTMLInputElement>(null);
+  const [value, setValue] = useState(initialName);
+  useEffect(() => {
+    inputRef.current?.focus();
+    inputRef.current?.select();
+  }, []);
+  const name = value.trim();
+  const canSave = name.length > 0 && name !== initialName.trim() && !pending;
+  return (
+    <form
+      className="grid gap-2"
+      onSubmit={(event) => {
+        event.preventDefault();
+        if (canSave) onSubmit(name);
+      }}
+    >
+      <Input
+        ref={inputRef}
+        value={value}
+        onChange={(event) => setValue(event.target.value)}
+        maxLength={DOCUMENT_VERSION_NAME_MAX_LENGTH}
+        readOnly={pending}
+        aria-label={t("editor.historyVersionNameLabel")}
+        placeholder={t("editor.historyVersionNameLabel")}
+        aria-invalid={error ? true : undefined}
+        aria-describedby={error ? errorId : undefined}
+        size="sm"
+      />
+      {error ? (
+        <p id={errorId} role="alert" className="text-xs text-destructive">
+          {error}
+        </p>
+      ) : null}
+      <div className="flex justify-end gap-1">
+        <Button
+          type="button"
+          variant="ghost"
+          size="sm"
+          className="h-7 px-2 text-xs"
+          disabled={pending}
+          onClick={onCancel}
+        >
+          {t("comments.cancel")}
+        </Button>
+        <Button
+          type="submit"
+          size="sm"
+          className="h-7 px-2 text-xs"
+          disabled={!canSave}
+        >
+          {pending ? <IconLoader2 className="size-3.5 animate-spin" /> : null}
+          {t("editor.historySaveVersionName")}
+        </Button>
+      </div>
+    </form>
+  );
+}
+
+function VersionComparisonView({
+  comparison,
+}: {
+  comparison: DocumentVersionComparison;
+}) {
+  const t = useT();
+  const titleDiff = useMemo(
+    () =>
+      comparison.title
+        ? builderBodyLineDiff(comparison.title.before, comparison.title.after)
+        : null,
+    [comparison.title],
+  );
+  if (comparison.identical) {
+    return (
+      <p className="px-4 py-12 text-center text-xs text-muted-foreground">
+        {t("editor.historyCompareIdentical")}
+      </p>
+    );
+  }
+  return (
+    <div className="grid gap-4 px-4 py-4">
+      {titleDiff ? (
+        <div className="grid gap-1.5">
+          <p className="text-[11px] font-medium text-muted-foreground">
+            {t("editor.historyCompareTitle")}
+          </p>
+          <BodyLineDiffView
+            diff={titleDiff}
+            label={t("editor.historyCompareTitle")}
+          />
+        </div>
+      ) : null}
+      {comparison.body ? (
+        <BodyLineDiffView
+          diff={comparison.body}
+          label={t("editor.historyCompareLabel")}
+        />
+      ) : null}
+    </div>
   );
 }
 
@@ -1120,6 +1620,9 @@ function historyGroupTitle(
     if (group.origin === "github") return t("editor.historyGroupGitHub");
     if (group.operation === "restore-document-version") {
       return t("editor.historyGroupRestore");
+    }
+    if (group.operation === NAME_DOCUMENT_VERSION_OPERATION) {
+      return t("editor.historyGroupNamed");
     }
     if (group.operation === IMPORT_CONTENT_OPERATION) {
       return group.importSourceName

@@ -1,7 +1,10 @@
 import {
   DEFAULT_INTERACT_DEVICE_PRESET,
+  findInteractDevicePreset,
   INTERACT_CUSTOM_DEVICE_NAME,
   INTERACT_DEVICE_PRESETS,
+  SELECTABLE_INTERACT_DEVICE_PRESETS,
+  type InteractDeviceCategory,
   type InteractDevicePreset,
 } from "@shared/interact-device-presets";
 
@@ -48,8 +51,75 @@ export function resolveInteractDeviceForScreen(screen?: {
   );
 }
 
-export function formatInteractZoom(zoom: number): string {
-  return Number.isFinite(zoom) ? zoom.toFixed(1) : "100.0";
+export type InteractFormat = "responsive" | "fixed";
+
+export const DEFAULT_INTERACT_FORMAT: InteractFormat = "responsive";
+
+export function isInteractFormat(value: unknown): value is InteractFormat {
+  return value === "responsive" || value === "fixed";
+}
+
+export const INTERACT_FIXED_WIDTH_RANGE = { min: 240, max: 3840 } as const;
+export const INTERACT_FIXED_HEIGHT_RANGE = { min: 240, max: 4000 } as const;
+
+function clampInteractFixedSize(
+  value: number,
+  range: { min: number; max: number },
+): number {
+  return Math.min(range.max, Math.max(range.min, Math.round(value)));
+}
+
+export function resolveInteractFixedSize(
+  current: { width: number; height: number },
+  typed: { width?: number; height?: number },
+): InteractDevicePreset {
+  return resolveInteractDeviceForScreen({
+    width: clampInteractFixedSize(
+      typed.width ?? current.width,
+      INTERACT_FIXED_WIDTH_RANGE,
+    ),
+    height: clampInteractFixedSize(
+      typed.height ?? current.height,
+      INTERACT_FIXED_HEIGHT_RANGE,
+    ),
+  });
+}
+
+export function canRotateInteractDevice(
+  category: InteractDeviceCategory | undefined,
+): boolean {
+  return category === "tablet" || category === "phone";
+}
+
+export function rotateInteractDevice(current: {
+  name: string;
+  width: number;
+  height: number;
+}): { name: string; width: number; height: number } {
+  const preset = findInteractDevicePreset(current.name);
+  const width = current.height;
+  const height = current.width;
+  const twin = preset
+    ? SELECTABLE_INTERACT_DEVICE_PRESETS.find(
+        (candidate) =>
+          candidate.category === preset.category &&
+          candidate.width === width &&
+          candidate.height === height,
+      )
+    : undefined;
+  return { name: twin?.name ?? current.name, width, height };
+}
+
+export function resolveInteractPreviewSize(params: {
+  format: InteractFormat;
+  device: { width: number; height: number };
+  available: { width: number; height: number } | null;
+}): { width: number; height: number } {
+  const { format, device, available } = params;
+  if (format === "fixed" || !available) {
+    return { width: device.width, height: device.height };
+  }
+  return { width: available.width, height: available.height };
 }
 
 export function computeInteractZoomToFit(params: {

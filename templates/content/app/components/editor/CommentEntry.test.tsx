@@ -605,6 +605,11 @@ it("lets a long author shrink while keeping thread actions inline after the menu
   const buttons = [...(actions?.querySelectorAll("button") ?? [])];
   expect(buttons[buttons.length - 1]?.dataset.testid).toBe("resolve");
   expect(
+    actions?.querySelector(
+      "[data-comment-quiet-actions] > [data-comment-add-reaction]",
+    ),
+  ).not.toBeNull();
+  expect(
     buttons.some(
       (button) =>
         button.getAttribute("aria-label") === "comments.commentActions",
@@ -704,8 +709,13 @@ it("moves focus to what is left once a delete takes the row away", async () => {
   await renderCards(comment, true);
   await click("comments.deleteThread");
   await confirm();
+  const focus = vi.spyOn(HTMLElement.prototype, "focus");
   await renderCards(comment, false);
   expect(document.activeElement).toBe(card("comment-2"));
+  expect(
+    focus.mock.calls[focus.mock.contexts.indexOf(card("comment-2"))]?.[0],
+  ).toEqual({ preventScroll: true });
+  focus.mockRestore();
 });
 
 it("says the AI's change stays in the page when its thread goes", async () => {

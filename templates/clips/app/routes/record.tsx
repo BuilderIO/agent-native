@@ -20,6 +20,7 @@ import {
   isStoredButUnservableFinalizeError,
   waitForAcceptedRecordingAfterFinalizeError,
 } from "@shared/finalize-recovery";
+import type { CaptureQuality } from "@shared/recording-capture";
 import {
   classifyUploadResponseError,
   chunkUploadParallelism,
@@ -174,6 +175,7 @@ import { toast } from "sonner";
 import { CaptureInstallMenu } from "@/components/capture-install-options";
 import { CameraBubble } from "@/components/recorder/camera-bubble";
 import type { CameraBubbleSize } from "@/components/recorder/camera-bubble";
+import type { Corner } from "@/components/recorder/camera-positioner";
 import {
   ConfettiCanvas,
   type ConfettiHandle,
@@ -460,6 +462,7 @@ function getPolicyBlockedCaptureLabel(opts: {
 function directRecorderUrl(opts?: {
   mode?: RecordingMode;
   displaySurface?: DisplaySurface;
+  captureQuality?: CaptureQuality;
 }): string {
   if (typeof window === "undefined") return "/record";
   const url = new URL(window.location.href);
@@ -468,6 +471,9 @@ function directRecorderUrl(opts?: {
   }
   if (opts?.displaySurface) {
     url.searchParams.set("surface", opts.displaySurface);
+  }
+  if (opts?.captureQuality) {
+    url.searchParams.set("captureQuality", opts.captureQuality);
   }
   return url.toString();
 }
@@ -1416,6 +1422,8 @@ export default function RecordRoute() {
     [authSession, completeUploadToast, t],
   );
   const [uiState, setUiState] = useState<UiState>("idle");
+  const uiStateRef = useRef(uiState);
+  uiStateRef.current = uiState;
   const [firstRunStorageSetupIntent, setFirstRunStorageSetupIntent] =
     useState(false);
   const [savingKind, setSavingKind] = useState<"recording" | "upload" | null>(
@@ -1476,9 +1484,11 @@ export default function RecordRoute() {
     const params = new URLSearchParams(location.search);
     const mode = params.get("mode");
     const surface = params.get("surface");
+    const captureQuality = params.get("captureQuality");
     return {
       mode: getRecordingModeParam(mode),
       surface: getDisplaySurfaceParam(surface),
+      captureQuality: captureQuality === "motion" ? ("motion" as const) : null,
     };
   }, [location.search]);
   const extensionCapture = useMemo<ClipsExtensionCapture | null>(() => {
@@ -1596,6 +1606,9 @@ export default function RecordRoute() {
   }, [bugReportContext, saveBugReportContext]);
 
   const engineRef = useRef<RecorderEngine | null>(null);
+  const handleCameraCornerChange = useCallback((corner: Corner) => {
+    engineRef.current?.setCameraCorner(corner);
+  }, []);
   const pendingRef = useRef<PendingRecording | null>(null);
   const [pendingLocal, setPendingLocal] = useState<PendingLocalUpload | null>(
     null,
@@ -1662,6 +1675,7 @@ export default function RecordRoute() {
     micDeviceId: string | null;
     micDeviceLabel?: string | null;
     cameraDeviceId: string | null;
+    captureQuality: CaptureQuality;
   } | null>(null);
   const previewVideoRef = useRef<HTMLVideoElement>(null);
   const fileUploadAbortRef = useRef<AbortController | null>(null);
@@ -1734,6 +1748,7 @@ export default function RecordRoute() {
       micDeviceId: string | null;
       micDeviceLabel?: string | null;
       cameraDeviceId: string | null;
+      captureQuality: CaptureQuality;
     }) => {
       const blockedFeature = isEmbeddedWindow()
         ? getPolicyBlockedCaptureLabel({
@@ -1773,6 +1788,7 @@ export default function RecordRoute() {
         const engine = new RecorderEngine({
           recordingId: "__pending__",
           mode: opts.mode,
+          captureQuality: opts.captureQuality,
           displaySurface: opts.displaySurface,
           micDeviceId: opts.micDeviceId,
           micDeviceLabel: opts.micDeviceLabel,
@@ -1877,6 +1893,7 @@ export default function RecordRoute() {
           folderId: folderIdFromUrl ?? undefined,
           mimeType: pickMimeType() || undefined,
           requestStreaming: canUseTimeslicedRecorderChunks(pickMimeType()),
+          captureMetadata: engine.getCaptureMetadata(),
         };
         engine.setBackupDetails({
           ownerEmail: authSessionEmailRef.current,
@@ -3175,7 +3192,16 @@ export default function RecordRoute() {
   // one that another tab owns is never uploaded or deleted from here.
   const openRecoveredCopy = useCallback(
     async (recordingId: string): Promise<boolean> => {
+      const startSession = startSessionRef.current;
+      const canRecover = () =>
+        uiStateRef.current === "idle" &&
+        startSessionRef.current === startSession;
+      if (!canRecover()) return false;
       const status = await holdLocalCopy(recordingId);
+      if (!canRecover()) {
+        if (ownsLocalCopy(recordingId)) releaseLocalCopy();
+        return false;
+      }
       if (status === "busy") {
         toast.info(t("recordRoute.localRecordingOpenElsewhere"));
         return false;
@@ -3183,7 +3209,7 @@ export default function RecordRoute() {
       enterPendingUploadRef.current(recordingId);
       return true;
     },
-    [holdLocalCopy, t],
+    [holdLocalCopy, ownsLocalCopy, releaseLocalCopy, t],
   );
   const openRecoveredCopyRef = useRef(openRecoveredCopy);
   openRecoveredCopyRef.current = openRecoveredCopy;
@@ -3256,6 +3282,7 @@ export default function RecordRoute() {
     useCallback((recordingId: string) => {
       void openRecoveredCopyRef.current(recordingId);
     }, []),
+    true,
   );
 
   const pendingRetryOnline =
@@ -4265,6 +4292,10 @@ export default function RecordRoute() {
                       rememberedRecorderOptions?.displaySurface ??
                       initialRecorderOptions.surface
                     }
+                    initialCaptureQuality={
+                      rememberedRecorderOptions?.captureQuality ??
+                      initialRecorderOptions.captureQuality
+                    }
                   />
                   {showHostedClipsRemaining && storageQuery.data ? (
                     <p className="text-center text-xs text-muted-foreground">
@@ -4519,6 +4550,7 @@ export default function RecordRoute() {
           stream={cameraStream}
           size={cameraSize}
           onSizeChange={handleCameraSizeChange}
+          onCornerChange={handleCameraCornerChange}
           hidden={
             (uiState !== "recording" && uiState !== "countdown") ||
             hideBubbleForFullScreenCapture

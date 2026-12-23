@@ -1,0 +1,102 @@
+---
+title: "Habilidades para seu agente de código"
+description: "Com as habilidades, o Claude Code, o Codex e outros agentes de código podem testar mods na sua própria cópia de um aplicativo."
+---
+
+# Habilidades para seu agente de código {#skills-for-your-coding-agent}
+
+Uma habilidade é um conjunto de instruções que ensina seu agente de código a realizar uma tarefa.
+
+A habilidade `an-mod` baixa uma cópia do aplicativo para você, adiciona um [mod](/apps/mods/) e abre o aplicativo. Um mod é uma alteração no aplicativo, como a inclusão de um novo controle. Experimente o Paste table no Excalidraw para transformar as células que você colar em uma tabela editável.
+
+## Instale as habilidades {#skills}
+
+Peça ao agente que verifique se você tem o [Node.js](https://nodejs.org/) 22.18 ou posterior e o [Git](https://git-scm.com/) com seu nome e e-mail configurados.
+
+Escolha a pasta em que você vai conversar com o agente. Pode ser uma pasta nova e vazia. Execute um dos comandos abaixo no terminal dessa pasta ou peça ao agente que o execute. Se aparecer uma solicitação para instalar `an-mod`, pressione **Enter**.
+
+**Claude Code**
+
+```bash
+npx an-mod@latest skills install --agent claude-code --yes
+```
+
+**Codex**
+
+```bash
+npx an-mod@latest skills install --agent codex --yes
+```
+
+Para outro agente, execute `npx an-mod@latest skills install`. Use **Space** para selecionar os agentes e **Enter** para confirmar. Escolha **Project** e depois **Yes**. Você pode pular **find-skills**.
+
+Isso adiciona cinco habilidades a `.claude/skills/` (Claude Code) ou `.agents/skills/` (Codex). O Finder oculta pastas cujo nome começa com ponto, então peça ao agente que confira se elas estão lá. O aplicativo será baixado mais tarde.
+
+## Experimente o Paste table {#try-paste-table}
+
+Inicie uma nova conversa na mesma pasta. No Claude Code, digite o seguinte.
+
+```text
+/an-mod excalidraw excalidraw-paste-table
+```
+
+No Codex ou em outro agente, experimente este pedido.
+
+```text
+Use the an-mod skill to run Excalidraw with excalidraw-paste-table.
+Tell me where my copy is and how to stop it.
+```
+
+O agente verifica a alteração. Se perguntar onde executar o Excalidraw, escolha uma cópia nova. A pasta padrão é `~/.agent-native/apps/excalidraw`, em que `~` representa sua pasta pessoal.
+
+O agente adiciona o mod e abre sua cópia. Isso executa código no seu computador, então escolha aplicativos e mods em que você confia.
+
+Copie as duas linhas abaixo, cole-as na tela de desenho e escolha **Table**. Clique duas vezes em uma célula e pressione **Enter** para editá-la.
+
+```text
+Name,Team
+Lee,Blue
+```
+
+Para experimentar outra opção, diga ao agente o nome de um aplicativo e peça que procure mods para ele. Depois, use `/an-mod` como no exemplo acima, com o aplicativo primeiro e o mod depois.
+
+## Abra sua cópia novamente {#open-your-copy-again}
+
+Ao terminar, peça ao agente que pare o Excalidraw. Para voltar a usá-lo, inicie uma conversa na mesma pasta e envie esta mensagem.
+
+```text
+Open my copy of Excalidraw with npx an-mod@latest open excalidraw.
+Tell me the address if my browser doesn't open.
+```
+
+No Mac, você também pode pedir [um ícone no Dock](/docs/mod-cli-install/#dock).
+
+## Desfaça a alteração {#undo-the-change}
+
+A habilidade `an-mod-add` adiciona e remove mods. O aplicativo continua instalado.
+
+```text
+Stop my copy of Excalidraw. Use an-mod-add to remove only
+excalidraw-paste-table from it. Reopen it and check it's gone.
+```
+
+### Remova tudo {#remove-everything}
+
+1. Peça ao agente que pare o Excalidraw e exclua sua cópia. Isso também apaga as alterações que você fez no código dela.
+2. Na pasta de habilidades indicada acima, exclua as pastas `an-mod`, `an-install`, `an-mod-search`, `an-mod-add` e `an-mod-publish`.
+
+## Outras habilidades {#other-skills}
+
+Peça ao agente que use cada habilidade pelo nome. Os links mostram os comandos que cada uma executa. Você não precisa digitá-los.
+
+- [`an-install`](/docs/mod-cli-install/) prepara uma cópia editável de um aplicativo.
+- [`an-mod-search`](/docs/mod-cli-stack/#target) encontra mods para seu aplicativo.
+- [`an-mod-add`](/docs/mod-cli-stack/#stack) adiciona ou remove mods em uma cópia existente.
+- [`an-mod-publish`](/docs/mod-cli-publish/) empacota suas alterações como um mod e mostra onde ele ficaria no GitHub. A habilidade orienta o agente a pedir sua permissão antes de enviar qualquer arquivo.
+
+## Se algo der errado {#if-something-goes-wrong}
+
+- `command not found: npx` Instale o [Node.js](https://nodejs.org/), que inclui o npx, e reabra o terminal.
+- `Multiple installs of excalidraw` Peça ao agente que liste as cópias e mostre as pastas de cada uma. Diga qual delas usar.
+- Se o agente não reconhecer a habilidade, inicie uma nova conversa na pasta em que você a instalou.
+- Se o aplicativo iniciar, mas não aparecer, peça o endereço local ao agente e abra-o no navegador.
+- Se não for possível adicionar o mod, pergunte ao agente o que falhou e se houve alterações na sua cópia. Você também pode [executar os comandos por conta própria](/docs/mod-cli/).

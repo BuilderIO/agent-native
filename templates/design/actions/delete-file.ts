@@ -33,6 +33,7 @@ import {
   lockDesignFilesTable,
   withDesignSourceMutationTransaction,
 } from "../server/source-workspace.js";
+import { pruneDesignVariantSets } from "../shared/deleted-file-metadata.js";
 import { designOutputWriteReceipt } from "../shared/generation-output-receipt.js";
 import { countLockedLayers } from "../shared/locked-layers.js";
 
@@ -122,31 +123,6 @@ function pruneKeyedRecord(
   if (!isRecord(value)) return undefined;
   const next = { ...value };
   delete next[fileId];
-  return next;
-}
-
-function variantScreenMatchesFile(screen: unknown, fileId: string): boolean {
-  if (typeof screen === "string") return screen === fileId;
-  return isRecord(screen) && screen.id === fileId;
-}
-
-function pruneDesignVariantSets(
-  value: unknown,
-  fileId: string,
-): Record<string, unknown> | undefined {
-  if (!isRecord(value)) return undefined;
-  const next: Record<string, unknown> = {};
-  for (const [key, rawSet] of Object.entries(value)) {
-    if (!isRecord(rawSet) || !Array.isArray(rawSet.screens)) {
-      next[key] = rawSet;
-      continue;
-    }
-    const screens = rawSet.screens.filter(
-      (screen) => !variantScreenMatchesFile(screen, fileId),
-    );
-    if (screens.length <= 1) continue;
-    next[key] = { ...rawSet, screens };
-  }
   return next;
 }
 
@@ -567,7 +543,7 @@ export default defineAction({
         return withPreparedDesignVersionSourceFiles(file.designId, async () =>
           withDesignSourceMutationTransaction(file.designId, async (tx) => {
             await lockDesignFilesTable(tx);
-            const currentFiles = await tx
+            const currentTargetFiles = await tx
               .select({
                 id: schema.designFiles.id,
                 filename: schema.designFiles.filename,
@@ -577,11 +553,13 @@ export default defineAction({
                 updatedAt: schema.designFiles.updatedAt,
               })
               .from(schema.designFiles)
-              .where(eq(schema.designFiles.designId, file.designId))
+              .where(
+                and(
+                  eq(schema.designFiles.designId, file.designId),
+                  inArray(schema.designFiles.id, requestedIds),
+                ),
+              )
               .for("update");
-            const currentTargetFiles = currentFiles.filter((candidate) =>
-              requestedIds.includes(candidate.id),
-            );
             if (currentTargetFiles.length !== requestedIds.length) {
               if (requestedIds.length === 1) {
                 return {

@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import {
   DEFAULT_THEME_FAMILY,
+  defaultThemeFamilyForHostname,
   getThemeFamilyUrlOverride,
   getThemeFamilyInitScript,
   isThemeFamily,
@@ -16,6 +17,16 @@ import {
 } from "./theme-family.js";
 
 describe("theme family contract", () => {
+  it.each([
+    ["apps.agent-native.com", "agent-native"],
+    ["beta.apps.agent-native.com", "agent-native"],
+    ["labs.agent-native.com", "original"],
+    ["127.0.0.1", "original"],
+    ["localhost", "original"],
+  ] as const)("defaults %s to %s", (hostname, expected) => {
+    expect(defaultThemeFamilyForHostname(hostname)).toBe(expected);
+  });
+
   it("keeps families separate from light and dark color modes", () => {
     expect(isThemeFamily("agent-native")).toBe(true);
     expect(isThemeFamily("original")).toBe(true);
@@ -113,6 +124,25 @@ describe("theme family contract", () => {
       getThemeFamilyUrlOverride("?theme-family=agent-native", ["original"]),
     ).toBeNull();
     expect(getThemeFamilyUrlOverride("?theme-family=sepia")).toBeNull();
+  });
+
+  it("keeps URL and saved preferences ahead of hostname defaults", () => {
+    expect(
+      getThemeFamilyUrlOverride("?theme-family=original", [
+        "original",
+        "agent-native",
+      ]),
+    ).toBe("original");
+    expect(
+      resolveThemeFamilyPreference(
+        { family: "original", source: "user-setting" },
+        null,
+        resolveThemeFamilyConfig({
+          families: ["original", "agent-native"],
+          defaultFamily: defaultThemeFamilyForHostname("apps.agent-native.com"),
+        }),
+      ),
+    ).toBe("original");
   });
 
   it("scopes durable settings by app and gives absent app ids a stable fallback", () => {

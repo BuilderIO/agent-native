@@ -451,18 +451,25 @@ describe("restoring", () => {
       ],
     });
 
-    await asOwner(() =>
-      restoreDesignVersion({ designId: "reused-name", versionId: version.id }),
-    );
-
-    expect(
-      await rows<{ id: string }>(
-        "SELECT id FROM design_files WHERE design_id = ? ORDER BY filename",
+    const files = () =>
+      rows<{ id: string; content: string }>(
+        "SELECT id, content FROM design_files WHERE design_id = ? ORDER BY filename",
         ["reused-name"],
-      ),
-    ).toEqual([
-      { id: "reused-name:screen-00.html" },
-      { id: "reused-name:screen-01.html" },
+      );
+    const restore = (versionId: string) =>
+      asOwner(() =>
+        restoreDesignVersion({ designId: "reused-name", versionId }),
+      );
+    const { beforeRestoreVersionId } = await restore(version.id);
+    const original = screens(2).map(({ filename, content }) => ({
+      id: `reused-name:${filename}`,
+      content,
+    }));
+    expect(await files()).toEqual(original);
+    await restore(beforeRestoreVersionId);
+    expect(await files()).toEqual([
+      original[0],
+      { id: "reused-name:newer", content: "<main>newer</main>" },
     ]);
   });
 

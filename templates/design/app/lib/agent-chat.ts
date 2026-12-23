@@ -35,7 +35,7 @@ export function sendToDesignAgentChat(opts: AgentChatMessage): string {
 
 export function sendToDesignAgentChatAndConfirm(
   opts: AgentChatMessage,
-  options?: { timeoutMs?: number },
+  options?: { timeoutMs?: number; submitMessageId?: string },
 ): Promise<SendToAgentChatAndConfirmResult> {
   return sendToAgentChatAndConfirm(
     {
@@ -123,7 +123,7 @@ const DEFAULT_HOST_HANDOFF_TIMEOUT_MS = 15_000;
 
 export async function sendDesignSourceHandoffAndConfirm(
   opts: AgentChatMessage,
-  options?: { timeoutMs?: number },
+  options?: { timeoutMs?: number; submitMessageId?: string },
 ): Promise<DesignSourceHandoffResult> {
   if (isEmbedChromeRequested() && isBuilderHostEmbed()) {
     const posted = sendToHostChat({

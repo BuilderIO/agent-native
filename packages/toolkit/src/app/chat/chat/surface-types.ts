@@ -12,6 +12,7 @@ import type {
   ChatThreadSnapshot,
 } from "@agent-native/core/client/agent-chat";
 import type { AgentChatRuntime } from "@agent-native/core/client/agent-chat";
+import type { CreateAgentNativeChatRuntimeOptions } from "@agent-native/core/client/agent-chat";
 import type { ReasoningEffort } from "@agent-native/core/shared";
 import type { ThinkingDisplay } from "@agent-native/core/shared/thinking-display";
 import type {
@@ -19,6 +20,9 @@ import type {
   AgentSuggestionInput,
   ComposerContextMenuItem,
   ComposerContextSnapshot,
+  MentionItem,
+  MentionMediaRenderer,
+  MentionPopoverOptions,
   Reference,
 } from "@agent-native/toolkit/composer";
 import type {
@@ -29,6 +33,7 @@ import type {
 import type { ExportedMessageRepository } from "@assistant-ui/react";
 import type * as React from "react";
 
+import type { AgentUserMessageMentionsRenderInput } from "../../agentkit/react/components.js";
 import type { AgentKitWorkedForSummaryRenderProps } from "../../agentkit/react/context.js";
 import type { AgentChatDataChartLayout } from "../../agentkit/react/data-chart-layout.js";
 import type { AgentMessageContentOrderResolver } from "../../agentkit/react/message-content-order.js";
@@ -142,6 +147,9 @@ export type AssistantChatThreadFooterSlot =
       threadId: string | null;
       tabId: string | null;
     }) => React.ReactNode);
+
+/** Key of the composer item that names the resource a scoped chat is open on. */
+export const AGENT_RESOURCE_CONTEXT_KEY = "agent-current-resource-context";
 
 export type AssistantChatSuggestionVisibility =
   | "always"
@@ -322,6 +330,8 @@ export interface AssistantChatProps {
   ) => void;
   /** Optional content rendered just above the composer input */
   composerSlot?: React.ReactNode;
+  /** Optional row rendered inside the message box, above its context chips. */
+  composerHeaderSlot?: React.ReactNode;
   composerProviderSetupSlot?: React.ReactNode;
   admitComposerMessage?: (input: {
     text: string;
@@ -389,6 +399,26 @@ export interface AssistantChatProps {
   composerToolbarSlot?: React.ReactNode;
   /** Optional action rendered beside the voice/send controls. */
   composerExtraActionButton?: React.ReactNode;
+  /** Host items for the composer's @ popover, filtered by what the user types. */
+  composerMentionItems?: MentionItem[] | undefined;
+  /** Keep the built-in @ search (files, agents) beside the host items. Defaults to true. */
+  composerIncludeDefaultMentionSearch?: boolean | undefined;
+  /** Opt-in @ popover tweaks. Leaving it out keeps the default popover. */
+  composerMentionPopoverOptions?: MentionPopoverOptions | undefined;
+  /**
+   * Draws mention media (popover rows, composer chips, sent messages) for the
+   * mention kinds the host owns; return undefined to keep the built-in icon.
+   */
+  renderMentionMedia?: MentionMediaRenderer | undefined;
+  /**
+   * "above" takes a sent message's mentions out of its text and shows them as
+   * a row of chips above it. Defaults to "inline".
+   */
+  userMessageMentionPlacement?: "inline" | "above" | undefined;
+  /** Replaces the default chip row when mentions are drawn above the text. */
+  renderUserMessageMentions?:
+    | ((input: AgentUserMessageMentionsRenderInput) => React.ReactNode)
+    | undefined;
   /** Allow file input when storage is ready. Defaults to true. */
   composerAttachmentsEnabled?: boolean;
   /** Show app context menu and selection entries; staged context remains available. */
@@ -476,6 +506,16 @@ export interface AssistantChatProps {
    * this runtime instead of the built-in Agent-Native SSE endpoint.
    */
   runtime?: AgentChatRuntime | undefined;
+  /**
+   * How much earlier tool work the built-in runtime carries into follow-up
+   * messages. When omitted, Core's defaults apply (64 tool calls, 256 KiB in
+   * total, 64 KiB per value). Only positive safe integers override defaults.
+   * The per-value limit is capped at the total byte budget.
+   * Changing a limit value rebuilds the transport;
+   * a new object with the same values does not reset the active chat. Hosts
+   * that supply `runtime` or `createTransport` configure this themselves.
+   */
+  historyLimits?: CreateAgentNativeChatRuntimeOptions["historyLimits"];
   /**
    * Explicitly recreate an injected adapter or runtime when its identity
    * changes. Omit for the production sidebar so parent rerenders do not reset

@@ -1,4 +1,7 @@
-import { normalizePoisonedBoardNestedCoords } from "@shared/board-file";
+import {
+  computeReparentedChildPosition,
+  normalizePoisonedBoardNestedCoords,
+} from "@shared/board-file";
 import {
   buildCodeLayerProjection,
   patchCodeLayerNodeAttributes,
@@ -229,7 +232,7 @@ export function authoredDocumentPositionForNode(
   }
 }
 
-export function authoredAbsoluteChildOriginForNode(
+function authoredAbsoluteChildOriginForNode(
   content: string,
   parentAttrId: string,
 ): { x: number; y: number } | null {
@@ -476,6 +479,24 @@ export function getAbsolutePositioningForNodeInHtml(
   } catch {
     return null;
   }
+}
+
+export function authoredReparentedChildPosition(
+  content: string,
+  nodeAttrId: string,
+  newParentAttrId: string,
+): { x: number; y: number } | null {
+  const sourcePosition = getAbsolutePositioningForNodeInHtml(
+    content,
+    nodeAttrId,
+  );
+  const childOrigin = authoredAbsoluteChildOriginForNode(
+    content,
+    newParentAttrId,
+  );
+  return sourcePosition && childOrigin
+    ? computeReparentedChildPosition(sourcePosition, childOrigin)
+    : null;
 }
 
 export function warnIfPoisonedBoardCoordsNormalized(
