@@ -72,7 +72,7 @@ export function facts() {
   return {
     look: root.classList.contains("skin"),
     leftovers: document.querySelectorAll(
-      ".skin,.frame-left,.frame-right,.frame-views,.editor-chat-tabs,.editor-chat-history,.markdown-switch,.skin-glyph,.floats-over-columns,[style*='--skin-']",
+      ".skin,.frame-left,.frame-right,.frame-views,.editor-chat-tabs,.editor-chat-history,.markdown-switch,.skin-glyph,.floats-over-columns,.titlebar-button-areas,[style*='--skin-']",
     ).length,
     signIn: /\bSign In\b/.test(text(".part.titlebar")),
     commandCenter: seen(".part.titlebar .command-center"),
@@ -83,12 +83,14 @@ export function facts() {
       ".part.editor .monaco-editor .monaco-editor-background, .part.editor .monaco-editor",
       "backgroundColor",
     ),
-    composerFont: css(
-      ".part.auxiliarybar .interactive-input-part .view-lines",
-      "fontFamily",
-    ),
+    composer: ["padding", "borderRadius", "backgroundColor"]
+      .map((name) =>
+        css(".part.auxiliarybar .interactive-input-part .chat-input-container", name),
+      )
+      .join(),
     sidebar: width(".part.sidebar"),
-    chat: width(".part.auxiliarybar"),
+    // The whole column. VS Code's own look leaves a gap around the pane inside it.
+    chat: width(".split-view-view:has(> .part.auxiliarybar)"),
     accountBelow: seen(".part.sidebar .sessions-account-titlebar-widget"),
     accountAbove: seen(".part.titlebar .sessions-account-titlebar-widget"),
     accountBusy: seen(
@@ -199,18 +201,89 @@ export function titleBar(expected) {
   };
 }
 
-/** Whether the page marks this point as a place to drag the window. It reads the marks and moves nothing. */
-export function drags({ x, y }) {
-  const inside = [...document.querySelectorAll("*")].filter((el) => {
-    const r = el.getBoundingClientRect();
-    return x >= r.x && x < r.right && y >= r.y && y < r.bottom;
-  });
-  const region = (el) => getComputedStyle(el).getPropertyValue("app-region");
-  return (
-    inside.some((el) => region(el) === "drag") &&
-    !inside.some((el) => region(el) === "no-drag")
-  );
+/**
+ * What the page marks for dragging the window. Where marks overlap, the Mac app takes the last one in page order,
+ * whatever is painted on top. `strip` is a free point of the bar at the top, between `from` and `to`. `buttons` are the
+ * places of the visible buttons up there, and `clear` says that a click on each belongs to the button.
+ * It reads the marks and moves nothing.
+ */
+export function dragMarks({ from, to, height }) {
+  const marks = [...document.querySelectorAll("*")]
+    .flatMap((el) => {
+      const r = el.getBoundingClientRect();
+      return ["", "::before"].map((part) => {
+        const css = getComputedStyle(el, part || undefined);
+        const px = (name) => parseFloat(css[name]) || 0;
+        return {
+          mark: (!part || css.content !== "none") && css.getPropertyValue("app-region"),
+          r: part
+            ? new DOMRect(r.x + px("left"), r.y + px("top"), px("width"), px("height"))
+            : r,
+          seen: r.width && r.height && css.visibility === "visible",
+        };
+      });
+    })
+    .filter(({ mark, r, seen }) => seen && r.width && r.height && /^(no-)?drag$/.test(mark));
+  const drags = (x, y) =>
+    marks.findLast(
+      ({ r }) => x >= r.left && x < r.right && y >= r.top && y < r.bottom,
+    )?.mark === "drag";
+  const y = Math.round(height / 2);
+  const free = [];
+  for (let x = from; x < to; x += 2)
+    if ([-10, 0, 10].every((d) => drags(x + d, y))) free.push(x);
+  const buttons = [
+    ...document.querySelectorAll(
+      ".part.titlebar :is(.frame-button, .action-item:not(.separator) > .action-label), .chat-composite-bar-toolbar-floating .action-label",
+    ),
+  ]
+    .filter((el) => {
+      const r = el.getBoundingClientRect();
+      return (
+        r.width > 0 &&
+        r.height > 0 &&
+        r.bottom <= height + 4 &&
+        el.checkVisibility({ opacityProperty: true, visibilityProperty: true }) &&
+        !el.closest(".disabled") &&
+        el.contains(
+          document.elementFromPoint((r.left + r.right) / 2, (r.top + r.bottom) / 2),
+        )
+      );
+    })
+    .map((el) => {
+      const r = el.getBoundingClientRect();
+      return [Math.round((r.left + r.right) / 2), Math.round((r.top + r.bottom) / 2)];
+    });
+  return {
+    strip: free.length ? [free[free.length >> 1], y] : undefined,
+    buttons,
+    clear: buttons.every(([a, b]) => !drags(a, b)),
+  };
 }
+
+/** Counts real presses at the top of the window and keeps them from doing anything. */
+export function catchPresses(on) {
+  const names = ["pointerdown", "mousedown", "pointerup", "mouseup", "click"];
+  globalThis.__presses ??= {
+    clicks: [],
+    take(e) {
+      if (e.type === "click") this.clicks.push([Math.round(e.clientX), Math.round(e.clientY)]);
+      e.stopImmediatePropagation();
+      e.preventDefault();
+    },
+    handleEvent(e) {
+      this.take(e);
+    },
+  };
+  for (const name of names)
+    globalThis[on ? "addEventListener" : "removeEventListener"](
+      name,
+      globalThis.__presses,
+      true,
+    );
+  globalThis.__presses.clicks = [];
+}
+export const presses = () => globalThis.__presses.clicks;
 
 /** Remembers whether any part of the look ever appeared, from the first moment of a page. */
 export function watchForLook() {

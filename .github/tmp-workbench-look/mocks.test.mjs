@@ -18,7 +18,7 @@ import test from "node:test";
 
 import { plainGit, verifySource } from "./identity.mjs";
 import { captures, fileOf, published, widths } from "./media.mjs";
-import { compare, runCases } from "./runner.mjs";
+import { compare, runCases, until } from "./runner.mjs";
 import { run, shoot } from "./shoot.mjs";
 import { stage } from "./stage.mjs";
 
@@ -335,4 +335,15 @@ test("source identity: the Git LFS failure of the first run, and each other diff
   assert.equal(result({ src: dir }), "HEAD_GIT_ERROR 128");
   writeFileSync(join(src, "extra"), "");
   assert.equal(result(), "EXTRA_FILES 1");
+});
+
+test("a question that throws has no answer yet, and stops in time", async () => {
+  let n = 0;
+  const answer = () => {
+    if (++n < 3) throw Error("no such file");
+    return "yes";
+  };
+  assert.equal(await until(answer), "yes");
+  await assert.rejects(until(() => assert.fail(), 50), /timeout/);
+  await assert.rejects(until(async () => assert.fail(), 50), /timeout/);
 });

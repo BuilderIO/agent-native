@@ -614,7 +614,7 @@ index 5734b3ec38d82bb6619eb0d1320733d12c383b42..45c9fadc22db6df1fd4398f2b7e4f6ac
  
  		// Restore the full grid-allocated dimensions so that Part.relayout() works correctly.
 diff --git a/src/vs/sessions/browser/parts/titlebarPart.ts b/src/vs/sessions/browser/parts/titlebarPart.ts
-index af675acef8cd140fc44b53471d32228a890cb4a0..efeb98408b7023609ac538eeb85c384b8a75f8d5 100644
+index af675acef8cd140fc44b53471d32228a890cb4a0..35fff39d1f95a091b0f721e6b2ecbba488213054 100644
 --- a/src/vs/sessions/browser/parts/titlebarPart.ts
 +++ b/src/vs/sessions/browser/parts/titlebarPart.ts
 @@ -12,12 +12,12 @@ import { hasCustomTitlebar, hasNativeTitlebar, DEFAULT_CUSTOM_TITLEBAR_HEIGHT, T
@@ -680,7 +680,7 @@ index af675acef8cd140fc44b53471d32228a890cb4a0..efeb98408b7023609ac538eeb85c384b
  				this._onDidChange.fire(undefined);
  			}
  		}));
-@@ -422,6 +440,28 @@ export class TitlebarPart extends Part implements ITitlebarPart {
+@@ -422,6 +440,36 @@ export class TitlebarPart extends Part implements ITitlebarPart {
  			this.registerOverflowManagedToolBar(windowLayoutContainer, windowLayoutToolBar);
  		}
  
@@ -692,7 +692,15 @@ index af675acef8cd140fc44b53471d32228a890cb4a0..efeb98408b7023609ac538eeb85c384b
 +				const observer = widths.add(new DisposableResizeObserver('TitlebarPart.content', () => this.publishContentWidths(), getWindow(parent)));
 +				widths.add(observer.observe(this.leftContent));
 +				widths.add(observer.observe(this.rightContent));
-+				const style = this.layoutService.getContainer(getWindow(parent)).style;
++				const container = this.layoutService.getContainer(getWindow(parent));
++				const style = container.style;
++				// The native window takes the last mark in page order where drag areas overlap. The columns come after the title
++				// bar, so its buttons have to be marked once more after them, or a click on one would move the window.
++				const buttons = append(container, $('.titlebar-button-areas'));
++				append(buttons, $('.left'));
++				append(buttons, $('.center'));
++				append(buttons, $('.right'));
++				widths.add(toDisposable(() => buttons.remove()));
 +				widths.add(toDisposable(() => {
 +					style.removeProperty('--skin-titlebar-left-width');
 +					style.removeProperty('--skin-titlebar-right-width');
@@ -709,7 +717,7 @@ index af675acef8cd140fc44b53471d32228a890cb4a0..efeb98408b7023609ac538eeb85c384b
  		// Context menu on the titlebar
  		this._register(addDisposableListener(this.rootContainer, EventType.CONTEXT_MENU, e => {
  			EventHelper.stop(e);
-@@ -472,9 +512,20 @@ export class TitlebarPart extends Part implements ITitlebarPart {
+@@ -472,9 +520,20 @@ export class TitlebarPart extends Part implements ITitlebarPart {
  		// Laid out in the window it is in, which it may have been moved to since it was created.
  		this.trackFullscreenOfWindow();
  		this.updateLayout();
@@ -732,7 +740,7 @@ index af675acef8cd140fc44b53471d32228a890cb4a0..efeb98408b7023609ac538eeb85c384b
  	}
  
  	private registerOverflowManagedToolBar(element: HTMLElement, toolBar: MenuWorkbenchToolBar): void {
-@@ -574,6 +625,10 @@ export class MainTitlebarPart extends TitlebarPart {
+@@ -574,6 +633,10 @@ export class MainTitlebarPart extends TitlebarPart {
  	) {
  		super(Parts.TITLEBAR_PART, mainWindow, contextMenuService, configurationService, instantiationService, themeService, storageService, layoutService, contextKeyService, hostService);
  	}
@@ -2120,10 +2128,10 @@ index 0000000000000000000000000000000000000000..8c4125515e1ec3dc9407cc11bc1400c6
 +}
 diff --git a/src/vs/sessions/contrib/skin/browser/media/agents.css b/src/vs/sessions/contrib/skin/browser/media/agents.css
 new file mode 100644
-index 0000000000000000000000000000000000000000..880b81e77b462410a47a12197cdf02a252092662
+index 0000000000000000000000000000000000000000..6cd8f3e78826448832624ecd05c439440263f39c
 --- /dev/null
 +++ b/src/vs/sessions/contrib/skin/browser/media/agents.css
-@@ -0,0 +1,872 @@
+@@ -0,0 +1,919 @@
 +/*---------------------------------------------------------------------------------------------
 + *  Copyright (c) Microsoft Corporation. All rights reserved.
 + *  Licensed under the MIT License. See License.txt in the project root for license information.
@@ -2235,6 +2243,39 @@ index 0000000000000000000000000000000000000000..880b81e77b462410a47a12197cdf02a2
 +}
 +
 +.monaco-workbench.skin.agent-sessions-workbench.nosidebar .part.titlebar.floats-over-columns > .sessions-titlebar-container.has-center > .titlebar-center {
++	left: var(--skin-titlebar-left-width, 0px);
++}
++
++/* Where the floating title bar has buttons, marked after the columns so that a click on one does not move the window */
++.monaco-workbench.skin.agent-sessions-workbench > .titlebar-button-areas {
++	position: absolute;
++	inset: 0 0 auto 0;
++	pointer-events: none;
++
++	> div {
++		position: absolute;
++		top: 0;
++		height: var(--skin-header-height);
++		-webkit-app-region: no-drag;
++	}
++
++	> .left {
++		left: 0;
++		width: var(--skin-titlebar-left-width, 0px);
++	}
++
++	> .center {
++		left: calc(var(--skin-sidebar-width, 260px) - 66px);
++		width: 52px;
++	}
++
++	> .right {
++		right: 0;
++		width: var(--skin-titlebar-right-width, 0px);
++	}
++}
++
++.monaco-workbench.skin.agent-sessions-workbench.nosidebar > .titlebar-button-areas > .center {
 +	left: var(--skin-titlebar-left-width, 0px);
 +}
 +
@@ -2552,6 +2593,20 @@ index 0000000000000000000000000000000000000000..880b81e77b462410a47a12197cdf02a2
 +}
 +
 +/* ---- Chat column ---- */
++
++/* An empty chat has no header of its own to move the window by */
++.monaco-workbench.skin.agent-sessions-workbench .part.sessionspart:has(.new-chat-widget-container)::before {
++	content: "";
++	position: absolute;
++	inset: 0 0 auto 0;
++	height: var(--skin-header-height);
++	pointer-events: none;
++	-webkit-app-region: drag;
++}
++
++.monaco-workbench.skin.agent-sessions-workbench .chat-composite-bar-toolbar-floating {
++	-webkit-app-region: no-drag;
++}
 +
 +.monaco-workbench.skin.agent-sessions-workbench {
 +	.chat-composite-bar.session-header-bar {
@@ -3271,7 +3326,7 @@ index 67dfe56f34fbb15c314f41afe61cc3de074f5a93..767267ec5a866e863e2a540a8202103e
  		function restoredPanel(desktop: boolean): boolean {
  			const workbench = createWorkbenchHarness();
 diff --git a/src/vs/workbench/browser/layout.ts b/src/vs/workbench/browser/layout.ts
-index c8c2fbadea8e2e3f6abd8882eaac37ae3659c81d..c57cfb2ad76c18d76bebf30584ccd8c411952357 100644
+index c8c2fbadea8e2e3f6abd8882eaac37ae3659c81d..9a596c2bb8642c747d81581be562bdf948df768d 100644
 --- a/src/vs/workbench/browser/layout.ts
 +++ b/src/vs/workbench/browser/layout.ts
 @@ -3,6 +3,8 @@
@@ -3299,7 +3354,28 @@ index c8c2fbadea8e2e3f6abd8882eaac37ae3659c81d..c57cfb2ad76c18d76bebf30584ccd8c4
  			mainContainerDimension: this._mainContainerDimension,
  			resetLayout: Boolean(this.layoutOptions?.resetLayout)
  		});
-@@ -4042,6 +4046,7 @@ enum LegacyWorkbenchLayoutSettings {
+@@ -1862,10 +1866,19 @@ export abstract class Layout extends Disposable implements IWorkbenchLayoutServi
+ 		this._register(Event.any(this.paneCompositeService.onDidPaneCompositeOpen, this.paneCompositeService.onDidPaneCompositeClose)(() => {
+ 
+ 			// Auxiliary Bar State
+-			this.stateModel.setInitializationValue(LayoutStateKeys.AUXILIARYBAR_EMPTY, this.paneCompositeService.getPaneCompositeIds(ViewContainerLocation.AuxiliaryBar).length === 0);
++			this.stateModel.setInitializationValue(LayoutStateKeys.AUXILIARYBAR_EMPTY, this.isAuxiliaryBarEmpty());
+ 		}));
+ 	}
+ 
++	private isAuxiliaryBarEmpty(): boolean {
++		if (this.paneCompositeService.getPaneCompositeIds(ViewContainerLocation.AuxiliaryBar).length > 0) {
++			return false;
++		}
++		// Without its bar of view containers, as in the compact look, the part has no ids to tell even while it shows a view.
++		return !isSkinOn(this.configurationService) || !this.viewDescriptorService.getViewContainersByLocation(ViewContainerLocation.AuxiliaryBar)
++			.some(container => this.viewDescriptorService.getViewContainerModel(container).activeViewDescriptors.length > 0);
++	}
++
+ 	/**
+ 	 * Creates the grid of the parts from the state of the layout.
+ 	 */
+@@ -4042,11 +4055,12 @@ enum LegacyWorkbenchLayoutSettings {
  }
  
  interface ILayoutStateLoadConfiguration {
@@ -3307,7 +3383,13 @@ index c8c2fbadea8e2e3f6abd8882eaac37ae3659c81d..c57cfb2ad76c18d76bebf30584ccd8c4
  	readonly mainContainerDimension: IDimension;
  	readonly resetLayout: boolean;
  }
-@@ -4054,6 +4059,8 @@ class LayoutStateModel extends Disposable {
+ 
+-class LayoutStateModel extends Disposable {
++export class LayoutStateModel extends Disposable {
+ 
+ 	static readonly STORAGE_PREFIX = 'workbench.';
+ 
+@@ -4054,6 +4068,8 @@ class LayoutStateModel extends Disposable {
  	readonly onDidChangeState = this._onDidChangeState.event;
  
  	private readonly stateCache = new Map<string, unknown>();
@@ -3316,7 +3398,7 @@ index c8c2fbadea8e2e3f6abd8882eaac37ae3659c81d..c57cfb2ad76c18d76bebf30584ccd8c4
  
  	private readonly isNew: {
  		[StorageScope.WORKSPACE]: boolean;
-@@ -4133,9 +4140,11 @@ class LayoutStateModel extends Disposable {
+@@ -4133,9 +4149,11 @@ class LayoutStateModel extends Disposable {
  		const auxiliaryBarForceMaximized = this.configurationService.getValue(WorkbenchLayoutSettings.AUXILIARYBAR_FORCE_MAXIMIZED);
  		const workbenchState = this.contextService.getWorkbenchState();
  		const mainContainerDimension = configuration.mainContainerDimension;
@@ -3330,7 +3412,7 @@ index c8c2fbadea8e2e3f6abd8882eaac37ae3659c81d..c57cfb2ad76c18d76bebf30584ccd8c4
  		LayoutStateKeys.AUXILIARYBAR_HIDDEN.defaultValue = (() => {
  			if (isWeb && !this.environmentService.remoteAuthority) {
  				return true; // not required in web if unsupported
-@@ -4176,6 +4185,19 @@ class LayoutStateModel extends Disposable {
+@@ -4176,6 +4194,19 @@ class LayoutStateModel extends Disposable {
  		LayoutStateKeys.PANEL_SIZE.defaultValue = (this.stateCache.get(LayoutStateKeys.PANEL_POSITION.name) ?? isHorizontal(LayoutStateKeys.PANEL_POSITION.defaultValue)) ? mainContainerDimension.height / 3 : mainContainerDimension.width / 4;
  		LayoutStateKeys.PANEL_POSITION.defaultValue = positionFromString(this.configurationService.getValue(WorkbenchLayoutSettings.PANEL_POSITION) ?? 'bottom');
  
@@ -3350,7 +3432,7 @@ index c8c2fbadea8e2e3f6abd8882eaac37ae3659c81d..c57cfb2ad76c18d76bebf30584ccd8c4
  		// Apply all defaults
  		for (key in LayoutStateKeys) {
  			const stateKey = LayoutStateKeys[key];
-@@ -4229,7 +4251,7 @@ class LayoutStateModel extends Disposable {
+@@ -4229,7 +4260,7 @@ class LayoutStateModel extends Disposable {
  		}
  
  		// Restrict auxiliary bar size in case of small window dimensions
@@ -3359,7 +3441,7 @@ index c8c2fbadea8e2e3f6abd8882eaac37ae3659c81d..c57cfb2ad76c18d76bebf30584ccd8c4
  			this.setInitializationValue(LayoutStateKeys.SIDEBAR_SIZE, Math.min(300, configuration.mainContainerDimension.width / 4));
  			this.setInitializationValue(LayoutStateKeys.AUXILIARYBAR_SIZE, Math.min(300, configuration.mainContainerDimension.width / 4));
  		}
-@@ -4329,6 +4351,17 @@ class LayoutStateModel extends Disposable {
+@@ -4329,6 +4360,17 @@ class LayoutStateModel extends Disposable {
  
  	private saveKeyToStorage<T extends StorageKeyType>(key: WorkbenchLayoutStateKey<T>): void {
  		const value = this.stateCache.get(key.name) as T;
@@ -11470,6 +11552,108 @@ index 6ef6ef0388b4fe69c6a17cd523ac1b9824c5f1e7..9fba4743d8d3d82fa9477c02a9492ab0
  	// with the command center enabled, we should always show
  	if (configurationService.getValue<boolean>(LayoutSettings.COMMAND_CENTER)) {
  		return false;
+diff --git a/src/vs/workbench/test/browser/layout.test.ts b/src/vs/workbench/test/browser/layout.test.ts
+index d57536f8807a4717227eb35be3b26026151ead47..d198a98581963a7131ccefbecc1291ec99ea6394 100644
+--- a/src/vs/workbench/test/browser/layout.test.ts
++++ b/src/vs/workbench/test/browser/layout.test.ts
+@@ -14,13 +14,17 @@ import { Emitter, Event } from '../../../base/common/event.js';
+ import { toDisposable } from '../../../base/common/lifecycle.js';
+ import { mock, upcastPartial } from '../../../base/test/common/mock.js';
+ import { ensureNoDisposablesAreLeakedInTestSuite } from '../../../base/test/common/utils.js';
+-import { Layout } from '../../browser/layout.js';
++import { TestExperimentConfigurationService } from '../../../platform/configuration/test/common/testConfigurationService.js';
++import { Layout, LayoutStateModel } from '../../browser/layout.js';
+ import { Part, updateSashEndpoints } from '../../browser/part.js';
+ import { IPartsLayoutState, PanelAlignment, Parts, Position, positionToString } from '../../services/layout/browser/layoutService.js';
+ import { NullExtensionService } from '../../services/extensions/common/extensions.js';
+ import { NullTelemetryService } from '../../../platform/telemetry/common/telemetryUtils.js';
+ import { Registry } from '../../../platform/registry/common/platform.js';
+ import { Extensions as ViewExtensions, IViewDescriptor, IViewsRegistry, ViewContainer, ViewContainerLocation } from '../../common/views.js';
++import { SKIN_SETTING_ID } from '../../contrib/skin/common/skin.js';
++import { TestContextService, TestStorageService } from '../common/workbenchTestServices.js';
++import { TestEnvironmentService } from './workbenchTestServices.js';
+ import '../../browser/media/floatingPanels.css';
+ import '../../browser/parts/panel/media/panelpart.css';
+ 
+@@ -1943,3 +1947,78 @@ suite('Workbench layout chat part', () => {
+ 		});
+ 	});
+ });
++
++suite('Workbench layout secondary side bar in the compact look', () => {
++	const store = ensureNoDisposablesAreLeakedInTestSuite();
++
++	/** The keys that `Layout` reads and writes, by the names they are stored under. */
++	const HIDDEN = { name: 'auxiliaryBar.hidden' };
++	const SIZE = { name: 'auxiliaryBar.size' };
++	const EMPTY = { name: 'auxiliaryBar.empty' };
++
++	function isEmpty(look: boolean, ids: string[], activeViews: number): boolean {
++		const layout = store.add(new class extends Layout {
++			protected override getPart(): Part { throw new Error('not needed'); }
++		}(mainWindow.document.body));
++		Object.assign(layout, {
++			configurationService: { getValue: (key: string) => key === SKIN_SETTING_ID ? look : undefined },
++			paneCompositeService: { getPaneCompositeIds: () => ids },
++			viewDescriptorService: {
++				getViewContainersByLocation: () => [{}],
++				getViewContainerModel: () => ({ activeViewDescriptors: new Array(activeViews).fill({}) }),
++			},
++		});
++		return (Reflect.get(layout, 'isAuxiliaryBarEmpty') as () => boolean).call(layout);
++	}
++
++	/** One window after another on the same storage, as after quitting and opening again. */
++	function windows() {
++		const storage = store.add(new TestStorageService());
++		return (look: boolean, use?: (set: (key: { name: string }, value: unknown) => void) => void) => {
++			// The look only changes defaults, so nothing here counts as the user's own setting.
++			const configuration = new TestExperimentConfigurationService({
++				[SKIN_SETTING_ID]: look,
++				'workbench.secondarySideBar.defaultVisibility': look ? 'visible' : 'visibleInWorkspace',
++				'workbench.activityBar.location': look ? 'hidden' : 'default',
++				'workbench.statusBar.visible': true,
++			});
++			store.add(configuration.onDidChangeConfigurationEmitter);
++			const model = store.add(new LayoutStateModel(storage, configuration, new TestContextService(), TestEnvironmentService));
++			model.load({ compact: look, mainContainerDimension: { width: 1440, height: 900 }, resetLayout: false });
++			const get = (key: { name: string }) => (Reflect.get(model, 'stateCache') as Map<string, unknown>).get(key.name);
++			const state = { hidden: get(HIDDEN), size: get(SIZE) };
++			// Opening a view in the part tells whether it is empty
++			const set = (key: { name: string }, value: unknown) => (Reflect.get(model, 'stateCache') as Map<string, unknown>).set(key.name, value);
++			set(EMPTY, isEmpty(look, look ? [] : ['chat'], 1));
++			use?.(set);
++			model.save(true, true);
++			return state;
++		};
++	}
++
++	test('a part without its bar of view containers is empty only without views, and as before without the look', () => {
++		assert.deepStrictEqual({
++			lookWithView: isEmpty(true, [], 1),
++			lookWithoutView: isEmpty(true, [], 0),
++			lookWithBar: isEmpty(true, ['chat'], 0),
++			standardWithoutBar: isEmpty(false, [], 1),
++			standard: isEmpty(false, ['chat'], 1),
++		}, { lookWithView: false, lookWithoutView: true, lookWithBar: false, standardWithoutBar: true, standard: false });
++	});
++
++	test('comes back on every start at its width, and the standard layout is back once the look is off', () => {
++		const open = windows();
++		assert.deepStrictEqual([open(true), open(true), open(true), open(false), open(true)], [
++			{ hidden: false, size: 327 }, { hidden: false, size: 327 }, { hidden: false, size: 327 },
++			{ hidden: false, size: 300 }, { hidden: false, size: 300 },
++		]);
++	});
++
++	test('stays closed once closed, and keeps a chosen width', () => {
++		const open = windows();
++		open(true, set => { set(HIDDEN, true); set(SIZE, 450); });
++		assert.deepStrictEqual([open(true), open(true), open(false)], [
++			{ hidden: true, size: 450 }, { hidden: true, size: 450 }, { hidden: true, size: 450 },
++		]);
++	});
++});
 diff --git a/src/vs/workbench/workbench.common.main.ts b/src/vs/workbench/workbench.common.main.ts
 index 9eaae1fd87ba0a028c39bc5007ea6fa8f53def79..85d4586c0aa028d72a77d635820f9fe89b7ecaee 100644
 --- a/src/vs/workbench/workbench.common.main.ts

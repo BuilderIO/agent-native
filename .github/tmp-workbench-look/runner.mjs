@@ -1,5 +1,7 @@
 // Runs the cases one after another and compares two versions. Kept apart so that the failure paths can be tested.
 
+import { setTimeout as delay } from "node:timers/promises";
+
 /** False when a case failed. If an app might still be open, nothing is deleted and no other case starts. */
 export async function runCases(names, { run, close, clean, log }) {
   let ok = true;
@@ -59,4 +61,15 @@ export function compare(a, b, views, { read, log }) {
     });
   }
   return complete;
+}
+
+/** Repeats a question until it has an answer. A question that throws, at once or later, only has none yet. */
+export async function until(test, ms = 20_000) {
+  for (const end = Date.now() + ms; ; await delay(120)) {
+    const value = await Promise.resolve()
+      .then(test)
+      .catch(() => undefined);
+    if (value) return value;
+    if (Date.now() >= end) throw Error("timeout");
+  }
 }

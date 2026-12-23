@@ -42,6 +42,7 @@ export const published = {
   look: [
     ...pictures("on", views),
     ...pictures("switched", [...views, "untouched", "chosen-on", "chosen-off"]),
+    ...pictures("again", ["first", "third", "closed", "off"]),
     ...pictures("chip", ["included", "excluded"]),
     ...pictures("off", views),
     ...pictures("title", titles),

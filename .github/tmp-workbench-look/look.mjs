@@ -3,7 +3,7 @@
 // The public log gets fixed names, numbers and yes or no. Everything written here stays on the runner: stage.mjs later
 // picks the named pictures of a phase that passed.
 import assert from "node:assert/strict";
-import { execFileSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
 import fs from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, join, resolve } from "node:path";
@@ -13,17 +13,19 @@ import { sandboxed, trustOnly } from "../tmp-chat-standin/trust.ts";
 import { IdentityError, plainGit, verifySource } from "./identity.mjs";
 import { absent, captures, size, titles, views, widths } from "./media.mjs";
 import {
+  catchPresses,
   describe,
-  drags,
+  dragMarks,
   facts,
   notices,
+  presses,
   titleBar,
   watchForLook,
 } from "./page.mjs";
 import { makeProject } from "./project.mjs";
-import { compare, lineOf, runCases } from "./runner.mjs";
+import { compare, lineOf, runCases, until } from "./runner.mjs";
 
-const [phase, srcArg, outArg, patchArg, asks] = process.argv.slice(2);
+const [phase, srcArg, outArg, patchArg, asks, mouse] = process.argv.slice(2);
 const src = fs.realpathSync(srcArg);
 const out = fs.realpathSync(outArg);
 const patch = resolve(patchArg);
@@ -50,13 +52,6 @@ const check = (name, ok, fields = {}) => {
   if (!ok) failed = true;
   log("CHECK", { case: caseName, name, ok: !!ok, ...fields });
 };
-async function until(test, ms = 20_000) {
-  for (const end = Date.now() + ms; ; await delay(120)) {
-    const value = await Promise.resolve(test()).catch(() => undefined);
-    if (value) return value;
-    assert(Date.now() < end, "timeout");
-  }
-}
 /** The build must be VS Code's pinned source, with exactly the published patch or without it. */
 function verifyBuild(patched) {
   stage = "BUILD_IDENTITY";
@@ -78,6 +73,72 @@ function verifyBuild(patched) {
         .includes("/contrib/skin/"),
       patched,
     );
+}
+
+/** VS Code's own type check, and the unit tests of the files that the look changes here. Only counts and codes are logged. */
+function unitTests() {
+  stage = "TYPES";
+  const run = (file, args, env) =>
+    spawnSync(file, args, {
+      cwd: src,
+      env,
+      encoding: "utf8",
+      timeout: 9 * 60_000,
+      killSignal: "SIGKILL",
+      maxBuffer: 64 * 1024 ** 2,
+      stdio: ["ignore", "pipe", "pipe"],
+    });
+  const home = fs.realpathSync(fs.mkdtempSync("/tmp/cs-"));
+  const env = {
+    HOME: home,
+    CFFIXED_USER_HOME: home,
+    TMPDIR: home,
+    PATH: dirname(process.execPath) + ":/usr/bin:/bin:/usr/sbin:/sbin",
+    LANG: "en_US.UTF-8",
+  };
+  const types = run(
+    join(src, "node_modules/.bin/tsc"),
+    ["--project", "./src/tsconfig.json", "--noEmit", "--skipLibCheck"],
+    env,
+  );
+  const codes = [...types.stdout.matchAll(/error TS(\d+)/g)].map((m) => Number(m[1]));
+  check("types", types.status === 0, {
+    status: types.status,
+    errors: codes.length,
+    first: codes.slice(0, 5),
+  });
+  stage = "UNIT_TESTS";
+  const files = [
+    "vs/workbench/test/browser/layout.test.ts",
+    "vs/workbench/test/browser/parts/auxiliaryBarPart.test.ts",
+    "vs/workbench/contrib/skin/test/browser/skinDefaults.test.ts",
+    "vs/sessions/test/browser/titlebarPart.test.ts",
+    "vs/sessions/test/browser/workbench.test.ts",
+  ];
+  const tests = run(
+    join(src, ".build/electron/My Code.app/Contents/MacOS/My Code"),
+    [
+      "test/unit/electron/index.js",
+      "--use-mock-keychain",
+      "--password-store=basic",
+      ...files.flatMap((file) => ["--run", "src/" + file]),
+    ],
+    env,
+  );
+  const count = (word) =>
+    Number(new RegExp(`^\\s*(\\d+) ${word}\\b`, "m").exec(tests.stdout)?.[1] ?? 0);
+  check("unit_tests", tests.status === 0 && count("passing") > 100 && !count("failing"), {
+    status: tests.status,
+    passing: count("passing"),
+    failing: count("failing"),
+  });
+  check(
+    "new_unit_tests_ran",
+    ["comes back on every start at its width", "stays closed once closed", "is empty only without views"].every(
+      (title) => tests.stdout.includes(title),
+    ),
+  );
+  fs.rmSync(home, { recursive: true, force: true, maxRetries: 3 });
 }
 
 function removeMod() {
@@ -181,6 +242,58 @@ function makeProfile({ look, agents = true, standIn = false }) {
   for (const file of stores) write(file, JSON.stringify(settings, null, 2));
   trustOnly(join(root, "shared"), work);
   return { root, work, env, settings, stores };
+}
+
+/** One real click or drag at a point of the window. Only fixed codes and numbers come back. */
+function press(id, x, y, ...by) {
+  return JSON.parse(
+    execFileSync(
+      mouse,
+      [id, app.process().pid, x, y, ...by].map((n) => String(Math.round(n))),
+      { encoding: "utf8", timeout: 15_000, env: { GITHUB_ACTIONS: "true" } },
+    ),
+  );
+}
+/** Clicks every button at the top with the real mouse, without letting it act, and moves the window by its free strips. */
+async function pressTop(page, id, name, strips) {
+  stage = "PRESS_" + name.toUpperCase();
+  const window = await app.browserWindow(page);
+  await app.evaluate(({ app }) => app.focus({ steal: true }));
+  await window.evaluate((w) => w.focus());
+  await delay(500);
+  const found = [];
+  for (const strip of strips)
+    found.push(await page.evaluate(dragMarks, { ...strip, height: 40 }));
+  const { buttons } = found[0];
+  await page.evaluate(catchPresses, true);
+  let reached = 0;
+  let still = 0;
+  for (const [x, y] of buttons) {
+    const { code, movedX, movedY } = press(id, x, y);
+    if (code !== "OK") log("PRESS", { result: code });
+    assert.equal(code, "OK");
+    const clicks = await page.evaluate(presses);
+    if (clicks.length === reached + 1) reached++;
+    else await page.evaluate(catchPresses, true).then(() => (reached = -99));
+    if (!movedX && !movedY) still++;
+  }
+  await page.evaluate(catchPresses, false);
+  check(name + "_buttons_get_clicks", buttons.length > 0 && reached === buttons.length, {
+    buttons: buttons.length,
+    reached: Math.max(reached, 0),
+    still,
+  });
+  for (const [n, { strip }] of found.entries()) {
+    const moved = strip ? press(id, ...strip, 60, 40) : { code: "NO_STRIP" };
+    check(`${name}_strip_${n + 1}_moves_window`, moved.movedX === 60 && moved.movedY === 40, {
+      result: moved.code,
+      by: [moved.movedX ?? 0, moved.movedY ?? 0],
+    });
+    if (strip && moved.movedX) {
+      await delay(800); // Not a double-click, which would zoom the window.
+      press(id, ...strip, -60, -40);
+    }
+  }
 }
 
 /** Changes a setting the way the Settings editor does: in the file, while the app runs. */
@@ -559,13 +672,28 @@ async function reload(page) {
   );
   await page.locator(editorRoot).waitFor({ timeout: 60_000 });
   await ready(page);
-  return page.evaluate(() => ({
-    seen: globalThis.__lookSeen === true,
-    chat: Math.round(
-      document.querySelector(".part.auxiliarybar").getBoundingClientRect()
-        .width,
-    ),
-  }));
+  return {
+    seen: await page.evaluate(() => globalThis.__lookSeen === true),
+    chat: (await page.evaluate(facts)).chat,
+  };
+}
+/** Quits the app itself, as a person would, and opens the same profile again. */
+async function reopen() {
+  stage = "QUIT";
+  await closeApp();
+  const { page } = await launch();
+  return page;
+}
+const chatIs = (page, open) =>
+  until(async () => (await page.evaluate(facts)).chat > 0 === open, 5000).then(
+    () => true,
+    () => false,
+  );
+/** Checks whether the chat pane is there, and its width when it should be. */
+async function chatPane(page, name, width) {
+  const open = await chatIs(page, width !== 0);
+  const { chat } = await page.evaluate(facts);
+  check(name, open && Math.abs(chat - width) <= 2, { width: chat, expected: width });
 }
 
 const cases = {
@@ -617,7 +745,15 @@ const cases = {
       planOrBuild: agentsOn.planOrBuild,
       thisComputer: agentsOn.thisComputer,
     });
-    check("agents_strip_drags", await agents.evaluate(drags, { x: 190, y: 12 }));
+    const top = await agents.evaluate(dragMarks, { from: 90, to: 260, height: 40 });
+    const chatTop = await agents.evaluate(dragMarks, { from: 300, to: 1440, height: 40 });
+    check("agents_strips_marked", top.strip && chatTop.strip, {
+      sideBar: !!top.strip,
+      chat: !!chatTop.strip,
+    });
+    check("agents_buttons_marked", top.buttons.length > 0 && top.clear, {
+      buttons: top.buttons.length,
+    });
 
     stage = "SWITCH_OFF";
     await page.bringToFront();
@@ -626,26 +762,23 @@ const cases = {
     await delay(3000);
     caseName = "switched";
     const off = await shot(page, "editor");
-    check(
-      "fonts_and_colors_changed",
-      off.code !== editor.code &&
-        off.codeBackground !== editor.codeBackground &&
-        off.composerFont !== editor.composerFont,
-    );
+    for (const name of ["code", "codeBackground", "composer"])
+      check(name + "_changed", off[name] && editor[name] && off[name] !== editor[name]);
     const menuOff = await menu(page);
     const readmeOff = await readme(page);
     plainEditor("switched", off, menuOff, readmeOff);
     check("path_row_lower", parseInt(readmeOff.pathRow) < parseInt(readmeOn.pathRow));
     plainAgents("switched", await shot(agents, "agents"));
-    check(
-      "switched_agents_bar_drags",
-      await agents.evaluate(drags, { x: 420, y: 8 }),
-    );
+    const plainTop = await agents.evaluate(dragMarks, { from: 90, to: 1440, height: 36 });
+    check("switched_agents_marks", plainTop.strip && plainTop.clear, {
+      buttons: plainTop.buttons.length,
+    });
     await closeWindow(agents);
 
     // Widths that nobody chose go back to VS Code's own after a reload. A chosen width stays.
     const untouched = await reload(page);
     check("untouched_width", Math.abs(untouched.chat - 300) <= 2, {
+      on: editor.chat,
       before: off.chat,
       after: untouched.chat,
     });
@@ -656,7 +789,10 @@ const cases = {
     const again = await reload(page);
     check("watcher_sees_look", again.seen);
     stage = "DRAG_PANE";
-    const box = await page.locator(".part.auxiliarybar").boundingBox();
+    check("pane_there_after_switching", await chatIs(page, true), { width: again.chat });
+    const box = await page
+      .locator(".split-view-view:has(> .part.auxiliarybar)")
+      .boundingBox();
     await page.mouse.move(box.x, 500);
     await page.mouse.down();
     await page.mouse.move(box.x + box.width - 450, 500, { steps: 12 });
@@ -672,6 +808,83 @@ const cases = {
       width: kept.chat,
     });
     await shot(page, "chosen-off");
+  },
+
+  /** What a person left comes back after quitting: the chat pane open, closed, and open again. Then the look off. */
+  async again() {
+    let { page } = await launch({ look: true });
+    await lookIs(page, true);
+    const { chat: width } = await shot(page, "first");
+    check("chat_open_at_first", width > 300, { width });
+    for (const start of ["second", "third"]) {
+      page = await reopen();
+      await lookIs(page, true);
+      await chatPane(page, "chat_open_at_" + start, width);
+    }
+    await shot(page, "third");
+    const toggle = "View: Toggle Secondary Side Bar Visibility";
+    await palette(page, toggle);
+    await chatPane(page, "chat_closed", 0);
+    for (const start of ["fourth", "fifth"]) {
+      page = await reopen();
+      await chatPane(page, "chat_closed_at_" + start, 0);
+    }
+    await shot(page, "closed");
+    await palette(page, toggle);
+    await chatPane(page, "chat_shown", width);
+    page = await reopen();
+    await chatPane(page, "chat_open_at_sixth", width);
+    setLook(false);
+    await lookIs(page, false);
+    page = await reopen();
+    await lookIs(page, false);
+    const off = await shot(page, "off");
+    check("off_look_gone", !off.look && off.leftovers === 0, {
+      leftovers: off.leftovers,
+    });
+    check("off_command_center_back", off.commandCenter);
+    check("off_chat_open", off.chat > 0, { width: off.chat });
+  },
+
+  /** The real mouse of this disposable Mac: every button at the top gets its click, and the strip moves the window. */
+  async mouse() {
+    const { page, id } = await launch({ look: true });
+    await lookIs(page, true);
+    await pressTop(page, id, "editor", [{ from: 90, to: 1440 }]);
+    const { agents, id: agentsId } = await openAgents(page, true);
+    await settle(agents);
+    await pressTop(agents, agentsId, "agents", [
+      { from: 90, to: 260 },
+      { from: 300, to: 1440 },
+    ]);
+    // One of them for real: the search button at the top left opens its list.
+    const search = await agents
+      .locator(".part.titlebar .left-toolbar-container .codicon-search:visible")
+      .first()
+      .boundingBox();
+    const list = agents.locator(".quick-input-widget:visible");
+    const { code } = press(
+      agentsId,
+      search.x + search.width / 2,
+      search.y + search.height / 2,
+    );
+    check(
+      "agents_search_opens",
+      await list.waitFor({ timeout: 5000 }).then(() => true, () => false),
+      { result: code },
+    );
+    await agents.keyboard.press("Escape");
+    await list.waitFor({ state: "hidden", timeout: 5000 });
+    // Without the side bar, the chat column alone has to move the window.
+    await agents.keyboard.press("Meta+b");
+    const hidden = await until(
+      async () => !(await agents.evaluate(facts)).sidebar,
+      5000,
+    ).then(() => true, () => false);
+    check("agents_side_bar_hidden", hidden);
+    await pressTop(agents, agentsId, "agents_no_side_bar", [
+      { from: 300, to: 1440 },
+    ]);
   },
 
   /** Step 2: the quiet chip for the open file, with the offline stand-in agent of the chat test. */
@@ -763,13 +976,17 @@ cases.plain = cases.off;
 /** True only when the app has ended and no process still names this case's throwaway folder. */
 async function closeApp() {
   if (app) {
+    const asked = Date.now();
     const child = app.process();
     const ended = () => child.exitCode !== null || child.signalCode !== null;
     await Promise.race([
       app.close().catch(() => {}),
       delay(10_000, undefined, { ref: false }),
     ]);
-    if (!ended()) child.kill("SIGKILL");
+    if (!ended()) {
+      if (stage === "QUIT") check("quits_by_itself", false, { ms: Date.now() - asked });
+      child.kill("SIGKILL");
+    }
     await until(ended, 5000);
     app = undefined;
   }
@@ -818,16 +1035,20 @@ try {
   assert.equal(process.env.GITHUB_ACTIONS, "true");
   assert.equal(process.getegid(), 4321);
   assert(!process.env.GITHUB_TOKEN && !process.env.GH_TOKEN);
-  if (phase === "plain") {
+  if (phase === "unit") {
+    verifyBuild(true);
+    unitTests();
+  } else if (phase === "plain") {
     removeMod();
     verifyBuild(false);
     if (!(await runAll(["plain"]))) failed = true;
     for (const name of ["off", "switched"])
       if (!compareAll(name, "plain")) failed = true;
   } else {
-    assert(phase === "store" || phase === "look");
+    assert(["store", "look", "mouse"].includes(phase));
     verifyBuild(true);
-    const names = phase === "store" ? ["store"] : ["on", "title", "chip", "off"];
+    const names =
+      phase === "look" ? ["on", "again", "title", "chip", "off"] : [phase];
     if (!(await runAll(names))) failed = true;
   }
   if (!failed) {

@@ -66,8 +66,10 @@ jobs:
           mkdir "$RUNNER_TEMP/publish"
           swiftc -O -parse-as-library "$LOOK/record.swift" -o "$RUNNER_TEMP/look-record"
           swiftc -parse-as-library "$LOOK/inspect.swift" -o "$RUNNER_TEMP/look-inspect"
+          swiftc "$LOOK/mouse.swift" -o "$RUNNER_TEMP/look-mouse"
           swiftc "$LOOK/screen.swift" -o "$RUNNER_TEMP/screen"
           "$RUNNER_TEMP/screen"
+          "$RUNNER_TEMP/look-mouse" allowed
           node "$LOOK/build.mjs" "$RUNNER_TEMP/code" "$PATCH"
 
       - name: Take the Store pictures, offline
@@ -123,9 +125,21 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
+      - name: Click and drag with the real mouse, offline
+        id: mouse
+        # Pictures and comparison don't depend on its result, only on its clean end.
+        if: ${{ !cancelled() && steps.look.outputs.network_restored == 'true' }}
+        timeout-minutes: 25
+        run: bash "$LOOK/offline.sh" mouse
+      - name: Check types and run the unit tests, offline
+        id: unit
+        if: ${{ !cancelled() && steps.mouse.outputs.network_restored == 'true' }}
+        timeout-minutes: 25
+        run: bash "$LOOK/offline.sh" unit
+
       - name: Take the mod out and compare with plain VS Code, offline
         id: plain
-        if: ${{ !cancelled() && steps.look_files.outcome == 'success' }}
+        if: ${{ !cancelled() && steps.look_files.outcome == 'success' && steps.unit.outputs.network_restored == 'true' }}
         timeout-minutes: 25
         run: bash "$LOOK/offline.sh" plain
       - name: Pick the pictures of plain VS Code
