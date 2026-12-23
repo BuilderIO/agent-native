@@ -23,13 +23,13 @@ export const clips: AppGuide = {
       "**New recordings are public by default** unless an admin changes the setting. You can limit a video to your team or make it private.",
     ],
   },
+  window: {
+    src: "/store-preview/mods/clips-copy-chapters.webp",
+    width: 1184,
+    height: 740,
+    alt: "The Copy chapters mod in Agent-Native Clips showing a list of chapter times and names",
+  },
   slides: [
-    {
-      src: "/store-preview/mods/clips-copy-chapters.webp",
-      alt: "The Copy chapters mod in Agent-Native Clips showing a list of chapter times and names",
-      caption:
-        "The Copy chapters mod for Agent-Native Clips puts your chapter list on the clipboard.",
-    },
     {
       src: "/store-preview/mods/clips-loop-selection.webp",
       alt: "The Loop selection mod in Agent-Native Clips showing a highlighted line of a transcript and a Stop looping button",

@@ -25,23 +25,16 @@ export const calendar: AppGuide = {
     ],
   },
   window: {
-    src: "/store-preview/guides/calendar/week-agent-native-calendar.webp",
+    src: "/store-preview/guides/google-calendar-alternatives/calendar-focus-blocks-agent-native-calendar.webp",
     width: 1860,
-    height: 1151,
-    alt: "A working week in Agent-Native Calendar, with a design review selected and its details, including a Generate prep brief button, in a panel on the right",
+    height: 1149,
+    alt: "A working week in Agent-Native Calendar with three suggested focus blocks listed along the bottom",
   },
-  slides: [
-    {
-      src: "/store-preview/guides/google-calendar-alternatives/calendar-focus-blocks-agent-native-calendar.webp",
-      alt: "A working week in Agent-Native Calendar with three suggested focus blocks listed along the bottom",
-      caption:
-        "Agent-Native Calendar with the Focus Blocks mod, which suggests free stretches for your own work.",
-    },
-  ],
+  slides: [],
   originalLead:
     "/store-preview/guides/google-calendar-alternatives/google-calendar-booking-setup-by-google.webp",
   headline: "What does Agent-Native Calendar look like?",
-  body: "A lot like Google Calendar: colored blocks on a weekly grid, with details in a panel beside it. **If you’ve used a week view before, the layout should look familiar.** The button for a prep brief, at the bottom right, comes from Pre-Meeting Briefs, one of the mods you can add.",
+  body: "A lot like Google Calendar: colored blocks on a weekly grid. **If you’ve used a week view before, the layout should look familiar.** The suggested times along the bottom come from Focus Blocks, one of the mods you can add.",
   result:
     "Connecting your Google account gives the app access to your calendar. **If your calendar belongs to an employer or a school, ask them first**, because they can block outside apps and may have rules about who sees your meetings.",
   snag: "Agent-Native Calendar is still an alpha, and we haven’t confirmed that it has a phone app. **Keep Google Calendar on your phone for alerts.**",
@@ -89,16 +82,18 @@ export const calendar: AppGuide = {
       kind: "images",
       id: "clashes",
       heading: "Will it show me when meetings clash?",
-      body: "There’s a mod for that, called Conflict Preview. **In our picture, it names the meeting you’d overlap and marks two later times on the same day.** We haven’t tried the mod. Look at the small print, though. It says it checked only the local calendar, so the two guests might be busy at both of the times it suggests. Google Calendar can compare guests’ schedules when you add them to an event, as long as they share theirs with you.",
+      body: "There’s a mod for that, called Conflict Preview. **In our picture, it names the meeting you’d overlap and marks two later times on the same day.** Look at the small print, though. It says it checked only the local calendar, so the two guests might be busy at both of the times it suggests. Google Calendar can compare guests’ schedules when you add them to an event, as long as they share theirs with you.",
       images: [
         {
           label: "Agent-Native Calendar with the Conflict Preview mod",
-          src: "/store-preview/guides/calendar/conflict-preview-agent-native-calendar.webp",
-          alt: "Agent-Native Calendar with a design critique that overlaps a budget meeting, and two later times marked on the same day",
+          src: "/store-preview/mods/calendar-conflict-preview-2.webp",
+          width: 1440,
+          height: 900,
+          alt: "The Conflict Preview mod highlights 1 PM as the first option for moving Design Critique away from a budget meeting. The second option is 2 PM.",
         },
       ],
       credit: [
-        "Our own published picture, with invented events. Email addresses are removed.",
+        "In our published picture, the Conflict Preview mod shows how the meeting would fit at 1 PM. No invitations have been sent. We haven’t tried the mod.",
       ],
     },
     {
