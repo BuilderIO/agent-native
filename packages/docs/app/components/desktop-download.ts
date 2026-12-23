@@ -26,6 +26,7 @@ interface Manifest {
     url: string;
     size: number;
     kind: string;
+    version?: string;
   }[];
 }
 
@@ -37,7 +38,8 @@ function isManifestAsset(value: unknown): value is Manifest["assets"][number] {
     typeof asset.url === "string" &&
     asset.url.startsWith("https://") &&
     typeof asset.size === "number" &&
-    typeof asset.kind === "string"
+    typeof asset.kind === "string" &&
+    (asset.version === undefined || typeof asset.version === "string")
   );
 }
 
@@ -89,15 +91,21 @@ function readCachedManifest(channel: DesktopReleaseChannel): Manifest | null {
     )
       return null;
     // Offline fallback links must still point at the exact published release.
-    const base = releaseBase(parsed.tag);
     return matchesChannel(parsed, channel) &&
-      parsed.assets.every(
-        (asset) =>
-          !DOWNLOAD_OPTIONS.some((option) => option.kind === asset.kind) ||
-          (asset.url.startsWith(base) &&
-            decodeURIComponent(asset.url.slice(base.length)) === asset.name &&
-            !/[\\/?#]/.test(asset.name)),
-      )
+      parsed.assets.every((asset) => {
+        if (!DOWNLOAD_OPTIONS.some((option) => option.kind === asset.kind)) {
+          return true;
+        }
+        const version = asset.version ?? parsed.version;
+        const tag = "v" + version;
+        const base = releaseBase(tag);
+        return (
+          matchesChannel({ ...parsed, version, tag }, channel) &&
+          asset.url.startsWith(base) &&
+          decodeURIComponent(asset.url.slice(base.length)) === asset.name &&
+          !/[\\/?#]/.test(asset.name)
+        );
+      })
       ? parsed
       : null;
   } catch {
@@ -188,6 +196,11 @@ export interface DownloadOption {
   primaryLabelKey: string;
   gridLabelKey: string;
   installHelpKey: string;
+}
+
+/** Names the version only when an installer is older than the current release. */
+export function withInstallerVersion(label: string, option: DownloadOption) {
+  return option.asset.version ? `${label} (${option.asset.version})` : label;
 }
 
 const DOWNLOAD_OPTIONS = [

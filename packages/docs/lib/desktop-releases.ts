@@ -65,6 +65,8 @@ export interface DesktopDownloadManifest {
     url: string;
     size: number;
     kind: DesktopAssetKind;
+    /** Set when the installer comes from an older release than the manifest. */
+    version?: string;
   }[];
 }
 
@@ -184,27 +186,35 @@ function belongsToChannel(
   );
 }
 
-async function findLatestDesktopRelease(
+function hasIntelInstaller(release: GhRelease): boolean {
+  return release.assets.some(
+    (asset) => classifyDesktopAsset(asset.name) === "mac-x64",
+  );
+}
+
+async function findLatestDesktopReleases(
   channel: DesktopReleaseChannel,
-): Promise<GhRelease | null> {
+): Promise<{ latest: GhRelease; intel: GhRelease | null } | null> {
   let best: GhRelease | null = null;
+  let intel: GhRelease | null = null;
+  const isNewer = (release: GhRelease, current: GhRelease | null) =>
+    !current ||
+    new Date(release.published_at).getTime() >
+      new Date(current.published_at).getTime();
   for (let page = 1; page <= MAX_RELEASE_PAGES; page++) {
     const batch = await fetchPage(page);
     if (batch.length === 0) break;
     for (const release of batch) {
       if (!belongsToChannel(release, channel)) continue;
-      if (
-        !best ||
-        new Date(release.published_at).getTime() >
-          new Date(best.published_at).getTime()
-      ) {
-        best = release;
+      if (isNewer(release, best)) best = release;
+      if (hasIntelInstaller(release) && isNewer(release, intel)) {
+        intel = release;
       }
     }
-    if (best) return best;
+    if (best) return { latest: best, intel };
     if (batch.length < PER_PAGE) break;
   }
-  return best;
+  return null;
 }
 
 // The updater endpoint serves only the legacy com.agentnative.desktop app.
@@ -233,25 +243,40 @@ export function legacyNoUpdateManifest(): string {
 async function buildManifest(
   channel: DesktopReleaseChannel,
 ): Promise<DesktopDownloadManifest> {
-  const latest = await findLatestDesktopRelease(channel);
-  if (!latest) {
+  const found = await findLatestDesktopReleases(channel);
+  if (!found) {
     throw createError({
       statusCode: 404,
       statusMessage: "No published desktop release found",
     });
   }
 
+  const { latest, intel } = found;
+  const describe = (asset: GhAsset) => ({
+    name: asset.name,
+    url: asset.browser_download_url,
+    size: asset.size,
+    kind: classifyDesktopAsset(asset.name),
+  });
+  // Releases go public for Apple silicon first and get their Intel installer
+  // later, or never when that build fails. Offer the newest one until then.
+  const olderIntel =
+    intel && !hasIntelInstaller(latest)
+      ? intel.assets
+          .map(describe)
+          .filter((asset) => asset.kind === "mac-x64")
+          .map((asset) => ({
+            ...asset,
+            version: intel.tag_name.replace(/^v/, ""),
+          }))
+      : [];
+
   return {
     version: latest.tag_name.replace(/^v/, ""),
     tag: latest.tag_name,
     pub_date: latest.published_at,
     notes: latest.body,
-    assets: latest.assets.map((asset) => ({
-      name: asset.name,
-      url: asset.browser_download_url,
-      size: asset.size,
-      kind: classifyDesktopAsset(asset.name),
-    })),
+    assets: [...latest.assets.map(describe), ...olderIntel],
   };
 }
 
