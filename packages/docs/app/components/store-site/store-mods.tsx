@@ -16,7 +16,7 @@ import { Link, useLocation, useSearchParams } from "react-router";
 
 import { useShellSettled } from "../../shell-ready";
 import { Popover, PopoverContent, PopoverTrigger } from "../ui/popover";
-import { withoutPublicSource } from "./store-comparison";
+import { notPlainlyOpenSource } from "./store-comparison";
 import { type AppGroupId, apps, supportsLargeCards } from "./store-content";
 import { listingCopy, listingText } from "./store-listing-copy";
 import { ModCloseUp } from "./store-mod-detail";
@@ -574,7 +574,7 @@ export function ModHost({ mod }: { mod: Mod }) {
           </h2>
           <p className="m-0 max-w-prose text-base leading-relaxed">
             {summary}{" "}
-            {product && !withoutPublicSource.has(host.id)
+            {product && !notPlainlyOpenSource.has(host.id)
               ? t("store.modDetail.alternativeInfo", {
                   app: host.name,
                   product,
