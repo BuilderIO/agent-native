@@ -209,7 +209,7 @@ export const immich: AppGuide = {
     ],
     [
       "Is the Immich in the Agent-Native Store the full version?",
-      "No. The Store edition needs Docker on an Intel or AMD Linux computer. It lets you browse copies of your photos there. **Phone backup, face groups, search by description and sharing need your own Immich server.**",
+      "No. The Store edition needs Docker on an Intel or AMD Linux computer. Photo search by description, face groups and the map are turned off. It isn’t set up for other devices to connect. **We haven’t tried phone backup or shared albums in this edition.**",
       "How the Store version differs",
       "https://www.agent-native.com/apps/alternatives/google-photos/",
     ],
