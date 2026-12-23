@@ -6293,7 +6293,6 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
                 // anything narrower would contradict what the sub-agent was
                 // just told, and filtering to the full set would only add a
                 // tool-search schema with nothing new for it to find.
-                // Sub-agents get no call-agent/describe-workspace-apps.
                 const subAgentDisabledGroups = disabledGroupsForA2APrompt(
                   disabledFrameworkGroups,
                   false,

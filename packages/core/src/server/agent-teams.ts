@@ -1964,8 +1964,6 @@ export async function spawnTask(opts: SpawnTaskOptions): Promise<AgentTask> {
     status: "running",
   });
 
-  // The child can never hold more than the parent run could call. A declared
-  // `actions` surface is narrowed by `allowedActionNames` when both are given.
   const declaredActionNames =
     opts.actions !== undefined
       ? Object.keys(opts.actions).filter(

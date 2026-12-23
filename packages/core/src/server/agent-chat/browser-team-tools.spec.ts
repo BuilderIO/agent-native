@@ -450,7 +450,7 @@ describe("createTeamTools spawn", () => {
         reader: entry("reader"),
         "agent-teams": entry("x"),
       }),
-      getEngine: () => ({}) as any,
+      getEngine: () => ({}) as AgentEngine,
       getModel: () => "test-model",
       getParentThreadId: () => "thread-1",
       getSend: () => null,

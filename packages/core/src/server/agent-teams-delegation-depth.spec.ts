@@ -33,7 +33,14 @@ vi.mock("../chat-threads/store.js", () => ({
   getThread: vi.fn(async () => null),
 }));
 
-const enqueueAgentTeamRunMock = vi.fn(async () => {});
+const enqueueAgentTeamRunMock = vi.fn<
+  typeof import("./agent-teams-run-queue.js").enqueueAgentTeamRun
+>(async () => {});
+function enqueuedPayload() {
+  const call = enqueueAgentTeamRunMock.mock.calls.at(0);
+  if (!call) throw new Error("Expected a queued sub-agent run");
+  return call[0].payload;
+}
 vi.mock("./agent-teams-run-queue.js", async (importOriginal) => {
   const actual =
     await importOriginal<typeof import("./agent-teams-run-queue.js")>();
@@ -172,7 +179,7 @@ describe("agent-teams delegation-depth guardrail", () => {
       },
     });
 
-    const { payload } = (enqueueAgentTeamRunMock.mock.calls[0] as any[])[0];
+    const payload = enqueuedPayload();
     expect(JSON.parse(JSON.stringify(payload))).toMatchObject({
       systemPrompt: "spawn prompt",
       allowedActionNames: ["reader"],
@@ -197,7 +204,7 @@ describe("agent-teams delegation-depth guardrail", () => {
       requestContextState.allowedActionNames = parent;
       const { actions: _actions, ...base } = baseSpawnOptions();
       await spawnTask({ ...base, ...options });
-      const { payload } = (enqueueAgentTeamRunMock.mock.calls[0] as any[])[0];
+      const payload = enqueuedPayload();
       return payload.allowedActionNames;
     };
 
@@ -244,7 +251,7 @@ describe("agent-teams delegation-depth guardrail", () => {
 
     await spawnTask({ ...options, allowedActionNames: undefined });
 
-    const { payload } = (enqueueAgentTeamRunMock.mock.calls[0] as any[])[0];
+    const payload = enqueuedPayload();
     expect(payload).not.toHaveProperty("allowedActionNames");
   });
 

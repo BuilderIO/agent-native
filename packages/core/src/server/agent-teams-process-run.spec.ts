@@ -699,7 +699,10 @@ vi.mock("../agent/run-store.js", () => ({
   revokeTaskExecutionLease: revokeTaskExecutionLeaseMock,
 }));
 
-const actionsToEngineToolsMock = vi.fn(() => [] as Array<{ name: string }>);
+const actionsToEngineToolsMock = vi.fn(
+  (_actions: Record<string, { tool: { description: string } }>) =>
+    [] as Array<{ name: string }>,
+);
 
 function fakeFilterInitialEngineTools(
   tools: Array<{ name: string }>,
@@ -1922,7 +1925,7 @@ describe("processAgentTeamRun (durable serverless execution)", () => {
   });
 
   it("runs a spawned task with the prompt and actions it was spawned with", async () => {
-    actionsToEngineToolsMock.mockImplementation((actions: any) =>
+    actionsToEngineToolsMock.mockImplementation((actions) =>
       Object.keys(actions).map((name) => ({ name })),
     );
     runAgentLoopMock.mockImplementation(async () => {});
