@@ -51,6 +51,7 @@ type FileResults = Partial<
       label: string;
       total: number;
       passed: Partial<Record<string, number>>;
+      notes?: Partial<Record<string, string>>;
       /** What to say in place of an app’s count. */
       instead?: Partial<Record<string, string>>;
     }
@@ -73,6 +74,7 @@ export function fileGrade(
         passed,
         total: test.total,
         label: test.label,
+        note: test.notes?.[app],
         instead: test.instead?.[app],
       }
     : undefined;

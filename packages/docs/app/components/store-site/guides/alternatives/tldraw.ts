@@ -6,6 +6,14 @@ export const tldrawAlternatives: AlternativesGuide = {
   lead: "Open **tldraw** or **Excalidraw** in a browser and you can start sketching for free. What changes when you invite someone in or come back to the board next week?",
   overview:
     "**Excalidraw turns a typed flowchart into boxes you can move.** In tldraw you can split one board into pages. Its free account adds comments and a list of boards.",
+  compatibility: {
+    heading: "Can I keep editing a tldraw board if I paste it into Excalidraw?",
+    body: "**Keep the original in tldraw.** Pasting into Excalidraw left only plain text. If you want to move a box or reconnect an arrow there, you’ll need to redraw it.",
+    evidence: {
+      label: "How we grade whiteboard transfers",
+      href: "/oss-benchmarks/methodology/#scoring",
+    },
+  },
   original: {
     intro:
       "tldraw is a free whiteboard that lets you keep several pages in one drawing.",
@@ -104,7 +112,7 @@ export const tldrawAlternatives: AlternativesGuide = {
         bad: [
           "**Free Excalidraw keeps one drawing at a time.** There’s no list of boards and there are no pages. Saving files is your job.",
           "**Labels have fewer formatting options.** tldraw documents bold text, lists and links within a label. In Excalidraw you can’t make just one word bold.",
-          "**Keep your original tldraw files.** We haven’t verified a way to open them as editable drawings in Excalidraw.",
+          "**Keep your original tldraw boards.** When we pasted them into Excalidraw, the boxes and arrows disappeared.",
         ],
         quotes: [
           {
