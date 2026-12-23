@@ -148,7 +148,7 @@
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [0, 0, 1]
+        "counts": [0, 0, 2]
       }
     ]
   },
@@ -259,7 +259,7 @@
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [21, 4, 16]
+        "counts": [24, 3, 23]
       }
     ]
   },
@@ -403,11 +403,11 @@
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [21, 5, 37]
+        "counts": [26, 10, 47]
       },
       {
         "label": "Linux app store reviews",
-        "counts": [31, 1, 7]
+        "counts": [31, 1, 8]
       }
     ]
   },
@@ -513,7 +513,7 @@
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [3, 0, 0]
+        "counts": [5, 0, 1]
       },
       {
         "label": "Linux app store reviews",
@@ -590,7 +590,7 @@
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [3, 0, 3]
+        "counts": [3, 0, 4]
       },
       {
         "label": "Linux app store reviews",
@@ -689,7 +689,7 @@
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [3, 0, 0]
+        "counts": [3, 0, 1]
       }
     ]
   },
@@ -924,7 +924,7 @@
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [7, 0, 1]
+        "counts": [8, 0, 2]
       },
       {
         "label": "Linux app store reviews",
@@ -1010,7 +1010,7 @@
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [1, 0, 0]
+        "counts": [3, 0, 0]
       }
     ]
   },
@@ -1137,7 +1137,14 @@
     }
   },
   "Superhuman": {
-    "sources": []
+    "rechecked": true,
+    "finalCheck": true,
+    "sources": [
+      {
+        "label": "Hacker News",
+        "counts": [17, 2, 9]
+      }
+    ]
   },
   "SVG-Edit": {
     "sources": [],
@@ -1190,7 +1197,7 @@
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [1, 0, 0]
+        "counts": [3, 0, 0]
       }
     ],
     "bugReports": {
@@ -1250,7 +1257,7 @@
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [3, 0, 2]
+        "counts": [4, 0, 1]
       },
       {
         "label": "Linux app store reviews",
@@ -1267,7 +1274,7 @@
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [10, 0, 3]
+        "counts": [10, 1, 3]
       },
       {
         "label": "Linux app store reviews",
@@ -1325,7 +1332,7 @@
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [7, 0, 2]
+        "counts": [6, 2, 4]
       },
       {
         "label": "Linux app store reviews",
@@ -1369,7 +1376,7 @@
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [15, 3, 5]
+        "counts": [14, 3, 5]
       },
       {
         "label": "Linux app store reviews",
