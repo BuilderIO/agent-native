@@ -96,6 +96,9 @@ it("sends an attachment-only document prompt as a file", async () => {
   expect(send).toHaveBeenCalledWith(
     expect.objectContaining({
       message: ATTACHMENT_ONLY_MESSAGE,
+      context: expect.stringContaining(
+        "do not create or update a dashboard yet",
+      ),
       attachments: [
         {
           type: "file",

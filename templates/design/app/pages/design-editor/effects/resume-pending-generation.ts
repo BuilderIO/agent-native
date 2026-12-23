@@ -148,26 +148,24 @@ export function runResumePendingGeneration({
             pending.templateId,
             images.length,
           )
-        : attachmentOnly
-          ? []
-          : shouldExploreVariants
-            ? designVariantGenerationDirectives(
+        : shouldExploreVariants
+          ? designVariantGenerationDirectives(
+              id,
+              directivePrompt,
+              pending.designOptions,
+            )
+          : shouldSkipQuestions
+            ? designGenerationDirectives(
                 id,
+                images.length,
                 directivePrompt,
                 pending.designOptions,
               )
-            : shouldSkipQuestions
-              ? designGenerationDirectives(
-                  id,
-                  images.length,
-                  directivePrompt,
-                  pending.designOptions,
-                )
-              : designIntakeQuestionDirectives(
-                  id,
-                  images.length,
-                  directivePrompt,
-                );
+            : designIntakeQuestionDirectives(
+                id,
+                images.length,
+                directivePrompt,
+              );
     } catch (error) {
       if (!(error instanceof InvalidCanvasDimensionsError)) throw error;
       clearPendingGeneration(id);

@@ -489,16 +489,30 @@ function isInlineableTextFile(file: File): boolean {
 function formatInlineTextFile(name: string, text: string): string {
   const truncated = text.length > MAX_INLINE_TEXT_FILE_CHARS;
   const body = truncated ? text.slice(0, MAX_INLINE_TEXT_FILE_CHARS) : text;
+  const boundary = uploadedTextFileBoundaryFor(body);
+  const boundaryAttribute = boundary ? ` boundary="${boundary}"` : "";
   return [
-    `<uploaded-text-file name="${escapePromptAttachmentAttribute(name)}">`,
+    `<uploaded-text-file name="${escapePromptAttachmentAttribute(name)}"${boundaryAttribute}>`,
     body,
     truncated
       ? `[Truncated after ${MAX_INLINE_TEXT_FILE_CHARS} characters.]`
       : "",
-    "</uploaded-text-file>",
+    `</uploaded-text-file${boundaryAttribute}>`,
   ]
     .filter(Boolean)
     .join("\n");
+}
+
+function uploadedTextFileBoundaryFor(body: string): string | null {
+  if (!/<\/?uploaded-text-file/i.test(body)) return null;
+  let boundary: string;
+  do {
+    boundary = Array.from(
+      globalThis.crypto.getRandomValues(new Uint8Array(6)),
+      (byte) => byte.toString(16).padStart(2, "0"),
+    ).join("");
+  } while (body.includes(boundary));
+  return boundary;
 }
 
 /** Only a confirmed missing provider disables the composer. */

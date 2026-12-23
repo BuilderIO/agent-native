@@ -399,6 +399,7 @@ describe("generate command affordances", () => {
       expect(context).toContain("doc-1");
       expect(context).toContain("Only if the attached text is a task");
       expect(context).toContain("leave the document unchanged");
+      expect(context).not.toContain("update-document --id doc-1");
       agentChat.composerPrompt = "  outline the launch  ";
       agentChat.composerFiles = [];
     } finally {

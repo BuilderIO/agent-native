@@ -87,6 +87,15 @@ describe("formatUploadedFileContext", () => {
     },
   );
 
+  it("does not label a generic-MIME image as textless based on its filename", () => {
+    const context = formatUploadedFileContext([
+      file({ type: "application/octet-stream", originalName: "ref.png" }),
+    ]);
+
+    expect(context).not.toContain("Extracted text: none");
+    expect(context).not.toContain("Extracted text: unavailable");
+  });
+
   it("does not call an image's missing text unavailable", () => {
     const context = formatUploadedFileContext([
       file({ type: "image/png", originalName: "ref.png" }),

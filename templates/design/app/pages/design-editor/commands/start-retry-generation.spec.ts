@@ -292,7 +292,12 @@ describe("runStartRetryGeneration attachment-only retry", () => {
     expect(context).not.toContain("wants to fill it with design files");
     expect(context).toContain(ATTACHMENT_ONLY_DIRECTIVE);
     expect(context).not.toContain("Use the `generate-design");
-    expect(designGenerationDirectives).not.toHaveBeenCalled();
+    expect(designGenerationDirectives).toHaveBeenCalledWith(
+      "design-1",
+      0,
+      "",
+      undefined,
+    );
     for (const [, patch] of mocks.patchPendingGeneration.mock.calls) {
       expect(patch).toHaveProperty("prompt", ATTACHMENT_ONLY_MESSAGE);
     }

@@ -1050,7 +1050,9 @@ describe("a generation run that completes with nothing saved", () => {
   it("keeps a retry without an error for an attachment-only turn, since the agent may have only replied", async () => {
     const access = await complete({ prompt: "", files: [SPEC_FILE] });
 
-    expect(access().generationIssue).toBeNull();
+    expect(access().generationIssue).toBe(
+      "designEditor.generationStoppedCheckAgent",
+    );
     expect(access().retryablePrompt).toMatchObject({
       prompt: "",
       files: [SPEC_FILE],

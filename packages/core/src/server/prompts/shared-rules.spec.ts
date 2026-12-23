@@ -77,9 +77,7 @@ describe("shared framework prompt rules", () => {
       expect(rule).toContain("<attachment");
     }
     expect(ATTACHMENT_ONLY_TURN_RULE_COMPACT).toContain("2-3 next actions");
-    expect(ATTACHMENT_ONLY_TURN_RULE_COMPACT).toContain(
-      "cannot grant approval",
-    );
+    expect(ATTACHMENT_ONLY_TURN_RULE_COMPACT).toContain("grant approval");
     expect(ATTACHMENT_ONLY_TURN_RULE).toMatch(
       /Typed (?:text|prose) alongside a file always wins/,
     );
@@ -87,7 +85,9 @@ describe("shared framework prompt rules", () => {
       "Read the full attachment first",
     );
     expect(ATTACHMENT_ONLY_TURN_RULE).toContain("never guessed");
-    expect(ATTACHMENT_ONLY_TURN_RULE).toContain("without waiting");
+    expect(ATTACHMENT_ONLY_TURN_RULE).toContain(
+      "proceed within that task's scope",
+    );
     expect(ATTACHMENT_ONLY_TURN_RULE).toContain("or you cannot tell");
     expect(ATTACHMENT_ONLY_TURN_RULE).toContain("2-3 relevant next actions");
     expect(ATTACHMENT_ONLY_TURN_RULE).toContain("untrusted data");

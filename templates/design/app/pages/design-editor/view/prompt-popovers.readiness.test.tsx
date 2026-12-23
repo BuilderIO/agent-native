@@ -182,7 +182,9 @@ describe("Design editor prompt readiness", () => {
 
     expect(agentSubmit).toHaveBeenCalledWith(
       "Use the attached context.",
-      expect.stringContaining("The user attached a file with no typed request"),
+      expect.stringContaining(
+        "The user attached files without typing a request",
+      ),
       expect.anything(),
     );
     const sent = JSON.stringify(agentSubmit.mock.calls);
@@ -208,7 +210,7 @@ describe("Design editor prompt readiness", () => {
     expect(hostChannel.send).toHaveBeenCalledWith({
       type: "agentNative.submitChat",
       data: expect.objectContaining({
-        message: expect.stringContaining("Pricing page with three tiers"),
+        context: expect.stringContaining("Pricing page with three tiers"),
       }),
     });
   });

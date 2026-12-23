@@ -69,7 +69,6 @@ import type { DesignBrief } from "@shared/design-briefs";
 import { designTemplateRetryKey } from "@shared/design-template-retry";
 import { FULL_APP_BUILDING_LAB } from "@shared/labs";
 import { derivePromptTitle } from "@shared/prompt-title";
-import { MAX_TEMPLATE_PROMPT_CHARS } from "@shared/template-prompt";
 import { IconChecks } from "@tabler/icons-react";
 import { useMutationState, useQueryClient } from "@tanstack/react-query";
 import { nanoid } from "nanoid";
@@ -157,7 +156,11 @@ import {
   writeHomeLibraryHasRecents,
 } from "../home-library-state";
 import { useAnStudioFlag } from "../lib/an-studio";
-import { formatUploadedFileContext } from "./design-editor/generation-prompt-directives";
+import {
+  formatUploadedFileContext,
+  imageAttachmentsFromUploadedFiles,
+  referenceImageContextDirectives,
+} from "./design-editor/generation-prompt-directives";
 
 type ProjectType = "prototype" | "other";
 interface Design {
@@ -1042,14 +1045,17 @@ export default function Index() {
       };
 
       if (attachmentOnly && newDesignMode === "app") {
+        const images = imageAttachmentsFromUploadedFiles(files);
         sendToDesignAgentChat({
           message,
           context: [
-            "The user chose to build a full app from the attached document.",
+            "The user chose to build a full app from the attached context.",
+            ...referenceImageContextDirectives(images.length),
             fileContext,
             ATTACHMENT_ONLY_DIRECTIVE,
             "If the attachment is a task asking for a full app, create a design and call create-builder-app with its instructions. If it is reference material or unclear, summarize it and ask what the user wants before creating anything.",
           ].join("\n\n"),
+          images,
           submit: true,
         });
         homeSuggestionPromptSourceRef.current = false;

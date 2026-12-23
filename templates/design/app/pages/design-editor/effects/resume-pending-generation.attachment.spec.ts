@@ -87,9 +87,13 @@ describe("attachment-only start", () => {
     expect(message).not.toContain("Create an initial design");
     expect(context).toContain(fileContext);
     expect(context).not.toContain("User request:");
-    expect(context).toContain("attached a file with no typed request");
-    expect(context).not.toContain("Use the `generate-design");
-    expect(designGenerationDirectives).not.toHaveBeenCalled();
+    expect(context).toContain("attached files without typing a request");
+    expect(designGenerationDirectives).toHaveBeenCalledWith(
+      "design-1",
+      0,
+      "",
+      undefined,
+    );
   });
 
   it("keeps copied-template preservation directives for attachment-only retries", async () => {
@@ -112,7 +116,7 @@ describe("attachment-only start", () => {
       0,
     );
     const [, context] = vi.mocked(args.agentSubmit).mock.calls[0] ?? [];
-    expect(context).toContain("attached a file with no typed request");
+    expect(context).toContain("attached files without typing a request");
     expect(context).toContain("Keep the copied template structure unchanged.");
     expect(context).toContain(
       "do not call generation, edit, or question actions yet",
@@ -152,7 +156,7 @@ describe("attachment-only start", () => {
     const [message, context] = vi.mocked(args.agentSubmit).mock.calls[0] ?? [];
     expect(message).toBe("Make a pricing page");
     expect(context).toContain('User request: "Make a pricing page"');
-    expect(context).not.toContain("attached a file with no typed request");
+    expect(context).not.toContain("attached files without typing a request");
     expect(
       vi.mocked(designIntakeQuestionDirectives).mock.calls[0]?.slice(0, 3),
     ).toEqual(["design-1", 0, "Make a pricing page"]);
@@ -174,7 +178,7 @@ describe("attachment-only start", () => {
         vi.mocked(args.agentSubmit).mock.calls[0] ?? [];
       expect(message).toBe("Create an initial design for New design.");
       expect(context).toContain("User request:");
-      expect(context).not.toContain("attached a file with no typed request");
+      expect(context).not.toContain("attached files without typing a request");
     }
   });
 });

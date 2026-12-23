@@ -471,7 +471,7 @@ export function useEditorGenerationAndAccess({
             preservedForRetry && !mayHaveOnlyReplied
               ? t("designEditor.generationStoppedRetry")
               : t("designEditor.generationStoppedCheckAgent");
-          setGenerationIssue(mayHaveOnlyReplied ? null : issue);
+          setGenerationIssue(issue);
           if (preservedForRetry) {
             const retryToastId = toast.add({
               ...(mayHaveOnlyReplied ? { timeout: 0 } : { type: "error" }),

@@ -137,6 +137,8 @@ export function renderEditorCanvasArea({
     pinMode,
     canCommentDesign,
   } = editorGenerationAndAccess;
+  const generationIssueIsNotice =
+    generationIssue === t("designEditor.generationStoppedCheckAgent");
   const { layoutGrids, localhostPreviewTokenQuery, liveScreenSnapshotsById } =
     editorFilesAndSaving;
   const {
@@ -642,6 +644,7 @@ export function renderEditorCanvasArea({
           issue={generationIssue}
           retryablePrompt={retryablePrompt?.prompt ?? null}
           canRetry={Boolean(retryablePrompt)}
+          isNotice={generationIssueIsNotice}
           onRetry={handleRetryGeneration}
         />
       ) : viewMode === "overview" || activeFile ? (
@@ -743,10 +746,13 @@ export function renderEditorCanvasArea({
             !generating &&
             !pendingGenerationActive ? (
               <div
-                role="alert"
+                role={generationIssueIsNotice ? "status" : "alert"}
                 className="pointer-events-none absolute inset-x-0 top-16 z-[70] flex justify-center px-4"
               >
-                <Callout color="danger" className="pointer-events-auto">
+                <Callout
+                  color={generationIssueIsNotice ? "warning" : "danger"}
+                  className="pointer-events-auto"
+                >
                   <CalloutText>{generationIssue}</CalloutText>
                   {retryablePrompt ? (
                     <CalloutActions>

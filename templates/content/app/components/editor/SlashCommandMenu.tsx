@@ -3,7 +3,10 @@ import {
   isLabStateEnabled,
   useLabStates,
 } from "@agent-native/core/client/labs";
-import { ATTACHMENT_ONLY_MESSAGE } from "@agent-native/core/shared";
+import {
+  ATTACHMENT_ONLY_MESSAGE,
+  isAttachmentOnlyMessage,
+} from "@agent-native/core/shared";
 import {
   preparePromptComposerAgentHandoff,
   useSendToAgentChat,
@@ -1103,6 +1106,7 @@ export function SlashCommandMenu({
       const content = (
         editor.storage as unknown as { markdown: { getMarkdown: () => string } }
       ).markdown.getMarkdown();
+      const attachmentOnly = isAttachmentOnlyMessage(message);
       const allowed = runGeneratePromptIfAllowed(suggestingRef.current, () => {
         setGenerateOpen(false);
         send({
@@ -1113,10 +1117,14 @@ export function SlashCommandMenu({
           effort: options.effort,
           message,
           context: `${
-            message === ATTACHMENT_ONLY_MESSAGE
-              ? `The user attached files from the Generate prompt of their document (id: ${documentId}) without typing a request. Only if the attached text is a task asking for document content, use the update-document action to write the generated markdown content. If it is reference material or unclear, summarize it, ask what they want, and leave the document unchanged.`
-              : `The user is asking you to generate content for their document (id: ${documentId}). Use the update-document action to write the generated markdown content.`
-          } Do NOT use db-exec or raw SQL - use \`update-document --id ${documentId} --content "..."\` (and \`--title\` if appropriate).${content ? `\n\nCurrent document content:\n${content}` : "\n\nThe document is currently empty."}`,
+            attachmentOnly
+              ? `The user attached files from the Generate prompt of their document (id: ${documentId}) without typing a request. Only if the attached text is a task asking for document content, use update-document to write the generated markdown. If it is reference material or unclear, summarize it, ask what they want, and leave the document unchanged.`
+              : `The user is asking you to generate content for their document (id: ${documentId}). Use update-document to write the generated markdown.`
+          }${
+            attachmentOnly
+              ? ""
+              : ` Do NOT use db-exec or raw SQL - use \`update-document --id ${documentId} --content "..."\` (and \`--title\` if appropriate).`
+          }${content ? `\n\nCurrent document content:\n${content}` : "\n\nThe document is currently empty."}`,
           submit: true,
         });
       });

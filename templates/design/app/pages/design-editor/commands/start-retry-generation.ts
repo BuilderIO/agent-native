@@ -185,14 +185,12 @@ async function startRetryGeneration(
           promptState.templateId,
           images.length,
         )
-      : attachmentOnly
-        ? []
-        : designGenerationDirectives(
-            id,
-            images.length,
-            directivePrompt,
-            promptState.designOptions,
-          );
+      : designGenerationDirectives(
+          id,
+          images.length,
+          directivePrompt,
+          promptState.designOptions,
+        );
   } catch (error) {
     if (!(error instanceof InvalidCanvasDimensionsError)) throw error;
     setGenerationIssue(invalidCanvasDimensionsMessage);

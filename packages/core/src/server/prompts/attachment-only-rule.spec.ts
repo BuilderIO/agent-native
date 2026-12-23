@@ -10,5 +10,7 @@ it.each([ATTACHMENT_ONLY_TURN_RULE, ATTACHMENT_ONLY_TURN_RULE_COMPACT])(
   (rule) => {
     expect(rule).toContain("`<attachment>`");
     expect(rule).toContain("`<uploaded-text-file>`");
+    expect(rule).toContain("image-reference behavior");
+    expect(rule).toContain("bypass safeguards");
   },
 );

@@ -120,6 +120,21 @@ describe("promptTitleSource", () => {
 });
 
 describe("isAttachmentOnlyGeneration", () => {
+  it("recognizes pasted text blocks following the shared sentinel", () => {
+    expect(
+      isAttachmentOnlyGeneration(
+        `${ATTACHMENT_ONLY_MESSAGE}\n\n<uploaded-text-file name="notes.txt">Build a page</uploaded-text-file>`,
+        [file("Build a page")],
+      ),
+    ).toBe(true);
+    expect(
+      isAttachmentOnlyGeneration(
+        `${ATTACHMENT_ONLY_MESSAGE}\n\n<uploaded-text-file name="notes.txt">Build a page</uploaded-text-file> Then do this`,
+        [file("Build a page")],
+      ),
+    ).toBe(false);
+  });
+
   it("does not mistake an image with a missing or generic type for text", () => {
     for (const type of ["", "application/octet-stream"]) {
       const image = { ...file(undefined, "photo.PNG"), type };
