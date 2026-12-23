@@ -200,6 +200,12 @@ it("keeps sources and feature cells aligned with the products in each English gu
           assert.match(url, /^$|^https:\/\/([a-z]+\.)?agent-native\.com(\/|$)/);
         // oracle-change: A guide with its own file leaves a source empty where it has none, but every row needs one.
         // oracle-change: CapCut cites our own checks: the page's scoring section, or a picture we took.
+        // oracle-change: The Premiere Pro and Final Cut Pro guides cite the scoring section for our own FilmCraft checks.
+        else if (
+          ["premiere-pro", "final-cut-pro"].includes(guide.slug) &&
+          url.startsWith("#")
+        )
+          assert.equal(url, "#scoring");
         else if (guide.slug === "capcut" && /^[#/]/.test(url))
           assert.match(
             url,
@@ -558,27 +564,12 @@ it.each([
   );
 });
 
-// oracle-change: This guide shows its recorded timings again. Lucidchart, Cursor and the rest still leave theirs out.
-it("shows the recorded database timings without grades in the dbdiagram.io guide", () => {
+it("keeps the recorded database import times out of the dbdiagram.io guide", () => {
+  // oracle-change: Keep the original runs for the record and omit the timing chart.
   const data = storeFieldwork("en-US", "dbdiagram-io");
-  const recorded = recordedFieldwork("dbdiagram-io")?.trial;
-  assert.isDefined(data?.trial);
-  assert.isDefined(data.grid);
-  assert.isDefined(recorded);
-  // oracle-change: The page leaves out the tasks that took both apps less than a second.
-  expect(data.trial.runs).toEqual(
-    recorded.runs.map((run) => ({ ...run, tasks: run.tasks.slice(0, 1) })),
-  );
-  expect(data.trial.runs.flatMap(({ tasks }) => tasks)).toMatchObject([
-    { task: "Import a two-table PostgreSQL file" },
-    { task: "Import a two-table PostgreSQL file" },
-  ]);
-  expect(data.trial.unranked).toBe(true);
-  expect(data.trial.images).toEqual([]);
+  assert.isDefined(data?.grid);
+  expect(data.trial).toBeUndefined();
   expect(data.additionalTrials).toBeUndefined();
-  expect(speedRatios(data.grid.apps, data.trial)).toEqual(
-    data.grid.apps.map(() => null),
-  );
 });
 
 it("shows the Final Cut Pro guide's times without a grade and leaves it out of opening", () => {
@@ -588,13 +579,16 @@ it("shows the Final Cut Pro guide's times without a grade and leaves it out of o
   const opening = data.additionalTrials?.[0];
   assert.isDefined(opening);
   const { apps } = data.grid;
-  expect(matchedTasks(apps, data.trial).map(({ values }) => values)).toEqual([
-    [42800, 98700, 99800, 186100],
+  // oracle-change: The guide no longer shows FilmCraft’s times, so three editors share the export.
+  const timed = ["Final Cut Pro", "Kdenlive", "Shotcut"];
+  expect(data.trial.runs.map(({ app }) => app)).toEqual(timed);
+  expect(matchedTasks(timed, data.trial).map(({ values }) => values)).toEqual([
+    [42800, 98700, 186100],
   ]);
-  const free = ["Kdenlive", "FilmCraft", "Shotcut"];
+  const free = ["Kdenlive", "Shotcut"];
   expect(opening.runs.map(({ app }) => app)).toEqual(free);
   expect(matchedTasks(free, opening).map(({ values }) => values)).toEqual([
-    [1167, 791, 1084],
+    [1167, 1084],
   ]);
   expect(speedRatios(apps, data.trial, data.additionalTrials)).toEqual(
     apps.map(() => null),

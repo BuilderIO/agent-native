@@ -12,6 +12,7 @@ import { EvenIcon } from "./store-even-icon";
 import { fileGrade, guideScore } from "./store-file-results";
 import { display, letterGrade } from "./store-grade";
 import { gradePanels, PreviewGrades } from "./store-grade-preview";
+import type { GradeReasons } from "./store-grade-reasons";
 import { appGrades, GradeTable, originalGrades } from "./store-grade-table";
 import { featureReportMarkdown } from "./store-photo-report-data";
 import {
@@ -20,6 +21,7 @@ import {
   countText,
   defaults,
   featureScore,
+  fileNotes,
   fitScore,
   gradeColumns,
   gradeNotesMarkdown,
@@ -53,7 +55,7 @@ const full: RankingRows[number] = {
   performance: 83,
   feedback: 51,
 };
-const photoshop = (feedback: number | null) =>
+const photoshop = (feedback: number | null, reasons: GradeReasons = {}) =>
   originalGrades(
     "Adobe Photoshop",
     "Photoshop",
@@ -64,6 +66,7 @@ const photoshop = (feedback: number | null) =>
       feedback,
       development: null,
       compares: true,
+      reasons,
     },
     "reports",
   );
@@ -107,6 +110,49 @@ it("gives a letter only to a product graded in every category that counts", () =
     ],
   );
 });
+
+it.each(["guide", "review"])(
+  "shows an explicit Not graded file result on the %s and in its text copy",
+  (page) => {
+    const sentence = "We checked the files but did not assign a grade.";
+    const original = photoshop(null, {
+      Compatibility: { status: "Not graded", sentence },
+    });
+    const alternative = appGrades(
+      app,
+      "PhotoCraft",
+      full,
+      undefined,
+      "reports",
+    );
+    const products =
+      page === "guide" ? [original, alternative] : [alternative, original];
+    const view = render(
+      <GradeTable
+        products={products}
+        panels={
+          page === "review"
+            ? (product) => gradePanels({ product, products })
+            : undefined
+        }
+      />,
+    );
+    const column = gradeColumns.indexOf("Compatibility");
+    expect(cells(view, original.name).at(column)).toContain("Not graded");
+    const label = "Compatibility (Adobe Photoshop):";
+    expect(view.getByText(label).parentElement?.textContent).toBe(
+      label + " " + sentence,
+    );
+
+    const coverage = gradeCoverage(products);
+    expect(gradesMarkdown(original, coverage.shown)).toContain(
+      "- Compatibility · Not graded",
+    );
+    expect(gradeNotesMarkdown(coverage)).toContain(
+      "**" + label + "** " + sentence,
+    );
+  },
+);
 
 it("never lets a row we couldn’t check, or a list checked for one app, raise a grade", () => {
   type Row = Parameters<typeof featureScore>[0][number];
@@ -304,8 +350,10 @@ it("gives the same page data the same Overall in the ranking and on the page", (
       review && reviewReport(review).score,
     ].filter((entry) => entry !== undefined);
     expect(pages.length).toBeGreaterThan(0);
+    // oracle-change: MuseScore Studio’s file test can’t run until the Sibelius trial activates.
+    const held = row.id === "musescore" ? "Can’t test yet" : "Not tested";
     const shown = testing.some(({ id }) => id === row.id)
-      ? "Not tested"
+      ? held
       : row.complete
         ? letterGrade(row.score ?? 0) + " · " + display(row.score) + "/100"
         : display(row.score) + "/100 so far";
@@ -1022,4 +1070,41 @@ it("keeps the sole source beside the feedback grade and in Markdown", () => {
   expect(
     gradesMarkdown(appValues(guideScore(full)), Array(6).fill(true)).join(" "),
   ).not.toContain(feedbackSource);
+});
+
+it("says once, in the open, which files a letter comes from", () => {
+  const files = { passed: 9, total: 10, label: "Files" };
+  const graded = (name: string, note?: string) => ({
+    ...appValues(
+      fitScore(
+        { ...full, app: name, compatibility: { ...files, note } },
+        defaults,
+      ),
+    ),
+    name,
+  });
+  const note = "Graded on ten small files.";
+  // One note for the set, and an app’s own remark only in its panel.
+  expect(
+    fileGrade("sample", "One", {
+      sample: { ...files, passed: { One: 9 }, note, notes: { One: "Remark." } },
+    }),
+  ).toMatchObject({ note, detail: "Remark." });
+  const pair = [graded("One", note), graded("Two", note), graded("Three")];
+  expect(fileNotes(pair)).toEqual(["One and Two: graded on ten small files."]);
+  expect(gradeNotesMarkdown(gradeCoverage(pair))).toContain(
+    "One and Two: graded on ten small files.",
+  );
+  // A review has one app beside the original, so it needs no name.
+  expect(fileNotes([graded("One", note)])).toEqual([note]);
+  expect(fileNotes([graded("Three")])).toEqual([]);
+  const view = render(
+    <GradeTable
+      products={[
+        photoshop(null),
+        appGrades(app, "PhotoCraft", full, undefined, "reports"),
+      ]}
+    />,
+  );
+  expect(view.getByText(/^Graded on 22 small sample files/)).toBeTruthy();
 });

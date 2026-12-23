@@ -176,10 +176,23 @@ it("resolves every ranking to a unique score and the evidence in the shared guid
   // oracle-change: The checked VS Code guide compares extensions in its feature rows instead of the old catalog chart.
   expect(code).toContain("Extensions with their own panels");
   expect(code).not.toContain("ms-vscode.extension-test-runner");
-  expect(code).toContain("VS Code (OSS) · Features");
-  // oracle-change: Every product has an Overall cell. It reads "Not yet graded" until every category has a grade.
-  // oracle-change: Compatibility doesn’t apply to Zed, so it now has a grade in every category that does.
-  // oracle-change: Performance no longer counts toward Overall, so these editors have an overall grade without timings.
+  const ossRow = code?.split('id="score-code-server"')[1]?.split("</tr>")[0];
+  // oracle-change: Both withheld grades must be visible in the editor’s score row.
+  expect(ossRow?.match(/Can’t test yet/g)).toHaveLength(2);
+  // oracle-change: 16 of 28 unconfirmed features prevent a VS Code (OSS) Features grade.
+  expect(code).not.toContain('aria-label="VS Code (OSS) · Features');
+  // oracle-change: A missing Features grade also withholds Overall for VS Code (OSS).
+  expect(code).not.toContain('aria-label="VS Code (OSS) · Overall');
+  const guideText = code?.replace(/<[^>]+>/g, "");
+  // oracle-change: The guide names the features we could not verify in the installed edition.
+  expect(guideText).toContain(
+    "Features (VS Code (OSS)): We couldn’t confirm whether the version Get installs includes Copilot or supports notebooks, debugging and tests.",
+  );
+  // oracle-change: Readers also get the reason that VS Code (OSS) has no Overall grade.
+  expect(guideText).toContain(
+    "Overall (VS Code (OSS)): VS Code (OSS) has no overall grade yet because its features grade is missing.",
+  );
+  // oracle-change: Zed still has every grade that counts toward Overall without timings.
   expect(code).toMatch(/aria-label="Zed · Overall · B · /);
   expect(code).not.toMatch(/aria-label="[^"]+ · Performance · /);
   // oracle-change: No speed test is planned for these editors, so the note no longer promises one.
