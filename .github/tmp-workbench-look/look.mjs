@@ -1,6 +1,7 @@
 // Opens My Code signed out with a made-up project, follows the look check step by step and takes the pictures.
 // Runs only inside the offline firewall group on a disposable GitHub Mac. Sends no message and signs in nowhere.
-// The public log gets fixed names, numbers and yes or no.
+// The public log gets fixed names, numbers and yes or no. Everything written here stays on the runner: stage.mjs later
+// picks the named pictures of a phase that passed.
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
@@ -10,22 +11,21 @@ import { dirname, join, resolve } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
 
 import { sandboxed, trustOnly } from "../tmp-chat-standin/trust.ts";
-import { describe, drags, facts, watchForLook } from "./page.mjs";
+import { absent, captures, size, views } from "./media.mjs";
+import { describe, drags, facts, notices, watchForLook } from "./page.mjs";
 import { makeProject } from "./project.mjs";
+import { compare, lineOf, runCases } from "./runner.mjs";
 
-const [phase, srcArg, outArg, patchArg] = process.argv.slice(2);
+const [phase, srcArg, outArg, patchArg, asks] = process.argv.slice(2);
 const src = fs.realpathSync(srcArg);
 const out = fs.realpathSync(outArg);
 const patch = resolve(patchArg);
-const native = join(out, "window");
 const { mod, vscode } = JSON.parse(
   fs.readFileSync(
     join(import.meta.dirname, "../tmp-chat-local-model/config.json"),
     "utf8",
   ),
 );
-const size = { width: 1440, height: 900 };
-const views = ["editor", "menu", "readme", "agents"];
 const editorRoot = ".monaco-workbench:not(.agent-sessions-workbench)";
 const agentsRoot = ".monaco-workbench.agent-sessions-workbench";
 
@@ -36,9 +36,7 @@ let stage = "START";
 let failed = false;
 
 const log = (code, fields = {}) => {
-  const line = JSON.stringify({ code, ...fields });
-  console.log(line);
-  fs.appendFileSync(join(out, "results.jsonl"), line + "\n");
+  console.log(JSON.stringify({ code, ...fields }));
 };
 const check = (name, ok, fields = {}) => {
   if (!ok) failed = true;
@@ -73,7 +71,7 @@ function verifyBuild(patched) {
     createHash("sha256").update(fs.readFileSync(patch)).digest("hex"),
     mod.patchSha256,
   );
-  const index = { GIT_INDEX_FILE: join(out, "../verify-index") };
+  const index = { GIT_INDEX_FILE: join(out, "verify-index-" + phase) };
   git(["read-tree", vscode.commit], index);
   if (patched) git(["apply", "--cached", patch], index);
   git(["diff", "--quiet", "--", ".", ":(exclude,top)product.json"], index);
@@ -324,11 +322,31 @@ async function settle(page, ms = 25_000) {
   return same >= 4;
 }
 
+/** Stops unless this is one of the launched app's windows, on the made-up project, with no prompt or notice on it. */
+async function quiet(page) {
+  const open = app.windows();
+  const seen = await page.evaluate(notices);
+  const ours =
+    open.includes(page) &&
+    open.length === (profile.agents ? 2 : 1) &&
+    seen.window === (page === profile.agents ? "agents" : "editor");
+  if (ours && seen.fixture && !seen.count) return;
+  log("NOT_QUIET", {
+    case: caseName,
+    stage,
+    ours,
+    fixture: seen.fixture,
+    notices: seen.count,
+  });
+  throw Error("not quiet");
+}
+
 /** One picture of the page, everything on it as text for the comparison, and the facts. */
 async function shot(page, view, wait = true) {
   stage = "PICTURE_" + view.toUpperCase();
   await page.bringToFront();
   const still = wait ? await settle(page) : true;
+  await quiet(page);
   const name = caseName + "-" + view;
   await page.screenshot({ path: join(out, name + ".png") });
   const found = await page.evaluate(facts);
@@ -340,34 +358,34 @@ async function shot(page, view, wait = true) {
       1,
     ),
   );
-  log("PICTURE", {
-    case: caseName,
-    view,
-    still,
-    dialogs: found.dialogs,
-    notifications: found.notifications,
-  });
+  await quiet(page);
+  log("PICTURE", { case: caseName, view, still });
   return found;
 }
 
-let requests = 0;
-/** Asks shoot.mjs, outside the firewall group, for a real picture or clip of the window with its frame. */
-async function realWindow(kind, name, id, during) {
-  stage = "WINDOW_" + kind.toUpperCase();
-  const file = join(native, String(++requests).padStart(2, "0") + ".want");
-  fs.writeFileSync(file + ".part", JSON.stringify({ kind, name, id }));
-  fs.renameSync(file + ".part", file);
-  if (during) {
-    await until(
-      () => fs.existsSync(join(native, name + ".recording")),
-      30_000,
-    ).then(during, () => {});
-  }
-  const { ok } = await until(
-    () => JSON.parse(fs.readFileSync(join(native, name + ".done"), "utf8")),
-    45_000,
+/** Asks shoot.mjs, outside the firewall group, for the next real picture or clip of this window. */
+async function realWindow(page, name, id, during) {
+  stage = "WINDOW_" + captures.find((c) => c.name === name).kind.toUpperCase();
+  await quiet(page);
+  const file = (end) => join(asks, name + end);
+  fs.writeFileSync(
+    file(".part"),
+    JSON.stringify({ id, pid: app.process().pid }),
+    { flag: "wx", mode: 0o600 },
   );
-  check("window_" + name, ok);
+  fs.renameSync(file(".part"), file(".want"));
+  const done = () => !absent(file(".done"));
+  if (during) {
+    await until(() => done() || !absent(file(".recording")), 30_000);
+    if (!done()) await during();
+  }
+  const { code } = await until(
+    () => JSON.parse(fs.readFileSync(file(".done"), "utf8")),
+    75_000,
+  );
+  log("WINDOW", { name, result: code });
+  assert.equal(code, "OK");
+  await quiet(page);
 }
 
 async function palette(page, title) {
@@ -460,12 +478,12 @@ async function openAgents(page, on) {
   if (on) await page.locator(".frame-agents:visible").click();
   else await palette(page, "Open Agents Window");
   const agents = await findWindow(agentsRoot, known);
+  profile.agents = agents;
   const id = await sizeWindow(agents);
   await agents
     .locator(".new-chat-widget-container:visible")
     .first()
-    .waitFor({ timeout: 40_000 })
-    .catch(() => {});
+    .waitFor({ timeout: 40_000 });
   return { agents, id };
 }
 async function closeWindow(page) {
@@ -473,6 +491,8 @@ async function closeWindow(page) {
   const window = await app.browserWindow(page);
   await window.evaluate((w) => w.close());
   await closed;
+  await until(() => !app.windows().includes(page), 10_000);
+  profile.agents = undefined;
 }
 
 function plainEditor(name, found, menuFound, readmeFound) {
@@ -522,11 +542,10 @@ const cases = {
     const { page, id } = await launch({ look: true, agents: false });
     await lookIs(page, true);
     await page.bringToFront();
-    const found = await shot(page, "editor");
-    check("no_notice", !found.dialogs && !found.notifications);
-    await realWindow("still", "editor", id);
+    await shot(page, "editor");
+    await realWindow(page, "editor", id);
     for (const take of [1, 2])
-      await realWindow("clip", "look-" + take, id, async () => {
+      await realWindow(page, "look-" + take, id, async () => {
         // Off for a moment and back, so the clip starts and ends on the same picture.
         await delay(1500);
         setLook(false);
@@ -535,12 +554,11 @@ const cases = {
       });
     await lookIs(page, true);
     await settle(page);
-    await realWindow("still", "editor-after", id);
+    await realWindow(page, "editor-after", id);
     const { agents, id: agentsId } = await openAgents(page, true);
     const other = await shot(agents, "agents");
-    check("agents_no_notice", !other.dialogs && !other.notifications);
     log("AGENTS_PLACE", { thisComputer: other.thisComputer });
-    await realWindow("still", "agents", agentsId);
+    await realWindow(agents, "agents", agentsId);
   },
 
   /** Steps 1 and 3 to 7: the look as every new user gets it, then switched off and on. */
@@ -685,105 +703,82 @@ const cases = {
 };
 cases.plain = cases.off;
 
+/** True only when the app has ended and no process still names this case's throwaway folder. */
 async function closeApp() {
-  if (!app) return true;
-  const child = app.process();
-  const ended = () => child.exitCode !== null || child.signalCode !== null;
-  await Promise.race([
-    app.close().catch(() => {}),
-    delay(10_000, undefined, { ref: false }),
-  ]);
-  if (!ended()) child.kill("SIGKILL");
-  await until(ended, 5000).catch(() => {});
-  app = undefined;
-  return ended();
-}
-async function runCase(name) {
-  caseName = name;
-  const start = Date.now();
-  try {
-    await cases[name]();
-    log("CASE_DONE", {
-      case: name,
-      seconds: Math.round((Date.now() - start) / 1000),
-    });
-  } catch (error) {
-    failed = true;
-    const line = /look\.mjs:(\d+)/.exec(error?.stack ?? "")?.[1];
-    log("CASE_FAILED", { case: name, stage, line: Number(line ?? 0) });
-    for (const [i, page] of (app?.windows() ?? []).entries())
-      await page
-        .screenshot({ path: join(out, `failed-${name}-${i}.png`), timeout: 8000 })
-        .catch(() => {});
-  } finally {
-    if (!(await closeApp())) {
-      failed = true;
-      log("APP_STILL_OPEN", { case: name });
-    }
-    if (profile)
-      fs.rmSync(profile.root, { recursive: true, force: true, maxRetries: 3 });
-    profile = undefined;
+  if (app) {
+    const child = app.process();
+    const ended = () => child.exitCode !== null || child.signalCode !== null;
+    await Promise.race([
+      app.close().catch(() => {}),
+      delay(10_000, undefined, { ref: false }),
+    ]);
+    if (!ended()) child.kill("SIGKILL");
+    await until(ended, 5000);
+    app = undefined;
   }
+  await until(
+    () =>
+      !execFileSync("/bin/ps", ["-axwwo", "command="], {
+        encoding: "utf8",
+        maxBuffer: 64 * 1024 ** 2,
+      }).includes(profile.root),
+    10_000,
+  );
+  return true;
 }
-
-/** Counts elements that only one of two versions shows. The details go into a file for a person to judge. */
-function compare(a, b) {
-  for (const view of views) {
-    const files = [a, b].map((name) => join(out, `${name}-${view}`));
-    if (!files.every((file) => fs.existsSync(file + ".json"))) {
-      log("COMPARE_MISSING", { a, b, view });
-      continue;
-    }
-    const [first, second] = files.map(
-      (file) => JSON.parse(fs.readFileSync(file + ".json", "utf8")).elements,
-    );
-    const only = (left, right) => {
-      const rest = new Map();
-      for (const row of right) rest.set(row, (rest.get(row) ?? 0) + 1);
-      return left.filter((row) => {
-        const n = rest.get(row) ?? 0;
-        if (n) rest.set(row, n - 1);
-        return !n;
-      });
-    };
-    const onlyA = only(first, second);
-    const onlyB = only(second, first);
-    const [x, y] = files.map((file) => fs.readFileSync(file + ".png"));
-    fs.writeFileSync(
-      join(out, `compare-${a}-${b}-${view}.json`),
-      JSON.stringify({ onlyA, onlyB }, null, 1),
-    );
-    log("COMPARE", {
-      a,
-      b,
-      view,
-      elements: first.length,
-      onlyA: onlyA.length,
-      onlyB: onlyB.length,
-      samePicture: x.equals(y),
-    });
-  }
-}
+const runAll = (names) =>
+  runCases(names, {
+    log,
+    async run(name) {
+      caseName = name;
+      try {
+        await cases[name]();
+      } catch (error) {
+        log("STOPPED", { case: caseName, stage });
+        throw error;
+      }
+    },
+    async close() {
+      return !profile || closeApp();
+    },
+    clean() {
+      if (profile)
+        fs.rmSync(profile.root, { recursive: true, force: true, maxRetries: 3 });
+      profile = undefined;
+    },
+  });
+const compareAll = (a, b) =>
+  compare(a, b, views, {
+    log,
+    read: (name) => ({
+      elements: JSON.parse(fs.readFileSync(join(out, name + ".json"), "utf8"))
+        .elements,
+      picture: fs.readFileSync(join(out, name + ".png")),
+    }),
+  });
 
 try {
   assert.equal(process.env.GITHUB_ACTIONS, "true");
   assert.equal(process.getegid(), 4321);
   assert(!process.env.GITHUB_TOKEN && !process.env.GH_TOKEN);
-  if (phase === "mod") {
-    verifyBuild(true);
-    for (const name of ["store", "on", "chip", "off"]) await runCase(name);
-  } else {
-    assert.equal(phase, "plain");
+  if (phase === "plain") {
     removeMod();
     verifyBuild(false);
-    await runCase("plain");
-    compare("off", "plain");
-    compare("switched", "plain");
+    if (!(await runAll(["plain"]))) failed = true;
+    for (const name of ["off", "switched"])
+      if (!compareAll(name, "plain")) failed = true;
+  } else {
+    assert(phase === "store" || phase === "look");
+    verifyBuild(true);
+    const names = phase === "store" ? ["store"] : ["on", "chip", "off"];
+    if (!(await runAll(names))) failed = true;
   }
-  if (!failed) log("LOOK_OK", { phase });
+  if (!failed) {
+    fs.writeFileSync(join(out, phase + ".ok"), phase, { flag: "wx" });
+    log("PHASE_OK", { phase });
+  }
 } catch (error) {
   failed = true;
-  const line = /look\.mjs:(\d+)/.exec(error?.stack ?? "")?.[1];
-  log("FAILED", { phase, stage, line: Number(line ?? 0) });
+  log("FAILED", { phase, stage, line: lineOf(error) });
 }
 process.exitCode = failed ? 1 : 0;

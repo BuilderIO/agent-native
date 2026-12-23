@@ -18,7 +18,7 @@ jobs:
       github.event.repository.private == false &&
       github.ref == 'refs/heads/steve8708/tmp-agent-workbench-look'
     runs-on: macos-15
-    timeout-minutes: 90
+    timeout-minutes: 125
     env:
       LOOK: .github/tmp-workbench-look
       PATCH: mods/vscode/vscode-agent-workbench/changes.patch
@@ -51,54 +51,92 @@ jobs:
           node-version: "24.22.3"
           package-manager-cache: false
 
+      - name: Test the stop rules with stand-ins
+        timeout-minutes: 3
+        run: node --test --test-reporter=dot "$LOOK/mocks.test.mjs"
+
       - name: Build My Code with the mod
         timeout-minutes: 40
         env:
           # Read-only. Shared runner addresses exhaust GitHub's anonymous API limit.
           GITHUB_TOKEN: ${{ github.token }}
         run: |
-          mkdir -p "$RUNNER_TEMP/evidence/window"
-          swiftc -O -parse-as-library "$LOOK/record.swift" -o "$RUNNER_TEMP/record"
+          # Nothing in these two folders is uploaded.
+          mkdir -m 700 "$RUNNER_TEMP/local" "$RUNNER_TEMP/local/window" "$RUNNER_TEMP/asks"
+          mkdir "$RUNNER_TEMP/publish"
+          swiftc -O -parse-as-library "$LOOK/record.swift" -o "$RUNNER_TEMP/look-record"
+          swiftc -parse-as-library "$LOOK/inspect.swift" -o "$RUNNER_TEMP/look-inspect"
           swiftc "$LOOK/screen.swift" -o "$RUNNER_TEMP/screen"
           "$RUNNER_TEMP/screen"
           node "$LOOK/build.mjs" "$RUNNER_TEMP/code" "$PATCH"
 
-      - name: Look at the mod, offline
-        id: mod
+      - name: Take the Store pictures, offline
+        id: store
         timeout-minutes: 25
         run: |
-          # Only screencapture and the recorder run outside the firewall group. Every app start is inside it.
-          node "$LOOK/shoot.mjs" "$RUNNER_TEMP/evidence/window" "$RUNNER_TEMP/record" &
-          trap 'touch "$RUNNER_TEMP/evidence/window/stop"; wait' EXIT
-          sudo -n /usr/bin/env -i GITHUB_ACTIONS=true RUNNER_ENVIRONMENT="$RUNNER_ENVIRONMENT" \
-            GITHUB_OUTPUT="$GITHUB_OUTPUT" HOME="$HOME" PATH="$PATH" LANG=en_US.UTF-8 "$(command -v node)" \
-            .github/tmp-chat-standin/offline.mjs "$(id -u)" "$LOOK/look.mjs" \
-            mod "$RUNNER_TEMP/code" "$RUNNER_TEMP/evidence" "$PATCH"
+          # Only the capture helpers run outside the firewall group. Every app start is inside it.
+          node "$LOOK/shoot.mjs" "$RUNNER_TEMP/asks" "$RUNNER_TEMP/local/window" \
+            "$RUNNER_TEMP/code/.build/electron/My Code.app/Contents/MacOS/My Code" \
+            "$RUNNER_TEMP/look-record" "$RUNNER_TEMP/look-inspect" &
+          helper=$!
+          look=0
+          bash "$LOOK/offline.sh" store || look=$?
+          touch "$RUNNER_TEMP/asks/stop"
+          shot=0
+          wait "$helper" || shot=$?
+          # The helper has reported its own end. Its programs must be gone too before anything else starts.
+          if kill -0 "$helper" 2>/dev/null || pgrep -x 'look-record|look-inspect|screencapture' >/dev/null; then
+            echo '{"code":"HELPER_STILL_THERE"}'
+            exit 1
+          fi
+          echo "helper_ended=true" >>"$GITHUB_OUTPUT"
+          test "$look" = 0 && test "$shot" = 0
+      - name: Pick the Store pictures
+        id: store_files
+        if: ${{ !cancelled() && steps.store.outcome == 'success' && steps.store.outputs.network_restored == 'true' }}
+        run: node "$LOOK/stage.mjs" store "$RUNNER_TEMP/local" "$RUNNER_TEMP/publish/store"
+      - name: Save the Store pictures
+        if: ${{ !cancelled() && steps.store_files.outcome == 'success' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: workbench-look-store-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/publish/store/
+          if-no-files-found: error
+          retention-days: 7
 
+      - name: Follow the look check, offline
+        id: look
+        # Also after a failed check, but only when everything from before has certainly ended.
+        if: ${{ !cancelled() && steps.store.outputs.network_restored == 'true' && steps.store.outputs.helper_ended == 'true' }}
+        timeout-minutes: 25
+        run: bash "$LOOK/offline.sh" look
+      - name: Pick the pictures with the mod
+        id: look_files
+        if: ${{ !cancelled() && steps.look.outcome == 'success' && steps.look.outputs.network_restored == 'true' }}
+        run: node "$LOOK/stage.mjs" look "$RUNNER_TEMP/local" "$RUNNER_TEMP/publish/look"
       - name: Save the pictures with the mod
-        # Before the mod is taken out, so that nothing after this can cost them.
-        if: ${{ !cancelled() && steps.mod.outcome != 'skipped' }}
+        if: ${{ !cancelled() && steps.look_files.outcome == 'success' }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: workbench-look-mod-${{ github.run_attempt }}
-          path: ${{ runner.temp }}/evidence/
+          path: ${{ runner.temp }}/publish/look/
+          if-no-files-found: error
           retention-days: 7
 
-      - name: Take the mod out and look at plain VS Code, offline
+      - name: Take the mod out and compare with plain VS Code, offline
         id: plain
-        # Also after a failed check, but never while the firewall rule might still be there.
-        if: ${{ !cancelled() && steps.mod.outputs.network_restored == 'true' }}
+        if: ${{ !cancelled() && steps.look_files.outcome == 'success' }}
         timeout-minutes: 25
-        run: |
-          sudo -n /usr/bin/env -i GITHUB_ACTIONS=true RUNNER_ENVIRONMENT="$RUNNER_ENVIRONMENT" \
-            GITHUB_OUTPUT="$GITHUB_OUTPUT" HOME="$HOME" PATH="$PATH" LANG=en_US.UTF-8 "$(command -v node)" \
-            .github/tmp-chat-standin/offline.mjs "$(id -u)" "$LOOK/look.mjs" \
-            plain "$RUNNER_TEMP/code" "$RUNNER_TEMP/evidence" "$PATCH"
-
-      - name: Save everything
-        if: ${{ !cancelled() && steps.plain.outcome != 'skipped' }}
+        run: bash "$LOOK/offline.sh" plain
+      - name: Pick the pictures of plain VS Code
+        id: plain_files
+        if: ${{ !cancelled() && steps.plain.outcome == 'success' && steps.plain.outputs.network_restored == 'true' }}
+        run: node "$LOOK/stage.mjs" plain "$RUNNER_TEMP/local" "$RUNNER_TEMP/publish/plain"
+      - name: Save the pictures of plain VS Code
+        if: ${{ !cancelled() && steps.plain_files.outcome == 'success' }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: workbench-look-all-${{ github.run_attempt }}
-          path: ${{ runner.temp }}/evidence/
+          name: workbench-look-plain-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/publish/plain/
+          if-no-files-found: error
           retention-days: 7

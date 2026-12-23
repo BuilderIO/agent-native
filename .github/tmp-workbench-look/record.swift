@@ -19,7 +19,7 @@ final class Frames: NSObject, SCStreamOutput {
     static func main() async throws {
         let args = CommandLine.arguments
         let content = try await SCShareableContent.excludingDesktopWindows(true, onScreenWindowsOnly: true)
-        guard let window = content.windows.first(where: { $0.windowID == UInt32(args[1]) && $0.owningApplication?.bundleIdentifier == "com.agentnative.mycode" }) else {
+        guard let window = content.windows.first(where: { $0.windowID == UInt32(args[1]) && $0.owningApplication?.bundleIdentifier == "com.agentnative.mycode" && $0.owningApplication?.processID == pid_t(args[4]) }) else {
             fatalError("Missing My Code window")
         }
         let filter = SCContentFilter(desktopIndependentWindow: window)

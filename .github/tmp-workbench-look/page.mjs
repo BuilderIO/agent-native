@@ -100,14 +100,36 @@ export function facts() {
     planOrBuild: composer.includes("Plan or build anything"),
     pitchYourIdea: composer.includes("Pitch your idea"),
     thisComputer: /\bThis Computer\b/.test(composer),
-    dialogs: document.querySelectorAll(".monaco-dialog-box").length,
-    notifications: document.querySelectorAll(
-      ".notifications-toasts .notification-list-item",
+  };
+}
+
+/** What must be true before and after a picture: which window this is, the made-up project, and nothing unexpected. */
+export function notices() {
+  const shown = (selector) =>
+    [...document.querySelectorAll(selector)].filter((el) => {
+      const r = el.getBoundingClientRect();
+      return r.width > 0 && r.height > 0 && el.checkVisibility();
+    });
+  const agents = !!document.querySelector(
+    ".monaco-workbench.agent-sessions-workbench",
+  );
+  const text = (selector) =>
+    shown(selector)
+      .map((el) => el.innerText)
+      .join(" ");
+  return {
+    window: agents ? "agents" : "editor",
+    fixture: agents
+      ? shown(".new-chat-widget-container").length === 1
+      : /tide-clock/i.test(document.title + text(".part.sidebar .pane-header")) &&
+        text(".explorer-folders-view").includes("README.md"),
+    count: shown(
+      ".monaco-dialog-box, .notification-toast, .notifications-center, .quick-input-widget, .part.banner",
     ).length,
   };
 }
 
-/** Whether macOS moves the window when it is dragged at this point. */
+/** Whether the page marks this point as a place to drag the window. It reads the marks and moves nothing. */
 export function drags({ x, y }) {
   const inside = [...document.querySelectorAll("*")].filter((el) => {
     const r = el.getBoundingClientRect();
