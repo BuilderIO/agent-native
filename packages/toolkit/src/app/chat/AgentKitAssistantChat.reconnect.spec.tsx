@@ -75,6 +75,7 @@ vi.mock("../agentkit/react/index.js", async (importOriginal) => {
         pending.begin(...args),
     useAgentKitPendingSubmissions: () => [],
     useAgentKitSubmissionHoldsTurn: () => false,
+    useAgentKitSubmissionStarting: () => false,
     useAgentKitStopButton: () => undefined,
     useAgentThread: () => mocks.thread,
     useAgentThreadSelector: (
