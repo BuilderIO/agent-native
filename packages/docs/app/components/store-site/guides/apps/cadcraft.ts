@@ -203,7 +203,7 @@ export const cadcraft: AppGuide = {
     "linked-drawings":
       "CADCraft’s desktop app can attach, reload and unload a drawing. It forgets which ones you unloaded when you close the drawing. The browser edition can’t load linked drawings.",
     "dxf-files":
-      "CADCraft’s browser edition reopened our saved DXF with its dimensions and hatch intact. Its documentation says a note with several arrows can lose some of its editing points. It can save DXF 2000 through 2018, but not the old R12 version.",
+      "CADCraft’s browser edition reopened our saved DXF with its dimensions and hatch intact. Its documentation says that when several arrows lead to one note, their separate connecting lines become one. It can save DXF 2000 through 2018, but not the old R12 version.",
     "grid-and-circle-copies":
       "AutoCAD and CADCraft let you change the number and spacing of copies in a grid or circle.",
   },

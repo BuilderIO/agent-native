@@ -156,7 +156,7 @@ export const librecad: AppGuide = {
   takeaway:
     "**We’d use LibreCAD to mark up a DXF floor plan or draw a part for a single sheet.** You can work by coordinates, keep symbols consistent and check a known dimension in the exported PDF. Its Features grade is low because we compare it with AutoCAD’s professional tools, including 3D modeling and sheet sets. If you only need simple 2D drawings, you can do without many of them.\n\n**We’d keep AutoCAD if the contract calls for DWG or a set of editable layouts.** A readable plan doesn’t tell you what happened to the sheets. Keep the originals until the recipient has checked the copy.",
   feedback:
-    "We tested the desktop app’s window. A script prepared our own starting drawings. We used the drawing tools for the edits, including snaps, layers, blocks, hatches and circular copies. AutoCAD features and remaining product details come from documentation.\n\nIn the first 20 files we checked a new layer, then separately added a note to fresh copies. All 18 readable DXFs kept the note. Four had lettering or layout problems. Six additional files included the three-bedroom house. All five DWG files we tried failed to open. We tried each twice. We inspected the reopened drawings in LibreCAD and used scripts to check notes, objects and layouts. We used different drawings and edits for other apps, so these results aren’t comparable.\n\nFor the 1:50 scale check, a script measured a 13.5 m span at 270.065 mm in the A3 PDF, against 270 mm expected.\n\nThe Features grade compares LibreCAD with AutoCAD’s professional tools and gives every row equal weight. It doesn’t rate how well LibreCAD handles a simple 2D drawing. We haven’t timed matching jobs or checked the saved copies in AutoCAD. The comments describe individual experiences. Last updated December 2026.",
+    "We tested the desktop app’s window. A script prepared our own starting drawings. We used the drawing tools for the edits, including snaps, layers, blocks, hatches and circular copies. AutoCAD features come from Autodesk’s documentation. Remaining details come from LibreCAD’s documentation and public source code.\n\nIn the first 20 files we checked a new layer, then separately added a note to fresh copies. All 18 readable DXFs kept the note. Four had lettering or layout problems. Six additional files included the three-bedroom house. All five DWG files we tried failed to open. We tried each twice. We inspected the reopened drawings in LibreCAD and used scripts to check notes, objects and layouts. We used different drawings and edits for other apps, so these results aren’t comparable.\n\nFor the 1:50 scale check, a script measured a 13.5 m span at 270.065 mm in the A3 PDF, against 270 mm expected.\n\nThe Features grade compares LibreCAD with AutoCAD’s professional tools and gives every row equal weight. It doesn’t rate how well LibreCAD handles a simple 2D drawing. We haven’t timed matching jobs or checked the saved copies in AutoCAD. The comments describe individual experiences. Last updated December 2026.",
   original: "autocad",
   studies: {},
   questions: [
@@ -199,7 +199,7 @@ export const librecad: AppGuide = {
     "formatted-notes":
       "We added multiline notes. You can change fonts and line spacing, but the editor has no controls for tabs, indents or columns.",
     "linked-tables":
-      "LibreCAD can import points from a text file, but it can’t keep a table linked to a spreadsheet.",
+      "LibreCAD can import points from a text file. We found no way to keep a table linked to a spreadsheet.",
     "plot-styles":
       "We exported a monochrome PDF. LibreCAD has no command to load AutoCAD’s CTB or STB plot styles.",
     "path-arrays":
@@ -226,7 +226,7 @@ export const librecad: AppGuide = {
     "linked-drawings":
       "Importing a drawing as a block copies it into your file. LibreCAD can’t attach an external drawing and reload it.",
     "dxf-files":
-      "LibreCAD saved our edits as DXF 2007. Its FAQ lists limits on DXF versions.",
+      "LibreCAD saved our edits as DXF 2007, but two named sheets disappeared from a saved drawing.",
     "grid-and-circle-copies":
       "We made circular copies, but they’re separate objects, so you can’t change the spacing of the whole circle afterward. You can change the rows, columns and spacing of a block repeated in a grid.",
     "drawing-comparison":

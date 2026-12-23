@@ -149,7 +149,7 @@ export const qcad: AppGuide = {
   takeaway:
     "**We’d use QCAD Community for self-contained DXF drawings and single-sheet PDFs.** It’s a good fit if you type coordinates, repeat the same details and control the final print yourself. Its Features grade is low because we compare it with AutoCAD’s professional tools, including 3D modeling and sheet sets. If you only need simple 2D drawings, you can do without many of them.\n\n**We’d keep AutoCAD for jobs that have to come back as DWG.** If you depend on attributes or sheet layouts, start with a copy and check those details in the receiving app before you commit.",
   feedback:
-    "We built the free edition from source and made small changes for our Qt setup. We used a script to prepare our own starting drawings, then made the edits in QCAD’s window. In our floor plan picture, we made the glazing cyan so it stands out from the walls. We tried layers, blocks, snaps, hatches, circular copies, paper space and file exchange. Other capabilities come from QCAD’s feature list and Autodesk’s documentation.\n\nWe changed a color or layer in 18 DXFs and reopened the R15 copies in QCAD. All kept the edit. We compared the views and used a script to check the drawing data. One file lost links to block attributes. Both DWGs failed twice. The drawings and edits differed from those used for other apps, so the results aren’t comparable.\n\nThe Features grade compares QCAD Community with AutoCAD’s professional tools and gives every row equal weight. It doesn’t rate how well QCAD Community handles a simple 2D drawing. We haven’t timed matching jobs or opened the saved copies in AutoCAD. The comments concern QCAD generally. Last updated December 2026.",
+    "We built the free edition from source and made small changes for our Qt setup. We used a script to prepare our own starting drawings, then made the edits in QCAD’s window. In our floor plan picture, we made the glazing cyan so it stands out from the walls. We tried layers, blocks, snaps, hatches, circular copies, paper space and file exchange. Other capabilities come from QCAD’s feature list and public source code, and from Autodesk’s documentation.\n\nWe changed a color or layer in 18 DXFs and reopened the R15 copies in QCAD. All kept the edit. We compared the views and used a script to check the drawing data. One file lost links to block attributes. Both DWGs failed twice. The drawings and edits differed from those used for other apps, so the results aren’t comparable.\n\nThe Features grade compares QCAD Community with AutoCAD’s professional tools and gives every row equal weight. It doesn’t rate how well QCAD Community handles a simple 2D drawing. We haven’t timed matching jobs or opened the saved copies in AutoCAD. The comments concern QCAD generally. Last updated December 2026.",
   original: "autocad",
   studies: {},
   questions: [
@@ -196,7 +196,7 @@ export const qcad: AppGuide = {
     "plot-styles":
       "We exported a monochrome PDF. QCAD Community has no command to load AutoCAD’s CTB or STB plot styles.",
     "path-arrays":
-      "QCAD Community can repeat a block in rows and columns and run text along a line. It can’t spread copies of an object along a path.",
+      "QCAD Community can repeat a block in rows and columns. QCAD reserves placing copies along a path for its paid editions.",
     "reusable-blocks":
       "Editing one block updated eight copies. QCAD reserves block attributes for Professional.",
     "object-snaps":
@@ -223,7 +223,7 @@ export const qcad: AppGuide = {
     "grid-and-circle-copies":
       "We made circular copies, but they’re separate objects, so you can’t change the spacing of the whole circle afterward. You can change the rows, columns and spacing of a block repeated in a grid.",
     "drawing-comparison":
-      "QCAD Community has a command-line tool that merges drawings, but nothing that highlights what changed between them.",
+      "QCAD Community can merge drawings from the command line. We found no tool that highlights the differences.",
   },
   reports: [
     {
