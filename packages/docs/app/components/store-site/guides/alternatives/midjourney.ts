@@ -138,7 +138,7 @@ export const midjourneyAlternatives: AlternativesGuide = {
       slides: [
         {
           src: "/store-preview/apps/comfyui.webp",
-          alt: "A ComfyUI canvas with connected steps on the right and the finished picture, a purple bottle, on the left",
+          alt: "A list of finished pictures in ComfyUI beside the connected steps that made one, a purple bottle",
           caption:
             "Each box in ComfyUI is one step. The lines carry the work from the model and the words to the finished picture.",
           width: 1200,
