@@ -124,15 +124,13 @@ npx @agent-native/core@latest content .
           }
         }
       ],
-      "components": "components",
-      "extensions": "extensions"
+      "components": "components"
     }
   }
 }
 ```
 
-frontmatter ID 能在重新命名與移動時維持頁面身分。本機元件和擴充功能仍透過
-受信任的本機橋接載入。
+frontmatter ID 能在重新命名與移動時維持頁面身分。本機元件會保留在設定的 `components/` 資料夾中，只透過受信任的本機橋接載入。
 
 ## 從 Local File Mode 遷移
 

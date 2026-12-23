@@ -200,7 +200,7 @@ Sibling context, references, and skills land under `agents/<slug>/context/`, `ag
 
 ### What the package owns
 
-`@agent-native/dispatch` owns the shell, sidebar, vault schema, and every built-in page: vault, integrations, messaging, operations, destinations, metrics, thread debug, audit, identities, dreams, approvals, automations, and the extensions catalog. Most files under `templates/dispatch/app/routes/` are thin re-exports of those packaged pages, for example:
+`@agent-native/dispatch` owns the shell, sidebar, vault schema, and every built-in page: vault, integrations, messaging, operations, destinations, metrics, thread debug, audit, identities, dreams, approvals, and automations. Most files under `templates/dispatch/app/routes/` are thin re-exports of those packaged pages, for example:
 
 ```ts
 export { default, meta } from "@agent-native/dispatch/routes/pages/operations";

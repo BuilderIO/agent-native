@@ -16,6 +16,7 @@ import {
   articleCards,
   newestArticles,
 } from "../components/site-content/public-content";
+import enUS from "../i18n/en-US";
 import { articlesListCopy } from "../lib/articles-copy.server";
 import { siteContentMeta, localeAlternates } from "../lib/site-content-seo";
 
@@ -65,6 +66,9 @@ export const meta = ({
           ARTICLES_BASE,
           "website",
           params?.locale,
+          undefined,
+          undefined,
+          enUS.siteContent.articles,
         ),
         ...localeAlternates(`${ARTICLES_BASE}/`, content.locales),
       ]

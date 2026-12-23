@@ -1,7 +1,9 @@
 import { useState } from "react";
 
+import { pictureCredit } from "./guides/picture-credits";
 import { EvenIcon } from "./store-even-icon";
 import { Highlights } from "./store-highlights";
+import { PictureCredit } from "./store-picture-credit";
 import { StoreScreenshot } from "./store-tiles";
 
 type EditorWindow = {
@@ -11,6 +13,13 @@ type EditorWindow = {
   alt: string;
   caption?: string | undefined;
 };
+
+/** The page heading: beside its pictures, or one column when it has none. */
+export const heroGrid = (pictures: number) =>
+  "grid items-center gap-8" + (pictures ? " md:grid-cols-2" : "");
+export const heroText = (pictures: number) =>
+  "flex min-w-0 flex-col gap-5" + (pictures ? "" : " lg:max-w-[75%]");
+
 export function EditorWindows({
   windows,
   note,
@@ -21,6 +30,7 @@ export function EditorWindows({
   const [active, setActive] = useState(0);
   const step = 13 / Math.max(1, windows.length - 1);
   const offset = (windows.length - 1) * step;
+  const credited = windows.filter(({ shot }) => pictureCredit(shot.src));
   return (
     <div className="min-w-0">
       <div className="relative aspect-[8/5]">
@@ -53,7 +63,10 @@ export function EditorWindows({
                 {...shot}
                 hero
                 alt={alt}
-                className="h-full w-full rounded-lg object-contain"
+                className={
+                  "h-full w-full rounded-lg object-contain" +
+                  (pictureCredit(shot.src)?.lightBackground ? " bg-white" : "")
+                }
               />
             </a>
           );
@@ -77,6 +90,16 @@ export function EditorWindows({
               <EvenIcon src={icon} size={22} />
               {name}
             </button>
+          ))}
+        </div>
+      )}
+      {credited.length > 0 && (
+        <div className="mt-2 flex flex-wrap justify-center gap-x-4 gap-y-1 text-sm text-[var(--b-text-secondary)]">
+          {credited.map(({ name, shot }) => (
+            <span key={shot.src}>
+              {windows.length > 1 && name + " · "}
+              <PictureCredit src={shot.src} />
+            </span>
           ))}
         </div>
       )}

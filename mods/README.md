@@ -17,9 +17,21 @@ pnpm --filter @agent-native/mod build
 pnpm --filter @agent-native/mod test
 ```
 
-Review the lock and index diffs. Test installation and removal against the pinned app. Include a changeset for `@agent-native/mod` and `an-mod` when the shipped catalog or CLI changes.
+Review the lock and index diffs. Test installation and removal against the pinned app. The website publishes the index a few minutes after merge, and the CLI reads it from there. A mod added for an app the CLI already supports needs no npm release. Include a changeset for `@agent-native/mod` and `an-mod` when the CLI, a native app pin or the offline copy changes.
+
+To withdraw a mod, revert its merge. New installs stop once the website deploys, and installed copies stay in place.
 
 Desktop imports a pinned snapshot. After merge, update [Desktop's revision](https://github.com/BuilderIO/agent-native-desktop/tree/main/agent-native/mods) and run `node agent-native/sync-mods.ts` in that repo. Verify the host tests and packaged resources there.
+
+## Optional Store video
+
+Add `"video": "assets/demo.mp4"` to `mod.json` and put the clip beside the screenshots. Keep the still promo and screenshots for people who prefer less motion or data. Use one continuous 4 to 8 second take, up to 1280 × 800, 30 fps and 2 MiB. Show the whole app window for most of the clip. Start and end on the same full-window frame as the still. Keep a fixed scale unless the change is too small to see, in which case use one brief, smooth zoom and return to the full window. Play the action at normal speed. Check that it reads at about 280 pixels wide. Export a fast-start MP4 with a single H.264 video track (8-bit yuv420p) and no audio.
+
+```sh
+ffmpeg -i recording.mov -map 0:v:0 -t 6 -an -map_metadata -1 -vf "fps=24,scale=1280:800:force_original_aspect_ratio=decrease:force_divisible_by=2,setsar=1" -c:v libx264 -profile:v high -pix_fmt yuv420p -crf 21 -maxrate 1800k -bufsize 900k -movflags +faststart assets/demo.mp4
+```
+
+Run the pin and catalog commands above to refresh the package digest and public Store assets.
 
 ## Shared Desktop code
 

@@ -385,7 +385,10 @@ export default defineEventHandler(async (event: H3Event) => {
           setResponseStatus(event, 404);
           return { error: "Not found" };
         }
-        if (footage.trashedAt || viewerCuts(footage.editsJson) !== "original") {
+        if (
+          footage.trashedAt ||
+          viewerCuts(footage.editsJson, footage.ownerEmail) !== "original"
+        ) {
           setResponseStatus(event, 404);
           return { error: "Not found" };
         }
@@ -478,7 +481,7 @@ export default defineEventHandler(async (event: H3Event) => {
       }
 
       const copy =
-        !download && canViewWhileRedacting(role)
+        !download && !granted && canViewWhileRedacting(role)
           ? null
           : await viewerCopyFor(gateId, gate.editsJson, gate.ownerEmail);
       if (copy && (copy.state !== "ready" || clipId)) {

@@ -12,7 +12,7 @@ export const qcad: AppGuide = {
     "Tested December 2026 · QCAD Community 27.1.0.0 on Linux (Debian 13.7)",
   choice: "A free, open-source AutoCAD alternative for 2D drawings in DXF",
   reason:
-    "If the plan in your inbox is a DWG, **ask for a DXF copy first**. Neither DWG we tried opened in QCAD Community, but we could edit a repeated detail across a DXF drawing and turn a floor plan into a scaled PDF.",
+    "If the plan in your inbox is a DWG, **ask for a DXF copy first**. None of the DWGs we tried opened in QCAD Community, but we could edit a repeated detail across a DXF drawing and turn a floor plan into a scaled PDF.",
   verdict: {
     intro:
       "The usual QCAD download includes a timed trial of the paid Professional edition. We tested the free Community edition, built from source with small code changes to get it running on our system. Your first launch of the trial may show tools the free edition lacks.",
@@ -22,7 +22,7 @@ export const qcad: AppGuide = {
       "**Make a plan to scale.** We switched from fitting the page to a fixed scale in Print Preview. A script measured a known span in the PDF to within a fraction of a millimeter of its intended length.",
     ],
     bad: [
-      "**DWG needs the paid edition.** Our free build couldn’t find an importer for either drawing. QCAD lists DWG support under Professional, so opening a client file during the trial can give you the wrong impression.",
+      "**DWG needs the paid edition.** Our free build reported that it couldn’t find a DWG importer. QCAD lists DWG support under Professional, so opening a client file during the trial can give you the wrong impression.",
       "**A drawing can look right and lose information.** On a build plate, a script found five attributes that were still in the saved DXF but no longer belonged to their block. Check the values attached to symbols before using them in a parts list.",
       "**Keep the original sheets.** The plan images we put in two paper spaces vanished when we reopened the file. QCAD also reserves viewports for the paid edition.",
     ],
@@ -65,10 +65,10 @@ export const qcad: AppGuide = {
   snag: "If Undo leaves the drawing untouched, check where you’re typing. With the cursor in the command box, Ctrl+Z left our lines alone. Clicking back on the drawing let us undo them.",
   comparison: "Features",
   tradeoff:
-    "**The free edition covers a single drawing best.** We could trim edges, hatch a ring and rotate copies around a center. QCAD lists references to other drawings, named dimension styles and sheet viewports under Professional. If your plan depends on linked files, ask for a self-contained copy.",
+    "**The free edition covers a single drawing best.** We could trim edges, hatch a ring and rotate copies around a center. QCAD lists references to other drawings, named dimension styles and sheet viewports under Professional. If your plan depends on linked files, ask for a self-contained copy. Many of the missing rows are AutoCAD’s tools for 3D work, linked files and projects with many sheets. For a floor plan or a flat part, look at layers, blocks, snaps and DXF first.",
   compatibility: {
     heading: "Can I send an edited drawing back to AutoCAD?",
-    body: "**We haven’t opened the saved copies in AutoCAD.** Agree on DXF 2000 first. Our free build opened some drawings saved as DXF 2018, but Save As offered only DXF 2000, also called R15. Neither of our older R14 DWGs opened, even on a second attempt.\n\nAn orange mark we put on a keyboard plate stayed in place after we reopened the DXF in QCAD. On another drawing, a script found a subtler change. Five labels were now separate from the block they described. The same thing happened on a second save from the original.\n\nSend one edited DXF with a PDF of each sheet. **Ask the recipient to switch layouts, check the block attributes and edit the changed object** before you send the rest of the job.",
+    body: "**Agree on DXF 2000 first.** Our free build opened some drawings saved as DXF 2018, but Save As offered only DXF 2000, also called R15. None of the older R14 DWGs opened, even on a second attempt.\n\n**Check the page tabs, too.** We tested 20 public drawings. In 12, the drawing itself looked right in both QCAD and AutoCAD. But none of the 20 passed our exact-copy check. AutoCAD couldn’t open one of the copies QCAD saved. Each of those 12 had gained an empty page tab and unused line types, which are spare line styles stored in the file.\n\nAn orange mark we put on a keyboard plate stayed in place after we reopened the DXF in QCAD. On another drawing, a script found a subtler change. Five labels were now separate from the block they described. The same thing happened on a second save from the original.\n\nSend one edited DXF with a PDF of each sheet. **Ask the recipient to switch layouts, check the block attributes and edit the changed object** before you send the rest of the job.",
     evidence: {
       label: "Compare the file formats in QCAD’s two editions",
       href: "https://qcad.org/en/features/",
@@ -99,7 +99,7 @@ export const qcad: AppGuide = {
       kind: "images",
       id: "repeated-holes",
       heading: "Can I lay out a circle of bolt holes?",
-      body: "Yes. In Rotate, we chose Multiple Copies and spaced seven copies 45 degrees apart. Editing the shared block then changed all eight positions. **The hole shape can follow a single edit.** We didn’t establish whether you can change the spacing of the whole pattern afterward.",
+      body: "Yes. In Rotate, we chose Multiple Copies and spaced seven copies 45 degrees apart. Editing the shared block then changed all eight positions. **The hole shape can follow a single edit.** The copies are separate objects, so you can’t change the spacing of the whole circle afterward.",
       images: [
         {
           label: "QCAD, repeated holes",
@@ -147,9 +147,9 @@ export const qcad: AppGuide = {
     },
   ],
   takeaway:
-    "**We’d use QCAD Community for self-contained DXF drawings and single-sheet PDFs.** It’s a good fit if you type coordinates, repeat the same details and control the final print yourself.\n\n**We’d keep AutoCAD for jobs that have to come back as DWG.** If you depend on attributes or sheet layouts, start with a copy and check those details in the receiving app before you commit.",
+    "**We’d use QCAD Community for self-contained DXF drawings and single-sheet PDFs.** It’s a good fit if you type coordinates, repeat the same details and control the final print yourself. Its Features grade is low because we compare it with AutoCAD’s professional tools, including 3D modeling and sheet sets. If you only need simple 2D drawings, you can do without many of them.\n\n**We’d keep AutoCAD for jobs that have to come back as DWG.** If you depend on attributes or sheet layouts, start with a copy and check those details in the receiving app before you commit.",
   feedback:
-    "We built the free edition from source and made small changes for our Qt setup. We used a script to prepare our own starting drawings, then made the edits in QCAD’s window. In our floor plan picture, we made the glazing cyan so it stands out from the walls. We tried layers, blocks, snaps, hatches, circular copies, paper space and file exchange. Other capabilities come from QCAD’s feature list and Autodesk’s documentation.\n\nWe changed a color or layer in 18 DXFs and reopened the R15 copies in QCAD. All kept the edit. We compared the views and used a script to check the drawing data. One file lost links to block attributes. Both DWGs failed twice. The drawings and edits differed from those used for other apps, so the results aren’t comparable.\n\nToo many features are unconfirmed for a grade. We haven’t timed matching jobs or opened the saved copies in AutoCAD. The comments concern QCAD generally. Last updated December 2026.",
+    "We built QCAD Community 27.1.0.0 from source on Linux and made small changes for our Qt setup. We used a script to prepare our own starting drawings, then made the edits in QCAD’s window. In our floor plan picture, we made the glazing cyan so it stands out from the walls. We tried layers, blocks, snaps, hatches, circular copies, paper space and file exchange. Other capabilities come from QCAD’s feature list and public source code, and from Autodesk’s documentation.\n\nIn our first set of 20 drawings, we changed a color or layer in 18 DXFs and reopened the R15 copies in QCAD. All kept the edit. We compared the views and used a script to check the drawing data. One file lost links to block attributes. Both DWGs failed twice.\n\nFor compatibility, a drawing had to look right in QCAD and again in AutoCAD with only our edit. Unused entries that an app adds or drops, such as an empty layer or a spare line type, count as a change. QCAD Community opened 18 of our 20 public drawings but couldn’t open the two DWGs, and none of the 20 passed. AutoCAD couldn’t open one of the copies QCAD saved. In 12, the drawing itself looked right in both apps. QCAD Community added an empty page tab to 14 copies, including those 12, and unused line types to 17 of the 18 copies it saved. AutoCAD sets the standard for its own files, so we didn’t measure its A for compatibility.\n\nThe Features grade compares QCAD Community with AutoCAD’s professional tools and gives every row equal weight. It doesn’t rate how well QCAD Community handles a simple 2D drawing. The two people quoted about QCAD didn’t say which edition they used. Last updated December 2026.",
   original: "autocad",
   studies: {},
   questions: [
@@ -186,34 +186,34 @@ export const qcad: AppGuide = {
   ],
   notes: {
     "dwg-files":
-      "Both R14 DWGs failed to open twice each. QCAD lists DWG as a Professional feature.",
+      "None of the R14 DWGs we tried opened, even on a second attempt. QCAD lists DWG as a Professional feature.",
     hatches:
-      "We filled rings and kept the holes clear. We didn’t test automatic fill of complex boundaries. QCAD reserves that for Professional.",
+      "We filled rings and kept the holes clear by selecting both circles. QCAD reserves automatic fill of complex boundaries for Professional.",
     "formatted-notes":
-      "We changed a title’s typeface and height. We haven’t confirmed tabs, indents or columns.",
+      "We changed a title’s typeface and height. Bold, italic and line spacing are there too, but the text editor has no controls for tabs, indents or columns.",
     "linked-tables":
-      "We couldn’t confirm whether QCAD Community can keep a table linked to a spreadsheet.",
+      "QCAD Community can draw from a CSV file, but it doesn’t keep a table linked to the file.",
     "plot-styles":
-      "We exported a monochrome PDF. We haven’t confirmed support for AutoCAD plot style files.",
+      "We exported a monochrome PDF. QCAD Community has no command to load AutoCAD’s CTB or STB plot styles.",
     "path-arrays":
-      "We couldn’t confirm copies that follow a path as it changes.",
+      "QCAD Community can repeat a block in rows and columns. Placing copies along a path requires QCAD Professional.",
     "reusable-blocks":
       "Editing one block updated eight copies. QCAD reserves block attributes for Professional.",
     "object-snaps":
-      "We snapped to intersections in 2D. QCAD Community is a 2D drafting tool.",
+      "We snapped to intersections in 2D. QCAD Community also lists endpoint, midpoint and center snaps.",
     "sheet-set-manager":
-      "We couldn’t confirm a way to manage sheets across several drawings in QCAD Community.",
+      "QCAD Community has no tool for organizing sheets across several drawings.",
     "trace-overlays":
-      "We couldn’t confirm a way to exchange AutoCAD Trace markups in QCAD Community.",
+      "QCAD Community has no separate overlay for review marks.",
     "drawing-packages":
-      "We couldn’t confirm a tool for collecting a drawing and all its linked files in one package.",
+      "QCAD Community has no command to gather a drawing and its linked files into one package.",
     "3d-modeling": "QCAD Community is a 2D drafting app.",
     "layer-controls":
       "We hid and locked layers. QCAD also lists Show Only Active Layer for isolating one layer.",
     "dimension-styles":
       "QCAD lists named dimension styles as a Professional feature.",
     "geometric-constraints":
-      "We couldn’t confirm a constraint that keeps lines parallel as you move them.",
+      "QCAD Community can draw a parallel line, but it doesn’t keep the lines parallel when you rotate one.",
     "sheet-layouts":
       "QCAD reserves sheet viewports for Professional. Both paper spaces we filled reopened empty.",
     "linked-drawings":
@@ -221,9 +221,9 @@ export const qcad: AppGuide = {
     "dxf-files":
       "Our free build opened some newer DXFs, including DXF 2018. Save As offered only DXF 2000 (R15).",
     "grid-and-circle-copies":
-      "We made circular copies. We didn’t confirm an editable grid or changing the spacing afterward.",
+      "QCAD Community can make both, but it can’t change a circular pattern’s count and spacing afterward, because the copies are separate objects. You can change the rows, columns and spacing of a block repeated in a grid.",
     "drawing-comparison":
-      "We couldn’t confirm a tool to highlight changes between two drawings.",
+      "QCAD Community can merge drawings from the command line. We found no tool that highlights the differences.",
   },
   reports: [
     {

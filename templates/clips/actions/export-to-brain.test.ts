@@ -22,7 +22,8 @@ vi.mock("@agent-native/core/application-state", () => ({
   writeAppState: mocks.writeAppState,
 }));
 
-vi.mock("@agent-native/core", () => ({
+vi.mock("@agent-native/core/action", () => ({
+  isOutsideAgentCall: () => false,
   defineAction: (options: unknown) => options,
 }));
 
@@ -55,6 +56,7 @@ vi.mock("../server/db/index.js", () => ({
     },
     recordings: {
       id: "recordings.id",
+      editsJson: "recordings.editsJson",
       ownerEmail: "recordings.ownerEmail",
       organizationId: "recordings.organizationId",
       trashedAt: "recordings.trashedAt",
@@ -91,6 +93,8 @@ import action, { interpretBrainResponse } from "./export-to-brain.js";
 
 const recording = {
   id: "recording-1",
+  ownerEmail: "person@example.com",
+  editsJson: "{}",
   organizationId: "org-example",
   title: "Weekly product review",
   description: "",
@@ -170,6 +174,169 @@ describe("export-to-brain", () => {
     mocks.getAppProductionUrl.mockReturnValue("https://clips.example.test");
     mocks.getCurrentOwnerEmail.mockReturnValue("person@example.com");
     mocks.ownerEmailMatches.mockReturnValue(undefined);
+  });
+
+  const options = { lookbackDays: 28, limit: 1, concurrency: 1 };
+  const trim = { startMs: 0, endMs: 100, excluded: true };
+  const cut = JSON.stringify({ trims: [trim] });
+  const customized = JSON.stringify({
+    version: 1,
+    trims: [{ ...trim, excluded: false }],
+    thumbnail: { atMs: 200 },
+  });
+
+  it.each([
+    [cut, 1],
+    [JSON.stringify({ trims: [trim], viewerCopyId: "copy" }), 2],
+    ["{", 3],
+    ['{"trims":[{}]}', 1],
+    ['{"version":9}', 4],
+  ] as const)(
+    "defers automatic work on %s at attempt %i",
+    async (editsJson, retryAttempt) => {
+      mocks.assertAccess.mockResolvedValue({
+        resource: { ...recording, editsJson },
+      });
+      await expect(
+        action.run({ ...options, recordingId: recording.id, retryAttempt }),
+      ).resolves.toMatchObject({
+        status: "skipped",
+        reason: "viewer-copy-hold",
+      });
+      expect(mocks.ssrfSafeFetch).not.toHaveBeenCalled();
+      expect(mocks.resolveCredential).not.toHaveBeenCalled();
+      expect(mocks.writeAppState).not.toHaveBeenCalled();
+    },
+  );
+
+  it.each(["owner", "editor"])(
+    "allows explicit %s exports of a cut recording",
+    async (role) => {
+      configureDestination();
+      mocks.assertAccess.mockResolvedValue({
+        role,
+        resource: { ...recording, editsJson: cut },
+      });
+      queueSelectResults([[transcript], [], []]);
+      mocks.ssrfSafeFetch.mockResolvedValue(
+        Response.json({ ok: true, capture: { id: "explicit" } }),
+      );
+      await expect(
+        action.run({ ...options, recordingId: recording.id }),
+      ).resolves.toMatchObject({ status: "exported" });
+      expect(mocks.assertAccess).toHaveBeenCalledWith(
+        "recording",
+        recording.id,
+        "editor",
+      );
+      expect(mocks.ssrfSafeFetch).toHaveBeenCalledOnce();
+    },
+  );
+
+  it.each([cut, "{", null])(
+    "rechecks the current recording before retry (%s)",
+    async (editsJson) => {
+      configureDestination();
+      queueSelectResults([
+        [transcript],
+        [],
+        [],
+        editsJson === null ? [] : [{ ...recording, editsJson }],
+      ]);
+      await expect(
+        action.run({ ...options, recordingId: recording.id, retryAttempt: 2 }),
+      ).resolves.toMatchObject({
+        status: "skipped",
+        reason: "viewer-copy-hold",
+      });
+      expect(mocks.ssrfSafeFetch).not.toHaveBeenCalled();
+      expect(mocks.writeAppState).not.toHaveBeenCalled();
+    },
+  );
+
+  it("keeps the first delivery scoped to the recording without an organization", async () => {
+    configureDestination();
+    const personal = { ...recording, orgId: null };
+    mocks.assertAccess.mockResolvedValue({ resource: personal });
+    mocks.getCredentialContext.mockReturnValue({
+      userEmail: personal.ownerEmail,
+    });
+    queueSelectResults([[transcript], [], [], [personal]]);
+    mocks.ssrfSafeFetch.mockResolvedValue(
+      Response.json({ ok: true, capture: { id: "personal" } }),
+    );
+    await expect(
+      action.run({ ...options, recordingId: personal.id, retryAttempt: 1 }),
+    ).resolves.toMatchObject({ status: "exported", recordingId: personal.id });
+    expect(mocks.assertAccess).toHaveBeenCalledWith(
+      "recording",
+      personal.id,
+      "editor",
+    );
+    expect(mocks.resolveCredential).toHaveBeenCalledWith("BRAIN_INGEST_URL", {
+      userEmail: personal.ownerEmail,
+    });
+    expect(mocks.getActiveOrganizationId).not.toHaveBeenCalled();
+    expect(mocks.ssrfSafeFetch).toHaveBeenCalledOnce();
+    expect(mocks.ssrfSafeFetch).toHaveBeenCalledWith(
+      expect.any(String),
+      expect.objectContaining({ body: expect.stringContaining(personal.id) }),
+      expect.anything(),
+    );
+  });
+
+  it("allows automatic export after non-cut customizations", async () => {
+    configureDestination();
+    const uncut = { ...recording, editsJson: customized };
+    mocks.assertAccess.mockResolvedValue({ resource: uncut });
+    queueSelectResults([[transcript], [], [], [uncut]]);
+    mocks.ssrfSafeFetch.mockResolvedValue(
+      Response.json({ ok: true, capture: { id: "automatic" } }),
+    );
+    await expect(
+      action.run({ ...options, recordingId: recording.id, retryAttempt: 1 }),
+    ).resolves.toMatchObject({ status: "exported" });
+  });
+
+  it("advances past a full held backfill page without writing those receipts", async () => {
+    configureDestination();
+    const eligible = { ...secondRecording, editsJson: customized };
+    queueSelectResults([
+      [
+        { recording: { ...recording, id: "a", editsJson: cut }, transcript },
+        { recording: { ...recording, id: "b", editsJson: "{" }, transcript },
+      ],
+      [{ recording: eligible, transcript: secondTranscript }],
+      [],
+      [],
+      [eligible],
+    ]);
+    mocks.ssrfSafeFetch.mockResolvedValue(
+      Response.json({ ok: true, capture: { id: "backfill" } }),
+    );
+    await expect(action.run(options)).resolves.toMatchObject({
+      exported: 1,
+      truncated: false,
+      results: [{ recordingId: eligible.id }],
+    });
+    expect(mocks.ssrfSafeFetch).toHaveBeenCalledOnce();
+    expect(mocks.writeAppState).toHaveBeenCalledOnce();
+  });
+
+  it("blocks a trim saved during a backfill without replacing its prior receipt", async () => {
+    configureDestination();
+    queueSelectResults([
+      [{ recording, transcript }],
+      [],
+      [],
+      [{ ...recording, editsJson: cut }],
+    ]);
+    await expect(action.run(options)).resolves.toMatchObject({
+      skipped: 1,
+      results: [{ reason: "viewer-copy-hold" }],
+    });
+    expect(mocks.ssrfSafeFetch).not.toHaveBeenCalled();
+    expect(mocks.writeAppState).not.toHaveBeenCalled();
   });
 
   it("requires both scoped destination credentials", async () => {
@@ -330,7 +497,7 @@ describe("export-to-brain", () => {
 
   it("backfills only the bounded cohort returned by the active-org query", async () => {
     configureDestination();
-    queueSelectResults([[{ recording, transcript }], [], []]);
+    queueSelectResults([[{ recording, transcript }], [], [], [recording]]);
     mocks.ssrfSafeFetch.mockResolvedValue(
       Response.json({ ok: true, capture: { id: "capture-example" } }),
     );
@@ -372,9 +539,11 @@ describe("export-to-brain", () => {
       ],
       [],
       [],
+      [recording],
       [{ recording: secondRecording, transcript: secondTranscript }],
       [],
       [],
+      [secondRecording],
     ]);
     mocks.ssrfSafeFetch.mockImplementation(async (_url, request) => {
       const payload = JSON.parse(String(request.body)) as {

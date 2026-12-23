@@ -4,7 +4,7 @@ import type { GuideData } from "./types";
 export const midjourney: GuideData = {
   slug: "midjourney",
   gridIntro:
-    "Both make pictures from words, edit parts of them and turn them into short videos. Midjourney wins when you want inspiration without setup. **ComfyUI wins when you need the same steps to work again tomorrow.**",
+    "Both make pictures from words and edit parts of them. Midjourney wins when you want to start without setup. **ComfyUI wins when you need the same steps to work again tomorrow.**",
   grid: {
     apps: ["Midjourney", "ComfyUI"],
     rows: [
@@ -14,35 +14,29 @@ export const midjourney: GuideData = {
         values: ["verified", "partial"],
         note: "ComfyUI’s templates list what’s missing and can fetch it. Expect a download of several gigabytes.",
         sources: [
-          "https://docs.midjourney.com/hc/en-us/articles/33390732264589-Creating-on-Web",
+          "https://docs.midjourney.com/hc/en-us/articles/32023408776205-Prompt-Basics",
           "https://docs.comfy.org/interface/features/template",
         ],
       },
       {
         id: "works-on-any-computer",
         name: "Works on any computer",
-        values: ["verified", "partial"],
-        note: "Midjourney runs on its own machines. On a Mac, ComfyUI needs an Apple chip and at least 8 GB of memory, and 16 GB is better.",
-        sources: [
-          "https://docs.midjourney.com/hc/en-us/articles/33390732264589-Creating-on-Web",
-          "https://docs.comfy.org/installation/desktop/faq",
-        ],
+        values: ["unknown", "partial"],
+        note: "We couldn’t confirm what Midjourney needs. ComfyUI recommends at least 16 GB of memory for its Mac desktop app, which requires an Apple chip and at least 8 GB.",
+        sources: ["", "https://docs.comfy.org/installation/desktop/faq"],
       },
       {
         id: "browse-other-people-s-pictures-for-ideas",
         name: "Browse other people’s pictures for ideas",
-        values: ["verified", "missing"],
-        note: "Midjourney has an Explore page. ComfyUI has a browser of ready-made recipes.",
-        sources: [
-          "https://docs.midjourney.com/hc/en-us/articles/33329460426765-Website-Overview",
-          "https://docs.comfy.org/interface/features/template",
-        ],
+        values: ["unknown", "missing"],
+        note: "We couldn’t confirm how this works in Midjourney. ComfyUI has a browser of ready-made recipes.",
+        sources: ["", "https://docs.comfy.org/interface/features/template"],
       },
       {
         id: "learns-your-taste",
         name: "Learns your taste",
         values: ["verified", "partial"],
-        note: "Midjourney builds a style from pictures you rate or collect. In ComfyUI you add a small style file, called a LoRA.",
+        note: "Midjourney builds a style from pictures you rank. In ComfyUI you add a small style file, called a LoRA.",
         sources: [
           "https://docs.midjourney.com/hc/en-us/articles/32433330574221-Personalization",
           "https://github.com/Comfy-Org/ComfyUI#readme",
@@ -52,12 +46,11 @@ export const midjourney: GuideData = {
         id: "reopen-the-steps-behind-a-picture",
         name: "Reopen the steps behind a picture",
         values: ["partial", "verified"],
-        note: "ComfyUI saves every step and setting inside the picture. Midjourney lets you reuse the words and a number called a seed, and the result comes close.",
+        note: "Drop a ComfyUI PNG with a saved workflow onto the canvas to reopen its steps. Midjourney lets you reuse the words and a starting number called a seed.",
         sources: [
           "https://docs.midjourney.com/hc/en-us/articles/32604356340877-Seeds",
-          "https://github.com/Comfy-Org/ComfyUI/blob/master/nodes.py",
+          "https://github.com/Comfy-Org/ComfyUI#readme",
         ],
-        tested: [1],
       },
       {
         id: "choose-your-model",
@@ -72,34 +65,26 @@ export const midjourney: GuideData = {
       {
         id: "work-offline",
         name: "Work offline",
-        values: ["missing", "verified"],
-        note: "Once the model is on your computer, ComfyUI doesn’t need the internet. Midjourney runs only on its own machines.",
-        sources: [
-          "https://docs.midjourney.com/hc/en-us/articles/33390732264589-Creating-on-Web",
-          "https://github.com/Comfy-Org/ComfyUI#readme",
-        ],
-        tested: [1],
+        values: ["unknown", "verified"],
+        note: "With the model on your computer, you can make pictures offline in ComfyUI. We couldn’t confirm whether Midjourney works offline.",
+        sources: ["", "https://github.com/Comfy-Org/ComfyUI#readme"],
       },
       {
         id: "keep-pictures-private",
         name: "Keep pictures private",
-        values: ["partial", "verified"],
-        note: "Midjourney’s Stealth mode comes with Pro and Mega. ComfyUI keeps pictures on your computer unless you use a cloud model.",
-        sources: [
-          "https://docs.midjourney.com/hc/en-us/articles/32019750070669-Stealth-Mode",
-          "https://github.com/Comfy-Org/ComfyUI#readme",
-        ],
+        values: ["unknown", "verified"],
+        note: "We couldn’t confirm Midjourney’s privacy settings. ComfyUI keeps pictures on your computer unless you use a cloud model.",
+        sources: ["", "https://github.com/Comfy-Org/ComfyUI#readme"],
       },
       {
         id: "run-a-job-on-many-files-by-itself",
         name: "Run a job on many files by itself",
         values: ["missing", "verified"],
-        note: "ComfyUI can be driven by a script. Midjourney’s rules don’t allow automated use.",
+        note: "ComfyUI can be driven by a script. Midjourney’s terms don’t allow the kind of automated input our script would use.",
         sources: [
           "https://docs.midjourney.com/hc/en-us/articles/32083055291277-Terms-of-Service",
           "https://github.com/Comfy-Org/ComfyUI#readme",
         ],
-        tested: [1],
       },
       {
         id: "pictures-from-a-description",
@@ -135,7 +120,7 @@ export const midjourney: GuideData = {
         id: "make-a-picture-larger",
         name: "Make a picture larger",
         values: ["verified", "verified"],
-        note: "Midjourney can add detail as it enlarges. ComfyUI can resize plainly or use an enlarging model.",
+        note: "Midjourney offers creative upscaling. ComfyUI can resize plainly or use an enlarging model.",
         sources: [
           "https://docs.midjourney.com/hc/en-us/articles/32804058614669-Upscalers",
           "https://github.com/Comfy-Org/ComfyUI/blob/master/nodes.py",
@@ -144,20 +129,17 @@ export const midjourney: GuideData = {
       {
         id: "short-videos",
         name: "Short videos",
-        values: ["verified", "verified"],
-        note: "Midjourney’s start at 5 seconds and can grow to 21. ComfyUI’s length depends on the model and your memory.",
-        sources: [
-          "https://docs.midjourney.com/hc/en-us/articles/37460773864589-Video",
-          "https://github.com/Comfy-Org/ComfyUI#readme",
-        ],
+        values: ["unknown", "verified"],
+        note: "We couldn’t confirm Midjourney’s video options. In ComfyUI, the length depends on the model and your memory.",
+        sources: ["", "https://github.com/Comfy-Org/ComfyUI#readme"],
       },
     ],
   },
   feedback: [
     {
       name: "Midjourney",
-      love: "**Its style**, and the ideas it gives them when they have none.",
-      miss: "**Exact control.** It can ignore part of a request, and small changes are hard.",
+      love: "**People love its style** and the ideas they stumble on while experimenting.",
+      miss: "**People want precise control.** Midjourney can miss details in a prompt. One person wished for an easier way to make small changes.",
       quotes: [
         {
           text: "I still use Midjourney, because all of these major players are so bad at stylistic and creative work.",
@@ -208,15 +190,15 @@ export const midjourney: GuideData = {
     ],
     [
       "Will it run on my Mac?",
-      "Yes, on Macs with Apple's own chips. The bigger the model, the more memory it needs. One person waited more than six minutes for a picture from a newer model. Another got a small picture in about six seconds from an older model on a high-end Mac.",
+      "Yes, ComfyUI Desktop supports Macs with Apple chips. How much memory you need depends on the model.",
       "Installing ComfyUI",
       "https://docs.comfy.org/installation/desktop/install",
     ],
     [
       "Can I sell what I make?",
-      "Midjourney allows it on paid plans, and larger companies need Pro or Mega. In ComfyUI it depends on the model you choose, so check its license.",
-      "Midjourney's plans",
-      "https://docs.midjourney.com/hc/en-us/articles/27870484040333-Comparing-Midjourney-Plans",
+      "In ComfyUI it depends on the model you choose, so check its license. For Midjourney, read its current terms before you sell anything.",
+      "Midjourney's terms",
+      "https://docs.midjourney.com/hc/en-us/articles/32083055291277-Terms-of-Service",
     ],
     [
       "Do I have to use the canvas of boxes?",
@@ -226,13 +208,13 @@ export const midjourney: GuideData = {
     ],
     [
       "Are my pictures private?",
-      "In ComfyUI, yes, as long as you use models on your own computer. In Midjourney, other people can see your pictures unless you're on Pro or Mega and turn on Stealth mode.",
-      "Midjourney's Stealth mode",
-      "https://docs.midjourney.com/hc/en-us/articles/32019750070669-Stealth-Mode",
+      "A local ComfyUI workflow can run offline, so your pictures can stay on your computer. We couldn't confirm Midjourney's privacy settings, so check them before you upload client work.",
+      "How ComfyUI works offline",
+      "https://github.com/Comfy-Org/ComfyUI#readme",
     ],
   ],
   takeaway:
-    "Keep Midjourney if you want ideas. Mood boards, book covers, slides and gifts are what it does best, and nobody has to learn anything first.\n\nChoose ComfyUI if you make pictures as part of a job. A shop with two hundred products, a private project or a style that must stay the same is worth the harder start. You also need a computer with a strong graphics card, or a recent Mac with plenty of memory and some patience. If you don't have one, compare Comfy Cloud's $20 plan with Midjourney's $30 one. Adding models of your own to Comfy Cloud takes the $35 plan.\n\nUse both if you can. Find the look in Midjourney, then bring the picture into ComfyUI to edit and repeat it. **Before you cancel, rebuild one picture you really use.** If you get there in a weekend, you won't miss the bill.",
+    "Keep Midjourney if you’re trying out looks for a book cover or need an illustration for a slide. You can start with a sentence and leave the model setup to Midjourney.\n\nChoose ComfyUI if you have a shop full of product photos that need the same treatment, or a client whose pictures must stay on your computer.\n\n**Before you cancel, rebuild one picture you really use.** Try it with the model you’d keep, on the computer you’ll use every day.",
   method:
-    "We compared what each product offers from its own documentation, ran ComfyUI 0.49.0 on a Mac to edit photos and read firsthand reports from people who use them. We didn't buy a Midjourney plan. It has no free trial and its terms rule out automated use, so there's no speed grade for either product.\n\nIn ComfyUI, we built a six-step recipe for photos and saved a picture. Dropping that picture on an empty canvas brought back all six steps and their settings. The same recipe also worked on five more photos. It didn't use a picture model. We haven't yet made a picture from words.\n\nThe bird photos are by NASA's Kennedy Space Center. The Midjourney pictures were made and shared by Dennis Sylvester Hurd and Chikorita on Flickr and Wikimedia Commons, with older versions. We didn't make them, and they don't show what the newest version can do.\n\nLast updated December 2026.",
+    "We checked both apps’ documentation and read firsthand accounts. We couldn’t confirm five of the Midjourney rows, so it has no features grade. We didn’t buy a Midjourney plan or test how closely either app follows a prompt or a reference picture. Get installs a modified copy of ComfyUI 0.49.0 that we didn’t test. The ComfyUI picture comes from its makers’ tutorial. The finished Midjourney pictures are examples shared by Dennis Sylvester Hurd and Chikorita.\n\nLast updated December 2026.",
 };

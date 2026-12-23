@@ -102,7 +102,6 @@ Cada plantilla que almacena trabajos escritos por usuarios utiliza este modelo. 
 - **Formularios**: definiciones de formulario
 - **Calendario**: enlaces a eventos y reservas
 - **Analytics**: dashboards, saved analyses, and tokenized session replays
-- **Extensiones**: miniaplicaciones en espacio aislado (consulte [Extensions](/docs/extensions#sharing))
 
 Cada uno de estos utiliza el mismo asistente de esquema `ownableColumns()`, la misma acción `share-resource` y el mismo `<ShareButton>` UI. Pase de una plantilla a otra y el cuadro de diálogo para compartir se verá idéntico.
 
@@ -337,20 +336,20 @@ Después de eso, las consultas de lista/lectura pasan por `accessFilter()` y esc
 
 ```ts
 registerShareableResource({
-  type: "extension",
-  resourceTable: schema.extensions,
-  sharesTable: schema.extensionShares,
+  type: "data_program",
+  resourceTable: schema.dataPrograms,
+  sharesTable: schema.dataProgramShares,
   // ...
   allowPublic: false, // Reject set-resource-visibility → "public"
   requireOrgMemberForUserShares: true, // Reject user grants to non-org emails
 });
 ```
 
-`allowPublic: false` evita que cualquier persona que llama (agente o UI) establezca la visibilidad del recurso en `public`. `requireOrgMemberForUserShares: true` rechaza las concesiones de usuarios individuales a direcciones de correo electrónico fuera de la organización del propietario del recurso. Las extensiones configuran ambos: el HTML de una extensión se ejecuta dentro de un iframe que llama a actions y DB como _visor_, por lo que el acceso público sería un código arbitrario con las credenciales del espectador.
+Con `allowPublic: false`, ni el agente ni la interfaz pueden cambiar la visibilidad del recurso a `public`. `requireOrgMemberForUserShares: true` impide dar acceso individual a direcciones de correo ajenas a la organización del propietario del recurso. Los [programas de datos](/docs/data-programs) usan ambas opciones. Su código se ejecuta con las credenciales de _quien lo consulta_, por lo que el acceso público permitiría a cualquiera ejecutarlo con su propia identidad.
 
 <Callout id="doc-block-1ehh444" tone="risk">
 
-For resources that execute code or carry elevated trust (like extensions), set `allowPublic: false` and `requireOrgMemberForUserShares: true`. Otherwise a public share becomes arbitrary code running with the _viewer's_ credentials.
+Para recursos que ejecutan código o requieren un nivel de confianza elevado, como los programas de datos, configura `allowPublic: false` y `requireOrgMemberForUserShares: true`. De lo contrario, compartirlos públicamente permite ejecutar código arbitrario con las credenciales de _quien los consulta_.
 
 </Callout>
 
@@ -364,7 +363,6 @@ Compartir se basa en el modelo de alcance de datos más amplio del marco: el acc
 
 - [**Seguridad — Ámbito de datos**](/docs/security#data-scoping) — el modelo de filtro de acceso y propiedad en el que se basa el uso compartido
 - [**Autenticación**](/docs/authentication) — sesiones, organizaciones y cómo fluye la identidad al contexto de la solicitud
-- [**Extensiones**](/docs/extensions#sharing) — uso compartido en la superficie de miniaplicaciones aisladas
 - [**Creación de plantillas**](/docs/creating-templates) — conexión de `ownableColumns` al esquema de una plantilla nueva
 
 ## Historial de chats compartidos

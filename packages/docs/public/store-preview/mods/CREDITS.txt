@@ -1,6 +1,7 @@
-Mod Store workflow screenshots
+Mod workflow screenshots
 
-The images show the apps listed below with optional Agent-Native mods.
+Most images are captures of the apps listed below with optional Agent-Native mods.
+Images listed as illustrations are drawings with made-up content, not screenshots.
 Product names and marks identify the software shown. No endorsement is implied.
 The app license notices are in ../apps/CREDITS.txt.
 
@@ -12,7 +13,6 @@ https://github.com/storytold/pdfcraft
 
 HyperFrames · Replace narration
 https://github.com/heygen-com/hyperframes
-The close-ups show the original Narration panel rendered in isolation with a sample project and simulated audio. The wider images show the editor.
 
 Squoosh · Compress multiple images
 https://github.com/GoogleChromeLabs/squoosh
@@ -21,7 +21,7 @@ https://www.pexels.com/photo/lake-and-mountain-417074/
 Landscape Photography of Snowy Mountain by Eberhard Grossgasteiger, via Pexels
 https://www.pexels.com/photo/landscape-photography-of-snowy-mountain-1366919/
 
-Desktop Store icons and screenshots
+Apps & Mods icons and screenshots
 
 openpencil-agent-mentions.webp
   Captured in local OpenPencil with a synthetic design and assistant response.
@@ -58,26 +58,73 @@ openslide-speaker-notes.webp
 
 openslide-print-handouts.webp
 openslide-print-handouts-detail.webp
-  Product Launch Brief in a local Open Slide build with Print handouts enabled.
+  Papercut Zine Fest 2027, a sample deck from the Open Slide project (MIT), in
+  a local Open Slide build. The first picture shows two pages of the PDF.
 
 openslide-loop-slides.webp
-  Product Launch Brief in a local Open Slide build with Loop slides enabled.
+  Papercut Zine Fest 2027 in a local Open Slide build with Loop slides enabled.
+
+openslide-speaker-teleprompter.webp
+  SELENE-4 Flight Readiness Briefing, a sample deck from the Open Slide project
+  (MIT), in a local Open Slide build with Speaker teleprompter enabled.
+
+univer-keep-latest.webp
+  Local Univer Sheets build with Keep latest enabled on a made-up price list.
+
+super-productivity-focus3.webp and super-productivity-quick-capture.webp
+  Local Super Productivity build with a made-up task list.
+
+squoosh-choose-background.webp
+  Teapot with Begonias by Seifu Yohei III, with the background removed by us
+  The Cleveland Museum of Art, 2022.168, CC0, https://clevelandart.org/art/2022.168
+
+svgedit-merge-shades.webp
+  May Milton by Henri de Toulouse-Lautrec, traced to SVG by us
+  The Cleveland Museum of Art, 1952.10, CC0, https://clevelandart.org/art/1952.10
 
 opencode-diff-bookmarks.webp
   Captured from OpenCode with Diff bookmarks enabled using synthetic diff fixtures.
 
 mailspring-smart-followups.webp
-  Captured from Mailspring with Follow-up nudges enabled using purely synthetic local fixtures.
+  Illustration of Follow-up nudges with made-up mail, not a screenshot of Mailspring.
+
+mailspring-split-inbox.webp
+  Illustration of Split inbox with made-up mail, not a screenshot of Mailspring.
+
+openpencil-preview-breakpoints.webp
+  Illustration of Preview breakpoints with a made-up page, not a screenshot of OpenPencil.
+
+posthog-pin-baseline.webp
+  Illustration of Pin baseline with made-up numbers, not a screenshot of PostHog.
+
+posthog-rotate-dashboards.webp
+  Illustration of Rotate dashboards with made-up numbers, not a screenshot of PostHog.
+
+appflowy-export-markdown.webp
+  Illustration of Export Markdown with a made-up page, not a screenshot of AppFlowy.
+
+zen-agent-split-view.webp
+  Illustration of Agent Split View with a made-up page and chat, not a screenshot of Zen Browser or Agent-Native.
 
 mailspring-check-recipients.webp
   Captured in Mailspring with Check recipients and fictional mail.
+
+photocraft-darkroom.mp4
+photocraft-darkroom.webp
+  PhotoCraft 0.24.6 with Darkroom Layout. The poster is the first frame of the saturation adjustment.
+  Moraine Lake by Andrew Svk, https://unsplash.com/photos/00VPCxkLBbo
+  Unsplash License, https://unsplash.com/license
 
 photocraft-darkroom-before.webp
 photocraft-darkroom-after.webp
   The same photo and window size in PhotoCraft 0.24.6, without the mod and with Darkroom Layout applied.
   Moraine Lake by Andrew Svk, https://unsplash.com/photos/00VPCxkLBbo
 
-Additional workflow images from the Agent-Native Desktop Store
+excalidraw-tidy-diagram.mp4
+excalidraw-code-window.mp4
+  Excalidraw with each mod on our own sample release and Launch plan diagrams. The code in the window is made up.
+
+Additional workflow images from Apps & Mods in Agent-Native Desktop
 
 appflowy-export-markdown-detail.webp
   Sample release plan exported as Markdown.
@@ -88,10 +135,10 @@ dbeaver-copy-mermaid-detail.webp
 excalidraw-paste-table-detail.webp
   Sample May release plan on the Excalidraw canvas.
 
-opendaw-strip-silence-detail.webp
+opendaw-strip-silence.webp
   Multitrack example with six separate lead vocal clips.
 
-openpencil-merge-shades-detail.webp
+openpencil-merge-shades.webp
   Sample icon grid with a shared gray fill.
 
 photocraft-separate-texture-detail.webp
@@ -103,17 +150,17 @@ zed-compare-syntax-detail.webp
 code-server-vertical-tabs-detail.webp
   Code OSS with the sample orbits project split across two editor groups.
 
-The Agent-Native Desktop Store supplied the mod icons and sample workspaces.
+Agent-Native Desktop supplied the mod icons and sample workspaces.
 The five Agent mentions examples show sample comments and simulated replies.
 The PDFCraft comparison uses a synthetic invoice. DBeaver uses sample orders.
 The Code OSS, Ghostty, Zed and OpenCode examples use sample projects and terminal output.
 The Immich screenshots use generated images. The other app notices are in ../apps/CREDITS.txt.
 
 The paired FigCraft and OpenPencil color vision charts, Ghostty tab switch,
-and Univer match and unpivot results are original Agent-Native Desktop Store
+and Univer match and unpivot results are original Agent-Native Desktop
 captures of sample projects, terminal output and fictional customer data.
 
-The Agent-Native Desktop Store supplied the mod previews and icons. The icons
+Agent-Native Desktop supplied the mod previews and icons. The icons
 are original artwork under the MIT license. See ../apps/CREDITS.txt for
 the applications, their authors, source links and license notices.
 
@@ -130,8 +177,7 @@ DeckCraft uses the Northern Lights example. WordCraft and NoteCraft use sample
 project notes. MailCraft uses its built-in sample mailbox. FilmCraft uses
 demo footage with custom markers and clicks. SoundCraft uses Midnight Groove.
 SolidCraft and TextureCraft use the sample part and Material Ball projects.
-JS Paint shows original butterfly and seamless tile art. Plannotator uses
-a synthetic Markdown document. DBeaver uses a sample SQLite database.
+Plannotator uses a synthetic Markdown document. DBeaver uses a sample SQLite database.
 
 CodeEdit · Review changes
 https://github.com/CodeEditApp/CodeEdit
@@ -188,3 +234,47 @@ The installed handoff helpers ran in disposable profiles with a sample Zed
 selection and fictional route logs. Agent-Native’s Ghostty terminal rendered
 the shell output, including the generated task label, keybindings and saved
 fields inspected with jq. Neither example contacted an assistant.
+
+Excalidraw · Fixed Dark Mode, Highlight words, Paste table and Slides
+https://github.com/excalidraw/excalidraw
+A made-up road trip with photographs from the Carol M. Highsmith Archive,
+Library of Congress, Prints and Photographs Division, no known restrictions:
+Point Montara https://www.loc.gov/item/2011630359/
+Point Arena https://www.loc.gov/item/2013632217/
+Heceta Head https://www.loc.gov/item/2011630340/
+The other Excalidraw pictures show our own sample diagram and floor plan.
+
+FigCraft and SVG-Edit designs
+Made-up shop, coffee and exhibition designs by us with these works from
+The Cleveland Museum of Art, all CC0:
+Rain Below the Mountain by Katsushika Hokusai https://clevelandart.org/art/1940.1002
+May Milton by Henri de Toulouse-Lautrec, traced by us https://clevelandart.org/art/1952.10
+Carp Swimming by Water Weeds by Katsushika Hokusai, traced by us https://clevelandart.org/art/1943.3
+Wisteria Lamp by Clara Wolcott Driscoll, Tiffany Studios https://clevelandart.org/art/2018.261
+Chair by Herter Brothers https://clevelandart.org/art/1982.5
+Roundback Armchair https://clevelandart.org/art/1955.40.1
+Teapot with Begonias by Seifu Yohei III https://clevelandart.org/art/2022.168
+Coffee Pot by Louis Rorimer, Rokesley Shop https://clevelandart.org/art/1991.314.1
+Icons: Phosphor Icons, MIT, https://github.com/phosphor-icons/core
+
+HyperFrames · Copy chapters, Replace narration and Zoom clicks
+A made-up coast trip video with a computer voice (eSpeak NG), our own screen
+recording and photographs from the Carol M. Highsmith Archive, Library of
+Congress, Prints and Photographs Division, no known restrictions:
+Point Montara https://www.loc.gov/item/2011630359/
+Point Arena https://www.loc.gov/item/2013632217/
+Heceta Head https://www.loc.gov/item/2011630340/
+Conservatory of Flowers https://www.loc.gov/item/2013630075/
+
+Graphviz, Mermaid and StackEdit pictures show our own diagrams and texts.
+
+jspaint-tile-preview.webp and jspaint-mirror-brush.webp
+Strawberry Thief, designed by William Morris, about 1936 print
+The Cleveland Museum of Art, 1937.696, CC0, https://clevelandart.org/art/1937.696
+
+PhotoCraft · History wipe
+Recorded in PhotoCraft 0.24.6 with the History wipe mod. The preview and
+poster show the same fictional Riptide film festival design. The surfing
+photograph by Jess Loiterton is used under the Pexels License.
+https://www.pexels.com/photo/man-creating-waves-wile-surfi-5232570/
+https://www.pexels.com/license/

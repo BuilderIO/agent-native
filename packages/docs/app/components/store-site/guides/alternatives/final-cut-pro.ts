@@ -5,24 +5,61 @@ export const finalCutProAlternatives: AlternativesGuide = {
   slug: "final-cut-pro",
   lead: "Apple’s Magnetic Timeline moves a connected title along with its interview clip by default. If you switch from Final Cut Pro to **Kdenlive**, **FilmCraft** or **Shotcut**, what happens to the titles, music and cuts you’ve already lined up?",
   overview:
-    "All three free, open source editors run on Mac, Windows and Linux. Each uses tracks, so the first thing to try is moving a scene with its sound and titles attached.",
+    "**Keep Final Cut Pro for libraries you still need to revise.** For a new interview, Kdenlive’s manual shows how to cut between cameras, and Shotcut’s release notes explain how to make captions from speech. FilmCraft’s guide shows how to record volume changes as you listen. All three free editors use tracks, so try moving a scene with its music and titles before you switch.",
   original: {
     intro:
       "Final Cut Pro is Apple’s video editor for Mac and iPad. This guide covers the Mac version.",
     slides: [
       {
         src: "/store-preview/guides/final-cut-pro/main-final-cut-pro.webp",
-        alt: "Final Cut Pro with a music film on its Magnetic Timeline, beside a vectorscope and color waveforms",
+        alt: "Final Cut Pro open with the Arctic Norway travel film",
         caption:
-          "Final Cut Pro. Connected clips and sound roles on the Magnetic Timeline. Picture by Apple.",
-        source: "https://www.apple.com/final-cut-pro/",
+          "Final Cut Pro. A travel film with titles, crossfades and music.",
+        credit: {
+          text: "Footage by anotherview, CC BY 3.0",
+          href: "https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm",
+          license: "https://creativecommons.org/licenses/by/3.0/",
+        },
+        width: 3200,
+        height: 2000,
       },
       {
-        src: "/store-preview/guides/final-cut-pro/search-final-cut-pro.webp",
-        alt: "Final Cut Pro finding clips that match the words climbing stairs",
+        src: "/store-preview/guides/final-cut-pro/color-final-cut-pro.webp",
+        alt: "Final Cut Pro with its color tools beside a frozen waterfall",
+        caption: "Final Cut Pro. Color controls and scopes beside the shot.",
+        credit: {
+          text: "Footage by anotherview, CC BY 3.0",
+          href: "https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm",
+          license: "https://creativecommons.org/licenses/by/3.0/",
+        },
+        width: 3200,
+        height: 2000,
+      },
+      {
+        src: "/store-preview/guides/final-cut-pro/captions-final-cut-pro.webp",
+        alt: "Final Cut Pro with captions on a scene from Tears of Steel",
         caption:
-          "Final Cut Pro. Searching footage by what’s in the shot. Picture by Apple.",
-        source: "https://www.apple.com/final-cut-pro/",
+          "Final Cut Pro. The film’s original subtitles on the timeline.",
+        credit: {
+          text: "Footage from Tears of Steel, (CC) Blender Foundation, CC BY 3.0",
+          href: "https://mango.blender.org/",
+          license: "https://creativecommons.org/licenses/by/3.0/",
+        },
+        width: 3200,
+        height: 2000,
+      },
+      {
+        src: "/store-preview/guides/final-cut-pro/audio-final-cut-pro.webp",
+        alt: "Final Cut Pro with the music track selected and its volume controls open",
+        caption:
+          "Final Cut Pro. Volume controls for the music, and its fades on the timeline.",
+        credit: {
+          text: "Footage by anotherview, CC BY 3.0. Music from Frost Waltz by Kevin MacLeod, CC BY 4.0",
+          href: "https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm",
+          license: "https://creativecommons.org/licenses/by/3.0/",
+        },
+        width: 3200,
+        height: 2000,
       },
     ],
     review: {
@@ -31,7 +68,8 @@ export const finalCutProAlternatives: AlternativesGuide = {
       good: [
         "**Find a shot by describing it.** Apple says you can search for an action in the picture or a phrase in the dialogue on a Mac with Apple silicon. Apple lists Visual Search in U.S. English only.",
         "**Try another take in place.** Apple’s guide shows how to use Auditions to compare several shots in the same spot on the timeline.",
-        "**Buy once and keep getting updates.** Apple still sells Final Cut Pro for Mac separately for $299.99 in the U.S.",
+        "**Get finished videos out quickly.** Final Cut Pro exported our five-minute film in 43 seconds. The next app, Kdenlive, took 99.",
+        "**Buy the Mac app outright.** Apple still sells Final Cut Pro for Mac separately for $299.99 in the U.S.",
       ],
       bad: [
         "**Moving to Windows means changing editors.** Apple offers no Windows or Linux version, and we found no documented way to open a Final Cut Pro library directly in these three editors.",
@@ -61,11 +99,11 @@ export const finalCutProAlternatives: AlternativesGuide = {
       questions: [
         {
           q: "Can I move a shot without moving the music?",
-          a: "Yes. Apple says to hold the grave accent key as you move the shot. The connected music stays in place.",
+          a: "Yes. Apple's release notes say pressing the grave accent key while moving a shot in the primary storyline keeps connected clips in place.",
           sources: [
             [
-              "How clip connections work",
-              "https://support.apple.com/guide/final-cut-pro/connect-clips-ver7a77ef9e/mac",
+              "Final Cut Pro release notes",
+              "https://support.apple.com/en-al/102825",
             ],
           ],
         },
@@ -75,7 +113,7 @@ export const finalCutProAlternatives: AlternativesGuide = {
           sources: [
             [
               "Final Cut Pro release notes",
-              "https://support.apple.com/en-us/102825",
+              "https://support.apple.com/en-al/102825",
             ],
           ],
         },
@@ -145,14 +183,14 @@ export const finalCutProAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "For an interview with several cameras, Kdenlive’s manual shows how to **switch angles as the interview plays**. You can then turn the whole scene into one clip for the longer edit.",
+          "Try Kdenlive for an interview filmed with several cameras. Its manual shows how to **switch angles as the interview plays**. You can then turn the whole scene into one clip for the longer edit.",
         good: [
           "**Reuse a scene without copying it.** Kdenlive’s manual says that when you change a nested sequence, every place you’ve used it updates.",
           "**Check color and brightness together.** Kdenlive’s color wheels sat beside the scopes in our project, so you can check levels without switching panels.",
         ],
         bad: [
           "**Group clips before moving a scene.** Kdenlive’s manual explains how grouping a shot with its titles and music keeps them lined up when you move it.",
-          "**Allow time for setup.** Kdenlive’s manual calls for Python and extra downloads to turn speech into captions or cut out a person. We haven’t tried either feature.",
+          "**Allow time for setup.** Kdenlive’s manual calls for Python and extra downloads to turn speech into captions or cut out a person.",
         ],
         quotes: [
           {
@@ -218,13 +256,13 @@ export const finalCutProAlternatives: AlternativesGuide = {
     },
     filmcraft: {
       intro:
-        "FilmCraft is a track-based editor whose makers describe it as an alpha.",
+        "FilmCraft is a track-based editor its makers still call an alpha. Get installs the web edition, and our pictures show FilmCraft 0.21.1 for Mac.",
       slides: [
         {
           src: "/store-preview/guides/final-cut-pro/main-filmcraft.webp",
           alt: "FilmCraft open with the Arctic Norway travel film",
           caption:
-            "FilmCraft. A travel film with titles, crossfades and music.",
+            "FilmCraft for Mac. A travel film with titles, crossfades and music.",
           credit: {
             text: "Footage by anotherview, CC BY 3.0",
             href: "https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm",
@@ -234,7 +272,7 @@ export const finalCutProAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/final-cut-pro/color-filmcraft.webp",
           alt: "FilmCraft with its color tools beside a frozen waterfall",
-          caption: "FilmCraft. Color controls and scopes beside the shot.",
+          caption: "FilmCraft for Mac. Scopes beside the waterfall shot.",
           credit: {
             text: "Footage by anotherview, CC BY 3.0",
             href: "https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm",
@@ -244,7 +282,8 @@ export const finalCutProAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/final-cut-pro/captions-filmcraft.webp",
           alt: "FilmCraft with captions on a scene from Tears of Steel",
-          caption: "FilmCraft. The film’s original subtitles on the timeline.",
+          caption:
+            "FilmCraft for Mac. The film’s original subtitles on the timeline.",
           credit: {
             text: "Footage from Tears of Steel, (CC) Blender Foundation, CC BY 3.0",
             href: "https://mango.blender.org/",
@@ -254,7 +293,7 @@ export const finalCutProAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/final-cut-pro/vertical-filmcraft.webp",
           alt: "FilmCraft with a vertical film of Earth from orbit",
-          caption: "FilmCraft. A vertical short made from wide shots.",
+          caption: "FilmCraft for Mac. A vertical short made from wide shots.",
           credit: {
             text: "Footage by ESA, CC BY-SA 3.0 IGO",
             href: "https://commons.wikimedia.org/wiki/File:Alexander_Gerst%E2%80%99s_Earth_timelapses_(2017_reissue).webm",
@@ -270,8 +309,9 @@ export const finalCutProAlternatives: AlternativesGuide = {
           "**Record a mix as you watch.** FilmCraft’s manual says the mixer can record your fader moves during playback. You can adjust those volume changes on the timeline afterward.",
         ],
         bad: [
-          "**Plan to rebuild part of the edit.** FilmCraft’s import code skips titles, separate audio clips, multicam clips and synced clips in FCPXML. We haven’t tried an export from Final Cut Pro.",
-          "**Bring your captions.** FilmCraft’s documentation for version 0.21.1 says speech recognition is switched off in release builds. Its manual lists SRT import and export.",
+          "**Plan to rebuild part of the edit.** FilmCraft’s import code skips titles, separate audio clips, multicam clips and synced clips in FCPXML.",
+          "**Check gradual slowdowns.** In Chrome 159, a script set a clip in FilmCraft 0.21.1’s web edition to slow gradually from 100% to 25% over eight seconds. The preview and the exported MOV both played at normal speed.",
+          "**Bring your captions.** FilmCraft’s documentation for 0.21.1 says speech recognition is off. A script imported two captions into FilmCraft 0.21.1’s web edition and saved both in a new SRT file.",
         ],
         quotes: [
           {
@@ -296,7 +336,7 @@ export const finalCutProAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Will FilmCraft preserve a title I made in Final Cut Pro?",
-            a: "Plan to recreate it. FilmCraft’s importer skips titles. When we used FilmCraft’s command line to export and reopen its own XML, the title was gone. Keep a finished video for reference.",
+            a: "Plan to recreate it. FilmCraft’s FCPXML importer skips titles. When we used FilmCraft’s command-line tool to export and reopen its own FCPXML, the title was gone. Keep a finished movie for reference.",
             sources: [
               [
                 "FilmCraft’s XML importer",
@@ -333,7 +373,7 @@ export const finalCutProAlternatives: AlternativesGuide = {
     },
     shotcut: {
       intro:
-        "Shotcut is a free video editor for Mac, Windows and Linux that uses filters for tasks like adding text and resizing shots.",
+        "Shotcut is a free video editor for Mac, Windows and Linux that uses filters for tasks like adding text and resizing shots. It gets a D overall because we found no way to open Final Cut Pro projects in it.",
       slides: [
         {
           src: "/store-preview/guides/final-cut-pro/main-shotcut.webp",
@@ -378,13 +418,14 @@ export const finalCutProAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "Shotcut’s feature list says you can **mix resolutions and frame rates on one timeline** without a separate import step.",
+          "Try Shotcut if your footage doesn’t all match. Its feature list says you can **mix resolutions and frame rates on one timeline** without a separate import step.",
         good: [
-          "**Make captions from speech.** Shotcut’s release notes describe a downloader for the speech model right in the Speech to Text window. We haven’t tried transcription.",
+          "**Make captions from speech.** Shotcut’s release notes describe a downloader for the speech model right in the Speech to Text window.",
           "**Edit with smaller copies.** Shotcut lists low-resolution copies called proxies, which you can use if jumping through the original footage is slow.",
         ],
         bad: [
           "**Allow time for titles and effects.** Shotcut lists text and sizing controls under Filters. One former Final Cut Pro user missed the ready-made effects.",
+          "**Leave time for exports.** Shotcut took 186 seconds to export our five-minute film, nearly twice as long as Kdenlive.",
           "**Plan your camera cuts by hand.** Shotcut lists audio alignment, but we found no multicam switcher in the app or its feature list.",
         ],
         quotes: [
@@ -438,7 +479,7 @@ export const finalCutProAlternatives: AlternativesGuide = {
   },
   compatibility: {
     heading: "Will your Final Cut Pro projects open?",
-    body: "**We found no documented way to open a Final Cut Pro library directly in Kdenlive, FilmCraft or Shotcut.** Apple lets you export the edit as FCPXML. Keep the original media too. The XML describes how the shots fit together.\n\n**The documented XML versions don’t overlap.** Apple lists FCPXML 1.15 and lets you export the previous two versions, 1.14 and 1.13. FilmCraft 0.21.1 lists 1.9 through 1.11. The FCPXML file we tried didn’t open in Shotcut 26.11.15. We haven’t tried one in Kdenlive or FilmCraft.\n\n**Keep separate sound recordings.** FilmCraft’s import code skips titles, separate audio clips, multicam clips and synced clips. If you used an external recorder for the interview, expect to line up that audio again.\n\n**Before you switch, keep the library and back up the footage.** Export a high-quality master to compare against and save the captions as SRT. A finished movie lets you check the cut, but it won’t give you back the separate shots, titles and audio tracks.",
+    body: "**We found no documented way to open a Final Cut Pro library directly in Kdenlive, FilmCraft or Shotcut.** Apple lets you export the edit as FCPXML. Keep the original media too. The XML describes how the shots fit together.\n\n**The documented XML versions don’t overlap.** Apple lists FCPXML 1.15 and lets you export the previous two versions, 1.14 and 1.13. FilmCraft 0.21.1 lists 1.9 through 1.11. Shotcut 26.11.15 on Linux couldn’t open the sample FCPXML file we tried. Its code has no importer for Final Cut Pro projects.\n\n**Keep separate sound recordings.** FilmCraft’s import code skips titles, separate audio clips, multicam clips and synced clips. If you used an external recorder for the interview, expect to line up that audio again.\n\n**Before you switch, keep the library and back up the footage.** Export a high-quality master to compare against and save the captions as SRT. A finished movie lets you check the cut, but it won’t give you back the separate shots, titles and audio tracks.",
     evidence: {
       label: "FilmCraft’s supported XML versions",
       href: "https://github.com/storytold/filmcraft/blob/v0.21.1/README.md#interchange",

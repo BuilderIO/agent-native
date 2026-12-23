@@ -3,16 +3,16 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const datagripAlternatives: AlternativesGuide = {
   slug: "datagrip",
-  lead: "Can a free app take over from DataGrip without making your work worse? For many people, yes. No free app here puts comparing databases, charting results and opening MongoDB in one place, though, so what you’d miss depends on how often you do those things.",
+  lead: "**DataGrip** is free for non-commercial use, but a subscription adds up if you only need it for the occasional query at work. Could **DBeaver Community** take its place when you need to change a table or untangle a query?",
   overview:
-    "DBeaver is the closest free match, because **it covers nearly as much ground**: diagrams, query plans, safe editing and around a hundred kinds of database. If you want something simpler, Beekeeper Studio is calmer. DbGate adds MongoDB and Redis, pgAdmin goes deepest on PostgreSQL, and HeidiSQL is a light pick for MySQL.",
+    "**DBeaver is free even for paid work.** You can map an unfamiliar database, run a query and check the SQL behind an edit before you save it. Keep DataGrip if you often change the structure of a database and want help updating the queries that depend on it.",
   original: {
     intro:
-      "DataGrip is JetBrains’ paid database app, and it’s the one to keep if you write SQL for most of the day.",
+      "DataGrip is JetBrains’ SQL editor, free for non-commercial use and available by subscription for paid work.",
     slides: [
       {
         src: "/store-preview/guides/datagrip/query-datagrip.webp",
-        alt: "A query ranking airline routes by revenue in DataGrip, with 50 rows of results below it.",
+        alt: "DataGrip showing a query that ranks airline routes by revenue, with the results below.",
         caption:
           "DataGrip keeps your tables, your query and the answer in one window.",
       },
@@ -37,21 +37,21 @@ export const datagripAlternatives: AlternativesGuide = {
         src: "/store-preview/guides/datagrip/plan-datagrip.webp",
         alt: "A query plan shown as a tree with costs in DataGrip.",
         caption:
-          "DataGrip breaks a query into steps, with the cost of each one.",
+          "DataGrip shows the steps in a query plan and what the database expects each to cost.",
       },
     ],
     review: {
       intro:
         "DataGrip **feels like a code editor that knows your database**. Your tables sit on the left, your query fills the middle, and suggestions drop down as you type. It’s made for people who write a lot of SQL, and it can feel like too much app if you only look things up.",
       good: [
-        "**It helps you write the SQL, not just run it.** DataGrip can finish a join from the foreign keys between your tables. It can also pull a tangled subquery out into a named step, so the query is easier to read.",
-        "**You can rename a column without hunting for it.** DataGrip lists the places that use the old name. Exclude any you want left alone, and it changes the rest.",
-        "**It shows you how two databases differ.** Compare the structure of your test and live databases, and it writes the script that makes them match. It compares data too, but only the first 500 rows of each table until you raise the limit.",
+        "**It suggests columns as you type.** Start a condition and DataGrip offers matching names from your tables. JetBrains says it can also fill in a join when a foreign key connects the tables.",
+        "**You can check a rename before you make it.** JetBrains’ guide shows how to review the places that use a column name and leave individual references alone.",
+        "**It helps you bring two databases into line.** JetBrains shows how to compare two schemas, generate a script to bring them into line and compare the rows in two tables.",
       ],
       bad: [
-        "**It’s a heavy app to keep open.** People describe slow starts and high memory use, and one got a refund because it crashed on a database with over a thousand tables. JetBrains’ own advice for slowdowns is to give DataGrip more memory.",
-        "**Stop paying and you go back in time.** After a full year of payments you can keep DataGrip, but only the version that was current when that year began. Pay for less than a year and you don’t get to keep a paid version.",
-        "**Some databases get second-class treatment.** DataGrip connects to Databricks, Trino and SAP HANA, but it won’t point out your mistakes there, and its suggestions know less.",
+        "**It can feel heavy for a quick lookup.** One user compares starting DataGrip to cranking an old car. Another blames crashes on memory problems.",
+        "**Paid work needs a subscription.** An individual pays $109 for the first year. DBeaver Community is free for the same work.",
+        "**Support varies by database.** JetBrains lists Firebird and Teradata under basic support. Check the SQL help you rely on before moving either one to DataGrip.",
       ],
       quotes: [
         {
@@ -88,8 +88,8 @@ export const datagripAlternatives: AlternativesGuide = {
       link: ["Visit DataGrip", "https://www.jetbrains.com/datagrip/"],
       questions: [
         {
-          q: "Can I use the free version of DataGrip at work?",
-          a: "No. The free license is for individuals doing unpaid work, such as learning, hobby projects and open source. If you’re paid for the work, you need a subscription, even at a nonprofit. Making paid courses or videos is allowed.",
+          q: "When is DataGrip free?",
+          a: "JetBrains offers a free license for non-commercial use, including learning and hobby projects. For commercial work, choose a paid license.",
           sources: [
             [
               "JetBrains’ licensing answers",
@@ -103,7 +103,7 @@ export const datagripAlternatives: AlternativesGuide = {
         },
         {
           q: "Is anything missing from free DataGrip?",
-          a: "No, you get the full app. The catch is privacy: the free license sends JetBrains anonymous statistics about how you use DataGrip, and you can’t turn that off. The paid license lets you.",
+          a: "JetBrains says its free non-commercial license includes the full editor. It also requires anonymous usage statistics, which you can turn off with a paid license.",
           sources: [
             [
               "JetBrains’ licensing answers",
@@ -113,7 +113,7 @@ export const datagripAlternatives: AlternativesGuide = {
         },
         {
           q: "Can DataGrip stop me from changing live data by mistake?",
-          a: "Yes, mostly. Edits in a table wait until you submit them, and you can mark a connection read-only. JetBrains warns that with some databases a typed query can still make changes, so use a read-only database account for the ones that matter.",
+          a: "Edits in the table wait until you submit them. JetBrains also documents a read-only setting, but warns that some databases may still accept changes through SQL. For a connection you only use to look things up, check the permissions on the database account too.",
           sources: [
             [
               "DataGrip on saving changes",
@@ -131,7 +131,7 @@ export const datagripAlternatives: AlternativesGuide = {
   apps: {
     dbeaver: {
       intro:
-        "DBeaver Community is a free, open source app that connects to around a hundred kinds of database.",
+        "DBeaver Community is an open source database app you can use at work for free.",
       slides: [
         {
           src: "/store-preview/guides/datagrip/query-dbeaver.webp",
@@ -160,21 +160,21 @@ export const datagripAlternatives: AlternativesGuide = {
           src: "/store-preview/guides/datagrip/plan-dbeaver.webp",
           alt: "A query plan shown as a tree with costs in DBeaver.",
           caption:
-            "DBeaver lists the steps of a query and what each one costs.",
+            "DBeaver shows the database’s estimated cost for each step of a query.",
         },
       ],
       review: {
         intro:
-          "DBeaver feels like a classic desktop tool. A tree lists everything in your database, tables and queries open in tabs, and there are small buttons on almost every side. **The daily loop will be familiar from DataGrip**: write a query, read the answer, fix a row.",
+          "**The daily routine is familiar on a Mac.** Your tables sit on the left, your SQL goes above the results and you can edit a row in place. DBeaver puts more buttons around that work than DataGrip does.",
         good: [
-          "**It handles spreadsheets too, and it’s free at work.** Add a DuckDB connection and you can join CSV and Excel files with plain SQL, as if they were tables. DataGrip can do this as well, but not for free at your job.",
-          "**You can draw only the part you care about.** Pick a handful of tables from a big database, arrange them, add notes and export the picture. That’s far easier to read than one giant diagram of everything.",
-          "**Your live database looks different from your test one.** Mark a connection as Production and it turns red. DBeaver then asks before each change and waits for you to commit it. Leave it for 10 minutes, though, and by default it’s undone.",
+          "**You can work across files with SQL.** One DBeaver user describes connecting to DuckDB to join CSV and Excel files as if they were tables.",
+          "**A diagram helps you find the right tables.** Follow the links from bookings to tickets before you write a join. You can see which columns connect them.",
+          "**You can check exactly what you’re about to change.** Edit a cell and preview the SQL before you save. Check the WHERE clause to see which row DBeaver will update.",
         ],
         bad: [
-          "**Simple jobs take more clicks.** Reaching a table can mean opening three or four levels of the tree, and people complain about popups they can’t stop.",
-          "**Very big jobs can be too much for it.** One person ran out of memory with large tables, and another couldn’t import a CSV with millions of rows.",
-          "**You’ll do more SQL housekeeping by hand.** We found nothing in DBeaver’s guide for renaming a column everywhere your queries use it. If you rely on that in DataGrip, expect to use find and replace.",
+          "**The window gets busy.** Toolbars surround the editor and the results. If you only want a list of tables, try Simple view, covered in the questions below.",
+          "**Free comparisons stop at structure.** DBeaver’s guide says Community can list differences between schemas. Comparing the rows in two whole tables takes Enterprise or Ultimate.",
+          "**A rename takes more checking.** We couldn’t find a DBeaver equivalent to DataGrip’s list of affected queries. Check your saved SQL for the old column name.",
         ],
         quotes: [
           {
@@ -211,7 +211,7 @@ export const datagripAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Can DBeaver import my DataGrip connections?",
-            a: "Yes. Choose File, then Import, and point DBeaver at your DataGrip project folder, or copy the connections in DataGrip and paste them in. Passwords and SSH keys don’t come along, so have those ready.",
+            a: "DBeaver’s import guide says to choose File, then Import, and select your DataGrip project folder. You’ll need to supply passwords and SSH keys separately.",
             sources: [
               [
                 "DBeaver on importing connections",
@@ -221,7 +221,7 @@ export const datagripAlternatives: AlternativesGuide = {
           },
           {
             q: "Can free DBeaver compare two databases?",
-            a: "It depends what you need. The free edition can compare two databases, schemas or tables and show you how their structure differs. Writing the script that makes them match, or comparing whole tables of data, needs the Enterprise edition, at $255 a year.",
+            a: "DBeaver’s guide says Community can show how the tables and columns differ. Generating a script to make the structures match or comparing the data in two whole tables requires Enterprise or Ultimate.",
             sources: [
               [
                 "DBeaver’s free comparison",
@@ -239,7 +239,7 @@ export const datagripAlternatives: AlternativesGuide = {
           },
           {
             q: "Can I make DBeaver less cluttered?",
-            a: "Yes, to a point. Right-click a database and choose Customize view, then Simple, and the tree shows only your tables. You can also remove buttons from the toolbars. You set the simple view for each database separately.",
+            a: "DBeaver’s guide shows how to simplify the list of tables for each connection. Right-click the database and choose Customize view, then Simple, to shorten the list. You can also hide toolbar buttons.",
             sources: [
               [
                 "DBeaver’s simple view",

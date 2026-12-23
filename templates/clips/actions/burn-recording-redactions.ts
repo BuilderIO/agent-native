@@ -45,6 +45,7 @@ import {
   runFfmpegWithProgress,
   withRemuxSlot,
 } from "../server/lib/video-remux.js";
+import { assertReadableTimeline } from "../server/lib/viewer-cuts.js";
 import { ensureRecordingFilmstrip } from "./lib/ensure-recording-filmstrip.js";
 import { assertNativeRecordingMedia } from "./lib/native-media.js";
 import { failStorageSetupRequired } from "./lib/storage-setup-error.js";
@@ -119,6 +120,7 @@ export async function burnRedactionsFor(args: {
     );
   }
 
+  assertReadableTimeline(existing.editsJson);
   const edits = parseEdits(existing.editsJson);
   const redactions: VideoRedaction[] = parseRedactions(edits.overlays);
   if (!redactions.length) {
@@ -276,6 +278,12 @@ export async function burnRedactionsFor(args: {
   const freshEditsJson = fresh?.editsJson ?? null;
   const freshTitle = fresh?.title ?? existing.title;
   const nextTitle = redactedTitle(freshTitle) ?? undefined;
+  try {
+    assertReadableTimeline(freshEditsJson);
+  } catch (error) {
+    await discardUpload();
+    throw error;
+  }
   const freshEdits = parseEdits(freshEditsJson);
   const burnedIds = new Set(redactions.map((r) => r.id));
   const rawOverlays: unknown[] = Array.isArray(freshEdits.overlays)

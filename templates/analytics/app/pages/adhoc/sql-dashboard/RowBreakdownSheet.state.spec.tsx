@@ -83,11 +83,12 @@ const props = {
   filters: {},
   onSelectionChange: vi.fn(),
 };
-async function openSheet() {
+async function openSheet(config = props.panel.config) {
   await act(async () => {
     root!.render(
       <RowBreakdownSheet
         {...props}
+        panel={{ ...props.panel, config }}
         selection={{
           row,
           rows: [row],
@@ -99,6 +100,83 @@ async function openSheet() {
     );
   });
 }
+
+it.each([
+  { columns: [] },
+  { columns: [{ key: "missing" }, null, { key: "role", hidden: true }] },
+  { columns: [{ key: "role" }, { key: "role", hidden: true }] },
+  {
+    columns: [
+      { key: "app", hidden: true },
+      { key: "people", hidden: true },
+    ],
+  },
+])(
+  "does not republish a row when the configured projection is empty: $columns",
+  async ({ columns }) => {
+    await openSheet();
+    await openSheet({ columns: columns as never });
+    expect(container.textContent).not.toContain("Engineer");
+    expect(container.textContent).not.toContain("Clips");
+    expect(container.querySelector("table")).toBeNull();
+    expect(state.has("row-breakdown:tab-a")).toBe(false);
+  },
+);
+
+it("uses hidden dimensions for matching without publishing them in the active tab", async () => {
+  await openSheet({
+    columns: [
+      { key: "role" },
+      { key: "role", hidden: true },
+      { key: "app" },
+      { key: "people", format: "number" },
+    ] as never,
+  });
+  expect(container.textContent).toContain("Clips");
+  expect(container.textContent).not.toContain("Engineer");
+  expect(await readAppStateForCurrentTab("row-breakdown")).toEqual({
+    dashboardId: "dashboard-a",
+    panelId: "panel-a",
+    panelTitle: "People",
+    row: {},
+    breakdownColumn: "app",
+  });
+});
+
+it("does not expose a hidden breakdown column as a group", async () => {
+  await openSheet({
+    columns: [{ key: "role" }, { key: "app", hidden: true }] as never,
+  });
+  expect(container.textContent).toContain("Engineer");
+  expect(container.textContent).not.toContain("Clips");
+  expect(state.has("row-breakdown:tab-a")).toBe(false);
+});
+
+it("opens a breakdown when legacy columns are object-shaped", async () => {
+  const panel = {
+    ...props.panel,
+    config: { columns: { role: {} } as never },
+  };
+  const currentRoot = root;
+  if (!currentRoot) throw new Error("Expected a mounted root");
+  await act(async () => {
+    currentRoot.render(
+      <RowBreakdownSheet
+        {...props}
+        panel={panel}
+        selection={{
+          row,
+          rows: [row],
+          resultRows: [row],
+          resultTruncated: false,
+          openedAt: 1,
+        }}
+      />,
+    );
+  });
+
+  expect(container.textContent).toContain("Engineer");
+});
 
 it("makes the open breakdown available to the real current-tab reader and clears it on close", async () => {
   await openSheet();

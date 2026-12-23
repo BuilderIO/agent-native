@@ -40,7 +40,7 @@ export const amplitude: GuideData = {
         id: "source-code",
         name: "Read the source code",
         values: ["missing", "verified"],
-        note: "Amplitude’s service is closed, though its tracking code is public. Most of PostHog is MIT licensed.",
+        note: "Amplitude’s service is closed, though its tracking code is public. Most of PostHog is MIT licensed, while its enterprise features have a separate paid license.",
         sources: [
           "https://amplitude.com/terms",
           "https://github.com/PostHog/posthog/blob/master/LICENSE",
@@ -111,23 +111,13 @@ export const amplitude: GuideData = {
   feedback: [
     {
       name: "Amplitude",
-      love: "People like **exploring questions in Amplitude**, its generous free plan and how easily a whole team can use it.",
-      miss: "People miss **clear prices for the bigger plans**, lower bills as they grow and quicker routes to a useful chart.",
+      love: "One team chose Amplitude for its **generous free plan** and stayed for its simple interface.",
+      miss: "One person spent **days trying to get a useful chart** out of it.",
       quotes: [
-        {
-          text: "And I prefer analytics uis that support exploration and not just dashboards. That’s why I prefer to work with Amplitude.",
-          source: "Bluesky, 2025",
-          href: "https://bsky.app/profile/timodechau.bsky.social/post/3lfb4qfnmn223",
-        },
         {
           text: "We got on for the generous free plan, stayed for the simple UX.",
           source: "Hacker News, 2021",
           href: "https://news.ycombinator.com/item?id=28371579",
-        },
-        {
-          text: 'Amplitude & Mixpanel lean a bit more into the "contact us" flow aimed at enterprise orgs.',
-          source: "Hacker News, 2025",
-          href: "https://news.ycombinator.com/item?id=43477316",
         },
         {
           text: "Literally spent days on Amplitude trying to get out a useful chart instead of working on my product",
@@ -138,8 +128,8 @@ export const amplitude: GuideData = {
     },
     {
       name: "PostHog",
-      love: "People like PostHog’s **free plan, its AI helper and having everything in one place**.",
-      miss: "Some find PostHog **too much for a small project**, and running it on your own servers is hard. Others report slow queries.",
+      love: "One person likes PostHog’s **generous free plan**. Another likes how well it answers questions about their data.",
+      miss: "One person who uses PostHog in almost all their web products still finds it **too much for a small site**.",
       quotes: [
         {
           text: "I can ask it a product question, ask it to slice and dice data, etc and it does a really good job of sifting through my events",
@@ -155,11 +145,6 @@ export const amplitude: GuideData = {
           text: "I love PostHog (and using in almost all of our web assets/products) but it is overkill for most usage, especially small and personal projects/websites/apps.",
           source: "Hacker News, 2024",
           href: "https://news.ycombinator.com/item?id=40437019",
-        },
-        {
-          text: "I was planning to self-host PostHog but can't get it to work :/ So I switched to the cloud version",
-          source: "Bluesky, 2025",
-          href: "https://bsky.app/profile/ayaz-ac.bsky.social/post/3lj2ycbtdyc2g",
         },
       ],
     },
@@ -199,5 +184,5 @@ export const amplitude: GuideData = {
   takeaway:
     "**Stay with Amplitude** if product managers and marketers do most of the digging, if you fit in the free plan, or if your team already trusts its charts. Rebuilding that trust takes longer than moving the data.\n\n**Choose PostHog** if engineers will run it, if you want an error tracker beside your charts, or if you need the source code or your own servers. **Set a billing limit on the first day.**\n\n**If you’re leaving only because of price,** estimate both bills with last month’s event count first. The answer may surprise you.",
   method:
-    "Features, limits and prices come from each company’s own documentation and pricing page. The pictures show public demo dashboards with invented data. We didn’t open any company’s real project. We haven’t loaded the same events into both, so we give no grade for speed or accuracy.\n\nUser comments come from Hacker News, Bluesky and TrustRadius. Counts leave out bug trackers and support forums, where people go when something is wrong. The bill at 5 million events uses each company’s published rates.",
+    "Features, limits and prices come from each company’s own documentation and pricing page. We haven’t loaded the same events into both apps.\n\nWe count Hacker News reports for PostHog. Support posts and bug reports don’t count toward a grade. The bill at 5 million events uses each company’s published rates.",
 };

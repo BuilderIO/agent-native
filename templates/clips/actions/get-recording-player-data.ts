@@ -361,9 +361,11 @@ export default defineAction({
       rec.durationMs,
       canEditRecording ? null : rec.editsJson,
     );
-    const chapters = parseStoredChapters(rec.chaptersJson)
-      .filter((chapter) => playback.visibleAt(chapter.startMs))
-      .map((c) => ({ ...c, startMs: copy.time(c.startMs) }));
+    const chapters = copy.blocked
+      ? []
+      : parseStoredChapters(rec.chaptersJson)
+          .filter((chapter) => playback.visibleAt(chapter.startMs))
+          .map((c) => ({ ...c, startMs: copy.time(c.startMs) }));
     const transcriptSegments = copy.ready
       ? playback.segments.map((s) => ({
           ...s,
@@ -487,8 +489,8 @@ export default defineAction({
         filmstripRows: rec.filmstripRows ?? 0,
         filmstripFrameWidth: rec.filmstripFrameWidth ?? 0,
         filmstripFrameHeight: rec.filmstripFrameHeight ?? 0,
-        sourceAppName: media.sourceAppName,
-        sourceWindowTitle: media.sourceWindowTitle,
+        sourceAppName: copy.blocked ? null : media.sourceAppName,
+        sourceWindowTitle: copy.blocked ? null : media.sourceWindowTitle,
         durationMs: copy.time(rec.durationMs),
         viewerCopy: copy.state,
         // Same reasoning as the public endpoint: a viewer of a screenshot has
@@ -523,7 +525,9 @@ export default defineAction({
             }),
         width: rec.width,
         height: rec.height,
-        captureMetadata: safeJsonObject(rec.captureMetadataJson),
+        captureMetadata: copy.blocked
+          ? null
+          : safeJsonObject(rec.captureMetadataJson),
         hasAudio: Boolean(rec.hasAudio),
         hasCamera: Boolean(rec.hasCamera),
         status: rec.status,
@@ -542,7 +546,8 @@ export default defineAction({
         expiresAt: rec.expiresAt,
         enableComments: Boolean(rec.enableComments),
         enableReactions: Boolean(rec.enableReactions),
-        enableDownloads: !playback.trimmed && Boolean(rec.enableDownloads),
+        enableDownloads:
+          !copy.blocked && !playback.trimmed && Boolean(rec.enableDownloads),
         defaultSpeed: rec.defaultSpeed,
         animatedThumbnailEnabled: Boolean(rec.animatedThumbnailEnabled),
         visibility: rec.visibility,

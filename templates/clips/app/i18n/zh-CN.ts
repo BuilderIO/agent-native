@@ -480,7 +480,7 @@ const messages = {
   sharePage: {
     preparingCopy: "正在准备此视频",
     preparingCopyMessage: "视频就绪后将开始播放。",
-    failedCopy: "此视频暂时不可用",
+    failedCopy: "此视频暂时不可用。",
     failedCopyMessage: "所有者可以重试。",
     preparingForViewers: "正在为观看者准备裁剪后的视频…",
     failedForViewers: "无法为观看者准备裁剪后的视频。",

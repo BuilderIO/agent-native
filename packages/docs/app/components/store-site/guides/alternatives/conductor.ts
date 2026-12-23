@@ -3,9 +3,9 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const conductorAlternatives: AlternativesGuide = {
   slug: "conductor",
-  lead: "Conductor lets you run several coding agents at once on a Mac, each with its own copy of your project. T3 Code does the same on Mac, Windows and Linux, and its code is open. The apps are free, though Conductor’s cloud service needs a Pro plan. Choose by the computers you use and where you want the work to run.",
+  lead: "**Conductor** gives each coding task a separate copy of your project. In **T3 Code**, choose New worktree to do the same on Mac, Windows or Linux. Conductor’s Overall grade went from an A to a B because working with your laptop closed needs its paid Cloud plan.",
   overview:
-    "**Conductor lists your workspaces. T3 Code lists your conversations.** In Conductor you can read the chat and review the changes in the same window. In T3 Code you can put a conversation aside until tomorrow or pick it up on your phone.",
+    "**Conductor lists workspaces. T3 Code lists conversations.** Conductor puts the pull request beside the chat so you can see what’s left before you merge. T3 Code brings a conversation back to the top when an agent needs an answer.",
   original: {
     intro:
       "Conductor is a Mac app for running a team of coding agents, from first request to merged pull request.",
@@ -33,14 +33,14 @@ export const conductorAlternatives: AlternativesGuide = {
       intro:
         "Conductor turns coding with AI into something like running a small team. You give each job its own workspace, named after a city, and check in on them from a list down the side. When one looks right, you review the changes and merge without leaving the window.",
       good: [
-        "**You can start a second job without breaking the first.** Each one works in its own copy of the project. Your .env files come along, and each gets ten ports, so two versions of your app can run at once.",
+        "**You can run two versions of your app at once.** Conductor’s docs say each local workspace gets its own copy of the project and ten ports for running servers.",
         "**It tells you what’s left before you merge.** Failing tests, unanswered comments and your own to-dos are collected in one Checks tab.",
         "**You can close things without losing them.** Archive a finished workspace, and it can come back later with its chats.",
       ],
       bad: [
-        "**Its owner has already changed its mind once.** When it joined Meta in November 2026, Conductor said its cloud service would close, then took that back. Nobody outside can see or continue the code.",
-        "**Agents can reach your whole Mac.** They run with the same access you have, not only inside the project. Conductor suggests a separate machine if that worries you.",
-        "**Bugs drove at least one fan away.** An early user stopped when their laptop needed two restarts a day, and says a later version got stuck when they tried again.",
+        "**Cloud work costs extra.** Conductor’s cloud workspaces require a paid plan and only take projects hosted on GitHub. On your Mac, you can use other Git hosts too.",
+        "**A separate copy doesn’t limit what an agent can reach.** Conductor says local agents have the same access to files on your Mac that you do.",
+        "**Crashes can get in the way.** One user reported that Conductor kept crashing at startup. Another stopped using it after having to restart their laptop twice a day.",
       ],
       quotes: [
         {
@@ -63,9 +63,9 @@ export const conductorAlternatives: AlternativesGuide = {
         },
         {
           kind: "bad",
-          text: "Conductor began to feel stale, pricey, and understandably but annoying for me moving toward enterprise.",
+          text: "I find myself switching panes between conductor or codex and zed because of code navigation.",
           source: "Hacker News, 2026",
-          url: "https://news.ycombinator.com/item?id=50376205",
+          url: "https://news.ycombinator.com/item?id=47627210",
         },
       ],
       link: ["Visit Conductor", "https://www.conductor.build/"],
@@ -116,15 +116,16 @@ export const conductorAlternatives: AlternativesGuide = {
           src: "/store-preview/guides/conductor/t3-phone.webp",
           alt: "T3 Code on a desktop with a finished request, and a phone in front of it showing Allow and Decline buttons",
           caption:
-            "T3 Code on a computer and a phone, where an agent is asking for permission.",
+            "The work runs on the computer. Here the phone shows a request for permission to run a command.",
           source: "https://github.com/pingdotgg/t3code",
           width: 2000,
           height: 1367,
         },
         {
           src: "/store-preview/guides/conductor/t3-tablet.webp",
-          alt: "T3 Code on an iPad with conversations from several projects on the left and a finished request on the right",
-          caption: "T3 Code on an iPad, in its maker’s own illustration.",
+          alt: "T3 Code on an iPad with conversations from several projects on the left and a task summary on the right",
+          caption:
+            "T3 Code’s iPad app puts chats from several projects next to the one you’re reading.",
           source:
             "https://apps.apple.com/us/app/t3-code-remote-claude-more/id6787819824",
           width: 2752,
@@ -135,13 +136,13 @@ export const conductorAlternatives: AlternativesGuide = {
         intro:
           "T3 Code treats your agents like an inbox. Start a few conversations, get on with something else, and the ones that need you come back to the top. You can answer from your desk or your phone, but the work itself always happens on a computer you keep running.",
         good: [
-          "**The list stays short.** Snooze a conversation and it comes back at the time you pick. Finished ones fold away under Settled.",
-          "**You aren’t tied to one AI company.** Move a conversation from Claude to Codex halfway through and it takes the history along. Long ones are shortened and attachments don’t follow, so repeat anything that matters.",
-          "**Your phone is a real way in.** Read, reply and start new work from an iPhone, an Android phone or a browser.",
+          "**You can put a task aside without stopping it.** T3 Code’s guide says a snoozed conversation keeps running and comes back early if the agent needs an answer.",
+          "**You can change agents mid-chat.** Both apps let another agent take over. T3 Code’s docs say long conversations get shortened and attachments stay behind, so resend any files the next agent needs.",
+          "**You can answer from an Android phone.** T3 Code lists apps for both iPhone and Android. Conductor’s phone app is for iPhone.",
         ],
         bad: [
           "**It needs a computer that’s awake.** Close the last window and the desktop app stops its server too, unless you’ve set up the background service.",
-          "**Agents start with no brakes.** The usual setting lets them run commands and change files without asking. Pick a stricter one in settings before your first real project.",
+          "**New tasks can change the same files.** T3 Code starts in your current copy of the project. Choose New worktree for a separate copy and Supervised to have the agent ask before editing.",
           "**It’s still a beta, and it can feel like one.** One person gave up after a short try because of bugs. Another who switched misses how neatly Conductor cleans up old copies of a project.",
         ],
         quotes: [
@@ -173,21 +174,21 @@ export const conductorAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Can you use T3 Code from your phone when you’re out?",
-            a: "Yes, if the computer doing the work stays on and awake. Sign in to T3 Connect on both and they find each other. It’s free for three computers, and your phone doesn’t count as one.",
+            a: "Yes. On your computer, turn on T3 Connect under Sharing & access. Sign in with the same account on your phone and leave the computer awake. The free plan covers three computers, and your phone doesn’t count toward that limit.",
             sources: [
               [
                 "T3 Code on remote access",
-                "https://github.com/pingdotgg/t3code/blob/main/docs/user/remote-access.md",
+                "https://github.com/pingdotgg/t3code/blob/v0.1.17/docs/user/remote-access.md",
               ],
             ],
           },
           {
             q: "Does T3 Code clean up old copies of your project?",
-            a: "Yes, once you turn it on. Look for Cleanup in the Worktrees settings, where you can also delete old copies right away. It’s worth doing, because each task can leave a full copy behind.",
+            a: "Yes, once you turn it on. Under Worktrees, open Cleanup and choose when to remove copies. If you keep files that Git ignores, such as .env, choose Any local files to protect them too.",
             sources: [
               [
-                "T3 Code’s FAQ",
-                "https://github.com/pingdotgg/t3code/blob/main/docs/user/faq.md",
+                "T3 Code’s cleanup settings",
+                "https://github.com/pingdotgg/t3code/blob/v0.1.17/docs/user/project-settings.md#storage-cleanup",
               ],
             ],
           },

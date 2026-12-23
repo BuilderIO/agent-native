@@ -132,12 +132,16 @@ const jaJP = {
       "ダウンロードした DMG を開き、Agent-Native を「アプリケーション」にドラッグして起動します。設定を省くには Set up later、Start without an agent の順に選びます。",
     open: "FigCraft を開く",
     openBody:
-      "App Store で FigCraft を探して Get を選びます。My Apps から開き、新規ファイルに長方形を描きます。",
+      "「アプリと Mod」（以前のバージョンでは「Store」）を開き、FigCraft を探して Get を選びます。My Apps から開き、新規ファイルに長方形を描きます。",
     save: "保存して開き直す",
     saveBody:
       "⌘S を押し、フォルダを選んで保存します。キャンセルしたら再度 ⌘S を押します。ファイルを閉じ、File → Open で図形を確認します。",
   },
   store: {
+    clipsChaptersAlt:
+      "Clips の「Copy chapters」Mod に表示された 5 つのチャプターのタイトルと開始時刻。",
+    clipsLoopAlt:
+      "Clips の「Loop selection」Mod で文字起こしの選択部分を繰り返し再生している様子。",
     cliTitle: "エージェントでアプリをカスタマイズ",
     cliBody:
       "スキルを一度インストールすれば、アプリのダウンロード、Mod の適用、手元のコピーの起動をエージェントに依頼できます。",
@@ -155,7 +159,7 @@ const jaJP = {
         "Mod はアプリに機能を加えたり、見た目を変えたりします。下から選んで入手するか、変えたいことを AI エージェントに伝えてください。",
       all: "すべて",
       title: "Mod でアプリの見た目や動作を変えられます",
-      body: "ほかの人が作った Mod を追加することも、変えたい点を説明してエージェントに作ってもらうこともできます。Mod はいつでも削除でき、自分の Mod を共有してほかの人に使ってもらうこともできます。Mod は、ストアにある無料のオープンソースアプリの多くで使えます。",
+      body: "ほかの人が作った Mod を追加することも、変えたい点を説明してエージェントに作ってもらうこともできます。Mod はいつでも削除でき、自分の Mod を共有してほかの人に使ってもらうこともできます。Mod は、「アプリと Mod」にある無料のオープンソースアプリの多くで使えます。",
       developers:
         "開発者向けに言えば、アプリのソースコードの変更を扱うパッケージマネージャーのようなものです。",
       guide: "Mod の仕組み",
@@ -196,7 +200,7 @@ const jaJP = {
         task: "段落の一部をハイライトする",
         workflow:
           "テキストボックスをダブルクリックして、目立たせたい単語だけを選びます。Highlight の色を選びます。締め切りが変わったらその文をその場で直します。ハイライト内をクリックすると段落の残りを動かさずに色を変えられます。",
-        alt: "手書きの段落の中で黄色くハイライトされた金曜日の正午。",
+        alt: "3枚の灯台の写真の下にあるメモで、before Friday 14 May の部分が黄色くハイライトされています。",
         link: "単語レベルのハイライトを求めた Excalidraw ユーザーの声",
       },
       "excalidraw-paste-table": {
@@ -205,14 +209,14 @@ const jaJP = {
           "列見出しを含む範囲をコピーしてキャンバスに貼り付け、Table を選びます。セルをダブルクリックして Enter を押すとテキストを編集できます。計画が変わってもグリッド全体を動かせて、後でマイルストーンを1つ直せます。",
         detailAlt:
           "Excalidraw のキャンバスに貼り付けた 5 月のリリース計画表に、作業項目、担当者、マイルストーン、進捗状況が並んでいます。",
-        alt: "Text と Table の選択肢が分かれてプロジェクト日程を表示する貼り付けダイアログ。",
+        alt: "3つの灯台の写真の横に、6日間の旅行予算が表として貼り付けられています。",
         link: "編集できる表を求めた Excalidraw コミュニティのリクエスト",
       },
       "figcraft-compare-gaps": {
         task: "カード間の間隔を測る",
         workflow:
-          "兄弟レイヤーの行か、その周りのフレームを選んで View → Compare gaps を選びます。隣り合うカード間の距離を読みます。真ん中の間隔は 20 ピクセルで他は 16 ピクセルなので、この行のリズムが崩れる場所がはっきり分かります。",
-        alt: "16 ピクセルと 20 ピクセルと 16 ピクセルの間隔があるダッシュボードカード4枚と、赤で示された真ん中の距離。",
+          "兄弟レイヤーの行か、その周りのフレームを選んで View → Compare gaps を選びます。隣り合うカード間の距離を読みます。最後の間隔は 36 ピクセルで他は 24 ピクセルなので、この行のリズムが崩れる場所がはっきり分かります。",
+        alt: "24、24、36 ピクセルの間隔で並ぶ商品カード4枚と、赤で示された最後の距離。",
       },
       "figcraft-merge-shades": {
         task: "ほぼ同じ色をまとめる",
@@ -222,18 +226,19 @@ const jaJP = {
         link: "ほぼ同じ色の扱いを語る Figma デザイナー",
       },
       "figcraft-simulate-colorblindness": {
-        task: "グラフの線が区別できるか確認する",
+        task: "グラフの色が区別できるか確認する",
         workflow:
-          "View → Color vision を開いて Deuteranopia を選びます。凡例から2本の線が交わる地点まで各線をたどります。見失ったら破線や直接ラベルを試します。元の配色を確認するには Normal に戻します。",
-        alt: "Color vision メニューを開いた Deuteranopia プレビュー下の交通グラフ。",
-        beforeAlt: "通常表示で赤と緑の線が見える元のアクセス数グラフ。",
+          "View → Color vision を開いて Deuteranopia を選びます。左側の棒と右側の棒を比べます。似すぎて見える場合は、模様や直接ラベルを加えます。元の配色を確認するには Normal に戻します。",
+        alt: "Deuteranopia プレビューで緑の棒が灰色に見える日別売上グラフ。",
+        beforeAlt:
+          "Normal モードの元の日別売上グラフ。前半は灰色、後半は緑の棒です。",
         link: "Figma デザイナーが使う色覚ツール",
       },
       "figcraft-stress-test-text": {
         task: "翻訳前にボタンのラベルをテストする",
         workflow:
-          "フレームを選んで Text → Stress test text を選びます。元のラベルの約 35% 長い一時コピーが横に現れます。2つのチェックアウトボタンを比べて、切り取られた文字や2行目がないか確認して、余白を決めます。",
-        alt: "長いアクセント付きバージョンの横にあるプランカードで、ボタンテキストが収まらなくなっています。",
+          "フレームを選んで Text → Stress test text を選びます。元のラベルの約 35% 長い一時コピーが横に現れます。2つの注文ボタンを比べて、切り取られた文字や2行目がないか確認して、余白を決めます。",
+        alt: "コーヒーの注文画面と、タイトルとボタンの文字が収まらなくなった長いアクセント付きバージョン。",
         link: "言語ごとにレイアウトを確認する方法を語るデザインチーム",
       },
       "ghostty-toggle-tabs": {
@@ -250,8 +255,8 @@ const jaJP = {
         workflow:
           "オーディオ領域を右クリックして Strip silence を選びます。編集を適用する前に陰影の間隔を確認します。Threshold を下げれば小さな発音を残せて、Min gap を上げれば短い息を残せて、Fade を調整すれば切り口を柔らかくできます。残ったフレーズは他のトラックとタイミングが合います。",
         detailAlt:
-          "openDAW で、ハーモニー、エレクトリックピアノ、ベース、ドラムの連続したトラックの上に、リードボーカルのクリップが 6 つに分かれて並んでいます。",
-        alt: "Threshold と gap と fade のコントロールと並んで6つのフレーズに分かれたボーカル波形。",
+          "Threshold と gap と fade のコントロールと並んで6つのフレーズに分かれたボーカル波形。",
+        alt: "openDAW で、ハーモニー、エレクトリックピアノ、ベース、ドラムの連続したトラックの上に、リードボーカルのクリップが 6 つに分かれて並んでいます。",
         link: "録音クリップから休止を切り取る方法を語る Ableton ユーザー",
       },
       "openpencil-merge-shades": {
@@ -259,8 +264,8 @@ const jaJP = {
         workflow:
           "アイコンのフレームを選んで Edit → Merge shades を選びます。OpenPencil が表示される単色の塗りと輪郭を比べて、各グループで一番多い色を使います。背景に対して輪郭を確認します。わずかな違いが意図的なものなら1手順で統合を取り消せます。",
         detailAlt:
-          "OpenPencil で選択した 6 つのアイコンの背景が、同じグレー（#404040）に統一されています。",
-        alt: "チャコール色の背景と白い輪郭がそろった選択中のナビゲーションアイコン6つ。",
+          "チャコール色の背景と白い輪郭がそろった選択中のナビゲーションアイコン6つ。",
+        alt: "OpenPencil で選択した 6 つのアイコンの背景が、同じグレー（#404040）に統一されています。",
         link: "似た色を整理することについての Figma の議論",
       },
       "openpencil-remap-fonts": {
@@ -297,7 +302,7 @@ const jaJP = {
         workflow:
           "Download を開いて Print handouts を選びます。各 A4 ページにスライドのサムネール3枚と各スライドに罫線8行が組み合わされます。まず PDF で保存して小さなグラフのラベルを確認し、部屋用のコピーを印刷します。短い最終ページにも書く余白が同じようにあります。",
         detailAlt:
-          "Open Slide のスライド「Product Launch Brief」の上に書き出しメニューが開き、Print handouts が強調表示されています。",
+          "Open Slide のスライド「Papercut Zine Fest 2027」の上に書き出しメニューが開き、Print handouts が強調表示されています。",
         alt: "各スライドの下に8行の罫線があり、左にスライドサムネールと右にメモの余白がある配布資料ページ2枚。",
         link: "手書きメモの余白を残す方法について語る PowerPoint ユーザー",
       },
@@ -306,8 +311,8 @@ const jaJP = {
         workflow:
           "Edit → Pages → Find blank pages を選びます。PDFCraft がスキャンをローカルで確認し、白紙らしきものを選びます。選ばれたサムネールに薄い署名や鉛筆の跡や短い最終段落がないか見ます。残したいページの選択を外してから残りをまとめて削除します。",
         detailAlt:
-          "PDFCraft で注文書のサンプルと白紙のスキャン画像が並び、サムネイルパネルでは 2、4、6 ページが選択されています。",
-        alt: "PDF ページのサムネールメニューにある Find blank pages コマンド。",
+          "PDF ページのサムネールメニューにある Find blank pages コマンド。",
+        alt: "PDFCraft で注文書のサンプルと白紙のスキャン画像が並び、サムネイルパネルでは 2、4、6 ページが選択されています。",
         link: "スキャンでの白紙ページの扱いを語る Acrobat ユーザー",
       },
       "photocraft-separate-texture": {
@@ -323,23 +328,21 @@ const jaJP = {
         task: "入り組んだフローチャートを整える",
         workflow:
           "図形と矢印を選択し、図形を右クリックして「Tidy diagram」を選びます。矢印の接続を保ったまま分岐先が横に並びます。ロックした図形は移動しません。「元に戻す」で元の配置に戻せます。",
-        beforeAlt: "分岐先の高さがそろわず、Worker が左にずれています。",
-        alt: "Request の下に Cache と Auth が並び、どちらも Queue を経て Worker につながっています。ロックした枠は右側に残っています。",
+        beforeAlt:
+          "写真アップロードの図で、箱をつなぐ矢印が交差し、一部は別の箱の後ろを通っています。",
+        alt: "同じ図が4段に並び、矢印は交差せずに上から下へ伸びています。",
       },
       "svgedit-merge-shades": {
         task: "SVG のよく似た塗りの色をまとめる",
         workflow:
           "SVG-Edit のメニューから「Merge shades」を選びます。プレビューを確認し、区別しておきたい単色の塗りはチェックを外します。Merge で選んだグループを適用し、Esc でキャンセルします。元に戻す操作 1 回ですべての色が戻ります。",
-        beforeAlt:
-          "プレビューで青い図形 4 個、緑の図形 2 個、赤い図形 3 個がそれぞれまとまっています。",
-        alt: "SVG-Edit に 9 個の図形を処理したと表示され、オレンジと紺の長方形は元の色のままです。",
+        alt: "SVG-Edit の Merge shades ダイアログで、May Milton のポスターの似た色がグループ化されています。",
       },
       "squoosh-limit-size": {
         task: "JPEG を 200 KB の制限に圧縮する",
         workflow:
-          "MozJPEG を選び、Limit size に 200 KB と入力して Fit をクリックします。この写真では画質が 75 から 17 に、ファイルサイズが 862,478 バイトから 198,558 バイトになりました。境界線を毛並みの上で動かして細部を確認します。最低画質でも上限を超える場合は、画像の縦横のサイズを小さくして再試行してください。",
-        beforeAlt: "画質 75 の JPEG は 200 KB を超えています。",
-        alt: "同じ写真が画質 17 で 200 KB 未満になりました。",
+          "MozJPEG を選び、Limit size に 200 KB と入力して Fit をクリックします。境界線を毛並みの上で動かして細部を確認します。最低画質でも上限を超える場合は、画像の縦横のサイズを小さくして再試行してください。",
+        alt: "Squoosh のレッサーパンダの写真に重なる境界線と Limit size の入力欄。",
       },
       "univer-compare-sheets": {
         task: "スプレッドシートの2バージョンを比べる",
@@ -517,6 +520,14 @@ const jaJP = {
       "audacity-tame-sibilance": "歯擦音を抑える",
     },
     modSummaries: {
+      "mailspring-check-recipients":
+        "Mailspring をインストール済みの方へ。全員への返信になっていることに気づいたら、送信前に宛先を差出人だけに変更できます。",
+      "mailspring-palette":
+        "Mailspring をインストール済みの方へ。操作を入力して、選択したメッセージに適用できます。",
+      "mailspring-smart-followups":
+        "Mailspring をインストール済みの方へ。送信後に返信がないスレッドを確認し、ワンクリックで通知を延期したり、フォローアップの下書きを作成したりできます。",
+      "mailspring-split-inbox":
+        "Mailspring をインストール済みの方へ。ニュースレターを別の画面に分けて、受信トレイでは人とのやり取りに集中できます。",
       "drawdb-copy-join": "2 つのテーブル間の最短の SQL JOIN をコピーします。",
       "drawdb-find-unindexed-keys":
         "一致するインデックスがない外部キーを見つけます。",
@@ -691,8 +702,6 @@ const jaJP = {
         "{{app}} を無料でダウンロードし、Agent-Native でカスタマイズできます。",
       get: "Agent-Native で入手",
       selectMod: "{{app}} のページで Mod から「{{name}}」を選びます。",
-      narrationExample:
-        "拡大画像は、サンプル字幕と模擬音声を使って Narration パネルだけを表示したものです。",
       before: "変更前",
       after: "変更後",
       figcraft:
@@ -704,7 +713,7 @@ const jaJP = {
       toolbarDiscussion: "Figma ユーザーが上部ツールバーを望む理由",
       host: "{{app}} 用の Mod",
     },
-    storeName: "ストア",
+    storeName: "アプリと Mod",
     discover: "見つける",
     openInApp: "アプリで開く",
     openInAgentNative: "Agent-Native で開く",
@@ -751,6 +760,7 @@ const jaJP = {
     all: "すべてのアプリ",
     get: "Agent-Native をダウンロード",
     source: "ソースを見る",
+    builtWith: "Agent-Native で作られたアプリ",
     explore: "さらに見る",
     open: "{{app}} を開く",
     desktop: "デスクトッププレビュー",
@@ -838,7 +848,7 @@ const jaJP = {
       univer:
         "オープンソースのエンジン上に作られたスプレッドシートを編集できます。",
       mailspring: "複数アカウントのメールを 1 つの高速な受信トレイで読めます。",
-      "code-server": "ブラウザのタブで VS Code を実行できます。",
+      "code-server": "自由自在にカスタマイズできるオープンソースの VS Code。",
       zed: "高性能なオープンソースのコードエディターです。",
       ghostty:
         "ネイティブなインターフェースの、高速な GPU アクセラレーション対応ターミナルです。",
@@ -1359,19 +1369,31 @@ const jaJP = {
   },
   homepage: {
     hero: {
-      title: "agentic アプリケーションのための framework",
-      bodyLine1: "直感的な UI を備えた自律型エージェントを構築できます。",
+      title: "一人ひとりに合わせて変わるアプリのためのフレームワーク",
+      bodyLine1:
+        "Mod を使えば、誰もがアプリのどの部分でも自分好みに変えられます。",
       bodyLine2: "好きな LLM を持ち込んで、どこにでもデプロイできます。",
       tryAnApp: "アプリを試す",
     },
     install: {
       copyCommand: "インストールコマンドをコピー",
     },
+    mods: {
+      title: "Mod で何でも自分好みに",
+      body: "アプリのコードを共有すれば、誰でも見た目や配置を変えたり、あなたが思いつかなかった機能を追加したりできます。やりたいことを AI エージェントに伝えるか、ほかの人が作った Mod を追加するだけです。Mod はアプリのコードそのものを変えるので、どの部分でも変えられます。",
+      link: "Mod の作り方",
+      original: "元のカレンダーアプリ",
+      versions: {
+        family: "家族向けのカレンダー",
+        freelancer: "フリーランス向けのカレンダー",
+        day: "1 日ずつ見るカレンダー",
+      },
+    },
     actions: {
       title: "1 つの Action があらゆる面を動かす",
       bodyLine1: "defineAction() で機能を一度だけ定義します。",
       bodyLine2:
-        "エージェント、React UI、HTTP クライアント、連携先がすべて同じコードを呼び出します。",
+        "エージェント、UI、HTTP クライアント、連携先がすべて同じコードを呼び出します。",
       diagramAlt:
         "1 つの Action が UI、MCP、Agent チャット、A2A、HTTP API、CLI を動かす",
     },
@@ -1379,8 +1401,8 @@ const jaJP = {
       title: "エージェントに必要なものすべて",
       body: "UI、コンテキスト、データ、権限、インフラが、あらかじめ連携されています。",
       pillars: {
-        reactUi: {
-          title: "React UI",
+        screens: {
+          title: "本格的なアプリ UI",
           body: "ユーザーに、閲覧・編集・レビューのための使い慣れた画面を提供します。",
         },
         agentChat: {
@@ -1413,24 +1435,21 @@ const jaJP = {
         },
         sharing: {
           title: "共有と権限",
-          body: "誰が各リソースを閲覧、コメント、編集、管理できるかを制御します。",
+          body: "共有したものを誰が閲覧、コメント、編集、管理できるかを制御します。",
         },
       },
     },
     stack: {
       title: "独自のスタックを持ち込む",
-      body: "Agent-Native はオープンソース TypeScript です。モデル、データベース、ホスティングを選び、アプリケーションコードを自分のリポジトリに保持できます。",
-      exploreApps: "Agent-Native で作られたアプリを見る",
+      body: "Agent-Native はオープンソースの TypeScript です。モデル、PostgreSQL データベース、ホスティングを選び、アプリケーションコードを自分のリポジトリに保持できます。",
+      integrations: "すべての連携を見る",
     },
     showcase: {
-      title: "Agent-Native で作られた実際のアプリ",
-      body: "無料で使うことも、無限にカスタマイズすることもできる Agent-Native のオープンソースアプリ。",
-      browseApps: "アプリを見る",
       scrollLeft: "アプリを左へスクロール",
       scrollRight: "アプリを右へスクロール",
     },
     bottomCta: {
-      title: "最初の UI 付きエージェントを作る",
+      title: "最初のアプリを作る",
       body: "エージェントと UI は同じ機能を共有します。好きな LLM を持ち込み、どこにでもデプロイできます。",
     },
     footer: {
@@ -1911,7 +1930,7 @@ const jaJP = {
       faq: {
         question1: "Agent-Native Calendar とは何ですか？",
         answer1:
-          "Agent-Native Calendar は、Google Calendar と連携する無料のオープンソース AI スケジューリングアシスタントです。AI エージェントで予定を管理したり空き時間を探したりできるほか、予約リンクを共有して他の人に予約してもらうこともできます。",
+          "Agent-Native Calendar テンプレートは無料のオープンソースです。Google Calendar と連携する AI スケジューリングアシスタントです。AI エージェントで予定を管理したり空き時間を探したりできるほか、予約リンクを共有して他の人に予約してもらうこともできます。",
         question2: "どのカレンダーを接続できますか？",
         answer2:
           "複数の Google アカウントを接続して、それぞれの予定をまとめて表示できます。新規・更新された予定は、選択したアカウントのメインカレンダーに書き込まれます。読み取り専用の ICS や webcal フィードを表示することもできますが、これらは Outlook や Apple カレンダーとの双方向連携ではありません。共有された Google カレンダーは表示のみです。",
@@ -2030,10 +2049,6 @@ const jaJP = {
       teammatesLine:
         "チームメンバーもプレーヤーで同じ録画を見ることができます。",
       teammatesLinkLabel: "エージェント共有ガイドを読む",
-      seeInActionHeading: "Clipsの活用例を見る",
-      seeInActionBody:
-        "ブラウザのワークフローを録画する様子から、AIエージェントにタスクの手順を示す様子まで、Clipsの使用例をご覧ください。",
-      watchClipLabel: "クリップを見る",
       finalCtaHeading: "次のクリップを役立てましょう",
       finalCtaBody:
         "説明を録画するか、共有されたクリップをAIエージェントに渡しましょう。",
@@ -2619,7 +2634,7 @@ const jaJP = {
       faq: {
         question1: "Agent-Native Mailとは何ですか？",
         answer1:
-          "Agent-Native Mailは、AIメールアシスタントを備えた、無料でオープンソースのGmail用メールクライアントです。メッセージを読んで検索したり、会話を要約したり、返信を下書きしたり、受信トレイやAIエージェントを通じてメールを整理したりできます。",
+          "Agent-Native Mailテンプレートは無料のオープンソースです。AIメールアシスタントを備えたGmail用メールクライアントです。メッセージを読んで検索したり、会話を要約したり、返信を下書きしたり、受信トレイやAIエージェントを通じてメールを整理したりできます。",
         question2: "既存のGmailアカウントでMailを使えますか？",
         answer2:
           "はい。既存のGmailアカウントを接続すれば、Mailでメールの読み書きができます。複数のGmailアカウントを接続して、まとめて検索することもできます。Mailは新しいメールアドレスを提供するものではなく、現時点ではOutlookなど他のメールプロバイダーではなくGmailに対応しています。",
@@ -3125,13 +3140,12 @@ const jaJP = {
     getVia: "Agent-Native で入手",
     standard: "通常版をご希望ですか？",
     downloadFrom: "{{host}} からダウンロード",
-    openListing: "{{app}} のストアページを開く",
+    openListing: "{{app}} のページを開く",
     backHere: "その後、ここに戻ってください。",
     chooseInstaller: "インストーラを選択",
     openInstaller: "Agent-Native をインストール",
     continueApp: "{{app}} で続ける",
-    returnHere:
-      "ストアの {{app}} のページで「入手」を選び、インストールします。",
+    returnHere: "{{app}} のページで「入手」を選び、インストールします。",
     openApp: "Agent-Native で {{app}} を開く",
     otherDownloads: "その他のダウンロード",
     chooseMac:
@@ -3151,7 +3165,7 @@ const jaJP = {
       "リクエストが多すぎます。しばらくしてからもう一度お試しください。",
     emailAddress: "メールアドレス",
     afterInstall: "インストール後",
-    findApp: "ストアで {{app}} を探す",
+    findApp: "「アプリと Mod」で {{app}} を探す",
     notAvailable: "提供なし",
     cached: "保存済みのバージョン {{version}} を表示しています。",
     getNotified: "通知を受け取る",
@@ -3671,7 +3685,7 @@ const jaJP = {
     workspaceGovernance: "Workspace ガバナンス",
     recurringJobs: "定期ジョブ",
     automations: "自動化",
-    extensions: "拡張",
+    modYourApp: "自分のアプリを Mod する",
     dataPrograms: "データプログラム",
     multiAppWorkspaces: "マルチアプリ Workspaces",
     onboardingApiKeys: "オンボーディングと API キー",
@@ -3789,7 +3803,7 @@ const jaJP = {
       "無料のオープンソースアプリをインストールして、自分の AI エージェントやコミュニティの Mod で変えられます。",
     explore: "アプリを見る",
     heroVideo:
-      "ストアとエージェントのチャットを並べて開いた Agent-Native Desktop",
+      "「アプリと Mod」とエージェントのチャットを並べて開いた Agent-Native Desktop",
     frictionTitle: "自分好みに。いつでも最新に。",
     frictionBody:
       "AI エージェントはコードを編集できても、セットアップやビルド、アップデートは結局あなたの仕事です。",
@@ -3807,7 +3821,7 @@ const jaJP = {
     pick: "選ぶ",
     prompt: "頼む",
     use: "使う",
-    appsTitle: "自由自在にカスタマイズできる無料アプリがそろうストア。",
+    appsTitle: "自由自在にカスタマイズできる無料アプリ。",
     appsBody: "デザインの下書きから写真編集、コーディング、ウェブ閲覧まで。",
     subscriptionTitle: "今のサブスクリプションをそのまま使う",
     subscriptionBody:

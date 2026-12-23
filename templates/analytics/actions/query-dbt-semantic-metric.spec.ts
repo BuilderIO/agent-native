@@ -70,6 +70,7 @@ const runAction = (args: any) =>
   action.run({
     ...(!args.queryId &&
     !args.timeRange &&
+    !args.period &&
     args.allTime === undefined &&
     !args.groupBy?.length
       ? { allTime: true }
@@ -128,7 +129,53 @@ function metricMetadataResult(
   return providerResult({
     data: {
       metricsPaginated: {
-        items: [{ name, dimensions, queryableGranularities: ["DAY", "WEEK"] }],
+        items: [
+          { name, dimensions, queryableTimeGranularities: ["DAY", "WEEK"] },
+        ],
+        totalItems: 1,
+        totalPages: 1,
+      },
+    },
+  });
+}
+
+// Fiscal quarters that start in February, labelled Q1-Q4 so each label repeats
+// every year, one row per day as dbt's time spine returns them.
+function fiscalQuarterSpine(today: string, skip: string[] = []) {
+  const data: Array<Record<string, string>> = [];
+  const day = new Date(`${today}T00:00:00.000Z`);
+  for (let offset = 0; offset <= 730; offset += 1) {
+    const value = day.toISOString().slice(0, 10);
+    if (!skip.includes(value)) {
+      data.push({
+        metric_time__day: `${value}T00:00:00`,
+        metric_time__fiscal_quarter: `Q${Math.floor(((day.getUTCMonth() + 11) % 12) / 3) + 1}`,
+      });
+    }
+    day.setUTCDate(day.getUTCDate() - 1);
+  }
+  return providerResult({
+    data: {
+      query: {
+        status: "SUCCESSFUL",
+        totalPages: 1,
+        jsonResult: JSON.stringify({ data }),
+      },
+    },
+  });
+}
+
+function fiscalMetricMetadataResult() {
+  return providerResult({
+    data: {
+      metricsPaginated: {
+        items: [
+          {
+            name: "net_revenue",
+            dimensions: [],
+            queryableTimeGranularities: ["DAY", "MONTH", "fiscal_quarter"],
+          },
+        ],
         totalItems: 1,
         totalPages: 1,
       },
@@ -169,7 +216,7 @@ describe("query-dbt-semantic-metric", () => {
                   description: "Synthetic active workspace count",
                   type: "simple",
                   dimensions: [],
-                  queryableGranularities: ["day"],
+                  queryableTimeGranularities: ["day"],
                 },
               ],
               totalItems: 1,
@@ -293,7 +340,7 @@ describe("query-dbt-semantic-metric", () => {
                   name: "weekly_active_builders",
                   type: "CUMULATIVE",
                   dimensions: [],
-                  queryableGranularities: ["DAY", "WEEK"],
+                  queryableTimeGranularities: ["DAY", "WEEK"],
                 },
               ],
               totalItems: 1,
@@ -335,7 +382,7 @@ describe("query-dbt-semantic-metric", () => {
 
     expect(
       mocks.executeProviderApiRequest.mock.calls[1]?.[0].body.variables.groupBy,
-    ).toEqual([{ name: "metric_time", grain: "DAY" }]);
+    ).toEqual([{ name: "metric_time", timeGranularity: "DAY" }]);
     expect(result).toMatchObject({
       status: "success",
       querySpec: {
@@ -344,6 +391,94 @@ describe("query-dbt-semantic-metric", () => {
       },
     });
     expect(action.outputSchema.parse(result)).toEqual(result);
+  });
+
+  it("reads the previous fiscal quarter's dates from dbt and queries exactly that range", async () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2026-12-23T15:00:00.000Z"));
+    try {
+      mocks.executeProviderApiRequest
+        .mockResolvedValueOnce(fiscalMetricMetadataResult())
+        .mockResolvedValueOnce(
+          providerResult({ data: { createQuery: { queryId: "fake_period" } } }),
+        )
+        .mockResolvedValueOnce(fiscalQuarterSpine("2026-12-23"))
+        .mockResolvedValueOnce(
+          providerResult({ data: { createQuery: { queryId: "fake_metric" } } }),
+        )
+        .mockResolvedValueOnce(
+          providerResult({
+            data: {
+              query: {
+                status: "SUCCESSFUL",
+                totalPages: 1,
+                jsonResult: JSON.stringify({ data: [[1250]] }),
+              },
+            },
+          }),
+        );
+
+      const result = await runAction({
+        metricName: "net_revenue",
+        period: { grain: "FISCAL_QUARTER", which: "previous" },
+        limit: 20,
+      });
+
+      const periodQuery =
+        mocks.executeProviderApiRequest.mock.calls[1]?.[0].body;
+      expect(periodQuery.query).not.toContain("metrics:");
+      expect(periodQuery.variables.groupBy).toEqual([
+        { name: "metric_time", timeGranularity: "DAY" },
+        { name: "metric_time", timeGranularity: "fiscal_quarter" },
+      ]);
+      expect(
+        mocks.executeProviderApiRequest.mock.calls[3]?.[0].body.variables.where,
+      ).toEqual([
+        { sql: "{{ TimeDimension('metric_time', 'day') }} >= '2026-08-01'" },
+        { sql: "{{ TimeDimension('metric_time', 'day') }} <= '2026-10-31'" },
+      ]);
+      expect(result).toMatchObject({
+        status: "success",
+        rows: [[1250]],
+        querySpec: {
+          groupBy: [],
+          period: { grain: "FISCAL_QUARTER", which: "previous" },
+          timeRange: { startDate: "2026-08-01", endDate: "2026-10-31" },
+        },
+      });
+      expect(action.outputSchema.parse(result)).toEqual(result);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("refuses to guess a fiscal quarter's start when dbt's time spine skips a day", async () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2026-12-23T15:00:00.000Z"));
+    try {
+      mocks.executeProviderApiRequest
+        .mockResolvedValueOnce(fiscalMetricMetadataResult())
+        .mockResolvedValueOnce(
+          providerResult({ data: { createQuery: { queryId: "fake_period" } } }),
+        )
+        .mockResolvedValueOnce(
+          fiscalQuarterSpine("2026-12-23", ["2026-10-31"]),
+        );
+
+      await expect(
+        runAction({
+          metricName: "net_revenue",
+          period: { grain: "fiscal_quarter", which: "previous" },
+          limit: 20,
+        }),
+      ).resolves.toMatchObject({
+        status: "provider_error",
+        message: "dbt's time spine has no fiscal_quarter for 2026-10-31.",
+      });
+      expect(mocks.executeProviderApiRequest).toHaveBeenCalledTimes(3);
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it("filters full calendar months at month grain for monthly-only metrics", async () => {
@@ -364,10 +499,10 @@ describe("query-dbt-semantic-metric", () => {
                     {
                       name: "workspace_id",
                       type: "CATEGORICAL",
-                      queryableGranularities: [],
+                      queryableTimeGranularities: [],
                     },
                   ],
-                  queryableGranularities: ["MONTH"],
+                  queryableTimeGranularities: ["MONTH"],
                 },
               ],
               totalItems: 1,
@@ -428,7 +563,7 @@ describe("query-dbt-semantic-metric", () => {
               {
                 name: "monthly_ai_credits_consumed",
                 dimensions: [],
-                queryableGranularities: ["MONTH"],
+                queryableTimeGranularities: ["MONTH"],
               },
             ],
             totalItems: 1,
@@ -453,7 +588,7 @@ describe("query-dbt-semantic-metric", () => {
         name: "root_org_id",
         description: "Synthetic organization identifier",
         type: "CATEGORICAL",
-        queryableGranularities: [],
+        queryableTimeGranularities: [],
       },
     ];
     const metricTimeRange = { startDate: "2026-07-01", endDate: "2026-07-31" };
@@ -543,7 +678,10 @@ describe("query-dbt-semantic-metric", () => {
     expect(createRequest?.body.variables).toMatchObject({
       environmentId: "123456",
       metricName: "weekly_active_product_users",
-      groupBy,
+      groupBy: [
+        { name: "metric_time", timeGranularity: "WEEK" },
+        { name: "root_org_id" },
+      ],
       where: [
         {
           sql: "{{ TimeDimension('metric_time', 'day') }} >= '2026-07-01'",
@@ -589,7 +727,7 @@ describe("query-dbt-semantic-metric", () => {
         name: "root_org_id",
         description: "Owning organization identifier",
         type: "CATEGORICAL",
-        queryableGranularities: [],
+        queryableTimeGranularities: [],
       },
     ];
     const groupBy = [
@@ -695,10 +833,10 @@ describe("query-dbt-semantic-metric", () => {
                     {
                       name: "root_org_id",
                       type: "CATEGORICAL",
-                      queryableGranularities: [],
+                      queryableTimeGranularities: [],
                     },
                   ],
-                  queryableGranularities: ["DAY", "WEEK"],
+                  queryableTimeGranularities: ["DAY", "WEEK"],
                 },
               ],
               totalItems: 1,
@@ -771,10 +909,10 @@ describe("query-dbt-semantic-metric", () => {
                   {
                     name: "event_date",
                     type: "TIME",
-                    queryableGranularities: ["DAY"],
+                    queryableTimeGranularities: ["DAY"],
                   },
                 ],
-                queryableGranularities: ["DAY", "WEEK"],
+                queryableTimeGranularities: ["DAY", "WEEK"],
               },
             ],
             totalItems: 1,
@@ -806,10 +944,10 @@ describe("query-dbt-semantic-metric", () => {
                   {
                     name: "event_date",
                     type: "TIME",
-                    queryableGranularities: ["DAY"],
+                    queryableTimeGranularities: ["DAY"],
                   },
                 ],
-                queryableGranularities: ["DAY", "WEEK"],
+                queryableTimeGranularities: ["DAY", "WEEK"],
               },
             ],
             totalItems: 1,
@@ -859,6 +997,20 @@ describe("query-dbt-semantic-metric", () => {
     expect(
       action.schema.safeParse({ metricName: "active_workspaces" }).success,
     ).toBe(false);
+    expect(
+      action.schema.safeParse({
+        metricName: "net_revenue",
+        period: { grain: "fiscal_quarter", which: "current" },
+        timeRange: { startDate: "2026-11-01", endDate: "2026-12-23" },
+      }).success,
+    ).toBe(false);
+    expect(
+      action.schema.safeParse({
+        metricName: "net_revenue",
+        groupBy: [{ name: "region" }],
+        period: { grain: "fiscal_quarter", which: "current" },
+      }).success,
+    ).toBe(true);
     expect(
       action.schema.safeParse({
         metricName: "active_workspaces",
@@ -941,7 +1093,7 @@ describe("query-dbt-semantic-metric", () => {
     const dimensions = Array.from({ length: 31 }, (_, index) => ({
       name: `synthetic_dimension_${index + 1}`,
       type: "CATEGORICAL",
-      queryableGranularities: [],
+      queryableTimeGranularities: [],
     }));
     const granularities = [
       "DAY",
@@ -965,7 +1117,7 @@ describe("query-dbt-semantic-metric", () => {
                 {
                   name: "synthetic_metric",
                   dimensions,
-                  queryableGranularities: granularities,
+                  queryableTimeGranularities: granularities,
                 },
               ],
               totalItems: 1,
@@ -2414,7 +2566,7 @@ describe("query-dbt-semantic-metric", () => {
                         {
                           name: "missing_metric",
                           dimensions: [],
-                          queryableGranularities: ["DAY"],
+                          queryableTimeGranularities: ["DAY"],
                         },
                       ]
                     : Array.from({ length: 100 }, (_, index) => ({

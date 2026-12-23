@@ -6,6 +6,7 @@ const mocks = vi.hoisted(() => ({
   listAiClaimCandidates: vi.fn(),
   claimAwaitingAi: vi.fn(),
   reclaimStaleAiDispatch: vi.fn(),
+  readJob: vi.fn(),
   readConfig: vi.fn(),
   resolveAccess: vi.fn(),
   gte: vi.fn((...args: unknown[]) => args),
@@ -39,6 +40,7 @@ vi.mock("../server/lib/transactional-email-store.js", () => ({
   AI_DISPATCH_STALE_MS: 30 * 60 * 1000,
   isAiBackedType: (type: string) => type === "two-clips",
   transactionalEmailStore: {
+    readJob: mocks.readJob,
     listAiClaimCandidates: (...args: unknown[]) =>
       mocks.listAiClaimCandidates(...args),
     readConfig: (...args: unknown[]) => mocks.readConfig(...args),
@@ -85,6 +87,7 @@ vi.mock("../server/db/index.js", () => ({
 }));
 
 import action, {
+  canCompleteEmailSummary,
   claimTransactionalEmailAiRequests,
   MAX_TRANSCRIPT_EXCERPT_LENGTH,
 } from "./list-transactional-email-ai-requests";
@@ -124,11 +127,13 @@ function contextRows(shareRows?: Record<string, string>[]) {
       {
         id: "recording-1",
         title: "First Clip",
+        editsJson: "{}",
         description: "First description",
       },
       {
         id: "recording-2",
         title: "Second Clip",
+        editsJson: "{}",
         description: "Second description",
       },
     ],
@@ -179,6 +184,33 @@ beforeEach(() => {
   setupContextRows();
 });
 
+it("checks both recordings and direct shares again after dispatch", async () => {
+  mocks.readJob.mockResolvedValue({
+    ...job,
+    state: "ai_dispatched",
+    aiClaimedBy: mocks.claimant,
+  });
+  await expect(
+    canCompleteEmailSummary(job.logicalKey, mocks.claimant),
+  ).resolves.toBe(true);
+  const rows = contextRows();
+  rows[0] = (rows[0] ?? []).map((row) => ({
+    ...row,
+    editsJson: JSON.stringify({
+      version: 1,
+      trims: [{ startMs: 1, endMs: 10, excluded: true }],
+    }),
+  }));
+  setupSelectRows(rows);
+  await expect(
+    canCompleteEmailSummary(job.logicalKey, mocks.claimant),
+  ).resolves.toBe(false);
+  setupContextRows([]);
+  await expect(
+    canCompleteEmailSummary(job.logicalKey, mocks.claimant),
+  ).resolves.toBe(false);
+});
+
 it.each(["2000-01-01T00:00:00Z", "not-a-date"])(
   "withholds expired context from a nonowner claimant (%s)",
   async (expiresAt) => {
@@ -196,6 +228,21 @@ it.each(["2000-01-01T00:00:00Z", "not-a-date"])(
   },
 );
 
+it("withholds the email job if either source is unavailable", async () => {
+  const rows = contextRows();
+  rows[0] = rows[0].map((row, index) => ({
+    ...row,
+    editsJson:
+      index === 1
+        ? JSON.stringify({ trims: [{ startMs: 1, endMs: 2, excluded: true }] })
+        : "{}",
+  }));
+  setupSelectRows(rows);
+  expect(await claimTransactionalEmailAiRequests(mocks.claimant)).toEqual({
+    requests: [],
+  });
+  expect(mocks.claimAwaitingAi).not.toHaveBeenCalled();
+});
 it("retains expired context for the actual recording owner", async () => {
   const rows = contextRows();
   rows[0] = rows[0].map((row) => ({

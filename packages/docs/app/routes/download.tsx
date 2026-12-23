@@ -15,6 +15,7 @@ import { Link, useLocation } from "react-router";
 
 import {
   useDesktopRelease,
+  withInstallerVersion,
   useMacInstaller,
   type DesktopReleaseChannel,
   type DownloadOption,
@@ -528,7 +529,10 @@ function DesktopDownload({
     ) : (
       <>
         <IconDownload size={18} aria-hidden="true" />
-        <span className="truncate">{label}</span>
+        <span className="truncate">{label}</span>{" "}
+        {option.asset.version && (
+          <span className="shrink-0">({option.asset.version})</span>
+        )}
       </>
     );
   }
@@ -610,7 +614,7 @@ function DesktopDownload({
                     target="_blank"
                     rel="noreferrer"
                     onClick={() => handleDownload("primary", option)}
-                    className="w-full max-w-[18rem]"
+                    className="w-full max-w-[20rem]"
                   >
                     {primaryButtonContentFor(option)}
                   </Button>
@@ -725,7 +729,10 @@ function DesktopDownload({
                             className={`${GRID_ROW_CLASS} text-[var(--b-text-secondary)] hover:text-[var(--b-text-primary)]`}
                           >
                             <span className={GRID_LABEL_CLASS}>
-                              {t("downloadPage.platforms.mac.gridAlternative")}
+                              {withInstallerVersion(
+                                t("downloadPage.platforms.mac.gridAlternative"),
+                                intelOption,
+                              )}
                             </span>
                             <span className={GRID_META_CLASS}>dmg</span>
                           </a>

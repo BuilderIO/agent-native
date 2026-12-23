@@ -55,24 +55,22 @@ export const chatgpt: GuideData = {
           "https://help.openai.com/en/articles/9260256-chatgpt-capabilities-overview",
           "https://docs.openwebui.com/getting-started/quick-start/",
         ],
-        tested: [1],
       },
       {
         id: "ask-about-picture",
         name: "Ask about a picture",
         values: ["verified", "verified"],
-        note: "Open WebUI needs a model that can see pictures. The small one on our Mac wrote a museum label and table about a photo of space, and got some of the science wrong.",
+        note: "Open WebUI’s guide says you need a model that can see pictures.",
         sources: [
           "https://help.openai.com/en/articles/9260256-chatgpt-capabilities-overview",
-          "https://docs.openwebui.com/features/chat/",
+          "https://docs.openwebui.com/features/voice/voice-mode/",
         ],
-        tested: [1],
       },
       {
         id: "ask-documents",
         name: "Ask about your documents",
         values: ["verified", "verified"],
-        note: "ChatGPT keeps reference files in a project. Open WebUI keeps them in a knowledge base. The score is for the full Open WebUI; the Agent-Native Store edition leaves document search out.",
+        note: "ChatGPT keeps reference files in a project. Open WebUI keeps them in a knowledge base. The score is for the full Open WebUI; the Agent-Native version leaves document search out.",
         sources: [
           "https://help.openai.com/en/articles/10169521-projects-in-chatgpt",
           "https://docs.openwebui.com/features/knowledge/knowledge-bases/",
@@ -135,7 +133,7 @@ export const chatgpt: GuideData = {
   feedback: [
     {
       name: "ChatGPT",
-      love: "People praise how much is in one place. One called it “just so far ahead” as an app for its code, search, voice, images and memory. Another built a working room booking system in four hours: “it felt like a breeze”. A third uploads research papers and asks for a quiz at the end.",
+      love: "Having a lot in one place. One person called it “just so far ahead” as an app for its code, search, voice, images and memory. Another built a working room booking system in four hours: “it felt like a breeze”. A third uploads research papers and asks for a quiz at the end.",
       miss: "Speed and order. One person describes a “1+ second delay from keypress to input” in the web version. Another says “The sidebar is jungle, and trying to find chats is tough”.",
       quotes: [
         {
@@ -191,13 +189,13 @@ export const chatgpt: GuideData = {
   questions: [
     [
       "Is Open WebUI really free?",
-      "Yes, for unlimited people on your own computer or server. Hosted models and rented servers cost extra.",
+      "Yes. You can run Open WebUI for free on your computer or server. If more than 50 distinct people use it directly in any rolling 30 days, removing its branding requires written permission or an enterprise license. Hosted models and rented servers cost extra.",
       "Open WebUI license",
       "https://docs.openwebui.com/license/",
     ],
     [
       "Is it private?",
-      "It is when the model runs on your computer and web search is off. If you connect a hosted model, your messages go to that company.",
+      "You can keep a chat offline when you run both the app and the model on your computer. A hosted model receives your messages, and administrators of a shared server may be able to read them.",
       "Connecting models to Open WebUI",
       "https://docs.openwebui.com/getting-started/quick-start/",
     ],
@@ -209,7 +207,7 @@ export const chatgpt: GuideData = {
     ],
     [
       "What kind of computer do I need?",
-      "The desktop app runs on macOS 12 or later, Windows 10 or later, and Linux. Local models are the demanding part: the one in our pictures is a 7.6 GB download.",
+      "The desktop app runs on macOS 12 or later, Windows 10 or later, and Linux.",
       "Open WebUI desktop app",
       "https://github.com/open-webui/desktop",
     ],
@@ -221,13 +219,13 @@ export const chatgpt: GuideData = {
     ],
     [
       "Can you bring your old chats?",
-      "Yes. ChatGPT lets personal accounts export their history as a ZIP file. It can take up to 7 days to arrive, and the link lasts 24 hours. Unzip it, then import conversations.json in Open WebUI under Settings, Data Controls. **Chats keep their titles, dates and any earlier versions of a reply.** We haven’t confirmed that pictures and attachments come across, so keep the original export. ChatGPT Business and Enterprise accounts have no export button.",
+      "Yes. ChatGPT lets personal accounts export their history as a ZIP file. It can take up to 7 days to arrive, and the link lasts 24 hours. Open WebUI’s guide explains how to import conversations.json from the unzipped export. Save pictures and attachments separately. ChatGPT Business and Enterprise accounts have no export button.",
       "Exporting your ChatGPT history",
       "https://help.openai.com/en/articles/7260999-exporting-your-chatgpt-history-and-data",
     ],
   ],
   takeaway:
-    "**Switch to Open WebUI** if some of your chats shouldn’t leave your computer, if you want to use several companies’ models in one place, or if you’re setting up chat for a family or team. Its code is public and it’s free to run, but a group of more than 50 has to keep its name and logo unless it gets permission or buys a license.\n\n**Stay with ChatGPT** if you want the strongest answers with no setup, or you rely on image making, live video or a phone app.\n\nYou can also keep both: ChatGPT for hard questions, Open WebUI for private ones.",
+    "**Switch to Open WebUI** if some of your chats shouldn’t leave your computer, if you want to use several companies’ models in one place, or if you’re setting up chat for a family or team. If more than 50 distinct people use it directly in any rolling 30 days, removing its branding requires written permission or an enterprise license.\n\n**Stay with ChatGPT** if you want a model ready to use, or you rely on image making, live video or a phone app.\n\nYou can also use ChatGPT for built-in tools and Open WebUI for offline chats.",
   method:
-    "Versions. Open WebUI 0.14.3 on an M2 Pro Mac, December 22, 2026, with Qwen 3.5 9B running locally. ChatGPT features and limits come from OpenAI’s own help pages, read the same day. We didn’t use a ChatGPT account for this page, so what we say about it comes from OpenAI and from people who use it.\n\nModels. ChatGPT only runs OpenAI’s models and we ran Open WebUI with a small local one, so the answers in the pictures don’t compare the two apps’ quality.\n\nFeature score. One point for each supported feature, half for partial, none for missing, across the 12 rows both could be checked on. Each app scores 10.5 of 12; Open WebUI’s score is for the full app, not the Agent-Native Store edition. In Open WebUI we used pictures and chat import ourselves. The rest comes from its documentation.\n\nChat import. We imported a file we built in ChatGPT’s export format. All three chats arrived, including one regenerated reply and one edited question. It wasn’t a real account’s export.\n\nCompatibility. Doesn’t apply, because these are chat apps with no shared file type to pass back and forth. What happens to your old chats is described above.\n\nUser feedback. Open WebUI’s grade comes from Hacker News and Bluesky, and ChatGPT’s from Hacker News. A positive report is worth one point and a mixed one half. Hacker News readers are more technical than most people who use ChatGPT.\n\nDevelopment. The number of months with a dated public release, out of the last 12 full months, or every full month since the first release if that’s shorter. Both had releases in 12 of 12 months.\n\nLeft out. An earlier test timed typing two words and undoing them. It is too small to count as performance.\n\nPictures. The pictures of ChatGPT are OpenAI’s own, from its App Store page.",
+    "We checked features and limits in OpenAI’s and Open WebUI’s documentation. The feature table covers the full version of Open WebUI.\n\nUser feedback. The user reports come from Hacker News. A positive report is worth one point and a mixed one half.\n\nDevelopment counts months with a dated release of the app.\n\nPictures. The pictures of ChatGPT are OpenAI’s own, from its App Store page.\n\nOpenAI makes ChatGPT and the GPT model that edited this guide. Anthropic’s Claude drafted it, and two other competing assistants, Google’s Gemini and Meta’s Muse, helped sort user reports.",
 };

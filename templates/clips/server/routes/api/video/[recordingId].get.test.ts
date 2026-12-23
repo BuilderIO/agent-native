@@ -17,6 +17,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 beforeEach(() => {
   vi.stubEnv("CLIPS_VIEWER_COPIES", "1");
+  vi.stubEnv("CLIPS_RENDER_EXISTING_TRIMS", "1");
+  vi.stubEnv("CLIPS_VIEWER_COPY_HOLD", "release-verified");
 });
 afterEach(() => {
   vi.unstubAllEnvs();
@@ -234,6 +236,8 @@ describe("/api/video/:recordingId route", () => {
     mockResolveAccess.mockResolvedValue({
       role: "viewer",
       resource: {
+        editsJson: "{}",
+        ownerEmail: "owner@example.com",
         visibility: "public",
         password: null,
         expiresAt: null,
@@ -241,6 +245,75 @@ describe("/api/video/:recordingId route", () => {
       },
     });
     mockGetDb.mockReturnValue(createDbWithSelectResult([]));
+  });
+  describe("default playback policy", () => {
+    const legacy = { trims: [{ startMs: 100, endMs: 200, excluded: true }] };
+    const prior = JSON.stringify(legacy);
+    const current = JSON.stringify({ ...legacy, viewerCopyId: "revision" });
+    const row = (editsJson: string | null | undefined) => ({
+      id: "rec-1",
+      ownerEmail: "owner@example.com",
+      status: "ready",
+      visibility: "public",
+      videoUrl: "https://cdn.example.com/source.mp4",
+      storageMode: "hosted",
+      editsJson,
+    });
+    beforeEach(() => {
+      vi.stubEnv("CLIPS_VIEWER_COPIES", undefined);
+      vi.stubEnv("CLIPS_RENDER_EXISTING_TRIMS", undefined);
+      vi.stubEnv("CLIPS_VIEWER_COPY_HOLD", undefined);
+      mockFetchS3ObjectByUrl.mockResolvedValue(new Response("test media"));
+      vi.mocked(fetch).mockResolvedValue(
+        new Response("test media", {
+          headers: { "content-type": "video/mp4" },
+        }),
+      );
+    });
+    it.each([
+      prior,
+      current,
+      '{"trims":"bad"}',
+      '{"viewerCopyId":"old"}',
+      null,
+      undefined,
+      "",
+    ])("checks media and prior grants for %s", async (raw) => {
+      const recording = row(raw);
+      mockResolveAccess.mockResolvedValue({
+        role: "viewer",
+        resource: recording,
+      });
+      mockResolveRecordingDownloadAccess.mockResolvedValue({
+        ok: true,
+        recording,
+      });
+      for (const request of ["playback", "range", "grant"]) {
+        const event = makeEvent();
+        if (request === "range") event.headers.set("range", "bytes=0-12");
+        if (request === "grant")
+          event.query = { download_access: "prior-grant" };
+        await handler(event as never);
+        expect.soft(event.status, request).toBe(409);
+        expect
+          .soft(event.headers.get("cache-control"), request)
+          .toContain("no-store");
+      }
+      expect(mockFetchS3ObjectByUrl).not.toHaveBeenCalled();
+      expect(mockReadAppState).not.toHaveBeenCalled();
+      expect(fetch).not.toHaveBeenCalled();
+    });
+    it.each(["owner", "editor", "admin", "viewer"])(
+      "keeps permitted playback for %s",
+      async (role) => {
+        const recording = row(role === "viewer" ? "{}" : current);
+        mockResolveAccess.mockResolvedValue({ role, resource: recording });
+        const event = makeEvent();
+        const result = await handler(event as never);
+        expect(event.status).toBe(200);
+        expect(await (result as Response).text()).toBe("test media");
+      },
+    );
   });
 
   it.each(["preparing", "failed"])(
@@ -302,7 +375,7 @@ describe("/api/video/:recordingId route", () => {
       }),
     ],
   ] as const)(
-    "keeps %s playback in the recording scope",
+    "uses recording scope for uncut playback and holds %s cuts",
     async (_mode, enabled, editsJson) => {
       vi.stubEnv("CLIPS_VIEWER_COPIES", enabled);
       vi.stubEnv("CLIPS_RENDER_EXISTING_TRIMS", "0");
@@ -310,15 +383,24 @@ describe("/api/video/:recordingId route", () => {
         email: "viewer@example.test",
         orgId: "viewer-org",
       });
-      mockResolveAccess.mockResolvedValue({
+      const recording = {
+        visibility: "public",
+        ownerEmail: "owner@example.test",
+        orgId: "storage-org",
+        organizationId: "clips-workspace",
+      };
+      mockResolveAccess.mockResolvedValueOnce({
         role: "viewer",
-        resource: {
-          visibility: "public",
-          ownerEmail: "owner@example.test",
-          orgId: "storage-org",
-          organizationId: "clips-workspace",
-          editsJson,
-        },
+        resource: { ...recording, editsJson },
+      });
+      const held = makeEvent();
+      await handler(held as unknown as Parameters<typeof handler>[0]);
+      expect(held.status).toBe(409);
+      expect(mockReadAppState).not.toHaveBeenCalled();
+
+      mockResolveAccess.mockResolvedValueOnce({
+        role: "viewer",
+        resource: { ...recording, editsJson: "{}" },
       });
       mockReadAppState.mockResolvedValue({ data: "c291cmNl" });
       const result = await handler(
@@ -339,6 +421,7 @@ describe("/api/video/:recordingId route", () => {
         visibility: "public",
         ownerEmail: "owner@example.test",
         organizationId: "clips-workspace",
+        editsJson: "{}",
         videoUrl: "/api/video/rec-1",
       },
     });
@@ -391,6 +474,8 @@ describe("/api/video/:recordingId route", () => {
       mockResolveAccess.mockResolvedValue({
         role,
         resource: {
+          editsJson: "{}",
+          ownerEmail: "owner@example.com",
           visibility: "public",
           password: null,
           trashedAt: "2026-10-22T12:00:00.000Z",
@@ -420,6 +505,8 @@ describe("/api/video/:recordingId route", () => {
       mockResolveAccess.mockResolvedValue({
         role,
         resource: {
+          editsJson: "{}",
+          ownerEmail: "owner@example.com",
           visibility: "public",
           password: null,
           trashedAt,
@@ -454,6 +541,8 @@ describe("/api/video/:recordingId route", () => {
     mockResolveAccess.mockResolvedValue({
       role: "viewer",
       resource: {
+        editsJson: "{}",
+        ownerEmail: "owner@example.com",
         visibility: "public",
         password: null,
         expiresAt: null,
@@ -463,7 +552,7 @@ describe("/api/video/:recordingId route", () => {
     });
     mockGetDb.mockReturnValue(
       createDbWithSelectResult([
-        { videoUrl, editsJson: null, storageMode: "hosted" },
+        { videoUrl, editsJson: "{}", storageMode: "hosted" },
       ]),
     );
     mockFetchS3ObjectByUrl.mockResolvedValue(
@@ -492,6 +581,8 @@ describe("/api/video/:recordingId route", () => {
     mockResolveAccess.mockResolvedValue({
       role: "viewer",
       resource: {
+        editsJson: "{}",
+        ownerEmail: "owner@example.com",
         visibility: "public",
         password: null,
         expiresAt: null,
@@ -500,7 +591,7 @@ describe("/api/video/:recordingId route", () => {
     });
     mockGetDb.mockReturnValue(
       createDbWithSelectResult([
-        { videoUrl, editsJson: null, storageMode: "hosted" },
+        { videoUrl, editsJson: "{}", storageMode: "hosted" },
       ]),
     );
     mockFetchS3ObjectByUrl.mockResolvedValue(null);
@@ -534,6 +625,7 @@ describe("/api/video/:recordingId route", () => {
     mockResolveAccess.mockResolvedValue({
       role: "owner",
       resource: {
+        editsJson: "{}",
         visibility: "private",
         password: null,
         expiresAt: "2020-01-01T00:00:00.000Z",
@@ -560,6 +652,8 @@ describe("/api/video/:recordingId route", () => {
     mockResolveAccess.mockResolvedValue({
       role: "viewer",
       resource: {
+        editsJson: "{}",
+        ownerEmail: "owner@example.com",
         visibility: "public",
         password: null,
         expiresAt: "2020-01-01T00:00:00.000Z",
@@ -581,6 +675,7 @@ describe("/api/video/:recordingId route", () => {
     mockResolveAccess.mockResolvedValue({
       role: "owner",
       resource: {
+        editsJson: "{}",
         visibility: "public",
         password: null,
         expiresAt: null,
@@ -635,6 +730,7 @@ describe("/api/video/:recordingId route", () => {
     mockResolveAccess.mockResolvedValue({
       role: "owner",
       resource: {
+        editsJson: "{}",
         visibility: "private",
         password: null,
         expiresAt: null,
@@ -678,6 +774,7 @@ describe("/api/video/:recordingId route", () => {
     mockResolveAccess.mockResolvedValue({
       role: "owner",
       resource: {
+        editsJson: "{}",
         visibility: "public",
         password: null,
         expiresAt: null,
@@ -753,6 +850,8 @@ describe("/api/video/:recordingId route", () => {
     mockResolveAccess.mockResolvedValue({
       role: "viewer",
       resource: {
+        editsJson: "{}",
+        ownerEmail: "owner@example.com",
         visibility: "public",
         password: null,
         expiresAt: null,
@@ -798,6 +897,8 @@ describe("/api/video/:recordingId route", () => {
       mockResolveAccess.mockResolvedValue({
         role: "viewer",
         resource: {
+          editsJson: "{}",
+          ownerEmail: "owner@example.com",
           visibility,
           password: "encrypted-password",
           expiresAt: null,
@@ -821,6 +922,8 @@ describe("/api/video/:recordingId route", () => {
     mockResolveAccess.mockResolvedValue({
       role: "viewer",
       resource: {
+        editsJson: "{}",
+        ownerEmail: "owner@example.com",
         visibility: "public",
         password: "encrypted-password",
         expiresAt: null,
@@ -885,6 +988,8 @@ describe("/api/video/:recordingId route", () => {
       mockResolveAccess.mockResolvedValue({
         role: "viewer",
         resource: {
+          editsJson: "{}",
+          ownerEmail: "owner@example.com",
           visibility: "public",
           password: "encrypted-password",
           expiresAt: null,
@@ -908,6 +1013,8 @@ describe("/api/video/:recordingId route", () => {
     mockResolveAccess.mockResolvedValue({
       role: "viewer",
       resource: {
+        editsJson: "{}",
+        ownerEmail: "owner@example.com",
         visibility: "public",
         password: "encrypted-password",
         expiresAt: null,
@@ -946,6 +1053,7 @@ describe("/api/video/:recordingId route", () => {
           password: null,
           expiresAt: null,
           videoUrl: "https://cdn.example.com/clip.mp4",
+          editsJson: "{}",
           ownerEmail: "owner@example.com",
         },
       ]),
@@ -973,6 +1081,8 @@ describe("/api/video/:recordingId route", () => {
     mockResolveAccess.mockResolvedValue({
       role: "viewer",
       resource: {
+        editsJson: "{}",
+        ownerEmail: "owner@example.com",
         visibility: "public",
         password: null,
         expiresAt: null,
@@ -1057,6 +1167,7 @@ describe("/api/video/:recordingId route", () => {
     mockResolveAccess.mockResolvedValue({
       role: "viewer",
       resource: {
+        editsJson: "{}",
         ownerEmail: "owner@example.test",
         orgId: null,
         visibility: "public",
@@ -1091,12 +1202,37 @@ describe("/api/video/:recordingId route", () => {
   });
   describe("earlier-screen-time footage", () => {
     const footageRow = {
+      editsJson: "{}",
       visibility: "private",
       videoUrl: "https://cdn.example.com/footage.mp4",
       ownerEmail: "owner@example.com",
       organizationId: null,
       trashedAt: null,
     };
+
+    it("checks the attached recording before reading its media", async () => {
+      vi.stubEnv("CLIPS_VIEWER_COPY_HOLD", undefined);
+      mockGetDb.mockReturnValue(
+        createDbWithSelectSequence(
+          [{ recordingId: "clip-1" }],
+          [{ ...footageRow, editsJson: cutEdits }],
+        ),
+      );
+      mockResolveAccess.mockResolvedValue({
+        role: "viewer",
+        resource: {
+          id: "clip-1",
+          ownerEmail: "owner@example.com",
+          editsJson: "{}",
+          visibility: "private",
+        },
+      });
+      const event = makeEvent();
+      await handler(event as never);
+      expect(event.status).toBe(404);
+      expect(fetch).not.toHaveBeenCalled();
+      expect(mockFetchS3ObjectByUrl).not.toHaveBeenCalled();
+    });
 
     it("is served under the access of the clip it is attached to", async () => {
       mockGetDb.mockReturnValue(
@@ -1106,7 +1242,12 @@ describe("/api/video/:recordingId route", () => {
         id === "clip-1"
           ? {
               role: "viewer",
-              resource: { visibility: "public", password: null },
+              resource: {
+                editsJson: "{}",
+                ownerEmail: "owner@example.com",
+                visibility: "public",
+                password: null,
+              },
             }
           : null,
       );
@@ -1197,7 +1338,12 @@ describe("/api/video/:recordingId route", () => {
         );
         mockResolveAccess.mockResolvedValue({
           role,
-          resource: { visibility: "public", password: null },
+          resource: {
+            editsJson: "{}",
+            ownerEmail: "owner@example.com",
+            visibility: "public",
+            password: null,
+          },
         });
 
         const event = makeEvent();
@@ -1219,7 +1365,12 @@ describe("/api/video/:recordingId route", () => {
       );
       mockResolveAccess.mockResolvedValue({
         role: "viewer",
-        resource: { visibility: "public", password: "hashed-secret" },
+        resource: {
+          editsJson: "{}",
+          ownerEmail: "owner@example.com",
+          visibility: "public",
+          password: "hashed-secret",
+        },
       });
 
       const event = makeEvent();
@@ -1242,7 +1393,12 @@ describe("/api/video/:recordingId route", () => {
       );
       mockResolveAccess.mockResolvedValue({
         role: "viewer",
-        resource: { visibility: "public", password: null },
+        resource: {
+          editsJson: "{}",
+          ownerEmail: "owner@example.com",
+          visibility: "public",
+          password: null,
+        },
       });
 
       const event = makeEvent();
@@ -1260,6 +1416,8 @@ describe("/api/video/:recordingId route", () => {
       mockResolveAccess.mockResolvedValue({
         role: "viewer",
         resource: {
+          editsJson: "{}",
+          ownerEmail: "owner@example.com",
           visibility: "public",
           password: null,
           trashedAt: "2026-10-14T12:00:00.000Z",
@@ -1282,6 +1440,8 @@ describe("/api/video/:recordingId route", () => {
       mockResolveAccess.mockResolvedValue({
         role: "owner",
         resource: {
+          editsJson: "{}",
+          ownerEmail: "owner@example.com",
           visibility: "private",
           password: null,
           trashedAt: "2026-10-14T12:00:00.000Z",
@@ -1325,6 +1485,8 @@ describe("/api/video/:recordingId route", () => {
       mockResolveAccess.mockResolvedValue({
         role: "viewer",
         resource: {
+          editsJson: "{}",
+          ownerEmail: "owner@example.com",
           visibility: "public",
           password: "hashed-secret",
           sharePasswordVersion: "initial",
@@ -1366,12 +1528,42 @@ describe("/api/video/:recordingId route", () => {
       password: "hashed-secret",
       sharePasswordVersion: "initial",
       expiresAt: "2000-01-01T00:00:00.000Z",
-      editsJson: null,
+      editsJson: "{}",
       status: "ready",
       storageMode: "hosted",
       videoUrl,
     };
 
+    it.each(["playback", "download"])(
+      "holds %s for all owners with an existing revision",
+      async (kind) => {
+        vi.stubEnv("CLIPS_VIEWER_COPIES", "selected@example.com");
+        vi.stubEnv("CLIPS_RENDER_EXISTING_TRIMS", "1");
+        viewerCopy.mockClear();
+        const recording = {
+          ...privateRecording,
+          password: null,
+          expiresAt: null,
+          editsJson: cutEdits,
+        };
+        mockResolveAccess.mockResolvedValue({
+          role: "viewer",
+          resource: recording,
+        });
+        mockResolveRecordingDownloadAccess.mockResolvedValue({
+          ok: true,
+          recording,
+        });
+        mockFetchS3ObjectByUrl.mockResolvedValue(new Response("video"));
+        const event = makeEvent();
+        event.query =
+          kind === "download" ? { download_access: "download-token" } : {};
+        await handler(event as never);
+        expect(event.status).toBe(409);
+        expect(mockFetchS3ObjectByUrl).not.toHaveBeenCalled();
+        expect(viewerCopy).not.toHaveBeenCalled();
+      },
+    );
     it("uses the prepared video for a transferable download", async () => {
       mockGetSession.mockResolvedValue(null);
       viewerCopy.mockResolvedValue(prepared);
@@ -1402,7 +1594,7 @@ describe("/api/video/:recordingId route", () => {
       });
       mockGetDb.mockReturnValue(
         createDbWithSelectResult([
-          { videoUrl, editsJson: null, storageMode: "hosted" },
+          { videoUrl, editsJson: "{}", storageMode: "hosted" },
         ]),
       );
       mockFetchS3ObjectByUrl.mockResolvedValue(

@@ -2,7 +2,8 @@ import { describe, expect, it } from "vitest";
 
 import {
   createPastedAttachmentFile,
-  isPastedTextAttachmentName,
+  createPastedTextFile,
+  isPastedTextFile,
   readClipboardPaste,
   shouldConvertClipboardToAttachment,
   shouldConvertPasteToAttachment,
@@ -97,12 +98,23 @@ const pageOfHtml = `<!doctype html>\n<html><body>${"<div>Product narrative secti
 )}</body></html>`;
 
 describe("createPastedAttachmentFile", () => {
+  it("marks only the file the paste created, not one with the same name", () => {
+    const pasted = createPastedTextFile("Meeting notes");
+
+    expect(isPastedTextFile(pasted)).toBe(true);
+    expect(
+      isPastedTextFile(new File(["Meeting notes"], "pasted-text-notes.txt")),
+    ).toBe(false);
+    expect(isPastedTextFile(new File([pasted], pasted.name))).toBe(false);
+    expect(isPastedTextFile(undefined)).toBe(false);
+  });
+
   it("stores pasted HTML source as a real .html attachment", () => {
     const paste: ClipboardPaste = { text: pageOfHtml };
     const file = createPastedAttachmentFile(paste);
     expect(file.name).toMatch(/^pasted-text-.*\.html$/);
     expect(file.type).toBe("text/html");
-    expect(isPastedTextAttachmentName(file.name)).toBe(true);
+    expect(isPastedTextFile(file)).toBe(true);
   });
 
   it("keeps plain prose as a .txt attachment (no html flavor)", () => {

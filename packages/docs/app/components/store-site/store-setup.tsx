@@ -10,6 +10,7 @@ import { useRef, useState } from "react";
 
 import {
   useDesktopRelease,
+  withInstallerVersion,
   useMacInstaller,
   type DownloadOption,
 } from "../desktop-download";
@@ -154,11 +155,11 @@ function SetupSteps({
         href={primary.asset.url}
         target="_blank"
         rel="noreferrer"
-        title={t(primary.primaryLabelKey)}
+        title={withInstallerVersion(t(primary.primaryLabelKey), primary)}
         onClick={() => started(primary)}
       >
-        {makeMod || alternatives.length
-          ? t(primary.primaryLabelKey)
+        {makeMod || alternatives.length || primary.asset.version
+          ? withInstallerVersion(t(primary.primaryLabelKey), primary)
           : t("downloadPage.getVia")}
       </Button>
       {alternatives.map((option) => (
@@ -170,7 +171,7 @@ function SetupSteps({
           rel="noreferrer"
           onClick={() => started(option)}
         >
-          {t(option.primaryLabelKey)}
+          {withInstallerVersion(t(option.primaryLabelKey), option)}
         </a>
       ))}
       {platform === "mac" && alternatives.length > 0 && (

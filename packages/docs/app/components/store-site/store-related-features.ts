@@ -68,7 +68,7 @@ export const relatedFeatures: Record<
     ],
     libraries: [
       "partial",
-      "OpenPencil supports local libraries. The Store edition excludes hosted libraries, and we haven’t verified updates across local files.",
+      "OpenPencil supports local libraries. The Agent-Native version excludes hosted libraries, and we haven’t verified updates across local files.",
       "https://openpencil.dev/user-guide/component-libraries",
     ],
     prototypes: [
@@ -78,12 +78,12 @@ export const relatedFeatures: Record<
     ],
     collaboration: [
       "missing",
-      "Store OpenPencil can’t connect to a collaboration room.",
+      "The Agent-Native version of OpenPencil can’t connect to a collaboration room.",
       "https://openpencil.dev/overview/privacy",
     ],
     inspection: [
       "partial",
-      "In OpenPencil, inspect a selection and copy its code locally. The Store edition can’t create a hosted review link.",
+      "In OpenPencil, inspect a selection and copy its code locally. The Agent-Native version can’t create a hosted review link.",
       "https://openpencil.dev/user-guide/specs",
     ],
     pdf: [

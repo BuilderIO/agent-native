@@ -81,6 +81,7 @@ import { saveRevisionOf } from "../save-conflict/index.js";
 import { getSession } from "../server/auth.js";
 import {
   APP_STATE_ANONYMOUS_OWNER_CONTEXT_KEY,
+  APP_STATE_READ_FILTER_CONTEXT_KEY,
   getState,
   resolveAppStateOrgId,
   getStateMany,
@@ -155,6 +156,45 @@ describe("application-state handlers", () => {
         "my-key_123:tab-1",
       );
     });
+  });
+
+  it("applies the request filter to normalized keys without changing other requests", async () => {
+    const value = { example: true };
+    const filter = vi.fn(
+      (_session: string, key: string, _value: unknown) => key !== "restricted",
+    );
+    const context = { [APP_STATE_READ_FILTER_CONTEXT_KEY]: filter };
+    mockAppStateGet.mockResolvedValue(value);
+    mockAppStateGetManyEntries.mockResolvedValue([
+      { key: "restricted", value },
+      { key: "navigation", value },
+    ]);
+    const single = { _params: { key: "restric!ted" } };
+    const batch = { _query: { keys: ["restric!ted,navigation", "missing"] } };
+    await expect(
+      Promise.all([
+        getState({ ...single, context }),
+        getStateMany({ ...batch, context }),
+        getState(single),
+        getStateMany(batch),
+      ]),
+    ).resolves.toEqual([
+      null,
+      { values: { navigation: value }, missing: ["restricted", "missing"] },
+      value,
+      {
+        values: { restricted: value, navigation: value },
+        missing: ["missing"],
+      },
+    ]);
+    expect(filter).toHaveBeenCalledWith(
+      "user@example.com",
+      "restricted",
+      value,
+    );
+    expect(filter).toHaveBeenCalledTimes(3);
+    expect(mockAppStatePut).not.toHaveBeenCalled();
+    expect(mockAppStateDelete).not.toHaveBeenCalled();
   });
 
   describe("getState", () => {

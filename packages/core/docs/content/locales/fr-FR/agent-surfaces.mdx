@@ -83,7 +83,7 @@ Le chat est le point d'entrée le plus courant. Les applications développent g�
 | ------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
 | **[Chat enrichi](#rich-chat)**                                     | Les utilisateurs parlent à l'agent, voient les appels d'outils et conservent un historique de fil de discussion.      | [Modèle Chat](/docs/template-chat), `<AgentChatSurface>`              |
 | **[Interface utilisateur native intégrée](#native-inline-ui)**     | Les résultats des actions doivent s'afficher sous forme de tableaux, graphiques, cartes ou approbations dans le chat. | [Native Chat UI](/docs/native-chat-ui), `chatUI.renderer`             |
-| **[Interface utilisateur intégrée générée](#generated-inline-ui)** | L'agent doit créer des contrôles temporaires ou réutilisables dans le chat à la volée.                                | [Generative UI](/docs/generative-ui), `render-inline-extension`       |
+| **[Interface utilisateur intégrée générée](#generated-inline-ui)** | L'agent doit créer des contrôles temporaires dans le chat à la volée.                                                 | [Generative UI](/docs/generative-ui), `render-inline-extension`       |
 | **[Application complète](#full-application)**                      | Les utilisateurs ont besoin d'écrans durables, de données partagées, de navigation et de collaboration.               | Modèles, actions, état SQL, prise de conscience du contexte           |
 | **[Sidecar embarqué](#embedded-sidecar)**                          | Vous avez déjà une application SaaS et souhaitez y adjoindre un agent avec le contexte de la page.                    | `createAgentNativeEmbeddedPlugin()`, `AgentNativeEmbedded`            |
 | **[Automatisation-d'abord](#headless)**                            | Des tâches, scripts ou autres agents appellent le travail directement sans interface navigateur.                      | `agent-native create --headless`, `defineAction`, HTTP, CLI, MCP, A2A |
@@ -306,9 +306,9 @@ Consultez [Native Chat UI](/docs/native-chat-ui) pour l'API de renderer complèt
 
 Utilisez cette surface lorsque l'agent doit créer un contrôle qui n'existe pas encore en tant que widget prédéfini — un formulaire personnalisé, un sélecteur construit autour du contexte actuel, une calculatrice ponctuelle. Contrairement aux widgets natifs, l'interface générée est composée par l'agent à l'exécution à partir d'Alpine.js et Tailwind, s'exécute dans un bac à sable dans une iframe et peut renvoyer les valeurs sélectionnées dans le fil de chat.
 
-L'interface générée peut être transitoire (affichée une fois puis supprimée) ou enregistrée en tant qu'extension réutilisable qui persiste pour l'utilisateur.
+L’interface générée est temporaire et propre à une seule discussion. Si le même contrôle doit resservir, ajoutez-le au code de l’application.
 
-Consultez [Generative UI](/docs/generative-ui) pour l'API complète, les contraintes du bac à sable et le modèle de persistance des extensions.
+Consultez [Generative UI](/docs/generative-ui) pour découvrir l’API complète et les limites du bac à sable.
 
 ## Application complète {#full-application}
 
@@ -339,9 +339,9 @@ Les résultats des actions peuvent ouvrir directement la bonne vue de l'applicat
 
 Les tableaux, graphiques, cartes, approbations et résultats typés s'affichent en tant que composants React de premier niveau intégrés dans le chat.
 
-### Interface générative et extensions
+### Interface générative {#generative-ui}
 
-L'agent peut créer des contrôles intégrés à la volée et enregistrer des mini-applications réutilisables lorsqu'un flux de travail doit persister.
+L’agent peut créer à la volée des contrôles temporaires dans le chat.
 
 </Cards>
 
@@ -691,7 +691,7 @@ Affichez les résultats d'actions typés sous forme de tableaux, graphiques et c
 
 ### [Generative UI](/docs/generative-ui)
 
-Générez une interface sandbox transitoire ou persistante intégrée dans le chat.
+Générez une interface temporaire en bac à sable directement dans le chat.
 
 ### [Applications automatisation-d'abord](/docs/pure-agent-apps)
 

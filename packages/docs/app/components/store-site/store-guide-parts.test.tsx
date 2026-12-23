@@ -1,12 +1,41 @@
 // @vitest-environment jsdom
-import { cleanup, render, within } from "@testing-library/react";
+import { AgentNativeI18nProvider } from "@agent-native/core/client/i18n";
+import { cleanup, fireEvent, render, within } from "@testing-library/react";
 import { afterEach, expect, it } from "vitest";
 
-import { fileTableMarkdown } from "./guides/markdown";
+import { docsI18nCatalog, loadDocsMessages } from "../../i18n";
+import {
+  fileTableMarkdown,
+  galleryMarkdown,
+  studyMarkdown,
+} from "./guides/markdown";
+import { omnigraffle } from "./guides/originals/omnigraffle";
 import { Credits, FileCompatibility } from "./store-guide-parts";
 import { InterfaceGallery } from "./store-interface-gallery";
+import { PictureCredit } from "./store-picture-credit";
 
 afterEach(cleanup);
+
+it("keeps the maker link with a translated picture label", async () => {
+  const messages = await loadDocsMessages("fr-FR");
+  if (!messages) throw new Error("Missing French messages");
+  const view = render(
+    <AgentNativeI18nProvider
+      catalog={docsI18nCatalog}
+      initialLocale="fr-FR"
+      initialMessages={messages}
+      persistPreference={false}
+    >
+      <PictureCredit src="/store-preview/guides/conductor/t3-phone.webp" />
+    </AgentNativeI18nProvider>,
+  );
+  expect(view.container.textContent).toBe(
+    messages.templateLanding.assets.imageCredits + " · T3 Tools",
+  );
+  expect(
+    view.getByRole("link", { name: "T3 Tools" }).getAttribute("href"),
+  ).toBe("https://github.com/pingdotgg/t3code");
+});
 
 it("links each credited work and its license", () => {
   const view = render(
@@ -42,6 +71,79 @@ it("credits a picture’s author instead of calling it a publisher image", () =>
     view.getByRole("link", { name: "Kees, CC BY-SA 4.0" }).getAttribute("href"),
   ).toBe("/photo");
   expect(view.getByRole("link", { name: "License" })).toBeTruthy();
+});
+
+it("uses the Omni Group’s attribution once in each gallery caption", () => {
+  const url = "https://www.omnigroup.com/omnigraffle";
+  for (const slide of omnigraffle.slides) {
+    const view = render(<InterfaceGallery slides={[slide]} />);
+    expect(view.container.textContent.match(/Omni Group/g)).toHaveLength(1);
+    expect(view.container.textContent).toContain(
+      "Image courtesy of the Omni Group.",
+    );
+    expect(
+      within(view.container)
+        .getByRole("link", { name: "the Omni Group" })
+        .getAttribute("href"),
+    ).toBe(url);
+    const [line = ""] = galleryMarkdown([slide]);
+    expect(line.match(/Omni Group/g)).toHaveLength(1);
+    expect(line).toContain("Image courtesy of [the Omni Group](" + url + ").");
+    view.unmount();
+  }
+});
+
+it("keeps the artist and updates the linked maker with the selected picture", () => {
+  const slide = {
+    src: "/store-preview/guides/chatgpt/chatgpt-photo.webp",
+    alt: "Menu",
+    caption: "Translated menu",
+    source: "https://apps.apple.com/",
+    credit: { text: "Photographer", href: "/photo" },
+  };
+  const view = render(
+    <InterfaceGallery
+      slides={[
+        slide,
+        { src: "/sample.webp", alt: "Sample", caption: "Our own" },
+      ]}
+    />,
+  );
+  expect(
+    view.getByRole("link", { name: "Photographer" }).getAttribute("href"),
+  ).toBe("/photo");
+  expect(view.getByRole("link", { name: "OpenAI" }).getAttribute("href")).toBe(
+    "https://openai.com/chatgpt/",
+  );
+  expect(view.queryByText("Publisher image")).toBeNull();
+  fireEvent.click(view.getByRole("button", { name: "Sample" }));
+  expect(view.queryByRole("link", { name: "OpenAI" })).toBeNull();
+});
+
+it("credits the same file once in a Markdown gallery and beside its comparison", () => {
+  const image = {
+    src: "/store-preview/guides/immich/faces-immich.webp",
+    alt: "Faces",
+    label: "Immich",
+    width: 2200,
+    height: 1349,
+  };
+  const slide = {
+    ...image,
+    caption: "People",
+    credit: { text: "Photographer", href: "/photo", license: "CC BY 4.0" },
+  };
+  const gallery = galleryMarkdown([undefined, image, slide]);
+  expect(gallery[0]).toContain("[Photographer](/photo) · CC BY 4.0");
+  expect(gallery).toHaveLength(1);
+  expect(gallery[0]).toContain("Picture: [Immich](https://immich.app/)");
+  const story = studyMarkdown({
+    kind: "story",
+    id: "faces",
+    heading: "Faces",
+    blocks: [{ images: [image] }],
+  });
+  expect(story).toContain("Picture: [Immich](https://immich.app/)");
 });
 
 it("shows how each app did with the test files, before the text", () => {

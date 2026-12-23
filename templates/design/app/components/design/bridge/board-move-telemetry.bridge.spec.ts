@@ -52,8 +52,12 @@ describe("a board frame whose shader runtime animates and reports status every f
           }
           return post(message, ...(rest as unknown as [string]));
         }) as typeof window.postMessage;
-        const layer = document.querySelector("[data-agent-native-node-id]");
+        const layer = document.querySelector<HTMLElement>(
+          "[data-agent-native-node-id]",
+        );
         if (!layer) throw new Error("fixture layer missing");
+        // Start the pulse only after the bridge is listening and the frame is selected.
+        layer.style.animationName = "none";
         let tick = 0;
         const write = () => {
           tick += 1;
@@ -83,8 +87,26 @@ describe("a board frame whose shader runtime animates and reports status every f
           () => (window as unknown as { __rect: { rect: number } }).__rect.rect,
         );
 
-      await page.waitForFunction(() => performance.now() > 1500);
+      await page.evaluate(() => {
+        const layer = document.querySelector<HTMLElement>(
+          "[data-agent-native-node-id]",
+        );
+        if (!layer) throw new Error("fixture layer missing");
+        return new Promise<void>((resolve) => {
+          // The bridge tracks overlays for one second from animationstart.
+          // Delay the pulse so measuring from page load would sample that work.
+          layer.addEventListener(
+            "animationstart",
+            () => window.setTimeout(resolve, 1500),
+            { once: true },
+          );
+          window.setTimeout(() => {
+            layer.style.animationName = "pulse";
+          }, 1375);
+        });
+      });
       const idleBefore = await rects();
+      expect(idleBefore).toBeGreaterThan(0);
       for (let i = 0; i < 30; i++) await frame();
       const idle = (await rects()) - idleBefore;
 

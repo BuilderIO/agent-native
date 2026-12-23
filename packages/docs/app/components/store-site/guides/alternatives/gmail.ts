@@ -3,9 +3,9 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const gmailAlternatives: AlternativesGuide = {
   slug: "gmail",
-  lead: "You probably don’t want a new email address. You want fewer messages in the way of the ones that matter. Agent-Native Mail is made for the Gmail account you already have, and gives you another inbox to read it in. **So is it worth reading the same mail somewhere else?**",
+  lead: "Gmail sorts promotions and social updates into tabs. **Would a quieter view of the same inbox suit you better?**",
   overview:
-    "Try Agent-Native Mail if you want a project to have its own tab in your inbox and don’t mind testing an early version. Gmail already has free tabs for promotions and social mail. Stay in Gmail if you check your mail on your phone or read it offline. We haven’t confirmed either in Agent-Native Mail.",
+    "**Keep Gmail if you read mail offline or on your phone.** We haven’t confirmed either option in Agent-Native Mail. The Priority Inbox mod offers a different view of your mail, shown below.",
   original: {
     intro:
       "Gmail is Google’s free mail, with spam filtering, labels and automatic sorting built in.",
@@ -13,8 +13,7 @@ export const gmailAlternatives: AlternativesGuide = {
       {
         src: "/store-preview/guides/gmail-alternatives/gmail-compose-by-google.webp",
         alt: "Google’s illustration of the Gmail compose window with a message being written",
-        caption:
-          "Writing a message in Gmail. This is Google’s own illustration, not a screenshot.",
+        caption: "Writing a message in Gmail.",
         source: "https://workspace.google.com/products/gmail/",
       },
     ],
@@ -27,34 +26,16 @@ export const gmailAlternatives: AlternativesGuide = {
         "**It works before you set anything up.** Your account, address and mail are in one place, on the web and your phone. An app that connects to Gmail still depends on it.",
       ],
       bad: [
-        "**Search can bury the message you want.** One person says a single keyword brings back hundreds of unrelated emails. Others still swear by it. Typing from: or has:attachment narrows things down.",
-        "**The AI gets on some people’s nerves.** One person is leaving because Gmail summarizes their mail. If that’s all that bothers you, try turning it off in settings first.",
+        "**A broad search can bury the message you want.** Try limiting it to one sender with from: or looking only for messages with files using has:attachment.",
+        "**You may not want its AI.** If that’s all that bothers you, try turning it off in settings first.",
         "**A full account stops your mail.** Gmail shares 15 GB with Drive and Photos. Fill it with holiday videos and you can’t send or receive email until you clear space or pay.",
       ],
       quotes: [
-        {
-          kind: "good",
-          text: "I love Gmail labels and use them all the time. Many of my email threads have multiple labels and the kb shortcuts work well",
-          source: "Bluesky, 2026",
-          url: "https://bsky.app/profile/justingarrison.com/post/3n2hvfz3pok2g",
-        },
         {
           kind: "bad",
           text: "A search for a keyword will return hundreds of unrelated emails.",
           source: "Hacker News, 2026",
           url: "https://news.ycombinator.com/item?id=50946923",
-        },
-        {
-          kind: "bad",
-          text: "I'm switching my email away from gmail because I hate that AI summarizes my emails for me.",
-          source: "Bluesky, 2026",
-          url: "https://bsky.app/profile/smocarski.bsky.social/post/3mj6cj4mc3k2t",
-        },
-        {
-          kind: "good",
-          text: "…Gmail search works as well as it always did for me (which is pretty great especially if you know how to use filter keywords).",
-          source: "Bluesky, 2026",
-          url: "https://bsky.app/profile/ivyabid.bsky.social/post/3mrrrzb4ops2l",
         },
       ],
       questions: [
@@ -84,7 +65,7 @@ export const gmailAlternatives: AlternativesGuide = {
   apps: {
     mail: {
       intro:
-        "Agent-Native Mail is a free inbox made for the Gmail account you already have. It’s an alpha, which means an early version.",
+        "We make Agent-Native Mail, a free inbox for your Gmail account. It’s still in alpha.",
       slides: [
         {
           src: "/store-preview/guides/gmail-alternatives/mail-priority-inbox.webp",
@@ -96,19 +77,18 @@ export const gmailAlternatives: AlternativesGuide = {
           src: "/store-preview/guides/gmail-alternatives/mail-unanswered-questions.webp",
           alt: "A reply in Agent-Native Mail with the Unanswered questions mod listing what the reply hasn’t covered",
           caption:
-            "The Unanswered questions mod in Agent-Native Mail points out what your reply missed.",
+            "In this published example, Agent-Native Mail’s Unanswered questions mod points out a question the reply missed.",
         },
       ],
       review: {
         intro:
-          "Agent-Native’s privacy policy says its Mail app connects to Gmail and can search and open your mail, send messages, change labels and archive conversations. There’s an older Mail app too, and the policy doesn’t say which one it means. We’ve only read about it and haven’t used it, so we can’t say how well it does any of that.",
+          "This page covers the newer Agent-Native Mail web app. It’s separate from the older open-source version.",
         good: [
           "**You keep your address and your mail.** It connects to Gmail, so there’s nothing to import and nobody needs a new address for you.",
-          "**Your Gmail filters still run.** They’re set up in Gmail, and Google uses them to sort new mail.",
-          "**You can disconnect it.** Remove its access in your Google Account and it can’t read your mail any more.",
+          "**Your Gmail filters should still run.** Google applies them to incoming mail. We haven’t tested them with Agent-Native Mail, so check yours after you connect.",
+          "**You can work from the keyboard.** Our listing says you can move through conversations with the keyboard and see the thread as you reply.",
         ],
         bad: [
-          "**We haven’t used it ourselves.** Test the jobs you do every day, such as snoozing or searching old mail, before you rely on it. Try it beside Gmail for a week.",
           "**Disconnecting doesn’t delete what it stored.** Its privacy policy says you have to get in touch to have that removed.",
         ],
         questions: [

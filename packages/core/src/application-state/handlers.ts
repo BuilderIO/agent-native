@@ -43,6 +43,15 @@ export type AppStateAnonymousOwnerResolver = (
   event: H3Event,
 ) => string | null | Promise<string | null>;
 
+export const APP_STATE_READ_FILTER_CONTEXT_KEY =
+  "agentNativeAppStateReadFilter";
+
+export type AppStateReadFilter = (
+  sessionId: string,
+  storageKey: string,
+  value: unknown,
+) => boolean | Promise<boolean>;
+
 async function getSessionId(event: H3Event): Promise<string> {
   const { getSession } = await import("../server/auth.js");
   const session = await getSession(event);
@@ -150,6 +159,14 @@ function requestScopedKey(key: string, event: H3Event): string {
     : key;
 }
 
+function stateReadFilter(
+  context: H3Event["context"] | undefined,
+): AppStateReadFilter | undefined {
+  return context?.[APP_STATE_READ_FILTER_CONTEXT_KEY] as
+    | AppStateReadFilter
+    | undefined;
+}
+
 export const getState = defineEventHandler(async (event: H3Event) => {
   const sessionId = await getSessionId(event);
   const key = requestScopedKey(
@@ -157,6 +174,9 @@ export const getState = defineEventHandler(async (event: H3Event) => {
     event,
   );
   const value = await appStateGet(sessionId, key);
+  const filter = stateReadFilter(event.context);
+  if (filter && value != null && !(await filter(sessionId, key, value)))
+    return null;
   return value ?? null;
 });
 
@@ -190,9 +210,13 @@ export const getStateMany = defineEventHandler(async (event: H3Event) => {
   }
 
   const entries = await appStateGetManyEntries(sessionId, keys);
-  const entriesByKey = new Map(
-    entries.map((entry) => [entry.key, entry.value]),
-  );
+  const filter = stateReadFilter(event.context);
+  const entriesByKey = new Map<string, unknown>();
+  for (const entry of entries) {
+    if (!filter || (await filter(sessionId, entry.key, entry.value))) {
+      entriesByKey.set(entry.key, entry.value);
+    }
+  }
   const values: Record<string, unknown> = {};
   requested.forEach((key, index) => {
     const storageKey = storageKeys[index];

@@ -31,9 +31,9 @@ export const additionalFeatures: Partial<Record<string, Tracker>> = {
     rows: [
       {
         feature: "Develop camera RAW",
-        status: "verified",
-        note: "PhotoCraft 0.24.6 developed all ten camera RAW files we tried in its command-line tool, including DNG, CR2, CR3, NEF and ARW. It had no color profile for one of the cameras, so try one of your own files first.",
-        url: "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/visual/camera-raw.md",
+        status: "partial",
+        note: "PhotoCraft’s web edition, which is the one Get installs, opened a Canon CR2 photo, brightened it and saved it as a PSD. Its RAW preview stayed blank, so we couldn’t see the change until we opened the photo in the editor. We tried one photo. The command-line tool in its Mac app developed all ten camera RAW files we tried, including DNG, CR2, CR3, NEF and ARW. It lacked a color profile for one of the cameras.",
+        url: "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/visual/camera-raw-web.md",
         originalUrl:
           "https://helpx.adobe.com/camera-raw/desktop/dng-and-file-formats/camera-raw-plug-supported-cameras.html",
       },
@@ -703,7 +703,7 @@ export const additionalFeatures: Partial<Record<string, Tracker>> = {
       {
         feature: "Video fills",
         status: "missing",
-        note: "Video fills won’t play in the Store edition. The standalone desktop app can play H.264 fills.",
+        note: "Video fills won’t play in the Agent-Native version. The standalone desktop app can play H.264 fills.",
         url: figcraft + "/docs/gaps.md?plain=1#L487-L491",
         originalUrl: "https://developers.figma.com/docs/plugins/api/Paint/",
       },
@@ -1165,7 +1165,7 @@ export const additionalFeatures: Partial<Record<string, Tracker>> = {
       {
         feature: "Voice dictation",
         status: "missing",
-        note: "The Store build leaves out the microphone control for dictation.",
+        note: "The Agent-Native version leaves out the microphone control for dictation.",
         url: "https://github.com/AlienTechSoftware/notecraft/blob/f3b267d4c2e13ea82058001ad140839b9d851b0e/crates/ui-egui/src/app.rs#L7685-L7690",
         originalUrl:
           "https://support.microsoft.com/en-us/onenote/dictate-your-notes-in-onenote",

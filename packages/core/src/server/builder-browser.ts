@@ -2281,8 +2281,6 @@ export interface RunBuilderAgentArgs {
   attachments?: BuilderAgentAttachment[];
   projectId?: string;
   branchName?: string;
-  userEmail?: string;
-  userId?: string;
 }
 
 export const BUILDER_AGENT_CONTEXT_MAX_CHARS = 32_000;
@@ -2542,6 +2540,11 @@ async function fetchBuilderApi(
 }
 
 class BuilderApiTimeoutError extends Error {}
+
+/** Whether a Builder API request was abandoned at its timeout, which a retry may outlast. */
+export function isBuilderApiTimeoutError(error: unknown): boolean {
+  return error instanceof BuilderApiTimeoutError;
+}
 
 async function readBuilderApiObject(
   response: Response,
@@ -3152,19 +3155,10 @@ export async function runBuilderAgent(
       "Builder project ID is not configured. Set DISPATCH_BUILDER_PROJECT_ID, BUILDER_BRANCH_PROJECT_ID, or BUILDER_PROJECT_ID.",
     );
   }
-  // The requesting user's email must win over any stored BUILDER_USER_ID.
-  // The connect flow always persists BUILDER_USER_ID, so preferring it here
-  // attributed every branch to whoever connected the credential — at org scope
-  // that is the admin, not the person who asked. Builder resolves userEmail
-  // against Space membership, so fall back to the credential's user id when
-  // there is no session email or the email is not a member.
-  const requestedEmail = args.userEmail?.trim() || undefined;
-  const fallbackUserId = args.userId || authorization.userId || undefined;
-  const builderUserEmail = requestedEmail;
-  const builderUserId = requestedEmail ? undefined : fallbackUserId;
-  if (!builderUserEmail && !builderUserId) {
-    throw new Error("userEmail or userId is required");
-  }
+  // Builder runs the agent as the credential's owner and answers 403 when the
+  // body names anyone else (userId/userEmail), so a member on the org's shared
+  // connection is recorded in `context`, which Builder stores with the branch
+  // and sends in webhooks but does not treat as an identity.
   const userPrompt = buildBuilderAgentUserPrompt(args.prompt, args.context);
   const attachments = normalizeBuilderAgentAttachments(args.attachments);
 
@@ -3172,74 +3166,46 @@ export async function runBuilderAgent(
   if (authorization.legacyPublicKey)
     url.searchParams.set("apiKey", authorization.legacyPublicKey);
 
-  const postRun = async (actor: { userEmail?: string; userId?: string }) => {
-    const body: Record<string, unknown> = {
-      userMessage: {
-        userPrompt,
-        ...(attachments ? { attachments } : {}),
+  const body: Record<string, unknown> = {
+    userMessage: {
+      userPrompt,
+      ...(attachments ? { attachments } : {}),
+    },
+    projectId,
+  };
+  if (args.branchName) body.branchName = args.branchName;
+  const requestedBy = getRequestUserEmail();
+  if (requestedBy) {
+    const orgId = getRequestOrgId();
+    body.context = { requestedBy, ...(orgId ? { orgId } : {}) };
+  }
+  const response = await fetchBuilderApi(
+    url,
+    {
+      method: "POST",
+      headers: {
+        Authorization: authorization.authorization,
+        "Content-Type": "application/json",
       },
-      projectId,
-    };
-    if (args.branchName) body.branchName = args.branchName;
-    if (actor.userEmail) body.userEmail = actor.userEmail;
-    if (actor.userId) body.userId = actor.userId;
-    const serializedBody = JSON.stringify(body);
-    const response = await fetchBuilderApi(
-      url,
-      {
-        method: "POST",
-        headers: {
-          Authorization: authorization.authorization,
-          "Content-Type": "application/json",
-        },
-        body: serializedBody,
-      },
-      "agent run",
-    );
-    const parsed = (await response.json().catch(() => ({}))) as Record<
+      body: JSON.stringify(body),
+    },
+    "agent run",
+  );
+  if (!response.ok) {
+    // coercion-ok: a non-JSON error body still throws below with Builder's status.
+    const failure = (await response.json().catch(() => ({}))) as Record<
       string,
       unknown
     >;
-    return { response, parsed };
-  };
-
-  let { response, parsed } = await postRun({
-    userEmail: builderUserEmail,
-    userId: builderUserId,
-  });
-
-  const unknownEmail = () =>
-    !response.ok &&
-    Boolean(builderUserEmail) &&
-    (response.status === 403 ||
-      response.status === 404 ||
-      /user not found/i.test(builderApiErrorMessage(parsed, "")));
-
-  let attemptedFallback = false;
-  if (unknownEmail() && fallbackUserId) {
-    attemptedFallback = true;
-    ({ response, parsed } = await postRun({ userId: fallbackUserId }));
-  }
-
-  if (!response.ok) {
-    const msg = builderApiErrorMessage(
-      parsed,
-      `Builder agent run failed (${response.status})`,
+    throw builderApiFailure(
+      response.status,
+      builderApiErrorMessage(
+        failure,
+        `Builder agent run failed (${response.status})`,
+      ),
     );
-    if (!attemptedFallback && unknownEmail() && /user not found/i.test(msg)) {
-      throw Object.assign(
-        new ActionContractError(
-          `Builder could not find ${builderUserEmail} as a member of this Builder space (${msg}).`,
-          {
-            errorCode: "builder_space_membership_required",
-            statusCode: 400,
-          },
-        ),
-        { builderStatus: response.status },
-      );
-    }
-    throw builderApiFailure(response.status, msg);
   }
+  const parsed = await readBuilderApiObject(response, "agent run");
 
   return {
     branchName: normalizeBuilderApiString(parsed.branchName, "branchName"),

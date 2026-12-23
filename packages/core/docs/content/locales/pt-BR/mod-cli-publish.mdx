@@ -95,7 +95,7 @@ npx an-mod@latest publish .agent-native/mods/clear-menu-label \
 
 Procure `planned` e confira se `digest` (a impressão digital dos arquivos) é igual ao de `validate`. Essa prévia não acessa o GitHub. Confira lá a visibilidade do repositório e sua permissão de push. Verifique se há dados privados nos três arquivos.
 
-Quando quiser compartilhar, repita o comando sem `--dry-run`. Ele envia uma nova branch imediatamente, sem pedir confirmação. Em um repositório público, qualquer pessoa pode ver a branch e o nome e e-mail do Git registrados no commit. Compartilhe a `url` retornada para que sua equipe possa [examinar e instalar exatamente esse commit](/docs/mod-cli-stack/#github). Publicar no GitHub não envia o mod para a loja.
+Quando quiser compartilhar, repita o comando sem `--dry-run`. Ele envia uma nova branch imediatamente, sem pedir confirmação. Em um repositório público, qualquer pessoa pode ver a branch e o nome e e-mail do Git registrados no commit. Compartilhe a `url` retornada para que sua equipe possa [examinar e instalar exatamente esse commit](/docs/mod-cli-stack/#github). Publicar no GitHub não envia o mod para Apps e mods.
 
 Para publicar atualizações, primeiro faça o merge da branch na branch padrão do repositório de destino. Mantenha os mesmos valores de `id` e `app` e aumente o número inteiro de `version`.
 

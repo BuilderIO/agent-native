@@ -12,6 +12,7 @@ import {
   isMigrationAuthorizedRuntime,
   withMigrationExecutionRuntime,
 } from "./migration-runtime.js";
+import { markServerRuntimeStarted } from "./server-runtime.js";
 
 // Core plugins must serialize boot-time DDL for each database. The same
 // database can be reached through multiple Vite module runners, so keep this
@@ -555,7 +556,11 @@ export function runMigrations(
       }
     }
   };
-  return async () => {
+  return async (nitroApp) => {
+    // Nitro passes its app only to a real server, and the release step passes
+    // null. This plugin can run before any other one calls getH3App(), and a
+    // deployed server must refuse a local database from its first open.
+    if (nitroApp) markServerRuntimeStarted();
     const owner = releaseOwned();
     if (owner === "serverless") {
       console.info(

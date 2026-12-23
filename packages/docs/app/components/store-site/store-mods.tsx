@@ -16,7 +16,7 @@ import { Link, useLocation, useSearchParams } from "react-router";
 
 import { useShellSettled } from "../../shell-ready";
 import { Popover, PopoverContent, PopoverTrigger } from "../ui/popover";
-import { withoutPublicSource } from "./store-comparison";
+import { notPlainlyOpenSource } from "./store-comparison";
 import { type AppGroupId, apps, supportsLargeCards } from "./store-content";
 import { listingCopy, listingText } from "./store-listing-copy";
 import { ModCloseUp } from "./store-mod-detail";
@@ -30,6 +30,7 @@ import {
   featuredMods,
   illustratedMods,
   modImage,
+  modVideo,
   modIcon,
   mods,
   modsForApp,
@@ -50,6 +51,7 @@ import {
   rowGrid,
   Shelf,
 } from "./store-tiles";
+import { StoreVideo } from "./store-video";
 
 const t3 = apps.find((app) => app.id === "t3");
 
@@ -91,6 +93,7 @@ function ModTile({ mod, theme }: { mod: Mod; theme: TileTheme }) {
       summary={copy.summary(mod.id)}
       action={t("store.viewMod")}
       image={image}
+      video={modVideo(mod)}
       {...("width" in mod ? { dimensions: mod } : {})}
       closeUp={detail && <ModCloseUp detail={detail} />}
       badge={<AppBadge app={mod.app} size={36} />}
@@ -148,6 +151,58 @@ function ModTileGrid({ tiles }: { tiles: { item: Mod; theme: TileTheme }[] }) {
   );
 }
 
+/** Keep the playback control outside the link that opens the mod. */
+export function ModPreviewLink({
+  mod,
+  to,
+  className,
+  label,
+  children,
+  thumbnails = true,
+}: {
+  mod: Mod;
+  to: string;
+  className: string;
+  label: string;
+  children: ReactNode;
+  thumbnails?: boolean | undefined;
+}) {
+  const id = "mod-" + mod.id;
+  if (!thumbnails || !modVideo(mod))
+    return (
+      <Link data-an-prefetch="viewport" id={id} to={to} className={className}>
+        {children}
+      </Link>
+    );
+  return (
+    <div id={id} className={`relative group ${className}`}>
+      <Link
+        data-an-prefetch="viewport"
+        to={to}
+        aria-label={label}
+        className="absolute inset-0 z-10 rounded-[inherit]"
+      />
+      {children}
+    </div>
+  );
+}
+
+export function ModPreview({
+  mod,
+  children,
+}: {
+  mod: Mod;
+  children: ReactNode;
+}) {
+  const clip = modVideo(mod);
+  const poster = modImage(mod);
+  return clip && poster ? (
+    <StoreVideo clip={clip} poster={poster} alt="" />
+  ) : (
+    children
+  );
+}
+
 export function ModRows({
   list,
   summaries,
@@ -165,23 +220,28 @@ export function ModRows({
   const copy = useModCopy();
   const appName = useAppName();
   const rows = list.map((mod) => (
-    <Link
-      data-an-prefetch="viewport"
+    <ModPreviewLink
+      mod={mod}
+      label={copy.name(mod.id)}
+      thumbnails={!!thumbnails}
       key={mod.id}
-      id={"mod-" + mod.id}
       to={modHref(path, mod)}
       className="flex min-w-0 scroll-mt-36 items-center gap-3 rounded-xl p-2.5 text-[var(--b-text-primary)] no-underline hover:bg-[var(--b-bg-raised)] hover:no-underline data-[highlighted=true]:bg-[var(--b-bg-raised)] data-[highlighted=true]:outline-2 data-[highlighted=true]:-outline-offset-2 data-[highlighted=true]:outline-[var(--b-text-primary)] data-[highlighted=true]:outline-solid"
     >
       {thumbnails && modImage(mod) ? (
-        <img
-          loading="lazy"
-          decoding="async"
-          width={160}
-          height={100}
-          className="w-[32%] max-w-40 shrink-0 rounded-lg object-contain"
-          src={modImage(mod)}
-          alt=""
-        />
+        <span className="block w-[32%] max-w-40 shrink-0 rounded-lg">
+          <ModPreview mod={mod}>
+            <img
+              loading="lazy"
+              decoding="async"
+              width={160}
+              height={100}
+              className="w-full rounded-lg object-contain"
+              src={modImage(mod)}
+              alt=""
+            />
+          </ModPreview>
+        </span>
       ) : (
         <img
           loading="lazy"
@@ -217,7 +277,7 @@ export function ModRows({
         aria-hidden
         className="shrink-0 rtl:rotate-180"
       />
-    </Link>
+    </ModPreviewLink>
   ));
   return scroll ? (
     <Rail compact>{rows}</Rail>
@@ -396,6 +456,7 @@ export function ModsBrowser({
   const settled = useShellSettled();
   const art = selected && modArtwork(selected);
   const preview = selected && modImage(selected);
+  const video = selected && modVideo(selected);
   const frame = art?.listing?.wide ?? (selected && modDetail(selected)) ?? art;
   function setAppId(id: string) {
     const next = new URLSearchParams(params);
@@ -426,7 +487,15 @@ export function ModsBrowser({
       </div>
       {selected && (
         <article className="grid gap-6 rounded-2xl border border-solid border-[var(--b-border-default)] p-5 md:grid-cols-2">
-          {art && frame ? (
+          {video && preview ? (
+            <div className="min-w-0 self-center rounded-xl">
+              <StoreVideo
+                clip={video}
+                poster={preview}
+                alt={copy.name(selected.id)}
+              />
+            </div>
+          ) : art && frame ? (
             <a
               href={frame.screenshot}
               className="grid min-w-0 cursor-zoom-in content-center gap-3 rounded-xl"
@@ -562,7 +631,7 @@ export function ModHost({ mod }: { mod: Mod }) {
           </h2>
           <p className="m-0 max-w-prose text-base leading-relaxed">
             {summary}{" "}
-            {product && !withoutPublicSource.has(host.id)
+            {product && !notPlainlyOpenSource.has(host.id)
               ? t("store.modDetail.alternativeInfo", {
                   app: host.name,
                   product,
@@ -650,16 +719,18 @@ export function ReviewMods({ appId }: { appId: string }) {
             id={"mod-" + mod.id}
             className="grid min-w-0 scroll-mt-32 items-center gap-4 sm:grid-cols-2 sm:gap-6"
           >
-            <div className="relative">
-              <img
-                loading="lazy"
-                decoding="async"
-                width={570}
-                height={400}
-                src={modImage(mod) ?? modIcon(mod)}
-                alt=""
-                className="aspect-[285/200] w-full rounded-[10px] border border-solid border-[var(--b-border-default)] object-cover object-left-top"
-              />
+            <div className="relative rounded-[10px]">
+              <ModPreview mod={mod}>
+                <img
+                  loading="lazy"
+                  decoding="async"
+                  width={570}
+                  height={400}
+                  src={modImage(mod) ?? modIcon(mod)}
+                  alt=""
+                  className={`aspect-[285/200] w-full rounded-[10px] border border-solid border-[var(--b-border-default)] ${modImage(mod) ? "object-cover object-left-top" : "object-contain p-[15%]"}`}
+                />
+              </ModPreview>
               <CornerBadge>
                 <AppBadge app={mod.app} size={36} />
               </CornerBadge>

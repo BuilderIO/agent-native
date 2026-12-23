@@ -24,6 +24,8 @@ const GRANT_SECRET = "content-clips-grant-secret-0123456789abcdef";
 
 const state = vi.hoisted(() => {
   vi.stubEnv("CLIPS_VIEWER_COPIES", "1");
+  vi.stubEnv("CLIPS_RENDER_EXISTING_TRIMS", "1");
+  vi.stubEnv("CLIPS_VIEWER_COPY_HOLD", "release-verified");
   vi.stubEnv("APP_URL", "https://clips.example.test");
   vi.stubEnv("A2A_SECRET", "content-clips-test-secret-0123456789abcdef");
   vi.stubEnv(
@@ -620,6 +622,30 @@ describe("Content doc readers play a Clip uploaded to the doc", () => {
     const old = await fetchMedia(videoRoute, before.body.playback.videoUrl);
     expect(old.status).toBe(409);
     expect(old.bytes).toBeNull();
+  });
+
+  it("checks an earlier owner-issued bearer grant as playback only", async () => {
+    vi.stubEnv("CLIPS_VIEWER_COPY_HOLD", undefined);
+    const before = await playback("rec-upload", await token({ sub: OWNER }));
+    expect(before.status).toBe(200);
+    const video = await fetchMedia(videoRoute, before.body.playback.videoUrl);
+    expect(video.status).toBe(200);
+    await updateRecording("rec-upload", {
+      edits_json: JSON.stringify({
+        trims: [{ startMs: 100, endMs: 350, excluded: true }],
+      }),
+    });
+    const old = await fetchMedia(videoRoute, before.body.playback.videoUrl);
+    expect(old.status).toBe(409);
+    expect(old.bytes).toBeNull();
+    const poster = await fetchMedia(
+      thumbnailRoute,
+      before.body.playback.posterUrl,
+    );
+    expect(poster.status).toBe(302);
+    expect(
+      (await playback("rec-upload", await token({ sub: OWNER }))).status,
+    ).toBe(409);
   });
 
   it("refuses a reader of a doc the Clip is not bound to", async () => {

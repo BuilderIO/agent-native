@@ -23,12 +23,12 @@ export const cursor: OriginalGuide = {
     {
       src: "/store-preview/guides/cursor/c-cur-changes.webp",
       alt: "Reviewing an agent’s changes in Cursor.",
-      caption: "Check each file an agent touched, then keep or undo it.",
+      caption: "Cursor lists the changed files below the Commit & Push button.",
       source: "https://cursor.com/blog/cursor-3",
     },
   ],
   plans:
-    "Cursor is free with limits. Plus costs $8, Premium $30, Super $100 and Ultra $200 a month. Cloud agents start at Premium. Models from other companies are billed separately. Checked December 2026.",
+    "Cursor has a free plan with limits. On new individual plans, cloud agents start at $30 a month with Premium. Third-party models in Cursor’s agent cost extra. Checked December 2026.",
   choices: [
     [
       "OpenCode",
@@ -42,7 +42,7 @@ export const cursor: OriginalGuide = {
       kind: "images",
       id: "agents",
       heading: "Agents",
-      body: "Cursor: Agents, chat and changes share one window. Zed: Agents on the left, with your code still open.",
+      body: "Cursor puts your agents, the chat and the changes in one window. Zed lists its agents on the left and keeps your code open beside the chat.",
       images: [
         {
           label: "Cursor",
@@ -70,17 +70,12 @@ export const cursor: OriginalGuide = {
       kind: "images",
       id: "reviewing-changes",
       heading: "Reviewing changes",
-      body: "Cursor: Every changed file in one list, with commit at the top. VS Code (OSS): Old and new code, side by side. Zed: Old and new code, side by side.",
+      body: "Cursor lists changes below the commit button. Zed stacks changes to the README and the TypeScript file in one scrolling view.",
       images: [
         {
           label: "Cursor",
           src: "/store-preview/guides/cursor/c-cur-changes.webp",
           alt: "Reviewing changes in Cursor.",
-        },
-        {
-          label: "VS Code (OSS)",
-          src: "/store-preview/guides/cursor/d-oss-git.webp",
-          alt: "Reviewing changes in VS Code (OSS).",
         },
         {
           label: "Zed",
@@ -99,17 +94,12 @@ export const cursor: OriginalGuide = {
       kind: "images",
       id: "writing-code",
       heading: "Writing code",
-      body: "Cursor: Very close to VS Code, with less around it. VS Code (OSS): Icons down the left, tabs on top. Zed: The icon rail is gone and the file tree sits on the right.",
+      body: "Cursor’s editor looks a lot like VS Code, with less around it. Zed puts the file tree on the right.",
       images: [
         {
           label: "Cursor",
           src: "/store-preview/guides/cursor/c-cur-editor.webp",
           alt: "A code file in Cursor.",
-        },
-        {
-          label: "VS Code (OSS)",
-          src: "/store-preview/guides/cursor/d-oss-main.webp",
-          alt: "A code file in VS Code (OSS).",
         },
         {
           label: "Zed",

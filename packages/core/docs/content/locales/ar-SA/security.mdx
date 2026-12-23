@@ -142,7 +142,7 @@ import { ssrfSafeFetch } from "@agent-native/core/extensions/url-safety";
 const res = await ssrfSafeFetch(userProvidedUrl, {}, { maxRedirects: 3 });
 ```
 
-يحظر `ssrfSafeFetch` الأهداف الخاصة/الداخلية، ويعيد التحقق من عنوان IP الذي تم حله في وقت الاتصال (إعادة ربط DNS)، ويعيد التحقق من صحة كل خطوة إعادة توجيه حتى لا يتمكن URL العام من إعادة التوجيه إلى الشبكة الخاصة. يتم توجيه وكيل iframe الملحق و`upload-image` ومستورد رمز التصميم من خلاله. لإجراء فحص ما قبل الرحلة فقط، استخدم `isBlockedExtensionUrlWithDns(url)` مع `redirect: "manual"`.
+يحظر `ssrfSafeFetch` الأهداف الخاصة/الداخلية، ويعيد التحقق من عنوان IP الذي تم حله في وقت الاتصال (إعادة ربط DNS)، ويعيد التحقق من صحة كل خطوة إعادة توجيه حتى لا يتمكن URL العام من إعادة التوجيه إلى الشبكة الخاصة. يستخدمها كل من `upload-image` ومستورد رموز التصميم. لإجراء فحص أولي فقط، استخدم `isBlockedExtensionUrlWithDns(url)` مع `redirect: "manual"`.
 
 ## نطاق البيانات {#data-scoping}
 

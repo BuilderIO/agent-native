@@ -102,7 +102,6 @@ Chaque modèle qui stocke le travail créé par l'utilisateur utilise ce modèle
 - **Formulaires** — définitions de formulaire
 - **Calendrier** — événements et liens de réservation
 - **Analytics** — dashboards, saved analyses, and tokenized session replays
-- **Extensions** – mini-applications en bac à sable (voir [Extensions](/docs/extensions#sharing))
 
 Chacun d'entre eux utilise le même assistant de schéma `ownableColumns()`, la même action `share-resource` et la même `<ShareButton>` UI. Passez d'un modèle à un autre et la boîte de dialogue de partage semble identique.
 
@@ -337,20 +336,20 @@ Après cela, les requêtes de liste/lecture passent par `accessFilter()` et écr
 
 ```ts
 registerShareableResource({
-  type: "extension",
-  resourceTable: schema.extensions,
-  sharesTable: schema.extensionShares,
+  type: "data_program",
+  resourceTable: schema.dataPrograms,
+  sharesTable: schema.dataProgramShares,
   // ...
   allowPublic: false, // Reject set-resource-visibility → "public"
   requireOrgMemberForUserShares: true, // Reject user grants to non-org emails
 });
 ```
 
-`allowPublic: false` empêche tout appelant (agent ou UI) de définir la visibilité de la ressource sur `public`. `requireOrgMemberForUserShares: true` rejette les autorisations d'utilisateurs individuels vers des adresses e-mail en dehors de l'organisation du propriétaire de la ressource. Les extensions définissent les deux : le HTML d'une extension s'exécute dans une iframe qui appelle actions et DB en tant que _viewer_, donc l'accès public serait un code arbitraire avec les informations d'identification du spectateur.
+Avec `allowPublic: false`, ni l’agent ni l’interface ne peuvent définir la visibilité de la ressource sur `public`. `requireOrgMemberForUserShares: true` empêche d’accorder un accès individuel à une adresse e-mail extérieure à l’organisation du propriétaire de la ressource. Les [programmes de données](/docs/data-programs) utilisent les deux options. Leur code s’exécute avec les identifiants de _la personne qui les consulte_. Un accès public permettrait donc à chacun de l’exécuter sous sa propre identité.
 
 <Callout id="doc-block-1ehh444" tone="risk">
 
-For resources that execute code or carry elevated trust (like extensions), set `allowPublic: false` and `requireOrgMemberForUserShares: true`. Otherwise a public share becomes arbitrary code running with the _viewer's_ credentials.
+Pour les ressources qui exécutent du code ou exigent un niveau de confiance élevé, comme les programmes de données, définissez `allowPublic: false` et `requireOrgMemberForUserShares: true`. Sinon, un partage public permet d’exécuter du code arbitraire avec les identifiants de _la personne qui le consulte_.
 
 </Callout>
 
@@ -364,7 +363,6 @@ Le partage s'appuie sur le modèle de portée des données plus large du framewo
 
 - [**Sécurité — Portée des données**](/docs/security#data-scoping) — le modèle de filtre d'accès et de propriété sur lequel repose le partage
 - [**Authentification**](/docs/authentication) — les sessions, les organisations et la manière dont l'identité alimente le contexte de la requête
-- [**Extensions**](/docs/extensions#sharing) — le partage dans la surface de mini-application en bac à sable
 - [**Création de modèles**](/docs/creating-templates) — l'intégration de `ownableColumns` au schéma d'un nouveau modèle
 
 ## Historique des chats partagés

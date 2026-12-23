@@ -980,6 +980,10 @@ const messages: ToolkitAgentChatTranslation = {
   "recovery.connectingBuilder": "Builder.io wird eingerichtet",
   "recovery.copyDebug": "Debug-Informationen kopieren",
   "recovery.copyFailed": "Kopieren fehlgeschlagen",
+  "recovery.leaseLost":
+    "Der Server konnte den Agentenlauf nicht mehr verfolgen. Der Lauf wurde gestoppt. Nicht gespeicherte Ausgaben fehlen möglicherweise.",
+  "recovery.leaseAttachmentUnavailable":
+    "Eine Datei aus der ursprünglichen Nachricht ist nicht verfügbar. Hänge sie an eine neue Nachricht an, um fortzufahren.",
   "recovery.continueUnavailable":
     "Dieser Lauf kann nicht mehr fortgesetzt werden. Sende eine Nachricht, um weiterzumachen.",
   "errorMessages.invalidAttachmentNamed":
@@ -1523,7 +1527,7 @@ const messages: ToolkitAgentChatTranslation = {
   "errorMessages.invalidAttachment":
     "Der Modellanbieter konnte diesen Anhang nicht lesen. Verwenden Sie für Bilder ein kleineres PNG, JPEG, GIF oder WebP; verwenden Sie für Dokumente ein unterstütztes Format oder fügen Sie den relevanten Text ein. Prüfen Sie bei einer URL, ob sie öffentlich zugänglich und noch gültig ist, und hängen Sie sie erneut an.",
   "errorMessages.noProviderConnected":
-    "Es ist kein LLM-Anbieter verbunden. Öffne Einstellungen > Agent > KI-Anbieter und verbinde dann Builder.io oder füge einen Anbieterschlüssel hinzu.",
+    "Es ist kein LLM-Anbieter verbunden. Öffne Einstellungen > Agent > Modell und verbinde dann Builder.io oder füge einen Anbieterschlüssel hinzu.",
   "errorMessages.openBuilderSpaceSettings":
     "Builder-Space-Einstellungen öffnen",
   "errorMessages.providerAuthentication":

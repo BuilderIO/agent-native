@@ -5,8 +5,10 @@ import {
   signA2AOrgMemberDelegationToken,
   signA2AToken,
 } from "../a2a/client.js";
+import { ActionContractError } from "../action.js";
 import { getAppConfig } from "../app-config/index.js";
 import { getDbExec, type DbExec } from "../db/client.js";
+import { isTransientDatabaseError } from "../db/errors.js";
 import { readDeployCredentialEnv } from "../server/credential-provider.js";
 import {
   isHostedWorkspaceRuntime,
@@ -16,7 +18,10 @@ import { isLoopbackHostname } from "../server/loopback.js";
 import { effectiveOrgMemberRole } from "../server/personal-provider-key-policy.js";
 import { getRequestContext } from "../server/request-context.js";
 import { workspaceUserGroupsIncludeUser } from "../workspace-connections/groups.js";
-import { isMissingOrganizationTableError } from "./membership.js";
+import {
+  isMembershipLookupOutage,
+  isMissingOrganizationTableError,
+} from "./membership.js";
 import {
   invalidateMemberOrgCaches,
   workspaceAccessCache,
@@ -25,8 +30,11 @@ import {
   describeFetchFailure,
   isWorkspaceAppAccessUnavailable,
   registryErrorDetail,
+  isWorkspaceAccessRecordFailure,
   workspaceAppAccessUnavailable,
+  workspaceAccessFailureDiagnostic,
   WORKSPACE_APP_ACCESS_UNAVAILABLE,
+  workspaceAppAccessFailure,
   type WorkspaceAppAccessCheck,
   type WorkspaceAppAccessOutcome,
   type WorkspaceAppAccessUnavailable,
@@ -94,8 +102,6 @@ function reportUnavailable(
   console.error("[workspace-app-access] unavailable", {
     reason: outcome.reason,
     upstreamStatus: outcome.upstreamStatus,
-    audience: outcome.audience,
-    detail: outcome.detail,
   });
   return outcome;
 }
@@ -528,7 +534,10 @@ async function resolveHostedWorkspaceAppAuth(
       },
     };
   } catch (error) {
-    console.error("[workspace-app-access] registry auth unavailable", error);
+    console.error("[workspace-app-access] registry auth unavailable", {
+      stage,
+      ...workspaceAccessFailureDiagnostic(error),
+    });
     return workspaceAppAccessUnavailable(stage, { audience });
   }
 }
@@ -623,6 +632,27 @@ function waitBeforeRegistryRetry(
   });
 }
 
+async function directoryFailure(
+  response: Response,
+  reason: "registry-http-error" | "claim-http-error",
+  audience: string,
+): Promise<WorkspaceAppAccessUnavailable> {
+  // coercion-ok: an unreadable reply only drops optional detail; preserve its status.
+  const body: unknown = await response.json().catch(() => null);
+  if (isWorkspaceAccessRecordFailure(response.status, body)) {
+    return workspaceAppAccessUnavailable("access-record-failed", {
+      upstreamStatus: 500,
+      audience,
+    });
+  }
+  const detail = registryErrorDetail(body);
+  return workspaceAppAccessUnavailable(reason, {
+    upstreamStatus: response.status,
+    audience,
+    ...(detail === undefined ? {} : { detail }),
+  });
+}
+
 async function fetchHostedWorkspaceAppRegistryOnce(
   auth: HostedWorkspaceAppAuth,
   signal: AbortSignal,
@@ -636,14 +666,11 @@ async function fetchHostedWorkspaceAppRegistryOnce(
       signal,
     });
     if (!response.ok) {
-      return workspaceAppAccessUnavailable("registry-http-error", {
-        upstreamStatus: response.status,
-        audience: auth.audience,
-        detail: registryErrorDetail(
-          // coercion-ok: an unreadable error body only drops the optional detail; the status is already on the outcome.
-          await response.json().catch(() => null),
-        ),
-      });
+      return await directoryFailure(
+        response,
+        "registry-http-error",
+        auth.audience,
+      );
     }
     const apps = workspaceAppsFromResponse(
       // coercion-ok: malformed registry JSON is an authorization failure.
@@ -656,7 +683,10 @@ async function fetchHostedWorkspaceAppRegistryOnce(
           audience: auth.audience,
         });
   } catch (error) {
-    console.error("[workspace-app-access] registry access check failed", error);
+    console.error(
+      "[workspace-app-access] registry access check failed",
+      workspaceAccessFailureDiagnostic(error),
+    );
     return registryFetchFailure(error, auth);
   }
 }
@@ -708,14 +738,11 @@ async function claimHostedWorkspaceApp(
     });
     if (signal.aborted) return timedOut();
     if (!claimResponse.ok) {
-      return workspaceAppAccessUnavailable("claim-http-error", {
-        upstreamStatus: claimResponse.status,
-        audience: auth.audience,
-        detail: registryErrorDetail(
-          // coercion-ok: an unreadable error body only drops the optional detail; the status is already on the outcome.
-          await claimResponse.json().catch(() => null),
-        ),
-      });
+      return await directoryFailure(
+        claimResponse,
+        "claim-http-error",
+        auth.audience,
+      );
     }
     const claim = (await claimResponse.json().catch(() => null)) as {
       allowed?: unknown;
@@ -739,14 +766,11 @@ async function claimHostedWorkspaceApp(
     });
     if (signal.aborted) return timedOut();
     if (!refreshedResponse.ok) {
-      return workspaceAppAccessUnavailable("registry-http-error", {
-        upstreamStatus: refreshedResponse.status,
-        audience: auth.audience,
-        detail: registryErrorDetail(
-          // coercion-ok: an unreadable error body only drops the optional detail; the status is already on the outcome.
-          await refreshedResponse.json().catch(() => null),
-        ),
-      });
+      return await directoryFailure(
+        refreshedResponse,
+        "registry-http-error",
+        auth.audience,
+      );
     }
     const refreshedApps = workspaceAppsFromResponse(
       // coercion-ok: malformed registry JSON is an authorization failure.
@@ -761,15 +785,27 @@ async function claimHostedWorkspaceApp(
     const refreshedApp = refreshedApps.find((app) => app.id === appId);
     return refreshedApp ? !workspaceAppIsDisabled(refreshedApp) : false;
   } catch (error) {
-    console.error("[workspace-app-access] registry access check failed", error);
+    console.error(
+      "[workspace-app-access] registry access check failed",
+      workspaceAccessFailureDiagnostic(error),
+    );
     return registryFetchFailure(error, auth);
   }
+}
+
+function localAccessFailure(error: unknown): WorkspaceAppAccessUnavailable {
+  return workspaceAppAccessUnavailable(
+    isMembershipLookupOutage(error) ||
+      isTransientDatabaseError(error, { source: "database" })
+      ? "local-access-lookup-failed"
+      : "access-record-failed",
+  );
 }
 
 async function localOrganizationAppEnabled(
   appId: string,
   orgId: string | null,
-): Promise<boolean | null> {
+): Promise<boolean | null | WorkspaceAppAccessUnavailable> {
   if (!orgId) return null;
   try {
     return await workspaceAccessCache<boolean | null>().getOrLoad(
@@ -794,13 +830,11 @@ async function localOrganizationAppEnabled(
       { cacheIf: (enabled) => enabled !== null },
     );
   } catch (error) {
-    if (!isMissingOrganizationTableError(error)) {
-      console.error(
-        "[workspace-app-access] local organization app state unavailable",
-        error,
-      );
-    }
-    return null;
+    console.error(
+      "[workspace-app-access] local organization app lookup failed",
+      workspaceAccessFailureDiagnostic(error),
+    );
+    return localAccessFailure(error);
   }
 }
 
@@ -960,6 +994,7 @@ export async function claimWorkspaceAppForOrganization(
   const orgId = context.orgId?.trim() || null;
   if (!normalizedAppId || !email || !orgId) return false;
 
+  let stage: "membership" | "claim" = "membership";
   try {
     const db = getDbExec();
     const member = await loadWorkspaceOrgMember(db, orgId, email);
@@ -967,22 +1002,27 @@ export async function claimWorkspaceAppForOrganization(
       return false;
     }
     const role = effectiveOrgMemberRole(member.role, orgId, email);
+    stage = "claim";
     return role
-      ? claimWorkspaceAppOrganization(db, normalizedAppId, orgId, {
+      ? await claimWorkspaceAppOrganization(db, normalizedAppId, orgId, {
           ...member,
           role,
         })
       : false;
   } catch (error) {
-    console.error("[workspace-app-access] organization claim failed", error);
-    return false;
+    console.error("[workspace-app-access] claim failed", {
+      stage,
+      ...workspaceAccessFailureDiagnostic(error),
+    });
+    const failure = workspaceAppAccessFailure(localAccessFailure(error).reason);
+    throw new ActionContractError(failure.message, failure);
   }
 }
 
 async function isDispatchWorkspaceAppAccessAllowed(
   context: WorkspaceAppAccessContext,
   email: string,
-): Promise<boolean> {
+): Promise<WorkspaceAppAccessCheck> {
   const orgId = context.orgId?.trim() || null;
   if (!orgId) return true;
 
@@ -993,13 +1033,17 @@ async function isDispatchWorkspaceAppAccessAllowed(
     );
   } catch (error) {
     if (
+      !isMembershipLookupOutage(error) &&
       isMissingOrganizationTableError(error) &&
       isStandaloneDispatchRuntime()
     ) {
       return true;
     }
-    console.error("[workspace-app-access] Dispatch access check failed", error);
-    return false;
+    console.error(
+      "[workspace-app-access] local Dispatch membership lookup failed",
+      workspaceAccessFailureDiagnostic(error),
+    );
+    return localAccessFailure(error);
   }
 }
 
@@ -1036,7 +1080,12 @@ export async function checkWorkspaceAppAccess(
       normalizedAppId,
       context.orgId?.trim() || null,
     );
-    if (locallyEnabled === false) return false;
+    if (
+      locallyEnabled === false ||
+      isWorkspaceAppAccessUnavailable(locallyEnabled)
+    ) {
+      return locallyEnabled;
+    }
   }
 
   const hostedAccess = await hostedWorkspaceAppAccess(
@@ -1059,6 +1108,16 @@ export async function checkWorkspaceAppAccessFromRows(
   appId: string,
   context: WorkspaceAppAccessContext,
 ): Promise<boolean> {
+  return (
+    (await checkWorkspaceAppAccessFromRowsOutcome(appId, context)) === true
+  );
+}
+
+/** The same read-only check, preserving a local lookup outage for retryable callers. */
+export async function checkWorkspaceAppAccessFromRowsOutcome(
+  appId: string,
+  context: WorkspaceAppAccessContext,
+): Promise<WorkspaceAppAccessCheck> {
   const normalizedAppId = appId.trim();
   const email = normalizedEmail(context.email);
   if (!normalizedAppId || !email) return false;
@@ -1070,7 +1129,7 @@ async function checkWorkspaceAppRowAccess(
   context: WorkspaceAppAccessContext,
   email: string,
   mayWrite: boolean,
-): Promise<boolean> {
+): Promise<WorkspaceAppAccessCheck> {
   // One line per denial naming the branch that denied, so the next person (or the
   // next session) reads the answer instead of adding a fourth hypothesis. 11/5: a
   // fresh account's first action on a configured app was denied and three different
@@ -1112,7 +1171,7 @@ async function checkWorkspaceAppRowAccess(
           return deny("no-row-after-registration", { row: false, org: true });
       } else {
         return role
-          ? claimWorkspaceAppOrganization(db, normalizedAppId, orgId, {
+          ? await claimWorkspaceAppOrganization(db, normalizedAppId, orgId, {
               ...member,
               role,
             })
@@ -1219,9 +1278,12 @@ async function checkWorkspaceAppRowAccess(
         typeof row.principal_id === "string" ? row.principal_id : "",
       )
       .filter(Boolean);
-    return workspaceUserGroupsIncludeUser(resourceOrgId, groupIds, email);
+    return await workspaceUserGroupsIncludeUser(resourceOrgId, groupIds, email);
   } catch (error) {
-    console.error("[workspace-app-access] access check failed", error);
-    return false;
+    console.error(
+      "[workspace-app-access] local access lookup failed",
+      workspaceAccessFailureDiagnostic(error),
+    );
+    return localAccessFailure(error);
   }
 }

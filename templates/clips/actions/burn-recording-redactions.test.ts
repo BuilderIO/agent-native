@@ -292,6 +292,19 @@ describe("burning redactions into a recording", () => {
     recording.storageMode = null;
   });
 
+  it("discards a render when the timeline becomes unreadable", async () => {
+    const before = recording.editsJson;
+    state.duringEncode = () => {
+      recording.editsJson = '{"trims":[null]}';
+    };
+    try {
+      await expect(run()).rejects.toThrow("Saved trims");
+      expect(state.updated).toHaveLength(0);
+      expect(state.deleted).toContain(state.uploadUrl);
+    } finally {
+      recording.editsJson = before;
+    }
+  });
   it.each(["encode", "upload"])(
     "refuses expiry during %s before replacing media",
     async (phase) => {

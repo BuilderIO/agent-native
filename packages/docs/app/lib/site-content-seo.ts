@@ -1,7 +1,11 @@
 import type { MetaDescriptor } from "react-router";
 
 import { sitePathForLocale } from "../components/docs-locale";
-import { agentNativeSocialImageUrl, withDefaultSocialImage } from "../seo";
+import {
+  socialImageTitle,
+  agentNativeSocialImageUrl,
+  withDefaultSocialImage,
+} from "../seo";
 
 export function siteContentMeta(
   title: string,
@@ -12,6 +16,7 @@ export function siteContentMeta(
   image?: string,
   /** The share title, when it differs from the <title> (an article's H1 vs its SEO title). */
   socialTitle = title,
+  englishTitle = socialTitle,
 ): MetaDescriptor[] {
   if (!path.startsWith("/") || path.startsWith("//") || /[?#\\]/.test(path)) {
     throw new Error(
@@ -34,7 +39,8 @@ export function siteContentMeta(
       { name: "twitter:title", content: socialTitle },
       { name: "twitter:description", content: description },
     ],
-    image ?? agentNativeSocialImageUrl(socialTitle),
+    image ??
+      agentNativeSocialImageUrl(socialImageTitle(socialTitle, englishTitle)),
   );
 }
 

@@ -1,7 +1,7 @@
 import { AgentNativeI18nProvider } from "@agent-native/core/client/i18n";
 import { renderToStaticMarkup } from "react-dom/server";
 import { MemoryRouter } from "react-router";
-import { afterEach, assert, expect, it } from "vitest";
+import { afterEach, assert, beforeEach, expect, it } from "vitest";
 
 import { docsI18nCatalog } from "../../i18n";
 import { guideScore } from "../../lib/alternatives-pages.server";
@@ -15,7 +15,7 @@ import { alternatives } from "./store-alternatives-data";
 import { StoreReview } from "./store-review";
 
 const siteUrl = "https://www.agent-native.com";
-const count = reviews.length;
+const published = [...reviews];
 
 /** Adds a review of an app that isn't in the Store, for one test. */
 function outsideReview(id: string, name: string, extra?: Partial<AppGuide>) {
@@ -52,8 +52,16 @@ function markdown(review: AppGuide) {
   )?.markdown;
 }
 
+// These tests start before MarkText and Zettlr have reviews, then add one.
+beforeEach(() => {
+  const others = published.filter(
+    ({ id }) => id !== "marktext" && id !== "zettlr",
+  );
+  reviews.splice(0, reviews.length, ...others);
+});
+
 afterEach(() => {
-  reviews.splice(count);
+  reviews.splice(0, reviews.length, ...published);
 });
 
 it("sends readers to the website of an app that isn't in the Store", () => {
@@ -80,6 +88,28 @@ it("sends readers to the website of an app that isn't in the Store", () => {
   );
   expect(markdown(review)).toContain(`[Visit MarkText](${site.href})`);
   expect(markdown(review)).not.toContain("/apps/store/marktext/");
+});
+
+it("gives the only app with pictures the full width", () => {
+  const app = reviewFor("stackedit");
+  assert.isDefined(app);
+  const section = (review: AppGuide) =>
+    render(review).split('id="interface"').at(1)?.split("</section>").at(0);
+  const alone = section({ ...app, slides: [] });
+  expect(alone?.match(/<figure/g)).toHaveLength(1);
+  expect(alone).not.toContain("md:grid-cols-2");
+  const both = section({
+    ...app,
+    slides: [
+      {
+        src: "/made-up.webp",
+        alt: "A made-up window",
+        caption: "A made-up caption.",
+      },
+    ],
+  });
+  expect(both?.match(/<figure/g)).toHaveLength(2);
+  expect(both).toContain("md:grid-cols-2");
 });
 
 it("lists an outside app among related guides once it has a review", () => {

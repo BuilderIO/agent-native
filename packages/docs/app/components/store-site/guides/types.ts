@@ -26,6 +26,8 @@ export type ImageStudy = {
   body: string;
   /** Say which model each product used when they differ. */
   models?: string;
+  /** Pictures come in twos to compare, so show two to a row. */
+  pairs?: boolean;
   images: GuideImage[];
   credit: Inline[];
 };
@@ -66,7 +68,6 @@ export type PerformanceText = {
   method: string;
   limits: string;
   evidence: string;
-  extraEvidence?: string;
   /** Short chart labels for long task names. */
   shortLabels?: Record<string, string>;
 };
@@ -78,6 +79,8 @@ export type OriginalGuide = {
   icon: string;
   window?: GuideWindow;
   slides: GuideSlide[];
+  /** Where to see the original on its own site instead of a gallery. */
+  interfaceLink?: { text: string; href: string };
   /** Nobody can run it any more, so its grades read "No longer available". */
   discontinued?: boolean;
   /** What the original costs and what its plan includes. */
@@ -163,8 +166,8 @@ export type AppGuide = {
   speed?: string;
   choice: string;
   reason: string;
-  /** The full app window. */
-  window: GuideWindow;
+  /** The full app window. Leave out when there’s no picture we may show. */
+  window?: GuideWindow;
   slides: GuideSlide[];
   /** `src` of the original’s close-up to show first. */
   originalLead?: string;

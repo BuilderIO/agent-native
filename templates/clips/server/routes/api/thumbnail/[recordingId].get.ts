@@ -428,6 +428,7 @@ async function loadRecording(
   if (!clipId) return { recording: gate, role, gateId } as const;
   const footageRows = await getDb()
     .select({
+      ownerEmail: schema.recordings.ownerEmail,
       editsJson: schema.recordings.editsJson,
       thumbnailUrl: schema.recordings.thumbnailUrl,
       animatedThumbnailUrl: schema.recordings.animatedThumbnailUrl,
@@ -443,7 +444,7 @@ async function loadRecording(
     return { error: "Not found", status: 404 } as const;
   }
   if (
-    viewerCuts(footage.editsJson) !== "original" ||
+    viewerCuts(footage.editsJson, footage.ownerEmail) !== "original" ||
     footage.trashedAt ||
     footage.failureCode === "taken_down"
   ) {
@@ -584,13 +585,14 @@ export default defineEventHandler(async (event: H3Event) => {
         );
       }
 
-      const copy = canViewWhileRedacting(loaded.role)
-        ? null
-        : await viewerCopyFor(
-            loaded.gateId,
-            recording.editsJson,
-            recording.ownerEmail,
-          );
+      const copy =
+        !granted && canViewWhileRedacting(loaded.role)
+          ? null
+          : await viewerCopyFor(
+              loaded.gateId,
+              recording.editsJson,
+              recording.ownerEmail,
+            );
       if (copy && (copy.state !== "ready" || loaded.gateId !== recordingId))
         return defaultSocialImageResponse();
       const sourceUrl =

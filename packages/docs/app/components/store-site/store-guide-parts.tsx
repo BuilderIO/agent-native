@@ -47,7 +47,10 @@ const sectionLabels = {
   scoring: "How we grade",
 };
 type SectionId = keyof typeof sectionLabels;
-type ListedApp = Pick<GradedProduct, "name" | "icon" | "overall" | "href">;
+type ListedApp = Pick<
+  GradedProduct,
+  "name" | "icon" | "overall" | "pending" | "href"
+>;
 
 /** The last of these places the reader has scrolled to. */
 function placeReached(ids: string[]) {
@@ -161,7 +164,7 @@ function AppsMenu({
         className="inset-auto m-0 max-h-[calc(100vh-8rem)] w-72 overflow-y-auto rounded-lg border border-border bg-popover p-1.5 text-sm text-popover-foreground shadow-xl"
       >
         <ul className="m-0 list-none p-0">
-          {apps.map(({ name, icon, overall, href }) => (
+          {apps.map(({ name, icon, overall, pending, href }) => (
             <li key={name}>
               <a
                 href={href}
@@ -171,7 +174,7 @@ function AppsMenu({
               >
                 {icon}
                 <span className="min-w-0 flex-1 truncate">{name}</span>
-                <Grade value={overall} />
+                <Grade value={overall} soFar={Boolean(pending)} />
               </a>
             </li>
           ))}

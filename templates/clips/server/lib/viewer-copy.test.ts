@@ -63,6 +63,8 @@ beforeAll(async () => {
 beforeEach(async () => {
   await getDbExec().execute("DELETE FROM clips_viewer_copies");
   vi.stubEnv("CLIPS_VIEWER_COPIES", "1");
+  vi.stubEnv("CLIPS_RENDER_EXISTING_TRIMS", "1");
+  vi.stubEnv("CLIPS_VIEWER_COPY_HOLD", "release-verified");
   mock.dispatch.mockReset().mockResolvedValue(undefined);
   mock.jobs.length = 0;
   mock.row.editsJson = raw;
@@ -79,6 +81,38 @@ afterAll(async () => {
 const read = (retry = false) =>
   resolveViewerCopy("demo", raw, retry, "owner@example.com");
 const work = () => runViewerCopy("demo", mock.row.ownerEmail);
+it.each([undefined, "", "0", "1", "release-verified "])(
+  "holds queued jobs with setting %s",
+  async (hold) => {
+    await read();
+    vi.stubEnv("CLIPS_VIEWER_COPY_HOLD", hold);
+    await work();
+    expect(mock.render).not.toHaveBeenCalled();
+    expect(mock.remove).not.toHaveBeenCalled();
+    expect(
+      (await getDbExec().execute("SELECT state FROM clips_viewer_copies")).rows,
+    ).toMatchObject([{ state: "queued" }]);
+  },
+);
+it("withholds even a completed copy when the release setting is removed", async () => {
+  await read();
+  await work();
+  expect(await read()).toMatchObject({ state: "ready", ...output });
+  vi.stubEnv("CLIPS_VIEWER_COPY_HOLD", undefined);
+  expect(await read()).toEqual({ state: "failed" });
+  expect(mock.remove).not.toHaveBeenCalled();
+});
+
+it("ignores an existing job for a different owner", async () => {
+  await read();
+  vi.stubEnv("CLIPS_VIEWER_COPIES", "selected@example.com");
+  vi.stubEnv("CLIPS_RENDER_EXISTING_TRIMS", "1");
+  await work();
+  expect(mock.render).not.toHaveBeenCalled();
+  expect(
+    (await getDbExec().execute("SELECT state FROM clips_viewer_copies")).rows,
+  ).toMatchObject([{ state: "queued" }]);
+});
 it("claims a single job and removes all viewer files on undo", async () => {
   await Promise.all([read(), read(), read()]);
   expect(mock.dispatch).toHaveBeenCalledTimes(1);

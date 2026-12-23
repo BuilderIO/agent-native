@@ -16,6 +16,7 @@ import {
   storeApps,
 } from "./store-content";
 import { storeDownloadHash } from "./store-destination";
+import { notPlainlyOpenSource } from "./store-license";
 import { listingCopy, listingText } from "./store-listing-copy";
 import {
   hasPublicModPage,
@@ -237,7 +238,12 @@ export function appsMarkdown() {
         return [
           `- [${app.name}](${page.path}) · ${page.description}`,
           ...alternativesForApp(app.id, "en-US").map((guide) =>
-            comparisonLink(guide),
+            comparisonLink(
+              guide,
+              notPlainlyOpenSource.has(app.id)
+                ? enUS.alternatives.linkTitle
+                : undefined,
+            ),
           ),
         ].join(" · ");
       }),
@@ -310,7 +316,16 @@ export function buildStorePages(storeFlag: string | undefined) {
         ...(related.length
           ? ["## " + enUS.guides.mods, "", ...related.map(modBullet), ""]
           : []),
-        ...relatedGuides.map((guide) => "- " + comparisonLink(guide)),
+        ...relatedGuides.map(
+          (guide) =>
+            "- " +
+            comparisonLink(
+              guide,
+              notPlainlyOpenSource.has(app.id)
+                ? enUS.alternatives.linkTitle
+                : undefined,
+            ),
+        ),
         ...(app.source ? [`- [${enUS.store.source}](${app.source})`] : []),
         `- [${isLinuxOnly(app.id) ? enUS.downloadPage.platforms.linux.primary : enUS.store.download}](/download/${storeDownloadHash({ type: "app", id: app.id })})`,
         `- [${enUS.store.all}](/apps/)`,

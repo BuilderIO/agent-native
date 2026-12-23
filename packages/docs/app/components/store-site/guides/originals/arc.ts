@@ -9,26 +9,25 @@ export const arc: OriginalGuide = {
     src: "/store-preview/guides/arc/arc-library.webp",
     width: 2568,
     height: 1824,
-    alt: "Arc, its Library panel, with Easels, Spaces and Boosts",
+    alt: "Arc’s Library with Downloads selected and Easels, Spaces and Boosts in the sidebar",
   },
   slides: [
     {
       src: "/store-preview/guides/arc/arc-library.webp",
-      alt: "Arc, its Library panel, with Easels, Spaces and Boosts",
-      caption:
-        "Arc, its Library panel, with Easels, Spaces and Boosts. Picture by The Browser Company",
+      alt: "Arc’s Library with Downloads selected and Easels, Spaces and Boosts in the sidebar",
+      caption: "Arc’s Library with Downloads selected.",
       source: "https://arc.net/",
       width: 2568,
       height: 1824,
     },
   ],
   plans:
-    "Arc was free. It stopped working on Mac and Windows on December 22, 2026 and can’t be downloaded any more.",
+    "Arc was free. The Browser Company says it stopped working on Mac and Windows on December 22, 2026.",
   choices: [
     [
       "Dia",
       "https://www.diabrowser.com/",
-      "for the easiest move, from the same maker",
+      "from Arc’s maker, for importing spaces and passwords",
     ],
   ],
   guideLink: "Best Arc alternatives",

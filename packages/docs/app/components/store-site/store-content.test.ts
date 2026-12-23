@@ -24,6 +24,8 @@ import {
   mods,
   modIcon,
   modImage,
+  modPicture,
+  pictureRevisions,
 } from "./store-mods-data";
 
 describe("Store categories", () => {
@@ -119,6 +121,7 @@ describe("Store categories", () => {
       "musescore",
       ...Object.keys(firstPartyNames),
       "storybook",
+      "jspaint",
     ]) {
       expect(storeApps.some((app) => app.id === id)).toBe(true);
       expect(storeApps.filter(eligibleApp).some((app) => app.id === id)).toBe(
@@ -154,7 +157,7 @@ describe("Store categories", () => {
   });
 });
 
-it.each(["zen", "openclaw"])(
+it.each(["zen", "openclaw", "calendar", "plannotator"])(
   "refreshes the cached %s preview when its image changes",
   (id) => {
     const app = storeApps.find((entry) => entry.id === id);
@@ -172,6 +175,19 @@ it.each(["zen", "openclaw"])(
     );
   },
 );
+
+it.each(["calendar", "plannotator"])("shows one picture for %s", (id) => {
+  const app = storeApps.find((entry) => entry.id === id);
+  if (!app) throw new Error(`Missing ${id} listing`);
+  expect(appScreenshots(app)).toHaveLength(1);
+});
+
+it("keeps Meeting Briefs available with its icon and no screenshot", () => {
+  const mod = mods.find((entry) => entry.id === "calendar-meeting-briefs");
+  if (!mod) throw new Error("Missing Meeting Briefs listing");
+  expect(modImage(mod)).toBeUndefined();
+  expect(modIcon(mod)).toContain("calendar-meeting-briefs.svg");
+});
 
 it("ships every advertised screenshot and unique mod destination", () => {
   const images = storeApps.flatMap((app) =>
@@ -217,3 +233,20 @@ it("keeps download selections routable and rejects retired offers", () => {
     expect(readStoreDestination("#store=mod/" + id)).toBeUndefined();
   }
 });
+
+it.each(Object.keys(pictureRevisions))(
+  "refreshes the cached %s picture when its file changes",
+  (name) => {
+    const file = new URL(
+      `../../../public/store-preview/mods/${name}.webp`,
+      import.meta.url,
+    );
+    const revision = createHash("sha256")
+      .update(readFileSync(file))
+      .digest("hex")
+      .slice(0, 10);
+    expect(modPicture(name)).toBe(
+      `/store-preview/mods/${name}.webp?v=${revision}`,
+    );
+  },
+);

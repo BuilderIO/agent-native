@@ -46,6 +46,8 @@ Nitro 负责构建服务端。每个平台都有对应的预设，用来指定 N
 
 为 `BETTER_AUTH_SECRET` 设置一个固定值，用于给会话签名。用 `openssl rand -hex 32` 生成一次，然后保存到平台的密钥设置中。部署在托管平台上的工作区还需要 `A2A_SECRET`，以便为应用间的请求签名并将任务交给后台进程。请参阅[环境变量参考](/docs/deployment-environment-variables)。
 
+新应用的 `agent-native.json` 中，`diagnostics.failOnBuild` 默认为 `"hosted"`。在 Netlify、Vercel、Render 和 Koyeb 上，如果缺少必填设置、使用了本地数据库或启用了 `AUTH_DISABLED`，生产构建就会停止。在本地或其他平台上构建时，只会显示警告。设为 `false` 可在所有环境中仅显示警告，设为 `true` 则会在发现任何问题时停止构建。
+
 ### 运行迁移 {#run-migrations}
 
 首次访问前和每次升级后，请在独立应用目录中针对生产数据库运行 `pnpm migrate:production`。该命令会创建和更新数据表。按照托管平台的指南将这一步加入发布流程。

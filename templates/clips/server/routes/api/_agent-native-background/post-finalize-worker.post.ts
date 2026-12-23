@@ -435,7 +435,8 @@ export default defineEventHandler(async (event: H3Event) => {
       if (kind === "brain-export") {
         const result = await exportToBrain.run({
           recordingId,
-          retryAttempt,
+          // First deliveries are automatic too, even without a retry counter.
+          retryAttempt: retryAttempt ?? 1,
         });
         return { ok: true, kind, result };
       }

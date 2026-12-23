@@ -444,7 +444,7 @@ Standardmäßig sieht jeder verbundene Agent einen kleinen, kuratierten Katalog 
 - **Integrierte App-übergreifende Tools** – `list_apps`, `open_app`, `ask_app`, `create_embed_session`.
 - **`tool-search`** ist für die Erkennung immer vorhanden. Eine gefundene Action muss weiterhin im Connector-Katalog stehen, von der Richtlinie für authentifizierte Lesezugriffe erfasst oder über das explizite Opt-in für den vollständigen Katalog aktiviert sein, bevor `tools/call` sie ausführen kann.
 
-Tools außerhalb der Liste – zum Beispiel `db-exec`, `seed-*`, die Erweiterungssuite, Browser-Sitzungstools und Kontext-Röntgentools – werden nicht angekündigt und Aufrufe an sie werden mit „Unbekanntes Tool“ abgelehnt, es sei denn, der Aufrufer hat sich für den vollständigen Katalog entschieden. Dies hält das Kontextfenster jedes verbundenen Agenten klein und entfernt Fußfeuerwaffen, die nur für die lokale Entwicklung mit einem Mandanten sicher sind.
+Tools außerhalb der Liste wie `db-exec`, `seed-*`, Browser-Sitzungstools und Context X-Ray-Tools werden nicht angekündigt. Aufrufe werden mit "Unknown tool" abgelehnt. Weder der vollständige Katalog noch `connectorCatalog` gibt sie frei. So bleibt das Kontextfenster jedes verbundenen Agenten klein und riskante Tools bleiben der lokalen Entwicklung mit einem einzigen Mandanten vorbehalten.
 
 `tool-search` funktioniert auf zwei Arten: Aufruf mit **keiner Abfrage** für das vollständige Menü der Tool-Namen plus einzeilige Beschreibungen (günstig, keine Schemata) oder mit einer Abfrage für sortierte Treffer mit Parameterzusammenfassungen. Es hilft kompakten Clients, Funktionen zu entdecken; verwenden Sie `ask_app` für Aufgaben, die das umfassendere Schlussfolgern des App-Agenten oder einen Schreibvorgang benötigen.
 
@@ -478,7 +478,7 @@ Die Richtlinie ist authentifiziert, nicht anonym. Die MCP-OAuth-/Connect-Identit
 
 Core-`db-schema` und `db-query` werden nicht automatisch als externe Lesezugriffe veröffentlicht. Sie bleiben für den internen App-Agenten über den normalen, abgegrenzten SQL-Pfad verfügbar, aber ein breiter Schema-/SQL-Zugriff ist zu mächtig, um ihn allein aus Read-only-Metadaten abzuleiten. Benötigt eine App direkte externe Abfragen, muss sie eine eigene GET-Action mit Zugriffsprüfungen und festen Grenzen oder eine explizite Tabellen-/Spalten-Allowlist mit Zeilen-, Byte-, Zeit- und Audit-Limits bereitstellen. `db-exec` und `db-patch` bleiben außerhalb der automatischen Oberfläche.
 
-Dies ist ein harter, namensbasierter Ausschluss und keine bloße Auslassung in den Metadaten: generische Datenbank-, Seed-, Browser-Sitzungs-, Erweiterungs- und Kontext-Röntgen-Tools werden niemals automatisch freigegeben, selbst wenn eine zukünftige Änderung eines davon versehentlich mit dem vollständigen Satz an Flags für authentifizierte Lesezugriffe versieht — sie benötigen immer einen expliziten `connectorCatalog`-Eintrag.
+Der Ausschluss erfolgt strikt nach Namen. Allgemeine Tools für Datenbanken, Testdaten, Browsersitzungen und Context X-Ray werden selbst dann nicht automatisch freigegeben, wenn sie später versehentlich alle Flags für authentifizierte Lesezugriffe erhalten. Auch ein Eintrag in `connectorCatalog` gibt sie nicht frei.
 
 Eine App, die `resolveExecutionContext` bereitstellt, ersetzt diese standardmäßige Identitätsprüfung ausdrücklich. Ihr Resolver muss nicht verifizierte Aufrufer, Gäste, externe Mitglieder und nicht verknüpfte Workspaces eigenständig ablehnen, bevor er einen Principal zurückgibt.
 
@@ -570,7 +570,7 @@ Externe Agenten erhalten die echten Erstellungs-/Aktualisierungswerkzeuge der Ap
 
 `embedApp()` startet vom `link`-Ziel der Aktion, erstellt eine kurzlebige Einbettungssitzung und startet die signierte App-Route. Das Claude-Web verwendet einen Single-Frame-Transplantationspfad. ChatGPT erhält einen kontrollierten Routen-Iframe mit `window.openai`-Host-ZxQ24QXZs. Alle Pfade rendern die normale React-Route. Direkt hydrierte Routen rufen `ui/update-model-context`, `ui/message`, `ui/open-link` und `ui/request-display-mode` über die Host-Brücke auf; Der ChatGPT-Pfad leitet dieselben Anforderungen über `agentNative.mcpHost.*` postMessage weiter. `embedApp({ height })` ist standardmäßig `560px` und wird auf `320-900px` geklemmt.
 
-Siehe [MCP Apps](/docs/mcp-apps) für die vollständigen Bridge-Details – Transplant vs. Controlled-Frame, Einbettungsmodi, die `ui/*`- und PostMessage-Tabellen, `embedStartUrl`-, CSP-Regeln, Einbettung der Erweiterung `srcDoc`, Höhenklemmung und den vollständigen Host-Bridge-Client API.
+[MCP Apps](/docs/mcp-apps) beschreibt die Bridge im Detail, einschließlich transplant und controlled-frame, Einbettungsmodi, der Tabellen für `ui/*` und postMessage, `embedStartUrl`, der CSP-Regeln, der Höhenbegrenzung und der gesamten Client-API der Host-Bridge.
 
 ### Generische Cross-App-Verben {#cross-app}
 
