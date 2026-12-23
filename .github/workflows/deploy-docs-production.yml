@@ -58,6 +58,7 @@ jobs:
       contents: read
     outputs:
       current: ${{ steps.freshness.outputs.current }}
+      snapshot: ${{ steps.freshness.outputs.snapshot }}
     steps:
       - name: Verify docs source is current before production side effects
         id: freshness
@@ -78,7 +79,14 @@ jobs:
               repo: context.repo.repo,
               ref: "heads/main",
             })).data.object.sha.toLowerCase();
+            // A backed-up push can spend longer waiting for a runner than
+            // building. Take one current snapshot when its turn arrives.
+            // Never retarget a manual dispatch or a rerun.
+            const catchUp = context.eventName === "push" &&
+              process.env.GITHUB_RUN_ATTEMPT === "1" &&
+              Date.now() - Date.parse(context.payload.head_commit?.timestamp) >= 20 * 60_000;
             if (sourceRef === mainSha) {
+              if (catchUp) core.setOutput("snapshot", mainSha);
               core.setOutput("current", "true");
               return;
             }
@@ -195,6 +203,19 @@ jobs:
             const newerDocsChange = files.some((file) =>
               [file.filename, file.previous_filename].some(matchesDocsPath),
             );
+            // The caller and local reusable workflow run at the triggering
+            // commit. Never run old deployment code against changed controls.
+            const changedControls = files.some((file) =>
+              [file.filename, file.previous_filename].some((path) =>
+                matchesDocsPath(path) && (path.startsWith(".github/") || path.startsWith("scripts/") || path === ".nvmrc"),
+              ),
+            );
+            if (catchUp && !changedControls && /^[0-9a-f]{40}$/.test(mainSha)) {
+              core.notice(`Queued docs push ${sourceRef} caught up to ${mainSha}.`);
+              core.setOutput("snapshot", mainSha);
+              core.setOutput("current", "true");
+              return;
+            }
             if (newerDocsChange) {
               const message = `Docs source ${sourceRef} is stale: main contains newer docs deployment inputs.`;
               if (context.eventName === "workflow_dispatch") {
@@ -223,7 +244,7 @@ jobs:
       target: production
       site: fw
       caller: docs
-      source_ref: ${{ inputs.source_ref || github.sha }}
+      source_ref: ${{ needs.docs-source-freshness.outputs.snapshot || inputs.source_ref || github.sha }}
       build_context: production
       deploy: true
       deploy_mode: production
@@ -273,11 +294,25 @@ jobs:
         with:
           node-version-file: .nvmrc
 
+      # Compare the pinned snapshot with production, as the publisher does
+      # before migration and upload. A later push keeps its own queue entry.
+      - name: Identify the production site for a delayed push
+        if: needs.docs-source-freshness.outputs.snapshot != ''
+        id: catch_up
+        run: |
+          node >> "$GITHUB_OUTPUT" <<'NODE'
+          const id = require("./scripts/netlify-production-sites.json").fw?.siteId;
+          if (!/^[a-f0-9-]{36}$/i.test(id)) throw Error("Missing docs site ID");
+          console.log("site_id=" + id);
+          NODE
+
       - name: Verify docs source is current after waiting for production site
         id: docs_post_queue_freshness
         uses: ./.docs-freshness-action/.github/actions/docs-source-freshness
         with:
-          source-ref: ${{ inputs.source_ref || github.sha }}
+          source-ref: ${{ needs.docs-source-freshness.outputs.snapshot || inputs.source_ref || github.sha }}
+          live-site-id: ${{ steps.catch_up.outputs.site_id }}
+          netlify-auth-token: ${{ steps.catch_up.outputs.site_id && secrets.NETLIFY_AUTH_TOKEN || '' }}
 
       - name: Disable the docs site's Git-connected Netlify builds
         id: pause
@@ -457,7 +492,9 @@ jobs:
     needs: [pause-netlify-builds, deploy]
     # A queued source rejected before the pause has nothing to restore or hand off.
     # A failed pause may have changed Netlify, so it still needs cleanup.
-    if: ${{ always() && !cancelled() && needs.pause-netlify-builds.result != 'skipped' }}
+    if: >-
+      ${{ always() && !cancelled() && needs.pause-netlify-builds.result != 'skipped' &&
+      (needs.pause-netlify-builds.result == 'failure' || needs.pause-netlify-builds.outputs.freshness_current == 'true') }}
     runs-on: ubuntu-latest
     concurrency:
       group: agent-native-production-site-fw
@@ -574,7 +611,8 @@ jobs:
     # production starts failing or publishes again, not once per merge.
     if: >-
       ${{ !cancelled() && github.event_name == 'push' &&
-      (needs.docs-source-freshness.result == 'failure' || needs.pause-netlify-builds.result != 'skipped') }}
+      (needs.docs-source-freshness.result == 'failure' || needs.pause-netlify-builds.result == 'failure' ||
+      needs.pause-netlify-builds.outputs.freshness_current == 'true') }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -645,7 +683,7 @@ jobs:
               }
             }
 
-            const commit = context.sha.slice(0, 10);
+            const commit = (needs["docs-source-freshness"].outputs?.snapshot || context.sha).slice(0, 10);
             const runUrl = `${context.serverUrl}/${owner}/${repo}/actions/runs/${context.runId}`;
             if (!published && previous !== "failed") {
               core.setOutput(

@@ -3503,6 +3503,7 @@ const enUS = {
   nav: {
     mods: "Mods",
     cli: "CLI",
+    customFrontend: "Custom frontend",
     legacyApps: "Legacy apps",
     headlessApps: "Headless apps",
     modStart: "Quickstart",
