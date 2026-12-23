@@ -363,16 +363,29 @@ describe("present-design-variants", () => {
         ],
       }),
     );
-    expect(
-      guidedQuestionsPayload<{ submitContext?: string }>().submitContext,
-    ).toContain("Pick a calmer mobile direction");
-
+    const skipPayload = guidedQuestionsPayload<{
+      submitContext?: string;
+      skipMessage?: string;
+    }>();
+    expect(skipPayload.submitContext).toContain(
+      "Pick a calmer mobile direction",
+    );
+    expect(skipPayload.submitContext).not.toContain(
+      "Expand the kept direction",
+    );
+    expect(skipPayload.skipMessage).toBe("None of these directions are right.");
     const guidedQuestions = guidedQuestionsPayload<{
       submitMessage: string;
       questions: Array<{
         options: Array<{ label: string; value: string }>;
       }>;
     }>();
+    expect(guidedQuestions.questions[0]?.options[0]?.value).toContain(
+      "Expand the kept direction into that, not into a generic version of it.",
+    );
+    expect(guidedQuestions.submitMessage).not.toContain(
+      "Expand the kept direction",
+    );
     expect(guidedQuestions.submitMessage).toContain("selected screen");
     expect(guidedQuestions.submitMessage).toContain("same screen");
     expect(guidedQuestions.submitMessage).toContain(

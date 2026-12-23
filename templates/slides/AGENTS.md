@@ -49,7 +49,7 @@ For framework questions, use local docs: `pnpm action docs-search --query "<topi
 - To undo your change, write back only the slides you changed from the newest `list-deck-versions` snapshot before it; `restore-deck-version` rolls back the whole deck.
 - Slide HTML layout, card, no-SVG, and freeform-id rules: `slide-editing`.
 - Import attachments only on request or via Import. `sourceImport` records provenance; structural edits clear it. Read preloaded new-deck attachments before deciding whether to import.
-- Provider API actions are shortcuts, not limits. For exact Drive API needs use `provider-api-catalog` / `-docs` / `-request` with the user's Google Docs OAuth. Preserve imported PPTX timing metadata.
+- Provider API actions are shortcuts, not limits. For exact provider API needs use `provider-api-catalog` / `-docs` / `-request` with the appropriate provider connection. Preserve imported PPTX timing metadata.
 - For data requests, follow `analytics-data-for-decks` and delegate via Analytics/A2A; never query SQL or providers directly. Without a reference deck or design system, read `get-workspace-defaults` before generation; use `creative-context` for source order and context submission.
 
 ## Application State

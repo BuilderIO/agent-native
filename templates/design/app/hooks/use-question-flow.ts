@@ -14,6 +14,7 @@ import { sendToDesignAgentChat } from "@/lib/agent-chat";
 import { formatComposerContext } from "@/lib/composer-context";
 import {
   AFTER_VARIANT_PICK,
+  GENERATED_SCREEN_SNAPSHOT_BEFORE_REPAIR_DIRECTIVE,
   designCanvasIntentDirectives,
   designTaskDirectives,
   variantContentDirective,
@@ -161,11 +162,15 @@ export function useQuestionFlow(
 
   const [isContinuing, setIsContinuing] = useState(false);
   const sendContinuation = useCallback(
-    async (message: string, context?: string) => {
+    async (
+      message: string,
+      context?: string,
+      { requireBrief = true }: { requireBrief?: boolean } = {},
+    ) => {
       const selection = getModelSelection?.() ?? {};
       const { model, engine, effort } = selection;
       const brief = getGenerationBrief?.() ?? null;
-      if (getGenerationBrief && !brief) {
+      if (requireBrief && getGenerationBrief && !brief) {
         flow.clear();
         return;
       }
@@ -184,6 +189,7 @@ export function useQuestionFlow(
               brief?.designOptions,
               brief?.images?.length,
             ),
+            GENERATED_SCREEN_SNAPSHOT_BEFORE_REPAIR_DIRECTIVE,
             designCanvasIntentDirectives(brief?.prompt).join("\n"),
             context,
             DESIGN_MUTATION_REQUIRED_DIRECTIVE,
@@ -251,13 +257,37 @@ export function useQuestionFlow(
 
   const handleSkip = useCallback(() => {
     if (flow.isSubmissionBlocked) return;
+    const customSkipMessage = flow.payload?.skipMessage?.trim();
+    if (customSkipMessage) {
+      // The payload's submitContext carries the original brief, so this works
+      // after the pending-generation brief is gone.
+      void sendContinuation(
+        customSkipMessage,
+        [
+          existingDesignContext,
+          flow.payload?.submitContext,
+          "The user rejected every direction in the current variant set. Call present-design-variants again for the same original request with another, distinct set of 2-5 directions. Do not pick, keep, or expand any previous direction, and do not delete the earlier screens.",
+        ]
+          .filter(Boolean)
+          .join("\n\n"),
+        { requireBrief: false },
+      );
+      return;
+    }
     void sendContinuation(
       t("agentChat.guided.skipMessage"), // i18n-key-ignore shared framework catalog
       designId
         ? `${existingDesignContext} The user skipped the pre-generation questions for design ${designId}. Proceed with reasonable defaults. Generate one polished first direction unless the original prompt explicitly requested options.`
         : "The user skipped the pre-generation questions. Proceed with reasonable defaults. Generate one polished first direction unless the original prompt explicitly requested options.",
     );
-  }, [designId, flow.isSubmissionBlocked, sendContinuation, t]);
+  }, [
+    designId,
+    existingDesignContext,
+    flow.isSubmissionBlocked,
+    flow.payload,
+    sendContinuation,
+    t,
+  ]);
 
   return {
     ...flow,

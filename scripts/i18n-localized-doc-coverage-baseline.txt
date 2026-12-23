@@ -16,7 +16,6 @@ ar-SA|actions-package-why
 ar-SA|agent-native-config
 ar-SA|agentkit
 ar-SA|automation-connectors
-ar-SA|desktop
 ar-SA|docs-components
 ar-SA|drafts/clips-experimental-features
 ar-SA|durable-background-runs
@@ -27,7 +26,6 @@ ar-SA|http-api
 ar-SA|integrations
 ar-SA|messaging-internals
 ar-SA|messaging-recipes
-ar-SA|mods
 ar-SA|template-analytics-connectors
 ar-SA|template-analytics-dashboards
 ar-SA|template-analytics-developers
@@ -83,7 +81,6 @@ de-DE|actions-package-why
 de-DE|agent-native-config
 de-DE|agentkit
 de-DE|automation-connectors
-de-DE|desktop
 de-DE|docs-components
 de-DE|drafts/clips-experimental-features
 de-DE|durable-background-runs
@@ -94,7 +91,6 @@ de-DE|http-api
 de-DE|integrations
 de-DE|messaging-internals
 de-DE|messaging-recipes
-de-DE|mods
 de-DE|template-analytics-connectors
 de-DE|template-analytics-dashboards
 de-DE|template-analytics-developers
@@ -150,7 +146,6 @@ es-ES|actions-package-why
 es-ES|agent-native-config
 es-ES|agentkit
 es-ES|automation-connectors
-es-ES|desktop
 es-ES|docs-components
 es-ES|drafts/clips-experimental-features
 es-ES|durable-background-runs
@@ -161,7 +156,6 @@ es-ES|http-api
 es-ES|integrations
 es-ES|messaging-internals
 es-ES|messaging-recipes
-es-ES|mods
 es-ES|template-analytics-connectors
 es-ES|template-analytics-dashboards
 es-ES|template-analytics-developers
@@ -217,7 +211,6 @@ fr-FR|actions-package-why
 fr-FR|agent-native-config
 fr-FR|agentkit
 fr-FR|automation-connectors
-fr-FR|desktop
 fr-FR|docs-components
 fr-FR|drafts/clips-experimental-features
 fr-FR|durable-background-runs
@@ -228,7 +221,6 @@ fr-FR|http-api
 fr-FR|integrations
 fr-FR|messaging-internals
 fr-FR|messaging-recipes
-fr-FR|mods
 fr-FR|template-analytics-connectors
 fr-FR|template-analytics-dashboards
 fr-FR|template-analytics-developers
@@ -284,7 +276,6 @@ hi-IN|actions-package-why
 hi-IN|agent-native-config
 hi-IN|agentkit
 hi-IN|automation-connectors
-hi-IN|desktop
 hi-IN|docs-components
 hi-IN|drafts/clips-experimental-features
 hi-IN|durable-background-runs
@@ -295,7 +286,6 @@ hi-IN|http-api
 hi-IN|integrations
 hi-IN|messaging-internals
 hi-IN|messaging-recipes
-hi-IN|mods
 hi-IN|template-analytics-connectors
 hi-IN|template-analytics-dashboards
 hi-IN|template-analytics-developers
@@ -351,7 +341,6 @@ ja-JP|actions-package-why
 ja-JP|agent-native-config
 ja-JP|agentkit
 ja-JP|automation-connectors
-ja-JP|desktop
 ja-JP|docs-components
 ja-JP|drafts/clips-experimental-features
 ja-JP|durable-background-runs
@@ -362,7 +351,6 @@ ja-JP|http-api
 ja-JP|integrations
 ja-JP|messaging-internals
 ja-JP|messaging-recipes
-ja-JP|mods
 ja-JP|template-analytics-connectors
 ja-JP|template-analytics-dashboards
 ja-JP|template-analytics-developers
@@ -418,7 +406,6 @@ ko-KR|actions-package-why
 ko-KR|agent-native-config
 ko-KR|agentkit
 ko-KR|automation-connectors
-ko-KR|desktop
 ko-KR|docs-components
 ko-KR|drafts/clips-experimental-features
 ko-KR|durable-background-runs
@@ -429,7 +416,6 @@ ko-KR|http-api
 ko-KR|integrations
 ko-KR|messaging-internals
 ko-KR|messaging-recipes
-ko-KR|mods
 ko-KR|template-analytics-connectors
 ko-KR|template-analytics-dashboards
 ko-KR|template-analytics-developers
@@ -485,7 +471,6 @@ pt-BR|actions-package-why
 pt-BR|agent-native-config
 pt-BR|agentkit
 pt-BR|automation-connectors
-pt-BR|desktop
 pt-BR|docs-components
 pt-BR|drafts/clips-experimental-features
 pt-BR|durable-background-runs
@@ -496,7 +481,6 @@ pt-BR|http-api
 pt-BR|integrations
 pt-BR|messaging-internals
 pt-BR|messaging-recipes
-pt-BR|mods
 pt-BR|template-analytics-connectors
 pt-BR|template-analytics-dashboards
 pt-BR|template-analytics-developers
@@ -552,7 +536,6 @@ zh-CN|actions-package-why
 zh-CN|agent-native-config
 zh-CN|agentkit
 zh-CN|automation-connectors
-zh-CN|desktop
 zh-CN|docs-components
 zh-CN|drafts/clips-experimental-features
 zh-CN|durable-background-runs
@@ -563,7 +546,6 @@ zh-CN|http-api
 zh-CN|integrations
 zh-CN|messaging-internals
 zh-CN|messaging-recipes
-zh-CN|mods
 zh-CN|template-analytics-connectors
 zh-CN|template-analytics-dashboards
 zh-CN|template-analytics-developers
@@ -619,7 +601,6 @@ zh-TW|actions-package-why
 zh-TW|agent-native-config
 zh-TW|agentkit
 zh-TW|automation-connectors
-zh-TW|desktop
 zh-TW|docs-components
 zh-TW|drafts/clips-experimental-features
 zh-TW|environment-variables
@@ -629,7 +610,6 @@ zh-TW|http-api
 zh-TW|integrations
 zh-TW|messaging-internals
 zh-TW|messaging-recipes
-zh-TW|mods
 zh-TW|template-analytics-connectors
 zh-TW|template-analytics-dashboards
 zh-TW|template-analytics-developers
